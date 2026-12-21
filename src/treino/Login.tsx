@@ -15,6 +15,7 @@ declare const __CONTA_PED__: ReturnType<typeof configurarConta>;
 export default function Login(){
   const {escuro}=useTurma();
   const ativa=usarContaAtiva();
+  const [jaEntrou]=useState(ativa);
   const conf=__CONTA_PED__;
   const [cliente,usar]=useState<ReturnType<typeof iniciar>>();
   const [google,disponivel]=useState(false);
@@ -26,7 +27,7 @@ export default function Login(){
       .then(r=>r.json()).then(s=>disponivel(s.external?.google===true)).catch(()=>{});
     return ()=>ac.abort();
   },[conf]);
-  useEffect(()=>{if(ativa)location.replace("#/")},[ativa]);
+  useEffect(()=>{if(ativa)location.replace(jaEntrou?"#/minha-pagina/dados":"#/")},[ativa,jaEntrou]);
   return <div className="entrada-ped">
     <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
       <div className="ep-texto">

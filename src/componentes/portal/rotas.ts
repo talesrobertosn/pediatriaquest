@@ -65,7 +65,7 @@ export const GRUPOS: Grupo[] = [
       { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "menu-5", chaves: "errei erradas erros" },
       { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "menu-6", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
-      { destino: "/desempenho", rotulo: "Backup do progresso", texto: "Exporte e importe, no fim do Desempenho.", icone: "menu-8", trecho: true, chaves: "backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
+      { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
     ],
   },
   {
@@ -80,7 +80,6 @@ export const GRUPOS: Grupo[] = [
 
 /** Páginas que não estão no menu, mas que a busca deve achar. */
 export const SO_NA_BUSCA: Pagina[] = [
-  { destino: "/conta", rotulo: "Entrar e salvar na nuvem", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup" },
   { destino: "/treinar", rotulo: "Simulado", texto: "Escolha o modo Simulado ao montar a sessão, no Treinar.", icone: "treinar", trecho: true, chaves: "simulado prova cronometrada tempo modo" },
   { destino: "/menu", rotulo: "Todas as páginas", texto: "O menu inteiro, numa página.", icone: "livro", chaves: "menu mapa do site todas as paginas" },
 ];
