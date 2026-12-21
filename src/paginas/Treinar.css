@@ -15,3 +15,9 @@
 .mesa-ped a:hover,.mesa-rapida :is(button,a):hover{text-decoration:underline}
 .mesa-ped svg{width:18px;height:18px}
 .mesa-nota{font-size:14px;color:var(--ped-texto-2);margin:30px 0 18px}
+
+@media(max-width:760px){
+.mesa-ped,.mesa-rapida{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;gap:14px;margin:0 0 12px;padding:4px 2px 10px}
+.mesa-ped a,.mesa-rapida :is(a,button){white-space:nowrap;font-size:14px}
+.mesa-rapida :is(a,button){padding:8px 12px}
+}

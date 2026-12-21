@@ -1,0 +1,24 @@
+.bib-topo,.bib-filtros,.bib-filtros label,.bib-filtros div,.bib-retomar,.bib-volume a span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bib-topo,.bib-filtros{justify-content:space-between}
+.bib-topo h1{margin:3px 0 6px}
+.bib-retomar{border-radius:20px;padding:12px 18px;background:var(--ped-marca-veu);text-decoration:none;font-size:14px;flex-wrap:nowrap}
+.bib-retomar strong{display:block;font-size:17px}
+.bib-aviso{color:var(--ped-aviso-texto);background:var(--ped-aviso-fundo);border-radius:14px;padding:10px 14px;font-size:14px;max-width:none;margin:10px 0 20px}
+.bib button,.bib select,.bib input{cursor:pointer;border-radius:14px;border:1px solid var(--ped-traco);background:var(--ped-cartao);color:inherit;font:inherit;font-size:16px;padding:9px 12px;min-height:44px;max-width:100%}
+.bib button[aria-pressed=true]{color:var(--ped-marca-forte);background:var(--ped-marca-veu);border-color:currentColor}
+.bib-filtros label{flex:1 1 260px;flex-wrap:nowrap;background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:14px;padding:0 10px}
+.bib-filtros input{min-width:0;flex:1;padding:0;border:0;cursor:text}
+.bib-filtros div{gap:5px}
+.bib-contagem{margin-top:10px;color:var(--ped-texto-2);font-size:14px}
+.bib .bib-contagem button{background:none;border:0;text-decoration:underline}
+.bib-area{margin:30px 0}
+.bib-estante{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:20px}
+.bib-volume{--capa:#217a73;position:relative;border-radius:5px 17px 17px 5px;background:linear-gradient(90deg,#0002 0 5px,#fff2 6px,transparent 14px),var(--capa);color:#fff8ee;box-shadow:0 3px 0 #fff5da,0 5px 0 var(--capa);transition:transform .2s}
+.bib-volume.tom-1{--capa:#895035}.bib-volume.tom-2{--capa:#4a526e}.bib-volume.tom-3{--capa:#825066}.bib-volume.tom-4{--capa:#47653d}
+.bib-volume a{padding:18px 18px 18px 24px;display:flex;flex-direction:column;gap:14px;height:100%;color:inherit;text-decoration:none}
+.bib-volume a span:not(.objeto){font-size:13px;margin-top:auto;gap:5px}
+.bib-volume h3{font-size:22px;line-height:1.13}
+.bib-volume .objeto{width:58px}
+.bib-volume button,.bib-volume button[aria-pressed=true]{display:grid;place-items:center;position:absolute;top:9px;right:10px;background:transparent;color:#ffe4a0;border:none}
+.bib-volume:hover{transform:translateY(-3px)}
+@media(max-width:540px){.bib-estante{grid-template-columns:1fr;gap:14px}.bib-volume a{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px 12px;padding:16px 50px 16px 19px}.bib-volume .objeto{width:44px;grid-row:span 2}.bib-volume h3{font-size:19px}.bib-filtros button{font-size:14px;padding-inline:8px}}

@@ -1,0 +1,26 @@
+.pc-album{padding:20px 0 40px}
+.pc-album .pc-medalha{display:block;aspect-ratio:1;width:124px;max-width:100%;background-size:400% 300%;background-repeat:no-repeat;margin-inline:auto}
+.pc-f1{background-image:url("./conquistas/turma-01.webp")}
+.pc-f2{background-image:url("./conquistas/turma-02.webp")}
+.pc-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:20px 0 28px;background:var(--ped-cartao);border-radius:24px;border:2px solid var(--ped-traco);overflow:hidden}
+.pc-hero>div:first-child{padding:clamp(12px,2.6vw,30px)}
+.pc-vitrine{background:url("../arte/casa/quintal-dia.webp") center/cover;display:flex;align-items:center;justify-content:center;position:relative;padding:16px 8px 54px;min-height:205px}
+[data-tema=escuro] .pc-vitrine{background-image:url("../arte/casa/quintal-noite.webp")}
+.pc-vitrine>span:last-child{position:absolute;bottom:14px;background:var(--ped-fundo);padding:4px 12px;border-radius:14px;font:bold 17px var(--fonte-titulo);text-align:center}
+.pc-vitrine .pc-medalha{width:170px;min-width:0;filter:drop-shadow(0 5px 3px #30261b66)}
+.pc-album ol{display:grid;grid-template-columns:repeat(7,1fr);padding:0;list-style:none;gap:4px;text-align:center;font-size:clamp(10px,1.4vw,14px)}
+.pc-album li b{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--ped-fundo);padding:9px 0;margin-top:6px}
+.pc-album li[data-ok=true] b,.pc-album button[aria-pressed=true]{background:var(--ped-marca-veu);color:var(--ped-marca-forte);border-color:var(--ped-marca-forte)}
+.pc-album button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:14px;font:600 14px var(--fonte-texto);border:2px solid var(--ped-traco);background:var(--ped-cartao);color:inherit;cursor:pointer}
+.pc-album button:hover{border-color:var(--ped-marca-forte)}
+.pc-hero button{background:var(--ped-sol);color:var(--ped-sobre-marca);border-color:currentColor;font:bold 18px var(--fonte-titulo)}
+.pc-abas{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pc-abas h2{margin:0 auto 0 0}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(206px,100%),1fr));gap:14px;margin-bottom:18px}
+.pc-grid article{display:flex;align-items:center;flex-direction:column;gap:8px;background:var(--ped-cartao);padding:14px;border:1px solid var(--ped-traco);border-radius:20px;text-align:center;font-size:14px;box-shadow:var(--sombra-1)}
+.pc-grid p{color:var(--ped-texto-2);margin:0 0 6px}
+.pc-grid article>*:last-child{margin-top:auto}
+.pc-grid article[data-ok=false] .pc-medalha{filter:grayscale(.72);opacity:.7}
+.pc-grid progress{width:82px;accent-color:var(--ped-marca-forte)}
+.pc-album small{color:var(--ped-texto-2)}
+@media(max-width:760px){.pc-hero{grid-template-columns:minmax(0,1fr)}.pc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pc-grid article{padding:10px 6px}.pc-grid progress{width:58px}.pc-abas h2{width:100%}.pc-abas button{font-size:13px;padding:8px}.pc-grid h3{font-size:17px}}

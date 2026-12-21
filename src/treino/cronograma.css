@@ -15,3 +15,24 @@
 .programa li{display:grid;grid-template-columns:1fr 1fr 2fr;align-items:start;gap:6px;padding:12px 18px}
 .programa summary{color:var(--ped-marca-forte);font-weight:700}
 @media(max-width:640px){.programa li{grid-template-columns:1fr 1fr;font-size:15px}.programa details{grid-column:1/-1}.programa-datas h2{width:100%}}
+.programa .programa-cab,.programa .programa-cab strong,.programa .programa-tempo,.programa .programa-tema{display:flex;align-items:center;gap:9px}
+.programa .programa-cab{justify-content:space-between;flex-wrap:wrap}
+.programa .programa-cab strong{color:var(--ped-marca-forte)}
+.programa .programa-cab h1,.programa h2,.programa h3{margin:0}
+.programa .personagem{float:right;width:min(30%,100px);height:auto}
+.programa .programa-topo h3{margin-top:20px}
+.programa input[type=date]{max-width:100%;min-height:42px;border-radius:12px;background:var(--ped-cartao);border:1px solid var(--ped-traco);font:inherit;color:inherit;padding:6px}
+.programa .programa-meta{display:grid;grid-template-columns:1fr auto;margin-top:12px}
+.programa progress{display:block;grid-column:1/-1;width:100%;height:10px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:var(--ped-traco);margin:6px 0;accent-color:var(--ped-marca)}
+.programa progress::-webkit-progress-bar{background:var(--ped-traco)}
+.programa progress::-webkit-progress-value{background:var(--ped-marca)}
+.programa .programa-projecao{padding:clamp(16px,2.5vw,28px);border:1px solid var(--ped-traco);border-radius:18px;background:var(--ped-cartao);margin:20px 0}
+.programa .programa-tema{border-top:1px solid var(--ped-traco);padding:12px 0;overflow-wrap:anywhere}
+.programa .programa-tema div{flex:1}
+.programa .programa-tema small{display:block}
+.programa .programa-datas{margin-top:28px}
+.programa button,.programa select{min-height:40px;max-width:100%}
+.programa .programa-topo>div{min-width:0}
+.programa label,.programa summary{overflow-wrap:anywhere}
+.programa details div{padding-block:4px}
+@media(max-width:640px){.programa .programa-topo{grid-template-columns:minmax(0,1fr);margin-block:14px}.programa label{font-size:15px}.programa li{padding:12px}.programa .programa-cab h1{font-size:30px}}

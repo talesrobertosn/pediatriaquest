@@ -1,6 +1,6 @@
 import {useMemo, useState} from "react";
 import {ArrowRight, Bookmark, Check, ChevronDown, ListFilter, RefreshCcw, Search, Trash2, X} from "lucide-react";
-import {Personagem} from "../componentes/Personagem";
+import {Passeio} from "../componentes/Passeio";
 import type {PainelProps} from "./tipos";
 import {arvoreAssuntos,chaveLocal,estados,filtrar,indexar,lerSalvos,montarSessao,normalizar,ordens,padrao,tipos,type Recorte,type Salvo} from "./filtros/motor";
 import "./filtros.css";
@@ -11,20 +11,23 @@ const qtd=(n:number)=>n.toLocaleString("pt-BR");
 const rotulo=(n:number)=>qtd(n)+(n===1?" questão":" questões");
 
 export function Filtros({questoes,dados,iniciar}:PainelProps){
-  const [f,definir]=useState(padrao);
+  const [f,definir]=useState<Recorte>({...padrao,chave:true});
+  const base=useMemo(()=>indexar(questoes,dados),[questoes,dados]);
+  const rapidas=base.filter(i=>i.q.prova.tipo==="objetiva" && i.q.prova.ano<=2019 && i.q.gabarito);
+
   const [salvos,gravar]=useState(lerSalvos);
   const [nome,nomear]=useState("");
   const [aviso,avisar]=useState("");
   const [termo,procurar]=useState("");
   const [abertos,abrir]=useState<string[]>([]);
   const [semente,sortear]=useState(Date.now);
+  const curta=montarSessao(rapidas,{...padrao,estado:"todas",limite:10},semente);
   const atualizar=(parte:Partial<Recorte>)=>{definir({...f,...parte});avisar("")};
   const aplicar=(novo:Recorte)=>{definir(novo);procurar("");abrir([]);avisar("");nomear("")};
   function guardar(lista:Salvo[]){
     try{localStorage.setItem(chaveLocal,JSON.stringify(lista));gravar(lista);avisar("Alteração salva neste dispositivo.");nomear("")}
     catch{avisar("O navegador bloqueou o armazenamento. Você ainda pode iniciar a sessão.")}
   }
-  const base=useMemo(()=>indexar(questoes,dados),[questoes,dados]);
   const grupo=base.filter(x=>x.q.prova.tipo===f.tipo);
   const provas=[...new Map(grupo.map(({q})=>[q.prova.id,q.prova])).values()].sort((a,b)=>b.ano-a.ano);
   const filtradas=filtrar(grupo,f);
@@ -53,9 +56,17 @@ export function Filtros({questoes,dados,iniciar}:PainelProps){
   const temImagem=grupo.some(l=>l.q.imagem);
   const livres=f.tipo==="discursiva";
   return <section className="pf-painel">
+    <div className="pf-sala">
+      <div className="pf-boas"><span className="etiqueta">Título de Especialista em Pediatria</span>
+        <h1>Treinar para o TEP</h1>
+        <p>Comece com dez questões com gabarito da banca ou monte uma sessão abaixo.</p>
+        <button className="botao principal" onClick={()=>iniciar(curta,"treino")}>Treino rápido · 10 questões <ArrowRight size={18}/></button>
+      </div>
+      <Passeio rota="treinar"/>
+    </div>
     <div className="pf-topo">
-      <div><h1>Monte seu treino</h1><p>{rotulo(questoes.length)} no acervo</p></div>
-      <button onClick={()=>aplicar(padrao)}><RefreshCcw size={15}/> Restaurar padrão</button>
+      <div><h2>Monte seu treino</h2><p>{rotulo(questoes.length)} no acervo</p></div>
+      <button onClick={()=>aplicar({...padrao,chave:true})}><RefreshCcw size={15}/> Restaurar padrão</button>
     </div>
     {!!salvos.length && <div className="pf-linha pf-salvos">
       <Bookmark size={17}/> Meus filtros
@@ -64,11 +75,15 @@ export function Filtros({questoes,dados,iniciar}:PainelProps){
         <button aria-label={"Excluir filtro "+s.nome} onClick={()=>guardar(salvos.filter(x=>x!==s))}><Trash2 size={15}/></button>
       </span>)}
     </div>}
+    <div className="pf-movel">
+      <button onClick={()=>document.querySelector(".pf-resumo")?.scrollIntoView({block:"center"})}>Ajustar sessão</button>
+      <button disabled={!ids.length} onClick={()=>iniciar(ids,f.modo)}>{f.modo==="treino"?"Treinar":"Simular"} · {rotulo(ids.length)}</button>
+    </div>
     <div className="pf-colunas">
       <div className="pf-folha">
         <div role="group" aria-label="Provas" className="pf-tipos">
           {chaves(tipos).map(tipo=><button key={tipo} aria-pressed={tipo===f.tipo}
-            onClick={()=>{if(tipo!==f.tipo)aplicar({...padrao,tipo,ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
+            onClick={()=>{if(tipo!==f.tipo)aplicar({...padrao,tipo,chave:tipo==="objetiva",ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
             {tipos[tipo]}<small>{qtd(base.filter(l=>l.q.prova.tipo===tipo).length)}</small></button>)}
         </div>
         {livres && <p>Resposta livre, sem correção automática.</p>}
@@ -99,6 +114,7 @@ export function Filtros({questoes,dados,iniciar}:PainelProps){
           {!livres && <label><input type="checkbox" checked={f.chave} onChange={e=>atualizar({chave:e.target.checked})}/>Com gabarito</label>}
           {temImagem && <label><input type="checkbox" checked={f.imagem} onChange={e=>atualizar({imagem:e.target.checked})}/>Com imagem</label>}
         </div>
+        {f.tipo==="objetiva"&&f.chave&&<p>Desmarque “Com gabarito” para incluir as questões sem nota de 2021, 2023 e 2024.</p>}
         {arvore.some(t=>t.nome!=="Sem classificação") && <>
           <div className="pf-titulo"><h2>Temas</h2><button onClick={()=>{atualizar({temas:[]});procurar("")}}>{f.temas.length?"Limpar seleção":"Todos os temas"}</button></div>
           <label className="pf-busca"><ListFilter size={18}/>
@@ -134,7 +150,7 @@ export function Filtros({questoes,dados,iniciar}:PainelProps){
       </div>
 
       <aside className="pf-resumo">
-        <div className="pf-capa"><Personagem quem="gigi" movimento={ids.length?"pensando":"esconde"} tamanho={106}/>
+        <div className="pf-capa">
           <div aria-live="polite"><h2>{rotulo(filtradas.length)}</h2><span>{estados[f.estado]} · {tipos[f.tipo]}</span></div>
         </div>
         <div className="pf-miolo">

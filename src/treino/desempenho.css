@@ -72,3 +72,19 @@
 .ped-ds .ds-papel select{min-width:0}
 .ped-ds .ds-linha .botao{padding:8px;font-size:.82rem;justify-content:center}
 .ped-ds .ds-numeros small{font-weight:400}
+.ped-ds .ds-frequencia .ds-filtros{margin:6px 0}
+.ped-ds .ds-anos{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.85rem;margin:8px 0;font-variant-numeric:tabular-nums}
+.ped-ds .ds-foco{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0;border-top:1px dashed var(--ped-traco)}
+.ped-ds .ds-foco:first-of-type{margin-top:14px}
+.ped-ds .ds-foco summary{font-size:.9rem;color:var(--ped-marca-forte)}
+.ped-ds .ds-foco details{margin:2px 0}
+.ped-ds .ds-foco b{font-size:.92rem}
+.ped-ds .ds-foco .botao{padding:8px 12px;justify-content:center;min-height:44px}
+@media(max-width:780px){
+ .ped-ds .ds-foco{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:.93rem}
+ .ped-ds .ds-foco>div:first-child{grid-column:1/-1}
+ .ped-ds .ds-foco .botao{grid-column:1/-1}
+ .ped-ds .ds-frequencia img{width:68px}
+ .ped-ds .ds-frequencia{align-items:flex-start}
+ .ped-ds .ds-filtros select{flex:auto;min-width:0}
+}

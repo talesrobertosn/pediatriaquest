@@ -1,3 +1,5 @@
+import {Conquistas} from "../treino/Conquistas";
+import {MinhaPagina} from "../treino/MinhaPagina";
 import {Cronograma} from "../treino/Cronograma";
 import {Backup} from "../treino/Backup";
 import {useEffect,useMemo,useState} from "react";
@@ -80,6 +82,8 @@ export function Treinar({rota}:{rota:string[]}) {
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
       sair={()=>{location.hash="#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
   </>;
+  if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar}/></>;
+  if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;
   const recentes=[...sessoes];
@@ -91,7 +95,7 @@ export function Treinar({rota}:{rota:string[]}) {
   return <>
     {aviso}
     <nav className="mesa-ped" aria-label="Estudo">
-      <a href="#/treinar"><ListFilter/>Filtros</a><a href="#/treinar/provas"><BookOpen/>Por prova</a>
+      <a href="#/minha-pagina">Minha página</a><a href="#/treinar"><ListFilter/>Filtros</a><a href="#/treinar/provas"><BookOpen/>Por prova</a>
       <a href="#/treinar/historico"><History/>Sessões</a><a href="#/favoritas"><Heart/>Favoritas</a>
       <a href="#/revisao"><CalendarCheck/>Revisão</a><a href="#/cronograma">Cronograma</a><a href="#/desempenho"><ChartNoAxesColumn/>Desempenho</a>
     </nav>
@@ -108,6 +112,7 @@ export function Treinar({rota}:{rota:string[]}) {
      </section> : <>
       <div className="mesa-rapida">
         {pendente && <a href={destino(pendente)}>Continuar · {pendente.titulo} <ArrowRight size={16}/></a>}
+        <a href="#/temas">Temas que mais caem <ArrowRight size={16}/></a>
         {diaria && <button onClick={()=>iniciar([diaria.id],"treino")}>Questão do dia · {diaria.prova.nome} <ArrowRight size={16}/></button>}
       </div>
       <Filtros questoes={questoes} dados={dados} iniciar={iniciar}/>

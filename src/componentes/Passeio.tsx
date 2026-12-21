@@ -5,7 +5,7 @@ import { amigos, nomes, useTurma } from "./Turma";
 
 const fundos = import.meta.glob("../arte/casa/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const lugares = {
-  resumos: "Ateliê de resumos",
+  resumos: "Ateliê de resumos", revisao: "Mesa de revisão", ranking:"Pódio da turma",
   treinar: "Sala de aula", cronograma: "Estufa", desempenho: "Observatório",
   biblioteca: "Biblioteca da turma",
   quintal: "Quintal da Gigi",
@@ -83,7 +83,7 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
   }, [quem, pausa, visivel, rota, gesto, destino, favorito, faixa, rodape]);
 
   const cena = ["calculadoras", "emergencia", "vacinas"].includes(rota) ? "consulta" :
-    ["cronograma", "menu", "sobre"].includes(rota) ? "jardim" : "leitura";
+    ["cronograma", "menu", "sobre", "minha-pagina"].includes(rota) ? "jardim" : "leitura";
   const lista = movimentos[quem];
   const acao = gesto ? lista[(gesto - 1) % lista.length] :
     rota === "treinar" || rota === "resumos" ? "pensando" : lista[0];
@@ -94,8 +94,8 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     onClick={() => { acompanhar(quem); reagir(g => g + 1); }}>
     <span className="passada" />
     <span className="pouso">
-      {!rodape ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :
-      <Personagem quem={quem} movimento={acao} tamanho={148} quieto={!visivel || andando} />}
+      {!rodape && rota!=="conquistas" ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :
+      <Personagem quem={quem} movimento={rota==="conquistas"?"festa":acao} tamanho={148} quieto={!visivel || andando} />}
     </span>
   </button>;
 }
@@ -105,7 +105,9 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
   const [alvo, chamar] = useState<{ x: number; quem: Quem; pagina: string }>();
   const lugar = rota === "treinar" || rota === "cronograma" || rota === "desempenho" || rota === "resumos" ? rota :
     ["calculadoras", "emergencia", "vacinas"].includes(rota) ? "calculadoras" :
-    rota === "creditos" ? "biblioteca" : rota === "sobre" ? "varanda" : "quintal";
+    ["creditos","temas","favoritas"].includes(rota) ? "biblioteca" :
+    ["revisao","erros"].includes(rota) ? "revisao" :
+    rota==="conquistas" ? "ranking" : ["sobre","minha-pagina"].includes(rota) ? "varanda" : "quintal";
   const { escuro } = useTurma();
   const fundo = fundos[`../arte/casa/${lugar}-${escuro ? "noite" : "dia"}.webp`];
   const destino = alvo?.quem === guia && alvo.pagina === rota ? alvo : undefined;

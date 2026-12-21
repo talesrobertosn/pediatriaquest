@@ -1,0 +1,64 @@
+html:has(.pp-modal[open]){overflow:hidden;}
+.pp-modal{margin:auto;width:min(948px,95vw);max-width:none;max-height:none;padding:0;border:0;border-radius:26px;color:var(--ped-texto);background:var(--ped-fundo);box-shadow:0 24px 72px #24162866;overflow:hidden}
+.pp-modal::backdrop{background:#25162db5;backdrop-filter:blur(3px)}
+.ped-portal{--borda:1px solid var(--ped-traco);--inset:clamp(14px,3vw,30px);max-width:948px;margin:auto;color:var(--ped-texto);background:var(--papel);border-radius:24px;overflow:hidden}
+.pp-modal .ped-portal{display:flex;flex-direction:column;height:min(880px,92vh);height:min(880px,92dvh)}
+.pp-topo{padding:10px var(--inset) 16px;background:linear-gradient(90deg,var(--ped-cartao) 16%,transparent 85%),url(../../arte/casa/varanda-dia.webp) center 55%/cover;border-bottom:var(--borda)}
+[data-tema=escuro] .pp-topo{background-image:linear-gradient(90deg,var(--ped-cartao) 16%,transparent 85%),url(../../arte/casa/varanda-noite.webp)}
+.pp-titulo,.pp-busca,.ped-portal a,.ped-portal button{display:flex;align-items:center;gap:10px}
+.pp-titulo{margin-bottom:6px}
+.pp-titulo :is(h1,h2){margin:0;font:700 32px/1 var(--fonte-titulo);color:var(--ped-texto)}
+.ped-portal button{margin-left:auto;cursor:pointer;justify-content:center;min-width:44px;height:44px;border:var(--borda);border-radius:50%;color:var(--ped-texto);background:var(--ped-cartao)}
+.pp-busca{max-width:510px;padding-left:14px;border-radius:16px;border:var(--borda);color:var(--ped-texto-2);background:var(--ped-cartao)}
+.pp-busca input{min-width:0;flex:1;font:inherit;font-size:16px;color:var(--ped-texto);border:none;outline:none;background:none;padding:0;height:46px}
+.pp-busca:focus-within{outline:3px solid var(--ped-marca)}
+.pp-busca button{border:none}
+.pp-conteudo{padding:14px var(--inset) 22px;overflow:auto;overscroll-behavior:contain}
+.pp-conteudo p{margin:0 0 10px}
+.ped-portal a{padding:7px 8px;min-height:48px;text-decoration:none;border-radius:14px;color:var(--ped-texto);overflow-wrap:anywhere}
+.ped-portal :is(a:hover,a:focus-visible,a[aria-current],button:hover){background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
+.ped-portal .pp-recente{min-height:44px;padding-inline:14px;margin:0 0 8px;background:var(--ped-marca-veu);color:var(--ped-marca-forte);font-size:15px}
+.pp-recente svg{flex:none}
+.pp-recente svg:last-child{margin-left:auto}
+.pp-recente:hover svg:last-child{transform:translateX(3px)}
+.pp-destaques,.pp-grupos,.pp-lista{display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.pp-destaques{padding-block:5px 14px;border-bottom:var(--borda)}
+.pp-destaques a{flex-direction:column;text-align:center;font:700 clamp(14px,1.85vw,18px)/1.15 var(--fonte-titulo);gap:5px}
+.pp-destaques small{display:none}
+.pp-grupos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:12px}
+.pp-grupos :is(h2,h3){font:700 22px/1.25 var(--fonte-titulo);margin:4px 8px;color:var(--ped-marca-forte)}
+.pp-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp-grupos .objeto,.pp-lista .objeto{width:44px}
+.pp-grupos a,.pp-lista a{line-height:1.25;font-size:16px}
+.ped-portal small{font-size:13px;color:var(--ped-texto-2);margin-top:3px}
+.pp-grupos small,.pp-lista small{display:block}
+@media(max-width:690px){
+  .pp-modal{margin:auto auto 0;width:100%;border-radius:23px 23px 0 0}
+  .pp-modal .ped-portal{height:96dvh;border-radius:inherit}
+  .pp-modal .pp-conteudo{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .pp-topo{padding-block:6px 10px}
+  .pp-titulo .personagem{width:48px;height:48px}
+  .pp-titulo :is(h1,h2){font-size:26px}
+  .pp-grupos,.pp-lista{grid-template-columns:1fr;gap:4px}
+  .pp-destaques{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .pp-destaques a{font-size:clamp(13px,4vw,16px);padding:5px 0}
+  .pp-destaques .objeto{width:46px}
+  .pp-busca{gap:5px;padding-left:8px}
+}
+@media(max-height:480px){
+  .pp-topo{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;padding-block:6px}
+  .pp-titulo{margin:0}
+  .pp-modal .pp-titulo :is(h2,img){display:none}
+  .pp-busca{flex:1;min-width:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-pausa=true]) .pp-modal[open]{animation:pp-abrir .2s ease-out}
+  @keyframes pp-abrir{from{transform:translateY(22px);opacity:.25}}
+}
+
+.pp-medalha{display:block;width:44px;flex:none;aspect-ratio:1;background:url("../../treino/conquistas/turma-01.webp") 0 0/400% 300% no-repeat}
+.pp-modal .pp-conteudo{flex:1}
+.pp-modal .pp-topo{flex:none}
+@media(min-width:691px) and (max-width:885px){.pp-destaques a{padding-inline:0}}
+
+.pp-busca input::placeholder{color:var(--ped-texto-2);opacity:1}

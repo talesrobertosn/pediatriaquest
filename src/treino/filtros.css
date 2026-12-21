@@ -41,11 +41,9 @@
 .pf-painel .pf-filha{padding:9px 18px 9px 31px;background:var(--ped-fundo);font-size:14px}
 .pf-filha small{margin-left:auto}
 .pf-resumo{position:sticky;top:100px}
-.pf-capa{background:linear-gradient(90deg,transparent 0%,var(--ped-sobre-marca) 95%),url("../arte/casa/treinar-dia.webp") center 65% / cover;border-radius:21px 21px 0 0;isolation:isolate;padding:12px;gap:10px}
-[data-tema=escuro] .pf-capa{background-image:linear-gradient(90deg,transparent 0%,var(--ped-sobre-marca) 95%),url("../arte/casa/treinar-noite.webp")}
-.pf-capa>div{color:var(--ped-texto);padding:10px 12px;border-radius:15px;background:var(--ped-fundo);flex:1}
-.pf-capa span{font-size:13px}
-.pf-capa img{width:29%;max-width:115px;height:auto;object-fit:contain}
+.pf-capa{background:var(--ped-marca-veu);padding:18px 24px;border-radius:21px 21px 0 0}
+.pf-capa span{font-size:14px}
+
 .pf-painel .pf-limite{gap:6px}
 .pf-painel .pf-limite button{flex:1;padding:7px;min-width:34px}
 .pf-painel .pf-limite button:last-child{min-width:62px}
@@ -57,3 +55,19 @@
 @media(max-width:850px),(max-height:730px){.pf-resumo{position:static}}
 @media(max-width:850px){.pf-colunas{grid-template-columns:minmax(0,1fr);gap:16px}.pf-arvore{max-height:300px}.pf-painel input[type=search],.pf-painel form input,.pf-painel select{font-size:16px}}
 @media(max-width:490px){.pf-painel .pf-tipos button{font-size:13px;gap:2px}.pf-painel .pf-tipos small{width:100%}.pf-painel .pf-topo h1{font-size:29px}.pf-painel .pf-topo button{padding:6px 8px;font-size:12px}.pf-painel .pf-linha button{font-size:13px}.pf-painel .pf-busca{padding-inline:8px}.pf-painel .pf-filha{padding-left:15px}.pf-painel .pf-ramo label{font-size:14px}}
+
+.pf-sala{border-radius:24px;background:var(--ped-cartao-2);display:grid;grid-template-columns:1fr 1.35fr;overflow:hidden;align-items:center;gap:10px;margin-bottom:26px}
+.pf-sala .passeio[data-lugar]{min-height:220px;height:100%;margin:0;border:0;box-shadow:none;border-radius:0}
+.pf-sala .passeio button,.pf-sala .passeio button:not(:disabled):hover{border:0;padding:0;display:block;background:none;min-height:0}
+.pf-boas{padding:22px 0 22px 28px}
+.pf-boas h1{margin:6px 0}
+.pf-boas p{font-size:16px;max-width:38ch}
+.pf-painel .pf-boas .principal,.pf-painel .pf-boas .principal:not(:disabled):hover{margin-top:14px;background:var(--ped-marca);color:var(--ped-sobre-marca);font:700 18px var(--fonte-titulo);border:2px solid;border-radius:18px;padding:7px 16px}
+.pf-painel .pf-movel{display:none}
+@media(max-width:800px){.pf-sala{grid-template-columns:1fr;gap:2px}.pf-boas{padding:16px 18px}.pf-sala .passeio[data-lugar]{min-height:0;height:auto}.pf-boas p{display:none}.pf-boas h1{font-size:30px}.pf-painel .pf-boas .principal{margin-top:6px;font-size:16px}}
+@media(max-width:850px){
+.pf-painel .pf-movel{display:flex;gap:8px;position:sticky;top:66px;padding-block:9px;background:var(--ped-fundo);z-index:2}
+.pf-movel button{flex:1;min-height:44px}
+.pf-painel .pf-movel button:last-child{background:var(--ped-sol);color:var(--ped-sobre-marca)}
+.pf-painel input,.pf-painel .pf-folha button{scroll-margin-top:152px}
+}
