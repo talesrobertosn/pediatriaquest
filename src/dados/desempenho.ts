@@ -227,6 +227,9 @@ export function notaEstimada(eventos: Evento[], nomes: Map<string, string> = new
     porTema.set(e.tema, x)
   }
   const pesoTotal = AREAS.reduce((t, a) => t + (a.pct ?? 0), 0)
+  // Sem tabela de incidência (Ped, enquanto a prova não é contada) não há peso por tema, então não há nota
+  // estimada. Sem isto a conta dividia por zero e a página mostrava nota 0.
+  if (!(pesoTotal > 0)) return null
   let soma = 0, variancia = 0, coberto = 0
   const areas: AreaNota[] = AREAS.map((a) => {
     const w = (a.pct ?? 0) / pesoTotal

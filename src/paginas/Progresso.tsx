@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { ESPECIALIDADE } from '../especialidade'
 import { usarIndice } from '../dados/usarIndice'
 import { carregarProgresso } from '../dados/acervo'
 import { href } from '../util/rotas'
@@ -72,7 +73,7 @@ export function Progresso() {
         <p style={{ marginTop: '0.75rem' }}>
           Cada questão do Ped Questões pode receber duas explicações independentes: o
           comentário do site, baseado na bibliografia de referência, e os comentários da comunidade de
-          ortopedistas e residentes. Esta página mostra, sem maquiagem, quanto do acervo já
+          {ESPECIALIDADE.profissional}s e residentes. Esta página mostra, sem maquiagem, quanto do acervo já
           tem cada um deles — inclusive o que ainda falta.
         </p>
       </section>
@@ -164,7 +165,7 @@ export function Progresso() {
             <p style={{ marginTop: '0.5rem' }}>
               Uma questão contada como comentada tem explicação para a alternativa certa e para
               cada uma das erradas — não um parágrafo solto. Mas o comentário da IA{' '}
-              <strong>ainda não foi conferido por um ortopedista</strong>, e a própria interface
+              <strong>ainda não foi conferido por um {ESPECIALIDADE.profissional}</strong>, e a própria interface
               diz isso em cada questão. As questões cujo gabarito oficial parece errado levam um
               aviso em destaque antes de qualquer explicação, e as que não consegui sustentar com
               segurança ficam sem comentário de propósito: uma questão com gabarito errado é pior

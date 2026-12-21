@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --port 5180 --strictPort",
     "sondar": "node scripts/ped/sondar_rotas.mjs",
+    "fumaca": "node scripts/ped/navegacao_fumaca.mjs",
+    "verificar:ped": "node scripts/ped/verificar.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

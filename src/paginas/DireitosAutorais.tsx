@@ -1,4 +1,5 @@
 import { SITE } from '../config'
+import { ESPECIALIDADE } from '../especialidade'
 import { Icone } from '../componentes/Icone'
 import { href } from '../util/rotas'
 import '../estilos/paginas/DireitosAutorais.css'
@@ -19,7 +20,7 @@ export function DireitosAutorais() {
       <p className="meta">DIREITOS AUTORAIS · RETIRADA DE CONTEÚDO</p>
       <h1>Direitos autorais e retirada de conteúdo</h1>
       <p className="texto-2">
-        O {nome} existe para ajudar quem estuda ortopedia, e isso só é possível graças aos autores, editoras e bancas
+        O {nome} existe para ajudar quem estuda {ESPECIALIDADE.area}, e isso só é possível graças aos autores, editoras e bancas
         que produzem o conhecimento em que nos apoiamos. Respeitamos esse trabalho. Se você é titular de direitos sobre
         algum conteúdo e entende que ele aparece aqui de forma indevida, agradecemos desde já por nos avisar: o pedido é
         atendido com prioridade.

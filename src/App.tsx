@@ -200,7 +200,8 @@ function paginaDaRota(rota: Rota): ReactNode {
       pagina = <Revisao />
       break
     case 'ranking':
-      pagina = ['flashcards', 'cripta'].includes(rota.consulta.get('aba') ?? '') ? <RankingCripta /> : <Ranking />
+      // O ranking do torneio só existe com os flashcards ligados; sem eles, a aba cai no ranking comum.
+      pagina = temRecurso('flashcards') && ['flashcards', 'cripta'].includes(rota.consulta.get('aba') ?? '') ? <RankingCripta /> : <Ranking />
       break
     case 'conquistas':
       pagina = <Conquistas escolher={rota.consulta?.get('escolher') === '1'} />

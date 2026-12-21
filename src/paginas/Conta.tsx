@@ -52,6 +52,7 @@ import { guardarVitrine, lembrarNome, nomeLembrado, sortearVitrine } from '../co
 import { CenaPortal } from '../componentes/acesso/CenaPortal'
 import { CorujaDoPainel } from '../componentes/acesso/CorujaDoPainel'
 import { QuestaoAcesso } from '../componentes/acesso/QuestaoAcesso'
+import { ESPECIALIDADE } from '../especialidade'
 import { JornadaAcesso, ProvasAcesso, VitrineAcesso } from '../componentes/acesso/JornadaAcesso'
 import '../estilos/paginas/Portal.css'
 import { Personagem } from '../especialidade/Personagem'
@@ -81,10 +82,10 @@ function secaoDaConsulta(consulta?: URLSearchParams): SecaoConta | null {
   const id = SECOES_ANTIGAS[pedida] ?? pedida
   return SECOES_CONTA.some(([s]) => s === id) ? id as SecaoConta : null
 }
-/** "Residente R3", "Ortopedista"… a partir do perfil salvo. */
+/** "Residente R3", "Pediatra"… a partir do perfil salvo. */
 function rotuloEtapa(situacao: unknown, ano: unknown): string | null {
-  if (situacao === 'residente') { const a = ANOS.find(([v]) => v === ano)?.[1]; return a ? `Residente ${a}` : 'Residente de ortopedia' }
-  if (situacao === 'r4') return 'R4 ou fellowship'
+  if (situacao === 'residente') { const a = ANOS.find(([v]) => v === ano)?.[1]; return a ? `Residente ${a}` : `Residente de ${ESPECIALIDADE.area}` }
+  if (situacao === 'r4') return 'R4 em diante'
   return SITUACOES.find(([v]) => v === situacao)?.[1] ?? null
 }
 const MOVIMENTO_REDUZIDO = '(prefers-reduced-motion: reduce)'
@@ -249,7 +250,7 @@ export function Conta({ consulta }: { consulta?: URLSearchParams }) {
   const [aniversario, definirAniversario] = useState(() => lerAniversario(perfil.nascimento))
   const nascimento = aniversario.dia && aniversario.mes ? `0000-${aniversario.mes}-${aniversario.dia}` : ''
   const [servico, definirServico] = useState(String(perfil.servico ?? perfil.residencia ?? ''))
-  // Outros hospitais ou serviços onde trabalha, além do principal (ortopedista com vários locais, plantões).
+  // Outros hospitais ou serviços onde trabalha, além do principal (especialista com vários locais, plantões).
   const [locais, definirLocais] = useState<string[]>(() => lerLocais(perfil.locais_trabalho))
   const locaisLimpos = () => situacao === 'estudante' ? [] : lerLocais(locais, servico === SERVICO_VARIOS ? '' : servico)
   const [situacao, definirSituacao] = useState(String(perfil.situacao ?? ''))
@@ -1014,7 +1015,7 @@ function CampoAniversario({ valor, aoMudar, invalido = false, erro }: { valor: {
 }
 
 const termosDaConta: Record<SecaoConta,string> = {
-  perfil:'residência formação estágio nome aniversário prova TEOT TARO mão hospital',
+  perfil:`residência formação estágio nome aniversário prova ${ESPECIALIDADE.provas.map((p) => p.curto).join(' ')} hospital`,
   assinatura:'recibo renovação preço cancelar desconto cartão reembolso',
   preferencias:'tema claro escuro fonte bege fundo das questões branco leitura questões aparência tamanho revisão etiquetas avisos mensagens',
   ranking:'arena nome público apelido conquistas placar classificação',

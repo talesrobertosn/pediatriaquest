@@ -36,6 +36,7 @@ import { CaminhoConvite, CaminhoProva } from '../componentes/inicio/CaminhoProva
 import { usarConquistas } from '../estado/usarConquistas'
 import { emblemasQuaseLa } from '../estado/conquistas'
 import { FLASHCARDS_NA_CAPA, fraseGratis, recurso, urlCss } from '../config'
+import { ESPECIALIDADE, temRecurso } from '../especialidade'
 import { type ResumoHistorico, usarSessao } from '../estado/sessao'
 import { usarArmazenado } from '../estado/usarArmazenado'
 import { CHAVE_SESSAO } from '../estado/sessao'
@@ -88,16 +89,8 @@ const VARIACOES_INICIO = [
 ]
 
 /** As provas do acervo, cada uma com a cor da sua linha (a mesma do mapa de metrô do marketing). */
-const PROVAS_DO_ACERVO = [
-  { nome: 'TEOT', cor: '#7ee0c8' },
-  { nome: 'TARO', cor: '#7ee0c8' },
-  { nome: 'R4 ENARE', cor: '#f08f78' },
-  { nome: 'R4 Coluna', cor: '#8fb6ef' },
-  { nome: 'Cirurgia da mão', cor: '#f0c46a' },
-  { nome: 'Prova de título de cirurgia da mão', cor: '#f0c46a' },
-  { nome: 'Fellowship de quadril', cor: '#c5a8f0' },
-  { nome: 'Prova de título de ombro e cotovelo', cor: '#9fd8f2' },
-]
+// Nomes da especialidade (especialidade/ped.ts); as cores são as cinco primeiras das grandes áreas, só para variar a linha.
+const PROVAS_DO_ACERVO = ESPECIALIDADE.provas.map((p, i) => ({ nome: p.curto, cor: ESPECIALIDADE.areas[i % ESPECIALIDADE.areas.length].cor }))
 
 /** Os cenários pintados de cada seção (scripts/gerar_cena_*.py), como variáveis do CSS (url() absoluto). */
 const CENAS_SECOES = Object.fromEntries(['atlas', 'biblioteca', 'arena', 'trofeus', 'torre', 'bau', 'correio'].flatMap((n) => [
@@ -316,8 +309,8 @@ export function Inicio() {
       <div className="ip ip--vitrine hd jn" style={CENAS_SECOES}>
         <HeroiVitrine
           titulo={cabecalhoDoDia.semNome}
-          proposta={<>As provas de ortopedia, <em>comentadas como uma aula</em>.</>}
-          lide="Questões oficiais do TEOT, do TARO e das provas de subespecialidade, com cada alternativa explicada, a revisão no dia certo e um cronograma até a prova."
+          proposta={<>As provas de {ESPECIALIDADE.area}, <em>comentadas como uma aula</em>.</>}
+          lide="Questões de prova com cada alternativa explicada, a revisão no dia certo e um cronograma até a prova."
           cta={<a className="jn-cristal" href={href('/conta?modo=criar&voltar=%2Ftreinar')}><Icone nome="raio" tamanho={18} /> Criar conta grátis e treinar</a>}
           entrar={<button type="button" className="jn-vitrine__entrar" onClick={() => definirModalEntrarAberto(true)}>Já tenho conta · Entrar</button>}
           nota={<><Icone nome="certo" tamanho={14} /> Conta grátis, {fraseGratis('curto')}. No celular ou no computador, continua de onde parou.</>}
@@ -397,19 +390,14 @@ export function Inicio() {
         <ConviteInstagram />
 
         <section className="jn-sobre" aria-labelledby="inicio-apresentacao">
-          <h2 id="inicio-apresentacao">Ped Questões: banco de questões comentadas</h2>
-          <p>O Ped Questões reúne questões para TEOT, TARO, cirurgia da mão, R4 ENARE, quadril e coluna. Para a prova de título de especialista em cirurgia da mão, há Ped Questões Simulados no padrão da prova. Estude por assunto, entenda as alternativas e revise seus erros.</p>
-          <nav aria-label="Conheça o banco e organize sua preparação">
-            <h3>Guias e páginas por assunto</h3>
+          <h2 id="inicio-apresentacao">{ESPECIALIDADE.nome}: banco de questões comentadas</h2>
+          <p>{ESPECIALIDADE.descricao}</p>
+          {temRecurso('paginasEstaticas') && <nav aria-label="Conheça o banco e organize sua preparação">
+            <h3>Páginas por assunto</h3>
             <ul>
               <li><a href={recurso('questoes/')}>Questões por assunto</a></li>
-              <li><a href={recurso('guias/preparacao-teot-taro.html')}>Preparação para TEOT e TARO</a></li>
-              <li><a href={recurso('guias/curso-de-ortopedia.html')}>Curso de ortopedia: como escolher</a></li>
-              <li><a href={recurso('guias/como-estudar-para-o-taro.html')}>Como estudar para o TARO</a></li>
-              <li><a href={recurso('guias/questoes-cirurgia-da-mao.html')}>Cirurgia da mão</a></li>
-              <li><a href={recurso('guias/questoes-r4-quadril-coluna.html')}>R4 de quadril e coluna</a></li>
             </ul>
-          </nav>
+          </nav>}
         </section>
       </div>
       </NatalInicioProvider>
@@ -714,7 +702,7 @@ function QuadroFlashcards({ classe }: { classe: string }) {
         <span className="inicio-flash__selo">Flashcards</span>
         {/* o quadro todo leva à central; os botões vão direto (pedido do Tales, 15/10/2026: nem todo mundo quer o jogo) */}
         <a className="inicio-flash__capa" href={href('/flashcards')}><strong id={id}>Conhecimento que evolui com você.</strong></a>
-        <span className="inicio-flash__desc">Flashcards de Ortopedia, revisão espaçada e uma jornada para testar o que você sabe.</span>
+        <span className="inicio-flash__desc">Flashcards, revisão espaçada e uma jornada para testar o que você sabe.</span>
         <span className="inicio-flash__botoes">
           <a className="botao botao--ouro inicio-flash__botao" href={href('/flashcards/biblioteca')}><Icone nome="livro" tamanho={16} /> Estudar flashcards</a>
           <a className="botao inicio-flash__botao inicio-flash__botao--jogo" href={href('/flashcards/cripta')}><Icone nome="raio" tamanho={16} /> Jogar o Torneio</a>

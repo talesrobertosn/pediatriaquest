@@ -71,7 +71,7 @@ try {
   assert.equal(soTeot.total, 2)
   assert.equal(soTeot.porProva.TEOT, 2)
   assert.equal(m.contar(comSimulados, { ...m.FILTROS_VAZIOS, provas: ['CET-PR'] }, ctxVazio).total, 1)
-  const backup = { aplicativo: 'OrtoQuestões', versao: 1, exportadoEm: new Date().toISOString(), respondidas: { '1': erro }, favoritos: ['1'], notas: { '1': '**Lembrar**' }, historico: [] }
+  const backup = { aplicativo: 'Ped Questões', versao: 1, exportadoEm: new Date().toISOString(), respondidas: { '1': erro }, favoritos: ['1'], notas: { '1': '**Lembrar**' }, historico: [] }
   assert.deepEqual(m.validarBackup(JSON.stringify(backup)), backup)
   for (const invalido of [{ ...backup, versao: 2 }, { ...backup, respondidas: { '1': { c: 'sim', q: 1 } } }, { ...backup, notas: { '1': 3 } }, { ...backup, historico: [{}] }]) assert.throws(() => m.validarBackup(JSON.stringify(invalido)))
   // Ritmo de revisão: teto diário, prioridade para erros e dias de folga.

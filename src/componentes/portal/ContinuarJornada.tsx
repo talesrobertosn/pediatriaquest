@@ -13,6 +13,7 @@ import { href } from '../../util/rotas'
 import { Icone } from '../Icone'
 import { IconePixel } from './IconePixel'
 import { QuadradoShorts } from '../../shorts/Vitrine'
+import { temRecurso } from '../../especialidade'
 
 /**
  * Continue sua jornada (31/10/2026; painel desde 10/11/2026, pedido do Tales: "um pequeno hub, um painel"). No alto, o
@@ -81,7 +82,7 @@ export function ContinuarJornada({ premium, aoIr }: { premium: boolean; aoIr: ()
         </a>
       )}
       {/* Shorts (25/11/2026, pedido do Tales): o quadradinho ao lado da sessão. */}
-      <QuadradoShorts aoIr={aoIr} />
+      {temRecurso('shorts') && <QuadradoShorts aoIr={aoIr} />}
       </div>
 
       <ul className="pt-painel">
