@@ -58,10 +58,12 @@ export function Treinar({rota}:{rota:string[]}) {
   if(erro) return <section><h1>Não foi possível abrir as provas</h1><button className="botao" onClick={()=>location.reload()}>Tentar novamente</button></section>;
   if(!questoes.length) return <p role="status">Abrindo cadernos…</p>;
   function salvar(acao:(d:Dados)=>Dados){
-    const novo=acao(falhaLocal?dados:lerDados());
+    const antes=falhaLocal?dados:lerDados();
+    const novo=acao(antes);
     const ok=gravar(chaveDados,novo);
     avisar(!ok);
     atualizar(novo);
+    if(ok)window.dispatchEvent(new CustomEvent("ped:alteracao",{detail:{antes,dados:novo}}));
     return ok;
   }
   const favoritar=(item:string)=>salvar(d=>({...d,favoritas:d.favoritas.includes(item)?d.favoritas.filter(i=>i!==item):[...d.favoritas,item]}));

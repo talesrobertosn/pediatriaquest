@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState,useSyncExternalStore} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Dados,Questao,Tentativa} from "./tipos";
 import {importar} from "./Backup";
@@ -76,6 +76,63 @@ export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salva
   const {data,error}=await consulta.select("versao").maybeSingle();
   if(error?.code==="23505"||(!error && data?.versao!==versao))throw new Aviso(conflito);
   if(error)throw new Aviso("Não foi possível confirmar a gravação na conta. Consulte novamente.");
+  return versao;
+}
+
+const eventos=new EventTarget();
+const ouvir=(cb:()=>void)=>{
+  eventos.addEventListener("estado",cb);
+  return ()=>eventos.removeEventListener("estado",cb);
+};
+let estado="";
+function comunicar(texto:string){
+  estado=texto;
+  eventos.dispatchEvent(new Event("estado"));
+}
+
+let desligar: (()=>void)|undefined;
+function parar(){
+  desligar?.();
+  desligar=undefined;
+  comunicar("");
+}
+
+export function acompanhar(props:Omit<Props,"salvar">,versao:string){
+  parar();
+  const normalizar=(dados:Dados)=>JSON.stringify(conferir(empacotar(dados),props.mapa));
+  let anterior=normalizar(props.dados);
+  let ativo=true;
+  let fila=Promise.resolve();
+  const salvo="Salvamento automático ativo nesta aba até recarregar ou sair.";
+  const pausa=()=>{
+    if(!ativo)return;
+    parar();
+    comunicar("Salvamento pausado. Confira a cópia na conta antes de continuar.");
+  };
+  function alterar(e:Event){
+    const {antes,dados}=(e as CustomEvent<{antes:Dados;dados:Dados}>).detail;
+    try {
+      if(normalizar(antes)!==anterior){pausa();return}
+      anterior=normalizar(dados);
+    }catch{pausa();return}
+    const alvo=anterior;
+    comunicar("Salvando na conta…");
+    fila=fila.then(async()=>{
+      if(!ativo)return;
+      versao=await gravarCopia({...props,dados},versao);
+      if(ativo && alvo===anterior)comunicar(salvo);
+    }).catch(pausa);
+  }
+  const {data}=props.cliente.auth.onAuthStateChange((_,s)=>{
+    if(ativo&&s?.user.id!==props.usuario)parar();
+  });
+  window.addEventListener("ped:alteracao",alterar);
+  desligar=()=>{
+    ativo=false;
+    window.removeEventListener("ped:alteracao",alterar);
+    data.subscription.unsubscribe();
+  };
+  comunicar(salvo);
 }
 
 function contagem(d:Dados) {
@@ -87,6 +144,8 @@ export function Nuvem(props:Props) {
 }
 
 function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
+  const automatico=useSyncExternalStore(ouvir,()=>estado);
+  const [aceito,aceitar]=useState(false);
   const [previa,mostrar]=useState<Consulta>();
   const [prioridade,preferir]=useState<Preferencia>();
   const [destino,escolher]=useState<Preferencia>();
@@ -97,6 +156,7 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   const conflitos=!!(comparacao?.notas||comparacao?.respostas);
   const mudouLocal=previa && previa.origem!==dados;
   function limpar(){
+    aceitar(false);
     mostrar(undefined);escolher(undefined);preferir(undefined);falhar("");informar("");
   }
   async function executar(acao:()=>Promise<void>){
@@ -115,19 +175,30 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
     if(!previa||!comparacao||!destino||mudouLocal||ocupado||(conflitos&&!prioridade))return;
     void executar(async()=>{
       if(destino==="conta"){
-        await gravarCopia({cliente,usuario,mapa,dados:comparacao.unidos},previa.remoto?.versao??null);
+        parar();
+        const versao=await gravarCopia({cliente,usuario,mapa,dados:comparacao.unidos},previa.remoto?.versao??null);
+        if(aceito){
+          const ok=salvar(atual=>{
+            if(JSON.stringify(atual)!==JSON.stringify(previa.origem))throw new Aviso(mudou);
+            return comparacao.unidos;
+          });
+          if(!ok)throw new Aviso("Cópia salva na conta, mas sem espaço neste navegador.");
+          acompanhar({cliente,usuario,mapa,dados:comparacao.unidos},versao);
+        }
       }else{
+        parar();
         const ok=salvar(atual=>{
           if(JSON.stringify(atual)!==JSON.stringify(previa.origem))throw new Aviso(mudou);
           return comparacao.unidos;
         });
         if(!ok)throw new Aviso("Não foi possível guardar o histórico neste navegador. Confira o espaço disponível.");
       }
-      limpar();informar(destino==="conta"?"Cópia salva na conta. O navegador permaneceu igual.":"Histórico unido neste navegador. A conta permaneceu igual.");
+      limpar();informar(aceito?"Cópia unida neste navegador e na conta.":destino==="conta"?"Cópia salva na conta. O navegador permaneceu igual.":"Histórico unido neste navegador. A conta permaneceu igual.");
     });
   }
   return <details className="bloco" onToggle={e=>{if(!e.currentTarget.open&&!ocupado)limpar()}}>
-    <summary>Cópia manual na nuvem</summary>
+    <summary>Progresso na nuvem</summary>
+    {automatico && <p role="status">{automatico} <button type="button" className="botao" onClick={parar}>Desativar</button></p>}
     <p>Compare as respostas, favoritas e notas deste navegador com a sua conta. Só enviamos esses dados se você confirmar. Evite informações pessoais ou de pacientes.</p>
     <p>Leituras, filtros e sessões ficam neste aparelho. Se o navegador for compartilhado, confira se o histórico é seu.</p>
     {ocupado && <p role="status">Aguarde…</p>}
@@ -146,6 +217,7 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
         <label><input type="radio" name="preferencia-nuvem" checked={prioridade==="conta"} onChange={()=>preferir("conta")}/> Manter a da conta</label>
       </fieldset>}
       <p>Ao unir, as favoritas e notas excluídas em um aparelho podem reaparecer.</p>
+      {destino==="conta" && <label><input type="checkbox" checked={aceito} onChange={e=>aceitar(e.target.checked)}/> Unir também neste navegador e salvar automaticamente as próximas respostas, favoritas e notas desta aba até recarregar ou sair.</label>}
       {destino ? <p><button className="botao" type="button" onClick={confirmar}>
         {destino==="conta"?"Confirmar envio para a conta":"Confirmar união no navegador"}
       </button></p> : <p>

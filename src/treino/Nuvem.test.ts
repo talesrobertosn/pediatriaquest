@@ -1,6 +1,6 @@
-import {describe,expect,test} from "vitest";
+import {describe,expect,test,vi} from "vitest";
 import {createClient} from "@supabase/supabase-js";
-import {comparar,consultarCopia,gravarCopia} from "./Nuvem";
+import {acompanhar,comparar,consultarCopia,gravarCopia} from "./Nuvem";
 import type {Dados,Questao,Tentativa} from "./tipos";
 
 const usuario=crypto.randomUUID();
@@ -114,4 +114,27 @@ describe("Gravação condicional",()=>{
     await expect(gravarCopia({...props,dados:{...dados,favoritas:["ausente"]}},null)).rejects.toThrow();
     expect(chamadas).toHaveLength(0);
   });
+});
+
+test("envios em sequência usam a última versão e param ao sair",async()=>{
+  vi.stubGlobal("window",new EventTarget());
+  const {props,chamadas}=preparar(corpo=>[{versao:corpo.versao}]);
+  let sair=()=>{};
+  const mock=vi.spyOn(props.cliente.auth,"onAuthStateChange").mockImplementation((fn:any)=>{
+    sair=()=>fn("SIGNED_OUT",null);
+    return {data:{subscription:{unsubscribe(){}}}} as any;
+  });
+  const mudar=(antes:Dados,dados:Dados)=>window.dispatchEvent(new CustomEvent("ped:alteracao",{detail:{antes,dados}}));
+  try{
+    acompanhar(props,versao);
+    const novo={...dados,favoritas:[]};
+    mudar(dados,novo);
+    mudar(novo,dados);
+    await vi.waitFor(()=>expect(chamadas).toHaveLength(2));
+    expect(chamadas[1].url.searchParams.get("versao")).toBe("eq."+chamadas[0].corpo.versao);
+    sair();
+    mudar(dados,novo);
+    await new Promise(resolve=>setTimeout(resolve,10));
+    expect(chamadas).toHaveLength(2);
+  }finally{sair();mock.mockRestore();vi.unstubAllGlobals()}
 });
