@@ -76,6 +76,7 @@ Total: 22 áreas. Estimativa de 250 a 320 temas (equivalente aos 284 do Orto).
 | Neonatologia (área de atuação) | Por ano | Buscar | 3 |
 | Residência R1 (pediatria dentro da prova geral: ENARE, USP, UNIFESP, SUS-SP, Unicamp, UFRJ...) | Milhares (~20% de cada prova) | Muitas públicas | 3 |
 | Residência R3 em áreas pediátricas (FUVEST, Unicamp, ENARE pré-requisito) | Centenas | Públicas em parte | 3 |
+| Residência com pré-requisito em Pediatria e áreas pediátricas: UFG 2018 a 2022, UFCSPA 2024, SES-PE 2026 (16 provas, links na seção 3.1 da pesquisa de provas) | Centenas | **Links conferidos em 21/12/2026**; nada baixado; fora do escopo atual as áreas de nefro, pneumo, onco, endócrino e neuro (Parte 15) | 3 |
 | **Ped Simulados** (autorais, por engenharia reversa) | Ilimitado | Produzir com Claude/Codex + pediatra | Contínua |
 
 **Regra de direito autoral** (herdada do Orto): questão oficial entra com a fonte citada e comentário próprio;
@@ -111,6 +112,51 @@ neonatologia: Cloherty & Stark, Avery, Fanaroff & Martin.
 8. **Flashcards**: fábrica automática a partir dos comentários + "dose relâmpago" e "calendário" gerados pelo motor.
 9. **Escalas e calculadoras**: JSON + testes-gabarito escritos pela pediatra antes do código.
 10. **Validação**: `validar_acervo.py` com a taxonomia do Ped; testes das calculadoras; prints.
+
+### 7.5.1 Importação em lote de provas públicas (proposta, a partir do roteiro que o ChatGPT escreveu)
+
+O ChatGPT devolveu, junto com os links, um roteiro para importar uma lista grande de provas (ele fala em 148 PDFs
+e uma planilha de metadados). O roteiro é bom e casa com a linha de produção acima. Fica registrado aqui como
+ideia para a fase de construção; **nada disso roda agora**.
+
+**As 14 regras do roteiro, já adaptadas ao Ped:**
+
+1. Baixar os PDFs e registrar cada falha (link quebrado, arquivo vazio, PDF sem texto).
+2. Guardar o original intacto e o endereço de origem. No Ped: em `~/PedQuestoes-Biblioteca/provas/`, nunca no
+   git.
+3. Reconhecer o tipo de cada documento: caderno, gabarito preliminar, gabarito definitivo, resposta esperada da
+   discursiva, comentário oficial, checklist de prova prática.
+4. Casar cada questão com o gabarito certo, respeitando ano, instituição, grupo, especialidade e versão da prova.
+5. Preferir sempre o gabarito definitivo e as suas republicações.
+6. Marcar questão anulada e troca de resposta entre o gabarito preliminar e o definitivo.
+7. Extrair imagens, gráficos, radiografias e tabelas, cada uma presa à sua questão.
+8. Deixar de fora questão só de medicina de adulto (comum em cadernos de pré-requisito).
+9. Achar duplicatas por texto e por sentido, inclusive entre provas de áreas diferentes do mesmo concurso.
+10. Guardar comentário oficial em campo separado do comentário feito por IA.
+11. Não inventar resposta, alternativa nem enunciado que falte: o que falta vai para o relatório.
+12. Não importar nome, nota nem dado pessoal de candidato (listas de resultado ficam de fora).
+13. Gerar um relatório de validação antes de publicar.
+14. Conferir a permissão de reprodução de cada fonte.
+
+**Campos por questão pedidos pelo roteiro:** instituição, banca, ano, tipo de prova, especialidade,
+subespecialidade, tema, subtema, enunciado, alternativas, resposta correta, comentário oficial, resposta
+esperada, imagens, número original, página do PDF, endereço de origem, status de anulação, status de revisão e
+status de autorização de reprodução.
+
+**O que isso acrescenta ao que o Orto já faz (proposta):**
+
+- **Três campos novos** no registro da questão: `banca` (separada da instituição: FundMed aplica a prova da
+  UFCSPA, UPENET a da SES-PE), `pagina_pdf` e `autorizacao` (não conferida, liberada com fonte, só reescrita
+  como Ped Simulado, proibida).
+- **Trava de publicação por autorização:** questão com `autorizacao` não conferida não sai do rascunho. É a
+  regra 14 virando trava, do mesmo jeito que a revisão da pediatra já é.
+- **Casos difíceis já conhecidos:** caderno com várias provas no mesmo PDF (FundMed) e gabarito com vários
+  grupos no mesmo PDF (SES-PE). O importador precisa aceitar um intervalo de páginas por prova e um grupo por
+  gabarito, lidos da planilha.
+- **Filtro de adulto com revisão humana:** a regra 8 erra nas bordas (adolescente, gestante, doença do adulto
+  que começa na infância). Proposta: a IA separa, e a pediatra olha a lista do que foi excluído.
+- **Comentário oficial nunca vai ao ar copiado.** O campo existe para consulta interna e para a pediatra;
+  ao aluno vai o comentário próprio (regra de direito autoral da seção 7.3).
 
 ## 7.6 Metas de volume (proposta)
 

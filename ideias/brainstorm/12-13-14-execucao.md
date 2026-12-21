@@ -116,7 +116,14 @@ Sua tarefa agora: <tarefa>. Entregue: o PR, a lista do que mudou, o que testou e
    `pedquestoes.com` (proposta: sim, só redirecionando); (d) reservar o Instagram `@pedquestoes`.
 6. Fechar o **acordo com a pediatra** (papel, entregas, remuneração, nome no site).
 7. Decidir se procura a **SBP** para parceria antes ou depois do lançamento.
-8. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.
+8. **Áreas pediátricas além do plano** (novo em 21/12/2026): os links que o ChatGPT trouxe incluem nefrologia,
+   pneumologia, oncologia, endocrinologia e neurologia pediátricas (Parte 7.3). Proposta: guardar os links e as
+   provas na biblioteca desde já, mas não lançar essas áreas; elas entram depois de TEP, Neonatologia, UTI e
+   Emergência, se houver procura.
+9. **Permissão de uso das provas de residência** (novo em 21/12/2026): decidir quem confere o edital ou o aviso
+   de cada banca antes de qualquer questão ir ao ar. Proposta: campo de autorização por questão e trava de
+   publicação (Parte 7.5.1).
+10. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.
 
 # Apêndice A · Glossário rápido
 
