@@ -51,7 +51,11 @@ rede social. Não guarda dado de paciente.
 
 - Nome: **Ped Questões** (grafia alternativa aceita: PedQuestões). Fala: "Péd Questões".
 - Assinatura: "Questões de pediatria comentadas e ferramentas de plantão."
-- Domínio: `pedquestoes.com.br` (checar no registro.br) e `pedquestoes.com` se disponível, redirecionando.
+- Domínio: **`pedquestoes.com.br`** (definido pelo Tales em 21/12/2026: "O site será pedquestoes.com.br"). Na
+  consulta pública de 21/12/2026 ele aparecia sem registro, mas só fica garantido quando o Tales registrar no
+  registro.br (Fase 0). Proposta: registrar também `pedquestoes.com`, redirecionando (Parte 15).
+- Nome do repositório de ideias: `pediatriaquest` ("Pediatria Quest" é o nome de trabalho; a marca e o endereço
+  usam "Ped Questões").
 - Instagram: `@pedquestoes` (checar).
 - Ligação com o Orto: rodapé discreto "Da mesma casa do Orto Questões"; a coruja do Orto aparece como figurante
   "prima" no Ped. Pacote combinado com desconto para quem assina os dois (Parte 10).

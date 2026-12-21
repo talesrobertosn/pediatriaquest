@@ -21,6 +21,12 @@
 - Decisões em aberto do Tales: `ideias/brainstorm/12-13-14-execucao.md`, Parte 15. Não decidir por ele o que
   está lá; propor e registrar.
 
+## Endereço do site
+
+O site será **`pedquestoes.com.br`** (Tales, 21/12/2026). Usar sempre esse endereço nas ideias, nos textos e nos
+exemplos. O domínio ainda não foi registrado: registrar é ação do Tales, e nenhum agente registra, configura DNS
+ou publica nada nesta fase.
+
 ## Origem
 
 Este projeto nasce do Orto Questões (`talesrobertosn/ortoquestoes`), cujo código, regras de conteúdo

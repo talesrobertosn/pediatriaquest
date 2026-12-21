@@ -109,7 +109,11 @@ Sua tarefa agora: <tarefa>. Entregue: o PR, a lista do que mudou, o que testou e
    rascunho x proibida).
 3. Aprovar a **arquitetura B** (mesmo código, banco separado).
 4. Aprovar **preços** e a tabela grátis x assinante.
-5. Escolher o **nome final e registrar o domínio** e o Instagram.
+5. ~~Escolher o endereço do site.~~ **Definido pelo Tales em 21/12/2026: `pedquestoes.com.br`.** Continuam com o
+   Tales: (a) **registrar** o domínio no registro.br (proposta: já, sem esperar a Fase 0, porque o registro é
+   barato e o nome estava livre na consulta de 21/12/2026); (b) confirmar que o nome da marca é "Ped Questões"
+   (o repositório se chama `pediatriaquest`, nome de trabalho); (c) decidir se registra também
+   `pedquestoes.com` (proposta: sim, só redirecionando); (d) reservar o Instagram `@pedquestoes`.
 6. Fechar o **acordo com a pediatra** (papel, entregas, remuneração, nome no site).
 7. Decidir se procura a **SBP** para parceria antes ou depois do lançamento.
 8. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.

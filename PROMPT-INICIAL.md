@@ -7,7 +7,7 @@ Você vai trabalhar no projeto Pediatria Quest (Ped Questões), repositório tal
 É o irmão de pediatria do Orto Questões: banco de questões comentadas para o TEP e as provas de área de atuação
 (Neonatologia, UTI e Emergência pediátricas), com ferramentas de plantão (calculadoras de dose, escalas,
 vacinas, curvas de crescimento) e arte em desenho animado de TV infantil com a Turma (Pepê, o bebê; Gigi, a
-girafa; Tatá, o tatu-bola).
+girafa; Tatá, o tatu-bola). O site será pedquestoes.com.br.
 
 FASE ATUAL: SÓ IDEIAS. Não construa o site, não escreva código de produto, não crie Supabase, não publique
 nada. Seu trabalho é pensar, pesquisar, escrever e desenhar ideias e deixar tudo em PR em rascunho neste
@@ -38,4 +38,4 @@ Pedido de hoje: <escreva aqui o que quer pensar, por exemplo "aprofundar a pági
 - Pensar a tela e o fluxo completo dos casos discursivos (o diferencial do TEP).
 - Pensar o jogo "Plantão Maluco" em detalhe.
 - Rodar o prompt do ChatGPT para achar as provas de 2020 a 2026 e registrar o que for achado.
-- Responder às decisões em aberto da Parte 15 (preço, domínio, arquitetura, pediatra, SBP).
+- Responder às decisões em aberto da Parte 15 (preço, registro do domínio, arquitetura, pediatra, SBP).
