@@ -9,6 +9,16 @@ const projetos = [
   { projeto: "FlatNineOrg/medilab-pediatric-growth-calc", endereco: "https://github.com/FlatNineOrg/medilab-pediatric-growth-calc", licenca: "MIT", direito: "Copyright (c) 2026 Mike Rubini" }
 ];
 
+// Modelos e bibliotecas do Atlas 3D (texto completo das licenças em public/atlas3d/v1/LICENCAS.md).
+const atlas = [
+  { projeto: "BodyParts3D", endereco: "https://lifesciencedb.jp/bp3d/", licenca: "CC BY-SA 2.1 Japão", direito: "© The Database Center for Life Science (DBCLS). Mitsuhashi N. et al., Nucleic Acids Research 37 (2009): D782-D785" },
+  { projeto: "Z-Anatomy", endereco: "https://www.z-anatomy.com/", licenca: "CC BY-SA 4.0", direito: "Modelos, áreas de origem e inserção, regiões e nomes da Terminologia Anatômica 2" },
+  { projeto: "Anatomy Atlas 3D (Grypa-JJ)", endereco: "https://github.com/Grypa-JJ/anatomy-atlas-3d", licenca: "Modelos em CC BY-SA; catálogos em MIT", direito: "© Grypa-JJ. Pacote dos modelos, versão 0.1.3" },
+  { projeto: "Human Reference Atlas (HuBMAP)", endereco: "https://github.com/hubmapconsortium/ccf-releases", licenca: "CC BY 4.0", direito: "CCF 3D Reference Object Library v1.2: útero, colo, ovários e tubas" },
+  { projeto: "three.js", endereco: "https://github.com/mrdoob/three.js", licenca: "MIT", direito: "Copyright © 2010-2024 three.js authors" },
+  { projeto: "Draco", endereco: "https://github.com/google/draco", licenca: "Apache-2.0", direito: "© Google. Decodificador dos modelos" }
+];
+
 export const Creditos = () => (
   <div className="pagina estreita">
     <h1>Créditos</h1>
@@ -24,6 +34,22 @@ export const Creditos = () => (
         </li>
       ))}
     </ul>
+    <section className="bloco">
+      <h2>Atlas 3D de anatomia</h2>
+      <p>
+        O atlas veio do Orto Questões. Os modelos não são do Ped Questões: seguem as licenças abaixo e continuam sob CC BY-SA, sem alteração de forma. Os textos das fichas são do Orto Questões, com fatos conferidos no Netter Atlas de Anatomia Ortopédica, 2ª ed., e no Netter Atlas of Human Anatomy, 6ª ed. Material educativo, com anatomia de adulto.{" "}
+        <a href="./atlas3d/v1/LICENCAS.md" rel="noreferrer">Ler o texto completo das licenças dos modelos</a>.
+      </p>
+      <ul className="creditos">
+        {atlas.map((p) => (
+          <li key={p.projeto}>
+            <a href={p.endereco} rel="noreferrer">{p.projeto}</a>
+            <span>{p.licenca}</span>
+            <span>{p.direito}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
     <section className="bloco">
       <h2>Dados de referência</h2>
       <p>

@@ -49,6 +49,7 @@ export const GRUPOS: Grupo[] = [
     itens: [
       { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "menu-2", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
       { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-3", chaves: "historico sessoes continuar retomar resultado" },
+      { destino: "/atlas", rotulo: "Atlas 3D", texto: "Gire o corpo e toque para ver o nome.", icone: "plantao", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
       { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "menu-4", trecho: true, chaves: "questao do dia diaria hoje" },
     ],
   },
@@ -113,7 +114,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = ["", "treinar", "sessao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conquistas", "resumos", "calculadoras", "emergencia", "vacinas", "sobre", "creditos", "menu"];
+  "minha-pagina", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "vacinas", "sobre", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {
