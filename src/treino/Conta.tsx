@@ -6,6 +6,9 @@ const Painel = lazy(() => import("./PainelConta"));
 
 export function Conta() {
   if (!__CONTA_PED__) return null;
+  // Convite visual para o piloto. O Supabase continua responsável pela autenticação.
+  const params = new URLSearchParams(location.search);
+  if (params.get("equipe") !== "1" && params.get("ped_login") !== "1") return null;
   return <Suspense fallback={<p>Carregando conta…</p>}>
     <Painel {...__CONTA_PED__}/>
   </Suspense>;

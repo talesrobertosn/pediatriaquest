@@ -11,7 +11,7 @@ function iniciar(url:string, chave:string) {
   const params = new URLSearchParams(location.search);
   if (params.get("ped_login")==="1") {
     const code = params.get("code");
-    history.replaceState(null, "", location.pathname+"#/minha-pagina");
+    history.replaceState(null, "", location.pathname+"?equipe=1#/minha-pagina");
     entrada = code ? cliente.auth.exchangeCodeForSession(code).then(r=>!r.error,()=>false) : Promise.resolve(false);
   }
   return cliente;
@@ -46,17 +46,18 @@ export default function PainelConta({url,chave}:{url:string;chave:string}) {
         }});
       if (error) throw error;
       editar("");
-      avisar(conta?"Você saiu neste dispositivo.":"Confira seu e-mail e abra o link neste navegador.");
+      avisar(conta?"Você saiu neste dispositivo.":"Se o e-mail pertencer à equipe, abra o link recebido neste navegador.");
     } catch {
       avisar(conta?"Não foi possível sair. Tente novamente.":"Não foi possível enviar o link. Confira o e-mail e tente novamente em alguns minutos.");
     } finally { aguardar(false) }
   }
   return <section className="mp-avanco mp-conta">
     <h2>Conta Ped Questões</h2>
+    <p><strong>Teste exclusivo da equipe.</strong> O login para alunos ainda não está disponível. Você pode continuar estudando sem entrar.</p>
     <p>O histórico e as anotações continuam salvos apenas neste navegador, mesmo depois de sair.</p>
     {conta===undefined ? <p>Verificando acesso…</p> :
       <form onSubmit={e=>{e.preventDefault();void acessar()}}>
-        {conta ? <strong>{conta}</strong> : <label>E-mail para entrar ou criar conta
+        {conta ? <strong>{conta}</strong> : <label>E-mail da equipe
           <input required type="email" autoComplete="email" value={email} onChange={e=>editar(e.target.value)}/>
         </label>}
         <button className="botao" disabled={ocupado}>{ocupado?"Aguarde…":conta?"Sair neste dispositivo":"Receber link de acesso"}</button>
