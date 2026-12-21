@@ -29,7 +29,6 @@ function textosDoPasso(passo: PassoPerfil, situacao: string): { titulo: string; 
     case 'servico':
       if (situacao === 'estudante') return { titulo: 'Qual é a sua faculdade?', apoio: 'Assim a gente sabe de onde vêm os estudantes que treinam aqui.' }
       if (situacao === 'outro') return { titulo: 'Onde você trabalha?', apoio: 'O hospital, a clínica ou a instituição.' }
-      if (situacao === 'mao') return { titulo: 'Onde você faz a residência de mão?', apoio: 'No ranking, você pode aparecer junto com o seu serviço.' }
       return { titulo: 'Onde você faz residência?', apoio: 'No ranking, você pode aparecer junto com o seu serviço.' }
     case 'nome': return { titulo: 'Como você quer aparecer?', apoio: 'É o nome do seu crachá e dos e-mails. Opcional: dá para pular.' }
     case 'local': return { titulo: 'De que estado você é?', apoio: 'Último passo. A cidade é opcional.' }
@@ -126,8 +125,8 @@ export default function CompletarPerfil() {
     const agora = new Date().toISOString()
     if (passo === 'etapa') {
       const dados: Record<string, unknown> = { situacao, ano_residencia: situacao === 'residente' ? ano : null }
-      // Ortopedista atua em vários serviços: não perguntamos onde.
-      if (situacao === 'ortopedista' && String(meta.servico ?? '').trim().length < 2) dados.servico = SERVICO_VARIOS
+      // Quem já tem o título atua em vários serviços: não perguntamos onde.
+      if (situacao === 'especialista' && String(meta.servico ?? '').trim().length < 2) dados.servico = SERVICO_VARIOS
       void gravar(dados)
     } else if (passo === 'provas') void gravar({ provas_interesse: provas, perfil_estudo_em: agora, perfil_estudo_perguntado: true })
     else if (passo === 'servico') void gravar({ servico: servico.trim() })

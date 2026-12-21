@@ -79,6 +79,8 @@ export interface Especialidade {
   nomePartes: readonly [string, string]
   /** A área médica, em minúsculas, para frases ("questões de pediatria"). */
   area: string
+  /** Quem já tem o título, em minúsculas, para rótulos do perfil ("pediatra"). */
+  profissional: string
   descricao: string
   /** Endereço público, com a barra no fim. */
   url: string

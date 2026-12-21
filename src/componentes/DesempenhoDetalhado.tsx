@@ -4,6 +4,7 @@ import type { RegistroQuestao } from '../estado/revisao'
 import { calcularStreak } from '../estado/streak'
 import { lerProvas, rotuloProva, type ProvaInteresse } from '../conta/perfilEstudo'
 import { href } from '../util/rotas'
+import { ESPECIALIDADE } from '../especialidade'
 import { Icone } from './Icone'
 import { GraficoColunas, GraficoLinha, Medidor } from './GraficosDesempenho'
 import { FUSO_DIA, chaveDoDia, diaDaSemana, hojeBR, inicioDaChave, somarDias } from '../util/dia'
@@ -15,16 +16,12 @@ const pctDe = (parte: number, todo: number) => (todo ? Math.round((100 * parte) 
 const n = (v: number) => v.toLocaleString('pt-BR')
 const dataCurta = (em: number) => new Date(em).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: FUSO_DIA })
 
-/** Provas de preparação que contam tanto para o TEOT quanto para o TARO (origem a confirmar e CET-PR). */
-const PROVAS_GERAIS = ['Ortopedia', 'CET-PR']
-
-/** Grupos de prova do acervo, com o que cada prova de interesse do perfil inclui. */
-const GRUPOS: Array<{ id: string; rotulo: string; interesse: ProvaInteresse[]; pertence: (prova: string, area?: string) => boolean }> = [
-  { id: 'taro', rotulo: 'TARO', interesse: ['taro'], pertence: (p, a) => !a && (p === 'TARO' || PROVAS_GERAIS.includes(p)) },
-  { id: 'teot', rotulo: 'TEOT', interesse: ['teot'], pertence: (p, a) => !a && (p === 'TEOT' || PROVAS_GERAIS.includes(p)) },
-  { id: 'mao', rotulo: 'Cirurgia da mão', interesse: ['mao'], pertence: (_p, a) => a === 'mao' },
-  { id: 'r4', rotulo: 'R4, fellowship e outras provas', interesse: ['r4'], pertence: (p, a) => a === 'coluna' || a === 'enare' || a === 'quadril' || (!a && !['TARO', 'TEOT', ...PROVAS_GERAIS].includes(p)) },
-]
+/**
+ * Grupos de prova do acervo, um por prova da especialidade (especialidade/ped.ts): a questão entra no grupo da
+ * categoria dela (campo `ar` do índice; sem o campo, é a categoria base). O interesse do perfil usa o mesmo id.
+ */
+const GRUPOS: Array<{ id: string; rotulo: string; interesse: ProvaInteresse[]; pertence: (prova: string, area?: string) => boolean }> =
+  ESPECIALIDADE.provas.map((p) => ({ id: p.id, rotulo: p.curto, interesse: [p.id], pertence: (_prova: string, a?: string) => (a ?? 'base') === p.id }))
 
 /**
  * Estatísticas a mais no desempenho: evolução semanal, resultado por prova

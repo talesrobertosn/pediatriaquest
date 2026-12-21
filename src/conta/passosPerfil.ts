@@ -2,8 +2,10 @@
  * Arquivo leve (sem a lista de provas com textos): o App consulta estes passos em toda
  * página para saber se monta o crachá do perfil. perfilEstudo.ts o reexporta.
  */
+import { ESPECIALIDADE } from '../especialidade'
+
 /** Os valores de prova que existem (os mesmos de PROVAS em perfilEstudo.ts; o teste confere). */
-export const VALORES_PROVA = ['taro', 'teot', 'mao', 'titulo_mao', 'coluna', 'sbq', 'r4', 'atualizacao']
+export const VALORES_PROVA: string[] = [...ESPECIALIDADE.provas.map((p) => p.id), 'atualizacao']
 /** O que gravamos quando a pessoa atende em vários lugares, sem um serviço principal. */
 export const SERVICO_VARIOS = 'Vários serviços'
 
@@ -17,7 +19,7 @@ const temProva = (valor: unknown) => {
  * senha, e ao entrar aparece no topo uma caixa bonita que pede, aos poucos, o que falta).
  * Uma pergunta por vez, na ordem em que ela mais ajuda: a etapa (com o ano de quem é
  * residente), as provas, onde faz residência ou estuda, o nome e o estado.
- * O ortopedista não responde onde trabalha: ele atua em vários serviços, e isso é
+ * Quem já tem o título não responde onde trabalha: atua em vários serviços, e isso é
  * gravado sozinho. O nome é opcional: quem pula não é perguntado de novo.
  */
 export type PassoPerfil = 'etapa' | 'provas' | 'servico' | 'nome' | 'local'
@@ -34,7 +36,7 @@ export function passosPerfil(meta: Record<string, unknown> | undefined | null): 
     { passo: 'etapa', feito: !!situacao && (situacao !== 'residente' || !!m.ano_residencia) },
     { passo: 'provas', feito: temProva(m.provas_interesse) },
   ]
-  if (situacao !== 'ortopedista') lista.push({ passo: 'servico', feito: texto(m.servico ?? m.residencia).length >= 2 })
+  if (situacao !== 'especialista') lista.push({ passo: 'servico', feito: texto(m.servico ?? m.residencia).length >= 2 })
   lista.push({ passo: 'nome', feito: texto(m.nome).length >= 2 || pulados.includes('nome') })
   lista.push({ passo: 'local', feito: !!texto(m.uf) })
   return lista.map((p) => ({ ...p, opcional: PASSOS_OPCIONAIS.includes(p.passo) }))

@@ -11,6 +11,7 @@ export const PED: Especialidade = {
   nome: 'Ped Questões',
   nomePartes: ['Ped', 'Questões'],
   area: 'pediatria',
+  profissional: 'pediatra',
   descricao:
     'Banco de questões de pediatria em preparação: provas anteriores organizadas por assunto, com comentário em cada alternativa e revisão no dia certo.',
   url: 'https://pedquestoes.com.br/',
