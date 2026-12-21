@@ -1,0 +1,160 @@
+/*
+ * Navegação do site: cabeçalho, barra de baixo do celular e rodapé num só lugar, na estrutura do Orto Questões
+ * (marca, destinos com o marcador na linha do topo, pílula do Menu; abas no celular; rodapé em colunas), com as
+ * cores e as fontes do Ped. Este arquivo vem depois de estilo.css e casa.css e vale sobre as regras antigas deles.
+ */
+:root { --nav-verde: var(--ped-marca-forte); --nav-verde-veu: var(--ped-marca-veu); --nav-verde-tinta: #0C544D; --altura-nav-mobile: 3.4rem; }
+:root[data-tema="escuro"] { --nav-verde-tinta: #B4F0E7; }
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Cabeçalho -------------------------------------------------- */
+.cabecalho { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--ped-traco);
+  background: color-mix(in srgb, var(--ped-cartao) 92%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+.cabecalho .cabecalho__interno { display: flex; align-items: center; gap: 1.25rem; min-height: 64px; }
+.cabecalho .cabecalho__marca { flex: 0 0 auto; border-radius: 10px; }
+.cabecalho .cabecalho__marca img { width: 168px; max-width: 46vw; }
+.cabecalho__nav { display: flex; align-items: stretch; align-self: stretch; margin-inline: auto; }
+.cabecalho .cabecalho__acoes { display: flex; align-items: center; gap: 0.4rem; margin-left: 0; }
+
+/* Link do topo: texto calmo; a página atual ganha cor, peso e o marcador verde encostado na linha do cabeçalho. */
+.nav-link { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 0.7rem; border-radius: 10px;
+  color: var(--ped-texto-2); text-decoration: none; white-space: nowrap; font: 600 0.9rem var(--fonte-texto); touch-action: manipulation;
+  transition: color 0.22s, background-color 0.22s, transform 0.15s; }
+.nav-link:hover, .nav-link:focus-visible { color: var(--ped-texto); }
+.cabecalho__nav-principal .nav-link { min-height: 100%; border-radius: 0; }
+.cabecalho__nav-principal .nav-link::after { content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--ped-traco); opacity: 0; transform: scaleX(0.6); transition: opacity 0.22s, transform 0.22s; }
+.cabecalho__nav-principal .nav-link:hover::after { opacity: 1; transform: scaleX(1); }
+.cabecalho__nav-principal .nav-link[aria-current="page"] { color: var(--ped-texto); font-weight: 700; }
+.cabecalho__nav-principal .nav-link[aria-current="page"]::after { background: var(--ped-marca); opacity: 1; transform: scaleX(1); }
+.cabecalho__nav-principal .nav-link:focus-visible { outline: 2px solid var(--nav-verde); outline-offset: -6px; border-radius: 10px; }
+/* Quem acompanha o estudo espia por cima do link da página atual. */
+.nav-link__guia { position: absolute; left: 50%; top: 0; width: 27px; height: 19px; overflow: hidden; transform: translateX(-50%); line-height: 0; pointer-events: none; }
+.nav-link__guia .personagem { width: 27px; height: 27px; }
+
+/* Menu: separado dos destinos por um traço fino; pílula clara com o ícone num disco verde. */
+.nav-link--menu { isolation: isolate; gap: 0.42rem; margin-left: 0.5rem; padding-inline: 0.5rem 1.05rem; border: 0; background: none; font-weight: 700; color: var(--nav-verde); cursor: pointer; }
+.nav-link--menu::before { content: ""; position: absolute; left: -0.5rem; top: 50%; width: 1px; height: 1.25rem; background: var(--ped-traco); transform: translateY(-50%); }
+.cabecalho__nav-principal .nav-link--menu::after { left: 0.25rem; right: 0.25rem; top: 50%; bottom: auto; height: 2.1rem; z-index: -1; border-radius: 999px; opacity: 1; transform: translateY(-50%);
+  background: var(--ped-cartao); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-verde) 30%, var(--ped-traco)), 0 1px 2px color-mix(in srgb, var(--ped-texto) 8%, transparent);
+  transition: box-shadow 0.22s, background-color 0.22s, transform 0.22s; }
+.nav-link--menu__disco { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--nav-verde); color: var(--ped-cartao);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--nav-verde) 35%, transparent); transition: background-color 0.22s, transform 0.22s; }
+.cabecalho__nav-principal .nav-link--menu:hover, .nav-link--menu[aria-expanded="true"] { color: var(--nav-verde-tinta); }
+.cabecalho__nav-principal .nav-link--menu:hover::after, .cabecalho__nav-principal .nav-link--menu[aria-expanded="true"]::after { opacity: 1; transform: translateY(calc(-50% - 1px));
+  background: var(--nav-verde-veu); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-verde) 55%, transparent), 0 4px 12px color-mix(in srgb, var(--nav-verde) 16%, transparent); }
+.cabecalho__nav-principal .nav-link--menu:hover .nav-link--menu__disco, .nav-link--menu[aria-expanded="true"] .nav-link--menu__disco { background: var(--nav-verde-tinta); transform: translateY(-1px) rotate(-8deg); }
+
+/* Selo "em teste": etiqueta pequena ao lado do nome; na barra do celular, um ponto no canto do ícone. */
+.selo-beta { display: inline-block; padding: 0.1rem 0.34rem 0.05rem; border-radius: 6px; background: var(--ped-aviso-fundo); color: var(--ped-aviso-texto);
+  font: 700 0.62rem/1.3 var(--fonte-texto); letter-spacing: 0.06em; text-transform: uppercase; }
+.selo-beta--ponto { position: absolute; top: 1px; right: calc(50% - 1.05rem); width: 0.5rem; height: 0.5rem; padding: 0; border-radius: 50%; background: var(--ped-sol); box-shadow: 0 0 0 2px var(--ped-cartao); }
+
+.cabecalho .preferencias button { width: 36px; height: 36px; }
+@media (min-width: 40.0625rem) { body { padding-bottom: 0; } }
+@media (max-width: 68rem) {
+  .cabecalho .cabecalho__interno { gap: 0.75rem; }
+  .cabecalho__nav-principal .nav-link:not(.nav-link--menu) { padding-inline: 0.5rem; }
+  .cabecalho__nav-principal .nav-link:not(.nav-link--menu)::after { left: 0.5rem; right: 0.5rem; }
+  .nav-link .selo-beta { display: none; }
+}
+@media (max-width: 60rem) {
+  .nav-link--secundario { display: none; }
+  .cabecalho .cabecalho__marca img { width: 150px; }
+}
+/* No celular os destinos descem para a barra de baixo; em cima ficam a marca e as preferências. */
+@media (max-width: 40rem) {
+  .cabecalho .cabecalho__interno { min-height: 56px; }
+  .cabecalho__nav-principal { display: none; }
+  .cabecalho .cabecalho__acoes { margin-left: auto; }
+}
+
+/* ---------- Barra de baixo (celular) ----------------------------------- */
+.navegacao-mobile { display: none; }
+@media (max-width: 40rem) {
+  :root { --mola: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  body { padding-bottom: calc(var(--altura-nav-mobile) + env(safe-area-inset-bottom)); }
+  .navegacao-mobile { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: stretch;
+    padding: 0 max(0.25rem, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(0.25rem, env(safe-area-inset-left));
+    background: var(--ped-cartao); box-shadow: 0 -0.5px 0 color-mix(in srgb, var(--ped-texto) 16%, transparent), 0 -8px 24px color-mix(in srgb, var(--ped-texto) 7%, transparent); }
+  /* O fundo continua para baixo da tela: quando a barra de endereço encolhe, a página não aparece por baixo do menu. */
+  .navegacao-mobile::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12rem; background: var(--ped-cartao); pointer-events: none; }
+  .navegacao-mobile > a, .navegacao-mobile__menu { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    height: var(--altura-nav-mobile); padding: 0 1px; border: 0; background: none; color: var(--ped-texto-2); text-decoration: none; font: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; touch-action: manipulation; transition: color 0.2s ease; }
+  .navegacao-mobile__rotulo { font-size: clamp(0.56rem, 2.6vw, 0.68rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
+  /* A pílula fica sempre atrás do ícone, encolhida e invisível; na página atual ela cresce com mola. */
+  .navegacao-mobile__icone { position: relative; display: grid; place-items: center; width: min(3rem, 100%); height: 1.75rem; border-radius: 999px; isolation: isolate;
+    transition: transform 0.35s var(--mola), color 0.2s ease; }
+  .navegacao-mobile__icone::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--nav-verde-veu); opacity: 0; transform: scale(0.55);
+    transition: opacity 0.22s ease, transform 0.4s var(--mola); }
+  .navegacao-mobile__icone .personagem { width: 30px; height: 30px; margin-top: -4px; }
+  .navegacao-mobile > a:active .navegacao-mobile__icone, .navegacao-mobile__menu:active .navegacao-mobile__icone { transform: scale(0.86); transition-duration: 0.08s; }
+  /* Menu: o mesmo disco verde da pílula do topo. */
+  .navegacao-mobile__menu { color: var(--nav-verde); }
+  .navegacao-mobile__menu .navegacao-mobile__icone { width: 1.75rem; color: var(--ped-cartao); }
+  .navegacao-mobile__menu .navegacao-mobile__icone::before { inset: 0.12rem; opacity: 1; transform: none; background: var(--nav-verde); box-shadow: 0 2px 6px color-mix(in srgb, var(--nav-verde) 30%, transparent); }
+  .navegacao-mobile__menu[aria-expanded="true"] .navegacao-mobile__icone::before { background: var(--nav-verde-tinta); }
+  .navegacao-mobile__menu .navegacao-mobile__rotulo { font-weight: 700; }
+  /* Página atual: pílula verde atrás do ícone, nome em negrito e o marcador na borda de cima. */
+  .navegacao-mobile [aria-current="page"] { color: var(--nav-verde); }
+  .navegacao-mobile [aria-current="page"] .navegacao-mobile__rotulo { font-weight: 700; }
+  .navegacao-mobile [aria-current="page"] .navegacao-mobile__icone::before { opacity: 1; transform: none; }
+  .navegacao-mobile [aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 50%; width: 1.25rem; height: 2.5px; transform: translateX(-50%);
+    border-radius: 0 0 3px 3px; background: var(--ped-marca); animation: nav-marcador 0.4s var(--mola); }
+  .navegacao-mobile > a:focus-visible, .navegacao-mobile__menu:focus-visible { outline: 2px solid var(--nav-verde); outline-offset: -3px; border-radius: 10px; }
+  html { scroll-padding: calc(56px + 0.75rem) 0 calc(var(--altura-nav-mobile) + env(safe-area-inset-bottom) + 0.75rem); }
+}
+@keyframes nav-marcador { from { width: 0; opacity: 0; } }
+html { scroll-padding-top: calc(64px + 0.75rem); }
+
+/* ---------- Rodapé ----------------------------------------------------- */
+.rodape { padding: 2.5rem 0 1.25rem; background: var(--ped-cartao-2); border-top: 1px solid var(--ped-traco); color: var(--ped-texto-2); font-size: 0.9375rem; }
+.rodape .rodape-dentro { display: block; padding-inline: 20px; }
+/* Marca à esquerda, três colunas curtas à direita. */
+.rodape-grade { display: grid; grid-template-columns: minmax(15rem, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+.rodape-marca { display: grid; align-content: start; justify-items: start; gap: 0.6rem; }
+.rodape-marca__logo { position: relative; display: block; margin: -6px 0 0 -6px; }
+.rodape-marca__logo img { display: block; width: 150px; height: auto; }
+.rodape-marca__logo .letras-noite { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .24s;
+  clip-path: polygon(25.8% 28%,94.2% 28%,94.2% 40%,96% 42%,94% 56%,95% 80%,57% 85%,28% 80%,28% 62%,25.8% 55%);
+  filter: brightness(0) invert(96%) sepia(23%) saturate(420%) hue-rotate(320deg) brightness(108%); }
+[data-tema="escuro"] .rodape-marca__logo .letras-noite { opacity: 1; }
+.rodape-marca p { margin: 0; max-width: 32ch; color: var(--ped-texto-2); line-height: 1.5; text-wrap: pretty; }
+.rodape-marca .rodape-marca__autor { color: var(--ped-texto); font-weight: 600; }
+.rodape-coluna { display: grid; align-content: start; gap: 0.7rem; min-width: 0; }
+.rodape-coluna__titulo { margin: 0; color: var(--ped-texto); font: 700 1.0625rem/1.2 var(--fonte-titulo); }
+.rodape-coluna__links { display: grid; gap: 0.15rem; }
+.rodape-coluna a { width: fit-content; padding: 0.2rem 0; color: var(--ped-texto-2); text-decoration: none; transition: color 0.22s; }
+.rodape-coluna a:hover { color: var(--nav-verde); text-decoration: underline; text-underline-offset: 3px; }
+.rodape-coluna a.rodape-coluna__destaque { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--nav-verde); font-weight: 700; }
+/* Linha de baixo: o aviso de uso, a frase e o nome. */
+.rodape-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--ped-traco); font-size: 0.8125rem; }
+.rodape-base p { margin: 0; max-width: none; }
+.rodape-base__aviso { color: var(--ped-texto); font-weight: 600; }
+.rodape-base__frase { margin-left: auto; color: var(--ped-texto); font-weight: 600; }
+.rodape-base__nome { flex-basis: 100%; color: var(--ped-texto-2); }
+.rodape a:focus-visible { outline: 2px solid var(--nav-verde); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 52rem) {
+  .rodape-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rodape-marca { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  .rodape { padding: 1.75rem 0 1.25rem; }
+  .rodape .rodape-dentro { padding-inline: 16px; }
+  /* Cada grupo vira um bloco de duas colunas: metade da altura, alvo de toque de 40px. */
+  .rodape-grade { grid-template-columns: 1fr; gap: 1.5rem; }
+  .rodape-coluna { gap: 0.25rem; }
+  .rodape-coluna__links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+  .rodape-coluna a { display: inline-flex; align-items: center; min-height: 40px; padding: 0; }
+  .rodape-base { display: grid; justify-content: stretch; margin-top: 1.5rem; }
+  .rodape-base .rodape-base__frase { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link, .nav-link::after, .nav-link--menu__disco, .navegacao-mobile__icone, .navegacao-mobile__icone::before { transition: none !important; }
+  .navegacao-mobile [aria-current="page"]::before { animation: none; }
+  .nav-link--menu:hover .nav-link--menu__disco, .nav-link--menu[aria-expanded="true"] .nav-link--menu__disco { transform: none; }
+}
+[data-pausa="true"] :is(.nav-link, .nav-link::after, .nav-link--menu__disco, .navegacao-mobile__icone, .navegacao-mobile__icone::before) { transition: none; }
+[data-pausa="true"] .navegacao-mobile [aria-current="page"]::before { animation: none; }
