@@ -42,3 +42,7 @@
  .ped-minha nav .objeto{width:32px;height:32px}
  .ped-minha li svg{display:none}
 }
+.mp-conta{margin-block:18px}
+.mp-conta form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-block:12px}
+.mp-conta label{display:grid;gap:5px;flex:1 1 240px;min-width:0}
+.mp-conta input{min-width:0;padding:12px;border-radius:12px;background:var(--ped-cartao);color:inherit;font:inherit;border:1px solid var(--ped-traco)}
