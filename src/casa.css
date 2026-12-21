@@ -58,15 +58,9 @@ a:is(:hover,:focus-visible){color:var(--ped-marca-forte)}
 .passeio{height:clamp(155px,21vw,250px);background:#75563f}
 .beirada{height:85px;margin-bottom:0}
 .paisagem,.chamar{position:absolute;inset:0}
-.paisagem{background:url(./arte/turma/lugares.webp) center 99.5% / max(100%, 72vh) 309% no-repeat;transition:filter .6s}
 .passeio{container-type:size}
-.paisagem{background-size:max(100%,460cqh) 309%}
-[data-lugar=biblioteca] .paisagem{background-position-y:0%}
-[data-lugar=consultorio] .paisagem{background-position-y:49%}
-:is([data-lugar=sala],[data-lugar=estufa],[data-lugar=ceu]) .paisagem{background-image:url(./arte/turma/estacoes.webp)}
-[data-lugar=sala] .paisagem{background-size:max(100%,423cqh) 283%;background-position-y:0}
-[data-lugar=estufa] .paisagem{background-size:max(100%,490cqh) 330%;background-position-y:52%}
-[data-tema=escuro] .paisagem{filter:brightness(.66) saturate(.78)}
+.paisagem{width:100%;height:100%;object-fit:cover;object-position:50% 90%}
+[data-tema=escuro] .caminhante{filter:saturate(.9) brightness(.93)}
 .chamar,.caminhante{background:transparent;border:0;cursor:pointer;padding:0}
 .chamar{width:100%;height:100%}
 .chamar:focus-visible{outline-offset:-5px;outline-color:var(--ped-sol)}
@@ -119,3 +113,16 @@ main{padding:20px 16px}
 @media (prefers-reduced-motion:no-preference) {
   [data-pausa=false] .caminhante:is(:hover,:focus-visible) img{filter:drop-shadow(0 0 4px #ffe8ac)}
 }
+
+.palco .ampliar{display:none}
+@media(max-width:600px){
+.palco .ampliar{display:grid;place-items:center;width:34px;height:34px}
+.palco .quarto-turma.vertical{aspect-ratio:9/16;width:min(100%,42vh);margin:auto}
+.quarto-turma.vertical .ator-gigi{width:35%;left:21%;bottom:22%}
+.quarto-turma.vertical .ator-pepe{width:33%;left:50%;bottom:17%}
+.quarto-turma.vertical .ator-tata{width:34%;left:80%;bottom:19%}
+.quarto-turma.vertical .abajur{left:47%;top:39%;width:12%;height:9%}
+}
+[data-pausa=false] .paisagem{animation:abrir .45s ease-out}
+
+:root[data-tema=escuro] .barra-celular a[aria-current=page]{color:var(--ped-marca-forte)}

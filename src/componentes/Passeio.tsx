@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Personagem, type Quem } from "./Personagem";
 import { amigos, nomes, useTurma } from "./Turma";
 
+const fundos = import.meta.glob("../arte/casa/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const lugares = {
-  sala: "Sala de aula", estufa: "Estufa", ceu: "Observatório",
+  resumos: "Ateliê de resumos",
+  treinar: "Sala de aula", cronograma: "Estufa", desempenho: "Observatório",
   biblioteca: "Biblioteca da turma",
   varanda: "Varanda da casa na árvore",
-  consultorio: "Consultório de brinquedo"
+  calculadoras: "Consultório de brinquedo"
 };
 const movimentos = {
   gigi: ["orelhas", "oculos", "curiosa"],
@@ -87,8 +89,11 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
 export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boolean }) {
   const { guia, pausa } = useTurma();
   const [alvo, chamar] = useState<{ x: number; quem: Quem; pagina: string }>();
-  const lugar = rota === "treinar" ? "sala" : rota === "cronograma" ? "estufa" : rota === "desempenho" ? "ceu" : ["calculadoras", "emergencia", "vacinas"].includes(rota) ? "consultorio" :
-    ["resumos", "creditos"].includes(rota) ? "biblioteca" : "varanda";
+  const lugar = rota === "treinar" || rota === "cronograma" || rota === "desempenho" || rota === "resumos" ? rota :
+    ["calculadoras", "emergencia", "vacinas"].includes(rota) ? "calculadoras" :
+    rota === "creditos" ? "biblioteca" : "varanda";
+  const { escuro } = useTurma();
+  const fundo = fundos[`../arte/casa/${lugar}-${escuro ? "noite" : "dia"}.webp`];
   const destino = alvo?.quem === guia && alvo.pagina === rota ? alvo : undefined;
   // O convidado ocupa a faixa mais próxima ao toque. Os outros dois cedem passagem.
   const fila = amigos.filter(a => a !== guia);
@@ -97,7 +102,7 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
   return <div className={rodape ? "beirada" : "passeio"} data-lugar={lugar}
     role="group" aria-label={rodape ? "Passeio no rodapé" : lugares[lugar]}>
     {!rodape && <>
-      <div className="paisagem" />
+      <img key={fundo} className="paisagem" src={fundo} alt="" />
       {!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
         onClick={e => {
           const caixa = e.currentTarget.getBoundingClientRect();
