@@ -67,7 +67,7 @@ export function ContinuarJornada({ jornada, aoIr }: { jornada: Jornada; aoIr?: (
           </a>
         )}</li>
         <li><a className={"pt-cartao pt-cartao--revisao" + (jornada.temHistorico ? "" : " pt-cartao--convite")} href={href("/revisao")} onClick={aoIr}>
-          <span className="pt-cartao__topo"><IconeMenu nome="medalha-8" /><span>Revisões de hoje</span></span>
+          <span className="pt-cartao__topo"><IconeMenu nome="menu-0" /><span>Revisões de hoje</span></span>
           <span className="pt-cartao__meio">
             {revisarHoje > 0 && <b className="pt-cartao__numero">{revisarHoje}</b>}
             <span className="pt-cartao__linhas">
