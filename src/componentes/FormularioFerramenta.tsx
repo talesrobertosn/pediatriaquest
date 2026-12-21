@@ -10,6 +10,7 @@ const lerNumero = (bruto: string): number | undefined => {
 
 const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valores[string]; erro: string | undefined; mudar: (v: Valores[string]) => void }) => {
   const id = "campo-" + entrada.id;
+  const rotulo = entrada.rotulo + (entrada.unidade ? ` (${entrada.unidade})` : "") + (entrada.opcional ? " (opcional)" : "");
   const [texto, setTexto] = useState("");
   const [tocado, setTocado] = useState(false);
   const descricao = [entrada.ajuda ? id + "-ajuda" : "", erro && tocado ? id + "-erro" : ""].filter(Boolean).join(" ") || undefined;
@@ -17,10 +18,10 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
   if (entrada.tipo === "simnao") {
     return (
       <fieldset className="campo">
-        <legend>{entrada.rotulo}</legend>
+        <legend>{rotulo}</legend>
         <div className="simnao">
           {([["Não", false], ["Sim", true]] as const).map(([rotulo, v]) => (
-            <button key={rotulo} type="button" aria-pressed={valor === v} onClick={() => mudar(v)}>{rotulo}</button>
+            <button key={rotulo} type="button" aria-pressed={valor === v} onClick={() => mudar(entrada.opcional && valor === v ? undefined : v)}>{rotulo}</button>
           ))}
         </div>
         {entrada.ajuda && <p className="ajuda">{entrada.ajuda}</p>}
@@ -31,7 +32,7 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
   if (entrada.tipo === "escolha") {
     return (
       <div className="campo">
-        <label htmlFor={id}>{entrada.rotulo}</label>
+        <label htmlFor={id}>{rotulo}</label>
         <select id={id} value={typeof valor === "string" ? valor : ""} onChange={(e) => mudar(e.target.value || undefined)}>
           <option value="">Escolha</option>
           {(entrada.opcoes ?? []).map((o) => (
@@ -44,7 +45,7 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
 
   return (
     <div className="campo">
-      <label htmlFor={id}>{entrada.rotulo}{entrada.unidade ? ` (${entrada.unidade})` : ""}</label>
+      <label htmlFor={id}>{rotulo}</label>
       <input
         id={id}
         type="text"
@@ -68,8 +69,7 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
 export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta }) => {
   const [valores, setValores] = useState<Valores>({});
   const resultado = useMemo(() => ferramenta.calcular(valores), [ferramenta, valores]);
-  const preenchidos = ferramenta.entradas.filter((e) => valores[e.id] !== undefined).length;
-  const faltam = ferramenta.entradas.length - preenchidos;
+  const faltam = ferramenta.entradas.filter((e) => !e.opcional && valores[e.id] === undefined).length;
 
   return (
     <div className="ferramenta">
@@ -96,6 +96,7 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
             ))}
             </div></div>
             {resultado.interpretacao && <p className="interpretacao">{resultado.interpretacao}</p>}
+            {resultado.avisos.filter((aviso) => aviso !== ferramenta.cuidado).map((aviso) => <p key={aviso}>{aviso}</p>)}
             {resultado.criterios && resultado.criterios.length > 0 && (
               <ul>{resultado.criterios.map((c) => <li key={c}>{c}</li>)}</ul>
             )}

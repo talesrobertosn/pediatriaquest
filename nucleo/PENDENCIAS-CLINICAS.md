@@ -19,3 +19,7 @@ Todas as ferramentas do registro nascem com `revisao: "pendente"`.
 | Comprimento ou estatura para a idade | Validar a faixa provisória de 25 a 210 cm e a orientação de posição da medida aos 2 anos |
 | IMC para a idade | Confirmar na referência de 2007 o rótulo obesidade para Z acima de +2 até +3 inclusive e obesidade grave somente acima de +3 |
 | IMC para a idade | Definir com fonte a faixa plausível de entrada em kg/m². O motor só exige valor positivo e finito |
+| Phoenix | Conferir as duas vinhetas, as unidades de plaquetas e dímero D e o uso da relação SpO₂/FiO₂ somente com SpO₂ ≤ 97%. Validar o aviso de zero ponto para dados ausentes, inclusive suporte respiratório. |
+| Phoenix | Definir a orientação para recém-nascidos e prematuros e para idade acima de 216 meses, quando o motor deixa de pontuar a pressão média. |
+| Pressão arterial | Conferir os percentis estimados com as tabelas da AAP 2017. O ajuste gaussiano tem erro de reconstrução de até 1,22 mmHg segundo NOTICE.md. Validar a interpolação por idade, a troca de comprimento para estatura aos 24 meses e a escolha da coluna mais próxima pelo CDC 2000. |
+| Pressão arterial | Validar os rótulos para uma medida isolada e os cortes da [tabela 3 da AAP](https://doi.org/10.1542/peds.2017-1904), inclusive o menor limite por componente antes dos 13 anos e os limites absolutos a partir dos 13. |
