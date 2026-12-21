@@ -2,6 +2,7 @@ import { SITE } from '../config'
 import { ESPECIALIDADE } from '../especialidade'
 import { Personagem } from '../especialidade/Personagem'
 import { href } from '../util/rotas'
+import { ConhecaATurma } from './ConhecaATurma'
 
 /**
  * O projeto (#/sobre), versão da Fase 1 do Ped: o que o site é, em que pé está e a postura do projeto.
@@ -11,8 +12,8 @@ import { href } from '../util/rotas'
 export function SobrePed() {
   return (
     <article className="ped-inicio limite-leitura">
-      <header className="ped-heroi">
-        <Personagem quem="gigi" pose="acenando" tamanho={120} />
+      <header className="ped-heroi ped-heroi--com-personagem">
+        <Personagem quem="gigi" roteiro={['oculos', 'orelhas', 'leitura']} tamanho={168} />
         <span className="ped-heroi__rotulo">O projeto</span>
         <h1>Questões de pediatria comentadas como uma aula.</h1>
         <p>
@@ -25,6 +26,12 @@ export function SobrePed() {
         <h2>Em que pé está</h2>
         <p>{ESPECIALIDADE.acervoEmPreparo.titulo}. {ESPECIALIDADE.acervoEmPreparo.texto}</p>
         <p>Contas, ranking e cronograma abrem depois das primeiras questões. Por enquanto, nada aqui é cobrado.</p>
+      </section>
+
+      <section className="ped-secao" aria-labelledby="ped-turma">
+        <h2 id="ped-turma">Conheça a Turma</h2>
+        <p>Pepê, Gigi e Tatá moram no quarto da página inicial. Escolha um movimento de cada um.</p>
+        <ConhecaATurma />
       </section>
 
       <section className="ped-secao">

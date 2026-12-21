@@ -1,9 +1,9 @@
 import { lazy, Suspense, type CSSProperties } from 'react'
 import { usarIndice } from '../dados/usarIndice'
 import { ESPECIALIDADE } from '../especialidade'
-import { Personagem } from '../especialidade/Personagem'
 import { href } from '../util/rotas'
 import { AcervoEmPreparo } from './AcervoEmPreparo'
+import { QuartoDaTurma } from './QuartoDaTurma'
 
 // A página inicial herdada do Orto (cenário em pixel, vídeos, classificações) só desce quando há acervo.
 const InicioHerdado = lazy(() => import('../paginas/Inicio').then(({ Inicio }) => ({ default: Inicio })))
@@ -20,8 +20,8 @@ export function InicioPed() {
 
   return (
     <div className="ped-inicio">
-      <section className="ped-heroi" aria-labelledby="ped-heroi-titulo">
-        <Personagem quem="pepe" pose="acenando" tamanho={140} />
+      <section className="ped-heroi ped-heroi--quarto" aria-labelledby="ped-heroi-titulo">
+        <div className="ped-heroi__texto">
         <span className="ped-heroi__rotulo">{ESPECIALIDADE.nome}</span>
         <h1 id="ped-heroi-titulo">Pediatria para a prova, uma questão de cada vez.</h1>
         <p>
@@ -34,6 +34,8 @@ export function InicioPed() {
             Acompanhar em @{ESPECIALIDADE.instagramUsuario}
           </a>
         </div>
+        </div>
+        <QuartoDaTurma />
       </section>
 
       {!carregando && <AcervoEmPreparo comoTitulo={false} semAcoes />}

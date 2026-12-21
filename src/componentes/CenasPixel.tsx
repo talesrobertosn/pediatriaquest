@@ -30,8 +30,8 @@ export function MapaPerdido() {
   // No Ped: a página 404 sem a cena de RPG nem o trocadilho de ortopedia.
   if (!arteDoOrtoLigada()) return (
     <article className="empilha-2 limite-leitura">
-      <section className="ped-preparo">
-        <Personagem quem="pepe" pose="parado" tamanho={120} />
+      <section className="ped-preparo ped-preparo--com-personagem">
+        <Personagem quem="pepe" movimento="esconde" tamanho={144} />
         <h1>Esta página não existe por aqui</h1>
         <p>O endereço pode ter mudado ou a página ainda não foi aberta no {SITE.nome}. Volte ao início e siga de lá.</p>
         <div className="ped-preparo__acoes">

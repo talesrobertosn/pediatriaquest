@@ -54,6 +54,7 @@ import { CorujaDoPainel } from '../componentes/acesso/CorujaDoPainel'
 import { QuestaoAcesso } from '../componentes/acesso/QuestaoAcesso'
 import { JornadaAcesso, ProvasAcesso, VitrineAcesso } from '../componentes/acesso/JornadaAcesso'
 import '../estilos/paginas/Portal.css'
+import { Personagem } from '../especialidade/Personagem'
 
 const ROTULOS_STATUS = {
   sincronizando: 'Sincronizando seu progresso…', salvo: 'Progresso sincronizado', offline: 'Sem conexão. As alterações serão enviadas quando você voltar à internet.',
@@ -359,7 +360,7 @@ export function Conta({ consulta }: { consulta?: URLSearchParams }) {
       receber_novidades: receberNovidades,
     }
   }
-  if (!contasDisponiveis || !supabase) return <article className="limite-leitura empilha"><h1>Sua conta</h1><p>As contas estão em preparação. Você já pode estudar gratuitamente. O progresso só é salvo depois que uma conta estiver disponível.</p><a className="botao botao--principal" href={href('/treinar')}>Continuar estudando</a></article>
+  if (!contasDisponiveis || !supabase) return <article className="limite-leitura empilha"><Personagem quem="tata" roteiro={['farejo', 'passos']} tamanho={144} /><h1>Sua conta</h1><p>As contas estão em preparação. Você já pode estudar gratuitamente. O progresso só é salvo depois que uma conta estiver disponível.</p><a className="botao botao--principal" href={href('/treinar')}>Continuar estudando</a></article>
   async function enviar(e: FormEvent) {
     e.preventDefault()
     if (!supabase || ocupado) return

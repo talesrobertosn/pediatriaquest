@@ -3,6 +3,7 @@ import { usarIndice } from '../dados/usarIndice'
 import { ESPECIALIDADE } from '../especialidade'
 import { Personagem } from '../especialidade/Personagem'
 import { href } from '../util/rotas'
+import './turma.css'
 
 /**
  * Estado vazio honesto enquanto o acervo da especialidade não chega: diz o que está acontecendo e aponta o que
@@ -12,8 +13,9 @@ export function AcervoEmPreparo({ pagina, comoTitulo = true, semAcoes = false }:
   const { titulo, texto } = ESPECIALIDADE.acervoEmPreparo
   const Titulo = comoTitulo ? 'h1' : 'h2'
   return (
-    <section className="ped-preparo" aria-live="polite">
-      <Personagem quem="gigi" pose="cartaz" tamanho={120} />
+    <section className={'ped-preparo' + (comoTitulo ? ' ped-preparo--com-personagem' : '')} aria-live="polite">
+      {/* Na página inicial o quarto já mostra a Turma; aqui a Gigi só aparece quando o aviso é a página toda. */}
+      {comoTitulo && <Personagem quem="gigi" roteiro={['leitura', 'oculos']} tamanho={144} />}
       <Titulo>{titulo}</Titulo>
       <p>{texto}</p>
       {pagina && <p>{pagina} abre junto com as primeiras questões.</p>}

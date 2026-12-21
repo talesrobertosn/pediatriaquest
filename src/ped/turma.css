@@ -1,0 +1,65 @@
+/* A Turma e o quarto na tela (docs/DIRECAO-DE-ARTE.md). O quarto veio do site antigo (Quarto.css). */
+
+.personagem { display: inline-block; flex: none; object-fit: contain; user-select: none; max-width: 100%; height: auto; aspect-ratio: 1; }
+
+/* ---------- O quarto ---------- */
+.quarto-turma { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1672 / 941; overflow: hidden; border-radius: var(--raio-3, 20px); background: #44302a; box-shadow: 0 5px 18px #2c15152b; }
+.quarto-turma .cenario { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.quarto-turma .lunar { opacity: 0; transition: opacity .7s; }
+.quarto-turma[data-noite=true] .lunar { opacity: 1; }
+.quarto-turma button { position: absolute; cursor: pointer; appearance: none; margin: 0; background: none; border: 0; padding: 0; color: #fff8ee; touch-action: manipulation; border-radius: 40%; -webkit-tap-highlight-color: transparent; min-height: 0; box-shadow: none; }
+.quarto-turma button:focus-visible { outline: 3px solid #ffd24d; outline-offset: 1px; }
+.quarto-turma .abajur { left: 45%; top: 39%; width: 7%; height: 14%; min-width: 26px; min-height: 30px; }
+.quarto-turma .ator { aspect-ratio: 1; transform: translateX(-50%); width: 23%; bottom: 8%; }
+.quarto-turma .ator-gigi { left: 32%; bottom: 10%; width: 25.5%; }
+.quarto-turma .ator-pepe { left: 50%; bottom: 4%; width: 23.5%; }
+.quarto-turma .ator-tata { left: 70%; bottom: 5.5%; width: 23%; }
+.quarto-turma .ator::before { content: ""; position: absolute; bottom: 1.2%; left: 13%; width: 79%; height: 10%; background: radial-gradient(ellipse, #3a1a15a8 0%, #30132a00 70%); }
+.quarto-turma .ator-tata::before { bottom: 9%; width: 100%; left: 0; }
+.quarto-turma .desenho { display: block; width: 100%; height: 100%; position: relative; background-size: 400% 300%; background-repeat: no-repeat; filter: sepia(.09) saturate(.93) drop-shadow(1px 2px 1px #35151933); transition: filter .7s; }
+.quarto-turma .ator-tata .desenho { transform: scaleX(-1); }
+.quarto-turma[data-noite=true] .desenho { filter: brightness(.82) saturate(.76) drop-shadow(0 0 3px #ffbf764d); }
+.quarto-turma[data-noite=true] .ator-pepe .desenho { filter: brightness(.96) sepia(.14) drop-shadow(0 0 4px #ffb24b61); }
+.quarto-turma .controle-quarto { position: absolute; right: 2%; top: 3%; display: flex; gap: 3px; background: #201620a8; padding: 3px; border-radius: 30px; backdrop-filter: blur(6px); }
+.quarto-turma .controle-quarto button { display: grid; place-items: center; position: relative; width: clamp(30px, 3vw, 42px); aspect-ratio: 1; border-radius: 50%; }
+.quarto-turma .controle-quarto svg { width: 56%; height: 56%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.quarto-turma .controle-quarto button:hover { background: #ffffff35; }
+@media (prefers-reduced-motion: reduce) { .quarto-turma .lunar, .quarto-turma .desenho { transition: none; } }
+
+/* ---------- Herói da entrada: o quarto ao lado do texto ---------- */
+.ped-heroi--quarto { grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--e-5); }
+.ped-heroi__texto { display: grid; gap: var(--e-4); min-width: 0; }
+.ped-heroi--quarto .quarto-turma { order: -1; }
+@media (min-width: 62rem) {
+  .ped-heroi--quarto { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
+  .ped-heroi--quarto .quarto-turma { order: 0; }
+}
+@media (max-width: 61.99rem) {
+  .ped-heroi--quarto { padding: var(--e-3); }
+  .ped-heroi--quarto .ped-heroi__texto { padding: var(--e-2) var(--e-2) var(--e-3); }
+}
+
+/* ---------- Personagem em cabeçalho e em estado vazio ---------- */
+.ped-heroi--com-personagem { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--e-5); }
+.ped-heroi--com-personagem > .personagem { grid-column: 2; grid-row: 1 / span 4; }
+.ped-heroi--com-personagem > :not(.personagem) { grid-column: 1; }
+.ped-preparo--com-personagem { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--e-4); align-items: start; }
+.ped-preparo--com-personagem > .personagem { grid-row: 1 / span 5; align-self: center; }
+.ped-preparo--com-personagem > :not(.personagem) { grid-column: 2; }
+@media (max-width: 40rem) {
+  .ped-heroi--com-personagem, .ped-preparo--com-personagem { grid-template-columns: minmax(0, 1fr); }
+  .ped-heroi--com-personagem > .personagem, .ped-preparo--com-personagem > .personagem { grid-column: 1; grid-row: auto; justify-self: start; width: 112px; }
+  .ped-heroi--com-personagem > :not(.personagem), .ped-preparo--com-personagem > :not(.personagem) { grid-column: 1; }
+}
+.ped-conta-preparo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4); }
+
+/* ---------- Conheça a Turma ---------- */
+.ped-conheca { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--e-4); }
+.ped-conheca article { display: grid; justify-items: center; gap: var(--e-2); background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: var(--raio-3); padding: var(--e-4); text-align: center; }
+.ped-conheca h3 { margin: 0; font-size: 1.25rem; color: var(--ped-texto); }
+.ped-conheca p { margin: 0; font-size: 0.9375rem; color: var(--ped-texto-2); }
+.ped-conheca__movimentos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: var(--e-2); }
+.ped-conheca__movimentos button { font: inherit; font-size: 0.8125rem; min-height: 2.25rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--ped-traco); background: transparent; color: var(--ped-texto); cursor: pointer; }
+.ped-conheca__movimentos button:hover { border-color: var(--ped-marca); }
+.ped-conheca__movimentos button[aria-pressed="true"] { background: var(--ped-marca); border-color: var(--ped-marca); color: var(--ped-sobre-marca, #3B2A3A); font-weight: 700; }
+.ped-conheca__movimentos button:focus-visible { outline: 3px solid var(--ped-marca); outline-offset: 2px; }

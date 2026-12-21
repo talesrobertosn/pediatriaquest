@@ -4,9 +4,11 @@ import { temRecurso } from './index'
  * Ponto único da arte por especialidade.
  *
  * O Orto guarda os cenários, os bichos e os ícones em pixel em public/pixel, public/mascote e pastas vizinhas.
- * O Ped terá a arte dele em public/desenho (Pepê, Gigi e Tatá). Enquanto ela não chega, nenhum sprite do Orto
- * aparece: todo endereço de arte pedido por `recurso()` e `urlCss()` (src/config.ts) passa por `caminhoDaArte`,
- * que hoje devolve uma imagem transparente. Quando a arte do Ped chegar, o mapa de troca entra aqui.
+ * A arte do Ped (Pepê, Gigi, Tatá e o quarto) fica em src/especialidade/arte-ped e entra na tela por
+ * `Personagem` (src/especialidade/Personagem.tsx) e `QuartoDaTurma` (src/ped/QuartoDaTurma.tsx).
+ * Nenhum sprite do Orto aparece no Ped: todo endereço de arte pedido por `recurso()` e `urlCss()` (src/config.ts)
+ * passa por `caminhoDaArte`, que devolve uma imagem transparente. O que falta ilustrar para cada ponto está em
+ * docs/ARTE-PONTOS.md; o mapa de troca entra aqui conforme as peças chegarem.
  */
 const PASTAS_DE_ARTE_DO_ORTO = /^\/?(pixel|mascote|ranking|emblemas|eventos|conquistas|convite)\//
 
@@ -21,7 +23,7 @@ export const ehArteDaCasa = (caminho: string): boolean => PASTAS_DE_ARTE_DO_ORTO
 
 /**
  * Para onde vai um pedido de arte. `null` quer dizer "use o caminho original".
- * Fase 2 do Ped: trocar o retorno por `desenho/<equivalente>` conforme as peças forem chegando.
+ * Próximo passo: trocar o retorno pela peça equivalente de arte-ped conforme as ilustrações chegarem.
  */
 export function caminhoDaArte(caminho: string): string | null {
   if (arteDoOrtoLigada() || !ehArteDaCasa(caminho)) return null
