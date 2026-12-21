@@ -1,5 +1,5 @@
 /*
- * Service worker do OrtoQuestões: deixa o site abrir como aplicativo e
+ * Service worker do Ped Questões: deixa o site abrir como aplicativo e
  * funcionar com a rede ruim, sem nunca prender ninguém numa versão velha.
  *
  * - Páginas (index.html e as páginas públicas): rede primeiro; o cache só
@@ -20,7 +20,7 @@
  *   500 KB. Ao guardar uma versão nova, as anteriores do mesmo arquivo saem.
  * - Outros domínios (Supabase, Mercado Pago): não passam por aqui.
  */
-const VERSAO = 'oq-v1'
+const VERSAO = 'pq-v1'
 const PRAZO_ACERVO = 2500
 // Arquivos com hash que ninguém pede há tanto tempo são de versões antigas do site.
 const VALIDADE_ASSETS = 45 * 24 * 3600 * 1000
@@ -29,8 +29,7 @@ self.addEventListener('install', () => self.skipWaiting())
 
 self.addEventListener('activate', (evento) => {
   evento.waitUntil((async () => {
-    // o planejador (/planejamento-cirurgico/) tem o próprio service worker e o próprio cache
-    for (const nome of await caches.keys()) if (nome !== VERSAO && !nome.startsWith('oq-planejador')) await caches.delete(nome)
+    for (const nome of await caches.keys()) if (nome !== VERSAO) await caches.delete(nome)
     await self.clients.claim()
     await podarAssetsAntigos().catch(() => undefined)
   })())

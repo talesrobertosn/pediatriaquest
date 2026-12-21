@@ -17,5 +17,6 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "planejador/app"]
+  "include": ["src"],
+  "exclude": ["src/planejador"]
 }

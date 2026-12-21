@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import type { OutputBundle, OutputChunk } from 'rollup'
@@ -174,42 +174,23 @@ function preCargaPorRota(): Plugin {
 }
 
 /**
- * Origem do Supabase para o preconnect do index.html (toda página consulta o
- * aviso do site e a conta logo na abertura). O mesmo endereço padrão de
- * src/conta/supabase.ts, trocado pela variável de ambiente quando ela existe.
- */
-const SUPABASE_PADRAO = 'https://oojrfzfjmkgmjcgzczln.supabase.co'
-function origemSupabase(): Plugin {
-  let origem = new URL(SUPABASE_PADRAO).origin
-  return {
-    name: 'origem-supabase',
-    configResolved(config) {
-      const definida = loadEnv(config.mode, config.envDir ?? process.cwd(), 'VITE_').VITE_SUPABASE_URL?.trim()
-      try { if (definida) origem = new URL(definida).origin } catch { /* endereço inválido: fica o padrão */ }
-    },
-    // Antes do Vite ler o HTML: ele decodifica os href, e "%SU..." não é um escape válido.
-    transformIndexHtml: { order: 'pre', handler: (html) => html.replace(/%SUPABASE_ORIGEM%/g, origem) },
-  }
-}
-
-/**
  * Caminho de publicação.
  *
  * O padrão é RELATIVO ("./"), e essa escolha resolve um problema de uma vez:
- * o mesmo build funciona em usuario.github.io/ortoquestoes/ e em
- * ortoquestoes.com.br/, sem variável de ambiente e sem janela em que o site
+ * o mesmo build funciona em usuario.github.io/pedquestoes/ e em
+ * pedquestoes.com.br/, sem variável de ambiente e sem janela em que o site
  * fica quebrado durante a troca de endereço. Isso só é possível porque o
  * roteamento é por hash — o documento está sempre na raiz do diretório, então
  * caminho relativo sempre resolve para o lugar certo.
  *
- * BASE_ORTOQUESTOES continua disponível para forçar um caminho absoluto, caso
+ * BASE_PEDQUESTOES continua disponível para forçar um caminho absoluto, caso
  * algum dia o site passe a viver num subdiretório com rotas de servidor.
  */
-const base = process.env.BASE_ORTOQUESTOES ?? './'
+const base = process.env.BASE_PEDQUESTOES ?? './'
 
 export default defineConfig({
   base,
-  plugins: [react(), origemSupabase(), preCargaPorRota(), fatiarAcervo()],
+  plugins: [react(), preCargaPorRota(), fatiarAcervo()],
   build: {
     target: 'es2020',
     assetsInlineLimit: 2048,
