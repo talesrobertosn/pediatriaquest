@@ -1,3 +1,6 @@
+import altaDia from "../arte/casa/biblioteca-alta-dia.webp";
+import altaNoite from "../arte/casa/biblioteca-alta-noite.webp";
+import tataLivros from "../arte/turma/biblioteca-vazia-tata.webp";
 import {lazy,Suspense,useCallback,useEffect,useId,useMemo,useRef,useState,type CSSProperties,type KeyboardEvent,type ReactNode} from "react";
 import {createPortal} from "react-dom";
 import {BookOpen,ChevronRight,CircleHelp,LayoutGrid,List,NotebookPen,Search,Star,X} from "lucide-react";
@@ -47,7 +50,7 @@ export function Biblioteca({id}:{id?:string}){
 
 function Arte(){
   const {escuro}=useTurma();
-  return <img className="bb-palco__arte" src={escuro?salaNoite:salaDia} alt="" width={1254} height={410} decoding="async" draggable={false}/>;
+  return <picture><source media="(max-width: 860px)" srcSet={escuro?altaNoite:altaDia}/><img className="bb-palco__arte" src={escuro?salaNoite:salaDia} alt="" width={1254} height={410} decoding="async" draggable={false}/></picture>;
 }
 const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div></header>;
 
@@ -171,7 +174,7 @@ function Salao({livros}:{livros:Livro[]}){
     </div>}
 
     {!filtrados.length&&<div className="bb-vazio" role="status">
-      <span className="bb-vazio__pilha" aria-hidden="true"><i/><i/><i/></span>
+      <img src={tataLivros} alt="" width={140} height={105}/>
       {soBusca>0?<>
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
         <p>A busca acha, mas a área ou o progresso escolhidos tiram {soBusca===1?"ele":"eles"} da tela.</p>
