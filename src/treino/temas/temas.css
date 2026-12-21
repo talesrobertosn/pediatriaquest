@@ -36,8 +36,14 @@
 .tq .tq-heroi__texto b { color: var(--ped-texto); }
 .tq .tq-heroi__texto > p.tq-heroi__pessoal { display: flex; align-items: center; gap: 8px; color: var(--ped-marca-forte); font-weight: 700; }
 .tq .tq-heroi__pessoal svg { flex: none; }
-.tq .tq-heroi__lado { position: relative; padding-top: 74px; }
-.tq .tq-heroi__gigi { position: absolute; right: 14px; top: -22px; width: 112px; height: auto; filter: drop-shadow(0 5px 3px #622d1217); pointer-events: none; }
+.tq .tq-heroi__lado { display: grid; gap: 4px; }
+/* A Gigi diante do quadro de temas: grande o bastante para ler as três pilhas de fichas. Parada (a tela é de leitura). */
+.tq .tq-heroi__gigi { justify-self: center; width: min(260px, 72%); height: auto; aspect-ratio: 4 / 3; filter: drop-shadow(0 5px 3px #622d1217); pointer-events: none; }
+:root[data-tema=escuro] .tq .tq-heroi__gigi { filter: drop-shadow(0 6px 5px #0c061466); }
+
+/* Brinquedo de cada área: uma folha só, 4 x 4 casas. */
+.tq .tq-emblema { flex: none; display: block; width: 46px; aspect-ratio: 1; background: url(../../arte/turma/areas.webp) 0 0 / 400% 400% no-repeat; }
+.tq .tq-emblema--liso { background: var(--tq-cor); border: 2px solid var(--tq-tinta-cor); border-radius: 50%; transform: scale(.62); }
 .tq .tq-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .tq .tq-passos li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: 16px; box-shadow: var(--sombra-1); }
 .tq .tq-passos li > span:last-child { display: grid; gap: 1px; min-width: 0; }
@@ -98,16 +104,17 @@
 /* Barras: cor da área, ponta de dados arredondada, valor na ponta em tinta de texto. O nome está sempre escrito. */
 .tq .tq-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .tq .tq-barra {
-  display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) 3.6rem; grid-template-areas: "lugar nome pct" "lugar trilho pct"; align-items: center; gap: 3px 10px;
-  width: 100%; min-height: 52px; padding: 7px 10px; background: transparent; color: var(--ped-texto); border: 0; border-left: 4px solid transparent; border-radius: 0 14px 14px 0;
+  display: grid; grid-template-columns: 2.2rem 46px minmax(0, 1fr) 3.6rem; grid-template-areas: "lugar arte nome pct" "lugar arte trilho pct"; align-items: center; gap: 3px 10px;
+  width: 100%; min-height: 56px; padding: 7px 10px; background: transparent; color: var(--ped-texto); border: 0; border-left: 4px solid transparent; border-radius: 0 14px 14px 0;
   text-align: left; cursor: pointer; transition: background .2s, border-color .2s; touch-action: manipulation;
 }
 .tq .tq-barra:hover { background: var(--ped-cartao-2); }
 .tq .tq-barra--atual, .tq .tq-barra--atual:hover { background: var(--ped-marca-veu); border-left-color: var(--ped-marca-forte); }
 .tq .tq-barra__lugar { grid-area: lugar; font: 700 1.05rem var(--fonte-titulo); color: var(--ped-texto-2); white-space: nowrap; }
 .tq .tq-barra--atual .tq-barra__lugar { color: var(--ped-texto); }
+.tq .tq-barra .tq-emblema { grid-area: arte; }
 .tq .tq-barra__nome { grid-area: nome; display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.tq .tq-barra__nome strong { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tq .tq-barra__nome strong { font-size: .95rem; line-height: 1.25; min-width: 0; }
 .tq .tq-barra__nome .tq-meta { flex: none; }
 .tq .tq-barra__trilho { grid-area: trilho; display: block; height: 14px; }
 .tq .tq-barra__marca { display: block; height: 100%; min-width: 4px; background: var(--tq-cor); border: 1px solid var(--tq-tinta-cor); border-left: 0; border-radius: 0 5px 5px 0; }
@@ -124,6 +131,9 @@
 
 .tq .tq-detalhe__sobre { color: var(--ped-texto-2); font-size: .82rem; font-weight: 800; letter-spacing: .02em; margin: 0; }
 .tq .tq-detalhe h2 { font-size: clamp(24px, 2.8vw, 30px); }
+.tq .tq-detalhe .tq-cabeca { align-items: center; }
+.tq .tq-detalhe .tq-cabeca > .tq-numero { align-self: flex-start; }
+.tq .tq-detalhe .tq-emblema { width: 72px; }
 .tq .tq-detalhe__pessoal { padding: 10px 14px; border-left: 4px solid var(--ped-sol); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--ped-sol) 18%, var(--ped-cartao)); font-weight: 600; font-size: .94rem; }
 
 /* Colunas por edição: uma cor só (a da área), espaço entre colunas, valor lido por toque, foco ou tabela. */
@@ -180,7 +190,9 @@
 .tq .tq-busca { display: flex; align-items: center; gap: 8px; flex: 1 1 240px; max-width: 340px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--ped-traco); border-radius: 999px; background: var(--ped-cartao); color: var(--ped-texto-2); }
 .tq .tq-busca input { flex: 1; min-width: 0; border: 0; background: none; color: var(--ped-texto); }
 .tq .tq-busca:focus-within { border-color: var(--ped-marca-forte); }
-.tq .tq-top__nada { margin-top: 14px; color: var(--ped-texto-2); }
+.tq .tq-top__nada { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; color: var(--ped-texto-2); }
+.tq .tq-top__nada img { flex: none; width: 140px; height: auto; aspect-ratio: 4 / 3; }
+.tq .tq-top__nada p { flex: 1; min-width: min(220px, 100%); }
 .tq .tq-top__lista { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr)); gap: 8px 16px; }
 .tq .tq-top__item { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 9px 10px 9px 8px; border: 1px solid var(--ped-traco); border-radius: 16px; background: var(--ped-cartao); }
 .tq .tq-top__posicao { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font: 700 1.1rem var(--fonte-titulo); background: var(--ped-cartao-2); color: var(--ped-texto-2); }
@@ -208,6 +220,7 @@
 
 /* ---------- Sem dados ---------- */
 .tq .tq-vazio { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 24px; }
+.tq .tq-vazio__arte { flex: none; width: min(200px, 60%); height: auto; aspect-ratio: 4 / 3; }
 .tq .tq-vazio > div { flex: 1; min-width: min(240px, 100%); display: grid; gap: 10px; justify-items: start; }
 
 /* ---------- Telas menores ---------- */
@@ -216,21 +229,21 @@
   .tq .tq-grafico { position: static; }
   .tq .tq-legenda__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tq .tq-perguntas dl { grid-template-columns: minmax(0, 1fr); }
-  .tq .tq-heroi__lado { padding-top: 0; }
-  .tq .tq-heroi__gigi { position: static; float: right; width: 84px; margin: -8px 0 6px 10px; }
-  .tq .tq-passos { clear: none; }
+  .tq .tq-heroi__gigi { width: min(240px, 64%); }
 }
 @media (max-width: 640px) {
   .tq { gap: 16px; }
   .tq :is(.tq-grafico, .tq-detalhe, .tq-top, .tq-sugestao, .tq-legenda) { padding: 16px 12px; border-radius: 18px; }
   .tq .tq-heroi { padding: 18px 14px; border-radius: 20px; }
-  .tq .tq-heroi__gigi { display: none; }
+  .tq .tq-heroi__gigi { width: min(210px, 62%); }
+  .tq .tq-detalhe .tq-emblema { width: 56px; }
   .tq .tq-periodo { padding: 12px; }
   .tq .tq-periodo__opcoes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px 5px; }
   .tq .tq-periodo :is(button, select) { flex: none; white-space: nowrap; padding: 8px 13px; }
   .tq .tq-rotulo { display: none; }
   .tq .tq-legenda__lista { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .tq .tq-barra { grid-template-columns: 1.9rem minmax(0, 1fr) 3.7rem; padding: 7px 4px; gap: 3px 6px; }
+  .tq .tq-barra { grid-template-columns: 1.7rem 42px minmax(0, 1fr) 3.4rem; padding: 7px 4px; gap: 3px 6px; }
+  .tq .tq-barra .tq-emblema { width: 42px; }
   .tq .tq-barra__nome strong { white-space: normal; }
   .tq .tq-barra__nome .tq-meta { display: none; }
   .tq .tq-foco { gap: 8px; padding-left: 0; }

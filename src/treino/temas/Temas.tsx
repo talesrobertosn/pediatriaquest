@@ -1,7 +1,12 @@
 import {useEffect,useMemo,useRef,useState,type CSSProperties} from "react";
 import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronDown,Info,Search,Signal,SignalHigh,SignalLow,SignalMedium,
   Table2,Target,TrendingDown,TrendingUp,Zap} from "lucide-react";
-import gigi from "../../arte/turma/pensando-gigi.webp";
+import gigiDia from "../../arte/turma/temas-gigi-dia.webp";
+import gigiNoite from "../../arte/turma/temas-gigi-noite.webp";
+import vazioDia from "../../arte/turma/temas-vazio-dia.webp";
+import vazioNoite from "../../arte/turma/temas-vazio-noite.webp";
+import {useTurma} from "../../componentes/Turma";
+import {EmblemaArea} from "./EmblemaArea";
 import {Objeto} from "../../componentes/Objeto";
 import type {Estado} from "../desempenho/metricas";
 import {edicoesTep} from "../desempenho/frequencia";
@@ -90,6 +95,7 @@ function AoLongoDasEdicoes({area}:{area:Area}) {
 
 export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>void}) {
   const edicoes=useMemo(()=>edicoesTep(itens),[itens]);
+  const {escuro}=useTurma();
   const [salvo,salvar]=useState(()=>ler<string>(CHAVE_PERIODO,"todas"));
   const periodo=recortar(edicoes,salvo).length?salvo:"todas";
   const escolherPeriodo=(v:string)=>{salvar(v);gravar(CHAVE_PERIODO,v)};
@@ -116,7 +122,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const avisoRecentes=semTemas.length>0&&<>As edições de {listar(semTemas.map(e=>e.ano))} ({questoes(questoesSemTemas)}) ainda não têm nenhuma questão com tema e ficam fora de qualquer período.</>;
 
   if(!ranking.base) return <section className="tq"><div className="tq-vazio">
-    <img src={gigi} alt="" width={120} height={120}/>
+    <img className="tq-vazio__arte" src={escuro?vazioNoite:vazioDia} alt="" width={200} height={150} decoding="async" draggable={false}/>
     <div><h2>Ainda não há questões com tema para contar</h2>
       <p>O ranking aparece aqui assim que as objetivas do TEP forem classificadas por área e por assunto. Enquanto isso, você pode treinar por edição.</p>
       <a className="botao principal" href="#/treinar">Treinar por prova <ArrowRight size={16}/></a></div>
@@ -204,7 +210,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
             :"Que tal começar pelo primeiro dos "+top.length+" assuntos que mais caíram?"}</p>}
       </div>
       <div className="tq-heroi__lado">
-        <img className="tq-heroi__gigi" src={gigi} alt="" width={132} height={132}/>
+        <img className="tq-heroi__gigi" src={escuro?gigiNoite:gigiDia} alt="" width={260} height={195} decoding="async" draggable={false}/>
         <ol className="tq-passos" aria-label="Como usar esta página">
           <li><span className="tq-numero" aria-hidden="true">1</span><span><strong>Escolha a área</strong><span>A barra mostra quanto ela ocupou das provas.</span></span></li>
           <li><span className="tq-numero" aria-hidden="true">2</span><span><strong>Veja os assuntos que mais caíram</strong><span>Em ordem, do mais cobrado para o menos.</span></span></li>
@@ -272,6 +278,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           return <li key={a.nome}><button type="button" className={"tq-barra"+(atual?" tq-barra--atual":"")} style={corDe(a.nome)}
             aria-pressed={atual} aria-controls="tq-detalhe" onClick={()=>escolher(a.nome)}>
             <span className="tq-barra__lugar">{i+1}º</span>
+            <EmblemaArea area={a.nome}/>
             <span className="tq-barra__nome"><strong>{a.nome}</strong><span className="tq-meta">{questoes(a.n)}</span></span>
             <span className="tq-barra__trilho" aria-hidden="true"><span className="tq-barra__marca" style={{width:(a.pct/maxPct*100)+"%"}}/></span>
             <span className="tq-barra__pct">{num(a.pct)}%</span>
@@ -281,10 +288,10 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
 
       <div className="tq-detalhe" id="tq-detalhe" ref={detalheRef} tabIndex={-1} aria-labelledby="tq-detalhe-titulo" style={corDe(area.nome)}>
         <header className="tq-cabeca"><span className="tq-numero" aria-hidden="true">2</span><div>
-          <p className="tq-detalhe__sobre"><span className="tq-ponto" aria-hidden="true"/>{lugarArea}º lugar · {num(area.pct)}% das questões contadas</p>
+          <p className="tq-detalhe__sobre">{lugarArea}º lugar · {num(area.pct)}% das questões contadas</p>
           <h2 id="tq-detalhe-titulo">{area.nome}</h2>
           <p>{questoes(area.n)} · {area.assuntos.length} {area.assuntos.length===1?"assunto":"assuntos"}</p>
-        </div></header>
+        </div><EmblemaArea area={area.nome}/></header>
         <p className="tq-detalhe__pessoal">{fraseArea}</p>
         <AoLongoDasEdicoes key={area.nome+periodo} area={area}/>
         {visiveis.map(g=><div key={g.n} className="tq-grupo">
@@ -307,7 +314,8 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <label className="tq-busca"><Search size={17} aria-hidden="true"/>
           <input type="search" aria-label="Buscar assunto ou área" placeholder="Buscar assunto ou área" value={busca} onChange={e=>digitar(e.target.value)}/></label>
       </header>
-      {!achados.length&&<p className="tq-top__nada">Nenhum assunto com esse nome nas questões contadas. <button type="button" className="tq-link" onClick={()=>digitar("")}>Limpar a busca</button></p>}
+      {!achados.length&&<div className="tq-top__nada"><img src={escuro?vazioNoite:vazioDia} alt="" width={160} height={120} loading="lazy" decoding="async" draggable={false}/>
+        <p>Nenhum assunto com esse nome nas questões contadas. <button type="button" className="tq-link" onClick={()=>digitar("")}>Limpar a busca</button></p></div>}
       <ol className="tq-top__lista">{achados.map(a=>{
         const m=marcas.get(a.chave)!;
         const feito=m.feitas>0;
