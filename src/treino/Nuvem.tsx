@@ -3,6 +3,7 @@ import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Dados,Questao,Tentativa} from "./tipos";
 import {importar} from "./Backup";
 import {acrescentar} from "./historico";
+import {chavesPerfil,exportarPerfil,salvarPerfil,unirPerfil,validarPerfil,type BackupPerfil} from "./backupPerfil";
 
 type Props = {
   cliente:SupabaseClient;
@@ -12,19 +13,35 @@ type Props = {
   salvar:(acao:(d:Dados)=>Dados)=>boolean;
 };
 type Preferencia = "local"|"conta";
-type Remoto = {versao:string; dados:Dados};
-type Consulta = {remoto:Remoto|null; local:Dados; origem:Dados};
+type Remoto = {versao:string; dados:Dados; pessoal:BackupPerfil};
+type Consulta = {remoto:Remoto|null; local:Dados; origem:Dados; pessoal:BackupPerfil};
 const tabela="ped_progresso";
 const uuid=/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 const vazio:Dados={historico:[],favoritas:[],notas:{}};
 class Aviso extends Error {}
 const conflito="A cópia da conta mudou. Consulte novamente antes de gravar.";
-const mudou="O histórico deste navegador mudou. Consulte novamente para comparar.";
+const mudou="Os dados deste navegador mudaram. Consulte novamente para comparar.";
 const invalido="Cópia incompatível com este acervo. Nenhum dado foi substituído.";
-const empacotar=({historico,favoritas,notas}:Dados)=>({
-  aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),historico,favoritas,notas
+const empacotar=({historico,favoritas,notas}:Dados,pessoal?:BackupPerfil)=>({
+  aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),historico,favoritas,notas,pessoal
 });
 const chave=(t:Tentativa)=>t.id+"/"+t.data;
+
+function lerPessoal(){
+  try{return exportarPerfil()}
+  catch{throw new Aviso("Não foi possível conferir o perfil e as conquistas deste navegador.")}
+}
+function checarPessoal(antes:BackupPerfil){
+  if(JSON.stringify(lerPessoal())!==JSON.stringify(antes))throw new Aviso(mudou);
+}
+
+export function compararPessoal(local:BackupPerfil,conta:BackupPerfil,prioridade:Preferencia) {
+  const campos=(["nome","etapa","prova"] as const).filter(k=>
+    local.perfil?.[k] && conta.perfil?.[k] && local.perfil[k]!==conta.perfil[k]);
+  const avisos=!!(local.conquistas&&conta.conquistas&&local.conquistas.avisos!==conta.conquistas.avisos);
+  const unido=prioridade==="local"?unirPerfil(local,conta):unirPerfil(conta,local);
+  return {unido,diferencas:campos.length+Number(avisos)};
+}
 
 function conferir(bruto:unknown,mapa:Props["mapa"]):Dados {
   try {
@@ -60,16 +77,21 @@ export function comparar(local:Dados,conta:Dados,prioridade:Preferencia) {
 
 export async function consultarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">):Promise<Consulta>{
   const local=conferir(empacotar(dados),mapa);
+  const pessoal=lerPessoal();
   const {data,error}=await cliente.from(tabela).select("versao,dados").eq("usuario",usuario).maybeSingle();
   if(error)throw new Aviso("Não foi possível consultar a conta. Confira sua sessão e tente novamente.");
-  if(data===null)return {origem:dados,local,remoto:null};
+  if(data===null)return {origem:dados,local,pessoal,remoto:null};
   if(typeof data.versao!=="string"||!uuid.test(data.versao))throw new Aviso(invalido);
-  return {origem:dados,local,remoto:{versao:data.versao,dados:conferir(data.dados,mapa)}};
+  const remoto=conferir(data.dados,mapa);
+  try{
+    return {origem:dados,local,pessoal,remoto:{versao:data.versao,dados:remoto,pessoal:validarPerfil(data.dados.pessoal)}};
+  }catch{throw new Aviso(invalido)}
 }
 
-export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">,anterior:string|null) {
+export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">,anterior:string|null,pessoal=lerPessoal()) {
   const versao=crypto.randomUUID();
-  const valores={dados:empacotar(conferir(empacotar(dados),mapa)),versao};
+  const validado=validarPerfil(pessoal);
+  const valores={dados:empacotar(conferir(empacotar(dados,validado),mapa),validado),versao};
   const consulta=anterior===null
     ?cliente.from(tabela).insert({usuario,...valores})
     :cliente.from(tabela).update(valores).eq("usuario",usuario).eq("versao",anterior);
@@ -97,10 +119,12 @@ function parar(){
   comunicar("");
 }
 
-export function acompanhar(props:Omit<Props,"salvar">,versao:string){
+export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerPessoal()){
   parar();
   const normalizar=(dados:Dados)=>JSON.stringify(conferir(empacotar(dados),props.mapa));
   let anterior=normalizar(props.dados);
+  let ultimo=props.dados;
+  let revisao=0;
   let ativo=true;
   let fila=Promise.resolve();
   const salvo="Salvamento automático ativo nesta aba até recarregar ou sair.";
@@ -109,34 +133,56 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string){
     parar();
     comunicar("Salvamento pausado. Confira a cópia na conta antes de continuar.");
   };
-  function alterar(e:Event){
-    const {antes,dados}=(e as CustomEvent<{antes:Dados;dados:Dados}>).detail;
-    try {
-      if(normalizar(antes)!==anterior){pausa();return}
-      anterior=normalizar(dados);
-    }catch{pausa();return}
-    const alvo=anterior;
+  function enviar(dados:Dados,perfil:BackupPerfil){
+    const alvo=++revisao;
     comunicar("Salvando na conta…");
     fila=fila.then(async()=>{
       if(!ativo)return;
-      versao=await gravarCopia({...props,dados},versao);
-      if(ativo && alvo===anterior)comunicar(salvo);
+      versao=await gravarCopia({...props,dados},versao,perfil);
+      if(ativo && alvo===revisao)comunicar(salvo);
     }).catch(pausa);
+  }
+  function alterar(e:Event){
+    try {
+      const {antes,dados}=(e as CustomEvent<{antes:Dados;dados:Dados}>).detail;
+      if(normalizar(antes)!==anterior){pausa();return}
+      anterior=normalizar(dados);
+      ultimo=dados;
+      enviar(dados,pessoal);
+    }catch{pausa()}
+  }
+  function alterarPerfil(){
+    try{
+      const novo=lerPessoal();
+      if(JSON.stringify(novo)===JSON.stringify(pessoal))return;
+      // Uma perda de armazenamento não deve apagar o álbum já guardado na conta.
+      if((pessoal.perfil&&!novo.perfil)||(pessoal.conquistas&&!novo.conquistas)){pausa();return}
+      pessoal=unirPerfil(novo,pessoal);
+      enviar(ultimo,pessoal);
+    }catch{pausa()}
+  }
+  function outraAba(e:StorageEvent){
+    if(e.key===null||chavesPerfil.includes(e.key))pausa();
   }
   const {data}=props.cliente.auth.onAuthStateChange((_,s)=>{
     if(ativo&&s?.user.id!==props.usuario)parar();
   });
   window.addEventListener("ped:alteracao",alterar);
+  window.addEventListener("ped:perfil-alterado",alterarPerfil);
+  window.addEventListener("storage",outraAba);
   desligar=()=>{
     ativo=false;
     window.removeEventListener("ped:alteracao",alterar);
+    window.removeEventListener("ped:perfil-alterado",alterarPerfil);
+    window.removeEventListener("storage",outraAba);
     data.subscription.unsubscribe();
   };
   comunicar(salvo);
 }
 
-function contagem(d:Dados) {
-  return [d.historico.length+" respostas",d.favoritas.length+" favoritas",Object.keys(d.notas).length+" notas"].join(" · ");
+function contagem(d:Dados,p:BackupPerfil) {
+  return [d.historico.length+" respostas",d.favoritas.length+" favoritas",Object.keys(d.notas).length+" notas",
+    p.perfil?"com perfil":"sem perfil",Object.keys(p.conquistas?.ganhas??{}).length+" conquistas"].join(" · ");
 }
 
 export function Nuvem(props:Props) {
@@ -153,7 +199,8 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   const [erro,falhar]=useState("");
   const [sucesso,informar]=useState("");
   const comparacao=previa && comparar(previa.local,previa.remoto?.dados??vazio,prioridade??"local");
-  const conflitos=!!(comparacao?.notas||comparacao?.respostas);
+  const pessoal=previa && compararPessoal(previa.pessoal,previa.remoto?.pessoal??{},prioridade??"local");
+  const conflitos=!!(comparacao?.notas||comparacao?.respostas||pessoal?.diferencas);
   const mudouLocal=previa && previa.origem!==dados;
   function limpar(){
     aceitar(false);
@@ -172,26 +219,23 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
     void executar(async()=>mostrar(await consultarCopia({cliente,usuario,dados,mapa})));
   }
   function confirmar(){
-    if(!previa||!comparacao||!destino||mudouLocal||ocupado||(conflitos&&!prioridade))return;
+    if(!previa||!comparacao||!pessoal||!destino||mudouLocal||ocupado||(conflitos&&!prioridade))return;
     void executar(async()=>{
-      if(destino==="conta"){
-        parar();
-        const versao=await gravarCopia({cliente,usuario,mapa,dados:comparacao.unidos},previa.remoto?.versao??null);
-        if(aceito){
-          const ok=salvar(atual=>{
-            if(JSON.stringify(atual)!==JSON.stringify(previa.origem))throw new Aviso(mudou);
-            return comparacao.unidos;
-          });
-          if(!ok)throw new Aviso("Cópia salva na conta, mas sem espaço neste navegador.");
-          acompanhar({cliente,usuario,mapa,dados:comparacao.unidos},versao);
-        }
-      }else{
-        parar();
+      checarPessoal(previa.pessoal);
+      parar();
+      const envio={cliente,usuario,mapa,dados:comparacao.unidos};
+      const versao=destino==="conta"
+        ?await gravarCopia(envio,previa.remoto?.versao??null,pessoal.unido)
+        :null;
+      if(destino==="local"||aceito){
+        checarPessoal(previa.pessoal);
         const ok=salvar(atual=>{
           if(JSON.stringify(atual)!==JSON.stringify(previa.origem))throw new Aviso(mudou);
           return comparacao.unidos;
         });
-        if(!ok)throw new Aviso("Não foi possível guardar o histórico neste navegador. Confira o espaço disponível.");
+        if(!ok)throw new Aviso(versao?"Cópia salva na conta, mas sem espaço neste navegador.":"Não foi possível guardar o histórico neste navegador. Confira o espaço disponível.");
+        if(!salvarPerfil(pessoal.unido))throw new Aviso("Histórico unido, mas não foi possível salvar o perfil e as conquistas. O salvamento automático está desligado.");
+        if(versao&&aceito)acompanhar(envio,versao,pessoal.unido);
       }
       limpar();informar(aceito?"Cópia unida neste navegador e na conta.":destino==="conta"?"Cópia salva na conta. O navegador permaneceu igual.":"Histórico unido neste navegador. A conta permaneceu igual.");
     });
@@ -199,25 +243,25 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   return <details className="bloco" onToggle={e=>{if(!e.currentTarget.open&&!ocupado)limpar()}}>
     <summary>Progresso na nuvem</summary>
     {automatico && <p role="status">{automatico} <button type="button" className="botao" onClick={parar}>Desativar</button></p>}
-    <p>Compare as respostas, favoritas e notas deste navegador com a sua conta. Só enviamos esses dados se você confirmar. Evite informações pessoais ou de pacientes.</p>
+    <p>A cópia inclui respostas, favoritas, notas, perfil (nome, etapa e prova) e conquistas. O envio exige sua confirmação. Evite dados de pacientes nas notas.</p>
     <p>Leituras, filtros e sessões ficam neste aparelho. Se o navegador for compartilhado, confira se o histórico é seu.</p>
     {ocupado && <p role="status">Aguarde…</p>}
     {erro && <p role="alert">{erro}</p>}
     {sucesso && <p role="status">{sucesso}</p>}
     {mudouLocal && <p role="alert">{mudou}</p>}
     {!ocupado && (!previa || mudouLocal) && <button type="button" className="botao" onClick={consultar}>Consultar minha cópia</button>}
-    {!ocupado && previa && comparacao && !mudouLocal && <>
-      <p><strong>Neste navegador</strong> · {contagem(previa.local)}</p>
-      <p><strong>Na conta</strong> · {previa.remoto?contagem(previa.remoto.dados):"Ainda sem cópia"}</p>
-      <p><strong>Após unir</strong> · {contagem(comparacao.unidos)}</p>
+    {!ocupado && previa && comparacao && pessoal && !mudouLocal && <>
+      <p><strong>Neste navegador</strong> · {contagem(previa.local,previa.pessoal)}</p>
+      <p><strong>Na conta</strong> · {previa.remoto?contagem(previa.remoto.dados,previa.remoto.pessoal):"Ainda sem cópia"}</p>
+      <p><strong>Após unir</strong> · {contagem(comparacao.unidos,pessoal.unido)}</p>
       {conflitos && <fieldset disabled={!!destino}>
-        <legend>Diferenças em respostas ({comparacao.respostas}) e notas ({comparacao.notas})</legend>
+        <legend>Diferenças em respostas ({comparacao.respostas}), notas ({comparacao.notas}), perfil e avisos ({pessoal.diferencas})</legend>
         <p>Escolha qual versão manter quando houver diferenças. A outra versão será substituída no destino.</p>
         <label><input type="radio" name="preferencia-nuvem" checked={prioridade==="local"} onChange={()=>preferir("local")}/> Manter a do navegador</label>{" "}
         <label><input type="radio" name="preferencia-nuvem" checked={prioridade==="conta"} onChange={()=>preferir("conta")}/> Manter a da conta</label>
       </fieldset>}
       <p>Ao unir, as favoritas e notas excluídas em um aparelho podem reaparecer.</p>
-      {destino==="conta" && <label><input type="checkbox" checked={aceito} onChange={e=>aceitar(e.target.checked)}/> Unir também neste navegador e salvar automaticamente as próximas respostas, favoritas e notas desta aba até recarregar ou sair.</label>}
+      {destino==="conta" && <label><input type="checkbox" checked={aceito} onChange={e=>aceitar(e.target.checked)}/> Unir também neste navegador e salvar automaticamente respostas, favoritas, notas, alterações do perfil e conquistas desta aba até recarregar ou sair.</label>}
       {destino ? <p><button className="botao" type="button" onClick={confirmar}>
         {destino==="conta"?"Confirmar envio para a conta":"Confirmar união no navegador"}
       </button></p> : <p>

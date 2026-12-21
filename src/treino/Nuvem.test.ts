@@ -1,6 +1,6 @@
-import {describe,expect,test,vi} from "vitest";
+import {beforeEach,afterEach,describe,expect,test,vi} from "vitest";
 import {createClient} from "@supabase/supabase-js";
-import {acompanhar,comparar,consultarCopia,gravarCopia} from "./Nuvem";
+import {acompanhar,comparar,compararPessoal,consultarCopia,gravarCopia} from "./Nuvem";
 import type {Dados,Questao,Tentativa} from "./tipos";
 
 const usuario=crypto.randomUUID();
@@ -137,4 +137,95 @@ test("envios em sequência usam a última versão e param ao sair",async()=>{
     await new Promise(resolve=>setTimeout(resolve,10));
     expect(chamadas).toHaveLength(2);
   }finally{sair();mock.mockRestore();vi.unstubAllGlobals()}
+});
+
+
+beforeEach(()=>{
+  const itens=new Map<string,string>();
+  vi.stubGlobal("localStorage",{
+    getItem:(k:string)=>itens.get(k)??null,
+    setItem:(k:string,v:string)=>itens.set(k,v),
+    removeItem:(k:string)=>itens.delete(k)
+  });
+});
+afterEach(()=>{vi.unstubAllGlobals()});
+
+const perfil={nome:"Ana",etapa:"Pediatra",prova:""};
+const conquistas={ganhas:{"1":0,"3":2000},pendentes:[3],avisos:true};
+const pessoal={perfil,conquistas};
+const preencher=()=>{
+  localStorage.setItem("ped:perfil:v1",JSON.stringify(perfil));
+  localStorage.setItem("ped:conquistas:v1",JSON.stringify(conquistas));
+};
+
+describe("Perfil e conquistas da conta",()=>{
+  test("mantém o perfil local quando a conta ainda usa o formato anterior",async()=>{
+    preencher();
+    const {props,chamadas}=preparar(()=>[remoto]);
+    const consulta=await consultarCopia(props);
+    expect(consulta.remoto?.pessoal).toEqual({});
+    expect(compararPessoal(consulta.pessoal,consulta.remoto!.pessoal,"conta").unido).toEqual(pessoal);
+    expect(chamadas).toHaveLength(1);
+    expect(chamadas[0].corpo).toBeUndefined();
+  });
+  test("transmite e recupera os dois registros sem trocar nomes de campos",async()=>{
+    preencher();
+    const {props,chamadas}=preparar(c=>[{versao:c.versao}]);
+    await gravarCopia(props,null);
+    expect(chamadas[0].corpo.dados.pessoal).toEqual(pessoal);
+    const outro=preparar(()=>[chamadas[0].corpo]);
+    expect((await consultarCopia(outro.props)).remoto?.pessoal).toEqual(pessoal);
+  });
+  test("prioridade resolve campos conflitantes e une emblemas de ambas as fontes",()=>{
+    const conta={perfil:{...perfil,nome:"Bia",prova:"Outra prova"},conquistas:{ganhas:{"3":1000,"4":500},pendentes:[],avisos:false}};
+    const r=compararPessoal(pessoal,conta,"local");
+    expect(r.diferencas).toBe(2);
+    expect(r.unido.perfil).toEqual({...perfil,prova:"Outra prova"});
+    expect(r.unido.conquistas).toEqual({...conquistas,ganhas:{"1":0,"3":1000,"4":500}});
+    const outro=compararPessoal(pessoal,conta,"conta").unido;
+    expect(outro.perfil).toEqual(conta.perfil);
+    expect(outro.conquistas?.avisos).toBe(false);
+    expect(outro.conquistas?.ganhas).toEqual(r.unido.conquistas?.ganhas);
+  });
+  test.each([{perfil:{...perfil,etapa:1}},{conquistas:{...conquistas,pendentes:[17]}},{livros:[]},null])("rejeita cópia inválida %#",async valor=>{
+    const {props}=preparar(()=>[{versao,dados:{...copia,pessoal:valor}}]);
+    await expect(consultarCopia(props)).rejects.toThrow("incompatível");
+  });
+  test("não usa um perfil vazio para encobrir falha de leitura",async()=>{
+    localStorage.setItem("ped:perfil:v1","arquivo corrompido");
+    const {props,chamadas}=preparar(()=>[]);
+    await expect(gravarCopia(props,versao)).rejects.toThrow();
+    expect(chamadas).toHaveLength(0);
+  });
+  test("só envia após ativação, conserva o álbum nas próximas respostas e pausa se outra aba mudar o perfil",async()=>{
+    preencher();
+    vi.stubGlobal("window",new EventTarget());
+    const {props,chamadas}=preparar(c=>[{versao:c.versao}]);
+    let sair=()=>{};
+    const mock=vi.spyOn(props.cliente.auth,"onAuthStateChange").mockImplementation((fn:any)=>{
+      sair=()=>fn("SIGNED_OUT",null);
+      return {data:{subscription:{unsubscribe(){}}}} as any;
+    });
+    try{
+      const evento=()=>window.dispatchEvent(new Event("ped:perfil-alterado"));
+      evento();
+      expect(chamadas).toHaveLength(0);
+      acompanhar(props,versao);
+      const novo={...perfil,nome:"Bia"};
+      localStorage.setItem("ped:perfil:v1",JSON.stringify(novo));
+      evento();
+      const album={...conquistas,ganhas:{...conquistas.ganhas,"4":3300}};
+      localStorage.setItem("ped:conquistas:v1",JSON.stringify(album));
+      evento();evento();
+      window.dispatchEvent(new CustomEvent("ped:alteracao",{detail:{antes:dados,dados:{...dados,favoritas:[]}}}));
+      await vi.waitFor(()=>expect(chamadas).toHaveLength(3));
+      expect(chamadas[0].corpo.dados.pessoal).toEqual({perfil:novo,conquistas});
+      expect(chamadas[2].corpo.dados.pessoal).toEqual({perfil:novo,conquistas:album});
+      expect(chamadas[2].corpo.dados.favoritas).toEqual([]);
+      window.dispatchEvent(Object.assign(new Event("storage"),{key:"ped:perfil:v1"}));
+      preencher();evento();
+      await new Promise(resolve=>setTimeout(resolve,10));
+      expect(chamadas).toHaveLength(3);
+    }finally{sair();mock.mockRestore()}
+  });
 });

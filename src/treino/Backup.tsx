@@ -1,3 +1,4 @@
+import {exportarPerfil,validarPerfil,mesclarPerfil,type BackupPerfil} from "./backupPerfil";
 import {exportarEstudo,validarEstudo,mesclarEstudo} from "./backupEstudo";
 type Extras=ReturnType<typeof validarEstudo>;
 import {useState} from "react";
@@ -9,6 +10,7 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   const b=JSON.parse(texto);
   if(b?.aplicativo!=="Ped Questões" || b.versao!==1 || !Array.isArray(b.historico) ||
     !Array.isArray(b.favoritas) || !b.notas || typeof b.notas!=="object" || Array.isArray(b.notas)) throw Error();
+  validarPerfil(b.pessoal);
   const valido=(id:unknown)=>typeof id==="string" && mapa.has(id);
   if(!b.favoritas.every(valido) || Object.entries(b.notas).some(([id,v])=>!valido(id)||typeof v!=="string")) throw Error();
   const historico=b.historico.map((t:Tentativa)=>{
@@ -25,6 +27,7 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
 export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean;aberto?:boolean}){
   const [previa,conferir]=useState<Dados>();
   const [erro,falha]=useState("");
+  const [pessoal,preparar]=useState<BackupPerfil>();
   const [extras,estudo]=useState<Extras>();
   const [mensagem,informar]=useState("");
   const [abrindo,aguardar]=useState(false);
@@ -32,7 +35,7 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
     falha("");informar("");
     let copia:Blob;
     try{
-      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo()})],{type:"application/json"});
+      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil()})],{type:"application/json"});
     }catch{falha("Não foi possível ler os dados de estudo deste navegador.");return}
     if(copia.size>8*1024*1024){falha("A cópia ultrapassa o limite de 8 MB.");return}
     const url=URL.createObjectURL(copia);
@@ -41,14 +44,14 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   async function abrir(file?:File){
-    conferir(undefined);estudo(undefined);falha("");informar("");
+    conferir(undefined);estudo(undefined);preparar(undefined);falha("");informar("");
     if(!file)return;
     aguardar(true);
     try{
       if(file.size>8*1024*1024)throw Error();
       const texto=await file.text();
       const base=importar(texto,mapa);
-      const extra=JSON.parse(texto).estudo;
+      const {estudo:extra,pessoal:recebido}=JSON.parse(texto);
       if(extra!==undefined){
         const validado=validarEstudo(extra);
         const provas=new Set([...mapa.values()].map(q=>q.prova.id));
@@ -65,6 +68,7 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
         }
         estudo(validado);
       }
+      preparar(validarPerfil(recebido));
       conferir(base);
     }catch{falha("Não foi possível validar esta cópia. Confira o arquivo e o limite de 8 MB.")}finally{aguardar(false)}
   }
@@ -75,16 +79,23 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
     if(extras&&!mesclarEstudo(extras)){
       falha("O histórico foi salvo, mas a biblioteca ou os filtros não couberam. Guarde o arquivo para tentar novamente.");return
     }
-    falha("");informar("Cópia integrada neste navegador.");conferir(undefined);estudo(undefined);
+    if((pessoal?.perfil||pessoal?.conquistas)&&!mesclarPerfil(pessoal)){
+      falha("O histórico foi salvo, mas não foi possível unir o perfil e as conquistas. Guarde o arquivo para tentar novamente.");return
+    }
+    falha("");informar(pessoal?.perfil||pessoal?.conquistas?"Cópia integrada. Reabra Minha página para atualizar o perfil e as conquistas.":"Cópia integrada neste navegador.");conferir(undefined);estudo(undefined);preparar(undefined);
   }
   return <details className="bloco" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
-    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, leituras e trechos grifados nos resumos. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
+    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, leituras, trechos grifados nos resumos, perfil e conquistas. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>
     <p><label>Importar cópia do Ped Questões <input style={{maxWidth:"100%"}} disabled={abrindo} type="file" accept=".json" onChange={e=>{abrir(e.target.files?.[0]);e.target.value=""}}/></label></p>
     {abrindo && <p role="status">Conferindo a cópia…</p>}
     {erro && <p role="alert">{erro}</p>}
     {mensagem && <p role="status">{mensagem}</p>}
+    {previa&&(pessoal?.perfil||pessoal?.conquistas)&&<p>
+      {pessoal.perfil&&"O perfil preenche apenas os campos vazios neste aparelho. "}
+      {pessoal.conquistas&&"A cópia contém "+Object.keys(pessoal.conquistas.ganhas).length+" conquistas. As conquistas locais serão mantidas."}
+    </p>}
     {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
     {previa && <><p>{previa.historico.length} respostas e {previa.favoritas.length} favoritas no arquivo. Os dados locais têm prioridade em conflitos. São mantidos até 12 filtros salvos.</p>
     <button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={()=>conferir(undefined)}>Cancelar</button></>}

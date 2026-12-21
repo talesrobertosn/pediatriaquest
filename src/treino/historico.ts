@@ -18,7 +18,12 @@ export function ler<T>(chave:string,padrao:T):T {
   catch {return padrao}
 }
 export function gravar(chave:string,valor:unknown){
-  try {localStorage.setItem(chave,JSON.stringify(valor));return true}
+  try {
+    localStorage.setItem(chave,JSON.stringify(valor));
+    if(typeof window!=="undefined" && (chave==="ped:perfil:v1" || chave==="ped:conquistas:v1"))
+      window.dispatchEvent(new Event("ped:perfil-alterado"));
+    return true;
+  }
   catch {return false}
 }
 export function lerDados():Dados {
