@@ -1,4 +1,5 @@
 import { href } from '../util/rotas'
+import { ESPECIALIDADE } from '../especialidade'
 import '../estilos/paginas/TextoEditorial.css'
 
 /**
@@ -160,7 +161,7 @@ export function Referencias({ itens, notaIA }: { itens?: string[]; notaIA?: bool
       <summary>{itens?.length ? `Referências · ${itens.length}` : 'Sobre este comentário'}</summary>
       {notaIA && (
         <p className="referencias__nota">
-          Comentário baseado na bibliografia de referência da ortopedia. Confira sempre na fonte
+          Comentário baseado na bibliografia de referência da {ESPECIALIDADE.area}. Confira sempre na fonte
           indicada; quando houver revisão médica individual, ela será indicada.{' '}
           <a href={href('/sobre')}>Como os comentários são feitos</a>
         </p>

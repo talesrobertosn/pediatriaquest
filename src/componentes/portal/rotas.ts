@@ -57,7 +57,7 @@ const TODOS_OS_GRUPOS: Grupo[] = [
       { destino: '/temas-que-mais-caem', rotulo: 'Temas que mais caem', texto: 'Veja os assuntos mais cobrados por prova.', icone: 'temas', assinante: true, chaves: 'incidencia mais cobrado o que cai assuntos prova' },
       { destino: '/flashcards/cripta', rotulo: 'Torneio de Flashcards', texto: 'Aprenda com flashcards em formato de jogo.', icone: 'torneio', chaves: 'cripta jogo cartas torneio' },
       // Blog (Tales, 09/11/2026): páginas estáticas em public/blog/, abertas a todos e no sitemap.
-      { destino: '/blog/', rotulo: 'Blog Ped Questões', texto: 'Como estudar por questões e dicas para o R1.', icone: 'blog', novo: 'Novo', chaves: 'blog artigos como estudar questoes estudo ativo metodo r1 r2 residencia curso ortopedia dicas' },
+      { destino: '/blog/', rotulo: 'Blog Ped Questões', texto: 'Como estudar por questões e dicas para o R1.', icone: 'blog', novo: 'Novo', chaves: 'blog artigos como estudar questoes estudo ativo metodo r1 r2 residencia curso pediatria dicas' },
     ],
   },
   {

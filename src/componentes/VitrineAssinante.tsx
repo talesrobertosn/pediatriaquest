@@ -20,7 +20,7 @@ function duracaoPorExtenso(min: number): string {
 
 /** O texto do cartão do Simulado Nacional; sem os números da edição (ainda carregando, sem rede), não cita nenhum. */
 function textoSimuladoDoMes(mes: string, formato: Formato): string {
-  const tamanho = formato ? `${formato.total} questões oficiais em ${duracaoPorExtenso(formato.duracaoMin)}` : 'questões oficiais do TEOT e do TARO'
+  const tamanho = formato ? `${formato.total} questões oficiais em ${duracaoPorExtenso(formato.duracaoMin)}` : 'questões de provas oficiais'
   return `A prova de ${mes}: ${tamanho}, com correção comentada e ranking nacional.`
 }
 

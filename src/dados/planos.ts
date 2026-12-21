@@ -29,7 +29,7 @@ export const ECONOMIA_ANUAL = economiaAnual(ANUAL)
 function montarPlanos(semestral: number, anual: number): readonly [Plano, Plano, Plano] {
   const economia = economiaAnual(anual)
   return [
-    { id: 'mensal', nome: 'Mensal', total: MENSAL, meses: 1, destaque: false, chamada: 'Prepare-se para o TEOT por menos que uma pizza por mês.' },
+    { id: 'mensal', nome: 'Mensal', total: MENSAL, meses: 1, destaque: false, chamada: 'Prepare-se para a prova de título por menos que uma pizza por mês.' },
     { id: 'semestral', nome: 'Semestral', total: semestral, meses: 6, destaque: false, chamada: 'Seis meses de estudo, pagos de uma vez, por menos que uma pizza por mês.' },
     { id: 'anual', nome: 'Anual', total: anual, meses: 12, destaque: true, chamada: economia === 'metade do preço' ? 'O melhor preço: o ano todo, pago de uma vez, pela metade do preço do mensal.' : `O melhor preço: o ano todo, pago de uma vez, ${economia} que o mensal.` },
   ]

@@ -23,7 +23,7 @@ import './CartaConvite.css'
 
 const LINK_SITE = SITE.url.replace(/\/$/, '')
 /** Sem o link pessoal (visitante, link que não carregou ou as 12 indicações já feitas): o convite de sempre. */
-export const TEXTO_CONVITE = `Tô usando o ${SITE.nome} pra estudar pra prova de título. Tem as questões das provas oficiais (TEOT, TARO e outras) com comentário de cada alternativa, e dá pra usar de graça todo dia.
+export const TEXTO_CONVITE = `Tô usando o ${SITE.nome} pra estudar pra prova de título. Tem as questões das provas oficiais com comentário de cada alternativa, e dá pra usar de graça todo dia.
 
 ${LINK_SITE}`
 

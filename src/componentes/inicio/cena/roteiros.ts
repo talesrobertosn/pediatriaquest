@@ -134,7 +134,7 @@ export const ROTEIROS: Roteiro[] = [
     { quem: 'coruja', fala: 'Décima segunda costela, flutuante. Pode deixar aí.' }] },
   // Terceira leva (09/11/2026): o acampamento lembra as fogueiras de descanso dos jogos de aventura sombrios.
   { id: 'nevoa', peso: 1, raro: true, passos: [
-    { quem: 'esqueleto', fala: 'Uma névoa no caminho. Do outro lado, o chefe: o TEOT.', acao: { tipo: 'pose', id: 'luneta' } },
+    { quem: 'esqueleto', fala: 'Uma névoa no caminho. Do outro lado, o chefe: a prova de título.', acao: { tipo: 'pose', id: 'luneta' } },
     { quem: 'coruja', fala: 'Respire. Quem revisa todo dia atravessa a névoa já sabendo o padrão do chefe.' },
     { quem: 'gato', fala: 'Eu fico aqui. Névoa dá sono.', acao: { tipo: 'gato-pose', id: 'ronronando' } }] },
   { id: 'mimico', peso: 1, raro: true, precisa: ['gato'], passos: [

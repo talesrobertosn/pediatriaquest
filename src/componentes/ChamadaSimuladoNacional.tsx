@@ -55,8 +55,8 @@ export function ChamadaSimuladoNacional() {
     : antes ? `Simulado Nacional: abre ${abre.semana}, ${abre.data}, às ${abre.hora}`
     : `Simulado Nacional no ar até ${fecha.semana}, ${fecha.data}`
   const linha = antes
-    ? `${destaque.total} questões oficiais do TEOT e do TARO · ${duracao} · ranking nacional. Abre em ${contagem(Date.parse(destaque.abre_em) - agora)}.`
-    : `${destaque.total} questões oficiais do TEOT e do TARO · ${duracao} · ranking nacional. Comece quando quiser até ${fecha.hora} de ${fecha.semana}.`
+    ? `${destaque.total} questões de provas oficiais · ${duracao} · ranking nacional. Abre em ${contagem(Date.parse(destaque.abre_em) - agora)}.`
+    : `${destaque.total} questões de provas oficiais · ${duracao} · ranking nacional. Comece quando quiser até ${fecha.hora} de ${fecha.semana}.`
 
   const botao = (() => {
     switch (estado) {

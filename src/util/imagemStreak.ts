@@ -1,5 +1,6 @@
 import { ALTERNATIVAS, COR_DESTAQUE } from '../marca/Simbolo'
 import { SITE } from '../config'
+import { ESPECIALIDADE } from '../especialidade'
 import { MARCOS_STREAK } from '../estado/streak'
 
 const LADO = 1080
@@ -44,7 +45,7 @@ export function desenharMarca(ctx: CanvasRenderingContext2D, x: number, yMeio: n
   ctx.fillText('Questões', x + 74 + larguraOrto, yMeio)
 }
 
-const LEGENDAS = ['Estudando ortopedia todos os dias', 'Questão por questão, dia após dia', 'Constância que vira resultado', 'Um pouco todo dia, sem pular nenhum']
+const LEGENDAS = [`Estudando ${ESPECIALIDADE.area} todos os dias`, 'Questão por questão, dia após dia', 'Constância que vira resultado', 'Um pouco todo dia, sem pular nenhum']
 
 export const FONTE = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
 const FONTE_MARCA = `"Plus Jakarta Sans", ${FONTE}`

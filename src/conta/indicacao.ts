@@ -21,7 +21,7 @@ export interface MinhaIndicacao {
 export const linkIndicacao = (codigo: string) => `${SITE.url.replace(/\/$/, '')}/#/convite/${codigo}`
 
 export function textoIndicacao(codigo: string) {
-  return `Tô usando o ${SITE.nome} pra estudar pra prova de título: questões das provas oficiais (TEOT, TARO e outras), comentadas alternativa por alternativa. Entra pelo meu link: respondendo 20 questões, a gente ganha ${DIAS_POR_AMIGO} dias do plano completo cada um.\n${linkIndicacao(codigo)}`
+  return `Tô usando o ${SITE.nome} pra estudar pra prova de título: questões das provas oficiais, comentadas alternativa por alternativa. Entra pelo meu link: respondendo 20 questões, a gente ganha ${DIAS_POR_AMIGO} dias do plano completo cada um.\n${linkIndicacao(codigo)}`
 }
 
 let pedido: { usuario: string; promessa: Promise<MinhaIndicacao | null> } | null = null

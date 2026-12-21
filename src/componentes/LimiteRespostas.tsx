@@ -123,7 +123,7 @@ function OfertaLimite({ consumidas, limite, sequencia, tempo, aoFechar, larga = 
         <section className="pw-oferta" aria-label="Assinatura mensal">
           <p className="pw-oferta__preco"><small>R$</small><b>{MENSAL.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</b><small>/mês</small></p>
           <p className="pw-oferta__sub">Sem fidelidade · questões sem limite</p>
-          <p className="pw-oferta__pizza"><PizzaPixel className="pw-oferta__fatia" />Prepare-se para o TEOT por menos que uma pizza por mês.</p>
+          <p className="pw-oferta__pizza"><PizzaPixel className="pw-oferta__fatia" />Prepare-se para a prova de título por menos que uma pizza por mês.</p>
           <a className="cristal pw-oferta__cta" href={href('/assinatura?plano=mensal')}>Assinar o mensal</a>
           <p className="pw-oferta__garantia"><Icone nome="certo" tamanho={14} /> Mudou de ideia? Em até 7 dias, o reembolso é um só clique.</p>
           <a className="pw-oferta__planos" href={href('/assinatura')}>Ver também o semestral e o anual <Icone nome="direita" tamanho={14} /></a>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { SITE, fraseGratis } from '../config'
+import { ESPECIALIDADE } from '../especialidade'
 import { Simbolo } from '../marca/Simbolo'
 import { Icone } from './Icone'
 
@@ -20,9 +21,9 @@ const ESPERA_ENTRADA = 1500
 const PAUSA_COMPARTILHOU = 90 * DIA
 
 // Texto que chega pronto no WhatsApp; *negrito* é a formatação do próprio app.
-export const MENSAGEM = `Olá! Quero indicar o *Ped Questões*, um banco de questões de ortopedia que dá para usar de graça.
+export const MENSAGEM = `Olá! Quero indicar o *Ped Questões*, um banco de questões de ${ESPECIALIDADE.area} que dá para usar de graça.
 
-Reúne provas do TEOT, TARO, fellowships e R4, com comentário em cada alternativa e revisão das questões erradas. ${fraseGratis('convite')}
+Questões de prova com comentário em cada alternativa e revisão das questões erradas. ${fraseGratis('convite')}
 
 ${SITE.url}`
 
@@ -133,7 +134,7 @@ export function ConviteCompartilhar({ ativo }: { ativo: boolean }) {
       <div className="convite__conversa" aria-live="polite">
         {digitando ? <span className="convite__digitando" aria-label="digitando"><i /><i /><i /></span> : <>
           <p className="convite__balao">Que bom ter você estudando por aqui.</p>
-          <p className="convite__balao">Tem colegas de residência estudando para o TEOT ou fellowship? <b>Mande o banco para eles.</b> Dá para usar de graça todo dia, e é o que mais ajuda o projeto a crescer.</p>
+          <p className="convite__balao">Tem colegas de residência estudando para a prova de título? <b>Mande o banco para eles.</b> Dá para usar de graça todo dia, e é o que mais ajuda o projeto a crescer.</p>
         </>}
       </div>
       {!digitando && <div className="convite__acoes">

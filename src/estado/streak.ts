@@ -1,6 +1,7 @@
 // Dias de São Paulo (src/util/dia.ts), como o servidor confere sequencia_em no ranking.
 import { chaveDoDia as chaveDia, numeroDoDia, somarDias } from '../util/dia'
 import type { RegistroQuestao } from './revisao'
+import { ESPECIALIDADE } from '../especialidade'
 
 /** Quantas questões por dia mantêm a sequência viva. */
 export const META_STREAK_DIARIA = 5
@@ -82,13 +83,13 @@ export function proximoMarco(atual: number): number | null {
 
 /**
  * Variações da frase que descreve a sequência, para não repetir sempre
- * "estudando ortopedia" — todas encaixam em "Você está {frase} há N dias".
+ * a mesma frase: todas encaixam em "Você está {frase} há N dias".
  * A escolha depende do tamanho da sequência (determinística, não muda a
  * cada nova renderização da mesma sequência).
  */
 const FRASES_SEQUENCIA = [
   'respondendo questões',
-  'resolvendo questões de ortopedia',
+  `resolvendo questões de ${ESPECIALIDADE.area}`,
   'treinando com questões do banco',
   'mantendo as questões em dia',
   'encarando questões de prova',
