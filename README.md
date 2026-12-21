@@ -7,6 +7,7 @@ O site, quando existir, será `pedquestoes.com.br`.
 - Projeto completo: [`ideias/BRAINSTORM-COMPLETO.md`](ideias/BRAINSTORM-COMPLETO.md) (PDF de 76 páginas em
   [`ideias/Ped-Questoes-Projeto-Completo.pdf`](ideias/Ped-Questoes-Projeto-Completo.pdf))
 - Pesquisa das provas: [`ideias/PESQUISA-PROVAS.md`](ideias/PESQUISA-PROVAS.md)
+- Código aberto que já existe e pode agregar: [`ideias/PESQUISA-CODIGO-ABERTO.md`](ideias/PESQUISA-CODIGO-ABERTO.md)
 - Prompt para o ChatGPT achar provas antigas: [`ideias/PROMPT-CHATGPT-PROVAS.md`](ideias/PROMPT-CHATGPT-PROVAS.md)
 - A Turma (Pepê, Gigi, Tatá), folhas-modelo v1: [`ideias/arte/`](ideias/arte/)
 - Como começar uma conversa nova sobre o projeto: [`PROMPT-INICIAL.md`](PROMPT-INICIAL.md)

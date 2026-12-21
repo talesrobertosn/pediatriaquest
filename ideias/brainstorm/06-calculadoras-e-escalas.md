@@ -226,3 +226,20 @@ diluição de drogas vasoativas (com dupla checagem e aviso).
   meningite" e o servidor MCP responde com o mesmo motor e a mesma fonte.
 - **Licenciamento B2B** para hospitais e residências (tela de emergência personalizada com o protocolo do
   hospital).
+
+## 6.8 Código aberto que já existe (levantamento de 21/12/2026)
+
+Há projetos abertos de calculadoras pediátricas que encurtam o caminho, e o Tales pediu para aproveitar o que
+der, com crédito. O levantamento completo, com a licença de cada um, está em
+`ideias/PESQUISA-CODIGO-ABERTO.md`. Resumo:
+
+- **Dá para copiar com crédito (licença permissiva):** PedsCore e pediatric-calculators (calculadoras
+  pediátricas e neonatais em TypeScript, com fonte e avisos), ts-fsrs (revisão espaçada), jsgrowup e
+  child-growth-charts (escore Z e curvas da OMS), PediaMetric (antropometria, brasileiro) e o calendário vacinal
+  brasileiro de 2026 em planilha.
+- **Só para conferir resultado (GPL ou AGPL):** as bibliotecas de crescimento do colégio de pediatria do Reino
+  Unido, o gigs e o pediascores-growth. Copiar obrigaria a abrir o código do Ped.
+- **Só com autorização do autor (sem licença):** a calculadora de dose Paediatric-Dosing, que é o melhor modelo
+  de tela de dose encontrado.
+- **Regra que não muda:** dose de outro país não entra; código copiado passa pelos mesmos testes-gabarito e pela
+  mesma revisão da pediatra (6.1).

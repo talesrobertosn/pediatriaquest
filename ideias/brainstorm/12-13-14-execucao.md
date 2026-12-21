@@ -123,7 +123,11 @@ Sua tarefa agora: <tarefa>. Entregue: o PR, a lista do que mudou, o que testou e
 9. **Permissão de uso das provas de residência** (novo em 21/12/2026): decidir quem confere o edital ou o aviso
    de cada banca antes de qualquer questão ir ao ar. Proposta: campo de autorização por questão e trava de
    publicação (Parte 7.5.1).
-10. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.
+10. **Código aberto de terceiros** (novo em 21/12/2026, pedido do Tales: "iremos copiar e dar os créditos").
+    Levantamento em `ideias/PESQUISA-CODIGO-ABERTO.md`. Proposta: copiar só o que tem licença permissiva (MIT,
+    BSD, ISC, Apache), com página de créditos; não copiar o que é GPL ou AGPL nem o que não tem licença, porque
+    aí o crédito não basta; pedir autorização aos autores de dois projetos que valem a pena.
+11. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.
 
 # Apêndice A · Glossário rápido
 
