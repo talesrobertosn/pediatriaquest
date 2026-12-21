@@ -85,6 +85,8 @@ export function lerSalvos():Salvo[]{
     return salvos.filter(({nome,f}:Salvo)=>typeof nome==="string" && f &&
       Object.hasOwn(tipos,f.tipo)&&Object.hasOwn(ordens,f.ordem)&&Object.hasOwn(estados,f.estado)&&
       ["treino","simulado"].includes(f.modo) && typeof f.busca==="string" &&
+      typeof f.imagem==="boolean" && typeof f.chave==="boolean" &&
+      (f.dificuldade===undefined||["","alta","media","baixa"].includes(f.dificuldade)) &&
       Number.isInteger(f.limite)&&f.limite>=0 && [f.temas,f.provas].every(x=>Array.isArray(x)&&x.every(y=>typeof y==="string"))
     ).slice(0,12);
   }catch{return []}
