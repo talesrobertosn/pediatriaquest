@@ -32,7 +32,7 @@ do mesmo jeito: **PR em rascunho**, juntado pelo Publicador quando o Tales diz "
    `docs/pedquestoes/CONTRATOS.md` e um PR separado, antes de quem depende dela.
 5. Revisão cruzada: o PR do Codex é lido pelo Claude e vice-versa (comentário curto, não bloqueante), exceto em
    calculadoras, onde a revisão cruzada **é obrigatória** além da pediatra.
-6. Toda dúvida clínica vai para `~/PedQuestoes-Biblioteca/REVISAR-PEDIATRA.md`; toda decisão de produto para
+6. Toda dúvida clínica vai para `~/PedQuestoes/Biblioteca/REVISAR-PEDIATRA.md`; toda decisão de produto para
    `REVISAR-TALES.md`.
 
 ## 12.4 Prompt-mestre para o Codex (rascunho)
@@ -109,9 +109,8 @@ Sua tarefa agora: <tarefa>. Entregue: o PR, a lista do que mudou, o que testou e
    rascunho x proibida).
 3. Aprovar a **arquitetura B** (mesmo código, banco separado).
 4. Aprovar **preços** e a tabela grátis x assinante.
-5. ~~Escolher o endereço do site.~~ **Definido pelo Tales em 21/12/2026: `pedquestoes.com.br`.** Continuam com o
-   Tales: (a) **registrar** o domínio no registro.br (proposta: já, sem esperar a Fase 0, porque o registro é
-   barato e o nome estava livre na consulta de 21/12/2026); (b) confirmar que o nome da marca é "Ped Questões"
+5. ~~Escolher o endereço do site.~~ **Definido pelo Tales em 21/12/2026: `pedquestoes.com.br`.** **Domínio comprado pelo Tales em
+   21/12/2026.** Continuam com o Tales: (b) confirmar que o nome da marca é "Ped Questões"
    (o repositório se chama `pediatriaquest`, nome de trabalho); (c) decidir se registra também
    `pedquestoes.com` (proposta: sim, só redirecionando); (d) reservar o Instagram `@pedquestoes`.
 6. Fechar o **acordo com a pediatra** (papel, entregas, remuneração, nome no site).
@@ -131,9 +130,11 @@ Sua tarefa agora: <tarefa>. Entregue: o PR, a lista do que mudou, o que testou e
     autorização para a pressão arterial do ERICA e para as curvas de síndrome de Down e de paralisia cerebral,
     ou deixá-las desligadas; (c) manter como link os instrumentos clínicos que têm dono (FLACC, Wong-Baker e
     outros); (d) usar os projetos GPL e AGPL só como gabarito de teste.
-11. **Começo da construção** (novo em 21/12/2026): o roteiro que o ChatGPT escreveu pede código funcionando
-    (19 módulos, banco, painel). Isso é a fase de construção, que o `CLAUDE.md` diz que só começa quando o Tales
-    avisar. Proposta: o Tales diz se a fase mudou e em qual repositório o código do Ped vai nascer.
+11. ~~Começo da construção.~~ **Decidido pelo Tales em 21/12/2026:** a construção começou e o código pode ficar
+    no repositório `pediatriaquest`. Primeiro passo feito: sete motores de cálculo copiados para `terceiros/`,
+    com 966 testes passando. Continua com o Tales: confirmar a **arquitetura** (item 3): o Ped nasce do código
+    do Orto, como a Parte 3 recomenda, ou cresce aqui do zero. Atenção: este repositório é público; o código do
+    Orto e o conteúdo pago não devem vir para cá sem o Tales decidir tornar o repositório privado.
 12. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.
 
 # Apêndice A · Glossário rápido

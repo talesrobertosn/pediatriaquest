@@ -1,0 +1,10 @@
+import { defineConfig } from "vitest/config";
+
+// Roda os testes dos motores copiados de terceiros e, depois, os do nucleo do Ped.
+export default defineConfig({
+  test: {
+    include: ["terceiros/**/*.test.ts", "nucleo/**/*.test.ts"],
+    // O teste do pediatric-calculators usa o executor do proprio Node (npm run test:contas).
+    exclude: ["**/node_modules/**", "terceiros/pediatric-calculators/**"],
+  },
+});

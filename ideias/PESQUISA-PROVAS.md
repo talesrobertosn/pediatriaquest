@@ -105,7 +105,7 @@ O que observar antes de usar:
   seção acima: questão com a fonte citada e comentário próprio, e conferir cada edital ou aviso da banca.
 - **Lista grande:** o roteiro que o ChatGPT escreveu fala em 148 PDFs verificados e em uma planilha com os
   metadados. Essa lista e a planilha ainda não chegaram aqui; quando o Tales mandar, os endereços entram nesta
-  seção e a planilha fica em `~/PedQuestoes-Biblioteca/` (fora do git).
+  seção e a planilha fica em `~/PedQuestoes/Biblioteca/` (fora do git).
 
 ## 4. Livros e fontes principais (validar com a pediatra)
 
