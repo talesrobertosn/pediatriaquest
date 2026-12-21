@@ -12,6 +12,7 @@ function gravarJson(chave: string, valor: unknown) {
 }
 
 export const opcoes = {
+  embaralhar: "Embaralhar alternativas ao repetir questões no treino",
   mapa: "Mapa ao lado no computador",
   placar: "Placar de acertos no treino",
   atalhos: "Atalhos ao lado",
@@ -23,7 +24,7 @@ export const opcoes = {
   etiquetasSimulado: "Mostrar temas no simulado"
 };
 type Opcao = keyof typeof opcoes;
-const padrao:Record<Opcao,boolean> = {mapa:false,placar:false,atalhos:false,dicasTeclado:false,
+const padrao:Record<Opcao,boolean> = {embaralhar:false,mapa:false,placar:false,atalhos:false,dicasTeclado:false,
   pomodoro:false,somPomodoro:true,leitura:false,etiquetas:true,etiquetasSimulado:false};
 
 export function usarPreferenciasSessao(){

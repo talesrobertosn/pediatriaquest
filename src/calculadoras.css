@@ -1,0 +1,66 @@
+.calc-abertura{display:grid;grid-template-columns:1fr minmax(300px,44%);align-items:center;gap:14px;margin-bottom:18px}
+.calc-abertura .passeio[data-lugar]{margin:0;width:100%;min-height:0}
+.calc-abertura h1{font-size:clamp(34px,4vw,54px)}
+.calc-nuvem{background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:24px;padding:clamp(14px,2.5vw,28px);box-shadow:var(--sombra-1)}
+.calc-busca,.calc-atalhos,.calc-pilula,.calc-pilula a,.calc-voltar,.calc-comandos,.calc-titulo,.calc-escolhas{display:flex;align-items:center}
+.calc-busca{gap:10px;border-bottom:2px solid var(--ped-traco);margin-bottom:16px;padding-bottom:8px;color:var(--ped-marca-forte)}
+.calc-busca:focus-within{border-color:var(--ped-marca-forte)}
+.calc-busca input{border:0;background:transparent;flex:1;min-width:0;color:var(--ped-texto);font:inherit;height:44px}
+.calc-busca input::-webkit-search-cancel-button{display:none}
+.calc-nuvem button,.calc-comandos button,.calc-escolhas button{cursor:pointer;color:inherit;background:transparent;border:none;font:inherit;min-height:44px;touch-action:manipulation}
+.calc-atalhos,.calc-escolhas{flex-wrap:wrap;gap:10px}
+.calc-pilula{background:var(--ped-fundo);border:1px solid var(--ped-traco);border-radius:30px;max-width:100%;color:var(--ped-texto);transition:background .16s}
+.calc-pilula[data-fixada=true]{background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
+.calc-pilula:hover,.calc-pilula:has([aria-current]){background:var(--ped-marca-veu);color:var(--ped-marca-forte);border-color:currentColor}
+.calc-pilula a{gap:6px;color:inherit;text-decoration:none;padding:9px 10px 9px 18px;min-height:46px;border-radius:30px;font:700 18px/1.2 var(--fonte-titulo)}
+.calc-pilula button{padding:0;width:42px;border-radius:50%;display:grid;place-items:center;flex:none}
+.calc-pilula button:hover{background:var(--ped-cartao-2)}
+.calc-legenda{margin:16px 0 0;font-size:14px;color:var(--ped-texto-2)}
+.calc-catalogo,.calc-trocar{margin:18px 0}
+.calc-catalogo summary,.calc-trocar summary{cursor:pointer;color:var(--ped-marca-forte);font-weight:700;padding:8px 0}
+.calc-voltar{gap:12px;font-size:15px;flex-wrap:wrap}
+.calc-trocar{margin:3px 0 12px;font-size:15px}
+.calc-titulo{gap:14px}
+.calc-titulo h1{font-size:clamp(26px,3vw,39px)}
+.calc-titulo .objeto{width:52px}
+.calc-detalhe .publico{margin:6px 0}
+.calc-desc{font-size:16px;margin-bottom:16px}
+.calc-detalhe .ferramenta{margin-top:12px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px 24px;align-items:start}
+.calc-comandos{position:sticky;top:81px;z-index:2;background:var(--ped-fundo);padding:8px 0;gap:10px;justify-content:space-between;border-bottom:1px solid var(--ped-traco);grid-column:1/-1}
+.calc-comandos button,.calc-escolhas button{background:var(--ped-cartao);border:1px solid var(--ped-traco);padding:9px 14px;font-size:15px;font-weight:600;border-radius:22px;line-height:1.3}
+.calc-comandos button:last-child{background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
+.calc-detalhe .campo{scroll-margin-block:164px 110px;border-bottom:1px dashed var(--ped-traco);padding-bottom:14px;margin:0 0 12px}
+.calc-detalhe .campo input{max-width:300px;border:1px solid var(--ped-texto-2);border-radius:14px;scroll-margin-block:175px 108px}
+.calc-escolhas{gap:7px;align-items:stretch}
+.calc-escolhas button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:72px;text-align:left;max-width:100%;scroll-margin-block:175px 108px}
+.calc-escolhas b{border-radius:50%;background:var(--ped-cartao-2);color:var(--ped-texto);width:25px;height:25px;display:grid;place-items:center;flex:none}
+.calc-escolhas button:hover{border-color:var(--ped-marca-forte)}
+.calc-escolhas button[aria-pressed=true]{border-color:var(--ped-marca-forte);background:var(--ped-marca-veu);color:var(--ped-marca-forte);box-shadow:inset 0 0 0 1px}
+.calc-escolhas button[aria-pressed=true]::after{content:"✓";font-weight:bold}
+.calc-detalhe .resultado{margin:0;position:sticky;top:160px;overflow-wrap:anywhere;scroll-margin-block:170px 100px}
+.calc-detalhe .resultado-topo{align-items:flex-start;flex-direction:column}
+.calc-detalhe .resultado-topo>div{width:100%}
+.calc-detalhe .resultado .linha{flex-wrap:wrap;gap:4px}
+.calc-detalhe .resultado .linha strong{white-space:normal;font-size:28px}
+.calc-detalhe .calc-cuidado{font-size:14px;margin-top:10px}
+@media(min-width:720px){
+.calc-opcoes[data-binario=true]{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+.calc-opcoes[data-binario=true] legend{float:left;margin:0}
+.calc-opcoes[data-binario=true] p{grid-column:1/-1}
+}
+@media(max-width:900px){
+.calc-detalhe .ferramenta{grid-template-columns:1fr}
+.calc-detalhe .resultado{position:static}
+}
+@media(max-width:940px){
+.calc-comandos{top:66px}
+.calc-abertura{display:block}
+.calc-abertura .passeio[data-lugar]{margin-top:10px}
+.calc-abertura .etiqueta{display:none}
+.calc-pilula a{font-size:16px;padding:6px 4px 6px 11px;min-height:44px}
+.calc-atalhos{gap:7px}
+.calc-busca input{font-size:16px}
+.calc-comandos button{padding:7px 10px;font-size:14px}
+.calc-titulo .objeto{width:40px}
+.calc-escolhas button{padding:8px 11px}
+}

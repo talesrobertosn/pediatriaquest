@@ -57,6 +57,7 @@ export const pressao: Ferramenta = {
     if (!positivo(estatura)) return erro({ estatura: "Informe um valor positivo em cm." });
     if (!positivo(sistolica)) return erro({ sistolica: "Informe um valor positivo em mmHg." });
     if (!positivo(diastolica)) return erro({ diastolica: "Informe um valor positivo em mmHg." });
+    if (sistolica <= diastolica) return erro({ diastolica: "Confira as duas medidas. A sistólica deve ser maior que a diastólica." });
 
     const tabela = tabelas[sexo];
     const lms = lookupLms(idade < 24 ? tabela.comprimento : tabela.estatura, idade);

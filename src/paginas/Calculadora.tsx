@@ -1,3 +1,4 @@
+import {lembrar,Nuvem} from "../componentes/Nuvem";
 import { useEffect } from "react";
 import { Objeto } from "../componentes/Objeto";
 import { ferramentaPorId } from "../../nucleo/registro";
@@ -7,15 +8,16 @@ import { NaoEncontrada } from "./NaoEncontrada";
 export const Calculadora = ({ id }: { id: string }) => {
   const f = ferramentaPorId(id);
   useEffect(() => {
-    if (f) sessionStorage.setItem("ped-ultima", f.id);
+    if (f) lembrar(f.id);
   }, [f]);
   if (!f) return <NaoEncontrada />;
   return (
-    <div className="pagina estreita">
-      <p className="migalha"><a href="#/calculadoras">Calculadoras</a> · {f.grupo}</p>
-      <Objeto id={id}/><h1>{f.nome}</h1>
+    <div className="pagina calc-detalhe">
+      <div className="calc-voltar"><a href="#/calculadoras">← Calculadoras</a><span>{f.grupo}</span></div>
+      <details className="calc-trocar"><summary>Trocar calculadora</summary><Nuvem atual={id}/></details>
+      <div className="calc-titulo"><Objeto id={id}/><h1>{f.nome}</h1></div>
       <p className="publico">{f.publico}</p>
-      <p className="lide">{f.descricao}</p>
+      <p className="calc-desc">{f.descricao}</p>
       <FormularioFerramenta key={f.id} ferramenta={f} />
       <section className="bloco detalhes">
         <h2>Como é calculado</h2>

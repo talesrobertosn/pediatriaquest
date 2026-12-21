@@ -36,7 +36,7 @@ export const App = () => {
       <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
       <Cabecalho atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && rota[0]!=="calculadoras" && !rota[1] && <Passeio rota={rota[0]} />}
         <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
       </main>
       {!rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}

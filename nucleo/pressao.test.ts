@@ -6,6 +6,13 @@ import { numero } from "./tipos.js";
 
 const base = { sexo: "masculino", idade: 155, estatura: 180, sistolica: 100, diastolica: 65 };
 
+it.each([[55, 95], [95, 95]])("bloqueia a pressão %i/%i antes do cálculo", (sistolica, diastolica) => {
+  const r = pressao.calcular({ ...base, sistolica, diastolica });
+  expect(r.ok).toBe(false);
+  expect(r.erros.diastolica).toContain("sistólica");
+  expect(r.linhas).toEqual([]);
+});
+
 it("registra a ferramenta e exige todos os dados", () => {
   expect(ferramentaPorId("pressao")).toBe(pressao);
   for (const { id } of pressao.entradas) {

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { Entrada, Ferramenta, Valores } from "../../nucleo/registro";
 import { Personagem } from "./Personagem";
 
@@ -15,32 +15,24 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
   const [tocado, setTocado] = useState(false);
   const descricao = [entrada.ajuda ? id + "-ajuda" : "", erro && tocado ? id + "-erro" : ""].filter(Boolean).join(" ") || undefined;
 
-  if (entrada.tipo === "simnao") {
-    return (
-      <fieldset className="campo">
-        <legend>{rotulo}</legend>
-        <div className="simnao">
-          {([["Não", false], ["Sim", true]] as const).map(([rotulo, v]) => (
-            <button key={rotulo} type="button" aria-pressed={valor === v} onClick={() => mudar(entrada.opcional && valor === v ? undefined : v)}>{rotulo}</button>
-          ))}
-        </div>
-        {entrada.ajuda && <p className="ajuda">{entrada.ajuda}</p>}
-      </fieldset>
-    );
-  }
-
-  if (entrada.tipo === "escolha") {
-    return (
-      <div className="campo">
-        <label htmlFor={id}>{rotulo}</label>
-        <select id={id} value={typeof valor === "string" ? valor : ""} onChange={(e) => mudar(e.target.value || undefined)}>
-          <option value="">Escolha</option>
-          {(entrada.opcoes ?? []).map((o) => (
-            <option key={o.id} value={o.id}>{o.rotulo}{o.pontos === undefined ? "" : ` (${o.pontos})`}</option>
-          ))}
-        </select>
+  if (entrada.tipo !== "numero") {
+    const opcoes = entrada.tipo === "simnao" ? [{id:false,rotulo:"Não"},{id:true,rotulo:"Sim"}] :
+      (entrada.opcoes??[]).map(o=>({id:o.id,rotulo:o.rotulo}));
+    return <fieldset className="campo calc-opcoes" data-binario={entrada.tipo==="simnao"} id={id}
+      aria-describedby={erro?id+"-erro":entrada.ajuda?id+"-ajuda":undefined}>
+      <legend>{rotulo}</legend>
+      <div className="calc-escolhas">
+        {opcoes.map((o,i)=>{
+          const pontos=entrada.opcoes?.[i]?.pontos;
+          return <button key={String(o.id)} type="button" aria-pressed={valor===o.id}
+            onClick={()=>mudar(entrada.opcional && valor===o.id ? undefined : o.id)}>
+            {pontos!==undefined && <b>{pontos}</b>}<span>{o.rotulo}</span>
+          </button>
+        })}
       </div>
-    );
+      {entrada.ajuda && <p className="ajuda" id={id+"-ajuda"}>{entrada.ajuda}</p>}
+      {erro && <p className="erro" id={id+"-erro"}>{erro}</p>}
+    </fieldset>;
   }
 
   return (
@@ -50,6 +42,17 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
         id={id}
         type="text"
         inputMode={entrada.inteiro ? "numeric" : "decimal"}
+        enterKeyHint="next"
+        onKeyDown={e=>{
+          if(e.key!=="Enter") return;
+          e.preventDefault();
+          const atual=e.currentTarget;
+          const campos=Array.from(atual.form?.querySelectorAll<HTMLElement>(".campo")??[]);
+          const proximo=campos[campos.indexOf(atual.parentElement!)+1];
+          if(erro){setTocado(true);return}
+          if(proximo) proximo.querySelector<HTMLElement>("input,button")?.focus();
+          else document.getElementById("saida-calc")?.focus();
+        }}
         autoComplete="off"
         value={texto}
         aria-invalid={Boolean(erro && tocado)}
@@ -68,12 +71,31 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
 
 export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta }) => {
   const [valores, setValores] = useState<Valores>({});
+  const [versao, reiniciar] = useState(0);
+  const painel = useRef<HTMLElement>(null);
   const resultado = useMemo(() => ferramenta.calcular(valores), [ferramenta, valores]);
   const faltam = ferramenta.entradas.filter((e) => !e.opcional && valores[e.id] === undefined).length;
 
+  const proximo = ferramenta.entradas.find(e => valores[e.id]!==undefined && resultado.erros[e.id]) ??
+    ferramenta.entradas.find(e=>!e.opcional && valores[e.id]===undefined);
+  function localizar(){
+    const campo = proximo && !resultado.ok ? document.getElementById("campo-"+proximo.id) : painel.current;
+    const destino = campo?.querySelector<HTMLElement>("button,input") ?? campo;
+    destino?.focus({preventScroll:true});
+    campo?.scrollIntoView({block:"center"});
+  }
+  function limpar(){
+    setValores({});
+    reiniciar(v=>v+1);
+    requestAnimationFrame(()=>document.querySelector<HTMLElement>(".ferramenta form input,.ferramenta form button")?.focus());
+  }
   return (
     <div className="ferramenta">
-      <form onSubmit={(e) => e.preventDefault()} noValidate>
+      <div className="calc-comandos">
+        <button type="button" onClick={limpar}>Limpar</button>
+        <button type="button" onClick={localizar}>{resultado.ok?"Ver resultado":proximo?"Próximo campo":"Ver aviso"}{!resultado.ok && faltam>0?" · "+faltam+" pendente"+(faltam>1?"s":""):""}</button>
+      </div>
+      <form key={versao} onSubmit={(e) => e.preventDefault()} noValidate>
         {ferramenta.entradas.map((e) => (
           <Campo
             key={e.id}
@@ -84,10 +106,10 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
           />
         ))}
       </form>
-      <section className={"resultado" + (resultado.ok ? " pronto" : "")} aria-live="polite" aria-label="Resultado">
+      <section id="saida-calc" ref={painel} tabIndex={-1} className={"resultado" + (resultado.ok ? " pronto" : "")} aria-live="polite" aria-label="Resultado">
         {resultado.ok ? (
           <>
-            <div className="resultado-topo"><Personagem quem="gigi" movimento="pensando" tamanho={84} /><div>
+            <div className="resultado-topo"><Personagem quem="gigi" movimento="pensando" tamanho={60} quieto /><div>
             {resultado.linhas.map((l) => (
               <div className="linha" key={l.rotulo}>
                 <span>{l.rotulo}</span>
@@ -96,6 +118,7 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
             ))}
             </div></div>
             {resultado.interpretacao && <p className="interpretacao">{resultado.interpretacao}</p>}
+            <p className="calc-cuidado">{ferramenta.cuidado}</p>
             {resultado.avisos.filter((aviso) => aviso !== ferramenta.cuidado).map((aviso) => <p key={aviso}>{aviso}</p>)}
             {resultado.criterios && resultado.criterios.length > 0 && (
               <ul>{resultado.criterios.map((c) => <li key={c}>{c}</li>)}</ul>

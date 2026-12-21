@@ -13,6 +13,7 @@ export type Item = {
   tempo?: number;
 };
 export type Estado = {
+  ordens?:Record<string,string>;
   pos:number;
   fim:boolean;
   itens: Record<string,Item>;

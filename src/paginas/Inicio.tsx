@@ -1,3 +1,4 @@
+import {recentes} from "../componentes/Nuvem";
 import {rodadas,progresso} from "../treino/historico";
 import { ArrowRight, CornerUpLeft } from "lucide-react";
 import { ferramentas } from "../../nucleo/registro";
@@ -11,7 +12,7 @@ const atalhos = ["treinar", "calculadoras", "resumos", "cronograma", "desempenho
 
 export function Inicio() {
   const { guia } = useTurma();
-  const ultima = ferramentas.find(f => f.id === sessionStorage.getItem("ped-ultima"));
+  const ultima = ferramentas.find(f => f.id === recentes()[0]);
   const treino = rodadas().find(r=>!progresso(r).fim);
   const hoje = new Date();
   const hora = hoje.getHours();

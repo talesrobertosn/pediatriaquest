@@ -7,6 +7,7 @@ import { Cartao } from "./sessao/Questao";
 import { abrir, confirmar, cronometrar, estadoItem, formatar, type Estado, type Item } from "./sessao/motor";
 import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
+import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
 import "./sessao.css";
 
 type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa";
@@ -24,12 +25,17 @@ export function Sessao(props:SessaoProps) {
 
 function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,reiniciar}:SessaoProps) {
   const armazenamento = "ped-sessao:"+chave;
-  const [estado, salvar] = useState(()=>abrir(armazenamento,questoes,modo));
+  const {prefs,alternar,ajustar} = usarPreferenciasSessao();
+  const [estado, salvar] = useState(()=>{
+    const salvo=abrir(armazenamento,questoes,modo);
+    if (salvo.ordens || modo==="simulado") return salvo;
+    return prepararOrdens(salvo,questoes,dados.historico,chave,prefs.embaralhar);
+  });
   const [agora, relogio] = useState(Date.now);
   const [erro, falhou] = useState(false);
   const [modal, exibir] = useState<Modal | null>(null);
   const [revisando, revisar] = useState(false);
-  const {prefs,alternar,ajustar} = usarPreferenciasSessao();
+
   const {leitura,fonte}=prefs;
   const temas=modo==="simulado"?"etiquetasSimulado":"etiquetas";
   const etiquetas=prefs[temas];
@@ -41,6 +47,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const q = questoes[pos], total=questoes.length;
   const item = itens[q.id] ?? {};
   const simulado = modo==="simulado";
+  const ordem=simulado?null:validarOrdem(q,estado.ordens?.[q.id]);
   const corrigir = fim || !!item.enviada;
   const encerrada = useRef(fim);
   const duracao = estado.decorrido + (fim || pausada ? 0 : Math.max(0,agora-estado.inicio));
@@ -58,11 +65,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     try { localStorage.setItem(armazenamento,JSON.stringify(novo)); falhou(false); }
     catch { falhou(true); }
   }
-  useEffect(()=>{ if (!localStorageSeguro()) gravar(estado); },[armazenamento]);
-  function localStorageSeguro(){
-    try {return !!localStorage.getItem(armazenamento);}
-    catch {return false;}
-  }
+  useEffect(()=>{ gravar(estado); },[armazenamento]);
   function trocar(parcial:Item) {
     gravar({...estado,itens:{...itens,[q.id]:{...item,...parcial}}});
   }
@@ -91,6 +94,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const novo=cronometrar(estado,q,data);
     novo.itens[q.id].enviada=true;
     gravar(novo);
+    lembrarPosicao(q,ordem,data);
     registrar([confirmar(q,novo.itens[q.id],modo,data)]);
   }
   function concluir() {
@@ -102,6 +106,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const lote=pendentes.map(v=>confirmar(v,novo.itens[v.id],modo,data));
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};
     gravar({...novo,fim:true,pausada:false});
+    if (!simulado) for (const v of pendentes) lembrarPosicao(v,validarOrdem(v,estado.ordens?.[v.id]),data);
     if (lote.length) registrar(lote);
     exibir(null); revisar(false); subir();
   }
@@ -131,7 +136,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       const k=e.key.toLowerCase();
       const digito=Number(e.code.match(/^(?:Digit|Numpad)(\d)$/)?.[1] ?? k);
       if (digito>0 && digito<=(q.alternativas?.length ?? q.letras?.length ?? 0)) {
-        const letra=q.letras?.[digito-1] ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[digito-1];
+        const letra=ordem?.[digito-1] ?? q.letras?.[digito-1] ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[digito-1];
         if (e.shiftKey) riscar(letra); else escolher(letra);
         topo.current?.focus({preventScroll:true});
       } else if (k==="enter" && !(e.target as HTMLElement)?.closest("button,a,summary")) {
@@ -210,7 +215,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
           if(!a || e.touches.length || window.getSelection()?.toString()) return;
           if(Math.abs(a.x-b.clientX)>85 && Math.abs(a.y-b.clientY)<40) ir(pos+(a.x>b.clientX?1:-1));
         }}>
-        <Cartao key={q.id} {...{q,item,dados,favoritar,anotar,trocar,escolher,riscar,corrigir,leitura,etiquetas}}/>
+        <Cartao key={q.id} {...{q,item,dados,favoritar,anotar,trocar,escolher,riscar,corrigir,leitura,etiquetas,ordem}}/>
         {prefs.dicasTeclado&&<small>1 a 5 para selecionar · Shift + número para riscar · ? para ver atalhos</small>}
         <div className="ped-linha ped-rodar">
           <button disabled={!pos} onClick={()=>ir(pos-1)}><ArrowLeft/>Anterior</button>
@@ -244,7 +249,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         <label>Tamanho do texto · {fonte}% <input type="range" min={90} max={150} step={10} value={fonte} onChange={e=>ajustar(+e.target.value)}/></label>
         {(Object.keys(opcoes) as (keyof typeof opcoes)[]).map(k=>{
           if(k==="somPomodoro"&&!prefs.pomodoro) return null;
-          return <label key={k}><input type="checkbox" checked={prefs[k]} onChange={()=>alternar(k)}/> {opcoes[k]}</label>;
+          return <label key={k}><input type="checkbox" checked={prefs[k]} onChange={()=>{
+            if(k==="embaralhar"&&!simulado) gravar(prepararOrdens(estado,questoes,dados.historico,chave,!prefs[k]));
+            alternar(k);
+          }}/> {opcoes[k]}</label>;
         })}
         {simulado&&!fim&&<label>Tempo total do simulado <select value={limite} onChange={e=>gravar({...estado,limite:+e.target.value})}>
           <option value={0}>Sem limite</option>

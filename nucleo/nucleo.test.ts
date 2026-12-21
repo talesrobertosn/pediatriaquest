@@ -120,6 +120,24 @@ describe("PECARN", () => {
   const menor: Valores = { ...base, age_months: 10, palpable_skull_fracture: false, non_frontal_scalp_hematoma: false, loss_of_consciousness_5_seconds_or_more: false, abnormal_behavior_per_parent: false };
   const maior: Valores = { ...base, age_months: 60, signs_of_basilar_skull_fracture: false, history_of_loss_of_consciousness: false, history_of_vomiting: false, severe_headache: false };
 
+  it.each([
+    ["age_months", 4.2], ["age_months", -1], ["age_months", 216], ["age_months", "15"],
+    ["initial_gcs", 14.4], ["initial_gcs", 2], ["initial_gcs", 16], ["initial_gcs", Infinity]
+  ] as const)("rejeita %s inválido com erro no próprio campo (%s)", (campo, valor) => {
+    for (const [id, dados] of [["pecarn-menor-2", menor], ["pecarn-2-ou-mais", maior]] as const) {
+      const r = calc(id, { ...dados, [campo]: valor });
+      expect(r.ok).toBe(false);
+      expect(r.erros[campo]).toBeTruthy();
+      expect(r.interpretacao).toBeUndefined();
+    }
+  });
+
+  it("preserva os extremos de idade cadastrados e delega a elegibilidade ao motor", () => {
+    expect(calc("pecarn-menor-2", { ...menor, age_months: 0 }).ok).toBe(true);
+    expect(calc("pecarn-2-ou-mais", { ...maior, age_months: 215 }).ok).toBe(true);
+    expect(calc("pecarn-menor-2", { ...menor, initial_gcs: 3 }).erros.geral).toContain("Fora da população");
+  });
+
   it("menor de 2 anos: nenhum, intermediário e maior risco", () => {
     expect(calc("pecarn-menor-2", menor).interpretacao).toContain("Nenhum preditor");
     const inter = calc("pecarn-menor-2", { ...menor, non_frontal_scalp_hematoma: true });

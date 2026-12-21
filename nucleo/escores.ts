@@ -27,6 +27,12 @@ const faltando = (entradas: Entrada[], valores: Valores): Record<string, string>
   for (const e of entradas) {
     const v = valores[e.id];
     if (v === undefined || v === "" || (typeof v === "number" && !Number.isFinite(v))) erros[e.id] = "Preencha este campo.";
+    else if (e.tipo === "numero") {
+      if (typeof v !== "number") erros[e.id] = "Informe um número válido.";
+      else if (e.inteiro && !Number.isInteger(v)) erros[e.id] = "Informe um número inteiro.";
+      else if (e.min !== undefined && v < e.min) erros[e.id] = `Informe um valor de pelo menos ${e.min}.`;
+      else if (e.max !== undefined && v > e.max) erros[e.id] = `Informe um valor de no máximo ${e.max}.`;
+    }
   }
   return erros;
 };
