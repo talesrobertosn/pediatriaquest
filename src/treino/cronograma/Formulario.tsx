@@ -1,6 +1,6 @@
 import {useDeferredValue,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowLeft,ArrowRight,Check,Clock3} from "lucide-react";
-import {Personagem} from "../../componentes/Personagem";
+import marca from "../../arte/turma/cronograma-gigi-marca.webp";
 import {useTurma} from "../../componentes/Turma";
 import {chaveDoDia,diasEntre,somarDias} from "../../util/dia";
 import {duracao,limites,metas,normalizar,tempos,type Plano} from "../ritmo";
@@ -8,8 +8,8 @@ import {roteiro} from "../plano/roteiro";
 import type {Dados,Questao} from "../tipos";
 import {SEM3,tempo} from "./apoio";
 
-const fundos=import.meta.glob("../../arte/casa/cronograma-*.webp",{eager:true,import:"default"}) as Record<string,string>;
-export const cenario=(escuro:boolean)=>fundos[`../../arte/casa/cronograma-${escuro?"noite":"dia"}.webp`];
+const fundos=import.meta.glob("../../arte/casa/cronograma-capa-*.webp",{eager:true,import:"default"}) as Record<string,string>;
+export const cenario=(escuro:boolean)=>fundos[`../../arte/casa/cronograma-capa-${escuro?"noite":"dia"}.webp`];
 const ritmos=[{min:30,nome:"Leve",texto:"Para encaixar entre plantões e manter o hábito."},
   {min:60,nome:"Firme",texto:"Uma hora por dia, com espaço para rever o que errou."},
   {min:120,nome:"Intenso",texto:"Duas horas por dia, para quem quer ver o banco inteiro."},
@@ -58,7 +58,7 @@ export function Formulario({questoes,dados,atual,agora,aoSalvar,aoCancelar,erro}
 
   return <div className="cg cg-form">
     <section className="cg-topo cg-topo--form">
-      <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" decoding="async"/><Personagem quem="gigi" movimento="pensando" tamanho={150}/></div>
+      <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" decoding="async"/><img alt="" className="personagem" src={marca} width={190} height={190}/></div>
       <div className="cg-topo__texto">
         <p className="cg-topo__selo">{aoCancelar?"Ajustar o cronograma":"Seu estudo até a prova"}</p>
         <h1>Cronograma do TEP</h1>

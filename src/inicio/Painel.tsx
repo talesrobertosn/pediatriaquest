@@ -1,5 +1,5 @@
 import type {CSSProperties} from "react";
-import {ArrowRight,CalendarDays,Check,ChevronRight,Minus,Star} from "lucide-react";
+import {ArrowRight,CalendarDays,ChevronRight} from "lucide-react";
 import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
@@ -18,15 +18,21 @@ const dataCurta=(ms:number)=>new Date(ms).toLocaleDateString("pt-BR",{day:"numer
 const semanaCurta=(chave:string)=>new Date(inicioDaChave(chave)).toLocaleDateString("pt-BR",{weekday:"short",timeZone:FUSO}).replace(".","");
 const plural=(n:number,um:string,varios:string)=>n===1?um:varios;
 
-/** A sequência de dias. No Orto é a fogueira com as tochas da semana; aqui, a companhia e os sete dias marcados. */
+const atalhosPintados=["revisao","erros","temas","conquistas","favoritas"];
+function IconeAtalho({id}:{id:string}){
+  const i=atalhosPintados.indexOf(id);
+  return i<0?<Objeto id={id}/>:<span aria-hidden="true" className="ini-brinquedo" style={{backgroundPosition:i*25+"% center"}}/>;
+}
+
+/** O abajur se acende nos marcos de 1, 3, 7 e 14 dias. */
 function Trilha({resumo}:{resumo:Resumo}){
-  const {guia}=useTurma();
   const {sequencia:s,trilha,marco}=resumo;
+  const estagio=[1,3,7,14].filter(n=>s.atual>=n).length;
   const hoje=Math.min(META_STREAK_DIARIA,s.hojeContagem);
   const faltam=META_STREAK_DIARIA-hoje;
   return <section className="ini-nivel ini-trilha" aria-labelledby="ini-seq-titulo">
     <div className="ini-trilha__numero">
-      <Personagem quem={guia} tamanho={92} quieto movimento={s.metaHojeAtingida?"festa":s.emRisco?"pensando":"aceno"}/>
+      <span aria-hidden="true" className="ini-abajur" style={{backgroundPosition:estagio*25+"% center"}}/>
       <div>
         <h2 id="ini-seq-titulo" className="ini-rotulo">Sequência</h2>
         {s.atual>0?<p className="ini-trilha__dias"><strong>{s.atual}</strong> {plural(s.atual,"dia seguido","dias seguidos")}</p>:
@@ -39,8 +45,7 @@ function Trilha({resumo}:{resumo:Resumo}){
         const ehHoje=d.estado.startsWith("hoje");
         return <li key={d.chave} data-estado={d.estado} title={dataLonga(d.chave)+": "+d.total+" "+plural(d.total,"resposta","respostas")}>
           <span className="ini-dias__marca" aria-hidden="true">
-            {d.estado==="feito"?<Check size={18}/>:d.estado==="hoje-feito"?<Star size={18} fill="currentColor"/>:
-              d.estado==="perdido"?<Minus size={16}/>:d.estado==="futuro"?null:d.total||null}
+            {(d.estado==="parcial"||d.estado==="hoje")&&d.total>0&&<b>{d.total}</b>}
           </span>
           <small aria-hidden="true">{ehHoje?"Hoje":d.inicial}</small>
           <span className="ini-so-leitor">{dataLonga(d.chave)}: {LEGENDA_DIA[d.estado]}</span>
@@ -122,7 +127,7 @@ export default function Painel({resumo,questoes,provas,erro}:{resumo:Resumo|null
 
     <nav className="ini-nivel ini-atalhos" aria-label="Acesso rápido">
       <ul>{atalhos.map(a=><li key={a.id}><a href={"#/"+a.id}>
-        <Objeto id={a.id}/>
+        <IconeAtalho id={a.id}/>
         <span className="ini-atalhos__nome">{a.nome}</span>
         <small>{a.texto}</small>
         {a.contador?<b className="ini-atalhos__contador" aria-hidden="true">{a.contador>99?"99+":a.contador}</b>:null}

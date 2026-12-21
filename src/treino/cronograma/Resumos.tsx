@@ -1,5 +1,9 @@
 import {Check} from "lucide-react";
-import {Objeto} from "../../componentes/Objeto";
+const capas=import.meta.glob("../../arte/cronograma/capa-*.webp",{eager:true,import:"default"}) as Record<string,string>;
+function capa(tema:string){
+  const nome=tema.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ +/g,"-");
+  return capas["../../arte/cronograma/capa-"+nome+".webp"]??capas["../../arte/cronograma/capa-outros.webp"];
+}
 import {tinta,type Resumo} from "./apoio";
 
 export type ResumoDoDia={resumo:Resumo;questoes:number;lido:boolean};
@@ -12,13 +16,13 @@ export function ListaResumos({itens,total,destaque=false}:{itens:ResumoDoDia[];t
     {itens.map(({resumo:r,questoes,lido})=>{
       const explica=`${r.tema} · ${questoes===1?"1 questão":questoes+" das "+total+" questões"} do dia`;
       if(!destaque) return <li key={r.id}><a className={"cg-resumo"+(lido?" cg-resumo--lido":"")} href={url(r.id)} style={tinta(r.tema)}>
-        <i className="cg-resumo__marca" aria-hidden="true"/>
+        <img alt="" src={capa(r.tema)} width={30} height={40} loading="lazy"/>
         <span className="cg-resumo__texto"><strong>{r.titulo}</strong><small>{explica}</small></span>
         <span className="cg-resumo__tempo">{lido?"lido":r.minutos+" min"}</span>
       </a></li>;
       const cobre=total>0?Math.min(100,Math.round(questoes/total*100)):0;
       return <li key={r.id}><a className={"cg-livro"+(lido?" cg-livro--lido":"")+(r.id===primeiro?" cg-livro--primeiro":"")} href={url(r.id)} style={tinta(r.tema)}>
-        <span className="cg-livro__capa"><Objeto id="livro"/></span>
+        <span className="cg-livro__capa"><img alt="" src={capa(r.tema)} width={39} height={52}/></span>
         <span className="cg-livro__corpo">
           {r.id===primeiro && <em className="cg-livro__selo">Comece por este</em>}
           <strong>{r.titulo}</strong>

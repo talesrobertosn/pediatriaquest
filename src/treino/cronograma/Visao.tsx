@@ -1,6 +1,9 @@
 import {useMemo,useState,type ReactNode} from "react";
-import {BookOpen,CalendarDays,ChartNoAxesColumn,ChevronDown,Clock3,History,Pencil,RotateCcw,Target,Timer} from "lucide-react";
-import {Personagem} from "../../componentes/Personagem";
+import {BookOpen,CalendarDays,ChartNoAxesColumn,ChevronDown,Clock3,History,Pencil,RotateCcw,Target} from "lucide-react";
+import marca from "../../arte/turma/cronograma-gigi-marca.webp";
+import folga from "../../arte/turma/cronograma-gigi-folga.webp";
+import feito from "../../arte/turma/cronograma-gigi-feito.webp";
+import selo from "../../arte/cronograma/mini-simulado.webp";
 import {useTurma} from "../../componentes/Turma";
 import {calcularStreak} from "../../estado/streak";
 import {diaDaSemana,diasEntre,inicioDaChave,somarDias} from "../../util/dia";
@@ -93,12 +96,12 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
     :proximo?{temas:proximo.temas,total:proximo.novas.length+proximo.revisar.length,deHoje:false,data:proximo.data}:null;
   const leitura=useMemo(()=>diaLeitura?resumosDoDia(resumos,diaLeitura.temas,lidos):[],[resumos,diaLeitura?.data,lidos,p]); // eslint-disable-line react-hooks/exhaustive-deps
   const leituraFeita=painel.leitura===hoje;
-  const movimento=folgaHoje?"soneca":metaFeita||diaDaProva?"festa":treino.length?"aceno":"pensando";
+  const pose=folgaHoje?folga:metaFeita||diaDaProva?feito:marca;
 
   return <div className="cg">
     {/* 1. A cena, os dias que faltam e os indicadores */}
     <section className="cg-topo" aria-labelledby="cg-titulo">
-      <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" decoding="async"/><Personagem quem="gigi" movimento={movimento} tamanho={150}/></div>
+      <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" decoding="async"/><img className="personagem" src={pose} alt="" width={190} height={190}/></div>
       <div className="cg-topo__texto">
         <p className="cg-topo__selo">Cronograma · TEP</p>
         <h1 id="cg-titulo">{encerrada?"Prova encerrada":diaDaProva?"É o dia da prova":p.ate===null?"Seu plano de estudo":<>Faltam <em>{p.ate}</em> {p.ate===1?"dia":"dias"}</>}</h1>
@@ -195,7 +198,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
       <section className={"cg-caixa "+(semDias?"cg-col-6":"cg-col-4")} aria-label="Mais para hoje">
         <p className="cg-rotulo">Mais para hoje <small>fora da meta</small></p>
         <ul className="cg-extras">
-          <li><Timer size={16}/><span><strong>Mini-simulado{miniFeitoHoje?" · feito":""}</strong><small>{mini.length>=TAMANHO_MINI?`${TAMANHO_MINI} questões já vistas, cronometradas, com os erros primeiro`:`abre com ${TAMANHO_MINI} questões respondidas (você tem ${mini.length})`}</small></span>{mini.length>=TAMANHO_MINI && <button type="button" className="cg-mini" onClick={()=>iniciar(mini,"simulado")}>fazer</button>}</li>
+          <li><img src={selo} alt="" width={22} height={22}/><span><strong>Mini-simulado{miniFeitoHoje?" · feito":""}</strong><small>{mini.length>=TAMANHO_MINI?`${TAMANHO_MINI} questões já vistas, cronometradas, com os erros primeiro`:`abre com ${TAMANHO_MINI} questões respondidas (você tem ${mini.length})`}</small></span>{mini.length>=TAMANHO_MINI && <button type="button" className="cg-mini" onClick={()=>iniciar(mini,"simulado")}>fazer</button>}</li>
           <li><History size={16}/><span><strong>Prova inteira</strong><small>uma edição do TEP do começo ao fim</small></span><a className="cg-mini" href="#/treinar/provas">abrir</a></li>
           <li><RotateCcw size={16}/><span><strong>{dia?.revisar.length?plural(dia.revisar.length,"revisão na meta de hoje","revisões na meta de hoje"):"Revisões em dia"}</strong><small>a fila completa fica na página Revisão</small></span><a className="cg-mini" href="#/revisao">ver</a></li>
           {parados.slice(0,2).map(e=><li key={e.nome}><Clock3 size={16}/><span><strong>{e.nome} está parado</strong><small>{e.dias} dias sem resposta · {plural(e.erros,"erro guardado","erros guardados")}</small></span><button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,e.nome),"treino")}>reativar</button></li>)}

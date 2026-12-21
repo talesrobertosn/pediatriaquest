@@ -36,8 +36,8 @@
 .tq .tq-heroi__texto b { color: var(--ped-texto); }
 .tq .tq-heroi__texto > p.tq-heroi__pessoal { display: flex; align-items: center; gap: 8px; color: var(--ped-marca-forte); font-weight: 700; }
 .tq .tq-heroi__pessoal svg { flex: none; }
-.tq .tq-heroi__lado { position: relative; padding-top: 74px; }
-.tq .tq-heroi__gigi { position: absolute; right: 14px; top: -22px; width: 112px; height: auto; filter: drop-shadow(0 5px 3px #622d1217); pointer-events: none; }
+.tq .tq-heroi__lado { position: relative; padding-top: 184px; }
+.tq .tq-heroi__gigi { position: absolute; right: 50%; transform: translateX(50%); top: -16px; width: 260px; height: auto; filter: drop-shadow(0 5px 3px #622d1217); pointer-events: none; }
 .tq .tq-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .tq .tq-passos li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: 16px; box-shadow: var(--sombra-1); }
 .tq .tq-passos li > span:last-child { display: grid; gap: 1px; min-width: 0; }
@@ -106,7 +106,7 @@
 .tq .tq-barra--atual, .tq .tq-barra--atual:hover { background: var(--ped-marca-veu); border-left-color: var(--ped-marca-forte); }
 .tq .tq-barra__lugar { grid-area: lugar; font: 700 1.05rem var(--fonte-titulo); color: var(--ped-texto-2); white-space: nowrap; }
 .tq .tq-barra--atual .tq-barra__lugar { color: var(--ped-texto); }
-.tq .tq-barra__nome { grid-area: nome; display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.tq .tq-barra__nome { grid-area: nome; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .tq .tq-barra__nome strong { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tq .tq-barra__nome .tq-meta { flex: none; }
 .tq .tq-barra__trilho { grid-area: trilho; display: block; height: 14px; }
@@ -180,7 +180,7 @@
 .tq .tq-busca { display: flex; align-items: center; gap: 8px; flex: 1 1 240px; max-width: 340px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--ped-traco); border-radius: 999px; background: var(--ped-cartao); color: var(--ped-texto-2); }
 .tq .tq-busca input { flex: 1; min-width: 0; border: 0; background: none; color: var(--ped-texto); }
 .tq .tq-busca:focus-within { border-color: var(--ped-marca-forte); }
-.tq .tq-top__nada { margin-top: 14px; color: var(--ped-texto-2); }
+.tq .tq-top__nada { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top: 14px; color: var(--ped-texto-2); }
 .tq .tq-top__lista { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr)); gap: 8px 16px; }
 .tq .tq-top__item { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 9px 10px 9px 8px; border: 1px solid var(--ped-traco); border-radius: 16px; background: var(--ped-cartao); }
 .tq .tq-top__posicao { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font: 700 1.1rem var(--fonte-titulo); background: var(--ped-cartao-2); color: var(--ped-texto-2); }
@@ -217,7 +217,7 @@
   .tq .tq-legenda__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tq .tq-perguntas dl { grid-template-columns: minmax(0, 1fr); }
   .tq .tq-heroi__lado { padding-top: 0; }
-  .tq .tq-heroi__gigi { position: static; float: right; width: 84px; margin: -8px 0 6px 10px; }
+  .tq .tq-heroi__gigi { position: static; transform: none; float: right; width: 164px; margin: -8px 0 6px 10px; }
   .tq .tq-passos { clear: none; }
 }
 @media (max-width: 640px) {
@@ -254,3 +254,8 @@
 @media (forced-colors: active) {
   .tq :is(.tq-barra__marca, .tq-coluna span, .tq-ponto) { background: CanvasText; forced-color-adjust: none; }
 }
+
+.tq .tq-top__nada p { flex: 1 1 180px; }
+.tq .tq-emblema { display: inline-block; flex: none; width: 28px; height: 28px; vertical-align: middle; background: url(../../arte/turma/areas.webp) no-repeat 0 0 / 400% 400%; }
+.tq .tq-tabela__area .tq-emblema { margin-right: 5px; }
+.tq #tq-detalhe-titulo .tq-emblema { margin-right: 7px; width: 40px; height: 40px; }

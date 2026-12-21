@@ -4,6 +4,7 @@ import {META_STREAK_DIARIA} from "../estado/streak";
 import {useRota} from "../rota";
 import {FAMILIAS,NIVEIS,VITRINE_MAXIMO,usarAlbum,usarVitrine,type Item} from "./conquistas/album";
 import {Barra,Medalha,Pose} from "./conquistas/Medalha";
+import bau from "../arte/emblemas/bau-secreto.webp";
 import {gravar,ler} from "./historico";
 import {usarPerfil} from "./minha/perfil";
 import type {PainelProps} from "./tipos";
@@ -19,7 +20,7 @@ function ItemArmario({e,naVitrine,familia}:{e:Item;naVitrine:boolean;familia?:st
   const oculta=e.secreta&&!e.ganhou;
   return <li className={"arm-item arm-item--"+e.nivel+(e.ganhou?" arm-item--tem":"")+(oculta?" arm-item--secreta":"")+(e.emBreve?" arm-item--breve":"")}>
     <span className="arm-item__arte">
-      {oculta?<span className="arm-misterio" aria-hidden="true">?</span>:<Medalha id={e.id} tamanho={84} bloqueada={!e.ganhou}/>}
+      {oculta?<img className="arm-misterio" src={bau} alt="" width={84} height={84}/>:<Medalha id={e.id} tamanho={84} bloqueada={!e.ganhou}/>}
       {naVitrine&&<span className="arm-item__vitrine" title="Na sua vitrine"><Star size={12}/></span>}
     </span>
     {familia&&<small className="arm-item__familia">{familia}</small>}
@@ -145,7 +146,7 @@ export function Conquistas({dados,questoes,iniciar}:PainelProps){
       {!grupos.length&&<p className="arm-vazio">{filtro==="conquistadas"?"Nenhuma conquista aqui ainda. Continue estudando: a primeira vem rápido.":"Tudo conquistado por aqui."}</p>}
 
       {!familia&&filtro!=="conquistadas"&&secretas>0&&<div className="arm-bau">
-        <span className="arm-misterio" aria-hidden="true">?</span>
+        <img className="arm-misterio" src={bau} alt="" width={84} height={84}/>
         <span><strong>{secretas} {secretas===1?"conquista secreta":"conquistas secretas"}</strong><small>Elas se revelam quando você as desbloqueia. Continue estudando.</small></span>
       </div>}
       <p className="arm-nota">Dados deste navegador, no horário de Brasília. <a href="#/minha-pagina/preferencias">Avisos de conquista</a> · <a href="#/minha-pagina">Minha página</a></p>

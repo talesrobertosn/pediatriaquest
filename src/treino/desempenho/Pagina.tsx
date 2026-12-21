@@ -21,8 +21,10 @@ import { Evolucao } from "./Evolucao";
 import { Assuntos, type Resumo } from "./Assuntos";
 import { ErrosComCerteza, ResumosIndicados, Retencao, type ResumoIndicado } from "./Retencao";
 import { Calendario } from "./Calendario";
-import cenaDia from "../../arte/casa/desempenho-dia.webp";
-import cenaNoite from "../../arte/casa/desempenho-noite.webp";
+import turma from "../../arte/turma/telescopio-turma.webp";
+import estrela from "../../arte/turma/estrela-pepe.webp";
+import cenaDia from "../../arte/casa/desempenho-mesa-dia.webp";
+import cenaNoite from "../../arte/casa/desempenho-mesa-noite.webp";
 import "./pagina.css";
 
 /*
@@ -126,7 +128,9 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
 
   const hojeCartao = (
     <aside className="dp-hoje" aria-labelledby="dp-hoje-titulo">
-      <Personagem quem={streak.metaHojeAtingida ? "pepe" : fila.length ? "gigi" : "tata"} movimento={streak.metaHojeAtingida ? "festa" : fila.length ? "pensando" : "aceno"} tamanho={132} />
+      {vazio ? <img alt="" className="personagem dp-turma" src={turma} width={176} height={132}/>
+        : streak.metaHojeAtingida ? <img alt="" className="personagem" src={estrela} width={132} height={132}/>
+        : <Personagem quem={fila.length ? "gigi" : "tata"} movimento={fila.length ? "pensando" : "aceno"} tamanho={132} />}
       <p className="dp-rotulo"><Flame size={14} /> Hoje</p>
       <h2 id="dp-hoje-titulo">{vazio ? "Vamos começar?" : streak.metaHojeAtingida ? "Meta de hoje alcançada" : fila.length ? `${plural(fila.length, "revisão", "revisões")} para hoje` : "Seu treino de hoje"}</h2>
       <p>{vazio ? "Responda a primeira questão e esta página começa a contar a sua história de estudo."
@@ -263,7 +267,6 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
           <div className="dp-agora">
             <figure className="dp-agora__arte" aria-hidden="true">
               <img src={escuro ? cenaNoite : cenaDia} alt="" loading="lazy" decoding="async" draggable={false} />
-              <Personagem quem="gigi" movimento="pensando" tamanho={150} />
             </figure>
             <ol className="dp-passos">
               {(() => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Calculator, CalendarDays, ChartNoAxesColumn, ClipboardList, House, Menu as Linhas, RotateCcw, type LucideIcon } from "lucide-react";
+import { Menu as Linhas } from "lucide-react";
 import { MenuModal, registrarVisita } from "./portal/Portal";
 import { LINKS, LINKS_CELULAR, estaEm, href } from "./portal/rotas";
 import { Personagem } from "./Personagem";
@@ -12,10 +12,12 @@ import "./navegacao.css";
  * (Ctrl + K abre já na busca). No item atual, quem acompanha o estudo aparece: em cima do link, no computador, e no
  * lugar do ícone, no celular.
  */
-const icones: Record<string, LucideIcon> = {
-  "/": House, "/treinar": ClipboardList, "/resumos": BookOpen, "/revisao": RotateCcw,
-  "/calculadoras": Calculator, "/cronograma": CalendarDays, "/desempenho": ChartNoAxesColumn,
-};
+// Ordem da folha icones-barra.webp, da esquerda para a direita.
+const casas = ["/","/treinar","/resumos","/calculadoras","/cronograma","/desempenho","/menu"];
+function IconeBarra({destino}:{destino:string}){
+  const posicao=casas.indexOf(destino)*100/6+"% center";
+  return <i className="navegacao-mobile__arte" style={{maskPosition:posicao,WebkitMaskPosition:posicao}}/>;
+}
 
 const lerCaminho = () => "/" + location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
 
@@ -46,11 +48,10 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
   if (celular) return <>
     <nav ref={nav} className="navegacao-mobile" aria-label="Navegação móvel">
       {LINKS_CELULAR.map((link) => {
-        const Desenho = icones[link.destino];
         const aqui = atual(link.destino);
         return <a key={link.destino} href={href(link.destino)} aria-current={aqui}>
           <span className="navegacao-mobile__icone" aria-hidden="true">
-            {aqui ? <Personagem quem={guia} tamanho={28} quieto={pausa} movimento="retrato" /> : <Desenho size={21} strokeWidth={2} />}
+            {aqui ? <Personagem quem={guia} tamanho={28} quieto={pausa} movimento="retrato" /> : <IconeBarra destino={link.destino}/>}
             {link.selo && !aqui && <i className="selo-beta selo-beta--ponto" />}
           </span>
           <span className="navegacao-mobile__rotulo">{link.curto ?? link.rotulo}</span>
@@ -58,7 +59,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
         </a>;
       })}
       <button type="button" className="navegacao-mobile__menu" onClick={() => abrir("menu")} aria-haspopup="dialog" aria-expanded={!!menu}>
-        <span className="navegacao-mobile__icone" aria-hidden="true"><Linhas size={16} strokeWidth={2.6} /></span>
+        <span className="navegacao-mobile__icone" aria-hidden="true"><IconeBarra destino="/menu"/></span>
         <span className="navegacao-mobile__rotulo">Menu</span>
       </button>
     </nav>

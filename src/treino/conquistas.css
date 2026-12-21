@@ -4,7 +4,17 @@
 .arm p{max-width:none}
 .arm .medalha,.arm .pose{display:block;flex:none;object-fit:contain;user-select:none}
 .arm-galeria{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:clamp(18px,3vw,32px);border-radius:24px;color:#fff8ee;
-  background:radial-gradient(120% 140% at 100% 0,#2bb3a355,transparent 60%),linear-gradient(135deg,#2a2440,#3b2a5a);box-shadow:0 4px 0 #1e1a2e,0 14px 26px #3b2a3a26}
+  --arm-cena:url("../arte/casa/armario-dia.webp");
+  background:linear-gradient(90deg,#282039 30%,#282039f2 36%,#28203999 54%,transparent 73%),var(--arm-cena) right center / auto 100% no-repeat,#282039;
+  box-shadow:0 4px 0 #1e1a2e,0 14px 26px #3b2a3a26}
+:root[data-tema=escuro] .arm-galeria{--arm-cena:url("../arte/casa/armario-noite.webp")}
+@media(min-width:900px){
+  .arm-galeria{padding-right:28%;min-height:clamp(226px,23vw,280px)}
+  .arm-galeria .arm-placar{background:#1e1a2ee6}
+}
+@media(max-width:899px){
+  .arm-galeria{padding-top:35%;background:linear-gradient(transparent 0%,#282039 100%) top 21vw center/100% 8vw no-repeat,var(--arm-cena) top center/100% auto no-repeat,#282039}
+}
 .arm-galeria__texto{flex:1 1 20rem;max-width:36rem}
 .arm-rotulo{font:700 .74rem/1.4 var(--fonte-texto);letter-spacing:.14em;text-transform:uppercase;color:#ffd24d}
 .arm-galeria h1{color:#fff;font-size:clamp(2rem,4.4vw,3rem);margin:2px 0 6px}
@@ -61,7 +71,7 @@
 .arm-item .barra-meta small{text-align:center}
 .arm-item__familia{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ped-texto-2)}
 .arm-item__vitrine{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffd24d;color:#3b2a3a;border:2px solid var(--ped-cartao)}
-.arm-misterio{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;border:2px dashed var(--ped-texto-2);color:var(--ped-texto-2);font:700 1.8rem var(--fonte-titulo)}
+.arm-misterio{display:block;flex:none;width:84px;height:84px;object-fit:contain}
 .arm-bau{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:2px dashed var(--ped-traco);background:var(--ped-fundo)}
 .arm-bau span:last-child{display:grid;gap:2px}
 .arm-bau small{color:var(--ped-texto-2);font-size:.86rem}

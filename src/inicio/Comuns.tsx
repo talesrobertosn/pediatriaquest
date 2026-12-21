@@ -65,6 +65,8 @@ export function Banners({conquistadas}:{conquistadas?:number}){
   </div>;
 }
 
+const lombadas=["Neonatologia","Infectologia","Respiratório","Crescimento e nutrição","Imunizações","Emergência",
+  "Adolescência","Cardio","Gastro","Neuro","Hemato-onco","Endócrino","Nefro"];
 /** A estante de resumos: cada lombada é um resumo publicado, na cor da área. */
 export function Estante(){
   const [resumos,definir]=useState<ResumoBiblioteca[]|null>(null);
@@ -96,7 +98,7 @@ export function Estante(){
       <ul className="ini-lombadas" aria-label="Resumos publicados" aria-busy={!resumos}>
         {resumos?areas.flatMap(area=>resumos.filter(r=>r.area===area).map(r=>
           <li key={r.id}><a className="ini-lombada" href={"#/resumos/"+encodeURIComponent(r.id)} data-lido={lidos.has(r.id)}
-            data-tom={areas.indexOf(area)%6} style={{"--alt":Math.min(1,.58+r.minutos/24)} as CSSProperties}
+            style={{"--alt":Math.min(1,.58+r.minutos/24),backgroundPosition:Math.max(0,lombadas.indexOf(area))*100/12+"% center"} as CSSProperties}
             onMouseEnter={()=>focar(r)} onFocus={()=>focar(r)} onBlur={()=>focar(null)}>
             <span className="ini-so-leitor">{r.titulo}, {r.area}, cerca de {r.minutos} minutos{lidos.has(r.id)?", lido":""}</span>
           </a></li>)):
