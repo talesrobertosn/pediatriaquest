@@ -88,7 +88,7 @@ export function SobeNota({ nota, resumos }: { nota: Nota; resumos: Map<string, R
             </span>
           </li>
         })}</ol>}
-      <p className="dp-sobe__aviso">Estimativa pelo seu desempenho e pelo peso de cada tema nas provas oficiais (TEOT, TARO, TECOC e ENARE). Não é a nota da prova.</p>
+      <p className="dp-sobe__aviso">Estimativa pelo seu desempenho e pelo peso de cada tema nas provas oficiais do acervo. Não é a nota da prova.</p>
     </div>
   )
 }

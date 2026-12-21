@@ -18,7 +18,7 @@ export const EVENTO_RESPOSTA_ACESSO = 'pedquestoes:acesso-respondida'
  * formulário nunca depende dela.
  */
 export function QuestaoAcesso() {
-  const [resumo, definirResumo] = useState<ResumoAcesso>(amostraAcessoDaVez)
+  const [resumo, definirResumo] = useState<ResumoAcesso | null>(amostraAcessoDaVez)
   const [amostra, definirAmostra] = useState<AmostraAcesso | null>(null)
   const [falhou, definirFalhou] = useState(false)
   const [marcada, definirMarcada] = useState<string | null>(null)
@@ -31,9 +31,10 @@ export function QuestaoAcesso() {
   useEffect(() => {
     let ativo = true
     definirAmostra(null); definirMarcada(null); definirFalhou(false)
+    if (!resumo) return
     carregarAmostraAcesso(resumo.id).then((a) => { if (ativo) definirAmostra(a) }, () => { if (ativo) definirFalhou(true) })
     return () => { ativo = false }
-  }, [resumo.id])
+  }, [resumo])
   // Depois de "Outra questão", o foco vai para o enunciado novo (teclado e leitor de tela não se perdem).
   useEffect(() => {
     if (!amostra || !voltarFoco.current) return
@@ -45,9 +46,10 @@ export function QuestaoAcesso() {
     if (gato === 'dormindo') return
     const t = window.setTimeout(() => definirGato('dormindo'), gato === 'comemorando' ? 3200 : 5200)
     return () => window.clearTimeout(t)
-  }, [gato, resumo.id, marcada])
+  }, [gato, resumo, marcada])
 
-  if (falhou) return null
+  // Sem amostra desta especialidade (ou se ela não carregar), a ficha some: o formulário não depende dela.
+  if (falhou || !resumo) return null
   const outra = () => { voltarFoco.current = true; definirGato('observando'); definirResumo(trocarAmostraAcessoDaVez(resumo.id)) }
   const responder = (letra: string) => {
     if (!amostra || marcada) return

@@ -7,6 +7,8 @@
  * gabarito oficial do acervo (prova e ano conferidos); mostram a certa e duas das erradas, como no site.
  */
 
+import { ESPECIALIDADE } from '../especialidade'
+
 export interface AmostraQuestao { prova: string; enunciado: string; certa: string; erradas: [string, string] }
 
 const TITULOS_ENTRAR = [
@@ -33,8 +35,11 @@ const LIDES = [
   'Errou? A questão volta na revisão espaçada até virar acerto. Chutou? Ela volta também.',
   'Ranking, sequência de dias e emblemas para transformar o estudo num hábito.',
 ]
-/** Questões reais (gabarito oficial no acervo), curtas o bastante para a vitrine. */
-const AMOSTRAS: AmostraQuestao[] = [
+/**
+ * Questões reais (gabarito oficial no acervo), curtas o bastante para a vitrine. As gravadas aqui são do acervo
+ * de ortopedia (código de origem): no Ped a lista fica vazia (docs/TEXTOS-PENDENTES.md).
+ */
+const AMOSTRAS: AmostraQuestao[] = ESPECIALIDADE.id !== 'orto' ? [] : [
   { prova: 'TEOT 2024', enunciado: 'Na via de Hardinge, dissecar mais de 5 cm acima do trocânter coloca em risco o nervo', certa: 'glúteo superior', erradas: ['ciático', 'femoral'] },
   { prova: 'TARO 2023', enunciado: 'No trauma toracolombar, o tipo de fratura mais associado a lesões abdominais é a', certa: 'de CHANCE', erradas: ['por explosão', 'fratura-luxação'] },
   { prova: 'TARO 2014', enunciado: 'Na fratura subtrocantérica, a flexão e a rotação lateral do fragmento proximal são promovidas pelo músculo', certa: 'iliopsoas', erradas: ['quadríceps', 'glúteo médio'] },
@@ -54,7 +59,7 @@ const EMBLEMAS = [
   ['nacional-3', 'podio-1', 'constancia-21', 'cronograma-28'],
 ]
 
-export interface Vitrine { titulo: string; lide: string; amostra: AmostraQuestao; emblemas: string[]; ordem: number[]; indices: Record<string, number> }
+export interface Vitrine { titulo: string; lide: string; amostra: AmostraQuestao | undefined; emblemas: string[]; ordem: number[]; indices: Record<string, number> }
 
 const CHAVE = 'pq:vitrine-acesso:v1'
 /** Sorteia sem repetir o que apareceu na última visita (cada lista anda por conta própria). */

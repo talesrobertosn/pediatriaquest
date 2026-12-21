@@ -29,9 +29,13 @@ export function AmostraRespondivel() {
 
   useEffect(() => {
     let ativo = true
+    if (!resumo) return
     carregar(resumo.id).then((a) => { if (ativo) definirAmostra(a) }, () => { /* fica o esqueleto; o resto da página segue */ })
     return () => { ativo = false }
-  }, [resumo.id])
+  }, [resumo])
+
+  // Sem amostra desta especialidade: a vitrine fica sem a questão, em vez de mostrar conteúdo de outra área.
+  if (!resumo) return null
 
   const origem = resumo.simulado ? `${resumo.origem} · feita por engenharia reversa da banca` : `${resumo.origem} · ${resumo.tema}`
   const topo = (

@@ -1,4 +1,5 @@
 import type { Indice, ItemIndice } from './tipos'
+import { ESPECIALIDADE } from '../especialidade'
 
 /**
  * Modalidades de prova (27/10/2026). Cada prova tem o próprio ranking de temas, calculado aqui,
@@ -61,7 +62,12 @@ export function edicoesTituloIncompletas(indice: Indice): Set<string> {
 const foraDaContagem = (indice: Indice, m: Modalidade, prova: string, q: ItemIndice) =>
   m.id === 'mao-titulo' && edicoesTituloIncompletas(indice).has(`${prova}|${q.a ?? ''}`)
 
-export const MODALIDADES: Modalidade[] = [
+/**
+ * As modalidades escritas abaixo são as do código de origem (ortopedia e cirurgia da mão). No Ped a lista
+ * exportada fica vazia: o ranking por prova volta quando as provas de pediatria tiverem questões no acervo
+ * (docs/TEXTOS-PENDENTES.md).
+ */
+const MODALIDADES_DE_ORIGEM: Modalidade[] = [
   {
     id: 'teot', nome: 'TEOT', curto: 'TEOT', grupo: 'ortopedia', area: 'base',
     descricao: 'Título de Especialista em Ortopedia e Traumatologia.',
@@ -87,6 +93,7 @@ export const MODALIDADES: Modalidade[] = [
     entra: (q, prova) => q.ar === 'mao' && ehTitulo(prova),
   },
 ]
+export const MODALIDADES: Modalidade[] = ESPECIALIDADE.id === 'orto' ? MODALIDADES_DE_ORIGEM : []
 export const modalidadePorId = (id: string | null | undefined) => MODALIDADES.find((m) => m.id === id)
 
 /**

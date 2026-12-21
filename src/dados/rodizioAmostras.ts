@@ -5,6 +5,7 @@
  * guardada no aparelho, e só depois de passar por todas uma questão se repete.
  */
 import AMOSTRAS from './amostrasInicio.json'
+import { ESPECIALIDADE } from '../especialidade'
 
 export interface ResumoAmostra { id: string; origem: string; simulado: boolean; tema: string }
 
@@ -17,7 +18,12 @@ export interface AmostraInicio extends ResumoAmostra {
   gabarito: string
 }
 
-export const AMOSTRAS_INICIO: ResumoAmostra[] = AMOSTRAS
+/**
+ * As amostras gravadas em amostrasInicio.json são questões do acervo de ortopedia (código de origem).
+ * No Ped a lista fica vazia e a vitrine não mostra questão de amostra, até existirem amostras de
+ * pediatria geradas do acervo conferido (docs/TEXTOS-PENDENTES.md).
+ */
+export const AMOSTRAS_INICIO: ResumoAmostra[] = ESPECIALIDADE.id === 'orto' ? AMOSTRAS : []
 
 const CHAVE = 'pq-amostra-inicio'
 
@@ -33,8 +39,9 @@ const ORDEM = (() => {
   return indices
 })()
 
-/** A próxima amostra do rodízio; sem armazenamento (janela anônima), uma sorteada. */
-export function proximaAmostraInicio(): ResumoAmostra {
+/** A próxima amostra do rodízio; sem armazenamento (janela anônima), uma sorteada. Sem amostras, null. */
+export function proximaAmostraInicio(): ResumoAmostra | null {
+  if (!AMOSTRAS_INICIO.length) return null
   try {
     const salvo = localStorage.getItem(CHAVE)
     const anterior = salvo === null ? NaN : Number(salvo)
@@ -48,7 +55,7 @@ export function proximaAmostraInicio(): ResumoAmostra {
 
 /** Uma escolha por carregamento da página (o StrictMode e as remontagens não avançam o rodízio). */
 let daVez: ResumoAmostra | null = null
-export function amostraDaVez(): ResumoAmostra {
+export function amostraDaVez(): ResumoAmostra | null {
   return (daVez ??= proximaAmostraInicio())
 }
 

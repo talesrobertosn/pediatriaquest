@@ -1,9 +1,17 @@
 import type { Indice } from './tipos'
-import contagem from './incidencia.json'
+import bruto from './incidencia.json'
+import { ESPECIALIDADE } from '../especialidade'
+
+/**
+ * A contagem gravada em incidencia.json é a do acervo de ortopedia (código de origem). No Ped ela fica vazia,
+ * e as telas que dependem dela mostram o estado "ainda não contamos", até a contagem ser refeita sobre o acervo
+ * de pediatria (docs/TEXTOS-PENDENTES.md).
+ */
+const contagem: typeof bruto = ESPECIALIDADE.id === 'orto' ? bruto : { ...bruto, geradoEm: '', base: 0, areas: [], top: [] }
 
 /**
  * Temas que mais caem: quanto cada área e cada assunto aparece nas provas
- * oficiais do acervo (TEOT, TARO, TECOC e ENARE), contado questão por
+ * oficiais do acervo, contado questão por
  * questão por scripts/gerar_incidencia.py. Entram só questões de prova, sem
  * cópias, anuladas ou questões autorais. Rodar o script de novo sempre que o
  * acervo ou a classificação mudar.

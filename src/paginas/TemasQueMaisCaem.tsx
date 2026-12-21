@@ -3,12 +3,12 @@ import { usarPremium } from '../conta/premium'
 import { usarConta } from '../conta/ContextoConta'
 import { usarIndice } from '../dados/usarIndice'
 import { embaralhar } from '../dados/embaralhar'
-import { FILTROS_VAZIOS, type Indice } from '../dados/tipos'
+import { FILTROS_VAZIOS, ROTULO_AREA_CURTO, type Indice } from '../dados/tipos'
 import { AREAS, BASE_CONTAGEM, ROTULO_NIVEL, TOP_ASSUNTOS, areaPorId, idsDoFoco, type AreaIncidencia, type Foco, type Nivel } from '../dados/incidencia'
 import { usarArmazenado } from '../estado/usarArmazenado'
 import type { RegistroQuestao } from '../estado/revisao'
 import { usarSessao } from '../estado/sessao'
-import { Carregando } from '../componentes/Estados'
+import { Carregando, Estado } from '../componentes/Estados'
 import { Icone } from '../componentes/Icone'
 import { SeloAssinante } from '../componentes/Premium'
 import { IconePixel } from '../componentes/IconePixel'
@@ -96,18 +96,24 @@ function SeloNivel({ nivel }: { nivel: Nivel }) {
   )
 }
 
-/** As provas da página (27/10/2026): a visão de sempre (ortopedia, todas as provas oficiais) e uma por prova. */
+/**
+ * As provas da página (27/10/2026): a visão de sempre (todas as provas oficiais da categoria base) e uma por
+ * modalidade. "ortopedia" é só o id interno da visão geral, herdado do código de origem; o nome que aparece vem
+ * da especialidade.
+ */
+const GRUPO_BASE = ROTULO_AREA_CURTO.base
 const PROVAS: Array<{ id: IdModalidade | 'ortopedia'; rotulo: string; grupo: string }> = [
-  { id: 'ortopedia', rotulo: 'Todas as provas', grupo: 'Ortopedia' },
-  ...MODALIDADES.filter((m) => m.grupo === 'ortopedia').map((m) => ({ id: m.id, rotulo: m.curto, grupo: 'Ortopedia' })),
-  { id: 'mao-ingresso', rotulo: 'Ingresso (residência)', grupo: 'Cirurgia da Mão' },
-  { id: 'mao-titulo', rotulo: 'Prova de título', grupo: 'Cirurgia da Mão' },
+  { id: 'ortopedia', rotulo: 'Todas as provas', grupo: GRUPO_BASE },
+  ...MODALIDADES.map((m) => ({ id: m.id, rotulo: m.curto, grupo: m.grupo === 'ortopedia' ? GRUPO_BASE : 'Cirurgia da Mão' })),
 ]
+const GRUPOS_DE_PROVA = [...new Set(PROVAS.map((p) => p.grupo))]
 
 function SeletorProva({ atual, aoEscolher }: { atual: string; aoEscolher: (id: string) => void }) {
+  // Uma visão só: não há o que escolher.
+  if (PROVAS.length < 2) return null
   return (
     <nav className="tq-provas" aria-label="Escolha a prova">
-      {['Ortopedia', 'Cirurgia da Mão'].map((g) => (
+      {GRUPOS_DE_PROVA.map((g) => (
         <div key={g} className="tq-provas__grupo" role="group" aria-label={g}>
           <span className="tq-provas__rotulo">{g}</span>
           <div className="tq-provas__opcoes">
@@ -151,6 +157,12 @@ export function TemasQueMaisCaem({ consulta }: { consulta?: URLSearchParams }) {
 
   const nome = logado ? primeiroNome(sessaoConta?.user.user_metadata?.nome) : ''
   const modalidade = modalidadePorId(prova)
+  // Sem contagem para esta especialidade: estado vazio honesto, em vez de um ranking de outra área.
+  if (!modalidade && AREAS.length === 0) return (
+    <Estado titulo="A contagem dos temas ainda não foi feita" acoes={<a className="botao botao--primario" href={href('/treinar')}>Montar uma sessão</a>}>
+      Esta página mostra o que as provas mais cobram, contado questão por questão no acervo. Ela abre quando houver questões de prova conferidas em número suficiente para a contagem fazer sentido.
+    </Estado>
+  )
   return <>
     <SeletorProva atual={modalidade ? modalidade.id : 'ortopedia'} aoEscolher={escolherProva} />
     {modalidade
@@ -275,7 +287,7 @@ function Ranking({ indice, respondidas, treinar, aberto, logado, nome, vendasAbe
           <p className="tr-heroi__selo">Temas que mais caem</p>
           <h1 id="tq-titulo">Estude primeiro o que a prova mais cobra</h1>
           <p className="tq-heroi__lead">O que as provas oficiais mais cobraram, área por área.</p>
-          <p>Contamos uma por uma as <b className="numerico">{num(BASE_CONTAGEM)}</b> questões das provas oficiais (TEOT, TARO, título de ombro e cotovelo e ENARE) que estão no acervo e separamos por área e por assunto: {nAreas} áreas, {num(nAssuntos)} assuntos.</p>
+          <p>Contamos uma por uma as <b className="numerico">{num(BASE_CONTAGEM)}</b> questões das provas oficiais que estão no acervo e separamos por área e por assunto: {nAreas} áreas, {num(nAssuntos)} assuntos.</p>
           {fraseTopo && <p className="tq-heroi__pessoal"><Icone nome="alvo" tamanho={15} /> {fraseTopo}</p>}
           {!aberto && <p className="tq-heroi__previa"><Icone nome="cadeado" tamanho={14} /><span><b>Prévia:</b> {nome ? `${nome}, você` : 'você'} vê os {PREVIA_ASSUNTOS} assuntos que mais caem de cada área. Assinando, vê todos e treina cada um.</span></p>}
         </div>
@@ -438,7 +450,7 @@ function Ranking({ indice, respondidas, treinar, aberto, logado, nome, vendasAbe
         <dl>
           <div>
             <dt>De onde vêm os números?</dt>
-            <dd>Das provas oficiais que estão no acervo: TEOT, TARO, título de ombro e cotovelo e ENARE. Entram {num(BASE_CONTAGEM)} questões, sem cópias, anuladas ou questões autorais. O número ao lado de cada assunto é quantas questões de prova dele há no acervo; a porcentagem de cada área é a parte dela nesse total.</dd>
+            <dd>Das provas oficiais que estão no acervo. Entram {num(BASE_CONTAGEM)} questões, sem cópias, anuladas ou questões autorais. O número ao lado de cada assunto é quantas questões de prova dele há no acervo; a porcentagem de cada área é a parte dela nesse total.</dd>
           </div>
           <div>
             <dt>Por que trauma e pediatria pesam mais?</dt>
