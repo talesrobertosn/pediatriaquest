@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, X } from "lucide-react";
-import { ferramentas } from "../../../nucleo/registro";
+import { ferramentas } from "../../../nucleo/catalogo";
 import { Personagem } from "../Personagem";
 import { nomes, useTurma } from "../Turma";
 import { BuscaPortal } from "./BuscaPortal";

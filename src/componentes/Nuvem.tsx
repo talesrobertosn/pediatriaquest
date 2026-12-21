@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from "react";
 import {Search,Star,Clock3,X} from "lucide-react";
-import {ferramentas} from "../../nucleo/registro";
+import {ferramentas} from "../../nucleo/catalogo";
 import "../calculadoras.css";
 
 const curtos:Record<string,string>={

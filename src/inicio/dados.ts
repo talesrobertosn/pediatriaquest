@@ -28,7 +28,7 @@ export function temHistorico():boolean{
   return Array.isArray(salvas)&&salvas.length>0;
 }
 
-/** O acervo inteiro (o mesmo pedido da área de estudo). Para o visitante, só depois que a página assenta. */
+/** O acervo inteiro (o mesmo pedido da área de estudo). O visitante recebe somente as contagens. */
 export function usarAcervo(agora:boolean){
   const [questoes,definir]=useState<Questao[]|null>(null);
   const [erro,falhar]=useState(false);
@@ -36,8 +36,7 @@ export function usarAcervo(agora:boolean){
     let ativo=true;
     const buscar=()=>acervo().then(q=>{if(ativo)definir(q)},()=>{if(ativo)falhar(true)});
     if(agora){buscar();return ()=>{ativo=false}}
-    const espera=window.setTimeout(buscar,1400);
-    return ()=>{ativo=false;clearTimeout(espera)};
+    return ()=>{ativo=false};
   },[agora]);
   return {questoes,erro};
 }
@@ -235,27 +234,9 @@ export function usarResumo(questoes:Questao[]|null,dados:Dados,agora:number){
 }
 
 /** O que o TEP mais cobra: temas das objetivas classificadas, com quantas questões e em quantas edições. */
-export function temasMaisCobrados(questoes:Questao[]){
-  const grupos=new Map<string,{nome:string;questoes:number;edicoes:Set<string>}>();
-  let classificadas=0;
-  const edicoes=new Set<string>();
-  for(const q of questoes){
-    if(q.prova.tipo!=="objetiva"||!q.prova.id.startsWith("tep-")||!q.tema||q.tema===SEM_TEMA||q.tema==="Outros temas") continue;
-    classificadas++;edicoes.add(q.prova.id);
-    const g=grupos.get(q.tema)??{nome:q.tema,questoes:0,edicoes:new Set<string>()};
-    g.questoes++;g.edicoes.add(q.prova.id);
-    grupos.set(q.tema,g);
-  }
-  const lista=[...grupos.values()].sort((a,b)=>b.questoes-a.questoes).map(g=>({nome:g.nome,questoes:g.questoes,edicoes:g.edicoes.size}));
-  return {lista,classificadas,edicoes:edicoes.size};
-}
-
 export type ResumoBiblioteca={id:string;titulo:string;area:string;minutos:number};
 let pedidoBiblioteca:Promise<ResumoBiblioteca[]>|undefined;
 /** Os resumos publicados (título, área e tempo de leitura). O texto não fica na memória da página inicial. */
 export function biblioteca(){
-  return pedidoBiblioteca??=fetch(base+"biblioteca-tep.json").then(r=>{if(!r.ok)throw Error();return r.json()})
-    .then((lista:{id:string;titulo:string;area:string;texto:string}[])=>lista.map(l=>({id:l.id,titulo:l.titulo,area:l.area,
-      minutos:Math.ceil(l.texto.split(/\s+/).length/200)})))
-    .catch(e=>{pedidoBiblioteca=undefined;throw e});
+  return pedidoBiblioteca??=Promise.resolve(__LIVROS_PED__);
 }

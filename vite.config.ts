@@ -1,5 +1,7 @@
+import { ferramentas } from "./nucleo/registro.ts";
+import {temasMaisCobrados} from "./src/inicio/contagem.ts";
 import react from "@vitejs/plugin-react";
-import { configurarConta } from "./src/treino/configConta";
+import { configurarConta } from "./src/treino/configConta.ts";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { readFileSync, existsSync } from "node:fs";
 
@@ -25,10 +27,21 @@ function acervo():Plugin {
 }
 
 export default defineConfig(({mode}) => {
+  const ler=(nome:string)=>JSON.parse(readFileSync("public/"+nome+".json","utf8"));
+  const temas=ler("provas/temas");
+  const resumo=temasMaisCobrados(ler("provas/catalogo").filter(p=>p.tipo==="objetiva"&&p.id.startsWith("tep-"))
+    .flatMap(prova=>ler("provas/"+prova.id).map(q=>({prova,tema:temas[prova.id+":"+q.numero]?.tema,gabarito:q.gabarito}))));
+  resumo.lista=resumo.lista.slice(0,6);
+  const livros=ler("biblioteca-tep").map(({id,titulo,area,texto})=>({id,titulo,area,minutos:Math.ceil(texto.split(/\s+/).length/200)}));
   const env = loadEnv(mode, process.cwd(), "VITE_SUPABASE_");
   const conta = configurarConta(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY);
   return {
-  define: { __CONTA_PED__: JSON.stringify(conta) },
+  define: {
+    __CONTA_PED__: JSON.stringify(conta),
+    __FERRAMENTAS_PED__: JSON.stringify(ferramentas.map(({id,nome,grupo,descricao,publico})=>({id,nome,grupo,descricao,publico}))),
+    __TEMAS_PED__: JSON.stringify(resumo),
+    __LIVROS_PED__: JSON.stringify(livros)
+  },
   base: "./",
   plugins: [react(),acervo()],
   build: { outDir: "dist", sourcemap: false }

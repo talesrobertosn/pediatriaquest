@@ -7,7 +7,7 @@ import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
 import { BarraCelular } from "./componentes/BarraCelular";
 import { Rodape } from "./componentes/Rodape";
-import { Calculadora } from "./paginas/Calculadora";
+const Calculadora=lazy(()=>import("./paginas/Calculadora").then(m=>({default:m.Calculadora})));
 import { Calculadoras } from "./paginas/Calculadoras";
 import { Creditos } from "./paginas/Creditos";
 import { EmConstrucao } from "./paginas/EmConstrucao";
@@ -24,7 +24,7 @@ const pagina = (rota: string[]) => {
   if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
   if (estudo.includes(primeiro)) return <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
   if (!primeiro) return <Inicio />;
-  if (primeiro === "calculadoras") return segundo ? <Calculadora id={segundo} /> : <Calculadoras />;
+  if (primeiro === "calculadoras") return segundo ? <Suspense fallback={<p role="status">Abrindo calculadora…</p>}><Calculadora id={segundo} /></Suspense> : <Calculadoras />;
   if (primeiro === "menu") return <Menu />;
   if (primeiro === "sobre") return <Sobre />;
   if (primeiro === "creditos") return <Creditos />;

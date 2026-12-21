@@ -1,5 +1,5 @@
 import {ArrowRight} from "lucide-react";
-import {ferramentas} from "../../nucleo/registro";
+import {ferramentas} from "../../nucleo/catalogo";
 import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";

@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState,type CSSProperties,type ReactNode} from "react";
 import {ArrowRight,BookOpen,CalendarDays,Calculator,Clock3,Medal,Star,TrendingUp} from "lucide-react";
-import {ferramentas} from "../../nucleo/registro";
+import {ferramentas} from "../../nucleo/catalogo";
 import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {amigos,nomes,useTurma} from "../componentes/Turma";
@@ -9,7 +9,7 @@ import {ler} from "../treino/historico";
 import {duracao,lerPlano} from "../treino/ritmo";
 import {chaveDoDia,somarDias} from "../util/dia";
 import type {Prova,Questao} from "../treino/tipos";
-import {biblioteca,temasMaisCobrados,type ResumoBiblioteca} from "./dados";
+import {biblioteca,type ResumoBiblioteca} from "./dados";
 
 const fundos=import.meta.glob("../arte/casa/*.webp",{eager:true,import:"default"}) as Record<string,string>;
 const tamanhos:Record<string,[number,number]>={ranking:[1620,540],revisao:[1620,540],quintal:[2172,724]};
@@ -126,7 +126,7 @@ export function QuadroTurma(){
 
 /** O que o TEP mais cobra, contado nas objetivas já classificadas. */
 export function MaisCobrados({questoes}:{questoes:Questao[]|null}){
-  const dados=useMemo(()=>questoes?temasMaisCobrados(questoes):null,[questoes]);
+  const dados=__TEMAS_PED__;
   const topo=dados?.lista.slice(0,6)??[];
   const maior=topo[0]?.questoes??1;
   return <section className="ini-cobrados" aria-labelledby="ini-cobrados-titulo">

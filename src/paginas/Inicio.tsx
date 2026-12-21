@@ -1,7 +1,7 @@
 import {usarContaAtiva} from "../componentes/AcessoConta";
 import {lazy,Suspense,useCallback,useState,type ReactNode} from "react";
 import {ArrowRight,CalendarCheck,CornerUpLeft,Zap} from "lucide-react";
-import {ferramentas} from "../../nucleo/registro";
+import {ferramentas} from "../../nucleo/catalogo";
 import {Personagem} from "../componentes/Personagem";
 import {Quarto} from "../componentes/Quarto";
 import {nomes,Sossego,useTurma} from "../componentes/Turma";

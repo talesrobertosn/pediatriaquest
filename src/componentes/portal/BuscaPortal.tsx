@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
-import { ferramentas } from "../../../nucleo/registro";
+import { ferramentas } from "../../../nucleo/catalogo";
 import { IconeMenu } from "./IconeMenu";
 import { href, type IconeMenu as Nome, type Pagina } from "./rotas";
 
