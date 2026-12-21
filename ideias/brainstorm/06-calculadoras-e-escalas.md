@@ -241,5 +241,9 @@ der, com crédito. O levantamento completo, com a licença de cada um, está em
   Unido, o gigs e o pediascores-growth. Copiar obrigaria a abrir o código do Ped.
 - **Só com autorização do autor (sem licença):** a calculadora de dose Paediatric-Dosing, que é o melhor modelo
   de tela de dose encontrado.
+- **Auditoria dos 29 repositórios da lista do Tales:** `ideias/AUDITORIA-REPOSITORIOS.md` diz o que copiar de
+  cada um, com o caminho dos arquivos. O núcleo: modelo de dados e 61 escores do PedsCore, 45 contas do
+  pediatric-calculators, o Phoenix oficial, o ts-fsrs, os motores de crescimento e pressão do pedi-growth e
+  do pedi-bp, o motor de nutrição parenteral e as travas de dose do projeto de UTI.
 - **Regra que não muda:** dose de outro país não entra; código copiado passa pelos mesmos testes-gabarito e pela
   mesma revisão da pediatra (6.1).

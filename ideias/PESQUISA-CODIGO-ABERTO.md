@@ -57,7 +57,7 @@ Três cuidados a mais:
 | Projeto | O que é | Observação |
 |---|---|---|
 | [jeremy-steinberg/Paediatric-Dosing](https://github.com/jeremy-steinberg/Paediatric-Dosing) | Calculadora de dose por peso: escolhe o remédio, digita o peso, sai a dose em mg e em mL | O autor escreve que autoriza uso **não comercial** mediante contato. O Ped é pago: precisa de autorização específica. Doses do formulário da Nova Zelândia. É o melhor modelo de tela de dose que apareceu |
-| [dewittpe/pedbp](https://github.com/dewittpe/pedbp) | Percentis de pressão arterial por idade e estatura (pacote de R, publicado no CRAN) | O GitHub não mostra licença, mas pacote do CRAN costuma declarar a licença no arquivo DESCRIPTION. Conferir lá |
+| [dewittpe/pedbp](https://github.com/dewittpe/pedbp) | Percentis de pressão arterial por idade e estatura (pacote de R, publicado no CRAN) | Conferido depois: o arquivo DESCRIPTION declara GPL-2. Passa para o grupo de gabarito de teste |
 | [annaluizafistarol/BaymaxVital](https://github.com/annaluizafistarol/BaymaxVital) | Projeto brasileiro em React para medir dor em criança com escala de faces | A escala de faces Wong-Baker também tem direito autoral próprio e exige licença da fundação |
 | [Mountex/fenton_data](https://github.com/Mountex/fenton_data) | Dados das curvas de Fenton de 2025 | Os dados são dos autores das curvas; conferir os termos na fonte |
 | [chvanlennep/dotkid-web](https://github.com/chvanlennep/dotkid-web) | Calculadora pediátrica e neonatal do Reino Unido | Parado desde 2021 |
@@ -110,4 +110,5 @@ Busca de repositórios do GitHub em 21/12/2026, cerca de 60 termos em português
 dose, curvas de crescimento, bilirrubina, neonatal, emergência, vacinas, escores, anatomia 3D, coração
 congênito). A maior parte do que aparece são projetos pequenos, de uma pessoa, sem licença e sem revisão. A
 busca parou no limite de consultas do GitHub antes de cobrir alguns termos (hidratação, escores de asma, Glasgow,
-superfície corporal, marcos do desenvolvimento, bulário): vale uma segunda rodada.
+superfície corporal, marcos do desenvolvimento, bulário). A segunda rodada foi feita no mesmo dia e está na
+seção 6 de `AUDITORIA-REPOSITORIOS.md`, junto com a auditoria dos 29 repositórios indicados pelo Tales.
