@@ -10,6 +10,11 @@ Leia primeiro o `CLAUDE.md`: as regras de lá valem para todos os agentes. Resum
 - Nenhuma dose, limite ou referência inventados. Se faltar fonte, registre a pendência; não preencha.
 - Toda função de cálculo é pura, tipada e tem teste. `npm test` na raiz precisa passar antes de entregar.
 
+## Direção artística do site
+
+Antes de mexer no site, leia e siga a [direção artística](ideias/DIRECAO-DE-ARTE.md).
+Confira as telas, ilustrações e animações alteradas com esse guia antes de entregar.
+
 ## Como trabalhamos juntos
 
 - O Claude coordena. As tarefas ficam em `QUADRO.md`; cada tarefa tem dono, branch e critério de pronto.

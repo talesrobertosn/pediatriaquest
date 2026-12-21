@@ -23,11 +23,16 @@ o repositório pediatriaquest"). Até essa data a fase era só de ideias.
 - **Livros, provas em PDF e qualquer material com direito autoral nunca entram no git** (o repositório é público).
   Ficam no computador do Tales, em `~/PedQuestoes/Biblioteca/` (subpastas `livros`, `provas`, `planilhas`).
 - Nada de dado de paciente, nem em exemplo.
-- Arte: personagens aprovados em 21/12/2026 (a Turma: **Pepê**, o bebê; **Gigi**, a girafa; **Tatá**, o
-  tatu-bola), estilo desenho animado de TV infantil, original, em SVG. Folhas-modelo v1 em `ideias/arte/`
-  (geradas por `ideias/arte/fonte/gerar_folhas.py`). Nunca copiar personagem, série ou marca existente.
+- **Direção artística obrigatória.** Antes de criar ou alterar qualquer tela, componente, ilustração ou
+  animação do site, siga a direção artística abaixo. Confira o resultado com o guia antes de entregar.
+  Use o quarto e a Turma em `src/arte/turma/` como referências visuais atuais. As folhas em SVG de
+  `ideias/arte/` são históricas. Nunca copie personagens, séries ou marcas existentes.
 - Decisões em aberto do Tales: `ideias/brainstorm/12-13-14-execucao.md`, Parte 15. Não decidir por ele o que
   está lá; propor e registrar.
+
+## Direção artística do site
+
+@ideias/DIRECAO-DE-ARTE.md
 
 ## Pastas no computador do Tales
 
