@@ -4,7 +4,7 @@ import {MinhaPagina} from "../treino/MinhaPagina";
 import {Cronograma} from "../treino/Cronograma";
 import {Backup} from "../treino/Backup";
 import {useEffect,useMemo,useState} from "react";
-import { ArrowRight, BookOpen, CalendarCheck, ChartNoAxesColumn, Heart, History, ListFilter } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {acervo} from "../treino/acervo";
 import {acrescentar,chaveDados,chaveSessoes,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
@@ -17,17 +17,72 @@ import "./Treinar.css";
 const tipos = {objetiva:"Objetivas", discursiva:"Discursivas", externa:"Outras provas"};
 export const abas = ["desempenho","favoritas","erros","temas","revisao"];
 
+const destino=(r:Rodada)=>r.chave.startsWith("prova-")?"#/treinar/"+r.chave.slice(6):"#/sessao/"+r.chave;
+const plural=(n:number)=>n.toLocaleString("pt-BR")+(n===1?" questão":" questões");
+
+/** As três portas do Treinar: montar a sessão, abrir uma prova inteira e voltar às sessões guardadas. */
+function Abas({atual}:{atual:"montar"|"provas"|"historico"}){
+  const aba=(id:typeof atual,href:string,Icone:typeof History,nome:string)=>
+    <a href={href} aria-current={atual===id?"page":undefined}><Icone aria-hidden="true"/>{nome}</a>;
+  return <nav className="mesa-ped" aria-label="Treinar">
+    <div className="mesa-ped__abas">
+      {aba("montar","#/treinar",ListFilter,"Montar sessão")}
+      {aba("provas","#/treinar/provas",BookOpen,"Por prova")}
+      {aba("historico","#/treinar/historico",History,"Sessões")}
+    </div>
+    <div className="mesa-ped__atalhos">
+      <a href="#/revisao"><CalendarCheck aria-hidden="true"/>Revisão</a>
+      <a href="#/favoritas"><Heart aria-hidden="true"/>Favoritas</a>
+    </div>
+  </nav>;
+}
+
 function Cadernos({questoes}:{questoes:Questao[]}){
   const [tipo, escolher] = useState<keyof typeof tipos>("objetiva");
-  const provas = [...new Map(questoes.map(q=>[q.prova.id,q.prova])).values()].filter(p=>p.tipo===tipo);
-  return <section className="pagina treino">
-    <h1>Treinar por prova</h1>
-    <div className="tipos">{(Object.keys(tipos) as (keyof typeof tipos)[]).map(t=><button key={t} aria-pressed={tipo===t} onClick={()=>escolher(t)}>{tipos[t]}</button>)}</div>
-    <p>{provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {provas.length} cadernos. {tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria."}</p>
-    <div className="grade">{provas.map(p=><a className="cartao" href={"#/treinar/"+p.id} key={p.id}>
-      <h2>{p.nome}</h2><span>{p.total} questões</span>
-      <strong>{tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem nota" : p.ano===2021 && tipo==="objetiva" ? p.corrigidas+" com chave do PedCurso" : "Gabarito da banca"}</strong>
-    </a>)}</div>
+  const todas = [...new Map(questoes.map(q=>[q.prova.id,q.prova])).values()];
+  const provas = todas.filter(p=>p.tipo===tipo).sort((a,b)=>b.ano-a.ano||a.nome.localeCompare(b.nome,"pt-BR"));
+  return <section className="mesa-pagina">
+    <header className="mesa-cabeca">
+      <p className="mesa-trilha"><a href="#/treinar">Treinar</a><span aria-hidden="true">/</span><span>Por prova</span></p>
+      <h1>Treinar por prova</h1>
+      <p>{provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {provas.length} cadernos. {tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
+    </header>
+    <div className="mesa-segmentos" role="group" aria-label="Tipo de prova">{(Object.keys(tipos) as (keyof typeof tipos)[]).map(t=>
+      <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>escolher(t)}>{tipos[t]}<small>{todas.filter(p=>p.tipo===t).length}</small></button>)}</div>
+    <ul className="mesa-grade">{provas.map(p=>{
+      const andamento=progresso({chave:"prova-"+p.id} as Rodada), feito=andamento.fim?p.total:Math.min(andamento.pos,p.total);
+      const chave=tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? p.corrigidas+" com chave do PedCurso" : "Gabarito da banca";
+      return <li key={p.id}><a className="mesa-caderno" href={"#/treinar/"+p.id}>
+        <span className="mesa-caderno__ano" aria-hidden="true">{p.ano}</span>
+        <span className="mesa-caderno__texto"><strong>{p.nome}</strong><small>{plural(p.total)} · {chave}</small></span>
+        <span className="mesa-barra" aria-hidden="true"><i style={{width:Math.round(100*feito/Math.max(1,p.total))+"%"}}/></span>
+        <span className={"mesa-caderno__acao"+(andamento.fim?" mesa-caderno__acao--fim":"")}>{andamento.fim?<><Check size={15} aria-hidden="true"/>Concluída, ver resultado</>:feito?<>Continuar · {feito} de {p.total}</>:<>Começar</>}<ArrowRight size={15} aria-hidden="true"/></span>
+      </a></li>;
+    })}</ul>
+  </section>;
+}
+
+function Historico({recentes}:{recentes:Rodada[]}){
+  return <section className="mesa-pagina">
+    <header className="mesa-cabeca">
+      <p className="mesa-trilha"><a href="#/treinar">Treinar</a><span aria-hidden="true">/</span><span>Sessões</span></p>
+      <h1>Suas sessões</h1>
+      <p>As últimas 30 sessões personalizadas e os cadernos que você abriu neste navegador.</p>
+    </header>
+    {!recentes.length ? <div className="mesa-vazio">
+      <h2>Nenhuma sessão guardada ainda</h2>
+      <p>Assim que você começar um treino ou abrir uma prova, a sessão aparece aqui para continuar de onde parou.</p>
+      <div><a className="mesa-botao" href="#/treinar">Montar o primeiro treino <ArrowRight size={16} aria-hidden="true"/></a><a className="mesa-link" href="#/treinar/provas">Abrir uma prova inteira</a></div>
+    </div> :
+    <ul className="mesa-grade">{recentes.map(r=>{
+      const p=progresso(r), feito=p.fim?r.ids.length:Math.min(p.pos,r.ids.length);
+      return <li key={r.chave}><a className="mesa-caderno" href={destino(r)}>
+        <span className="mesa-caderno__texto"><strong>{r.titulo}</strong>
+          <small>{r.modo==="simulado"?"Simulado":r.chave.startsWith("prova-")?"Prova inteira":"Treino"} · {plural(r.ids.length)}{r.inicio>0 && " · "+new Date(r.inicio).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</small></span>
+        <span className="mesa-barra" aria-hidden="true"><i style={{width:Math.round(100*feito/Math.max(1,r.ids.length))+"%"}}/></span>
+        <span className={"mesa-caderno__acao"+(p.fim?" mesa-caderno__acao--fim":"")}>{p.fim?<><Check size={15} aria-hidden="true"/>Ver resultado</>:<>Continuar · {feito} de {r.ids.length}</>}<ArrowRight size={15} aria-hidden="true"/></span>
+      </a></li>;
+    })}</ul>}
   </section>;
 }
 
@@ -56,8 +111,16 @@ export function Treinar({rota}:{rota:string[]}) {
   },[pagina,id,sessoes,questoes]);
   const selecao = useMemo(()=>atual?.ids.map(i=>mapa.get(i)).filter((q):q is Questao=>!!q) ?? [],[atual,mapa]);
 
-  if(erro) return <section><h1>Não foi possível abrir as provas</h1><button className="botao" onClick={()=>location.reload()}>Tentar novamente</button></section>;
-  if(!questoes.length) return <p role="status">Abrindo cadernos…</p>;
+  const montagem=pagina==="treinar" && (!id || id==="provas" || id==="historico");
+  if(erro) return montagem ? <section className="mesa-vazio mesa-vazio--erro" role="alert">
+      <TriangleAlert size={28} aria-hidden="true"/>
+      <h1>Não deu para carregar as questões agora</h1>
+      <p>Pode ter sido a conexão. Suas respostas continuam guardadas neste navegador: é só tentar de novo em instantes.</p>
+      <div><button className="mesa-botao" onClick={()=>location.reload()}><RefreshCcw size={16} aria-hidden="true"/> Tentar de novo</button></div>
+    </section> : <section><h1>Não foi possível abrir as provas</h1><button className="botao" onClick={()=>location.reload()}>Tentar novamente</button></section>;
+  if(!questoes.length) return montagem ? <div className="mesa-espera" role="status" aria-label="Carregando os filtros">
+      <span className="mesa-espera__palco"/><span/><span/><span/><span/>
+    </div> : <p role="status">Abrindo cadernos…</p>;
   function salvar(acao:(d:Dados)=>Dados){
     const antes=falhaLocal?dados:lerDados();
     const novo=acao(antes);
@@ -95,33 +158,18 @@ export function Treinar({rota}:{rota:string[]}) {
   for(const p of new Set(questoes.map(q=>q.prova))) {
     if(localStorage.getItem("ped-sessao:prova-"+p.id)) recentes.push({chave:"prova-"+p.id,ids:questoes.filter(q=>q.prova===p).map(q=>q.id),inicio:0,modo:"treino",titulo:p.nome});
   }
-  const destino=(r:Rodada)=>r.chave.startsWith("prova-")?"#/treinar/"+r.chave.slice(6):"#/sessao/"+r.chave;
-  const pendente=recentes.find(r=>!progresso(r).fim);
+  const indisponivel=pagina==="sessao" || (!!id && !["historico","provas"].includes(id));
   return <>
     {aviso}
-    <nav className="mesa-ped" aria-label="Estudo">
-      <a href="#/minha-pagina">Minha página</a><a href="#/treinar"><ListFilter/>Filtros</a><a href="#/treinar/provas"><BookOpen/>Por prova</a>
-      <a href="#/treinar/historico"><History/>Sessões</a><a href="#/favoritas"><Heart/>Favoritas</a>
-      <a href="#/revisao"><CalendarCheck/>Revisão</a><a href="#/cronograma">Cronograma</a><a href="#/desempenho"><ChartNoAxesColumn/>Desempenho</a>
-    </nav>
-    {pagina==="sessao" || (id && !["historico","provas"].includes(id)) ? <h1>Sessão indisponível neste navegador</h1> :
+    <Abas atual={id==="provas"?"provas":id==="historico"?"historico":"montar"}/>
+    {indisponivel ? <div className="mesa-vazio">
+       <h1>Sessão indisponível neste navegador</h1>
+       <p>Ela pode ter sido aberta em outro aparelho ou ter saído da lista das 30 mais recentes.</p>
+       <div><a className="mesa-botao" href="#/treinar">Montar uma sessão <ArrowRight size={16} aria-hidden="true"/></a><a className="mesa-link" href="#/treinar/historico">Ver as sessões guardadas</a></div>
+     </div> :
      id==="provas" ? <Cadernos questoes={questoes}/> :
-     id==="historico" ? <section className="pagina"><h1>Suas sessões</h1>
-       <p>As últimas 30 sessões personalizadas e os cadernos que você abriu neste navegador.</p>
-       {!recentes.length && <a href="#/treinar">Montar o primeiro treino</a>}
-       <div className="grade">{recentes.map(r=><a key={r.chave} className="cartao" href={destino(r)}>
-         <strong>{r.titulo} · {r.modo}</strong>
-         {r.inicio>0 && <small>{new Date(r.inicio).toLocaleString("pt-BR")}</small>}
-         {progresso(r).fim?"Ver resultado":"Continuar"} · {r.ids.length} questões
-       </a>)}</div>
-     </section> : <>
-      <div className="mesa-rapida">
-        {pendente && <a href={destino(pendente)}>Continuar · {pendente.titulo} <ArrowRight size={16}/></a>}
-        <a href="#/temas">Temas que mais caem <ArrowRight size={16}/></a>
-        {diaria && <button onClick={()=>iniciar([diaria.id],"treino")}>Questão do dia · {diaria.prova.nome} <ArrowRight size={16}/></button>}
-      </div>
-      <Filtros questoes={questoes} dados={dados} iniciar={iniciar}/>
-     </>}
+     id==="historico" ? <Historico recentes={recentes}/> :
+     <Filtros questoes={questoes} dados={dados} iniciar={iniciar} recentes={recentes} diaria={diaria} destino={destino}/>}
      <p className="mesa-nota">Histórico, anotações e favoritas ficam neste navegador. Provas históricas para estudo. As recomendações podem ter mudado.</p>
   </>;
 }

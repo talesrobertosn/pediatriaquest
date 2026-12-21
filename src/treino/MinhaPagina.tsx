@@ -160,7 +160,7 @@ function FormPerfil({perfil,salvar,album}:{perfil:Perfil;salvar:(p:Perfil)=>bool
 }
 
 function Preferencias({album}:{album:Album}){
-  const {escuro,trocar,pausa,parar}=useTurma();
+  const {escuro,trocar,pausa,parar,guia,acompanhar}=useTurma();
   const {prefs,alternar,ajustar}=usarPreferenciasSessao();
   const ir=(alvo:string)=>{const d=document.getElementById("cad-"+alvo);d?.focus({preventScroll:true});d?.scrollIntoView({block:"start"})};
   return <div className="cad-pilha">
@@ -173,6 +173,10 @@ function Preferencias({album}:{album:Album}){
         <div className="cad-seg" role="group" aria-labelledby="cad-tema">
           <button type="button" aria-pressed={!escuro} onClick={()=>{if(escuro)trocar()}}><Sun size={15}/> Dia</button>
           <button type="button" aria-pressed={escuro} onClick={()=>{if(!escuro)trocar()}}><Moon size={15}/> Noite</button>
+        </div></div>
+      <div className="cad-opcao"><span className="cad-opcao__rotulo" id="cad-companhia">Companhia</span>
+        <div className="cad-seg" role="group" aria-labelledby="cad-companhia">
+          {amigos.map(a=><button type="button" key={a} aria-pressed={guia===a} onClick={()=>acompanhar(a)}>{nomes[a]}</button>)}
         </div></div>
       <Interruptor ligado={pausa} aoMudar={parar} detalhe="A Turma fica parada e as páginas abrem sem animação.">Reduzir movimento</Interruptor>
     </section>
