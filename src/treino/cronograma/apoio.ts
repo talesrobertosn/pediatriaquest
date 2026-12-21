@@ -18,7 +18,7 @@ const cores:Record<string,string>={
   "Infectologia":"#E0654F","Crescimento e nutrição":"#3DA35D","Respiratório":"#3B9BD9","Outros temas":"#8D7B68",
   "Neonatologia":"#F2A93B","Neurologia":"#8E6BD1","Hemato-oncologia":"#C7425E","Cardiologia":"#E5527B",
   "Emergências":"#F07F3C","Gastroenterologia":"#B58A2E","Adolescência":"#2BB3A3","Nefrologia":"#4F7FD6",
-  "Sem classificação":"#9AA0A6","Endocrinologia":"#A65FB8","Imunizações":"#5BB5C9"
+  "Sem classificação":"#9AA0A6","Endocrinologia":"#A65FB8","Imunizações":"#5BB5C9","Ética e proteção da criança":"#5F7FA8"
 };
 export const corDoTema=(tema:string)=>cores[tema]??"#9AA0A6";
 export const tinta=(tema:string)=>({"--cg-area":corDoTema(tema)}) as CSSProperties;

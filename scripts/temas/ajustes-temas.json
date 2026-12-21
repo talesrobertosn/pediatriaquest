@@ -1,6 +1,11 @@
 {
 "versao": 1,
 "leia": "Correções de tema e subtema do TEP feitas pelo curador (Claude) em 21/12/2026. Aplicar com: node scripts/temas/aplicar-ajustes.mjs. Primeiro valem as regras de renomear (como: regra), depois porId (como: lida, questão lida uma a uma). Só mudam tema e subtema.",
+"mudarDeArea": [
+  {"subtema":"Ética e bioética","de":"Outros temas","para":"Ética e proteção da criança","motivo":"14ª grande área, criada a pedido do Tales em 21/12/2026"},
+  {"subtema":"Violência e maus-tratos","de":"Outros temas","para":"Ética e proteção da criança","motivo":"14ª grande área, criada a pedido do Tales em 21/12/2026"},
+  {"subtema":"Cuidados paliativos","de":"Outros temas","para":"Ética e proteção da criança","motivo":"14ª grande área, criada a pedido do Tales em 21/12/2026"}
+],
 "renomear": [
   {"de":{"tema":"Infectologia","subtema":"Meningite"},"para":{"tema":"Infectologia","subtema":"Meningites"},"motivo":"mesmo assunto; nome do resumo e do Tratado"},
   {"de":{"tema":"Infectologia","subtema":"Mononucleose infecciosa"},"para":{"tema":"Infectologia","subtema":"Mononucleose"},"motivo":"mesmo assunto"},
