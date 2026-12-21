@@ -130,7 +130,7 @@ function FormPerfil({perfil,salvar,album}:{perfil:Perfil;salvar:(p:Perfil)=>bool
     marcar(ok?"salvo":"erro");
   }
   const campo=(parte:Partial<Perfil>)=>{editar({...rascunho,...parte});marcar("parado")};
-  return <form className="cad-cartao" onSubmit={enviar}>
+  return <form className="cad-cartao" onSubmit={enviar} noValidate>
     <Cabeca icone={UserRound} titulo="Perfil" texto="Fica guardado só neste aparelho. O site não pede conta, e-mail nem foto."/>
     <fieldset className="cad-grupo">
       <legend>Quem estuda</legend>
@@ -251,7 +251,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
   return <article className="cad">
     {!secao?<header className="cad-topo">
       <div><p className="cad-selo">Minha página</p><h1>Caderneta de estudos</h1>
-        <p>{perfil.nome?perfil.nome+", ":""}{perfil.nome?objetivo.charAt(0).toLowerCase()+objetivo.slice(1):objetivo}.</p></div>
+        <p>{[perfil.nome,objetivo].filter(Boolean).join(" · ")}</p></div>
       <div className="cad-acoes">{acao}</div>
     </header>:<header className="cad-cabeca">
       <Pose pose="retrato" tamanho={52}/>

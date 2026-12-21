@@ -97,3 +97,5 @@
   .arm-item__arte,.arm-item__arte .medalha{width:72px;height:72px}
   #conquista-selecionada .arm-grade{grid-template-columns:minmax(0,1fr)}
 }
+
+@media (max-width:420px){.arm-segmentado button{padding-inline:10px;font-size:.84rem;white-space:nowrap}}
