@@ -1,5 +1,5 @@
 import marca from "../arte/marca.webp";
-import { Moon, Sun, Pause, Play } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTurma, nomes, amigos } from "./Turma";
 import { Personagem } from "./Personagem";
 import { Navegacao } from "./Navegacao";
@@ -7,9 +7,8 @@ import { AcessoConta } from "./AcessoConta";
 
 /** O topo do site, na estrutura do Orto Questões: a marca, os destinos com o Menu e, à direita, as preferências. */
 export const Cabecalho = (_: { atual?: string }) => {
-  const { escuro, trocar, pausa, parar, guia, acompanhar } = useTurma();
+  const { escuro, trocar, guia, acompanhar } = useTurma();
   const luz = escuro ? "Modo dia" : "Modo noite";
-  const movimento = pausa ? "Retomar animações" : "Pausar animações";
   return (
     <header className="cabecalho">
       <div className="cabecalho-dentro cabecalho__interno">
@@ -21,7 +20,6 @@ export const Cabecalho = (_: { atual?: string }) => {
             onClick={() => acompanhar(amigos[(amigos.indexOf(guia)+1) % amigos.length])}>
             <Personagem quem={guia} tamanho={36} movimento="retrato" />
           </button>
-          <button onClick={() => parar(!pausa)} aria-label={movimento} title={movimento}>{pausa ? <Play/> : <Pause/>}</button>
           <button onClick={trocar} aria-label={luz} title={luz}>{escuro ? <Sun/> : <Moon/>}</button>
         </div>
       </div>
