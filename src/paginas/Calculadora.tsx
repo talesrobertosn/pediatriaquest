@@ -1,14 +1,19 @@
+import { useEffect } from "react";
+import { Objeto } from "../componentes/Objeto";
 import { ferramentaPorId } from "../../nucleo/registro";
 import { FormularioFerramenta } from "../componentes/FormularioFerramenta";
 import { NaoEncontrada } from "./NaoEncontrada";
 
 export const Calculadora = ({ id }: { id: string }) => {
   const f = ferramentaPorId(id);
+  useEffect(() => {
+    if (f) sessionStorage.setItem("ped-ultima", f.id);
+  }, [f]);
   if (!f) return <NaoEncontrada />;
   return (
     <div className="pagina estreita">
       <p className="migalha"><a href="#/calculadoras">Calculadoras</a> · {f.grupo}</p>
-      <h1>{f.nome}</h1>
+      <Objeto id={id}/><h1>{f.nome}</h1>
       <p className="publico">{f.publico}</p>
       <p className="lide">{f.descricao}</p>
       <FormularioFerramenta key={f.id} ferramenta={f} />

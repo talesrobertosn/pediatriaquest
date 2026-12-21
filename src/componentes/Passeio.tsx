@@ -1,0 +1,112 @@
+import { useEffect, useRef, useState } from "react";
+import { Personagem, type Quem } from "./Personagem";
+import { amigos, nomes, useTurma } from "./Turma";
+
+const lugares = {
+  sala: "Sala de aula", estufa: "Estufa", ceu: "Observatório",
+  biblioteca: "Biblioteca da turma",
+  varanda: "Varanda da casa na árvore",
+  consultorio: "Consultório de brinquedo"
+};
+const movimentos = {
+  gigi: ["orelhas", "oculos", "curiosa"],
+  pepe: ["aceno", "esconde", "palmas"],
+  tata: ["farejo", "bola", "passos"]
+};
+const velocidades = { gigi: 92, pepe: 66, tata: 109 };
+
+function Caminhante({ quem, rota, faixa, destino, rodape }: {
+  quem: Quem; rota: string; faixa: number; destino?: { x: number }; rodape: boolean
+}) {
+  const { pausa, guia, acompanhar } = useTurma();
+  const ref = useRef<HTMLButtonElement>(null);
+  const ultimaChamada = useRef<typeof destino>();
+  const [gesto, reagir] = useState(0);
+  const [andando, andar] = useState(false);
+  const [esquerda, virar] = useState(false);
+  const [visivel, mostrar] = useState(false);
+  const favorito = guia === quem;
+  useEffect(() => {
+    const observador = new IntersectionObserver(([item]) => mostrar(item.isIntersecting));
+    observador.observe(ref.current!);
+    return () => observador.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const ator = ref.current!;
+    const pista = ator.parentElement!;
+    let timer: number;
+    let viagem: Animation | undefined;
+    const inicio = rodape ? 12 : 20 + faixa * 30;
+    if (!ator.style.left) ator.style.left = inicio + "%";
+    andar(false);
+    if (!visivel || pausa) return;
+    function partir(alvo?: number) {
+      const x = parseFloat(ator.style.left);
+      const lado = x > inicio ? -1 : 1;
+      const margem = 3 + Math.random() * 5;
+      const fim = alvo ?? (rodape ? (x < 50 ? 60 + Math.random() * 32 : 8 + Math.random() * 32) : inicio + lado * margem);
+      const duracao = Math.max(400, Math.abs(fim - x) * pista.clientWidth * 10 / velocidades[quem]);
+      virar(fim < x);
+      andar(true);
+      viagem = ator.animate([{ left: x + "%" }, { left: fim + "%" }], { duration: duracao });
+      viagem.onfinish = () => {
+        ator.style.left = fim + "%";
+        andar(false);
+        timer = window.setTimeout(() => partir(), 2800 + Math.random() * 5600);
+      };
+    }
+    if (destino && favorito && destino !== ultimaChamada.current) {
+      ultimaChamada.current = destino;
+      partir(destino.x);
+    }
+    else timer = window.setTimeout(() => partir(), gesto ? 3200 : 220 + faixa * 530);
+    return () => {
+      clearTimeout(timer);
+      if (viagem) {
+        viagem.onfinish = null;
+        ator.style.left = (pista.clientWidth ? ator.offsetLeft / pista.clientWidth * 100 : inicio) + "%";
+        viagem.cancel();
+      }
+    };
+  }, [quem, pausa, visivel, rota, gesto, destino, favorito, faixa, rodape]);
+
+  const lista = movimentos[quem];
+  const acao = gesto ? lista[(gesto - 1) % lista.length] :
+    rota === "treinar" || rota === "resumos" ? "leitura" : lista[0];
+  return <button className="caminhante" type="button" ref={ref}
+    data-esquerda={esquerda} data-andando={andando} data-quem={quem}
+    aria-label={nomes[quem] + " como companhia"} aria-pressed={favorito}
+    title={"Passear com " + nomes[quem]}
+    onClick={() => { acompanhar(quem); reagir(g => g + 1); }}>
+    {andando ? <span className="passada" /> :
+      <Personagem quem={quem} movimento={acao} tamanho={148} quieto={!visivel} />}
+  </button>;
+}
+
+export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boolean }) {
+  const { guia, pausa } = useTurma();
+  const [alvo, chamar] = useState<{ x: number; quem: Quem; pagina: string }>();
+  const lugar = rota === "treinar" ? "sala" : rota === "cronograma" ? "estufa" : rota === "desempenho" ? "ceu" : ["calculadoras", "emergencia", "vacinas"].includes(rota) ? "consultorio" :
+    ["resumos", "creditos"].includes(rota) ? "biblioteca" : "varanda";
+  const destino = alvo?.quem === guia && alvo.pagina === rota ? alvo : undefined;
+  // O convidado ocupa a faixa mais próxima ao toque. Os outros dois cedem passagem.
+  const fila = amigos.filter(a => a !== guia);
+  const faixaGuia = destino ? Math.round((destino.x - 20) / 30) : amigos.indexOf(guia);
+  fila.splice(faixaGuia, 0, guia);
+  return <div className={rodape ? "beirada" : "passeio"} data-lugar={lugar}
+    role="group" aria-label={rodape ? "Passeio no rodapé" : lugares[lugar]}>
+    {!rodape && <>
+      <div className="paisagem" />
+      {!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
+        onClick={e => {
+          const caixa = e.currentTarget.getBoundingClientRect();
+          const x = e.detail ? (e.clientX - caixa.left) * 100 / caixa.width : 50;
+          chamar({ x: Math.max(10, Math.min(90, x)), quem: guia, pagina: rota });
+        }} />}
+    </>}
+    {(rodape ? [guia] : fila).map((quem, i) =>
+      <Caminhante key={quem} quem={quem} rota={rota} faixa={i} rodape={rodape}
+        destino={quem === guia ? destino : undefined} />)}
+  </div>;
+}

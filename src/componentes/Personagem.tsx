@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTurma } from "./Turma";
 import lista from "../arte/turma/movimentos/animacoes.json";
 import gigiParada from "../arte/turma/gigi.webp";
 import pepeParado from "../arte/turma/pepe.webp";
@@ -28,13 +29,13 @@ const querMenosMovimento = () => typeof matchMedia === "function" && matchMedia(
  * - `roteiro`: alterna entre os movimentos listados, um depois do outro.
  * Sem nenhum dos dois, alterna entre todos. Quem pede menos movimento no aparelho vê o retrato parado.
  */
-export const Personagem = ({ quem, movimento, roteiro, tamanho = 160, descrever = false }: { quem: Quem; movimento?: string; roteiro?: string[]; tamanho?: number; descrever?: boolean }) => {
+export const Personagem = ({ quem, movimento, roteiro, tamanho = 160, descrever = false, quieto = false }: { quem: Quem; movimento?: string; roteiro?: string[]; tamanho?: number; descrever?: boolean; quieto?: boolean }) => {
   const todos = movimentosDe(quem);
   const ids = movimento ? [movimento] : roteiro ?? todos.map((m) => m.id);
   const fila = ids.map((id) => todos.find((m) => m.id === id)).filter((m): m is Movimento => Boolean(m));
   const [passo, setPasso] = useState(0);
   const atual = fila[passo % fila.length];
-  const parado = querMenosMovimento() || !atual;
+  const parado = useTurma().pausa || quieto || querMenosMovimento() || !atual;
 
   useEffect(() => {
     if (parado || fila.length < 2) return;

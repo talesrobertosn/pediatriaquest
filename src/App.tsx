@@ -1,3 +1,4 @@
+import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
 import { BarraCelular } from "./componentes/BarraCelular";
 import { Rodape } from "./componentes/Rodape";
@@ -28,10 +29,13 @@ export const App = () => {
   const rota = useRota();
   return (
     <>
-      <a className="pular" href="#conteudo">Pular para o conteúdo</a>
+      <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
       <Cabecalho atual={rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
-      <main id="conteudo" tabIndex={-1}>{pagina(rota)}</main>
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !rota[1] && <Passeio rota={rota[0]} />}
+        <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
+      </main>
+      {!rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />
       <BarraCelular atual={rota[0] ?? ""} />
     </>

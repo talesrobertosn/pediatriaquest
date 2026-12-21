@@ -1,3 +1,4 @@
+import { Objeto } from "../componentes/Objeto";
 import { useState } from "react";
 import { ferramentas } from "../../nucleo/registro";
 
@@ -14,7 +15,7 @@ export const Calculadoras = () => {
       <p className="lide">Escores, regras e contas do dia a dia. Sempre abertas, sem cadastro.</p>
       <div className="campo busca">
         <label htmlFor="busca">Buscar calculadora</label>
-        <input id="busca" type="search" value={busca} onChange={(e) => setBusca(e.target.value)} autoComplete="off" />
+        <input id="busca" type="search" placeholder="Buscar por nome, tema ou descrição" value={busca} onChange={(e) => setBusca(e.target.value)} autoComplete="off" />
       </div>
       <p className="contagem" aria-live="polite">
         {visiveis.length === 0 ? "Nenhuma calculadora com esse nome." : visiveis.length === 1 ? "1 calculadora" : `${visiveis.length} calculadoras`}
@@ -25,7 +26,7 @@ export const Calculadoras = () => {
           <div className="grade">
             {visiveis.filter((f) => f.grupo === g).map((f) => (
               <a className="cartao" key={f.id} href={"#/calculadoras/" + f.id}>
-                <h3>{f.nome}</h3>
+                <Objeto id={f.id}/><h3>{f.nome}</h3>
                 <p>{f.descricao}</p>
                 <span className="publico">{f.publico}</span>
               </a>

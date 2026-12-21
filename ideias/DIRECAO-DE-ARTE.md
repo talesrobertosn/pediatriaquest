@@ -17,3 +17,9 @@ Creme #FFF8EE · Água-marinha #2BB3A3 · Amarelo #FFD24D · Pêssego #FF9F7A ·
 - Arte em ilustração (imagem gerada e conferida), nunca desenhada em SVG por código.
 - Durante uma questão, nenhum personagem se mexe.
 - Dia e noite: o quarto muda com o tema claro e escuro.
+
+## Referência de navegação e identidade
+
+O OrtoQuestões é o padrão de funcionamento do Ped Questões. Quando houver dúvida, consulte a mesma tela e seus componentes no OrtoQuestões, inclusive na página inicial. Reaproveite a interação, a ordem de leitura e os estados de primeira visita e de retorno. Só mostre resultados, metas e questões que existam no Ped. Preserve as regras de acesso, privacidade e revisão clínica.
+
+Gigi é a mascote principal. A Gigi dentro do Q identifica o aplicativo. A Gigi com o livro e o nome em letras arredondadas assina o cabeçalho. Os ambientes e objetos ilustrados orientam a navegação. As figuras podem circular pelos espaços reservados da página e devem respeitar a pausa e a preferência por menos movimento. Mantenha as áreas de leitura e os controles livres.
