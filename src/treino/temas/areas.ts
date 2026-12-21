@@ -15,17 +15,12 @@ export const ehUmaDas13=(nome:string)=>nome in CORES;
 export const semAcento=(s:string)=>s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 
 /**
- * Ponte só para o botão "Ler o resumo": assuntos do acervo que têm grafia diferente do
- * título do resumo. Some quando a classificação for unificada (.fila/pedido-classificacao-temas.md).
+ * Ponte só para o botão "Ler o resumo": assuntos do acervo cujo resumo tem outro título.
+ * Depois da limpeza de scripts/temas/ajustes-temas.json os assuntos usam o título do resumo;
+ * sobram os dois assuntos que se separaram de Anemias e continuam cobertos pelo mesmo resumo.
  */
 const APELIDOS:Record<string,string> = {
-  "Meningite":"Meningites","Mononucleose infecciosa":"Mononucleose","Parasitoses intestinais":"Parasitoses",
-  "Infecções de pele e partes moles":"Infecções cutâneas","Laringite e obstrução de via aérea alta":"Crupe e obstrução alta",
-  "Obesidade":"Obesidade e sobrepeso","Choque":"Choque e sepse","Diabetes melito e cetoacidose":"Diabetes e cetoacidose",
-  "Diarreia aguda e desidratação":"Diarreia e desidratação","Vacinas":"Vacinação e imunobiológicos",
-  "Infecção do trato urinário":"Infecção urinária","Uropatias e malformações":"Uropatias",
-  "Epilepsia e crises convulsivas":"Convulsões e epilepsias","Puberdade normal":"Puberdade",
-  "Distúrbios hidroeletrolíticos e ácido-básicos":"Distúrbios hidroeletrolíticos e acidobásicos"
+  "Anemia ferropriva":"Anemias","Doença falciforme":"Anemias"
 };
 export type ResumoCurto = {id:string; titulo:string};
 /** Índice dos resumos pelo título, para achar o resumo de um assunto. */
