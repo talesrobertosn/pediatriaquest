@@ -22,7 +22,7 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   return {historico,notas:b.notas,favoritas:b.favoritas};
 }
 
-export function Backup({dados,mapa,salvar}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean}){
+export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean;aberto?:boolean}){
   const [previa,conferir]=useState<Dados>();
   const [erro,falha]=useState("");
   const [extras,estudo]=useState<Extras>();
@@ -77,7 +77,7 @@ export function Backup({dados,mapa,salvar}:{dados:Dados;mapa:Map<string,Questao>
     }
     falha("");informar("Cópia integrada neste navegador.");conferir(undefined);estudo(undefined);
   }
-  return <details className="bloco">
+  return <details className="bloco" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
     <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, leituras e trechos grifados nos resumos. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>

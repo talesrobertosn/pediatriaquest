@@ -1,26 +1,101 @@
-.pc-album{padding:20px 0 40px}
-.pc-album .pc-medalha{display:block;aspect-ratio:1;width:124px;max-width:100%;background-size:400% 300%;background-repeat:no-repeat;margin-inline:auto}
-.pc-f1{background-image:url("./conquistas/turma-01.webp")}
-.pc-f2{background-image:url("./conquistas/turma-02.webp")}
-.pc-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:20px 0 28px;background:var(--ped-cartao);border-radius:24px;border:2px solid var(--ped-traco);overflow:hidden}
-.pc-hero>div:first-child{padding:clamp(12px,2.6vw,30px)}
-.pc-vitrine{background:url("../arte/casa/quintal-dia.webp") center/cover;display:flex;align-items:center;justify-content:center;position:relative;padding:16px 8px 54px;min-height:205px}
-[data-tema=escuro] .pc-vitrine{background-image:url("../arte/casa/quintal-noite.webp")}
-.pc-vitrine>span:last-child{position:absolute;bottom:14px;background:var(--ped-fundo);padding:4px 12px;border-radius:14px;font:bold 17px var(--fonte-titulo);text-align:center}
-.pc-vitrine .pc-medalha{width:170px;min-width:0;filter:drop-shadow(0 5px 3px #30261b66)}
-.pc-album ol{display:grid;grid-template-columns:repeat(7,1fr);padding:0;list-style:none;gap:4px;text-align:center;font-size:clamp(10px,1.4vw,14px)}
-.pc-album li b{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--ped-fundo);padding:9px 0;margin-top:6px}
-.pc-album li[data-ok=true] b,.pc-album button[aria-pressed=true]{background:var(--ped-marca-veu);color:var(--ped-marca-forte);border-color:var(--ped-marca-forte)}
-.pc-album button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:14px;font:600 14px var(--fonte-texto);border:2px solid var(--ped-traco);background:var(--ped-cartao);color:inherit;cursor:pointer}
-.pc-album button:hover{border-color:var(--ped-marca-forte)}
-.pc-hero button{background:var(--ped-sol);color:var(--ped-sobre-marca);border-color:currentColor;font:bold 18px var(--fonte-titulo)}
-.pc-abas{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.pc-abas h2{margin:0 auto 0 0}
-.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(206px,100%),1fr));gap:14px;margin-bottom:18px}
-.pc-grid article{display:flex;align-items:center;flex-direction:column;gap:8px;background:var(--ped-cartao);padding:14px;border:1px solid var(--ped-traco);border-radius:20px;text-align:center;font-size:14px;box-shadow:var(--sombra-1)}
-.pc-grid p{color:var(--ped-texto-2);margin:0 0 6px}
-.pc-grid article>*:last-child{margin-top:auto}
-.pc-grid article[data-ok=false] .pc-medalha{filter:grayscale(.72);opacity:.7}
-.pc-grid progress{width:82px;accent-color:var(--ped-marca-forte)}
-.pc-album small{color:var(--ped-texto-2)}
-@media(max-width:760px){.pc-hero{grid-template-columns:minmax(0,1fr)}.pc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pc-grid article{padding:10px 6px}.pc-grid progress{width:58px}.pc-abas h2{width:100%}.pc-abas button{font-size:13px;padding:8px}.pc-grid h3{font-size:17px}}
+/* Armário de emblemas: a galeria, a vitrine do aluno e as famílias, como o inventário do Orto. */
+.arm{display:grid;gap:16px;padding:4px 0 36px;overflow-wrap:anywhere}
+.arm :is(h1,h2,p,ul){margin:0}
+.arm p{max-width:none}
+.arm .medalha,.arm .pose{display:block;flex:none;object-fit:contain;user-select:none}
+.arm-galeria{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:clamp(18px,3vw,32px);border-radius:24px;color:#fff8ee;
+  background:radial-gradient(120% 140% at 100% 0,#2bb3a355,transparent 60%),linear-gradient(135deg,#2a2440,#3b2a5a);box-shadow:0 4px 0 #1e1a2e,0 14px 26px #3b2a3a26}
+.arm-galeria__texto{flex:1 1 20rem;max-width:36rem}
+.arm-rotulo{font:700 .74rem/1.4 var(--fonte-texto);letter-spacing:.14em;text-transform:uppercase;color:#ffd24d}
+.arm-galeria h1{color:#fff;font-size:clamp(2rem,4.4vw,3rem);margin:2px 0 6px}
+.arm-galeria__texto p:last-child{color:#e4daf5;font-size:1rem;line-height:1.5}
+.arm-placar{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 14px;padding:12px 20px 12px 12px;border-radius:20px;background:#1e1a2e99;border:1px solid #ffffff26}
+.arm-placar .pose{grid-row:1/3}
+.arm-placar strong{align-self:end;font:700 3rem/.9 var(--fonte-titulo);color:#ffd24d;font-variant-numeric:tabular-nums}
+.arm-placar strong small{font-size:1.5rem;color:#c7bce0}
+.arm-placar span{align-self:start;font-size:.88rem;color:#e4daf5}
+
+.arm-corpo{display:grid;gap:18px;padding:clamp(14px,2.4vw,26px);border:2px solid var(--ped-traco);border-radius:24px;background:var(--ped-cartao);box-shadow:var(--sombra-1)}
+.arm-jogador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 18px;width:100%;padding:16px 20px;border:0;border-radius:20px;cursor:pointer;text-align:left;
+  color:#fff8ee;background:linear-gradient(135deg,#0e5a52,#17877b);font-family:var(--fonte-texto);box-shadow:0 4px 0 #0a423c}
+.arm-jogador:hover{box-shadow:inset 0 0 0 2px #ffd24d,0 4px 0 #0a423c}
+.arm-jogador:focus-visible{outline:3px solid #ffd24d;outline-offset:3px}
+.arm-jogador__nome{font:700 1.45rem/1.2 var(--fonte-titulo);overflow-wrap:anywhere}
+.arm-slots{display:inline-flex;gap:8px}
+.arm-slot{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px dashed #ffd24d99;color:#ffd24d;font-weight:800;font-size:1.1rem}
+.arm-slot--cheio{border-style:solid;border-color:#ffd24d;background:#ffd24d24}
+.arm-jogador__fogo{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.arm-jogador__fogo svg{color:#ffb26b}
+.arm-jogador__cta{display:inline-flex;align-items:center;gap:8px;justify-self:end;padding:9px 16px;border-radius:999px;background:#ffd24d;color:#3b2a3a;font-weight:700;font-size:.92rem}
+.arm-jogador small{grid-column:1/-1;color:#dff5f1;font-size:.84rem}
+.arm-slots--janela{padding:12px;border-radius:18px;background:linear-gradient(135deg,#0e5a52,#17877b);width:fit-content}
+
+.arm-filtros{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px}
+.arm-segmentado{display:inline-flex;padding:3px;border-radius:999px;background:var(--ped-fundo);border:1px solid var(--ped-traco)}
+.arm-segmentado button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ped-texto-2);font:700 .92rem var(--fonte-texto);cursor:pointer}
+.arm-segmentado button[aria-pressed=true]{background:var(--ped-cartao);color:var(--ped-marca-forte);box-shadow:0 1px 0 var(--ped-traco),0 0 0 1px var(--ped-traco)}
+.arm-familia-escolha{display:grid;gap:3px;font-size:.8rem;font-weight:700;color:var(--ped-texto-2)}
+.arm-familia-escolha select{min-height:44px;max-width:16rem;padding:8px 12px;font:inherit;font-size:.95rem;font-weight:400;color:var(--ped-texto);background:var(--ped-cartao);border:2px solid var(--ped-traco);border-radius:12px}
+.arm-treinar{margin-left:auto;font-size:.92rem;padding:10px 18px}
+.arm-treinar:disabled{opacity:.5}
+.arm-nota{font-size:.86rem;color:var(--ped-texto-2);line-height:1.5}
+.arm-vazio{color:var(--ped-texto-2)}
+.arm-familia{display:grid;gap:10px}
+.arm-familia h2{display:flex;align-items:baseline;gap:10px;font-size:1.3rem;padding-bottom:6px;border-bottom:2px solid var(--ped-traco)}
+.arm-familia h2 small{font:600 .88rem var(--fonte-texto);color:var(--ped-texto-2);font-variant-numeric:tabular-nums}
+.arm-grade{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.2rem,1fr));gap:10px}
+.arm-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px 12px;border:2px dashed var(--ped-traco);border-radius:18px;background:var(--ped-fundo);text-align:center}
+.arm-item strong{font:700 1.02rem/1.2 var(--fonte-titulo)}
+.arm-item__descricao{color:var(--ped-texto-2);font-size:.8rem;line-height:1.35}
+.arm-item__arte{position:relative;display:grid;place-items:center;width:84px;height:84px}
+.arm-item__arte .medalha{width:84px;height:84px}
+.arm-item--tem{border-style:solid;background:var(--ped-cartao);box-shadow:var(--sombra-1)}
+.arm-item--tem .medalha{filter:drop-shadow(0 4px 2px #3b2a3a33)}
+.arm-item--tem.arm-item--raro{border-color:#ff9f7a}
+.arm-item--tem.arm-item--lendario{border-color:var(--ped-marca);box-shadow:0 0 0 3px var(--ped-marca-veu),var(--sombra-1)}
+.arm-item__nivel{padding:0 8px;border-radius:999px;background:#ff9f7a33;color:var(--ped-texto);font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.arm-item--lendario .arm-item__nivel{background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
+.arm-item__ok{margin-top:auto;color:var(--ped-marca-forte);font-size:.78rem;font-weight:700}
+.arm-item__breve{margin-top:auto;padding:1px 10px;border-radius:999px;background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto);font-size:.76rem;font-weight:700}
+.arm-item .barra-meta{margin-top:auto;padding-top:4px}
+.arm-item .barra-meta small{text-align:center}
+.arm-item__familia{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ped-texto-2)}
+.arm-item__vitrine{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffd24d;color:#3b2a3a;border:2px solid var(--ped-cartao)}
+.arm-misterio{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;border:2px dashed var(--ped-texto-2);color:var(--ped-texto-2);font:700 1.8rem var(--fonte-titulo)}
+.arm-bau{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:2px dashed var(--ped-traco);background:var(--ped-fundo)}
+.arm-bau span:last-child{display:grid;gap:2px}
+.arm-bau small{color:var(--ped-texto-2);font-size:.86rem}
+#conquista-selecionada{display:grid;gap:8px;padding:12px;border-radius:18px;background:var(--ped-marca-veu);scroll-margin-top:90px}
+#conquista-selecionada:focus:not(:focus-visible){outline:none}
+#conquista-selecionada .arm-grade{grid-template-columns:minmax(0,14rem)}
+
+.arm-janela{width:min(34rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:var(--contorno);border-radius:24px;background:var(--ped-cartao);color:var(--ped-texto);overflow:auto}
+.arm-janela::backdrop{background:#1e1a2eb3}
+.arm-janela__corpo{position:relative;display:grid;gap:16px;padding:clamp(18px,4vw,28px)}
+.arm-janela__corpo :is(h2,p){margin:0}
+.arm-janela__corpo h2{padding-right:44px;margin:2px 0 4px}
+.arm-janela__corpo p{color:var(--ped-texto-2);font-size:.92rem;max-width:none}
+.arm-janela__fechar{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--ped-fundo);color:var(--ped-texto);cursor:pointer}
+.arm-escolha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr));gap:8px;max-height:42vh;overflow-y:auto}
+.arm-escolha button{display:grid;justify-items:center;gap:4px;width:100%;height:100%;padding:10px 4px;border:2px solid var(--ped-traco);border-radius:16px;background:var(--ped-cartao);color:var(--ped-texto);font:600 .8rem/1.25 var(--fonte-texto);cursor:pointer}
+.arm-escolha button:disabled{opacity:.45;cursor:not-allowed}
+.arm-escolha button[aria-pressed=true]{border-color:#e0a21c;background:#ffd24d2e;box-shadow:inset 0 0 0 2px #e0a21c}
+.arm-janela__acoes{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.arm-janela__acoes .botao:disabled{opacity:.5}
+
+@media(max-width:640px){
+  .arm-placar{width:100%;justify-content:start}
+  .arm-placar .pose{width:72px;height:72px}
+  .arm-jogador{grid-template-columns:minmax(0,1fr);padding:14px}
+  .arm-jogador__cta{justify-self:stretch;justify-content:center}
+  .arm-segmentado{width:100%}
+  .arm-segmentado button{flex:1;padding:0 6px}
+  .arm-familia-escolha,.arm-familia-escolha select{width:100%;max-width:none}
+  .arm-treinar{width:100%;justify-content:center;margin:0}
+  .arm-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .arm-item{padding:12px 6px 10px}
+  .arm-item__arte,.arm-item__arte .medalha{width:72px;height:72px}
+  #conquista-selecionada .arm-grade{grid-template-columns:minmax(0,1fr)}
+}
+
+@media (max-width:420px){.arm-segmentado button{padding-inline:10px;font-size:.84rem;white-space:nowrap}}
