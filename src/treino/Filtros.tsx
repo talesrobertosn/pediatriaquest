@@ -361,6 +361,19 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           </button>)}
         </div>
 
+        {total===0&&!pendente && <div className="tn-estado" role="status">
+          <Personagem quem={guia} movimento="pensando" tamanho={96} quieto/>
+          <div>
+            <h3>Nenhuma questão atende a esse recorte.</h3>
+            <p>{f.busca.trim()?"Nenhuma questão contém “"+f.busca.trim()+"”. A busca procura no enunciado, nas alternativas, no tema e na prova, e exige todas as palavras."
+              :sugestoes.length?"O jeito mais curto de voltar a ter questões:":"Tire um filtro por vez. O botão volta a habilitar assim que houver questões."}</p>
+            <div className="tn-estado__acoes">
+              {sugestoes.map(s=><button key={s.rotulo} type="button" className="tn-botao tn-botao--contorno" onClick={()=>atualizar(s.parcial)}>{s.rotulo} ({qtd(s.n)})</button>)}
+              <button type="button" className="tn-fantasma" onClick={limpar}><RefreshCcw size={16} aria-hidden="true"/> Voltar ao padrão</button>
+            </div>
+          </div>
+        </div>}
+
         {bloco("prova","De qual prova vêm as questões?","Ao trocar de prova, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
           <div className="tn-provas" role="radiogroup" aria-label="Prova">
             {porTipo.map(t=><button key={t.tipo} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo}
@@ -444,18 +457,6 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
         {painel!=="mais" && <div className="tn-avanco">
           <button type="button" className="tn-botao tn-botao--veu" onClick={avancar}>{painel==="prova"?"Escolher assuntos":painel==="assunto"?"Filtrar por situação":"Ver mais filtros"} <ArrowRight size={16} aria-hidden="true"/></button>
-        </div>}
-        {total===0&&!pendente && <div className="tn-estado" role="status">
-          <Personagem quem={guia} movimento="pensando" tamanho={96} quieto/>
-          <div>
-            <h3>Nenhuma questão atende a esse recorte.</h3>
-            <p>{f.busca.trim()?"Nenhuma questão contém “"+f.busca.trim()+"”. A busca procura no enunciado, nas alternativas, no tema e na prova, e exige todas as palavras."
-              :sugestoes.length?"O jeito mais curto de voltar a ter questões:":"Tire um filtro por vez. O botão volta a habilitar assim que houver questões."}</p>
-            <div className="tn-estado__acoes">
-              {sugestoes.map(s=><button key={s.rotulo} type="button" className="tn-botao tn-botao--contorno" onClick={()=>atualizar(s.parcial)}>{s.rotulo} ({qtd(s.n)})</button>)}
-              <button type="button" className="tn-fantasma" onClick={limpar}><RefreshCcw size={16} aria-hidden="true"/> Voltar ao padrão</button>
-            </div>
-          </div>
         </div>}
       </div>
 

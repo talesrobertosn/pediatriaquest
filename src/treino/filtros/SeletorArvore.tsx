@@ -70,7 +70,7 @@ export function SeletorArvore({arvore,marcados,porArea,porAssunto,aoMudar}:{
         {busca && <button type="button" className="seletor__limpar-busca" onClick={()=>buscar("")} aria-label="Limpar a busca de assunto"><X size={16}/></button>}
       </div>
       {total>0 && !buscando && <button type="button" className="seletor__so-marcados" aria-pressed={soMarcados} onClick={()=>verMarcados(v=>!v)}>
-        {soMarcados?"Ver todos os assuntos":"Ver só os "+total+" marcados"}</button>}
+        {soMarcados?"Ver todos os assuntos":total===1?"Ver só o marcado":"Ver só os "+total+" marcados"}</button>}
     </div>
 
     <div className="seletor__grade">

@@ -207,7 +207,7 @@
 .tn-avanco { display: flex; justify-content: flex-end; padding: 0 22px 20px; }
 
 /* Sem resultado. */
-.tn-estado { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; margin: 0 22px 22px; padding: 16px 18px; border: 1px dashed var(--fio-forte); border-radius: var(--rc); background: var(--s2); }
+.tn-estado { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; margin: 18px 22px 0; padding: 16px 18px; border: 1px dashed var(--fio-forte); border-radius: var(--rc); background: var(--s2); }
 .tn-estado .personagem { width: 96px; height: 96px; object-fit: contain; }
 .tn-estado h3 { font: 750 1.15rem/1.25 var(--fonte-titulo); }
 .tn-estado p { margin-top: 4px; color: var(--t2); font-size: var(--menor); }
@@ -334,7 +334,7 @@
   .tn-prova { min-height: 0; padding: 12px; }
   .tn-avanco { padding: 0 14px 16px; }
   .tn-avanco .tn-botao { width: 100%; }
-  .tn-estado { grid-template-columns: minmax(0, 1fr); margin: 0 14px 16px; justify-items: start; }
+  .tn-estado { grid-template-columns: minmax(0, 1fr); margin: 14px 14px 0; justify-items: start; }
   .tn-estado .personagem { width: 72px; height: 72px; }
   .seletor__filtro { grid-template-columns: minmax(0, 1fr); }
   .seletor__so-marcados { justify-self: start; }
