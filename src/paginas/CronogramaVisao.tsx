@@ -24,7 +24,7 @@ import { irParaSecao } from '../componentes/IndicePagina'
 import '../estilos/paginas/CronogramaNovo.css'
 
 /**
- * O Cronograma de TEOT e TARO como painel de controle (10/11/2026, segunda versão, a pedido do Tales: página
+ * O Cronograma da prova de título como painel de controle (10/11/2026, segunda versão, a pedido do Tales: página
  * carregada de informação, em caixas pequenas, com gráficos, sem palavra cortada e sem botão em degradê).
  * Tudo aqui é desenhado nesta página (classes `cg-*`, CronogramaNovo.css); a conta do plano continua em
  * dados/planoEstudo.ts e dados/cronogramaRoteiro.ts, por isso quem já tem cronograma continua de onde estava.
@@ -75,7 +75,7 @@ export interface AcoesVisao {
 
 /**
  * O que muda quando o painel mostra um cronograma da Mão (ingresso ou título): a cena é a deles, o acervo é o do plano
- * da mão (com as grandes áreas no lugar dos temas) e os textos não falam de TEOT. O motor é o de dados/cronogramaMao.ts.
+ * da mão (com as grandes áreas no lugar dos temas) e os textos não falam da prova de título. O motor é o de dados/cronogramaMao.ts.
  */
 export interface VarianteMao {
   /** A cena do topo (a Oficina da Mão: a arte deles não muda). */
@@ -845,8 +845,7 @@ function AjusteAcervo({ plano, metaAtual, ocupado, ficticio, aoAplicar, prever }
     <label className="campo">Provas oficiais do cronograma
       <select value={escolhido.oficiais} disabled={ocupado} onChange={(e) => definirRascunho({ ...escolhido, oficiais: e.target.value as AcervoPlano['oficiais'] })}>
         <option value="todas">Todas as provas</option>
-        <option value="TEOT">Só TEOT</option>
-        <option value="TARO">Só TARO</option>
+        {/* Recortes por prova: só quando o acervo tiver mais de uma prova oficial na categoria base (docs/TEXTOS-PENDENTES.md). */}
       </select>
     </label>
     <label className="cg-linha"><input type="checkbox" checked={escolhido.simulados} disabled={ocupado} onChange={(e) => definirRascunho({ ...escolhido, simulados: e.target.checked })} /> Incluir Ped Questões Simulados</label>

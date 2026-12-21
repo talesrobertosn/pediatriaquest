@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { recurso } from '../../config'
 import type { CalculoPlano, PlanoSalvo } from '../../dados/planoEstudo'
-import { diasAte, proximaProva } from '../../dados/ritmos'
+import { diasAte, proximaProva, temProvaNoCalendario } from '../../dados/ritmos'
 import { href } from '../../util/rotas'
 import { Icone } from '../Icone'
 import { Mascote } from '../mascote/Mascote'
@@ -80,7 +80,7 @@ export function CaminhoProva({ calculo, plano }: { calculo: CalculoPlano; plano:
 
 /**
  * Quem ainda não tem cronograma vê o mesmo caminho, vazio: hoje no início, a próxima prova
- * teórica do TEOT no fim e o convite para montar (assinante) ou ver um exemplo (gratuito).
+ * de título no fim (quando a data está no calendário) e o convite para montar (assinante) ou ver um exemplo (gratuito).
  */
 export function CaminhoConvite({ premium }: { premium: boolean }) {
   const data = proximaProva()
@@ -90,7 +90,7 @@ export function CaminhoConvite({ premium }: { premium: boolean }) {
     <a className="ip-caminho ip-caminho--convite" href={href('/cronograma')}>
       <div className="ip-caminho__cabeca">
         <span className="ip-caminho__selo"><Icone nome="rota" tamanho={15} /> Cronograma até a prova</span>
-        <strong className="ip-caminho__semana">Faltam {dias} dias <span>para a prova teórica do TEOT</span></strong>
+        <strong className="ip-caminho__semana">{temProvaNoCalendario() ? <>Faltam {dias} dias <span>para a prova de título</span></> : <>Do primeiro dia <span>até a data da sua prova</span></>}</strong>
         <span className="ip-caminho__abrir">{premium ? 'Montar meu cronograma' : 'Ver um exemplo com o meu histórico'} <Icone nome="direita" tamanho={15} /></span>
       </div>
       <div className="ip-trilha" style={{ '--andado': '0%' } as CSSProperties}>

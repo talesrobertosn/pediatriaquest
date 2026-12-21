@@ -5,6 +5,7 @@
  * as datas contadas a partir de hoje, e só com questões reais do acervo, para os temas, o mapa e os resumos baterem.
  */
 import type { Indice } from './tipos'
+import { ESPECIALIDADE } from '../especialidade'
 import type { RegistroQuestao } from '../estado/revisao'
 import type { ResumoHistorico } from '../estado/sessao'
 import type { PlanoSalvo } from './planoEstudo'
@@ -79,7 +80,7 @@ export function gerarExemplo(indice: Indice, agora = Date.now()): ExemploDesempe
     })
   }
   const plano: PlanoSalvo = {
-    data_prova: new Date(agora + 150 * DIA).toISOString().slice(0, 10), intensidade: 'firme', folgas: [0], prova: 'teot',
+    data_prova: new Date(agora + 150 * DIA).toISOString().slice(0, 10), intensidade: 'firme', folgas: [0], prova: ESPECIALIDADE.provas[0].curto,
     // Plano de 90 dias atrás, sem base: a Marina fica uns 30% à frente do ritmo planejado.
     base_respondidas: 0, criado_em: new Date(agora - 90 * DIA).toISOString(), incluir_simulados: true, opcoes: null,
   }

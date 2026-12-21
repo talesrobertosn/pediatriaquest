@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Icone } from '../componentes/Icone'
 import { href, navegar } from '../util/rotas'
+import { ESPECIALIDADE } from '../especialidade'
 import '../estilos/paginas/CronogramaFicticio.css'
 
 /**
@@ -20,7 +21,7 @@ export function FaixaFicticio({ nome, prova, dataIlustrativa }: { nome: string; 
       <span className="cf-selo"><Icone nome="olho" tamanho={14} /> Cenário fictício</span>
       <p className="cf-faixa__texto">
         <strong>{nome ? `${nome}, assim` : 'Assim'} seria o seu cronograma se você assinasse.</strong>
-        <span> {dataIlustrativa ? `Exemplo para ${prova}. A data é ilustrativa. ` : 'Exemplo para o TEOT. '}O progresso e as respostas são de exemplo.</span>
+        <span> {dataIlustrativa ? `Exemplo para ${prova}. A data é ilustrativa. ` : `Exemplo para ${ESPECIALIDADE.provas[0].curto}. `}O progresso e as respostas são de exemplo.</span>
       </p>
       <a className="botao botao--ouro cf-faixa__botao" href={href('/assinatura')}>Quero o meu cronograma <Icone nome="direita" tamanho={16} /></a>
     </aside>

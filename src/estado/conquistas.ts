@@ -146,8 +146,11 @@ export const PROVA_ACERTO = 0.7
 /** Véspera: a sessão concluída no dia anterior à prova precisa deste tamanho e deste acerto. */
 export const VESPERA_QUESTOES = 100
 export const VESPERA_ACERTO = 0.7
-/** Datas da prova teórica do TEOT e do TEPOT (AAAA-MM-DD). Acrescentar a de cada ano. */
-export const DATAS_PROVA = ['2027-01-10'] as const
+/**
+ * Datas da prova de título (AAAA-MM-DD). Acrescentar a de cada ano, só depois de conferida no edital.
+ * No Ped a lista começa vazia: nenhuma data de prova aparece no site sem conferência (docs/TEXTOS-PENDENTES.md).
+ */
+export const DATAS_PROVA: readonly string[] = []
 /** Lei de Wolff: a primeira semana da escada precisa de pelo menos isto. */
 export const WOLFF_PRIMEIRA_SEMANA = 50
 /** Tríade terrível: sessões perfeitas no mesmo dia, cada uma com pelo menos isto. */

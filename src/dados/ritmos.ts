@@ -14,6 +14,9 @@ export function proximaProva(): string {
   return DATAS_PROVA.find((d) => d > hoje) ?? chaveDia(Date.now() + 182 * 864e5)
 }
 
+/** Há uma data de prova futura conferida no calendário? Sem ela, nenhuma tela faz contagem regressiva para a prova. */
+export const temProvaNoCalendario = () => DATAS_PROVA.some((d) => d > chaveDia())
+
 /** Dias corridos de hoje até a data (AAAA-MM-DD), nunca negativo. */
 export const diasAte = (data: string) => Math.max(0, Math.round((Date.parse(`${data}T12:00:00Z`) - Date.parse(`${chaveDia()}T12:00:00Z`)) / 864e5))
 

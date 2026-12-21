@@ -14,7 +14,9 @@ import {
   type Filtros,
   type Area,
   AREAS_TREINO,
+  DESCRICAO_AREA,
   ROTULO_AREA,
+  ROTULO_AREA_CURTO,
   type Situacao,
 } from '../dados/tipos'
 import { consultaParaFiltros, filtrosParaConsulta, navegar, rotaDe } from '../util/rotas'
@@ -39,23 +41,16 @@ import { modoNatalAtivo } from '../natal/modoNatal'
 import '../estilos/componentes/Cristal.css'
 import { VideoDoTema, videoMaisRecente, videoIndicado } from '../videoaulas/VideoDoTema'
 import '../estilos/paginas/Treinar.css'
+import { ESPECIALIDADE, provaPorId } from '../especialidade'
 
-// TEOT e TARO vêm primeiro, cada um na sua pílula. "Ortopedia" (antes "TEOT/TARO", troca pedida
-// pelo Tales em 21/10/2026) fica para as questões cuja prova de origem não foi confirmada.
-// CET-PR: prova da Comissão de Ensino e Treinamento da Regional Paraná.
-const ORDEM_PROVAS = ['TEOT', 'TARO', 'Ortopedia', 'CET-PR']
+// As provas da especialidade vêm primeiro, na ordem de especialidade/ped.ts, cada uma na sua pílula.
+const ORDEM_PROVAS: string[] = ESPECIALIDADE.provas.map((p) => p.curto)
 // O ENARE é uma prova só, geral, que dá acesso a R4 como coluna e mão (Tales, 02/11/2026):
 // os cadernos de cada edição viram uma pílula. O ano separa as edições.
-const CADERNOS_DO_ENARE = ['ENARE R4 Ortopedia', 'ENARE Cirurgia da Mão']
+const CADERNOS_DO_ENARE: string[] = []
 
-// Ortopedia é o padrão do site; cirurgia da mão só entra quando a pessoa escolhe.
-const DESCRICAO_AREA: Record<Area, string> = {
-  base: 'TEOT, TARO e afins',
-  enare: 'Prova geral que dá acesso a R4 como coluna e mão',
-  coluna: 'R4 de coluna e todas as questões de coluna do site',
-  quadril: 'Fellowship e todas as questões de quadril do site',
-  mao: 'Especialidade à parte, inclui cirurgia plástica',
-}
+// A prova de título é o padrão do site; as outras categorias só entram quando a pessoa escolhe.
+// Nome e descrição de cada uma vêm da especialidade (dados/tipos.ts).
 
 const DIFICULDADES: Dificuldade[] = ['facil', 'medio', 'dificil']
 const LIMITES = [5, 10, 20, 30, 50, 100]
@@ -73,7 +68,7 @@ const DESCRICAO_SITUACAO: Record<Situacao, string> = {
   turmaErra: `As que menos de ${LIMITE_TURMA_ERRA}% da turma acerta de primeira, começando pelas mais erradas. É onde mora a pegadinha.`,
   turmaAcertaVoceErrou: `As que ${LIMITE_TURMA_ACERTA}% ou mais da turma acerta e você errou da última vez: lacunas que custam ponto fácil na prova.`,
 }
-/** Padrão de quem chega sem filtro: Ortopedia, todos os temas, só as não respondidas, 20. */
+/** Padrão de quem chega sem filtro: a prova de título, todos os temas, só as não respondidas, 20. */
 const PADRAO: Filtros = { ...FILTROS_VAZIOS, situacao: 'naoRespondidas', limite: 20 }
 /** Situação em minúsculas, curta, para caber no botão de responder do celular. */
 const SITUACAO_CURTA: Record<Situacao, string> = {
@@ -88,7 +83,7 @@ const SITUACAO_CURTA: Record<Situacao, string> = {
   turmaErra: 'a turma erra',
   turmaAcertaVoceErrou: 'turma acerta, errei',
 }
-const AREA_CURTA: Record<Area, string> = { base: 'Ortopedia', enare: 'ENARE', coluna: 'R4 Coluna', quadril: 'Quadril', mao: 'Mão' }
+const AREA_CURTA: Record<Area, string> = ROTULO_AREA_CURTO
 
 /** Filtro guardado com nome; a consulta da URL (o endereço do filtro) é a chave. */
 interface FiltroSalvo { id: string; nome: string; consulta: string }
@@ -242,8 +237,8 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
 
   // Filtro que não tem nenhuma opção não vira campo vazio na tela.
   const temProva = gruposProva.length > 0
-  // O convite dos simulados olha o acervo todo: hoje eles moram na categoria
-  // Fellowship Quadril, e quem treina só ortopedia também precisa encontrá-los.
+  // O convite dos simulados olha o acervo todo: eles podem morar em outra categoria,
+  // e quem treina só a categoria base também precisa encontrá-los.
   const areasComSimulados = useMemo(() => (indice ? AREAS_TREINO.filter((a) => indice.questoes.some((q) => q.sim === 1 && (q.ar ?? 'base') === a)) : []), [indice])
   const simuladosAcervo = useMemo(() => (indice ? contar(indice, { ...FILTROS_VAZIOS, areas: AREAS_TREINO }, contexto).simulados : 0), [indice, contexto])
   const areasSimulado = useMemo(() => AREAS_TREINO.filter((a) => filtros.areas.includes(a) || areasComSimulados.includes(a)), [filtros.areas, areasComSimulados])
@@ -313,7 +308,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
   }
 
   function nomeTema(slug: string) { return indice?.temas.find((t) => t.slug === slug)?.nome ?? slug }
-  /** "Joelho", "3 assuntos" ou a categoria inteira ("Ortopedia"). */
+  /** O nome do tema, "3 assuntos" ou a categoria inteira. */
   function rotuloOQue(f: Filtros) {
     const n = f.temas.length + f.subtemas.length
     if (f.temas.length === 1 && !f.subtemas.length) return nomeTema(f.temas[0])
@@ -557,7 +552,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
     <>
       <div className="tn-resumo__acoes">
         {botaoSalvar('tn-resumo__acao')}
-        <button type="button" className="botao botao--fantasma tn-resumo__acao" title="Voltar ao padrão: Ortopedia, não respondidas, 20" onClick={limpar}>
+        <button type="button" className="botao botao--fantasma tn-resumo__acao" title={`Voltar ao padrão: ${AREA_CURTA.base}, não respondidas, 20`} onClick={limpar}>
           <Icone nome="reiniciar" tamanho={16} /> Limpar tudo
         </button>
       </div>
@@ -671,7 +666,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
                 {porArea.length > 1 && (
                   <button type="button" role="radio" className="tn-prova" aria-checked={todasMarcadas} onClick={() => escolherArea('todas')}>
                     <strong>Todas as provas</strong>
-                    <small>Ortopedia, R4, quadril e cirurgia da mão juntos</small>
+                    <small>{porArea.map((p) => AREA_CURTA[p.area]).join(', ')}, juntas</small>
                     <span className="tn-prova__n tn-num">{porArea.reduce((s, p) => s + p.n, 0).toLocaleString('pt-BR')} questões</span>
                     <Icone nome="certo" tamanho={16} />
                   </button>
@@ -796,11 +791,11 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
                     {gruposProva.map((grupo) => {
                       const marcado = grupo.provas.some((p) => filtros.provas.includes(p))
                       const quantidade = grupo.provas.reduce((soma, p) => soma + (contagens?.porProva[p] ?? 0), 0)
-                      // Provas que a prova escolhida não traz (ex.: as da mão em ortopedia) somem da lista.
+                      // Provas que a categoria escolhida não traz somem da lista.
                       if (!marcado && provasDoFoco && !grupo.provas.some((p) => provasDoFoco.has(p))) return null
                       return (
                         <button key={grupo.rotulo} type="button" className="tr-pilula" aria-pressed={marcado}
-                          title={grupo.rotulo === 'Ortopedia' ? 'Questões de ortopedia com a prova de origem não confirmada' : grupo.rotulo === 'SIMÃO' ? 'Ped Questões Simulados no padrão do simulado da prova de título de cirurgia da mão' : grupo.rotulo === 'ENARE' ? 'Prova geral que dá acesso a R4 como coluna e mão' : undefined}
+                          title={provaPorId(grupo.rotulo)?.descricao ?? ESPECIALIDADE.provas.find((p) => p.curto === grupo.rotulo)?.descricao}
                           onClick={() => atualizar({ provas: marcado ? filtros.provas.filter((x) => !grupo.provas.includes(x)) : [...filtros.provas, ...grupo.provas.filter((p) => !filtros.provas.includes(p))] })}>
                           {rotuloProva(grupo.rotulo)}
                           <span className="numerico">{quantidade}</span>

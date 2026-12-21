@@ -6,7 +6,7 @@ import { usarIndice } from '../dados/usarIndice'
 import { carregarQuestoes } from '../dados/acervo'
 import { ErroCofre, esperaDoCofre } from '../dados/cofre'
 import type { Questao } from '../dados/tipos'
-import { formatarDuracao, segundosRestantes } from '../dados/tipos'
+import { ROTULO_AREA_CURTO, formatarDuracao, segundosRestantes } from '../dados/tipos'
 import { CartaoQuestao } from '../componentes/CartaoQuestao'
 import { MapaQuestoes } from '../componentes/MapaQuestoes'
 import { Painel } from '../componentes/Painel'
@@ -756,7 +756,7 @@ export function Sessao() {
       </button>
       <div className="barra-sessao sx-barra nao-imprime" ref={barra}>
         {sessao.origem === 'cronograma' && !sessao.cronograma?.modalidade.startsWith('mao-') && !sessao.filtros.areas?.includes('mao') && !sessao.cronograma?.revisoes && !simulado && <FaixaCronograma respondidasNaSessao={respondidas} />}
-        {sessao.cronograma?.revisoes && <div className="conteudo faixa-cronograma"><span className="faixa-cronograma__texto">Ortopedia · meta de hoje</span><b className="numerico">{Math.min(sessao.cronograma.meta ?? 0, (sessao.cronograma.feitasAntes ?? 0) + respondidas)}/{sessao.cronograma.meta}</b></div>}
+        {sessao.cronograma?.revisoes && <div className="conteudo faixa-cronograma"><span className="faixa-cronograma__texto">{ROTULO_AREA_CURTO.base} · meta de hoje</span><b className="numerico">{Math.min(sessao.cronograma.meta ?? 0, (sessao.cronograma.feitasAntes ?? 0) + respondidas)}/{sessao.cronograma.meta}</b></div>}
         {sessao.cronograma?.modalidade.startsWith('mao-') && <div className="conteudo faixa-cronograma">
           <span className="faixa-cronograma__texto">Mão · {sessao.cronograma.modalidade === 'mao-titulo' ? 'Prova de título' : 'Ingresso'}</span>
           {!simulado && Boolean(sessao.cronograma.meta) && <b className="numerico">{Math.min(sessao.cronograma.meta!, (sessao.cronograma.feitasAntes ?? 0) + respondidas)}/{sessao.cronograma.meta}</b>}

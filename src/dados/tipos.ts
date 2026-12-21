@@ -1,10 +1,11 @@
 /** Modelo de dados do acervo. Espelhado no pipeline de importação (Python). */
+import { provaPorId } from '../especialidade'
 
 export type Letra = 'A' | 'B' | 'C' | 'D' | 'E'
 
 export type Dificuldade = 'facil' | 'medio' | 'dificil'
 
-export type TipoProva = string // "TEOT", "TARO", "Simulado"
+export type TipoProva = string // a sigla da prova, ou "Simulado"
 
 export interface Alternativa {
   letra: Letra
@@ -104,7 +105,7 @@ export interface Questao {
   id: string
   /** "cirurgia-mao" nas provas de cirurgia da mão; "r4-enare" em todo o ENARE; ausente nas de ortopedia */
   area?: 'cirurgia-mao' | 'r4-enare'
-  /** Simulado de ortopedia ou questão do ENARE também disponível no treino desta especialidade. */
+  /** Simulado da categoria base ou questão de prova geral também disponível no treino desta categoria. */
   areasAdicionais?: Array<'cirurgia-mao'>
   /**
    * Dissertativa: sem alternativas. A pessoa escreve a resposta, vê a resposta
@@ -173,7 +174,7 @@ export interface ItemIndice {
   sim?: 1
   /** é cópia da questão com este id: não entra em sessões nem contagens */
   dup?: string
-  /** categoria fora da ortopedia base (TEOT e TARO): fica fora do treino padrão e do cronograma */
+  /** categoria fora da base (a prova de título): fica fora do treino padrão e do cronograma */
   ar?: Exclude<Area, 'base'>
   /** Presença adicional: conserva a área principal e o mesmo ID/histórico. */
   aa?: Array<'mao'>
@@ -240,13 +241,20 @@ export const SITUACOES_TURMA: Situacao[] = ['turmaErra', 'turmaAcertaVoceErrou']
 
 /** Filtros de montagem de sessão. */
 /**
- * Categorias de prova. "base" é a ortopedia e traumatologia (TEOT, TARO e afins),
- * o padrão do site; R4 ENARE, R4 Coluna e Cirurgia da mão são mais avançadas e só
- * entram no treino quando a pessoa marca.
+ * Categorias de prova. "base" é a prova de título da especialidade, o padrão do site; as demais são
+ * mais avançadas e só entram no treino quando a pessoa marca.
+ *
+ * Pendência de estrutura (docs/TEXTOS-PENDENTES.md): os ids além de "base" ainda são os herdados do
+ * código de origem. Os nomes já vêm da especialidade (especialidade/ped.ts), pelo id; a lista de ids
+ * precisa passar a ser a de `ESPECIALIDADE.provas` quando o acervo do Ped trouxer o campo `ar`.
  */
 export type Area = 'base' | 'enare' | 'coluna' | 'quadril' | 'mao'
 export const AREAS_TREINO: Area[] = ['base', 'enare', 'coluna', 'quadril', 'mao']
-export const ROTULO_AREA: Record<Area, string> = { base: 'Ortopedia (TEOT e TARO)', enare: 'ENARE', coluna: 'R4 Coluna', quadril: 'Fellowship Quadril', mao: 'Cirurgia da mão' }
+const porArea = (campo: 'rotulo' | 'curto' | 'descricao') => Object.fromEntries(AREAS_TREINO.map((a) => [a, provaPorId(a)?.[campo] ?? a])) as Record<Area, string>
+/** Nome de cada categoria, lido da especialidade (categoria sem cadastro aparece pelo id). */
+export const ROTULO_AREA: Record<Area, string> = porArea('rotulo')
+export const ROTULO_AREA_CURTO: Record<Area, string> = porArea('curto')
+export const DESCRICAO_AREA: Record<Area, string> = porArea('descricao')
 
 export interface Filtros {
   /** categorias incluídas no treino */
@@ -338,7 +346,7 @@ export interface EstadoSessao {
   revisarPendente?: boolean
   /** De onde a sessão nasceu, para oferecer a volta no lugar certo (ex.: o cronograma). */
   origem?: 'cronograma' | 'diagnostico' | 'reta-final' | 'reativar' | 'erros' | 'revisao'
-  /** Sessão de um dia do cronograma de TEOT/TARO ("AAAA-MM-DD"): só ela vira o "Continuar" do botão do dia. */
+  /** Sessão de um dia do cronograma da prova de título ("AAAA-MM-DD"): só ela vira o "Continuar" do botão do dia. */
   diaPlano?: string
   cronograma?: {
     modalidade: 'ortopedia' | 'mao-ingresso' | 'mao-titulo'

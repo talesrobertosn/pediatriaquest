@@ -39,7 +39,7 @@ export interface OpcoesSessao {
   /** Início vindo do servidor, para o cronômetro bater em qualquer aparelho. */
   criadaEm?: number
   origem?: 'cronograma' | 'diagnostico' | 'reta-final' | 'reativar' | 'erros' | 'revisao'
-  /** Dia do cronograma de TEOT/TARO desta sessão (ver EstadoSessao.diaPlano). */
+  /** Dia do cronograma da prova de título desta sessão (ver EstadoSessao.diaPlano). */
   diaPlano?: string
   cronograma?: EstadoSessao['cronograma']
   revisao?: EstadoSessao['revisao']

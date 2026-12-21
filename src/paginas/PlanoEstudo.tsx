@@ -1,5 +1,6 @@
 import { PassagemNatal } from '../natal/PassagemNatal'
 import { DATA_TEOT } from '../dados/calendarioProvas'
+import { ESPECIALIDADE } from '../especialidade'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { conferirMetaCronograma } from '../conta/feitos'
 import { chamarRpc, codigoErro } from '../servicos/supabase'
@@ -42,8 +43,10 @@ import { ler } from '../estado/armazenamento'
 import { IndicadorSincronia } from '../componentes/IndicadorSincronia'
 
 const DIAS_SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']
-const PROVAS = ['TEOT', 'TARO', 'ENARE R4', 'Outra prova']
-/** Próxima prova teórica do TEOT e do TEPOT: vem preenchida por padrão. */
+/** As provas da especialidade (especialidade/ped.ts), pelo nome curto, e a opção de escrever outra. */
+const PROVAS: string[] = [...ESPECIALIDADE.provas.map((p) => p.curto), 'Outra prova']
+/** A prova de título: a que vem marcada por padrão. */
+const PROVA_PADRAO = PROVAS[0]
 // A data também é usada pelos lembretes discretos de véspera.
 /** Semanas que o não assinante vê na prévia do próprio cronograma. */
 type Respondidas = Record<string, RegistroQuestao>
@@ -67,8 +70,8 @@ const DEMO = import.meta.env.DEV && typeof location !== 'undefined' && location.
 const planoDemo = (): PlanoSalvo => {
   const criado = new Date(); criado.setDate(criado.getDate() - 6)
   // demoProva=AAAA-MM-DD (só em desenvolvimento): ver a reta final, o modo prova e a véspera.
-  const prova = (DEMO ? location.hash.match(/demoProva=(\d{4}-\d{2}-\d{2})/)?.[1] : null) ?? DATA_TEOT
-  return { data_prova: prova, intensidade: 'firme', folgas: [0], prova: 'TEOT', base_respondidas: 0, criado_em: criado.toISOString(), incluir_simulados: true, opcoes: { diasLeves: [3], qtdLeve: 15 } }
+  const prova = (DEMO ? location.hash.match(/demoProva=(\d{4}-\d{2}-\d{2})/)?.[1] : null) ?? (DATA_TEOT || chaveCivil(new Date(Date.now() + 150 * 86_400_000)))
+  return { data_prova: prova, intensidade: 'firme', folgas: [0], prova: PROVA_PADRAO, base_respondidas: 0, criado_em: criado.toISOString(), incluir_simulados: true, opcoes: { diasLeves: [3], qtdLeve: 15 } }
 }
 
 /** Respostas de exemplo do modo demo: ~50 por dia nos últimos dias, 70% de acerto, nas duas primeiras áreas do plano. */
@@ -429,7 +432,7 @@ export function PlanoEstudo() {
     try { await salvarOpcoes(alternarSemana) } catch { definirPlano(plano); definirErro('Não foi possível salvar a semana difícil agora. Confira a conexão e tente de novo.') } finally { definirSalvandoOpcoes(false) }
   }
 
-  /** Muda uma opção do plano (só TEOT, dia dos erros): mostra na hora e o servidor confirma em seguida. */
+  /** Muda uma opção do plano (recorte de provas, dia dos erros): mostra na hora e o servidor confirma em seguida. */
   async function mudarOpcao(alterar: (p: PlanoSalvo) => OpcoesPlano, falha: string) {
     if (ficticio) { convidar('outro'); return }
     if (!plano) return
@@ -627,7 +630,7 @@ function marcasDoAparelho(feitos: FeitosDoDia, resumao: ResumaoHoje): MarcasDia 
  */
 export function sessaoPendente(sessao: EstadoSessao | null, agora: number = Date.now()): { feitas: number; total: number; tema: string; simulado: boolean } | null {
   if (!sessao || sessao.concluidaEm || !sessao.origem || sessao.cronograma?.modalidade.startsWith('mao-')) return null
-  // Só a sessão aberta pelo próprio cronograma de TEOT/TARO (o dia, um dia puxado ou o mini-simulado) vira o
+  // Só a sessão aberta pelo próprio cronograma da prova de título (o dia, um dia puxado ou o mini-simulado) vira o
   // "Continuar" do dia (06/11/2026: uma sessão de 18 questões aberta por outra tela prendia o botão em
   // "faltam 17" de um dia de 65). As outras continuam em Questões, mas não tomam o lugar do dia.
   if (!sessao.diaPlano) return null
@@ -709,9 +712,9 @@ function FormularioPlano({ indice, respondidas, atual, aoSalvar, aoCancelar, aoZ
   previa?: boolean
 }) {
   const [data, definirData] = useState(atual?.data_prova ?? (DATA_TEOT > hojeBR() ? DATA_TEOT : ''))
-  const [prova, definirProva] = useState(atual?.prova ?? 'TEOT')
+  const [prova, definirProva] = useState(atual?.prova ?? PROVA_PADRAO)
   const [nomeOutraProva, definirNomeOutraProva] = useState(atual?.prova && !PROVAS.includes(atual.prova) ? atual.prova : '')
-  const outraProva = !PROVAS.slice(0, 3).includes(prova)
+  const outraProva = !PROVAS.slice(0, -1).includes(prova)
   const nomeProva = outraProva ? nomeOutraProva.replace(/\s+/g, ' ').trim() : prova
   const provaValida = nomeProva.length >= 2 && nomeProva.length <= 40 && !/[<>@]/.test(nomeProva) && !/^outra(?: prova)?$/i.test(nomeProva) && /\p{L}/u.test(nomeProva)
   const [intensidade, definirIntensidade] = useState<Intensidade>(atual?.intensidade ?? 'firme')
@@ -861,18 +864,18 @@ function FormularioPlano({ indice, respondidas, atual, aoSalvar, aoCancelar, aoZ
             <label className="campo">Data da prova<input className="entrada" type="date" min={amanhaIso()} value={data} onChange={(e) => definirData(e.target.value)} /></label>
           </div>
           {outraProva && <label className="campo">Qual é a prova?
-            <input className="entrada" value={nomeOutraProva} onChange={e => definirNomeOutraProva(e.target.value)} maxLength={40} minLength={2} required placeholder="Ex.: Cirurgia da mão — USP" aria-describedby="pe-nome-prova-ajuda" />
+            <input className="entrada" value={nomeOutraProva} onChange={e => definirNomeOutraProva(e.target.value)} maxLength={40} minLength={2} required placeholder="Nome da prova ou da instituição" aria-describedby="pe-nome-prova-ajuda" />
             <small id="pe-nome-prova-ajuda" className="texto-2">Informe o nome da prova ou da instituição. Ele aparecerá no cronograma e nos e-mails sobre essa data.</small>
           </label>}
-          {DATA_TEOT > hojeBR() && <button type="button" className={'pe-data-atalho' + (data === DATA_TEOT ? ' pe-data-atalho--ativo' : '')} onClick={() => { definirData(DATA_TEOT); if (!PROVAS.slice(0, 2).includes(prova)) definirProva('TEOT') }}>
-            <Icone nome="calendario" tamanho={16} /> <span><strong>TEOT e TEPOT {DATA_TEOT.slice(0, 4)}</strong> · prova teórica em {diaCivil(DATA_TEOT).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>{data === DATA_TEOT && <Icone nome="certo" tamanho={16} />}
+          {DATA_TEOT > hojeBR() && <button type="button" className={'pe-data-atalho' + (data === DATA_TEOT ? ' pe-data-atalho--ativo' : '')} onClick={() => { definirData(DATA_TEOT); if (prova !== PROVA_PADRAO) definirProva(PROVA_PADRAO) }}>
+            <Icone nome="calendario" tamanho={16} /> <span><strong>{PROVA_PADRAO} {DATA_TEOT.slice(0, 4)}</strong> · prova teórica em {diaCivil(DATA_TEOT).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>{data === DATA_TEOT && <Icone nome="certo" tamanho={16} />}
           </button>}
           {dataValida && <p className="pe-form__resumo"><Icone nome="relogio" tamanho={15} /> Faltam <b>{diasAte(data)} dias</b> até a prova.</p>}
           <details className="pe-form__mais" open={!!provaExtra.nome}>
             <summary>Vai fazer outra prova antes? (opcional)</summary>
-            <p className="texto-2">Ela aparece como marco no seu caminho até a prova principal, por exemplo o TARO antes do TEOT.</p>
+            <p className="texto-2">Ela aparece como marco no seu caminho até a prova principal.</p>
             <div className="pe-form__linha">
-              <label className="campo">Nome<input className="entrada" maxLength={30} placeholder="Ex.: TARO" value={provaExtra.nome} onChange={(e) => definirProvaExtra({ ...provaExtra, nome: e.target.value })} /></label>
+              <label className="campo">Nome<input className="entrada" maxLength={30} placeholder="Nome da prova" value={provaExtra.nome} onChange={(e) => definirProvaExtra({ ...provaExtra, nome: e.target.value })} /></label>
               <label className="campo">Data<input className="entrada" type="date" min={amanhaIso()} max={data || undefined} value={provaExtra.data} onChange={(e) => definirProvaExtra({ ...provaExtra, data: e.target.value })} /></label>
             </div>
           </details>
