@@ -1,6 +1,5 @@
 import {useMemo,useState,type ReactNode} from "react";
 import {BookOpen,CalendarDays,ChartNoAxesColumn,ChevronDown,Clock3,History,Pencil,RotateCcw,Target,Timer} from "lucide-react";
-import {Personagem} from "../../componentes/Personagem";
 import {useTurma} from "../../componentes/Turma";
 import {calcularStreak} from "../../estado/streak";
 import {diaDaSemana,diasEntre,inicioDaChave,somarDias} from "../../util/dia";
@@ -10,7 +9,7 @@ import {duracao,type Plano} from "../ritmo";
 import type {Dados,Modo,Questao} from "../tipos";
 import {SEM3,SEMANA,assuntosDe,corDoTema,curta,diaSemana,gerarIcs,juntar,lerLidos,longa,minutosDe,plural,porExtenso,resumosDoDia,temasDoDia,tempo,tinta,useResumos,type Painel} from "./apoio";
 import {Calendario} from "./Calendario";
-import {cenario} from "./Formulario";
+import {CenaTopo} from "./Formulario";
 import {FaltaPorTema,GraficoAcerto,GraficoProgresso,GraficoRitmo,Resumo14} from "./Graficos";
 import {ListaResumos} from "./Resumos";
 
@@ -93,12 +92,12 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
     :proximo?{temas:proximo.temas,total:proximo.novas.length+proximo.revisar.length,deHoje:false,data:proximo.data}:null;
   const leitura=useMemo(()=>diaLeitura?resumosDoDia(resumos,diaLeitura.temas,lidos):[],[resumos,diaLeitura?.data,lidos,p]); // eslint-disable-line react-hooks/exhaustive-deps
   const leituraFeita=painel.leitura===hoje;
-  const movimento=folgaHoje?"soneca":metaFeita||diaDaProva?"festa":treino.length?"aceno":"pensando";
+  const pose=folgaHoje?"folga":metaFeita||diaDaProva?"feito":"marca";
 
   return <div className="cg">
     {/* 1. A cena, os dias que faltam e os indicadores */}
     <section className="cg-topo" aria-labelledby="cg-titulo">
-      <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" decoding="async"/><Personagem quem="gigi" movimento={movimento} tamanho={150}/></div>
+      <CenaTopo escuro={escuro} pose={pose}/>
       <div className="cg-topo__texto">
         <p className="cg-topo__selo">Cronograma · TEP</p>
         <h1 id="cg-titulo">{encerrada?"Prova encerrada":diaDaProva?"É o dia da prova":p.ate===null?"Seu plano de estudo":<>Faltam <em>{p.ate}</em> {p.ate===1?"dia":"dias"}</>}</h1>
