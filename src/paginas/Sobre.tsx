@@ -1,4 +1,5 @@
 import { ferramentas } from "../../nucleo/registro";
+import { ConhecaATurma } from "../componentes/ConhecaATurma";
 import { secoes } from "../secoes";
 
 export const Sobre = () => (
@@ -7,6 +8,10 @@ export const Sobre = () => (
     <p className="lide">
       O Ped Questões é um banco de questões comentadas de pediatria, com ferramentas de plantão, feito pela mesma casa do Orto Questões.
     </p>
+    <section className="bloco">
+      <h2>Conheça a Turma</h2>
+      <ConhecaATurma />
+    </section>
     <section className="bloco">
       <h2>O que já funciona</h2>
       <ul>
