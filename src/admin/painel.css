@@ -1,0 +1,6 @@
+.ped-admin header{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-block:1rem;color:var(--ped-texto-2)}
+.ped-admin>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.ped-admin article{border:1px solid var(--ped-traco);border-radius:1rem;padding:1.25rem;background:var(--ped-cartao)}
+.ped-admin h2{font-size:1.2rem;margin:0}
+.ped-admin strong{font-size:2.4rem;color:var(--ped-marca-forte)}
+.ped-admin p{margin-bottom:0;color:var(--ped-texto-2)}
