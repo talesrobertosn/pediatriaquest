@@ -62,6 +62,51 @@ o próprio Tales, a pediatra ou alunos que fizeram a prova.
 (`residencia.ufrj.br/images/2025/pediatria.pdf`); ENARE publica cadernos e gabaritos no portal gov.br/hubrasil;
 FUVEST publica as provas da USP; o pciconcursos.com.br reúne provas antigas.
 
+### 3.1 Links a mais trazidos pelo ChatGPT (recebidos do Tales em 21/12/2026)
+
+São 26 links, de 16 provas: residência com pré-requisito em Pediatria e áreas pediátricas (R3 ou R4). Todos
+foram conferidos em 21/12/2026: os 26 respondem e entregam PDF. **Só os endereços entram aqui; nenhum PDF foi
+baixado para o repositório** (regra: provas nunca no git).
+
+| Instituição | Ano | Prova | Caderno | Gabarito |
+|---|---|---|---|---|
+| UFG (Instituto Verbena) | 2022 | Neonatologia | [caderno](https://sistemas.institutoverbena.ufg.br/2022/coreme-ufg/sistema/provas_gabaritos/provas/NEONATOLOGIA.pdf) | [gabarito final](https://sistemas.institutoverbena.ufg.br/2022/coreme-ufg/sistema/provas_gabaritos/gabarito_final/NEONATOLOGIA.pdf) |
+| UFG (Instituto Verbena) | 2022 | Pneumologia pediátrica | [caderno](https://sistemas.institutoverbena.ufg.br/2022/coreme-ufg/sistema/provas_gabaritos/provas/PNEUMOLOGIA_PEDIATRICA.pdf) | [gabarito final](https://sistemas.institutoverbena.ufg.br/2022/coreme-ufg/sistema/provas_gabaritos/gabarito_final/PNEUMOLOGIA_PEDIATRICA.pdf) |
+| UFG (Instituto Verbena) | 2021 | Pré-requisito Pediatria | [caderno](https://sistemas.institutoverbena.ufg.br/2021/coreme-ufg/sistema/provas_gabaritos/provas/PRE_REQUISITO_PEDIATRIA.pdf) | [gabarito final](https://sistemas.institutoverbena.ufg.br/2021/coreme-ufg/sistema/provas_gabaritos/gabarito_final/PRE_REQUISITO_PEDIATRIA.pdf) |
+| UFG (Instituto Verbena) | 2021 | Pré-requisito Pediatria, Nefrologia | [caderno](https://sistemas.institutoverbena.ufg.br/2021/coreme-ufg/sistema/provas_gabaritos/provas/PRE_REQUISITO_PEDIATRIA_NEFROLOGIA.pdf) | [gabarito final](https://sistemas.institutoverbena.ufg.br/2021/coreme-ufg/sistema/provas_gabaritos/gabarito_final/PRE_REQUISITO_PEDIATRIA_NEFROLOGIA.pdf) |
+| UFG (Instituto Verbena) | 2021 | Pré-requisito Pediatria, Pneumologia | [caderno](https://sistemas.institutoverbena.ufg.br/2021/coreme-ufg/sistema/provas_gabaritos/provas/PRE_REQUISITO_PEDIATRIA_PNEUMOLOGIA.pdf) | [gabarito final](https://sistemas.institutoverbena.ufg.br/2021/coreme-ufg/sistema/provas_gabaritos/gabarito_final/PRE_REQUISITO_PEDIATRIA_PNEUMOLOGIA.pdf) |
+| UFG (Instituto Verbena) | 2020 | Neonatologia | [caderno](https://sistemas.institutoverbena.ufg.br/2020/coreme-ufg/sistema/provas_gabaritos/provas/neonatologia.pdf) | [gabarito final](https://sistemas.institutoverbena.ufg.br/2020/coreme-ufg/sistema/provas_gabaritos/gabarito_final/ESPECIALISTA_PEDIATRIA_NEONATOLOGIA.pdf) |
+| UFG (Instituto Verbena) | 2020 | Nefrologia pediátrica | [caderno](https://sistemas.institutoverbena.ufg.br/2020/coreme-ufg/sistema/provas_gabaritos/provas/nefrologia_pediatrica.pdf) | [gabarito final](https://sistemas.institutoverbena.ufg.br/2020/coreme-ufg/sistema/provas_gabaritos/gabarito_final/ESPECIALISTA_PEDIATRIA_NEFROLOGIA_PEDI%C3%81TRICA.pdf) |
+| UFG (Instituto Verbena) | 2020 | Pneumologia pediátrica | [caderno](https://sistemas.institutoverbena.ufg.br/2020/coreme-ufg/sistema/provas_gabaritos/provas/pneumo_ped.pdf) | [gabarito final](https://sistemas.institutoverbena.ufg.br/2020/coreme-ufg/sistema/provas_gabaritos/gabarito_final/ESPECIALISTA_PEDIATRIA_PNEUMOLOGIA_PEDI%C3%81TRICA.pdf) |
+| UFG (Instituto Verbena) | 2018 | Neonatologia | [arquivo "projeção"](https://sistemas.institutoverbena.ufg.br/2018/coreme_ufg/sistema/provas_gabaritos/projecao/neonatologia.pdf) | não veio |
+| UFG (Instituto Verbena) | 2018 | Nefrologia pediátrica | [arquivo "projeção"](https://sistemas.institutoverbena.ufg.br/2018/coreme_ufg/sistema/provas_gabaritos/projecao/nefrologia_ped.pdf) | não veio |
+| UFG (Instituto Verbena) | 2018 | Pneumologia pediátrica | [arquivo "projeção"](https://sistemas.institutoverbena.ufg.br/2018/coreme_ufg/sistema/provas_gabaritos/projecao/pneumologia_ped.pdf) | não veio |
+| UFCSPA (banca FundMed) | 2024 | Pré-requisito, prova suplementar (várias provas no mesmo PDF) | [caderno](https://fundmed.org.br/website/wp-content/uploads/2024/04/2024-UFCSPA-Residencia-Medica-Pre-Requisito-Suplementar.pdf) | [gabarito](https://fundmed.org.br/website/wp-content/uploads/2024/04/2024-UFCSPA-Residencia-Medica-AD-PR-GABARITO.pdf) |
+| SES-PE (banca UPENET/IAUPE) | 2026 | Grupo 11, Oncologia pediátrica | [caderno](https://www.upenet.com.br/concursos/2026/26_RED_MED/provas-e-gab/PROVAS/GR%2011%20ONCOLOGIA%20%20PEDI%C3%81TRICA%202026.pdf) | gabarito único (abaixo) |
+| SES-PE (banca UPENET/IAUPE) | 2026 | Grupo 12, R3 Oncologia pediátrica | [caderno](https://www.upenet.com.br/concursos/2026/26_RED_MED/provas-e-gab/PROVAS/GR%2012%20R3%20ONCOLOGIA%20%20PEDI%C3%81TRICA%202026.pdf) | gabarito único (abaixo) |
+| SES-PE (banca UPENET/IAUPE) | 2026 | Grupo 17, Endocrinologia pediátrica | [caderno](https://www.upenet.com.br/concursos/2026/26_RED_MED/provas-e-gab/PROVAS/GR%2017%20%20ENDOCRINOLOGIA%20PEDIATRICA%202026.pdf) | gabarito único (abaixo) |
+| SES-PE (banca UPENET/IAUPE) | 2026 | Grupo 22, Neurologia pediátrica | [caderno](https://www.upenet.com.br/concursos/2026/26_RED_MED/provas-e-gab/PROVAS/GR%2022%20%20NEUROLOGIA%20%20PEDIATRICA%202026.pdf) | gabarito único (abaixo) |
+
+Gabarito definitivo único da SES-PE 2026, com todos os grupos no mesmo documento:
+[gabarito definitivo](https://www.upenet.com.br/concursos/2026/26_RED_MED/provas-e-gab/GABARITOS%20DEFITIVOS/GABARITO%20DEFINITIVO%20RESID%C3%8ANCIA%20M%C3%89DICA%202026.pdf).
+
+O que observar antes de usar:
+
+- **UFG 2018:** os três arquivos ficam numa pasta chamada "projeção" e são pequenos (60 a 75 KB), do tamanho de
+  um gabarito e não de um caderno. É provável que não tragam as questões. Abrir e conferir; se for só gabarito,
+  falta achar os cadernos de 2018.
+- **UFCSPA 2024 (FundMed):** um PDF só reúne várias provas de pré-requisito diferentes. É preciso separar as
+  páginas de cada prova e casar cada uma com a sua parte do gabarito.
+- **SES-PE 2026:** um gabarito só para todos os grupos. Cada caderno precisa ser casado com o grupo certo (11,
+  12, 17 e 22).
+- **Escopo:** nefrologia, pneumologia, oncologia, endocrinologia e neurologia pediátricas estão fora do plano
+  atual (TEP, Neonatologia, UTI e Emergência). Entrar ou não com essas áreas é decisão do Tales (Parte 15).
+- **Direito de uso:** nenhuma dessas páginas foi conferida quanto à permissão de reprodução. Vale a regra da
+  seção acima: questão com a fonte citada e comentário próprio, e conferir cada edital ou aviso da banca.
+- **Lista grande:** o roteiro que o ChatGPT escreveu fala em 148 PDFs verificados e em uma planilha com os
+  metadados. Essa lista e a planilha ainda não chegaram aqui; quando o Tales mandar, os endereços entram nesta
+  seção e a planilha fica em `~/PedQuestoes-Biblioteca/` (fora do git).
+
 ## 4. Livros e fontes principais (validar com a pediatra)
 
 1. **Tratado de Pediatria da SBP**, 6ª edição, 2 volumes (Manole). Base do TEP.
@@ -85,6 +130,7 @@ FUVEST publica as provas da USP; o pciconcursos.com.br reúne provas antigas.
 4. Prova teórico-prática (discursiva, peso 6): pensar em um modo "caso clínico com resposta aberta", que o
    Orto não tem hoje.
 5. Rodar o prompt do ChatGPT (`PROMPT-CHATGPT-PROVAS.md`) para achar mais provas e conferir com esta lista.
+   Primeira leva recebida em 21/12/2026 (seção 3.1). Falta a lista completa de 148 PDFs e a planilha.
 
 ## Fontes
 
