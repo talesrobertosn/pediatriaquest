@@ -59,7 +59,7 @@ function Caderno({prova:p,itens}:{prova:Prova;itens:Item[]}) {
   if(fim) return <section className="pagina estreita treino">
     <Personagem quem="pepe" movimento="festa"/><h1>{p.nome}</h1>
     {p.ano===2021 && !livro && <p>Correção provisória pelo PedCurso.</p>}
-    <p>{feitas} de {itens.length} respondidas. {avaliadas.length>0 && acertos+" acertos em "+avaliadas.length+" questões corrigidas."}</p>
+    <p>Respostas registradas · {feitas} de {itens.length}. {avaliadas.length>0 && "Acertos nas questões corrigidas · "+acertos+" de "+avaliadas.length+"."}</p>
     <div className="tipos"><button onClick={()=>mudar(Math.max(0,itens.findIndex(i=>!respostas[i.numero]?.trim())))}>Revisar</button>
     <button onClick={()=>{salvar({});mudar(0)}}>Recomeçar</button><a href="#/treinar">Outras provas</a></div>
   </section>;
@@ -69,7 +69,7 @@ function Caderno({prova:p,itens}:{prova:Prova;itens:Item[]}) {
     <select aria-label="Questão" value={pos} onChange={e=>mudar(Number(e.target.value))}>
       {itens.map((i,n)=><option key={i.numero} value={n}>Questão {i.numero}{respostas[i.numero]?.trim()?" • respondida":""}</option>)}
     </select></div>
-    <small>{feitas} de {itens.length} respondidas · Material histórico para estudo. As orientações podem ter mudado.</small>
+    <small>Respostas · {feitas} de {itens.length} · Material histórico para estudo. As orientações podem ter mudado.</small>
     {p.ano===2021 && <p><small>O caderno do PedCurso identifica esta prova como 2021. O arquivo de objetivas rotulado como 2022 repete a mesma prova. As chaves do curso são provisórias.</small></p>}
     <progress value={feitas} max={itens.length}/>
     {p.fonte && <p><a target="_blank" rel="noreferrer" href={p.fonte+(q.pagina?"#page="+q.pagina:"")}>{q.pagina?"Ler a questão "+q.numero+" na página "+q.pagina+" do PDF ↗":"Consultar o caderno original ↗"}</a></p>}
@@ -86,7 +86,7 @@ function Caderno({prova:p,itens}:{prova:Prova;itens:Item[]}) {
     <div className="tipos">
       {pos>0 && <button onClick={()=>mudar(pos-1)}>Anterior</button>}
       {pos+1<itens.length && <button className="botao principal" onClick={()=>mudar(pos+1)}>Próxima →</button>}
-      <button onClick={()=>{concluir(true);window.scrollTo(0,0)}}>Ver resultado</button>
+      <button onClick={()=>{concluir(true);window.scrollTo(0,0)}}>{p.corrigidas ? "Ver resultado" : "Ver progresso"}</button>
     </div>
   </article>;
 }
