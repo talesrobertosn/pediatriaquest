@@ -27,7 +27,7 @@ export default function Login(){
       .then(r=>r.json()).then(s=>disponivel(s.external?.google===true)).catch(()=>{});
     return ()=>ac.abort();
   },[conf]);
-  useEffect(()=>{if(ativa)location.replace("#/")},[ativa,jaEntrou]);
+  useEffect(()=>{if(ativa)location.replace("#/minha-pagina")},[ativa,jaEntrou]);
   return <div className="entrada-ped">
     <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
       <div className="ep-texto">
