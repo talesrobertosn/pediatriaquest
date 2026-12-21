@@ -38,7 +38,7 @@ export const PRINCIPAIS: Pagina[] = [
   { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "medalha-5", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
-  { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "sobre", chaves: "painel inicio pessoal meta hoje retomar continuar" },
+  { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "painel inicio pessoal meta hoje retomar continuar" },
 ];
 
 export interface Grupo { id: string; titulo: string; itens: Pagina[] }
@@ -71,8 +71,8 @@ export const GRUPOS: Grupo[] = [
   {
     id: "projeto", titulo: "Projeto",
     itens: [
-      { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "livro", chaves: "inicio home pagina inicial quintal casa" },
-      { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "plantao", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
+      { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "sobre", chaves: "inicio home pagina inicial quintal casa" },
+      { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "medalha-4", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
       { destino: "/creditos", rotulo: "Créditos", texto: "Projetos abertos que servem de base.", icone: "creditos", chaves: "creditos licencas codigo aberto terceiros" },
     ],
   },

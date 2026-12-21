@@ -109,8 +109,8 @@
 html { scroll-padding-top: calc(64px + 0.75rem); }
 
 /* ---------- Rodapé ----------------------------------------------------- */
-.rodape { padding: 2.5rem 20px 1.25rem; background: var(--ped-cartao-2); border-top: 1px solid var(--ped-traco); color: var(--ped-texto-2); font-size: 0.9375rem; }
-.rodape .rodape-dentro { display: block; }
+.rodape { padding: 2.5rem 0 1.25rem; background: var(--ped-cartao-2); border-top: 1px solid var(--ped-traco); color: var(--ped-texto-2); font-size: 0.9375rem; }
+.rodape .rodape-dentro { display: block; padding-inline: 20px; }
 /* Marca à esquerda, três colunas curtas à direita. */
 .rodape-grade { display: grid; grid-template-columns: minmax(15rem, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
 .rodape-marca { display: grid; align-content: start; justify-items: start; gap: 0.6rem; }
@@ -140,7 +140,8 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   .rodape-marca { grid-column: 1 / -1; }
 }
 @media (max-width: 40rem) {
-  .rodape { padding: 1.75rem 16px 1.25rem; }
+  .rodape { padding: 1.75rem 0 1.25rem; }
+  .rodape .rodape-dentro { padding-inline: 16px; }
   /* Cada grupo vira um bloco de duas colunas: metade da altura, alvo de toque de 40px. */
   .rodape-grade { grid-template-columns: 1fr; gap: 1.5rem; }
   .rodape-coluna { gap: 0.25rem; }

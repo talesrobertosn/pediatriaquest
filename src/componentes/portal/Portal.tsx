@@ -133,6 +133,13 @@ export function MenuModal({ buscar, encerrar, caminho }: { buscar: boolean; ence
     <dialog className="pt pt--janela" ref={caixa} aria-labelledby="pt-titulo" tabIndex={-1} onClose={(e) => { if (!e.currentTarget.open) encerrar(); }}
       onKeyDown={(e) => {
         e.stopPropagation();
+        // O foco dá a volta dentro do menu (sem isso, o Tab depois do último item vai para a barra do navegador).
+        if (e.key === "Tab") {
+          const itens = [...e.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input")].filter((el) => el.getClientRects().length > 0);
+          const primeiro = itens[0], ultimo = itens[itens.length - 1];
+          if (e.shiftKey && (e.target === primeiro || e.target === e.currentTarget)) { e.preventDefault(); ultimo?.focus(); }
+          else if (!e.shiftKey && e.target === ultimo) { e.preventDefault(); primeiro?.focus(); }
+        }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); caixa.current?.querySelector("input")?.focus(); }
       }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
