@@ -19,3 +19,20 @@ cerebral); Zemel e colaboradores, 2015 (síndrome de Down); Flynn e colaboradore
 arterial); Jardim e colaboradores, 2020, estudo ERICA; Lo e colaboradores, 2013; Gemelli e colaboradores, 1990;
 diretrizes ESPGHAN/ESPEN/ESPR/CSPEN de 2018 (nutrição parenteral); Sanchez-Pinto, Bennett e colaboradores, 2024
 (critérios Phoenix).
+
+## Atlas 3D de anatomia
+
+O Atlas 3D (`src/atlas3d/` e `public/atlas3d/v1/`) foi portado do Atlas 3D do Orto Questões, do mesmo dono. Os modelos e os dados
+derivados **não** são código do Ped Questões e seguem as licenças das fontes; o texto completo está em
+`public/atlas3d/v1/LICENCAS.md`, que vai junto com o site.
+
+- **BodyParts3D**, © The Database Center for Life Science (DBCLS), https://lifesciencedb.jp/bp3d/. Creative Commons Atribuição-CompartilhaIgual 2.1 Japão (CC BY-SA 2.1 JP). Mitsuhashi N. et al., BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Research 37 (2009): D782-D785.
+- **Z-Anatomy**, https://www.z-anatomy.com/. Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0). Geometria, áreas de origem e inserção, regiões do corpo, hierarquia e nomes da Terminologia Anatômica 2 (FIPAT).
+- **Anatomy Atlas 3D** (Grypa-JJ, https://github.com/Grypa-JJ/anatomy-atlas-3d, versão 0.1.3). Pacote dos modelos em GLB (CC BY-SA, como as fontes) e catálogos de nomes (MIT, © Grypa-JJ).
+- **Human Reference Atlas, HuBMAP** (CCF 3D Reference Object Library v1.2, https://github.com/hubmapconsortium/ccf-releases). Creative Commons Atribuição 4.0 (CC BY 4.0). Útero, colo, ovários e tubas (`modelos/female.glb`), encaixados na pelve do modelo; a posição é aproximada.
+- **three.js** (https://github.com/mrdoob/three.js), pacote npm `three` 0.170. MIT. Copyright © 2010-2024 three.js authors.
+- **Draco** (https://github.com/google/draco), decodificador em `public/atlas3d/v1/draco/`, distribuído no pacote `three`. Apache-2.0. © Google.
+- **Banco anatômico** (`anatomia.json`): texto próprio do Orto Questões; os fatos foram conferidos em Thompson JC, Netter Atlas de Anatomia Ortopédica, 2ª ed. (Elsevier, 2012) e em Netter FH, Atlas of Human Anatomy, 6ª ed. Nenhum texto, tabela ou ilustração dos livros foi reproduzido.
+
+Os modelos continuam sob CC BY-SA: quem modificar os arquivos de `public/atlas3d/v1/modelos/` precisa manter a mesma licença e os créditos acima.
+O atlas é material educativo. Não é ferramenta diagnóstica nem cirúrgica e mostra anatomia de adulto.

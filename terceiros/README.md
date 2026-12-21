@@ -35,3 +35,11 @@ créditos"). Cada pasta guarda o código **como veio**, com o arquivo de licenç
    pedi-growth; o Phoenix do pedscore-core diverge do oficial em pressão média fracionada (usar o de `phoenix/`).
 
 Detalhes de cada projeto: `ideias/AUDITORIA-REPOSITORIOS.md`.
+
+## Atlas 3D de anatomia (fora desta pasta)
+
+O Atlas 3D não mora em `terceiros/`: o código (`src/atlas3d/`) foi portado do Orto Questões, do mesmo dono, e os
+modelos ficam em `public/atlas3d/v1/` porque o site precisa servi-los. Os modelos **não** são código do Ped: vêm do
+BodyParts3D (CC BY-SA 2.1 JP), do Z-Anatomy (CC BY-SA 4.0), do pacote Anatomy Atlas 3D 0.1.3 e do Human Reference
+Atlas do HuBMAP (CC BY 4.0), sem alteração de forma. A origem e as licenças estão em
+`public/atlas3d/v1/LICENCAS.md` e em `AVISOS-DE-TERCEIROS.md`; quem modificar um modelo precisa manter a CC BY-SA.
