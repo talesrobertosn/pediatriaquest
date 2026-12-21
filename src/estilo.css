@@ -125,26 +125,18 @@ main:focus { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) { .botao:hover, .botao:active { transform: none; } }
 
-/* A Turma animada: folha de 4 quadros (parado, piscando, acenando, comemorando). */
-.personagem { display: inline-block; background-repeat: no-repeat; background-size: 400% 100%; background-position: 0% 0; flex: none; }
-.personagem.humor-vivo { animation: turma-quadros 7s steps(1, end) infinite, turma-balanco 3.4s ease-in-out infinite; }
-.personagem-gigi.humor-vivo { animation-duration: 8.5s, 4.1s; animation-delay: -2s, -1s; }
-.personagem-tata.humor-vivo { animation-duration: 9.5s, 3.7s; animation-delay: -5s, -2s; }
-.personagem.humor-acenando { background-position: 66.666% 0; animation: turma-balanco 2.4s ease-in-out infinite; }
-.personagem.humor-comemorando { background-position: 100% 0; animation: turma-pulo .9s ease-in-out infinite; }
-@keyframes turma-quadros {
-  0%, 100% { background-position: 0% 0; }
-  30% { background-position: 33.333% 0; }
-  32.5% { background-position: 0% 0; }
-  58% { background-position: 66.666% 0; }
-  70% { background-position: 0% 0; }
-  84% { background-position: 33.333% 0; }
-  86.5% { background-position: 0% 0; }
-}
-@keyframes turma-balanco { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3%); } }
-@keyframes turma-pulo { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-9%); } }
+/* A Turma animada: cada movimento é um WebP animado pronto. */
+.personagem { display: inline-block; flex: none; object-fit: contain; user-select: none; }
 .turma-viva { display: flex; justify-content: center; align-items: flex-end; gap: 0; }
-.turma-viva .personagem { width: 33.333% !important; height: auto !important; aspect-ratio: 1; max-width: 230px; }
+.turma-viva .personagem { width: 33.333%; height: auto; aspect-ratio: 1; max-width: 230px; }
 .resultado-topo { display: flex; align-items: center; gap: 12px; }
 .resultado-topo > div { flex: 1; min-width: 0; }
-@media (prefers-reduced-motion: reduce) { .personagem { animation: none !important; } }
+
+.conheca { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.conheca article { background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: 18px; padding: 16px; text-align: center; }
+.conheca h3 { margin: 4px 0 2px; }
+.conheca p { margin: 0 0 10px; font-size: .92rem; }
+.conheca .movimentos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.conheca .movimentos button { font: inherit; font-size: .82rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--ped-traco); background: transparent; color: inherit; cursor: pointer; }
+.conheca .movimentos button[aria-pressed="true"] { background: var(--ped-marca); border-color: var(--ped-marca); color: var(--ped-sobre-marca); }
+.nao-encontrada { text-align: center; }

@@ -19,9 +19,9 @@ export const Inicio = () => (
         <p className="nota">Site em construção. Hoje funcionam as calculadoras; o banco de questões vem em seguida.</p>
       </div>
       <div className="turma-viva" role="img" aria-label="A Turma do Ped Questões: Gigi, a girafa; Pepê, o bebê; e Tatá, o tatu-bola.">
-        <Personagem quem="gigi" />
-        <Personagem quem="pepe" />
-        <Personagem quem="tata" />
+        <Personagem quem="gigi" roteiro={["orelhas", "oculos", "curiosa", "festa"]} tamanho={230} />
+        <Personagem quem="pepe" roteiro={["aceno", "palmas", "esconde", "festa"]} tamanho={230} />
+        <Personagem quem="tata" roteiro={["farejo", "passos", "bola", "festa"]} tamanho={230} />
       </div>
     </section>
 

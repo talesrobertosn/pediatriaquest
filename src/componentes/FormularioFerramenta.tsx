@@ -87,7 +87,7 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
       <section className={"resultado" + (resultado.ok ? " pronto" : "")} aria-live="polite" aria-label="Resultado">
         {resultado.ok ? (
           <>
-            <div className="resultado-topo"><Personagem quem="gigi" humor="comemorando" tamanho={72} /><div>
+            <div className="resultado-topo"><Personagem quem="gigi" movimento="festa" tamanho={84} /><div>
             {resultado.linhas.map((l) => (
               <div className="linha" key={l.rotulo}>
                 <span>{l.rotulo}</span>
