@@ -2,8 +2,8 @@
  * Página inicial no molde do Orto Questões: o quarto no topo e, abaixo, os níveis da página.
  * Tudo aqui começa com "ini-". O topo reaproveita .heroi, .palco e .boas-vindas de casa.css.
  */
-.ini{--ini-papel:var(--papel,var(--ped-cartao));--ini-raio:24px;--ini-tinta:#fff8ee;--ini-sol:#ffda78;--ini-certo:#12766c;--ini-certo-veu:#ddf5f1;--ini-errado:#b8343a;--ini-errado-veu:#fde8e4}
-:root[data-tema=escuro] .ini{--ini-certo:#7fe3d6;--ini-certo-veu:#1f3b3e;--ini-errado:#ff9aa0;--ini-errado-veu:#472a35}
+.ini{--ini-papel:var(--papel,var(--ped-cartao));--ini-raio:24px;--ini-tinta:#fff8ee;--ini-madeira:#a56a52;--ini-sol:#ffda78;--ini-certo:#12766c;--ini-certo-veu:#ddf5f1;--ini-errado:#b8343a;--ini-errado-veu:#fde8e4}
+:root[data-tema=escuro] .ini{--ini-madeira:#7a5148;--ini-certo:#7fe3d6;--ini-certo-veu:#1f3b3e;--ini-errado:#ff9aa0;--ini-errado-veu:#472a35}
 :where(.ini) :where(h2,h3,p,ol,ul,dl,dd,figure){margin:0}
 :where(.ini) :where(ol,ul){list-style:none;padding:0}
 .ini p{max-width:none}
@@ -29,7 +29,7 @@
 
 /* ── O topo: o quarto, a saudação e a missão do dia ── */
 .ini-heroi .boas-vindas .lide strong{color:var(--ini-sol)}
-.ini-missao{margin-top:22px;padding:18px 20px;border-radius:20px;background:#1a1020b8;border:1px solid #ffffff2e;backdrop-filter:blur(7px);min-height:176px;text-shadow:none;color:var(--ini-tinta)}
+.ini-missao{margin-top:22px;padding:18px 20px;border-radius:20px;background:#1a1020b8;border:1px solid #ffffff2e;backdrop-filter:blur(7px);min-height:252px;text-shadow:none;color:var(--ini-tinta)}
 .ini-missao__selo{font:700 12px var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--ini-sol)}
 .ini-missao h2{font-size:clamp(22px,2.2vw,28px);margin:6px 0 4px;color:#fff}
 .ini-missao__detalhe{font-size:15px;line-height:1.5;color:#f6ecdf}
@@ -40,12 +40,15 @@
 .ini-missao__depois{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:var(--ini-tinta)}
 .ini-heroi--painel .boas-vindas{padding-top:36px;padding-bottom:36px}
 .ini-heroi--painel .boas-vindas h1{font-size:clamp(36px,4.2vw,62px);margin:12px 0 14px}
-@media(min-width:601px) and (max-width:860px){.ini-heroi--painel .boas-vindas{width:54%}}
-@media(max-width:600px){
+@media(max-width:1040px){
   .ini-heroi--painel .boas-vindas{display:contents}
-  .ini-saudacao{grid-area:1/1;align-self:start;position:relative;z-index:1;padding:24px 20px 0;pointer-events:none}
-  .ini-missao{grid-area:2/1;position:relative;z-index:2;margin:-58px 12px 0;min-height:168px;padding:16px;background:#1f1528f2;backdrop-filter:none;box-shadow:0 10px 26px #1a0f2040}
+  .ini-saudacao{grid-area:1/1;align-self:start;position:relative;z-index:1;width:min(100%,30em);padding:28px 24px 0;pointer-events:none}
+  .ini-missao{grid-area:2/1;position:relative;z-index:2;width:min(100% - 24px,560px);margin:-40px auto 0;min-height:214px;padding:16px;background:#1f1528f2;backdrop-filter:none;box-shadow:0 10px 26px #1a0f2040}
   .ini-heroi--painel .legenda{grid-area:3/1}
+}
+@media(max-width:600px){
+  .ini-saudacao{padding:24px 20px 0}
+  .ini-missao{min-height:236px;margin-top:-58px}
   .ini-missao .botao{flex:1 0 100%;justify-content:center;padding:12px 14px;font-size:15px}
   .ini-missao__depois{min-height:32px}
 }
@@ -59,7 +62,7 @@
 .ini-experimente__lado p{color:var(--ped-texto-2);font-size:16px}
 .ini-experimente__lado ul{display:grid;gap:6px;font-size:15px}
 .ini-experimente__lado li{padding:8px 12px;border-radius:12px;background:var(--ini-papel);border:1px solid var(--ped-traco)}
-.ini-amostra{padding:clamp(16px,2.4vw,26px);border-radius:var(--ini-raio);background:var(--ped-cartao);border:1px solid var(--ped-traco);box-shadow:0 6px 0 var(--ped-traco),0 14px 30px #42232012;min-height:430px}
+.ini-amostra{padding:clamp(16px,2.4vw,26px);border-radius:var(--ini-raio);background:var(--ped-cartao);border:1px solid var(--ped-traco);box-shadow:0 6px 0 var(--ped-traco),0 14px 30px #42232012;min-height:540px}
 .ini-amostra__topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-bottom:12px}
 .ini-amostra__prova{font-size:13.5px;font-weight:600;color:var(--ped-texto-2)}
 .ini-amostra__enunciado{font-size:16.5px;line-height:1.6;max-width:none}
@@ -148,7 +151,7 @@
 .ini-estante .botao{margin-top:auto}
 .ini-estante__movel{display:flex;flex-direction:column;gap:10px;min-width:0}
 .ini-lombadas{--fila:112px;display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:0 3px;min-height:calc(var(--fila)*2);padding:0 8px;border-radius:14px;
-  background:repeating-linear-gradient(180deg,transparent 0 calc(var(--fila) - 8px),color-mix(in srgb,var(--ped-quente) 55%,var(--ped-texto)) calc(var(--fila) - 8px) var(--fila)),var(--ped-cartao-2)}
+  background:repeating-linear-gradient(180deg,transparent 0 calc(var(--fila) - 8px),var(--ini-madeira) calc(var(--fila) - 8px) var(--fila)),var(--ped-cartao-2)}
 .ini-lombadas li{display:flex;align-items:flex-end;height:var(--fila);padding-bottom:8px}
 .ini-lombada{--cor:var(--ped-marca);display:block;width:21px;height:calc((var(--fila) - 22px)*var(--alt,1));border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#ffffff40,transparent 35%,#00000026),var(--cor);border:1.5px solid #3b2a3a;transition:transform .2s}
 .ini-lombada[data-tom="1"]{--cor:var(--ped-sol)}
@@ -365,7 +368,7 @@ a.ini-lombada:is(:hover,:focus-visible){transform:translateY(-6px)}
   .ini-turma{flex-direction:column;align-items:stretch}
   .ini-temas ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ini-trilha__meta{gap:14px}
-  .ini-amostra{min-height:520px}
+  .ini-amostra{min-height:640px}
 }
 @media(max-width:430px){
   .ini-nivel{margin-top:30px}
