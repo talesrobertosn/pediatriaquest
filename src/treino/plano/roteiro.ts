@@ -5,7 +5,7 @@ import {duracao,type Plano} from "../ritmo";
 import type {Dados,Questao} from "../tipos";
 
 type Tema={nome:string;total:number;vistas:number;erros:number;duvidas:number;fila:string[];peso:number;indice:number};
-const elegivel=(q:Questao)=>q.prova.tipo==="objetiva"&&q.prova.id.startsWith("tep-")&&q.prova.ano<=2019&&!!q.gabarito;
+export const elegivel=(q:Questao)=>q.prova.tipo==="objetiva"&&q.prova.id.startsWith("tep-")&&q.prova.ano<=2019&&!!q.gabarito;
 export function filaPorTema(questoes:Questao[],r:ReturnType<typeof registros>){
   const grupos=new Map<string,Tema>();
   for(const q of questoes){

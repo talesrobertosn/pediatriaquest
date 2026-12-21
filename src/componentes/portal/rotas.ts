@@ -1,0 +1,129 @@
+/**
+ * O catálogo do menu: todas as páginas do site num lugar só, com o nome, a frase curta, o desenho, o selo e as
+ * palavras de quem procura (para a busca). O cabeçalho, a barra do celular, o menu, a busca e o rodapé leem daqui:
+ * renomear aqui muda em todo lugar. A ordem e os grupos seguem o menu do Orto Questões.
+ *
+ * Regra: todo destino precisa abrir uma página que existe (rotas.test.ts confere).
+ */
+
+/** Um objeto da folha src/arte/turma/objetos.webp ou uma medalha da Turma (src/treino/conquistas/turma-01.webp). */
+export type IconeMenu =
+  | "treinar" | "resumos" | "cronograma" | "desempenho" | "calculadoras" | "emergencia" | "vacinas"
+  | "sobre" | "creditos" | "hidratacao" | "apgar" | "pecarn" | "taxa" | "crescimento" | "plantao" | "livro"
+  | `medalha-${number}`;
+
+export type Selo = "Novo" | "Prévia" | "Em teste" | "Em preparo";
+
+export interface Pagina {
+  destino: string;
+  rotulo: string;
+  texto: string;
+  icone: IconeMenu;
+  /** Selo discreto ao lado do nome. */
+  selo?: Selo;
+  /** O recurso mora dentro de outra página (o destino é o dela): nunca acende como página atual. */
+  trecho?: boolean;
+  /** Palavras de quem procura (sem acento). */
+  chaves?: string;
+}
+
+export const href = (destino: string) => "#" + destino;
+
+/** Ferramentas de estudo: os oito atalhos do alto do menu. */
+export const PRINCIPAIS: Pagina[] = [
+  { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "treinar", chaves: "questoes fazer praticar sessao estudar prova treino filtros tep" },
+  { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "medalha-8", chaves: "revisar repeticao espacada voltar fila hoje" },
+  { destino: "/resumos", rotulo: "Resumos", texto: "Leia os resumos do TEP por área.", icone: "resumos", selo: "Prévia", chaves: "livro capitulo resumo biblioteca leitura ler tratado" },
+  { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
+  { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "medalha-5", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
+  { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
+  { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
+  { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "painel inicio pessoal meta hoje retomar continuar" },
+];
+
+export interface Grupo { id: string; titulo: string; itens: Pagina[] }
+
+export const GRUPOS: Grupo[] = [
+  {
+    id: "estudar", titulo: "Estudar",
+    itens: [
+      { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "medalha-7", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
+      { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "medalha-11", chaves: "historico sessoes continuar retomar resultado" },
+      { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "medalha-1", trecho: true, chaves: "questao do dia diaria hoje" },
+    ],
+  },
+  {
+    id: "plantao", titulo: "Plantão",
+    itens: [
+      { destino: "/emergencia", rotulo: "Emergência por peso", texto: "Folha de emergência com doses por peso.", icone: "emergencia", selo: "Em preparo", chaves: "emergencia peso dose parada pcr urgencia" },
+      { destino: "/vacinas", rotulo: "Vacinas", texto: "Calendário vacinal por idade.", icone: "vacinas", selo: "Em preparo", chaves: "vacina calendario vacinal imunizacao" },
+    ],
+  },
+  {
+    id: "acompanhar", titulo: "Acompanhar",
+    itens: [
+      { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "medalha-0", chaves: "errei erradas erros" },
+      { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "medalha-2", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
+      { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "medalha-3", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
+      { destino: "/desempenho", rotulo: "Backup do progresso", texto: "Exporte e importe, no fim do Desempenho.", icone: "medalha-9", trecho: true, chaves: "backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
+    ],
+  },
+  {
+    id: "projeto", titulo: "Projeto",
+    itens: [
+      { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "sobre", chaves: "inicio home pagina inicial quintal casa" },
+      { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "medalha-4", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
+      { destino: "/creditos", rotulo: "Créditos", texto: "Projetos abertos que servem de base.", icone: "creditos", chaves: "creditos licencas codigo aberto terceiros" },
+    ],
+  },
+];
+
+/** Páginas que não estão no menu, mas que a busca deve achar. */
+export const SO_NA_BUSCA: Pagina[] = [
+  { destino: "/treinar", rotulo: "Simulado", texto: "Escolha o modo Simulado ao montar a sessão, no Treinar.", icone: "treinar", trecho: true, chaves: "simulado prova cronometrada tempo modo" },
+  { destino: "/menu", rotulo: "Todas as páginas", texto: "O menu inteiro, numa página.", icone: "livro", chaves: "menu mapa do site todas as paginas" },
+];
+
+/** Barra de cima (computador). Os secundários somem quando a barra aperta e continuam no Menu. */
+export interface Destino { destino: string; rotulo: string; curto?: string; secundario?: boolean; selo?: string }
+export const LINKS: Destino[] = [
+  { destino: "/treinar", rotulo: "Treinar" },
+  { destino: "/resumos", rotulo: "Resumos" },
+  { destino: "/revisao", rotulo: "Revisão", secundario: true },
+  { destino: "/calculadoras", rotulo: "Calculadoras", curto: "Cálculos", secundario: true, selo: "Teste" },
+  { destino: "/cronograma", rotulo: "Cronograma", secundario: true },
+  { destino: "/desempenho", rotulo: "Desempenho" },
+];
+/** Barra de baixo (celular): Início, os destinos principais e o Menu (o botão entra no fim, no componente). */
+export const LINKS_CELULAR: Destino[] = [
+  { destino: "/", rotulo: "Início" },
+  LINKS[0], LINKS[1], LINKS[3], LINKS[4], LINKS[5],
+];
+
+/** Rodapé: três colunas curtas, como no Orto. */
+export const RODAPE: { titulo: string; links: [string, string][] }[] = [
+  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
+  { titulo: "Ferramentas", links: [["/cronograma", "Cronograma"], ["/temas", "Temas que mais caem"], ["/resumos", "Resumos"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"], ["/vacinas", "Vacinas"]] },
+  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/creditos", "Créditos"], ["/menu", "Todas as páginas"]] },
+];
+
+/**
+ * Os primeiros trechos de endereço que o site sabe abrir (src/App.tsx). "sessao" precisa de uma chave e não entra em
+ * menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
+ */
+export const ROTAS_DO_SITE = ["", "treinar", "sessao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
+  "minha-pagina", "conquistas", "resumos", "calculadoras", "emergencia", "vacinas", "sobre", "creditos", "menu"];
+
+/** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
+export function estaEm(caminho: string, destino: string) {
+  if (destino === "/") return caminho === "/";
+  return caminho === destino || caminho.startsWith(destino + "/")
+    || (destino === "/treinar" && caminho.startsWith("/sessao"))
+    || (destino === "/desempenho" && caminho === "/conquistas");
+}
+
+/** Item atual do menu: igual ou "filha", e só um acende (o mais específico ganha; trechos nunca). */
+export function atualNoMenu(caminho: string, paginas: Pagina[]) {
+  return paginas.filter((p) => !p.trecho && (p.destino === caminho || (p.destino !== "/" && caminho.startsWith(p.destino + "/"))))
+    .sort((a, b) => b.destino.length - a.destino.length)[0]?.destino;
+}

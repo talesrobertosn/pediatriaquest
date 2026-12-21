@@ -4,16 +4,17 @@ import { useTurma, nomes, amigos } from "./Turma";
 import { Personagem } from "./Personagem";
 import { Navegacao } from "./Navegacao";
 
-export const Cabecalho = ({ atual }: { atual: string }) => {
+/** O topo do site, na estrutura do Orto Questões: a marca, os destinos com o Menu e, à direita, as preferências. */
+export const Cabecalho = (_: { atual?: string }) => {
   const { escuro, trocar, pausa, parar, guia, acompanhar } = useTurma();
   const luz = escuro ? "Modo dia" : "Modo noite";
   const movimento = pausa ? "Retomar animações" : "Pausar animações";
   return (
     <header className="cabecalho">
-      <div className="cabecalho-dentro">
-        <a className="marca" href="#/"><img src={marca} alt="Ped Questões" width="900" height="300"/><img className="letras-noite" src={marca} alt="" aria-hidden="true"/></a>
-        <Navegacao atual={atual} />
-        <div className="preferencias">
+      <div className="cabecalho-dentro cabecalho__interno">
+        <a className="marca cabecalho__marca" href="#/" aria-label="Ped Questões, página inicial"><img src={marca} alt="" width="900" height="300"/><img className="letras-noite" src={marca} alt="" aria-hidden="true"/></a>
+        <Navegacao />
+        <div className="preferencias cabecalho__acoes">
           <button className="escolha" aria-label={"Trocar companhia. Agora com " + nomes[guia]} title={"Trocar companhia • " + nomes[guia]}
             onClick={() => acompanhar(amigos[(amigos.indexOf(guia)+1) % amigos.length])}>
             <Personagem quem={guia} tamanho={36} movimento="retrato" />

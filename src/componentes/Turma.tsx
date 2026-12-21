@@ -46,3 +46,8 @@ export function Turma({ children }: { children: ReactNode }) {
   return <Contexto.Provider value={estado}>{children}</Contexto.Provider>;
 }
 export const useTurma = () => useContext(Contexto)!;
+/** Sossega a turma num trecho da página (durante uma questão), sem mexer na preferência guardada. */
+export function Sossego({ ativo, children }: { ativo: boolean; children: ReactNode }) {
+  const estado = useTurma();
+  return <Contexto.Provider value={ativo ? { ...estado, pausa: true } : estado}>{children}</Contexto.Provider>;
+}
