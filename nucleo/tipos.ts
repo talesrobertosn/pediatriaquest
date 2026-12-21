@@ -18,6 +18,7 @@ export interface Entrada {
   min?: number;
   max?: number;
   inteiro?: boolean;
+  opcional?: boolean;
   ajuda?: string;
   opcoes?: Opcao[];
 }
