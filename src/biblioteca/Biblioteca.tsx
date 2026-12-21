@@ -185,7 +185,7 @@ function Salao({livros}:{livros:Livro[]}){
 
     {vista==="estante"
       ?<Catalogo livros={livros} filtrados={filtrados} ativos={ativos} area={area} busca={busca} leituraDe={leitura} favoritos={est.favoritos}
-          questoes={nQuestoes} erros={erros} aoArea={escolherArea} aoLimpar={limpar} aoLista={()=>{definirVista("lista");window.setTimeout(irResultados,60)}}/>
+          questoes={nQuestoes} erros={erros} aoArea={escolherArea} aoLimpar={limpar} aoLista={()=>{definirVista("lista");window.setTimeout(irResultados,60)}} aoAbrir={abrirFicha}/>
       :filtrados.length>0&&<Lista filtrados={filtrados} agrupar={ordem==="area"&&!palavras.length} leitura={leitura} questoes={nQuestoes} favoritos={est.favoritos}
           grifos={new Map(indexados.map(x=>[x.l.id,x.grifos]))} aoAbrir={abrirFicha}/>}
 

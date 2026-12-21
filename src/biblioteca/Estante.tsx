@@ -16,11 +16,11 @@ export function Capa({livro,leitura,mini=false,favorito=false}:{livro:Livro;leit
   const estado=estadoDe(leitura),pct=pctDe(leitura),arte=arteDaCapa(livro.slug);
   // Palavra comprida (hidroeletrolíticos, neuropsicomotor) não pode quebrar no meio: a letra diminui.
   const longa=Math.max(...livro.titulo.split(/[\s-]+/).map(p=>p.length));
-  return <span className={"bbc-capa"+(mini?" bbc-capa--mini":"")+(arte?" bbc-capa--arte":"")} style={{"--capa":livro.cor} as CSSProperties} aria-hidden="true">
+  return <span className={"bbc-capa bbc-capa--"+estado+(mini?" bbc-capa--mini":"")+(arte?" bbc-capa--arte":"")} style={{"--capa":livro.cor} as CSSProperties} aria-hidden="true">
     <span className="bbc-capa__area">{livro.area}</span>
     {arte?<img className="bbc-capa__arte" src={arte} alt="" loading="lazy" decoding="async"/>
-      :!mini&&<span className="bbc-capa__num">{livro.volume}</span>}
-    <span className={"bbc-capa__titulo"+(longa>=16?" bbc-capa__titulo--p":longa>=12?" bbc-capa__titulo--m":"")} lang="pt-BR">{livro.titulo}</span>
+      :<span className="bbc-capa__num">{livro.volume}</span>}
+    {!mini&&<span className="bbc-capa__titulo" lang="pt-BR" style={{fontSize:Math.min(arte?13:15.5,148/longa).toFixed(1)+"cqw"}}>{livro.titulo}</span>}
     {!mini&&<span className="bbc-capa__pe">Resumo do TEP</span>}
     {!mini&&favorito&&<span className="bbc-capa__fav"><Star size={13} fill="currentColor"/></span>}
     {!mini&&estado==="concluido"&&<span className="bbc-capa__lido"><Check size={14} strokeWidth={3}/></span>}
@@ -32,15 +32,15 @@ export type PropsCatalogo={
   livros:Livro[];filtrados:Livro[];ativos:boolean;area:string;busca:string;
   leituraDe:(l:Livro)=>Leitura|undefined;favoritos:string[];
   questoes:(l:Livro)=>number;erros:{livro:Livro;cobre:number}[];
-  aoArea:(a:string)=>void;aoLimpar:()=>void;aoLista:()=>void;
+  aoArea:(a:string)=>void;aoLimpar:()=>void;aoLista:()=>void;aoAbrir:(l:Livro)=>void;
 };
 
-export function Catalogo({livros,filtrados,ativos,area,busca,leituraDe,favoritos,questoes,erros,aoArea,aoLimpar,aoLista}:PropsCatalogo){
+export function Catalogo({livros,filtrados,ativos,area,busca,leituraDe,favoritos,questoes,erros,aoArea,aoLimpar,aoLista,aoAbrir}:PropsCatalogo){
   const continuar=useMemo(()=>livros.map(l=>({l,r:leituraDe(l)})).filter(x=>estadoDe(x.r)==="andamento")
     .sort((a,b)=>b.r!.em-a.r!.em).slice(0,12),[livros,leituraDe]);
   const cobrados=useMemo(()=>livros.filter(l=>questoes(l)>0).sort((a,b)=>questoes(b)-questoes(a)).slice(0,MAX_FILEIRA),[livros,questoes]);
   const areas=useMemo(()=>Object.keys(AREAS).map(nome=>({nome,itens:livros.filter(l=>l.area===nome)})).filter(a=>a.itens.length),[livros]);
-  const cartao=(l:Livro,extra?:string)=><CartaoResumo key={l.id} livro={l} leitura={leituraDe(l)} favorito={favoritos.includes(l.id)} questoes={questoes(l)} extra={extra}/>;
+  const cartao=(l:Livro,extra?:string)=><CartaoResumo key={l.id} livro={l} leitura={leituraDe(l)} favorito={favoritos.includes(l.id)} questoes={questoes(l)} extra={extra} aoAbrir={aoAbrir}/>;
   const plural=(n:number)=>n+(n===1?" resumo":" resumos");
   return <section className="bbc" id="bb-resultados" aria-label="Resumos">
     {continuar.length>0&&!ativos&&<Fileira titulo="Continuar lendo" apoio="Do parágrafo em que você parou." guia="continuar" largo>
@@ -101,9 +101,11 @@ function Fileira({titulo,apoio,aoVerTudo,guia,largo=false,children}:{titulo:stri
   </section>;
 }
 
-function CartaoResumo({livro,leitura,favorito,questoes,extra}:{livro:Livro;leitura?:Leitura;favorito:boolean;questoes:number;extra?:string}){
+/** Toque na capa abre a ficha do resumo (como no Orto); com Ctrl ou botão do meio, o link abre o leitor em outra aba. */
+function CartaoResumo({livro,leitura,favorito,questoes,extra,aoAbrir}:{livro:Livro;leitura?:Leitura;favorito:boolean;questoes:number;extra?:string;aoAbrir:(l:Livro)=>void}){
   const estado=estadoDe(leitura),pct=pctDe(leitura);
   return <a className={"bbc-cartao bbc-cartao--"+estado} href={urlResumo(livro.id)} data-cap={livro.id}
+    onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();aoAbrir(livro)}}
     aria-label={`${livro.titulo}, ${livro.area}, ${livro.minutos} minutos de leitura${questoes?`, ${questoes} questões do tema`:""}, ${estado==="andamento"?pct+"% lido":NOME_ESTADO[estado].toLowerCase()}${favorito?", favorito":""}`}>
     <Capa livro={livro} leitura={leitura} favorito={favorito}/>
     <span className="bbc-info">

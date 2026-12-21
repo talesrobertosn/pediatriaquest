@@ -108,7 +108,7 @@ export function Caderno({livros}:{livros:Livro[]}){
       {!itens.length&&<p className="bb-caderno__nada">Nenhum destaque com esses filtros.</p>}
       <ul className="bb-notas">{itens.map(i=><li key={i.marca.id} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
         <p className="bb-nota-item__onde"><a href={urlResumo(i.livro.id,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
-        <blockquote>{i.texto}</blockquote>
+        <blockquote><span>{i.texto}</span></blockquote>
         <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
         <p className="bb-nota-item__acoes">
           <button type="button" aria-pressed={!!i.marca.favorita} onClick={()=>mudar(i,{favorita:!i.marca.favorita})}><Star size={15} fill={i.marca.favorita?"currentColor":"none"}/> {i.marca.favorita?"Favorito":"Favoritar"}</button>
@@ -122,7 +122,7 @@ export function Caderno({livros}:{livros:Livro[]}){
       <div className="bb-revisao" role="dialog" aria-modal="true" aria-label="Revisar em sequência" data-cor={atual.marca.cor}
         onKeyDown={e=>{if(e.key==="Escape")revisar(-1);else if(e.key==="ArrowRight")revisar(Math.min(itens.length-1,revisao+1));else if(e.key==="ArrowLeft")revisar(Math.max(0,revisao-1))}}>
         <p className="bb-revisao__conta">{Math.min(revisao,itens.length-1)+1} de {itens.length} · {atual.livro.titulo} · {atual.secao}</p>
-        <blockquote>{atual.texto}</blockquote>
+        <blockquote><span>{atual.texto}</span></blockquote>
         {atual.marca.nota.trim()&&<p className="bb-revisao__nota">{atual.marca.nota}</p>}
         <div className="bb-revisao__acoes">
           <button type="button" className="bb-botao-linha" disabled={revisao<=0} onClick={()=>revisar(revisao-1)}><ChevronLeft size={16}/> Anterior</button>

@@ -87,8 +87,8 @@
 .lr-pagina .te-tabela th{font-weight:700;background:var(--lr-veu);color:var(--lr-texto)}
 .lr-pagina .te-tabela tr:last-child td{border-bottom:0}
 .lr-marcado::before{content:"";position:absolute;left:calc(-1*var(--lr-margem) + 2px);top:.2em;width:10px;height:1.5em;background:var(--lr-realce);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
-.lr-margem{position:absolute;top:0;right:calc(-1*var(--lr-margem) - 2px);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--lr-traco);background:var(--lr-cartao);color:var(--lr-realce)!important}
-@media(min-width:900px){.lr{--lr-margem:44px}.lr-margem{right:-40px;width:32px;height:32px}.lr-marcado::before{left:-26px;width:12px}}
+.lr-margem{position:absolute;top:.25em;right:calc(-1*var(--lr-margem));display:grid;place-items:center;width:20px;height:24px;padding:0;border-radius:8px;border:1px solid var(--lr-traco);background:var(--lr-cartao);color:var(--lr-realce)!important}
+@media(min-width:900px){.lr{--lr-margem:44px}.lr-margem{right:-40px;top:0;width:32px;height:32px}.lr-marcado::before{left:-26px;width:12px}}
 
 /* Grifos (pintados por cima do texto, sem alterá-lo) */
 ::highlight(ped-livro-amarelo){background-color:#ffe48c;color:#342638}
@@ -137,7 +137,7 @@
 @media(min-height:700px) and (min-width:700px){.lr[data-modo=paginas] .lr-pagina :is(.lr-capa,.lr-fim){break-inside:avoid}}
 .lr[data-modo=paginas] .lr-pagina p{orphans:2;widows:2}
 .lr[data-modo=paginas] .lr-fim{margin-top:20px}
-.lr[data-modo=paginas] .lr-margem{right:calc(-1*var(--lr-margem) + 4px)}
+.lr[data-modo=paginas] .lr-margem{right:calc(-1*var(--lr-margem) + 2px)}
 
 /* Modo concentração */
 .lr[data-foco] .lr-barra,.lr[data-foco] .lr-pe{display:none}
