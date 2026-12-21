@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig, type Plugin } from "vite";
+import { configurarConta } from "./src/treino/configConta";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import { readFileSync, existsSync } from "node:fs";
 
 // O motor filtra por texto e por tema. Um único pedido evita baixar dezenas de cadernos em sequência.
@@ -23,8 +24,13 @@ function acervo():Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), "VITE_SUPABASE_");
+  const conta = configurarConta(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY);
+  return {
+  define: { __CONTA_PED__: JSON.stringify(conta) },
   base: "./",
   plugins: [react(),acervo()],
   build: { outDir: "dist", sourcemap: false }
+  };
 });

@@ -12,6 +12,7 @@ import {chaveRitmo,duracao,lerPlano,type Plano} from "./ritmo";
 import type {Estado} from "./sessao/motor";
 import type {PainelProps,Questao} from "./tipos";
 import "./minha-pagina.css";
+import {Conta} from "./Conta";
 
 const dias=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function sessoesLocais(questoes:Questao[]) {
@@ -102,6 +103,7 @@ export function MinhaPagina({dados,questoes,iniciar}:PainelProps){
       <div>{reforco?<p>Para reforçar · <b>{reforco.nome}</b> ({reforco.erros} {reforco.erros===1?"erro":"erros"} em aberto)</p>:<a href="#/temas">Temas que mais caem <ChevronRight size={16}/></a>}
         {erros>0&&<a href="#/erros">Caderno de erros <ChevronRight size={16}/></a>}</div>
     </section>
+    <Conta/>
     <nav aria-label="Atalhos de estudo">{[["treinar","Treinar"],["cronograma","Cronograma"],["resumos","Resumos"],["favoritas","Favoritas"]].map(([rota,nome])=>
       <a key={rota} href={"#/"+rota}><Objeto id={rota}/>{nome}</a>)}</nav>
   </section>;
