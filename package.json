@@ -6,13 +6,24 @@
   "scripts": {
     "test": "vitest run && npm run test:contas",
     "test:contas": "node --import tsx --test terceiros/pediatric-calculators/lib/engine.test.ts",
-    "teste-local": "esbuild teste-local/entrada.ts --bundle --format=iife --target=es2020 --outfile=teste-local/ped.js"
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "typescript": "^5.6.3",
-    "vitest": "^4.0.16",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.0",
     "tsx": "^4.19.0",
-    "esbuild": "^0.28.0"
+    "typescript": "^5.6.3",
+    "vitest": "^4.0.16"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }
