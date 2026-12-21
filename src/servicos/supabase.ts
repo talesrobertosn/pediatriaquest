@@ -149,6 +149,8 @@ export async function chamarRpcConteudo<T>(nome: string, corpo: Record<string, u
 }
 
 export async function chamarRpcPublica<T>(nome: string, corpo: Record<string, unknown> = {}): Promise<T> {
+  // Sem servidor configurado, nenhum pedido sai: quem chama já trata a falha como "sem dado".
+  if (!url) throw new Error('Servidor não configurado.')
   const resposta = await buscarComPrazo(`${url}/rest/v1/rpc/${nome}`, {
     method: 'POST', headers: { apikey: chaveSupabase, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
   })
@@ -156,6 +158,7 @@ export async function chamarRpcPublica<T>(nome: string, corpo: Record<string, un
   return await resposta.json() as T
 }
 export async function chamarFuncaoPublica<T>(nome: string, corpo: Record<string, unknown>): Promise<T> {
+  if (!url) throw new Error('Servidor não configurado.')
   const resposta = await buscarComPrazo(`${url}/functions/v1/${nome}`, {
     method: 'POST', headers: { apikey: chaveSupabase, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
   }, 20_000)

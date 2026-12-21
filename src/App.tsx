@@ -20,6 +20,9 @@ import { ErroDePagina } from './componentes/ErroDePagina'
 import { ExigeConta } from './componentes/ExigeConta'
 import { ConviteDiario } from './componentes/ConviteDiario'
 import { AvisoCookies } from './componentes/AvisoCookies'
+import { ESPECIALIDADE, rotaDisponivel, temRecurso } from './especialidade'
+import { PortaoAcervo } from './ped/AcervoEmPreparo'
+import { InicioPed } from './ped/InicioPed'
 
 // Cada página é carregada apenas ao ser visitada. Além de reduzir o JavaScript
 // inicial, isso evita baixar o acervo completo para rotas administrativas,
@@ -31,7 +34,6 @@ const AvisoVideoNovo = lazy(() => import('./videoaulas/AvisoVideoNovo'))
 const ConviteAssinar = lazy(() => import('./convite/ConviteAssinar'))
 const CompletarPerfil = lazy(() => import('./componentes/CompletarPerfil'))
 
-const Inicio = lazy(() => carregadores.Inicio().then(({ Inicio }) => ({ default: Inicio })))
 const Treinar = lazy(() => carregadores.Treinar().then(({ Treinar }) => ({ default: Treinar })))
 const Sessao = lazy(() => carregadores.Sessao().then(({ Sessao }) => ({ default: Sessao })))
 const Resumo = lazy(() => carregadores.Resumo().then(({ Resumo }) => ({ default: Resumo })))
@@ -80,63 +82,70 @@ const AdminAssinaturas = lazy(() => carregadores.AdminAssinaturas().then(({ Admi
 
 const TITULOS: Record<string, string> = {
   // Igual ao <title> do index.html: o Google lê o título depois do JavaScript.
-  '/': 'Orto Questões (OrtoQuestões): banco de questões de ortopedia, TEOT e TARO',
-  '/treinar': 'Montar sessão | Orto Questões',
-  '/shorts': 'Shorts | Orto Questões',
-  '/sessao': 'Respondendo | Orto Questões',
-  '/resumo': 'Resumo da sessão | Orto Questões',
-  '/sobre': 'O projeto | Orto Questões (OrtoQuestões): questões de ortopedia comentadas',
-  '/projeto': 'O projeto | Orto Questões (OrtoQuestões): questões de ortopedia comentadas',
-  '/contato': 'Suporte e contato | Orto Questões',
-  '/conta': 'Minha conta | Orto Questões',
-  '/conta/assinatura': 'Dados da assinatura | Orto Questões',
-  '/dados': 'Seu desempenho | Orto Questões',
-  '/favoritas': 'Suas favoritas | Orto Questões',
-  '/bichos': 'Sala dos bichos | Orto Questões',
-  '/erros': 'Caderno de erros | Orto Questões',
-  '/progresso': 'Progresso dos comentários | Orto Questões',
-  '/revisao': 'Sua revisão | Orto Questões',
-  '/ranking': 'Ranking | Orto Questões',
-  '/conquistas': 'Conquistas | Orto Questões',
-  '/termos': 'Termos de Uso e Privacidade | Orto Questões',
-  '/condicoes-assinatura': 'Condições da assinatura | Orto Questões',
-  '/direitos-autorais': 'Direitos autorais e retirada de conteúdo | Orto Questões',
-  '/assinatura': 'Planos | Orto Questões',
-  '/admin': 'Painel do administrador | Orto Questões',
-  '/admin/assinaturas': 'Painel do administrador | Orto Questões',
-  '/entrar': 'Entrar ou criar conta | Orto Questões',
-  '/emails': 'E-mails de conquistas | Orto Questões',
-  '/simulado-nacional': 'Simulado Nacional | Orto Questões',
-  '/plano-de-estudo': 'Cronograma | Orto Questões',
-  '/cronograma': 'Cronograma | Orto Questões',
-  '/ligas': 'Liga da residência | Orto Questões',
-  '/indicar': 'Indique e ganhe | Orto Questões',
-  '/temas-que-mais-caem': 'Temas que mais caem | Orto Questões',
-  '/cronograma-mao': 'Cronograma de Cirurgia da Mão | Orto Questões',
-  '/resumos/frases': 'Frases que caem | Biblioteca | Orto Questões',
-  '/resumos': 'Biblioteca de resumos | Orto Questões',
-  '/flashcards': 'Flashcards | Orto Questões',
-  '/flashcards/desempenho': 'Desempenho nos flashcards | Orto Questões',
-  '/flashcards/cronograma': 'Cronograma de flashcards | Orto Questões',
-  '/flashcards/entrada': 'Torneio de Flashcards | Orto Questões',
-  '/flashcards/cripta': 'Torneio de Flashcards | Orto Questões',
-  '/flashcards/torre': 'Torre do Título | Orto Questões',
-  '/flashcards/biblioteca': 'Biblioteca de flashcards | Orto Questões',
-  '/atlas': 'Atlas Ortopédico 3D | Orto Questões',
-  '/ultrassom': 'Ultrassom | Orto Questões',
-  '/conectar-chatgpt': 'Conectar o ChatGPT | Orto Questões',
-  '/videos': 'Vídeos | Orto Questões',
-  '/classificacoes': 'Classificações em ortopedia | Orto Questões',
-  '/videos/coluna-toracolombar': 'Vídeo 01: fraturas da coluna toracolombar | Vídeos | Orto Questões',
+  '/': '',
+  '/treinar': 'Montar sessão',
+  '/shorts': 'Shorts',
+  '/sessao': 'Respondendo',
+  '/resumo': 'Resumo da sessão',
+  '/sobre': 'O projeto',
+  '/projeto': 'O projeto',
+  '/contato': 'Suporte e contato',
+  '/conta': 'Minha conta',
+  '/conta/assinatura': 'Dados da assinatura',
+  '/dados': 'Seu desempenho',
+  '/favoritas': 'Suas favoritas',
+  '/bichos': 'Sala dos bichos',
+  '/erros': 'Caderno de erros',
+  '/progresso': 'Progresso dos comentários',
+  '/revisao': 'Sua revisão',
+  '/ranking': 'Ranking',
+  '/conquistas': 'Conquistas',
+  '/termos': 'Termos de Uso e Privacidade',
+  '/condicoes-assinatura': 'Condições da assinatura',
+  '/direitos-autorais': 'Direitos autorais e retirada de conteúdo',
+  '/assinatura': 'Planos',
+  '/admin': 'Painel do administrador',
+  '/admin/assinaturas': 'Painel do administrador',
+  '/entrar': 'Entrar ou criar conta',
+  '/emails': 'E-mails de conquistas',
+  '/simulado-nacional': 'Simulado Nacional',
+  '/plano-de-estudo': 'Cronograma',
+  '/cronograma': 'Cronograma',
+  '/ligas': 'Liga da residência',
+  '/indicar': 'Indique e ganhe',
+  '/temas-que-mais-caem': 'Temas que mais caem',
+  '/resumos/frases': 'Frases que caem | Biblioteca',
+  '/resumos': 'Biblioteca de resumos',
+  '/flashcards': 'Flashcards',
+  '/flashcards/desempenho': 'Desempenho nos flashcards',
+  '/flashcards/cronograma': 'Cronograma de flashcards',
+  '/flashcards/entrada': 'Torneio de Flashcards',
+  '/flashcards/cripta': 'Torneio de Flashcards',
+  '/flashcards/torre': 'Torre do Título',
+  '/flashcards/biblioteca': 'Biblioteca de flashcards',
+  '/ultrassom': 'Ultrassom',
+  '/conectar-chatgpt': 'Conectar o ChatGPT',
+  '/videos': 'Vídeos',
+}
+
+/** O título da aba: "Página | Nome do site". A inicial e a página do projeto têm título próprio da especialidade. */
+function tituloDaRota(caminho: string): string | null {
+  if (caminho === '/') return ESPECIALIDADE.tituloInicio
+  if (caminho === '/sobre' || caminho === '/projeto') return `O projeto | ${SITE.nome}: ${ESPECIALIDADE.tituloProjeto}`
+  const titulo = TITULOS[caminho]
+  return titulo ? `${titulo} | ${SITE.nome}` : null
 }
 
 /** A página de uma rota (o App desenha a do site e, por cima, a do jogo). */
 function paginaDaRota(rota: Rota): ReactNode {
   const [primeiro, segundo] = rota.segmentos
+  // Recurso desligado nesta especialidade (especialidade/ped.ts): a rota não existe.
+  if (!rotaDisponivel(rota.caminho)) return <NaoEncontrada />
   let pagina: ReactNode
   switch (primeiro) {
     case undefined:
-      pagina = <Inicio />
+      // No Ped, a inicial própria; com acervo no ar, ela mesma chama a página herdada.
+      pagina = <InicioPed />
       break
     case 'treinar':
       // Sem `key` aqui: trocar a chave a cada filtro remonta a página inteira,
@@ -218,7 +227,7 @@ function paginaDaRota(rota: Rota): ReactNode {
       break
     case 'cronograma':
     case 'plano-de-estudo':
-      pagina = <div className="empilha-2"><TrocaCronograma atual="ortopedia" /><PlanoEstudo /></div>
+      pagina = <div className="empilha-2">{temRecurso('cronogramaMao') && <TrocaCronograma atual="ortopedia" />}<PlanoEstudo /></div>
       break
     // Cronograma de Cirurgia da Mão (27/10/2026): ingresso e título, cada um com o seu plano.
     case 'cronograma-mao':
@@ -288,12 +297,24 @@ function paginaDaRota(rota: Rota): ReactNode {
     pagina = <ExigeConta caminho={rota.caminho + (rota.consulta.toString() ? `?${rota.consulta}` : '')} sobre={ehJogo(rota) ? 'flashcards' : 'questoes'}>{pagina}</ExigeConta>
   }
 
+  // Páginas que só fazem sentido com questões no ar: sem acervo, o estado "em preparo" no lugar.
+  const nomeDaPagina = PAGINAS_DO_ACERVO[primeiro ?? '']
+  if (nomeDaPagina !== undefined) pagina = <PortaoAcervo pagina={nomeDaPagina}>{pagina}</PortaoAcervo>
+
   return pagina
+}
+
+/** Páginas que dependem do acervo, com o nome usado no estado vazio ("O cronograma abre junto com..."). */
+const PAGINAS_DO_ACERVO: Readonly<Record<string, string>> = {
+  treinar: 'O treino', sessao: 'O treino', resumo: 'O resumo da sessão', questao: 'A questão', revisao: 'A revisão',
+  favoritas: 'A lista de favoritas', erros: 'O caderno de erros', cronograma: 'O cronograma', 'plano-de-estudo': 'O cronograma',
+  dados: 'O desempenho', progresso: 'O progresso dos comentários', 'temas-que-mais-caem': 'A lista de temas que mais caem',
+  resumos: 'A biblioteca de resumos', resumao: 'A biblioteca de resumos', flashcards: 'Os flashcards', 'simulado-nacional': 'O simulado',
 }
 
 /** Rotas do jogo dos flashcards: abrem como pop-up por cima do site. */
 function ehJogo(rota: Rota) {
-  return ehRotaDoJogo(rota.segmentos)
+  return rotaDisponivel(rota.caminho) && ehRotaDoJogo(rota.segmentos)
 }
 
 export function App() {
@@ -308,11 +329,11 @@ export function App() {
 
   useEffect(() => {
     document.title =
-      TITULOS[rota.caminho] ??
+      tituloDaRota(rota.caminho) ??
       (primeiro === 'questao' && segundo
-        ? `Questão ${segundo} | Orto Questões`
+        ? `Questão ${segundo} | ${SITE.nome}`
         : primeiro === 'ultrassom' && segundo
-          ? 'Ultrassom | Orto Questões'
+          ? `Ultrassom | ${SITE.nome}`
           : primeiro === 'classificacoes' && segundo
             ? document.title
             : `${SITE.nome}`)
@@ -323,7 +344,7 @@ export function App() {
   // sem conta, o convite para criar a conta aparece na própria página, não num pop-up por baixo do site
   const barrado = jogo && EXIGIR_CONTA_PARA_QUESTOES && contasDisponiveis && !sessao
   // Atlas 3D e ultrassom: pop-ups por cima da última página do site.
-  const atlas = primeiro === 'atlas' || (primeiro === 'ultrassom' && !!segundo)
+  const atlas = rotaDisponivel(rota.caminho) && (primeiro === 'atlas' || (primeiro === 'ultrassom' && !!segundo))
   const popup = (jogo && !barrado) || atlas
   // fora do jogo, a página atual vira o fundo do pop-up; dentro dele, o fundo é a última página do site
   const textoRota = rota.caminho + (rota.consulta.toString() ? `?${rota.consulta}` : '')
@@ -388,14 +409,14 @@ export function App() {
       {/* Na página inicial, o convite do Instagram fecha a galeria (ConviteInstagram em inicio/jornada). */}
       {!['sessao', 'resumo', 'questao', 'admin', 'shorts'].includes(primeiroFundo ?? '') && <Rodape comInstagram={primeiroFundo === 'projeto' || primeiroFundo === 'sobre'} />}
       {/* Bolinha do ChatGPT (docs/chatgpt/BOLINHA.md): na rota de verdade, também por cima do fundo da sessão. */}
-      {sessao && <Suspense fallback={null}><BolinhaChatGPT primeiro={primeiro} /></Suspense>}
-      <ConviteDiario caminho={rota.caminho} />
+      {sessao && temRecurso('chatgpt') && <Suspense fallback={null}><BolinhaChatGPT primeiro={primeiro} /></Suspense>}
+      {temRecurso('indicacao') && <ConviteDiario caminho={rota.caminho} />}
       <AvisoCookies />
       <HospedeConfirmacao />
-      {encontrosProntos && <Suspense fallback={null}>{sessao && <AvisosConquistas />}<ConquistasDoDia /></Suspense>}
-      {encontrosProntos && <Suspense fallback={null}><ConviteAssinar caminho={rota.caminho} /></Suspense>}
+      {encontrosProntos && <Suspense fallback={null}>{sessao && temRecurso('conquistas') && <AvisosConquistas />}{temRecurso('eventosSazonais') && <ConquistasDoDia />}</Suspense>}
+      {encontrosProntos && temRecurso('planos') && <Suspense fallback={null}><ConviteAssinar caminho={rota.caminho} /></Suspense>}
       {/* O "Avise-me" dos vídeos: avisa quando sai o vídeo pedido (01/12/2026). */}
-      {encontrosProntos && sessao && <Suspense fallback={null}><AvisoVideoNovo caminho={rota.caminho} /></Suspense>}
+      {encontrosProntos && sessao && temRecurso('videoaulas') && <Suspense fallback={null}><AvisoVideoNovo caminho={rota.caminho} /></Suspense>}
     </div>
   )
 }
