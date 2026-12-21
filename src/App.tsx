@@ -76,6 +76,8 @@ const Videoaulas = lazy(() => carregadores.Videoaulas().then(({ Videoaulas }) =>
 const Classificacoes = lazy(() => carregadores.Classificacoes().then(({ Classificacoes }) => ({ default: Classificacoes })))
 const Atlas3D = lazy(() => carregadores.Atlas3D().then(({ Atlas }) => ({ default: Atlas })))
 const Ultrassom = lazy(() => carregadores.Ultrassom().then(({ Ultrassom }) => ({ default: Ultrassom })))
+// Calculadoras do Ped (src/ferramentas): o registro do nucleo/ e os motores só descem ao abrir a seção.
+const Calculadoras = lazy(() => import('./ferramentas/Calculadoras').then(({ Calculadoras }) => ({ default: Calculadoras })))
 const UltrassomHub = lazy(() => carregadores.UltrassomHub().then(({ UltrassomHub }) => ({ default: UltrassomHub })))
 const BolinhaChatGPT = lazy(() => import('./componentes/BolinhaChatGPT').then(({ BolinhaChatGPT }) => ({ default: BolinhaChatGPT })))
 const ConectarChatGPT = lazy(() => carregadores.ConectarChatGPT().then(({ ConectarChatGPT }) => ({ default: ConectarChatGPT })))
@@ -127,6 +129,7 @@ const TITULOS: Record<string, string> = {
   '/ultrassom': 'Ultrassom',
   '/conectar-chatgpt': 'Conectar o ChatGPT',
   '/videos': 'Vídeos',
+  '/calculadoras': 'Calculadoras',
 }
 
 /** O título da aba: "Página | Nome do site". A inicial e a página do projeto têm título próprio da especialidade. */
@@ -282,6 +285,9 @@ function paginaDaRota(rota: Rota): ReactNode {
     // Ped Questões no ChatGPT (11/12/2026): consentimento do login do app (docs/chatgpt/BRAINSTORM.md).
     case 'conectar-chatgpt':
       pagina = <ConectarChatGPT consulta={rota.consulta} />
+      break
+    case 'calculadoras':
+      pagina = <Calculadoras segmentos={rota.segmentos} />
       break
     case 'ultrassom':
       pagina = segundo

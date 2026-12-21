@@ -22,6 +22,7 @@ const ESTUDAR = [
 /** Recursos do assinante: o cronograma em primeiro, porque é o que mais ajuda quem está perto da prova. */
 const ASSINANTE = [
   ['/cronograma', 'Cronograma'],
+  ['/calculadoras', 'Calculadoras'],
   ['/temas-que-mais-caem', 'Temas que mais caem'],
   ['/resumos', 'Resumos'],
   ['/simulado-nacional', 'Simulado Nacional'],

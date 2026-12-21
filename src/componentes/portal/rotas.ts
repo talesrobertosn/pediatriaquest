@@ -52,6 +52,8 @@ const TODOS_OS_GRUPOS: Grupo[] = [
       // Ultrassom (04/12/2026): a página de entrada é aberta a todos; o simulador é do assinante (o cadeado avisa).
       { destino: '/ultrassom', rotulo: 'Ultrassom', texto: 'Deslize o transdutor e veja o corte ao vivo.', icone: 'ultrassom', assinante: true, novo: 'Novo', chaves: 'ultrassom ultrassonografia ecografia eco usg sonoanatomia transdutor doppler infiltracao bloqueio agulha manguito tendao graf fast obstetricia' },
       { destino: '/cronograma-mao', rotulo: 'Cronograma da Mão', texto: 'Prepare-se para ingresso e título em Cirurgia da Mão.', icone: 'cronograma-mao', assinante: true, chaves: 'cirurgia da mao plano estudo sbcm simao ingresso titulo residencia data da prova' },
+      // Calculadoras do Ped (21/12/2026): em teste até a revisão da pediatra; o aviso fica na própria página.
+      { destino: '/calculadoras', rotulo: 'Calculadoras', texto: 'Escores, regras e contas do plantão.', icone: 'temas', novo: 'Em teste', chaves: 'calculadora calculadoras escore conta apgar holliday segar hidratacao imc superficie corporal pecarn westley silverman phoenix sepse pressao arterial crescimento peso estatura glicose tig' },
       { destino: '/temas-que-mais-caem', rotulo: 'Temas que mais caem', texto: 'Veja os assuntos mais cobrados por prova.', icone: 'temas', assinante: true, chaves: 'incidencia mais cobrado o que cai assuntos prova' },
       { destino: '/flashcards/cripta', rotulo: 'Torneio de Flashcards', texto: 'Aprenda com flashcards em formato de jogo.', icone: 'torneio', chaves: 'cripta jogo cartas torneio' },
       // Blog (Tales, 09/11/2026): páginas estáticas em public/blog/, abertas a todos e no sitemap.

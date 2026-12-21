@@ -85,5 +85,7 @@ export const PED: Especialidade = {
     admin: false,
     // Os personagens do Ped (Pepê, Gigi, Tatá) chegam depois; até lá, nenhuma arte do Orto aparece.
     artePixel: false,
+    // Calculadoras (nucleo/): no ar em versão de teste, com aviso fixo, até a revisão da pediatra.
+    calculadoras: true,
   },
 }

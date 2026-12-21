@@ -48,6 +48,8 @@ export type Recurso =
   | 'paginasEstaticas'
   /** Arte em pixel do Orto (public/pixel, public/mascote): cenários, bichos e ícones do menu. */
   | 'artePixel'
+  /** Calculadoras do Ped (#/calculadoras): escores, regras e contas do nucleo/. */
+  | 'calculadoras'
 
 /** Uma categoria de prova do acervo (campo `ar` do índice; `base` é a que entra no treino padrão). */
 export interface ProvaDaEspecialidade {

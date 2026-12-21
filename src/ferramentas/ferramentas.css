@@ -1,0 +1,78 @@
+/* Calculadoras do Ped (src/ferramentas). Usa os tokens da especialidade (especialidade/tokens-ped.css). */
+
+.ferr-pagina { display: grid; gap: var(--e-5); padding-block: var(--e-5); }
+.ferr-pagina--estreita { max-width: 46rem; }
+
+/* Aviso de versão de teste: fica preso logo abaixo do cabeçalho enquanto a página rola. */
+.ferr-aviso-teste {
+  position: sticky;
+  top: calc(var(--altura-cabecalho) + var(--e-2));
+  z-index: 2;
+  margin: 0;
+  padding: var(--e-3) var(--e-4);
+  background: var(--ped-sol);
+  color: #3b2a3a;
+  border: 2px solid #3b2a3a;
+  border-radius: var(--raio-2);
+  box-shadow: 0 3px 0 #3b2a3a;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.ferr-cabeca { display: grid; gap: var(--e-2); }
+.ferr-cabeca h1 { margin: 0; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); line-height: 1.1; color: var(--ped-texto); text-wrap: balance; }
+.ferr-cabeca p { margin: 0; max-width: 60ch; color: var(--ped-texto-2); font-size: 1.0625rem; }
+.ferr-cabeca small { color: var(--ped-texto-2); font-size: 0.875rem; }
+.ferr-migalha a { color: var(--ped-marca-texto); font-weight: 600; }
+
+.ferr-grupo h2, .ferr-detalhes h2, .ferr-resultado h2 { margin: 0 0 var(--e-3); font-size: 1.25rem; color: var(--ped-texto); }
+.ferr-grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.ferr-cartao {
+  display: grid; gap: var(--e-1); height: 100%; align-content: start;
+  padding: var(--e-4);
+  background: var(--ped-cartao);
+  border: 1px solid var(--ped-traco);
+  border-radius: var(--raio-2);
+  box-shadow: var(--ped-sombra-1);
+  color: var(--ped-texto);
+  text-decoration: none;
+}
+.ferr-cartao:hover { border-color: var(--ped-marca-forte); }
+.ferr-cartao strong { font-family: var(--fonte-titulo); font-size: 1.125rem; line-height: 1.25; }
+.ferr-cartao span { color: var(--ped-texto-2); font-size: 0.9375rem; }
+.ferr-cartao small { color: var(--ped-marca-texto); font-size: 0.8125rem; font-weight: 600; }
+.ferr-creditos p, .ferr-creditos ul { margin: 0 0 var(--e-2); color: var(--ped-texto-2); font-size: 0.9375rem; max-width: 70ch; }
+.ferr-creditos ul { padding-left: 1.2rem; }
+
+.ferr-busca { max-width: 28rem; }
+.ferr-campo { display: grid; gap: 0.375rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.ferr-campo label, .ferr-campo legend { padding: 0; font-size: 0.9375rem; font-weight: 600; color: var(--ped-texto); }
+.ferr-campo--simnao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4); }
+.ferr-campo--simnao legend { float: left; flex: 1 1 14rem; }
+.ferr-ajuda { margin: 0; flex-basis: 100%; color: var(--ped-texto-2); font-size: 0.8125rem; }
+.ferr-erro { margin: 0; color: var(--erro-texto); font-size: 0.875rem; font-weight: 600; }
+.ferr-simnao { display: inline-flex; gap: var(--e-2); }
+.ferr-simnao button {
+  min-width: 4.5rem; min-height: var(--toque); padding: 0 1rem;
+  background: var(--ped-cartao); color: var(--ped-texto);
+  border: 1px solid var(--traco-forte); border-radius: var(--raio-pilula);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.ferr-simnao button[aria-pressed="true"] { background: var(--ped-marca-veu); border: var(--contorno); }
+
+.ferr-ferramenta { display: grid; gap: var(--e-5); }
+.ferr-form { display: grid; gap: var(--e-4); padding: var(--e-5); background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: var(--raio-3); box-shadow: var(--ped-sombra-1); }
+.ferr-resultado { padding: var(--e-5); background: var(--ped-cartao-2); border: 1px solid var(--ped-traco); border-radius: var(--raio-3); color: var(--ped-texto-2); }
+.ferr-resultado--pronto { background: var(--ped-marca-veu); border: var(--contorno); color: var(--ped-texto); }
+.ferr-resultado p { margin: 0 0 var(--e-2); }
+.ferr-resultado ul { margin: 0; padding-left: 1.2rem; }
+.ferr-linhas { margin: 0 0 var(--e-3); display: grid; gap: var(--e-2); }
+.ferr-linhas div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-1) var(--e-4); }
+.ferr-linhas dt { font-size: 0.9375rem; }
+.ferr-linhas dd { margin: 0; font-family: var(--fonte-titulo); font-size: 1.5rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ferr-linhas dd small { font-family: var(--fonte-texto); font-size: 0.875rem; font-weight: 600; }
+.ferr-interpretacao { font-weight: 600; }
+
+.ferr-detalhes h2 { margin-top: var(--e-4); font-size: 1.0625rem; }
+.ferr-detalhes h2:first-child { margin-top: 0; }
+.ferr-detalhes p { margin: 0; color: var(--ped-texto-2); max-width: 70ch; }

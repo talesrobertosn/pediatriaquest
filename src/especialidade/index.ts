@@ -36,6 +36,7 @@ const RECURSO_DA_ROTA: Readonly<Record<string, Recurso>> = {
   'condicoes-assinatura': 'planos',
   admin: 'admin',
   emails: 'admin',
+  calculadoras: 'calculadoras',
 }
 
 export function rotaDisponivel(destino: string): boolean {
