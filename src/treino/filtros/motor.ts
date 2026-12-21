@@ -1,5 +1,7 @@
 import {registros} from "../historico";
-import {dominada,revisarHoje} from "../../estado/revisao";
+import {idsRevisaoHoje} from "../../estado/planoRevisao";
+import {lerPlano} from "../ritmo";
+import {dominada} from "../../estado/revisao";
 import type {Dados, Modo, Questao} from "../tipos";
 
 export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas"};
@@ -15,13 +17,14 @@ export const normalizar = (s:string) => s.normalize("NFD").replace(/[\u0300-\u03
 export const caminho = (q:Questao) => [q.tema,q.subtema].join("/");
 export function indexar(questoes:Questao[], dados:Dados) {
   const ultima=registros(dados);
+  const fila=idsRevisaoHoje(ultima,lerPlano());
   const favoritas = new Set(dados.favoritas);
   return questoes.map(q=>{
     const t=ultima[q.id];
     return {q,tema:caminho(q),texto:normalizar([q.prova.nome,q.id,q.tema,q.subtema,q.area,q.enunciado,...(q.alternativas??[])].join(" ")),
       dificuldade:t?.c===false || t?.confianca==="chute" ? "alta" : t?.c===true ? (t.confianca==="duvida"?"media":"baixa") : "",
       todas:true,novas:!t,erradas:t?.c===false,certas:t?.c===true,
-      revisarHoje:revisarHoje(t),dominadas:dominada(t),incertas:t?.confianca==="chute"||t?.confianca==="duvida",
+      revisarHoje:fila.has(q.id),dominadas:dominada(t),incertas:t?.confianca==="chute"||t?.confianca==="duvida",
       favoritas:favoritas.has(q.id),notas:!!dados.notas[q.id]?.trim()};
   });
 }

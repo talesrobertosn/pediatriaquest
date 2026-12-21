@@ -1,0 +1,126 @@
+import { useCallback, useEffect, useState } from 'react'
+import { atualizar, correndo, estadoInicial, iniciar, pausar, reiniciar, trocarRitmo, validar, type EstadoPomodoro, type FasePomodoro } from './pomodoro'
+
+const CHAVE_PREFERENCIAS = 'ped:sessao:preferencias:v2'
+const CHAVE_POMODORO = 'ped:sessao:pomodoro:v1'
+
+function lerJson(chave: string): unknown {
+  try { return JSON.parse(localStorage.getItem(chave) ?? 'null') } catch { return null }
+}
+function gravarJson(chave: string, valor: unknown) {
+  try { localStorage.setItem(chave, JSON.stringify(valor)) } catch { /* sem armazenamento: vale só nesta visita */ }
+}
+
+export const opcoes = {
+  mapa: "Mapa ao lado no computador",
+  placar: "Placar de acertos no treino",
+  atalhos: "Atalhos ao lado",
+  dicasTeclado: "Dicas de teclado abaixo das alternativas",
+  pomodoro: "Pomodoro de foco e pausa",
+  somPomodoro: "Som ao fim de cada fase",
+  leitura: "Ocultar alternativas ao ler o comentário",
+  etiquetas: "Mostrar temas no treino",
+  etiquetasSimulado: "Mostrar temas no simulado"
+};
+type Opcao = keyof typeof opcoes;
+const padrao:Record<Opcao,boolean> = {mapa:false,placar:false,atalhos:false,dicasTeclado:false,
+  pomodoro:false,somPomodoro:true,leitura:false,etiquetas:true,etiquetasSimulado:false};
+
+export function usarPreferenciasSessao(){
+  const [prefs,definir]=useState(()=>{
+    const salvo=lerJson(CHAVE_PREFERENCIAS) as Partial<typeof padrao & {fonte:number}> | null;
+    const inicio={...padrao,fonte:100};
+    for (const k of Object.keys(padrao) as Opcao[]) {
+      const v=salvo?.[k];
+      if (typeof v==="boolean") inicio[k]=v;
+    }
+    if (typeof salvo?.fonte==="number" && salvo.fonte>=90 && salvo.fonte<=150) inicio.fonte=salvo.fonte;
+    return inicio;
+  });
+  function alterar(mudanca:Partial<typeof prefs>){
+    const novo={...prefs,...mudanca};
+    definir(novo);
+    gravarJson(CHAVE_PREFERENCIAS,novo);
+  }
+  return {prefs, alternar:(k:Opcao)=>alterar({[k]:!prefs[k]}), ajustar:(fonte:number)=>alterar({fonte})};
+}
+/** Som curto de fim de fase: duas notas suaves. Sem áudio no aparelho, só o aviso escrito. */
+function tocarAviso(fase: FasePomodoro) {
+  try {
+    const Contexto = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!Contexto) return
+    const audio = new Contexto()
+    const notas = fase === 'foco' ? [660, 880] : [880, 660]
+    notas.forEach((frequencia, i) => {
+      const osc = audio.createOscillator()
+      const volume = audio.createGain()
+      const inicio = audio.currentTime + i * 0.22
+      osc.type = 'sine'
+      osc.frequency.value = frequencia
+      volume.gain.setValueAtTime(0.0001, inicio)
+      volume.gain.exponentialRampToValueAtTime(0.18, inicio + 0.02)
+      volume.gain.exponentialRampToValueAtTime(0.0001, inicio + 0.2)
+      osc.connect(volume).connect(audio.destination)
+      osc.start(inicio)
+      osc.stop(inicio + 0.22)
+    })
+    window.setTimeout(() => void audio.close().catch(() => {}), 800)
+  } catch { /* sem áudio */ }
+}
+
+/** O relógio do Pomodoro da sessão. Um só por página (Sessao), passado às duas vistas. */
+export function usarPomodoro(ligado: boolean, som: boolean) {
+  const [estado, definirEstado] = useState<EstadoPomodoro>(() => validar(lerJson(CHAVE_POMODORO)) ?? estadoInicial())
+  const [agora, definirAgora] = useState(() => Date.now())
+  const [aviso, definirAviso] = useState<string | null>(null)
+
+  const mudar = useCallback((fazer: (e: EstadoPomodoro, agora: number) => EstadoPomodoro) => {
+    definirEstado((atual) => {
+      const novo = fazer(atual, Date.now())
+      gravarJson(CHAVE_POMODORO, novo)
+      return novo
+    })
+    definirAgora(Date.now())
+  }, [])
+
+  // Esconder o Pomodoro também o pausa: escondido, ninguém veria o fim da fase nem ouviria o aviso.
+  useEffect(() => {
+    if (!ligado && correndo(estado)) mudar(pausar)
+  }, [ligado, estado, mudar])
+
+  useEffect(() => {
+    if (!ligado || !correndo(estado)) return
+    const passo = () => {
+      const instante = Date.now()
+      definirAgora(instante)
+      const { estado: novo, terminou } = atualizar(estado, instante)
+      if (terminou) {
+        gravarJson(CHAVE_POMODORO, novo)
+        definirEstado(novo)
+        definirAviso(terminou === 'foco' ? 'Foco concluído. Hora da pausa.' : 'Pausa encerrada. Quando quiser, comece o próximo foco.')
+        if (som) tocarAviso(terminou)
+      }
+    }
+    passo()
+    const id = window.setInterval(passo, 1000)
+    return () => window.clearInterval(id)
+  }, [ligado, som, estado])
+
+  useEffect(() => {
+    if (!aviso) return
+    const id = window.setTimeout(() => definirAviso(null), 8000)
+    return () => window.clearTimeout(id)
+  }, [aviso])
+
+  return {
+    estado,
+    agora,
+    aviso,
+    iniciar: () => { definirAviso(null); mudar(iniciar) },
+    pausar: () => mudar(pausar),
+    reiniciar: () => { definirAviso(null); mudar((e) => reiniciar(e)) },
+    trocarRitmo: (foco: number, pausa: number) => mudar((e) => trocarRitmo(e, foco, pausa)),
+  }
+}
+
+export type ControlePomodoro = ReturnType<typeof usarPomodoro>

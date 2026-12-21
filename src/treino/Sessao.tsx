@@ -5,6 +5,8 @@ import { Personagem } from "../componentes/Personagem";
 import { Janela } from "./sessao/Leitura";
 import { Cartao } from "./sessao/Questao";
 import { abrir, confirmar, cronometrar, estadoItem, formatar, type Estado, type Item } from "./sessao/motor";
+import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
+import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import "./sessao.css";
 
 type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa";
@@ -27,9 +29,12 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const [erro, falhou] = useState(false);
   const [modal, exibir] = useState<Modal | null>(null);
   const [revisando, revisar] = useState(false);
-  const [leitura, ler] = useState(false);
-  const [etiquetas, mostrar] = useState(modo==="treino");
-  const [fonte, ajustar] = useState(100);
+  const {prefs,alternar,ajustar} = usarPreferenciasSessao();
+  const {leitura,fonte}=prefs;
+  const temas=modo==="simulado"?"etiquetasSimulado":"etiquetas";
+  const etiquetas=prefs[temas];
+  const pomo=usarPomodoro(prefs.pomodoro&&!estado.fim&&!estado.pausada,prefs.somPomodoro);
+  const ativo=correndo(pomo.estado);
   const toque = useRef<{x:number;y:number}>();
   const topo = useRef<HTMLHeadingElement>(null);
   const {pos,itens,fim,pausada,limite} = estado;
@@ -136,8 +141,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       else if (k==="m") exibir("Mapa");
       else if (k==="f") favoritar(q.id);
       else if (k==="r") trocar({revisar:!item.revisar});
-      else if (k==="e") mostrar(!etiquetas);
-      else if (k==="l") ler(!leitura);
+      else if (k==="e") alternar(temas);
+      else if (k==="l") alternar("leitura");
       else if (k==="?") exibir("Atalhos");
       else if (["s","d","c"].includes(k) && !corrigir) trocar({confianca:k==="s"?"seguro":k==="d"?"duvida":"chute"});
       else return;
@@ -175,7 +180,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const retomar=()=>pausada?pausar():exibir(null);
   return <section className="ped-sessao">
     <div className="ped-linha ped-barra">
-      <button onClick={()=>{ if (!fim && !simulado) gravar({...cronometrar(estado,q,Date.now()),pausada:true}); sair(); }}><ArrowLeft/>Sair</button>
+      <button onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...cronometrar(estado,q,Date.now()),pausada:true}); sair(); }}><ArrowLeft/>Sair</button>
       <h1 ref={topo} tabIndex={-1}>{fim?"Revisão":simulado?"Simulado":"Treino"} · {pos+1} de {total}</h1>
       <span className="ped-tempo" role="timer"><Clock/>{formatar(limite&&!fim ? limite-duracao : duracao)}</span>
       {!fim && <button aria-label="Pausar sessão" title="Pausar" onClick={pausar}><Pause/></button>}
@@ -183,6 +188,17 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       <button onClick={()=>exibir("Mapa")}><Grid3X3/>Mapa</button>
     </div>
     <progress max={total} value={feitas} aria-label="Questões respondidas"/>
+    {prefs.pomodoro&&!fim&&<div className="ped-pomodoro ped-linha">
+      <strong role="timer">{pomo.estado.fase==="foco"?"Foco":"Pausa"} · {formatarRelogio(restante(pomo.estado,pomo.agora))}</strong>
+      <button onClick={ativo?pomo.pausar:pomo.iniciar} aria-label={ativo?"Pausar Pomodoro":"Iniciar Pomodoro"}>{ativo?<Pause/>:<Play/>}</button>
+      <button onClick={pomo.reiniciar}>Reiniciar fase</button>
+      <select aria-label="Minutos de foco e pausa" value={pomo.estado.minutosFoco} onChange={e=>{
+        const r=RITMOS.find(v=>v.foco===+e.target.value);
+        if(r) pomo.trocarRitmo(r.foco,r.pausa);
+      }}>{RITMOS.map(r=><option key={r.foco} value={r.foco}>{r.foco} + {r.pausa} min</option>)}</select>
+      <span>Ciclos completos · {pomo.estado.ciclos}</span>
+      <strong role="status">{pomo.aviso}</strong>
+    </div>}
     {erro && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
     <div className="ped-paineis">
       <div style={{fontSize:fonte+"%"}}
@@ -195,6 +211,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
           if(Math.abs(a.x-b.clientX)>85 && Math.abs(a.y-b.clientY)<40) ir(pos+(a.x>b.clientX?1:-1));
         }}>
         <Cartao key={q.id} {...{q,item,dados,favoritar,anotar,trocar,escolher,riscar,corrigir,leitura,etiquetas}}/>
+        {prefs.dicasTeclado&&<small>1 a 5 para selecionar · Shift + número para riscar · ? para ver atalhos</small>}
         <div className="ped-linha ped-rodar">
           <button disabled={!pos} onClick={()=>ir(pos-1)}><ArrowLeft/>Anterior</button>
           {!simulado && !corrigir && <button className="ped-principal" disabled={!item.valor?.trim()} onClick={responder}>Confirmar resposta</button>}
@@ -203,8 +220,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       </div>
       <aside>
         <h2>{feitas} de {total} respondidas</h2>
-        <p>{simulado&&!fim?"Você pode mudar a resposta até a entrega.":avaliadas?acertos+" acertos em "+avaliadas+" corrigidas.":"Sem correção até o momento."}</p>
-        <div className="ped-lateral">{mapa}</div>
+        {(prefs.placar||simulado||fim)&&<p>{simulado&&!fim?"Você pode mudar a resposta até a entrega.":avaliadas?acertos+" acertos em "+avaliadas+" corrigidas.":"Sem correção até o momento."}</p>}
+        {prefs.mapa&&<div className="ped-lateral">{mapa}</div>}
+        {prefs.atalhos&&<div className="ped-lateral">{atalhos.map(([k,t])=><p key={k}><kbd>{k}</kbd> {t}</p>)}</div>}
         <button onClick={()=>exibir("Atalhos")}><Keyboard/>Atalhos</button>
         <button onClick={()=>fim?revisar(false):exibir("Encerrar sessão")}>{fim?"Resultado":"Encerrar sessão"}</button>
       </aside>
@@ -224,8 +242,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       {janela==="Atalhos" && atalhos.map(([k,t])=><p key={k}><kbd>{k}</kbd> {t}</p>)}
       {janela==="Preferências" && <div className="ped-ajustes">
         <label>Tamanho do texto · {fonte}% <input type="range" min={90} max={150} step={10} value={fonte} onChange={e=>ajustar(+e.target.value)}/></label>
-        <label><input type="checkbox" checked={etiquetas} onChange={()=>mostrar(!etiquetas)}/> Mostrar temas</label>
-        <label><input type="checkbox" checked={leitura} onChange={()=>ler(!leitura)}/> Ocultar alternativas ao ler o comentário</label>
+        {(Object.keys(opcoes) as (keyof typeof opcoes)[]).map(k=>{
+          if(k==="somPomodoro"&&!prefs.pomodoro) return null;
+          return <label key={k}><input type="checkbox" checked={prefs[k]} onChange={()=>alternar(k)}/> {opcoes[k]}</label>;
+        })}
         {simulado&&!fim&&<label>Tempo total do simulado <select value={limite} onChange={e=>gravar({...estado,limite:+e.target.value})}>
           <option value={0}>Sem limite</option>
           {[15,30,60,90,120,180,240].map(m=><option key={m} disabled={m*60000<=duracao} value={m*60000}>{m} minutos</option>)}

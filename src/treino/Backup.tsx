@@ -11,7 +11,7 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   if(!b.favoritas.every(valido) || Object.entries(b.notas).some(([id,v])=>!valido(id)||typeof v!=="string")) throw Error();
   const historico=b.historico.map((t:Tentativa)=>{
     if(!valido(t.id)|| !Number.isSafeInteger(t.data) || t.data<1 || t.data>Date.now()+86400000 ||
-       typeof t.resposta!=="string" || !Number.isFinite(t.segundos) || t.segundos<0 ||
+       typeof t.resposta!=="string" || !t.resposta.trim() || !Number.isFinite(t.segundos) || t.segundos<0 ||
        !["treino","simulado"].includes(t.modo) || (t.confianca!==undefined && !["seguro","chute","duvida"].includes(t.confianca))) throw Error();
     const q=mapa.get(t.id)!;
     if(q.prova.tipo!=="discursiva" && !(q.letras??"ABCDE".slice(0,q.alternativas?.length)).split("").includes(t.resposta)) throw Error();
@@ -37,7 +37,7 @@ export function Backup({dados,mapa,salvar}:{dados:Dados;mapa:Map<string,Questao>
   }
   function unir(){
     if(!previa)return;
-    salvar(d=>({...acrescentar(d,previa.historico),favoritas:[...new Set([...d.favoritas,...previa.favoritas])],notas:{...previa.notas,...d.notas}}));
+    salvar(d=>({...acrescentar({...d,historico:previa.historico},d.historico),favoritas:[...new Set([...d.favoritas,...previa.favoritas])],notas:{...previa.notas,...d.notas}}));
     conferir(undefined);
   }
   return <details className="bloco">

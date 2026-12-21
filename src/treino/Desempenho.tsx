@@ -152,7 +152,7 @@ function Caderno({itens,hoje,fila,comecar,props}:{
     {rev&&<Agenda {...{itens,hoje,comecar}}/>}
     <div className="ds-filtros">{opcoes.map((op,i)=><button key={op} aria-pressed={atual===i} onClick={()=>{trocar(op);limpar()}}>
       {op} · {listas[i].length}</button>)}</div>
-    <p>{rev?["Os erros voltam na hora. Os acertos voltam em intervalos cada vez maiores.","Questões agendadas para depois. O horário de retorno depende da última resposta.","Questões que já passaram por todas as etapas da revisão."][atual]:
+    <p>{rev?["Os erros têm prioridade. A fila respeita o limite diário e as folgas do cronograma.","Questões agendadas para depois. O retorno depende da sua confiança e do ritmo de estudo.","Questões que já passaram por todas as etapas da revisão."][atual]:
       erros?["A última resposta corrigida foi um erro. Comece pelas questões que mais errou.","Você já acertou estas questões depois de errar.","Todas as questões que você já errou pelo menos uma vez."][atual]:
       ["Suas questões salvas, mesmo as que ainda não respondeu.","Pesquise pelo texto da questão ou por algo que você anotou."][atual]}</p>
     {desfazer&&!favoritas.has(desfazer)&&<div className="ds-cabeca" role="status">Questão removida das favoritas.
@@ -213,7 +213,7 @@ function Agenda({itens,hoje,comecar}:{itens:Estado[];hoje:string;comecar:Comecar
   useEffect(()=>focar(""),[semana]);
   const dias=mensal?Array.from({length:totalDias},(_,i)=>somarDias(primeiroDia,i)):
     Array.from({length:7},(_,i)=>somarDias(hoje,semana*7+i));
-  return <section className="ds-papel"><div className="ds-cabeca"><h2>Agenda de revisão</h2>
+  return <section className="ds-papel"><div className="ds-cabeca"><h2>Agenda de revisão</h2><a href="#/cronograma">Ajustar ritmo</a>
     <div className="ds-filtros">
       <button onClick={()=>{focar("");paginar(0);mudarVisao(!mensal)}}>{mensal?"Ver semana":"Ver mês"}</button>
       <button disabled={!semana} onClick={()=>paginar(s=>s-1)}>Anterior</button>

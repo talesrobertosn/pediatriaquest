@@ -1,3 +1,4 @@
+import {Cronograma} from "../treino/Cronograma";
 import {Backup} from "../treino/Backup";
 import {useEffect,useMemo,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, ChartNoAxesColumn, Heart, History, ListFilter } from "lucide-react";
@@ -79,6 +80,7 @@ export function Treinar({rota}:{rota:string[]}) {
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
       sair={()=>{location.hash="#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
   </>;
+  if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;
   const recentes=[...sessoes];
   for(const p of new Set(questoes.map(q=>q.prova))) {
@@ -91,7 +93,7 @@ export function Treinar({rota}:{rota:string[]}) {
     <nav className="mesa-ped" aria-label="Estudo">
       <a href="#/treinar"><ListFilter/>Filtros</a><a href="#/treinar/provas"><BookOpen/>Por prova</a>
       <a href="#/treinar/historico"><History/>Sessões</a><a href="#/favoritas"><Heart/>Favoritas</a>
-      <a href="#/revisao"><CalendarCheck/>Revisão</a><a href="#/desempenho"><ChartNoAxesColumn/>Desempenho</a>
+      <a href="#/revisao"><CalendarCheck/>Revisão</a><a href="#/cronograma">Cronograma</a><a href="#/desempenho"><ChartNoAxesColumn/>Desempenho</a>
     </nav>
     {pagina==="sessao" || (id && !["historico","provas"].includes(id)) ? <h1>Sessão indisponível neste navegador</h1> :
      id==="provas" ? <Cadernos questoes={questoes}/> :

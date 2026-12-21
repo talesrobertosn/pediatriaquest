@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar})));
-const estudo = ["treinar","sessao","desempenho","favoritas","erros","revisao","temas"];
+const estudo = ["treinar","sessao","cronograma","desempenho","favoritas","erros","revisao","temas"];
 import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
 import { BarraCelular } from "./componentes/BarraCelular";

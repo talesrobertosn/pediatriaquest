@@ -13,7 +13,7 @@ export interface Secao {
 export const secoes: Secao[] = [
   { id: "treinar", nome: "Treinar", grupo: "Estudar", resumo: "Questões do TEP por edição e provas de residência.", pronto: true },
   { id: "resumos", nome: "Resumos", grupo: "Estudar", resumo: "A estante de resumos por grande área.", pronto: false, falta: "Os resumos ainda não foram escritos." },
-  { id: "cronograma", nome: "Cronograma", grupo: "Acompanhar", resumo: "Um plano de estudo até o dia da prova.", pronto: false, falta: "Depende do banco de questões e da conta do aluno." },
+  { id: "cronograma", nome: "Cronograma", grupo: "Acompanhar", resumo: "Metas diárias, folgas e revisões da semana.", pronto: true },
   { id: "desempenho", nome: "Desempenho", grupo: "Acompanhar", resumo: "Seus acertos por área e sua evolução.", pronto: true },
   { id: "revisao", nome: "Revisão", grupo: "Estudar", resumo: "Questões para rever hoje de acordo com a sua confiança.", pronto: true },
   { id: "favoritas", nome: "Favoritas", grupo: "Estudar", resumo: "As questões que você marcou para guardar.", pronto: true },

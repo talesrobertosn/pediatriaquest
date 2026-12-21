@@ -1,3 +1,4 @@
+import {rodadas,progresso} from "../treino/historico";
 import { ArrowRight, CornerUpLeft } from "lucide-react";
 import { ferramentas } from "../../nucleo/registro";
 import { Quarto } from "../componentes/Quarto";
@@ -11,6 +12,7 @@ const atalhos = ["treinar", "calculadoras", "resumos", "cronograma", "desempenho
 export function Inicio() {
   const { guia } = useTurma();
   const ultima = ferramentas.find(f => f.id === sessionStorage.getItem("ped-ultima"));
+  const treino = rodadas().find(r=>!progresso(r).fim);
   const hoje = new Date();
   const hora = hoje.getHours();
   const saudacao = hora < 6 || hora >= 18 ? "Boa noite" : hora < 12 ? "Bom dia" : "Boa tarde";
@@ -18,12 +20,12 @@ export function Inicio() {
     <section className="heroi">
       <div className="boas-vindas">
         <span className="data-dia">{hoje.toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</span>
-        <h1>{ultima ? <>{saudacao}! Vamos <em>continuar?</em></> : <>Pediatria para a prova <em>e o plantão.</em></>}</h1>
-        <p className="lide">{ultima ? "Sua última ferramenta foi " + ultima.nome + "." :
+        <h1>{treino || ultima ? <>{saudacao}! Vamos <em>continuar?</em></> : <>Pediatria para a prova <em>e o plantão.</em></>}</h1>
+        <p className="lide">{treino ? treino.titulo+" · Questão "+(progresso(treino).pos+1)+" de "+treino.ids.length+"." : ultima ? "Sua última ferramenta foi " + ultima.nome + "." :
           "Treine com provas do TEP e consulte as calculadoras de pediatria."}</p>
         <div className="acoes">
-          <a className="botao principal" href={ultima ? "#/calculadoras/"+ultima.id : "#/treinar"}>
-            {ultima ? <><CornerUpLeft size={19}/> Retomar ferramenta</> : <>Treinar questões <ArrowRight size={19}/></>}
+          <a className="botao principal" href={treino ? "#/sessao/"+treino.chave : ultima ? "#/calculadoras/"+ultima.id : "#/treinar"}>
+            {treino ? <><CornerUpLeft size={19}/> Retomar {treino.modo}</> : ultima ? <><CornerUpLeft size={19}/> Retomar ferramenta</> : <>Treinar questões <ArrowRight size={19}/></>}
           </a>
           <a className="link-casa" href="#/menu">Ver menu</a>
         </div>

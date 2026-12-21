@@ -1,7 +1,9 @@
 import type { Questao, Tentativa } from "../tipos";
 
 import { chaveDoDia as dia, somarDias as somar } from "../../util/dia";
-import { dominada, revisarHoje, type RegistroQuestao } from "../../estado/revisao";
+import {distribuirRevisoes,inicioDia} from "../../estado/planoRevisao";
+import {lerPlano} from "../ritmo";
+import { dominada, type RegistroQuestao } from "../../estado/revisao";
 export const curto = (data:string) => data.slice(8) + "/" + data.slice(5,7);
 export const taxa = (n:number, d:number) => d ? Math.round(100*n/d)+"%" : "Sem dados";
 export const tempo = (seg:number) => seg >= 3600 ? Math.floor(seg/3600)+" h "+Math.floor(seg%3600/60)+" min" :
@@ -21,10 +23,15 @@ export function analisar(questoes:Questao[], historico:Tentativa[], registros:Re
     e.ultimaCorrigida=t;
     if(!t.certa) e.erros++;
   }
-  for (const e of mapa.values()) {
-    const r=registros[e.q.id];
-    e.dominada=dominada(r); e.devida=revisarHoje(r,agora);
-    if(r?.proximaRevisao!=null) e.proxima=dia(r.proximaRevisao);
+  const ativos=Object.fromEntries(Object.entries(registros).filter(([id])=>mapa.has(id)));
+  for (const e of mapa.values()) e.dominada=dominada(ativos[e.q.id]);
+  const hoje=inicioDia(agora);
+  for(const [data,lista] of distribuirRevisoes(ativos,lerPlano(),400,agora)){
+    for(const {id} of lista) {
+      const e=mapa.get(id)!;
+      e.devida=data===hoje;
+      e.proxima=dia(data);
+    }
   }
   return {itens:Array.from(mapa.values()), mapa, tentativas};
 }

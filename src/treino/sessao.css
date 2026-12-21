@@ -87,3 +87,6 @@
 .ped-explica{border-top:var(--borda);margin:18px 0;padding:6px 0}
 .ped-explica[data-correta=true]{padding:6px 18px 16px;background:var(--ped-marca-veu);border-radius:16px}
 .ped-comentario summary{cursor:pointer;font-weight:700}
+.ped-sessao .ped-pomodoro{background:var(--ped-marca-veu);border-radius:16px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.ped-sessao .ped-pomodoro select{font:inherit;color:var(--ped-texto);background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:12px;padding:10px;min-height:42px}
+.ped-sessao .ped-pomodoro [role=status]:empty{display:none}
