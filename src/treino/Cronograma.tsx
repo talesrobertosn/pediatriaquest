@@ -16,6 +16,7 @@ const minutos=(q:number)=>Math.ceil(q*duracao);
 export function Cronograma({dados,questoes,iniciar}:PainelProps){
   const [plano,definir]=useState(lerPlano);
   const [erro,avisar]=useState(false);
+  const [dataInvalida,invalidar]=useState(false);
   const [pagina,mover]=useState(0);
   const [agora,atualizar]=useState(Date.now);
   useEffect(()=>{const t=setInterval(()=>atualizar(Date.now()),60000);return ()=>clearInterval(t)},[]);
@@ -53,7 +54,8 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
           <div key={nome} className="programa-meta"><span>{nome}</span><strong>{n} de {meta}</strong><progress aria-label={nome} value={n} max={meta||1}/></div>)}
       </div>
       <div><h2>Meu ritmo</h2>
-        <label>Data do TEP<input type="date" min={p.hoje} max={somarDias(p.hoje,730)} defaultValue={plano.dataProva} onBlur={e=>{if(!e.target.validity.valid)e.target.reportValidity()}} onChange={e=>{if(e.target.validity.valid)mudar({dataProva:e.target.value})}}/></label>
+        <label>Data do TEP<input type="date" min={p.hoje} max={somarDias(p.hoje,730)} defaultValue={plano.dataProva} aria-invalid={dataInvalida} onChange={e=>{invalidar(!e.target.validity.valid);if(e.target.validity.valid)mudar({dataProva:e.target.value})}}/></label>
+        {dataInvalida&&<small role="alert">Escolha uma data entre hoje e os próximos dois anos. O plano anterior continua ativo.</small>}
         <label>Tempo por dia<select value={plano.minutos} onChange={e=>mudar({minutos:+e.target.value})}>{tempos.map(n=><option key={n} value={n}>{n} min</option>)}</select></label>
         <label>Máximo de novas<select value={plano.novas} onChange={e=>mudar({novas:+e.target.value})}>{metas.map(n=><option key={n} value={n}>{n||"Só revisão"}</option>)}</select></label>
         <label>Máximo de revisões<select value={plano.teto??0} onChange={e=>mudar({teto:+e.target.value||null})}>{[...limites,0].map(n=><option key={n} value={n}>{n||"Até o tempo diário"}</option>)}</select></label>

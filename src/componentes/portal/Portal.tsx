@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, History, Search, X } from "lucide-react";
 import { ferramentas } from "../../../nucleo/registro";
@@ -44,7 +44,16 @@ export function Portal({fechar}:{fechar?:()=>void}) {
   const Titulo = fechar ? "h2" : "h1";
   const Subtitulo = fechar ? "h3" : "h2";
   const termo = normalizar(busca);
-  const resultados = termo ? destinos.filter(d=>{
+  const [livros,definir]=useState<(typeof inicio)[]>([]);
+  useEffect(()=>{
+    const controle=new AbortController();
+    fetch(import.meta.env.BASE_URL+"biblioteca-tep.json",{signal:controle.signal})
+      .then(r=>r.json()).then((lista:{id:string;area:string;titulo:string}[])=>definir(
+        lista.map(l=>({id:"resumos/"+encodeURIComponent(l.id),nome:l.titulo,grupo:"Biblioteca",resumo:"Resumo · "+l.area,pronto:true}))
+      )).catch(()=>{ /* a busca de páginas continua disponível sem a biblioteca */ });
+    return ()=>controle.abort();
+  },[]);
+  const resultados = termo ? [...destinos,...livros].filter(d=>{
     const texto = normalizar([d.nome,d.grupo,d.resumo,d.id].join(" "));
     return termo.split(/\s+/).every(t=>texto.includes(t));
   }) : [];
@@ -52,7 +61,7 @@ export function Portal({fechar}:{fechar?:()=>void}) {
   function link(d:typeof inicio) {
     const id = d.id.split("/").at(-1)!;
     return <a key={d.id} href={"#/"+d.id} aria-current={rota()===d.id?"page":undefined} onClick={fechar}>
-      {id==="conquistas" ? <span className="pp-medalha" aria-hidden/> : <Objeto id={ilustracoes[id]??id}/>}
+      {id==="conquistas" ? <span className="pp-medalha" aria-hidden/> : <Objeto id={d.grupo==="Biblioteca"?"livro":ilustracoes[id]??id}/>}
       <span><strong>{d.nome}</strong><small>{!d.pronto?"Em construção":d.resumo}</small></span>
     </a>;
   }
@@ -65,8 +74,8 @@ export function Portal({fechar}:{fechar?:()=>void}) {
       </div>
       <div className="pp-busca">
         <Search size={20} aria-hidden/>
-        <input type="text" role="searchbox" autoComplete="off" ref={campo} aria-label="Buscar páginas e calculadoras"
-          placeholder="Buscar páginas e calculadoras" value={busca} onChange={e=>digitar(e.target.value)}
+        <input type="text" role="searchbox" autoComplete="off" ref={campo} aria-label="Buscar páginas, resumos e calculadoras"
+          placeholder="Buscar páginas, resumos e calculadoras" value={busca} onChange={e=>digitar(e.target.value)}
           onKeyDown={e=>{
             if(e.key==="Enter" && resultados.length===1 && !e.nativeEvent.isComposing) {
               fechar?.();

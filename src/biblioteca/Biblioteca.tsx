@@ -57,7 +57,12 @@ export function Biblioteca({id}:{id?:string}){
   if(!todos.length)return <p role="status">Abrindo a biblioteca…</p>;
   const avisoClinico=<p className="bib-aviso">Prévia para estudo do TEP. Os textos aguardam revisão clínica e não devem orientar atendimento.</p>;
   const avisoLocal=aviso&&<p role="alert">Não foi possível gravar no navegador.</p>;
-  if(livro)return <>{avisoClinico}{avisoLocal}<Leitor resumo={livro} voltar={()=>{location.hash="#/resumos"}} concluir={()=>alternar("lidos",livro.id)} lido={lidos.includes(livro.id)}/></>;
+  const indice=livro?todos.indexOf(livro):-1;
+  if(livro)return <>{avisoClinico}{avisoLocal}<Leitor resumo={livro} voltar={()=>{location.hash="#/resumos"}} concluir={()=>alternar("lidos",livro.id)} lido={lidos.includes(livro.id)}/>
+    <nav className="bib-rodape" aria-label="Outras leituras">
+      <a href="#/resumos">Voltar à biblioteca</a>
+      {todos[indice+1] && <a href={url(todos[indice+1].id)}>Próximo resumo · {todos[indice+1].titulo} →</a>}
+    </nav></>;
   return <section className="bib">
     <div className="bib-topo">
       <div><span className="etiqueta">Biblioteca do TEP</span><h1>Resumos</h1>

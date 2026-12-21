@@ -22,3 +22,4 @@
 .bib-volume button,.bib-volume button[aria-pressed=true]{display:grid;place-items:center;position:absolute;top:9px;right:10px;background:transparent;color:#ffe4a0;border:none}
 .bib-volume:hover{transform:translateY(-3px)}
 @media(max-width:540px){.bib-estante{grid-template-columns:1fr;gap:14px}.bib-volume a{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px 12px;padding:16px 50px 16px 19px}.bib-volume .objeto{width:44px;grid-row:span 2}.bib-volume h3{font-size:19px}.bib-filtros button{font-size:14px;padding-inline:8px}}
+.bib-rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-weight:700;margin:24px 0 44px}
