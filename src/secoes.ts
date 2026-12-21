@@ -18,7 +18,6 @@ export const secoes: Secao[] = [
   { id: "calculadoras", nome: "Calculadoras", grupo: "Plantão", resumo: "Escores, regras e contas do dia a dia.", pronto: true },
   { id: "emergencia", nome: "Emergência por peso", grupo: "Plantão", resumo: "Folha de emergência com doses por peso.", pronto: false, falta: "As doses brasileiras precisam ser escritas a partir da fonte e revisadas pela pediatra." },
   { id: "vacinas", nome: "Vacinas", grupo: "Plantão", resumo: "Calendário vacinal por idade.", pronto: false, falta: "O calendário vigente ainda não foi transcrito e revisado." },
-  { id: "crescimento", nome: "Curvas de crescimento", grupo: "Plantão", resumo: "Escore Z de peso, estatura e IMC.", pronto: false, falta: "O cálculo está em revisão; a tela vem em seguida." },
   { id: "sobre", nome: "O projeto", grupo: "Projeto", resumo: "O que é o Ped Questões e em que pé está.", pronto: true },
   { id: "creditos", nome: "Créditos", grupo: "Projeto", resumo: "Projetos abertos que servem de base.", pronto: true }
 ];
