@@ -84,7 +84,7 @@ export function Treinar({rota}:{rota:string[]}) {
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
       sair={()=>{location.hash="#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
   </>;
-  if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar}/></>;
+  if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina mapa={mapa} salvar={salvar} dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;

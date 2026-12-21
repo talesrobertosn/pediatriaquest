@@ -1,0 +1,114 @@
+import {useId,useRef,useState,type FormEvent} from "react";
+import type {SupabaseClient} from "@supabase/supabase-js";
+import {Eye,EyeOff,Mail,ArrowRight} from "lucide-react";
+import "./acesso.css";
+
+const modos={entrar:"Entrar",criar:"Criar conta",link:"Link mágico"};
+type Modo=keyof typeof modos;
+const mensagens:Record<string,string>={
+  invalid_credentials:"Confira seu e-mail e sua senha ou solicite um link mágico.",
+  email_not_confirmed:"Confirme o cadastro pelo e-mail ou solicite um link mágico.",
+  weak_password:"Escolha uma senha mais longa, com letras, números e símbolos.",
+  email_address_invalid:"Confira o endereço de e-mail.",
+  user_already_exists:"Tente entrar com sua senha ou solicite um link mágico.",
+  signup_disabled:"O cadastro não está disponível agora. Se já tiver uma conta, entre com sua senha.",
+  email_provider_disabled:"O acesso por e-mail não está disponível agora.",
+  provider_disabled:"O acesso pelo Google não está disponível agora.",
+  over_email_send_rate_limit:"Aguarde um pouco antes de solicitar outro e-mail.",
+  over_request_rate_limit:"Muitas tentativas. Aguarde alguns minutos e tente de novo."
+};
+
+export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean}){
+  const id=useId();
+  const [modo,mudar]=useState<Modo>("entrar");
+  const [email,editar]=useState("");
+  const [senha,definir]=useState("");
+  const [repetida,repetir]=useState("");
+  const [visivel,mostrar]=useState(false);
+  const [ocupado,aguardar]=useState(false);
+  const [erro,falhar]=useState("");
+  const [aviso,avisar]=useState("");
+  const confirmacao=useRef<HTMLInputElement>(null);
+  const criar=modo==="criar";
+  const link=modo==="link";
+  function limpar(){
+    definir("");repetir("");mostrar(false);
+  }
+  function trocar(proximo:Modo){
+    if(ocupado||modo===proximo)return;
+    mudar(proximo);limpar();falhar("");avisar("");
+  }
+  async function enviar(peloGoogle=false){
+    if(ocupado)return;
+    falhar("");avisar("");
+    if(!peloGoogle&&criar&&senha!==repetida){
+      falhar("As senhas são diferentes. Digite a mesma senha nos dois campos.");
+      confirmacao.current?.focus();
+      return;
+    }
+    aguardar(true);
+    const redirectTo=location.origin+location.pathname+"?ped_login=1";
+    const endereco=email.trim();
+    try{
+      const {auth}=cliente;
+      const resultado=peloGoogle
+        ?await auth.signInWithOAuth({provider:"google",options:{redirectTo}})
+        :link
+          ?await auth.signInWithOtp({email:endereco,options:{emailRedirectTo:redirectTo,shouldCreateUser:false}})
+          :criar
+            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo}})
+            :await auth.signInWithPassword({email:endereco,password:senha});
+      if(resultado.error){
+        const {code,status}=resultado.error;
+        if(link&&["signup_disabled","user_not_found","otp_disabled"].includes(code??"")){
+          avisar("Se esse e-mail estiver cadastrado, abra o link recebido neste mesmo navegador.");
+        }else{
+          falhar(mensagens[code??""]??(status===429?mensagens.over_request_rate_limit:"Não foi possível concluir o acesso. Tente novamente em instantes."));
+        }
+        return;
+      }
+      limpar();
+      if(peloGoogle)avisar("Abrindo o Google…");
+      else if(link)avisar("Se esse e-mail estiver cadastrado, abra o link recebido neste mesmo navegador. Confira também o spam.");
+      else if(criar&&!("session" in resultado.data&&resultado.data.session))avisar("Confira seu e-mail e abra a confirmação neste mesmo navegador. Se já tiver cadastro, escolha Entrar.");
+      else avisar("Acesso confirmado.");
+    }catch{
+      falhar("Não foi possível conectar. Confira sua conexão e tente novamente.");
+    }finally{aguardar(false)}
+  }
+  function submeter(e:FormEvent<HTMLFormElement>){e.preventDefault();void enviar()}
+  return <section className="ped-acesso" aria-labelledby={id+"-titulo"}>
+    <h2 id={id+"-titulo"}>Minha conta</h2>
+    <div className="pa-modos" role="group" aria-label="Como acessar">
+      {(Object.keys(modos) as Modo[]).map(m=><button key={m} type="button" disabled={ocupado}
+        aria-pressed={modo===m} onClick={()=>trocar(m)}>{modos[m]}</button>)}
+    </div>
+    {link&&<p>Entre sem senha com o e-mail da sua conta. Abra o link neste mesmo navegador.</p>}
+    {criar&&<p>Para confirmar seu cadastro, abra o e-mail neste mesmo navegador.</p>}
+    <form onSubmit={submeter} aria-busy={ocupado}>
+      <label htmlFor={id+"-email"}>E-mail</label>
+      <input id={id+"-email"} name="email" type="email" required autoComplete="username" autoCapitalize="none"
+        spellCheck={false} disabled={ocupado} value={email} onChange={e=>editar(e.target.value)}/>
+      {!link&&<>
+        <label htmlFor={id+"-senha"}>Senha{criar?" · mínimo de 8 caracteres":""}</label>
+        <div className="pa-senha">
+          <input key={modo} id={id+"-senha"} name="password" type={visivel?"text":"password"} required
+            minLength={criar?8:undefined} autoComplete={criar?"new-password":"current-password"}
+            disabled={ocupado} value={senha} onChange={e=>definir(e.target.value)}/>
+          <button type="button" aria-label={visivel?"Ocultar senha":"Mostrar senha"} disabled={ocupado} onClick={()=>mostrar(!visivel)}>
+            {visivel?<EyeOff size={19}/>:<Eye size={19}/>}
+          </button>
+        </div>
+        {criar?<><label htmlFor={id+"-confirmar"}>Confirmar senha</label>
+          <input ref={confirmacao} id={id+"-confirmar"} name="confirm-password" type={visivel?"text":"password"}
+            required autoComplete="new-password" disabled={ocupado} value={repetida} onChange={e=>repetir(e.target.value)}/></>:
+          <button type="button" className="pa-ajuda" disabled={ocupado} onClick={()=>trocar("link")}>Esqueci a senha</button>}
+      </>}
+      <button className="botao principal" type="submit" disabled={ocupado}>
+        {ocupado?"Aguarde…":link?"Enviar link mágico":modos[modo]}{link?<Mail size={17}/>:<ArrowRight size={17}/>}
+      </button>
+    </form>
+    {google&&<button className="botao pa-google" type="button" disabled={ocupado} onClick={()=>void enviar(true)}>Continuar com Google</button>}
+    <p role="alert">{erro}</p><p role="status">{aviso}</p>
+  </section>;
+}

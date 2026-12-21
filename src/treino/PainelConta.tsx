@@ -17,51 +17,51 @@ function iniciar(url:string, chave:string) {
   return cliente;
 }
 
-export default function PainelConta({url,chave}:{url:string;chave:string}) {
-  const [email, editar] = useState("");
-  const [conta, identificar] = useState<string>();
+import type {User} from "@supabase/supabase-js";
+import type {ContaProps} from "./Conta";
+import {Acesso} from "./Acesso";
+import {Nuvem} from "./Nuvem";
+
+export default function PainelConta({url,chave,...props}:ContaProps & {url:string;chave:string}) {
+  const [conta, identificar] = useState<User|null>();
   const [aviso, avisar] = useState("");
   const [ocupado, aguardar] = useState(false);
+  const [google, ativar] = useState(false);
   useEffect(()=>{
     const {auth} = iniciar(url,chave);
     let ativo = true;
-    const {data} = auth.onAuthStateChange((_,sessao)=>identificar(sessao?.user.email ?? ""));
+    const abort = new AbortController();
+    fetch(url+"/auth/v1/settings",{headers:{apikey:chave},signal:abort.signal})
+      .then(r=>r.ok?r.json():null).then(s=>{if(ativo) ativar(s?.external?.google===true)}).catch(()=>{});
+    const {data} = auth.onAuthStateChange((_,sessao)=>identificar(sessao?.user ?? null));
     entrada?.then(ok=>{
       if (!ativo) return;
       entrada=undefined;
       avisar(ok?"Acesso confirmado.":"Link inválido ou expirado. Solicite outro neste navegador.");
     });
-    return ()=>{ativo=false; data.subscription.unsubscribe()};
+    return ()=>{ativo=false;abort.abort();data.subscription.unsubscribe()};
   },[url,chave]);
 
-  async function acessar(){
+  async function sair(){
     if (ocupado || !cliente) return;
     aguardar(true);
-    avisar("");
     try {
-      const {error} = conta
-        ? await cliente.auth.signOut({scope:"local"})
-        : await cliente.auth.signInWithOtp({email:email.trim(), options:{
-          emailRedirectTo:location.origin+location.pathname+"?ped_login=1"
-        }});
+      const {error} = await cliente.auth.signOut({scope:"local"});
       if (error) throw error;
-      editar("");
-      avisar(conta?"Você saiu neste dispositivo.":"Se o e-mail pertencer à equipe, abra o link recebido neste navegador.");
+      avisar("Você saiu neste dispositivo.");
     } catch {
-      avisar(conta?"Não foi possível sair. Tente novamente.":"Não foi possível enviar o link. Confira o e-mail e tente novamente em alguns minutos.");
+      avisar("Não foi possível sair. Tente novamente.");
     } finally { aguardar(false) }
   }
+
   return <section className="mp-avanco mp-conta">
     <h2>Conta Ped Questões</h2>
-    <p><strong>Teste exclusivo da equipe.</strong> O login para alunos ainda não está disponível. Você pode continuar estudando sem entrar.</p>
-    <p>O histórico e as anotações continuam salvos apenas neste navegador, mesmo depois de sair.</p>
-    {conta===undefined ? <p>Verificando acesso…</p> :
-      <form onSubmit={e=>{e.preventDefault();void acessar()}}>
-        {conta ? <strong>{conta}</strong> : <label>E-mail da equipe
-          <input required type="email" autoComplete="email" value={email} onChange={e=>editar(e.target.value)}/>
-        </label>}
-        <button className="botao" disabled={ocupado}>{ocupado?"Aguarde…":conta?"Sair neste dispositivo":"Receber link de acesso"}</button>
-      </form>}
+    <p><strong>Teste da equipe.</strong> Os e-mails de acesso estão disponíveis apenas para a equipe.</p>
+    <p>As cópias locais permanecem neste navegador mesmo depois de sair. Use um dispositivo pessoal.</p>
     <p role="status">{aviso}</p>
+    {conta===undefined || !cliente ? <p>Verificando acesso…</p> : conta ? <>
+      <div><strong>{conta.email}</strong><button className="botao" disabled={ocupado} onClick={sair}>Sair neste dispositivo</button></div>
+      <Nuvem key={conta.id} cliente={cliente} usuario={conta.id} {...props}/>
+    </> : <Acesso cliente={cliente} google={google}/>}
   </section>;
 }

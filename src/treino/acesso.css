@@ -1,0 +1,20 @@
+.ped-acesso{max-width:32rem;margin:18px auto;padding:clamp(14px,3vw,28px);border:1px solid var(--ped-traco);background:var(--ped-cartao);color:var(--ped-texto);border-radius:22px;box-shadow:var(--sombra-1);overflow-wrap:anywhere}
+.ped-acesso h2{margin:0 0 12px}
+.ped-acesso .pa-modos{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.ped-acesso button:not(.botao){cursor:pointer;background:transparent;border:0;font:inherit;color:var(--ped-marca-forte);min-height:44px;font-size:.92rem;font-weight:700}
+.ped-acesso .pa-modos button{border-radius:12px;padding:6px 9px;flex:auto}
+.ped-acesso .pa-modos [aria-pressed=true]{background:var(--ped-marca-veu);box-shadow:inset 0 0 0 2px currentColor}
+.ped-acesso button:disabled{cursor:wait;opacity:.65}
+.ped-acesso form{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.ped-acesso label{font-weight:600;margin-top:5px}
+.ped-acesso input{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--ped-traco);border-radius:12px;background:var(--ped-fundo);font:inherit;font-size:1rem;color:inherit;padding:10px 12px}
+.ped-acesso .pa-senha{position:relative}
+.ped-acesso .pa-senha input{padding-right:48px}
+.ped-acesso .pa-senha button{position:absolute;right:1px;top:1px;width:44px;display:grid;place-items:center}
+.ped-acesso .pa-ajuda{justify-self:end;text-decoration:underline}
+.ped-acesso .botao{justify-content:center;width:100%;margin-top:8px;min-height:46px}
+.ped-acesso :is(button,input):focus-visible{outline:3px solid var(--ped-marca-forte);outline-offset:2px}
+.ped-acesso p{margin:10px 0;font-size:.94rem}
+.ped-acesso p:empty{margin:0}
+.ped-acesso p[role]:not(:empty){padding:12px;border-left:4px solid var(--ped-marca);background:var(--ped-marca-veu)}
+.ped-acesso p[role=alert]:not(:empty){border-color:var(--ped-quente);font-weight:600}
