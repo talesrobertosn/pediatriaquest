@@ -24,11 +24,15 @@ export function conferirMapa(ajustes) {
 /** Devolve uma cópia de `temas` com as regras e as correções por questão aplicadas. */
 export function aplicar(temas, ajustes) {
   const regras = new Map(ajustes.renomear.map((r) => [chave(r.de), r.para]));
+  // Por último, assuntos inteiros que mudam de grande área (ex.: a área "Ética e proteção da criança").
+  const areas = new Map((ajustes.mudarDeArea ?? []).map((m) => [m.de + " > " + m.subtema, m.para]));
   const saida = {};
   for (const [id, atual] of Object.entries(temas)) {
     const lida = ajustes.porId[id];
     const para = lida ?? regras.get(chave(atual));
-    saida[id] = para ? { ...atual, tema: para.tema, subtema: para.subtema } : atual;
+    const novo = para ? { ...atual, tema: para.tema, subtema: para.subtema } : atual;
+    const area = areas.get(chave(novo));
+    saida[id] = area ? { ...novo, tema: area } : novo;
   }
   return saida;
 }
