@@ -18,3 +18,7 @@
 .ped-acesso p:empty{margin:0}
 .ped-acesso p[role]:not(:empty){padding:12px;border-left:4px solid var(--ped-marca);background:var(--ped-marca-veu)}
 .ped-acesso p[role=alert]:not(:empty){border-color:var(--ped-quente);font-weight:600}
+.cad-backup .mp-conta{margin-block:20px;overflow-wrap:anywhere;scroll-margin-top:100px}
+.cad-backup .mp-conta .pa-google{margin:0 0 16px;background:var(--ped-marca-forte);color:var(--ped-fundo)}
+.cad-backup .mp-conta .botao{white-space:normal;max-width:100%}
+.cad-backup .mp-conta fieldset{min-width:0}

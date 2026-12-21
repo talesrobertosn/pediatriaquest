@@ -9,6 +9,7 @@ import { ContinuarJornada } from "./ContinuarJornada";
 import { IconeMenu } from "./IconeMenu";
 import { lerJornada, type Jornada } from "./jornada";
 import { GRUPOS, PRINCIPAIS, SO_NA_BUSCA, atualNoMenu, href, type Grupo, type Pagina } from "./rotas";
+import { AcessoConta } from "../AcessoConta";
 import "./portal.css";
 
 export { registrarVisita } from "./BuscaPortal";
@@ -63,6 +64,7 @@ export function Portal({ caminho, fechar, focarBusca = false }: { caminho: strin
             </span>
             <Titulo id="pt-titulo" className="so-leitor">Menu, com {nomes[guia]}</Titulo>
           </div>
+          <AcessoConta fechar={fechar} />
           {fechar && <button type="button" className="pt-fechar" onClick={fechar} aria-label="Fechar o menu"><X size={20} aria-hidden="true" /></button>}
         </div>
         <BuscaPortal paginas={paginasBusca} aoIr={fechar} focar={focarBusca} aoDigitar={definirDigitando} />
@@ -108,7 +110,7 @@ export function Portal({ caminho, fechar, focarBusca = false }: { caminho: strin
       <footer className="pt-chao">
         <a href={href("/sobre")} onClick={fechar}>O projeto</a>
         <a href={href("/creditos")} onClick={fechar}>Créditos</a>
-        <span>Versão de teste: histórico e anotações ficam neste navegador.</span>
+        <span>O histórico fica no navegador até você enviar uma cópia à conta.</span>
       </footer>
     </>
   );

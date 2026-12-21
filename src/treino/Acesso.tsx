@@ -79,6 +79,7 @@ export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean})
   function submeter(e:FormEvent<HTMLFormElement>){e.preventDefault();void enviar()}
   return <section className="ped-acesso" aria-labelledby={id+"-titulo"}>
     <h2 id={id+"-titulo"}>Minha conta</h2>
+    {google&&<button className="botao pa-google" type="button" disabled={ocupado} onClick={()=>void enviar(true)}>Continuar com Google</button>}
     <div className="pa-modos" role="group" aria-label="Como acessar">
       {(Object.keys(modos) as Modo[]).map(m=><button key={m} type="button" disabled={ocupado}
         aria-pressed={modo===m} onClick={()=>trocar(m)}>{modos[m]}</button>)}
@@ -108,7 +109,6 @@ export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean})
         {ocupado?"Aguarde…":link?"Enviar link mágico":modos[modo]}{link?<Mail size={17}/>:<ArrowRight size={17}/>}
       </button>
     </form>
-    {google&&<button className="botao pa-google" type="button" disabled={ocupado} onClick={()=>void enviar(true)}>Continuar com Google</button>}
     <p role="alert">{erro}</p><p role="status">{aviso}</p>
   </section>;
 }

@@ -80,6 +80,7 @@ export const GRUPOS: Grupo[] = [
 
 /** Páginas que não estão no menu, mas que a busca deve achar. */
 export const SO_NA_BUSCA: Pagina[] = [
+  { destino: "/minha-pagina/dados", rotulo: "Entrar e salvar na nuvem", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup" },
   { destino: "/treinar", rotulo: "Simulado", texto: "Escolha o modo Simulado ao montar a sessão, no Treinar.", icone: "treinar", trecho: true, chaves: "simulado prova cronometrada tempo modo" },
   { destino: "/menu", rotulo: "Todas as páginas", texto: "O menu inteiro, numa página.", icone: "livro", chaves: "menu mapa do site todas as paginas" },
 ];
