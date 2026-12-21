@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Ped Questões: tokens da especialidade (docs do Ped, Parte 4, seção 4.8).
+
+   Este arquivo é importado depois de estilos/tokens.css e só troca valores:
+   os componentes continuam lendo os nomes de sempre (--verdete, --porcelana,
+   --fonte-marca...) e recebem a paleta e as fontes do Ped. Os nomes --ped-*
+   são os do sistema de design e servem ao código novo (src/ped).
+
+   Contraste: a água-marinha da marca (#2BB3A3) não chega a 4,5:1 como texto
+   sobre o creme nem com texto branco por cima. Por isso o papel "cor de ação"
+   herdado do Orto (--verdete: links, botão principal com texto branco) usa um
+   tom mais fundo da mesma família (#12756B, 5,2:1 no creme), e a água-marinha
+   pura fica para fundos e detalhes, com texto ameixa por cima (5:1).
+   ========================================================================== */
+
+:root {
+  /* Sistema de design do Ped (dia) */
+  --ped-fundo: #fff8ee;
+  --ped-cartao: #ffffff;
+  --ped-cartao-2: #fff1dd;
+  --ped-texto: #3b2a3a;
+  --ped-texto-2: #6f6080;
+  --ped-traco: #eadfd0;
+  --ped-marca: #2bb3a3;
+  --ped-marca-forte: #178c80;
+  --ped-marca-texto: #12756b;
+  --ped-marca-veu: #ddf5f1;
+  --ped-quente: #ff9f7a;
+  --ped-sol: #ffd24d;
+  --ped-ceu: #6ec1ff;
+  --ped-acerto: #2f9e5a;
+  --ped-erro: #d6454b;
+  --ped-aviso: #c98a10;
+  --ped-dose-alerta: #e5484d;
+  --raio-1: 8px;
+  --raio-2: 14px;
+  --raio-3: 22px;
+  --raio-pilula: 999px;
+  --ped-sombra-1: 0 2px 0 #eadfd0;
+  --ped-sombra-2: 0 4px 0 #e2d3c0;
+  --contorno: 2px solid #3b2a3a;
+  --fonte-titulo: "Baloo 2", "Fredoka", system-ui, sans-serif;
+
+}
+
+/* Os nomes herdados do Orto, com os valores do Ped. Vale para os dois temas: o seletor do tema escuro de
+   tokens.css é mais específico que :root, então a troca precisa repetir o seletor dele. */
+:root, :root[data-tema="escuro"] {
+  --porcelana: var(--ped-fundo);
+  --superficie: var(--ped-cartao);
+  --superficie-2: var(--ped-cartao-2);
+  --traco: var(--ped-traco);
+  --traco-forte: #d6c6b1;
+  --grafite: var(--ped-texto);
+  --ardosia: var(--ped-texto-2);
+  --verdete: var(--ped-marca-texto);
+  --verdete-tinta: #0e5f57;
+  --verdete-veu: var(--ped-marca-veu);
+  --verdete-noite: #0e5f57;
+
+  --acerto: var(--ped-acerto);
+  --acerto-veu: #e3f4e9;
+  --acerto-texto: #1f7341;
+  --erro: var(--ped-erro);
+  --erro-veu: #fbe9ea;
+  --erro-texto: #a82f35;
+  --aviso: var(--ped-aviso);
+  --aviso-veu: #fbf0d6;
+  --aviso-texto: #7d560c;
+  --foco: var(--ped-marca-forte);
+  --anel-foco: 0 0 0 3px color-mix(in srgb, var(--ped-marca) 45%, transparent);
+
+  --fonte-texto: "Inter", "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-marca: var(--fonte-titulo);
+  /* As fontes em pixel são da arte do Orto: no Ped, os títulos que as pediam usam a fonte de título. */
+  --fonte-pixel: var(--fonte-titulo);
+  --fonte-pixel-titulo: var(--fonte-titulo);
+  --entrelinha: 1.6;
+  --coluna-leitura: 72ch;
+
+  --raio-controle: var(--raio-2);
+  --raio-cartao: var(--raio-3);
+  --sombra: var(--ped-sombra-1);
+  --sombra-media: var(--ped-sombra-2);
+  --sombra-folha: var(--ped-sombra-1);
+  --sombra-pixel: var(--ped-sombra-2);
+
+  /* Faixas de destaque: papel creme com texto ameixa, sem o céu em pixels do Orto. */
+  --heroi-ceu: linear-gradient(var(--ped-cartao-2), var(--ped-cartao-2));
+  --heroi-horizonte: none;
+  --heroi: var(--ped-cartao-2);
+  --sobre-heroi: var(--ped-texto);
+  --sobre-heroi-2: var(--ped-texto-2);
+  --heroi-vidro: rgba(59, 42, 58, 0.06);
+  --heroi-traco: var(--ped-traco);
+
+  /* Estilo pixel e "mundo" do Orto, traduzidos para o papel do Ped. */
+  --pixel-tinta: var(--ped-texto);
+  --pixel-ouro: var(--ped-sol);
+  --pixel-ouro-sombra: #d9a91a;
+  --pixel-selo-fundo: var(--ped-marca-veu);
+  --pixel-selo-texto: var(--ped-texto);
+  --mundo-raio: var(--raio-3);
+  --mundo-chao: var(--ped-cartao);
+  --mundo-chao-2: var(--ped-cartao);
+  --mundo-tinta: var(--ped-texto);
+  --mundo-tinta-2: var(--ped-texto-2);
+  --mundo-ouro: var(--ped-marca-texto);
+  --mundo-vidro: rgba(255, 255, 255, 0.9);
+  --mundo-filete: var(--ped-traco);
+  --mundo-painel: var(--ped-cartao);
+  --mundo-painel-suave: var(--ped-cartao);
+  --cristal: var(--ped-sol);
+  --cristal-tinta: var(--ped-texto);
+  --cristal-icone: rgba(59, 42, 58, 0.12);
+  --cristal-sombra: 0 3px 0 #d9a91a;
+  --cristal-sombra-forte: 0 4px 0 #d9a91a;
+
+  --ouro: #a87a1f;
+  --ouro-veu: #fff3cc;
+
+  /* Marca: o ladrilho das alternativas nas cores do Ped, até o logotipo próprio chegar. */
+  --paleta-marca-verdete: var(--ped-marca);
+  --paleta-marca-noite: var(--ped-texto);
+  --paleta-marca-creme: var(--ped-fundo);
+  --paleta-marca-creme-claro: #ffffff;
+  --paleta-marca-grafite: var(--ped-texto);
+  --paleta-marca-ouro: var(--ped-sol);
+  --marca-ladrilho: var(--ped-marca);
+  --marca-contorno: var(--ped-texto);
+  --marca-osso: #ffffff;
+  --marca-osso-opacidade: 0.75;
+  --marca-certa: var(--ped-sol);
+}
+
+:root[data-tema="escuro"] {
+  /* "Hora de dormir" */
+  --ped-fundo: #1e1a2e;
+  --ped-cartao: #2a2440;
+  --ped-cartao-2: #332c4d;
+  --ped-texto: #f5efff;
+  --ped-texto-2: #c7bce0;
+  --ped-traco: #3d355a;
+  --ped-marca: #4fd1c1;
+  --ped-marca-forte: #7fe3d6;
+  --ped-marca-texto: #4fd1c1;
+  --ped-marca-veu: #1f3b3e;
+  --ped-sombra-1: 0 0 0 1px #3d355a;
+  --ped-sombra-2: 0 0 0 1px #4a4170;
+  --contorno: 2px solid #f5efff;
+
+  --traco-forte: #4a4170;
+  --verdete-tinta: #7fe3d6;
+  --verdete-noite: #1f3b3e;
+  --sobre-destaque: #1e1a2e;
+  --acerto: #5fd08b;
+  --acerto-veu: #1c3329;
+  --acerto-texto: #7fe0a4;
+  --erro: #f0828a;
+  --erro-veu: #3a1f29;
+  --erro-texto: #f6a1a7;
+  --aviso: #e6b85c;
+  --aviso-veu: #3a3020;
+  --aviso-texto: #efcb80;
+  --sobre-acerto: #1e1a2e;
+  --sobre-erro: #1e1a2e;
+  --foco: #7fe3d6;
+  --sombra-folha: none;
+  --heroi-vidro: rgba(245, 239, 255, 0.06);
+  --mundo-vidro: rgba(42, 36, 64, 0.92);
+  --cristal-icone: rgba(30, 26, 46, 0.14);
+  --pixel-ouro-sombra: #b98f12;
+  --ouro: #e0b862;
+  --ouro-veu: #3a3020;
+  --marca-ladrilho: #2a2440;
+  --marca-contorno: #4fd1c1;
+  --marca-osso: #c7bce0;
+  --marca-osso-opacidade: 0.8;
+}
+
+/* Títulos: Baloo 2 pede um pouco menos de aperto que a fonte do Orto. */
+h1, h2, h3, .pagina-cabeca h1 { font-family: var(--fonte-titulo); letter-spacing: -0.01em; }
+
+/* Botão principal "desenhado": contorno ameixa e sombra de papel, que afunda ao pressionar. */
+.botao--principal {
+  background: var(--ped-marca);
+  border: var(--contorno);
+  color: #3b2a3a;
+  box-shadow: 0 4px 0 #3b2a3a;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}
+.botao--principal:hover:not(:disabled) { background: #3cc4b4; border-color: #3b2a3a; }
+.botao--principal:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 #3b2a3a; }
+.botao--principal:disabled { box-shadow: none; }
+:root[data-tema="escuro"] .botao--principal { color: #1e1a2e; border-color: #1e1a2e; box-shadow: 0 4px 0 #14121f; }
+
+/* Foco visível: anel água-marinha de 3 px. */
+:focus-visible { outline: 3px solid var(--ped-marca-forte); outline-offset: 2px; }
+
+/* Estado vazio e início do Ped (src/ped). */
+.ped-inicio { display: grid; gap: var(--e-6); padding-block: var(--e-5); }
+.ped-heroi { display: grid; gap: var(--e-4); padding: clamp(1.5rem, 1rem + 3vw, 3rem); background: var(--ped-cartao); border: var(--contorno); border-radius: var(--raio-3); box-shadow: 0 4px 0 var(--ped-texto); }
+.ped-heroi h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.75rem); line-height: 1.08; font-weight: 700; color: var(--ped-texto); text-wrap: balance; max-width: 18ch; }
+.ped-heroi p { margin: 0; max-width: 60ch; color: var(--ped-texto-2); font-size: 1.0625rem; }
+.ped-heroi__rotulo { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ped-marca-texto); }
+.ped-heroi__acoes { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-2); }
+.ped-preparo { display: grid; gap: var(--e-3); padding: var(--e-5); background: var(--ped-cartao-2); border: 1px solid var(--ped-traco); border-radius: var(--raio-3); max-width: 46rem; }
+.ped-preparo h1, .ped-preparo h2 { margin: 0; font-size: 1.375rem; line-height: 1.2; color: var(--ped-texto); }
+.ped-preparo p { margin: 0; color: var(--ped-texto-2); }
+.ped-preparo__acoes { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.ped-secao h2 { margin: 0 0 var(--e-3); font-size: 1.375rem; color: var(--ped-texto); }
+.ped-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.ped-lista li { padding: var(--e-4); background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: var(--raio-2); box-shadow: var(--ped-sombra-1); }
+.ped-lista strong { display: block; font-family: var(--fonte-titulo); font-size: 1.125rem; color: var(--ped-texto); }
+.ped-lista span { color: var(--ped-texto-2); font-size: 0.9375rem; }
+.ped-areas { display: flex; flex-wrap: wrap; gap: var(--e-2); list-style: none; margin: 0; padding: 0; }
+.ped-area { display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.85rem; border-radius: var(--raio-pilula); font-size: 0.9375rem; font-weight: 600; color: #3b2a3a; background: color-mix(in srgb, var(--cor-area) 45%, #ffffff); border: 1px solid color-mix(in srgb, var(--cor-area) 70%, #3b2a3a); }

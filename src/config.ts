@@ -3,13 +3,19 @@
  *
  * `import.meta.env.BASE_URL` vem do campo `base` do vite.config.ts — o único
  * lugar onde o caminho de publicação é definido. Tudo aqui deriva dele, para
- * que a mudança de usuario.github.io/ortoquestoes para ortoquestoes.com.br
+ * que a mudança de endereço de publicação
  * não exija alteração de código.
  */
+import { ESPECIALIDADE } from './especialidade'
+import { caminhoDaArte } from './especialidade/arte'
+
 export const BASE = import.meta.env.BASE_URL
 
 /** Caminho de um recurso estático dentro de public/. */
 export function recurso(caminho: string): string {
+  // A arte da casa passa por um ponto só (especialidade/arte.ts): no Ped, os sprites do Orto não aparecem.
+  const arte = caminhoDaArte(caminho)
+  if (arte) return arte
   return BASE + caminho.replace(/^\/+/, '')
 }
 
@@ -25,16 +31,15 @@ export function urlCss(caminho: string): string {
 }
 
 export const SITE = {
-  nome: 'Orto Questões',
-  descricao:
-    'Banco de questões de ortopedia e traumatologia com provas anteriores do TEOT, do TARO e do R4 do ENARE, organizadas por assunto, com comentários baseados na bibliografia de referência e contribuições da comunidade.',
+  nome: ESPECIALIDADE.nome,
+  descricao: ESPECIALIDADE.descricao,
   /** Endereço público, usado em canonical, Open Graph e sitemap. */
-  url: 'https://ortoquestoes.com.br/',
-  autor: 'Tales',
-  contato: 'talesroberto23@gmail.com',
+  url: ESPECIALIDADE.url,
+  autor: ESPECIALIDADE.autor,
+  contato: ESPECIALIDADE.contato,
   /** Perfil público do projeto. O @ sem arroba serve de rótulo visível. */
-  instagram: 'https://www.instagram.com/ortoquestoes',
-  instagramUsuario: 'ortoquestoes',
+  instagram: ESPECIALIDADE.instagram,
+  instagramUsuario: ESPECIALIDADE.instagramUsuario,
 } as const
 
 /**
@@ -43,7 +48,7 @@ export const SITE = {
  * prova de referência. É por essa etiqueta que um acesso de assinante poderá
  * ser aplicado.
  */
-export const ROTULO_SIMULADOS = 'OrtoQuestões Simulados'
+export const ROTULO_SIMULADOS = ESPECIALIDADE.rotuloSimulados
 
 /** O que é a prova de referência de um simulado, quando a sigla sozinha não diz (aparece na questão). */
 export const DESCRICAO_PROVA: Record<string, string> = {
@@ -149,8 +154,8 @@ function frasesGratis(): Record<UsoFraseGratis, readonly [ligado: string, deslig
     /** Atalho para os planos na capa. */
     cartaoPlanos: ['Cronograma pelo que mais cai, Simulado Nacional e questões sem limite.', 'Cronograma pelo que mais cai e Simulado Nacional.'],
     /** Oferta de quando a cota acaba (só aparece com o limite ligado). */
-    projeto: ['O Orto Questões é um projeto independente: a assinatura paga o site e mantém para todo mundo o gratuito, com um número limitado de questões a cada 24 horas.',
-      'O Orto Questões é um projeto independente: a assinatura paga o site e mantém o gratuito para todo mundo.'],
+    projeto: [`O ${SITE.nome} é um projeto independente: a assinatura paga o site e mantém para todo mundo o gratuito, com um número limitado de questões a cada 24 horas.`,
+      `O ${SITE.nome} é um projeto independente: a assinatura paga o site e mantém o gratuito para todo mundo.`],
     /** Cronograma da capa, quando o ritmo escolhido passa do gratuito. */
     ritmo: [`O gratuito libera ${n} a cada 24 horas. Nesse ritmo, o plano libera sem limite.`, ''],
     /** Página de planos: título da comparação e linha "Questões por dia". */
@@ -180,4 +185,4 @@ export function fraseGratis(uso: UsoFraseGratis = 'frase', limites: boolean = LI
 }
 
 /** Prefixo de todas as chaves gravadas no localStorage. */
-export const PREFIXO_ARMAZENAMENTO = 'ortoquestoes:'
+export const PREFIXO_ARMAZENAMENTO = ESPECIALIDADE.prefixoArmazenamento
