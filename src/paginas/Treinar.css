@@ -1,0 +1,16 @@
+.treino{padding:20px 0 44px;overflow-wrap:anywhere}
+.treino .tipos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.treino .tipos h1{margin-right:auto}
+.treino button,.treino select,.treino textarea{font:inherit;font-weight:600;color:inherit;border:2px solid var(--ped-traco);background:var(--ped-cartao);border-radius:16px;padding:10px 16px;max-width:100%}
+.treino button:not(:disabled),.treino select{cursor:pointer}
+.treino button:not(:disabled):hover,.treino button[aria-pressed=true]{background:var(--ped-cartao-2);border-color:var(--ped-texto)}
+.treino .tipos [aria-pressed=true],.treino .alternativa[data-certa=true],.treino .tipos .principal{background:var(--ped-marca-veu);border-color:var(--ped-marca-forte);color:var(--ped-marca-forte)}
+.treino .cartao strong,.treino [role=status]{color:var(--ped-marca-forte);font-size:15px;display:block;margin-top:10px}
+.treino .cartao h2{margin-bottom:5px}
+.treino progress,.treino textarea{display:block;width:100%;accent-color:var(--ped-marca-forte);margin:12px 0}
+.treino progress{height:8px}
+.treino .enunciado,.treino .alternativa span{white-space:pre-line}
+.treino .figura{max-width:100%;display:block;margin:16px auto}
+.treino .alternativa{display:flex;gap:14px;width:100%;text-align:left;margin:9px 0;font-weight:400}
+.treino .alternativa b{color:var(--ped-marca-forte)}
+.treino small{color:var(--ped-texto-2)}

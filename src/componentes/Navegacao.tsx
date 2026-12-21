@@ -42,6 +42,6 @@ export function Navegacao({ atual, celular = false }: { atual: string; celular?:
     {itens.map((id,i) => <a key={id} href={"#/" + id} aria-current={selecionado === id ? "page" : undefined}>
       {celular && <Icone id={id} />}{nomes[i]}
     </a>)}
-    <span className="guia-nav" ref={guiaRef}><Personagem quem={guia} tamanho={34} quieto={pausa} movimento="leitura" /></span>
+    <span className="guia-nav" ref={guiaRef}><Personagem quem={guia} tamanho={34} quieto={pausa} movimento="retrato" /></span>
   </nav>;
 }

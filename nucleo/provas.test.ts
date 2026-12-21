@@ -1,0 +1,44 @@
+import { readFileSync, existsSync } from "node:fs";
+import { expect, test } from "vitest";
+
+const ler = (id:string) => JSON.parse(readFileSync("public/provas/"+id+".json","utf8"));
+const catalogo = ler("catalogo");
+
+test("Catálogo sem duplicatas e com todas as figuras", () => {
+  const ids = new Set();
+  const textos = new Set();
+  for (const prova of catalogo) {
+    expect(ids.has(prova.id)).toBe(false);
+    ids.add(prova.id);
+    const itens = ler(prova.id);
+    expect(itens.length).toBe(prova.total);
+    const numeros = new Set();
+    let chaves = 0;
+    for (const q of itens) {
+      expect(numeros.has(q.numero)).toBe(false);
+      numeros.add(q.numero);
+      if (q.imagem) expect(existsSync("public/provas/"+q.imagem)).toBe(true);
+      if (q.enunciado) {
+        const texto = [q.enunciado,...(q.alternativas ?? [])].join("").normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g,"");
+        expect(textos.has(texto)).toBe(false);
+        textos.add(texto);
+      } else {
+        expect(prova.tipo).toBe("externa");
+        expect(q.pagina).toBeGreaterThan(0);
+      }
+      if (q.gabarito) {
+        chaves++;
+        expect(q.letras ?? "ABCDE".slice(0,q.alternativas.length)).toContain(q.gabarito);
+        expect(q.destaque).toBeUndefined();
+      }
+    }
+    expect(chaves).toBe(prova.corrigidas);
+  }
+});
+
+test("Marcações incertas não entram na nota", () => {
+  expect(ler("tep-2021").find((q:{numero:number})=>q.numero===14).gabarito).toBeNull();
+  for(const id of ["tep-2023","tep-2024"]) {
+    for(const q of ler(id)) expect(q.gabarito).toBeNull();
+  }
+});

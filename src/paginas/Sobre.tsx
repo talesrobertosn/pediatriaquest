@@ -6,7 +6,7 @@ export const Sobre = () => (
   <div className="pagina estreita">
     <h1>O projeto</h1>
     <p className="lide">
-      O Ped Questões é um banco de questões comentadas de pediatria, com ferramentas de plantão, feito pela mesma casa do Orto Questões.
+      O Ped Questões é um banco de questões de pediatria, com ferramentas de plantão, feito pela mesma casa do Orto Questões.
     </p>
     <section className="bloco">
       <h2>Conheça a Turma</h2>
@@ -15,6 +15,7 @@ export const Sobre = () => (
     <section className="bloco">
       <h2>O que já funciona</h2>
       <ul>
+        <li><a href="#/treinar">Treino por edição do TEP</a> e cadernos de residência.</li>
         <li>{ferramentas.length} calculadoras em português, todas com testes automáticos.</li>
         <li>Modo dia e modo noite, no celular e no computador.</li>
       </ul>

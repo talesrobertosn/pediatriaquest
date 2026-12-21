@@ -16,7 +16,7 @@ export const Cabecalho = ({ atual }: { atual: string }) => {
         <div className="preferencias">
           <button className="escolha" aria-label={"Trocar companhia. Agora com " + nomes[guia]} title={"Trocar companhia • " + nomes[guia]}
             onClick={() => acompanhar(amigos[(amigos.indexOf(guia)+1) % amigos.length])}>
-            <Personagem quem={guia} tamanho={36} movimento={guia === "pepe" ? "aceno" : guia === "gigi" ? "oculos" : "farejo"} />
+            <Personagem quem={guia} tamanho={36} movimento="retrato" />
           </button>
           <button onClick={() => parar(!pausa)} aria-label={movimento} title={movimento}>{pausa ? <Play/> : <Pause/>}</button>
           <button onClick={trocar} aria-label={luz} title={luz}>{escuro ? <Sun/> : <Moon/>}</button>

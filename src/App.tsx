@@ -1,3 +1,4 @@
+import { Treinar } from "./paginas/Treinar";
 import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
 import { BarraCelular } from "./componentes/BarraCelular";
@@ -15,6 +16,7 @@ import { secaoPorId } from "./secoes";
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
+  if (primeiro === "treinar") return <Treinar id={segundo}/>;
   if (!primeiro) return <Inicio />;
   if (primeiro === "calculadoras") return segundo ? <Calculadora id={segundo} /> : <Calculadoras />;
   if (primeiro === "menu") return <Menu />;

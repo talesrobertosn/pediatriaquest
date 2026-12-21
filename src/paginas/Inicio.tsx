@@ -20,18 +20,18 @@ export function Inicio() {
         <span className="data-dia">{hoje.toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</span>
         <h1>{ultima ? <>{saudacao}! Vamos <em>continuar?</em></> : <>Pediatria para a prova <em>e o plantão.</em></>}</h1>
         <p className="lide">{ultima ? "Sua última ferramenta foi " + ultima.nome + "." :
-          "Explore os escores e as calculadoras de pediatria. A turma está preparando as questões comentadas."}</p>
+          "Treine com provas do TEP e consulte as calculadoras de pediatria."}</p>
         <div className="acoes">
-          <a className="botao principal" href={ultima ? "#/calculadoras/"+ultima.id : "#/calculadoras"}>
-            {ultima ? <><CornerUpLeft size={19}/> Retomar ferramenta</> : <>Abrir calculadoras <ArrowRight size={19}/></>}
+          <a className="botao principal" href={ultima ? "#/calculadoras/"+ultima.id : "#/treinar"}>
+            {ultima ? <><CornerUpLeft size={19}/> Retomar ferramenta</> : <>Treinar questões <ArrowRight size={19}/></>}
           </a>
           <a className="link-casa" href="#/menu">Ver menu</a>
         </div>
       </div>
       <div className="palco">
         <Quarto/>
-        <p className="legenda">Toque na turma para escolher quem vai com você. <b>Agora com {nomes[guia]}.</b></p>
       </div>
+      <p className="legenda">Toque na turma para escolher sua companhia. <b>Agora com {nomes[guia]}.</b></p>
     </section>
     <nav className="atalhos" aria-label="Atalhos">
       {atalhos.map(id => <a key={id} href={"#/"+id}><Objeto id={id}/>{secoes.find(s=>s.id===id)?.nome}</a>)}
