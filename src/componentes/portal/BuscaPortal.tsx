@@ -1,0 +1,183 @@
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ArrowRight, Search, X } from "lucide-react";
+import { ferramentas } from "../../../nucleo/registro";
+import { IconeMenu } from "./IconeMenu";
+import { href, type IconeMenu as Nome, type Pagina } from "./rotas";
+
+/**
+ * A busca do menu: uma caixa só, a primeira coisa do portal. Acha, em grupos:
+ * - Ferramentas: as páginas do site (nome, frase e palavras de quem procura);
+ * - Calculadoras: cada calculadora, pelo nome e pela descrição;
+ * - Resumos: o resumo e a PARTE dele (os títulos internos), sobre a biblioteca, que só desce no primeiro foco.
+ * Campo vazio mostra os acessos recentes desta visita. Sem acento, palavra por palavra. Nada de resultado inventado.
+ */
+type GrupoBusca = "Recentes" | "Ferramentas" | "Calculadoras" | "Resumos";
+interface Resultado { chave: string; grupo: GrupoBusca; titulo: ReactNode; texto?: ReactNode; destino: string; icone: Nome }
+interface Livro { id: string; titulo: string; area: string; partes: string[] }
+
+export const normalizar = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const palavras = (t: string) => normalizar(t).split(/[^a-z0-9]+/).filter(Boolean);
+
+const CHAVE_RECENTES = "ped:portal:recentes";
+const calculadoras: Pagina[] = ferramentas.map((f) => ({ destino: "/calculadoras/" + f.id, rotulo: f.nome, texto: f.descricao, icone: "calculadoras", chaves: f.grupo }));
+
+/** As últimas páginas abertas nesta visita (só os endereços; some ao fechar a aba). */
+export function lerRecentes(): string[] {
+  try {
+    const ids: unknown = JSON.parse(sessionStorage.getItem(CHAVE_RECENTES) ?? "[]");
+    return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
+  } catch { return []; }
+}
+export function registrarVisita() {
+  const id = location.hash.replace(/^#\/?/, "");
+  if (!id || id.startsWith("sessao") || id === "menu") return;
+  try { sessionStorage.setItem(CHAVE_RECENTES, JSON.stringify([id, ...lerRecentes().filter((r) => r !== id)].slice(0, 4))); }
+  catch { /* O menu também funciona sem armazenamento. */ }
+}
+
+let livrosP: Promise<Livro[]> | null = null;
+const carregarLivros = () => (livrosP ??= fetch(import.meta.env.BASE_URL + "biblioteca-tep.json")
+  .then((r) => { if (!r.ok) throw Error(); return r.json() as Promise<{ id: string; titulo: string; area: string; texto: string }[]>; })
+  .then((lista) => lista.map((l) => ({ id: l.id, titulo: l.titulo, area: l.area, partes: [...l.texto.matchAll(/^##+\s+(.+)$/gm)].map((m) => m[1].trim()) })))
+  .catch((e) => { livrosP = null; throw e; }));
+
+/** Marca no texto o começo das palavras procuradas (sem acento). */
+function Realce({ texto, termos }: { texto: string; termos: string[] }) {
+  const base = normalizar(texto);
+  if (base.length !== texto.trim().length) return <>{texto}</>;
+  const limpo = texto.trim();
+  const faixas: [number, number][] = [];
+  for (const t of termos) {
+    const achado = new RegExp("(^|[^a-z0-9])" + t.replace(/[^a-z0-9]/g, "")).exec(base);
+    if (achado) { const a = achado.index + achado[1].length; faixas.push([a, a + t.length]); }
+  }
+  if (!faixas.length) return <>{texto}</>;
+  faixas.sort((a, b) => a[0] - b[0]);
+  const partes: ReactNode[] = [];
+  let i = 0;
+  faixas.forEach(([a, b], k) => { if (a < i) return; if (a > i) partes.push(limpo.slice(i, a)); partes.push(<mark key={k}>{limpo.slice(a, b)}</mark>); i = b; });
+  if (i < limpo.length) partes.push(limpo.slice(i));
+  return <>{partes}</>;
+}
+
+export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagina[]; aoIr?: () => void; focar: boolean; aoDigitar?: (digitando: boolean) => void }) {
+  const id = useId();
+  const campo = useRef<HTMLInputElement>(null);
+  const lista = useRef<HTMLUListElement>(null);
+  const [q, definirQ] = useState("");
+  const qAdiada = useDeferredValue(q);
+  const [focado, definirFocado] = useState(false);
+  const [ativo, definirAtivo] = useState(0);
+  const [livros, definirLivros] = useState<Livro[]>([]);
+  const [estado, definirEstado] = useState<"parado" | "carregando" | "pronto" | "erro">("parado");
+  const [recentes] = useState(lerRecentes);
+
+  useEffect(() => { if (focar) campo.current?.focus(); }, [focar]);
+  useEffect(() => { aoDigitar?.(!!q.trim()); }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A biblioteca desce no primeiro foco ou na primeira tecla (o menu abre sem esperar por ela).
+  const carregar = () => {
+    if (estado !== "parado") return;
+    definirEstado("carregando");
+    carregarLivros().then((l) => { definirLivros(l); definirEstado("pronto"); }).catch(() => definirEstado("erro"));
+  };
+
+  const prontas = useMemo(() => [...paginas, ...calculadoras].map((p) => ({ p, nome: normalizar(p.rotulo), w: palavras(`${p.rotulo} ${p.texto} ${p.chaves ?? ""}`) })), [paginas]);
+  const livrosProntos = useMemo(() => livros.map((l) => ({ l, w: palavras(l.titulo + " " + l.area), partes: l.partes.map((t) => ({ t, w: palavras(t) })) })), [livros]);
+
+  const termos = useMemo(() => palavras(qAdiada), [qAdiada]);
+  const resultados = useMemo<Resultado[]>(() => {
+    if (!termos.length) {
+      const aqui = location.hash.replace(/^#\/?/, "");
+      return recentes.filter((r) => r !== aqui).map((r) => prontas.find(({ p }) => p.destino === "/" + r && !p.trecho)?.p)
+        .filter((p): p is Pagina => !!p)
+        .map((p) => ({ chave: "rec" + p.destino, grupo: "Recentes" as const, titulo: p.rotulo, destino: p.destino, icone: p.icone }));
+    }
+    const saida: Resultado[] = [];
+    const achadas = prontas.filter(({ w }) => termos.every((t) => w.some((x) => x.startsWith(t))))
+      .map((x) => ({ ...x, peso: termos.every((t) => x.nome.includes(t)) ? 2 : 1 })).sort((a, b) => b.peso - a.peso);
+    const vistos = new Set<string>();
+    const juntar = (grupo: GrupoBusca, limite: number, calc: boolean) => {
+      let n = 0;
+      for (const { p } of achadas) {
+        if (n >= limite) break;
+        if (p.destino.startsWith("/calculadoras/") !== calc || vistos.has(p.destino + p.rotulo)) continue;
+        vistos.add(p.destino + p.rotulo); n++;
+        saida.push({ chave: grupo + p.destino + p.rotulo, grupo, titulo: <Realce texto={p.rotulo} termos={termos} />, texto: p.texto, destino: p.destino, icone: p.icone });
+      }
+    };
+    juntar("Ferramentas", 4, false);
+    juntar("Calculadoras", 4, true);
+    let n = 0;
+    for (const { l, w, partes } of livrosProntos) {
+      if (n >= 4) break;
+      const noTitulo = termos.every((t) => w.some((x) => x.startsWith(t)));
+      const parte = noTitulo ? undefined : partes.find((p) => termos.every((t) => p.w.some((x) => x.startsWith(t))));
+      if (!noTitulo && !parte) continue;
+      n++;
+      saida.push({
+        chave: "r" + l.id, grupo: "Resumos", icone: "resumos", destino: "/resumos/" + encodeURIComponent(l.id),
+        titulo: <Realce texto={l.titulo} termos={termos} />,
+        texto: parte ? <>Parte: <Realce texto={parte.t} termos={termos} /> · {l.area}</> : l.area,
+      });
+    }
+    return saida;
+  }, [termos, prontas, livrosProntos, recentes]);
+
+  useEffect(() => { definirAtivo(0); }, [qAdiada]);
+  useEffect(() => { lista.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }); }, [ativo]);
+
+  const ir = (r: Resultado) => { aoIr?.(); location.hash = href(r.destino); };
+  const teclas = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Escape" && q) { e.preventDefault(); e.stopPropagation(); definirQ(""); return; }
+    if (!resultados.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); definirAtivo((a) => Math.min(resultados.length - 1, a + 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); definirAtivo((a) => Math.max(0, a - 1)); }
+    else if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); const r = resultados[ativo]; if (r) ir(r); }
+  };
+  const buscando = !!q.trim();
+  const vazio = buscando && !resultados.length && estado !== "carregando";
+  const mostrar = (focado || buscando) && (resultados.length > 0 || buscando);
+  const grupos = [...new Set(resultados.map((r) => r.grupo))];
+
+  return (
+    <div className={"pt-busca" + (mostrar ? " pt-busca--aberta" : "")} role="search">
+      <label className="pt-busca__campo" htmlFor={`${id}-q`}>
+        <Search size={20} aria-hidden="true" />
+        <span className="so-leitor">Buscar no site</span>
+        <input ref={campo} id={`${id}-q`} type="search" value={q} autoComplete="off" spellCheck={false} enterKeyHint="search"
+          placeholder="Buscar página, resumo ou calculadora (vacinas, Apgar…)"
+          onFocus={() => { definirFocado(true); carregar(); }} onBlur={() => window.setTimeout(() => definirFocado(false), 150)}
+          onChange={(e) => { carregar(); definirQ(e.target.value); }} onKeyDown={teclas}
+          role="combobox" aria-expanded={mostrar} aria-controls={`${id}-lista`} aria-autocomplete="list"
+          aria-activedescendant={mostrar && resultados.length ? `${id}-r${ativo}` : undefined} />
+        {q ? <button type="button" className="pt-busca__limpar" onClick={() => { definirQ(""); campo.current?.focus(); }} aria-label="Limpar a busca"><X size={16} aria-hidden="true" /></button>
+          : <kbd className="pt-busca__atalho" aria-hidden="true">Ctrl K</kbd>}
+      </label>
+      <p className="so-leitor" role="status" aria-live="polite">{buscando ? (estado === "carregando" ? "Abrindo os resumos" : resultados.length === 1 ? "1 resultado" : `${resultados.length} resultados`) : ""}</p>
+      {mostrar && (
+        <ul ref={lista} id={`${id}-lista`} className="pt-resultados" role="listbox" aria-label={buscando ? "Resultados da busca" : "Acessos recentes"}>
+          {buscando && estado === "carregando" && <li className="pt-resultados__aviso" role="presentation"><span className="pt-girando" aria-hidden="true" /> Abrindo os resumos…</li>}
+          {buscando && estado === "erro" && <li className="pt-resultados__aviso" role="presentation">Não deu para abrir os resumos agora. As páginas e as calculadoras continuam aqui.</li>}
+          {vazio && <li className="pt-resultados__aviso" role="presentation">Nenhum resultado. Tente outro nome ou tema.</li>}
+          {grupos.map((g) => (
+            <li key={g} role="presentation" className="pt-resultados__grupo">
+              <p className="pt-resultados__titulo" aria-hidden="true">{g}</p>
+              <ul role="group" aria-label={g}>
+                {resultados.filter((r) => r.grupo === g).map((r) => {
+                  const i = resultados.indexOf(r);
+                  return <li key={r.chave} id={`${id}-r${i}`} role="option" aria-selected={i === ativo} className={"pt-resultado" + (i === ativo ? " pt-resultado--ativo" : "")}
+                    onMouseDown={(e) => e.preventDefault()} onClick={() => ir(r)} onMouseMove={() => i !== ativo && definirAtivo(i)}>
+                    <span className="pt-resultado__icone"><IconeMenu nome={r.icone} /></span>
+                    <span className="pt-resultado__texto"><strong>{r.titulo}</strong>{r.texto && <small>{r.texto}</small>}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </li>;
+                })}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
