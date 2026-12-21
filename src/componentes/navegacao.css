@@ -162,8 +162,8 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 /* Acesso à conta no topo e no portal. */
 .ped-link-conta {
   display:inline-flex; flex:none; justify-content:center; align-items:center; gap:.4rem;
-  min-height:40px; min-width:40px; padding-inline:.7rem; border-radius:999px;
-  color:var(--nav-verde-tinta); background:var(--nav-verde-veu); text-decoration:none;
+  min-height:40px; min-width:40px; padding-inline:.7rem; border-radius:12px;
+  border:1px solid var(--ped-traco);color:var(--ped-texto);background:var(--ped-cartao);text-decoration:none;
   font:600 .875rem/1.2 var(--fonte-texto); white-space:nowrap;
 }
 .ped-link-conta:hover,.ped-link-conta[aria-current=page]{box-shadow:inset 0 0 0 1px var(--ped-marca)}
@@ -213,3 +213,8 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 .pt-cabeca{grid-template-columns:minmax(0,1fr)}
 .pt-cabeca .pt-busca input{min-width:0}
 @media(max-width:25rem){.pt-cabeca .pt-busca__atalho{display:none}}
+
+.navegacao-mobile__arte { display:block; width:24px; height:24px; background:currentColor;
+  -webkit-mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%;
+  mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%; }
+.navegacao-mobile__menu .navegacao-mobile__arte { width:18px; height:18px; }

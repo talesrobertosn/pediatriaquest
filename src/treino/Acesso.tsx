@@ -78,12 +78,13 @@ export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean})
   }
   function submeter(e:FormEvent<HTMLFormElement>){e.preventDefault();void enviar()}
   return <section className="ped-acesso" aria-labelledby={id+"-titulo"}>
-    <h2 id={id+"-titulo"}>Minha conta</h2>
-    {google&&<button className="botao pa-google" type="button" disabled={ocupado} onClick={()=>void enviar(true)}>Continuar com Google</button>}
+    <h2 id={id+"-titulo"}>{criar?"Crie sua conta":link?"Receba um link de acesso":"Entre na sua conta"}</h2>
     <div className="pa-modos" role="group" aria-label="Como acessar">
-      {(Object.keys(modos) as Modo[]).map(m=><button key={m} type="button" disabled={ocupado}
+      {(["entrar","criar"] as Modo[]).map(m=><button key={m} type="button" disabled={ocupado}
         aria-pressed={modo===m} onClick={()=>trocar(m)}>{modos[m]}</button>)}
     </div>
+    {google&&<button className="botao pa-google" type="button" disabled={ocupado} onClick={()=>void enviar(true)}>Continuar com Google</button>}
+    {!link&&<p className="pa-ou">ou use seu e-mail</p>}
     {link&&<p>Entre sem senha com o e-mail da sua conta. Abra o link neste mesmo navegador.</p>}
     {criar&&<p>Para confirmar seu cadastro, abra o e-mail neste mesmo navegador.</p>}
     <form onSubmit={submeter} aria-busy={ocupado}>
@@ -103,12 +104,13 @@ export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean})
         {criar?<><label htmlFor={id+"-confirmar"}>Confirmar senha</label>
           <input ref={confirmacao} id={id+"-confirmar"} name="confirm-password" type={visivel?"text":"password"}
             required autoComplete="new-password" disabled={ocupado} value={repetida} onChange={e=>repetir(e.target.value)}/></>:
-          <button type="button" className="pa-ajuda" disabled={ocupado} onClick={()=>trocar("link")}>Esqueci a senha</button>}
+          <button type="button" className="pa-ajuda" disabled={ocupado} onClick={()=>trocar("link")}>Entrar sem senha</button>}
       </>}
       <button className="botao principal" type="submit" disabled={ocupado}>
         {ocupado?"Aguarde…":link?"Enviar link mágico":modos[modo]}{link?<Mail size={17}/>:<ArrowRight size={17}/>}
       </button>
     </form>
+    {modo!=="entrar"&&<p>O envio de e-mails ainda está em teste com a equipe. Para criar sua conta agora, use o Google.</p>}
     <p role="alert">{erro}</p><p role="status">{aviso}</p>
   </section>;
 }

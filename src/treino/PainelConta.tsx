@@ -1,3 +1,4 @@
+import {refletirConta} from "../componentes/AcessoConta";
 import {useEffect, useState} from "react";
 import {createClient, type SupabaseClient} from "@supabase/supabase-js";
 
@@ -10,7 +11,7 @@ export function iniciar(url:string, chave:string) {
     flowType:"pkce", detectSessionInUrl:false, storageKey:"ped-auth-"+new URL(url).hostname
   }});
   if(novo) cliente.auth.onAuthStateChange((_,sessao)=>{
-    window.dispatchEvent(new CustomEvent("ped:conta",{detail:Boolean(sessao?.user)}));
+    refletirConta(Boolean(sessao?.user));
   });
   const params = new URLSearchParams(location.search);
   if (params.get("ped_login")==="1") {
@@ -23,7 +24,7 @@ export function iniciar(url:string, chave:string) {
 
 import type {User} from "@supabase/supabase-js";
 import type {ContaProps} from "./Conta";
-import {Acesso} from "./Acesso";
+
 import {Nuvem} from "./Nuvem";
 
 export default function PainelConta({url,chave,...props}:ContaProps & {url:string;chave:string}) {
@@ -33,7 +34,7 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
   const [google, ativar] = useState(false);
   useEffect(()=>{
     const {auth} = iniciar(url,chave);
-    document.getElementById("ped-login")?.focus({preventScroll:false});
+
     let ativo = true;
     const abort = new AbortController();
     fetch(url+"/auth/v1/settings",{headers:{apikey:chave},signal:abort.signal})
@@ -67,6 +68,6 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
     {conta===undefined || !cliente ? <p>Verificando acesso…</p> : conta ? <>
       <div><strong>{conta.email}</strong><button className="botao" disabled={ocupado} onClick={sair}>Sair neste dispositivo</button></div>
       <Nuvem key={conta.id} cliente={cliente} usuario={conta.id} {...props}/>
-    </> : <Acesso cliente={cliente} google={google}/>}
+    </> : <a className="botao principal" href="#/conta">Entrar ou criar conta</a>}
   </section>;
 }
