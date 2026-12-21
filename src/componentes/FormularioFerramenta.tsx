@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Entrada, Ferramenta, Valores } from "../../nucleo/registro";
+import { Personagem } from "./Personagem";
 
 const lerNumero = (bruto: string): number | undefined => {
   const limpo = bruto.trim().replace(",", ".");
@@ -86,12 +87,14 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
       <section className={"resultado" + (resultado.ok ? " pronto" : "")} aria-live="polite" aria-label="Resultado">
         {resultado.ok ? (
           <>
+            <div className="resultado-topo"><Personagem quem="gigi" humor="comemorando" tamanho={72} /><div>
             {resultado.linhas.map((l) => (
               <div className="linha" key={l.rotulo}>
                 <span>{l.rotulo}</span>
                 <strong>{l.valor}{l.unidade ? <small> {l.unidade}</small> : null}</strong>
               </div>
             ))}
+            </div></div>
             {resultado.interpretacao && <p className="interpretacao">{resultado.interpretacao}</p>}
             {resultado.criterios && resultado.criterios.length > 0 && (
               <ul>{resultado.criterios.map((c) => <li key={c}>{c}</li>)}</ul>

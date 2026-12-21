@@ -1,5 +1,5 @@
 import { ferramentas } from "../../nucleo/registro";
-import turma from "../arte/turma.svg";
+import { Personagem } from "../componentes/Personagem";
 import { secoes } from "../secoes";
 
 const destaques = ["hidratacao-manutencao", "apgar", "pecarn-menor-2", "taxa-infusao-glicose"];
@@ -18,7 +18,11 @@ export const Inicio = () => (
         </div>
         <p className="nota">Site em construção. Hoje funcionam as calculadoras; o banco de questões vem em seguida.</p>
       </div>
-      <img src={turma} alt="A Turma do Ped Questões: Pepê, o bebê; Gigi, a girafa; e Tatá, o tatu-bola." width="1040" height="460" />
+      <div className="turma-viva" role="img" aria-label="A Turma do Ped Questões: Gigi, a girafa; Pepê, o bebê; e Tatá, o tatu-bola.">
+        <Personagem quem="gigi" />
+        <Personagem quem="pepe" />
+        <Personagem quem="tata" />
+      </div>
     </section>
 
     <section className="bloco">
