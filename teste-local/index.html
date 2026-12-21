@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ped Questões · teste local das calculadoras</title>
+<style>
+  :root { --tinta:#1f2a44; --suave:#5b6781; --fundo:#f6f8fc; --cartao:#fff; --linha:#dfe5f0; --cor:#2f6fde; --cor-fraca:#e8f0fe; --alerta:#8a5a00; --alerta-fundo:#fff6dd; --erro:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, "Segoe UI", sans-serif; color:var(--tinta); background:var(--fundo); }
+  header { padding:16px 24px; background:var(--cartao); border-bottom:1px solid var(--linha); }
+  header h1 { margin:0; font-size:20px; }
+  .faixa { margin:0; padding:10px 24px; background:var(--alerta-fundo); color:var(--alerta); font-size:14px; border-bottom:1px solid #f0dca0; }
+  main { display:grid; grid-template-columns:280px 1fr; gap:24px; padding:24px; max-width:1100px; margin:0 auto; }
+  nav h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--suave); margin:18px 0 6px; }
+  nav h2:first-child { margin-top:0; }
+  nav button { display:block; width:100%; text-align:left; padding:9px 12px; margin:2px 0; border:1px solid transparent; border-radius:8px; background:none; font:inherit; color:inherit; cursor:pointer; }
+  nav button:hover { background:var(--cor-fraca); }
+  nav button[aria-current="true"] { background:var(--cor); color:#fff; }
+  nav button:focus-visible, .campo input:focus-visible, .campo select:focus-visible, .simnao button:focus-visible { outline:3px solid #9bbcf5; outline-offset:1px; }
+  section { background:var(--cartao); border:1px solid var(--linha); border-radius:12px; padding:24px; min-width:0; }
+  section h2 { margin:0 0 4px; font-size:22px; }
+  .publico { color:var(--suave); margin:0 0 12px; font-size:14px; }
+  .campo { margin:14px 0; }
+  .campo label, .campo .rotulo { display:block; font-weight:600; margin-bottom:4px; }
+  .campo input, .campo select { width:100%; max-width:420px; padding:9px 10px; border:1px solid #b9c3d6; border-radius:8px; font:inherit; background:#fff; color:inherit; }
+  .campo .ajuda { color:var(--suave); font-size:13px; margin-top:3px; }
+  .campo .erro { color:var(--erro); font-size:13px; margin-top:3px; }
+  .simnao { display:inline-flex; border:1px solid #b9c3d6; border-radius:8px; overflow:hidden; }
+  .simnao button { padding:7px 18px; border:0; background:#fff; font:inherit; color:inherit; cursor:pointer; }
+  .simnao button + button { border-left:1px solid #b9c3d6; }
+  .simnao button[aria-pressed="true"] { background:var(--cor); color:#fff; }
+  .resultado { margin-top:22px; padding:16px 18px; border-radius:10px; background:var(--cor-fraca); }
+  .resultado.vazio { background:#f1f3f8; color:var(--suave); }
+  .resultado .linha { display:flex; justify-content:space-between; gap:16px; padding:4px 0; }
+  .resultado .linha strong { font-size:20px; white-space:nowrap; }
+  .resultado .interp { font-weight:600; margin:6px 0 0; }
+  .resultado ul { margin:6px 0 0; padding-left:20px; }
+  .resultado .erro-geral { color:var(--erro); margin:0; }
+  details { margin-top:18px; font-size:14px; color:var(--suave); }
+  details p { margin:6px 0; }
+  @media (max-width:760px) { main { grid-template-columns:1fr; padding:16px; } }
+</style>
+</head>
+<body>
+<header><h1>Ped Questões · teste local das calculadoras</h1></header>
+<p class="faixa">Versão de teste, só neste computador. Nenhuma calculadora foi revisada pela pediatra: não usar com paciente.</p>
+<main>
+  <nav id="lista" aria-label="Calculadoras"></nav>
+  <section id="painel" aria-live="polite"></section>
+</main>
+<script src="ped.js"></script>
+<script>
+(function () {
+  var lista = document.getElementById("lista");
+  var painel = document.getElementById("painel");
+  if (!window.PED) {
+    painel.textContent = "Falta gerar o arquivo ped.js. No terminal, dentro da pasta do repositório, rode: npm run teste-local";
+    return;
+  }
+  var ferramentas = window.PED.ferramentas;
+  var atual = null;
+  var valores = {};
+
+  function el(tag, attrs, filhos) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "texto") n.textContent = attrs[k];
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (filhos || []).forEach(function (f) { n.appendChild(f); });
+    return n;
+  }
+
+  function montarLista() {
+    lista.textContent = "";
+    var grupos = [];
+    ferramentas.forEach(function (f) { if (grupos.indexOf(f.grupo) < 0) grupos.push(f.grupo); });
+    grupos.forEach(function (g) {
+      lista.appendChild(el("h2", { texto: g }));
+      ferramentas.filter(function (f) { return f.grupo === g; }).forEach(function (f) {
+        lista.appendChild(el("button", { type: "button", texto: f.nome, "data-id": f.id, "aria-current": String(atual && atual.id === f.id), onclick: function () { abrir(f); } }));
+      });
+    });
+  }
+
+  function abrir(f) { atual = f; valores = {}; montarLista(); montarPainel(); }
+
+  function montarPainel() {
+    var f = atual;
+    painel.textContent = "";
+    painel.appendChild(el("h2", { texto: f.nome }));
+    painel.appendChild(el("p", { class: "publico", texto: f.publico }));
+    painel.appendChild(el("p", { texto: f.descricao }));
+    f.entradas.forEach(function (e) {
+      var caixa = el("div", { class: "campo" });
+      var idCampo = "c-" + e.id;
+      if (e.tipo === "simnao") {
+        caixa.appendChild(el("span", { class: "rotulo", id: idCampo + "-r", texto: e.rotulo }));
+        var grupo = el("div", { class: "simnao", role: "group", "aria-labelledby": idCampo + "-r" });
+        [["Não", false], ["Sim", true]].forEach(function (par) {
+          grupo.appendChild(el("button", { type: "button", texto: par[0], "aria-pressed": "false", onclick: function (ev) {
+            valores[e.id] = par[1];
+            Array.prototype.forEach.call(grupo.children, function (b) { b.setAttribute("aria-pressed", String(b === ev.currentTarget)); });
+            calcular();
+          } }));
+        });
+        caixa.appendChild(grupo);
+      } else if (e.tipo === "escolha") {
+        caixa.appendChild(el("label", { for: idCampo, texto: e.rotulo }));
+        var sel = el("select", { id: idCampo, onchange: function (ev) { valores[e.id] = ev.target.value || undefined; calcular(); } });
+        sel.appendChild(el("option", { value: "", texto: "Escolha" }));
+        e.opcoes.forEach(function (o) {
+          sel.appendChild(el("option", { value: o.id, texto: o.rotulo + (o.pontos === undefined ? "" : " (" + o.pontos + ")") }));
+        });
+        caixa.appendChild(sel);
+      } else {
+        caixa.appendChild(el("label", { for: idCampo, texto: e.rotulo + (e.unidade ? " (" + e.unidade + ")" : "") }));
+        caixa.appendChild(el("input", { id: idCampo, type: "text", inputmode: "decimal", autocomplete: "off", oninput: function (ev) {
+          var bruto = ev.target.value.trim().replace(",", ".");
+          valores[e.id] = bruto === "" ? undefined : (/^-?\d+(\.\d+)?$/.test(bruto) ? Number(bruto) : NaN);
+          calcular();
+        } }));
+      }
+      if (e.ajuda) caixa.appendChild(el("div", { class: "ajuda", texto: e.ajuda }));
+      caixa.appendChild(el("div", { class: "erro", id: idCampo + "-e" }));
+      painel.appendChild(caixa);
+    });
+    painel.appendChild(el("div", { class: "resultado vazio", id: "res", texto: "Preencha os campos para ver o resultado." }));
+    var det = el("details", {}, [el("summary", { texto: "Como é calculado e de onde veio" })]);
+    if (f.metodo) det.appendChild(el("p", { texto: f.metodo }));
+    det.appendChild(el("p", { texto: "Cuidado: " + f.cuidado }));
+    det.appendChild(el("p", { texto: "Motor: " + f.origem.projeto + " (licença " + f.origem.licenca + "). Revisão clínica: " + f.revisao + "." }));
+    painel.appendChild(det);
+  }
+
+  function calcular() {
+    var f = atual;
+    var res = document.getElementById("res");
+    var preenchidos = f.entradas.filter(function (e) { return valores[e.id] !== undefined; }).length;
+    var r = f.calcular(valores);
+    f.entradas.forEach(function (e) {
+      var alvo = document.getElementById("c-" + e.id + "-e");
+      var msg = r.erros[e.id];
+      alvo.textContent = msg && valores[e.id] !== undefined ? msg : "";
+    });
+    res.textContent = "";
+    if (!r.ok) {
+      res.className = "resultado vazio";
+      if (r.erros.geral) res.appendChild(el("p", { class: "erro-geral", texto: r.erros.geral }));
+      else res.textContent = preenchidos < f.entradas.length ? "Faltam " + (f.entradas.length - preenchidos) + " campo(s)." : "Corrija os campos marcados.";
+      return;
+    }
+    res.className = "resultado";
+    r.linhas.forEach(function (l) {
+      res.appendChild(el("div", { class: "linha" }, [el("span", { texto: l.rotulo }), el("strong", { texto: l.valor + (l.unidade ? " " + l.unidade : "") })]));
+    });
+    if (r.interpretacao) res.appendChild(el("p", { class: "interp", texto: r.interpretacao }));
+    if (r.criterios && r.criterios.length) res.appendChild(el("ul", {}, r.criterios.map(function (c) { return el("li", { texto: c }); })));
+  }
+
+  abrir(ferramentas[0]);
+})();
+</script>
+</body>
+</html>
