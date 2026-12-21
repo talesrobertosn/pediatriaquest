@@ -70,8 +70,9 @@ test("Acerto pessoal só com cinco corrigidas; o treino começa pelas inéditas 
 test("Cores das 13 áreas e ponte para o resumo",()=>{
   expect(corDaArea("Neonatologia")).toBe("#FFB3C7");
   expect(corDaArea("Outros temas")).toBe(COR_DEMAIS);
-  const resumo=indiceDeResumos([{id:"meningites",titulo:"Meningites"},{id:"asma",titulo:"Asma"}]);
-  expect(resumo("Meningite")?.id).toBe("meningites");
+  const resumo=indiceDeResumos([{id:"meningites",titulo:"Meningites"},{id:"asma",titulo:"Asma"},{id:"anemias",titulo:"Anemias"}]);
+  expect(resumo("Meningites")?.id).toBe("meningites");
+  expect(resumo("Doença falciforme")?.id).toBe("anemias");
   expect(resumo("asma")?.id).toBe("asma");
   expect(resumo("Bronquiolite")).toBeUndefined();
 });

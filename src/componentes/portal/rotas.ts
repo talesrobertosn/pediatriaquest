@@ -6,11 +6,11 @@
  * Regra: todo destino precisa abrir uma página que existe (rotas.test.ts confere).
  */
 
-/** Um objeto da folha src/arte/turma/objetos.webp ou uma medalha da Turma (src/treino/conquistas/turma-01.webp). */
+/** Um objeto da folha src/arte/turma/objetos.webp ou um objeto da folha do menu (src/arte/turma/objetos-menu.webp, 4 x 4). */
 export type IconeMenu =
   | "treinar" | "resumos" | "cronograma" | "desempenho" | "calculadoras" | "emergencia" | "vacinas"
   | "sobre" | "creditos" | "hidratacao" | "apgar" | "pecarn" | "taxa" | "crescimento" | "plantao" | "livro"
-  | `medalha-${number}`;
+  | `menu-${number}`;
 
 export type Selo = "Novo" | "Prévia" | "Em teste" | "Em preparo";
 
@@ -32,10 +32,10 @@ export const href = (destino: string) => "#" + destino;
 /** Ferramentas de estudo: os oito atalhos do alto do menu. */
 export const PRINCIPAIS: Pagina[] = [
   { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "treinar", chaves: "questoes fazer praticar sessao estudar prova treino filtros tep" },
-  { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "medalha-8", chaves: "revisar repeticao espacada voltar fila hoje" },
+  { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "menu-0", chaves: "revisar repeticao espacada voltar fila hoje" },
   { destino: "/resumos", rotulo: "Resumos", texto: "Leia os resumos do TEP por área.", icone: "resumos", selo: "Prévia", chaves: "livro capitulo resumo biblioteca leitura ler tratado" },
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
-  { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "medalha-5", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
+  { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "menu-1", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
   { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "painel inicio pessoal meta hoje retomar continuar" },
@@ -47,9 +47,9 @@ export const GRUPOS: Grupo[] = [
   {
     id: "estudar", titulo: "Estudar",
     itens: [
-      { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "medalha-7", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
-      { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "medalha-11", chaves: "historico sessoes continuar retomar resultado" },
-      { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "medalha-1", trecho: true, chaves: "questao do dia diaria hoje" },
+      { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "menu-2", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
+      { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-3", chaves: "historico sessoes continuar retomar resultado" },
+      { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "menu-4", trecho: true, chaves: "questao do dia diaria hoje" },
     ],
   },
   {
@@ -62,17 +62,17 @@ export const GRUPOS: Grupo[] = [
   {
     id: "acompanhar", titulo: "Acompanhar",
     itens: [
-      { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "medalha-0", chaves: "errei erradas erros" },
-      { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "medalha-2", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
-      { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "medalha-3", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
-      { destino: "/desempenho", rotulo: "Backup do progresso", texto: "Exporte e importe, no fim do Desempenho.", icone: "medalha-9", trecho: true, chaves: "backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
+      { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "menu-5", chaves: "errei erradas erros" },
+      { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "menu-6", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
+      { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
+      { destino: "/desempenho", rotulo: "Backup do progresso", texto: "Exporte e importe, no fim do Desempenho.", icone: "menu-8", trecho: true, chaves: "backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
     ],
   },
   {
     id: "projeto", titulo: "Projeto",
     itens: [
       { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "sobre", chaves: "inicio home pagina inicial quintal casa" },
-      { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "medalha-4", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
+      { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "menu-9", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
       { destino: "/creditos", rotulo: "Créditos", texto: "Projetos abertos que servem de base.", icone: "creditos", chaves: "creditos licencas codigo aberto terceiros" },
     ],
   },
