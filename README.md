@@ -2,6 +2,7 @@
 
 Banco de questões de pediatria comentadas para o TEP e as provas de área de atuação, com ferramentas de plantão
 (calculadoras de dose, escalas, vacinas, curvas). **Fase atual: só ideias.** Nada aqui é o site.
+O site, quando existir, será `pedquestoes.com.br`.
 
 - Projeto completo: [`ideias/BRAINSTORM-COMPLETO.md`](ideias/BRAINSTORM-COMPLETO.md) (PDF de 76 páginas em
   [`ideias/Ped-Questoes-Projeto-Completo.pdf`](ideias/Ped-Questoes-Projeto-Completo.pdf))

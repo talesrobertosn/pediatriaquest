@@ -87,7 +87,11 @@ rede social. Não guarda dado de paciente.
 
 - Nome: **Ped Questões** (grafia alternativa aceita: PedQuestões). Fala: "Péd Questões".
 - Assinatura: "Questões de pediatria comentadas e ferramentas de plantão."
-- Domínio: `pedquestoes.com.br` (checar no registro.br) e `pedquestoes.com` se disponível, redirecionando.
+- Domínio: **`pedquestoes.com.br`** (definido pelo Tales em 21/12/2026: "O site será pedquestoes.com.br"). Na
+  consulta pública de 21/12/2026 ele aparecia sem registro, mas só fica garantido quando o Tales registrar no
+  registro.br (Fase 0). Proposta: registrar também `pedquestoes.com`, redirecionando (Parte 15).
+- Nome do repositório de ideias: `pediatriaquest` ("Pediatria Quest" é o nome de trabalho; a marca e o endereço
+  usam "Ped Questões").
 - Instagram: `@pedquestoes` (checar).
 - Ligação com o Orto: rodapé discreto "Da mesma casa do Orto Questões"; a coruja do Orto aparece como figurante
   "prima" no Ped. Pacote combinado com desconto para quem assina os dois (Parte 10).
@@ -959,8 +963,8 @@ docs/design/PED-DIRECAO-ARTISTICA.md   (esta parte, viva)
   círculo água-marinha.
 - **Favicon:** o círculo com o tufo em espiral.
 - **Assinatura de e-mail e redes:** os três personagens espiando por cima da borda.
-- **Domínio sugerido:** `pedquestoes.com.br` (verificar disponibilidade no registro.br antes de qualquer
-  divulgação).
+- **Domínio:** `pedquestoes.com.br` (definido pelo Tales em 21/12/2026). Registrar no registro.br antes de
+  qualquer divulgação: até lá o endereço não aparece em arte, post ou e-mail público.
 
 ## 4.7 Prompts para explorar a arte com IA de imagem (rascunho, não arte final)
 
@@ -2237,7 +2241,9 @@ Aluno no navegador (pedquestoes.com.br, GitHub Pages)
 3. Criar uma **API key** só para o Ped (segredo).
 
 **4. Domínio (registro.br)**
-1. Registrar `pedquestoes.com.br` (e `pedquestoes.com` se quiser proteger a marca).
+1. Registrar `pedquestoes.com.br` (endereço definido pelo Tales em 21/12/2026; sem registro na consulta pública
+   desse dia). É o Tales quem registra, com o CPF ou CNPJ dele. Vale registrar cedo, mesmo na fase de ideias,
+   porque o nome só fica garantido depois do registro. `pedquestoes.com` é opcional, para proteger a marca.
 2. Na zona DNS: 4 registros A do GitHub Pages, CNAME do `www`, e os registros do Resend.
 
 **5. GitHub**
@@ -2541,12 +2547,16 @@ Sua tarefa agora: <tarefa>. Entregue: o PR, a lista do que mudou, o que testou e
 
 # Parte 15 · Decisões que estão com o Tales
 
-1. Aprovar a **Proposta A de personagens** (Pepê, Gigi, Tatá) ou escolher a B ou a C.
+1. ~~Aprovar a **Proposta A de personagens** (Pepê, Gigi, Tatá) ou escolher a B ou a C.~~ **Aprovado pelo Tales em 21/12/2026** ("Aprovo a Turma"). Próximo passo: folhas-modelo em `docs/pedquestoes/arte/`.
 2. Aprovar o **estilo e a paleta** (desenho de TV, água-marinha e pêssego) e a regra sobre IA de imagem (só
    rascunho x proibida).
 3. Aprovar a **arquitetura B** (mesmo código, banco separado).
 4. Aprovar **preços** e a tabela grátis x assinante.
-5. Escolher o **nome final e registrar o domínio** e o Instagram.
+5. ~~Escolher o endereço do site.~~ **Definido pelo Tales em 21/12/2026: `pedquestoes.com.br`.** Continuam com o
+   Tales: (a) **registrar** o domínio no registro.br (proposta: já, sem esperar a Fase 0, porque o registro é
+   barato e o nome estava livre na consulta de 21/12/2026); (b) confirmar que o nome da marca é "Ped Questões"
+   (o repositório se chama `pediatriaquest`, nome de trabalho); (c) decidir se registra também
+   `pedquestoes.com` (proposta: sim, só redirecionando); (d) reservar o Instagram `@pedquestoes`.
 6. Fechar o **acordo com a pediatra** (papel, entregas, remuneração, nome no site).
 7. Decidir se procura a **SBP** para parceria antes ou depois do lançamento.
 8. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.

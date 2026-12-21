@@ -253,8 +253,8 @@ docs/design/PED-DIRECAO-ARTISTICA.md   (esta parte, viva)
   círculo água-marinha.
 - **Favicon:** o círculo com o tufo em espiral.
 - **Assinatura de e-mail e redes:** os três personagens espiando por cima da borda.
-- **Domínio sugerido:** `pedquestoes.com.br` (verificar disponibilidade no registro.br antes de qualquer
-  divulgação).
+- **Domínio:** `pedquestoes.com.br` (definido pelo Tales em 21/12/2026). Registrar no registro.br antes de
+  qualquer divulgação: até lá o endereço não aparece em arte, post ou e-mail público.
 
 ## 4.7 Prompts para explorar a arte com IA de imagem (rascunho, não arte final)
 

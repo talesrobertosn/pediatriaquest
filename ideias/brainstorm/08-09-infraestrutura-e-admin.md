@@ -43,7 +43,9 @@ Aluno no navegador (pedquestoes.com.br, GitHub Pages)
 3. Criar uma **API key** só para o Ped (segredo).
 
 **4. Domínio (registro.br)**
-1. Registrar `pedquestoes.com.br` (e `pedquestoes.com` se quiser proteger a marca).
+1. Registrar `pedquestoes.com.br` (endereço definido pelo Tales em 21/12/2026; sem registro na consulta pública
+   desse dia). É o Tales quem registra, com o CPF ou CNPJ dele. Vale registrar cedo, mesmo na fase de ideias,
+   porque o nome só fica garantido depois do registro. `pedquestoes.com` é opcional, para proteger a marca.
 2. Na zona DNS: 4 registros A do GitHub Pages, CNAME do `www`, e os registros do Resend.
 
 **5. GitHub**
