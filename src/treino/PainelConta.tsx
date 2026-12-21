@@ -18,6 +18,8 @@ export function iniciar(url:string, chave:string) {
     const code = params.get("code");
     history.replaceState(null, "", location.pathname+"#/minha-pagina/dados");
     entrada = code ? cliente.auth.exchangeCodeForSession(code).then(r=>!r.error,()=>false) : Promise.resolve(false);
+    // Depois de entrar, a pessoa cai no início do site, não na seção de backup.
+    void entrada.then(ok=>{ if(ok && location.hash==="#/minha-pagina/dados") location.replace("#/"); });
   }
   return cliente;
 }

@@ -20,7 +20,7 @@ export function AcessoConta({ fechar }: { fechar?: () => void }) {
   const ativa = usarContaAtiva();
   const rotulo = ativa ? "Minha conta" : "Entrar";
 
-  const destino = ativa?"#/minha-pagina/dados":"#"+caminhoConta;
+  const destino = ativa?"#/minha-pagina":"#"+caminhoConta;
   return <a href={destino} className="ped-link-conta" onClick={fechar}
     aria-label={rotulo} title={rotulo} aria-current={location.hash === destino ? "page" : undefined}>
     <UserRound size={17} aria-hidden="true" /><span>{rotulo}</span>

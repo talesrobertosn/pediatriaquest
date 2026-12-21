@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu as Linhas } from "lucide-react";
+import rostoPepe from "../arte/turma/retrato-pepe.webp";
 import { MenuModal, registrarVisita } from "./portal/Portal";
 import { LINKS, LINKS_CELULAR, estaEm, href } from "./portal/rotas";
 import { Personagem } from "./Personagem";
@@ -77,7 +77,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
         </a>;
       })}
       <button type="button" className="nav-link nav-link--menu" onClick={() => abrir("menu")} aria-haspopup="dialog" aria-expanded={!!menu} aria-keyshortcuts="Control+K" title="Menu (Ctrl + K)">
-        <span className="nav-link--menu__disco" aria-hidden="true"><Linhas size={13} strokeWidth={2.6} /></span><span>Menu</span>
+        <span className="nav-link--menu__disco" aria-hidden="true" style={{ backgroundImage: "url(" + rostoPepe + ")" }} /><span>Menu</span>
       </button>
     </nav>
     {janela}
