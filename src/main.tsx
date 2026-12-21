@@ -10,6 +10,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 
+import {prepararRetorno} from "./treino/Conta";
+
+prepararRetorno();
 createRoot(document.getElementById("raiz") as HTMLElement).render(
   <StrictMode>
     <Turma><App /></Turma>

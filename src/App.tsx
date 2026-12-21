@@ -19,7 +19,7 @@ import { secaoPorId } from "./secoes";
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
-  if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
+  if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo} marca={rota[2]}/></Suspense>;
   if (estudo.includes(primeiro)) return <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
   if (!primeiro) return <Inicio />;
   if (primeiro === "calculadoras") return segundo ? <Calculadora id={segundo} /> : <Calculadoras />;

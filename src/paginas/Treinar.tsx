@@ -59,8 +59,10 @@ export function Treinar({rota}:{rota:string[]}) {
   if(!questoes.length) return <p role="status">Abrindo cadernos…</p>;
   function salvar(acao:(d:Dados)=>Dados){
     const novo=acao(falhaLocal?dados:lerDados());
-    avisar(!gravar(chaveDados,novo));
+    const ok=gravar(chaveDados,novo);
+    avisar(!ok);
     atualizar(novo);
+    return ok;
   }
   const favoritar=(item:string)=>salvar(d=>({...d,favoritas:d.favoritas.includes(item)?d.favoritas.filter(i=>i!==item):[...d.favoritas,item]}));
   function iniciar(ids:string[],modo:Modo){

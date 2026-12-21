@@ -1,3 +1,5 @@
+import {exportarEstudo,validarEstudo,mesclarEstudo} from "./backupEstudo";
+type Extras=ReturnType<typeof validarEstudo>;
 import {useState} from "react";
 import {acrescentar} from "./historico";
 import type {Dados,Questao,Tentativa} from "./tipos";
@@ -20,33 +22,71 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   return {historico,notas:b.notas,favoritas:b.favoritas};
 }
 
-export function Backup({dados,mapa,salvar}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>void}){
+export function Backup({dados,mapa,salvar}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean}){
   const [previa,conferir]=useState<Dados>();
-  const [erro,falha]=useState(false);
+  const [erro,falha]=useState("");
+  const [extras,estudo]=useState<Extras>();
+  const [mensagem,informar]=useState("");
+  const [abrindo,aguardar]=useState(false);
   function baixar(){
-    const url=URL.createObjectURL(new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString()})],{type:"application/json"}));
+    falha("");informar("");
+    let copia:Blob;
+    try{
+      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo()})],{type:"application/json"});
+    }catch{falha("Não foi possível ler os dados de estudo deste navegador.");return}
+    if(copia.size>8*1024*1024){falha("A cópia ultrapassa o limite de 8 MB.");return}
+    const url=URL.createObjectURL(copia);
     const a=document.createElement("a");
     a.href=url;a.download="ped-questoes-"+new Date().toISOString().slice(0,10)+".json";a.click();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   async function abrir(file?:File){
-    conferir(undefined);falha(false);
+    conferir(undefined);estudo(undefined);falha("");informar("");
     if(!file)return;
-    try{if(file.size>8*1024*1024)throw Error();conferir(importar(await file.text(),mapa))}
-    catch{falha(true)}
+    aguardar(true);
+    try{
+      if(file.size>8*1024*1024)throw Error();
+      const texto=await file.text();
+      const base=importar(texto,mapa);
+      const extra=JSON.parse(texto).estudo;
+      if(extra!==undefined){
+        const validado=validarEstudo(extra);
+        const provas=new Set([...mapa.values()].map(q=>q.prova.id));
+        if(validado.filtros.some(s=>s.f.provas.some(id=>!provas.has(id))))throw Error();
+        const livros=[...validado.lidos,...validado.favoritos,...Object.keys(validado.grifos),...Object.keys(validado.posicoes)];
+        if(validado.ultimo)livros.push(validado.ultimo.id);
+        if(livros.length){
+          const r=await fetch(import.meta.env.BASE_URL+"biblioteca-tep.json");
+          if(!r.ok){falha("A biblioteca está indisponível. Tente importar novamente quando estiver online.");return}
+          const lista:{id:string;titulo:string}[]=await r.json();
+          const catalogo=new Map(lista.map(l=>[l.id,l.titulo]));
+          if(livros.some(id=>!catalogo.has(id)))throw Error();
+          if(validado.ultimo)validado.ultimo.titulo=catalogo.get(validado.ultimo.id)!;
+        }
+        estudo(validado);
+      }
+      conferir(base);
+    }catch{falha("Não foi possível validar esta cópia. Confira o arquivo e o limite de 8 MB.")}finally{aguardar(false)}
   }
   function unir(){
     if(!previa)return;
-    salvar(d=>({...acrescentar({...d,historico:previa.historico},d.historico),favoritas:[...new Set([...d.favoritas,...previa.favoritas])],notas:{...previa.notas,...d.notas}}));
-    conferir(undefined);
+    const gravou=salvar(d=>({...acrescentar({...d,historico:previa.historico},d.historico),favoritas:[...new Set([...d.favoritas,...previa.favoritas])],notas:{...previa.notas,...d.notas}}));
+    if(!gravou){falha("Sem espaço para gravar o histórico. Libere espaço e tente novamente.");return}
+    if(extras&&!mesclarEstudo(extras)){
+      falha("O histórico foi salvo, mas a biblioteca ou os filtros não couberam. Guarde o arquivo para tentar novamente.");return
+    }
+    falha("");informar("Cópia integrada neste navegador.");conferir(undefined);estudo(undefined);
   }
   return <details className="bloco">
     <summary>Levar meu histórico para outro navegador</summary>
-    <p>O arquivo contém respostas confirmadas, favoritas e notas pessoais. Guarde-o em local privado. Sessões abertas e grifos ficam neste aparelho.</p>
+    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, leituras e trechos grifados nos resumos. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>
-    <p><label>Importar cópia do Ped Questões <input style={{maxWidth:"100%"}} type="file" accept=".json" onChange={e=>{abrir(e.target.files?.[0]);e.target.value=""}}/></label></p>
-    {erro && <p role="alert">Não foi possível validar esta cópia. Confira a versão, as questões e o limite de 8 MB.</p>}
-    {previa && <><p>{previa.historico.length} respostas e {previa.favoritas.length} favoritas no arquivo. Suas notas atuais têm prioridade.</p>
+    <p><label>Importar cópia do Ped Questões <input style={{maxWidth:"100%"}} disabled={abrindo} type="file" accept=".json" onChange={e=>{abrir(e.target.files?.[0]);e.target.value=""}}/></label></p>
+    {abrindo && <p role="status">Conferindo a cópia…</p>}
+    {erro && <p role="alert">{erro}</p>}
+    {mensagem && <p role="status">{mensagem}</p>}
+    {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
+    {previa && <><p>{previa.historico.length} respostas e {previa.favoritas.length} favoritas no arquivo. Os dados locais têm prioridade em conflitos. São mantidos até 12 filtros salvos.</p>
     <button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={()=>conferir(undefined)}>Cancelar</button></>}
   </details>;
 }

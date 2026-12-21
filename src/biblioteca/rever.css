@@ -1,0 +1,11 @@
+.rever{max-width:740px;margin:0 auto 30px}
+.rever progress{width:100%;accent-color:var(--ped-marca-forte)}
+.rever article{margin:22px 0;background:var(--ped-cartao);padding:clamp(16px,4vw,40px);border-radius:22px;border:1px solid var(--ped-traco);box-shadow:var(--sombra-1);overflow-wrap:anywhere}
+.rever div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0}
+.rever h2{margin-top:12px}
+.rever p,.rever blockquote{white-space:pre-line}
+.rever blockquote{margin:18px 0;padding:18px;border-left:5px solid var(--ped-marca);background:var(--ped-marca-veu)}
+.rever button,.bib .rever-iniciar{border:1px solid var(--ped-traco);border-radius:18px;cursor:pointer;min-height:44px;background:var(--ped-cartao);color:var(--ped-texto);padding:8px 14px;font:600 16px var(--fonte-texto)}
+.rever button:last-child,.bib .rever-iniciar{background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
+.rever a,.rever button{display:inline-flex;align-items:center;gap:7px}
+.rever small{color:var(--ped-texto-2)}

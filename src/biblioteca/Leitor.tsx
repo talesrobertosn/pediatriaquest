@@ -6,13 +6,13 @@ import {resolverAncora,type Ancora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,separar,type Mapa,type Marca} from "./leitor/texto";
 import "./leitor.css";
 
-type Props={resumo:{id:string;titulo:string;area:string;texto:string};voltar:()=>void;concluir:()=>void;lido:boolean};
+type Props={marca?:string;resumo:{id:string;titulo:string;area:string;texto:string};voltar:()=>void;concluir:()=>void;lido:boolean};
 const botoes=[["Índice",List],["Buscar",Search],["Notas",NotebookPen],["Aparência",Type]] as const;
 const chaveVisual="ped:leitor:visual:v1";
 const padrao={fonte:18,largura:680,espaco:1.8,tema:"site"};
 export function Leitor(props:Props){return <Pagina key={props.resumo.id} {...props}/>}
 
-function Pagina({resumo,voltar,concluir,lido}:Props){
+function Pagina({marca,resumo,voltar,concluir,lido}:Props){
   const chave="ped:leitor:v1:"+resumo.id;
   const [visual,ajustar]=useState(()=>({...padrao,...ler(chaveVisual,padrao)}));
   const [marcas,definir]=useState<Marca[]>(()=>{
@@ -39,6 +39,14 @@ function Pagina({resumo,voltar,concluir,lido}:Props){
     if(fechar)abrir("");
     requestAnimationFrame(()=>mapa?.blocos.get(id)?.scrollIntoView({block:"start"}));
   };
+  const abriuMarca=useRef(false);
+  useEffect(()=>{
+    if(!marca || !mapa || abriuMarca.current)return;
+    abriuMarca.current=true;
+    const destino=resolvidas.find(m=>m.id===marca);
+    if(destino && destino.estado!=="orfa")ir(destino.trechos[0].bloco);
+    else abrir("Notas");
+  },[marca,mapa,resolvidas]);
   const salvar=(lista:Marca[])=>{definir(lista);avisar(!gravar(chave,lista))};
   function adicionar(a:Ancora,nota=false){
     salvar([...marcas,{id:String(Date.now()),cor,ancora:a,nota:""}]);
