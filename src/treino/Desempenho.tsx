@@ -1,17 +1,15 @@
-import {Incidencia,Edicao} from "./desempenho/Incidencia";
-import {edicoesTep,selecionarEdicoes} from "./desempenho/frequencia";
+import {Incidencia} from "./desempenho/Incidencia";
 import {useEffect, useMemo, useState} from "react";
 import {ArrowRight, Bookmark, Trophy, ChevronRight, Clock3, Search} from "lucide-react";
-import type {DesempenhoProps, Tentativa} from "./tipos";
+import type {DesempenhoProps} from "./tipos";
 import {registros} from "./historico";
-import {calcularStreak, META_STREAK_DIARIA} from "../estado/streak";
-import {chaveDoDia, somarDias, inicioDaChave, diaDaSemana} from "../util/dia";
-import {agrupar, analisar, atividade, curto, ordenarRevisao, resumo, taxa, tempo, type Estado} from "./desempenho/metricas";
+import {chaveDoDia, somarDias, diaDaSemana} from "../util/dia";
+import {agrupar, analisar, curto, ordenarRevisao, type Estado} from "./desempenho/metricas";
 import {Objeto} from "../componentes/Objeto";
 import gigi from "../arte/turma/pensando-gigi.webp";
 import tata from "../arte/turma/aceno-tata.webp";
 import pepe from "../arte/turma/festa-pepe.webp";
-import {Detalhes} from "./desempenho/Detalhes";
+import {PaginaDesempenho} from "./desempenho/Pagina";
 import {INTERVALOS} from "../estado/revisao";
 import "./desempenho.css";
 
@@ -22,7 +20,12 @@ const abas = [
 const buscar=(s:string)=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 type Comecar=(lista:Estado[])=>void;
 
+// A aba Desempenho é a página nova (desempenho/Pagina.tsx), sem a barra de abas: uma coluna só, como no Orto.
 export function Desempenho(props:DesempenhoProps) {
+  return props.aba==="desempenho" ? <PaginaDesempenho {...props}/> : <Abas {...props}/>;
+}
+
+function Abas(props:DesempenhoProps) {
   const {questoes,dados,aba,iniciar}=props;
   const [agora,atualizar]=useState(Date.now);
   useEffect(()=>{
@@ -40,98 +43,10 @@ export function Desempenho(props:DesempenhoProps) {
     <nav aria-label="Seu estudo">{abas.map(([id,nome,icone])=>
       <a key={id} href={"#/"+id} aria-current={aba===id?"page":undefined}><Objeto id={icone}/>{nome}
         {id==="revisao" && fila.length>0 && <b>{fila.length}</b>}</a>)}<a href="#/conquistas"><Trophy size={20}/>Conquistas</a></nav>
-    {aba==="desempenho" ? <Painel {...{itens,tentativas,hoje,agora,fila,comecar}}/> :
-      aba==="temas" ? <Incidencia {...{itens,comecar}}/> :
+    {aba==="temas" ? <Incidencia {...{itens,comecar}}/> :
       <Caderno key={aba} {...{itens,hoje,fila,comecar,props}}/>}
     <p className="ds-legenda">Seu histórico, suas favoritas e suas anotações ficam neste navegador. Os dias seguem o horário de Brasília.</p>
   </div>;
-}
-
-function Painel({itens,tentativas,hoje,agora,fila,comecar}:{
-  itens:Estado[];tentativas:Tentativa[];hoje:string;agora:number;fila:Estado[];comecar:Comecar
-}) {
-  const [periodo,mudar]=useState("tudo");
-  const [desde,datar]=useState(hoje);
-  const [modo,filtrar]=useState("todos");
-  const [nivel,agruparPor]=useState("area");
-  const [destaque,mostrar]=useState("");
-  const inicio=periodo==="tudo"?0:inicioDaChave(periodo==="desde"?desde||hoje:somarDias(hoje,1-Number(periodo)));
-  const [edicao,mudarEdicao]=useState("todas");
-  const edicoes=useMemo(()=>edicoesTep(itens),[itens]);
-  const universo=edicao==="todas"?itens:selecionarEdicoes(edicoes,edicao).flatMap(e=>e.itens);
-  const ids=new Set(universo.map(e=>e.q.id));
-  const ts=tentativas.filter(t=>ids.has(t.id)&&t.data>=inicio && (modo==="todos"||t.modo===modo));
-  const r=resumo(ts);
-  const at=atividade(ts,hoje);
-  // O histórico local é integral. Cada evento conta mesmo depois da oitava tentativa.
-  const streak=calcularStreak(Object.fromEntries(tentativas.map((t,i)=>[i,{q:t.data}])),agora);
-  const dia=at.ultimos.find(d=>d.data===destaque)??at.ultimos[27];
-  const max=Math.max(1,...at.ultimos.map(d=>d.tentativas));
-  const porId=new Map<string,Tentativa[]>();
-  for(const t of ts) {
-    if(!porId.has(t.id)) porId.set(t.id,[]);
-    porId.get(t.id)!.push(t);
-  }
-  const grupos=agrupar(itens.filter(e=>porId.has(e.q.id)),q=>nivel==="area"?q.tema:nivel==="tema"?q.subtema:q.prova.nome)
-    .map(g=>({...g,...resumo(g.itens.flatMap(e=>porId.get(e.q.id)??[]))})).sort((a,b)=>b.tentativas-a.tentativas);
-  const reforcar=grupos.map(g=>({...g,pendentes:g.itens.filter(e=>e.ultimaCorrigida?.certa===false&&porId.get(e.q.id)?.includes(e.ultimaCorrigida))}))
-    .filter(g=>g.pendentes.length).sort((a,b)=>b.pendentes.length-a.pendentes.length);
-  return <>
-    <div className="ds-convite">
-      <img alt="" src={streak.metaHojeAtingida?pepe:fila.length?gigi:tata}/>
-      <div><h2>{streak.metaHojeAtingida?"Meta de hoje alcançada!":tentativas.length?"Seu ritmo de estudo":"Vamos começar?"}</h2>
-        <p>{streak.hojeContagem} respostas hoje. Meta diária de {META_STREAK_DIARIA}. Sequência de {streak.atual} {streak.atual===1?"dia":"dias"}.</p>
-        <progress aria-label="Meta de hoje" max={META_STREAK_DIARIA} value={Math.min(streak.hojeContagem,META_STREAK_DIARIA)}/></div>
-      {fila.length ? <button className="botao principal" onClick={()=>comecar(fila.slice(0,10))}>Revisar {Math.min(10,fila.length)} agora</button> :
-        <a className="botao principal" href="#/treinar">Montar treino <ArrowRight size={16}/></a>}
-    </div>
-    <div className="ds-filtros">
-      <Edicao edicoes={edicoes} valor={edicao} mudar={mudarEdicao} todas/>
-      {["tudo","7","30","90","desde"].map(p=><button key={p} aria-pressed={periodo===p} onClick={()=>mudar(p)}>
-        {p==="desde"?"Desde uma data":p==="tudo"?"Tudo":p+" dias"}</button>)}
-      {periodo==="desde"&&<input type="date" aria-label="Data inicial" max={hoje} value={desde} onChange={e=>datar(e.target.value)}/>}
-      <select aria-label="Modo" value={modo} onChange={e=>filtrar(e.target.value)}>
-        <option value="todos">Todos os modos</option><option value="treino">Treino</option><option value="simulado">Simulado</option>
-      </select>
-    </div>
-    <div className="ds-cabeca">
-      <strong>Cobertura · {r.distintas} de {universo.length} questões ({taxa(r.distintas,universo.length)})</strong>
-      <a href="#/temas">Ver frequência no TEP <ArrowRight size={16}/></a>
-    </div>
-    <section className="ds-numeros" aria-label="Resultados do período" aria-live="polite">
-      {[[r.total?taxa(r.certas,r.total):"–","Acertos",r.certas+" de "+r.total+" corrigidas"],
-        [r.tentativas,"Respostas",r.distintas+" questões distintas"],
-        [tempo(r.segundos),"Tempo de estudo",r.tentativas?tempo(r.segundos/r.tentativas)+" por resposta":"Sem respostas"],
-        [r.total-r.certas,"Erros","No período selecionado"]].map(([valor,titulo,detalhe])=>
-          <div key={titulo}><span>{titulo}</span><strong>{valor}</strong><small>{detalhe}</small></div>)}
-    </section>
-    <div className="ds-paineis">
-      <section className="ds-papel">
-        <div className="ds-cabeca"><h2>Acertos</h2><select aria-label="Agrupar resultados" value={nivel} onChange={e=>agruparPor(e.target.value)}>
-          <option value="area">Por área</option><option value="tema">Por tema</option><option value="prova">Por prova</option>
-        </select></div>
-        {!grupos.length?<p>Responda questões neste período para comparar seus resultados.</p>:
-        <div className="ds-lista">{grupos.map(g=><div className="ds-linha" key={g.nome}>
-          <div><strong>{g.nome}</strong><small>{g.certas} de {g.total} corrigidas</small></div>
-          <div><b>{taxa(g.certas,g.total)}</b>{g.total>0&&<progress aria-label={g.nome} value={g.certas} max={g.total}/>}</div>
-        </div>)}</div>}
-      </section>
-      <section className="ds-papel">
-        <h2>Últimas quatro semanas</h2><p>Respostas por dia nos filtros selecionados</p>
-        <div className="ds-colunas">{at.ultimos.map(d=><button key={d.data} onClick={()=>mostrar(d.data)} onFocus={()=>mostrar(d.data)}
-          aria-pressed={d.data===dia.data} aria-label={curto(d.data)+", "+d.tentativas+" respostas"}>
-          <span style={{height:Math.max(3,d.tentativas/max*100)+"%"}}/></button>)}</div>
-        <div className="ds-eixo">{[0,7,14,21,27].map(i=><small key={i}>{curto(at.ultimos[i].data)}</small>)}</div>
-        <p role="status"><strong>{curto(dia.data)}</strong> · {dia.tentativas} respostas · {dia.certas} acertos</p>
-        <small>Seu recorde geral é de {streak.recorde} dias seguidos com a meta alcançada.</small>
-      </section>
-      {ts.length>0&&<Detalhes ts={ts}/>}
-      <section className="ds-papel"><h2>Para reforçar</h2>
-      {reforcar.slice(0,4).map(g=><div className="ds-linha" key={g.nome}><strong>{g.nome}</strong><button className="botao" onClick={()=>comecar(g.pendentes.slice(0,10))}>Retomar · {Math.min(10,g.pendentes.length)} {g.pendentes.length===1?"erro":"erros"}</button></div>)}
-      {!reforcar.length&&<p>Nenhum erro em aberto neste recorte.</p>}
-      </section>
-    </div>
-  </>;
 }
 
 function Caderno({itens,hoje,fila,comecar,props}:{
