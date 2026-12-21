@@ -65,5 +65,5 @@ public/acervo-ped/          acervo gerado do Ped
 conteudo/ped/               biblioteca, classificações/escalas, casos, calculadoras (fonte)
 docs/pedquestoes/           este brainstorm e os documentos vivos do Ped
 fixtures/ped/               testes das calculadoras com casos-gabarito
-~/PedQuestoes-Biblioteca/   (fora do git) livros, provas, checkpoint
+~/PedQuestoes/Biblioteca/   (fora do git) livros, provas, checkpoint
 ```

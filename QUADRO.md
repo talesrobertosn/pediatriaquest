@@ -1,0 +1,16 @@
+# Quadro de tarefas
+
+Atualizado pelo Claude (coordenador). Estados: a fazer, fazendo, em revisão, pronto.
+
+| # | Tarefa | Dono | Branch | Estado | Critério de pronto |
+|---|---|---|---|---|---|
+| 1 | Modelo de ferramenta do Ped (`nucleo/tipos.ts`) e registro (`nucleo/registro.ts`) | Claude | `claude/nucleo-calculadoras` | fazendo | Tipos em português, com fonte, origem, licença e estado de revisão |
+| 2 | Escores em português sobre o motor do PedsCore: Apgar, Silverman-Andersen, Westley, PECARN (duas faixas) | Claude | `claude/nucleo-calculadoras` | fazendo | Rótulos em português, testes com casos conhecidos |
+| 3 | Contas em português sobre o motor do pediatric-calculators: hidratação de manutenção, taxa de infusão de glicose, superfície corporal, IMC | Claude | `claude/nucleo-calculadoras` | a fazer | Idem |
+| 4 | Critérios Phoenix de sepse em TypeScript, portados de `terceiros/phoenix/phoenix.py` | Codex | `codex/phoenix` | a fazer | `nucleo/phoenix/` com funções puras para os 4 sistemas, o total, sepse e choque séptico, e o Phoenix-8; testes cobrindo as vinhetas de `terceiros/phoenix/tests-r/`; `npm test` passando |
+| 5 | Página local de teste das calculadoras | Claude | `claude/nucleo-calculadoras` | a fazer | Abre no navegador sem servidor de produção |
+
+## Regras do quadro
+
+- Uma tarefa, um dono, uma branch. Quem termina avisa o coordenador; o coordenador revisa e abre o PR.
+- Pendência clínica (algo que a pediatra precisa decidir) vai para `nucleo/PENDENCIAS-CLINICAS.md`.

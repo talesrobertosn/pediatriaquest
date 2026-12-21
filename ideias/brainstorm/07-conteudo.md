@@ -92,7 +92,7 @@ diarreia, dengue, tuberculose, sífilis); Programa de Reanimação Neonatal da S
 bilirrubina 2022, febre no lactente 2021, hipertensão 2017); OMS (curvas, aleitamento); ISPAD (cetoacidose);
 neonatologia: Cloherty & Stark, Avery, Fanaroff & Martin.
 
-**Livros e provas nunca no git** (regra do Orto): vão para `~/PedQuestoes-Biblioteca/` no computador do Tales.
+**Livros e provas nunca no git** (regra do Orto): vão para `~/PedQuestoes/Biblioteca/` no computador do Tales.
 
 ## 7.5 Linha de produção (herança do Orto, adaptada)
 
@@ -122,7 +122,7 @@ ideia para a fase de construção; **nada disso roda agora**.
 **As 14 regras do roteiro, já adaptadas ao Ped:**
 
 1. Baixar os PDFs e registrar cada falha (link quebrado, arquivo vazio, PDF sem texto).
-2. Guardar o original intacto e o endereço de origem. No Ped: em `~/PedQuestoes-Biblioteca/provas/`, nunca no
+2. Guardar o original intacto e o endereço de origem. No Ped: em `~/PedQuestoes/Biblioteca/provas/`, nunca no
    git.
 3. Reconhecer o tipo de cada documento: caderno, gabarito preliminar, gabarito definitivo, resposta esperada da
    discursiva, comentário oficial, checklist de prova prática.

@@ -1,0 +1,16 @@
+{
+  "name": "pedquestoes",
+  "private": true,
+  "type": "module",
+  "description": "Ped Questoes: motores de calculo (fase inicial da construcao)",
+  "scripts": {
+    "test": "vitest run && npm run test:contas",
+    "test:contas": "node --import tsx --test terceiros/pediatric-calculators/lib/engine.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.3",
+    "vitest": "^4.0.16",
+    "tsx": "^4.19.0"
+  }
+}

@@ -212,6 +212,6 @@ pediatria: "Receituário", "Plantão das 3h14", "Caderneta" (vira **Caderneta da
 - Codex usa branches `codex/...` e lotes numerados; Claude usa `claude/...` e lotes `cNN`; divisão por capítulo
   ou por tema; um escritor por vez no acervo (`flock`); prompts prontos em `docs/prompts/`.
 - Muita coisa vive fora do git, em `~/OrtoQuestoes-Biblioteca/` (livros, provas, checkpoint, `REVISAR-TALES.md`,
-  ferramentas). **No Ped: `~/PedQuestoes-Biblioteca/`** com a mesma estrutura.
+  ferramentas). **No Ped: `~/PedQuestoes/Biblioteca/`** com a mesma estrutura.
 
 A Parte 12 detalha a divisão de trabalho Claude x Codex para o Ped.
