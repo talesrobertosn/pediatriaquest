@@ -18,7 +18,7 @@ type Grupo = 'todas' | 'risco' | 'voltar' | 'assinantes' | 'gratuitos'
 const GRUPOS: Array<[Grupo, string]> = [['todas', 'Todas'], ['risco', 'Em risco de parar'], ['voltar', 'Acesso terminou'], ['assinantes', 'Assinantes'], ['gratuitos', 'Plano gratuito']]
 const noGrupo = (x: Pronta, g: Grupo) => g === 'todas' ? true : g === 'risco' ? x.carta.tipo === 'como_estao' : g === 'voltar' ? x.carta.tipo === 'acesso_terminou' : x.grupo === g
 const hoje = () => new Date().toISOString().slice(0, 10)
-const CHAVE_PULADAS = () => `oq:admin:prontas-puladas:${hoje()}`
+const CHAVE_PULADAS = () => `pq:admin:prontas-puladas:${hoje()}`
 function lerPuladas(): Set<string> { try { return new Set(JSON.parse(localStorage.getItem(CHAVE_PULADAS()) ?? '[]')) } catch { return new Set() } }
 
 export default function Prontas() {

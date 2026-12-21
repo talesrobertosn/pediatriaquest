@@ -9,7 +9,7 @@ export function BackupProgresso() {
   function exportar() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(criarBackup(), null, 2)], { type: 'application/json' }))
     const a = document.createElement('a')
-    a.href = url; a.download = `ortoquestoes-progresso-${new Date().toISOString().slice(0, 10)}.json`
+    a.href = url; a.download = `pedquestoes-progresso-${new Date().toISOString().slice(0, 10)}.json`
     a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
     definirMensagem('Backup preparado para download.')
   }

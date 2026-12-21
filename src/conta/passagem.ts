@@ -8,7 +8,7 @@
  * guardado neste navegador até a sessão chegar, e quem cuida da volta o retira.
  */
 
-const CHAVE = 'ortoquestoes:voltar-depois'
+const CHAVE = 'pedquestoes:voltar-depois'
 // O link de confirmação costuma ser aberto em minutos, às vezes no dia seguinte.
 const VALIDADE_MS = 24 * 60 * 60 * 1000
 

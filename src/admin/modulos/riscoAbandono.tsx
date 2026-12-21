@@ -7,7 +7,7 @@ import { usarNav } from '../nav'
 import { Icone } from '../ui/Icone'
 import { iniciais, inteiro } from '../ui/formato'
 
-const CHAVE = 'oq:admin:pesos-risco'
+const CHAVE = 'pq:admin:pesos-risco'
 function lerPesos(): Pesos {
   try { const s = localStorage.getItem(CHAVE); if (s) return { ...PESOS_PADRAO, ...JSON.parse(s) } } catch { /* sem armazenamento */ }
   return PESOS_PADRAO

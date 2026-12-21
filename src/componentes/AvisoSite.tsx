@@ -4,9 +4,9 @@ import { Icone } from './Icone'
 import { ANUNCIO_VIDEO } from './anuncioVideo'
 
 interface Aviso { id: number | string; texto: string; link: string | null; rotulo_link: string | null; tom: 'info' | 'destaque' | 'alerta' }
-const CHAVE = 'oq-aviso-dispensado'
-const CHAVE_ULTIMO = 'oq-aviso-ultimo'
-const CHAVE_VIDEO = 'oq-aviso-video-dispensado'
+const CHAVE = 'pq-aviso-dispensado'
+const CHAVE_ULTIMO = 'pq-aviso-ultimo'
+const CHAVE_VIDEO = 'pq-aviso-video-dispensado'
 
 /** Faixa do vídeo novo, enquanto o leitor não a fechar. */
 /** Qual faixa mostrar: o aviso de alerta do painel vem na frente; depois a do vídeo novo (até ser fechada); depois os outros avisos. */

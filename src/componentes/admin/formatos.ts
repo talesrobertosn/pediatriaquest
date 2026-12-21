@@ -285,7 +285,7 @@ export function textoLote(s: { enviados: number; falhas: number; adiados: number
  * Enviar e-mails é uma página só (21/10/2026): lembretes, cartas, relatórios e os últimos envios.
  * Quando uma parte manda e-mails, as outras recarregam (a cadência e o histórico mudam para todas).
  */
-const EVENTO_EMAILS = 'oq:admin:emails-enviados'
+const EVENTO_EMAILS = 'pq:admin:emails-enviados'
 export const avisarEmailsEnviados = () => window.dispatchEvent(new Event(EVENTO_EMAILS))
 export function ouvirEmailsEnviados(aoMudar: () => void) {
   window.addEventListener(EVENTO_EMAILS, aoMudar)

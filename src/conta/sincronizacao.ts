@@ -244,7 +244,7 @@ export function iniciarSincronizacao(cliente: ClienteSupabase, idUsuario: string
     if (!valido() || executando) return
     const travas = (navigator as Navigator & { locks?: LockManager }).locks
     if (!navigator.onLine || typeof travas?.request !== 'function') return ciclo()
-    await travas.request(`ortoquestoes:sincronia:${idUsuario}`, { ifAvailable: true }, async trava => {
+    await travas.request(`pedquestoes:sincronia:${idUsuario}`, { ifAvailable: true }, async trava => {
       if (!trava) { agendar(); return }
       await ciclo()
     })
@@ -383,7 +383,7 @@ export function iniciarSincronizacao(cliente: ClienteSupabase, idUsuario: string
   }
   // Outra aba pode ter enfileirado operações: recarrega o estado persistido antes de sincronizar.
   function outraAba(evento: StorageEvent) {
-    if (!valido() || evento.key !== `ortoquestoes:conta:${idUsuario}:sincronia:v1`) return
+    if (!valido() || evento.key !== `pedquestoes:conta:${idUsuario}:sincronia:v1`) return
     estado = ler<EstadoSync>('sincronia:v1', estadoVazio()); agendar()
   }
   // Foco, visibilidade e volta da página chegam juntos: um ciclo só.

@@ -90,7 +90,7 @@ export function PainelAdmin({ consulta }: { consulta: URLSearchParams }) {
 function Casca({ estado }: { estado: EstadoUrl }) {
   const p = usarPainel()
   const { alternar } = usarTema()
-  const atualizarPainel = () => { if (estado.parte === 'prontas') window.dispatchEvent(new Event('oq:hub:atualizar')); void p.atualizar() }
+  const atualizarPainel = () => { if (estado.parte === 'prontas') window.dispatchEvent(new Event('pq:hub:atualizar')); void p.atualizar() }
   const area = areaDe(estado.parte)
   const parte = defParte(estado.parte)
   const [pessoa, definirPessoa] = useState<{ id: string; aba?: AbaFicha } | null>(null)

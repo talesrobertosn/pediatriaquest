@@ -14,6 +14,8 @@
  *
  * Variações temáticas (Natal, por exemplo) devem partir deste desenho.
  */
+import { ESPECIALIDADE } from '../especialidade'
+
 export type VarianteSimbolo = 'selo' | 'traco'
 
 interface Props {
@@ -120,13 +122,13 @@ function Nome({ tamanho }: { tamanho: number }) {
       style={{
         fontFamily: 'var(--fonte-marca)',
         fontSize: tamanho,
-        letterSpacing: '-0.02em',
+        letterSpacing: '-0.01em',
         lineHeight: 1,
         whiteSpace: 'nowrap',
       }}
     >
-      <span style={{ fontWeight: 800 }}>Orto</span>{' '}
-      <span style={{ fontWeight: 500 }}>Questões</span>
+      <span style={{ fontWeight: 700 }}>{ESPECIALIDADE.nomePartes[0]}</span>{' '}
+      <span style={{ fontWeight: 600 }}>{ESPECIALIDADE.nomePartes[1]}</span>
     </span>
   )
 }

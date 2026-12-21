@@ -19,7 +19,7 @@ import { guardarVoltar, rotaVoltar, tomarVoltar } from './passagem'
  * volta para onde estava antes de tocar no botão.
  */
 
-const PEDIDO = 'ortoquestoes:google-pedido'
+const PEDIDO = 'pedquestoes:google-pedido'
 
 let disponivel: Promise<boolean> | null = null
 function consultarDisponivel(): Promise<boolean> {

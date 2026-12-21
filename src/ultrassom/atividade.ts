@@ -1,4 +1,4 @@
-const EVENTO = 'oq-ultrassom-atividade'
+const EVENTO = 'pq-ultrassom-atividade'
 export const MARCA_ULTRASSOM = 'simulador aberto'
 let cena: { regiao: string } | null = null
 

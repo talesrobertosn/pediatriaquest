@@ -9,7 +9,7 @@ import type { ClienteSupabase } from './supabase'
  * for aberto em outro aparelho, o "Complete seu perfil" da capa pede o que
  * faltar. Só preenche campos que ainda estão vazios na conta.
  */
-const CHAVE = 'ortoquestoes:perfil-pendente'
+const CHAVE = 'pedquestoes:perfil-pendente'
 const VALIDADE_MS = 3 * 24 * 60 * 60 * 1000
 
 export function guardarPerfilPendente(email: string, dados: Record<string, unknown>) {

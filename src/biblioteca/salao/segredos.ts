@@ -61,7 +61,7 @@ export function acharSegredo(id: IdSegredo): boolean {
   window.dispatchEvent(new CustomEvent<IdSegredo>(EVENTO_SEGREDO, { detail: id }))
   return true
 }
-export const EVENTO_SEGREDO = 'ortoquestoes:segredo'
+export const EVENTO_SEGREDO = 'pedquestoes:segredo'
 
 /** Palavras do fichário que fazem alguma coisa no salão (sem acento, minúsculas, a busca inteira). */
 export const PALAVRAS: Record<string, { segredo: IdSegredo; aviso: string }> = {

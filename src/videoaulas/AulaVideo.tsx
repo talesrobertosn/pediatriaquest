@@ -17,8 +17,8 @@ function irAoBloco(el: HTMLElement | null, block: ScrollLogicalPosition = 'start
 }
 
 const VELOCIDADES = [1, 1.25, 1.5, 2]
-const CHAVE_VOLUME = 'oq-videos-volume'
-const CHAVE_PAUSAR = 'oq-videos-pausar'
+const CHAVE_VOLUME = 'pq-videos-volume'
+const CHAVE_PAUSAR = 'pq-videos-pausar'
 /** Pausado há este tanto, a coruja cochila no canto do vídeo. */
 const COCHILO_MS = 90_000
 /** Tocando, o ponto sobe para a conta a cada 2 minutos (fora pausar, terminar capítulo e sair). */

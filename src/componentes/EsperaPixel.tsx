@@ -1,3 +1,5 @@
+import { arteDoOrtoLigada } from '../especialidade/arte'
+import { Personagem } from '../especialidade/Personagem'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { recurso } from '../config'
 import '../estilos/componentes/EsperaPixel.css'
@@ -19,7 +21,7 @@ const FRASES_CORUJA: Array<[string, 'voo-curto' | 'livro' | 'ampulheta' | 'osso'
 const GatoEspera = lazy(() => carregarGato().then((m) => ({ default: m.GatoEspera })))
 // O gato (código e folha) desce quando o aparelho fica ocioso, longe das requisições da página: na próxima espera,
 // ele já está pronto e não disputa a rede com o conteúdo.
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && arteDoOrtoLigada()) {
   const adiantar = () => { void carregarGato().then((m) => m.carregarFolhaCenas()).catch(() => undefined) }
   const ocioso = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback
   if (ocioso) ocioso(adiantar, { timeout: 8000 }); else window.setTimeout(adiantar, 5000)
@@ -48,7 +50,31 @@ const semMovimento = () => typeof matchMedia !== 'undefined' && matchMedia('(pre
  * esticada para a cena terminar (o conteúdo chega, a espera some), o leitor de tela ouve só "Carregando" uma vez e
  * `acao` só aparece se a espera passar de 3 s.
  */
-export function EsperaPixel({ rotulo = 'Carregando', acao, sorteioFixo }: { rotulo?: string; acao?: ReactNode; /** Só para prévias e testes (de 0,12 a 0,3 é a coruja). */ sorteioFixo?: number }) {
+/** A espera do site. No Ped, sem os bichos do Orto: o personagem da casa (quando a arte chegar) e o que está carregando. */
+export function EsperaPixel(props: { rotulo?: string; acao?: ReactNode; sorteioFixo?: number }) {
+  return arteDoOrtoLigada() ? <EsperaDoOrto {...props} /> : <EsperaDaCasa {...props} />
+}
+
+function EsperaDaCasa({ rotulo = 'Carregando', acao }: { rotulo?: string; acao?: ReactNode }) {
+  const [visivel, definirVisivel] = useState(false)
+  const [demorou, definirDemorou] = useState(false)
+  useEffect(() => { const t = window.setTimeout(() => definirVisivel(true), ATRASO_MS); return () => window.clearTimeout(t) }, [])
+  useEffect(() => {
+    if (!acao) return
+    const t = window.setTimeout(() => definirDemorou(true), 3000)
+    return () => window.clearTimeout(t)
+  }, [acao])
+  return (
+    <div className={'espera-pixel' + (visivel ? '' : ' espera-pixel--escondida')} role="status" aria-live="polite">
+      <span className="so-leitor">{rotulo}</span>
+      {visivel && <Personagem quem="tata" pose="correndo" tamanho={64} />}
+      {visivel && <p className="espera-pixel__frase espera-pixel__frase--parada" aria-hidden="true">{rotulo}…</p>}
+      {demorou && <div className="espera-pixel__acao">{acao}</div>}
+    </div>
+  )
+}
+
+function EsperaDoOrto({ rotulo = 'Carregando', acao, sorteioFixo }: { rotulo?: string; acao?: ReactNode; /** Só para prévias e testes (de 0,12 a 0,3 é a coruja). */ sorteioFixo?: number }) {
   const [visivel, definirVisivel] = useState(false)
   const [sorteio] = useState(() => sorteioFixo ?? Math.random())
   const [guerreiro, definirGuerreiro] = useState(() => sorteio < 0.12)

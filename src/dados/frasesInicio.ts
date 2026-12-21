@@ -97,7 +97,7 @@ export const FRASES_INICIO: FraseInicio[] = [
   f('Pequenas doses, grandes consolidações', 'Vinte minutos bem usados valem mais do que uma noite em claro.'),
 ]
 
-const CHAVE = 'oq-frase-inicio'
+const CHAVE = 'pq-frase-inicio'
 
 /** Ordem embaralhada, mas fixa (sempre a mesma), para o rodízio não repetir. */
 const ORDEM = (() => {

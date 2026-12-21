@@ -9,7 +9,7 @@ const TIPOS: Array<[string, string]> = [
 ]
 
 /** Evento para abrir o relato a partir de outro ponto da questão (ex.: "Parece ter erro" no comentário). */
-export const EVENTO_RELATAR = 'ortoquestoes:relatar-erro'
+export const EVENTO_RELATAR = 'pedquestoes:relatar-erro'
 export function pedirRelato(idQuestao: string, tipo = 'comentario') {
   window.dispatchEvent(new CustomEvent(EVENTO_RELATAR, { detail: { idQuestao, tipo } }))
 }

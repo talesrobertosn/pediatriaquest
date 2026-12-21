@@ -20,10 +20,10 @@ let promessaIndice: Promise<Indice> | null = null
 
 /** Pedido do índice feito pelo index.html antes do código carregar; usado uma vez. */
 function adiantado(): Promise<Response | null> | null {
-  const janela = window as unknown as { __indiceOrtoQuestoes?: Promise<Response> }
-  const pedido = janela.__indiceOrtoQuestoes
+  const janela = window as unknown as { __indiceDoAcervo?: Promise<Response> }
+  const pedido = janela.__indiceDoAcervo
   if (!pedido) return null
-  delete janela.__indiceOrtoQuestoes
+  delete janela.__indiceDoAcervo
   // Se o pedido adiantado falhar, o fetch normal tenta de novo.
   return pedido.then(r => (r.ok ? r : null), () => null)
 }

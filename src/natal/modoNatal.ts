@@ -8,9 +8,11 @@
  *   `?natal=auto` volta a seguir a data.
  * - O CSS pergunta por `<html data-natal="sim">`; o código, por `modoNatalAtivo()`.
  */
+import { temRecurso } from '../especialidade'
+
 export const MODO_NATAL = {
   /** A chave geral. Com false, nada de Natal aparece, nem dentro do período. */
-  ligado: true,
+  ligado: temRecurso('eventosSazonais'),
   /**
    * No ar para todos? Com false, o modo Natal só aparece em quem testa com `?natal=1`. Cada peça nova só entra no ar
    * depois do OK do Tales nos prints (21/11/2026: aprovada a inicial com o fio de luzes, a árvore, a guirlanda e o boneco).
@@ -21,7 +23,7 @@ export const MODO_NATAL = {
   ate: [1, 6] as const,
 }
 
-const CHAVE = 'oq:natal'
+const CHAVE = 'pq:natal'
 type Forcado = 'sim' | 'nao' | null
 
 const relogio = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', month: '2-digit', day: '2-digit' })

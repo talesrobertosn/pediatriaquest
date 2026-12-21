@@ -4,7 +4,7 @@ import { conferirAnexos, descreverSituacao, montarCarta, MOTIVOS_SUPORTE } from 
 
 /**
  * Suporte do site (19/10/2026): a página /contato manda a mensagem por aqui e ela chega
- * no e-mail do Tales (SUPORTE_PARA, padrão talesroberto23@gmail.com, o SITE.contato do
+ * no e-mail do Tales (SUPORTE_PARA, padrão contato@pedquestoes.com.br, o SITE.contato do
  * src/config.ts), pelo Resend, com "responder para" no e-mail de quem escreveu.
  *
  * POST, corpo JSON:
@@ -32,7 +32,7 @@ import { conferirAnexos, descreverSituacao, montarCarta, MOTIVOS_SUPORTE } from 
  * caminho de reserva (copiar, Gmail, aplicativo de e-mail).
  */
 
-const PARA = () => (Deno.env.get('SUPORTE_PARA') ?? 'talesroberto23@gmail.com').trim()
+const PARA = () => (Deno.env.get('SUPORTE_PARA') ?? 'contato@pedquestoes.com.br').trim()
 /** As respostas de um toque que a página pode mandar, com os valores aceitos. */
 const CAMPOS: Record<string, readonly string[] | null> = {
   Plano: ['Mensal', 'Semestral', 'Anual', 'Não sei'],

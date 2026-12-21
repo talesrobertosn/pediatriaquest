@@ -80,8 +80,8 @@ export function previaConvite(codigo: string): Promise<string | null> {
 
 // O convite recebido fica guardado até a pessoa entrar na conta (pode criar a
 // conta pelo Google, sair e voltar): fora do prefixo por conta, vale no aparelho.
-const RECEBIDO = 'ortoquestoes:convite-recebido'
-const USADO = 'ortoquestoes:convite-usado'
+const RECEBIDO = 'pedquestoes:convite-recebido'
+const USADO = 'pedquestoes:convite-usado'
 
 export function guardarConviteRecebido(codigo: string) {
   try { localStorage.setItem(RECEBIDO, JSON.stringify({ codigo, em: Date.now() })) } catch { /* sem armazenamento */ }

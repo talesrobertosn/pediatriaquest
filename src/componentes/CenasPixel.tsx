@@ -1,7 +1,9 @@
+import { arteDoOrtoLigada } from '../especialidade/arte'
 import type { CSSProperties, ReactNode } from 'react'
 import { CorujaPixel } from '../biblioteca/sala/CorujaPixel'
 import { GatoPixel } from './mascote/GatoPixel'
-import { recurso } from '../config'
+import { recurso, SITE } from '../config'
+import { Personagem } from '../especialidade/Personagem'
 import { href } from '../util/rotas'
 
 /**
@@ -25,6 +27,20 @@ export function GatoDormindo({ titulo, texto, acao }: { titulo: string; texto: R
 
 /** Página não encontrada: um mapa de RPG com o caminho de volta. */
 export function MapaPerdido() {
+  // No Ped: a página 404 sem a cena de RPG nem o trocadilho de ortopedia.
+  if (!arteDoOrtoLigada()) return (
+    <article className="empilha-2 limite-leitura">
+      <section className="ped-preparo">
+        <Personagem quem="pepe" pose="parado" tamanho={120} />
+        <h1>Esta página não existe por aqui</h1>
+        <p>O endereço pode ter mudado ou a página ainda não foi aberta no {SITE.nome}. Volte ao início e siga de lá.</p>
+        <div className="ped-preparo__acoes">
+          <a className="botao botao--principal botao--grande" href={href('/')}>Voltar ao início</a>
+          <a className="botao botao--grande" href={href('/contato')}>Suporte e contato</a>
+        </div>
+      </section>
+    </article>
+  )
   return (
     <article className="empilha-2 limite-leitura">
       <section className="mapa-perdido">

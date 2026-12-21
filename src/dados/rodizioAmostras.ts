@@ -19,7 +19,7 @@ export interface AmostraInicio extends ResumoAmostra {
 
 export const AMOSTRAS_INICIO: ResumoAmostra[] = AMOSTRAS
 
-const CHAVE = 'oq-amostra-inicio'
+const CHAVE = 'pq-amostra-inicio'
 
 /** Ordem embaralhada, mas fixa, para o rodízio não repetir antes de passar por todas. */
 const ORDEM = (() => {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-const CHAVE_TAXA = 'oq-admin-taxa-pix'
-const EVENTO = 'oq:admin:taxa-pix'
+const CHAVE_TAXA = 'pq-admin-taxa-pix'
+const EVENTO = 'pq:admin:taxa-pix'
 
 /**
  * A taxa de renovação do Pix escolhida no Financeiro (simulador ou calendário), guardada no navegador e a

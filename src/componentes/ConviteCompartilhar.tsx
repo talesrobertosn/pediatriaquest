@@ -12,7 +12,7 @@ import { Icone } from './Icone'
  */
 
 // Global em armazenamento.ts: sobrevive à limpeza de dados de visitante.
-const CHAVE = 'ortoquestoes:convite-compartilhar'
+const CHAVE = 'pedquestoes:convite-compartilhar'
 const DIA = 86_400_000
 const PAUSA_ENTRE_EXIBICOES = 7 * DIA
 /** Deixa a pessoa ver o resultado antes de o balão entrar. */

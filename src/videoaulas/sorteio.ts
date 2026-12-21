@@ -51,7 +51,7 @@ export const CORUJAS_TOPO: CorujaTopo[] = [
 /** Poses da coruja nos painéis da página do vídeo (sem as que pedem céu). */
 export const CORUJAS_PAINEL: EstadoCoruja[] = ['anotando', 'livro', 'pipoca', 'piscando', 'cafe', 'fones']
 
-const CHAVE = 'oq-videos-sorteio'
+const CHAVE = 'pq-videos-sorteio'
 
 function lerUltimo(): Record<string, number> {
   try { return JSON.parse(localStorage.getItem(CHAVE) ?? '{}') as Record<string, number> } catch { return {} }
@@ -115,7 +115,7 @@ export const SUGESTOES_BUSCA: Record<string, string[]> = {
   'malformacoes-congenitas-da-mao': ['sindactilia', 'polidactilia', 'Madelung', 'Apert', 'Wassel', 'fenda'],
 }
 
-const CHAVE_SUGESTOES = 'oq-videos-sugestoes'
+const CHAVE_SUGESTOES = 'pq-videos-sugestoes'
 
 /** Os termos de um vídeo: a lista acima ou, para um vídeo novo, o título até a primeira vírgula. */
 export function termosDoVideo(video: { slug: string; titulo: string }): string[] {

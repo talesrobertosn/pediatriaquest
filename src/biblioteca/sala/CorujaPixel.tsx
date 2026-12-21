@@ -1,3 +1,4 @@
+import { arteDoOrtoLigada } from '../../especialidade/arte'
 import { modoNatalAtivo } from '../../natal/modoNatal'
 import type { CSSProperties } from 'react'
 import { urlCss } from '../../config'
@@ -36,6 +37,7 @@ const POSES_NATAL = 'pixel/mascote/coruja-poses-natal.png?v=turquesa1'
 export const QUADRO_CORUJA = { w: 44, h: 32, pes: 31 }
 
 export function CorujaPixel({ estado, className = '', style, natal = modoNatalAtivo() }: { estado: EstadoCoruja; className?: string; style?: CSSProperties; natal?: boolean }) {
+  if (!arteDoOrtoLigada()) return null
   const nome = ((APELIDOS as Record<string, LinhaCoruja>)[estado] ?? estado) as LinhaCoruja
   const pose = (LINHAS_CORUJA_POSES as readonly string[]).indexOf(nome)
   const linhas: readonly string[] = pose >= 0 ? LINHAS_CORUJA_POSES : LINHAS_CORUJA

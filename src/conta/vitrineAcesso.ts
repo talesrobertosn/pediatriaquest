@@ -56,7 +56,7 @@ const EMBLEMAS = [
 
 export interface Vitrine { titulo: string; lide: string; amostra: AmostraQuestao; emblemas: string[]; ordem: number[]; indices: Record<string, number> }
 
-const CHAVE = 'oq:vitrine-acesso:v1'
+const CHAVE = 'pq:vitrine-acesso:v1'
 /** Sorteia sem repetir o que apareceu na última visita (cada lista anda por conta própria). */
 function sortear(n: number, antes: number | undefined) {
   if (n <= 1) return 0
@@ -89,7 +89,7 @@ export function guardarVitrine(v: Vitrine) {
  * Guarda só o primeiro nome, junto do e-mail da conta: a tela de entrar cumprimenta pelo nome apenas enquanto o
  * e-mail no campo for o mesmo (outra pessoa digitando outro e-mail não vê o nome de ninguém).
  */
-const CHAVE_NOME = 'oq:vitrine-acesso:nome'
+const CHAVE_NOME = 'pq:vitrine-acesso:nome'
 
 export function lembrarNome(email: string, nome: string) {
   const primeiro = nome.trim().split(/\s+/)[0]?.slice(0, 40) ?? ''

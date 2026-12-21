@@ -9,6 +9,8 @@ import { Icone, type NomeIcone } from './Icone'
 import { AvisoBloqueioDiario } from './AvisoBloqueioDiario'
 import { usarAssinante } from '../conta/plano'
 import { MenuGeral } from './MenuGeral'
+import { SITE } from '../config'
+import { rotaDisponivel, temRecurso } from '../especialidade'
 
 // Destinos em cima (computador) e embaixo (celular, até 40rem), com os mesmos
 // ícones. Entre 40 e 56rem a barra de baixo ainda não aparece e o topo não
@@ -16,27 +18,27 @@ import { MenuGeral } from './MenuGeral'
 // Flashcards saiu do beta em 25/10/2026 (pedido do Tales). Em 13 e 14/11/2026 o Tales
 // pediu os Resumos no lugar dos Flashcards nas duas barras; os Flashcards seguem no Menu. A Revisão continua no menu e na página inicial.
 interface Destino { destino: string; rotulo: string; icone: NomeIcone; secundario?: boolean; beta?: boolean; classe?: string }
-const LINKS: Destino[] = [
+const TODOS_OS_LINKS: Destino[] = [
   { destino: '/treinar', rotulo: 'Treinar', icone: 'livro' },
   { destino: '/resumos', rotulo: 'Resumos', icone: 'resumo' },
-  // Vídeos (30/11/2026): no topo do computador; no celular, na barra de baixo ao lado dos Shorts desde 01/12/2026.
   { destino: '/videos', rotulo: 'Vídeos', icone: 'videoaula', secundario: true },
-  // Ranking no lugar das Classificações (Tales, 09/12/2026: "ranking é mais importante"); as Classificações seguem no
-  // Menu e ganham banner na página inicial.
-  { destino: '/ranking', rotulo: 'Ranking', icone: 'trofeu', classe: 'ranking' },
-  // Classificações de volta ao topo do computador, ao lado do Ranking (Tales, 10/12/2026); no celular seguem no Menu.
-  { destino: '/classificacoes', rotulo: 'Classificações', icone: 'classificacao', secundario: true },
   { destino: '/cronograma', rotulo: 'Cronograma', icone: 'calendario', secundario: true },
+  { destino: '/ranking', rotulo: 'Ranking', icone: 'trofeu', classe: 'ranking' },
+  { destino: '/classificacoes', rotulo: 'Classificações', icone: 'classificacao', secundario: true },
   { destino: '/dados', rotulo: 'Desempenho', icone: 'grafico' },
 ]
+// Só os destinos ligados nesta especialidade (especialidade/ped.ts).
+const LINKS: Destino[] = TODOS_OS_LINKS.filter((l) => rotaDisponivel(l.destino))
 /**
- * Barra de baixo: Início, Treinar, Shorts, Vídeos, Resumos, Cronograma, Desempenho e o Menu. Os Shorts entraram no lugar do
- * Ranking em 25/11/2026 (pedido do Tales: "no menu embaixo, para ficar mais visível"); o Ranking segue no topo e no Menu.
- * Os Vídeos entraram ao lado dos Shorts em 01/12/2026 (pedido do Tales: "acessível no menu do celular, como os Shorts").
+ * Barra de baixo do celular: no máximo cinco itens contando o Menu (docs do Ped, seção 2.7: dedo de plantonista).
  */
+const NA_BARRA = ['/treinar', '/shorts', '/resumos', '/dados']
 const LINKS_CELULAR: Destino[] = [
   { destino: '/', rotulo: 'Início', icone: 'mapa' },
-  LINKS[0], { destino: '/shorts', rotulo: 'Shorts', icone: 'shorts', classe: 'shorts' }, { ...LINKS[2], classe: 'videos' }, LINKS[1], LINKS[5], LINKS[6],
+  ...[...TODOS_OS_LINKS, { destino: '/shorts', rotulo: 'Shorts', icone: 'shorts' as NomeIcone, classe: 'shorts' }]
+    .filter((l) => NA_BARRA.includes(l.destino) && rotaDisponivel(l.destino))
+    .sort((a, b) => NA_BARRA.indexOf(a.destino) - NA_BARRA.indexOf(b.destino))
+    .slice(0, 3),
 ]
 
 /** Primeiro nome do cadastro, como nos e-mails: vazio quando não parece um nome. */
@@ -81,7 +83,7 @@ export function Cabecalho({ caminho }: { caminho: string }) {
     <>
     <header className="cabecalho nao-imprime">
       <div className="conteudo cabecalho__interno">
-        <a className="cabecalho__marca" href={href('/')} aria-label="Orto Questões, página inicial">
+        <a className="cabecalho__marca" href={href('/')} aria-label={`${SITE.nome}, página inicial`}>
           <span className="cabecalho__selo"><MarcaHorizontal altura={21} simbolo={29} /></span>
         </a>
         <nav className="cabecalho__nav cabecalho__nav-principal" aria-label="Principal">
@@ -103,7 +105,7 @@ export function Cabecalho({ caminho }: { caminho: string }) {
         </nav>
         <div className="cabecalho__acoes">
           <AvisoBloqueioDiario caminho={caminho} variante="chip" />
-          {!assinante && <a className="nav-link nav-link--planos" href={href('/assinatura')} aria-current={caminho === '/assinatura' ? 'page' : undefined}>Planos</a>}
+          {!assinante && temRecurso('planos') && <a className="nav-link nav-link--planos" href={href('/assinatura')} aria-current={caminho === '/assinatura' ? 'page' : undefined}>Planos</a>}
           {contasDisponiveis && (
             <a
               className={'nav-link nav-link--conta' + (sessao ? ' nav-link--logado' : '')}

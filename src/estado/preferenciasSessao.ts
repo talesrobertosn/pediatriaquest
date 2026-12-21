@@ -22,8 +22,8 @@ export interface PreferenciasSessao {
 
 export const PREFERENCIAS_PADRAO: PreferenciasSessao = { fundoBranco: true, placar: false, mapa: false, atalhos: false, dicasTeclado: false, pomodoro: false, somPomodoro: true, embaralhar: true }
 
-const CHAVE_PREFERENCIAS = 'oq:sessao:preferencias:v2'
-const CHAVE_POMODORO = 'oq:sessao:pomodoro:v1'
+const CHAVE_PREFERENCIAS = 'pq:sessao:preferencias:v2'
+const CHAVE_POMODORO = 'pq:sessao:pomodoro:v1'
 
 function lerJson(chave: string): unknown {
   try { return JSON.parse(localStorage.getItem(chave) ?? 'null') } catch { return null }

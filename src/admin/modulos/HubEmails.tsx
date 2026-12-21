@@ -111,8 +111,8 @@ export default function HubEmails() {
   }, [carregarEstado, dia])
   useEffect(() => {
     const atualizar = () => void carregar()
-    window.addEventListener('oq:hub:atualizar', atualizar)
-    return () => window.removeEventListener('oq:hub:atualizar', atualizar)
+    window.addEventListener('pq:hub:atualizar', atualizar)
+    return () => window.removeEventListener('pq:hub:atualizar', atualizar)
   }, [carregar])
   useEffect(() => {
     if (!estado?.rodada || estado.rodada.status === 'concluida' || ocupado) return
@@ -127,7 +127,7 @@ export default function HubEmails() {
   }, [estado?.rodada?.id, estado?.rodada?.status, ocupado, carregarEstado])
   useEffect(() => {
     try {
-      const chaves = JSON.parse(localStorage.getItem(`oq:hub:puladas:${dia}`) ?? '[]') as string[]
+      const chaves = JSON.parse(localStorage.getItem(`pq:hub:puladas:${dia}`) ?? '[]') as string[]
       setPuladas(new Set(chaves.map(chave => chave.split(':')[0])))
     } catch {
       setPuladas(new Set())
@@ -176,7 +176,7 @@ export default function HubEmails() {
       const p = new Set(atual)
       p.has(m.id_usuario) ? p.delete(m.id_usuario) : p.add(m.id_usuario)
       try {
-        localStorage.setItem(`oq:hub:puladas:${preparo?.dia}`, JSON.stringify([...p]))
+        localStorage.setItem(`pq:hub:puladas:${preparo?.dia}`, JSON.stringify([...p]))
       } catch {
         /* sem armazenamento */
       }

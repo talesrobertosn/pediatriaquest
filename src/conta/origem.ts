@@ -12,8 +12,8 @@
  *   ortoquestoes.com.br/?utm_source=instagram&utm_medium=bio
  */
 
-// Fora do prefixo "ortoquestoes:", que é apagado quando o visitante não tem conta.
-const CHAVE = 'oq-origem'
+// Fora do prefixo "pedquestoes:", que é apagado quando o visitante não tem conta.
+const CHAVE = 'pq-origem'
 /** O primeiro contato vale por 30 dias: depois disso, uma nova chegada substitui. */
 const VALIDADE = 30 * 86_400_000
 

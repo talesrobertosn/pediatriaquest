@@ -8,7 +8,7 @@ import { Icone } from '../Icone'
 import { amostraAcessoDaVez, carregarAmostraAcesso, trocarAmostraAcessoDaVez, type AmostraAcesso, type ResumoAcesso } from './rodizioAcesso'
 
 /** Avisa a cena que a questão foi respondida (o esqueleto comemora o acerto; nada depende disso). */
-export const EVENTO_RESPOSTA_ACESSO = 'ortoquestoes:acesso-respondida'
+export const EVENTO_RESPOSTA_ACESSO = 'pedquestoes:acesso-respondida'
 
 /*
  * A ficha de estudo da tela de entrar (01/11/2026): uma questão real para responder sem conta. Uma por carregamento

@@ -5,7 +5,7 @@ import { usarEventosLigados } from './preferencias'
 export function GatoBiblioteca() {
   const [ligado] = usarEventosLigados()
   if (!ligado) return null
-  return <button type="button" className="gato-biblioteca-segredo" aria-label="Fazer carinho no gato da Biblioteca" title="Um carinho?" onClick={() => window.dispatchEvent(new Event('oq:eventos:gato'))}>
+  return <button type="button" className="gato-biblioteca-segredo" aria-label="Fazer carinho no gato da Biblioteca" title="Um carinho?" onClick={() => window.dispatchEvent(new Event('pq:eventos:gato'))}>
     <img src={recurso('eventos/gato.png?v=ambar2')} width={32} height={32} alt="" />
   </button>
 }

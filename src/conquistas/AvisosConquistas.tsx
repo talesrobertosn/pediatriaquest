@@ -126,7 +126,7 @@ function Controlador({ usuario, caminho }: { usuario: string; caminho: string })
         fim.current = setTimeout(fechar, DURACAO)
       }
       try {
-        if (navigator.locks?.request) await navigator.locks.request(`ortoquestoes:aviso-conquista:${usuario}`, { ifAvailable: true }, trava => { if (trava) selecionar() })
+        if (navigator.locks?.request) await navigator.locks.request(`pedquestoes:aviso-conquista:${usuario}`, { ifAvailable: true }, trava => { if (trava) selecionar() })
         else selecionar()
       } catch { selecionar() } finally { apresentando.current = false }
     }

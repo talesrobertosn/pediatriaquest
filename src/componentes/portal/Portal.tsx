@@ -14,6 +14,8 @@ import { ContinuarJornada } from './ContinuarJornada'
 import { IconePixel } from './IconePixel'
 import { GRUPOS, PRINCIPAIS, SO_NA_BUSCA, ehExterno, grupoConta, type Pagina } from './rotas'
 import { Visitantes } from './Visitantes'
+import { rotaDisponivel, temRecurso } from '../../especialidade'
+import { arteDoOrtoLigada } from '../../especialidade/arte'
 import { BordaDeFogo } from '../BordaDeFogo'
 import { FogueiraDoMenu } from './FogueiraDoMenu'
 import '../../estilos/componentes/Portal.css'
@@ -74,7 +76,7 @@ export default function Portal({ caminho, aoFechar, focarBusca }: { caminho: str
 
       <ContinuarJornada premium={premium} aoIr={aoFechar} />
 
-      {!premium && (
+      {!premium && temRecurso('planos') && (
         <a className="pt-planos" href={href('/assinatura')} onClick={aoFechar}>
           <IconePixel nome="assinatura" tamanho={48} />
           <span><strong>Planos e assinatura</strong><small>Cronograma, Simulado Nacional e o Atlas completo · a partir de {A_PARTIR_DE}/mês</small></span>
@@ -109,10 +111,10 @@ export default function Portal({ caminho, aoFechar, focarBusca }: { caminho: str
     {/* O chão do portal: não rola, guarda os links legais e é por onde o gato passeia (nunca sobre o conteúdo). */}
     <footer className="pt-chao">
       <a href={href('/termos')} onClick={aoFechar}>Termos de uso</a>
-      <a href={href('/condicoes-assinatura')} onClick={aoFechar}>Condições da assinatura</a>
+      {rotaDisponivel('/condicoes-assinatura') && <a href={href('/condicoes-assinatura')} onClick={aoFechar}>Condições da assinatura</a>}
       <a href={href('/direitos-autorais')} onClick={aoFechar}>Direitos autorais</a>
     </footer>
-    <Visitantes digitando={digitando} />
+    {arteDoOrtoLigada() && <Visitantes digitando={digitando} />}
     </>
   )
 }

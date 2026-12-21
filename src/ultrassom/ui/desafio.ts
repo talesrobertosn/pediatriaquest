@@ -111,7 +111,7 @@ export function interpolarPose(de: Pose, ate: Pose, t: number): Pose {
 }
 
 /** Melhores notas por corte, guardadas no aparelho: chave "região/corte". */
-const CHAVE_NOTAS = 'oq:ultrassom:notas'
+const CHAVE_NOTAS = 'pq:ultrassom:notas'
 export function lerNotas(): Record<string, number> {
   try {
     const v = JSON.parse(localStorage.getItem(CHAVE_NOTAS) ?? '{}')

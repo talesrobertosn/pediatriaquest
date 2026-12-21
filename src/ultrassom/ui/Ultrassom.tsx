@@ -183,7 +183,7 @@ function CenaUltrassom({ regiao, aoFechar }: { regiao: Regiao; aoFechar: () => v
   const [mistura, definirMistura] = useState(0.45)
   /** O que o corte pinta (bits de GRUPOS_DO_CORTE): desligar mostra o ultrassom por baixo. Fica guardado no aparelho. */
   const [pintar, definirPintar] = useState<number>(() => {
-    try { const v = Number(localStorage.getItem('oq:ultrassom:pintar')); return v > 0 && v <= PINTAR_TUDO ? v : PINTAR_TUDO } catch { return PINTAR_TUDO }
+    try { const v = Number(localStorage.getItem('pq:ultrassom:pintar')); return v > 0 && v <= PINTAR_TUDO ? v : PINTAR_TUDO } catch { return PINTAR_TUDO }
   })
   /** Os grupos que a região tem: só eles ganham botão de pintar (chega com o volume pronto). */
   const [gruposPresentes, definirGruposPresentes] = useState(PINTAR_TUDO)
@@ -207,7 +207,7 @@ function CenaUltrassom({ regiao, aoFechar }: { regiao: Regiao; aoFechar: () => v
   const alvoMmRef = useRef<number | null>(null)
   const agulhaBarra = useRef<HTMLDivElement>(null)
   const [nomesLigados, definirNomesLigados] = useState<boolean>(() => {
-    try { return localStorage.getItem('oq:ultrassom:nomes') !== '0' } catch { return true }
+    try { return localStorage.getItem('pq:ultrassom:nomes') !== '0' } catch { return true }
   })
   const telaNomes = useRef<HTMLCanvasElement>(null)
   /** Régua: com o botão Medir ligado, dois toques na imagem dão a distância (pontos em pixels da imagem). */
@@ -248,10 +248,10 @@ function CenaUltrassom({ regiao, aoFechar }: { regiao: Regiao; aoFechar: () => v
   const pedirQuadroRef = useRef<() => void>(() => {})
   /** Os controles do transdutor e do aparelho recolhidos (no computador, deixa a lista de cortes inteira à vista). */
   const [controlesRecolhidos, definirControlesRecolhidos] = useState<boolean>(() => {
-    try { return localStorage.getItem('oq:ultrassom:controles') === 'recolhidos' } catch { return false }
+    try { return localStorage.getItem('pq:ultrassom:controles') === 'recolhidos' } catch { return false }
   })
   const [tourAberto, definirTourAberto] = useState<boolean>(() => {
-    try { return localStorage.getItem('oq:ultrassom:tour') !== 'visto' } catch { return false }
+    try { return localStorage.getItem('pq:ultrassom:tour') !== 'visto' } catch { return false }
   })
   ajustesRef.current = ajustes
   const pronto = fase.tipo === 'pronto'
@@ -924,7 +924,7 @@ function CenaUltrassom({ regiao, aoFechar }: { regiao: Regiao; aoFechar: () => v
 
   const recolherControles = (recolher: boolean) => {
     definirControlesRecolhidos(recolher)
-    try { localStorage.setItem('oq:ultrassom:controles', recolher ? 'recolhidos' : 'abertos') } catch { /* sem armazenamento */ }
+    try { localStorage.setItem('pq:ultrassom:controles', recolher ? 'recolhidos' : 'abertos') } catch { /* sem armazenamento */ }
   }
   /** "Me leva ao corte": o transdutor anda até o corte escolhido em pouco mais de 1 s, para o aluno ver o caminho. */
   const levarAoCorte = useCallback((depois?: () => void) => {
@@ -1408,11 +1408,11 @@ function CenaUltrassom({ regiao, aoFechar }: { regiao: Regiao; aoFechar: () => v
                   const novo = pintar ^ (1 << i)
                   if (!(novo & gruposPresentes)) return
                   definirPintar(novo)
-                  try { localStorage.setItem('oq:ultrassom:pintar', String(novo)) } catch { /* sem armazenamento */ }
+                  try { localStorage.setItem('pq:ultrassom:pintar', String(novo)) } catch { /* sem armazenamento */ }
                 }}>{g.nome}</button>
               )
             })}
-            {(pintar & gruposPresentes) !== gruposPresentes && <button type="button" className="us-pintar__tudo" onClick={() => { definirPintar(PINTAR_TUDO); try { localStorage.removeItem('oq:ultrassom:pintar') } catch { /* sem armazenamento */ } }}>Tudo</button>}
+            {(pintar & gruposPresentes) !== gruposPresentes && <button type="button" className="us-pintar__tudo" onClick={() => { definirPintar(PINTAR_TUDO); try { localStorage.removeItem('pq:ultrassom:pintar') } catch { /* sem armazenamento */ } }}>Tudo</button>}
           </div>
         )}
         <p className="us-monitor__legenda">
@@ -1423,7 +1423,7 @@ function CenaUltrassom({ regiao, aoFechar }: { regiao: Regiao; aoFechar: () => v
           {pronto && modo !== 'ultrassom' && !quiz && <button type="button" className="us-monitor__quiz us-monitor__nomes-botao" aria-pressed={nomesLigados} onClick={() => {
             const novo = !nomesLigados
             definirNomesLigados(novo)
-            try { localStorage.setItem('oq:ultrassom:nomes', novo ? '1' : '0') } catch { /* sem armazenamento */ }
+            try { localStorage.setItem('pq:ultrassom:nomes', novo ? '1' : '0') } catch { /* sem armazenamento */ }
           }} title="Escrever o nome das estruturas no corte">Nomes</button>}
           {pronto && !quiz && <button type="button" className="us-monitor__quiz us-monitor__medir" aria-pressed={medindo} onClick={() => { definirMedindo((m) => !m); definirMedida([]) }} title="Dois toques na imagem medem a distância">{medindo ? (medida.length === 1 ? 'Toque no 2º ponto' : 'Medindo') : 'Medir'}</button>}
           {pronto && regiao.graf && !quiz && <button type="button" className="us-monitor__quiz" aria-pressed={grafLigado} onClick={() => definirGrafLigado((g) => !g)} title="As linhas e os ângulos de Graf sobre a imagem, no plano padrão">Graf</button>}
@@ -1558,7 +1558,7 @@ function CenaUltrassom({ regiao, aoFechar }: { regiao: Regiao; aoFechar: () => v
         </div>
       )}
 
-      {pronto && tourAberto && <Tour aoFechar={() => { definirTourAberto(false); try { localStorage.setItem('oq:ultrassom:tour', 'visto') } catch { /* sem armazenamento */ } }} />}
+      {pronto && tourAberto && <Tour aoFechar={() => { definirTourAberto(false); try { localStorage.setItem('pq:ultrassom:tour', 'visto') } catch { /* sem armazenamento */ } }} />}
 
       {creditos && (
         <div className="us__creditos" role="dialog" aria-modal="true" aria-label="Créditos e licenças" onClick={() => definirCreditos(false)}>

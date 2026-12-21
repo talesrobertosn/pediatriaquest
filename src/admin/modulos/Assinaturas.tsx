@@ -94,7 +94,7 @@ export default function Assinaturas() {
         onClick={() => marcar([k], !feito)}><Icone nome={feito ? 'certo' : 'olho'} tamanho={14} />{feito ? 'Resolvido' : 'Marcar resolvido'}</button>
     } } as Coluna<LinhaAssinatura>] : []),
   ]
-  const exportar = () => baixarCsv(`ortoquestoes-assinaturas-${new Date().toISOString().slice(0, 10)}.csv`,
+  const exportar = () => baixarCsv(`pedquestoes-assinaturas-${new Date().toISOString().slice(0, 10)}.csv`,
     ['Nome', 'E-mail', 'Plano', 'Meio', 'Situação', 'Assinante desde', 'Última cobrança paga', 'Data', 'Qual data', 'Cancela ao fim', 'Teste'],
     visiveis.map(a => { const x = proximaData(a); return [a.nome, a.usuario, rotuloPlano(a.plano), rotuloMeio(meioDe(a)), situacaoAssinatura(a).rotulo, data(inicioDe(a)), a.ultima_cobranca_em ? data(a.ultima_cobranca_em) : '', x.valor ? data(x.valor) : '', x.rotulo, a.cancelar_ao_fim ? 'sim' : 'não', a.administrador ? 'admin' : contaDeTeste(a) ? 'sim' : ''] }))
   const filtrosAtivos = [

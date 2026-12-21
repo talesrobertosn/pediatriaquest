@@ -16,7 +16,7 @@ import '../estilos/componentes/AvisoVencimento.css'
  * data final. Sem jargão de "período" e sem falar de cartão.
  */
 const DIA = 86_400_000
-const chaveDoDia = (prefixo: string) => `oq:${prefixo}:${new Date().toLocaleDateString('sv-SE')}`
+const chaveDoDia = (prefixo: string) => `pq:${prefixo}:${new Date().toLocaleDateString('sv-SE')}`
 function lerFechado(k: string) { try { return window.localStorage.getItem(k) === '1' } catch { return false } }
 function gravarFechado(k: string) { try { window.localStorage.setItem(k, '1') } catch { /* sem armazenamento: o aviso só volta a aparecer */ } }
 const meiaNoite = (ms: number) => new Date(new Date(ms).toDateString()).getTime()

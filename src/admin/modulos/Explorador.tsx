@@ -81,7 +81,7 @@ export default function Explorador() {
     { id: 'cadastro', titulo: 'Conta', numero: true, soLargo: true, celula: u => haQuanto(u.criado_em), ordem: u => u.criado_em },
     { id: 'planos', titulo: 'Viu planos', numero: true, soLargo: true, celula: u => { const s = p.sinais.get(u.id_usuario); return s && viuPlanos(s) ? haQuanto(s.planos_ultima) : <span className="fraco">—</span> }, ordem: u => p.sinais.get(u.id_usuario)?.planos_ultima ?? '' },
   ]
-  const exportar = () => baixarCsv(`ortoquestoes-pessoas-${filtro}-${new Date().toISOString().slice(0, 10)}.csv`,
+  const exportar = () => baixarCsv(`pedquestoes-pessoas-${filtro}-${new Date().toISOString().slice(0, 10)}.csv`,
     ['Nome', 'E-mail', 'Etapa', 'Provas de interesse', 'Serviço', 'Outros locais de trabalho', 'Viu os planos (30 dias)', 'Flashcards únicos', 'UF', 'Conta criada', 'Questões', 'Hoje', 'Acerto real, 1ª tentativa (%)', 'Acerto após revisão (%)', 'Na semana', 'Última atividade', 'Plano'],
     visiveis.map(u => { const s = p.sinais.get(u.id_usuario); return [u.nome, u.email, u.situacao ? rotuloEtapa(u.situacao, u.ano_residencia) : '', (u.provas ?? '').split(',').filter(Boolean).map(rotuloProva).join(', '), u.servico, s?.locais_trabalho ?? '', s?.planos_vezes || '', s?.flashcards_unicos || '', u.uf, dataAntiga(u.criado_em), u.respondidas, u.respondidas_hoje ?? '', acertoReal(u), acertoAposRevisao(u), u.respondidas_7d, u.ultima_atividade ? dataAntiga(u.ultima_atividade) : '', u.plano_vigente ? rotuloPlano(u.plano_vigente) : ''] }))
 

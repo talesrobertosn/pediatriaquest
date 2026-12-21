@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react'
 import { CHAVE_AVISOS } from '../conquistas/chaves'
 import { gravar, ler } from '../estado/armazenamento'
-const CHAVE = 'oq:eventos:ligados:v1'
-export const AVISO_EVENTOS = 'oq:eventos:preferencia'
+const CHAVE = 'pq:eventos:ligados:v1'
+export const AVISO_EVENTOS = 'pq:eventos:preferencia'
 let memoria = true
 let somenteMemoria = false
 export function eventosLigados() {
@@ -30,7 +30,7 @@ export function usarEventosLigados() {
 }
 
 
-const CHAVE_METAS = 'oq:conquistas:metas:v1'
+const CHAVE_METAS = 'pq:conquistas:metas:v1'
 let metasNaMemoria = true
 export function metasLigadas(): boolean {
   if (!eventosLigados()) return false

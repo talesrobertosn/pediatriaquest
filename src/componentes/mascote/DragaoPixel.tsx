@@ -1,3 +1,4 @@
+import { arteDoOrtoLigada } from '../../especialidade/arte'
 import type { CSSProperties } from 'react'
 import { urlCss } from '../../config'
 import { LINHAS_DRAGAO, SPRITE_DRAGAO, type IdLinhaDragao } from './sprites'
@@ -12,6 +13,7 @@ const UMA_VEZ: readonly IdLinhaDragao[] = ['pousando', 'fogo', 'rugindo', 'decol
  * usa troca o `estado` na hora certa (DURACAO_DRAGAO diz quanto cada linha leva).
  */
 export function DragaoPixel({ estado, className = '', style }: { estado: IdLinhaDragao; className?: string; style?: CSSProperties }) {
+  if (!arteDoOrtoLigada()) return null
   return (
     <span key={estado} className={`dragao-pixel dragao-pixel--${estado}${UMA_VEZ.includes(estado) ? ' dragao-pixel--uma-vez' : ''} ${className}`} aria-hidden="true" style={{
       ...style, '--sprite': urlCss(SPRITE_DRAGAO.src.slice(1)), '--linha': LINHAS_DRAGAO.indexOf(estado), '--linhas': LINHAS_DRAGAO.length, '--dur': `${DURACAO_DRAGAO[estado]}s`,

@@ -1,3 +1,4 @@
+import { arteDoOrtoLigada } from '../../especialidade/arte'
 import type { CSSProperties } from 'react'
 import { urlCss } from '../../config'
 import { folhaGato, type IdLinhaGato } from './sprites'
@@ -9,6 +10,7 @@ import './Mascote.css'
  * pose fixa (sentado, lendo, andando...). Só o desenho, sem clique; ocupa o tamanho que o CSS der (proporção 64 x 40).
  */
 export function GatoPixel({ estado, className = '', style }: { estado: IdLinhaGato; className?: string; style?: CSSProperties }) {
+  if (!arteDoOrtoLigada()) return null
   const folha = folhaGato(estado)
   return (
     <span className={`gato-pixel gato-pixel--${estado} ${className}`} aria-hidden="true" style={{

@@ -1,3 +1,4 @@
+import { arteDoOrtoLigada } from '../especialidade/arte'
 import type { ReactNode } from 'react'
 import { CorujaPixel, type EstadoCoruja } from '../biblioteca/sala/CorujaPixel'
 import '../estilos/paginas/Estados.css'
@@ -41,7 +42,8 @@ export function Estado({
     {children}
     {acoes && <div className="estado__acoes">{acoes}</div>}
   </>
-  if (!coruja) return <div className="estado">{texto}</div>
+  // A coruja é arte do Orto: sem ela, o estado fica só com o texto (o personagem do Ped entra por <Personagem />).
+  if (!coruja || !arteDoOrtoLigada()) return <div className="estado">{texto}</div>
   return (
     <div className="estado estado--coruja">
       <CorujaPixel estado={coruja} className="estado__coruja" />

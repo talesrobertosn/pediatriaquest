@@ -1,6 +1,6 @@
 import { Component, type ReactNode } from 'react'
 
-const CHAVE = 'oq-recarregou-versao'
+const CHAVE = 'pq-recarregou-versao'
 
 /**
  * Publicar uma versão nova troca o nome dos arquivos de cada página e apaga

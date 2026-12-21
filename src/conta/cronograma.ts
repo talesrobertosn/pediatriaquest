@@ -14,7 +14,7 @@ import { opcoesComMarcas, type MarcasDia } from './marcasDia'
 const CHAVE = 'cronograma:simulados'
 const CHAVE_AVISO = 'cronograma:aviso-simulados'
 /** Toda leitura ou gravação bem-sucedida avisa as telas abertas, para todas mostrarem a mesma cópia. */
-const EVENTO_PLANO = 'ortoquestoes:plano'
+const EVENTO_PLANO = 'pedquestoes:plano'
 
 /** O aviso de novidade dos simulados aparece uma vez para quem já tinha cronograma. */
 export const avisoSimuladosVisto = () => ler<boolean>(CHAVE_AVISO, false)

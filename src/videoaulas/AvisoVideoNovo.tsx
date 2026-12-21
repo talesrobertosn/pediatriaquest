@@ -14,7 +14,7 @@ import '../estilos/componentes/AvisoVideoNovo.css'
  */
 interface VideoLigado { slug: string; numero: string; titulo: string; noAr: boolean; fila: number | null }
 const VIDEOS = ligacoes.videos as VideoLigado[]
-const CHAVE_AVISADOS = 'oq-videos-avisados'
+const CHAVE_AVISADOS = 'pq-videos-avisados'
 
 function lerAvisados(): string[] {
   try { const v = JSON.parse(localStorage.getItem(CHAVE_AVISADOS) ?? '[]'); return Array.isArray(v) ? v : [] } catch { return [] }

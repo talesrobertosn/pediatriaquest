@@ -5,6 +5,11 @@ import { Icone } from './Icone'
 import { usarConta } from '../conta/ContextoConta'
 import { primeiroNome } from './Cabecalho'
 import { abrirPreferenciasCookies, PIXEL_META } from '../conta/consentimento'
+import { ESPECIALIDADE, rotaDisponivel, temRecurso } from '../especialidade'
+import { arteDoOrtoLigada } from '../especialidade/arte'
+
+/** Só os links de recursos ligados nesta especialidade. */
+const ligados = <T extends readonly (readonly [string, string])[]>(lista: T) => lista.filter(([destino]) => rotaDisponivel(destino))
 
 const ESTUDAR = [
   ['/treinar', 'Treinar'],
@@ -57,52 +62,52 @@ export function Rodape({ comInstagram = false }: { comInstagram?: boolean }) {
   return (
     <footer className="rodape nao-imprime">
       <div className="conteudo">
-        {comInstagram && <a className="rodape-insta" href={SITE.instagram} target="_blank" rel="noopener noreferrer me" aria-label={`Siga @${SITE.instagramUsuario} no Instagram: uma questão comentada toda manhã (abre em nova aba)`}>
-          <span className="rodape-insta__arte" aria-hidden="true"><CameraPixel /></span>
+        {comInstagram && <a className="rodape-insta" href={SITE.instagram} target="_blank" rel="noopener noreferrer me" aria-label={`Siga @${SITE.instagramUsuario} no Instagram (abre em nova aba)`}>
+          {arteDoOrtoLigada() && <span className="rodape-insta__arte" aria-hidden="true"><CameraPixel /></span>}
           <span className="rodape-insta__texto">
             <span className="rodape-insta__selo">No Instagram</span>
-            <strong>Uma questão comentada toda manhã</strong>
-            <span>No feed, a questão, a resposta e o porquê de cada alternativa. Nos stories, macetes de prova e o acervo novo.</span>
+            <strong>Acompanhe a construção do {SITE.nome}</strong>
+            <span>As novidades do acervo saem primeiro por lá.</span>
           </span>
           <span className="rodape-insta__botao"><Icone nome="instagram" tamanho={18} /> Siga @{SITE.instagramUsuario}</span>
         </a>}
 
         <div className="rodape-grade">
           <div className="rodape-marca">
-            <a href={href('/')} className="rodape-marca__logo" aria-label="Orto Questões, página inicial"><MarcaHorizontal altura={24} /></a>
-            <p>Questões comentadas para TEOT, TARO, cirurgia da mão, R4 ENARE, quadril e coluna.</p>
-            <p className="rodape-marca__autor">Feito por {SITE.autor}, para a comunidade de ortopedia.</p>
+            <a href={href('/')} className="rodape-marca__logo" aria-label={`${SITE.nome}, página inicial`}><MarcaHorizontal altura={24} /></a>
+            <p>{ESPECIALIDADE.fraseRodape}</p>
+            <p className="rodape-marca__autor">Feito por {SITE.autor}, {ESPECIALIDADE.comunidade}.</p>
             <a href={SITE.instagram} target="_blank" rel="noopener noreferrer me" className="rodape-marca__insta"><Icone nome="instagram" tamanho={16} /> @{SITE.instagramUsuario}</a>
           </div>
           <nav className="rodape-coluna" aria-label="Estudar">
             <p className="rodape-coluna__titulo">Estudar</p>
             <div className="rodape-coluna__links">
-              {ESTUDAR.map(([destino, rotulo]) => <a key={destino} href={href(destino)}>{rotulo}</a>)}
-              <a href={recurso('questoes/')}>Questões por assunto</a>
-              <a href={recurso('guias/')}>Guias de preparação</a>
+              {ligados(ESTUDAR).map(([destino, rotulo]) => <a key={destino} href={href(destino)}>{rotulo}</a>)}
+              {temRecurso('paginasEstaticas') && <a href={recurso('questoes/')}>Questões por assunto</a>}
+              {temRecurso('paginasEstaticas') && <a href={recurso('guias/')}>Guias de preparação</a>}
             </div>
           </nav>
-          <nav className="rodape-coluna" aria-label="Recursos do assinante">
-            <p className="rodape-coluna__titulo">Assinante</p>
+          <nav className="rodape-coluna" aria-label="Ferramentas">
+            <p className="rodape-coluna__titulo">{temRecurso('planos') ? 'Assinante' : 'Ferramentas'}</p>
             <div className="rodape-coluna__links">
-              {ASSINANTE.map(([destino, rotulo], i) => <a key={destino} href={href(destino)} className={i === 0 ? 'rodape-coluna__destaque' : undefined}>{i === 0 && <Icone nome="rota" tamanho={15} />}{rotulo}</a>)}
+              {ligados(ASSINANTE).map(([destino, rotulo], i) => <a key={destino} href={href(destino)} className={i === 0 ? 'rodape-coluna__destaque' : undefined}>{i === 0 && <Icone nome="rota" tamanho={15} />}{rotulo}</a>)}
             </div>
           </nav>
           <nav className="rodape-coluna" aria-label="Projeto">
             <p className="rodape-coluna__titulo">Projeto</p>
             <div className="rodape-coluna__links">
-              {PROJETO.map(([destino, rotulo]) => <a key={destino} href={href(destino)}>{rotulo}</a>)}
+              {ligados(PROJETO).map(([destino, rotulo]) => <a key={destino} href={href(destino)}>{rotulo}</a>)}
             </div>
           </nav>
         </div>
 
         <div className="rodape-base">
           <nav className="rodape-legal" aria-label="Termos e privacidade">
-            {LEGAL.map(([destino, rotulo]) => <a key={destino} href={href(destino)}>{rotulo}</a>)}
+            {ligados(LEGAL).map(([destino, rotulo]) => <a key={destino} href={href(destino)}>{rotulo}</a>)}
             {PIXEL_META && <button type="button" className="rodape-legal__botao" onClick={abrirPreferenciasCookies}>Cookies</button>}
           </nav>
           <p className="rodape-base__frase">{nome ? `${nome}, estude com constância. A prova agradece.` : 'Estude com constância. A prova agradece.'}</p>
-          <p className="rodape-base__nome">© {new Date().getFullYear()} {SITE.nome}, também escrito OrtoQuestões · ortoquestoes.com.br</p>
+          <p className="rodape-base__nome">© {new Date().getFullYear()} {SITE.nome} · {ESPECIALIDADE.dominio}</p>
         </div>
       </div>
     </footer>

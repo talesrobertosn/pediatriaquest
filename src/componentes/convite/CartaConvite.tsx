@@ -27,7 +27,7 @@ export const TEXTO_CONVITE = `Tô usando o ${SITE.nome} pra estudar pra prova de
 
 ${LINK_SITE}`
 
-const CHAVE_VISTOS = 'ortoquestoes:convite-confirmados'
+const CHAVE_VISTOS = 'pedquestoes:convite-confirmados'
 /** Quanto cada momento da cena dura (ms). */
 const CHEGADA = 1300
 const ENTREGA: Record<Bicho, number> = { gato: 660, coruja: 760 }

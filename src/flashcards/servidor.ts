@@ -285,7 +285,7 @@ export async function registrarAndar(corrida: string, andar: number) {
   if (!RANKING_NO_SERVIDOR) return
   try {
     await chamarRpc('registrar_andar_flashcards', { p_corrida: corrida, p_andar: andar })
-    window.dispatchEvent(new CustomEvent('ortoquestoes:flashcards:recorde-confirmado', { detail: { andar } }))
+    window.dispatchEvent(new CustomEvent('pedquestoes:flashcards:recorde-confirmado', { detail: { andar } }))
   } catch { /* idem */ }
 }
 

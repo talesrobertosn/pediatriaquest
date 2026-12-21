@@ -392,5 +392,5 @@ export function montarExportacao(dados: DadosPainel, op: OpcoesExportacao, agora
 
   const csv = textoCsv(tab.cabecalho, tab.linhas as Array<Array<string | number | null | undefined>>)
   const carimbo = new Date(agora).toLocaleString('sv-SE', { timeZone: FUSO }).slice(0, 16).replace(/[ :]/g, '-')
-  return { markdown: md.join('\n'), json: JSON.stringify(json, null, 2), csvPessoas: csv, nomeBase: `ortoquestoes-painel-${carimbo}` }
+  return { markdown: md.join('\n'), json: JSON.stringify(json, null, 2), csvPessoas: csv, nomeBase: `pedquestoes-painel-${carimbo}` }
 }

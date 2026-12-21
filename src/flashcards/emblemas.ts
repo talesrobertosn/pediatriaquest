@@ -54,9 +54,9 @@ export function usarMetricasFlashcards(comLendarios = false): MetricasFlashcards
     }
     atualizar()
     const intervalo = setInterval(atualizar, 60_000)
-    window.addEventListener('focus', atualizar); window.addEventListener('ortoquestoes:flashcards:recorde-confirmado', confirmado)
+    window.addEventListener('focus', atualizar); window.addEventListener('pedquestoes:flashcards:recorde-confirmado', confirmado)
     document.addEventListener('visibilitychange', atualizar)
-    return () => { clearInterval(intervalo); window.removeEventListener('focus', atualizar); window.removeEventListener('ortoquestoes:flashcards:recorde-confirmado', confirmado); document.removeEventListener('visibilitychange', atualizar) }
+    return () => { clearInterval(intervalo); window.removeEventListener('focus', atualizar); window.removeEventListener('pedquestoes:flashcards:recorde-confirmado', confirmado); document.removeEventListener('visibilitychange', atualizar) }
   }, [conta])
   useEffect(() => {
     if (!comLendarios || lendarias || quantos < MINIMO_PARA_LENDARIOS) return

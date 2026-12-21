@@ -280,20 +280,20 @@ export default function Encontros() {
     }
     const teste = setTimeout(iniciarTeste, 500), intervalo = setInterval(tick, 30_000)
     window.addEventListener(EVENTO_DADOS, dados); window.addEventListener('keydown', teclado); window.addEventListener('click', toque)
-    window.addEventListener('dblclick', martelo); window.addEventListener('oq:eventos:gato', gato); window.addEventListener('oq:eventos:arquivo', abrirArquivo)
+    window.addEventListener('dblclick', martelo); window.addEventListener('pq:eventos:gato', gato); window.addEventListener('pq:eventos:arquivo', abrirArquivo)
     window.addEventListener(AVISO_EVENTOS, preferencia); window.addEventListener('storage', armazenou); window.addEventListener('hashchange', rota)
-    window.addEventListener('ortoquestoes:plano', plano); document.addEventListener('visibilitychange', ocultar)
-    window.addEventListener('oq:eventos:lembrancas', relerLembrancas)
+    window.addEventListener('pedquestoes:plano', plano); document.addEventListener('visibilitychange', ocultar)
+    window.addEventListener('pq:eventos:lembrancas', relerLembrancas)
     try {
-      if (permitido(contexto()) && !sessionStorage.getItem('oq:eventos:console')) { console.info('Orto Questões · Plantão do navegador: por aqui também tem gente curiosa. Bom estudo!'); sessionStorage.setItem('oq:eventos:console', '1') }
+      if (permitido(contexto()) && !sessionStorage.getItem('pq:eventos:console')) { console.info('Orto Questões · Plantão do navegador: por aqui também tem gente curiosa. Bom estudo!'); sessionStorage.setItem('pq:eventos:console', '1') }
     } catch { /* o console também é dispensável */ }
     return () => {
       clearTimeout(teste); clearTimeout(fim); clearInterval(intervalo); ocupada.current = false; definirVisita(null); definirArquivo(false)
       window.removeEventListener(EVENTO_DADOS, dados); window.removeEventListener('keydown', teclado); window.removeEventListener('click', toque)
-      window.removeEventListener('dblclick', martelo); window.removeEventListener('oq:eventos:gato', gato); window.removeEventListener('oq:eventos:arquivo', abrirArquivo)
+      window.removeEventListener('dblclick', martelo); window.removeEventListener('pq:eventos:gato', gato); window.removeEventListener('pq:eventos:arquivo', abrirArquivo)
       window.removeEventListener(AVISO_EVENTOS, preferencia); window.removeEventListener('storage', armazenou); window.removeEventListener('hashchange', rota)
-      window.removeEventListener('ortoquestoes:plano', plano); document.removeEventListener('visibilitychange', ocultar)
-      window.removeEventListener('oq:eventos:lembrancas', relerLembrancas)
+      window.removeEventListener('pedquestoes:plano', plano); document.removeEventListener('visibilitychange', ocultar)
+      window.removeEventListener('pq:eventos:lembrancas', relerLembrancas)
     }
   }, [id, nascimento, criadaEm, conta?.user.id])
 
@@ -323,7 +323,7 @@ export default function Encontros() {
           <small className="encontro__rotulo">{rotulo(visita)}</small>
           <strong className="encontro__titulo">{visita.titulo}</strong>
           <span className="encontro__texto">{visita.texto}</span>
-          {visita.arquivo && <button className="encontro__convite" type="button" onClick={() => window.dispatchEvent(new Event('oq:eventos:arquivo'))}>Entrar no Arquivo do Preceptor <span aria-hidden="true">→</span></button>}
+          {visita.arquivo && <button className="encontro__convite" type="button" onClick={() => window.dispatchEvent(new Event('pq:eventos:arquivo'))}>Entrar no Arquivo do Preceptor <span aria-hidden="true">→</span></button>}
         </span>
         <button className="encontro__fechar" type="button" aria-label="Dispensar visita" onClick={() => fecharRef.current()}>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>

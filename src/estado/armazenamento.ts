@@ -15,11 +15,11 @@ const GLOBAIS = new Set(['tema', 'etiquetas', 'instalar:dispensado', 'convite-co
  * está aberta".
  */
 const PERSISTE_ABA = new Set(['sessao:atual'])
-export const EVENTO_DADOS = 'ortoquestoes:dados'
+export const EVENTO_DADOS = 'pedquestoes:dados'
 /** Invalida retratos em memória ao trocar de conta, inclusive quando a nova conta está vazia. */
-export const EVENTO_USUARIO_LOCAL = 'ortoquestoes:usuario-local'
+export const EVENTO_USUARIO_LOCAL = 'pedquestoes:usuario-local'
 /** Disparado uma vez quando o navegador recusa gravar por falta de espaço. */
-export const EVENTO_ARMAZENAMENTO_CHEIO = 'ortoquestoes:armazenamento-cheio'
+export const EVENTO_ARMAZENAMENTO_CHEIO = 'pedquestoes:armazenamento-cheio'
 let cheio = false
 export function armazenamentoCheio() { return cheio }
 function semEspaco(erro: unknown): boolean {

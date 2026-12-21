@@ -1,3 +1,4 @@
+import { arteDoOrtoLigada } from '../../especialidade/arte'
 import { useMemo, type CSSProperties } from 'react'
 import { urlCss } from '../../config'
 import { META_STREAK_DIARIA, calcularStreak } from '../../estado/streak'
@@ -30,6 +31,13 @@ export function FogueiraDoMenu({ nome, logado }: { nome?: string | null; logado:
       ? `Acenda a fogueira: ${hoje} de ${META_STREAK_DIARIA} questões hoje.`
       : `${streak.atual === 1 ? '1 dia seguido' : `${streak.atual} dias seguidos`} · ${estagio.nome}${streak.metaHojeAtingida ? ' · meta de hoje feita' : ` · hoje ${hoje} de ${META_STREAK_DIARIA}`}`
   const curta = linha.replace(` · ${estagio.nome} · `, ' · ').replace('meta de hoje feita', 'meta feita')
+  // Sem a arte do Orto: só o cumprimento, sem a tocha nem a conversa de fogueira.
+  if (!arteDoOrtoLigada()) return (
+    <div className="pt-fogueira">
+      <span className="pt-fogueira__texto"><strong>{titulo}</strong><small>O que você quer abrir?</small></span>
+      <h2 id="pt-titulo" className="so-leitor">Menu</h2>
+    </div>
+  )
   return (
     <div className="pt-fogueira">
       <span className={`pt-fogueira__tocha${indice === 0 ? ' pt-fogueira__tocha--apagada' : ''}`} aria-hidden="true"

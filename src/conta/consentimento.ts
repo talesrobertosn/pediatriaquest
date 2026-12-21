@@ -10,8 +10,8 @@
  * se existir, tem prioridade.
  */
 
-// Fora do prefixo "ortoquestoes:", que é apagado quando o visitante não tem conta.
-const CHAVE = 'oq-cookies'
+// Fora do prefixo "pedquestoes:", que é apagado quando o visitante não tem conta.
+const CHAVE = 'pq-cookies'
 /** Muda se a lista do que é medido mudar, para perguntar de novo. */
 const VERSAO = 2
 /** Pixel (conjunto de dados) do Orto Questões no Meta. Não é segredo: aparece no código de qualquer site com pixel. */
@@ -19,7 +19,7 @@ const PIXEL_PADRAO = '1631525295341827'
 export const PIXEL_META = String(import.meta.env.VITE_META_PIXEL_ID ?? '').trim() || PIXEL_PADRAO
 /** Identificador público fornecido no Ads Manager; não é uma chave de API. */
 export const PIXEL_OPENAI = String(import.meta.env.VITE_OPENAI_PIXEL_ID ?? '').trim() || 'Gk93oxGio9qeR7y5bs4Wop'
-export const EVENTO_ABRIR_COOKIES = 'ortoquestoes:abrir-cookies'
+export const EVENTO_ABRIR_COOKIES = 'pedquestoes:abrir-cookies'
 
 export type Escolha = 'aceito' | 'recusado'
 

@@ -14,9 +14,9 @@ import { ler } from '../estado/armazenamento'
  * aparelho que sai). O mesmo sinal alimenta o "online agora" do painel.
  */
 
-const CHAVE_ID = 'oq-aparelho'
+const CHAVE_ID = 'pq-aparelho'
 /** Conta para a qual este aparelho já se registrou: sem ela, é um login novo aqui. */
-const CHAVE_REGISTRO = 'oq-aparelho-conta'
+const CHAVE_REGISTRO = 'pq-aparelho-conta'
 // Um sinal por minuto com a aba visível (11/11/2026: era 40 s). "Online" no painel olha os últimos 5 minutos e trocar
 // de página manda o sinal na hora, então nada se perde; o banco recebe um terço a menos de escritas.
 const INTERVALO_MS = 60_000
@@ -56,7 +56,7 @@ export function paginaAtual(): { pagina: string; questao: string | null } {
   // No Atlas 3D, a estrutura aberta (ou as questões dela): "Atlas 3D: Pelve e quadril (Fêmur proximal)".
   if (/^\/atlas(\/|$)/.test(rota)) {
     let vendo: string | null = null
-    try { vendo = sessionStorage.getItem('oq-atlas-vendo') } catch { /* sem armazenamento */ }
+    try { vendo = sessionStorage.getItem('pq-atlas-vendo') } catch { /* sem armazenamento */ }
     if (vendo) return { pagina: `${rota} · ${vendo.replace(/ · /g, ' - ')}`, questao: null }
   }
   return { pagina: paginaComUltrassom(paginaComReproducao(rota)), questao: null }
@@ -177,8 +177,8 @@ export function vigiarAparelho(usuario: string, aoPerder: (outro: string | null)
 /** Ao sair da conta por vontade própria, o próximo login aqui se registra de novo. */
 export function esquecerRegistroAparelho() { gravarRegistro(null) }
 
-const CHAVE_EMAIL = 'oq-ultimo-email'
+const CHAVE_EMAIL = 'pq-ultimo-email'
 export function ultimoEmail(): string { try { return localStorage.getItem(CHAVE_EMAIL) ?? '' } catch { return '' } }
 export function lembrarEmail(email: string) { try { localStorage.setItem(CHAVE_EMAIL, email) } catch { /* sem armazenamento */ } }
 /** "Não sou eu" na tela de entrar: o aparelho esquece o e-mail (e o nome) de quem entrou por último. */
-export function esquecerEmail() { try { localStorage.removeItem(CHAVE_EMAIL); localStorage.removeItem('oq:vitrine-acesso:nome') } catch { /* sem armazenamento */ } }
+export function esquecerEmail() { try { localStorage.removeItem(CHAVE_EMAIL); localStorage.removeItem('pq:vitrine-acesso:nome') } catch { /* sem armazenamento */ } }

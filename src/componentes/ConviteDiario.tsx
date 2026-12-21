@@ -19,7 +19,7 @@ import './convite/CartaConvite.css'
  */
 
 // Global em armazenamento.ts: sobrevive à limpeza de dados de visitante.
-const CHAVE = 'ortoquestoes:convite-diario'
+const CHAVE = 'pedquestoes:convite-diario'
 
 const CartaConvite = lazy(() => import('./convite/CartaConvite').then((m) => ({ default: m.CartaConvite })))
 

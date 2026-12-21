@@ -112,7 +112,7 @@ function Financeiro({ assinaturas }: { assinaturas: LinhaAssinatura[] }) {
   const meses = useMemo(() => mesesDesdeOInicio(todas, agora), [todas, agora])
   const historico = useMemo(() => mesAMes(assinaturas, meses.length, agora, p.cobrancas), [assinaturas, meses.length, agora, p.cobrancas])
 
-  const exportar = () => baixarCsv(`ortoquestoes-cobrancas-${DIA(agora)}.csv`, ['Data', 'Plano', 'Valor bruto', 'Meio', 'Tipo', 'Origem', 'Pagamento no Mercado Pago'],
+  const exportar = () => baixarCsv(`pedquestoes-cobrancas-${DIA(agora)}.csv`, ['Data', 'Plano', 'Valor bruto', 'Meio', 'Tipo', 'Origem', 'Pagamento no Mercado Pago'],
     todas.map(c => [c.em.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }), rotuloPlano(c.plano), c.valor.toFixed(2).replace('.', ','), rotuloMeio(c.meio), rotuloTipoCobranca(c), c.estimada ? 'estimada' : 'cobrança gravada', c.id_pagamento ?? '']))
 
   const ANCORAS: Array<[string, string]> = [['fi-caixa', 'Recebido'], ['fi-comparar', 'Este mês × anterior'], ['fi-entrou', 'Quando entrou'], ['fi-pagantes', 'Valor por plano'], ['fi-previsao', 'Previsão'], ['fi-calendario', 'Calendário'], ['fi-mensais', 'Simulador'], ['fi-historico', 'Histórico']]
@@ -452,7 +452,7 @@ function Historico({ historico, assinaturas, todas, agora }: { historico: Mes[];
     const antes = l[i + 1]?.baseCartao ?? 0
     return { m, foto, churn: antes ? porcentagem(m.cancelamentos, antes) : null }
   }), [historico, assinaturas, todas, agora])
-  const csv = () => baixarCsv(`ortoquestoes-mes-a-mes-${DIA(agora)}.csv`,
+  const csv = () => baixarCsv(`pedquestoes-mes-a-mes-${DIA(agora)}.csv`,
     ['Mês', 'Receita', 'Primeiras compras', 'Novas no cartão', 'Novas no Pix', 'Receita de primeiras compras', 'Renovações', 'Renovações no Pix', 'Voltaram', 'Receita de renovações', 'Desligaram a renovação', 'Reembolsos', 'Valor reembolsado', 'Pagantes no fim', 'Mensais no fim', 'Semestrais no fim', 'Anuais no fim', 'Receita mensal equivalente', 'Churn do cartão (%)'],
     linhas.map(({ m, foto, churn }) => [NOME_MES(m.chave), m.receita.toFixed(2).replace('.', ','), m.novasCartao + m.novasPix, m.novasCartao, m.novasPix, m.receitaNovas.toFixed(2).replace('.', ','), m.renovacoes, m.renovacoesPix, m.voltas, (m.receitaRenovacoes + m.receitaVoltas).toFixed(2).replace('.', ','), m.cancelamentos, m.reembolsos, m.valorReembolsado.toFixed(2).replace('.', ','), foto.baseFim.total, foto.baseFim.porPlano.mensal, foto.baseFim.porPlano.semestral, foto.baseFim.porPlano.anual, foto.baseFim.receitaEquivalente.toFixed(2).replace('.', ','), churn]))
   const cel = (v: ReactNode, rot: string) => <td className="num" data-rotulo={rot}>{v}</td>

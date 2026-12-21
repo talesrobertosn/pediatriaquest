@@ -20,7 +20,7 @@ function carregar(id: string): Promise<AmostraInicio> {
 }
 
 /** Avisa a página que a amostra foi respondida (o mascote do acampamento reage; nada depende disso). */
-export const EVENTO_AMOSTRA = 'ortoquestoes:amostra-respondida'
+export const EVENTO_AMOSTRA = 'pedquestoes:amostra-respondida'
 
 export function AmostraRespondivel() {
   const [resumo] = useState(amostraDaVez)

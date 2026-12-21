@@ -3,8 +3,8 @@ import { chamarRpc } from '../../servicos/supabase'
 
 export type TipoLido = 'avaliacao' | 'pagamento' | 'relato'
 
-export const EVENTO_LIDOS_ADMIN = 'oq:admin:lidos'
-const chaveLocal = (tipo: TipoLido) => `oq-admin-lidos:${tipo}`
+export const EVENTO_LIDOS_ADMIN = 'pq:admin:lidos'
+const chaveLocal = (tipo: TipoLido) => `pq-admin-lidos:${tipo}`
 /** Chave com que uma avaliação de comentário é marcada como lida (a mesma no banco: ver contadores_admin). */
 export const chaveAvaliacao = (l: { id_questao: string; usuario: string | null; atualizado_em: string }) => `${l.id_questao}|${l.usuario ?? ''}|${l.atualizado_em}`
 

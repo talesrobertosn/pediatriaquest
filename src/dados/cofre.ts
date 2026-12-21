@@ -12,7 +12,7 @@ import type { ComentarioIA, Questao } from './tipos'
 export type MotivoRecusa = 'limite_conteudo' | 'conta_necessaria' | 'conteudo_bloqueado' | 'lote_grande' | 'tipo_invalido' | 'nao_encontrado'
 export interface Recusa { motivo: MotivoRecusa; liberaEm: string | null }
 
-export const EVENTO_RECUSA = 'oq:cofre-recusa'
+export const EVENTO_RECUSA = 'pq:cofre-recusa'
 
 export class ErroCofre extends Error {
   constructor(readonly motivo: MotivoRecusa, readonly liberaEm: string | null) { super(`Conteúdo indisponível: ${motivo}`) }

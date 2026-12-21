@@ -6,7 +6,7 @@ import { href } from '../util/rotas'
 import { Icone } from './Icone'
 
 /** "Agora não" vale só para esta aba: o aviso volta na próxima visita até a pessoa concordar. */
-const CHAVE_ADIADO = 'oq-termos-adiado'
+const CHAVE_ADIADO = 'pq-termos-adiado'
 
 function adiadoNestaAba(): boolean {
   try { return sessionStorage.getItem(CHAVE_ADIADO) === VERSAO_TERMOS } catch { return false }

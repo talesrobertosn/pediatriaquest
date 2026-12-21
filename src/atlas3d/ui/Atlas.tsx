@@ -448,9 +448,9 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
   useEffect(() => {
     const e = selecao && catalogo ? catalogo.estruturas.find((x) => x.id === selecao.id) : undefined
     const vendo = questoes ? `respondendo: ${questoes.titulo}` : estudo ? 'Teste-se' : e ? nomeCompleto(e, selecao?.faixa) : ''
-    try { if (vendo) sessionStorage.setItem('oq-atlas-vendo', vendo.slice(0, 80)); else sessionStorage.removeItem('oq-atlas-vendo') } catch { /* sem armazenamento: o painel mostra só a região */ }
+    try { if (vendo) sessionStorage.setItem('pq-atlas-vendo', vendo.slice(0, 80)); else sessionStorage.removeItem('pq-atlas-vendo') } catch { /* sem armazenamento: o painel mostra só a região */ }
   }, [selecao, catalogo, questoes, estudo])
-  useEffect(() => () => { try { sessionStorage.removeItem('oq-atlas-vendo') } catch { /* idem */ } }, [])
+  useEffect(() => () => { try { sessionStorage.removeItem('pq-atlas-vendo') } catch { /* idem */ } }, [])
 
   // ---------- teclado ----------
   useEffect(() => {

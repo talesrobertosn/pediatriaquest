@@ -1,4 +1,4 @@
-const EVENTO = 'oq-video-atividade'
+const EVENTO = 'pq-video-atividade'
 let reproducao: { slug: string; capitulo: number } | null = null
 
 /** Só a reprodução no player do site altera o sinal de navegação do aparelho. */

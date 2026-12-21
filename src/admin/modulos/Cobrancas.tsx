@@ -85,7 +85,7 @@ export default function Cobrancas() {
   }, [visiveis, limite])
 
   if (!assinaturas || p.cobrancasCarregando) return <Carregando linhas={8} texto="Carregando as cobranças…" />
-  const exportar = () => baixarCsv(`ortoquestoes-cobrancas-lista-${new Date().toISOString().slice(0, 10)}.csv`,
+  const exportar = () => baixarCsv(`pedquestoes-cobrancas-lista-${new Date().toISOString().slice(0, 10)}.csv`,
     ['Data', 'Hora', 'Pessoa', 'E-mail', 'Plano', 'Meio', 'Tipo', 'Valor bruto', 'Situação', 'Reembolsada em', 'Pagamento no Mercado Pago', 'Fora dos totais'],
     visiveis.map(l => [dataBr(l.em), hora(l.em), l.nome, l.email, rotuloPlano(l.plano), rotuloMeio(l.meio), l.tipo, l.valor.toFixed(2).replace('.', ','), SITUACAO_COBRANCA[l.situacao], l.reembolsadaEm ? dataBr(l.reembolsadaEm) : '', l.id_pagamento ?? '', l.marca === 'admin' ? 'admin' : l.marca === 'teste' ? 'teste' : '']))
   const contagem = (s: FiltroSituacao) => doMeio.filter(l => s === 'todas' || l.situacao === s).length

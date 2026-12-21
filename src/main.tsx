@@ -3,14 +3,17 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { aplicarModoNatal } from './natal/modoNatal'
+import { temRecurso } from './especialidade'
 import { ErroDePagina } from './componentes/ErroDePagina'
 // CSS global: só o que várias páginas usam. O que é de uma página só mora em
 // estilos/paginas/ e é importado pela própria página, para descer junto com
 // ela e não em toda visita (a inicial usava menos de 10% do CSS antigo).
-// Fontes pixel num só lugar: o CSS global (selos, heróis, rodapé, convites) já
-// usa as duas, e o @font-face só baixa o arquivo quando um texto pede a fonte.
-import '@fontsource/jersey-10/latin-400.css'
-import '@fontsource/pixelify-sans/latin-700.css'
+// Fontes do Ped (Baloo 2 nos títulos, Inter no texto): o @font-face só baixa o arquivo quando um texto pede a fonte.
+import '@fontsource/baloo-2/latin-600.css'
+import '@fontsource/baloo-2/latin-700.css'
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-600.css'
+import '@fontsource/inter/latin-700.css'
 import './estilos/tokens.css'
 import './estilos/base.css'
 import './estilos/premium.css'
@@ -18,6 +21,8 @@ import './estilos/recursos.css'
 import './estilos/temporada.css'
 import './estilos/navegacao.css'
 import './estilos/impressao.css'
+// Por último: a paleta e as fontes da especialidade trocam os valores dos tokens acima.
+import './especialidade/tokens-ped.css'
 import { registrarServiceWorker } from './util/instalacao'
 import { capturarOrigem } from './conta/origem'
 import { iniciarPreCarga } from './util/preCarga'
@@ -30,7 +35,7 @@ vigiarNovaVersao()
 
 const raiz = document.getElementById('raiz')
 if (raiz) {
-  aplicarModoNatal()
+  if (temRecurso('eventosSazonais')) aplicarModoNatal()
   createRoot(raiz).render(
     <StrictMode>
       {/* Última rede: um erro fora da área da página (cabeçalho, conta) também

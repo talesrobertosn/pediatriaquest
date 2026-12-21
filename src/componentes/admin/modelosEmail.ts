@@ -87,7 +87,7 @@ export function nivelExcesso(n7: number): 'ok' | 'atencao' | 'muito' {
 // ---------------------------------------------------------------------------
 
 /** Modelos salvos pelo administrador neste navegador. Podem usar {nome}, {questoes}, {dias} e {prova}. */
-const CHAVE = 'ortoquestoes:admin-modelos-email'
+const CHAVE = 'pedquestoes:admin-modelos-email'
 export interface ModeloSalvo { id: string; titulo: string; texto: string; assunto?: string }
 
 export function lerModelosSalvos(): ModeloSalvo[] {

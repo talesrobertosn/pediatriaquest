@@ -143,7 +143,7 @@ function descreverSituacao(a, precoAntigo = false, agora = Date.now()) {
 }
 
 // supabase/functions/suporte/index.ts
-var PARA = () => (Deno.env.get("SUPORTE_PARA") ?? "talesroberto23@gmail.com").trim();
+var PARA = () => (Deno.env.get("SUPORTE_PARA") ?? "contato@pedquestoes.com.br").trim();
 var CAMPOS = {
   Plano: ["Mensal", "Semestral", "Anual", "N\xE3o sei"],
   Pagamento: ["Pix", "Cart\xE3o", "N\xE3o cheguei a escolher"],

@@ -188,9 +188,9 @@ export function ProvedorConta({ children }: { children: ReactNode }) {
       try { await supabase?.auth.signOut({ scope: 'local' }) } catch { /* Auth já removido no servidor. */ }
       try {
         if (id) for (const store of [localStorage, sessionStorage]) {
-          for (const key of Object.keys(store)) if (key.startsWith(`ortoquestoes:conta:${id}:`)) store.removeItem(key)
+          for (const key of Object.keys(store)) if (key.startsWith(`pedquestoes:conta:${id}:`)) store.removeItem(key)
         }
-        esquecerEmail(); localStorage.removeItem('oq:vitrine-acesso:nome')
+        esquecerEmail(); localStorage.removeItem('pq:vitrine-acesso:nome')
       } catch { /* Navegador com armazenamento indisponível; a conta já foi removida. */ }
       window.location.assign(href('/entrar'))
     },

@@ -424,7 +424,7 @@ export function Resumo() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `ortoquestoes-sessao-${sessao!.id}.csv`
+    link.download = `pedquestoes-sessao-${sessao!.id}.csv`
     link.click()
     URL.revokeObjectURL(url)
   }

@@ -61,7 +61,7 @@ export interface AcoesCalendario {
 }
 
 export type VistaCalendario = 'semana' | 'mes'
-const CHAVE_VISTA = 'oq:cronograma:calendario:vista'
+const CHAVE_VISTA = 'pq:cronograma:calendario:vista'
 function lerVista(): VistaCalendario {
   // O mês inteiro é a vista de entrada (Tales, 10/11/2026); a semana fica a um toque.
   try { return sessionStorage.getItem(CHAVE_VISTA) === 'semana' ? 'semana' : 'mes' } catch { return 'mes' }

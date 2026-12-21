@@ -18,9 +18,9 @@ import './ConviteAssinar.css'
  * - Pequeno (cartão no canto): a partir de 20 questões, no máximo 1 vez a cada 12 h (e nunca nas 12 h depois do grande).
  * Só para quem não assina. Nunca interrompe questão, sessão, leitura de resumo, login ou pagamento: espera
  * 90 s de uso de verdade numa página tranquila. Não aparece junto de um easter egg (respeita o limite deles).
- * As marcas de tempo ficam no navegador (`oq:convite-assinar:v1`).
+ * As marcas de tempo ficam no navegador (`pq:convite-assinar:v1`).
  */
-const CHAVE = 'oq:convite-assinar:v1'
+const CHAVE = 'pq:convite-assinar:v1'
 const HORA = 3_600_000
 const INTERVALO_GRANDE = 30 * HORA
 const INTERVALO_PEQUENO = 12 * HORA

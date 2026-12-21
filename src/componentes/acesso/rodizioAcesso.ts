@@ -11,7 +11,7 @@ export type ResumoAcesso = { id: string; origem: string; prova: string; tema: st
 export type AmostraAcesso = AmostraInicio & { prova: string }
 
 export const AMOSTRAS_ACESSO: readonly ResumoAcesso[] = RESUMO
-const CHAVE = 'oq:amostra-acesso:recentes'
+const CHAVE = 'pq:amostra-acesso:recentes'
 const LEMBRAR = 8
 
 const CARREGAR = import.meta.glob<AmostraAcesso>('../../dados/amostrasAcesso/*.json', { import: 'default' })

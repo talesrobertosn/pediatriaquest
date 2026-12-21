@@ -8,14 +8,14 @@ import { useEffect, useState } from 'react'
  * 01/12/2026 (Tales: "o usuário não pode trocar isso, tem que ser 100% automático"; e de novo no mesmo dia, ao ver
  * o botão de administrador: "tira isso, o usuário não pode escolher"): o cenário segue SEMPRE a hora do dia, para todo
  * mundo, administrador incluído. Não há botão em lugar nenhum; as escolhas antigas guardadas no aparelho (a da Conta,
- * 'cenario', e a do botão de administrador, 'oq-cenario-admin') são ignoradas e a segunda é apagada.
+ * 'cenario', e a do botão de administrador, 'pq-cenario-admin') são ignoradas e a segunda é apagada.
  */
 export type Periodo = 'manha' | 'tarde' | 'noite'
 export type Cenario = 'horario' | Periodo
 
-export const EVENTO_APARENCIA = 'ortoquestoes:aparencia'
+export const EVENTO_APARENCIA = 'pedquestoes:aparencia'
 // O botão de administrador (só no dia 01/12/2026) pode ter deixado um período fixo neste aparelho: some.
-try { if (typeof localStorage !== 'undefined') localStorage.removeItem('oq-cenario-admin') } catch { /* sem armazenamento */ }
+try { if (typeof localStorage !== 'undefined') localStorage.removeItem('pq-cenario-admin') } catch { /* sem armazenamento */ }
 
 /** Manhã das 5h às 12h, tarde até as 18h, noite no resto (hora de Brasília). */
 export function periodoAgora(d = new Date()): Periodo {

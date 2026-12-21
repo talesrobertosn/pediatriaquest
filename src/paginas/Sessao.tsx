@@ -273,8 +273,8 @@ function topoFixo(): number {
   return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oq-topo-fixo')) || 0
 }
 
-const CHAVE_FIM_MOSTRADO = 'ortoquestoes:fim-mostrado'
-const CHAVE_ELOGIOS = 'ortoquestoes:elogio-sessao'
+const CHAVE_FIM_MOSTRADO = 'pedquestoes:fim-mostrado'
+const CHAVE_ELOGIOS = 'pedquestoes:elogio-sessao'
 
 export function Sessao() {
   const { indice, erro: erroIndice } = usarIndice()
