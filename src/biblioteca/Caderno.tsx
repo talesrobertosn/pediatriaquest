@@ -1,0 +1,136 @@
+import {useMemo,useState,type CSSProperties} from "react";
+import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
+import {gravar} from "../treino/historico";
+import {cores,type Marca} from "./leitor/texto";
+import {AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,urlResumo,usarEstante,type Livro} from "./dados";
+import {Capa} from "./Estante";
+import "./biblioteca.css";
+
+/** Meu caderno de estudo (#/resumos/caderno): os grifos e notas de todos os resumos, como no caderno do Orto. */
+type Item={livro:Livro;marca:Marca;texto:string;secao:string};
+const NOME_COR:Record<string,string>={amarelo:"Amarelo",verde:"Verde",azul:"Azul",rosa:"Rosa",lilas:"Lilás"};
+
+export function montarCaderno(livros:Livro[],marcasDe:(id:string)=>Marca[]):Item[]{
+  return livros.flatMap(livro=>marcasDe(livro.id).filter(m=>!m.marcador).map(marca=>{
+    const n=Number(marca.ancora.trechos[0].bloco.slice(1));
+    let secao="Abertura";
+    for(const s of livro.secoes)if(s.nivel===2&&Number(s.id.slice(1))<=n)secao=s.titulo;
+    return {livro,marca,secao,texto:marca.ancora.trechos.map(t=>t.exato).join(" ").replace(/\s+/g," ").trim()};
+  }));
+}
+/** O caderno em Markdown, para guardar ou imprimir. */
+export function exportarCaderno(itens:Item[]){
+  const linhas=["# Meu caderno de estudo · Ped Questões",""];
+  let ultimo="";
+  for(const i of itens){
+    if(i.livro.id!==ultimo){ultimo=i.livro.id;linhas.push(`## ${i.livro.titulo} (${i.livro.area})`,"")}
+    linhas.push(`> ${i.texto}`,"");
+    if(i.marca.nota.trim())linhas.push(`Nota: ${i.marca.nota.trim()}`,"");
+    linhas.push(`_${i.secao} · ${NOME_COR[i.marca.cor]??i.marca.cor}${i.marca.favorita?" · favorito":""}_`,"");
+  }
+  return linhas.join("\n");
+}
+
+export function Caderno({livros}:{livros:Livro[]}){
+  const est=usarEstante();
+  const [versao,atualizar]=useState(0);
+  const [busca,buscar]=useState("");
+  const [area,escolher]=useState("");
+  const [cor,colorir]=useState("");
+  const [so,filtrar]=useState<""|"notas"|"favoritos">("");
+  const [ordem,ordenar]=useState<"resumo"|"recentes">("resumo");
+  const [revisao,revisar]=useState(-1);
+  const [desfazer,guardar]=useState<{id:string;lista:Marca[]}|null>(null);
+  const todos=useMemo(()=>montarCaderno(livros,lerMarcas),[livros,versao]); // eslint-disable-line react-hooks/exhaustive-deps
+  const q=normal(busca);
+  const itens=useMemo(()=>{
+    const l=todos.filter(i=>(!area||i.livro.area===area)&&(!cor||i.marca.cor===cor)&&(so!=="notas"||i.marca.nota.trim())&&(so!=="favoritos"||i.marca.favorita)
+      &&(!q||normal(i.texto+" "+i.marca.nota+" "+i.livro.titulo).includes(q)));
+    return ordem==="recentes"?[...l].sort((a,b)=>(b.marca.criadaEm??0)-(a.marca.criadaEm??0)):l;
+  },[todos,area,cor,so,q,ordem]);
+  const mudar=(i:Item,m:Partial<Marca>|null)=>{
+    const lista=lerMarcas(i.livro.id);
+    if(m===null)guardar({id:i.livro.id,lista});
+    gravar(chaveMarcas(i.livro.id),m===null?lista.filter(x=>x.id!==i.marca.id):lista.map(x=>x.id===i.marca.id?{...x,...m}:x));
+    atualizar(v=>v+1);
+  };
+  const baixar=()=>{
+    const url=URL.createObjectURL(new Blob([exportarCaderno(itens)],{type:"text/markdown;charset=utf-8"}));
+    const a=document.createElement("a");
+    a.href=url;a.download="caderno-ped-questoes.md";a.click();
+    window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  const andamento=livros.map(l=>({l,r:leituraDe(l,est.leituras,est.lidos)})).filter(x=>estadoDe(x.r)==="andamento").sort((a,b)=>b.r!.em-a.r!.em).slice(0,6);
+  const areas=Object.keys(AREAS).filter(a=>todos.some(i=>i.livro.area===a));
+  const atual=revisao>=0?itens[Math.min(revisao,itens.length-1)]:undefined;
+
+  return <section className="bb-caderno">
+    <p className="bb-caderno__trilha"><a href="#/resumos"><ChevronLeft size={16}/> Biblioteca</a></p>
+    <header className="bb-caderno__topo">
+      <div>
+        <p className="bb-placa__selo">Biblioteca do TEP</p>
+        <h1>Meu caderno de estudo</h1>
+        <p className="bb-caderno__apoio">{todos.length?`${todos.length} ${todos.length===1?"destaque":"destaques"} em ${new Set(todos.map(i=>i.livro.id)).size} ${new Set(todos.map(i=>i.livro.id)).size===1?"resumo":"resumos"}, ${todos.filter(i=>i.marca.nota.trim()).length} com nota. Tudo guardado neste navegador.`:"Seus grifos e notas de todos os resumos aparecem aqui, guardados neste navegador."}</p>
+      </div>
+      {todos.length>0&&<div className="bb-caderno__acoes">
+        <button type="button" className="bb-botao-ler" disabled={!itens.length} onClick={()=>revisar(0)}><NotebookPen size={17}/> Revisar em sequência</button>
+        <button type="button" className="bb-botao-linha" disabled={!itens.length} onClick={baixar}><Download size={16}/> Exportar minhas notas</button>
+      </div>}
+    </header>
+
+    {andamento.length>0&&<section className="bb-caderno__andamento" aria-label="Resumos em andamento">
+      <h2>Resumos em andamento</h2>
+      <div className="bb-caderno__trilho">{andamento.map(({l,r})=><a key={l.id} className="bbc-continuar" href={urlResumo(l.id)}>
+        <Capa livro={l} leitura={r} mini/>
+        <span className="bbc-continuar__texto"><small>{l.area}</small><b>{l.titulo}</b><span>{parouEm(l,r)?`Parou em: ${parouEm(l,r)}`:"Continue de onde parou"}</span>
+          <span className="bbc-continuar__pe"><span className="bbc-barra"><i style={{width:pctDe(r)+"%"}}/></span><b>{pctDe(r)}%</b></span></span>
+      </a>)}</div>
+    </section>}
+
+    {todos.length===0?<div className="bb-vazio">
+      <span className="bb-vazio__pilha" aria-hidden="true"><i/><i/><i/></span>
+      <strong>Seu caderno ainda está em branco.</strong>
+      <p>Abra um resumo, selecione um trecho e escolha uma cor. Para anotar, toque em Nota.</p>
+      <a className="bb-botao-ler" href="#/resumos">Escolher um resumo</a>
+    </div>:<>
+      <div className="bb-caderno__filtros">
+        <label className="bb-caderno__busca"><Search size={18}/><input type="search" aria-label="Buscar nos destaques e notas" placeholder="Buscar nos destaques e notas" value={busca} onChange={e=>buscar(e.target.value)}/></label>
+        <label className="bb-campo"><span>Área</span><select value={area} onChange={e=>escolher(e.target.value)}><option value="">Todas</option>{areas.map(a=><option key={a}>{a}</option>)}</select></label>
+        <label className="bb-campo"><span>Ordem</span><select value={ordem} onChange={e=>ordenar(e.target.value as typeof ordem)}><option value="resumo">Por resumo</option><option value="recentes">Mais recentes</option></select></label>
+        <div className="bb-progresso" role="group" aria-label="Filtrar destaques">
+          <button type="button" aria-pressed={!so} onClick={()=>filtrar("")}>Todos</button>
+          <button type="button" aria-pressed={so==="notas"} onClick={()=>filtrar(so==="notas"?"":"notas")}>Com nota</button>
+          <button type="button" aria-pressed={so==="favoritos"} onClick={()=>filtrar(so==="favoritos"?"":"favoritos")}>Favoritos</button>
+          {cores.filter(c=>todos.some(i=>i.marca.cor===c)).map(c=><button key={c} type="button" className="bb-cor" data-cor={c} aria-pressed={cor===c} aria-label={NOME_COR[c]} title={NOME_COR[c]} onClick={()=>colorir(cor===c?"":c)}/>)}
+        </div>
+      </div>
+      <p className="bb-achados" role="status"><b>{itens.length}</b> de {todos.length} {desfazer&&<button type="button" onClick={()=>{gravar(chaveMarcas(desfazer.id),desfazer.lista);guardar(null);atualizar(v=>v+1)}}>Desfazer a remoção</button>}</p>
+      {!itens.length&&<p className="bb-caderno__nada">Nenhum destaque com esses filtros.</p>}
+      <ul className="bb-notas">{itens.map(i=><li key={i.marca.id} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
+        <p className="bb-nota-item__onde"><a href={urlResumo(i.livro.id,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
+        <blockquote><span>{i.texto}</span></blockquote>
+        <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
+        <p className="bb-nota-item__acoes">
+          <button type="button" aria-pressed={!!i.marca.favorita} onClick={()=>mudar(i,{favorita:!i.marca.favorita})}><Star size={15} fill={i.marca.favorita?"currentColor":"none"}/> {i.marca.favorita?"Favorito":"Favoritar"}</button>
+          <a href={urlResumo(i.livro.id,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>
+          <button type="button" onClick={()=>mudar(i,null)} aria-label="Remover o destaque"><Trash2 size={15}/> Remover</button>
+        </p>
+      </li>)}</ul>
+    </>}
+
+    {atual&&<div className="bb-fundo bb-fundo--meio" onClick={e=>{if(e.target===e.currentTarget)revisar(-1)}}>
+      <div className="bb-revisao" role="dialog" aria-modal="true" aria-label="Revisar em sequência" data-cor={atual.marca.cor}
+        onKeyDown={e=>{if(e.key==="Escape")revisar(-1);else if(e.key==="ArrowRight")revisar(Math.min(itens.length-1,revisao+1));else if(e.key==="ArrowLeft")revisar(Math.max(0,revisao-1))}}>
+        <p className="bb-revisao__conta">{Math.min(revisao,itens.length-1)+1} de {itens.length} · {atual.livro.titulo} · {atual.secao}</p>
+        <blockquote><span>{atual.texto}</span></blockquote>
+        {atual.marca.nota.trim()&&<p className="bb-revisao__nota">{atual.marca.nota}</p>}
+        <div className="bb-revisao__acoes">
+          <button type="button" className="bb-botao-linha" disabled={revisao<=0} onClick={()=>revisar(revisao-1)}><ChevronLeft size={16}/> Anterior</button>
+          <a className="bb-botao-texto" href={urlResumo(atual.livro.id,atual.marca.ancora.trechos[0].bloco)}>Abrir no resumo</a>
+          {revisao<itens.length-1?<button type="button" className="bb-botao-ler" autoFocus onClick={()=>revisar(revisao+1)}>Próximo <ChevronRight size={16}/></button>
+            :<button type="button" className="bb-botao-ler" autoFocus onClick={()=>revisar(-1)}>Concluir</button>}
+        </div>
+      </div>
+    </div>}
+  </section>;
+}
