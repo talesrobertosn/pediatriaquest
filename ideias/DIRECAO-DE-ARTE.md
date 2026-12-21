@@ -31,3 +31,7 @@ Gigi é a mascote principal. A Gigi dentro do Q identifica o aplicativo. A Gigi 
 A opção 3, animação clássica 2D, é a referência para as próximas ilustrações. Consulte o [quintal de dia](../src/arte/casa/quintal-dia.webp), o [quintal à noite](../src/arte/casa/quintal-noite.webp) e o quarto original. Desenhe os ambientes com perspectiva, contornos finos e pinceladas visíveis. Preserve as proporções e os rostos aprovados da turma.
 
 Escolha uma fonte de luz para cada cena. No quintal, a sombra da árvore atravessa as lajotas. À noite, a luz da cabana alcança a ambulância de brinquedo. Mantenha o enquadramento e a posição dos objetos ao mudar de horário. Dê a cada ambiente detalhes que contem uma história, como a meia esquecida de Pepê ou o desenho de Gigi no muro. Deixe o chão livre para a turma circular.
+
+## Assinatura da Gigi
+
+Use a Gigi lendo o livro azul de castelo em `src/arte/marca.webp`. A assinatura acompanha o tema automaticamente. Preserve as cores da girafa, do livro e da estrela. As letras passam de castanho no modo claro a creme no escuro sobre fundo transparente. Evite uma placa branca atrás da marca.

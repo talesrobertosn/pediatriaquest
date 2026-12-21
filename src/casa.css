@@ -3,7 +3,12 @@ body { --papel: color-mix(in srgb,var(--ped-cartao) 60%,var(--ped-fundo)); }
 .cabecalho-dentro, main, .rodape-dentro, .rodape-legal {max-width:1200px}
 .cabecalho-dentro{min-height:80px;gap:18px}
 .marca img{display:block;width:196px;max-width:50vw}
-[data-tema=escuro] .marca img{background:#fff8ee;border-radius:15px;padding:3px 8px}
+.cabecalho .marca{display:block;position:relative;flex-shrink:0}
+.cabecalho .marca img{height:auto}
+.cabecalho .marca .letras-noite{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .24s;
+  clip-path:polygon(25.8% 28%,94.2% 28%,94.2% 40%,96% 42%,94% 56%,95% 80%,57% 85%,28% 80%,28% 62%,25.8% 55%);
+  filter:brightness(0) invert(96%) sepia(23%) saturate(420%) hue-rotate(320deg) brightness(108%)}
+[data-tema=escuro] .cabecalho .marca .letras-noite{opacity:1}
 .nav-topo{position:relative;justify-content:center}
 .nav-topo a {padding:9px 11px;font-size:14px}
 .nav-topo a[aria-current=page]{background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
@@ -189,7 +194,7 @@ main:has(.heroi){max-width:1440px;padding-top:20px}
   .heroi .legenda{padding:0 20px}
 }
 
-.ator .vinheta{display:block;width:100%;height:100%;position:relative}
+.ator .vinheta{display:block;width:100%;height:100%}
 .ator .vinheta,.passeio .caminhante .vinheta{filter:drop-shadow(1px 3px 1px #35160e40)}
 .ator:has(.vinheta)::before,.passeio .caminhante:has(.vinheta)::before{
   bottom:-4%;left:0;width:105%;height:14%;background:radial-gradient(ellipse,#2e1514b3 12%,transparent 70%)
@@ -206,3 +211,41 @@ main:has(.heroi){max-width:1440px;padding-top:20px}
 }
 
 .ator .personagem{width:100%;height:100%;display:block;position:relative}
+/* A base e os pés ficam apoiados enquanto a turma reage. */
+.momento,.resposta-turma,.caminhante .pouso,.caminhante .passada,.momento img.vinheta{
+  display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
+.momento,.resposta-turma,.caminhante .pouso,.caminhante .passada{transition:opacity .16s ease}
+.ator:not([data-gesto=""]) .momento,.ator[data-gesto=""] .resposta-turma,
+.caminhante[data-andando=true] .pouso,.caminhante[data-andando=false] .passada{opacity:0}
+.momento img.vinheta{transition:opacity .13s ease;transform-origin:50% 94%}
+.momento[data-reacao=false] img:nth-child(2),.momento[data-reacao=true] img:first-child{opacity:0}
+.caminhante .passada{top:6%;animation-duration:.4s}
+.caminhante[data-quem=pepe] .passada{animation-duration:.52s}
+.caminhante[data-quem=tata] .passada{animation-duration:.36s}
+.caminhante[data-andando=false] .passada{animation-play-state:paused}
+.detalhe-cena{position:absolute;left:76%;top:26%;width:14%;opacity:0;filter:drop-shadow(0 1px 2px #94521d99)}
+.detalhe-cena.sonho{left:14%;top:40%}
+.detalhe-cena.brilho{left:65%;top:56%}
+.detalhe-cena.pulso{left:70%;top:36%}
+@media(prefers-reduced-motion:no-preference){
+ [data-pausa=false] .momento[data-parado=false] img{animation:ler-gigi 5.3s ease-in-out infinite}
+ [data-pausa=false] .momento[data-parado=false][data-ator=pepe] img{animation:rir-pepe 3.6s ease-in-out infinite}
+ [data-pausa=false] .momento[data-parado=false][data-ator=tata] img{animation:dormir-tata 4.4s ease-in-out infinite}
+ [data-pausa=false] .momento[data-reacao=true] .detalhe-cena{animation:subir-detalhe 1.38s ease-out both}
+ [data-pausa=false] .momento[data-reacao=true] .brilho{animation:brilhar 1.2s ease both}
+ [data-pausa=false] .ator:not([data-gesto=""]) .resposta-turma{animation:saudar .68s ease-out both}
+ [data-pausa=false] .ator[data-gesto=festa] .resposta-turma{animation:alegria .61s ease-out 3}
+ [data-pausa=false] .ator[data-gesto=esconde] .resposta-turma{animation:espiar 2.25s ease-in-out}
+ [data-pausa=false] .caminhante[data-andando=true] .passada{animation-name:passo,pisada;animation-timing-function:steps(4),ease-in-out}
+}
+@keyframes ler-gigi{0%,100%{rotate:-.6deg}34%{rotate:1.6deg}60%{rotate:.8deg}78%{rotate:-1deg}}
+@keyframes rir-pepe{0%,60%,100%{translate:0 0;rotate:0deg}22%{rotate:-1.5deg}69%,84%{translate:0 -2.2%;rotate:1deg}77%,94%{translate:0 0}}
+@keyframes dormir-tata{0%,100%{translate:0 0}43%{translate:0 -1.5%}58%{translate:0 -1.4%}}
+@keyframes pisada{0%,50%,100%{translate:0 0}25%,75%{translate:0 -3.4%}}
+@keyframes brilhar{0%,100%{scale:.02;opacity:0}40%{scale:1;opacity:1}100%{rotate:125deg}}
+@keyframes subir-detalhe{0%{translate:0 0;scale:.45;opacity:0}24%{opacity:1}50%{translate:40% -90%;rotate:13deg}100%{translate:-20% -200%;opacity:0;rotate:-9deg}}
+@keyframes saudar{0%{translate:0 0}34%{translate:0 -7%;rotate:-4deg}64%{translate:0 0;rotate:1deg}82%{translate:0 -1%}100%{translate:0 0}}
+@keyframes alegria{0%,100%{translate:0 0;animation-timing-function:ease-out}45%{translate:0 -12%;animation-timing-function:ease-in}}
+@keyframes espiar{0%,100%{rotate:0deg}26%,62%{rotate:-6deg}45%,82%{rotate:5deg}}
+[data-pausa=true] :is(.momento,.vinheta,.resposta-turma,.passada,.pouso){animation:none;transition:none}

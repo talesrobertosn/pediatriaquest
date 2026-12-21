@@ -22,9 +22,12 @@ function Ator({ quem, pausa, rodada }: { quem: Quem; pausa: boolean; rodada: num
     const timer = setTimeout(() => mostrar(""), 2400);
     return () => clearTimeout(timer);
   }, [toque, rodada, pausa]);
-  return <button type="button" className={"ator ator-" + quem} aria-label={nomes[quem] + " • próximo gesto"}
+  return <button type="button" data-gesto={gesto} className={"ator ator-" + quem} aria-label={nomes[quem] + " • próximo gesto"}
     onClick={() => { acompanhar(quem); if (!pausa) tocar(t => t+1); }}>
-    {gesto ? <Personagem quem={quem} movimento={gesto} quieto/> : <Vinheta quem={quem} cena="leitura" pausa={pausa}/>}
+    <Vinheta quem={quem} cena="leitura" pausa={pausa || !!gesto}/>
+    <span className="resposta-turma" key={toque+rodada}>
+      <Personagem quem={quem} movimento={gesto || gestos[(toque+rodada)%gestos.length]} quieto/>
+    </span>
   </button>;
 }
 
@@ -38,7 +41,7 @@ export function Quarto() {
       <picture><source media="(max-width:600px)" srcSet={verticalDia}/><img className="cenario" src={dia} alt="" /></picture>
       <picture><source media="(max-width:600px)" srcSet={verticalNoite}/><img className="cenario lunar" src={noite} alt="" /></picture>
       <button type="button" title={luz} aria-label={luz} className="abajur" onClick={trocar} />
-      {ordem.map((quem) => <Ator key={quem + rodada} quem={quem} pausa={pausa} rodada={rodada} />)}
+      {ordem.map((quem) => <Ator key={quem} quem={quem} pausa={pausa} rodada={rodada} />)}
       <div className="controle-quarto">
         <button className="ampliar" type="button" aria-label={vertical ? "Recolher quarto" : "Ampliar quarto"} aria-expanded={vertical} onClick={() => ampliar(!vertical)}>
           {vertical ? <Minimize2/> : <Maximize2/>}

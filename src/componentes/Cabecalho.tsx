@@ -11,7 +11,7 @@ export const Cabecalho = ({ atual }: { atual: string }) => {
   return (
     <header className="cabecalho">
       <div className="cabecalho-dentro">
-        <a className="marca" href="#/"><img src={marca} alt="Ped Questões" /></a>
+        <a className="marca" href="#/"><img src={marca} alt="Ped Questões" width="900" height="300"/><img className="letras-noite" src={marca} alt="" aria-hidden="true"/></a>
         <Navegacao atual={atual} />
         <div className="preferencias">
           <button className="escolha" aria-label={"Trocar companhia. Agora com " + nomes[guia]} title={"Trocar companhia • " + nomes[guia]}

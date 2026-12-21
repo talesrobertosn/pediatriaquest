@@ -1,0 +1,18 @@
+export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discursiva"|"externa"; total:number; corrigidas:number; fonte:string};
+export type Questao = {
+  id:string; // prova.id + ":" + numero
+  prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null;
+  imagem?:string; letras?:string; pagina?:number; destaque?:string;
+  area:string; tema:string; subtema:string; comentario?:string; conceito?:string; alerta?:string; correta?:string; incorretas?:Record<string,string>;
+  referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number})[]; porAlternativa?:Record<string,string>;
+};
+export type Tentativa = {id:string; resposta:string; certa:boolean|null; data:number; segundos:number; confianca?:"chute"|"duvida"|"seguro"; modo:Modo};
+export type Modo = "treino"|"simulado";
+export type Dados = {historico:Tentativa[]; favoritas:string[]; notas:Record<string,string>};
+export type PainelProps = {questoes:Questao[]; dados:Dados; iniciar:(ids:string[],modo:Modo)=>void};
+export type DesempenhoProps = PainelProps & {aba:string; favoritar:(id:string)=>void};
+export type SessaoProps = {
+  questoes:Questao[]; dados:Dados; modo:Modo; chave:string;
+  registrar:(tentativas:Tentativa[])=>void; favoritar:(id:string)=>void; anotar:(id:string,texto:string)=>void;
+  sair:()=>void; reiniciar:(ids:string[])=>void;
+};

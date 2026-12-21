@@ -1,0 +1,59 @@
+.pf-painel{font:500 15px/1.45 var(--fonte-texto);color:var(--ped-texto);margin-block:16px 40px}
+.pf-painel :is(button,input,select){font:inherit;color:inherit;min-width:0;max-width:100%;accent-color:var(--ped-marca-forte)}
+.pf-painel :is(button,select,.pf-busca,form input){border:1px solid var(--ped-traco);background:var(--ped-cartao);border-radius:12px;padding:8px 12px}
+.pf-painel button,.pf-painel select,.pf-painel summary,.pf-painel label:has(input[type=checkbox]){cursor:pointer}
+.pf-painel button,.pf-painel label,.pf-painel form,.pf-linha,.pf-ramo,.pf-topo,.pf-titulo,.pf-capa,.pf-salvos span{display:flex;align-items:center;gap:8px}
+.pf-painel button{font-weight:650;font-size:14px;justify-content:center;min-height:38px;overflow-wrap:anywhere;transition:background .15s,border-color .15s}
+.pf-painel button:disabled{opacity:.55;cursor:default}
+.pf-painel button:not(:disabled):hover,.pf-painel .pf-filha:hover,.pf-painel .pf-ramo:hover{background:var(--ped-cartao-2)}
+.pf-painel button[aria-pressed=true],.pf-painel .pf-tags button,.pf-painel button[aria-pressed=true]:hover{background:var(--ped-marca-veu);color:var(--ped-marca-forte);border-color:var(--ped-marca-forte)}
+.pf-painel h2,.pf-painel p{margin:0}
+.pf-painel p,.pf-painel small,.pf-salvos{color:var(--ped-texto-2);font-size:14px}
+.pf-painel small{font-variant-numeric:tabular-nums;font-weight:500;font-size:13px}
+.pf-topo,.pf-titulo,.pf-ordem{justify-content:space-between;flex-wrap:wrap}
+.pf-topo,.pf-salvos{margin-bottom:16px}
+.pf-linha{flex-wrap:wrap}
+.pf-salvos span{gap:0}
+.pf-painel .pf-salvos span button:first-child{border-radius:12px 0 0 12px}
+.pf-painel .pf-salvos span button:last-child{border-radius:0 12px 12px 0;border-left:0}
+.pf-colunas{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr);gap:22px;align-items:start}
+.pf-folha,.pf-resumo{background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:22px;box-shadow:var(--sombra-2);min-width:0}
+.pf-folha,.pf-miolo{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;padding:clamp(14px,2vw,24px)}
+.pf-tipos{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;background:var(--ped-fundo);border-radius:16px;padding:5px}
+.pf-painel .pf-tipos button{border-color:transparent;background:transparent;flex-wrap:wrap;padding:10px 6px;line-height:1.3}
+.pf-painel .pf-tipos button[aria-pressed=true]{color:var(--ped-sobre-marca);background:var(--ped-marca);box-shadow:0 2px 0 var(--ped-sobre-marca)}
+.pf-tipos button[aria-pressed=true] small{color:inherit}
+.pf-painel .pf-busca{background:var(--ped-fundo);color:var(--ped-texto-2);padding:10px 14px}
+.pf-painel .pf-busca input{background:none;border:none;flex:1;outline:none;color:var(--ped-texto)}
+.pf-busca:focus-within{outline:2px solid var(--ped-marca-forte)}
+.pf-painel input::placeholder{color:var(--ped-texto-2);opacity:1}
+.pf-painel summary{font-weight:700;padding-block:6px}
+.pf-painel details[open] summary{margin-bottom:8px}
+.pf-painel summary strong{color:var(--ped-marca-forte);font-size:13px;margin-inline-start:10px}
+.pf-provas,.pf-checks{border-bottom:1px dashed var(--ped-traco);padding-bottom:12px}
+.pf-checks{gap:12px 22px}.pf-checks:empty{display:none}
+.pf-painel input[type=checkbox]{height:18px;width:18px;flex:none;margin:0;cursor:pointer}
+.pf-painel .pf-titulo button,.pf-painel .pf-ramo button{border:0;background:transparent;color:var(--ped-marca-forte)}
+.pf-arvore{overflow:auto;max-height:380px;scrollbar-width:thin;padding:4px}
+.pf-ramo,.pf-filha{border-bottom:1px solid var(--ped-traco);padding-left:5px}
+.pf-painel .pf-ramo label{flex:1;font-weight:650;min-height:44px}
+.pf-painel .pf-ramo button[aria-expanded=true] svg{transform:rotate(180deg)}
+.pf-painel .pf-filha{padding:9px 18px 9px 31px;background:var(--ped-fundo);font-size:14px}
+.pf-filha small{margin-left:auto}
+.pf-resumo{position:sticky;top:100px}
+.pf-capa{background:linear-gradient(90deg,transparent 0%,var(--ped-sobre-marca) 95%),url("../arte/casa/treinar-dia.webp") center 65% / cover;border-radius:21px 21px 0 0;isolation:isolate;padding:12px;gap:10px}
+[data-tema=escuro] .pf-capa{background-image:linear-gradient(90deg,transparent 0%,var(--ped-sobre-marca) 95%),url("../arte/casa/treinar-noite.webp")}
+.pf-capa>div{color:var(--ped-texto);padding:10px 12px;border-radius:15px;background:var(--ped-fundo);flex:1}
+.pf-capa span{font-size:13px}
+.pf-capa img{width:29%;max-width:115px;height:auto;object-fit:contain}
+.pf-painel .pf-limite{gap:6px}
+.pf-painel .pf-limite button{flex:1;padding:7px;min-width:34px}
+.pf-painel .pf-limite button:last-child{min-width:62px}
+.pf-painel .pf-ordem select{flex:1}
+.pf-previa ol{max-height:160px;overflow:auto;font-size:14px;padding-left:28px}
+.pf-painel .pf-inicio button,.pf-painel .pf-inicio button:not(:disabled):hover{width:100%;padding:12px;font:bold 20px/1.2 var(--fonte-titulo);background:var(--ped-sol);color:var(--ped-sobre-marca);border:2px solid var(--ped-sobre-marca);border-radius:16px;box-shadow:0 3px 0 var(--ped-sobre-marca)}
+.pf-painel .pf-inicio button:not(:disabled):hover{transform:translateY(-2px)}
+.pf-painel form input{flex:1}
+@media(max-width:850px),(max-height:730px){.pf-resumo{position:static}}
+@media(max-width:850px){.pf-colunas{grid-template-columns:minmax(0,1fr);gap:16px}.pf-arvore{max-height:300px}.pf-painel input[type=search],.pf-painel form input,.pf-painel select{font-size:16px}}
+@media(max-width:490px){.pf-painel .pf-tipos button{font-size:13px;gap:2px}.pf-painel .pf-tipos small{width:100%}.pf-painel .pf-topo h1{font-size:29px}.pf-painel .pf-topo button{padding:6px 8px;font-size:12px}.pf-painel .pf-linha button{font-size:13px}.pf-painel .pf-busca{padding-inline:8px}.pf-painel .pf-filha{padding-left:15px}.pf-painel .pf-ramo label{font-size:14px}}

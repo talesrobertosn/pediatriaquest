@@ -52,10 +52,15 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
       const lado = x > inicio ? -1 : 1;
       const margem = 1 + Math.random() * 2;
       const fim = alvo ?? (rodape ? (x < 50 ? 60 + Math.random() * 32 : 8 + Math.random() * 32) : inicio + lado * margem);
-      const duracao = Math.max(400, Math.abs(fim - x) * pista.clientWidth * 10 / velocidades[quem]);
+      const distancia = (fim - x) * pista.clientWidth / 100;
+      if (Math.abs(distancia)<2) return;
+      const duracao = Math.max(640, Math.abs(distancia) * 1000 / velocidades[quem] + 290);
       virar(fim < x);
       andar(true);
-      viagem = ator.animate([{ left: x + "%" }, { left: fim + "%" }], { duration: duracao });
+      // Acelera ao sair e desacelera nos últimos passos. O compositor move a turma sem recalcular o layout.
+      viagem = ator.animate([{translate:"0px"}, {translate:distancia+"px"}], {
+        duration: duracao, easing: "cubic-bezier(.32,.02,.68,.98)"
+      });
       viagem.onfinish = () => {
         ator.style.left = fim + "%";
         andar(false);
@@ -71,7 +76,7 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
       clearTimeout(timer);
       if (viagem) {
         viagem.onfinish = null;
-        ator.style.left = (pista.clientWidth ? ator.offsetLeft / pista.clientWidth * 100 : inicio) + "%";
+        ator.style.left = (pista.clientWidth ? (ator.offsetLeft + (parseFloat(getComputedStyle(ator).translate)||0)) / pista.clientWidth * 100 : inicio) + "%";
         viagem.cancel();
       }
     };
@@ -87,9 +92,11 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     aria-label={nomes[quem] + " como companhia"} aria-pressed={favorito}
     title={"Passear com " + nomes[quem]}
     onClick={() => { acompanhar(quem); reagir(g => g + 1); }}>
-    {andando ? <span className="passada" /> :
-      !rodape ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel} reacao={gesto}/> :
-      <Personagem quem={quem} movimento={acao} tamanho={148} quieto={!visivel} />}
+    <span className="passada" />
+    <span className="pouso">
+      {!rodape ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :
+      <Personagem quem={quem} movimento={acao} tamanho={148} quieto={!visivel || andando} />}
+    </span>
   </button>;
 }
 

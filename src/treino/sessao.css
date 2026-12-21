@@ -1,0 +1,89 @@
+.ped-sessao,.ped-janela{--ped-sim:var(--ped-marca-forte);--ped-nao:var(--ped-erro);color:var(--ped-texto);overflow-wrap:anywhere}
+.ped-sessao button,.ped-janela button,.ped-janela select{font:600 .9rem/1.28 var(--fonte-texto);color:var(--ped-texto);background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:13px;padding:10px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;cursor:pointer}
+.ped-sessao button:disabled,.ped-janela button:disabled{cursor:default;opacity:.5}
+.ped-sessao button:hover:not(:disabled),.ped-janela button:hover:not(:disabled){border-color:var(--ped-marca-forte)}
+.ped-sessao button[aria-pressed=true],.ped-sessao button[aria-expanded=true],.ped-sessao button[data-nota=true]{background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
+.ped-sessao button.ped-principal,.ped-janela button.ped-principal{background:var(--ped-marca);color:var(--ped-sobre-marca);border:2px solid #3b2a3a;box-shadow:0 3px #3b2a3a;padding:10px 17px}
+.ped-sessao svg,.ped-janela svg{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+.ped-sessao .ped-linha,.ped-janela .ped-linha{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ped-sessao .ped-barra h1{font-size:clamp(20px,2.7vw,30px);margin-right:auto;outline:none}
+.ped-sessao .ped-tempo{font-variant-numeric:tabular-nums;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.ped-sessao progress{display:block;width:100%;margin:14px 0 20px;height:10px;border:none;border-radius:8px;overflow:hidden;background:var(--ped-traco);accent-color:var(--ped-marca)}
+.ped-sessao progress::-webkit-progress-bar{background:var(--ped-traco)}
+.ped-sessao progress::-webkit-progress-value{background:var(--ped-marca)}
+.ped-sessao .ped-paineis{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:24px;align-items:start}
+.ped-sessao .ped-cartao,.ped-sessao aside,.ped-sessao.ped-balanco{background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:22px;box-shadow:var(--sombra-2);padding:clamp(14px,2.3vw,30px)}
+.ped-sessao .ped-cartao{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.ped-sessao .ped-cartao p,.ped-sessao aside p{margin:0}
+.ped-sessao .ped-cartao small,.ped-sessao aside p,.ped-sessao .ped-tags{font-size:.88rem;color:var(--ped-texto-2)}
+.ped-sessao .ped-metadados{justify-content:space-between;font:700 1.13rem/1.2 var(--fonte-titulo)}
+.ped-sessao .ped-metadados button{padding:10px}
+.ped-sessao .ped-tags{font-weight:600;color:var(--ped-marca-forte)}
+.ped-sessao .ped-fonte{width:fit-content;font-size:.9rem}
+.ped-sessao .ped-enunciado,.ped-sessao .ped-comentario p{white-space:pre-line;line-height:1.65}
+.ped-sessao mark{background:#ffe292;color:#372332}
+.ped-sessao .ped-grifo{min-height:42px;margin-top:-10px}
+.ped-sessao .ped-figura{display:grid;justify-items:center;width:fit-content;max-width:100%;padding:6px;color:var(--ped-marca-forte)}
+.ped-sessao .ped-figura img{max-height:48vh;max-width:100%;object-fit:contain}
+.ped-sessao .ped-aviso,.ped-sessao .ped-correcao{font-size:.95em;padding:14px 18px;border-radius:14px;background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
+.ped-sessao .ped-opcoes{display:grid;gap:10px}
+.ped-sessao .ped-opcao{display:flex;align-items:stretch;background:var(--ped-cartao);border:2px solid var(--ped-traco);border-radius:16px}
+.ped-sessao .ped-opcao button{background:none;color:inherit;border:none;opacity:1}
+.ped-sessao .ped-opcao button:first-child{flex:1;min-width:0;text-align:left;font:inherit;line-height:1.5;justify-content:flex-start;gap:12px;padding:14px}
+.ped-sessao .ped-opcao button:first-child span{flex:1;min-width:0;white-space:pre-line}
+.ped-sessao .ped-opcao b{display:grid;place-items:center;background:var(--ped-cartao-2);border-radius:50%;width:34px;height:34px;flex:none;font:700 1.15rem var(--fonte-titulo)}
+.ped-sessao .ped-opcao .ped-riscar{padding:0 14px;color:var(--ped-texto-2)}
+.ped-sessao .ped-opcao[data-riscada=true] span,.ped-sessao .ped-opcao[data-riscada=true] b{color:var(--ped-texto-2);text-decoration:line-through}
+.ped-sessao .ped-opcao[data-marcada=true],.ped-sessao .ped-opcao:has(button:enabled:hover){border-color:var(--ped-marca);background:var(--ped-marca-veu)}
+.ped-sessao .ped-opcao[data-marcada=true] b{background:var(--ped-marca);color:var(--ped-sobre-marca)}
+.ped-sessao .ped-opcao[data-estado=certa],.ped-sessao .ped-correcao[data-certa=true]{border-color:var(--ped-sim);background:var(--ped-marca-veu);color:var(--ped-sim)}
+.ped-sessao .ped-opcao[data-estado=errada],.ped-sessao .ped-correcao[data-certa=false]{border-color:var(--ped-nao);color:var(--ped-nao);background:color-mix(in srgb,var(--ped-nao) 7%,var(--ped-cartao))}
+.ped-sessao .ped-opcao[data-estado=errada] b{background:var(--ped-cartao)}
+.ped-sessao .ped-externa{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+.ped-sessao .ped-confianca button{font-size:.83rem;border-radius:22px}
+.ped-sessao .ped-rodar{margin:20px 0;justify-content:space-between}
+.ped-sessao .ped-notas{font-weight:600}
+.ped-sessao textarea{display:block;width:100%;padding:14px;font:400 1rem/1.55 var(--fonte-texto);border:1px solid var(--ped-marca-forte);border-radius:12px;background:var(--ped-fundo);color:var(--ped-texto);resize:vertical}
+.ped-sessao aside{position:sticky;top:98px;display:grid;gap:12px;padding:18px}
+.ped-sessao aside h2{font-size:1.3rem;margin:0}
+.ped-sessao .ped-mapa,.ped-janela .ped-mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:12px 0;max-height:42vh;overflow:auto;padding:4px}
+.ped-sessao .ped-mapa button,.ped-janela .ped-mapa button{padding:0;position:relative;min-height:38px;border-radius:10px;font-variant-numeric:tabular-nums}
+.ped-sessao .ped-mapa button[aria-current],.ped-janela .ped-mapa button[aria-current]{box-shadow:0 0 0 3px var(--ped-sol)}
+:is(.ped-sessao,.ped-janela) .ped-mapa button[data-estado="Acerto"],:is(.ped-sessao,.ped-janela) .ped-mapa button[data-estado="Respondida"],:is(.ped-sessao,.ped-janela) .ped-mapa button[data-estado="Sem nota"]{background:var(--ped-marca-veu);color:var(--ped-sim)}
+:is(.ped-sessao,.ped-janela) .ped-mapa button[data-estado="Erro"]{border-color:var(--ped-erro);color:var(--ped-nao);text-decoration:underline}
+:is(.ped-sessao,.ped-janela) .ped-mapa button[data-estado="Rascunho"]{background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
+:is(.ped-sessao,.ped-janela) .ped-mapa button svg{position:absolute;top:1px;right:1px;width:11px;height:11px}
+.ped-sessao .ped-comentario p{margin-bottom:10px}
+.ped-sessao.ped-balanco{text-align:center;max-width:850px;margin:auto}
+.ped-sessao.ped-balanco p{margin:12px auto}
+.ped-sessao.ped-balanco .ped-linha{justify-content:center}
+.ped-janela{width:min(92vw,690px);border:none;border-radius:22px;max-height:88dvh;background:var(--ped-cartao);padding:0}
+.ped-janela::backdrop{background:#191329ac}
+.ped-janela>div{padding:22px}
+.ped-janela header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ped-janela h2{margin:0}
+.ped-janela:has(.ped-lupa){width:min(96vw,1150px)}
+.ped-janela .ped-lupa{max-height:60dvh;overflow:auto;margin-top:10px}
+.ped-janela .ped-lupa img{max-width:none;display:block}
+.ped-janela .ped-ajustes{display:grid;gap:18px}
+.ped-janela input{accent-color:var(--ped-marca-forte)}
+.ped-janela input[type=range]{width:100%}
+@media(max-width:850px){
+ .ped-sessao .ped-paineis{display:block}
+ .ped-sessao aside{position:static;grid-template-columns:1fr 1fr}
+ .ped-sessao aside h2,.ped-sessao aside p{grid-column:1/-1}
+ .ped-sessao .ped-lateral{display:none}
+ .ped-sessao .ped-rodar .ped-principal:has(+button){order:-1;width:100%}
+ .ped-sessao .ped-barra h1{min-width:55%}
+ .ped-sessao .ped-tempo{margin-right:auto}
+ .ped-sessao .ped-opcao button:first-child{padding:10px;gap:8px}
+ .ped-sessao .ped-opcao .ped-riscar{padding:0 12px}
+ .ped-sessao .ped-confianca{gap:4px}
+ .ped-sessao .ped-confianca button{padding:8px}
+ .ped-sessao .ped-cartao{border-radius:16px}
+}
+.ped-comentario{--meta:14px;--texto:var(--ped-texto);--borda:1px solid var(--ped-traco);--ouro-veu:var(--ped-aviso-fundo);--texto-2:var(--ped-texto-2);--raio-cartao:18px;--verdete:var(--ped-marca-forte);--raio-controle:10px;--ouro:var(--ped-aviso-texto);margin-block:20px}
+.ped-comentario h3{margin:14px 0 10px}
+.ped-explica{border-top:var(--borda);margin:18px 0;padding:6px 0}
+.ped-explica[data-correta=true]{padding:6px 18px 16px;background:var(--ped-marca-veu);border-radius:16px}
+.ped-comentario summary{cursor:pointer;font-weight:700}

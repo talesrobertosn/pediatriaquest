@@ -1,92 +1,115 @@
-import {useEffect, useState} from "react";
-import {Personagem} from "../componentes/Personagem";
+import {Backup} from "../treino/Backup";
+import {useEffect,useMemo,useState} from "react";
+import { ArrowRight, BookOpen, CalendarCheck, ChartNoAxesColumn, Heart, History, ListFilter } from "lucide-react";
+import {acervo} from "../treino/acervo";
+import {acrescentar,chaveDados,chaveSessoes,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
+import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
+import type {Dados,Modo,Questao} from "../treino/tipos";
+import {Filtros} from "../treino/Filtros";
+import {Sessao} from "../treino/Sessao";
+import {Desempenho} from "../treino/Desempenho";
 import "./Treinar.css";
 
 const tipos = {objetiva:"Objetivas", discursiva:"Discursivas", externa:"Outras provas"};
-type Tipo = keyof typeof tipos;
-type Prova = {id:string; nome:string; ano:number; tipo:Tipo; total:number; corrigidas:number; fonte:string};
-type Item = {numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string; imagem?:string; letras?:string; pagina?:number; destaque?:string};
-const pasta = import.meta.env.BASE_URL + "provas/";
+export const abas = ["desempenho","favoritas","erros","temas","revisao"];
 
-export function Treinar({id}:{id?:string}) {
-  const [catalogo, listar] = useState<Prova[]>([]);
-  const [itens, carregar] = useState<Item[]>([]);
-  const [erro, falhar] = useState(false);
-  const [tipo, escolher] = useState<Tipo>("objetiva");
-  useEffect(() => {
-    const controle = new AbortController();
-    const ler = async (nome:string) => {
-      const r = await fetch(pasta+nome+".json",{signal:controle.signal});
-      if (!r.ok) throw Error();
-      return r.json();
-    };
-    async function abrir(){
-      const provas:Prova[] = await ler("catalogo");
-      listar(provas);
-      if (id && provas.some(p=>p.id===id)) carregar(await ler(id));
-    }
-    abrir().catch(()=>{if(!controle.signal.aborted) falhar(true)});
-    return ()=>controle.abort();
-  },[id]);
-  const prova = catalogo.find(p=>p.id===id);
-  if (erro || (catalogo.length && id && !prova)) return <><h1>Prova indisponível</h1><a href="#/treinar">Voltar às provas</a></>;
-  if (!catalogo.length || (id && !itens.length)) return <p role="status">Abrindo caderno…</p>;
-  if (prova) return <Caderno prova={prova} itens={itens}/>;
-  const grupo = catalogo.filter(p=>p.tipo===tipo);
+function Cadernos({questoes}:{questoes:Questao[]}){
+  const [tipo, escolher] = useState<keyof typeof tipos>("objetiva");
+  const provas = [...new Map(questoes.map(q=>[q.prova.id,q.prova])).values()].filter(p=>p.tipo===tipo);
   return <section className="pagina treino">
     <h1>Treinar por prova</h1>
-    <div className="tipos">{(Object.keys(tipos) as Tipo[]).map(t=><button key={t} aria-pressed={tipo===t} onClick={()=>escolher(t)}>{tipos[t]}</button>)}</div>
-    <p>{grupo.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {grupo.length} cadernos. {tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria."}</p>
-    <div className="grade">{grupo.map(p=><a className="cartao" href={"#/treinar/"+p.id} key={p.id}>
+    <div className="tipos">{(Object.keys(tipos) as (keyof typeof tipos)[]).map(t=><button key={t} aria-pressed={tipo===t} onClick={()=>escolher(t)}>{tipos[t]}</button>)}</div>
+    <p>{provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {provas.length} cadernos. {tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria."}</p>
+    <div className="grade">{provas.map(p=><a className="cartao" href={"#/treinar/"+p.id} key={p.id}>
       <h2>{p.nome}</h2><span>{p.total} questões</span>
       <strong>{tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem nota" : p.ano===2021 && tipo==="objetiva" ? p.corrigidas+" com chave do PedCurso" : "Gabarito da banca"}</strong>
     </a>)}</div>
   </section>;
 }
 
-function Caderno({prova:p,itens}:{prova:Prova;itens:Item[]}) {
-  const [pos, ir] = useState(0);
-  const [respostas, salvar] = useState<Record<number,string>>({});
-  const [fim, concluir] = useState(false);
-  const q = itens[pos], resposta = respostas[q.numero] ?? "";
-  const livro = p.tipo==="discursiva";
-  const avaliadas = itens.filter(i=>i.gabarito && respostas[i.numero]);
-  const acertos = avaliadas.filter(i=>respostas[i.numero]===i.gabarito).length;
-  const feitas = itens.filter(i=>respostas[i.numero]?.trim()).length;
-  const marcar = (v:string)=>salvar({...respostas,[q.numero]:v});
-  const mudar = (n:number)=>{ir(n);concluir(false);window.scrollTo(0,0)};
-  const fonte = p.ano===2021 && p.tipo==="objetiva" ? "Chave do PedCurso, sem confirmação da banca" : "Gabarito da banca";
-  if(fim) return <section className="pagina estreita treino">
-    <Personagem quem="pepe" movimento="festa"/><h1>{p.nome}</h1>
-    {p.ano===2021 && !livro && <p>Correção provisória pelo PedCurso.</p>}
-    <p>Respostas registradas · {feitas} de {itens.length}. {avaliadas.length>0 && "Acertos nas questões corrigidas · "+acertos+" de "+avaliadas.length+"."}</p>
-    <div className="tipos"><button onClick={()=>mudar(Math.max(0,itens.findIndex(i=>!respostas[i.numero]?.trim())))}>Revisar</button>
-    <button onClick={()=>{salvar({});mudar(0)}}>Recomeçar</button><a href="#/treinar">Outras provas</a></div>
-  </section>;
-  return <article className="pagina estreita treino">
-    <a href="#/treinar">← Trocar de prova</a>
-    <div className="tipos"><h1>{p.nome}</h1>
-    <select aria-label="Questão" value={pos} onChange={e=>mudar(Number(e.target.value))}>
-      {itens.map((i,n)=><option key={i.numero} value={n}>Questão {i.numero}{respostas[i.numero]?.trim()?" • respondida":""}</option>)}
-    </select></div>
-    <small>Respostas · {feitas} de {itens.length} · Material histórico para estudo. As orientações podem ter mudado.</small>
-    {p.ano===2021 && <p><small>O caderno do PedCurso identifica esta prova como 2021. O arquivo de objetivas rotulado como 2022 repete a mesma prova. As chaves do curso são provisórias.</small></p>}
-    <progress value={feitas} max={itens.length}/>
-    {p.fonte && <p><a target="_blank" rel="noreferrer" href={p.fonte+(q.pagina?"#page="+q.pagina:"")}>{q.pagina?"Ler a questão "+q.numero+" na página "+q.pagina+" do PDF ↗":"Consultar o caderno original ↗"}</a></p>}
-    <p className="enunciado">{q.enunciado}</p>
-    {q.imagem && <img className="figura" src={pasta+q.imagem} alt={"Figura da questão "+q.numero}/>}
-    {livro ? <><textarea aria-label="Sua resposta" placeholder="Escreva aqui sua resposta" rows={8} value={resposta} onChange={e=>marcar(e.target.value)}/><small>Rascunho temporário. Ao sair da prova, sua resposta será descartada.</small></> :
-    (q.alternativas ?? q.letras?.split("").map(()=>""))?.map((texto,i)=>{
-      const letra = "ABCDE"[i];
-      return <button className="alternativa" key={letra} aria-pressed={resposta===letra} disabled={!!resposta && !!q.gabarito}
-        data-certa={!!resposta && q.gabarito===letra} onClick={()=>marcar(letra)}><b>{letra}</b><span>{texto}</span></button>
-    })}
-    <div role="status">{!livro && (q.gabarito ? resposta && <strong>{resposta===q.gabarito?"Você acertou. ":"Você marcou "+resposta+". "}{fonte} · {q.gabarito}</strong> :
-      <small>Sem gabarito confirmado. Esta questão não vale pontos. {resposta && q.destaque && "O arquivo recebido destaca a letra "+q.destaque+"."}</small>)}</div>
-    <div className="tipos">
-      {pos>0 && <button onClick={()=>mudar(pos-1)}>Anterior</button>}
-      {pos+1<itens.length && <button className="botao principal" onClick={()=>mudar(pos+1)}>Próxima →</button>}
-      <button onClick={()=>{concluir(true);window.scrollTo(0,0)}}>{p.corrigidas ? "Ver resultado" : "Ver progresso"}</button>
-    </div>
-  </article>;
+export function Treinar({rota}:{rota:string[]}) {
+  const [pagina,id] = rota;
+  const [questoes,listar] = useState<Questao[]>([]);
+  const [dados,atualizar] = useState(lerDados);
+  const [erro,falhar] = useState(false);
+  const [falhaLocal,avisar] = useState(false);
+  useEffect(()=>{
+    let ativo=true;
+    acervo().then(q=>{if(ativo) listar(q)}).catch(()=>{if(ativo) falhar(true)});
+    const sincronizar=(e:StorageEvent)=>{if(e.key===chaveDados) atualizar(lerDados())};
+    window.addEventListener("storage",sincronizar);
+    return ()=>{ativo=false;window.removeEventListener("storage",sincronizar)};
+  },[]);
+  const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
+  const sessoes = useMemo(()=>rodadas(),[]);
+  const diaria = useMemo(()=>escolherQuestaoDoDia(questoes),[questoes]);
+  const atual = useMemo(():Rodada|undefined=>{
+    if(pagina==="sessao") return sessoes.find(r=>r.chave===id);
+    if(pagina==="treinar" && id){
+      const itens=questoes.filter(q=>q.prova.id===id);
+      if(itens.length) return {chave:"prova-"+id,ids:itens.map(q=>q.id),modo:"treino",inicio:0,titulo:itens[0].prova.nome};
+    }
+  },[pagina,id,sessoes,questoes]);
+  const selecao = useMemo(()=>atual?.ids.map(i=>mapa.get(i)).filter((q):q is Questao=>!!q) ?? [],[atual,mapa]);
+
+  if(erro) return <section><h1>Não foi possível abrir as provas</h1><button className="botao" onClick={()=>location.reload()}>Tentar novamente</button></section>;
+  if(!questoes.length) return <p role="status">Abrindo cadernos…</p>;
+  function salvar(acao:(d:Dados)=>Dados){
+    const novo=acao(falhaLocal?dados:lerDados());
+    avisar(!gravar(chaveDados,novo));
+    atualizar(novo);
+  }
+  const favoritar=(item:string)=>salvar(d=>({...d,favoritas:d.favoritas.includes(item)?d.favoritas.filter(i=>i!==item):[...d.favoritas,item]}));
+  function iniciar(ids:string[],modo:Modo){
+    const unicos=[...new Set(ids)].filter(i=>mapa.has(i));
+    if(!unicos.length) return;
+    const chave=crypto.randomUUID();
+    const primeira=mapa.get(unicos[0])!;
+    const titulo=unicos.every(i=>mapa.get(i)?.prova.id===primeira.prova.id)?primeira.prova.nome:"Provas variadas";
+    const nova={chave,ids:unicos,modo,inicio:Date.now(),titulo};
+    const lista=[nova,...rodadas()];
+    if(!gravar(chaveSessoes,lista.slice(0,30))){avisar(true);return}
+    for(const antiga of lista.slice(30)) localStorage.removeItem("ped-sessao:"+antiga.chave);
+    location.hash="#/sessao/"+chave;
+  }
+  const aviso=falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>;
+  if(atual && selecao.length && selecao.length===atual.ids.length) return <>{aviso}
+    <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
+      registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
+      anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
+      sair={()=>{location.hash="#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
+  </>;
+  if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;
+  const recentes=[...sessoes];
+  for(const p of new Set(questoes.map(q=>q.prova))) {
+    if(localStorage.getItem("ped-sessao:prova-"+p.id)) recentes.push({chave:"prova-"+p.id,ids:questoes.filter(q=>q.prova===p).map(q=>q.id),inicio:0,modo:"treino",titulo:p.nome});
+  }
+  const destino=(r:Rodada)=>r.chave.startsWith("prova-")?"#/treinar/"+r.chave.slice(6):"#/sessao/"+r.chave;
+  const pendente=recentes.find(r=>!progresso(r).fim);
+  return <>
+    {aviso}
+    <nav className="mesa-ped" aria-label="Estudo">
+      <a href="#/treinar"><ListFilter/>Filtros</a><a href="#/treinar/provas"><BookOpen/>Por prova</a>
+      <a href="#/treinar/historico"><History/>Sessões</a><a href="#/favoritas"><Heart/>Favoritas</a>
+      <a href="#/revisao"><CalendarCheck/>Revisão</a><a href="#/desempenho"><ChartNoAxesColumn/>Desempenho</a>
+    </nav>
+    {pagina==="sessao" || (id && !["historico","provas"].includes(id)) ? <h1>Sessão indisponível neste navegador</h1> :
+     id==="provas" ? <Cadernos questoes={questoes}/> :
+     id==="historico" ? <section className="pagina"><h1>Suas sessões</h1>
+       <p>As últimas 30 sessões personalizadas e os cadernos que você abriu neste navegador.</p>
+       {!recentes.length && <a href="#/treinar">Montar o primeiro treino</a>}
+       <div className="grade">{recentes.map(r=><a key={r.chave} className="cartao" href={destino(r)}>
+         <strong>{r.titulo} · {r.modo}</strong>
+         {r.inicio>0 && <small>{new Date(r.inicio).toLocaleString("pt-BR")}</small>}
+         {progresso(r).fim?"Ver resultado":"Continuar"} · {r.ids.length} questões
+       </a>)}</div>
+     </section> : <>
+      <div className="mesa-rapida">
+        {pendente && <a href={destino(pendente)}>Continuar · {pendente.titulo} <ArrowRight size={16}/></a>}
+        {diaria && <button onClick={()=>iniciar([diaria.id],"treino")}>Questão do dia · {diaria.prova.nome} <ArrowRight size={16}/></button>}
+      </div>
+      <Filtros questoes={questoes} dados={dados} iniciar={iniciar}/>
+     </>}
+     <p className="mesa-nota">Histórico, anotações e favoritas ficam neste navegador. Provas históricas para estudo. As recomendações podem ter mudado.</p>
+  </>;
 }

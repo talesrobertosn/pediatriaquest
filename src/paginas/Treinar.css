@@ -7,10 +7,11 @@
 .treino .tipos [aria-pressed=true],.treino .alternativa[data-certa=true],.treino .tipos .principal{background:var(--ped-marca-veu);border-color:var(--ped-marca-forte);color:var(--ped-marca-forte)}
 .treino .cartao strong,.treino [role=status]{color:var(--ped-marca-forte);font-size:15px;display:block;margin-top:10px}
 .treino .cartao h2{margin-bottom:5px}
-.treino progress,.treino textarea{display:block;width:100%;accent-color:var(--ped-marca-forte);margin:12px 0}
-.treino progress{height:8px}
-.treino .enunciado,.treino .alternativa span{white-space:pre-line}
-.treino .figura{max-width:100%;display:block;margin:16px auto}
-.treino .alternativa{display:flex;gap:14px;width:100%;text-align:left;margin:9px 0;font-weight:400}
-.treino .alternativa b{color:var(--ped-marca-forte)}
-.treino small{color:var(--ped-texto-2)}
+
+.mesa-ped,.mesa-rapida{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin:12px 0 20px}
+.mesa-ped{border-bottom:1px solid var(--ped-traco);padding:0 0 14px}
+.mesa-ped a,.mesa-rapida :is(button,a){display:inline-flex;align-items:center;gap:7px;font:650 15px var(--fonte-texto);color:var(--ped-marca-forte);text-decoration:none}
+.mesa-rapida :is(button,a){background:var(--ped-marca-veu);border:0;border-radius:16px;padding:10px 16px;cursor:pointer;text-align:left}
+.mesa-ped a:hover,.mesa-rapida :is(button,a):hover{text-decoration:underline}
+.mesa-ped svg{width:18px;height:18px}
+.mesa-nota{font-size:14px;color:var(--ped-texto-2);margin:30px 0 18px}
