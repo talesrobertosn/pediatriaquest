@@ -921,12 +921,12 @@ function FormularioPlano({ indice, respondidas, atual, aoSalvar, aoCancelar, aoZ
           <h3 className="pe-form__sub">Já domina alguma área? <small>(opcional)</small></h3>
           <p className="texto-2">Ela entra só com os assuntos de prioridade máxima, e o tempo vai para o resto.</p>
           <div className="tr-pilulas">{areas.map((a) => <button key={a.slug} type="button" className="tr-pilula" aria-pressed={dominadas.includes(a.slug)} onClick={() => definirDominadas(dominadas.includes(a.slug) ? dominadas.filter((x) => x !== a.slug) : [...dominadas, a.slug])}>{a.nome}</button>)}</div>
-          <h3 className="pe-form__sub">Incluir os OrtoQuestões Simulados?</h3>
-          <div className="pe-intensidades" role="radiogroup" aria-label="OrtoQuestões Simulados">
+          <h3 className="pe-form__sub">Incluir os Ped Questões Simulados?</h3>
+          <div className="pe-intensidades" role="radiogroup" aria-label="Ped Questões Simulados">
             <button type="button" role="radio" aria-checked={simulados} className="pe-intensidade" onClick={() => definirSimulados(true)}><strong>Oficiais e Simulados</strong><span>Recomendado: cerca de 1 a cada 5 questões oficiais, no padrão da prova.</span></button>
             <button type="button" role="radio" aria-checked={!simulados} className="pe-intensidade" onClick={() => definirSimulados(false)}><strong>Só questões oficiais</strong><span>Os simulados seguem no treino livre.</span></button>
           </div>
-          <details className="pe-form__mais"><summary>O que são os OrtoQuestões Simulados?</summary><p className="texto-2">Questões autorais do site, feitas por <strong>engenharia reversa das provas originais</strong>: o mesmo estilo, o mesmo tipo de cobrança e o mesmo nível, escritas a partir da bibliografia de referência e comentadas com a citação do livro. Não contam para os temas que mais caem, que usam só as provas oficiais.</p></details>
+          <details className="pe-form__mais"><summary>O que são os Ped Questões Simulados?</summary><p className="texto-2">Questões autorais do site, feitas por <strong>engenharia reversa das provas originais</strong>: o mesmo estilo, o mesmo tipo de cobrança e o mesmo nível, escritas a partir da bibliografia de referência e comentadas com a citação do livro. Não contam para os temas que mais caem, que usam só as provas oficiais.</p></details>
           {atual && incluiSimulados(atual) !== simulados && <p className="pe-form__resumo"><Icone nome="relogio" tamanho={15} /> A mudança vale a partir do próximo dia de estudo.</p>}
           {!atual && <label className="caixa"><input type="checkbox" checked={revisoesNaMeta} onChange={(e) => definirRevisoesNaMeta(e.target.checked)} /><span><b>Permitir pequenas revisões</b><br />Até 10% da meta, com no máximo 5 questões de assuntos frequentes que você errou em outros dias.</span></label>}
           {!previa && !atual && <label className="caixa"><input type="checkbox" checked={diagnostico} onChange={(e) => definirDiagnostico(e.target.checked)} /><span>Começar com o <b>diagnóstico de {TAMANHO_DIAGNOSTICO} questões</b> (uns 45 minutos): o cronograma já sabe onde você está mais fraco desde o primeiro dia.</span></label>}
@@ -985,7 +985,7 @@ function ResultadoAoVivo({ data, prova, folgas, diasLeves, qtdLeve, simulados, i
         <dl className="pe-ao-vivo__lista">
           <div><dt>Num dia normal</dt><dd><b className="numerico">{meta}</b> questões <small>≈ {formatarTempo(meta * minutos)}</small>{diferenca !== null && <em className={'pe-ao-vivo__dif' + (diferenca > 0 ? ' pe-ao-vivo__dif--mais' : '')}>{diferenca > 0 ? '+' : ''}{diferenca} por dia</em>}</dd></div>
           <div><dt>Semana</dt><dd><b className="numerico">{diasEstudo}</b> dias de estudo{folgas.length ? <small>folga: {folgas.map((d) => DIAS_SEMANA[d]).join(', ')}</small> : null}{diasLeves.length ? <small>dia leve ({qtdLeve}): {diasLeves.filter((d) => !folgas.includes(d)).map((d) => DIAS_SEMANA[d]).join(', ')}</small> : null}</dd></div>
-          <div><dt>Ritmo</dt><dd><b>{ROTULO_INTENSIDADE[intensidade].nome}</b>{simulados ? <small>com os OrtoQuestões Simulados</small> : <small>só questões oficiais</small>}</dd></div>
+          <div><dt>Ritmo</dt><dd><b>{ROTULO_INTENSIDADE[intensidade].nome}</b>{simulados ? <small>com os Ped Questões Simulados</small> : <small>só questões oficiais</small>}</dd></div>
         </dl>
         {maisCai !== null && <p className="pe-ao-vivo__total">{maisCai >= 100 ? 'Cobre toda a' : `Cobre ${maisCai}% da`} <span>prioridade máxima</span> até a reta final</p>}
         <p className="pe-ao-vivo__nota">Um pouco por dia, do celular ou do computador. Atrasou, a meta sobe no máximo 25%; adiantou, alivia.</p>

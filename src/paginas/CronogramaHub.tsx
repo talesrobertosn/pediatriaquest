@@ -13,7 +13,7 @@ import { CartaoHoje, type ItemChecklist } from './CronogramaPainel'
 /**
  * As peças do cronograma como painel de estudo: as fases até a prova, os
  * avisos (diagnóstico e temas esquecidos), o roteiro da reta final, a
- * constância, o desempenho por área, o mapa de risco, os OrtoQuestões
+ * constância, o desempenho por área, o mapa de risco, os Ped Questões
  * Simulados e a explicação completa de como tudo funciona.
  */
 
@@ -64,7 +64,7 @@ export function AvisoDiagnostico({ aoFazer, simulados }: { aoFazer: () => void; 
       <div>
         <p className="pe-aviso__selo">Comece por aqui</p>
         <h2 id="pe-diag-titulo">Diagnóstico de {TAMANHO_DIAGNOSTICO} questões</h2>
-        <p>Questões das áreas que mais caem, na proporção da prova{simulados ? ', com alguns OrtoQuestões Simulados no meio' : ''}. Leva uns 45 minutos. Com o resultado, o cronograma já sabe onde você está mais fraco e dá mais espaço a esses temas desde o primeiro dia, sem esperar semanas de respostas.</p>
+        <p>Questões das áreas que mais caem, na proporção da prova{simulados ? ', com alguns Ped Questões Simulados no meio' : ''}. Leva uns 45 minutos. Com o resultado, o cronograma já sabe onde você está mais fraco e dá mais espaço a esses temas desde o primeiro dia, sem esperar semanas de respostas.</p>
       </div>
       <button type="button" className="botao botao--principal botao--grande" onClick={aoFazer}>Fazer o diagnóstico</button>
     </section>
@@ -221,7 +221,7 @@ export function MapaRisco({ riscos, cegos, aoTreinar }: { riscos: Risco[]; cegos
   )
 }
 
-// ─── OrtoQuestões Simulados ────────────────────────────────────────────────
+// ─── Ped Questões Simulados ────────────────────────────────────────────────
 
 export function CartaoSimulados({ plano, feitas, total, acerto, aoTrocar }: { plano: PlanoSalvo; feitas: number; total: number; acerto: number | null; aoTrocar: (incluir: boolean) => Promise<void> }) {
   const incluidos = incluiSimulados(plano)
@@ -237,7 +237,7 @@ export function CartaoSimulados({ plano, feitas, total, acerto, aoTrocar }: { pl
     <section className="pe-simulados" aria-labelledby="pe-sim-titulo">
       <span className="pe-simulados__icone" aria-hidden="true"><IconePixel nome="simulado" tamanho={48} /></span>
       <div className="pe-simulados__texto">
-        <p className="pe-aviso__selo">OrtoQuestões Simulados</p>
+        <p className="pe-aviso__selo">Ped Questões Simulados</p>
         <h2 id="pe-sim-titulo">Questões novas, feitas a partir das provas reais</h2>
         <p>Cada simulado nasce da <b>engenharia reversa das provas oficiais</b>: estudamos o que a banca cobra, como pergunta e o que repete, e escrevemos questões no mesmo padrão a partir da bibliografia, com comentário e citação do livro. Elas treinam o conteúdo de onde saem as próximas questões, e não só a memória das provas antigas.</p>
         <div className="pe-simulados__numeros">

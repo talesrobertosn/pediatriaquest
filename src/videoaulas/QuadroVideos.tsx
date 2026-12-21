@@ -27,13 +27,13 @@ export function QuadroVideos() {
             Feito com IA
           </a>
         </div>
-        <h2 id="vdq-titulo">{atual ? `Vídeo ${atual.numero} · ${atual.titulo}` : 'Vídeos do Orto Questões'}</h2>
+        <h2 id="vdq-titulo">{atual ? `Vídeo ${atual.numero} · ${atual.titulo}` : 'Vídeos do Ped Questões'}</h2>
         <p>Um tema que cai muito, explicado com as questões da prova, capítulo por capítulo. Outros temas vêm em breve.</p>
         <div className="vdq__acoes">
           <a className="botao" href={href(destino)}>{atual ? 'Assistir' : 'Ver os vídeos'}</a>
           {atual && <a className="vdq__link" href={href('/videos')}>Todos os vídeos</a>}
         </div>
-        <p className="vdq__aviso"><b>Os vídeos são feitos com inteligência artificial:</b> o roteiro e a narração são gerados por IA a partir dos resumos do Orto Questões. São um guia para revisar: estude sempre pelo livro.</p>
+        <p className="vdq__aviso"><b>Os vídeos são feitos com inteligência artificial:</b> o roteiro e a narração são gerados por IA a partir dos resumos do Ped Questões. São um guia para revisar: estude sempre pelo livro.</p>
       </div>
     </section>
   )

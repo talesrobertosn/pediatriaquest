@@ -15,7 +15,7 @@ import { Simbolo } from '../marca/Simbolo'
 /** O que a página pede (01/11/2026: nos flashcards o convite falava de "ver as questões"). */
 const TEXTOS = {
   questoes: { titulo: 'Crie sua conta para ver as questões', texto: 'As questões das provas oficiais, com o comentário de cada alternativa, ficam disponíveis para quem tem conta.' },
-  chatgpt: { titulo: 'Entre para conectar o ChatGPT', texto: 'O ChatGPT estuda com você usando as questões e os comentários do Orto Questões. Para isso, ele precisa da sua conta.' },
+  chatgpt: { titulo: 'Entre para conectar o ChatGPT', texto: 'O ChatGPT estuda com você usando as questões e os comentários do Ped Questões. Para isso, ele precisa da sua conta.' },
   flashcards: { titulo: 'Crie sua conta para treinar flashcards', texto: 'Os flashcards tirados das questões comentadas das provas oficiais, com a revisão espaçada e o Torneio, ficam disponíveis para quem tem conta.' },
 }
 

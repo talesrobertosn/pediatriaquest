@@ -12,7 +12,7 @@ import type { Indice, ItemIndice } from './tipos'
  * - cada questão conta uma vez, pelo assunto principal (o primeiro subtema); os outros assuntos não
  *   multiplicam o total;
  * - ingresso e título nunca se misturam, e TEOT e TARO também não;
- * - no título da mão, as questões são do OrtoQuestões, feitas por engenharia reversa de cada questão
+ * - no título da mão, as questões são do Ped Questões, feitas por engenharia reversa de cada questão
  *   da SBCM e do SIMÃO (uma para cada questão da prova). Elas mostram os assuntos que a prova cobrou,
  *   mas não são as questões oficiais: a página diz isso com todas as letras.
  */
@@ -35,7 +35,7 @@ export const PROVAS_TITULO_MAO = ['SBCM', 'SIMÃO'] as const
 const ehTitulo = (prova: string) => (PROVAS_TITULO_MAO as readonly string[]).includes(prova)
 
 /**
- * Edições do título da mão em construção (Tales, 17/11/2026): os OrtoQuestões Simulados das provas antigas entram
+ * Edições do título da mão em construção (Tales, 17/11/2026): os Ped Questões Simulados das provas antigas entram
  * capítulo a capítulo do Green. Enquanto uma edição não tem pelo menos 80% das questões da prova, ela fica fora do
  * ranking e do cronograma, senão um ano com um capítulo só pareceria uma prova inteira daquele assunto. Valor = número
  * de questões aproveitáveis da prova. Quando todas passarem de 80%, esta lista pode ser esvaziada.
@@ -83,7 +83,7 @@ export const MODALIDADES: Modalidade[] = [
   {
     id: 'mao-titulo', nome: 'Título de Cirurgia da Mão: prova e simulado', curto: 'Título da Mão', grupo: 'mao', area: 'mao',
     descricao: 'A prova de título de cirurgia da mão e o simulado da prova de título.',
-    origem: 'OrtoQuestões Simulados feitos por engenharia reversa da prova de título e do simulado da prova de título de cirurgia da mão: uma questão nossa para cada questão da prova, no mesmo assunto. Não são as questões oficiais',
+    origem: 'Ped Questões Simulados feitos por engenharia reversa da prova de título e do simulado da prova de título de cirurgia da mão: uma questão nossa para cada questão da prova, no mesmo assunto. Não são as questões oficiais',
     entra: (q, prova) => q.ar === 'mao' && ehTitulo(prova),
   },
 ]

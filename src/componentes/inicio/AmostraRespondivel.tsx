@@ -7,7 +7,7 @@ import './AmostraRespondivel.css'
 
 /**
  * Questão de amostra que o visitante responde ali mesmo, sem conta (proposta de 16/10/2026).
- * Rodízio de questões do acervo (8 oficiais e 2 de OrtoQuestões Simulados): cada abertura da
+ * Rodízio de questões do acervo (8 oficiais e 2 de Ped Questões Simulados): cada abertura da
  * página traz a próxima de uma ordem embaralhada guardada no aparelho (src/dados/rodizioAmostras.ts).
  * Enunciado, alternativas, gabarito e imagem iguais aos do acervo; cada porquê é um trecho do
  * comentário (scripts/gerar_amostras_inicio.py). Só a questão da vez é baixada.

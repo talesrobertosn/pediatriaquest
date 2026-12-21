@@ -284,7 +284,7 @@ export function DadosLocais() {
           <div className="dp-topo__painel">
             <div className="dp-topo__mensagem">
               {exemplo
-                ? <p className="dp-mensagem">A <b>{NOME_EXEMPLO}</b> é fictícia: <b>seis meses</b> de estudo no Orto Questões, uma sessão quase todo dia. O seu desempenho fica assim, com as suas respostas.</p>
+                ? <p className="dp-mensagem">A <b>{NOME_EXEMPLO}</b> é fictícia: <b>seis meses</b> de estudo no Ped Questões, uma sessão quase todo dia. O seu desempenho fica assim, com as suas respostas.</p>
                 : <Mensagem respondidas={respondidas} pct={pctGeral} contadas={totalContadas} forte={forte?.nome ?? null} sequencia={streakAtual} />}
               {exemplo && <a className="dp-botao dp-botao--principal" href={href(conta ? '/dados' : '/conta?modo=criar&voltar=%2Fdados')}>{conta ? 'Voltar ao meu desempenho' : 'Criar conta grátis e ver o meu'} <Icone nome="direita" tamanho={16} /></a>}
               {mostrarSync && !exemplo && (

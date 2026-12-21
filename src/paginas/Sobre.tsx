@@ -165,7 +165,7 @@ export function Sobre() {
   const AVISOS: Aviso[] = [
     {
       icone: 'bandeira', titulo: 'Projeto independente, sem vínculo institucional',
-      texto: <>O Orto Questões é um projeto independente, feito por Tales Roberto. <strong>Não tem vínculo, parceria, patrocínio
+      texto: <>O Ped Questões é um projeto independente, feito por Tales Roberto. <strong>Não tem vínculo, parceria, patrocínio
         nem endosso</strong> da SBOT, da SBCM ou de qualquer outra sociedade de especialidade, de bancas e organizadoras de prova,
         de programas de residência ou de editoras. Os nomes de provas, sociedades e obras (como TEOT, TARO, ENARE e os livros
         citados) pertencem aos seus titulares e aparecem só para identificar o assunto e a fonte.</>,
@@ -192,7 +192,7 @@ export function Sobre() {
     {
       // Pedido do Tales (30/11/2026): os vídeos dizem que são feitos com IA e apontam para cá (#/sobre?ir=sb-aviso-videos).
       id: 'sb-aviso-videos', icone: 'videoaula', titulo: 'Vídeos produzidos com inteligência artificial',
-      texto: <>Os vídeos do Orto Questões são <strong>feitos com inteligência artificial</strong>: o roteiro e a narração são
+      texto: <>Os vídeos do Ped Questões são <strong>feitos com inteligência artificial</strong>: o roteiro e a narração são
         gerados por IA a partir dos nossos resumos. Use-os como guia de estudo e estude sempre pelo livro.</>,
     },
     {
@@ -219,7 +219,7 @@ export function Sobre() {
         <MolduraNatal publica />
         <div className="sb-topo__texto">
           <p className="tr-heroi__selo">O projeto</p>
-          <h1 id="sb-titulo">{nome ? <>{nome}, este é o Orto Questões.</> : 'Questões de ortopedia comentadas como uma aula.'}</h1>
+          <h1 id="sb-titulo">{nome ? <>{nome}, este é o Ped Questões.</> : 'Questões de ortopedia comentadas como uma aula.'}</h1>
           <p className="sb-topo__lide">
             Questões de provas anteriores e questões autorais, cada uma com um comentário que explica o conceito e todas as
             alternativas, com a fonte de cada fato. Um projeto independente, para quem estuda ortopedia.
@@ -298,7 +298,7 @@ export function Sobre() {
             <div className="sb-acervo__corpo">
               <div className="sb-acervo__texto">
                 <p>
-                  O Orto Questões (também escrito OrtoQuestões) reúne questões de provas anteriores, como TEOT, TARO, R4 do ENARE
+                  O Ped Questões (também escrito Ped Questões) reúne questões de provas anteriores, como TEOT, TARO, R4 do ENARE
                   e a prova de título de ombro e cotovelo, organizadas por assunto, para quem se prepara para o título de especialista ou para a residência. Ao
                   lado delas ficam os {ROTULO_SIMULADOS}, questões autorais no padrão dessas provas.
                 </p>

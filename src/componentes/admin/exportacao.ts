@@ -174,7 +174,7 @@ export function montarExportacao(dados: DadosPainel, op: OpcoesExportacao, agora
   const assinaturasReais = (dados.assinaturas ?? []).filter(a => !foraDosNumeros(a))
   const testes = (dados.assinaturas?.length ?? 0) - assinaturasReais.length
 
-  md.push('# Orto Questões · dados do painel do administrador', '')
+  md.push('# Ped Questões · dados do painel do administrador', '')
   md.push(`- **Gerado em:** ${dataHoraBR(dados.geradoEm)} (horário de São Paulo)`)
   md.push(`- **Período:** contas, assinaturas e pagamentos desde o início; questões e cadastros por dia nos últimos ${dados.serie?.length ?? 0} dias; mês a mês nos últimos 12 meses.`)
   md.push(`- **Privacidade:** ${op.pseudonimizar ? 'nomes trocados por "Pessoa 001"… (a mesma pessoa tem o mesmo número em todo o arquivo)' : 'nomes reais'}; ${id.semEmail ? 'e-mails ocultos' : 'e-mails incluídos'}.`)

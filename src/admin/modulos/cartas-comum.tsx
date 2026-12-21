@@ -23,7 +23,7 @@ export function PreviaCarta({ assunto, corpo, descadastro }: { assunto: string; 
   const html = useMemo(() => renderizarCarta({ assunto, corpo, descadastro: descadastro ? `${SITE.url}#/emails?u=…` : null }).html, [assunto, corpo, descadastro])
   return <figure className="a3-previa">
     <figcaption className="a3-previa__topo">
-      <span><b>De</b> Tales, do Orto Questões</span>
+      <span><b>De</b> Tales, do Ped Questões</span>
       <span><b>Assunto</b> {assunto || <span className="a3-mudo">(sem assunto)</span>}</span>
     </figcaption>
     <iframe title="Prévia exata do e-mail" srcDoc={html} sandbox="" />
@@ -155,7 +155,7 @@ export function EditorCarta({ usuario, perfilReserva, historicoReserva, querRese
       {pronta && <p className="a3-mudo a3-pequeno">Versão {pronta.versao.split('#')[1]?.replace('v', '')} de {pronta.versoes.total} · {pronta.versoes.novas} que a pessoa ainda não recebeu{pronta.personalizacao.length ? ` · personalizada com: ${pronta.personalizacao.join(', ')}` : ' · sem dado pessoal para citar'}{editado ? ' · editada por você' : ''}</p>}
       {typeof carta === 'string' && <FaixaAviso tom="erro" titulo="Não deu para escrever esta carta">{carta}</FaixaAviso>}
       <label className="a3-campo"><span>Assunto</span><input className="a3-entrada" maxLength={120} value={assunto} onChange={e => definirEditado({ assunto: e.target.value, corpo })} /></label>
-      <label className="a3-campo"><span>Texto</span><textarea className="a3-entrada" rows={11} maxLength={6000} value={corpo} onChange={e => definirEditado({ assunto, corpo: e.target.value })} /><small>A assinatura “Um abraço, Tales, do Orto Questões” entra sozinha.</small></label>
+      <label className="a3-campo"><span>Texto</span><textarea className="a3-entrada" rows={11} maxLength={6000} value={corpo} onChange={e => definirEditado({ assunto, corpo: e.target.value })} /><small>A assinatura “Um abraço, Tales, do Ped Questões” entra sozinha.</small></label>
       <AvisosTexto assunto={assunto} corpo={corpo} />
       {grave && <FaixaAviso tom="erro" titulo="O texto tem um problema que impede o envio">{grave}</FaixaAviso>}
       <AvisoExcesso n7={r.n7} n30={r.n30} />

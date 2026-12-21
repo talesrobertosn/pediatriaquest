@@ -64,7 +64,7 @@ export function BolinhaChatGPT({ primeiro }: { primeiro: string | undefined }) {
             <span className="bgpt-quadro__simbolo"><SimboloConversa /></span>
             <div>
               <h2>Estudar com o ChatGPT</h2>
-              <p>{contexto.tipo === 'questao' ? `Questão ${contexto.questao.id}` : 'O ChatGPT busca as questões do Orto Questões para você.'}</p>
+              <p>{contexto.tipo === 'questao' ? `Questão ${contexto.questao.id}` : 'O ChatGPT busca as questões do Ped Questões para você.'}</p>
             </div>
             <button type="button" className="bgpt-quadro__fechar" aria-label="Fechar" onClick={() => { definirAberto(false); botao.current?.focus() }}><Icone nome="fechar" tamanho={16} /></button>
           </header>
@@ -78,7 +78,7 @@ export function BolinhaChatGPT({ primeiro }: { primeiro: string | undefined }) {
             ))}
           </ul>
           <footer className="bgpt-quadro__pe">
-            <span>Abre no ChatGPT, com o app Orto Questões conectado.</span>
+            <span>Abre no ChatGPT, com o app Ped Questões conectado.</span>
             <button type="button" className="bgpt-esconder" onClick={() => { definirLigada(false); definirAberto(false); definirEscondida(true) }}>
               <Icone nome="olho" tamanho={15} /> Esconder a bolinha
             </button>

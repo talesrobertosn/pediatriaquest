@@ -242,13 +242,13 @@ export function Estudo({ primeiro, aoAmpliar, reduzido, aoHumor, aoTranquilo }: 
 
 /**
  * Quantos flashcards há e de onde vêm (15/10/2026): o número sai do acervo carregado, e os que vêm
- * de OrtoQuestões Simulados (`colecao: 'simulados'`) não são "das provas reais".
+ * de Ped Questões Simulados (`colecao: 'simulados'`) não são "das provas reais".
  */
 function OrigemDoAcervo({ cartas }: { cartas: Flashcard[] }) {
   const simulados = useMemo(() => cartas.filter((c) => c.colecao === 'simulados').length, [cartas])
   const n = (x: number) => x.toLocaleString('pt-BR')
   if (!simulados) return <>{n(cartas.length)} flashcards das questões comentadas das provas reais.</>
-  return <>{n(cartas.length)} flashcards das questões comentadas: {n(cartas.length - simulados)} das provas reais e {n(simulados)} dos OrtoQuestões Simulados.</>
+  return <>{n(cartas.length)} flashcards das questões comentadas: {n(cartas.length - simulados)} das provas reais e {n(simulados)} dos Ped Questões Simulados.</>
 }
 
 /** "Seguir cronograma" no alto da Biblioteca: a sessão de hoje em um toque. */

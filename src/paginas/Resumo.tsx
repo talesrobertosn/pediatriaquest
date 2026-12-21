@@ -396,7 +396,7 @@ export function Resumo() {
 
   function exportar() {
     const linhas = [
-      `Orto Questões — resultado da sessão`,
+      `Ped Questões — resultado da sessão`,
       campoCSV(`Filtro: ${descreverFiltros(sessao!.filtros)}`),
       `Data: ${new Date(fim).toLocaleString('pt-BR', { timeZone: FUSO_DIA })}`,
       `Respondidas: ${dados!.respondidas.length} de ${sessao!.ids.length}`,

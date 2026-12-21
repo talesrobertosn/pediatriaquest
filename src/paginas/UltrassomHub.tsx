@@ -200,7 +200,7 @@ export function UltrassomHub() {
             <details><summary>Precisa instalar alguma coisa?</summary><p>Não. Abre no navegador, como o resto do site.</p></details>
             <details><summary>Por que a primeira abertura demora um pouco?</summary><p>Na primeira vez, o simulador monta os tecidos da região a partir da anatomia do atlas, o que leva alguns segundos. Depois a região fica guardada no aparelho e abre mais rápido.</p></details>
             <details><summary>A imagem é de um paciente de verdade?</summary><p>Não. É uma imagem simulada, calculada na hora a partir do modelo anatômico. Por isso ela responde a cada movimento do transdutor, coisa que um vídeo gravado não faz.</p></details>
-            <details><summary>Quem pode usar?</summary><p>O Ultrassom é dos assinantes do Orto Questões, junto com o Atlas 3D completo, o cronograma e o Simulado Nacional. Esta página fica aberta para todo mundo conhecer.</p></details>
+            <details><summary>Quem pode usar?</summary><p>O Ultrassom é dos assinantes do Ped Questões, junto com o Atlas 3D completo, o cronograma e o Simulado Nacional. Esta página fica aberta para todo mundo conhecer.</p></details>
             <details><summary>Dá para ir do Atlas 3D para o Ultrassom?</summary><p>Dá. No Atlas, o botão Ultrassom abre a mesma região no simulador, e daqui o botão Atlas 3D leva de volta para a anatomia.</p></details>
           </div>
         </Secao>

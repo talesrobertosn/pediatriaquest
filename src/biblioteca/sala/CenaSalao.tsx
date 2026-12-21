@@ -169,7 +169,7 @@ export function CenaSalao({ salao: s, titulo, contagem, busca, acoes, aviso, aoA
       <div className="bb-entrada">
         {s.faltam !== null && s.faltam <= 14 && <p className="bb-bandeirolas"><b>{s.faltam === 0 ? 'Hoje é dia de prova. Boa prova!' : s.faltam === 1 ? 'A prova é amanhã. Revise, durma e confie.' : `Faltam ${s.faltam} dias para a prova`}</b></p>}
         <div className="bb-placa" onClick={s.acoes.tocarPlaca}>
-          <p className="bb-placa__selo">Biblioteca OrtoQuestões{s.achados.includes('orto') && <span> · bibliotecário honorário</span>}</p>
+          <p className="bb-placa__selo">Biblioteca Ped Questões{s.achados.includes('orto') && <span> · bibliotecário honorário</span>}</p>
           {titulo}
           {contagem}
         </div>

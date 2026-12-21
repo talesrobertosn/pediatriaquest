@@ -201,7 +201,7 @@ export const EMBLEMAS: readonly Emblema[] = [
     ['questoes-1000', 1000, 'R3', '1k', 'ouro', 'Responda 1.000 questões diferentes.'],
     ['questoes-2000', 2000, 'Preceptor', '2k', 'ouro', 'Responda 2.000 questões diferentes.'],
     ['questoes-3000', 3000, 'Chefe de serviço', '3k', 'esmeralda', 'Responda 3.000 questões diferentes.'],
-    ['questoes-4000', 4000, 'Lenda do Orto Questões', '4k', 'lendario', 'Responda 4.000 questões diferentes.'],
+    ['questoes-4000', 4000, 'Lenda do Ped Questões', '4k', 'lendario', 'Responda 4.000 questões diferentes.'],
     ['questoes-5000', 5000, 'Livre-docente', '5k', 'lendario', 'Responda 5.000 questões diferentes.'],
     ['questoes-6000', 6000, 'Catedrático', '6k', 'lendario', 'Responda 6.000 questões diferentes.'],
     ['questoes-7000', 7000, 'Professor titular', '7k', 'mitico', 'Responda 7.000 questões diferentes.'],
@@ -324,10 +324,10 @@ export const EMBLEMAS: readonly Emblema[] = [
     ['mao-3000', 3000, 'Mão do rei', '3k', 'lendario', 'Responda 3.000 questões diferentes de cirurgia da mão.'],
   ]),
   ...familia('simuladosMao', 'simuladosMao', [
-    ['simulados-mao-150', 150, 'Aprendiz da mão', '150', 'prata', 'Acerte 150 questões dos OrtoQuestões Simulados da mão.'],
-    ['simulados-mao-500', 500, 'Escudeiro da mão', '500', 'ouro', 'Acerte 500 questões dos OrtoQuestões Simulados da mão.'],
-    ['simulados-mao-1000', 1000, 'Cavaleiro da mão', '1k', 'esmeralda', 'Acerte 1.000 questões dos OrtoQuestões Simulados da mão.'],
-    ['simulados-mao-1600', 1600, 'Paladino da mão', '1,6k', 'lendario', 'Acerte 1.600 questões dos OrtoQuestões Simulados da mão.'],
+    ['simulados-mao-150', 150, 'Aprendiz da mão', '150', 'prata', 'Acerte 150 questões dos Ped Questões Simulados da mão.'],
+    ['simulados-mao-500', 500, 'Escudeiro da mão', '500', 'ouro', 'Acerte 500 questões dos Ped Questões Simulados da mão.'],
+    ['simulados-mao-1000', 1000, 'Cavaleiro da mão', '1k', 'esmeralda', 'Acerte 1.000 questões dos Ped Questões Simulados da mão.'],
+    ['simulados-mao-1600', 1600, 'Paladino da mão', '1,6k', 'lendario', 'Acerte 1.600 questões dos Ped Questões Simulados da mão.'],
   ]),
   ...familia('teot', 'teot', [
     ['teot-100', 100, 'Candidato ao título', '100', 'prata', 'Acerte 100 questões da prova teórica do TEOT.'],
@@ -435,7 +435,7 @@ export const EMBLEMAS: readonly Emblema[] = [
     ['chefe-platina', 1, 'Platina', 'PT', 'lendario', 'Conquiste todos os outros emblemas de questões que não são secretos (a sequência de dias, os míticos, os de Flashcards, os dos Resumos e os dos Vídeos não entram).'],
   ]),
   ...familia('chefes', 'zerou', [
-    ['chefe-zerou', 1, 'Zerou o Orto Questões', '100%', 'mitico', 'Responda todas as questões do acervo (as anuladas não contam). Quando chegarem questões novas, o emblema conquistado continua seu.'],
+    ['chefe-zerou', 1, 'Zerou o Ped Questões', '100%', 'mitico', 'Responda todas as questões do acervo (as anuladas não contam). Quando chegarem questões novas, o emblema conquistado continua seu.'],
   ]),
   ...familia('pontual', 'pontual', [
     ['pontual-30', 30, 'Pontual', '30', 'ouro', 'Responda a Questão do Dia 30 dias seguidos.'],
@@ -488,9 +488,9 @@ export const EMBLEMAS: readonly Emblema[] = [
     ['arena-rei', 4, 'Rei da arena', '4×1º', 'lendario', 'Termine 4 semanas seguidas em 1º lugar no ranking semanal.'],
   ]),
   ...familia('indicacao', 'indicadosAssinantes', [
-    ['indicacao-1', 1, 'Padrinho', '1', 'ouro', 'Indique um amigo que assine o Orto Questões.'],
-    ['indicacao-3', 3, 'Chefe da residência', '3', 'esmeralda', 'Indique 3 amigos que assinem o Orto Questões.'],
-    ['indicacao-10', 10, 'Fundador do serviço', '10', 'lendario', 'Indique 10 amigos que assinem o Orto Questões.'],
+    ['indicacao-1', 1, 'Padrinho', '1', 'ouro', 'Indique um amigo que assine o Ped Questões.'],
+    ['indicacao-3', 3, 'Chefe da residência', '3', 'esmeralda', 'Indique 3 amigos que assinem o Ped Questões.'],
+    ['indicacao-10', 10, 'Fundador do serviço', '10', 'lendario', 'Indique 10 amigos que assinem o Ped Questões.'],
   ]),
   ...familia('indicacao', 'indicados30', [
     ['indicacao-turma', 5, 'Turma completa', '5', 'esmeralda', 'Indique 5 amigos que estudem pelo menos 30 dias cada um.'],
@@ -782,7 +782,7 @@ export interface Metricas {
   labareda: number
   /** Questões diferentes de cirurgia da mão (grupo de prova "mao"). */
   mao: number
-  /** Acertos nas questões dos OrtoQuestões Simulados da mão. */
+  /** Acertos nas questões dos Ped Questões Simulados da mão. */
   simuladosMao: number
   /** Acertos nas questões do TEOT. */
   teot: number
@@ -834,7 +834,7 @@ export interface DadosAcervo {
   anuladas?: ReadonlySet<string>
   /** Questões válidas (sem anuladas e cópias), para o "Zerou". */
   validas?: ReadonlySet<string>
-  /** Questões dos OrtoQuestões Simulados da mão. */
+  /** Questões dos Ped Questões Simulados da mão. */
   simuladoMao?: ReadonlySet<string>
   /** Questões do TEOT. */
   teot?: ReadonlySet<string>

@@ -7,7 +7,7 @@ import { supabase } from '../conta/supabase'
 import { href } from '../util/rotas'
 
 /**
- * Orto Questões no ChatGPT, etapa 1 (11/12/2026): a tela de consentimento do login.
+ * Ped Questões no ChatGPT, etapa 1 (11/12/2026): a tela de consentimento do login.
  * O ChatGPT manda o aluno ao servidor OAuth do Supabase, que redireciona para /conectar-chatgpt/
  * (página estática que repassa para cá) com `authorization_id`. Aqui a pessoa entra, vê o que o
  * ChatGPT vai poder fazer e autoriza ou recusa. Plano em docs/chatgpt/BRAINSTORM.md.
@@ -50,7 +50,7 @@ function Consentimento({ idAutorizacao }: { idAutorizacao: string }) {
       <span className="exige-conta__simbolo"><Simbolo tamanho={56} /></span>
       {estado.fase === 'pedido' ? (
         <>
-          <h1 id="conectar-titulo">Conectar o {estado.cliente} ao Orto Questões</h1>
+          <h1 id="conectar-titulo">Conectar o {estado.cliente} ao Ped Questões</h1>
           <p>Conta: <strong>{estado.email}</strong></p>
           <p>Com a conexão, o ChatGPT pode, só quando você pedir:</p>
           <ul className="exige-conta__lista">

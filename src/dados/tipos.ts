@@ -116,7 +116,7 @@ export interface Questao {
   tema: string
   subtemas: string[]
   prova: TipoProva | null
-  /** Etiqueta OrtoQuestões Simulados: questão elaborada no padrão da prova, soma-se a ela. */
+  /** Etiqueta Ped Questões Simulados: questão elaborada no padrão da prova, soma-se a ela. */
   simulado?: boolean
   /** cópia de outra questão do acervo: fica fora de sessões e contagens, mas o id continua válido para o histórico */
   duplicataDe?: string
@@ -128,7 +128,7 @@ export interface Questao {
   gabarito: Letra | null
   /**
    * Prova sem gabarito oficial divulgado (TAROs antigos, como 2006 a 2010): a letra que a
-   * bibliografia sustenta, definida pelo Orto Questões. Ao carregar, vira o
+   * bibliografia sustenta, definida pelo Ped Questões. Ao carregar, vira o
    * gabarito de correção e conta no desempenho; a tela avisa que não é oficial.
    */
   gabaritoBibliografia?: Letra
@@ -169,7 +169,7 @@ export interface ItemIndice {
   cia: 0 | 1
   /** tem ao menos um comentário da comunidade */
   cc: 0 | 1
-  /** OrtoQuestões Simulados (ausente nas demais) */
+  /** Ped Questões Simulados (ausente nas demais) */
   sim?: 1
   /** é cópia da questão com este id: não entra em sessões nem contagens */
   dup?: string
@@ -258,9 +258,9 @@ export interface Filtros {
   dificuldades: Dificuldade[]
   comImagem: boolean
   comComentario: boolean
-  /** só as questões com a etiqueta OrtoQuestões Simulados */
+  /** só as questões com a etiqueta Ped Questões Simulados */
   soSimulados: boolean
-  /** só as questões das provas oficiais, sem os OrtoQuestões Simulados */
+  /** só as questões das provas oficiais, sem os Ped Questões Simulados */
   semSimulados?: boolean
   incluirAnuladas: boolean
   embaralhar: boolean

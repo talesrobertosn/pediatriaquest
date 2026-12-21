@@ -662,7 +662,7 @@ function Leitor({ capitulo, blocoInicial }: { capitulo: Capitulo; blocoInicial: 
             <div className="lr-capa__topo">
               <p className="lr-capa__numero" aria-hidden="true">Capítulo <b>{numeroCapitulo(capitulo)}</b></p>
               <div>
-                <p className="lr-capa__selo">Resumo OrtoQuestões · {indice?.temas.find((t) => t.slug === capitulo.especialidade)?.nome ?? capitulo.especialidade}</p>
+                <p className="lr-capa__selo">Resumo Ped Questões · {indice?.temas.find((t) => t.slug === capitulo.especialidade)?.nome ?? capitulo.especialidade}</p>
                 <h1>{capitulo.titulo}</h1>
               </div>
             </div>
@@ -689,7 +689,7 @@ function Leitor({ capitulo, blocoInicial }: { capitulo: Capitulo; blocoInicial: 
           {!porta.fechado && capitulo.subtemas?.length ? <FrasesDoTema subtemas={capitulo.subtemas} /> : null}
           {/* O vídeo do mesmo tema (01/12/2026: vídeos e resumos ligados nos dois sentidos). */}
           {capitulo.subtemas?.length ? <VideoDoTema subtemas={capitulo.subtemas} rotulo="Vídeo deste tema" apoio="O mesmo assunto em vídeo, capítulo por capítulo, com as questões da prova explicadas." /> : null}
-          {porta.fechado ? <p className="lr-capa__ref">Texto autoral do OrtoQuestões, com as ideias e os números do capítulo; não substitui a leitura do original.</p> : <footer className="lr-fim" data-bloco="fim" aria-labelledby="lr-fim-titulo">
+          {porta.fechado ? <p className="lr-capa__ref">Texto autoral do Ped Questões, com as ideias e os números do capítulo; não substitui a leitura do original.</p> : <footer className="lr-fim" data-bloco="fim" aria-labelledby="lr-fim-titulo">
             <div className="lr-fim__cartao">
               <span className="lr-fim__selo" aria-hidden="true"><Icone nome="certo" tamanho={22} /></span>
               <div><strong id="lr-fim-titulo">Você concluiu {capitulo.titulo}</strong><span>{rotuloLivro(capitulo)} · Cap. {numeroCapitulo(capitulo)}. Agora, fixe com as questões: elas voltam na revisão no tempo certo.</span></div>
@@ -701,7 +701,7 @@ function Leitor({ capitulo, blocoInicial }: { capitulo: Capitulo; blocoInicial: 
               {alvoFc && <li><a className="lr-fim__acao" href={href(linkFlashcards(alvoFc, capitulo.titulo))}><Icone nome="raio" tamanho={20} /><span><strong>Flashcards deste tema</strong><small className="numerico">{alvoFc.total} cartões</small></span></a></li>}
               <li><a className="lr-fim__acao" href={href(voltarAEstante())}><Icone nome="livro" tamanho={20} /><span><strong>Voltar à Biblioteca</strong><small>{proximo ? 'Escolher outro capítulo' : 'Este é o último capítulo publicado deste livro por enquanto'}</small></span></a></li>
             </ul>
-            <p className="lr-capa__ref">Fonte: {capitulo.fonte}. Texto autoral do OrtoQuestões, com as ideias e os números do capítulo; não substitui a leitura do original. <a href={href('/resumos/caderno')}>Meu caderno de estudo</a>.</p>
+            <p className="lr-capa__ref">Fonte: {capitulo.fonte}. Texto autoral do Ped Questões, com as ideias e os números do capítulo; não substitui a leitura do original. <a href={href('/resumos/caderno')}>Meu caderno de estudo</a>.</p>
           </footer>}
         </article>
       </div>
@@ -738,7 +738,7 @@ function Leitor({ capitulo, blocoInicial }: { capitulo: Capitulo; blocoInicial: 
         <header className="lr-painel__topo"><button type="button" className="lr-botao" ref={fecharQuestaoBotao} onClick={fecharQuestao} aria-label="Voltar à leitura" title="Voltar à leitura (Esc)"><Icone nome="esquerda" tamanho={18} /></button><strong id="lr-questao-titulo">Questão · {rotuloQuestao(indice, questao)}</strong><span className="lr-questao__dica">A leitura continua de onde você parou.</span></header>
         <div className="lr-questao__corpo">{premium
           ? <Suspense fallback={<Carregando linhas={5} />}><QuestaoDireta id={questao} /></Suspense>
-          : <ConvitePremium icone="alvo" titulo="Resolva as questões do resumo" texto={<p>Os resumos são abertos para todos. Para fazer as questões citadas no texto, com gabarito, comentário e revisão no tempo certo, assine o OrtoQuestões.</p>} itens={['Todas as questões citadas nos resumos', 'Treinar o capítulo inteiro em uma sessão', 'Cronograma até a prova e Simulado Nacional']} />}</div>
+          : <ConvitePremium icone="alvo" titulo="Resolva as questões do resumo" texto={<p>Os resumos são abertos para todos. Para fazer as questões citadas no texto, com gabarito, comentário e revisão no tempo certo, assine o Ped Questões.</p>} itens={['Todas as questões citadas nos resumos', 'Treinar o capítulo inteiro em uma sessão', 'Cronograma até a prova e Simulado Nacional']} />}</div>
         <footer className="lr-questao__rodape"><button type="button" className="botao botao--principal" onClick={fecharQuestao}><Icone nome="esquerda" tamanho={16} /> Voltar ao parágrafo</button></footer>
       </aside>}
       {questao && <button type="button" className="lr-veu" aria-label="Voltar à leitura" tabIndex={-1} onClick={fecharQuestao} />}
@@ -811,7 +811,7 @@ function Texto({ bloco, marcas }: { bloco: Extract<Bloco, { t: string }>; marcas
 function rotuloQuestao(indice: Indice | null, id: string): string {
   const q = indice?.questoes.find((x) => x.id === id)
   if (!q) return id
-  if (q.sim && (q.p === null || q.p === undefined)) return 'Simulado OrtoQuestões'
+  if (q.sim && (q.p === null || q.p === undefined)) return 'Simulado Ped Questões'
   const prova = q.p !== null && q.p !== undefined ? rotuloProva(indice!.provas[q.p]) : ''
   return [prova, q.a].filter(Boolean).join(' ') || id
 }
@@ -830,7 +830,7 @@ function CartaoQuestoes({ bloco, indice, aoAbrir }: { bloco: Extract<Bloco, { ti
         <button type="button" onClick={() => aoAbrir(id)} title={`Resolver a questão ${id}`}><span>{rotuloQuestao(indice, id)}</span>{bloco.central.includes(id) ? <em>conceito central</em> : <em>relacionada</em>}<Icone nome="direita" tamanho={14} /></button>
       </li>)}</ul>}
       {bloco.treino.length > 0 && <p className="lr-cobranca__treino">
-        <span>{bloco.treino.length === 1 ? 'Questão de treino:' : 'Questões de treino:'}</span>{bloco.treino.map((id, i) => <button key={id} type="button" onClick={() => aoAbrir(id)} title={`OrtoQuestões Simulados · ${id}`}>{bloco.treino.length === 1 ? 'Resolver' : `Treino ${i + 1}`}</button>)}
+        <span>{bloco.treino.length === 1 ? 'Questão de treino:' : 'Questões de treino:'}</span>{bloco.treino.map((id, i) => <button key={id} type="button" onClick={() => aoAbrir(id)} title={`Ped Questões Simulados · ${id}`}>{bloco.treino.length === 1 ? 'Resolver' : `Treino ${i + 1}`}</button>)}
       </p>}
       {temComo && <>
         <button type="button" className="lr-cobranca__como" aria-expanded={aberto} onClick={() => definirAberto(!aberto)}>Como isso cai na prova? <Icone nome={aberto ? 'cima' : 'baixo'} tamanho={14} /></button>

@@ -6,7 +6,7 @@ import { usarConta } from '../conta/ContextoConta'
 import { avisoVistoNaConta, marcarAvisoNaConta } from '../conta/avisosVistos'
 
 /**
- * Aviso único para quem montou o cronograma antes da opção dos OrtoQuestões
+ * Aviso único para quem montou o cronograma antes da opção dos Ped Questões
  * Simulados: eles já entraram no plano; a pessoa mantém ou fica só com as
  * oficiais. Aparece na página do Cronograma e no cartão do Cronograma do Início.
  * Uma vez só, em qualquer aparelho: o "já vi" vai também para a conta (avisosVistos.ts).
@@ -36,7 +36,7 @@ export function NovidadeSimulados({ plano, aoMudarPlano }: { plano: PlanoSalvo |
   return (
     <section className="pe-novidade" aria-labelledby="pe-novidade-titulo">
       <span className="pe-novidade__selo">Novidade</span>
-      <h2 id="pe-novidade-titulo">OrtoQuestões Simulados no seu cronograma</h2>
+      <h2 id="pe-novidade-titulo">Ped Questões Simulados no seu cronograma</h2>
       <p>Agora temos questões feitas por <strong>engenharia reversa</strong> das provas oficiais do TEOT e do TARO: o mesmo padrão de enunciado e de cobrança, com perguntas e conteúdo tirados diretamente do livro de referência e cada alternativa comentada com a citação.</p>
       <p>Elas já foram <strong>adicionadas automaticamente</strong> ao seu cronograma. Quer manter?</p>
       {erro && <p className="aviso-formulario aviso-formulario--erro" role="alert">{erro}</p>}

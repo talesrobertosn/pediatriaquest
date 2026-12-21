@@ -252,7 +252,7 @@ export function Inspecao({ c, selo, origem, periodo, papel = 'sepia', leitura, f
           <section className="bb-insp__bloco" aria-label="Sobre o resumo">
             <h3>Em poucas linhas</h3>
             <p className="bb-insp__resumo">{c.resumo.length > 320 ? `${c.resumo.slice(0, 320).replace(/\s+\S*$/, '')}…` : c.resumo}</p>
-            <p className="bb-insp__nota">Resumo autoral do OrtoQuestões, escrito a partir do capítulo citado. Não substitui o livro.</p>
+            <p className="bb-insp__nota">Resumo autoral do Ped Questões, escrito a partir do capítulo citado. Não substitui o livro.</p>
           </section>
         </div>
       </div>

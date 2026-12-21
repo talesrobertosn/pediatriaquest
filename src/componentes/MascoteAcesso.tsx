@@ -36,7 +36,7 @@ export function MascoteAcesso({ escala = 2, className = '' }: { escala?: number;
     animation: `mascote-quadros ${a.quadros * a.ms}ms steps(${a.quadros}) infinite`,
   } as CSSProperties
   return (
-    <button type="button" className={`mascote-acesso ${className}`} onClick={() => definirAnim('golpe')} aria-label="Cavaleiro do Orto Questões" title="Oi! Bom estudo.">
+    <button type="button" className={`mascote-acesso ${className}`} onClick={() => definirAnim('golpe')} aria-label="Cavaleiro do Ped Questões" title="Oi! Bom estudo.">
       <span className="mascote-acesso__sombra" aria-hidden="true" />
       <span key={anim} className="mascote-acesso__folha" style={estilo} aria-hidden="true" />
     </button>

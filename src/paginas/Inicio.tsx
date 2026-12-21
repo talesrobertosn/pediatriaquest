@@ -338,7 +338,7 @@ export function Inicio() {
         {/* Como o estudo funciona: uma jornada em quatro passos ligados, com os textos de sempre. */}
         <section className="jn-nivel jn-metodo" aria-labelledby="ip-pilares-titulo">
           <header className="jn-cabeca jn-cabeca--centro">
-            <h2 id="ip-pilares-titulo">O que o Orto Questões faz por você</h2>
+            <h2 id="ip-pilares-titulo">O que o Ped Questões faz por você</h2>
             <p>Do primeiro enunciado ao dia da prova, o estudo segue um caminho só.</p>
           </header>
           <ol className="jn-jornada">
@@ -397,8 +397,8 @@ export function Inicio() {
         <ConviteInstagram />
 
         <section className="jn-sobre" aria-labelledby="inicio-apresentacao">
-          <h2 id="inicio-apresentacao">Orto Questões: banco de questões comentadas</h2>
-          <p>O Orto Questões reúne questões para TEOT, TARO, cirurgia da mão, R4 ENARE, quadril e coluna. Para a prova de título de especialista em cirurgia da mão, há OrtoQuestões Simulados no padrão da prova. Estude por assunto, entenda as alternativas e revise seus erros.</p>
+          <h2 id="inicio-apresentacao">Ped Questões: banco de questões comentadas</h2>
+          <p>O Ped Questões reúne questões para TEOT, TARO, cirurgia da mão, R4 ENARE, quadril e coluna. Para a prova de título de especialista em cirurgia da mão, há Ped Questões Simulados no padrão da prova. Estude por assunto, entenda as alternativas e revise seus erros.</p>
           <nav aria-label="Conheça o banco e organize sua preparação">
             <h3>Guias e páginas por assunto</h3>
             <ul>

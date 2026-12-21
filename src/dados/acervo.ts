@@ -257,7 +257,7 @@ function venceHoje(id: string, contexto: ContextoLocal): boolean {
 // quem não marca o Fellowship Quadril também encontra essas questões nos subtemas.
 const AREAS_TAMBEM_NA_BASE: ReadonlySet<string> = new Set(['quadril'])
 
-// Os OrtoQuestões Simulados de ortopedia seguem o padrão do TEOT e do TARO e
+// Os Ped Questões Simulados de ortopedia seguem o padrão do TEOT e do TARO e
 // entram, misturados, quando uma dessas provas é escolhida no filtro de provas.
 const PROVAS_DOS_SIMULADOS: ReadonlySet<string> = new Set(['TEOT', 'TARO'])
 const simuladoDeOrtopedia = (item: ItemIndice) => item.sim === 1 && item.p === null && (item.ar ?? 'base') === 'base'
@@ -399,7 +399,7 @@ export interface Contagens {
   porAno: Record<number, number>
   porDificuldade: Record<string, number>
   porSituacao: Record<string, number>
-  /** questões OrtoQuestões Simulados no recorte, sem contar o próprio filtro */
+  /** questões Ped Questões Simulados no recorte, sem contar o próprio filtro */
   simulados: number
 }
 

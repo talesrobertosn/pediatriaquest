@@ -412,7 +412,7 @@ export function Conta({ consulta }: { consulta?: URLSearchParams }) {
         if (error) throw error
         // Com a confirmação ligada, o Supabase não revela que o e-mail já existe:
         // devolve um usuário sem identidades. É o sinal de cadastro repetido.
-        if (data.user && data.user.identities?.length === 0) { falhar('Este e-mail já tem cadastro no Orto Questões. Entre com a sua senha ou recupere o acesso.', 'ja_cadastrado'); return }
+        if (data.user && data.user.identities?.length === 0) { falhar('Este e-mail já tem cadastro no Ped Questões. Entre com a sua senha ou recupere o acesso.', 'ja_cadastrado'); return }
         eventoAnuncio('CompleteRegistration', { content_name: 'email' })
         // Conta criada: agora o passo 2 (perfil). O pop-up de confirmar o e-mail
         // vem depois dele, para não cobrir o formulário.
@@ -597,8 +597,8 @@ export function Conta({ consulta }: { consulta?: URLSearchParams }) {
               {confirmacao && <span id="acesso-confere" className={`ac-confere ${senhasConferem ? 'ac-confere--ok' : 'ac-confere--nao'}`} role="status"><Icone nome={senhasConferem ? 'certo' : 'errado'} tamanho={14} />{senhasConferem ? 'As senhas coincidem' : 'As senhas ainda não coincidem'}</span>}
             </div>}
             {!recuperacao && modo === 'criar' && <div className="ac-aceites">
-              <label className="campo campo--checkbox"><input type="checkbox" checked={receberNovidades} onChange={e => definirReceberNovidades(e.target.checked)} /> Quero receber novidades sobre o Orto Questões</label>
-              <label className={'campo campo--checkbox' + (errosCadastro.termos ? ' campo--checkbox-invalido' : '')} data-campo="termos"><input type="checkbox" required checked={aceitouTermos} onChange={e => definirAceitouTermos(e.target.checked)} /> <span>Li e concordo com os <a href={href('/termos')} target="_blank" rel="noopener noreferrer">Termos de Uso</a> do Orto Questões. O cadastro é gratuito; assinaturas são opcionais e têm condições próprias antes da compra.</span></label>
+              <label className="campo campo--checkbox"><input type="checkbox" checked={receberNovidades} onChange={e => definirReceberNovidades(e.target.checked)} /> Quero receber novidades sobre o Ped Questões</label>
+              <label className={'campo campo--checkbox' + (errosCadastro.termos ? ' campo--checkbox-invalido' : '')} data-campo="termos"><input type="checkbox" required checked={aceitouTermos} onChange={e => definirAceitouTermos(e.target.checked)} /> <span>Li e concordo com os <a href={href('/termos')} target="_blank" rel="noopener noreferrer">Termos de Uso</a> do Ped Questões. O cadastro é gratuito; assinaturas são opcionais e têm condições próprias antes da compra.</span></label>
               {erroDe('termos')}
             </div>}
             {erroForm && <div key={erroForm.n} className="aviso-formulario aviso-formulario--erro aviso-formulario--destaque" role="alert">
@@ -614,7 +614,7 @@ export function Conta({ consulta }: { consulta?: URLSearchParams }) {
           </form>
           {modo === 'entrar' && !recuperacao && <p className="ac-alternativa">Não recebeu a confirmação? <button type="button" className="ac-link" onClick={() => { void reenviar() }} disabled={ocupado || !email.trim()}>Reenviar e-mail</button></p>}
           {!recuperacao && modo === 'criar' && <p className="ac-nota">Seus dados de perfil não ficam visíveis a outros usuários, com uma exceção: depois de 5 questões respondidas, você entra no ranking, visível a quem tem conta, com o apelido que escolher (ou seu nome e a inicial do sobrenome). Você pode sair do ranking quando quiser.</p>}
-          <p className="ac-seguranca"><Icone nome="certo" tamanho={14} /> Autenticação segura pelo Supabase. O Orto Questões não guarda sua senha.</p>
+          <p className="ac-seguranca"><Icone nome="certo" tamanho={14} /> Autenticação segura pelo Supabase. O Ped Questões não guarda sua senha.</p>
           </>}
         </section>
       </CenaPortal>
@@ -727,7 +727,7 @@ export function Conta({ consulta }: { consulta?: URLSearchParams }) {
       </nav>
       {!aberta ? <div className="ps-livro" key="passaporte">
         <section className="ps-folha ps-identidade" aria-labelledby="ct-nome">
-          <div className="ps-rubrica"><span>Orto Questões</span><span>Meu perfil</span></div>
+          <div className="ps-rubrica"><span>Ped Questões</span><span>Meu perfil</span></div>
           <div className="ps-pessoa">
             <a className="ct-cracha" href={linkSecao('perfil')} aria-label="Seu crachá: abrir o perfil">
               <CrachaPixel assinante={assinante} dados={{
@@ -785,7 +785,7 @@ export function Conta({ consulta }: { consulta?: URLSearchParams }) {
           <fieldset className="ct-grupo">
             <legend>Contato <span className="meta">(opcional)</span></legend>
             <div className="linha-campos linha-campos--2"><label className="campo"><span>WhatsApp <span className="meta">(opcional)</span></span><input className="entrada" type="tel" autoComplete="tel" value={whatsapp} onChange={e => definirWhatsapp(e.target.value)} placeholder="(00) 00000-0000" /></label><label className="campo"><span>Cidade <span className="meta">(opcional)</span></span><input className="entrada" autoComplete="address-level2" value={cidade} onChange={e => definirCidade(e.target.value)} /></label></div>
-            <div className="linha-campos linha-campos--2"><label className="campo"><span>UF <span className="meta">(opcional)</span></span><select className="entrada" value={uf} onChange={e => definirUf(e.target.value)}><option value="">Selecione</option>{UFS.map(sigla => <option key={sigla}>{sigla}</option>)}</select></label><label className="campo campo--checkbox"><input type="checkbox" checked={receberNovidades} onChange={e => definirReceberNovidades(e.target.checked)} /> Quero receber novidades sobre o Orto Questões</label></div>
+            <div className="linha-campos linha-campos--2"><label className="campo"><span>UF <span className="meta">(opcional)</span></span><select className="entrada" value={uf} onChange={e => definirUf(e.target.value)}><option value="">Selecione</option>{UFS.map(sigla => <option key={sigla}>{sigla}</option>)}</select></label><label className="campo campo--checkbox"><input type="checkbox" checked={receberNovidades} onChange={e => definirReceberNovidades(e.target.checked)} /> Quero receber novidades sobre o Ped Questões</label></div>
             <p className="ct-nota">WhatsApp, cidade e UF são opcionais. Usamos seus dados de perfil para personalizar sua experiência e nunca exibimos seu contato publicamente.</p>
           </fieldset>
           <div className={'ct-salvar' + (perfilAlterado || salvandoPerfil ? ' ct-salvar--pendente' : '')}>

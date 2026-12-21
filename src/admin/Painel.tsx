@@ -79,7 +79,7 @@ export function PainelAdmin({ consulta }: { consulta: URLSearchParams }) {
   const antiga = urlAntiga(consulta)
   const destinoNovo = urlDe(estado)
   useEffect(() => { if (antiga) navegar(destinoNovo, true) }, [antiga, destinoNovo])
-  useEffect(() => { document.title = `${defParte(estado.parte).rotulo} · Painel · Orto Questões` }, [estado.parte])
+  useEffect(() => { document.title = `${defParte(estado.parte).rotulo} · Painel · Ped Questões` }, [estado.parte])
 
   if (!sessao) return <div className="a3"><div style={{ maxWidth: 420, margin: '15vh auto', padding: 24 }}>
     <Estado icone="trava" titulo="Painel do administrador" texto="Entre na sua conta para continuar. Só contas na lista de administradores conseguem abrir." acao={<a className="a3-botao" href={href('/conta')}>Entrar</a>} />
@@ -198,7 +198,7 @@ function Casca({ estado }: { estado: EstadoUrl }) {
         <aside className="a3-lateral" aria-label="Navegação do painel">
           <a className="a3-marca" href={nav.link('comando')} onClick={clique('comando')}>
             <img src={recurso('marca/simbolo.svg')} alt="" width={28} height={28} />
-            <span><b>Orto Questões</b><small>Mesa de comando</small></span>
+            <span><b>Ped Questões</b><small>Mesa de comando</small></span>
           </a>
           <a className="a3-aovivo" href={nav.link('comando')} onClick={clique('comando')} aria-label={`${p.online ?? 0} pessoas online agora. Abrir Agora`}>
             <i className="a3-aovivo__ponto" aria-hidden="true" /><span>Ao vivo</span><b>{p.online ?? 0}</b><small>online</small>

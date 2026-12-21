@@ -74,7 +74,7 @@ export function VideoDoTema({ questao, subtemas, rotulo = 'Vídeo do tema', apoi
         </span>
         <span className="vdt__ir">{completo ? 'Rever' : retomar || vistos > 0 ? 'Continuar' : 'Assistir'}</span>
       </a>
-      <p className="vdt__aviso">Feito com inteligência artificial a partir dos resumos do Orto Questões. É um guia para revisar: estude sempre pelo livro.</p>
+      <p className="vdt__aviso">Feito com inteligência artificial a partir dos resumos do Ped Questões. É um guia para revisar: estude sempre pelo livro.</p>
     </aside>
   )
 }

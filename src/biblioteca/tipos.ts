@@ -59,7 +59,7 @@ export interface ResumoCapitulo {
   secoes: Array<{ id: string; titulo: string; radar: Radar }>
   /** Questões de prova real citadas (central ou relacionada). */
   questoes: string[]
-  /** Questões de treino (OrtoQuestões Simulados) citadas. */
+  /** Questões de treino (Ped Questões Simulados) citadas. */
   treino: string[]
   /** Subtemas do acervo que o resumo ensina (o cronograma e a questão sugerem a leitura por eles). */
   subtemas?: string[]

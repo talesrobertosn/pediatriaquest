@@ -285,7 +285,7 @@ export default function Encontros() {
     window.addEventListener('pedquestoes:plano', plano); document.addEventListener('visibilitychange', ocultar)
     window.addEventListener('pq:eventos:lembrancas', relerLembrancas)
     try {
-      if (permitido(contexto()) && !sessionStorage.getItem('pq:eventos:console')) { console.info('Orto Questões · Plantão do navegador: por aqui também tem gente curiosa. Bom estudo!'); sessionStorage.setItem('pq:eventos:console', '1') }
+      if (permitido(contexto()) && !sessionStorage.getItem('pq:eventos:console')) { console.info('Ped Questões · Plantão do navegador: por aqui também tem gente curiosa. Bom estudo!'); sessionStorage.setItem('pq:eventos:console', '1') }
     } catch { /* o console também é dispensável */ }
     return () => {
       clearTimeout(teste); clearTimeout(fim); clearInterval(intervalo); ocupada.current = false; definirVisita(null); definirArquivo(false)

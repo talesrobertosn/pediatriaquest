@@ -18,19 +18,19 @@ export function gerarIcs(calculo: CalculoPlano, plano: PlanoSalvo, hora: number,
   const data = (d: Date) => chaveCivil(d).replace(/-/g, '')
   const carimbo = new Date(agora).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')
   const escapar = (s: string) => s.replace(/\r\n?/g, '\n').replace(/[\\,;]/g, c => `\\${c}`).replace(/\n/g, '\\n')
-  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Orto Questoes//Cronograma//PT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Cronograma Orto Questões']
+  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ped Questões//Cronograma//PT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Cronograma Ped Questões']
   const evento = (d: Date, titulo: string, descricao: string, id: string, alarme = true) => {
     const fim = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hora + 1)
-    linhas.push('BEGIN:VEVENT', `UID:${id}@ortoquestoes.com.br`, `DTSTAMP:${carimbo}`,
+    linhas.push('BEGIN:VEVENT', `UID:${id}@pedquestoes.com.br`, `DTSTAMP:${carimbo}`,
       `DTSTART:${data(d)}T${p2(hora)}0000`, `DTEND:${data(fim)}T${p2(fim.getHours())}0000`,
-      `SUMMARY:${escapar(titulo)}`, `DESCRIPTION:${escapar(descricao)}`, `URL:https://ortoquestoes.com.br/#${rota}`)
+      `SUMMARY:${escapar(titulo)}`, `DESCRIPTION:${escapar(descricao)}`, `URL:https://pedquestoes.com.br/#${rota}`)
     if (alarme) linhas.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escapar(titulo)}`, 'TRIGGER:PT0M', 'END:VALARM')
     linhas.push('END:VEVENT')
   }
   for (const d of calculo.dias) {
     if (!d.total && !d.mini) continue
     const nomes = d.itens.map(i => i.nome).join(', ')
-    evento(d.data, `Orto Questões: ${d.total} questões${nomes ? ` · ${nomes}` : ''}${d.mini ? ' + mini-simulado' : ''}`, d.itens.map(i => `${i.nome}: ${i.assuntos.slice(0, 3).join(', ')}`).join('\n'), `cronograma-${data(d.data)}`)
+    evento(d.data, `Ped Questões: ${d.total} questões${nomes ? ` · ${nomes}` : ''}${d.mini ? ' + mini-simulado' : ''}`, d.itens.map(i => `${i.nome}: ${i.assuntos.slice(0, 3).join(', ')}`).join('\n'), `cronograma-${data(d.data)}`)
   }
   const hoje = diaCivil(agora)
   for (const [dia, titulo, texto, id] of [
@@ -40,7 +40,7 @@ export function gerarIcs(calculo: CalculoPlano, plano: PlanoSalvo, hora: number,
   ] as const) {
     // No plano curto, reta final e modo prova começam juntos: um marco só, sem dois alarmes.
     if (id === 'reta' && dia.getTime() === calculo.inicioModoProva.getTime()) continue
-    if (dia >= hoje) evento(dia, `Orto Questões: ${titulo}`, texto, `cronograma-${id}-${data(dia)}`)
+    if (dia >= hoje) evento(dia, `Ped Questões: ${titulo}`, texto, `cronograma-${id}-${data(dia)}`)
   }
   const extra = plano.opcoes?.provaExtra
   if (extra?.nome && /^\d{4}-\d{2}-\d{2}$/.test(extra.data)) evento(diaCivil(extra.data), `Prova: ${extra.nome}`, 'Boa prova!', `cronograma-prova-extra-${extra.data.replace(/-/g, '')}`, false)

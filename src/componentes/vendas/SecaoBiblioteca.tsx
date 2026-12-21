@@ -57,7 +57,7 @@ export function SecaoBiblioteca() {
             <li><Icone nome="certo" tamanho={15} /> <span><strong>Leia antes das questões.</strong> No cronograma, o resumo do tema do dia aparece antes do treino: você chega às questões sabendo o que a banca procura.</span></li>
             <li><Icone nome="certo" tamanho={15} /> <span><strong>Só os temas que mais caem.</strong> Os capítulos entram na ordem da cobrança das provas, sem tempo perdido com o que não cai.</span></li>
             <li><Icone nome="certo" tamanho={15} /> <span><strong>Um e-book de verdade.</strong> Destaque em cinco cores, notas, claro, sépia ou escuro, letra, modo páginas e busca, salvos na sua conta em qualquer aparelho.</span></li>
-            <li><Icone nome="certo" tamanho={15} /> <span><strong>O que pode cair também.</strong> Os OrtoQuestões Simulados do tema aparecem no texto, no padrão da prova, para treinar o mesmo ponto por outro ângulo.</span></li>
+            <li><Icone nome="certo" tamanho={15} /> <span><strong>O que pode cair também.</strong> Os Ped Questões Simulados do tema aparecem no texto, no padrão da prova, para treinar o mesmo ponto por outro ângulo.</span></li>
           </ul>
         </div>
         {capitulos.length > 0 && <div className="vd-bib__estante" aria-label="Resumos publicados">

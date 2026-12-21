@@ -22,7 +22,7 @@ import { AREAS, focoPorQuestao, idsDoFoco, pesoIncidenciaDoTema, posicaoDaArea, 
  * do fim da fila (a 3ª passada) e a projeção avisa.
  *
  * Entram as questões de Ortopedia e, se a pessoa escolher (padrão), os
- * OrtoQuestões Simulados. Ficam de fora as áreas à parte (campo `ar`:
+ * Ped Questões Simulados. Ficam de fora as áreas à parte (campo `ar`:
  * Fellowship Quadril, R4, mão), as duplicatas e as anuladas.
  */
 
@@ -94,7 +94,7 @@ export interface OpcoesPlano {
    */
   zeradoEm?: number
   /**
-   * Só questões do TEOT (10/11/2026): o plano deixa de fora o TARO e as outras provas. Os OrtoQuestões
+   * Só questões do TEOT (10/11/2026): o plano deixa de fora o TARO e as outras provas. Os Ped Questões
    * Simulados seguem a escolha de `incluir_simulados`. Ausente em planos antigos: desligado.
    */
   soTeot?: boolean
@@ -1045,7 +1045,7 @@ export function idsDoDia(indice: Indice, slug: string, respondidas: Record<strin
 }
 
 /**
- * OrtoQuestões Simulados por dia do cronograma (Tales, 22/10/2026; antes, de 2 a 10 por dia):
+ * Ped Questões Simulados por dia do cronograma (Tales, 22/10/2026; antes, de 2 a 10 por dia):
  * o padrão é um para cada cinco oficiais, mas flexível. O dia sorteia entre a metade disso
  * e o padrão (pode vir nenhum num dia curto), nunca mais, e no máximo 10.
  */

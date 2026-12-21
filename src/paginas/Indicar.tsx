@@ -432,7 +432,7 @@ function Acoes({ codigo, grande = false }: { codigo: string | null; grande?: boo
     definirCopiado(true); window.setTimeout(() => definirCopiado(false), 2500)
   }
   async function compartilhar() {
-    try { await navigator.share({ title: 'Orto Questões', text: textoIndicacao(codigo!) }) } catch { /* cancelado */ }
+    try { await navigator.share({ title: 'Ped Questões', text: textoIndicacao(codigo!) }) } catch { /* cancelado */ }
   }
   return (
     <div className={grande ? 'ind-acoes ind-acoes--grande' : 'ind-acoes'}>

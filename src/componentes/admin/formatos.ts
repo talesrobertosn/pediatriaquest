@@ -71,8 +71,8 @@ export function motivoFalhaEmail(bruto: string | null | undefined): string {
   if (texto === 'carta_invalida') return 'Assunto ou texto vazio (ou longo demais).'
   if (texto.startsWith('carta_com_problema')) return 'O texto tem um valor vazio ou um marcador sem preencher, como {nome}.'
   if (status === '401') return 'O Resend não reconheceu a chave. Confira o segredo RESEND_API_KEY (começa com re_).' + doResend
-  if (status === '403') return 'O Resend recusou o remetente: o domínio ortoquestoes.com.br ainda não está "Verified" no Resend, ou o EMAIL_REMETENTE usa outro domínio.' + doResend
-  if (status === '422') return 'O Resend achou algum dado inválido, quase sempre o formato do EMAIL_REMETENTE. Use: OrtoQuestões <contato@ortoquestoes.com.br>.' + doResend
+  if (status === '403') return 'O Resend recusou o remetente: o domínio pedquestoes.com.br ainda não está "Verified" no Resend, ou o EMAIL_REMETENTE usa outro domínio.' + doResend
+  if (status === '422') return 'O Resend achou algum dado inválido, quase sempre o formato do EMAIL_REMETENTE. Use: Ped Questões <contato@pedquestoes.com.br>.' + doResend
   if (status === '429') return 'Limite de envios do Resend atingido. Tente de novo mais tarde.' + doResend
   if (status) return `O Resend recusou o envio (código ${status}).` + doResend
   return texto || 'Motivo não registrado.'

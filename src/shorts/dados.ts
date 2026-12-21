@@ -59,7 +59,7 @@ export function capasDoDia(lista: CapaShort[], n: number, semente = String(Math.
   const pontua = (c: CapaShort) => {
     let x = h
     for (const ch of c.id) x = Math.imul(x ^ ch.charCodeAt(0), 16777619) >>> 0
-    // TEOT, TARO e OrtoQuestões Simulados (com imagem) na frente, com o mesmo peso (Tales, 26/11/2026).
+    // TEOT, TARO e Ped Questões Simulados (com imagem) na frente, com o mesmo peso (Tales, 26/11/2026).
     return (c.grupo <= 1 || c.grupo === 4 ? 0 : 0.5) + (hist[c.id] ? 1 : 0) + (x % 1000) / 2000
   }
   // Mão e simulados de especialidade (5 a 7) ficam fora da prateleira (27/11/2026).
@@ -71,7 +71,7 @@ export function capasDoDia(lista: CapaShort[], n: number, semente = String(Math.
     escolhidas.push(c); temas.add(c.tema)
     if (escolhidas.length >= n) break
   }
-  // Na prateleira (6 capas ou mais), pelo menos duas dos OrtoQuestões Simulados, intercaladas.
+  // Na prateleira (6 capas ou mais), pelo menos duas dos Ped Questões Simulados, intercaladas.
   if (n >= 6) {
     const faltam = 2 - escolhidas.filter((c) => c.grupo === 4).length
     const extras = ordem.filter((c) => c.grupo === 4 && !escolhidas.includes(c)).slice(0, Math.max(0, faltam))

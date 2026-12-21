@@ -262,10 +262,10 @@ export function icsDaEdicao(ed: { edicao: string; titulo: string; abre_em: strin
   const inicio = Date.parse(ed.abre_em)
   const descricao = `${nomeDaEdicao(ed.titulo)}: ${ed.duracao_min / 60 >= 1 ? `${Math.round(ed.duracao_min / 6) / 10} horas` : `${ed.duracao_min} minutos`} de prova, quando você quiser até ${dataPorExtenso(ed.fecha_em)} (horário de Brasília).\n${url}`
   const linhas = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Orto Questoes//Simulado Nacional//PT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT', `UID:simulado-nacional-${ed.edicao}@ortoquestoes.com.br`, `DTSTAMP:${utc(agora)}`,
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ped Questões//Simulado Nacional//PT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:simulado-nacional-${ed.edicao}@pedquestoes.com.br`, `DTSTAMP:${utc(agora)}`,
     `DTSTART:${utc(inicio)}`, `DTEND:${utc(inicio + ed.duracao_min * 60_000)}`,
-    `SUMMARY:${escapar(`Simulado Nacional OrtoQuestões (${nomeDaEdicao(ed.titulo)})`)}`, `DESCRIPTION:${escapar(descricao)}`, `URL:${url}`,
+    `SUMMARY:${escapar(`Simulado Nacional Ped Questões (${nomeDaEdicao(ed.titulo)})`)}`, `DESCRIPTION:${escapar(descricao)}`, `URL:${url}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:O Simulado Nacional abre agora', 'TRIGGER:-PT30M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ]

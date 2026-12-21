@@ -85,6 +85,6 @@ export function ProvasAcesso() {
         </div>
       ))}
     </div>
-    <p className="pp-nota">Além dos OrtoQuestões Simulados, feitos por engenharia reversa das bancas.</p>
+    <p className="pp-nota">Além dos Ped Questões Simulados, feitos por engenharia reversa das bancas.</p>
   </section>
 }

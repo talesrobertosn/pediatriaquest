@@ -102,7 +102,7 @@ export function Shorts() {
   /* ---------- tela cheia: trava a rolagem da página ---------- */
   useEffect(() => {
     document.body.classList.add('sh-travado')
-    document.title = 'Shorts | Orto Questões'
+    document.title = 'Shorts | Ped Questões'
     return () => { document.body.classList.remove('sh-travado'); enviarVistas() }
   }, [])
 
@@ -551,7 +551,7 @@ function SlideQuestao(p: PropsSlide) {
               </div>
             ) : <div className="sh-carregando-q"><i /><i /><i /></div>) : <>
               <div className="sh-meta">
-                {q.simulado ? <span className="sh-prova">{q.prova ? `Simulados ${q.prova}` : 'OrtoQuestões Simulados'}</span>
+                {q.simulado ? <span className="sh-prova">{q.prova ? `Simulados ${q.prova}` : 'Ped Questões Simulados'}</span>
                   : q.prova || q.ano ? <span className="sh-prova">{[q.prova, q.ano].filter(Boolean).join(' ')}</span> : null}
                 <span>{temaCurto(q.tema)}</span>
               </div>
@@ -840,7 +840,7 @@ function FimDeBloco({ indice, ids, feitos, slides, nomeTema, aoContinuar }: { in
 function Ajustes({ inicial, aoFechar, aoAplicar }: { inicial: AjustesShorts; aoFechar: () => void; aoAplicar: (a: AjustesShorts) => void }) {
   const [a, definir] = useState(inicial)
   const troca = (k: keyof AjustesShorts) => definir((x) => ({ ...x, [k]: !x[k] }))
-  const provas: Array<[keyof AjustesShorts, string]> = [['teot', 'TEOT'], ['taro', 'TARO'], ['simulados', 'OrtoQuestões Simulados'], ['mao', 'Cirurgia da Mão'], ['outras', 'Outras provas'],
+  const provas: Array<[keyof AjustesShorts, string]> = [['teot', 'TEOT'], ['taro', 'TARO'], ['simulados', 'Ped Questões Simulados'], ['mao', 'Cirurgia da Mão'], ['outras', 'Outras provas'],
     ['simQuadril', 'Simulados Fellowship Quadril'], ['simSimao', 'Simulados SIMÃO'], ['simSbcm', 'Simulados SBCM']]
   const chaves: Array<[keyof AjustesShorts, string, string]> = [
     ['passarSozinha', 'Passar sozinha ao acertar', 'A próxima vem em 5 segundos; tocar no comentário pausa'],
@@ -854,7 +854,7 @@ function Ajustes({ inicial, aoFechar, aoAplicar }: { inicial: AjustesShorts; aoF
       <div className="sh-folha-config-caixa" role="dialog" aria-labelledby="sh-t-config">
         <span className="sh-alca" aria-hidden="true" />
         <h3 id="sh-t-config">Seus Shorts</h3>
-        <p className="sh-config-apoio">O que entra no sorteio. OrtoQuestões Simulados são os de TEOT e TARO, só com imagem; os de Fellowship Quadril, SIMÃO e SBCM têm botão próprio. Com TEOT e TARO, entram também as questões com imagem das outras provas de ortopedia geral.</p>
+        <p className="sh-config-apoio">O que entra no sorteio. Ped Questões Simulados são os de TEOT e TARO, só com imagem; os de Fellowship Quadril, SIMÃO e SBCM têm botão próprio. Com TEOT e TARO, entram também as questões com imagem das outras provas de ortopedia geral.</p>
         <p className="sh-config-rotulo">Provas</p>
         <div className="sh-chips">{provas.map(([k, r]) => <button key={k} type="button" className="sh-chip-sel" aria-pressed={!!a[k]} onClick={() => troca(k)}>{r}</button>)}</div>
         <div className="sh-chaves">

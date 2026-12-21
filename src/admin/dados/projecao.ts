@@ -1,7 +1,7 @@
 import { somarMesChave } from '../../componentes/admin/receita'
 
 /**
- * Modelo de crescimento do Orto Questões (Tales, 11/11/2026): o público é finito. Cada mês, uma fração das
+ * Modelo de crescimento do Ped Questões (Tales, 11/11/2026): o público é finito. Cada mês, uma fração das
  * pessoas que ainda não conhecem o site se cadastra; quanto mais gente já entrou, menos sobra para entrar,
  * e o número de cadastros novos cai devagar. Em março, uma turma nova de R1 renova parte do público.
  * Dos cadastros, uma parte assina (no mesmo mês, em média); quem ainda é grátis também pode assinar depois.

@@ -217,7 +217,7 @@ export const TAMANHO_DIAGNOSTICO = 30
 /**
  * 30 questões que ainda não foram feitas, repartidas pelas áreas na proporção
  * do que cai na prova (no mínimo uma por área), dos assuntos de prioridade
- * mais alta e das provas mais recentes. Cerca de um sexto são OrtoQuestões
+ * mais alta e das provas mais recentes. Cerca de um sexto são Ped Questões
  * Simulados, no mesmo padrão da prova. Sempre a mesma seleção para o mesmo histórico.
  */
 export function idsDiagnostico(indice: Indice, respondidas: Respondidas, simulados = true): string[] {
@@ -325,7 +325,7 @@ export function idsAquecimentoVespera(indice: Indice, respondidas: Respondidas, 
   return [...acertadas, ...novas].slice(0, n).map((q) => q.id)
 }
 
-/** Quantas questões dos OrtoQuestões Simulados a pessoa fez e quantas há no acervo. */
+/** Quantas questões dos Ped Questões Simulados a pessoa fez e quantas há no acervo. */
 export function contagemSimulados(indice: Indice, respondidas: Respondidas): { feitas: number; total: number; acerto: number | null } {
   let total = 0, feitas = 0, validas = 0, certas = 0
   for (const q of indice.questoes) {

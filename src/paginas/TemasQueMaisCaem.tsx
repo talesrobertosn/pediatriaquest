@@ -428,7 +428,7 @@ function Ranking({ indice, respondidas, treinar, aberto, logado, nome, vendasAbe
         </a>
         <a className="tq-proximo__cartao tq-proximo__cartao--simulados" href={href('/treinar?simulados=1')}>
           <IconePixel nome="simulado" tamanho={44} />
-          <span><strong>OrtoQuestões Simulados</strong><small>Questões novas desses mesmos assuntos, feitas por engenharia reversa das provas reais: o mesmo padrão da banca, a partir da bibliografia. Para fixar o conteúdo, e não só decorar as provas antigas.</small></span>
+          <span><strong>Ped Questões Simulados</strong><small>Questões novas desses mesmos assuntos, feitas por engenharia reversa das provas reais: o mesmo padrão da banca, a partir da bibliografia. Para fixar o conteúdo, e não só decorar as provas antigas.</small></span>
           <Icone nome="direita" tamanho={18} />
         </a>
       </section>

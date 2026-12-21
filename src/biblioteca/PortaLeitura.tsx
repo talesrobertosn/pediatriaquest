@@ -117,7 +117,7 @@ export function PortaLeitura({ capitulo, titulo, numeroCapitulo, porta, minutosR
           {porta.pedida && <p className="pl-pedida">
             <Icone nome="cadeado" tamanho={15} /> O link que você abriu leva à parte {porta.pedida.numero}, <strong>“{porta.pedida.secao.titulo}”</strong>.
           </p>}
-          <p className="pl-frase">O restante de <strong>{titulo}</strong> está na assinatura do Orto Questões, junto com todos os outros resumos da Biblioteca. Depois de assinar, a leitura continua exatamente deste ponto.</p>
+          <p className="pl-frase">O restante de <strong>{titulo}</strong> está na assinatura do Ped Questões, junto com todos os outros resumos da Biblioteca. Depois de assinar, a leitura continua exatamente deste ponto.</p>
           <ul className="pl-lista">
             {BENEFICIOS.map((b) => <li key={b.titulo}>
               <span className="pl-lista__icone" aria-hidden="true"><Icone nome={b.icone} tamanho={18} /></span>

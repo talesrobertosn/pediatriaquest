@@ -319,7 +319,7 @@ export function descreverFiltros(filtros: Filtros): string {
   partes.push(assuntos === 0 ? 'Todos os assuntos' : `${assuntos} assunto(s)`)
   if (areas.length > 0 && (areas.length !== 1 || areas[0] !== 'base')) partes.push(areas.map((a) => ROTULO_AREA[a]).join(' + '))
   if (provas.length) partes.push(provas.join(', '))
-  if (filtros?.soSimulados) partes.push('OrtoQuestões Simulados')
+  if (filtros?.soSimulados) partes.push('Ped Questões Simulados')
   if (anos.length) partes.push(anos.join(', '))
   return partes.join(' · ')
 }

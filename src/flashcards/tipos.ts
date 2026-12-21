@@ -46,7 +46,7 @@ export interface Flashcard {
   fonte?: string
   /** "autoral": escrito a partir do comentário (scripts/flashcards/autorais.py). Sem o campo: fábrica. */
   origem?: 'autoral'
-  /** "simulados": a questão de origem é dos OrtoQuestões Simulados, e não de uma prova oficial. */
+  /** "simulados": a questão de origem é dos Ped Questões Simulados, e não de uma prova oficial. */
   colecao?: 'simulados'
 }
 
@@ -58,7 +58,7 @@ export interface IndiceAcervo {
   batalha: number
   soEstudo: number
   comImagem: number
-  /** Flashcards cuja questão de origem é dos OrtoQuestões Simulados. */
+  /** Flashcards cuja questão de origem é dos Ped Questões Simulados. */
   simulados?: number
   autorais?: number
   quarentena: number

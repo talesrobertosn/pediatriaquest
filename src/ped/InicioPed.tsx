@@ -36,7 +36,7 @@ export function InicioPed() {
         </div>
       </section>
 
-      {!carregando && <AcervoEmPreparo comoTitulo={false} />}
+      {!carregando && <AcervoEmPreparo comoTitulo={false} semAcoes />}
 
       <section className="ped-secao" aria-labelledby="ped-provas">
         <h2 id="ped-provas">Provas que o acervo vai cobrir</h2>

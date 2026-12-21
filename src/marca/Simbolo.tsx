@@ -1,5 +1,5 @@
 /**
- * Símbolo do Orto Questões: o ladrilho das alternativas (marca aprovada pelo
+ * Símbolo do Ped Questões: o ladrilho das alternativas (marca aprovada pelo
  * Tales em 11/11/2026). Três linhas de resposta; a do meio, a certa, é
  * dourada, com o visto dentro da bolinha.
  *

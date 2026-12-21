@@ -1,7 +1,7 @@
 import { MES, inicioDoMes, meioDe, precoDe, renovaSozinha, somarMesChave, somarMeses, vigentesPorPessoa, type AssinaturaBase, type Cobranca } from '../../componentes/admin/receita'
 
 /**
- * Metas do OrtoQuestões (Tales, 05/11/2026). A meta oficial é o CENÁRIO MODERADO: um planejamento, não uma
+ * Metas do Ped Questões (Tales, 05/11/2026). A meta oficial é o CENÁRIO MODERADO: um planejamento, não uma
  * previsão garantida. A tabela abaixo é a versão fixa e identificável (`moderado-2026-11`); resultados reais
  * nunca a alteram. Metas futuras editadas pelo painel ficam numa camada à parte ("vigente", tabela
  * metas_comerciais no Supabase) e a versão original continua visível para comparação.

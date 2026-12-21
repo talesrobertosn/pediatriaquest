@@ -61,15 +61,15 @@ function Recibo({ pagamento, pagador, email, aoFechar }: { pagamento: Pagamento;
     <section className="recibo" aria-labelledby="recibo-titulo">
       <header className="recibo__cabeca">
         <div>
-          <p className="recibo__selo">Orto Questões</p>
+          <p className="recibo__selo">Ped Questões</p>
           <h3 id="recibo-titulo">Recibo de pagamento</h3>
         </div>
         <p className="recibo__numero">Nº <span className="numerico">{numeroRecibo(pagamento)}</span></p>
       </header>
       <p className="recibo__texto">
         Recebi de <strong>{pagador || email}</strong>{pagador && email ? <> ({email})</> : null} a quantia de <strong>{valor}</strong>,
-        referente à assinatura do <strong>{nomePlano(pagamento.plano).toLowerCase()}</strong> do Orto Questões
-        (ortoquestoes.com.br), pago em {data} por {nomeMeio(pagamento.meio).toLowerCase()}.
+        referente à assinatura do <strong>{nomePlano(pagamento.plano).toLowerCase()}</strong> do Ped Questões
+        (pedquestoes.com.br), pago em {data} por {nomeMeio(pagamento.meio).toLowerCase()}.
       </p>
       <dl className="recibo__dados">
         <div><dt>Valor</dt><dd>{valor}</dd></div>

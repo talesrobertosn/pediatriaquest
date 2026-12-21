@@ -12,7 +12,7 @@
 export const DIA = 86_400_000
 
 /**
- * 0 TEOT, 1 TARO, 2 Cirurgia da Mão, 3 outras provas, 4 OrtoQuestões Simulados de TEOT e TARO (com imagem),
+ * 0 TEOT, 1 TARO, 2 Cirurgia da Mão, 3 outras provas, 4 Ped Questões Simulados de TEOT e TARO (com imagem),
  * 5 Simulados Fellowship Quadril, 6 Simulados SIMÃO, 7 Simulados SBCM (scripts/gerar_shorts.py).
  */
 export type GrupoShort = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
@@ -32,7 +32,7 @@ export interface AjustesShorts {
   taro: boolean
   mao: boolean
   outras: boolean
-  /** OrtoQuestões Simulados de TEOT e TARO: só as questões com imagem (26/11/2026). */
+  /** Ped Questões Simulados de TEOT e TARO: só as questões com imagem (26/11/2026). */
   simulados: boolean
   /** Simulados de especialidade, cada um à parte (Tales, 27/11/2026). */
   simQuadril: boolean

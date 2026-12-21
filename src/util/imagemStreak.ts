@@ -4,7 +4,7 @@ import { MARCOS_STREAK } from '../estado/streak'
 
 const LADO = 1080
 
-/** Símbolo do Orto Questões (ver src/marca/Simbolo.tsx) desenhado direto no
+/** Símbolo do Ped Questões (ver src/marca/Simbolo.tsx) desenhado direto no
  * canvas: as três alternativas, com a do meio, a certa, em dourado. */
 export function desenharSelo(ctx: CanvasRenderingContext2D, x: number, y: number, tamanho: number, cor: string) {
   const escala = tamanho / 100

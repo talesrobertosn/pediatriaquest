@@ -16,7 +16,7 @@ import '../estilos/paginas/Classificacoes.css'
 /**
  * Classificações (Tales, 08/12/2026): o índice (#/classificacoes) e a página de cada classificação
  * (#/classificacoes/<id>), com as figuras recortadas dos livros. 10 abertas a todos; as outras, para assinantes.
- * Protótipo aprovado: ~/OrtoQuestoes-Biblioteca/prototipos/classificacoes (v2). Conteúdo: docs/classificacoes/ROTEIRO.md.
+ * Protótipo aprovado: ~/Ped Questões-Biblioteca/prototipos/classificacoes (v2). Conteúdo: docs/classificacoes/ROTEIRO.md.
  */
 export function Classificacoes({ segmentos }: { segmentos: string[] }) {
   const id = segmentos[1]
@@ -198,7 +198,7 @@ function PaginaClassificacao({ id }: { id: string }) {
 
   useEffect(() => {
     if (!c) return
-    document.title = `${c.nome}: ${c.oQue} | Classificações | Orto Questões`
+    document.title = `${c.nome}: ${c.oQue} | Classificações | Ped Questões`
   }, [c])
   useEffect(() => {
     const abertura = aberta && usuario ? `${usuario}/${id}` : null

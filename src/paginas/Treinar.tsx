@@ -177,7 +177,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
     () => (indice ? contar(indice, filtrosAdiados, contexto) : null),
     [indice, filtrosAdiados, contexto],
   )
-  // Quantas questões o recorte tem com e sem os OrtoQuestões Simulados (para a escolha da origem).
+  // Quantas questões o recorte tem com e sem os Ped Questões Simulados (para a escolha da origem).
   const origemContagem = useMemo(() => (indice ? contar(indice, { ...filtrosAdiados, soSimulados: false, semSimulados: false }, contexto) : null), [indice, filtrosAdiados, contexto])
   const arvore = useMemo(() => (indice ? arvoreAssuntos(indice) : []), [indice])
   const [salvos, definirSalvos] = usarArmazenado<FiltroSalvo[]>(CHAVE_SALVOS, [])
@@ -230,7 +230,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
     return new Set(filtrar(indice, { ...FILTROS_VAZIOS, areas: filtros.areas, incluirAnuladas: true }).map((q) => q.a))
   }, [indice, porArea, filtros.areas])
 
-  /** Uma prova por vez, ou todas: os OrtoQuestões Simulados da prova escolhida já vêm misturados. */
+  /** Uma prova por vez, ou todas: os Ped Questões Simulados da prova escolhida já vêm misturados. */
   function escolherArea(area: Area | 'todas') {
     const presentes = porArea?.map((p) => p.area) ?? AREAS_TREINO
     atualizar({ areas: area === 'todas' ? [...presentes] : [area], provas: [] })
@@ -298,7 +298,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
     definirFiltros((atuais) => ({ ...atuais, ...parcial }))
   }
 
-  /** Recorte dos OrtoQuestões Simulados já no modo prova, levando ao formato. */
+  /** Recorte dos Ped Questões Simulados já no modo prova, levando ao formato. */
   function montarSimulado() {
     atualizar(areasSimulado.length === filtros.areas.length ? { soSimulados: true, semSimulados: false } : { soSimulados: true, semSimulados: false, areas: areasSimulado, provas: [] })
     definirSimulado(true)
@@ -684,7 +684,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
                     {([
                       ['tudo', 'Provas + Simulados'],
                       ['oficiais', 'Só provas oficiais'],
-                      ['simulados', 'Só OrtoQuestões Simulados'],
+                      ['simulados', 'Só Ped Questões Simulados'],
                     ] as const).map(([valor, rotulo]) => (
                       <button key={valor} type="button" role="radio" className="tn-segmento" aria-checked={origem === valor} disabled={nOrigem[valor] === 0 && origem !== valor} onClick={() => escolherOrigem(valor)}>
                         <span>{rotulo}</span>
@@ -692,7 +692,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
                       </button>
                     ))}
                   </div>
-                  <p className="tn-nota">OrtoQuestões Simulados são questões autorais do site, feitas por engenharia reversa das provas e comentadas. Não são questões oficiais.</p>
+                  <p className="tn-nota">Ped Questões Simulados são questões autorais do site, feitas por engenharia reversa das provas e comentadas. Não são questões oficiais.</p>
                 </div>
               )}
             </section>
@@ -800,7 +800,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
                       if (!marcado && provasDoFoco && !grupo.provas.some((p) => provasDoFoco.has(p))) return null
                       return (
                         <button key={grupo.rotulo} type="button" className="tr-pilula" aria-pressed={marcado}
-                          title={grupo.rotulo === 'Ortopedia' ? 'Questões de ortopedia com a prova de origem não confirmada' : grupo.rotulo === 'SIMÃO' ? 'OrtoQuestões Simulados no padrão do simulado da prova de título de cirurgia da mão' : grupo.rotulo === 'ENARE' ? 'Prova geral que dá acesso a R4 como coluna e mão' : undefined}
+                          title={grupo.rotulo === 'Ortopedia' ? 'Questões de ortopedia com a prova de origem não confirmada' : grupo.rotulo === 'SIMÃO' ? 'Ped Questões Simulados no padrão do simulado da prova de título de cirurgia da mão' : grupo.rotulo === 'ENARE' ? 'Prova geral que dá acesso a R4 como coluna e mão' : undefined}
                           onClick={() => atualizar({ provas: marcado ? filtros.provas.filter((x) => !grupo.provas.includes(x)) : [...filtros.provas, ...grupo.provas.filter((p) => !filtros.provas.includes(p))] })}>
                           {rotuloProva(grupo.rotulo)}
                           <span className="numerico">{quantidade}</span>
@@ -902,7 +902,7 @@ export function Treinar({ consulta }: { consulta: URLSearchParams }) {
           {simuladosAcervo > 0 && (
             <section className="tn-simulados" aria-labelledby="tn-simulados-titulo">
               <h2 id="tn-simulados-titulo">Treinar como prova</h2>
-              <p>Uma prova inteira só com OrtoQuestões Simulados, com cronômetro e gabarito no fim.</p>
+              <p>Uma prova inteira só com Ped Questões Simulados, com cronômetro e gabarito no fim.</p>
               <div className="tn-simulados__acoes">
                 <button type="button" className="botao tn-simulados__botao" onClick={montarSimulado}><Icone nome="relogio" tamanho={16} /> Montar a prova</button>
                 <button type="button" className="botao tn-simulados__botao" onClick={() => sessaoRapida({ soSimulados: true, areas: areasSimulado })}><Icone nome="raio" tamanho={16} /> 10 simulados</button>

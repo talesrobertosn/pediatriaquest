@@ -1,7 +1,7 @@
 import { supabase } from './supabase'
 
 /**
- * Avisos que só aparecem uma vez (21/10/2026, relato do Tales: o aviso dos OrtoQuestões
+ * Avisos que só aparecem uma vez (21/10/2026, relato do Tales: o aviso dos Ped Questões
  * Simulados e o "Seu cronograma em 3 partes" voltavam toda vez). Antes o "já vi" ficava só
  * no navegador do aparelho; agora vai também para a conta (user_metadata.avisos_vistos), e
  * vale em qualquer aparelho e depois de limpar os dados do navegador.

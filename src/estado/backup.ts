@@ -3,7 +3,7 @@ import type { RegistroQuestao } from './revisao'
 import type { ResumoHistorico } from './sessao'
 
 interface Backup {
-  aplicativo: 'OrtoQuestões'
+  aplicativo: 'Ped Questões'
   versao: 1
   exportadoEm: string
   respondidas: Record<string, RegistroQuestao>
@@ -17,13 +17,13 @@ const contador = (v: unknown) => numero(v) && Number.isInteger(v)
 const chaveSegura = (s: string) => s.length > 0 && !['__proto__', 'constructor', 'prototype'].includes(s)
 
 export function criarBackup(): Backup {
-  return { aplicativo: 'OrtoQuestões', versao: 1, exportadoEm: new Date().toISOString(),
+  return { aplicativo: 'Ped Questões', versao: 1, exportadoEm: new Date().toISOString(),
     respondidas: ler('respondidas', {}), favoritos: ler('favoritos', []), notas: ler('notas', {}), historico: ler('historico', []) }
 }
 /** Valida o arquivo inteiro antes de gravar qualquer dado. */
 export function validarBackup(texto: string): Backup {
   const b: unknown = JSON.parse(texto)
-  if (!objeto(b) || b.aplicativo !== 'OrtoQuestões' || b.versao !== 1 || typeof b.exportadoEm !== 'string' ||
+  if (!objeto(b) || b.aplicativo !== 'Ped Questões' || b.versao !== 1 || typeof b.exportadoEm !== 'string' ||
     !objeto(b.respondidas) || !objeto(b.notas) || !Array.isArray(b.favoritos) || !Array.isArray(b.historico)) throw new Error('Arquivo de backup inválido ou de versão incompatível.')
   for (const [id, r] of Object.entries(b.respondidas)) {
     if (!chaveSegura(id) || !objeto(r) || ![true, false, null].includes(r.c as boolean | null) || !numero(r.q) ||

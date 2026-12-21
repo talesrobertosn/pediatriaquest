@@ -74,7 +74,7 @@ export default function Catalogo() {
           {am?.carta ? <div className="a3-carta-papel">
             <span className="a3-rotulo">Amostra para {atual.pessoa} (fictício) · versão {am.carta.versao.split('#')[1]} de {am.carta.versoes.total}</span>
             <p className="a3-carta-papel__assunto">{am.carta.assunto}</p>
-            <div className="a3-carta-papel__corpo">{am.carta.corpo.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}<p>Um abraço,<br />Tales, do Orto Questões</p></div>
+            <div className="a3-carta-papel__corpo">{am.carta.corpo.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}<p>Um abraço,<br />Tales, do Ped Questões</p></div>
             {am.carta.personalizacao.length > 0 && <span className="a3-mudo a3-pequeno">Personalizada com: {am.carta.personalizacao.join(', ')}</span>}
           </div> : <Faixa tom="erro" titulo="O motor não conseguiu escrever esta amostra">{am?.erro}</Faixa>}
           <div className="a3-acoes-linha">

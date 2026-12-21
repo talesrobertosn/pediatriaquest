@@ -207,7 +207,7 @@ export function Visitantes({ digitando }: { digitando: boolean }) {
           {miau && (celular
             ? naFaixa(<Dialogo quem="Gato" retrato={<GatoPixel estado="sentado" />} texto={miau} aoFechar={() => definirMiau(null)} />)
             : <span className="pt-gato__miau" role="status" onClick={() => definirMiau(null)}>{miau}</span>)}
-          <button type="button" className="pt-gato__botao" onClick={tocarGato} aria-label="O gato do OrtoQuestões: tocar">
+          <button type="button" className="pt-gato__botao" onClick={tocarGato} aria-label="O gato do Ped Questões: tocar">
             <GatoPixel estado={linhaGato} />
           </button>
         </div>

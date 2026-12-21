@@ -23,6 +23,7 @@ import { AvisoCookies } from './componentes/AvisoCookies'
 import { ESPECIALIDADE, rotaDisponivel, temRecurso } from './especialidade'
 import { PortaoAcervo } from './ped/AcervoEmPreparo'
 import { InicioPed } from './ped/InicioPed'
+import { SobrePed } from './ped/SobrePed'
 
 // Cada página é carregada apenas ao ser visitada. Além de reduzir o JavaScript
 // inicial, isso evita baixar o acervo completo para rotas administrativas,
@@ -130,6 +131,7 @@ const TITULOS: Record<string, string> = {
 
 /** O título da aba: "Página | Nome do site". A inicial e a página do projeto têm título próprio da especialidade. */
 function tituloDaRota(caminho: string): string | null {
+  if (!rotaDisponivel(caminho)) return `Página não encontrada | ${SITE.nome}`
   if (caminho === '/') return ESPECIALIDADE.tituloInicio
   if (caminho === '/sobre' || caminho === '/projeto') return `O projeto | ${SITE.nome}: ${ESPECIALIDADE.tituloProjeto}`
   const titulo = TITULOS[caminho]
@@ -168,7 +170,7 @@ function paginaDaRota(rota: Rota): ReactNode {
     // continua valendo, e "projeto" é como o site passou a chamá-la.
     case 'sobre':
     case 'projeto':
-      pagina = <Sobre />
+      pagina = ESPECIALIDADE.id === 'ped' ? <SobrePed /> : <Sobre />
       break
     case 'contato':
       pagina = <Contato consulta={rota.consulta} />
@@ -277,7 +279,7 @@ function paginaDaRota(rota: Rota): ReactNode {
       pagina = <Atlas3D segmentos={rota.segmentos} consulta={rota.consulta} aoFechar={() => navegar(rotaDoFundo('/'), true)} />
       break
     // Ultrassom (03/12/2026): sem região, a página de entrada (04/12/2026), uma página normal; com região, o simulador por cima.
-    // Orto Questões no ChatGPT (11/12/2026): consentimento do login do app (docs/chatgpt/BRAINSTORM.md).
+    // Ped Questões no ChatGPT (11/12/2026): consentimento do login do app (docs/chatgpt/BRAINSTORM.md).
     case 'conectar-chatgpt':
       pagina = <ConectarChatGPT consulta={rota.consulta} />
       break

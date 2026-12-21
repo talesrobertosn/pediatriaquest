@@ -14,7 +14,7 @@ import type { IndiceBibliotecaLeve, ResumoCapituloLeve } from '../biblioteca/tip
 
 export interface ResumoDoDia {
   resumo: ResumoCapituloLeve
-  /** Questões do dia que o resumo cita no texto (prova real ou OrtoQuestões Simulados). */
+  /** Questões do dia que o resumo cita no texto (prova real ou Ped Questões Simulados). */
   questoes: number
   /** Assuntos do dia que o resumo ensina (subtemas em comum), dos mais presentes para os menos. */
   assuntos: string[]

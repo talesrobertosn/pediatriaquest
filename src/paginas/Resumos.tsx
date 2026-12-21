@@ -16,7 +16,7 @@ import '../estilos/paginas/Resumos.css'
 const FrasesQueCaem = lazy(() => import('./Resumao').then(({ Resumao }) => ({ default: Resumao })))
 
 /**
- * Biblioteca OrtoQuestões (#/resumos, 16/10/2026; no menu desde 30/10/2026).
+ * Biblioteca Ped Questões (#/resumos, 16/10/2026; no menu desde 30/10/2026).
  * - #/resumos: a Biblioteca 3.0 (31/10/2026, biblioteca/sala/Biblioteca.tsx): o salão pintado, a estante por obra e a
  *   lista, com a mesma busca e os mesmos filtros no endereço.
  * - #/resumos/<capítulo>?bloco=<id>: o leitor (LeitorResumo).
@@ -78,7 +78,7 @@ function Caderno() {
   const emAndamento = Object.values(leituras).filter((l) => l.em && !l.concluidoEm)
 
   function exportar() {
-    const linhas = [`# Meu caderno de estudo · OrtoQuestões`, `Exportado em ${new Date().toLocaleDateString('pt-BR')}. Trechos de resumos autorais do OrtoQuestões; referências dos livros indicadas.`, '']
+    const linhas = [`# Meu caderno de estudo · Ped Questões`, `Exportado em ${new Date().toLocaleDateString('pt-BR')}. Trechos de resumos autorais do Ped Questões; referências dos livros indicadas.`, '']
     for (const id of [...new Set(lista.map((m) => m.capitulo))]) {
       const r = resumoDe(id)
       linhas.push(`## ${r?.titulo ?? id}`, r ? `_${r.livro}, ${r.edicao}. ${r.capitulo}._` : '', '')

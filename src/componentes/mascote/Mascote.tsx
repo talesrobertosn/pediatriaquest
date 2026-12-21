@@ -8,7 +8,7 @@ import { FALAS, FALAS_GERAIS, FALAS_HALLOWEEN } from './falas'
 import './Mascote.css'
 
 /**
- * O mascote do Orto Questões (30/10/2026): o esqueletinho de armadura em pixel art HD-2D, pintado por
+ * O mascote do Ped Questões (30/10/2026): o esqueletinho de armadura em pixel art HD-2D, pintado por
  * scripts/gerar_mascote.py (uma linha da folha por comportamento, 8 quadros). A cada visita ele aparece fazendo uma
  * coisa diferente da anterior e fala frases daquela situação. Clicar troca o que está fazendo; cinco cliques seguidos
  * e ele cochila. Em outubro veste o manto de Halloween (foice, lanterna de abóbora, castiçal e morcegos).

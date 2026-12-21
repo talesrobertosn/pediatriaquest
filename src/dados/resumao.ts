@@ -1,7 +1,7 @@
 import type { Nivel } from './incidencia'
 
 /** Formato de public/acervo/resumao.json (scripts/gerar_resumao.py). */
-export interface FraseResumao { texto: string; id: string; /** "TEOT 2019", "OrtoQuestões Simulados" (arquivos gerados antes de 15/10/2026 não têm). */ origem?: string }
+export interface FraseResumao { texto: string; id: string; /** "TEOT 2019", "Ped Questões Simulados" (arquivos gerados antes de 15/10/2026 não têm). */ origem?: string }
 export interface FocoResumao { nome: string; nivel: Nivel; /** Questões de prova do assunto no acervo. */ n?: number; frases: FraseResumao[] }
 export interface AreaResumao { nome: string; slug: string; focos: FocoResumao[] }
 export interface DadosResumao { geradoEm: string; total: number; areas: AreaResumao[] }

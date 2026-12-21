@@ -3,7 +3,7 @@ import { AREAS_TREINO, FILTROS_VAZIOS, type Area, type Dificuldade, type Filtros
 
 /**
  * Roteamento por hash. Escolha deliberada: funciona igual em
- * usuario.github.io/ortoquestoes e em ortoquestoes.com.br, sem redirecionamento
+ * usuario.github.io/ortoquestoes e em pedquestoes.com.br, sem redirecionamento
  * de 404 e sem configuração de servidor. Todo link é direto e compartilhável.
  */
 

@@ -704,8 +704,8 @@ function Duvidas({ abertoATodos, fechaEm, duracaoMin }: { abertoATodos: boolean;
   const duracao = duracaoTexto(duracaoMin)
   const itens: Array<[string, string]> = [
     ['Quem pode fazer?', abertoATodos
-      ? 'Nesta edição de lançamento, qualquer pessoa com conta no OrtoQuestões, inclusive a conta grátis. Criar a conta leva um minuto.'
-      : 'Quem assina o OrtoQuestões. Sem assinar, você vê a página, a distribuição das áreas e o ranking.'],
+      ? 'Nesta edição de lançamento, qualquer pessoa com conta no Ped Questões, inclusive a conta grátis. Criar a conta leva um minuto.'
+      : 'Quem assina o Ped Questões. Sem assinar, você vê a página, a distribuição das áreas e o ranking.'],
     ['Posso pausar?', `Não. Depois de começar, o relógio corre ${duracao} sem parar, como na prova. Escolha um horário tranquilo dentro da semana.`],
     ['E se a internet cair ou eu trocar de aparelho?', 'As respostas são salvas no servidor a cada poucos segundos. Sem conexão, elas ficam no aparelho e sobem quando a rede volta. Para trocar de aparelho, entre na mesma conta e toque em "Continuar a prova". Se o tempo acabar com a aba fechada, a prova é entregue sozinha com o que foi salvo.'],
     ['Como o ranking é calculado?', `Pela quantidade de acertos. No empate, vence quem levou menos tempo; persistindo, quem entregou antes. Só entra quem entregou dentro das ${duracao} (com 5 minutos de tolerância para rede lenta).`],

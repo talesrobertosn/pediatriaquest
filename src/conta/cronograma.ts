@@ -8,7 +8,7 @@ import { opcoesComMarcas, type MarcasDia } from './marcasDia'
 /**
  * Leitura e gravação do cronograma no servidor. O plano mora numa linha só
  * (`planos_estudo`) e vale para todos os aparelhos da pessoa. A escolha de
- * incluir os OrtoQuestões Simulados vai na coluna `incluir_simulados`;
+ * incluir os Ped Questões Simulados vai na coluna `incluir_simulados`;
  * enquanto o banco não tiver a coluna, fica guardada no aparelho.
  */
 const CHAVE = 'cronograma:simulados'
@@ -174,7 +174,7 @@ export function mostrarNovidadeSimulados(plano: PlanoSalvo | null | undefined, v
 }
 
 /**
- * Coloca ou tira os OrtoQuestões Simulados do plano sem recomeçar (pedido do Tales, 21/10/2026:
+ * Coloca ou tira os Ped Questões Simulados do plano sem recomeçar (pedido do Tales, 21/10/2026:
  * a pessoa escolhe uma vez e pode colocar ou tirar quando quiser). Relê o plano antes.
  */
 export async function trocarSimulados(copia: PlanoSalvo, incluir: boolean): Promise<PlanoSalvo | null> {

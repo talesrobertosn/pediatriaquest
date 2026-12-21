@@ -37,7 +37,7 @@ function abertura(d?: Desempenho) {
   if (d && d.acerto !== null && d.acerto >= 50 && d.respondidas >= 10) {
     return <>Você já está com <strong className="aviso-venc__pct">{d.acerto}% de acerto</strong> em {d.respondidas.toLocaleString('pt-BR')} questões. Que orgulho! Vamos continuar?</>
   }
-  return <>Está curtindo estudar com o Orto Questões? Que bom ter você aqui.</>
+  return <>Está curtindo estudar com o Ped Questões? Que bom ter você aqui.</>
 }
 
 function Soma({ fim, agora }: { fim: number; agora: number }) {

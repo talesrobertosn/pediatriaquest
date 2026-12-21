@@ -1,5 +1,5 @@
 /**
- * O dia do OrtoQuestões é o dia de São Paulo (America/Sao_Paulo), qualquer que
+ * O dia do Ped Questões é o dia de São Paulo (America/Sao_Paulo), qualquer que
  * seja o fuso do aparelho. É a mesma referência do servidor (limite diário,
  * ranking, sequência publicada) e do painel de receita: quem viaja ou usa o
  * celular em UTC não vê "hoje", a meta, a sequência e o cronograma virarem o

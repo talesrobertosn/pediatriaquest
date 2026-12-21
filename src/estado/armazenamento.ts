@@ -128,13 +128,13 @@ export function exportarDados(): string {
       }
     }
   }
-  return JSON.stringify({ produto: 'OrtoQuestões', versao: 1, exportadoEm: new Date().toISOString(), dados }, null, 2)
+  return JSON.stringify({ produto: 'Ped Questões', versao: 1, exportadoEm: new Date().toISOString(), dados }, null, 2)
 }
 
 export function importarDados(conteudo: string): void {
   const backup = JSON.parse(conteudo) as { produto?: string; versao?: number; dados?: Record<string, unknown> }
-  if (backup.produto !== 'OrtoQuestões' || backup.versao !== 1 || !backup.dados) {
-    throw new Error('Este arquivo não é um backup válido do Orto Questões.')
+  if (backup.produto !== 'Ped Questões' || backup.versao !== 1 || !backup.dados) {
+    throw new Error('Este arquivo não é um backup válido do Ped Questões.')
   }
   for (const [chave, valor] of Object.entries(backup.dados)) gravar(chave, valor)
 }

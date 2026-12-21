@@ -87,7 +87,7 @@ export function ModalConfirmarEmail({ email, aoFechar, aoCorrigir, aoEntrar }: P
         {atalho && <a className="botao botao--principal cf-email__acao" href={atalho.url} target="_blank" rel="noopener noreferrer">Abrir o {atalho.nome}</a>}
         <ul className="cf-email__dicas">
           <li>Não achou? Procure em <strong>Spam</strong>, <strong>Lixo eletrônico</strong> ou <strong>Promoções</strong>.</li>
-          <li>O remetente é o Orto Questões. Pode levar até 2 minutos.</li>
+          <li>O remetente é o Ped Questões. Pode levar até 2 minutos.</li>
           <li>Abriu o link em outro navegador? Sem problema: depois de confirmar, é só entrar com e-mail e senha.</li>
         </ul>
         {aviso && <p className={'cf-email__aviso' + (aviso.erro ? ' cf-email__aviso--erro' : '')} role="status">{aviso.texto}</p>}

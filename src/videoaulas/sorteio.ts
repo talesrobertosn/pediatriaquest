@@ -24,7 +24,7 @@ export const FRASES_TOPO: { titulo: string; apoio: string }[] = [
   { titulo: 'O tema inteiro, com a prova junto', apoio: 'Os vídeos percorrem o assunto **pelas questões que caíram**, capítulo por capítulo, e levam direto ao resumo.' },
   { titulo: 'Entre um plantão e outro', apoio: 'Capítulos curtos, **o ponto exato em que você parou** guardado e as questões do tema a um toque.' },
   { titulo: 'Assista, responda, leia', apoio: 'O vídeo explica, a **questão do capítulo** confere e o resumo da Biblioteca aprofunda. Tudo na mesma página.' },
-  { titulo: 'A prova, explicada em capítulos', apoio: 'Cada vídeo nasce dos resumos do Orto Questões e **termina nas questões que caem** no TEOT e no TARO.' },
+  { titulo: 'A prova, explicada em capítulos', apoio: 'Cada vídeo nasce dos resumos do Ped Questões e **termina nas questões que caem** no TEOT e no TARO.' },
   { titulo: 'Revise o tema antes de treinar', apoio: 'Um vídeo para pegar o fio, **as questões do tema** para fixar e o resumo para fechar as lacunas.' },
 ]
 

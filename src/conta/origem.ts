@@ -8,8 +8,8 @@
  * informação que o próprio endereço do link carrega.
  *
  * Exemplos de link marcado:
- *   ortoquestoes.com.br/?utm_source=instagram&utm_medium=anuncio&utm_campaign=teot-tepot
- *   ortoquestoes.com.br/?utm_source=instagram&utm_medium=bio
+ *   pedquestoes.com.br/?utm_source=instagram&utm_medium=anuncio&utm_campaign=teot-tepot
+ *   pedquestoes.com.br/?utm_source=instagram&utm_medium=bio
  */
 
 // Fora do prefixo "pedquestoes:", que é apagado quando o visitante não tem conta.

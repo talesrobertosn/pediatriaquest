@@ -307,7 +307,7 @@
 .pe-cegos small { font-weight: 500; color: var(--texto-2); font-size: var(--meta); }
 @media (max-width: 30rem) { .pe-riscos li { grid-template-columns: 2.8rem minmax(0, 1fr) auto; gap: 0.55rem; padding: 0.5rem 0.55rem; } .pe-riscos__nivel { height: 2.3rem; font-size: 0.85rem; } .pe-riscos li > .botao { padding-inline: 0.7rem; } }
 
-/* OrtoQuestões Simulados. */
+/* Ped Questões Simulados. */
 .pe-simulados { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem 1.3rem; align-items: center; padding: clamp(1.1rem, 3vw, 1.5rem); border-radius: var(--raio-grande); color: var(--sobre-heroi); background: linear-gradient(140deg, #123f3a, #0b2a27 70%); border: 1px solid rgba(255, 227, 163, 0.25); box-shadow: var(--sombra-media); }
 .pe-simulados h2 { margin: 0.15rem 0 0.4rem; font-size: clamp(1.1rem, 2.6vw, 1.4rem); color: #fff; }
 .pe-simulados p { margin: 0; color: rgba(255, 255, 255, 0.82); }

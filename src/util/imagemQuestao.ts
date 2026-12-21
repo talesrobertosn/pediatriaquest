@@ -185,7 +185,7 @@ async function slidePergunta(q: Questao, dataTexto: string, revelar = false): Pr
   ctx.font = `700 34px ${FONTE}`
   ctx.textAlign = 'left'
   ctx.fillText(revelar ? `Gabarito: ${q.gabarito} · comentário completo no site` : 'Qual você marcaria? Gabarito no próximo slide →', MARGEM, ALTURA - 124)
-  rodape(ctx, 'ortoquestoes.com.br', '@ortoquestoes')
+  rodape(ctx, 'pedquestoes.com.br', '@pedquestoes')
   return paraBlob(tela)
 }
 
@@ -262,7 +262,7 @@ async function slideGabarito(q: Questao, conceito: string | null): Promise<Blob>
   ctx.fillStyle = branco
   ctx.font = `700 34px ${FONTE}`
   ctx.fillText('Comentário de cada alternativa no site', MARGEM, ALTURA - 124)
-  rodape(ctx, 'ortoquestoes.com.br', '@ortoquestoes')
+  rodape(ctx, 'pedquestoes.com.br', '@pedquestoes')
   return paraBlob(tela)
 }
 

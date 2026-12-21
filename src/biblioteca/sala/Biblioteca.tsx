@@ -213,7 +213,7 @@ function Salao({ dados, consulta }: { dados: IndiceBiblioteca; consulta: URLSear
       </div>
       {salaRaros}
 
-      <p className="bb-nota">Os resumos são texto autoral do OrtoQuestões a partir dos capítulos citados, com revisão técnica; as questões e os anos vêm do acervo do site. Figuras originais só aparecem quando há licença de reprodução.</p>
+      <p className="bb-nota">Os resumos são texto autoral do Ped Questões a partir dos capítulos citados, com revisão técnica; as questões e os anos vêm do acervo do site. Figuras originais só aparecem quando há licença de reprodução.</p>
       {fichaAtual && <Inspecao key={fichaAtual.id} c={fichaAtual} selo={ficha?.selo} origem={ficha?.origem} periodo={s.periodo} papel={preferencias.tema} leitura={leituras[fichaAtual.id]} fechado={fichaAtual.acesso !== 'gratis' && !premium} indice={indice}
         destaques={marcas.filter((m) => m.capitulo === fichaAtual.id && !m.marcador).length} aoFechar={() => { definirRealce(fichaAtual.id); definirFicha(null) }} />}
       {guia && <GuiaTour id="biblioteca" titulo="Como usar a Biblioteca" passos={PASSOS} aoFechar={() => definirGuia(false)} />}

@@ -725,7 +725,7 @@ export function Revisao() {
                 {provas.map((p) => (
                   <option key={p} value={p}>{rotuloProva(p)}</option>
                 ))}
-                <option value="__simulados">OrtoQuestões Simulados</option>
+                <option value="__simulados">Ped Questões Simulados</option>
               </select>
             </label>
             <label>
@@ -1191,7 +1191,7 @@ export function Revisao() {
                         <small>
                           {tema.nome} ·{" "}
                           {q.p === null
-                            ? "OrtoQuestões Simulados"
+                            ? "Ped Questões Simulados"
                             : rotuloProva(indice.provas[q.p])}{" "}
                           {q.a ?? ""}
                         </small>

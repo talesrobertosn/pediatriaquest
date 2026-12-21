@@ -41,7 +41,7 @@ export function contextoDaRota(primeiro: string | undefined, questao: QuestaoNaT
 }
 
 export interface Atalho { rotulo: string; pedido: string }
-const APP = 'Use o app Orto Questões'
+const APP = 'Use o app Ped Questões'
 
 export function atalhos(contexto: ContextoChatGPT): Atalho[] {
   if (contexto.tipo === 'questao') {
@@ -50,9 +50,9 @@ export function atalhos(contexto: ContextoChatGPT): Atalho[] {
     const lista: Atalho[] = []
     if (acertou === false) {
       const letra = marcada ? ` (marquei a ${marcada})` : ''
-      lista.push({ rotulo: 'Por que errei?', pedido: `${APP}: veja a resposta da questão ${id} com a alternativa que eu marquei${letra}. Com base no comentário do Orto Questões, me explica por que a minha está errada, qual era o raciocínio da certa e a pegadinha, e mostra uma figura.` })
+      lista.push({ rotulo: 'Por que errei?', pedido: `${APP}: veja a resposta da questão ${id} com a alternativa que eu marquei${letra}. Com base no comentário do Ped Questões, me explica por que a minha está errada, qual era o raciocínio da certa e a pegadinha, e mostra uma figura.` })
     }
-    lista.push({ rotulo: 'Explica cada alternativa', pedido: `${APP}: veja a resposta da questão ${id}. Com base no comentário do Orto Questões, explica por que cada alternativa está certa ou errada, em tópicos curtos, com uma figura.` })
+    lista.push({ rotulo: 'Explica cada alternativa', pedido: `${APP}: veja a resposta da questão ${id}. Com base no comentário do Ped Questões, explica por que cada alternativa está certa ou errada, em tópicos curtos, com uma figura.` })
     lista.push({ rotulo: 'Me dá uma parecida', pedido: `${APP}: busque 1 questão parecida com a ${id}${doTema}, do mesmo assunto. Mostra o enunciado e as alternativas e espera a minha resposta.` })
     lista.push({ rotulo: 'Resumo do tema', pedido: `${APP}: faça um resumo curto do assunto da questão ${id} (ferramenta resumo_do_tema), com o que mais cai na prova e uma figura.` })
     if (acertou !== false) lista.push({ rotulo: 'O que mais cai disso?', pedido: `${APP}: abra a questão ${id} e me diz, em 5 pontos, o que mais cai na prova sobre esse assunto.` })
@@ -62,12 +62,12 @@ export function atalhos(contexto: ContextoChatGPT): Atalho[] {
   switch (contexto.pagina) {
     case 'erros':
       return [
-        { rotulo: 'Revisar meus erros', pedido: `${APP}. Quero revisar o que eu mais erro: me pergunta o tema e traz 3 questões dele, uma de cada vez, explicando cada erro pelo comentário do Orto Questões.` },
+        { rotulo: 'Revisar meus erros', pedido: `${APP}. Quero revisar o que eu mais erro: me pergunta o tema e traz 3 questões dele, uma de cada vez, explicando cada erro pelo comentário do Ped Questões.` },
         { rotulo: 'Montar um treino curto', pedido: `${APP} para montar um treino de 5 questões. Pergunta o tema antes e corrige uma de cada vez.` },
         resumo,
       ]
     case 'revisao':
-      return [{ rotulo: 'Revisar com perguntas', pedido: `${APP}. Me faz 3 questões do tema que eu escolher, uma de cada vez, e explica cada erro pelo comentário do Orto Questões.` }, resumo]
+      return [{ rotulo: 'Revisar com perguntas', pedido: `${APP}. Me faz 3 questões do tema que eu escolher, uma de cada vez, e explica cada erro pelo comentário do Ped Questões.` }, resumo]
     case 'flashcards':
       return [{ rotulo: 'Me pergunta como flashcard', pedido: `${APP} para buscar questões do tema que eu escolher e me pergunta o ponto principal de cada uma, como flashcard.` }, resumo]
     case 'resumos':

@@ -27,7 +27,7 @@ export function CrachaPixel({ dados, foco = '', carimbo = 0, textoCarimbo = 'OK'
       <span className="cracha__balanco">
         <span className="cracha__cartao" key={carimbo}>
           <span className="cracha__furo" />
-          <span className="cracha__faixa">{assinante ? '★ ASSINANTE ★' : 'ORTO QUESTÕES'}</span>
+          <span className="cracha__faixa">{assinante ? '★ ASSINANTE ★' : 'PED QUESTÕES'}</span>
           <span className="cracha__corpo">
             <span className="cracha__foto">{iniciais(dados.nome, dados.sobrenome) || '?'}</span>
             <span className="cracha__etapa" data-campo="etapa">{etapa || <i className="cracha__vazio" />}</span>

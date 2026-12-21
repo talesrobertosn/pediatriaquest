@@ -420,7 +420,7 @@ function CartaoQuestaoExibida({
             {numero && total ? <h1 className="qz-numero">Questão {numero}<small> de {total}</small></h1> : <h1 className="qz-numero">Questão</h1>}
             {!modoProva && (questao.prova || questao.ano) && <span className="qz-origem">{inspiracao ?? [questao.prova && rotuloProva(questao.prova), questao.ano].filter(Boolean).join(' · ')}</span>}
             {questao.simulado && <span className="qz-origem qz-origem--simulado" title={questao.prova && DESCRICAO_PROVA[questao.prova] ? `${ROTULO_SIMULADOS} no padrão ${daProva(questao.prova)}: ${DESCRICAO_PROVA[questao.prova]}` : undefined}>{ROTULO_SIMULADOS}</span>}
-            {questao.gabaritoBibliografia && <span className="qz-origem" title="A banca não divulgou o gabarito desta prova. A resposta foi definida pelo Orto Questões a partir da bibliografia.">Gabarito não oficial</span>}
+            {questao.gabaritoBibliografia && <span className="qz-origem" title="A banca não divulgou o gabarito desta prova. A resposta foi definida pelo Ped Questões a partir da bibliografia.">Gabarito não oficial</span>}
             {questao.anulada && <span className="qz-chip qz-chip--alerta">Anulada</span>}
           </div>
 
@@ -491,7 +491,7 @@ function CartaoQuestaoExibida({
         )}
 
         {/* Questão inspirada numa prova específica: sem esta linha no topo (pedido do Tales, 22/10/2026);
-            a etiqueta já mostra a inspiração e a nota do pé explica o que é o OrtoQuestões Simulados. */}
+            a etiqueta já mostra a inspiração e a nota do pé explica o que é o Ped Questões Simulados. */}
         {questao.simulado && questao.prova && DESCRICAO_PROVA[questao.prova] && !inspiracao && (
           <p className="meta qz-descricao-prova">{ROTULO_SIMULADOS} no padrão <strong>{daProva(questao.prova)}</strong>, o {DESCRICAO_PROVA[questao.prova]}.</p>
         )}
@@ -776,7 +776,7 @@ function Resultado({ questao, resposta, agora = false, nome = '' }: { questao: Q
   const bibliografia = !!questao.gabaritoBibliografia
   const nota = bibliografia && (
     <small className="resultado__nota">
-      A banca não divulgou o gabarito oficial desta prova. A resposta {questao.gabarito} foi definida pelo Orto Questões a partir da bibliografia
+      A banca não divulgou o gabarito oficial desta prova. A resposta {questao.gabarito} foi definida pelo Ped Questões a partir da bibliografia
       e conta no seu desempenho e no ranking.
     </small>
   )

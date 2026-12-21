@@ -25,7 +25,7 @@ export function AvisoCookies() {
     <div className="aviso-cookies__texto">
       <h2 id="aviso-cookies-titulo">Cookies só para os nossos anúncios</h2>
       <p>
-        Eles nos contam quais anúncios trazem gente nova ao site (Meta e OpenAI), para mostrarmos o Orto Questões a quem
+        Eles nos contam quais anúncios trazem gente nova ao site (Meta e OpenAI), para mostrarmos o Ped Questões a quem
         procura. Suas respostas e seu desempenho nunca saem daqui, e o estudo funciona igual se você recusar.{' '}
         <a href={href('/termos')}>Saiba mais</a>
       </p>

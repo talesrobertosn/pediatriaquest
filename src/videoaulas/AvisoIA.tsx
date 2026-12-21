@@ -34,7 +34,7 @@ export function AvisoIA({ plural = false, classe = '' }: { plural?: boolean; cla
       <span className="va-aviso-ia__marca"><Brilho /></span>
       <p>
         <b>{plural ? 'Os vídeos são feitos com inteligência artificial.' : 'Este vídeo foi feito com inteligência artificial.'}</b>{' '}
-        O roteiro e a narração {plural ? 'são gerados' : 'foram gerados'} por IA a partir dos resumos do Orto Questões.
+        O roteiro e a narração {plural ? 'são gerados' : 'foram gerados'} por IA a partir dos resumos do Ped Questões.
         {plural ? ' Servem' : ' Serve'} de guia para revisar e treinar: estude sempre pelo livro.{' '}
         <a href={href(LINK)}>Saiba mais</a>
       </p>
