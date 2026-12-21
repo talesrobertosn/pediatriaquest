@@ -56,7 +56,7 @@ main:focus { outline: none; }
 .bloco { margin-top: 44px; }
 
 .heroi { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-.heroi img { width: 100%; height: auto; }
+
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 14px; }
 .botao { display: inline-block; padding: 12px 22px; border-radius: 999px; border: var(--contorno); background: var(--ped-cartao); color: var(--ped-texto); font-weight: 700; text-decoration: none; box-shadow: var(--sombra-2); }
 .botao.principal { background: var(--ped-marca); color: var(--ped-sobre-marca); border-color: #3B2A3A; }
@@ -116,7 +116,7 @@ main:focus { outline: none; }
 @media (max-width: 820px) {
   .nav-topo { display: none; }
   .heroi { grid-template-columns: 1fr; }
-  .heroi img { order: -1; max-width: 420px; margin: 0 auto; }
+  .heroi .turma-viva { order: -1; }
   body { padding-bottom: 68px; }
   .barra-celular { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--ped-cartao); border-top: 2px solid var(--ped-traco); padding-bottom: env(safe-area-inset-bottom); }
   .barra-celular a { display: grid; place-items: center; min-height: 60px; padding: 4px 2px; font-size: 12px; font-weight: 600; color: var(--ped-texto-2); text-decoration: none; text-align: center; }
@@ -124,3 +124,27 @@ main:focus { outline: none; }
   :root[data-tema="escuro"] .barra-celular a[aria-current="page"] { color: #12302C; }
 }
 @media (prefers-reduced-motion: reduce) { .botao:hover, .botao:active { transform: none; } }
+
+/* A Turma animada: folha de 4 quadros (parado, piscando, acenando, comemorando). */
+.personagem { display: inline-block; background-repeat: no-repeat; background-size: 400% 100%; background-position: 0% 0; flex: none; }
+.personagem.humor-vivo { animation: turma-quadros 7s steps(1, end) infinite, turma-balanco 3.4s ease-in-out infinite; }
+.personagem-gigi.humor-vivo { animation-duration: 8.5s, 4.1s; animation-delay: -2s, -1s; }
+.personagem-tata.humor-vivo { animation-duration: 9.5s, 3.7s; animation-delay: -5s, -2s; }
+.personagem.humor-acenando { background-position: 66.666% 0; animation: turma-balanco 2.4s ease-in-out infinite; }
+.personagem.humor-comemorando { background-position: 100% 0; animation: turma-pulo .9s ease-in-out infinite; }
+@keyframes turma-quadros {
+  0%, 100% { background-position: 0% 0; }
+  30% { background-position: 33.333% 0; }
+  32.5% { background-position: 0% 0; }
+  58% { background-position: 66.666% 0; }
+  70% { background-position: 0% 0; }
+  84% { background-position: 33.333% 0; }
+  86.5% { background-position: 0% 0; }
+}
+@keyframes turma-balanco { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3%); } }
+@keyframes turma-pulo { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-9%); } }
+.turma-viva { display: flex; justify-content: center; align-items: flex-end; gap: 0; }
+.turma-viva .personagem { width: 33.333% !important; height: auto !important; aspect-ratio: 1; max-width: 230px; }
+.resultado-topo { display: flex; align-items: center; gap: 12px; }
+.resultado-topo > div { flex: 1; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .personagem { animation: none !important; } }
