@@ -20,7 +20,7 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   return {historico,notas:b.notas,favoritas:b.favoritas};
 }
 
-export function Backup({dados,mapa,salvar}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>void}){
+export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>void;aberto?:boolean}){
   const [previa,conferir]=useState<Dados>();
   const [erro,falha]=useState(false);
   function baixar(){
@@ -40,7 +40,7 @@ export function Backup({dados,mapa,salvar}:{dados:Dados;mapa:Map<string,Questao>
     salvar(d=>({...acrescentar({...d,historico:previa.historico},d.historico),favoritas:[...new Set([...d.favoritas,...previa.favoritas])],notas:{...previa.notas,...d.notas}}));
     conferir(undefined);
   }
-  return <details className="bloco">
+  return <details className="bloco" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
     <p>O arquivo contém respostas confirmadas, favoritas e notas pessoais. Guarde-o em local privado. Sessões abertas e grifos ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>

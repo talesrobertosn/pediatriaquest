@@ -1,4 +1,5 @@
 import {Conquistas} from "../treino/Conquistas";
+import {AvisosConquistas} from "../treino/conquistas/AvisosConquistas";
 import {MinhaPagina} from "../treino/MinhaPagina";
 import {Cronograma} from "../treino/Cronograma";
 import {Backup} from "../treino/Backup";
@@ -75,14 +76,14 @@ export function Treinar({rota}:{rota:string[]}) {
     for(const antiga of lista.slice(30)) localStorage.removeItem("ped-sessao:"+antiga.chave);
     location.hash="#/sessao/"+chave;
   }
-  const aviso=falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>;
+  const aviso=<>{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}<AvisosConquistas dados={dados} questoes={questoes}/></>;
   if(atual && selecao.length && selecao.length===atual.ids.length) return <>{aviso}
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
       registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
       sair={()=>{location.hash="#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
   </>;
-  if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar}/></>;
+  if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;
