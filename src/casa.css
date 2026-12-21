@@ -126,3 +126,10 @@ main{padding:20px 16px}
 [data-pausa=false] .paisagem{animation:abrir .45s ease-out}
 
 :root[data-tema=escuro] .barra-celular a[aria-current=page]{color:var(--ped-marca-forte)}
+
+/* Enquadramento do quintal aprovado, com espaço para a cabana e a cadeira. */
+.passeio[data-lugar=quintal]{width:100%;height:auto;aspect-ratio:3/1;min-height:112px}
+.passeio[data-lugar=quintal] .caminhante{width:16%;bottom:11%}
+.passeio[data-lugar=quintal] [data-quem=gigi]{width:18%;bottom:13%}
+.passeio[data-lugar=quintal] [data-quem=tata]{width:17%;bottom:9%}
+.passeio[data-lugar=quintal] [data-quem=tata]::before{bottom:6%}

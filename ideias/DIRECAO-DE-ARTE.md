@@ -23,3 +23,9 @@ Creme #FFF8EE · Água-marinha #2BB3A3 · Amarelo #FFD24D · Pêssego #FF9F7A ·
 O OrtoQuestões é o padrão de funcionamento do Ped Questões. Quando houver dúvida, consulte a mesma tela e seus componentes no OrtoQuestões, inclusive na página inicial. Reaproveite a interação, a ordem de leitura e os estados de primeira visita e de retorno. Só mostre resultados, metas e questões que existam no Ped. Preserve as regras de acesso, privacidade e revisão clínica.
 
 Gigi é a mascote principal. A Gigi dentro do Q identifica o aplicativo. A Gigi com o livro e o nome em letras arredondadas assina o cabeçalho. Os ambientes e objetos ilustrados orientam a navegação. As figuras podem circular pelos espaços reservados da página e devem respeitar a pausa e a preferência por menos movimento. Mantenha as áreas de leitura e os controles livres.
+
+## Estilo aprovado para os cenários
+
+A opção 3, animação clássica 2D, é a referência para as próximas ilustrações. Consulte o [quintal de dia](../src/arte/casa/quintal-dia.webp), o [quintal à noite](../src/arte/casa/quintal-noite.webp) e o quarto original. Desenhe os ambientes com perspectiva, contornos finos e pinceladas visíveis. Preserve as proporções e os rostos aprovados da turma.
+
+Escolha uma fonte de luz para cada cena. No quintal, a sombra da árvore atravessa as lajotas. À noite, a luz da cabana alcança a ambulância de brinquedo. Mantenha o enquadramento e a posição dos objetos ao mudar de horário. Dê a cada ambiente detalhes que contem uma história, como a meia esquecida de Pepê ou o desenho de Gigi no muro. Deixe o chão livre para a turma circular.

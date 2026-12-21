@@ -7,7 +7,7 @@ const lugares = {
   resumos: "Ateliê de resumos",
   treinar: "Sala de aula", cronograma: "Estufa", desempenho: "Observatório",
   biblioteca: "Biblioteca da turma",
-  varanda: "Varanda da casa na árvore",
+  quintal: "Quintal da Gigi",
   calculadoras: "Consultório de brinquedo"
 };
 const movimentos = {
@@ -39,14 +39,15 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     const pista = ator.parentElement!;
     let timer: number;
     let viagem: Animation | undefined;
-    const inicio = rodape ? 12 : 20 + faixa * 30;
-    if (!ator.style.left) ator.style.left = inicio + "%";
+    const quintal = pista.dataset.lugar === "quintal" && !rodape;
+    const inicio = rodape ? 12 : quintal ? 33 + faixa * 19 : 20 + faixa * 30;
+    if (!ator.style.left || pausa) ator.style.left = inicio + "%";
     andar(false);
     if (!visivel || pausa) return;
     function partir(alvo?: number) {
       const x = parseFloat(ator.style.left);
       const lado = x > inicio ? -1 : 1;
-      const margem = 3 + Math.random() * 5;
+      const margem = quintal ? 1 + Math.random() * 2 : 3 + Math.random() * 5;
       const fim = alvo ?? (rodape ? (x < 50 ? 60 + Math.random() * 32 : 8 + Math.random() * 32) : inicio + lado * margem);
       const duracao = Math.max(400, Math.abs(fim - x) * pista.clientWidth * 10 / velocidades[quem]);
       virar(fim < x);
@@ -91,13 +92,13 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
   const [alvo, chamar] = useState<{ x: number; quem: Quem; pagina: string }>();
   const lugar = rota === "treinar" || rota === "cronograma" || rota === "desempenho" || rota === "resumos" ? rota :
     ["calculadoras", "emergencia", "vacinas"].includes(rota) ? "calculadoras" :
-    rota === "creditos" ? "biblioteca" : "varanda";
+    rota === "creditos" ? "biblioteca" : "quintal";
   const { escuro } = useTurma();
   const fundo = fundos[`../arte/casa/${lugar}-${escuro ? "noite" : "dia"}.webp`];
   const destino = alvo?.quem === guia && alvo.pagina === rota ? alvo : undefined;
   // O convidado ocupa a faixa mais próxima ao toque. Os outros dois cedem passagem.
   const fila = amigos.filter(a => a !== guia);
-  const faixaGuia = destino ? Math.round((destino.x - 20) / 30) : amigos.indexOf(guia);
+  const faixaGuia = destino ? Math.max(0, Math.min(2, Math.round((destino.x - 20) / 30))) : amigos.indexOf(guia);
   fila.splice(faixaGuia, 0, guia);
   return <div className={rodape ? "beirada" : "passeio"} data-lugar={lugar}
     role="group" aria-label={rodape ? "Passeio no rodapé" : lugares[lugar]}>
@@ -107,7 +108,8 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
         onClick={e => {
           const caixa = e.currentTarget.getBoundingClientRect();
           const x = e.detail ? (e.clientX - caixa.left) * 100 / caixa.width : 50;
-          chamar({ x: Math.max(10, Math.min(90, x)), quem: guia, pagina: rota });
+          const limite = lugar === "quintal" ? 27 : 10;
+          chamar({ x: Math.max(limite, Math.min(100 - limite, x)), quem: guia, pagina: rota });
         }} />}
     </>}
     {(rodape ? [guia] : fila).map((quem, i) =>
