@@ -113,7 +113,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = ["", "treinar", "sessao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conquistas", "resumos", "calculadoras", "emergencia", "vacinas", "sobre", "creditos", "menu"];
+  "minha-pagina", "conta", "conquistas", "resumos", "calculadoras", "emergencia", "vacinas", "sobre", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {
