@@ -1,6 +1,7 @@
 import {criarAncora,type TrechoAncora,type Ancora} from "./ancoras";
 
-export type Marca={id:string;ancora:Ancora;cor:string;nota:string};
+/** Grifo ou nota. Os campos opcionais foram acrescentados depois: grifos antigos continuam válidos. */
+export type Marca={id:string;ancora:Ancora;cor:string;nota:string;favorita?:boolean;marcador?:boolean;criadaEm?:number};
 export const cores=["amarelo","verde","azul","rosa","lilas"];
 export type Bloco={id:string;texto:string;nivel:number};
 export function separar(texto:string){
@@ -28,17 +29,17 @@ export function mapear(el:HTMLElement){
   const blocos=new Map([...el.querySelectorAll<HTMLElement>("[data-bloco]")].map(b=>[b.dataset.bloco!,b]));
   const textos=new Map([...blocos].map(([k,b])=>[k,b.textContent??""]));
   const ordem=[...textos.keys()];
+  const ponta=(no:Node,n:number)=>{
+    const b=(no instanceof Element?no:no.parentElement)?.closest<HTMLElement>("[data-bloco]");
+    if(!b||!el.contains(b))return null;
+    const antes=document.createRange();
+    antes.selectNodeContents(b);antes.setEnd(no,n);
+    return {bloco:b.dataset.bloco!,offset:antes.toString().length};
+  };
   function selecionar(capitulo:string){
     const s=window.getSelection();
     if(!s?.rangeCount||s.isCollapsed)return null;
     const r=s.getRangeAt(0);
-    const ponta=(no:Node,n:number)=>{
-      const b=(no instanceof Element?no:no.parentElement)?.closest<HTMLElement>("[data-bloco]");
-      if(!b||!el.contains(b))return null;
-      const antes=document.createRange();
-      antes.selectNodeContents(b);antes.setEnd(no,n);
-      return {bloco:b.dataset.bloco!,offset:antes.toString().length};
-    };
     const a=ponta(r.startContainer,r.startOffset),b=ponta(r.endContainer,r.endOffset);
     return a&&b?criarAncora(capitulo,1,ordem,textos,a,b):null;
   }
@@ -54,7 +55,7 @@ export function mapear(el:HTMLElement){
       pos=ate;
     }
   }
-  return {blocos,textos,ordem,selecionar,faixa};
+  return {blocos,textos,ordem,selecionar,faixa,ponta};
 }
 export type Mapa=ReturnType<typeof mapear>;
 export function pintar(nome:string,ranges:(Range|undefined)[]){
