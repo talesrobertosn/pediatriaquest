@@ -33,7 +33,7 @@ if (!conferir) mkdirSync(DESTINO, { recursive: true });
 
 function gravar(nome, conteudo) {
   const caminho = join(DESTINO, nome);
-  const atual = existsSync(caminho) ? readFileSync(caminho, "utf8") : "";
+  const atual = existsSync(caminho) ? readFileSync(caminho, "utf8").replace(/\r\n/g, "\n") : ""; // o git no Windows pode trocar o fim de linha
   if (atual === conteudo) return;
   if (conferir) desatualizados.push(nome);
   else { writeFileSync(caminho, conteudo); gravados++; }
