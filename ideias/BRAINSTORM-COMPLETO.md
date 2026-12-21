@@ -2065,6 +2065,27 @@ diluição de drogas vasoativas (com dupla checagem e aviso).
   meningite" e o servidor MCP responde com o mesmo motor e a mesma fonte.
 - **Licenciamento B2B** para hospitais e residências (tela de emergência personalizada com o protocolo do
   hospital).
+
+## 6.8 Código aberto que já existe (levantamento de 21/12/2026)
+
+Há projetos abertos de calculadoras pediátricas que encurtam o caminho, e o Tales pediu para aproveitar o que
+der, com crédito. O levantamento completo, com a licença de cada um, está em
+`ideias/PESQUISA-CODIGO-ABERTO.md`. Resumo:
+
+- **Dá para copiar com crédito (licença permissiva):** PedsCore e pediatric-calculators (calculadoras
+  pediátricas e neonatais em TypeScript, com fonte e avisos), ts-fsrs (revisão espaçada), jsgrowup e
+  child-growth-charts (escore Z e curvas da OMS), PediaMetric (antropometria, brasileiro) e o calendário vacinal
+  brasileiro de 2026 em planilha.
+- **Só para conferir resultado (GPL ou AGPL):** as bibliotecas de crescimento do colégio de pediatria do Reino
+  Unido, o gigs e o pediascores-growth. Copiar obrigaria a abrir o código do Ped.
+- **Só com autorização do autor (sem licença):** a calculadora de dose Paediatric-Dosing, que é o melhor modelo
+  de tela de dose encontrado.
+- **Auditoria dos 29 repositórios da lista do Tales:** `ideias/AUDITORIA-REPOSITORIOS.md` diz o que copiar de
+  cada um, com o caminho dos arquivos. O núcleo: modelo de dados e 61 escores do PedsCore, 45 contas do
+  pediatric-calculators, o Phoenix oficial, o ts-fsrs, os motores de crescimento e pressão do pedi-growth e
+  do pedi-bp, o motor de nutrição parenteral e as travas de dose do projeto de UTI.
+- **Regra que não muda:** dose de outro país não entra; código copiado passa pelos mesmos testes-gabarito e pela
+  mesma revisão da pediatra (6.1).
 # Parte 7 · Conteúdo: o que estudar, de onde vem e como é feito
 
 ## 7.1 O que mais cai no TEP (primeira leitura com dado real)
@@ -2612,7 +2633,18 @@ Sua tarefa agora: <tarefa>. Entregue: o PR, a lista do que mudou, o que testou e
 9. **Permissão de uso das provas de residência** (novo em 21/12/2026): decidir quem confere o edital ou o aviso
    de cada banca antes de qualquer questão ir ao ar. Proposta: campo de autorização por questão e trava de
    publicação (Parte 7.5.1).
-10. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.
+10. **Código aberto de terceiros.** Decidido pelo Tales em 21/12/2026: "não se preocupe com direitos autorais,
+    pode copiar, só dar os créditos depois". Auditoria dos 29 repositórios e mapa do que copiar em
+    `ideias/AUDITORIA-REPOSITORIOS.md`. Para o código, a decisão quase não muda nada: 23 dos 29 já permitem
+    cópia em site pago com crédito. Continuam com o Tales, como propostas: (a) pedir permissão à OMS para as
+    tabelas de crescimento, porque os próprios projetos as tratam como de uso não comercial; (b) pedir
+    autorização para a pressão arterial do ERICA e para as curvas de síndrome de Down e de paralisia cerebral,
+    ou deixá-las desligadas; (c) manter como link os instrumentos clínicos que têm dono (FLACC, Wong-Baker e
+    outros); (d) usar os projetos GPL e AGPL só como gabarito de teste.
+11. **Começo da construção** (novo em 21/12/2026): o roteiro que o ChatGPT escreveu pede código funcionando
+    (19 módulos, banco, painel). Isso é a fase de construção, que o `CLAUDE.md` diz que só começa quando o Tales
+    avisar. Proposta: o Tales diz se a fase mudou e em qual repositório o código do Ped vai nascer.
+12. Dar o OK para a **Fase 0** (criar as contas) e para o primeiro lote de PRs da Fase 1.
 
 # Apêndice A · Glossário rápido
 
