@@ -1,0 +1,40 @@
+.hd-vapor-estacao {
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: var(--vapor) 0 0 / 1600% 100% no-repeat;
+  animation: hd-vapor-estacao-quadros 4.8s steps(16, jump-none) infinite;
+  opacity: .72;
+}
+.hd-vapor-estacao--sino { opacity: .94; animation-iteration-count: 1; }
+@keyframes hd-vapor-estacao-quadros {
+  from { background-position-x: 0%; }
+  to { background-position-x: 100%; }
+}
+.hd-sino-estacao {
+  pointer-events: auto; background: transparent; border: 0; padding: 0; cursor: pointer;
+}
+.hd-sino-estacao:focus-visible { outline: 2px solid #ffe3a3; outline-offset: 2px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .hd-vapor-estacao { animation: none; display: none; }
+}
+.hd-fumaca-estacao {
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: var(--fumaca) 0 0 / 2000% 100% no-repeat;
+  animation: hd-fumaca-estacao-quadros 5s steps(20, jump-none) infinite;
+}
+.hd-chuva-estacao {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--chuva), var(--chuva);
+  background-size: 100% 78%, 67% 70%;
+  background-position: 0 0, 30% 0;
+  opacity: .78;
+}
+.hd-chuva-estacao--caindo { animation: hd-chuva-estacao .57s linear infinite; }
+@keyframes hd-chuva-estacao {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 354.545%, 203.03% 233.333%; }
+}
+@keyframes hd-fumaca-estacao-quadros { to { background-position-x: 100%; } }

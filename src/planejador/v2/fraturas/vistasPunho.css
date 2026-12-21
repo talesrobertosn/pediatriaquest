@@ -1,0 +1,21 @@
+.v-par-punho {
+  background: #f1f8f7;
+  border: 1px solid #c4deda;
+  color: #174d47;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.v-par-punho .v-par-topo, .v-par-punho .v-par-ordem { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+.v-par-punho button { background: white; color: #075d55; font: inherit; font-weight: 650; border: 1px solid #91bcb5; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.v-par-punho button:hover, .v-par-punho button[aria-pressed=true] { background: #dbeeea; }
+.v-par-punho summary { cursor: pointer; margin-top: 3px; }
+.v-par-punho details[open] summary { margin-bottom: 8px; }
+.v-par-punho label { display: block; margin-top: 8px; }
+.v-par-punho input { width: 100%; accent-color: #08665d; }
+.v-aviso-toque.v-destino-errado { background: #703500; border-color: #ffd299; color: white; }
+@media (max-width: 860px) {
+  .v-par-punho button, .v-par-punho summary { min-height: 44px; }
+  .v-par-punho summary { line-height: 44px; }
+}

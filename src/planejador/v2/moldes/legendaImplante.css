@@ -1,0 +1,24 @@
+.imp-legenda {
+  position: absolute;
+  left: 12px;
+  top: 62px;
+  z-index: 2;
+  max-width: min(235px, 48%);
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  color: #fff;
+  background: rgba(16, 22, 25, .9);
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.imp-regua { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.imp-regua i { display: block; flex: none; height: 8px; border: 2px solid currentColor; border-top: none; }
+.v-sem-implante .imp-legenda, .v-so-rx .imp-legenda { display: none; }
+@media (max-width: 860px) {
+  .imp-legenda { top: 64px; padding: 4px 6px; font-size: 11.5px; gap: 1px; }
+  .v-visor:has(.v-borda-aviso) .imp-legenda { top: 88px; }
+}

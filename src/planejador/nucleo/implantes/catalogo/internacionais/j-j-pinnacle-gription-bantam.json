@@ -1,0 +1,41 @@
+{
+  "fabricante": "J&J DePuy Synthes",
+  "nome": "PINNACLE GRIPTION BANTAM",
+  "tipo": "cúpula",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3APINNACLE+AND+company_name%3ADEPUY+AND+device_description%3ASHELL&limit=1000",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "Diâmetro externo declarado como OD na descrição UDI. Confira o inserto no catálogo da versão selecionada.",
+  "tamanhos": [
+    {
+      "codigo": "1217-30-038",
+      "udi": "10603295009917",
+      "tamanho": "38",
+      "diametroExternoMm": 38
+    },
+    {
+      "codigo": "1217-30-040",
+      "udi": "10603295009924",
+      "tamanho": "40",
+      "diametroExternoMm": 40
+    },
+    {
+      "codigo": "1217-30-042",
+      "udi": "10603295009931",
+      "tamanho": "42",
+      "diametroExternoMm": 42
+    },
+    {
+      "codigo": "1217-30-044",
+      "udi": "10603295009948",
+      "tamanho": "44",
+      "diametroExternoMm": 44
+    },
+    {
+      "codigo": "1217-30-046",
+      "udi": "10603295009955",
+      "tamanho": "46",
+      "diametroExternoMm": 46
+    }
+  ]
+}

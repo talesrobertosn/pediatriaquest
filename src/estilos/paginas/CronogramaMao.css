@@ -1,0 +1,54 @@
+/* Cronograma de Cirurgia da Mão (27/10/2026; atlas unificado em 01/11/2026). O painel e o formulário usam as peças do
+   cronograma de ortopedia (cr--torre em CronogramaTorre.css): cartões de raio 20, controles de raio 12, pílulas, bordas
+   finas e sombras macias. Aqui fica só o que é da mão: o formulário curto, as prioridades e o "como funciona". */
+.cm .numerico { font-variant-numeric: tabular-nums; }
+.cm-cartao { padding: var(--e-5); border: 1px solid var(--traco); border-radius: 20px; background: var(--superficie); box-shadow: var(--cr-cartao-sombra, var(--sombra-1)); }
+.cm-cartao h1 { margin: 0 0 var(--e-2); font-family: var(--fonte-marca); letter-spacing: -0.02em; }
+
+/* O formulário: a cena da oficina no topo (pe-heroi--torre) e o cartão com os campos. */
+.cm-form .pe-heroi h1 { font-family: var(--fonte-marca); font-size: clamp(1.75rem, 4.6vw, 2.6rem); letter-spacing: -0.02em; text-wrap: balance; color: #fff; }
+.cm-form .pe-heroi p:not(.tr-heroi__selo) { color: rgba(255, 255, 255, 0.84); }
+.cm-form .pe-form { gap: var(--e-5); }
+.cm-campo { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cm-campo legend { margin-bottom: var(--e-1); padding: 0; }
+.cm-form .campo .entrada[type="date"] { max-width: 16rem; }
+.cm-form .tr-pilula { min-height: 44px; min-width: 44px; justify-content: center; }
+.cm-form.cm-form .tr-pilula, .cm-form.cm-form .pe-intensidade { border-radius: 12px; }
+.cm-form .pe-intensidade[aria-checked="true"] { box-shadow: 0 0 0 1px var(--verdete) !important; }
+.cm-form .pe-form__navegacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--e-3); }
+.cm-nota { margin: 0; }
+@media (max-width: 40rem) { .cm-form .pe-form__navegacao .botao--principal { flex: 1 1 100%; } }
+
+/* Prioridades agora: lista plana com linhas; o "Treinar" como os botões de ação das listas do dia. */
+.cm-prioridades { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: pr; }
+.cm-prioridades li { counter-increment: pr; display: grid; grid-template-columns: 1.8rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; padding: 0.6rem 0; border-bottom: 1px solid color-mix(in srgb, var(--traco) 60%, transparent); }
+.cm-prioridades li::before { content: counter(pr) "º"; color: var(--texto-2); font-weight: 800; font-size: var(--meta); }
+.cm-prioridades__nome { display: grid; gap: 0.1rem; min-width: 0; }
+.cm-prioridades__nome small { color: var(--texto-2); font-size: var(--meta); }
+.cm-treinar { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0 0.9rem; border: 1.5px solid var(--verdete); border-radius: 10px; background: transparent; color: var(--verdete); font: inherit; font-weight: 700; cursor: pointer; }
+.cm-treinar:hover { border-color: var(--verdete); background: var(--verdete-veu); }
+.cm-treinar:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.cm-link { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; margin-top: var(--e-2); color: var(--verdete); font-weight: 700; }
+.cm-como { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; line-height: 1.55; color: var(--texto-2); }
+.cm-como b { color: var(--texto); }
+.cm-apagar { min-height: 44px; border: 0; background: none; color: var(--texto-2); font: inherit; text-decoration: underline; cursor: pointer; }
+.cr-rodape .cm-apagar { margin-left: auto; }
+.cm > .cp-recolhidos { margin-top: var(--e-4); }
+.cm > .cr-rodape { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
+/* No celular o texto do convite passa por cima da oficina: o véu fica mais firme para a leitura. */
+@media (max-width: 40rem) { .cm-form .pe-heroi--torre .ct-cena::after { background: linear-gradient(90deg, rgba(8, 12, 16, 0.9), rgba(8, 12, 16, 0.74)); } }
+
+/* O tamanho do plano (06/11/2026): quantas questões o plano cobre e o que seria preciso por dia para fazer todas. */
+.cm-tamanho { display: grid; gap: 10px; }
+.cm-tamanho__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 16px; }
+.cm-tamanho__topo h2 { margin: 2px 0 0; font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.25; }
+.cm-tamanho__topo h2 .numerico { color: var(--verdete); }
+.cm-tamanho__acervo { margin: 0; color: var(--texto-2); font-size: var(--corpo-menor, 15px); }
+.cm-tamanho__barra { height: 10px; border-radius: 99px; background: var(--superficie-2); overflow: hidden; }
+.cm-tamanho__barra span { display: block; height: 100%; min-width: 4px; border-radius: inherit; background: linear-gradient(90deg, var(--verdete), var(--ouro)); }
+.cm-tamanho > .texto-2 { margin: 0; }
+.cm-tamanho__aviso, .cm-tamanho__ok { margin: 0; padding: 12px 14px; border-radius: 12px; line-height: 1.5; font-size: var(--corpo-menor, 15px); }
+.cm-tamanho__aviso { background: var(--ouro-veu); border: 1px solid color-mix(in srgb, var(--ouro) 40%, transparent); }
+.cm-tamanho__ok { background: var(--verdete-veu); }
+.cm-tamanho .botao-link { display: inline; margin-left: 4px; padding: 0; border: 0; background: none; color: var(--verdete); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.cm-tamanho .botao-link:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }

@@ -1,0 +1,57 @@
+// Com npm run dev:planejador ativo, rode node scripts/planejador/testar_inicio_guia.mjs [URL do app].
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+
+const base = process.argv[2] ?? 'http://localhost:5212/planejamento-cirurgico/app/'
+const nav = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : { channel: process.env.CANAL ?? 'chrome' })
+try {
+  const p = await nav.newPage()
+  p.setDefaultTimeout(90000)
+  p.on('pageerror', console.error)
+  const busca = p.getByRole('combobox', { name: /Buscar medida/ })
+  const topo = () => p.locator('.v-marca').first().evaluate((el) => el.getBoundingClientRect().top)
+  for (const width of [1440, 375]) {
+    await p.setViewportSize({ width, height: 844 })
+    await p.goto(base)
+    await busca.waitFor()
+    await p.evaluate(() => document.fonts.ready)
+    const antes = await topo()
+    await p.keyboard.press('/')
+    await p.keyboard.type('Pauwels')
+    await p.locator('.v-busca-item').first().waitFor()
+    assert.equal(await topo(), antes, 'A busca com resultado deslocou a página')
+    await busca.fill('xyzabc')
+    const todos = p.getByRole('button', { name: /Ver todos os \d+ casos/ })
+    await todos.waitFor()
+    assert.match(await p.locator('.v-busca-vazio').innerText(), /Weber, Cobb ou offset/)
+    assert.equal(await topo(), antes, 'A busca sem resultado deslocou a página')
+    const total = Number((await todos.innerText()).match(/\d+/)[0])
+    if (width === 1440) await todos.click()
+    else await p.keyboard.press('Enter')
+    await p.locator('.v-galeria-sec:focus').waitFor()
+    assert.equal(await p.locator('.v-galeria .v-caso').count(), total)
+    assert.equal(await busca.inputValue(), '')
+    console.log(width, 'px,', total, 'casos, topo em', antes)
+  }
+  await p.setViewportSize({ width: 1440, height: 844 })
+  const faixa = p.locator('.tu-primeira')
+  const ajuda = p.getByRole('button', { name: 'Como marcar (T)' })
+  await p.goto(base + '#/quadril?caso=pelve-1')
+  await faixa.waitFor()
+  await p.locator('.v-passo:not(.ativo)').first().click()
+  await faixa.waitFor({ state: 'detached' })
+  await p.reload()
+  await ajuda.waitFor()
+  assert.equal(await faixa.count(), 0)
+  await p.goto(base + '#/joelho')
+  await faixa.waitFor()
+  await faixa.getByRole('button', { name: 'Agora não' }).click()
+  await p.reload()
+  await ajuda.waitFor()
+  assert.equal(await faixa.count(), 0)
+  await ajuda.click()
+  await p.getByRole('button', { name: 'Fechar o tutorial (Esc)' }).waitFor()
+  console.log('Primeira visita por módulo, fechamento e reabertura pelo cabeçalho conferidos.')
+} finally {
+  await nav.close()
+}

@@ -1,0 +1,337 @@
+.bancada { display: grid; grid-template-rows: 52px 1fr; height: 100vh; }
+.bancada { grid-template-columns: minmax(0, 1fr); }
+.bancada .topo { grid-column: 1; min-width: 0; }
+/* com nove abas a barra passa de 1440 px: as abas rolam em vez de alargar a página */
+.bancada .abas { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.bancada .aba { flex: none; white-space: nowrap; }
+.modulo { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; }
+.modulo svg { width: 100%; height: 100%; background: #050807; touch-action: none; user-select: none; }
+.modulo aside { overflow-y: auto; background: var(--superficie); border-left: 1px solid var(--traco); padding: 4px 14px 20px; }
+.modulo aside section { padding: 12px 0; border-bottom: 1px solid var(--traco); }
+.modulo aside h3 { margin: 10px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-2); }
+.linha { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 4px 0; font-size: 13px; }
+.linha span { color: var(--texto-2); }
+.linha b { font-variant-numeric: tabular-nums; }
+.linha small { grid-column: 1 / 3; color: var(--texto-2); font-size: 11px; text-align: right; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.campo { display: flex; flex-direction: row; align-items: center; gap: 8px; font-size: 12px; color: var(--texto-2); margin: 6px 0; }
+.campo input[type=number] { width: 64px; background: var(--superficie-2); color: var(--texto); border: 1px solid var(--traco); border-radius: 6px; padding: 4px 6px; }
+.campo input[type=range] { flex: 1; accent-color: var(--verdete-claro); }
+.nota { font-size: 11.5px; color: var(--texto-2); line-height: 1.45; margin: 6px 0; }
+.aviso { font-size: 12px; color: var(--aviso); margin: 6px 0; }
+.bom { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.bom li { padding: 3px 0; } .bom span { color: var(--ouro); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.osso circle, .osso polygon, polygon.osso { fill: #c9cdc8; fill-opacity: .16; stroke: #c9cdc8; stroke-opacity: .5; stroke-width: 1.2; }
+.eixo { stroke: var(--erro); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.eixo-f { stroke: var(--verdete-claro); stroke-width: 1.2; }
+.corte { stroke: var(--ouro); stroke-width: 2.2; }
+.miniaci { stroke: var(--acerto); stroke-width: 1.6; }
+.miniaci.fino { stroke-width: 1; stroke-dasharray: 3 3; }
+.osteotomia { stroke: var(--erro); stroke-width: 2; }
+.alvo { fill: var(--acerto); } .novo { fill: none; stroke: var(--acerto); stroke-width: 2; }
+.alca { cursor: grab; } .alca:active { cursor: grabbing; }
+.rot { fill: var(--texto); font-size: 11px; paint-order: stroke; stroke: #000; stroke-width: 3px; }
+.rot.mini { font-size: 9px; }
+.frag { fill: #e8d9a8; fill-opacity: .28; stroke: var(--ouro); stroke-width: 1.4; }
+.frag.dep { fill: #f0a07a; fill-opacity: .3; stroke: var(--erro); }
+.vazio { fill: #000; stroke: none; }
+.ref { stroke: var(--verdete-claro); stroke-width: 1; stroke-dasharray: 5 4; }
+.placa { fill: #9aa7b0; fill-opacity: .55; stroke: #dfe6ea; stroke-width: 1; }
+.parafuso { stroke: #dfe6ea; stroke-width: 3.5; stroke-linecap: round; }
+.parafuso.esponjoso { stroke-width: 5; }
+.vistas { display: grid; grid-template-columns: minmax(180px, 32%) 1fr; min-height: 0; gap: 1px; background: var(--traco); }
+/* legendas: tamanho de tela fixo vem de posicionarRotulos (ui.tsx); a miniatura pequena demais as esconde */
+svg[data-sem-rotulos] text.rot { display: none; }
+svg text.rot[data-sem-lugar] { display: none; }
+.rot-guia { stroke: #f6eedb; opacity: .9; stroke-linecap: round; }
+.rot-guia[data-oculta], svg[data-sem-rotulos] .rot-guia { display: none; }
+/* nome da vista: o curto quando a vista é estreita (nunca "Radiografia i…") */
+.vista-pinca { container-type: inline-size; }
+.nome-vista .nv-curto { display: none; }
+@container (max-width: 200px) { .nome-vista .nv-longo { display: none; } .nome-vista .nv-curto { display: inline; } }
+/* legendas que não couberam perto do ponto: a vista avisa que estão no painel */
+.vista-pinca:has(> svg[data-ocultas])::after { content: "+ legendas no painel"; position: absolute; left: 6px; bottom: 6px; z-index: 2; pointer-events: none;
+  font-size: 12px; font-weight: 600; line-height: 1.2; padding: 3px 8px; border-radius: 999px; background: rgba(5, 8, 7, .85); color: var(--ouro, #f4cf7c); border: 1px solid rgba(244, 207, 124, .5); }
+.legendas-imagem { margin-top: 10px; font-size: 13px; }
+.legendas-imagem summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.legendas-imagem ul { margin: 4px 0 0; padding-left: 18px; }
+.legendas-imagem li { overflow-wrap: anywhere; }
+.vistas svg.ampliada circle[r="4.5"] { r: 1.8; }
+.vistas svg.ampliada circle[r="9"] { r: 4; }
+.vistas svg.ampliada line { vector-effect: non-scaling-stroke; }
+.vistas svg.ampliada polygon, .vistas svg.ampliada circle { vector-effect: non-scaling-stroke; }
+.bancada { overflow: hidden; }
+.modulo { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+.vistas { grid-template-rows: minmax(0, 1fr); height: 100%; overflow: hidden; }
+.vistas svg { display: block; min-width: 0; min-height: 0; }
+.anatomica { fill: none; stroke: var(--texto-2); stroke-width: 1; stroke-dasharray: 4 3; }
+.articular { stroke: var(--ouro); stroke-width: 1; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+.vistas image { image-rendering: auto; }
+.tela3d { position: relative; min-height: 0; overflow: hidden; background: #050807; }
+.tela3d canvas { display: block; }
+.carregando { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texto-2); margin: 0; }
+.campo-sel { width: 100%; margin: 4px 0 8px; padding: 6px 8px; background: #0e1514; color: var(--texto); border: 1px solid #2b3a37; border-radius: 6px; }
+.regua { stroke: #7fd3ff; stroke-width: 2; stroke-dasharray: 4 3; }
+.novo-art { stroke: var(--erro) !important; }
+.placa { fill: #9aa7b0; stroke: #1b2422; stroke-width: 1; opacity: .9; }
+.parafuso { stroke: #dfe6ea; stroke-width: 3; stroke-linecap: round; }
+.parafuso.jangada { stroke: #f4cf7c; }
+.barras { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; margin: 6px 0; }
+.barras th { color: var(--texto-2); font-weight: 500; text-align: right; padding: 3px 4px; }
+.barras td { text-align: right; padding: 3px 4px; border-top: 1px solid var(--traco); }
+.barras th:first-child, .barras td:first-child { text-align: left; }
+.barras i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.placa.metal { fill-opacity: 1; stroke: #2a3236; stroke-width: .8; }
+.parafuso-svg:not(.molde) polygon { stroke: #2a3236; stroke-width: .5; stroke-linejoin: round; }
+.parafuso-svg:not(.molde) .rosca-cabeca { stroke: #3a444a; stroke-width: .6; }
+.componentes-atj .comp-metal { fill: url(#grad-atj); stroke: #262e33; stroke-width: .6; stroke-linejoin: round; }
+.componentes-atj .comp-poli { fill: #ece6d6; fill-opacity: .85; stroke: #8f887a; stroke-width: .5; }
+.cunha { fill: rgba(244,207,124,.28); stroke: var(--ouro); stroke-width: .6; stroke-dasharray: 2 1.5; }
+/* ossos sintéticos com aparência radiográfica (OssoRx.tsx): a cor vem do filtro, o preenchimento só dá a silhueta */
+.osso-rx { fill: #fff; stroke: none; }
+.frag.sobre-rx { fill-opacity: .08; stroke-width: 1.1; }
+/* na bancada a aba ativa já diz o módulo: o nome repetido ao lado da marca sai abaixo de 1680 px.
+   Com as abas agrupadas por região (no máximo 5), o selo educacional cabe numa linha só. */
+@media (max-width: 1680px) {
+  .bancada .marca-sp-modulo { display: none; }
+  .bancada .topo .selo { white-space: nowrap; letter-spacing: .04em; }
+}
+
+/* Exportação: botões discretos no topo do painel lateral e relatório por módulo */
+.barra-exportar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0 6px; border-bottom: 1px solid var(--traco); }
+.barra-exportar button { font-size: 12px; padding: 4px 10px; }
+.barra-exportar small { flex-basis: 100%; font-size: 11px; color: var(--texto-2); overflow-wrap: anywhere; }
+.relatorio-modulo figure img { max-height: 440px; }
+.relatorio-modulo table { margin-bottom: 8px; }
+.relatorio-modulo th[colspan] { color: #14655e; font-size: 12px; }
+.relatorio-modulo .rel-valor { font-weight: 600; white-space: nowrap; }
+.relatorio-modulo td.relatorio-nota { font-size: 11.5px; }
+.relatorio-modulo .aviso-rel { color: #8a3b2b; font-size: 13px; }
+@media print {
+  body.relatorio-modulo-aberto > #raiz { display: none !important; }
+  body.relatorio-modulo-aberto { background: #fff !important; }
+  .relatorio-modulo-fundo { position: static; background: none; padding: 0; overflow: visible; }
+  .relatorio.relatorio-modulo { font-size: 11px; line-height: 1.4; max-width: none; padding: 0; border-radius: 0; }
+  .relatorio.relatorio-modulo header { gap: 8px; padding-bottom: 8px; }
+  .relatorio.relatorio-modulo h2 { margin: 12px 0 4px; }
+  .relatorio.relatorio-modulo figure { margin-top: 10px; }
+  .relatorio.relatorio-modulo figure img { max-height: 95mm; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+  .relatorio.relatorio-modulo th, .relatorio.relatorio-modulo td { padding: 3px 6px; }
+  .relatorio.relatorio-modulo section { break-inside: auto; }
+  .relatorio.relatorio-modulo table { break-inside: avoid; margin-bottom: 4px; }
+  .relatorio.relatorio-modulo td.relatorio-nota { font-size: 10px; }
+}
+
+/* siglas explicadas no mouse, no toque (foco) e no teclado */
+abbr.sigla { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; position: relative; border-radius: 3px; }
+abbr.sigla:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+abbr.sigla:hover::after, abbr.sigla:focus::after {
+  content: attr(data-def); position: absolute; left: 0; top: calc(100% + 4px); z-index: 30; width: max-content; max-width: 240px;
+  background: #0b1311; color: var(--texto); border: 1px solid var(--verdete-claro); border-radius: 6px; padding: 5px 8px;
+  font-size: 12px; font-weight: 400; line-height: 1.35; white-space: normal; text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,.45);
+}
+.linha b .estimada { margin-left: 6px; font-style: normal; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--ouro); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; vertical-align: 1px; }
+
+/* seletor de região antes das abas */
+.bancada .regioes { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--traco); border-radius: 8px; flex: none; }
+.bancada .regiao { background: transparent; border-color: transparent; padding: 5px 10px; font-size: 13px; white-space: nowrap; }
+.bancada .regiao.ativa { background: var(--verdete); border-color: var(--verdete-claro); color: #fff; font-weight: 700; }
+@media (max-width: 900px) {
+  .bancada > .topo { flex-wrap: wrap !important; }
+  .bancada .regioes { order: 2; flex: 1 1 0; min-width: 0; }
+  .bancada .regiao { flex: 1 1 auto; min-height: 40px; padding-inline: 8px; }
+  .bancada > .topo .abas { order: 3; flex-basis: 100% !important; }
+}
+
+@media (max-width: 1680px) { .bancada > .topo .marca-sp-nome { display: none; } }
+
+/* ajuda progressiva: fechada por padrão, abre no clique, no toque ou com Enter */
+details.ajuda { border: 1px solid var(--traco); border-radius: 6px; padding: 0 8px; margin: 6px 0; }
+details.ajuda > summary { cursor: pointer; padding: 8px 0; font-size: 13px; color: var(--verdete-claro); min-height: 24px; }
+details.ajuda > summary:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+details.ajuda[open] > summary { border-bottom: 1px solid var(--traco); margin-bottom: 6px; }
+
+/* desfazer / refazer / restaurar exemplo */
+.barra-desfazer { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
+.barra-desfazer button { font-size: 12px; padding: 4px 10px; }
+.barra-desfazer button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* tipo de caso da placa em destaque */
+.selo-caso { margin: 8px 0; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.selo-caso.real { background: rgba(80, 170, 140, .18); border: 1px solid var(--verdete-claro); color: var(--texto); }
+.selo-caso.simulado { background: rgba(230, 170, 60, .16); border: 1px solid var(--ouro); color: var(--ouro); }
+
+/* identificação do caso acima da radiografia (fora do desenho) */
+.visor-caso { display: flex; flex-direction: column; min-height: 0; min-width: 0; height: 100%; }
+.visor-caso > svg { flex: 1 1 0; min-height: 0; width: 100%; }
+.faixa-caso { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 6px 10px; font-size: 13px; line-height: 1.3; border-bottom: 1px solid var(--traco); background: rgba(5, 8, 10, .92); color: var(--texto); }
+.faixa-caso > span { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--traco); white-space: nowrap; }
+.faixa-caso .etiqueta { font-weight: 800; letter-spacing: .04em; }
+.faixa-caso.real .etiqueta { background: rgba(80, 170, 140, .25); border-color: var(--verdete-claro); }
+.faixa-caso.simulado .etiqueta { background: rgba(230, 170, 60, .2); border-color: var(--ouro); color: var(--ouro); }
+.faixa-caso .virtual { border-style: dashed; }
+.faixa-caso .comparar, .faixa-caso .limite { white-space: normal; border-color: var(--ouro); }
+.limite-campo { stroke: var(--ouro); stroke-width: 3; stroke-dasharray: 8 6; fill: none; }
+@media (max-width: 600px) { .faixa-caso { font-size: 12px; padding: 4px 6px; } }
+.faixa-caso .credito { color: var(--ouro); font-size: 12px; }
+.faixa-caso .trocar { min-height: 32px; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+.faixa-caso .resumo, .faixa-caso .ver-detalhes { display: none; }
+@media (max-width: 520px) {
+  .faixa-caso > span { white-space: normal; }
+  .faixa-caso .resumo { display: inline; border: 0; padding: 0 2px; }
+  .faixa-caso .ver-detalhes { display: inline-flex; min-height: 32px; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+  .faixa-caso:not(.com-detalhes) .detalhe { display: none; }
+}
+
+/* pinça: cada vista é um quadro com o botão "Ajustar à tela" no canto, só quando há zoom */
+.vista-pinca { position: relative; min-width: 0; min-height: 0; background: #050807; display: flex; flex-direction: column; }
+.vista-pinca > svg { width: 100%; flex: 1 1 0; min-height: 0; height: auto; }
+.vista-pinca > svg:focus-visible { outline: 2px solid var(--ouro); outline-offset: -2px; }
+.ajustar-tela { flex: none; margin-left: auto; min-height: 36px; padding: 4px 10px; border-radius: 999px; font-size: 12px; white-space: nowrap; background: rgba(5, 8, 10, .85); border: 1px solid var(--ouro); color: var(--texto); }
+/* faixa dos controles da vista (nome e "Ajustar à tela"): acima do desenho, nunca sobre ele */
+/* vista estreita (coluna da vista dupla no celular): o botão mostra só o fator; o nome falado continua inteiro */
+@container (max-width: 200px) { .ajustar-tela .aj-longo { display: none; } .ajustar-tela { padding: 4px 8px; min-width: 44px; } }
+.vista-topo { overflow: hidden; }
+.vista-topo { order: -1; flex: none; display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 6px; min-width: 0; background: #0b1110; border-bottom: 1px solid var(--traco); }
+.faixa-caso .resumo .rx-placa { color: var(--ouro, #f4cf7c); font-weight: 700; }
+/* zoom de 200%: selo, resumo e "Detalhes" correm no mesmo parágrafo (menos altura, mais radiografia) */
+@media (max-width: 300px) {
+  .faixa-caso:not(.com-detalhes) { display: block; font-size: 11px; line-height: 1.35; padding: 3px 6px; }
+  .faixa-caso:not(.com-detalhes) .etiqueta { display: inline; padding: 0 5px; font-size: 10px; margin-right: 3px; }
+  .faixa-caso:not(.com-detalhes) .resumo { padding: 0; }
+  .faixa-caso:not(.com-detalhes) .ver-detalhes { display: inline-flex; vertical-align: middle; min-height: 24px; min-width: 24px; padding: 0 8px; margin-left: 4px; font-size: 11px; }
+}
+/* na placa (real e simulada) o quadro da pinça ocupa todo o visor abaixo da faixa do caso */
+.visor-caso > .vista-pinca { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+.visor-caso > .vista-pinca > svg { flex: 1 1 0; min-height: 0; min-width: 0; height: auto; }
+/* salvar e abrir plano da bancada */
+.barra-plano { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
+.barra-plano > small { flex: 1 1 100%; }
+.barra-plano > small.erro { color: var(--erro); }
+.confirmar-plano { flex: 1 1 100%; border: 1px solid var(--ouro); border-radius: 8px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; background: rgba(244, 207, 124, .08); }
+.confirmar-plano p { margin: 0 0 4px; flex: 1 1 100%; font-size: 13px; }
+.plano-pendente { flex: 1 1 100%; border: 1px solid var(--ouro); border-left-width: 4px; border-radius: 8px; padding: 8px 10px; font-size: 13px; background: rgba(244, 207, 124, .1); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.plano-pendente b { color: var(--ouro); }
+/* faixa da pendência fora do painel: visível com o painel recolhido; não bloqueia o arraste */
+.faixa-pendente { position: fixed; z-index: 41; left: 10px; right: 10px; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); pointer-events: none; padding: 6px 10px; border-radius: 8px; background: #3a2a06; border: 1.5px solid var(--ouro); color: #ffe6a8; font-size: 12.5px; font-weight: 600; line-height: 1.3; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+@media (min-width: 768px) { .faixa-pendente { right: auto; left: 12px; bottom: 12px; max-width: min(560px, calc(100% - 400px)); } }
+@media (max-width: 300px) { .faixa-pendente { left: 6px; right: 6px; font-size: 11px; padding: 4px 6px; } }
+html[data-plano-pendente] .sp-aviso-celular { display: none; }
+
+/* duas vistas: barra fora da radiografia com o próximo passo e os botões de ampliar/voltar.
+   A vista escondida sai da tela mas continua desenhada (o PNG usa a vista geral e sai igual). */
+.vistas { grid-template-rows: auto minmax(0, 1fr); position: relative; }
+.vistas-barra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 10px; background: var(--superficie, #111a19); border-bottom: 1px solid var(--traco); }
+.proximo-passo { flex: 1 1 18rem; margin: 0; font-size: 13px; line-height: 1.4; color: var(--texto-2); min-width: 0; }
+.proximo-passo b { color: var(--ouro, #f4cf7c); }
+/* selo curto fora do desenho (ex.: Sintético): não encolhe, não quebra, nunca é truncado */
+.selo-vista { flex: 0 0 auto; align-self: center; display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 99px; background: #3a2a06; border: 1.5px solid var(--ouro, #f4cf7c); color: #ffe6a8; font-size: 12px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.vistas-botoes { display: flex; gap: 4px; flex: none; }
+.vistas-botoes button { min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+.vistas-botoes button.on { background: var(--verdete); border-color: var(--verdete-claro); font-weight: 700; }
+.vistas-botoes button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.nome-vista { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: rgba(5, 8, 10, .8); color: var(--texto-2); pointer-events: none; }
+.vistas[data-foco="geral"], .vistas[data-foco="zoom"] { grid-template-columns: minmax(0, 1fr); }
+.vistas[data-foco="zoom"] > .vista-geral, .vistas[data-foco="geral"] > .vista-zoom { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
+@media (max-width: 900px) { .vistas[data-foco="duas"] { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .vistas-barra { padding: 4px 8px; gap: 4px 8px; }
+  .proximo-passo { font-size: 12px; flex-basis: 100%; }
+  .vistas-botoes { flex: 1 1 100%; }
+  .vistas-botoes button { flex: 1 1 0; padding: 0 6px; font-size: 12px; }
+}
+@media (max-width: 300px) {
+  .proximo-passo { font-size: 11px; line-height: 1.3; }
+  .vistas-botoes button { font-size: 11px; padding: 0 2px; min-width: 0; }
+  .vistas[data-foco="duas"] .nome-vista { display: none; }
+}
+/* confirmação de abrir plano: o foco em Cancelar aparece sempre (toque, mouse ou teclado) */
+.confirmar-plano button:focus { outline: 3px solid var(--ouro, #f4cf7c); outline-offset: 2px; }
+.confirmar-plano .cancelar-plano:focus { box-shadow: 0 0 0 6px rgba(244, 207, 124, .25); }
+.ler-passo { display: none; }
+@media (max-width: 600px) {
+  .vistas-barra { flex-wrap: wrap; }
+  .proximo-passo { flex: 1 1 0; flex-basis: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .proximo-passo[data-aberto="1"] { display: block; -webkit-line-clamp: none; }
+  .ler-passo { display: inline-flex; align-items: center; flex: none; min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 12px; border-radius: 999px; }
+}
+@media (max-width: 300px) {
+  .vistas-botoes .icone-vista { display: none; }
+  .ler-passo { font-size: 11px; padding: 0 6px; }
+}
+/* rótulos com medida de texto independente da escala da tela: o enquadramento do PNG (que inclui os
+   rótulos) sai igual com uma vista ampliada, com as duas, no celular ou no computador */
+.vistas svg text { text-rendering: geometricPrecision; }
+.confirmar-plano { scroll-margin: 12px; }
+/* muito estreito (200%): com selo, selo e "Ler tudo" dividem a 1ª linha e o próximo passo ocupa a 2ª inteira */
+@media (max-width: 300px) {
+  .vistas-barra:has(.selo-vista) .selo-vista { margin-right: auto; }
+  .vistas-barra:has(.selo-vista) .proximo-passo { order: 2; flex: 1 1 100%; }
+  .vistas-barra:has(.selo-vista) .vistas-botoes { order: 3; }
+}
+
+/* fratura transtrocantérica: exemplo guiado */
+.contorno-cabeca { fill: none; stroke: var(--verdete-claro); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.contorno-cabeca.contra, .eixo-f.contra { stroke: #9aa7b0; stroke-dasharray: 5 3; }
+.alca-fora-etapa { opacity: .55; }
+.alca-etapa circle:nth-of-type(2) { stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.etapas-tt { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.etapas-tt button { min-height: 36px; font-size: 13px; }
+.etapas-tt button.on { background: var(--verdete, #1d6b5f); color: #fff; }
+.alca[tabindex]:focus { outline: none; }
+/* foco do teclado: halo escuro com anel branco por fora e ponto contornado de preto, legível sobre osso claro e fundo escuro */
+.alca[tabindex]:focus-visible circle:nth-of-type(1) { fill: rgba(0,0,0,.45); stroke: #fff; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.alca[tabindex]:focus-visible circle:nth-of-type(2) { stroke: #000; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+
+/* transtrocantérica: ponto ativo, ajuste fino e lado ampliado */
+.alca-ativa circle:nth-of-type(2) { stroke: var(--ouro, #f4cf7c); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.ponto-ativo .seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.ponto-ativo .seg button, .ajuste-fino button, .alternar-lado { min-height: 44px; }
+.ajuste-fino { display: flex; gap: 6px; }
+.ajuste-fino button { min-width: 44px; font-size: 18px; }
+.proximo-passo .acao-curta { color: var(--texto, #f6eedb); font-weight: 700; }
+
+/* rádio distal: orientação do exemplo sintético desenhada por cima da vista inteira; a ampliada mostra a incidência no cabeçalho */
+.orientacao-exemplo text { fill: #c8c8c8; font: 600 16px/1 system-ui, sans-serif; paint-order: stroke; stroke: #000; stroke-width: 3px; }
+.orientacao-exemplo .oe-forte { fill: #ececec; font-size: 26px; font-weight: 700; }
+svg.ampliada .orientacao-exemplo { display: none; }
+.orientacao-exemplo.oe-real text { font-size: 30px; }
+.orientacao-exemplo.oe-real .oe-forte { font-size: 44px; }
+
+/* Placa e parafusos: passo a passo, crédito da radiografia e tabela dos parafusos */
+.marcas-discretas { opacity: .45; }
+.passos-placa { flex: none; min-width: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 12px; margin: 0; padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, .08); background: rgba(80, 170, 140, .08); }
+.passos-placa ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.passos-placa ol button { min-height: 40px; min-width: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 6px; font-size: 10.5px; }
+.passos-placa ol button b { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 10.5px; }
+.passos-placa ol button.atual { background: var(--ouro); color: #10201b; border-color: var(--ouro); font-weight: 700; }
+.passos-placa ol button.feito { color: var(--verdete-claro); }
+.passos-placa .fazer { margin: 0; font-size: 12.5px; line-height: 1.4; }
+.passos-placa .fazer small { color: var(--texto-2); font-size: 11px; }
+.passos-nav { display: flex; gap: 6px; }
+.passos-nav button { min-height: 40px; white-space: nowrap; }
+.passos-nav .proximo:not(:disabled) { border-color: var(--ouro); color: var(--ouro); font-weight: 700; }
+@media (max-width: 1100px) {
+  .passos-placa { grid-template-columns: 1fr auto; }
+  .passos-placa .fazer { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 520px) {
+  .passos-placa { grid-template-columns: minmax(0, 1fr); }
+  .passos-placa .fazer { grid-row: auto; }
+  .passos-placa ol button { flex: 1; min-width: 0; }
+  .passos-nav button { flex: 1; }
+  .passos-placa ol button span { display: none; }
+  .passos-placa ol button.atual span { display: inline; }
+  .passos-placa .fazer { font-size: 12px; }
+}
+.sobre-caso summary { cursor: pointer; font-size: 12px; color: var(--texto-2); min-height: 32px; display: flex; align-items: center; }
+.credito-rx { margin: 4px 8px 0; font-size: 11px; line-height: 1.4; color: var(--texto-2); }
+.credito-rx a { color: var(--ouro); }
+/* crédito da radiografia sob as duas vistas (módulos guiados de fratura com RX real) */
+.vistas:has(> .vistas-rodape) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.vistas-rodape { grid-column: 1 / -1; background: var(--superficie, #111a19); border-top: 1px solid var(--traco); }
+.vistas-rodape .credito-rx { margin: 0; padding: 4px 10px; }
+.tabela-parafusos { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0; }
+.tabela-parafusos th, .tabela-parafusos td { padding: 4px 6px; border-bottom: 1px solid rgba(255, 255, 255, .08); text-align: left; }
+.tabela-parafusos thead th { color: var(--texto-2); font-weight: 600; }
+.tabela-parafusos td:last-child { text-align: right; }

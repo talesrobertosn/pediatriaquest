@@ -1,0 +1,406 @@
+/*
+ * Navegação do site (18/10/2026): cabeçalho, barra de baixo do celular e
+ * rodapé num só lugar. Antes as regras se espalhavam por base, premium e
+ * recursos e se sobrescreviam; aqui cada uma existe uma vez.
+ * Identidade da temporada pixel: cantos retos nos marcadores, ouro com
+ * contorno de tinta e sombra em degrau no botão Planos e no selo Beta.
+ */
+
+/* ---------- Cabeçalho -------------------------------------------------- */
+
+.cabecalho {
+  position: sticky; top: 0; z-index: var(--z-sticky);
+  background: color-mix(in srgb, var(--superficie) 90%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--traco);
+}
+.cabecalho__interno { display: flex; align-items: center; gap: 1.25rem; min-height: 64px; }
+
+.cabecalho__marca {
+  display: inline-flex; align-items: center; flex: 0 0 auto;
+  color: var(--texto); text-decoration: none; border-radius: var(--raio-controle);
+  transition: color var(--duracao) var(--curva);
+}
+.cabecalho__marca:hover { color: var(--verdete); }
+.cabecalho__selo { display: inline-flex; }
+
+.cabecalho__nav { display: flex; align-items: stretch; align-self: stretch; }
+.cabecalho__acoes { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+
+/* Link do topo: texto calmo; a página atual ganha cor, peso e o marcador
+   verde com pontas em degrau, encostado na linha do cabeçalho. */
+.nav-link {
+  position: relative; display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 40px; padding: 0 0.75rem; border-radius: var(--raio-controle);
+  color: var(--texto-2); text-decoration: none; white-space: nowrap;
+  font-size: var(--corpo-menor); font-weight: 600;
+  transition: color var(--duracao) var(--curva), background-color var(--duracao) var(--curva), transform var(--duracao-rapida) var(--curva);
+}
+.nav-link:hover { color: var(--texto); }
+.nav-link:focus-visible { outline: 2px solid var(--verdete); outline-offset: -2px; }
+
+.cabecalho__nav-principal .nav-link { min-height: 100%; border-radius: 0; }
+.cabecalho__nav-principal .nav-link::after {
+  content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: -1px; height: 3px;
+  background: var(--traco-forte, var(--traco)); opacity: 0; transform: scaleX(0.6);
+  clip-path: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 1px, 100% 1px, 100% 100%, 0 100%, 0 1px, 2px 1px);
+  transition: opacity var(--duracao) var(--curva), transform var(--duracao) var(--curva);
+}
+.cabecalho__nav-principal .nav-link:hover::after { opacity: 1; transform: scaleX(1); }
+.cabecalho__nav-principal .nav-link[aria-current="page"] { color: var(--texto); font-weight: 700; }
+.cabecalho__nav-principal .nav-link[aria-current="page"]::after { background: var(--verdete); opacity: 1; transform: scaleX(1); }
+.cabecalho__nav-principal .nav-link:focus-visible { outline-offset: -6px; border-radius: var(--raio-controle); }
+
+.nav-link__icone { display: none; color: var(--texto-2); transition: color var(--duracao) var(--curva); }
+.nav-link[aria-current="page"] .nav-link__icone { color: var(--verdete); }
+.nav-link--ranking .nav-link__icone { color: #c9952f; }
+
+/* Menu: separado dos destinos por um traço fino; o ícone fica sempre. */
+.nav-link--menu { margin-left: 0.5rem; border: 0; background: none; font: inherit; font-size: var(--corpo-menor); font-weight: 650; color: var(--verdete); cursor: pointer; }
+.nav-link--menu::before { content: ""; position: absolute; left: -0.5rem; top: 50%; width: 1px; height: 1.25rem; background: var(--traco); transform: translateY(-50%); }
+.cabecalho__nav-principal .nav-link--menu:hover { color: var(--verdete-tinta); }
+.nav-link--menu[aria-expanded="true"] { color: var(--verdete-tinta); }
+/* Pílula do Menu, refeita (Tales, 10/12/2026: "deixar mais bonito"): fundo liso e claro, contorno de 1px
+   nítido e o ícone num disco verde sólido; no hover e com o menu aberto a pílula ganha o véu verde e sobe 1px. */
+.cabecalho__nav-principal .nav-link--menu { isolation: isolate; gap: 0.5rem; padding-inline: 0.55rem 1.2rem; }
+.cabecalho__nav-principal .nav-link--menu::after {
+  left: 0.25rem; right: 0.25rem; top: 50%; bottom: auto; height: 2.3rem; z-index: -1;
+  border-radius: 999px; clip-path: none; opacity: 1; transform: translateY(-50%);
+  background: var(--superficie);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--verdete) 26%, var(--traco)),
+              0 1px 2px color-mix(in srgb, var(--texto) 8%, transparent);
+  transition: box-shadow var(--duracao) var(--curva), background-color var(--duracao) var(--curva), transform var(--duracao) var(--curva);
+}
+.nav-link--menu__disco {
+  display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--verdete); color: var(--superficie);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--verdete) 35%, transparent);
+  transition: background-color var(--duracao) var(--curva), transform var(--duracao) var(--curva);
+}
+.cabecalho__nav-principal .nav-link--menu:hover::after,
+.cabecalho__nav-principal .nav-link--menu[aria-expanded="true"]::after {
+  opacity: 1; transform: translateY(calc(-50% - 1px));
+  background: var(--verdete-veu);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--verdete) 55%, transparent),
+              0 4px 12px color-mix(in srgb, var(--verdete) 16%, transparent);
+}
+.cabecalho__nav-principal .nav-link--menu:hover .nav-link--menu__disco,
+.nav-link--menu[aria-expanded="true"] .nav-link--menu__disco { background: var(--verdete-tinta); transform: translateY(-1px) rotate(-8deg); }
+.cabecalho__nav-principal .nav-link--menu:active::after { transform: translateY(-50%); }
+@media (prefers-reduced-motion: reduce) {
+  .cabecalho__nav-principal .nav-link--menu::after, .nav-link--menu__disco { transition: none; }
+  .cabecalho__nav-principal .nav-link--menu:hover .nav-link--menu__disco,
+  .nav-link--menu[aria-expanded="true"] .nav-link--menu__disco { transform: none; }
+}
+
+/* Selo Beta: etiqueta reta em pixel (topo, Ranking, Revisão, atalhos). */
+.selo-beta {
+  display: inline-block; margin-left: 0.3rem; padding: 0.1rem 0.3rem 0.05rem;
+  border-radius: 2px; background: var(--ouro-veu); color: var(--ouro-texto);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ouro) 45%, transparent);
+  font-family: var(--fonte-pixel); font-size: 0.62rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* Planos: o único botão de ouro do topo, com contorno de tinta e degrau. */
+.nav-link--planos {
+  min-height: 34px; margin-right: 4px; padding: 0 0.85rem; border-radius: 0;
+  background: var(--px-ouro); color: var(--px-tinta); font-weight: 750;
+  box-shadow: 0 0 0 2px var(--px-tinta), 3px 3px 0 2px var(--px-ouro-sombra);
+}
+.nav-link--planos:hover { color: var(--px-tinta); background: #ffdf95; transform: translate(-1px, -1px); }
+.nav-link--planos:active { transform: translate(1px, 1px); box-shadow: 0 0 0 2px var(--px-tinta), 1px 1px 0 2px var(--px-ouro-sombra); }
+.nav-link--planos[aria-current="page"] { background: #ffdf95; }
+.nav-link--planos:focus-visible { outline: 2px solid var(--verdete); outline-offset: 5px; }
+
+/* Conta: avatar quadrado com cantos suaves; quem não entrou vê o contorno verde. */
+.nav-link--conta { min-height: 40px; padding: 0 0.85rem 0 0.35rem; border: 1px solid var(--traco); background: var(--superficie); color: var(--texto); }
+.nav-link--conta:hover { border-color: color-mix(in srgb, var(--verdete) 45%, var(--traco)); background: var(--superficie-2); }
+.nav-link--conta:not(.nav-link--logado) { padding-left: 0.7rem; color: var(--verdete); border-color: color-mix(in srgb, var(--verdete) 45%, var(--traco)); }
+.nav-link--conta[aria-current="page"] { border-color: var(--verdete); }
+.avatar-mini {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 1.75rem; height: 1.75rem; border-radius: 6px;
+  background: var(--verdete); color: var(--sobre-destaque);
+  font-family: var(--fonte-pixel-titulo); font-size: 1.15rem; font-weight: 400; line-height: 1;
+}
+
+.cabecalho__rotulo-conta { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; }
+.cabecalho__tema { width: 40px; height: 40px; border-radius: var(--raio-controle); transition: background-color var(--duracao) var(--curva), color var(--duracao) var(--curva); }
+
+/* Topo mais enxuto no computador (Tales, 10/12/2026: "as coisas um pouquinho menores e mais bem apresentadas"):
+   barra de 58px, links em 14px, e Menu, Planos, Entrar e tema na mesma altura de 32 a 34px, alinhados numa linha só. */
+@media (min-width: 40.0625rem) {
+  .cabecalho__interno { min-height: 58px; }
+  .nav-link { font-size: 0.875rem; letter-spacing: -0.003em; }
+  .cabecalho__nav-principal .nav-link:not([aria-current="page"]):hover { color: var(--texto); }
+  .cabecalho__nav-principal .nav-link::after { height: 2.5px; }
+  .cabecalho__nav-principal .nav-link--menu { gap: 0.42rem; padding-inline: 0.5rem 1.05rem; font-size: 0.875rem; }
+  .cabecalho__nav-principal .nav-link--menu::after { height: 2.05rem; }
+  .nav-link--menu__disco { width: 1.4rem; height: 1.4rem; }
+  .nav-link--menu__disco svg { width: 13px; height: 13px; }
+  .cabecalho__acoes { gap: 0.6rem; }
+  .nav-link--planos { min-height: 30px; padding: 0 0.75rem; font-size: 0.84rem; }
+  .nav-link--conta { min-height: 34px; font-size: 0.84rem; padding: 0 0.75rem 0 0.3rem; }
+  .nav-link--conta:not(.nav-link--logado) { padding-left: 0.6rem; }
+  .nav-link--conta svg { width: 15px; height: 15px; }
+  .avatar-mini { width: 1.5rem; height: 1.5rem; font-size: 1rem; border-radius: 5px; }
+  .cabecalho__tema { width: 34px; height: 34px; }
+  .cabecalho__tema svg { width: 18px; height: 18px; }
+}
+
+/* Esconde só para a vista: o nome continua no link para quem usa leitor de tela. */
+@media (max-width: 68rem) {
+  .cabecalho__rotulo-conta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-link--conta, .nav-link--conta:not(.nav-link--logado) { width: 40px; padding: 0; justify-content: center; }
+  .cabecalho__marca .marca-horizontal__texto { display: none; }
+  .cabecalho__nav-principal .nav-link:not(.nav-link--menu) { padding-inline: 0.6rem; }
+  .cabecalho__nav-principal .nav-link:not(.nav-link--menu)::after { left: 0.6rem; right: 0.6rem; }
+}
+@media (min-width: 75rem) {
+  .cabecalho__interno { gap: 1.5rem; }
+  .cabecalho__nav-principal { margin-inline: auto; }
+  .cabecalho__acoes { margin-left: 0; }
+  /* 10/12/2026: com Classificações e Cronograma juntos, os oito links só cabem com o espaço lateral menor. */
+  .cabecalho__nav-principal .nav-link:not(.nav-link--menu) { padding-inline: 0.55rem; }
+  .cabecalho__nav-principal .nav-link:not(.nav-link--menu)::after { left: 0.55rem; right: 0.55rem; }
+}
+/* Ícones nos links do topo: saíram em 08/12/2026, quando Classificações entrou (a barra tem largura máxima e eles
+   não cabiam mais com Planos e Entrar ao lado). */
+/* 09/12/2026 (Tales): o Ranking voltou ao topo, no lugar das Classificações (que seguem no Menu e na página inicial). */
+@media (max-width: 75rem) { .cabecalho__nav-principal .nav-link--secundario[href$="/cronograma"] { display: none; } }
+/* 10/12/2026 (Tales): Classificações voltam ao topo no computador; somem antes dos Vídeos quando a barra aperta. */
+@media (max-width: 72rem) { .cabecalho__nav-principal .nav-link--secundario[href$="/classificacoes"] { display: none; } }
+@media (max-width: 56rem) {
+  .nav-link--secundario { display: none; }
+  .cabecalho__interno { gap: 0.5rem; }
+  .cabecalho__nav-principal .nav-link { padding-inline: 0.5rem; }
+  .cabecalho__nav-principal .nav-link::after { left: 0.5rem; right: 0.5rem; }
+  .cabecalho__acoes { gap: 0.35rem; }
+}
+/* No celular os destinos descem para a barra de baixo; em cima ficam a marca
+   por extenso, Planos (para quem não assina), a conta e o tema. */
+@media (max-width: 40rem) {
+  .cabecalho__interno { min-height: 56px; }
+  .cabecalho__nav-principal { display: none; }
+  .cabecalho__marca .marca-horizontal__texto { display: inline; }
+  .cabecalho__acoes { gap: 0.4rem; }
+  .nav-link--planos { min-height: 30px; padding-inline: 0.65rem; font-size: 0.78rem; }
+  /* Conta e tema na altura do Planos (10/12/2026): antes o quadro da conta tinha 40px e destoava. */
+  .nav-link--conta, .nav-link--conta:not(.nav-link--logado) { width: 34px; min-height: 34px; height: 34px; }
+  .cabecalho__tema { width: 34px; height: 34px; }
+}
+@media (max-width: 22.5rem) { .cabecalho__marca .marca-horizontal__texto { display: none; } }
+
+/* ---------- Barra de baixo (celular) ----------------------------------- */
+
+/* Barra de abas no jeito do iPhone (01/11/2026): fundo sólido (sem desfoque, mais leve ao rolar),
+   colada na borda da tela, um filete de meio pixel em cima e altura de 52px.
+   O ::after estende o fundo para baixo da tela: no Safari novo, quando a barra
+   de endereço encolhe, a página aparecia por baixo do menu e ele parecia solto. */
+.navegacao-mobile { display: none; }
+@media (max-width: 40rem) {
+  :root {
+    --altura-nav-mobile: 3.3rem;
+    --nav-material: var(--superficie);
+    --nav-filete: color-mix(in srgb, var(--texto) 14%, transparent);
+    --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  :root[data-tema="escuro"] {
+    --nav-filete: color-mix(in srgb, #ffffff 10%, transparent);
+  }
+  body { padding-bottom: calc(var(--altura-nav-mobile) + env(safe-area-inset-bottom)); }
+  .navegacao-mobile {
+    position: fixed; z-index: var(--z-cabecalho); left: 0; right: 0; bottom: 0;
+    display: flex; align-items: stretch;
+    padding: 0 max(0.25rem, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(0.25rem, env(safe-area-inset-left));
+    background: var(--nav-material);
+    box-shadow: 0 -0.5px 0 var(--nav-filete), 0 -8px 24px color-mix(in srgb, var(--texto) 6%, transparent);
+  }
+  .navegacao-mobile::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12rem;
+    background: var(--nav-material); pointer-events: none;
+  }
+  /* Itens com largura pelo conteúdo: os nomes longos (Flashcards,
+     Cronograma, Desempenho) recebem mais espaço e cabem inteiros. */
+  .navegacao-mobile > a, .navegacao-mobile__menu {
+    position: relative; flex: 1 1 auto; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    height: var(--altura-nav-mobile); padding: 0 1px; border: 0; background: none;
+    color: var(--texto-2); text-decoration: none; font: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none;
+    transition: color 0.2s ease;
+  }
+  .navegacao-mobile__rotulo {
+    font-size: clamp(0.56rem, 2.6vw, 0.66rem); font-weight: 600; line-height: 1.1;
+    letter-spacing: -0.01em; white-space: nowrap;
+  }
+  /* A pílula fica sempre atrás do ícone, encolhida e invisível; na página atual
+     ela cresce com mola, como as abas do iPhone. */
+  .navegacao-mobile__icone {
+    position: relative; display: grid; place-items: center;
+    width: min(3rem, 100%); height: 1.75rem; border-radius: 999px; isolation: isolate;
+    transition: transform 0.35s var(--mola), color 0.2s ease;
+  }
+  .navegacao-mobile__icone::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: var(--verdete-veu); opacity: 0; transform: scale(0.55);
+    transition: opacity 0.22s ease, transform 0.4s var(--mola);
+  }
+  .navegacao-mobile__icone svg { width: 21px; height: 21px; }
+  .navegacao-mobile > a:active .navegacao-mobile__icone, .navegacao-mobile__menu:active .navegacao-mobile__icone {
+    transform: scale(0.86); transition-duration: 0.08s;
+  }
+  .navegacao-mobile__ranking .navegacao-mobile__icone { color: #c9952f; }
+  /* Shorts (25/11/2026): o ladrilho em pé no verde da marca, para chamar o olho na barra. */
+  .navegacao-mobile__shorts .navegacao-mobile__icone { color: var(--verdete); }
+  .navegacao-mobile__videos .navegacao-mobile__icone { color: var(--verdete); }
+  /* Menu com o mesmo contorno fino do topo, em volta do ícone. */
+  /* Menu (10/12/2026): o mesmo disco verde sólido da pílula do topo, no lugar do anel fino. */
+  .navegacao-mobile__menu { color: var(--verdete); }
+  .navegacao-mobile__menu .navegacao-mobile__icone { width: 1.75rem; }
+  .navegacao-mobile__menu .navegacao-mobile__icone::before {
+    inset: 0.16rem; opacity: 1; transform: none; background: var(--verdete);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--verdete) 30%, transparent);
+  }
+  .navegacao-mobile__menu .navegacao-mobile__icone svg { width: 16px; height: 16px; color: var(--superficie); }
+  .navegacao-mobile__menu[aria-expanded="true"] .navegacao-mobile__icone::before { background: var(--verdete-tinta); }
+  .navegacao-mobile__menu .navegacao-mobile__rotulo { font-weight: 750; }
+
+  /* Página atual: pílula verde atrás do ícone, nome em negrito e o marcador
+     reto da temporada na borda de cima. */
+  .navegacao-mobile [aria-current="page"], .navegacao-mobile__menu[aria-expanded="true"] { color: var(--verdete); }
+  .navegacao-mobile [aria-current="page"] .navegacao-mobile__rotulo { font-weight: 800; }
+  .navegacao-mobile [aria-current="page"] .navegacao-mobile__icone,
+  .navegacao-mobile__menu[aria-expanded="true"] .navegacao-mobile__icone { color: var(--verdete); }
+  .navegacao-mobile [aria-current="page"] .navegacao-mobile__icone::before,
+  .navegacao-mobile__menu[aria-expanded="true"] .navegacao-mobile__icone::before { opacity: 1; transform: none; }
+  .navegacao-mobile [aria-current="page"]::before {
+    content: ""; position: absolute; top: 0; left: 50%; width: 1.25rem; height: 2.5px; transform: translateX(-50%);
+    border-radius: 0 0 3px 3px; background: var(--verdete);
+    animation: nav-marcador 0.4s var(--mola);
+  }
+  .navegacao-mobile a.navegacao-mobile__ranking[aria-current="page"] { color: #8a5f12; }
+  :root[data-tema="escuro"] .navegacao-mobile a.navegacao-mobile__ranking[aria-current="page"] { color: #e0b862; }
+  .navegacao-mobile__ranking[aria-current="page"] .navegacao-mobile__icone { color: #a8761a; }
+  .navegacao-mobile__ranking .navegacao-mobile__icone::before { background: color-mix(in srgb, #c9952f 16%, transparent); }
+  .navegacao-mobile__ranking[aria-current="page"]::before { background: #c9952f; }
+}
+@keyframes nav-marcador { from { width: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .navegacao-mobile__icone, .navegacao-mobile__icone::before { transition: none; }
+  .navegacao-mobile [aria-current="page"]::before { animation: none; }
+}
+.navegacao-mobile > a:focus-visible, .navegacao-mobile__menu:focus-visible { outline: 2px solid var(--verdete); outline-offset: -3px; border-radius: var(--raio-controle); }
+/* Beta dos flashcards na barra: um pixel de ouro no canto do ícone. */
+.selo-beta--ponto {
+  position: absolute; top: 2px; right: calc(50% - 1rem); width: 0.5rem; height: 0.5rem; margin: 0; padding: 0;
+  border-radius: 0; background: var(--ouro); box-shadow: 0 0 0 2px var(--superficie);
+}
+
+/* ---------- Rodapé ----------------------------------------------------- */
+
+.rodape {
+  margin-top: 3rem; padding: 2.5rem 0 1.25rem;
+  background: var(--superficie-2); border-top: 1px solid var(--traco);
+  color: var(--texto-2); font-size: var(--corpo-menor);
+}
+
+/* Convite do Instagram em pixel art: placa escura de jogo com a câmera em pixels, como o relógio do gratuito. */
+/* Convite do Instagram (19/10/2026): cartão de jogo claro (escuro no tema escuro), com a câmera
+   pixel num quadro de céu e o sol da manhã, e o botão em ouro "Siga @ortoquestoes". */
+.rodape-insta {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.4rem;
+  margin: 0 5px 2.5rem 0; padding: 1rem 1.25rem 1rem 1rem; border-radius: 6px;
+  background: var(--superficie); color: var(--texto); text-decoration: none;
+  border: 2px solid var(--px-borda); box-shadow: 5px 5px 0 var(--px-sombra);
+  transition: transform 0.12s steps(2, end), box-shadow 0.12s steps(2, end);
+}
+.rodape-insta:hover { color: var(--texto); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--px-sombra); }
+.rodape-insta:hover .rodape-insta__botao { background: #ffdf95; }
+.rodape-insta:focus-visible { outline: 3px solid var(--verdete); outline-offset: 4px; }
+.rodape-insta__arte {
+  position: relative; display: grid; place-items: center; width: 5.5rem; height: 5.5rem; overflow: hidden;
+  border-radius: 4px; background: var(--heroi); background-size: 120px 16px, auto; box-shadow: 0 0 0 2px var(--px-tinta);
+}
+/* O sol da manhã: um quadrado dourado com o brilho em degraus. */
+.rodape-insta__arte::before {
+  content: ""; position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; background: #ffe3a3;
+  box-shadow: 0 0 0 2px rgba(244, 207, 124, 0.55), 0 0 0 4px rgba(244, 207, 124, 0.2);
+}
+.rodape-insta__icone { position: relative; display: block; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(4, 20, 18, 0.55)); }
+.rodape-insta__texto { display: grid; gap: 0.25rem; min-width: 0; }
+.rodape-insta__selo {
+  justify-self: start; padding: 0.05rem 0.45rem; background: #0b2b27; color: #9fe3d4;
+  font-family: var(--fonte-pixel); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 2px 2px 0 #072320;
+}
+.rodape-insta__texto strong { font-family: var(--fonte-marca); font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.rodape-insta__texto > span:last-child { max-width: 60ch; color: var(--texto-2); font-size: var(--corpo-menor); line-height: 1.45; text-wrap: pretty; }
+.rodape-insta__botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 50px; padding: 0 1.2rem;
+  border-radius: 4px; background: var(--px-ouro); color: var(--px-tinta); font-weight: 800; white-space: nowrap;
+  box-shadow: 0 0 0 2px var(--px-tinta), 4px 4px 0 2px var(--px-ouro-sombra);
+}
+
+/* Marca à esquerda, três colunas curtas à direita. */
+.rodape-grade { display: grid; grid-template-columns: minmax(15rem, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+.rodape-marca { display: grid; align-content: start; justify-items: start; gap: 0.6rem; }
+.rodape-marca__logo { display: inline-flex; color: var(--texto); text-decoration: none; margin-bottom: 0.15rem; }
+.rodape-marca p { margin: 0; max-width: 32ch; color: var(--texto-2); line-height: 1.5; text-wrap: pretty; }
+.rodape-marca .rodape-marca__autor { color: var(--texto); font-weight: 600; }
+.rodape-marca__insta { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 32px; color: #a3276f; font-weight: 700; text-decoration: none; }
+.rodape-marca__insta:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-tema="escuro"] .rodape-marca__insta { color: #f07ab5; }
+
+.rodape-coluna { display: grid; align-content: start; gap: 0.7rem; min-width: 0; }
+.rodape-coluna__titulo { margin: 0; color: var(--texto); font-family: var(--fonte-marca); font-size: var(--corpo-menor); font-weight: 750; }
+.rodape-coluna__links { display: grid; gap: 0.15rem; }
+.rodape-coluna a {
+  width: fit-content; padding: 0.2rem 0; color: var(--texto-2); text-decoration: none;
+  transition: color var(--duracao) var(--curva);
+}
+.rodape-coluna a:hover { color: var(--verdete); text-decoration: underline; text-underline-offset: 3px; }
+.rodape-coluna a.rodape-coluna__destaque { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--verdete); font-weight: 750; }
+
+/* Linha de baixo: termos, condições e cookies, e o nome da marca. */
+.rodape-base {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem;
+  margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--traco);
+  font-size: var(--meta);
+}
+.rodape-legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.rodape-legal a, .rodape-legal__botao {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none;
+  color: var(--texto); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.rodape-legal a:hover, .rodape-legal__botao:hover { color: var(--verdete); text-decoration: underline; text-underline-offset: 3px; }
+.rodape-base__frase { margin: 0 0 0 auto; color: var(--texto); font-weight: 600; }
+.rodape-base__nome { flex-basis: 100%; margin: 0; color: var(--texto-2); }
+.rodape a:focus-visible, .rodape button:focus-visible { outline: 2px solid var(--verdete); outline-offset: 2px; border-radius: 4px; }
+
+@media (max-width: 52rem) {
+  .rodape-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rodape-marca { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  .rodape { margin-top: 2rem; padding-top: 1.75rem; }
+  .rodape-insta { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.9rem; padding: 0.95rem; margin-bottom: 2rem; }
+  .rodape-insta__arte { width: 4.25rem; height: 4.25rem; }
+  .rodape-insta__icone { width: 46px; height: 46px; }
+  .rodape-insta__botao { grid-column: 1 / -1; margin: 0.15rem 4px 4px 2px; }
+  /* Cada grupo vira um bloco de duas colunas: metade da altura, alvo de toque de 40px. */
+  .rodape-grade { grid-template-columns: 1fr; gap: 1.5rem; }
+  .rodape-coluna { gap: 0.25rem; }
+  .rodape-coluna__links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+  .rodape-coluna a { display: inline-flex; align-items: center; min-height: 40px; padding: 0; }
+  .rodape-base { display: grid; justify-content: stretch; margin-top: 1.5rem; }
+  .rodape-base__frase { margin: 0; }
+  .rodape-legal { gap: 0 1.25rem; }
+  .rodape-legal a, .rodape-legal__botao { min-height: 40px; }
+}
+
+/* O foco por teclado nunca fica escondido atrás do topo fixo nem da barra de baixo. */
+html { scroll-padding-top: calc(64px + 0.75rem); }
+@media (max-width: 40rem) { html { scroll-padding: calc(56px + 0.75rem) 0 calc(var(--altura-nav-mobile, 3.3rem) + env(safe-area-inset-bottom) + 0.75rem); } }
+.navegacao-mobile > a, .navegacao-mobile__menu, .nav-link { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { .nav-link--planos:hover, .rodape-insta:hover { transform: none; } }

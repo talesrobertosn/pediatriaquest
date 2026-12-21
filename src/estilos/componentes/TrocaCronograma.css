@@ -1,0 +1,9 @@
+/* Qual cronograma: um seletor único, com as três opções lado a lado e do mesmo tamanho (01/11/2026: no celular os
+   botões quebravam em linhas tortas, cada um de um tamanho). */
+.troca-cron { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 46rem; padding: 4px; border: 1px solid var(--traco); border-radius: 14px; background: var(--superficie-2); }
+.troca-cron a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.4rem 0.7rem; border-radius: 10px; color: var(--texto-2, var(--texto)); font-weight: 700; font-size: 0.9375rem; line-height: 1.2;
+  text-align: center; text-decoration: none; text-wrap: balance; transition: background 0.15s, color 0.15s; }
+.troca-cron a:hover { background: var(--verdete-veu); color: var(--texto); }
+.troca-cron a:focus-visible { outline: 3px solid var(--foco, var(--verdete)); outline-offset: 2px; }
+.troca-cron a[aria-current="page"] { background: var(--verdete); color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+@media (max-width: 40rem) { .troca-cron a { font-size: 0.8125rem; padding: 0.35rem 0.4rem; } }

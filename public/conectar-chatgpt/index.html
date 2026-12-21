@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Conectar o ChatGPT | Orto Questões</title>
+<script>
+  // O login do app do ChatGPT (Supabase Auth, servidor OAuth) volta para este endereço com
+  // ?authorization_id=...; o site usa rotas com #, então a página só repassa o pedido.
+  var id = new URLSearchParams(location.search).get('authorization_id') || '';
+  location.replace('/#/conectar-chatgpt' + (id ? '?authorization_id=' + encodeURIComponent(id) : ''));
+</script>
+</head>
+<body><p>Abrindo o Orto Questões…</p></body>
+</html>

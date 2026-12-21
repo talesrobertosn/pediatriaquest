@@ -1,0 +1,22 @@
+.ms-contorno, .ms-alvo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ms-alvo { cursor: crosshair; pointer-events: auto; touch-action: none; z-index: 1; }
+.ms-ferramenta {
+  position: absolute; z-index: 3; top: 12px; right: 12px; max-width: calc(100% - 24px);
+  display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex-wrap: wrap;
+  border-radius: 12px; color: #fff; background: #17262df2; font-size: 13px;
+}
+.ms-ferramenta:has(span) { padding: 6px 8px; top: 50px; right: 60px; max-width: min(560px, calc(100% - 72px)); }
+.ms-ferramenta span { flex: 1 1 210px; line-height: 1.35; }
+.ms-ferramenta small { display: block; font-size: 12px; color: #dce3e6; }
+.ms-ferramenta button { border-radius: 10px; border: 1px solid #ffffff50; background: transparent; color: white; font: inherit; font-weight: 600; padding: 8px 10px; }
+.ms-ferramenta button:hover, .ms-ferramenta button.ms-confirmar { background: #c8f9ef; color: #143d3a; }
+.ms-ferramenta a { color: #c8f9ef; font-size: 12px; padding: 5px; }
+@media (max-width: 860px) {
+  .ms-ferramenta { top: 48px; left: 8px; right: auto; }
+  .ms-ferramenta:has(span) { top: 46px; right: auto; justify-content: flex-start; gap: 4px; }
+}
+/* Manter o aviso da incidência e a orientação anatômica livres mesmo em visores estreitos. */
+.v-visor:has(.v-orient, .v-vistas) .ms-ferramenta { top: 50px; }
+@media (max-width: 860px) {
+  .v-visor:has(.v-orient, .v-vistas) .ms-ferramenta { top: 82px; }
+}

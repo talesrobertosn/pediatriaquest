@@ -1,0 +1,152 @@
+/*
+ * Modo Natal na página inicial (docs/design/MODO-NATAL.md), refeito em 21/11/2026: poucas peças, bem distribuídas.
+ * Arte em scripts/natal/ (3 px por pixel da arte). O fio do topo fica em 3 px (a escala da cena embaixo dele); a
+ * árvore, a guirlanda e o boneco, que ficam junto da interface, em 2 px (2/3 da imagem).
+ * Cada peça que acende tem a camada da luz dela em mix-blend-mode: screen, que cai no que está em volta.
+ * Animação só de opacity e transform; com "menos animação", tudo aceso e parado.
+ */
+
+/* ── Em cima: o fio de lâmpadas na borda do cenário ── */
+.natal-fio { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 168px; pointer-events: none;
+  background: url('/pixel/natal/fio-topo.png') repeat-x 40px 0 / 480px 60px; image-rendering: pixelated; }
+.natal-fio__luz { position: absolute; inset: 0; background: url('/pixel/natal/fio-topo-luz-a.png') repeat-x 40px 0 / 480px 168px;
+  mix-blend-mode: screen; animation: natal-piscar 3.4s ease-in-out infinite; }
+.natal-fio__luz--b { background-image: url('/pixel/natal/fio-topo-luz-b.png'); animation-delay: -1.7s; }
+@keyframes natal-piscar { 0%, 40% { opacity: 1; } 55%, 85% { opacity: 0.35; } 100% { opacity: 1; } }
+@keyframes natal-respirar { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+/* A data e o título descem um pouco para as lâmpadas não encostarem neles. */
+[data-natal="sim"] .jn-heroi { padding-top: calc(clamp(1.25rem, 2.4vw, 2.25rem) + 1.6rem); }
+
+/* ── No meio: a árvore em pé em cima da barra de atalhos, no canto direito ──
+   Desde 26/11/2026 os Shorts ficam entre a trilha e a barra (pedido do Tales), e a árvore desceu junto com a barra:
+   o pé assenta na borda de cima dela e a copa sobe no espaço que a barra abre em cima no modo Natal. */
+.natal-arvore { position: absolute; z-index: 4; right: 56px; top: -186px; width: 146px; height: 196px; pointer-events: none; }
+[data-natal="sim"] .jn-atalhos { margin-top: 150px !important; }
+.natal-arvore__img { position: absolute; left: 0; top: 0; width: 146px; height: 196px;
+  background: url('/pixel/natal/arvore.png') no-repeat 0 0 / 146px 196px; image-rendering: pixelated; }
+.natal-arvore__luz { position: absolute; z-index: -1; left: -80px; top: -80px; width: 306px; height: 300px;
+  background: url('/pixel/natal/arvore-luz.png') no-repeat 0 0 / 306px 300px; mix-blend-mode: screen; animation: natal-respirar 5s ease-in-out infinite; }
+.natal-arvore__pisca { position: absolute; inset: 0; background: url('/pixel/natal/arvore-pisca.png') no-repeat 0 0 / 146px 196px;
+  mix-blend-mode: screen; animation: natal-piscar 2.8s ease-in-out infinite; }
+.natal-arvore__estrela { position: absolute; left: 51px; top: -7px; width: 44px; height: 44px;
+  background: url('/pixel/natal/arvore-estrela.png') no-repeat 0 0 / 44px 44px; mix-blend-mode: screen; animation: natal-respirar 2.4s ease-in-out infinite; }
+@media (max-width: 60rem) {
+  /* No celular a árvore fica pequena, em pé na barra, no canto direito. */
+  [data-natal="sim"] .jn-atalhos { margin-top: 84px !important; }
+  .natal-arvore { right: 0.6rem; top: -84px; width: 66px; height: 88px; }
+  .natal-arvore__img { transform: scale(0.45); transform-origin: 0 0; }
+}
+
+/* ── A guirlanda pendurada no canto de cima à esquerda da barra de atalhos, por cima da caixa ── */
+/* Sem z-index aqui: a barra não vira um contexto de camadas, e a guirlanda (z 5) passa por cima da trilha (z 4). */
+[data-natal="sim"] .jn-atalhos { position: relative; }
+.natal-guirlanda { position: absolute; z-index: 5; top: -70px; left: -80px; width: 159px; height: 189px; pointer-events: none;
+  background: url('/pixel/natal/guirlanda.png') no-repeat 0 0 / 159px 189px; image-rendering: pixelated; }
+.natal-guirlanda__luz { position: absolute; z-index: -1; left: -72px; top: -72px; width: 303px; height: 333px;
+  background: url('/pixel/natal/guirlanda-luz.png') no-repeat 0 0 / 303px 333px; mix-blend-mode: screen; animation: natal-respirar 3.6s ease-in-out infinite; }
+@media (max-width: 60rem) {
+  .natal-guirlanda { top: -42px; left: -30px; transform: scale(0.42); transform-origin: 0 0; }
+}
+
+/* ── Embaixo: o boneco de neve com a caneca e a lanterna, junto da turma do cartão do Instagram (o monte de neve passa da borda) ── */
+[data-natal="sim"] .jn-fim, [data-natal="sim"] .ip--vitrine.jn { position: relative; }
+.natal-boneco-ancora { position: absolute; right: 0; bottom: 0; width: 0; height: 0; pointer-events: none; }
+.natal-boneco { position: absolute; z-index: 3; right: -58px; bottom: -40px; width: 170px; height: 128px;
+  background: url('/pixel/natal/boneco.png') no-repeat 0 0 / 170px 128px; image-rendering: pixelated; }
+.natal-boneco__luz { position: absolute; z-index: -1; left: -40px; top: -40px; width: 250px; height: 208px;
+  background: url('/pixel/natal/boneco-luz.png') no-repeat 0 0 / 250px 208px; mix-blend-mode: screen; animation: natal-chama 2.2s ease-in-out infinite; }
+.natal-boneco__vapor { position: absolute; left: 26px; top: 54px; width: 28px; height: 32px;
+  background: url('/pixel/natal/boneco-vapor.png') no-repeat 0 0 / 28px 32px; opacity: 0; animation: natal-vapor 3.6s ease-out infinite; }
+.natal-boneco__vapor--2 { left: 30px; animation-delay: -1.8s; }
+@keyframes natal-chama { 0%, 100% { opacity: 0.85; } 30% { opacity: 1; } 55% { opacity: 0.78; } 80% { opacity: 0.95; } }
+@keyframes natal-vapor { 0% { opacity: 0; transform: translateY(6px) scaleX(0.9); } 25% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-14px) scaleX(1.15); } }
+@media (min-width: 60.0625rem) and (max-width: 82rem) { .natal-boneco { right: -16px; } }
+@media (max-width: 60rem) {
+  /* No celular a turma do cartão fica à direita: o boneco vai para o canto esquerdo, embaixo do botão. */
+  .natal-boneco-ancora { right: auto; left: 0; }
+  .natal-boneco { right: auto; left: -8px; bottom: -36px; transform: scale(0.6); transform-origin: 0 100%; }
+}
+
+/* As peças que passam da borda não podem criar rolagem lateral. */
+[data-natal="sim"] body { overflow-x: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-fio__luz, .natal-arvore__luz, .natal-arvore__pisca, .natal-arvore__estrela, .natal-guirlanda__luz, .natal-boneco__luz { animation: none; }
+  .natal-boneco__vapor { animation: none; opacity: 0.5; }
+  .natal-boneco__vapor--2 { display: none; }
+}
+
+/* O fio segue a grade de atalhos, inclusive quando ela quebra em várias linhas. */
+.jn-atalhos--natal { position: relative; }
+.jn-atalhos--natal li { position: relative; padding-bottom: 18px; }
+.natal-fio-atalho { position: absolute; inset: auto 0 1px; height: 16px; pointer-events: none; }
+.natal-fio-atalho::before { content: ""; position: absolute; inset: 0 -1px auto; height: 8px;
+  border: solid #765138; border-width: 0 0 2px; border-radius: 0 0 48% 48%; }
+.natal-fio-atalho__lampada { position: absolute; left: calc(50% - 9px); top: 2px; width: 18px; height: 23px; }
+.natal-fio-atalho__vidro { display: block; width: 100%; height: 100%; opacity: .55; transform-origin: 50% 0;
+  background: url('/pixel/natal/atalhos-vidro.png') no-repeat calc(var(--casa) * -18px) 0 / 108px 23px; }
+.natal-fio-atalho__lampada[data-acesa="true"] .natal-fio-atalho__vidro { opacity: 1;
+  filter: drop-shadow(0 2px 5px rgb(var(--cor-lampada) / .9)); }
+.natal-fio-atalho__lampada[data-balanco="true"] .natal-fio-atalho__vidro { animation: natal-balanco 750ms ease-out; }
+@keyframes natal-balanco { 25% { transform: rotate(19deg); } 55% { transform: rotate(-12deg); } 80% { transform: rotate(5deg); } }
+.natal-neve-atalhos { position: absolute; top: 0; left: 2%; width: 96%; height: 12px; pointer-events: none;
+  opacity: var(--natal-neve); transform: scaleY(var(--natal-neve)); transform-origin: top;
+  background: url('/pixel/natal/geada-atalhos.png') repeat-x 0 0 / 144px 12px; }
+.natal-reflexos { display: flex; position: absolute; inset: auto 2% 0; height: 58px; pointer-events: none; z-index: 2; }
+.natal-reflexos i { flex: 1; opacity: 0; transition: opacity .26s;
+  background: radial-gradient(ellipse at 50% 105%, rgb(var(--cor-lampada) / .34), transparent 67%); }
+.natal-reflexos i[data-acesa="true"] { opacity: 1; }
+.natal-caneca { position: relative; display: block; flex: none; width: 44px; height: 35px;
+  background: url('/pixel/natal/caneca-sequencia.png') center / contain no-repeat; margin: 8px 0 0 7px; }
+.natal-caneca__vapor { position: absolute; width: 15px; height: 18px; bottom: 21px; left: 12px;
+  background: url('/pixel/natal/boneco-vapor.png') center / contain no-repeat; opacity: var(--natal-vapor);
+  animation: natal-bafo 3s ease-out infinite; }
+.natal-caneca__vapor--2 { animation-delay: -1.45s; left: 16px; }
+@keyframes natal-bafo { from { opacity: var(--natal-vapor); transform: translateY(3px); } to { opacity: 0; transform: translateY(-14px); } }
+.natal-arvore__toque { position: absolute; pointer-events: auto; top: -8px; left: 49px; width: 48px; height: 48px;
+  background: transparent; border: 0; border-radius: 50%; z-index: 3; cursor: pointer; }
+.natal-arvore__toque:focus-visible { outline: 2px solid #f1c978; }
+.natal-arvore--meta .natal-arvore__estrela { filter: drop-shadow(0 0 9px #ffe195); opacity: 1; }
+.natal-arvore__surpresa, .natal-arvore__festa { position: absolute; inset: 0; pointer-events: none; }
+.natal-arvore__festa { background: radial-gradient(ellipse at 50% 15%, #ffe5a957, transparent 67%); animation: natal-respirar 1s 2; }
+.natal-arvore__surpresa i { position: absolute; width: 4px; height: 4px; left: 50%; top: 12px; opacity: 0;
+  background: #fff3cf; box-shadow: 0 0 7px #e9d8a3; animation: natal-neve-estrela 1s var(--d) ease-out both; }
+@keyframes natal-neve-estrela { 20% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)); } }
+.natal-treno { position: absolute; z-index: -1; inset: 14% 0 auto 44%; height: 74px;
+  pointer-events: none; clip-path: inset(-24px 0 0); }
+.natal-treno i { display: block; position: absolute; left: -115px; width: 106px; height: 34px;
+  background: url('/pixel/natal/treno-noturno.png') center / contain no-repeat;
+  animation: natal-travessar 10s linear both; }
+.natal-treno[data-em-vista="false"] i { animation-play-state: paused; }
+@keyframes natal-travessar { to { transform: translate(115vw, -20px); } }
+@media (max-width: 60rem) {
+  .natal-treno { inset: clamp(13rem, 61vw, 16.2rem) 0 auto; }
+  .jn-heroi--vitrine .natal-treno { grid-row: 2 / 3; grid-column: 1 / -1; inset: 24px 0 auto; }
+  .natal-treno i { width: 77px; height: 25px; }
+}
+.natal-faixa-enfeite { display: contents; }
+[data-natal="sim"] .natal-faixa-enfeite:not(:empty) { display: block; position: relative; }
+[data-natal="sim"] .natal-faixa-enfeite:not(:empty)::after { content: ""; pointer-events: none; position: absolute; z-index: 1;
+  right: 5px; top: -5px; width: 38px; height: 26px; background: url('/pixel/natal/laco-faixa.png') center / contain no-repeat; }
+[data-natal="sim"] .natal-faixa-enfeite--simulado:not(:empty)::before { content: ""; pointer-events: none;
+  position: absolute; top: 0; left: 3%; right: 3%; z-index: 1; height: 8px; opacity: .78;
+  background: url('/pixel/natal/geada-atalhos.png') repeat-x 0 0 / 108px 9px; }
+.natal-corujinha-ancora { position: absolute; top: -86px; left: 0; pointer-events: none; z-index: 9; }
+.natal-corujinha { position: absolute; top: 0; left: -22px; width: 44px; height: 32px; z-index: 9;
+  animation: natal-visita 6.6s ease-in-out both; }
+.ip:has(.natal-corujinha) .hd-palco .hd-coruja { visibility: hidden; }
+@keyframes natal-visita {
+  0%, 100% { transform: translate(var(--origem-x), var(--origem-y)); }
+  16%, 80% { transform: translate(0, 0); }
+}
+@media (max-width: 60rem) {
+  .natal-corujinha-ancora { top: -43px; left: -8px; }
+  .natal-corujinha { left: -18px; width: 36px; height: 26px; }
+  .natal-arvore__toque { top: -22px; left: 24px; width: 98px; height: 98px; }
+  .natal-caneca { width: 31px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .natal-fio-atalho__vidro, .natal-caneca__vapor, .natal-arvore__festa, .natal-arvore__surpresa i { animation: none !important; }
+  .natal-arvore__surpresa i { transform: translate(var(--x), var(--y)); opacity: 1; }
+  .natal-reflexos i { transition: none; }
+}

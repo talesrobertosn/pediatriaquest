@@ -1,0 +1,155 @@
+{
+ "formato": "ortoquestoes.planejamento",
+ "versaoEsquema": 1,
+ "criadoEm": "2026-12-15T12:00:00.000Z",
+ "imagem": {
+  "nome": "atq-direita-autor-pos.webp",
+  "larguraPx": 930,
+  "alturaPx": 715
+ },
+ "planos": [
+  {
+   "versaoEsquema": 1,
+   "id": "P",
+   "nome": "Pós real",
+   "lado": "D",
+   "calibracao": {
+    "metodo": "distancia-conhecida",
+    "mmPorPx": 0.359685275384039,
+    "confianca": "alta",
+    "descricao": "Cúpula de 48 mm (diâmetro externo informado pelo autor): círculo ajustado a 74 pontos do contorno externo do hemisfério, 133,4 px (resíduo 0,3 px) → 0,360 mm/px, incerteza ≈ 1%.",
+    "origem": {
+     "a": {
+      "x": 166.9,
+      "y": 236.6
+     },
+     "b": {
+      "x": 300.3,
+      "y": 236.6
+     },
+     "distanciaRealMm": 48,
+     "px": 133.45,
+     "incertezaRelativa": 0.01,
+     "centroCupula": {
+      "x": 233.6,
+      "y": 236.6
+     },
+     "residuoPx": 0.3,
+     "limiaresTestados": [
+      215,
+      220,
+      225
+     ],
+     "diametrosPx": [
+      133.8,
+      133.45,
+      133.2
+     ]
+    },
+    "avisos": [
+     "Calibrado pela própria cúpula de 48 mm, no plano do quadril."
+    ]
+   },
+   "marcos": {
+    "D": {
+     "bordaCabeca": [
+      {
+       "x": 233.3,
+       "y": 270.8
+      },
+      {
+       "x": 214.3,
+       "y": 265.7
+      },
+      {
+       "x": 200.3,
+       "y": 251.8
+      },
+      {
+       "x": 195.2,
+       "y": 232.7
+      },
+      {
+       "x": 200.3,
+       "y": 213.6
+      }
+     ],
+     "trocanterMenor": {
+      "x": 210,
+      "y": 384
+     },
+     "eixoProximal": {
+      "x": 158,
+      "y": 440
+     },
+     "eixoDistal": {
+      "x": 166.5,
+      "y": 560
+     }
+    },
+    "E": {
+     "bordaCabeca": [
+      {
+       "x": 640.7,
+       "y": 278.2
+      },
+      {
+       "x": 628.4,
+       "y": 251.9
+      },
+      {
+       "x": 630.9,
+       "y": 223
+      },
+      {
+       "x": 647.6,
+       "y": 199.3
+      },
+      {
+       "x": 673.9,
+       "y": 187
+      },
+      {
+       "x": 702.8,
+       "y": 189.5
+      }
+     ],
+     "trocanterMenor": {
+      "x": 708,
+      "y": 384
+     },
+     "eixoProximal": {
+      "x": 768.5,
+      "y": 460
+     },
+     "eixoDistal": {
+      "x": 761,
+      "y": 700
+     }
+    },
+    "lagrimaD": {
+     "x": 298,
+     "y": 284
+    },
+    "lagrimaE": {
+     "x": 609,
+     "y": 281
+    }
+   },
+   "bloqueios": {
+    "cupula": false,
+    "haste": false
+   },
+   "observacoes": "Pós real medido (conferir). Cúpula: círculo de 48 mm ajustado ao contorno externo; inclinação 45,8° pela face de abertura (bordas a −135° e 45,5° do centro) contra a linha das lágrimas. Anteversão pela elipse da abertura: eixo menor ≈ 18 px (6,5 mm), cerca de 8° (Lewinnek) a 11° (Widmer), ±4°; a AP não distingue ante de retroversão. Centro de rotação = centro da cabeça protética (27,4 mm).",
+   "cupula": {
+    "modelo": "edu-cupula-hemisferica",
+    "tamanho": "48 mm",
+    "centro": {
+     "x": 233.6,
+     "y": 236.6
+    },
+    "inclinacao": 45.8
+   }
+  }
+ ]
+}

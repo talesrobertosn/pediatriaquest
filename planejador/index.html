@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>OrtoQuestões Surgical Planner · Planejamento cirúrgico ortopédico interativo</title>
+<meta name="description" content="Planeje, visualize e compreenda: artroplastia do quadril e do joelho, osteotomias, trauma e ossos em 3D. Educacional, grátis e sem cadastro." />
+<meta name="theme-color" content="#0b3a35" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="OrtoQuestões Surgical Planner" />
+<meta property="og:description" content="Planejamento cirúrgico ortopédico interativo e educacional. Grátis, sem cadastro, no computador, no tablet e no celular." />
+<meta property="og:image" content="https://ortoquestoes.com.br/planejamento-cirurgico/capturas/quadril-grande.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../src/marca/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --verdete: #14655e; --verdete-veu: #e6efee; --porcelana: #f1f3f2;
+  --superficie: #fff; --traco: #dce2e0; --grafite: #12181a; --ardosia: #5b686c; --ouro: #f4cf7c; --aviso: #9a6b12; --acerto: #1f7a4d;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --verdete: #4fb3a5; --verdete-veu: #183230; --porcelana: #0f1413; --superficie: #171e1d; --traco: #2b3836; --grafite: #f1f3f2; --ardosia: #a9b5b3; --aviso: #f0c46a; --acerto: #6fd39a; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--porcelana); color: var(--grafite); font: 400 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--verdete); }
+img { max-width: 100%; display: block; }
+.caixa { max-width: 72rem; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.titulo { font-family: "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -.02em; }
+.rotulo { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--verdete); }
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid transparent; }
+.botao-principal { background: #14655e; color: #fff; }
+.botao-principal:hover { background: #0f4f49; }
+.botao-secundario { background: var(--superficie); color: var(--grafite); border-color: var(--traco); }
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+
+.barra { position: sticky; top: 0; z-index: 3; background: var(--porcelana); border-bottom: 1px solid var(--traco); }
+.barra .caixa { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; color: var(--grafite); text-decoration: none; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 16px; }
+.marca b { font-weight: 800; } .marca span span { color: var(--ardosia); font-weight: 600; }
+.barra nav { display: flex; gap: 20px; align-items: center; font-size: 15px; }
+.barra nav a:not(.botao) { color: var(--ardosia); text-decoration: none; }
+.barra nav a:not(.botao):hover { color: var(--grafite); }
+@media (max-width: 760px) { .barra nav a:not(.botao) { display: none; } .marca span span { display: none; } .barra .botao { padding: 0 14px; } }
+
+.heroi { background: #0b3a35; color: #f1f3f2; overflow: hidden; }
+.heroi .caixa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(40px, 7vw, 88px); }
+.heroi .rotulo { color: #8fd4c9; }
+.heroi h1 { margin: 0 0 16px; font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+.heroi h1 em { font-style: normal; color: #f4cf7c; }
+.heroi p.lead { margin: 0 0 28px; color: #c9d8d5; font-size: 1.1875rem; max-width: 34ch; }
+.heroi .acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+.heroi .botao-principal { background: #f4cf7c; color: #1b1208; }
+.heroi .botao-principal:hover { background: #f8dc9c; }
+.heroi .botao-secundario { background: transparent; color: #f1f3f2; border-color: rgba(241,243,242,.35); }
+.heroi .botao-secundario:hover { border-color: #f1f3f2; }
+.heroi .botao-principal small { font-weight: 500; opacity: .85; }
+.regioes-entrada { margin-top: 20px; }
+.regioes-entrada p { margin: 0 0 8px; font-size: 14px; color: #a9c4bf; }
+.regioes-entrada ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.regioes-entrada a { display: inline-flex; flex-direction: column; min-height: 44px; justify-content: center; padding: 6px 14px; border: 1px solid rgba(241,243,242,.35); border-radius: 10px; color: #f1f3f2; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.2; }
+.regioes-entrada a span { font-weight: 400; font-size: 12px; color: #a9c4bf; }
+.regioes-entrada a:hover { border-color: var(--ouro); }
+.heroi .fatos { display: flex; gap: 8px 20px; flex-wrap: wrap; margin: 28px 0 0; padding: 0; list-style: none; font-size: 15px; color: #a9c4bf; }
+.heroi .fatos li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: #f4cf7c; margin-right: 8px; vertical-align: 1px; }
+@media (max-width: 900px) { .heroi .caixa { grid-template-columns: 1fr; } }
+
+.monitor { margin: 0; border-radius: 14px; background: #050807; padding: 10px 10px 0; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 24px 60px rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.08); }
+.monitor img { border-radius: 6px 6px 0 0; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #0f1413; }
+.monitor figcaption { padding: 10px 6px 12px; font-size: 13px; color: #a9b5b3; }
+
+section { padding: clamp(48px, 7vw, 88px) 0; }
+section h2 { margin: 0 0 12px; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.1; font-weight: 800; text-wrap: balance; }
+section .intro { margin: 0 0 32px; color: var(--ardosia); max-width: 60ch; }
+
+.galeria { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+.galeria .monitor { grid-column: span 4; }
+.galeria .monitor.largo { grid-column: span 8; }
+@media (max-width: 900px) { .galeria .monitor, .galeria .monitor.largo { grid-column: span 12; } }
+
+.modulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--traco); }
+.modulos li { padding: 20px 0; border-bottom: 1px solid var(--traco); }
+.modulos a { color: var(--grafite); text-decoration: none; font-weight: 650; font-size: 1.125rem; }
+.modulos a:hover { color: var(--verdete); text-decoration: underline; }
+.modulos p { margin: 6px 0 0; color: var(--ardosia); font-size: 15px; }
+.estagio { font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; border: 1px solid; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+.e-pronto { color: var(--acerto); } .e-beta { color: var(--verdete); } .e-experimental { color: var(--aviso); }
+
+.passos { counter-reset: passo; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 32px; margin: 0; padding: 0; list-style: none; }
+.passos li { counter-increment: passo; position: relative; padding-top: 44px; }
+.passos li::before { content: counter(passo); position: absolute; top: 0; left: 0; width: 32px; height: 32px; border-radius: 8px; background: var(--verdete-veu); color: var(--verdete); display: grid; place-items: center; font-weight: 800; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+.passos b { display: block; font-size: 1.0625rem; }
+.passos span { color: var(--ardosia); font-size: 15px; }
+
+.faixa { background: var(--superficie); border-top: 1px solid var(--traco); border-bottom: 1px solid var(--traco); }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+@media (max-width: 900px) { .duas { grid-template-columns: 1fr; } }
+.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.lista li { padding-left: 22px; position: relative; }
+.lista li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--verdete); }
+.discreto { font-size: 15px; color: var(--ardosia); max-width: 76ch; }
+.discreto b { color: var(--grafite); }
+footer { padding: 32px 0 48px; border-top: 1px solid var(--traco); font-size: 15px; color: var(--ardosia); }
+footer .caixa { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="caixa">
+    <a class="marca" href="./" aria-label="OrtoQuestões Surgical Planner, início">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.7" fill="#14655E"/><g transform="scale(.32)"><g fill="#F6EEDB" opacity=".5"><circle cx="30" cy="30" r="6.5"/><rect x="43" y="25.5" width="34" height="9" rx="4.5"/><circle cx="30" cy="70" r="6.5"/><rect x="43" y="65.5" width="26" height="9" rx="4.5"/></g><circle cx="30" cy="50" r="9" fill="#F4CF7C"/><rect x="43" y="45" width="40" height="10" rx="5" fill="#F4CF7C"/><path d="M25.8 50.2l2.9 3 5.6-6" fill="none" stroke="#14655E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <span><b>OrtoQuestões</b> <span>Surgical Planner</span></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#galeria">Telas</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a class="botao botao-principal" href="app/">Abrir o planejador</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="heroi">
+    <div class="caixa">
+      <div>
+        <p class="rotulo">Planejamento cirúrgico ortopédico interativo</p>
+        <h1 class="titulo">Planeje. Visualize. <em>Compreenda.</em></h1>
+        <p class="lead">Do quadril ao trauma, na radiografia real: cada número vem de uma conta que você pode conferir.</p>
+        <div class="acoes">
+          <a class="botao botao-principal" href="app/#/quadril">Abrir o exemplo: quadril, artroplastia total <small>(radiografia da pelve)</small></a>
+          <a class="botao botao-secundario" href="app/">Ver todos os módulos</a>
+        </div>
+        <nav class="regioes-entrada" aria-label="Escolher por região">
+          <p>Ou escolha a região:</p>
+          <ul>
+            <li><a href="app/#/quadril">Quadril <span>artroplastia total</span></a></li>
+            <li><a href="app/#/joelho">Joelho <span>eixo, osteotomia e prótese</span></a></li>
+            <li><a href="app/#/placa">Trauma <span>placa e parafusos</span></a></li>
+            <li><a href="app/#/hexapode">Deformidade <span>fixador hexápode</span></a></li>
+            <li><a href="app/#/aprender">Aprender <span>12 lições de quadril</span></a></li>
+          </ul>
+        </nav>
+        <ul class="fatos">
+          <li>Grátis, sem cadastro</li>
+          <li>A imagem não sai do aparelho</li>
+          <li>Feito para ensinar</li>
+        </ul>
+      </div>
+      <figure class="monitor">
+        <img src="capturas/quadril-grande.webp" width="1440" height="900" alt="Planejamento de artroplastia do quadril: cúpula e haste genéricas sobre a radiografia da pelve, com o painel de medidas pré-operatórias." fetchpriority="high" />
+        <figcaption>Artroplastia do quadril: offset, centro de rotação e discrepância medidos na radiografia.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="galeria">
+    <div class="caixa">
+      <p class="rotulo">Telas reais</p>
+      <h2 class="titulo">O que você vê é o que o programa faz</h2>
+      <p class="intro">Capturas do próprio planejador, sem montagem. Radiografias do acervo do OrtoQuestões, sem identificação; modelos sintéticos, onde existirem, aparecem rotulados como tal.</p>
+      <div class="galeria">
+        <figure class="monitor largo"><img src="capturas/panoramica-grande.webp" loading="lazy" width="1440" height="900" alt="Panorâmica dos membros inferiores com eixo mecânico, ângulos do joelho e osteotomia planejada." /><figcaption>Panorâmica: HKA, mLDFA, mMPTA, JLCA, CPAK e osteotomia pela linha de carga.</figcaption></figure>
+        <figure class="monitor"><img src="capturas/ossos-3d-grande.webp" loading="lazy" width="1440" height="900" alt="Fêmur e tíbia em 3D com os planos de corte da artroplastia do joelho." /><figcaption>Ossos 3D: cortes da ATJ e volume ressecado.</figcaption></figure>
+        <figure class="monitor"><img src="capturas/hexapode-grande.webp" loading="lazy" width="1440" height="900" alt="Fixador hexápode com anéis, seis hastes e a deformidade em seis graus de liberdade." /><figcaption>Hexápode: deformidade, hastes e progressão.</figcaption></figure>
+        <figure class="monitor"><img src="capturas/joelho-curto-grande.webp" loading="lazy" width="1440" height="900" alt="Radiografia do joelho com as linhas articulares e o eixo estimado." /><figcaption>Joelho curto: ângulos locais; HKA só estimado.</figcaption></figure>
+        <figure class="monitor"><img src="capturas/aprender-grande.webp" loading="lazy" width="1440" height="900" alt="Lição sobre a radiografia certa, com cálculo, armadilhas e exercício." /><figcaption>Aprender: doze lições com exercício.</figcaption></figure>
+        <figure class="monitor"><img src="capturas/hto-grande.webp" loading="lazy" width="1440" height="900" alt="Osteotomia tibial alta de abertura sobre panorâmica real: a tíbia distal gira na dobradiça e a cunha abre." /><figcaption>Osteotomia tibial alta sobre radiografia real.</figcaption></figure>
+        <figure class="monitor"><img src="capturas/estudio-grande.webp" loading="lazy" width="1440" height="900" alt="Estúdio de implantes lendo a tabela de tamanhos de um catálogo fictício em PDF." /><figcaption>Estúdio: tabelas de catálogo lidas no aparelho.</figcaption></figure>
+        <figure class="monitor largo"><img src="capturas/atj-grande.webp" loading="lazy" width="1440" height="900" alt="Panorâmica real com os cortes femoral e tibial da artroplastia por filosofia de alinhamento." /><figcaption>Filosofias de alinhamento da ATJ, sobre radiografia real.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="modulos" class="faixa">
+    <div class="caixa">
+      <p class="rotulo">Módulos</p>
+      <h2 class="titulo">Cada módulo diz em que pé está</h2>
+      <p class="intro"><b>Funcional</b>: pronto para estudar. <b>Beta</b>: funciona, ainda em refinamento. <b>Experimental</b>: mostra a ideia; use com espírito crítico.</p>
+      <ul class="modulos">
+        <li><a href="app/#/quadril">Artroplastia total do quadril</a><span class="estagio e-beta">Beta</span><p>Calibração, centro de rotação, offset, discrepância, cúpula e haste genéricas, redução virtual e planos A, B e C.</p></li>
+        <li><a href="app/#/joelho">Eixo do membro, osteotomia e ATJ</a><span class="estagio e-beta">Beta</span><p>Panorâmica: HKA, MAD, ângulos de Paley, CPAK, dobradiça arrastável e cortes por filosofia.</p></li>
+        <li><a href="app/#/joelho-curto">Joelho em radiografia curta</a><span class="estagio e-beta">Beta</span><p>Ângulos locais; o que depende do membro inteiro aparece como estimativa.</p></li>
+        <li><a href="app/#/hto">Osteotomia tibial alta</a><span class="estagio e-beta">Beta</span><p>Miniaci sobre panorâmica real: alvo, dobradiça, tíbia que gira e altura da cunha.</p></li>
+        <li><a href="app/#/alinhamento">Filosofias de alinhamento da ATJ</a><span class="estagio e-beta">Beta</span><p>Mecânico, anatômico, cinemático e restrito sobre a panorâmica real, com a espessura de cada ressecção.</p></li>
+        <li><a href="app/#/placa">Placa e parafusos</a><span class="estagio e-beta">Beta</span><p>Schatzker II simulado sobre radiografia real: placa convencional x bloqueada e comprimento dos parafusos.</p></li>
+        <li><a href="app/#/trauma">Redução de fratura no RX</a><span class="estagio e-experimental">Experimental</span><p>Na sua radiografia: degrau, alargamento e parafusos de uma placa genérica.</p></li>
+        <li><a href="app/#/hexapode">Fixador hexápode</a><span class="estagio e-experimental">Experimental</span><p>Seis graus de liberdade e o comprimento das hastes. Não gera prescrição.</p></li>
+        <li><a href="app/#/atlas-3d">Ossos 3D</a><span class="estagio e-experimental">Experimental</span><p>Cortes da ATJ com volume e redução de Schatzker por marcos e ICP.</p></li>
+        <li><a href="app/#/implantes">Estúdio de implantes</a><span class="estagio e-experimental">Experimental</span><p>Lê a tabela de tamanhos de um catálogo em PDF, no aparelho.</p></li>
+        <li><a href="app/#/aprender">Aprender a planejar a ATQ</a><span class="estagio e-pronto">Funcional</span><p>Doze lições com a conta feita, as armadilhas e exercício.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="caixa">
+      <p class="rotulo">Como funciona</p>
+      <h2 class="titulo">Oito passos, do arquivo ao plano salvo</h2>
+      <ol class="passos">
+        <li><b>Abra a imagem</b><span>Um caso de demonstração ou a sua radiografia (PNG, JPEG ou DICOM).</span></li>
+        <li><b>Calibre</b><span>Esfera de referência, régua ou magnificação: o programa mostra quão confiável ficou.</span></li>
+        <li><b>Marque a anatomia</b><span>Pontos e linhas arrastáveis, com dica do que marcar em cada passo.</span></li>
+        <li><b>Leia as medidas</b><span>Cada número muda na hora quando você move um ponto.</span></li>
+        <li><b>Escolha o implante</b><span>Componentes genéricos em tamanhos, sem imitar produto comercial.</span></li>
+        <li><b>Simule</b><span>Redução virtual, correção da osteotomia, cortes da artroplastia.</span></li>
+        <li><b>Compare planos</b><span>A, B e C, com a discrepância residual de cada um.</span></li>
+        <li><b>Exporte</b><span>Imagem do plano, relatório para imprimir ou salvar em PDF e arquivo do projeto para reabrir depois.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="caixa duas">
+      <div>
+        <p class="rotulo">Para aprender</p>
+        <h2 class="titulo">Feito para quem está aprendendo a planejar</h2>
+        <ul class="lista">
+          <li>Modo guiado, passo a passo, e modo livre para quem já sabe o caminho.</li>
+          <li>Lições curtas com a conta aberta e um exercício que corrige na hora.</li>
+          <li>Fontes citadas nas lições; nenhum número inventado.</li>
+          <li><a href="app/#/glossario">Glossário</a> com os termos do planejamento, de offset a CPAK.</li>
+          <li>O que é estimativa aparece como estimativa: sem calibração, nenhum milímetro "exato".</li>
+        </ul>
+      </div>
+      <figure class="monitor"><img src="capturas/placa-grande.webp" loading="lazy" width="1440" height="900" alt="Radiografia real do joelho com fratura de Schatzker II simulada, reduzida e fixada com placa lateral bloqueada." /><figcaption>Placa e parafusos sobre radiografia real (fratura simulada, rotulada como tal).</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa duas">
+      <div>
+        <p class="rotulo">Onde usar</p>
+        <h2 class="titulo">No computador, no tablet e no celular</h2>
+        <p>Disponível em computadores, tablets e celulares. Para planejar, a tela grande ajuda; no celular a imagem amplia com dois dedos, e para revisar uma lição no plantão ele basta.</p>
+        <p class="discreto">Seu progresso e suas preferências ficam guardados neste navegador. Nada exige conta.</p>
+      </div>
+      <div>
+        <p class="discreto"><b>Ferramenta educacional.</b> O OrtoQuestões Surgical Planner não é dispositivo médico, não foi validado clinicamente e não substitui o julgamento do cirurgião nem as ferramentas aprovadas do seu serviço. Implantes são genéricos e não correspondem a produtos comerciais.</p>
+        <p><a class="botao botao-principal" href="app/">Abrir o planejador</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="caixa">
+    <span>OrtoQuestões Surgical Planner · educacional</span>
+    <a href="/">OrtoQuestões</a>
+  </div>
+</footer>
+</body>
+</html>

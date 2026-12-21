@@ -1,0 +1,91 @@
+{
+  "balanca": {
+    "arquivo": "/pixel/enfeites/balanca.png",
+    "quadro": [
+      48,
+      48
+    ],
+    "quadros": 16,
+    "fps": 8,
+    "ancora": "base",
+    "descricao": "Balança de dois pratos de latão sobre pé de madeira; o travessão oscila devagar e para nivelado (comparação entre duas coisas)."
+  },
+  "lupa": {
+    "arquivo": "/pixel/enfeites/lupa.png",
+    "quadro": [
+      48,
+      48
+    ],
+    "quadros": 16,
+    "fps": 8,
+    "ancora": "centro",
+    "descricao": "Lupa de latão e cabo de madeira passando sobre um pergaminho com um fêmur a nanquim; na lente o desenho aparece ampliado."
+  },
+  "carimbo-certo": {
+    "arquivo": "/pixel/enfeites/carimbo-certo.png",
+    "quadro": [
+      48,
+      48
+    ],
+    "quadros": 16,
+    "fps": 8,
+    "ancora": "base",
+    "descricao": "Carimbo de madeira que desce, bate e levanta deixando um ✓ verde no papel."
+  },
+  "carimbo-errado": {
+    "arquivo": "/pixel/enfeites/carimbo-errado.png",
+    "quadro": [
+      48,
+      48
+    ],
+    "quadros": 16,
+    "fps": 8,
+    "ancora": "base",
+    "descricao": "Carimbo de madeira que desce, bate e levanta deixando um ✗ vermelho no papel."
+  },
+  "trofeu": {
+    "arquivo": "/pixel/enfeites/trofeu.png",
+    "quadro": [
+      48,
+      48
+    ],
+    "quadros": 16,
+    "fps": 8,
+    "ancora": "base",
+    "descricao": "Taça de ouro com alças, rubi e safiras sobre base de madeira com plaquinha; brilho que corre e faíscas (ranking, o que mais cai)."
+  },
+  "pergaminho": {
+    "arquivo": "/pixel/enfeites/pergaminho.png",
+    "quadro": [
+      48,
+      48
+    ],
+    "quadros": 16,
+    "fps": 8,
+    "ancora": "centro",
+    "descricao": "Pergaminho pendurado e aberto, com o selo de cera vermelho com um osso, tremulando de leve (o \"na prova\", a regra de ouro)."
+  },
+  "pergaminho-abrir": {
+    "arquivo": "/pixel/enfeites/pergaminho-abrir.png",
+    "quadro": [
+      48,
+      48
+    ],
+    "quadros": 16,
+    "fps": 8,
+    "ancora": "centro",
+    "descricao": "Entrada do pergaminho: desenrola de uma vez e mostra o selo; sem laço, termina no quadro 0 de \"pergaminho\".",
+    "laco": false
+  },
+  "regua": {
+    "arquivo": "/pixel/enfeites/regua.png",
+    "quadro": [
+      48,
+      48
+    ],
+    "quadros": 16,
+    "fps": 8,
+    "ancora": "centro",
+    "descricao": "Régua de madeira com marcas e números de 0 a 4; o cursor de latão corre, para no 3 e volta (a régua de números do vídeo)."
+  }
+}

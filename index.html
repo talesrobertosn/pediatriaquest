@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>
+      Orto Questões (OrtoQuestões): banco de questões de ortopedia, TEOT e TARO
+    </title>
+    <meta
+      name="description"
+      content="Orto Questões (OrtoQuestões): questões de ortopedia comentadas, com provas anteriores do TEOT, TARO e R4, gabarito da banca, cronograma, simulados e flashcards."
+    />
+    <meta
+      name="keywords"
+      content="questões de ortopedia, banco de questões de ortopedia, questões TEOT, prova TEOT, questões TARO, prova TARO, questões ENARE, prova ENARE R4 ortopedia, questões TECOC, prova TECOC ombro e cotovelo, SBCOC, título de especialista em cirurgia do ombro e cotovelo, R4 ombro e cotovelo, questões comentadas de ortopedia, simulado de ortopedia, residência de ortopedia, ortopedia e traumatologia, título de especialista em ortopedia, provas anteriores de ortopedia, estudo para o TEOT, questões de cirurgia da mão, título de especialista em cirurgia da mão, prova de título de cirurgia da mão, simulado da prova de título de cirurgia da mão"
+    />
+    <meta name="author" content="Tales" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://ortoquestoes.com.br/" />
+    <meta name="theme-color" content="#F1F3F2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Orto Questões" />
+    <meta property="og:url" content="https://ortoquestoes.com.br/" />
+    <meta
+      property="og:title"
+      content="Orto Questões (OrtoQuestões) — banco de questões de ortopedia para TEOT e TARO"
+    />
+    <meta
+      property="og:description"
+      content="Questões comentadas para TEOT, TARO, cirurgia da mão, R4 ENARE, quadril e coluna, organizadas por assunto."
+    />
+    <!--
+      Prévia do link (WhatsApp, Instagram, Telegram...). O nome do arquivo muda
+      a cada imagem nova: os aplicativos guardam a prévia pelo endereço, e com o
+      nome antigo continuariam mostrando a imagem velha.
+    -->
+    <meta property="og:image" content="https://ortoquestoes.com.br/previa-orto-questoes-coluna.jpg" />
+    <meta property="og:image:secure_url" content="https://ortoquestoes.com.br/previa-orto-questoes-coluna.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Orto Questões: questões de ortopedia comentadas para TEOT, TARO e ENARE R4" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ortoquestoes.com.br/previa-orto-questoes-coluna.jpg" />
+    <!--
+      O SVG sozinho não basta: Safari e navegadores antigos ignoram favicon
+      vetorial, e o apple-touch-icon precisa ser PNG opaco. A ordem importa —
+      quem entende SVG usa o primeiro, o resto cai no .ico. Todos saem do mesmo
+      desenho, gerados por scripts/gerar_icones.py.
+    -->
+    <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32.png?v=3" type="image/png" sizes="32x32" />
+    <link rel="icon" href="./favicon-16.png?v=3" type="image/png" sizes="16x16" />
+    <link rel="icon" href="./favicon.ico?v=3" sizes="48x48" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" sizes="180x180" />
+    <!-- Instalar como aplicativo: manifesto (Android, computador) e metas do iPhone. -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <!--
+      A fonte da marca (nome no cabeçalho e títulos) aparece no alto de toda
+      página: pedida já, sem esperar o CSS chegar, o título não troca de fonte
+      na frente da pessoa. A Jersey 10 não entra aqui: no alto da tela ela só
+      aparece nos heróis de algumas páginas (ranking, cronograma, desempenho,
+      planos), não na inicial nem na maioria das outras.
+    -->
+    <link rel="preload" href="/src/marca/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <!--
+      Toda página fala com o Supabase logo na abertura (aviso do site, conta,
+      sincronização). A conexão segura (DNS, TCP, TLS: três voltas de rede no
+      celular) começa já, em paralelo com o código, e não depois dele.
+    -->
+    <link rel="preconnect" href="%SUPABASE_ORIGEM%" crossorigin />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Orto Questões" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // Aplica o tema antes da primeira pintura, para não haver piscada.
+      // O padrão do site é o claro; o escuro vale só para quem o escolheu
+      // (no botão do cabeçalho ou em Minha conta).
+      (function () {
+        try {
+          // O app grava o tema em JSON ("escuro", com aspas); aceita os dois formatos.
+          var t = (localStorage.getItem('ortoquestoes:tema') || '').replace(/"/g, '')
+          if (t !== 'claro' && t !== 'escuro') t = 'claro'
+          var claro = t === 'claro'
+          document.documentElement.dataset.tema = claro ? 'claro' : 'escuro'
+          if (!claro) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#101615')
+        } catch (e) {}
+        // O índice de questões começa a descer junto com o código, e não só
+        // depois dele: no celular isso tira uma volta inteira da rede. As
+        // páginas que não mostram questões (planos, termos, resumão...) não
+        // usam o índice: ali ele só disputaria a rede com o código da página.
+        try {
+          var rota = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]
+          var semIndice = ['entrar', 'conta', 'assinatura', 'termos', 'condicoes-assinatura', 'ligas', 'indicar', 'convite', 'emails', 'resumao']
+          // A pintura do login começa junto com o código, com apenas o recorte da tela atual.
+          if (rota === 'entrar') {
+            ;[['(min-width: 72rem)', 'cenario-v3.webp'], ['(max-width: 71.99rem)', 'movel-topo-v3.webp']].forEach(function (arte) {
+              var l = document.createElement('link')
+              l.rel = 'preload'; l.as = 'image'; l.media = arte[0]; l.fetchPriority = 'high'
+              l.href = './pixel/acesso/biblioteca/' + arte[1]
+              document.head.appendChild(l)
+            })
+          }
+          if (semIndice.indexOf(rota) < 0) window.__indiceOrtoQuestoes = fetch('./acervo/indice.json', { cache: 'no-cache' })
+        } catch (e) {}
+      })()
+    </script>
+    <!--
+      Dados estruturados. O buscador entende com isso o que o site é, quem o
+      mantém e que existe uma busca interna — informação que ele não extrairia
+      sozinho de uma aplicação que só monta o conteúdo depois do JavaScript.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://ortoquestoes.com.br/#website",
+        "name": "Orto Questões",
+        "alternateName": ["OrtoQuestões", "Orto Questoes", "OrtoQuestoes", "ortoquestoes"],
+        "url": "https://ortoquestoes.com.br/",
+        "inLanguage": "pt-BR",
+        "description": "Banco de questões comentadas para TEOT, TARO, cirurgia da mão, R4 ENARE, quadril e coluna, organizado por assunto.",
+        "author": { "@type": "Person", "name": "Tales" },
+        "publisher": { "@id": "https://ortoquestoes.com.br/#organization" },
+        "sameAs": ["https://www.instagram.com/ortoquestoes"],
+        "audience": {
+          "@type": "EducationalAudience",
+          "educationalRole": "Residentes e especialistas em ortopedia e traumatologia"
+        },
+        "about": [
+          "Ortopedia e traumatologia",
+          "TEOT",
+          "TARO",
+          "ENARE R4",
+          "Cirurgia da mão",
+          "R4 Coluna",
+          "Fellowship de Quadril",
+          "TECOC",
+          "Residência médica",
+          "Questões de prova comentadas"
+        ],
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://ortoquestoes.com.br/#/treinar?busca={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+    <style>
+      /* Só o conteúdo inicial: discreto, para não piscar como página quebrada.
+         Espaço no alto como padding, não margin: a margem atravessava o body
+         (colapso de margens), e o body inteiro "pulava" 18vh quando o app
+         montava, um deslocamento de layout (CLS) em toda primeira visita. */
+      .pre-carga { max-width: 40rem; margin: 0 auto; padding: 18vh 1rem 0; font: 15px/1.6 system-ui, sans-serif; color: #5b6664; text-align: center; }
+      .pre-carga h1 { font-size: 1.35rem; color: #1d2826; margin: 0 0 .5rem; }
+      .pre-carga nav { display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; margin-top: 1.2rem; font-size: .85rem; }
+      .pre-carga a { color: inherit; }
+      [data-tema="escuro"] .pre-carga { color: #9aa6a3; } [data-tema="escuro"] .pre-carga h1 { color: #e6ecea; }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://ortoquestoes.com.br/#organization",
+        "name": "Orto Questões",
+        "alternateName": ["OrtoQuestões", "Orto Questoes", "OrtoQuestoes", "ortoquestoes"],
+        "url": "https://ortoquestoes.com.br/",
+        "description": "Banco de questões comentadas de ortopedia e traumatologia para residentes: provas anteriores do TEOT, do TARO e de seleções de R4, com cronograma, simulados e flashcards.",
+        "logo": { "@type": "ImageObject", "url": "https://ortoquestoes.com.br/icone-512.png", "width": 512, "height": 512 },
+        "founder": { "@type": "Person", "name": "Tales" },
+        "knowsAbout": ["Ortopedia e traumatologia", "TEOT", "TARO", "Residência médica em ortopedia", "Cirurgia da mão"],
+        "areaServed": { "@type": "Country", "name": "Brasil" },
+        "sameAs": ["https://www.instagram.com/ortoquestoes"]
+      }
+    </script>
+  </head>
+  <body>
+    <!--
+      Conteúdo inicial, lido pelo buscador e visto por um instante enquanto o
+      JavaScript carrega. A aplicação o substitui ao montar. Os links levam às
+      páginas estáticas de public/questoes/, que o Google consegue indexar.
+    -->
+    <div id="raiz">
+      <main class="pre-carga">
+        <h1>Orto Questões: banco de questões de ortopedia e traumatologia</h1>
+        <p>
+          O Orto Questões (também escrito OrtoQuestões, ortoquestoes.com.br) reúne provas anteriores do TEOT, do TARO, do R4 do ENARE, de
+          títulos de subespecialidade e de cirurgia da mão, organizadas por assunto, com o gabarito da banca e comentário em cada alternativa.
+          Para residentes de ortopedia do R1 ao R3: aulas em vídeo por tema, treino por assunto, revisão dos erros, cronograma até a prova,
+          simulados e flashcards.
+        </p>
+        <nav aria-label="Questões por assunto">
+          <a href="./banco-de-questoes-ortopedia/">Banco de questões de ortopedia</a>
+          <a href="./teot/">TEOT: como se preparar</a>
+          <a href="./aulas-de-ortopedia/">Aulas de ortopedia em vídeo</a>
+          <a href="./como-passar-no-teot-e-taro/">Como passar no TEOT e no TARO</a>
+          <a href="./questoes-teot-taro/">Questões do TEOT e do TARO</a>
+          <a href="./simulado-teot/">Simulado para o TEOT</a>
+          <a href="./curso-preparatorio-teot/">Curso preparatório para o TEOT: como escolher</a>
+          <a href="./curso-ortopedia-r1/">Estudo no R1 de ortopedia</a>
+          <a href="./flashcards-ortopedia/">Flashcards de ortopedia</a>
+          <a href="./questoes/">Todas as questões por assunto</a>
+          <a href="./guias/">Guias para estudar para provas de ortopedia</a>
+          <a href="./guias/curso-de-ortopedia.html">Curso de ortopedia: como escolher</a>
+          <a href="./guias/temas-que-mais-caem-no-teot.html">Temas que mais caem no TEOT</a>
+          <a href="./guias/cronograma-de-estudo-para-o-teot.html">Cronograma de estudo para o TEOT</a>
+          <a href="./guias/questoes-teot-por-ano.html">Provas do TEOT ano a ano</a>
+          <a href="./guias/provas-anteriores-do-taro.html">Provas anteriores do TARO</a>
+          <a href="./sobre/">Sobre o Orto Questões</a>
+          <a href="./questoes/mao.html">Mão</a>
+          <a href="./questoes/ombro-cotovelo.html">Ombro e cotovelo</a>
+          <a href="./questoes/quadril.html">Quadril</a>
+          <a href="./questoes/joelho.html">Joelho</a>
+          <a href="./questoes/coluna.html">Coluna</a>
+          <a href="./questoes/pe-tornozelo.html">Pé e tornozelo</a>
+          <a href="./questoes/trauma.html">Trauma</a>
+          <a href="./questoes/pediatria.html">Ortopedia pediátrica</a>
+          <a href="./questoes/tumores.html">Tumores</a>
+          <a href="./questoes/conceitos-basicos.html">Conceitos básicos</a>
+          <a href="./questoes/osteometabolicas.html">Doenças osteometabólicas</a>
+        </nav>
+      </main>
+    </div>
+    <!--
+      Só para quem não executa JavaScript — rastreadores antigos e leitores de
+      texto. O conteúdo repete o que a aplicação mostra; não é texto escondido
+      de usuário, porque quem tem JavaScript nunca chega a ver esta marcação.
+    -->
+    <noscript>
+      <p>
+        O Orto Questões (OrtoQuestões) reúne questões de provas anteriores de ortopedia e traumatologia — TEOT,
+        TARO, R4 do ENARE, TECOC (título de especialista em cirurgia do ombro e cotovelo) e outras — organizadas por assunto: mão, ombro e cotovelo, quadril,
+        joelho, pé e tornozelo, coluna, trauma, tumores, ortopedia pediátrica, doenças osteometabólicas e
+        conceitos básicos. Cada questão tem comentário, com a explicação de por que cada
+        alternativa está certa ou errada.
+      </p>
+      <p>
+        Páginas sem JavaScript: <a href="./banco-de-questoes-ortopedia/">banco de questões de ortopedia</a>,
+        <a href="./teot/">TEOT</a>, <a href="./aulas-de-ortopedia/">aulas de ortopedia em vídeo</a>,
+        <a href="./como-passar-no-teot-e-taro/">como passar no TEOT e no TARO</a>, <a href="./questoes-teot-taro/">questões do TEOT e do TARO</a>,
+        <a href="./simulado-teot/">simulados</a>, <a href="./curso-ortopedia-r1/">estudo no R1</a>,
+        <a href="./flashcards-ortopedia/">flashcards</a>, <a href="./curso-preparatorio-teot/">curso preparatório para o TEOT</a>,
+        <a href="./guias/">guias de estudo</a>, <a href="./sobre/">sobre o Orto Questões</a> e <a href="./questoes/">questões por assunto</a>.
+      </p>
+      <p>
+        Este site precisa de JavaScript para funcionar. Habilite o JavaScript para responder as
+        questões, filtrar por assunto, prova e ano, e acompanhar o seu desempenho.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

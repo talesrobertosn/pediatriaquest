@@ -1,0 +1,25 @@
+/* Estilos usados só por Estados (e o que vem junto no mesmo pedaço do site).
+   Saíram do CSS global para não descer em toda página. */
+.esqueleto {
+  background: linear-gradient(
+    90deg,
+    var(--superficie-2) 25%,
+    var(--traco) 37%,
+    var(--superficie-2) 63%
+  );
+  background-size: 400% 100%;
+  animation: brilho 1.4s ease-in-out infinite;
+  border-radius: var(--raio-pequeno);
+  height: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* O estado com a coruja (30/11/2026): ela à esquerda do texto; no celular, menor e ao lado do título, para o texto
+   não descer. */
+.estado--coruja { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem 1.25rem; }
+.estado__coruja { --coruja-escala: 2.5; }
+.estado__texto { min-width: 0; }
+@media (max-width: 30rem) {
+  .estado--coruja { align-items: start; gap: 0.75rem; padding-left: 0.75rem; }
+  .estado__coruja { --coruja-escala: 1.5; margin-left: -0.5rem; }
+}

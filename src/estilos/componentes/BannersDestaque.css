@@ -1,0 +1,113 @@
+/* Banners do Ranking e das Classificações (09/12/2026). Cada um tem o seu cenário HD-2D pintado por código
+   (scripts/gerar_cena_banner_ranking.py e gerar_cena_banner_classificacoes.py): a arte é o fundo, o texto fica na
+   parte calma da esquerda, sob um véu da cor do banner. Componente: componentes/inicio/BannersDestaque.tsx. */
+
+.bd-dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+
+.bd-banner { position: relative; display: grid; grid-template-columns: minmax(0, min(30rem, 52%)); align-items: center; min-height: 18rem;
+  padding: 1.6rem 1.6rem 1.6rem 1.7rem; border-radius: var(--raio-cartao, 16px); overflow: hidden; isolation: isolate; }
+/* Filete dourado por dentro, com os losangos dos cantos (a moldura dos quadros pintados do site). */
+.bd-banner::after { content: ""; position: absolute; inset: 6px; z-index: 2; pointer-events: none; border-radius: calc(var(--raio-cartao, 16px) - 5px);
+  box-shadow: inset 0 0 0 1px var(--bd-filete); }
+
+.bd-banner__arte { position: absolute; inset: 0 0 0 34%; z-index: -1; display: block;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%); mask-image: linear-gradient(90deg, transparent 0, #000 26%); }
+.bd-banner__arte img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
+.bd-banner__arte::after { content: ""; position: absolute; inset: 0; background: var(--bd-veu); }
+
+.bd-banner__texto { position: relative; z-index: 1; display: grid; gap: 0.55rem; align-content: center; justify-items: start; min-width: 0; max-width: 30rem; }
+.bd-banner__selo { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.bd-banner__selo img { image-rendering: pixelated; }
+.bd-banner h2 { margin: 0; font-family: var(--fonte-marca); font-size: clamp(1.3rem, 1rem + 0.9vw, 1.7rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.bd-banner h2 em { font-style: normal; }
+.bd-banner__lide { margin: 0; font-size: 0.95rem; line-height: 1.5; max-width: 34ch; }
+.bd-botao { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-top: 0.35rem; padding: 0 1.05rem; border-radius: 999px;
+  font-weight: 750; font-size: 0.95rem; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+.bd-botao:hover { transform: translateY(-1px); }
+.bd-botao:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* ── Ranking: o pódio da arena, à noite ── */
+.bd-ranking { --bd-filete: rgba(240, 196, 106, 0.38); color: #fff6e3; background: #0d111b;
+  --bd-veu: linear-gradient(0deg, rgba(10, 13, 21, 0.35), transparent 30%);
+  box-shadow: 0 12px 30px rgba(8, 10, 18, 0.25); }
+.bd-ranking .bd-banner__selo { color: #f0c46a; }
+.bd-ranking h2 { color: #fffaf0; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+.bd-ranking h2 em { color: #f4cf7c; }
+.bd-ranking .bd-banner__lide { color: rgba(255, 246, 227, 0.86); }
+.bd-ranking .bd-banner__lide b { color: #fff; }
+.bd-botao--ouro { color: #1b1208; background: linear-gradient(180deg, #f8d88c, #e9b453); box-shadow: 0 0 0 1px #8a5d14, 0 6px 18px rgba(240, 196, 106, 0.35); }
+.bd-botao--ouro:hover { color: #1b1208; box-shadow: 0 0 0 1px #8a5d14, 0 8px 24px rgba(240, 196, 106, 0.5); }
+
+/* As placas do pódio da semana: vidro escuro com filete dourado, uma por lugar. */
+.bd-placas { display: grid; gap: 0.3rem; width: min(100%, 19rem); margin: 0.15rem 0 0; padding: 0; list-style: none; }
+.bd-placa { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; min-height: 2.1rem; padding: 0.2rem 0.7rem 0.2rem 0.35rem;
+  border-radius: 8px; background: linear-gradient(90deg, rgba(20, 24, 38, 0.82), rgba(20, 24, 38, 0.6)); box-shadow: inset 0 0 0 1px rgba(240, 196, 106, 0.22);
+  backdrop-filter: blur(3px); }
+.bd-placa__lugar { display: flex; align-items: center; justify-content: center; height: 1.65rem; border-radius: 6px; font-family: var(--fonte-pixel-titulo); font-size: 1.25rem; font-weight: 400; line-height: 1; color: #1b1208; }
+.bd-placa__lugar small { align-self: flex-start; margin-top: 0.2rem; font-family: var(--fonte-marca); font-size: 0.6rem; font-weight: 800; }
+.bd-placa--1 .bd-placa__lugar { background: linear-gradient(180deg, #f8d88c, #c98f2c); box-shadow: 0 0 12px rgba(244, 207, 124, 0.45); }
+.bd-placa--2 .bd-placa__lugar { background: linear-gradient(180deg, #eef1f6, #9aa6ba); }
+.bd-placa--3 .bd-placa__lugar { background: linear-gradient(180deg, #ecbb92, #a86a3c); }
+.bd-placa__nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.88rem; font-weight: 750; color: #fffaf0; }
+.bd-placa__total { font-size: 0.8rem; color: rgba(255, 246, 227, 0.72); }
+.bd-placa--1 { box-shadow: inset 0 0 0 1px rgba(240, 196, 106, 0.5); }
+
+/* ── Classificações: o gabinete do ortopedista à luz de vela ── */
+.bd-classif { --bd-filete: rgba(122, 87, 16, 0.32); color: #1b1208; background: #fbf3df;
+  --bd-veu: none;
+  box-shadow: 0 12px 30px rgba(18, 24, 26, 0.1); }
+.bd-classif .bd-banner__selo { color: #14655e; }
+.bd-classif h2 { color: #12181a; }
+.bd-classif h2 em { color: #14655e; }
+.bd-classif .bd-banner__lide { color: #4b4637; }
+.bd-classif .bd-banner__lide b { color: #12181a; }
+.bd-botao--verde { color: #fff; background: #14655e; box-shadow: 0 6px 18px rgba(20, 101, 94, 0.28); }
+.bd-botao--verde:hover { color: #fff; background: #0f4f49; }
+
+/* O leque das figuras pousa na mesa pintada, embaixo à direita. */
+.bd-leque { position: absolute; right: 3%; bottom: 4%; z-index: 1; width: 13rem; height: 10.5rem; pointer-events: none; }
+.bd-leque__carta { position: absolute; left: 50%; bottom: 0; display: grid; gap: 0.15rem; width: 5.4rem; margin: 0; padding: 0.3rem 0.3rem 0.25rem; border-radius: 8px;
+  background: #fffdf7; box-shadow: 0 0 0 1px #d9c9a4, 0 10px 18px rgba(27, 18, 8, 0.35), 0 2px 0 rgba(27, 18, 8, 0.15); transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+.bd-leque__carta img { display: block; width: 100%; height: 6.2rem; object-fit: contain; border-radius: 5px; background: #fff; }
+.bd-leque__carta figcaption { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.05em; text-align: center; text-transform: uppercase; color: #14655e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-leque__carta--0 { transform: translateX(-118%) rotate(-12deg); }
+.bd-leque__carta--1 { z-index: 2; transform: translateX(-50%) translateY(-0.6rem); }
+.bd-leque__carta--2 { transform: translateX(18%) rotate(12deg); }
+.bd-classif:hover .bd-leque__carta--0 { transform: translateX(-126%) rotate(-16deg); }
+.bd-classif:hover .bd-leque__carta--1 { transform: translateX(-50%) translateY(-1.1rem); }
+.bd-classif:hover .bd-leque__carta--2 { transform: translateX(26%) rotate(16deg); }
+
+/* Compacto: o fim do resumo das questões, uma faixa só. */
+.bd-banner--compacto { min-height: 14rem; padding: 1.25rem 1.4rem; }
+.bd-banner--compacto h2 { font-size: 1.25rem; }
+
+/* Tema escuro: o pergaminho vira o gabinete à noite. */
+:root[data-tema="escuro"] .bd-classif { --bd-filete: rgba(79, 179, 165, 0.3); color: #f3ead6; background: #171e1d;
+  --bd-veu: none; }
+:root[data-tema="escuro"] .bd-classif .bd-banner__arte img { filter: brightness(0.8) saturate(0.95); }
+:root[data-tema="escuro"] .bd-classif h2 { color: #f6f1e6; }
+:root[data-tema="escuro"] .bd-classif h2 em, :root[data-tema="escuro"] .bd-classif .bd-banner__selo { color: #4fb3a5; }
+:root[data-tema="escuro"] .bd-classif .bd-banner__lide { color: #c5ccc9; }
+:root[data-tema="escuro"] .bd-classif .bd-banner__lide b { color: #fff; }
+
+/* Lado a lado (cada banner mais estreito): o leque encolhe para não encostar no texto. */
+@media (min-width: 75.01rem) { .bd-leque { right: 2%; transform: scale(0.86); transform-origin: 100% 100%; } }
+
+/* Lado a lado só quando cada banner tem largura para a arte aparecer ao lado do texto. */
+@media (max-width: 75rem) { .bd-dupla { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 40.01rem) and (max-width: 75rem) { .bd-banner { min-height: 16.5rem; } }
+
+/* Celular: a arte vira uma faixa no alto e o texto desce para baixo dela. */
+@media (max-width: 40rem) {
+  .bd-banner { display: block; min-height: 0; padding: 12.2rem 1.2rem 1.3rem; }
+  .bd-banner__arte { inset: 0 0 auto 0; height: 13rem; -webkit-mask-image: none; mask-image: none; }
+  .bd-banner__arte img { object-position: 72% 50%; }
+  .bd-ranking { --bd-veu: linear-gradient(180deg, rgba(10, 13, 21, 0) 55%, #0d111b 100%); }
+  .bd-classif { --bd-veu: linear-gradient(180deg, rgba(251, 243, 223, 0) 55%, #fbf3df 100%); }
+  :root[data-tema="escuro"] .bd-classif { --bd-veu: linear-gradient(180deg, rgba(23, 30, 29, 0) 55%, #171e1d 100%); }
+  .bd-placas { width: 100%; }
+  .bd-leque { top: 1.4rem; bottom: auto; right: auto; left: 50%; width: 12rem; height: 10rem; transform: translateX(-50%) scale(0.92); transform-origin: 50% 0; }
+  .bd-banner--compacto { padding-top: 12.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bd-leque__carta, .bd-botao { transition: none; } }

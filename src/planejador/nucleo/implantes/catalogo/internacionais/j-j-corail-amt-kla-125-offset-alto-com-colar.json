@@ -1,0 +1,73 @@
+{
+  "fabricante": "J&J DePuy Synthes",
+  "nome": "CORAIL AMT KLA 125° offset alto com colar",
+  "tipo": "haste",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3ACORAIL+AND+company_name%3ADEPUY&limit=1000",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "O cadastro UDI identifica a variante e o ângulo. Comprimento e offset em milímetros não publicados nessa fonte. Sem molde de haste.",
+  "fixacao": "não cimentada",
+  "cone": "12/14",
+  "tamanhos": [
+    {
+      "codigo": "3L93709",
+      "udi": "10603295168867",
+      "tamanho": "9",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93710",
+      "udi": "10603295168874",
+      "tamanho": "10",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93711",
+      "udi": "10603295168881",
+      "tamanho": "11",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93712",
+      "udi": "10603295168898",
+      "tamanho": "12",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93713",
+      "udi": "10603295168904",
+      "tamanho": "13",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93714",
+      "udi": "10603295168911",
+      "tamanho": "14",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93715",
+      "udi": "10603295168928",
+      "tamanho": "15",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93716",
+      "udi": "10603295168935",
+      "tamanho": "16",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93718",
+      "udi": "10603295168942",
+      "tamanho": "18",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "3L93720",
+      "udi": "10603295168959",
+      "tamanho": "20",
+      "anguloColoDiafiseGraus": 125
+    }
+  ]
+}

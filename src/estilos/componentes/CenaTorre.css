@@ -1,0 +1,41 @@
+/* A Torre do Tempo (CenaTorre.tsx): o palco com a proporção da arte cobre a moldura e se alinha pela torre.
+   --ct-foco (0 a 1) diz quanto do excesso horizontal sobra à esquerda: 1 encosta a arte à direita. */
+.ct-cena { position: absolute; inset: 0; overflow: hidden; container-type: size; pointer-events: none; --ct-foco: 0.5; }
+.ct-cena__mundo {
+  position: absolute; bottom: 0;
+  width: max(100cqw, 100cqh * 2.4); height: max(100cqh, 100cqw / 2.4);
+  left: calc((100cqw - max(100cqw, 100cqh * 2.4)) * var(--ct-foco));
+}
+.ct-cena__fundo { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; user-select: none; }
+.ct-cena__sino { position: absolute; image-rendering: pixelated; transform-origin: 50% 4%; animation: ct-sino 26s ease-in-out infinite; }
+/* O sino balança raramente: um toque a cada ~26 s, que some em poucas oscilações. */
+@keyframes ct-sino {
+  0%, 86%, 100% { transform: rotate(0); }
+  88% { transform: rotate(6deg); }
+  90.5% { transform: rotate(-4.5deg); }
+  93% { transform: rotate(3deg); }
+  95.5% { transform: rotate(-1.5deg); }
+  98% { transform: rotate(0.5deg); }
+}
+.ct-cena__luz { position: absolute; border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(closest-side, rgba(255, 196, 110, 0.5), rgba(255, 160, 70, 0.16) 55%, transparent); animation: ct-luz 3.4s ease-in-out infinite; }
+.ct-cena--tarde .ct-cena__luz { opacity: 0.45; }
+@keyframes ct-luz { 0%, 100% { opacity: 0.85; transform: scale(1); } 30% { opacity: 1; transform: scale(1.04); } 55% { opacity: 0.7; transform: scale(0.97); } 80% { opacity: 0.95; } }
+.ct-cena--tarde .ct-cena__luz { animation-name: ct-luz-tarde; }
+@keyframes ct-luz-tarde { 0%, 100% { opacity: 0.35; } 40% { opacity: 0.5; } 70% { opacity: 0.3; } }
+.ct-cena__graos i { position: absolute; width: 0.25%; aspect-ratio: 1; background: #fff3d2; opacity: 0; animation: ct-grao 10s linear infinite; }
+.ct-cena--noite .ct-cena__graos i { background: #f0ff9a; box-shadow: 0 0 6px 2px rgba(220, 255, 140, 0.55); animation-name: ct-vagalume; }
+@keyframes ct-grao { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 0.8; } 80% { opacity: 0.6; } 100% { opacity: 0; transform: translate(1.2vw, 2.4vw); } }
+@keyframes ct-vagalume { 0%, 100% { opacity: 0; transform: translate(0, 0); } 25% { opacity: 1; transform: translate(0.6vw, -0.5vw); } 50% { opacity: 0.2; transform: translate(1.1vw, 0.2vw); } 75% { opacity: 0.9; transform: translate(0.4vw, 0.7vw); } }
+.ct-cena--pausada * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ct-cena__sino, .ct-cena__luz, .ct-cena__graos i { animation: none; }
+  .ct-cena__graos { display: none; }
+}
+
+/* A estrada até a prova (10/11/2026): os estandartes do castelo tremulam e as chaminés da vila soltam fumaça. */
+.ct-cena__estandarte { position: absolute; image-rendering: pixelated; transform-origin: 0 50%; animation: ct-estandarte 3.6s ease-in-out infinite; }
+@keyframes ct-estandarte { 0%, 100% { transform: skewY(0) scaleX(1); } 35% { transform: skewY(-5deg) scaleX(0.94); } 70% { transform: skewY(4deg) scaleX(1.03); } }
+.ct-cena__fumaca { position: absolute; aspect-ratio: 1; margin: -1.2% 0 0 -0.6%; border-radius: 50%; background: rgba(240, 232, 220, 0.5); filter: blur(2px); opacity: 0; animation: ct-fumaca 6.5s ease-out infinite; }
+.ct-cena--noite .ct-cena__fumaca { background: rgba(170, 180, 210, 0.35); }
+@keyframes ct-fumaca { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 15% { opacity: 0.7; } 100% { opacity: 0; transform: translate(140%, -420%) scale(2.2); } }
+@media (prefers-reduced-motion: reduce) { .ct-cena__estandarte { animation: none; } .ct-cena__fumaca { display: none; } }

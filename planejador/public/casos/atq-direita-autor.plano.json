@@ -1,0 +1,214 @@
+{
+ "formato": "ortoquestoes.planejamento",
+ "versaoEsquema": 1,
+ "criadoEm": "2026-12-15T12:00:00.000Z",
+ "imagem": {
+  "nome": "atq-direita-autor-pre.webp",
+  "larguraPx": 844,
+  "alturaPx": 714
+ },
+ "planos": [
+  {
+   "versaoEsquema": 1,
+   "id": "A",
+   "nome": "Plano A",
+   "lado": "D",
+   "calibracao": {
+    "metodo": "distancia-conhecida",
+    "mmPorPx": 0.38002563025966796,
+    "confianca": "moderada",
+    "descricao": "Escala transferida do pós: cúpula de 48 mm (círculo ajustado ao contorno externo, 133,4 px → 0,360 mm/px) → cabeça femoral esquerda no pós (112,1 px = 40,3 mm) → a mesma cabeça no pré (106,1 px): 0,380 mm/px, incerteza ≈ 3%.",
+    "origem": {
+     "a": {
+      "x": 587.25,
+      "y": 362.6
+     },
+     "b": {
+      "x": 693.35,
+      "y": 362.6
+     },
+     "distanciaRealMm": 40.3,
+     "px": 106.1,
+     "incertezaRelativa": 0.03,
+     "metodo": "cúpula de 48 mm no pós → cabeça femoral esquerda no pós → cabeça esquerda no pré (círculos ajustados por detector de bordas em perfis radiais)",
+     "pos": {
+      "cupulaMm": 48,
+      "cupulaPx": 133.45,
+      "mmPorPxPos": 0.35969,
+      "cabecaEsquerdaPx": 112.1,
+      "cabecaEsquerdaMm": 40.3
+     },
+     "pre": {
+      "cabecaEsquerdaPx": 106.1,
+      "faixaPx": [
+       105.1,
+       106.8
+      ]
+     },
+     "conferencias": [
+      "cabeça protética no pós: 76,2 px = 27,4 mm (compatível com 28 mm, tamanho não informado)",
+      "parafuso de 30 mm: ~23 mm visíveis fora da cúpula, compatível com parafuso inclinado fora do plano da radiografia (não confirma a escala, só não a contradiz)",
+      "largura do estreito superior da pelve: razão pós/pré 1,036 (escala do pré 0,373 mm/px, −1,6%)",
+      "lado esquerdo, igual nas duas radiografias: offset global 60,5 × 59,9 mm, altura do centro 14,9 × 13,7 mm"
+     ]
+    },
+    "avisos": [
+     "Escala transferida do pós pela cabeça femoral esquerda (as duas capturas têm ampliação de pixel diferente): incerteza de cerca de 3% em toda medida do pré.",
+     "A cúpula calibra o plano do quadril; a cabeça esquerda está no mesmo plano."
+    ]
+   },
+   "marcos": {
+    "D": {
+     "bordaCabeca": [
+      {
+       "x": 151.7,
+       "y": 310.4
+      },
+      {
+       "x": 172.4,
+       "y": 291.5
+      },
+      {
+       "x": 192.1,
+       "y": 287.1
+      },
+      {
+       "x": 215.4,
+       "y": 293.4
+      },
+      {
+       "x": 232.5,
+       "y": 310.4
+      },
+      {
+       "x": 238.8,
+       "y": 333.8
+      },
+      {
+       "x": 234.4,
+       "y": 353.5
+      }
+     ],
+     "trocanterMenor": {
+      "x": 172,
+      "y": 477
+     },
+     "eixoProximal": {
+      "x": 115,
+      "y": 540
+     },
+     "eixoDistal": {
+      "x": 123,
+      "y": 700
+     },
+     "meioColo": {
+      "x": 160,
+      "y": 366
+     },
+     "bordaLateralAcetabulo": {
+      "x": 163,
+      "y": 283
+     },
+     "canalTmL": {
+      "x": 80,
+      "y": 477
+     },
+     "canalTmM": {
+      "x": 141,
+      "y": 477
+     },
+     "canalIstmoL": {
+      "x": 101,
+      "y": 650
+     },
+     "canalIstmoM": {
+      "x": 136,
+      "y": 650
+     }
+    },
+    "E": {
+     "bordaCabeca": [
+      {
+       "x": 594.4,
+       "y": 389.1
+      },
+      {
+       "x": 587.3,
+       "y": 362.6
+      },
+      {
+       "x": 594.4,
+       "y": 336.1
+      },
+      {
+       "x": 613.8,
+       "y": 316.7
+      },
+      {
+       "x": 640.3,
+       "y": 309.6
+      },
+      {
+       "x": 666.8,
+       "y": 316.7
+      }
+     ],
+     "trocanterMenor": {
+      "x": 664,
+      "y": 501
+     },
+     "eixoProximal": {
+      "x": 719,
+      "y": 560
+     },
+     "eixoDistal": {
+      "x": 713.5,
+      "y": 700
+     },
+     "meioColo": {
+      "x": 676,
+      "y": 388
+     },
+     "bordaLateralAcetabulo": {
+      "x": 684,
+      "y": 302
+     }
+    },
+    "lagrimaD": {
+     "x": 262,
+     "y": 387
+    },
+    "lagrimaE": {
+     "x": 566,
+     "y": 399
+    }
+   },
+   "bloqueios": {
+    "cupula": false,
+    "haste": false
+   },
+   "observacoes": "Plano A (conferir): cúpula de 48 mm no centro de rotação do quadril esquerdo espelhado pela linha das lágrimas (mesma altura e mesma distância à lágrima), 40° de inclinação; anteversão (alvo de 15 ± 10°, Lewinnek) não aparece no molde em AP. Haste: o app não tem molde de haste cimentada; usada a genérica cônica de 127° (a mais próxima do colo-diáfise esquerdo, 123°), tamanho 1, o menor do catálogo, por deixar cerca de 1,5 a 2 mm de manto de cimento por lado no canal medido (23 mm no trocânter menor, 13 mm no istmo); profundidade que zera a discrepância pelo trocânter menor. Cirurgia real (informada pelo autor): acesso posterolateral; cúpula de 48 mm não cimentada com 1 parafuso de 30 mm; haste cimentada tamanho 1.",
+   "cupula": {
+    "modelo": "edu-cupula-hemisferica",
+    "tamanho": "48 mm",
+    "centro": {
+     "x": 190.8,
+     "y": 344.9
+    },
+    "inclinacao": 40
+   },
+   "haste": {
+    "modelo": "edu-haste-conica-127",
+    "tamanho": "1",
+    "variante": "std",
+    "colo": 0,
+    "cabecaMm": 32,
+    "origem": {
+     "x": 108.7,
+     "y": 414.1
+    },
+    "angulo": -2.86
+   }
+  }
+ ]
+}

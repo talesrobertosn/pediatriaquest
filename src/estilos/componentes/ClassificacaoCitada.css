@@ -1,0 +1,26 @@
+/* Bloco da classificação citada, embaixo do resumo na questão (08/12/2026). */
+.clf-citada { display: grid; gap: 10px; margin: 18px 0 6px; --clf-g1: #2f8f6b; --clf-g2: #6f9a3a; --clf-g3: #c07a1c; --clf-g4: #b3423a; }
+.clf-citada__cartao { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 16px; text-decoration: none; color: inherit; background: linear-gradient(100deg, #0e2e2a, #183f3a 60%, #1d4842); box-shadow: 0 10px 28px rgba(14, 46, 42, .18); transition: transform .2s ease, box-shadow .2s ease; }
+.clf-citada__cartao:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(14, 46, 42, .26); }
+.clf-citada__cartao:focus-visible { outline: 3px solid #4fb3a5; outline-offset: 2px; }
+.clf-citada__luz { display: grid; place-items: center; height: 84px; border-radius: 10px; background: #eef6fb; padding: 6px; box-shadow: 0 0 24px rgba(200, 235, 255, .35) inset, 0 0 0 4px #24302f; overflow: hidden; }
+.clf-citada__luz img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .4s ease; }
+.clf-citada__cartao:hover .clf-citada__luz img { transform: scale(1.06); }
+.clf-citada__texto { display: grid; gap: 3px; min-width: 0; color: #e6efee; }
+.clf-citada__rotulo { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fded3; }
+.clf-citada__texto strong { font-family: "Plus Jakarta Sans", var(--fonte-titulo, system-ui), sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1.1; }
+.clf-citada__texto small { font-size: 14px; color: #cfe0dd; line-height: 1.4; }
+.clf-citada__tipos { display: flex; gap: 3px; margin-top: 4px; }
+.clf-citada__tipos i { width: 18px; height: 5px; border-radius: 3px; background: var(--cor); }
+.clf-citada__ir { white-space: nowrap; font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 10px; background: #f4cf7c; color: #3b2a06; }
+.clf-citada__ir::after { content: " →"; }
+.clf-citada__ir--trava { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .3); }
+@media (max-width: 640px) {
+  .clf-citada__cartao { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+  .clf-citada__luz { height: 72px; }
+  .clf-citada__ir { grid-column: 1 / -1; text-align: center; }
+  .clf-citada__texto strong { font-size: 19px; }
+}
+
+/* Classificação trancada: figura borrada para quem não assina (Tales, 09/12/2026). */
+.clf-citada__luz.clf-borrada img, .clf-citada__cartao:hover .clf-citada__luz.clf-borrada img { filter: blur(10px) grayscale(.4); transform: scale(1.2); user-select: none; pointer-events: none; }

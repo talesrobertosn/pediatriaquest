@@ -1,0 +1,35 @@
+OrtoQuestões – Comparação educacional do ângulo de Cobb
+
+HRNet-W32 de Sérgio Miguel Pereira Moniz, UTAD, com orientação de António Cunha e António Gouveia.
+https://huggingface.co/smonizzzz/scoliosis-hrnet/tree/4e3495cf50deb6965d5f3652513c395af4c1e2b6
+O cartão do autor informa licença MIT. O OrtoQuestões converteu best.pth para ONNX,
+quantizou os pesos por canal em int8 e adaptou o processamento ao navegador.
+
+Avaliação experimental do maior ângulo
+Em 30 radiografias reservadas, o erro absoluto médio do maior ângulo foi 8,44°, com máximo de 29,95°.
+O modelo estima três ângulos sem identificar nem marcar as vértebras terminais.
+A referência foi calculada a partir dos cantos vertebrais de RouterNet na base AASCE 2019.
+Artigo de Guo et al. https://doi.org/10.1609/aaai.v40i6.42448
+Anotações em coordenadas originais https://github.com/sudaoer/AASCE2019-test98-annotations
+Uso exclusivo para estudo. Sem validação clínica. O laudo usa a marcação manual.
+
+MIT License
+
+Copyright (c) 2026 Sérgio Miguel Pereira Moniz
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,481 @@
+/* Ultrassom do ombro (03/12/2026): o ombro do atlas em 3D como palco e, por cima, painéis de vidro líquido
+   (Liquid Glass, pedido do Tales: "estilo ortoquestoes mais Liquid Glass parecido com iPhone"). É a exceção
+   aprovada à regra do DESIGN.md contra glassmorphism fora do HD-2D: aqui o vidro deixa a anatomia aparecer atrás
+   dos controles. Cores, fontes e botões continuam os do site (verdete para agir, Plus Jakarta nos títulos). */
+
+.us {
+  --us-palco: radial-gradient(120% 95% at 35% 35%, #ffffff 0%, var(--porcelana) 62%, #dfe7e5 100%);
+  --us-vidro-fundo: linear-gradient(150deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.34) 100%);
+  --us-vidro-borda: rgba(255, 255, 255, 0.7);
+  --us-vidro-brilho: rgba(255, 255, 255, 0.9);
+  --us-vidro-sombra: 0 1px 1px rgba(15, 40, 36, 0.04), 0 12px 36px rgba(15, 40, 36, 0.14);
+  --us-controle: rgba(255, 255, 255, 0.55);
+  --us-controle-borda: rgba(255, 255, 255, 0.8);
+  --us-tinta: var(--grafite);
+  --us-tinta-2: var(--ardosia);
+  --us-raio: 26px;
+  position: fixed;
+  z-index: var(--z-jogo);
+  inset: 0;
+  overflow: hidden;
+  background: var(--us-palco);
+  color: var(--us-tinta);
+  font-size: var(--corpo-menor);
+}
+:root[data-tema="escuro"] .us {
+  --us-palco: radial-gradient(120% 95% at 35% 35%, #1d2d2b 0%, #101a19 65%, #0a1110 100%);
+  --us-vidro-fundo: linear-gradient(150deg, rgba(44, 60, 58, 0.58) 0%, rgba(22, 32, 31, 0.42) 100%);
+  --us-menu-fundo: rgba(18, 26, 25, 0.94);
+  --us-vidro-borda: rgba(255, 255, 255, 0.14);
+  --us-vidro-brilho: rgba(255, 255, 255, 0.18);
+  --us-vidro-sombra: 0 1px 1px rgba(0, 0, 0, 0.2), 0 14px 40px rgba(0, 0, 0, 0.45);
+  --us-controle: rgba(255, 255, 255, 0.08);
+  --us-controle-borda: rgba(255, 255, 255, 0.14);
+  --us-tinta: #eef3f1;
+  --us-tinta-2: #a9b7b4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .us {
+    --us-palco: radial-gradient(120% 95% at 35% 35%, #1d2d2b 0%, #101a19 65%, #0a1110 100%);
+    --us-vidro-fundo: linear-gradient(150deg, rgba(44, 60, 58, 0.58) 0%, rgba(22, 32, 31, 0.42) 100%);
+    --us-menu-fundo: rgba(18, 26, 25, 0.94);
+  --us-menu-fundo: rgba(18, 26, 25, 0.94);
+    --us-vidro-borda: rgba(255, 255, 255, 0.14);
+    --us-vidro-brilho: rgba(255, 255, 255, 0.18);
+    --us-vidro-sombra: 0 1px 1px rgba(0, 0, 0, 0.2), 0 14px 40px rgba(0, 0, 0, 0.45);
+    --us-controle: rgba(255, 255, 255, 0.08);
+    --us-controle-borda: rgba(255, 255, 255, 0.14);
+    --us-tinta: #eef3f1;
+    --us-tinta-2: #a9b7b4;
+  }
+}
+body:has(.us) { overflow: hidden; }
+
+/* ---------- o vidro ---------- */
+.us-vidro {
+  position: relative;
+  border: 1px solid var(--us-vidro-borda);
+  border-radius: var(--us-raio);
+  background: var(--us-vidro-fundo);
+  box-shadow: inset 0 1px 0 var(--us-vidro-brilho), inset 0 -1px 0 rgba(255, 255, 255, 0.08), var(--us-vidro-sombra);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  color: var(--us-tinta);
+}
+/* o reflexo: uma luz suave no alto do painel, como no vidro do iPhone */
+.us-vidro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+}
+:root[data-tema="escuro"] .us-vidro::before { opacity: 0.35; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .us-vidro::before { opacity: 0.35; } }
+.us-vidro > * { position: relative; }
+
+/* ---------- palco 3D ---------- */
+.us__palco { position: absolute; inset: 0; touch-action: none; }
+.us-canvas3d { display: block; width: 100%; height: 100%; outline: none; cursor: grab; }
+.us-canvas3d:active { cursor: grabbing; }
+
+/* ---------- topo ---------- */
+.us__topo {
+  position: absolute; z-index: 3; top: var(--e-3); left: var(--e-3); right: var(--e-3);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); pointer-events: none;
+}
+.us__topo > * { pointer-events: auto; }
+.us-titulo { display: flex; flex-direction: column; gap: 1px; padding: 0.55rem 1.1rem 0.6rem; border-radius: 20px; }
+.us-titulo__rotulo { font-size: var(--meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--verdete); }
+:root[data-tema="escuro"] .us-titulo__rotulo { color: var(--escuro-verdete, #4fb3a5); }
+.us-titulo--botao { appearance: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.us-titulo--botao .us-titulo__rotulo { display: inline-flex; align-items: center; gap: 0.3rem; }
+.us-titulo--botao:focus-visible { outline: 2px solid var(--verdete); outline-offset: 2px; }
+.us-regioes { position: relative; }
+/* O menu de regiões: os grupos lado a lado no computador, em coluna rolável no celular. */
+.us-regioes__menu {
+  position: absolute; z-index: 6; top: calc(100% + 0.5rem); left: 0; width: min(46rem, calc(100vw - 2 * var(--e-3)));
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-3); padding: var(--e-3); border-radius: 22px;
+  animation: us-entrar var(--duracao) var(--curva);
+  /* Por cima do 3D (músculos vermelhos), o vidro do menu é quase opaco: o texto pequeno precisa de contraste. */
+  background: var(--us-menu-fundo, rgba(248, 250, 249, 0.94));
+}
+.us-regioes__rodape { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: var(--e-3); border-top: 1px solid rgba(127, 127, 127, 0.2); }
+.us-regioes__link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 38px; padding: 0 0.85rem; border-radius: 999px; border: 1.5px solid var(--verdete); color: var(--verdete); font-weight: 750; font-size: 0.88rem; text-decoration: none; }
+.us-regioes__link:hover { background: rgba(31, 107, 94, 0.1); text-decoration: none; }
+.us-regioes__grupo { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.us-regioes__item {
+  appearance: none; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 14px; min-height: 44px;
+}
+.us-regioes__textos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.us-regioes__item .us-silhueta { flex: none; width: 1.35rem; height: 2.7rem; }
+.us-regioes__item strong { font-size: 0.95rem; }
+.us-regioes__item small { font-size: var(--meta); color: var(--us-tinta-2); line-height: 1.3; }
+.us-regioes__item:hover { background: rgba(127, 127, 127, 0.1); }
+.us-regioes__item--ativa { background: rgba(31, 107, 94, 0.12); }
+.us-regioes__item--ativa strong { color: var(--verdete); }
+.us-titulo__nome { font-family: var(--fonte-marca); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.us__acoes { display: flex; gap: var(--e-2); }
+.us-botao-redondo {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 999px; cursor: pointer;
+  transition: transform var(--duracao-rapida) var(--curva);
+}
+.us-botao-redondo:active { transform: scale(0.94); }
+.us button:focus-visible, .us input:focus-visible { outline: 2px solid var(--foco, var(--verdete)); outline-offset: 2px; }
+
+/* ---------- monitor do ultrassom ---------- */
+.us__monitor {
+  /* A altura acompanha a imagem (que acompanha a profundidade): sem vão preto embaixo nos cortes rasos. */
+  position: absolute; z-index: 2; top: 4.9rem; right: var(--e-3); max-height: calc(100% - 4.9rem - var(--e-3));
+  width: min(44%, 36rem); display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-3);
+}
+.us-monitor__tela {
+  position: relative; flex: 0 1 auto; min-height: 0; display: grid; place-items: start center; overflow: hidden;
+  border-radius: 18px; background: #050807; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.us-monitor__tela canvas { grid-area: 1 / 1; display: block; width: 100%; height: auto; max-width: 100%; max-height: calc(100dvh - 15rem); object-fit: contain; object-position: center top; cursor: crosshair; image-rendering: auto; }
+/* O corte anatômico por cima do ultrassom: a mesma geometria e a mesma régua; o toque passa para a imagem de baixo. */
+.us-monitor__tela .us-monitor__anatomia { position: relative; z-index: 1; pointer-events: none; transition: opacity var(--duracao) var(--curva); }
+/* Os nomes e a orientação, acima do corte, na resolução da tela. */
+.us-monitor__tela .us-monitor__nomes { position: relative; z-index: 1; pointer-events: none; }
+/* O marcador, o aviso e o nome tocado ficam acima das duas imagens. */
+.us-monitor__marcador, .us-monitor__aviso, .us-nome { z-index: 2; }
+.us__monitor--anatomia .us-monitor__ultrassom { filter: brightness(0.55); }
+/* A imagem é uma alça: arrastar desliza o transdutor (sem rolar a página por baixo do dedo). */
+.us-monitor__ultrassom { touch-action: none; cursor: grab; }
+.us-so-cel { display: none; }
+@media (max-width: 55.99rem) { .us-so-cel { display: inline; } }
+.us-monitor__ultrassom:active { cursor: grabbing; }
+.us-mistura { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--e-2); padding: 0 var(--e-2); font-size: var(--meta); font-weight: 700; color: var(--us-tinta-2); animation: us-entrar var(--duracao) var(--curva); }
+.us-mistura input { width: 100%; margin: 0; accent-color: var(--verdete); }
+.us-monitor__marcador { position: absolute; top: 14px; left: 14px; width: 10px; height: 10px; border-radius: 50%; background: #4fb3a5; box-shadow: 0 0 10px rgba(79, 179, 165, 0.8); }
+.us-monitor__legenda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem var(--e-3); margin: 0; padding: 0 var(--e-2); font-weight: 600; color: var(--us-tinta-2); font-size: var(--meta); }
+.us-monitor__legenda > span:first-child { white-space: nowrap; }
+.us-monitor__dica { margin-left: auto; }
+.us-monitor__pressao { flex: none; line-height: 1.6; white-space: nowrap; padding: 0 0.55rem; border-radius: 999px; background: rgba(58, 95, 200, 0.16); }
+.us-monitor__aviso { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: 88%; padding: 0.45rem 0.8rem; border-radius: 999px; background: rgba(154, 107, 18, 0.9); color: #fff; font-size: var(--meta); font-weight: 600; text-align: center; }
+.us-monitor__aviso--dica { background: rgba(28, 92, 84, 0.9); }
+.us-nome {
+  position: absolute; transform: translate(10px, -50%); max-width: 70%; padding: 0.35rem 0.7rem; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86); color: #12181a; /* fixo: o rótulo é claro nos dois temas */ font-size: var(--meta); font-weight: 700; line-height: 1.3;
+  -webkit-backdrop-filter: blur(12px) saturate(1.6); backdrop-filter: blur(12px) saturate(1.6);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); pointer-events: none; animation: us-entrar var(--duracao) var(--curva);
+}
+.us-nome::before { content: ""; position: absolute; left: -10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #4fb3a5; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
+.us-nome--esquerda { transform: translate(calc(-100% - 10px), -50%); }
+.us-nome--esquerda::before { left: auto; right: -10px; }
+
+/* ---------- cortes clássicos ---------- */
+.us__cortes {
+  position: absolute; z-index: 2; top: 4.9rem; left: var(--e-3); width: min(21rem, 30%);
+  display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-3) var(--e-3) var(--e-4);
+}
+.us-rotulo { margin: 0 0 2px; padding: 0 var(--e-1); font-size: var(--meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--us-tinta-2); }
+.us-cortes__lista { display: flex; flex-wrap: wrap; gap: 6px; }
+.us-semanas { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); margin-bottom: var(--e-2); }
+.us-semanas .us-rotulo { margin: 0; }
+.us-semanas select { font: inherit; font-size: var(--meta); color: var(--us-tinta); background: color-mix(in srgb, var(--us-tinta) 8%, transparent); border: 1px solid color-mix(in srgb, var(--us-tinta) 18%, transparent); border-radius: 999px; padding: 4px 10px; }
+.us-pilula {
+  min-height: 36px; padding: 0 0.85rem; border: 1px solid var(--us-controle-borda); border-radius: 999px; background: var(--us-controle);
+  color: var(--us-tinta); font: inherit; font-size: var(--meta); font-weight: 650; cursor: pointer;
+  transition: background var(--duracao-rapida), color var(--duracao-rapida), transform var(--duracao-rapida) var(--curva);
+}
+.us-pilula:hover:not(:disabled) { border-color: color-mix(in srgb, var(--verdete) 45%, transparent); }
+.us-pilula:active:not(:disabled) { transform: scale(0.96); }
+.us-pilula:disabled { opacity: 0.55; cursor: default; }
+.us-pilula--ativa { background: var(--verdete); border-color: var(--verdete); color: #fff; box-shadow: 0 4px 14px rgba(20, 101, 94, 0.35); }
+.us-cortes__procure { margin: 2px var(--e-1) 0; line-height: 1.45; color: var(--us-tinta); }
+.us-cortes__procure strong { color: var(--verdete); }
+:root[data-tema="escuro"] .us-cortes__procure strong { color: #4fb3a5; }
+
+/* ---------- controles ---------- */
+.us__controles {
+  position: absolute; z-index: 2; left: var(--e-3); bottom: var(--e-3); width: min(21rem, 30%);
+  display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-3);
+}
+.us-segmentos { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--us-controle); border: 1px solid var(--us-controle-borda); }
+.us-segmentos button { min-height: 34px; border: 0; border-radius: 999px; background: none; color: var(--us-tinta-2); font: inherit; font-weight: 700; cursor: pointer; transition: background var(--duracao), color var(--duracao); }
+.us-segmentos button[aria-selected="true"], .us-segmentos button[aria-checked="true"] { background: var(--superficie); color: var(--us-tinta); box-shadow: 0 2px 8px rgba(15, 40, 36, 0.16); }
+:root[data-tema="escuro"] .us-segmentos button[aria-selected="true"], :root[data-tema="escuro"] .us-segmentos button[aria-checked="true"] { background: rgba(255, 255, 255, 0.16); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .us-segmentos button[aria-selected="true"], :root:not([data-tema="claro"]) .us-segmentos button[aria-checked="true"] { background: rgba(255, 255, 255, 0.16); }
+}
+.us-segmentos--tres { grid-template-columns: repeat(3, 1fr); flex: none; }
+.us-segmentos--quatro { grid-template-columns: repeat(4, 1fr); flex: none; }
+
+.us-transdutor { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--e-3); }
+.us-transdutor > .us-faixa { grid-column: 1 / -1; }
+.us-cruz { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 40px); gap: 3px; }
+.us-cruz button, .us-movimento button {
+  display: grid; place-items: center; border: 1px solid var(--us-controle-borda); background: var(--us-controle); color: var(--us-tinta);
+  font: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; transition: transform var(--duracao-rapida) var(--curva), background var(--duracao-rapida);
+}
+.us-cruz button { border-radius: 14px; }
+.us-cruz button:active, .us-movimento button:active { transform: scale(0.92); background: var(--verdete); color: #fff; }
+.us-cruz__cima { grid-area: 1 / 2; }
+.us-cruz__esq { grid-area: 2 / 1; }
+.us-cruz__centro { grid-area: 2 / 2; display: grid; place-items: center; font-size: 0.62rem; font-weight: 800; color: var(--us-tinta-2); }
+.us-cruz__dir { grid-area: 2 / 3; }
+.us-cruz__baixo { grid-area: 3 / 2; }
+.us-movimentos { display: flex; flex-direction: column; gap: 6px; }
+.us-movimento { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 6px; }
+.us-movimento button { height: 36px; border-radius: 999px; }
+.us-movimento span, .us-faixa > span { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-2); }
+.us-movimento span { justify-content: center; flex-direction: column; align-items: center; line-height: 1.15; }
+.us-movimento small, .us-faixa small { color: var(--us-tinta-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.us-aparelho { display: flex; flex-direction: column; gap: var(--e-2); }
+.us-faixa { display: flex; flex-direction: column; gap: 4px; }
+.us-faixa input { width: 100%; accent-color: var(--verdete); }
+.us-controles__teclas { margin: 0; color: var(--us-tinta-2); font-size: var(--meta); line-height: 1.4; }
+
+/* ---------- espera e créditos ---------- */
+.us__espera, .us__creditos { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; padding: var(--e-4); }
+.us__creditos { background: rgba(8, 20, 18, 0.28); }
+.us-espera__cartao, .us-creditos__cartao { width: min(26rem, 100%); display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-5); animation: us-entrar var(--duracao) var(--curva); }
+.us-espera__cartao strong, .us-creditos__cartao h2 { font-family: var(--fonte-marca); font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+.us-espera__cartao p, .us-creditos__cartao p { margin: 0; line-height: 1.5; color: var(--us-tinta-2); }
+.us-creditos__cartao p strong { color: var(--us-tinta); }
+.us-barra { height: 8px; border-radius: 999px; background: var(--us-controle); overflow: hidden; border: 1px solid var(--us-controle-borda); }
+.us-barra i { display: block; height: 100%; border-radius: inherit; background: var(--verdete); transition: width 0.3s var(--curva); }
+.us-botao {
+  align-self: flex-start; min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: var(--raio-controle); background: var(--verdete);
+  color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+.us-botao:hover { background: var(--verdete-tinta); }
+a.us-botao { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* Convite para quem não assina: o mesmo pop-up, com o cartão no lugar da cena. */
+.us--porta { background: var(--us-palco); }
+.us--porta .us__espera { position: absolute; }
+.us-porta__selo { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--verdete-tinta); }
+.us-porta__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
+.us-porta__voltar { min-height: 44px; padding: 0 1rem; border: 1px solid var(--us-controle-borda); border-radius: var(--raio-controle); background: var(--us-controle); color: var(--us-tinta); font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+.us-porta__nota { font-size: 0.85rem; }
+
+@keyframes us-entrar { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+.us-nome { animation-name: us-nome-entrar; }
+@keyframes us-nome-entrar { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .us *, .us *::before { animation: none !important; transition: none !important; } }
+
+/* no computador, uma janela grande com o site atrás, como o Atlas 3D */
+@media (min-width: 56rem) {
+  .us { inset: 2.2vh 1.6vw; border-radius: 28px; border: 1px solid var(--traco); box-shadow: 0 24px 80px rgba(8, 20, 18, 0.35); }
+  body:has(.us)::before { content: ""; position: fixed; inset: 0; z-index: calc(var(--z-jogo) - 1); background: rgba(8, 20, 18, 0.45); backdrop-filter: blur(3px); }
+  .us__palco { right: min(44%, 36rem); }
+  /* Etapa A: cortes e controles numa coluna só, do título até o pé da janela. Os cortes ficam com o espaço que sobrar
+     (rolando, se precisar) e nunca passam por baixo dos controles; recolher os controles deixa a lista inteira à vista. */
+  .us__lateral { position: absolute; z-index: 2; top: 4.9rem; bottom: var(--e-3); left: var(--e-3); width: min(21rem, 30%); display: flex; flex-direction: column; gap: var(--e-3); pointer-events: none; }
+  .us__lateral > * { pointer-events: auto; }
+  .us__lateral > .us__cortes, .us__lateral > .us__controles { position: relative; inset: auto; width: auto; }
+  .us__lateral > .us__cortes { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  .us__lateral > .us__controles { flex: none; }
+  .us__cortes .us-pilula { min-height: 32px; }
+}
+
+/* celular: o 3D em cima, a imagem embaixo dele, depois os cortes e os controles (a página rola) */
+@media (max-width: 55.99rem) {
+  .us { overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--e-3); padding: 0 var(--e-3) calc(var(--e-4) + env(safe-area-inset-bottom)); }
+  .us__palco { position: relative; inset: auto; flex: none; height: 34vh; min-height: 220px; margin: 0 calc(-1 * var(--e-3)); }
+  .us__topo { position: absolute; top: calc(var(--e-2) + env(safe-area-inset-top)); left: var(--e-2); right: var(--e-2); }
+  .us-titulo { padding: 0.45rem 0.9rem 0.5rem; }
+  .us-regioes__menu { position: fixed; top: calc(4.2rem + env(safe-area-inset-top)); left: var(--e-2); right: var(--e-2); width: auto; grid-template-columns: 1fr; max-height: 70vh; overflow-y: auto; }
+  .us-titulo__nome { font-size: 1.05rem; }
+  .us__monitor, .us__cortes, .us__controles { position: relative; inset: auto; width: auto; max-height: none; }
+  .us__lateral { display: contents; }
+  .us__monitor { margin-top: calc(-1 * var(--e-7)); z-index: 2; padding: var(--e-2); }
+  /* No celular a tela tem a altura da imagem (que acompanha a profundidade), sem faixa preta sobrando. */
+  .us-monitor__tela { flex: none; }
+  .us-monitor__tela canvas { max-height: none; }
+  .us-monitor__dica { text-align: right; }
+  .us-so-pc { display: none; }
+  .us-cortes__lista { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--e-3)); padding: 2px var(--e-3) 4px; scrollbar-width: none; }
+  .us-cortes__lista::-webkit-scrollbar { display: none; }
+  .us-pilula { flex: none; }
+  .us-controles__teclas { display: none; }
+  .us__espera, .us__creditos { position: fixed; }
+}
+
+/* ---------- o que pintar no corte (Anatomia e Juntos) ---------- */
+.us-pintar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; padding: 0 var(--e-2); animation: us-entrar var(--duracao) var(--curva); }
+.us-pintar > span { font-size: var(--meta); font-weight: 700; color: var(--us-tinta-2); margin-right: 0.15rem; }
+.us-pintar button { min-height: 30px; padding: 0 0.7rem; border-radius: 999px; border: 1px solid var(--us-controle-borda); background: var(--us-controle); color: var(--us-tinta-2); font: inherit; font-size: var(--meta); font-weight: 700; cursor: pointer; transition: background var(--duracao), color var(--duracao), border-color var(--duracao); }
+.us-pintar button[aria-pressed="true"] { background: var(--verdete); border-color: var(--verdete); color: #fff; }
+.us-pintar button[aria-pressed="false"] { text-decoration: line-through; opacity: 0.75; }
+.us-pintar .us-pintar__tudo { background: none; border-style: dashed; }
+
+/* ---------- eixo longo e curto, varredura (Etapa 3) ---------- */
+.us-atalhos { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); }
+.us-atalhos button { min-height: 38px; padding: 0 0.6rem; border-radius: 999px; border: 1px solid var(--us-controle-borda); background: var(--us-controle); color: var(--us-tinta); font: inherit; font-size: var(--meta); font-weight: 700; cursor: pointer; transition: background var(--duracao), color var(--duracao); }
+.us-atalhos__doppler { grid-column: 1 / -1; }
+.us-atalhos__legenda { grid-column: 1 / -1; margin: 0; font-size: var(--meta); color: var(--us-tinta); line-height: 1.4; }
+.us-cor { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 2px; vertical-align: -0.05em; margin: 0 0.15em 0 0.4em; }
+.us-cor--vem { background: #d7301f; }
+.us-cor--vai { background: #2b6cd8; }
+.us-atalhos button[aria-pressed="true"] { background: var(--verdete); border-color: var(--verdete); color: #fff; }
+
+/* ---------- quiz (Etapa 3) ---------- */
+.us-monitor__quiz { padding: 0.2rem 0.75rem; border-radius: 999px; border: 1px solid var(--verdete); background: none; color: var(--verdete); font: inherit; font-size: var(--meta); font-weight: 700; cursor: pointer; }
+.us-monitor__quiz[aria-pressed="true"] { background: var(--verdete); color: #fff; }
+:root[data-tema="escuro"] .us-monitor__quiz[aria-pressed="false"] { color: #4fb3a5; border-color: #4fb3a5; }
+.us-quiz {
+  align-self: center; max-width: 100%;
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.4rem 0.35rem 0.85rem; border-radius: 999px;
+  background: #1d2a28; color: #fff; font-size: var(--meta); line-height: 1.3;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); animation: us-entrar var(--duracao) var(--curva);
+}
+.us-quiz strong { color: #8fe3d4; }
+.us-quiz--certo { background: rgba(28, 110, 84, 0.92); }
+.us-quiz--certo strong { color: #fff; }
+.us-quiz--errado { background: rgba(154, 107, 18, 0.94); }
+.us-quiz--errado strong { color: #fff; }
+.us-quiz__placar { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-weight: 700; white-space: nowrap; }
+.us-quiz button { flex: none; min-width: 30px; min-height: 30px; padding: 0 0.6rem; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.us-quiz__alvo {
+  position: absolute; z-index: 2; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
+  border: 3px solid #ffd166; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 209, 102, 0.8); animation: us-quiz-pulso 0.9s ease-in-out infinite alternate;
+}
+@keyframes us-quiz-pulso { from { transform: scale(0.85); } to { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .us-quiz__alvo { animation: none; } }
+
+/* ---------- valor de referência do toque (Etapa 3; abaixo da imagem desde a revisão de 04/12/2026) ----------
+   O nome continua junto do ponto tocado; o valor e a fonte ficam embaixo, sem cobrir a anatomia nem passar da borda. */
+.us-valor {
+  display: grid; gap: 0.15rem; margin: var(--e-2, 10px) 0 0; padding: 0.6rem 0.85rem 0.65rem; border-radius: 14px;
+  border-left: 3px solid var(--verdete); background: var(--us-controle); color: var(--us-tinta-2);
+  font-size: var(--meta); line-height: 1.45; animation: us-entrar var(--duracao) var(--curva);
+}
+.us-valor strong { color: var(--us-tinta, inherit); font-size: 1.05em; }
+.us-valor cite { font-style: italic; opacity: 0.85; }
+
+/* Trilho com explicação: o controle do caminho do transdutor e o texto da parada. */
+.us-trilho { display: grid; gap: var(--e-1, 6px); margin-top: var(--e-2, 10px); }
+.us-trilho__controle { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; color: var(--us-tinta-2); }
+.us-trilho__controle input { flex: 1; min-width: 0; accent-color: var(--verdete); }
+.us-trilho__tocar { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--verdete); color: #fff; font-size: 0.8rem; cursor: pointer; display: grid; place-items: center; }
+.us-trilho__texto { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--us-tinta); min-height: 2.9em; }
+
+/* No celular, os botões de pintar ficam numa fileira só, que rola para o lado, como os cortes clássicos. */
+@media (max-width: 55.99rem) {
+  .us-pintar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .us-pintar::-webkit-scrollbar { display: none; }
+  .us-pintar button { flex: none; }
+}
+/* No celular, a legenda vira duas linhas: o aparelho em cima e os botões juntos embaixo (sem um botão sozinho na
+   linha de baixo); a dica de gestos fecha o bloco. */
+@media (max-width: 55.99rem) {
+  .us-monitor__legenda { justify-content: flex-start; gap: var(--e-2) var(--e-2); }
+  .us-monitor__legenda > span:first-child { flex-basis: 100%; }
+  .us-monitor__legenda .us-monitor__dica { flex-basis: 100%; margin-left: 0; text-align: right; }
+}
+
+/* ---------- Etapa A: Me leva ao corte, desafio, congelar, controles recolhíveis e tour ---------- */
+.us-botao-redondo--texto { font: inherit; font-size: 1.1rem; font-weight: 800; color: var(--us-tinta); }
+.us-cortes__acoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); margin-top: 2px; }
+.us-cortes__acoes button {
+  min-height: 38px; padding: 0 0.7rem; border-radius: 999px; font: inherit; font-size: var(--meta); font-weight: 750; cursor: pointer;
+  transition: transform var(--duracao-rapida) var(--curva), background var(--duracao-rapida);
+}
+.us-cortes__acoes button:active { transform: scale(0.96); }
+.us-cortes__levar { border: 1px solid var(--verdete); background: none; color: var(--verdete); }
+.us-cortes__desafio { border: 1px solid var(--verdete); background: var(--verdete); color: #fff; box-shadow: 0 4px 14px rgba(20, 101, 94, 0.3); }
+:root[data-tema="escuro"] .us-cortes__levar { color: #4fb3a5; border-color: #4fb3a5; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .us-cortes__levar { color: #4fb3a5; border-color: #4fb3a5; } }
+
+.us-pilula { display: inline-flex; align-items: center; gap: 0.4rem; }
+.us-pilula__nota {
+  min-width: 1.9em; padding: 0.05rem 0.35rem; border-radius: 999px; font-size: 0.78em; font-weight: 800; text-align: center;
+  font-variant-numeric: tabular-nums; background: rgba(154, 107, 18, 0.16); color: #8a5d0d;
+}
+.us-pilula__nota--certo { background: rgba(20, 101, 94, 0.16); color: var(--verdete); }
+.us-pilula--ativa .us-pilula__nota { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+.us-desafio {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; padding: 0.5rem 0.55rem 0.5rem 0.85rem; border-radius: 18px;
+  background: #1d2a28; color: #fff; font-size: var(--meta); line-height: 1.35;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); animation: us-entrar var(--duracao) var(--curva);
+}
+.us-desafio--certo { background: rgba(28, 110, 84, 0.95); }
+.us-desafio--perto { background: #2b2a1d; }
+.us-desafio__texto { flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.us-desafio__texto strong { color: #8fe3d4; }
+.us-desafio--certo .us-desafio__texto strong { color: #fff; }
+.us-desafio--perto .us-desafio__texto strong { color: #ffd166; }
+.us-desafio__rotulo { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+.us-desafio__barra { display: block; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+.us-desafio__barra i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffd166, #4fb3a5); transition: width 0.25s var(--curva); }
+.us-desafio__nota { flex: none; display: flex; flex-direction: column; align-items: center; line-height: 1; padding: 0 0.2rem; }
+.us-desafio__nota strong { font-family: var(--fonte-marca); font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.us-desafio__nota small { font-size: 0.68rem; opacity: 0.8; }
+.us-desafio__acoes { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+.us-desafio button { flex: none; min-height: 32px; padding: 0 0.75rem; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.us-desafio button[aria-pressed="true"] { background: rgba(143, 227, 212, 0.3); }
+.us-desafio .us-desafio__principal { background: #4fb3a5; color: #0d1f1c; }
+.us-desafio .us-desafio__sair { min-width: 32px; padding: 0; }
+/* Na nota, o × fica no canto, sem ocupar uma linha sozinho quando os botões quebram (celular). */
+.us-desafio--certo, .us-desafio--perto { position: relative; padding-right: 2.7rem; }
+.us-desafio--certo .us-desafio__sair, .us-desafio--perto .us-desafio__sair { position: absolute; top: 0.45rem; right: 0.45rem; }
+/* Etapa D: a barra da agulha, verde quando a ponta chega ao alvo e vermelha quando toca o que não pode. */
+.us-agulha { position: relative; padding-right: 2.7rem; }
+.us-agulha .us-desafio__sair { position: absolute; top: 0.45rem; right: 0.45rem; }
+.us-agulha--certo { background: rgba(28, 110, 84, 0.95); }
+.us-agulha--certo .us-desafio__texto strong { color: #fff; }
+.us-agulha--perigo { background: rgba(140, 32, 44, 0.95); }
+.us-agulha--perigo .us-desafio__texto strong { color: #ffd0d6; }
+.us-agulha__acoes .us-segmentos { flex: none; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.18); }
+.us-agulha .us-segmentos button { min-height: 28px; background: none; color: rgba(255, 255, 255, 0.78); }
+.us-agulha .us-segmentos button[aria-checked="true"] { background: rgba(143, 227, 212, 0.3); color: #fff; box-shadow: none; }
+
+.us-controles__topo { display: flex; align-items: center; gap: var(--e-2); }
+.us-controles__topo .us-segmentos { flex: 1; }
+.us-recolher {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 999px;
+  border: 1px solid var(--us-controle-borda); background: var(--us-controle); color: var(--us-tinta); cursor: pointer;
+}
+/* No celular os controles ficam no fim da página: recolher não faz falta. */
+@media (max-width: 55.99rem) { .us-recolher { display: none; } }
+
+.us-tour { position: absolute; z-index: 6; left: 50%; bottom: var(--e-4); transform: translateX(-50%); width: min(26rem, calc(100% - 2 * var(--e-3))); pointer-events: none; }
+.us-tour__cartao { pointer-events: auto; display: grid; gap: 0.4rem; padding: var(--e-3) var(--e-3) var(--e-2); border-radius: 22px; box-shadow: 0 18px 50px rgba(8, 20, 18, 0.35); animation: us-entrar var(--duracao) var(--curva); }
+.us-tour__passo { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--us-tinta-2); }
+.us-tour__cartao strong { font-family: var(--fonte-marca); font-size: 1.15rem; color: var(--us-tinta); }
+.us-tour__cartao p { margin: 0; line-height: 1.5; color: var(--us-tinta); }
+.us-tour__acoes { display: flex; justify-content: flex-end; gap: var(--e-2); margin-top: 0.3rem; }
+.us-tour__acoes button { min-height: 38px; padding: 0 0.95rem; border-radius: 999px; font: inherit; font-weight: 750; cursor: pointer; border: 1px solid var(--verdete); background: none; color: var(--verdete); }
+.us-tour__acoes .us-tour__pular { border-color: transparent; color: var(--us-tinta-2); margin-right: auto; }
+.us-tour__acoes .us-tour__seguir { background: var(--verdete); color: #fff; }
+.us-tour-alvo { outline: 3px solid #4fb3a5 !important; outline-offset: 3px; box-shadow: 0 0 0 9999px rgba(8, 20, 18, 0.28), 0 0 32px rgba(79, 179, 165, 0.55) !important; z-index: 4 !important; }
+/* O palco 3D ocupa a janela toda: o destaque vai por dentro, sem escurecer o resto. */
+.us__palco.us-tour-alvo { outline-offset: -6px; box-shadow: inset 0 0 0 9999px rgba(8, 20, 18, 0.0), inset 0 0 40px rgba(79, 179, 165, 0.45) !important; }
+@media (max-width: 55.99rem) { .us-tour { position: fixed; bottom: calc(var(--e-3) + env(safe-area-inset-bottom)); } }
+
+/* Etapa F (04/12/2026): a silhueta do corpo com a região marcada (menu e abertura). */
+.us-silhueta { display: block; overflow: visible; }
+.us-silhueta__corpo { fill: var(--us-silhueta, rgba(31, 107, 94, 0.18)); stroke: var(--us-silhueta, rgba(31, 107, 94, 0.18)); }
+.us-silhueta__corpo circle, .us-silhueta__corpo path:not([fill="none"]) { stroke-width: 0; }
+.us-silhueta__marca { fill: var(--verdete, #1f6b5e); }
+.us-silhueta__halo { fill: var(--verdete, #1f6b5e); opacity: 0.22; }
+:root[data-tema="escuro"] .us-silhueta { --us-silhueta: rgba(255, 255, 255, 0.2); }
+:root[data-tema="escuro"] .us-silhueta__marca, :root[data-tema="escuro"] .us-silhueta__halo { fill: #7cf2dc; }
+.us-regioes__item--ativa .us-silhueta__halo { opacity: 0.35; }
+.us-silhueta--grande { width: 4.5rem; height: 9rem; margin: 0 auto; }
+.us-silhueta--grande .us-silhueta__halo { transform-box: fill-box; transform-origin: center; animation: us-pulso 1.6s ease-in-out infinite; }
+@keyframes us-pulso { 0%, 100% { transform: scale(0.75); opacity: 0.35; } 50% { transform: scale(1.15); opacity: 0.12; } }
+@media (prefers-reduced-motion: reduce) { .us-silhueta--grande .us-silhueta__halo { animation: none; } }
+.us-espera__cartao { text-align: center; }
+.us-espera__cartao .us-barra { text-align: left; }
+
+/* Etapa F: anterior e próximo corte, junto da imagem. */
+.us-passo { display: flex; align-items: center; gap: var(--e-2); padding: 0.25rem; border-radius: 999px; background: var(--us-controle); border: 1px solid var(--us-controle-borda); }
+.us-passo button { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 999px; background: var(--superficie); color: var(--us-tinta); cursor: pointer; box-shadow: 0 1px 4px rgba(15, 40, 36, 0.12); }
+:root[data-tema="escuro"] .us-passo button { background: rgba(255, 255, 255, 0.12); }
+.us-passo button:hover { color: var(--verdete); }
+.us-passo__texto { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.2; text-align: center; }
+.us-passo__texto small { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--us-tinta-2); }
+.us-passo__texto strong { font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+/* O cartão de abertura por cima do 3D e do monitor: quase opaco, para o texto pequeno ler bem. */
+.us__espera .us-espera__cartao { background: var(--us-menu-fundo, rgba(248, 250, 249, 0.96)); }
+.us__espera .us-espera__cartao p { color: var(--us-tinta-2); }

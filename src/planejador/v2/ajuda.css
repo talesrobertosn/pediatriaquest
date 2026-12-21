@@ -1,0 +1,13 @@
+.v-termo.v-ajuda-rot { border: 0; min-height: 44px; }
+.v-ajuda-rot > svg { margin-left: 4px; vertical-align: -3px; color: var(--v-verdete-tinta); }
+.v-med-rot .v-termo:not(.v-ajuda-rot)::after { content: " ⓘ"; color: var(--v-verdete-tinta); }
+.v-med-rot:has(.v-termo) .v-med-mais svg { display: none; }
+.v-med-rot:has(.v-termo) .v-med-mais::before { content: "…"; font-size: 17px; }
+body > .v-balao.v-ajuda {
+  width: min(328px, calc(100vw - 16px)); max-width: none; box-sizing: border-box; overflow: auto;
+  overscroll-behavior: contain; overflow-wrap: anywhere; font-size: 14px; line-height: 1.45;
+}
+.v-ajuda .ajuda-fechar { float: right; min-width: 44px; min-height: 44px; display: grid; place-items: center; background: transparent; color: inherit; border: 0; padding: 5px; cursor: pointer; }
+.v-ajuda .ajuda-pontos { margin-top: 8px; }
+.v-ajuda .ajuda-pontos strong { color: #a9d8d2; }
+.v-ajuda :focus-visible { outline: 2px solid #a9d8d2; }

@@ -1,0 +1,83 @@
+{
+  "fabricante": "J&J DePuy Synthes",
+  "nome": "PINNACLE GRIPTION 100",
+  "tipo": "cúpula",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3APINNACLE+AND+company_name%3ADEPUY+AND+device_description%3ASHELL&limit=1000",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "Diâmetro externo declarado como OD na descrição UDI. Confira o inserto no catálogo da versão selecionada.",
+  "tamanhos": [
+    {
+      "codigo": "1217-31-044",
+      "udi": "10603295010166",
+      "tamanho": "44",
+      "diametroExternoMm": 44
+    },
+    {
+      "codigo": "1217-31-046",
+      "udi": "10603295010173",
+      "tamanho": "46",
+      "diametroExternoMm": 46
+    },
+    {
+      "codigo": "1217-31-048",
+      "udi": "10603295010180",
+      "tamanho": "48",
+      "diametroExternoMm": 48
+    },
+    {
+      "codigo": "1217-31-050",
+      "udi": "10603295010197",
+      "tamanho": "50",
+      "diametroExternoMm": 50
+    },
+    {
+      "codigo": "1217-31-052",
+      "udi": "10603295010203",
+      "tamanho": "52",
+      "diametroExternoMm": 52
+    },
+    {
+      "codigo": "1217-31-054",
+      "udi": "10603295010210",
+      "tamanho": "54",
+      "diametroExternoMm": 54
+    },
+    {
+      "codigo": "1217-31-056",
+      "udi": "10603295010227",
+      "tamanho": "56",
+      "diametroExternoMm": 56
+    },
+    {
+      "codigo": "1217-31-058",
+      "udi": "10603295010234",
+      "tamanho": "58",
+      "diametroExternoMm": 58
+    },
+    {
+      "codigo": "1217-31-060",
+      "udi": "10603295010241",
+      "tamanho": "60",
+      "diametroExternoMm": 60
+    },
+    {
+      "codigo": "1217-31-062",
+      "udi": "10603295010258",
+      "tamanho": "62",
+      "diametroExternoMm": 62
+    },
+    {
+      "codigo": "1217-31-064",
+      "udi": "10603295010265",
+      "tamanho": "64",
+      "diametroExternoMm": 64
+    },
+    {
+      "codigo": "1217-31-066",
+      "udi": "10603295010272",
+      "tamanho": "66",
+      "diametroExternoMm": 66
+    }
+  ]
+}

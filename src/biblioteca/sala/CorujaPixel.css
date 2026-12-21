@@ -1,0 +1,47 @@
+/* A coruja bibliotecária (44 x 32 por quadro, 5 quadros por linha): Biblioteca, menu e onde mais ela visitar.
+   A caixa padrão é 2x (88 x 64), com ampliação visual de 12,5% a partir dos pés; quem usa troca --coruja-escala. */
+.coruja-pixel { scale: 1.125; transform-origin: 50% 97%; display: block; width: calc(44px * var(--coruja-escala, 2)); height: calc(32px * var(--coruja-escala, 2)); image-rendering: pixelated;
+  background: var(--sprite) 0 calc(var(--linha) / (var(--linhas) - 1) * 100%) / 500% calc(var(--linhas) * 100%) no-repeat;
+  animation: coruja-quadros 1.5s steps(5) infinite; }
+.coruja-pixel--parada { animation-duration: 2.6s; }
+.coruja-pixel--lendo { animation-duration: 3s; }
+.coruja-pixel--olhando { animation-duration: 2.4s; }
+.coruja-pixel--dormindo { animation-duration: 3.2s; }
+.coruja-pixel--andando { animation-duration: 1s; }
+.coruja-pixel--voando { animation-duration: 0.6s; }
+/* Poses novas (coruja-poses.png): o ritmo de cada uma. Comemorar e consolar tocam algumas vezes e param no 1º quadro. */
+.coruja-pixel--apontando { animation-duration: 1.6s; }
+.coruja-pixel--comemorando { animation-duration: 0.9s; animation-iteration-count: 3; }
+.coruja-pixel--pensando { animation-duration: 2.4s; }
+.coruja-pixel--consolando { animation-duration: 2s; animation-iteration-count: 3; }
+.coruja-pixel--livro { animation-duration: 3.2s; }
+.coruja-pixel--capelo { animation-duration: 2.2s; }
+.coruja-pixel--cafe { animation-duration: 3.6s; }
+.coruja-pixel--voo-curto { animation-duration: 0.8s; }
+.coruja-pixel--assistindo { animation-duration: 2.8s; }
+.coruja-pixel--piscando { animation-duration: 4s; }
+/* Poses dos vídeos (01/12/2026). */
+.coruja-pixel--pipoca { animation-duration: 2.6s; }
+.coruja-pixel--fones { animation-duration: 1.2s; }
+.coruja-pixel--anotando { animation-duration: 2s; }
+.coruja-pixel--claquete { animation-duration: 2.2s; }
+.coruja-pixel--cochilando { animation-duration: 3.4s; }
+/* Poses dos vídeos de aula (09/12/2026). */
+.coruja-pixel--alarme { animation-duration: 1s; }
+.coruja-pixel--lupa { animation-duration: 3s; }
+.coruja-pixel--relogio { animation-duration: 2.5s; }
+.coruja-pixel--radiografia { animation-duration: 2.6s; }
+.coruja-pixel--martelinho { animation-duration: 1.6s; }
+.coruja-pixel--carimbo { animation-duration: 1.8s; }
+/* A escada (09/12/2026): o pulinho é vivo; o corrimão, devagar. */
+.coruja-pixel--degrau { animation-duration: 1.1s; }
+.coruja-pixel--corrimao { animation-duration: 2.4s; }
+/* O vídeo 40 (10/12/2026): a batida do martelo é firme; a medida do ângulo, sem pressa. */
+.coruja-pixel--juiza { animation-duration: 1.2s; }
+.coruja-pixel--transferidor { animation-duration: 2.8s; }
+.coruja-pixel--ampulheta, .coruja-pixel--prancheta { animation-duration: 2.5s; }
+.coruja-pixel--luneta, .coruja-pixel--osso { animation-duration: 2s; }
+.coruja-pixel--uma-vez { animation: coruja-uma-vez 0.8s steps(5, jump-none) 1 forwards; }
+@keyframes coruja-quadros { to { background-position-x: 125%; } }
+@keyframes coruja-uma-vez { from { background-position-x: 0; } to { background-position-x: 100%; } }
+@media (prefers-reduced-motion: reduce) { .coruja-pixel { animation: none; } }

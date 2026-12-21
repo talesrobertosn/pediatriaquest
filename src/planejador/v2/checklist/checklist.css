@@ -1,0 +1,18 @@
+.v-checklist { color: #193744; font-size: 15px; line-height: 1.45; padding: 8px }
+.v-checklist h2, .v-checklist h3 { margin: 14px 0 6px; line-height: 1.25 }
+.v-checklist h2 { font-size: 21px }
+.v-checklist h3 { font-size: 17px }
+.v-checklist p { margin: 5px 0 12px }
+.v-checklist .s7-aviso, .v-checklist [role=alert] { background: #fff5dd; color: #774008; padding: 9px; border-radius: 6px }
+.v-checklist .s7-material { padding: 10px 0; border-bottom: 1px solid #ccdadd }
+.v-checklist small { display: block; color: #465d69; font-size: 13px }
+.v-checklist fieldset { border: 0; margin: 6px 0 0; padding: 0; min-width: 0 }
+.v-checklist legend { font-size: 13px; font-weight: bold; padding: 0 }
+.v-checklist label { display: block; padding: 4px 0 }
+.v-checklist input { vertical-align: middle; accent-color: #00685e; height: 18px; width: 18px }
+.v-checklist .s7-preparo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px,100%), 1fr)); gap: 6px 12px }
+.v-checklist select, .v-checklist button { color: inherit; background: white; border: 1px solid #95acb5; border-radius: 7px; padding: 8px; font: inherit }
+.v-checklist select { display: block; width: 100%; margin-top: 3px }
+.v-checklist footer { padding: 12px 0; background: white; display: flex; gap: 8px; justify-content: space-between; position: sticky; bottom: 0 }
+.v-checklist button:last-child { color: white; background: #00685e; border-color: #00685e }
+.v-checklist button:disabled { opacity: .5 }

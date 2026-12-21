@@ -1,0 +1,44 @@
+/* O mascote (Mascote.tsx): a folha de sprites em pixel art (scripts/gerar_mascote.py), uma linha por comportamento,
+   8 quadros por linha, ampliada sem suavizar. Só troca de quadro (steps): leve no celular e no computador. */
+.mascote { position: relative; display: inline-block; aspect-ratio: 96 / 128; }
+.mascote__corpo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+span.mascote__corpo { cursor: inherit; }
+.mascote__corpo:focus-visible { outline: 3px solid #f0c46a; outline-offset: 2px; }
+.mascote__sprite { display: block; width: 100%; height: 100%; image-rendering: pixelated;
+  background: var(--sprite) 0 calc(var(--linha) / (var(--linhas) - 1) * 100%) / calc(var(--quadros) * 100%) calc(var(--linhas) * 100%) no-repeat;
+  animation: mascote-quadros var(--dur) steps(8) infinite; }
+@keyframes mascote-quadros { to { background-position-x: calc(8 / 7 * 100%); } }
+button.mascote__corpo:hover .mascote__sprite { filter: brightness(1.08) drop-shadow(0 0 6px rgba(255, 236, 190, 0.5)); }
+
+/* Balão de fala. */
+.mascote__balao { position: absolute; left: 50%; bottom: 100%; z-index: 3; width: max-content; max-width: min(17rem, 70vw); margin-bottom: 0.35rem; padding: 0.45rem 0.65rem 0.5rem;
+  transform: translateX(-50%); background: #fbf3df; color: #1b1208; font-size: 0.82rem; font-weight: 650; line-height: 1.3; text-align: center;
+  box-shadow: 0 0 0 2px #1b1208, 3px 4px 0 2px rgba(0, 0, 0, 0.3); animation: mascote-balao 0.28s steps(3); }
+.mascote__balao::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 10px; height: 9px; margin-left: -5px; background: #fbf3df; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+@keyframes mascote-balao { from { opacity: 0; transform: translate(-50%, 6px); } }
+@media (max-width: 40rem) { .mascote__balao { font-size: 0.76rem; max-width: 13rem; } }
+@media (prefers-reduced-motion: reduce) { .mascote__sprite, .mascote__balao { animation: none; } }
+
+/* O gato avulso (GatoPixel.tsx): a folha de 6 quadros por linha, ampliada sem suavizar, proporção 64 x 40. */
+.gato-pixel { display: inline-block; aspect-ratio: 64 / 48; image-rendering: pixelated;
+  background: var(--sprite) 0 calc(var(--linha) / (var(--linhas) - 1) * 100%) / 600% calc(var(--linhas) * 100%) no-repeat;
+  animation: gato-pixel-quadros 1.2s steps(6) infinite; }
+.gato-pixel--lendo, .gato-pixel--sentado { animation-duration: 2.2s; }
+@keyframes gato-pixel-quadros { to { background-position-x: 120%; } }
+@media (prefers-reduced-motion: reduce) { .gato-pixel { animation: none; } }
+/* Reação curta (Mascote reacao=...): a linha toca uma vez e para no último quadro. */
+.mascote--reagindo .mascote__sprite { animation: mascote-uma-vez var(--dur) steps(7, jump-none) 1 forwards; }
+@keyframes mascote-uma-vez { from { background-position-x: 0; } to { background-position-x: 100%; } }
+/* Poses de transição (acordar, espreguiçar) tocam uma vez, sem deitar e levantar sem parar. Tocando uma vez, a animação para no ÚLTIMO quadro (100%), e não no 120%
+   do laço, que fica fora da folha (vazio). */
+.gato-pixel--acordando, .gato-pixel--espreguicando { animation: gato-pixel-uma-vez 1.6s steps(5, jump-none) 1 forwards; }
+@keyframes gato-pixel-uma-vez { to { background-position-x: 100%; } }
+
+/* O dragão do tesouro (DragaoPixel.tsx): folha de 16 quadros por linha, 224 x 112. */
+.dragao-pixel { display: inline-block; aspect-ratio: 224 / 112; image-rendering: pixelated;
+  background: var(--sprite) 0 calc(var(--linha) / (var(--linhas) - 1) * 100%) / 1600% calc(var(--linhas) * 100%) no-repeat;
+  animation: dragao-pixel-quadros var(--dur, 1.9s) steps(16) infinite; }
+.dragao-pixel--uma-vez { animation: dragao-pixel-uma-vez var(--dur, 1s) steps(16, jump-none) 1 forwards; }
+@keyframes dragao-pixel-quadros { to { background-position-x: 106.6667%; } }
+@keyframes dragao-pixel-uma-vez { to { background-position-x: 100%; } }
+@media (prefers-reduced-motion: reduce) { .dragao-pixel { animation: none; } }

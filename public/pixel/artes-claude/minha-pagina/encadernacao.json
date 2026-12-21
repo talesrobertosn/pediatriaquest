@@ -1,0 +1,50 @@
+{
+  "arquivo": "encadernacao",
+  "arte": [
+    480,
+    160
+  ],
+  "saida": [
+    1440,
+    480
+  ],
+  "coruja": {
+    "x": 430,
+    "y": 66
+  },
+  "gato": {
+    "x": 206,
+    "y": 125,
+    "estado": "dormindo",
+    "acordado": "sentado"
+  },
+  "chamas": [
+    {
+      "x": 348.5,
+      "y": 95.0,
+      "r": 9,
+      "horas": [
+        "noite"
+      ]
+    },
+    {
+      "x": 330.5,
+      "y": 46.0,
+      "r": 10,
+      "horas": [
+        "noite"
+      ]
+    }
+  ],
+  "ceu": {
+    "x": 293.0,
+    "y": 50
+  },
+  "particulas": [
+    236,
+    30,
+    200,
+    100
+  ],
+  "nota": "px da arte 480 x 160 (tipo CenaVila de TopoVila.tsx). Coruja: pés na travessa de cima da prensa; gato: canto de cima à esquerda da caixa 34 x 25,5, no tapete livre; celular: x 184 até 480."
+}

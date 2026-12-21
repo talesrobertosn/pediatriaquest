@@ -1,0 +1,71 @@
+/*
+ * Modo Natal no Treinar (01/12/2026, src/natal/EnfeitesTreinar.tsx). As mesmas peças pintadas da inicial
+ * (scripts/natal/), em escala inteira ou 2/3, cada uma com a sua luz em mix-blend-mode: screen.
+ * Animação só de opacity e transform; com "menos movimento", tudo aceso e parado. Nada aqui recebe clique.
+ */
+
+/* ── O fio de lâmpadas na borda de cima da moldura do topo ── */
+.tnn-fio { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 112px; pointer-events: none;
+  background: url('/pixel/natal/fio-topo.png') repeat-x 24px 0 / 320px 40px; image-rendering: pixelated; }
+.tnn-fio__luz { position: absolute; inset: 0; background: url('/pixel/natal/fio-topo-luz-a.png') repeat-x 24px 0 / 320px 112px;
+  mix-blend-mode: screen; animation: tnn-piscar 3.4s ease-in-out infinite; }
+.tnn-fio__luz--b { background-image: url('/pixel/natal/fio-topo-luz-b.png'); animation-delay: -1.7s; }
+@keyframes tnn-piscar { 0%, 40% { opacity: 1; } 55%, 85% { opacity: 0.35; } 100% { opacity: 1; } }
+@keyframes tnn-respirar { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+/* ── O trenó cruzando o céu, só à noite, uma vez por visita ── */
+.tnn-treno { position: absolute; z-index: 2; top: 12%; left: 0; width: 174px; height: 55px; pointer-events: none;
+  background: url('/pixel/natal/treno-noturno.png') no-repeat 0 0 / 174px 55px; image-rendering: pixelated;
+  filter: drop-shadow(0 0 6px rgba(255, 226, 160, 0.45)); animation: tnn-treno 16s linear 1 both; }
+@keyframes tnn-treno {
+  from { transform: translate(110vw, 30px); opacity: 0; } 6% { opacity: 1; }
+  50% { transform: translate(40vw, -6px); } 94% { opacity: 1; } to { transform: translate(-220px, 14px); opacity: 0; } }
+
+/* ── A guirlanda pendurada no canto de cima à direita da moldura, metade para fora ── */
+.tnn-guirlanda { position: absolute; z-index: 6; top: -30px; right: 64px; width: 106px; height: 126px; pointer-events: none;
+  background: url('/pixel/natal/guirlanda.png') no-repeat 0 0 / 106px 126px; image-rendering: pixelated;
+  filter: drop-shadow(0 4px 2px rgba(10, 18, 16, 0.35)); }
+.tnn-guirlanda__luz { position: absolute; z-index: -1; left: -48px; top: -48px; width: 202px; height: 222px;
+  background: url('/pixel/natal/guirlanda-luz.png') no-repeat 0 0 / 202px 222px; mix-blend-mode: screen; animation: tnn-respirar 3.6s ease-in-out infinite; }
+
+/* ── A neve acumulada na borda de cima de uma caixa ── */
+.tnn-neve { position: absolute; z-index: 2; top: -7px; left: 14px; right: 14px; height: 16px; pointer-events: none;
+  background: url('/pixel/natal/geada-atalhos.png') repeat-x 0 0 / 192px 16px; image-rendering: pixelated;
+  filter: drop-shadow(0 1px 0 rgba(36, 59, 71, 0.18)); }
+
+/* ── O laço de presente no canto da "Sua sessão" ── */
+.tnn-laco { position: absolute; z-index: 3; top: -20px; right: 18px; width: 76px; height: 52px; pointer-events: none;
+  background: url('/pixel/natal/laco-faixa.png') no-repeat 0 0 / 76px 52px; image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px rgba(60, 12, 12, 0.3)); }
+
+/* ── O ramo de pinheiro com o sino, no canto do "Montar do seu jeito" ── */
+.tnn-ramo { position: absolute; z-index: 2; top: 6px; right: 12px; width: 158px; height: 48px; pointer-events: none;
+  background: url('/pixel/natal/treinar-ramo.png') no-repeat 0 0 / 158px 48px; image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px rgba(10, 30, 20, 0.28)); transform-origin: 85% 10%; animation: tnn-ramo 5s ease-in-out infinite; }
+@keyframes tnn-ramo { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.5deg); } }
+
+/* ── O boneco de neve com a caneca, no pé da coluna da direita ── */
+.tnn-boneco { position: relative; display: block; width: 170px; height: 128px; margin: 18px auto 0; pointer-events: none;
+  background: url('/pixel/natal/boneco.png') no-repeat 0 0 / 170px 128px; image-rendering: pixelated; }
+.tnn-boneco__luz { position: absolute; z-index: -1; left: -40px; top: -40px; width: 250px; height: 208px;
+  background: url('/pixel/natal/boneco-luz.png') no-repeat 0 0 / 250px 208px; mix-blend-mode: screen; animation: tnn-respirar 2.2s ease-in-out infinite; }
+.tnn-boneco__vapor { position: absolute; left: 26px; top: 54px; width: 28px; height: 32px;
+  background: url('/pixel/natal/boneco-vapor.png') no-repeat 0 0 / 28px 32px; opacity: 0; animation: tnn-vapor 3.6s ease-out infinite; }
+.tnn-boneco__vapor--2 { left: 30px; animation-delay: -1.8s; }
+@keyframes tnn-vapor { 0% { opacity: 0; transform: translateY(6px) scaleX(0.9); } 25% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-14px) scaleX(1.15); } }
+
+@media (max-width: 60rem) {
+  .tnn-guirlanda { top: -14px; right: 10px; width: 70px; height: 84px; background-size: 70px 84px; }
+  .tnn-guirlanda__luz { left: -32px; top: -32px; width: 134px; height: 148px; background-size: 134px 148px; }
+  .tnn-boneco { display: none; }
+  .tnn-ramo { width: 118px; height: 36px; background-size: 118px 36px; top: 4px; }
+}
+
+/* As peças que passam da borda não podem criar rolagem lateral. */
+[data-natal="sim"] .tn { overflow-x: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tnn-fio__luz, .tnn-guirlanda__luz, .tnn-boneco__luz, .tnn-ramo { animation: none; }
+  .tnn-boneco__vapor { animation: none; opacity: 0.5; }
+  .tnn-boneco__vapor--2, .tnn-treno { display: none; }
+}

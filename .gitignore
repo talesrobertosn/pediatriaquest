@@ -1,0 +1,75 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+__pycache__/
+.venv/
+
+# PDFs de origem: ficam só na máquina. São material das bancas; publicá-los em
+# repositório aberto é decisão do responsável, não padrão do projeto.
+pdfs/*.pdf
+fixtures/*.pdf
+# Biblioteca local de livros, resumos enviados e provas originais (docs/mao/PROTOCOLO.md).
+/biblioteca-local/
+.oq/
+
+# Artefatos de compilação nunca voltam para a raiz do repositório: o site
+# construído colide com o index.html de código-fonte e quebra o build.
+tsconfig.tsbuildinfo
+/acervo/
+/assets/
+/imagens/
+/marca/
+/favicon.svg
+/previa.png
+/.nojekyll
+
+.env
+.env.*
+!.env.example
+
+# Páginas públicas e sitemap: gerados do acervo a cada deploy
+# (scripts/gerar_paginas_seo.py e scripts/gerar_sitemap.py).
+/public/questoes/
+/public/guias/
+# Resumos da Biblioteca em HTML puro (scripts/gerar_resumos_seo.py).
+/public/resumos/
+# Classificações em HTML puro para o Google (scripts/gerar_classificacoes_seo.py).
+/public/classificacoes-ortopedia/
+/public/sitemap.xml
+/public/sitemap-imagens-questoes.xml
+/public/sitemap-imagens-atlas.xml
+# Páginas de destino e textos para assistentes de IA (scripts/gerar_paginas_destino.py).
+/public/banco-de-questoes-ortopedia/
+/public/teot/
+/public/provas-anteriores/
+/public/provas-antigas-simao/
+/public/provas-antigas-sbcm/
+/public/provas-antigas-r4-coluna/
+/public/curso-cirurgia-da-mao/
+/public/questoes-teot-taro/
+/public/curso-ortopedia-r1/
+/public/simulado-teot/
+/public/flashcards-ortopedia/
+/public/curso-preparatorio-teot/
+/public/cirurgia-da-mao/
+/public/sobre/
+/public/licenca-de-imagens/
+/public/atlas-3d/
+/public/atlas-3d-online/
+/public/esqueleto-humano-3d/
+/public/musculos-do-corpo-humano-3d/
+/public/simulador-de-ultrassom/
+/public/llms.txt
+/public/llms-full.txt
+/public/aulas-de-ortopedia/
+/public/como-passar-no-teot-e-taro/
+.capturas/
+
+# Saídas geradas pelas ferramentas de design
+scripts/design/.saida-teste/
+marketing/instagram/exemplos/*/png/
+
+# Saída do exemplo da skill instagram-carrossel (gerada por .claude/skills/instagram-carrossel/exemplo.json)
+marketing/instagram/exemplos/
+public/versao.txt

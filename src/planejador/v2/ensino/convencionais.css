@@ -1,0 +1,46 @@
+/* Estúdio de implantes · Convencionais. Tema claro, plano, sem menu lateral: a lista fica em faixa acima do detalhe. */
+.cv-corpo { display: flex; flex-direction: column; gap: 22px; max-width: 1240px; margin: 0 auto; width: 100%; }
+.cv-lista { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: start; }
+.cv-lista h2 { margin: 6px 0 0; font: 750 13px/1.3 var(--v-titulo); text-transform: uppercase; letter-spacing: .05em; color: var(--v-suave); }
+.cv-lista h2 small { font-weight: 600; margin-left: 4px; }
+.cv-lista ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-lista button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--v-traco); background: var(--v-sup); color: var(--v-tinta); text-align: left; cursor: pointer; }
+.cv-lista button b { font-size: 14px; }
+.cv-lista button small { font-size: 11.5px; color: var(--v-suave); max-width: 260px; }
+.cv-lista button.on { border-color: var(--v-verdete); background: var(--v-veu); box-shadow: inset 0 0 0 1px var(--v-verdete); }
+.cv-principal { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.cv-detalhe { background: var(--v-sup); border: 1px solid var(--v-traco); border-radius: var(--v-raio); padding: 20px 22px; box-shadow: var(--v-sombra); display: grid; gap: 12px; }
+.cv-detalhe > header h2 { margin: 0; font: 800 24px/1.2 var(--v-titulo); }
+.cv-detalhe > header p { margin: 2px 0 0; color: var(--v-suave); }
+.cv-furos { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+.cv-furos .v-btn { min-width: 38px; height: 34px; padding: 0 10px; }
+.cv-furos b { font-size: 20px; min-width: 26px; text-align: center; }
+.cv-compr { margin-left: 8px; color: var(--v-tinta); }
+.cv-desenho { overflow-x: auto; padding: 6px 0; border-top: 1px dashed var(--v-traco); border-bottom: 1px dashed var(--v-traco); }
+.cv-bloco { display: grid; gap: 8px; }
+.cv-bloco h2 { margin: 0; font: 800 19px/1.25 var(--v-titulo); }
+.cv-bloco h3 { margin: 6px 0 0; font: 750 16px/1.3 var(--v-titulo); }
+.cv-rolar { overflow-x: auto; }
+.cv-tabela { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--v-sup); }
+.cv-tabela th, .cv-tabela td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--v-traco); }
+.cv-tabela thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--v-suave); background: var(--v-sup2); }
+.cv-tabela td .v-conferir { margin-left: 6px; }
+.cv-fonte { font-size: 12.5px; color: var(--v-suave); }
+.cv-fonte small { display: block; margin-top: 2px; }
+.cv-fonte a, .cv-usos a, .cv-paraf a { color: var(--v-verdete-tinta); }
+.cv-np { color: var(--v-aviso); font-style: italic; }
+.cv-usos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cv-usos li { border-left: 3px solid var(--v-verdete); padding: 4px 0 4px 12px; }
+.cv-usos.nao li { border-left-color: var(--v-erro); }
+.cv-usos p { margin: 2px 0; }
+.cv-usos small { color: var(--v-suave); font-size: 12px; }
+.cv-funcao { color: var(--v-verdete-tinta); font-weight: 650; }
+.cv-paraf { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.cv-paraf small { color: var(--v-suave); }
+.cv-link { border: 0; background: none; padding: 0; color: var(--v-verdete-tinta); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.cv-rapida .cv-tabela td b { font-size: 15px; }
+.cv-mapa th[scope='rowgroup'] { background: var(--v-sup2); text-transform: capitalize; }
+@media (max-width: 760px) {
+  .cv-lista { grid-template-columns: 1fr; }
+  .cv-detalhe { padding: 14px; }
+}

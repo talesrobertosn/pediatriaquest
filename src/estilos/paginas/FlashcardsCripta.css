@@ -1,0 +1,308 @@
+/* =====================================================================
+   Cripta do Residente: fluidez e correções (15/10/2026)
+   Carregado depois de Flashcards.css (importado pela Arena). Fica num arquivo
+   à parte para não disputar linhas com a Biblioteca, que muda em paralelo.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Botão principal parado no lugar (celular em pé).
+   Antes, ao responder, a mão de alternativas sumia e o herói e o botão
+   desciam ~130 px deslizando: o toque em "Seguir" logo depois de responder
+   caía na mesa e nada acontecia. Agora o herói e o botão moram no rodapé
+   e a mão fica acima deles; quando ela sai, o verso cresce e o botão fica.
+   --------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .fc-arena--batalha .fc-jogador { grid-template-areas: "mao mao" "heroi acao"; row-gap: 8px; }
+  .fc-arena--batalha.fc-arena--fase-resposta .fc-jogador { grid-template-areas: "heroi acao"; }
+}
+
+/* A arena não rola nunca. Com `overflow: hidden` ela ainda podia ser rolada pelo
+   navegador (foco num elemento meio fora da tela): no celular deitado, ao responder,
+   a tela inteira subia 11 px, o cabeçalho cortava e o botão saía de baixo do dedo. */
+.fc-modal .fc-arena:is(.fc-arena--batalha, .fc-arena--estudo) { overflow: clip; }
+
+/* ---------------------------------------------------------------------
+   Herói e botão sumidos depois de uma parada (celular deitado).
+   Nas paradas (portas, loja, preceptor, sala), a arena some com
+   `visibility: hidden` na .fc-batalha. No celular deitado, o herói e o botão
+   ficam dentro de .fc-jogador com `display: contents` e ainda carregavam a
+   animação de deslize (já removida); nessa combinação o Chrome não recalculava a
+   visibilidade herdada quando a parada acabava: o herói, a vida e o botão
+   Atacar/Seguir continuavam invisíveis e o toque atravessava. A pessoa tocava
+   em "Seguir" e nada acontecia, para sempre. A regra vale agora em cada filho,
+   que é recalculado por conta própria quando a parada sai.
+   --------------------------------------------------------------------- */
+.fc-arena[data-parada] .fc-batalha > *, .fc-arena[data-parada] .fc-jogador > * { visibility: hidden; pointer-events: none; }
+
+/* ---------------------------------------------------------------------
+   Cena enquanto as camadas pintadas chegam: degradê nas cores da própria
+   cena (variáveis postas pelo Cenario). A pintura entra por cima, suave.
+   --------------------------------------------------------------------- */
+.fc-cena { background: radial-gradient(ellipse 120% 70% at 50% 38%, color-mix(in srgb, var(--espera-ceu, #1c1622) 86%, #fff), transparent 70%),
+  linear-gradient(var(--espera-ceu, #1c1622), var(--espera-chao, #0c0a10) 78%); }
+
+/* ---------------------------------------------------------------------
+   Dica dos poderes e relíquias (componentes/Dica.tsx). Balão do jogo, preso
+   à moldura: madeira escura, aro na cor do poder, seta que segue o alvo.
+   --------------------------------------------------------------------- */
+.fc-dica-jogo { position: absolute; z-index: 140; box-sizing: border-box; width: max-content; max-width: min(300px, calc(100% - 16px)); padding: 11px 13px 12px; border-radius: 12px;
+  color: #f6ead0; font: 500 14px/1.42 var(--fc-ui); text-align: left; pointer-events: none;
+  background: linear-gradient(180deg, #2c1f17, #18110c 70%);
+  box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px color-mix(in srgb, var(--cor) 62%, #8a6224), 0 0 0 4.5px #0c0604, 0 16px 34px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 240, 210, .12);
+  animation: fc-dica-entra .14s ease-out both; }
+.fc-dica-jogo--toque { pointer-events: auto; }
+.fc-dica-jogo::after { content: ""; position: absolute; left: var(--seta); bottom: -7px; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); background: #18110c;
+  box-shadow: 1.5px 1.5px 0 0 color-mix(in srgb, var(--cor) 62%, #8a6224), 3px 3px 0 0 #0c0604; }
+.fc-dica-jogo--abaixo::after { bottom: auto; top: -7px; background: #2c1f17; box-shadow: -1.5px -1.5px 0 0 color-mix(in srgb, var(--cor) 62%, #8a6224), -3px -3px 0 0 #0c0604; }
+@keyframes fc-dica-entra { from { opacity: 0; translate: 0 4px; } }
+.fc-dica-jogo--abaixo { animation-name: fc-dica-entra-baixo; }
+@keyframes fc-dica-entra-baixo { from { opacity: 0; translate: 0 -4px; } }
+.fc-dica-jogo__cabeca { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.fc-dica-jogo__icone { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--cor) 55%, #2a1a2e), #150d16); box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px color-mix(in srgb, var(--cor) 70%, #000); }
+.fc-modal .fc-dica-jogo__icone .fc-sprite { width: 24px; height: 24px; }
+.fc-dica-jogo__titulo { display: grid; gap: 1px; min-width: 0; }
+.fc-dica-jogo__titulo small { font: 800 10.5px/1.2 var(--fc-ui); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--cor) 70%, #f6e2b0); }
+.fc-dica-jogo__titulo strong { font: 900 16.5px/1.15 var(--fc-titulo); letter-spacing: .03em; color: #fff3d6; text-shadow: 0 1px 0 #000; }
+.fc-dica-jogo p { margin: 0; }
+.fc-dica-jogo__texto { color: #f6ead0; }
+.fc-dica-jogo__detalhe { margin-top: 4px !important; font-size: 12.5px; color: #cdbb98; }
+.fc-dica-jogo__estado { margin-top: 8px !important; padding-top: 7px; border-top: 1px solid rgba(233, 185, 85, .22); font: 800 12px/1.3 var(--fc-ui); letter-spacing: .04em; text-transform: uppercase; color: #f2c45a; }
+.fc-dica-jogo__acao { display: block; width: 100%; margin-top: 10px; min-height: 44px; border: 0; border-radius: 10px; cursor: pointer; font: 900 15px var(--fc-titulo); letter-spacing: .08em; text-transform: uppercase; color: #2a1606;
+  background: linear-gradient(#ffe8a8, #e0a83c 55%, #b07a1e); box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px #fff1c2, 0 0 0 4.5px #0c0604, 0 4px 0 #5a3a10; }
+.fc-dica-jogo__acao:active { transform: translateY(3px); box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px #fff1c2, 0 0 0 4.5px #0c0604, 0 1px 0 #5a3a10; }
+.fc-dica-jogo__lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; max-height: min(46vh, 320px); overflow: auto; }
+.fc-dica-jogo__lista li { display: flex; gap: 9px; align-items: flex-start; }
+.fc-dica-jogo__lista li > span:last-child { display: grid; gap: 1px; }
+.fc-dica-jogo__lista strong { font: 800 14px/1.2 var(--fc-ui); color: #fff3d6; }
+.fc-dica-jogo__lista small { font: 500 12.5px/1.35 var(--fc-ui); color: #e0d0b0; }
+.fc-dica-jogo__mini { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; transform: rotate(45deg) scale(.86);
+  background: radial-gradient(circle, color-mix(in srgb, var(--cor) 40%, #1a1020), #120a10); box-shadow: inset 0 0 0 1.5px var(--fc-ouro); }
+.fc-modal .fc-dica-jogo__mini .fc-sprite { width: 18px; height: 18px; transform: rotate(-45deg); }
+
+/* encaixes e relíquias viram alvos de verdade: realce no mouse, foco visível */
+.fc-encaixe { cursor: pointer; transition: transform .12s ease-out, filter .12s ease-out; -webkit-tap-highlight-color: transparent; }
+.fc-encaixe--espera { cursor: help; }
+.fc-encaixe--espera:not(.fc-encaixe--vazio) { filter: saturate(.75) brightness(.9); }
+.fc-encaixe:not(.fc-encaixe--vazio):hover { transform: translateY(-2px); filter: brightness(1.12); }
+.fc-encaixe:focus-visible, .fc-reliquia:focus-visible, .fc-reliquias-selo:focus-visible { outline: 3px solid #fff1c2; outline-offset: 3px; }
+.fc-reliquia { border: 0; padding: 0; color: inherit; cursor: help; transition: filter .12s ease-out, box-shadow .12s ease-out; -webkit-tap-highlight-color: transparent; }
+.fc-reliquia:hover { filter: brightness(1.2); box-shadow: inset 0 0 0 1.5px var(--fc-ouro), 0 0 12px color-mix(in srgb, var(--cor) 70%, transparent); }
+.fc-reliquias-selo { display: none; position: relative; align-items: center; gap: 4px; min-width: 40px; height: 36px; padding: 0 9px 0 6px; border: 0; border-radius: 10px; cursor: pointer; color: #fff3d6;
+  background: radial-gradient(circle at 30% 30%, rgba(233, 185, 85, .28), #150d16 75%); box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px #b98a36, 0 0 0 4px #0c0604; -webkit-tap-highlight-color: transparent; }
+.fc-modal .fc-reliquias-selo .fc-sprite--icone { width: 20px; height: 20px; }
+.fc-reliquias-selo b { font: 800 13px var(--fc-ui); }
+@media (max-width: 640px), (orientation: landscape) and (max-height: 520px) and (min-width: 480px) {
+  .fc-reliquias-selo { display: inline-flex; }
+}
+@media (max-width: 640px) { .fc-reliquias-selo { height: 32px; min-width: 36px; } }
+@media (prefers-reduced-motion: reduce) { .fc-dica-jogo { animation: none; } }
+
+/* ---------------------------------------------------------------------
+   Figura do flashcard: o quadro guarda o lugar (sem pulo de layout), brilho
+   de espera enquanto carrega, entrada suave e aviso claro se a rede falhar.
+   A figura nunca distorce (contain) e o cursor de lupa avisa que amplia.
+   --------------------------------------------------------------------- */
+.fc-carta__imagem { min-height: 96px; overflow: hidden; isolation: isolate; }
+.fc-carta__imagem img { object-fit: contain; transition: opacity .28s ease-out; user-select: none; -webkit-user-drag: none; }
+.fc-carta__imagem--carregando img { opacity: 0; }
+.fc-carta__imagem--carregando::before { content: ""; position: absolute; inset: 6px; border-radius: 6px; z-index: -1;
+  background: linear-gradient(100deg, #1a120c 30%, #2e2216 50%, #1a120c 70%) 0 0 / 300% 100%; animation: fc-espera-figura 1.3s linear infinite; }
+@keyframes fc-espera-figura { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.fc-carta__imagem--carregando::after, .fc-carta__imagem--falhou::after { display: none; }
+.fc-carta__imagem--falhou { cursor: pointer; display: grid; place-items: center; }
+.fc-carta__imagem--falhou img { display: none; }
+.fc-carta__imagem-aviso { padding: 10px 14px; font: 600 14px/1.4 var(--fc-ui); color: #f0e2c0; text-align: center; }
+.fc-carta__imagem-aviso b { display: block; margin-top: 4px; color: #f2c45a; text-decoration: underline; text-underline-offset: 3px; }
+.fc-carta__imagem:hover::after { background: rgba(40, 26, 12, .92); box-shadow: 0 0 0 1.5px #fff1c2; }
+@media (prefers-reduced-motion: reduce) { .fc-carta__imagem--carregando::before { animation: none; } }
+
+/* ---------------------------------------------------------------------
+   Barras de vida: moldura de metal, brilho de cima, dano residual em brasa,
+   número sempre legível e pulso de perigo no aro (não na barra inteira).
+   --------------------------------------------------------------------- */
+.fc-modal .fc-vida__trilho { border-radius: 5px; background: linear-gradient(#0e090c, #20161c);
+  box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px #7a5a2a, 0 0 0 4px #0c0604, inset 0 3px 5px rgba(0, 0, 0, .75); }
+.fc-modal .fc-vida--chefe .fc-vida__trilho { box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px var(--fc-ouro), 0 0 0 4.5px #0c0604, 0 0 16px rgba(255, 200, 90, .4), inset 0 3px 5px rgba(0, 0, 0, .75); }
+.fc-modal .fc-vida__trilho s { background: linear-gradient(#fff2c0, #ffb84a); }
+.fc-modal .fc-vida__trilho i::after { content: ""; position: absolute; left: 3px; right: 3px; top: 2px; height: 30%; border-radius: 3px; background: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .08)); pointer-events: none; }
+.fc-modal .fc-vida__trilho i { min-width: 0; }
+.fc-modal .fc-vida b { letter-spacing: .01em; }
+.fc-modal .fc-vida--baixa .fc-vida__trilho { animation: fc-vida-perigo 1s ease-in-out infinite; }
+.fc-modal .fc-vida--baixa .fc-vida__trilho i { animation: none; background: linear-gradient(#ffb0a0, #ff3a2a 45%, #8a0e08); }
+@keyframes fc-vida-perigo { 50% { box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px #ff5a3c, 0 0 0 4px #0c0604, 0 0 14px rgba(255, 70, 40, .7), inset 0 3px 5px rgba(0, 0, 0, .75); } }
+@media (prefers-reduced-motion: reduce) { .fc-modal .fc-vida--baixa .fc-vida__trilho { animation: none; box-shadow: 0 0 0 1.5px #0c0604, 0 0 0 3px #ff5a3c, 0 0 0 4px #0c0604, inset 0 3px 5px rgba(0, 0, 0, .75); } }
+
+/* ---------------------------------------------------------------------
+   Janelas por cima da arena (recompensa, portas, loja, preceptor, fim).
+   Centralizadas com `place-items: center`, cortavam o topo quando não cabiam
+   (celular deitado): o título sumia e não dava para rolar até ele. Agora a
+   margem automática centraliza quando sobra espaço e, quando falta, a janela
+   começa no topo e rola.
+   --------------------------------------------------------------------- */
+.fc-modal .fc-veu { place-items: start center; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.fc-modal .fc-veu > * { margin-block: auto; }
+
+/* recompensa no celular: o aviso "Você já tem..." fica na coluna do texto */
+@media (max-width: 640px) {
+  .fc-modal .fc-recompensa > :is(strong, .fc-recompensa__texto, .fc-recompensa__detalhe, .fc-recompensa__patrono, .fc-recompensa__aviso) { grid-column: 2; }
+  .fc-modal .fc-recompensa__pedestal { grid-row: span 6; align-self: center; }
+}
+
+/* recompensa no celular deitado: três cartas lado a lado, compactas, sem cortar */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 480px) {
+  .fc-modal .fc-veu { padding: 10px 56px 10px 12px; }
+  .fc-modal .fc-tesouro { gap: 18px; padding: 0; }
+  .fc-modal .fc-tesouro__cabeca h2 { font-size: 19px; }
+  .fc-modal .fc-tesouro__cabeca p { margin-top: 2px; font-size: 13px; }
+  .fc-modal .fc-recompensas { gap: 10px; }
+  .fc-modal .fc-recompensa { min-height: 0; gap: 3px; padding: 26px 10px 10px; }
+  .fc-modal .fc-recompensa__pedestal { width: 58px; height: 58px; margin: 0; }
+  .fc-modal .fc-recompensa__icone { width: 52px; height: 52px; }
+  .fc-modal .fc-recompensa__icone .fc-sprite { width: 34px; height: 34px; }
+  .fc-modal .fc-recompensa strong { font-size: 15px; }
+  .fc-modal .fc-recompensa__texto { font-size: 13px; line-height: 1.32; }
+  .fc-modal .fc-recompensa__detalhe { font-size: 11px; line-height: 1.3; }
+  .fc-modal .fc-recompensa__aviso { font-size: 11.5px; }
+}
+
+/* ---------------------------------------------------------------------
+   Notebook (tela baixa, 1280×720, 1366×768): o flashcard ficava espremido
+   numa faixa de 130 px e a pergunta nem aparecia, porque a mão de
+   alternativas, estreita entre o painel do herói e o botão, quebrava cada
+   alternativa em 5 linhas. O painel e o botão emagrecem, a mão ganha a
+   largura e o texto das alternativas fica numa medida que cabe em 2 ou 3 linhas.
+   --------------------------------------------------------------------- */
+@media (min-width: 641px) and (max-height: 820px) and (min-height: 521px) {
+  .fc-modal .fc-heroi__dados { width: clamp(220px, 18vw, 270px); }
+  .fc-modal .fc-heroi__nome .fc-combo span { display: none; }
+  .fc-modal .fc-principal { min-width: 168px; padding-right: 12px !important; }
+  .fc-jogador { gap: 10px; }
+  .fc-mao { gap: 8px 10px; padding: 6px 2px 2px; }
+  .fc-alternativa { min-height: 54px; padding-block: 5px; gap: 8px; }
+  .fc-alternativa > i { width: 32px; height: 32px; font-size: 15px; }
+  .fc-alternativa > span { font-size: 14px; line-height: 1.22; }
+  .fc-alternativa--longa > span, .fc-alternativa--muito-longa > span { font-size: 13px; }
+  .fc-dica { max-width: 180px; font-size: 12.5px; }
+  .fc-mesa__palco { padding-block: 6px; }
+}
+
+/* tela baixa e estreita (1024×640, tablet deitado): sem as pilhas de baralho e
+   descarte, sem a dica embaixo do botão e sem o rodapé de instruções na frente do
+   flashcard; a altura que sobra vai para a pergunta */
+@media (min-width: 641px) and (max-width: 1100px) and (max-height: 820px) and (min-height: 521px) {
+  .fc-pilha { display: none; }
+  .fc-arena--batalha .fc-dica { display: none; }
+  /* a frente não precisa do rodapé de instruções aqui: a altura vai para a pergunta */
+  .fc-arena--batalha .fc-carta:not(.fc-carta--verso) .fc-carta__pe { display: none; }
+  /* Acabamento (16/10/2026): o pop-up ocupa quase a tela toda (antes 80% × 84%, sobrava moldura
+     e faltava mesa) e o painel do herói e o botão emagrecem, para a mão de alternativas ter
+     largura: alternativas longas deixam de quebrar palavra por palavra. */
+  .fc-modal { width: calc(100vw - 28px); height: calc(100dvh - 28px); min-height: 0; }
+  .fc-modal .fc-heroi__dados { width: clamp(170px, 18vw, 200px); padding: 8px 10px; }
+  .fc-modal .fc-principal { min-width: 164px; }
+  .fc-jogador { gap: 10px; }
+  .fc-mao { padding-inline: 0; }
+  .fc-alternativa--longa > span, .fc-alternativa--muito-longa > span { font-size: 12.5px; line-height: 1.18; hyphens: auto; }
+  .fc-inimigo { min-height: 0; }
+}
+
+/* a Biblioteca chega em pedaço à parte: enquanto isso, um aviso calmo no lugar */
+.fc-estudo--chegando { display: grid !important; place-items: center; grid-template-columns: 1fr !important; }
+.fc-estudo--chegando span { padding: 10px 18px; border-radius: 12px; font: 700 15px var(--fc-ui); color: #f0e2c0; background: rgba(14, 9, 7, .72); box-shadow: 0 0 0 1px rgba(233, 185, 85, .35); }
+
+/* cabeçalho do flashcard no celular: o selo de raridade não fica sob o enfeite do canto */
+@media (max-width: 640px) { .fc-modal .fc-carta__cabeca { padding-right: 16px; } }
+
+/* botão principal: desabilitado com cara de desabilitado (não parece travado), e
+   o toque sempre dá retorno imediato, mesmo antes da animação */
+.fc-modal .fc-principal:disabled { cursor: not-allowed; }
+.fc-modal .fc-principal:disabled .fc-principal__texto span { opacity: .78; }
+.fc-modal .fc-principal { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.fc-alternativa, .fc-recompensa, .fc-portal, .fc-oferta, .fc-loja__preco, .fc-botao { touch-action: manipulation; }
+
+/* ---------- Continuidade entre aparelhos (15/10/2026) ----------
+   Aviso discreto quando a partida veio do outro aparelho: uma linha no alto, some sozinho. */
+.fc-aviso-aparelho { position: absolute; z-index: 40; left: 50%; top: 58px; translate: -50% 0; max-width: min(420px, calc(100% - 32px)); padding: 7px 14px;
+  border-radius: 999px; font: 600 13px/1.35 var(--fc-ui); color: #f0e2c0; text-align: center; cursor: pointer;
+  background: rgba(10, 14, 24, .82); box-shadow: inset 0 0 0 1px rgba(233, 185, 85, .55), 0 6px 16px rgba(0, 0, 0, .45);
+  animation: fc-aviso-aparelho 6.5s ease both; }
+@keyframes fc-aviso-aparelho { 0% { opacity: 0; transform: translateY(-6px); } 8%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fc-aviso-aparelho { animation: none; } }
+@media (max-width: 640px) { .fc-aviso-aparelho { top: 52px; font-size: 12px; } }
+
+/* Contador da rota (16/10/2026): Mapa do especialista, Desvio de área e "Jogar o assunto de hoje".
+   Selo na borda de cima da mesa, à direita (fora do título do flashcard e dos selos de família, à esquerda),
+   com a área e quantos flashcards da rota ainda faltam (o da mesa conta). */
+.fc-rota-hud { position: absolute; z-index: 6; top: 0; right: clamp(10px, 3%, 40px); transform: translateY(-58%); margin: 0; display: inline-flex; align-items: center; gap: 6px; max-width: min(92%, 360px);
+  padding: 3px 11px 3px 6px; border-radius: 999px; background: rgba(12, 22, 18, .82); box-shadow: inset 0 0 0 1px rgba(127, 216, 176, .55), 0 2px 8px rgba(0, 0, 0, .4);
+  color: #e6f6ec; font: 700 13px var(--fc-ui); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; animation: fc-rota-hud-entra .35s ease-out both; }
+.fc-rota-hud--sem { box-shadow: inset 0 0 0 1px rgba(255, 176, 122, .6), 0 2px 8px rgba(0, 0, 0, .4); color: #ffe6d2; }
+.fc-rota-hud .fc-sprite--icone { width: 18px; height: 18px; flex: none; }
+.fc-rota-hud__area { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fc-rota-hud b { color: #9ff0c8; font-size: 14px; }
+.fc-rota-hud--sem b { color: #ffc89a; }
+.fc-rota-hud small { font-size: 12px; font-weight: 600; opacity: .85; }
+@keyframes fc-rota-hud-entra { from { opacity: 0; transform: translateY(-80%); } }
+@media (prefers-reduced-motion: reduce) { .fc-rota-hud { animation: none; } }
+/* celular em pé: a borda de cima é do adversário ("se errar") e do enfeite do flashcard; o selo vai para o pé
+   da mesa, no chão vazio acima das alternativas */
+@media (max-width: 640px) and (orientation: portrait) {
+  .fc-rota-hud { top: auto; bottom: 8px; right: auto; left: 50%; transform: translateX(-50%); }
+  @keyframes fc-rota-hud-entra-pe { from { opacity: 0; transform: translate(-50%, 4px); } }
+  .fc-rota-hud { animation-name: fc-rota-hud-entra-pe; }
+}
+
+/* ---------- Painel do adversário robusto (16/10/2026) ----------
+   Bug do celular: nos chefes de vida com 4 dígitos (Dragão Rubro 1472/1472, Dragão Ancestral 2280/2280)
+   a largura mínima do painel somada ao transbordo da asa do dragão alargava a coluna da batalha e
+   cortava a borda direita (alternativas e Atacar). Agora a coluna nunca passa da tela (minmax(0, 1fr)
+   em Flashcards.css), a placa encolhe por dentro (consulta de contêiner) e o número da vida fica curto
+   (numeroCompacto em Hud.tsx). */
+.fc-batalha > * { min-width: 0; }
+.fc-placa { container: placa / inline-size; }
+.fc-placa__nome { min-width: 0; }
+.fc-placa__nome strong { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.fc-placa .fc-vida { min-width: 0; }
+.fc-placa .fc-vida__trilho { min-width: 32px; }
+.fc-placa__info { min-width: 0; }
+.fc-placa__info .fc-info { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fc-placa__info .fc-info--andar, .fc-placa__info .fc-info--mais { flex: none; }
+@container placa (max-width: 230px) {
+  .fc-placa .fc-vida { gap: 6px; }
+  .fc-placa .fc-vida b { min-width: 0; font-size: 14px; }
+  .fc-placa .fc-vida b small { font-size: 10.5px; }
+  .fc-placa .fc-info { font-size: 11.5px; padding-inline: 6px; }
+}
+/* estreita demais para "1472/1472": fica só a vida atual (o máximo está no leitor de tela e no painel) */
+/* placa estreita: um selo só (o mais importante) e o "+N"; os outros ficam no painel do adversário */
+@container placa (max-width: 175px) {
+  .fc-placa__info .fc-info:nth-child(n+3):not(.fc-info--mais) { display: none; }
+  .fc-placa__info .fc-info--andar:not(:last-child) { display: none; }
+  .fc-placa__info .fc-info { max-width: calc(100% - 34px); }
+}
+@container placa (max-width: 150px) {
+  .fc-placa .fc-vida b small { display: none; }
+  .fc-placa__nome strong { font-size: 13px; letter-spacing: 0; }
+}
+@media (max-width: 640px) {
+  /* a asa do dragão (transbordo da folha assada) passa por baixo da placa, em vez de empurrá-la */
+  .fc-inimigo > .fc-ator--inimigo { margin-right: calc(var(--ator-lado, 0px) * -0.6) !important; }
+  .fc-inimigo > .fc-placa { flex: 1 1 0; }
+  .fc-intencao { flex: none; }
+  .fc-intencao small { max-width: 60px; overflow-wrap: break-word; }
+  /* sempre duas linhas de altura ("se errar" ou "crítico se errar"): a mesa não pula entre um flashcard e outro */
+  .fc-intencao small { min-height: 2.2em; display: grid; align-content: start; }
+}
+/* celular em pé: a faixa do adversário tem altura mínima, para a mesa não descer ou subir quando
+   entra um adversário de nome mais longo ou de placa mais alta (pulo de layout medido pelo robô) */
+@media (max-width: 640px) and (orientation: portrait) {
+  .fc-inimigo { min-height: 112px; }
+}
+/* celulares estreitos (360 px ou menos): os chefes grandes encolhem um pouco para a placa caber */
+@media (max-width: 374px) {
+  .fc-inimigo--chefe > .fc-ator--inimigo { zoom: .8; }
+}
+/* intenção do adversário fora da pergunta: guarda o lugar (sem pulo de layout), sem aparecer */
+.fc-intencao--oculta { visibility: hidden; pointer-events: none; }
+.fc-intencao--oculta * { animation: none !important; }

@@ -1,0 +1,12 @@
+/* Estilos que vêm no mesmo pedaço do site que Apoio (a página de desempenho usa estes dois).
+   O projeto e o suporte têm o seu próprio CSS (Sobre.css e Contato.css, 19/10/2026). */
+.zona-risco {
+  border: 1px solid var(--erro);
+  background: var(--erro-veu);
+  border-radius: var(--raio);
+}
+.zona-risco .meta { color: var(--erro); }
+.status-sincronia { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.status-sincronia__detalhe { flex-basis: 100%; opacity: 0.85; overflow-wrap: anywhere; }
+.backup-progresso { padding: 1.5rem; background: var(--superficie); border: var(--borda); border-radius: var(--raio-controle); }
+.backup-progresso input { max-width: 100%; }

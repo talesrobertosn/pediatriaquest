@@ -1,0 +1,35 @@
+/* Classificações na página de vendas (08/12/2026): o mesmo quadro verde do Atlas, com um negatoscópio e uma rodada
+   do "qual é o tipo?". */
+.vd-clf__palco {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; align-items: center;
+  padding: 1.6rem 1.8rem; border: 2px solid #0a1f19; border-radius: 22px; color: #f3ecd6;
+  background: #0f2a22; background-image: radial-gradient(rgba(159, 227, 212, 0.16) 1px, transparent 1.4px); background-size: 22px 22px;
+  box-shadow: 6px 6px 0 rgba(10, 31, 25, 0.35);
+  --clf-g1: #2f8f6b; --clf-g2: #6f9a3a; --clf-g3: #c07a1c; --clf-g4: #b3423a;
+}
+.vd-clf__palco::after { content: ""; position: absolute; inset: 6px; z-index: -1; border: 1px solid rgba(227, 184, 96, 0.3); border-radius: 17px; pointer-events: none; }
+.vd-clf__luz { padding: 12px; border-radius: 14px; background: linear-gradient(180deg, #2a3538, #151c1e); border: 1px solid #39474a; box-shadow: 0 0 60px rgba(170, 220, 255, .12); }
+.vd-clf__tela { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 9px; background: #eef6fb; box-shadow: 0 0 40px rgba(200, 235, 255, .35) inset; overflow: hidden; }
+.vd-clf__tela img { max-width: 92%; max-height: 92%; object-fit: contain; animation: vd-clf-acende .4s ease; }
+@keyframes vd-clf-acende { from { opacity: 0; transform: scale(.97); } }
+.vd-clf__fonte { display: block; margin-top: 8px; font-size: 0.8rem; color: #b8c7c5; }
+.vd-clf__lado { display: grid; gap: 0.9rem; min-width: 0; }
+.vd-clf__rotulo { margin: 0; font-family: var(--fonte-marca); font-size: 1.35rem; font-weight: 700; color: #fff4d6; }
+.vd-clf__resps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; }
+.vd-clf__resp { min-height: 3.4rem; border-radius: 10px; border: 2px solid #0a1f19; border-top: 5px solid var(--cor); background: #f6f1e3; color: #23302b; font: 800 1.4rem/1 var(--fonte-marca); cursor: pointer; box-shadow: 3px 3px 0 #0a1f19; transition: transform .15s; }
+.vd-clf__resp:hover:not(:disabled) { transform: translateY(-2px); }
+.vd-clf__resp:disabled { cursor: default; }
+.vd-clf__resp.certa { background: #d9f2e3; color: #1f7a4d; }
+.vd-clf__resp.errada { background: #f8e0dc; color: #b3423a; }
+.vd-clf__resp:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.vd-clf__explica { min-height: 5.5rem; padding: 0.9rem 1rem; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #dfe9e7; line-height: 1.5; }
+.vd-clf__explica p { margin: 0; }
+.vd-clf__explica b { color: #f3cf7a; }
+.vd-clf .vd-clf__outra { margin-top: 0.6rem; background: none; border: 0; padding: 0; cursor: pointer; color: #f3cf7a; font-weight: 800; display: inline-flex; align-items: center; gap: 0.3rem; }
+.vd-clf__base { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
+.vd-clf__cta { display: grid; gap: 0.5rem; }
+.vd-clf__cta p { margin: 0; }
+@media (max-width: 760px) {
+  .vd-clf__palco, .vd-clf__base { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
+  .vd-clf__base { padding: 0; }
+}

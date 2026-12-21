@@ -1,0 +1,13 @@
+/* Referências do modo Só medir. A palavra acompanha a cor em cada critério. */
+.l-referencias-tratamento { display: grid; gap: 9px; min-width: 0; margin: 10px 0; }
+.l-referencias-tratamento h3, .l-referencias-tratamento p { margin: 0; }
+.l-referencias-tratamento p { font-size: 13px; line-height: 1.45; }
+.l-referencias-tratamento fieldset, .l-referencias-tratamento article { display: grid; min-width: 0; gap: 6px; padding: 12px; border: 1px solid #ccd8e2; border-radius: 10px; background: white; color: #17334d; overflow-wrap: anywhere; }
+.l-referencias-tratamento label { display: grid; grid-template-columns: minmax(0, 1fr) 6em; align-items: center; gap: 6px; }
+.l-referencias-tratamento input { min-width: 0; padding: 6px; border: 1px solid #97abbc; border-radius: 6px; }
+.l-referencias-tratamento article div { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.l-referencias-tratamento strong { font-size: 22px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.l-referencias-tratamento small { color: #415c72; line-height: 1.35; }
+.l-estado-tratamento { padding: 3px 7px; font-size: 13px; font-weight: 700; border-radius: 6px; background: #edf2fa; color: #294b71; }
+.l-estado-tratamento.dentro { background: #dbf4ec; color: #126046; }
+.l-estado-tratamento.fora, .l-estado-tratamento.conferir { background: #fff1dc; color: #813903; }

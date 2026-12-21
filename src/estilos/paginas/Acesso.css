@@ -1,0 +1,181 @@
+/* Entrar e criar conta. Refeita em 18/10/2026; em 01/11/2026 passou para o papel claro do atlas (Tales: "Login mais
+   claro, formulário protagonista no celular, mascote fora dos campos, verde-noite de apoio").
+   Três peças: o cabeçalho claro (o mesmo de Treinar, com a frase sorteada) e o mascote de jaleco num quadrinho
+   verde-noite; a folha do formulário; e uma folha de prova com uma questão real sorteada. Computador: cabeçalho e
+   folha de prova à esquerda, formulário à direita. Celular: cabeçalho curto, formulário, e a folha de prova depois.
+   Peças comuns (.pagina-cabeca, .folha, .seletor, foco dos campos) em base.css, seção "Atlas". */
+
+.ac {
+  --ac-mola: cubic-bezier(0.32, 0.72, 0, 1);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(21rem, 0.88fr);
+  grid-template-areas: "vitrine cartao" "mostra cartao";
+  grid-template-rows: auto 1fr;
+  gap: var(--e-6) var(--e-7);
+  align-items: start;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--e-2) 0 var(--e-6);
+}
+
+/* ---------- Cabeçalho claro e o mascote no quadrinho verde-noite ---------- */
+.ac-vitrine { grid-area: vitrine; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--e-5); }
+.ac-vitrine__texto { align-self: start; min-width: 0; }
+.ac-vitrine h1 { max-width: 17ch; }
+.ac-provas { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--e-2) 0 0 !important; padding: 0; list-style: none; }
+.ac-provas li {
+  padding: 2px 10px; border: var(--borda); border-radius: var(--raio-pill); background: var(--superficie);
+  color: var(--texto-2); font-size: var(--meta); font-weight: 700; letter-spacing: 0.02em;
+}
+.ac-vitrine__gratis { margin-top: var(--e-2) !important; max-width: 46ch; color: var(--texto-2); font-size: var(--corpo-menor); line-height: 1.45; }
+
+/* O quadrinho: céu da vila em faixas e a linha da cidade (tokens --heroi), o mascote pisando nela. É a única peça
+   escura da página e a única ilustrada; fica ao lado do texto, nunca embaixo dele. */
+.ac-vitrine__mascote {
+  position: relative; display: grid; place-items: end center; width: 11rem; height: 12.5rem; padding: 0 0 var(--e-4);
+  border-radius: var(--raio-cartao); background: var(--heroi); background-size: 160px 21px, auto; line-height: 0;
+}
+.ac .mascote-acesso { display: block; position: relative; right: auto; bottom: auto; }
+.ac-mascote { display: block; width: 120px; filter: drop-shadow(0 4px 0 rgba(7, 35, 32, 0.45)); }
+/* O balão de fala (ao tocar) abre para a esquerda, sobre a página, sem cobrir campo nenhum. */
+.ac-mascote .mascote__balao { left: auto; right: 60%; transform: none; max-width: 14rem; }
+.ac-mascote .mascote__balao::after { left: auto; right: 0.75rem; }
+
+/* ---------- Folha do formulário ---------- */
+.ac-cartao { grid-area: cartao; position: sticky; top: var(--e-5); display: grid; gap: var(--e-4); align-content: start; padding: clamp(1.25rem, 3vw, 2rem); }
+.ac-cartao > * { margin: 0; }
+
+.ac-abas { display: grid; grid-template-columns: 1fr 1fr; }
+.ac-abas.seletor > button { min-height: 44px; font-size: var(--corpo); }
+
+.ac-cabeca h2 { margin: 0; font-family: var(--fonte-marca); font-size: 1.5rem; letter-spacing: -0.025em; line-height: 1.15; }
+.ac-cabeca p { margin: var(--e-1) 0 0; color: var(--texto-2); text-wrap: pretty; }
+.ac-passo { display: flex; align-items: center; gap: var(--e-2); margin: 0 0 var(--e-3) !important; color: var(--texto) !important; font-size: var(--corpo-menor); font-weight: 700; }
+
+.ac-voltar, .ac-link {
+  padding: 0; border: 0; background: none; font: inherit; font-size: var(--corpo-menor); font-weight: 650;
+  color: var(--verdete); cursor: pointer; text-underline-offset: 3px;
+}
+.ac-voltar { display: inline-flex; align-items: center; gap: var(--e-1); margin-bottom: var(--e-3); }
+.ac-link:hover, .ac-voltar:hover { text-decoration: underline; }
+.ac-link:disabled { color: var(--texto-2); cursor: default; text-decoration: none; }
+
+.ac .botao-google { border-radius: var(--raio-controle); }
+
+.ac-form .campo:not(.campo--checkbox) { display: grid; gap: 0.4rem; margin-bottom: 0; }
+.ac-form .campo { margin-bottom: 0; }
+.ac-form .campo__rotulo { margin: 0; color: var(--texto); font-weight: 650; }
+.ac-rotulo-senha { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-4); }
+
+/* Campos: ícone à esquerda e o foco comum do atlas (borda e anel verdete). */
+.ac-entrada { position: relative; display: block; }
+.ac-entrada > svg { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--texto-2); pointer-events: none; transition: color 0.2s var(--ac-mola); }
+.ac-entrada .entrada {
+  width: 100%; min-height: 50px; padding-left: 2.6rem; border-radius: var(--raio-controle); background: var(--superficie-2);
+  font-size: 1rem;
+  transition: border-color 0.2s var(--ac-mola), box-shadow 0.2s var(--ac-mola), background-color 0.2s var(--ac-mola);
+}
+.ac-entrada .entrada:focus { background: var(--superficie); }
+.ac-entrada:focus-within > svg { color: var(--verdete); }
+.ac-entrada--senha .entrada { padding-right: 3rem; }
+.ac-olho {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
+  border: 0; border-radius: calc(var(--raio-controle) - 2px); background: none; color: var(--texto-2); cursor: pointer;
+}
+.ac-olho:hover { background: var(--superficie-2); color: var(--texto); }
+.ac-confere { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--meta); font-weight: 650; }
+.ac-confere--ok { color: var(--acerto-texto); }
+.ac-confere--nao { color: var(--erro-texto); }
+
+.ac-aceites { display: grid; gap: var(--e-3); padding: var(--e-3) var(--e-4); border-radius: var(--raio-controle); background: var(--superficie-2); font-size: var(--corpo-menor); line-height: 1.5; }
+.ac-aceites a { color: var(--verdete); text-underline-offset: 3px; }
+
+/* Botão principal: o verdete do atlas, cheio, com a seta no próprio quadrinho. */
+.ac .botao.ac-enviar {
+  width: 100%; min-height: 52px; margin-top: var(--e-2); gap: var(--e-3);
+  border-radius: var(--raio-controle); font-size: var(--corpo); font-weight: 700;
+  transition: background-color 0.2s var(--ac-mola), transform 0.2s var(--ac-mola);
+}
+.ac .botao.ac-enviar:active:not(:disabled) { transform: translateY(1px); }
+.ac .botao.ac-enviar:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+.ac-enviar__seta { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; background: rgba(255, 255, 255, 0.16); transition: transform 0.25s var(--ac-mola); }
+:root[data-tema="escuro"] .ac-enviar__seta { background: rgba(0, 0, 0, 0.14); }
+.ac .botao.ac-enviar:hover .ac-enviar__seta { transform: translateX(3px); }
+.ac .botao.ac-enviar svg { transform: none; }
+
+.ac-acoes-perfil { display: grid; gap: var(--e-2); }
+.ac-acoes-perfil .botao { width: 100%; min-height: 48px; }
+.ac-acoes-perfil .botao.ac-enviar { margin-top: 0; }
+
+.ac-alternativa { color: var(--texto-2); font-size: var(--corpo-menor); text-align: center; }
+.ac-nota { margin: 0; color: var(--texto-2); font-size: var(--meta); line-height: 1.5; }
+.ac-seguranca { display: flex; align-items: flex-start; gap: var(--e-2); padding-top: var(--e-4); border-top: var(--borda); color: var(--texto-2); font-size: var(--meta); line-height: 1.45; }
+.ac-seguranca svg { flex: none; margin-top: 0.15rem; color: var(--acerto); }
+
+/* ---------- Folha de prova e o que a conta guarda ---------- */
+.ac-mostra { grid-area: mostra; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--e-6); align-items: start; }
+.ac-folha { margin: 0; display: grid; gap: var(--e-3); padding: var(--e-5) var(--e-5) var(--e-4); }
+.ac-folha__prova { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); margin: 0; }
+.ac-folha__prova > span:first-child { font-family: var(--fonte-pixel-titulo); font-size: 1.45rem; line-height: 1; letter-spacing: 0.02em; color: var(--verdete); font-variant-numeric: tabular-nums; }
+.ac-folha__caiu { display: inline-flex; align-items: center; gap: 0.3rem; padding: 2px 10px; border-radius: var(--raio-pill); background: var(--ouro-veu); color: var(--ouro-texto); font-size: var(--meta); font-weight: 750; }
+.ac-folha__enunciado { margin: 0; font-weight: 650; line-height: 1.45; text-wrap: pretty; }
+.ac-folha__alternativas { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ac-folha__alternativas li {
+  display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; align-items: center; gap: var(--e-2);
+  padding: 6px 10px 6px 6px; border: var(--borda); border-radius: var(--raio-controle); font-size: var(--corpo-menor);
+}
+.ac-folha__alternativas b { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; background: var(--superficie-2); font-family: var(--fonte-pixel-titulo); font-weight: 400; font-size: 1.2rem; line-height: 1; }
+.ac-folha__alternativas li.ac-folha__certa { border-color: var(--verdete); background: var(--verdete-veu); font-weight: 700; }
+.ac-folha__certa b { background: var(--verdete); color: var(--sobre-destaque); }
+.ac-folha__certa svg { color: var(--acerto); }
+.ac-folha figcaption { display: flex; align-items: flex-start; gap: 0.4rem; padding-top: var(--e-3); border-top: var(--borda); color: var(--texto-2); font-size: var(--meta); line-height: 1.4; }
+.ac-folha figcaption svg { flex: none; margin-top: 0.1rem; }
+
+.ac-guarda { display: grid; gap: var(--e-3); padding-top: var(--e-2); }
+.ac-guarda h2 { margin: 0; font-family: var(--fonte-marca); font-size: 1.2rem; letter-spacing: -0.02em; }
+.ac-beneficios { display: grid; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+.ac-beneficios li { display: flex; align-items: center; gap: var(--e-3); font-weight: 600; line-height: 1.3; }
+.ac-beneficios svg { flex: none; box-sizing: content-box; padding: 9px; border-radius: var(--raio-controle); background: var(--verdete-veu); color: var(--verdete); }
+.ac-emblemas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.ac-emblemas img { image-rendering: pixelated; transition: transform 0.3s var(--ac-mola); }
+.ac-emblemas img:hover { transform: translateY(-3px); }
+
+/* ---------- Entrada em cascata (só transform e opacity) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ac-vitrine h1, .ac-vitrine__gratis, .ac-cartao, .ac-folha, .ac-guarda { animation: ac-sobe 0.7s var(--ac-mola) both; }
+  .ac-vitrine h1 { animation-delay: 40ms; }
+  .ac-cartao { animation-delay: 90ms; }
+  .ac-vitrine__gratis { animation-delay: 140ms; }
+  .ac-folha { animation-delay: 220ms; }
+  .ac-guarda { animation-delay: 300ms; }
+}
+@keyframes ac-sobe { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- Tablet: uma coluna, formulário logo depois do cabeçalho ---------- */
+@media (max-width: 63.99rem) {
+  .ac { grid-template-columns: minmax(0, 1fr); grid-template-areas: "vitrine" "cartao" "mostra"; grid-template-rows: none; max-width: 42rem; gap: var(--e-5); }
+  .ac-cartao { position: static; }
+}
+
+/* ---------- Celular: o formulário é o protagonista ----------
+   Cabeçalho em duas linhas com o mascote pequeno ao lado do título; a frase longa, as provas e a trilha saem
+   (voltam na folha de prova, logo abaixo do formulário). */
+@media (max-width: 40rem) {
+  .ac { gap: var(--e-4); padding-top: 0; }
+  .ac-vitrine { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--e-3); }
+  .ac-vitrine h1 { max-width: none; font-size: 1.55rem; line-height: 1.1; letter-spacing: -0.03em; }
+  .ac-vitrine__lide, .ac-provas, .pagina-cabeca__trilha { display: none; }
+  .ac-vitrine__gratis { margin-top: var(--e-1) !important; font-size: var(--meta); }
+  .ac-vitrine__mascote { width: 5.25rem; height: 6.25rem; padding-bottom: var(--e-2); border-radius: var(--raio-controle); background-size: 120px 16px, auto; }
+  .ac-mascote { width: 64px; }
+  .ac-mascote .mascote__balao { max-width: 11rem; font-size: 0.75rem; }
+  .ac-cartao { padding: var(--e-4); }
+  .ac-cabeca h2 { font-size: 1.3rem; }
+  .ac-mostra { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 22rem) {
+  .ac-vitrine h1 { font-size: 1.35rem; }
+  .ac-vitrine__mascote { width: 4.5rem; height: 5.5rem; }
+  .ac-mascote { width: 54px; }
+}

@@ -1,0 +1,31 @@
+{
+  "fabricante": "J&J DePuy Synthes",
+  "nome": "CORAIL AMT 125° padrão sem colar",
+  "tipo": "haste",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3ACORAIL+AND+company_name%3ADEPUY&limit=1000",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "O cadastro UDI identifica a variante e o ângulo. Comprimento e offset em milímetros não publicados nessa fonte. Sem molde de haste.",
+  "fixacao": "não cimentada",
+  "cone": "12/14",
+  "tamanhos": [
+    {
+      "codigo": "L981208",
+      "udi": "10603295446866",
+      "tamanho": "8",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "L981209",
+      "udi": "10603295446873",
+      "tamanho": "9",
+      "anguloColoDiafiseGraus": 125
+    },
+    {
+      "codigo": "L981210",
+      "udi": "10603295452539",
+      "tamanho": "10",
+      "anguloColoDiafiseGraus": 125
+    }
+  ]
+}

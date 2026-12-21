@@ -1,0 +1,76 @@
+{
+  "fabricante": "Zimmer Biomet",
+  "nome": "CLS Brevius com Kinectiv",
+  "tipo": "haste",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3ACLS+AND+device_description%3Astem&limit=500",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "Tamanho nominal no registro UDI da Zimmer GmbH. A linha CLS Brevius é distinta da CLS Spotorno. Sem comprimento publicado ou molde de haste.",
+  "tamanhos": [
+    {
+      "codigo": "01.00296.050",
+      "udi": "00889024280601",
+      "tamanho": "5"
+    },
+    {
+      "codigo": "01.00296.060",
+      "udi": "00889024280618",
+      "tamanho": "6"
+    },
+    {
+      "codigo": "01.00296.070",
+      "udi": "00889024280625",
+      "tamanho": "7"
+    },
+    {
+      "codigo": "01.00296.080",
+      "udi": "00889024280632",
+      "tamanho": "8"
+    },
+    {
+      "codigo": "01.00296.090",
+      "udi": "00889024280649",
+      "tamanho": "9"
+    },
+    {
+      "codigo": "01.00296.100",
+      "udi": "00889024280656",
+      "tamanho": "10"
+    },
+    {
+      "codigo": "01.00296.112",
+      "udi": "00889024280663",
+      "tamanho": "11,25"
+    },
+    {
+      "codigo": "01.00296.125",
+      "udi": "00889024280670",
+      "tamanho": "12,5"
+    },
+    {
+      "codigo": "01.00296.137",
+      "udi": "00889024280687",
+      "tamanho": "13,75"
+    },
+    {
+      "codigo": "01.00296.150",
+      "udi": "00889024280694",
+      "tamanho": "15"
+    },
+    {
+      "codigo": "01.00296.162",
+      "udi": "00889024280700",
+      "tamanho": "16,25"
+    },
+    {
+      "codigo": "01.00296.175",
+      "udi": "00889024280717",
+      "tamanho": "17,5"
+    },
+    {
+      "codigo": "01.00296.200",
+      "udi": "00889024280724",
+      "tamanho": "20"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+/* Tutorial "Como marcar" (P3): tema claro, visor escuro só na radiografia, pouco texto; celular primeiro no guia. */
+.tu-fundo { position: fixed; inset: 0; z-index: 45; background: rgba(18, 24, 26, .42); display: grid; place-items: center; padding: 22px; }
+.tu-caixa { width: min(1440px, 100%); height: min(840px, 100%); background: var(--v-sup); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(18, 24, 26, .28); outline: none; }
+.tu-topo { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--v-traco); }
+.tu-titulo { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.15; }
+.tu-titulo small { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--v-verdete); }
+.tu-titulo b { font-family: var(--v-titulo); font-size: 17px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tu-abas { display: flex; padding: 3px; gap: 2px; border-radius: 12px; background: var(--v-fundo); border: 1px solid var(--v-traco); }
+.tu-abas button { height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; font-weight: 650; font-size: 14px; color: var(--v-suave); display: inline-flex; align-items: center; gap: 6px; }
+.tu-abas button.on { background: var(--v-sup); color: var(--v-tinta); box-shadow: 0 1px 3px rgba(18, 24, 26, .14); }
+
+.tu-corpo { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 33vw, 440px); }
+.tu-visor { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); background: var(--v-visor); min-height: 0; min-width: 0; }
+.tu-visor > svg { display: block; width: 100%; height: 100%; touch-action: manipulation; outline: none; }
+.tu-visor > svg:focus-visible { outline: 3px solid var(--v-ouro); outline-offset: -3px; }
+.tu-visor.tocavel > svg { cursor: crosshair; }
+.tu-credito { margin: 4px 10px 6px; justify-self: start; font-size: 11px; color: rgba(232, 236, 234, .7); background: rgba(11, 12, 13, .55); padding: 1px 6px; border-radius: 6px; max-width: 70%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+
+.tu-lado { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--v-traco); background: var(--v-sup); }
+.tu-lado-rola { flex: 1; overflow: auto; padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 12px; }
+.tu-rodape { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--v-traco); }
+.tu-rodape .v-btn { flex: 1; height: 46px; }
+.tu-rodape .v-btn[aria-label="Ponto anterior"] { flex: 0 0 46px; }
+.tu-rodape > span { flex: 1; }
+
+.tu-progresso { display: flex; gap: 3px; }
+.tu-progresso i { flex: 1; height: 4px; border-radius: 2px; background: var(--v-traco); }
+.tu-progresso i.feito { background: #9cc9c2; }
+.tu-progresso i.atual { background: var(--v-ouro-forte); }
+.tu-progresso i.bom { background: #1F6B5A; }
+.tu-progresso i.quase { background: #d99a3a; }
+.tu-progresso i.refaca { background: #A8432A; }
+.tu-grupo { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--v-suave); }
+.tu-ponto { display: flex; flex-direction: column-reverse; gap: 12px; }
+.tu-ponto h2 { margin: 0; font-family: var(--v-titulo); font-size: 20px; font-weight: 780; letter-spacing: -.015em; line-height: 1.2; display: flex; align-items: flex-start; gap: 8px; }
+.tu-n { flex: 0 0 auto; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: var(--v-ouro); color: var(--v-tinta); font-family: var(--v-texto); font-size: 12.5px; font-weight: 800;
+  display: inline-grid; place-items: center; }
+.tu-texto { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #2d393c; }
+.tu-mini { display: block; width: 100%; max-width: 300px; aspect-ratio: 1; border-radius: 14px; background: var(--v-visor); align-self: center; }
+.tu-dica-toque { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--v-veu); color: var(--v-verdete-tinta); font-weight: 650; font-size: 14px; }
+
+.tu-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; flex: 0 0 auto; }
+.tu-chip.bom { background: #E3F1EC; color: #1F6B5A; }
+.tu-chip.quase { background: #FBEFD5; color: #8A5A00; }
+.tu-chip.refaca { background: #F8E3DC; color: #A8432A; }
+.tu-resultado { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 11px 12px; border-radius: 12px; border-left: 4px solid; font-size: 14.5px; }
+.tu-resultado b { font-family: var(--v-titulo); font-size: 18px; font-variant-numeric: tabular-nums; }
+.tu-resultado span:not(.tu-chip) { flex-basis: 100%; color: #3d4a4d; }
+.tu-resultado.bom { background: #f1f8f5; border-color: #1F6B5A; }
+.tu-resultado.quase { background: #fdf6e8; border-color: #d99a3a; }
+.tu-resultado.refaca { background: #fbeee9; border-color: #A8432A; }
+
+.tu-fim { display: flex; flex-direction: column; gap: 12px; }
+.tu-fim h3 { margin: 4px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--v-suave); }
+.tu-nota { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--v-veu); }
+.tu-nota b { font-family: var(--v-titulo); font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--v-verdete-tinta); font-variant-numeric: tabular-nums; }
+.tu-nota span { display: flex; flex-direction: column; font-weight: 700; color: var(--v-verdete-tinta); }
+.tu-nota small { font-weight: 600; color: var(--v-suave); font-size: 13px; }
+.tu-melhorar, .tu-difs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tu-melhorar button { width: 100%; text-align: left; display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--v-traco); background: var(--v-sup); font-size: 14px; line-height: 1.35; }
+.tu-melhorar button:hover { border-color: var(--v-traco-forte); background: var(--v-sup2); }
+.tu-melhorar small { display: block; color: var(--v-suave); font-size: 12.5px; margin-top: 2px; }
+.tu-difs li { font-size: 14px; padding: 8px 10px; border-radius: 10px; background: var(--v-sup2); font-variant-numeric: tabular-nums; }
+.tu-nota-rodape { margin: 0; font-size: 12px; color: var(--v-suave); line-height: 1.4; }
+
+/* bolinha do ponto atual: pulsa (sem movimento para quem prefere) */
+.tu-pulso { transform-box: fill-box; transform-origin: center; animation: tu-pulso 1.5s ease-out infinite; pointer-events: none; }
+@keyframes tu-pulso { 0% { transform: scale(1); opacity: .95; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tu-pulso { animation: none; opacity: .6; transform: scale(1.6); } }
+
+/* guia ao lado (radiografia própria): no painel, nunca sobre a radiografia */
+.v-painel-rola > .tu-guia { order: 1; }
+.tu-guia { border: 1px solid #cfe2de; border-radius: 14px; background: #f6fbfa; padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+.tu-guia-topo { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: space-between; }
+.tu-guia-topo b { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--v-verdete); }
+.tu-guia-x { width: 30px; height: 30px; border: 0; background: transparent; border-radius: 8px; display: grid; place-items: center; color: var(--v-suave); }
+.tu-guia-x:hover { background: var(--v-veu); }
+.tu-guia-corpo { display: flex; flex-direction: column; gap: 10px; }
+.tu-guia-mini { position: relative; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--v-visor); cursor: zoom-in; display: block; }
+.tu-guia-lupa { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 99px; background: rgba(18,24,26,.72); color: #f1f3f2; font-size: 12px; font-weight: 650; pointer-events: none; }
+.tu-guia-mini .tu-mini { max-width: none; aspect-ratio: auto; height: clamp(208px, 33dvh, 370px); border-radius: 12px; }
+.tu-ampliada { position: fixed; inset: 0; z-index: 60; background: rgba(10,12,13,.82); display: grid; place-items: center; padding: 16px; }
+.tu-ampliada-caixa { width: min(880px, 100%); max-height: 100%; overflow-y: auto; background: var(--v-sup); border-radius: 18px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.tu-ampliada-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tu-ampliada-topo .tu-guia-nome { font-size: 17px; }
+.tu-ampliada .tu-mini { max-width: none; width: 100%; aspect-ratio: auto; height: min(68dvh, 620px); border-radius: 12px; }
+.tu-ampliada-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.tu-ampliada-pe .tu-guia-nav { margin-top: 0; }
+.tu-guia-nome { margin: 0; display: flex; gap: 6px; align-items: flex-start; font-weight: 750; font-size: 14.5px; line-height: 1.25; }
+.tu-guia-nome .tu-n { width: 21px; height: 21px; font-size: 11.5px; margin-top: 0; }
+.tu-guia .tu-texto { font-size: 13.5px; margin-top: 4px; line-height: 1.4; }
+.tu-guia-nav { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.tu-guia-nav button { min-width: 30px; height: 30px; border-radius: 15px; border: 1px solid var(--v-traco-forte); background: var(--v-sup); font-size: 12.5px; font-weight: 750; }
+.tu-guia-nav button.on { background: var(--v-ouro); border-color: #e2b85e; }
+
+/* primeira vez na ferramenta: cartão pequeno no topo do painel */
+.tu-primeira { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding: 8px 8px 8px 10px; border-radius: 12px; background: var(--v-veu); border: 1px solid #cfe2de; }
+.tu-primeira p { flex: 1 1 120px; margin: 0; font-size: 14px; font-weight: 650; color: var(--v-verdete-tinta); line-height: 1.3; }
+.tu-primeira small { font-weight: 600; color: var(--v-suave); }
+.tu-primeira-ico { color: var(--v-verdete); display: grid; place-items: center; }
+.tu-primeira .v-btn { height: 34px; }
+.tu-botao.on { border-color: var(--v-verdete); color: var(--v-verdete); background: var(--v-veu); }
+
+@media (max-width: 860px) {
+  .tu-fundo { padding: 0; }
+  .tu-caixa { width: 100%; height: 100dvh; border-radius: 0; }
+  .tu-topo { padding: 6px 6px 6px 14px; gap: 8px; }
+  .tu-titulo b { font-size: 15px; }
+  .tu-abas button { padding: 0 10px; height: 32px; font-size: 13.5px; }
+  .tu-corpo { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .tu-lado { border-left: 0; border-top: 1px solid var(--v-traco); max-height: 46dvh; border-radius: 18px 18px 0 0; margin-top: 0; position: relative; box-shadow: 0 -8px 24px rgba(18, 24, 26, .16); }
+  .tu-lado-rola { padding: 12px 14px 8px; gap: 8px; }
+  .tu-ponto { flex-direction: row; align-items: flex-start; gap: 10px; }
+  .tu-ponto .tu-mini { width: 84px; flex: 0 0 84px; border-radius: 10px; }
+  .tu-ponto h2 { font-size: 16px; }
+  .tu-texto { font-size: 14px; margin-top: 3px; }
+  .tu-rodape { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .tu-rodape .v-btn { height: 44px; }
+  .tu-nota b { font-size: 38px; }
+  .tu-guia-corpo { gap: 8px; }
+  .tu-ampliada { padding: 0; }
+  .tu-ampliada-caixa { border-radius: 0; height: 100%; }
+  .tu-ampliada .tu-mini { height: calc(100dvh - 170px); aspect-ratio: auto; }
+  /* o "Refazer" do último passo fica no canto do painel: o cartão abre espaço para ele */
+  .v-refazer ~ .tu-primeira { margin-right: 96px; }
+  .tu-primeira p { font-size: 13.5px; }
+  .tu-guia .tu-texto { font-size: 13px; }
+}
+
+/* recorte com contexto: mini-mapa da radiografia inteira num canto, com o retângulo de onde fica o recorte */
+.tu-mini { position: relative; overflow: hidden; }
+.tu-mini-svg { display: block; width: 100%; height: 100%; }
+.tu-minimapa { position: absolute; right: 8px; top: 8px; width: 26%; max-width: 120px; height: auto; max-height: 38%; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.45); pointer-events: none; }
+.tu-ampliada .tu-minimapa { max-width: 170px; }
+.tu-controles { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 14px; color: var(--v-verdete-tinta); }
+.tu-detalhe { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 10px; border: 1px solid var(--v-traco-forte); border-radius: 9px; background: var(--v-sup); color: var(--v-verdete-tinta); font-size: 13px; font-weight: 700; }
+.tu-detalhe:hover { background: var(--v-veu); }
+.tu-tecnica { margin: 6px 0 0; font-size: 13px; line-height: 1.5; }
+.tu-tecnica summary { cursor: pointer; color: var(--v-verdete-tinta); font-weight: 650; }
+.tu-tecnica p { margin: 6px 0; }
+.tu-tecnica a { text-decoration: underline; color: var(--v-verdete-tinta); }
+@media (max-width: 860px) {
+  .tu-detalhe, .tu-guia-x, .tu-guia-nav button { min-width: 44px; min-height: 44px; }
+  .tu-guia-mini .tu-mini { height: clamp(170px, 30dvh, 295px); }
+  .tu-guia-rec, .tu-guia-esp { min-height: 44px; }
+}
+
+/* guia sempre à vista no Marcar: largura do painel, recorte grande no computador; recolhe e lembra */
+.tu-guia-acoes { display: inline-flex; align-items: center; gap: 4px; }
+.tu-guia-rec, .tu-guia-esp { height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--v-traco-forte); background: var(--v-sup); font-size: 12.5px; font-weight: 700; color: var(--v-tinta); }
+.tu-guia-esp.on { background: var(--v-veu); border-color: var(--v-verdete); color: var(--v-verdete); }
+.tu-guia-ponto { text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--v-tinta); }
+@media (min-width: 861px) {
+  .tu-guia-mini .tu-mini { aspect-ratio: auto; height: clamp(280px, 36vh, 340px); }
+}

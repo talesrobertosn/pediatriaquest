@@ -1,0 +1,34 @@
+{
+  "fabricante": "Víncula",
+  "nome": "Máxima primária",
+  "tipo": "haste",
+  "fixacao": "cimentada",
+  "url": "https://vincula.com.br/wp-content/uploads/2020/03/tecnica_maxima_rev02.pdf",
+  "pagina": 8,
+  "data": "2026-12-15",
+  "cone": "12/14",
+  "anvisa": "10417940039",
+  "fontes": [
+    {
+      "url": "https://vincula.com.br/wp-content/uploads/2020/03/tecnica_maxima_rev02.pdf",
+      "pagina": 3,
+      "assunto": "Ângulo e cone"
+    },
+    {
+      "url": "https://vincula.com.br/wp-content/uploads/2022/07/10417940039-Haste-Cimentada.pdf",
+      "pagina": 6,
+      "assunto": "Comprimento e offset por família"
+    }
+  ],
+  "observacao": "O número é nominal. A tabela publica o mesmo comprimento para as oito referências, sem larguras por tamanho.",
+  "tamanhos": [
+    {"tamanho": "0 · offset 37,5", "codigo": "04.30.02.37000", "offsetMm": 37.5, "comprimentoMm": 149, "anguloColoDiafiseGraus": 130},
+    {"tamanho": "1 · offset 37,5", "codigo": "04.30.02.37001", "offsetMm": 37.5, "comprimentoMm": 149, "anguloColoDiafiseGraus": 130},
+    {"tamanho": "2 · offset 37,5", "codigo": "04.30.02.37002", "offsetMm": 37.5, "comprimentoMm": 149, "anguloColoDiafiseGraus": 130},
+    {"tamanho": "3 · offset 37,5", "codigo": "04.30.02.37003", "offsetMm": 37.5, "comprimentoMm": 149, "anguloColoDiafiseGraus": 130},
+    {"tamanho": "1 · offset 44", "codigo": "04.30.05.44001", "offsetMm": 44, "comprimentoMm": 149, "anguloColoDiafiseGraus": 130},
+    {"tamanho": "2 · offset 44", "codigo": "04.30.05.44002", "offsetMm": 44, "comprimentoMm": 149, "anguloColoDiafiseGraus": 130},
+    {"tamanho": "3 · offset 44", "codigo": "04.30.05.44003", "offsetMm": 44, "comprimentoMm": 149, "anguloColoDiafiseGraus": 130},
+    {"tamanho": "4 · offset 44", "codigo": "04.30.05.44004", "offsetMm": 44, "comprimentoMm": 149, "anguloColoDiafiseGraus": 130}
+  ]
+}

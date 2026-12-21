@@ -1,0 +1,72 @@
+.ag-agenda,.ag-ficha {display:grid;align-content:start;gap:15px;background:var(--superficie);color:var(--texto);border:1px solid var(--traco);border-radius:20px;padding:clamp(12px,1.5vw,22px);box-shadow:0 6px 20px #12342e09;font-variant-numeric:tabular-nums}
+.ag-agenda button {display:flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;background:transparent;color:inherit;font:inherit;font-size:.88rem;font-weight:700;min-height:40px;border-radius:10px;padding:0 11px;transition:background .18s,color .18s}
+.ag-agenda button:disabled {opacity:.44;cursor:default}
+.ag-agenda button:focus-visible {outline:3px solid var(--verdete);outline-offset:2px}
+.ag-agenda button:hover:not(:disabled) {background:var(--verdete-veu)}
+.ag-agenda header,.ag-hora,.ag-ir,.ag-modo,.ag-hora label {display:flex;align-items:center;gap:5px}
+.ag-agenda header,.ag-hora {justify-content:space-between;flex-wrap:wrap}
+.ag-modo {background:var(--superficie-2);padding:3px;border-radius:12px;border:1px solid var(--traco)}
+.ag-modo button {padding-inline:17px}
+.ag-modo button[aria-pressed=true]:not(:disabled) {background:var(--verdete);color:var(--cg-acao-tinta)}
+.ag-ir button {border:1px solid var(--traco)}
+.ag-agenda h2 {font:800 clamp(1.2rem,2vw,1.65rem)/1.16 var(--fonte-marca);letter-spacing:-.03em}
+.ag-agenda h2::first-letter,.ag-ficha h2::first-letter {text-transform:uppercase}
+.ag-agenda .ag-resumo {margin-top:-9px;color:var(--texto-2);font-size:.86rem}
+.ag-grade,.ag-dias {display:grid;gap:5px;list-style:none;padding:0;margin:0}
+.ag-mes .ag-grade,.ag-dias {grid-template-columns:repeat(7,minmax(0,1fr))}
+.ag-dias {font-size:.76rem;color:var(--texto-2);text-align:center;padding:6px 0}
+.ag-agenda .ag-data {position:relative;isolation:isolate;width:100%;min-width:0;height:100%;display:grid;background:var(--superficie-2);border:1px solid transparent}
+.ag-semana .ag-data {grid-template-columns:44px minmax(0,1fr) auto;text-align:left;gap:3px 15px;padding:8px 15px;min-height:67px}
+.ag-data[aria-current=date] .ag-num b {color:var(--verdete);text-decoration:underline 3px #e2a33f;text-underline-offset:3px}
+.ag-data[aria-pressed=true]{background:var(--verdete-veu);border-color:var(--verdete);box-shadow:inset 0 0 0 1px var(--verdete)}
+.ag-num {display:grid;text-align:center;line-height:1.2}
+.ag-num b {font-size:1.18rem}
+.ag-data small {display:block;color:var(--texto-2);font-size:.78rem;font-weight:600}
+.ag-conteudo strong {font-size:.98rem;display:block;line-height:1.22}
+.ag-conteudo em {color:var(--verdete);font-style:normal;font-size:.8rem}
+.ag-total {text-align:right}
+.ag-total small:first-child {display:inline}
+.ag-faixa {display:flex;gap:2px;border-radius:5px;overflow:hidden;height:4px}
+.ag-semana .ag-faixa {position:absolute;left:0;width:4px;top:12px;bottom:12px;height:auto;flex-direction:column}
+.ag-mes .ag-data {padding:6px 3px 10px;min-height:71px;gap:2px;justify-content:stretch}
+.ag-mes .ag-total {text-align:center;color:var(--texto-2);font-weight:600;font-size:.78rem}
+.ag-mes .ag-faixa {position:absolute;bottom:4px;left:14%;width:72%}
+.ag-mes .ag-num b {font-size:1rem}
+.ag-mes .ag-data[data-fora=true]:not([aria-pressed=true]) {background:transparent;color:var(--texto-2)}
+.ag-mes .ag-data[data-feito=true] .ag-total {color:var(--verdete)}
+.ag-mes .ag-data[data-fase=dia] {background:#ffd886;color:#432900}
+.ag-mes .ag-data[data-fase=dia] .ag-total {color:inherit}
+.ag-mes p {margin-top:10px}
+.ag-hora {border-top:1px solid var(--traco);padding-top:10px}
+.ag-hora label {font-size:.86rem;font-weight:650;gap:8px}
+.ag-hora input {background:var(--superficie-2);color:inherit;border:1px solid var(--traco);border-radius:8px;min-height:40px;padding:6px;font:inherit}
+.ag-hora button {color:var(--verdete)}
+.ag-ficha > * {min-width:0}
+.ag-ficha .cg-capa {padding:22px 18px}
+.ag-ficha .cg-capa h2 {max-width:17ch;font-size:1.55rem}
+.ag-ficha .cg-capa::before {background:linear-gradient(90deg,#091c1ded,#112420a8 62%,#08182225)}
+.ag-ficha .cg-linha:has(.cg-btn),.ag-ficha .cg-ir,.ag-ficha .cg-btn {width:100%}
+.ag-ficha summary {cursor:pointer;color:var(--verdete);font-weight:700;padding:8px 0}
+.ag-ficha .cg-areas li {padding-block:10px}
+@media(max-width:34rem){
+ .ag-agenda,.ag-ficha {gap:12px}
+ .ag-agenda header {gap:4px}
+ .ag-agenda header button {font-size:.8rem;padding:0 8px;min-height:38px}
+ .ag-modo,.ag-ir {gap:2px}
+ .ag-semana .ag-data {padding:7px 8px;gap:3px 8px;grid-template-columns:36px minmax(0,1fr) auto;min-height:60px}
+ .ag-conteudo strong {font-size:.87rem}
+ .ag-data small {font-size:.73rem}
+ .ag-semana .ag-total small:first-child {display:none}
+ .ag-mes .ag-grade,.ag-dias {gap:2px}
+ .ag-mes .ag-data {padding-inline:0;min-height:56px;border-radius:7px}
+ .ag-mes .ag-total {font-size:.68rem}
+ .ag-hora label {font-size:.78rem;gap:4px}
+ .ag-hora button {padding:0;font-size:.8rem}
+}
+@media(max-width:22rem){
+ .ag-agenda header button {padding-inline:6px}
+ .ag-semana .ag-total small {display:none}
+ .ag-hora label svg {display:none}
+ .ag-mes .ag-total {font-size:.62rem}
+}
+@media(min-width:62rem){.ag-ficha .ag-voltar {display:none}}

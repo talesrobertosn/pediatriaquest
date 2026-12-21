@@ -1,0 +1,250 @@
+/* Só o nome da marca usa esta fonte; o resto do site fica na fonte do sistema. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../marca/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   OrtoQuestões — tokens
+   Tema claro é o padrão. O tema escuro é desenhado à parte, não invertido:
+   as superfícies escuras têm um leve viés verde para acompanhar o verdete,
+   e o destaque ganha luminância para manter contraste acima de 4,5:1.
+   ========================================================================== */
+
+:root {
+  /* Paleta base — tema claro */
+  --porcelana: #f1f3f2;
+  --superficie: #ffffff;
+  --superficie-2: #f7f9f8; /* superfície recuada: cabeçalhos de tabela, campos */
+  --traco: #dce2e0;
+  --traco-forte: #c3ccc9;
+  --grafite: #12181a;
+  --ardosia: #5b686c;
+  --verdete: #14655e;
+  --verdete-tinta: #0f4f49; /* estado pressionado */
+  --verdete-veu: #e6efee; /* fundo de seleção, 1 uso por tela */
+
+  /* Semânticos — só em resultado de resposta */
+  --acerto: #1f7a4d;
+  --acerto-veu: #e8f3ec;
+  --erro: #b3423a;
+  --erro-veu: #f8ebea;
+  /* Aviso: severidade intermediária fora do contexto de resposta (carga alta
+     no calendário, ações destrutivas como zerar progresso). */
+  --aviso: #9a6b12;
+  --aviso-veu: #f6ecd9;
+
+  /* Papéis */
+  --fundo: var(--porcelana);
+  --texto: var(--grafite);
+  --texto-2: var(--ardosia);
+  --sobre-destaque: #ffffff; /* texto sobre o verdete */
+
+  /* Tipografia */
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  /* Nome da marca escrito por extenso (Plus Jakarta Sans, licença OFL). */
+  --fonte-marca: "Plus Jakarta Sans", var(--fonte-texto);
+  /* Fonte pixel, só no ranking e nas conquistas (licença OFL, carregada nessas telas). */
+  --fonte-pixel: "Pixelify Sans", var(--fonte-marca);
+  /* Títulos em pixel: a Jersey 10 lê como texto normal (na Pixelify, o C grande parece D). */
+  --fonte-pixel-titulo: "Jersey 10", var(--fonte-pixel);
+  --fonte-dados: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo,
+    Consolas, monospace;
+  --corpo: 1.0625rem; /* 17px */
+  --corpo-menor: 0.9375rem; /* 15px */
+  --meta: 0.8125rem; /* 13px */
+  --entrelinha: 1.6;
+  --coluna-leitura: 76ch;
+
+  /* Estrutura */
+  /* Dois raios no site todo: controles (botões, campos, chips quadrados) e
+     cartões (blocos, heróis, painéis). Cápsulas usam 999px. */
+  --raio-controle: 10px;
+  --raio-cartao: 16px;
+  --raio: var(--raio-controle);
+  --raio-pequeno: 4px;
+  --sombra: 0 1px 2px rgba(18, 24, 26, 0.06);
+  --borda: 1px solid var(--traco);
+  --toque: 44px; /* alvo mínimo de toque */
+  --raio-grande: var(--raio-cartao);
+  --sombra-media: 0 1px 2px rgba(18, 24, 26, 0.04), 0 10px 28px rgba(18, 24, 26, 0.07);
+
+  /* Escalas (auditoria de 15/10/2026, F0.4). Novas e aditivas: o CSS antigo
+     continua com os valores dele e migra aos poucos para estes nomes. */
+  /* Espaço: passos de 4px até 48px. */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 2.5rem;
+  --e-8: 3rem;
+  /* Raio: os dois do site e a cápsula. */
+  --raio-sm: var(--raio-pequeno);
+  --raio-md: var(--raio-controle);
+  --raio-lg: var(--raio-cartao);
+  --raio-pill: 999px;
+  /* Sombra: leve, média e a dura do estilo pixel. */
+  --sombra-1: var(--sombra);
+  --sombra-2: var(--sombra-media);
+  --sombra-pixel: 3px 3px 0 var(--pixel-ouro-sombra);
+  /* Movimento. */
+  --duracao-rapida: 0.15s;
+  --duracao: 0.22s;
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Camadas: do conteúdo fixo ao jogo, sem números soltos (1000, 200, 90…). */
+  --z-sticky: 20;
+  --z-cabecalho: 40;
+  --z-barra: 50;
+  --z-flutuante: 80;
+  --z-janela: 1000;
+  --z-aviso: 1100;
+  --z-jogo: 1200;
+  /* Medidas de estrutura usadas em calc() espalhados. */
+  --altura-cabecalho: 4rem;
+  --altura-barra-movel: 4.25rem;
+  /* Estilo pixel (temporada): as cores repetidas em hex pelos CSS de página. */
+  --pixel-tinta: #1b1208;
+  --pixel-ouro: #f4cf7c;
+  --pixel-ouro-sombra: #c9952f;
+  --pixel-selo-fundo: #0b3a35;
+  --pixel-selo-texto: #ffe3a3;
+  /* Texto de estado sobre fundo claro (os --acerto/--erro puros servem para borda e ícone). */
+  --acerto-texto: #17603c;
+  --erro-texto: #9a3530;
+  --aviso-texto: #7d560c;
+  /* Texto sobre fundo de acerto/erro cheio. */
+  --sobre-acerto: #ffffff;
+  --sobre-erro: #ffffff;
+  /* Anel de foco: visível também sobre o botão principal. */
+  --foco: #0b3a35;
+
+  /* Faixas de destaque (heróis): verdete profundo com texto claro */
+  /* Temporada pixel (estilo B, aprovado em 11/10/2026): céu em faixas sólidas e um
+     horizonte em pixels no pé, repetido em blocos de tamanho fixo. */
+  --heroi-ceu: linear-gradient(180deg, #0b3a35 0 25%, #0e4740 25% 50%, #11554c 50% 75%, #146359 75% 100%);
+  --heroi-horizonte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' shape-rendering='crispEdges'%3E%3Crect x='0' y='6' width='2' height='2' fill='%230a2f2b'/%3E%3Crect x='2' y='6' width='2' height='2' fill='%230a2f2b'/%3E%3Crect x='4' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='6' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='8' y='6' width='2' height='2' fill='%230a2f2b'/%3E%3Crect x='10' y='4' width='2' height='4' fill='%230a2f2b'/%3E%3Crect x='12' y='4' width='2' height='4' fill='%230a2f2b'/%3E%3Crect x='14' y='4' width='2' height='4' fill='%230a2f2b'/%3E%3Crect x='16' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='18' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='20' y='7' width='2' height='1' fill='%230a2f2b'/%3E%3Crect x='22' y='7' width='2' height='1' fill='%230a2f2b'/%3E%3Crect x='24' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='26' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='28' y='3' width='2' height='5' fill='%230a2f2b'/%3E%3Crect x='30' y='3' width='2' height='5' fill='%230a2f2b'/%3E%3Crect x='32' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='34' y='6' width='2' height='2' fill='%230a2f2b'/%3E%3Crect x='36' y='6' width='2' height='2' fill='%230a2f2b'/%3E%3Crect x='38' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='40' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='42' y='4' width='2' height='4' fill='%230a2f2b'/%3E%3Crect x='44' y='4' width='2' height='4' fill='%230a2f2b'/%3E%3Crect x='46' y='2' width='2' height='6' fill='%230a2f2b'/%3E%3Crect x='48' y='2' width='2' height='6' fill='%230a2f2b'/%3E%3Crect x='50' y='4' width='2' height='4' fill='%230a2f2b'/%3E%3Crect x='52' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='54' y='5' width='2' height='3' fill='%230a2f2b'/%3E%3Crect x='56' y='6' width='2' height='2' fill='%230a2f2b'/%3E%3Crect x='58' y='6' width='2' height='2' fill='%230a2f2b'/%3E%3Crect x='0' y='7' width='60' height='1' fill='%23072320'/%3E%3C/svg%3E") left bottom / 240px 32px repeat-x;
+  --heroi: var(--heroi-horizonte), var(--heroi-ceu);
+  --sobre-heroi: #ffffff;
+  --sobre-heroi-2: rgba(255, 255, 255, 0.8);
+  --heroi-vidro: rgba(255, 255, 255, 0.1);
+  --heroi-traco: rgba(255, 255, 255, 0.2);
+
+  /* Metais dos emblemas */
+  --ouro: #a87a1f;
+  --ouro-veu: #f8efd9;
+  /* Texto dourado sobre --ouro-veu: --ouro puro fica abaixo de 4,5:1 nesse fundo. */
+  --ouro-texto: #7a5710;
+  --prata: #6f7d82;
+  --prata-veu: #eef1f2;
+  --bronze: #9a5b2e;
+  --bronze-veu: #f5e9df;
+
+  /* Paleta padrão da marca (Tales, 11/11/2026): fixa nos dois temas, para logos, posts e peças novas.
+     Não repinta o site; use-a quando uma peça precisar das cores da marca. */
+  --paleta-marca-verdete: #14655e;
+  --paleta-marca-noite: #0e2e2a;
+  --paleta-marca-creme: #f6eedb;
+  --paleta-marca-creme-claro: #fbf7ec;
+  --paleta-marca-grafite: #2e3638;
+  --paleta-marca-ouro: #f4cf7c;
+
+  /* Símbolo da marca (src/marca/Simbolo.tsx): ladrilho, vértebras e a certa. */
+  --marca-ladrilho: #14655e;
+  --marca-contorno: none;
+  --marca-osso: #f6eedb;
+  --marca-osso-opacidade: 0.5;
+  --marca-certa: #f4cf7c;
+
+  /* Atlas unificado (01/11/2026): as peças comuns das páginas (base.css, seção "Atlas"). Papel claro para ler,
+     verdete para agir, grafite para compreender, ouro para celebrar. */
+  --titulo-pagina: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+  --sombra-folha: var(--sombra-media);
+  --anel-foco: 0 0 0 3px color-mix(in srgb, var(--verdete) 28%, transparent);
+  --verdete-noite: #0b3a35;
+
+  /* A paleta-mãe do site: o mundo da página inicial (InicioJornada.css), igual nos dois temas (Tales, 01/11/2026:
+     "as paletas precisam seguir a página inicial"). Painel escuro quente com tinta marfim e selo dourado; o botão de
+     botão de começar (classe .cristal) é o dourado do Ranking desde 01/11/2026 ("o botão amarelo como está na página
+     do ranking faz mais sentido"); o resto é a página clara com verdete. Use estes nomes, não hex soltos. */
+  --mundo-raio: 20px;
+  --mundo-chao: #0b100e;
+  --mundo-chao-2: #0d1311;
+  --mundo-tinta: #fffaf0;
+  --mundo-tinta-2: #e4d8bd;
+  --mundo-ouro: #f0c46a;
+  --mundo-vidro: rgba(9, 13, 14, 0.74);
+  --mundo-filete: rgba(255, 236, 200, 0.14);
+  --mundo-painel: radial-gradient(40% 120% at 50% 0%, rgba(255, 170, 70, 0.1), transparent 70%), linear-gradient(180deg, var(--mundo-chao), var(--mundo-chao-2));
+  --cristal: linear-gradient(180deg, #f6d488 0%, #f0c46a 55%, #e6b552 100%);
+  --cristal-tinta: #1b1208;
+  --cristal-icone: rgba(27, 18, 8, 0.12);
+  --cristal-sombra: inset 0 1px 0 rgba(255, 248, 225, 0.6), inset 0 -2px 0 rgba(122, 87, 16, 0.3), 0 8px 20px -10px rgba(201, 149, 47, 0.7);
+  --cristal-sombra-forte: inset 0 1px 0 rgba(255, 248, 225, 0.7), inset 0 -2px 0 rgba(122, 87, 16, 0.3), 0 12px 26px -10px rgba(201, 149, 47, 0.9);
+  /* O Menu: o mesmo painel da inicial, num verde-noite mais suave que o quase preto (Tales, 01/11/2026). */
+  --mundo-painel-suave: radial-gradient(60% 140% at 50% 0%, rgba(255, 200, 110, 0.1), transparent 70%), linear-gradient(180deg, #17423c, #10332e);
+
+  color-scheme: light;
+}
+
+:root[data-tema="escuro"] {
+  --porcelana: #0f1413;
+  --superficie: #171e1d;
+  --superficie-2: #1e2726;
+  --traco: #2a3432;
+  --traco-forte: #3b4745;
+  --grafite: #e7ecea;
+  --ardosia: #9aa8a5;
+  --verdete: #4fb3a5;
+  --verdete-tinta: #6cc7ba;
+  --verdete-veu: #17302e;
+
+  --acerto: #4fbe85;
+  --acerto-veu: #14291f;
+  --erro: #e8776c;
+  --erro-veu: #2c1a18;
+  --aviso: #e0b15c;
+  --aviso-veu: #362c17;
+
+  --sobre-destaque: #0f1413;
+  --sombra: none;
+  --sombra-media: 0 0 0 1px var(--traco);
+  /* A folha já tem borda; no escuro a sombra-anel dobraria o traço. */
+  --sombra-folha: none;
+
+  --acerto-texto: #6fd3a0;
+  --erro-texto: #f0958c;
+  --aviso-texto: #ecc47a;
+  /* No escuro, acerto e erro são claros: texto escuro por cima. */
+  --sobre-acerto: #0f1413;
+  --sobre-erro: #0f1413;
+  --foco: #ffe3a3;
+
+  --heroi-ceu: linear-gradient(180deg, #0c221f 0 25%, #0f2b27 25% 50%, #12332f 50% 75%, #153c37 75% 100%);
+  --heroi-horizonte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' shape-rendering='crispEdges'%3E%3Crect x='0' y='6' width='2' height='2' fill='%23091a17'/%3E%3Crect x='2' y='6' width='2' height='2' fill='%23091a17'/%3E%3Crect x='4' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='6' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='8' y='6' width='2' height='2' fill='%23091a17'/%3E%3Crect x='10' y='4' width='2' height='4' fill='%23091a17'/%3E%3Crect x='12' y='4' width='2' height='4' fill='%23091a17'/%3E%3Crect x='14' y='4' width='2' height='4' fill='%23091a17'/%3E%3Crect x='16' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='18' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='20' y='7' width='2' height='1' fill='%23091a17'/%3E%3Crect x='22' y='7' width='2' height='1' fill='%23091a17'/%3E%3Crect x='24' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='26' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='28' y='3' width='2' height='5' fill='%23091a17'/%3E%3Crect x='30' y='3' width='2' height='5' fill='%23091a17'/%3E%3Crect x='32' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='34' y='6' width='2' height='2' fill='%23091a17'/%3E%3Crect x='36' y='6' width='2' height='2' fill='%23091a17'/%3E%3Crect x='38' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='40' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='42' y='4' width='2' height='4' fill='%23091a17'/%3E%3Crect x='44' y='4' width='2' height='4' fill='%23091a17'/%3E%3Crect x='46' y='2' width='2' height='6' fill='%23091a17'/%3E%3Crect x='48' y='2' width='2' height='6' fill='%23091a17'/%3E%3Crect x='50' y='4' width='2' height='4' fill='%23091a17'/%3E%3Crect x='52' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='54' y='5' width='2' height='3' fill='%23091a17'/%3E%3Crect x='56' y='6' width='2' height='2' fill='%23091a17'/%3E%3Crect x='58' y='6' width='2' height='2' fill='%23091a17'/%3E%3Crect x='0' y='7' width='60' height='1' fill='%2306110f'/%3E%3C/svg%3E") left bottom / 240px 32px repeat-x;
+  --heroi: var(--heroi-horizonte), var(--heroi-ceu);
+  --sobre-heroi: #eef3f1;
+  --sobre-heroi-2: rgba(238, 243, 241, 0.75);
+  --heroi-vidro: rgba(255, 255, 255, 0.06);
+  --heroi-traco: rgba(255, 255, 255, 0.14);
+
+  --ouro: #e0b862;
+  --ouro-veu: #33291a;
+  --ouro-texto: #e0b862;
+  --prata: #b4c0c3;
+  --prata-veu: #232b2c;
+  --bronze: #d99a6c;
+  --bronze-veu: #2f231b;
+
+  --marca-ladrilho: #171e1d;
+  --marca-contorno: #2a3432;
+  --marca-osso: #39776e;
+  --marca-osso-opacidade: 1;
+  --marca-certa: #e0b862;
+
+  color-scheme: dark;
+}

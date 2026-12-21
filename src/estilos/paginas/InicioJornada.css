@@ -1,0 +1,645 @@
+/* Página inicial em níveis (31/10/2026, "redesign premium" pedido pelo Tales). Duas camadas, como no DESIGN.md:
+   a arte HD-2D (o acampamento, o chão da sequência e os quadros pintados da galeria) é a única cor intensa; o resto
+   (acesso rápido, progresso, temas) é a página calma do site, com os tokens de tema claro e escuro.
+   Componentes: componentes/inicio/jornada/Jornada.tsx; página: paginas/Inicio.tsx (painel). */
+
+.hd.jn {
+  --jn-raio: var(--mundo-raio); --jn-tinta: var(--mundo-tinta); --jn-tinta-2: var(--mundo-tinta-2); --jn-ouro: var(--mundo-ouro); --jn-chao: var(--mundo-chao); --jn-vidro: var(--mundo-vidro);
+  display: grid; gap: 1.5rem; padding: 0; color: var(--texto); background: none; border: 0; box-shadow: none;
+}
+.hd.jn > * { margin-inline: 0; }
+.jn :is(h1, h2, h3, p) { text-wrap: balance; }
+
+/* ── Nível 1: o acampamento ── */
+.jn-heroi { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 27.5rem) minmax(0, 1fr); grid-template-rows: auto minmax(2rem, 1fr) auto;
+  min-height: clamp(31rem, 41vw, 37rem); padding: clamp(1.25rem, 2.4vw, 2.25rem); color: var(--jn-tinta); background: var(--jn-chao); border-radius: var(--jn-raio) var(--jn-raio) 0 0; }
+/* O véu só onde há texto: o céu (saudação) e o canto de baixo à esquerda (missão). A fogueira e os mascotes ficam limpos. */
+.jn-heroi::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 8, 10, 0.62) 0%, rgba(5, 8, 10, 0.18) 34%, transparent 52%),
+    radial-gradient(60% 55% at 0% 100%, rgba(5, 8, 10, 0.55), transparent 70%),
+    linear-gradient(0deg, rgba(11, 16, 14, 0.9) 0%, transparent 16%); }
+.jn-heroi .hd-cena { z-index: -2; }
+.jn-saudacao { grid-column: 1 / -1; display: grid; gap: 0.45rem; align-content: start; max-width: 40rem; }
+.jn-data { margin: 0; color: var(--jn-ouro); font-size: var(--meta); font-weight: 750; letter-spacing: 0.06em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
+.jn-heroi h1 { margin: 0; color: var(--jn-tinta); font-family: var(--fonte-marca); font-size: clamp(2rem, 1.2rem + 2.6vw, 3.15rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 0 30px rgba(0, 0, 0, 0.55); }
+.jn-lide { margin: 0; max-width: 46ch; color: var(--jn-tinta-2); font-size: var(--corpo); line-height: 1.5; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+.jn-lide strong { color: var(--jn-ouro); }
+
+/* A missão do dia: uma placa de vidro escuro pousada no chão, sem molduras nem losangos. */
+.jn-missao { grid-row: 3; grid-column: 1; display: grid; gap: 1rem; padding: 1.15rem 1.25rem 1.25rem; background: var(--jn-vidro); border-radius: var(--raio-cartao);
+  box-shadow: inset 0 0 0 1px rgba(255, 236, 200, 0.14), 0 18px 40px -12px rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  animation: jn-pousa 0.5s var(--curva) both; }
+@keyframes jn-pousa { from { opacity: 0; transform: translateY(10px); } }
+.jn-missao__texto { display: grid; gap: 0.35rem; }
+.jn-missao__texto :is(p, h2) { margin: 0; }
+.jn-missao__selo { color: var(--jn-ouro); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.jn-missao__titulo { color: var(--jn-tinta); font-family: var(--fonte-marca); font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; }
+.jn-missao__detalhe { color: var(--jn-tinta-2); font-size: var(--corpo-menor); line-height: 1.45; }
+.jn-missao__detalhe strong { color: var(--jn-tinta); }
+.jn-missao__progresso { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; margin-top: 0.25rem; color: var(--jn-tinta-2); font-size: var(--meta); }
+.jn-missao__progresso strong { color: var(--jn-tinta); font-size: var(--corpo); }
+.jn-missao__acoes { display: grid; gap: 0.6rem; }
+
+/* O botão de começar (o dourado do Ranking desde 01/11/2026; antes azul-cristal): a ação principal da página. */
+.jn-cristal { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3.25rem; padding: 0.7rem 1.6rem;
+  border: 0; border-radius: var(--raio-controle); color: var(--cristal-tinta); font: inherit; font-size: var(--corpo); font-weight: 800; text-decoration: none; cursor: pointer; text-shadow: none;
+  background: var(--cristal);
+  box-shadow: var(--cristal-sombra);
+  transition: transform 0.15s var(--curva), filter 0.15s, box-shadow 0.15s; }
+.jn-cristal::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, transparent 60%);
+  transform: translateX(-120%); animation: hd-reflexo 5s ease-in-out 1.2s infinite; }
+.jn-cristal:hover, .jn-cristal:focus-visible { color: var(--cristal-tinta); filter: brightness(1.05); transform: translateY(-1px); box-shadow: var(--cristal-sombra-forte); }
+.jn-cristal:focus-visible { outline: 3px solid var(--jn-ouro); outline-offset: 3px; }
+.jn-cristal:active { transform: translateY(1px) scale(0.99); }
+.jn-cristal:disabled { filter: grayscale(0.7) brightness(0.8); cursor: not-allowed; transform: none; }
+.jn-depois { justify-self: center; display: inline-flex; align-items: center; gap: 0.35rem; color: var(--jn-tinta-2); font-size: var(--meta); font-weight: 650; text-decoration: none; }
+.jn-depois:hover, .jn-depois:focus-visible { color: #fff; text-decoration: underline; }
+
+/* Barras finas e arredondadas, as mesmas em toda a página. */
+.jn-barra { position: relative; display: block; height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+.jn-barra > span { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, #c48218, #ffd060); transition: width 0.9s var(--curva); }
+.jn-barra--verde > span { background: linear-gradient(90deg, var(--verdete), #3fb39a); }
+.jn-barra--azul > span { background: linear-gradient(90deg, #2563b0, #5aaaf0); }
+
+/* ── Nível 2: o chão do acampamento com a sequência ── */
+.jn-heroi + .jn-trilha { margin-top: -1.5rem; }
+.jn-trilha { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem clamp(1rem, 3vw, 2.5rem); padding: 1rem clamp(1.25rem, 2.4vw, 2.25rem) 1.2rem;
+  color: var(--jn-tinta); border-radius: 0 0 var(--jn-raio) var(--jn-raio);
+  background: radial-gradient(40% 120% at 50% 0%, rgba(255, 170, 70, 0.1), transparent 70%), linear-gradient(180deg, var(--jn-chao), #0d1311);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.06); }
+.jn-trilha p { margin: 0; }
+.jn-rotulo { margin: 0; color: var(--jn-ouro); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.jn-trilha__numero { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.75rem; }
+.jn-trilha__chama { width: 50px; height: 60px; background: var(--sprite-fogo) 0 calc(var(--linha) / 7 * 100%) / 600% 800% no-repeat; image-rendering: pixelated;
+  animation: hd-fogo 0.75s steps(6) infinite; filter: drop-shadow(0 0 10px rgba(255, 170, 70, 0.5)); }
+.jn-trilha__dias { display: flex; align-items: baseline; gap: 0.45rem; white-space: nowrap; }
+.jn-trilha__dias strong { color: var(--jn-ouro); font-family: var(--fonte-pixel-titulo); font-size: 4.2rem; font-weight: 400; line-height: 0.8; text-shadow: 0 3px 0 #000, 0 0 22px rgba(240, 196, 106, 0.45); }
+.jn-trilha__dias span { color: var(--jn-tinta); font-size: var(--corpo); font-weight: 750; }
+.jn-trilha__dias--zero span { font-family: var(--fonte-marca); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.015em; }
+.jn-trilha__estagio { margin-top: 0.3rem !important; color: var(--jn-tinta-2); font-size: var(--meta); }
+.jn-trilha__estagio b { color: var(--jn-ouro); }
+
+/* As sete tochas: cada estado tem a sua silhueta (scripts/gerar_sprites_inicio.py, tocha-semana-v2.png: estaca de madeira, 8 linhas). */
+.jn-tochas { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; gap: 0.25rem; max-width: 30rem; margin: 0 auto; padding: 0; list-style: none; }
+.jn-tocha { position: relative; display: grid; justify-items: center; gap: 0.3rem; }
+.jn-tocha__sprite { width: 48px; height: 80px; background: var(--sprite-tocha) 0 calc(var(--linha) / 7 * 100%) / 600% 800% no-repeat; image-rendering: pixelated; animation: jn-tocha 0.9s steps(6) infinite; }
+@keyframes jn-tocha { to { background-position-x: 120%; } }
+.jn-tocha--feito .jn-tocha__sprite, .jn-tocha--hoje-feito .jn-tocha__sprite { filter: drop-shadow(0 -4px 6px rgba(255, 170, 70, 0.3)); }
+.jn-tocha--especial .jn-tocha__sprite { filter: drop-shadow(0 -4px 8px rgba(110, 180, 255, 0.4)); }
+.jn-tocha--perdido .jn-tocha__sprite, .jn-tocha--futuro .jn-tocha__sprite { animation-duration: 2.4s; }
+.jn-tocha small { min-width: 1.6rem; padding: 0.05rem 0.35rem; color: var(--jn-tinta-2); font-size: 0.75rem; font-weight: 750; text-align: center; border-radius: 999px; }
+.jn-tocha--futuro small { opacity: 0.6; }
+/* Hoje: o rótulo vira uma pílula com contorno (não depende de cor). */
+.jn-tocha--hoje-marca small { color: var(--jn-tinta); box-shadow: inset 0 0 0 1.5px var(--jn-ouro); }
+
+.jn-trilha__meta { display: grid; gap: 0.7rem; margin: 0; min-width: 9.5rem; }
+.jn-trilha__meta > div { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0.15rem 0.6rem; }
+.jn-trilha__meta dt { color: var(--jn-tinta-2); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.jn-trilha__meta dd { margin: 0; color: var(--jn-tinta-2); font-size: var(--meta); text-align: right; }
+.jn-trilha__meta dd b { color: var(--jn-tinta); font-size: var(--corpo); }
+/* Cinco marcas da meta do dia: cheia é um quadrado sólido, vazia só o contorno. */
+.jn-medidor { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.jn-medidor i { height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px rgba(240, 196, 106, 0.55); }
+.jn-medidor i.cheio { background: var(--jn-ouro); box-shadow: 0 0 8px rgba(240, 196, 106, 0.5); }
+
+/* ── Nível 2: o acesso rápido (sete espaços de inventário, sem losangos) ── */
+.jn-atalhos ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.4rem; margin: 0; padding: 0.5rem; list-style: none;
+  background: var(--superficie); border: 1px solid var(--traco); border-radius: var(--raio-cartao); box-shadow: var(--sombra-media); }
+.jn-atalho { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; row-gap: 0.15rem; height: 100%;
+  padding: 0.65rem 0.4rem 0.6rem; text-align: center; color: var(--texto); text-decoration: none; border-radius: var(--raio-controle); transition: background-color 0.15s, transform 0.15s var(--curva); }
+.jn-atalho__icone { display: grid; margin-bottom: 0.3rem; place-items: center; width: 48px; height: 48px; border-radius: var(--raio-controle); background: var(--superficie-2, var(--porcelana));
+  box-shadow: inset 0 0 0 1px var(--traco); transition: transform 0.18s var(--curva); }
+.jn-atalho__icone img { width: 40px; height: 40px; image-rendering: pixelated; }
+.jn-atalho__nome { font-size: var(--corpo-menor); font-weight: 750; line-height: 1.2; }
+.jn-atalho__texto { max-width: 100%; overflow: hidden; color: var(--ardosia); font-size: 0.75rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.jn-atalho__contador { position: absolute; top: 0.25rem; left: calc(50% + 0.9rem); min-width: 1.35rem; padding: 0 0.3rem; color: #fff; background: var(--erro); font-size: 0.75rem; line-height: 1.35rem; text-align: center; border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--superficie); }
+.jn-atalho__novo { position: absolute; top: 0.25rem; right: 0.35rem; padding: 0 0.4rem; color: var(--ouro-texto); background: var(--ouro-veu); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.3rem; border-radius: 999px; }
+.jn-atalho:hover, .jn-atalho:focus-visible { background: var(--verdete-veu); outline: 0; }
+.jn-atalho:hover .jn-atalho__icone, .jn-atalho:focus-visible .jn-atalho__icone { transform: translateY(-2px) rotate(-3deg); }
+.jn-atalho:focus-visible { box-shadow: 0 0 0 2px var(--foco); }
+.jn-atalho:active { transform: scale(0.98); }
+
+/* Avisos (limite do dia, planos, Simulado Nacional): pedaços da arte, com os mesmos cantos. */
+.jn-avisos > * { border-radius: var(--raio-cartao) !important; overflow: hidden; }
+
+/* ── Níveis 3 e 4: cabeçalhos ── */
+.jn-nivel { display: grid; gap: 1rem; margin-top: 0.75rem !important; }
+.jn-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.jn-cabeca h2 { margin: 0; color: var(--texto); font-family: var(--fonte-marca); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); font-weight: 800; letter-spacing: -0.02em; }
+.jn-cabeca a { display: inline-flex; align-items: center; gap: 0.2rem; color: var(--verdete); font-size: var(--corpo-menor); font-weight: 700; text-decoration: none; }
+.jn-cabeca a:hover { text-decoration: underline; }
+.jn-texto { margin: 0; color: var(--ardosia); font-size: var(--corpo-menor); line-height: 1.5; }
+.jn-texto strong { color: var(--texto); }
+
+/* ── Nível 3: o progresso numa superfície só (as divisões são linhas finas, não cartões soltos) ── */
+.jn-painel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1px; overflow: hidden; background: var(--traco); border: 1px solid var(--traco); border-radius: var(--jn-raio); box-shadow: var(--sombra-media); }
+.jn-celula { position: relative; display: grid; align-content: start; gap: 0.85rem; padding: 1.35rem 1.5rem 1.5rem; background: var(--superficie); }
+.jn-celula__titulo { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; color: var(--texto); font-size: var(--corpo); font-weight: 750; }
+.jn-celula__titulo span { flex: 1; }
+.jn-celula__titulo a { display: inline-flex; align-items: center; gap: 0.2rem; color: var(--ardosia); font-size: var(--meta); font-weight: 650; text-decoration: none; }
+.jn-celula__titulo a:hover { color: var(--verdete); }
+.jn-celula__titulo a b { color: var(--texto); }
+
+.jn-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0; }
+.jn-numeros--par { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.jn-numeros > div { padding: 0.55rem 0.7rem 0.6rem; background: var(--superficie-2, var(--porcelana)); border-radius: var(--raio-controle); }
+.jn-numeros dt { color: var(--ardosia); font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+.jn-numeros dd { margin: 0.15rem 0 0; white-space: nowrap; color: var(--verdete); font-family: var(--fonte-pixel-titulo); font-size: 2.1rem; line-height: 1; }
+.jn-numeros dd small { color: var(--ardosia); font-family: var(--fonte-texto); font-size: var(--meta); }
+.jn-numeros__palavra { font-family: var(--fonte-texto) !important; font-size: var(--corpo-menor) !important; font-weight: 750; padding-top: 0.45rem; }
+
+.jn-colunas { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.jn-colunas li { display: grid; justify-items: center; gap: 0.3rem; }
+/* As colunas da semana (10/11/2026, Tales: o degradê "é bem feinho"): blocos empilhados de cor chapada, como uma pilha
+ * de tijolos em pixel, numa coluna mais estreita, com o número em cima da pilha e linhas-guia discretas atrás. */
+.jn-colunas__trilho { position: relative; display: block; width: 100%; height: 92px;
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--traco) calc(25% - 1px) 25%);
+  box-shadow: inset 0 -2px 0 var(--traco-forte); }
+.jn-colunas__trilho > span { position: absolute; left: 50%; bottom: 2px; width: min(70%, 2.6rem); height: calc((100% - 22px) * var(--h)); transform: translateX(-50%); border-radius: 3px 3px 0 0;
+  background: repeating-linear-gradient(to top, var(--verdete) 0 9px, transparent 9px 12px);
+  animation: jn-pilha 0.7s var(--curva) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes jn-pilha { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+.jn-colunas__trilho > b { position: absolute; left: 0; right: 0; bottom: calc((100% - 22px) * var(--h) + 5px); color: var(--texto); font-size: 0.75rem; font-weight: 800; text-align: center; }
+.jn-colunas small { color: var(--ardosia); font-size: 0.75rem; font-weight: 700; text-transform: capitalize; }
+.jn-colunas li.hoje small { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
+.jn-colunas li.hoje .jn-colunas__trilho > span { background: repeating-linear-gradient(to top, var(--mundo-ouro, #f0c46a) 0 9px, transparent 9px 12px); }
+.jn-colunas li.hoje .jn-colunas__trilho > b { color: var(--ouro-texto); }
+.jn-sessoes { display: grid; gap: 0.35rem; margin: 0; padding: 0.7rem 0 0; list-style: none; border-top: 1px solid var(--traco); }
+.jn-sessoes li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: baseline; font-size: var(--meta); }
+.jn-sessoes__quando { color: var(--ardosia); }
+.jn-sessoes__nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jn-sessoes__acerto { color: var(--ardosia); font-weight: 800; }
+.jn-sessoes__acerto--bom { color: var(--acerto-texto); } .jn-sessoes__acerto--medio { color: var(--aviso-texto); }
+
+.jn-missoes { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.jn-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; color: var(--texto); text-decoration: none;
+  border-radius: var(--raio-controle); background: var(--superficie-2, var(--porcelana)); transition: background-color 0.15s, transform 0.15s var(--curva); }
+.jn-item img { image-rendering: pixelated; }
+.jn-item strong { display: block; font-size: var(--corpo-menor); }
+.jn-item small { display: block; color: var(--ardosia); font-size: var(--meta); line-height: 1.3; }
+.jn-item b { color: var(--verdete); font-family: var(--fonte-pixel-titulo); font-size: 1.8rem; font-weight: 400; line-height: 1; }
+.jn-item > svg { color: var(--ardosia); }
+.jn-item--destaque { background: var(--verdete-veu); box-shadow: inset 3px 0 0 var(--verdete); }
+.jn-item:hover, .jn-item:focus-visible { background: var(--verdete-veu); transform: translateX(3px); outline: 0; }
+.jn-item:focus-visible { box-shadow: 0 0 0 2px var(--foco); }
+
+.jn-alvo__tema { margin: 0; color: var(--texto); font-family: var(--fonte-marca); font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.jn-alvo__medida { display: grid; gap: 0.35rem; }
+.jn-alvo__medida .jn-barra, .jn-quase .jn-barra { background: var(--superficie-2, var(--porcelana)); box-shadow: inset 0 0 0 1px var(--traco); }
+.jn-alvo__medida small { color: var(--ardosia); font-size: var(--meta); }
+.jn-alvo__medida b { color: var(--texto); }
+.jn-botao { justify-self: start; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.6rem; padding: 0.5rem 1.05rem; color: var(--verdete); font-weight: 750; text-decoration: none;
+  border-radius: var(--raio-controle); box-shadow: inset 0 0 0 1.5px var(--verdete); transition: background-color 0.15s, color 0.15s; }
+.jn-botao:hover, .jn-botao:focus-visible { color: var(--sobre-destaque); background: var(--verdete); outline: 0; }
+.jn-botao--cheio { color: var(--sobre-destaque); background: var(--verdete); }
+.jn-botao--cheio:hover, .jn-botao--cheio:focus-visible { background: var(--verdete-tinta); }
+.jn-celula--alvo { padding-right: 7rem; }
+.jn-celula__mascote { position: absolute; right: 1rem; bottom: 0.8rem; width: 5rem; }
+
+.jn-quase { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.jn-quase li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; align-items: center; }
+.jn-quase li > span { display: grid; gap: 0.15rem; min-width: 0; }
+.jn-quase strong { overflow: hidden; font-size: var(--corpo-menor); text-overflow: ellipsis; white-space: nowrap; }
+.jn-quase small { color: var(--ardosia); font-size: var(--meta); }
+.jn-quase .jn-barra { height: 6px; margin-top: 0.15rem; }
+.jn-ranking { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; margin-top: 0.2rem; padding: 0.7rem 0.9rem; border-radius: var(--raio-controle); background: var(--ouro-veu); }
+.jn-ranking p { margin: 0; color: var(--texto); font-size: var(--corpo-menor); line-height: 1.4; }
+.jn-ranking__mascote { width: 3.4rem; margin-top: -1.2rem; }
+
+.jn-caminho > .ip-caminho { --sobre-heroi: #fffaf0; --sobre-heroi-2: #d9ccb0; border-radius: var(--jn-raio); box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.6);
+  background: radial-gradient(60% 140% at 100% 0%, rgba(240, 196, 106, 0.16), transparent 60%), radial-gradient(40% 120% at 0% 100%, rgba(63, 179, 154, 0.18), transparent 70%), linear-gradient(180deg, #11221f, #0a1513); }
+.jn-progresso > .cp, .jn-progresso > section:last-child:not(.jn-painel) { border-radius: var(--jn-raio); }
+
+/* ── Nível 4: explorar ── */
+/* Os quadros pintados (Biblioteca, Atlas, o que mais cai, planos...) com cantos redondos e sem moldura de madeira. */
+.jn-quadro { position: relative; overflow: hidden; color: var(--texto); border-radius: var(--jn-raio); box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.6); }
+.jn-quadro > * { margin: 0 !important; border-radius: 0 !important; height: 100%; }
+.hd .jn-quadro > :is(section, div, aside) { background-color: #121823; }
+.jn-galeria { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.jn-quadro__gato { position: absolute; right: 1.2rem; bottom: 0.6rem; z-index: 2; width: 96px; height: 72px; pointer-events: none; }
+.jn-dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+
+.jn-temas { display: grid; gap: 0.8rem; padding: 1.35rem 1.5rem 1.5rem; background: var(--superficie); border: 1px solid var(--traco); border-radius: var(--jn-raio); }
+.jn-subcabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; }
+.jn-subcabeca h3 { margin: 0; color: var(--texto); font-size: 1.25rem; font-weight: 750; }
+.jn-subcabeca p { margin: 0; color: var(--ardosia); font-size: var(--meta); }
+.jn-regioes { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.jn-regiao { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 0.6rem; min-height: 4.2rem; padding: 0.7rem 0.85rem;
+  color: var(--texto); text-decoration: none; border-radius: var(--raio-controle); background: var(--superficie-2, var(--porcelana)); transition: transform 0.15s var(--curva), background-color 0.15s; }
+/* A névoa: cobre a parte do tema ainda não explorada (da direita para a esquerda). */
+.jn-regiao::after { content: ""; position: absolute; inset: 0 0 0 auto; z-index: -1; width: var(--nevoa); pointer-events: none;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ardosia) 10%, transparent) 0 2px, transparent 2px 7px); transition: width 0.6s; }
+.jn-regiao__nome { font-size: var(--corpo-menor); font-weight: 700; line-height: 1.25; }
+.jn-regiao__pct { padding: 0.05rem 0.5rem; color: var(--sobre-destaque); background: var(--verdete); font-size: var(--meta); font-weight: 800; border-radius: 999px; }
+.jn-regiao--nova .jn-regiao__pct { color: var(--ardosia); background: transparent; box-shadow: inset 0 0 0 1px var(--traco-forte); }
+.jn-regiao__trilho { grid-column: 1 / -1; display: block; height: 4px; overflow: hidden; border-radius: 999px; background: var(--traco); }
+.jn-regiao__trilho > span { display: block; height: 100%; background: var(--verdete); }
+.jn-regiao:hover, .jn-regiao:focus-visible { background: var(--verdete-veu); transform: translateY(-2px); outline: 0; }
+.jn-regiao:focus-visible { box-shadow: 0 0 0 2px var(--foco); }
+.jn-regiao:hover::after { width: calc(var(--nevoa) * 0.6); }
+
+.jn-torneio { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 0.9rem 1.2rem; color: var(--texto); text-decoration: none;
+  background: var(--superficie); border: 1px solid var(--traco); border-radius: var(--jn-raio); transition: background-color 0.15s, transform 0.15s var(--curva); }
+.jn-torneio img { image-rendering: pixelated; }
+.jn-torneio strong { display: block; font-size: var(--corpo); }
+.jn-torneio small { display: block; color: var(--ardosia); font-size: var(--meta); }
+.jn-torneio:hover, .jn-torneio:focus-visible { background: var(--verdete-veu); transform: translateY(-2px); outline: 0; }
+
+/* O convite do Instagram: o acampamento de manhã, véu à esquerda para o texto e o esqueleto acenando à direita. */
+.jn-insta { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem; min-height: 15rem;
+  padding: clamp(1.25rem, 2.4vw, 2rem); color: var(--jn-tinta); text-decoration: none; border-radius: var(--jn-raio); box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(90deg, rgba(6, 10, 12, 0.88) 0%, rgba(6, 10, 12, 0.7) 40%, rgba(6, 10, 12, 0.1) 75%), var(--cena-insta) 60% 70% / cover no-repeat, var(--jn-chao); }
+.jn-insta__texto { display: grid; justify-items: start; gap: 0.5rem; max-width: 34rem; }
+.jn-insta__selo { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--jn-ouro); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.jn-insta__texto strong { font-family: var(--fonte-marca); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+.jn-insta__texto > span:nth-child(3) { color: var(--jn-tinta-2); font-size: var(--corpo-menor); line-height: 1.5; }
+.jn-insta__botao { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; margin-top: 0.35rem; padding: 0 1.25rem; color: var(--pixel-tinta); font-weight: 800; white-space: nowrap;
+  border-radius: var(--raio-controle); background: linear-gradient(180deg, #ffe7a3, #f0c46a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 20px -8px rgba(240, 196, 106, 0.7); transition: transform 0.15s var(--curva), filter 0.15s; }
+.jn-insta__mascote { width: 6.5rem; margin-right: clamp(0rem, 6vw, 5rem); }
+.jn-insta:hover .jn-insta__botao, .jn-insta:focus-visible .jn-insta__botao { transform: translateY(-1px); filter: brightness(1.06); }
+.jn-insta:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.ip--vitrine .jn-insta { --jn-tinta: #fffaf0; --jn-tinta-2: #e4d8bd; --jn-ouro: #f0c46a; --jn-chao: #0b100e; --jn-raio: 20px; }
+
+/* ── Celular e tablet: saudação → missão → sequência → atalhos → progresso → exploração ── */
+@media (max-width: 60rem) {
+  .hd.jn { gap: 1.1rem; }
+  .jn-heroi { grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(25rem, 108vw, 30rem) auto; min-height: 0; padding: 0 0 0.9rem; border-radius: var(--raio-cartao) var(--raio-cartao) 0 0; }
+  .jn-heroi::before { inset: 0 0 auto; height: clamp(25rem, 108vw, 30rem);
+    background: linear-gradient(180deg, rgba(5, 8, 10, 0.7) 0%, rgba(5, 8, 10, 0.3) 30%, transparent 46%), linear-gradient(0deg, var(--jn-chao) 0%, transparent 14%); }
+  .jn-heroi .hd-cena { position: absolute; inset: 0 0 auto; height: clamp(25rem, 108vw, 30rem); }
+  /* Zoom no acampamento: a fogueira a 72% da altura da cena, o esqueleto e o gato logo ao lado. */
+  .jn-heroi .hd-palco { width: 235cqw; top: calc(72cqh - 62.7cqw); transform: translate(calc(-50% + var(--mx) * -16px), 0); }
+  .jn-saudacao { grid-row: 1; padding: 1.1rem 1.1rem 0; }
+  .jn-heroi h1 { font-size: clamp(1.6rem, 7.2vw, 2.15rem); }
+  .jn-lide { font-size: var(--corpo-menor); max-width: 34ch; }
+  .jn-missao { grid-row: 2; margin: -2.4rem 0.75rem 0; padding: 1rem 1rem 1.05rem; background: rgba(12, 17, 18, 0.92); }
+  .jn-missao__titulo { font-size: 1.25rem; }
+  .jn-cristal { width: 100%; }
+  .jn-heroi + .jn-trilha { margin-top: -1.1rem; }
+  .jn-trilha { grid-template-columns: minmax(0, 1fr); grid-template-areas: "numero" "tochas" "meta"; gap: 0.9rem; padding: 0.6rem 1rem 1.1rem; border-radius: 0 0 var(--raio-cartao) var(--raio-cartao); }
+  .jn-trilha__numero { grid-area: numero; }
+  .jn-tochas { grid-area: tochas; width: 100%; max-width: none; }
+  .jn-trilha__meta { grid-area: meta; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; min-width: 0; padding-top: 0.8rem; border-top: 1px solid rgba(255, 236, 200, 0.08); }
+  .jn-trilha__meta > div:last-child { align-content: start; }
+  .jn-tocha__sprite { width: 42px; height: 70px; }
+  .jn-trilha__dias strong { font-size: 3.6rem; }
+  .jn-trilha__chama { width: 40px; height: 48px; }
+  .jn-atalhos ul { grid-template-columns: repeat(var(--colunas, 4), minmax(0, 1fr)); gap: 0.2rem; padding: 0.4rem; }
+  .jn-numeros { gap: 0.4rem; }
+  .jn-numeros > div { padding: 0.5rem 0.55rem; }
+  .jn-numeros dd { font-size: 1.75rem; }
+  .jn-numeros dt { font-size: 0.75rem; letter-spacing: 0.05em; }
+  .jn-atalho { padding: 0.5rem 0.2rem; }
+  .jn-atalho__nome { font-size: var(--meta); }
+  .jn-atalho__texto { display: none; }
+  .jn-atalho__novo { top: 0; right: 0; }
+  .jn-painel, .jn-galeria, .jn-dupla { grid-template-columns: minmax(0, 1fr); }
+  .jn-celula { padding: 1.15rem 1.1rem 1.25rem; }
+  .jn-celula--alvo { padding-right: 1.1rem; padding-bottom: 5.8rem; }
+  .jn-ranking { grid-template-columns: auto minmax(0, 1fr); }
+  .jn-ranking .jn-botao { grid-column: 1 / -1; justify-self: stretch; justify-content: center; }
+  .jn-temas { padding: 1.1rem; }
+  .jn-regioes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jn-insta { grid-template-columns: minmax(0, 1fr); padding-bottom: 1.4rem;
+    background: linear-gradient(180deg, rgba(6, 10, 12, 0.88) 0%, rgba(6, 10, 12, 0.72) 55%, rgba(6, 10, 12, 0.35) 100%), var(--cena-insta) 55% 75% / cover no-repeat, var(--jn-chao); }
+  .jn-insta__mascote { position: absolute; right: 0.6rem; bottom: 0.5rem; width: 3.6rem; margin: 0; }
+}
+@media (max-width: 23rem) { .jn-atalhos ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .jn-trilha__meta { min-width: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .jn-missao, .jn-cristal::after, .jn-tocha__sprite, .jn-trilha__chama, .jn-colunas__trilho > span { animation: none; }
+  .jn-atalho, .jn-atalho__icone, .jn-item, .jn-regiao, .jn-torneio, .jn-cristal { transition: none; }
+}
+
+/* ══ V2 (31/10/2026): refinamentos da página aprovada, sem mudar a estrutura ══ */
+
+/* Progresso: os números sem caixa (linhas finas entre eles), mais peso no número e menos no rótulo. */
+.jn-numeros { gap: 0; }
+.jn-numeros > div { padding: 0.15rem 1rem 0.2rem; background: none; border-radius: 0; }
+.jn-numeros > div:first-child { padding-left: 0; }
+.jn-numeros > div + div { box-shadow: inset 1px 0 0 var(--traco); }
+.jn-numeros dd { font-size: 2.6rem; }
+.jn-celula { gap: 1rem; padding: 1.6rem 1.75rem 1.75rem; }
+.jn-celula__titulo { font-size: var(--corpo); letter-spacing: -0.005em; }
+.jn-colunas__trilho { height: 80px; }
+
+/* Conquistas: o emblema dentro de um anel que enche conforme o progresso (o número também aparece, não só a cor). */
+.jn-quase li { grid-template-columns: auto minmax(0, 1fr) auto; }
+.jn-anel { --p: 0; position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: conic-gradient(var(--verdete) calc(var(--p) * 1%), var(--superficie-2, var(--porcelana)) 0); transition: --p 0.8s; }
+.jn-anel::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--superficie); }
+.jn-anel > * { position: relative; }
+.jn-quase__pct { color: var(--ardosia); font-family: var(--fonte-pixel-titulo); font-size: 1.35rem; line-height: 1; }
+.jn-quase .jn-barra { display: none; }
+.jn-quase li:hover .jn-anel { transform: rotate(-8deg); transition: transform 0.2s var(--curva); }
+
+/* Treinar por tema: nome sem quebrar no meio da palavra. */
+.jn-regiao__nome { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.jn-regioes { grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); }
+
+/* Atlas 3D: o render de verdade do esqueleto do atlas sob um foco de luz, no gabinete pintado. */
+.jn-galeria { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.hd.jn .qa { grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem); margin: 0; }
+.hd.jn .qa::after { background-position: center, 30% 50%; }
+.hd.jn .qa__texto { align-content: center; gap: 0.7rem; padding: 1.75rem 0 1.75rem 1.75rem; }
+.hd.jn .qa strong { font-size: clamp(1.6rem, 1.2rem + 1vw, 2rem); }
+.hd.jn .qa__desc { font-size: var(--corpo-menor); }
+.hd.jn .qa__arte { display: grid; place-items: center; min-height: 0; padding: 1.25rem 0 1.5rem; border-radius: 0; background: none; }
+.hd.jn .qa__arte::before { content: ""; position: absolute; left: 50%; top: -10%; width: 160%; height: 115%; transform: translateX(-50%); pointer-events: none;
+  background: conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(160, 230, 220, 0.16) 172deg, rgba(200, 245, 235, 0.22) 180deg, rgba(160, 230, 220, 0.16) 188deg, transparent 200deg);
+  filter: blur(4px); animation: jn-foco 6s ease-in-out infinite; }
+.hd.jn .qa__arte::after { content: ""; position: absolute; left: 50%; bottom: 0.9rem; width: 80%; height: 1.2rem; transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(110, 220, 200, 0.45), rgba(110, 220, 200, 0.08) 70%, transparent); }
+.hd.jn .qa__arte img { position: relative; z-index: 1; width: auto; height: min(27rem, 92%); filter: drop-shadow(0 0 18px rgba(130, 230, 210, 0.35)) drop-shadow(0 12px 10px rgba(0, 0, 0, 0.5)); }
+.hd.jn .qa__etiqueta { top: auto; bottom: 30%; left: 0.25rem; z-index: 2; max-width: 7.6rem; border-radius: var(--raio-pequeno); }
+.hd.jn .qa__eixo { z-index: 2; }
+@keyframes jn-foco { 50% { opacity: 0.7; } }
+/* Ultrassom (04/12/2026): o mesmo quadro, com os dois monitores (o eco e a anatomia) numa coluna larga, sem o foco de luz do esqueleto. */
+.hd.jn .qa--us { grid-template-columns: minmax(0, 1fr) minmax(18rem, 27rem); }
+.hd.jn .qa--us .qus__arte { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; align-content: center; padding: 1.4rem 1.5rem 1.4rem 0.5rem; }
+.hd.jn .qa--us .qus__arte::before, .hd.jn .qa--us .qus__arte::after { content: none; }
+.hd.jn .qa--us .qus__arte img { height: auto; width: 100%; filter: none; }
+
+/* Fim da página: a assinatura vira uma faixa curta; indicação e Instagram lado a lado, do mesmo tamanho. */
+.jn-fim { display: grid; gap: 1rem; }
+.jn-fim__par { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.jn-fim__par > * { min-height: 100%; }
+.jn-fim .jn-insta { align-items: end; min-height: 100%; }
+.jn-quadro--faixa > * { min-height: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) { .hd.jn .qa__arte::before { animation: none; } .jn-anel { transition: none; } }
+@media (max-width: 60rem) {
+  .jn-numeros > div { padding-inline: 0.7rem; }
+  .jn-numeros dd { font-size: 2rem; }
+  .jn-celula { padding: 1.2rem 1.1rem 1.3rem; }
+  .jn-fim__par { grid-template-columns: minmax(0, 1fr); }
+  .hd.jn .qa { grid-template-columns: minmax(0, 1fr) 7.5rem; }
+  .hd.jn .qa__texto { padding: 1.3rem 0 1.3rem 1.2rem; }
+  .hd.jn .qa__arte img { height: auto; width: 100%; max-height: 17rem; }
+  .hd.jn .qa__etiqueta { display: none; }
+  .hd.jn .qa--us { grid-template-columns: minmax(0, 1fr); }
+  .hd.jn .qa--us .qa__texto { padding: 1.3rem 1.2rem 0.4rem; }
+  .hd.jn .qa--us .qus__arte { padding: 0.6rem 1.2rem 1.3rem; }
+  .jn-regioes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.hd-gato__sprite--uma-vez { animation: jn-uma-vez 1.3s steps(5, jump-none) 1 forwards; }
+/* Animações de uma vez só: param no último quadro (100%), não no espaço vazio depois dele. */
+@keyframes jn-uma-vez { from { background-position-x: 0; } to { background-position-x: 100%; } }
+
+/* A comemoração da meta: a tocha de hoje acende uma vez (linha 7 da folha) com um clarão curto, e a frase aparece. */
+.jn-tocha--acendendo .jn-tocha__sprite { animation: jn-uma-vez 1.2s steps(5, jump-none) 1 forwards; filter: drop-shadow(0 -6px 14px rgba(255, 190, 90, 0.8)); }
+.jn-trilha__festa { position: absolute; left: 50%; top: 0.5rem; z-index: 2; margin: 0; padding: 0.3rem 0.85rem; transform: translate(-50%, -6px); opacity: 0; pointer-events: none;
+  color: var(--pixel-tinta); background: linear-gradient(180deg, #ffe7a3, #f0c46a); border-radius: 999px; font-size: var(--meta); font-weight: 800;
+  box-shadow: 0 6px 18px -6px rgba(240, 196, 106, 0.8); transition: opacity 0.3s, transform 0.3s var(--curva); }
+.jn-trilha__festa--visivel { opacity: 1; transform: translate(-50%, -50%); }
+.jn-trilha__festa:empty { padding: 0; }
+@media (prefers-reduced-motion: reduce) { .jn-trilha__festa { transition: none; } }
+.jn-trilha__festa { white-space: nowrap; }
+@media (max-width: 60rem) { .jn-trilha__festa { top: 0.2rem; font-size: 0.75rem; padding: 0.25rem 0.7rem; } }
+
+/* O passeio do gato (CenaDiorama): anda devagar entre os cantos do chão e vira para o lado em que caminha. */
+.hd-gato--andando { transition: left var(--passo, 3.6s) linear, top var(--passo, 3.6s) linear; }
+.hd-gato--esquerda .hd-gato__sprite { transform: scaleX(-1); }
+.hd-gato--andando .hd-gato__sprite { animation-duration: 0.7s; }
+/* O balão do gato abre para o lado livre da cena (nunca por baixo da caixa da missão). */
+.hd-balao--direita, .hd-balao--esquerda { animation: hd-balao-surge 0.25s steps(3); }
+/* O lado e a ponta do balão vêm de encaixarBalao (CenaDiorama.tsx), pelo translate e por --cauda-x. */
+@keyframes hd-balao-surge { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hd-gato--andando { transition: none; } }
+
+/* ══ Vitrine de quem ainda não tem conta (1/11/2026, "master redesign da página pública") ══
+   O mesmo idioma do painel: o acampamento abre a página, as provas ficam no chão, a explicação do produto vem numa
+   jornada em linha, a arte fica nos quadros pintados (sem moldura de madeira) e a leitura, na página calma. */
+
+/* Herói: texto à esquerda, o acampamento livre no meio (fogueira, esqueleto e gato) e a questão à direita. */
+.jn-heroi--vitrine { grid-template-columns: minmax(0, 31rem) minmax(4rem, 1fr) minmax(0, 23rem); grid-template-rows: minmax(0, 1fr);
+  align-items: center; gap: 1.5rem; min-height: clamp(36rem, 44vw, 42rem); }
+.jn-heroi--vitrine::before { background: linear-gradient(90deg, rgba(5, 8, 10, 0.78) 0%, rgba(5, 8, 10, 0.5) 30%, rgba(5, 8, 10, 0.08) 52%, transparent 62%),
+  linear-gradient(0deg, rgba(11, 16, 14, 0.85) 0%, transparent 18%); }
+.jn-vitrine__texto { grid-column: 1; grid-row: 1; gap: 0.8rem; max-width: 31rem; }
+.jn-vitrine__proposta { margin: 0; color: var(--jn-tinta); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); font-weight: 750; line-height: 1.3; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+.jn-vitrine__proposta em { font-style: normal; color: var(--jn-ouro); }
+.jn-vitrine__convite { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.4rem; }
+.jn-vitrine__entrar { min-height: 44px; padding: 0 0.25rem; color: var(--jn-tinta); background: none; border: 0; font: inherit; font-weight: 700; cursor: pointer;
+  text-decoration: underline; text-decoration-color: rgba(255, 236, 200, 0.45); text-underline-offset: 4px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+.jn-vitrine__entrar:hover, .jn-vitrine__entrar:focus-visible { color: #fff; text-decoration-color: var(--jn-ouro); outline: 0; }
+.jn-vitrine__entrar:focus-visible { box-shadow: 0 0 0 2px var(--jn-ouro); border-radius: 6px; }
+.jn-vitrine__nota { display: flex; align-items: flex-start; gap: 0.4rem; margin: 0; color: var(--jn-tinta-2); font-size: var(--meta); line-height: 1.45; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+.jn-vitrine__nota svg { flex: none; margin-top: 0.15rem; color: #7ee0c8; }
+
+/* A questão de amostra: uma prévia de estudo compacta, papel claro com cantos redondos e sombra suave. */
+.jn-vitrine__amostra { grid-column: 3; grid-row: 1; align-self: center; position: relative; }
+/* A coruja no cartão da amostra, só no computador (no celular ela fica na cena). Dentro e fora ao mesmo tempo (Tales,
+   01/11/2026): o corpo entra na frente do cartão, ao lado do selo, e a cabeça sai por cima da borda, como quem acabou de
+   pousar. O respiro em cima do cartão é dela: a moldura da cena nunca corta a cabeça, mesmo com questão longa. */
+.jn-vitrine__coruja { position: absolute; top: 0; right: 1rem; z-index: 2; display: none; pointer-events: none;
+  filter: drop-shadow(0 3px 0 rgba(27, 18, 8, 0.22)); }
+/* Escala 3, o mesmo pixel da cena (480 px pintados em 1440). */
+.jn-vitrine__coruja .coruja-pixel { --coruja-escala: 3; }
+@media (min-width: 60.0625rem) {
+  .jn-vitrine__amostra { padding-top: 3.6rem; }
+  /* O lugar dela na linha do selo: a prova desce para a linha de baixo e nunca passa por baixo da coruja. */
+  .jn-vitrine__amostra .ip-amostra__topo { padding-right: 7.25rem; }
+  .jn-vitrine__coruja { display: block; }
+}
+.jn-vitrine__amostra .ip-amostra { gap: 0.7rem; padding: 1rem 1.1rem 1.1rem; border: 0; border-radius: 16px; background: #fbf8f1; color: #1d2422;
+  box-shadow: 0 0 0 1px rgba(27, 18, 8, 0.12), 0 24px 48px -20px rgba(0, 0, 0, 0.75); }
+.jn-vitrine__amostra .ip-amostra__selo { padding: 0.15rem 0.55rem; border-radius: 999px; box-shadow: none; font-family: var(--fonte-texto); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; }
+.jn-vitrine__amostra .ip-amostra__prova { color: #5b686c; }
+.jn-vitrine__amostra .ip-amostra__enunciado { font-size: var(--corpo-menor); line-height: 1.45; }
+.jn-vitrine__amostra .ip-amostra__imagem { max-height: 8.5rem; width: auto; margin-inline: auto; border-radius: 8px; }
+.jn-vitrine__amostra .ip-amostra__alternativas { gap: 0.4rem; }
+.jn-vitrine__amostra .ip-alt { min-height: 44px; padding: 0.4rem 0.6rem; border: 1px solid #dcd5c4; border-radius: 10px; background: #fff; color: #1d2422; font-size: var(--corpo-menor); }
+.jn-vitrine__amostra .ip-alt b { width: 1.75rem; height: 1.75rem; border-radius: 7px; background: #f1ece0; box-shadow: none; font-size: 1.1rem; }
+.jn-vitrine__amostra .ip-alt:hover:not(:disabled) { border-color: var(--verdete); transform: translateY(-1px); box-shadow: 0 4px 10px -6px rgba(20, 101, 94, 0.6); }
+.jn-vitrine__amostra .ip-alt--certa { border-color: #1f7a4d; background: #e8f3ec; }
+.jn-vitrine__amostra .ip-alt--errada { border-color: #b3423a; background: #f8ebea; }
+.jn-vitrine__amostra .ip-amostra__dica { color: #5b686c; }
+.jn-vitrine__amostra .ip-amostra__comentario { border-top: 1px solid #e6dfcf; color: #1d2422; }
+.jn-vitrine__amostra .ip-amostra__acoes .botao { border-radius: 10px; box-shadow: none; }
+.jn-vitrine__amostra .ip-amostra__link { color: #14655e; }
+
+/* As provas no chão do acampamento: uma linha só, nomes inteiros, a cor da linha de cada prova num ponto. */
+.jn-heroi + .jn-provas { margin-top: -1.5rem; }
+.jn-provas { display: flex; align-items: center; gap: 0.8rem 1.25rem; padding: 0.95rem clamp(1.25rem, 2.4vw, 2.25rem) 1.05rem; color: var(--jn-tinta);
+  background: linear-gradient(180deg, var(--jn-chao), #0d1311); border-radius: 0 0 var(--jn-raio) var(--jn-raio); }
+.jn-provas .jn-rotulo { flex: none; }
+.jn-provas ul { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.jn-provas li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.7rem; color: var(--jn-tinta); font-size: var(--meta); font-weight: 700; white-space: nowrap;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 236, 200, 0.1); }
+.jn-provas li::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--cor); box-shadow: 0 0 6px var(--cor); }
+
+/* Como o estudo funciona: quatro marcos numa trilha (sem caixas iguais), com a chamada de planos discreta embaixo. */
+.jn-cabeca--centro { flex-direction: column; align-items: center; gap: 0.35rem; text-align: center; }
+.jn-cabeca--centro p { margin: 0; color: var(--ardosia); font-size: var(--corpo); }
+.jn-jornada { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.jn-jornada::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 2.1rem; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--traco-forte) 0 8px, transparent 8px 16px); }
+.jn-jornada__passo { position: relative; display: grid; justify-items: center; gap: 0.4rem; text-align: center; }
+.jn-jornada__marco { position: relative; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--superficie);
+  box-shadow: 0 0 0 1px var(--traco), 0 10px 22px -12px rgba(18, 24, 26, 0.35); transition: transform 0.2s var(--curva); }
+.jn-jornada__marco img { width: 44px; height: 44px; image-rendering: pixelated; }
+.jn-jornada__num { position: absolute; top: -0.2rem; margin-left: 3.4rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  color: var(--sobre-destaque); background: var(--verdete); font-size: 0.75rem; font-weight: 800; }
+.jn-jornada__passo h3 { margin: 0.35rem 0 0; color: var(--texto); font-size: var(--corpo); font-weight: 750; }
+.jn-jornada__passo p { margin: 0; max-width: 26ch; color: var(--ardosia); font-size: var(--corpo-menor); line-height: 1.5; }
+.jn-jornada__passo:hover .jn-jornada__marco { transform: translateY(-3px); }
+.jn-metodo .faixa-planos { margin-top: 0.75rem; border-radius: 16px !important; }
+
+/* A gamificação ao lado dos planos, do mesmo tamanho. */
+.jn-dupla--fim { margin-top: 0.75rem; }
+.ip--vitrine .hd-estandarte { border-radius: var(--jn-raio); box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.6); }
+
+/* O convite final: o esqueleto mostrando o caminho, uma frase e um botão. */
+.jn-convite { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.25rem 1.75rem; margin-top: 0.75rem; padding: 1.4rem 1.75rem;
+  background: var(--superficie); border: 1px solid var(--traco); border-radius: var(--jn-raio); box-shadow: var(--sombra-media); }
+.jn-convite h2 { margin: 0; color: var(--texto); font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem); font-weight: 800; }
+.jn-convite p { margin: 0.3rem 0 0; max-width: 56ch; color: var(--ardosia); }
+.jn-convite__mascote { width: 4.5rem; }
+
+/* O texto institucional: legível, com os guias numa lista de links. */
+.jn-sobre { display: grid; gap: 0.75rem; margin-top: 0.75rem; padding: 1.5rem 1.75rem; color: var(--texto); background: var(--superficie-2, var(--porcelana));
+  border-radius: var(--jn-raio); }
+.jn-sobre h2 { margin: 0; font-size: var(--corpo); font-weight: 750; }
+.jn-sobre p { margin: 0; max-width: 80ch; color: var(--ardosia); font-size: var(--corpo-menor); line-height: 1.6; }
+.jn-sobre h3 { margin: 0.25rem 0 0.4rem; color: var(--texto); font-size: var(--meta); font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
+.jn-sobre ul { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.jn-sobre a { color: var(--verdete); font-size: var(--corpo-menor); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--verdete) 35%, transparent); }
+.jn-sobre a:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 60rem) {
+  /* No celular: título, texto e convite; depois o acampamento com os mascotes; e a questão, pousada no chão. */
+  .jn-heroi--vitrine { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto clamp(16rem, 70vw, 22rem) auto; gap: 0; min-height: 0; padding: 0 0 1rem; }
+  .jn-heroi--vitrine::before { inset: 0; height: auto; background: linear-gradient(180deg, var(--jn-chao) 0%, var(--jn-chao) 30%, transparent 46%, transparent 80%, var(--jn-chao) 100%); }
+  .jn-heroi--vitrine .hd-cena { position: relative; grid-row: 2; grid-column: 1; height: 100%; inset: auto; }
+  .jn-heroi--vitrine .hd-palco { width: 235cqw; top: calc(60cqh - 62.7cqw); }
+  .jn-vitrine__texto { grid-row: 1; padding: 1.2rem 1.1rem 0.4rem; }
+  .jn-vitrine__convite { display: grid; }
+  .jn-vitrine__convite .jn-cristal { width: 100%; }
+  .jn-vitrine__entrar { justify-self: center; }
+  .jn-vitrine__amostra { grid-row: 3; grid-column: 1; margin: -2.5rem 0.75rem 0; position: relative; z-index: 1; }
+  .jn-provas { flex-direction: column; align-items: flex-start; padding: 0.4rem 1rem 1.1rem; border-radius: 0 0 18px 18px; }
+  .jn-jornada { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .jn-jornada::before { left: 2.1rem; right: auto; top: 2rem; bottom: 2rem; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--traco-forte) 0 8px, transparent 8px 16px); }
+  .jn-jornada__passo { grid-template-columns: auto minmax(0, 1fr); justify-items: start; column-gap: 1rem; text-align: left; }
+  .jn-jornada__marco { grid-row: 1 / span 2; }
+  .jn-jornada__num { left: 2.6rem; margin: 0; }
+  .jn-jornada__passo h3 { margin: 0.3rem 0 0; }
+  .jn-jornada__passo p { max-width: none; }
+  .jn-convite { grid-template-columns: auto minmax(0, 1fr); padding: 1.2rem 1.1rem; }
+  .jn-convite .jn-cristal { grid-column: 1 / -1; width: 100%; }
+  .jn-convite__mascote { width: 3.4rem; }
+  .jn-sobre { padding: 1.2rem 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .jn-jornada__marco { transition: none; } }
+
+/* Vitrine, segunda rodada: o acampamento um pouco à esquerda (a questão não cobre o esqueleto), o cronograma legível
+   sobre a torre, a prévia dos temas sem borrão e o ranking com mais contraste. */
+@media (min-width: 75.01rem) {
+  .jn-heroi--vitrine { min-height: 36rem; }
+  .jn-heroi--vitrine .hd-palco { left: 41%; }
+}
+.hd .cr-destaque__passos li { background: rgba(9, 11, 18, 0.84); border-color: rgba(255, 236, 200, 0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ip--vitrine .dg__conteudo { filter: none; opacity: 0.32; }
+.ip--vitrine .dg__cortina { background: linear-gradient(180deg, transparent, rgba(8, 10, 16, 0.55) 60%); }
+.ip--vitrine .dg__cartao { border-radius: 14px; }
+.ip--vitrine .hd-estandarte { --cena-veu: radial-gradient(75% 95% at 50% 40%, rgba(6, 8, 14, 0.62), rgba(6, 8, 14, 0.92)); }
+.ip--vitrine .hd-estandarte > p { color: #e4d8bd; }
+.ip--vitrine .hd-estandarte .hd-cristal { min-height: 2.9rem; padding: 0.6rem 1.4rem; clip-path: none; border-radius: 12px; }
+.ip--vitrine .hd-estandarte .hd-cristal::before { clip-path: none; border-radius: 10px; }
+.ip--vitrine .hd-estandarte .hd-botao { min-height: 2.9rem; border-radius: 12px; }
+@media (min-width: 75.01rem) {
+  .jn-heroi--vitrine { grid-template-columns: minmax(0, 28rem) minmax(4rem, 1fr) minmax(0, 21.5rem); }
+  .jn-heroi--vitrine .hd-palco { left: 47%; }
+  .jn-heroi--vitrine .hd-mascote .mascote__balao { left: 50%; transform: translateX(-50%); max-width: 10.5rem; }
+  .jn-heroi--vitrine .hd-mascote .mascote__balao::after { left: 50%; }
+  .jn-vitrine__amostra .ip-amostra__imagem { max-height: 7rem; }
+}
+
+/* Herói da vitrine em telas médias (tablet deitado, notebook pequeno): o arranjo empilhado do celular, com a questão
+   centrada e mais estreita, para ela nunca cobrir o esqueleto. */
+@media (min-width: 60.01rem) and (max-width: 75rem) {
+  .jn-heroi--vitrine { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto clamp(18rem, 34vw, 24rem) auto; gap: 0; min-height: 0; padding: 0 0 1.4rem; }
+  .jn-heroi--vitrine::before { background: linear-gradient(180deg, var(--jn-chao) 0%, var(--jn-chao) 28%, transparent 44%, transparent 80%, var(--jn-chao) 100%); }
+  .jn-heroi--vitrine .hd-cena { position: relative; grid-row: 2; grid-column: 1; height: 100%; inset: auto; }
+  .jn-heroi--vitrine .hd-palco { width: 140cqw; top: calc(62cqh - 37.3cqw); transform: translate(calc(-50% + var(--mx) * -16px), 0); }
+  .jn-vitrine__texto { grid-row: 1; padding: 1.75rem 2rem 0.5rem; max-width: 44rem; }
+  .jn-vitrine__amostra { grid-row: 3; grid-column: 1; justify-self: center; width: min(34rem, calc(100% - 3rem)); margin-top: -3rem; position: relative; z-index: 1; }
+}
+/* Depois de responder, a questão cresce com o comentário: o acampamento desliza para a esquerda e o esqueleto continua
+   à vista, reagindo à resposta. */
+@media (min-width: 75.01rem) {
+  .jn-heroi--vitrine .hd-palco { transition: left 0.6s var(--curva), transform 0.5s ease-out; }
+  .jn-heroi--vitrine:has(.ip-amostra--respondida) .hd-palco { left: 38%; }
+}
+@media (prefers-reduced-motion: reduce) { .jn-heroi--vitrine .hd-palco { transition: none; } }
+/* O que a prova mais cobra: a amostra real fica legível sobre a arena (vidro escuro em cada item), e a parte dos
+   assinantes aparece esmaecida, sem borrão. */
+.hd .cx--temas .cx-top > li { background: rgba(9, 11, 18, 0.82) !important; border-color: rgba(255, 236, 200, 0.14) !important; border-radius: 12px !important;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hd .cx--temas .cx-top strong { color: #fffaf0; }
+.hd .cx--temas .cx-top small { color: #cfc2a6; }
+.hd .cx--temas .dg__cartao { background: #fbf8f1; color: #1d2422; border: 0; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7); }
+.hd .cx--temas .dg__titulo { color: #1d2422; }
+.hd .cr-destaque__nota { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95); }
+.ip--vitrine .podio-previa__lugar { border-radius: 999px; }
+/* A conta até a prova: o painel da conta em vidro escuro firme, para o número não disputar com o relógio da torre. */
+.hd .ap__conta { background: rgba(8, 10, 16, 0.9) !important; border-radius: 16px !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.hd .ap__ritmo { border-radius: 10px !important; }
+.hd .ap__data input { border-radius: 8px; }
+.jn-insta__turma { display: flex; align-items: flex-end; gap: 0.25rem; margin-right: clamp(0rem, 6vw, 5rem); }
+.jn-insta .jn-insta__mascote { margin: 0; }
+.jn-insta__gato { width: 5rem; margin-bottom: 0.2rem; }
+@media (max-width: 60rem) { .jn-insta__turma { position: absolute; right: 0.6rem; bottom: 0.5rem; margin: 0; } .jn-insta__gato { width: 3.4rem; } }
+
+/* Celular: a galeria e as duplas em uma coluna (as regras de largura acima valem só no computador), a cena do herói
+   um pouco mais alta e a questão pousando sem cobrir o esqueleto. */
+@media (max-width: 60rem) {
+  .jn-galeria, .jn-dupla, .jn-dupla--fim { grid-template-columns: minmax(0, 1fr); }
+  .jn-heroi--vitrine { grid-template-rows: auto clamp(17rem, 78vw, 22rem) auto; }
+  .jn-heroi--vitrine .hd-palco { top: calc(66cqh - 62.7cqw); }
+  .jn-vitrine__amostra { margin-top: -1rem; }
+}
+@media (max-width: 26rem) {
+  .jn-cristal { font-size: var(--corpo); padding-inline: 1rem; }
+  .jn-heroi h1 { font-size: 1.75rem; }
+}
+@media (max-width: 60rem) { .jn-quadro__gato { display: none; } }
+
+/* A fala do esqueleto no lado livre (CenaDiorama mede e escolhe). */
+.hd-mascote[data-lado] .mascote__balao { max-width: 11.5rem; }
+.hd-mascote[data-lado="cima"] .mascote__balao { left: 50%; right: auto; top: auto; bottom: 100%; transform: translateX(-50%); }
+.hd-mascote[data-lado="cima"] .mascote__balao::after { left: 50%; }
+.hd-mascote[data-lado="esquerda"] .mascote__balao { left: auto; right: 92%; top: 4%; bottom: auto; margin: 0; transform: none; }
+.hd-mascote[data-lado="direita"] .mascote__balao { left: 92%; right: auto; top: 4%; bottom: auto; margin: 0; transform: none; }
+.hd-mascote[data-lado="baixo"] .mascote__balao { left: 50%; right: auto; top: 100%; bottom: auto; margin: 0.35rem 0 0; transform: translateX(-50%); }
+.hd-mascote:is([data-lado="esquerda"], [data-lado="direita"], [data-lado="baixo"]) .mascote__balao::after { display: none; }
+
+/* Quando a página empilha (celular e tablet), a missão e a questão não sobem mais sobre a cena: os pés do esqueleto e o
+   gato ficam à vista. */
+@media (max-width: 60rem) {
+  .jn-missao { margin-top: 0.4rem; }
+  .jn-vitrine__amostra { margin-top: 0.4rem; }
+}
+@media (min-width: 60.01rem) and (max-width: 75rem) { .jn-vitrine__amostra { margin-top: 0.4rem; } }
+@media (min-width: 75.01rem) { .jn-heroi--vitrine .hd-palco { left: 43%; } .jn-heroi--vitrine:has(.ip-amostra--respondida) .hd-palco { left: 36%; } }
+.hd-mascote[data-lado="oculto"] .mascote__balao { visibility: hidden; }
+.hd-gato--fora { visibility: hidden; pointer-events: none; }
+
+/* A saudação ocupa a faixa inteira da cena no celular: ela deixa o toque passar para o gato e a coruja (só os botões
+   e links dela recebem o toque). */
+.jn-saudacao { pointer-events: none; }
+.jn-saudacao :is(a, button, input, select, summary, label) { pointer-events: auto; }
+
+/* Abrigo aprovado: o recorte acompanha a fogueira e os três personagens, sem cortar o pedestal da coruja. */
+@media (max-width: 60rem) {
+  .jn-heroi .hd-palco.hd-palco--abrigo { transform: translate(-62.5%, 0); }
+  .jn-heroi .hd-palco.hd-palco--estacao { transform: translate(-54.791667%, 0); }
+}
+@media (min-width: 75.01rem) {
+  .jn-heroi--vitrine .hd-palco.hd-palco--abrigo { left: calc(100cqw - 21.5rem - 2.75rem - max(20.4cqw, 48.96cqh)); }
+  .jn-heroi--vitrine:has(.ip-amostra--respondida) .hd-palco.hd-palco--abrigo { left: calc(100cqw - 21.5rem - 2.75rem - max(20.4cqw, 48.96cqh)); }
+}
+.jn-destaques { margin-top: 0.25rem; }

@@ -1,0 +1,11 @@
+.v-faixa-medida { margin-top: 5px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; color: var(--v-suave); }
+.v-faixa-medida summary { cursor: pointer; color: var(--v-verdete-tinta); font-weight: 650; }
+.v-faixa-trilho { position: relative; height: 5px; border-radius: 4px; background: #d4dce2; margin: 8px 2px; }
+.v-faixa-trilho i, .v-faixa-trilho b { display: block; position: absolute; border-radius: 4px; }
+.v-faixa-trilho i { inset-block: 0; background: #57bca4; }
+.v-faixa-trilho b { top: -4px; height: 13px; width: 3px; transform: translateX(-50%); background: #132f45; box-shadow: 0 0 0 1px white; }
+.v-cartoes .v-rodape-fontes { grid-column: 1 / -1; margin: 0; font-size: 12px; color: var(--v-suave); }
+.v-campo.v-medida-opcional { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, 6em); }
+.v-medida-opcional > span:last-child { display: flex; align-items: center; border: 1px solid var(--v-traco); border-radius: 10px; padding-right: 6px; background: var(--v-sup); }
+.v-campo.v-medida-opcional input[type=number] { border: 0; width: 100%; min-width: 0; padding: 0 6px; }
+.v-faixa-medida :is(small, strong) { display: block; font-size: inherit; }

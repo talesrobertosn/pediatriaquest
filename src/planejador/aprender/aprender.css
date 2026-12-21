@@ -1,0 +1,45 @@
+.aprender { display: grid; grid-template-columns: 280px 1fr; grid-template-rows: 56px 1fr; height: 100vh; background: var(--fundo); color: var(--texto); }
+.topo-a { grid-column: 1 / 3; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: var(--verdete-noite); border-bottom: 1px solid var(--traco); }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+.marca small { font-weight: 400; color: var(--texto-2); font-size: 14px; margin-left: 6px; }
+.ladrilho { width: 18px; height: 18px; border-radius: 3px; background: conic-gradient(var(--verdete-claro) 0 25%, var(--ouro) 0 50%, var(--verdete-claro) 0 75%, #9fd9cf 0); }
+.selo { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ouro); border: 1px solid var(--ouro); border-radius: 999px; padding: 4px 10px; }
+.trilha { overflow-y: auto; padding: 12px 10px; border-right: 1px solid var(--traco); background: var(--superficie); display: flex; flex-direction: column; gap: 4px; }
+.trilha button { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; text-align: left; background: transparent; color: var(--texto-2); border: 1px solid transparent; border-radius: 8px; padding: 8px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.trilha button:hover { background: var(--superficie-2); color: var(--texto); }
+.trilha button.on { background: var(--superficie-2); color: var(--texto); border-color: var(--verdete-claro); }
+.trilha .num { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--verdete-noite); color: var(--verdete-claro); font-weight: 700; font-size: 12px; }
+.trilha .placar { font-size: 11px; color: var(--acerto); font-variant-numeric: tabular-nums; }
+.licao { overflow-y: auto; padding: 32px clamp(20px, 5vw, 64px) 48px; max-width: 920px; }
+.licao .sobre { color: var(--verdete-claro); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.licao h1 { font-size: 30px; margin: 6px 0 6px; }
+.licao .objetivo { color: var(--ouro); margin: 0 0 18px; font-size: 15px; }
+.corpo p { line-height: 1.65; font-size: 15.5px; color: #dfe5e3; margin: 0 0 12px; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+.cartao { background: var(--superficie); border: 1px solid var(--traco); border-radius: 12px; padding: 14px 16px; }
+.cartao h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); margin: 0 0 8px; }
+.cartao p, .cartao li { font-size: 14px; line-height: 1.55; }
+.cartao ul { margin: 0; padding-left: 18px; }
+.calc p { font-family: ui-monospace, Consolas, monospace; color: var(--ouro); }
+.ir { display: inline-block; margin-top: 6px; color: var(--verdete-claro); text-decoration: none; font-weight: 600; }
+.exercicio { border-color: var(--verdete); }
+.exercicio.certo { border-color: var(--acerto); box-shadow: 0 0 0 1px var(--acerto) inset; }
+.exercicio.errado { border-color: var(--erro); box-shadow: 0 0 0 1px var(--erro) inset; }
+.resp { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.resp input { width: 120px; font-size: 18px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--traco); background: var(--superficie-2); color: var(--texto); font-variant-numeric: tabular-nums; }
+.resp button, .navega button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--traco); background: var(--superficie-2); color: var(--texto); cursor: pointer; }
+.resp button.primario { background: var(--verdete); border-color: var(--verdete-claro); font-weight: 700; }
+.correcao { margin: 10px 0 0; }
+.exercicio.certo .correcao b { color: var(--acerto); } .exercicio.errado .correcao b { color: var(--erro); }
+.fontes { margin-top: 24px; } .fontes h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); }
+.fontes ol { padding-left: 18px; font-size: 13px; color: var(--texto-2); line-height: 1.6; }
+.nota { font-size: 12px; color: var(--texto-2); }
+.navega { display: flex; justify-content: space-between; margin-top: 20px; }
+.navega button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 760px) {
+  .aprender { grid-template-columns: 1fr; grid-template-rows: 56px auto 1fr; }
+  .trilha { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--traco); }
+  .trilha button { grid-template-columns: 24px auto; white-space: nowrap; } .trilha .placar { display: none; }
+  .duas { grid-template-columns: 1fr; } .marca small { display: none; }
+}
+.exercicio .resp.opcoes { display: flex; gap: 10px; } .exercicio .resp.opcoes button { flex: 1; }

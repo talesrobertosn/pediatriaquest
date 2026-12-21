@@ -1,0 +1,55 @@
+{
+  "fabricante": "J&J DePuy Synthes",
+  "nome": "CORAIL AMT 135° colo curto com colar",
+  "tipo": "haste",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3ACORAIL+AND+company_name%3ADEPUY&limit=1000",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "O cadastro UDI identifica a variante e o ângulo. Comprimento e offset em milímetros não publicados nessa fonte. Sem molde de haste.",
+  "fixacao": "não cimentada",
+  "cone": "12/14",
+  "tamanhos": [
+    {
+      "codigo": "L971308",
+      "udi": "10603295455424",
+      "tamanho": "8",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971309",
+      "udi": "10603295455431",
+      "tamanho": "9",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971310",
+      "udi": "10603295455448",
+      "tamanho": "10",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971311",
+      "udi": "10603295478683",
+      "tamanho": "11",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971312",
+      "udi": "10603295478690",
+      "tamanho": "12",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971313",
+      "udi": "10603295478706",
+      "tamanho": "13",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971314",
+      "udi": "10603295478713",
+      "tamanho": "14",
+      "anguloColoDiafiseGraus": 135
+    }
+  ]
+}

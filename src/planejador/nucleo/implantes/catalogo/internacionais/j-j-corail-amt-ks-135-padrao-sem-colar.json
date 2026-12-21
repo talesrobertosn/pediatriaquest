@@ -1,0 +1,79 @@
+{
+  "fabricante": "J&J DePuy Synthes",
+  "nome": "CORAIL AMT KS 135° padrão sem colar",
+  "tipo": "haste",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3ACORAIL+AND+company_name%3ADEPUY&limit=1000",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "O cadastro UDI identifica a variante e o ângulo. Comprimento e offset em milímetros não publicados nessa fonte. Sem molde de haste.",
+  "fixacao": "não cimentada",
+  "cone": "12/14",
+  "tamanhos": [
+    {
+      "codigo": "3L92507",
+      "udi": "10603295168737",
+      "tamanho": "8",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92509",
+      "udi": "10603295168751",
+      "tamanho": "9",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92510",
+      "udi": "10603295168768",
+      "tamanho": "10",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92511",
+      "udi": "10603295168775",
+      "tamanho": "11",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92512",
+      "udi": "10603295168782",
+      "tamanho": "12",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92513",
+      "udi": "10603295168799",
+      "tamanho": "13",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92514",
+      "udi": "10603295168805",
+      "tamanho": "14",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92515",
+      "udi": "10603295168812",
+      "tamanho": "15",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92516",
+      "udi": "10603295168829",
+      "tamanho": "16",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92518",
+      "udi": "10603295168836",
+      "tamanho": "18",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "3L92520",
+      "udi": "10603295168843",
+      "tamanho": "20",
+      "anguloColoDiafiseGraus": 135
+    }
+  ]
+}

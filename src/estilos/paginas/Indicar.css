@@ -1,0 +1,311 @@
+/* Indique e ganhe (09/11/2026; em ouro desde 10/11/2026): o topo é a Câmara do Tesouro, cenário HD-2D com os três
+   bichos em cima do ouro (cada toque, uma fala); o link dourado, o tesouro (dias ganhos e as 12 moedas), os amigos e
+   as regras em folhas do atlas com filete de ouro. Títulos e números na fonte da marca. */
+/* A página inteira é a caverna do tesouro (Tales, 10/11/2026: "tudo coerente, tudo épico"): os blocos trocam o papel
+   claro pelo mesmo vidro escuro com filete de ouro, só redefinindo as cores do site aqui dentro. */
+.ind { --superficie: #17100a; --superficie-2: #241a0f; --traco: rgba(244, 207, 124, 0.22); --traco-forte: rgba(244, 207, 124, 0.42); --texto: #fff6e2; --texto-2: #d9c9a6;
+  --ouro: #e0b862; --ouro-veu: rgba(244, 199, 90, 0.14); --ouro-texto: #f4cf7c; --verdete: #5fd8c0; --verdete-tinta: #8fe6d4; --verdete-veu: rgba(95, 216, 192, 0.14);
+  --borda: 1px solid rgba(244, 207, 124, 0.3); --sombra-folha: 0 22px 44px -26px rgba(0, 0, 0, 0.9); color: var(--texto); }
+.ind::before { content: ""; position: absolute; z-index: 0; left: 50%; top: calc(-1 * var(--e-5)); bottom: 0; width: 100vw; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(60% 34rem at 50% 0, rgba(244, 170, 70, 0.2), transparent 70%), radial-gradient(circle at 1px 1px, rgba(255, 220, 150, 0.05) 1px, transparent 0) 0 0 / 16px 16px, linear-gradient(180deg, #120b06, #0a0705 40%, #0d0906); }
+.ind > :not(.ind-margens, .ind-voador) { position: relative; z-index: 1; }
+.ind :is(.folha, .ind-topo, .ind-vitrine, .ind-fecho, .ind-conta li, .ind-beneficios li, .ind-placar div, .ind-javem li, .ind-amigo__selo) { border-radius: 0; }
+.ind .folha { border: 0; box-shadow: inset 0 0 0 2px rgba(244, 207, 124, 0.28), 0 0 0 3px #1b1208, 0 0 0 5px #7a5710, 0 0 0 8px #1b1208, 8px 8px 0 8px rgba(0, 0, 0, 0.45); }
+.ind .folha { background: radial-gradient(90% 60% at 100% 0, rgba(244, 199, 90, 0.1), transparent 65%), linear-gradient(180deg, #1d1309, #110b06); }
+.ind .folha a:not([class]) { color: #f4cf7c; }
+.ind :is(.botao, .botao--principal) { border-color: rgba(244, 207, 124, 0.5); }
+.ind { position: relative; display: grid; gap: var(--e-5); max-width: 62rem; margin-inline: auto; padding-block: var(--e-3) var(--e-7); }
+
+/* ---------- Topo: a Câmara do Tesouro (cenário HD-2D de scripts/gerar_cena_tesouro.py) ---------- */
+.ind-topo { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(16.5rem, 27vw, 20rem); overflow: hidden;
+  border-radius: var(--mundo-raio); background: #070506; color: #fff6e2;
+  box-shadow: inset 0 0 0 1px rgba(244, 207, 124, 0.45), 0 0 0 1px #1b1208, 0 22px 48px -22px rgba(120, 80, 10, 0.55); }
+.ind-topo__texto { position: relative; z-index: 2; display: grid; align-content: center; gap: var(--e-2); width: min(100%, 33rem); padding: clamp(1.2rem, 3vw, 1.9rem); }
+.ind-topo__selo { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; color: #f4cf7c; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.ind-topo h1 { margin: 0; font-family: var(--fonte-marca); font-size: clamp(1.7rem, 1.1rem + 2.2vw, 2.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
+/* O ouro do título: um brilho que atravessa as letras de tempos em tempos. */
+.ind-topo h1 em { font-style: normal; color: #f4cf7c; background: linear-gradient(100deg, #e0aa45 0%, #f4cf7c 35%, #fff6cf 50%, #f4cf7c 65%, #e0aa45 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: ind-ouro 4.5s ease-in-out infinite; }
+@keyframes ind-ouro { 0%, 55% { background-position: 100% 0; } 100% { background-position: -150% 0; } }
+.ind-topo__texto p:last-child { margin: 0; max-width: 46ch; color: #e9dcc0; line-height: 1.5; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
+
+/* A cena fica presa ao canto direito de baixo, sempre na proporção da pintura (3:1): os bichos usam % dela. */
+.ind-cena { position: absolute; inset: 0; z-index: 0; }
+.ind-cena__arte { position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 3 / 1; min-width: 100%; background: var(--arte) right bottom / cover no-repeat; image-rendering: pixelated; }
+.ind-topo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(7, 5, 6, 0.88) 0%, rgba(7, 5, 6, 0.6) 34%, transparent 58%); }
+.ind-bicho { position: absolute; z-index: 3; display: grid; place-items: end center; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; transition: transform 0.18s ease;
+  filter: sepia(0.28) saturate(1.25) brightness(1.04) drop-shadow(0 0 7px rgba(255, 196, 90, 0.5)); }
+.ind-bicho:hover { transform: translateY(-3px); }
+.ind-bicho:focus-visible, .ind-espada:focus-visible { outline: 2px solid #f4cf7c; outline-offset: 4px; border-radius: 8px; }
+.ind-bicho--gato { left: 81.6%; bottom: 31%; width: 7.6%; }
+.ind-bicho--gato .gato-pixel { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.ind-bicho--coruja { left: 89.6%; bottom: 39%; width: 6.6%; }
+.ind-bicho--coruja .coruja-pixel { width: 100%; height: auto; aspect-ratio: 44 / 32; }
+.ind-espada { position: absolute; z-index: 4; left: 71.3%; top: 24%; width: 4.2%; height: 26%; padding: 0; border: 0; background: none; cursor: pointer; }
+/* Cintilar do ouro por cima da pintura. */
+.ind-cena__cintila i { position: absolute; z-index: 2; width: 3px; height: 3px; background: #fffbe0; box-shadow: 0 0 6px 2px rgba(255, 214, 120, 0.9); opacity: 0; animation: ind-cintila 3.8s var(--d) ease-in-out infinite; }
+@keyframes ind-cintila { 0%, 70%, 100% { opacity: 0; transform: scale(0.4) rotate(0); } 80% { opacity: 1; transform: scale(1.5) rotate(45deg); } }
+/* Chuva de moedas em pixel. */
+.ind-chuva { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.ind-chuva i { position: absolute; left: var(--x); top: -8%; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c0 0 18%, #f4c64a 20% 60%, #a8661a 62%);
+  box-shadow: 0 0 0 2px #3d2804, 0 0 8px rgba(255, 200, 90, 0.7); animation: ind-cai var(--t) var(--d) cubic-bezier(0.4, 0, 0.9, 0.6) both; }
+@keyframes ind-cai { 0% { transform: translateY(0) scaleX(1); opacity: 0; } 10% { opacity: 1; } 50% { transform: translateY(12rem) scaleX(0.2); } 100% { transform: translateY(24rem) scaleX(1); opacity: 0; } }
+.ind-balao { position: absolute; right: 4%; top: 6%; z-index: 5; width: min(46%, 17rem); margin: 0; padding: 0.55rem 0.75rem; cursor: pointer; image-rendering: auto;
+  background: #fbf3df; color: #1b1208; font-size: var(--corpo-menor); font-weight: 650; line-height: 1.4; text-align: center; border-radius: 10px;
+  box-shadow: 0 0 0 2px #1b1208, 0 0 0 4px #e0aa45, 3px 5px 0 4px rgba(0, 0, 0, 0.35); animation: ind-balao 0.25s steps(3); }
+@keyframes ind-balao { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- Folhas ---------- */
+.ind-grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--e-5); }
+.ind-folha { display: grid; align-content: start; gap: var(--e-3); padding: clamp(1.1rem, 3vw, 1.6rem); }
+.ind-folha h2 { margin: 0; font-family: var(--fonte-pixel-titulo); font-size: 1.9rem; font-weight: 400; line-height: 1; letter-spacing: 0.02em; color: #f4cf7c; }
+.ind-folha { position: relative; }
+.ind-folha h2 { display: flex; align-items: center; gap: 0.5rem; }
+.ind-folha h2::before { content: ""; flex: none; width: 9px; height: 9px; transform: rotate(45deg); background: #f4cf7c; box-shadow: 0 0 0 2px #7a5710; }
+/* O bilhete dourado do link. */
+.ind .ind-folha--bilhete { background: radial-gradient(80% 70% at 0 0, rgba(244, 199, 90, 0.2), transparent 65%), linear-gradient(180deg, #24170a, #110b06); border-color: color-mix(in srgb, var(--ouro) 55%, var(--traco)); }
+.ind-folha--bilhete .ind-link { background: var(--superficie); border: 2px dashed color-mix(in srgb, var(--ouro) 70%, var(--traco-forte)); }
+/* O tesouro: dias ganhos em ouro, grande, com as 12 moedas. */
+.ind .ind-folha--ouro { background: radial-gradient(120% 90% at 100% 0%, rgba(244, 199, 90, 0.22), transparent 62%), linear-gradient(180deg, #24170a, #110b06); border-color: color-mix(in srgb, var(--ouro) 55%, var(--traco)); }
+.ind-cofre { display: grid; justify-items: start; gap: 0.1rem; }
+.ind-cofre__rotulo { font-size: var(--meta); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ouro-texto); }
+.ind-cofre__numero { font-family: var(--fonte-marca); font-size: clamp(3rem, 2rem + 4vw, 4.2rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+  color: var(--ouro-texto); background: linear-gradient(180deg, #f7d98a 0%, #e0aa45 45%, #a8741a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(107, 74, 12, 0.35)); }
+.ind-cofre__sub { color: var(--texto-2); font-size: var(--corpo-menor); }
+.ind-moedas { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; max-width: 21rem; }
+.ind-moedas i { aspect-ratio: 1; border-radius: 50%; background: var(--superficie-2); box-shadow: inset 0 0 0 2px var(--traco-forte); }
+.ind-moedas .ind-moedas--cheia { background: radial-gradient(circle at 35% 30%, #fff6c0 0 16%, #f4c64a 18% 58%, #c8861e 60%); box-shadow: inset 0 0 0 2px #7a5710, 0 0 8px rgba(244, 199, 90, 0.7); animation: ind-moeda-entra 0.5s var(--d) cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes ind-moeda-entra { from { transform: translateY(-10px) scale(0.3); opacity: 0; } }
+.ind-moedinha { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.3em; border-radius: 50%; vertical-align: -0.02em; background: radial-gradient(circle at 35% 30%, #fff6c0 0 16%, #f4c64a 18% 58%, #c8861e 60%); box-shadow: 0 0 0 1.5px #7a5710; }
+.ind-moeda { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; font-family: var(--fonte-marca); font-weight: 800; color: #3d2804;
+  background: radial-gradient(circle at 35% 28%, #fff6c0 0 14%, #f4c64a 16% 62%, #c8861e 64%); box-shadow: inset 0 0 0 2px #7a5710, 0 2px 0 #7a5710, 0 0 10px rgba(244, 199, 90, 0.45); }
+.ind-link { padding: 0.75rem 0.9rem; border-radius: var(--raio-controle); background: var(--superficie-2); border: 1px dashed var(--traco-forte); overflow-wrap: anywhere; }
+.ind-link code { font-size: 0.95rem; }
+.ind-nota { margin: 0; }
+
+.ind-placar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0; }
+.ind-placar div { padding: 0.75rem 0.85rem; border-radius: var(--raio-controle); background: var(--superficie-2); border: 1px solid var(--traco); }
+.ind-placar dt { font-size: var(--meta); font-weight: 700; color: var(--texto-2); }
+.ind-placar dd { margin: 0.15rem 0 0; font-family: var(--fonte-marca); font-weight: 800; font-size: 1.9rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--texto); font-variant-numeric: tabular-nums; }
+.ind-placar__ouro { background: var(--ouro-veu) !important; border-color: color-mix(in srgb, var(--ouro) 55%, transparent) !important; }
+.ind-placar__ouro dd { color: var(--ouro-texto); }
+.ind-limite { display: grid; gap: 0.35rem; }
+.ind-limite__trilho { height: 8px; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--traco); overflow: hidden; }
+.ind-limite__trilho i { display: block; height: 100%; background: var(--verdete); border-radius: inherit; transition: width 0.6s ease; }
+.ind-limite small { color: var(--texto-2); font-size: var(--meta); }
+.ind-ate { display: flex; align-items: center; gap: 0.4rem; margin: 0; color: var(--verdete-tinta); font-weight: 650; }
+
+/* ---------- Amigos ---------- */
+.ind-amigos { display: grid; margin: 0; padding: 0; list-style: none; }
+.ind-amigo { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; gap: 0.85rem; padding: 0.8rem 0; border-top: 1px solid var(--traco); }
+.ind-amigo:first-child { border-top: 0; padding-top: 0.2rem; }
+.ind-amigo__inicial { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--verdete-veu); color: var(--verdete-tinta); font-family: var(--fonte-marca); font-weight: 800; font-size: 1.1rem; }
+.ind-amigo--confirmado .ind-amigo__inicial { background: var(--ouro-veu); color: var(--ouro-texto); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ouro) 60%, transparent); }
+.ind-amigo__texto { display: grid; gap: 0.15rem; min-width: 0; }
+.ind-amigo__texto strong { font-size: 1rem; }
+.ind-amigo__texto small { color: var(--texto-2); font-size: var(--meta); }
+.ind-amigo__barra { display: block; width: min(100%, 14rem); height: 6px; margin-top: 0.2rem; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--traco); overflow: hidden; }
+.ind-amigo__barra i { display: block; height: 100%; background: var(--verdete); }
+.ind-amigo__selo { padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--superficie-2); color: var(--texto-2); font-size: var(--meta); font-weight: 750; white-space: nowrap; border: 1px solid var(--traco); }
+.ind-amigo__selo--ok { background: var(--ouro-veu); color: var(--ouro-texto); border-color: color-mix(in srgb, var(--ouro) 55%, transparent); }
+.ind-vazio { display: flex; align-items: center; gap: 1rem; padding: 0.4rem 0; }
+.ind-vazio__gato { flex: none; width: 96px; height: 72px; }
+.ind-vazio p { margin: 0; color: var(--texto-2); line-height: 1.5; }
+.ind-vazio strong { color: var(--texto); }
+
+/* ---------- Como funciona ---------- */
+.ind-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+.ind-passos li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.85rem; align-items: start; }
+.ind-passos strong { display: block; }
+.ind-passos span:not(.ind-moeda) { display: block; color: var(--texto-2); font-size: var(--corpo-menor); line-height: 1.45; }
+
+
+/* ---------- O dragão que quebra a quarta parede (DragaoViajante): uma camada por cima da página ---------- */
+/* A âncora é o ponto dos pés; o quadro (224 x 112, pés em 104, corpo em 73% da largura, a esquerda é do fogo) se
+   arruma em volta. O toque pega só o corpo, para o espaço vazio do fogo não cobrir os botões da página. */
+.ind-ninho { position: absolute; left: 72.5%; bottom: 17%; width: 1px; height: 1px; }
+.ind-voador { --w: 350px; position: absolute; left: 0; top: 0; z-index: 6; width: 0; height: 0; pointer-events: none; transition: transform var(--voo, 0s) cubic-bezier(0.45, 0.05, 0.4, 1); will-change: transform; }
+.ind-voador__arco { position: absolute; left: 0; top: 0; display: block; }
+.ind-voador--voando .ind-voador__arco { animation: ind-arco var(--voo, 1.6s) ease-in-out both; }
+@keyframes ind-arco { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(-110px) scale(1.14); } 100% { transform: translateY(0) scale(1); } }
+.ind-voador__corpo { position: absolute; left: calc(var(--w) * -0.732); top: calc(var(--w) * -0.464); display: block; width: var(--w); line-height: 0;
+  filter: drop-shadow(0 10px 6px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(255, 150, 50, 0.5)); }
+.ind-voador--voando .ind-voador__corpo { filter: drop-shadow(0 26px 10px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 14px rgba(255, 150, 50, 0.55)); }
+.ind-voador--virado .ind-voador__corpo { left: calc(var(--w) * -0.268); transform: scaleX(-1); }
+.ind-voador__corpo .dragao-pixel { display: block; width: 100%; }
+.ind-voador__toque { position: absolute; left: 47%; right: 3%; top: 14%; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.ind-voador--voando .ind-voador__toque { pointer-events: none; }
+.ind-voador__toque:focus-visible { outline: 2px solid #f4cf7c; outline-offset: 2px; }
+.ind-voador__fala { position: absolute; left: 0; bottom: calc(var(--w) * 0.47); width: 15rem; margin: 0 0 0 -7.5rem; padding: 0.55rem 0.75rem; pointer-events: auto; cursor: pointer;
+  background: #fbf3df; color: #1b1208; font-size: var(--corpo-menor); font-weight: 650; line-height: 1.4; text-align: center;
+  box-shadow: 0 0 0 3px #1b1208, 0 0 0 6px #e0aa45, 4px 4px 0 6px rgba(0, 0, 0, 0.45); animation: ind-balao 0.25s steps(3); }
+@media (max-width: 43.75rem) { .ind-voador { --w: 210px; } .ind-voador__fala { width: 12rem; margin-left: -6rem; } }
+
+/* ---------- Os botões em pixel art: cor chapada, borda dura e sombra em degrau (sem degradê nem brilho) ---------- */
+.ind-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
+.ind-pixel { --face: #f4c64a; --luz: #fff0b0; --fundo: #b87a14; --tinta: #2a1a04; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 46px; padding: 0.5rem 1.15rem; border: 0; border-radius: 0;
+  font-family: var(--fonte-pixel-titulo); font-size: 1.5rem; font-weight: 400; line-height: 1; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; white-space: nowrap; color: var(--tinta) !important; background: var(--face);
+  box-shadow: inset 3px 3px 0 var(--luz), inset -3px -3px 0 var(--fundo), 0 0 0 3px #1b1208, 4px 4px 0 3px rgba(0, 0, 0, 0.55); transition: transform 0.08s steps(2), box-shadow 0.08s steps(2); }
+.ind-pixel:hover { --face: #ffd45e; transform: translate(-1px, -1px); box-shadow: inset 3px 3px 0 var(--luz), inset -3px -3px 0 var(--fundo), 0 0 0 3px #1b1208, 5px 5px 0 3px rgba(0, 0, 0, 0.55); }
+.ind-pixel:active { transform: translate(3px, 3px); box-shadow: inset 3px 3px 0 var(--fundo), inset -3px -3px 0 var(--luz), 0 0 0 3px #1b1208, 1px 1px 0 3px rgba(0, 0, 0, 0.55); }
+.ind-pixel:focus-visible { outline: 3px solid #fff6e2; outline-offset: 5px; }
+.ind-pixel--verde { --face: #1fa855; --luz: #5fe08f; --fundo: #0f6a34; --tinta: #ffffff; }
+.ind-pixel--verde:hover { --face: #25bd60; }
+.ind-pixel--fantasma { --face: #241a0f; --luz: #4a3620; --fundo: #120b05; --tinta: #f4cf7c; }
+.ind-pixel--fantasma:hover { --face: #32240f; }
+.ind-pixel--largo { width: 100%; }
+.ind-acoes--grande { margin-top: 0.6rem; }
+.ind-acoes--grande .ind-pixel { min-height: 52px; font-size: 1.65rem; padding-inline: 1.1rem; }
+.ind .botao { border-radius: 0; }
+
+/* ---------- Seu link: o passe dourado (bilhete em pixel art, com picote e o visor do link) ---------- */
+.ind-bilhete { position: relative; display: grid; align-content: start; gap: var(--e-3); padding: clamp(1.1rem, 3vw, 1.6rem); color: #2a1a04;
+  background: repeating-linear-gradient(0deg, transparent 0 6px, rgba(122, 87, 16, 0.07) 6px 7px), #f6d98a;
+  box-shadow: inset 4px 4px 0 #fff3c4, inset -4px -4px 0 #c8962e, 0 0 0 3px #1b1208, 0 0 0 6px #e0aa45, 0 0 0 9px #1b1208, 8px 8px 0 9px rgba(0, 0, 0, 0.5); }
+/* o picote: uma fileira de furos entre o cabeçalho e o corpo */
+.ind-bilhete__cabeca { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.85rem; padding-bottom: var(--e-3); border-bottom: 4px dotted #7a5710; }
+.ind-bilhete__cabeca img { image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(42, 26, 4, 0.35)); }
+.ind-bilhete__selo { margin: 0; font-family: var(--fonte-marca); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5710; }
+.ind-bilhete h2 { margin: 0; font-family: var(--fonte-pixel-titulo); font-size: clamp(2rem, 1.4rem + 2vw, 2.7rem); font-weight: 400; line-height: 0.9; letter-spacing: 0.01em; color: #2a1a04; }
+.ind-bilhete__vale { display: grid; justify-items: center; padding: 0.3rem 0.6rem 0.4rem; font-family: var(--fonte-marca); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.1; color: #f6d98a; background: #7a1a20;
+  box-shadow: inset 2px 2px 0 #b0343a, inset -2px -2px 0 #4a0c12, 0 0 0 3px #1b1208; transform: rotate(4deg); }
+.ind-bilhete__vale b { font-family: var(--fonte-pixel-titulo); font-size: 2.2rem; font-weight: 400; line-height: 0.85; color: #fff6e2; }
+.ind-bilhete__texto { margin: 0; color: #4a3410; line-height: 1.45; }
+.ind-visor { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 0; background: #17100a; box-shadow: inset 3px 3px 0 #000, inset -3px -3px 0 #3a2a12, 0 0 0 3px #1b1208; }
+.ind-visor code { display: flex; align-items: center; min-width: 0; padding: 0.7rem 0.85rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.98rem; font-weight: 700; color: #ffe27a; overflow-wrap: anywhere; text-shadow: 0 0 8px rgba(255, 210, 90, 0.55); }
+.ind-visor .ind-pixel { box-shadow: inset 3px 3px 0 var(--luz), inset -3px -3px 0 var(--fundo), -3px 0 0 #1b1208; }
+.ind-visor .ind-pixel:hover, .ind-visor .ind-pixel:active { transform: none; }
+.ind-bilhete .ind-previa summary { cursor: pointer; color: #5a4010; font-size: var(--corpo-menor); font-weight: 750; }
+.ind-bilhete .ind-previa p { margin: 0.6rem 0 0; padding: 0.75rem 0.9rem; background: #e7f6e0; color: #17301c; box-shadow: 0 0 0 3px #1b1208; font-size: var(--corpo-menor); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+
+/* ---------- A conta: 1, 4 e 12 amigos ---------- */
+.ind-conta { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--e-3) + 22px); }
+.ind-conta li { position: relative; display: grid; justify-items: center; gap: 0.1rem; padding: 1rem 0.6rem 0.9rem; text-align: center; border-radius: var(--mundo-raio, 14px); color: #fff6e2;
+  background: radial-gradient(90% 120% at 50% 0%, rgba(244, 199, 90, 0.28), transparent 62%), linear-gradient(180deg, #24170a, #120b05); box-shadow: inset 0 0 0 1px rgba(244, 207, 124, 0.5), 0 10px 22px -14px rgba(120, 80, 10, 0.7); }
+.ind-conta li:last-child { box-shadow: inset 0 0 0 2px #f4cf7c, 0 0 26px -4px rgba(244, 199, 90, 0.65); }
+.ind-conta__amigos { color: #f4cf7c; font-size: var(--meta); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.ind-conta strong { font-family: var(--fonte-marca); font-size: clamp(2rem, 1.3rem + 3vw, 3.1rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff3c4 0%, #f4c64a 50%, #c8861e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.ind-conta strong small { font-size: 0.42em; letter-spacing: 0; }
+.ind-conta__nota { color: #d9c9a6; font-size: var(--corpo-menor); }
+
+/* ---------- A vitrine: o que os 7 dias liberam ---------- */
+.ind-vitrine { display: grid; gap: var(--e-4); padding: clamp(1.2rem, 3vw, 1.9rem); border-radius: var(--mundo-raio, 14px); color: #fff6e2;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(244, 199, 90, 0.2), transparent 70%), radial-gradient(circle at 1px 1px, rgba(255, 220, 150, 0.07) 1px, transparent 0) 0 0 / 14px 14px, linear-gradient(180deg, #1d1309, #0c0805);
+  box-shadow: inset 0 0 0 1px rgba(244, 207, 124, 0.45), 0 22px 48px -26px rgba(120, 80, 10, 0.6); }
+.ind-vitrine__cabeca { display: grid; gap: 0.4rem; justify-items: center; text-align: center; }
+.ind-sobre { margin: 0; color: #f4cf7c; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.ind-vitrine h2 { margin: 0; max-width: 24ch; font-family: var(--fonte-marca); font-size: clamp(1.45rem, 1rem + 1.8vw, 2.1rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+.ind-vitrine h2 em { font-style: normal; color: #f4cf7c; }
+.ind-vitrine__cabeca > p:last-child { margin: 0; max-width: 52ch; color: #d9c9a6; line-height: 1.5; }
+.ind-beneficios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; }
+.ind-beneficios li { position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 0.95rem 0.9rem 1rem; border-radius: 12px; background: linear-gradient(180deg, rgba(255, 236, 190, 0.09), rgba(255, 236, 190, 0.03)); box-shadow: inset 0 0 0 1px rgba(244, 207, 124, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; }
+.ind-beneficios li:hover { transform: translateY(-3px); background: linear-gradient(180deg, rgba(255, 236, 190, 0.16), rgba(255, 236, 190, 0.05)); box-shadow: inset 0 0 0 1.5px #f4cf7c, 0 12px 24px -14px rgba(244, 199, 90, 0.7); }
+.ind-beneficios img { image-rendering: pixelated; filter: drop-shadow(0 0 8px rgba(255, 200, 90, 0.45)) drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.4)); }
+.ind-beneficios strong { display: block; margin-bottom: 0.2rem; font-family: var(--fonte-marca); font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; color: #fff6e2; }
+.ind-beneficios span { display: block; color: #d9c9a6; font-size: var(--corpo-menor); line-height: 1.42; }
+.ind-javem { display: grid; gap: 0.6rem; padding-top: var(--e-3); border-top: 1px dashed rgba(244, 207, 124, 0.35); }
+.ind-javem p { margin: 0; color: #d9c9a6; font-size: var(--corpo-menor); }
+.ind-javem p strong { color: #fff6e2; }
+.ind-javem ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.ind-javem li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem 0.3rem 0.45rem; border-radius: 999px; background: rgba(255, 236, 190, 0.08); box-shadow: inset 0 0 0 1px rgba(244, 207, 124, 0.3); font-size: var(--corpo-menor); font-weight: 650; }
+.ind-javem img { image-rendering: pixelated; }
+
+/* ---------- O fecho: o dragão dorme no ouro até o link sair ---------- */
+.ind-fecho { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1.2rem; padding: clamp(1rem, 2.6vw, 1.5rem); border-radius: var(--mundo-raio, 14px); color: #fff6e2;
+  background: radial-gradient(60% 140% at 0% 100%, rgba(255, 150, 40, 0.3), transparent 65%), linear-gradient(120deg, #2a1608, #120b05 70%); box-shadow: inset 0 0 0 1px rgba(244, 207, 124, 0.5), 0 0 30px -10px rgba(244, 160, 60, 0.6); }
+.ind-fecho h2 { margin: 0 0 0.25rem; font-family: var(--fonte-marca); font-size: clamp(1.2rem, 0.9rem + 1.2vw, 1.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.ind-fecho p { margin: 0; color: #d9c9a6; font-size: var(--corpo-menor); line-height: 1.45; max-width: 44ch; }
+
+/* ---------- As margens: um pilar de pedra lavrada de cada lado (só em telas com margem sobrando) ---------- */
+/* Três peças de scripts/gerar_arte_indicar.py: o capitel com a arandela (a chama é a folha do fogo, na mesma escala de
+   pixel), o fuste que se repete até o chão em qualquer altura de tela e a base com o tesouro derramado. */
+.ind-margens { display: none; }
+@media (min-width: 80rem) {
+  .ind-margens { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .ind-margem { position: absolute; top: calc(-1 * var(--e-3)); bottom: 0; width: calc((100vw - 100%) / 2); }
+  .ind-margem--esq { right: 100%; }
+  .ind-margem--dir { left: 100%; }
+  .ind-margem__ar { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+  .ind-pilar { position: absolute; top: 0; bottom: 0; left: 50%; width: min(88%, 264px); margin-left: calc(min(88%, 264px) / -2); display: flex; flex-direction: column; filter: drop-shadow(0 0 22px rgba(0, 0, 0, 0.8)); }
+  .ind-margem--dir .ind-pilar { transform: scaleX(-1); }
+  .ind-pilar img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .ind-pilar__topo { position: relative; flex: none; display: block; }
+  .ind-pilar__fuste { flex: 1 1 auto; min-height: 0; background: var(--fuste) top center / 100% auto repeat-y; image-rendering: pixelated; }
+  .ind-pilar__base { flex: none; }
+  /* a chama no cesto da arandela (a borda do cesto fica a 44% da altura do capitel) e a luz dela na pedra */
+  .ind-pilar__chama { position: absolute; left: 50%; bottom: 55.4%; width: 30.3%; aspect-ratio: 40 / 48; margin-left: -15.15%; image-rendering: pixelated;
+    background: var(--sprite-fogo) 0 calc(4 / 7 * 100%) / 600% 800% no-repeat; animation: ind-chama 0.72s steps(6) infinite; }
+  .ind-margem--dir .ind-pilar__chama { animation-delay: -0.31s; }
+  @keyframes ind-chama { to { background-position-x: 120%; } }
+  .ind-pilar__luz { position: absolute; left: 50%; top: 36%; width: 240%; aspect-ratio: 1; margin: -120% 0 0 -120%; mix-blend-mode: screen; background: radial-gradient(closest-side, rgba(255, 170, 70, 0.32), rgba(255, 110, 30, 0.1) 50%, transparent); animation: ind-tocha-luz 1.9s ease-in-out infinite alternate; }
+  @keyframes ind-tocha-luz { from { opacity: 0.65; transform: scale(0.95); } to { opacity: 1; transform: scale(1.05); } }
+  .ind-margem b { position: absolute; left: var(--x); bottom: 14%; width: 8px; height: 8px; opacity: 0; background: #f4c64a; box-shadow: inset 2px 2px 0 #fff6c0, inset -2px -2px 0 #a8661a, 0 0 0 2px #3d2804;
+    animation: ind-sobe var(--t) var(--d) linear infinite; }
+  @keyframes ind-sobe { 0% { transform: translateY(0) scaleX(1); opacity: 0; } 8% { opacity: 0.9; } 50% { transform: translateY(-34vh) scaleX(0.15); } 92% { opacity: 0.5; } 100% { transform: translateY(-68vh) scaleX(1); opacity: 0; } }
+}
+
+/* ---------- A parede da caverna no fundo e a moldura de ouro lavrado em todos os blocos ---------- */
+.ind::before { background: radial-gradient(70% 36rem at 50% 0, rgba(255, 170, 70, 0.22), transparent 70%), linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.55)), var(--parede) 0 0 / 312px 216px repeat, #0b0705; image-rendering: pixelated; }
+.ind .folha, .ind .ind-topo, .ind .ind-vitrine, .ind .ind-fecho, .ind .ind-conta li { border: 1px solid transparent; border-image: var(--moldura) 16 / 32px / 10px round; image-rendering: auto; box-shadow: 10px 10px 0 10px rgba(0, 0, 0, 0.5) !important; }
+.ind .ind-conta li { border-image-width: 32px; }
+.ind .ind-folha, .ind .ind-vitrine, .ind .ind-fecho { padding: clamp(1.6rem, 3.4vw, 2.1rem); }
+.ind .ind-conta li { padding: 1.5rem 0.9rem 1.3rem; }
+.ind .ind-topo__texto { padding: clamp(1.7rem, 3.4vw, 2.3rem); }
+.ind .ind-moedas i { background: var(--moedas) 100% 0 / 200% 100% no-repeat; image-rendering: pixelated; box-shadow: none; }
+.ind .ind-moedas .ind-moedas--cheia { background-position: 0 0; box-shadow: none; filter: drop-shadow(0 0 5px rgba(244, 199, 90, 0.8)); }
+
+/* ---------- A moldura em pixel dos blocos escuros e os títulos na fonte de jogo ---------- */
+.ind .ind-conta li:last-child { background: radial-gradient(90% 120% at 50% 0%, rgba(244, 199, 90, 0.5), transparent 62%), linear-gradient(180deg, #3a260c, #1a1006); }
+.ind .ind-beneficios li { box-shadow: inset 0 0 0 2px rgba(244, 207, 124, 0.3); }
+.ind .ind-beneficios li:hover { box-shadow: inset 0 0 0 3px #f4cf7c; }
+.ind .ind-topo h1, .ind .ind-vitrine h2, .ind .ind-fecho h2 { font-family: var(--fonte-pixel-titulo); font-weight: 400; letter-spacing: 0.01em; line-height: 0.95; }
+.ind .ind-topo h1 { font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.1rem); }
+.ind .ind-acoes { flex-wrap: nowrap; }
+/* No topo, "Mais opções" só no celular: no computador a fileira invadia a pintura e o ninho do dragão. */
+@media (min-width: 52.01rem) { .ind-topo .ind-pixel--fantasma { display: none; } }
+@media (max-width: 34rem) { .ind .ind-acoes { flex-wrap: wrap; } }
+.ind .ind-vitrine h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 2.9rem); }
+.ind .ind-fecho h2 { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.3rem); }
+.ind .ind-conta strong, .ind .ind-cofre__numero { font-family: var(--fonte-pixel-titulo); font-weight: 400; letter-spacing: 0; }
+.ind .ind-beneficios strong { font-family: var(--fonte-pixel-titulo); font-size: 1.55rem; font-weight: 400; line-height: 1; letter-spacing: 0.02em; color: #f4cf7c; }
+.ind .ind-moedas i, .ind .ind-moeda, .ind .ind-moedinha, .ind .ind-amigo__inicial, .ind .ind-regras li::before { border-radius: 0; }
+.ind .ind-grade { gap: calc(var(--e-5) + 22px); }
+.ind { gap: calc(var(--e-5) + 22px); }
+
+/* ---------- Regras de uso ---------- */
+.ind-regras__abre { margin: 0; color: var(--texto-2); line-height: 1.5; }
+.ind-regras { counter-reset: regra; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.4rem; }
+.ind-regras li { counter-increment: regra; position: relative; padding: 0.15rem 0 0.15rem 2.3rem; color: var(--texto-2); font-size: var(--corpo-menor); line-height: 1.5; }
+.ind-regras li::before { content: counter(regra); position: absolute; left: 0; top: 0.15rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; font-family: var(--fonte-marca); font-size: 0.82rem; font-weight: 800; color: #f4cf7c; box-shadow: inset 0 0 0 1.5px rgba(244, 207, 124, 0.6); }
+.ind-regras strong { color: var(--texto); }
+@media (max-width: 52rem) { .ind-regras { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) { .ind-pilar__chama, .ind-pilar__luz, .ind-voador__arco { animation: none !important; } .ind-voador { transition: none; } .ind-margem b { display: none; } .ind-topo h1 em, .ind-cena__cintila i, .ind-balao, .ind-moedas .ind-moedas--cheia { animation: none; } .ind-chuva { display: none; } .ind-bicho { transition: none; } }
+@media (max-width: 64rem) { .ind-beneficios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 52rem) {
+  .ind-grade { grid-template-columns: minmax(0, 1fr); }
+  .ind-fecho { grid-template-columns: minmax(0, 1fr); }
+  /* No celular a cena vai para cima (a metade direita da pintura) e o texto fica embaixo, no escuro. */
+  .ind-topo { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .ind-cena { order: -1; flex: none; }
+  .ind-cena { position: relative; inset: auto; height: 13.5rem; overflow: hidden; }
+  .ind-cena__arte { min-width: 0; background-image: var(--arte-960); }
+  .ind-topo::after { background: linear-gradient(180deg, transparent 0, transparent 9.5rem, #070506 13.5rem); }
+  .ind-topo__texto { width: auto; padding-top: 0.4rem; }
+  .ind-balao { width: min(70%, 16rem); }
+}
+@media (max-width: 34rem) {
+  .ind-beneficios { grid-template-columns: minmax(0, 1fr); }
+  .ind-beneficios li { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.85rem; }
+  .ind-conta { gap: 0.4rem; }
+  .ind-conta li { padding: 0.75rem 0.3rem; }
+  .ind-conta__nota { font-size: var(--meta); }
+  .ind-fecho { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .ind-placar { gap: 0.4rem; }
+  .ind-placar div { padding: 0.6rem 0.55rem; }
+  .ind-placar dd { font-size: 1.5rem; }
+  .ind-acoes > * { flex: 1 1 100%; }
+}

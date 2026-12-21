@@ -1,0 +1,173 @@
+/* Ultrassom, a página de entrada (#/ultrassom, 04/12/2026). No padrão do Desempenho (Desempenho.css, raiz .dpg):
+   a mesma paleta, os mesmos cartões, rótulos e botões. O que é próprio daqui (prefixo ush-): o topo como uma sala de
+   exame escura com o simulador na tela, os quadros escuros dos prints (o monitor do aparelho) e a grade de regiões. */
+
+.ush { --ush-sala: #0b1a1c; --ush-sala-2: #12292b; --ush-moldura: #06100f; }
+/* Uma coluna só, sem menu lateral (Tales, 04/12/2026): o conteúdo ocupa a largura toda da página. */
+.dpg.ush { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Topo ---------- */
+.ush-topo__cena {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 3vw, 2.25rem);
+  background:
+    radial-gradient(120% 90% at 85% 20%, rgba(63, 191, 174, 0.22), transparent 60%),
+    radial-gradient(70% 70% at 0% 100%, rgba(244, 207, 124, 0.08), transparent 70%),
+    linear-gradient(160deg, var(--ush-sala-2), var(--ush-sala));
+}
+/* As ondas do feixe, bem de leve, no canto (só decoração). */
+.ush-topo__cena::before {
+  content: ""; position: absolute; inset: auto auto -40% -12%; z-index: -1; width: 70%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 0%, transparent 0 22px, rgba(255, 255, 255, 0.045) 22px 23px);
+  mask-image: linear-gradient(180deg, #000 10%, transparent 75%);
+}
+.ush-topo__titulo { display: grid; justify-items: start; gap: 0.7rem; min-width: 0; }
+.ush-topo__titulo h1 { margin: 0; color: #ffffff; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.2rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.035em; }
+.ush-topo__titulo > p:last-child { margin: 0; color: rgba(255, 255, 255, 0.8); font-size: clamp(1rem, 0.95rem + 0.3vw, 1.12rem); line-height: 1.55; max-width: 36ch; text-wrap: pretty; }
+.ush-topo__titulo .dp-rotulo { padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(63, 191, 174, 0.18); color: #9fe3d2; }
+
+/* O print do simulador num monitor: moldura escura, um filete claro e a luz verde da sala por trás. */
+.ush-monitor {
+  margin: 0; min-width: 0; padding: clamp(6px, 0.8vw, 10px); border-radius: 18px;
+  background: linear-gradient(180deg, #1d3133, var(--ush-moldura));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -20px rgba(0, 0, 0, 0.7), 0 0 80px -10px rgba(63, 191, 174, 0.35);
+  transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transform-origin: 30% 50%;
+}
+.ush-monitor img { display: block; width: 100%; height: auto; border-radius: 11px; }
+
+.ush-topo__painel { grid-template-columns: minmax(0, 1fr); }
+.ush .dp-mensagem { max-width: 62ch; }
+.ush-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.ush-acoes__nota { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; color: var(--dp-ardosia-2); font-size: var(--meta); font-weight: 700; }
+.ush-numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem); border-bottom: 0; }
+.ush-numeros .dp-numero:first-child { padding-left: 0; }
+.ush-numeros .dp-numero dd > b { color: var(--dp-verde-forte); }
+
+/* ---------- Quadros dos prints (o monitor do aparelho) ---------- */
+.ush-quadro { margin: 0; overflow: hidden; border-radius: 14px; background: var(--ush-moldura); padding: 5px; box-shadow: 0 0 0 1px var(--dp-linha), var(--dp-sombra); }
+.ush-quadro img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+/* ---------- Como funciona ---------- */
+.ush-passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-4); }
+.ush-passo { display: grid; align-content: start; gap: var(--e-4); padding: var(--e-3) var(--e-3) var(--e-5); border-radius: var(--raio-cartao); background: var(--dp-papel); border: 1px solid var(--dp-linha); box-shadow: var(--dp-sombra); }
+.ush-passo .ush-quadro { aspect-ratio: 1 / 0.86; }
+.ush-passo .ush-quadro img { height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ush-passo__texto { display: grid; gap: 0.35rem; padding: 0 var(--e-2); }
+.ush-passo__numero { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: var(--dp-verde); color: #ffffff; font-family: var(--fonte-marca); font-weight: 800; }
+:root[data-tema="escuro"] .ush-passo__numero { color: #062521; }
+.ush-passo h3 { margin: 0.2rem 0 0; font-size: 1.2rem; }
+.ush-passo p { margin: 0; color: var(--dp-ardosia-2); text-wrap: pretty; }
+.ush-passo p b, .ush-recurso p b, .ush-extras b { color: var(--dp-ardosia); }
+
+/* ---------- Regiões ---------- */
+.ush-grupo { display: grid; gap: var(--e-3); }
+.ush-grupo + .ush-grupo { margin-top: var(--e-4); }
+.ush-grupo__titulo { margin: 0; display: flex; align-items: center; gap: 0.6rem; color: var(--dp-ardosia); font-size: 1.05rem; font-weight: 800; }
+.ush-grupo__titulo::after { content: ""; flex: 1; height: 1px; background: var(--dp-linha); }
+.ush-regioes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: var(--e-4); }
+.ush-regioes > li { display: flex; min-width: 0; }
+.ush-regiao {
+  flex: 1; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--raio-cartao);
+  background: var(--dp-papel); border: 1px solid var(--dp-linha); box-shadow: var(--dp-sombra); color: inherit; text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.ush-regiao:hover { border-color: color-mix(in srgb, var(--dp-verde) 55%, var(--dp-linha)); box-shadow: 0 2px 4px rgba(36, 59, 71, 0.08), 0 16px 32px -12px rgba(0, 128, 111, 0.28); transform: translateY(-2px); text-decoration: none; }
+.ush-regiao__imagem { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ush-moldura); }
+.ush-regiao__imagem img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 0.3s ease; }
+.ush-regiao:hover .ush-regiao__imagem img { transform: scale(1.04); }
+.ush-regiao__corpo { display: grid; align-content: start; gap: 0.45rem; padding: var(--e-3) var(--e-4) var(--e-4); }
+.ush-regiao__topo { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.ush-regiao__topo strong { color: var(--dp-ardosia); font-family: var(--fonte-marca); font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+.ush-regiao__texto { color: var(--dp-ardosia-2); font-size: var(--corpo-menor); line-height: 1.45; }
+.ush-regiao__extras { color: var(--dp-verde-forte); font-size: var(--meta); font-weight: 700; }
+.ush-regiao__abrir { justify-self: start; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.25rem; min-height: 36px; padding: 0 0.85rem; border-radius: var(--raio-controle); border: 1.5px solid var(--dp-verde); color: var(--dp-verde-forte); font-weight: 750; font-size: 0.88rem; }
+.ush-regiao:hover .ush-regiao__abrir { background: var(--dp-verde); color: #ffffff; }
+:root[data-tema="escuro"] .ush-regiao:hover .ush-regiao__abrir { color: #062521; }
+
+/* ---------- O que treinar ---------- */
+.ush-recursos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4); }
+.ush-recurso { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: var(--e-4); padding: var(--e-3); border-radius: var(--raio-cartao); background: var(--dp-papel); border: 1px solid var(--dp-linha); box-shadow: var(--dp-sombra); }
+.ush-recurso .ush-quadro { aspect-ratio: 1; }
+.ush-recurso .ush-quadro img { height: 100%; object-fit: cover; }
+.ush-recurso h3 { margin: 0.3rem 0 0.35rem; font-size: 1.15rem; }
+.ush-recurso p:not(.dp-rotulo) { margin: 0; color: var(--dp-ardosia-2); font-size: var(--corpo-menor); text-wrap: pretty; }
+.ush-extras { list-style: none; margin: var(--e-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-4); }
+.ush-extras li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem; align-items: start; padding: var(--e-4); border-radius: var(--raio-cartao); background: var(--dp-ardosia-veu); }
+.ush-extras svg { color: var(--dp-verde); margin-top: 2px; }
+.ush-extras h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.ush-extras p { margin: 0; color: var(--dp-ardosia-2); font-size: var(--corpo-menor); line-height: 1.45; }
+
+/* ---------- Como mexer ---------- */
+.ush-tabela-caixa { padding: 0; overflow-x: auto; }
+.ush-tabela { width: 100%; border-collapse: collapse; font-size: var(--corpo-menor); }
+.ush-tabela th, .ush-tabela td { padding: 0.75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--dp-linha); }
+.ush-tabela tbody tr:last-child > * { border-bottom: 0; }
+.ush-tabela thead th { color: var(--dp-ardosia-2); font-size: var(--meta); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: var(--dp-ardosia-veu); }
+.ush-tabela tbody th { color: var(--dp-ardosia); font-weight: 800; white-space: nowrap; }
+.ush-tabela td { color: var(--dp-ardosia-2); }
+.ush kbd { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.6rem; padding: 0 0.35rem; border-radius: 6px; border: 1px solid var(--dp-linha); border-bottom-width: 2px; background: var(--dp-papel); color: var(--dp-ardosia); font: 700 0.8rem/1 var(--fonte-marca); }
+
+/* ---------- De onde vem ---------- */
+.ush-origens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-4); }
+.ush-origens li { display: grid; align-content: start; gap: 0.4rem; }
+.ush-origens h3 { margin: 0; font-size: 1.12rem; }
+.ush-origens p:not(.dp-rotulo) { margin: 0; color: var(--dp-ardosia-2); font-size: var(--corpo-menor); text-wrap: pretty; }
+.ush-aviso { display: flex; gap: 0.5rem; align-items: baseline; margin: 0; padding: 0.8rem 1rem; border-radius: var(--raio-cartao); background: var(--dp-ardosia-veu); color: var(--dp-ardosia-2); font-size: var(--corpo-menor); }
+.ush-aviso svg { flex: none; color: var(--dp-ardosia); transform: translateY(3px); }
+
+/* ---------- Dúvidas ---------- */
+.ush-duvidas { gap: 0; padding-block: var(--e-2); }
+.ush-duvidas details { border-bottom: 1px solid var(--dp-linha); }
+.ush-duvidas details:last-child { border-bottom: 0; }
+.ush-duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; color: var(--dp-ardosia); font-weight: 750; cursor: pointer; list-style: none; }
+.ush-duvidas summary::-webkit-details-marker { display: none; }
+.ush-duvidas summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--dp-verde-veu); color: var(--dp-verde-forte); font-weight: 800; }
+.ush-duvidas details[open] summary::after { content: "–"; }
+.ush-duvidas details p { margin: 0 0 var(--e-4); color: var(--dp-ardosia-2); max-width: 70ch; }
+
+.ush-fim .ush-acoes { justify-content: flex-end; }
+/* ---------- Tamanhos ---------- */
+@media (max-width: 80rem) {
+  .ush-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ush-recursos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 64rem) {
+  .ush-topo__cena { grid-template-columns: minmax(0, 1fr); }
+  .ush-monitor { transform: none; }
+  .ush-passos, .ush-origens { grid-template-columns: minmax(0, 1fr); }
+  .ush-passo { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
+  .ush-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ush-numeros .dp-numero:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ush-numeros .dp-numero:nth-child(n + 3) { border-top: 1px solid var(--dp-linha); }
+  .ush-fim .ush-acoes { justify-content: flex-start; }
+}
+@media (max-width: 40rem) {
+  .ush-passo, .ush-recurso { grid-template-columns: minmax(0, 1fr); }
+  .ush-extras { grid-template-columns: minmax(0, 1fr); }
+  .ush-regioes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); }
+  .ush-regiao__corpo { padding: var(--e-2) var(--e-3) var(--e-3); }
+  .ush-regiao__texto { display: none; }
+  .ush-regiao__topo { flex-wrap: wrap; }
+  .ush-regiao__topo strong { font-size: 1.02rem; }
+  .ush-regiao__abrir { display: none; }
+  .ush-numeros { margin-inline: var(--e-4); }
+  .ush-acoes .dp-botao { flex: 1 1 100%; }
+  .ush-tabela th, .ush-tabela td { padding: 0.6rem 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ush-regiao, .ush-regiao__imagem img { transition: none; }
+  .ush-regiao:hover, .ush-regiao:hover .ush-regiao__imagem img { transform: none; }
+}
+
+/* No celular, a tabela vira uma lista: cada movimento num bloco, com o rótulo de cada coluna (sem rolagem lateral). */
+@media (max-width: 40rem) {
+  .ush-tabela thead { display: none; }
+  .ush-tabela, .ush-tabela tbody, .ush-tabela tr, .ush-tabela th, .ush-tabela td { display: block; }
+  .ush-tabela tr { padding: 0.7rem 1rem; border-bottom: 1px solid var(--dp-linha); }
+  .ush-tabela tbody tr:last-child { border-bottom: 0; }
+  .ush-tabela th, .ush-tabela td { padding: 0.15rem 0; border: 0; }
+  .ush-tabela tbody th { margin-bottom: 0.2rem; }
+  .ush-tabela td { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.5rem; }
+  .ush-tabela td::before { content: attr(data-rotulo); color: var(--dp-ardosia); font-size: var(--meta); font-weight: 750; }
+}

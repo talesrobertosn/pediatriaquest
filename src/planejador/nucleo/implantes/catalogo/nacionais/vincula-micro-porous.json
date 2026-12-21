@@ -1,0 +1,34 @@
+{
+  "fabricante": "Víncula",
+  "nome": "Micro Porous PS SC",
+  "tipo": "haste",
+  "fixacao": "não cimentada",
+  "url": "https://vincula.com.br/wp-content/uploads/2020/04/tecnica_micro_porous_rev01.pdf",
+  "pagina": 7,
+  "data": "2026-12-15",
+  "cone": "12/14",
+  "fontes": [
+    {
+      "url": "https://vincula.com.br/wp-content/uploads/2020/04/tecnica_micro_porous_rev01.pdf",
+      "pagina": 3,
+      "assunto": "Ângulo e cone"
+    },
+    {
+      "url": "https://vincula.com.br/wp-content/uploads/2022/04/10417940045_Haste-sem-cimento-em-Titanio_versao-1.014.pdf",
+      "pagina": 12,
+      "assunto": "Códigos e faixa de offset"
+    }
+  ],
+  "observacao": "Somente cabeças metálicas. O registro impresso na técnica diverge da família da instrução de uso. Verifique a referência antes de usar.",
+  "revisaoPendente": true,
+  "tamanhos": [
+    {"tamanho": "10", "codigo": "09.30.99.00010", "diametroMm": 10, "comprimentoMm": 125, "anguloColoDiafiseGraus": 135, "conflito": "Offset de 34 mm na técnica e faixa de 34,5 a 38 mm na instrução. Conferir com o fabricante."},
+    {"tamanho": "11", "codigo": "09.30.99.00011", "diametroMm": 11, "comprimentoMm": 130, "anguloColoDiafiseGraus": 135, "conflito": "Offset de 34 mm na técnica e faixa de 34,5 a 38 mm na instrução. Conferir com o fabricante."},
+    {"tamanho": "12", "codigo": "09.30.99.00012", "diametroMm": 12, "comprimentoMm": 135, "anguloColoDiafiseGraus": 135, "conflito": "Offset de 34 mm na técnica e faixa de 34,5 a 38 mm na instrução. Conferir com o fabricante."},
+    {"tamanho": "13", "codigo": "09.30.99.00013", "diametroMm": 13, "comprimentoMm": 145, "anguloColoDiafiseGraus": 135, "conflito": "Offset de 34 mm na técnica e faixa de 34,5 a 38 mm na instrução. Conferir com o fabricante."},
+    {"tamanho": "14", "codigo": "09.30.99.00014", "diametroMm": 14, "comprimentoMm": 150, "anguloColoDiafiseGraus": 135, "offsetMm": 38},
+    {"tamanho": "15", "codigo": "09.30.99.00015", "diametroMm": 15, "comprimentoMm": 155, "anguloColoDiafiseGraus": 135, "offsetMm": 38},
+    {"tamanho": "16", "codigo": "09.30.99.00016", "diametroMm": 16, "comprimentoMm": 165, "anguloColoDiafiseGraus": 135, "offsetMm": 38},
+    {"tamanho": "17", "codigo": "09.30.99.00017", "diametroMm": 17, "comprimentoMm": 170, "anguloColoDiafiseGraus": 135, "offsetMm": 38}
+  ]
+}

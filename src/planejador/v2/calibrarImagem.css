@@ -1,0 +1,4 @@
+.v-escolha-escala { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.v-escolha-escala .v-btn.largo { white-space: normal; height: auto; min-height: 44px; padding-block: 8px; }
+.v-escolha-escala .v-btn[aria-pressed="true"] { border-color: var(--v-verdete); color: var(--v-verdete-tinta); background: var(--v-veu); }
+.v-escolha-escala .v-nota { margin: 0; }

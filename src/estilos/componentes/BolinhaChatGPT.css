@@ -1,0 +1,178 @@
+/* Bolinha do ChatGPT (docs/chatgpt/BOLINHA.md): verdete para agir, cartão branco, sem roxo. */
+.bgpt {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+.bgpt > * { pointer-events: auto; }
+
+.bgpt-botao {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--verdete);
+  box-shadow: 0 2px 4px rgba(18, 24, 26, 0.12), 0 10px 24px rgba(20, 101, 94, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.bgpt-botao:hover { background: var(--verdete-tinta); transform: translateY(-1px); }
+.bgpt-botao:active { transform: translateY(0); }
+.bgpt-botao:focus-visible { outline: 3px solid var(--ouro-marca, #f4cf7c); outline-offset: 3px; }
+
+.bgpt-quadro {
+  width: min(340px, calc(100vw - 32px));
+  background: var(--superficie);
+  color: var(--texto);
+  border: var(--borda);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-media);
+  overflow: hidden;
+  animation: bgpt-entrar 0.16s ease-out;
+}
+@keyframes bgpt-entrar { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Animada (Tales, 12/12/2026): chega com um pulinho, respira com uma onda de vez em quando e o balão
+   dá um aceno; parada enquanto o quadro está aberto e para quem pede menos movimento. */
+.bgpt-botao { position: relative; animation: bgpt-chegar 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.bgpt-botao::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--verdete) 55%, transparent);
+  animation: bgpt-onda 3.2s ease-out 1.2s infinite;
+}
+.bgpt-botao > svg { animation: bgpt-aceno 6.4s ease-in-out 2s infinite; transform-origin: 50% 80%; }
+.bgpt-botao[aria-expanded="true"]::before, .bgpt-botao[aria-expanded="true"] > svg, .bgpt-botao:hover > svg { animation: none; }
+@keyframes bgpt-chegar { from { opacity: 0; transform: scale(0.4) translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes bgpt-onda {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--verdete) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--verdete) 0%, transparent); }
+}
+@keyframes bgpt-aceno {
+  0%, 84%, 100% { transform: none; }
+  87% { transform: rotate(-12deg) scale(1.08); }
+  90% { transform: rotate(10deg) scale(1.08); }
+  93% { transform: rotate(-6deg); }
+  96% { transform: rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgpt-quadro, .bgpt-botao, .bgpt-botao::before, .bgpt-botao > svg { animation: none; }
+  .bgpt-botao { transition: none; }
+}
+
+.bgpt-quadro__cabeca {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 14px 14px 10px;
+}
+.bgpt-quadro__simbolo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--verdete);
+  background: var(--verdete-veu);
+}
+.bgpt-quadro__simbolo svg { width: 20px; height: 20px; }
+.bgpt-quadro h2 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.bgpt-quadro__cabeca p { margin: 2px 0 0; font-size: 0.82rem; color: var(--texto-2); }
+.bgpt-quadro__fechar {
+  border: 0;
+  background: transparent;
+  color: var(--texto-2);
+  padding: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.bgpt-quadro__fechar:hover { background: var(--superficie-2); }
+
+.bgpt-atalhos { list-style: none; margin: 0; padding: 0 14px 12px; display: grid; gap: 8px; }
+.bgpt-atalhos a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border: var(--borda);
+  border-radius: var(--raio-controle);
+  color: var(--texto);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  background: var(--superficie);
+}
+.bgpt-atalhos a:hover { border-color: var(--verdete); color: var(--verdete); background: var(--verdete-veu); }
+
+.bgpt-quadro__pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  background: var(--superficie-2);
+  border-top: var(--borda);
+  font-size: 0.78rem;
+  color: var(--texto-2);
+}
+.bgpt-esconder {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--texto-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bgpt-esconder:hover { color: var(--texto); }
+
+.bgpt-aviso {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  max-width: min(360px, calc(100vw - 32px));
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--grafite);
+  color: #fff;
+  border-radius: var(--raio-controle);
+  box-shadow: var(--sombra-media);
+  font-size: 0.86rem;
+}
+.bgpt-aviso a { color: var(--ouro-marca, #f4cf7c); }
+.bgpt-aviso button { margin-left: 6px; border: 0; background: transparent; color: var(--ouro-marca, #f4cf7c); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+
+/* Celular: acima do menu de baixo (--altura-nav-mobile), nunca por cima dele. */
+@media (max-width: 40rem) {
+  .bgpt, .bgpt-aviso { bottom: calc(var(--altura-nav-mobile, 3.3rem) + env(safe-area-inset-bottom, 0px) + 12px); }
+  .bgpt { right: max(12px, env(safe-area-inset-right, 0px)); }
+  .bgpt-botao { width: 48px; height: 48px; }
+  .bgpt-quadro { width: calc(100vw - 24px); max-height: calc(100dvh - var(--altura-nav-mobile, 3.3rem) - 140px); overflow-y: auto; }
+  .bgpt-aviso { right: 12px; left: 12px; max-width: none; }
+}
+
+/* Outros cantos do site: o "Voltar ao topo" fica embaixo e a bolinha sobe por cima dele;
+   com o convite ou o aviso de vídeo novo aberto no canto, a bolinha espera eles fecharem. */
+body:has(.voltar-topo) .bgpt { bottom: calc(1rem + env(safe-area-inset-bottom, 0px) + 60px); }
+@media (max-width: 56rem) {
+  body:has(.voltar-topo) .bgpt { bottom: calc(5rem + env(safe-area-inset-bottom, 0px) + 60px); }
+}
+body:has(.convite) .bgpt, body:has(.avn) .bgpt { display: none; }
+/* Menu, janelas e avisos que cobrem a tela: a bolinha não fica por cima. */
+body:has([aria-modal="true"]:not(.bgpt *)) .bgpt { display: none; }

@@ -1,0 +1,73 @@
+{
+  "fabricante": "J&J DePuy Synthes",
+  "nome": "CORAIL AMT 135° offset alto com colar",
+  "tipo": "haste",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3ACORAIL+AND+company_name%3ADEPUY&limit=1000",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "O cadastro UDI identifica a variante e o ângulo. Comprimento e offset em milímetros não publicados nessa fonte. Sem molde de haste.",
+  "fixacao": "não cimentada",
+  "cone": "12/14",
+  "tamanhos": [
+    {
+      "codigo": "L971109",
+      "udi": "10603295455288",
+      "tamanho": "9",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971110",
+      "udi": "10603295455295",
+      "tamanho": "10",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971111",
+      "udi": "10603295455301",
+      "tamanho": "11",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971112",
+      "udi": "10603295455318",
+      "tamanho": "12",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971113",
+      "udi": "10603295455325",
+      "tamanho": "13",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971114",
+      "udi": "10603295455332",
+      "tamanho": "14",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971115",
+      "udi": "10603295455349",
+      "tamanho": "15",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971116",
+      "udi": "10603295455356",
+      "tamanho": "16",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971118",
+      "udi": "10603295455363",
+      "tamanho": "18",
+      "anguloColoDiafiseGraus": 135
+    },
+    {
+      "codigo": "L971120",
+      "udi": "10603295452522",
+      "tamanho": "20",
+      "anguloColoDiafiseGraus": 135
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "fabricante": "Víncula",
+  "nome": "Taper PS Ti Standard",
+  "tipo": "haste",
+  "fixacao": "não cimentada",
+  "url": "https://vincula.com.br/wp-content/uploads/2026/09/Tecnica-Cirurgica-Taper.pdf",
+  "pagina": 9,
+  "data": "2026-12-15",
+  "anvisa": "10417940045",
+  "cone": "12/14",
+  "paginaImpressa": 7,
+  "paginaCodigos": 19,
+  "fontes": [
+    {
+      "url": "https://vincula.com.br/wp-content/uploads/2026/09/Tecnica-Cirurgica-Taper.pdf",
+      "pagina": 10,
+      "assunto": "Cone"
+    },
+    {
+      "url": "https://vincula.com.br/wp-content/uploads/2022/04/10417940045_Haste-sem-cimento-em-Titanio_versao-1.014.pdf",
+      "pagina": 11,
+      "assunto": "Faixa divergente na instrução de uso"
+    }
+  ],
+  "observacao": "Comprimento e cota distal conforme desenho da técnica de setembro de 2026. A instrução anterior apresenta outra faixa de comprimento. Conferir a edição do molde oficial.",
+  "tamanhos": [
+    {"tamanho": "06", "codigo": "04.30.96.34006", "comprimentoMm": 138, "larguraDistalMm": 6, "anguloColoDiafiseGraus": 135, "offsetMm": 34},
+    {"tamanho": "07", "codigo": "04.30.96.34007", "comprimentoMm": 141, "larguraDistalMm": 7, "anguloColoDiafiseGraus": 135, "offsetMm": 34},
+    {"tamanho": "08", "codigo": "04.30.96.34008", "comprimentoMm": 144, "larguraDistalMm": 8, "anguloColoDiafiseGraus": 135, "offsetMm": 34},
+    {"tamanho": "09", "codigo": "04.30.96.34009", "comprimentoMm": 147, "larguraDistalMm": 9, "anguloColoDiafiseGraus": 135, "offsetMm": 34},
+    {"tamanho": "10", "codigo": "04.30.96.37510", "comprimentoMm": 154, "larguraDistalMm": 10, "anguloColoDiafiseGraus": 135, "conflito": "A técnica informa offset de 37 mm na página 9 e 37,5 mm na página 19. Conferir com o fabricante."},
+    {"tamanho": "11", "codigo": "04.30.96.37511", "comprimentoMm": 157, "larguraDistalMm": 11, "anguloColoDiafiseGraus": 135, "conflito": "A técnica informa offset de 37 mm na página 9 e 37,5 mm na página 19. Conferir com o fabricante."},
+    {"tamanho": "12", "codigo": "04.30.96.37512", "comprimentoMm": 160, "larguraDistalMm": 12, "anguloColoDiafiseGraus": 135, "conflito": "A técnica informa offset de 37 mm na página 9 e 37,5 mm na página 19. Conferir com o fabricante."},
+    {"tamanho": "13", "codigo": "04.30.96.37513", "comprimentoMm": 163, "larguraDistalMm": 13, "anguloColoDiafiseGraus": 135, "conflito": "A técnica informa offset de 37 mm na página 9 e 37,5 mm na página 19. Conferir com o fabricante."},
+    {"tamanho": "14", "codigo": "04.30.96.40014", "comprimentoMm": 168, "larguraDistalMm": 14, "anguloColoDiafiseGraus": 135, "offsetMm": 40},
+    {"tamanho": "16", "codigo": "04.30.96.40016", "comprimentoMm": 176, "larguraDistalMm": 16, "anguloColoDiafiseGraus": 135, "offsetMm": 40},
+    {"tamanho": "18", "codigo": "04.30.96.40018", "comprimentoMm": 180, "larguraDistalMm": 18, "anguloColoDiafiseGraus": 135, "offsetMm": 40}
+  ]
+}

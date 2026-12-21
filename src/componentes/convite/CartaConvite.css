@@ -1,0 +1,240 @@
+/* A carta de convite (CartaConvite.tsx, 12/11/2026): um objeto pixel animado. Papel de carta com a faixa de correio
+   nas cores da marca, envelope que abre quando o bicho entrega, bilhetes "+7" e as vagas das 12 indicações.
+   Importado por ConviteDiario.tsx, junto com o site. Tudo preso a .cvc e .cvc-bicho: o prefixo era .cc, o mesmo do
+   calendário do cronograma (CronogramaCalendario.css: .cc { position: fixed; inset: 0 } e @keyframes cc-entra), e
+   quem tinha passado pelo cronograma via a carta gigante no canto de cima. Animações só com transform e opacity;
+   nada se mexe com movimento reduzido. */
+
+.cvc {
+  --cvc-papel: #fbf3df;
+  --cvc-papel-2: #f1e2bd;
+  --cvc-tinta: #1b1208;
+  --cvc-texto: #3a2a17;
+  --cvc-texto-2: #6b5634;
+  --cvc-balao: #fffaf0;
+  --cvc-ouro: #f4cf7c;
+  --cvc-ouro-texto: #7a5710;
+  --cvc-bilhete: #f6dfa0;
+  --cvc-colega: #d7ece7;
+  --cvc-colega-texto: #0f4f49;
+  --cvc-link: #14655e;
+  --cvc-sombra: rgba(27, 18, 8, 0.88);
+  --cvc-bicho-x: 0.75rem;
+  position: fixed; z-index: 1000; right: 1rem; bottom: 1rem; left: auto; top: auto;
+  width: min(18rem, calc(100vw - 1.5rem));
+  color: var(--cvc-texto);
+  animation: cvc-sobe 0.42s var(--curva) both;
+}
+:root[data-tema="escuro"] .cvc {
+  --cvc-papel: #2a2116;
+  --cvc-papel-2: #362a1b;
+  --cvc-tinta: #0b0805;
+  --cvc-texto: #f1e6cd;
+  --cvc-texto-2: #c9b892;
+  --cvc-balao: #1f1810;
+  --cvc-ouro: #f0c46a;
+  --cvc-ouro-texto: #f0c46a;
+  --cvc-bilhete: #4a3a1e;
+  --cvc-colega: #17302e;
+  --cvc-colega-texto: #8fd9cc;
+  --cvc-link: #6cc7ba;
+  --cvc-sombra: rgba(0, 0, 0, 0.75);
+}
+.cvc--gato { --cvc-bicho-x: 0.5rem; }
+@keyframes cvc-sobe { from { opacity: 0; transform: translateY(36px); } }
+
+/* ── o papel ── */
+.cvc__papel {
+  position: relative; display: grid; gap: 0.4rem; padding: 0.85rem 0.7rem 0.3rem;
+  background: var(--cvc-papel); border: 2px solid var(--cvc-tinta); border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--cvc-sombra), 0 24px 50px rgba(0, 0, 0, 0.22);
+}
+/* Faixa de correio aéreo, em verdete e ouro, no alto do papel. */
+.cvc__papel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(-45deg, #14655e 0 8px, var(--cvc-papel) 8px 12px, #c99a3b 12px 20px, var(--cvc-papel) 20px 24px);
+}
+.cvc__dialogo { position: relative; margin: 0.55rem 2.6rem 0 0; }
+.cvc__quem {
+  position: absolute; left: 0.5rem; top: -0.7rem; z-index: 1; margin: 0; padding: 0.05rem 0.4rem; background: var(--cvc-tinta); color: var(--cvc-ouro);
+  font-family: var(--fonte-pixel); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.04em; line-height: 1.3; white-space: nowrap;
+}
+.cvc--gato .cvc__quem { left: 3.1rem; }
+.cvc__fechar {
+  position: absolute; top: 0.7rem; right: 0.6rem; z-index: 1; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; cursor: pointer;
+  color: var(--cvc-texto); background: transparent; border: 2px solid var(--cvc-tinta); border-radius: 6px;
+}
+.cvc__fechar:hover { background: var(--cvc-papel-2); }
+.cvc__fechar:focus-visible, .cvc__botao:focus-visible, .cvc__rodape :focus-visible, .cvc__simples:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* A fala do bicho: caixa de diálogo de RPG, letra a letra. */
+.cvc__fala {
+  margin: 0; min-height: 2.3rem; padding: 0.45rem 0.55rem 0.35rem; cursor: pointer;
+  background: var(--cvc-balao); color: var(--cvc-texto); border: 2px solid var(--cvc-tinta); border-radius: 6px;
+  font-family: var(--fonte-pixel); font-weight: 600; font-size: 0.8125rem; line-height: 1.3;
+}
+.cvc--gato .cvc__fala { padding-left: 2.6rem; }
+.cvc__cursor { display: inline-block; width: 0.45rem; height: 0.85rem; margin-left: 2px; vertical-align: -1px; background: currentColor; animation: cvc-pisca 0.6s steps(2) infinite; }
+@keyframes cvc-pisca { 50% { opacity: 0; } }
+
+.cvc__selo { margin: 0.1rem 0 -0.4rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cvc-ouro-texto); }
+.cvc__titulo {
+  margin: 0; color: var(--cvc-texto); font-family: var(--fonte-marca); font-weight: 800; font-size: 1rem;
+  line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance;
+}
+
+/* Os bilhetes +7: o seu em ouro, o do colega em verdete. Os recortes laterais são círculos da cor do papel. */
+.cvc__bilhetes { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.35rem; }
+.cvc__bilhete {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.2rem 0.6rem 0.25rem;
+  background: var(--cvc-bilhete); color: var(--cvc-tinta); border: 2px solid var(--cvc-tinta); border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--cvc-tinta);
+}
+:root[data-tema="escuro"] .cvc__bilhete { color: var(--cvc-ouro); }
+.cvc__bilhete::before, .cvc__bilhete::after {
+  content: ""; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: var(--cvc-papel); border: 2px solid var(--cvc-tinta);
+}
+.cvc__bilhete::before { left: -8px; clip-path: inset(0 0 0 50%); }
+.cvc__bilhete::after { right: -8px; clip-path: inset(0 50% 0 0); }
+.cvc__bilhete b { font-family: var(--fonte-pixel-titulo); font-weight: 400; font-size: 1.35rem; line-height: 1; }
+.cvc__bilhete small { max-width: 4.2rem; font-size: 0.6875rem; font-weight: 700; line-height: 1.15; color: var(--cvc-texto-2); }
+.cvc__bilhete--colega { background: var(--cvc-colega); color: var(--cvc-colega-texto); }
+:root[data-tema="escuro"] .cvc__bilhete--colega { color: var(--cvc-colega-texto); }
+.cvc__mais { font-family: var(--fonte-pixel-titulo); font-size: 1.3rem; line-height: 1; color: var(--cvc-texto-2); }
+
+.cvc__texto { margin: 0; font-size: 0.8125rem; line-height: 1.4; }
+.cvc__texto b { font-weight: 700; color: var(--cvc-texto); }
+.cvc__nota { margin: -0.2rem 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--cvc-texto-2); }
+
+/* As 12 vagas: douradas as confirmadas, listradas as que estão a caminho das 20 questões. */
+.cvc__placar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.cvc__placar p { margin: 0; font-size: 0.75rem; line-height: 1.4; color: var(--cvc-texto-2); }
+.cvc__vagas { display: flex; flex-wrap: wrap; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.cvc__vaga { width: 9px; height: 13px; border: 2px solid var(--cvc-tinta); border-radius: 2px; background: var(--cvc-papel-2); }
+.cvc__vaga--confirmada { background: var(--cvc-ouro); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55); }
+.cvc__vaga--caminho { background: repeating-linear-gradient(-45deg, var(--cvc-ouro) 0 2px, var(--cvc-papel-2) 2px 4px); }
+
+/* ── os botões ── */
+.cvc__acoes { display: grid; gap: 0.4rem; margin-top: 0.1rem; }
+.cvc__duplas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.cvc__botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.5rem; padding: 0 0.5rem;
+  font: inherit; font-size: var(--meta); font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
+  color: var(--cvc-texto); background: var(--cvc-balao); border: 2px solid var(--cvc-tinta); border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--cvc-tinta); transition: transform var(--duracao-rapida), box-shadow var(--duracao-rapida);
+}
+.cvc__botao:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--cvc-tinta); color: var(--cvc-texto); }
+.cvc__botao:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--cvc-tinta); }
+.cvc__botao--whatsapp { min-height: 2.5rem; font-size: var(--meta); color: #fff; background: #1a9a4f; }
+.cvc__botao--whatsapp:hover { color: #fff; background: #168543; }
+.cvc__botao--principal { min-height: 2.5rem; font-size: var(--meta); color: #fff; background: #14655e; }
+.cvc__botao--principal:hover { color: #fff; background: #0f4f49; }
+.cvc__botao--espera { cursor: progress; opacity: 0.75; }
+.cvc__botao--espera:hover { transform: none; box-shadow: 2px 2px 0 var(--cvc-tinta); }
+.cvc__simples {
+  justify-self: center; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2rem; padding: 0 0.5rem;
+  font-size: var(--meta); font-weight: 600; color: var(--cvc-texto-2); text-decoration: underline; text-underline-offset: 3px;
+}
+.cvc__rodape { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; font-size: 0.75rem; }
+.cvc__rodape a { margin-right: auto; display: inline-flex; align-items: center; min-height: 2rem; font-weight: 700; color: var(--cvc-link); text-underline-offset: 3px; }
+.cvc__rodape button { min-height: 2rem; padding: 0 0.25rem; border: 0; background: none; font: inherit; font-weight: 600; color: var(--cvc-texto-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ── o envelope (frente) ── */
+.cvc__frente {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none;
+  background: var(--cvc-papel-2); border: 2px solid var(--cvc-tinta); border-radius: 6px; perspective: 900px;
+}
+/* As dobras de baixo do envelope: duas linhas dos cantos até o meio. */
+.cvc__frente::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1.5px), rgba(27, 18, 8, 0.35) 50%, transparent calc(50% + 1.5px)) left / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - 1.5px), rgba(27, 18, 8, 0.35) 50%, transparent calc(50% + 1.5px)) right / 50% 100% no-repeat;
+}
+.cvc__aba { position: absolute; left: -2px; right: -2px; top: -2px; height: 58%; transform-origin: top; filter: drop-shadow(0 2px 0 var(--cvc-tinta)); }
+.cvc__aba::before { content: ""; position: absolute; inset: 0; background: var(--cvc-papel); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.cvc__lacre {
+  position: absolute; left: 50%; top: 58%; display: grid; place-items: center; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  color: #f4cf7c; background: #b3423a; border: 2px solid #4a1511; border-radius: 50%;
+  box-shadow: inset 0 0 0 4px #c4473d, inset 0 0 0 6px #8e2a24, 2px 3px 0 rgba(27, 18, 8, 0.45);
+}
+
+/* Abrir: o lacre salta, a aba vira para cima e a frente some; o conteúdo entra em sequência. */
+.cvc--aberta .cvc__lacre { animation: cvc-lacre 0.26s ease-in forwards; }
+.cvc--aberta .cvc__aba { animation: cvc-aba 0.32s 0.08s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.cvc--aberta .cvc__frente { animation: cvc-frente 0.26s 0.26s ease forwards; }
+@keyframes cvc-lacre { 40% { transform: scale(1.18); } to { transform: scale(0.3); opacity: 0; } }
+@keyframes cvc-aba { to { transform: rotateX(-170deg); opacity: 0; } }
+@keyframes cvc-frente { to { opacity: 0; transform: translateY(12px); visibility: hidden; } }
+.cvc--aberta .cvc__papel > * { animation: cvc-item 0.4s var(--curva) both; }
+.cvc--aberta .cvc__papel > :nth-child(2) { animation-delay: 0.32s; }
+.cvc--aberta .cvc__papel > :nth-child(3) { animation-delay: 0.37s; }
+.cvc--aberta .cvc__papel > :nth-child(4) { animation-delay: 0.41s; }
+.cvc--aberta .cvc__papel > :nth-child(5) { animation-delay: 0.45s; }
+.cvc--aberta .cvc__papel > :nth-child(6) { animation-delay: 0.49s; }
+.cvc--aberta .cvc__papel > :nth-child(n + 7) { animation-delay: 0.53s; }
+.cvc--aberta .cvc__papel > :first-child { animation-delay: 0.3s; }
+@keyframes cvc-item { from { opacity: 0; transform: translateY(6px); } }
+.cvc--aberta .cvc__bilhete { animation: cvc-bilhete 0.45s 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.cvc--aberta .cvc__bilhete--colega { animation-delay: 0.55s; }
+@keyframes cvc-bilhete { from { opacity: 0; transform: scale(0.6) rotate(-6deg); } }
+
+/* Fechar: o bicho vai embora primeiro e o papel desce logo depois. */
+.cvc--fechando .cvc__papel { animation: cvc-desce 0.3s 0.3s ease-in forwards; }
+.cvc--gato.cvc--fechando .cvc__papel { animation-delay: 0.95s; }
+@keyframes cvc-desce { to { opacity: 0; transform: translateY(30px); } }
+
+/* ── o bicho ── */
+.cvc-bicho {
+  position: absolute; z-index: 3; left: var(--cvc-bicho-x); top: calc(var(--chao) * var(--esc) * -1px);
+  width: calc(var(--w) * var(--esc) * 1px); height: calc(var(--h) * var(--esc) * 1px); pointer-events: none;
+}
+.cvc-bicho__quadros {
+  display: block; width: 100%; height: 100%; image-rendering: pixelated;
+  background-image: var(--src); background-repeat: no-repeat;
+  background-size: calc(var(--colunas) * var(--w) * var(--esc) * 1px) auto;
+  background-position: 0 calc(var(--linha) * var(--h) * var(--esc) * -1px);
+  animation: cvc-quadros var(--dur) steps(var(--n)) infinite;
+}
+@keyframes cvc-quadros { to { background-position-x: calc(var(--n) * var(--w) * var(--esc) * -1px); } }
+.cvc-bicho__quadros--uma, .cvc-bicho__quadros--volta { animation: cvc-quadros-uma var(--dur) steps(var(--n), jump-none) 1 both; }
+.cvc-bicho__quadros--volta { animation-direction: reverse; }
+@keyframes cvc-quadros-uma { to { background-position-x: calc((var(--n) - 1) * var(--w) * var(--esc) * -1px); } }
+
+.cvc-bicho--chegando { animation: cvc-entra 1.3s linear both; }
+@keyframes cvc-entra { from { transform: translateX(-190px); opacity: 0; } 12% { opacity: 1; } }
+.cvc-bicho--gato.cvc-bicho--saindo { animation: cvc-sai-andando 1s linear forwards; }
+@keyframes cvc-sai-andando { 80% { opacity: 1; } to { transform: translateX(min(19rem, 70vw)); opacity: 0; } }
+.cvc-bicho--coruja.cvc-bicho--saindo { animation: cvc-sai-voando 0.85s ease-in forwards; }
+@keyframes cvc-sai-voando { to { transform: translate(90px, -170px); opacity: 0; } }
+.cvc-bicho--coruja.cvc-bicho--feliz { animation: cvc-pulinho 0.7s steps(4) infinite; }
+@keyframes cvc-pulinho { 50% { transform: translateY(-6px); } }
+
+/* A cartinha cai da boca (ou do bico) no lacre. */
+.cvc__cartinha {
+  position: absolute; z-index: 4; image-rendering: pixelated; pointer-events: none;
+  animation: cvc-cai 0.5s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+}
+@keyframes cvc-cai { to { transform: translate(28px, 92px) rotate(28deg) scale(0.7); opacity: 0; } }
+
+/* ── celular: o mesmo cartão pequeno no canto de baixo, sem cobrir a tela (Tales, 12/11/2026: "bem mais discreto") ── */
+@media (max-width: 63.99rem) {
+  /* Acima da barra de abas de baixo, que aparece até o tablet. */
+  .cvc { right: 0.75rem; bottom: calc(var(--altura-barra-movel, 4.25rem) + 0.75rem + env(safe-area-inset-bottom)); width: min(18rem, calc(100vw - 1.5rem)); }
+  .cvc__papel { max-height: calc(100dvh - var(--altura-barra-movel, 4.25rem) - 9rem); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 40rem) {
+  /* No celular, só o essencial: os bilhetes já dizem o que cada um ganha; a regra das 20 questões fica no Indique e ganhe. */
+  .cvc__selo { display: none; }
+  /* Some da tela, mas o leitor de tela continua lendo a regra (os bilhetes são aria-hidden). */
+  .cvc__texto { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvc, .cvc *, .cvc-bicho, .cvc-bicho__quadros { animation: none !important; transition: none !important; }
+}
+
+/* No escuro, a tinta quase some no papel: os contornos de dentro ficam num marrom visível. */
+:root[data-tema="escuro"] .cvc__fala, :root[data-tema="escuro"] .cvc__fechar, :root[data-tema="escuro"] .cvc__vaga,
+:root[data-tema="escuro"] .cvc__botao:not(.cvc__botao--whatsapp):not(.cvc__botao--principal) { border-color: #6b5838; }

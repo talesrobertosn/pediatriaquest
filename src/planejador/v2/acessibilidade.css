@@ -1,0 +1,65 @@
+/* Teclado e toque: o anel duplo continua visível tanto no osso quanto no fundo escuro. */
+:root { --v-aviso: #80570c; }
+#raiz :focus-visible {
+  outline: 3px solid #00463f;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #00463f;
+  scroll-margin: 8px;
+}
+#raiz :is(.v-zoom,.v-dock,.v-passos,.v-passo-mm) :focus-visible {
+  outline: 3px solid #00463f;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+#raiz .v-marco:focus-visible { outline: none; box-shadow: none; opacity: 1; }
+#raiz .v-marco:focus-visible > circle:first-child { stroke: white; stroke-width: 3px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px #000); }
+.v-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+dialog.v-menu-fundo { margin: 0; border: none; max-width: none; max-height: none; width: 100%; height: 100%; color: inherit; padding-inline: 0; }
+dialog.v-menu-fundo::backdrop { background: transparent; }
+dialog.v-menu-fundo:not([open]) { display: none; }
+.v-menu-fechar { float: right; margin-left: 6px; }
+.v-tela .v-zoom { max-height: calc(100% - 22px); overflow-y: auto; scrollbar-width: thin; }
+.v-tela .v-zoom button { flex-shrink: 0; }
+.v-tela .v-painel summary { align-content: center; }
+.v-tela .v-passo.desativado { opacity: 1; color: #526064; }
+.v-tela .v-passo.desativado:focus-visible::after { opacity: 1; }
+.v-tela label:has(> input:is([type="radio"],[type="checkbox"])) { min-height: 44px; align-content: center; }
+.v-tela .v-umaum-topo i.c-alta { color: #176841; }
+.v-tela .v-med-val { white-space: normal; overflow-wrap: anywhere; }
+@media (forced-colors: active) {
+  #raiz :focus-visible { outline: 3px solid Highlight; }
+  #raiz .v-marco:focus-visible > circle:first-child { stroke: Highlight; }
+}
+.v-alvo-atq { pointer-events: none; z-index: 4; position: absolute; width: 28px; height: 28px; border: 2px solid white; border-radius: 100%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #112733, inset 0 0 0 2px #112733; }
+.v-alvo-atq::before,.v-alvo-atq::after { content: ''; position: absolute; left: 50%; top: 50%; width: 36px; height: 2px; background: white; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px #112733; }
+.v-alvo-atq::after { transform: translate(-50%, -50%) rotate(90deg); }
+.v-teclado-atq select { display: block; width: 100%; min-width: 0; color: var(--v-tinta); background: var(--v-sup); }
+.v-teclado-atq [aria-pressed="true"] { background: var(--v-verdete); color: white; }
+/* Botões adjacentes têm caixas próprias. Em parágrafos, os links do glossário mantêm a altura da linha. */
+#raiz .v-tela :is(button, a.v-btn, summary, select):not(p .v-termo, p .l-termo, .l-texto .l-termo) {
+  min-width: 44px;
+  min-height: 44px;
+}
+.v-painel-cabeca { flex-wrap: wrap; gap: 4px; padding-block: 3px; }
+.v-progresso { gap: 0; }
+.v-progresso button::before { width: 32px; }
+.v-progresso button.ativo::before { width: 40px; }
+#raiz .v-tela label:has(> input:is([type="radio"],[type="checkbox"])) { min-height: 44px; cursor: pointer; }
+.v-painel-rola { scroll-padding-block: 8px; }
+@media (max-width: 860px) {
+  .v-tela .v-passos { overflow-x: auto; }
+  .v-tela .v-topo-meio { overflow: hidden; }
+  .v-tela .v-topo-meio .v-setas { max-width: 100%; }
+  .v-tela .v-setas-mini { display: none; }
+  .v-tela .v-painel-cabeca { padding-inline: 8px; }
+}
+/* Evite uma segunda coluna fora da tela quando o resumo e os botões finais ficam empilhados. */
+.v-tela .v-rodape-painel.final { flex-wrap: nowrap; min-width: 0; }
+.v-rodape-painel.final .v-resumo { flex: none; max-width: 100%; }
+.v-tela .v-rodape-painel.final .v-btn { white-space: normal; text-align: center; }
+.v-painel-cabeca:has(.v-painel-acao:not(.icone)) .v-progresso { display: none; }
+@media (max-width: 520px) {
+  .v-tela .v-setas .v-seta { display: none; }
+  .v-tela .v-setas-nome { width: 100%; }
+  .v-tela .v-topo-dir { gap: 0; }
+}

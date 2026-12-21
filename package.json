@@ -1,0 +1,46 @@
+{
+  "name": "ortoquestoes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && vite build -c vite.planejador.config.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run -c vite.planejador.config.ts && node fixtures/testar_agenda_cronograma.mjs && node fixtures/testar_exclusao_conta.mjs && node fixtures/testar_pixels.mjs && python3 fixtures/testar_impacto_ci.py && python3 fixtures/testar_dataset_planejador.py && python3 fixtures/testar_comentarios_resumos.py && python3 fixtures/testar_deteccao.py && python3 fixtures/testar_paywall.py && node fixtures/testar_reajuste_precos.mjs && node fixtures/testar_suporte.mjs && node fixtures/testar_recibo.mjs && node fixtures/testar_resumo_acesso.mjs && node fixtures/testar_checkout_cortesia.mjs && node fixtures/testar_notas_comentario.mjs && node fixtures/testar_desempenho.mjs && node fixtures/testar_arquivo_planos.mjs && node fixtures/testar_cronograma_simulados.mjs && node fixtures/testar_modalidades.mjs && node fixtures/testar_cronograma_mao.mjs && node fixtures/testar_filtro_flashcards.mjs && node fixtures/testar_ligacoes_resumos.mjs && python3 fixtures/testar_expansao_flashcards.py && node fixtures/testar_hub_cronograma.mjs && node fixtures/testar_cronograma_reforma.mjs && node fixtures/testar_cronograma_adiantar.mjs && node fixtures/testar_cronograma_puxar.mjs && node fixtures/testar_cronograma_roteiro.mjs && node fixtures/testar_erros_pos_sessao.mjs && node fixtures/testar_vista_cronograma.mjs && node fixtures/testar_previsao_pix.mjs && node fixtures/testar_receita.mjs && node fixtures/testar_cobranca_cartao.mjs && node fixtures/testar_metas.mjs && node fixtures/testar_negocio.mjs && node fixtures/testar_hub.mjs && node fixtures/testar_dia.mjs && node fixtures/testar_indicacao_admin.mjs && node fixtures/testar_admin_secoes.mjs && node fixtures/testar_admin_metricas.mjs && node fixtures/testar_simulados_areas.mjs && node fixtures/testar_flashcards.mjs && node fixtures/testar_aprendizagem.mjs && python3 fixtures/testar_cronograma_flashcards.py && node fixtures/testar_progressao_flashcards.mjs && node fixtures/testar_flashcards_desempenho.mjs && node fixtures/testar_diario_biblioteca.mjs && node fixtures/testar_estacoes_biblioteca.mjs && node fixtures/testar_ambiente_vivo.mjs && node fixtures/testar_paisagens.mjs && node fixtures/testar_paisagem_treinar.mjs && node fixtures/testar_cenarios_inicio.mjs && node fixtures/testar_texto_editorial.mjs && node fixtures/testar_reinicio.mjs && node fixtures/testar_sincronia_incremental.mjs && node fixtures/testar_simulado_resumao.mjs && node fixtures/testar_sorteio_nacional.mjs && node fixtures/testar_prova_nacional.mjs && node fixtures/testar_admin_simulados.mjs && node fixtures/testar_perfil_ficha.mjs && node fixtures/testar_conquistas.mjs && node fixtures/testar_avisos_conquistas.mjs && node fixtures/testar_revisao.mjs && node fixtures/testar_revisoes_painel.mjs && node fixtures/testar_cronograma_sequencia_flashcards.mjs && node fixtures/testar_hub_emails.mjs && node fixtures/testar_modelos_email.mjs && node fixtures/testar_gatilhos_email.mjs && node fixtures/testar_descadastro_email.mjs && node fixtures/testar_campanhas_email.mjs && node fixtures/testar_pagina_vendas.mjs && node fixtures/testar_frases_inicio.mjs && node fixtures/testar_exportacao_painel.mjs && node fixtures/testar_rotulos_financeiro.mjs && node fixtures/testar_servicos.mjs && node fixtures/testar_continuidade_flashcards.mjs && node fixtures/testar_sincronia_aparelhos.mjs && node fixtures/testar_adiantar_ponta_a_ponta.mjs && node fixtures/testar_imagens_inicio.mjs && node fixtures/testar_amostras_inicio.mjs && node fixtures/testar_amostras_acesso.mjs && node fixtures/testar_orcamento_chunks.mjs && node fixtures/testar_pre_carga.mjs && node fixtures/testar_eventos.mjs && node fixtures/testar_carta_convite.mjs && node fixtures/testar_calendarios.mjs && node fixtures/testar_biblioteca.mjs && node fixtures/testar_porta_resumos.mjs && node fixtures/testar_estante_biblioteca.mjs && node fixtures/testar_salao_biblioteca.mjs && node fixtures/testar_busca_biblioteca.mjs && node fixtures/testar_espera_gato.mjs && node fixtures/testar_salao_cem.mjs && node fixtures/testar_pomodoro.mjs && node fixtures/testar_ordem_alternativas.mjs && node fixtures/testar_shorts.mjs && node fixtures/testar_videoaulas.mjs && node fixtures/testar_ultrassom.mjs && node fixtures/testar_classificacoes.mjs && node fixtures/testar_chatgpt.mjs && node fixtures/testar_bolinha_chatgpt.mjs && node scripts/atlas3d/montar_anatomia.mjs --checar",
+    "test:compra": "node fixtures/testar_compra_planos.mjs",
+    "validar": "python3 scripts/validar_acervo.py",
+    "funcoes:colar": "node scripts/juntar-funcoes.mjs",
+    "e2e:conquistas": "node fixtures/e2e_avisos_conquistas.mjs",
+    "e2e:sincronia": "node fixtures/e2e_sincronia_cronograma.mjs && node fixtures/e2e_sincronia_treino.mjs",
+    "dev:planejador": "vite -c vite.planejador.config.ts",
+    "test:planejador": "vitest run -c vite.planejador.config.ts"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.0",
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/jersey-10": "^5.3.0",
+    "@fontsource/pixelify-sans": "^5.3.0",
+    "@supabase/auth-js": "^2.116.0",
+    "@supabase/postgrest-js": "^2.116.0",
+    "dicom-parser": "^1.8.21",
+    "manifold-3d": "^4.0.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "onnxruntime-web": "1.22.0",
+    "playwright": "^1.49.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.9"
+  }
+}

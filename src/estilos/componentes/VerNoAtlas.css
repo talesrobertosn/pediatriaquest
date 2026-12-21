@@ -1,0 +1,46 @@
+/* Atlas 3D: convite no fim da questão (25/10/2026), irmão do livro da Biblioteca.
+   Um cubo isométrico em pixel art, com a malha do modelo 3D (medido em --u, o "pixel" do desenho), que flutua
+   e balança devagar sobre um palco quadriculado (até 26/10/2026 era um osso, que o Tales pediu para trocar); no clique, dá uma volta inteira antes de abrir o atlas. Com "reduzir movimento", parado. */
+.va-convite {
+  --u: 4px;
+  --va-tinta: #1b1208;
+  --va-palco: color-mix(in srgb, var(--va-area) 9%, var(--superficie-2, #f3f4f1));
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.6rem; align-items: center;
+  margin: 1.25rem 0; padding: 0.7rem 1.6rem 0.7rem 0.7rem;
+  border: 1px solid var(--traco); border-radius: 14px; background: var(--superficie); color: var(--texto);
+}
+:root[data-tema="escuro"] .va-convite { --va-tinta: #050807; --va-palco: color-mix(in srgb, var(--va-area) 13%, var(--superficie-2, #1f2726)); }
+
+.va-convite__palco {
+  position: relative; display: grid; place-items: center; align-self: stretch; min-height: 12rem; border-radius: 10px;
+  background: var(--va-palco); background-image: radial-gradient(color-mix(in srgb, var(--va-area) 22%, transparent) 1px, transparent 1.4px);
+  background-size: 18px 18px; background-position: 9px 9px; text-decoration: none; cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent;
+}
+.va-convite__flutua { display: block; animation: va-flutua 4.4s ease-in-out infinite; }
+.va-cubo { display: block; width: calc(var(--u) * 30); height: auto; overflow: visible; animation: va-gira 6s ease-in-out infinite; }
+.va-cubo__topo { fill: color-mix(in srgb, var(--va-area) 28%, #fff); }
+.va-cubo__esq { fill: color-mix(in srgb, var(--va-area) 72%, #fff); }
+.va-cubo__dir { fill: color-mix(in srgb, var(--va-area) 88%, #000); }
+.va-cubo__malha { fill: none; stroke: var(--va-tinta); stroke-width: 2; opacity: 0.28; }
+.va-cubo__borda { fill: none; stroke: var(--va-tinta); stroke-width: 4; stroke-linejoin: miter; }
+.va-convite__chao { position: absolute; bottom: 22%; width: calc(var(--u) * 26); height: calc(var(--u) * 2); background: color-mix(in srgb, var(--va-tinta) 18%, transparent); box-shadow: calc(var(--u) * 3) 0 0 color-mix(in srgb, var(--va-tinta) 10%, transparent), calc(var(--u) * -3) 0 0 color-mix(in srgb, var(--va-tinta) 10%, transparent); animation: va-sombra 4.4s ease-in-out infinite; }
+.va-convite__eixo { position: absolute; right: 0.6rem; bottom: 0.5rem; padding: 0 0.35rem; background: #0b2b27; color: #9fe3d4; font-family: var(--fonte-pixel); font-size: 0.72rem; box-shadow: 2px 2px 0 #072320; }
+.va-convite--girando .va-cubo { animation: va-volta 0.62s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+
+.va-convite__texto { display: grid; gap: 0.5rem; justify-items: start; }
+.va-convite__selo { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verdete); }
+.va-convite__selo b { padding: 0 0.35rem; background: var(--verdete-veu); border-radius: 999px; letter-spacing: 0.04em; }
+.va-convite__titulo { margin: 0; font-family: "Iowan Old Style", "Charter", Georgia, serif; font-size: 1.25rem; line-height: 1.2; }
+.va-convite__frase { margin: 0; color: var(--texto-2); line-height: 1.5; }
+.botao.va-convite__botao { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; border: 2px solid var(--px-borda); box-shadow: 3px 3px 0 var(--px-sombra); border-radius: 6px; }
+
+@keyframes va-flutua { 50% { transform: translateY(-7px); } }
+@keyframes va-sombra { 50% { transform: scaleX(0.85); opacity: 0.7; } }
+@keyframes va-gira { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes va-volta { to { transform: rotateY(360deg) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .va-convite *, .va-convite { animation: none !important; } }
+@media (max-width: 40rem) {
+  .va-convite { grid-template-columns: 1fr; padding: 0.7rem; gap: 0.9rem; }
+  .va-convite__palco { min-height: 9rem; }
+  .va-convite__texto { padding: 0 0.4rem 0.4rem; }
+}

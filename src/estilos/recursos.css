@@ -1,0 +1,424 @@
+/* ==========================================================================
+   Recursos do plano pago: convites, como a turma respondeu, Simulado
+   Nacional, plano até a prova e liga da residência.
+   O dourado marca o que é de assinante; o verde continua sendo o da ação.
+   ========================================================================== */
+
+/* ---- Base: selo, botão dourado, convite ---------------------------------- */
+.pg-selo {
+  display: inline-flex; align-items: center; gap: 0.35rem; flex: 0 0 auto;
+  padding: 0.14rem 0.6rem 0.14rem 0.2rem; border-radius: 999px;
+  background: linear-gradient(135deg, #ffe38a, #f2c14e); color: #4a3508;
+  border: 1px solid #e3ad2f; box-shadow: 0 2px 8px rgba(226, 170, 40, 0.28);
+  font-size: 0.72rem; font-weight: 750; letter-spacing: 0.02em; white-space: nowrap;
+}
+.botao.botao--ouro {
+  background: linear-gradient(135deg, #e7be63, #c9962f); border-color: #b9862a; color: #2b1d02; font-weight: 750;
+  box-shadow: 0 6px 18px rgba(185, 134, 42, 0.28);
+}
+.botao.botao--ouro:hover:not(:disabled) { background: linear-gradient(135deg, #efc970, #d3a038); border-color: #a87a1f; }
+
+.pg-convite {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem 1.25rem; align-items: start;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border-radius: var(--raio-grande);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--ouro) 18%, transparent), transparent 55%),
+    var(--superficie);
+  border: 1px solid color-mix(in srgb, var(--ouro) 35%, var(--traco));
+  box-shadow: var(--sombra-media);
+}
+.pg-convite__icone {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.25rem; height: 3.25rem; border-radius: var(--raio-cartao);
+  background: linear-gradient(135deg, #0b3a35, #14655e); color: #ffe3a3;
+  box-shadow: 0 8px 20px rgba(11, 58, 53, 0.25);
+}
+.pg-convite__corpo { display: grid; gap: 0.6rem; min-width: 0; }
+.pg-convite__selo { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; color: var(--ouro-texto); font-size: var(--meta); font-weight: 750; letter-spacing: 0.04em; text-transform: uppercase; }
+.pg-convite__titulo { margin: 0; font-size: clamp(1.25rem, 3vw, 1.55rem); letter-spacing: -0.01em; }
+.pg-convite__texto p { margin: 0; color: var(--texto-2); max-width: 60ch; }
+.pg-convite__itens { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.4rem 1rem; }
+.pg-convite__itens li { display: flex; gap: 0.45rem; align-items: flex-start; font-size: var(--corpo-menor); font-weight: 600; }
+.pg-convite__itens svg { flex: 0 0 auto; margin-top: 0.15rem; color: var(--acerto); }
+.pg-convite__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 0.4rem; }
+.pg-convite__nota { color: var(--texto-2); }
+.pg-convite--faixa { grid-template-columns: auto minmax(0, 1fr); padding: 1rem 1.1rem; gap: 0.9rem; }
+.pg-convite--faixa .pg-convite__icone { width: 2.6rem; height: 2.6rem; border-radius: var(--raio-controle); }
+.pg-convite--faixa .pg-convite__titulo { font-size: 1.1rem; }
+@media (max-width: 34rem) { .pg-convite { grid-template-columns: 1fr; } }
+
+/* ---- Como a turma respondeu ---------------------------------------------- */
+
+/* Treinar: filtros pela turma */
+.tr-pilula--turma { border-color: color-mix(in srgb, var(--ouro) 35%, var(--traco)); }
+.tr-pilula--bloqueada { color: var(--texto-2); background: var(--superficie-2); }
+.tr-pilula--bloqueada svg { color: var(--ouro-texto); }
+
+/* ---- Heróis dos recursos (mesma linguagem do ranking) --------------------- */
+.pe-heroi, .lg-heroi, .lg-convite {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(1.5rem, 4.5vw, 2.75rem);
+  border-radius: var(--raio-cartao); color: var(--sobre-heroi); box-shadow: var(--sombra-media);
+  background: var(--heroi);
+}
+.pe-heroi::before, .lg-heroi::before {
+  content: ""; position: absolute; z-index: -1; width: 30rem; height: 30rem; left: -12rem; bottom: -20rem; border-radius: 50%;
+  border: 1px solid var(--heroi-traco); box-shadow: 0 0 0 3rem rgba(255, 255, 255, 0.02), 0 0 0 6rem rgba(255, 255, 255, 0.015);
+}
+.pe-heroi h1, .lg-heroi h1, .lg-convite h1 { margin: 0 0 0.5rem; color: var(--sobre-heroi); font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; line-height: 1.05; }
+.pe-heroi p, .lg-heroi p, .lg-convite p { color: var(--sobre-heroi-2); }
+.pe-heroi__selo, .lg-heroi__selo {
+  display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 1rem !important;
+  padding: 0.3rem 0.8rem; border-radius: 999px;
+  background: rgba(232, 179, 79, 0.18); border: 1px solid rgba(255, 227, 163, 0.35);
+  color: #ffe3a3 !important; font-size: var(--meta); font-weight: 700; letter-spacing: 0.03em;
+}
+
+/* ---- Plano de estudo ------------------------------------------------------ */
+
+.pe-duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+
+/* ---- Plano até a prova ---------------------------------------------------- */
+
+/* ---- Liga da residência --------------------------------------------------- */
+
+/* ---- Início: vitrine dos recursos do assinante ---------------------------- */
+
+/* Painel: prévia da edição sorteada */
+
+/* Ranking: atalho para a liga ao lado das abas */
+
+/* ---- Página de planos: vitrine do herói e recursos ------------------------ */
+/* Alvos de toque dos links novos */
+.pg-vitrine__cabeca a, .vp-recurso a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; }
+
+/* ---- Temas que mais caem --------------------------------------------------- */
+.ti-heroi__legenda .ti-nivel { background: var(--heroi-vidro); border-color: var(--heroi-traco); color: var(--sobre-heroi); }
+.ti-heroi__legenda .ti-nivel--3, .ti-heroi__legenda .ti-nivel--2, .ti-heroi__legenda .ti-nivel--1 { background: var(--heroi-vidro); border-color: var(--heroi-traco); color: var(--sobre-heroi); }
+
+.ti-teaser { list-style: none; margin: 0.75rem 0 0.25rem; padding: 0; display: grid; gap: 0.35rem; max-width: 30rem; }
+.ti-teaser li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; padding: 0.45rem 0.7rem; border-radius: var(--raio-controle); background: var(--superficie-2); border: var(--borda); }
+.ti-teaser li > span:nth-child(2) { color: var(--texto-2); filter: blur(3px); letter-spacing: 0.05em; user-select: none; white-space: nowrap; overflow: hidden; }
+.ti-teaser li > span:first-child { font-weight: 850; color: var(--texto-2); }
+
+/* Página de vendas: amostra do ranking dos temas que mais caem */
+
+/* ---- Degustação: prévia desfocada dos recursos do assinante ---------------- */
+.dg { position: relative; isolation: isolate; border-radius: var(--raio-grande); }
+.dg__conteudo { filter: blur(5px) saturate(0.85); opacity: 0.75; pointer-events: none; user-select: none; }
+.dg__cortina {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: 1rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fundo, #f3f6f5) 10%, transparent), color-mix(in srgb, var(--fundo, #f3f6f5) 70%, transparent) 55%);
+  border-radius: inherit;
+}
+.dg__cartao {
+  display: grid; justify-items: center; gap: 0.45rem; max-width: 24rem; padding: 1.2rem 1.3rem; text-align: center;
+  border-radius: var(--raio-cartao); background: var(--superficie); border: 1px solid color-mix(in srgb, var(--ouro) 40%, var(--traco)); box-shadow: 0 18px 40px rgba(12, 40, 36, 0.18);
+}
+.dg__cadeado { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--ouro-veu); color: var(--ouro-texto); }
+.dg__titulo { margin: 0; font-weight: 800; font-size: 1.05rem; color: var(--texto); }
+.dg__texto { color: var(--texto-2); font-size: var(--corpo-menor); }
+.dg__texto p { margin: 0; }
+.dg__nota { color: var(--texto-2); font-size: var(--meta); }
+.dg--baixa .dg__cortina { align-items: end; padding-bottom: 1.25rem; }
+
+/* ---- Início: caixas de temas que mais caem e cronograma --------------------- */
+.cx {
+  position: relative; overflow: hidden; display: grid; gap: 0.8rem; align-content: start;
+  padding: clamp(1.1rem, 3vw, 1.4rem); border-radius: var(--raio-grande); background: var(--superficie); border: var(--borda); box-shadow: var(--sombra-media);
+}
+.cx--temas { background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--verdete) 10%, transparent), transparent 55%), var(--superficie); }
+.cx--crono { background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--verdete) 14%, transparent), transparent 55%), var(--superficie); }
+.cx__cabeca { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
+.cx__cabeca .meta { margin: 0; }
+.cx__cabeca h2 { margin: 0.1rem 0 0; font-size: 1.2rem; letter-spacing: -0.01em; }
+.cx__icone { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--raio-cartao); color: #fff; background: linear-gradient(135deg, #c9962f, var(--ouro)); box-shadow: 0 6px 14px color-mix(in srgb, var(--ouro) 30%, transparent); }
+.cx__icone--verde { background: linear-gradient(135deg, #0b3a35, #14655e); color: #ffe3a3; box-shadow: 0 6px 14px rgba(11, 58, 53, 0.22); }
+.cx__texto { margin: 0; color: var(--texto-2); font-size: var(--corpo-menor); line-height: 1.55; }
+.cx__texto strong { color: var(--texto); }
+.cx__link { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; font-weight: 700; font-size: var(--corpo-menor); justify-self: start; }
+.cx__botao { justify-self: start; }
+@media (max-width: 26rem) { .cx-top .ti-nivel { font-size: 0; gap: 0; padding: 0.25rem 0.45rem; } }
+.dg--compacta .dg__cartao { padding: 0.8rem 1rem; gap: 0.35rem; box-shadow: 0 10px 26px rgba(12, 40, 36, 0.14); }
+.dg--compacta .dg__cadeado { width: 2.1rem; height: 2.1rem; }
+.dg--compacta .dg__titulo { font-size: 0.95rem; }
+.dg--compacta .botao { min-height: 2.5rem; padding: 0.4rem 0.9rem; font-size: var(--corpo-menor); }
+
+/* ---- Cronograma: prévia para quem não assina -------------------------------- */
+
+/* ---- Página de vendas: as três perguntas, "inclui" e ajustes de celular ------ */
+
+.pg-selo__q { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #4a3508; color: #ffe38a; }
+
+/* ---- Início: Cronograma em destaque --------------------------------------- */
+.cr-destaque {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.4rem 2.2rem; align-items: center;
+  padding: clamp(1.4rem, 4.5vw, 2.6rem); border-radius: var(--raio-cartao); color: var(--sobre-heroi); box-shadow: var(--sombra-media);
+  background: var(--heroi);
+}
+.cr-destaque::before { content: ""; position: absolute; z-index: -1; width: 26rem; height: 26rem; right: -9rem; bottom: -16rem; border-radius: 50%; border: 1px solid var(--heroi-traco); box-shadow: 0 0 0 3rem rgba(255, 255, 255, 0.02), 0 0 0 6rem rgba(255, 255, 255, 0.015); }
+.cr-destaque__selo { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 0.6rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: rgba(242, 193, 78, 0.18); border: 1px solid rgba(255, 227, 138, 0.4); color: #ffe38a; font-size: var(--meta); font-weight: 750; letter-spacing: 0.03em; }
+.cr-destaque__nome { margin: 0; font-size: clamp(2.7rem, 7.5vw, 4.4rem); line-height: 0.95; letter-spacing: -0.035em; color: #fff; }
+.cr-destaque__lide { margin: 0.8rem 0 0; max-width: 42ch; color: var(--sobre-heroi-2); font-size: clamp(1rem, 2.2vw, 1.12rem); line-height: 1.55; }
+.cr-destaque__lide strong { color: #ffe38a; }
+.cr-destaque__passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.cr-destaque__passos li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8rem; align-items: start; padding: 0.8rem 0.95rem; border-radius: var(--raio-cartao); background: var(--heroi-vidro); border: 1px solid var(--heroi-traco); }
+.cr-destaque__passos strong { display: block; color: #fff; font-size: 1rem; }
+.cr-destaque__passos small { display: block; margin-top: 0.1rem; color: var(--sobre-heroi-2); font-size: var(--corpo-menor); line-height: 1.45; }
+.cr-destaque__passo-num { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #ffe38a; color: #3b2a06; font-weight: 850; }
+.cr-destaque__acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; }
+.cr-destaque__nota { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: var(--sobre-heroi-2); font-size: var(--corpo-menor); }
+.cr-destaque__painel { display: grid; gap: 0.55rem; padding: 1.2rem 1.3rem; border-radius: var(--raio-cartao); background: var(--heroi-vidro); border: 1px solid var(--heroi-traco); }
+.cr-destaque__painel p { margin: 0; color: var(--sobre-heroi-2); }
+.cr-destaque__painel p strong { color: #fff; }
+.cr-destaque__painel .botao { justify-self: start; margin-top: 0.3rem; }
+.cr-destaque__rotulo { color: var(--sobre-heroi-2); font-size: var(--meta); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.cr-destaque__meta { display: flex; align-items: baseline; gap: 0.5rem; }
+.cr-destaque__meta strong { font-size: 3rem; line-height: 1; color: #ffe38a; letter-spacing: -0.02em; }
+.cr-destaque__meta span { color: var(--sobre-heroi-2); }
+.cr-destaque__barra { display: block; height: 0.6rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.cr-destaque__barra span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffe38a, #f2c14e); }
+@media (max-width: 48rem) {
+  .cr-destaque { grid-template-columns: 1fr; }
+  .cr-destaque__acoes .botao { flex: 1 1 100%; }
+}
+.cr-destaque__acoes .botao { justify-content: center; text-align: center; }
+
+/* ---- Cronograma: semanas que abrem com os assuntos, e retomar a sessão -------- */
+.cr-destaque__link { justify-self: start; color: var(--sobre-heroi); font-size: var(--corpo-menor); font-weight: 700; }
+
+/* Cronograma: resumo sempre visível e o porquê de cada semana */
+
+
+.mn-carregando { min-height: 60vh; }
+
+/* ---- Sessão: deslizar para trocar de questão ------------------------------ */
+@keyframes dica-deslizar { 0% { opacity: 0; transform: translate(-50%, 8px); } 8%, 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 4px); } }
+
+/* ---- Convite para criar conta nas páginas com questões ------------------- */
+.exige-conta {
+  max-width: 34rem; margin: 2.5rem auto; padding: 2.2rem 1.8rem; text-align: center;
+  background: var(--superficie); border: 1px solid var(--traco); border-radius: var(--raio-grande); box-shadow: var(--sombra-media);
+}
+.exige-conta__simbolo { display: inline-flex; margin-bottom: 1rem; }
+.exige-conta h1 { margin: 0 0 .6rem; font-size: clamp(1.4rem, 3.4vw, 1.8rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.exige-conta > p { margin: 0 auto 1.2rem; max-width: 30rem; color: var(--texto-2); }
+.exige-conta > p.exige-conta__gratis { font-size: .92rem; padding: .8rem 1rem; border-radius: var(--raio-controle); background: var(--verdete-veu); color: var(--grafite); }
+.exige-conta__gratis a { font-weight: 600; }
+.exige-conta__lista { list-style: none; padding: 0; margin: 0 auto 1.5rem; display: grid; gap: .5rem; justify-content: center; text-align: left; }
+.exige-conta__lista li { display: flex; align-items: center; gap: .55rem; color: var(--texto); }
+.exige-conta__lista svg { color: var(--verdete); flex: none; }
+.exige-conta__acoes { display: flex; flex-direction: column; gap: .6rem; }
+.exige-conta__acoes .botao { justify-content: center; }
+@media (max-width: 30rem) { .exige-conta { margin: 1rem auto; padding: 1.6rem 1.1rem; } }
+
+
+
+
+/* Atalho dos planos (página inicial e Minha conta) e ícones em pixel art: globais. */
+.inicio-planos-atalho {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: .75rem 1rem;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem); border: var(--borda); border-radius: var(--raio-grande);
+  background: var(--superficie); color: var(--texto); text-decoration: none; transition: border-color .15s ease;
+}
+.inicio-planos-atalho:hover { border-color: color-mix(in srgb, var(--verdete) 40%, var(--traco)); color: var(--texto); }
+.inicio-planos-atalho__icone { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--raio-controle); background: var(--verdete-veu); color: var(--verdete); }
+.inicio-planos-atalho__texto { display: grid; gap: .25rem; }
+.inicio-planos-atalho__texto strong { font-size: 1.1rem; }
+.inicio-planos-atalho__texto small { color: var(--texto-2); font-size: var(--corpo-menor); line-height: 1.45; }
+.inicio-planos-atalho__acao { grid-column: 2; display: inline-flex; align-items: center; gap: .3rem; color: var(--verdete-tinta); font-weight: 700; font-size: var(--corpo-menor); }
+.icone-pixel { image-rendering: pixelated; display: block; }
+@keyframes pixel-pulo { 50% { transform: translateY(-4px); } }
+.inicio-planos-atalho {
+  grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  border: 2px solid color-mix(in srgb, var(--ouro) 70%, transparent);
+  background: radial-gradient(120% 140% at 0% 0%, var(--ouro-veu), transparent 60%), var(--superficie);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ouro) 18%, transparent);
+}
+.inicio-planos-atalho:hover { border-color: var(--ouro); transform: translateY(-2px); }
+.inicio-planos-atalho__icone { width: auto; height: auto; background: none; border-radius: 0; }
+.inicio-planos-atalho__texto em { font-style: normal; font-weight: 800; color: var(--ouro-texto); font-size: var(--corpo-menor); }
+.inicio-planos-atalho__acao { grid-column: 3; padding: 0.6rem 1rem; border-radius: 999px; background: linear-gradient(135deg, #f4cf7c, #c9952f); color: #3b2604 !important; white-space: nowrap; }
+.inicio-planos-atalho:hover .icone-pixel { animation: pixel-pulo 0.5s steps(3) 1; }
+@media (max-width: 40rem) {
+  .inicio-planos-atalho { grid-template-columns: auto minmax(0, 1fr); }
+  .inicio-planos-atalho__acao { grid-column: 1 / -1; justify-content: center; }
+}
+
+/* ---------- Cenas da temporada RPG (telas vazias e 404) ---------- */
+.cena-pixel { padding: 1.75rem 1.25rem 1.5rem; border-radius: var(--raio-cartao); background: var(--superficie); border: var(--borda); box-shadow: var(--sombra-media); text-align: center; }
+.cena-pixel__palco { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 1.6rem; height: 9.5rem; margin: 0 auto 1.1rem; max-width: 20rem; border-bottom: 4px solid #8a5a2b; }
+.cena-pixel__palco img { image-rendering: pixelated; }
+.cena-pixel__palco img:first-child { animation: cena-chama 1.2s steps(2) infinite; }
+.cena-pixel__zz { position: absolute; top: 0.2rem; left: 58%; display: grid; font-family: var(--fonte-pixel); font-weight: 700; color: var(--texto-2); line-height: 1; }
+.cena-pixel__zz span { animation: cena-zz 2.4s steps(3) infinite; }
+.cena-pixel__zz span:nth-child(1) { font-size: 0.9rem; } .cena-pixel__zz span:nth-child(2) { font-size: 1.15rem; margin-left: 0.6rem; animation-delay: 0.3s; } .cena-pixel__zz span:nth-child(3) { font-size: 1.5rem; margin-left: 1.3rem; animation-delay: 0.6s; }
+@keyframes cena-zz { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes cena-chama { 50% { transform: translateY(-2px); } }
+.cena-pixel h2 { margin: 0; font-size: 1.35rem; }
+.cena-pixel p { margin: 0.5rem auto 1rem; max-width: 34rem; color: var(--texto-2); }
+.mapa-perdido { padding: 1.6rem 1.25rem; border-radius: var(--raio-cartao); text-align: center; color: #fff; background: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(160deg, #1b130a, #3b2a14 60%, #5a3c18); }
+.mapa-perdido__codigo { margin: 0; font-family: var(--fonte-pixel); font-weight: 700; font-size: 3.4rem; line-height: 1; color: #f4cf7c; text-shadow: 0 3px 0 #6b4a0c; }
+.mapa-perdido__titulo { margin: 0.4rem 0 0; font-family: var(--fonte-pixel-titulo); font-weight: 400; font-size: 1.8rem; }
+.mapa-perdido__trilha { display: block; width: min(100%, 22rem); height: 6rem; margin: 0.8rem auto; }
+.mapa-perdido p:last-child { margin: 0; color: rgba(255, 255, 255, 0.85); }
+.mapa-perdido__dica { display: flex; gap: 0.75rem; align-items: center; padding: 0.8rem 1rem; border-radius: var(--raio-cartao); background: var(--ouro-veu); color: var(--ouro-texto); }
+.mapa-perdido__dica img { image-rendering: pixelated; flex: none; }
+@media (prefers-reduced-motion: reduce) { .cena-pixel__palco img:first-child, .cena-pixel__zz span { animation: none; } }
+
+/* ---------- Cronograma como jornada (temporada RPG) ---------- */
+.cr-destaque {
+  background: var(--heroi);
+  box-shadow: inset 0 0 0 2px rgba(244, 207, 124, 0.45), var(--sombra-media);
+}
+/* Pixel legível: sombra curta e um respiro entre as letras, para o C não virar D. */
+.cr-destaque__nome { font-family: var(--fonte-pixel-titulo); font-weight: 400; font-size: clamp(3.2rem, 9vw, 5.2rem); letter-spacing: 0.02em; line-height: 0.95; color: #f4cf7c; text-shadow: 0 3px 0 #6b4a0c; }
+.cr-destaque__texto-trilha { display: grid; gap: 1.1rem; align-content: start; }
+.cr-trilha { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: 0; }
+.cr-trilha__casa { position: relative; flex: 1 1 0; display: grid; justify-items: center; gap: 0.3rem; color: rgba(255, 255, 255, 0.75); font-family: var(--fonte-pixel); font-weight: 700; }
+.cr-trilha__casa::before { content: ""; position: absolute; z-index: 0; left: -50%; right: 50%; bottom: 1.55rem; border-top: 3px dashed rgba(244, 207, 124, 0.55); }
+.cr-trilha__casa:first-child::before { display: none; }
+.cr-trilha__bloco { position: relative; z-index: 1; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; background: #2a3c39; color: #cfe3df; font-size: 0.85rem; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35); }
+.cr-trilha__casa--feita .cr-trilha__bloco { background: #3fa66b; color: #fff; box-shadow: inset 0 -3px 0 #1f7a4d; }
+.cr-trilha__casa--atual .cr-trilha__bloco { background: #f4cf7c; color: #3b2a06; box-shadow: inset 0 -3px 0 #c9952f; outline: 2px solid #fff; outline-offset: 2px; }
+.cr-trilha__casa small { font-size: 0.72rem; }
+.cr-trilha__casa--atual small { color: #f4cf7c; }
+.cr-trilha__heroi { display: block; image-rendering: pixelated; animation: cr-passo 1s steps(2) infinite; }
+.cr-trilha__casa--prova img { image-rendering: pixelated; position: relative; z-index: 1; }
+@keyframes cr-passo { 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .cr-trilha__heroi { animation: none; } }
+.cr-blocos { display: grid; gap: 2px; }
+.cr-blocos span { height: 12px; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2); }
+.cr-blocos span.cheio { background: #f4cf7c; box-shadow: inset 0 -3px 0 #c9952f; }
+
+/* ---------- Pixel art viva (temporada RPG) ----------
+   Toda arte em pixel flutua de leve e dá um pulinho ao passar o mouse ou tocar.
+   :where() deixa a especificidade em zero: animações próprias de cada tela
+   (tocha, chama, coroa) continuam valendo. O pulo usa transform e a flutuação
+   usa translate, então os dois se somam sem brigar. */
+:where(img[src*="pixel/"], img[src*="emblemas/"], img[src*="ranking/mensageiro"], img[src*="ranking/carta"], img[src*="ranking/tachinha"]) {
+  animation: pixel-flutua 2.8s steps(4, jump-none) infinite;
+  transition: transform 0.18s steps(3);
+  cursor: default;
+}
+:where(img[src*="pixel/"], img[src*="emblemas/"], img[src*="ranking/mensageiro"], img[src*="ranking/carta"], img[src*="ranking/tachinha"]):nth-of-type(2n) { animation-delay: -0.7s; }
+:where(img[src*="pixel/"], img[src*="emblemas/"], img[src*="ranking/mensageiro"], img[src*="ranking/carta"], img[src*="ranking/tachinha"]):nth-of-type(3n) { animation-delay: -1.4s; }
+:where(li, a, button, div):nth-child(2n) > :where(img[src*="pixel/"], img[src*="emblemas/"]) { animation-delay: -0.9s; }
+:where(li, a, button, div):nth-child(3n) > :where(img[src*="pixel/"], img[src*="emblemas/"]) { animation-delay: -1.8s; }
+:where(img[src*="pixel/"], img[src*="emblemas/"], img[src*="ranking/mensageiro"], img[src*="ranking/carta"], img[src*="ranking/tachinha"]):hover,
+:where(img[src*="pixel/"], img[src*="emblemas/"], img[src*="ranking/mensageiro"], img[src*="ranking/carta"], img[src*="ranking/tachinha"]):active,
+:where(a, button, label, .cartao, .atalho):hover :where(img[src*="pixel/"], img[src*="emblemas/"], img[src*="ranking/mensageiro"]),
+:where(a, button, label):active :where(img[src*="pixel/"], img[src*="emblemas/"], img[src*="ranking/mensageiro"]) {
+  transform: translateY(-5px) scale(1.06);
+}
+@keyframes pixel-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+/* As cenas pintadas (o salão da Biblioteca, os topos das páginas, as pinturas por hora do dia) não são objetos: não
+   flutuam nem pulam com o mouse (Tales, 01/11/2026: "quando passa o mouse em cima da arte ela fica mexendo muito").
+   Vem depois e tem a mesma especificidade zero, então ganha das regras acima; a animação própria de cada tela continua. */
+:where(picture img, img[src*="pixel/paginas/"], img[src*="pixel/biblioteca/salao"], img[src*="-manha"], img[src*="-tarde"], img[src*="-noite"]),
+:where(a, button, label, .cartao, .atalho):hover :where(picture img, img[src*="pixel/paginas/"], img[src*="pixel/biblioteca/salao"], img[src*="-manha"], img[src*="-tarde"], img[src*="-noite"]) {
+  animation: none; transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(img[src*="pixel/"], img[src*="emblemas/"], img[src*="ranking/mensageiro"], img[src*="ranking/carta"], img[src*="ranking/tachinha"]) { animation: none; transition: none; }
+}
+
+/* ---------- Indique e ganhe (página inicial, temporada RPG) ---------- */
+.ig { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.25rem 2rem; align-items: center; padding: clamp(1.2rem, 3vw, 1.75rem); border-radius: var(--raio-cartao); color: #f3ead6;
+  border: 3px solid #c99a3b; box-shadow: 0 0 0 3px #3a2a12, 0 14px 32px rgba(27, 18, 8, 0.35);
+  background: radial-gradient(circle at 1px 1px, rgba(255, 220, 150, 0.08) 1px, transparent 0) 0 0 / 14px 14px, linear-gradient(160deg, #2a1d0e, #3a2a12 55%, #23412f); }
+.ig__selo { display: inline-block; margin: 0 0 0.5rem; padding: 0.1rem 0.5rem; background: #c99a3b; color: #1b1208; font-family: var(--fonte-pixel); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.ig h2 { margin: 0 0 0.4rem; font-size: clamp(1.35rem, 3.6vw, 1.8rem); color: #fff6e0; line-height: 1.15; }
+.ig h2 em { font-style: normal; margin-inline: 0.12em; font-family: var(--fonte-pixel-titulo); font-weight: 400; font-size: 1.3em; letter-spacing: 0.02em; color: #f4cf7c; }
+.ig__texto > p { margin: 0; color: #e6d9bd; line-height: 1.5; font-size: var(--corpo-menor); max-width: 52ch; }
+.ig__placar { margin-top: 0.6rem !important; font-family: var(--fonte-pixel); color: #f4cf7c !important; }
+.ig__placar b { font-size: 1.15rem; }
+.ig__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.ig__whatsapp, .ig__copiar { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: var(--raio-controle); font: inherit; font-size: var(--corpo-menor); font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.ig__whatsapp { background: #1fa855; color: #fff !important; border: 0; box-shadow: 0 3px 0 #13703a; }
+.ig__whatsapp:hover { background: #18914a; }
+.ig__copiar { background: transparent; color: #fff6e0; border: 2px solid #c99a3b; }
+.ig__copiar:hover { background: rgba(201, 154, 59, 0.18); }
+.ig__destaque { margin: 2rem 0 0.3rem 0.8rem !important; }
+.ig__fogo { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; padding: 0 2rem; font-family: var(--fonte-pixel-titulo); font-size: 1.9rem; font-weight: 400; letter-spacing: 0.02em; text-decoration: none;
+  color: #fff6e2 !important; text-shadow: 0 2px 0 #2a0802, 0 0 8px #2a0802; background: #5a1206; box-shadow: 0 0 0 3px #2a0802; transition: transform 0.08s steps(2); }
+.ig__fogo:hover { transform: translate(-1px, -2px); }
+.ig__mais { display: inline-flex; align-items: center; gap: 0.25rem; color: #f4cf7c !important; font-weight: 700; font-size: var(--corpo-menor); text-decoration: none; padding: 0 0.4rem; }
+.ig__trilha { list-style: none; margin: 0; padding: 0.9rem; display: grid; gap: 0.6rem; border-radius: var(--raio-controle); background: rgba(10, 8, 4, 0.35); border: 2px dashed rgba(201, 154, 59, 0.55); }
+.ig__trilha li { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 0.7rem; font-size: var(--corpo-menor); color: #f3ead6; font-weight: 600; }
+.ig__trilha img { image-rendering: pixelated; justify-self: center; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35)); }
+@media (max-width: 46rem) {
+  .ig { grid-template-columns: 1fr; }
+  .ig__acoes > .ig__whatsapp, .ig__acoes > .ig__copiar { flex: 1 1 auto; }
+}
+
+
+/* Questão dissertativa: escreve, compara com a resposta esperada e se autoavalia. */
+.dissertativa { display: grid; gap: 0.9rem; margin-top: 0.5rem; }
+.dissertativa__rotulo { display: flex; align-items: center; gap: 0.4rem; margin: 0; font-weight: 700; font-size: var(--corpo-menor); color: var(--texto-2); }
+.dissertativa__texto { width: 100%; min-height: 9rem; resize: vertical; line-height: 1.55; }
+.dissertativa__bloco { display: grid; gap: 0.4rem; padding: 0.9rem 1rem; border: var(--borda); border-radius: var(--raio-cartao); background: var(--superficie); }
+.dissertativa__bloco--esperada { border-color: var(--verdete); background: var(--verdete-veu); }
+.dissertativa__bloco--esperada .dissertativa__rotulo { color: var(--verdete); }
+.dissertativa__sua { margin: 0; white-space: pre-wrap; }
+.dissertativa__avaliar { display: grid; gap: 0.5rem; }
+
+/* Novidade dos OrtoQuestões Simulados para quem já tinha cronograma (página do Cronograma e Início). */
+.pe-novidade { display: grid; gap: 0.6rem; padding: 1.1rem 1.2rem; border-radius: var(--raio-grande); background: linear-gradient(135deg, var(--verdete-veu), var(--superficie) 75%); border: 1px solid color-mix(in srgb, var(--verdete) 45%, var(--traco)); box-shadow: var(--sombra-media); }
+.pe-novidade h2 { margin: 0; font-size: var(--titulo-3, 1.15rem); }
+.pe-novidade p { margin: 0; }
+.pe-novidade small { color: var(--texto-2); }
+.pe-novidade__selo { justify-self: start; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--verdete); color: #fff; font-size: var(--meta); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.atalho-flashcards { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border: 1px solid var(--traco); border-radius: var(--raio); background: var(--superficie); color: var(--texto); text-decoration: none; }
+.atalho-flashcards:hover { border-color: var(--verdete); }
+.atalho-flashcards > svg:first-child { color: var(--ouro-texto); }
+.atalho-flashcards span { display: grid; gap: 0.15rem; }
+.atalho-flashcards small { color: var(--texto-2); }
+
+
+/* Selo de novidade (25/10/2026): pílula dourada fina, com um brilho que atravessa a cada poucos segundos. */
+.selo-novo { position: relative; display: inline-flex; align-items: center; overflow: hidden; padding: 0.08rem 0.45rem; border: 1px solid color-mix(in srgb, #c9952f 60%, transparent); border-radius: 999px; background: linear-gradient(135deg, #fff7df, #f6dfa1); color: #6b4a06; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; vertical-align: middle; white-space: nowrap; }
+.selo-novo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%); transform: translateX(-120%); animation: selo-brilho 4.5s ease-in-out infinite; }
+:root[data-tema="escuro"] .selo-novo { background: linear-gradient(135deg, #4a3712, #6b4f17); color: #ffe2a0; border-color: #a9822e; }
+@keyframes selo-brilho { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .selo-novo::after { animation: none; display: none; } }
+
+
+/* Faixa dos planos na página inicial (25/10/2026): fina, dourada, sempre no começo para quem não assina. */
+.faixa-planos { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; padding: 0.75rem 1rem; border: 2px solid #c9952f; border-radius: 6px; background: linear-gradient(135deg, #fffaf0, #fbefd2); color: #3b2604; text-decoration: none; box-shadow: 4px 4px 0 color-mix(in srgb, #c9952f 30%, transparent); }
+.faixa-planos:hover { border-color: #a87a1d; color: #3b2604; }
+.faixa-planos img { image-rendering: pixelated; }
+.faixa-planos__texto strong { display: block; font-size: 1.02rem; }
+.faixa-planos__texto small { display: block; color: #6b5a3a; font-size: 0.84rem; line-height: 1.4; }
+.faixa-planos__acao { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.55rem 1rem; border-radius: 999px; background: linear-gradient(135deg, #f4cf7c, #c9952f); color: #3b2604; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 0 #8a6416; }
+:root[data-tema="escuro"] .faixa-planos { background: linear-gradient(135deg, #2e2412, #3a2d12); color: #ffe9b8; }
+:root[data-tema="escuro"] .faixa-planos__texto small { color: #d9c79e; }
+@media (max-width: 36rem) { .faixa-planos { grid-template-columns: auto minmax(0, 1fr); } .faixa-planos__acao { grid-column: 1 / -1; justify-content: center; } }
+
+/* Ícones em pixel desenhados em CSS (40px), usados no menu e nos atalhos da página inicial. */
+.ip-px { position: relative; flex: none; display: block; width: 40px; height: 40px; }
+.ip-px i { position: absolute; display: block; box-shadow: 0 0 0 2px #1b1208; }
+.ip-px--cartas i { width: 22px; height: 28px; border-radius: 2px; }
+.ip-px--cartas i:nth-child(1) { left: 4px; top: 8px; background: #2f7d62; transform: rotate(-12deg); }
+.ip-px--cartas i:nth-child(2) { left: 10px; top: 5px; background: #f4cf7c; transform: rotate(-2deg); }
+.ip-px--cartas i:nth-child(3) { left: 15px; top: 6px; background: #f6f1e3; transform: rotate(10deg); }
+.ip-px--cartas i:nth-child(3)::after { content: ""; position: absolute; left: 6px; right: 6px; top: 9px; height: 3px; background: #b5523a; box-shadow: 0 6px 0 #b5523a; }
+.ip-px--livros i { bottom: 4px; width: 9px; box-shadow: 0 0 0 2px #1b1208, inset 0 5px 0 -3px rgba(244, 207, 124, 0.9); }
+.ip-px--livros i:nth-child(1) { left: 5px; height: 26px; background: #2f7d62; }
+.ip-px--livros i:nth-child(2) { left: 16px; height: 32px; background: #b5523a; }
+.ip-px--livros i:nth-child(3) { left: 27px; height: 22px; background: #3d6aa8; transform: rotate(12deg); transform-origin: bottom left; }
+.ip-px--osso { transform: rotate(-30deg); }
+.ip-px--osso i { background: #f1e6cd; }
+.ip-px--osso i:nth-child(1) { left: 9px; top: 17px; width: 22px; height: 6px; }
+.ip-px--osso i:nth-child(2), .ip-px--osso i:nth-child(3) { top: 12px; width: 9px; height: 16px; border-radius: 4px; background: linear-gradient(to bottom, #f1e6cd 0 45%, #cdbb93 45% 55%, #f1e6cd 55%); }
+.ip-px--osso i:nth-child(2) { left: 2px; }
+.ip-px--osso i:nth-child(3) { right: 2px; }
+:root[data-tema="escuro"] .ip-px i { box-shadow: 0 0 0 2px #050807; }
+
+/* Atlas 3D: a mão dissecada do próprio atlas no lugar do osso desenhado (pedido do Tales, 25/10/2026). */
+.ip-atlas-icone { flex: none; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18)); }
+.ip-atlas-icone { width: 44px; height: 44px; margin: -4px 0; }

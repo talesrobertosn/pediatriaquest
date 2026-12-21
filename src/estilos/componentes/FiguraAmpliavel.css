@@ -1,0 +1,186 @@
+/* Figura da questão (FiguraAmpliavel): moldura pixel com a lupa à vista e a
+   janela em tela cheia com zoom (pinça, roda, clique, + e −). Só o cartão da
+   questão usa este componente; a base (.questao__figura, .janela-imagem) segue em base.css. */
+
+/* ---------- A figura na página ---------- */
+.questao__figura:has(> .figura-ampliavel) {
+  border: 2px solid var(--px-borda); border-radius: 4px; overflow: visible;
+  background: var(--superficie-2); box-shadow: 4px 4px 0 var(--px-sombra);
+}
+.figura-ampliavel { position: relative; display: block; width: 100%; border-radius: 2px 2px 0 0; overflow: hidden; }
+.questao__figura:has(> .figura-ampliavel):not(:has(figcaption)) .figura-ampliavel { border-radius: 2px; }
+.figura-ampliavel img { margin-inline: auto; }
+.figura-ampliavel:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* A lupa: uma placa pixel no canto, sempre visível (não só no hover), alvo de 44 px. */
+.figura-lupa {
+  position: absolute; right: 0.5rem; bottom: 0.5rem;
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 0.75rem 0 0.65rem;
+  background: var(--px-ouro); color: var(--px-tinta);
+  box-shadow: 0 0 0 2px var(--px-tinta), 3px 3px 0 2px var(--px-ouro-sombra);
+  font-family: var(--fonte-pixel-titulo); font-weight: 400; font-size: 1.15rem; line-height: 1; letter-spacing: 0.03em;
+  pointer-events: none;
+  transition: transform var(--duracao-rapida) var(--curva), box-shadow var(--duracao-rapida) var(--curva);
+}
+.figura-lupa svg { flex: none; }
+@media (hover: hover) {
+  .figura-ampliavel:hover .figura-lupa { transform: translate(-1px, -1px); box-shadow: 0 0 0 2px var(--px-tinta), 4px 4px 0 2px var(--px-ouro-sombra); }
+}
+.figura-ampliavel:active .figura-lupa { transform: translate(2px, 2px); box-shadow: 0 0 0 2px var(--px-tinta), 1px 1px 0 2px var(--px-ouro-sombra); }
+:root[data-tema="escuro"] .figura-lupa { box-shadow: 0 0 0 2px #000, 3px 3px 0 2px var(--px-ouro-sombra); }
+.questao__figura:has(> .figura-ampliavel) figcaption { border-top: 2px dotted var(--px-borda); padding: 0.5rem 0.7rem; line-height: 1.45; }
+@media (max-width: 30rem) { .figura-lupa__texto { display: none; } .figura-lupa { padding: 0; width: 44px; justify-content: center; } }
+@media print { .figura-lupa { display: none; } }
+
+/* ---------- A janela em tela cheia ---------- */
+.janela-imagem.jz {
+  z-index: var(--z-janela, 1000);
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr);
+  place-items: stretch; place-content: stretch; gap: 0.5rem;
+  padding: max(0.6rem, env(safe-area-inset-top)) 0.6rem max(0.8rem, env(safe-area-inset-bottom));
+  background: rgba(8, 12, 12, 0.97);
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .janela-imagem.jz { animation: jz-entra 0.16s var(--curva) both; }
+}
+@keyframes jz-entra { from { opacity: 0; } }
+
+.jz-barra { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.jz-zoom { display: inline-flex; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.06); }
+.jz-botao {
+  display: inline-grid; place-items: center; min-width: 48px; height: 48px; padding: 0 0.6rem; border: 0; border-radius: 0;
+  background: transparent; color: #f2f4f3; cursor: pointer;
+  font-family: var(--fonte-pixel-titulo); font-weight: 400; font-size: 1.7rem; line-height: 1;
+  transition: background-color var(--duracao-rapida) var(--curva);
+}
+.jz-zoom .jz-botao + .jz-botao { box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.18); }
+.jz-botao svg { display: block; }
+.jz-botao--nivel { min-width: 4.4rem; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.jz-botao:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.jz-botao:disabled { color: rgba(242, 244, 243, 0.62); cursor: default; }
+.jz-botao:focus-visible { outline: 3px solid var(--pixel-ouro, #f4cf7c); outline-offset: -3px; }
+.jz-fechar { background: var(--px-ouro); color: var(--px-tinta); box-shadow: 0 0 0 2px #000, 3px 3px 0 2px var(--px-ouro-sombra); }
+.jz-fechar:hover:not(:disabled) { background: #ffdf95; }
+.jz-fechar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.jz-palco {
+  position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: zoom-in;
+}
+.jz-palco--ampliada { cursor: grab; }
+.jz-palco--ampliada.jz-palco--gesto { cursor: grabbing; }
+.jz-imagem {
+  display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
+  transform-origin: center center; will-change: transform;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16), 0 20px 60px rgba(0, 0, 0, 0.5);
+  -webkit-user-drag: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jz-palco:not(.jz-palco--gesto) .jz-imagem { transition: transform 0.18s var(--curva); }
+}
+.jz .janela-imagem__legenda { color: #e6ebe9; }
+.jz-dica { color: rgba(242, 244, 243, 0.8); opacity: 1; }
+.jz-dica--mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .jz-dica--toque { display: none; } .jz-dica--mouse { display: inline; } }
+
+/* Acabamento suave (19/10/2026): moldura e "Ampliar" arredondados, como o resto do cartão. */
+.qz-cartao .questao__figura:has(> .figura-ampliavel) { border: 1px solid var(--traco); border-radius: 14px; box-shadow: none; overflow: hidden; }
+.qz-cartao .questao__figura:has(> .figura-ampliavel) figcaption { border-top: 1px solid var(--traco); }
+.qz-cartao .figura-ampliavel, .qz-cartao .questao__figura:has(> .figura-ampliavel):not(:has(figcaption)) .figura-ampliavel { border-radius: 0; }
+.figura-lupa, :root[data-tema="escuro"] .figura-lupa { border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); font-family: var(--fonte-texto); font-weight: 700; font-size: 0.85rem; letter-spacing: 0; }
+@media (hover: hover) { .figura-ampliavel:hover .figura-lupa { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); } }
+.figura-ampliavel:active .figura-lupa { transform: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+.jz-zoom { border-radius: 999px; overflow: hidden; }
+.jz-zoom .jz-botao { font-family: var(--fonte-texto); font-weight: 700; font-size: 1.2rem; }
+.jz-fechar { border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+
+/* ---------- Vidro líquido (Tales, 13/12/2026: "fundo mais clarinho, meio liquid glass iPhone") ----------
+   A janela deixa de ser um pano preto: vira um véu de vidro claro e desfocado,
+   a página continua sugerida por trás. Botões, lupa e moldura em vidro também. */
+.janela-imagem.jz {
+  --jz-vidro: rgba(255, 255, 255, 0.58);
+  --jz-vidro-forte: rgba(255, 255, 255, 0.78);
+  --jz-aresta: rgba(255, 255, 255, 0.85);
+  --jz-tinta: #16201f;
+  --jz-tinta-2: rgba(22, 32, 31, 0.68);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    rgba(226, 233, 231, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  color: var(--jz-tinta);
+}
+:root[data-tema="escuro"] .janela-imagem.jz {
+  --jz-vidro: rgba(255, 255, 255, 0.16);
+  --jz-vidro-forte: rgba(255, 255, 255, 0.26);
+  --jz-aresta: rgba(255, 255, 255, 0.32);
+  --jz-tinta: #f2f5f4;
+  --jz-tinta-2: rgba(242, 245, 244, 0.78);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+    rgba(92, 104, 104, 0.42);
+}
+/* Sem desfoque no navegador: véu mais opaco, para a página de trás não atrapalhar. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .janela-imagem.jz { background: rgba(232, 238, 236, 0.96); }
+  :root[data-tema="escuro"] .janela-imagem.jz { background: rgba(52, 60, 60, 0.96); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .janela-imagem.jz { background: rgb(232, 238, 236); }
+  :root[data-tema="escuro"] .janela-imagem.jz { background: rgb(52, 60, 60); }
+}
+
+/* Botões: pílulas de vidro com brilho na aresta de cima. */
+.jz-zoom, .jz-fechar {
+  background: var(--jz-vidro);
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--jz-aresta), inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 8px 24px -8px rgba(20, 30, 30, 0.35);
+}
+.jz-botao { color: var(--jz-tinta); }
+.jz-zoom .jz-botao + .jz-botao { box-shadow: inset 1px 0 0 rgba(127, 140, 140, 0.25); }
+.jz-botao:hover:not(:disabled) { background: var(--jz-vidro-forte); }
+.jz-botao:disabled { color: var(--jz-tinta-2); opacity: 0.6; }
+.jz-botao:focus-visible { outline: 3px solid var(--foco, #2f7d6d); outline-offset: -3px; }
+.jz-fechar { color: var(--jz-tinta); }
+.jz-fechar:hover:not(:disabled) { background: var(--jz-vidro-forte); }
+.jz-fechar:focus-visible { outline: 3px solid var(--foco, #2f7d6d); outline-offset: 3px; }
+
+/* A imagem flutua sobre o vidro: cantos suaves, aresta clara e sombra macia. */
+.jz-imagem {
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 1px 2px rgba(20, 30, 30, 0.12), 0 24px 60px -12px rgba(20, 30, 30, 0.4);
+}
+:root[data-tema="escuro"] .jz-imagem { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 24px 60px -12px rgba(0, 0, 0, 0.55); }
+
+.jz .janela-imagem__legenda { color: var(--jz-tinta); }
+.jz .janela-imagem__legenda .figura-fonte a { color: inherit; }
+.jz-dica { color: var(--jz-tinta-2); }
+
+/* ---------- A moldura da figura na questão, em vidro ---------- */
+.qz-cartao .questao__figura:has(> .figura-ampliavel) {
+  border: 1px solid color-mix(in srgb, var(--traco) 70%, transparent);
+  border-radius: 16px;
+  background: var(--superficie-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(20, 30, 30, 0.06), 0 10px 28px -16px rgba(20, 30, 30, 0.35);
+}
+:root[data-tema="escuro"] .qz-cartao .questao__figura:has(> .figura-ampliavel) {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px -16px rgba(0, 0, 0, 0.7);
+}
+.qz-cartao .questao__figura:has(> .figura-ampliavel) figcaption { border-top-color: color-mix(in srgb, var(--traco) 60%, transparent); }
+
+/* "Ampliar" em pílula de vidro sobre a imagem (antes dourada e chapada). */
+.figura-lupa, :root[data-tema="escuro"] .figura-lupa {
+  background: rgba(255, 255, 255, 0.62); color: #16201f;
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+}
+:root[data-tema="escuro"] .figura-lupa { background: rgba(40, 48, 48, 0.55); color: #f2f5f4; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 18px -6px rgba(0, 0, 0, 0.6); }
+@media (hover: hover) {
+  .figura-ampliavel:hover .figura-lupa { background: rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 10px 22px -6px rgba(0, 0, 0, 0.45); }
+  :root[data-tema="escuro"] .figura-ampliavel:hover .figura-lupa { background: rgba(60, 70, 70, 0.7); }
+}
+/* A imagem pousada dentro da moldura, com folga e cantos suaves. */
+.qz-cartao .questao__figura:has(> .figura-ampliavel) > .figura-ampliavel { padding: 6px; }
+.qz-cartao .figura-ampliavel img { border-radius: 10px; }

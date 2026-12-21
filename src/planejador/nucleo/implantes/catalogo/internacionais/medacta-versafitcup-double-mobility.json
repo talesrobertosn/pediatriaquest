@@ -1,0 +1,72 @@
+{
+  "fabricante": "Medacta",
+  "nome": "Versafitcup Double Mobility",
+  "tipo": "cúpula",
+  "url": "https://api.fda.gov/device/udi.json?search=brand_name%3AVERSAFITCUP&limit=1000",
+  "baseDados": "openFDA · UDI",
+  "data": "2026-12-15",
+  "observacao": "Diâmetro da cúpula metálica conforme a descrição UDI.",
+  "fixacao": "não cimentada",
+  "tamanhos": [
+    {
+      "codigo": "01.26.46MB",
+      "udi": "07630030808012",
+      "tamanho": "46",
+      "diametroExternoMm": 46
+    },
+    {
+      "codigo": "01.26.48MB",
+      "udi": "07630030808036",
+      "tamanho": "48",
+      "diametroExternoMm": 48
+    },
+    {
+      "codigo": "01.26.50MB",
+      "udi": "07630030808067",
+      "tamanho": "50",
+      "diametroExternoMm": 50
+    },
+    {
+      "codigo": "01.26.52MB",
+      "udi": "07630030808098",
+      "tamanho": "52",
+      "diametroExternoMm": 52
+    },
+    {
+      "codigo": "01.26.54MB",
+      "udi": "07630030808128",
+      "tamanho": "54",
+      "diametroExternoMm": 54
+    },
+    {
+      "codigo": "01.26.56MB",
+      "udi": "07630030808173",
+      "tamanho": "56",
+      "diametroExternoMm": 56
+    },
+    {
+      "codigo": "01.26.58MB",
+      "udi": "07630030808203",
+      "tamanho": "58",
+      "diametroExternoMm": 58
+    },
+    {
+      "codigo": "01.26.60MB",
+      "udi": "07630030808234",
+      "tamanho": "60",
+      "diametroExternoMm": 60
+    },
+    {
+      "codigo": "01.26.62MB",
+      "udi": "07630030808265",
+      "tamanho": "62",
+      "diametroExternoMm": 62
+    },
+    {
+      "codigo": "01.26.64MB",
+      "udi": "07630030808296",
+      "tamanho": "64",
+      "diametroExternoMm": 64
+    }
+  ]
+}
