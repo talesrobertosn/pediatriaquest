@@ -50,7 +50,7 @@ export function Biblioteca({id}:{id?:string}){
     if(!livro)return <section className="bb-erro"><h1>Resumo não encontrado</h1><p>Este resumo ainda não foi escrito, ou o endereço mudou.</p><a className="botao principal" href="#/resumos">Ver a biblioteca</a></section>;
     const opcoes=new URLSearchParams(consulta);
     const completo=opcoes.get("aprofundar")==="1"?aprofundar(livro):undefined,longo=completo&&acesso==="fechado"?cortarLivro(completo):completo;
-    return <Suspense fallback={espera}><Leitor key={acesso} livro={longo??livro} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
+    return <Suspense fallback={espera}><Leitor key={acesso+consulta} livro={longo??livro} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
   }
   return <Salao livros={livros}/>;
 }

@@ -37,7 +37,7 @@ const pagina = (rota: string[]) => {
   if(primeiro==="flashcards")return <Suspense fallback={<p role="status">Abrindo os flashcards…</p>}><Flashcards rota={rota}/></Suspense>;
   if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
-  if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
+  if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo&&segundo+comConsulta()}/></Suspense>;
   if (primeiro==="atlas" || primeiro?.startsWith("atlas?")) return <Suspense fallback={<p role="status">Abrindo o atlas…</p>}><Atlas3D/></Suspense>;
   if (estudo.includes(primeiro)) {
     const area = <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;

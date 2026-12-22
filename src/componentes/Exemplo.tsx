@@ -1,5 +1,5 @@
 import {Eye} from "lucide-react";
-import {useEffect,useState,type ReactNode} from "react";
+import {useLayoutEffect,useState,type ReactNode} from "react";
 import {abrirGaveta,fecharGaveta} from "../treino/modelo/gaveta";
 import {BotoesConta,PortaoConta,type Motivo} from "./ConviteConta";
 
@@ -17,9 +17,9 @@ export function SoParaVer({motivo,children}:{motivo:Motivo;children:ReactNode}){
  * com um estudo inventado, uma faixa que diz isso o tempo todo e nada gravado.
  */
 export function Exemplo({pagina,nome,gaveta,children}:{pagina:string;nome:string;gaveta:Map<string,unknown>;children:ReactNode}){
-  // Aberta já no desenho: os componentes de dentro leem o plano e as sessões na primeira pintura.
+  // Aberta já no desenho: os componentes de dentro leem o plano e as sessões na primeira pintura, e gravam nos efeitos deles.
   abrirGaveta(pagina,gaveta);
-  useEffect(()=>{abrirGaveta(pagina,gaveta);return ()=>fecharGaveta(gaveta)},[pagina,gaveta]);
+  useLayoutEffect(()=>{abrirGaveta(pagina,gaveta);return ()=>fecharGaveta(gaveta)},[pagina,gaveta]);
   return <div className="exemplo">
     <aside className="exemplo-faixa" aria-label="Página de exemplo">
       <p><strong className="exemplo-selo"><Eye size={16} aria-hidden="true"/>Exemplo: entre para ver o seu</strong> <span>Os números desta página são inventados, só para mostrar como fica {nome}.</span></p>

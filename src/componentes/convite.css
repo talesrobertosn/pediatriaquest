@@ -45,8 +45,8 @@
 .corte-conta__linhas i:nth-child(5n) { width: 58%; }
 .corte-conta__cartao { position: relative; display: grid; justify-items: center; gap: 10px; box-sizing: border-box; width: min(34rem, 100%); margin-top: 92px; padding: 24px clamp(16px, 4vw, 30px) 26px; text-align: center;
   background: var(--ped-cartao); color: var(--ped-texto); border: 1px solid var(--ped-traco); border-radius: 26px; box-shadow: var(--sombra-2); font-family: var(--fonte-texto); font-size: 1rem; line-height: 1.5; }
-.corte-conta__cartao h2 { margin: 0; font-size: 1.45rem; line-height: 1.2; color: var(--ped-texto); text-wrap: balance; }
-.corte-conta__cartao p { margin: 0; color: var(--ped-texto-2); }
+.corte-conta .corte-conta__cartao h2 { margin: 0; font-family: var(--fonte-titulo, inherit); font-size: 1.45rem; line-height: 1.2; color: var(--ped-texto); text-wrap: balance; }
+.corte-conta .corte-conta__cartao p { margin: 0; color: var(--ped-texto-2); }
 .corte-conta__selo { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ped-marca-veu); color: var(--ped-marca-forte); }
 .corte-conta__cartao .convite-acoes { margin-top: 6px; }
 
@@ -60,3 +60,6 @@
   .exemplo-faixa .convite-acoes { display: flex; gap: 8px; }
   .exemplo-faixa .botao { flex: 1 1 auto; min-height: 44px; padding: 8px 12px; font-size: .88rem; }
 }
+/* No leitor, folga para a pílula do progresso não cobrir os botões; no modo de páginas, o convite fica em uma página só. */
+.lr .corte-conta { padding-bottom: 130px; }
+.lr[data-modo=paginas] .corte-conta { break-inside: avoid; margin-top: 0; padding-bottom: 0; }
