@@ -19,6 +19,10 @@ LIVROS, TEXTO = RAIZ / "livros", RAIZ / ".texto"
 APELIDOS = {"sbp1": "vol 1 SBP", "sbp2": "vol 2 SBP", "usp": "Pronto-socorro", "soperj": "Soperj", "raras": "Rare Diseases"}
 CABECA = re.compile(r"^\s*(SEÇÃO|SECAO|CAPÍTULO|CAPITULO|SECTION|CHAPTER)\s+([\dIVXL]+(?:\.\d+)?)\b\s*(.*)$", re.I)
 
+# Páginas em que o texto extraído perdeu o hífen de um intervalo na quebra de linha (conferido em 22/12/2026).
+GRUDADOS = {("raras", 1048): "3-5", ("sbp1", 1166): "1-5 years", ("sbp1", 1526): "1-2 anos", ("usp", 1584): "1-2x/dia",
+            ("sbp2", 586): "2-3%", ("sbp2", 635): "2-4%"}
+
 def plano(s): return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower()
 
 def arquivos():
@@ -90,6 +94,8 @@ def main():
         ini = int(a[2]); fim = int(a[3]) if len(a) > 3 else ini
         for f in range(ini, fim + 1):
             print(f"\n===== folha {f} · {onde(itens, f)} =====")
+            for (livro, pagina), certo in GRUDADOS.items():
+                if pagina == f and achar(livro) == pdf: print(f"ATENÇÃO: aqui o livro diz {certo}; o texto abaixo perdeu o hífen.")
             print(re.sub(r"[ \t]{3,}", "  ", re.sub(r"\n{3,}", "\n\n", pags[f - 1])))
     else: sys.exit(__doc__)
 
