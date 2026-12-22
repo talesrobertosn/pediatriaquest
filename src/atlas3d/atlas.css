@@ -423,7 +423,7 @@ body:has(.atlas) > #raiz { display: none; }
    borda dura em pixel), cena com luz de estúdio e chão sutil, tipografia com mais respiro.
    O pixel fica nos detalhes de marca (selos), não na estrutura. */
 .atlas {
-  --at-palco: radial-gradient(70% 60% at 50% 38%, #FFFFFF 0%, #FFF8EE 45%, #F3E6D2 100%);
+  --at-palco: radial-gradient(70% 60% at 50% 38%, #FFFFFF 0%, #FFFFFF 45%, #EFEAE2 100%);
   --at-vidro: color-mix(in srgb, var(--superficie) 78%, transparent);
   --at-borda: color-mix(in srgb, var(--texto) 9%, transparent);
   --at-sombra: 0 1px 1px rgba(16, 28, 26, 0.04), 0 10px 30px -8px rgba(16, 28, 26, 0.18);
@@ -601,7 +601,7 @@ body:has(.atlas) > #raiz { display: none; }
 .atlas--corpo .at-modo button[aria-checked="true"] svg:last-child:not(:first-child) { display: none; }
 
 /* no Corpo inteiro, o palco ganha um leve tom quente para a pessoa sentir que mudou de lugar */
-.atlas--corpo { --at-palco: radial-gradient(70% 60% at 50% 38%, #FFFFFF 0%, #FFF5EC 45%, #F5E2D6 100%); }
+.atlas--corpo { --at-palco: radial-gradient(70% 60% at 50% 38%, #FFFFFF 0%, #FFFFFF 45%, #F1E6E4 100%); }
 :root[data-tema="escuro"] .atlas--corpo { --at-palco: radial-gradient(70% 60% at 50% 38%, #3A2C48 0%, #221A2E 55%, #16111F 100%); }
 .atlas--corpo .at-chip--explorar svg { color: #8a4b5a; }
 

@@ -352,7 +352,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
       c.width = img.width; c.height = img.height
       const g = c.getContext('2d')!
       const escuro = document.documentElement.dataset.tema === 'escuro'
-      g.fillStyle = escuro ? '#1E1A2E' : '#FFF8EE'
+      g.fillStyle = escuro ? '#1E1A2E' : '#FFFFFF'
       g.fillRect(0, 0, c.width, c.height)
       g.drawImage(img, 0, 0)
       const k = Math.max(1, c.width / 1200)
