@@ -5,7 +5,7 @@
 .mesa-ped a:hover { color: var(--ped-texto); background: var(--ped-cartao-2); }
 .mesa-ped a[aria-current="page"] { background: var(--ped-marca-veu); color: var(--ped-marca-forte); box-shadow: inset 0 0 0 1px var(--ped-marca-forte); }
 .mesa-ped svg { width: 17px; height: 17px; flex: none; }
-.mesa-ped__atalhos { display: inline-flex; gap: 2px; }
+.mesa-ped__atalhos { display: inline-flex; flex-wrap: wrap; gap: 2px; }
 .mesa-ped__atalhos a { color: var(--ped-marca-forte); padding-inline: 10px; }
 .mesa-nota { font-size: 14px; color: var(--ped-texto-2); margin: 26px 0 18px; }
 
