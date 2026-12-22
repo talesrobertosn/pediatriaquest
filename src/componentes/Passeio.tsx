@@ -1,3 +1,4 @@
+import { Ambiente } from "./Animado";
 import { Vinheta } from "./Vinheta";
 import { useEffect, useRef, useState } from "react";
 import { Personagem, type Quem } from "./Personagem";
@@ -122,6 +123,7 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
       <img key={fundo} className="paisagem" src={fundo}
         srcSet={lugar==="calculadoras" ? fundos[`../arte/casa/calculadoras-${escuro?"noite":"dia"}-680.webp`]+" 680w, "+fundo+" 1254w" : undefined}
         sizes={lugar==="calculadoras"?"(max-width: 940px) 100vw, 520px":undefined} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}}/>
+      {lugar==="quintal" && <Ambiente quintal/>}
       {!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
         onClick={e => {
           const caixa = e.currentTarget.getBoundingClientRect();

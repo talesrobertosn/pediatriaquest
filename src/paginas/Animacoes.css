@@ -1,0 +1,9 @@
+.estudio h2{margin:2rem 0 .75rem}
+.estudio-controles{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.estudio-controles button{min-height:44px;padding:0 14px;border-radius:22px;font:inherit;font-weight:600;color:var(--ped-texto);background:var(--ped-cartao);border:1px solid var(--ped-traco)}
+.estudio-controles [aria-pressed=true]{background:var(--ped-marca);color:var(--ped-sobre-marca)}
+.estudio-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.estudio figure{margin:0;padding:10px;background:var(--ped-marca-veu);border-radius:20px;text-align:center}
+.estudio figcaption{font-size:.9rem}
+.estudio strong{display:block}
+@media(max-width:740px){.estudio-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}

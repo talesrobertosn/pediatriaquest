@@ -13,6 +13,7 @@ const Biblioteca = lazy(()=>import("./biblioteca/Biblioteca").then(m=>({default:
 const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar})));
 // Só em npm run dev: a página em que o Tales guarda livros, provas e planilhas no próprio computador.
 const BibliotecaLocal = import.meta.env.DEV ? lazy(()=>import("./biblioteca/BibliotecaLocal")) : null;
+const Animacoes = import.meta.env.DEV ? lazy(()=>import("./paginas/Animacoes")) : null;
 const Atlas3D = lazy(()=>import("./atlas3d/PaginaAtlas").then(m=>({default:m.PaginaAtlas})));
 const estudo = ["treinar","sessao","cronograma","minha-pagina","conquistas","desempenho","favoritas","erros","revisao","temas","questao"];
 // Páginas que só existem com conta: o visitante vê o convite, como no Orto. O resto da área de estudo abre para todos,
@@ -50,6 +51,7 @@ const pagina = (rota: string[]) => {
   if(primeiro==="minha-conta")return <MinhaConta/>;
   if(primeiro==="termos"||primeiro==="privacidade"||primeiro==="contato")return <Institucional pagina={primeiro}/>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
+  if(Animacoes && primeiro==="animacoes") return <Animacoes/>;
   if(BibliotecaLocal&&primeiro==="biblioteca-local")return <Suspense fallback={<p role="status">Abrindo a biblioteca local…</p>}><BibliotecaLocal/></Suspense>;
   if (primeiro === "vacinas") return <Suspense fallback={<p role="status">Abrindo calendário…</p>}><Vacinas /></Suspense>;
   if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo&&segundo+comConsulta()}/></Suspense>;
@@ -80,11 +82,11 @@ export const App = () => {
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","simulado-nacional","conta","calculadoras","treinar","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","animacoes","simulado-nacional","conta","calculadoras","treinar","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
         <div className="folha" key={rota.join("/")}><Suspense fallback={<p role="status">Abrindo página…</p>}>{pagina(rota)}</Suspense></div>
       </main>
-      {rota[0]!=="admin" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
+      {rota[0]!=="admin" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />
       <BarraCelular atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
     </>

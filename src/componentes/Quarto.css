@@ -21,3 +21,12 @@
 .quarto-turma .controle-quarto button:hover{background:#ffffff35}
 @media(max-width:820px){.heroi .quarto-turma{order:-1}}
 @media(prefers-reduced-motion:reduce){.quarto-turma .lunar,.quarto-turma .desenho{transition:none}}
+
+/* Os controles ficam acima da sombra do quarto. A ambulância passa acima dos atalhos. */
+.palco .quarto-turma .controle-quarto{z-index:3;top:1.5%}
+.palco .quarto-turma .controle-quarto :is(button,.ampliar){width:44px;height:44px;color:#fff8ee}
+.palco .quarto-turma .controle-quarto svg{stroke:#fff8ee}
+@media(max-width:600px){
+  .ini-heroi:not(.ini-heroi--painel) .palco .quarto-turma .ator-pepe{bottom:max(20%,104px)}
+  .ini-heroi:not(.ini-heroi--painel) .palco .quarto-turma :is(.ator-gigi,.ator-tata){bottom:max(22%,108px)}
+}

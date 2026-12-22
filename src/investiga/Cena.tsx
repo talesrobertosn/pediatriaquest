@@ -1,3 +1,4 @@
+import { Animado } from "../componentes/Animado";
 import { useEffect, useRef, useState } from "react";
 import { useTurma } from "../componentes/Turma";
 import { Search, MapPin, CalendarRange, Files } from "lucide-react";
@@ -8,6 +9,14 @@ const artes = import.meta.glob("../arte/investiga/*.webp", { eager: true, import
 >;
 export const arte = (nome: string) => artes["../arte/investiga/" + nome + ".webp"];
 export function Figura({ nome, classe = "" }: { nome: string; classe?: string }) {
+  if (nome === "gigi-lupa" || nome === "gigi-aponta" || nome === "gigi-comemora") {
+    const acao = nome === "gigi-lupa" ? "lupa" : nome === "gigi-aponta" ? "aponta" : "vitoria";
+    return (
+      <span className={classe}>
+        <Animado personagem="gigi" acao={acao} tamanho="100%" />
+      </span>
+    );
+  }
   const medidas: Record<string, number[]> = {
     "fundo-dia": [2400, 1350],
     "fundo-noite": [2400, 1350],
@@ -16,8 +25,6 @@ export function Figura({ nome, classe = "" }: { nome: string; classe?: string })
     lactente: [768, 1024],
     "lactente-febre": [768, 1024],
     mapa: [1500, 1000],
-    "gigi-aponta": [823, 900],
-    "gigi-comemora": [823, 900],
   };
   const [w, h] = medidas[nome] ?? [900, 900];
   return (

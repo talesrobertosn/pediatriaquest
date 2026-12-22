@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "
 import { createPortal } from "react-dom";
 import { ArrowRight, X } from "lucide-react";
 import { ferramentas } from "../../../nucleo/catalogo";
-import { Personagem } from "../Personagem";
+import { Animado } from "../Animado";
 import { nomes, useTurma } from "../Turma";
 import { BuscaPortal } from "./BuscaPortal";
 import { ContinuarJornada } from "./ContinuarJornada";
@@ -57,7 +57,7 @@ export function Portal({ caminho, fechar, focarBusca = false }: { caminho: strin
       <header className="pt-cabeca">
         <div className="pt-cabeca__linha">
           <div className="pt-saudacao">
-            <span className="pt-saudacao__guia"><Personagem quem={guia} tamanho={64} movimento="aceno" quieto={pausa || digitando} /></span>
+            <span className="pt-saudacao__guia"><Animado personagem={guia} tamanho={64} acao="aceno" quieto={pausa || digitando || !!document.querySelector(".ped-sessao,.sn-tempo,.quarto-turma[data-pausa=true]")} /></span>
             <span className="pt-saudacao__texto">
               <strong>{cumprimento(new Date().getHours())}</strong>
               <small>{linhaDaSequencia(jornada)}</small>
