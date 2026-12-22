@@ -1,3 +1,4 @@
+import {destinoDoCartao} from "../biblioteca/ligacoes";
 import {useState} from "react";
 import {ArrowUpRight,BookOpen} from "lucide-react";
 import {textoDaReferencia,urlResumo,usarLivros} from "../biblioteca/dados";
@@ -42,12 +43,13 @@ export function Verso({ cartao, subtema }: { cartao: Cartao; subtema: string }) 
 /** De onde o cartão veio: a questão e, quando existe, o resumo (primeiro o que explica a questão, depois o do assunto). */
 function Origem({ cartao, subtema }: { cartao: Cartao; subtema: string }) {
   const livros = usarLivros();
-  const ids = cartao.questoes.map(idDaQuestao);
+  const ids = (cartao.questoes ?? []).map(idDaQuestao);
   const doAssunto = livros && indiceDeResumos(livros)(subtema);
-  const resumo = livros?.find(l => l.questoes?.some(q => ids.includes(q))) ?? livros?.find(l => l.subtemas?.includes(subtema)) ?? doAssunto;
+  const alvo=destinoDoCartao(livros??[],cartao.resumo);
+  const resumo = alvo?.livro ?? livros?.find(l => l.questoes?.some(q => ids.includes(q))) ?? livros?.find(l => l.subtemas?.includes(subtema)) ?? doAssunto;
   return <p className="fl-origem">
-    {cartao.questoes.map((q, i) => <button key={q} type="button" className="fl-link" title="Abrir a questão de origem"
+    {(cartao.questoes ?? []).map((q, i) => <button key={q} type="button" className="fl-link" title="Abrir a questão de origem"
       onClick={() => abrirRodada([ids[i]], "treino", nomeDaQuestao(q))}>{nomeDaQuestao(q)} <ArrowUpRight size={15} aria-hidden="true" /></button>)}
-    {resumo && <a className="fl-link" href={urlResumo(resumo.id)}><BookOpen size={15} aria-hidden="true" /> Resumo: {resumo.titulo}</a>}
+    {resumo && <a className="fl-link" href={urlResumo(resumo.id,alvo?.bloco)}><BookOpen size={15} aria-hidden="true" /> Resumo: {resumo.titulo}</a>}
   </p>;
 }

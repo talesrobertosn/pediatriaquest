@@ -6,7 +6,7 @@ import {ehUmaDas13} from "../temas/areas";
 import {temFigura} from "../imagens";
 import type {Dados, Modo, Questao} from "../tipos";
 
-export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas"};
+export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas",simulado:"Ped Simulados"};
 export const estados = {todas:"Todas", novas:"Não respondidas", erradas:"Errei", certas:"Acertei", favoritas:"Favoritas", revisarHoje:"Revisar hoje",incertas:"Chute ou dúvida",dominadas:"Dominadas",notas:"Com anotações"};
 export const ordens = {mista:"Embaralhar", recente:"Mais recentes", antiga:"Mais antigas", prova:"Ordem do caderno"};
 export type Recorte = {
@@ -30,7 +30,7 @@ export function indexar(questoes:Questao[], dados:Dados) {
       todas:true,novas:!t,erradas:t?.c===false,certas:t?.c===true,
       revisarHoje:fila.has(q.id),dominadas:dominada(t),incertas:t?.confianca==="chute"||t?.confianca==="duvida",
       favoritas:favoritas.has(q.id),notas:!!dados.notas[q.id]?.trim(),
-      comentada:!!(q.comentada||q.comentario||q.correta||q.conceito||q.porAlternativa)};
+      comentada:q.prova.tipo==="simulado"||!!(q.comentada||q.comentario||q.correta||q.conceito||q.porAlternativa)};
   });
 }
 export type Linha = ReturnType<typeof indexar>[number];

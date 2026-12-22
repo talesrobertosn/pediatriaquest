@@ -144,3 +144,6 @@
   .ped-resumo__capa{width:46px}
 }
 .ped-resumo__parte .texto-editorial+.texto-editorial,.ped-resumo__parte .texto-editorial+.ped-resumo__ir{margin-top:.85em}
+
+/* Os quadros do comentário ("No livro", "Na prova") são <aside>: não herdam a lateral presa da sessão. */
+.ped-sessao .texto-editorial aside.te-nota,.ped-sessao .ped-cm aside.te-nota{position:relative;top:auto;display:block;padding:2.5rem 1rem .9rem}

@@ -131,6 +131,11 @@ export function Cartao(props:Props) {
       :<AcaoResponder confianca={item.confianca} marcada={!!marcada} teclas={props.dicasTeclado?letras.length:0} mudar={confianca=>trocar({confianca})}
         rotulo={marcada?"Responder "+letraExibida(ordem,marcada):"Escolha uma alternativa"} responder={props.responder}/>)}
     {corrigir && <Resultado {...{q,item,dados,turma,certa,ordem}} rotulo={l=>letraExibida(ordem,l)} agora={!abriuCorrigida} comentada={comentario}/>}
+    {corrigir && !!q.baseadaEm?.length && <p>Baseada em: {q.baseadaEm.map((chave,i)=>{
+      const [id,numero]=chave.split(":");
+      const nome=id.replace(/^tep-(\d{4})$/,"TEP $1").replace(/^discursiva-(\d{4})$/,"TEP $1 discursiva");
+      return <span key={i}>{i>0 && ", "}<a href={"#/questao/"+chave}>{nome}, questão {numero}</a></span>;
+    })}</p>}
     {corrigir && <div className="ped-ancora-comentario" ref={blocoComentario}>
       <Comentario q={q} comentario={comentado.comentario} estado={comentado.estado} tentar={comentado.tentar}
         escolhida={item.valor} alternativas={alternativas} originais={originais} ordem={ordem}/></div>}
@@ -154,7 +159,7 @@ export function Cartao(props:Props) {
     {corrigir && props.proxima && <button type="button" className="ped-principal ped-proxima" onClick={props.avancar}>{props.proxima}<ArrowRight aria-hidden="true"/></button>}
     {corrigir && props.avulsa && <div className="ped-linha">{props.avulsa.treinarTema&&<button type="button" className="ped-principal" onClick={props.avulsa.treinarTema}>Treinar este tema</button>}<a href="#/treinar">Montar outra sessão</a></div>}
     {provisoria && <small>O PedCurso identifica a prova como 2021. O documento rotulado 2022 repete a prova. A chave é provisória.</small>}
-    <small>Material histórico para estudo. As orientações podem ter mudado. · <span className="ped-id">{q.id}</span></small>
+    <small>{q.prova.tipo!=="simulado" && "Material histórico para estudo. As orientações podem ter mudado. · "}<span className="ped-id">{q.id}</span></small>
     {corrigir && <AtalhosAdmin q={q}/>}
   </article>;
 }

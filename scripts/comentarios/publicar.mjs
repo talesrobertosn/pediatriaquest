@@ -54,7 +54,7 @@ for (const arquivo of readdirSync(origem).filter((n) => /^tep-\d{4}\.json$/.test
 // O índice sai do que está publicado, para nunca apontar para arquivo que não existe.
 if (!conferir || existsSync(DESTINO)) {
   const indice = {};
-  for (const arquivo of readdirSync(DESTINO).filter((n) => /^tep-\d{4}\.json$/.test(n)).sort())
+  for (const arquivo of readdirSync(DESTINO).filter((n) => /^(?:tep-\d{4}|ped-simulado-[a-z0-9-]+)\.json$/.test(n)).sort())
     indice[arquivo.replace(".json", "")] = Object.keys(ler(join(DESTINO, arquivo))).length;
   gravar("indice.json", serializar(indice));
 }

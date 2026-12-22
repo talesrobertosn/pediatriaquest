@@ -33,11 +33,12 @@ function lerRascunho():Recorte{
 }
 
 const DESCRICAO_TIPO:Record<Tipo,string>={
+  simulado:"Questões autorais do Ped Questões, baseadas no que já caiu",
   objetiva:"Múltipla escolha do Título de Especialista em Pediatria",
   discursiva:"Casos de resposta livre, sem correção automática",
   externa:"Residência e áreas de atuação. O enunciado não está no site"
 };
-const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Outras provas"};
+const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Outras provas",simulado:"Ped Simulados"};
 const SITUACOES_LIVRES:Estado[]=["todas","novas","favoritas","notas"];
 /** O que cada situação seleciona, dito por extenso. */
 const DESCRICAO_SITUACAO:Record<Estado,string>={
@@ -102,6 +103,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const prontos=useMemo(()=>atalhos(base),[base]);
   const temClassificacao=arvore.some(t=>t.nome!=="Sem classificação");
   const temImagem=grupo.some(l=>temFigura(l.q)), temComentario=grupo.some(l=>l.comentada);
+  const porNome=f.tipo==="externa"||f.tipo==="simulado";
   const livres=f.tipo==="discursiva";
 
   // A próxima edição inteira: a mais recente com gabarito da banca que ainda não foi concluída.
@@ -184,7 +186,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
   // Filtros fora do caminho principal que estão valendo, cada um com o seu "tirar".
   const valem:{rotulo:string;tirar:Partial<Recorte>}[]=[
-    ...provas.filter(p=>f.provas.includes(p.id)).map(p=>({rotulo:f.tipo==="externa"?p.nome:String(p.ano),tirar:{provas:f.provas.filter(x=>x!==p.id)}})),
+    ...provas.filter(p=>f.provas.includes(p.id)).map(p=>({rotulo:porNome?p.nome:String(p.ano),tirar:{provas:f.provas.filter(x=>x!==p.id)}})),
     ...(f.dificuldade?[{rotulo:DIFICULDADES.find(d=>d[0]===f.dificuldade)![1],tirar:{dificuldade:"" as const}}]:[]),
     ...(f.busca.trim()?[{rotulo:"texto “"+f.busca.trim()+"”",tirar:{busca:""}}]:[]),
     ...(f.imagem?[{rotulo:"só com imagem",tirar:{imagem:false}}]:[]),
@@ -407,13 +409,13 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
         {bloco("mais","Mais filtros",nMais?nMais+(nMais===1?" ativo":" ativos"):"Nenhum ativo","Opcional. Edição, opções, ordem das questões e busca no texto.",<>
           <div className="tn-grupo">
-            <span className="tn-grupo__rotulo" id="tn-edicoes">{f.tipo==="externa"?"Caderno":"Edição"}</span>
-            <div className={"tn-pilulas"+(f.tipo==="externa"?" tn-pilulas--longas":"")} role="group" aria-labelledby="tn-edicoes">
+            <span className="tn-grupo__rotulo" id="tn-edicoes">{porNome?"Caderno":"Edição"}</span>
+            <div className={"tn-pilulas"+(porNome?" tn-pilulas--longas":"")} role="group" aria-labelledby="tn-edicoes">
               <button type="button" className="tn-pilula" aria-pressed={!f.provas.length} onClick={()=>atualizar({provas:[]})}>Todas</button>
               {provas.map(p=>{
                 const marcada=f.provas.includes(p.id), n=contagem.porProva.get(p.id)??0;
                 return <button key={p.id} type="button" className="tn-pilula" aria-pressed={marcada} disabled={!marcada&&!n}
-                  onClick={()=>atualizar({provas:alternar(f.provas,p.id)})}>{f.tipo==="externa"?p.nome:p.ano}<span className="tn-num">{qtd(n)}</span></button>;
+                  onClick={()=>atualizar({provas:alternar(f.provas,p.id)})}>{porNome?p.nome:p.ano}<span className="tn-num">{qtd(n)}</span></button>;
               })}
             </div>
           </div>

@@ -48,7 +48,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
     {estado==="falhou" && <p className="ped-cm-espera" role="status">O comentário não pôde ser carregado. <button type="button" className="ped-cm-vinculo" onClick={tentar}>Tentar de novo</button></p>}
     {estado==="pronto" && <p className="ped-cm-preparo">
       <Hourglass aria-hidden="true"/>
-      <span><strong>Comentário em preparo.</strong> {livro?"Sua resposta fica guardada para comparar quando ele chegar.":gabarito?"Por enquanto vale o gabarito da banca: "+vista(gabarito)+".":"Esta questão está sem gabarito confirmado."}</span>
+      <span><strong>Comentário em preparo.</strong> {livro?"Sua resposta fica guardada para comparar quando ele chegar.":gabarito?(q.prova.tipo==="simulado"?"Gabarito do Ped Questões: ":"Por enquanto vale o gabarito da banca: ")+vista(gabarito)+".":"Esta questão está sem gabarito confirmado."}</span>
     </p>}
     {estado!=="carregando" && apoio}
   </section>;

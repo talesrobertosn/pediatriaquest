@@ -5,7 +5,7 @@ export function valido(d:Indicadores){
   return !!d && [d.cadastros,d.recentes,d.copias].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=d.cadastros)
     && typeof d.atualizado==="string" && Number.isFinite(Date.parse(d.atualizado));
 }
-export const tipos={objetiva:"TEP objetiva",discursiva:"TEP discursiva",externa:"Outras provas"};
+export const tipos={objetiva:"TEP objetiva",discursiva:"TEP discursiva",externa:"Outras provas",simulado:"Ped Simulados"};
 export const texto=(s:string)=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
 export const numero=(n:number)=>n.toLocaleString("pt-BR");
 export function selecionar(provas:Prova[],busca:string,tipo:string,pendentes:boolean){

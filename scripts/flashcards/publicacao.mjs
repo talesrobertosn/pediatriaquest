@@ -11,7 +11,7 @@ const ARQUIVO = /^figuras\/[\w-][\w./-]*\.(?:jpe?g|png|webp)$/i;
 const FIGURA = /!\[([^\]]*)\]\(([^)]+)\)/g;
 const HTML = /<\/?[a-z][^>]*>/i;
 const CAMPOS_BARALHO = ["area", "subtema", "cartoes"];
-const CAMPOS_CARTAO = ["id", "frente", "verso", "fonte", "questoes", "figura"];
+const CAMPOS_CARTAO = ["id", "frente", "verso", "fonte", "questoes", "figura", "resumo"];
 const CAMPOS_FONTE = ["livro", "edicao", "capitulo", "pagina"];
 const CAMPOS_FIGURA = ["arquivo", "legenda", "lado"];
 const estranhos = (o, campos) => Object.keys(o).filter((k) => !campos.includes(k));
@@ -24,7 +24,14 @@ const objeto = (v) => !!v && typeof v === "object" && !Array.isArray(v);
  *   classes: provas/temas.json; questoes: ids no formato "tep-2017:31"
  * @returns {{erros:string[], indice:{versao:1, baralhos:object[]}}}
  */
-export function conferirBaralhos(arquivos, { classes, questoes, temFigura }) {
+export function conferirBaralhos(arquivos, { classes, questoes, temFigura, biblioteca = [] }) {
+  const secoes = new Set();
+  for (const livro of biblioteca) {
+    for (const [, titulo] of livro.texto.matchAll(/^#{2,3} (.+)$/gm)) {
+      for (const tema of [livro.id, livro.titulo, ...(livro.subtemas ?? [])])
+        secoes.add(slug(tema) + "#" + slug(titulo));
+    }
+  }
   const erros = [], baralhos = [], donos = new Map();
   const cobrados = new Map(), conhecidos = new Set();
   for (const [id, { tema, subtema }] of Object.entries(classes)) {
@@ -53,6 +60,8 @@ export function conferirBaralhos(arquivos, { classes, questoes, temFigura }) {
         if (!texto(c[lado])) ruim("sem " + lado);
         else if (HTML.test(c[lado])) ruim("HTML no texto (" + lado + ")");
       }
+      if(c.resumo!==undefined && (typeof c.resumo!=="string" || c.resumo.split("#").length!==2 || !c.resumo.split("#").every(texto)))
+        ruim("resumo deve indicar subtema#secao");
       const f = c.fonte;
       if (!objeto(f)) ruim("sem fonte");
       else {
@@ -60,7 +69,12 @@ export function conferirBaralhos(arquivos, { classes, questoes, temFigura }) {
           if (!texto(typeof f[campo] === "number" ? String(f[campo]) : f[campo])) ruim("fonte sem " + { livro: "livro", capitulo: "capítulo", pagina: "página" }[campo]);
         if (estranhos(f, CAMPOS_FONTE).length) ruim("campo desconhecido na fonte: " + estranhos(f, CAMPOS_FONTE).join(", "));
       }
-      if (!Array.isArray(c.questoes) || !c.questoes.length) ruim("sem questão de origem");
+      if (c.resumo !== undefined && !secoes.has(texto(c.resumo).split("#").map(slug).join("#")))
+        ruim("seção do resumo inexistente: " + c.resumo);
+      if (c.questoes !== undefined && !Array.isArray(c.questoes)) ruim("questoes deve ser uma lista");
+      else if (!c.questoes?.length) {
+        if (!texto(c.resumo)) ruim("sem questão de origem ou seção de resumo");
+      }
       else for (const q of c.questoes)
         if (typeof q !== "string" || !/-\d+$/.test(q) || !questoes.has(q.replace(/-(\d+)$/, ":$1"))) ruim("questão de origem não existe: " + q);
       const figuras = ["frente", "verso"].flatMap((lado) => [...texto(c[lado]).matchAll(FIGURA)].map((m) => ({ legenda: m[1], arquivo: m[2] })));

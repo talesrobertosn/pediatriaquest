@@ -97,7 +97,7 @@ function Caminho({resumo}:{resumo:Resumo}){
     <dl className="ini-caminho__fatos">
       <div><dt>Hoje</dt><dd>{dia?.folga?"Dia de folga no plano":lote.length?<>{dia.revisar.length} para rever · {dia.novas.length} novas · cerca de {Math.ceil(lote.length*duracao)} min</>:"Tudo em dia"}</dd></div>
       <div><dt>Esta semana</dt><dd>Novas {rot.novasSemana} de {rot.metaNovas} · Revisões {rot.revSemana} de {rot.metaRev}</dd></div>
-      <div><dt>No banco do TEP</dt><dd>{(rot.total-rot.pendentes).toLocaleString("pt-BR")} de {rot.total.toLocaleString("pt-BR")} objetivas vistas</dd></div>
+      <div><dt>No banco do TEP</dt><dd>{(rot.total-rot.pendentes).toLocaleString("pt-BR")} objetivas vistas</dd></div>
     </dl>
   </a>;
 }

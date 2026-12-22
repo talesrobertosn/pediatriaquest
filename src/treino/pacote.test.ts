@@ -27,3 +27,10 @@ test("confere a mesma versão e soma apenas o que falta ou mudou",async()=>{
   expect(await auditarArquivos(pacote,ler)).toEqual({falhas:2,bytes:6});
   expect(await auditarArquivos(pacote,async()=>new Response("abc"))).toEqual({falhas:0,bytes:0});
 });
+
+test("as figuras editoriais do pacote ficam na pasta de uma área",()=>{
+  const com=(nome:string)=>validarPacote({...p,arquivos:[...p.arquivos,arquivo(nome)]});
+  expect(tamanho(com("figuras/teste/cores-1.2.jpeg"))).toBe(50);
+  for(const nome of ["figuras/../cores.jpeg","figuras/cores.jpeg","figuras/teste/livro.pdf"])
+    expect(()=>com(nome)).toThrow();
+});

@@ -7,6 +7,7 @@ import {INDICE,lerArquivos} from "../../scripts/flashcards/arquivos.mjs";
 import exemplo from "./exemplo/baralho-exemplo.json";
 
 const acervo={
+  biblioteca:[{id:"um-tema", titulo:"Um tema", texto:"## Seção"}],
   classes:{"tep-2017:31":{tema:"Respiratório",subtema:"Asma"},"tep-2018:1":{tema:"Respiratório",subtema:"Asma"},"outra:1":{tema:"Respiratório",subtema:"Asma"}},
   questoes:new Set(["tep-2017:31"]),temFigura:(a:string)=>a==="figuras/respiratorio/a.jpeg",
 };
@@ -54,4 +55,10 @@ test("os baralhos publicados estão certos e o índice está em dia",()=>{
   const {erros,indice}=conferirBaralhos(arquivos,real);
   expect([...ilegiveis,...erros]).toEqual([]);
   expect(readFileSync(INDICE,"utf8").replace(/\r\n/g,"\n")).toBe(serializar(indice));
+});
+test("cartão aceita uma seção explícita e rejeita uma ligação incompleta",()=>{
+  expect(recusa({questoes:undefined,resumo:"um-tema#secao"})).toBe("");
+  expect(recusa({questoes:[],resumo:"um-tema#secao"})).toBe("");
+  expect(recusa({questoes:[],resumo:"um-tema#outra"})).toContain("inexistente");
+  expect(recusa({resumo:"um-tema#"})).toContain("resumo");
 });

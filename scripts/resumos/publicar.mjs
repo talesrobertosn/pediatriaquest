@@ -39,6 +39,7 @@ for (const arquivo of readdirSync(origem).filter((n) => n.endsWith(".json")).sor
   let dados;
   // Outro agente pode estar gravando este arquivo agora: se vier pela metade, a publicação anterior fica como está.
   try { dados = ler(join(origem, arquivo)); } catch (e) { erros.push(arquivo + ": não é um JSON válido agora (" + e.message + ")"); continue; }
+  if(dados?.versao==="compacto"&&!args.includes("--com-aprofundamento")){erros.push(id+": use --com-aprofundamento para o compacto");continue}
   const r = publicarResumo(id, dados, acervo);
   erros.push(...r.erros); avisos.push(...r.avisos);
   if (r.item) { novos.push(r.item); console.log(id + ": " + r.item.texto.length + " caracteres, " + r.item.questoes.length + " questões, " + r.item.referencias.length + " referências"); }

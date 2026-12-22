@@ -42,7 +42,7 @@ export function publicarProva(idProva, origem, questoes) {
   const ano = idProva.replace(/^tep-/, "");
   const porNumero = new Map(questoes.map((q) => [q.numero, q]));
   const saida = {}, erros = [];
-  const chaves = Object.keys(origem).sort((a, b) => Number(a.split("-")[1]) - Number(b.split("-")[1]));
+  const chaves = Object.keys(origem).sort((a, b) => Number(a.split("-").at(-1)) - Number(b.split("-").at(-1)));
   for (const chave of chaves) {
     const numero = Number(new RegExp("^" + ano + "-(\\d+)$").exec(chave)?.[1]);
     const c = origem[chave];
