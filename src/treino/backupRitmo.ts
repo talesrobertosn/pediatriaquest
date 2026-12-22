@@ -43,14 +43,19 @@ export function prepararRitmo(valor:unknown){
 }
 export type PreviaRitmo=NonNullable<ReturnType<typeof prepararRitmo>>;
 
+export function combinarRitmo({local,recebido}:Pick<PreviaRitmo,"local"|"recebido">,preferirArquivo=false){
+  const moderno=local?.teto!==undefined||recebido.teto!==undefined;
+  const atual=moderno?comTeto(local??{}):local;
+  const arquivo=moderno?comTeto(recebido):recebido;
+  const unido=preferirArquivo?{...atual,...arquivo}:{...arquivo,...atual};
+  if(unido.limite!==undefined&&unido.teto!==undefined)unido.limite=normalizar(unido).limite;
+  return unido;
+}
+
 export function unirRitmo({local,recebido}:PreviaRitmo,preferirArquivo=false){
   try{
     if(JSON.stringify(exportarRitmo())!==JSON.stringify(local))return false;
-    const moderno=local?.teto!==undefined||recebido.teto!==undefined;
-    const atual=moderno?comTeto(local??{}):local;
-    const arquivo=moderno?comTeto(recebido):recebido;
-    const unido=preferirArquivo?{...atual,...arquivo}:{...arquivo,...atual};
-    if(unido.limite!==undefined&&unido.teto!==undefined)unido.limite=normalizar(unido).limite;
+    const unido=combinarRitmo({local,recebido},preferirArquivo);
     return gravar(chaveRitmo,unido);
   }catch{return false}
 }
