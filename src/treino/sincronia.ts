@@ -34,13 +34,15 @@ function conferir(t:Tentativa){
   return {id,data,modo,resposta,certa,segundos,confianca};
 }
 
+class Divergencia extends Error {}
+
 export function unirHistorico(conta:Tentativa[],local:Tentativa[]){
   const unicas=new Map<string,Tentativa>();
   for(const item of [...conta,...local]){
     const t=conferir(item);
     const chave=identificador(t);
     const anterior=unicas.get(chave);
-    if(anterior && JSON.stringify(anterior)!==JSON.stringify(t))throw Error("Respostas divergentes");
+    if(anterior && JSON.stringify(anterior)!==JSON.stringify(t))throw new Divergencia("Respostas divergentes");
     unicas.set(chave,t);
   }
   return [...unicas.values()].sort((a,b)=>a.data-b.data || a.id.localeCompare(b.id));
@@ -120,9 +122,12 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
         await sincronizar(cliente,usuario,ativa,controle.signal);
         if(ativa() && !pendente)status("Desempenho sincronizado com a conta.");
       }
-    }catch{
-      pendente=true;
-      if(ativo)status(aviso);
+    }catch(erro){
+      const conflito=erro instanceof Divergencia;
+      pendente=!conflito||alterouDurante;
+      if(ativo)status(conflito
+        ?"Há versões diferentes da mesma tentativa. Abra Progresso na nuvem e consulte sua cópia para comparar as respostas."
+        :aviso);
     }finally{
       window.clearTimeout(prazo);
       pedido=undefined;

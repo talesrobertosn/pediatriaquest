@@ -65,10 +65,11 @@ function conferir(bruto:unknown,mapa:Props["mapa"]):Dados {
 
 export function comparar(local:Dados,conta:Dados,prioridade:Preferencia,ambas=false) {
   const tentativas=new Map(conta.historico.map(t=>[chave(t),t]));
-  const respostas=local.historico.filter(t=>{
+  const divergentes=local.historico.flatMap(t=>{
     const outra=tentativas.get(chave(t));
-    return outra && JSON.stringify(t)!==JSON.stringify(outra);
-  }).length;
+    return outra && JSON.stringify(t)!==JSON.stringify(outra)?[{local:t,conta:outra}]:[];
+  });
+  const respostas=divergentes.length;
   const diferentes=Object.keys(local.notas).filter(k=>Object.hasOwn(conta.notas,k)&&local.notas[k]!==conta.notas[k]);
   const [base,preferida]=prioridade==="local"?[conta,local]:[local,conta];
   const unidos:Dados={
@@ -77,7 +78,7 @@ export function comparar(local:Dados,conta:Dados,prioridade:Preferencia,ambas=fa
     notas:{...base.notas,...preferida.notas}
   };
   if(ambas)for(const k of diferentes)unidos.notas[k]=combinarNotas(local.notas[k],conta.notas[k]);
-  return {unidos,respostas,notas:diferentes.length,diferentes};
+  return {unidos,respostas,divergentes,notas:diferentes.length,diferentes};
 }
 
 export async function consultarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">):Promise<Consulta>{
@@ -276,6 +277,7 @@ function Painel({cliente,usuario,email,dados,mapa,salvar}:Props) {
         if(incluir&&plano&&!unirRitmo(plano,origemPlano==="conta"))throw new Aviso("Histórico unido. Não foi possível atualizar o cronograma neste navegador. Confira o plano novamente.");
         if(versao&&aceito)acompanhar(envio,versao,pessoal.unido,ritmo,comPerfil);
       }
+      if(destino==="conta"&&!aceito&&comparacao.respostas)window.dispatchEvent(new Event("ped:conferir-conta"));
       limpar();informar(aceito?"Cópia unida neste navegador e na conta.":destino==="conta"?"Cópia salva na conta. O navegador permaneceu igual.":"Histórico unido neste navegador. A conta permaneceu igual.");
     });
   }
@@ -329,7 +331,19 @@ function Painel({cliente,usuario,email,dados,mapa,salvar}:Props) {
       </fieldset>}
       {conflitos && <fieldset disabled={!!destino}>
         <legend>Diferenças em respostas ({comparacao.respostas}), notas a substituir ({ambas?0:comparacao.notas}), perfil e avisos ({pessoal.diferencas})</legend>
-        <p>Escolha qual versão manter quando houver diferenças. As notas marcadas para guardar os dois textos ficam de fora dessa escolha.</p>
+        {comparacao.divergentes.map(({local,conta})=>{
+          const q=mapa.get(local.id);
+          return <details key={chave(local)}>
+            <summary>{q?q.prova.nome+" · Questão "+q.numero:local.id} · {new Date(local.data).toLocaleString("pt-BR")}</summary>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,15rem),1fr))",gap:"1rem",overflowWrap:"anywhere"}}>
+              {[local,conta].map((t,i)=><div key={i}>
+                <strong>{i===0?"Neste navegador":"Na conta"}</strong>
+                <p>Resposta {t.resposta} · {t.modo} · {t.segundos} s · {t.confianca==="duvida"?"dúvida":t.confianca??"sem confiança registrada"}</p>
+              </div>)}
+            </div>
+          </details>;
+        })}
+        <p>A escolha vale para todas as diferenças. As notas marcadas para guardar os dois textos ficam de fora dessa escolha.</p>
         <label><input type="radio" name="preferencia-nuvem" checked={prioridade==="local"} onChange={()=>preferir("local")}/> Manter a do navegador</label>{" "}
         <label><input type="radio" name="preferencia-nuvem" checked={prioridade==="conta"} onChange={()=>preferir("conta")}/> Manter a da conta</label>
       </fieldset>}

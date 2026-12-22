@@ -44,7 +44,7 @@ describe("Comparação de progresso",()=>{
   test.each(["conta","local"] as const)("respeita a prioridade %s nos conflitos",prioridade=>{
     const conta={...dados,notas:{[id]:"outra"},historico:[{...resposta,resposta:"C",certa:false}]};
     const r=comparar(dados,conta,prioridade);
-    expect(r).toMatchObject({respostas:1,notas:1});
+    expect(r).toMatchObject({respostas:1,notas:1,divergentes:[{local:resposta,conta:conta.historico[0]}]});
     expect(r.unidos).toEqual(prioridade==="local"?dados:conta);
   });
 });
