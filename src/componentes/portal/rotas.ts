@@ -68,6 +68,7 @@ export const GRUPOS: Grupo[] = [
       { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "menu-5", chaves: "errei erradas erros" },
       { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "menu-6", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
+      { destino: "/minha-conta", rotulo: "Minha conta", texto: "Altere nome e senha, baixe seus dados ou exclua a conta.", icone: "menu-8", chaves: "dados excluir" },
       { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
     ],
   },
@@ -77,7 +78,10 @@ export const GRUPOS: Grupo[] = [
       { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "sobre", chaves: "inicio home pagina inicial quintal casa" },
       { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "menu-9", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
       { destino: "/planos", rotulo: "Planos", texto: "Veja as opções de acesso em estudo.", icone: "cronograma", selo: "Prévia", chaves: "assinatura preco mensal pagamento valores acesso tep" },
-      { destino: "/creditos", rotulo: "Créditos", texto: "Projetos abertos que servem de base.", icone: "creditos", chaves: "creditos licencas codigo aberto terceiros" },
+      { destino: "/termos", rotulo: "Termos de uso", texto: "Conheça as regras de uso do site.", icone: "livro", chaves: "regras" },
+      { destino: "/privacidade", rotulo: "Privacidade", texto: "Veja como cuidamos dos seus dados.", icone: "menu-8", chaves: "lgpd dados" },
+      { destino: "/contato", rotulo: "Contato", texto: "Prepare uma mensagem para a equipe.", icone: "menu-9", chaves: "email ajuda suporte" },
+      { destino: "/creditos", rotulo: "Direitos autorais e fontes", texto: "Projetos abertos que servem de base.", icone: "creditos", chaves: "tep livros creditos licencas codigo aberto terceiros" },
     ],
   },
 ];
@@ -111,7 +115,7 @@ export const LINKS_CELULAR: Destino[] = [
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
   { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
   { titulo: "Ferramentas", links: [["/atlas", "Atlas 3D"], ["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/vacinas", "Vacinas"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
-  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Créditos"], ["/menu", "Todas as páginas"]] },
+  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Direitos autorais e fontes"], ["/minha-conta", "Minha conta"], ["/termos", "Termos de uso"], ["/privacidade", "Privacidade"], ["/contato", "Contato"], ["/menu", "Todas as páginas"]] },
 ];
 
 /**
@@ -119,7 +123,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = ["", "treinar", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "vacinas", "sobre", "planos", "creditos", "menu"];
+  "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "vacinas", "sobre", "planos", "minha-conta", "termos", "privacidade", "contato", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {

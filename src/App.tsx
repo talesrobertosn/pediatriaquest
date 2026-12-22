@@ -36,12 +36,17 @@ import { secaoPorId } from "./secoes";
 /** O filtro do link sobrevive a entrar na conta. */
 const comConsulta = () => { const c = lerConsulta().toString(); return c ? "?" + c : ""; };
 
+const Institucional=lazy(()=>import("./paginas/Institucional"));
+const MinhaConta=lazy(()=>import("./treino/MinhaConta"));
+
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
   if(primeiro==="simulado-nacional")return <AguardaConta><Suspense fallback={<p role="status">Abrindo o simulado…</p>}><Nacional edicao={segundo??lerConsulta().get("edicao")}/></Suspense></AguardaConta>;
   if(primeiro==="admin")return <Suspense fallback={<p role="status">Verificando acesso…</p>}><Admin/></Suspense>;
   if(primeiro==="flashcards")return <Suspense fallback={<p role="status">Abrindo os flashcards…</p>}><Flashcards rota={rota}/></Suspense>;
   if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
+  if(primeiro==="minha-conta")return <MinhaConta/>;
+  if(primeiro==="termos"||primeiro==="privacidade"||primeiro==="contato")return <Institucional pagina={primeiro}/>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
   if(BibliotecaLocal&&primeiro==="biblioteca-local")return <Suspense fallback={<p role="status">Abrindo a biblioteca local…</p>}><BibliotecaLocal/></Suspense>;
   if (primeiro === "vacinas") return <Suspense fallback={<p role="status">Abrindo calendário…</p>}><Vacinas /></Suspense>;
