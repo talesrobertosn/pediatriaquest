@@ -2,7 +2,7 @@ import {useEffect,useMemo,useState} from "react";
 import {chaveDoDia,msAteAmanha} from "../../util/dia";
 import {chaveSessao,chaveSessoes,ler,gravar,rodadas,type Rodada} from "../historico";
 import {roteiro} from "../plano/roteiro";
-import {chaveRitmo,lerPlano,type Plano} from "../ritmo";
+import {chaveRitmo,lerPlano,planoMontado} from "../ritmo";
 import type {Estado} from "../sessao/motor";
 import type {Dados,Questao} from "../tipos";
 import {calcular,type Emblema,type SessaoLocal} from "./motor";
@@ -73,7 +73,7 @@ function montar(dados:Dados,questoes:Questao[],agora:number){
   const {historico,pendente}=sessoesLocais(questoes);
   const plano=roteiro(questoes,dados,lerPlano(),agora);
   const lidos=ler<string[]>("ped:livros:lidos",[]);
-  const bruto=calcular(dados,questoes,historico,agora,Array.isArray(ler<Plano|null>(chaveRitmo,null)?.folgas),
+  const bruto=calcular(dados,questoes,historico,agora,planoMontado(),
     {lidos:Array.isArray(lidos)?new Set(lidos).size:0,banco:{vistos:plano.total-plano.pendentes,total:plano.total}});
   return {...bruto,plano,pendente,historico};
 }

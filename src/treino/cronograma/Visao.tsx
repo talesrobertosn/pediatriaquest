@@ -112,7 +112,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
         <Indicador rotulo="Hoje" valor={semDias?"—":`${p.usadas}/${cargaHoje}`} nota={semDias?"sem meta":folgaHoje?"folga":metaFeita||!treino.length?"em dia":`faltam ${treino.length}`}/>
         <Indicador rotulo="Sequência" valor={String(sequencia.atual)} nota={`${sequencia.atual===1?"dia":"dias"} · recorde ${sequencia.recorde}`}/>
         <Indicador rotulo="Seu ritmo" valor={prev.ritmo!==null?String(Math.round(prev.ritmo)):"—"} nota={`novas por dia · o plano pede ${prev.precisa}`} tom={prev.ritmo!==null && prev.ritmo<prev.precisa*.85?"aviso":undefined}/>
-        <Indicador rotulo="Banco visto" valor={pctPlano+"%"} nota={plural(feitasPlano,"questão vista","questões vistas")}/>
+        <Indicador rotulo="Banco visto" valor={pctPlano+"%"} nota="das questões do plano"/>
         <Indicador rotulo="Acerto" valor={media!==null?media+"%":"—"} nota="média dos temas"/>
         <Indicador rotulo="Erros a refazer" valor={String(erros.pendentes.length)} nota={erros.resolvidos?`${erros.resolvidos} já resolvidos`:"última resposta errada"} tom={erros.pendentes.length>30?"aviso":undefined}/>
       </dl>
@@ -250,7 +250,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
             <span role="cell" className="cg-tabela__barra">{a.acerto!==null?<>
               <span className="cg-trilho" aria-hidden="true"><i style={{width:a.acerto+"%"}}/>{media!==null && <u style={{left:media+"%"}}/>}</span>
               <b>{a.acerto}%</b><small>{a.diferenca?`${a.diferenca>0?"+":""}${a.diferenca} pts`:"na média"}</small></>:<small>menos de 3 respostas</small>}</span>
-            <span role="cell" className="cg-tabela__vistas"><b>{a.cobertura}%</b><small>{plural(a.vistas,"vista","vistas")}</small></span>
+            <span role="cell" className="cg-tabela__vistas"><b>{a.cobertura}%</b></span>
             <span role="cell"><button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,a.nome),"treino")} aria-label={`Treinar 15 questões de ${a.nome}`}>treinar 15</button></span>
           </div>)}
           <p className="cg-nota">O acerto usa a última resposta de cada questão do TEP. O traço em cada barra é a sua média. "Melhorar" são os temas 5 pontos ou mais abaixo dela. O cronograma já reforça esses temas sozinho.</p>

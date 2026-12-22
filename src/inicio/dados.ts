@@ -5,7 +5,7 @@ import {temFigura} from "../treino/imagens";
 import {chaveDados,chaveSessoes,chaveSessao,abrirRodada,ler,lerDados,registros,rodadas,type Rodada} from "../treino/historico";
 import {calcular} from "../treino/conquistas/motor";
 import {roteiro} from "../treino/plano/roteiro";
-import {chaveRitmo,lerPlano,type Plano} from "../treino/ritmo";
+import {chaveRitmo,lerPlano,planoMontado,type Plano} from "../treino/ritmo";
 import {idsRevisaoHoje} from "../estado/planoRevisao";
 import {dominada} from "../estado/revisao";
 import {META_STREAK_DIARIA} from "../estado/streak";
@@ -142,7 +142,7 @@ export const LEGENDA_DIA:Record<EstadoDia,string>={
 /** Tudo o que o painel do dia mostra, calculado de uma vez. */
 export function resumoDoAluno(questoes:Questao[],dados:Dados,agora:number){
   const plano:Plano=lerPlano();
-  const planoPersonalizado=Array.isArray(ler<Plano|null>(chaveRitmo,null)?.folgas);
+  const planoPersonalizado=planoMontado();
   const {historico,pendente,valida}=sessoesLocais(questoes);
   const r=registros(dados);
   const rot=roteiro(questoes,dados,plano,agora);

@@ -58,7 +58,7 @@ export function GraficoProgresso({feitos,p,inicio,ritmo,fim}:{feitos:Feitos;p:Ro
       <text x="0" y={H-6} className="cg-g-texto">{curta(inicio)}</text><text x={W} y={H-6} className="cg-g-texto" textAnchor="end">{fim?"última nova ":""}{curta(ate)}</text>
       {ultimo[0]>60 && ultimo[0]<W-110 && <text x={ultimo[0]} y={H-6} className="cg-g-texto cg-g-texto--foco" textAnchor="middle">hoje</text>}
     </svg>
-    <p className="cg-legenda cg-legenda--grafico"><span className="cg-l-feito">feito: <b>{feitas}</b></span>
+    <p className="cg-legenda cg-legenda--grafico"><span className="cg-l-feito">feito: <b>{Math.round(100*feitas/alvo)}%</b></span>
       {fim && <span className="cg-l-plano">o plano leva a <b>{Math.round(100*(p.total-p.fora)/alvo)}%</b></span>}
       {projetado!==null && <span className="cg-l-proj">no seu ritmo você chega a <b>{Math.round(100*projetado/alvo)}%</b></span>}</p>
   </>;
