@@ -71,11 +71,11 @@ export function Navegador({ baralhos }: { baralhos: ItemIndice[] }) {
   </section>;
 }
 
-function Linha({ cartao, dono, ficha, falhar }: { cartao: Cartao; dono: ItemIndice; ficha?: Ficha; falhar: (v: boolean) => void }) {
-  const [aberto, abrir] = useState(false);
+function Linha({ cartao, dono, ficha, falhar, inicial=false }: { inicial?:boolean; cartao: Cartao; dono: ItemIndice; ficha?: Ficha; falhar: (v: boolean) => void }) {
+  const [aberto, abrir] = useState(inicial);
   const { suspenso = false, marcado = false } = ficha ?? {};
   return <li data-suspenso={suspenso}>
-    <details onToggle={e => abrir(e.currentTarget.open)}>
+    <details open={aberto} onToggle={e => abrir(e.currentTarget.open)}>
       <summary><span className="fl-lista__frente">{simples(cartao.frente)}</span><small>{dono.subtema} · {estado(ficha)}</small></summary>
       {aberto && <div className="fl-lista__cartao"><Frente cartao={cartao} virado /><hr /><Verso cartao={cartao} subtema={dono.subtema} /></div>}
     </details>
@@ -84,4 +84,21 @@ function Linha({ cartao, dono, ficha, falhar }: { cartao: Cartao; dono: ItemIndi
       <button type="button" className="fl-acao" title={suspenso ? "Reativar" : "Suspender"} aria-pressed={suspenso} onClick={() => falhar(!marcarCartao(cartao.id, { suspenso: !suspenso }))}>{suspenso ? <Eye size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />}<span>{suspenso ? "Reativar" : "Suspender"}</span></button>
     </span>
   </li>;
+}
+
+/** Abrir um resultado não conta como revisão. Só precisamos baixar o baralho dono do cartão. */
+export function CartaoDaBusca({baralhos,id}:{baralhos:ItemIndice[];id:string}){
+  const dono=baralhos.find(b=>b.ids.includes(id));
+  const {valor,tentar}=useCarga(id,()=>dono?carregarBaralho(dono.caminho):Promise.resolve(null));
+  const cartao=valor?.cartoes.find(c=>c.id===id);
+  const progresso=useProgresso();
+  const [erro,falhar]=useState(false);
+  return <section className="fl">
+    <header className="fl-barra"><a className="fl-link" href="#/flashcards/cartoes">Todos os cartões</a><h1>{dono?.subtema??"Cartão"}</h1></header>
+    {erro&&<p role="alert">Não foi possível guardar neste navegador.</p>}
+    {valor===undefined?<p role="status">Abrindo o cartão…</p>
+      :dono&&cartao?<ul className="fl-lista"><Linha inicial cartao={cartao} dono={dono} ficha={progresso.cartoes[id]} falhar={falhar}/></ul>
+      :dono&&valor===null?<p role="alert">Não foi possível abrir o cartão. <button className="fl-link" onClick={tentar}>Tentar de novo</button></p>
+      :<p>Cartão não encontrado.</p>}
+  </section>;
 }

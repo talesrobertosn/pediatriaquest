@@ -1,3 +1,4 @@
+import {FolhaRespostas} from "./sessao/FolhaRespostas";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Ellipsis, Flag, Flame, Grid3X3, Keyboard, Pause, Play, Settings, Timer } from "lucide-react";
 import type { Questao, SessaoProps } from "./tipos";
@@ -65,6 +66,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   // Questão aberta pelo link, fora de uma sessão: responde sozinha e não tem mapa, próxima nem resultado.
   const avulsa = chave.startsWith("questao-");
   const simulado = modo==="simulado";
+  const comFolha = simulado || chave.startsWith("prova-");
   const {prefs,alternar,ajustar} = usarPreferenciasSessao();
   const nome = usarNome();
   const oculto = useRef({desde:document.visibilityState==="hidden"?Date.now():0,ms:0});
@@ -445,6 +447,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const doTema=avulsa&&corrigir?questoesDoTema(acervo,q.tema,registros(dados),new Set([q.id])):[];
   const resumoFim=aberta==="Fim"?montarResultado(questoes,itens,simulado,estado.ordens):null;
   return <section className="ped-sessao ped-gestos" ref={area}>
+    {comFolha&&<FolhaRespostas questoes={questoes} titulo={titulo}/>}
     <div className="ped-topo" ref={barra}>
       <div className="ped-linha ped-barra">
         <button aria-label="Sair da sessão" onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); sair(); }}><ArrowLeft/><span className="ped-largo">Sair</span></button>
@@ -488,6 +491,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
           <button disabled={!pos} onClick={()=>ir(pos-1)}><ArrowLeft/>Anterior</button>
           <details className="ped-menu" ref={menu}><summary aria-label="Mais opções da sessão" title="Mais opções"><Ellipsis/></summary><div>
             {proximaPendente>=0&&!fim&&<button onClick={()=>ir(proximaPendente)}>Próxima não respondida</button>}
+            {comFolha&&<button onClick={()=>window.print()}>Imprimir folha de respostas</button>}
             <button onClick={()=>exibir("Mapa")}>Ver o mapa</button>
             <button onClick={encerrar}>{fim?"Ver o resultado":"Encerrar a sessão"}</button></div></details>
           <button className={simulado?"ped-principal":""} onClick={avancar}>{pos+1<total?"Próxima":fim||completa?"Resultado":"Concluir"}<ArrowRight/></button>
