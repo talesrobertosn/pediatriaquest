@@ -1,0 +1,12 @@
+.ped-planos{max-width:62rem;margin-inline:auto}
+.ped-planos>header{text-align:center;max-width:40rem;margin:0 auto 2rem}
+.ped-planos__opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.ped-planos article{display:flex;flex-direction:column;gap:1rem;border:1px solid var(--ped-traco);border-radius:22px;padding:clamp(1rem,3vw,2rem);box-shadow:var(--sombra-2);background:var(--ped-cartao)}
+.ped-planos :is(h2,li){display:flex;align-items:center;gap:.65rem}
+.ped-planos :is(h2,article p){margin:0}
+.ped-planos .objeto{width:3rem;height:3rem;flex:none}
+.ped-planos ul{display:grid;gap:.65rem;list-style:none;margin:auto 0 0;padding:1rem 0;border-block:1px solid var(--ped-traco)}
+.ped-planos li svg{flex:none;color:var(--ped-marca-forte)}
+.ped-planos strong{font-size:1.2rem;color:var(--ped-marca-forte)}
+.ped-planos button:disabled{background:var(--ped-cartao-2);color:var(--ped-texto-2);border:1px solid var(--ped-traco);opacity:1;cursor:not-allowed}
+.ped-planos>p{text-align:center;color:var(--ped-texto-2);margin-block:1.5rem}

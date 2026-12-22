@@ -14,10 +14,10 @@ create function ped_interno.indicadores() returns jsonb
 language plpgsql stable security definer set search_path = ''
 as $$
 begin
-  if not exists (
+  if not ped_acesso.atual() or not exists (
     select 1 from ped_interno.administradores a
     join auth.users u on u.id = a.usuario
-    where a.usuario = auth.uid() and u.deleted_at is null
+    where a.usuario = auth.uid() and u.deleted_at is null and u.email_confirmed_at is not null
       and (u.banned_until is null or u.banned_until <= now())
   ) then
     raise insufficient_privilege using message = 'Acesso restrito';

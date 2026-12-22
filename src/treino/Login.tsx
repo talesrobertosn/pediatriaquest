@@ -32,8 +32,9 @@ export default function Login(){
     <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
       <div className="ep-texto">
         <strong>PED QUESTÕES</strong>
+        {location.hash==="#/conta/sessao-encerrada" && <p role="alert">Sua sessão terminou. Entre novamente para sincronizar as respostas pendentes deste aparelho.</p>}
         <h1>Um capítulo por vez, até o TEP.</h1>
-        <p>Guarde suas questões favoritas, acompanhe as conquistas e leve seu progresso para outro aparelho.</p>
+        <p>Suas respostas acompanham a conta. Ao entrar aqui, você sai do outro aparelho. O treino sem login fica neste navegador.</p>
         <a href="#/treinar">Treinar sem entrar</a>
       </div>
       <img src={gigi} alt="" width="560" height="560"/>

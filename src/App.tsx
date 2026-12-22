@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 const Admin=lazy(()=>import("./admin/Admin"));
+const Planos=lazy(()=>import("./paginas/Planos"));
 const Login=lazy(()=>import("./treino/Login"));
 const Biblioteca = lazy(()=>import("./biblioteca/Biblioteca").then(m=>({default:m.Biblioteca})));
 const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar})));
@@ -22,6 +23,7 @@ import { secaoPorId } from "./secoes";
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
   if(primeiro==="admin")return <Suspense fallback={<p role="status">Verificando acesso…</p>}><Admin/></Suspense>;
+  if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
   if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
   if (estudo.includes(primeiro)) return <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
