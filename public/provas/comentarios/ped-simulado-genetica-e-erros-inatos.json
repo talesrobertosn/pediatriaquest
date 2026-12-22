@@ -1,0 +1,622 @@
+{
+ "1": {
+  "conceito": "A pergunta junta dois sorteios independentes: o sexo do bebê e qual dos dois cromossomos X a mãe vai passar.\n\nEm uma doença **ligada ao X**, o gene está no cromossomo X. O menino tem um X (da mãe) e um Y (do pai), então uma cópia alterada basta para adoecer. A menina tem dois X e, em geral, é portadora sem doença [[Nelson de doenças raras, cap. 5, p. 104]].\n\n| Bebê | X alterado da mãe | X normal da mãe |\n|---|---|---|\n| Menino (Y do pai) | afetado | saudável |\n| Menina (X do pai) | portadora | não portadora |\n\nAs quatro casas têm a mesma chance. Só uma é menino afetado: 1 em 4. Se a pergunta fosse apenas sobre os meninos, a resposta mudaria para 1 em 2. O Tratado descreve 50% para os filhos homens serem afetados e para as filhas serem portadoras [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 1, p. 1805]].\n\n==Antes de saber o sexo: 1/2 de ser menino vezes 1/2 de receber o X alterado.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 99) e pode cobrar assim: em vez de procurar o parente afetado, pedir o número para a próxima gestação.",
+  "correta": "**B: 25%.** São 25%: metade de chance de ser menino multiplicada por metade de chance de receber o X com a variante.",
+  "incorretas": {
+   "A": "**50% é o risco entre os meninos.** O sexo do bebê ainda não é conhecido, então falta multiplicar pela chance de ser menino.",
+   "C": "**100% não existe aqui.** A mãe portadora tem um X normal que pode ser o transmitido.",
+   "D": "**O pai saudável não protege o menino.** O filho homem recebe o X só da mãe."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 1 (Erros inatos do metabolismo)",
+    "pagina": "1805"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 5 (Dysmorphology and Phenotyping), tabela 5.7",
+    "pagina": "104"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Para resolver, basta lembrar o que o pai entrega a cada sexo: às filhas, o cromossomo X; aos filhos, o cromossomo Y.\n\nEsse homem tem um único X, e ele carrega a variante. Toda menina recebe esse X, mais um X normal da mãe: vira **portadora**, isto é, tem a variante sem ter a doença na forma recessiva. Todo menino recebe o Y do pai e um X normal da mãe: não herda nada da doença.\n\nO Nelson resume: o homem afetado passa o alelo alterado a todas as filhas [[Nelson de doenças raras, cap. 5, p. 104]].\n\nEssa é a diferença em relação à mãe portadora, que tem 50% de chance de passar o X alterado a cada filho ou filha [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 1, p. 1805]].\n\nA mesma regra ajuda a ler heredogramas: se um pai afetado tem um filho afetado, pense em outro padrão, pois o X não passa de pai para filho homem.\n\n==Homem afetado: filhas portadoras, filhos livres.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 99) e pode cobrar assim: trocar o lado da família e perguntar o que acontece com os filhos de um homem afetado.",
+  "correta": "**D: Todas as filhas serão portadoras e nenhum filho herdará a variante do pai.** O único X do pai vai para todas as meninas, e os meninos recebem o Y.",
+  "incorretas": {
+   "A": "**Filho homem não recebe o X do pai.** Com a mãe sem a variante, os meninos não são afetados.",
+   "B": "**Filhas não adoecem nesse cenário.** Cada uma tem um X normal vindo da mãe.",
+   "C": "**Meninos não são portadores.** Em homem, ter a variante no único X já é ser afetado, e eles não a recebem."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 5 (Dysmorphology and Phenotyping), tabela 5.7",
+    "pagina": "104"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 1 (Erros inatos do metabolismo)",
+    "pagina": "1805"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Três pistas do enunciado fecham o caso, e cada uma elimina um concorrente.\n\n**Gerações seguidas** (distribuição vertical) e **todo afetado com um genitor afetado** apontam para herança **dominante**: basta uma cópia alterada para a característica aparecer. **Homens e mulheres por igual** sugere que o gene está num autossomo (cromossomo que não é sexual). **Pai para filho homem** afasta o cromossomo X, porque o menino recebe do pai o Y, e afasta o DNA mitocondrial, que vem da mãe [[Nelson de doenças raras, cap. 5, p. 104]].\n\n| Padrão | Pai afetado para filho afetado |\n|---|---|\n| Autossômico dominante | pode |\n| Ligado ao X | não |\n| Mitocondrial | não |\n\nNo autossômico dominante, o afetado tem 50% de chance de transmitir a cada filho, com cônjuge não afetado [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 4, p. 1829]]. Consanguinidade entre os pais é pista de herança recessiva, não desta.\n\n==Vertical, os dois sexos e pai para filho: autossômico dominante.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2007 (questão 26) e pode cobrar assim: descrever o heredograma em palavras e pedir o nome do padrão.",
+  "correta": "**A: Autossômico dominante.** A transmissão vertical nos dois sexos, incluindo de pai para filho homem, é a assinatura da herança autossômica dominante.",
+  "incorretas": {
+   "B": "**No recessivo ligado ao X predominam homens** ligados por mulheres portadoras, e não há passagem de pai para filho.",
+   "C": "**No autossômico recessivo os pais costumam ser saudáveis** e os afetados ficam numa mesma irmandade.",
+   "D": "**Na herança mitocondrial o homem não transmite** a variante aos filhos."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 5 (Dysmorphology and Phenotyping), tabela 5.7",
+    "pagina": "104"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 4 (Abordagem molecular)",
+    "pagina": "1829"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "O truque é separar de onde veio a doença dela e como ela transmite.\n\nA **acondroplasia** é uma alteração do gene FGFR3, que reduz o crescimento da cartilagem e encurta principalmente fêmur e úmero; a herança é **autossômica dominante**, com casos esporádicos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1425]]. Cerca de 80% a 90% dos afetados são o primeiro caso da família, por **mutação nova** [[Nelson de doenças raras, cap. 11, p. 284]].\n\nMutação nova explica por que os pais dela são normais. Mas, uma vez presente, a variante está em metade dos óvulos dela. Passa a valer a regra dominante: 50% de chance a cada gestação, com parceiro não afetado [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 4, p. 1829]].\n\n| Situação | Risco de o filho ter |\n|---|---|\n| Irmãos de um caso por mutação nova | baixo, próximo ao da população |\n| Filhos do próprio afetado | 50% |\n\n==A origem esporádica não muda o risco para a descendência.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2003 (questão 56) e pode cobrar assim: passar da explicação sobre os pais para o risco dos filhos do próprio afetado.",
+  "correta": "**C: 50%.** Na herança autossômica dominante, a pessoa afetada transmite a variante com 50% de chance, mesmo que tenha sido o primeiro caso da família.",
+  "incorretas": {
+   "A": "**A mutação foi nova nos pais dela, não no bebê.** Ela agora carrega a variante e pode transmiti-la.",
+   "B": "**25% é a conta da herança recessiva** com dois pais portadores.",
+   "D": "**100% exigiria transmissão obrigatória.** Ela tem também uma cópia normal do gene."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 1 (Baixa estatura)",
+    "pagina": "1425"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 11 (Genetic Disorders of Bone)",
+    "pagina": "284"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 4 (Abordagem molecular)",
+    "pagina": "1829"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Aqui já existe uma informação sobre o irmão: ele não tem a doença. Isso muda a conta.\n\nPais de uma criança com doença **autossômica recessiva** são, em regra, **heterozigotos**: cada um tem uma cópia normal (A) e uma alterada (a), sem adoecer [[Nelson de doenças raras, cap. 5, p. 104]]. O cruzamento dá quatro combinações iguais:\n\n| | A | a |\n|---|---|---|\n| **A** | AA | Aa |\n| **a** | Aa | aa |\n\nAntes de saber qualquer coisa: 1/4 sem a variante, 1/2 portador, 1/4 afetado. O risco de um novo filho afetado é de 25% [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 4, p. 1830]].\n\nComo o irmão é saudável, a casa aa sai da conta. Restam três casas, e duas são Aa. Logo, 2 em 3.\n\nA galactosemia é autossômica recessiva [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 8, p. 397]].\n\n==Filho saudável de dois portadores: 2/3 de chance de ser portador.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2007 (questão 26) e pode cobrar assim: juntar herança recessiva com a conta condicional do irmão que não tem a doença.",
+  "correta": "**C: 2/3.** Excluída a combinação doente, duas das três restantes são de portador.",
+  "incorretas": {
+   "A": "**1/4 é a chance de ser afetado**, ou de não ter nenhuma cópia alterada.",
+   "B": "**1/2 é a chance antes de saber que ele é saudável.** A informação retira uma das quatro combinações.",
+   "D": "**3/4 é a chance de um filho não ter a doença**, somando portadores e não portadores."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 4 (Abordagem molecular)",
+    "pagina": "1830"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4, cap. 8 (Deficiência intelectual)",
+    "pagina": "397"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 5 (Dysmorphology and Phenotyping), tabela 5.7",
+    "pagina": "104"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "A dúvida não é se vai contar, e sim como e quando. O quadro já dá tudo o que se precisa: bebê estável, pais presentes e primeira mamada feita.\n\nA diretriz da SBP orienta [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 9]]:\n\n| Ponto | Orientação |\n|---|---|\n| Quem ouve | os dois pais juntos |\n| Onde | ambiente reservado |\n| Quando | depois de verem e amamentarem o bebê, não nos primeiros minutos |\n| Quem fala | equipe que reconheceu os sinais |\n| Como | mostrar os achados, parabenizar, chamar pelo nome |\n\nA suspeita clínica pede o **cariótipo** (exame que mostra os cromossomos) e o aconselhamento genético [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 5]]. A conversa não espera o resultado. O Tratado lembra que a notícia é parte do tratamento e não deve vir carregada de previsões sobre o futuro [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 979]].\n\n==Contar cedo, aos dois, com privacidade, clareza e plano.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2010 (questão 15) e pode cobrar assim: mudar o cenário para a maternidade e pedir a forma de dar a notícia.",
+  "correta": "**A: Conversar com os dois em local reservado, com o bebê, explicando a suspeita com clareza, o exame que confirma e os próximos cuidados.** É a comunicação precoce, aos dois pais juntos, reservada, honesta sobre a incerteza e já com o plano.",
+  "incorretas": {
+   "B": "**Esperar o exame esconde uma suspeita clara** e tira da família o tempo de entender e participar.",
+   "C": "**Dividir o casal está errado.** A orientação é falar com os dois ao mesmo tempo.",
+   "D": "**Encaminhar sem explicar aumenta a angústia** e transfere uma tarefa que é de quem está cuidando."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "9"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "5"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 14",
+    "pagina": "979"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "A armadilha é o exame físico normal. Na síndrome de DOWN, **ausência de sopro não afasta cardiopatia**.\n\nA diretriz indica, ao diagnóstico, cariótipo, ecocardiograma e hemograma, e lembra que cerca de metade das crianças tem cardiopatia congênita, sendo comuns a comunicação interatrial, a comunicação interventricular e o **defeito do septo atrioventricular total** (um grande defeito no centro do coração, com uma valva única) [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 12]].\n\nPor que o sopro pode faltar? Quando as pressões entre as câmaras se igualam, o sangue passa sem turbulência. Além disso, a hipertensão pulmonar aparece mais cedo nessas crianças, e atrasar a correção tem custo [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1227]].\n\n| Exame | Momento |\n|---|---|\n| Ecocardiograma | ao diagnóstico; se normal, não precisa repetir |\n| Coluna cervical | idade pré-escolar, ou antes se houver sintomas |\n\n==Síndrome de DOWN: ecocardiograma para todos.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questão 58) e pode cobrar assim: informar que não há sopro e ver se o candidato ainda assim pede o exame do coração.",
+  "correta": "**D: Ecocardiograma, mesmo sem sopro.** A cardiopatia é frequente e pode ser silenciosa; o exame é pedido para todos.",
+  "incorretas": {
+   "A": "**Esperar o sopro atrasa o diagnóstico.** O sopro pode ser discreto ou ausente mesmo com defeito grande.",
+   "B": "**A radiografia cervical de rotina é da idade pré-escolar**, não da maternidade.",
+   "C": "**Não há indicação de ressonância de crânio** como rotina nessa síndrome."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "12"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 2",
+    "pagina": "1227"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "A criança está bem, e é justamente aí que se procura o que evolui em silêncio.\n\n**Hipotireoidismo** é a produção insuficiente de hormônio da tireoide, necessário para crescer e aprender. Na síndrome de DOWN o risco é maior, ao lado de outros grupos como as síndromes de TURNER e de KLINEFELTER [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1426]]. Os sinais (cansaço, constipação, pele seca, crescimento lento) se confundem com o que já se atribui à síndrome.\n\nA diretriz organiza assim:\n\n| Idade | Exames |\n|---|---|\n| 1º ano | TSH ao nascer, aos 6 e aos 12 meses; hemograma aos 6 e 12 meses |\n| 2 a 10 anos | TSH, T4 livre e hemograma todo ano |\n| Adolescência | TSH, T4 livre e hemograma todo ano; glicemia e insulina de jejum e perfil lipídico a cada 5 anos |\n\nFonte: [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 12]] [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 14]] [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 15]]\n\nO hemograma entra pelo risco de leucemia. Visão e audição também são anuais nesta idade; na adolescência passam a cada 2 anos.\n\n==Na síndrome de DOWN, tireoide e hemograma todo ano, a vida toda.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 97) e pode cobrar assim: transformar a pergunta sobre a complicação mais frequente na escolha do exame de rotina.",
+  "correta": "**B: TSH e T4 livre.** A tireoide é vigiada todos os anos, mesmo sem sintomas.",
+  "incorretas": {
+   "A": "**Paratireoide não está no rastreio de rotina** da diretriz.",
+   "C": "**Função renal semestral não é parte do seguimento** de criança assintomática.",
+   "D": "**Insulina de jejum entra só na adolescência**, a cada 5 anos, e não aos 6 anos."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "12"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "14"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 1",
+    "pagina": "1426"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "15"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "**Instabilidade atlantoaxial** é a folga entre a primeira vértebra cervical (atlas) e a segunda (áxis). Se o atlas desliza demais, pode comprimir a medula. Atinge 1% a 2% das pessoas com síndrome de DOWN [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 6]].\n\nO número do enunciado é a chave. A diretriz usa dois cortes [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 14]]:\n\n| Achado | Conduta |\n|---|---|\n| Até 5 mm | a diretriz não pede restrição por essa medida |\n| Mais de 5 mm, sem sintomas | ortopedista e restrição de atividades |\n| Sintomas com alteração na radiografia, ou mais de 9,9 mm | cirurgia |\n\nNa prática, evita-se dobrar ou esticar o pescoço por completo: cambalhota, mergulho, cavalgada, futebol e ginástica. O cuidado vale também no preparo para anestesia [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 14]]. A família deve ser orientada sobre sinais de alarme: dor cervical, torcicolo, fraqueza nos braços, tontura e alteração urinária ou intestinal [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 15]].\n\n==6 mm sem sintomas: proteger e avaliar, sem operar.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2010 (questão 25) e pode cobrar assim: sair da criança já com sinais neurológicos e cobrar o que fazer com a radiografia alterada.",
+  "correta": "**A: Encaminhar ao ortopedista e restringir atividades de risco para o pescoço.** Acima de 5 mm sem sintomas, a criança vai ao ortopedista e evita atividades de risco.",
+  "incorretas": {
+   "B": "**Cirurgia fica para sintomas com alteração radiológica ou distância acima de 9,9 mm.**",
+   "C": "**Não é achado para ignorar.** Há risco de lesão da medula.",
+   "D": "**Esperar o sintoma sem proteger expõe a criança**, pois a medida já indica restrição."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "6"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "14"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "15"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "A síndrome de DOWN tem três mecanismos, e o risco de repetir depende de qual deles aconteceu.\n\n**Translocação robertsoniana** é quando o braço longo do cromossomo 21 fica unido a outro cromossomo (em geral o 14, o 22 ou o próprio 21). A criança tem o total de 46, mas com material de três cromossomos 21. Ela responde por 3% a 4% dos casos e pode ser esporádica ou herdada [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 7]].\n\nUm dos pais pode ter a translocação **balanceada**: sem material a mais, por isso saudável, mas capaz de transmitir. Daí a regra: nos casos de translocação, o cariótipo dos dois pais é obrigatório [[Diretriz SBP de atenção à saúde de pessoas com síndrome de Down, nº 55, 2023, p. 10]].\n\n| Resultado dos pais | Risco de repetir |\n|---|---|\n| Ambos normais | desprezível (cerca de dois terços das famílias) |\n| Um portador | relevante, podendo chegar a 100% na translocação 21;21 |\n\n==Translocação no filho pede cariótipo do pai e da mãe.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2019 (questão 47) e pode cobrar assim: depois de reconhecer a trissomia do 21, mostrar o cariótipo com translocação e perguntar o passo seguinte no aconselhamento.",
+  "correta": "**C: Solicitar o cariótipo do pai e da mãe antes de estimar o risco.** Só o cariótipo dos dois pais diz se há um portador de translocação balanceada, o que muda o risco.",
+  "incorretas": {
+   "A": "**O risco não é o da trissomia livre** quando há translocação.",
+   "B": "**O pai também pode ser portador** e transmitir.",
+   "D": "**A translocação pode, sim, ser herdada**, e repetir o exame da criança não informa o risco dos pais."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "7"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Diretrizes de atenção à saúde de pessoas com síndrome de Down",
+    "edicao": "nº 55 (2023)",
+    "capitulo": "Diretriz",
+    "pagina": "10"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Junte as peças: menina baixa, sem puberdade, com **FSH alto**. O hormônio da hipófise está gritando porque o ovário não responde: é **hipogonadismo hipergonadotrófico** (falha na própria gônada).\n\nA causa mais comum disso no sexo feminino é a **síndrome de TURNER**, a perda total ou parcial do segundo cromossomo X [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1452]]. O pescoço curto e o cúbito valgo (cotovelo aberto para fora) completam o retrato [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1452]]. A pressão mais alta nos braços que nas pernas sugere **coarctação da aorta**, um estreitamento que o Tratado cita entre as malformações da síndrome [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1435]].\n\nO exame é o **cariótipo**. O 45,X é a forma clássica, em cerca de metade dos casos, e há mosaicos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1435]]. O Tratado pede cariótipo em toda menina com baixa estatura [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1426]].\n\nConfirmado o diagnóstico, vêm a avaliação do coração e dos rins e o hormônio do crescimento [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1426]].\n\n==Menina baixa, sem puberdade e FSH alto: cariótipo.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2010 (questão 14) e pode cobrar assim: trocar o recém-nascido com linfedema pela adolescente sem puberdade e pedir o exame que confirma.",
+  "correta": "**B: Cariótipo.** O quadro é de falência ovariana com sinais de TURNER, e o cariótipo confirma.",
+  "incorretas": {
+   "A": "**A ressonância busca causa central**, que cursa com FSH baixo ou normal.",
+   "C": "**Excesso de cortisol não explica** o FSH alto nem os sinais físicos.",
+   "D": "**A idade óssea ajuda a avaliar o crescimento**, mas não define a causa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 3",
+    "pagina": "1452"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 2",
+    "pagina": "1435"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 1",
+    "pagina": "1426"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "O cariótipo já traz a resposta. Leia por partes: 47 é o total de cromossomos (o esperado é 46), XY é o sexo masculino e +18 é o cromossomo que sobra. Três cópias do 18 formam a **síndrome de EDWARDS**.\n\nAs alterações numéricas que a prova pede [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1821]]:\n\n| Síndrome | Cariótipo |\n|---|---|\n| DOWN | 47,+21 |\n| PATAU | 47,+13 |\n| EDWARDS | 47,+18 |\n| TURNER | 45,X |\n\nO quadro combina: restrição de crescimento dentro do útero, anomalias cardíacas, malformações múltiplas e deficiência intelectual grave [[Nelson de doenças raras, cap. 40, p. 890]].\n\n**O que dizer sobre o futuro.** O Tratado cita, na trissomia do 18, mortalidade de 42% na primeira semana e de 88% no primeiro ano [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 2, p. 1909]]. Alta não quer dizer total: muitos casos de trissomia do 18 e do 13 têm passado do período neonatal, com deficiência intelectual [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1820]]. Por isso a conversa é honesta sobre a gravidade e não promete data nem desfecho.\n\n**E se a prova der só o exame físico?** Em 2018 o TEP descreveu occipício saliente, dedos sobrepostos, esterno curto e calcâneos proeminentes, e o gabarito foi EDWARDS. Os livros brasileiros consultados não trazem essa lista de sinais; guarde-a pela prova.\n\n==+18 é EDWARDS; +13 é PATAU; +21 é DOWN.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2018 (questão 43) e pode cobrar assim: em vez de dar as dismorfias e pedir o nome, dar o cariótipo e pedir a síndrome com o que se conversa com a família.",
+  "correta": "**D: Síndrome de Edwards; a deficiência intelectual é grave e a mortalidade no primeiro ano é alta.** O +18 define a síndrome, e os números do Tratado (88% de óbitos no primeiro ano) sustentam a informação.",
+  "incorretas": {
+   "A": "**DOWN é a trissomia do 21.** A frase sobre deficiência intelectual em geral leve vale para ela [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 8, p. 396]], não para este bebê.",
+   "B": "**PATAU é a trissomia do 13**, e a frase também é falsa: há crianças que passam do período neonatal [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1820]].",
+   "C": "**TURNER é a perda total ou parcial de um X, em meninas** [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1435]]. Aqui há um cromossomo a mais, em um menino."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 3 (Deficiência intelectual)",
+    "pagina": "1821"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 40",
+    "pagina": "890"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 3 (Deficiência intelectual)",
+    "pagina": "1820"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40 (Medicina da dor e cuidados paliativos), cap. 2 (Bioética nos cuidados paliativos pediátricos)",
+    "pagina": "1909"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4, cap. 8 (Deficiência intelectual)",
+    "pagina": "396"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 2",
+    "pagina": "1435"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "O retrato é o da **síndrome do X frágil**: face alongada, testa e orelhas grandes, frouxidão articular e um parente materno parecido [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 8, p. 396]].\n\nA alteração é uma **expansão de trinucleotídeo**: o trecho CGG do gene FMR1 se repete mais do que deveria. O exame precisa **contar** as repetições [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1824]]:\n\n| Repetições CGG | Significado |\n|---|---|\n| 6 a 54 | normal |\n| 55 a 200 | pré-mutação, em geral sem o quadro |\n| acima de 200 | mutação completa |\n\nA antiga busca do sítio frágil no cariótipo não se usa mais [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1824]]. O microarray enxerga pedaços perdidos ou duplicados, não repetições curtas, e o exoma não é o teste desenhado para medir a expansão. Por isso o Tratado diz que, na deficiência intelectual isolada, o teste molecular do X frágil é obrigatório [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1823]].\n\n==Suspeita de X frágil: teste molecular específico do FMR1.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2016 (questão 37) e pode cobrar assim: dado o retrato, perguntar qual teste confirma, já que o cariótipo comum não basta.",
+  "correta": "**D: Pesquisa molecular da expansão CGG no gene FMR1.** Só o teste molecular mede o número de repetições CGG.",
+  "incorretas": {
+   "A": "**O cariótipo comum não mede a expansão** e o método do sítio frágil foi abandonado.",
+   "B": "**O microarray detecta perdas e ganhos de material**, não a repetição do FMR1.",
+   "C": "**O exoma não é o teste para expansões** e não substitui o exame específico."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4, cap. 8 (Deficiência intelectual)",
+    "pagina": "396"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 3 (Deficiência intelectual)",
+    "pagina": "1824"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 3 (Deficiência intelectual)",
+    "pagina": "1823"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "O gene do X frágil está no cromossomo X, e o menino recebe o seu X **da mãe**. Então a variante vem pelo lado materno.\n\nA mãe pode ter uma **pré-mutação**: uma expansão menor, em geral sem o quadro, que pode aumentar ao passar para os filhos [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1824]]. A irmã dela pode ter herdado o mesmo X e transmiti-lo aos próprios filhos.\n\nO Tratado pede atenção a meninos com atraso de linguagem e problema de comportamento que têm primos homens, filhos das irmãs da mãe, com o mesmo quadro [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 8, p. 396]].\n\n| Parente | Compartilha o X materno? |\n|---|---|\n| Filho da tia materna | pode compartilhar |\n| Parentes do lado do pai | não |\n\nO Tratado chama a herança de dominante ligada ao X e o Nelson, de recessiva ligada ao X; nos dois casos, o caminho é materno.\n\n==Ligado ao X: olhe o lado da mãe.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2016 (questão 37) e pode cobrar assim: inverter a pergunta: em vez de dar o primo, pedir qual parente teria o quadro.",
+  "correta": "**A: Um primo, filho de uma irmã da mãe.** O primo filho da tia materna pode ter recebido o mesmo X alterado.",
+  "incorretas": {
+   "B": "**O avô paterno não passa X** para este menino.",
+   "C": "**O pai não transmite X ao filho homem**, e o enunciado pede o mais provável.",
+   "D": "**O filho do tio paterno recebe o X da própria mãe**, de outra família."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4, cap. 8 (Deficiência intelectual)",
+    "pagina": "396"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 3 (Deficiência intelectual)",
+    "pagina": "1824"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "Bebê que nasce bem, piora depois de alguns dias e tem um irmão com história parecida: pense em **erro inato do metabolismo** ao mesmo tempo que em sepse.\n\nNo **grupo de intoxicação**, não há interferência na formação do feto, e existe um intervalo sem sintomas antes da intoxicação [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 1, p. 1806]]. A crise imita sepse: recusa, vômitos, letargia, hipotonia, convulsão [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 1, p. 1805]]. Irmão morto por suposta sepse, com bom peso e sem risco, é alerta [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 1, p. 1809]].\n\nNa emergência, o Tratado sugere hemograma, hemocultura, gasometria, eletrólitos com cloro, glicemia, urina, função renal, **lactato e amônia** [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]]. São exames de resultado rápido, que direcionam o tratamento.\n\nEm paralelo, corta-se o catabolismo com glicose na veia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]]. O tempo importa: o cérebro sofre enquanto se espera.\n\n==Suspeitou: glicemia, gasometria, lactato e amônia já.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2013 (questão 30) e pode cobrar assim: mostrar o recém-nascido que parece séptico e tem um irmão morto e pedir o primeiro passo.",
+  "correta": "**C: Dosar de imediato glicemia, gasometria com ânion gap, lactato e amônia.** São os exames rápidos que mostram hipoglicemia, acidose e hiperamonemia e permitem tratar.",
+  "incorretas": {
+   "A": "**A triagem demora e não cobre todas as doenças.** A criança está em crise agora.",
+   "B": "**Só trocar antibiótico perde a janela** de tratamento metabólico.",
+   "D": "**Cariótipo não investiga enzima** e não muda a conduta imediata."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 1 (Erros inatos do metabolismo)",
+    "pagina": "1805"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 1 (Erros inatos do metabolismo)",
+    "pagina": "1809"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 22",
+    "pagina": "338"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "O conjunto (leite materno, icterícia, fígado, **E. coli** e substâncias redutoras) aponta para **galactosemia** [[Urgências e emergências pediátricas, SOPERJ, p. 504]].\n\nA galactose é metade da **lactose**, o açúcar do leite. Sem a enzima GALT, ela e seus derivados se acumulam e lesam fígado, rim, cérebro e cristalino [[Nelson de doenças raras, cap. 45, p. 1033]]. Por isso a saída é retirar toda a lactose, sem esperar a confirmação.\n\nO Tratado cita a galactosemia como o erro inato que contraindica por completo o aleitamento [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 3, p. 734]] e manda restringir lactose e galactose [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1723]].\n\n**Qual fórmula?** O Tratado indica a de proteína isolada de soja em duas listas, sem citar idade [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 3, p. 417]] [[Tratado SBP, 6ª ed., vol. 2, seção 25, cap. 2.1, p. 532]]. Uma frase do mesmo livro junta galactosemia, alergia ao leite de vaca e \"acima de 6 meses\" e pode confundir [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 3, p. 416]]. Na tabela da página seguinte, esse limite aparece só na alergia. Por isso a questão pergunta o que retirar, e não a marca ou a proteína da fórmula.\n\n| Proposta | Por que falha |\n|---|---|\n| Lactase | quebra a lactose e libera a galactose |\n| Dieta da mãe | a mama produz lactose de qualquer forma |\n| Hidrolisado com lactose | muda a proteína, mantém o açúcar |\n\n==Galactosemia: nada de lactose, nem a do leite materno.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2012 (questão 29) e pode cobrar assim: depois de reconhecer a doença, pedir a troca alimentar concreta.",
+  "correta": "**B: Suspender o leite materno e oferecer fórmula sem lactose e sem galactose.** A galactose do leite materno é o que intoxica o bebê; retirar a fonte não espera o exame que confirma.",
+  "incorretas": {
+   "A": "**A lactase entrega galactose** já separada para ser absorvida.",
+   "C": "**Hidrolisar proteína não tira o açúcar.** A fórmula citada ainda tem lactose.",
+   "D": "**A lactose do leite humano é feita pela própria mama**, qualquer que seja a dieta materna."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 9 (Aleitamento materno), cap. 3",
+    "pagina": "734"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 3",
+    "pagina": "417"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 45",
+    "pagina": "1033"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18 (Hepatologia), cap. 2 (Colestase na infância)",
+    "pagina": "1723"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 3 (Fórmulas infantis)",
+    "pagina": "416"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 25 (Suporte nutricional), cap. 2.1 (Nutrição enteral)",
+    "pagina": "532"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "A pergunta é: o que mudou quando a criança adoeceu? Entraram **fruta e açúcar**.\n\nNa **intolerância hereditária à frutose** falta a enzima aldolase B. O fosfato fica preso numa molécula intermediária, o fígado perde energia e há hipoglicemia que não responde ao glucagon, além de vômitos e lesão do fígado e do rim [[Nelson de doenças raras, cap. 45, p. 1033]]. Os sintomas só começam quando a frutose entra na dieta, muitas vezes no desmame [[Urgências e emergências pediátricas, SOPERJ, p. 503]].\n\nA **sacarose** (açúcar comum) é glicose mais frutose, e o **sorbitol** vira frutose. Por isso os três saem da dieta [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1723]] [[Nelson de doenças raras, cap. 43, p. 986]].\n\nEnquanto mamava só no peito, a criança não recebia frutose: o leite materno tem lactose. Isso afasta a galactosemia, que adoeceria nos primeiros dias.\n\n==Crise depois de fruta e açúcar: frutose.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2000 (questão 50) e pode cobrar assim: atualizar o cenário: crises que começam com fruta e açúcar na introdução alimentar.",
+  "correta": "**D: Intolerância hereditária à frutose; retirar frutose, sacarose e sorbitol.** O início com a frutose, a hipoglicemia e o fígado grande definem a doença e o que retirar.",
+  "incorretas": {
+   "A": "**A galactosemia começa nos primeiros dias de leite**, e esta criança mamou bem por meses.",
+   "B": "**A fenilcetonúria não dá crise de hipoglicemia** após frutas; o dano é neurológico e gradual.",
+   "C": "**A glicogenose tipo I piora com jejum**, não com a chegada de frutas."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18 (Hepatologia), cap. 2 (Colestase na infância)",
+    "pagina": "1723"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 45",
+    "pagina": "1033"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 43",
+    "pagina": "986"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "2023",
+    "capitulo": "Emergências metabólicas",
+    "pagina": "503"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "A frase que decide é: **homem afetado nunca transmite, mulher afetada transmite para os dois sexos**.\n\nO DNA da **mitocôndria** (organela que produz energia) vem do óvulo. O espermatozoide praticamente não contribui. Por isso a herança é **materna** [[Nelson de doenças raras, cap. 5, p. 104]]. Quando a alteração está nesse DNA, o Tratado descreve filhos dos dois sexos acometidos, em praticamente todos os casos [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 1, p. 1805]].\n\n| Padrão | Filhas de homem afetado |\n|---|---|\n| Autossômico dominante | metade afetada |\n| Dominante ligado ao X | todas afetadas |\n| Mitocondrial | nenhuma afetada |\n\nA gravidade varia muito entre irmãos, porque cada célula pode ter uma proporção diferente de cópias alteradas, a **heteroplasmia** [[Nelson de doenças raras, cap. 48, p. 1091]].\n\nAtenção: nem toda doença mitocondrial segue esse padrão. A maioria vem de genes do núcleo, com herança autossômica recessiva [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 1, p. 1805]]. O heredograma do enunciado é o que aponta o DNA mitocondrial.\n\n==Passa só pela mãe: DNA mitocondrial.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2013 (questão 30) e pode cobrar assim: ligar a doença mitocondrial da prova ao modo de transmissão no heredograma.",
+  "correta": "**B: Mitocondrial.** A transmissão exclusivamente materna, para ambos os sexos, caracteriza a herança mitocondrial.",
+  "incorretas": {
+   "A": "**No autossômico dominante o homem afetado transmite** a metade dos filhos.",
+   "C": "**No dominante ligado ao X o homem afetado passa a todas as filhas**, e aqui elas são saudáveis.",
+   "D": "**O recessivo não mostra essa sequência vertical** ligada só às mulheres."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 5, tabela 5.7",
+    "pagina": "104"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed. (2027)",
+    "capitulo": "cap. 48",
+    "pagina": "1091"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 1 (Erros inatos do metabolismo)",
+    "pagina": "1805"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "A biotinidase recicla a **biotina**, vitamina que ajuda várias enzimas. Sem ela, a biotina se perde e se esgota aos poucos. Os primeiros sinais podem ser hipotonia, crises e ataxia; depois vêm exantema e queda de cabelo [[PCDT da Deficiência de Biotinidase, Ministério da Saúde, Portaria Conjunta SAS/SCTIE/MS 13/2018, item 1]].\n\nO ponto do enunciado é a **janela antes dos sintomas**. O protocolo do Ministério da Saúde orienta tratar quem tem a triagem alterada até que o exame confirme ou afaste [[PCDT da Deficiência de Biotinidase, Ministério da Saúde, Portaria Conjunta SAS/SCTIE/MS 13/2018, item 4]]. A biotina não atrapalha a dosagem da enzima [[PCDT da Deficiência de Biotinidase, Ministério da Saúde, Portaria Conjunta SAS/SCTIE/MS 13/2018, item 3.2]].\n\n| Tratamento | Detalhe |\n|---|---|\n| Medicamento | biotina livre, via oral |\n| Dose no caso suspeito | 10 mg por dia, sem depender do peso |\n| Dieta especial | não é necessária |\n| Duração | toda a vida, se confirmada; suspende se o exame afastar |\n\nFonte: [[PCDT da Deficiência de Biotinidase, Ministério da Saúde, Portaria Conjunta SAS/SCTIE/MS 13/2018, item 8]] [[PCDT da Deficiência de Biotinidase, Ministério da Saúde, Portaria Conjunta SAS/SCTIE/MS 13/2018, item 8.2]] [[PCDT da Deficiência de Biotinidase, Ministério da Saúde, Portaria Conjunta SAS/SCTIE/MS 13/2018, item 8.3]]\n\nParte do dano, como perda auditiva e atrofia do nervo óptico, pode não voltar [[PCDT da Deficiência de Biotinidase, Ministério da Saúde, Portaria Conjunta SAS/SCTIE/MS 13/2018, item 9]].\n\n==Triagem alterada: biotina já, confirmação em seguida.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2014 (questão 21) e pode cobrar assim: antecipar o caso para o bebê ainda sem sintomas, com o teste do pezinho alterado.",
+  "correta": "**A: Iniciar biotina por via oral enquanto se aguarda a confirmação.** O tratamento é simples, seguro e previne sequelas, então começa antes da confirmação.",
+  "incorretas": {
+   "B": "**Esperar sintomas arrisca sequelas permanentes.**",
+   "C": "**O defeito é de reciclagem de vitamina**, e o protocolo dispensa dieta.",
+   "D": "**Repetir meses depois deixa a criança sem proteção** no período crítico."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, PCDT da Deficiência de Biotinidase",
+    "edicao": "Portaria Conjunta SAS/SCTIE/MS 13/2018",
+    "capitulo": "Itens 1, 4 e 8",
+    "pagina": "item 4"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "**Triagem neonatal** é o exame feito em todos os bebês para achar doenças antes dos sintomas. O sangue é colhido em papel filtro.\n\nO momento importa por dois motivos. Cedo demais, o bebê pode não ter ingerido proteína suficiente para a fenilalanina subir e a fenilcetonúria aparecer no exame [[Triagem Neonatal Biológica: manual técnico, Ministério da Saúde, 2016, p. 52]]. Tarde demais, perde-se a chance de tratar antes dos sintomas.\n\nA norma vigente diz: preferencialmente a partir de 48 horas até o quinto dia de vida [[Portaria GM/MS 7.293/2025, art. 142, § 2º]]. O Tratado cita a coleta entre o terceiro e o quinto dia [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 815]].\n\n| Situação | O que fazer |\n|---|---|\n| Alta com 30 horas | sair com o retorno marcado para colher depois de 48 horas e até o 5º dia |\n| Teste normal com clínica forte | investigar mesmo assim |\n\nA lei de 2021 ampliou em etapas a lista de doenças do programa [[Lei 14.154/2021, art. 1º]].\n\n==Coleta ideal: de 48 horas ao quinto dia.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2012 (questão 29) e pode cobrar assim: usar a triagem que ajudou o diagnóstico para cobrar quando ela deve ser colhida.",
+  "correta": "**C: A partir de 48 horas até o quinto dia de vida.** É a janela preferencial da norma.",
+  "incorretas": {
+   "A": "**Antes de 48 horas o resultado pode falhar**, porque o bebê ainda ingeriu pouca proteína.",
+   "B": "**Depois da primeira semana o diagnóstico atrasa** e há risco de lesão.",
+   "D": "**A triagem é para todos**, justamente para quem ainda não tem sinais."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Portaria GM/MS 7.293",
+    "edicao": "26 de junho de 2025",
+    "capitulo": "Arts. 142 e 143",
+    "pagina": "art. 142"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": "815"
+   },
+   {
+    "livro": "Ministério da Saúde, Triagem Neonatal Biológica: manual técnico",
+    "edicao": "2016",
+    "capitulo": "Fenilcetonúria",
+    "pagina": "52"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}
