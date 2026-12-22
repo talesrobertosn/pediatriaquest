@@ -70,7 +70,7 @@ export function BarraPaciente({sexo,medida,alterar,limpar}:Barra) {
 
 export function Regua({faixas,indice}:{faixas:string[];indice:number}) {
   return <div className="ci-regua">
-    <div aria-hidden="true">{faixas.map(f=><i key={f}/>)}<b style={{transform:"translateX("+100*indice+"%)"}}/></div>
+    <div aria-hidden="true">{faixas.map((f,i)=><i key={f} data-acesa={i===indice}/>)}<b style={{transform:"translateX("+100*indice+"%)"}}/></div>
     <strong>{faixas[indice]}</strong>
   </div>;
 }
