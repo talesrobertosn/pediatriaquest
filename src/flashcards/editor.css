@@ -1,0 +1,4 @@
+.fl-editor,.fl-editor label{display:grid;gap:8px;min-width:0}
+.fl-editor{gap:16px;font:600 15px var(--fonte-texto)}
+.fl-editor :is(input,textarea){width:100%;box-sizing:border-box;min-height:44px;padding:10px;border:1px solid var(--ped-traco);border-radius:12px;background:var(--ped-cartao);color:var(--ped-texto);font:400 16px/1.45 var(--fonte-texto);resize:vertical}
+.fl-editor small{color:var(--ped-texto-2)}

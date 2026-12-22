@@ -1,8 +1,9 @@
+import {alterarPessoal,incluirPessoais,type Pessoal} from "./pessoais";
 import {afterEach,beforeEach,expect,test,vi} from "vitest";
 import {createClient} from "@supabase/supabase-js";
 import {selecionarEstudo} from "../treino/historico";
 import {acompanharDesempenho,sincronizar} from "../treino/sincronia";
-import {contar,montarFila,noRecorte,porArea,proximaData,proximo,saldoDoDia} from "./fila";
+import {contar,deAmanha,quinzena,montarFila,noRecorte,porArea,proximaData,proximo,saldoDoDia} from "./fila";
 import {chaveFlashcards,compararComConta,desfazerResposta,exportarFlashcards,gravarProgresso,lerProgresso,marcarCartao,mudarLimites,responderCartao,unir,validar} from "./progresso";
 
 const DIA=86400000;
@@ -174,4 +175,56 @@ test("recortes por área e subtema, com o mais cobrado primeiro",()=>{
   expect(noRecorte(lista,"respiratorio/asma")).toHaveLength(1);
   expect(noRecorte(lista,"respira")).toHaveLength(0);
   expect(porArea(lista).map(a=>[a.nome,a.baralhos.length])).toEqual([["Neurologia",1],["Respiratório",2]]);
+});
+
+
+test("cartão pessoal acompanha o perfil, preserva a revisão na edição e não volta após exclusão",()=>{
+  const ler=():Pessoal[]=>JSON.parse(itens.get(chaveFlashcards()+":pessoais")??"[]");
+  selecionarEstudo("ana");
+  const texto={assunto:"Tema",frente:"Pergunta",verso:"Resposta"};
+  expect(alterarPessoal(undefined,{...texto,frente:" "})).toBe(false);
+  expect(alterarPessoal(undefined,texto)).toBe(true);
+  const [c]=ler();
+  expect(incluirPessoais([],ler())[0].ids).toEqual([c.id]);
+  responderCartao(c.id,"bom",t0);
+  selecionarEstudo("bia");
+  expect(ler()).toEqual([]);
+  expect(alterarPessoal(c,null)).toBe(false);
+  selecionarEstudo("ana");
+  expect(alterarPessoal(c,{...texto,assunto:"Outro"})).toBe(true);
+  expect(ler()[0].id).toBe(c.id);
+  expect(lerProgresso().cartoes[c.id].r?.tentativas).toBe(1);
+  expect(alterarPessoal(c,null)).toBe(false);
+  expect(alterarPessoal(ler()[0],null)).toBe(true);
+  expect(incluirPessoais([],ler())).toEqual([]);
+});
+
+test("agenda de 14 dias inclui hoje, atrasos e erros, sem novos, suspensos nem o 15º dia",()=>{
+  responderCartao("c-1","bom",t0-5*DIA);
+  responderCartao("c-2","denovo",t0);
+  responderCartao("c-3","dificil",t0);
+  marcarCartao("c-3",{suspenso:true});
+  responderCartao("c-4","facil",t0+3*DIA);
+  responderCartao("c-5","facil",t0+4*DIA);
+  const dias=quinzena(ids,lerProgresso(),t0);
+  expect(dias).toHaveLength(14);
+  expect(dias[0]).toEqual({data:"2026-12-22",quantidade:2});
+  expect(dias[13]).toEqual({data:"2027-01-04",quantidade:1});
+  expect(dias.reduce((n,d)=>n+d.quantidade,0)).toBe(3);
+});
+
+test("adiantar respeita o saldo, não repete a resposta de hoje e permite desfazer",()=>{
+  mudarLimites(10,1,t0);
+  responderCartao("c-1","bom",t0-2*DIA);
+  responderCartao("c-2","bom",t0-2*DIA);
+  responderCartao("c-3","dificil",t0);
+  const antes=lerProgresso();
+  const lote=deAmanha(ids,antes,t0);
+  expect(lote).toEqual(["c-1","c-2"]);
+  expect(montarFila(lote,antes,t0).revisar).toEqual([]);
+  expect(montarFila(lote,antes,t0,undefined,true).revisar).toEqual(["c-1"]);
+  responderCartao("c-1","denovo",t0);
+  expect(montarFila(lote,lerProgresso(),t0,undefined,true)).toMatchObject({aprender:["c-1"],revisar:[]});
+  desfazerResposta("c-1",antes.cartoes["c-1"].r,t0+1);
+  expect(deAmanha(ids,lerProgresso(),t0)).toEqual(lote);
 });
