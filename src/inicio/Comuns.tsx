@@ -133,7 +133,7 @@ export function MaisCobrados({questoes}:{questoes:Questao[]|null}){
     <div className="ini-cobrados__cabeca">
       <Objeto id="desempenho"/>
       <div><h3 id="ini-cobrados-titulo">O que o TEP mais cobra</h3>
-        <p>{dados?<>Contagem das {dados.classificadas.toLocaleString("pt-BR")} objetivas do TEP já classificadas, em {dados.edicoes} edições.</>:"Contando as questões classificadas…"}</p></div>
+        <p>{dados?<>Contagem das objetivas do TEP já classificadas, em {dados.edicoes} edições.</>:"Contando as questões classificadas…"}</p></div>
     </div>
     <ol aria-busy={!dados}>
       {dados?topo.map((t,i)=><li key={t.nome}>
@@ -196,7 +196,7 @@ export function AteAProva({provas}:{provas:Prova[]|null}){
         {total!==null?<><strong>{total.toLocaleString("pt-BR")}</strong> <span>questões em {dias} {dias===1?"dia":"dias"}, nesse ritmo.</span></>:
           <span>Escolha a data da sua prova para ver a conta.</span>}
       </p>
-      {banco&&voltas?<p className="ini-nota">O banco do cronograma tem {banco.toLocaleString("pt-BR")} objetivas do TEP com gabarito da banca: a {ritmo} por dia, dá para passar por todas em {voltas} dias.</p>:null}
+      {banco&&voltas?<p className="ini-nota">A {ritmo} por dia, dá para passar por todas as objetivas do TEP com gabarito da banca em {voltas} dias.</p>:null}
       <a className="botao principal" href="#/cronograma">Montar meu cronograma <ArrowRight size={18} aria-hidden="true"/></a>
     </div>
   </section>;

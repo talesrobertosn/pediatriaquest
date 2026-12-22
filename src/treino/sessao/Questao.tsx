@@ -61,9 +61,6 @@ export function Cartao({botaoNotas,ordem,q,item,trocar,escolher,riscar,corrigir,
       }} value={nota} rows={4} onChange={e=>anotar(q.id,e.target.value)} placeholder="O que quero lembrar na revisão?" />
       <small>Armazenadas neste navegador. Não inclua dados pessoais.</small>
     </label>}
-    {fonte && <a className="ped-fonte" target="_blank" rel="noreferrer" href={fonte+(q.pagina?"#page="+q.pagina:"")}>
-      {q.pagina ? "Abrir PDF na página "+q.pagina : "Consultar caderno original"} <ExternalLink/>
-    </a>}
     {externa && !q.enunciado && <p>Leia a questão {q.numero} no PDF da instituição e selecione a alternativa abaixo.</p>}
     {q.enunciado && <Enunciado texto={q.enunciado} grifos={item.grifos ?? []} salvar={grifos=>trocar({grifos})}/>}
     {q.imagem && <Figura tamanho={q.tamanhoImagem} url={import.meta.env.BASE_URL+"provas/"+q.imagem} indice={q.numero}/>}
