@@ -55,3 +55,7 @@ test("os baralhos publicados estão certos e o índice está em dia",()=>{
   expect([...ilegiveis,...erros]).toEqual([]);
   expect(readFileSync(INDICE,"utf8").replace(/\r\n/g,"\n")).toBe(serializar(indice));
 });
+test("cartão aceita uma seção explícita e rejeita uma ligação incompleta",()=>{
+  expect(recusa({resumo:"um-tema#secao"})).toBe("");
+  expect(recusa({resumo:"um-tema#"})).toContain("resumo");
+});

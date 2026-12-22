@@ -20,7 +20,7 @@ const original={numero:3,enunciado:"Um dois três quatro cinco seis sete oito",a
 const tep={id:"tep-2018",tipo:"objetiva",ano:2018,total:1,nome:"TEP 2018",corrigidas:1,fonte:""} as const;
 const oficiais=indexarOficiais([{...tep,questoes:[original]}]);
 const comentario={conceito:"Texto\n### Por que esta questão foi criada\nExemplo",correta:"Texto",incorretas:{B:"B",C:"C",D:"D"},
-  referencias:[{livro:"Exemplo",pendencias:["interno"]}],geradoEm:"2026-12-22",conferido:false,pendencias:["interno"]};
+  referencias:[{livro:"Exemplo",capitulo:"1",pagina:"2",pendencias:["interno"]}],geradoEm:"2026-12-22",conferido:false,pendencias:["interno"]};
 const item={numero:1,enunciado:"Qual é a primeira letra?",alternativas:["A","B","C","D"],gabarito:"A",baseadaEm:["tep-2018:3"],comentario,pendencias:["interno"]};
 const caderno={id,nome:"Ped Simulados · Exemplo",tema:"Área",subtema:"Exemplo",questoes:[item]};
 const lote=publicarCaderno(id,caderno,oficiais);
@@ -30,12 +30,14 @@ test("Só publica campos públicos e mantém a origem e a classificação",()=>{
   expect(lote.prova).toEqual({id,nome:caderno.nome,ano:2026,total:1,corrigidas:1,fonte:"",tipo:"simulado"});
   expect(lote.temas[id+":1"]).toEqual({area:"Pediatria",tema:"Área",subtema:"Exemplo"});
   expect(Object.keys(lote.questoes[0])).toEqual(["numero","enunciado","alternativas","gabarito","baseadaEm"]);
-  expect(lote.comentarios[1].referencias).toEqual([{livro:"Exemplo"}]);
+  expect(lote.comentarios[1].referencias).toEqual([{livro:"Exemplo",capitulo:"1",pagina:"2"}]);
   expect(JSON.stringify(lote)).not.toContain("pendencias");
 });
 
 test("Recusa cada item ruim isoladamente, inclusive cópia entre campos, mas permite seis palavras",()=>{
-  const ruins=[{alternativas:["A","B","C"]},{gabarito:"E"},{baseadaEm:[]},{baseadaEm:["tep-2018:3","tep-2018:9"]},
+  const ruins=[{alternativas:["A"," a ","B","D"]},
+    {comentario:{...comentario,conceito:"### Por que esta questão foi criada\n  \n### Outro\nTexto"}},
+    {comentario:{...comentario,referencias:[{livro:"Exemplo",capitulo:"1"}]}},{alternativas:["A","B","C"]},{gabarito:"E"},{baseadaEm:[]},{baseadaEm:["tep-2018:3","tep-2018:9"]},
     {comentario:{...comentario,conceito:"Texto"}},{comentario:{...comentario,referencias:[{livro:""}]}},
     {enunciado:"Dois, TRES quatro cinco seis sete oito!"},{alternativas:["A","B",original.enunciado,"D"]},
     {enunciado:original.alternativas[0]}];
@@ -57,6 +59,11 @@ test("Os dois publicadores preservam o índice comum e a conferência não grava
     salvar("catalogo",[tep]); salvar("temas",{}); salvar(tep.id,[original]);
     salvar("comentarios/tep-2018",{3:{}}); salvar("comentarios/indice",{"tep-2018":1});
     salvar("../../origem/"+id,caderno);
+    const validar=()=>spawnSync(process.execPath,[resolve("scripts/simulados/conferir.mjs"),"origem"],{cwd,encoding:"utf8"});
+    expect(validar().status).toBe(0);
+    salvar("../../origem/invalido",{});
+    expect(validar().status).toBe(1);
+    rmSync(join(cwd,"origem/invalido.json"));
     expect(rodar("simulados","--conferir").status).toBe(1);
     expect(existsSync(join(pasta,id+".json"))).toBe(false);
     expect(rodar("simulados","origem").status).toBe(0);

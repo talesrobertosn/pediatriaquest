@@ -11,7 +11,7 @@ const ARQUIVO = /^figuras\/[\w-][\w./-]*\.(?:jpe?g|png|webp)$/i;
 const FIGURA = /!\[([^\]]*)\]\(([^)]+)\)/g;
 const HTML = /<\/?[a-z][^>]*>/i;
 const CAMPOS_BARALHO = ["area", "subtema", "cartoes"];
-const CAMPOS_CARTAO = ["id", "frente", "verso", "fonte", "questoes", "figura"];
+const CAMPOS_CARTAO = ["id", "frente", "verso", "fonte", "questoes", "figura", "resumo"];
 const CAMPOS_FONTE = ["livro", "edicao", "capitulo", "pagina"];
 const CAMPOS_FIGURA = ["arquivo", "legenda", "lado"];
 const estranhos = (o, campos) => Object.keys(o).filter((k) => !campos.includes(k));
@@ -53,6 +53,8 @@ export function conferirBaralhos(arquivos, { classes, questoes, temFigura }) {
         if (!texto(c[lado])) ruim("sem " + lado);
         else if (HTML.test(c[lado])) ruim("HTML no texto (" + lado + ")");
       }
+      if(c.resumo!==undefined && (typeof c.resumo!=="string" || c.resumo.split("#").length!==2 || !c.resumo.split("#").every(texto)))
+        ruim("resumo deve indicar subtema#secao");
       const f = c.fonte;
       if (!objeto(f)) ruim("sem fonte");
       else {

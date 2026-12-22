@@ -25,11 +25,18 @@ function problema(q, oficiais) {
   if (!texto(q.enunciado)) return "falta enunciado";
   if (!Array.isArray(q.alternativas) || q.alternativas.length !== 4 || !q.alternativas.every(texto))
     return "esperadas quatro alternativas";
+  const unicas=new Set(q.alternativas.map(a=>a.normalize("NFC").trim().replace(/\s+/g," ").toLowerCase()));
+  if(unicas.size!==4)return "alternativa repetida";
   if (!["A","B","C","D"].includes(q.gabarito)) return "gabarito fora de A a D";
-  if (!Array.isArray(q.baseadaEm) || !q.baseadaEm.length || !q.baseadaEm.every(id => oficiais.ids.has(id)))
+  if (!Array.isArray(q.baseadaEm) || !q.baseadaEm.length || !q.baseadaEm.every(id => /^tep-\d{4}:\d+$/.test(id) && oficiais.ids.has(id)))
     return "baseadaEm ausente ou fora do acervo oficial";
   if (!texto(q.comentario?.conceito) || !/^### Por que esta questão foi criada[ \t]*$/m.test(q.comentario.conceito))
     return "falta seção de origem";
+  const motivo=q.comentario.conceito.split(/^### Por que esta questão foi criada[ \t]*$/m)[1].split(/^#{1,6}\s/m)[0];
+  if(!texto(motivo))return "justificativa vazia";
+  const refs=q.comentario.referencias;
+  if(!Array.isArray(refs)||!refs.some(r=>texto(r?.livro)&&texto(r.capitulo)&&(texto(r.pagina)||Number.isSafeInteger(r.pagina)&&r.pagina>0)))
+    return "falta referência com livro, capítulo e página";
   for (const campo of [q.enunciado, ...q.alternativas])
     for (const trecho of trechos(campo)) if (oficiais.frases.has(trecho)) return "sete palavras seguidas de prova oficial";
 }

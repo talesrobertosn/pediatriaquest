@@ -70,6 +70,7 @@ export function publicarResumo(id, origem, acervo = {}) {
     if (anterior) anterior.questoes = [...new Set([...anterior.questoes,...ids])];
     else ligacoes.push({secao:l.secao,questoes:ids});
   }
+  for(const l of ligacoes)for(const q of l.questoes)if(!questoes.includes(q))questoes.push(q);
   if (fora.size) avisos.push(id + ": questões citadas que não existem no site (ficaram fora das ligações): " + [...fora].join(", "));
   const secoes = new Set([...corpo.matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].replace(radar,"").replace(/\*\*|==/g, "").trim()));
   const semSecao = ligacoes.filter((l) => !secoes.has(l.secao)).map((l) => l.secao);

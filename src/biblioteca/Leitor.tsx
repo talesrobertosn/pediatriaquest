@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import {useTurma} from "../componentes/Turma";
 import {gravar,ler} from "../treino/historico";
+import {questoesDaSecao} from "./ligacoes";
 import {BlocoEditorial} from "./leitor/BlocoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
@@ -426,6 +427,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
         </header>
         {livro.blocos.map(b=><div className={"lr-bloco"+(b.nivel?" lr-bloco--titulo lr-bloco--n"+b.nivel:"")+(marcados.has(b.id)?" lr-marcado":"")} key={b.id}>
           <div data-bloco={b.id}><BlocoEditorial bloco={b} abrir={fazerQuestoes}/></div>
+          {!!b.nivel&&<QuestoesDaSecao ids={questoesDaSecao(livro,b.texto)}/>}
           {comNota.has(b.id)&&<button type="button" className="lr-margem" aria-label="Abrir a nota deste trecho" title={comNota.get(b.id)!.nota}
             onClick={e=>{e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();abrirCartao({id:comNota.get(b.id)!.id,x:r.left,y:r.bottom})}}><StickyNote size={16}/></button>}
         </div>)}
@@ -592,4 +594,16 @@ function CartaoMarca({marca,x,y,mudar,remover,fechar}:{marca:Resolvida;x:number;
       <button type="button" className="lr-cartao__ok" onClick={fechar}>Pronto</button>
     </div>
   </div>;
+}
+
+function QuestoesDaSecao({ids}:{ids:string[]}){
+  if(!ids.length)return null;
+  return <details className="lr-links-secao">
+    <summary>Questões desta seção ({ids.length})</summary>
+    {ids.map(id=>{
+      const [prova,numero]=id.split(":");
+      const nome=prova.replace(/^tep-(\d{4})$/,"TEP $1").replace(/^ped-simulado-/,"Ped Simulados · ").replaceAll("-"," ");
+      return <a href={"#/questao/"+id} key={id}>{nome}, questão {numero}</a>;
+    })}
+  </details>;
 }

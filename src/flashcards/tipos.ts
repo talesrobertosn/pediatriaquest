@@ -14,6 +14,7 @@ export type Cartao = {
   frente: string;
   verso: string;
   fonte: Fonte;
+  resumo?: string;
   /** Questões de origem, no formato "tep-2017-31". */
   questoes: string[];
   figura?: FiguraCartao;

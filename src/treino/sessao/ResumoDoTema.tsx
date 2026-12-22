@@ -18,7 +18,7 @@ export function ResumoDoTema({q}:{q:Questao}){
   const livro=useMemo(()=>{
     if(!livros) return undefined;
     // Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título).
-    const direto=livros.find(l=>l.questoes?.includes(q.id)) ?? livros.find(l=>l.subtemas?.includes(q.subtema));
+    const direto=livros.find(l=>l.ligacoes?.some(x=>x.questoes.includes(q.id))) ?? livros.find(l=>l.questoes?.includes(q.id)) ?? livros.find(l=>l.subtemas?.includes(q.subtema));
     if(direto) return direto;
     const achado=indiceDeResumos(livros)(q.subtema);
     return achado&&livros.find(l=>l.id===achado.id);
