@@ -12,7 +12,7 @@ import "./Quarto.css";
 
 const ordem: Quem[] = ["gigi", "pepe", "tata"];
 const gestos = ["aceno","esconde","pensando","festa","soneca"];
-function Ator({ quem, pausa, rodada }: { quem: Quem; pausa: boolean; rodada: number }) {
+function Ator({ quem, pausa, rodada, vitrine }: { quem: Quem; pausa: boolean; rodada: number; vitrine: boolean }) {
   const { acompanhar } = useTurma();
   const [toque, tocar] = useState(0);
   const [gesto, mostrar] = useState("");
@@ -23,7 +23,7 @@ function Ator({ quem, pausa, rodada }: { quem: Quem; pausa: boolean; rodada: num
     return () => clearTimeout(timer);
   }, [toque, rodada, pausa]);
   return <button type="button" data-gesto={gesto} className={"ator ator-" + quem} aria-label={nomes[quem] + " • próximo gesto"}
-    onClick={() => { acompanhar(quem); if (!pausa) tocar(t => t+1); }}>
+    disabled={vitrine && pausa} onClick={() => { if (!vitrine) acompanhar(quem); if (!pausa) tocar(t => t+1); }}>
     <Vinheta quem={quem} cena="leitura" pausa={pausa || !!gesto}/>
     <span className="resposta-turma" key={toque+rodada}>
       <Personagem quem={quem} movimento={gesto || gestos[(toque+rodada)%gestos.length]} quieto/>
@@ -31,8 +31,8 @@ function Ator({ quem, pausa, rodada }: { quem: Quem; pausa: boolean; rodada: num
   </button>;
 }
 
-export function Quarto() {
-  const {escuro, trocar, pausa, parar: pausar} = useTurma();
+export function Quarto({vitrine=false}:{vitrine?:boolean}) {
+  const {escuro, trocar, pausa} = useTurma();
   const [vertical, ampliar] = useState(false);
   const [rodada, proxima] = useState(0);
   const luz = escuro ? "Ver de dia" : "Ver à noite";
@@ -41,12 +41,12 @@ export function Quarto() {
       <picture><source media="(max-width:600px)" srcSet={verticalDia}/><img className="cenario" src={dia} alt="" /></picture>
       <picture><source media="(max-width:600px)" srcSet={verticalNoite}/><img className="cenario lunar" src={noite} alt="" /></picture>
       <button type="button" title={luz} aria-label={luz} className="abajur" onClick={trocar} />
-      {ordem.map((quem) => <Ator key={quem} quem={quem} pausa={pausa} rodada={rodada} />)}
+      {ordem.map((quem) => <Ator key={quem} quem={quem} pausa={pausa} rodada={rodada} vitrine={vitrine} />)}
       <div className="controle-quarto">
         <button className="ampliar" type="button" aria-label={vertical ? "Recolher quarto" : "Ampliar quarto"} aria-expanded={vertical} onClick={() => ampliar(!vertical)}>
           {vertical ? <Minimize2/> : <Maximize2/>}
         </button>
-        <button type="button" aria-label="Outra reação da turma" title="Outra reação da turma" onClick={() => { pausar(false); proxima(r => r + 1); }}>
+        <button type="button" disabled={pausa} aria-label="Outra reação da turma" title="Outra reação da turma" onClick={() => proxima(r => r + 1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l10-7zM19 5v14"/></svg>
         </button>
       </div>

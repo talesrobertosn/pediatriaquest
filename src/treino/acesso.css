@@ -44,3 +44,8 @@
  .ep-cena>img{width:132px;left:auto;right:8%;bottom:auto;top:0;position:relative;justify-self:end;margin:-155px 0 -18px}
  .ep-amostra{gap:4px}
 }
+
+.pa-visitante {padding:1rem;background:var(--ped-marca-veu);border-radius:var(--raio-2);overflow-wrap:anywhere}
+.pa-visitante summary {cursor:pointer;font-weight:700}
+.pa-visitante label {display:block;margin-block:1rem}
+.pa-visitante input {width:1.15rem;height:1.15rem;vertical-align:middle;accent-color:var(--ped-marca-forte)}

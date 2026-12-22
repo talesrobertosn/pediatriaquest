@@ -10,8 +10,75 @@ export function registros(dados:Dados) {
 }
 
 export type Rodada = {chave:string; ids:string[]; modo:Modo; inicio:number; titulo:string};
-export const chaveDados = "ped:estudo:v1";
-export const chaveSessoes = "ped:rodadas:v1";
+const original = "ped:estudo:v1";
+const dono = "ped:estudo:dono:v1";
+const separado = "ped:estudo:separado:v1";
+const chaveVisitante=()=>ler<string>(dono,"") ? original+":visitante" : original;
+export let chaveDados = chaveVisitante();
+
+export function treinoVisitante(){
+  const chave=chaveVisitante();
+  if(vinculo.usuario && chave===chaveDados)return null;
+  const d=ler<Dados|null>(chave,null);
+  if(!d||!Array.isArray(d.historico)||!Array.isArray(d.favoritas)||
+    !d.notas||typeof d.notas!=="object"||Array.isArray(d.notas))return null;
+  return d.historico.length||d.favoritas.length||Object.keys(d.notas).length?d:null;
+}
+export function contagemVisitante(d:Dados){
+  const n=Object.keys(d.notas).length;
+  return [d.historico.length===1?"1 resposta":d.historico.length+" respostas",
+    n===1?"1 nota":n+" notas",d.favoritas.length===1?"1 favorita":d.favoritas.length+" favoritas"].join(" · ");
+}
+
+// Identidade em memória. Uma saída seguida de novo login também invalida operações antigas.
+let vinculo:{usuario:string|null}={usuario:null};
+export let versaoConta=0;
+export function vigiarConta(usuario:string|null=vinculo.usuario){
+  const inicio=vinculo;
+  return ()=>inicio===vinculo && inicio.usuario===usuario;
+}
+
+// Apenas a sessão já presente na atualização pode assumir o histórico legado.
+// Logins posteriores têm seu próprio espaço, inclusive em computadores compartilhados.
+export function selecionarEstudo(usuario:string | null, legado=false){
+  let titular=ler<string>(dono,"");
+  if(usuario && legado && !titular && !ler(separado,false) && ler<Dados | null>(original,null)){
+    if(gravar(dono,usuario))titular=usuario;
+  }
+  if(usuario && !titular)gravar(separado,true);
+  const proxima=usuario ? (titular===usuario?original:original+":"+usuario)
+    : titular ? original+":visitante" : original;
+  if(vinculo.usuario===usuario && chaveDados===proxima)return;
+  vinculo={usuario};
+  versaoConta++;
+  chaveDados=proxima;
+  chaveSessoes=indiceRodadas();
+  window.dispatchEvent(new StorageEvent("storage",{key:chaveDados}));
+}
+export function pertenceAConta(chave:string,usuario:string){
+  return !!usuario && usuario!=="visitante" &&
+    (chave===original+":"+usuario || (chave===original&&ler<string>(dono,"")===usuario));
+}
+// As sessões antigas seguem o mesmo espaço do histórico original.
+// A chave da URL nunca escolhe o titular nem o prefixo do armazenamento.
+const indiceRodadas=()=>"ped:rodadas:v1"+chaveDados.slice(original.length);
+export let chaveSessoes=indiceRodadas();
+export function chaveSessao(id:string){
+  const prefixo=chaveDados===original?"ped-sessao:":chaveDados+":sessao:";
+  return prefixo+id;
+}
+
+export function abrirRodada(ids:string[],modo:Modo,titulo:string){
+  if(!ids.length)return false;
+  const chave=crypto.randomUUID();
+  const lista=[{chave,ids,modo,inicio:Date.now(),titulo},...rodadas()];
+  if(!gravar(chaveSessoes,lista.slice(0,30)))return false;
+  for(const antiga of lista.slice(30)){
+    try{localStorage.removeItem(chaveSessao(antiga.chave))}catch{ /* O índice já foi salvo. */ }
+  }
+  location.hash="#/sessao/"+chave;
+  return true;
+}
 
 export function ler<T>(chave:string,padrao:T):T {
   try {return JSON.parse(localStorage.getItem(chave) ?? "null") ?? padrao}
@@ -31,7 +98,7 @@ export function lerDados():Dados {
 }
 export function rodadas():Rodada[] {return ler(chaveSessoes,[])}
 export function progresso(r:Rodada) {
-  return ler("ped-sessao:"+r.chave,{pos:0,fim:false});
+  return ler(chaveSessao(r.chave),{pos:0,fim:false});
 }
 export function acrescentar(d:Dados,novas:Tentativa[]):Dados {
   const unicas = new Map<string,Tentativa>();

@@ -1,0 +1,5 @@
+.ped-comunicado {background:var(--ped-cartao-2);color:var(--ped-texto);padding:.8rem 1rem;text-align:center;overflow-wrap:anywhere;line-height:1.5;font-size:.95rem}
+.ped-comunicado-destaque {background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
+.ped-comunicado-alerta {background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
+.ped-comunicado :is(a,u) {font-weight:700;color:inherit;text-decoration:underline}
+.ped-comunicado b {margin-inline-end:.5rem}

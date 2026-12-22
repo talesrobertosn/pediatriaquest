@@ -1,4 +1,6 @@
 import { lazy, Suspense } from "react";
+const Admin=lazy(()=>import("./admin/Admin"));
+const Planos=lazy(()=>import("./paginas/Planos"));
 const Login=lazy(()=>import("./treino/Login"));
 const Biblioteca = lazy(()=>import("./biblioteca/Biblioteca").then(m=>({default:m.Biblioteca})));
 const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar})));
@@ -20,6 +22,8 @@ import { secaoPorId } from "./secoes";
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
+  if(primeiro==="admin")return <Suspense fallback={<p role="status">Verificando acesso…</p>}><Admin/></Suspense>;
+  if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
   if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
   if (estudo.includes(primeiro)) return <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
@@ -40,10 +44,10 @@ export const App = () => {
       <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
       <Cabecalho atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["conta","calculadoras","treinar","menu","cronograma","resumos"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
       </main>
-      {!rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
+      {rota[0]!=="admin" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />
       <BarraCelular atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
     </>

@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useState} from "react";
-import {gravar,ler,chaveSessoes,rodadas} from "../treino/historico";
+import {gravar,ler,abrirRodada,vigiarConta} from "../treino/historico";
 import {acervo} from "../treino/acervo";
 import {cores,separar,type Bloco,type Marca} from "./leitor/texto";
 
@@ -106,15 +106,10 @@ export function questoesDoResumo(l:Ligacoes|null,livro:{titulo:string;subtemas?:
 
 /** Abre uma sessão de treino com as questões do tema, no mesmo formato de rodada que o Treinar grava. */
 export async function praticar(ids:string[],titulo:string){
+  const vigente=vigiarConta();
   const existentes=new Set((await acervo()).map(q=>q.id));
   const unicos=[...new Set(ids)].filter(i=>existentes.has(i));
-  if(!unicos.length)return false;
-  const chave=crypto.randomUUID();
-  const lista=[{chave,ids:unicos,modo:"treino" as const,inicio:Date.now(),titulo},...rodadas()];
-  if(!gravar(chaveSessoes,lista.slice(0,30)))return false;
-  for(const antiga of lista.slice(30))localStorage.removeItem("ped-sessao:"+antiga.chave);
-  location.hash="#/sessao/"+chave;
-  return true;
+  return vigente()&&abrirRodada(unicos,"treino",titulo);
 }
 
 // ── O que é do aluno ──

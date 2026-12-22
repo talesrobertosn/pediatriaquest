@@ -1,8 +1,9 @@
+import {descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,type PreviaRitmo} from "./backupRitmo";
 import {exportarPerfil,validarPerfil,mesclarPerfil,type BackupPerfil} from "./backupPerfil";
 import {exportarEstudo,validarEstudo,mesclarEstudo} from "./backupEstudo";
 type Extras=ReturnType<typeof validarEstudo>;
 import {useState} from "react";
-import {acrescentar} from "./historico";
+import {acrescentar,versaoConta,vigiarConta} from "./historico";
 import type {Dados,Questao,Tentativa} from "./tipos";
 import {pontuar} from "./sessao/motor";
 
@@ -24,7 +25,16 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   return {historico,notas:b.notas,favoritas:b.favoritas};
 }
 
-export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean;aberto?:boolean}){
+type PropsBackup={dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean;aberto?:boolean};
+
+export function Backup(props:PropsBackup){
+  return <Arquivo key={versaoConta} {...props}/>;
+}
+
+function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
+  const [vigente]=useState(()=>vigiarConta());
+  const [ritmo,verRitmo]=useState<PreviaRitmo>();
+  const [preferir,usarArquivo]=useState(false);
   const [previa,conferir]=useState<Dados>();
   const [erro,falha]=useState("");
   const [pessoal,preparar]=useState<BackupPerfil>();
@@ -32,10 +42,11 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
   const [mensagem,informar]=useState("");
   const [abrindo,aguardar]=useState(false);
   function baixar(){
+    if(!vigente())return;
     falha("");informar("");
     let copia:Blob;
     try{
-      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil()})],{type:"application/json"});
+      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo()})],{type:"application/json"});
     }catch{falha("Não foi possível ler os dados de estudo deste navegador.");return}
     if(copia.size>8*1024*1024){falha("A cópia ultrapassa o limite de 8 MB.");return}
     const url=URL.createObjectURL(copia);
@@ -45,18 +56,20 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
   }
   async function abrir(file?:File){
     conferir(undefined);estudo(undefined);preparar(undefined);falha("");informar("");
+    verRitmo(undefined);usarArquivo(false);
     if(!file)return;
     aguardar(true);
     try{
       if(file.size>8*1024*1024)throw Error();
       const texto=await file.text();
+      if(!vigente())return;
       const base=importar(texto,mapa);
-      const {estudo:extra,pessoal:recebido}=JSON.parse(texto);
+      const {estudo:extra,pessoal:recebido,ritmo:plano}=JSON.parse(texto);
       if(extra!==undefined){
         const validado=validarEstudo(extra);
         const provas=new Set([...mapa.values()].map(q=>q.prova.id));
         if(validado.filtros.some(s=>s.f.provas.some(id=>!provas.has(id))))throw Error();
-        const livros=[...validado.lidos,...validado.favoritos,...Object.keys(validado.grifos),...Object.keys(validado.posicoes)];
+        const livros=[...validado.lidos,...validado.favoritos,...Object.keys(validado.grifos),...Object.keys(validado.posicoes),...Object.keys(validado.leituras??{})];
         if(validado.ultimo)livros.push(validado.ultimo.id);
         if(livros.length){
           const r=await fetch(import.meta.env.BASE_URL+"biblioteca-tep.json");
@@ -66,14 +79,16 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
           if(livros.some(id=>!catalogo.has(id)))throw Error();
           if(validado.ultimo)validado.ultimo.titulo=catalogo.get(validado.ultimo.id)!;
         }
+        if(!vigente())return;
         estudo(validado);
       }
+      verRitmo(prepararRitmo(plano));
       preparar(validarPerfil(recebido));
       conferir(base);
     }catch{falha("Não foi possível validar esta cópia. Confira o arquivo e o limite de 8 MB.")}finally{aguardar(false)}
   }
   function unir(){
-    if(!previa)return;
+    if(!previa||!vigente())return;
     const gravou=salvar(d=>({...acrescentar({...d,historico:previa.historico},d.historico),favoritas:[...new Set([...d.favoritas,...previa.favoritas])],notas:{...previa.notas,...d.notas}}));
     if(!gravou){falha("Sem espaço para gravar o histórico. Libere espaço e tente novamente.");return}
     if(extras&&!mesclarEstudo(extras)){
@@ -82,11 +97,15 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
     if((pessoal?.perfil||pessoal?.conquistas)&&!mesclarPerfil(pessoal)){
       falha("O histórico foi salvo, mas não foi possível unir o perfil e as conquistas. Guarde o arquivo para tentar novamente.");return
     }
-    falha("");informar(pessoal?.perfil||pessoal?.conquistas?"Cópia integrada. Reabra Minha página para atualizar o perfil e as conquistas.":"Cópia integrada neste navegador.");conferir(undefined);estudo(undefined);preparar(undefined);
+    if(ritmo&&!unirRitmo(ritmo,preferir)){
+      falha("O histórico foi salvo. O plano mudou ou faltou espaço. Confira o cronograma e importe o arquivo de novo.");
+      conferir(undefined);return
+    }
+    falha("");informar(ritmo?"Cópia integrada. Reabra Minha página para ver os dados e o cronograma atualizados.":pessoal?.perfil||pessoal?.conquistas?"Cópia integrada. Reabra Minha página para atualizar o perfil e as conquistas.":"Cópia integrada neste navegador.");conferir(undefined);estudo(undefined);preparar(undefined);
   }
   return <details className="bloco" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
-    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, leituras, trechos grifados nos resumos, perfil e conquistas. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
+    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, progresso de leitura, marcadores e grifos dos resumos, perfil, conquistas e ritmo do cronograma. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>
     <p><label>Importar cópia do Ped Questões <input style={{maxWidth:"100%"}} disabled={abrindo} type="file" accept=".json" onChange={e=>{abrir(e.target.files?.[0]);e.target.value=""}}/></label></p>
     {abrindo && <p role="status">Conferindo a cópia…</p>}
@@ -96,8 +115,15 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
       {pessoal.perfil&&"O perfil preenche apenas os campos vazios neste aparelho. "}
       {pessoal.conquistas&&"A cópia contém "+Object.keys(pessoal.conquistas.ganhas).length+" conquistas. As conquistas locais serão mantidas."}
     </p>}
-    {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
-    {previa && <><p>{previa.historico.length} respostas e {previa.favoritas.length} favoritas no arquivo. Os dados locais têm prioridade em conflitos. São mantidos até 12 filtros salvos.</p>
+    {previa&&ritmo&&<section aria-label="Ritmo do cronograma">
+      <p><strong>No arquivo</strong> · {descreverRitmo(ritmo.recebido)}</p>
+      {ritmo.conflito&&ritmo.local&&<>
+        <p><strong>Neste aparelho</strong> · {descreverRitmo(ritmo.local)}</p>
+        <label><input type="checkbox" checked={preferir} onChange={e=>usarArquivo(e.target.checked)}/> Usar os valores do arquivo quando o cronograma for diferente</label>
+      </>}
+    </section>}
+    {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.keys(extras.leituras??{}).length} registros de progresso · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
+    {previa && <><p>{previa.historico.length} respostas e {previa.favoritas.length} favoritas no arquivo. Os dados locais têm prioridade em conflitos, salvo escolha no cronograma. São mantidos até 12 filtros salvos.</p>
     <button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={()=>conferir(undefined)}>Cancelar</button></>}
   </details>;
 }
