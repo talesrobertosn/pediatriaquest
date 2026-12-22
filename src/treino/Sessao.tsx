@@ -8,7 +8,8 @@ import { abrir, confirmar, cronometrar, estadoItem, formatar, type Estado, type 
 import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
-import {chaveSessao} from "./historico";
+import {entregaMaisRecente,entregarUmaVez} from "./sessao/entrega";
+import {chaveSessao,vigiarConta} from "./historico";
 import "./sessao.css";
 
 type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa";
@@ -61,12 +62,40 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const erradas = questoes.filter(v=>status(v)==="Erro");
   const avaliadas = acertos+erradas.length;
 
+  const [vigente]=useState(()=>vigiarConta());
+  const atual=useRef(estado);
+  const montada=useRef(false);
+  function conferirOutraAba(){
+    if(!vigente())return true;
+    const salvo=abrir(armazenamento,questoes,modo);
+    if(!entregaMaisRecente(atual.current,salvo))return false;
+    atual.current=salvo;
+    encerrada.current=salvo.fim;
+    salvar(salvo);exibir(null);revisar(false);
+    return true;
+  }
   function gravar(novo:Estado) {
+    if(estado!==atual.current||conferirOutraAba())return false;
+    atual.current=novo;
     salvar(novo);
     try { localStorage.setItem(armazenamento,JSON.stringify(novo)); falhou(false); }
     catch { falhou(true); }
+    return true;
   }
-  useEffect(()=>{ gravar(estado); },[armazenamento]);
+  useEffect(()=>{
+    montada.current=true;
+    gravar(estado);
+    function receber(e:StorageEvent){
+      if(e.key===armazenamento)conferirOutraAba();
+    }
+    window.addEventListener("storage",receber);
+    return ()=>{montada.current=false;window.removeEventListener("storage",receber)};
+  },[armazenamento]);
+  function entregar(acao:()=>void){
+    void entregarUmaVez(armazenamento,()=>{
+      if(montada.current&&estado===atual.current&&!conferirOutraAba())acao();
+    })?.catch(()=>falhou(true));
+  }
   function trocar(parcial:Item) {
     gravar({...estado,itens:{...itens,[q.id]:{...item,...parcial}}});
   }
@@ -89,24 +118,26 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     gravar({...cronometrar(estado,q,Date.now()),pos:n});
     exibir(null); revisar(true); subir();
   }
-  function responder() {
+  function responder(){entregar(confirmarItem)}
+  function confirmarItem() {
     if (corrigir || simulado || !item.valor?.trim() || pausada) return;
     const data=Date.now();
     const novo=cronometrar(estado,q,data);
     novo.itens[q.id].enviada=true;
-    gravar(novo);
+    if(!gravar(novo))return;
     lembrarPosicao(q,ordem,data);
     registrar([confirmar(q,novo.itens[q.id],modo,data)]);
   }
-  function concluir() {
+  function concluir(){entregar(finalizar)}
+  function finalizar() {
     if (encerrada.current) return;
-    encerrada.current=true;
     const data=Date.now();
     const novo=cronometrar(estado,q,data);
     const pendentes = questoes.filter(v=>novo.itens[v.id]?.valor?.trim() && !novo.itens[v.id].enviada);
     const lote=pendentes.map(v=>confirmar(v,novo.itens[v.id],modo,data));
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};
-    gravar({...novo,fim:true,pausada:false});
+    if(!gravar({...novo,fim:true,pausada:false}))return;
+    encerrada.current=true;
     if (!simulado) for (const v of pendentes) lembrarPosicao(v,validarOrdem(v,estado.ordens?.[v.id]),data);
     if (lote.length) registrar(lote);
     exibir(null); revisar(false); subir();
