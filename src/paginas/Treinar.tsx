@@ -47,7 +47,7 @@ function Cadernos({questoes}:{questoes:Questao[]}){
     <header className="mesa-cabeca">
       <p className="mesa-trilha"><a href="#/treinar">Treinar</a><span aria-hidden="true">/</span><span>Por prova</span></p>
       <h1>Treinar por prova</h1>
-      <p>{provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {provas.length} cadernos. {tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
+      <p>{tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
     </header>
     <div className="mesa-segmentos" role="group" aria-label="Tipo de prova">{(Object.keys(tipos) as (keyof typeof tipos)[]).map(t=>
       <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>escolher(t)}>{tipos[t]}<small>{todas.filter(p=>p.tipo===t).length}</small></button>)}</div>
