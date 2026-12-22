@@ -48,7 +48,13 @@ function classificar(medida: Medida, z: number, referencia2007: boolean): string
   return referencia2007 ? "Obesidade grave" : "Obesidade";
 }
 
-function ferramenta({ medida, rotulo, unidade, idOriginal, padrao, referencia, faixa }: Indicador): Ferramenta {
+export function referenciaOms(medida: Medida, sexo: keyof Tabelas, idade: number) {
+  const { padrao, referencia } = indicadores.find(i => i.medida === medida)!;
+  const indice = idade >= 61 ? idade : Math.min(1856, Math.round(idade * 30.4375));
+  return lookupLms((idade >= 61 ? referencia : padrao)[sexo], indice);
+}
+
+function ferramenta({ medida, rotulo, unidade, idOriginal, faixa }: Indicador): Ferramenta {
   const max = medida === "peso" ? 120 : 228;
   return {
     id: medida + "-para-idade",
@@ -90,8 +96,7 @@ function ferramenta({ medida, rotulo, unidade, idOriginal, padrao, referencia, f
       // Ferramenta é síncrona. Usamos as tabelas diretamente com a conversão de lms.ts.
       // A tabela diária termina no dia 1856. A mensal começa no mês 61.
       const referencia2007 = idade >= 61;
-      const indice = referencia2007 ? idade : Math.min(1856, Math.round(idade * 30.4375));
-      const lms = lookupLms((referencia2007 ? referencia : padrao)[sexo], indice);
+      const lms = referenciaOms(medida, sexo, idade);
       if (!lms) return erro({ idade: "Idade sem referência na tabela da OMS." });
       const z = computeZScore(valor, lms);
       if (!Number.isFinite(z)) return erro({ [medida]: "Confira a medida e a unidade." });
@@ -110,20 +115,22 @@ function ferramenta({ medida, rotulo, unidade, idOriginal, padrao, referencia, f
 }
 
 // Faixas de entrada provisórias de ideias/brainstorm/06-calculadoras-e-escalas.md, item 4.
-export const crescimento: Ferramenta[] = [
-  ferramenta({
+const indicadores: Indicador[] = [
+  {
     medida: "peso", rotulo: "Peso", unidade: "kg", idOriginal: "weight-for-age", faixa: [0.3, 150],
     padrao: { masculino: pesoM06, feminino: pesoF06 },
     referencia: { masculino: pesoM07, feminino: pesoF07 }
-  }),
-  ferramenta({
+  },
+  {
     medida: "estatura", rotulo: "Comprimento ou estatura", unidade: "cm", idOriginal: "length-height-for-age",
     faixa: [25, 210], padrao: { masculino: alturaM06, feminino: alturaF06 },
     referencia: { masculino: alturaM07, feminino: alturaF07 }
-  }),
-  ferramenta({
+  },
+  {
     medida: "imc", rotulo: "IMC", unidade: "kg/m²", idOriginal: "bmi-for-age",
     padrao: { masculino: imcM06, feminino: imcF06 },
     referencia: { masculino: imcM07, feminino: imcF07 }
-  })
+  }
 ];
+
+export const crescimento: Ferramenta[] = indicadores.map(ferramenta);

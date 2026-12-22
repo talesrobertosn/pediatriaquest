@@ -22,16 +22,45 @@ const positivo = (v: Valor | undefined): v is number => typeof v === "number" &&
 // corte de cada componente. A maior categoria entre os dois define a leitura.
 function classificar(idade: number, sistolica: number, diastolica: number,
   referencia: ReturnType<typeof lookupGaussianWithHeight>): string {
-  const { sbpMean, sbpSd, dbpMean, dbpSd } = referencia;
-  const atingiu = (pas: number, pad: number, p: number, adicional = 0): boolean =>
-    sistolica >= pas || diastolica >= pad || (idade < 156 && (
-      sistolica >= sbpMean + qnorm(p) * sbpSd + adicional ||
-      diastolica >= dbpMean + qnorm(p) * dbpSd + adicional
-    ));
+  const [elevada, um, dois] = cortesPa(idade, referencia);
+  const atingiu = ([pas, pad]: number[]) => sistolica >= pas || diastolica >= pad;
   const categorias = ptBR.classifications;
-  if (atingiu(140, 90, 0.95, 12)) return categorias.stage2;
-  if (atingiu(130, 80, 0.95)) return categorias.stage1;
-  return atingiu(120, 80, 0.90) ? categorias.elevated : categorias.normal;
+  if (atingiu(dois)) return categorias.stage2;
+  if (atingiu(um)) return categorias.stage1;
+  return atingiu(elevada) ? categorias.elevated : categorias.normal;
+}
+
+export function percentilEstatura(sexo: keyof typeof tabelas, idade: number, estatura: number) {
+  const tabela = tabelas[sexo];
+  const lms = lookupLms(idade < 24 ? tabela.comprimento : tabela.estatura, idade);
+  if (!lms) return null;
+  // Mesma transformação LMS de height.ts, sem arredondamento ou extrapolação da OMS.
+  const { L, M, S } = lms;
+  const z = Math.abs(L) < 1e-10 ? Math.log(estatura / M) / S : ((estatura / M) ** L - 1) / (L * S);
+  return 100 * pnorm(z);
+}
+
+// A tabela da AAP tem colunas de percentil de estatura e vale a mais próxima. Para desenhar a curva por idade
+// mantém-se o percentil da criança, não a estatura em cm, que faria a linha pular de coluna em coluna.
+export function referenciaPorPercentil(sexo: keyof typeof tabelas, idade: number, percentil: number) {
+  return lookupGaussianWithHeight(tabelas[sexo].pressao, idade, percentil);
+}
+
+export function referenciaPa(sexo: keyof typeof tabelas, idade: number, estatura: number) {
+  const percentil = percentilEstatura(sexo, idade, estatura);
+  return percentil === null ? null : referenciaPorPercentil(sexo, idade, percentil);
+}
+
+export function percentisPa(ref: ReturnType<typeof lookupGaussianWithHeight>, p: number) {
+  return [ref.sbpMean + qnorm(p) * ref.sbpSd, ref.dbpMean + qnorm(p) * ref.dbpSd];
+}
+
+export function cortesPa(idade: number, ref: ReturnType<typeof lookupGaussianWithHeight>) {
+  const limite = (pas: number, pad: number, p: number, adicional = 0) => {
+    const valores = percentisPa(ref, p);
+    return [pas, pad].map((fixo, i) => idade < 156 ? Math.min(fixo, valores[i] + adicional) : fixo);
+  };
+  return [limite(120, 80, 0.90), limite(130, 80, 0.95), limite(140, 90, 0.95, 12)];
 }
 
 export const pressao: Ferramenta = {
@@ -59,13 +88,8 @@ export const pressao: Ferramenta = {
     if (!positivo(diastolica)) return erro({ diastolica: "Informe um valor positivo em mmHg." });
     if (sistolica <= diastolica) return erro({ diastolica: "Confira as duas medidas. A sistólica deve ser maior que a diastólica." });
 
-    const tabela = tabelas[sexo];
-    const lms = lookupLms(idade < 24 ? tabela.comprimento : tabela.estatura, idade);
-    if (!lms) return erro({ idade: "Idade sem referência de estatura." });
-    // Mesma transformação LMS de height.ts, sem arredondamento ou extrapolação da OMS.
-    const { L, M, S } = lms;
-    const z = Math.abs(L) < 1e-10 ? Math.log(estatura / M) / S : ((estatura / M) ** L - 1) / (L * S);
-    const ref = lookupGaussianWithHeight(tabela.pressao, idade, 100 * pnorm(z));
+    const ref = referenciaPa(sexo, idade, estatura);
+    if (!ref) return erro({ idade: "Idade sem referência de estatura." });
     return {
       ok: true, erros: {},
       linhas: [

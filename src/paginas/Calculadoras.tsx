@@ -10,6 +10,7 @@ export function Calculadoras(){
       <div><span className="etiqueta">Acesso rápido</span><h1>Calculadoras</h1></div>
       <Passeio rota="calculadoras"/>
     </div>
+    <a className="botao" href="#/calculadoras/curvas">Curvas de crescimento</a>
     <Nuvem/>
     <details className="calc-catalogo">
       <summary>Explorar por área e indicação</summary>
