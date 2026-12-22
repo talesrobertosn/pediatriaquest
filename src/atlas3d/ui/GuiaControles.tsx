@@ -89,7 +89,7 @@ export function GuiaControles({ toque, aoFechar }: { toque: boolean; aoFechar: (
         <p className="at-selo">{toque ? 'Como usar com os dedos' : 'Como usar com o mouse'} · {i + 1}/{passos.length}</p>
         <div className="gc__palco" key={i}>{p.mouse ? <Mouse destaque={p.mouse} movimento={p.movimento} /> : <Dedos gesto={p.dedo!} />}</div>
         <h2 id="gc-titulo">{p.titulo}</h2>
-        <p className="gc__texto">{p.texto}</p>
+        <p className="gc__texto">{i === 0 && <strong>O modelo mostra a anatomia de um adulto. </strong>}{p.texto}</p>
         <div className="gc__pontos" aria-hidden="true">{passos.map((_, n) => <span key={n} className={n === i ? 'gc__ponto gc__ponto--atual' : 'gc__ponto'} />)}</div>
         <div className="gc__acoes">
           <button type="button" className="at-botao" disabled={i === 0} onClick={() => definirI(i - 1)}><Icone nome="esquerda" tamanho={16} /> Voltar</button>

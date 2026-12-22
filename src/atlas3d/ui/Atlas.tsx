@@ -672,7 +672,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
           </>}
           <button type="button" className="at-botao" onClick={voltarAoInicio}><Icone nome="casa" tamanho={16} /> Voltar ao início{motor.quantasOcultas ? ` (mostra ${motor.quantasOcultas} ocultas)` : ''}</button>
           <p className="at-nota">Atalhos: 0 volta ao início · / busca · T Teste-se · F foca · I isola · H esconde · 1 a 6 trocam a vista · Esc volta. Clicar de novo no mesmo ponto pega a estrutura de baixo.</p>
-          <a className="at-nota at-nota--link" href={`${import.meta.env.BASE_URL}atlas3d/v1/LICENCAS.md`} target="_blank" rel="noreferrer">Modelos: BodyParts3D (DBCLS, CC BY-SA 2.1 JP), Z-Anatomy (CC BY-SA 4.0) e Human Reference Atlas (HuBMAP, CC BY 4.0)</a>
+          <a className="at-nota at-nota--link" href={`${import.meta.env.BASE_URL}atlas3d/v1/LICENCAS.md`} target="_blank" rel="noreferrer">Anatomia de adulto. Modelos: BodyParts3D (DBCLS, CC BY-SA 2.1 JP), Z-Anatomy (CC BY-SA 4.0) e Human Reference Atlas (HuBMAP, CC BY 4.0)</a>
         </aside>
       )}
 
