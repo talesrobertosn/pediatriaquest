@@ -1,4 +1,6 @@
 import {lerRetorno} from "./retorno";
+import {refletirConta} from "./situacaoConta";
+import {seguirDepoisDeEntrar} from "./depoisDeEntrar";
 import {lazy, Suspense} from "react";
 import type {configurarConta} from "./configConta";
 
@@ -31,13 +33,15 @@ export function prepararRetorno() {
       return !error&&data.session?"#/minha-pagina":"#/conta/link-invalido";
     }).catch(()=>"#/conta/sem-conexao").finally(()=>{retorno=undefined});
     void retorno.then(destino=>{
-      if(location.hash==="#/conta/confirmando")location.replace(destino);
+      if(location.hash!=="#/conta/confirmando")return;
+      if(destino==="#/minha-pagina")seguirDepoisDeEntrar();else location.replace(destino);
     });
     return;
   }
   try {
     if(localStorage.getItem("ped-auth-"+new URL(conf.url).hostname)){
-      void import("./PainelConta").then(m=>m.iniciar(conf.url,conf.chave)).catch(()=>{});
+      // Se o cliente não carregar, a página não pode ficar para sempre conferindo a conta.
+      void import("./PainelConta").then(m=>m.iniciar(conf.url,conf.chave)).catch(()=>refletirConta(false));
     }
   } catch { /* O estudo local também funciona sem sessão. */ }
 }

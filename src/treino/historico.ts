@@ -1,5 +1,7 @@
 import type {Dados,Modo,Tentativa} from "./tipos";
 import {proximoRegistro,type RegistroQuestao} from "../estado/revisao";
+import {exigeConta} from "./situacaoConta";
+import {guardarVoltar} from "./passagem";
 
 export function registros(dados:Dados) {
   const mapa:Record<string,RegistroQuestao> = {};
@@ -71,6 +73,12 @@ export function chaveSessao(id:string){
 
 export function abrirRodada(ids:string[],modo:Modo,titulo:string){
   if(!ids.length)return false;
+  // Sem conta, o treino pedido fica guardado e abre logo depois de entrar.
+  if(exigeConta()){
+    guardarVoltar({rota:"/treinar",rodada:{ids,modo,titulo}});
+    location.hash="#/conta/criar";
+    return true;
+  }
   const chave=crypto.randomUUID();
   const lista=[{chave,ids,modo,inicio:Date.now(),titulo},...rodadas()];
   if(!gravar(chaveSessoes,lista.slice(0,30)))return false;
