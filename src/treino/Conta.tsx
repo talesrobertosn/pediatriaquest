@@ -1,3 +1,4 @@
+import {lerRetorno} from "./retorno";
 import {lazy, Suspense} from "react";
 import type {configurarConta} from "./configConta";
 
@@ -14,17 +15,29 @@ export function Conta(props: ContaProps) {
   </Suspense>;
 }
 
+export let retorno:Promise<string>|undefined;
+
 export function prepararRetorno() {
-  if (!__CONTA_PED__) return;
   const conf=__CONTA_PED__;
+  const pedido=lerRetorno(new URL(location.href));
+  // Limpar o endereço antes de carregar o cliente ou mostrar qualquer tela.
+  if(pedido)history.replaceState(null,"",location.pathname+pedido.rota);
+  if(!conf)return;
+  const codigo=pedido?.codigo;
+  if(codigo){
+    retorno=import("./PainelConta").then(async m=>{
+      const {error,data}=await m.iniciar(conf.url,conf.chave).auth.exchangeCodeForSession(codigo);
+      if(error&&(!error.status||error.status>=500))return "#/conta/sem-conexao";
+      return !error&&data.session?"#/minha-pagina":"#/conta/link-invalido";
+    }).catch(()=>"#/conta/sem-conexao").finally(()=>{retorno=undefined});
+    void retorno.then(destino=>{
+      if(location.hash==="#/conta/confirmando")location.replace(destino);
+    });
+    return;
+  }
   try {
     if(localStorage.getItem("ped-auth-"+new URL(conf.url).hostname)){
       void import("./PainelConta").then(m=>m.iniciar(conf.url,conf.chave)).catch(()=>{});
     }
   } catch { /* O estudo local também funciona sem sessão. */ }
-  const url = new URL(location.href);
-  if (url.searchParams.get("ped_login") !== "1") return;
-  url.hash = "/minha-pagina";
-  void import("./PainelConta").then(m=>m.iniciar(conf.url,conf.chave));
-  history.replaceState(null, "", url);
 }
