@@ -61,6 +61,9 @@ Campos (origem em `../conteudo-ped/claude/comentarios/tep-<ano>.json`, chave `<a
 - **Explicação de verdade para um R1 de pediatria:** usar o termo técnico, apresentá-lo e dar o porquê.
 - **Interativo e gostoso de ler:** uma pergunta para o leitor responder antes, um "mude um dado do caso", um
   contraste que surpreende. Sem molde: cada comentário abre de um jeito.
+- **Etiqueta de fonte** (`[[Tratado SBP, 6ª ed., vol. 1, cap. 5, p. 43]]`; nas seguintes do mesmo livro,
+  `[[cap. 5, p. 44]]`): toda citação de livro ou norma vai nela, no fim da frase que sustenta. O site desenha uma
+  etiqueta sempre igual, na cor pêssego do Ped, para o olho reconhecer e pular. Nunca a citação solta entre parênteses.
 - **Marca-texto** (`==trecho==`) nas duas a oito frases que o aluno precisa levar: a regra, o número, a exceção.
   Marcar pouco; se tudo está marcado, nada está.
 - **Cada alternativa é um parágrafo** (em geral 500 a 900 caracteres): o que afirma, o que a derruba, quando seria

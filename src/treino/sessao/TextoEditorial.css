@@ -27,8 +27,18 @@
 }
 .te-titulo::before { content: ""; width: 0.35rem; height: 1.05rem; border-radius: 999px; background: var(--verdete); flex: 0 0 auto; }
 .texto-editorial > .te-titulo:first-child { margin-top: 0.15rem; }
-.te-destaque { padding: 0.05em 0.3em; border-radius: 0.3em; background: color-mix(in srgb, #f5df72 55%, transparent); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-:root[data-tema="escuro"] .te-destaque { background: color-mix(in srgb, #e0b862 22%, transparent); color: #f6dc93; box-shadow: inset 0 -1px 0 color-mix(in srgb, #e0b862 45%, transparent); }
+/* Marca-texto e etiqueta de fonte nas cores do Ped: amarelo do sol para o que se leva, pêssego para o livro. */
+.te-destaque { padding: 0.05em 0.3em; border-radius: 0.3em; background: color-mix(in srgb, var(--ped-sol) 55%, transparent); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:root[data-tema="escuro"] .te-destaque { background: color-mix(in srgb, var(--ped-sol) 22%, transparent); color: #FFE08A; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ped-sol) 45%, transparent); }
+.te-fonte {
+  font-style: normal; font-size: 0.8em; font-weight: 600; line-height: 1.5; white-space: normal; margin: 0 0.15em;
+  padding: 0.12em 0.55em 0.12em 0.45em; border-radius: 999px; color: #7A3B22;
+  background: color-mix(in srgb, var(--ped-quente) 22%, var(--ped-cartao)); border: 1.5px solid color-mix(in srgb, var(--ped-quente) 60%, transparent);
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.te-fonte svg { vertical-align: -0.12em; margin-right: 0.3em; }
+.te-fonte__rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root[data-tema="escuro"] .te-fonte { color: #FFC9B3; background: color-mix(in srgb, var(--ped-quente) 16%, var(--ped-cartao)); border-color: color-mix(in srgb, var(--ped-quente) 45%, transparent); }
 .te-nota {
   position: relative; margin: 0.9rem 0 0.6rem; padding: 0.85rem 1rem 0.85rem 2.9rem; border-radius: var(--raio-cartao);
   background: var(--ouro-veu); border: 1px solid color-mix(in srgb, var(--ouro) 35%, transparent);

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { BookOpen } from 'lucide-react'
 import './TextoEditorial.css'
 /**
  * Negrito (**texto**), itálico (*texto*) e destaque (==texto==) dentro de uma
@@ -6,7 +7,11 @@ import './TextoEditorial.css'
  * tuberculosis*, *lag screw*) aparecia com os asteriscos em 171 comentários.
  * Sem lookbehind na regex: Safari antigo não entende e o módulo inteiro quebraria.
  */
-const MARCAS = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*[^*]+\*)+\*\*|==[^=]+==|\*[^*\s](?:[^*]*[^*\s])?\*)/g
+/**
+ * Fonte ([[Tratado SBP, cap. 5, p. 43]]): a citação do livro vira uma etiqueta própria, sempre igual, para o olho
+ * aprender a reconhecê-la e a pular quando só quer a explicação.
+ */
+const MARCAS = /(\[\[[^\[\]]+\]\]|\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*[^*]+\*)+\*\*|==[^=]+==|\*[^*\s](?:[^*]*[^*\s])?\*)/g
 
 /**
  * Classe do negrito no modo `realce` (cartão da questão): abertura de parágrafo
@@ -15,7 +20,7 @@ const MARCAS = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*[^*]+\*)+\*\*|==[^=]+==|\*[^*\s
  * resto é negrito longo, que perde peso para não virar uma parede.
  */
 function classeDoNegrito(conteudo: string, abreLinha: boolean, depois: string): string {
-  const limpo = conteudo.replace(/\*|==/g, '').trim()
+  const limpo = conteudo.replace(/\*|==|\[\[[^\[\]]+\]\]/g, '').trim()
   if (abreLinha && (/[.:]$/.test(limpo) || /^\s*:/.test(depois))) return 'te-forte te-forte--abertura'
   const palavras = limpo.split(/\s+/).filter(Boolean).length
   return palavras <= 4 ? 'te-forte te-forte--curto' : 'te-forte te-forte--longo'
@@ -41,6 +46,7 @@ function comQuestoes(texto: string, chave: number, aoQuestao?: AoQuestao) {
 function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao) {
   const partes = linha.split(MARCAS)
   return partes.map((parte, j) => {
+    if (parte.startsWith('[[') && parte.endsWith(']]') && parte.length > 4) return <cite key={j} className="te-fonte"><BookOpen size={13} strokeWidth={2.4} aria-hidden="true" /><span className="te-fonte__rotulo">Fonte: </span>{parte.slice(2, -2)}</cite>
     // ***negrito e itálico*** (nome de germe em destaque, por exemplo).
     if (parte.startsWith('***') && parte.endsWith('***') && parte.length > 6) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(3, -3), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}><em>{parte.slice(3, -3)}</em></strong>
     // O negrito pode ter itálico dentro: **Correta: D (*Kingella kingae*).**
