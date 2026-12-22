@@ -1,5 +1,5 @@
 import {figurasDoComentario} from "./comentarios/publicacao.mjs";
-import {readFileSync,readdirSync,writeFileSync} from "node:fs";
+import {existsSync,readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {caminhoFigura} from "./resumos/blocos.mjs";
 import {createHash} from "node:crypto";
 
@@ -14,7 +14,9 @@ for(const arquivo of comentarios) for(const c of Object.values(ler(arquivo)))
 for(const livro of ler("biblioteca-tep.json"))
   for(const m of livro.texto.matchAll(/^!figura\s+\S+\s+imagem=(\S+)/gm))
     if(caminhoFigura(m[1])) figuras.add("figuras/"+m[1]);
+const investigacao=["achados","doencas","casos"].map(nome=>"investiga/"+nome+".json");
 const nomes=[
+  ...(investigacao.every(nome=>existsSync("dist/"+nome))?investigacao:[]),
   "index.html","vacinas/calendario.json","treino.json","biblioteca-tep.json","provas/catalogo.json","provas/temas.json",
   "gigi.png","gigi-q-16.png","gigi-q-32.png","gigi-q-48.png",
   ...listar("assets",/\.(js|css|webp|woff2)$/),
