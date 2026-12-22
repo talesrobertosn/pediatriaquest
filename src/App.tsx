@@ -1,6 +1,7 @@
 import {atualizarPagina} from "./sitePublico";
 import { lazy, Suspense, useEffect } from "react";
 const AvisoSite=lazy(()=>import("./admin/AvisoSite"));
+const Nacional=lazy(()=>import("./treino/nacional/Nacional"));
 const Admin=lazy(()=>import("./admin/Admin"));
 const Flashcards=lazy(()=>import("./flashcards/Pagina"));
 const Planos=lazy(()=>import("./paginas/Planos"));
@@ -37,6 +38,7 @@ const comConsulta = () => { const c = lerConsulta().toString(); return c ? "?" +
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
+  if(primeiro==="simulado-nacional")return <AguardaConta><Suspense fallback={<p role="status">Abrindo o simulado…</p>}><Nacional edicao={segundo??lerConsulta().get("edicao")}/></Suspense></AguardaConta>;
   if(primeiro==="admin")return <Suspense fallback={<p role="status">Verificando acesso…</p>}><Admin/></Suspense>;
   if(primeiro==="flashcards")return <Suspense fallback={<p role="status">Abrindo os flashcards…</p>}><Flashcards rota={rota}/></Suspense>;
   if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
@@ -69,7 +71,7 @@ export const App = () => {
       <Cabecalho atual={["sessao","questao"].includes(rota[0])?"treinar":rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","simulado-nacional","conta","calculadoras","treinar","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
         <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
       </main>

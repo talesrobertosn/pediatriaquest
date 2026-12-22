@@ -50,6 +50,7 @@ export const GRUPOS: Grupo[] = [
     id: "estudar", titulo: "Estudar",
     itens: [
       { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "menu-2", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
+      { destino: "/simulado-nacional", rotulo: "Simulado Nacional", texto: "Faça a prova do mês e compare sua nota com a turma.", icone: "treinar", chaves: "tep simulado prova nacional ranking vespera" },
       { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-3", chaves: "historico sessoes continuar retomar resultado" },
       { destino: "/atlas", rotulo: "Atlas 3D", texto: "Gire o corpo e toque para ver o nome.", icone: "plantao", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
       { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "menu-4", trecho: true, chaves: "questao do dia diaria hoje" },
@@ -108,7 +109,7 @@ export const LINKS_CELULAR: Destino[] = [
 
 /** Rodapé: três colunas curtas, como no Orto. */
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
-  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
+  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
   { titulo: "Ferramentas", links: [["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/vacinas", "Vacinas"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
   { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Créditos"], ["/menu", "Todas as páginas"]] },
 ];
@@ -117,7 +118,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * Os primeiros trechos de endereço que o site sabe abrir (src/App.tsx). "sessao" precisa de uma chave e "questao", do
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
-export const ROTAS_DO_SITE = ["", "treinar", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
+export const ROTAS_DO_SITE = ["", "treinar", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
   "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "vacinas", "sobre", "planos", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */

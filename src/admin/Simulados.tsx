@@ -5,7 +5,17 @@ import {enderecoDaFigura,temFigura} from "../treino/imagens";
 import type {Questao} from "../treino/tipos";
 import {candidatas,montar,trocar,tamanhos,serializar,restaurar,type Edicao} from "./montagem";
 
+import {Nacional} from "./Nacional";
+
 export function Simulados(){
+  const [privado,mudar]=useState(false);
+  return <>
+    <div className="pa-linha"><button className="botao" onClick={()=>mudar(!privado)}>{privado?"Simulado Nacional":"Rascunho privado em arquivo"}</button></div>
+    {privado?<Privado/>:<Nacional/>}
+  </>;
+}
+
+function Privado(){
   const [pool,receber]=useState<Questao[]>();
   const [erro,falhar]=useState(false);
   useEffect(()=>{

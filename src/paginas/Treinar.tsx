@@ -1,3 +1,4 @@
+import {ConferirAvulsa} from "../treino/nacional/Chamada";
 import {Conquistas} from "../treino/Conquistas";
 import {AvisosConquistas} from "../treino/conquistas/AvisosConquistas";
 import {MinhaPagina} from "../treino/MinhaPagina";
@@ -36,6 +37,7 @@ function Abas({atual}:{atual:"montar"|"provas"|"historico"}){
       {aba("historico","#/treinar/historico",History,"Sessões")}
     </div>
     <div className="mesa-ped__atalhos">
+      <a href="#/simulado-nacional">Simulado Nacional</a>
       <a href="#/revisao"><CalendarCheck aria-hidden="true"/>Revisão</a>
       <a href="#/favoritas"><Heart aria-hidden="true"/>Favoritas</a>
     </div>
@@ -178,13 +180,16 @@ export function Treinar({rota}:{rota:string[]}) {
     if(!abrirRodada(unicos,modo,titulo,revisao?montarRevisao(unicos,lerDados()):undefined,minutos))avisar(true);
   }
   const aviso=<>{portao && <PortaoConta motivo="guardar" fechar={()=>abrirPortao(false)}/>}{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}{!visitante && <AvisosConquistas dados={dados} questoes={questoes}/>}</>;
-  if(atual && selecao.length && selecao.length===atual.ids.length) return <>{aviso}
+  if(atual && selecao.length && selecao.length===atual.ids.length) {
+    const tela=<>{aviso}
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
       registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
       sair={()=>{location.hash=pagina==="questao"&&soLer?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
       acervo={questoes} iniciar={iniciar} minutos={atual.minutos} revisao={atual.revisao} titulo={atual.titulo}/>
-  </>;
+    </>;
+    return pagina==="questao"||pagina==="treinar"&&numero?<ConferirAvulsa id={selecao[0].id}>{tela}</ConferirAvulsa>:tela;
+  }
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
