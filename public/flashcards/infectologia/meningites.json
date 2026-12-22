@@ -1,0 +1,576 @@
+{
+ "area": "Infectologia",
+ "subtema": "Meningites",
+ "cartoes": [
+  {
+   "id": "men-01",
+   "frente": "Quais agentes esperar na meningite bacteriana do menor de 1 mês?",
+   "verso": "==Estreptococo do grupo B, E. coli e outros Gram-negativos, e Listeria== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2053]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2053
+   },
+   "resumo": "meningites#quem-causa-em-cada-idade",
+   "questoes": []
+  },
+  {
+   "id": "men-02",
+   "frente": "Dos 3 meses aos 5 anos, quais são os três agentes da meningite bacteriana?",
+   "verso": "==Pneumococo, meningococo e Haemophilus influenzae== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2053]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2053
+   },
+   "resumo": "meningites#quem-causa-em-cada-idade",
+   "questoes": []
+  },
+  {
+   "id": "men-03",
+   "frente": "Criança com implante coclear ou síndrome nefrótica: qual agente de meningite lembrar?",
+   "verso": "==Pneumococo== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2053]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2053
+   },
+   "resumo": "meningites#quem-causa-em-cada-idade",
+   "questoes": []
+  },
+  {
+   "id": "men-04",
+   "frente": "Qual defeito imune predispõe à infecção pelo meningococo?",
+   "verso": "==Deficiência do sistema complemento== [[Pronto-Socorro USP, cap. 40, p. 705]]",
+   "fonte": {
+    "livro": "Pronto-socorro de Pediatria, USP",
+    "edicao": "edição da Biblioteca",
+    "capitulo": "Seção VI (Doenças do Sistema Nervoso), cap. 40 (Meningites e meningoencefalites)",
+    "pagina": 705
+   },
+   "resumo": "meningites#quem-causa-em-cada-idade",
+   "questoes": []
+  },
+  {
+   "id": "men-05",
+   "frente": "No lactente sem rigidez de nuca, que parte do exame ganha mais valor?",
+   "verso": "==A fontanela: abaulada ou tensa== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2054
+   },
+   "resumo": "meningites#quando-suspeitar",
+   "questoes": []
+  },
+  {
+   "id": "men-06",
+   "frente": "Convulsão generalizada nas primeiras 48 horas da meningite piora o prognóstico?",
+   "verso": "==Em geral, não.== Preocupam as que persistem após 48 horas, as focais e as de difícil controle [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2056]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2056
+   },
+   "resumo": "meningites#quando-suspeitar",
+   "questoes": []
+  },
+  {
+   "id": "men-07",
+   "frente": "Púrpura, choque e CIVD de instalação rápida, sem sinais meníngeos: que síndrome?",
+   "verso": "==WATERHOUSE-FRIDERICHSEN==, em geral por septicemia meningocócica [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2053]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2053
+   },
+   "resumo": "meningites#meningococcemia-choque-sem-rigidez-de-nuca",
+   "questoes": [
+    "tep-1999-47"
+   ]
+  },
+  {
+   "id": "men-08",
+   "frente": "Na síndrome de WATERHOUSE-FRIDERICHSEN, qual glândula sofre infarto e agrava a hipotensão?",
+   "verso": "==A suprarrenal (adrenal)== [[Pronto-Socorro USP, cap. 40, p. 708]]",
+   "fonte": {
+    "livro": "Pronto-socorro de Pediatria, USP",
+    "edicao": "edição da Biblioteca",
+    "capitulo": "Seção VI (Doenças do Sistema Nervoso), cap. 40 (Meningites e meningoencefalites)",
+    "pagina": 708
+   },
+   "resumo": "meningites#meningococcemia-choque-sem-rigidez-de-nuca",
+   "questoes": [
+    "tep-1999-47"
+   ]
+  },
+  {
+   "id": "men-09",
+   "frente": "Púrpura com choque é exclusiva do meningococo?",
+   "verso": "==Não.== Haemophilus influenzae e pneumococo também podem causar [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2053]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2053
+   },
+   "resumo": "meningites#meningococcemia-choque-sem-rigidez-de-nuca",
+   "questoes": [
+    "tep-1999-47"
+   ]
+  },
+  {
+   "id": "men-10",
+   "frente": "Meningite com hipotensão: restringir líquidos para poupar o cérebro?",
+   "verso": "==Não.== A restrição reduz a perfusão cerebral; trate o choque com volume e drogas vasoativas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2055]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2055
+   },
+   "resumo": "meningites#meningococcemia-choque-sem-rigidez-de-nuca",
+   "questoes": [
+    "tep-2004-57"
+   ]
+  },
+  {
+   "id": "men-11",
+   "frente": "Por que adiar a punção lombar na criança hipotensa ou com insuficiência respiratória?",
+   "verso": "==A posição pode comprometer a ventilação e o débito cardíaco== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2054
+   },
+   "resumo": "meningites#puncionar-agora-ou-depois",
+   "questoes": [
+    "tep-2004-57"
+   ]
+  },
+  {
+   "id": "men-12",
+   "frente": "A punção foi adiada para fazer tomografia. Qual a ordem das medidas?",
+   "verso": "==Hemocultura, antibiótico, imagem e punção, se a imagem permitir== [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 233]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção IV (Emergências neurológicas), cap. 22 (Meningites e meningoencefalites)",
+    "pagina": 233
+   },
+   "resumo": "meningites#puncionar-agora-ou-depois",
+   "questoes": [
+    "tep-2007-31"
+   ]
+  },
+  {
+   "id": "men-13",
+   "frente": "Quais paralisias de pares cranianos a Soperj não conta como sinal focal que obriga imagem antes da punção?",
+   "verso": "==VI e VII pares== [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 232]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção IV (Emergências neurológicas), cap. 22 (Meningites e meningoencefalites)",
+    "pagina": 232
+   },
+   "resumo": "meningites#puncionar-agora-ou-depois",
+   "questoes": []
+  },
+  {
+   "id": "men-14",
+   "frente": "Líquor com neutrófilos e glicose baixa, látex negativo: qual a hipótese?",
+   "verso": "==Meningite bacteriana.== O teste negativo não desfaz o quadro citológico e bioquímico [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 232]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção IV (Emergências neurológicas), cap. 22 (Meningites e meningoencefalites)",
+    "pagina": 232
+   },
+   "resumo": "meningites#como-ler-o-liquor",
+   "questoes": [
+    "tep-2000-4"
+   ]
+  },
+  {
+   "id": "men-15",
+   "frente": "Quantos leucócitos descontar por mil hemácias no acidente de punção, segundo o Tratado?",
+   "verso": "==2 leucócitos== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2054
+   },
+   "resumo": "meningites#como-ler-o-liquor",
+   "questoes": [
+    "tep-2019-7"
+   ]
+  },
+  {
+   "id": "men-16",
+   "frente": "Quanta proteína descontar por mil hemácias no líquor, segundo o Tratado?",
+   "verso": "==1,1 mg/dL== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2054
+   },
+   "resumo": "meningites#como-ler-o-liquor",
+   "questoes": [
+    "tep-2019-7"
+   ]
+  },
+  {
+   "id": "men-17",
+   "frente": "A glicose do líquor normal equivale a que fração da glicemia?",
+   "verso": "==Cerca de dois terços== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2054
+   },
+   "resumo": "meningites#como-ler-o-liquor",
+   "questoes": [
+    "tep-2019-7"
+   ]
+  },
+  {
+   "id": "men-18",
+   "frente": "Líquor com linfócitos e glicose baixa: que meningite lembrar primeiro?",
+   "verso": "==Tuberculosa== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2055]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2055
+   },
+   "resumo": "meningites#como-ler-o-liquor",
+   "questoes": [
+    "tep-2010-39"
+   ]
+  },
+  {
+   "id": "men-19",
+   "frente": "Em quanto tempo a cefalosporina de terceira geração esteriliza o líquor na infecção por meningococo?",
+   "verso": "==Dentro de 2 horas== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2054
+   },
+   "resumo": "meningites#como-ler-o-liquor",
+   "questoes": []
+  },
+  {
+   "id": "men-20",
+   "frente": "Esquema empírico do Tratado para meningite até 60 dias de vida?",
+   "verso": "==Ampicilina com cefotaxima== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2056]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2056
+   },
+   "resumo": "meningites#antibiotico-corticoide-e-suporte",
+   "questoes": []
+  },
+  {
+   "id": "men-21",
+   "frente": "Esquema empírico do Tratado para meningite acima de 2 meses?",
+   "verso": "==Vancomicina com ceftriaxona== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2056]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2056
+   },
+   "resumo": "meningites#antibiotico-corticoide-e-suporte",
+   "questoes": []
+  },
+  {
+   "id": "men-22",
+   "frente": "Por que a vancomicina não é usada sozinha na meningite?",
+   "verso": "==Penetra pouco no líquor== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2057]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2057
+   },
+   "resumo": "meningites#antibiotico-corticoide-e-suporte",
+   "questoes": []
+  },
+  {
+   "id": "men-23",
+   "frente": "Se for usada, quando dar a dexametasona na meningite bacteriana?",
+   "verso": "==Antes ou junto da primeira dose do antibiótico== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2056]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2056
+   },
+   "resumo": "meningites#antibiotico-corticoide-e-suporte",
+   "questoes": []
+  },
+  {
+   "id": "men-24",
+   "frente": "Quantos dias de antibiótico na meningite por meningococo?",
+   "verso": "==5 a 7 dias== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2059]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2059
+   },
+   "resumo": "meningites#antibiotico-corticoide-e-suporte",
+   "questoes": [
+    "tep-2005-9"
+   ]
+  },
+  {
+   "id": "men-25",
+   "frente": "Quantos dias de antibiótico na meningite por pneumococo?",
+   "verso": "==10 a 14 dias== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2059]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2059
+   },
+   "resumo": "meningites#antibiotico-corticoide-e-suporte",
+   "questoes": []
+  },
+  {
+   "id": "men-26",
+   "frente": "Em quais quatro situações o Tratado indica líquor de controle?",
+   "verso": "==Sem resposta após 48 horas, menor de 2 meses, bacilo Gram-negativo e pneumococo resistente a betalactâmico== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2058]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2058
+   },
+   "resumo": "meningites#febre-que-volta-e-complicacoes",
+   "questoes": [
+    "tep-2005-9"
+   ]
+  },
+  {
+   "id": "men-27",
+   "frente": "Meningococo que melhorou e, dias depois, volta com febre e joelho inflamado: que exame procura bactéria na articulação?",
+   "verso": "==Punção articular, com contagem de células, Gram e cultura== [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 8, p. 1048]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 8 (Artrite relacionada a infecções)",
+    "pagina": 1048
+   },
+   "resumo": "meningites#febre-que-volta-e-complicacoes",
+   "questoes": [
+    "tep-1998-44"
+   ]
+  },
+  {
+   "id": "men-28",
+   "frente": "TEP 1998: lactente com meningite por Hib em ótima evolução, um pico febril e efusão subdural no ultrassom. O que a banca marcou?",
+   "verso": "==Observar.== Os livros citam a efusão como complicação, mas não dizem como conduzir [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 236]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção IV (Emergências neurológicas), cap. 22 (Meningites e meningoencefalites)",
+    "pagina": 236
+   },
+   "resumo": "meningites#febre-que-volta-e-complicacoes",
+   "questoes": [
+    "tep-1998-45"
+   ]
+  },
+  {
+   "id": "men-29",
+   "frente": "Qual a sequela mais comum da meningite bacteriana e que exame a procura?",
+   "verso": "==Perda auditiva; potencial evocado auditivo== [[Pronto-Socorro USP, cap. 40, p. 714]]",
+   "fonte": {
+    "livro": "Pronto-socorro de Pediatria, USP",
+    "edicao": "edição da Biblioteca",
+    "capitulo": "Seção VI (Doenças do Sistema Nervoso), cap. 40 (Meningites e meningoencefalites)",
+    "pagina": 714
+   },
+   "resumo": "meningites#febre-que-volta-e-complicacoes",
+   "questoes": []
+  },
+  {
+   "id": "men-30",
+   "frente": "Quais meningites bacterianas pedem quimioprofilaxia dos contatos?",
+   "verso": "==Meningocócica e por Haemophilus influenzae tipo b== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2058]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2058
+   },
+   "resumo": "meningites#profilaxia-do-meningococo",
+   "questoes": [
+    "tep-2001-8"
+   ]
+  },
+  {
+   "id": "men-31",
+   "frente": "Pela norma federal de 2024, que tempo e distância em sala fechada tornam o colega contato próximo?",
+   "verso": "==Pelo menos 4 horas, a até 1 metro== [[Nota Técnica Conjunta 154/2024-DPNI/SVSA/MS, item 3.2.3, p. 3]]",
+   "fonte": {
+    "livro": "Nota Técnica Conjunta nº 154/2024-DPNI/SVSA/MS, Ministério da Saúde",
+    "edicao": "outubro de 2024",
+    "capitulo": "Definições de contato e quimioprofilaxia (itens 3 a 7)",
+    "pagina": 3
+   },
+   "resumo": "meningites#profilaxia-do-meningococo",
+   "questoes": [
+    "tep-2001-38"
+   ]
+  },
+  {
+   "id": "men-32",
+   "frente": "O TEP 2007 usou 10 mg/kg/dia. Qual a dose atual de rifampicina para contato de meningococo, a partir de 1 mês?",
+   "verso": "==10 mg/kg por dose (máximo 600 mg), de 12 em 12 horas, por 2 dias== [[Nota Técnica Conjunta 154/2024-DPNI/SVSA/MS, item 4.6.2, p. 4]]",
+   "fonte": {
+    "livro": "Nota Técnica Conjunta nº 154/2024-DPNI/SVSA/MS, Ministério da Saúde",
+    "edicao": "outubro de 2024",
+    "capitulo": "Definições de contato e quimioprofilaxia (itens 3 a 7)",
+    "pagina": 4
+   },
+   "resumo": "meningites#profilaxia-do-meningococo",
+   "questoes": [
+    "tep-2007-37"
+   ]
+  },
+  {
+   "id": "men-33",
+   "frente": "Quando o profissional de saúde recebe profilaxia para meningococo?",
+   "verso": "==Se fez procedimento gerador de aerossol sem proteção adequada, antes de 24 horas de tratamento do doente== [[Nota Técnica Conjunta 154/2024-DPNI/SVSA/MS, item 3.2.3, p. 3]]",
+   "fonte": {
+    "livro": "Nota Técnica Conjunta nº 154/2024-DPNI/SVSA/MS, Ministério da Saúde",
+    "edicao": "outubro de 2024",
+    "capitulo": "Definições de contato e quimioprofilaxia (itens 3 a 7)",
+    "pagina": 3
+   },
+   "resumo": "meningites#profilaxia-do-meningococo",
+   "questoes": [
+    "tep-2007-37"
+   ]
+  },
+  {
+   "id": "men-34",
+   "frente": "Droga de primeira escolha na profilaxia da gestante contato de meningococo?",
+   "verso": "==Ceftriaxona== [[Nota Técnica Conjunta 154/2024-DPNI/SVSA/MS, item 4.5.2, p. 4]]",
+   "fonte": {
+    "livro": "Nota Técnica Conjunta nº 154/2024-DPNI/SVSA/MS, Ministério da Saúde",
+    "edicao": "outubro de 2024",
+    "capitulo": "Definições de contato e quimioprofilaxia (itens 3 a 7)",
+    "pagina": 4
+   },
+   "resumo": "meningites#profilaxia-do-meningococo",
+   "questoes": []
+  },
+  {
+   "id": "men-35",
+   "frente": "Dose de rifampicina para contato de Hib, a partir de 1 mês?",
+   "verso": "==20 mg/kg (máximo 600 mg), uma vez ao dia, por 4 dias== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2059]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": 2059
+   },
+   "resumo": "meningites#profilaxia-do-hib",
+   "questoes": [
+    "tep-2010-9"
+   ]
+  },
+  {
+   "id": "men-36",
+   "frente": "Pela norma de 2024, qual criança da casa dispara a profilaxia do Hib mesmo com vacina em dia?",
+   "verso": "==A menor de 2 anos.== O imunocomprometido de qualquer idade também dispara [[Nota Técnica Conjunta 154/2024-DPNI/SVSA/MS, item 4.7.2, p. 5]]",
+   "fonte": {
+    "livro": "Nota Técnica Conjunta nº 154/2024-DPNI/SVSA/MS, Ministério da Saúde",
+    "edicao": "outubro de 2024",
+    "capitulo": "Definições de contato e quimioprofilaxia (itens 3 a 7)",
+    "pagina": 5
+   },
+   "resumo": "meningites#profilaxia-do-hib",
+   "questoes": [
+    "tep-2010-9"
+   ]
+  },
+  {
+   "id": "men-37",
+   "frente": "Segundo caso de Hib na mesma sala de creche em até 60 dias: quem recebe profilaxia?",
+   "verso": "==Todos os contatos da sala, de qualquer idade e situação vacinal== [[Nota Técnica Conjunta 154/2024-DPNI/SVSA/MS, item 4.7.2, p. 5]]",
+   "fonte": {
+    "livro": "Nota Técnica Conjunta nº 154/2024-DPNI/SVSA/MS, Ministério da Saúde",
+    "edicao": "outubro de 2024",
+    "capitulo": "Definições de contato e quimioprofilaxia (itens 3 a 7)",
+    "pagina": 5
+   },
+   "resumo": "meningites#profilaxia-do-hib",
+   "questoes": [
+    "tep-2008-50"
+   ]
+  },
+  {
+   "id": "men-38",
+   "frente": "Quanto dura o tratamento da meningite tuberculosa?",
+   "verso": "==12 meses== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
+    "pagina": 2045
+   },
+   "resumo": "meningites#tuberculose-herpes-e-adem",
+   "questoes": [
+    "tep-2010-39"
+   ]
+  },
+  {
+   "id": "men-39",
+   "frente": "Que dois achados clínicos, juntos, fazem pensar em ADEM?",
+   "verso": "==Encefalopatia e déficits neurológicos em vários locais== [[Pronto-Socorro USP, cap. 38, p. 668]]",
+   "fonte": {
+    "livro": "Pronto-socorro de Pediatria, USP",
+    "edicao": "edição da Biblioteca",
+    "capitulo": "Seção VI (Doenças do Sistema Nervoso), cap. 38 (Déficit motor de instalação aguda)",
+    "pagina": 668
+   },
+   "resumo": "meningites#tuberculose-herpes-e-adem",
+   "questoes": [
+    "tep-2009-47"
+   ]
+  },
+  {
+   "id": "men-40",
+   "frente": "Tratamento de primeira linha da ADEM?",
+   "verso": "==Metilprednisolona 30 mg/kg/dia, máximo de 1 g, por 3 a 5 dias== [[Pronto-Socorro USP, cap. 38, p. 668]]",
+   "fonte": {
+    "livro": "Pronto-socorro de Pediatria, USP",
+    "edicao": "edição da Biblioteca",
+    "capitulo": "Seção VI (Doenças do Sistema Nervoso), cap. 38 (Déficit motor de instalação aguda)",
+    "pagina": 668
+   },
+   "resumo": "meningites#tuberculose-herpes-e-adem",
+   "questoes": [
+    "tep-2009-47"
+   ]
+  }
+ ]
+}
