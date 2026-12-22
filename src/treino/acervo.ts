@@ -1,10 +1,12 @@
 import type {Prova,Questao} from "./tipos";
+import {aplicarEdicao,carregarEdicoes,versaoDasEdicoes} from "./edicoes";
 type Classificacao = Pick<Questao,"area"|"tema"|"subtema">;
 type Banco = {provas:Prova[]; temas:Record<string,Classificacao>; itens:Questao[][]};
 declare const __VERSAO_ACERVO__:string;
 const versao=typeof __VERSAO_ACERVO__==="string"?__VERSAO_ACERVO__:"";
 const url=import.meta.env.BASE_URL+"treino.json"+(versao?"?v="+versao:"");
 let carregando:Promise<Questao[]>|undefined;
+let comEdicoes:{versao:number;questoes:Promise<Questao[]>}|undefined;
 
 function aguardarRede(){
   // A volta da rede antecipa a tentativa. O limite libera a tela de erro se a queda persistir.
@@ -42,7 +44,8 @@ async function baixar():Promise<Banco>{
   }
 }
 
-export function acervo(){
+/** As questões como estão nos arquivos, sem as edições do administrador. O editor compara com elas. */
+export function acervoOriginal(){
   return carregando ??= baixar().then(({provas,temas,itens})=>
     provas.flatMap((prova,n)=>itens[n].map(item=>{
       const id=prova.id+":"+item.numero;
@@ -50,4 +53,16 @@ export function acervo(){
       return {...item,...categoria,id,prova};
     }))
   ).catch(e=>{carregando=undefined;throw e});
+}
+
+/** O acervo que o site usa: os arquivos com as edições por cima. Refeito quando uma edição é salva. */
+export function acervo(){
+  const versao=versaoDasEdicoes();
+  if(comEdicoes?.versao!==versao){
+    const questoes=Promise.all([acervoOriginal(),carregarEdicoes()])
+      .then(([todas,edicoes])=>edicoes.size?todas.map(q=>aplicarEdicao(q,edicoes.get(q.id))):todas)
+      .catch(e=>{comEdicoes=undefined;throw e});
+    comEdicoes={versao,questoes};
+  }
+  return comEdicoes.questoes;
 }

@@ -96,13 +96,13 @@ export function montarRanking(recorte:Edicao[]):Ranking {
   return {base,objetivas,semClassificacao:objetivas-base,edicoes,areas,assuntos};
 }
 
-export type Marca = {total:number; feitas:number; corrigidas:number; certas:number; acerto:number|null};
+export type Marca = {total:number; comentadas:number; feitas:number; corrigidas:number; certas:number; acerto:number|null};
 /** O que a pessoa já fez num conjunto de questões. Acerto só com cinco ou mais corrigidas, pela última resposta. */
 export function marca(itens:Estado[]):Marca {
   const feitas=itens.filter(e=>e.ultima).length;
   const corrigidas=itens.filter(e=>e.ultimaCorrigida);
   const certas=corrigidas.filter(e=>e.ultimaCorrigida?.certa).length;
-  return {total:itens.length,feitas,corrigidas:corrigidas.length,certas,
+  return {total:itens.length,comentadas:itens.filter(e=>e.q.comentada).length,feitas,corrigidas:corrigidas.length,certas,
     acerto:corrigidas.length>=5?Math.round(100*certas/corrigidas.length):null};
 }
 
@@ -118,4 +118,5 @@ export function prioridade(a:Pick<Assunto,"pct"|"itens">,m:Marca):number {
 
 export const QUESTOES_POR_TREINO=20;
 /** Inéditas primeiro, depois os erros, depois o resto. */
-export const paraTreinar=(itens:Estado[])=>priorizar(itens).slice(0,QUESTOES_POR_TREINO);
+export const paraTreinar=(itens:Estado[],soComentadas=false)=>
+  priorizar(soComentadas?itens.filter(e=>e.q.comentada):itens).slice(0,QUESTOES_POR_TREINO);

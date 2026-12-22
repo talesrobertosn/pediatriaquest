@@ -4,6 +4,7 @@ import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Dados,Questao,Tentativa} from "./tipos";
 import {combinarRitmo,descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,validarRitmo,type RitmoSalvo,type PreviaRitmo} from "./backupRitmo";
 import {importar} from "./Backup";
+import {aoMudarFlashcards,lerProgresso,unir,unirNoAparelho,validar,exportarFlashcards,type Progresso as Flashcards} from "../flashcards/progresso";
 import {confirmarHistorico} from "./sincronia";
 import {acrescentar,chaveDados,vigiarConta} from "./historico";
 import {chavesPerfil,exportarPerfil,salvarPerfil,unirPerfil,validarPerfil,type BackupPerfil} from "./backupPerfil";
@@ -17,7 +18,7 @@ type Props = {
   salvar:(acao:(d:Dados)=>Dados)=>boolean;
 };
 type Preferencia = "local"|"conta";
-type Remoto = {versao:string; dados:Dados; pessoal:BackupPerfil};
+type Remoto = {versao:string; dados:Dados; pessoal:BackupPerfil; flashcards?:Flashcards};
 type Consulta = {plano?:PreviaRitmo; ritmo?:RitmoSalvo; vigente:()=>boolean;remoto:Remoto|null; local:Dados; origem:Dados; pessoal:BackupPerfil};
 const tabela="ped_progresso";
 const uuid=/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
@@ -26,8 +27,8 @@ class Aviso extends Error {}
 const conflito="A cópia da conta mudou. Consulte novamente antes de gravar.";
 const mudou="Os dados deste navegador mudaram. Consulte novamente para comparar.";
 const invalido="Cópia incompatível com este acervo. Nenhum dado foi substituído.";
-const empacotar=({historico,favoritas,notas}:Dados,pessoal?:BackupPerfil,ritmo?:RitmoSalvo)=>({
-  aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),historico,favoritas,notas,pessoal,ritmo
+const empacotar=({historico,favoritas,notas}:Dados,pessoal?:BackupPerfil,ritmo?:RitmoSalvo,flashcards?:Flashcards)=>({
+  aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),historico,favoritas,notas,pessoal,ritmo,flashcards
 });
 const chave=(t:Tentativa)=>t.id+"/"+t.data;
 
@@ -92,15 +93,18 @@ export async function consultarCopia({cliente,usuario,mapa,dados}:Omit<Props,"sa
   if(typeof data.versao!=="string"||!uuid.test(data.versao))throw new Aviso(invalido);
   const remoto=conferir(data.dados,mapa);
   try{
-    return {ritmo,plano:prepararRitmo(data.dados.ritmo),vigente,origem:dados,local,pessoal,remoto:{versao:data.versao,dados:remoto,pessoal:validarPerfil(data.dados.pessoal)}};
+    return {ritmo,plano:prepararRitmo(data.dados.ritmo),vigente,origem:dados,local,pessoal,remoto:{versao:data.versao,dados:remoto,pessoal:validarPerfil(data.dados.pessoal),
+      flashcards:data.dados.flashcards===undefined?undefined:validar(data.dados.flashcards)}};
   }catch{throw new Aviso(invalido)}
 }
 
-export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">,anterior:string|null,pessoal=lerPessoal(),ritmo?:RitmoSalvo) {
+export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">,anterior:string|null,pessoal=lerPessoal(),ritmo?:RitmoSalvo,daConta?:Flashcards) {
   const versao=crypto.randomUUID();
   const validado=validarPerfil(pessoal);
   const plano=validarRitmo(ritmo);
-  const valores={dados:empacotar(conferir(empacotar(dados,validado,plano),mapa),validado,plano),versao};
+  // A cópia inteira substitui a anterior: os flashcards da conta entram unidos aos deste aparelho, para nada se perder.
+  const flashcards=daConta?unir(daConta,lerProgresso()):typeof localStorage==="undefined"?undefined:exportarFlashcards();
+  const valores={dados:empacotar(conferir(empacotar(dados,validado,plano),mapa),validado,plano,flashcards),versao};
   const consulta=anterior===null
     ?cliente.from(tabela).insert({usuario,...valores})
     :cliente.from(tabela).update(valores).eq("usuario",usuario).eq("versao",anterior);
@@ -133,7 +137,7 @@ function parar(){
   if(estavaAtiva)window.dispatchEvent(new Event("ped:conferir-conta"));
 }
 
-export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal:BackupPerfil={},ritmo?:RitmoSalvo,comPerfil=false){
+export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal:BackupPerfil={},ritmo?:RitmoSalvo,comPerfil=false,daConta?:Flashcards){
   parar();
   const normalizar=(dados:Dados)=>JSON.stringify(conferir(empacotar(dados),props.mapa));
   let anterior=normalizar(props.dados);
@@ -152,7 +156,7 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal:Back
     comunicar("Salvando na conta…");
     fila=fila.then(async()=>{
       if(!ativo)return;
-      versao=await gravarCopia({...props,dados},versao,perfil,ritmo);
+      versao=await gravarCopia({...props,dados},versao,perfil,ritmo,daConta);
       if(ativo && alvo===revisao)comunicar(salvo);
     }).catch(pausa);
   }
@@ -175,6 +179,11 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal:Back
       enviar(ultimo,pessoal);
     }catch{pausa()}
   }
+  let esperando:ReturnType<typeof setTimeout>|undefined;
+  const pararFlashcards=aoMudarFlashcards(()=>{
+    if(esperando)return;
+    esperando=setTimeout(()=>{esperando=undefined;if(ativo)enviar(ultimo,pessoal)},4000);
+  });
   function outraAba(e:StorageEvent){
     if(e.key===null||e.key===chaveDados||comPerfil&&chavesPerfil.includes(e.key))pausa();
   }
@@ -186,6 +195,8 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal:Back
   window.addEventListener("storage",outraAba);
   desligar=()=>{
     ativo=false;
+    clearTimeout(esperando);
+    pararFlashcards();
     window.removeEventListener("ped:alteracao",alterar);
     window.removeEventListener("ped:perfil-alterado",alterarPerfil);
     window.removeEventListener("storage",outraAba);
@@ -263,7 +274,7 @@ function Painel({cliente,usuario,email,dados,mapa,salvar}:Props) {
       parar();
       const envio={cliente,usuario,mapa,dados:comparacao.unidos};
       const versao=destino==="conta"
-        ?await gravarCopia(envio,previa.remoto?.versao??null,pessoal.unido,ritmo)
+        ?await gravarCopia(envio,previa.remoto?.versao??null,pessoal.unido,ritmo,previa.remoto?.flashcards)
         :null;
       conferirVinculo(previa.vigente);
       if(destino==="local"||aceito){
@@ -275,7 +286,8 @@ function Painel({cliente,usuario,email,dados,mapa,salvar}:Props) {
         if(!ok)throw new Aviso(versao?"Cópia salva na conta, mas sem espaço neste navegador.":"Não foi possível guardar o histórico neste navegador. Confira o espaço disponível.");
         if(comPerfil&&!salvarPerfil(pessoal.unido))throw new Aviso("Histórico unido, mas não foi possível salvar o perfil e as conquistas. O salvamento automático está desligado.");
         if(incluir&&plano&&!unirRitmo(plano,origemPlano==="conta"))throw new Aviso("Histórico unido. Não foi possível atualizar o cronograma neste navegador. Confira o plano novamente.");
-        if(versao&&aceito)acompanhar(envio,versao,pessoal.unido,ritmo,comPerfil);
+        if(previa.remoto?.flashcards)unirNoAparelho(previa.remoto.flashcards,"conta");
+        if(versao&&aceito)acompanhar(envio,versao,pessoal.unido,ritmo,comPerfil,previa.remoto?.flashcards);
       }
       if(destino==="conta"&&!aceito&&comparacao.respostas)window.dispatchEvent(new Event("ped:conferir-conta"));
       limpar();informar(aceito?"Cópia unida neste navegador e na conta.":destino==="conta"?"Cópia salva na conta. O navegador permaneceu igual.":"Histórico unido neste navegador. A conta permaneceu igual.");
@@ -284,7 +296,7 @@ function Painel({cliente,usuario,email,dados,mapa,salvar}:Props) {
   return <details className="bloco" onToggle={e=>{if(!e.currentTarget.open&&!ocupado)limpar()}}>
     <summary>Progresso na nuvem</summary>
     {automatico && <p role="status">{automatico} <button type="button" className="botao" onClick={parar}>Desativar</button></p>}
-    <p>O desempenho sincroniza automaticamente. Você escolhe se quer unir notas e favoritas à conta. Perfil, conquistas e cronograma são opcionais. Evite dados de pacientes nas notas.</p>
+    <p>O desempenho e os flashcards sincronizam automaticamente. Você escolhe se quer unir notas e favoritas à conta. Perfil, conquistas e cronograma são opcionais. Evite dados de pacientes nas notas.</p>
     <p>Leituras, filtros e sessões ficam neste aparelho. Se o navegador for compartilhado, confira se o histórico é seu.</p>
     {ocupado && <p role="status">Aguarde…</p>}
     {erro && <p role="alert">{erro}</p>}

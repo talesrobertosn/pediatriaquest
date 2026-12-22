@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useState} from "react";
 import type {Questao} from "./tipos";
+import {aoMudarEdicoes,aplicarNoComentario,edicaoDoComentario} from "./edicoes";
 
 /**
  * Comentários das questões, carregados só quando uma questão é corrigida (não pesam a abertura do acervo).
@@ -48,11 +49,17 @@ export function usarComentario(q:Questao,ativo:boolean){
     if(!ativo) return;
     let vivo=true;
     definir({id:q.id,estado:"carregando",comentario:null});
-    carregarComentario(q)
-      .then(c=>{if(vivo)definir({id:q.id,estado:"pronto",comentario:c ?? comentarioDoAcervo(q)})})
-      .catch(()=>{if(vivo){const local=comentarioDoAcervo(q);definir({id:q.id,estado:local?"pronto":"falhou",comentario:local})}});
+    // A edição do administrador, quando existe, vale por cima do arquivo. Nunca rejeita.
+    const edicao=edicaoDoComentario(q.id);
+    carregarComentario(q).then(c=>({c,falhou:false}),()=>({c:null,falhou:true})).then(async({c,falhou})=>{
+      const base=c ?? comentarioDoAcervo(q);
+      // Sem o arquivo não há por cima do que aplicar: melhor oferecer "tentar de novo" do que meio comentário.
+      const comentario=falhou&&!base?null:aplicarNoComentario(base,await edicao);
+      if(vivo) definir({id:q.id,estado:comentario||!falhou?"pronto":"falhou",comentario});
+    });
     return ()=>{vivo=false};
   },[q.id,ativo,tentativa]);
+  useEffect(()=>ativo?aoMudarEdicoes(()=>repetir(n=>n+1)):undefined,[ativo]);
   const tentar=useCallback(()=>repetir(n=>n+1),[]);
   const atual=res.id===q.id&&ativo?res:{estado:(ativo?"carregando":"parado") as EstadoComentario,comentario:null};
   return {comentario:atual.comentario,estado:atual.estado,tentar};

@@ -1,6 +1,7 @@
 import {useEffect,useState} from "react";
 import {calendario,conferirAgenda,sugerir,type Agenda} from "./agenda";
 import {acervo} from "../treino/acervo";
+import {enderecoDaFigura,temFigura} from "../treino/imagens";
 import type {Questao} from "../treino/tipos";
 import {candidatas,montar,trocar,tamanhos,serializar,restaurar,type Edicao} from "./montagem";
 
@@ -124,10 +125,11 @@ function Montagem({pool}:{pool:Questao[]}){
       <ol className="pa-lista">{edicao.itens.map((q,i)=><li key={i}>
         <div>
           <b>{i+1}. {q.tema}</b>
-          <small>{q.prova.nome} · Questão {q.numero}{q.imagem?" · Com imagem":""}</small>
+          <small>{q.prova.nome} · Questão {q.numero}{temFigura(q)?" · Com imagem":""}</small>
           <details key={q.id}><summary>Conferir questão {i+1}</summary>
             <p>{q.enunciado}</p>
             {q.imagem&&<img className="pa-figura" loading="lazy" src={import.meta.env.BASE_URL+"provas/"+q.imagem} alt={"Figura da questão "+q.numero+" do "+q.prova.nome}/>}
+            {q.figuras?.map(f=><img key={f.arquivo} className="pa-figura" loading="lazy" src={enderecoDaFigura(f.arquivo)??undefined} alt={f.legenda}/>)}
             {q.alternativas?.map((a,j)=><p key={j}><b>{(q.letras??"ABCDE")[j]}</b> {a}</p>)}
             <b>Gabarito da banca · {q.gabarito}</b>
           </details>

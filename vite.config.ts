@@ -14,7 +14,10 @@ function acervo():Plugin {
   function montar() {
     const provas = ler("catalogo");
     const temas = existsSync(arquivo("temas")) ? ler("temas") : {};
-    const itens=provas.map(({id}:{id:string})=>ler(id).map((q:{imagem?:string})=>{
+    const itens=provas.map(({id}:{id:string})=>{
+      const comentarios=existsSync(arquivo("comentarios/"+id)) ? ler("comentarios/"+id) : {};
+      return ler(id).map((bruta:{numero:number;imagem?:string})=>{
+      const q=comentarios[bruta.numero]?{...bruta,comentada:true}:bruta;
       if(!q.imagem||!/^figuras\/[a-zA-Z0-9_-]+\.png$/.test(q.imagem))return q;
       // O IHDR do PNG informa largura e altura antes de o navegador baixar a figura.
       const png=readFileSync("public/provas/"+q.imagem);
@@ -23,7 +26,8 @@ function acervo():Plugin {
       const largura=png.readUInt32BE(16),altura=png.readUInt32BE(20);
       if(!largura||!altura)throw Error("Figura sem dimensões em "+id);
       return {...q,tamanhoImagem:[largura,altura]};
-    }));
+      });
+    });
     return JSON.stringify({provas,temas,itens});
   }
   let banco:string;

@@ -6,6 +6,7 @@ import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
 import {progresso, type Rodada} from "./historico";
 import {corDaArea} from "./temas/areas";
+import {temFigura} from "./imagens";
 import type {PainelProps, Questao} from "./tipos";
 import {arvoreAssuntos,atalhos,avancados,chaveLocal,contar,estados,filtrar,indexar,lerSalvos,montarSessao,ordens,padrao,recorteValido,
   recuperar,semInexistentes,tipos,type Atalho,type Recorte,type Salvo} from "./filtros/motor";
@@ -100,7 +101,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   }).filter(t=>t.n),[base]);
   const prontos=useMemo(()=>atalhos(base),[base]);
   const temClassificacao=arvore.some(t=>t.nome!=="Sem classificação");
-  const temImagem=grupo.some(l=>l.q.imagem), temComentario=grupo.some(l=>l.comentada);
+  const temImagem=grupo.some(l=>temFigura(l.q)), temComentario=grupo.some(l=>l.comentada);
   const livres=f.tipo==="discursiva";
 
   // A próxima edição inteira: a mais recente com gabarito da banca que ainda não foi concluída.
@@ -384,6 +385,8 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
               {estados[k]}<span className="tn-num">{qtd(contagem.porEstado[k])}</span>
             </button>)}
           </div>
+          <label className={"tn-caixa"+(temComentario?"":" tn-caixa--parada")}><input type="checkbox" checked={!!f.comentario} disabled={!temComentario&&!f.comentario} onChange={e=>atualizar({comentario:e.target.checked})}/>
+            <span>Só questões com comentário<small>{temComentario?qtd(contagem.comentadas)+" "+questoesDe(contagem.comentadas)+" com os outros filtros":"Ainda não há questões comentadas nesta prova."}</small></span></label>
           {(f.estado==="favoritas"||f.estado==="revisarHoje"||f.estado==="erradas") && <p className="tn-nota">
             {f.estado==="favoritas" && <a href="#/favoritas">Ver a lista das favoritas</a>}
             {f.estado==="revisarHoje" && <a href="#/revisao">Ajustar o ritmo da revisão</a>}
@@ -421,8 +424,6 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
                 <span>Só questões com gabarito{f.tipo==="objetiva" && <small>Desmarque para incluir as edições de 2021, 2023 e 2024 que ainda estão sem nota.</small>}</span></label>}
               <label className={"tn-caixa"+(temImagem?"":" tn-caixa--parada")}><input type="checkbox" checked={f.imagem} disabled={!temImagem&&!f.imagem} onChange={e=>atualizar({imagem:e.target.checked})}/>
                 <span>Só questões com imagem no enunciado{!temImagem && <small>Nenhuma questão desta prova tem imagem.</small>}</span></label>
-              <label className={"tn-caixa"+(temComentario?"":" tn-caixa--parada")}><input type="checkbox" checked={!!f.comentario} disabled={!temComentario&&!f.comentario} onChange={e=>atualizar({comentario:e.target.checked})}/>
-                <span>Só questões com comentário{!temComentario && <small>Ainda não há questões comentadas nesta prova.</small>}</span></label>
             </div>
           </div>
           <div className="tn-grupo">

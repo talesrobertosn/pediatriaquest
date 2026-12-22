@@ -21,7 +21,7 @@ describe("catálogo do menu", () => {
 
   it("nenhuma página do site fica fora do menu", () => {
     const noMenu = new Set(menu.map((p) => primeiro(p.destino)));
-    for (const rota of ROTAS_DO_SITE.filter((r) => r !== "sessao" && r !== "menu")) expect(noMenu, rota).toContain(rota);
+    for (const rota of ROTAS_DO_SITE.filter((r) => !["sessao", "questao", "menu"].includes(r))) expect(noMenu, rota).toContain(rota);
     for (const s of secoes) expect(noMenu, s.id).toContain(s.id);
     expect(SO_NA_BUSCA.map((p) => p.destino)).toContain("/menu");
   });
@@ -46,8 +46,20 @@ describe("catálogo do menu", () => {
     expect(atualNoMenu("/menu", menu)).toBeUndefined();
   });
 
+  it("Temas que mais caem está no topo, no celular e no alto do menu; a Revisão segue no menu", () => {
+    const barra = LINKS.find((l) => l.destino === "/temas");
+    expect(barra?.rotulo).toBe("Temas que mais caem");
+    expect(barra?.secundario).toBeUndefined();
+    expect(LINKS_CELULAR.map((l) => l.destino)).toContain("/temas");
+    expect(LINKS_CELULAR).toHaveLength(6);
+    expect(PRINCIPAIS[1].destino).toBe("/temas");
+    expect(LINKS.some((l) => l.destino === "/revisao")).toBe(false);
+    expect(PRINCIPAIS.map((p) => p.destino)).toContain("/revisao");
+  });
+
   it("a barra acende Treinar na sessão e Desempenho nas conquistas", () => {
     expect(estaEm("/sessao/abc", "/treinar")).toBe(true);
+    expect(estaEm("/questao/tep-2010:3", "/treinar")).toBe(true);
     expect(estaEm("/conquistas", "/desempenho")).toBe(true);
     expect(estaEm("/treinar", "/")).toBe(false);
     expect(estaEm("/revisao", "/resumos")).toBe(false);

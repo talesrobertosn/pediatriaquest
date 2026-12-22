@@ -3,6 +3,9 @@ import {ArrowRight,CalendarDays,ChevronRight} from "lucide-react";
 import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
+import {IconeMenu} from "../componentes/portal/IconeMenu";
+import {contar,montarFila} from "../flashcards/fila";
+import {useProgresso} from "../flashcards/progresso";
 import {META_STREAK_DIARIA} from "../estado/streak";
 import {inicioDaChave} from "../util/dia";
 import {duracao} from "../treino/ritmo";
@@ -20,6 +23,7 @@ const plural=(n:number,um:string,varios:string)=>n===1?um:varios;
 
 const atalhosPintados=["revisao","erros","temas","conquistas","favoritas"];
 function IconeAtalho({id}:{id:string}){
+  if(id==="flashcards")return <IconeMenu nome="menu-3"/>;
   const i=atalhosPintados.indexOf(id);
   return i<0?<Objeto id={id}/>:<span aria-hidden="true" className="ini-brinquedo" style={{backgroundPosition:i*25+"% center"}}/>;
 }
@@ -101,6 +105,7 @@ function Caminho({resumo}:{resumo:Resumo}){
 /** As seções do painel de quem já estuda, abaixo do quarto e da missão do dia. */
 export default function Painel({resumo,questoes,provas,erro}:{resumo:Resumo|null;questoes:Questao[]|null;provas:Prova[]|null;erro:boolean}){
   const {guia}=useTurma();
+  const flashcards=useProgresso();
   if(!resumo||!questoes) return <div className="ini-reserva" role="status">
     {erro?<>Não foi possível abrir as provas. <button type="button" className="botao" onClick={()=>location.reload()}>Tentar novamente</button></>:"Abrindo o seu painel…"}
   </div>;
@@ -108,13 +113,16 @@ export default function Painel({resumo,questoes,provas,erro}:{resumo:Resumo|null
   const {sequencia,revisarHoje,novas,rot,emblemas,quaseLa,fragil,diaria,semana,totalSemana,acertoSemana,diasAtivos,maximo,listaTemas,sessoes,dominadas,respondidas,plano}=resumo;
   const conquistadas=emblemas.filter(e=>e.ganhou).length;
   const comData=rot.ate!==null&&rot.ate>0&&!!plano.dataProva;
+  const cartoes=contar(montarFila(Object.keys(flashcards.cartoes),flashcards));
+  const cartoesHoje=cartoes.aprender+cartoes.revisar;
   const atalhos=[
     {id:"treinar",nome:"Treinar",texto:"Monte a sessão"},
+    {id:"temas",nome:"Temas que mais caem",texto:"O que o TEP cobra"},
     {id:"revisao",nome:"Revisão",texto:revisarHoje.length?revisarHoje.length.toLocaleString("pt-BR")+" para hoje":"Em dia",contador:revisarHoje.length},
+    {id:"flashcards",nome:"Flashcards",texto:cartoesHoje?cartoesHoje.toLocaleString("pt-BR")+" para hoje":"Revisão espaçada",contador:cartoesHoje},
     {id:"cronograma",nome:"Cronograma",texto:comData?rot.ate+" "+plural(rot.ate!,"dia","dias")+" para o TEP":"Até a prova"},
     {id:"resumos",nome:"Resumos",texto:"Antes das questões"},
     {id:"desempenho",nome:"Desempenho",texto:"Acertos por área"},
-    {id:"temas",nome:"Temas que mais caem",texto:"O que o TEP cobra"},
     {id:"erros",nome:"Caderno de erros",texto:"O que errou"},
     {id:"favoritas",nome:"Favoritas",texto:"O que você guardou"},
     {id:"conquistas",nome:"Conquistas",texto:conquistadas+" de "+emblemas.length},

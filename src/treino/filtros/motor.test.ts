@@ -54,6 +54,11 @@ describe("filtrar",()=>{
     expect(ids({...todas,temas:["Infectologia/Dengue"],chave:true})).toEqual([1,2]);
     expect(ids({...todas,temas:["Infectologia/Dengue"],chave:true,imagem:true})).toEqual([2]);
     expect(ids({...todas,comentario:true})).toEqual([7]);
+    // A marca que vem do acervo (comentário publicado em public/provas/comentarios) vale igual.
+    const comMarca=indexar(questoes.map((x,i)=>i===0?{...x,comentada:true}:x),dados);
+    expect(filtrar(comMarca,{...todas,comentario:true}).map(l=>l.q.numero)).toEqual([1,7]);
+    expect(contar(comMarca,todas)).toMatchObject({comentadas:2,total:filtrar(comMarca,todas).length});
+    expect(contar(comMarca,{...todas,comentario:true})).toMatchObject({comentadas:2,total:2});
     expect(ids({...todas,temas:["Infectologia/Dengue","Neonatologia/Icterícia neonatal"],provas:["tep-2019"]})).toEqual([1,2,4]);
   });
   test("busca ignora acento e maiúscula e exige todas as palavras",()=>{

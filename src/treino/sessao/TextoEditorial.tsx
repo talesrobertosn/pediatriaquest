@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { BookOpen } from 'lucide-react'
+import { enderecoDaFigura } from '../imagens'
 import './TextoEditorial.css'
 /**
  * Negrito (**texto**), itálico (*texto*) e destaque (==texto==) dentro de uma
@@ -100,12 +101,18 @@ export function TextoEmLinha({ texto }: { texto: string }) {
 
 /**
  * Figura de livro: uma linha só, "![Fonte: livro, capítulo, figura, página. O que olhar.](figuras/area/arquivo.jpeg)".
- * Só aceita arquivo de public/figuras; a legenda é o texto entre colchetes e sempre começa pela fonte.
+ * Só aceita arquivo de public/figuras ou do bucket de imagens do projeto (enderecoDaFigura); a legenda é o texto
+ * entre colchetes e sempre começa pela fonte.
  */
-export const FIGURA = /^!\[([^\]]+)\]\((figuras\/[\w./-]+\.(?:jpe?g|png|webp))\)$/
+const FIGURA = /^!\[([^\]]+)\]\(([^()\s]+)\)$/
+export function figuraDaLinha(linha: string) {
+  const [, legenda, arquivo] = FIGURA.exec(linha) ?? []
+  const endereco = arquivo && enderecoDaFigura(arquivo)
+  return endereco ? { legenda, arquivo, endereco } : null
+}
 type TipoLinha = 'lista' | 'numerada' | 'nota' | 'titulo' | 'tabela' | 'figura' | 'texto'
 function tipoDaLinha(linha: string): TipoLinha {
-  if (FIGURA.test(linha)) return 'figura'
+  if (figuraDaLinha(linha)) return 'figura'
   if (linha.startsWith('- ')) return 'lista'
   if (/^\d+\.\s/.test(linha)) return 'numerada'
   if (linha.startsWith('> ')) return 'nota'
@@ -187,8 +194,8 @@ export function TextoEditorial({ texto, realce = false, aoQuestao }: { texto: st
           if (grupo.tipo === 'numerada') return <ol key={chave}>{grupo.linhas.map((l, k) => <li key={k}>{linha(l.replace(/^\d+\.\s/, ''))}</li>)}</ol>
           if (grupo.tipo === 'nota') return <Quadro key={chave} linhas={grupo.linhas.map((l) => l.slice(2))} linha={linha} aoQuestao={aoQuestao} />
           if (grupo.tipo === 'figura') {
-            const [, legenda, arquivo] = FIGURA.exec(grupo.linhas[0])!
-            return <figure key={chave} className="te-figura"><a href={import.meta.env.BASE_URL + arquivo} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={import.meta.env.BASE_URL + arquivo} alt={legenda} loading="lazy" /></a><figcaption>{linha(legenda)}</figcaption></figure>
+            const { legenda, endereco } = figuraDaLinha(grupo.linhas[0])!
+            return <figure key={chave} className="te-figura"><a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={endereco} alt={legenda} loading="lazy" /></a><figcaption>{linha(legenda)}</figcaption></figure>
           }
           if (grupo.tipo === 'tabela') return <Tabela key={chave} linhas={grupo.linhas} />
           if (grupo.tipo === 'titulo') return <h4 key={chave} className="te-titulo">{formatarLinha(grupo.linhas[0].replace(/^#{2,3} /, ''))}</h4>

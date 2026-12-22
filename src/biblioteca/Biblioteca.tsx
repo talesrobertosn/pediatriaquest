@@ -11,7 +11,7 @@ import {
   type Estado,type Leitura,type Livro,
 } from "./dados";
 import {Capa,Catalogo} from "./Estante";
-import {Guia,guiaVisto,type PassoGuia} from "./Guia";
+import {Guia,usarGuiaDaPrimeiraVez,type PassoGuia} from "./Guia";
 import salaDia from "../arte/casa/biblioteca-dia.webp";
 import salaNoite from "../arte/casa/biblioteca-noite.webp";
 import gigiLendo from "../arte/turma/leitura-gigi-1.webp";
@@ -73,7 +73,7 @@ function Salao({livros}:{livros:Livro[]}){
   const [vista,definirVista]=usarGuardado<"estante"|"lista">("vista","estante");
   const [ficha,abrirFicha]=useState<Livro|null>(null);
   const [guia,definirGuia]=useState(false);
-  useEffect(()=>{if(guiaVisto("biblioteca"))return;const t=window.setTimeout(()=>definirGuia(true),900);return ()=>window.clearTimeout(t)},[]);
+  usarGuiaDaPrimeiraVez("biblioteca",900,()=>definirGuia(true));
 
   const leitura=useCallback((l:Livro)=>leituraDe(l,est.leituras,est.lidos),[est.leituras,est.lidos]);
   const nQuestoes=useCallback((l:Livro)=>questoesDoResumo(ligacoes,l).length,[ligacoes]);

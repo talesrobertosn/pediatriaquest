@@ -1,6 +1,7 @@
 import {useId,useRef,useState,type FormEvent} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {Eye,EyeOff,Mail,ArrowRight} from "lucide-react";
+import {arrumarNome} from "./nome";
 import {contagemVisitante,treinoVisitante} from "./historico";
 import "./acesso.css";
 
@@ -19,11 +20,13 @@ const mensagens:Record<string,string>={
   over_request_rate_limit:"Muitas tentativas. Aguarde alguns minutos e tente de novo."
 };
 
-export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean}){
+export function Acesso({cliente,google,inicial="entrar"}:{cliente:SupabaseClient;google:boolean;inicial?:"entrar"|"criar"}){
   const id=useId();
   const [visitante]=useState(treinoVisitante);
-  const [modo,mudar]=useState<Modo>("entrar");
+  const [modo,mudar]=useState<Modo>(inicial);
   const [email,editar]=useState("");
+  const [nome,chamar]=useState("");
+  const [sobrenome,completar]=useState("");
   const [senha,definir]=useState("");
   const [repetida,repetir]=useState("");
   const [visivel,mostrar]=useState(false);
@@ -58,7 +61,7 @@ export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean})
         :link
           ?await auth.signInWithOtp({email:endereco,options:{emailRedirectTo:redirectTo,shouldCreateUser:false}})
           :criar
-            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo}})
+            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
             :await auth.signInWithPassword({email:endereco,password:senha});
       if(resultado.error){
         const {code,status}=resultado.error;
@@ -92,6 +95,12 @@ export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean})
     {link&&<p>Entre sem senha com o e-mail da sua conta. Abra o link neste mesmo navegador.</p>}
     {criar&&<p>Para confirmar seu cadastro, abra o e-mail neste mesmo navegador.</p>}
     <form onSubmit={submeter} aria-busy={ocupado}>
+      {criar&&<><label htmlFor={id+"-nome"}>Nome</label>
+        <input id={id+"-nome"} name="given-name" type="text" required minLength={2} maxLength={40} pattern=".*\S.*\S.*" title="Escreva pelo menos duas letras"
+          placeholder="Como podemos chamar você?" autoComplete="given-name" disabled={ocupado} value={nome} onChange={e=>chamar(e.target.value)}/>
+        <label htmlFor={id+"-sobrenome"}>Sobrenome · opcional</label>
+        <input id={id+"-sobrenome"} name="family-name" type="text" maxLength={60}
+          autoComplete="family-name" disabled={ocupado} value={sobrenome} onChange={e=>completar(e.target.value)}/></>}
       <label htmlFor={id+"-email"}>E-mail</label>
       <input id={id+"-email"} name="email" type="email" required autoComplete="username" autoCapitalize="none"
         spellCheck={false} disabled={ocupado} value={email} onChange={e=>editar(e.target.value)}/>
