@@ -15,6 +15,7 @@ export function paginasPublicas(livros:Livro[]):Pagina[]{
 }
 
 const outras=new Map<string,string[]>([
+  ["calculadoras/curvas",["Curvas de crescimento","Peso, estatura, IMC e perímetro cefálico nas curvas da OMS."]],
   ["menu",["Menu","Encontre as páginas do Ped Questões."]],
   ["conta",["Minha conta","Acesse sua conta do Ped Questões."]],
   ["conta/criar",["Criar conta","Cadastre-se para guardar seu progresso."]],
