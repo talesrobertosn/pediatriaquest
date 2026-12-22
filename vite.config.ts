@@ -7,7 +7,8 @@ import react from "@vitejs/plugin-react";
 import { configurarConta } from "./src/treino/configConta.ts";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { createHash } from "node:crypto";
-import { readFileSync, existsSync, writeFileSync } from "node:fs";
+import { DOSES_LIBERADAS } from "./src/calculadoras/liberacao.ts";
+import { unlinkSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 
 // O motor filtra por texto e por tema. Um único pedido evita baixar dezenas de cadernos em sequência.
 function acervo():Plugin {
@@ -59,6 +60,11 @@ function aplicativo():Plugin {
   return {
     name:"aplicativo-ped",apply:"build",enforce:"post",
     writeBundle(opcoes,bundle){
+      // O Vite copia public inteiro, inclusive material ainda em conferência.
+      if(!DOSES_LIBERADAS) for(const id of ["doses","eletrolitos"]){
+        const caminho=opcoes.dir+"/calculadoras/"+id+".json";
+        if(existsSync(caminho))unlinkSync(caminho);
+      }
       const arquivos=new Set(["index.html","manifest.webmanifest","gigi.png","gigi-q-192.png","gigi-q-512.png"]);
       function incluir(nome:string){
         const parte=bundle[nome];
@@ -92,6 +98,7 @@ export default defineConfig(({mode}) => {
   return {
   define: {
     __INVESTIGA_PED__: JSON.stringify(["achados","doencas","casos"].every(nome=>existsSync("public/investiga/"+nome+".json"))),
+    __DOSES_LIBERADAS__:JSON.stringify(DOSES_LIBERADAS),
     __SITE_PED__: JSON.stringify(site),
     __CONTA_PED__: JSON.stringify(conta),
     __FERRAMENTAS_PED__: JSON.stringify(ferramentas.map(({id,nome,grupo,descricao,publico})=>({id,nome,grupo,descricao,publico}))),

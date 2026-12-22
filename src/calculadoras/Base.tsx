@@ -24,8 +24,8 @@ export function CampoNumero({nome,valor,mudar,passo=1,faixa,deslizar}:Campo) {
 }
 
 export type Dados = {sexo:Sexo|""; medida:Medida};
-type Barra = Dados & {alterar:(d:Partial<Dados>)=>void; limpar:()=>void};
-export function BarraPaciente({sexo,medida,alterar,limpar}:Barra) {
+type Barra = Dados & {clinica?:boolean;dias?:string;alterarDias?:(v:string)=>void;alterar:(d:Partial<Dados>)=>void; limpar:()=>void};
+export function BarraPaciente({sexo,medida,alterar,limpar,clinica,dias,alterarDias}:Barra) {
   const [datas,abrir]=useState(false);
   const [recolhida,recolher]=useState(false);
   const [aviso,avisar]=useState("");
@@ -33,23 +33,24 @@ export function BarraPaciente({sexo,medida,alterar,limpar}:Barra) {
   const campo=(k:keyof Medida,nome:string,faixa:[number,number],passo=1)=>
     <CampoNumero {...{nome,faixa,passo}} valor={medida[k]} mudar={v=>alterar({medida:{...medida,[k]:v,
       ...((k==="peso"||k==="estatura")?{imc:""}:{})}})}/>;
-  return <section className="ci-barra" aria-label="Dados da criança">
+  return <section className="ci-barra" aria-label={clinica?"Dados para a conta":"Dados da criança"}>
     <div className="ci-linha ci-topo">
       <button className="ci-recolher" aria-expanded={!recolhida} onClick={()=>recolher(!recolhida)}>{recolhida?"Editar dados":"Recolher dados"}</button>
       <button className="ci-editar" onClick={e=>e.currentTarget.closest(".ci")?.scrollIntoView()}>Editar dados</button>
-      <span>{Number.isFinite(meses)?rotuloIdade(meses):"Só nesta aba"}</span>
+      <span>{dias?dias+" dias":Number.isFinite(meses)?rotuloIdade(meses):"Só nesta aba"}</span>
       <button onClick={()=>{abrir(false);avisar("");recolher(false);limpar()}}>Limpar tudo</button>
     </div>
     <div className="ci-form" data-recolhida={recolhida}>
       <div className="ci-dados">
-        <div><label>Sexo<select autoComplete="off" value={sexo} onChange={e=>alterar({sexo:e.target.value as Sexo})}>
+        {!clinica&&<div><label>Sexo<select autoComplete="off" value={sexo} onChange={e=>alterar({sexo:e.target.value as Sexo})}>
           <option value="" disabled>Escolha</option><option value="feminino">Feminino</option><option value="masculino">Masculino</option>
-        </select></label></div>
-        {campo("anos","Anos",[0,19])}{campo("meses","Meses",[0,228])}
-        {campo("peso","Peso (kg)",[0.3,150],0.1)}{campo("estatura","Estatura (cm)",[25,210],0.1)}
+        </select></label></div>}
+        {campo("anos","Anos",[0,clinica?120:19])}{campo("meses","Meses",[0,clinica?1440:228])}
+        {clinica&&alterarDias&&<CampoNumero nome="Ou dias de vida" valor={dias??""} mudar={alterarDias} faixa={[0,365]}/>}
+        {campo("peso","Peso (kg)",[0.3,clinica?300:150],0.1)}{!clinica&&campo("estatura","Estatura (cm)",[25,210],0.1)}
       </div>
-      <div className="ci-linha"><button aria-expanded={datas} onClick={()=>{abrir(!datas);avisar("")}}>{datas?"Cancelar":"Usar datas"}</button>
-        <small>{meses<24?"Informe o comprimento deitado.":"Anos e meses ou só meses."}</small></div>
+      {!clinica&&<div className="ci-linha"><button aria-expanded={datas} onClick={()=>{abrir(!datas);avisar("")}}>{datas?"Cancelar":"Usar datas"}</button>
+        <small>{meses<24?"Informe o comprimento deitado.":"Anos e meses ou só meses."}</small></div>}
       {datas&&<form autoComplete="off" className="ci-linha" onSubmit={e=>{
         e.preventDefault();
         const f=new FormData(e.currentTarget);
