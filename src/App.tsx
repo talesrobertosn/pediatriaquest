@@ -8,9 +8,10 @@ const Biblioteca = lazy(()=>import("./biblioteca/Biblioteca").then(m=>({default:
 const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar})));
 const Atlas3D = lazy(()=>import("./atlas3d/PaginaAtlas").then(m=>({default:m.PaginaAtlas})));
 const estudo = ["treinar","sessao","cronograma","minha-pagina","conquistas","desempenho","favoritas","erros","revisao","temas","questao"];
-// Ver questões e abrir sessões, só com conta. A questão avulsa (#/questao/ID) abre para ler; responder pede a conta.
-const soComConta = ["treinar","sessao","favoritas","erros","revisao"];
-import { ExigeConta } from "./componentes/ConviteConta";
+// Páginas que só existem com conta: o visitante vê o convite, como no Orto. O resto da área de estudo abre para todos,
+// e a própria página decide o que mostra (exemplo, começo da lista ou a questão só para ler).
+const soComConta = { favoritas:"favoritas", erros:"erros", revisao:"revisao" } as const;
+import { AguardaConta, ExigeConta } from "./componentes/ConviteConta";
 import { PedirNome } from "./componentes/PedirNome";
 import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
@@ -36,11 +37,12 @@ const pagina = (rota: string[]) => {
   if(primeiro==="flashcards")return <Suspense fallback={<p role="status">Abrindo os flashcards…</p>}><Flashcards rota={rota}/></Suspense>;
   if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
-  if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
+  if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo&&segundo+comConsulta()}/></Suspense>;
   if (primeiro==="atlas" || primeiro?.startsWith("atlas?")) return <Suspense fallback={<p role="status">Abrindo o atlas…</p>}><Atlas3D/></Suspense>;
   if (estudo.includes(primeiro)) {
     const area = <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
-    return soComConta.includes(primeiro) ? <ExigeConta caminho={"/"+rota.join("/")+comConsulta()}>{area}</ExigeConta> : area;
+    const sobre = primeiro==="minha-pagina" && segundo ? "pagina" : soComConta[primeiro as keyof typeof soComConta];
+    return sobre ? <ExigeConta sobre={sobre} caminho={"/"+rota.join("/")+comConsulta()}>{area}</ExigeConta> : <AguardaConta>{area}</AguardaConta>;
   }
   if (!primeiro) return <Inicio />;
   if (primeiro === "calculadoras") return segundo ? <Suspense fallback={<p role="status">Abrindo calculadora…</p>}><Calculadora id={segundo} /></Suspense> : <Calculadoras />;

@@ -6,7 +6,10 @@ import {Backup} from "../treino/Backup";
 import {useEffect,useMemo,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {acervo} from "../treino/acervo";
-import {exigeConta} from "../treino/situacaoConta";
+import {usarAcesso} from "../treino/niveis";
+import {Exemplo} from "../componentes/Exemplo";
+import {PortaoConta} from "../componentes/ConviteConta";
+import {dadosDeExemplo,gavetaDeExemplo,questoesDeExemplo} from "../treino/modelo/exemplo";
 import {aoMudarEdicoes} from "../treino/edicoes";
 import {acrescentar,ler,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRevisao,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
@@ -92,7 +95,24 @@ function Historico({recentes}:{recentes:Rodada[]}){
   </section>;
 }
 
+const MODELOS={desempenho:"o seu desempenho",cronograma:"o seu cronograma",conquistas:"o seu álbum de conquistas","minha-pagina":"a sua página"};
+const semEfeito=()=>{};
+/** A página de verdade com um estudo inventado, para quem ainda não entrou. Nada aqui grava. */
+function PaginaModelo({pagina,questoes}:{pagina:keyof typeof MODELOS;questoes:Questao[]}){
+  const [agora]=useState(Date.now);
+  const gaveta=useMemo(()=>gavetaDeExemplo(agora),[agora]);
+  const exemplo=useMemo(()=>questoesDeExemplo(questoes),[questoes]);
+  const dados=useMemo(()=>dadosDeExemplo(exemplo,agora),[exemplo,agora]);
+  const props={questoes:exemplo,dados,iniciar:semEfeito};
+  return <Exemplo pagina={pagina} nome={MODELOS[pagina]} gaveta={gaveta}>
+    {pagina==="cronograma"?<Cronograma {...props}/>:pagina==="conquistas"?<Conquistas {...props}/>:
+      pagina==="minha-pagina"?<MinhaPagina {...props} salvar={()=>false}/>:<Desempenho {...props} aba="desempenho" favoritar={semEfeito}/>}
+  </Exemplo>;
+}
+
 export function Treinar({rota}:{rota:string[]}) {
+  const visitante=usarAcesso("painel")==="fechado", soLer=usarAcesso("responder")==="fechado";
+  const [portao,abrirPortao]=useState(false);
   const [pagina,id,numero] = rota;
   const [questoes,listar] = useState<Questao[]>([]);
   const [dados,atualizar] = useState(lerDados);
@@ -136,7 +156,10 @@ export function Treinar({rota}:{rota:string[]}) {
   if(!questoes.length) return montagem ? <div className="mesa-espera" role="status" aria-label="Carregando os filtros">
       <span className="mesa-espera__palco"/><span/><span/><span/><span/>
     </div> : <p role="status">Abrindo cadernos…</p>;
+  if(visitante && Object.hasOwn(MODELOS,pagina)) return <PaginaModelo pagina={pagina as keyof typeof MODELOS} questoes={questoes}/>;
   function salvar(acao:(d:Dados)=>Dados){
+    // Sem conta, nada do estudo é gravado: responder, favoritar e anotar pedem para entrar.
+    if(soLer){abrirPortao(true);return false}
     if(!vigente())return false;
     const antes=falhaLocal?dados:lerDados();
     const novo=acao(antes);
@@ -154,12 +177,12 @@ export function Treinar({rota}:{rota:string[]}) {
     const titulo=unicos.every(i=>mapa.get(i)?.prova.id===primeira.prova.id)?primeira.prova.nome:"Provas variadas";
     if(!abrirRodada(unicos,modo,titulo,revisao?montarRevisao(unicos,lerDados()):undefined,minutos))avisar(true);
   }
-  const aviso=<>{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}<AvisosConquistas dados={dados} questoes={questoes}/></>;
+  const aviso=<>{portao && <PortaoConta motivo="guardar" fechar={()=>abrirPortao(false)}/>}{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}{!visitante && <AvisosConquistas dados={dados} questoes={questoes}/>}</>;
   if(atual && selecao.length && selecao.length===atual.ids.length) return <>{aviso}
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
       registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
-      sair={()=>{location.hash=pagina==="questao"&&exigeConta()?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
+      sair={()=>{location.hash=pagina==="questao"&&soLer?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
       acervo={questoes} iniciar={iniciar} minutos={atual.minutos} revisao={atual.revisao} titulo={atual.titulo}/>
   </>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;

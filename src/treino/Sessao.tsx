@@ -8,8 +8,8 @@ import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferenc
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
 import {PortaoConta} from "../componentes/ConviteConta";
-import {escolhaTrazida} from "./passagem";
-import {exigeConta} from "./situacaoConta";
+import {escolhaTrazida,esquecerEscolha} from "./passagem";
+import {fechado,usarAcesso} from "./niveis";
 import {SaldoTreino} from "./sessao/SaldoTreino";
 import {FimSessao} from "./sessao/FimSessao";
 import {ResultadoSessao} from "./sessao/ResultadoSessao";
@@ -22,7 +22,7 @@ import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
 import {entregaMaisRecente,entregarUmaVez} from "./sessao/entrega";
-import {chaveSessao,registros,vigiarConta} from "./historico";
+import {chaveSessao,ler,registros,vigiarConta} from "./historico";
 import "./sessao.css";
 
 type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa" | "Conta" | "Fim";
@@ -47,11 +47,21 @@ const marcarVista=(chave:string)=>{try{sessionStorage.setItem(chave,"1")}catch{ 
 
 export function Sessao(props:SessaoProps) {
   if (!props.questoes.length) return <section><h1>Sessão vazia</h1><button onClick={props.sair}>Voltar ao treino</button></section>;
-  return <Caderno key={chaveSessao(props.chave)} {...props}/>;
+  return <Conferida {...props}/>;
+}
+/** Quem entra ou sai no meio recomeça a tela no espaço certo: o do visitante nunca mostra resposta corrigida. */
+function Conferida(props:SessaoProps){
+  const soLer=usarAcesso("responder")==="fechado";
+  return <Caderno key={chaveSessao(props.chave)+(soLer?":visita":"")} {...props} soLer={soLer}/>;
+}
+/** Respostas dadas neste navegador antes de o site pedir a conta: ficam guardadas, e a visita usa outra gaveta. */
+function jaRespondida(chave:string){
+  const s=ler<Partial<Estado>|null>(chave,null);
+  return !!s&&(!!s.fim||Object.values(s.itens??{}).some(i=>i.enviada));
 }
 
-function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,reiniciar,acervo,iniciar,revisao,titulo,minutos}:SessaoProps) {
-  const armazenamento = chaveSessao(chave);
+function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,reiniciar,acervo,iniciar,revisao,titulo,minutos,soLer}:SessaoProps&{soLer:boolean}) {
+  const [armazenamento] = useState(()=>chaveSessao(chave)+(soLer&&jaRespondida(chaveSessao(chave))?":visita":""));
   // Questão aberta pelo link, fora de uma sessão: responde sozinha e não tem mapa, próxima nem resultado.
   const avulsa = chave.startsWith("questao-");
   const simulado = modo==="simulado";
@@ -70,9 +80,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       if(simulado) oculto.current.ms=Math.max(0,Date.now()-salvo.inicio);
       else salvo={...salvo,inicio:Date.now()};
     }
-    // A alternativa que a pessoa marcou antes de entrar na conta volta marcada, ainda por confirmar.
+    // Quem estava nesta questão antes de entrar volta a ela, com a alternativa marcada, ainda por confirmar.
     const trazida=escolhaTrazida();
-    if(trazida&&!salvo.fim&&questoes.some(v=>v.id===trazida.id)&&!salvo.itens[trazida.id]?.valor)
+    const lugar=trazida&&!salvo.fim?questoes.findIndex(v=>v.id===trazida.id):-1;
+    if(lugar>=0) salvo={...salvo,pos:lugar};
+    if(trazida?.valor&&lugar>=0&&!salvo.itens[trazida.id]?.valor)
       salvo={...salvo,itens:{...salvo.itens,[trazida.id]:{...salvo.itens[trazida.id],valor:trazida.valor}}};
     if (salvo.ordens || simulado) return salvo;
     return prepararOrdens(salvo,questoes,dados.historico,chave,prefs.embaralhar);
@@ -81,7 +93,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const [erro, falhou] = useState(false);
   const [modal, exibir] = useState<Modal | null>(null);
   const [revisando, revisar] = useState(false);
-  const [leitura, ler] = useState(false);
+  const [leitura, lerSo] = useState(false);
+  const [motivo, motivar] = useState<"responder"|"guardar">("responder");
   const [naProva, mostrarNaProva] = useState(false);
   const [reveladas, revelar] = useState<string[]>([]);
   const [desfeito, lembrar] = useState<Desfeito>();
@@ -109,9 +122,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   },[fim,pausada,q.imagem,proximaFigura]);
   // No treino, o comentário desta e da próxima já vem no caminho: quando a pessoa responde, ele está pronto.
   useEffect(()=>{
-    if(simulado&&!fim) return;
+    if(soLer||simulado&&!fim) return;
     for(const v of [q,proxima]) if(v?.comentada) carregarComentario(v).catch(()=>{ /* a questão tenta de novo ao corrigir */ });
-  },[q,proxima,simulado,fim]);
+  },[q,proxima,simulado,fim,soLer]);
   const guardada=simulado?null:validarOrdem(q,estado.ordens?.[q.id]);
   const ordem=naProva?null:guardada;
   const corrigir = fim || !!item.enviada;
@@ -166,6 +179,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   },[]);
   useEffect(()=>{
     montada.current=true;
+    esquecerEscolha();
     gravar(estado);
     function receber(e:StorageEvent){
       if(e.key===armazenamento)conferirOutraAba();
@@ -185,6 +199,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   function escolher(letra:string) {
     if (corrigir || pausada || lembrarAntes || item.valor===letra) return;
     trocar({valor:letra, riscos:item.riscos?.filter(l=>l!==letra)});
+    if(simulado&&fechado("responder")) pedirConta("responder");
   }
   function riscar(letra:string) {
     if (corrigir || pausada || lembrarAntes) return;
@@ -193,6 +208,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     trocar({riscos:riscos.includes(letra)?riscos.filter(r=>r!==letra):[...riscos,letra],
       valor:item.valor===letra?"":item.valor});
   }
+  function pedirConta(m:"responder"|"guardar"){motivar(m);exibir("Conta")}
+  /** Marcar e riscar são da leitura. Guardar qualquer coisa além disso (certeza, grifo, nota, favorita) pede a conta. */
+  function guardar(acao:()=>void){if(fechado("responder")) pedirConta("guardar");else acao()}
+  const trocarNoCartao=(parcial:Item)=>"valor" in parcial?trocar(parcial):guardar(()=>trocar(parcial));
   function marcar(){lembrar({id:q.id,nome:"marca para rever",item:{revisar:!!item.revisar}});trocar({revisar:!item.revisar})}
   function favorita(){lembrar({id:q.id,nome:"favorita",favorita:true});favoritar(q.id)}
   function desfazer(){
@@ -226,14 +245,14 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const novo=marcarTempo(Date.now());
     if(!gravar({...novo,pos:n})) return;
     if(menu.current) menu.current.open=false;
-    ler(false);mostrarNaProva(false);dicar("");
+    lerSo(false);mostrarNaProva(false);dicar("");
     exibir(null);
     if(fim&&!revisando) window.scrollTo(0,0);
     revisar(true);
   }
   function verResultado(){revisar(false);window.scrollTo(0,0)}
   // Sem conta dá para ler e marcar; registrar e ver o gabarito pedem a conta. Nada do que foi marcado se perde.
-  function comConta(acao:()=>void){if(exigeConta()) exibir("Conta");else entregar(acao)}
+  function comConta(acao:()=>void){if(fechado("responder")) pedirConta("responder");else entregar(acao)}
   const respondivel=!!item.valor?.trim()||autoavaliavel(q);
   function responder(){if(!corrigir&&!simulado&&!lembrarAntes&&respondivel) comConta(confirmarItem)}
   function confirmarItem() {
@@ -286,7 +305,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     return ()=>window.clearInterval(timer);
   },[fim,pausada]);
   useEffect(()=>{
-    if (esgotado && !fim && !pausada) concluir();
+    if (esgotado && !fim && !pausada && !soLer) concluir();
   },[esgotado,fim,pausada]);
 
   // Ao responder a última, o fim da sessão se apresenta sozinho, uma vez.
@@ -295,7 +314,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const antes=feitasAntes.current;
     feitasAntes.current=feitas;
     const chaveFim="ped:fim-visto:"+armazenamento;
-    if(!completa||antes>=feitas||vista(chaveFim)) return;
+    if(soLer||!completa||antes>=feitas||vista(chaveFim)) return;
     const t=window.setTimeout(()=>{
       if(document.querySelector("dialog[open]")) return;
       marcarVista(chaveFim);exibir("Fim");
@@ -387,12 +406,12 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         caixaNotas.current.querySelector("textarea")?.focus();
       }
       else if (k==="m" && !avulsa) exibir("Mapa");
-      else if (k==="f") favorita();
-      else if (k==="r") marcar();
+      else if (k==="f") guardar(favorita);
+      else if (k==="r") guardar(marcar);
       else if (k==="e") alternar(temas);
-      else if (k==="l" && corrigir) ler(!leitura);
+      else if (k==="l" && corrigir) lerSo(!leitura);
       else if (k==="?") exibir("Atalhos");
-      else if (["s","d","c"].includes(k) && !corrigir && !simulado && !discursiva(q)) trocar({confianca:k==="s"?"seguro":k==="d"?"duvida":"chute"});
+      else if (["s","d","c"].includes(k) && !corrigir && !simulado && !discursiva(q)) trocarNoCartao({confianca:k==="s"?"seguro":k==="d"?"duvida":"chute"});
       else return;
       e.preventDefault();
     }
@@ -458,9 +477,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     <div className={lateral ? "ped-paineis" : undefined}>
       <div style={{fontSize:fonte+"%"}}>
         <div className="ped-palco" ref={palco}>
-          <Cartao key={q.id} {...{q,item,dados,anotar,trocar,escolher,riscar,marcar,responder,avaliar,corrigir,simulado,caixaNotas,naProva,leitura,avancar}}
-            ordem={guardada} alternarOrdem={()=>mostrarNaProva(!naProva)} favoritar={favorita} etiquetas={prefs[temas]} alternarEtiquetas={()=>alternar(temas)}
-            dicasTeclado={prefs.dicasTeclado} alternarLeitura={()=>ler(!leitura)} lembrar={lembrarAntes} revelar={()=>revelar(r=>[...r,q.id])}
+          <Cartao key={q.id} {...{q,item,dados,escolher,riscar,responder,avaliar,corrigir,simulado,caixaNotas,naProva,leitura,avancar}}
+            trocar={trocarNoCartao} anotar={(id,texto)=>guardar(()=>anotar(id,texto))} marcar={()=>guardar(marcar)} favoritar={()=>guardar(favorita)}
+            ordem={guardada} alternarOrdem={()=>mostrarNaProva(!naProva)} etiquetas={prefs[temas]} alternarEtiquetas={()=>alternar(temas)}
+            dicasTeclado={prefs.dicasTeclado} alternarLeitura={()=>lerSo(!leitura)} lembrar={lembrarAntes} revelar={()=>revelar(r=>[...r,q.id])}
             desfazer={desfeito?.id===q.id&&!(corrigir&&desfeito.item&&"riscos" in desfeito.item)?{nome:desfeito.nome,acao:desfazer}:undefined}
             proxima={avulsa?"":nomeAvancar} avulsa={avulsa?{treinarTema:doTema.length?()=>iniciar(doTema,"treino"):undefined}:undefined}/>
         </div>
@@ -488,7 +508,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     {dica&&!aberta&&<button className="ped-dica" onClick={()=>dicar("")} aria-label="Dica. Toque para fechar">{dica==="dedo"?"Arraste a questão para o lado para trocar":<><kbd>←</kbd> <kbd>→</kbd> trocam de questão</>}</button>}
     {resumoFim&&<FimSessao total={total} acertos={acertos} simulado={simulado} nome={nome} melhorTema={resumoFim.forte} oportunidade={resumoFim.fraco&&resumoFim.fraco.erradas.length>=2?resumoFim.fraco.nome:null}
       folha={simulado?questoes.map(()=>"sem-nota" as const):resumoFim.linhas.map(l=>l.situacao)} segundos={resumoFim.segundos} concluir={concluir} ler={()=>exibir(null)}/>}
-    {aberta==="Conta" && <PortaoConta fechar={retomar} destino={item.valor?.trim()?{escolha:{id:q.id,valor:item.valor.trim()}}:undefined}/>}
+    {aberta==="Conta" && <PortaoConta motivo={motivo} fechar={retomar} destino={{escolha:{id:q.id,valor:item.valor?.trim()??""},
+      // A sessão montada mora no espaço do visitante: depois de entrar, ela abre de novo na conta, nesta questão.
+      ...(avulsa||chave.startsWith("prova-")?{}:{rota:"/treinar",rodada:{ids:questoes.map(v=>v.id),modo,titulo,minutos}})}}/>}
     {aberta && aberta!=="Conta" && aberta!=="Fim" && <Janela titulo={aberta} fechar={retomar}>
       {aberta==="Pausa" && <button className="ped-principal" onClick={pausar}><Play/>Retomar sessão</button>}
       {aberta==="Mapa" && <>

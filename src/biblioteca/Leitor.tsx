@@ -14,6 +14,8 @@ import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
 import {AREAS,AVISO_CLINICO,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
 import {Guia,usarGuiaDaPrimeiraVez,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
+import {previaDe} from "./porta";
+import {CorteConta,PortaoConta} from "../componentes/ConviteConta";
 import "./leitor.css";
 
 /**
@@ -60,9 +62,11 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const longo=!livro.versao&&livros.some(l=>l.id===livro.id&&l.aprofundamento);
   const {escuro}=useTurma();
   const est=usarEstante();
-  const ligacoes=usarLigacoes();
+  // Sem conta, o livro já vem cortado (porta.ts): a leitura para no primeiro quarto e o convite fica no lugar do resto.
+  const previa=previaDe(livro),[portao,abrirPortao]=useState(false);
+  const todas=usarLigacoes(),ligacoes=previa?null:todas;
   const [visual,definirVisual]=useState(()=>lerVisual(escuro));
-  const [marcas,definirMarcas]=useState(()=>lerMarcas(chave));
+  const [marcas,definirMarcas]=useState(()=>previa?[]:lerMarcas(chave));
   const [falha,avisarFalha]=useState(false);
   const [mapa,definirMapa]=useState<Mapa|null>(null);
   const [painel,abrirPainel]=useState<Painel>("");
@@ -112,7 +116,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   useEffect(()=>{if(!aviso)return;const t=window.setTimeout(()=>avisar(null),7000);return ()=>window.clearTimeout(t)},[aviso]);
 
   const ajustar=(m:Partial<Visual>)=>{const novo={...visual,...m};definirVisual(novo);avisarFalha(!gravar(CHAVE_VISUAL,novo))};
-  const salvarMarcas=useCallback((lista:Marca[])=>{definirMarcas(lista);avisarFalha(!gravar(chaveMarcas(chave),lista))},[livro.id]);
+  const salvarMarcas=useCallback((lista:Marca[])=>{if(previa){abrirPortao(true);return}definirMarcas(lista);avisarFalha(!gravar(chaveMarcas(chave),lista))},[livro.id]);
 
   // ── Grifos: âncoras resolvidas e pintadas por cima do texto ──
   const resolvidas=useMemo<Resolvida[]>(()=>mapa?marcas.map(m=>({...m,...resolverAncora(m.ancora,mapa.ordem,mapa.textos)})):[],[marcas,mapa]);
@@ -158,6 +162,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
         if(r.bottom>linha){bloco=id;fracao=r.height?Math.max(0,Math.min(1,(linha-r.top)/r.height)):0;break}
       }
     }
+    if(previa)pct*=previa.fracao;
     if(!bloco)bloco=mapa.ordem[pct>50?mapa.ordem.length-1:0]??"";
     posRef.current={bloco,fracao,pct};
     definirPos(p=>p.bloco===bloco&&Math.round(p.pct)===Math.round(pct)&&p.pagina===pagina&&p.paginas===paginas?p:{bloco,pct,pagina,paginas});
@@ -228,7 +233,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     const quadro=requestAnimationFrame(()=>{
       aberto.current=true;
       const salva=leituraDe(livro,est.leituras,est.lidos);
-      if(blocoInicial&&irPara(blocoInicial)){/* veio do índice da ficha ou da busca */}
+      if(blocoInicial&&(irPara(blocoInicial)||previa&&irPara(mapa.ordem[mapa.ordem.length-1]))){/* veio do índice da ficha ou da busca; parte fechada: onde a prévia termina */}
       else if(salva?.bloco&&!salva.concluidoEm&&salva.bloco!==mapa.ordem[0]&&irPara(salva.bloco,salva.fracao))
         avisar({texto:"Continuando de onde você parou.",rotulo:"Ir ao início",acao:()=>rolagem.current?.scrollTo({top:0,left:0})});
       concluiu.current=!!salva?.concluidoEm;
@@ -298,6 +303,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
 
   const criar=(cor:string,comNota:boolean)=>{
     if(!selecao)return;
+    if(previa){window.getSelection()?.removeAllRanges();selecionar(null);abrirPortao(true);return}
     const nova:Marca={id:crypto.randomUUID(),ancora:selecao.ancora,cor,nota:"",criadaEm:Date.now()};
     const antes=marcas;
     salvarMarcas([...marcas,nova]);
@@ -314,6 +320,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     avisar({texto:era?.marcador?"Marcador removido.":"Destaque removido.",rotulo:"Desfazer",acao:()=>salvarMarcas(antes)});
   };
   const marcarPagina=()=>{
+    if(previa){abrirPortao(true);return}
     if(!mapa||!pos.bloco)return;
     const existente=marcadores.find(m=>m.estado!=="orfa"&&m.trechos[0].bloco===pos.bloco);
     if(existente){remover(existente.id);return}
@@ -351,7 +358,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const telaCheia=()=>{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else raiz.current?.requestFullscreen?.().catch(()=>{})};
   const teclas=useRef((_:KeyboardEvent)=>{});
   teclas.current=e=>{
-    if(guia)return;
+    if(guia||portao)return;
     const alvo=e.target as HTMLElement|null;
     const emCampo=!!alvo&&(/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)||alvo.isContentEditable);
     if(e.key==="Escape"){
@@ -432,8 +439,8 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>
           <p className="lr-selo">Resumo Ped Questões · {livro.area}</p>
           <h1>{livro.titulo}</h1>
-          <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length} partes</span>{provas.length>0&&<span>{provas.length} {provas.length===1?"questão":"questões"} de prova</span>}{simulados.length>0&&<span>Ped Simulados · {simulados.length}</span>}</p>
-          <p className="lr-dica">Selecione qualquer trecho para destacar ou anotar. Tudo fica salvo neste navegador.</p>
+          <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>{provas.length} {provas.length===1?"questão":"questões"} de prova</span>}{simulados.length>0&&<span>Ped Simulados · {simulados.length}</span>}</p>
+          <p className="lr-dica">{previa?"O começo deste resumo é aberto. Para ler até o fim, destacar e anotar, entre na sua conta.":"Selecione qualquer trecho para destacar ou anotar. Tudo fica salvo neste navegador."}</p>
           <p className="lr-clinico">{AVISO_CLINICO}</p>
           {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
         </header>
@@ -443,6 +450,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
           {comNota.has(b.id)&&<button type="button" className="lr-margem" aria-label="Abrir a nota deste trecho" title={comNota.get(b.id)!.nota}
             onClick={e=>{e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();abrirCartao({id:comNota.get(b.id)!.id,x:r.left,y:r.bottom})}}><StickyNote size={16}/></button>}
         </div>)}
+        {previa?<CorteConta motivo="resumo" destino={{rota:(longo?urlLongo:urlResumo)(livro.id,previa.continuar).slice(1)}}/>:<>
         <Referencias lista={livro.referencias}/>
         <section className="lr-fim" aria-label="Fim do resumo">
           <p className="lr-fim__selo">{lido?<><Check size={15} strokeWidth={3}/> Leitura concluída</>:"Fim do resumo"}</p>
@@ -462,6 +470,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
           </div>
           <button type="button" className="lr-fim__lido" aria-pressed={lido} onClick={alternarLido}>{lido?"Desmarcar como lido":"Marcar como lido"}</button>
         </section>
+        </>}
       </article>
     </div>
 
@@ -489,6 +498,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
               </li>;
             })}
           </ol>
+          {!!previa?.fechadas&&<p className="lr-painel__apoio">As outras partes abrem com a sua conta.</p>}
         </>}
         {painel==="busca"&&<>
           <div className="lr-busca">
@@ -580,6 +590,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
       {aviso.acao&&<button type="button" onClick={()=>{aviso.acao!();avisar(null)}}>{aviso.rotulo}</button>}
       <button type="button" className="lr-aviso__x" onClick={()=>avisar(null)} aria-label="Fechar o aviso"><X size={16}/></button>
     </div>}
+    {portao&&<PortaoConta motivo="grifo" fechar={()=>abrirPortao(false)}/>}
     {guia&&<Guia id="leitor" titulo="Ajuda do leitor" passos={PASSOS} aoFechar={()=>definirGuia(false)}/>}
   </div>,document.body);
 }

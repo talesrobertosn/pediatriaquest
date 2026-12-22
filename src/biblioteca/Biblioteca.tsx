@@ -10,6 +10,9 @@ import {
   aprofundar,idDeLeitura,AREAS,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
   type Estado,type Leitura,type Livro,
 } from "./dados";
+import {cortarLivro,previaDe} from "./porta";
+import {usarAcesso} from "../treino/niveis";
+import {ExigeConta,PortaoConta} from "../componentes/ConviteConta";
 import {Capa,Catalogo} from "./Estante";
 import {Guia,usarGuiaDaPrimeiraVez,type PassoGuia} from "./Guia";
 import salaDia from "../arte/casa/biblioteca-dia.webp";
@@ -35,17 +38,19 @@ const PASSOS:PassoGuia[]=[
  */
 export function Biblioteca({id}:{id?:string}){
   const [sub,consulta=""]=(id??"").split("?");
-  const livros=usarLivros();
+  const inteiros=usarLivros(),acesso=usarAcesso("resumoInteiro");
+  // Para quem não entrou, os livros já chegam cortados: nenhuma tela daqui para baixo conhece a parte fechada.
+  const livros=useMemo(()=>acesso==="conferindo"?undefined:inteiros&&acesso==="fechado"?inteiros.map(l=>cortarLivro(l)):inteiros,[inteiros,acesso]);
   const espera=<p role="status" className="bb-espera">Abrindo a biblioteca…</p>;
   if(livros===null)return <section className="bb-erro"><h1>Não foi possível abrir a biblioteca</h1><p>Confira a conexão e tente de novo, por gentileza.</p><button type="button" className="botao principal" onClick={()=>location.reload()}>Tentar de novo</button></section>;
   if(livros===undefined)return sub?espera:<div className="bb"><SalaVazia/>{espera}</div>;
-  if(sub==="caderno")return <Suspense fallback={espera}><Caderno livros={livros}/></Suspense>;
+  if(sub==="caderno")return <ExigeConta sobre="caderno" caminho="/resumos/caderno"><Suspense fallback={espera}><Caderno livros={livros}/></Suspense></ExigeConta>;
   if(sub){
     const livro=livros.find(l=>l.id===sub);
     if(!livro)return <section className="bb-erro"><h1>Resumo não encontrado</h1><p>Este resumo ainda não foi escrito, ou o endereço mudou.</p><a className="botao principal" href="#/resumos">Ver a biblioteca</a></section>;
     const opcoes=new URLSearchParams(consulta);
-    const longo=opcoes.get("aprofundar")==="1"?aprofundar(livro):undefined;
-    return <Suspense fallback={espera}><Leitor livro={longo??livro} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
+    const completo=opcoes.get("aprofundar")==="1"?aprofundar(livro):undefined,longo=completo&&acesso==="fechado"?cortarLivro(completo):completo;
+    return <Suspense fallback={espera}><Leitor key={acesso+consulta} livro={longo??livro} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
   }
   return <Salao livros={livros}/>;
 }
@@ -67,7 +72,9 @@ const GRUPOS=["Todos","Por ler","Lendo","Lidos","Favoritos","Com grifos"] as con
 
 function Salao({livros}:{livros:Livro[]}){
   const est=usarEstante();
-  const ligacoes=usarLigacoes();
+  // Quantas questões cada tema tem é o ranking dos temas: sem conta, essas contas não aparecem.
+  const temas=usarAcesso("temas"),todas=usarLigacoes(),ligacoes=temas==="livre"?todas:null;
+  const semConta=usarAcesso("resumoInteiro")==="fechado",[portao,abrirPortao]=useState(false);
   const [busca,buscar]=usarSessao("busca","");
   const [area,escolher]=usarSessao("area","");
   const [grupo,filtrar]=usarSessao("grupo","Todos");
@@ -195,8 +202,9 @@ function Salao({livros}:{livros:Livro[]}){
           grifos={new Map(indexados.map(x=>[x.l.id,x.grifos]))} aoAbrir={abrirFicha}/>}
 
     <p className="bb-nota">Os resumos são material de estudo do Ped Questões, em revisão clínica. As questões ligadas a cada tema vêm da classificação do acervo do site.</p>
-    {ficha&&<Ficha livro={ficha} leitura={leitura(ficha)} questoes={nQuestoes(ficha)} grifos={indexados.find(x=>x.l.id===ficha.id)?.grifos??0}
-      favorito={est.favoritos.includes(ficha.id)} aoFavoritar={()=>est.alternar("favoritos",ficha.id)} aoFechar={()=>abrirFicha(null)}/>}
+    {portao&&<PortaoConta motivo="grifo" fechar={()=>abrirPortao(false)}/>}
+    {ficha&&<Ficha livro={ficha} leitura={leitura(ficha)} questoes={ligacoes?nQuestoes(ficha):null} grifos={indexados.find(x=>x.l.id===ficha.id)?.grifos??0}
+      favorito={est.favoritos.includes(ficha.id)} aoFavoritar={()=>{if(semConta){abrirFicha(null);abrirPortao(true)}else est.alternar("favoritos",ficha.id)}} aoFechar={()=>abrirFicha(null)}/>}
     {guia&&<Guia id="biblioteca" titulo="Como usar a Biblioteca" passos={PASSOS} aoFechar={()=>definirGuia(false)}/>}
   </div>;
 }
@@ -370,7 +378,7 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
 }
 
 // ── A ficha do volume: abre ao lado (no celular, sobe de baixo) ──
-function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{livro:Livro;leitura?:Leitura;questoes:number;grifos:number;favorito:boolean;aoFavoritar:()=>void;aoFechar:()=>void}){
+function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{livro:Livro;leitura?:Leitura;questoes:number|null;grifos:number;favorito:boolean;aoFavoritar:()=>void;aoFechar:()=>void}){
   const caixa=useRef<HTMLDivElement>(null);
   const [todas,verTodas]=useState(false);
   useEffect(()=>{
@@ -390,7 +398,7 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
     return ()=>{window.removeEventListener("keydown",tecla);document.documentElement.style.overflow=rolagem;antes?.focus?.()};
   },[]); // eslint-disable-line react-hooks/exhaustive-deps
   const estado=estadoDe(leitura),pct=pctDe(leitura),parou=parouEm(livro,leitura);
-  const partes=livro.secoes.filter(s=>s.nivel===2);
+  const partes=livro.secoes.filter(s=>s.nivel===2),previa=previaDe(livro);
   return createPortal(<div className="bb-fundo" onClick={e=>{if(e.target===e.currentTarget)aoFechar()}}>
     <div className="bb-inspecao" role="dialog" aria-modal="true" aria-label={"Ficha: "+livro.titulo} tabIndex={-1} ref={caixa} style={{"--capa":livro.cor} as CSSProperties}>
       <button type="button" className="bb-inspecao__fechar" onClick={aoFechar} aria-label="Fechar a ficha"><X size={20}/></button>
@@ -400,8 +408,8 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
         <h2 className="bb-insp__titulo">{livro.titulo}</h2>
         <dl className="bb-insp__atributos">
           <div><dt>Leitura</dt><dd>~{livro.minutos} min</dd></div>
-          <div><dt>Partes</dt><dd>{partes.length}</dd></div>
-          <div><dt>Questões do tema</dt><dd>{questoes}</dd></div>
+          <div><dt>Partes</dt><dd>{partes.length+(previa?.fechadas??0)}</dd></div>
+          {questoes!==null&&<div><dt>Questões do tema</dt><dd>{questoes}</dd></div>}
           <div><dt>Seus grifos</dt><dd>{grifos}</dd></div>
         </dl>
         <div className={"bb-insp__progresso bb-insp__progresso--"+estado}>
@@ -416,6 +424,7 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
           <h3>Partes do resumo</h3>
           <ol className="bb-insp__partes">{(todas?partes:partes.slice(0,6)).map(s=><li key={s.id}><a href={urlResumo(livro.id,s.id)}>{s.titulo}<ChevronRight size={14}/></a></li>)}</ol>
           {partes.length>6&&<button type="button" className="bb-botao-texto" onClick={()=>verTodas(!todas)} aria-expanded={todas}>{todas?"Mostrar menos":`Ver as ${partes.length} partes`}</button>}
+          {!!previa?.fechadas&&<p className="bb-insp__nota">As outras partes abrem com a sua conta.</p>}
         </section>}
         <p className="bb-insp__nota">{AVISO_CLINICO}</p>
       </div>
