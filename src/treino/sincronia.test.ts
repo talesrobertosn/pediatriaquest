@@ -1,6 +1,6 @@
 import {expect,test,vi,afterEach} from "vitest";
 import {createClient} from "@supabase/supabase-js";
-import {unirHistorico,sincronizar,confirmarHistorico,saldoHistorico} from "./sincronia";
+import {acompanharDesempenho,unirHistorico,sincronizar,confirmarHistorico,saldoHistorico} from "./sincronia";
 import {chaveDados,gravar,lerDados,selecionarEstudo,vigiarConta} from "./historico";
 import type {Tentativa} from "./tipos";
 
@@ -122,4 +122,56 @@ test("contagens iguais com duplicatas não confirmam histórico incompleto",asyn
   expect(saldoHistorico("ana",remoto).pendentes).toBe(0);
   await sincronizar(cliente,"ana",()=>true);
   expect(envios).toBe(1);
+});
+
+test("confirma envio perdido após reconectar sem repetir a gravação",async()=>{
+  const itens=new Map<string,string>();
+  vi.stubGlobal("window",new EventTarget());
+  vi.stubGlobal("StorageEvent",Event);
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k)??null,setItem:(k:string,v:string)=>itens.set(k,v)});
+  gravar(chaveDados,{...lerDados(),historico:[t]});
+  let gravacoes=0,copia:unknown;
+  const sinal=new AbortController();
+  const cliente=createClient("https://exemplo.invalid","teste",{
+    auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+    global:{fetch:async(_,init)=>{
+      if(init?.method==="GET")return Response.json(copia?[copia]:[]);
+      copia=JSON.parse(String(init?.body));
+      gravacoes++;
+      sinal.abort();
+      return Response.json([copia]);
+    }}
+  });
+  await expect(sincronizar(cliente,"ana",()=>true,sinal.signal)).rejects.toThrow();
+  expect(saldoHistorico("ana",[t]).pendentes).toBe(1);
+  await sincronizar(cliente,"ana",()=>true);
+  expect(gravacoes).toBe(1);
+  expect(saldoHistorico("ana",[t]).pendentes).toBe(0);
+});
+
+test("interrompe a espera travada e suspende consultas sem conexão",async()=>{
+  vi.useFakeTimers();
+  const rede={onLine:true};
+  vi.stubGlobal("navigator",rede);
+  vi.stubGlobal("document",new EventTarget());
+  vi.stubGlobal("window",Object.assign(new EventTarget(),{setTimeout,clearTimeout}));
+  const sinais:AbortSignal[]=[];
+  const cliente={rpc:()=>({abortSignal:(s:AbortSignal)=>new Promise(resolve=>{
+    sinais.push(s);
+    s.addEventListener("abort",()=>resolve({error:true}));
+  })})} as unknown as Parameters<typeof acompanharDesempenho>[0];
+  const status=vi.fn(),expirar=vi.fn();
+  const parar=acompanharDesempenho(cliente,"ana",()=>false,status,expirar);
+  try{
+    await vi.advanceTimersByTimeAsync(18001);
+    expect(sinais[0].aborted).toBe(true);
+    expect(status).toHaveBeenLastCalledWith(expect.stringContaining("pendente"));
+    rede.onLine=false;window.dispatchEvent(new Event("offline"));
+    await vi.advanceTimersByTimeAsync(60000);
+    expect(sinais).toHaveLength(1);
+    rede.onLine=true;window.dispatchEvent(new Event("online"));
+    expect(sinais).toHaveLength(2);
+    expect(expirar).not.toHaveBeenCalled();
+  }finally{parar();vi.useRealTimers()}
+  expect(sinais[1].aborted).toBe(true);
 });
