@@ -33,6 +33,7 @@ export function contagemVisitante(d:Dados){
 // Identidade em memória. Uma saída seguida de novo login também invalida operações antigas.
 let vinculo:{usuario:string|null}={usuario:null};
 export let versaoConta=0;
+export const contaDoEstudo=()=>vinculo.usuario;
 export function vigiarConta(usuario:string|null=vinculo.usuario){
   const inicio=vinculo;
   return ()=>inicio===vinculo && inicio.usuario===usuario;

@@ -8,6 +8,7 @@ import { abrir, confirmar, cronometrar, estadoItem, formatar, type Estado, type 
 import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
+import {SaldoTreino} from "./sessao/SaldoTreino";
 import {anteciparFigura} from "./sessao/anteciparFigura";
 import {entregaMaisRecente,entregarUmaVez} from "./sessao/entrega";
 import {chaveSessao,vigiarConta} from "./historico";
@@ -216,6 +217,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     <h1 ref={topo} tabIndex={-1}>{esgotado?"Tempo esgotado":"Sessão concluída"}</h1>
     <p>{feitas} de {total} respondidas em {formatar(estado.decorrido)}. {total-feitas} em branco.</p>
     <h2>{avaliadas ? acertos+" de "+avaliadas+" acertos nas questões corrigidas" : "Sem questões pontuadas"}</h2>
+    <SaldoTreino historico={dados.historico}/>
     <p>{feitas-avaliadas} respostas sem nota. {marcadas.length} marcadas para rever.</p>
     {questoes.some(v=>v.prova.ano===2021 && v.prova.tipo==="objetiva") && <p>A correção do TEP 2021 usa a chave provisória do PedCurso.</p>}
     <div className="ped-linha">
@@ -275,6 +277,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
           {!simulado && !corrigir && <button className="ped-principal" disabled={!item.valor?.trim()} onClick={responder}>Confirmar resposta</button>}
           <button className={simulado||corrigir?"ped-principal":""} onClick={avancar}>{pos+1<total?"Próxima":fim?"Resultado":"Concluir"}<ArrowRight/></button>
         </div>
+        <SaldoTreino historico={dados.historico}/>
       </div>
       {lateral && <aside>
         <h2>{feitas} de {total} respondidas</h2>
