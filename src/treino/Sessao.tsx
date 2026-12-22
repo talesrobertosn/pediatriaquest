@@ -18,6 +18,7 @@ const atalhos = [
   ["1 a 5","Selecionar alternativa"], ["Shift + número","Riscar ou restaurar"],
   ["Enter","Confirmar ou avançar"], ["← / →","Questão anterior ou próxima"],
   ["S / D / C","Certeza, dúvida ou chute"], ["F / R","Favoritar ou marcar para rever"],
+  ["A","Anotar na questão"], ["Esc","Fechar a nota e voltar à questão"],
   ["M","Mapa de questões"], ["E","Mostrar ou ocultar temas"], ["L","Leitura do comentário"], ["?","Atalhos"]
 ];
 
@@ -46,6 +47,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const ativo=correndo(pomo.estado);
   const toque = useRef<{x:number;y:number}>();
   const topo = useRef<HTMLHeadingElement>(null);
+  const botaoNotas=useRef<HTMLButtonElement>(null);
   const {pos,itens,fim,pausada,limite} = estado;
   const q = questoes[pos], total=questoes.length;
   const item = itens[q.id] ?? {};
@@ -116,7 +118,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   function subir() {
     window.scrollTo(0,0);
-    requestAnimationFrame(()=>topo.current?.focus({preventScroll:true}));
+    requestAnimationFrame(()=>{
+      if(!document.activeElement?.matches("textarea,input,select,[contenteditable=true]")&&!document.querySelector("dialog[open]")){
+        topo.current?.focus({preventScroll:true});
+      }
+    });
   }
   function ir(n:number) {
     if (n<0 || n>=total) return;
@@ -168,7 +174,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   },[esgotado,fim,pausada]);
   useEffect(()=>{
     function teclado(e:KeyboardEvent) {
-      if (document.querySelector("dialog[open]") || pausada || (fim && !revisando) || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+      if (e.defaultPrevented || e.isComposing || document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]') || pausada || (fim && !revisando) || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
       if ((e.target as HTMLElement)?.closest("textarea,input,select,[contenteditable=true]")) return;
       const k=e.key.toLowerCase();
       const digito=Number(e.code.match(/^(?:Digit|Numpad)(\d)$/)?.[1] ?? k);
@@ -180,6 +186,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         if (corrigir || simulado) avancar(); else responder();
       } else if (k==="arrowright" || k==="n") avancar();
       else if (k==="arrowleft" || k==="p") ir(pos-1);
+      else if (k==="a") {
+        const campo=document.querySelector<HTMLTextAreaElement>(".ped-cartao textarea[data-nota-questao]");
+        if(campo)campo.focus();else botaoNotas.current?.click();
+      }
       else if (k==="m") exibir("Mapa");
       else if (k==="f") favoritar(q.id);
       else if (k==="r") trocar({revisar:!item.revisar});
@@ -258,8 +268,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
           if(!a || e.touches.length || window.getSelection()?.toString()) return;
           if(Math.abs(a.x-b.clientX)>85 && Math.abs(a.y-b.clientY)<40) ir(pos+(a.x>b.clientX?1:-1));
         }}>
-        <Cartao key={q.id} {...{q,item,dados,favoritar,anotar,trocar,escolher,riscar,corrigir,leitura,etiquetas,ordem}}/>
-        {prefs.dicasTeclado&&<small>1 a 5 para selecionar · Shift + número para riscar · ? para ver atalhos</small>}
+        <Cartao botaoNotas={botaoNotas} key={q.id} {...{q,item,dados,favoritar,anotar,trocar,escolher,riscar,corrigir,leitura,etiquetas,ordem}}/>
+        {prefs.dicasTeclado&&<small>1 a 5 para selecionar · Shift + número para riscar · A para anotar · ? para ver atalhos</small>}
         <div className="ped-linha ped-rodar">
           <button disabled={!pos} onClick={()=>ir(pos-1)}><ArrowLeft/>Anterior</button>
           {!simulado && !corrigir && <button className="ped-principal" disabled={!item.valor?.trim()} onClick={responder}>Confirmar resposta</button>}

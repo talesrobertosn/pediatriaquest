@@ -1,18 +1,19 @@
 import { letraExibida, letraGuardada } from "./ordemAlternativas";
 import { usarComentario } from "../comentarios";
 import { Comentario } from "./Comentario";
-import { useRef, useState } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { Bookmark, Check, ExternalLink, Flag, NotebookPen, Scissors, X } from "lucide-react";
 import { Enunciado, Figura } from "./Leitura";
 import { confiancas, pontuar, type Confianca, type Item } from "./motor";
 import type { Questao, SessaoProps } from "../tipos";
 
 type Props = Pick<SessaoProps,"dados"|"anotar"|"favoritar"> & {
+  botaoNotas:RefObject<HTMLButtonElement>;
   ordem:string|null; q:Questao; item:Item; trocar:(parcial:Item)=>void; escolher:(letra:string)=>void; riscar:(letra:string)=>void;
   corrigir:boolean; leitura:boolean; etiquetas:boolean;
 };
 
-export function Cartao({ordem,q,item,trocar,escolher,riscar,corrigir,leitura,etiquetas,dados,anotar,favoritar}:Props) {
+export function Cartao({botaoNotas,ordem,q,item,trocar,escolher,riscar,corrigir,leitura,etiquetas,dados,anotar,favoritar}:Props) {
   const [notas,abrirNotas] = useState(false);
   const favorita = dados.favoritas.includes(q.id);
   const livro = q.prova.tipo==="discursiva";
@@ -34,12 +35,17 @@ export function Cartao({ordem,q,item,trocar,escolher,riscar,corrigir,leitura,eti
       <div className="ped-linha">
         <button title="Favorita (F)" aria-label="Favorita" aria-pressed={favorita} onClick={()=>favoritar(q.id)}><Bookmark fill={favorita?"currentColor":"none"}/></button>
         <button title="Rever nesta sessão (R)" aria-label="Marcar para rever" aria-pressed={!!item.revisar} onClick={()=>trocar({revisar:!item.revisar})}><Flag/></button>
-        <button title="Minhas notas" aria-label="Minhas notas" aria-expanded={notas} data-nota={!!nota} onClick={()=>abrirNotas(!notas)}><NotebookPen/></button>
+        <button ref={botaoNotas} aria-keyshortcuts="A" title="Minhas notas (A)" aria-label="Minhas notas" aria-expanded={notas} data-nota={!!nota} onClick={()=>abrirNotas(!notas)}><NotebookPen/></button>
       </div>
     </div>
     {etiquetas && <p className="ped-tags">{[...new Set([q.area,q.tema,q.subtema].filter(Boolean))].join(" · ")}</p>}
     {notas && <label className="ped-notas">Minhas notas
-      <textarea autoFocus value={nota} rows={4} onChange={e=>anotar(q.id,e.target.value)} placeholder="O que quero lembrar na revisão?" />
+      <textarea autoFocus data-nota-questao="" onKeyDown={e=>{
+        if(e.key!=="Escape"||e.nativeEvent.isComposing)return;
+        e.preventDefault();
+        abrirNotas(false);
+        botaoNotas.current?.focus();
+      }} value={nota} rows={4} onChange={e=>anotar(q.id,e.target.value)} placeholder="O que quero lembrar na revisão?" />
       <small>Armazenadas neste navegador. Não inclua dados pessoais.</small>
     </label>}
     {fonte && <a className="ped-fonte" target="_blank" rel="noreferrer" href={fonte+(q.pagina?"#page="+q.pagina:"")}>
