@@ -54,3 +54,4 @@
 /* No celular, a barra de salvar fica acima do menu de baixo, que é fixo. */
 @media(max-width:40rem){.eq-salvar{bottom:calc(var(--altura-nav-mobile,3.4rem) + env(safe-area-inset-bottom) + .4rem)}
 }
+.eq-historico pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--ped-cartao-2);padding:.6rem;border-radius:8px;max-height:18rem;overflow:auto}

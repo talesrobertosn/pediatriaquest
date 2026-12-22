@@ -7,7 +7,7 @@ const admin='00000000-0000-0000-0000-000000000001',aluno='00000000-0000-0000-000
 await db.exec(`create role authenticated; create role anon; create schema auth; grant usage on schema auth to authenticated,anon;
 create function auth.uid() returns uuid language sql as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 create function auth.jwt() returns jsonb language sql as $$ select jsonb_build_object('session_id',auth.uid()) $$;
-create table auth.users(id uuid primary key,email text,deleted_at timestamptz,banned_until timestamptz,last_sign_in_at timestamptz,is_anonymous boolean,email_confirmed_at timestamptz default now());
+create table auth.users(id uuid primary key,created_at timestamptz default now(),raw_user_meta_data jsonb,email text,deleted_at timestamptz,banned_until timestamptz,last_sign_in_at timestamptz,is_anonymous boolean,email_confirmed_at timestamptz default now());
 create table auth.sessions(id uuid,user_id uuid,created_at timestamptz default now(),not_after timestamptz);
 create schema storage; create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
 create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);
@@ -62,7 +62,45 @@ await a.rejects(gerir('desfazer',item,um.versao),e=>e.code==='P0001')
 const fim=await gerir('desfazer',item,tres.versao)
 a.equal(fim.dados,null);a.equal(fim.historico.length,4);a.equal(fim.historico[0].acao,'desfazer')
 a.deepEqual(await q("edicoes()"),{})
+await como()
+await a.rejects(q("estudo_admin('pessoas')"),negado)
+await como(aluno)
+await a.rejects(q("estudo_admin('dias')"),negado)
+await a.rejects(q("estudo_admin('pessoas')"),negado)
+await a.rejects(q("relatos_admin('listar')"),negado)
+await q("relatar_erro($1,'outro','Teste')",[item])
+const dados={aplicativo:"Ped Questões",versao:1,favoritas:[],notas:{privada:"oculta"},pessoal:{perfil:{nome:"Exemplo"}},
+  historico:[false,true].map(certa=>({id:item,certa,data:1000}))}
+await db.query("insert into public.ped_progresso values(auth.uid(),gen_random_uuid(),$1)",[dados])
+await como(admin)
+const pessoas=await q("estudo_admin('pessoas')")
+a.equal(pessoas.length,2)
+const perfil=pessoas.find(p=>p.id===aluno)
+a.equal(perfil.nome,"Exemplo")
+a.equal(perfil.tentativas,2)
+a.equal(perfil.questoes,1)
+a.equal(perfil.acertos,0)
+a.equal(perfil.certas,1)
+a.ok(!JSON.stringify(perfil).includes("oculta"))
+await db.exec("reset role;update auth.users set last_sign_in_at=now()")
+await como(admin)
+const dias=await q("estudo_admin('dias')")
+a.equal(dias.length,30)
+a.equal(dias.reduce((n,d)=>n+d.acessos,0),2)
+a.equal(dias.reduce((n,d)=>n+d.cadastros,0),2)
+const [relato]=await q("relatos_admin()")
+a.equal(relato.situacao,"aberto")
+for(const estado of ["visto","resolvido","aberto","descartado"]){
+  const [r]=await q("relatos_admin('situacao',$1,$2)",[relato.id,estado])
+  a.equal(r.situacao,estado)
+  await db.exec("reset role")
+  a.equal((await db.query("select fechado is null as aberto from ped_interno.relatos_erro")).rows[0].aberto,["aberto","visto"].includes(estado))
+  await como(admin)
+}
 await db.exec('reset role;delete from auth.sessions')
+await como(admin)
+await a.rejects(q("estudo_admin('pessoas')"),negado)
+console.log("OK pessoas, privacidade, acessos diários, cadastros, relatos e sessão encerrada")
 await como(admin)
 a.equal(await q("sou_admin()"),false);await a.rejects(gerir('listar'),negado)
 console.log('OK leitura pública, escrita só de administrador, conflito de versão, histórico, limites e bucket')

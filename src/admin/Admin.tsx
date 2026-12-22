@@ -1,3 +1,4 @@
+import {Pessoas,Movimento} from "./Estudo";
 import { useEffect, useRef, useState } from "react";
 import { iniciar } from "../treino/PainelConta";
 import type { configurarConta } from "../treino/configConta";
@@ -55,10 +56,10 @@ export default function Admin(){
 }
 
 const partes=[
-  {id:"comando",nome:"Agora",descricao:"Visão geral do Ped Questões",busca:"administração painel"},
-  {id:"usuarios",nome:"Pessoas",descricao:"Cadastros, acessos e cópias na nuvem",busca:"usuários backup contas"},
-  {id:"questoes",nome:"Questões",descricao:"Catálogo de provas e cobertura da correção",busca:"conteúdo estudo TEP discursivas gabaritos"},
-  {id:"notas",nome:"Notas e relatos",descricao:"Notas dos comentários e erros relatados",busca:"avaliação comentário nota faixa prioridade relato erro mensagem"},
+  {id:"comando",nome:"Agora",descricao:"Visão geral do Ped Questões",busca:"administração painel gráfico cadastros acessos"},
+  {id:"usuarios",nome:"Pessoas",descricao:"Cadastros, acessos e cópias na nuvem",busca:"usuários backup contas ficha nome exportar CSV"},
+  {id:"questoes",nome:"Questões",descricao:"Catálogo de provas e cobertura da correção",busca:"histórico edições conteúdo estudo TEP discursivas gabaritos"},
+  {id:"notas",nome:"Notas e relatos",descricao:"Notas dos comentários e erros relatados",busca:"avaliação comentário nota faixa prioridade triagem visto resolvido relato erro mensagem"},
   {id:"simulados",nome:"Simulados",descricao:"Montar simulado do TEP",busca:"sorteio edição mensal prova temas"},
   {id:"aviso",nome:"Avisos",descricao:"Preparar aviso de topo",busca:"comunicação mensagem faixa novidade"}
 ];
@@ -107,8 +108,11 @@ function Painel({dados:d,atualizar}:{dados:Indicadores;atualizar:()=>void}){
             <div className="pa-cards">{itens.map(([titulo,valor,nota])=><article key={titulo}>
               <h3>{titulo}</h3><strong>{numero(valor)}</strong><p>{nota}</p>
             </article>)}</div>
+            <Movimento/>
             <div className="pa-caminhos">{partes.slice(1).map(p=><a key={p.id} href={link(p.id)}>{p.nome}<small>{p.descricao}</small></a>)}</div>
           </>:<>
+            <Pessoas id={detalhe}/>
+            {!detalhe&&<>
             {d.cadastros===0?<p>Ainda não há contas cadastradas.</p>:itens.slice(1).map(([titulo,valor,nota])=>
               <article key={titulo}>
                 <h3>{titulo}</h3>
@@ -117,7 +121,7 @@ function Painel({dados:d,atualizar}:{dados:Indicadores;atualizar:()=>void}){
                 <progress aria-label={titulo} value={valor} max={d.cadastros}/>
                 <p>{numero(valor)} de {numero(d.cadastros)} · {nota}</p>
               </article>)}
-            <p>Os grupos podem se sobrepor. Os totais incluem a equipe.</p>
+            <p>Os grupos podem se sobrepor. Os totais incluem a equipe.</p></>}
           </>}
         </>}
       </div>
