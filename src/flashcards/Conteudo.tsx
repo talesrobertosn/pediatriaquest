@@ -25,6 +25,7 @@ function Figura({ cartao, comLegenda }: { cartao: Cartao; comLegenda: boolean })
 }
 
 export function Frente({ cartao, virado }: { cartao: Cartao; virado: boolean }) {
+  if(!cartao.fonte)return <div className="fl-frente fl-pessoal">{cartao.frente}</div>;
   return <div className="fl-frente">
     <TextoEditorial texto={cartao.frente} />
     {cartao.figura?.lado === "frente" && <Figura cartao={cartao} comLegenda={virado} />}
@@ -32,6 +33,7 @@ export function Frente({ cartao, virado }: { cartao: Cartao; virado: boolean }) 
 }
 
 export function Verso({ cartao, subtema }: { cartao: Cartao; subtema: string }) {
+  if(!cartao.fonte)return <div className="fl-verso fl-pessoal">{cartao.verso}</div>;
   return <div className="fl-verso">
     <TextoEditorial texto={cartao.verso} />
     {cartao.figura && cartao.figura.lado !== "frente" && <Figura cartao={cartao} comLegenda />}

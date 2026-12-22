@@ -4,7 +4,7 @@ import {chaveDoDia,diasEntre} from "../util/dia";
 import {NOTAS,prazo,type Nota} from "./agenda";
 import {carregarBaralho,useCarga} from "./baralhos";
 import {Frente,Verso} from "./Conteudo";
-import {contar,montarFila,noRecorte,proximaData,proximo} from "./fila";
+import {deAmanha,contar,montarFila,noRecorte,proximaData,proximo} from "./fila";
 import {desfazerResposta,lerProgresso,marcarCartao,responderCartao,useProgresso,type Ficha} from "./progresso";
 import type {ItemIndice} from "./tipos";
 
@@ -16,7 +16,7 @@ export function quando(ms: number, agora = Date.now()) {
 }
 
 /** A tela de estudo. A fila sai sempre do que está gravado: fechar no meio e voltar continua do mesmo ponto. */
-export function Estudo({ baralhos, caminho, titulo }: { baralhos: ItemIndice[]; caminho: string; titulo: string }) {
+export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar?:boolean; baralhos: ItemIndice[]; caminho: string; titulo: string }) {
   const progresso = useProgresso();
   const donos = useMemo(() => {
     const m = new Map<string, ItemIndice>();
@@ -24,7 +24,13 @@ export function Estudo({ baralhos, caminho, titulo }: { baralhos: ItemIndice[]; 
     return m;
   }, [baralhos, caminho]);
   const ids = useMemo(() => [...donos.keys()], [donos]);
-  const escolher = useCallback(() => { const p = lerProgresso(); return proximo(montarFila(ids, p), p); }, [ids]);
+  const [amanha]=useState(()=>adiantar?deAmanha(ids,progresso):[]);
+  const montar=useCallback((p:typeof progresso,agora=Date.now())=>{
+    if(!adiantar)return montarFila(ids,p,agora);
+    const lote=amanha.filter(id=>donos.has(id));
+    return montarFila(lote,p,agora,undefined,true);
+  },[adiantar,ids,amanha,donos]);
+  const escolher = useCallback(() => { const p = lerProgresso(); return proximo(montar(p), p); }, [montar]);
   const [atual, fixar] = useState<string | null>(escolher);
   const [virado, virar] = useState(false);
   const [passos, anotar] = useState<Passo[]>([]);
@@ -35,12 +41,12 @@ export function Estudo({ baralhos, caminho, titulo }: { baralhos: ItemIndice[]; 
   const mesa = useRef<HTMLElement>(null);
 
   const agora = Date.now();
-  const fila = montarFila(ids, progresso, agora);
+  const fila = montar(progresso, agora);
   const conta = contar(fila);
   const ficha = atual ? progresso.cartoes[atual] : undefined;
   const dono = atual ? donos.get(atual) : undefined;
-  const baralho = useCarga(dono?.caminho ?? "", () => dono ? carregarBaralho(dono.caminho) : Promise.resolve(null));
-  const cartao = baralho.valor?.cartoes.find(c => c.id === atual);
+  const baralho = useCarga(dono?.caminho ?? "", () => dono && !dono.pessoais ? carregarBaralho(dono.caminho) : Promise.resolve(null));
+  const cartao = dono?.pessoais?.find(c=>c.id===atual) ?? baralho.valor?.cartoes.find(c => c.id === atual);
   const tipo = !ficha?.r ? "novos" : ficha.r.c ? "revisar" : "aprender";
 
   // O cartão na tela fica até ser respondido. Se outra aba ou outro aparelho já o respondeu, passa para o próximo.
@@ -122,7 +128,7 @@ export function Estudo({ baralhos, caminho, titulo }: { baralhos: ItemIndice[]; 
     {avisos}
     <article className="fl-cartao" ref={mesa} tabIndex={-1} aria-label={virado ? "Cartão com a resposta" : "Cartão, só a pergunta"} aria-busy={!cartao}>
       <div className="fl-cartao__topo">
-        <span>{dono?.subtema}</span>
+        <span>{dono?.pessoais&&"Meu · "}{dono?.subtema}</span>
         <span className="fl-cartao__acoes">
           <button type="button" className="fl-acao" aria-pressed={!!ficha?.marcado} onClick={marcar} title="Marcar para achar depois (M)" aria-keyshortcuts="M"><Flag size={16} fill={ficha?.marcado ? "currentColor" : "none"} aria-hidden="true" /><span>{ficha?.marcado ? "Marcado" : "Marcar"}</span></button>
           <button type="button" className="fl-acao" onClick={suspender} title="Tirar este cartão da fila"><EyeOff size={16} aria-hidden="true" /><span>Suspender</span></button>

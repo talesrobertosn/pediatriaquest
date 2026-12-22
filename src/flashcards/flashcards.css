@@ -1,5 +1,5 @@
 /* Flashcards: um cartão de papel, a resposta embaixo e quatro botões. Sem jogo, sem personagem durante o estudo. */
-.fl { --fl-novo: #2563A8; --fl-aprender: #B23A2E; --fl-revisar: var(--ped-marca-forte); display: grid; gap: 18px; max-width: 860px; margin: 0 auto; font-family: var(--fonte-texto); }
+.fl { --fl-novo: #2563A8; --fl-aprender: #B23A2E; --fl-revisar: var(--ped-marca-forte); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 860px; margin: 0 auto; font-family: var(--fonte-texto); }
 :root[data-tema="escuro"] .fl { --fl-novo: #9CC7FF; --fl-aprender: #FFA79B; }
 .fl :is(p, ul, dl, dd) { margin: 0; }
 .fl ul { padding: 0; list-style: none; }
@@ -114,7 +114,7 @@
 .fl-fim__acoes { margin-top: 6px !important; }
 
 /* Todos os cartões */
-.fl-filtros select { flex: 0 1 auto; max-width: 100%; min-height: 46px; padding: 0 10px; border: 1px solid var(--ped-traco); border-radius: 12px; background: var(--ped-cartao); font-size: 16px; }
+.fl-filtros select { min-width: 0; flex: 0 1 auto; max-width: 100%; min-height: 46px; padding: 0 10px; border: 1px solid var(--ped-traco); border-radius: 12px; background: var(--ped-cartao); font-size: 16px; }
 .fl-total { font-size: 14px; color: var(--ped-texto-2); }
 .fl-lista { border-top: 1px solid var(--ped-traco); }
 .fl-lista > li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--ped-traco); }
@@ -149,3 +149,17 @@
   .fl-filtros > * { flex: 1 1 100%; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { .fl *, .fl-seta { transition: none; } .fl-notas button:active, .fl-mostrar:active:not(:disabled) { transform: none; } }
+
+.fl-dias {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.fl-dias li {display:grid;gap:5px;text-align:center;border:1px solid var(--ped-traco);border-radius:14px;padding:12px 0;background:var(--ped-cartao);font-size:14px}
+.fl-dias li[aria-current] {background:var(--ped-marca-veu);border-color:var(--ped-marca-forte)}
+.fl-dias b {font-size:22px;color:var(--ped-marca-forte)}
+.fl :is(.fl-barra h1,.fl-cartao__topo,.fl-baralhos a,.fl-lista,.fl-pessoal){overflow-wrap:anywhere}
+.fl-pessoal {white-space:pre-wrap}
+.fl .fl-acao,.fl .fl-link {min-height:44px}
+.fl-atalhos {display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+@media(max-width:660px){
+  .fl-dias {grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+  .fl-dias li {grid-column:span 3;font-size:13px;padding:8px 0}
+  .fl-dias li:is(:nth-child(7n+5),:nth-child(7n+6),:nth-child(7n+7)) {grid-column:span 4}
+}

@@ -1,3 +1,4 @@
+import {Editor as EditorCartao} from "../flashcards/Editor";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import {idDeLeitura,urlLongo} from "./dados";
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
@@ -74,6 +75,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const [foco,focar]=useState(false);
   const [cheia,definirCheia]=useState(false);
   const [pos,definirPos]=useState({bloco:"",pct:0,pagina:0,paginas:1});
+  const [trechoCartao,usarTrecho]=useState("");
   const [selecao,selecionar]=useState<{ancora:Marca["ancora"];x:number;y:number;abaixo:boolean}|null>(null);
   const [cartao,abrirCartao]=useState<{id:string;x:number;y:number}|null>(null);
   const [aviso,avisar]=useState<Aviso|null>(null);
@@ -295,7 +297,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
       const r=s.getRangeAt(0).getBoundingClientRect();
       const toque=matchMedia("(pointer: coarse)").matches;
       const abaixo=toque||r.top<130;
-      selecionar({ancora,x:Math.max(150,Math.min(window.innerWidth-150,r.left+r.width/2)),y:abaixo?Math.min(window.innerHeight-70,r.bottom+(toque?34:10)):r.top-10,abaixo});
+      selecionar({ancora,x:Math.max(0,Math.min(window.innerWidth,r.left+r.width/2)),y:abaixo?Math.min(window.innerHeight-70,r.bottom+(toque?34:10)):r.top-10,abaixo});
     };
     const mudou=()=>{window.clearTimeout(t);t=window.setTimeout(ler,220)};
     document.addEventListener("selectionchange",mudou);
@@ -359,7 +361,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const telaCheia=()=>{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else raiz.current?.requestFullscreen?.().catch(()=>{})};
   const teclas=useRef((_:KeyboardEvent)=>{});
   teclas.current=e=>{
-    if(guia||portao)return;
+    if(guia||portao||trechoCartao)return;
     const alvo=e.target as HTMLElement|null;
     const emCampo=!!alvo&&(/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)||alvo.isContentEditable);
     if(e.key==="Escape"){
@@ -578,12 +580,17 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
       </div>
     </aside>}
 
-    {selecao&&!cartao&&<div className={"lr-menu"+(selecao.abaixo?" lr-menu--abaixo":"")} style={{left:selecao.x,top:selecao.y}} role="toolbar" aria-label="Destacar o trecho selecionado" onPointerDown={e=>e.preventDefault()} onMouseDown={e=>e.preventDefault()}>
+    {selecao&&!cartao&&<div className={"lr-menu"+(selecao.abaixo?" lr-menu--abaixo":"")} style={{left:"clamp(min(180px, 50vw), "+selecao.x+"px, max(50vw, 100vw - 180px))",top:selecao.y}} role="toolbar" aria-label="Destacar o trecho selecionado" onPointerDown={e=>e.preventDefault()} onMouseDown={e=>e.preventDefault()}>
       {cores.map(c=><button key={c} type="button" className="lr-ponto" data-cor={c} aria-label={"Destacar em "+NOME_COR[c].toLowerCase()} title={NOME_COR[c]} onClick={()=>criar(c,false)}/>)}
       <span className="lr-menu__fio"/>
       <button type="button" className="lr-menu__nota" onClick={()=>criar(ultimaCor.current,true)}><PencilLine size={16}/> Nota</button>
+      <button type="button" className="lr-menu__nota" aria-label="Criar cartão do trecho" onClick={()=>{
+        usarTrecho(selecao.ancora.trechos.map(t=>t.exato).join("\n").trim());
+        window.getSelection()?.removeAllRanges();selecionar(null);
+      }}>Cartão</button>
     </div>}
 
+    {trechoCartao&&<EditorCartao inicial={{assunto:livro.titulo,frente:"",verso:trechoCartao}} fechar={()=>usarTrecho("")}/>}
     {marcaAberta&&cartao&&<CartaoMarca marca={marcaAberta} x={cartao.x} y={cartao.y} mudar={m=>mudar(marcaAberta.id,m)} remover={()=>remover(marcaAberta.id)} fechar={()=>abrirCartao(null)}/>}
 
     {aviso&&<div className="lr-aviso" role="status">

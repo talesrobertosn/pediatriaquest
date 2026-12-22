@@ -1,3 +1,4 @@
+import { Aplicativo } from "./componentes/Aplicativo";
 import {atualizarPagina} from "./sitePublico";
 import { lazy, Suspense, useEffect } from "react";
 const AvisoSite=lazy(()=>import("./admin/AvisoSite"));
@@ -70,6 +71,7 @@ export const App = () => {
       <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
       <Cabecalho atual={["sessao","questao"].includes(rota[0])?"treinar":rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
+      {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","simulado-nacional","conta","calculadoras","treinar","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}

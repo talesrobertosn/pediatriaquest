@@ -9,7 +9,7 @@ export function validarPacote(p:Pacote){
   if(!p||!/^([a-f0-9]{12})$/.test(p.versao)||!Array.isArray(p.arquivos))throw Error();
   const nomes=new Set<string>();
   for(const a of p.arquivos){
-    if(typeof a.nome!=="string"||!/^(?:index\.html|treino\.json|biblioteca-tep\.json|gigi[\w-]*\.png|assets\/[\w.-]+\.(?:js|css|webp|woff2)|figuras\/[\w-]+\/[\w-][\w.-]*\.jpeg|provas\/(?:catalogo|temas)\.json|provas\/figuras\/[\w-]+\.png|provas\/comentarios\/[\w-]+\.json)$/.test(a.nome)||
+    if(typeof a.nome!=="string"||!/^(?:index\.html|vacinas\/calendario\.json|treino\.json|biblioteca-tep\.json|gigi[\w-]*\.png|assets\/[\w.-]+\.(?:js|css|webp|woff2)|figuras\/[\w-]+\/[\w-][\w.-]*\.jpeg|provas\/(?:catalogo|temas)\.json|provas\/figuras\/[\w-]+\.png|provas\/comentarios\/[\w-]+\.json)$/.test(a.nome)||
       !Number.isSafeInteger(a.bytes)||a.bytes<1||!/^sha256-[A-Za-z0-9+/]{43}=$/.test(a.integridade)||nomes.has(a.nome))throw Error();
     nomes.add(a.nome);
   }
@@ -136,6 +136,5 @@ async function remover(){
   if(!atual)return;
   await caches.delete(atual.cache);
   await caches.delete(prefixo());
-  const registro=await navigator.serviceWorker.getRegistration(base());
-  if(registro?.scope===base()&&registro.active?.scriptURL===base()+"ped-offline.js")await registro.unregister();
+  // O aplicativo continua usando o mesmo serviço mesmo sem o pacote completo.
 }

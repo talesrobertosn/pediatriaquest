@@ -7,7 +7,7 @@ import react from "@vitejs/plugin-react";
 import { configurarConta } from "./src/treino/configConta.ts";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { createHash } from "node:crypto";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync } from "node:fs";
 
 // O motor filtra por texto e por tema. Um único pedido evita baixar dezenas de cadernos em sequência.
 function acervo():Plugin {
@@ -53,6 +53,32 @@ function acervo():Plugin {
   };
 }
 
+// Incluir só a entrada e a página inicial com suas importações estáticas.
+// As outras telas, artes e leituras são guardadas conforme o uso.
+function aplicativo():Plugin {
+  return {
+    name:"aplicativo-ped",apply:"build",enforce:"post",
+    writeBundle(opcoes,bundle){
+      const arquivos=new Set(["index.html","manifest.webmanifest","gigi.png","gigi-q-192.png","gigi-q-512.png"]);
+      function incluir(nome:string){
+        const parte=bundle[nome];
+        if(!parte||parte.type!=="chunk"||arquivos.has(nome))return;
+        arquivos.add(nome);
+        for(const css of parte.viteMetadata?.importedCss??[])arquivos.add(css);
+        parte.imports.forEach(incluir);
+      }
+      for(const parte of Object.values(bundle)){
+        if(parte.type==="chunk"&&(parte.isEntry||parte.name==="Inicio"))incluir(parte.fileName);
+      }
+      const codigo=readFileSync("public/ped-offline.js","utf8");
+      const hash=createHash("sha256").update(codigo);
+      for(const nome of arquivos)hash.update(readFileSync(opcoes.dir+"/"+nome));
+      const dados={versao:hash.digest("hex").slice(0,16),arquivos:[...arquivos]};
+      writeFileSync(opcoes.dir+"/ped-offline.js","self.inicialPed="+JSON.stringify(dados)+";\n"+codigo);
+    }
+  };
+}
+
 export default defineConfig(({mode}) => {
   const ler=(nome:string)=>JSON.parse(readFileSync("public/"+nome+".json","utf8"));
   const temas=ler("provas/temas");
@@ -72,7 +98,7 @@ export default defineConfig(({mode}) => {
     __LIVROS_PED__: JSON.stringify(livros)
   },
   base: new URL(site).pathname,
-  plugins: [react(),acervo(),blog(site,livros),bibliotecaLocal()],
+  plugins: [react(),acervo(),blog(site,livros),aplicativo(),bibliotecaLocal()],
   build: { outDir: "dist", sourcemap: false }
   };
 });

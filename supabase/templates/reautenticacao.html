@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Seu código de verificação do Ped Questões</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .fundo { background-color:#241d27 !important;color:#fff8ee !important }
+      .carta { background-color:#382d39 !important;border-color:#695769 !important }
+      .link { color:#85e6d8 !important }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff" class="fundo">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">Volte à tela em que fez o pedido para digitar o código.</div>
+  <table class="fundo" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;color:#3B2A3A;font-family:Arial,Helvetica,sans-serif">
+    <tr><td align="center" style="padding:24px 12px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;max-width:560px;color:inherit">
+        <tr><td class="carta" style="border:1px solid #ecdcd4;border-radius:18px;background-color:#ffffff">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="18%" style="border-radius:18px 0 0 0;background-color:#FFD24D;height:8px;line-height:8px;font-size:1px">&nbsp;</td>
+              <td width="46%" style="background-color:#2BB3A3;height:8px"></td>
+              <td width="18%" style="background-color:#FF9F7A;height:8px"></td>
+              <td width="18%" style="border-radius:0 18px 0 0;background-color:#FFB3A0;height:8px"></td>
+            </tr>
+          </table>
+          <div style="padding:26px 22px 22px;font-size:16px;line-height:25px">
+            <h1 style="margin:0 0 14px;font-size:25px;line-height:31px">Confirme sua identidade</h1>
+            <p style="margin:0">Para concluir a alteração na sua conta, digite este código na tela em que fez o pedido. Não compartilhe o código com ninguém.</p>
+            <p style="font:bold 28px/36px monospace;letter-spacing:3px;text-align:center;margin:16px 0">{{ .Token }}</p><p style="margin:0;font-size:14px">O botão abre o site e não confirma a alteração.</p>
+            <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:22px auto">
+              <tr><td align="center" bgcolor="#2BB3A3" style="border-radius:12px">
+                <a href="{{ .SiteURL }}" style="display:inline-block;background-color:#2BB3A3;color:#3B2A3A;font-weight:bold;text-decoration:none;padding:13px 20px;border-radius:12px">Abrir o Ped Questões</a>
+              </td></tr>
+            </table>
+            <p style="margin:0 0 6px;clear:both;font-size:14px;line-height:21px">Se o botão não funcionar, copie e cole este endereço no navegador.</p>
+            <p style="margin:0;font-size:13px;line-height:20px;word-break:break-all;overflow-wrap:anywhere">
+              <a class="link" href="{{ .SiteURL }}" style="color:#09675e;text-decoration:underline;word-break:break-all">{{ .SiteURL }}</a>
+            </p>
+            <p style="margin:22px 0 12px;border-top:1px solid #FFB3A0;padding-top:18px;text-align:center;font-size:15px;line-height:22px">A Gigi marcou a página enquanto você cuida da conta.</p>
+            <div align="center"><img src="https://pedquestoes.com.br/email/marca.png" width="216" height="72" alt="Ped Questões" style="display:block;max-width:100%;height:auto;background-color:#FFF8EE;border-radius:14px;color:#3B2A3A"></div>
+          </div>
+        </td></tr>
+        <tr><td style="padding:16px 14px;font-size:13px;line-height:20px;overflow-wrap:anywhere;word-break:break-word">Você recebeu esta mensagem em {{ .Email }} porque uma alteração na conta exigiu uma nova verificação no Ped Questões. Se não reconhece o pedido, pode ignorar esta mensagem.</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
