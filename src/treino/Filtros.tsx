@@ -1,4 +1,4 @@
-import {useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
+import {useDeferredValue, useEffect, useMemo, useState, type ReactNode} from "react";
 import {ArrowRight, BookOpen, CalendarCheck, CalendarDays, ChartNoAxesColumn, Check, Clock, History, Pencil, RefreshCcw, RotateCcw, Search,
   SlidersHorizontal, Sparkles, Star, Target, Timer, Trash2, X, Zap, type LucideIcon} from "lucide-react";
 import {Passeio} from "../componentes/Passeio";
@@ -110,7 +110,6 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   },[base]);
 
   const [semente,sortear]=useState(Date.now);
-  const [painel,abrirPainel]=useState<"prova"|"assunto"|"situacao"|"mais">("prova");
   const [gaveta,abrirGaveta]=useState(false);
   const [rascunhoQtd,rascunharQtd]=useState<string|null>(null);
 
@@ -254,35 +253,30 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     {desfazer && <p className="tn-desfazer" role="status">{desfazer.texto} <button type="button" onClick={()=>{desfazer.voltar();definirDesfazer(null)}}>Desfazer</button></p>}
     {aviso && <p className="tn-nota" role="status">{aviso}</p>}
   </>;
-  const previa=ids.length>0 && <details className="tn-previa">
-    <summary>Prévia da sessão</summary>
-    {f.ordem==="mista" && <button type="button" className="tn-fantasma" onClick={()=>sortear(Date.now())}><RefreshCcw size={15} aria-hidden="true"/> Sortear de novo</button>}
+  const previa=ids.length>0 && <section className="tn-previa" aria-labelledby={"tn-previa-titulo"}>
+    <header>
+      <h3 id="tn-previa-titulo">Prévia da sessão</h3>
+      {f.ordem==="mista" && <button type="button" className="tn-fantasma" onClick={()=>sortear(Date.now())}><RefreshCcw size={15} aria-hidden="true"/> Sortear de novo</button>}
+    </header>
     <ol>{ids.slice(0,20).map(id=>{const q=mapa.get(id)!;return <li key={id}>{q.prova.nome} · nº {q.numero}</li>})}</ol>
     {ids.length>20 && <p className="tn-nota">Mais {qtd(ids.length-20)} {questoesDe(ids.length-20)}</p>}
-  </details>;
+  </section>;
 
   const sugestoes=total===0&&!pendente?recuperar(base,f):[];
   const situacoes=chaves(estados).filter(k=>!livres||SITUACOES_LIVRES.includes(k));
   const nAvancados=avancados(f);
-  const abas=[
-    {id:"prova" as const,rotulo:"Prova",n:0},
-    {id:"assunto" as const,rotulo:"Assunto",n:selecionados+Number(!!f.busca.trim())},
-    {id:"situacao" as const,rotulo:"Situação",n:Number(!!f.dificuldade)},
-    {id:"mais" as const,rotulo:"Filtros",n:nAvancados-Number(!!f.dificuldade)}
-  ];
-  const cabecaAbas=useRef<HTMLDivElement>(null);
-  function avancar(){
-    abrirPainel(painel==="prova"?"assunto":painel==="assunto"?"situacao":"mais");
-    requestAnimationFrame(()=>{
-      cabecaAbas.current?.querySelector<HTMLElement>("[aria-selected=true]")?.focus({preventScroll:true});
-      cabecaAbas.current?.scrollIntoView({block:"start"});
-    });
-  }
-  const bloco=(id:typeof painel,titulo:string,texto:ReactNode,filhos:ReactNode)=>
-    <section className="tn-bloco" id={"tn-painel-"+id} role="tabpanel" aria-labelledby={"tn-aba-"+id} hidden={painel!==id}>
-      <header className="tn-bloco__cabeca"><h3>{titulo}</h3><p>{texto}</p></header>
+  const nMais=nAvancados-Number(!!f.dificuldade)+Number(!!f.busca.trim());
+  // Tudo aberto, uma seção embaixo da outra: título, o que está valendo agora e o conteúdo.
+  const bloco=(id:string,titulo:string,conta:ReactNode,texto:ReactNode,filhos:ReactNode)=>
+    <section className="tn-bloco" id={"tn-"+id} aria-labelledby={"tn-"+id+"-titulo"}>
+      <header className="tn-bloco__cabeca">
+        <h3 id={"tn-"+id+"-titulo"}>{titulo}</h3>
+        <span className="tn-bloco__n tn-num">{conta}</span>
+        <p>{texto}</p>
+      </header>
       {filhos}
     </section>;
+  const nDoTipo=porTipo.find(t=>t.tipo===f.tipo)?.n??0;
 
   const vistas=recentes.slice(0,4);
 
@@ -348,19 +342,6 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     <div className="tn-grade">
       <div className="tn-montagem" role="region" aria-labelledby="tn-montagem-titulo">
         <h2 className="so-leitor" id="tn-montagem-titulo">Personalizar sessão</h2>
-        <div className="tn-abas" role="tablist" aria-label="Configurar sessão" ref={cabecaAbas}
-          onKeyDown={e=>{
-            const i=abas.findIndex(a=>a.id===painel), passo=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
-            if(!passo) return;
-            e.preventDefault();
-            abrirPainel(abas[(i+passo+abas.length)%abas.length].id);
-            requestAnimationFrame(()=>cabecaAbas.current?.querySelector<HTMLElement>("[aria-selected=true]")?.focus());
-          }}>
-          {abas.map((a,i)=><button key={a.id} type="button" role="tab" id={"tn-aba-"+a.id} aria-controls={"tn-painel-"+a.id} aria-selected={a.id===painel} tabIndex={a.id===painel?0:-1} onClick={()=>abrirPainel(a.id)}>
-            <b aria-hidden="true">{i+1}</b><span>{a.rotulo}{a.n?" ("+a.n+")":""}</span>
-          </button>)}
-        </div>
-
         {total===0&&!pendente && <div className="tn-estado" role="status">
           <Personagem quem={guia} movimento="pensando" tamanho={96} quieto/>
           <div>
@@ -374,7 +355,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           </div>
         </div>}
 
-        {bloco("prova","De qual prova vêm as questões?","Ao trocar de prova, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
+        {bloco("prova","Prova",<>{qtd(nDoTipo)} {questoesDe(nDoTipo)}</>,"De qual prova vêm as questões. Ao trocar, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
           <div className="tn-provas" role="radiogroup" aria-label="Prova">
             {porTipo.map(t=><button key={t.tipo} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo}
               onClick={()=>{if(t.tipo!==f.tipo) aplicar({...padraoDoTipo(t.tipo),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
@@ -388,22 +369,15 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           {livres && <p className="tn-aviso">Nas discursivas você escreve a resposta e compara com o padrão. Não há correção automática.</p>}
         </>)}
 
-        {bloco("assunto","Assunto",selecionados?selecionados+(selecionados===1?" escolhido":" escolhidos")+": a sessão sai só daí. Toque de novo para desmarcar.":"Sem marcar nenhum, entram todas as áreas. Abra uma área para escolher assuntos.",<>
-          <div className="tn-busca-texto">
-            <label className="tn-busca-texto__rotulo" htmlFor="busca-acervo">{f.tipo==="externa"?"Buscar nos cadernos":"Buscar no texto das questões"} <small>filtra a sessão pelas palavras</small></label>
-            <div className="tn-busca">
-              <Search size={18} aria-hidden="true"/>
-              <input id="busca-acervo" className="tn-entrada" type="search" autoComplete="off" placeholder={f.tipo==="externa"?"Instituição, ano ou especialidade":"Ex.: bronquiolite, Kawasaki, 2019"} value={digitada} onChange={e=>digitar(e.target.value)}/>
-              {digitada && <button type="button" className="tn-busca__limpar" onClick={()=>digitar("")} aria-label="Limpar as palavras do texto"><X size={16}/></button>}
-            </div>
-          </div>
+        {bloco("assuntos","Assuntos",selecionados?selecionados+(selecionados===1?" marcado":" marcados"):"Todos os assuntos",
+          selecionados?"A sessão sai só do que está marcado. Toque de novo para desmarcar.":"Sem marcar nenhum, entram todas as áreas. Marque a área inteira ou só os assuntos que quiser.",<>
           {temClassificacao
             ?<SeletorArvore arvore={arvore} marcados={f.temas} porArea={contagem.porArea} porAssunto={contagem.porAssunto} aoMudar={temas=>atualizar({temas})}/>
-            :<p className="tn-aviso">Estas questões ainda não foram separadas por área. Use a busca acima ou as edições, na aba Filtros.</p>}
+            :<p className="tn-aviso">Estas questões ainda não foram separadas por área. Use a busca no texto ou as edições, em Mais filtros.</p>}
           {f.tipo==="objetiva" && <a className="tn-incidencia" href="#/temas"><ChartNoAxesColumn size={16} aria-hidden="true"/><span>Não sabe por onde começar? <b>Veja os temas que mais caem</b></span></a>}
         </>)}
 
-        {bloco("situacao","Situação das questões",DESCRICAO_SITUACAO[f.estado],<>
+        {bloco("situacao","Situação",<>{qtd(contagem.porEstado[f.estado])} {questoesDe(contagem.porEstado[f.estado])}</>,DESCRICAO_SITUACAO[f.estado],<>
           <div className="tn-pilulas" role="group" aria-label="Situação da questão">
             {situacoes.map(k=><button key={k} type="button" className="tn-pilula" aria-pressed={f.estado===k}
               disabled={k!=="todas"&&k!==f.estado&&!contagem.porEstado[k]} onClick={()=>atualizar({estado:k})}>
@@ -415,18 +389,20 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             {f.estado==="revisarHoje" && <a href="#/revisao">Ajustar o ritmo da revisão</a>}
             {f.estado==="erradas" && <a href="#/erros">Abrir o caderno de erros</a>}
           </p>}
-          {!livres && <div className="tn-subgrupo" role="group" aria-labelledby="tn-dif-titulo">
-            <p className="tn-subgrupo__titulo" id="tn-dif-titulo"><Sparkles size={16} aria-hidden="true"/> Dificuldade para você <small>pela sua última resposta{f.estado==="novas"?". Escolher uma troca a situação para Todas":""}</small></p>
-            <div className="tn-pilulas">
-              {DIFICULDADES.map(([id,nome])=><button key={id} type="button" className="tn-pilula" aria-pressed={f.dificuldade===id}
-                disabled={f.dificuldade!==id&&!porDificuldade[id]} onClick={()=>atualizar(f.dificuldade===id?{dificuldade:""}:{dificuldade:id,...(f.estado==="novas"?{estado:"todas" as const}:{})})}>
-                {nome}<span className="tn-num">{qtd(porDificuldade[id])}</span>
-              </button>)}
-            </div>
-          </div>}
         </>)}
 
-        {bloco("mais","Mais filtros",nAvancados?nAvancados+(nAvancados===1?" ativo":" ativos")+". Edição, opções e ordem das questões.":"Opcional. Edição, opções e ordem das questões.",<>
+        {!livres && bloco("dificuldade","Dificuldade",f.dificuldade?<>{qtd(porDificuldade[f.dificuldade])} {questoesDe(porDificuldade[f.dificuldade])}</>:"Qualquer uma",
+          "Para você, pela sua última resposta em cada questão."+(f.estado==="novas"?" Escolher uma troca a situação para Todas.":" Toque de novo para tirar."),<>
+          <div className="tn-pilulas" role="group" aria-label="Dificuldade para você">
+            {DIFICULDADES.map(([id,nome])=><button key={id} type="button" className="tn-pilula" aria-pressed={f.dificuldade===id}
+              disabled={f.dificuldade!==id&&!porDificuldade[id]} onClick={()=>atualizar(f.dificuldade===id?{dificuldade:""}:{dificuldade:id,...(f.estado==="novas"?{estado:"todas" as const}:{})})}>
+              {nome}<span className="tn-num">{qtd(porDificuldade[id])}</span>
+            </button>)}
+          </div>
+          {!respondidas && <p className="tn-nota">Aparece aqui depois das suas primeiras respostas.</p>}
+        </>)}
+
+        {bloco("mais","Mais filtros",nMais?nMais+(nMais===1?" ativo":" ativos"):"Nenhum ativo","Opcional. Edição, opções, ordem das questões e busca no texto.",<>
           <div className="tn-grupo">
             <span className="tn-grupo__rotulo" id="tn-edicoes">{f.tipo==="externa"?"Caderno":"Edição"}</span>
             <div className={"tn-pilulas"+(f.tipo==="externa"?" tn-pilulas--longas":"")} role="group" aria-labelledby="tn-edicoes">
@@ -443,8 +419,10 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             <div className="tn-opcoes">
               {!livres && <label className="tn-caixa"><input type="checkbox" checked={f.chave} onChange={e=>atualizar({chave:e.target.checked})}/>
                 <span>Só questões com gabarito{f.tipo==="objetiva" && <small>Desmarque para incluir as edições de 2021, 2023 e 2024 que ainda estão sem nota.</small>}</span></label>}
-              {temImagem && <label className="tn-caixa"><input type="checkbox" checked={f.imagem} onChange={e=>atualizar({imagem:e.target.checked})}/><span>Só questões com imagem no enunciado</span></label>}
-              {temComentario && <label className="tn-caixa"><input type="checkbox" checked={!!f.comentario} onChange={e=>atualizar({comentario:e.target.checked})}/><span>Só questões com comentário</span></label>}
+              <label className={"tn-caixa"+(temImagem?"":" tn-caixa--parada")}><input type="checkbox" checked={f.imagem} disabled={!temImagem&&!f.imagem} onChange={e=>atualizar({imagem:e.target.checked})}/>
+                <span>Só questões com imagem no enunciado{!temImagem && <small>Nenhuma questão desta prova tem imagem.</small>}</span></label>
+              <label className={"tn-caixa"+(temComentario?"":" tn-caixa--parada")}><input type="checkbox" checked={!!f.comentario} disabled={!temComentario&&!f.comentario} onChange={e=>atualizar({comentario:e.target.checked})}/>
+                <span>Só questões com comentário{!temComentario && <small>Ainda não há questões comentadas nesta prova.</small>}</span></label>
             </div>
           </div>
           <div className="tn-grupo">
@@ -453,11 +431,15 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
               {chaves(ordens).map(o=><button key={o} type="button" role="radio" className="tn-segmento" aria-checked={f.ordem===o} onClick={()=>atualizar({ordem:o})}>{ordens[o]}</button>)}
             </div>
           </div>
+          <div className="tn-grupo tn-busca-texto">
+            <label className="tn-grupo__rotulo" htmlFor="busca-acervo">{f.tipo==="externa"?"Buscar nos cadernos":"Buscar no texto das questões"} <small>filtra a sessão pelas palavras</small></label>
+            <div className="tn-busca">
+              <Search size={18} aria-hidden="true"/>
+              <input id="busca-acervo" className="tn-entrada" type="search" autoComplete="off" placeholder={f.tipo==="externa"?"Instituição, ano ou especialidade":"Ex.: bronquiolite, Kawasaki, 2019"} value={digitada} onChange={e=>digitar(e.target.value)}/>
+              {digitada && <button type="button" className="tn-busca__limpar" onClick={()=>digitar("")} aria-label="Limpar as palavras do texto"><X size={16}/></button>}
+            </div>
+          </div>
         </>)}
-
-        {painel!=="mais" && <div className="tn-avanco">
-          <button type="button" className="tn-botao tn-botao--veu" onClick={avancar}>{painel==="prova"?"Escolher assuntos":painel==="assunto"?"Filtrar por situação":"Ver mais filtros"} <ArrowRight size={16} aria-hidden="true"/></button>
-        </div>}
       </div>
 
       <aside className="tn-resumo" id="tn-resumo" aria-labelledby="tn-resumo-titulo">
