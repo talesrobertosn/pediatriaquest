@@ -30,6 +30,7 @@ test("confere a mesma versão e soma apenas o que falta ou mudou",async()=>{
 
 test("as figuras editoriais do pacote ficam na pasta de uma área",()=>{
   const com=(nome:string)=>validarPacote({...p,arquivos:[...p.arquivos,arquivo(nome)]});
+  expect(tamanho(com("vacinas/calendario.json"))).toBe(50);
   expect(tamanho(com("figuras/teste/cores-1.2.jpeg"))).toBe(50);
   for(const nome of ["figuras/../cores.jpeg","figuras/cores.jpeg","figuras/teste/livro.pdf"])
     expect(()=>com(nome)).toThrow();

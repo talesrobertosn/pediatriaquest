@@ -1,0 +1,17 @@
+.ped-app {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:8px 16px; background:var(--ped-marca-veu); color:var(--ped-texto);
+  font: 400 15px/1.45 var(--fonte-texto);
+}
+.ped-app img { border-radius:12px; }
+.ped-app div { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px; }
+.ped-app button {
+  cursor:pointer; min-height:44px; border:none; border-radius:24px; padding:8px 16px;
+  background:var(--ped-marca); color:var(--ped-sobre-marca); font:600 14px var(--fonte-texto);
+}
+.ped-app .dispensar { background:transparent; color:inherit; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:720px){
+  .ped-app {flex-wrap:wrap; gap:6px 12px; font-size:14px;}
+  .ped-app span {flex:1 1 190px;}
+  .ped-app div {width:100%;}
+}

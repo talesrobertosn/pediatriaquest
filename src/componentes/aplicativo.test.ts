@@ -1,0 +1,70 @@
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { expect, test, vi } from "vitest";
+
+const base="https://pedquestoes.com.br/ped/";
+const codigo=readFileSync("public/ped-offline.js","utf8");
+
+test("o aplicativo abre na própria pasta e oferece as três rotas do Ped",()=>{
+  const manifesto=JSON.parse(readFileSync("public/manifest.webmanifest","utf8"));
+  expect(manifesto).toMatchObject({name:"Ped Questões",short_name:"Ped Questões",lang:"pt-BR",
+    start_url:"./",scope:"./",display:"standalone",theme_color:"#2BB3A3",background_color:"#FFFFFF",
+    shortcuts:[{name:"Treinar",url:"./#/treinar"},{name:"Revisão",url:"./#/revisao"},{name:"Flashcards",url:"./#/flashcards"}]});
+  for(const tamanho of [192,512])expect(manifesto.icons).toContainEqual({
+    src:"gigi-q-"+tamanho+".png",sizes:tamanho+"x"+tamanho,type:"image/png"
+  });
+});
+
+function servico(){
+  const self={inicialPed:{versao:"teste"},registration:{scope:base},addEventListener:vi.fn()};
+  const fetch=vi.fn();
+  const put=vi.fn();
+  const caches={match:vi.fn(),open:async()=>({put})};
+  const api=runInNewContext(codigo+"\n;({estrategia,buscar,publica})",{self,URL,fetch,caches});
+  return {...api,fetch,put,caches};
+}
+const pedido=(nome:string,opcoes={})=>({url:new URL(nome,base).href,method:"GET",headers:new Headers(),...opcoes});
+
+test("só a casca, artes e leituras públicas passam pelo serviço",()=>{
+  const {estrategia}=servico();
+  for(const nome of ["assets/index-ab.js","assets/Inicio.css","assets/gigi.webp","assets/inter.woff2"])
+    expect(estrategia(pedido(nome))).toBe("arte");
+  for(const nome of ["biblioteca-tep.json","treino.json?v=12345678901234567890","provas/tep-2023.json",
+    "provas/comentarios/tep-2023.json","provas/figuras/tep-2023-1.png","flashcards/indice.json",
+    "flashcards/neonatologia/ictericia.json","figuras/area/figura.jpeg"])
+    expect(estrategia(pedido(nome))).toBe("leitura");
+  expect(estrategia(pedido("",{mode:"navigate"}))).toBe("pagina");
+  for(const nome of ["https://exemplo.supabase.co/rest/v1/respostas","https://exemplo.supabase.co/ped/assets/x.js",
+    "/assets/fora.js","auth/v1/user","rest/v1/perfil","conta/","admin/","?code=privado","index.html?token=x",
+    "provas/tep.json?token=x","flashcards/perfil/privado/a.json","assets/dados.json","provas/../conta","pacote.json"]){
+    expect(estrategia(pedido(nome))).toBeUndefined();
+    expect(estrategia(pedido(nome,{mode:"navigate"}))).toBeUndefined();
+  }
+  for(const opcoes of [{method:"POST"},{integrity:"sha256-teste"},...["Authorization","apikey","range"].map(h=>({headers:new Headers({[h]:"teste"})}))])
+    expect(estrategia(pedido("provas/temas.json",opcoes))).toBeUndefined();
+});
+
+test("a rede renova a leitura e a cópia só entra na queda ou erro do servidor",async()=>{
+  const {buscar,fetch,put,caches}=servico();
+  const r=pedido("flashcards/indice.json");
+  const nova={status:200,type:"basic",headers:new Headers(),clone:()=>new Response("nova")};
+  fetch.mockResolvedValueOnce(nova).mockRejectedValueOnce(Error()).mockResolvedValueOnce(new Response("",{status:502}));
+  expect(await buscar(r,"leitura")).toBe(nova);
+  expect(caches.match).not.toHaveBeenCalled();
+  expect(put).toHaveBeenCalledWith(r.url,expect.any(Response));
+  caches.match.mockResolvedValue(put.mock.calls[0][1]);
+  for(let i=0;i<2;i++)expect(await buscar(r,"leitura")).toBe(put.mock.calls[0][1]);
+  expect(fetch).toHaveBeenCalledTimes(3);
+});
+
+test("não grava navegações, redirecionamentos, erros nem respostas privadas",async()=>{
+  const {buscar,fetch,put,publica}=servico();
+  const ok={status:200,type:"basic",headers:new Headers()};
+  for(const alteracao of [{redirected:true},{status:403},{type:"opaque"},
+    {headers:new Headers({"Cache-Control":"private"})},{headers:new Headers({"Cache-Control":"no-store"})},
+    {headers:new Headers({Vary:"Cookie"})},{headers:new Headers({"Content-Type":"text/html"})}])
+    expect(publica({...ok,...alteracao})).toBe(false);
+  fetch.mockResolvedValue(ok);
+  await buscar(pedido(""),"pagina");
+  expect(put).not.toHaveBeenCalled();
+});
