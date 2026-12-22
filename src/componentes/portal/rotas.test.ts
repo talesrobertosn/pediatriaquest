@@ -10,6 +10,11 @@ const destinos = [
 const primeiro = (destino: string) => destino.split("/")[1] ?? "";
 
 describe("catálogo do menu", () => {
+  it("oferece o Atlas nas ferramentas do menu e do rodapé", () => {
+    expect(PRINCIPAIS.some(p => p.destino === "/atlas")).toBe(true);
+    expect(RODAPE.find(g => g.titulo === "Ferramentas")?.links).toContainEqual(["/atlas", "Atlas 3D"]);
+  });
+
   it("todo destino abre uma página que o site conhece", () => {
     for (const d of destinos) {
       expect(d.startsWith("/"), d).toBe(true);
