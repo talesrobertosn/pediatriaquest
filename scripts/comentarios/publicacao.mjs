@@ -5,7 +5,14 @@
 /** Campos que vão para o site. `pendencias` e `paginasLidas` são internos e nunca saem daqui. */
 export const CAMPOS_PUBLICOS = ["alerta", "conceito", "correta", "incorretas", "referencias", "geradoEm", "conferido"];
 export const CAMPOS_INTERNOS = ["pendencias", "paginasLidas"];
-const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina"];
+const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina", "url"]; // url: endereço oficial da norma lida fora dos livros
+
+/** Figuras citadas no texto ("![Fonte: ...](figuras/...)"): o publicar.mjs confere se o arquivo existe em public/. */
+const FIGURA = /!\[([^\]]*)\]\(([^)]+)\)/g;
+export function figurasDoComentario(c) {
+  const partes = [c.conceito, c.correta, ...Object.values(c.incorretas ?? {})].filter((t) => typeof t === "string");
+  return partes.flatMap((t) => [...t.matchAll(FIGURA)].map((m) => ({ legenda: m[1].trim(), arquivo: m[2].trim() })));
+}
 
 const texto = (v) => (typeof v === "string" ? v.trim() : "");
 export const letrasDaQuestao = (q) => (q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ").slice(0, q.alternativas?.length ?? q.letras?.length ?? 0);
@@ -45,6 +52,8 @@ export function publicarProva(idProva, origem, questoes) {
     if (!q) { recusar("a prova não tem a questão " + numero); continue; }
     if (!c || typeof c !== "object") { recusar("comentário vazio"); continue; }
     if (!texto(c.conceito) || !texto(c.correta)) { recusar("falta conceito ou correta"); continue; }
+    const figuraRuim = figurasDoComentario(c).find((f) => !/^figuras\/[\w./-]+\.(jpe?g|png|webp)$/.test(f.arquivo) || !f.legenda.startsWith("Fonte:"));
+    if (figuraRuim) { recusar("figura fora de figuras/ ou com legenda que não começa por Fonte: " + figuraRuim.arquivo); continue; }
     const letras = letrasDaQuestao(q);
     const incorretas = {};
     let letraRuim = "";

@@ -152,7 +152,7 @@ function Apoio({q,id,referencias}:{q:Questao;id:string;referencias?:Ref[]}){
     <ResumoDoTema q={q}/>
     {!!referencias?.length && <details className="ped-apoio__referencias">
       <summary>Referências · {referencias.length}</summary>
-      <ol>{referencias.map((r,i)=><li key={i}>{linhaDaReferencia(r)}</li>)}</ol>
+      <ol>{referencias.map((r,i)=><li key={i}>{linhaDaReferencia(r)}{typeof r!=="string"&&r.url&&/^https:\/\//.test(r.url)&&<> <a href={r.url} target="_blank" rel="noreferrer">Abrir a fonte oficial</a></>}</li>)}</ol>
     </details>}
   </section>;
 }

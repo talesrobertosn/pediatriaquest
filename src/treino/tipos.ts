@@ -4,7 +4,7 @@ export type Questao = {
   prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null;
   imagem?:string; tamanhoImagem?:[number,number]; letras?:string; pagina?:number; destaque?:string;
   area:string; tema:string; subtema:string; comentario?:string; conceito?:string; alerta?:string; correta?:string; incorretas?:Record<string,string>;
-  referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number})[]; porAlternativa?:Record<string,string>;
+  referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number;url?:string})[]; porAlternativa?:Record<string,string>;
 };
 export type Tentativa = {id:string; resposta:string; certa:boolean|null; data:number; segundos:number; confianca?:"chute"|"duvida"|"seguro"; modo:Modo};
 export type Modo = "treino"|"simulado";
