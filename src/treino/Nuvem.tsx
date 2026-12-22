@@ -2,6 +2,7 @@ import {useState,useSyncExternalStore} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Dados,Questao,Tentativa} from "./tipos";
 import {importar} from "./Backup";
+import {confirmarHistorico} from "./sincronia";
 import {acrescentar} from "./historico";
 import {chavesPerfil,exportarPerfil,salvarPerfil,unirPerfil,validarPerfil,type BackupPerfil} from "./backupPerfil";
 
@@ -59,20 +60,30 @@ function conferir(bruto:unknown,mapa:Props["mapa"]):Dados {
   } catch(e) {throw e instanceof Aviso?e:new Aviso(invalido)}
 }
 
-export function comparar(local:Dados,conta:Dados,prioridade:Preferencia) {
+export function combinarNotas(local:string,conta:string){
+  if(!local || local===conta)return conta;
+  if(!conta)return local;
+  const divisor="\n\n•••\n\n";
+  if(local.split(divisor).includes(conta))return local;
+  if(conta.split(divisor).includes(local))return conta;
+  return local+divisor+conta;
+}
+
+export function comparar(local:Dados,conta:Dados,prioridade:Preferencia,ambas=false) {
   const tentativas=new Map(conta.historico.map(t=>[chave(t),t]));
   const respostas=local.historico.filter(t=>{
     const outra=tentativas.get(chave(t));
     return outra && JSON.stringify(t)!==JSON.stringify(outra);
   }).length;
-  const notas=Object.keys(local.notas).filter(k=>Object.hasOwn(conta.notas,k)&&local.notas[k]!==conta.notas[k]).length;
+  const diferentes=Object.keys(local.notas).filter(k=>Object.hasOwn(conta.notas,k)&&local.notas[k]!==conta.notas[k]);
   const [base,preferida]=prioridade==="local"?[conta,local]:[local,conta];
   const unidos:Dados={
     ...acrescentar(base,preferida.historico),
     favoritas:[...new Set([...local.favoritas,...conta.favoritas])],
     notas:{...base.notas,...preferida.notas}
   };
-  return {unidos,respostas,notas};
+  if(ambas)for(const k of diferentes)unidos.notas[k]=combinarNotas(local.notas[k],conta.notas[k]);
+  return {unidos,respostas,notas:diferentes.length,diferentes};
 }
 
 export async function consultarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">):Promise<Consulta>{
@@ -98,6 +109,7 @@ export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salva
   const {data,error}=await consulta.select("versao").maybeSingle();
   if(error?.code==="23505"||(!error && data?.versao!==versao))throw new Aviso(conflito);
   if(error)throw new Aviso("Não foi possível confirmar a gravação na conta. Consulte novamente.");
+  confirmarHistorico(usuario,dados.historico);
   return versao;
 }
 
@@ -109,6 +121,7 @@ const ouvir=(cb:()=>void)=>{
 let estado="";
 function comunicar(texto:string){
   estado=texto;
+  if(typeof window!=="undefined")window.dispatchEvent(new Event("ped:confirmacao"));
   eventos.dispatchEvent(new Event("estado"));
 }
 
@@ -116,8 +129,10 @@ export const copiaCompletaAtiva=()=>Boolean(desligar);
 let desligar: (()=>void)|undefined;
 function parar(){
   desligar?.();
+  const estavaAtiva=Boolean(desligar);
   desligar=undefined;
   comunicar("");
+  if(estavaAtiva)window.dispatchEvent(new Event("ped:conferir-conta"));
 }
 
 export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerPessoal()){
@@ -193,18 +208,19 @@ export function Nuvem(props:Props) {
 function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   const automatico=useSyncExternalStore(ouvir,()=>estado);
   const [aceito,aceitar]=useState(false);
+  const [ambas,preservar]=useState(true);
   const [previa,mostrar]=useState<Consulta>();
   const [prioridade,preferir]=useState<Preferencia>();
   const [destino,escolher]=useState<Preferencia>();
   const [ocupado,aguardar]=useState(false);
   const [erro,falhar]=useState("");
   const [sucesso,informar]=useState("");
-  const comparacao=previa && comparar(previa.local,previa.remoto?.dados??vazio,prioridade??"local");
+  const comparacao=previa && comparar(previa.local,previa.remoto?.dados??vazio,prioridade??"local",ambas);
   const pessoal=previa && compararPessoal(previa.pessoal,previa.remoto?.pessoal??{},prioridade??"local");
-  const conflitos=!!(comparacao?.notas||comparacao?.respostas||pessoal?.diferencas);
+  const conflitos=!!((!ambas && comparacao?.notas)||comparacao?.respostas||pessoal?.diferencas);
   const mudouLocal=previa && previa.origem!==dados;
   function limpar(){
-    aceitar(false);
+    preservar(true);aceitar(false);
     mostrar(undefined);escolher(undefined);preferir(undefined);falhar("");informar("");
   }
   async function executar(acao:()=>Promise<void>){
@@ -255,9 +271,23 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
       <p><strong>Neste navegador</strong> · {contagem(previa.local,previa.pessoal)}</p>
       <p><strong>Na conta</strong> · {previa.remoto?contagem(previa.remoto.dados,previa.remoto.pessoal):"Ainda sem cópia"}</p>
       <p><strong>Após unir</strong> · {contagem(comparacao.unidos,pessoal.unido)}</p>
+      {comparacao.notas>0 && previa.remoto && <fieldset disabled={!!destino} style={{minWidth:0}}>
+        <legend>Notas diferentes na mesma questão</legend>
+        {comparacao.diferentes.map(id=>{
+          const q=mapa.get(id)!;
+          return <details key={id}>
+            <summary>{q.prova.nome} · Questão {q.numero}</summary>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,15rem),1fr))",gap:"1rem",overflowWrap:"anywhere",whiteSpace:"pre-wrap"}}>
+              <div><strong>Neste navegador</strong><p>{previa.local.notas[id]||"Nota vazia"}</p></div>
+              <div><strong>Na conta</strong><p>{previa.remoto?.dados.notas[id]||"Nota vazia"}</p></div>
+            </div>
+          </details>;
+        })}
+        <label><input type="checkbox" checked={ambas} onChange={e=>preservar(e.target.checked)}/> Guardar os dois textos na mesma nota, primeiro o deste navegador.</label>
+      </fieldset>}
       {conflitos && <fieldset disabled={!!destino}>
-        <legend>Diferenças em respostas ({comparacao.respostas}), notas ({comparacao.notas}), perfil e avisos ({pessoal.diferencas})</legend>
-        <p>Escolha qual versão manter quando houver diferenças. A outra versão será substituída no destino.</p>
+        <legend>Diferenças em respostas ({comparacao.respostas}), notas a substituir ({ambas?0:comparacao.notas}), perfil e avisos ({pessoal.diferencas})</legend>
+        <p>Escolha qual versão manter quando houver diferenças. As notas marcadas para guardar os dois textos ficam de fora dessa escolha.</p>
         <label><input type="radio" name="preferencia-nuvem" checked={prioridade==="local"} onChange={()=>preferir("local")}/> Manter a do navegador</label>{" "}
         <label><input type="radio" name="preferencia-nuvem" checked={prioridade==="conta"} onChange={()=>preferir("conta")}/> Manter a da conta</label>
       </fieldset>}

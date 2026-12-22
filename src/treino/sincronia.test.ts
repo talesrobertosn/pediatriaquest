@@ -1,6 +1,6 @@
 import {expect,test,vi,afterEach} from "vitest";
 import {createClient} from "@supabase/supabase-js";
-import {unirHistorico,sincronizar} from "./sincronia";
+import {unirHistorico,sincronizar,confirmarHistorico,saldoHistorico} from "./sincronia";
 import {chaveDados,gravar,lerDados,selecionarEstudo} from "./historico";
 import type {Tentativa} from "./tipos";
 
@@ -60,6 +60,18 @@ test("refaz a união após conflito sem publicar notas locais ou apagar a cópia
     }}});
   await sincronizar(cliente,"ana",()=>true);
   expect(envios).toBe(2);
+  expect(saldoHistorico("ana",lerDados().historico).pendentes).toBe(0);
   expect(lerDados().historico).toHaveLength(3);
   expect(lerDados().notas).toEqual({a:"local"});
+});
+test("recibo distingue tentativas offline, duplicatas e troca de usuário",()=>{
+  const itens=new Map();
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k),setItem:(k:string,v:string)=>itens.set(k,v)});
+  const segundo={...t,data:200};
+  const fila=[t,segundo,segundo,{...t,data:300},{...t,data:400}];
+  confirmarHistorico("ana",[t]);
+  expect(saldoHistorico("ana",fila)).toEqual({em:expect.any(Number),pendentes:3});
+  expect(saldoHistorico("bia",fila)).toEqual({em:null,pendentes:4});
+  confirmarHistorico("ana",fila);
+  expect(saldoHistorico("ana",fila).pendentes).toBe(0);
 });
