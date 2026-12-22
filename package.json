@@ -7,7 +7,7 @@
     "test": "vitest run && npm run test:contas",
     "test:contas": "node --import tsx --test terceiros/pediatric-calculators/lib/engine.test.ts",
     "dev": "vite",
-    "build": "tsc -p tsconfig.json && vite build",
+    "build": "tsc -p tsconfig.json && vite build && node scripts/pacote.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {

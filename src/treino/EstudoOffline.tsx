@@ -1,0 +1,63 @@
+import {useEffect,useRef,useState} from "react";
+import {consultarPacote,instalado,instalar,removerPacote,tamanho,type Instalado,type Pacote} from "./pacote";
+
+const mb=(bytes:number)=>(bytes/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" MB";
+
+export function EstudoOffline(){
+  const [local,guardar]=useState<Instalado|null>(null);
+  const [oferta,definir]=useState<Pacote>();
+  const [mensagem,avisar]=useState("");
+  const [ocupado,esperar]=useState(false);
+  const [baixados,contar]=useState(0);
+  const pedido=useRef<AbortController>();
+  useEffect(()=>()=>pedido.current?.abort(),[]);
+  if(!import.meta.env.PROD||!("serviceWorker" in navigator)||!("caches" in window))return null;
+  async function conferir(){
+    if(ocupado)return;
+    esperar(true);avisar("");definir(undefined);
+    try{
+      guardar(await instalado());
+      definir(await consultarPacote());
+    }catch{avisar("Não foi possível conferir a versão disponível. Verifique a conexão e o armazenamento.")}
+    finally{esperar(false)}
+  }
+  async function baixar(){
+    if(!oferta||ocupado)return;
+    const controle=new AbortController();
+    pedido.current=controle;
+    contar(0);esperar(true);avisar("");
+    try{
+      guardar(await instalar(oferta,contar,controle.signal));
+      avisar("Pacote pronto. Salve a página Treinar nos favoritos do navegador para abrir sem rede.");
+    }catch{
+      avisar(controle.signal.aborted?"Download cancelado.":"Download incompleto. Confira o espaço e a conexão antes de tentar de novo.");
+    }finally{pedido.current=undefined;esperar(false)}
+  }
+  async function remover(){
+    if(ocupado)return;
+    esperar(true);
+    try{
+      await removerPacote();
+      guardar(null);avisar("Pacote removido. Seu histórico foi mantido.");
+    }catch{avisar("Não foi possível confirmar a remoção. Confira o armazenamento do navegador.")}
+    finally{esperar(false)}
+  }
+  return <details className="bloco" onToggle={e=>{if(e.currentTarget.open)void conferir()}}>
+    <summary>Estudar sem internet</summary>
+    <p>Baixe as questões, figuras, comentários e resumos disponíveis para estudar neste navegador. Deixe esta página aberta até terminar.</p>
+    <p>Você precisa de conexão para entrar, sincronizar, acessar o blog, abrir links externos e receber atualizações. O navegador pode liberar esse espaço. Confira o pacote antes de ficar sem rede.</p>
+    {local&&<p>Pacote instalado · {mb(local.bytes)} · versão {local.versao}</p>}
+    {oferta&&oferta.versao!==local?.versao&&<p>Disponível · {mb(tamanho(oferta))} · versão {oferta.versao}</p>}
+    {oferta&&oferta.versao===local?.versao&&<p>Você tem a versão mais recente.</p>}
+    {local&&<p>Sem conexão, os textos e gabaritos são os da versão baixada. Atualize o pacote depois de uma revisão.</p>}
+    {ocupado&&pedido.current&&oferta?<div>
+      <progress value={baixados} max={oferta.arquivos.length} aria-label="Arquivos baixados"/> {baixados} de {oferta.arquivos.length}
+      <button className="botao" onClick={()=>pedido.current?.abort()}>Cancelar download</button>
+    </div>:ocupado?<p role="status">Conferindo pacote…</p>:<>
+      {oferta&&oferta.versao!==local?.versao?<button className="botao" onClick={baixar}>{local?"Atualizar pacote":"Baixar pacote"}</button>:
+        <button className="botao" onClick={conferir}>Verificar versão</button>}
+      {local&&<> <button className="botao" onClick={remover}>Remover pacote deste navegador</button></>}
+    </>}
+    <p role="status">{mensagem}</p>
+  </details>;
+}
