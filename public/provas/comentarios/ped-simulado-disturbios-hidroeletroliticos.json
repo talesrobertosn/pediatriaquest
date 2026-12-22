@@ -1,0 +1,925 @@
+{
+ "1": {
+  "conceito": "O sódio alto há mais de 48 horas é tratado como crônico. O cérebro já se defendeu: fabricou osmóis idiogênicos, partículas que seguram água dentro da célula [[Pronto-Socorro USP, cap. 54, p. 944]]. Elas levam de horas a dias para sumir. Se o sangue se dilui antes disso, a água entra no neurônio e ele incha [[cap. 54, p. 945]].\n\n> **No livro:** \"a correção da hipernatremia deve ser realizada de forma lenta, respeitando uma queda na natremia de até 0,5 mEq/L/h\" [[cap. 54, p. 945]]\n\n### A conta\n\n0,5 x 24 = 12 mEq/L por dia. O Tratado escreve ==10 a 12 mEq/L por dia== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1181]], e a SOPERJ, 10 mEq/L em 24 horas [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 463]]. Partindo de 164, a meta fica entre 152 e 154.\n\nA água volta de preferência pela boca ou por sonda [[Pronto-Socorro USP, cap. 54, p. 945]]. Fórmula nenhuma substitui a dosagem repetida: ela não conta as perdas que continuam [[cap. 54, p. 946]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 9) e pode cobrar assim: em vez da convulsão que veio da pressa, a prova pede o alvo que evita a convulsão.",
+  "correta": "**C: Chegar perto de 154 mEq/L, com dosagens repetidas no caminho.** Cair 10 mEq/L no dia respeita os três livros [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1181]] [[Pronto-Socorro USP, cap. 54, p. 945]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 463]].",
+  "incorretas": {
+   "A": "**Queda de 24 mEq/L em um dia.** É o dobro do teto e abre caminho para edema cerebral [[Pronto-Socorro USP, cap. 54, p. 945]].",
+   "B": "**Dobro da velocidade permitida.** O limite é 0,5 mEq/L por hora, não 1 [[Pronto-Socorro USP, cap. 54, p. 945]].",
+   "D": "**O cérebro já se adaptou.** Esperar só prolonga a desidratação das células; a correção começa agora, devagar [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1181]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "944"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "945"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1181"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "463"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "946"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Depois de cirurgia na cabeça, criança que urina demais pede dois exames: ==sódio do sangue e concentração da urina==.\n\nNo diabete insípido central falta o hormônio antidiurético, o que manda o rim guardar água. A urina sai diluída, em geral com menos de 300 mOsm/L, e o sódio sobe se a criança não consegue beber o que perde. O pós-operatório de neurocirurgia é causa clássica [[Pronto-Socorro USP, cap. 54, p. 943]].\n\n| Quadro | Sódio no sangue | Urina |\n|---|---|---|\n| Diabete insípido | alto | muita e diluída [[cap. 54, p. 943]] |\n| Perdedora de sódio | baixo | muita, com sódio alto, como nas perdas renais em geral [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 460]] |\n| Secreção inapropriada | baixo | concentrada [[Pronto-Socorro USP, cap. 54, p. 933]] |\n\nO tratamento repõe a água e usa um análogo do hormônio, a desmopressina [[cap. 54, p. 945]]. O Tratado indica o mesmo remédio na forma central; na nefrogênica, em que o rim não responde ao hormônio, cita indometacina e tiazídico [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1181]]. A queda do sódio continua limitada a 0,5 mEq/L por hora [[Pronto-Socorro USP, cap. 54, p. 945]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2014 (questão 3) e pode cobrar assim: a mesma criança operada, também urinando muito, mas agora com o sódio alto e a urina diluída.",
+  "correta": "**A: Diabete insípido central; repor água e usar desmopressina.** Sódio alto com urina de 110 mOsm/L, logo após a cirurgia, fecha a forma central [[Pronto-Socorro USP, cap. 54, p. 943]], que se trata com água e desmopressina [[cap. 54, p. 945]].",
+  "incorretas": {
+   "B": "**Aqui o sódio seria baixo.** Na secreção inapropriada o corpo retém água e a urina sai concentrada [[Pronto-Socorro USP, cap. 54, p. 933]].",
+   "C": "**Perder sal baixa o sódio.** Com 156 mEq/L, dar salina a 3% pioraria o quadro. Perdedora de sódio é causa de hiponatremia [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1179]].",
+   "D": "**A glicemia é normal.** Com 98 mg/dL não há glicose sobrando para arrastar água na urina."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "943"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "460"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "933"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "945"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1181"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1179"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Quem vomita perde ácido clorídrico. Sobra bicarbonato, e o pH sobe: é a alcalose metabólica. O rim poderia jogar esse excesso fora, mas não consegue enquanto faltam volume, cloro e potássio [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]].\n\nA falta de volume aciona a aldosterona, hormônio que guarda sódio e gasta potássio e ácido na urina. A alcalose se mantém por isso [[Pronto-Socorro USP, cap. 55, p. 992]].\n\n### O tratamento segue o mecanismo\n\nEste tipo é chamado de ==cloreto-responsivo==: melhora com ==água, sódio, cloro e potássio==. O potássio e o magnésio entram quando estão baixos [[Urgências e emergências pediátricas 2023 Soperj, cap. 46, p. 476]]. A solução de cloreto de sódio trata a maioria dos casos em poucos dias [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]]. A USP usa cloreto de sódio ou de potássio, para que o rim volte a eliminar bicarbonato [[Pronto-Socorro USP, cap. 55, p. 994]].\n\nO cloro da urina confirma o grupo. O corte muda com o livro: menos de 10 mEq/L na USP [[cap. 55, p. 992]], 20 na SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 46, p. 475]] e 25 no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 10) e pode cobrar assim: antes pediu por onde o potássio se perde, agora pode pedir o que repor.",
+  "correta": "**D: Cloreto de sódio a 0,9%, com cloreto de potássio associado.** Repõe o que mantém a alcalose: volume, cloro e potássio [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]] [[Pronto-Socorro USP, cap. 55, p. 994]].",
+  "incorretas": {
+   "A": "**Faltam cloro e potássio.** Glicose com água não corrige a causa e ainda pode baixar o sódio [[Pronto-Socorro USP, cap. 77, p. 1467]].",
+   "B": "**Base já sobra.** O bicarbonato está em 34 mEq/L; o que se perdeu foi ácido [[Pronto-Socorro USP, cap. 55, p. 992]].",
+   "C": "**Ácido na veia é exceção.** Fica para alcalose grave, com pH acima de 7,55 ou bicarbonato acima de 40, e é raro na prática [[Pronto-Socorro USP, cap. 55, p. 994]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1187"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "992"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "994"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 46 (Distúrbios ácido-básicos)",
+    "pagina": "475"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Cap. 77 (Fluidoterapia de manutenção)",
+    "pagina": "1467"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 46 (Distúrbios ácido-básicos)",
+    "pagina": "476"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Lesão do cérebro pode baixar o sódio por dois caminhos opostos. Nos dois o sódio da urina é alto. ==O que separa é a volemia.==\n\n| | Perdedora de sódio | Secreção inapropriada |\n|---|---|---|\n| Problema | o rim perde sal e água | o corpo retém água |\n| Exame | seco, taquicárdico | sem hipovolemia [[Pronto-Socorro USP, cap. 54, p. 933]] |\n| Diurese | aumentada, como nas perdas renais em geral [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 460]] | diminuída [[Pronto-Socorro USP, cap. 54, p. 932]] |\n| Conduta | repor as perdas [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 460]], com salina a 0,9% se há desidratação [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]] | restringir água [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]] |\n\nO Tratado coloca a síndrome cerebral perdedora de sódio entre as causas hipovolêmicas de origem renal, com sódio urinário acima de 20 mEq/L [[cap. 11, p. 1179]]. A secreção inapropriada está entre as normovolêmicas [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 461]].\n\nTrocar um diagnóstico pelo outro machuca: ==restringir água de quem já está seco agrava a hipovolemia==. Do outro lado, a salina isotônica pode piorar o sódio na secreção inapropriada [[Pronto-Socorro USP, cap. 54, p. 933]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2014 (questão 3) e 1998 (questão 65) e pode cobrar assim: sódio baixo com sódio urinário alto, e a volemia decide entre dois diagnósticos parecidos.",
+  "correta": "**B: Síndrome cerebral perdedora de sódio; repor volume e sódio.** Criança seca, urinando muito e com sódio urinário de 130: ela perde sal pelo rim [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1179]], e o tratamento repõe as perdas [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 460]].",
+  "incorretas": {
+   "A": "**O exame não combina.** Esse diagnóstico exige ausência de hipovolemia [[Pronto-Socorro USP, cap. 54, p. 933]]; aqui há perda de peso e mucosa seca.",
+   "C": "**No diabete insípido o sódio sobe.** Perde-se água, não sal [[Pronto-Socorro USP, cap. 54, p. 943]]. Desmopressina aqui reteria água e baixaria mais o sódio.",
+   "D": "**Quem bebe demais dilui a urina.** O quadro cursa sem hipovolemia [[Pronto-Socorro USP, cap. 54, p. 933]], com urina abaixo de 100 mOsm/L [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 460]], e não com sódio urinário de 130."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "933"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "460"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "932"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1180"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1179"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "461"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "943"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "O anion gap, ou hiato aniônico, estima os ânions que o exame comum não mede. A conta usa três números:\n\n==anion gap = sódio - (cloro + bicarbonato)== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1185]]\n\n140 - (99 + 13) = 140 - 112 = ==28 mEq/L==. O normal vai de 8 a 16 [[cap. 11, p. 1185]].\n\n### O que o valor alto quer dizer\n\nEntrou na conta um ácido que não é o clorídrico. O cloro fica no lugar e o bicarbonato é gasto. Na sepse, o suspeito é o ==lactato==, feito quando falta oxigênio nos tecidos [[Pronto-Socorro USP, cap. 55, p. 989]]. Outras causas são cetoácidos, insuficiência renal e intoxicações [[cap. 55, p. 990]]. Já a diarreia e a acidose tubular renal gastam bicarbonato, o cloro sobe e o hiato fica normal [[cap. 55, p. 988]].\n\nA albumina importa: ela é ânion. Se estiver baixa, o hiato calculado engana para menos. A SOPERJ soma 2,5 para cada 1 g/dL abaixo de 4,5 [[Urgências e emergências pediátricas 2023 Soperj, cap. 46, p. 474]].\n\nO tratamento é da causa. Na acidose láctica do choque o bicarbonato não tem indicação formal [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 62) e pode cobrar assim: dá os eletrólitos e deixa a conta do anion gap por sua conta.",
+  "correta": "**B: 28 mEq/L; acúmulo de ácidos, como o lactato.** A conta dá 28, acima de 16 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1185]], e no choque isso aponta para ácido acumulado [[cap. 11, p. 1186]].",
+  "incorretas": {
+   "A": "**A conta não fecha em 14.** E a perda intestinal de base dá hiato normal, com cloro alto [[Pronto-Socorro USP, cap. 55, p. 988]].",
+   "C": "**Número certo, explicação errada.** Quando o cloro é retido, o hiato fica normal [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]; aqui o cloro está em 99.",
+   "D": "**Faltou subtrair o bicarbonato.** 140 - 99 dá 41, mas a fórmula tira cloro e bicarbonato [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1185]]. E a pCO2 está baixa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1185"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "989"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "990"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "988"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 46 (Distúrbios ácido-básicos)",
+    "pagina": "474"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1186"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Primeiro a conta: 136 - (114 + 12) = 136 - 126 = ==10 mEq/L==. Está dentro do normal, de 8 a 16 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1185]].\n\nAcidose com anion gap normal é chamada de ==hiperclorêmica==. O bicarbonato sai do corpo e o cloro sobe para ocupar o lugar dele [[Pronto-Socorro USP, cap. 55, p. 987]]. A diarreia é a causa principal. As outras que valem lembrar são a acidose tubular renal e o excesso de soro fisiológico, que traz muito cloro [[cap. 55, p. 988]].\n\n### Confira a respiração\n\nPela fórmula de WINTER, a pCO2 esperada é 1,5 x 12 + 8 = 26, com margem de 2 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]. A medida foi 26: o pulmão responde como deve.\n\n### Nem toda diarreia tem hiato normal\n\nSe a criança chega em choque, o lactato entra na conta e o hiato sobe. Por isso o enunciado que fala em boa perfusão está dando uma pista. Na diarreia, a perda de bicarbonato é uma das situações em que o Tratado aceita repor a base [[cap. 11, p. 1186]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 62) e 2002 (questão 54) e pode cobrar assim: junta a gasometria da criança com diarreia e a classificação pelo anion gap.",
+  "correta": "**D: Perda de bicarbonato pelas fezes, com cloro aumentado.** Hiato de 10 com cloro de 114 é o retrato da perda de base pelo intestino [[Pronto-Socorro USP, cap. 55, p. 988]].",
+  "incorretas": {
+   "A": "**Lactato aumentaria o hiato.** Aqui ele é 10, e a criança está bem perfundida [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+   "B": "**Cetoácido também aumenta o hiato.** O jejum longo está na lista do anion gap alto [[Pronto-Socorro USP, cap. 55, p. 989]].",
+   "C": "**Insuficiência renal entra no grupo do hiato alto.** E este bebê continua urinando [[Pronto-Socorro USP, cap. 55, p. 990]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1185"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "987"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "988"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1186"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "989"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "990"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Sódio baixo, urina concentrada, sódio urinário alto e criança nem seca nem inchada: é a ==síndrome da secreção inapropriada do hormônio antidiurético==. O hormônio é liberado sem necessidade e o rim guarda água.\n\nA USP pede, para o diagnóstico: urina acima de 100 mOsm/L, sódio urinário acima de 40 mEq/L, ausência de hipovolemia e tireoide, rim e suprarrenal normais. Pneumonia e meningite estão entre os gatilhos [[Pronto-Socorro USP, cap. 54, p. 933]].\n\n### O tratamento depende do sintoma\n\n- ==Sem sintoma grave: tratar a causa e restringir água== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]]. Cortar 25 a 50% da oferta diária pode bastar [[Pronto-Socorro USP, cap. 54, p. 937]].\n- Com convulsão ou coma: salina a 3% [[cap. 54, p. 938]].\n\n> **No livro:** \"É importante reforçar que o uso de solução salina isotônica pode piorar a hiponatremia e deve ser evitado.\" [[cap. 54, p. 933]]\n\nEm 1998 a criança convulsionava com sódio de 114, e por isso a resposta foi a hipertônica. O número do sódio, sozinho, não decide.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 65) e pode cobrar assim: o mesmo distúrbio, mas sem convulsão, e aí a hipertônica deixa de ser a resposta.",
+  "correta": "**A: Reduzir a oferta de água e acompanhar o sódio.** Criança alerta, com volemia normal: a base do tratamento é menos água [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]] [[Pronto-Socorro USP, cap. 54, p. 937]].",
+  "incorretas": {
+   "B": "**Hipertônica é para sintoma.** A USP a reserva à hiponatremia sintomática [[Pronto-Socorro USP, cap. 54, p. 937]]; esta criança está alerta.",
+   "C": "**Não falta volume.** E a salina isotônica pode piorar este tipo de hiponatremia [[Pronto-Socorro USP, cap. 54, p. 933]].",
+   "D": "**Mais do mesmo hormônio.** A desmopressina imita o antidiurético [[Pronto-Socorro USP, cap. 54, p. 939]] e faria reter mais água."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "933"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1180"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "937"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "938"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "939"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Convulsão com sódio muito baixo aponta para ==edema do cérebro== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]]. O anticonvulsivante não corrige a causa. ==Trate com sódio a 3%, em dose pequena e rápida.==\n\n### A conta\n\nA USP usa 2 mL/kg, no máximo 100 mL, em 10 a 20 minutos, até três vezes, com 10 minutos de intervalo e nova dosagem entre elas [[Pronto-Socorro USP, cap. 54, p. 938]]. A SOPERJ usa 1 a 2 mL/kg em 10 minutos, com o mesmo máximo de 100 mL, também até três vezes [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 461]].\n\n2 x 12 = ==24 mL==.\n\n> **No livro:** \"Na ausência de perda urinária de água livre, 1 mL/kg de NaCl 3% resulta em um aumento de 1 mEq/L na concentração plasmática de sódio.\" [[Pronto-Socorro USP, cap. 54, p. 938]]\n\nEntão 24 mL sobem o sódio em cerca de 2 mEq/L. É pouco, e costuma ser o que se quer: tirar do perigo, não normalizar.\n\n### Divergência entre livros\n\nO capítulo de terapia intensiva do Tratado usa infusão contínua: 2 a 4 mL/kg por hora da solução a 3%, por 3 a 4 horas, até o sódio passar de 120 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]]. Na maior velocidade são 16 mL/kg em 4 horas, o bastante para subir uns 16 mEq/L e estourar o teto do dia. Por isso se dosa durante a infusão. Outro capítulo dele traz 2,5 a 5 mEq/kg por hora [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 223]], ou 5 a 10 mL/kg por hora. Esse número destoa das outras obras; ==não o use como conduta==.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2001 (questão 44) e 2004 (questão 18) e pode cobrar assim: já não basta saber que é sódio, é preciso acertar a concentração e o volume.",
+  "correta": "**C: 24 mL de cloreto de sódio a 3%, em 10 minutos.** São 2 mL/kg da solução a 3%, dentro da faixa da USP [[Pronto-Socorro USP, cap. 54, p. 938]] e da SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 461]].",
+  "incorretas": {
+   "A": "**Cinco vezes a dose.** São 10 mL/kg, acima até do máximo absoluto de 100 mL por dose [[Pronto-Socorro USP, cap. 54, p. 938]].",
+   "B": "**Solução fraca para a urgência.** A 0,9% expande volume; na convulsão a solução indicada é a de 3% [[Pronto-Socorro USP, cap. 54, p. 938]].",
+   "D": "**Volume certo, frasco errado.** A 20% há 3,42 mEq por mL [[Urgências e emergências pediátricas 2023 Soperj, cap. 7, p. 79]], contra 0,5 mEq na de 3% [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]]. Seria quase sete vezes o sódio planejado."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "938"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "461"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1180"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "223"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I, cap. 7 (Fluidoterapia de manutenção)",
+    "pagina": "79"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "O cálcio do sangue anda de dois jeitos: preso à albumina ou livre. Só o livre, chamado ==ionizado==, age no nervo e no músculo.\n\nO pH muda essa divisão:\n\n> **No livro:** \"Alcalose aumenta a ligação de cálcio livre à albumina, podendo gerar sintomas de hipocalcemia.\" [[Pronto-Socorro USP, cap. 54, p. 960]]\n\nO cálcio total não se altera [[cap. 54, p. 960]]. Por isso o exame comum vem normal e a criança tem tetania. ==Peça cálcio ionizado.==\n\n### A gasometria\n\npCO2 baixa com pH alto é alcalose respiratória. Na forma aguda, o bicarbonato cai cerca de 2 mEq/L para cada 10 mmHg a menos de pCO2 [[cap. 55, p. 986]]. De 40 para 22 são 18 mmHg, queda esperada de 3,6: de 24 para perto de 20, como no caso.\n\n### O que a banca já fez\n\nEm 1998 um desnutrido que retinha gás carbônico foi posto no ventilador e teve tetania. A pCO2 caiu depressa, o bicarbonato continuou alto e o pH disparou. É o mesmo mecanismo por outra porta.\n\nOs sinais de CHVOSTEK e TROUSSEAU procuram essa irritabilidade [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 467]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 66) e pode cobrar assim: a mesma tetania por alcalemia, agora em quem respira rápido demais, sem ventilador.",
+  "correta": "**D: Mais cálcio se ligou à albumina e o ionizado caiu.** O pH de 7,58 prende cálcio na albumina e derruba o ionizado, com total normal [[Pronto-Socorro USP, cap. 54, p. 960]].",
+  "incorretas": {
+   "A": "**O total está normal.** São 9,4 mg/dL com albumina normal; o que muda é a parte livre [[Pronto-Socorro USP, cap. 54, p. 960]].",
+   "B": "**O gás carbônico está baixo.** A pCO2 é 22, porque ele respira demais.",
+   "C": "**É o efeito da acidose.** Ela diminui a ligação do cálcio às proteínas; a alcalose faz o contrário [[Pronto-Socorro USP, cap. 54, p. 960]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "960"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "986"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "467"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Três sinais mandam repor pela veia: ==potássio abaixo de 2,5 mEq/L, eletrocardiograma alterado ou sintomas== [[Pronto-Socorro USP, cap. 54, p. 952]]. Este bebê tem os três.\n\nNo traçado, a onda T achata e surge a onda U. Se piora, o ST desce, o QT alonga e podem vir arritmias [[cap. 54, p. 951]].\n\n### Quanto e como\n\n| Fonte | Velocidade |\n|---|---|\n| USP | 0,5 a 1 mEq/kg por hora [[cap. 54, p. 952]] |\n| Tratado | 0,5 a 1 mEq/kg por hora [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1182]] |\n| SOPERJ | 0,3 a 0,4 mEq/kg por hora, em 4 a 6 horas [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 464]] |\n\nA concentração em veia periférica também varia: até 40 mEq/L na USP [[Pronto-Socorro USP, cap. 54, p. 952]] e 40 a 60 no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1182]] e na SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 464]]. Em todas, a infusão é lenta e vigiada. ==Potássio nunca é dado em bolo== [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 464]].\n\n### Se não sobe\n\nDose o magnésio. Quando ele está baixo, o potássio só se corrige depois de repor o magnésio [[Pronto-Socorro USP, cap. 54, p. 974]]. E lembre que a acidose da diarreia esconde a falta de potássio [[cap. 54, p. 949]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 66) e pode cobrar assim: o desnutrido com diarreia, hipotonia e potássio baixo já apareceu; falta perguntar como repor.",
+  "correta": "**A: Infusão venosa contínua, diluída, com monitor cardíaco.** Potássio de 2,1 com onda U e fraqueza pede via venosa, diluída e monitorizada [[Pronto-Socorro USP, cap. 54, p. 952]] [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1182]].",
+  "incorretas": {
+   "B": "**Pode parar o coração.** Potássio em bolo é proibido [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 464]].",
+   "C": "**Via oral é para o caso leve.** Aqui há alteração no eletrocardiograma e fraqueza [[Pronto-Socorro USP, cap. 54, p. 952]].",
+   "D": "**Pioraria a falta.** Subir o pH empurra potássio para dentro da célula, e a hipocalemia é efeito conhecido do bicarbonato [[Pronto-Socorro USP, cap. 55, p. 990]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "952"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "951"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1182"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "464"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "974"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "949"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "990"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Potássio alto mata por arritmia. Com o eletrocardiograma alterado, a ordem é: ==proteger o coração, empurrar o potássio para dentro da célula, tirar o potássio do corpo==.\n\n| Passo | O que usar | Para quê |\n|---|---|---|\n| 1 | gluconato de cálcio a 10% | estabiliza a membrana, ação imediata [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1183]] |\n| 2 | insulina com glicose, beta-2 agonista, bicarbonato | põe o potássio na célula [[Pronto-Socorro USP, cap. 54, p. 957]] |\n| 3 | furosemida, resina, diálise | remove o potássio [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1183]] |\n\nO cálcio ==não baixa o potássio==. O efeito dura 30 a 60 minutos, e o passo 2 vem logo atrás [[Pronto-Socorro USP, cap. 54, p. 957]].\n\n### Doses nos livros\n\nGluconato a 10%: 0,5 a 1 mL/kg no Tratado, com máximo de 10 mL no quadro [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1184]]; 60 a 100 mg/kg (0,6 a 1 mL/kg), até 2.000 mg, na SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 466]]; 0,5 a 2 mL/kg, até 20 mL, em 5 a 10 minutos, na USP [[Pronto-Socorro USP, cap. 54, p. 957]]. Em situação crítica, a USP prefere o cloreto de cálcio, que sobe o cálcio ionizado mais depressa [[cap. 54, p. 957]]. Cloreto ou gluconato, ==o primeiro remédio é cálcio==. A insulina varia mais: 0,1 UI/kg com 0,5 g/kg de glicose na USP [[cap. 54, p. 957]]; no Tratado, 1 U para 4 g de glicose no texto, como na SOPERJ [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1183]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 466]], e 0,3 U por grama no quadro [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1184]].\n\nAntes de tratar um valor alto sem alteração no traçado, repita a coleta: hemólise e torniquete dão potássio falsamente alto [[cap. 11, p. 1183]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2014 (questão 41), com hiperpotassemia entre as opções e onda T apiculada no enunciado, e pode cobrar assim: agora o potássio alto é o diagnóstico e pede-se a primeira droga.",
+  "correta": "**C: Gluconato de cálcio a 10% venoso.** P ausente e QRS largo indicam risco imediato, e o cálcio é o que estabiliza a membrana [[Pronto-Socorro USP, cap. 54, p. 957]] [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1183]].",
+  "incorretas": {
+   "A": "**Remove devagar.** Age em 15 a 30 minutos [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1184]], e o rim deste escolar está falhando.",
+   "B": "**É a mais lenta.** A resina leva 1 a 2 horas para agir [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1184]].",
+   "D": "**Vem logo depois.** Ele desloca o potássio, mas começa em 15 a 30 minutos e não protege a membrana [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1184]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1183"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "957"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1184"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "466"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Letargia, pulso fino e enchimento lento formam a ==desidratação grave==, que se trata pela veia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]. A acidose é consequência: falta sangue nos tecidos e falta base perdida nas fezes. ==Devolver volume trata as duas coisas.==\n\n### Quanto\n\nAos seis anos as fontes dão a mesma primeira dose: ==30 mL/kg de solução isotônica em 30 minutos==. Assim estão o capítulo de emergências do Tratado [[cap. 8, p. 222]], o de diarreia [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]], a SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]] e a norma do Ministério da Saúde [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].\n\n30 x 20 = ==600 mL==.\n\n### Onde as fontes se separam\n\n- Depois da primeira dose: o capítulo de emergências repete 30 mL/kg após novo exame [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]; as outras três seguem com 70 mL/kg em 2 horas e meia.\n- De 1 a 5 anos: emergências e SOPERJ usam 20 mL/kg repetidos; o capítulo de diarreia e a norma de 2023 já usam 30 + 70 mL/kg a partir de 1 ano.\n\nA escolha do líquido não muda: ==é isotônico==.\n\n### E o bicarbonato\n\nNa acidose do choque, a reposição não tem indicação formal [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]. A USP só pensa nela com pH abaixo de 7,1 ou bicarbonato abaixo de 8 [[Pronto-Socorro USP, cap. 55, p. 991]], e esta criança não chega lá.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2002 (questão 54) e pode cobrar assim: a gasometria assusta, mas a resposta continua sendo volume.",
+  "correta": "**B: Salina a 0,9%, 600 mL em 30 minutos, e reexaminar.** São 30 mL/kg de solução isotônica, a primeira dose nesta idade [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]] [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]], com exame ao final para decidir a próxima.",
+  "incorretas": {
+   "A": "**Trata o número, não a causa.** O volume vem antes, e no choque o bicarbonato não tem indicação formal [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+   "C": "**Sem sódio não expande.** A água sai do vaso e o sódio do sangue cai. A fase rápida usa salina a 0,9% [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].",
+   "D": "**É soro de manutenção.** Ele vem depois da fase rápida [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]. Além disso, gotejar em 24 horas não tira ninguém do choque."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V, cap. 25 (Gastroenterite aguda)",
+    "pagina": "271"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1186"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "991"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Plano C",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "A fase rápida acaba quando a criança melhora, não quando a primeira dose termina.\n\nO Tratado manda ==repetir a dose até sumirem os sinais de desidratação, com exame antes de cada uma==, à procura de sobrecarga [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]. A SOPERJ faz igual: 20 mL/kg, repetidos após nova avaliação, em menores de 5 anos [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]].\n\nA conta: 20 x 6 = ==120 mL== por dose. Este bebê recebeu só a primeira.\n\n### O que olhar antes de repetir\n\n- Ainda está seco? Pulso, enchimento capilar, olhos, estado de alerta.\n- Sobrou líquido? Estertores nos pulmões e fígado crescendo mandam parar.\n\nEste bebê ainda está seco e não tem sinal de sobrecarga.\n\n### O esquema da norma atual\n\nNo menor de 1 ano, o Ministério da Saúde [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]] e o capítulo de diarreia do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]] usam 30 mL/kg em 1 hora e 70 mL/kg em 5 horas. Para 6 kg: 180 mL e depois 420 mL. Por essa conta também falta volume. ==Os dois caminhos levam à mesma resposta.==\n\nEm 2012 a banca mostrou acidose depois da primeira dose e a resposta foi repetir o soro, não dar bicarbonato.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2012 (questão 10) e pode cobrar assim: no lugar da gasometria, o exame físico diz que a fase rápida ainda não acabou.",
+  "correta": "**A: Continuar a expansão com solução isotônica e reexaminar.** Persistem os sinais e não há sobrecarga. São mais 20 mL/kg, ou 120 mL, em emergências e na SOPERJ [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]]; ou completar 30 e seguir com 70 mL/kg na norma de 2023 [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].",
+  "incorretas": {
+   "B": "**Cedo demais.** A manutenção começa depois da fase rápida [[Urgências e emergências pediátricas 2023 Soperj, cap. 7, p. 78]], com a criança já hidratada.",
+   "C": "**Tiraria água de quem está seco.** O rim precisa de volume, não de diurético.",
+   "D": "**A acidose vem da falta de volume.** No choque o bicarbonato não tem indicação formal [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V, cap. 25 (Gastroenterite aguda)",
+    "pagina": "271"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I, cap. 7 (Fluidoterapia de manutenção)",
+    "pagina": "78"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1186"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Plano C",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Aqui o bicarbonato é indicado: há ==perda de base pelo rim==. O Tratado cita diarreia e acidose tubular renal como as situações para repor [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]. A USP usa o corte de pH abaixo de 7,1 ou bicarbonato abaixo de 8 [[Pronto-Socorro USP, cap. 55, p. 991]]; a SOPERJ, pH abaixo de 7,0 ou rim que não excreta ácido [[Urgências e emergências pediátricas 2023 Soperj, cap. 46, p. 475]].\n\n### A conta\n\n==mEq = (15 - bicarbonato medido) x 0,3 x peso== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]\n\n(15 - 5) x 0,3 x 10 = 10 x 3 = ==30 mEq==.\n\nO alvo é 15, e não 24: corrige-se até uma faixa segura e o resto fica com a causa tratada [[Pronto-Socorro USP, cap. 55, p. 991]].\n\n### Como infundir\n\nEm solução isosmolar: em 2 a 4 horas no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]] e na SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 46, p. 475]]; a 1,4%, em 1 a 2 horas, na USP [[Pronto-Socorro USP, cap. 55, p. 991]].\n\n**Erro de impressão:** a USP escreve que cada mL a 1,4% tem \"0,17 mEq/L\" [[cap. 55, p. 991]]. O certo é 0,17 mEq ==por mL==. Assim, 30 mEq cabem em cerca de 176 mL (30 / 0,17).\n\n### Riscos\n\nQueda de potássio e de cálcio, sódio alto e sobrecarga de volume [[cap. 55, p. 990]]. Confira o potássio antes.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2012 (questão 10) e 2002 (questão 54), com o bicarbonato como opção errada, e pode cobrar assim: um caso em que ele é indicado, com a conta para fazer.",
+  "correta": "**D: 30 mEq.** (15 - 5) x 0,3 x 10 = 30 mEq [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+  "incorretas": {
+   "A": "**Só a diferença.** 15 - 5 dá 10; faltou multiplicar por 0,3 e pelo peso [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+   "B": "**Partiu do número errado.** 5 x 0,3 x 10 dá 15: usou o bicarbonato medido, e não o que falta [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+   "C": "**Esqueceu de descontar.** 15 x 0,3 x 10 dá 45, como se a criança não tivesse bicarbonato algum [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1186"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "991"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 46 (Distúrbios ácido-básicos)",
+    "pagina": "475"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "990"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "O pH está baixo e o bicarbonato também: há acidose metabólica. Agora falta saber se o pulmão responde.\n\n### Fórmula de WINTER\n\n==pCO2 esperada = 1,5 x bicarbonato + 8, com margem de 2== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]\n\n1,5 x 10 + 8 = 23. Deveria estar entre ==21 e 25==. A medida foi 36.\n\nSobra gás carbônico. Uma pCO2 de 36, \"normal\" em quem está bem, é ==alta para quem tem bicarbonato de 10==. Há então um segundo distúrbio: acidose respiratória. Os dois juntos formam a ==acidose mista==.\n\n| pCO2 medida | Leitura |\n|---|---|\n| Dentro da faixa | acidose metabólica simples |\n| Acima da faixa | acidose respiratória somada |\n| Abaixo da faixa | alcalose respiratória somada |\n\nSe a compensação fica fora do valor esperado, o distúrbio é misto [[Pronto-Socorro USP, cap. 55, p. 1002]].\n\n### O que isso muda\n\nA criança sonolenta está cansando. O passo é cuidar da ventilação junto com o volume. O bicarbonato infundido não trata a causa [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]] e gera gás carbônico, que ela não consegue eliminar.\n\nEm 2011 a pCO2 era 38 com bicarbonato 14: esperava-se 27 a 31. Mesmo raciocínio.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2011 (questão 3) e 2004 (questão 11) e pode cobrar assim: a pCO2 parece quase normal, e só a conta mostra que o pulmão falhou.",
+  "correta": "**B: Acidose metabólica somada a acidose respiratória.** Esperava-se pCO2 de 21 a 25 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]; com 36, há retenção de gás carbônico somada [[Pronto-Socorro USP, cap. 55, p. 1002]].",
+  "incorretas": {
+   "A": "**A resposta foi insuficiente.** Seria adequada entre 21 e 25 mmHg [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+   "C": "**Seria o contrário.** Alcalose respiratória somada daria pCO2 abaixo de 21 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+   "D": "**Bicarbonato baixo afasta.** Na retenção crônica o rim guarda base e o bicarbonato sobe [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1186"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "1002"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1187"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Quem ganha ácido respira mais para eliminar gás carbônico. A respiração funda da cetoacidose é essa resposta. Falta medir se ela é suficiente.\n\n### A conta\n\npCO2 esperada = 1,5 x bicarbonato + 8, com margem de 2 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]\n\n1,5 x 16 = 24. 24 + 8 = ==32==. Faixa: ==30 a 34 mmHg==. A medida foi 32, dentro da faixa: ==acidose metabólica simples==.\n\n### Compensar não é normalizar\n\nO pH continua baixo, em 7,32, e isso é esperado. A compensação aproxima o pH do normal, mas não chega a 7,4 [[Pronto-Socorro USP, cap. 55, p. 1001]]. Quando o pH vem normal com bicarbonato e pCO2 alterados, pense em dois distúrbios:\n\n> **No livro:** \"no caso de um valor normal de pH e alteração nos valores de bicarbonato e CO2, deve-se supor que esteja ocorrendo um distúrbio misto.\" [[cap. 55, p. 1002]]\n\n### Por que o enunciado diz \"em tratamento\"\n\nA cetoacidose se define com pH abaixo de 7,3 ou bicarbonato abaixo de 15 mEq/L [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]; a USP cita também o corte de 18 [[Pronto-Socorro USP, cap. 52, p. 897]]. Com 7,32 e 16, este adolescente está saindo dela.\n\n### E o anion gap\n\nNa cetoacidose ele sobe, pelos cetoácidos [[cap. 55, p. 990]]. Se a criança também vomita, uma alcalose pode se esconder atrás da acidose, e esse é um exemplo de distúrbio misto [[cap. 55, p. 1000]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2011 (questão 3) e pode cobrar assim: a mesma conta, mas em um caso em que ela fecha e o distúrbio é um só.",
+  "correta": "**C: Esperava-se pCO2 de 30 a 34; a acidose metabólica é simples.** 1,5 x 16 + 8 = 32, e a pCO2 medida é 32 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+  "incorretas": {
+   "A": "**Conta errada.** Essa faixa cerca o valor normal de quem não tem acidose. A fórmula dá 32 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+   "B": "**Faltou somar 8.** 1,5 x 16 dá 24, e a fórmula ainda soma 8 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]].",
+   "D": "**Faixa certa, leitura errada.** Haveria acidose respiratória se a pCO2 passasse de 34 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1186"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "1001"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "1002"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "990"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "1000"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "217"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "897"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "O pH é baixo e a pCO2 é alta: o distúrbio primário é respiratório. A pergunta passa a ser se o rim teve tempo de responder, e quanto.\n\n### Quanto o bicarbonato deve subir para cada 10 mmHg de pCO2 acima de 40\n\n| | Aguda | Crônica |\n|---|---|---|\n| Tratado | 1 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]] | 3 [[cap. 11, p. 1187]] |\n| USP | 1 [[Pronto-Socorro USP, cap. 55, p. 986]] | 4 [[cap. 55, p. 986]] |\n\nA pCO2 está 20 mmHg acima. Partindo de 24:\n\n- se aguda: 24 + 2 = 26;\n- se crônica: ==30 pelo Tratado, 32 pela USP==.\n\nO bicarbonato medido foi 31. Está no lugar esperado para a forma ==crônica==.\n\n### O contraste com a prova\n\nEm 2010 o prematuro tinha pCO2 de 70 e bicarbonato de 26. Para um retentor crônico, esperava-se 33 a 36. Faltava bicarbonato, e a banca respondeu acidose mista. Em 2004, pCO2 de 60 com bicarbonato de 24, mesma lógica.\n\nNesses pacientes, ==não se busca pCO2 de 40==. O Tratado pede redução cautelosa e não abaixo do valor habitual da criança [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2010 (questão 28) e 2004 (questão 11), com crianças de pulmão crônico em acidose mista, e pode cobrar assim: o mesmo tipo de paciente, com o rim respondendo como deve.",
+  "correta": "**B: Acidose respiratória crônica, com resposta renal esperada.** Com pCO2 de 60 há muito tempo, espera-se bicarbonato de 30 a 32, e ele é 31 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]] [[Pronto-Socorro USP, cap. 55, p. 986]].",
+  "incorretas": {
+   "A": "**Não falta bicarbonato.** Na mista ele estaria baixo para essa pCO2; aqui está na faixa [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]].",
+   "C": "**O rim já respondeu.** Na aguda o bicarbonato ficaria perto de 26 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]].",
+   "D": "**O pH aponta o lado.** Ele está baixo, e a compensação nunca ultrapassa o normal [[Pronto-Socorro USP, cap. 55, p. 1002]]. Alcalose primária daria pH alto."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1187"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "986"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "1002"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Depois de 48 horas com sódio baixo, o cérebro solta partículas para não inchar. Se o sódio sobe depressa, a célula perde água e a mielina sofre. É a ==desmielinização osmótica==, que atinge sobretudo a ponte [[Pronto-Socorro USP, cap. 54, p. 940]].\n\n### Quem corre mais risco\n\nSódio abaixo de 110, hiponatremia crônica, doença do fígado, etilismo, ==falta de potássio e desnutrição== [[cap. 54, p. 937]] [[cap. 54, p. 938]]. Esta adolescente reúne quatro.\n\n### Os tetos em 24 horas\n\n| Fonte | Teto |\n|---|---|\n| USP, alto risco | ==6 a 8 mEq/L== [[cap. 54, p. 937]] |\n| USP, baixo risco | 8 a 10 [[cap. 54, p. 937]] |\n| SOPERJ | 10 [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 461]] |\n| Tratado, vol. 2 | 10 a 12 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]] |\n| Tratado, vol. 1 | 12 a 15, ==não use== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 223]] |\n\n108 + 8 = ==116 mEq/L==. Esse valor respeita todos os tetos da tabela. Parar em 118 ou 120 caberia na SOPERJ ou no Tratado, mas é demais para quem tem tantos fatores de risco pela USP. ==É teto, e não meta.==\n\n### Cuidado com o potássio\n\nRepor potássio também sobe o sódio: 2 mEq/kg podem elevá-lo em cerca de 4 [[Pronto-Socorro USP, cap. 54, p. 939]]. Isso entra na conta do dia.\n\n### Como a lesão aparece\n\nA criança melhora e, em 1 a 7 dias, piora: disartria, distúrbio do movimento, convulsão [[cap. 54, p. 940]]. Em 2008 vieram tetraplegia e disfagia 36 horas depois. A ressonância pode demorar 2 a 4 semanas para mostrar [[cap. 54, p. 940]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2008 (questão 41) e pode cobrar assim: em vez do dano já instalado, o limite que o evita.",
+  "correta": "**A: 116 mEq/L.** O teto de alto risco é 8 mEq/L no dia: 108 + 8 = 116 [[Pronto-Socorro USP, cap. 54, p. 937]].",
+  "incorretas": {
+   "B": "**Subida de 16.** É o dobro do teto pedido [[Pronto-Socorro USP, cap. 54, p. 937]] e passa também dos limites da SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 461]] e do Tratado, vol. 2 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]].",
+   "C": "**Subida de 18 em um dia.** Esse é o limite da USP para 48 horas, e só em baixo risco [[Pronto-Socorro USP, cap. 54, p. 937]].",
+   "D": "**Normalizar é o erro.** Seriam 27 mEq/L em um dia, o caminho para a desmielinização [[Pronto-Socorro USP, cap. 54, p. 940]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "940"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "937"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "938"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "461"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": "1180"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "223"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "939"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "São duas decisões: quanta água e quanto sódio.\n\n### Água, pela regra de HOLLIDAY-SEGAR [[Urgências e emergências pediátricas 2023 Soperj, cap. 7, p. 79]]\n\n- até 10 kg: 100 mL/kg;\n- de 10 a 20 kg: 1.000 mL + 50 mL/kg do que passa de 10;\n- acima de 20 kg: 1.500 mL + 20 mL/kg do que passa de 20.\n\n16 kg: 1.000 + (6 x 50) = ==1.300 mL==.\n\n### Sódio\n\nCriança internada tem dor, vômito, doença do pulmão: tudo isso solta hormônio antidiurético e retém água [[Pronto-Socorro USP, cap. 77, p. 1466]]. Com soro fraco em sódio, o risco de hiponatremia moderada a grave foi 6,2 vezes maior [[cap. 77, p. 1467]].\n\n> **No livro:** \"Soros isotônicos devem ser a primeira escolha para hidratação intravenosa de manutenção\" [[Urgências e emergências pediátricas 2023 Soperj, cap. 7, p. 78]]\n\nA SOPERJ mira 135 a 145 mEq/L [[cap. 7, p. 80]]. Ficam fora: recém-nascido, cardiopata, neurocirúrgico, doença renal ou hepática, diabete insípido e outros [[cap. 7, p. 78]].\n\n### Divergência entre livros e prova\n\nO Tratado ainda reproduz a mistura 4:1 de glicosado com fisiológico [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]], com cerca de 31 mEq/L (154 / 5). Ela também segue no plano C da desidratação por diarreia, na SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]] e na norma de 2023 [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]. Este caso é outro: pneumonia, sem diarreia nem desidratação. Em 2013 a banca usou 3 mEq para cada 100 mL, ou 30 mEq/L: um quinto do soro fisiológico. Se a questão citar aquele manual, responda por ele.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2013 (questão 8), com o soro de 30 mEq/L, e pode cobrar assim: a recomendação mudou para o isotônico, e a prova pode pedir volume e sódio juntos.",
+  "correta": "**D: 1.300 mL, com 140 mEq/L de sódio.** São 1.300 mL pela regra [[Urgências e emergências pediátricas 2023 Soperj, cap. 7, p. 79]], com sódio isotônico [[cap. 7, p. 78]] [[Pronto-Socorro USP, cap. 77, p. 1467]].",
+  "incorretas": {
+   "A": "**Erra água e sódio.** 100 mL/kg só valem para os primeiros 10 kg [[Urgências e emergências pediátricas 2023 Soperj, cap. 7, p. 79]], e o soro é hipotônico [[Pronto-Socorro USP, cap. 77, p. 1465]].",
+   "B": "**Água certa, sódio de outra época.** É o soro clássico, hoje ligado a hiponatremia no hospital [[Pronto-Socorro USP, cap. 77, p. 1467]].",
+   "C": "**Sódio certo, água demais.** Usou 100 mL/kg para os 16 kg [[Urgências e emergências pediátricas 2023 Soperj, cap. 7, p. 79]]."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I, cap. 7 (Fluidoterapia de manutenção)",
+    "pagina": "79"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Cap. 77 (Fluidoterapia de manutenção)",
+    "pagina": "1466"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Cap. 77 (Fluidoterapia de manutenção)",
+    "pagina": "1467"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I, cap. 7 (Fluidoterapia de manutenção)",
+    "pagina": "78"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I, cap. 7 (Fluidoterapia de manutenção)",
+    "pagina": "80"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Cap. 77 (Fluidoterapia de manutenção)",
+    "pagina": "1465"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V, cap. 25 (Gastroenterite aguda)",
+    "pagina": "271"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Plano C",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Osso parado perde cálcio. A imobilização longa aumenta a esclerostina, proteína que ativa a reabsorção do osso, e o cálcio vai para o sangue [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]].\n\n### Como reconhecer\n\nMuita urina, sede, falta de apetite, prisão de ventre, fraqueza e sonolência, com ==QT curto== [[cap. 10, p. 1519]]. Acima de ==14 mg/dL é grave== [[cap. 10, p. 1519]].\n\n### O que fazer\n\nA poliúria desidrata. ==O soro vem primeiro==: ele repõe o volume e faz o rim eliminar cálcio [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 468]]. A USP usa salina a 0,9%, 10 a 20 mL/kg, e/ou 1,5 a 2 vezes a manutenção. Depois entram furosemida, calcitonina e bisfosfonato; diálise, se houver risco de vida [[Pronto-Socorro USP, cap. 54, p. 966]]. A SOPERJ também começa pela reposição salina em quem está seco [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 468]].\n\n> **No livro:** \"O passo inicial na avaliação da hipercalcemia consiste na avaliação do PTH, para definir se é dependente ou não do PTH.\" [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]]\n\nNa imobilização, a causa independe do PTH, o hormônio das paratireoides [[cap. 10, p. 1519]].\n\nEm 2014 a banca deu a história e o QT curto e pediu só o nome. A onda T apiculada do enunciado tentava levar para potássio alto.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2014 (questão 41) e pode cobrar assim: o diagnóstico já vem no exame e a prova pede o que fazer.",
+  "correta": "**C: Hidratação com salina a 0,9% e dosagem de PTH.** Está seca e com cálcio acima de 14: repõe-se volume [[Pronto-Socorro USP, cap. 54, p. 966]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 468]] e investiga-se com PTH [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]].",
+  "incorretas": {
+   "A": "**Mais cálcio sobre cálcio alto.** O gluconato trata hipocalcemia sintomática [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 467]] e potássio alto.",
+   "B": "**Tiazídico sobe o cálcio.** Ele está entre as causas de hipercalcemia [[Pronto-Socorro USP, cap. 54, p. 965]]. O diurético usado é a furosemida [[cap. 54, p. 966]].",
+   "D": "**Vitamina D em excesso é causa.** A intoxicação por ela eleva o cálcio [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 10 (Distúrbios do metabolismo do cálcio, fósforo e magnésio)",
+    "pagina": "1519"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "468"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "966"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção X, cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "467"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "965"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

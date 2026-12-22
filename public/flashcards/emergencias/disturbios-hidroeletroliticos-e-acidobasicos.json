@@ -1,0 +1,552 @@
+{
+ "area": "Emergências",
+ "subtema": "Distúrbios hidroeletrolíticos e acidobásicos",
+ "cartoes": [
+  {
+   "id": "hidro-01",
+   "frente": "Hiponatremia de início desconhecido: tratar como aguda ou crônica?",
+   "verso": "==Crônica==, para não corrigir rápido demais [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1179]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1179
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#o-que-a-prova-cobra"
+  },
+  {
+   "id": "hidro-02",
+   "frente": "Glicose alta: quanto o sódio cai para cada 100 mg/dL acima de 100?",
+   "verso": "==Cerca de 2 mEq/L== [[Pronto-Socorro USP, cap. 54, p. 930]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 930
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-descobrir-a-causa"
+  },
+  {
+   "id": "hidro-03",
+   "frente": "Criança seca, sódio baixo e sódio urinário acima de 20: de onde vem a perda?",
+   "verso": "==Do rim==, por exemplo diurético ou perdedora de sódio [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1179]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1179
+   },
+   "questoes": [
+    "tep-2014-3"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-descobrir-a-causa"
+  },
+  {
+   "id": "hidro-04",
+   "frente": "Sódio baixo e sódio urinário alto após lesão cerebral: o que separa perdedora de sódio de secreção inapropriada?",
+   "verso": "==O volume==: a primeira está seca [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1179]]; a segunda não tem hipovolemia [[Pronto-Socorro USP, cap. 54, p. 933]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1179
+   },
+   "questoes": [
+    "tep-2014-3"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-descobrir-a-causa"
+  },
+  {
+   "id": "hidro-05",
+   "frente": "Qual osmolalidade da urina entra nos critérios de secreção inapropriada do hormônio antidiurético?",
+   "verso": "==Acima de 100 mOsm/L==, com plasma diluído [[Pronto-Socorro USP, cap. 54, p. 933]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 933
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-descobrir-a-causa"
+  },
+  {
+   "id": "hidro-06",
+   "frente": "Secreção inapropriada sem sintoma grave: qual é a base do tratamento?",
+   "verso": "==Restringir água== e tratar a causa [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1180
+   },
+   "questoes": [
+    "tep-1998-65"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-corrigir-sem-lesar"
+  },
+  {
+   "id": "hidro-07",
+   "frente": "Convulsão por sódio baixo: qual a dose de cloreto de sódio a 3% na USP?",
+   "verso": "==2 mL/kg (máximo 100 mL) em 10 a 20 minutos==, até três vezes [[Pronto-Socorro USP, cap. 54, p. 938]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 938
+   },
+   "questoes": [
+    "tep-2001-44",
+    "tep-2004-18"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-corrigir-sem-lesar"
+  },
+  {
+   "id": "hidro-08",
+   "frente": "1 mL/kg de cloreto de sódio a 3% sobe o sódio em quanto?",
+   "verso": "==Cerca de 1 mEq/L==, se não há perda urinária de água livre [[Pronto-Socorro USP, cap. 54, p. 938]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 938
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-corrigir-sem-lesar"
+  },
+  {
+   "id": "hidro-09",
+   "frente": "Como preparar 100 mL de cloreto de sódio a 3%?",
+   "verso": "==89 mL de salina a 0,9% + 11 mL de cloreto de sódio a 20%== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1180
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-corrigir-sem-lesar"
+  },
+  {
+   "id": "hidro-10",
+   "frente": "Alto risco de desmielinização: qual o teto de subida do sódio em 24 horas na USP?",
+   "verso": "==6 a 8 mEq/L== [[Pronto-Socorro USP, cap. 54, p. 937]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 937
+   },
+   "questoes": [
+    "tep-2008-41"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-corrigir-sem-lesar"
+  },
+  {
+   "id": "hidro-11",
+   "frente": "Sódio corrigido depressa; dias depois, disartria e tetraplegia. Qual o diagnóstico?",
+   "verso": "==Desmielinização osmótica== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1180]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1180
+   },
+   "questoes": [
+    "tep-2008-41"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-corrigir-sem-lesar"
+  },
+  {
+   "id": "hidro-12",
+   "frente": "Por que o sódio pode subir sozinho após expandir uma criança com diarreia?",
+   "verso": "O volume ==desliga o hormônio antidiurético== e a água sai pela urina [[Pronto-Socorro USP, cap. 54, p. 939]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 939
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#sodio-baixo-corrigir-sem-lesar"
+  },
+  {
+   "id": "hidro-13",
+   "frente": "Hipernatremia crônica: qual a queda máxima do sódio por hora?",
+   "verso": "==0,5 mEq/L por hora== [[Pronto-Socorro USP, cap. 54, p. 945]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 945
+   },
+   "questoes": [
+    "tep-1998-9"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#sodio-alto"
+  },
+  {
+   "id": "hidro-14",
+   "frente": "Convulsão durante a correção rápida do sódio alto: qual a causa provável?",
+   "verso": "==Edema cerebral== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1181]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1181
+   },
+   "questoes": [
+    "tep-1998-9"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#sodio-alto"
+  },
+  {
+   "id": "hidro-15",
+   "frente": "Qual a via preferida para repor água livre na hipernatremia?",
+   "verso": "==Enteral==, pela boca ou por sonda [[Pronto-Socorro USP, cap. 54, p. 945]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 945
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#sodio-alto"
+  },
+  {
+   "id": "hidro-16",
+   "frente": "Poliúria, sódio alto e urina diluída após neurocirurgia: diagnóstico?",
+   "verso": "==Diabete insípido central== [[Pronto-Socorro USP, cap. 54, p. 943]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 943
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#sodio-alto"
+  },
+  {
+   "id": "hidro-17",
+   "frente": "Quais as primeiras alterações do eletrocardiograma na hipocalemia?",
+   "verso": "==Onda T achatada e onda U== [[Pronto-Socorro USP, cap. 54, p. 951]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 951
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#potassio-o-eletrocardiograma-decide"
+  },
+  {
+   "id": "hidro-18",
+   "frente": "Abaixo de que valor o potássio é reposto pela veia, mesmo sem sintomas?",
+   "verso": "==2,5 mEq/L== [[Pronto-Socorro USP, cap. 54, p. 952]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 952
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#potassio-o-eletrocardiograma-decide"
+  },
+  {
+   "id": "hidro-19",
+   "frente": "Hipocalemia que não melhora com potássio: que outro íon dosar?",
+   "verso": "==Magnésio== [[Pronto-Socorro USP, cap. 54, p. 974]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 974
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#potassio-o-eletrocardiograma-decide"
+  },
+  {
+   "id": "hidro-20",
+   "frente": "Potássio alto com QRS alargado: qual a primeira droga?",
+   "verso": "==Cálcio venoso== (gluconato ou cloreto) [[Pronto-Socorro USP, cap. 54, p. 957]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 957
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#potassio-o-eletrocardiograma-decide"
+  },
+  {
+   "id": "hidro-21",
+   "frente": "Quanto dura o efeito do gluconato de cálcio na hipercalemia?",
+   "verso": "==30 a 60 minutos==, sem baixar o potássio [[Pronto-Socorro USP, cap. 54, p. 957]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 957
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#potassio-o-eletrocardiograma-decide"
+  },
+  {
+   "id": "hidro-22",
+   "frente": "Alcalemia: o que acontece com o cálcio ionizado e com o total?",
+   "verso": "==O ionizado cai; o total não muda== [[Pronto-Socorro USP, cap. 54, p. 960]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 960
+   },
+   "questoes": [
+    "tep-1998-66"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#calcio-e-magnesio"
+  },
+  {
+   "id": "hidro-23",
+   "frente": "Como fica o intervalo QT no cálcio baixo?",
+   "verso": "==Longo== [[Pronto-Socorro USP, cap. 54, p. 963]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 963
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#calcio-e-magnesio"
+  },
+  {
+   "id": "hidro-24",
+   "frente": "Como fica o intervalo QT no cálcio alto?",
+   "verso": "==Curto== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 10 (Distúrbios do metabolismo do cálcio, fósforo e magnésio)",
+    "pagina": 1519
+   },
+   "questoes": [
+    "tep-2014-41"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#calcio-e-magnesio"
+  },
+  {
+   "id": "hidro-25",
+   "frente": "Semanas de imobilização, prisão de ventre e poliúria: que eletrólito dosar?",
+   "verso": "==Cálcio==, que pode estar alto [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 10 (Distúrbios do metabolismo do cálcio, fósforo e magnésio)",
+    "pagina": 1519
+   },
+   "questoes": [
+    "tep-2014-41"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#calcio-e-magnesio"
+  },
+  {
+   "id": "hidro-26",
+   "frente": "Qual o exame inicial para investigar hipercalcemia?",
+   "verso": "==PTH== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 10 (Distúrbios do metabolismo do cálcio, fósforo e magnésio)",
+    "pagina": 1519
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#calcio-e-magnesio"
+  },
+  {
+   "id": "hidro-27",
+   "frente": "Fórmula de WINTER: qual a pCO2 esperada na acidose metabólica?",
+   "verso": "==1,5 x bicarbonato + 8, com margem de 2== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1186
+   },
+   "questoes": [
+    "tep-2011-3"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#gasometria-em-tres-passos"
+  },
+  {
+   "id": "hidro-28",
+   "frente": "Acidose metabólica com pCO2 acima da esperada: o que está somado?",
+   "verso": "==Acidose respiratória== (acidose mista) [[Pronto-Socorro USP, cap. 55, p. 1002]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": 1002
+   },
+   "questoes": [
+    "tep-2011-3"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#gasometria-em-tres-passos"
+  },
+  {
+   "id": "hidro-29",
+   "frente": "Acidose respiratória crônica: quanto sobe o bicarbonato para cada 10 mmHg de pCO2?",
+   "verso": "==3 mEq/L no Tratado== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]]; ==4 na USP== [[Pronto-Socorro USP, cap. 55, p. 986]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1187
+   },
+   "questoes": [
+    "tep-2010-28",
+    "tep-2004-11"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#gasometria-em-tres-passos"
+  },
+  {
+   "id": "hidro-30",
+   "frente": "pH normal com pCO2 e bicarbonato alterados: o que supor?",
+   "verso": "==Distúrbio misto== [[Pronto-Socorro USP, cap. 55, p. 1002]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": 1002
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#gasometria-em-tres-passos"
+  },
+  {
+   "id": "hidro-31",
+   "frente": "Como se calcula o anion gap?",
+   "verso": "==Sódio - (cloro + bicarbonato)==; normal de 8 a 16 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1185]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1185
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#acidose-metabolica-e-anion-gap"
+  },
+  {
+   "id": "hidro-32",
+   "frente": "Acidose da sepse com anion gap alto: qual o ácido principal?",
+   "verso": "==Ácido láctico== [[Pronto-Socorro USP, cap. 55, p. 989]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": 989
+   },
+   "questoes": [
+    "tep-1998-62"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#acidose-metabolica-e-anion-gap"
+  },
+  {
+   "id": "hidro-33",
+   "frente": "Qual a principal causa de acidose com anion gap normal?",
+   "verso": "==Diarreia== [[Pronto-Socorro USP, cap. 55, p. 988]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": 988
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#acidose-metabolica-e-anion-gap"
+  },
+  {
+   "id": "hidro-34",
+   "frente": "Qual a fórmula do bicarbonato a repor, em mEq?",
+   "verso": "==(15 - bicarbonato) x 0,3 x peso== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1186]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 11 (Distúrbios metabólicos do sódio e do potássio e do equilíbrio acidobásico)",
+    "pagina": 1186
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#acidose-metabolica-e-anion-gap"
+  },
+  {
+   "id": "hidro-35",
+   "frente": "Vômitos repetidos: por onde se perde a maior parte do potássio?",
+   "verso": "==Pela urina==, por ação da aldosterona [[Pronto-Socorro USP, cap. 54, p. 949]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": 949
+   },
+   "questoes": [
+    "tep-1998-10"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#alcalose-metabolica-e-vomitos"
+  },
+  {
+   "id": "hidro-36",
+   "frente": "Alcalose por vômitos: o que repor?",
+   "verso": "==Volume com cloreto de sódio, e cloreto de potássio== [[Pronto-Socorro USP, cap. 55, p. 994]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Seção VIII, cap. 55 (Distúrbios acidobásicos)",
+    "pagina": 994
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#alcalose-metabolica-e-vomitos"
+  },
+  {
+   "id": "hidro-37",
+   "frente": "Desidratação grave a partir de 1 ano: qual a expansão na norma de 2023 do Ministério da Saúde?",
+   "verso": "==30 mL/kg em 30 minutos e depois 70 mL/kg em 2 horas e 30==, com solução isotônica [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": 1572
+   },
+   "questoes": [
+    "tep-2002-54",
+    "tep-2012-10"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#soro-expandir-e-manter"
+  },
+  {
+   "id": "hidro-38",
+   "frente": "Qual soro de manutenção é a primeira escolha dos 28 dias aos 18 anos?",
+   "verso": "==Isotônico==, com as exceções da lista [[Urgências e emergências pediátricas 2023 Soperj, cap. 7, p. 78]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I, cap. 7 (Fluidoterapia de manutenção)",
+    "pagina": 78
+   },
+   "questoes": [],
+   "resumo": "disturbios-hidroeletroliticos#soro-expandir-e-manter"
+  },
+  {
+   "id": "hidro-39",
+   "frente": "Norma antiga (manual de dengue de 2011): 3 mEq de sódio em 100 mL são que fração do soro fisiológico?",
+   "verso": "==Um quinto==: 30 contra 154 mEq/L [[Pronto-Socorro USP, cap. 77, p. 1469]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "Cap. 77 (Fluidoterapia de manutenção)",
+    "pagina": 1469
+   },
+   "questoes": [
+    "tep-2013-8"
+   ],
+   "resumo": "disturbios-hidroeletroliticos#soro-expandir-e-manter"
+  }
+ ]
+}
