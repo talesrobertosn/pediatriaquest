@@ -45,7 +45,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
     {estado==="falhou" && <p className="ped-cm-espera" role="status">O comentário não pôde ser carregado. <button type="button" className="ped-cm-vinculo" onClick={tentar}>Tentar de novo</button></p>}
     {estado==="pronto" && <p className="ped-cm-preparo">
       <Hourglass aria-hidden="true"/>
-      <span><strong>Comentário em preparo.</strong> {livro?"Compare a sua resposta com o caderno original.":gabarito?(q.prova.tipo==="simulado"?"Gabarito do Ped Questões: ":"Por enquanto vale o gabarito da banca: ")+rotulo(gabarito)+".":"Esta questão está sem gabarito confirmado."}</span>
+      <span><strong>Comentário em preparo.</strong> {gabarito?(q.prova.tipo==="simulado"?"Gabarito do Ped Questões: ":"Por enquanto vale o gabarito da banca: ")+rotulo(gabarito)+".":"Esta questão está sem gabarito confirmado."}</span>
     </p>}
     {estado!=="carregando" && apoio}
   </section>;
@@ -59,16 +59,14 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
       </div>
     </header>
 
-    {c.conferido
-      ? <p className="ped-cm-selo ped-cm-selo--ok"><BadgeCheck aria-hidden="true"/> Comentário conferido pela pediatra</p>
-      : <p className="ped-cm-selo"><Hourglass aria-hidden="true"/> Comentário aguardando revisão da pediatra</p>}
+    {c.conferido && <p className="ped-cm-selo ped-cm-selo--ok"><BadgeCheck aria-hidden="true"/> Comentário conferido pela pediatra</p>}
 
     {partes.length>=3 && <nav className="ped-cm-indice" aria-label="Neste comentário">
       <span>Neste comentário</span>
       {partes.map(([parte,nome])=><button key={parte} type="button" onClick={()=>irPara(parte)}>{nome}</button>)}
     </nav>}
 
-    {ordem && <p className="ped-cm-nota">As letras citadas no texto do comentário são as do caderno original.</p>}
+    {ordem && <p className="ped-cm-nota">As letras citadas no texto do comentário são as da prova original.</p>}
 
     {c.alerta && <div className="ped-cm-alerta" role="note">
       <TriangleAlert aria-hidden="true"/>

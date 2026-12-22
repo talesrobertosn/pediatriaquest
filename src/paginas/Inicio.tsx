@@ -75,8 +75,6 @@ export function Inicio(){
       <section className="ini-nivel ini-acervo" aria-label="O que há no acervo">
         <p className="ini-rotulo">No acervo</p>
         <dl className="ini-acervo__numeros" aria-busy={!n}>
-          <div><dt>questões de provas</dt><dd>{n?n.questoes.toLocaleString("pt-BR"):"…"}</dd></div>
-          <div><dt>cadernos</dt><dd>{n?n.cadernos:"…"}</dd></div>
           <div><dt>edições do TEP{n?", de "+n.de+" a "+n.ate:""}</dt><dd>{n?n.edicoesTep:"…"}</dd></div>
           <div><dt>calculadoras em teste</dt><dd>{ferramentas.length}</dd></div>
         </dl>
