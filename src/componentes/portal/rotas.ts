@@ -34,6 +34,7 @@ export const PRINCIPAIS: Pagina[] = [
   { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "treinar", chaves: "questoes fazer praticar sessao estudar prova treino filtros tep" },
   { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "menu-1", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
   { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "menu-0", chaves: "revisar repeticao espacada voltar fila hoje" },
+  { destino: "/flashcards", rotulo: "Flashcards", texto: "Memorize com revisões rápidas.", icone: "menu-3", selo: "Prévia", chaves: "cartas cartoes cards memorizar anki baralho repeticao espacada" },
   { destino: "/resumos", rotulo: "Resumos", texto: "Leia os resumos do TEP por área.", icone: "resumos", selo: "Prévia", chaves: "livro capitulo resumo biblioteca leitura ler tratado" },
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
@@ -117,7 +118,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = ["", "treinar", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "vacinas", "sobre", "planos", "creditos", "menu"];
+  "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "vacinas", "sobre", "planos", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {
