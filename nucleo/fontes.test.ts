@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {ferramentas} from "./registro.js";
+import {ferramentasComConferencia as ferramentas} from "./registro.js";
 import {fichas} from "./fontes.js";
 
 describe("Rastreabilidade das calculadoras",()=>{

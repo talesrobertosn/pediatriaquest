@@ -5,7 +5,8 @@ import type { Uso } from "./doses.js";
 import { anestesicosLocais, drogas } from "./drogas.js";
 import { pontosFrequencia } from "./escoresLivros.js";
 import { idadeCapurro } from "./escoresArtigos.js";
-import { ferramentaPorId, ferramentas } from "./registro.js";
+import { EM_CONFERENCIA, ferramentaPorId as publicada, ferramentas as publicadas, ferramentasComConferencia as ferramentas } from "./registro.js";
+const ferramentaPorId = (id: string) => ferramentas.find((f) => f.id === id);
 import { maximoAnestesico, mlPorHora } from "./sedacao.js";
 import { atropina, CENARIOS } from "./sequencia.js";
 import type { Resultado, Valores } from "./tipos.js";
@@ -445,5 +446,15 @@ describe("escores com fonte de fora dos livros", () => {
   });
   it("só as três avisam que a tabela não está nos livros", () => {
     expect(ferramentas.filter((f) => f.fonteExterna).map((f) => f.id)).toEqual(["capurro-somatico", "alvarado", "pram"]);
+  });
+});
+
+describe("calculadoras em conferência", () => {
+  it("não aparecem no site nem abrem por endereço direto", () => {
+    for (const id of EM_CONFERENCIA) {
+      expect(ferramentaPorId(id)).toBeDefined();
+      expect(publicada(id)).toBeUndefined();
+      expect(publicadas.map((f) => f.id)).not.toContain(id);
+    }
   });
 });
