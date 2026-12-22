@@ -2,7 +2,7 @@ import {Comparacao} from "../Percentuais";
 import {baixarCsv} from "../csv";
 import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
 import {ArrowRight,BookOpen,CircleCheck,CircleHelp,Clock,Dices,Download,Eye,Flame,Printer,RotateCcw,Target,TriangleAlert} from "lucide-react";
-import {Personagem} from "../../componentes/Personagem";
+import {Animado} from "../../componentes/Animado";
 import {urlResumo,usarLivros} from "../../biblioteca/dados";
 import {calcularStreak,META_STREAK_DIARIA} from "../../estado/streak";
 import {registros} from "../historico";
@@ -76,7 +76,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
   return <article className="ped-sessao rs">
     {revisao&&<ResultadoRevisao revisao={revisao} linhas={r.linhas} registro={registro}/>}
     <section className="rs-topo">
-      <Personagem quem={r.pct!==null&&r.pct>=70?"pepe":"gigi"} movimento={r.pct!==null&&r.pct>=70?"festa":"pensando"} tamanho={132}/>
+      <Animado personagem={r.pct!==null&&r.pct>=70?"pepe":"gigi"} acao={r.pct!==null&&r.pct>=70?"comemora":"pensa"} tamanho={132}/>
       <div className="rs-topo__texto">
         <p className="rs-rotulo">{esgotado?"Tempo esgotado":simulado?"Simulado entregue":"Sessão concluída"} · {titulo}</p>
         <h1 ref={topo} tabIndex={-1}>{manchete(r.pct,nome)}</h1>

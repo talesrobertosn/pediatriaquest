@@ -1,7 +1,7 @@
 import {tabularDialogo} from "../../componentes/usarFocoModal";
 import {useLayoutEffect,useRef} from "react";
 import {ArrowRight,BookOpen,Check,Flag,X} from "lucide-react";
-import {Personagem} from "../../componentes/Personagem";
+import {Animado} from "../../componentes/Animado";
 import {duracaoCurta} from "./calculosDaSessao";
 import "./fim-sessao.css";
 
@@ -36,7 +36,7 @@ export function FimSessao({total,acertos,simulado,nome,melhorTema,oportunidade,f
   return <dialog onKeyDown={tabularDialogo} className="ped-fim" ref={caixa} aria-labelledby="ped-fim-titulo" onCancel={e=>{e.preventDefault();ler()}}>
     <button type="button" className="ped-fim__fechar" aria-label={simulado?"Fechar e revisar antes de entregar":"Fechar e ler o comentário da última questão"} onClick={ler}><X aria-hidden="true"/></button>
     <div className="ped-fim__mesa" aria-hidden="true">
-      <Personagem quem={mostra?"pepe":"gigi"} movimento={mostra?"festa":"aceno"} tamanho={116}/>
+      <Animado personagem={mostra?"pepe":"gigi"} acao={mostra?"comemora":"aceno"} tamanho={116}/>
       <ol className="ped-fim__folha" data-neutra={!mostra} data-compacta={folha.length>60}>{folha.map((s,i)=><li key={i} data-situacao={s}/>)}</ol>
     </div>
     <p className="ped-fim__rotulo">{simulado?<Flag aria-hidden="true"/>:<Check aria-hidden="true"/>}{simulado?"Simulado completo":"Sessão concluída"}</p>
