@@ -15,6 +15,7 @@ Atualizado pelo Claude (coordenador). Estados: a fazer, fazendo, em revisão, pr
 | 10 | Conferidor automático de estilo dos lotes (`scripts/conteudo/checar.mjs`) | Codex | `codex/checar-estilo` | a fazer | `../.fila/tarefa-9.md` |
 | 11 | Mapa da banca por assunto (`scripts/simulados/mapear-banca.mjs`) | Codex | `codex/mapa-da-banca` | a fazer | `../.fila/tarefa-11.md` |
 | 12 | Índice e recorte de quadros, tabelas e figuras dos livros | Codex | `codex/figuras-livros` | a fazer | `../.fila/tarefa-10.md`; recortes fora do git |
+| 13 | Figuras nos comentários e blocos do Orto (`!tabela`, `!figura`, `!questoes`) no leitor de resumos | Codex | `codex/figuras-e-blocos` | a fazer | `../.fila/tarefa-12.md`; nenhum recorte de livro no git |
 | 9 | Conteúdo por assunto, na ordem do que mais cai: comentários, Ped Simulados e resumo (`docs/REGRAS-CONTEUDO.md`) | Claude | `claude/conteudo-*` | fazendo | Vacinação comentada e com resumo; Ética e bioética em andamento |
 
 ## Como o Claude chama o Codex

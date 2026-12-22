@@ -68,14 +68,44 @@ Questões autorais por engenharia reversa das provas, como os OrtoQuestões Simu
   o ano em que o fato caiu (por exemplo "o TEP de 2018, questão 3, cobrou...") e o que esta questão acrescenta.
 - Toda questão cita o livro, como qualquer comentário.
 
-## 4. Resumo
+## 4. Resumo (igual ao do Orto)
 
-Igual ao do Orto: resumo é aula, cada seção explica como uma miniaula; abre dizendo como a banca cobra o assunto
-(quantas questões, em que blocos); traz "> Na prova:" nos pontos de memória; liga cada seção às questões e aos
-simulados que ela explica (`ligacoes`); lista as referências lidas. Formato e publicação em
-`scripts/resumos/` (um `<id>.json` por resumo em `../conteudo-ped/claude/resumos/`).
+Resumo é aula, não resumo: cada seção explica como uma miniaula, com o texto mais autoral possível. Estrutura
+dos resumos do Orto (`~/oq-pub/conteudo/biblioteca/<id>.md`), que o Ped segue:
 
-## 5. Fontes e citação
+- **Abertura "Como ler este resumo"**: de que livro e capítulos ele vem, a ideia que organiza o assunto e como a
+  banca cobra (quantas questões, em que provas, em que blocos), fechando com um "> **Na prova:**".
+- **Seções** na ordem lógica do assunto, cada uma marcada pelo que ela é para a prova: `confirmado` (tem questão
+  de prova oficial ligada), `clinico` ou `fundamento`.
+- **Tabela** quando compara de fato, sempre com a fonte no título. Gráfico do livro vira tabela.
+- **Bloco de questões** ao fim de cada ponto cobrado, com três linhas: `conceito` (o fato em uma frase), `como`
+  (como a prova perguntou, com prova e ano) e `armadilha` (o que as alternativas erradas fazem). Questão de prova
+  é ligada como relacionada; Ped Simulado, como treino. Todas as questões do assunto ficam ligadas na seção certa.
+- **Figura** só quando necessária (seção 5).
+- Tamanho: 45 mil caracteres ou mais, sem seção-enchimento.
+- Resumo existente não perde ligação de questão ao ser revisto.
+
+Publicação em `scripts/resumos/` (um `<id>.json` por resumo em `../conteudo-ped/claude/resumos/`).
+
+## 5. Figuras dos livros (Tales, 22/12/2026: comentários e resumos levam imagem, no padrão do Orto)
+
+- **Critério do Orto (Tales, 08/12/2026):** a figura entra quando, sem ela, o aluno erra ou não entende o ponto que
+  a questão ou a seção cobra: sinal de imagem que só se reconhece vendo, lesão de pele, radiografia,
+  eletrocardiograma, curva de crescimento, classificação desenhada, técnica (pega da mama, manobra, punção),
+  algoritmo. Não entra a que só ilustra ou repete o texto, nem em pergunta de número, epidemiologia, conduta em
+  lista, norma ética. Uma questão sem figura, por bom motivo, é resultado tão bom quanto uma com figura.
+- **Recorte da figura do livro, nunca gerada nem redesenhada.** Reusar antes de recortar. Sem a legenda original
+  nem texto de outra figura; largura final entre 600 e 1600 px.
+- **Legenda:** "Fonte: <livro>, <edição> (<ano>), <capítulo>, Fig. ou Quadro N. <o que a figura mostra, em uma ou
+  duas frases nossas>".
+- **O texto diz o que olhar na figura**, no ponto da explicação em que ela entra.
+- Comentário: campo `imagens` (0 a 2 por questão), cada uma com `arquivo`, `legenda`, `largura`, `altura`.
+- **Nunca foto com rosto nem dado de paciente** (conferir nome, data e hora nos cantos de radiografias).
+- Cada decisão é registrada com o motivo (`id`, sim ou não, figura, motivo).
+- **Onde as figuras ficam publicadas é decisão em aberto do Tales** (o repositório do Ped é público; o do Orto é
+  privado). Até ele decidir, os recortes ficam em `~/PedQuestoes/Biblioteca/figuras/`, fora do git.
+
+## 6. Fontes e citação
 
 - Os livros ficam em `~/PedQuestoes/Biblioteca/livros/` e se consultam com `python3 scripts/livros/livros.py`
   (`lista`, `sumario`, `buscar`, `ler`).
@@ -86,14 +116,14 @@ simulados que ela explica (`ligacoes`); lista as referências lidas. Formato e p
   no livro ou na própria norma lida. Estudo citado só se estiver nas referências do capítulo.
 - Fato sem fonte lida sai do texto ou vira pendência. Nenhuma dose, limite ou referência inventados.
 
-## 6. Nunca
+## 7. Nunca
 
 - Travessão, itálico ou emoji no texto do site. Epônimos e classificações em MAIÚSCULAS.
 - Escrever que o livro é PDF, "folha", "página do PDF" ou "sem página impressa" no texto que o aluno lê.
 - Livros, provas originais e a pasta `conteudo-ped` no git.
 - Dado de paciente, nem em exemplo.
 
-## 7. Publicar
+## 8. Publicar
 
 ```
 node scripts/comentarios/publicar.mjs     comentários para public/provas/comentarios/
