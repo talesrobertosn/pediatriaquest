@@ -1,0 +1,550 @@
+{
+ "1": {
+  "conceito": "Depois dos passos iniciais (aquecer, posicionar, aspirar se preciso e secar), duas coisas decidem a conduta: a respiração e a frequência cardíaca. ==Apneia, respiração irregular ou frequência cardíaca abaixo de 100 bpm indicam ventilação com pressão positiva==, que deve começar até os 60 segundos de vida, o chamado minuto de ouro [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 828]].\n\nA lógica é fisiológica. O recém-nascido que não respira mantém o pulmão cheio de líquido. Sem ar no alvéolo, os vasos pulmonares não se abrem, a oxigenação não melhora e o coração desacelera. A bradicardia neonatal é, quase sempre, consequência da falta de insuflação do pulmão. Por isso o tratamento é ventilar, e não estimular o coração.\n\nNo recém-nascido de 34 semanas ou mais, a ventilação começa com ar ambiente (21%) [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 17]]. A interface habitual é a máscara facial, com balão autoinflável ou peça T. Enquanto um profissional ventila, outro coloca os eletrodos do monitor e o sensor de oxímetro no pulso direito. A resposta se mede pela subida da frequência cardíaca.\n\n> **Na prova:** frequência cardíaca de 82 não é caso de massagem. A massagem só entra com menos de 60 bpm, depois de 30 segundos de ventilação bem feita.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questão 3) e 2014 (questão 16) e pode cobrar assim: bebê sem respiração eficaz depois dos passos iniciais, com FC abaixo de 100.",
+  "correta": "**C: Iniciar ventilação com pressão positiva por máscara facial, em ar ambiente.** Há apneia e frequência cardíaca abaixo de 100 após os passos iniciais. Cada um desses achados, sozinho, já indicaria a ventilação, que no termo começa em ar ambiente.",
+  "incorretas": {
+   "A": "**Oxigênio inalatório** não insufla o pulmão de quem está em apneia. A espera de um minuto estoura o prazo de 60 segundos.",
+   "B": "**Massagem cardíaca** exige frequência abaixo de 60 bpm apesar de ventilação adequada. Aqui o bebê ainda nem foi ventilado.",
+   "D": "**Intubação com adrenalina** pula a ventilação por máscara. A droga só entra depois de ventilação por cânula e massagem sem resposta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "828"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "17"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Quando a ventilação é iniciada e a frequência cardíaca não sobe, a primeira hipótese é que o ar não está chegando ao pulmão. ==O tórax que não se expande é sinal de ventilação ineficaz==, e nenhum degrau acima funciona sem ventilação.\n\nA sequência de correção é curta: readaptar a máscara à face, reposicionar a cabeça em leve extensão, aspirar boca e nariz, ventilar com a boca levemente aberta e, por fim, aumentar a pressão em cerca de 5 cmH2O, até o máximo de 40 [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 25]]. Se depois disso a ventilação continuar sem efeito, considera-se falha da máscara facial e passa-se à cânula traqueal ou à máscara laríngea.\n\nO oxigênio suplementar vem depois da técnica. Oferecer mais oxigênio por um sistema que não ventila não muda nada [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 17]]. O melhor sinal de que a correção deu certo é a frequência cardíaca subir nos primeiros 15 a 30 segundos [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 24]].\n\n> **Na prova:** FC entre 60 e 100 com máscara mal ajustada pede correção. A massagem só entra abaixo de 60, com a ventilação já efetiva.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questão 3) e 2014 (questão 16) e pode cobrar assim: o passo seguinte quando a máscara não faz a FC subir.",
+  "correta": "**A: Rever a vedação da máscara, a posição da cabeça e a permeabilidade da via aérea, e ajustar a pressão.** A ventilação ainda não está efetiva, porque o tórax não se move. Corrigir máscara, posição, secreções e pressão é o que resolve a maioria dos casos.",
+  "incorretas": {
+   "B": "**Compressões torácicas** são para frequência abaixo de 60 bpm com ventilação adequada. Nenhum dos dois critérios está presente.",
+   "C": "**Oxigênio a 100%** sem corrigir a técnica não chega ao alvéolo e não faz a frequência subir.",
+   "D": "**Adrenalina** vem só depois de ventilação por cânula e massagem sem resposta. Agora o problema é mecânico."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "25"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "17"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "O mecônio aumenta a chance de o bebê precisar de ajuda, por isso a sala deve ter alguém apto a intubar. Mas ==o mecônio, fino ou espesso, não cria um fluxograma próprio==. A decisão segue a vitalidade, a respiração e a frequência cardíaca.\n\nNo bebê sem boa vitalidade, fazem-se os passos iniciais na mesa. Persistindo apneia, respiração irregular ou frequência abaixo de 100 bpm, ventila-se com máscara dentro dos primeiros 60 segundos.\n\n> **No livro:** \"A laringoscopia direta imediata com ou sem aspiração traqueal não deve ser realizada.\" [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]]\n\nA razão está nos estudos que compararam aspirar a traqueia com ventilar direto: não houve diferença em síndrome de aspiração meconial, encefalopatia ou sobrevida, e a aspiração atrasa a ventilação [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 14]].\n\nExceção: se houver obstrução da via aérea por mecônio, a traqueia é aspirada uma única vez pela cânula, e a ventilação vem em seguida. Provas antigas exigiam a aspiração traqueal sistemática. Essa regra foi abandonada.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 57), 2003 (questão 6) e 2007 (questão 12) e pode cobrar assim: o bebê deprimido com mecônio, agora com a regra atual de ventilar sem aspirar a traqueia.",
+  "correta": "**D: Iniciar ventilação com pressão positiva por máscara, em ar ambiente.** O bebê está em apneia e bradicárdico depois dos passos iniciais. A ventilação por máscara é a prioridade, mesmo com mecônio espesso.",
+  "incorretas": {
+   "A": "**Laringoscopia com aspiração traqueal** era a regra antiga. Hoje não é feita de rotina e atrasa o ar no pulmão.",
+   "B": "**Aspirar repetidas vezes** prolonga a apneia. Quando há obstrução, a aspiração traqueal é única.",
+   "C": "**Massagem cardíaca** só se a frequência ficar abaixo de 60 apesar de ventilação adequada, que ainda não foi feita."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "827"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "14"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "A vitalidade ao nascer é avaliada por duas perguntas: o bebê respira ou chora? O tônus está em flexão? Somadas à idade gestacional, elas definem se ele precisa sair de perto da mãe.\n\nNo recém-nascido de 34 semanas ou mais com boa vitalidade, ==o aspecto do líquido não muda a conduta==: ele fica com a mãe, aquecido, com a pele encostada na dela, com boca e narinas visíveis, e o cordão é clampeado com pelo menos 60 segundos [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 13]].\n\nTambém não se aspira a via aérea no momento do desprendimento da cabeça, seja o mecônio fino ou espesso [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]]. A via aérea não é aspirada de rotina. A sonda introduzida de forma brusca ou funda pode provocar resposta vagal, com apneia e bradicardia [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 13]].\n\nDepois, o que se faz é observar: respiração, frequência cardíaca, tônus e temperatura, com reavaliação contínua ainda na sala de parto.\n\n> **Na prova:** mecônio em bebê chorando e fletido é cuidado de rotina. A alternativa com mais procedimentos costuma ser a armadilha.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 57), 2003 (questão 6) e 2007 (questão 12) e pode cobrar assim: o mecônio em bebê vigoroso, em que a resposta é não intervir.",
+  "correta": "**B: Deixá-lo no colo materno, aquecido e com o rosto livre, e clampear o cordão passados 60 segundos ou mais.** É um bebê de termo, chorando e com bom tônus. O mecônio não retira a indicação de ficar com a mãe nem antecipa o clampeamento.",
+  "incorretas": {
+   "A": "**Clampeamento imediato e aspiração do estômago** não têm indicação em bebê vigoroso e interrompem a transição normal.",
+   "C": "**Aspiração no desprendimento da cabeça** não deve ser feita, qualquer que seja a viscosidade do mecônio.",
+   "D": "**Laringoscopia** em bebê vigoroso é invasiva e sem benefício. Não é feita de rotina nem no deprimido."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "827"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "13"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "A regra geral no mecônio é ventilar sem aspirar a traqueia. A exceção é a obstrução: se o ar não passa, ventilar não resolve. Em situações raras, o bebê não vigoroso com mecônio precisa de aspiração de boca e narinas, intubação e aspiração traqueal [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 14]].\n\nA técnica é específica. ==A aspiração traqueal é feita uma única vez==, pela própria cânula, ligada ao dispositivo para aspiração de mecônio e ao vácuo, com pressão máxima de 80 a 100 mmHg. Em seguida vem a ventilação, sem perder de vista o prazo dos primeiros 60 segundos.\n\nO Tratado também prevê que raramente seja preciso intubar para desobstruir a via aérea [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]].\n\nO que sinaliza a obstrução no caso é a falta de expansão torácica mesmo depois de corrigir a técnica, com mecônio visível. Sem esses achados, a laringoscopia com aspiração continuaria contraindicada como rotina.\n\n> **Na prova:** separe as duas situações. Mecônio com apneia: ventilar. Mecônio obstruindo a via aérea: desobstruir e ventilar.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 57) e 2007 (questão 12) e pode cobrar assim: a exceção em que a traqueia ainda é aspirada: obstrução da via aérea.",
+  "correta": "**A: Intubar, aspirar a traqueia uma vez pela cânula com o dispositivo para mecônio e retomar a ventilação.** A ventilação falhou apesar das correções e há obstrução por mecônio. É a situação em que a aspiração traqueal tem indicação, feita uma só vez.",
+  "incorretas": {
+   "B": "**Insistir na máscara** com a via aérea obstruída só prolonga a hipóxia. Oxigênio não atravessa a obstrução.",
+   "C": "**Massagem sem via aérea** não funciona: a bradicardia vem da falta de ventilação.",
+   "D": "**Aspirações repetidas da faringe** não desobstruem a traqueia e podem causar apneia e bradicardia por reflexo vagal."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "14"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "827"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Ao nascer, a saturação é baixa por natureza. O feto vive com saturação de oxigênio muito menor que a do adulto, e a subida é gradual. ==Um recém-nascido saudável tem cerca de 60 a 65% com 1 minuto e pode levar 5 minutos ou mais para passar de 90%== [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 15]].\n\nPor isso a cor não decide conduta. O que decide é a respiração e a frequência cardíaca, que aqui estão normais: ritmo regular e mais de 100 bpm, num bebê de termo com boa vitalidade. Ele segue em contato pele a pele, aquecido e observado.\n\nOxigênio suplementar é guiado pela oximetria pré-ductal (sensor no pulso direito), comparada ao alvo do minuto de vida, e usa blender. Oferecê-lo pela cor expõe o bebê ao excesso de oxigênio e aos radicais livres sem necessidade.\n\nA cor não entra entre os critérios que definem a conduta. Se surgirem desconforto, apneia ou queda da frequência, a conduta muda.\n\n> **Na prova:** provas antigas aceitavam oxigênio inalatório para cianose precoce. Hoje, com respiração regular e frequência acima de 100, observa-se.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2009 (questão 15) e pode cobrar assim: cianose no início da vida com boa respiração e boa frequência cardíaca.",
+  "correta": "**D: Mantê-lo com a mãe e seguir observando, sem oxigênio suplementar.** Cianose com 1 minuto é esperada na transição. Respiração regular e frequência de 138 bpm indicam que ele está se adaptando.",
+  "incorretas": {
+   "A": "**Oxigênio pela cor** não tem indicação. A saturação esperada nesse momento é baixa e a subida é gradual.",
+   "B": "**Ventilação com pressão positiva** exige apneia, respiração irregular ou frequência abaixo de 100.",
+   "C": "**Pressão contínua** é para quem respira com desconforto ou saturação abaixo do alvo, e no termo pede cautela pelo risco de pneumotórax."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "15"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "A frequência cardíaca é o principal parâmetro da reanimação: decide o passo seguinte e mostra se a ventilação funciona. Medir mal leva a erro. ==A palpação do cordão e a ausculta subestimam a frequência em cerca de 15 a 25 bpm== em comparação ao monitor cardíaco [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 14]].\n\nLogo depois dos passos iniciais, a primeira avaliação no recém-nascido de 34 semanas ou mais é feita pela ausculta do precórdio. Indicada a ventilação, passa-se ao monitor com três eletrodos, mais rápido e contínuo. O traçado não é usado para analisar ritmo, apenas para contar.\n\nA saturação é medida por oximetria de pulso, com o sensor no membro superior direito, na região do pulso radial. Esse é o território pré-ductal, que recebe sangue antes do canal arterial e reflete o que chega ao cérebro [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 16]]. A leitura confiável demora 1 a 2 minutos, e por isso o oxímetro sozinho não serve para os primeiros instantes.\n\n> **Na prova:** eletrodos para contar o coração, sensor no pulso direito para saber do oxigênio.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2009 (questão 15) e 2014 (questão 16) e pode cobrar assim: como medir FC e saturação quando a ventilação começa.",
+  "correta": "**C: Monitor cardíaco com três eletrodos e oxímetro no membro superior direito.** Reúne o método mais preciso para a frequência cardíaca e o local pré-ductal correto para a saturação.",
+  "incorretas": {
+   "A": "**Palpação do cordão** subestima a frequência, e o pé mede saturação pós-ductal.",
+   "B": "**Ausculta intermitente** serve para a primeira avaliação, não para acompanhar a ventilação, e o local do oxímetro importa.",
+   "D": "**Só o oxímetro** demora a captar o sinal, e o braço esquerdo não é o local pré-ductal de referência."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "14"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "16"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "828"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "A ventilação com pressão positiva é um tratamento com critério de começar e critério de parar. ==Com frequência cardíaca de 100 bpm ou mais e respiração espontânea e regular, ela é suspensa== [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 25]].\n\nEsse é o desfecho mais comum: de cada dez recém-nascidos ventilados com máscara ao nascer, nove melhoram e não precisam de nenhum outro procedimento. Continuar ventilando quem já respira bem aumenta o risco de pneumotórax e de distensão gástrica.\n\nSuspender a ventilação não significa encerrar o cuidado. O bebê continua aquecido e observado, com atenção à respiração, à frequência e à saturação, porque uma nova piora é possível, sobretudo nas primeiras horas. Quem recebeu ventilação prolongada deve ser acompanhado em área com recursos de cuidado intensivo [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 35]].\n\nO melhor indicador de eficácia é a frequência cardíaca, que sobe antes de o tônus e a cor melhorarem.\n\n> **Na prova:** se o bebê respondeu, não acrescente nada. Intubação e oxigênio a 100% não são prêmio de segurança.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questão 3) e 2014 (questão 16) e pode cobrar assim: o que fazer quando a ventilação funciona.",
+  "correta": "**B: Suspender a ventilação e seguir monitorando respiração, frequência cardíaca e saturação.** Os dois critérios para interromper estão presentes: frequência acima de 100 e respiração regular.",
+  "incorretas": {
+   "A": "**Prolongar a ventilação** em quem já respira expõe o pulmão à pressão sem benefício.",
+   "C": "**Intubar** não tem indicação: não há falha da máscara nem necessidade de massagem.",
+   "D": "**Oxigênio a 100%** não tem papel aqui. No termo, o oxigênio extra só entra se a saturação ficar abaixo do alvo."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "25"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "35"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "A escada da reanimação tem uma ordem. Primeiro, passos iniciais. Depois, ventilação. ==A massagem cardíaca entra quando a frequência continua abaixo de 60 bpm após 30 segundos de ventilação efetiva==, na prática já por cânula traqueal [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 28]].\n\nNo momento da massagem, o oxigênio vai a 100% e as compressões são sincronizadas com a ventilação, na relação de três para uma, o que dá 90 compressões e 30 ventilações por minuto.\n\nA massagem comprime o tórax e atrapalha a ventilação. Por isso só começa com o pulmão bem expandido e ventilado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 831]]. No caso, a expansão é boa e a ausculta é simétrica, ou seja, a ventilação está adequada e o coração ainda não respondeu.\n\nA adrenalina vem no degrau seguinte, se depois de 60 segundos de massagem com ventilação por cânula a frequência seguir abaixo de 60.\n\n> **Na prova:** 30 segundos de ventilação para decidir a massagem, 60 segundos de massagem para decidir a droga.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 57) e 2017 (questão 1), em casos de reanimação avançada e pode cobrar assim: o momento exato de começar a massagem.",
+  "correta": "**B: Iniciar massagem cardíaca coordenada com a ventilação, com oxigênio a 100%.** A ventilação está efetiva e a frequência permanece abaixo de 60. É a indicação de massagem.",
+  "incorretas": {
+   "A": "**Adrenalina** antes da massagem pula um degrau. Ela é indicada quando ventilação e compressões não bastam.",
+   "C": "**Expansor de volume** depende de perda de sangue ou choque, e não é feito em bólus rápido.",
+   "D": "**Hiperventilar** não trata a bradicardia e pode lesar o pulmão."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "28"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "831"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "No recém-nascido, a parada quase sempre é respiratória. Isso explica a relação diferente da usada em outras idades: ==três compressões para uma ventilação==, garantindo muitas ventilações. São 90 compressões e 30 ventilações por minuto, ou 120 eventos.\n\nOs polegares são posicionados no terço inferior do esterno, logo abaixo da linha que une os mamilos, poupando o apêndice xifoide, e as mãos envolvem o tórax. Essa técnica gera mais pressão de perfusão e cansa menos que a de dois dedos. A profundidade é de um terço do diâmetro anteroposterior, com reexpansão completa entre as compressões [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 28]].\n\nA frequência cardíaca é reavaliada apenas depois de 60 segundos, porque cada interrupção derruba a perfusão das coronárias [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 29]].\n\nNa sala de parto, a relação é 3 para 1 [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 831]]. A relação de 15 para 2 era citada em 2022 só para paciente já internado na unidade neonatal com parada de provável origem cardíaca [[PRN-SBP, Diretrizes 2022, RN ≥34 semanas, p. 22]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2017 (questão 1), ao cobrar os degraus avançados e pode cobrar assim: a técnica da massagem: local, dedos, profundidade e ritmo.",
+  "correta": "**D: Dois polegares no terço inferior do esterno, afundando um terço do diâmetro anteroposterior, em 3 compressões para 1 ventilação.** Reúne o local, a mão, a profundidade e o ritmo recomendados para a sala de parto.",
+  "incorretas": {
+   "A": "**Terço superior e 30 para 2** são de outro contexto: o local não comprime o coração e a ventilação fica insuficiente.",
+   "B": "**Sobre o xifoide** há risco de lesão do fígado, e 15 para 2 não é a relação da sala de parto.",
+   "C": "**Compressões no hemitórax esquerdo sem coordenação** podem fraturar costelas e impedem a ventilação."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "28"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "29"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "831"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2022",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "22"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "A adrenalina está indicada quando ventilação por cânula com oxigênio a 100% e massagem efetiva por 60 segundos não tiram a frequência de baixo de 60 bpm. A via preferida é a venosa, pela veia umbilical.\n\n==A diluição é obrigatória: 1 mL da ampola em 9 mL de soro fisiológico (1:10.000, ou 0,1 mg/mL)== [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 32]]. A dose venosa é de 0,01 a 0,03 mg/kg, o que equivale a 0,1 a 0,3 mL/kg da solução diluída. Na prática usa-se 0,2 mL/kg. Para 3 kg: 0,6 mL.\n\nDepois da droga, lava-se o cateter com soro. A dose pode ser repetida a cada 3 a 5 minutos, sempre revendo se a ventilação e as compressões continuam adequadas. Doses acima de 0,1 mg/kg não são usadas, por risco de hipertensão grave, disfunção do miocárdio e piora neurológica [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 832]].\n\n> **Na prova:** confira duas coisas na alternativa: a concentração 1:10.000 e o volume em mL por quilo.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2017 (questão 1) e pode cobrar assim: a diluição e a dose venosa de adrenalina, já convertidas em mL para um peso.",
+  "correta": "**A: Adrenalina diluída a 1:10.000, 0,6 mL na veia umbilical, seguida de lavagem com soro fisiológico.** Traz a concentração certa e o volume correspondente a 0,2 mL/kg para 3 kg, na via preferencial.",
+  "incorretas": {
+   "B": "**Adrenalina sem diluir** no mesmo volume entrega dez vezes a dose, muito acima do limite seguro.",
+   "C": "**Bicarbonato** não é recomendado na reanimação ao nascer e não precede a adrenalina.",
+   "D": "**Naloxona** não é recomendada na sala de parto e não trata bradicardia por hipóxia."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "32"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "832"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "A via venosa é a preferida para a adrenalina. A via traqueal tem absorção irregular e eficácia questionável, mas pode ganhar tempo ==uma única vez, enquanto se cateteriza a veia umbilical== [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 32]].\n\nComo a absorção é pior, a dose é maior: 0,05 a 0,10 mg/kg. Na prática, para evitar erro, usa-se 0,1 mg/kg, que corresponde a 1 mL/kg da solução 1:10.000. Para 3 kg, são 3 mL, o mesmo volume que o quadro das diretrizes traz para esse peso [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 32]]. O Tratado dá a mesma faixa, de 0,5 a 1 mL/kg [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 832]].\n\nA droga é colocada no interior da cânula, seguida de ventilação, sem lavagem com soro. Assim que o acesso venoso estiver pronto e a frequência continuar abaixo de 60, faz-se a dose venosa, que é menor: 0,2 mL/kg na prática.\n\n> **Na prova:** guarde o par: veia, 0,2 mL/kg; traqueia, 1 mL/kg. A solução é a mesma, 1:10.000.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2017 (questão 1) e pode cobrar assim: a dose traqueal, usada enquanto o acesso venoso não sai.",
+  "correta": "**C: 3 mL.** Corresponde a 1 mL/kg para 3 kg, a dose traqueal usada na prática, dentro da faixa do Tratado.",
+  "incorretas": {
+   "A": "**0,3 mL** é 0,1 mL/kg, dose da faixa venosa, insuficiente pela traqueia.",
+   "B": "**0,9 mL** equivale a 0,3 mL/kg, teto da via venosa e abaixo da faixa traqueal.",
+   "D": "**9 mL** são 3 mL/kg, ou 0,3 mg/kg, muito acima do limite de 0,1 mg/kg."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "32"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "832"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "O expansor de volume entra quando há suspeita de hipovolemia: perda de sangue materna ou fetal, palidez, má perfusão, pulsos débeis, ou falta de resposta às demais medidas. O descolamento prematuro de placenta é um dos cenários clássicos.\n\nA solução de escolha é o ==soro fisiológico, 10 mL/kg, lentamente, em 5 a 10 minutos== [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 33]]. A dose pode ser repetida depois de conferir cânula, oxigênio, ventilação, compressões, acesso e adrenalina. Na suspeita de anemia fetal grave, indica-se concentrado de hemácias O negativo.\n\nA infusão é lenta por prudência: volume rápido pode afetar a coagulação e piorar a lesão de reperfusão, e o excesso num coração lesado pode precipitar edema pulmonar e hemorragia dentro dos ventrículos cerebrais. E, no bebê com miocárdio lesado pela asfixia sem sinais de hipovolemia, volume pode piorar o quadro.\n\nO Tratado traz a mesma solução e a mesma dose [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 832]].\n\n> **Na prova:** história de sangramento e palidez com bradicardia persistente pede cristaloide isotônico, devagar.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2017 (questão 1), ao cobrar medicações na sala de parto e pode cobrar assim: quando dar volume, com qual solução, quanto e em que velocidade.",
+  "correta": "**D: Soro fisiológico, 10 mL/kg, em 5 a 10 minutos.** Há perda de sangue provável e sinais de choque. É a indicação de expansor com soro fisiológico, na dose e velocidade recomendadas.",
+  "incorretas": {
+   "A": "**Albumina** não tem vantagem sobre o soro, e o volume e a forma de infusão propostos são inadequados.",
+   "B": "**Soro glicosado** não é expansor: não mantém volume dentro do vaso.",
+   "C": "**Bicarbonato** não é recomendado na sala de parto e não repõe volume."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "33"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "832"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Na hérnia diafragmática congênita, o intestino, e às vezes o estômago, ocupa o tórax e comprime o pulmão, que se desenvolve pouco. A maioria é do lado esquerdo [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 2, p. 1513]].\n\nA ventilação por máscara empurra gás também para o esôfago. O estômago e as alças dentro do tórax se distendem, comprimem ainda mais o pulmão e desviam o coração. Por isso, ==se o bebê com hérnia diafragmática precisa de ventilação com pressão positiva, ele é intubado e recebe sonda gástrica logo em seguida== [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 26]].\n\nDepois, a estratégia é de ventilação gentil, com pressões baixas, para não lesar o pulmão pequeno, e a cirurgia é adiada até a estabilização clínica [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 2, p. 1514]].\n\nSinais que levantam a suspeita sem pré-natal: desconforto logo ao nascer, abdome escavado, ruídos hidroaéreos no tórax e bulhas desviadas.\n\n> **Na prova:** é o caso em que a máscara, que resolve quase tudo, vira a conduta errada.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2011 (questão 39) e pode cobrar assim: o bebê com hérnia diafragmática que precisa de ventilação.",
+  "correta": "**C: Intubar a traqueia, ventilar pela cânula e passar sonda gástrica de imediato.** O bebê tem indicação de ventilação e hérnia diafragmática. A via é a cânula, com descompressão gástrica.",
+  "incorretas": {
+   "A": "**Máscara com balão** distende o estômago e as alças no tórax e piora a ventilação.",
+   "B": "**Pressão contínua por máscara** também insufla o tubo digestivo e não ventila quem respira de forma irregular.",
+   "D": "**Oxigênio inalatório** não ventila, e esperar o cirurgião prolonga a hipóxia. A cirurgia não é urgência da sala de parto."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "26"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 2 (Hérnia diafragmática congênita)",
+    "pagina": "1514"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "Quem não apresenta boa vitalidade precisa sair da mãe e ir à mesa. O estímulo tátil é breve: se a respiração não começa, clampeia-se o cordão sem demora [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 11]].\n\nNa mesa, sob calor radiante, fazem-se os passos iniciais: manter a temperatura entre 36,5 e 37,5°C, posicionar a cabeça com leve extensão do pescoço, aspirar boca e narinas apenas se houver suspeita de obstrução, secar, retirar os campos úmidos e colocar touca.\n\n> **No livro:** \"Tais passos devem ser executados em, no máximo, 30 segundos.\" [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]]\n\n==Só depois se avaliam frequência cardíaca e respiração==. Se houver apneia, respiração irregular ou frequência abaixo de 100 bpm, ventila-se, ainda dentro do primeiro minuto. Secar e posicionar não são perda de tempo: abrem a via aérea, evitam a hipotermia e servem de estímulo para começar a respirar.\n\n> **Na prova:** não pule degraus. Aspiração de traqueia não faz parte dos passos iniciais.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2010 (questão 30) e pode cobrar assim: a ordem das primeiras medidas no bebê de termo que não respira.",
+  "correta": "**B: Clampear o cordão e, sob calor radiante, aquecer, posicionar, aspirar se necessário e secar, reavaliando em até 30 segundos.** Segue a ordem: clampear, passos iniciais em até 30 segundos e reavaliação, preservando o minuto de ouro.",
+  "incorretas": {
+   "A": "**Ventilar sem secar** deixa o bebê perder calor e pula o posicionamento, que pode bastar para abrir a via aérea.",
+   "C": "**Aguardar o cordão** em bebê em apneia atrasa a ventilação além de 60 segundos.",
+   "D": "**Intubar para aspirar** não tem indicação com líquido claro, nem de rotina com mecônio."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "827"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "11"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "O pulmão do prematuro tem pouco surfactante. A cada expiração os alvéolos tendem a fechar, e o bebê geme para segurar o ar. A pressão contínua em vias aéreas (CPAP) mantém o alvéolo aberto e reduz o trabalho de respirar.\n\nNo recém-nascido com menos de 34 semanas, ==respiração espontânea e frequência acima de 100 bpm, com desconforto ou saturação baixa, indicam CPAP logo após os passos iniciais==, com máscara facial e peça T, fluxo ao redor de 10 L/min e pressão de 5 a 6 cmH2O [[PRN-SBP, Diretrizes 2026, RN <34 semanas, p. 17 e 18]].\n\nO balão autoinflável não oferece CPAP, mesmo com válvula de PEEP. O Tratado também recomenda CPAP nessa situação [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 831]].\n\nNão há indicação de dar surfactante na sala de parto. Ele é indicado ao prematuro com desconforto, de preferência nas primeiras duas horas, após a estabilização [[PRN-SBP, Diretrizes 2026, RN <34 semanas, p. 18]].\n\n> **Na prova:** respira e bate bem, mas se esforça: CPAP. Não respira bem: ventilação.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2013 (questão 11) e pode cobrar assim: o prematuro que respira com esforço e tem boa frequência cardíaca.",
+  "correta": "**A: Pressão contínua em vias aéreas por máscara facial com peça T.** Ela respira sozinha, tem frequência acima de 100 e desconforto. É a indicação de CPAP, feito com peça T.",
+  "incorretas": {
+   "B": "**Balão autoinflável** não gera pressão contínua, e ela não precisa de ventilações impostas.",
+   "C": "**Intubação para surfactante** na sala de parto não é a conduta inicial de quem respira e pode receber suporte não invasivo.",
+   "D": "**Oxigênio em fluxo livre** não mantém o alvéolo aberto e, a 100%, traz risco de hiperóxia no prematuro."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com menos de 34 semanas",
+    "pagina": "17"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com menos de 34 semanas",
+    "pagina": "18"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "831"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "O prematuro muito pequeno tem pele fina, pouca gordura e grande superfície para o peso. Perde calor por evaporação em segundos, e a hipotermia na admissão se associa a mais mortalidade.\n\nPor isso, abaixo de 34 semanas, ==o corpo é colocado em saco plástico transparente sem ser secado==, com a face de fora, sob calor radiante. A cabeça recebe touca dupla [[PRN-SBP, Diretrizes 2026, RN <34 semanas, p. 12]]. No menor de 30 semanas, sugere-se acrescentar o colchão térmico químico [[PRN-SBP, Diretrizes 2026, RN <34 semanas, p. 13]]. A edição de 2022 usava outro corte, o peso estimado abaixo de 1.000 g. Este bebê preenche os dois.\n\nA meta é temperatura axilar entre 36,5 e 37,5°C, evitando também o excesso de calor, por isso ela é medida de tempos em tempos. O plástico fica até a estabilização na unidade neonatal. Os demais passos, como posicionar a cabeça e colocar oxímetro e eletrodos, são feitos com o bebê dentro do saco.\n\nO Tratado descreve o mesmo saco antes de secar e a touca dupla no menor de 34 semanas [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2013 (questão 11), no cenário do prematuro e pode cobrar assim: o controle térmico, que é o primeiro cuidado no prematuro.",
+  "correta": "**D: Envolver o corpo em saco plástico sem secar, com touca dupla e colchão térmico químico.** É o conjunto recomendado para o prematuro extremo, que conserva calor sem atrasar os outros passos.",
+  "incorretas": {
+   "A": "**Secar e enrolar em algodão** aumenta a perda por evaporação e não protege o prematuro extremo.",
+   "B": "**Adiar cuidados sobre a mãe** não se aplica: abaixo de 32 semanas, ele vai à mesa de reanimação logo depois do clampeamento do cordão, mesmo com boa vitalidade.",
+   "C": "**Bolsas de água quente** podem queimar a pele imatura."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com menos de 34 semanas",
+    "pagina": "10"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com menos de 34 semanas",
+    "pagina": "12"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com menos de 34 semanas",
+    "pagina": "13"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "827"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Apneia ou frequência abaixo de 100 bpm indicam ventilação com pressão positiva, também no prematuro. CPAP não serve a quem não respira [[PRN-SBP, Diretrizes 2026, RN <34 semanas, p. 19]].\n\nA diferença em relação ao termo está no oxigênio. ==Abaixo de 34 semanas, as diretrizes de 2026 começam a ventilação com 60% de oxigênio==, ajustado pela oximetria pré-ductal, em passos de 20% a cada 30 segundos, com o blender obrigatório [[PRN-SBP, Diretrizes 2026, RN <34 semanas, p. 19]].\n\nAtenção à mudança: as diretrizes de 2022 e o Tratado indicavam 30% [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 828]]. A edição de 2026 é posterior ao Tratado e subiu o valor. Prova ou texto mais antigo pode trazer 30%.\n\nO aparelho é o ventilador manual em T, que dá pressão inspiratória e PEEP controladas: pressão ao redor de 20 a 25 cmH2O, PEEP de 5 a 6 e frequência de 30 a 60 por minuto [[PRN-SBP, Diretrizes 2026, RN <34 semanas, p. 25]].\n\n> **Na prova:** 34 semanas ou mais, 21%. Menos de 34, 60% pela edição de 2026 (30% antes dela).\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2013 (questão 11) e 2014 (questão 16) e pode cobrar assim: o prematuro que não respira: qual aparelho e quanto de oxigênio.",
+  "correta": "**C: Ventilação com pressão positiva por máscara e peça T, com oxigênio a 60%.** Há indicação de ventilar, e a peça T com 60% de oxigênio é o início recomendado em 2026 para menos de 34 semanas.",
+  "incorretas": {
+   "A": "**Pressão contínua** depende de respiração espontânea, ausente aqui.",
+   "B": "**Oxigênio a 100%** não é o ponto de partida: nesta idade ele fica para a massagem cardíaca ou para o ajuste guiado pela saturação.",
+   "D": "**Intubação sem tentar a máscara** não se justifica: a ventilação não invasiva vem primeiro, salvo falha ou situações específicas."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com menos de 34 semanas",
+    "pagina": "19"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com menos de 34 semanas",
+    "pagina": "25"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "828"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "A hipotermia terapêutica protege o cérebro do recém-nascido com encefalopatia hipóxico-isquêmica moderada ou grave. Mas tem critérios, que incluem evidência de asfixia e exame neurológico, e não começa na sala de parto [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 13]].\n\n==Na sala e no transporte, a meta é normotermia, sem passar de 38°C==, porque a febre piora a lesão neurológica. A decisão sobre resfriar é tomada já na unidade, nas primeiras 6 horas.\n\nOs critérios do Tratado combinam dois blocos. Um de asfixia: acidose no sangue do cordão ou na primeira hora, evento agudo no parto, Apgar de 5 ou menos no décimo minuto ou necessidade de ventilação além do décimo minuto. Outro de encefalopatia moderada ou grave antes de 6 horas [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 6, p. 866]]. Aplica-se a partir de mais de 35 semanas e 1.800 g, a 33,5°C por 72 horas [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 6, p. 865]].\n\nEste bebê tem evento agudo e Apgar 5 no décimo minuto. Falta documentar a encefalopatia.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2013 (questão 14) e pode cobrar assim: o que fazer com a temperatura e como pensar na hipotermia terapêutica ainda na sala.",
+  "correta": "**A: Manter normotermia, evitar hipertermia e avaliar nas primeiras 6 horas os critérios para hipotermia terapêutica.** Mantém a temperatura segura e encaminha a decisão de resfriar para o momento e o local certos.",
+  "incorretas": {
+   "B": "**Gelo na sala de parto** resfria sem critério e sem controle, com risco de hipotermia grave.",
+   "C": "**Aquecer acima de 38°C** agrava a lesão cerebral hipóxico-isquêmica.",
+   "D": "**Transportar sem controle térmico** é inseguro: a temperatura deve ser monitorada e mantida."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "13"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 6 (Asfixia perinatal e encefalopatia hipóxico-isquêmica)",
+    "pagina": "866"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 6 (Asfixia perinatal e encefalopatia hipóxico-isquêmica)",
+    "pagina": "865"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Não existe um número que preveja sozinho o desfecho. Mas a falta de retorno da circulação após 10 a 20 minutos de reanimação avançada se associa a alto risco de morte e de sequelas graves.\n\nA orientação é que, se o bebê continua precisando de reanimação avançada apesar de tudo estar sendo feito corretamente, ==a equipe discuta a interrupção, com participação da família, ao redor de 20 minutos de vida== [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 35]]. Antes disso, aos 10 minutos, não há limite obrigatório: há relatos de sobrevida sem lesão grave mesmo com Apgar 0 ou 1 nesse momento [[PRN-SBP, Diretrizes 2026, RN ≥34 semanas, p. 34]]. A decisão é individual: pesa a idade gestacional, malformações, duração da asfixia, qualidade das manobras, desejo da família e recursos para o cuidado depois.\n\nAntes de concluir que não há resposta, é preciso conferir cânula, fonte de oxigênio, compressões, acesso venoso, dose da droga, volume e complicações como pneumotórax.\n\nO Tratado também coloca essa discussão ao redor dos 20 minutos [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 833]]. Tudo deve ser registrado no prontuário.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2013 (questão 14) e 2017 (questão 1) e pode cobrar assim: até quando insistir na reanimação avançada.",
+  "correta": "**B: Discutir a interrupção entre a equipe e com a família, considerando o contexto do caso.** É a conduta recomendada: discussão compartilhada por volta dos 20 minutos, sem regra automática.",
+  "incorretas": {
+   "A": "**Encerrar sozinho e sem a família** contraria a recomendação de decisão individualizada e partilhada. Os 20 minutos marcam o momento de discutir, não uma ordem de parar.",
+   "C": "**Sessenta minutos para todos** ignora o prognóstico e o contexto de cada caso.",
+   "D": "**Bicarbonato e naloxona** não são recomendados na sala de parto e não mudam a decisão."
+  },
+  "referencias": [
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "34"
+   },
+   {
+    "livro": "Reanimação do recém-nascido em sala de parto, Programa de Reanimação Neonatal da SBP",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "RN com 34 semanas ou mais",
+    "pagina": "35"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "833"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}
