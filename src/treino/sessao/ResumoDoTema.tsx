@@ -1,5 +1,10 @@
+import {useIndice} from "../../flashcards/baralhos";
+import {usarLigacoes,normal} from "../../biblioteca/dados";
+import {pontoDeVolta} from "../../biblioteca/volta";
+import {linkTreinar} from "../filtros/consulta";
+import {usarAcesso} from "../niveis";
 import {useMemo,useState,type CSSProperties} from "react";
-import {BookOpen,ChevronDown,ExternalLink} from "lucide-react";
+import {ChevronDown,ExternalLink} from "lucide-react";
 import type {Questao} from "../tipos";
 import {indiceDeResumos} from "../temas/areas";
 import {aprofundar,urlLongo,AVISO_CLINICO,SELO_ANTIGO,urlResumo,usarLivros} from "../../biblioteca/dados";
@@ -27,7 +32,8 @@ export function resumoDaQuestao(livros:NonNullable<ReturnType<typeof usarLivros>
  */
 export function ResumoDoTema({q}:{q:Questao}){
   const livros=usarLivros();
-  const [aberto,abrir]=useState(false);
+  const [aberto,abrir]=useState(()=>!!pontoDeVolta(q.id)?.painel);
+  const inteiro=usarAcesso("resumoInteiro")==="livre";
   const livro=useMemo(()=>livros?resumoDaQuestao(livros,q):undefined,[livros,q.id,q.subtema]);
   const partes=useMemo(()=>livro?partesDoResumo(livro.blocos):[],[livro]);
   const trecho=useMemo(()=>{
@@ -39,7 +45,7 @@ export function ResumoDoTema({q}:{q:Questao}){
     const naParte=trechoMaisRelevante([explica.parte],[q.enunciado,certa,certa].filter(Boolean).join(" "))!;
     return {...naParte,pontos:1,bloco:explica.bloco,explicada:true,secao:explica.secao};
   },[partes,q,livro]);
-  if(!livro||!trecho) return null;
+  if(!livro||!trecho||!inteiro)return <Continuar q={q} resumo={livro&&urlResumo(livro.id)}/>;
   const endereco=livros?.includes(livro)?urlResumo:urlLongo;
   const idPainel="ped-resumo-"+livro.id;
   const comTitulo=partes.filter(p=>p.titulo);
@@ -59,7 +65,7 @@ export function ResumoDoTema({q}:{q:Questao}){
       <button type="button" className="ped-principal" aria-expanded={aberto} aria-controls={idPainel} onClick={()=>abrir(!aberto)}>
         <ChevronDown aria-hidden="true" data-virado={aberto}/>{aberto?"Recolher o resumo":"Ler aqui"}
       </button>
-      <a href={endereco(livro.id,trecho.bloco)}><BookOpen aria-hidden="true"/>Abrir no leitor</a>
+      <Continuar q={q} resumo={endereco(livro.id,trecho.bloco)}/>
     </div>
     {aberto && <div className="ped-resumo__painel" id={idPainel}>
       {partes.map(p=>p.titulo
@@ -75,4 +81,27 @@ export function ResumoDoTema({q}:{q:Questao}){
       <p className="ped-resumo__aviso">{AVISO_CLINICO}</p>
     </div>}
   </section>;
+}
+
+function Continuar({q,resumo}:{q:Questao;resumo?:string}){
+  const ligacoes=usarLigacoes();
+  const {valor:baralhos}=useIndice();
+  const baralho=baralhos?.find(b=>b.ids.length&&normal(b.subtema)===normal(q.subtema));
+  const simulados=useMemo(()=>{
+    if(!ligacoes)return;
+    const ids=ligacoes.porResumo.get(normal(q.subtema))??[];
+    const temas=new Set<string>();
+    for(const id of ids){
+      const c=ligacoes.classe.get(id);
+      if(c&&id.startsWith("ped-simulado-"))temas.add(c.tema+"/"+c.subtema);
+    }
+    if(temas.size)return linkTreinar({tipo:"simulado",temas:[...temas]});
+  },[ligacoes,q.subtema]);
+  if(!resumo&&!simulados&&!baralho)return null;
+  return <nav className="ped-continuar" aria-label="Continuar estudando">
+    <span>Continuar estudando</span>
+    {resumo&&<a href={resumo} title="Abrir no leitor">Resumo</a>}
+    {simulados&&<a href={simulados}>Ped Questões Simulados</a>}
+    {baralho&&<a href={"#/flashcards/estudar/"+baralho.caminho}>Flashcards</a>}
+  </nav>;
 }

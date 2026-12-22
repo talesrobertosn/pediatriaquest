@@ -1,3 +1,4 @@
+import {abrirComVolta,pontoDeVolta} from "../biblioteca/volta";
 import {FolhaRespostas} from "./sessao/FolhaRespostas";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Ellipsis, Flag, Flame, Grid3X3, Keyboard, Pause, Play, Settings, Timer } from "lucide-react";
@@ -94,10 +95,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const [agora, relogio] = useState(Date.now);
   const [erro, falhou] = useState(false);
   const [modal, exibir] = useState<Modal | null>(null);
-  const [revisando, revisar] = useState(false);
-  const [leitura, lerSo] = useState(false);
+  const [volta]=useState(()=>pontoDeVolta(questoes[estado.pos].id));
+  const [revisando, revisar] = useState(!!volta);
+  const [leitura, lerSo] = useState(!!volta?.vista?.leitura);
   const [motivo, motivar] = useState<"responder"|"guardar">("responder");
-  const [naProva, mostrarNaProva] = useState(false);
+  const [naProva, mostrarNaProva] = useState(!!volta?.vista?.naProva);
   const [reveladas, revelar] = useState<string[]>([]);
   const [desfeito, lembrar] = useState<Desfeito>();
   const [elogio, elogiar] = useState("");
@@ -446,11 +448,16 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const viva=avisoTempo||elogio||(prefs.placar&&!simulado&&!avulsa&&(seguidas>=3?seguidas+" acertos seguidos":avaliadas?acertos+" de "+avaliadas+" certas":""));
   const doTema=avulsa&&corrigir?questoesDoTema(acervo,q.tema,registros(dados),new Set([q.id])):[];
   const resumoFim=aberta==="Fim"?montarResultado(questoes,itens,simulado,estado.ordens):null;
-  return <section className="ped-sessao ped-gestos" ref={area}>
+  const veioDoResumo=history.state?.pedOrigem?.startsWith("#/resumos/");
+  return <section className="ped-sessao ped-gestos" ref={area} onClick={e=>{
+    if(!(e.target as Element).closest('.ped-comentario a[href^="#/"]')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    if(!fim&&!gravar(marcarTempo(Date.now()))){e.preventDefault();return}
+    abrirComVolta(e,q.id,undefined,{leitura,naProva});
+  }}>
     {comFolha&&<FolhaRespostas questoes={questoes} titulo={titulo}/>}
     <div className="ped-topo" ref={barra}>
       <div className="ped-linha ped-barra">
-        <button aria-label="Sair da sessão" onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); sair(); }}><ArrowLeft/><span className="ped-largo">Sair</span></button>
+        <button aria-label={veioDoResumo?"Voltar ao resumo":"Sair da sessão"} onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); if(veioDoResumo)history.back();else sair(); }}><ArrowLeft/><span className="ped-largo">{veioDoResumo?"Resumo":"Sair"}</span></button>
         <h1 ref={topo} tabIndex={-1}><span className="ped-largo">{fim?"Revisão":simulado?"Simulado":avulsa?"Questão":revisao?"Revisão":"Treino"}{!avulsa&&" · "}</span>{!avulsa&&<>{pos+1} de {total}</>}</h1>
         {!avulsa&&<span className="ped-viva" data-destaque={!!(avisoTempo||elogio)}>{viva?<>{avisoTempo?<Clock/>:(elogio||seguidas>=3)&&<Flame/>}{viva}</>:feitas+" de "+total+" respondidas"}</span>}
         <span className="ped-oculto" role="status" aria-live="polite">{avisoTempo||elogio}</span>
