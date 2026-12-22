@@ -1,3 +1,4 @@
+import { CapaInvestiga } from "../investiga/Capa";
 import {Objeto} from "../componentes/Objeto";
 import {Nuvem} from "../componentes/Nuvem";
 import {Passeio} from "../componentes/Passeio";
@@ -11,6 +12,7 @@ export function Calculadoras(){
       <Passeio rota="calculadoras"/>
     </div>
     <a className="botao" href="#/calculadoras/curvas">Curvas de crescimento</a>
+    {__INVESTIGA_PED__ && <a className="botao" href="#/investiga"><CapaInvestiga/> Gigi Investiga</a>}
     <Nuvem/>
     <details className="calc-catalogo">
       <summary>Explorar por área e indicação</summary>

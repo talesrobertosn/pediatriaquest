@@ -91,6 +91,7 @@ export default defineConfig(({mode}) => {
   const conta = configurarConta(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY);
   return {
   define: {
+    __INVESTIGA_PED__: JSON.stringify(["achados","doencas","casos"].every(nome=>existsSync("public/investiga/"+nome+".json"))),
     __SITE_PED__: JSON.stringify(site),
     __CONTA_PED__: JSON.stringify(conta),
     __FERRAMENTAS_PED__: JSON.stringify(ferramentas.map(({id,nome,grupo,descricao,publico})=>({id,nome,grupo,descricao,publico}))),
