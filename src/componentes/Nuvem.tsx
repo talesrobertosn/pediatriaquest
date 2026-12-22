@@ -9,7 +9,10 @@ const curtos:Record<string,string>={
   "pecarn-menor-2":"PECARN < 2 anos","pecarn-2-ou-mais":"PECARN ≥ 2 anos",
   "hidratacao-manutencao":"Hidratação de manutenção","taxa-infusao-glicose":"Glicose · TIG",
   "superficie-corporal":"Superfície corporal","imc":"IMC","estatura-para-idade":"Estatura por idade",
-  pressao:"Pressão arterial",phoenix:"Sepse · Phoenix"
+  pressao:"Pressão arterial",phoenix:"Sepse · Phoenix",
+  "tubo-traqueal":"Tubo traqueal","sequencia-rapida":"Intubação · sequência rápida","sedacao-analgesia":"Sedação e analgesia",
+  "anestesico-local":"Anestésico local","pas":"Apendicite · PAS","asma-nih":"Asma · NIH","asma-wood":"Asma · Wood",
+  "capurro-somatico":"Idade gestacional · Capurro","alvarado":"Apendicite · Alvarado","pram":"Asma · PRAM"
 };
 const normalizar=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const ler=(chave:string)=>{
