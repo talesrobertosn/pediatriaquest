@@ -1,8 +1,9 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Entrada, Ferramenta, Valores } from "../../nucleo/registro";
 import type { Secao } from "../../nucleo/tipos";
 import { visiveis } from "../../nucleo/validar";
 import { Personagem } from "./Personagem";
+import { Etapas, Selo, Seringa } from "../calculadoras/Instrumentos";
 
 const lerNumero = (bruto: string): number | undefined => {
   const limpo = bruto.trim().replace(",", ".");
@@ -72,8 +73,16 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
 };
 
 /** Conteúdo longo do resultado: etapas, doses por droga e notas com a fonte. */
-const Secoes = ({ secoes }: { secoes: Secao[] }) => (
-  <section className="calc-secoes" aria-label="Detalhes do resultado">
+const Secoes = ({ secoes }: { secoes: Secao[] }) => {
+  const raiz=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    const observador=new IntersectionObserver(itens=>{
+      for(const item of itens) if(item.isIntersecting) item.target.setAttribute("data-vista","true");
+    },{rootMargin:"0px 0px -20%"});
+    raiz.current?.querySelectorAll(".calc-secao").forEach(el=>observador.observe(el));
+    return ()=>observador.disconnect();
+  },[secoes]);
+  return <section ref={raiz} className="calc-secoes" aria-label="Detalhes do resultado">
     {secoes.map((s) => (
       <div className="calc-secao" key={s.titulo}>
         <h2>{s.titulo}</h2>
@@ -83,6 +92,7 @@ const Secoes = ({ secoes }: { secoes: Secao[] }) => (
           <article className="calc-item" key={i.nome}>
             <h3>{i.nome}</h3>
             <p className="calc-dose">{i.valor ? <strong>{i.valor}</strong> : "Dose não calculada"}{i.volume && <span>{i.volume}</span>}</p>
+            {i.volume && <Seringa volume={i.volume}/>}
             {i.notas.length > 0 && <ul>{i.notas.map((t) => <li key={t}>{t}</li>)}</ul>}
             {i.alertas.map((t) => <p className="calc-alerta" key={t}>{t}</p>)}
             <p className="calc-fonte">Fonte: {i.fonte}</p>
@@ -92,8 +102,8 @@ const Secoes = ({ secoes }: { secoes: Secao[] }) => (
         {s.fonte && <p className="calc-fonte">Fonte: {s.fonte}</p>}
       </div>
     ))}
-  </section>
-);
+  </section>;
+};
 
 export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta }) => {
   const [valores, setValores] = useState<Valores>({});
@@ -107,17 +117,26 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
     entradas.find(e=>!e.opcional && valores[e.id]===undefined);
   function localizar(){
     const campo = proximo && !resultado.ok ? document.getElementById("campo-"+proximo.id) : painel.current;
-    const destino = campo?.querySelector<HTMLElement>("button,input") ?? campo;
+    const destino = campo===painel.current ? campo : campo?.querySelector<HTMLElement>("button,input") ?? campo;
     destino?.focus({preventScroll:true});
-    campo?.scrollIntoView({block:"center"});
+    campo?.scrollIntoView({block:campo===painel.current?"start":"center"});
   }
   function limpar(){
     setValores({});
     reiniciar(v=>v+1);
     requestAnimationFrame(()=>document.querySelector<HTMLElement>(".ferramenta form input,.ferramenta form button")?.focus());
   }
+  const trilha=["tubo-traqueal","sequencia-rapida","sedacao-analgesia"].includes(ferramenta.id);
+  const etapas:[string,string][]=[["Dados","form"]];
+  const escolha=entradas.find(e=>e.id==="droga"||e.id==="cenario"||e.id==="ig"||e.id==="anos"&&ferramenta.id==="tubo-traqueal");
+  if(escolha) etapas.push([escolha.rotulo,"#campo-"+escolha.id]);
+  const ampola=entradas.find(e=>e.id.startsWith("ampola-"));
+  if(ampola) etapas.push(["Ampolas","#campo-"+ampola.id]);
+  etapas.push(["Resultado","#saida-calc"]);
+  if(resultado.ok&&resultado.secoes?.length) etapas.push(["Detalhes",".calc-secoes"]);
   return (
-    <div className="ferramenta">
+    <div className="ferramenta" data-ferramenta={ferramenta.id}>
+      {trilha&&<Etapas itens={etapas}/>}
       <div className="calc-comandos">
         <button type="button" onClick={limpar}>Limpar</button>
         <button type="button" onClick={localizar}>{resultado.ok?"Ver resultado":proximo?"Próximo campo":"Ver aviso"}{!resultado.ok && faltam>0?" · "+faltam+" pendente"+(faltam>1?"s":""):""}</button>
@@ -132,11 +151,12 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
             mudar={(v) => setValores((antes) => ({ ...antes, [e.id]: v }))}
           />
         ))}
+        {ferramenta.id==="tubo-traqueal"&&<div className="calc-consulta" aria-hidden="true"/>}
       </form>
       <section id="saida-calc" ref={painel} tabIndex={-1} className={"resultado" + (resultado.ok ? " pronto" : "")} aria-live="polite" aria-label="Resultado">
         {resultado.ok ? (
           <>
-            <div className="resultado-topo"><Personagem quem="gigi" movimento="pensando" tamanho={60} quieto /><div>
+            <div className="resultado-topo">{!trilha&&<Personagem quem="gigi" movimento="pensando" tamanho={60} quieto />}<div>
             {resultado.linhas.map((l) => (
               <div className="linha" key={l.rotulo}>
                 <span>{l.rotulo}</span>
@@ -144,6 +164,8 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
               </div>
             ))}
             </div></div>
+            <Selo id={ferramenta.id} detalhe={ferramenta.id==="sequencia-rapida" ? undefined :
+              resultado.secoes?.[0]?.itens?.[0]?.fonte??resultado.secoes?.[0]?.fonte}/>
             {resultado.alertas?.map((alerta) => <p className="calc-alerta" key={alerta}>{alerta}</p>)}
             {resultado.interpretacao && <p className="interpretacao">{resultado.interpretacao}</p>}
             <p className="calc-cuidado">{ferramenta.cuidado}</p>
