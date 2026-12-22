@@ -1,3 +1,4 @@
+import {rotaDoEndereco} from "../rota";
 import type {Modo} from "./tipos";
 
 /**
@@ -41,4 +42,4 @@ export function tomarVoltar():Destino|null{
     return {rota,...(valida?{rodada:{ids:r.ids,modo:r.modo,titulo:String(r.titulo)}}:{})};
   }catch{return null}
 }
-export const rotaAtual=()=>location.hash.replace(/^#/,"")||"/";
+export const rotaAtual=()=>rotaDoEndereco().replace(/^#/,"")||"/";

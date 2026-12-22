@@ -1,3 +1,5 @@
+import {dominio,paginasPublicas} from "../../src/sitePublico.ts";
+import {cabecalho,erro404} from "../sitePublico.ts";
 import {readFileSync} from "node:fs";
 import type {Plugin} from "vite";
 import {guias} from "./guias";
@@ -6,11 +8,12 @@ const pages="https://talesrobertosn.github.io/pediatriaquest/";
 const marca="Ped Questões";
 const escapar=(s:string)=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 
-export function gerar(base=pages){
+export function gerar(base=dominio,publicas=paginasPublicas([])){
   if(![pages,"https://pedquestoes.com.br/","https://www.pedquestoes.com.br/"].includes(base))throw Error("Origem do blog inválida");
   const blog=base+"blog/";
   const arquivos=new Map<string,string|Buffer>();
-  const urls:string[]=[];
+  const urls=publicas.map(p=>`<url><loc>${base}${p.caminho}</loc></url>`);
+  arquivos.set("404.html",erro404(base));
   for(const guia of [undefined,...guias]){
     const pasta=guia?guia.slug+"/":"";
     const url=blog+pasta;
@@ -80,14 +83,23 @@ ${guia.passos.map(([t,...ps],i)=>`<h2 id="passo-${i+1}">${escapar(t)}</h2>${ps.m
   return arquivos;
 }
 
-export function blog():Plugin{
+export function blog(base:string,livros:Parameters<typeof paginasPublicas>[0]):Plugin{
+  const publicas=paginasPublicas(livros);
+  for(const {id} of livros)if(!/^[a-z0-9-]+$/.test(id)||id==="caderno")throw Error("Endereço de resumo inválido: "+id);
   return {
     name:"blog-ped",
-    generateBundle(){
-      for(const [fileName,source] of gerar(process.env.PED_URL_PUBLICA))this.emitFile({type:"asset",fileName,source});
+    enforce:"post",
+    transformIndexHtml(html){return cabecalho(html,publicas[0],base)},
+    generateBundle(_,bundle){
+      const inicio=bundle["index.html"];
+      if(inicio?.type!=="asset")throw Error("Faltou a página inicial");
+      for(const p of publicas.slice(1)){
+        this.emitFile({type:"asset",fileName:p.caminho+"index.html",source:cabecalho(String(inicio.source),p,base)});
+      }
+      for(const [fileName,source] of gerar(base,publicas))this.emitFile({type:"asset",fileName,source});
     },
     configureServer(server){
-      const arquivos=gerar();
+      const arquivos=gerar(base,publicas);
       server.middlewares.use((req,res,next)=>{
         const caminho=req.url?.split("?")[0].slice(1)??"";
         const nome=caminho.endsWith("/")?caminho+"index.html":caminho;

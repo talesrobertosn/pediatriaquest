@@ -1,0 +1,71 @@
+import {secaoPorId} from "./secoes.ts";
+
+export const dominio="https://pedquestoes.com.br/";
+type Livro={id:string;titulo:string;area:string};
+type Pagina={titulo:string;descricao:string;caminho?:string};
+
+export function paginasPublicas(livros:Livro[]):Pagina[]{
+  return [
+    {caminho:"",titulo:"Ped Questões | Pediatria para o TEP",descricao:"Estude para a prova de título em Pediatria com questões comentadas, resumos por área e um cronograma de revisão."},
+    {caminho:"temas/",titulo:"Temas que mais caem no TEP | Ped Questões",descricao:"Veja quais assuntos apareceram com mais frequência nas provas de Pediatria e escolha o que revisar por área e período."},
+    {caminho:"resumos/",titulo:"Resumos de Pediatria para o TEP | Ped Questões",descricao:"Explore a biblioteca por área, encontre um assunto e retome a leitura dos resumos para a prova de título em Pediatria."},
+    ...livros.map(l=>({caminho:"resumos/"+l.id+"/",titulo:l.titulo+" | Ped Questões",
+      descricao:"Revise "+l.titulo+" para o TEP. Resumo de Pediatria na área de "+l.area+", em revisão clínica."}))
+  ];
+}
+
+const outras=new Map<string,string[]>([
+  ["menu",["Menu","Encontre as páginas do Ped Questões."]],
+  ["conta",["Minha conta","Acesse sua conta do Ped Questões."]],
+  ["conta/criar",["Criar conta","Cadastre-se para guardar seu progresso."]],
+  ["admin",["Administração","Painel da equipe do Ped Questões."]],
+  ["planos",["Planos","Conheça os planos do Ped Questões."]],
+  ["atlas",["Atlas 3D","Explore as estruturas do corpo em três dimensões."]],
+  ["sessao",["Sessão de estudo","Continue seu treino de Pediatria."]],
+  ["questao",["Questão de Pediatria","Leia a questão e confira as alternativas."]],
+  ["treinar/provas",["Treinar por prova","Escolha uma edição para estudar."]],
+  ["treinar/historico",["Suas sessões","Retome ou reveja seus treinos."]],
+  ["resumos/caderno",["Meu caderno","Releia os destaques dos seus resumos."]]
+]);
+
+export function paginaAtual(rota:string[],livros:Livro[]):Pagina{
+  const id=rota[0]?.split("?")[0]??"";
+  const chave=rota.join("/");
+  const publica=paginasPublicas(livros).find(p=>p.caminho===(chave?chave+"/":""));
+  if(publica)return publica;
+  const outra=outras.get(chave)??outras.get(id);
+  const secao=id==="resumos"?undefined:secaoPorId(id);
+  const ferramenta=id==="calculadoras"&&rota[1]?__FERRAMENTAS_PED__.find(f=>f.id===rota[1]):undefined;
+  return {
+    titulo:(ferramenta?.nome??outra?.[0]??secao?.nome??"Página não encontrada")+" | Ped Questões",
+    descricao:ferramenta?.descricao??outra?.[1]??secao?.resumo??"Confira o endereço ou volte ao início do Ped Questões."
+  };
+}
+
+export function dados(p:Pagina,base:string){
+  return {"@context":"https://schema.org","@type":p.caminho?"WebPage":"WebSite",
+    name:p.titulo,description:p.descricao,url:base+p.caminho,inLanguage:"pt-BR",image:base+"blog/biblioteca-dia.webp"};
+}
+
+export function atualizarPagina(rota:string[]){
+  const p=paginaAtual(rota,__LIVROS_PED__);
+  const base=__SITE_PED__;
+  const url=base+(p.caminho??"");
+  document.title=p.titulo;
+  const meta=(nome:string,valor:string)=>document.querySelector<HTMLMetaElement>('meta['+(nome.startsWith("og:")?"property":"name")+'="'+nome+'"]')!.content=valor;
+  meta("description",p.descricao);
+  meta("og:title",p.titulo);
+  meta("og:description",p.descricao);
+  meta("og:url",url);
+  meta("robots",p.caminho===undefined?"noindex":"index,follow,max-image-preview:large");
+  document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href=url;
+  document.querySelector('script[type="application/ld+json"]')!.textContent=JSON.stringify(p.caminho===undefined?{}:dados(p,base));
+
+  // O servidor de prévias recebe só o caminho antes do #. Preserve filtros e links antigos.
+  if(import.meta.env.PROD){
+    const raiz=import.meta.env.BASE_URL;
+    const simples=p.caminho!==undefined&&!location.hash.includes("?");
+    const alvo=raiz+(p.caminho??"")+location.search+(simples?"":location.hash);
+    if(alvo!==location.pathname+location.search+location.hash)history.replaceState(history.state,"",alvo);
+  }
+}
