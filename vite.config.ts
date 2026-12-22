@@ -1,6 +1,7 @@
 import { ferramentas } from "./nucleo/registro.ts";
 import {temasMaisCobrados} from "./src/inicio/contagem.ts";
 import {blog} from "./scripts/blog/index.ts";
+import {bibliotecaLocal} from "./scripts/biblioteca-local.ts";
 import react from "@vitejs/plugin-react";
 import { configurarConta } from "./src/treino/configConta.ts";
 import { defineConfig, loadEnv, type Plugin } from "vite";
@@ -64,7 +65,7 @@ export default defineConfig(({mode}) => {
     __LIVROS_PED__: JSON.stringify(livros)
   },
   base: "./",
-  plugins: [react(),acervo(),blog()],
+  plugins: [react(),acervo(),blog(),bibliotecaLocal()],
   build: { outDir: "dist", sourcemap: false }
   };
 });
