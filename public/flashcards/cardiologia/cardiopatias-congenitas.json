@@ -1,0 +1,553 @@
+{
+ "area": "Cardiologia",
+ "subtema": "Cardiopatias congênitas",
+ "cartoes": [
+  {
+   "id": "cardio-01",
+   "frente": "Qual é o mecanismo obrigatório de toda cardiopatia cianótica?",
+   "verso": "==Desvio de sangue da direita para a esquerda== (venoso para arterial). [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1203]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 1",
+    "pagina": 1203
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#tres-perguntas-que-classificam"
+  },
+  {
+   "id": "cardio-02",
+   "frente": "Qual a cardiopatia cianótica mais frequente em crianças?",
+   "verso": "==Tetralogia de FALLOT==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1213]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1213
+   },
+   "questoes": [
+    "tep-2017-32"
+   ],
+   "resumo": "cardiopatias-congenitas#tetralogia-de-fallot"
+  },
+  {
+   "id": "cardio-03",
+   "frente": "Quais são os quatro componentes da tetralogia de FALLOT?",
+   "verso": "Comunicação interventricular, estenose pulmonar, ==aorta deslocada sobre o septo== e hipertrofia do ventrículo direito. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1213]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1213
+   },
+   "questoes": [
+    "tep-2005-32"
+   ],
+   "resumo": "cardiopatias-congenitas#tetralogia-de-fallot",
+   "figura": {
+    "arquivo": "figuras/cardiologia/sbp1-14-2-fig1.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 1, seção 14, cap. 2, Fig. 1, p. 1214. Tetralogia de FALLOT: saída estreita para o pulmão e aorta sobre a comunicação.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "cardio-04",
+   "frente": "O que define a intensidade da cianose na tetralogia?",
+   "verso": "O ==grau da estenose pulmonar==: quanto maior, mais sangue venoso vai para a aorta. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1214]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1214
+   },
+   "questoes": [
+    "tep-2005-32"
+   ],
+   "resumo": "cardiopatias-congenitas#tetralogia-de-fallot"
+  },
+  {
+   "id": "cardio-05",
+   "frente": "Na crise de hipóxia, o que acontece com o sopro?",
+   "verso": "==Diminui ou desaparece==, porque passa menos sangue pela valva pulmonar. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1215
+   },
+   "questoes": [
+    "tep-2011-26"
+   ],
+   "resumo": "cardiopatias-congenitas#crise-de-hipoxia"
+  },
+  {
+   "id": "cardio-06",
+   "frente": "Qual a faixa de idade mais comum da crise de hipóxia?",
+   "verso": "==Entre 2 e 6 meses==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1215
+   },
+   "questoes": [
+    "tep-2021-33"
+   ],
+   "resumo": "cardiopatias-congenitas#crise-de-hipoxia"
+  },
+  {
+   "id": "cardio-07",
+   "frente": "Para que serve a posição joelho-tórax?",
+   "verso": "==Aumentar a resistência vascular periférica==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1215
+   },
+   "questoes": [
+    "tep-2011-26"
+   ],
+   "resumo": "cardiopatias-congenitas#crise-de-hipoxia"
+  },
+  {
+   "id": "cardio-08",
+   "frente": "Que dose de morfina o Tratado traz para a crise?",
+   "verso": "==0,2 mg/kg==, subcutânea, intramuscular ou venosa. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1215
+   },
+   "questoes": [
+    "tep-2013-20"
+   ],
+   "resumo": "cardiopatias-congenitas#crise-de-hipoxia"
+  },
+  {
+   "id": "cardio-09",
+   "frente": "Por que usar betabloqueador na crise?",
+   "verso": "Para ==relaxar a musculatura do infundíbulo==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1215
+   },
+   "questoes": [
+    "tep-2021-33",
+    "tep-2016-3"
+   ],
+   "resumo": "cardiopatias-congenitas#crise-de-hipoxia"
+  },
+  {
+   "id": "cardio-10",
+   "frente": "E se a crise não melhorar com as medidas clínicas?",
+   "verso": "==Cirurgia paliativa de derivação sistêmico-pulmonar==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1215
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#crise-de-hipoxia"
+  },
+  {
+   "id": "cardio-11",
+   "frente": "Qual a prevenção de novas crises enquanto se espera a cirurgia?",
+   "verso": "==Propranolol 1 a 3 mg/kg/dia== e controle da hemoglobina. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1215
+   },
+   "questoes": [
+    "tep-2016-3"
+   ],
+   "resumo": "cardiopatias-congenitas#tetralogia-de-fallot"
+  },
+  {
+   "id": "cardio-12",
+   "frente": "A partir de quando se faz a correção total da tetralogia?",
+   "verso": "Na maioria dos centros, ==a partir dos 6 meses==; alguns aos 3. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1215
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#tetralogia-de-fallot"
+  },
+  {
+   "id": "cardio-13",
+   "frente": "Qual o eletrocardiograma típico da atresia tricúspide?",
+   "verso": "==Hemibloqueio anterior esquerdo==, sobrecarga atrial direita e ventricular esquerda. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1219]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1219
+   },
+   "questoes": [
+    "tep-2001-31",
+    "tep-2006-44"
+   ],
+   "resumo": "cardiopatias-congenitas#tres-perguntas-que-classificam",
+   "figura": {
+    "arquivo": "figuras/cardiologia/sbp1-14-2-fig2.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 1, seção 14, cap. 2, Fig. 2, p. 1218. Atresia tricúspide: o sangue venoso só sai pelo septo atrial.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "cardio-14",
+   "frente": "O que indica PaO2 abaixo de 100 mmHg no teste de hiperóxia?",
+   "verso": "==Fluxo pulmonar dependente do canal ou circulação em paralelo==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1241
+   },
+   "questoes": [
+    "tep-1999-36",
+    "tep-2006-44"
+   ],
+   "resumo": "cardiopatias-congenitas#recem-nascido-cianotico"
+  },
+  {
+   "id": "cardio-15",
+   "frente": "Que diferença de PaO2 pré e pós-ductal sugere hipertensão pulmonar persistente?",
+   "verso": "==Mais de 20 mmHg== (o capítulo de Neonatologia escreve 20 ou mais, seção 10, cap. 9, p. 910). [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1241
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#recem-nascido-cianotico"
+  },
+  {
+   "id": "cardio-16",
+   "frente": "Quem faz o teste do coraçãozinho e quando?",
+   "verso": "Assintomáticos com ==35 semanas ou mais, entre 24 e 48 horas== de vida. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1240
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#recem-nascido-cianotico"
+  },
+  {
+   "id": "cardio-17",
+   "frente": "Resultado duvidoso no teste do coraçãozinho: o que fazer?",
+   "verso": "==Repetir em 1 hora==, até três medidas; persistindo, é positivo. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1241
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#recem-nascido-cianotico"
+  },
+  {
+   "id": "cardio-18",
+   "frente": "Quando iniciar prostaglandina E1 no recém-nascido?",
+   "verso": "Cianose que não responde ao oxigênio ou choque que não responde: ==imediatamente, antes do ecocardiograma==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1244]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1244
+   },
+   "questoes": [
+    "tep-2001-30",
+    "tep-2017-31",
+    "tep-2021-29"
+   ],
+   "resumo": "cardiopatias-congenitas#prostaglandina-e1-e-dependencia-do-canal"
+  },
+  {
+   "id": "cardio-19",
+   "frente": "Quais os principais efeitos adversos da prostaglandina E1?",
+   "verso": "==Apneia e hipotensão==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1244]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1244
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#prostaglandina-e1-e-dependencia-do-canal"
+  },
+  {
+   "id": "cardio-20",
+   "frente": "Cite três defeitos com fluxo sistêmico dependente do canal.",
+   "verso": "Hipoplasia do coração esquerdo, ==coarctação crítica==, interrupção do arco (e estenose aórtica crítica). [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1236]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1236
+   },
+   "questoes": [
+    "tep-2017-31",
+    "tep-2008-25"
+   ],
+   "resumo": "cardiopatias-congenitas#prostaglandina-e1-e-dependencia-do-canal"
+  },
+  {
+   "id": "cardio-21",
+   "frente": "A drenagem anômala total das veias pulmonares depende do canal?",
+   "verso": "==Não==. A cianose vem da mistura. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1238
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#prostaglandina-e1-e-dependencia-do-canal"
+  },
+  {
+   "id": "cardio-22",
+   "frente": "Na transposição, o que fazer se a prostaglandina não melhora a saturação?",
+   "verso": "==Atriosseptostomia com balão==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1257]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1257
+   },
+   "questoes": [
+    "tep-2010-10"
+   ],
+   "resumo": "cardiopatias-congenitas#recem-nascido-cianotico",
+   "figura": {
+    "arquivo": "figuras/cardiologia/sbp1-14-3-fig11.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 1, seção 14, cap. 3, Fig. 11, p. 1256. Transposição: circulações em paralelo.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "cardio-23",
+   "frente": "Qual a radiografia esperada no fluxo pulmonar dependente do canal?",
+   "verso": "==Trama vascular reduzida==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1241
+   },
+   "questoes": [
+    "tep-2013-12",
+    "tep-2001-31"
+   ],
+   "resumo": "cardiopatias-congenitas#recem-nascido-cianotico"
+  },
+  {
+   "id": "cardio-24",
+   "frente": "Choque na primeira semana com pulsos femorais ausentes: pense em quê?",
+   "verso": "==Obstrução do arco aórtico==, como a coarctação crítica. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1253]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1253
+   },
+   "questoes": [
+    "tep-2017-31"
+   ],
+   "resumo": "cardiopatias-congenitas#recem-nascido-em-choque",
+   "figura": {
+    "arquivo": "figuras/cardiologia/sbp1-14-3-fig10.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 1, seção 14, cap. 3, Fig. 10, p. 1254. Coarctação crítica e interrupção do arco.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "cardio-25",
+   "frente": "Por que o oxigênio pode piorar a hipoplasia do coração esquerdo?",
+   "verso": "==Dilata os vasos do pulmão== e rouba fluxo do corpo. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1243]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1243
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#recem-nascido-em-choque"
+  },
+  {
+   "id": "cardio-26",
+   "frente": "Qual a saturação alvo na maioria das cardiopatias críticas do recém-nascido?",
+   "verso": "==85 a 90%==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1243]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 3",
+    "pagina": 1243
+   },
+   "questoes": [
+    "tep-2008-25"
+   ],
+   "resumo": "cardiopatias-congenitas#recem-nascido-em-choque"
+  },
+  {
+   "id": "cardio-27",
+   "frente": "Quando começam os sintomas da comunicação interventricular?",
+   "verso": "==No fim do primeiro mês==, com a queda da resistência pulmonar. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1223
+   },
+   "questoes": [
+    "tep-2000-59",
+    "tep-2002-46"
+   ],
+   "resumo": "cardiopatias-congenitas#desvio-da-esquerda-para-a-direita"
+  },
+  {
+   "id": "cardio-28",
+   "frente": "Qual o primeiro remédio na comunicação interventricular com insuficiência cardíaca?",
+   "verso": "==Diurético==; se preciso, somar inibidor da enzima conversora. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1224]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1224
+   },
+   "questoes": [
+    "tep-2000-59"
+   ],
+   "resumo": "cardiopatias-congenitas#desvio-da-esquerda-para-a-direita"
+  },
+  {
+   "id": "cardio-29",
+   "frente": "O que é a síndrome de EISENMENGER?",
+   "verso": "==Inversão do desvio== para direita-esquerda por doença vascular pulmonar; impede a correção. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1223
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#desvio-da-esquerda-para-a-direita"
+  },
+  {
+   "id": "cardio-30",
+   "frente": "Qual o achado de ausculta típico da comunicação interatrial?",
+   "verso": "==Desdobramento fixo da segunda bulha==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1221]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1221
+   },
+   "questoes": [
+    "tep-1998-76"
+   ],
+   "resumo": "cardiopatias-congenitas#ausculta-sindromes-e-sinais-de-exame",
+   "figura": {
+    "arquivo": "figuras/cardiologia/sbp1-14-1-fig2.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 1, seção 14, cap. 1, Fig. 2, p. 1207. Componentes da segunda bulha.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "cardio-31",
+   "frente": "Como é o sopro da persistência do canal arterial no lactente a termo?",
+   "verso": "==Contínuo, em maquinaria==, com pulsos amplos. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1225]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1225
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#desvio-da-esquerda-para-a-direita"
+  },
+  {
+   "id": "cardio-32",
+   "frente": "Síndrome de DOWN sem sopro: pedir ecocardiograma?",
+   "verso": "==Sim==, é recomendável. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1227
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#ausculta-sindromes-e-sinais-de-exame"
+  },
+  {
+   "id": "cardio-33",
+   "frente": "Qual a cardiopatia mais comum da síndrome de TURNER?",
+   "verso": "==Coarctação da aorta== (30%). [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1231]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 2",
+    "pagina": 1231
+   },
+   "questoes": [],
+   "resumo": "cardiopatias-congenitas#ausculta-sindromes-e-sinais-de-exame"
+  },
+  {
+   "id": "cardio-34",
+   "frente": "Precórdio abaulado e hiperdinâmico sugere o quê?",
+   "verso": "==Aumento do volume cardíaco==, como nos defeitos septais. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1204]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 1",
+    "pagina": 1204
+   },
+   "questoes": [
+    "tep-1998-75"
+   ],
+   "resumo": "cardiopatias-congenitas#ausculta-sindromes-e-sinais-de-exame"
+  },
+  {
+   "id": "cardio-35",
+   "frente": "Quais as características do sopro de STILL?",
+   "verso": "Sistólico de ejeção, ==grau 1 a 2, vibratório==, borda esternal esquerda média. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1209]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria SBP",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "seção 14, cap. 1",
+    "pagina": 1209
+   },
+   "questoes": [
+    "tep-2002-46"
+   ],
+   "resumo": "cardiopatias-congenitas#ausculta-sindromes-e-sinais-de-exame"
+  },
+  {
+   "id": "cardio-36",
+   "frente": "Estatura alta, envergadura maior que a estatura e sopro: o que avaliar primeiro?",
+   "verso": "O coração e a aorta: suspeita de ==síndrome de MARFAN==. [[Urgências e Emergências Pediátricas, SOPERJ, 2023, seção II, p. 118]]",
+   "fonte": {
+    "livro": "Urgências e Emergências Pediátricas SOPERJ",
+    "edicao": "2023",
+    "capitulo": "seção II",
+    "pagina": 118
+   },
+   "questoes": [
+    "tep-2002-51"
+   ],
+   "resumo": "cardiopatias-congenitas#ausculta-sindromes-e-sinais-de-exame"
+  }
+ ]
+}

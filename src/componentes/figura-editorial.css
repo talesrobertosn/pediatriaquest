@@ -1,0 +1,10 @@
+.fig-editorial{margin:1.25rem auto;max-width:100%;break-inside:avoid}
+.fig-editorial>button,.ped-sessao .fig-editorial>button{position:relative;display:block;padding:0;max-width:100%;margin:auto;border:0;cursor:zoom-in;background:none}
+.fig-editorial>button img{display:block;max-width:100%;height:auto;border-radius:10px}
+.fig-editorial span,.fig-editorial dialog button{display:flex;align-items:center;justify-content:center;gap:.4rem;background:var(--ped-cartao);color:var(--ped-marca-forte);font:600 14px var(--fonte-texto);min-height:44px;border:none}
+.fig-editorial figcaption{font:400 14px/1.55 var(--fonte-texto);overflow-wrap:anywhere}
+.fig-editorial dialog{padding:12px;border:0;border-radius:14px;max-width:96vw;max-height:95dvh;background:var(--ped-cartao)}
+.fig-editorial dialog::backdrop{background:#101420cc}
+.fig-editorial dialog button{margin-left:auto;cursor:pointer}
+.fig-editorial dialog div{overflow:auto;max-height:calc(95dvh - 80px);max-width:90vw}
+.fig-editorial dialog div img{display:block;min-width:85vw;max-width:none;height:auto}

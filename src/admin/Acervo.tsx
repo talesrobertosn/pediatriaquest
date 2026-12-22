@@ -30,17 +30,17 @@ export function Acervo(){
     <Edicoes provas={provas}/>
     <div className="pa-filtros">
       <label>Prova ou ano<input type="search" placeholder="Ex. TEP 2024" value={busca} onChange={e=>buscar(e.target.value)}/></label>
-      <label>Tipo<select value={tipo} onChange={e=>{filtrar(e.target.value);if(e.target.value==="discursiva")limitar(false)}}>
+      <label>Tipo<select value={tipo} onChange={e=>{filtrar(e.target.value);if(e.target.value==="discursiva"||e.target.value==="simulado")limitar(false)}}>
         <option value="">Todos</option>
         {Object.entries(tipos).map(([k,t])=><option key={k} value={k}>{t}</option>)}
       </select></label>
-      <label><input type="checkbox" disabled={tipo==="discursiva"} checked={pendentes} onChange={e=>limitar(e.target.checked)}/> Só com objetivas sem correção</label>
+      <label><input type="checkbox" disabled={tipo==="discursiva"||tipo==="simulado"} checked={pendentes} onChange={e=>limitar(e.target.checked)}/> Só com objetivas sem correção</label>
       <button className="botao" onClick={()=>{buscar("");filtrar("");limitar(false)}}>Limpar</button>
     </div>
     <p role="status">{lista.length} {lista.length===1?"caderno":"cadernos"} · {numero(soma.total)} questões · {numero(soma.automaticas)} com correção automática · {numero(soma.pendentes)} {soma.pendentes===1?"objetiva":"objetivas"} sem correção · {numero(soma.manuais)} {soma.manuais===1?"discursiva":"discursivas"}</p>
     {lista.length===0?<p>Nenhum caderno encontrado. Tente outro ano ou limpe os filtros.</p>:
     <ul className="pa-lista">{lista.map(p=><li key={p.id}>
-      <div><b>{p.nome}</b><small>{tipos[p.tipo]} · {p.total} questões</small></div>
+      <div><b>{p.nome}</b><small>{tipos[p.tipo]} · {p.total} {p.total===1?"questão":"questões"}</small></div>
       <span className={p.tipo!=="discursiva"&&p.total!==p.corrigidas?"pa-alerta":""}>
         {p.tipo==="discursiva"?"Discursiva":p.total===p.corrigidas?"Correção completa":(p.total-p.corrigidas)+" sem correção"}
       </span>

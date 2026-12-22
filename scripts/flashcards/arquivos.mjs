@@ -13,5 +13,5 @@ export function lerArquivos() {
     catch (e) { erros.push(nome + ": não é um JSON válido (" + e.message + ")"); }
   }
   const questoes = new Set(ler("public/provas/catalogo.json").flatMap(({ id }) => ler("public/provas/" + id + ".json").map((q) => id + ":" + q.numero)));
-  return { arquivos, erros, acervo: { classes: ler("public/provas/temas.json"), questoes, temFigura: (a) => existsSync("public/" + a) } };
+  return { arquivos, erros, acervo: { biblioteca: ler("public/biblioteca-tep.json"), classes: ler("public/provas/temas.json"), questoes, temFigura: (a) => existsSync("public/" + a) } };
 }

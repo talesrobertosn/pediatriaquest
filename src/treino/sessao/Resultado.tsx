@@ -50,7 +50,7 @@ export function Resultado({q,item,dados,turma,certa,rotulo,ordem,seguidas,agora,
         {d.detalhe&&<p>{d.detalhe}</p>}
         {sequencia&&<p><b>{sequencia}</b></p>}
         {!discursiva&&!q.gabarito&&q.destaque&&<p>O arquivo recebido destaca {q.destaque}. A banca não confirmou essa chave neste material.</p>}
-        {q.gabarito&&!discursiva&&<small>{provisoria?"Chave provisória do PedCurso":"Gabarito da banca"}
+        {q.gabarito&&!discursiva&&<small>{q.prova.tipo==="simulado"?"Gabarito do Ped Questões":provisoria?"Chave provisória do PedCurso":"Gabarito da banca"}
           {ordem&&": "+q.gabarito+" na prova, "+letraExibida(ordem,q.gabarito)+" aqui"}{item.confianca&&" · "+confiancas[item.confianca]}</small>}
       </div>
     </div>

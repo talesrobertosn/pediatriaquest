@@ -99,6 +99,7 @@
 .tn-bloco__cabeca p { margin-top: 2px; color: var(--t2); font-size: var(--menor); max-width: 64ch; text-wrap: pretty; }
 
 /* Prova: três cartões; o escolhido em véu com o sinal de certo. */
+@media (min-width: 40.01rem) { .tn-provas:has(:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 .tn-provas { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 8px; }
 .tn-prova { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 3px; min-height: 6.6rem; padding: 14px; text-align: left; cursor: pointer;
   border: var(--fio); border-radius: var(--rc); background: var(--s2); transition: background-color .12s ease, transform .12s ease; }

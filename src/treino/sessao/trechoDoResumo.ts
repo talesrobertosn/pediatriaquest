@@ -15,7 +15,7 @@ const VAZIAS=new Set(("para como mais qual quais quando onde esta este esse essa
 const normal=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 export const palavras=(s:string)=>[...new Set(normal(s).match(/[a-z0-9]{3,}/g)??[])].filter(p=>!VAZIAS.has(p)&&!/^\d+$/.test(p));
 /** Tira a marcação do texto para mostrar uma amostra em linha. */
-export const semMarcas=(s:string)=>s.replace(/\*\*|==|^#{1,3}\s+|^>\s+|^[-*]\s+/gm,"").replace(/\btep-(\d{4}):(\d+)\b/g,"TEP $1, questão $2").replace(/\s+/g," ").trim();
+export const semMarcas=(s:string)=>s.replace(/\s*\[\[[^\]]*\]\]/g,"").replace(/\*\*|==|^#{1,3}\s+|^>\s+|^[-*]\s+/gm,"").replace(/\btep-(\d{4}):(\d+)\b/g,"TEP $1, questão $2").replace(/\s+/g," ").trim();
 
 /** Agrupa os blocos pelos títulos de nível 2. O que vem antes do primeiro título é a apresentação. */
 export function partesDoResumo(blocos:BlocoResumo[]):ParteResumo[]{

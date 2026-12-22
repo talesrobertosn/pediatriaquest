@@ -4,7 +4,7 @@ import {useMemo,useState,type CSSProperties} from "react";
 import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
 import {gravar} from "../treino/historico";
 import {cores,type Marca} from "./leitor/texto";
-import {AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,urlResumo,usarEstante,type Livro} from "./dados";
+import {aprofundar,idDeLeitura,urlLongo,AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,urlResumo,usarEstante,type Livro} from "./dados";
 import {Capa} from "./Estante";
 import "./biblioteca.css";
 
@@ -13,7 +13,7 @@ type Item={livro:Livro;marca:Marca;texto:string;secao:string};
 const NOME_COR:Record<string,string>={amarelo:"Amarelo",verde:"Verde",azul:"Azul",rosa:"Rosa",lilas:"Lilás"};
 
 export function montarCaderno(livros:Livro[],marcasDe:(id:string)=>Marca[]):Item[]{
-  return livros.flatMap(livro=>marcasDe(livro.id).filter(m=>!m.marcador).map(marca=>{
+  return livros.flatMap(livro=>marcasDe(idDeLeitura(livro)).filter(m=>!m.marcador).map(marca=>{
     const n=Number(marca.ancora.trechos[0].bloco.slice(1));
     let secao="Abertura";
     for(const s of livro.secoes)if(s.nivel===2&&Number(s.id.slice(1))<=n)secao=s.titulo;
@@ -43,7 +43,12 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [ordem,ordenar]=useState<"resumo"|"recentes">("resumo");
   const [revisao,revisar]=useState(-1);
   const [desfazer,guardar]=useState<{id:string;lista:Marca[]}|null>(null);
-  const todos=useMemo(()=>montarCaderno(livros,lerMarcas),[livros,versao]); // eslint-disable-line react-hooks/exhaustive-deps
+  const versoes=useMemo(()=>livros.flatMap(l=>{
+    const longo=aprofundar(l);
+    return longo?[l,longo]:[l];
+  }),[livros]);
+  const link=(l:Livro,b?:string)=>l.versao||!livros.some(x=>x.id===l.id&&x.aprofundamento)?urlResumo(l.id,b):urlLongo(l.id,b);
+  const todos=useMemo(()=>montarCaderno(versoes,lerMarcas),[livros,versao]); // eslint-disable-line react-hooks/exhaustive-deps
   const q=normal(busca);
   const itens=useMemo(()=>{
     const l=todos.filter(i=>(!area||i.livro.area===area)&&(!cor||i.marca.cor===cor)&&(so!=="notas"||i.marca.nota.trim())&&(so!=="favoritos"||i.marca.favorita)
@@ -51,9 +56,9 @@ export function Caderno({livros}:{livros:Livro[]}){
     return ordem==="recentes"?[...l].sort((a,b)=>(b.marca.criadaEm??0)-(a.marca.criadaEm??0)):l;
   },[todos,area,cor,so,q,ordem]);
   const mudar=(i:Item,m:Partial<Marca>|null)=>{
-    const lista=lerMarcas(i.livro.id);
-    if(m===null)guardar({id:i.livro.id,lista});
-    gravar(chaveMarcas(i.livro.id),m===null?lista.filter(x=>x.id!==i.marca.id):lista.map(x=>x.id===i.marca.id?{...x,...m}:x));
+    const lista=lerMarcas(idDeLeitura(i.livro));
+    if(m===null)guardar({id:idDeLeitura(i.livro),lista});
+    gravar(chaveMarcas(idDeLeitura(i.livro)),m===null?lista.filter(x=>x.id!==i.marca.id):lista.map(x=>x.id===i.marca.id?{...x,...m}:x));
     atualizar(v=>v+1);
   };
   const baixar=()=>{
@@ -110,12 +115,12 @@ export function Caderno({livros}:{livros:Livro[]}){
       <p className="bb-achados" role="status"><b>{itens.length}</b> de {todos.length} {desfazer&&<button type="button" onClick={()=>{gravar(chaveMarcas(desfazer.id),desfazer.lista);guardar(null);atualizar(v=>v+1)}}>Desfazer a remoção</button>}</p>
       {!itens.length&&<p className="bb-caderno__nada">Nenhum destaque com esses filtros.</p>}
       <ul className="bb-notas">{itens.map(i=><li key={i.marca.id} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
-        <p className="bb-nota-item__onde"><a href={urlResumo(i.livro.id,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
+        <p className="bb-nota-item__onde"><a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
         <blockquote><span>{i.texto}</span></blockquote>
         <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
         <p className="bb-nota-item__acoes">
           <button type="button" aria-pressed={!!i.marca.favorita} onClick={()=>mudar(i,{favorita:!i.marca.favorita})}><Star size={15} fill={i.marca.favorita?"currentColor":"none"}/> {i.marca.favorita?"Favorito":"Favoritar"}</button>
-          <a href={urlResumo(i.livro.id,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>
+          <a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>
           <button type="button" onClick={()=>mudar(i,null)} aria-label="Remover o destaque"><Trash2 size={15}/> Remover</button>
         </p>
       </li>)}</ul>
@@ -129,7 +134,7 @@ export function Caderno({livros}:{livros:Livro[]}){
         {atual.marca.nota.trim()&&<p className="bb-revisao__nota">{atual.marca.nota}</p>}
         <div className="bb-revisao__acoes">
           <button type="button" className="bb-botao-linha" disabled={revisao<=0} onClick={()=>revisar(revisao-1)}><ChevronLeft size={16}/> Anterior</button>
-          <a className="bb-botao-texto" href={urlResumo(atual.livro.id,atual.marca.ancora.trechos[0].bloco)}>Abrir no resumo</a>
+          <a className="bb-botao-texto" href={link(atual.livro,atual.marca.ancora.trechos[0].bloco)}>Abrir no resumo</a>
           {revisao<itens.length-1?<button type="button" className="bb-botao-ler" autoFocus onClick={()=>revisar(revisao+1)}>Próximo <ChevronRight size={16}/></button>
             :<button type="button" className="bb-botao-ler" autoFocus onClick={()=>revisar(-1)}>Concluir</button>}
         </div>

@@ -97,11 +97,16 @@ export function Cartao({botaoNotas,ordem,q,item,trocar,escolher,riscar,corrigir,
       <small>Sem marcar, vale como certeza. Acerto com dúvida ou chute volta antes para revisão.</small>
     </div>}
     {corrigir && <Resultado {...{q,item,dados,turma,certa,rotulo,ordem,seguidas}} agora={!abriuCorrigida} comentada={comentario} pronto={!["parado","carregando"].includes(comentado.estado)}/>}
+    {corrigir && !!q.baseadaEm?.length && <p>Baseada em: {q.baseadaEm.map((chave,i)=>{
+      const [id,numero]=chave.split(":");
+      const nome=id.replace(/^tep-(\d{4})$/,"TEP $1").replace(/^discursiva-(\d{4})$/,"TEP $1 discursiva");
+      return <span key={i}>{i>0 && ", "}<a href={"#/questao/"+chave}>{nome}, questão {numero}</a></span>;
+    })}</p>}
     {corrigir && <Comentario q={q} comentario={comentado.comentario} estado={comentado.estado} tentar={comentado.tentar}
       escolhida={item.valor} alternativas={alternativas} originais={originais} rotulo={rotulo} ordem={ordem}/>}
     {corrigir && <RelatarErro id={q.id}/>}
     {provisoria && <small>O PedCurso identifica a prova como 2021. O documento rotulado 2022 repete a prova. A chave é provisória.</small>}
-    <small>Material histórico para estudo. As orientações podem ter mudado.</small>
+    {q.prova.tipo!=="simulado" && <small>Material histórico para estudo. As orientações podem ter mudado.</small>}
     {corrigir && <AtalhosAdmin q={q}/>}
   </article>;
 }
