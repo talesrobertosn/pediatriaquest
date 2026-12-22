@@ -1,31 +1,85 @@
-// Não interceptar autenticação, sincronização, downloads privados ou outros projetos do mesmo domínio.
+// O Vite inclui a versão e as dependências da página inicial na compilação.
+const inicial=self.inicialPed;
 const base=self.registration.scope;
-const prefixo="ped-estudo-v1:"+base;
-const manifesto=base+"pacote.json";
-self.addEventListener("activate",evento=>evento.waitUntil(self.clients.claim()));
+const prefixo="ped-aplicativo:"+base+":";
+const casca=prefixo+inicial.versao;
+const leituras="ped-leituras:"+base;
+const pacote="ped-estudo-v1:"+base;
 
-async function buscar(pedido,endereco){
-  try{return await fetch(pedido)}
-  catch(erro){
-    const meta=await caches.match(manifesto,{cacheName:prefixo});
-    if(!meta)throw erro;
-    const {cache}=await meta.json();
-    if(typeof cache!=="string"||!cache.startsWith(prefixo+":"))throw erro;
-    const salvo=await caches.match(endereco,{cacheName:cache});
-    if(!salvo)throw erro;
-    return salvo;
+self.addEventListener("install",evento=>evento.waitUntil((async()=>{
+  const cache=await caches.open(casca);
+  await cache.addAll(inicial.arquivos.map(nome=>new Request(base+nome,{
+    cache:"reload",credentials:"omit",redirect:"error"
+  })));
+})()));
+self.addEventListener("message",evento=>{
+  if(evento.data==="atualizar")evento.waitUntil(self.skipWaiting());
+});
+self.addEventListener("activate",evento=>evento.waitUntil((async()=>{
+  for(const nome of await caches.keys()){
+    if(nome.startsWith(prefixo)&&nome!==casca)await caches.delete(nome);
   }
-}
-self.addEventListener("fetch",evento=>{
-  const r=evento.request;
-  if(r.integrity||r.method!=="GET"||!r.url.startsWith(base)||r.headers.has("authorization")||r.headers.has("range"))return;
+  await self.clients.claim();
+})()));
+
+function estrategia(r){
+  if(r.method!=="GET"||r.integrity||!r.url.startsWith(base)||
+    ["authorization","apikey","range"].some(h=>r.headers.has(h)))return;
   const url=new URL(r.url);
-  const caminho=url.pathname.slice(new URL(base).pathname.length);
-  if(url.search&&!(caminho==="treino.json"&&/^\?v=[0-9a-f]{20}$/.test(url.search)))return;
-  if(r.mode==="navigate"&&/^(?:temas|resumos(?:\/[a-z0-9-]+)?)\/$/.test(caminho)){
-    evento.respondWith(buscar(r,base+"index.html"));
+  const nome=url.pathname.slice(new URL(base).pathname.length);
+  if(url.search&&!(nome==="treino.json"&&/^\?v=[0-9a-f]{20}$/.test(url.search)))return;
+  // A navegação nunca é gravada. Na queda da rede, só servir o HTML estático da instalação.
+  if(r.mode==="navigate"){
+    if(/^(?:index\.html|temas\/|resumos\/(?:[a-z0-9-]+\/)?)?$/.test(nome))return "pagina";
     return;
   }
-  if(!/^(?:index\.html|treino\.json|biblioteca-tep\.json|gigi[\w-]*\.png|assets\/[\w.-]+|figuras\/[\w-]+\/[\w-][\w.-]*\.jpeg|provas\/(?:catalogo|temas)\.json|provas\/(?:figuras|comentarios)\/[\w.-]+)?$/.test(caminho))return;
-  evento.respondWith(buscar(r,base+(caminho||"index.html")));
+  if(/^assets\/[\w.-]+\.(?:js|css|webp|png|woff2?)$/.test(nome))return "arte";
+  if(/^(?:treino\.json|biblioteca-tep\.json|provas\/(?:comentarios\/)?[\w-]+\.json|provas\/figuras\/[\w-]+\.png|flashcards\/(?:[\w-]+\/)?[\w-]+\.json|figuras\/[\w-]+\/[\w.-]+\.jpeg)$/.test(nome))return "leitura";
+  if(/^(?:gigi(?:-q-\d+)?\.png|manifest\.webmanifest)$/.test(nome))return "marca";
+  if(nome==="vacinas/calendario.json")return "pacote";
+}
+
+async function doPacote(chave){
+  const meta=await caches.match(base+"pacote.json",{cacheName:pacote});
+  if(!meta)return;
+  const {cache}=await meta.json();
+  if(typeof cache==="string"&&cache.startsWith(pacote+":"))return caches.match(chave,{cacheName:cache});
+}
+
+function publica(r){
+  return r.status===200&&!r.redirected&&r.type==="basic"&&
+    !/private|no-store/i.test(r.headers.get("cache-control")||"")&&
+    !/cookie|authorization|\*/i.test(r.headers.get("vary")||"")&&
+    !/text\/html/i.test(r.headers.get("content-type")||"");
+}
+
+async function buscar(r,tipo){
+  const chave=tipo==="pagina"?base+"index.html":r.url.split("?")[0];
+  const nome=tipo==="leitura"?leituras:casca;
+  const copia=()=>caches.match(chave,{cacheName:nome}).catch(()=>undefined);
+  const reserva=async()=>await copia()||doPacote(chave).catch(()=>undefined);
+  if(tipo==="arte"){
+    const arte=await copia();
+    if(arte)return arte;
+  }
+  let resposta;
+  try{
+    resposta=await fetch(r,tipo==="pagina"?{cache:"no-cache"}:{credentials:"omit",cache:tipo==="arte"?"default":"no-cache"});
+  }catch(erro){
+    const salva=await reserva();
+    if(salva)return salva;
+    throw erro;
+  }
+  if(resposta.status>=500)return await reserva()||resposta;
+  if(tipo!=="pagina"&&tipo!=="pacote"){
+    try{
+      if(publica(resposta))await (await caches.open(nome)).put(chave,resposta.clone());
+      else if([404,410].includes(resposta.status))await (await caches.open(nome)).delete(chave);
+    }catch{/* A falta de espaço não impede a leitura pela rede. */}
+  }
+  return resposta;
+}
+self.addEventListener("fetch",evento=>{
+  const tipo=estrategia(evento.request);
+  if(tipo)evento.respondWith(buscar(evento.request,tipo));
 });
