@@ -32,7 +32,7 @@ export const href = (destino: string) => "#" + destino;
 /** Ferramentas de estudo: os atalhos do alto do menu. */
 export const investigacao = typeof __INVESTIGA_PED__ !== "undefined" && __INVESTIGA_PED__;
 export const PRINCIPAIS: Pagina[] = [
-  ...(investigacao ? [{ destino: "/investiga", rotulo: "Gigi Investiga", texto: "Junte pistas com o Bento.", icone: "livro" as const, chaves: "diagnostico hipoteses caso" }] : []),
+  ...(investigacao ? [{ destino: "/investiga", rotulo: "Gigi Investiga", texto: "Dos achados às hipóteses diagnósticas.", icone: "livro" as const, chaves: "diagnostico hipoteses caso" }] : []),
   { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "treinar", chaves: "questoes fazer praticar sessao estudar prova treino filtros tep" },
   { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "menu-1", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
   { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "menu-0", chaves: "revisar repeticao espacada voltar fila hoje" },

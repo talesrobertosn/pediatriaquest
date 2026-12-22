@@ -16,6 +16,8 @@ function ler() {
 }
 export function Jogo({
   caso,
+  n,
+  revelar,
   doencas,
   nomes,
   abrir,
@@ -25,6 +27,8 @@ export function Jogo({
   visitante,
 }: {
   caso: Caso;
+  n: number;
+  revelar: (n: number) => void;
   doencas: Doenca[];
   nomes: Record<string, string>;
   abrir: (a: Abertura) => void;
@@ -35,7 +39,6 @@ export function Jogo({
 }) {
   const { pausa } = useTurma();
   const [intro, pular] = useState(!pausa),
-    [n, revelar] = useState(1),
     [palpite, cravar] = useState(""),
     [risco, cobrir] = useState(""),
     [fim, finalizar] = useState(false),
@@ -68,7 +71,6 @@ export function Jogo({
   if (intro)
     return (
       <div className="iv-intro">
-        <Figura nome="pepe-estetoscopio" />
         <h2>Caso clínico</h2>
         <p>Revele os achados um a um e feche o diagnóstico com o menor número deles.</p>
         <button onClick={() => pular(false)}>Pular abertura</button>
@@ -114,13 +116,14 @@ export function Jogo({
         </>
       ) : (
         <>
+          {acertou && <Figura nome="gigi-comemora" classe="iv-acerto" />}
           <h2>{acertou ? "Diagnóstico certo" : "Reveja o raciocínio"}</h2>
           <p role="status">
             {solucao.nome} · {n} {n === 1 ? "pista usada" : "pistas usadas"}.{" "}
             {cobriu
               ? "Você acertou a escolha de alerta."
               : r.alertas.length
-                ? "Reveja a prateleira de alertas."
+                ? "Reveja a faixa “Não deixe passar”."
                 : "Este caso não abriu alerta."}
           </p>
           <div aria-label={lupas + " lupas"} role="img">
@@ -131,7 +134,9 @@ export function Jogo({
           <p>Uma lupa pelo diagnóstico, uma pelo alerta e uma por acertar antes da última pista.</p>
           <Mural
             final
-            lista={[...r.hipoteses].sort((a, b) => Number(b.doenca === solucao) - Number(a.doenca === solucao))}
+            lista={[...r.hipoteses].sort(
+              (a, b) => Number(b.doenca === solucao) - Number(a.doenca === solucao),
+            )}
             nomes={nomes}
             ids={caso.marcados}
             abrir={abrir}
