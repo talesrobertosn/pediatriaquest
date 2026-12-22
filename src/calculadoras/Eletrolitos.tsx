@@ -17,8 +17,8 @@ import {
   type Item,
   type Mesa,
 } from "../../nucleo/eletrolitos";
-import type { Fonte } from "../../nucleo/dosesPediatricas";
-import { Confirma, fmt, intervalo, Selo, SimNao, type Pessoa } from "./ComunsMesa";
+
+import { Confirma, fmt, intervalo, Selo, textoPublico, SimNao, type Pessoa } from "./ComunsMesa";
 import { ler } from "./modelo";
 const nomes = {
   caIonico: "Cálcio iônico · mmol/L",
@@ -42,16 +42,40 @@ const simbolos = { caIonico: "Ca", mg: "Mg", fosforo: "P", hco3: "HCO₃" };
 const grupos = { caIonico: /calcemia/, mg: /magnesemia/, fosforo: /fosfatemia/, hco3: /ose-|misto/ };
 type Chave = keyof typeof simbolos;
 const atos = ["Análise", "Cálculo", "Conduta"];
-function Trilha({ lista, fonte }: { lista: string[]; fonte: Fonte[] }) {
-  return (
+function Trilha({ lista }: { lista: string[] }) {
+  return lista.length ? (
     <ol className="ms-trilha">
       {lista.map((s, n) => (
-        <li key={n}>
-          {s}
-          <Selo fonte={fonte} />
-        </li>
+        <li key={n}>{textoPublico(s)}</li>
       ))}
     </ol>
+  ) : null;
+}
+// Só agrupa os trechos que trazem a sigla explícita no fim. Preserva as demais observações.
+function Faixas({ normal, hipo, hiper }: { normal?: string; hipo?: string; hiper?: string }) {
+  const linhas = new Map<string, string[]>();
+  for (const [prefixo, valor] of [
+    ["", normal],
+    ["baixo ", hipo],
+    ["alto ", hiper],
+  ] as const) {
+    for (const trecho of valor?.split("; ") ?? []) {
+      const livro = trecho.match(/ \(([A-Z-]+(?: e [A-Z-]+)*)\)$/);
+      const chave = livro?.[1] ?? "";
+      const partes = linhas.get(chave) ?? [];
+      partes.push(prefixo + trecho.slice(0, livro?.index));
+      linhas.set(chave, partes);
+    }
+  }
+  return (
+    <>
+      {Array.from(linhas, ([obra, partes]) => (
+        <small key={obra}>
+          {obra && <strong>{obra}: </strong>}
+          {partes.join(" · ")}
+        </small>
+      ))}
+    </>
   );
 }
 function Lados({ lista }: { lista: NonNullable<Item["fontesAoLado"]> }) {
@@ -111,8 +135,11 @@ function Dose({ mesa, f, i, x }: { mesa: Mesa; f: Ficha; i: Item; x: Contexto })
         />
       )}
       <details open>
-        <summary>Travas da ficha</summary>
-        <Trilha lista={f.travas} fonte={f.conductaFonte} />
+        <summary>
+          Travas da ficha
+          <Selo fonte={f.conductaFonte} />
+        </summary>
+        <Trilha lista={f.travas} />
       </details>
       <Confirma
         nome="Conferi as travas e não há impedimento"
@@ -144,7 +171,7 @@ function Dose({ mesa, f, i, x }: { mesa: Mesa; f: Ficha; i: Item; x: Contexto })
             <b>
               {intervalo(y.dose)} {c.quantidade} {c.base}
             </b>
-            <Selo fonte={i.fonte} />
+
             {a && (
               <>
                 <p>
@@ -158,19 +185,11 @@ function Dose({ mesa, f, i, x }: { mesa: Mesa; f: Ficha; i: Item; x: Contexto })
                 {y.sal && c.quantidade === "mL" && <p>{intervalo(y.sal)} mg do sal</p>}
                 {y.calcio && <p>{intervalo(y.calcio)} mg de cálcio elementar</p>}
                 {y.meq && c.quantidade !== "mEq" && <p>{intervalo(y.meq)} mEq</p>}
-                <Selo fonte={a.fonte} />
+                <Selo fonte={a.fonte} comum={i.fonte} />
               </>
             )}
             {c.maxMgSalPorMin && y.minutos && <p>Tempo mínimo · {fmt(y.minutos)} min</p>}
-            {[i.velocidade, i.concentracao, i.obs].map(
-              (t, j) =>
-                t && (
-                  <div key={j}>
-                    {t}
-                    <Selo fonte={i.fonte} />
-                  </div>
-                ),
-            )}
+            {[i.velocidade, i.concentracao, i.obs].map((t, j) => t && <div key={j}>{textoPublico(t)}</div>)}
           </>
         ) : (
           <p>{y.erro}</p>
@@ -187,7 +206,8 @@ function Calculo({ mesa, f, x }: { mesa: Mesa; f: Ficha; x: Contexto }) {
   if (!f.calcular || !opcoes.length)
     return (
       <p className="ms-aviso">
-        {f.travas.find((t) => /sem (número|dose)|não dá dose|não calcular/i.test(t)) ?? "Sem dose nesta ficha."}
+        {f.travas.find((t) => /sem (número|dose)|não dá dose|não calcular/i.test(t)) ??
+          "Sem dose nesta ficha."}
       </p>
     );
   return (
@@ -208,7 +228,7 @@ function Calculo({ mesa, f, x }: { mesa: Mesa; f: Ficha; x: Contexto }) {
     </>
   );
 }
-function Gas({ x, f }: { x: Contexto; f: Ficha }) {
+function Gas({ x }: { x: Contexto }) {
   const g = gasometria(x, !!x.arterial);
   const [osm, editar] = useState<Record<string, string>>({});
   const [na, sodio] = useState(""),
@@ -238,17 +258,27 @@ function Gas({ x, f }: { x: Contexto; f: Ficha }) {
           HCO₃ esperado · agudo {fmt(g.hco3Esperado.agudo)} · crônico {fmt(g.hco3Esperado.cronico)} mEq/L
         </p>
       )}
-      <Selo fonte={f.fonteFaixas} />
+
       <details>
         <summary>Ânion gap · mesma coleta</summary>
         <div className="ms-duas">
           <label>
             Na · mEq/L
-            <input autoComplete="off" inputMode="decimal" value={na} onChange={(e) => sodio(e.target.value)} />
+            <input
+              autoComplete="off"
+              inputMode="decimal"
+              value={na}
+              onChange={(e) => sodio(e.target.value)}
+            />
           </label>
           <label>
             Cl · mEq/L
-            <input autoComplete="off" inputMode="decimal" value={cl} onChange={(e) => cloro(e.target.value)} />
+            <input
+              autoComplete="off"
+              inputMode="decimal"
+              value={cl}
+              onChange={(e) => cloro(e.target.value)}
+            />
           </label>
         </div>
         {ag ? (
@@ -262,7 +292,6 @@ function Gas({ x, f }: { x: Contexto; f: Ficha }) {
                 {ag.deltaDelta != null && " · Delta/delta " + fmt(ag.deltaDelta)}
               </p>
             )}
-            <Selo fonte={f.fonteFaixas} />
           </>
         ) : (
           <p>Confira os dois valores.</p>
@@ -290,7 +319,6 @@ function Gas({ x, f }: { x: Contexto; f: Ficha }) {
           {os && (
             <p>
               Osmolalidade calculada · {fmt(os.osmCalculada)} mOsm/kg · Gap {fmt(os.gap)} mOsm/kg
-              <Selo fonte={f.fonteFaixas} />
             </p>
           )}
         </details>
@@ -307,6 +335,14 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
     [pre, definir] = useState<boolean>(),
     [arterial, coleta] = useState<boolean>();
   const [folha, expandir] = useState(false);
+  const bancada = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const observador = new IntersectionObserver(([entrada]) => {
+      entrada.target.toggleAttribute("data-visivel", entrada.isIntersecting);
+    });
+    observador.observe(bancada.current!);
+    return () => observador.disconnect();
+  }, []);
   const voltar = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!folha) return;
@@ -357,7 +393,7 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
     const r = ref(k === "ph" || k === "paco2" ? "hco3" : k in refs ? (k as keyof typeof refs) : "caTotal");
     const mostrar = k !== "albumina" && k !== "k" && r;
     return (
-      <div key={k}>
+      <div className="ms-exame" key={k}>
         <label>
           {nomes[k]}
           <input
@@ -370,12 +406,15 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
         {invalido({ [k]: x[k] }) && <strong role="alert">Confira valor e unidade.</strong>}
         {mostrar && (
           <>
-            <small>
-              {r.faixa} · {k === "ph" ? r.pH : k === "paco2" ? r.PaCO2 : (r.normal ?? r.HCO3)}
-              {r.hipo && " · baixo " + r.hipo}
-              {r.hiper && " · alto " + r.hiper}
-            </small>
-            <Selo fonte={r.fonte} />
+            <div className="ms-faixas">
+              <small>{r.faixa}</small>
+              <Faixas
+                normal={k === "ph" ? r.pH : k === "paco2" ? r.PaCO2 : (r.normal ?? r.HCO3)}
+                hipo={r.hipo}
+                hiper={r.hiper}
+              />
+            </div>
+            <Selo fonte={r.fonte} comum={k === "ph" || k === "paco2" ? ref("hco3")?.fonte : undefined} />
           </>
         )}
       </div>
@@ -392,7 +431,7 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
   );
   return (
     <>
-      <div className="ms-bancada" aria-live="polite">
+      <div ref={bancada} className="ms-bancada" aria-live="polite">
         {["Na", "K"].map((s) => (
           <button key={s} disabled>
             <i aria-hidden="true" />
@@ -415,21 +454,24 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
               }}
             >
               <i aria-hidden="true">
-                <span
-                  style={{
-                    transform:
-                      "scaleY(" +
-                      (v && !invalido({ [k]: v })
-                        ? Math.min(
-                            1,
-                            v /
-                              (Number((ref(k)?.normal ?? ref(k)?.HCO3)?.match(/[\d,]+/)?.[0].replace(",", ".")) *
-                                1.65 || limites[k][1]),
-                          )
-                        : 0) +
-                      ")",
-                  }}
-                />
+                <span className="ms-nivel">
+                  <span
+                    style={{
+                      transform:
+                        "scaleY(" +
+                        (v && !invalido({ [k]: v })
+                          ? Math.min(
+                              1,
+                              v /
+                                (Number(
+                                  (ref(k)?.normal ?? ref(k)?.HCO3)?.match(/[\d,]+/)?.[0].replace(",", "."),
+                                ) * 1.65 || limites[k][1]),
+                            )
+                          : 0) +
+                        ")",
+                    }}
+                  />
+                </span>
               </i>
               <b>
                 {simbolos[k]} {v != null && Number.isFinite(v) ? fmt(v) : ""}
@@ -439,19 +481,23 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
           );
         })}
       </div>
+      <button className="ms-atalho" ref={voltar} aria-expanded={folha} onClick={() => expandir(true)}>
+        Ver ficha · {simbolos[alvo]}
+      </button>
       <div className="ms-corpo">
         <section className="ci-painel">
           <h2>Resultados</h2>
-          <strong>{f?.corteNaTela ?? "Informe a idade para ver as referências."}</strong>
+          <strong>{f ? textoPublico(f.corteNaTela) : "Informe a idade para ver as referências."}</strong>
           {p && (
             <small>
-              Recém-nascido até 28 dias · Criança de 29 dias até antes dos 18 anos · Adulto a partir de 18 anos
+              Recém-nascido até 28 dias · Criança de 29 dias até antes dos 18 anos · Adulto a partir de 18
+              anos
             </small>
           )}
           {p === "rn" && <SimNao nome="Pré-termo" valor={pre} mudar={definir} />}
-          <div className="ms-duas">{(["caIonico", "mg", "fosforo", "hco3"] as const).map(campo)}</div>
+          <div className="ms-exames">{(["caIonico", "mg", "fosforo", "hco3"] as const).map(campo)}</div>
           {ca || gas ? (
-            <div className="ms-duas">
+            <div className="ms-exames">
               {ca ? campo("caTotal") : campo("ph")}
               {ca ? campo("albumina") : campo("paco2")}
             </div>
@@ -572,19 +618,18 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
               </div>
               {ato === 0 ? (
                 <>
-                  <p>{f.faixas}</p>
                   <Selo fonte={f.fonteFaixas} />
-                  {gas && <Gas {...{ x, f }} />}
+                  <p>{f.faixas}</p>
+
+                  {gas && <Gas x={x} />}
                   {resultado.caCorrigido != null && ca && (
-                    <div className="ms-resultado">
-                      Cálcio corrigido · {fmt(resultado.caCorrigido)} mg/dL
-                      <Selo fonte={f.fonteFaixas} />
-                    </div>
+                    <div className="ms-resultado">Cálcio corrigido · {fmt(resultado.caCorrigido)} mg/dL</div>
                   )}
                   {resultado.produto != null && (
                     <div>
                       Ca × P · {fmt(resultado.produto)}
                       <Selo
+                        comum={f.fonteFaixas}
                         fonte={
                           mesa.fichas.find((o) => o.publico === p && o.id.startsWith("hiperfosfatemia"))!
                             .fonteFaixas
@@ -603,7 +648,8 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
                       </select>
                     </label>
                   )}
-                  <Trilha lista={f.perguntas} fonte={f.fonteCausas} />
+                  <Selo fonte={f.fonteCausas} comum={f.fonteFaixas} />
+                  <Trilha lista={f.perguntas} />
                   <button className="ci-acao" onClick={() => mudar(1)}>
                     Abrir cálculo
                   </button>
@@ -612,28 +658,34 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
                     {Object.entries(f.causas).map(([nome, lista]) => (
                       <div key={nome}>
                         <strong>{nome}</strong>
-                        <Trilha lista={lista} fonte={f.fonteCausas} />
+                        <Trilha lista={lista} />
                       </div>
                     ))}
                   </details>
-                  <Trilha lista={[...(f.passos ?? []), ...f.formulas]} fonte={f.fonteFaixas} />
+                  {(!!f.passos?.length || !!f.formulas.length) && (
+                    <>
+                      <Selo fonte={f.fonteFaixas} comum={f.fonteCausas} />
+                      <Trilha lista={[...(f.passos ?? []), ...f.formulas]} />
+                    </>
+                  )}
                 </>
               ) : ato === 1 ? (
                 <Calculo key={f.id} {...{ mesa, f, x }} />
               ) : (
                 <>
+                  <Selo fonte={f.conductaFonte} />
                   <h3>Quando chamar ajuda</h3>
-                  <Trilha lista={f.chamarAjuda} fonte={f.conductaFonte} />
+                  <Trilha lista={f.chamarAjuda} />
                   <h3>Conduta</h3>
                   {f.id.startsWith("alcalose-metabolica") && (!x.mg || !x.k) ? (
                     <p className="ms-aviso">{f.travas.find((t) => t.startsWith("Sem K"))}</p>
                   ) : (
-                    <Trilha lista={f.conduta} fonte={f.conductaFonte} />
+                    <Trilha lista={f.conduta} />
                   )}
                   <h3>Monitorização</h3>
-                  <Trilha lista={f.monitorizacao} fonte={f.conductaFonte} />
+                  <Trilha lista={f.monitorizacao} />
                   <h3>Armadilhas</h3>
-                  <Trilha lista={f.armadilhas} fonte={f.conductaFonte} />
+                  <Trilha lista={f.armadilhas} />
                 </>
               )}
               {ato !== 1 &&
@@ -649,9 +701,6 @@ export function Eletrolitos({ mesa, peso, meses }: Pessoa & { mesa: Mesa }) {
           )}
         </section>
       </div>
-      <button className="ms-atalho" ref={voltar} aria-expanded={folha} onClick={() => expandir(true)}>
-        Ver ficha · {simbolos[alvo]}
-      </button>
     </>
   );
 }
