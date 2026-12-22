@@ -1,7 +1,8 @@
+import {conferirAgenda,type Agenda} from "./agenda";
 import type {Questao} from "../treino/tipos";
 
 export const tamanhos=[10,20,30,50];
-export type Edicao={mes:string;rodada:number;itens:Questao[]};
+export type Edicao={mes:string;rodada:number;itens:Questao[];agenda?:Agenda};
 
 const chave=(q:Questao)=>q.enunciado?.trim().toLowerCase().replace(/\s+/g," ");
 export function candidatas(banco:Questao[]){
@@ -62,11 +63,11 @@ export function trocar(pool:Questao[],edicao:Edicao,pos:number){
   return {...edicao,itens:edicao.itens.map((q,i)=>i===pos?nova:q)};
 }
 
-export function serializar({mes,rodada,itens}:Edicao){
-  return JSON.stringify({formato:"ped-simulado-v1",mes,rodada,ids:itens.map(q=>q.id)});
+export function serializar({mes,rodada,itens,agenda}:Edicao){
+  return JSON.stringify({formato:"ped-simulado-v1",mes,rodada,ids:itens.map(q=>q.id),agenda:agenda===undefined?undefined:conferirAgenda(agenda,mes).agenda});
 }
 export function restaurar(pool:Questao[],texto:string):Edicao{
-  const {formato,mes,rodada,ids}=JSON.parse(texto);
+  const {formato,mes,rodada,ids,agenda}=JSON.parse(texto);
   if(formato!=="ped-simulado-v1"||!Array.isArray(ids)||new Set(ids).size!==ids.length)throw Error();
   conferir(mes,rodada,ids.length);
   const mapa=new Map(pool.map(q=>[q.id,q]));
@@ -75,5 +76,5 @@ export function restaurar(pool:Questao[],texto:string):Edicao{
     if(!q)throw Error();
     return q;
   });
-  return {mes,rodada,itens};
+  return agenda===undefined?{mes,rodada,itens}:{mes,rodada,itens,agenda:conferirAgenda(agenda,mes).agenda};
 }
