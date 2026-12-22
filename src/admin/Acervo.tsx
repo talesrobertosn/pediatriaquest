@@ -1,5 +1,6 @@
 import {useEffect,useState} from "react";
 import type {Prova} from "../treino/tipos";
+import {Edicoes} from "./questoes/Edicoes";
 import {contar,numero,selecionar,tipos} from "./indicadores";
 
 export function Acervo(){
@@ -26,6 +27,7 @@ export function Acervo(){
   const lista=selecionar(provas,busca,tipo,pendentes);
   const soma=contar(lista);
   return <>
+    <Edicoes provas={provas}/>
     <div className="pa-filtros">
       <label>Prova ou ano<input type="search" placeholder="Ex. TEP 2024" value={busca} onChange={e=>buscar(e.target.value)}/></label>
       <label>Tipo<select value={tipo} onChange={e=>{filtrar(e.target.value);if(e.target.value==="discursiva")limitar(false)}}>

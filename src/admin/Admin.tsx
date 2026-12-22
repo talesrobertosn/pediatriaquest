@@ -8,6 +8,7 @@ import {numero,texto,valido,type Indicadores} from "./indicadores";
 import {Avisos} from "./EditorAviso";
 import {Simulados} from "./Simulados";
 import {Acervo} from "./Acervo";
+import {EditorQuestao} from "./questoes/EditorQuestao";
 import gigi from "../arte/turma/caderno-gigi.webp";
 type Estado = "carregando" | "restrito" | "indisponivel" | Indicadores;
 
@@ -20,21 +21,25 @@ export default function Admin(){
     const cliente = iniciar(conf.url, conf.chave);
     let sequencia = 0;
     let timer:number | undefined;
+    let aberto:string | undefined;
     const {data} = cliente.auth.onAuthStateChange((_,sessao)=>{
       const atual = ++sequencia;
       window.clearTimeout(timer);
-      if(!sessao){ mostrar("restrito"); return; }
-      mostrar("carregando");
+      if(!sessao){ aberto=undefined; mostrar("restrito"); return; }
+      // O Auth avisa de novo ao renovar o acesso e ao voltar para a aba. Na mesma conta, confere sem fechar o painel:
+      // desmontar aqui apagaria o que está sendo escrito no editor.
+      const mesma = aberto===sessao.user.id;
+      if(!mesma) mostrar("carregando");
       // Consultar fora do callback do Auth para não bloquear a troca de sessão.
       timer = window.setTimeout(async ()=>{
         try {
           const resposta = await cliente.rpc("ped_painel");
           if(atual !== sequencia) return;
           const d = resposta.data;
-          if(resposta.error?.code === "42501") mostrar("restrito");
-          else if(resposta.error || !valido(d)) mostrar("indisponivel");
-          else mostrar(d);
-        } catch { if(atual === sequencia) mostrar("indisponivel"); }
+          if(resposta.error?.code === "42501"){ aberto=undefined; mostrar("restrito"); }
+          else if(resposta.error || !valido(d)){ if(!mesma) mostrar("indisponivel"); }
+          else { aberto=sessao.user.id; mostrar(d); }
+        } catch { if(atual === sequencia && !mesma) mostrar("indisponivel"); }
       },0);
     });
     return ()=>{ sequencia++; window.clearTimeout(timer); data.subscription.unsubscribe(); };
@@ -58,7 +63,9 @@ const partes=[
 const link=(id:string)=>id==="comando"?"#/admin":"#/admin/"+id;
 
 function Painel({dados:d,atualizar}:{dados:Indicadores;atualizar:()=>void}){
-  const atual=partes.find(p=>link(p.id)===location.hash)??partes[0];
+  const [,area,detalhe]=location.hash.slice(2).split("/");
+  const atual=partes.find(p=>p.id===area)??partes[0];
+  const questao=atual.id==="questoes"&&detalhe?decodeURIComponent(detalhe):"";
   const [busca,buscar]=useState("");
   const caixa=useRef<HTMLDialogElement>(null);
   const campo=useRef<HTMLInputElement>(null);
@@ -91,8 +98,8 @@ function Painel({dados:d,atualizar}:{dados:Indicadores;atualizar:()=>void}){
     <div className="pa-corpo">
       <nav aria-label="Administração">{partes.map(p=><a key={p.id} href={link(p.id)} aria-current={p===atual?"page":undefined}>{p.nome}</a>)}</nav>
       <div>
-        <div className="pa-linha"><h2>{atual.descricao}</h2>{atual.id!=="aviso"&&<button className="botao" onClick={atualizar}>Atualizar</button>}</div>
-        {atual.id==="simulados"?<Simulados/>:atual.id==="aviso"?<Avisos/>:atual.id==="questoes"?<Acervo/>:<>
+        <div className="pa-linha"><h2>{questao?"Editar questão":atual.descricao}</h2>{atual.id!=="aviso"&&!questao&&<button className="botao" onClick={atualizar}>Atualizar</button>}</div>
+        {atual.id==="simulados"?<Simulados/>:atual.id==="aviso"?<Avisos/>:questao?<EditorQuestao key={questao} id={questao}/>:atual.id==="questoes"?<Acervo/>:<>
           <p>Atualizado em {new Date(d.atualizado).toLocaleString("pt-BR")}</p>
           {atual.id==="comando"?<>
             <div className="pa-cards">{itens.map(([titulo,valor,nota])=><article key={titulo}>
