@@ -7,7 +7,7 @@ import {BookOpen,ChevronRight,CircleHelp,LayoutGrid,List,NotebookPen,Search,Star
 import {useTurma} from "../componentes/Turma";
 import {lerDados} from "../treino/historico";
 import {
-  AREAS,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
+  aprofundar,idDeLeitura,AREAS,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
   type Estado,type Leitura,type Livro,
 } from "./dados";
 import {Capa,Catalogo} from "./Estante";
@@ -43,7 +43,9 @@ export function Biblioteca({id}:{id?:string}){
   if(sub){
     const livro=livros.find(l=>l.id===sub);
     if(!livro)return <section className="bb-erro"><h1>Resumo não encontrado</h1><p>Este resumo ainda não foi escrito, ou o endereço mudou.</p><a className="botao principal" href="#/resumos">Ver a biblioteca</a></section>;
-    return <Suspense fallback={espera}><Leitor livro={livro} livros={livros} blocoInicial={new URLSearchParams(consulta).get("bloco")}/></Suspense>;
+    const opcoes=new URLSearchParams(consulta);
+    const longo=opcoes.get("aprofundar")==="1"?aprofundar(livro):undefined;
+    return <Suspense fallback={espera}><Leitor livro={longo??livro} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
   }
   return <Salao livros={livros}/>;
 }
@@ -78,7 +80,7 @@ function Salao({livros}:{livros:Livro[]}){
   const leitura=useCallback((l:Livro)=>leituraDe(l,est.leituras,est.lidos),[est.leituras,est.lidos]);
   const nQuestoes=useCallback((l:Livro)=>separarQuestoes(questoesDoResumo(ligacoes,l)).provas.length,[ligacoes]);
   const indexados=useMemo(()=>livros.map(l=>{
-    const grifos=lerMarcas(l.id);
+    const grifos=lerMarcas(idDeLeitura(l));
     return {l,grifos:grifos.filter(m=>!m.marcador).length,indice:normal(l.titulo+" "+l.area+" "+l.texto+" "+grifos.map(m=>m.nota).join(" "))};
   }),[livros]);
   const palavras=normal(busca).split(/\s+/).filter(Boolean);

@@ -53,3 +53,26 @@ A figura deve existir sob public/figuras. O bloco !questoes gera ligações na s
 Execute `node scripts/resumos/conferir.mjs [arquivo ou pasta]`. O padrão é PED_RESUMOS ou a pasta de origem. O comando aponta seções sem fonte, vínculos inválidos e figuras ausentes. Não grava no site. O publicador mantém sua conferência própria em `node scripts/resumos/publicar.mjs --conferir`.
 
 No cartão, inclua `"resumo": "exemplo#uma-secao"`. Antes de # use o id do resumo ou o subtema. Depois use o título da seção. Aceitam-se nomes sem acentos e com hífens. O verso resolve o bloco atual ao abrir. Quando o destino não é encontrado, continua disponível a busca automática do resumo pela questão ou pelo assunto. O campo questoes dos cartões mantém o formato próprio, por exemplo `tep-2018-3`.
+
+## Pacote por assunto
+
+Use `node scripts/pacotes/publicar.mjs <id> --conferir` na raiz. O diretório padrão é
+`../conteudo-ped/claude/pacotes/<id>`. PED_PACOTES troca a pasta que contém os assuntos.
+O conferidor lê juntos os arquivos abaixo.
+
+- `resumo-publicavel.json` usa o mesmo id da pasta. O conversor define `versao: "compacto"`.
+  São necessários 8 mil caracteres após retirar as linhas de ligações. A figura em linha
+  `![legenda](figuras/area/arquivo.jpeg)` vira um bloco de figura. Cada linha
+  `**Questões desta seção:**` usa chaves como `tep-2018:3` e os ids dos simulados.
+  Um `resumo.json` opcional mapeia `secoes[].id` para o título exato da seção.
+- `simulados.json` contém 20 questões com id terminado em número único, alternativas por letra
+  de A a D, gabarito, origem (lista de chaves ano-número do TEP), justificativa, comentario e
+  secaoDoResumo. O número final do id identifica a questão no site.
+- `flashcards.json` contém a lista de cartões do baralho. Cada cartão indica a seção em
+  resumo, a fonte e pelo menos uma questão de origem. Sem id personalizado, use o título
+  em minúsculas sem acentos e com hífens no lugar dos espaços.
+
+Qualquer recusa impede a gravação do pacote. Para instalar localmente um pacote aprovado
+use `node scripts/pacotes/publicar.mjs <id> --com-aprofundamento`. O resumo anterior fica
+em `aprofundamento` com seus grifos e posição de leitura. Uma atualização posterior do
+longo atualiza apenas esse campo. A opção `--conferir` sempre impede a gravação.

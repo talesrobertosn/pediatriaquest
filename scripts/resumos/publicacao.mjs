@@ -6,7 +6,7 @@ import { radar, vinculos } from "./blocos.mjs";
 import { existeFigura } from "../figuras.mjs";
 
 /** Campos que vão para o site, nesta ordem. `pendencias` e `questoesNaoCobertas` são internos e nunca saem daqui. */
-export const CAMPOS_PUBLICOS = ["id", "titulo", "area", "subtemas", "texto", "questoes", "ligacoes", "referencias", "geradoEm", "conferido"];
+export const CAMPOS_PUBLICOS = ["id", "titulo", "area", "subtemas", "texto", "questoes", "ligacoes", "referencias", "geradoEm", "conferido", "versao", "aprofundamento"];
 export const CAMPOS_INTERNOS = ["pendencias", "questoesNaoCobertas"];
 const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina"];
 /** Um resumo no padrão novo nunca tem menos que isto (os antigos tinham 4 mil caracteres). */
@@ -42,10 +42,18 @@ export function publicarResumo(id, origem, acervo = {}) {
   if (!origem || typeof origem !== "object" || Array.isArray(origem)) return recusar("o arquivo não é um resumo");
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) return recusar("id fora do formato (minúsculas, números e hífen)");
   if (origem.id !== id) return recusar("o id de dentro (" + origem.id + ") não é o nome do arquivo");
-  const titulo = texto(origem.titulo), area = texto(origem.area), corpo = texto(origem.texto).replace(/\r/g, "");
+  const titulo = texto(origem.titulo), area = texto(origem.area);
+  const compacto=origem.versao==="compacto";
+  const minimo=compacto?8000:TAMANHO_MINIMO;
+  let corpo=texto(origem.texto).replace(/\r/g, "");
+  if(compacto){
+    let numero=0;
+    corpo=corpo.replace(/^!\[([^\]\n]+)\]\(figuras\/([^\s)]+)\)[ \t]*$/gm,
+      (_,legenda,arquivo)=>"!figura "+(++numero)+" imagem="+arquivo+"\n"+legenda+"\n!fim");
+  }
   if (!titulo || !area) return recusar("falta título ou área");
   if (acervo.areas && !acervo.areas.has(area)) return recusar("área desconhecida: " + area);
-  if (corpo.length < TAMANHO_MINIMO) return recusar("texto curto demais (" + corpo.length + " caracteres; o mínimo é " + TAMANHO_MINIMO + ")");
+  if (corpo.length < minimo) return recusar("texto curto demais (" + corpo.length + " caracteres; o mínimo é " + minimo + ")");
   if (!/^# \S/.test(corpo) || !/^## \S/m.test(corpo)) return recusar("o texto precisa começar com \"# Título\" e ter seções \"## \"");
   if (/<\/?[a-z][^>]*>|!\[|\]\(http/i.test(corpo)) return recusar("o texto tem HTML, imagem ou link, que o leitor não mostra");
   const referencias = limparReferencias(origem.referencias);
@@ -77,6 +85,7 @@ export function publicarResumo(id, origem, acervo = {}) {
   if (semSecao.length) avisos.push(id + ": ligações para seções que não estão no texto: " + semSecao.join(" | "));
 
   const limpo = {
+    ...(compacto?{versao:"compacto"}:{}),
     id, titulo, area, subtemas: lista(origem.subtemas).map(texto).filter(Boolean), texto: corpo, questoes, ligacoes, referencias,
     conferido: origem.conferido === true,
   };
@@ -91,7 +100,16 @@ export function publicarResumo(id, origem, acervo = {}) {
  */
 export function juntar(biblioteca, novos) {
   const porId = new Map(novos.map((n) => [n.id, n]));
-  const saida = biblioteca.map((item) => porId.get(item.id) ?? item);
+  const saida = biblioteca.map(item=>{
+    const novo=porId.get(item.id);
+    if(!novo)return item;
+    if(item.versao==="compacto"&&novo.versao!=="compacto")return {...item,aprofundamento:novo};
+    if(novo.versao==="compacto"){
+      const longo=item.versao==="compacto"?item.aprofundamento:item;
+      if(longo)return {...novo,aprofundamento:longo};
+    }
+    return novo;
+  });
   const tinha = new Set(biblioteca.map((item) => item.id));
   return [...saida, ...novos.filter((n) => !tinha.has(n.id)).sort((a, b) => a.id.localeCompare(b.id))];
 }
