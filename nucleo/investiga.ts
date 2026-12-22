@@ -33,7 +33,8 @@ export type Doenca = {
 };
 export type Caso = { marcados: string[]; esperado: string };
 export type Grupo = { id: string; nome: string; itens: { id: string; rotulo: string }[] };
-export type Motivo = { id: string; pontos: number; porque: string; fonte: Fonte };
+export type Forca = keyof typeof pesos | "negada" | "idade" | "foraDaIdade" | "semObrigatoria";
+export type Motivo = { id: string; pontos: number; forca: Forca; porque: string; fonte: Fonte };
 export type Hipotese = {
   doenca: Doenca;
   pontos: number;
@@ -43,6 +44,20 @@ export type Hipotese = {
   faltam: Achado[];
 };
 const ordem = { emergencia: 0, urgencia: 1, ambulatorio: 2 };
+
+/** Achado raro separa mais que achado comum. Calculada a partir do banco, nunca escrita à mão. */
+const raridades = new WeakMap<readonly Doenca[], Map<string, number>>();
+export function raridade(banco: readonly Doenca[]) {
+  let mapa = raridades.get(banco);
+  if (mapa) return mapa;
+  const vezes = new Map<string, number>();
+  for (const d of banco)
+    for (const a of d.achados) if (a.peso !== "contra") vezes.set(a.id, (vezes.get(a.id) ?? 0) + 1);
+  const n = banco.length + 1;
+  mapa = new Map([...vezes].map(([id, v]) => [id, Math.log(n / v) / Math.log(Math.max(n, 9) / 8)]));
+  raridades.set(banco, mapa);
+  return mapa;
+}
 const porNome = (a: string, b: string) => a.localeCompare(b, "pt-BR");
 
 /** Pontua inclusive os casos curtos do conferidor. A barreira para exibição fica em investigar. */
@@ -53,18 +68,21 @@ export function classificar(
 ) {
   const sim = new Set(marcados),
     nao = new Set(negados);
+  const raro = raridade(banco);
   const hipoteses: Hipotese[] = [],
     alertas: Hipotese[] = [];
   for (const d of banco) {
     const idade = Object.keys(d.idades)
       .filter((i) => sim.has(i))
       .sort((a, b) => d.idades[b] - d.idades[a])[0];
-    if ((idade && !d.idades[idade]) || (d.exigeUmDe?.length && !d.exigeUmDe.some((i) => sim.has(i)))) continue;
+    const foraDaIdade = !!idade && !d.idades[idade];
+    const semObrigatoria = !!d.exigeUmDe?.length && !d.exigeUmDe.some((i) => sim.has(i));
     const somou: Motivo[] = [],
       contra: Motivo[] = [],
       faltam: Achado[] = [];
     let saldo = 0,
-      alerta = false;
+      alerta = false,
+      positivo = false;
     for (const a of d.achados) {
       const presente = sim.has(a.id);
       if (!presente && !nao.has(a.id)) {
@@ -72,13 +90,34 @@ export function classificar(
         continue;
       }
       if (!presente && a.peso !== "marca") continue;
-      const pontos = presente ? pesos[a.peso] : -2;
+      const favor = presente && a.peso !== "contra";
+      const pontos = favor ? pesos[a.peso] * raro.get(a.id)! : presente ? pesos.contra : -2;
       saldo += pontos;
-      if (pontos >= 3) alerta = true;
-      (pontos > 0 ? somou : contra).push({ ...a, pontos });
+      if (favor) positivo = true;
+      if (favor && pesos[a.peso] >= 3) alerta = true;
+      const { id, porque, fonte } = a;
+      (favor ? somou : contra).push({ id, porque, fonte, pontos, forca: presente ? a.peso : "negada" });
     }
-    const bonus = idade ? d.idades[idade] : 0;
-    if (idade) somou.unshift({ id: idade, pontos: bonus, porque: "Faixa de idade", fonte: d.fonteIdade });
+    const bonus = foraDaIdade ? -4 : idade ? d.idades[idade] : 0;
+    if (idade)
+      (foraDaIdade ? contra : somou).unshift({
+        id: idade,
+        pontos: bonus,
+        forca: foraDaIdade ? "foraDaIdade" : "idade",
+        porque: foraDaIdade ? "Fora da faixa de idade em que costuma aparecer" : "Faixa de idade",
+        fonte: d.fonteIdade,
+      });
+    if (semObrigatoria) {
+      const chave = d.achados.find((a) => a.id === d.exigeUmDe![0]);
+      saldo -= 4;
+      contra.push({
+        id: d.exigeUmDe![0],
+        pontos: -4,
+        forca: "semObrigatoria",
+        porque: "Falta a pista que sustenta esta hipótese",
+        fonte: chave?.fonte ?? d.fonteIdade,
+      });
+    }
     const pontos = saldo + bonus;
     const h = {
       doenca: d,
@@ -86,13 +125,16 @@ export function classificar(
       somou,
       contra,
       faltam,
-      faixa: pontos >= 12 ? "combina muito" : pontos >= 6 ? "combina" : "pode ser",
+      faixa: pontos >= 12 ? "combina muito" : pontos >= 6 ? "combina" : "vale lembrar",
     };
-    if (saldo > 0) hipoteses.push(h);
-    if (d.naoPerder && alerta) alertas.push(h);
+    if (positivo && pontos > 0) hipoteses.push(h);
+    if (d.naoPerder && alerta && !foraDaIdade && !semObrigatoria) alertas.push(h);
   }
+  const marcas = (h: Hipotese) => h.somou.filter((m) => m.forca === "marca").length;
   const comparar = (a: Hipotese, b: Hipotese) =>
-    b.pontos - a.pontos ||
+    (Math.abs(b.pontos - a.pontos) > 1e-9 ? b.pontos - a.pontos : 0) ||
+    marcas(b) - marcas(a) ||
+    Number(b.doenca.naoPerder) - Number(a.doenca.naoPerder) ||
     ordem[a.doenca.gravidade] - ordem[b.doenca.gravidade] ||
     porNome(a.doenca.nome, b.doenca.nome) ||
     porNome(a.doenca.id, b.doenca.id);

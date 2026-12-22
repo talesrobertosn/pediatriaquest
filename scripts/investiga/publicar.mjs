@@ -113,11 +113,9 @@ export function importar(base, publico) {
         c.marcados.every((x) => ids.has(x)),
         arquivo + " · termo desconhecido",
       );
-      // No conferidor Python, empates usam id decrescente. A tela usa gravidade e nome.
       exigir(
         classificar(doencas, c.marcados)
-          .hipoteses.sort((a, b) => b.pontos - a.pontos || (a.doenca.id < b.doenca.id ? 1 : -1))
-          .slice(0, 5)
+          .hipoteses.slice(0, 5)
           .some((h) => h.doenca.id === c.esperado),
         arquivo + " · fora das cinco primeiras · " + c.esperado,
       );

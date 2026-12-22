@@ -307,13 +307,13 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
       <details>
         <summary>Como ler o mural</summary>
         <p>
-          Marca soma 5, comum soma 3, possível soma 1. Contra tira 4. Negar uma marca tira 2. A idade soma de 1 a
-          3. Idade incompatível ou falta de pista obrigatória exclui a hipótese.
+          Marca da doença pesa mais que achado comum, e achado comum pesa mais que achado possível. Pista rara, que
+          aparece em poucas doenças, pesa mais que pista que aparece em muitas. A idade ajuda ou atrapalha.
         </p>
         <p>
-          Com saldo positivo antes da idade, até 5 pontos pode ser, de 6 a 11 combina e a partir de 12 combina
-          muito. O fio cortado fala contra. Um alerta com marca ou pista comum fica na prateleira mesmo com saldo
-          baixo.
+          O fio cortado fala contra. “Combina muito”, “combina” e “vale lembrar” dizem o quanto as pistas marcadas
+          se parecem com a doença. Não são a chance de a criança ter a doença. A prateleira “Não deixe passar”
+          guarda doenças graves que ainda têm pista importante, mesmo quando outra combina mais.
         </p>
       </details>
     </>

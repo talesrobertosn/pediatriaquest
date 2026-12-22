@@ -28,13 +28,21 @@ function Selo({ f }: { f: Fonte }) {
     </small>
   );
 }
+const forcas: Record<Motivo["forca"], string> = {
+  marca: "marca da doença",
+  comum: "comum",
+  possivel: "possível",
+  contra: "fala contra",
+  negada: "não tem",
+  idade: "idade combina",
+  foraDaIdade: "fora da idade",
+  semObrigatoria: "ainda falta",
+};
 function Razao({ m, nomes }: { m: Motivo; nomes: Rotulos }) {
   return (
     <p>
       <b>
-        {m.pontos === -2 ? "Não tem · " : ""}
-        {nomes[m.id]} ({m.pontos > 0 ? "+" : ""}
-        {m.pontos})
+        {nomes[m.id]} · {forcas[m.forca]}
       </b>{" "}
       {m.porque}
       <Selo f={m.fonte} />
@@ -248,7 +256,7 @@ export function Mural({
             v = cartao.offsetTop + cartao.offsetHeight / 2;
           linha.moveTo(x, y);
           linha.bezierCurveTo(x + 30, y, u - 30, v, u, v);
-          ctx.lineWidth = 1 + Math.abs(m.pontos);
+          ctx.lineWidth = 1 + Math.min(7, Math.abs(m.pontos));
           ctx.strokeStyle = m.pontos < 0 ? "#ffad95" : ["#ffdf69", "#76ffdf", "#ffb69d", "#d6c2ff", "#fff"][j % 5];
           ctx.setLineDash(m.pontos < 0 ? [7, 9] : []);
           ctx.stroke(linha);
@@ -310,7 +318,7 @@ export function Mural({
               )}
               {h.doenca.nome}
               <small>
-                {h.faixa} · {h.pontos} pts
+                {h.faixa}
               </small>
             </button>
           ))}
@@ -326,7 +334,7 @@ export function Mural({
             <summary>{h.doenca.nome}</summary>
             {[...h.somou, ...h.contra].map((m) => (
               <button key={m.id} onClick={() => abrir({ h, m })}>
-                {nomes[m.id]} ({m.pontos})
+                {nomes[m.id]} · {forcas[m.forca]}
               </button>
             ))}
           </details>
