@@ -401,7 +401,7 @@ function Provas({ provas, comecar, historico }: { provas: ReturnType<typeof porP
               <span>{acerto === null ? "sem correção" : <><b>{acerto}%</b> de acerto</>}</span>
             </div>
             <Medidor valor={visto} fina />
-            <small>{n(p.vistas)} de {n(p.ids.length)} questões vistas ({visto}%) · {plural(p.respostas, "resposta", "respostas")} no período</small>
+            <small>{plural(p.vistas, "questão vista", "questões vistas")} ({visto}%) · {plural(p.respostas, "resposta", "respostas")} no período</small>
             {novas.length > 0 && <button type="button" className="dp-botao dp-botao--pequeno" onClick={() => comecar(novas)} aria-label={`Continuar ${p.nome} com ${Math.min(10, novas.length)} inéditas`}>Continuar · {Math.min(10, novas.length)} inéditas <ArrowRight size={14} /></button>}
           </li>;
         })}

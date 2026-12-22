@@ -106,10 +106,10 @@ function CartaoResumo({livro,leitura,favorito,questoes,extra,aoAbrir}:{livro:Liv
   const estado=estadoDe(leitura),pct=pctDe(leitura);
   return <a className={"bbc-cartao bbc-cartao--"+estado} href={urlResumo(livro.id)} data-cap={livro.id}
     onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();aoAbrir(livro)}}
-    aria-label={`${livro.titulo}, ${livro.area}, ${livro.minutos} minutos de leitura${questoes?`, ${questoes} questões do tema`:""}, ${estado==="andamento"?pct+"% lido":NOME_ESTADO[estado].toLowerCase()}${favorito?", favorito":""}${livro.antigo?", "+SELO_ANTIGO:""}`}>
+    aria-label={`${livro.titulo}, ${livro.area}, ${livro.minutos} minutos de leitura${questoes?", com questões de prova":""}, ${estado==="andamento"?pct+"% lido":NOME_ESTADO[estado].toLowerCase()}${favorito?", favorito":""}${livro.antigo?", "+SELO_ANTIGO:""}`}>
     <Capa livro={livro} leitura={leitura} favorito={favorito}/>
     <span className="bbc-info">
-      <small>{livro.minutos} min{questoes>0&&<> · {questoes} {questoes===1?"questão":"questões"}</>}</small>
+      <small>{livro.minutos} min{questoes>0&&" · Com questões"}</small>
       {extra&&<small className="bbc-info__extra">{extra}</small>}
       {livro.antigo&&<small className="bbc-info__antigo">{SELO_ANTIGO}</small>}
     </span>

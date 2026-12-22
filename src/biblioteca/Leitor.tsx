@@ -439,7 +439,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>
           <p className="lr-selo">Resumo Ped Questões · {livro.area}</p>
           <h1>{livro.titulo}</h1>
-          <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>{provas.length} {provas.length===1?"questão":"questões"} de prova</span>}{simulados.length>0&&<span>Ped Simulados · {simulados.length}</span>}</p>
+          <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>Com questões de prova</span>}{simulados.length>0&&<span>Ped Simulados</span>}</p>
           <p className="lr-dica">{previa?"O começo deste resumo é aberto. Para ler até o fim, destacar e anotar, entre na sua conta.":"Selecione qualquer trecho para destacar ou anotar. Tudo fica salvo neste navegador."}</p>
           <p className="lr-clinico">{AVISO_CLINICO}</p>
           {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
