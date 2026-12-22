@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from "react";
 import {chaveDoDia,msAteAmanha} from "../../util/dia";
-import {ler,gravar,rodadas,type Rodada} from "../historico";
+import {chaveSessao,chaveSessoes,ler,gravar,rodadas,type Rodada} from "../historico";
 import {roteiro} from "../plano/roteiro";
 import {chaveRitmo,lerPlano,type Plano} from "../ritmo";
 import type {Estado} from "../sessao/motor";
@@ -61,7 +61,7 @@ export function sessoesLocais(questoes:Questao[]){
   }
   const salvas=rodadas();
   const sessoes=(Array.isArray(salvas)?salvas:[]).filter(r=>r&&Array.isArray(r.ids)&&r.ids.length&&r.ids.every(id=>ids.has(id)));
-  const abrir=(rodada:Rodada):SessaoLocal=>({rodada,estado:ler<Estado|null>("ped-sessao:"+rodada.chave,null)});
+  const abrir=(rodada:Rodada):SessaoLocal=>({rodada,estado:ler<Estado|null>(chaveSessao(rodada.chave),null)});
   const historico=sessoes.map(abrir);
   const pendente=[...historico,...Array.from(provas.values(),abrir)]
     .filter(({estado:e,rodada:r})=>e&&!e.fim&&e.itens&&e.assinatura===r.modo+":"+r.ids.join("|")&&r.ids[e.pos])
@@ -94,7 +94,7 @@ export function usarAlbum(dados:Dados,questoes:Questao[]){
     // A página e o aviso de conquista pedem a mesma conta: uma vez por mudança de dados.
     // Respostas dadas depois que a tela abriu também contam: o relógio é o de agora, não o da abertura.
     const instante=Math.max(agora,Date.now());
-    const dia=chaveDoDia(instante),marca=localStorage.getItem(chaveRitmo)+"|"+localStorage.getItem("ped:livros:lidos")+"|"+localStorage.getItem("ped:rodadas:v1");
+    const dia=chaveDoDia(instante),marca=localStorage.getItem(chaveRitmo)+"|"+localStorage.getItem("ped:livros:lidos")+"|"+localStorage.getItem(chaveSessoes);
     if(ultimo&&ultimo.dados===dados&&ultimo.questoes===questoes&&ultimo.dia===dia&&ultimo.marca===marca&&instante-ultimo.valor.agora<60000)return ultimo.valor;
     const valor={...montar(dados,questoes,instante),agora:instante};
     ultimo={dados,questoes,dia,marca,valor};
@@ -141,5 +141,5 @@ export function emQuestao(hash:string){
   const [pagina,id]=hash.replace(/^#\/?/,"").split("?")[0].split("/");
   const chave=pagina==="sessao"&&id?id:pagina==="treinar"&&id&&!["provas","historico"].includes(id)?"prova-"+id:"";
   if(!chave)return false;
-  return ler<Estado|null>("ped-sessao:"+decodeURIComponent(chave),null)?.fim!==true;
+  return ler<Estado|null>(chaveSessao(decodeURIComponent(chave)),null)?.fim!==true;
 }
