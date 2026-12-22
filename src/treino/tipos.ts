@@ -1,10 +1,14 @@
 export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discursiva"|"externa"; total:number; corrigidas:number; fonte:string};
+/** Figura posta pelo administrador na questão: arquivo de public/figuras ou endereço do bucket do projeto. */
+export type FiguraQuestao = {arquivo:string; legenda:string; tamanho?:[number,number]};
 export type Questao = {
   id:string; // prova.id + ":" + numero
   prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null;
-  imagem?:string; tamanhoImagem?:[number,number]; letras?:string; pagina?:number; destaque?:string;
+  imagem?:string; tamanhoImagem?:[number,number]; figuras?:FiguraQuestao[]; letras?:string; pagina?:number; destaque?:string;
+  /** Já tem comentário publicado (posto no treino.json a partir de public/provas/comentarios). */
+  comentada?:boolean;
   area:string; tema:string; subtema:string; comentario?:string; conceito?:string; alerta?:string; correta?:string; incorretas?:Record<string,string>;
-  referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number})[]; porAlternativa?:Record<string,string>;
+  referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number;url?:string})[]; porAlternativa?:Record<string,string>;
 };
 export type Tentativa = {id:string; resposta:string; certa:boolean|null; data:number; segundos:number; confianca?:"chute"|"duvida"|"seguro"; modo:Modo};
 export type Modo = "treino"|"simulado";

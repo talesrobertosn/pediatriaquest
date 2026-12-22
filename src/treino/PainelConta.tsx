@@ -1,4 +1,5 @@
-import {refletirConta} from "../componentes/AcessoConta";
+import {refletirConta,refletirMeta} from "./situacaoConta";
+import {guardarVoltar,rotaAtual} from "./passagem";
 import {conferirSaida} from "./saidaLocal";
 import {TreinoVisitante} from "./TreinoVisitante";
 import {selecionarEstudo} from "./historico";
@@ -32,6 +33,7 @@ export function iniciar(url:string, chave:string) {
     try{legado=Boolean(localStorage.getItem("ped-auth-"+new URL(url).hostname))}catch{ /* sem histórico persistente */ }
     let primeira=true;
     atual.auth.onAuthStateChange((evento,sessao)=>{
+      if(sessao)refletirMeta(sessao.user.user_metadata);
       if(evento==="TOKEN_REFRESHED" && encerrar){token=sessao?.access_token;return}
       if(encerrar && token===sessao?.access_token)return;
       encerrar?.();
@@ -51,6 +53,8 @@ export function iniciar(url:string, chave:string) {
         refletirConta(false);
         void atual.auth.signOut({scope:"local"}).finally(()=>{
           if(!encerrar){
+            // Quem perdeu a sessão no meio do treino volta a ele depois de entrar.
+            guardarVoltar({rota:rotaAtual()});
             location.replace("#/conta/sessao-encerrada");
           }
         });

@@ -3,6 +3,7 @@ import {idsRevisaoHoje} from "../../estado/planoRevisao";
 import {lerPlano} from "../ritmo";
 import {dominada} from "../../estado/revisao";
 import {ehUmaDas13} from "../temas/areas";
+import {temFigura} from "../imagens";
 import type {Dados, Modo, Questao} from "../tipos";
 
 export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas"};
@@ -29,7 +30,7 @@ export function indexar(questoes:Questao[], dados:Dados) {
       todas:true,novas:!t,erradas:t?.c===false,certas:t?.c===true,
       revisarHoje:fila.has(q.id),dominadas:dominada(t),incertas:t?.confianca==="chute"||t?.confianca==="duvida",
       favoritas:favoritas.has(q.id),notas:!!dados.notas[q.id]?.trim(),
-      comentada:!!(q.comentario||q.correta||q.conceito||q.porAlternativa)};
+      comentada:!!(q.comentada||q.comentario||q.correta||q.conceito||q.porAlternativa)};
   });
 }
 export type Linha = ReturnType<typeof indexar>[number];
@@ -38,7 +39,7 @@ export function filtrar(base:Linha[], f:Recorte) {
   const provas=new Set(f.provas), temas=new Set(f.temas);
   return base.filter(x=>x.q.prova.tipo===f.tipo && x[f.estado] && (!f.dificuldade || x.dificuldade===f.dificuldade) &&
     (!provas.size || provas.has(x.q.prova.id)) && (!temas.size || temas.has(x.tema)) &&
-    (!f.chave || x.q.gabarito) && (!f.imagem || x.q.imagem) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
+    (!f.chave || x.q.gabarito) && (!f.imagem || temFigura(x.q)) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
 }
 
 export function arvoreAssuntos(base:Linha[]) {
@@ -115,7 +116,8 @@ export function contar(base:Linha[], f:Recorte) {
   for(const l of filtrar(grupo,{...f,provas:[]})) porProva.set(l.q.prova.id,1+(porProva.get(l.q.prova.id)??0));
   const porDificuldade={alta:0,media:0,baixa:0};
   for(const l of filtrar(grupo,{...f,dificuldade:""})) if(l.dificuldade) porDificuldade[l.dificuldade as "alta"|"media"|"baixa"]++;
-  return {total,porEstado,porAssunto,porArea,porProva,porDificuldade};
+  const comentadas=filtrar(grupo,{...f,comentario:true}).length;
+  return {total,comentadas,porEstado,porAssunto,porArea,porProva,porDificuldade};
 }
 export type Contagem=ReturnType<typeof contar>;
 
@@ -149,7 +151,8 @@ export function recuperar(base:Linha[], f:Recorte) {
     ...(f.temas.length?[{rotulo:"Tirar os assuntos marcados",parcial:{temas:[]}}]:[]),
     ...(f.provas.length?[{rotulo:"Tirar as edições marcadas",parcial:{provas:[]}}]:[]),
     ...(f.dificuldade?[{rotulo:"Tirar a dificuldade pessoal",parcial:{dificuldade:"" as const}}]:[]),
-    ...(f.imagem||f.comentario?[{rotulo:"Tirar “só com imagem ou comentário”",parcial:{imagem:false,comentario:false}}]:[]),
+    ...(f.comentario?[{rotulo:"Tirar “só com comentário”",parcial:{comentario:false}}]:[]),
+    ...(f.imagem?[{rotulo:"Tirar “só com imagem”",parcial:{imagem:false}}]:[]),
     ...(f.chave?[{rotulo:"Incluir questões sem gabarito",parcial:{chave:false}}]:[])
   ];
   const saida:{rotulo:string; parcial:Partial<Recorte>; n:number}[]=[];
@@ -163,7 +166,7 @@ export function recuperar(base:Linha[], f:Recorte) {
 
 /** Quantos filtros de "Mais filtros" estão fora do padrão do tipo. */
 export function avancados(f:Recorte) {
-  return f.provas.length+Number(!!f.dificuldade)+Number(f.imagem)+Number(!!f.comentario)+
+  return f.provas.length+Number(!!f.dificuldade)+Number(f.imagem)+
     Number(f.chave!==(f.tipo==="objetiva"))+Number(f.ordem!=="mista");
 }
 /** Tira do recorte o que não existe mais no acervo (assunto renomeado, edição retirada). */

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { TrendingUp } from "lucide-react";
 import rostoPepe from "../arte/turma/retrato-pepe.webp";
 import { MenuModal, registrarVisita } from "./portal/Portal";
 import { LINKS, LINKS_CELULAR, estaEm, href } from "./portal/rotas";
@@ -15,6 +16,8 @@ import "./navegacao.css";
 // Ordem da folha icones-barra.webp, da esquerda para a direita.
 const casas = ["/","/treinar","/resumos","/calculadoras","/cronograma","/desempenho","/menu"];
 function IconeBarra({destino}:{destino:string}){
+  // A folha não tem o desenho dos temas: entra o ícone da mesma família usada nos botões do site.
+  if(destino==="/temas") return <TrendingUp size={23} strokeWidth={2.4}/>;
   const posicao=casas.indexOf(destino)*100/6+"% center";
   return <i className="navegacao-mobile__arte" style={{maskPosition:posicao,WebkitMaskPosition:posicao}}/>;
 }
@@ -72,7 +75,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
         const aqui = atual(link.destino);
         return <a key={link.destino} className={"nav-link" + (link.secundario ? " nav-link--secundario" : "")} href={href(link.destino)} aria-current={aqui}>
           {aqui && <span className="nav-link__guia" aria-hidden="true"><Personagem quem={guia} tamanho={27} quieto={pausa} movimento="retrato" /></span>}
-          {link.rotulo}
+          {link.curto && !link.secundario ? <><span className="nav-link__longo">{link.rotulo}</span><span className="nav-link__curto" aria-hidden="true">{link.curto}</span></> : link.rotulo}
           {link.selo && <span className="selo-beta">{link.selo}</span>}
         </a>;
       })}

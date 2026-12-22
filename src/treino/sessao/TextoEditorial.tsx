@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { BookOpen } from 'lucide-react'
+import { enderecoDaFigura } from '../imagens'
 import './TextoEditorial.css'
 /**
  * Negrito (**texto**), itálico (*texto*) e destaque (==texto==) dentro de uma
@@ -6,7 +8,11 @@ import './TextoEditorial.css'
  * tuberculosis*, *lag screw*) aparecia com os asteriscos em 171 comentários.
  * Sem lookbehind na regex: Safari antigo não entende e o módulo inteiro quebraria.
  */
-const MARCAS = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*[^*]+\*)+\*\*|==[^=]+==|\*[^*\s](?:[^*]*[^*\s])?\*)/g
+/**
+ * Fonte ([[Tratado SBP, cap. 5, p. 43]]): a citação do livro vira uma etiqueta própria, sempre igual, para o olho
+ * aprender a reconhecê-la e a pular quando só quer a explicação.
+ */
+const MARCAS = /(\[\[[^\[\]]+\]\]|\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*[^*]+\*)+\*\*|==[^=]+==|\*[^*\s](?:[^*]*[^*\s])?\*)/g
 
 /**
  * Classe do negrito no modo `realce` (cartão da questão): abertura de parágrafo
@@ -15,7 +21,7 @@ const MARCAS = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*[^*]+\*)+\*\*|==[^=]+==|\*[^*\s
  * resto é negrito longo, que perde peso para não virar uma parede.
  */
 function classeDoNegrito(conteudo: string, abreLinha: boolean, depois: string): string {
-  const limpo = conteudo.replace(/\*|==/g, '').trim()
+  const limpo = conteudo.replace(/\*|==|\[\[[^\[\]]+\]\]/g, '').trim()
   if (abreLinha && (/[.:]$/.test(limpo) || /^\s*:/.test(depois))) return 'te-forte te-forte--abertura'
   const palavras = limpo.split(/\s+/).filter(Boolean).length
   return palavras <= 4 ? 'te-forte te-forte--curto' : 'te-forte te-forte--longo'
@@ -41,6 +47,7 @@ function comQuestoes(texto: string, chave: number, aoQuestao?: AoQuestao) {
 function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao) {
   const partes = linha.split(MARCAS)
   return partes.map((parte, j) => {
+    if (parte.startsWith('[[') && parte.endsWith(']]') && parte.length > 4) return <cite key={j} className="te-fonte"><BookOpen size={13} strokeWidth={2.4} aria-hidden="true" /><span className="te-fonte__rotulo">Fonte: </span>{parte.slice(2, -2)}</cite>
     // ***negrito e itálico*** (nome de germe em destaque, por exemplo).
     if (parte.startsWith('***') && parte.endsWith('***') && parte.length > 6) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(3, -3), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}><em>{parte.slice(3, -3)}</em></strong>
     // O negrito pode ter itálico dentro: **Correta: D (*Kingella kingae*).**
@@ -54,9 +61,10 @@ function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao) {
 
 /**
  * Os quadros dos resumos (linhas "> "): o rótulo em negrito da primeira linha diz o tipo. "Na prova" é a frase de
- * memória; "Como caiu no TEP" abre o quadro da banca (questões, o que a banca quer, armadilha, atenção).
+ * memória; "Como caiu no TEP" abre o quadro da banca (questões, o que a banca quer, armadilha, atenção); "No livro" é o
+ * trecho citado ao pé da letra, entre aspas, com a etiqueta de fonte.
  */
-const TIPOS_DE_QUADRO: [RegExp, string][] = [[/^\*\*\s*na prova/i, 'prova'], [/^\*\*\s*como caiu/i, 'banca'], [/^\*\*\s*aten[cç][aã]o/i, 'atencao'], [/^\*\*\s*armadilha/i, 'armadilha']]
+const TIPOS_DE_QUADRO: [RegExp, string][] = [[/^\*\*\s*na prova/i, 'prova'], [/^\*\*\s*como caiu/i, 'banca'], [/^\*\*\s*aten[cç][aã]o/i, 'atencao'], [/^\*\*\s*armadilha/i, 'armadilha'], [/^\*\*\s*no livro/i, 'livro']]
 const tipoDoQuadro = (linha: string) => TIPOS_DE_QUADRO.find(([padrao]) => padrao.test(linha))?.[1]
 /** A etiqueta do quadro já diz o rótulo: ele sai da primeira linha e a frase começa com maiúscula. */
 const semRotulo = (l: string) => l.replace(/^\*\*[^*]+\*\*\s*[:.]?\s*/, '').replace(/^(\s*[*"“(]*)(\p{Ll})/u, (_, antes: string, letra: string) => antes + letra.toUpperCase())
@@ -91,8 +99,20 @@ export function TextoEmLinha({ texto }: { texto: string }) {
   return <>{formatarLinha(texto)}</>
 }
 
-type TipoLinha = 'lista' | 'numerada' | 'nota' | 'titulo' | 'tabela' | 'texto'
+/**
+ * Figura de livro: uma linha só, "![Fonte: livro, capítulo, figura, página. O que olhar.](figuras/area/arquivo.jpeg)".
+ * Só aceita arquivo de public/figuras ou do bucket de imagens do projeto (enderecoDaFigura); a legenda é o texto
+ * entre colchetes e sempre começa pela fonte.
+ */
+const FIGURA = /^!\[([^\]]+)\]\(([^()\s]+)\)$/
+export function figuraDaLinha(linha: string) {
+  const [, legenda, arquivo] = FIGURA.exec(linha) ?? []
+  const endereco = arquivo && enderecoDaFigura(arquivo)
+  return endereco ? { legenda, arquivo, endereco } : null
+}
+type TipoLinha = 'lista' | 'numerada' | 'nota' | 'titulo' | 'tabela' | 'figura' | 'texto'
 function tipoDaLinha(linha: string): TipoLinha {
+  if (figuraDaLinha(linha)) return 'figura'
   if (linha.startsWith('- ')) return 'lista'
   if (/^\d+\.\s/.test(linha)) return 'numerada'
   if (linha.startsWith('> ')) return 'nota'
@@ -112,7 +132,7 @@ function agruparLinhas(linhas: string[]) {
   for (const linha of linhas) {
     const tipo = tipoDaLinha(linha)
     const ultimo = grupos[grupos.length - 1]
-    if (ultimo && ultimo.tipo === tipo && tipo !== 'titulo' && tipo !== 'texto') ultimo.linhas.push(linha)
+    if (ultimo && ultimo.tipo === tipo && tipo !== 'titulo' && tipo !== 'texto' && tipo !== 'figura') ultimo.linhas.push(linha)
     else grupos.push({ tipo, linhas: [linha] })
   }
   return grupos
@@ -173,6 +193,10 @@ export function TextoEditorial({ texto, realce = false, aoQuestao }: { texto: st
           if (grupo.tipo === 'lista') return <ul key={chave}>{grupo.linhas.map((l, k) => <li key={k}>{linha(l.slice(2))}</li>)}</ul>
           if (grupo.tipo === 'numerada') return <ol key={chave}>{grupo.linhas.map((l, k) => <li key={k}>{linha(l.replace(/^\d+\.\s/, ''))}</li>)}</ol>
           if (grupo.tipo === 'nota') return <Quadro key={chave} linhas={grupo.linhas.map((l) => l.slice(2))} linha={linha} aoQuestao={aoQuestao} />
+          if (grupo.tipo === 'figura') {
+            const { legenda, endereco } = figuraDaLinha(grupo.linhas[0])!
+            return <figure key={chave} className="te-figura"><a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={endereco} alt={legenda} loading="lazy" /></a><figcaption>{linha(legenda)}</figcaption></figure>
+          }
           if (grupo.tipo === 'tabela') return <Tabela key={chave} linhas={grupo.linhas} />
           if (grupo.tipo === 'titulo') return <h4 key={chave} className="te-titulo">{formatarLinha(grupo.linhas[0].replace(/^#{2,3} /, ''))}</h4>
           const quadro = realce ? quadroDeProva(grupo.linhas[0]) : null

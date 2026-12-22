@@ -33,16 +33,14 @@
 .ep-cena .ped-acesso{width:100%;align-self:center;min-width:0;margin:0 auto;box-sizing:border-box}
 .ep-cena .pa-google{margin-block:4px;border:1px solid var(--ped-traco);background:var(--ped-fundo);color:var(--ped-texto)}
 .pa-ou{text-align:center;color:var(--ped-texto-2)}
-.ep-amostra{display:grid;grid-template-columns:1fr 1.65fr;gap:28px;padding:34px 0}
 @media(max-width:800px){
- .ep-cena,.ep-amostra{grid-template-columns:minmax(0,1fr)}
+ .ep-cena{grid-template-columns:minmax(0,1fr)}
  .ep-cena{padding:18px 12px;background-size:auto 420px;background-position:top center;background-repeat:no-repeat}
  .ep-cena:before{background:linear-gradient(#231621ed,#241b2877 220px,transparent 350px)}
  .ep-texto{padding:6px 8px 105px}
  .ep-texto h1{font-size:clamp(29px,7vw,40px);margin:8px 0}
  .ep-texto p{font-size:.96rem;line-height:1.4}
  .ep-cena>img{width:132px;left:auto;right:8%;bottom:auto;top:0;position:relative;justify-self:end;margin:-155px 0 -18px}
- .ep-amostra{gap:4px}
 }
 
 .pa-visitante {padding:1rem;background:var(--ped-marca-veu);border-radius:var(--raio-2);overflow-wrap:anywhere}

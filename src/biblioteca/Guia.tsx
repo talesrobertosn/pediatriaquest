@@ -2,11 +2,29 @@ import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from "reac
 import {createPortal} from "react-dom";
 import {ChevronLeft,ChevronRight,X} from "lucide-react";
 import {gravar,ler} from "../treino/historico";
+import {usarSituacao} from "../treino/situacaoConta";
+import {avisoVistoNaConta,marcarAvisoNaConta} from "../treino/avisosVistos";
 
 /** Tour de ajuda (o "Como usar" da Biblioteca e a ajuda do leitor), no molde do Orto Questões. */
 export type PassoGuia={alvo?:string;titulo:string;texto:string};
 const chave=(id:string)=>"ped:livros:guia:"+id;
-export const guiaVisto=(id:string)=>ler<boolean>(chave(id),false);
+/** Já viu neste navegador ou, com a conta aberta, em qualquer outro. */
+export const guiaVisto=(id:string)=>ler<boolean>(chave(id),false)||avisoVistoNaConta("guia-"+id);
+
+/**
+ * Abre o tour sozinho só na primeira visita. A conferência é feita na hora de abrir, não ao montar a página: a conta
+ * pode chegar nesse intervalo e trazer o "já vi" de outro aparelho.
+ */
+export function usarGuiaDaPrimeiraVez(id:string,espera:number,abrir:()=>void){
+  const situacao=usarSituacao();
+  // Quem viu o tour antes de entrar leva o "já vi" para a conta.
+  useEffect(()=>{if(situacao==="ativa"&&ler<boolean>(chave(id),false)) marcarAvisoNaConta("guia-"+id)},[id,situacao]);
+  useEffect(()=>{
+    if(guiaVisto(id)) return;
+    const t=window.setTimeout(()=>{if(!guiaVisto(id)) abrir()},espera);
+    return ()=>window.clearTimeout(t);
+  },[id]);
+}
 
 export function Guia({id,titulo,passos,aoFechar}:{id:string;titulo:string;passos:PassoGuia[];aoFechar:()=>void}){
   // Só os passos cujo alvo existe na tela (no celular, alguns botões somem).
@@ -15,7 +33,9 @@ export function Guia({id,titulo,passos,aoFechar}:{id:string;titulo:string;passos
   const [caixa,medir]=useState<DOMRect|null>(null);
   const cartao=useRef<HTMLDivElement>(null);
   const passo=validos[n];
-  const fechar=()=>{gravar(chave(id),true);aoFechar()};
+  const fechar=aoFechar;
+  // "Já vi" vale desde que o tour abre: quem sai da página sem fechar não encontra o tour de novo.
+  useEffect(()=>{gravar(chave(id),true);marcarAvisoNaConta("guia-"+id)},[id]);
   useLayoutEffect(()=>{
     const el=passo?.alvo?document.querySelector<HTMLElement>(passo.alvo):null;
     if(!el){medir(null);return}

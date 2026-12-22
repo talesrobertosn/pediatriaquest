@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Highlighter, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
+import { enderecoDaFigura } from "../imagens";
+import type { Questao } from "../tipos";
 
 export function Janela({titulo, fechar, children}: {titulo:string; fechar:()=>void; children:ReactNode}) {
   const caixa = useRef<HTMLDialogElement>(null);
@@ -57,6 +59,17 @@ export function Figura({url, indice, tamanho}: {url:string; indice:number; taman
       <div className="ped-lupa" tabIndex={0}><img src={url} alt={titulo} style={{width: zoom*100+"%"}}/></div>
     </Janela>}
   </>;
+}
+
+/** As figuras que o administrador pôs na questão, cada uma com a legenda de fonte. */
+export function FigurasDaQuestao({q}:{q:Questao}) {
+  return <>{q.figuras?.map(f=>{
+    const url=enderecoDaFigura(f.arquivo);
+    return url && <figure className="ped-figura-extra" key={f.arquivo}>
+      <Figura url={url} tamanho={f.tamanho} indice={q.numero}/>
+      <figcaption>{f.legenda}</figcaption>
+    </figure>;
+  })}</>;
 }
 
 export type Grifo = [number,number];

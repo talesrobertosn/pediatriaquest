@@ -5,6 +5,7 @@ import {useTurma} from "../../componentes/Turma";
 import {calcularStreak} from "../../estado/streak";
 import {diaDaSemana,diasEntre,inicioDaChave,somarDias} from "../../util/dia";
 import {progresso,rodadas} from "../historico";
+import {FlashcardsDoDia} from "../../flashcards/DoDia";
 import {TAMANHO_MINI,assuntosEmRisco,constancia,diaDeMini,errosPendentes,etapas,fimDasNovas,historicoDosDias,idsDoTema,idsMiniSimulado,previsao,temasParados,temasParaMelhorar,type Roteiro} from "../plano/painel";
 import {duracao,type Plano} from "../ritmo";
 import type {Dados,Modo,Questao} from "../tipos";
@@ -141,6 +142,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
               :<ListaResumos destaque itens={leitura} total={diaLeitura.total}/>}
             {leitura.length>0 && <div className="cg-linha"><button type="button" className="cg-mini" aria-pressed={leituraFeita} onClick={()=>aoPainel({leitura:leituraFeita?undefined:hoje})}>{leituraFeita?"Leitura feita · desfazer":"Marcar leitura como feita"}</button>
               <span className="cg-nota">Prévias em revisão clínica: servem para estudo, não para atendimento.</span></div>}
+            <FlashcardsDoDia ids={treino} porId={porId}/>
           </div>
           <div className={"cg-passo cg-questoes"+(metaFeita?" cg-passo--feito":"")}>
             <h3><b>2</b>{folgaHoje?"Sem questões hoje":!treino.length?"Questões de hoje":naRetaFinal?`${plural(dia.revisar.length,"questão","questões")} para rever`:dia.revisar.length?`${dia.novas.length} novas + ${dia.revisar.length} para rever`:plural(dia.novas.length,"questão nova","questões novas")}

@@ -22,6 +22,8 @@ o repositório pediatriaquest"). Até essa data a fase era só de ideias.
 - **Português** em tudo o que é nosso; sem emoji; sem travessão no texto; tom gentil e direto.
 - **Livros, provas em PDF e qualquer material com direito autoral nunca entram no git** (o repositório é público).
   Ficam no computador do Tales, em `~/PedQuestoes/Biblioteca/` (subpastas `livros`, `provas`, `planilhas`).
+  Exceção decidida pelo Tales em 22/12/2026: o recorte de figura de livro usado num comentário ou resumo entra em
+  `public/figuras/`, com a fonte na legenda (`docs/REGRAS-CONTEUDO.md`, seção 5).
 - Nada de dado de paciente, nem em exemplo.
 - **Direção artística obrigatória.** Antes de criar ou alterar qualquer tela, componente, ilustração ou
   animação do site, siga a direção artística abaixo. Confira o resultado com o guia antes de entregar.

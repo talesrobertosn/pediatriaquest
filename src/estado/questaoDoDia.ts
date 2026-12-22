@@ -1,3 +1,4 @@
+import {temFigura} from "../treino/imagens";
 import type { Questao } from "../treino/tipos"
 import { chaveDoDia } from "../util/dia"
 
@@ -24,7 +25,7 @@ function embaralhado<T>(lista: T[], s: number): T[] {
 export function escolherQuestaoDoDia(questoes:Questao[], dia=chaveDoDia()) {
   const s = semente("questao-do-dia:"+dia)
   const candidatas = questoes.filter(q=>q.prova.tipo==="objetiva" && q.prova.ano<=2019 &&
-    q.gabarito && !q.imagem && q.enunciado && q.alternativas &&
+    q.gabarito && !temFigura(q) && q.enunciado && q.alternativas &&
     q.enunciado.length + q.alternativas.join("").length <= LIMITE_CARACTERES)
   const tema = embaralhado([...new Set(candidatas.map(q=>q.tema))],s)[0]
   return embaralhado(candidatas.filter(q=>q.tema===tema),s)[0]

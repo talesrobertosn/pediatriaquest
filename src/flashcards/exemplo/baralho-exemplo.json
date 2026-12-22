@@ -1,0 +1,12 @@
+{
+  "area": "Exemplo",
+  "subtema": "Cartões de exemplo",
+  "cartoes": [
+    { "id": "exemplo-1", "frente": "Exemplo 1. Texto simples: esta é a **frente** do cartão.", "verso": "Este é o **verso**. O conteúdo é só um exemplo, com ==marca-texto== e a etiqueta [[Livro de exemplo, cap. 1, p. 1]].", "fonte": { "livro": "Livro de exemplo", "edicao": "1ª ed.", "capitulo": "cap. 1", "pagina": 1 }, "questoes": ["tep-2017-31"] },
+    { "id": "exemplo-2", "frente": "Exemplo 2. Como fica uma lista no verso?", "verso": "Assim:\n\n- primeiro item de exemplo\n- segundo item, com **negrito**\n- terceiro item", "fonte": { "livro": "Livro de exemplo", "capitulo": "cap. 2", "pagina": "20 e 21" }, "questoes": ["tep-2017-32"] },
+    { "id": "exemplo-3", "frente": "Exemplo 3. Figura na frente: o que ela mostra?", "verso": "A legenda só aparece depois da resposta.", "fonte": { "livro": "Livro de exemplo", "capitulo": "cap. 3", "pagina": 30 }, "questoes": ["tep-2018-1"], "figura": { "arquivo": "figuras/etica/usp4-83-fig7.jpeg", "legenda": "Fonte: figura usada só como exemplo de tamanho e posição.", "lado": "frente" } },
+    { "id": "exemplo-4", "frente": "Exemplo 4. Figura no verso.", "verso": "A figura entra embaixo do texto.", "fonte": { "livro": "Livro de exemplo", "capitulo": "cap. 4", "pagina": 40 }, "questoes": ["tep-2018-2"], "figura": { "arquivo": "figuras/etica/usp4-83-fig6.jpeg", "legenda": "Fonte: figura usada só como exemplo de tamanho e posição." } },
+    { "id": "exemplo-5", "frente": "Exemplo 5. Como fica uma tabela?", "verso": "| Coluna A | Coluna B |\n|---|---|\n| exemplo | 1 |\n| outro exemplo | 2 |", "fonte": { "livro": "Livro de exemplo", "capitulo": "cap. 5", "pagina": 50 }, "questoes": ["tep-2019-10"] },
+    { "id": "exemplo-6", "frente": "Exemplo 6. Uma frente mais comprida, para conferir a quebra de linha no celular de 375 pixels: qual destas frases é só um exemplo e não ensina nada de pediatria?", "verso": "**Todas.** Este baralho serve para testar a tela.\n\nUm segundo parágrafo mostra o espaço entre blocos.", "fonte": { "livro": "Livro de exemplo", "capitulo": "cap. 6", "pagina": 60 }, "questoes": ["tep-2019-11", "tep-2019-12"] }
+  ]
+}

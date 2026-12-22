@@ -1,4 +1,3 @@
-import {useEffect,useRef} from "react";
 import {BadgeCheck,BookOpen,Check,Hourglass,Target,TriangleAlert,X} from "lucide-react";
 import type {Questao} from "../tipos";
 import type {Comentario as Dados,EstadoComentario} from "../comentarios";
@@ -15,22 +14,14 @@ import "./comentario.css";
 type Props={
   q:Questao; comentario:Dados|null; estado:EstadoComentario; tentar:()=>void;
   escolhida?:string; alternativas:string[]; originais:string; rotulo:(letra:string)=>string;
-  ordem:string|null; rolar:boolean;
+  ordem:string|null;
 };
 
 const suave=()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,originais,rotulo,ordem,rolar}:Props){
-  const inicio=useRef<HTMLElement>(null);
-  const rolou=useRef(false);
+export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,originais,rotulo,ordem}:Props){
   const livro=q.prova.tipo==="discursiva";
   const gabarito=q.gabarito||null;
-  // Quem acabou de errar é levado uma vez ao começo do comentário (não à análise da letra marcada, que fica longe do conceito).
-  useEffect(()=>{
-    if(!rolar||!c||rolou.current||!inicio.current) return;
-    rolou.current=true;
-    inicio.current.scrollIntoView({behavior:suave()?"smooth":"auto",block:"start"});
-  },[rolar,c]);
 
   const texto=(letra:string)=>alternativas[originais.indexOf(letra)]||undefined;
   const letras=originais.slice(0,alternativas.length).split("");
@@ -49,7 +40,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
 
   const apoio=<Apoio q={q} id={idParte("apoio")} referencias={c?.referencias}/>;
 
-  if(!c) return <section className="ped-comentario ped-cm cm" ref={inicio} aria-label="Comentário">
+  if(!c) return <section className="ped-comentario ped-cm cm" aria-label="Comentário">
     {estado==="carregando" && <p className="ped-cm-espera" role="status">Carregando o comentário…</p>}
     {estado==="falhou" && <p className="ped-cm-espera" role="status">O comentário não pôde ser carregado. <button type="button" className="ped-cm-vinculo" onClick={tentar}>Tentar de novo</button></p>}
     {estado==="pronto" && <p className="ped-cm-preparo">
@@ -59,7 +50,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
     {estado!=="carregando" && apoio}
   </section>;
 
-  return <section className="ped-comentario ped-cm cm" ref={inicio} aria-label="Comentário">
+  return <section className="ped-comentario ped-cm cm" aria-label="Comentário">
     <header className="ped-cm-cabeca">
       <span className="ped-cm-cabeca__icone" aria-hidden="true"><BookOpen/></span>
       <div>
@@ -152,7 +143,7 @@ function Apoio({q,id,referencias}:{q:Questao;id:string;referencias?:Ref[]}){
     <ResumoDoTema q={q}/>
     {!!referencias?.length && <details className="ped-apoio__referencias">
       <summary>Referências · {referencias.length}</summary>
-      <ol>{referencias.map((r,i)=><li key={i}>{linhaDaReferencia(r)}</li>)}</ol>
+      <ol>{referencias.map((r,i)=><li key={i}>{linhaDaReferencia(r)}{typeof r!=="string"&&r.url&&/^https:\/\//.test(r.url)&&<> <a href={r.url} target="_blank" rel="noreferrer">Abrir a fonte oficial</a></>}</li>)}</ol>
     </details>}
   </section>;
 }

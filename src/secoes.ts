@@ -18,6 +18,7 @@ export const secoes: Secao[] = [
   { id: "cronograma", nome: "Cronograma", grupo: "Acompanhar", resumo: "Metas diárias, folgas e revisões da semana.", pronto: true },
   { id: "desempenho", nome: "Desempenho", grupo: "Acompanhar", resumo: "Seus acertos por área e sua evolução.", pronto: true },
   { id: "revisao", nome: "Revisão", grupo: "Estudar", resumo: "Questões para rever hoje de acordo com a sua confiança.", pronto: true },
+  { id: "flashcards", nome: "Flashcards", grupo: "Estudar", resumo: "Cartões de pergunta e resposta que voltam no dia certo.", pronto: true },
   { id: "favoritas", nome: "Favoritas", grupo: "Estudar", resumo: "As questões que você marcou para guardar.", pronto: true },
   { id: "erros", nome: "Caderno de erros", grupo: "Acompanhar", resumo: "Volte aos pontos em que teve dificuldade.", pronto: true },
   { id: "temas", nome: "Temas que mais caem", grupo: "Acompanhar", resumo: "Explore os assuntos das questões classificadas.", pronto: true },

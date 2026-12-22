@@ -6,6 +6,8 @@ import {Backup} from "../treino/Backup";
 import {useEffect,useMemo,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {acervo} from "../treino/acervo";
+import {exigeConta} from "../treino/situacaoConta";
+import {aoMudarEdicoes} from "../treino/edicoes";
 import {acrescentar,chaveDados,chaveSessoes,chaveSessao,abrirRodada,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
@@ -97,7 +99,9 @@ export function Treinar({rota}:{rota:string[]}) {
     acervo().then(q=>{if(ativo) listar(q)}).catch(()=>{if(ativo) falhar(true)});
     const sincronizar=(e:StorageEvent)=>{if(e.key===chaveDados) atualizar(lerDados())};
     window.addEventListener("storage",sincronizar);
-    return ()=>{ativo=false;window.removeEventListener("storage",sincronizar)};
+    // O administrador corrigiu uma questão: ela muda na tela sem recarregar. Se a busca falhar, fica como estava.
+    const parar=aoMudarEdicoes(()=>{acervo().then(q=>{if(ativo) listar(q)}).catch(()=>{})});
+    return ()=>{ativo=false;parar();window.removeEventListener("storage",sincronizar)};
   },[]);
   const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
   const vigente=vigiarConta();
@@ -105,11 +109,12 @@ export function Treinar({rota}:{rota:string[]}) {
   const diaria = useMemo(()=>escolherQuestaoDoDia(questoes),[questoes]);
   const atual = useMemo(():Rodada|undefined=>{
     if(pagina==="sessao") return sessoes.find(r=>r.chave===id);
+    if(pagina==="questao" && mapa.has(id)) return {chave:"questao-"+id,ids:[id],modo:"treino",inicio:0,titulo:mapa.get(id)!.prova.nome};
     if(pagina==="treinar" && id){
       const itens=questoes.filter(q=>q.prova.id===id);
       if(itens.length) return {chave:"prova-"+id,ids:itens.map(q=>q.id),modo:"treino",inicio:0,titulo:itens[0].prova.nome};
     }
-  },[pagina,id,sessoes,questoes]);
+  },[pagina,id,sessoes,questoes,mapa]);
   const selecao = useMemo(()=>atual?.ids.map(i=>mapa.get(i)).filter((q):q is Questao=>!!q) ?? [],[atual,mapa]);
 
   const montagem=pagina==="treinar" && (!id || id==="provas" || id==="historico");
@@ -145,7 +150,7 @@ export function Treinar({rota}:{rota:string[]}) {
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
       registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
-      sair={()=>{location.hash="#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
+      sair={()=>{location.hash=pagina==="questao"&&exigeConta()?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
   </>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
@@ -155,18 +160,18 @@ export function Treinar({rota}:{rota:string[]}) {
   for(const p of new Set(questoes.map(q=>q.prova))) {
     if(localStorage.getItem(chaveSessao("prova-"+p.id))) recentes.push({chave:"prova-"+p.id,ids:questoes.filter(q=>q.prova===p).map(q=>q.id),inicio:0,modo:"treino",titulo:p.nome});
   }
-  const indisponivel=pagina==="sessao" || (!!id && !["historico","provas"].includes(id));
+  const indisponivel=pagina==="sessao" || pagina==="questao" || (!!id && !["historico","provas"].includes(id));
   return <>
     {aviso}
     <Abas atual={id==="provas"?"provas":id==="historico"?"historico":"montar"}/>
     {indisponivel ? <div className="mesa-vazio">
-       <h1>Sessão indisponível neste navegador</h1>
-       <p>Ela pode ter sido aberta em outro aparelho ou ter saído da lista das 30 mais recentes.</p>
+       <h1>{pagina==="questao"?"Questão não encontrada":"Sessão indisponível neste navegador"}</h1>
+       <p>{pagina==="questao"?"Confira o endereço ou monte um treino.":"Ela pode ter sido aberta em outro aparelho ou ter saído da lista das 30 mais recentes."}</p>
        <div><a className="mesa-botao" href="#/treinar">Montar uma sessão <ArrowRight size={16} aria-hidden="true"/></a><a className="mesa-link" href="#/treinar/historico">Ver as sessões guardadas</a></div>
      </div> :
      id==="provas" ? <Cadernos questoes={questoes}/> :
      id==="historico" ? <Historico recentes={recentes}/> :
      <Filtros questoes={questoes} dados={dados} iniciar={iniciar} recentes={recentes} diaria={diaria} destino={destino}/>}
-     <p className="mesa-nota">Histórico, anotações e favoritas ficam neste navegador. Provas históricas para estudo. As recomendações podem ter mudado.</p>
+     <p className="mesa-nota">Provas históricas para estudo. As recomendações podem ter mudado.</p>
   </>;
 }

@@ -1,6 +1,7 @@
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {chaveDados,gravar,ler,lerDados} from "./historico";
 import type {Dados,Tentativa} from "./tipos";
+import {aoMudarFlashcards,compararComConta,gravarProgresso} from "../flashcards/progresso";
 
 const tabela="ped_progresso";
 type Recibo={em:number;ids:string[]};
@@ -70,11 +71,14 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
       if(!gravar(chave,{...local,historico}))throw Error("Sem espaço");
       window.dispatchEvent(new StorageEvent("storage",{key:chave}));
     }
-    if(mesmaSequencia(remoto.historico,historico)){
+    // Os flashcards vão junto, na mesma cópia. Uma versão que este site não entende fica como está na conta.
+    const cartoes=compararComConta(remoto.flashcards);
+    if(cartoes?.mudaLocal&&!gravarProgresso(cartoes.unido,"conta"))throw Error("Sem espaço");
+    if(mesmaSequencia(remoto.historico,historico)&&!cartoes?.mudaConta){
       if(data)confirmarHistorico(usuario,historico);
       return;
     }
-    const valores={versao:crypto.randomUUID(),dados:{...remoto,historico,exportadoEm:new Date().toISOString()}};
+    const valores={versao:crypto.randomUUID(),dados:{...remoto,historico,...(cartoes?.mudaConta?{flashcards:cartoes.unido}:{}),exportadoEm:new Date().toISOString()}};
     const operacao=data
       ?cliente.from(tabela).update(valores).eq("usuario",usuario).eq("versao",data.versao)
       :cliente.from(tabela).insert({usuario,...valores});
@@ -146,6 +150,18 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
     if(!completa())status("Salvando desempenho…");
     void verificar();
   }
+  // Nos cartões as respostas saem a cada poucos segundos: um envio só leva as que se juntarem na espera.
+  let esperando=false;
+  const pararFlashcards=aoMudarFlashcards(()=>{
+    pendente=true;
+    alterouDurante=ocupado;
+    if(esperando||completa())return;
+    esperando=true;
+    window.setTimeout(()=>{
+      esperando=false;
+      if(ativa()&&pendente){window.clearTimeout(temporizador);void verificar()}
+    },4000);
+  });
   function retomar(){
     if(!document.hidden){
       pendente=true;
@@ -162,6 +178,7 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
   temporizador=window.setTimeout(verificar,0);
   return ()=>{
     ativo=false;
+    pararFlashcards();
     pedido?.abort();
     window.clearTimeout(temporizador);
     window.removeEventListener("ped:alteracao",alteracao);
