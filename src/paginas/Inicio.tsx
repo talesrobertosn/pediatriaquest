@@ -1,19 +1,20 @@
+import {usarContaAtiva} from "../componentes/AcessoConta";
 import {lazy,Suspense,useCallback,useState,type ReactNode} from "react";
 import {ArrowRight,CalendarCheck,CornerUpLeft,Zap} from "lucide-react";
-import {ferramentas} from "../../nucleo/registro";
+import {ferramentas} from "../../nucleo/catalogo";
 import {Personagem} from "../componentes/Personagem";
 import {Quarto} from "../componentes/Quarto";
 import {nomes,Sossego,useTurma} from "../componentes/Turma";
 import {duracao} from "../treino/ritmo";
 import {Amostra} from "../inicio/Amostra";
-import {destinoDaRodada,iniciarSessao,numerosDoAcervo,temHistorico,usarAcervo,usarCatalogo,usarEstudo,usarResumo} from "../inicio/dados";
+import {destinoDaRodada,iniciarSessao,numerosDoAcervo,usarAcervo,usarCatalogo,usarEstudo,usarResumo} from "../inicio/dados";
 import "../inicio/inicio.css";
 
 /*
  * Página inicial, no molde da inicial do Orto Questões: duas páginas numa só.
- * - Visitante (sem histórico neste navegador): vitrine. A proposta, uma questão do TEP para responder ali mesmo,
+ * - Visitante sem sessão: vitrine. A proposta, uma questão do TEP para responder ali mesmo,
  *   o que há no acervo, o que o site faz, por dentro do site, o plano até a prova e o convite final.
- * - Quem já estuda: o painel do dia. Uma próxima ação no topo, a sequência, os atalhos, o progresso e o resto.
+ * - Quem entrou na conta: o painel do dia. Uma próxima ação no topo, a sequência, os atalhos, o progresso e o resto.
  * O quarto da turma fica no topo nos dois casos. As seções abaixo da dobra chegam em pedaços separados.
  */
 const Vitrine=lazy(()=>import("../inicio/Vitrine"));
@@ -25,8 +26,8 @@ const INCENTIVOS=["Um pouco por dia leva longe.","Sessões curtas e frequentes f
 interface Acao {selo:string; titulo:string; detalhe:ReactNode; botao:ReactNode; destino?:string; aoClicar?:()=>void; progresso?:{feitas:number;total:number}}
 
 export function Inicio(){
-  const {guia}=useTurma();
-  const [aluno]=useState(temHistorico);
+  const {guia,pausa}=useTurma();
+  const aluno=usarContaAtiva();
   const {agora,dados}=usarEstudo();
   const {questoes,erro}=usarAcervo(aluno);
   const provas=usarCatalogo();
@@ -48,11 +49,11 @@ export function Inicio(){
           <p className="lide">Questões das provas do Título de Especialista em Pediatria com o gabarito da banca, revisão no dia certo e um cronograma até a prova.</p>
           <div className="acoes">
             <a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={19} aria-hidden="true"/></a>
-            <a className="link-casa" href="#/menu">Ver menu</a>
+            <a className="link-casa" href="#/conta">Entrar na minha conta</a>
           </div>
         </div>
-        <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto/></Sossego></div>
-        {legenda}
+        <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
+        {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
 
       <section className="ini-nivel ini-experimente" aria-labelledby="ini-experimente-titulo">

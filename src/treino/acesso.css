@@ -22,3 +22,30 @@
 .cad-backup .mp-conta .pa-google{margin:0 0 16px;background:var(--ped-marca-forte);color:var(--ped-fundo)}
 .cad-backup .mp-conta .botao{white-space:normal;max-width:100%}
 .cad-backup .mp-conta fieldset{min-width:0}
+.entrada-ped{padding-block:18px 44px}
+.ep-cena{isolation:isolate;position:relative;background-size:cover;background-position:center bottom;display:grid;grid-template-columns:1fr minmax(365px,43%);align-items:start;gap:24px;padding:clamp(22px,4vw,54px);border-radius:28px;overflow:hidden;background-color:#352331}
+.ep-cena:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#241926f5 1%,#221629bd 31%,transparent 70%)}
+.ep-texto{color:#fff8ee;max-width:480px;padding-bottom:230px}
+.ep-texto h1{font:700 clamp(38px,4.5vw,66px)/1.05 var(--fonte-titulo);color:inherit;margin:18px 0;text-wrap:balance}
+.ep-texto p{font-size:1.08rem;line-height:1.6;max-width:39ch;color:inherit}
+.ep-texto strong,.ep-texto a{color:#ffdf85;font-weight:700}
+.ep-cena>img{position:absolute;bottom:2%;left:23%;width:min(25%,290px);height:auto;z-index:-1}
+.ep-cena .ped-acesso{width:100%;align-self:center;min-width:0;margin:0 auto;box-sizing:border-box}
+.ep-cena .pa-google{margin-block:4px;border:1px solid var(--ped-traco);background:var(--ped-fundo);color:var(--ped-texto)}
+.pa-ou{text-align:center;color:var(--ped-texto-2)}
+.ep-amostra{display:grid;grid-template-columns:1fr 1.65fr;gap:28px;padding:34px 0}
+@media(max-width:800px){
+ .ep-cena,.ep-amostra{grid-template-columns:minmax(0,1fr)}
+ .ep-cena{padding:18px 12px;background-size:auto 420px;background-position:top center;background-repeat:no-repeat}
+ .ep-cena:before{background:linear-gradient(#231621ed,#241b2877 220px,transparent 350px)}
+ .ep-texto{padding:6px 8px 105px}
+ .ep-texto h1{font-size:clamp(29px,7vw,40px);margin:8px 0}
+ .ep-texto p{font-size:.96rem;line-height:1.4}
+ .ep-cena>img{width:132px;left:auto;right:8%;bottom:auto;top:0;position:relative;justify-self:end;margin:-155px 0 -18px}
+ .ep-amostra{gap:4px}
+}
+
+.pa-visitante {padding:1rem;background:var(--ped-marca-veu);border-radius:var(--raio-2);overflow-wrap:anywhere}
+.pa-visitante summary {cursor:pointer;font-weight:700}
+.pa-visitante label {display:block;margin-block:1rem}
+.pa-visitante input {width:1.15rem;height:1.15rem;vertical-align:middle;accent-color:var(--ped-marca-forte)}

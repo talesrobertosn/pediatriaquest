@@ -114,9 +114,9 @@
     linear-gradient(160deg,color-mix(in srgb,var(--capa) 80%,#fff) 0,var(--capa) 46%,color-mix(in srgb,var(--capa) 72%,#1b0f22) 100%);
   box-shadow:0 1px 0 #ffffff40 inset,0 5px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22),0 12px 18px #2a152f2e;transition:transform .18s ease,box-shadow .18s ease}
 .bbc-capa::after{content:"";position:absolute;inset:7px 7px 7px 16px;border:1.5px solid #ffe9a880;border-radius:3px 8px 8px 3px;pointer-events:none;z-index:1}
-.bbc-capa__area{font:700 max(9.5px,9.6cqw)/1.25 var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase;color:#FFE28A;padding-right:26px;overflow-wrap:break-word}
+.bbc-capa__area{font:700 max(9.5px,9.6cqw)/1.25 var(--fonte-texto);letter-spacing:.06em;text-transform:uppercase;color:#FFE28A;padding-right:22px;overflow-wrap:normal;word-break:keep-all;hyphens:none}
 .bbc-capa__num{font:700 34px/1 var(--fonte-titulo);color:#FFD24D;margin-top:5px;text-shadow:0 2px 0 #0000002e;font-variant-numeric:tabular-nums}
-.bbc-capa__arte{display:block;width:100%;aspect-ratio:1/1;max-height:46%;object-fit:cover;border-radius:6px;margin-top:6px}
+.bbc-capa__arte{display:block;width:100%;height:44%;flex:none;object-fit:contain;object-position:center;margin-top:4px}
 .bbc-capa{container-type:inline-size}
 .bbc-capa__titulo{margin-top:auto;font:700 16.5px/1.12 var(--fonte-titulo);font-size:15.5cqw;text-wrap:balance;overflow-wrap:break-word;hyphens:manual;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 0 #00000030}
 .bbc-capa--arte .bbc-capa__titulo{-webkit-line-clamp:3;font-size:13cqw}

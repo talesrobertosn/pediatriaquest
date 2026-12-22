@@ -1,12 +1,12 @@
 /* Caderneta de estudos: a página do aluno. A capa, a costura e as folhas são do objeto; o texto continua HTML. */
 .cad{
   --cad-papel:#fffaf0; --cad-tinta:#3b2a3a; --cad-nota:#7a5f52; --cad-link:#12766c; --cad-linha:#d9b88a66;
-  --cad-capa:#17877b; --cad-capa-sombra:#0e5a52; --cad-ouro:#f2b632;
+  --cad-capa:#17877b; --cad-capa-sombra:#0e5a52; --cad-ouro:#f2b632; --cad-tecido:url("../arte/casa/caderneta-capa-dia.webp");
   display:grid;gap:18px;padding:4px 0 36px;overflow-wrap:anywhere;
 }
 :root[data-tema="escuro"] .cad{
   --cad-papel:#2a2440; --cad-tinta:#f5efff; --cad-nota:#d6c3a8; --cad-link:#7fe3d6; --cad-linha:#c7bce03d;
-  --cad-capa:#1f5c57; --cad-capa-sombra:#123b38; --cad-ouro:#ffd24d;
+  --cad-capa:#1f5c57; --cad-capa-sombra:#123b38; --cad-ouro:#ffd24d; --cad-tecido:url("../arte/casa/caderneta-capa-noite.webp");
 }
 .cad :is(h1,h2,p,ol,ul,dl,figure){margin:0}
 .cad p{max-width:none}
@@ -40,7 +40,8 @@
 
 .cad-livro,.cad-edicao{border:10px solid var(--cad-capa);border-radius:22px;background:var(--cad-capa);box-shadow:0 4px 0 var(--cad-capa-sombra),0 14px 26px #3b2a3a1f;min-width:0}
 .cad-livro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;isolation:isolate}
-.cad-livro::before{content:"";position:absolute;inset:-6px;border:2px dashed #fff8ee73;border-radius:17px;pointer-events:none}
+.cad .cad-livro,.cad .cad-edicao{border-color:transparent;background:linear-gradient(var(--ped-cartao),var(--ped-cartao)) padding-box,var(--cad-tecido) center/288px 72px repeat border-box var(--cad-capa)}
+.cad-livro::before{content:"";position:absolute;inset:-6px;border:2px dashed #fff8eea6;border-radius:17px;pointer-events:none}
 .cad-folha{min-width:0;display:flex;flex-direction:column;padding:22px clamp(18px,2.4vw,36px) 12px;position:relative;color:var(--cad-tinta);border-radius:10px 16px 14px 8px;
   background:linear-gradient(to left,#3b2a3a24,#c9903a10 5%,transparent 12%),var(--cad-papel)}
 .cad-folha::before{content:"";pointer-events:none;position:absolute;inset:8px;border:1px solid var(--cad-linha);border-radius:8px}

@@ -181,6 +181,12 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     {mapa}
   </section>;
 
+  const lateral = prefs.mapa || prefs.atalhos;
+  const placar = (prefs.placar||simulado||fim)&&<p>{simulado&&!fim?"Você pode mudar a resposta até a entrega.":avaliadas?acertos+" acertos em "+avaliadas+" corrigidas.":"Sem correção até o momento."}</p>;
+  const acoes = <>
+        <button onClick={()=>exibir("Atalhos")}><Keyboard/>Atalhos</button>
+        <button onClick={()=>{ if (fim) { exibir(null); revisar(false); subir(); } else exibir("Encerrar sessão"); }}>{fim?"Resultado":"Encerrar sessão"}</button>
+  </>;
   const janela=pausada?"Pausa":modal;
   const retomar=()=>pausada?pausar():exibir(null);
   return <section className="ped-sessao">
@@ -190,7 +196,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       <span className="ped-tempo" role="timer"><Clock/>{formatar(limite&&!fim ? limite-duracao : duracao)}</span>
       {!fim && <button aria-label="Pausar sessão" title="Pausar" onClick={pausar}><Pause/></button>}
       <button title="Preferências" aria-label="Preferências" onClick={()=>exibir("Preferências")}><Settings/></button>
-      <button onClick={()=>exibir("Mapa")}><Grid3X3/>Mapa</button>
+      <button aria-haspopup="dialog" onClick={()=>exibir("Mapa")}><Grid3X3/>Mapa</button>
     </div>
     <progress max={total} value={feitas} aria-label="Questões respondidas"/>
     {prefs.pomodoro&&!fim&&<div className="ped-pomodoro ped-linha">
@@ -205,7 +211,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       <strong role="status">{pomo.aviso}</strong>
     </div>}
     {erro && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
-    <div className="ped-paineis">
+    <div className={lateral ? "ped-paineis" : undefined}>
       <div style={{fontSize:fonte+"%"}}
         onTouchStart={e=>{
           const p=e.touches[0];
@@ -223,23 +229,26 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
           <button className={simulado||corrigir?"ped-principal":""} onClick={avancar}>{pos+1<total?"Próxima":fim?"Resultado":"Concluir"}<ArrowRight/></button>
         </div>
       </div>
-      <aside>
+      {lateral && <aside>
         <h2>{feitas} de {total} respondidas</h2>
-        {(prefs.placar||simulado||fim)&&<p>{simulado&&!fim?"Você pode mudar a resposta até a entrega.":avaliadas?acertos+" acertos em "+avaliadas+" corrigidas.":"Sem correção até o momento."}</p>}
-        {prefs.mapa&&<div className="ped-lateral">{mapa}</div>}
-        {prefs.atalhos&&<div className="ped-lateral">{atalhos.map(([k,t])=><p key={k}><kbd>{k}</kbd> {t}</p>)}</div>}
-        <button onClick={()=>exibir("Atalhos")}><Keyboard/>Atalhos</button>
-        <button onClick={()=>fim?revisar(false):exibir("Encerrar sessão")}>{fim?"Resultado":"Encerrar sessão"}</button>
-      </aside>
+        {placar}
+        {prefs.mapa && mapa}
+        {prefs.atalhos && atalhos.map(([k,t])=><p key={k}><kbd>{k}</kbd> {t}</p>)}
+        {acoes}
+      </aside>}
     </div>
     {janela && <Janela titulo={janela} fechar={retomar}>
       {janela==="Pausa" && <button className="ped-principal" onClick={pausar}><Play/>Retomar sessão</button>}
       {janela==="Mapa" && <>
-        <p>{feitas} respondidas · {marcadas.length} marcadas para rever</p>
+        <p>{feitas} de {total} respondidas · {marcadas.length} marcadas para rever</p>
         <div className="ped-linha">
           {feitas<total && <button onClick={()=>ir(questoes.findIndex(v=>["Em branco","Rascunho"].includes(status(v))))}>Primeira pendente</button>}
           {!!marcadas.length && <button onClick={()=>ir(questoes.indexOf(marcadas[0]))}>Primeira marcada</button>}
-        </div>{mapa}</>}
+        </div>
+        {mapa}
+        {placar}
+        <div className="ped-linha">{acoes}</div>
+      </>}
       {janela==="Encerrar sessão" && <>
         <p>{feitas+rascunhos} respostas e {total-feitas-rascunhos} questões em branco. {marcadas.length} marcadas para rever.</p>
         {!!rascunhos && <p>Ao entregar, você também confirma os {rascunhos} rascunhos.</p>}

@@ -1,4 +1,7 @@
 import { lazy, Suspense } from "react";
+const Admin=lazy(()=>import("./admin/Admin"));
+const Planos=lazy(()=>import("./paginas/Planos"));
+const Login=lazy(()=>import("./treino/Login"));
 const Biblioteca = lazy(()=>import("./biblioteca/Biblioteca").then(m=>({default:m.Biblioteca})));
 const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar})));
 const Atlas3D = lazy(()=>import("./atlas3d/PaginaAtlas").then(m=>({default:m.PaginaAtlas})));
@@ -7,7 +10,7 @@ import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
 import { BarraCelular } from "./componentes/BarraCelular";
 import { Rodape } from "./componentes/Rodape";
-import { Calculadora } from "./paginas/Calculadora";
+const Calculadora=lazy(()=>import("./paginas/Calculadora").then(m=>({default:m.Calculadora})));
 import { Calculadoras } from "./paginas/Calculadoras";
 import { Creditos } from "./paginas/Creditos";
 import { EmConstrucao } from "./paginas/EmConstrucao";
@@ -20,11 +23,14 @@ import { secaoPorId } from "./secoes";
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
+  if(primeiro==="admin")return <Suspense fallback={<p role="status">Verificando acesso…</p>}><Admin/></Suspense>;
+  if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
+  if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
   if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
   if (primeiro==="atlas" || primeiro?.startsWith("atlas?")) return <Suspense fallback={<p role="status">Abrindo o atlas…</p>}><Atlas3D/></Suspense>;
   if (estudo.includes(primeiro)) return <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
   if (!primeiro) return <Inicio />;
-  if (primeiro === "calculadoras") return segundo ? <Calculadora id={segundo} /> : <Calculadoras />;
+  if (primeiro === "calculadoras") return segundo ? <Suspense fallback={<p role="status">Abrindo calculadora…</p>}><Calculadora id={segundo} /></Suspense> : <Calculadoras />;
   if (primeiro === "menu") return <Menu />;
   if (primeiro === "sobre") return <Sobre />;
   if (primeiro === "creditos") return <Creditos />;
@@ -40,10 +46,10 @@ export const App = () => {
       <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
       <Cabecalho atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["calculadoras","treinar","menu","cronograma","resumos"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
       </main>
-      {!rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
+      {rota[0]!=="admin" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />
       <BarraCelular atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
     </>

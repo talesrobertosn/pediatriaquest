@@ -9,6 +9,9 @@ const CORES:Record<string,string> = {
   "Gastroenterologia":"#FFA552","Neurologia":"#8E6CF0","Hemato-oncologia":"#B0435E","Endocrinologia":"#D99A4E",
   "Nefrologia":"#55C7E0","Ética e proteção da criança":"#7FA6C9"
 };
+// Ordem dos brinquedos na folha areas.webp. A caixa ocupa a 14ª casa.
+const emblemas=Object.keys(CORES);
+export const emblemaDaArea=(nome:string)=>emblemas.includes(nome)?emblemas.indexOf(nome):13;
 export const COR_DEMAIS="#C9BFB5";
 export const corDaArea=(nome:string)=>CORES[nome]??COR_DEMAIS;
 export const ehUmaDas13=(nome:string)=>nome in CORES;

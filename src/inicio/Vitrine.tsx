@@ -1,5 +1,5 @@
 import {ArrowRight} from "lucide-react";
-import {ferramentas} from "../../nucleo/registro";
+import {ferramentas} from "../../nucleo/catalogo";
 import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
@@ -28,7 +28,7 @@ export default function Vitrine({questoes,provas}:{questoes:Questao[]|null;prova
           <p>{p.texto}</p>
         </li>)}
       </ol>
-      <p className="ini-metodo__nota">Sem planos nem preços por enquanto: o Ped Questões está em versão de teste.</p>
+      <p className="ini-metodo__nota">O Ped Questões está em fase de teste. <a href="#/planos">Conheça os planos em estudo</a>.</p>
     </section>
 
     <section className="ini-nivel" aria-labelledby="ini-dentro-titulo">

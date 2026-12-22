@@ -70,9 +70,7 @@
 .ped-janela input[type=range]{width:100%}
 @media(max-width:850px){
  .ped-sessao .ped-paineis{display:block}
- .ped-sessao aside{position:static;grid-template-columns:1fr 1fr}
- .ped-sessao aside h2,.ped-sessao aside p{grid-column:1/-1}
- .ped-sessao .ped-lateral{display:none}
+ .ped-sessao aside{display:none}
  .ped-sessao .ped-rodar .ped-principal:has(+button){order:-1;width:100%}
  .ped-sessao .ped-barra h1{min-width:55%}
  .ped-sessao .ped-tempo{margin-right:auto}

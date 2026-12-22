@@ -1,0 +1,83 @@
+// Regras da publicação dos comentários (sem ler nem gravar arquivo: quem faz isso é o publicar.mjs).
+// Origem: conteudo-ped/claude/comentarios/tep-<ano>.json, objeto por chave "<ano>-<numero>".
+// Saída: public/provas/comentarios/<id da prova>.json, objeto por número da questão, só com o que o aluno vê.
+
+/** Campos que vão para o site. `pendencias` e `paginasLidas` são internos e nunca saem daqui. */
+export const CAMPOS_PUBLICOS = ["alerta", "conceito", "correta", "incorretas", "referencias", "geradoEm", "conferido"];
+export const CAMPOS_INTERNOS = ["pendencias", "paginasLidas"];
+const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina"];
+
+const texto = (v) => (typeof v === "string" ? v.trim() : "");
+export const letrasDaQuestao = (q) => (q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ").slice(0, q.alternativas?.length ?? q.letras?.length ?? 0);
+
+function limparReferencias(lista) {
+  if (!Array.isArray(lista)) return [];
+  return lista.map((r) => {
+    if (typeof r === "string") return r.trim();
+    if (!r || typeof r !== "object" || !texto(r.livro)) return "";
+    const limpa = {};
+    for (const campo of CAMPOS_DA_REFERENCIA) {
+      const valor = typeof r[campo] === "number" ? String(r[campo]) : texto(r[campo]);
+      if (valor) limpa[campo] = valor;
+    }
+    return limpa;
+  }).filter(Boolean);
+}
+
+/**
+ * Converte os comentários de uma prova.
+ * @param {string} idProva id da prova no catálogo (ex.: "tep-2019")
+ * @param {Record<string, any>} origem conteúdo de conteudo-ped/claude/comentarios/tep-<ano>.json
+ * @param {Array<{numero:number, alternativas?:string[], letras?:string, gabarito?:string|null}>} questoes public/provas/<idProva>.json
+ * @returns {{saida: Record<string, any>, erros: string[]}} comentário com erro não é publicado
+ */
+export function publicarProva(idProva, origem, questoes) {
+  const ano = idProva.replace(/^tep-/, "");
+  const porNumero = new Map(questoes.map((q) => [q.numero, q]));
+  const saida = {}, erros = [];
+  const chaves = Object.keys(origem).sort((a, b) => Number(a.split("-")[1]) - Number(b.split("-")[1]));
+  for (const chave of chaves) {
+    const numero = Number(new RegExp("^" + ano + "-(\\d+)$").exec(chave)?.[1]);
+    const c = origem[chave];
+    const recusar = (motivo) => erros.push(idProva + " " + chave + ": " + motivo);
+    if (!numero) { recusar("chave fora do formato " + ano + "-<numero>"); continue; }
+    const q = porNumero.get(numero);
+    if (!q) { recusar("a prova não tem a questão " + numero); continue; }
+    if (!c || typeof c !== "object") { recusar("comentário vazio"); continue; }
+    if (!texto(c.conceito) || !texto(c.correta)) { recusar("falta conceito ou correta"); continue; }
+    const letras = letrasDaQuestao(q);
+    const incorretas = {};
+    let letraRuim = "";
+    for (const [letra, analise] of Object.entries(c.incorretas ?? {})) {
+      if (!letras.includes(letra) || letra === q.gabarito) letraRuim ||= letra;
+      else if (texto(analise)) incorretas[letra] = texto(analise);
+    }
+    if (letraRuim) { recusar("análise de alternativa que não existe ou que é o gabarito: " + letraRuim); continue; }
+    const limpo = { conceito: texto(c.conceito), correta: texto(c.correta), incorretas, referencias: limparReferencias(c.referencias), conferido: c.conferido === true };
+    if (texto(c.alerta)) limpo.alerta = texto(c.alerta);
+    if (texto(c.geradoEm)) limpo.geradoEm = texto(c.geradoEm);
+    // A ordem dos campos é fixa para o arquivo publicado não mudar à toa entre uma publicação e outra.
+    saida[numero] = Object.fromEntries(CAMPOS_PUBLICOS.filter((k) => k in limpo).map((k) => [k, limpo[k]]));
+  }
+  return { saida, erros };
+}
+
+/** Problemas de um arquivo já publicado (usado pelo teste e pelo --conferir). */
+export function conferirPublicado(idProva, publicado, questoes) {
+  const porNumero = new Map(questoes.map((q) => [String(q.numero), q]));
+  const erros = [];
+  for (const [numero, c] of Object.entries(publicado)) {
+    const q = porNumero.get(numero);
+    if (!q) { erros.push(idProva + ":" + numero + " não existe na prova"); continue; }
+    const estranhos = Object.keys(c).filter((k) => !CAMPOS_PUBLICOS.includes(k));
+    if (estranhos.length) erros.push(idProva + ":" + numero + " tem campo que não é público: " + estranhos.join(", "));
+    if (!texto(c.conceito) || !texto(c.correta)) erros.push(idProva + ":" + numero + " sem conceito ou correta");
+    if (typeof c.conferido !== "boolean") erros.push(idProva + ":" + numero + " sem o campo conferido");
+    const letras = letrasDaQuestao(q);
+    for (const letra of Object.keys(c.incorretas ?? {}))
+      if (!letras.includes(letra) || letra === q.gabarito) erros.push(idProva + ":" + numero + " analisa a letra " + letra + ", que não é uma alternativa errada");
+  }
+  return erros;
+}
+
+export const serializar = (dados) => JSON.stringify(dados, null, 1) + "\n";

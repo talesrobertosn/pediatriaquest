@@ -24,6 +24,7 @@ export function prepararRetorno() {
   } catch { /* O estudo local também funciona sem sessão. */ }
   const url = new URL(location.href);
   if (url.searchParams.get("ped_login") !== "1") return;
-  url.hash = "/minha-pagina/dados";
+  url.hash = "/minha-pagina";
+  void import("./PainelConta").then(m=>m.iniciar(conf.url,conf.chave));
   history.replaceState(null, "", url);
 }

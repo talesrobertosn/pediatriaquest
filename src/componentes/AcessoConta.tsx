@@ -1,28 +1,28 @@
 import { useSyncExternalStore } from "react";
-import { CircleUserRound, LogIn } from "lucide-react";
+import {UserRound} from "lucide-react";
 
-export const caminhoConta = "/minha-pagina/dados";
-let conectado = false;
-
-// O cabeçalho fica montado enquanto o portal abre e fecha. Só guardamos o estado visual.
-function acompanhar(mudar: () => void) {
-  function atualizar(e: Event) {
-    const valor = (e as CustomEvent<unknown>).detail;
-    if (typeof valor !== "boolean") return;
-    conectado = valor;
-    mudar();
-  }
-  window.addEventListener("ped:conta", atualizar);
-  return () => window.removeEventListener("ped:conta", atualizar);
+export const caminhoConta="/conta";
+let conectado=false;
+const mudancas=new EventTarget();
+export function refletirConta(ativa:boolean) {
+  conectado=ativa;
+  mudancas.dispatchEvent(new Event("change"));
+}
+function acompanhar(mudar:()=>void) {
+  mudancas.addEventListener("change",mudar);
+  return ()=>mudancas.removeEventListener("change",mudar);
+}
+export function usarContaAtiva() {
+  return useSyncExternalStore(acompanhar,()=>conectado,()=>false);
 }
 
 export function AcessoConta({ fechar }: { fechar?: () => void }) {
-  const ativa = useSyncExternalStore(acompanhar, () => conectado, () => false);
+  const ativa = usarContaAtiva();
   const rotulo = ativa ? "Minha conta" : "Entrar";
-  const Icone = ativa ? CircleUserRound : LogIn;
-  const destino = "#" + caminhoConta;
+
+  const destino = ativa?"#/minha-pagina":"#"+caminhoConta;
   return <a href={destino} className="ped-link-conta" onClick={fechar}
     aria-label={rotulo} title={rotulo} aria-current={location.hash === destino ? "page" : undefined}>
-    <Icone size={18} aria-hidden="true" /><span>{rotulo}</span>
+    <UserRound size={17} aria-hidden="true" /><span>{rotulo}</span>
   </a>;
 }

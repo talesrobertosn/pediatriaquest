@@ -14,6 +14,8 @@ A interface acompanha a turma nas cores e no traço. O creme dá descanso aos ol
 
 Creme #FFF8EE · Água-marinha #2BB3A3 · Amarelo #FFD24D · Pêssego #FF9F7A · Rosa #FFB3A0 · Contorno #3B2A3A
 
+Fundo das páginas: branco (#FFFFFF), por decisão do Tales em 21/12/2026. O creme deixa de ser o fundo e fica só em detalhes das ilustrações.
+
 ## Regras práticas
 
 - Arte em ilustração (imagem gerada e conferida), nunca desenhada em SVG por código.

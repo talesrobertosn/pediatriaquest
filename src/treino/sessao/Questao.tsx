@@ -1,8 +1,8 @@
 import { letraExibida, letraGuardada } from "./ordemAlternativas";
-import {TextoEditorial} from "./TextoEditorial";
-import {semEco} from "./ecoAlternativa";
-import { useState } from "react";
-import { Bookmark, Check, ExternalLink, Flag, Highlighter, NotebookPen, Scissors, X } from "lucide-react";
+import { usarComentario } from "../comentarios";
+import { Comentario } from "./Comentario";
+import { useRef, useState } from "react";
+import { Bookmark, Check, ExternalLink, Flag, NotebookPen, Scissors, X } from "lucide-react";
 import { Enunciado, Figura } from "./Leitura";
 import { confiancas, pontuar, type Confianca, type Item } from "./motor";
 import type { Questao, SessaoProps } from "../tipos";
@@ -24,10 +24,10 @@ export function Cartao({ordem,q,item,trocar,escolher,riscar,corrigir,leitura,eti
   const originais=q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   const rotulo=(letra:string)=>ordem?letraExibida(ordem,letra)+" aqui · "+letra+" na prova":letra;
   const fonte = q.prova.fonte;
-  const comentario = Boolean(q.comentario || q.conceito || q.correta || q.alerta || Object.keys(q.porAlternativa ?? q.incorretas ?? {}).length);
-  const analises = {...q.incorretas,...q.porAlternativa};
-  if (q.gabarito && q.correta) analises[q.gabarito]=q.correta;
-  const letras=Object.keys(analises).sort((a,b)=>Number(b===q.gabarito)-Number(a===q.gabarito));
+  // O comentário só é pedido depois da correção (no simulado, só depois da entrega).
+  const comentado = usarComentario(q,corrigir);
+  const comentario = !!comentado.comentario;
+  const abriuCorrigida = useRef(corrigir).current;
   return <article className="ped-cartao">
     <div className="ped-linha ped-metadados">
       <strong>{q.prova.nome} · {livro ? "Caso" : "Questão"} {q.numero}</strong>
@@ -79,24 +79,9 @@ export function Cartao({ordem,q,item,trocar,escolher,riscar,corrigir,leitura,eti
       {!livro && !q.gabarito && q.destaque && <p>O arquivo recebido destaca {q.destaque}. A banca não confirmou essa chave neste material.</p>}
       {item.confianca && <small>{confiancas[item.confianca]}</small>}
     </div>}
-    {corrigir && comentario && <section className="ped-comentario">
-      <h2><Highlighter/> Comentário</h2>
-      {ordem&&<p>As letras citadas no comentário seguem o caderno original.</p>}
-      {q.alerta && <p className="ped-aviso">{q.alerta}</p>}
-      {(q.conceito || q.comentario) && <><h3>Conceito-chave</h3><TextoEditorial texto={q.conceito || q.comentario || ""} realce/></>}
-      {livro && q.correta && <TextoEditorial texto={q.correta} realce/>}
-      {letras.map(k=>{
-        const texto=alternativas[originais.indexOf(k)];
-        return <section key={k} className="ped-explica" data-correta={q.gabarito===k}>
-          <h3>{rotulo(k)} · {q.gabarito===k?"Resposta correta":"Análise da alternativa"}{k===item.valor?" · Sua escolha":""}</h3>
-          {texto && <p>{texto}</p>}
-          <TextoEditorial texto={semEco(analises[k],texto)} realce/>
-        </section>
-      })}
-      {!!q.referencias?.length && <details><summary>Referências</summary><ol>
-        {q.referencias.map((r,i)=><li key={i}>{typeof r==="string"?r:[r.livro,r.edicao,r.capitulo,r.pagina].filter(Boolean).join(" · ")}</li>)}
-      </ol></details>}
-    </section>}
+    {corrigir && <Comentario q={q} comentario={comentado.comentario} estado={comentado.estado} tentar={comentado.tentar}
+      escolhida={item.valor} alternativas={alternativas} originais={originais} rotulo={rotulo} ordem={ordem}
+      rolar={!abriuCorrigida && certa===false}/>}
     {provisoria && <small>O PedCurso identifica a prova como 2021. O documento rotulado 2022 repete a prova. A chave é provisória.</small>}
     <small>Material histórico para estudo. As orientações podem ter mudado.</small>
   </article>;

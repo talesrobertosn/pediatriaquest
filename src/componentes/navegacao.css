@@ -33,17 +33,17 @@
 .nav-link__guia .personagem { width: 27px; height: 27px; }
 
 /* Menu: separado dos destinos por um traço fino; pílula clara com o ícone num disco verde. */
-.nav-link--menu { isolation: isolate; gap: 0.42rem; margin-left: 0.5rem; padding-inline: 0.5rem 1.05rem; border: 0; background: none; font-weight: 700; color: var(--nav-verde); cursor: pointer; }
+.nav-link--menu { isolation: isolate; gap: 0.45rem; margin-left: 0.5rem; padding-inline: 0.3rem 1.05rem; border: 0; background: none; font-weight: 700; color: var(--nav-verde); cursor: pointer; }
 .nav-link--menu::before { content: ""; position: absolute; left: -0.5rem; top: 50%; width: 1px; height: 1.25rem; background: var(--ped-traco); transform: translateY(-50%); }
 .cabecalho__nav-principal .nav-link--menu::after { left: 0.25rem; right: 0.25rem; top: 50%; bottom: auto; height: 2.1rem; z-index: -1; border-radius: 999px; opacity: 1; transform: translateY(-50%);
   background: var(--ped-cartao); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-verde) 30%, var(--ped-traco)), 0 1px 2px color-mix(in srgb, var(--ped-texto) 8%, transparent);
   transition: box-shadow 0.22s, background-color 0.22s, transform 0.22s; }
-.nav-link--menu__disco { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--nav-verde); color: var(--ped-cartao);
+.nav-link--menu__disco { display: inline-block; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: #FFE9C9 50% 16% / 190% auto no-repeat; color: var(--ped-cartao); outline: 2px solid var(--nav-verde); outline-offset: -1px;
   box-shadow: 0 1px 3px color-mix(in srgb, var(--nav-verde) 35%, transparent); transition: background-color 0.22s, transform 0.22s; }
 .cabecalho__nav-principal .nav-link--menu:hover, .nav-link--menu[aria-expanded="true"] { color: var(--nav-verde-tinta); }
 .cabecalho__nav-principal .nav-link--menu:hover::after, .cabecalho__nav-principal .nav-link--menu[aria-expanded="true"]::after { opacity: 1; transform: translateY(calc(-50% - 1px));
   background: var(--nav-verde-veu); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-verde) 55%, transparent), 0 4px 12px color-mix(in srgb, var(--nav-verde) 16%, transparent); }
-.cabecalho__nav-principal .nav-link--menu:hover .nav-link--menu__disco, .nav-link--menu[aria-expanded="true"] .nav-link--menu__disco { background: var(--nav-verde-tinta); transform: translateY(-1px) rotate(-8deg); }
+.cabecalho__nav-principal .nav-link--menu:hover .nav-link--menu__disco, .nav-link--menu[aria-expanded="true"] .nav-link--menu__disco { outline-color: var(--nav-verde-tinta); transform: translateY(-1px) rotate(-8deg); }
 
 /* Selo "em teste": etiqueta pequena ao lado do nome; na barra do celular, um ponto no canto do ícone. */
 .selo-beta { display: inline-block; padding: 0.1rem 0.34rem 0.05rem; border-radius: 6px; background: var(--ped-aviso-fundo); color: var(--ped-aviso-texto);
@@ -162,8 +162,8 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 /* Acesso à conta no topo e no portal. */
 .ped-link-conta {
   display:inline-flex; flex:none; justify-content:center; align-items:center; gap:.4rem;
-  min-height:40px; min-width:40px; padding-inline:.7rem; border-radius:999px;
-  color:var(--nav-verde-tinta); background:var(--nav-verde-veu); text-decoration:none;
+  min-height:40px; min-width:40px; padding-inline:.7rem; border-radius:12px;
+  border:1px solid var(--ped-traco);color:var(--ped-texto);background:var(--ped-cartao);text-decoration:none;
   font:600 .875rem/1.2 var(--fonte-texto); white-space:nowrap;
 }
 .ped-link-conta:hover,.ped-link-conta[aria-current=page]{box-shadow:inset 0 0 0 1px var(--ped-marca)}
@@ -213,3 +213,8 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 .pt-cabeca{grid-template-columns:minmax(0,1fr)}
 .pt-cabeca .pt-busca input{min-width:0}
 @media(max-width:25rem){.pt-cabeca .pt-busca__atalho{display:none}}
+
+.navegacao-mobile__arte { display:block; width:24px; height:24px; background:currentColor;
+  -webkit-mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%;
+  mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%; }
+.navegacao-mobile__menu .navegacao-mobile__arte { width:18px; height:18px; }

@@ -1,4 +1,4 @@
-import { ferramentas } from "../../nucleo/registro";
+import { ferramentas } from "../../nucleo/catalogo";
 import { ConhecaATurma } from "../componentes/ConhecaATurma";
 import { secoes } from "../secoes";
 

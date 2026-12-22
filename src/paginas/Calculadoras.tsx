@@ -1,7 +1,7 @@
 import {Objeto} from "../componentes/Objeto";
 import {Nuvem} from "../componentes/Nuvem";
 import {Passeio} from "../componentes/Passeio";
-import {ferramentas} from "../../nucleo/registro";
+import {ferramentas} from "../../nucleo/catalogo";
 
 export function Calculadoras(){
   const grupos=[...new Set(ferramentas.map(f=>f.grupo))];
