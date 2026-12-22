@@ -52,6 +52,22 @@ Campos (origem em `../conteudo-ped/claude/comentarios/tep-<ano>.json`, chave `<a
 - **Pediatria muda** (vacinas, icterícia, bronquiolite, normas do CFM). Prova antiga é comentada com a regra de
   hoje, dizendo no `alerta` o que valia na época quando isso mudar a resposta.
 
+### Nível do comentário (Tales, 22/12/2026, depois de achar fraca a primeira versão)
+
+- **Ler o livro de verdade:** o capítulo inteiro que a questão toca, antes de escrever. Cada fato vem com o lugar
+  do livro na própria frase: seção, capítulo, parte e **página, quando convém**.
+- **Credibilidade:** o número do artigo, a lista inteira, o passo a passo, o nome do órgão. Nada de "o Tratado
+  recomenda" sem dizer onde. Quando o livro discorda da banca, explicar o raciocínio dos dois.
+- **Explicação de verdade para um R1 de pediatria:** usar o termo técnico, apresentá-lo e dar o porquê.
+- **Interativo e gostoso de ler:** uma pergunta para o leitor responder antes, um "mude um dado do caso", um
+  contraste que surpreende. Sem molde: cada comentário abre de um jeito.
+- **Marca-texto** (`==trecho==`) nas duas a oito frases que o aluno precisa levar: a regra, o número, a exceção.
+  Marcar pouco; se tudo está marcado, nada está.
+- **Cada alternativa é um parágrafo** (em geral 500 a 900 caracteres): o que afirma, o que a derruba, quando seria
+  a certa e por que o aluno cai nela.
+- Fecho "> **Na prova:**" quando houver regra de bolso, e a ponte para o resumo.
+- Modelo: TEP 2021, questão 17, em `public/provas/comentarios/tep-2021.json`.
+
 ## 3. Ped Questões Simulados
 
 Questões autorais por engenharia reversa das provas, como os OrtoQuestões Simulados
@@ -110,9 +126,10 @@ Publicação em `scripts/resumos/` (um `<id>.json` por resumo em `../conteudo-pe
 
 - Os livros ficam em `~/PedQuestoes/Biblioteca/livros/` e se consultam com `python3 scripts/livros/livros.py`
   (`lista`, `sumario`, `buscar`, `ler`).
-- Cita-se livro, edição, capítulo e a parte lida. **O Tratado de Pediatria da SBP, 6ª ed., é edição digital sem
-  página impressa**: nele a citação é volume, seção, capítulo e título da parte (e o número do quadro ou da
-  tabela, quando houver). Livro com página impressa leva a página. Nunca inventar página.
+- Cita-se livro, edição, capítulo, a parte lida e a página (Tales, 22/12/2026). **O Tratado de Pediatria da SBP,
+  6ª ed., é edição digital sem número impresso na página**: nele a página citada é a da edição digital que está
+  na Biblioteca (a mesma que `livros.py ler` mostra), escrita só como "p. 43" no texto e "43 a 46 da edição
+  digital" nas referências. Livro com página impressa leva a impressa. Nunca inventar página.
 - Norma citada (artigo do Código de Ética Médica, do ECA, resolução do CFM) só com o número e o texto conferidos
   no livro ou na própria norma lida. Estudo citado só se estiver nas referências do capítulo.
 - Fato sem fonte lida sai do texto ou vira pendência. Nenhuma dose, limite ou referência inventados.
