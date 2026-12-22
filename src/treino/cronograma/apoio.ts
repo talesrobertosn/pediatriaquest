@@ -1,19 +1,10 @@
 import {carregarLivros} from "../../biblioteca/arquivos";
 import {useEffect,useState,type CSSProperties} from "react";
 import {diaCivil,diaDaSemana} from "../../util/dia";
-import {gravar,ler} from "../historico";
+import {ler} from "../historico";
 import {duracao} from "../ritmo";
 import type {Roteiro} from "../plano/painel";
 import type {Questao} from "../tipos";
-
-/** Preferências só desta tela. O plano em si continua em ped:ritmo:v1, no mesmo formato de sempre. */
-export const chavePainel="ped:cronograma:v1";
-export type Painel={inicio?:string;vista?:"semana"|"mes";tour?:boolean;leitura?:string};
-export function lerPainel():Painel{
-  const p=ler<Painel|null>(chavePainel,null);
-  return p && typeof p==="object" && !Array.isArray(p)?p:{};
-}
-export const gravarPainel=(p:Painel)=>gravar(chavePainel,p);
 
 const cores:Record<string,string>={
   "Infectologia":"#E0654F","Crescimento e nutrição":"#3DA35D","Respiratório":"#3B9BD9","Outros temas":"#8D7B68",
@@ -36,7 +27,12 @@ export function tempo(minutos:number){
   const m=Math.max(1,Math.round(minutos));
   return m<60?m+" min":Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):"");
 }
-export const minutosDe=(questoes:number)=>questoes*duracao;
+export const minutosDe=(questoes:number,porQuestao=duracao)=>questoes*porQuestao;
+/** "1 min e 30 s", "2 min", "45 s": o tempo por questão por extenso. */
+export function porQuestao(minutos:number){
+  const s=Math.round(minutos*60),m=Math.floor(s/60),r=s%60;
+  return [m?m+" min":"",r?r+" s":""].filter(Boolean).join(" e ");
+}
 
 /** Os assuntos mais frequentes de um tema dentro de uma lista de questões (sem os rótulos genéricos). */
 export function assuntosDe(ids:string[],porId:Map<string,Questao>,tema:string,n=3){
@@ -89,7 +85,7 @@ export function gerarIcs(p:Roteiro,hora:number,agora:number){
     // O horário vai em UTC (Brasília + 3h), que todo aplicativo de calendário entende sem tabela de fusos.
     const utc=String(hora+3).padStart(2,"0");
     linhas.push("BEGIN:VEVENT","UID:ped-"+data+"-"+h+"@pedquestoes.com.br","DTSTAMP:"+carimbo,
-      "DTSTART:"+data+"T"+utc+"0000Z","DURATION:PT"+Math.max(10,Math.ceil(minutosDe(n)))+"M",
+      "DTSTART:"+data+"T"+utc+"0000Z","DURATION:PT"+Math.max(10,Math.ceil(minutosDe(n,p.minutosQuestao)))+"M",
       "SUMMARY:Ped Questões: "+plural(n,"questão","questões"),
       "DESCRIPTION:"+juntar(temasDoDia(d.temas).slice(0,4).map(t=>t.nome)).replace(/,/g,"\\,")+". O plano se ajusta conforme você responde.",
       "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Hora de estudar","TRIGGER:PT0M","END:VALARM","END:VEVENT");

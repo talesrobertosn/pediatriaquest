@@ -62,7 +62,7 @@ test("tema parado, sessão do tema, assunto em risco e mini-simulado",()=>{
 });
 test("etapas até a prova, com e sem reta final",()=>{
   expect(etapas(normalizar({dataProva:"2027-01-20",retaFinal:7}),"2026-12-01","2026-12-21").map(e=>[e.id,e.de,e.ate]))
-    .toEqual([["novas","2026-12-01","2027-01-13"],["final","2027-01-13","2027-01-20"],["prova","2027-01-20","2027-01-21"]]);
+    .toEqual([["novas","2026-12-01","2027-01-13"],["modo","2027-01-13","2027-01-20"],["prova","2027-01-20","2027-01-21"]]);
   expect(etapas(normalizar({dataProva:"2027-01-20"}),"2026-12-21","2026-12-21").map(e=>e.id)).toEqual(["novas","prova"]);
   expect(etapas(normalizar({}),"2026-12-21","2026-12-21")).toEqual([]);
 });

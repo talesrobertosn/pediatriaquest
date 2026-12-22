@@ -1,15 +1,17 @@
+import type {Estado,Marca} from "./estado";
+import type {Abertura} from "../Cronograma";
 import selo from "../../arte/cronograma/mini-simulado.webp";
 import {useMemo,useState,type ReactNode} from "react";
 import {BookOpen,CalendarDays,ChartNoAxesColumn,ChevronDown,Clock3,History,Pencil,RotateCcw,Target} from "lucide-react";
 import {useTurma} from "../../componentes/Turma";
 import {calcularStreak} from "../../estado/streak";
-import {diaDaSemana,diasEntre,inicioDaChave,somarDias} from "../../util/dia";
+import {diaDaSemana,diasEntre,somarDias} from "../../util/dia";
 import {progresso,rodadas} from "../historico";
 import {FlashcardsDoDia} from "../../flashcards/DoDia";
-import {TAMANHO_MINI,assuntosEmRisco,constancia,diaDeMini,errosPendentes,etapas,fimDasNovas,historicoDosDias,idsDoTema,idsMiniSimulado,previsao,temasParados,temasParaMelhorar,type Roteiro} from "../plano/painel";
-import {duracao,type Plano} from "../ritmo";
+import {TAMANHO_MINI,assuntosEmRisco,constancia,sessaoPendente,type EstadoMini,errosPendentes,etapas,fimDasNovas,historicoDosDias,idsDoTema,previsao,temasParados,temasParaMelhorar,type Roteiro} from "../plano/painel";
+import type {Plano} from "../ritmo";
 import type {Dados,Modo,Questao} from "../tipos";
-import {SEM3,SEMANA,assuntosDe,corDoTema,curta,diaSemana,gerarIcs,juntar,lerLidos,longa,minutosDe,plural,porExtenso,resumosDoDia,temasDoDia,tempo,tinta,useResumos,type Painel} from "./apoio";
+import {SEM3,SEMANA,assuntosDe,corDoTema,curta,diaSemana,gerarIcs,juntar,lerLidos,longa,minutosDe,plural,porExtenso,resumosDoDia,temasDoDia,tempo,tinta,useResumos} from "./apoio";
 import {Calendario} from "./Calendario";
 import {CenaTopo} from "./Formulario";
 import {FaltaPorTema,GraficoAcerto,GraficoProgresso,GraficoRitmo,Resumo14} from "./Graficos";
@@ -22,9 +24,9 @@ const TAMANHO_REVANCHE=20,DIA_CURTO=10;
  * a estrada; Hoje (leitura e questões); o calendário; os erros; próximos dias, extras e previsão; os gráficos;
  * o desempenho por tema; como funciona; os ajustes. A conta é a do roteiro do Ped (plano/roteiro.ts e plano/painel.ts).
  */
-export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAjustar,aoMudar,aoAbandonar}:{
-  p:Roteiro;plano:Plano;questoes:Questao[];dados:Dados;agora:number;painel:Painel;aoPainel:(parte:Partial<Painel>)=>void;
-  iniciar:(ids:string[],modo:Modo)=>void;aoAjustar:()=>void;aoMudar:(parte:Partial<Plano>)=>void;aoAbandonar:()=>void
+export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoPainel,aoMarcar,abrir:iniciar,mini:statusMini,idsMini:mini,aoAjustar,aoMudar,aoAbandonar}:{
+  p:Roteiro;plano:Plano;questoes:Questao[];dados:Dados;agora:number;estado:Estado;aoPreferir:(parte:Pick<Estado,"vista"|"tour">)=>void;aoMarcar:(parte:Marca)=>void;mini:EstadoMini;idsMini:string[];
+  abrir:(ids:string[],modo:Modo,info:Abertura)=>void;aoAjustar:()=>void;aoMudar:(parte:Partial<Plano>)=>void;aoAbandonar:()=>void
 }){
   const {escuro}=useTurma();
   const hoje=p.hoje;
@@ -37,11 +39,10 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
   const const14=useMemo(()=>constancia(feitos,plano,hoje),[feitos,plano,hoje]);
   const parados=useMemo(()=>temasParados(questoes,dados,agora),[questoes,dados,agora]);
   const riscos=useMemo(()=>assuntosEmRisco(questoes,dados),[questoes,dados]);
-  const mini=useMemo(()=>idsMiniSimulado(questoes,dados),[questoes,dados]);
   const sequencia=useMemo(()=>calcularStreak(Object.fromEntries(dados.historico.map((t,i)=>[i,{q:t.data}])),agora),[dados,agora]);
   const resumos=useResumos();
   const lidos=useMemo(lerLidos,[agora]);
-  const lista=useMemo(()=>etapas(plano,inicio,hoje),[plano,inicio,hoje]);
+  const lista=useMemo(()=>etapas(plano,inicio,hoje,p.inicioPassada),[plano,inicio,hoje,p.inicioPassada]);
 
   const dia=p.dias[0];
   const treino=dia?[...dia.revisar,...dia.novas]:[];
@@ -53,29 +54,25 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
   const metaFeita=!!dia && !folgaHoje && treino.length===0 && p.usadas>0;
   const temasHoje=dia?temasDoDia(dia.temas):[];
   const principal=temasHoje[0]??null;
-  const capacidade=Math.floor(plano.minutos/duracao);
-  const comecoDeHoje=inicioDaChave(hoje);
-  // A sessão de treino aberta hoje que ficou pela metade (a de ontem não prende o botão do dia).
-  const pendente=useMemo(()=>{
-    const r=rodadas().find(r=>r.inicio>=comecoDeHoje && r.modo==="treino");
-    if(!r) return null;
-    const pos=progresso(r) as {fim:boolean;itens?:Record<string,{enviada?:boolean}>};
-    const feitas=r.ids.filter(id=>pos.itens?.[id]?.enviada).length;
-    return pos.fim || !feitas || feitas>=r.ids.length?null:{chave:r.chave,feitas,total:r.ids.length};
-  },[comecoDeHoje,dados]); // eslint-disable-line react-hooks/exhaustive-deps
+  const capacidade=p.capacidade;
+  const pendente=sessaoPendente(painel.sessoes,hoje,rodadas(),progresso);
   const proximo=p.dias.slice(1).find(d=>d.novas.length+d.revisar.length>0);
-  const miniFeitoHoje=useMemo(()=>rodadas().some(r=>r.modo==="simulado" && r.inicio>=comecoDeHoje && r.ids.length===TAMANHO_MINI),[comecoDeHoje,dados]); // eslint-disable-line react-hooks/exhaustive-deps
-  const miniHoje=diaDeMini(inicio,hoje) && mini.length>=TAMANHO_MINI && !folgaHoje;
+  const miniFeitoHoje=statusMini.estado==="concluido";
+  const miniHoje=dia?.mini && mini.length>=TAMANHO_MINI && !folgaHoje;
+  function abrirMini(){
+    if(statusMini.estado==="iniciado"&&statusMini.chave){location.hash="#/sessao/"+statusMini.chave;return}
+    iniciar(mini,"simulado",{tipo:"mini"});
+  }
 
   // O botão do dia.
   let botao:{rotulo:string;detalhe?:string;aoClicar?:()=>void;href?:string}|null=null;
   if(!semDias){
     if(pendente) botao={rotulo:`Continuar: faltam ${pendente.total-pendente.feitas}`,detalhe:`${pendente.feitas} de ${pendente.total} respondidas`,href:"#/sessao/"+pendente.chave};
-    else if(treino.length) botao={rotulo:p.usadas>0?`Continuar: faltam ${plural(treino.length,"questão","questões")}`:`Começar: ${plural(treino.length,"questão","questões")}`,detalhe:"cerca de "+tempo(minutosDe(treino.length)),aoClicar:()=>iniciar(treino,"treino")};
-    else if(miniHoje && !miniFeitoHoje) botao={rotulo:"Fazer o mini-simulado",detalhe:`${TAMANHO_MINI} questões, cerca de ${tempo(minutosDe(TAMANHO_MINI))}`,aoClicar:()=>iniciar(mini,"simulado")};
+    else if(treino.length) botao={rotulo:p.usadas>0?`Continuar: faltam ${plural(treino.length,"questão","questões")}`:`Começar: ${plural(treino.length,"questão","questões")}`,detalhe:"cerca de "+tempo(minutosDe(treino.length,p.minutosQuestao)),aoClicar:()=>iniciar(treino,"treino",{tipo:naRetaFinal?"final":"dia"})};
+    else if(miniHoje && !miniFeitoHoje) botao={rotulo:"Fazer o mini-simulado",detalhe:`${TAMANHO_MINI} questões, cerca de ${tempo(minutosDe(TAMANHO_MINI,p.minutosQuestao))}`,aoClicar:()=>abrirMini()};
     else if(proximo){
       const ids=[...proximo.revisar,...proximo.novas];
-      botao={rotulo:`Adiantar ${diaSemana(proximo.data)}: ${plural(ids.length,"questão","questões")}`,detalhe:"cerca de "+tempo(minutosDe(ids.length)),aoClicar:()=>iniciar(ids,"treino")};
+      botao={rotulo:`Adiantar ${diaSemana(proximo.data)}: ${plural(ids.length,"questão","questões")}`,detalhe:"cerca de "+tempo(minutosDe(ids.length,p.minutosQuestao)),aoClicar:()=>iniciar(ids,"treino",{tipo:"adiantar",alvo:proximo.data,reservar:true})};
     }
   }
   const Acao=(extra="")=>!botao?null:botao.href
@@ -93,7 +90,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
   const diaLeitura=treino.length?{temas:dia!.temas,total:treino.length,deHoje:true,data:hoje}
     :proximo?{temas:proximo.temas,total:proximo.novas.length+proximo.revisar.length,deHoje:false,data:proximo.data}:null;
   const leitura=useMemo(()=>diaLeitura?resumosDoDia(resumos,diaLeitura.temas,lidos):[],[resumos,diaLeitura?.data,lidos,p]); // eslint-disable-line react-hooks/exhaustive-deps
-  const leituraFeita=painel.leitura===hoje;
+  const leituraFeita=!!painel.marcas[hoje]?.leitura;
   const pose=folgaHoje?"folga":metaFeita||diaDaProva?"feito":"marca";
 
   return <div className="cg">
@@ -140,13 +137,13 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
               :resumos===null?<p className="cg-nota" aria-busy="true">Procurando os resumos deste dia…</p>
               :!leitura.length?<p className="cg-nota">Os temas {diaLeitura.deHoje?"de hoje":"desse dia"} ainda não têm resumo próprio. Veja a <a className="cg-link" href="#/resumos">Biblioteca</a>.</p>
               :<ListaResumos destaque itens={leitura} total={diaLeitura.total}/>}
-            {leitura.length>0 && <div className="cg-linha"><button type="button" className="cg-mini" aria-pressed={leituraFeita} onClick={()=>aoPainel({leitura:leituraFeita?undefined:hoje})}>{leituraFeita?"Leitura feita · desfazer":"Marcar leitura como feita"}</button>
+            {leitura.length>0 && <div className="cg-linha"><button type="button" className="cg-mini" aria-pressed={leituraFeita} onClick={()=>aoMarcar({leitura:!leituraFeita})}>{leituraFeita?"Leitura feita · desfazer":"Marcar leitura como feita"}</button>
               <span className="cg-nota">Servem para estudo, não para atendimento.</span></div>}
             <FlashcardsDoDia ids={treino} porId={porId}/>
           </div>
           <div className={"cg-passo cg-questoes"+(metaFeita?" cg-passo--feito":"")}>
             <h3><b>2</b>{folgaHoje?"Sem questões hoje":!treino.length?"Questões de hoje":naRetaFinal?`${plural(dia.revisar.length,"questão","questões")} para rever`:dia.revisar.length?`${dia.novas.length} novas + ${dia.revisar.length} para rever`:plural(dia.novas.length,"questão nova","questões novas")}
-              <small>{cargaHoje>0?`${p.usadas} de ${cargaHoje} feitas`+(treino.length?` · cerca de ${tempo(minutosDe(treino.length))}`:""):"nenhuma agendada"}</small></h3>
+              <small>{cargaHoje>0?`${p.usadas} de ${cargaHoje} feitas`+(treino.length?` · cerca de ${tempo(minutosDe(treino.length,p.minutosQuestao))}`:""):"nenhuma agendada"}</small></h3>
             {treino.length>0 && <ul className="cg-areas">{temasHoje.map(i=><li key={i.nome} style={tinta(i.nome)}><b>{i.n}</b><span><strong>{i.nome}</strong><small>{assuntosDe(treino,porId,i.nome).join(" · ")}</small></span></li>)}</ul>}
             <p className="cg-nota">{folgaHoje?"Dia de descanso: a meta foi espalhada pelos outros dias. Se quiser estudar, adiante o próximo dia."
               :metaFeita?(p.usadas>=capacidade?"O tempo de hoje foi preenchido.":"Meta concluída.")+" Se quiser, adiante questões dos próximos dias."
@@ -155,16 +152,16 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
               {miniHoje?` Hoje é dia de mini-simulado de ${TAMANHO_MINI} questões${miniFeitoHoje?" (feito)":""}.`:""}</p>
             <div className="cg-linha">
               {Acao("cg-ir--claro")}
-              {!pendente && treino.length>DIA_CURTO && <button type="button" className="cg-btn" onClick={()=>iniciar(treino.slice(0,DIA_CURTO),"treino")} title="Abre só as 10 primeiras de hoje. O resto continua no dia.">Pouco tempo? Só {DIA_CURTO}</button>}
-              {miniHoje && !miniFeitoHoje && treino.length>0 && <button type="button" className="cg-btn" onClick={()=>iniciar(mini,"simulado")}>Mini-simulado</button>}
+              {!pendente && treino.length>DIA_CURTO && <button type="button" className="cg-btn" onClick={()=>iniciar(treino.slice(0,DIA_CURTO),"treino",{tipo:"curto"})} title="Abre só as 10 primeiras de hoje. O resto continua no dia.">Pouco tempo? Só {DIA_CURTO}</button>}
+              {miniHoje && !miniFeitoHoje && treino.length>0 && <button type="button" className="cg-btn" onClick={()=>abrirMini()}>Mini-simulado</button>}
             </div>
           </div>
         </div>}
       </section>
 
       {/* 3. O calendário: a semana, com o mês a um toque */}
-      {!semDias && <Calendario p={p} plano={plano} feitos={feitos} inicio={inicio} porId={porId} resumos={resumos} lidos={lidos}
-        vistaSalva={painel.vista==="mes"?"mes":"semana"} aoMudarVista={vista=>aoPainel({vista})} botaoHoje={Acao("cg-ir--claro")} aoFazer={ids=>iniciar(ids,"treino")}/>}
+      {!semDias && <Calendario marcas={painel.marcas} opcoes={painel.opcoes} p={p} plano={plano} feitos={feitos} inicio={inicio} porId={porId} resumos={resumos} lidos={lidos}
+        vistaSalva={painel.vista==="mes"?"mes":"semana"} aoMudarVista={vista=>aoPainel({vista})} botaoHoje={Acao("cg-ir--claro")} aoFazer={(ids,alvo)=>iniciar(ids,"treino",{tipo:"adiantar",alvo,reservar:true})}/>}
 
       {/* 3b. Refaça o que errou */}
       <section className="cg-caixa cg-passo cg-passo--erros cg-erros-caixa" aria-label="Refaça o que errou">
@@ -172,9 +169,9 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
         {erros.pendentes.length>0 && <>
           <ul className="cg-erros">{erros.dias.slice(0,6).map(d=>{
             const rot=d.chave===hoje?"hoje":d.chave===ontem?"ontem":`${SEM3[diaDaSemana(d.chave)]} ${curta(d.chave)}`;
-            return <li key={d.chave}><button type="button" onClick={()=>iniciar(d.ids.slice(0,40),"treino")} aria-label={`Refazer ${plural(d.ids.length,"erro","erros")} de ${rot}`}><b>{d.ids.length}</b>{rot}</button></li>;
+            return <li key={d.chave}><button type="button" onClick={()=>iniciar(d.ids.slice(0,40),"treino",{tipo:"erros"})} aria-label={`Refazer ${plural(d.ids.length,"erro","erros")} de ${rot}`}><b>{d.ids.length}</b>{rot}</button></li>;
           })}</ul>
-          <div className="cg-linha"><button type="button" className="cg-btn cg-btn--forte" onClick={()=>iniciar(erros.pendentes.slice(0,TAMANHO_REVANCHE),"treino")}><RotateCcw size={15}/> Refazer {Math.min(TAMANHO_REVANCHE,erros.pendentes.length)}{erros.pendentes.length>TAMANHO_REVANCHE?` de ${erros.pendentes.length}`:""} erros</button><span className="cg-nota">Acertou, sai da fila.</span></div>
+          <div className="cg-linha"><button type="button" className="cg-btn cg-btn--forte" onClick={()=>iniciar(erros.pendentes.slice(0,TAMANHO_REVANCHE),"treino",{tipo:"erros"})}><RotateCcw size={15}/> Refazer {Math.min(TAMANHO_REVANCHE,erros.pendentes.length)}{erros.pendentes.length>TAMANHO_REVANCHE?` de ${erros.pendentes.length}`:""} erros</button><span className="cg-nota">Acertou, sai da fila.</span></div>
         </>}
       </section>
 
@@ -187,20 +184,20 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
             <span className="cg-proximos__dia"><b>{SEM3[diaDaSemana(d.data)]}</b>{curta(d.data)}</span>
             <span className="cg-proximos__faixa" aria-hidden="true">{nomes.map(i=><i key={i.nome} style={{flexGrow:i.n,background:corDoTema(i.nome)}}/>)}</span>
             <span className="cg-proximos__texto">{d.folga?"folga":!ids.length?(d.final?"reta final, sem revisão vencendo":"sem questões agendadas"):`${ids.length} · ${juntar(nomes.slice(0,2).map(i=>i.nome))}${nomes.length>2?` + ${nomes.length-2}`:""}`}</span>
-            {ids.length>0 && <button type="button" className="cg-mini" onClick={()=>iniciar(ids,"treino")} aria-label={`Fazer agora as questões de ${diaSemana(d.data)}`}>fazer</button>}
+            {ids.length>0 && <button type="button" className="cg-mini" onClick={()=>iniciar(ids,"treino",{tipo:"adiantar",alvo:d.data,reservar:true})} aria-label={`Fazer agora as questões de ${diaSemana(d.data)}`}>fazer</button>}
           </li>;
         })}</ol>
         {p.dias.length<2 && <p className="cg-nota">A prova é amanhã: não há outros dias no plano.</p>}
-        {!naRetaFinal && p.dias.slice(1).some(d=>d.novas.length) && <div className="cg-linha cg-linha--sep"><span className="cg-nota">Adiantar novas:</span>{[10,20,30].map(n=><button key={n} type="button" className="cg-mini" onClick={()=>iniciar(p.dias.slice(1).flatMap(d=>d.novas).slice(0,n),"treino")}>+{n}</button>)}<span className="cg-nota">saem dos próximos dias</span></div>}
+        {!naRetaFinal && p.dias.slice(1).some(d=>d.novas.length) && <div className="cg-linha cg-linha--sep"><span className="cg-nota">Adiantar novas:</span>{[10,20,30].map(n=><button key={n} type="button" className="cg-mini" onClick={()=>iniciar(p.dias.slice(1).flatMap(d=>d.novas).slice(0,n),"treino",{tipo:"extra",extra:n})}>+{n}</button>)}<span className="cg-nota">saem dos próximos dias</span></div>}
       </section>}
 
       <section className={"cg-caixa "+(semDias?"cg-col-6":"cg-col-4")} aria-label="Mais para hoje">
         <p className="cg-rotulo">Mais para hoje <small>fora da meta</small></p>
         <ul className="cg-extras">
-          <li><img className="cg-selo-mini" src={selo} alt="" width={22} height={22} decoding="async" loading="lazy"/><span><strong>Mini-simulado{miniFeitoHoje?" · feito":""}</strong><small>{mini.length>=TAMANHO_MINI?`${TAMANHO_MINI} questões já vistas, cronometradas, com os erros primeiro`:`abre com ${TAMANHO_MINI} questões respondidas (você tem ${mini.length})`}</small></span>{mini.length>=TAMANHO_MINI && <button type="button" className="cg-mini" onClick={()=>iniciar(mini,"simulado")}>fazer</button>}</li>
+          <li><img className="cg-selo-mini" src={selo} alt="" width={22} height={22} decoding="async" loading="lazy"/><span><strong>Mini-simulado{miniFeitoHoje?" · feito":""}</strong><small>{mini.length>=TAMANHO_MINI?`${TAMANHO_MINI} questões já vistas, cronometradas, com os erros primeiro`:`abre com ${TAMANHO_MINI} questões respondidas (você tem ${mini.length})`}</small></span>{mini.length>=TAMANHO_MINI && <button type="button" className="cg-mini" onClick={()=>abrirMini()}>fazer</button>}</li>
           <li><History size={16}/><span><strong>Prova inteira</strong><small>uma edição do TEP do começo ao fim</small></span><a className="cg-mini" href="#/treinar/provas">abrir</a></li>
           <li><RotateCcw size={16}/><span><strong>{dia?.revisar.length?plural(dia.revisar.length,"revisão na meta de hoje","revisões na meta de hoje"):"Revisões em dia"}</strong><small>a fila completa fica na página Revisão</small></span><a className="cg-mini" href="#/revisao">ver</a></li>
-          {parados.slice(0,2).map(e=><li key={e.nome}><Clock3 size={16}/><span><strong>{e.nome} está parado</strong><small>{e.dias} dias sem resposta · {plural(e.erros,"erro guardado","erros guardados")}</small></span><button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,e.nome),"treino")}>reativar</button></li>)}
+          {parados.slice(0,2).map(e=><li key={e.nome}><Clock3 size={16}/><span><strong>{e.nome} está parado</strong><small>{e.dias} dias sem resposta · {plural(e.erros,"erro guardado","erros guardados")}</small></span><button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,e.nome),"treino",{tipo:"tema"})}>reativar</button></li>)}
         </ul>
       </section>
 
@@ -225,7 +222,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
           <h2 className="cg-caixa__titulo" id="cg-g-acerto">Acerto por dia <small>últimos 14 dias · a linha tracejada é a sua média</small></h2>
           <GraficoAcerto feitos={feitos} hoje={hoje} media={media}/>
         </section>
-        <Resumo14 feitos={feitos} plano={plano} hoje={hoje}/>
+        <Resumo14 minutos={p.minutosQuestao} feitos={feitos} plano={plano} hoje={hoje}/>
         <section className="cg-caixa" aria-labelledby="cg-const-titulo">
           <h2 className="cg-caixa__titulo" id="cg-const-titulo">Constância <small>{const14.aderencia!==null?`${const14.aderencia}% dos dias de estudo cumpridos`:"os últimos 14 dias"}</small></h2>
           <ol className="cg-const">{const14.ultimos.map(d=>{
@@ -251,7 +248,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
               <span className="cg-trilho" aria-hidden="true"><i style={{width:a.acerto+"%"}}/>{media!==null && <u style={{left:media+"%"}}/>}</span>
               <b>{a.acerto}%</b><small>{a.diferenca?`${a.diferenca>0?"+":""}${a.diferenca} pts`:"na média"}</small></>:<small>menos de 3 respostas</small>}</span>
             <span role="cell" className="cg-tabela__vistas"><b>{a.cobertura}%</b></span>
-            <span role="cell"><button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,a.nome),"treino")} aria-label={`Treinar 15 questões de ${a.nome}`}>treinar 15</button></span>
+            <span role="cell"><button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,a.nome),"treino",{tipo:"tema"})} aria-label={`Treinar 15 questões de ${a.nome}`}>treinar 15</button></span>
           </div>)}
           <p className="cg-nota">O acerto usa a última resposta de cada questão do TEP. O traço em cada barra é a sua média. "Melhorar" são os temas 5 pontos ou mais abaixo dela. O cronograma já reforça esses temas sozinho.</p>
         </div>
@@ -262,7 +259,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
           {riscos.length?<ul className="cg-riscos">{riscos.slice(0,6).map(r=><li key={r.tema+r.assunto}>
             <span><strong>{r.assunto}</strong><small>{r.tema} · {r.vistas} respondidas</small></span>
             <b className="cg-riscos__pct">{r.acerto}%</b>
-            <button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,r.tema,15,r.assunto),"treino")} aria-label={`Treinar ${r.assunto}`}>treinar</button>
+            <button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,r.tema,15,r.assunto),"treino",{tipo:"tema"})} aria-label={`Treinar ${r.assunto}`}>treinar</button>
           </li>)}</ul>:<p className="cg-nota">Nenhum assunto abaixo de 65% com pelo menos 3 respostas. Continue.</p>}
           <p className="cg-nota cg-linha--sep">Os assuntos que mais aparecem nas provas estão em <a className="cg-link" href="#/temas">Temas que mais caem</a>.</p>
         </section>
@@ -297,7 +294,11 @@ function Estrada({etapas:lista,hoje,plano}:{etapas:ReturnType<typeof etapas>;hoj
   const mostrada=lista.find(t=>t.id===aberta)??lista[Math.max(0,atual)];
   const textos={
     novas:<>As revisões do dia entram primeiro e o tempo que sobra vai para questões novas do TEP, com prioridade para os temas em que você erra ou tem dúvida. O plano divide o que falta pelos dias de estudo até {plano.retaFinal?"a reta final":"a véspera"}.</>,
-    final:<>Os últimos {plano.retaFinal} dias antes da prova: sem questão nova. Cada dia traz só as revisões que vencem, com os erros primeiro.</>,
+    p1:<>Comece pelos assuntos prioritários do plano.</>,
+    p2:<>Continue os temas previstos e retome os erros recentes.</>,
+    p3:<>Complete as questões restantes antes da revisão.</>,
+    revisao:<>Retome as questões que ainda precisam de revisão.</>,
+    modo:<>Os últimos {Math.min(7,plano.retaFinal)} dias antes da prova: sem questão nova. Cada dia traz só as revisões que vencem, com os erros primeiro.</>,
     prova:<>No dia ({longa(prova)}) o cronograma não pede nada: só a prova. Depois dela você informa a próxima data quando quiser.</>
   };
   return <div className="cg-estrada">
@@ -318,7 +319,7 @@ function Previsao({p,plano,prev,naRetaFinal,semDias}:{p:Roteiro;plano:Plano;prev
   if(semDias) return <p className="cg-nota">Sem plano ativo: a previsão volta quando houver uma data de prova futura.</p>;
   if(naRetaFinal) return <p className="cg-nota">As questões novas terminaram: agora o plano é de revisão.</p>;
   if(p.pendentes===0) return <p className="cg-nota"><b>Você respondeu todas as questões do banco do plano.</b> Mantenha a revisão em dia.</p>;
-  if(prev.ritmo===null || !prev.termina) return <p className="cg-nota">Ainda sem questões novas nos últimos 7 dias para medir o seu ritmo. O plano pede <b>{plural(prev.precisa,"questão nova","questões novas")} por dia</b> (cerca de {tempo(minutosDe(Math.max(1,prev.precisa)))}){prev.limite?<> e a última questão nova entra em {curta(prev.limite)}</>:null}.</p>;
+  if(prev.ritmo===null || !prev.termina) return <p className="cg-nota">Ainda sem questões novas nos últimos 7 dias para medir o seu ritmo. O plano pede <b>{plural(prev.precisa,"questão nova","questões novas")} por dia</b> (cerca de {tempo(minutosDe(Math.max(1,prev.precisa),p.minutosQuestao))}){prev.limite?<> e a última questão nova entra em {curta(prev.limite)}</>:null}.</p>;
   const atrasa=(prev.folga??0)<0;
   const ritmo=String(prev.ritmo).replace(".",",");
   return <>
