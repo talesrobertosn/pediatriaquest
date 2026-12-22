@@ -1,0 +1,98 @@
+{
+ "37": {
+  "alerta": "O gabarito segue correto para a criança saudável (uma dose basta a partir dos 15 meses), mas o calendário em volta mudou. Hoje a vacina contra o *Haemophilus influenzae* tipo b (Hib) não é mais aplicada isolada na rotina: vem na pentavalente da rede pública, aos 2, 4 e 6 meses, e a SBP recomenda um reforço aos 15 meses (Tratado de Pediatria da SBP, 6ª ed., 2025). As outras vacinas do enunciado também mudaram: os reforços contra a poliomielite devem ser preferencialmente com a vacina inativada, e aos 15 meses a criança em dia recebe a tetra viral (segunda dose contra sarampo, caxumba e rubéola, com varicela), e não a primeira tríplice viral.",
+  "conceito": "Por que um lactente de 2 meses precisa de três doses da vacina contra o hemófilo, e uma criança de 15 meses que nunca foi vacinada resolve com uma só? A resposta está na idade em que a doença acontece e na idade em que o sistema imune aprende a responder.\n\n### A doença é do lactente\n\nO Hib era o principal agente das meningites bacterianas antes da vacina. A doença invasiva (meningite, sepse, epiglotite) atinge sobretudo a criança pequena; hoje, nos países que vacinam, cerca de metade dos casos restantes ocorre em lactentes jovens demais para terem completado a série primária (Nelson, 22ª ed.). Daí o esquema começar aos 2 meses, com três doses: o lactente jovem responde menos a cada dose e precisa da repetição.\n\n### Quanto mais velha a criança, menos doses\n\nCom o amadurecimento do sistema imune, a resposta a uma dose da vacina conjugada melhora. As tabelas de resgate refletem isso. A tabela de vacinação de atrasados reproduzida no Nelson (22ª ed., cap. 215) traz, para o Hib: nenhuma dose adicional é necessária se a primeira dose foi aplicada aos 15 meses ou mais. Se a primeira dose foi dada entre 12 e 14 meses, faz-se mais uma, 8 semanas depois, como dose final. Antes de 1 ano, o intervalo mínimo entre as doses é de 4 semanas.\n\n| Idade na primeira dose (criança saudável) | Esquema de resgate |\n|---|---|\n| Antes dos 12 meses | série primária, com intervalo mínimo de 4 semanas, e dose final depois de 1 ano |\n| 12 a 14 meses | duas doses, com 8 semanas de intervalo |\n| 15 meses ou mais (até 59 meses) | dose única |\n\nO Ministério da Saúde, quando introduziu a vacina em 1999, adotou regra ainda mais simples: dose única para quem tinha de 12 a 23 meses e não fora vacinado no primeiro ano.\n\n### No mesmo dia, sem medo\n\nA criança do enunciado vai receber três outras vacinas na mesma visita. Isso não é obstáculo: a administração simultânea das vacinas de rotina é segura e eficaz, e a resposta a uma vacina em geral não interfere na resposta às outras (Red Book 2024). Adiar a vacina contra o Hib seria apenas criar a chance de a criança não voltar.\n\n### Quando uma dose não basta\n\nA regra da dose única vale para a criança saudável. Nas imunodeprimidas, a resposta é pior e o esquema é reforçado: o Tratado indica, para a criança que vive com HIV, maior de 12 meses e nunca vacinada, duas doses com intervalo de 2 meses.\n\n> **Na prova:** Hib em criança saudável não vacinada, de 15 a 59 meses: dose única, no mesmo dia das outras vacinas.",
+  "correta": "**E: dose única de Hib no mesmo dia.** A partir dos 15 meses, uma dose da vacina conjugada completa o esquema da criança saudável nunca vacinada (Nelson, 22ª ed., cap. 215, tabela de vacinação de atrasados), e não há contraindicação a aplicá-la junto com as demais vacinas de rotina (Red Book 2024, Simultaneous Administration of Multiple Vaccines).",
+  "incorretas": {
+   "A": "**Duas doses, a primeira no mesmo dia e a segunda 60 dias após** seria o esquema de quem começou entre 12 e 14 meses, ou da criança imunodeprimida, como a que vive com HIV (Tratado, 6ª ed., seção 20, cap. 12). Aos 15 meses, na criança saudável, a segunda dose é desnecessária. É a distratora mais próxima do certo.",
+   "B": "**Três doses com intervalo de 60 dias** copia a série primária do lactente de 2 meses para uma criança que já responde bem a uma única dose. Seriam duas injeções a mais, sem ganho de proteção.",
+   "C": "**Duas doses com intervalo de 30 dias** erra o número de doses e ainda encurta o intervalo. Quatro semanas é o intervalo mínimo usado para acelerar a série antes de 1 ano de idade; depois de 1 ano, quando há segunda dose, o intervalo é de 8 semanas.",
+   "D": "**Dose única após 60 dias** acerta o número de doses e erra o momento. Não existe motivo para separar a vacina contra o Hib das outras; o adiamento só prolonga o período sem proteção e arrisca a perda do retorno."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), seção Recommended Immunization Schedule, tabela de vacinação de atrasados (Haemophilus influenzae type b)",
+    "pagina": "1600"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 240 (Haemophilus influenzae), seção Epidemiology",
+    "pagina": "1755"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Active Immunization, Simultaneous Administration of Multiple Vaccines",
+    "pagina": "63"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, Haemophilus influenzae Infections, Recommendations for Immunization",
+    "pagina": "407"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina Haemophilus influenzae tipo b, Vacina poliomielite e Vacina tríplice viral"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 12 (Aids), seção Vacinação"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "54": {
+  "alerta": "A lógica do gabarito é atual (resfriado, varicela já curada e corticoide por poucos dias não contraindicam vacinas inativadas; esquema atrasado continua de onde parou), mas o cartão do enunciado é de outro tempo. Pelo Tratado de Pediatria da SBP, 6ª ed. (2025), a quinta dose da tríplice bacteriana e da poliomielite é dada aos 4 anos, a hepatite B começa ao nascer, e toda criança deve ter duas doses de tríplice viral depois de 1 ano de idade. Um escolar com esse cartão, hoje, receberia também a segunda dose de tríplice viral, e a SBP prefere a tríplice acelular do tipo adulto (dTpa) à dupla (dT) nos reforços a partir dos 7 anos.",
+  "conceito": "O enunciado enfileira três falsos impedimentos (varicela há cinco semanas, resfriado há três dias, xarope com corticoide) e um cartão com atrasos. A tarefa é separar o que realmente contraindica vacina do que apenas assusta.\n\n### Primeiro: o que falta no cartão\n\n- **Difteria e tétano**: recebeu quatro doses de tríplice bacteriana (2, 4, 6 e 15 meses). Falta o reforço, e aos 7 anos e 6 meses o produto muda: a tríplice infantil vai até os 7 anos; acima disso usa-se a dupla adulto (dT) ou a tríplice acelular do tipo adulto (dTpa), como registra o Tratado de Pediatria da SBP, 6ª ed.\n- **Hepatite B**: recebeu só uma dose, aos 15 meses. O esquema é de três doses. A série continua: segunda dose agora, terceira agendada.\n\n### Segundo: a dose antiga de hepatite B ainda vale?\n\nVale. Uma interrupção na série não exige reiniciá-la nem acrescentar doses; a dose em atraso é dada na primeira oportunidade e o esquema segue (Red Book 2024). Os cinco anos de intervalo não anulam a primeira dose.\n\n### Terceiro: os três \"impedimentos\"\n\n| Situação | Contraindica? | Por quê |\n|---|---|---|\n| Resfriado comum, febre baixa | não | só doença aguda moderada ou grave adia vacina (Nelson, 22ª ed.) |\n| Varicela há cinco semanas | não | doença aguda já resolvida; não está entre as contraindicações lidas |\n| Corticoide em xarope por cinco dias | não | dose e tempo não imunossupressores; e as vacinas em questão são inativadas |\n\nO corticoide merece detalhe, porque é o item que mais confunde. O Tratado define como imunossupressora a prednisona em dose de 2 mg/kg/dia ou mais, ou 20 mg/dia ou mais, por mais de 14 dias; só nessa situação as vacinas de agentes vivos atenuados deixam de ser recomendadas. E mesmo nela as vacinas inativadas não são contraindicadas: podem apenas responder menos.\n\n### Quarto: vivas ou inativadas?\n\nA dT é feita de toxoides (toxinas inativadas) e a vacina contra a hepatite B é recombinante: nenhuma contém agente vivo. Mesmo que a criança estivesse imunossuprimida, as duas poderiam ser aplicadas. A cautela com corticoide existe para vacinas vivas, como a tríplice viral, a varicela e a poliomielite oral.\n\n> **Na prova:** corticoide só pesa se for dose alta (2 mg/kg/dia ou 20 mg/dia de prednisona) por 14 dias ou mais, e só para vacina viva.",
+  "correta": "**D: aplicar as vacinas dT e a segunda dose de anti-hepatite B, agendando a terceira dose, visto não haver no momento nenhuma contra-indicação.** Doença leve não adia vacina (Nelson, 22ª ed., cap. 215); corticoide por cinco dias não atinge o critério de imunossupressão, e vacinas inativadas não são contraindicadas nem em quem usa imunossupressor (Tratado de Pediatria da SBP, 6ª ed., seção 21, caps. 1 e 5). A série de hepatite B continua de onde parou (Red Book 2024, Lapsed Immunizations), e acima de 7 anos o reforço é com dT ou dTpa.",
+  "incorretas": {
+   "A": "**Aguardar pelo menos dois meses por causa da varicela e do corticoide** adia tudo sem base. Nenhuma das duas situações contraindica vacinas inativadas. O prazo lembra regras que existem para outras circunstâncias: o Nelson manda esperar pelo menos 1 mês para aplicar vacinas vivas depois de corticoide em dose alta por 14 dias ou mais, o que não é o caso.",
+   "B": "**dT, SABIN e anti-hepatite B somente três meses após o corticoide** repete o erro do adiamento e ainda inclui uma vacina que hoje não seria a escolha: o reforço contra a poliomielite deve ser preferencialmente com a vacina inativada (Tratado, 6ª ed., seção 21, cap. 1). Um xarope por cinco dias não cria intervalo de espera nem para vacina viva.",
+   "C": "**Aplicar dT e reiniciar o esquema de hepatite B** acerta a dT e erra ao descartar a dose de hepatite B aplicada aos 15 meses. É a distratora que pega quem acredita em \"prazo de validade\" de dose. Não há intervalo máximo que invalide a série: completa-se o que falta.",
+   "E": "**Quinta dose de DPT e SABIN uma semana após o corticoide, e segunda dose de hepatite B** tem três problemas. O adiamento de uma semana é desnecessário; aos 7 anos e 6 meses a tríplice infantil (DPT) já não é o produto indicado, substituída pela dT ou dTpa; e a frase se contradiz ao adiar duas vacinas e liberar a terceira no mesmo contexto."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), seção sobre drogas imunossupressoras e corticoide"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Imunossupressores e uso de vacinas, Vacina Hepatite B, Vacinas combinadas com o componente coqueluche e Vacina poliomielite"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), seções Vaccines Recommended in Special Situations e Precautions and Contraindications",
+    "pagina": "1608-1609"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Active Immunization, Lapsed Immunizations",
+    "pagina": "66"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8 (Drogas e Violência), cap. 3 (A violência na atualidade dentro e fora de casa), Anexo 3 (Profilaxia do tétano), esquema de vacinação por idade"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 2 (Vacinação do adolescente), seções Hepatites A e B e dTpa ou dT"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "38": {
+  "alerta": "A resposta continua valendo. Sobre a pólio, a transição citada na questão avançou: as três doses do esquema primário são feitas obrigatoriamente com a vacina inativada, e a SBP recomenda que os reforços também sejam, de preferência, com ela (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1). Sobre a tríplice bacteriana, o Tratado hoje recomenda preferir a vacina acelular sempre que possível, por ter menos eventos adversos e eficácia semelhante.",
+  "conceito": "A questão percorre quatro vacinas e pergunta, para cada uma, se o evento adverso e a conduta estão descritos corretamente. O que organiza a resposta é saber, de cada vacina, se ela é viva ou inativada e qual é o evento adverso que a caracteriza.\n\n| Vacina | Tipo | Evento adverso que marca | Conduta |\n|---|---|---|---|\n| BCG | Bactéria viva atenuada | Enfartamento de gânglio na axila do mesmo lado | Observar; some sozinho |\n| Tríplice bacteriana de células inteiras | Inativada | Febre, irritabilidade; síndrome hipotônica hiporresponsiva, convulsão febril, choro persistente | Notificar e seguir com a vacina acelular |\n| Febre amarela | Vírus vivo atenuado | Raros: doença neurológica e doença visceral pelo vírus vacinal | Contraindicada em gestantes, salvo alto risco |\n| Pólio oral | Vírus vivo atenuado | Paralisia pelo vírus vacinal | Trocar pela inativada |\n\n### BCG e o gânglio da axila\n\nDurante a evolução normal da lesão da BCG pode surgir um ou mais gânglios aumentados na axila ou acima e abaixo da clavícula, do mesmo lado da vacina. Isso ocorre em cerca de 10% dos vacinados, entre a terceira e a sexta semana. O gânglio é móvel, indolor, mede em geral até 3 cm e não se acompanha de sintomas gerais; fica por 2 a 3 meses e regride espontaneamente, sem tratamento (Tratado de Pediatria da SBP, 4ª ed., seção 14, cap. 25). A 6ª ed. cita o enfartamento e a supuração de gânglios entre os eventos possíveis e deixa a avaliação de lesões incomuns, e de eventual quimioprofilaxia, para a vigilância local.\n\n### Tríplice bacteriana e o episódio de \"moleza\"\n\nO componente coqueluche da vacina de células inteiras é o responsável pela maior parte das reações. Entre os eventos graves, o Tratado (6ª ed., seção 21, cap. 1) cita a síndrome hipotônica hiporresponsiva, a convulsão febril e o choro persistente. A 4ª ed. dá a frequência de 1 para cada 12.500 doses para o episódio hipotônico e para a convulsão febril, e a conduta: notificar e continuar o esquema com a vacina acelular.\n\n### Febre amarela na gestação\n\nA vacina é de vírus vivos atenuados (cepas 17D ou 17DD) cultivados em embrião de galinha. Vacinas vivas causam viremia e, pelo risco teórico para o feto, são em geral contraindicadas na gravidez. A febre amarela está na lista de contraindicações para gestantes, com uma ressalva: situações de alto risco de infecção, em que o médico pesa risco e benefício (Tratado, 6ª ed., seção 21, cap. 1 e cap. 4).\n\n### Por que a pólio oral está saindo\n\nO vírus da vacina oral pode recuperar a virulência ao se multiplicar no intestino e causar paralisia no vacinado, nos contatos ou surtos por vírus derivado da vacina. Por isso a Organização Mundial da Saúde recomenda trocá-la pela inativada (Tratado, 6ª ed., seção 21, cap. 1). Convulsão não faz parte dessa história.\n\n> **Na prova:** episódio hipotônico hiporresponsivo é da tríplice bacteriana de células inteiras. Gânglio frio da BCG não se trata. Febre amarela é vacina viva.",
+  "correta": "**B: a vacina DPT (difteria, pertussis e tétano) pode provocar a síndrome hipotônica-hiporresponsiva.** O Tratado de Pediatria da SBP (6ª ed., seção 21, cap. 1) lista a síndrome hipotônica hiporresponsiva, a convulsão febril e o choro persistente como eventos graves ligados ao componente pertussis da vacina. Depois de um evento desses, o esquema continua com a vacina acelular (Tratado, 4ª ed., seção 14, cap. 25), que tem risco reduzido de eventos adversos.",
+  "incorretas": {
+   "A": "**Isoniazida na presença de linfonodo axilar após a BCG** trata como doença o que é evolução normal. O gânglio axilar do lado da vacina aparece em cerca de 10% dos vacinados, é indolor, mede até 3 cm e regride sozinho em 2 a 3 meses, sem tratamento (Tratado, 4ª ed., seção 14, cap. 25). A alternativa ficaria discutível se falasse em gânglio que supura ou em lesão disseminada, situações que pedem avaliação especializada.",
+   "C": "**Febre amarela em gestantes por ser de vírus inativados** tem dois erros encadeados. A vacina é de vírus vivos atenuados, e é justamente por isso que consta entre as contraindicadas para gestantes; a exceção é o alto risco de infecção, avaliado pelo médico (Tratado, 6ª ed., seção 21, cap. 1). A alternativa só estaria certa se a justificativa fosse o risco epidemiológico, nunca o tipo de vacina.",
+   "D": "**VPO substituída pela VPI pelo risco de convulsão** acerta o fato e erra o motivo. A troca está em curso, mas a razão é o potencial de reversão da virulência do vírus vacinal, que causa paralisia associada à vacina e surtos por poliovírus derivado da vacina (Tratado, 6ª ed., seção 21, cap. 1). É a distratora mais traiçoeira porque metade da frase é verdadeira."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina BCG, Vacinas combinadas com o componente coqueluche, Vacina poliomielite e Vacina febre amarela"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 4 (Vacinação da gestante na prevenção do lactente), Vacinas contraindicadas para gestantes"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 14 (Infectologia), cap. 25 (Imunizações), vacina BCG (evolução da lesão vacinal) e vacina tríplice bacteriana",
+    "pagina": "1080-1083"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

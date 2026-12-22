@@ -1,0 +1,64 @@
+{
+ "10": {
+  "alerta": "A resposta continua valendo: corticoide inalatório não imunossuprime e não muda a vacinação. O calendário é que mudou desde 2009: a segunda dose contra sarampo, caxumba e rubéola hoje é aplicada aos 15 meses (tetra viral), e aos 4 anos a criança recebe o segundo reforço da tríplice bacteriana e da pólio, a segunda dose de varicela e o reforço da febre amarela (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1).",
+  "conceito": "Vacina de agente vivo atenuado só funciona porque o agente se multiplica um pouco no organismo de quem a recebe. Em quem tem as defesas íntegras, essa multiplicação é contida e gera imunidade. Em quem está imunossuprimido, pode sair do controle e causar doença pelo próprio agente vacinal. Daí a pergunta que o pediatra precisa responder antes de aplicar a tríplice viral em uma criança que usa corticoide: este corticoide, nesta dose e por esta via, imunossuprime?\n\n### O que conta como dose imunossupressora\n\nO Tratado de Pediatria da SBP (6ª ed., seção 21, cap. 5) dá o corte: prednisona em dose igual ou maior que 2 mg/kg/dia, ou igual ou maior que 20 mg/dia, por mais de 14 dias. Nessa situação as vacinas vivas atenuadas não são recomendadas, e a retomada depois de suspender o corticoide pede intervalo de 1 mês (a SBIm fala em 1 a 3 meses).\n\nO Red Book 2024 detalha o outro lado, o de quem pode ser vacinado normalmente:\n\n- corticoide sistêmico em dose baixa ou moderada (menos de 2 mg/kg/dia de prednisona, ou menos de 20 mg/dia em quem pesa 10 kg ou mais);\n- dose fisiológica de reposição;\n- uso tópico em área limitada, por aerossol, na conjuntiva ou por injeção intra-articular.\n\nPara essas vias locais, o texto diz que em geral não há imunossupressão que limite o uso de vacinas vivas.\n\n### E as vacinas inativadas?\n\nAqui a preocupação nem é segurança. Vacinas inativadas não se multiplicam; o máximo que a imunossupressão faz é reduzir a resposta. O Tratado (6ª ed., seção 21, cap. 1) resume: drogas imunossupressoras podem diminuir a eficácia das vacinas inativadas, mas não constituem contraindicação. A tríplice bacteriana é inativada.\n\n### Lendo o caso\n\nUma criança de 5 anos com asma usa corticoide inalatório há 30 dias. A via é o aerossol, a dose que chega à circulação é pequena, e ela não entra em nenhuma definição de imunossupressão. A asma, por si, também não é contraindicação a vacina alguma do calendário. Não há o que adiar, trocar ou suspender.\n\nA tentação da prova é o reflexo \"corticoide, logo vacina viva proibida\". O raciocínio correto passa por três perguntas: qual a via, qual a dose em equivalente de prednisona, e há quanto tempo.\n\n> **Na prova:** só o corticoide sistêmico em dose alta (prednisona 2 mg/kg/dia ou 20 mg/dia) por mais de 14 dias contraindica vacina viva. Inalatório, tópico e intra-articular não contam.",
+  "correta": "**B: aplicar a tríplice viral e a tríplice bacteriana sem nenhuma precaução adicional.** O corticoide por aerossol em geral não produz imunossupressão que limite o uso de vacinas vivas (Red Book 2024, capítulo Immunization and Other Considerations in Immunocompromised Children). A dose imunossupressora é a de prednisona igual ou maior que 2 mg/kg/dia ou 20 mg/dia por mais de 14 dias (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 5), situação que não é a desta criança. A tríplice bacteriana, inativada, não teria restrição nem em imunossuprimido.",
+  "incorretas": {
+   "A": "**Aplicar a tríplice viral e trocar a tríplice bacteriana pela acelular** cria uma troca sem motivo. A vacina acelular fica para quem teve evento adverso importante com a de células inteiras, como episódio hipotônico hiporresponsivo ou convulsão. Asma e corticoide inalatório não são indicação de vacina acelular.",
+   "C": "**Aplicar só a tríplice bacteriana e adiar a tríplice viral até o fim do corticoide** seria a conduta certa se o corticoide fosse sistêmico, em dose imunossupressora e por mais de 14 dias; nesse cenário a vacina viva espera pelo menos 1 mês depois da suspensão (Tratado, 6ª ed., seção 21, cap. 5, Tabela 3). Com corticoide inalatório, adiar é perder a oportunidade de vacinar.",
+   "D": "**Aplicar as duas e suspender o corticoide por 15 dias** soma dois erros. Não há razão vacinal para mexer no tratamento, e tirar o corticoide inalatório de uma criança com asma persistente expõe a criança a perder o controle da doença. Nenhuma fonte lida condiciona vacina à suspensão de corticoide inalatório.",
+   "E": "**Trocar pela acelular e adiar a tríplice viral** reúne os dois equívocos das alternativas anteriores: muda de vacina sem evento adverso prévio e adia uma vacina viva em criança que não está imunossuprimida."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), uso de corticoide e Tabela 3"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Imunossupressores e uso de vacinas"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "ed. 2024",
+    "capitulo": "Immunization and Other Considerations in Immunocompromised Children, seção Corticosteroids",
+    "pagina": "104"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "50": {
+  "alerta": "A resposta continua valendo, e hoje a indicação é mais ampla do que em 2009. O comentário oficial da época dizia que a vacina era recomendada pela SBP dos 6 meses aos 2 anos e, depois disso, só para grupos de risco. Hoje a SBP e a SBIm recomendam a vacina influenza para todos a partir dos 6 meses, e o Programa Nacional de Imunizações a oferece na campanha anual a crianças de 6 meses a 6 anos incompletos e a pessoas com comorbidades, entre outros grupos (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1).",
+  "conceito": "A questão junta duas regras da vacina influenza. A primeira é de esquema: quantas doses dar a cada criança. A segunda é de estratégia: quem vacinar quando o paciente de risco mora com outras pessoas.\n\n### Por que a vacina é anual\n\nA vacina influenza é subunitária, feita de fragmentos de vírus inativados. Os subtipos que circulam mudam, e a composição é atualizada todo ano conforme orientação da OMS (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1). Proteção de um ano não vale para o seguinte: daí a dose anual, por via intramuscular.\n\n### Quantas doses na primeira vez\n\nA regra do Tratado é direta: em menores de 9 anos, no primeiro ano em que a criança é vacinada, aplicam-se duas doses com 30 dias de intervalo; nos anos seguintes, dose única anual. A partir dos 9 anos, uma dose já basta desde a primeira vez. A idade mínima é 6 meses.\n\n| Morador da casa | Idade | Primeira vacinação | Anos seguintes |\n|---|---|---|---|\n| Lactente cardiopata | 6 meses | 2 doses, intervalo de 1 mês | 1 dose por ano |\n| Irmão | 6 anos | 2 doses, intervalo de 1 mês | 1 dose por ano |\n| Irmão | 10 anos | 1 dose | 1 dose por ano |\n\nO enunciado não informa vacinação prévia dos irmãos, e a resposta pressupõe que nenhum dos três foi vacinado antes.\n\n### Por que vacinar os irmãos\n\nCardiopatia congênita complexa é comorbidade que aumenta o risco de complicação da gripe, e a criança ainda vai passar por cirurgia. O lactente tem a idade mínima para a vacina, mas só estará protegido depois da segunda dose. Enquanto isso, e mesmo depois, quem traz o vírus para dentro de casa são os irmãos em idade escolar. O Tratado (6ª ed., seção 21, cap. 1, Vacinação dos contactantes) orienta que familiares mantenham em dia as vacinas recomendadas, e o capítulo de situações especiais (cap. 5) lista a influenza sazonal anual entre as vacinas dos conviventes de pacientes de risco. É a chamada estratégia casulo: proteger o vulnerável vacinando quem está em volta.\n\n> **Na prova:** influenza, primeira vez antes dos 9 anos, duas doses com 1 mês de intervalo. Depois, uma por ano. Paciente de risco em casa: vacinar todo mundo.",
+  "correta": "**B: o lactente e o irmão de seis anos com duas doses da vacina, uma agora e outra com intervalo de um mês, mantendo ambos com uma dose anual; para o irmão de 10 anos, uma dose agora e uma anual.** Menores de 9 anos recebem duas doses com 30 dias de intervalo no primeiro ano de vacinação e dose única nos anos seguintes (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1, Vacina Influenza). O lactente e o irmão de 6 anos estão abaixo desse corte; o de 10 anos, acima. Os três mantêm a dose anual porque a vacina muda a cada temporada.",
+  "incorretas": {
+   "A": "**Duas doses só para o lactente, dose anual para o de 6 anos e dose única agora para o de 10** erra duas vezes. O irmão de 6 anos também tem menos de 9 anos e precisa das duas doses na primeira vacinação. E o de 10 anos não fica protegido para sempre com uma dose: a vacina é refeita todo ano.",
+   "C": "**Duas doses só para o lactente e uma dose agora e anual para os dois irmãos** é a distratora mais próxima da correta. Acerta o lactente, acerta o irmão de 10 anos e acerta a manutenção anual, mas trata o irmão de 6 anos como se já tivesse 9. O corte das duas doses é a idade na primeira vacinação, não o fato de ser lactente.",
+   "D": "**Uma dose agora e anual para o lactente e só uma dose agora para os irmãos** falha no mais importante: deixa o paciente de risco com esquema incompleto, porque aos 6 meses a primeira vacinação exige duas doses. Além disso, abandona a revacinação anual dos irmãos.",
+   "E": "**Os três com uma dose agora e uma dose anual** ignora a regra das duas doses para quem é vacinado pela primeira vez antes dos 9 anos. Seria a conduta certa do segundo ano em diante, quando todos já tivessem sido vacinados na temporada anterior."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina Influenza e Vacinação dos contactantes"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), vacinação dos conviventes"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses), seção Prevention",
+    "pagina": "2025"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

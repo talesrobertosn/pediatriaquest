@@ -1,0 +1,97 @@
+{
+ "20": {
+  "alerta": "A resposta vale para o calendário do Ministério da Saúde de 2003. Hoje nenhuma das alternativas descreve a conduta completa: a tríplice bacteriana, a vacina contra hepatite B e a contra o hemófilo b são dadas juntas na pentavalente; as três primeiras doses contra a poliomielite são obrigatoriamente da vacina inativada injetável (VIP), não da oral; e um lactente de 10 meses receberia também a pneumocócica conjugada, a meningocócica C, a febre amarela (a partir dos 9 meses) e a influenza (a partir dos 6 meses). A vacina pneumocócica, que em 2003 tornava a alternativa A errada, entrou na rotina. Continua igual o ponto central: a tríplice viral é dada aos 12 meses, e a doença leve não adia vacina.",
+  "conceito": "Lactente de 10 meses que recebeu BCG e hepatite B na maternidade e depois sumiu do calendário. Vem por febre baixa e tosse, sem tiragem. A pergunta é o que aplicar hoje, e ela se responde em três passos.\n\n### Passo 1: o quadro permite vacinar?\n\nPermite. Infecção respiratória leve, com ou sem febre, não contraindica nenhuma vacina; adia-se apenas na doença moderada ou grave. Cada ida ao serviço de saúde, por qualquer motivo, é oportunidade de atualizar o esquema.\n\n### Passo 2: o que já foi feito continua valendo\n\nEsquema atrasado não se recomeça. A dose de hepatite B do nascimento conta, e a criança segue dali para a dose seguinte. As vacinas que nunca foram iniciadas (contra difteria, tétano e coqueluche, hemófilo b e poliomielite) começam agora, todas na mesma visita, porque a aplicação simultânea é segura e não reduz a resposta a cada uma.\n\n### Passo 3: o que ainda não tem idade para receber\n\nÉ aqui que a questão separa as alternativas. A vacina contra o sarampo, hoje dentro da tríplice viral (sarampo, caxumba e rubéola), é de vírus vivo atenuado e sofre interferência dos anticorpos que a mãe passou pela placenta: enquanto eles circulam, neutralizam o vírus vacinal. Por isso a primeira dose de rotina é aos 12 meses. O Nelson, 22ª ed., dá a medida do problema: a soroconversão é de 87% quando a dose é aplicada aos 9 meses, 95% aos 12 e 98% aos 15. Em surtos pode-se aplicar uma dose a partir dos 6 meses, a chamada \"dose zero\", que não substitui as duas doses dadas depois de 1 ano.\n\n### O mesmo lactente, ontem e hoje\n\n| Proteção | Calendário de 2003 | Tratado de Pediatria da SBP, 6ª ed. |\n|---|---|---|\n| Difteria, tétano, coqueluche, hepatite B, hemófilo b | três vacinas separadas | pentavalente |\n| Poliomielite | vacina oral | VIP nas três primeiras doses |\n| Pneumococo | fora da rotina | conjugada 10-valente aos 2 e 4 meses, reforço aos 12 |\n| Meningococo C | fora da rotina | conjugada aos 3 e 5 meses, reforço aos 12 |\n| Febre amarela e influenza | não constam nas alternativas | a partir de 9 e de 6 meses |\n| Sarampo | tríplice viral aos 12 meses | tríplice viral aos 12 e tetra viral aos 15 meses |\n\nA vacina contra o rotavírus não entra na atualização: a primeira dose tem idade limite de 3 meses e 15 dias.",
+  "correta": "**D: aplicar as vacinas anti-hepatite B, anti-hemófilos B, tríplice bacteriana e vacina oral anti-poliomielite.** Era o que o calendário de 2003 previa para um lactente de 10 meses com apenas BCG e uma dose de hepatite B: continuar a hepatite B e iniciar, na mesma visita, as vacinas contra hemófilo b, difteria, tétano e coqueluche e poliomielite. A tríplice viral fica para os 12 meses, quando a interferência dos anticorpos maternos é menor (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1; Nelson, 22ª ed., cap. 293).",
+  "incorretas": {
+   "A": "**Incluir a antipneumocócica e a anti-sarampo** errava em 2003 por dois motivos: a vacina pneumocócica não fazia parte do calendário do Ministério, que é o que o enunciado pede, e a vacina isolada contra o sarampo havia sido suspensa. Hoje a pneumocócica conjugada é de rotina e estaria indicada; a anti-sarampo aos 10 meses continua fora, salvo dose extra em surto.",
+   "B": "**Acrescentar a vacina anti-sarampo às quatro vacinas** repete o calendário anterior, que aplicava a vacina monovalente aos 9 meses. Segundo o comentário oficial da banca, essa vacina foi suspensa no país em 31 de dezembro de 2002, e a proteção contra o sarampo passou a ser feita pela tríplice viral aos 12 meses.",
+   "C": "**Acrescentar a tríplice viral às quatro vacinas** antecipa em dois meses uma vacina cuja primeira dose de rotina é aos 12 meses. Antes disso os anticorpos maternos reduzem a resposta, e a dose não conta para o esquema. Seria aceitável como dose extra em situação de surto de sarampo, a partir dos 6 meses.",
+   "E": "**Não aplicar nenhuma vacina neste momento** transforma febre baixa e tosse em contraindicação, o que elas não são. O adiamento só se justifica na doença moderada ou grave, e um lactente de 10 meses quase sem vacinas é exatamente quem não pode perder a oportunidade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacinas recomendadas para crianças e Quadro 2"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 293 (Measles), seção Vaccine",
+    "pagina": "1963"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), seção Precautions and Contraindications",
+    "pagina": "1609"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Active Immunization, seções Simultaneous Administration of Multiple Vaccines e Lapsed Immunizations",
+    "pagina": "63 e 66"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "57": {
+  "alerta": "O gabarito reflete a política de 2003, que vacinava contra influenza apenas crianças com doença de base. Isso mudou. A campanha anual do Programa Nacional de Imunizações hoje inclui todas as crianças de 6 meses a menos de 6 anos, sadias ou não, além dos portadores de comorbidades de qualquer idade; a Sociedade Brasileira de Pediatria e a Sociedade Brasileira de Imunizações recomendam a vacina para todos a partir dos 6 meses. Pela conduta atual, a alternativa que soma crianças sadias à lista completa de doenças de base (B) é a que mais se aproxima do recomendado. Para a prova de 2003, a resposta é C.",
+  "conceito": "A pergunta é de saúde pública: com um lote limitado de vacina contra a gripe, quem vacinar primeiro? Em 2003 a resposta era \"quem tem mais a perder com a doença\". Entender essa lista ajuda até hoje, porque ela continua sendo a dos grupos prioritários.\n\n### Quem complica com influenza\n\nA gripe é autolimitada na maioria das crianças, mas descompensa doenças crônicas e abre caminho para infecção bacteriana secundária. O Tratado de Pediatria da SBP, 6ª ed., lista os grupos para os quais o Ministério da Saúde distribui a vacina, entre eles:\n\n- doença pulmonar crônica, com a asma citada nominalmente;\n- cardiopatia crônica;\n- diabetes melito;\n- nefropatia crônica ou síndrome nefrótica;\n- hepatopatia crônica;\n- asplenia anatômica ou funcional;\n- imunossupressão congênita, por câncer, por tratamento ou por HIV;\n- doenças neurológicas crônicas incapacitantes;\n- usuários crônicos de ácido acetilsalicílico.\n\nDuas armadilhas saem daqui. Asma e diabetes fazem parte da lista, de modo que qualquer frase que as exclua está errada. E a criança imunossuprimida é prioridade, ainda que responda menos à vacina.\n\n### Por que o ácido acetilsalicílico entra na lista\n\nA síndrome de REYE é uma encefalopatia aguda com degeneração gordurosa do fígado, associada ao uso de ácido acetilsalicílico durante a influenza. Ficou rara depois que essa associação foi reconhecida. Crianças que precisam do medicamento por longos períodos, como na artrite idiopática juvenil e na doença de KAWASAKI, não podem simplesmente suspendê-lo; protegê-las da gripe é a forma de reduzir o risco.\n\n### O que mudou: a criança sadia entrou\n\nO mesmo capítulo do Tratado registra que menores de 2 anos têm morbidade por influenza semelhante à dos grupos de risco, com taxas elevadas de hospitalização, e que as crianças têm papel importante na propagação das epidemias. Esses dados sustentaram a ampliação: no Brasil, a vacinação prioritária passou a incluir as crianças a partir de 6 meses, e as sociedades científicas recomendam a vacinação universal.\n\n### A vacina em poucas linhas\n\nÉ inativada, aprovada a partir dos 6 meses e reformulada todos os anos. Menores de 9 anos que se vacinam pela primeira vez recebem duas doses com 30 dias de intervalo; depois, dose única anual, de preferência no outono, antes da circulação do vírus.",
+  "correta": "**C: portadoras de doenças crônicas pulmonares, cardiovasculares, metabólicas ou renais, com hemoglobinopatias, imunossuprimidas e em uso crônico de aspirina.** Em 2003 a vacina era dirigida a quem tinha maior risco de doença grave, e esta é a única alternativa que traz a lista sem crianças sadias e sem exclusões indevidas. O uso crônico de ácido acetilsalicílico entra pelo risco de síndrome de REYE durante a influenza (Tratado de Pediatria da SBP, 6ª ed., seção 20, cap. 11). Pela recomendação atual, as crianças sadias de 6 meses a menos de 6 anos também são vacinadas; ver o alerta.",
+  "incorretas": {
+   "A": "**Sadias e portadoras de doenças crônicas, exceto diabetes mellitus** tem dois problemas para 2003: inclui crianças sadias, que não eram população-alvo, e exclui o diabetes, que é doença metabólica crônica e consta nominalmente entre as indicações da vacina. A exclusão do diabetes continua errada hoje.",
+   "B": "**Sadias e portadoras de doenças crônicas, hemoglobinopatias, imunossuprimidas e em uso de aspirina** errava em 2003 apenas por incluir as crianças sadias, que a política da época não contemplava. É a alternativa que o tempo aproximou do certo: hoje a vacina é oferecida a todas as crianças de 6 meses a menos de 6 anos e recomendada pelas sociedades científicas a partir dos 6 meses para todos.",
+   "D": "**Sadias e portadoras de doenças crônicas, sem citar as imunossuprimidas** inclui as sadias, fora do alvo em 2003, e omite um grupo que nunca saiu da lista de prioridade: crianças com imunossupressão congênita, por câncer, por tratamento ou por HIV.",
+   "E": "**Portadoras de doenças crônicas pulmonares, exceto asma** exclui justamente a doença pulmonar crônica mais comum da infância, que o Tratado cita nominalmente entre as indicações, e ainda deixa de fora as crianças em uso crônico de ácido acetilsalicílico, que precisam da vacina pelo risco de síndrome de REYE."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza), seções Complicações, Vacina contra influenza e Recomendações para a imunização"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina Influenza"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, capítulo Influenza, seções Clinical Manifestations e Control Measures",
+    "pagina": "512 e 517"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "59": {
+  "alerta": "O raciocínio do gabarito (parar a vacina isolada aos 9 meses e dar a tríplice viral a partir dos 12 meses) é o do calendário atual. O que mudou foi a segunda dose: em 2003 ela era dada anos depois; hoje o Programa Nacional de Imunizações aplica a tríplice viral aos 12 meses e a tetra viral (com varicela) aos 15 meses. Em surtos de sarampo, usa-se ainda uma dose extra a partir dos 6 meses, que não conta para o esquema.",
+  "conceito": "A questão pede que se pense como quem desenha um calendário. A idade da primeira dose contra o sarampo sempre foi um acordo entre dois riscos, e o ponto de equilíbrio muda conforme a doença circula mais ou menos.\n\n### Os dois lados da balança\n\nDe um lado, a resposta à vacina. A vacina do sarampo é de vírus vivo atenuado e os anticorpos maternos, recebidos pela placenta, interferem nela. Quanto mais tarde a dose, melhor a resposta: o Nelson, 22ª ed., registra soroconversão de 87% aos 9 meses, 95% aos 12 meses e 98% aos 15 meses.\n\nDo outro lado, o risco de adoecer antes de ser vacinado. Onde o sarampo é endêmico, o lactente pode ser exposto logo que a proteção materna cai, e o sarampo no primeiro ano de vida é grave. Nesse cenário vale aceitar uma resposta pior em troca de proteção mais cedo: é por isso que o Brasil vacinava aos 9 meses.\n\n### O que muda quando a doença está sob controle\n\nCom a circulação do vírus interrompida, o risco de exposição no primeiro ano despenca e a balança pende para o outro lado: passa a compensar esperar os 12 meses e garantir uma resposta melhor. E, se a dose vai ser dada aos 12 meses, não há motivo para aplicar o sarampo sozinho: a tríplice viral protege também contra rubéola e caxumba com a mesma injeção.\n\n### Como ficou\n\nPelo Tratado de Pediatria da SBP, 6ª ed., a rotina é de duas doses depois de 1 ano de idade, a primeira aos 12 meses (tríplice viral) e a segunda aos 15 meses (tetra viral); com as duas, a eficácia contra sarampo e rubéola chega a 99%. A segunda dose serve sobretudo para alcançar quem não respondeu à primeira.\n\nA lógica da balança continua em uso. Em surto, ela volta a pender para a proteção precoce: aplica-se a \"dose zero\" a partir dos 6 meses, sabendo que a eficácia é menor pela interferência dos anticorpos maternos e que as duas doses de rotina terão de ser dadas depois. Depois de contato com um caso, a vacina aplicada em até 72 horas pode evitar a doença ou suas formas graves.\n\n> **Na prova:** doença endêmica, vacina mais cedo; doença controlada, vacina aos 12 meses e combinada.",
+  "correta": "**B: suspender a vacinação do sarampo aos nove meses e aplicar a tríplice viral a partir dos 12 meses.** Com o sarampo perto da eliminação, o risco de exposição no primeiro ano de vida deixa de justificar uma dose precoce de resposta inferior. Aos 12 meses a soroconversão é de cerca de 95%, contra 87% aos 9 meses (Nelson, 22ª ed., cap. 293), e a vacina combinada protege de uma vez contra sarampo, caxumba e rubéola. É o esquema que o Tratado de Pediatria da SBP, 6ª ed., descreve como rotina.",
+  "incorretas": {
+   "A": "**Suspender o sarampo aos nove meses e dar apenas as vacinas de rubéola e caxumba aos 12 meses** abandona a vacinação contra o sarampo no momento em que ela é mais necessária para manter a doença eliminada. Controle de doença imunoprevenível depende de cobertura alta e contínua; parar de vacinar traz a doença de volta.",
+   "C": "**Tríplice viral só a partir dos 18 meses** alonga sem necessidade o período em que a criança fica desprotegida. O ganho de resposta entre 12 e 15 meses é pequeno (de 95% para 98%), e nenhuma recomendação lida adia a primeira dose para depois dos 15 meses. Deixar o lactente suscetível dos 9 aos 18 meses favorece o acúmulo de suscetíveis.",
+   "D": "**Vacina isolada contra o sarampo aos 12 meses, mantendo o resto** acerta a idade e desperdiça a oportunidade. Se a dose é dada aos 12 meses, a tríplice viral oferece na mesma aplicação a proteção contra rubéola e caxumba; manter a vacina isolada obrigaria a uma segunda injeção para as outras duas doenças.",
+   "E": "**Sarampo aos 15 meses e tríplice viral a partir dos 18 meses** atrasa a primeira dose além do necessário e ainda separa em duas aplicações o que cabe em uma. Em país que acabou de sair da endemia, prolongar a suscetibilidade até os 15 meses é um risco sem contrapartida."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina tríplice viral"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 293 (Measles), seção Vaccine",
+    "pagina": "1963"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

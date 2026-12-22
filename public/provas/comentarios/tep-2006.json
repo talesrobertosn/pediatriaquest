@@ -1,0 +1,75 @@
+{
+ "22": {
+  "alerta": "A vacina pneumocócica conjugada 7-valente não é mais usada. Em 2006 ela existia apenas no Centro de Referência para Imunobiológicos Especiais (CRIE), para crianças de risco; hoje todo lactente recebe na rotina a conjugada 10-valente (2 e 4 meses, com reforço aos 12), e a vacina contra influenza é oferecida a todas as crianças de 6 meses a menos de 6 anos. O lactente com hepatopatia crônica continua sendo prioridade para as duas e deve ter também as vacinas contra hepatite A e hepatite B em dia. O raciocínio por idade mínima de cada vacina, que resolve a questão, não mudou.",
+  "conceito": "Cirrose hepática aos 11 meses. As cinco alternativas combinam quatro vacinas, e todas elas, em tese, interessam a um hepatopata crônico. O que separa a certa das erradas não é a doença: é a idade. Antes de pensar em indicação, vale perguntar qual vacina um lactente de 11 meses pode receber.\n\n### A idade mínima de cada uma\n\n| Vacina | Tipo | A partir de |\n|---|---|---|\n| Influenza | inativada | 6 meses |\n| Pneumocócica conjugada | açúcar da cápsula ligado a proteína | 2 meses |\n| Pneumocócica polissacarídica 23-valente | açúcar da cápsula puro | 2 anos |\n| Varicela | vírus vivo atenuado | 12 meses |\n\nA polissacarídica não serve antes dos 2 anos porque o açúcar puro não desperta resposta dependente do linfócito T nem memória imunológica; foi para contornar isso que surgiram as vacinas conjugadas. A varicela tem como idade mínima os 12 meses pela interferência dos anticorpos maternos: em surtos, a dose pode ser antecipada para os 9 meses, mas essa dose não é considerada imunogênica e não conta.\n\nAos 11 meses sobram, portanto, influenza e pneumocócica conjugada. Qualquer alternativa que contenha a 23-valente ou a varicela está eliminada.\n\n### Por que o hepatopata precisa delas\n\nA doença hepática crônica aparece na lista do Nelson, 22ª ed., de condições que aumentam o risco de infecção pneumocócica invasiva, ao lado das doenças crônicas do coração, do pulmão e do rim e do diabetes. No Tratado de Pediatria da SBP, 6ª ed., a \"hepatopatia crônica de qualquer etiologia\" está entre as indicações de vacina contra influenza, e as hepatopatias crônicas figuram entre as doenças associadas a maior suscetibilidade a infecções graves.\n\n### O que este lactente receberá depois\n\nA proteção não termina na consulta dos 11 meses. Ao completar 12 meses ele poderá receber a vacina contra varicela. A partir dos 2 anos, a criança de risco para doença pneumocócica invasiva recebe a polissacarídica 23-valente em sequência à conjugada, o chamado esquema sequencial. E toda criança com doença hepática crônica deve ser vacinada contra hepatite A e hepatite B, porque uma hepatite viral aguda sobre um fígado já doente tende a ser grave.\n\n> **Na prova:** criança de risco com menos de 2 anos: pneumocócica conjugada, nunca a 23-valente. Varicela só a partir dos 12 meses.",
+  "correta": "**D: antiinfluenza e antipneumocócica 7-valente.** São as duas únicas vacinas da lista que um lactente de 11 meses pode receber: a influenza é aprovada a partir dos 6 meses e a pneumocócica conjugada, a partir dos 2 meses. A hepatopatia crônica é condição de risco tanto para doença pneumocócica invasiva (Nelson, 22ª ed., cap. 228, Tabela 228.1) quanto para influenza grave (Tratado de Pediatria da SBP, 6ª ed., seção 20, cap. 11). A conjugada da época era a 7-valente; hoje seria a 10-valente da rotina ou outra de espectro maior.",
+  "incorretas": {
+   "A": "**Antiinfluenza e antivaricela** acerta a primeira e erra a segunda pela idade. A vacina contra varicela é aplicada a partir dos 12 meses; a criança tem 11. A alternativa também deixa o lactente sem proteção contra o pneumococo. Um mês depois, a varicela passaria a estar indicada.",
+   "B": "**Antipneumocócica 7-valente e antivaricela** traz a vacina pneumocócica correta para a idade, mas a acompanha de uma vacina que ainda não pode ser dada e esquece a influenza, indicada no hepatopata crônico desde os 6 meses.",
+   "C": "**Antipneumocócica 23-valente e antivaricela** reúne as duas vacinas que a idade proíbe: a polissacarídica só é usada a partir dos 2 anos, e a varicela, a partir dos 12 meses. Seria uma combinação possível para a mesma criança aos 2 anos, depois da conjugada.",
+   "E": "**Antiinfluenza e antipneumocócica 23-valente** é a distratora que mais confunde, porque a 23-valente é a vacina pneumocócica lembrada para \"doente crônico\". Vale para o maior de 2 anos. No lactente, o polissacarídeo puro não produz resposta confiável, e a proteção tem de vir da vacina conjugada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacinas pneumocócicas e Vacina Influenza"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), seção Vacinação de crianças e adolescentes com doenças crônicas"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza), seção Recomendações para a imunização"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 4 (Infecções pelo vírus herpes simples tipos 1 e 2 e vírus varicela zóster), seção de profilaxia da varicela"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 228 (Streptococcus pneumoniae), Tabela 228.1 e seção Prevention",
+    "pagina": "1702 e 1704"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Immunization in Children With Chronic Diseases",
+    "pagina": "110 e 111"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "23": {
+  "alerta": "A vacina 7-valente foi substituída. O Programa Nacional de Imunizações usa hoje a conjugada 10-valente, que acrescentou aos sete sorotipos originais exatamente os que faltavam no Brasil (1 e 5), além do 7F. Estão licenciadas ainda a 13-valente e a 15-valente, que a Sociedade Brasileira de Pediatria recomenda sempre que possível pelo espectro maior. A afirmação do gabarito descreve o cenário de 2006 e explica por que a 7-valente nunca entrou na rotina brasileira; como retrato da vacina em uso hoje, ela não vale mais.",
+  "conceito": "A questão é sobre uma vacina que já saiu de cena, mas o conceito que ela cobra é permanente: vacina pneumocócica protege contra os sorotipos que contém, e uma vacina desenhada para a epidemiologia de um país pode ficar curta em outro.\n\n### Sorotipo é a identidade da cápsula\n\nO *Streptococcus pneumoniae* é envolvido por uma cápsula de polissacarídeo, e é contra ela que os anticorpos protetores são dirigidos. Existem dezenas de cápsulas diferentes, os sorotipos. Cada vacina traz o açúcar de alguns deles, ligado a uma proteína carreadora no caso das conjugadas, e a indicação é sempre a prevenção das infecções causadas pelos sorotipos incluídos.\n\n### A 7-valente foi feita sob medida para os Estados Unidos\n\nSegundo o Nelson, 22ª ed., antes de 2000 os sorotipos 4, 6B, 9V, 14, 18C, 19F e 23F causavam a maior parte das infecções pneumocócicas invasivas da infância nos Estados Unidos. A vacina 7-valente reuniu exatamente esses sete e, no ensaio clínico, reduziu em até 97% a doença invasiva por sorotipos vacinais.\n\nNo Brasil a lista era outra: os sorotipos 1 e 5, ausentes da vacina, estavam entre os mais frequentes. A cobertura caía para pouco mais de 60% dos casos de doença invasiva, segundo o dado usado pela banca.\n\n### A prova está na vacina que veio depois\n\n| Vacina conjugada | Sorotipos |\n|---|---|\n| 7-valente | 4, 6B, 9V, 14, 18C, 19F, 23F |\n| 10-valente | os sete anteriores mais 1, 5 e 7F |\n| 13-valente | os dez anteriores mais 3, 6A e 19A |\n| 15-valente | os treze anteriores mais 22F e 33F |\n\nSe houvesse proteção cruzada entre os sorotipos da 7-valente e o 1 e o 5, não teria sido necessário acrescentá-los como antígenos próprios na geração seguinte. A história das vacinas mostra o mesmo por outro ângulo: depois da 7-valente, cresceu a doença por sorotipos não incluídos, sobretudo o 19A, fenômeno chamado de substituição de sorotipos.\n\n### Segurança\n\nAs vacinas pneumocócicas são consideradas muito seguras. A maioria dos eventos é local (dor, inchaço, vermelhidão); os sistêmicos mais comuns são febre, irritabilidade, perda de apetite e choro, e costumam resolver em 3 a 5 dias. Evento grave não faz parte do perfil esperado.\n\n> **Na prova:** a 7-valente não tinha os sorotipos 1 e 5; a 10-valente do calendário brasileiro tem.",
+  "correta": "**B: a vacina protege parcialmente, deixando de fora dois tipos da bactéria, que estão entre os três mais comuns no Brasil.** A 7-valente contém os sorotipos 4, 6B, 9V, 14, 18C, 19F e 23F (Nelson, 22ª ed., cap. 228) e não inclui o 1 e o 5, frequentes no Brasil em 2006. A composição da 10-valente adotada depois pelo Programa Nacional de Imunizações, que acrescenta 1, 5 e 7F, confirma a lacuna (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1, Tabela 2).",
+  "incorretas": {
+   "A": "**Contém os principais sorotipos do Brasil e protege mais de 80% dos casos** descreve o desempenho da vacina no país para o qual ela foi desenhada. Nos Estados Unidos os sete sorotipos respondiam pela maior parte da doença invasiva; no Brasil, sem o 1 e o 5, a cobertura ficava bem abaixo disso.",
+   "C": "**Imunidade cruzada com os sorotipos mais prevalentes no Brasil** tenta salvar a cobertura por outro caminho. A proteção das vacinas pneumocócicas é dirigida aos sorotipos incluídos, e a necessidade de incorporar o 1 e o 5 à vacina seguinte mostra que os sete originais não protegiam contra eles.",
+   "D": "**Cobertura acima de 80% e eventos adversos graves** erra duas vezes: superestima a cobertura no Brasil e atribui à vacina um risco que ela não tem. As vacinas pneumocócicas conjugadas são muito seguras, com eventos em geral locais e autolimitados.",
+   "E": "**Proteção parcial, mas com eventos adversos graves** começa igual à resposta certa e se perde no final. A parte sobre os dois sorotipos ausentes é verdadeira; a associação com eventos adversos graves, não. É a alternativa para quem lê só a primeira metade da frase."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacinas pneumocócicas e Tabela 2"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 228 (Streptococcus pneumoniae), seções Epidemiology e Prevention",
+    "pagina": "1701 a 1704"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

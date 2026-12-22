@@ -1,0 +1,137 @@
+{
+ "3": {
+  "conceito": "O enunciado reúne três informações que decidem tudo: a criança usa corticoide em dose alta, perdeu o cartão e não tem cicatriz de BCG. A pergunta de fundo é uma só: quais vacinas um imunossuprimido por medicamento pode receber, e quando.\n\n### Vacina viva e vacina inativada não correm o mesmo risco\n\nVacina atenuada (ou viva) contém o germe vivo, enfraquecido, que precisa se multiplicar no organismo para gerar proteção. Em quem tem a defesa deprimida, essa multiplicação pode sair do controle e causar doença pelo próprio agente vacinal. Vacina inativada não tem germe capaz de se multiplicar: o pior que pode acontecer é a resposta ser fraca.\n\nDaí a regra do Tratado de Pediatria da SBP (6ª ed., seção 21, cap. 5): as inativadas podem ser aplicadas a qualquer tempo, com efeito prejudicado na fase de maior imunossupressão (o ideal é aplicá-las 15 dias antes do início do tratamento); as vivas atenuadas são contraindicadas na vigência da imunossupressão e devem ser feitas 30 dias antes do início dela.\n\n### Quando o corticoide passa a ser imunossupressor\n\nO mesmo capítulo dá o corte: prednisona em dose igual ou maior que 2 mg/kg/dia, ou igual ou maior que 20 mg/dia, por mais de 14 dias. Abaixo disso o corticoide não impede vacina viva. A criança da questão está acima do corte.\n\n### Quanto tempo esperar depois de parar\n\nA retomada das vacinas atenuadas depende da classe do medicamento (Tratado, 6ª ed., seção 21, cap. 5, Tabela 3):\n\n| Droga em dose imunossupressora | Intervalo até a vacina atenuada |\n|---|---|\n| Corticoide | 1 mês (a SBIm recomenda 1 a 3 meses) |\n| Sulfassalazina e hidroxicloroquina | nenhum |\n| Micofenolato, azatioprina, ciclofosfamida, ciclosporina, tacrolimo, 6-mercaptopurina | 3 meses |\n| Biológicos anticitocinas e inibidores da coestimulação do linfócito T | 3 meses |\n| Biológicos depletores de linfócitos B | 6 meses |\n\n### Separando as vacinas do caso\n\n- **Vivas atenuadas**: BCG (bacilo vivo), tríplice viral e tetraviral (sarampo, caxumba, rubéola e, na tetra, varicela), febre amarela, rotavírus e pólio oral. Ficam para depois.\n- **Inativadas**: tríplice bacteriana (difteria, tétano e coqueluche), hepatites A e B, pólio inativada, pneumocócicas, meningocócicas, influenza, HPV. Podem ser feitas durante o tratamento.\n\n### E a BCG, sem cicatriz?\n\nDois motivos a afastam. Primeiro, é vacina viva. Segundo, mesmo sem imunossupressão: o Tratado (6ª ed., seção 21, cap. 1) indica a BCG para menores de 5 anos comprovadamente não vacinados e informa que não se repete mais a dose em quem não fez cicatriz. Ausência de cicatriz, sozinha, não prova falta de vacina.\n\n> **Na prova:** prednisona a partir de 2 mg/kg/dia ou 20 mg/dia por mais de 14 dias: nenhuma vacina viva até 1 mês depois de suspender. Inativada pode sempre.",
+  "correta": "**D: não aplicar tetraviral e febre amarela até interromper o tratamento por pelo menos um mês.** As duas são vacinas de vírus vivos atenuados. O corticoide em dose igual ou maior que 2 mg/kg/dia por mais de 14 dias é imunossupressor, as atenuadas não são recomendadas durante o uso, e o intervalo entre a suspensão do corticoide e a vacina atenuada é de 1 mês (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 5, texto e Tabela 3). O próprio capítulo da vacina febre amarela lista entre as contraindicações a imunodeficiência por tratamento com drogas imunossupressoras (seção 21, cap. 1).",
+  "incorretas": {
+   "A": "**Aplicar BCG pelo risco maior de tuberculose** inverte o raciocínio. O risco maior de infecção é justamente a razão para não dar bacilo vivo a um imunossuprimido. Além disso, aos 7 anos a criança está fora da faixa de indicação (menores de 5 anos comprovadamente não vacinados) e a falta de cicatriz não é mais motivo para revacinar (Tratado, 6ª ed., seção 21, cap. 1, Vacina BCG).",
+   "B": "**Tríplice bacteriana e tríplice viral a qualquer momento** junta uma vacina que pode com uma que não pode. A tríplice bacteriana é inativada e está liberada durante o tratamento, ainda que com resposta menor. A tríplice viral é de vírus vivos e fica contraindicada enquanto durar a dose imunossupressora. Esta é a distratora que pega quem decorou \"corticoide contraindica vacina\" sem separar viva de inativada. Seria verdadeira se o corticoide estivesse abaixo do corte de dose ou de tempo.",
+   "C": "**Aplicar todas, pois essa dose não contraindica** erra o corte. A dose do enunciado, acima de 2 mg/kg/dia, é exatamente a que o Tratado define como imunossupressora quando mantida por mais de 14 dias. A frase valeria para corticoide em dose baixa, por poucos dias, inalatório ou tópico; essa parte não foi lida no Tratado e está nas pendências."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), seção Vacinação de crianças e adolescentes em uso de drogas imunossupressoras e Tabela 3"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Imunossupressores e uso de vacinas, Vacina BCG e Vacina febre amarela"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "15": {
+  "alerta": "Dois pontos mudaram desde 2018. Primeiro, o cenário: a questão parte de um mapa de 2017 em que o Rio Grande do Norte era área sem recomendação de vacina febre amarela; no calendário que o Tratado de Pediatria da SBP (6ª ed., 2025) reproduz, a vacina é de rotina a partir dos 9 meses, com reforço aos 4 anos, e essa criança de 15 meses já teria a primeira dose. Segundo, a regra: o Tratado mantém o intervalo de 30 dias entre febre amarela e tríplice ou tetraviral nos menores de 2 anos, mas acrescenta que, em situação de risco epidemiológico, as duas podem ser aplicadas no mesmo dia ou com qualquer intervalo. O gabarito da banca (adiar a tetraviral) segue a orientação da época e continua sendo a conduta padrão quando dá para esperar.",
+  "conceito": "A criança tem 15 meses, mora em área que em 2018 não vacinava contra febre amarela e se muda em 20 dias para o Pantanal, área de vacinação permanente. Ela precisa, na mesma visita, das vacinas dos 15 meses e da febre amarela. O problema é que duas delas não devem ir juntas.\n\n### A regra geral dos intervalos entre vacinas\n\nO Tratado de Pediatria da SBP (6ª ed., seção 21, cap. 1, Tabela 1) resume assim:\n\n| Combinação | Intervalo mínimo |\n|---|---|\n| Inativada com inativada | nenhum |\n| Inativada com atenuada (injetável ou oral) | nenhum |\n| Atenuada injetável com atenuada oral | nenhum |\n| Atenuada injetável com atenuada injetável | no mesmo dia, ou então 4 semanas entre elas |\n\n\"Mesmo dia\" é até 24 horas. A lógica da última linha: a resposta do organismo ao primeiro vírus vivo atrapalha a multiplicação do segundo se ele chegar poucos dias depois.\n\n### A exceção que a questão cobra\n\nA mesma tabela traz uma exceção: em menores de 2 anos, na primeira dose de tríplice viral e de febre amarela, as duas não devem ser aplicadas nem no mesmo dia, porque uma interfere na resposta imune da outra. O intervalo é de 4 semanas (30 dias). O capítulo estende a regra à tetraviral, que é a tríplice viral somada à varicela. A partir dos 2 anos a restrição acaba.\n\n### Por que a febre amarela vem primeiro\n\nOs anticorpos protetores aparecem entre o 7º e o 10º dia depois da vacina; por isso ela deve ser aplicada pelo menos 10 dias antes de entrar na área de risco (Tratado, 6ª ed., seção 21, cap. 1; seção 20, cap. 8). A família viaja em 20 dias: dá tempo de vacinar hoje e chegar protegida. Se a febre amarela esperasse os 30 dias depois da tetraviral, a criança chegaria ao Pantanal sem proteção contra uma doença grave. A tetraviral pode esperar um mês sem prejuízo, porque a criança já recebeu a tríplice viral aos 12 meses.\n\n### O que sobra para o mesmo dia\n\nTudo o que não é vírus vivo injetável: as inativadas (tríplice bacteriana, meningocócica C) e a pólio, seja a oral atenuada, seja a inativada. Nenhuma delas exige intervalo em relação à febre amarela.\n\n> **Na prova:** menor de 2 anos, primeira dose de febre amarela e de tríplice ou tetraviral: nunca no mesmo dia, 30 dias entre elas. Viagem para área de risco: febre amarela primeiro, pelo menos 10 dias antes.",
+  "correta": "**A: tetra viral.** É a única da lista que não deve ser aplicada hoje. Em menores de 2 anos, a vacina febre amarela não deve ser dada simultaneamente com a tríplice viral nem com a tetraviral; respeita-se intervalo mínimo de 30 dias (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1, Tabela 1 e seção Vacina febre amarela). Como a mudança para área de risco é em 20 dias e a vacina precisa de pelo menos 10 dias para proteger, a febre amarela tem prioridade e a tetraviral fica agendada para 30 dias depois.",
+  "incorretas": {
+   "B": "**Poliomielite** pode ser aplicada no mesmo dia. Se for a oral (atenuada oral), a tabela de intervalos não exige nada em relação a uma atenuada injetável como a febre amarela; se for a inativada, menos ainda. Em 2018 o reforço dos 15 meses era feito com a vacina oral; o Tratado atual recomenda preferir a inativada também nos reforços.",
+   "C": "**Meningocócica C** é vacina conjugada, inativada, e convive com qualquer outra no mesmo dia. Só ficaria de fora se a criança já tivesse recebido o reforço: o Tratado informa que o PNI aplica a meningocócica C aos 3 e 5 meses, com reforço aos 12 meses. A banca a listou entre as vacinas dos 15 meses, e a questão só pede a que não pode ser feita junto.",
+   "D": "**Tríplice bacteriana (DPT)** é inativada (toxoides de difteria e tétano e componente coqueluche) e o primeiro reforço cai justamente aos 15 meses (esquema de 2, 4 e 6 meses, com reforços aos 15 meses e aos 4 anos). Não há intervalo a respeitar com a febre amarela."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), Tabela 1 (Recomendações de intervalo entre diferentes vacinas) e seção Vacina febre amarela"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacinas combinadas com o componente coqueluche, Vacina poliomielite e Quadro 2 (Calendário de vacinação)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 8 (Febre amarela), seção de prevenção"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "23": {
+  "conceito": "Diante de uma mordedura de cão, o pronto-socorro responde a três perguntas em ordem: como limpar a ferida, se há risco de raiva e se há risco de tétano. A questão testa as três, e a resposta sai de quatro dados do enunciado: cão conhecido, cão vacinado, ferida superficial no abdome, vacinas da criança em dia.\n\n### A ferida: lavar muito\n\nO primeiro passo da profilaxia da raiva é lavar bem o ferimento. O vírus da raiva tem envelope, e água com sabão basta para inativá-lo; o que mais importa é o volume abundante. Antisséptico à base de iodo pode ser acrescentado quando disponível. Evita-se o fechamento primário da ferida (Nelson, 22ª ed., cap. 320).\n\n### A raiva: tudo depende do animal\n\nA decisão de vacinar não depende só do tamanho da mordida. Depende de que animal mordeu e se ele pode ser observado.\n\nEm cães, gatos e furões, os sinais de raiva aparecem sempre poucos dias depois de o animal começar a eliminar o vírus. Por isso 10 dias de observação bastam para afastar a possibilidade de que ele estivesse transmitindo no dia da mordida. O Red Book (2024) registra que nenhum caso de raiva humana nos Estados Unidos foi atribuído a cão, gato ou furão que permaneceu saudável durante os 10 dias de confinamento.\n\n| Situação do cão, gato ou furão | Conduta com a vítima |\n|---|---|\n| Saudável e disponível para 10 dias de observação | profilaxia só se o animal desenvolver sinais de raiva |\n| Raivoso ou suspeito | vacina e imunoglobulina imediatas |\n| Desconhecido, fugiu | consultar a vigilância em saúde |\n\nSe o animal adoecer durante a observação, começa-se na hora vacina e imunoglobulina. Na maioria das vezes a profilaxia pode aguardar o resultado da observação (Nelson, cap. 320; Red Book 2024, Tabela 3.53).\n\n### O tétano: contar doses e anos\n\nMordedura entra na lista de ferimentos de alto risco para tétano do Tratado de Pediatria da SBP (6ª ed., seção 8, cap. 3, Anexo 3). Mesmo assim, quem tem três doses ou mais, com a última há menos de 5 anos, não precisa de vacina nem de soro. O menino recebeu o reforço aos 5 anos e tem 7: última dose há 2 anos.\n\n### Juntando\n\nCão conhecido, saudável, observável: nada de vacina antirrábica agora. Esquema antitetânico em dia: nada de toxoide. Resta lavar e observar o animal por 10 dias, orientando a família a voltar imediatamente se o cão adoecer, morrer ou sumir.\n\n> **Na prova:** cão ou gato sadio e observável: observar 10 dias. Sinal de raiva, morte ou sumiço do animal no período: iniciar a profilaxia.",
+  "correta": "**A: observar o animal por dez dias pós exposição.** O cão é conhecido, está saudável e pode ser observado. Em cães, gatos e furões, 10 dias de observação são suficientes para afastar raiva, e a profilaxia só é indicada se o animal desenvolver sinais da doença (Nelson, 22ª ed., cap. 320, seção Postexposure Prophylaxis e Fig. 320.1; Red Book 2024, Rabies, Tabela 3.53). A banca justificou pela classificação brasileira: ferimento superficial, único, em tronco, é acidente leve, e com cão observável a conduta é acompanhar o animal por 10 dias.",
+  "incorretas": {
+   "B": "**Imunoglobulina antirrábica e toxoide tetânico** erra duas vezes. A imunoglobulina antirrábica entra junto com a vacina quando o animal é raivoso ou suspeito, o que não é o caso. E o toxoide tetânico não tem indicação: com esquema completo e última dose há 2 anos, o quadro do Tratado (6ª ed., seção 8, cap. 3, Anexo 3) não indica vacina nem soro, mesmo em mordedura. Seria conduta a discutir em criança com menos de três doses de antitetânica mordida por animal suspeito.",
+   "C": "**Esquema de cinco doses de vacina antirrábica** é a profilaxia completa, reservada a quando o animal é raivoso, suspeito, morre ou desaparece. Era o número de doses do esquema brasileiro em 2018, citado pela banca; o Nelson descreve hoje quatro doses, nos dias 0, 3, 7 e 14. Aqui o cão está disponível e sadio: vacinar de saída é tratar quem ainda não tem indicação.",
+   "D": "**Observar o animal e administrar a 1ª dose de vacina** é a distratora perigosa, porque parece o caminho prudente. Começar a vacina enquanto se observa o cão só faz sentido quando a exposição é de maior risco; nesta mordida superficial no abdome, com cão sadio e observável, a profilaxia pode esperar o resultado da observação (Nelson, 22ª ed., cap. 320). A banca separa os casos pela gravidade e pelo local do ferimento: mãos, polpas digitais e planta dos pés ficam fora do grupo dos acidentes leves."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 320 (Rabies), seção Postexposure Prophylaxis e Fig. 320.1",
+    "pagina": "2083-2084"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Rabies, seção Exposure Risk and Decisions to Administer Prophylaxis e Tabela 3.53",
+    "pagina": "703-704"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8 (Drogas e Violência), cap. 3 (A violência na atualidade dentro e fora de casa), Anexo 3 (Profilaxia do tétano)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "33": {
+  "alerta": "A resposta sobre o calendário da SBP continua valendo: meninos e meninas a partir dos 9 anos. O que mudou foi o calendário público, que aparece nas alternativas erradas. Em 2018 o PNI vacinava meninas de 9 a 14 anos e meninos de 11 a 14 anos, com duas doses. Segundo o Tratado de Pediatria da SBP (6ª ed., 2025), desde 2022 o PNI recomenda a vacina para ambos os sexos de 9 a 14 anos, e em abril de 2024 passou a adotar dose única nessa faixa, com resgate em dose única para adolescentes de 15 a 19 anos nunca vacinados. Imunodeprimidos seguem com três doses.",
+  "conceito": "A pergunta parece de decoreba, mas esconde a diferença que mais cai em vacinas: o que a sociedade científica recomenda e o que o programa público oferece. São calendários diferentes, e a banca pergunta por um deles citando o outro nas alternativas erradas.\n\n### Por que vacinar cedo\n\nO papilomavírus humano (HPV) é uma das principais infecções sexualmente transmissíveis entre adolescentes. Além de causar cerca de 70% dos cânceres de colo do útero, está ligado a câncer de pênis, vulva, vagina, canal anal e orofaringe. A vacina previne a infecção, não a trata; por isso rende mais quando aplicada antes do início da vida sexual. Há um segundo motivo: a resposta imune é melhor nos mais novos, tanto que antes dos 15 anos menos doses bastam (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1 e cap. 2).\n\n### Por que meninos também\n\nO homem adoece (verrugas genitais, câncer de pênis, de ânus e de orofaringe, este cinco vezes mais prevalente no sexo masculino) e transmite. Vacinar só meninas deixa metade da cadeia de transmissão sem proteção.\n\n### As vacinas\n\n- **Quadrivalente (HPV4)**: tipos 6 e 11, de baixo risco, responsáveis por cerca de 90% das verrugas genitais, e 16 e 18, oncogênicos. É a da rede pública.\n- **Nonavalente (HPV9)**: acrescenta os tipos 31, 33, 45, 52 e 58 e amplia a proteção contra câncer. Disponível na rede privada; é a preferida pela SBP sempre que possível.\n\n### Quem e quantas doses\n\n| | SBP | PNI em 2018 | PNI no Tratado de 2025 |\n|---|---|---|---|\n| Quem | meninos e meninas a partir dos 9 anos | meninas de 9 a 14 anos; meninos de 11 a 14 anos | ambos os sexos, de 9 a 14 anos |\n| Doses | duas, com 6 meses de intervalo, de 9 a 14 anos; três (0, 1 a 2 e 6 meses) a partir dos 15 anos | duas, com 6 meses de intervalo | dose única (desde abril de 2024) |\n\nImunocomprometidos (pessoas vivendo com HIV, transplantados, pacientes oncológicos) recebem sempre três doses, e têm a vacina nos CRIE (Centros de Referência para Imunobiológicos Especiais) em faixa etária ampliada.\n\nNão há intervalo máximo entre as doses: esquema atrasado se completa, não se reinicia.\n\n> **Na prova:** leia de quem é o calendário. SBP: os dois sexos, a partir dos 9 anos. As faixas com limite superior de idade são do programa público.",
+  "correta": "**D: meninos e meninas a partir de nove anos de idade.** O calendário de vacinação da SBP reproduzido no Tratado (6ª ed., seção 21, cap. 1, Quadro 2) traz a vacina HPV para \"meninos e meninas a partir dos 9 anos de idade\", e o texto do capítulo recomenda vacinar o mais precocemente possível. O limite inferior é a idade mínima de licenciamento da vacina; o calendário da sociedade não impõe o teto de 14 anos, que é da oferta pública.",
+  "incorretas": {
+   "A": "**Meninas de 9 a 14 anos** era a faixa das meninas no PNI em 2018, não a recomendação da SBP. A frase deixa os meninos de fora e cria um teto de idade que a SBP não adota. Estaria certa se a pergunta fosse \"quem o programa público vacinou a partir de 2014\".",
+   "B": "**Meninas a partir de nove anos** acerta a idade de início e a ausência de teto, mas exclui os meninos. A SBP recomenda a vacina para os dois sexos, porque o homem também adoece pelo HPV e participa da transmissão.",
+   "C": "**Meninos e meninas de 11 a 14 anos** mistura a faixa etária que o PNI usava em 2018 só para os meninos com os dois sexos. Começar aos 11 atrasa dois anos em relação à idade a partir da qual a vacina já pode ser feita, e o teto de 14 é da rede pública."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina HPV e Quadro 2 (Calendário de vacinação)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 2 (Vacinação do adolescente), seção sobre a vacina HPV"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 36 (Ginecologia), cap. 9 (Vacina contra o papilomavírus humano: visão do ginecologista)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "34": {
+  "alerta": "O enunciado afirma que o Brasil é região livre da circulação do vírus do sarampo. Isso deixou de ser verdade logo depois da prova: o Tratado de Pediatria da SBP (6ª ed., 2025) registra que a cobertura vacinal baixa e desigual permitiu a reintrodução do sarampo no país em 2018, com 9.325 casos confirmados naquele ano e 20.901 em 2019, e que o Brasil está hoje classificado pela OPAS como \"pendente de verificação\": interrompeu a transmissão endêmica, mas ainda não foi verificado de novo como livre da doença. A resposta da questão (primeira dose aos 12 meses) não mudou.",
+  "conceito": "A vacina contra o sarampo vem dentro da tríplice viral (sarampo, caxumba e rubéola) ou da tetraviral (as três e mais a varicela). Todas são de vírus vivos atenuados, aplicadas por via subcutânea. A pergunta é sobre a idade da primeira dose, e a resposta só faz sentido quando se entende o que acontece antes do primeiro aniversário.\n\n### Por que só aos 12 meses\n\nO lactente nasce com anticorpos contra o sarampo recebidos da mãe pela placenta. Enquanto eles circulam, neutralizam o vírus vacinal antes que ele se multiplique, e a vacina \"não pega\". O Tratado de Pediatria da SBP (6ª ed., seção 21, cap. 1) diz que a eficácia fica diminuída por interferência de anticorpos maternos quando a dose é aplicada antes de 1 ano. Com duas doses aplicadas depois de 1 ano de idade, a eficácia contra sarampo e rubéola chega a 99%.\n\n### O esquema\n\n- **PNI**: primeira dose aos 12 meses com a tríplice viral; segunda aos 15 meses com a tetraviral.\n- **SBP e SBIm**: duas doses, aos 12 e aos 15 meses, com a tetraviral ou com tríplice viral e varicela em injeções separadas.\n- Crianças maiores, adolescentes e adultos até 29 anos sem vacina: duas doses de tríplice viral, com intervalo mínimo de 30 dias. Dos 30 aos 59 anos: dose única. Profissional de saúde: duas doses em qualquer idade.\n\n### A dose \"zero\"\n\nEm surto de sarampo, pode-se aplicar uma dose adicional a partir dos 6 meses. Ela protege menos, justamente pelos anticorpos maternos, e por isso é adicional: a criança continua precisando das doses dos 12 e dos 15 meses. É essa dose que confunde quem lembra de \"sarampo aos 6 ou 9 meses\" em época de surto.\n\n### Depois do contato\n\nQuem não está imunizado e teve contato com um caso pode receber a vacina até 72 horas depois da exposição, para tentar evitar a doença ou as formas graves (vacinação de bloqueio).\n\n### O que esperar e quem não pode\n\nOs eventos sistêmicos são tardios, de 5 a 12 dias depois da aplicação: febre em 5 a 15% e exantema passageiro em cerca de 2%. A vacina é contraindicada em gestantes, imunocomprometidos e em quem teve anafilaxia a dose anterior, à gelatina ou à neomicina. Alergia a ovo não contraindica.\n\n> **Na prova:** sarampo no calendário de rotina é aos 12 e aos 15 meses. Dose aos 6 meses só em surto, e não conta para o esquema.",
+  "correta": "**A: 12.** O PNI aplica a primeira dose aos 12 meses com a tríplice viral, e a SBP e a SBIm recomendam duas doses aos 12 e aos 15 meses (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1, seção Vacina tríplice viral e Quadro 2). Antes dessa idade os anticorpos maternos reduzem a eficácia, e o esquema que protege em 99% é o de duas doses depois de 1 ano.",
+  "incorretas": {
+   "B": "**15 meses** é a idade da segunda dose, feita com a tetraviral no PNI. Quem responde 15 troca a ordem das doses. Esperar até os 15 meses para começar deixaria a criança três meses a mais sem proteção, justamente num cenário de reintrodução do vírus como o descrito no enunciado.",
+   "C": "**9 meses** é a idade da primeira dose de outra vacina de vírus vivo do calendário, a da febre amarela, o que explica a confusão. Para o sarampo, uma dose antes dos 12 meses só entra em surto, como dose adicional a partir dos 6 meses, e não substitui a dose dos 12 meses.",
+   "D": "**7 meses** não corresponde a nenhuma dose do calendário de rotina. Nessa idade os anticorpos maternos ainda atrapalham a resposta; a única situação em que um lactente de 7 meses recebe a vacina é o surto, com a dose \"zero\", que continua exigindo as duas doses depois de 1 ano."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina tríplice viral e Quadro 2 (Calendário de vacinação)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 2 (Vacinação do adolescente), seção Tríplice viral (sarampo, caxumba, rubéola)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

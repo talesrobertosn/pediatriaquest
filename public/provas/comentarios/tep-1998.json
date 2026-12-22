@@ -1,0 +1,143 @@
+{
+ "24": {
+  "alerta": "A resposta da banca continua certa, mas o cenário mudou em três pontos. Primeiro, a prova falava da DPT de células inteiras; hoje o Tratado de Pediatria da SBP, 6ª ed. (2025), informa que as vacinas acelulares têm menos eventos adversos e eficácia semelhante, e devem ser preferidas sempre que possível. Segundo, o comentário oficial da época propunha antitérmico profilático logo depois da vacina; o Tratado atual diz que o uso rotineiro de analgésico ou antitérmico profilático não é recomendado. Terceiro, a regra atual separa bem as situações: doença neurológica estável ou convulsão já controlada não impede a vacina; o que contraindica o componente coqueluche é encefalopatia sem outra causa nos 7 dias seguintes a uma dose anterior.",
+  "conceito": "A mãe tem medo de que a vacina provoque uma nova convulsão. A pergunta de fundo é: uma crise convulsiva única, no período neonatal, é motivo para deixar um lactente de 2 meses sem proteção contra a coqueluche?\n\n### O que a doença faz nessa idade\n\nA coqueluche é causada pela *Bordetella pertussis* e é mais perigosa justamente em quem ainda não foi vacinado. O Tratado de Pediatria da SBP, 6ª ed., descreve que nos menores de 1 ano, e sobretudo nos menores de 6 meses, os acessos de tosse podem vir com cianose (pele arroxeada por falta de oxigênio), apneia (parada da respiração) e convulsão, com mais complicações, mais internações e maior letalidade. Ou seja: a própria doença que a vacina evita causa convulsão, e em frequência e gravidade muito maiores.\n\n### O que a vacina pode fazer\n\nO componente coqueluche é o mais reatogênico da tríplice bacteriana: febre, irritabilidade, sonolência e reação local são comuns. Eventos mais sérios, como convulsão febril, choro persistente e o episódio hipotônico-hiporresponsivo (a criança fica mole e pouco reativa por algum tempo), podem ocorrer, mas são incomuns. O Red Book 2024 acrescenta dois dados que acalmam a família: a convulsão depois de vacina costuma ser febril e de evolução benigna, e não há evidência de que convulsão febril cause lesão cerebral permanente, epilepsia ou piora de doença neurológica de base.\n\n### Quando adiar e quando contraindicar\n\n| Situação | Conduta com o componente coqueluche |\n|---|---|\n| Doença neurológica estável, inclusive convulsões bem controladas | vacinar |\n| História pessoal ou familiar de convulsão | vacinar e orientar a família |\n| Doença neurológica em evolução, ainda sem diagnóstico | adiar até estabilizar |\n| Encefalopatia sem outra causa até 7 dias depois de dose anterior | contraindicado |\n\nO motivo de adiar na doença em evolução não é risco comprovado da vacina: é evitar que a piora natural do quadro seja atribuída à injeção.\n\n### O que dizer à mãe\n\nA criança do enunciado teve um episódio único, já resolvido. Não há doença em evolução nem reação a dose anterior. A conversa honesta é comparar riscos: o da vacina é pequeno e passageiro; o da coqueluche, do tétano e da difteria num lactente desprotegido é grave.\n\n> **Na prova:** história de convulsão não contraindica a tríplice bacteriana. Contraindica encefalopatia em até 7 dias depois de dose anterior.",
+  "correta": "**D: argumentaria com a mãe que, qualquer das doenças preveníveis pela vacina traria um risco maior para a criança do que a possibilidade de crises convulsivas.** É a única conduta que mantém a criança protegida e respeita a mãe. A coqueluche no menor de 6 meses cursa com apneia, cianose e convulsão, com maior letalidade (Tratado de Pediatria da SBP, 6ª ed., seção 20, cap. 14). A vacina deve ser dada a crianças com condição neurológica estável e à maioria das que têm história de convulsão (Red Book 2024, Immunization in Children With a Personal or Family History of Seizures).",
+  "incorretas": {
+   "A": "**Pedir relatório e, se foi meningite neonatal, adiar a vacina** troca a decisão por burocracia. Uma meningite já tratada, sem doença em evolução, é condição neurológica estável, e condição estável recebe a vacina (Red Book 2024). O adiamento só se justifica em distúrbio neurológico ainda em evolução, o que o enunciado não descreve. Enquanto se espera o relatório, o lactente atravessa desprotegido a idade de maior letalidade da coqueluche.",
+   "B": "**Comunicar o fato por escrito à Secretaria de Saúde** não resolve nada. O que se notifica à Secretaria de Saúde local é o evento adverso supostamente atribuível à vacinação (Tratado, 6ª ed., seção 21, cap. 1), e aqui não houve vacina nem evento. A decisão de vacinar é do pediatra, na consulta.",
+   "C": "**Prescrever barbitúrico por 1 semana para reduzir o risco de convulsão** medica uma criança sem indicação. Nenhuma das fontes lidas propõe anticonvulsivante para acompanhar vacina, e hoje nem o antitérmico profilático de rotina é recomendado (Tratado, 6ª ed., seção 21, cap. 1, Profilaxia da febre ou dor). Seria expor o lactente ao efeito sedativo de um remédio para evitar um evento incomum e benigno.",
+   "E": "**Vacinar com a dupla (DT), porque o risco vem do componente pertussis** é a distratora perigosa: parece prudente e tira da criança exatamente a proteção de que ela mais precisa aos 2 meses. A troca por vacina sem coqueluche só cabe quando há contraindicação verdadeira ao componente, que é a encefalopatia nos 7 dias seguintes a uma dose anterior (Red Book 2024, Pertussis). Esta criança nunca recebeu a vacina."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Profilaxia da febre ou dor, Contraindicações, precauções e eventos adversos e Vacinas combinadas com o componente coqueluche"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 14 (Coqueluche), seções Epidemiologia e Quadro clínico"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Immunization in Children With a Personal or Family History of Seizures",
+    "pagina": "110"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, Pertussis (Whooping Cough), Contraindications and Precautions to DTaP Immunization",
+    "pagina": "664"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "25": {
+  "alerta": "A regra cobrada continua valendo: prematuro é vacinado pela idade cronológica. O que mudou foram as vacinas. O comentário oficial de 1998 cita a DPT de células inteiras e a vacina oral contra a poliomielite; hoje o Tratado de Pediatria da SBP, 6ª ed. (2025), recomenda para o prematuro, de preferência, vacinas acelulares contra a coqueluche, e as três primeiras doses contra a poliomielite são sempre com a vacina inativada. O mesmo capítulo registra as exceções à regra: a BCG (só com peso de 2.000 g ou mais) e o reforço do esquema de hepatite B em quem nasceu com menos de 2.000 g ou de 33 semanas.",
+  "conceito": "O raciocínio que derruba quase todas as dúvidas sobre vacina de prematuro é simples: o que amadurece a resposta às vacinas é o tempo de vida fora do útero, e não o tempo que faltou de gestação.\n\n### Idade cronológica, e não idade corrigida\n\nIdade cronológica é a contada a partir do dia do nascimento. Idade corrigida (ou pós-concepcional) desconta as semanas de prematuridade; serve para avaliar crescimento e desenvolvimento, mas não para o calendário vacinal. O Tratado de Pediatria da SBP, 6ª ed., é direto: com exceção da BCG, o calendário do recém-nascido pré-termo segue a idade cronológica. O Nelson (22ª ed.) e o Red Book 2024 dizem o mesmo, para o prematuro clinicamente estável.\n\n### Por que não esperar\n\nO prematuro nasce com menos anticorpos maternos, porque a passagem de IgG pela placenta acontece sobretudo no terceiro trimestre. Fica, portanto, mais exposto às doenças que as vacinas evitam. Adiar seria somar um risco a outro. Mesmo com resposta um pouco menor nos muito pequenos, a maioria produz imunidade suficiente para prevenir doença.\n\n### O que muda, de fato, no prematuro\n\n- **Doses**: as habituais, nunca fracionadas, com os intervalos habituais.\n- **Internado na unidade neonatal**: pode e deve começar o calendário aos 2 meses de vida, se estiver estável. Adia-se apenas diante de instabilidade hemodinâmica, sepse ou distúrbio metabólico.\n- **Vacinas vivas orais** (poliomielite oral e rotavírus): não são dadas dentro do hospital, pelo risco teórico de o vírus vacinal chegar a outros internados imunodeprimidos.\n- **BCG**: espera o peso de 2.000 g.\n- **Hepatite B**: quem recebeu a dose ao nascer com menos de 2.000 g ou de 33 semanas faz quatro doses (0, 1, 2 e 6 meses); com a pentavalente da rede pública isso já acontece.\n- **Coqueluche**: apneia e bradicardia depois da vacina são descritas em prematuros; por isso a preferência pela acelular e a vigilância nos menores, sem adiar a dose.\n\n> **Na prova:** prematuro se vacina na idade cronológica, com dose cheia. Exceção de peso: BCG, a partir de 2.000 g.",
+  "correta": "**B: administrar as vacinas na mesma idade cronológica das crianças nascidas a termo.** O calendário do pré-termo segue a idade cronológica, com exceção da BCG (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 3). O Nelson (22ª ed., cap. 215) e o Red Book 2024 repetem a regra para o prematuro clinicamente estável, inclusive o de baixo peso.",
+  "incorretas": {
+   "A": "**Vacinar na mesma idade pós-concepcional do nascido a termo** aplica à vacina a lógica da idade corrigida, que vale para crescimento e desenvolvimento. Um prematuro de 28 semanas só receberia as vacinas dos 2 meses perto dos 5 meses de vida, justamente o período em que tem menos anticorpos maternos e mais risco.",
+   "C": "**Adiar até completar 40 semanas pós-concepcionais** tem o mesmo erro de princípio, em versão mais branda: usa a data em que o bebê deveria ter nascido como marco. O Tratado orienta começar o calendário pela idade cronológica, mesmo durante a internação.",
+   "D": "**Adiar até a alta hospitalar** é o engano mais comum na prática. A vacinação pode ser feita dentro da unidade neonatal, desde que haja estrutura e o bebê esteja estável (Tratado, 6ª ed., seção 21, cap. 3, Vacinação na unidade neonatal). O que espera a alta são apenas as vacinas vivas orais. Seria verdadeira se a frase falasse só de rotavírus ou da poliomielite oral.",
+   "E": "**Adiar até 2 meses consecutivos de estabilidade clínica** inventa um prazo que nenhuma fonte usa. A instabilidade adia a dose enquanto dura; resolvida, vacina-se. O Tratado afirma que não há recomendação de adiar a imunização nem mesmo nos portadores de displasia broncopulmonar, desde que clinicamente estáveis."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 3 (Imunização do prematuro), seções Imunizando o prematuro, Vacinação na unidade neonatal e Vacinas no prematuro e suas particularidades"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), seção Vaccines Recommended in Special Situations",
+    "pagina": "1608"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Immunization in Preterm and Low Birth Weight Infants",
+    "pagina": "87"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "29": {
+  "alerta": "A questão descreve um programa que não existe mais. Em 1998 o Ministério da Saúde recomendava uma segunda dose de BCG na idade escolar; essa revacinação foi abandonada. Hoje a BCG é dose única, de preferência na maternidade, e o Tratado de Pediatria da SBP, 6ª ed. (2025), indica a vacina para crianças de até 5 anos comprovadamente não vacinadas; nem a ausência de cicatriz justifica repetir a dose. Pela norma atual, o menino de 7 anos do enunciado nem receberia a primeira dose na rotina. O gabarito (dispensar a revacinação) coincide com a conduta de hoje, por outro motivo: ninguém mais é revacinado.",
+  "conceito": "A BCG é a vacina feita com o bacilo de CALMETTE-GUÉRIN, uma cepa viva e atenuada do *Mycobacterium bovis*. Entender o que ela protege explica por que é dada tão cedo e por que a segunda dose perdeu sentido.\n\n### O que a BCG protege\n\nA proteção mais sólida é contra as formas de tuberculose que dependem da disseminação do bacilo pelo sangue: a meningoencefalite tuberculosa e a tuberculose miliar. O Tratado de Pediatria da SBP, 6ª ed., cita eficácia de 84,5 a 99,5% contra essas formas no primeiro ano de vida. Contra a tuberculose pulmonar os estudos são muito variáveis, de 0 a 80%. As formas graves são doença de criança pequena; por isso a vacina é aplicada logo ao nascer e o benefício cai com a idade.\n\n### Como é o esquema hoje\n\n- **Dose única**, intradérmica, na inserção do músculo deltoide do braço direito, de preferência na maternidade, em recém-nascido com 2.000 g ou mais.\n- **Quem não foi vacinado**: recebe a vacina se tiver menos de 5 anos e comprovadamente não tiver sido vacinado.\n- **Quem não fez cicatriz**: não repete. A cicatriz pode levar cerca de 12 semanas para se formar, e a revacinação por falta de reação não é mais recomendada.\n- **Contraindicação**: imunossupressão e peso menor que 2.000 g.\n\n### A lógica do gabarito de 1998\n\nNa época, a segunda dose era aplicada na entrada da escola, para alcançar o maior número possível de crianças antes da evasão escolar, e sem teste tuberculínico prévio, que exigiria duas idas ao serviço (aplicar e ler). O menino do enunciado chegou para a \"revacinação\" sem nunca ter recebido a primeira dose. A dose dos 7 anos passou a ser a dose dele, e a banca explicou que uma nova dose anos depois traria pouco benefício, porque a proteção que interessa é a da infância.\n\n### E o teste tuberculínico?\n\nA prova tuberculínica (PPD) serve para investigar infecção pelo bacilo, e não para decidir vacina. O ponto de corte atual do Ministério da Saúde é 5 mm, independentemente de BCG prévia, idade ou imunossupressão. Usá-lo todo ano para escolher quem revacinar não faz parte de nenhuma recomendação lida.\n\n> **Na prova:** BCG hoje é dose única, até os 5 anos incompletos em quem não foi vacinado, sem revacinação nem por falta de cicatriz.",
+  "correta": "**A: dispensá-lo de revacinação BCG daqui a 6 anos.** Segundo o comentário oficial, quem recebia a primeira dose na idade escolar ficava dispensado de nova dose, porque o benefício da vacina a partir dessa idade é pequeno. A conduta atual chega ao mesmo lugar por caminho mais curto: a BCG é dose única e a revacinação não é recomendada (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1, e seção 20, cap. 22).",
+  "incorretas": {
+   "B": "**Recomendar a revacinação daqui a 6 anos** trata a dose dos 7 anos como se fosse a dose do recém-nascido e soma a ela o reforço escolar. Já em 1998 a banca dispensava essa segunda dose; hoje não há segunda dose para ninguém, pois a proteção de interesse é a das formas graves da criança pequena (Tratado, 6ª ed., seção 21, cap. 1, Vacina BCG).",
+   "C": "**PPD anual e revacinar se reator forte** usa o teste ao contrário. Reação forte à prova tuberculínica sugere infecção pelo bacilo e pede investigação de tuberculose latente ou ativa, e não mais vacina. O Tratado descreve a prova como instrumento de diagnóstico da infecção (seção 20, cap. 22).",
+   "D": "**PPD anual e revacinar se reator fraco** parece lógica (pouca reação, pouca imunidade), mas a intensidade da prova tuberculínica não mede proteção vacinal, e a revacinação não é recomendada nem para quem ficou sem cicatriz. O comentário oficial já afastava o teste prévio pela dificuldade de aplicar num dia e ler três dias depois.",
+   "E": "**PPD anual e, se reator fraco, não revacinar** acerta em não revacinar, mas pelo motivo errado e à custa de um exame anual sem finalidade. A decisão de não repetir a BCG não depende do resultado do teste: vale para todos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina BCG"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose), seções Diagnóstico (prova tuberculínica) e Profilaxia primária"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "42": {
+  "conceito": "Esta é uma questão de uma linha, mas guarda uma ideia grande: a vacina contra a hepatite B foi a primeira vacina capaz de prevenir um câncer.\n\n### Da infecção ao tumor\n\nO vírus da hepatite B (VHB) pode causar doença aguda, que se resolve, ou infecção crônica, que persiste por décadas. É a infecção crônica que leva à cirrose e ao carcinoma hepatocelular (também chamado hepatocarcinoma), o tumor maligno das células do fígado. O Tratado de Pediatria da SBP, 6ª ed., destaca que o tumor pode surgir mesmo sem cirrose. O Nelson (22ª ed.) quantifica: a criança cronicamente infectada, com antígeno de superfície (HBsAg) positivo, tem risco cerca de 100 vezes maior de carcinoma hepatocelular; no adulto o intervalo entre a infecção e o tumor se aproxima de 20 anos, mas em quem se infectou no período perinatal pode ser de apenas 6 a 7 anos.\n\n### Por que vacinar o lactente, e não só o adulto de risco\n\nO risco de a infecção se tornar crônica depende da idade em que ela acontece:\n\n| Idade na infecção | Evolução para infecção crônica |\n|---|---|\n| Recém-nascido | cerca de 90% |\n| 1 a 5 anos | 23 a 50% |\n| Adulto | 5 a 10% |\n\nQuanto mais cedo a infecção, maior a chance de cronificar. Por isso as principais complicações aparecem na vida adulta de quem se infectou no período neonatal ou na infância, e por isso a estratégia é universal e começa no primeiro dia de vida: a primeira dose nas primeiras 24 horas visa impedir a transmissão da mãe para o filho. O esquema atual é de três doses (0, 2 e 6 meses), ou quatro quando se usa a pentavalente da rede pública (0, 2, 4 e 6 meses).\n\n### A prova de que funciona\n\nO Nelson registra que, nas regiões onde a hepatite B é endêmica, a incidência de carcinoma hepatocelular caiu depois da introdução da vacina. O Red Book 2024 traz o exemplo dos nativos do Alasca: a vacinação universal dos lactentes, somada ao rastreamento da população, eliminou a hepatite B sintomática e o carcinoma hepatocelular nos menores de 20 anos.\n\n> **Na prova:** hepatite B crônica adquirida cedo leva a cirrose e carcinoma hepatocelular; vacinar ao nascer previne os dois.",
+  "correta": "**D: carcinoma hepatocelular.** A infecção crônica pelo VHB, sobretudo a adquirida no período perinatal, leva a cirrose e a carcinoma hepatocelular, e a vacinação previne a infecção em até 95% das crianças (Tratado de Pediatria da SBP, 6ª ed., seção 18, cap. 3). A incidência do tumor caiu nas áreas endêmicas depois da vacina (Nelson, 22ª ed., cap. 553).",
+  "incorretas": {
+   "A": "**Hidropsia de vesícula biliar** é a distensão aguda da vesícula sem cálculo. Na pediatria, é lembrada como manifestação da fase aguda da doença de KAWASAKI, uma vasculite (Tratado, 6ª ed., seção 30, cap. 6). Não é complicação da hepatite B crônica, e a vacina não muda sua frequência.",
+   "B": "**Atresia de vias biliares** é doença do recém-nascido e do lactente jovem, em que os ductos biliares estão obstruídos; é causa de colestase neonatal e de hipertensão portal na criança. Não é sequela de hepatite B, de modo que a vacinação universal não altera sua incidência. A confusão vem de ser também uma doença hepática da primeira infância.",
+   "C": "**Hemocromatose** é doença de depósito de ferro, listada no Tratado entre as doenças de depósito e as metabólicas com história familiar. Não tem relação com vírus, e nenhuma vacina a previne.",
+   "E": "**Abscesso hepático** é coleção de pus no fígado, de causa bacteriana ou parasitária, e não uma consequência do VHB, que causa hepatite e não supuração. A vacina contra a hepatite B não tem efeito sobre ele."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18 (Hepatologia), cap. 3 (Hepatites virais), Hepatite B: seções Etiologia, Tratamento, Prevenção e Prognóstico"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina Hepatite B"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 542 (Principles of Cancer Diagnosis)",
+    "pagina": "3081"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 553 (Neoplasms of the Liver), seção Hepatocellular Carcinoma",
+    "pagina": "3155"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Immunization in American Indian/Alaska Native Children and Adolescents",
+    "pagina": "113"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 6 (Vasculites primárias), doença de KAWASAKI"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}
