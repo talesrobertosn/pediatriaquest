@@ -47,7 +47,7 @@ export function EstudoOffline(){
     <p>Baixe as questões, figuras, comentários e resumos disponíveis para estudar neste navegador. Deixe esta página aberta até terminar.</p>
     <p>Você precisa de conexão para entrar, sincronizar, acessar o blog, abrir links externos e receber atualizações. O navegador pode liberar esse espaço. Confira o pacote antes de ficar sem rede.</p>
     {local&&<p>Pacote instalado · {mb(local.bytes)} · versão {local.versao}</p>}
-    {oferta&&oferta.versao!==local?.versao&&<p>Disponível · {mb(tamanho(oferta))} · versão {oferta.versao}</p>}
+    {oferta&&oferta.versao!==local?.versao&&<p>Disponível · {mb(tamanho(oferta))} · versão {oferta.versao}{local&&". Só vamos baixar arquivos novos ou alterados e repor os que faltam."}</p>}
     {oferta&&oferta.versao===local?.versao&&<p>Você tem a versão mais recente.</p>}
     {local&&<p>Sem conexão, os textos e gabaritos são os da versão baixada. Atualize o pacote depois de uma revisão.</p>}
     {ocupado&&pedido.current&&oferta?<div>

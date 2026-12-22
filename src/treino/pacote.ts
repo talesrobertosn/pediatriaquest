@@ -39,6 +39,19 @@ function exclusivo<T>(executar:()=>Promise<T>){
 export function instalar(p:Pacote,progresso:(n:number)=>void,signal:AbortSignal){
   return exclusivo(()=>baixarPacote(p,progresso,signal));
 }
+// O nome de uma figura ou de um gabarito pode continuar igual após uma correção.
+export async function confereArquivo(resposta:Response,a:Arquivo){
+  if(!resposta.ok)return false;
+  const dados=await resposta.arrayBuffer();
+  if(dados.byteLength!==a.bytes)return false;
+  const hash=await crypto.subtle.digest("SHA-256",dados);
+  return "sha256-"+btoa(String.fromCharCode(...new Uint8Array(hash)))===a.integridade;
+}
+async function reaproveitar(cache:Cache|undefined,url:string,a:Arquivo){
+  if(!cache)return;
+  const salvo=await cache.match(url);
+  if(salvo&&await confereArquivo(salvo.clone(),a))return salvo;
+}
 async function baixarPacote(p:Pacote,progresso:(n:number)=>void,signal:AbortSignal){
   validarPacote(p);
   const anterior=await instalado();
@@ -49,6 +62,7 @@ async function baixarPacote(p:Pacote,progresso:(n:number)=>void,signal:AbortSign
     }
   }
   const nome=prefixo()+":"+crypto.randomUUID();
+  const origem=anterior?await caches.open(anterior.cache):undefined;
   const cache=await caches.open(nome);
   let i=0,prontos=0,falhou=false;
   async function baixar(){
@@ -56,7 +70,9 @@ async function baixarPacote(p:Pacote,progresso:(n:number)=>void,signal:AbortSign
       const a=p.arquivos[i++];
       try{
         const url=base()+a.nome;
-        const r=await fetch(url,{credentials:"omit",cache:"no-store",integrity:a.integridade,redirect:"error",signal});
+        const copia=await reaproveitar(origem,url,a).catch(()=>undefined);
+        if(signal.aborted)throw Error();
+        const r=copia??await fetch(url,{credentials:"omit",cache:"no-store",integrity:a.integridade,redirect:"error",signal});
         if(!r.ok)throw Error();
         await cache.put(url,r);
         progresso(++prontos);
