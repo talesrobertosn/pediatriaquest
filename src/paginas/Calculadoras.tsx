@@ -1,3 +1,4 @@
+import {DOSES_LIBERADAS} from "../calculadoras/liberacao";
 import {Objeto} from "../componentes/Objeto";
 import {Nuvem} from "../componentes/Nuvem";
 import {Passeio} from "../componentes/Passeio";
@@ -11,6 +12,7 @@ export function Calculadoras(){
       <Passeio rota="calculadoras"/>
     </div>
     <a className="botao" href="#/calculadoras/curvas">Curvas de crescimento</a>
+    {DOSES_LIBERADAS && <><a className="botao" href="#/calculadoras/eletrolitos">Mesa de eletrólitos</a><a className="botao" href="#/calculadoras/doses">Doses pediátricas</a></>}
     <Nuvem/>
     <details className="calc-catalogo">
       <summary>Explorar por área e indicação</summary>
