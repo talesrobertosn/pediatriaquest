@@ -1,3 +1,4 @@
+import {dadosReais,faixa,faixas,type Faixa,type BancoReal} from "../provaReal";
 import {registros} from "../historico";
 import {idsRevisaoHoje} from "../../estado/planoRevisao";
 import {lerPlano} from "../ritmo";
@@ -12,7 +13,7 @@ export const ordens = {mista:"Embaralhar", recente:"Mais recentes", antiga:"Mais
 export type Recorte = {
   tipo: keyof typeof tipos; estado: keyof typeof estados; ordem: keyof typeof ordens;
   provas:string[]; temas:string[]; busca:string; imagem:boolean; chave:boolean;
-  limite:number; modo:Modo; dificuldade?:"alta"|"media"|"baixa"|"";
+  limite:number; modo:Modo; real?:Faixa; dificuldade?:"alta"|"media"|"baixa"|"";
   /** Só questões com comentário. Campo opcional: filtros salvos antes dele continuam valendo. */
   comentario?:boolean;
   /** Junta os Ped Simulados às objetivas do TEP. */
@@ -25,14 +26,15 @@ export const doTipo=(q:Questao,f:Pick<Recorte,"tipo"|"simulados">)=>q.prova.tipo
 export const padrao: Recorte = {tipo:"objetiva",estado:"novas",ordem:"mista",provas:[],temas:[],busca:"",imagem:false,chave:false,limite:20,modo:"treino"};
 export const normalizar = (s:string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export const caminho = (q:Questao) => [q.tema,q.subtema].join("/");
-export function indexar(questoes:Questao[], dados:Dados, turma?:ReadonlyMap<string,number>|null) {
+export function indexar(questoes:Questao[], dados:Dados, turma?:ReadonlyMap<string,number>|null,banco?:BancoReal|null) {
   const ultima=registros(dados);
   const fila=idsRevisaoHoje(ultima,lerPlano());
   const favoritas = new Set(dados.favoritas);
   return questoes.map(q=>{
     const t=ultima[q.id];
     const acertoTurma=q.gabarito&&q.prova.tipo!=="discursiva"?turma?.get(q.id):undefined;
-    return {q,tema:caminho(q),texto:normalizar([q.prova.nome,q.id,q.tema,q.subtema,q.area,q.enunciado,...(q.alternativas??[])].join(" ")),
+    const real=banco&&dadosReais(q,banco);
+    return {q,faixaReal:real?faixa(real.acerto):undefined,tema:caminho(q),texto:normalizar([q.prova.nome,q.id,q.tema,q.subtema,q.area,q.enunciado,...(q.alternativas??[])].join(" ")),
       dificuldade:t?.c===false || t?.confianca==="chute" ? "alta" : t?.c===true ? (t.confianca==="duvida"?"media":"baixa") : "",
       acertoTurma,turmaErra:acertoTurma!==undefined,
       todas:true,novas:!t,erradas:t?.c===false,certas:t?.c===true,
@@ -45,7 +47,7 @@ export type Linha = ReturnType<typeof indexar>[number];
 export function filtrar(base:Linha[], f:Recorte) {
   const termos=normalizar(f.busca).split(/\s+/).filter(Boolean);
   const provas=new Set(f.provas), temas=new Set(f.temas);
-  return base.filter(x=>doTipo(x.q,f) && x[f.estado] && (!f.dificuldade || x.dificuldade===f.dificuldade) &&
+  return base.filter(x=>doTipo(x.q,f) && x[f.estado] && (!f.real||x.faixaReal===f.real) && (!f.dificuldade || x.dificuldade===f.dificuldade) &&
     (!provas.size || provas.has(x.q.prova.id)) && (!temas.size || temas.has(x.tema)) &&
     (!f.chave || x.q.gabarito) && (!f.imagem || temFigura(x.q)) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
 }
@@ -98,6 +100,7 @@ export const recorteValido=(f:Recorte|null|undefined):f is Recorte=>!!f && typeo
       Object.hasOwn(tipos,f.tipo)&&Object.hasOwn(ordens,f.ordem)&&Object.hasOwn(estados,f.estado)&&
       ["treino","simulado"].includes(f.modo) && typeof f.busca==="string" &&
       typeof f.imagem==="boolean" && typeof f.chave==="boolean" &&
+      (f.real===undefined||f.tipo==="objetiva"&&Object.hasOwn(faixas,f.real)) &&
       (f.dificuldade===undefined||["","alta","media","baixa"].includes(f.dificuldade)) &&
       (f.comentario===undefined||typeof f.comentario==="boolean") &&
       (f.simulados===undefined||typeof f.simulados==="boolean") &&
@@ -166,6 +169,7 @@ export function recuperar(base:Linha[], f:Recorte) {
     ...(f.estado!=="todas"?[{rotulo:"Trocar “"+estados[f.estado]+"” por Todas",parcial:{estado:"todas" as const}}]:[]),
     ...(f.temas.length?[{rotulo:"Tirar os assuntos marcados",parcial:{temas:[]}}]:[]),
     ...(f.provas.length?[{rotulo:"Tirar as edições marcadas",parcial:{provas:[]}}]:[]),
+    ...(f.real?[{rotulo:"Tirar a dificuldade na prova real",parcial:{real:undefined}}]:[]),
     ...(f.dificuldade?[{rotulo:"Tirar a dificuldade pessoal",parcial:{dificuldade:"" as const}}]:[]),
     ...(f.comentario?[{rotulo:"Tirar “só com comentário”",parcial:{comentario:false}}]:[]),
     ...(f.imagem?[{rotulo:"Tirar “só com imagem”",parcial:{imagem:false}}]:[]),

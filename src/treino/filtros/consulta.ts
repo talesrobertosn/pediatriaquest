@@ -1,3 +1,4 @@
+import {faixas,type Faixa} from "../provaReal";
 import {estados,ordens,padrao,recorteValido,tipos,type Recorte} from "./motor";
 
 /**
@@ -19,6 +20,7 @@ export function paraConsulta(f:Recorte,arvore:No[]=[]):string{
   f.temas.filter(t=>!cobertos.has(t)).forEach(t=>p.append("tema",t));
   f.provas.forEach(id=>p.append("edicao",id));
   if(f.busca.trim()) p.set("busca",f.busca.trim());
+  if(f.real) p.set("real",f.real);
   if(f.dificuldade) p.set("dificuldade",f.dificuldade);
   if(f.comentario) p.set("comentario","1");
   if(f.imagem) p.set("imagem","1");
@@ -46,6 +48,7 @@ export function daConsulta(p:URLSearchParams,arvoreDe:(tipo:Recorte["tipo"])=>No
     imagem:p.get("imagem")==="1",chave:gab===null?base.chave:gab==="1",
     limite:n==="todas"?0:n&&/^\d{1,4}$/.test(n)?Number(n):base.limite,
     modo:p.get("modo")==="simulado"?"simulado":"treino",
+    ...(tipo==="objetiva"&&um<Faixa>("real",faixas)?{real:um<Faixa>("real",faixas)}:{}),
     ...(DIFICULDADES.includes(dif)?{dificuldade:dif as Recorte["dificuldade"]}:{}),
     ...(p.get("comentario")==="1"?{comentario:true}:{}),
     ...(p.get("ped")==="1"&&tipo==="objetiva"?{simulados:true}:{}),

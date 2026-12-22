@@ -1,3 +1,4 @@
+import {Barras,Comparacao,ResumoReal,usarProvaReal} from "../Percentuais"
 import {useEffect,useState} from "react"
 import {acervo} from "../acervo"
 import {abrirRodada,acrescentar,chaveDados,gravar,lerDados,vigiarConta} from "../historico"
@@ -10,8 +11,11 @@ import {Texto} from "./Prova"
 
 function Correcao({q,g}:{q:Questao;g:ItemGabaritoSN}){
   const comentario=usarComentario(q,true)
+  const real=usarProvaReal(q,q.gabarito===letraOriginal(g.permutacao,g.gabarito),g.marcada??undefined)
   return <><Texto q={q}/>
-    {[...g.permutacao].map((original,i)=><p key={original}><b>{"ABCDE"[i]} (original {original})</b> {q.alternativas?.["ABCDE".indexOf(original)]}</p>)}
+    {real&&<ResumoReal real={real} ano={q.prova.ano} ordem={g.permutacao}/>}
+    {[...g.permutacao].map((original,i)=><div key={original}><p><b>{"ABCDE"[i]} (original {original})</b> {q.alternativas?.["ABCDE".indexOf(original)]}</p>
+      {real&&<Barras real={real} letra={original} certa={original===q.gabarito}/>}</div>)}
     {q.gabarito===letraOriginal(g.permutacao,g.gabarito)?
       <div className="ped-sessao"><Comentario q={q} {...comentario} alternativas={q.alternativas??[]} originais={q.letras??"ABCDE".slice(0,q.alternativas?.length)} ordem={g.permutacao}
         escolhida={g.marcada?letraOriginal(g.permutacao,g.marcada):undefined}/></div>:
@@ -57,6 +61,7 @@ export function Resultado({edicao}:{edicao:string}){
   return <>
     <section><h2>Seu resultado · {Math.round(r.acertos*100/r.total)}%</h2>
       <p>{r.acertos} acertos em {r.total} questões · {resumo.erradas} erradas · {resumo.brancas} em branco</p>
+      <Comparacao linhas={lista.map(g=>({q:{id:g.id_questao,gabarito:letraOriginal(g.permutacao,g.gabarito)},certa:g.marcada===g.gabarito}))}/>
       <p>Seu tempo foi {relogio(r.segundos)}. {r.media!==null&&<>A turma acertou {r.media}% em média{r.media_segundos!==null&&" e levou "+relogio(r.media_segundos)}.</>}</p>
       {r.no_tempo?<p>Sua posição {r.encerrada?"":"parcial "}é o {r.posicao}º lugar{r.colocados>=10&&" entre "+r.colocados+" participantes, no percentil "+r.percentil}.</p>:<p>A entrega chegou depois da tolerância. Sua nota fica no histórico, fora da classificação.</p>}
       <div className="sn-distribuicao">{areas.map(a=><div key={a.area}><b>{a.area}</b> · {a.certas}/{a.total}
