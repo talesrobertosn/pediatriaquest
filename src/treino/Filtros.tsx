@@ -6,6 +6,7 @@ import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
 import {progresso, type Rodada} from "./historico";
 import {corDaArea} from "./temas/areas";
+import {temFigura} from "./imagens";
 import type {PainelProps, Questao} from "./tipos";
 import {arvoreAssuntos,atalhos,avancados,chaveLocal,contar,estados,filtrar,indexar,lerSalvos,montarSessao,ordens,padrao,recorteValido,
   recuperar,semInexistentes,tipos,type Atalho,type Recorte,type Salvo} from "./filtros/motor";
@@ -100,7 +101,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   }).filter(t=>t.n),[base]);
   const prontos=useMemo(()=>atalhos(base),[base]);
   const temClassificacao=arvore.some(t=>t.nome!=="Sem classificação");
-  const temImagem=grupo.some(l=>l.q.imagem), temComentario=grupo.some(l=>l.comentada);
+  const temImagem=grupo.some(l=>temFigura(l.q)), temComentario=grupo.some(l=>l.comentada);
   const livres=f.tipo==="discursiva";
 
   // A próxima edição inteira: a mais recente com gabarito da banca que ainda não foi concluída.

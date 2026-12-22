@@ -6,6 +6,7 @@ import {Backup} from "../treino/Backup";
 import {useEffect,useMemo,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {acervo} from "../treino/acervo";
+import {aoMudarEdicoes} from "../treino/edicoes";
 import {acrescentar,chaveDados,chaveSessoes,chaveSessao,abrirRodada,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
@@ -97,7 +98,9 @@ export function Treinar({rota}:{rota:string[]}) {
     acervo().then(q=>{if(ativo) listar(q)}).catch(()=>{if(ativo) falhar(true)});
     const sincronizar=(e:StorageEvent)=>{if(e.key===chaveDados) atualizar(lerDados())};
     window.addEventListener("storage",sincronizar);
-    return ()=>{ativo=false;window.removeEventListener("storage",sincronizar)};
+    // O administrador corrigiu uma questão: ela muda na tela sem recarregar. Se a busca falhar, fica como estava.
+    const parar=aoMudarEdicoes(()=>{acervo().then(q=>{if(ativo) listar(q)}).catch(()=>{})});
+    return ()=>{ativo=false;parar();window.removeEventListener("storage",sincronizar)};
   },[]);
   const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
   const vigente=vigiarConta();

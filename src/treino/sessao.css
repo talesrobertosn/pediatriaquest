@@ -92,3 +92,8 @@
 .ped-sessao .ped-pomodoro{background:var(--ped-marca-veu);border-radius:16px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;font-variant-numeric:tabular-nums}
 .ped-sessao .ped-pomodoro select{font:inherit;color:var(--ped-texto);background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:12px;padding:10px;min-height:42px}
 .ped-sessao .ped-pomodoro [role=status]:empty{display:none}
+.ped-sessao .ped-figura-extra{margin:0}
+.ped-sessao .ped-figura-extra figcaption{margin-top:-4px;font-size:.88rem;line-height:1.5;color:var(--ped-texto-2)}
+.ped-sessao .ped-atalhos-admin{padding-top:12px;border-top:1px dashed var(--ped-traco)}
+.ped-sessao .ped-atalhos-admin a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 13px;font:600 .9rem/1.28 var(--fonte-texto)}
+.ped-sessao .ped-atalhos-admin small{margin-left:auto}

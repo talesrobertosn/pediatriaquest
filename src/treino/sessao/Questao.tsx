@@ -3,7 +3,8 @@ import { usarComentario } from "../comentarios";
 import { Comentario } from "./Comentario";
 import { useRef, useState, type RefObject } from "react";
 import { Bookmark, Check, ExternalLink, Flag, NotebookPen, Scissors, X } from "lucide-react";
-import { Enunciado, Figura } from "./Leitura";
+import { Enunciado, Figura, FigurasDaQuestao } from "./Leitura";
+import { AtalhosAdmin } from "../../admin/questoes/AtalhosAdmin";
 import { confiancas, pontuar, type Confianca, type Item } from "./motor";
 import type { Questao, SessaoProps } from "../tipos";
 
@@ -54,6 +55,7 @@ export function Cartao({botaoNotas,ordem,q,item,trocar,escolher,riscar,corrigir,
     {externa && !q.enunciado && <p>Leia a questão {q.numero} no PDF da instituição e selecione a alternativa abaixo.</p>}
     {q.enunciado && <Enunciado texto={q.enunciado} grifos={item.grifos ?? []} salvar={grifos=>trocar({grifos})}/>}
     {q.imagem && <Figura tamanho={q.tamanhoImagem} url={import.meta.env.BASE_URL+"provas/"+q.imagem} indice={q.numero}/>}
+    <FigurasDaQuestao q={q}/>
     {!livro && !q.gabarito && <p className="ped-aviso">Sem gabarito confirmado. Esta questão não entra na nota.</p>}
     {ordem&&<small>Alternativas em ordem de revisão. As letras originais aparecem na correção.</small>}
     {livro ? <label className="ped-notas">Sua resposta
@@ -90,5 +92,6 @@ export function Cartao({botaoNotas,ordem,q,item,trocar,escolher,riscar,corrigir,
       rolar={!abriuCorrigida && certa===false}/>}
     {provisoria && <small>O PedCurso identifica a prova como 2021. O documento rotulado 2022 repete a prova. A chave é provisória.</small>}
     <small>Material histórico para estudo. As orientações podem ter mudado.</small>
+    {corrigir && <AtalhosAdmin q={q}/>}
   </article>;
 }
