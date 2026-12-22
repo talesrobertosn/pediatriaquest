@@ -1,3 +1,4 @@
+import {exportarPerfil} from "./backupPerfil";
 import {beforeEach,afterEach,describe,expect,test,vi} from "vitest";
 import {createClient} from "@supabase/supabase-js";
 import {acompanhar,comparar,compararPessoal,consultarCopia,gravarCopia} from "./Nuvem";
@@ -211,7 +212,7 @@ describe("Perfil e conquistas da conta",()=>{
       const evento=()=>window.dispatchEvent(new Event("ped:perfil-alterado"));
       evento();
       expect(chamadas).toHaveLength(0);
-      acompanhar(props,versao);
+      acompanhar(props,versao,exportarPerfil(),undefined,true);
       const novo={...perfil,nome:"Bia"};
       localStorage.setItem("ped:perfil:v1",JSON.stringify(novo));
       evento();
@@ -271,4 +272,24 @@ test("rejeita plano inválido na conta antes de oferecer união",async()=>{
   const {props,chamadas}=preparar(()=>[{versao,dados:{...copia,ritmo:{folgas:[9]}}}]);
   await expect(consultarCopia(props)).rejects.toThrow("incompatível");
   expect(chamadas.map(c=>c.metodo)).toEqual(["GET"]);
+});
+
+test("sem adesão ao perfil, mudanças locais não entram nas gravações automáticas",async()=>{
+  vi.stubGlobal("window",new EventTarget());
+  const {props,chamadas}=preparar(c=>[{versao:c.versao}]);
+  const mock=vi.spyOn(props.cliente.auth,"onAuthStateChange").mockReturnValue({
+    data:{subscription:{unsubscribe(){}}}
+  } as any);
+  try{
+    acompanhar(props,versao,pessoal);
+    localStorage.setItem("ped:perfil:v1",JSON.stringify({...perfil,nome:"Outro"}));
+    window.dispatchEvent(new Event("ped:perfil-alterado"));
+    window.dispatchEvent(new CustomEvent("ped:alteracao",{detail:{antes:dados,dados:{...dados,favoritas:[]}}}));
+    await new Promise(resolve=>setTimeout(resolve,20));
+    expect(chamadas).toHaveLength(1);
+    expect(chamadas[0].corpo.dados.pessoal).toEqual(pessoal);
+  }finally{
+    window.dispatchEvent(Object.assign(new Event("storage"),{key:chaveDados}));
+    mock.mockRestore();vi.unstubAllGlobals();
+  }
 });

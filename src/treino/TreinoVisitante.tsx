@@ -17,7 +17,7 @@ export function copiarVisitante(local:Dados,origem:Dados,mapa:Map<string,Questao
     favoritas:[...new Set([...local.favoritas,...copia.favoritas])],notas:unidas};
 }
 
-export function TreinoVisitante({usuario,mapa,salvar}:ContaProps&{usuario:string}){
+export function TreinoVisitante({usuario,email,mapa,salvar}:ContaProps&{usuario:string;email?:string}){
   const [previa,ler]=useState(treinoVisitante);
   const [vigente]=useState(()=>vigiarConta(usuario));
   const [aceito,aceitar]=useState(false);
@@ -45,6 +45,7 @@ export function TreinoVisitante({usuario,mapa,salvar}:ContaProps&{usuario:string
   return <details className="pa-visitante" onToggle={e=>{if(!e.currentTarget.open)aceitar(false)}}>
     <summary>Copiar treino sem login</summary>
     <p>{contagemVisitante(previa)}</p>
+    {email&&<p style={{overflowWrap:"anywhere"}}><strong>Conta de destino</strong> · {email}</p>}
     <p>As respostas entram no desempenho e sincronizam com esta conta. Notas e favoritas são unidas neste aparelho. O treino original continua disponível sem login.</p>
     <label><input type="checkbox" checked={aceito} onChange={e=>aceitar(e.target.checked)}/> Reconheço este treino como meu e quero copiá-lo para esta conta.</label>
     <button type="button" className="botao" disabled={!aceito} onClick={copiar}>Confirmar cópia do treino</button>
