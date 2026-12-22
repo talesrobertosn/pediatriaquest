@@ -3,6 +3,8 @@ import type {DesempenhoProps} from "./tipos";
 import {registros} from "./historico";
 import {analisar,type Estado} from "./desempenho/metricas";
 import {Incidencia} from "./desempenho/Incidencia";
+import {TemasVisitante} from "./temas/TemasVisitante";
+import {usarAcesso} from "./niveis";
 import {PaginaDesempenho} from "./desempenho/Pagina";
 import {SecoesDoEstudo} from "./cadernos/Comuns";
 import {CadernoErros} from "./cadernos/CadernoErros";
@@ -18,6 +20,7 @@ export function Desempenho(props:DesempenhoProps) {
 /** Revisão, Caderno de erros, Favoritas e Temas que mais caem: cada uma na sua página, com a mesma barra em cima. */
 function Secoes(props:DesempenhoProps) {
   const {questoes,dados,aba,iniciar}=props;
+  const soComeco=usarAcesso("temas")!=="livre";
   const [agora,atualizar]=useState(Date.now);
   useEffect(()=>{
     const timer=window.setInterval(()=>atualizar(Date.now()),60000);
@@ -29,7 +32,7 @@ function Secoes(props:DesempenhoProps) {
   const comecar=(lista:Estado[])=>{if(lista.length) iniciar(lista.map(i=>i.q.id),"treino")};
   return <div className="cd">
     <SecoesDoEstudo atual={aba} fila={devidas.size}/>
-    {aba==="temas"?<div className="ped-ds"><Incidencia itens={itens} comecar={comecar}/></div>:
+    {aba==="temas"?<div className="ped-ds">{soComeco?<TemasVisitante itens={itens} comecar={comecar}/>:<Incidencia itens={itens} comecar={comecar}/>}</div>:
       aba==="erros"?<CadernoErros {...props} registro={registro} devidas={devidas}/>:
       aba==="favoritas"?<Favoritas {...props} registro={registro}/>:
       <Revisao {...props} {...{registro,itens,agora}} aoMudarRitmo={()=>atualizar(Date.now())}/>}

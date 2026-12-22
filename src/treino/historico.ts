@@ -1,7 +1,6 @@
 import type {Dados,Modo,RevisaoDaSessao,Tentativa} from "./tipos";
 import {proximoRegistro,type RegistroQuestao} from "../estado/revisao";
-import {exigeConta} from "./situacaoConta";
-import {guardarVoltar} from "./passagem";
+import {gavetaDoModelo} from "./modelo/gaveta";
 
 export function registros(dados:Dados) {
   const mapa:Record<string,RegistroQuestao> = {};
@@ -82,12 +81,7 @@ export function chaveSessao(id:string){
 
 export function abrirRodada(ids:string[],modo:Modo,titulo:string,revisao?:RevisaoDaSessao,minutos?:number){
   if(!ids.length)return false;
-  // Sem conta, o treino pedido fica guardado e abre logo depois de entrar.
-  if(exigeConta()){
-    guardarVoltar({rota:"/treinar",rodada:{ids,modo,titulo}});
-    location.hash="#/conta/criar";
-    return true;
-  }
+  // Sem conta a sessão também abre, para ler. Quem pede a conta é a resposta (Sessao.tsx).
   const chave=crypto.randomUUID();
   const lista=[{chave,ids,modo,inicio:Date.now(),titulo,...(revisao?{revisao}:{}),...(minutos&&modo==="simulado"?{minutos}:{})},...rodadas()];
   if(!gravar(chaveSessoes,lista.slice(0,30)))return false;
@@ -99,10 +93,14 @@ export function abrirRodada(ids:string[],modo:Modo,titulo:string,revisao?:Revisa
 }
 
 export function ler<T>(chave:string,padrao:T):T {
+  const modelo=gavetaDoModelo(chave);
+  if(modelo) return (modelo.get(chave) as T|undefined) ?? padrao;
   try {return JSON.parse(localStorage.getItem(chave) ?? "null") ?? padrao}
   catch {return padrao}
 }
 export function gravar(chave:string,valor:unknown){
+  const modelo=gavetaDoModelo(chave);
+  if(modelo){modelo.set(chave,valor);return true}
   try {
     localStorage.setItem(chave,JSON.stringify(valor));
     if(typeof window!=="undefined" && (chave==="ped:perfil:v1" || chave==="ped:conquistas:v1"))

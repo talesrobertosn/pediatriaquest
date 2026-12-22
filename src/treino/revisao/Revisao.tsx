@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
+import {useEffect,useMemo,useState,type ReactNode} from "react";
 import {ArrowRight,BookOpen,CalendarCheck,CalendarDays,ChartNoAxesColumn,ChevronRight,CircleHelp,Clock3,Gauge,Layers,ListChecks,Play,Trophy,X,Zap} from "lucide-react";
 import {INTERVALOS,type RegistroQuestao} from "../../estado/revisao";
 import {inicioDia,planoRevisao,revisoesFeitasHoje,vencimentoDe,type DiaRevisao} from "../../estado/planoRevisao";
@@ -37,17 +37,12 @@ const irA=(id:string)=>document.getElementById(id)?.scrollIntoView({block:"start
 
 function NestaPagina(){
   const [atual,marcar]=useState(SECOES[0][0]);
-  const barra=useRef<HTMLElement>(null);
   useEffect(()=>{
     const obs=new IntersectionObserver(es=>{for(const e of es) if(e.isIntersecting) marcar(e.target.id)},{rootMargin:"-25% 0px -65% 0px"});
     for(const [id] of SECOES){const el=document.getElementById(id);if(el) obs.observe(el)}
     return ()=>obs.disconnect();
   },[]);
-  useEffect(()=>{
-    const b=barra.current, a=b?.querySelector<HTMLElement>("[aria-current]");
-    if(b&&a) b.scrollTo({left:a.offsetLeft-b.clientWidth/2+a.clientWidth/2});
-  },[atual]);
-  return <nav className="rv-nav" aria-label="Nesta página" ref={barra}>{SECOES.map(([id,nome,Icone])=>
+  return <nav className="rv-nav" aria-label="Nesta página">{SECOES.map(([id,nome,Icone])=>
     <button type="button" key={id} aria-current={atual===id?"true":undefined} onClick={()=>irA(id)}><Icone size={16} aria-hidden="true"/>{nome}</button>)}</nav>;
 }
 

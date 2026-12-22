@@ -27,7 +27,7 @@ export function refletirConta(ativa:boolean){
 export function refletirMeta(nova?:Meta){meta=nova??{};avisar()}
 export const metaDaConta=()=>meta;
 export const contaAtiva=()=>situacao==="ativa";
-/** Só responde quem entrou na conta (Tales, 22/12/2026). */
+/** Só responde quem entrou na conta (Tales, 22/12/2026). A tabela do que cada um pode está em niveis.ts. */
 export const exigeConta=()=>contaPed()!==null&&situacao==="visitante";
 
 function acompanhar(mudar:()=>void){

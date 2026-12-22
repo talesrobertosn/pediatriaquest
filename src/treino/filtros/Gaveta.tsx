@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type ReactNode} from "react";
+import {useLayoutEffect, useRef, useState, type ReactNode} from "react";
 import {X} from "lucide-react";
 
 /**
@@ -9,15 +9,16 @@ export function Gaveta({titulo,aberto,aoFechar,children,rodape,estreita=false}:{
   titulo:string; aberto:boolean; aoFechar:()=>void; children:ReactNode; rodape?:ReactNode; estreita?:boolean;
 }){
   const ref=useRef<HTMLDialogElement>(null);
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const d=ref.current;
     if(!d) return;
-    if(aberto&&!d.open) d.showModal();
-    if(!aberto&&d.open) d.close();
+    d.showModal();
+    // Fechar antes de desmontar devolve o foco ao controle que abriu a gaveta.
+    return ()=>d.close();
   },[aberto]);
   if(!aberto) return null;
   return <dialog ref={ref} className={"tn-gaveta"+(estreita?" tn-gaveta--estreita":"")} aria-label={titulo}
-    onClose={aoFechar} onCancel={e=>{e.preventDefault();aoFechar()}}
+    onCancel={e=>{e.preventDefault();aoFechar()}}
     onClick={e=>{if(e.target===e.currentTarget) aoFechar()}}>
     <div className="tn-gaveta__folha">
       <div className="tn-gaveta__topo">

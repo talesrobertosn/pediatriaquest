@@ -6,7 +6,7 @@ import {Personagem} from "../componentes/Personagem";
 import {amigos,nomes,useTurma} from "../componentes/Turma";
 import {calcular} from "../treino/conquistas/motor";
 import {ler} from "../treino/historico";
-import {duracao,lerPlano} from "../treino/ritmo";
+import {DATA_PROVAVEL_TEP,duracao,lerPlano} from "../treino/ritmo";
 import {chaveDoDia,somarDias} from "../util/dia";
 import type {Prova,Questao} from "../treino/tipos";
 import {biblioteca,type ResumoBiblioteca} from "./dados";
@@ -173,7 +173,7 @@ const RITMOS=[5,10,20,30];
 export function AteAProva(){
   const hoje=chaveDoDia();
   const [ritmo,escolher]=useState(10);
-  const [data,definir]=useState(()=>{const salva=lerPlano().dataProva;return salva>hoje?salva:""});
+  const [data,definir]=useState(()=>{const salva=lerPlano().dataProva;return salva>hoje?salva:DATA_PROVAVEL_TEP>hoje?DATA_PROVAVEL_TEP:""});
   const dias=data?Math.round((Date.parse(data)-Date.parse(hoje))/86400000):null;
   const total=dias!==null&&dias>0?dias*ritmo:null;
   return <section className="ini-conta" aria-labelledby="ini-conta-titulo">

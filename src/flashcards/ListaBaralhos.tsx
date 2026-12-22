@@ -5,12 +5,14 @@ import {emblemaDaArea} from "../treino/temas/areas";
 import {EmblemaArea} from "../treino/temas/EmblemaArea";
 import {contar,montarFila,noRecorte,porArea,saldoDoDia,type Contagem} from "./fila";
 import {LIMITE_MAXIMO,mudarLimites,useEstudoSemLogin,useProgresso,type Progresso} from "./progresso";
+import {usarAcesso} from "../treino/niveis";
 import type {ItemIndice} from "./tipos";
 
 /** A entrada: os baralhos por área e subtema, com o que há para hoje em cada um. */
 export function ListaBaralhos({ baralhos }: { baralhos: ItemIndice[] }) {
   const progresso = useProgresso();
   const [busca, buscar] = useState("");
+  const fechado = usarAcesso("flashcards") === "fechado";
   const agora = Date.now();
   const saldo = saldoDoDia(progresso, agora);
   const semLogin = useEstudoSemLogin(progresso);
@@ -56,7 +58,7 @@ export function ListaBaralhos({ baralhos }: { baralhos: ItemIndice[] }) {
         </details>)}
         {!areas.length && <p className="fl-nada">Nenhum baralho com esse nome.</p>}
       </div>
-      <Limites key={progresso.limites.em} progresso={progresso} saldo={saldo} />
+      {!fechado && <Limites key={progresso.limites.em} progresso={progresso} saldo={saldo} />}
     </>}
   </section>;
 }

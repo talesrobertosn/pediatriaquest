@@ -1,3 +1,4 @@
+import {rotaDoEndereco} from "../rota";
 import type {Modo} from "./tipos";
 
 /**
@@ -7,7 +8,8 @@ import type {Modo} from "./tipos";
  */
 export const CHAVE_VOLTAR="ped:voltar-depois:v1";
 const VALIDADE=24*60*60*1000;
-export type Rodada={ids:string[];modo:Modo;titulo:string};
+export type Rodada={ids:string[];modo:Modo;titulo:string;minutos?:number};
+/** A questão em que a pessoa estava e o que ela tinha marcado (vazio: só estava lendo). */
 export type Escolha={id:string;valor:string};
 export type Destino={rota:string;rodada?:Rodada;escolha?:Escolha};
 
@@ -38,7 +40,7 @@ export function tomarVoltar():Destino|null{
     const {rodada:r,escolha:e}=d;
     if(e&&typeof e.id==="string"&&typeof e.valor==="string") trazida=e;
     const valida=r&&Array.isArray(r.ids)&&r.ids.length>0&&r.ids.every(i=>typeof i==="string")&&["treino","simulado"].includes(r.modo);
-    return {rota,...(valida?{rodada:{ids:r.ids,modo:r.modo,titulo:String(r.titulo)}}:{})};
+    return {rota,...(valida?{rodada:{ids:r.ids,modo:r.modo,titulo:String(r.titulo),...(Number(r.minutos)>0?{minutos:Number(r.minutos)}:{})}}:{})};
   }catch{return null}
 }
-export const rotaAtual=()=>location.hash.replace(/^#/,"")||"/";
+export const rotaAtual=()=>rotaDoEndereco().replace(/^#/,"")||"/";

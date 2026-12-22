@@ -31,9 +31,9 @@ const CHAVE_COMENTADAS="ped:temas:so-comentadas";
 
 const num=(n:number)=>n.toLocaleString("pt-BR");
 const questoes=(n:number)=>num(n)+(n===1?" questão":" questões");
-const edicoesTexto=(n:number)=>num(n)+(n===1?" edição":" edições");
+export const edicoesTexto=(n:number)=>num(n)+(n===1?" edição":" edições");
 const listar=(nomes:(string|number)[])=>nomes.length<2?nomes.join(""):nomes.slice(0,-1).join(", ")+" e "+nomes[nomes.length-1];
-const corDe=(area:string)=>({"--tq-cor":corDaArea(area)}) as CSSProperties;
+export const corDe=(area:string)=>({"--tq-cor":corDaArea(area)}) as CSSProperties;
 
 /** Selo de prioridade: texto e ícone de barras, nunca só a cor. */
 function SeloNivel({nivel}:{nivel:Nivel}) {
@@ -41,7 +41,7 @@ function SeloNivel({nivel}:{nivel:Nivel}) {
   return <span className={"tq-nivel tq-nivel--"+nivel}><Icone size={14} aria-hidden="true"/>{ROTULO_NIVEL[nivel]}</span>;
 }
 
-function SeloTendencia({t}:{t:Assunto["tendencia"]}) {
+export function SeloTendencia({t}:{t:Assunto["tendencia"]}) {
   if(!t) return null;
   return <span className={"tq-tendencia tq-tendencia--"+t}>
     {t==="alta"?<TrendingUp size={12} aria-hidden="true"/>:<TrendingDown size={12} aria-hidden="true"/>}{t==="alta"?"em alta":"em queda"}</span>;

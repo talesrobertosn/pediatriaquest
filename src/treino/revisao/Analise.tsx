@@ -59,7 +59,7 @@ export function Analise({registros,eventos,historico,mapa,plano,teto,retratos,ag
         <Grafico rotulo="Entradas e conclusões no ciclo" datas={d.movimento.map(x=>x.dia)} series={[{nome:"Entraram",valores:d.movimento.map(x=>x.entradas)},{nome:"Concluídas",valores:d.movimento.map(x=>x.concluidas)}]}/></Cartao>
       <Cartao largo titulo="Cada dia deixa uma marca" texto="Os últimos seis meses. Toque num dia para ver o que foi revisado.">
         <div className="rv-calor">{d.meses.map(x=>{const texto=inteira(x.dia)+": "+x.feitas+(x.feitas===1?" revisão":" revisões")+(x.acerto===null?"":", "+x.acerto+"% de acerto");
-          return <button type="button" key={x.dia} data-nivel={x.feitas===0?0:x.feitas<5?1:x.feitas<15?2:3} title={texto} aria-label={texto} onClick={()=>aoDia(x.dia)}/>})}</div>
+          return <button type="button" key={x.dia} data-nivel={x.feitas===0?0:x.feitas<5?1:x.feitas<15?2:3} title={texto} aria-label={texto} onClick={()=>aoDia(x.dia)}>{inteira(x.dia).slice(0,5)}</button>})}</div>
         <p className="rv-nota">{inteira(d.meses[0].dia)} até hoje. Quanto mais forte a cor, mais revisões.</p></Cartao>
       {retratos.length>1&&<Cartao largo titulo="A fila está diminuindo?" texto="Um retrato da fila inteira por dia em que você abriu esta página neste aparelho. Os filtros não mudam este gráfico.">
         <Grafico rotulo="Retratos da fila" datas={retratos.map(o=>o.dia)} series={[{nome:"Vencidas",valores:retratos.map(o=>o.vencidas),linha:true},{nome:"Pendentes no ciclo",valores:retratos.map(o=>o.pendentes),linha:true}]}/></Cartao>}

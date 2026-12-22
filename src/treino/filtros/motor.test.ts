@@ -163,3 +163,17 @@ describe("recuperar e validar",()=>{
     expect(recorteValido(null)).toBe(false);
   });
 });
+
+describe("O que a turma mais erra",()=>{
+  test("sem agregado não há atalho",()=>{
+    expect(atalhos(base).some(a=>a.id==="turmaErra")).toBe(false);
+  });
+  test("prioriza as mais erradas antes do limite, cruza os temas e exige gabarito",()=>{
+    const linhas=indexar(questoes,dados,new Map([[id(1),40],[id(2),0],[id(4),30],[id(5),10]]));
+    const atalho=atalhos(linhas).find(a=>a.id==="turmaErra")!;
+    expect(atalho.n).toBe(3);
+    const f={...atalho.recorte,limite:2,chave:false};
+    expect(montarSessao(filtrar(linhas,f),f,42)).toEqual([id(2),id(4)]);
+    expect(contar(linhas,{...f,temas:["Infectologia/Dengue"]}).porEstado.turmaErra).toBe(2);
+  });
+});

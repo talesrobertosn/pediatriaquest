@@ -1,18 +1,21 @@
-import { lazy, Suspense } from "react";
+import {atualizarPagina} from "./sitePublico";
+import { lazy, Suspense, useEffect } from "react";
 const AvisoSite=lazy(()=>import("./admin/AvisoSite"));
 const Admin=lazy(()=>import("./admin/Admin"));
 const Flashcards=lazy(()=>import("./flashcards/Pagina"));
 const Planos=lazy(()=>import("./paginas/Planos"));
 const Login=lazy(()=>import("./treino/Login"));
+const Vacinas = lazy(() => import("./biblioteca/vacinas/Pagina"));
 const Biblioteca = lazy(()=>import("./biblioteca/Biblioteca").then(m=>({default:m.Biblioteca})));
 const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar})));
 // Só em npm run dev: a página em que o Tales guarda livros, provas e planilhas no próprio computador.
 const BibliotecaLocal = import.meta.env.DEV ? lazy(()=>import("./biblioteca/BibliotecaLocal")) : null;
 const Atlas3D = lazy(()=>import("./atlas3d/PaginaAtlas").then(m=>({default:m.PaginaAtlas})));
 const estudo = ["treinar","sessao","cronograma","minha-pagina","conquistas","desempenho","favoritas","erros","revisao","temas","questao"];
-// Ver questões e abrir sessões, só com conta. A questão avulsa (#/questao/ID) abre para ler; responder pede a conta.
-const soComConta = ["treinar","sessao","favoritas","erros","revisao"];
-import { ExigeConta } from "./componentes/ConviteConta";
+// Páginas que só existem com conta: o visitante vê o convite, como no Orto. O resto da área de estudo abre para todos,
+// e a própria página decide o que mostra (exemplo, começo da lista ou a questão só para ler).
+const soComConta = { favoritas:"favoritas", erros:"erros", revisao:"revisao" } as const;
+import { AguardaConta, ExigeConta } from "./componentes/ConviteConta";
 import { PedirNome } from "./componentes/PedirNome";
 import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
@@ -39,11 +42,13 @@ const pagina = (rota: string[]) => {
   if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
   if(BibliotecaLocal&&primeiro==="biblioteca-local")return <Suspense fallback={<p role="status">Abrindo a biblioteca local…</p>}><BibliotecaLocal/></Suspense>;
-  if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
+  if (primeiro === "vacinas") return <Suspense fallback={<p role="status">Abrindo calendário…</p>}><Vacinas /></Suspense>;
+  if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo&&segundo+comConsulta()}/></Suspense>;
   if (primeiro==="atlas" || primeiro?.startsWith("atlas?")) return <Suspense fallback={<p role="status">Abrindo o atlas…</p>}><Atlas3D/></Suspense>;
   if (estudo.includes(primeiro)) {
     const area = <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
-    return soComConta.includes(primeiro) ? <ExigeConta caminho={"/"+rota.join("/")+comConsulta()}>{area}</ExigeConta> : area;
+    const sobre = primeiro==="minha-pagina" && segundo ? "pagina" : soComConta[primeiro as keyof typeof soComConta];
+    return sobre ? <ExigeConta sobre={sobre} caminho={"/"+rota.join("/")+comConsulta()}>{area}</ExigeConta> : <AguardaConta>{area}</AguardaConta>;
   }
   if (!primeiro) return <Inicio />;
   if (primeiro === "calculadoras") return segundo ? <Suspense fallback={<p role="status">Abrindo calculadora…</p>}><Calculadora id={segundo} /></Suspense> : <Calculadoras />;
@@ -57,13 +62,14 @@ const pagina = (rota: string[]) => {
 
 export const App = () => {
   const rota = useRota();
+  useEffect(()=>atualizarPagina(rota),[rota]);
   return (
     <>
       <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
       <Cabecalho atual={["sessao","questao"].includes(rota[0])?"treinar":rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
         <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
       </main>

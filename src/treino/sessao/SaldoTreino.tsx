@@ -32,6 +32,6 @@ export function SaldoTreino({historico}:{historico:Tentativa[]}){
   if(online&&!texto)return null;
   return <p role="status" className="ped-saldo-treino"><small>
     {!online&&"Sem conexão. "}{texto}
-    {!usuario&&"O treino sem login fica neste navegador."}
+    {!usuario&&"Você pode ler as questões abertas; responder pede a sua conta."}
   </small></p>;
 }

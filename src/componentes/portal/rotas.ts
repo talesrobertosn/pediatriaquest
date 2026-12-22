@@ -29,13 +29,14 @@ export interface Pagina {
 
 export const href = (destino: string) => "#" + destino;
 
-/** Ferramentas de estudo: os oito atalhos do alto do menu. */
+/** Ferramentas de estudo: os atalhos do alto do menu. */
 export const PRINCIPAIS: Pagina[] = [
   { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "treinar", chaves: "questoes fazer praticar sessao estudar prova treino filtros tep" },
   { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "menu-1", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
   { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "menu-0", chaves: "revisar repeticao espacada voltar fila hoje" },
   { destino: "/flashcards", rotulo: "Flashcards", texto: "Memorize com revisões rápidas.", icone: "menu-3", selo: "Prévia", chaves: "cartas cartoes cards memorizar anki baralho repeticao espacada" },
   { destino: "/resumos", rotulo: "Resumos", texto: "Leia os resumos do TEP por área.", icone: "resumos", selo: "Prévia", chaves: "livro capitulo resumo biblioteca leitura ler tratado" },
+  { destino: "/vacinas", rotulo: "Vacinas", texto: "Calendário vacinal por idade.", icone: "vacinas", selo: "Prévia", chaves: "vacina calendario vacinal imunizacao" },
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
@@ -58,7 +59,6 @@ export const GRUPOS: Grupo[] = [
     id: "plantao", titulo: "Plantão",
     itens: [
       { destino: "/emergencia", rotulo: "Emergência por peso", texto: "Folha de emergência com doses por peso.", icone: "emergencia", selo: "Em preparo", chaves: "emergencia peso dose parada pcr urgencia" },
-      { destino: "/vacinas", rotulo: "Vacinas", texto: "Calendário vacinal por idade.", icone: "vacinas", selo: "Em preparo", chaves: "vacina calendario vacinal imunizacao" },
     ],
   },
   {
@@ -109,7 +109,7 @@ export const LINKS_CELULAR: Destino[] = [
 /** Rodapé: três colunas curtas, como no Orto. */
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
   { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
-  { titulo: "Ferramentas", links: [["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"], ["/vacinas", "Vacinas"]] },
+  { titulo: "Ferramentas", links: [["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/vacinas", "Vacinas"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
   { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Créditos"], ["/menu", "Todas as páginas"]] },
 ];
 

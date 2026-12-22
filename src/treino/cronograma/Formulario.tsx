@@ -2,7 +2,7 @@ import {useDeferredValue,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowLeft,ArrowRight,Check,Clock3} from "lucide-react";
 import {useTurma} from "../../componentes/Turma";
 import {chaveDoDia,diasEntre,somarDias} from "../../util/dia";
-import {duracao,limites,metas,normalizar,tempos,type Plano} from "../ritmo";
+import {DATA_PROVAVEL_TEP,duracao,limites,metas,normalizar,tempos,type Plano} from "../ritmo";
 import {roteiro} from "../plano/roteiro";
 import type {Dados,Questao} from "../tipos";
 import {SEM3,tempo} from "./apoio";
@@ -29,7 +29,7 @@ export function Formulario({questoes,dados,atual,agora,aoSalvar,aoCancelar,erro}
 }){
   const {escuro}=useTurma();
   const hoje=chaveDoDia(agora),amanha=somarDias(hoje,1),limite=somarDias(hoje,730);
-  const [data,definirData]=useState(atual.dataProva>hoje?atual.dataProva:"");
+  const [data,definirData]=useState(atual.dataProva>hoje?atual.dataProva:DATA_PROVAVEL_TEP>hoje?DATA_PROVAVEL_TEP:"");
   const [semData,definirSemData]=useState(!!aoCancelar && !atual.dataProva);
   const [minutos,definirMinutos]=useState(atual.minutos);
   const [folgas,definirFolgas]=useState(atual.folgas);
@@ -82,7 +82,7 @@ export function Formulario({questoes,dados,atual,agora,aoSalvar,aoCancelar,erro}
           <label className="cg-campo">Data da prova
             <input type="date" min={amanha} max={limite} value={data} disabled={semData} aria-invalid={!!data && !dataValida}
               aria-describedby="cg-data-ajuda" onChange={e=>definirData(e.target.value)}/></label>
-          <p className="cg-nota" id="cg-data-ajuda">Informe a data que consta no edital da sua prova. O site não preenche essa data por você.</p>
+          <p className="cg-nota" id="cg-data-ajuda">O site sugere 20 de novembro de 2027, um sábado, como data provável do TEP. O edital ainda não saiu: troque pela data oficial quando ela for divulgada.</p>
           {!!data && !dataValida && !semData && <p className="cg-nota cg-nota--erro" role="alert">Escolha uma data entre amanhã e os próximos dois anos.</p>}
           {dataValida && !semData && <p className="cg-form__resumo"><Clock3 size={15}/> Faltam <b>{diasEntre(hoje,data)} dias</b> até a prova.</p>}
           <label className="cg-caixinha"><input type="checkbox" checked={semData} onChange={e=>definirSemData(e.target.checked)}/>
