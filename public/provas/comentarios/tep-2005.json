@@ -36,6 +36,36 @@
   "geradoEm": "2026-12-22",
   "conferido": false
  },
+ "20": {
+  "conceito": "A pergunta parece ser sobre quem da equipe assina. Na verdade é sobre o tipo de morte: se ela é natural ou por causa externa.\n\n### Morte natural e morte por causa externa\n\nMorte natural é a que resulta de doença. Morte por causa externa é a que decorre de lesão provocada por acidente ou violência, qualquer que seja o tempo entre o evento e o óbito. Afogamento é um acidente (ou, em alguns casos, ato intencional ou negligência), e portanto causa externa.\n\nNessas mortes, o Tratado de Pediatria da SBP, 6ª ed. (seção 6), é direto: somente o médico legista, do Instituto Médico Legal (IML), fornece a Declaração de Óbito, depois de esclarecer a causa. Onde não há IML, a autoridade local pode nomear um perito para aquele caso.\n\n### O que o Código de Ética Médica diz\n\n- É vedado atestar óbito que não verificou pessoalmente ou de paciente a quem não prestou assistência, salvo como plantonista, substituto ou em necropsia e verificação médico-legal (art. 83).\n- É vedado deixar de atestar óbito de paciente a quem vinha assistindo, exceto quando houver indícios de morte violenta (art. 84).\n\nMorte violenta, nesse sentido, é a que resulta de ação vinda de fora do organismo e lesiva, mesmo que o desfecho seja tardio. Não significa crime. É a exceção do art. 84 que se aplica aqui.\n\n### O que o plantonista faz\n\nReanima, constata o óbito, registra tudo no prontuário (horário, circunstâncias relatadas, achados do exame, manobras), acolhe a família e explica que o corpo precisa ir ao IML por exigência legal, o que não significa que alguém seja suspeito. Avisa as autoridades conforme o fluxo do serviço. O exame pericial também serve para distinguir o acidente da negligência e da violência, que o relato da chegada não permite separar.\n\n### Os três destinos possíveis\n\n| Situação | Quem atesta |\n|---|---|\n| Morte natural com causa conhecida pelo médico que assistiu | o médico assistente ou o substituto |\n| Morte natural sem causa esclarecida ou sem assistência | Serviço de Verificação de Óbitos |\n| Acidente ou violência, confirmado ou suspeito | médico legista do IML |\n\n(Pronto-Socorro do Instituto da Criança HCFMUSP, 4ª ed., cap. 83.)",
+  "correta": "**E: pelo médico legista.** O óbito decorre de afogamento, uma causa externa. Nesses casos o corpo vai para o Instituto Médico Legal, e só o legista emite a Declaração de Óbito (Tratado de Pediatria, seção 6; Pronto-Socorro do Instituto da Criança, cap. 83).",
+  "incorretas": {
+   "A": "**O pediatra que atendeu** seria a resposta numa morte natural, com diagnóstico conhecido, de paciente que ele assistiu. Ter feito a reanimação não lhe dá competência para atestar morte por acidente.",
+   "B": "**O chefe da equipe** não tem prerrogativa diferente. A restrição vem da natureza da morte, e não da posição de quem assina.",
+   "C": "**Qualquer médico da equipe** ignora duas regras: não se atesta sem os requisitos do art. 83 e, havendo causa externa, o atestado cabe à perícia.",
+   "D": "**O diretor do hospital** tem responsabilidade administrativa sobre o serviço, mas não emite Declaração de Óbito de vítima de acidente."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 6 (Causas externas: acidentes e violências), cap. 1 (Morbidade e mortalidade dos traumas não intencionais), parte final sobre óbitos, e cap. 5.8.2 (Infanticídio, filicídio e homicídio), parte O médico diante da morte de uma criança ou adolescente"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), parte Código de Ética Médica, arts. 83 e 84"
+   },
+   {
+    "livro": "Pronto-Socorro, coleção Pediatria do Instituto da Criança e do Adolescente HCFMUSP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 83 (Declaração de óbito), partes Declaração de óbito: aspectos jurídicos e Morte por ou sob suspeita de causa externa",
+    "pagina": "498"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
  "36": {
   "alerta": "A questão é de 2005, quando nem a vacina contra influenza nem a pneumocócica faziam parte da rotina da criança sadia; por isso ambas eram \"complementares\". Hoje a pneumocócica conjugada 10-valente é dada a todos (2 e 4 meses, reforço aos 12) e a influenza entra na campanha anual para todas as crianças de 6 meses a menos de 6 anos. Para a criança com doença crônica, o Centro de Referência para Imunobiológicos Especiais (CRIE) usa hoje o esquema sequencial: primeiro uma vacina conjugada de espectro maior (13-valente) e, depois, a polissacarídica 23-valente a partir dos 2 anos. A resposta \"só polissacarídica\" é a norma da época; o par de doenças a prevenir, influenza e pneumococo, continua o mesmo.",
   "conceito": "Asma grave e pneumonias de repetição aos 3 anos, calendário básico completo. O CRIE existe para oferecer vacinas além da rotina a quem tem risco aumentado. A questão pede que se identifique, para uma pneumopatia crônica, quais são os dois agentes que mais ameaçam e qual formulação cabe na idade.\n\n### Os dois agentes\n\nA criança com doença pulmonar crônica tem mais chance de complicar quando pega gripe e mais chance de ter doença pneumocócica. O Tratado de Pediatria da SBP, 6ª ed., inclui a asma, nominalmente, entre as doenças pulmonares crônicas com indicação de vacina contra influenza, e lista as pneumopatias, \"incluindo asma moderada e grave\", entre as doenças crônicas que pedem atenção especial na vacinação. O Nelson, 22ª ed., coloca a doença pulmonar crônica, com a asma persistente moderada ou grave, entre as condições de risco para infecção pneumocócica invasiva.\n\nO hemófilo b não entra nessa conta: a criança já recebeu a vacina no esquema básico, e as indicações de doses extras de Hib são outras, como asplenia, infecção por HIV, deficiência de imunoglobulina, quimioterapia e transplante.\n\n### Conjugada ou polissacarídica: a idade decide\n\nAs duas vacinas pneumocócicas usam o açúcar da cápsula da bactéria, mas de formas diferentes. Na polissacarídica 23-valente o açúcar vem puro; ela cobre mais sorotipos, mas não gera memória imunológica e só é licenciada a partir dos 2 anos. Na conjugada, o açúcar vem ligado a uma proteína, o que permite resposta e memória desde os 2 meses de idade.\n\nEm 2005, a norma citada pela banca indicava a polissacarídica para o asmático grave com mais de 2 anos. O paciente tem 3 anos: polissacarídica.\n\n### Como se faz hoje\n\nO esquema sequencial junta as vantagens das duas: a conjugada primeiro, para preparar a memória, e a polissacarídica depois, para ampliar o número de sorotipos.\n\n| Etapa | Vacina | Intervalo |\n|---|---|---|\n| 1 | conjugada 13-valente | conforme a idade |\n| 2 | polissacarídica 23-valente | 2 meses depois, a partir dos 2 anos de idade |\n| 3 | segunda dose da polissacarídica 23-valente | 5 anos depois da primeira |\n\nA vacina contra influenza é anual; na primeira vez, o menor de 9 anos recebe duas doses com 30 dias de intervalo.",
@@ -73,6 +103,60 @@
     "edicao": "33ª ed. (2024)",
     "capitulo": "Section 3, capítulo Haemophilus influenzae Infections, Tabela 3.13",
     "pagina": "408"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "48": {
+  "alerta": "Desde 2024 os documentos médicos, atestados incluídos, seguem a Resolução CFM n. 2.381/2024, que revogou a n. 1.658/2002 (ainda citada no Tratado 2025). A resposta não muda.",
+  "conceito": "A mãe pede um favor: um atestado com a data de ontem, por uma doença que o médico não viu, para justificar uma falta que teve outro motivo (o adolescente ficou em casa estudando). São três problemas em um só documento.\n\n### O que é um atestado\n\nÉ o documento em que o médico afirma um fato que constatou e suas consequências. O Tratado de Pediatria da SBP, 6ª ed. (seção 1, cap. 4), lembra que ele faz parte do ato médico, tem fé pública (é tido como verdadeiro até prova em contrário) e precisa de um prontuário que o sustente. Sem atendimento, não há o que atestar. O capítulo diz ainda que o atestado leva a data do atendimento efetivo registrado no prontuário, e que atestado retroativo é proibido.\n\n### As regras do Código de Ética Médica\n\n- É vedado expedir documento médico sem ter praticado ato profissional que o justifique, que seja tendencioso ou que não corresponda à verdade (art. 80).\n- É vedado deixar de atestar atos executados no exercício profissional quando o paciente ou representante pedir (art. 91).\n\nOs dois artigos se completam. O médico tem o dever de atestar o que fez e a proibição de atestar o que não fez. A confiança de 14 anos entre médico e família não cria um atendimento que não houve.\n\nFora da ética, atestado falso é crime previsto no art. 302 do Código Penal.\n\n### A norma que mudou\n\nO Tratado cita a Resolução CFM n. 1.658/2002 como a que regula os atestados. Ela foi revogada pela Resolução CFM n. 2.381/2024, que trata hoje dos documentos médicos. A nova norma mantém o essencial para este caso: o atestado é parte integrante da consulta (art. 5º, parágrafo 1º) e todo documento médico precisa da data de emissão (art. 2º).\n\n### Como recusar sem romper\n\nDizer não ao documento é diferente de abandonar a família. Explique que não houve consulta ontem, que um atestado assim prejudicaria o adolescente e o médico, e converse sobre o que levou à falta: pressão com provas, organização do estudo, ansiedade. Se a escola precisa de explicação, a família pode dar a verdadeira.",
+  "correta": "**B: não fornecer o atestado, pois não realizou a consulta na véspera.** Sem ato médico não há atestado. Fornecê-lo violaria o art. 80 do Código de Ética Médica duas vezes: por não haver atendimento que o justifique e por não corresponder à verdade.",
+  "incorretas": {
+   "A": "**Fornecer com base na confiança** troca a verificação pela amizade. A confiança autoriza ouvir com boa vontade, mas não permite afirmar uma doença que não foi constatada numa data em que não houve atendimento.",
+   "C": "**Fornecer anotando que a consulta foi por telefone** continuaria falso, porque não houve consulta, nem por telefone. Hoje a telemedicina é regulamentada pelo CFM e pode gerar documentos, mas exige um atendimento real, registrado, e não serve para criar um depois do fato.",
+   "D": "**Fornecer porque não passaram quinze dias** inventa um prazo de validade para a consulta anterior. A consulta de uma semana atrás só sustenta um atestado sobre o que foi visto naquele dia.",
+   "E": "**Recusar porque o ECA permite ao adolescente administrar a frequência escolar** chega à recusa pelo motivo errado. O estatuto assegura o direito à educação e não dá ao adolescente de 17 anos o poder de decidir sozinho quando faltar. A recusa se apoia na ética dos documentos médicos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 4 (Atestado médico: aspectos éticos e jurídicos)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), parte Código de Ética Médica, arts. 80 e 91"
+   },
+   {
+    "livro": "Resolução CFM n. 2.381/2024 (documentos médicos)",
+    "edicao": "texto oficial",
+    "capitulo": "arts. 2º, 5º e 8º, https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2024/2381_2024.pdf"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "49": {
+  "conceito": "Atraso do colega é a cena mais banal do plantão, e a questão a usa para medir uma regra só: quem está de plantão pode ir embora quando o relógio marca o fim do turno? A resposta está no Código de Ética Médica, que o Tratado de Pediatria da SBP reproduz na íntegra. O código vigente é o da Resolução CFM n. 2.217/2018, redigido em boa parte como uma lista de proibições (\"é vedado ao médico\").\n\n### Plantão termina quando há substituto\n\nO artigo 9º veda deixar de comparecer a plantão no horário combinado ou abandoná-lo sem a presença de substituto, salvo por justo impedimento. São duas condutas diferentes na mesma frase:\n\n- **Não chegar na hora.** Infringe quem falta ou se atrasa sem motivo justificável. Um acidente na estrada que para o trânsito, comunicado por telefone antes do horário, é o exemplo típico de justo impedimento: o fato é alheio à vontade do médico e ele agiu para avisar.\n- **Sair sem ter sido rendido.** O fim do horário não transfere os pacientes para ninguém. Enquanto o substituto não está fisicamente ali, o serviço continua sob a responsabilidade de quem está. Avisar um superior de que vai embora não preenche essa lacuna.\n\nO artigo 8º completa a ideia: é vedado afastar-se das atividades, mesmo temporariamente, sem deixar outro médico encarregado dos pacientes internados ou em estado grave.\n\n### De quem é a obrigação de cobrir a falta\n\nO parágrafo único do artigo 9º diz que, na ausência do plantonista substituto, a direção técnica do estabelecimento deve providenciar a substituição. O plantonista que não foi rendido comunica o fato e permanece até a solução chegar. A presença de um chefe de equipe ou de um clínico no pronto-socorro não equivale a substituto quando ninguém assumiu formalmente a pediatria.\n\n### Por que o desfecho não define a infração\n\nO recém-nascido grave chegou quinze minutos depois da saída, e a criança morreu apesar do atendimento. A infração de sair sem substituto se consumou no momento da saída: a unidade ficou sem o único pediatra. Se nenhuma criança tivesse aparecido, a conduta continuaria vedada. O óbito aumenta a gravidade do caso e pode levar à discussão de dano e de nexo (a relação de causa entre a omissão e o resultado), que são indispensáveis para a responsabilidade civil, mas não são o que a pergunta pede.\n\n> Na prova: justo impedimento protege quem não conseguiu chegar. Não protege quem resolveu sair.",
+  "correta": "**D: somente o pediatra que se ausentou infringiu o CEM.** Quem estava de plantão retirou-se às 8h15 sem substituto presente, e o aviso ao chefe de equipe não o liberava: o artigo 9º veda abandonar o plantão nessa condição, e o artigo 8º veda afastar-se sem deixar outro médico encarregado dos pacientes (Tratado de Pediatria da SBP, seção 1, cap. 2). O colega que se atrasou tinha um impedimento real, ligado ao desastre na estrada, e o comunicou com antecedência, o que se enquadra na ressalva do próprio artigo 9º.",
+  "incorretas": {
+   "A": "**não houve infração ao CEM** exigiria que o horário contratado encerrasse a responsabilidade do plantonista. O código diz o contrário: sem substituto presente, sair do plantão é vedado, e meia hora de atraso previsto não muda isso.",
+   "B": "**os dois pediatras infringiram o CEM** trata o atraso e a saída como faltas equivalentes. A diferença está no motivo: o engarrafamento por desastre foi alheio à vontade de quem vinha e foi avisado às 7h30; a saída de quem estava no serviço foi uma escolha.",
+   "C": "**somente o pediatra que se atrasou infringiu o CEM** inverte as posições. Seria a resposta se o atraso não tivesse justificativa e o plantonista anterior tivesse permanecido no posto.",
+   "E": "**os dois pediatras e o chefe da equipe infringiram o CEM** acrescenta um culpado sem conduta vedada descrita. O chefe repreendeu a saída e depois prestou assistência à criança. A providência de substituição cabe, pelo código, à direção técnica."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), transcrição do Código de Ética Médica (Resolução CFM n. 2.217/2018), capítulo III, arts. 8º e 9º"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 3 (A responsabilidade do médico), partes Termos essenciais e Responsabilidade civil"
    }
   ],
   "geradoEm": "2026-12-22",

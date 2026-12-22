@@ -1,4 +1,38 @@
 {
+ "11": {
+  "conceito": "Quem assina o atestado de óbito depende menos de quem atendeu o paciente e mais de como ele morreu. Essa é a primeira pergunta a fazer, antes de pensar em plantonista ou médico assistente.\n\n### Dois nomes que se confundem\n\nDeclaração de Óbito é o formulário oficial em que o médico atesta a morte, e alimenta o Sistema de Informação sobre Mortalidade. Certidão de Óbito é o documento que o cartório emite depois do registro. Quando a prova diz \"atestado de óbito\", quer saber quem preenche a declaração.\n\n### Causa natural e causa externa\n\nMorte natural é a que decorre de doença. Morte por causa externa é a que decorre de lesão provocada por violência, o que inclui homicídio, suicídio e acidente, qualquer que seja o tempo entre o evento e o óbito. O detalhe do tempo é o centro da questão: uma criança que sofre uma queda e morre dias depois na UTI continua tendo morrido pela queda.\n\nNas mortes por causa externa, confirmada ou suspeita, o corpo vai para o Instituto Médico Legal (IML), e só o médico legista fornece a declaração. Onde não há IML, a autoridade local pode nomear um perito para aquele caso. A razão é de proteção: o que se conta como acidente pode ser agressão ou negligência, e só a perícia pode investigar. Em criança pequena, essa dúvida pesa ainda mais.\n\n| Tipo de morte | Quem fornece a declaração |\n|---|---|\n| Natural, com assistência médica e causa conhecida | Médico assistente; na sua falta, plantonista ou substituto |\n| Natural, sem causa esclarecida | Encaminhamento para verificação de óbito, conforme a rede local |\n| Causa externa ou suspeita | Médico legista do IML |\n\nO Código de Ética Médica acompanha: é vedado deixar de atestar óbito de paciente a quem se vinha assistindo, exceto quando houver indícios de morte violenta (art. 84), e é vedado atestar óbito não verificado pessoalmente ou de paciente não assistido, salvo como plantonista, substituto, ou em necropsia e verificação médico-legal (art. 83).\n\n> Na prova: queda, trânsito, afogamento, intoxicação, agressão: IML, mesmo que a morte venha depois de dias de internação.",
+  "correta": "**E: perito do Instituto Médico Legal.** A criança morreu em consequência de traumatismo craniano por queda de uma laje, uma causa externa. As 72 horas de internação e os exames que mostraram a hemorragia não mudam a natureza da morte. O Tratado de Pediatria da SBP, 6ª ed. (seção 6, cap. 1), afirma que, no trauma que leva a criança à morte, é obrigação ética e legal encaminhar o corpo ao IML, e somente ele dá a declaração. O horário (sábado, 18 horas) é distrator.",
+  "incorretas": {
+   "A": "**Médico assistente** é a resposta para a morte natural de quem ele vinha tratando. O art. 84, que obriga a atestar, traz no próprio texto a exceção para os indícios de morte violenta, e acidente entra nessa categoria.",
+   "B": "**Diretor do hospital** responde pela organização do serviço, mas o cargo não lhe dá atribuição de atestar uma morte por causa externa. Nenhum médico do hospital a tem nesse caso.",
+   "C": "**Médico plantonista da UTI** pode atestar no lugar do assistente quando a morte é natural, inclusive em um fim de semana. Ele constata o óbito e faz o encaminhamento, com as informações clínicas, mas não preenche a declaração de uma morte por queda.",
+   "D": "**Patologista do hospital** faz a necropsia clínica, voltada a esclarecer doenças. A morte violenta exige exame pericial, com valor para a Justiça, que é função do médico legista."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), transcrição do Código de Ética Médica (Resolução CFM n. 2.217/2018)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 6 (Causas externas, acidentes e violências), cap. 1 (Morbidade e mortalidade dos traumas não intencionais na infância e na adolescência)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 6 (Causas externas, acidentes e violências), cap. 5.8.2 (Infanticídio, filicídio e homicídio de crianças e adolescentes), parte O médico diante da morte de uma criança ou adolescente"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 4 (Atestado médico, aspectos éticos e jurídicos)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
  "12": {
   "alerta": "Dois itens do gabarito não seriam indicados hoje. A BCG, pelo Tratado de Pediatria da SBP, 6ª ed. (2025), é dada a crianças de até 5 anos comprovadamente não vacinadas; um escolar de 7 anos não a receberia na rotina. E a tríplice viral, para quem nunca foi vacinado, é hoje em duas doses, com intervalo mínimo de 30 dias, e não em dose única. O restante segue atual: completar difteria e tétano com a dupla adulto (hoje, de preferência, com uma das doses de tríplice acelular do tipo adulto), completar a hepatite B sem reiniciar e não vacinar contra o hemófilo uma criança saudável de 7 anos. Nenhuma das alternativas descreve exatamente a conduta de hoje; para a prova de 2001, a resposta é B.",
   "conceito": "Atualizar um cartão atrasado é um exercício de método. Para cada vacina, três perguntas: quantas doses válidas a criança já tem, quantas faltam para a idade dela, e se a idade mudou o produto ou tirou a indicação.\n\n### Vacina por vacina\n\n| Vacina | O que tem | O que a banca indicou em 2001 | O que mudou até o Tratado 6ª ed. |\n|---|---|---|---|\n| Tríplice bacteriana | 2 doses (2 e 4 meses) | 1 dose de dT | segue válido; uma das doses preferencialmente com dTpa |\n| Poliomielite | 4 doses | nada | doses atuais de reforço preferencialmente com a vacina inativada |\n| Hepatite B | 1 dose | mais 2 doses | segue válido |\n| Tríplice viral | nenhuma | 1 dose | hoje são 2 doses |\n| BCG | nenhuma | 1 dose | hoje só até os 5 anos |\n| Hemófilo tipo b | nenhuma | não aplicar | segue válido |\n\n### Difteria e tétano: completar, com o produto da idade\n\nAs duas doses do primeiro ano contam. Falta uma para fechar o esquema básico de três. Aos 7 anos, o produto deixa de ser a tríplice infantil: o Tratado registra que, acima de 7 anos, usa-se a dupla adulto (dT) ou a tríplice acelular do tipo adulto (dTpa). A dT tem menos toxoide diftérico que a formulação infantil. O comentário oficial justificou a troca pelo risco de reações graves ao componente coqueluche de células inteiras a partir dessa idade.\n\n### Hepatite B: a dose antiga vale\n\nA regra geral dos esquemas interrompidos é não reiniciar nem acrescentar doses (Red Book 2024). Com uma dose aos 3 anos e 5 meses, faltam duas para as três do esquema.\n\n### Hemófilo: a idade tirou a indicação\n\nA doença invasiva pelo *Haemophilus influenzae* tipo b é da criança pequena, e a vacinação de resgate da criança saudável vai até os 5 anos incompletos (Red Book 2024; tabela de atrasados do Nelson, 22ª ed., até 59 meses). Aos 7 anos, só se vacina quem tem condição de risco, como imunodeficiência, asplenia ou transplante.\n\n### BCG: a idade também tirou a indicação, mas depois de 2001\n\nEm 2001 o Ministério da Saúde vacinava o escolar sem BCG, sem exigir teste tuberculínico prévio. Hoje a vacina é dose única ao nascer e o resgate vai só até os 5 anos, porque a proteção mais sólida é contra as formas graves da criança pequena (meningoencefalite e tuberculose miliar).\n\n> **Na prova:** cartão atrasado se completa, nunca se reinicia. A idade muda o produto (dT a partir dos 7 anos) e retira indicações (Hib depois dos 5 anos; hoje, também a BCG).",
@@ -47,6 +81,54 @@
   "geradoEm": "2026-12-22",
   "conferido": false
  },
+ "25": {
+  "conceito": "Operadora, empresa ou hospital que limita exames cria um conflito entre o contrato de trabalho e o dever com o paciente. O Código de Ética Médica resolve esse conflito a favor do paciente e diz por onde reclamar.\n\n### O vínculo de emprego não suspende a ética\n\nSer contratado com carteira assinada (CLT) obriga a cumprir a jornada e as rotinas, mas não a praticar uma medicina pior. O Código diz que:\n\n- o médico não pode renunciar à liberdade profissional nem aceitar restrições que prejudiquem a eficiência e a correção do trabalho (princípio VIII);\n- nenhum regimento de instituição pública ou privada limita a escolha dos meios reconhecidos de diagnóstico e tratamento, salvo em benefício do paciente (princípio XVI);\n- é vedado permitir que interesses financeiros do empregador ou do financiador interfiram na escolha dos melhores meios disponíveis (art. 20);\n- é vedado deixar de usar os meios de diagnóstico e tratamento reconhecidos e ao alcance, em favor do paciente (art. 32).\n\nAutonomia do médico não é licença para pedir qualquer coisa. O próprio Código proíbe atos desnecessários (art. 14), e protocolos que organizam o uso de exames podem ser legítimos. O problema do enunciado é outro: a restrição foi criada para cortar gasto e barrou exames indispensáveis.\n\n### O caminho\n\nÉ direito do médico apontar falhas em normas, contratos e práticas da instituição quando as julgar indignas ou prejudiciais ao paciente, dirigindo-se aos órgãos competentes e, obrigatoriamente, à comissão de ética e ao Conselho Regional de Medicina (CRM). A comissão de ética é o grupo de médicos da própria instituição que zela pela conduta profissional; o CRM é o órgão que fiscaliza o exercício da medicina no estado.\n\nComunicar não é o fim da obrigação. Enquanto a situação se resolve, o médico continua a explicar ao paciente o que é necessário, a registrar no prontuário a indicação e a recusa de autorização, e a buscar o melhor cuidado possível.\n\n> Na prova: restrição da instituição que prejudica o paciente se leva ao CRM.",
+  "correta": "**D: comunicar o fato ao Conselho Regional de Medicina.** A norma da empresa, motivada por custo, limita meios indispensáveis de diagnóstico, o que contraria os princípios VIII e XVI e o art. 20. O órgão com competência para apurar e fazer cessar a interferência é o CRM (Código de Ética Médica, direitos dos médicos, inciso III, transcrito no Tratado de Pediatria da SBP, 6ª ed., seção 1, cap. 2). Pelo mesmo inciso, a comissão de ética da instituição também deve ser informada.",
+  "incorretas": {
+   "A": "**Avisar os responsáveis para eximir-se das consequências** usa a informação como defesa do médico. Informar a família é dever, mas não transfere a ela a solução nem apaga a responsabilidade de quem assiste a criança (art. 4º).",
+   "B": "**Pedir que as famílias paguem os exames** faz o paciente arcar com a economia da empresa e deixa a norma intacta para todos os outros. Quem não puder pagar fica sem o exame.",
+   "C": "**Encaminhar à rede pública** empurra para o sistema público um custo que é da operadora, atrasa o diagnóstico e não corrige a interferência na decisão médica.",
+   "E": "**Comunicar ao sindicato** faz sentido para questões trabalhistas, como salário e jornada, já que o vínculo é de emprego. A disputa aqui é sobre ética e qualidade do ato médico, matéria do Conselho, não do sindicato."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), transcrição do Código de Ética Médica (Resolução CFM n. 2.217/2018)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "34": {
+  "conceito": "Testemunhas de Jeová não aceitam transfusão de sangue por convicção religiosa. O respeito a essa convicção é real, e tem um limite que depende de quem será transfundido.\n\n### Adulto que decide por si e filho menor\n\nO adulto capaz e lúcido pode recusar para si o tratamento proposto, inclusive a transfusão: é o exercício da autonomia, o direito de decidir sobre o próprio corpo. O Tratado de Pediatria da SBP distingue essa situação da outra: quando há risco de vida para o filho menor, os pais não podem impor a ele os seus princípios e negar-lhe uma oportunidade de viver. A criança de três anos ainda não escolheu religião nem tem como avaliar a própria morte.\n\nO poder familiar (o conjunto de direitos e deveres dos pais sobre os filhos) existe para proteger. Vida e saúde da criança são asseguradas com prioridade pela Constituição e pelo Estatuto da Criança e do Adolescente, e o médico e a instituição representam a sociedade nesse dever.\n\n### O tempo decide o caminho\n\nA conduta muda conforme a urgência:\n\n- **Há tempo** (anemia estável, transfusão talvez necessária nos próximos dias): conversar, buscar alternativas aceitáveis pela família quando existirem, envolver a equipe e, sem acordo, recorrer à Vara da Infância e Juventude.\n- **Não há tempo** (risco iminente de morte): transfundir. O consentimento é presumido e o Código de Ética Médica excepciona essa situação nos arts. 22 e 31. A comunicação vem sem atrasar a transfusão.\n\nA Resolução CFM n. 2.232/2019 reforça os dois pontos: em risco relevante à saúde, o médico não deve aceitar a recusa feita em nome de um menor, e, na discordância insuperável com os responsáveis, comunica as autoridades competentes. Na prática, registra-se no prontuário o quadro, o esclarecimento, a recusa e a justificativa da transfusão, e avisa-se a direção do hospital.\n\nA anemia com insuficiência cardíaca congestiva do caso (o coração já não dá conta de levar oxigênio e acumula líquido) é o retrato de quem não pode esperar. Adiar a transfusão nessa situação é aceitar o risco de morte.\n\n> Na prova: menor com risco de morte, transfunde e depois comunica. Pedir autorização antes só quando houver tempo.",
+  "correta": "**D: realizar a transfusão e depois comunicar o fato ao juiz.** A criança está profundamente anêmica, com insuficiência cardíaca e risco de morrer se não for transfundida imediatamente. Nessas condições a recusa dos pais não vincula o médico (Tratado de Pediatria da SBP, 6ª ed., seção 1, cap. 9; Código de Ética Médica, arts. 22 e 31; Resolução CFM n. 2.232/2019, arts. 3º e 11). A comunicação à autoridade registra o conflito e protege a criança na continuidade do tratamento da leucemia, em que novas transfusões podem ser necessárias.",
+  "incorretas": {
+   "A": "**Pedir autorização ao juiz antes** é o caminho quando a transfusão pode esperar pela resposta. Aqui o enunciado diz que deve ser imediata. A vida não fica condicionada ao expediente do fórum.",
+   "B": "**Respaldo de mais dois profissionais** pode fortalecer uma decisão em casos de dúvida clínica, e é bom registrar a concordância de colegas. Não é requisito legal nem ético para tratar uma emergência clara, e reunir pareceres consome o tempo que falta.",
+   "C": "**Eritropoetina em dose alta, sem transfundir** troca o tratamento indicado por outro que o próprio caso descarta. O enunciado informa que a criança pode morrer se não for transfundida imediatamente: diante de risco iminente de morte, o dever do médico é fazer o que a situação exige naquele momento. Adiar a transfusão para tentar uma alternativa é, na prática, acatar a recusa dos pais, que não vale quando a vida do filho está em risco.",
+   "E": "**Respeitar a vontade dos pais** seria correto se o paciente fosse um dos pais, adulto, lúcido e recusando para si. Aplicado ao filho de três anos, é omissão que pode custar a vida dele."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 9 (Relação médico-paciente, as autonomias e o termo de consentimento livre e esclarecido), partes Os responsáveis legais como referência, O termo de consentimento livre e esclarecido, Conflitos e dilemas, Aspectos éticos e legais e Recomendações"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), transcrição do Código de Ética Médica (Resolução CFM n. 2.217/2018)"
+   },
+   {
+    "livro": "Resolução CFM n. 2.232/2019 (recusa terapêutica e objeção de consciência)",
+    "edicao": "Conselho Federal de Medicina",
+    "capitulo": "arts. 2º, 3º, 4º e 11. https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2019/2232_2019.pdf"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
  "48": {
   "alerta": "Em 2001 a banca considerou a tabela \"totalmente correta\". Pelo Tratado de Pediatria da SBP, 6ª ed. (2025), duas linhas dela estão superadas e uma terceira pede ressalva. (1) Poliomielite: a vacina oral (SABIN) é contraindicada em toda criança que vive com HIV, com ou sem sintomas e com qualquer contagem de linfócitos CD4, e até na criança exposta em que a infecção foi excluída; usa-se só a inativada (SALK) em todas as doses. A tabela aceitava a oral na assintomática. (2) Sarampo: a tríplice viral não deve ser aplicada na criança sintomática ou com imunossupressão grave. A tabela marcava \"sim\" na sintomática. (3) BCG, a ressalva: o \"sim\" da assintomática vale hoje para a dose do nascimento, na criança exposta e sem sintomas; a criança sabidamente infectada que não recebeu a BCG ao nascer não a recebe mais. O curioso é que o próprio comentário oficial já dizia que a vacina contra a poliomielite deveria ser obrigatoriamente a inativada. Para a prova de 2001, a resposta é E.",
   "conceito": "A tabela da questão cruza nove vacinas com dois tipos de criança infectada pelo HIV, a assintomática e a sintomática. Para julgá-la sem decorar, basta uma pergunta por linha: a vacina contém agente vivo?\n\n### A regra que organiza tudo\n\nVacinas inativadas não oferecem risco à criança que vive com HIV; no máximo respondem menos. Vacinas de agentes vivos atenuados podem causar doença pelo próprio agente vacinal no imunodeprimido, e seu uso é decidido caso a caso (Tratado de Pediatria da SBP, 6ª ed., seção 20, cap. 12). A criança infectada costuma nascer com resposta imune conservada, e por isso se vacina cedo, antes de uma possível deterioração.\n\n### A tabela de 2001 e a leitura de hoje\n\n| Vacina | Tipo | Tabela de 2001: assintomática / sintomática | Tratado 6ª ed. |\n|---|---|---|---|\n| BCG | viva | sim / não | ao nascer, no exposto assintomático; contraindicada no infectado não vacinado ao nascer; sem revacinação |\n| Tríplice bacteriana | inativada | sim / sim | rotina, na pentavalente |\n| Poliomielite oral | viva | sim, trocar pela inativada se disponível / não | contraindicada sempre |\n| Poliomielite inativada | inativada | sim / sim | a única usada, em todas as doses |\n| Sarampo | viva | sim / sim | tríplice viral: não na criança sintomática nem na imunossupressão grave |\n| Hemófilo tipo b | inativada | sim / sim | rotina; maior de 12 meses nunca vacinado recebe 2 doses |\n| Hepatite B | inativada | sim / sim | rotina; não vacinado previamente recebe 4 doses com dose dobrada |\n| Pneumococo | inativada | sim / sim | conjugada na rotina e polissacarídica 23-valente depois dos 2 anos |\n| Influenza | inativada | sim / sim | inativada, anual, a partir dos 6 meses |\n\n### O que define \"imunossupressão grave\"\n\nPara as vacinas virais vivas, o Tratado usa a contagem de linfócitos T CD4: menos de 15% nos menores de 5 anos, ou menos de 200 células por mm3 nos maiores de 5 anos. Acima disso, sem manifestações clínicas de imunodeficiência e com estabilidade por pelo menos 6 meses, tríplice viral e varicela são indicadas, em vacinas separadas (não na apresentação tetra viral).\n\n### Por que a oral contra a poliomielite sai até de quem não tem sintomas\n\nO vírus vacinal é eliminado nas fezes e pode alcançar pessoas imunodeprimidas da casa. Por isso a contraindicação vale também para os contatos domiciliares: a criança exposta ao HIV, mesmo não infectada, recebe a vacina inativada, porque convive com a mãe.\n\n> **Na prova:** no HIV, inativada sempre pode. Viva depende da imunidade: BCG só ao nascer no assintomático, tríplice viral só sem imunossupressão grave, poliomielite oral nunca.",
@@ -72,6 +154,36 @@
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 2",
     "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina poliomielite"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "52": {
+  "alerta": "Questão datada, sobre a pauta das entidades médicas da época. O credenciamento universal não é norma do Código de Ética Médica nem obrigação legal dos planos de saúde; a lei apenas proíbe que a operadora imponha exclusividade ao médico. Tem pouco valor para as provas atuais.",
+  "conceito": "Esta questão é de política profissional, não de clínica nem de um artigo do Código. Ela pergunta qual era a principal meta da categoria médica na prática privada numa época em que os planos de saúde mudavam o mercado de trabalho, como o próprio enunciado descreve.\n\n### O problema da época\n\nNo mercado intermediado, a operadora escolhe quais médicos entram na sua lista (a rede credenciada) e quanto paga. O médico de fora não recebe pelo plano, e o paciente só tem cobertura com quem está na lista. Isso dá à empresa poder sobre os dois lados: quem pode atender, por quanto e em que condições.\n\n**Credenciamento universal** é a proposta de que todo médico habilitado que queira possa atender os usuários dos planos, sem seleção pela operadora. Com isso, o paciente escolhe livremente o médico e o profissional não depende de ser aceito na lista. Essa proposta aparece como bandeira do Movimento de Dignidade Médica em notícia do Conselho Federal de Medicina sobre a lei de planos de saúde de Pernambuco.\n\n### Onde o Código toca no assunto\n\nO Código de Ética Médica não usa essa expressão, mas traz os valores que sustentavam o debate: a medicina não pode ser exercida como comércio (princípio IX), o trabalho do médico não pode ser explorado por terceiros com objetivo de lucro (princípio X), e o médico precisa de condições de trabalho e remuneração justa (princípio III).\n\nA lei que regula os planos (Lei 9.656/1998, art. 18, inciso III) deu um passo mais modesto: o profissional pode se vincular a quantas operadoras quiser, e elas não podem impor exclusividade. Isso é diferente de obrigar o plano a aceitar todos os médicos.\n\n### Como separar as alternativas\n\nAs outras opções tratam de partes do problema (tempo de consulta, tabela, piso, cooperativa). A banca pediu o \"objetivo fundamental\" para aprimorar ao mesmo tempo a assistência, a relação médico-paciente e a remuneração, e considerou que a livre participação de todos, com livre escolha pelo paciente, é a que alcança os três.",
+  "correta": "**E: credenciamento universal dos médicos.** Era a reivindicação que juntava o interesse do paciente (escolher o médico em quem confia) e o do profissional (não depender da seleção da operadora para trabalhar). É a resposta do gabarito oficial e deve ser lida como retrato da pauta das entidades médicas naquele período, sem artigo do Código de Ética Médica ou capítulo do Tratado de Pediatria da SBP que a estabeleça como meta.",
+  "incorretas": {
+   "A": "**Número de atendimentos por jornada** trata da qualidade e da carga de trabalho. O Código já dá ao médico o direito de decidir o tempo dedicado a cada paciente, sem se deixar prejudicar pelo acúmulo de consultas (direitos, inciso VIII), e a alternativa não toca na relação com as operadoras.",
+   "B": "**Autonomia nas cooperativas médicas** se limita a quem é cooperado. Cooperativa é uma das formas de intermediação, não o conjunto da prática privada, e a autonomia profissional vale em qualquer vínculo.",
+   "C": "**Mudança na tabela dos planos** mira a remuneração, um dos pontos citados no enunciado, e por isso atrai. Reajustar valores não muda quem escolhe o médico nem o poder de exclusão da operadora.",
+   "D": "**Piso de 20 salários por 20 horas** é uma reivindicação própria do trabalho assalariado. O enunciado pergunta pela prática privada, em que o médico costuma receber por atendimento."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), transcrição do Código de Ética Médica (Resolução CFM n. 2.217/2018)"
+   },
+   {
+    "livro": "Médicos apresentam Lei 12.562 em Brasília (notícia de 29/04/2004)",
+    "edicao": "Portal do Conselho Federal de Medicina",
+    "capitulo": "definição de credenciamento universal e livre escolha. https://portal.cfm.org.br/noticias/medicos-apresentam-lei-12-562-em-brasilia/"
+   },
+   {
+    "livro": "Lei n. 9.656, de 3 de junho de 1998 (planos de saúde)",
+    "edicao": "Planalto",
+    "capitulo": "art. 18, inciso III. https://www.planalto.gov.br/ccivil_03/leis/l9656.htm"
    }
   ],
   "geradoEm": "2026-12-22",

@@ -1,4 +1,58 @@
 {
+ "2": {
+  "conceito": "O pai recusa o antibiótico, pede a radiografia e diz que vai procurar outro médico. O enunciado informa que a criança está estável. A pergunta é o que fazer com o exame, e por trás dela há outra: até onde vai a autonomia dos pais.\n\n### A autonomia dos pais e o seu limite\n\nNa criança, a autonomia é exercida pelos pais ou responsáveis, que podem consentir ou recusar o que se propõe (Tratado de Pediatria da SBP, 6ª ed., seção 1, cap. 2). O Código de Ética Médica manda respeitar essa decisão, salvo em risco iminente de morte (art. 31). Mas o capítulo sobre alta (cap. 5) deixa claro que o médico não está obrigado a acatar o desejo dos pais quando ele contraria o melhor interesse do paciente, porque pesam a beneficência (fazer o bem) e a não maleficência (evitar o dano).\n\nAqui não há gravidade imediata, e o pai não está abandonando o tratamento: vai buscar outra opinião. Isso é um direito, e o médico não pode se opor a segunda opinião pedida pelo representante legal (art. 39).\n\n### A radiografia\n\nOs exames fazem parte do prontuário, e o conteúdo dele pertence ao paciente (cap. 6). O hospital tem a guarda, mas é vedado negar acesso ou cópia quando pedidos (art. 88). Levar a imagem ao próximo médico também evita que a criança seja irradiada de novo.\n\n### O que completa a conduta\n\nO enunciado já traz duas medidas certas: entregar a receita e registrar no prontuário. Registrar significa anotar o diagnóstico, o que foi explicado, a recusa, o estado clínico no momento, a orientação sobre sinais de piora e de retorno e o que foi entregue. Vale orientar o pai, sem retaliação, a voltar a qualquer hora.\n\n### Quando seria diferente\n\nSe a criança estivesse em risco, ou se a recusa fosse de qualquer tratamento, o cenário mudaria: proteger a criança passaria à frente, com comunicação ao Conselho Tutelar ou à Vara da Infância e Juventude. Para a internada cuja alta é indevida, o Tratado recomenda justamente recorrer à Justiça quando o diálogo falha.",
+  "correta": "**A: entregar a radiografia ao pai, respeitando o princípio ético da autonomia.** O representante legal tem direito de acesso aos documentos do filho (art. 88 do Código de Ética Médica) e de buscar outro médico. Com a criança estável e a receita entregue, respeitar essa escolha não a expõe a dano imediato, desde que o ocorrido e as orientações fiquem registrados.",
+  "incorretas": {
+   "B": "**Fazer registro policial para se resguardar** trata um desacordo sobre antibiótico como caso de polícia, expõe informações sob sigilo sem dever legal e destrói a chance de a família voltar. A proteção do médico está no prontuário bem escrito.",
+   "C": "**Exigir termo de responsabilidade para entregar** coloca uma condição num direito que não admite condição. Além disso, assinatura do responsável não apaga o dever do médico para com a criança: o Tratado lembra, a respeito da alta, que não há documento que o isente juridicamente.",
+   "D": "**Reter a radiografia por pertencer ao hospital** confunde guarda com propriedade. A instituição conserva o prontuário e deve fornecer o exame ou cópia a quem tem direito.",
+   "E": "**Comunicar ao Conselho Tutelar por negligência** se precipita. Negligência é deixar de prover o cuidado de que a criança precisa, e o pai declara que vai procurar outro médico. A comunicação passa a ser devida se houver risco, piora ou sinal de que o cuidado não será buscado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 5 (Alta em pediatria: aspectos éticos e jurídicos)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 6 (Prontuário médico da criança e do adolescente: aspectos éticos)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), parte Autonomia, e Código de Ética Médica, arts. 31, 39 e 88"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "23": {
+  "conceito": "Preencher a causa da morte é contar uma história de trás para a frente: o que matou, o que levou a isso e onde tudo começou. A prova cobra essa lógica.\n\n### A estrutura da declaração de óbito\n\nDeclaração de Óbito é o formulário oficial em que o médico atesta a morte. No bloco das causas há duas partes (Ministério da Saúde, Manual de instruções para preenchimento da Declaração de Óbito):\n\n- **Parte I:** a sequência que levou diretamente à morte. A linha a recebe a causa terminal ou imediata; as linhas seguintes, o que produziu a anterior, lendo \"devido a\"; a última linha preenchida é a **causa básica**.\n- **Parte II:** outras condições importantes que contribuíram para a morte, mas não entraram na cadeia da Parte I.\n\nCausa básica é a doença ou lesão que iniciou a sequência de acontecimentos que conduziu à morte. É ela que alimenta as estatísticas de mortalidade. A orientação é um diagnóstico por linha.\n\n### Montando a cadeia deste lactente\n\nA comunicação interventricular (CIV) é um orifício na parede entre os ventrículos. Quando é grande, o sangue passa do ventrículo esquerdo para o direito e vai em excesso para o pulmão: é o hiperfluxo pulmonar. O pulmão encharcado infecta com facilidade, e daí as pneumonias de repetição. De cima para baixo:\n\n| Linha | Registro | Papel |\n|---|---|---|\n| I a | Pneumonia | causa imediata |\n| I b | Hiperfluxo pulmonar | o que favoreceu a pneumonia |\n| I c | Comunicação interventricular | causa básica |\n| II | Trissomia do cromossomo 21 | contribuiu, fora da cadeia |\n\n### E a insuficiência cardiorrespiratória?\n\nEla descreve o momento final de praticamente qualquer morte e não diz qual doença matou. A linha a pede a doença ou lesão que provocou a morte, e neste caso ela é a pneumonia.\n\n### E a síndrome de Down?\n\nA trissomia se associa à cardiopatia e piora o prognóstico, mas a sequência que matou a criança é cardíaca e pulmonar, por isso ela vai na Parte II. O livro de pronto-socorro do Instituto da Criança da USP traz um exemplo do mesmo desenho: criança com síndrome de Down que morre por complicações de cirrose, com a cadeia hepática na Parte I e a síndrome na Parte II.",
+  "correta": "**C: PARTE I: a) pneumonia b) hiperfluxo pulmonar c) comunicação interventricular e PARTE II: trissomia do cromossomo 21.** A Parte I vai da causa imediata (pneumonia) à causa básica (comunicação interventricular), passando pelo mecanismo que liga as duas (hiperfluxo pulmonar), e a trissomia entra como condição contribuinte.",
+  "incorretas": {
+   "A": "**Pneumonia e CIV, com a trissomia na Parte II** acerta as pontas e a Parte II, mas pula o elo do meio. Uma comunicação entre os ventrículos não causa pneumonia sem explicação; é o excesso de sangue no pulmão que liga as duas, e o enunciado o fornece.",
+   "B": "**Insuficiência cardiorrespiratória, pneumonia e CIV, Parte II em branco** começa a cadeia por um modo de morrer no lugar de uma doença e omite a síndrome de Down, que contribuiu para o desfecho.",
+   "D": "**Trissomia na linha c e CIV na Parte II** inverte os papéis. A CIV é o defeito que produziu o hiperfluxo e a pneumonia; a Parte II é justamente para o que ficou fora dessa sequência. Além disso, repete o erro de abrir com insuficiência cardiorrespiratória.",
+   "E": "**Tudo em uma única sequência na Parte I** faz da trissomia a causa básica, abre com um modo de morrer e deixa a Parte II vazia, como se nada tivesse apenas contribuído. A banca quer a cadeia cardíaca e pulmonar separada da condição associada."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Declaração de Óbito: manual de instruções para preenchimento",
+    "edicao": "texto oficial",
+    "capitulo": "parte das causas da morte (Partes I e II) e definição de causa básica, https://portal.cfm.org.br/wp-content/uploads/2023/01/cartilha_declaracao_obito.pdf"
+   },
+   {
+    "livro": "Pronto-Socorro, coleção Pediatria do Instituto da Criança e do Adolescente HCFMUSP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 83 (Declaração de óbito), parte Morte de pacientes com doença crônica, Figura C",
+    "pagina": "496-497"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
  "39": {
   "conceito": "Mãe portadora do vírus da hepatite B, recém-nascido na sala de parto. O enunciado já entrega a profilaxia (vacina e imunoglobulina) e pergunta só uma coisa: a amamentação precisa esperar?\n\n### Onde está o risco de transmissão\n\nHBsAg é o antígeno de superfície do vírus da hepatite B; a mãe HBsAg positiva tem o vírus circulando. A transmissão para o filho acontece quase toda no parto, pelo contato com o sangue materno. O Tratado de Pediatria da SBP, 6ª ed., dá os números: sem profilaxia, o risco para o recém-nascido é de 70 a 90% quando a mãe tem também o HBeAg, marcador de carga viral alta, e de 5 a 20% quando só o HBsAg é positivo. A transmissão dentro do útero ocorre em menos de 2% das gestações.\n\nO que torna essa infecção tão importante é a idade em que ela acontece: adquirida no período neonatal, a hepatite B se torna crônica em cerca de 90% dos casos, contra 5 a 10% no adulto.\n\n### E o leite?\n\nO HBsAg é encontrado no leite materno, assim como na saliva e nas lágrimas. Mas detectar o antígeno não significa transmitir a doença. Os estudos mostram que a amamentação por mães HBsAg positivas não aumenta de forma significativa o risco de infecção do lactente, e a vacina com a imunoglobulina elimina qualquer risco teórico restante. O quadro de infecções de transmissão vertical do Tratado resume em duas colunas: risco de transmissão pelo aleitamento, não; amamentação indicada, sim.\n\nDaí a recomendação expressa do Red Book 2024: não é preciso adiar o início da amamentação até que a criança seja imunizada.\n\n### A profilaxia, que corre em paralelo\n\n- Vacina contra hepatite B nas primeiras 12 horas de vida.\n- Imunoglobulina hiperimune contra hepatite B (HBIG) também logo ao nascer, em outro local de aplicação. O capítulo de hepatites virais do Tratado admite a imunoglobulina até 72 horas de vida, mas a recomendação do capítulo de imunizações e do Red Book é fazê-la junto com a vacina, nas primeiras 12 horas.\n- Completar o esquema vacinal; com a pentavalente, o lactente recebe quatro doses ao todo (nascimento, 2, 4 e 6 meses).\n- Testar a criança (anti-HBs e HBsAg) entre 9 e 12 meses, para confirmar que ficou protegida e não se infectou.\n\nAs duas medidas, profilaxia e amamentação, não disputam a primeira hora de vida. Atrasar a mamada para esperar a injeção não reduz risco algum e tira do recém-nascido o contato precoce com o peito.\n\n> **Na prova:** mãe HBsAg positiva amamenta desde a sala de parto; vacina e imunoglobulina nas primeiras 12 horas, sem condicionar uma coisa à outra.",
   "correta": "**B: permitir a amamentação logo após o parto, independentemente da criança ter recebido vacina e imunoglobulina.** A amamentação por mãe HBsAg positiva não aumenta de forma significativa o risco de infecção, e não há necessidade de adiar o seu início até a imunização (Red Book 2024, Breastfeeding and Human Milk). O Tratado de Pediatria da SBP, 6ª ed. (seção 10, cap. 12, Quadro 2), classifica o aleitamento como indicado na hepatite B materna. A profilaxia é feita em paralelo, nas primeiras 12 horas.",

@@ -1,4 +1,28 @@
 {
+ "21": {
+  "conceito": "Um médico querido na região, uma fórmula antiga, bons relatos e entrevistas. Nada disso é prova. A questão pergunta se a experiência pessoal autoriza tratar e divulgar.\n\n### Relato de sucesso não é evidência\n\nSem grupo de comparação, não há como saber se o paciente melhorou pelo remédio, pela evolução natural, pelo restante do tratamento ou pela expectativa. A asma, que vai e volta em crises, é terreno fértil para esse engano. E \"aparentemente inócuo\" não é o mesmo que seguro: substância pouco estudada tem riscos desconhecidos.\n\nA autonomia do médico para prescrever é real, mas o próprio código a limita ao que é cientificamente reconhecido. Entre os princípios fundamentais, o médico aceita escolhas do paciente desde que adequadas ao caso e cientificamente reconhecidas.\n\n### O caminho para algo novo\n\nUma observação clínica interessante pode, sim, virar ciência, mas por outra porta: protocolo de pesquisa aprovado por comitê de ética, consentimento dos responsáveis e assentimento da criança. O artigo 102 obriga a usar a terapêutica correta quando liberada no País e, no parágrafo único, permite a experimental quando aceita pelos órgãos competentes e com consentimento esclarecido. A fórmula do enunciado não passou por nada disso.\n\n### O que se pode dizer ao público\n\n- **Artigo 111:** a participação do médico em meios de comunicação de massa deve ter caráter exclusivamente de esclarecimento e educação.\n- **Artigo 112:** é vedado divulgar assunto médico de forma sensacionalista, promocional ou inverídica.\n- **Artigo 113:** é vedado divulgar, fora do meio científico, tratamento ou descoberta cujo valor não esteja expressamente reconhecido por órgão competente.\n\nAs regras de publicidade foram flexibilizadas pela Resolução CFM n. 2.336/2023, que permite redes sociais próprias, preços e entrevistas com finalidade educativa. O limite deste caso permaneceu: continua vedado divulgar método ou técnica não reconhecidos pelo CFM, e quem dá entrevista não pode buscar clientela nem reivindicar exclusividade de um tratamento.\n\n> Na prova: são duas infrações empilhadas, usar o que não tem comprovação e anunciar para leigos.",
+  "correta": "**E: transgride o CEM, porque o tratamento não é reconhecido pela comunidade científica como seguro e eficaz, e faz propaganda inadequada.** A resposta cobre as duas condutas: empregar como rotina uma terapia experimental fora das condições do artigo 102 e divulgá-la ao público leigo, o que os artigos 112 e 113 vedam (Tratado de Pediatria da SBP, seção 1, caps. 2 e 13).",
+  "incorretas": {
+   "A": "**transgride porque, mesmo com sucesso, o tratamento não deve ir à imprensa leiga** vê a divulgação e deixa passar o uso. Manter a fórmula longe dos jornais não a tornaria aceitável para tratar crianças com asma.",
+   "B": "**age corretamente, pois observações clínicas dão início a estudos** fala de como a pesquisa nasce, o que é verdade, e não do que este médico faz. Ele não montou estudo nenhum: trata, obtém fama e concede entrevistas.",
+   "C": "**age corretamente, pois há sucesso e as substâncias parecem sem risco** aceita duas impressões como demonstração. Eficácia e segurança precisam ser medidas, e a falta de relato de dano num produto pouco estudado não o isenta de causar um.",
+   "D": "**age corretamente, pois cabe ao médico escolher o método e divulgar sua experiência** transforma autonomia profissional em licença irrestrita. A escolha é livre entre meios reconhecidos, e a experiência sem comprovação se discute entre pares, não como anúncio."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), Código de Ética Médica, capítulo I (princípio XXI), capítulo XII, art. 102, e capítulo XIII, arts. 111 a 113"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 13 (Publicidade médica), Resolução CFM n. 2.336/2023, arts. 10, 11 e 13"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
  "22": {
   "alerta": "A resposta continua valendo: encefalopatia nos sete dias seguintes a uma vacina com componente coqueluche contraindica qualquer nova dose desse componente, de células inteiras ou acelular. O que mudou foi o calendário em volta do caso: hoje a segunda dose contra sarampo, caxumba e rubéola é dada aos 15 meses (tetra viral), e não mais como reforço entre 4 e 6 anos, e o segundo reforço da tríplice bacteriana é aos 4 anos (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1).",
   "conceito": "A vacina tríplice bacteriana junta três antígenos: o toxoide diftérico, o toxoide tetânico e o componente coqueluche (pertussis). Quase tudo o que ela causa de reação vem do terceiro. Por isso, diante de um evento adverso importante, a pergunta prática é uma só: dá para manter o componente coqueluche trocando a formulação, ou é preciso tirá-lo de vez?\n\n### O que o componente coqueluche pode causar\n\nO Tratado de Pediatria da SBP (6ª ed., seção 21, cap. 1) descreve o componente pertussis como o responsável pela maior reatogenicidade da vacina: febre, irritabilidade, sonolência e reações no local da aplicação. Entre os eventos graves, cita a síndrome hipotônica hiporresponsiva (que o Red Book 2024 também chama de colapso ou estado semelhante a choque), a convulsão febril e o choro persistente. A vacina acelular, feita só com frações purificadas da bactéria, tem risco menor desses eventos e eficácia semelhante à de células inteiras.\n\n### Três degraus de conduta\n\n| O que aconteceu depois da dose | O que fazer nas doses seguintes |\n|---|---|\n| Febre alta, irritabilidade, choro persistente, episódio hipotônico hiporresponsivo, convulsão febril | Notificar e continuar o esquema com a tríplice acelular (DTPa) |\n| Encefalopatia nos sete dias seguintes | Contraindicar qualquer vacina com componente coqueluche, de células inteiras ou acelular, e completar com a dupla infantil (DT) |\n| Criança que chega aos 7 anos com esquema por completar | Passar para a dupla adulto (dT) ou a tríplice acelular do adulto (dTpa) |\n\nAs duas primeiras linhas estão no Tratado de Pediatria da SBP, 4ª ed. (seção 14, cap. 25); a terceira, no quadro de profilaxia do tétano da 6ª ed. (seção 8, cap. 3, Anexo 3), que separa os produtos por idade: DTP ou DT de 1 a 7 anos, dT ou dTpa acima de 7 anos. O Red Book 2024 diz o mesmo com outras palavras: encefalopatia (coma, rebaixamento do nível de consciência ou convulsões prolongadas) sem outra causa identificável, até sete dias depois de uma dose, é contraindicação ao componente pertussis; já o episódio hipotônico hiporresponsivo não contraindica doses seguintes.\n\n### Lendo o caso\n\nA criança teve, no quinto dia depois da tríplice bacteriana, três crises convulsivas e alteração de comportamento que durou 72 horas. Não é uma convulsão febril isolada nas primeiras horas: é um quadro neurológico prolongado, dentro da janela de sete dias. Isso é encefalopatia pós-vacinal, e o degrau é o segundo. Aos 5 anos ela ainda está na faixa da dupla infantil. A história não muda nada na vacina de sarampo, caxumba e rubéola, que não tem relação com o evento.\n\n> **Na prova:** convulsão ou episódio hipotônico depois da DTP, trocar por acelular. Encefalopatia em até sete dias, nunca mais coqueluche: dupla infantil até os 7 anos, dupla adulto depois.",
@@ -31,6 +55,41 @@
     "edicao": "ed. 2024",
     "capitulo": "Pertussis (Whooping Cough), seção Contraindications and Precautions to DTaP Immunization",
     "pagina": "664"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "29": {
+  "alerta": "Hoje o caminho depende do que se pretende fazer. Se é pesquisa, há análise ética prévia por CEP (Lei n. 14.874/2024). Se é o tratamento de uma única paciente com medicamento promissor ainda sem registro, existe o uso compassivo, que exige anuência da Anvisa, com pedido iniciado pelo patrocinador (RDC n. 38/2013, posterior à prova): a autorização do CEP do hospital, sozinha, não libera o remédio. O gabarito D vale para o experimento descrito no enunciado.",
+  "conceito": "A situação comove: uma menina de três anos, leucemia que já resistiu a vários tratamentos e um artigo recente com metade de remissões. A vontade de tentar é compreensível. A questão quer saber o que precisa vir antes da tentativa.\n\n### Experimentar é diferente de tratar\n\nTratar é aplicar algo de eficácia e segurança já reconhecidas. Um medicamento ainda em teste no exterior não tem essa condição aqui: 20 remissões em 40 pacientes, num único trabalho, são um sinal promissor, sem informação suficiente sobre toxicidade, duração da resposta ou dose na criança. Administrá-lo é experimentar em um ser humano.\n\nA pesquisa distingue-se também pelo propósito. O tratamento busca o bem daquele paciente; a pesquisa busca conhecimento, em geral para pacientes futuros. Por isso ela pede salvaguardas próprias, maiores em quem é vulnerável.\n\n### O que o código exige\n\n- **Artigo 100:** aprovação de protocolo para pesquisa em seres humanos, conforme a legislação.\n- **Artigo 101:** consentimento livre e esclarecido do representante legal e, no menor, também o assentimento na medida de sua compreensão.\n- **Artigo 102, parágrafo único:** terapêutica experimental só quando aceita pelos órgãos competentes e com consentimento esclarecido.\n\nA análise prévia é feita pelo **Comitê de Ética em Pesquisa (CEP)**, colegiado independente que avalia se os riscos se justificam, se as crianças são mesmo necessárias no estudo e se a família será informada com clareza. A Lei n. 14.874/2024 confirma que a pesquisa com seres humanos se sujeita a análise ética prévia.\n\n### E quando não resta outra opção\n\nA Declaração de Helsinque, no item 37 da versão citada pelo Tratado, admite que, sem intervenção comprovada ou depois de falha dela, o médico use uma não comprovada: após buscar aconselhamento especializado, com consentimento informado e havendo esperança real de benefício. Não é uma porta para agir sozinho. O mesmo item pede que a intervenção passe a ser estudada e que a informação seja registrada.\n\nO uso fora de bula (off label) é outra coisa: o medicamento tem registro na Anvisa e é empregado em idade, dose ou indicação diferentes da aprovada. O do enunciado nem isso tem.\n\n> Na prova: droga em teste, criança e nenhuma autorização formam infração, por melhor que seja a intenção.",
+  "correta": "**D: infringiu o Código de Ética Médica, pois não pediu autorização prévia ao Comitê de Ética em Pesquisa do seu hospital.** O médico decidiu iniciar um experimento, e experimento em ser humano exige protocolo aprovado antes do primeiro uso, além do consentimento dos responsáveis (artigos 100 a 102, reproduzidos no Tratado de Pediatria da SBP, seção 1, cap. 2). A melhora clínica prévia da paciente dava tempo para cumprir as etapas.",
+  "incorretas": {
+   "A": "**agiu corretamente, pois a intenção era salvar a paciente** julga a conduta pelo propósito. Boa intenção não mede risco nem informa a família, e a história da pesquisa com crianças está cheia de danos feitos em nome do bem.",
+   "B": "**agiu corretamente, já que o tratamento padrão falhou** apresenta a condição que abre a discussão sobre terapia experimental, não a que a encerra. A falha do padrão precisa vir acompanhada de autorização dos órgãos competentes e consentimento.",
+   "C": "**infringiu porque o ensaio inglês tinha poucas crianças** chega ao veredito pelo motivo errado. O tamanho da amostra limita a confiança no resultado, mas um estudo dez vezes maior, feito fora, também não dispensaria a aprovação para experimentar aqui.",
+   "E": "**agiu corretamente, pois o tratamento é prerrogativa do médico em acordo com o paciente** vale para escolhas entre opções reconhecidas. Para o que está em teste, o acordo entre médico e família não basta, e uma criança de três anos ainda depende da decisão dos pais."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), Código de Ética Médica, capítulo XII, arts. 100 a 102"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 12 (Pesquisas em Pediatria), partes Medicamentos off label, Consentimento livre e esclarecido em pesquisas e O poder decisório do menor"
+   },
+   {
+    "livro": "Lei n. 14.874/2024 (pesquisa com seres humanos)",
+    "edicao": "Presidência da República, 2024",
+    "capitulo": "Arts. 2º, 6º, 18 e 24. https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14874.htm"
+   },
+   {
+    "livro": "Resolução RDC n. 38/2013 (acesso expandido, uso compassivo e fornecimento pós-estudo)",
+    "edicao": "Anvisa, 2013",
+    "capitulo": "Arts. 1º a 5º. https://cep.ufc.br/images/sampledata/_RESOLUCAO_RDC_38__de_12.08.13_-ACESSO_EXPANDIDO.pdf"
    }
   ],
   "geradoEm": "2026-12-22",

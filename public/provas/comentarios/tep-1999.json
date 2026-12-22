@@ -1,4 +1,52 @@
 {
+ "6": {
+  "conceito": "Recusa de tratamento em criança é um dos cenários mais cobrados de ética, e quase sempre se resolve com duas perguntas: há risco iminente de morte? Quem está recusando decide por si ou por outra pessoa?\n\n### A regra geral é pedir consentimento\n\nConsentimento livre e esclarecido é a autorização que o paciente, ou o seu representante legal, dá depois de entender o que será feito, com riscos, benefícios e alternativas. É a forma prática do princípio da autonomia, ou seja, do direito de decidir sobre si. A criança não tem capacidade civil para consentir, então quem consente são os pais, e o médico procura ouvir a criança na medida em que ela entende (o chamado assentimento, que é a concordância de quem ainda não pode consentir).\n\nO Código de Ética Médica em vigor proíbe o médico de deixar de obter esse consentimento (art. 22) e de desrespeitar a decisão do paciente ou do representante sobre exames e tratamentos (art. 31). Os dois artigos terminam com a mesma exceção: o risco iminente de morte.\n\n### Por que o risco de morte muda tudo\n\nOs pais decidem pelo filho para protegê-lo, não porque sejam donos dele. O Tratado de Pediatria da SBP lembra que o dever do médico de buscar o bem da criança existe independentemente do dever dos pais, e que, quando eles recusam uma terapia claramente benéfica, deve prevalecer o melhor interesse da criança. Na emergência com risco de morte, o consentimento é considerado presumido: faz-se o necessário sem esperar autorização. A lei penal acompanha: intervenção médica ou cirúrgica sem consentimento, justificada por iminente perigo de vida, não é constrangimento ilegal (Código Penal, art. 146, parágrafo 3º).\n\n| Situação | O que fazer |\n|---|---|\n| Conflito sem risco iminente de morte | Ampliar o diálogo (equipe, avós, tios); sem acordo, ofício à Vara da Infância e Juventude |\n| Risco iminente de morte | Tratar; consentimento presumido; registrar tudo em prontuário |\n\n(Tratado, 6ª ed., seção 1, cap. 9, Recomendações.)\n\nUma resolução do CFM sobre recusa terapêutica (n. 2.232/2019) diz o mesmo: o direito de recusar é do paciente adulto e capaz, em tratamento eletivo; na urgência com iminente perigo de morte, o médico adota as medidas necessárias apesar da recusa; e, na discordância insuperável sobre o tratamento de um menor, comunica as autoridades competentes (Ministério Público, polícia, Conselho Tutelar). Comunicar é obrigação, mas a comunicação não autoriza atrasar o tratamento de quem pode morrer.\n\n> Na prova: risco iminente de morte em criança, o médico trata. Autorização e comunicação não podem custar tempo ao paciente.",
+  "correta": "**D: manter a indicação e encaminhar para a cirurgia.** O caso reúne as três condições que dispensam o consentimento: paciente incapaz de decidir (pré-escolar), tratamento com indicação absoluta e imediata, e iminente perigo de vida, já confirmado por cirurgião e conferência médica. A recusa do pai não impede o ato (Código de Ética Médica, arts. 22 e 31; Tratado de Pediatria da SBP, 6ª ed., seção 1, cap. 9). Na prática, opera-se, registra-se em prontuário o esclarecimento dado, a recusa e a justificativa, e comunica-se o fato pelos canais da instituição.",
+  "incorretas": {
+   "A": "**Tratamento conservador** seria aceitável se fosse uma alternativa médica razoável e o quadro permitisse escolha. Aqui o enunciado diz que a cirurgia é absoluta e imediata. Trocar de tratamento só para evitar o conflito é oferecer à criança uma conduta pior porque o pai não quer a melhor.",
+   "B": "**Parecer de médico de notório saber** não acrescenta nada: a indicação já foi confirmada pelo cirurgião e por conferência médica, atendendo ao pedido do pai. O médico não pode se opor a uma segunda opinião pedida pela família (art. 39), mas essa etapa já aconteceu, e adiar mais aumenta o risco de morte.",
+   "C": "**Termo de responsabilidade assinado pelo pai** daria a impressão de que a assinatura transfere a ele o direito de deixar o filho morrer e livra o médico. Não faz nem uma coisa nem outra: a responsabilidade pelo ato ou pela omissão continua com o médico (art. 4º), e a vida da criança não é bem de que o pai possa dispor.",
+   "E": "**Aguardar o juizado** descreve o caminho dos conflitos sem urgência, quando há tempo para o diálogo e para a decisão judicial. Com perigo iminente de vida, esperar é causar dano por omissão. A autoridade é comunicada sem que a cirurgia fique parada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), transcrição do Código de Ética Médica (Resolução CFM n. 2.217/2018)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 9 (Relação médico-paciente, as autonomias e o termo de consentimento livre e esclarecido), partes Os responsáveis legais como referência, O termo de consentimento livre e esclarecido, Conflitos e dilemas, Aspectos éticos e legais e Recomendações"
+   },
+   {
+    "livro": "Resolução CFM n. 2.232/2019 (recusa terapêutica e objeção de consciência)",
+    "edicao": "Conselho Federal de Medicina",
+    "capitulo": "arts. 2º, 3º, 4º e 11. https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2019/2232_2019.pdf"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "22": {
+  "conceito": "Passagem de plantão é um tema que volta muito na prova, sempre com uma história parecida: alguém se atrasa, alguém tem pressa, e acontece um desfecho ruim no intervalo. A banca quer saber de quem é a infração.\n\n### O que o Código diz\n\nAs normas do Código de Ética Médica vêm escritas como proibições (\"é vedado ao médico\"). No capítulo de responsabilidade profissional, três delas cercam o problema:\n\n- **Art. 8º**: afastar-se das atividades, mesmo temporariamente, sem deixar outro médico encarregado dos pacientes internados ou em estado grave.\n- **Art. 9º**: deixar de comparecer a plantão no horário combinado ou abandoná-lo sem a presença de substituto, salvo por justo impedimento. Se o substituto falta, cabe à direção técnica do estabelecimento providenciar a substituição.\n- **Art. 55**: deixar de informar ao substituto o quadro dos pacientes ao ser substituído no fim do turno.\n\nO artigo 55 ajuda a entender a lógica dos outros dois: o plantão é uma corrente sem intervalo. A responsabilidade só passa adiante quando existe alguém presente para recebê-la. Um telefonema avisando do atraso informa, mas não coloca ninguém ao lado do paciente.\n\n### A responsabilidade é pessoal\n\nO artigo 1º proíbe causar dano por ação ou omissão que caracterize imperícia, imprudência ou negligência, e diz que a responsabilidade médica é sempre pessoal e não pode ser presumida. Negligência é deixar de fazer o que deveria ser feito; imprudência é agir sem a cautela necessária; imperícia é fazer sem ter a habilidade exigida. Sair e deixar um paciente grave sem médico é uma omissão do cuidado que só quem estava de plantão podia evitar.\n\nHá ainda uma diferença que a prova explora: justo impedimento é algo que tira do médico a possibilidade de ficar, como adoecer ou acidentar-se. Um compromisso pessoal não entra nessa categoria.\n\n> Na prova: o horário contratado terminar não encerra o plantão. Quem sai antes do substituto chegar responde pelo abandono.",
+  "correta": "**B: a você, pediatra que saiu antes da chegada do substituto e deixou o plantão a descoberto de assistência médica.** O colega avisou do atraso, portanto você sabia que a clínica ficaria sem pediatra, e havia criança internada em estado grave. Sair assim contraria o art. 9º (abandonar plantão sem substituto) e o art. 8º (afastar-se sem deixar médico encarregado dos pacientes graves), reproduzidos no Tratado de Pediatria da SBP, 6ª ed. (seção 1, cap. 2). O compromisso particular não é justo impedimento.",
+  "incorretas": {
+   "A": "**Só o pediatra que se atrasou** ignora quem estava no local com o dever de cuidar. O atraso pode ser cobrado dele, sobretudo se não houver motivo que o justifique, mas ele avisou, e o aviso não deu a você o direito de sair. O abandono é um ato de quem vai embora.",
+   "C": "**O diretor da clínica** tem deveres próprios, como assegurar condições para o exercício ético (art. 19) e providenciar substituto quando ele falta. Manter um pediatra por plantão, sozinho, não é o que deixou a criança sem assistência: com o plantonista presente até a troca, não haveria lacuna.",
+   "D": "**O chefe do serviço** não é automaticamente o substituto de quem quer sair. A obrigação de ficar é do plantonista escalado. A chefia precisaria ser avisada para organizar a cobertura, e nada no caso diz que você a avisou.",
+   "E": "**Os dois médicos** parece a resposta equilibrada, mas a infração que o caso descreve é a lacuna de assistência com um óbito dentro dela, e essa lacuna nasceu da sua saída. Atraso comunicado, com alguém ainda no posto, não deixa a clínica descoberta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), transcrição do Código de Ética Médica (Resolução CFM n. 2.217/2018)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
  "23": {
   "alerta": "O raciocínio cobrado continua correto (esquema atrasado se completa, não se reinicia, e ter tido coqueluche não dispensa a vacina), mas quase todas as vacinas do enunciado mudaram. Pelo Tratado de Pediatria da SBP, 6ª ed. (2025): as três primeiras doses contra a poliomielite são obrigatoriamente com a vacina inativada injetável, e não mais com a oral; a tríplice bacteriana vem combinada (pentavalente na rede pública, com hepatite B e *Haemophilus influenzae* tipo b); a hepatite B começa nas primeiras 24 horas de vida; e a vacina isolada contra o sarampo aos 9 meses deu lugar à tríplice viral aos 12 meses, com a tetra viral aos 15 meses. Um lactente de 9 meses atrasado, hoje, ainda teria a atualizar vacinas que não existiam no calendário de 1999, como a pneumocócica e a meningocócica conjugadas e a de febre amarela.",
   "conceito": "Duas dúvidas se escondem neste caso. A primeira: um esquema interrompido há meses precisa recomeçar do zero? A segunda: a criança que já teve coqueluche ainda precisa da vacina contra coqueluche? A resposta às duas é a mesma lógica: aproveita-se o que foi feito e completa-se o que falta.\n\n### Dose dada não se perde\n\nO sistema imune guarda memória das doses recebidas. Por isso o atraso não invalida o que foi aplicado. O Red Book 2024 formula a regra assim: uma interrupção na série de vacinas não exige reiniciar a série nem acrescentar doses; a dose perdida é dada na primeira oportunidade e o esquema segue daí. O que precisa ser respeitado é o intervalo mínimo entre as doses, e não o máximo.\n\nPara o lactente do enunciado, que tem uma dose de tríplice bacteriana e duas contra a poliomielite, isso significa contar a partir delas: faltam duas doses de tríplice e uma de poliomielite para fechar o esquema primário de três doses.\n\n### Ter tido coqueluche não substitui a vacina\n\nA infecção pela *Bordetella pertussis* protege contra nova infecção por algum tempo, mas a duração dessa proteção é desconhecida. A recomendação do Red Book 2024 é completar o esquema de vacina com componente coqueluche normalmente em quem já teve a doença, sem intervalo mínimo entre a doença e a vacina. Além disso, a tríplice protege contra difteria e tétano, que a coqueluche obviamente não imuniza.\n\nTrocar a tríplice pela dupla (difteria e tétano, sem coqueluche) só tem lugar quando existe contraindicação verdadeira ao componente coqueluche, que é a encefalopatia sem outra causa nos 7 dias seguintes a uma dose anterior. Doença prévia não é contraindicação.\n\n### O que faltava começar em 1999\n\nO calendário da época previa a vacina contra o sarampo aos 9 meses, idade exata da criança, e a hepatite B, que ela nunca recebeu. Daí \"iniciar\" essas duas. Hoje a proteção contra o sarampo de rotina começa aos 12 meses, com a tríplice viral; uma dose antes disso, a partir dos 6 meses, só em situação de surto (a chamada dose zero, que não conta para o esquema).\n\n> **Na prova:** atraso vacinal nunca manda reiniciar esquema. Doença prévia por coqueluche não dispensa a vacina.",
@@ -70,6 +118,41 @@
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 2",
     "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina Haemophilus influenzae tipo b, Vacina poliomielite e Quadro 2"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "52": {
+  "alerta": "Incluir criança em pesquisa não é erro por si só: é permitido quando a resposta não pode ser obtida em adultos, com comitê de ética, consentimento do responsável e assentimento. O erro do caso é incluí-las sem essa justificativa e proteção. Desde a prova, a pesquisa com seres humanos ganhou lei própria (Lei 14.874/2024).",
+  "conceito": "Pesquisa com seres humanos é avaliada por um conjunto de salvaguardas, e a prova costuma montar um estudo absurdo para que o candidato aponte quais foram violadas.\n\n### As salvaguardas\n\n**Aprovação prévia.** Todo projeto passa por um Comitê de Ética em Pesquisa (CEP), colegiado que avalia riscos, benefícios e proteção dos participantes antes de o estudo começar. Instituição sem comitê próprio não fica dispensada: o projeto precisa ser apreciado por outro. O Código de Ética Médica proíbe pesquisar sem protocolo aprovado (art. 100).\n\n**Consentimento e assentimento.** O participante, ou o representante legal, assina o termo de consentimento livre e esclarecido (art. 101). Quando o participante é criança ou adolescente, somam-se o consentimento do responsável e o assentimento do menor, na medida do que ele compreende. Se a criança não quer participar, a recusa dela prevalece.\n\n**Proteção do vulnerável.** Vulnerável é quem tem menos condição de defender os próprios interesses. Criança só deve entrar numa pesquisa quando a resposta não puder ser obtida em adultos capazes, e, sempre que possível, depois de estudos em animais ou adultos. A história explica a cautela: os abusos julgados em Nuremberg deram origem, em 1947, ao primeiro código sobre o tema.\n\n**Risco e benefício.** Quanto maior e mais evidente o risco, maiores os cuidados para reduzi-lo. Diante de um dano importante, o pesquisador comunica o comitê e avalia com urgência suspender ou modificar o estudo (Resolução CNS 466/2012, item V.3). Depois de uma morte ligada ao procedimento, prosseguir expõe os próximos a um perigo já demonstrado.\n\n### O estudo do enunciado\n\nPunção do baço é procedimento com risco conhecido de sangramento, comparado aqui com a punção de medula óssea, que era a técnica convencional para procurar a leishmania. O objetivo era saber qual encontra mais parasitas, um ganho de método, pago com um risco muito maior. Três hemorragias e duas mortes, todas em crianças, sem que nenhum comitê tivesse visto o projeto.\n\n| Marco | O que acrescenta |\n|---|---|\n| Declaração de Helsinque (1964) | Abre espaço para crianças em pesquisa com consentimento dos responsáveis |\n| Resolução CNS 466/2012 | Diretrizes brasileiras para pesquisa com seres humanos |\n| Lei 14.874/2024 | Lei nacional: análise ética prévia, consentimento, assentimento e proteção de vulneráveis |",
+  "correta": "**B: ausência de aprovação de um Comitê de Ética, inclusão de crianças, continuação da pesquisa após o primeiro óbito.** São três falhas demonstráveis no relato. Nenhum comitê apreciou o projeto (art. 100). Crianças foram submetidas a um procedimento de alto risco para responder a uma pergunta que não exigia começar por elas (Tratado de Pediatria da SBP, 6ª ed., seção 1, cap. 12, princípios gerais). E houve mais de um óbito, o que mostra que o estudo prosseguiu depois do primeiro dano grave, quando deveria ter sido interrompido e reavaliado.",
+  "incorretas": {
+   "A": "**Pequeno número de pacientes** é uma limitação de método, e acerta nos outros dois itens. Doze participantes podem tornar o resultado pouco confiável, mas o número, sozinho, não é a violação ética que o caso quer mostrar. A alternativa deixa de fora a falha mais grave depois da falta de aprovação: continuar após a morte.",
+   "C": "**Ausência de termo de consentimento, pequeno número e morte de pacientes** mistura o que o enunciado não informa (se houve consentimento), uma questão de método e um desfecho. A morte é consequência; o erro ético está em expor a ela sem avaliação prévia e em não parar.",
+   "D": "**Inclusão de pacientes sintomáticos** não é erro: para saber se um exame encontra o parasita em quem tem leishmaniose visceral, é preciso estudar quem tem a suspeita ou a doença.",
+   "E": "**Inadequação metodológica** é vaga para o que o relato mostra e toma o lugar do fato decisivo, que é o prosseguimento após o óbito. As outras duas falhas citadas estão corretas, por isso é o distrator mais atraente."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica), transcrição do Código de Ética Médica (Resolução CFM n. 2.217/2018)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 12 (Pesquisas em Pediatria), partes Um pouco de história, Princípios gerais, Consentimento livre e esclarecido em pesquisas e Relação risco/benefício"
+   },
+   {
+    "livro": "Resolução CNS n. 466/2012",
+    "edicao": "Conselho Nacional de Saúde",
+    "capitulo": "itens III.2, V.3 e VII.1. https://bvsms.saude.gov.br/bvs/saudelegis/cns/2013/res0466_12_12_2012.html"
+   },
+   {
+    "livro": "Lei n. 14.874, de 28 de maio de 2024 (pesquisa com seres humanos)",
+    "edicao": "Planalto",
+    "capitulo": "arts. 2º, 6º, 18 e 24. https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/Lei/L14874.htm"
    }
   ],
   "geradoEm": "2026-12-22",
