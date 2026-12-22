@@ -1,0 +1,58 @@
+.vac { font-size: 1rem; overflow-wrap: anywhere }
+.vac p { margin: .65rem 0 }
+.vac-linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.vac button, .vac input:not([type=checkbox]) {
+  font: inherit; color: inherit; background: var(--ped-cartao); border: 1px solid var(--ped-texto-2);
+  min-height: 44px; border-radius: 12px; padding: 7px 13px; max-width: 100%;
+}
+.vac button, .vac summary { cursor: pointer; font-weight: 650 }
+.vac button:hover, .vac button:focus-visible { outline: 2px solid var(--ped-marca-forte); outline-offset: -2px }
+.vac button[aria-pressed=true], .vac dialog button { background: var(--ped-marca); color: var(--ped-sobre-marca); border-color: transparent }
+.vac-imprimir { margin-left: auto }
+.vac-aviso, .vac-nota { color: var(--ped-aviso-texto); background: var(--ped-aviso-fundo); padding: 8px 14px; border-radius: 12px }
+.vac-aviso { font-weight: bold; position: sticky; top: 82px; z-index: 3; margin-top: 12px }
+.vac summary { color: var(--ped-marca-forte); padding: 9px 0; min-height: 44px }
+.vac-filtros { background: var(--ped-cartao-2); padding: 16px; border-radius: 18px; font-size: .94rem }
+.vac-filtros > div + div { margin-top: 12px; align-items: end; gap: 14px }
+.vac label { font-weight: 600; min-width: 0; flex: 1 1 190px }
+.vac input:not([type=checkbox]) { display: block; width: 100%; margin-top: 4px; font-weight: 400 }
+.vac label:has([type=checkbox]) { display: flex; align-items: center; min-height: 44px; gap: 6px }
+.vac input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ped-marca-forte) }
+.vac-grade { overflow: auto; max-height: 66vh; border: 1px solid var(--ped-traco); border-radius: 14px; scroll-padding: 64px 0 0 210px }
+.vac table { border-spacing: 0; width: 100%; font-size: .9rem }
+.vac th, .vac td { border-right: 1px solid var(--ped-traco); border-bottom: 1px solid var(--ped-traco); min-width: 113px; padding: 4px }
+.vac th { background: var(--ped-cartao-2); padding: 12px; position: sticky; z-index: 1 }
+.vac th:first-child { left: 0; min-width: 200px; text-align: left }
+.vac thead th { top: 0 }
+.vac thead th:first-child { z-index: 2 }
+.vac :is(td,.vac-lista) button { background: var(--ped-marca-veu); border: none; width: 100%; padding: 6px; line-height: 1.35 }
+.vac :is(td,.vac-lista) button.vac-dif { background: var(--ped-quente); color: #3b2a3a }
+.vac button small, .vac button strong { display: block }
+.vac-lista { display: none }
+.vac dialog { width: min(680px,94vw); max-height: 88dvh; background: var(--ped-cartao); color: inherit; border: var(--contorno); border-radius: 18px; padding: 0 20px 20px }
+.vac dialog::backdrop { background: #15102799 }
+body:has(.vac dialog[open]) { overflow: hidden }
+.vac dialog header { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; background: var(--ped-cartao); padding: 14px 0 }
+.vac dialog h3 { margin: 20px 0 8px }
+.vac dialog a { display: inline-block; padding-block: 10px }
+@media (max-width: 940px) { .vac-aviso { top: 66px } }
+.vac :is(button,input,summary,a) { scroll-margin-block: 155px 85px }
+.vac-grade button { scroll-margin-block: 0 }
+@media (max-width: 740px), print {
+  .vac-grade { display: none }
+  .vac-lista { display: block }
+  .vac-lista h2 { margin-top: 18px }
+  .vac .vac-lista button { margin-top: 8px; text-align: left; padding: 10px 14px }
+  .vac-filtros { padding: 12px }
+  .vac-filtros button { padding-inline: 9px }
+}
+@media print {
+  body:has(.vac) > #root > :not(main), .vac-filtros, .vac-imprimir, main:has(.vac) > :not(.folha) { display: none }
+  body:has(.vac), .vac * { color: black !important; background: white !important; overflow: visible }
+  .vac-aviso { position: static }
+  .vac-lista h2 { break-after: avoid }
+  .vac .vac-lista button { break-inside: avoid; margin: 0; min-height: 0; padding: 4px; border-bottom: 1px solid #aaa; border-radius: 0 }
+  .vac button :is(strong,small) { display: inline }
+}
+.vac-grade:has(td button small:only-child) td:has(button small) { min-width: 165px }
+.vac button small { font-size: .85rem; font-weight: 500 }

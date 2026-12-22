@@ -15,6 +15,7 @@ export const secoes: Secao[] = [
   { id: "conquistas", nome: "Conquistas", grupo: "Acompanhar", resumo: "Sua sequência e os emblemas conquistados.", pronto: true },
   { id: "treinar", nome: "Treinar", grupo: "Estudar", resumo: "Questões do TEP por edição e provas de residência.", pronto: true },
   { id: "resumos", nome: "Resumos", grupo: "Estudar", resumo: "Biblioteca do TEP por área, em revisão clínica.", pronto: true },
+  { id: "vacinas", nome: "Vacinas", grupo: "Estudar", resumo: "Calendário vacinal por idade.", pronto: true },
   { id: "cronograma", nome: "Cronograma", grupo: "Acompanhar", resumo: "Metas diárias, folgas e revisões da semana.", pronto: true },
   { id: "desempenho", nome: "Desempenho", grupo: "Acompanhar", resumo: "Seus acertos por área e sua evolução.", pronto: true },
   { id: "revisao", nome: "Revisão", grupo: "Estudar", resumo: "Questões para rever hoje de acordo com a sua confiança.", pronto: true },
@@ -24,7 +25,6 @@ export const secoes: Secao[] = [
   { id: "temas", nome: "Temas que mais caem", grupo: "Acompanhar", resumo: "Explore os assuntos das questões classificadas.", pronto: true },
   { id: "calculadoras", nome: "Calculadoras", grupo: "Plantão", resumo: "Escores, regras e contas do dia a dia.", pronto: true },
   { id: "emergencia", nome: "Emergência por peso", grupo: "Plantão", resumo: "Folha de emergência com doses por peso.", pronto: false, falta: "As doses brasileiras precisam ser escritas a partir da fonte e revisadas pela pediatra." },
-  { id: "vacinas", nome: "Vacinas", grupo: "Plantão", resumo: "Calendário vacinal por idade.", pronto: false, falta: "O calendário vigente ainda não foi transcrito e revisado." },
   { id: "sobre", nome: "O projeto", grupo: "Projeto", resumo: "O que é o Ped Questões e em que pé está.", pronto: true },
   { id: "creditos", nome: "Créditos", grupo: "Projeto", resumo: "Projetos abertos que servem de base.", pronto: true }
 ];
