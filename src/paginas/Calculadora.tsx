@@ -1,6 +1,6 @@
 import { Interativas } from "../calculadoras/Interativas";
 import {lembrar,Nuvem} from "../componentes/Nuvem";
-import { useEffect } from "react";
+import { lazy, useEffect } from "react";
 import { fichas } from "../../nucleo/fontes";
 import { Objeto } from "../componentes/Objeto";
 import { ferramentaPorId } from "../../nucleo/registro";
@@ -10,6 +10,9 @@ import { usarAcesso } from "../treino/niveis";
 import { BotoesConta } from "../componentes/ConviteConta";
 import { SoParaVer } from "../componentes/Exemplo";
 
+declare const __DOSES_LIBERADAS__: boolean;
+const Mesa = import.meta.env.DEV || __DOSES_LIBERADAS__ ? lazy(()=>import("../calculadoras/Mesa")) : null;
+
 export const Calculadora = ({ id }: { id: string }) => {
   const curvas = ["curvas","peso-para-idade","imc-para-idade","estatura-para-idade"].includes(id);
   const interativa = curvas || id==="pressao";
@@ -18,6 +21,10 @@ export const Calculadora = ({ id }: { id: string }) => {
   useEffect(() => {
     if (f) lembrar(f.id);
   }, [f]);
+  if (Mesa && (id==="doses"||id==="eletrolitos")) {
+    const tela=<Mesa key={id} id={id}/>;
+    return fechada ? <><BotoesConta/><SoParaVer motivo="calculadora">{tela}</SoParaVer></> : tela;
+  }
   if (!f) return <NaoEncontrada />;
   const ficha=fichas[f.id];
   const painel=interativa?<Interativas id={id} visitante={fechada} key={id+fechada}/>:<FormularioFerramenta key={f.id} ferramenta={f} />;
