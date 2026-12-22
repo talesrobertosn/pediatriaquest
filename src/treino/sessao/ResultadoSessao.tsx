@@ -1,3 +1,4 @@
+import {Comparacao} from "../Percentuais";
 import {baixarCsv} from "../csv";
 import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
 import {ArrowRight,BookOpen,CircleCheck,CircleHelp,Clock,Dices,Download,Eye,Flame,Printer,RotateCcw,Target,TriangleAlert} from "lucide-react";
@@ -79,6 +80,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
       <div className="rs-topo__texto">
         <p className="rs-rotulo">{esgotado?"Tempo esgotado":simulado?"Simulado entregue":"Sessão concluída"} · {titulo}</p>
         <h1 ref={topo} tabIndex={-1}>{manchete(r.pct,nome)}</h1>
+        {simulado&&<Comparacao linhas={r.validas.map(l=>({q:l.q,certa:l.situacao==="certa"}))}/>}
         <p>{r.pct===null?"Nenhuma resposta desta sessão tem nota. Suas respostas ficaram guardadas."
           :<>Você acertou <b>{r.certas.length} de {r.validas.length}</b> ({r.pct}%).{" "}
             {r.comCerteza>0?<>{plural(r.comCerteza,"erro veio","erros vieram")} com certeza: comece por {r.comCerteza===1?"ele":"eles"}.</>

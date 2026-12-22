@@ -1,0 +1,10 @@
+.pr-resumo { font-size:.96rem; line-height:1.5 }
+.pr-resumo small { display:block; color:var(--ped-texto-2); font-size:.84rem }
+.ped-sessao .ped-opcao:has(.pr-barras) { flex-direction:column }
+.ped-sessao .ped-opcao:has(.pr-barras) button:first-child { flex:auto }
+.pr-barras { display:grid; gap:5px; margin:0 14px 10px; color:var(--ped-texto) }
+.pr-linha { display:flex; align-items:center; gap:10px; font-size:.82rem; line-height:1.4; font-variant-numeric:tabular-nums }
+.pr-linha span { flex:1; height:5px; border-radius:4px; background:color-mix(in srgb,currentColor 10%,transparent) }
+.pr-linha i { display:block; height:100%; border-radius:inherit; background:color-mix(in srgb,currentColor 45%,transparent) }
+.pr-linha[data-cor=agua] i { background:#2bb3a3 }
+.pr-linha[data-cor=pessego] i { background:#ff9f7a }

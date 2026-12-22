@@ -1,3 +1,5 @@
+import {carregarBanco} from "./Percentuais";
+import {faixas,type BancoReal} from "./provaReal";
 import {usarMaisErradas} from "./turma";
 import {useDeferredValue, useEffect, useMemo, useState, type ReactNode} from "react";
 import {ArrowRight, BookOpen, CalendarCheck, Heart, Layers, Link2, CalendarDays, ChartNoAxesColumn, Check, Clock, History, Pencil, RefreshCcw, RotateCcw, Search,
@@ -28,7 +30,7 @@ const questoesDe=(n:number)=>n===1?"questão":"questões";
 
 const PADRAO:Recorte={...padrao,chave:true};
 const padraoDoTipo=(tipo:Tipo):Recorte=>({...padrao,tipo,chave:tipo==="objetiva"});
-const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0]);
+const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.real||"",r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0]);
 const mesmo=(a:Recorte,b:Recorte)=>chaveDoRecorte(a)===chaveDoRecorte(b);
 /** Situações que são da pessoa. "Todas" e "Não respondidas" sozinhas mostrariam o tamanho do banco. */
 const pessoal=(e:Estado)=>e!=="todas"&&e!=="novas"&&e!=="turmaErra";
@@ -81,7 +83,9 @@ type Props=PainelProps & {recentes?:Rodada[]; diaria?:Questao; destino?:(r:Rodad
 export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"#/treinar"}:Props){
   const {guia}=useTurma();
   const turma=usarMaisErradas();
-  const base=useMemo(()=>indexar(questoes,dados,turma),[questoes,dados,turma]);
+  const [atalhoReal,treinarDificeis]=useState(false);
+  const [banco,guardarBanco]=useState<BancoReal|null>();
+  const base=useMemo(()=>indexar(questoes,dados,turma,banco),[questoes,dados,turma,banco]);
   const nome=usarNome();
   const {prefs,alternar:alternarPreferencia}=usarPreferenciasSessao();
   function doEndereco():Recorte|null{
@@ -94,6 +98,24 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     // Quem já respondeu tudo cai em "Todas", não em zero questões.
     return mesmo(inicial,PADRAO)&&!filtrar(base,PADRAO).length?{...PADRAO,estado:"todas"}:inicial;
   });
+  useEffect(()=>{
+    if((!f.real&&!atalhoReal)||banco) return;
+    let ativo=true;
+    guardarBanco(undefined);
+    void carregarBanco().then(resultado=>{
+      if(!ativo) return;
+      guardarBanco(resultado);
+      if(!resultado) treinarDificeis(false);
+    });
+    return ()=>{ativo=false};
+  },[f.real,atalhoReal]);
+  useEffect(()=>{
+    if(!atalhoReal||!banco) return;
+    treinarDificeis(false);
+    const recorte:Recorte={...PADRAO,estado:"todas",real:"dificil"};
+    const lista=filtrar(base,recorte);
+    if(lista.length) iniciar(montarSessao(lista,recorte,Date.now()),"treino");
+  },[atalhoReal,banco,base,iniciar]);
   useEffect(()=>{try{sessionStorage.setItem(CHAVE_RASCUNHO,JSON.stringify(f))}catch{/* sem armazenamento, o filtro vale só nesta tela */}},[f]);
   const atualizar=(parte:Partial<Recorte>)=>definir(atual=>({...atual,...parte}));
 
@@ -108,7 +130,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   },[digitada]);
   const adiado=useDeferredValue(f);
   const contagem=useMemo(()=>contar(base,adiado),[base,adiado]);
-  const pendente=(f.estado==="turmaErra"&&turma===undefined)||digitada!==f.busca||adiado!==f;
+  const pendente=(!!f.real&&banco===undefined)||(f.estado==="turmaErra"&&turma===undefined)||digitada!==f.busca||adiado!==f;
   // Questão não respondida não tem dificuldade: nesse caso as pílulas contam (e escolhem) entre todas as respondidas.
   const porDificuldade=useMemo(()=>adiado.estado==="novas"?contar(base,{...adiado,estado:"todas"}).porDificuldade:contagem.porDificuldade,[base,adiado,contagem]);
 
@@ -177,7 +199,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     if(selecionados===1) return inteiras[0]?.nome??soltos[0];
     return selecionados>1?selecionados+" assuntos":TIPO_CURTO[f.tipo];
   }
-  const rotuloFiltro=(r:Recorte)=>[rotuloOQue(r),SITUACAO_CURTA[r.estado],r.limite||"todas"].join(" · ");
+  const rotuloFiltro=(r:Recorte)=>[rotuloOQue(r),SITUACAO_CURTA[r.estado],r.real&&faixas[r.real]+" na prova real",r.limite||"todas"].filter(Boolean).join(" · ");
 
   // Filtros salvos (mesma chave e mesmo formato de antes: {nome, f}).
   const [salvos,guardarSalvos]=useState(lerSalvos);
@@ -230,6 +252,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   // Filtros fora do caminho principal que estão valendo, cada um com o seu "tirar".
   const valem:{rotulo:string;tirar:Partial<Recorte>}[]=[
     ...provas.filter(p=>f.provas.includes(p.id)).map(p=>({rotulo:porNome||p.tipo==="simulado"?p.nome:String(p.ano),tirar:{provas:f.provas.filter(x=>x!==p.id)}})),
+    ...(f.real?[{rotulo:faixas[f.real]+" na prova real",tirar:{real:undefined}}]:[]),
     ...(f.dificuldade?[{rotulo:DIFICULDADES.find(d=>d[0]===f.dificuldade)![1],tirar:{dificuldade:"" as const}}]:[]),
     ...(f.busca.trim()?[{rotulo:"texto “"+f.busca.trim()+"”",tirar:{busca:""}}]:[]),
     ...(f.simulados?[{rotulo:"com Ped Simulados",tirar:{simulados:false}}]:[]),
@@ -449,6 +472,19 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             {f.estado==="erradas" && <a href="#/erros">Abrir o caderno de erros</a>}
           </p>}
         </>)}
+
+        {f.tipo==="objetiva" && bloco("real","Dificuldade na prova real",f.real?faixas[f.real]:"Qualquer uma",
+          "Percentual de acertos no TEP. Ao escolher uma faixa, entram só questões com dados da SBP.",
+          <div className="tn-pilulas" role="group" aria-label="Dificuldade na prova real">
+            {chaves(faixas).map(id=><button key={id} type="button" className="tn-pilula" aria-pressed={f.real===id}
+              onClick={()=>atualizar({real:f.real===id?undefined:id})}>
+              {faixas[id]} <span>{id==="facil"?"75% ou mais":id==="media"?"40% a 74%":"menos de 40%"}</span>
+            </button>)}
+            <button type="button" className="tn-fantasma" disabled={atalhoReal} onClick={()=>treinarDificeis(true)}>
+              As que mais derrubaram <ArrowRight size={16} aria-hidden="true"/>
+            </button>
+            {banco===null&&<p role="status">Não foi possível carregar os dados da SBP. Tente de novo.</p>}
+          </div>)}
 
         {!livres && bloco("dificuldade","Dificuldade",f.dificuldade?<>{qtd(porDificuldade[f.dificuldade])} {questoesDe(porDificuldade[f.dificuldade])}</>:"Qualquer uma",
           "Para você, pela sua última resposta em cada questão."+(f.estado==="novas"?" Escolher uma troca a situação para Todas.":" Toque de novo para tirar."),<>

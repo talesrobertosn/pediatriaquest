@@ -1,3 +1,4 @@
+import {Barras,ResumoReal,usarProvaReal} from "../Percentuais";
 import {BotaoCartao} from "../../flashcards/Editor";
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ArrowRight, Bookmark, BookOpen, Check, Eye, EyeOff, Flag, Link2, NotebookPen, RotateCcw, Scissors, X } from "lucide-react";
@@ -43,6 +44,7 @@ export function Cartao(props:Props) {
   const pronto = !["parado","carregando"].includes(comentado.estado);
   const abriuCorrigida = useRef(corrigir).current;
   const turma=usarTurma(q,letras,corrigir);
+  const real=usarProvaReal(q,corrigir,item.valor);
   const [copiado,avisarCopia]=useState("");
   const blocoComentario=useRef<HTMLDivElement>(null);
   const rolou=useRef(false);
@@ -100,6 +102,7 @@ export function Cartao(props:Props) {
         {!autoavaliavel(q)?marcada?"Registrar resposta":"Escreva a sua resposta":marcada?"Ver a resposta esperada":"Ver a resposta sem escrever"}</button></div>}
     </> :
     !lendo && <div className={externa ? "ped-opcoes ped-externa" : "ped-opcoes"} role="group" aria-label="Alternativas">
+      {real&&<ResumoReal real={real} ano={q.prova.ano} ordem={ordem}/>}
       {alternativas.map((_,i)=>{
         const exibida=originais[i];
         const letra=letraGuardada(ordem,exibida);
@@ -109,7 +112,7 @@ export function Cartao(props:Props) {
         const estado=corrigir && q.gabarito ? q.gabarito===letra?"certa":sua?"errada":"" : "";
         const pct=turma?.porLetra?.[letra];
         return <div className="ped-opcao" key={letra} data-estado={estado} data-riscada={riscada} data-marcada={sua}
-          data-recua={corrigir&&!!q.gabarito&&!estado} data-turma={pct!==undefined} data-pegadinha={turma?.pegadinha===letra}
+          data-recua={!real&&corrigir&&!!q.gabarito&&!estado} data-turma={!real&&pct!==undefined} data-pegadinha={turma?.pegadinha===letra}
           style={pct!==undefined?{"--turma":pct+"%"} as CSSProperties:undefined}>
           <button type="button" aria-pressed={sua} disabled={corrigir}
             onPointerDown={e=>{aperto.current=e.pointerType==="mouse"?{x:e.clientX,y:e.clientY}:undefined}}
@@ -122,7 +125,7 @@ export function Cartao(props:Props) {
             <b>{exibida}</b><span>{texto}</span>{estado==="certa"?<Check aria-hidden="true"/>:estado==="errada"?<X aria-hidden="true"/>:null}
             {estado&&<em className="ped-marca-opcao">{estado==="certa"?sua?"Sua resposta, correta":"Gabarito":"Sua resposta"}</em>}
           </button>
-          {pct!==undefined&&<span className="ped-turma"><b>{pct}%</b><small>da turma</small></span>}
+          {real?<Barras real={real} letra={letra} certa={estado==="certa"} turma={pct}/>:pct!==undefined&&<span className="ped-turma"><b>{pct}%</b><small>da turma</small></span>}
           {!corrigir && <button className="ped-riscar" aria-label={(riscada?"Restaurar":"Riscar")+" alternativa "+exibida} title={(riscada?"Restaurar ":"Riscar ")+exibida+" (Shift + "+(i+1)+")"} aria-pressed={riscada} onClick={()=>riscar(letra)}><Scissors/></button>}
         </div>;
       })}
