@@ -1,6 +1,40 @@
-.ped-admin header{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-block:1rem;color:var(--ped-texto-2)}
-.ped-admin>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
-.ped-admin article{border:1px solid var(--ped-traco);border-radius:1rem;padding:1.25rem;background:var(--ped-cartao)}
-.ped-admin h2{font-size:1.2rem;margin:0}
-.ped-admin strong{font-size:2.4rem;color:var(--ped-marca-forte)}
-.ped-admin p{margin-bottom:0;color:var(--ped-texto-2)}
+.ped-admin {overflow-wrap:anywhere}
+.pa-topo,.pa-linha,.pa-filtros,.pa-lista li {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.pa-topo {background:var(--ped-marca-veu);border-radius:var(--raio-3);padding:1rem 1.5rem;margin-bottom:1.5rem}
+.pa-topo img {object-fit:contain}
+.pa-topo div,.pa-linha h2,.pa-lista li>div {flex:1 1 12rem}
+.ped-admin :is(h1,h2,h3) {margin:0;line-height:1.15}
+.ped-admin h2 {font-size:1.4rem}
+.ped-admin h3 {font-size:1.1rem}
+.ped-admin small {display:block;color:var(--ped-texto);font-weight:500;font-size:.9rem}
+.pa-corpo {display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.2rem}
+.pa-corpo nav {display:flex;flex-direction:column;align-self:start;gap:.3rem}
+.pa-corpo nav a,.pa-caminhos a,.ped-admin dialog a {display:block;border-radius:var(--raio-2);padding:.85rem;color:var(--ped-marca-forte);font-weight:700;text-decoration:none}
+.pa-corpo nav a[aria-current],.pa-corpo nav a:hover,.pa-caminhos a:hover,.ped-admin dialog a:hover {background:var(--ped-marca-veu)}
+.pa-cards,.pa-caminhos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
+.ped-admin article,.pa-caminhos a {border:1px solid var(--ped-traco);border-radius:var(--raio-2);padding:1.1rem;background:var(--ped-cartao);box-shadow:var(--sombra-1);margin-bottom:1rem}
+.pa-cards article{margin:0}
+.pa-caminhos {margin-top:1.5rem}
+.ped-admin strong {font-size:2.3rem;font-family:var(--fonte-titulo);color:var(--ped-marca-forte)}
+.ped-admin p {color:var(--ped-texto-2)}
+.ped-admin article p {margin:0}
+.ped-admin progress {display:block;width:100%;accent-color:var(--ped-marca-forte);margin-bottom:.75rem}
+.pa-filtros {margin-top:1rem;align-items:end;padding:1rem;background:var(--ped-cartao-2);border-radius:var(--raio-2)}
+.pa-filtros label {max-width:100%}
+.ped-admin :is(input[type=search],select) {display:block;width:100%;min-height:44px;margin-top:.3rem;border:1px solid var(--ped-texto-2);padding:.45rem;border-radius:var(--raio-1);background:var(--ped-cartao);color:inherit;font:inherit}
+.pa-lista {list-style:none;padding:0}
+.pa-lista li {padding:1rem .2rem;border-top:1px solid var(--ped-traco)}
+.pa-alerta {background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto);border-radius:var(--raio-1);padding:.3rem .6rem}
+.ped-admin dialog {background:var(--ped-cartao);color:var(--ped-texto);border:1px solid var(--ped-traco);border-radius:var(--raio-3);width:min(92vw,30rem);padding:1.4rem}
+.ped-admin dialog::backdrop {background:#17142c99}
+.ped-admin dialog button {margin-top:1rem}
+@media(max-width:760px){
+  .pa-corpo {grid-template-columns:minmax(0,1fr)}
+  .pa-corpo nav {flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+  .pa-corpo nav a {padding:.65rem}
+  .pa-topo {gap:.6rem;padding:1rem}
+  .pa-topo img {width:64px;height:64px}
+  .pa-topo button,.pa-filtros label {width:100%}
+  .pa-topo kbd {display:none}
+  .pa-caminhos {gap:0}
+}

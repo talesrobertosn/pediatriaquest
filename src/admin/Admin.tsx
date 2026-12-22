@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { iniciar } from "../treino/PainelConta";
 import type { configurarConta } from "../treino/configConta";
 import "./painel.css";
 
 declare const __CONTA_PED__: ReturnType<typeof configurarConta>;
-type Indicadores = { cadastros:number; recentes:number; copias:number; atualizado:string };
+import {numero,texto,valido,type Indicadores} from "./indicadores";
+import {Acervo} from "./Acervo";
+import gigi from "../arte/turma/caderno-gigi.webp";
 type Estado = "carregando" | "restrito" | "indisponivel" | Indicadores;
 
 export default function Admin(){
@@ -28,8 +30,7 @@ export default function Admin(){
           if(atual !== sequencia) return;
           const d = resposta.data;
           if(resposta.error?.code === "42501") mostrar("restrito");
-          else if(resposta.error || !d || ![d.cadastros,d.recentes,d.copias].every(Number.isSafeInteger)
-            || !Number.isFinite(Date.parse(d.atualizado))) mostrar("indisponivel");
+          else if(resposta.error || !valido(d)) mostrar("indisponivel");
           else mostrar(d);
         } catch { if(atual === sequencia) mostrar("indisponivel"); }
       },0);
@@ -42,20 +43,80 @@ export default function Admin(){
     {estado==="indisponivel" && <button className="botao" onClick={recarregar}>Tentar novamente</button>}
     <a href="#/">Voltar ao início</a>
   </section>;
-  const itens = [
-    ["Contas cadastradas",estado.cadastros,"Inclui contas da equipe."],
-    ["Acessos recentes",estado.recentes,"Contas com login nos últimos sete dias."],
-    ["Cópias na nuvem",estado.copias,(estado.cadastros-estado.copias)+" contas sem cópia no Ped."],
-    ["Relatos de questões",null,"Os relatos aparecerão aqui quando o envio estiver integrado."],
-    ["Pagamentos",null,"As transações aparecerão após a integração com o Mercado Pago."]
+  return <Painel dados={estado} atualizar={recarregar}/>;
+}
+
+const partes=[
+  {id:"comando",nome:"Agora",descricao:"Visão geral do Ped Questões",busca:"administração painel"},
+  {id:"usuarios",nome:"Pessoas",descricao:"Cadastros, acessos e cópias na nuvem",busca:"usuários backup contas"},
+  {id:"questoes",nome:"Questões",descricao:"Catálogo de provas e cobertura da correção",busca:"conteúdo estudo TEP discursivas gabaritos"}
+];
+const link=(id:string)=>id==="comando"?"#/admin":"#/admin/"+id;
+
+function Painel({dados:d,atualizar}:{dados:Indicadores;atualizar:()=>void}){
+  const atual=partes.find(p=>link(p.id)===location.hash)??partes[0];
+  const [busca,buscar]=useState("");
+  const caixa=useRef<HTMLDialogElement>(null);
+  const campo=useRef<HTMLInputElement>(null);
+  function abrir(){
+    buscar("");
+    caixa.current?.showModal();
+    campo.current?.focus();
+  }
+  useEffect(()=>{
+    function atalho(e:KeyboardEvent){
+      if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==="k"&&!document.querySelector("dialog[open]")){
+        e.preventDefault();abrir();
+      }
+    }
+    window.addEventListener("keydown",atalho,true);
+    return ()=>window.removeEventListener("keydown",atalho,true);
+  },[]);
+  const resultados=partes.filter(p=>texto(p.nome+" "+p.descricao+" "+p.busca).includes(texto(busca)));
+  const itens=[
+    ["Contas cadastradas",d.cadastros,"Inclui contas da equipe."],
+    ["Acessos recentes",d.recentes,"Contas com login nos últimos sete dias."],
+    ["Cópias na nuvem",d.copias,numero(d.cadastros-d.copias)+" contas sem cópia no Ped."]
   ] as const;
   return <section className="ped-admin">
-    <h1>Administração do Ped Questões</h1>
-    <header>Atualizado em {new Date(estado.atualizado).toLocaleString("pt-BR")} <button className="botao" onClick={recarregar}>Atualizar</button></header>
-    <div>{itens.map(([titulo,valor,nota])=><article key={titulo}>
-      <h2>{titulo}</h2>
-      {valor!==null && <strong>{valor.toLocaleString("pt-BR")}</strong>}
-      <p>{nota}</p>
-    </article>)}</div>
+    <div className="pa-topo">
+      <img src={gigi} alt="" width="90" height="90"/>
+      <div><small>Administração do Ped Questões</small><h1>{atual.nome}</h1></div>
+      <button className="botao" onClick={abrir} aria-keyshortcuts="Control+k Meta+k">Buscar no painel <kbd>Ctrl K</kbd></button>
+    </div>
+    <div className="pa-corpo">
+      <nav aria-label="Administração">{partes.map(p=><a key={p.id} href={link(p.id)} aria-current={p===atual?"page":undefined}>{p.nome}</a>)}</nav>
+      <div>
+        <div className="pa-linha"><h2>{atual.descricao}</h2><button className="botao" onClick={atualizar}>Atualizar</button></div>
+        {atual.id==="questoes"?<Acervo/>:<>
+          <p>Atualizado em {new Date(d.atualizado).toLocaleString("pt-BR")}</p>
+          {atual.id==="comando"?<>
+            <div className="pa-cards">{itens.map(([titulo,valor,nota])=><article key={titulo}>
+              <h3>{titulo}</h3><strong>{numero(valor)}</strong><p>{nota}</p>
+            </article>)}</div>
+            <div className="pa-caminhos">{partes.slice(1).map(p=><a key={p.id} href={link(p.id)}>{p.nome}<small>{p.descricao}</small></a>)}</div>
+          </>:<>
+            {d.cadastros===0?<p>Ainda não há contas cadastradas.</p>:itens.slice(1).map(([titulo,valor,nota])=>
+              <article key={titulo}>
+                <h3>{titulo}</h3>
+                <strong>{(valor/d.cadastros).toLocaleString("pt-BR",{style:"percent",maximumFractionDigits:1})}</strong>
+                <span> de {numero(d.cadastros)} contas</span>
+                <progress aria-label={titulo} value={valor} max={d.cadastros}/>
+                <p>{numero(valor)} de {numero(d.cadastros)} · {nota}</p>
+              </article>)}
+            <p>Os grupos podem se sobrepor. Os totais incluem a equipe.</p>
+          </>}
+        </>}
+      </div>
+    </div>
+    <dialog ref={caixa} aria-label="Buscar no painel">
+      <form onSubmit={e=>{e.preventDefault();if(resultados.length){caixa.current?.close();location.hash=link(resultados[0].id)}}}>
+        <label>Buscar no painel<input ref={campo} type="search" value={busca} onChange={e=>buscar(e.target.value)}/></label>
+        {resultados.map(p=><a key={p.id} href={link(p.id)} onClick={()=>caixa.current?.close()}>{p.nome}<small>{p.descricao}</small></a>)}
+        {!resultados.length&&<p role="status">Nenhuma área encontrada.</p>}
+        <button className="botao" type="button" onClick={()=>caixa.current?.close()}>Fechar</button>
+        <button hidden type="submit">Abrir</button>
+      </form>
+    </dialog>
   </section>;
 }
