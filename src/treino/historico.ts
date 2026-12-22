@@ -10,7 +10,25 @@ export function registros(dados:Dados) {
 }
 
 export type Rodada = {chave:string; ids:string[]; modo:Modo; inicio:number; titulo:string};
-export const chaveDados = "ped:estudo:v1";
+const original = "ped:estudo:v1";
+const dono = "ped:estudo:dono:v1";
+const separado = "ped:estudo:separado:v1";
+export let chaveDados = ler<string>(dono,"") ? original+":visitante" : original;
+
+// Apenas a sessão já presente na atualização pode assumir o histórico legado.
+// Logins posteriores têm seu próprio espaço, inclusive em computadores compartilhados.
+export function selecionarEstudo(usuario:string | null, legado=false){
+  let titular=ler<string>(dono,"");
+  if(usuario && legado && !titular && !ler(separado,false) && ler<Dados | null>(original,null)){
+    if(gravar(dono,usuario))titular=usuario;
+  }
+  if(usuario && !titular)gravar(separado,true);
+  const proxima=usuario ? (titular===usuario?original:original+":"+usuario)
+    : titular ? original+":visitante" : original;
+  if(chaveDados===proxima)return;
+  chaveDados=proxima;
+  window.dispatchEvent(new StorageEvent("storage",{key:chaveDados}));
+}
 export const chaveSessoes = "ped:rodadas:v1";
 
 export function ler<T>(chave:string,padrao:T):T {

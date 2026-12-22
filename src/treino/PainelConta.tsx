@@ -1,25 +1,67 @@
 import {refletirConta} from "../componentes/AcessoConta";
-import {useEffect, useState} from "react";
+import {selecionarEstudo} from "./historico";
+import {acompanharDesempenho} from "./sincronia";
+import {useEffect, useState, useSyncExternalStore} from "react";
 import {createClient, type SupabaseClient} from "@supabase/supabase-js";
 
 let cliente: SupabaseClient | undefined;
 let entrada: Promise<boolean> | undefined;
+
+let avisoSync="";
+const sinais=new EventTarget();
+function avisarSync(texto:string){
+  avisoSync=texto;
+  sinais.dispatchEvent(new Event("change"));
+}
+function observar(cb:()=>void){
+  sinais.addEventListener("change",cb);
+  return ()=>sinais.removeEventListener("change",cb);
+}
 
 export function iniciar(url:string, chave:string) {
   const novo=!cliente;
   cliente ??= createClient(url, chave, {auth:{
     flowType:"pkce", detectSessionInUrl:false, storageKey:"ped-auth-"+new URL(url).hostname
   }});
-  if(novo) cliente.auth.onAuthStateChange((_,sessao)=>{
-    refletirConta(Boolean(sessao?.user));
-  });
+  if(novo){
+    const atual=cliente;
+    let encerrar:(()=>void)|undefined;
+    let token:string|undefined;
+    let legado=false;
+    try{legado=Boolean(localStorage.getItem("ped-auth-"+new URL(url).hostname))}catch{ /* sem histórico persistente */ }
+    let primeira=true;
+    atual.auth.onAuthStateChange((evento,sessao)=>{
+      if(evento==="TOKEN_REFRESHED" && encerrar){token=sessao?.access_token;return}
+      if(encerrar && token===sessao?.access_token)return;
+      encerrar?.();
+      encerrar=undefined;
+      token=sessao?.access_token;
+      const usuario=sessao?.user.id;
+      const migrar=primeira && legado;
+      primeira=false;
+      selecionarEstudo(usuario??null,migrar);
+      refletirConta(Boolean(usuario));
+      if(!usuario){avisarSync("");return}
+      avisarSync("Conferindo desempenho na conta…");
+      encerrar=acompanharDesempenho(atual,usuario,copiaCompletaAtiva,avisarSync,()=>{
+        encerrar?.();
+        encerrar=undefined;
+        selecionarEstudo(null);
+        refletirConta(false);
+        void atual.auth.signOut({scope:"local"}).finally(()=>{
+          if(!encerrar){
+            location.replace("#/conta/sessao-encerrada");
+          }
+        });
+      });
+    });
+  }
   const params = new URLSearchParams(location.search);
   if (params.get("ped_login")==="1") {
     const code = params.get("code");
-    history.replaceState(null, "", location.pathname+"#/minha-pagina/dados");
+    history.replaceState(null, "", location.pathname+"#/minha-pagina");
     entrada = code ? cliente.auth.exchangeCodeForSession(code).then(r=>!r.error,()=>false) : Promise.resolve(false);
-    // Depois de entrar, a pessoa cai no início do site, na caderneta, não na seção de backup.
-    void entrada.then(()=>{ if(location.hash==="#/minha-pagina/dados") location.replace("#/minha-pagina"); });
+    void entrada.then(ok=>{if(!ok)location.replace("#/conta")});
   }
   return cliente;
 }
@@ -27,9 +69,10 @@ export function iniciar(url:string, chave:string) {
 import type {User} from "@supabase/supabase-js";
 import type {ContaProps} from "./Conta";
 
-import {Nuvem} from "./Nuvem";
+import {Nuvem,copiaCompletaAtiva} from "./Nuvem";
 
 export default function PainelConta({url,chave,...props}:ContaProps & {url:string;chave:string}) {
+  const sincronizacao=useSyncExternalStore(observar,()=>avisoSync);
   const [conta, identificar] = useState<User|null>();
   const [aviso, avisar] = useState("");
   const [ocupado, aguardar] = useState(false);
@@ -69,6 +112,7 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
     <p role="status">{aviso}</p>
     {conta===undefined || !cliente ? <p>Verificando acesso…</p> : conta ? <>
       <div><strong>{conta.email}</strong><button className="botao" disabled={ocupado} onClick={sair}>Sair neste dispositivo</button></div>
+      <p role="status">{sincronizacao}</p>
       <Nuvem key={conta.id} cliente={cliente} usuario={conta.id} {...props}/>
     </> : <a className="botao principal" href="#/conta">Entrar ou criar conta</a>}
   </section>;
