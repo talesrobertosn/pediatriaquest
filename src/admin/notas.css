@@ -2,7 +2,7 @@
 .nc-abas{display:flex;flex-wrap:wrap;gap:.5rem}
 .nc-abas .botao[aria-pressed=true]{background:var(--ped-marca-veu);color:var(--ped-marca-forte);border-color:var(--ped-marca-forte)}
 .nc p{margin:0}
-.nc-selo{display:grid;place-items:center;flex:none;min-width:2.6rem;height:2.4rem;border-radius:.7rem;background:var(--av-cor);color:#fff;font-weight:700}
+.nc-selo{display:grid;place-items:center;flex:none;min-width:2.6rem;height:2.4rem;border-radius:.7rem;background:var(--av-cor);color:var(--av-tinta);font-weight:700}
 .ped-admin .nc-texto{color:var(--ped-texto);white-space:pre-line}
 .nc-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
 .nc-duas article{margin:0}

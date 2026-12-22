@@ -12,7 +12,6 @@ import { GRUPOS, PRINCIPAIS, SO_NA_BUSCA, atualNoMenu, href, type Grupo, type Pa
 import { AcessoConta } from "../AcessoConta";
 import "./portal.css";
 
-export { registrarVisita } from "./BuscaPortal";
 
 /**
  * O menu do site, no desenho do Portal do Orto Questões: de cima para baixo, quem acompanha o estudo e a sequência,

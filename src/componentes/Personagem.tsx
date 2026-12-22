@@ -28,5 +28,5 @@ export function Personagem({quem, movimento="retrato", tamanho=160, descrever=fa
   const gestos = movimentosDe(quem);
   const atual = gestos.find(g => g.id === (descanso ? "retrato" : movimento)) ?? gestos[0];
   return <img className="personagem" src={atual.url} width={tamanho} height={tamanho}
-    alt={descrever ? descricoes[quem] : ""} draggable={false}/>;
+    alt={descrever ? descricoes[quem] : ""} draggable={false} decoding="async" loading="lazy"/>;
 }

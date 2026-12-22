@@ -28,14 +28,14 @@ const outras=new Map<string,string[]>([
   ["resumos/caderno",["Meu caderno","Releia os destaques dos seus resumos."]]
 ]);
 
-export function paginaAtual(rota:string[],livros:Livro[]):Pagina{
+export function paginaAtual(rota:string[],livros:Livro[],ferramentas:typeof __FERRAMENTAS_PED__=[]):Pagina{
   const id=rota[0]?.split("?")[0]??"";
   const chave=rota.join("/");
   const publica=paginasPublicas(livros).find(p=>p.caminho===(chave?chave+"/":""));
   if(publica)return publica;
   const outra=outras.get(chave)??outras.get(id);
   const secao=id==="resumos"?undefined:secaoPorId(id);
-  const ferramenta=id==="calculadoras"&&rota[1]?__FERRAMENTAS_PED__.find(f=>f.id===rota[1]):undefined;
+  const ferramenta=id==="calculadoras"&&rota[1]?ferramentas.find(f=>f.id===rota[1]):undefined;
   return {
     titulo:(ferramenta?.nome??outra?.[0]??secao?.nome??"Página não encontrada")+" | Ped Questões",
     descricao:ferramenta?.descricao??outra?.[1]??secao?.resumo??"Confira o endereço ou volte ao início do Ped Questões."
@@ -47,8 +47,16 @@ export function dados(p:Pagina,base:string){
     name:p.titulo,description:p.descricao,url:base+p.caminho,inLanguage:"pt-BR",image:base+"blog/biblioteca-dia.webp"};
 }
 
-export function atualizarPagina(rota:string[]){
-  const p=paginaAtual(rota,__LIVROS_PED__);
+let ultima=0;
+export async function atualizarPagina(rota:string[]){
+  const pedido=++ultima;
+  const detalhe=!!rota[1];
+  const livros=detalhe&&rota[0]==="resumos"&&rota[1]!=="caderno"
+    ? await import("./inicio/livros").then(m=>m.livros).catch(()=>[]) : [];
+  const ferramentas=detalhe&&rota[0]==="calculadoras"
+    ? await import("../nucleo/catalogo").then(m=>m.ferramentas).catch(()=>[]) : [];
+  if(pedido!==ultima)return;
+  const p=paginaAtual(rota,livros,ferramentas);
   const base=__SITE_PED__;
   const url=base+(p.caminho??"");
   document.title=p.titulo;

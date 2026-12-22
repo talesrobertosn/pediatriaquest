@@ -45,7 +45,7 @@
 }
 .te-nota::before {
   content: "!"; position: absolute; left: 0.85rem; top: 0.85rem; display: inline-flex; align-items: center; justify-content: center;
-  width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--ouro); color: #fff; font-weight: 900; font-size: 0.85rem;
+  width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--ouro); color: var(--ped-fundo); font-weight: 900; font-size: 0.85rem;
 }
 .te-nota p { margin: 0; }
 .te-tabela { margin: 0.3rem 0 1rem; overflow-x: auto; border: 1px solid color-mix(in srgb, var(--verdete) 30%, transparent); border-radius: var(--raio-controle); }
@@ -88,7 +88,7 @@
   left: 1rem; top: 0.75rem; width: auto; height: auto; padding: 0.12rem 0.6rem; border-radius: 999px; font: 800 0.72rem/1.5 var(--fonte-texto); letter-spacing: 0.06em; text-transform: uppercase;
 }
 .te-nota--prova, .lr-pagina .te-nota--prova { background: var(--te-veu); border: 1px solid color-mix(in srgb, var(--te-realce) 40%, transparent); border-left-width: 5px; border-left-color: var(--te-realce); }
-.te-nota--prova::before { content: "Na prova"; background: var(--te-realce); color: var(--lr-sobre, #fff); }
+.te-nota--prova::before { content: "Na prova"; background: var(--te-realce); color: var(--lr-sobre, var(--ped-fundo)); }
 .te-nota--banca, .lr-pagina .te-nota--banca { background: var(--te-cartao); border: 1px solid var(--te-traco); border-left: 5px solid #FF9F7A; }
 .te-nota--banca::before { content: "Como caiu no TEP"; background: #FF9F7A; color: #3B2A3A; }
 .te-nota--atencao, .te-nota--armadilha, .lr-pagina .te-nota--atencao, .lr-pagina .te-nota--armadilha { background: color-mix(in srgb, #FFD24D 20%, var(--te-cartao)); border: 1px solid color-mix(in srgb, #B8860B 40%, var(--te-traco)); border-left-width: 5px; }

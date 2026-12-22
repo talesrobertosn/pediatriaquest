@@ -14,7 +14,7 @@ export function Medalha({id,tamanho=72,bloqueada=false,rotulo=""}:{id:number;tam
 /** Pose parada da Turma (sem animação): acompanha a ficha, os selos e o aviso de conquista. */
 export function Pose({quem,pose,tamanho=96}:{quem?:Quem;pose:"estudando"|"trofeu"|"pensando"|"retrato"|"festa"|"soneca"|"aceno";tamanho?:number}){
   const {guia}=useTurma();
-  return <img className="pose" src={poses[`../../arte/turma/${pose}-${quem??guia}.webp`]} width={tamanho} height={tamanho} alt="" draggable={false}/>;
+  return <img className="pose" src={poses[`../../arte/turma/${pose}-${quem??guia}.webp`]} width={tamanho} height={tamanho} alt="" draggable={false} decoding="async" loading="lazy"/>;
 }
 
 export function Barra({valor,meta,rotulo}:{valor:number;meta:number;rotulo:string}){

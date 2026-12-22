@@ -105,7 +105,7 @@ export function EditorQuestao({id}:{id:string}){
           {!original.enunciado&&<p>O enunciado desta prova não está no site. Aqui dá para corrigir o gabarito, a classificação e o comentário.</p>}
           {original.imagem&&<label className="eq-marcar"><input type="checkbox" checked={form.manterImagem} onChange={e=>mudar({manterImagem:e.target.checked})}/> Manter a figura que veio com a prova</label>}
           {form.figuras.map((f,i)=><div className="eq-figura" key={f.arquivo}>
-            <img src={enderecoDaFigura(f.arquivo)??undefined} alt="Figura da questão"/>
+            <img src={enderecoDaFigura(f.arquivo)??undefined} alt="Figura da questão" data-dimensoes="reserva" width={800} height={600} decoding="async" loading="lazy"/>
             <label>Legenda<textarea rows={2} value={f.legenda} onChange={e=>mudar({figuras:form.figuras.map((x,n)=>n===i?{...x,legenda:e.target.value}:x)})}/></label>
             <div className="ped-linha">
               {([[-1,"Subir",ArrowUp],[1,"Descer",ArrowDown]] as const).map(([passo,nome,Icone])=><button key={nome} type="button" disabled={!form.figuras[i+passo]}

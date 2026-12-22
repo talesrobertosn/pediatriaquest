@@ -1,3 +1,4 @@
+import {tabularDialogo} from "../../componentes/usarFocoModal";
 import {useLayoutEffect, useRef, useState, type ReactNode} from "react";
 import {X} from "lucide-react";
 
@@ -17,7 +18,7 @@ export function Gaveta({titulo,aberto,aoFechar,children,rodape,estreita=false}:{
     return ()=>d.close();
   },[aberto]);
   if(!aberto) return null;
-  return <dialog ref={ref} className={"tn-gaveta"+(estreita?" tn-gaveta--estreita":"")} aria-label={titulo}
+  return <dialog onKeyDown={tabularDialogo} ref={ref} className={"tn-gaveta"+(estreita?" tn-gaveta--estreita":"")} aria-label={titulo}
     onCancel={e=>{e.preventDefault();aoFechar()}}
     onClick={e=>{if(e.target===e.currentTarget) aoFechar()}}>
     <div className="tn-gaveta__folha">

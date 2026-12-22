@@ -195,7 +195,7 @@ export function TextoEditorial({ texto, realce = false, aoQuestao }: { texto: st
           if (grupo.tipo === 'nota') return <Quadro key={chave} linhas={grupo.linhas.map((l) => l.slice(2))} linha={linha} aoQuestao={aoQuestao} />
           if (grupo.tipo === 'figura') {
             const { legenda, endereco } = figuraDaLinha(grupo.linhas[0])!
-            return <figure key={chave} className="te-figura"><a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={endereco} alt={legenda} loading="lazy" /></a><figcaption>{linha(legenda)}</figcaption></figure>
+            return <figure key={chave} className="te-figura"><a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={endereco} alt={legenda} loading="lazy" data-dimensoes="reserva" width={800} height={600} decoding="async"/></a><figcaption>{linha(legenda)}</figcaption></figure>
           }
           if (grupo.tipo === 'tabela') return <Tabela key={chave} linhas={grupo.linhas} />
           if (grupo.tipo === 'titulo') return <h4 key={chave} className="te-titulo">{formatarLinha(grupo.linhas[0].replace(/^#{2,3} /, ''))}</h4>

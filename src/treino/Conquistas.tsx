@@ -1,3 +1,4 @@
+import {tabularDialogo} from "../componentes/usarFocoModal";
 import {useEffect,useRef,useState} from "react";
 import {ArrowRight,Flame,Star,X} from "lucide-react";
 import {META_STREAK_DIARIA} from "../estado/streak";
@@ -20,7 +21,7 @@ function ItemArmario({e,naVitrine,familia}:{e:Item;naVitrine:boolean;familia?:st
   const oculta=e.secreta&&!e.ganhou;
   return <li className={"arm-item arm-item--"+e.nivel+(e.ganhou?" arm-item--tem":"")+(oculta?" arm-item--secreta":"")+(e.emBreve?" arm-item--breve":"")}>
     <span className="arm-item__arte">
-      {oculta?<img className="arm-misterio" src={bau} alt="" width={84} height={84}/>:<Medalha id={e.id} tamanho={84} bloqueada={!e.ganhou}/>}
+      {oculta?<img className="arm-misterio" src={bau} alt="" width={84} height={84} decoding="async" loading="lazy"/>:<Medalha id={e.id} tamanho={84} bloqueada={!e.ganhou}/>}
       {naVitrine&&<span className="arm-item__vitrine" title="Na sua vitrine"><Star size={12}/></span>}
     </span>
     {familia&&<small className="arm-item__familia">{familia}</small>}
@@ -38,7 +39,7 @@ function EscolherVitrine({aoFechar,ganhos,atuais,salvar}:{aoFechar:()=>void;ganh
   const [escolhidos,definir]=useState(atuais);
   useEffect(()=>{const d=ref.current;if(d&&!d.open)d.showModal()},[]);
   const alternar=(id:number)=>definir(l=>l.includes(id)?l.filter(x=>x!==id):l.length>=VITRINE_MAXIMO?l:[...l,id]);
-  return <dialog ref={ref} className="arm-janela" aria-label="Escolher emblemas da vitrine" onClose={aoFechar}
+  return <dialog onKeyDown={tabularDialogo} ref={ref} className="arm-janela" aria-label="Escolher emblemas da vitrine" onClose={aoFechar}
     onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}}>
     <div className="arm-janela__corpo">
       <button type="button" className="arm-janela__fechar" aria-label="Fechar" onClick={()=>ref.current?.close()}><X size={20}/></button>
@@ -146,7 +147,7 @@ export function Conquistas({dados,questoes,iniciar}:PainelProps){
       {!grupos.length&&<p className="arm-vazio">{filtro==="conquistadas"?"Nenhuma conquista aqui ainda. Continue estudando: a primeira vem rápido.":"Tudo conquistado por aqui."}</p>}
 
       {!familia&&filtro!=="conquistadas"&&secretas>0&&<div className="arm-bau">
-        <img className="arm-misterio" src={bau} alt="" width={84} height={84}/>
+        <img className="arm-misterio" src={bau} alt="" width={84} height={84} decoding="async" loading="lazy"/>
         <span><strong>{secretas} {secretas===1?"conquista secreta":"conquistas secretas"}</strong><small>Elas se revelam quando você as desbloqueia. Continue estudando.</small></span>
       </div>}
       <p className="arm-nota">Dados deste navegador, no horário de Brasília. <a href="#/minha-pagina/preferencias">Avisos de conquista</a> · <a href="#/minha-pagina">Minha página</a></p>

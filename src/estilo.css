@@ -140,3 +140,18 @@ main:focus { outline: none; }
 .conheca .movimentos button { font: inherit; font-size: .82rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--ped-traco); background: transparent; color: inherit; cursor: pointer; }
 .conheca .movimentos button[aria-pressed="true"] { background: var(--ped-marca); border-color: var(--ped-marca); color: var(--ped-sobre-marca); }
 .nao-encontrada { text-align: center; }
+
+/* Sem metadados, a reserva de espaço cede à proporção real da figura. */
+img[data-dimensoes="reserva"] { width: auto; height: auto; }
+:root :is(a,button,input,select,textarea,summary,[tabindex],[contenteditable]):focus-visible {
+  outline: 3px solid var(--ped-marca-forte) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ped-fundo);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

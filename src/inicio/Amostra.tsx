@@ -23,10 +23,16 @@ export function Amostra({aoMudar}:{aoMudar?:(estado:{emJogo:boolean;acertou:bool
 
   useEffect(()=>{
     let ativo=true;
-    amostraDoDia().then(a=>{if(ativo)definir(a)},()=>{if(ativo)falhar(true)});
-    return ()=>{ativo=false};
+    const carregar=()=>amostraDoDia().then(a=>{if(ativo)definir(a)},()=>{if(ativo)falhar(true)});
+    if(typeof IntersectionObserver==="undefined"){carregar();return ()=>{ativo=false}}
+    const observador=new IntersectionObserver(([item])=>{
+      if(item.isIntersecting){observador.disconnect();carregar()}
+    },{rootMargin:"160px"});
+    observador.observe(caixa.current!);
+    return ()=>{ativo=false;observador.disconnect()};
   },[]);
   useEffect(()=>{
+    if(typeof IntersectionObserver==="undefined")return;
     const observador=new IntersectionObserver(([item])=>ver(item.intersectionRatio>=.35),{threshold:[0,.35,.7]});
     observador.observe(caixa.current!);
     return ()=>observador.disconnect();

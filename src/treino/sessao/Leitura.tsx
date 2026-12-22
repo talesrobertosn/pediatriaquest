@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {tabularDialogo} from "../../componentes/usarFocoModal";
+import { useLayoutEffect, useEffect, useRef, useState, type ReactNode } from "react";
 import { Highlighter, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
 import { enderecoDaFigura } from "../imagens";
 import type { Questao } from "../tipos";
 
 export function Janela({titulo, fechar, children}: {titulo:string; fechar:()=>void; children:ReactNode}) {
   const caixa = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = caixa.current!;
     el.showModal();
     return () => el.close();
   }, []);
-  return <dialog className="ped-janela" ref={caixa} aria-label={titulo} onCancel={fechar}
+  return <dialog onKeyDown={tabularDialogo} className="ped-janela" ref={caixa} aria-label={titulo} onCancel={fechar}
     onClick={e => { if (e.target === e.currentTarget) fechar(); }}>
     <div>
       <header><h2>{titulo}</h2><button type="button" onClick={fechar} aria-label="Fechar"><X/></button></header>
@@ -43,8 +44,8 @@ export function Figura({url, indice, tamanho}: {url:string; indice:number; taman
       </div>:<>
         <button type="button" className="ped-figura-abrir" disabled={!pronta} aria-label={"Ampliar " + titulo}
           onClick={()=>{ampliar(1);abrir(true)}}>
-          <img key={tentativa} src={url} width={tamanho?.[0]} height={tamanho?.[1]} alt={titulo+" do enunciado"}
-            decoding="async" onLoad={()=>alterar("pronta")} onError={()=>alterar("erro")}/>
+          <img key={tentativa} src={url} width={tamanho?.[0]??800} height={tamanho?.[1]??600} data-dimensoes={tamanho?undefined:"reserva"} alt={titulo+" do enunciado"}
+            decoding="async" onLoad={()=>alterar("pronta")} onError={()=>alterar("erro")} loading="lazy"/>
           {pronta&&<span><ZoomIn/>Ampliar</span>}
         </button>
         {!pronta&&<span role="status">Carregando figura…</span>}
@@ -56,7 +57,7 @@ export function Figura({url, indice, tamanho}: {url:string; indice:number; taman
         <button aria-label="Tamanho inicial" onClick={() => ampliar(1)}>{zoom*100}%</button>
         <button disabled={zoom >= 4} aria-label="Aumentar" onClick={() => ampliar(zoom + .5)}><ZoomIn/></button>
       </div>
-      <div className="ped-lupa" tabIndex={0}><img src={url} alt={titulo} style={{width: zoom*100+"%"}}/></div>
+      <div className="ped-lupa" tabIndex={0}><img src={url} alt={titulo} style={{width: zoom*100+"%"}} data-dimensoes="reserva" width={tamanho?.[0]??800} height={tamanho?.[1]??600} decoding="async" loading="lazy"/></div>
     </Janela>}
   </>;
 }

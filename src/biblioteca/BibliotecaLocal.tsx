@@ -118,7 +118,7 @@ export default function BibliotecaLocal(){
     <section className="bloco" aria-label={atual.nome+" guardados"}>
       <div className="bl-cabeca"><h2>{atual.nome} guardados</h2>{arquivos.length>0&&<small>{arquivos.length} {arquivos.length===1?"arquivo":"arquivos"} · {tamanho(total)}</small>}</div>
       {arquivos.length===0?<div className="bl-vazio">
-        <img src={tataLivros} alt="" width={140} height={105}/>
+        <img src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
         <strong>A pasta ainda está vazia</strong>
         <p>Quando você trouxer o primeiro arquivo, ele aparece aqui.</p>
       </div>:<ul className="bl-lista">{arquivos.map(a=><li key={a.nome}>

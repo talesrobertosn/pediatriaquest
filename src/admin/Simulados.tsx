@@ -138,8 +138,8 @@ function Montagem({pool}:{pool:Questao[]}){
           <small>{q.prova.nome} · Questão {q.numero}{temFigura(q)?" · Com imagem":""}</small>
           <details key={q.id}><summary>Conferir questão {i+1}</summary>
             <p>{q.enunciado}</p>
-            {q.imagem&&<img className="pa-figura" loading="lazy" src={import.meta.env.BASE_URL+"provas/"+q.imagem} alt={"Figura da questão "+q.numero+" do "+q.prova.nome}/>}
-            {q.figuras?.map(f=><img key={f.arquivo} className="pa-figura" loading="lazy" src={enderecoDaFigura(f.arquivo)??undefined} alt={f.legenda}/>)}
+            {q.imagem&&<img className="pa-figura" loading="lazy" src={import.meta.env.BASE_URL+"provas/"+q.imagem} alt={"Figura da questão "+q.numero+" do "+q.prova.nome} data-dimensoes="reserva" width={800} height={600} decoding="async"/>}
+            {q.figuras?.map(f=><img key={f.arquivo} className="pa-figura" loading="lazy" src={enderecoDaFigura(f.arquivo)??undefined} alt={f.legenda} data-dimensoes="reserva" width={800} height={600} decoding="async"/>)}
             {q.alternativas?.map((a,j)=><p key={j}><b>{(q.letras??"ABCDE")[j]}</b> {a}</p>)}
             <b>Gabarito da banca · {q.gabarito}</b>
           </details>

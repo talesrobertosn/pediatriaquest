@@ -131,7 +131,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const hojeCartao = (
     <aside className="dp-hoje" aria-labelledby="dp-hoje-titulo">
       {vazio
-        ? <img className="dp-hoje__turma" src={telescopio} alt="" width={280} height={210} decoding="async" draggable={false} />
+        ? <img className="dp-hoje__turma" src={telescopio} alt="" width={280} height={210} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
         : <Personagem quem={streak.metaHojeAtingida ? "pepe" : fila.length ? "gigi" : "tata"} movimento={streak.metaHojeAtingida ? "festa" : fila.length ? "pensando" : "aceno"} tamanho={132} />}
       <p className="dp-rotulo"><Flame size={14} /> Hoje</p>
       <h2 id="dp-hoje-titulo">{vazio ? "Vamos começar?" : streak.metaHojeAtingida ? "Meta de hoje alcançada" : fila.length ? `${plural(fila.length, "revisão", "revisões")} para hoje` : "Seu treino de hoje"}</h2>
@@ -268,7 +268,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         <Secao id="agora" rotulo="O que fazer agora" Icone={Compass} titulo="Sua próxima sessão" texto="Do que mais rende para o que mantém.">
           <div className="dp-agora">
             <figure className="dp-agora__arte" aria-hidden="true">
-              <img src={escuro ? cenaNoite : cenaDia} alt="" width={760} height={760} loading="lazy" decoding="async" draggable={false} />
+              <img src={escuro ? cenaNoite : cenaDia} alt="" width={760} height={760} loading="lazy" decoding="async" draggable={false}/>
             </figure>
             <ol className="dp-passos">
               {(() => {

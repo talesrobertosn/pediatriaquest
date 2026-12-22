@@ -119,7 +119,7 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
   return <div className={rodape ? "beirada" : "passeio"} data-lugar={lugar}
     role="group" aria-label={rodape ? "Passeio no rodapé" : lugares[lugar]}>
     {!rodape && <>
-      <img key={fundo} className="paisagem" src={fundo} alt="" />
+      <img key={fundo} className="paisagem" src={fundo} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}}/>
       {!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
         onClick={e => {
           const caixa = e.currentTarget.getBoundingClientRect();

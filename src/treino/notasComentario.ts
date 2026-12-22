@@ -25,10 +25,18 @@ export const ajudouComNota = (nota: number) => nota >= NOTA_AJUDOU
 /** Valor de uma avaliação: a nota, ou 8 e 3 para as antigas de "Ajudou" e "Não ajudou". */
 export const valorDaAvaliacao = (a: { nota?: number | null; util: boolean }) => a.nota ?? (a.util ? 8 : 3)
 
-/** Cor de cada quadradinho da régua: do vermelho suave (1) ao verde (10), passando pelo âmbar. */
+function matizDaNota(nota:number){
+  return Math.round(4+Math.min(1,Math.max(0,(nota-1)/9))*146);
+}
+
+// Na escala HSL abaixo, o contraste com preto passa de 4,5 em 22 graus.
+// Até 21 graus o texto branco mantém pelo menos 4,5.
+export function tintaDaNota(nota:number):string {
+  return matizDaNota(nota)<22?"#fff":"#000";
+}
+
 export function corDaNota(nota: number): string {
-  const t = Math.min(1, Math.max(0, (nota - 1) / 9))
-  const matiz = Math.round(4 + t * 146) // 4° (vermelho) a 150° (verde)
+  const matiz = matizDaNota(nota) // 4° (vermelho) a 150° (verde)
   return `hsl(${matiz} 62% 44%)`
 }
 

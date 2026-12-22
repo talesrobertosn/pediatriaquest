@@ -31,7 +31,7 @@ function usePreferencias() {
     },
     parar(valor: boolean) {
       localStorage.setItem("ped-pausa", valor ? "sim" : "nao");
-      pausar(valor);
+      pausar(valor || matchMedia("(prefers-reduced-motion: reduce)").matches);
     },
     acompanhar(quem: Quem) {
       localStorage.setItem("ped-guia", quem);

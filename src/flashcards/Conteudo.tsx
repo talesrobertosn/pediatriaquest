@@ -18,7 +18,7 @@ function Figura({ cartao, comLegenda }: { cartao: Cartao; comLegenda: boolean })
   if (falhou) return <p className="fl-figura fl-figura--falhou" role="status">A figura não carregou. <button type="button" className="fl-link" onClick={() => falhar(false)}>Tentar de novo</button></p>;
   return <figure className="fl-figura">
     <a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande">
-      <img src={endereco} alt={comLegenda ? figura.legenda : "Figura do cartão"} onError={() => falhar(true)} />
+      <img src={endereco} alt={comLegenda ? figura.legenda : "Figura do cartão"} onError={() => falhar(true)} data-dimensoes="reserva" width={800} height={600} decoding="async" loading="lazy"/>
     </a>
     {comLegenda && <figcaption><TextoEmLinha texto={figura.legenda} /></figcaption>}
   </figure>;

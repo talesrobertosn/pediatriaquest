@@ -11,7 +11,7 @@ export const Cabecalho = (_: { atual?: string }) => {
   return (
     <header className="cabecalho">
       <div className="cabecalho-dentro cabecalho__interno">
-        <a className="marca cabecalho__marca" href="#/" aria-label="Ped Questões, página inicial"><img src={marca} alt="" width="900" height="300"/><img className="letras-noite" src={marca} alt="" aria-hidden="true"/></a>
+        <a className="marca cabecalho__marca" href="#/" aria-label="Ped Questões, página inicial"><img src={marca} alt="" width="900" height="300" decoding="async" {...{fetchpriority:"high"}}/><img className="letras-noite" src={marca} alt="" aria-hidden="true" width={900} height={300} decoding="async" {...{fetchpriority:"high"}}/></a>
         <Navegacao />
         <div className="preferencias cabecalho__acoes">
           <AcessoConta />

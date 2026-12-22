@@ -9,6 +9,7 @@ import {ler} from "../treino/historico";
 import {DATA_PROVAVEL_TEP,duracao,lerPlano} from "../treino/ritmo";
 import {chaveDoDia,somarDias} from "../util/dia";
 import type {Prova,Questao} from "../treino/tipos";
+import {usarProximidade} from "./usarProximidade";
 import {biblioteca,type ResumoBiblioteca} from "./dados";
 
 const fundos=import.meta.glob("../arte/casa/*.webp",{eager:true,import:"default"}) as Record<string,string>;
@@ -69,10 +70,11 @@ const lombadas=["Neonatologia","Infectologia","Respiratório","Crescimento e nut
   "Adolescência","Cardio","Gastro","Neuro","Hemato-onco","Endócrino","Nefro"];
 /** A estante de resumos: cada lombada é um resumo publicado, na cor da área. */
 export function Estante(){
+  const {alvo,perto}=usarProximidade();
   const [resumos,definir]=useState<ResumoBiblioteca[]|null>(null);
   const [falhou,falhar]=useState(false);
   const [foco,focar]=useState<ResumoBiblioteca|null>(null);
-  useEffect(()=>{let ativo=true;biblioteca().then(l=>{if(ativo)definir(l)},()=>{if(ativo)falhar(true)});return ()=>{ativo=false}},[]);
+  useEffect(()=>{if(!perto)return;let ativo=true;biblioteca().then(l=>{if(ativo)definir(l)},()=>{if(ativo)falhar(true)});return ()=>{ativo=false}},[perto]);
   const areas=useMemo(()=>[...new Set((resumos??[]).map(r=>r.area))].sort((a,b)=>a.localeCompare(b,"pt-BR")),[resumos]);
   const salvo=ler<{id:string;titulo:string}|null>("ped:livros:ultimo",null);
   const lidosSalvos=ler<string[]>("ped:livros:lidos",[]);
@@ -80,7 +82,7 @@ export function Estante(){
   const lendo=resumos?.find(r=>r.id===salvo?.id)??null;
   const sugestao=lendo??resumos?.find(r=>!lidos.has(r.id))??resumos?.[0]??null;
   const feitos=resumos?.filter(r=>lidos.has(r.id)).length??0;
-  return <section className="ini-estante" aria-labelledby="ini-estante-titulo">
+  return <section ref={alvo} className="ini-estante" aria-labelledby="ini-estante-titulo">
     <div className="ini-estante__texto">
       <p className="ini-selo"><BookOpen size={15} aria-hidden="true"/> Biblioteca de resumos</p>
       <h3 id="ini-estante-titulo"><a href="#/resumos">Resumos do TEP, área por área.</a></h3>

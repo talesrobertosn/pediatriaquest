@@ -8,7 +8,7 @@ export const Rodape = () => (
     <div className="rodape-dentro">
       <div className="rodape-grade">
         <div className="rodape-marca">
-          <a href="#/" className="rodape-marca__logo marca" aria-label="Ped Questões, página inicial"><img src={marca} alt="" width="900" height="300" loading="lazy"/><img className="letras-noite" src={marca} alt="" aria-hidden="true" loading="lazy"/></a>
+          <a href="#/" className="rodape-marca__logo marca" aria-label="Ped Questões, página inicial"><img src={marca} alt="" width="900" height="300" loading="lazy" decoding="async"/><img className="letras-noite" src={marca} alt="" aria-hidden="true" loading="lazy" width={900} height={300} decoding="async"/></a>
           <p>Questões do Título de Especialista em Pediatria e de outras provas, com resumos, cronograma e calculadoras.</p>
           <p className="rodape-marca__autor">Da mesma casa do Orto Questões.</p>
         </div>
