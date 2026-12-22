@@ -228,23 +228,21 @@ export function Mural({
             { transform: "translateY(" + ((antes ?? el.offsetTop + 24) - el.offsetTop) + "px)" },
             { transform: "translateY(0)" },
           ],
-          { duration: 430, delay: i * 20, easing: "cubic-bezier(.2,1.5,.4,1)" },
+          { duration: 430, delay: i * 20, easing: "ease-out" },
         );
     });
     anteriores.current = posicoes;
-    let timer = 0;
+    let quadro = 0;
     function desenhar() {
-      clearTimeout(timer);
+      cancelAnimationFrame(quadro);
       const altura = Math.min(12000, painel.offsetHeight);
       c.width = painel.offsetWidth * 2;
       c.height = altura * 2;
       c.style.height = altura + "px";
       ctx.scale(2, 2);
       fios.current = [];
-      let indice = 0;
-      const passo = () => {
-        const p = marcadores[indice++];
-        if (!p) return;
+      const tracos: (() => void)[] = [];
+      marcadores.forEach((p) => {
         topo.forEach((h, j) => {
           const m = [...h.somou, ...h.contra].find((a) => a.id === p.dataset.pista);
           if (!m) return;
@@ -256,22 +254,38 @@ export function Mural({
             v = cartao.offsetTop + cartao.offsetHeight / 2;
           linha.moveTo(x, y);
           linha.bezierCurveTo(x + 30, y, u - 30, v, u, v);
-          ctx.lineWidth = 1 + Math.min(7, Math.abs(m.pontos));
-          ctx.strokeStyle = m.pontos < 0 ? "#ffad95" : ["#ffdf69", "#76ffdf", "#ffb69d", "#d6c2ff", "#fff"][j % 5];
-          ctx.setLineDash(m.pontos < 0 ? [7, 9] : []);
-          ctx.stroke(linha);
+          tracos.push(() => {
+            ctx.lineWidth = 1 + Math.min(7, Math.abs(m.pontos));
+            ctx.strokeStyle =
+              m.pontos < 0 ? "#ffad95" : ["#ffdf69", "#76ffdf", "#ffb69d", "#d6c2ff", "#fff"][j % 5];
+            ctx.setLineDash(m.pontos < 0 ? [7, 9] : []);
+            ctx.stroke(linha);
+          });
           fios.current.push({ caminho: linha, alvo: { h, m } });
         });
-        if (final && !pausa && indice < marcadores.length) timer = window.setTimeout(passo, 360);
+      });
+      // Revele uma faixa nova por quadro sem repintar as linhas que já apareceram.
+      const inicio = performance.now();
+      let anterior = 0;
+      const pintar = (agora: number) => {
+        const t = pausa ? 1 : Math.min(1, Math.max(0, (agora - inicio) / (final ? 540 : 320)));
+        const limite = t === 1 ? painel.offsetWidth : Math.round(painel.offsetWidth * (0.35 + t * 0.22));
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(anterior, 0, limite - anterior, altura);
+        ctx.clip();
+        tracos.forEach((traco) => traco());
+        ctx.restore();
+        anterior = limite;
+        if (t < 1 && tracos.length) quadro = requestAnimationFrame(pintar);
       };
-      if (final && !pausa) passo();
-      else while (indice < marcadores.length) passo();
+      pintar(inicio);
     }
     const ro = new ResizeObserver(desenhar);
     ro.observe(painel);
     return () => {
       ro.disconnect();
-      clearTimeout(timer);
+      cancelAnimationFrame(quadro);
     };
   }, [lista, todos, pausa, final, ids]);
   return (
@@ -285,7 +299,7 @@ export function Mural({
               ctx = c.getContext("2d")!,
               r = c.getBoundingClientRect();
             ctx.setLineDash([]);
-            for (const largura of [6, 20]) {
+            for (const largura of [6, 44]) {
               ctx.lineWidth = largura;
               const fio = fios.current.find((f) =>
                 ctx.isPointInStroke(f.caminho, 2 * (e.clientX - r.left), 2 * (e.clientY - r.top)),
@@ -311,15 +325,10 @@ export function Mural({
           ))}
         </div>
         <div>
-          {topo.map((h, i) => (
+          {topo.map((h) => (
             <button data-ficha={h.doenca.id} key={h.doenca.id} onClick={() => abrir({ h })}>
-              {!i && (
-                <img width={46} height={50} decoding="async" loading="lazy" src={arte("gigi-aponta")} alt="" />
-              )}
               {h.doenca.nome}
-              <small>
-                {h.faixa}
-              </small>
+              <small>{h.faixa}</small>
             </button>
           ))}
         </div>

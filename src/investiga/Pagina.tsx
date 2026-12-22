@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   Smartphone,
+  TriangleAlert,
   ArrowLeft,
   Search,
-  Shirt,
+  CalendarRange,
   Map,
   Files,
   Network,
@@ -21,15 +22,16 @@ import { investigar, type Grupo, type Doenca, type Caso } from "../../nucleo/inv
 import { usarSituacao } from "../treino/situacaoConta";
 import { BotoesConta } from "../componentes/ConviteConta";
 import { useTurma } from "../componentes/Turma";
-import { Camadas, Cena, gruposDaRegiao, filtros, locais, tamanhos, arte } from "./Cena";
+import { Figura, Cena, gruposDaRegiao, filtros, locais, tamanhos } from "./Cena";
 import { etapas, Opcoes, Pistas, type Resposta, type Escolhas } from "./Pistas";
 import { Dossie, Mural, type Abertura } from "./Mural";
 import { Jogo } from "./Caso";
 import "./investiga.css";
 
 type Banco = { grupos: Grupo[]; doencas: Doenca[]; casos: Caso[] };
-const icones = [Search, Shirt, Map, Files, Network];
-const aviso = "Ferramenta de estudo. Não substitui avaliação médica. Conteúdo ainda não revisado pela pediatra.";
+const icones = [Search, CalendarRange, Map, Files, Network];
+const aviso =
+  "Ferramenta de estudo. Não substitui avaliação médica. Conteúdo ainda não revisado pela pediatra.";
 export default function Pagina() {
   const [banco, carregar] = useState<Banco | null>(),
     visitante = usarSituacao() !== "ativa";
@@ -141,10 +143,16 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
     lista = etapa === "Lista",
     mural = etapa === "Mural";
   const idades = grupos.find((g) => g.id === "idade")!.itens.map((i) => i.id);
+  const [revelados, revelar] = useState(1);
   const nomes = Object.fromEntries(grupos.flatMap((g) => g.itens.map((i) => [i.id, i.rotulo])));
   const ids = Object.keys(estado),
     sim = ids.filter((i) => estado[i] === "Tem"),
     nao = ids.filter((i) => estado[i] === "Não tem");
+  const pistasVisiveis = jogo ? casos[rodada.i].marcados.slice(0, final ? undefined : revelados) : sim;
+  const idade = idades.find((id) => pistasVisiveis.includes(id));
+  const lactente =
+    !!idade && ["rn-precoce", "rn-tardio", "lactente-novo", "lactente", "um-dois"].includes(idade);
+  const faixa = idade ? tamanhos[[0, 0, 1, 1, 2, 2, 3, 4][idades.indexOf(idade)]] : "";
   const r = jogo
     ? (final ?? investigar([], []))
     : investigar(
@@ -227,7 +235,8 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
     else {
       copia[id] = v;
       const alvo = document.activeElement?.getBoundingClientRect();
-      if (!pausa && alvo && alvo.width < innerWidth) voo.current = { id, x: alvo.x + alvo.width / 2, y: alvo.y };
+      if (!pausa && alvo && alvo.width < innerWidth)
+        voo.current = { id, x: alvo.x + alvo.width / 2, y: alvo.y };
     }
     alterar(copia);
   }
@@ -243,6 +252,7 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
         : Math.floor(Math.random() * casos.length);
     jogar({ i, n: rodada.n + 1 });
     terminar(null);
+    revelar(1);
     ir("Caso");
   }
   function avancar(delta: number) {
@@ -280,7 +290,6 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
       {pergunta && (
         <fieldset className="iv-pergunta">
           <legend>O que perguntar agora</legend>
-          <img width={72} height={72} decoding="async" loading="lazy" src={arte("gigi-lupa")} alt="" />
           <b aria-live="polite">{nomes[pergunta]}?</b>
           <Opcoes id={pergunta} responder={responder} />
         </fieldset>
@@ -307,13 +316,14 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
       <details>
         <summary>Como ler as hipóteses</summary>
         <p>
-          Marca da doença pesa mais que achado comum, e achado comum pesa mais que achado possível. Pista rara, que
-          aparece em poucas doenças, pesa mais que pista que aparece em muitas. A idade ajuda ou atrapalha.
+          Marca da doença pesa mais que achado comum, e achado comum pesa mais que achado possível. Pista
+          rara, que aparece em poucas doenças, pesa mais que pista que aparece em muitas. A idade ajuda ou
+          atrapalha.
         </p>
         <p>
-          O fio cortado fala contra. “Combina muito”, “combina” e “vale lembrar” dizem o quanto as pistas marcadas
-          se parecem com a doença. Não são a chance de a criança ter a doença. A prateleira “Não deixe passar”
-          guarda doenças graves que ainda têm pista importante, mesmo quando outra combina mais.
+          O fio cortado fala contra. “Combina muito”, “combina” e “vale lembrar” dizem o quanto as pistas
+          marcadas se parecem com a doença. Não são a chance de a criança ter a doença. A faixa “Não
+          deixe passar” guarda doenças graves que ainda têm pista importante, mesmo quando outra combina mais.
         </p>
       </details>
     </>
@@ -326,13 +336,11 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
         if (b) tocar(b.closest("fieldset") ? 1 : b.closest("nav") ? 0 : 2);
       }}
     >
-      <div className="iv-luz">
-        <Camadas />
-      </div>
       <header>
         <a href="#/menu" aria-label="Voltar ao menu">
           <ArrowLeft />
         </a>
+        {!jogo && <Figura nome="gigi-lupa" classe="iv-gigi" />}
         <h1>
           Gigi <span>Investiga</span>
         </h1>
@@ -387,8 +395,9 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
             etapa={etapa}
             regiao={regiao}
             escolher={selecionar}
-            feliz={!!final && jogo}
-            febre={!jogo && sim.some((i) => i.startsWith("febre"))}
+            lactente={lactente}
+            faixa={faixa}
+            febre={pistasVisiveis.some((i) => i.startsWith("febre"))}
             ativa={(nome) =>
               tamanhos.includes(nome)
                 ? nome === regiao
@@ -419,6 +428,8 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
               <Jogo
                 key={rodada.n}
                 caso={casos[rodada.i]}
+                n={revelados}
+                revelar={revelar}
                 doencas={doencas}
                 nomes={nomes}
                 abrir={abrir}
@@ -456,7 +467,10 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
                 </div>
                 {visitante ? (
                   <>
-                    <p>Resolva um caso de exemplo. Entre na sua conta para montar as suas próprias investigações.</p>
+                    <p>
+                      Resolva um caso de exemplo. Entre na sua conta para montar as suas próprias
+                      investigações.
+                    </p>
                     <button className="iv-ouro" onClick={nova}>
                       <Dices /> Caso de exemplo
                     </button>
@@ -503,7 +517,9 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
       </div>
       {!!r.alertas.length && (
         <aside className="iv-alerta">
-          <strong>Não deixe passar</strong>
+          <strong>
+            <TriangleAlert size={18} /> Não deixe passar
+          </strong>
           <div className="iv-trilho">
             {r.alertas.map((h) => (
               <button key={h.doenca.id} onClick={() => abrir({ h })}>

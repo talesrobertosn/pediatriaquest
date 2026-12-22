@@ -1,68 +1,52 @@
 # Gigi Investiga
 
-As 19 ilustrações ficam em `src/arte/investiga/`. Use a capa do horário no Menu. Na cena, carregue um fundo, os personagens em uso e a mesa por último. Alinhe os pés e as sombras dos personagens ao piso. As versões do Bento compartilham a mesma caixa quadrada, com pequenas variações de contorno. Troque a imagem sem recalcular as áreas.
+A página usa as pinturas em `src/arte/investiga/`. As capas mostram a Gigi examinando o prontuário em branco. No painel de trabalho ela fica no cabeçalho. Durante o caso só aparece no resultado de um diagnóstico correto.
 
-## Medidas
+## Pinturas e enquadramento
 
-| Arquivo | Pixels | Bytes | Transparência |
-|---|---:|---:|---|
-| alfinete.webp | 256 × 234 | 8412 | Sim |
-| capa-dia.webp | 900 × 507 | 167076 | Não |
-| capa-noite.webp | 900 × 507 | 150604 | Não |
-| cartao.webp | 960 × 480 | 95178 | Sim |
-| fundo-dia.webp | 2400 × 1350 | 307086 | Não |
-| fundo-noite.webp | 2400 × 1350 | 290632 | Não |
-| gigi-aponta.webp | 823 × 900 | 126342 | Sim |
-| gigi-comemora.webp | 823 × 900 | 137932 | Sim |
-| gigi-lupa.webp | 900 × 900 | 165966 | Sim |
-| mapa.webp | 1500 × 1000 | 329432 | Não |
-| mesa.webp | 1500 × 500 | 223578 | Sim |
-| pasta.webp | 960 × 720 | 146900 | Sim |
-| pepe-estetoscopio.webp | 900 × 900 | 154838 | Sim |
-| prateleira-alerta.webp | 1500 × 500 | 108870 | Sim |
-| roupinhas.webp | 1500 × 500 | 224906 | Sim |
-| tata-fareja.webp | 1350 × 900 | 306808 | Sim |
-| urso-febre.webp | 1400 × 1400 | 301124 | Sim |
-| urso-melhor.webp | 1400 × 1400 | 310394 | Sim |
-| urso.webp | 1400 × 1400 | 337372 | Sim |
+As versões com febre e sem febre têm o mesmo enquadramento. Os arquivos menores têm 800 px de altura e são usados em telas de até 760 px de largura. As figuras mantêm a transparência e as proporções originais. A cena ocupa 38 das 100 partes da grade no computador. Até 900 px em retrato, fica sobre o painel clínico.
+
+| Arquivo | Pixels | Bytes |
+|---|---:|---:|
+| capa-dia.webp | 900 × 506 | 127446 |
+| capa-noite.webp | 900 × 506 | 110212 |
+| crianca-800.webp | 438 × 800 | 80256 |
+| crianca-febre-800.webp | 438 × 800 | 80090 |
+| crianca-febre.webp | 656 × 1199 | 143166 |
+| crianca.webp | 656 × 1199 | 143336 |
+| lactente-800.webp | 600 × 800 | 112848 |
+| lactente-febre-800.webp | 600 × 800 | 112972 |
+| lactente-febre.webp | 768 × 1024 | 151000 |
+| lactente.webp | 768 × 1024 | 153234 |
 
 ## Áreas de toque
 
-Os valores são porcentagens da imagem inteira, incluindo bordas transparentes. A origem é o canto superior esquerdo. X cresce para a direita e Y para baixo. Esquerda e direita seguem a visão do aluno. Aplique posição e escala à imagem e aos botões juntos. Se houver faixas vazias ao ajustar a imagem, exclua as faixas do cálculo.
+Em `src/investiga/Cena.tsx`, cada linha de `corpo` define o nome da região e dois pares de coordenadas. As porcentagens incluem as margens transparentes da pintura. A origem é o canto superior esquerdo. X cresce para a direita e Y para baixo. Cada ponto aceita toques num raio de 22 px. Se os raios se cruzarem, vale o centro mais próximo. Cada região também tem um botão independente de pelo menos 44 × 44 px, acessível por Tab e ativado por Enter ou espaço.
 
-As áreas foram conferidas por sobreposição no Chrome. São referências visuais. Para manter alvos de pelo menos 44 px em telas pequenas, permita tocar primeiro no rosto e ampliar o recorte, ou ofereça botões de texto equivalentes. Com o Bento a 390 px, a faixa de 8% da bochecha mede 31,2 px. Com a imagem ampliada para 550 px, mede 44 px. Evite expandir botões vizinhos uns sobre os outros.
-
-### Bento nas três expressões
-
-| Região | X | Y | Largura | Altura |
+| Região | Criança X | Criança Y | Lactente X | Lactente Y |
 |---|---:|---:|---:|---:|
-| Cérebro (topo) | 39 | 3 | 22 | 16 |
-| Cabeça (focinho) | 39 | 33 | 22 | 10 |
-| Olhos | 34 | 20 | 32 | 13 |
-| Ouvido à esquerda | 18 | 5 | 16 | 19 |
-| Ouvido à direita | 66 | 5 | 16 | 19 |
-| Garganta | 40 | 43 | 20 | 9 |
-| Peito | 36 | 52 | 28 | 10 |
-| Barriga | 36 | 62 | 28 | 12 |
-| Urina | 41 | 74 | 18 | 12 |
-| Pele (bochecha à esquerda) | 26 | 27 | 8 | 12 |
-| Pele (bochecha à direita) | 66 | 27 | 8 | 12 |
-| Braço à esquerda | 10 | 35 | 16 | 20 |
-| Braço à direita | 74 | 35 | 16 | 20 |
-| Perna à esquerda | 10 | 74 | 29 | 24 |
-| Perna à direita | 61 | 74 | 29 | 24 |
+| Cérebro | 47 | 5 | 48 | 10 |
+| Cabeça | 59 | 10 | 60 | 18 |
+| Olhos | 44 | 14,5 | 45 | 27 |
+| Ouvidos | 64 | 17 | 73 | 32 |
+| Garganta | 50 | 25 | 52 | 41 |
+| Peito | 55 | 34 | 57 | 47 |
+| Pele | 26 | 41 | 16 | 49 |
+| Barriga | 51 | 47 | 53 | 55 |
+| Urina | 48 | 58 | 50 | 66 |
+| Braços e pernas | 60 | 74 | 70 | 75 |
 
-### Cabideiro da menor para a maior peça
+Os botões se alternam entre esquerda e direita, com centros a 10%, 30%, 50%, 70% e 90% da altura. As linhas ligam os botões aos pontos. Com o painel ampliado no celular, os botões de texto passam para o painel. Em Hipóteses e Caso clínico, a pintura não recebe toques.
 
-| Região | X | Y | Largura | Altura |
-|---|---:|---:|---:|---:|
-| Body com estrela (menos de 30 dias) | 8 | 19 | 13 | 44 |
-| Macacão verde | 21 | 19 | 15 | 57 |
-| Jardineira vermelha | 36 | 19 | 15 | 67 |
-| Camiseta listrada | 51 | 19 | 19 | 58 |
-| Moletom azul | 70 | 18 | 23 | 68 |
+## Faixa de idade
 
-### Mapa
+A régua percorre as cinco faixas de navegação. Use os botões, arraste ou pressione as setas sobre o controle. O arraste só confirma a escolha ao soltar. O painel mantém a seleção de dias de vida e as subdivisões clínicas do banco.
+
+O lactente aparece nas duas faixas de recém-nascido, nas duas de lactente e na opção conjunta de 1 a 2 anos. Como esta última não distingue as idades, a ilustração acompanha o início da faixa. A partir de 3 a 5 anos, ou sem idade informada, aparece a criança em pé. A imagem muda com os achados positivos de febre. No caso clínico, só entram pistas já reveladas até a confirmação do diagnóstico.
+
+## Mapa
+
+As medidas são porcentagens da pintura inteira, a partir do canto superior esquerdo.
 
 | Região | X | Y | Largura | Altura |
 |---|---:|---:|---:|---:|
@@ -72,15 +56,3 @@ As áreas foram conferidas por sobreposição no Chrome. São referências visua
 | Mata | 0 | 42 | 30 | 58 |
 | Rio | 36 | 46 | 28 | 54 |
 | Sítio | 67 | 46 | 32 | 45 |
-
-## Espaço para sobreposição
-
-| Área | X | Y | Largura | Altura |
-|---|---:|---:|---:|---:|
-| Cortiça em ambos os fundos | 32 | 13 | 62 | 41 |
-| Folha da pasta | 9 | 26 | 82 | 64 |
-| Cartão sem a dobra | 8 | 13 | 76 | 72 |
-| Prateleira entre as luzes | 15 | 31 | 70 | 28 |
-| Frente da gaveta com folhas | 74 | 70 | 23 | 25 |
-
-Use texto escuro nos papéis e claro na prateleira. Mantenha as pistas dentro da cortiça ao deslocar a câmera. As roupas indicam a ordem visual. Os limites de idade vêm da ferramenta.
