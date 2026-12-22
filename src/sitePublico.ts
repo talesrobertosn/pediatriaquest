@@ -16,6 +16,10 @@ export function paginasPublicas(livros:Livro[]):Pagina[]{
 
 const outras=new Map<string,string[]>([
   ["menu",["Menu","Encontre as páginas do Ped Questões."]],
+  ["minha-conta",["Minha conta","Altere nome e senha, baixe seus dados ou exclua a conta."]],
+  ["termos",["Termos de uso","Conheça as regras de uso do site."]],
+  ["privacidade",["Privacidade","Veja como cuidamos dos seus dados."]],
+  ["contato",["Contato","Prepare uma mensagem para a equipe."]],
   ["conta",["Minha conta","Acesse sua conta do Ped Questões."]],
   ["conta/criar",["Criar conta","Cadastre-se para guardar seu progresso."]],
   ["admin",["Administração","Painel da equipe do Ped Questões."]],

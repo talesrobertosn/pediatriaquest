@@ -1,0 +1,22 @@
+.institucional { overflow-wrap:anywhere }
+.institucional :is(section, .faixa-teste, form, [role]) { margin-top:20px }
+.institucional h2 { margin-bottom:8px }
+.institucional-bloco {
+  background:var(--ped-cartao);
+  border:2px solid var(--ped-traco);
+  border-radius:var(--raio-2);
+  padding:clamp(16px,3vw,26px);
+  box-shadow:var(--sombra-1);
+}
+.institucional-par { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:0 16px }
+.institucional label { display:block; margin-bottom:16px; font-size:15px; font-weight:600 }
+.institucional :is(input,textarea) {
+  display:block; margin-top:5px; width:100%; min-height:46px; padding:10px;
+  border:1px solid var(--ped-texto-2); border-radius:var(--raio-1);
+  color:inherit; background:var(--ped-fundo); font:400 16px var(--fonte-texto); resize:vertical;
+}
+.institucional button { cursor:pointer; font:700 16px var(--fonte-texto); min-height:46px }
+.institucional button:disabled { cursor:default; opacity:.65; transform:none }
+.institucional .excluir { border-color:currentColor; color:var(--ped-erro) }
+.institucional [role=alert] { color:var(--ped-erro) }
+.institucional [role]:empty { display:none }
