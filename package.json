@@ -14,6 +14,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^6.3.1",
     "esbuild": "^0.28.0",
     "tsx": "^4.19.0",
@@ -26,6 +27,7 @@
     "@supabase/supabase-js": "2.121.0",
     "lucide-react": "^1.94.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
   }
 }

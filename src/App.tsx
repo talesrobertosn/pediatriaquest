@@ -5,6 +5,7 @@ const Planos=lazy(()=>import("./paginas/Planos"));
 const Login=lazy(()=>import("./treino/Login"));
 const Biblioteca = lazy(()=>import("./biblioteca/Biblioteca").then(m=>({default:m.Biblioteca})));
 const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar})));
+const Atlas3D = lazy(()=>import("./atlas3d/PaginaAtlas").then(m=>({default:m.PaginaAtlas})));
 const estudo = ["treinar","sessao","cronograma","minha-pagina","conquistas","desempenho","favoritas","erros","revisao","temas"];
 import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
@@ -27,6 +28,7 @@ const pagina = (rota: string[]) => {
   if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
   if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo}/></Suspense>;
+  if (primeiro==="atlas" || primeiro?.startsWith("atlas?")) return <Suspense fallback={<p role="status">Abrindo o atlas…</p>}><Atlas3D/></Suspense>;
   if (estudo.includes(primeiro)) return <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
   if (!primeiro) return <Inicio />;
   if (primeiro === "calculadoras") return segundo ? <Suspense fallback={<p role="status">Abrindo calculadora…</p>}><Calculadora id={segundo} /></Suspense> : <Calculadoras />;
