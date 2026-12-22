@@ -1,7 +1,7 @@
 # Atlas 3D de anatomia
 
 Rota `#/atlas[/<região>]?e=<id>&f=<proximal|diafise|distal>&lado=d|e&m=corpo&c=<camadas>`. Abre em tela cheia por cima
-do site; o X volta à página de onde a pessoa veio. No menu: grupo Estudar, "Atlas 3D", selo Novo.
+do site; o X volta à página de onde a pessoa veio. No menu: Ferramentas de estudo, "Atlas 3D", selo Novo.
 
 ## De onde veio
 

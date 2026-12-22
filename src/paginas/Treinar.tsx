@@ -13,6 +13,7 @@ import {PortaoConta} from "../componentes/ConviteConta";
 import {dadosDeExemplo,gavetaDeExemplo,questoesDeExemplo} from "../treino/modelo/exemplo";
 import {aoMudarEdicoes} from "../treino/edicoes";
 import {acrescentar,ler,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRevisao,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
+import {usarDiaAtual} from "../util/usarDiaAtual";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
 import {Filtros} from "../treino/Filtros";
@@ -133,7 +134,8 @@ export function Treinar({rota}:{rota:string[]}) {
   const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
   const vigente=vigiarConta();
   const sessoes = useMemo(()=>rodadas(),[chaveSessoes]);
-  const diaria = useMemo(()=>escolherQuestaoDoDia(questoes),[questoes]);
+  const hoje = usarDiaAtual();
+  const diaria = useMemo(()=>escolherQuestaoDoDia(questoes,hoje),[questoes,hoje]);
   const atual = useMemo(():Rodada|undefined=>{
     if(pagina==="sessao") return sessoes.find(r=>r.chave===id);
     if(pagina==="questao" && mapa.has(id)) return {chave:"questao-"+id,ids:[id],modo:"treino",inicio:0,titulo:mapa.get(id)!.prova.nome};

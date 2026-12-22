@@ -39,6 +39,7 @@ export const PRINCIPAIS: Pagina[] = [
   { destino: "/vacinas", rotulo: "Vacinas", texto: "Calendário vacinal por idade.", icone: "vacinas", selo: "Prévia", chaves: "vacina calendario vacinal imunizacao" },
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
+  { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "plantao", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
   { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "painel inicio pessoal meta hoje retomar continuar" },
 ];
@@ -52,7 +53,6 @@ export const GRUPOS: Grupo[] = [
       { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "menu-2", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
       { destino: "/simulado-nacional", rotulo: "Simulado Nacional", texto: "Faça a prova do mês e compare sua nota com a turma.", icone: "treinar", chaves: "tep simulado prova nacional ranking vespera" },
       { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-3", chaves: "historico sessoes continuar retomar resultado" },
-      { destino: "/atlas", rotulo: "Atlas 3D", texto: "Gire o corpo e toque para ver o nome.", icone: "plantao", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
       { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "menu-4", trecho: true, chaves: "questao do dia diaria hoje" },
     ],
   },
@@ -110,7 +110,7 @@ export const LINKS_CELULAR: Destino[] = [
 /** Rodapé: três colunas curtas, como no Orto. */
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
   { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
-  { titulo: "Ferramentas", links: [["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/vacinas", "Vacinas"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
+  { titulo: "Ferramentas", links: [["/atlas", "Atlas 3D"], ["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/vacinas", "Vacinas"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
   { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Créditos"], ["/menu", "Todas as páginas"]] },
 ];
 
