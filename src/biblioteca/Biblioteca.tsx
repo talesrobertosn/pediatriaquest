@@ -128,7 +128,6 @@ function Salao({livros}:{livros:Livro[]}){
   const lidos=livros.filter(l=>estadoDe(leitura(l))==="concluido").length;
   const destaques=indexados.reduce((n,x)=>n+x.grifos,0);
   const minutos=livros.reduce((n,l)=>n+l.minutos,0);
-  const ligadas=ligacoes?livros.reduce((n,l)=>n+nQuestoes(l),0):0;
   const nAreas=new Set(livros.map(l=>l.area)).size;
   const irResultados=()=>document.getElementById("bb-resultados")?.scrollIntoView({behavior:semMovimento()?"auto":"smooth",block:"start"});
   const escolherArea=(a:string)=>{escolher(a);if(a)window.setTimeout(irResultados,60)};
@@ -141,12 +140,11 @@ function Salao({livros}:{livros:Livro[]}){
         <div className="bb-placa">
           <p className="bb-placa__selo">Biblioteca do TEP</p>
           <h1>Biblioteca de <em>resumos</em></h1>
-          <div className="bb-trofeu" aria-label={`${livros.length} resumos em ${nAreas} grandes áreas, cerca de ${Math.round(minutos/60)} horas de leitura${ligadas?` e ${ligadas} questões de prova dos mesmos temas`:""}`}>
+          <div className="bb-trofeu" aria-label={`${livros.length} resumos em ${nAreas} grandes áreas, cerca de ${Math.round(minutos/60)} horas de leitura`}>
             <p className="bb-trofeu__grande"><b><ContaSobe ate={livros.length}/></b><span>resumos<small>para estudar</small></span></p>
             <ul className="bb-trofeu__mais" aria-hidden="true">
               <li><b>{nAreas}</b> grandes áreas</li>
               <li><b>~{Math.round(minutos/60)} h</b> de leitura</li>
-              {ligadas>0&&<li><b>{ligadas.toLocaleString("pt-BR")}</b> questões dos mesmos temas</li>}
             </ul>
             {lidos>0&&<p className="bb-trofeu__seus">{lidos} {lidos===1?"lido":"lidos"} por você</p>}
           </div>
@@ -362,7 +360,7 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
         <a className="bb-linha__capa" href={urlResumo(l.id)} tabIndex={-1} aria-hidden="true"><Capa livro={l} leitura={r} mini/></a>
         <div className="bb-linha__corpo">
           <h3 className="bb-linha__titulo"><a href={urlResumo(l.id)}>{l.titulo}</a>{favoritos.includes(l.id)&&<Star size={15} fill="currentColor" aria-label="Favorito"/>}</h3>
-          <p className="bb-linha__meta"><span className="bb-linha__area"><i style={{background:l.cor}}/> {l.area}</span><span>{l.minutos} min</span><span>{l.secoes.filter(s=>s.nivel===2).length} partes</span>{nq>0&&<span>{nq} {nq===1?"questão":"questões"} do tema</span>}{ng>0&&<span>{ng} {ng===1?"grifo":"grifos"}</span>}{l.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
+          <p className="bb-linha__meta"><span className="bb-linha__area"><i style={{background:l.cor}}/> {l.area}</span><span>{l.minutos} min</span><span>{l.secoes.filter(s=>s.nivel===2).length} partes</span>{nq>0&&<span>Com questões de prova</span>}{ng>0&&<span>{ng} {ng===1?"grifo":"grifos"}</span>}{l.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
           {parou&&<p className="bb-linha__parou">Parou em: {parou}</p>}
         </div>
         <div className="bb-linha__lado">
@@ -409,7 +407,7 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
         <dl className="bb-insp__atributos">
           <div><dt>Leitura</dt><dd>~{livro.minutos} min</dd></div>
           <div><dt>Partes</dt><dd>{partes.length+(previa?.fechadas??0)}</dd></div>
-          {questoes!==null&&<div><dt>Questões do tema</dt><dd>{questoes}</dd></div>}
+          {questoes!==null&&<div><dt>Questões do tema</dt><dd>{questoes?"Disponíveis":"Sem questões"}</dd></div>}
           <div><dt>Seus grifos</dt><dd>{grifos}</dd></div>
         </dl>
         <div className={"bb-insp__progresso bb-insp__progresso--"+estado}>

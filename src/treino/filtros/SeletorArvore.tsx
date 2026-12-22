@@ -7,14 +7,13 @@ export type NoArea = {nome:string; filhos:string[]};
 const resto=(s:string)=>/^(outr[ao]s? |sem )/i.test(s);
 const colacao=new Intl.Collator("pt-BR",{sensitivity:"base",numeric:true});
 const ordenar=(nomes:string[])=>[...nomes].sort((a,b)=>Number(resto(a))-Number(resto(b))||colacao.compare(a,b));
-const n=(x:number)=>x.toLocaleString("pt-BR");
 
 /**
  * Árvore área > assunto, como o seletor do Orto Questões, sempre aberta: cada área mostra os seus assuntos
  * sem precisar abrir nada. Marcar a área quer dizer a área inteira. A seleção é a lista de caminhos "Área/Assunto".
  */
-export function SeletorArvore({arvore,marcados,porArea,porAssunto,contas=true,aoMudar}:{
-  arvore:NoArea[]; marcados:string[]; porArea:Map<string,number>; porAssunto:Map<string,number>; /** Mostra os números só quando há um recorte valendo: sem ele, seriam o tamanho do banco. */ contas?:boolean; aoMudar:(temas:string[])=>void;
+export function SeletorArvore({arvore,marcados,porArea,porAssunto,aoMudar}:{
+  arvore:NoArea[]; marcados:string[]; porArea:Map<string,number>; porAssunto:Map<string,number>; aoMudar:(temas:string[])=>void;
 }){
   const [busca,buscar]=useState("");
   const [soMarcados,verMarcados]=useState(false);
@@ -84,7 +83,7 @@ export function SeletorArvore({arvore,marcados,porArea,porAssunto,contas=true,ao
           <label className="tema-cartao__principal">
             <input type="checkbox" checked={marcado} ref={el=>{if(el) el.indeterminate=parcial}} onChange={()=>mudar(todos,!marcado)}/>
             <span className="tema-cartao__nome">{destaque(no.nome)}</span>
-            <span className="tema-cartao__estado">{marcado?"Área inteira":parcial?aqui+" de "+todos.length+" assuntos":!contas&&q?todos.length+(todos.length===1?" assunto":" assuntos"):""}{(contas||!q)&&<>{marcado||parcial?" · ":""}{n(q)} {q===1?"questão":"questões"}</>}</span>
+            <span className="tema-cartao__estado">{marcado?"Área inteira":parcial?aqui+" de "+todos.length+" assuntos":q?todos.length+(todos.length===1?" assunto":" assuntos"):""}{!q&&<>{marcado||parcial?" · ":""}Sem questões</>}</span>
           </label>
           <ul className="subtemas-lista">
             {no.filhos.map(c=>{
@@ -93,7 +92,7 @@ export function SeletorArvore({arvore,marcados,porArea,porAssunto,contas=true,ao
                 <label title={vazio?"Sem questões com os filtros de agora":undefined}>
                   <input type="checkbox" checked={ativo} disabled={vazio} onChange={()=>mudar([c],!ativo)}/>
                   <span className="subtemas-lista__nome">{destaque(nome(no,c))}</span>
-                  <span className="subtemas-lista__qtd">{vazio?<><span className="so-leitor">sem questões agora</span><span aria-hidden="true">0</span></>:contas?n(q):null}</span>
+                  <span className="subtemas-lista__qtd">{vazio?<><span className="so-leitor">sem questões agora</span><span aria-hidden="true">0</span></>:null}</span>
                 </label>
               </li>;
             })}
