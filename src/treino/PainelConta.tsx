@@ -1,4 +1,5 @@
 import {refletirConta} from "../componentes/AcessoConta";
+import {TreinoVisitante} from "./TreinoVisitante";
 import {selecionarEstudo} from "./historico";
 import {acompanharDesempenho,saldoHistorico} from "./sincronia";
 import {useEffect, useMemo, useState, useSyncExternalStore} from "react";
@@ -133,6 +134,7 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
         {saldo.pendentes>0 && !copiaCompletaAtiva() && <button type="button" className="botao"
           onClick={()=>window.dispatchEvent(new Event("ped:conferir-conta"))}>Tentar sincronizar agora</button>}
       </div>}
+      <TreinoVisitante key={conta.id+"-visitante"} usuario={conta.id} {...props}/>
       <Nuvem key={conta.id} cliente={cliente} usuario={conta.id} {...props}/>
     </> : <a className="botao principal" href="#/conta">Entrar ou criar conta</a>}
   </section>;
