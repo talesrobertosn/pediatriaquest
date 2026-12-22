@@ -1,7 +1,11 @@
+import {useLayoutEffect,useMemo,useRef} from "react";
+import {usarLivros} from "../../biblioteca/dados";
+import {pontoDeVolta,restaurar} from "../../biblioteca/volta";
+import {indiceMencoes} from "./mencoes";
 import {BookOpen,Check,Hourglass,Target,TriangleAlert,X} from "lucide-react";
 import type {Questao} from "../tipos";
 import type {Comentario as Dados,EstadoComentario} from "../comentarios";
-import {TextoEditorial} from "./TextoEditorial";
+import {TextoEditorial,TextoEmLinha,Mencoes} from "./TextoEditorial";
 import {semEco} from "./ecoAlternativa";
 import {ResumoDoTema} from "./ResumoDoTema";
 import {AvaliarComentario} from "./AvaliarComentario";
@@ -21,6 +25,14 @@ type Props={
 const suave=()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,originais,ordem}:Props){
+  const raiz=useRef<HTMLElement>(null);
+  const livros=usarLivros();
+  const buscar=useMemo(()=>livros?indiceMencoes(livros,q.subtema):undefined,[livros,q.subtema]);
+  useLayoutEffect(()=>{
+    const ponto=pontoDeVolta(q.id);
+    if(!ponto||!raiz.current||livros===undefined||estado==="carregando"||estado==="parado")return;
+    restaurar(ponto,raiz.current);
+  },[livros,estado,q.id]);
   const livro=q.prova.tipo==="discursiva";
   const gabarito=q.gabarito||null;
 
@@ -43,7 +55,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
 
   const apoio=<Apoio q={q} id={idParte("apoio")} referencias={c?.referencias}/>;
 
-  if(!c) return <section className="ped-comentario ped-cm cm" aria-label="Comentário">
+  if(!c) return <section ref={raiz} className="ped-comentario ped-cm cm" aria-label="Comentário">
     {estado==="carregando" && <p className="ped-cm-espera" role="status">Carregando o comentário…</p>}
     {estado==="falhou" && <p className="ped-cm-espera" role="status">O comentário não pôde ser carregado. <button type="button" className="ped-cm-vinculo" onClick={tentar}>Tentar de novo</button></p>}
     {estado==="pronto" && <p className="ped-cm-preparo">
@@ -53,7 +65,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
     {estado!=="carregando" && apoio}
   </section>;
 
-  return <section className="ped-comentario ped-cm cm" aria-label="Comentário">
+  return <section ref={raiz} className="ped-comentario ped-cm cm" aria-label="Comentário">
     <header className="ped-cm-cabeca">
       <span className="ped-cm-cabeca__icone" aria-hidden="true"><BookOpen/></span>
       <div>
@@ -69,9 +81,10 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
 
     {ordem && <p className="ped-cm-nota">Se o texto citar alguma letra, é a da prova: {[...ordem].filter(l=>vista(l)!==l).map(l=>vista(l)+" aqui é "+l+" na prova").join(", ")}.</p>}
 
+    <Mencoes.Provider value={buscar}>
     {c.alerta && <div className="ped-cm-alerta" role="note">
       <TriangleAlert aria-hidden="true"/>
-      <p><strong>Atenção nesta questão.</strong> {c.alerta}</p>
+      <p><strong>Atenção nesta questão.</strong> <TextoEmLinha texto={c.alerta}/></p>
     </div>}
 
     {c.conceito && <section className="ped-cm-conceito" id={idParte("conceito")}>
@@ -122,6 +135,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
       </div>
     </>}
 
+    </Mencoes.Provider>
     {apoio}
     <AvaliarComentario key={q.id} id={q.id} versao={c.geradoEm}/>
   </section>;

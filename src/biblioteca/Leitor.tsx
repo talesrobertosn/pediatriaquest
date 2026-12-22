@@ -1,3 +1,4 @@
+import {abrirComVolta,pontoDeVolta,restaurar,voltar} from "./volta";
 import {Editor as EditorCartao} from "../flashcards/Editor";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import {idDeLeitura,urlLongo} from "./dados";
@@ -236,7 +237,9 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     const quadro=requestAnimationFrame(()=>{
       aberto.current=true;
       const salva=leituraDe(livro,est.leituras,est.lidos);
-      if(blocoInicial&&(irPara(blocoInicial)||previa&&irPara(mapa.ordem[mapa.ordem.length-1]))){/* veio do índice da ficha ou da busca; parte fechada: onde a prévia termina */}
+      const ponto=pontoDeVolta(chave);
+      if(ponto&&rolagem.current)restaurar(ponto,rolagem.current,true);
+      else if(blocoInicial&&(irPara(blocoInicial)||previa&&irPara(mapa.ordem[mapa.ordem.length-1]))){/* veio do índice da ficha ou da busca; parte fechada: onde a prévia termina */}
       else if(salva?.bloco&&!salva.concluidoEm&&salva.bloco!==mapa.ordem[0]&&irPara(salva.bloco,salva.fracao))
         avisar({texto:"Continuando de onde você parou.",rotulo:"Ir ao início",acao:()=>rolagem.current?.scrollTo({top:0,left:0})});
       concluiu.current=!!salva?.concluidoEm;
@@ -407,9 +410,10 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const estilo={"--lr-fonte":visual.fonte+"px","--lr-linha":String(visual.espaco),"--lr-largura":visual.largura+"px","--capa":livro.cor} as CSSProperties;
   const botao=(nome:string,rotulo:string,icone:ReactNode,p:Painel,extra?:ReactNode)=><button type="button" className="lr-ferr" data-guia={"lr-"+nome} aria-expanded={painel===p} aria-controls="lr-painel" onClick={()=>alternarPainel(p)} aria-label={rotulo} title={rotulo}>{icone}<span>{rotulo}</span>{extra}</button>;
 
+  const origem=history.state?.pedOrigem;
   return createPortal(<div className="lr" ref={raiz} tabIndex={-1} data-tema={visual.tema as Tema} data-modo={visual.modo} data-familia={visual.familia} data-foco={foco||undefined} data-justo={visual.justificar||undefined} style={estilo} role="region" aria-label={"Leitor: "+livro.titulo}>
     <header className="lr-barra">
-      <a className="lr-voltar" href="#/resumos" aria-label="Voltar à Biblioteca"><ChevronLeft size={20}/><span>Biblioteca</span></a>
+      <a className="lr-voltar" href={origem||"#/resumos"} onClick={origem?voltar:undefined} aria-label={origem?"Voltar à questão":"Voltar à Biblioteca"}><ChevronLeft size={20}/><span>{origem?"Questão":"Biblioteca"}</span></a>
       <div className="lr-ident">
         <small>{livro.area} · Resumo do TEP</small>
         <b>{livro.titulo}</b>
@@ -436,7 +440,9 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
         const dx=e.changedTouches[0].clientX-a.x,dy=e.changedTouches[0].clientY-a.y;
         if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)virar(dx<0?1:-1);
       }}>
-      <article className="lr-pagina" ref={artigo}>
+      <article className="lr-pagina" ref={artigo} onClick={e=>{
+        if(rolagem.current&&(e.target as Element).closest(".lr-links-secao a"))abrirComVolta(e,chave,rolagem.current);
+      }}>
         <header className="lr-capa">
           <p className="lr-trilha"><a href="#/resumos">Biblioteca</a><ChevronRight size={13}/><span>{livro.area}</span></p>
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>

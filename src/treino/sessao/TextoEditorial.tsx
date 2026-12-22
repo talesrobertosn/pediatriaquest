@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import type {indiceMencoes} from "./mencoes"
+import { createContext,useContext,type ReactNode } from 'react'
 import { BookOpen } from 'lucide-react'
 import { enderecoDaFigura } from '../imagens'
 import './TextoEditorial.css'
@@ -44,18 +45,37 @@ function comQuestoes(texto: string, chave: number, aoQuestao?: AoQuestao) {
   })
 }
 
-function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao) {
+type Buscar=ReturnType<typeof indiceMencoes>
+export const Mencoes=createContext<Buscar|undefined>(undefined)
+
+function comResumos(linha:string,j:number,aoQuestao?:AoQuestao,buscar?:Buscar):ReactNode {
+  const links=buscar?.(linha).filter(m=>m.resumo)
+  if(links?.length){
+    const partes:ReactNode[]=[]
+    let inicio=0
+    for(const m of links){
+      partes.push(comQuestoes(linha.slice(inicio,m.inicio),j,aoQuestao))
+      partes.push(<a className="ped-cm-vinculo" key={m.inicio} href={"#/resumos/"+encodeURIComponent(m.resumo!.id)}>{m.texto}</a>)
+      inicio=m.inicio+m.texto.length
+    }
+    partes.push(comQuestoes(linha.slice(inicio),j,aoQuestao))
+    return partes
+  }
+  return comQuestoes(linha,j,aoQuestao)
+}
+
+function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao, buscar?:Buscar):ReactNode {
   const partes = linha.split(MARCAS)
   return partes.map((parte, j) => {
     if (parte.startsWith('[[') && parte.endsWith(']]') && parte.length > 4) return <cite key={j} className="te-fonte"><BookOpen size={13} strokeWidth={2.4} aria-hidden="true" /><span className="te-fonte__rotulo">Fonte: </span>{parte.slice(2, -2)}</cite>
     // ***negrito e itálico*** (nome de germe em destaque, por exemplo).
-    if (parte.startsWith('***') && parte.endsWith('***') && parte.length > 6) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(3, -3), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}><em>{parte.slice(3, -3)}</em></strong>
+    if (parte.startsWith('***') && parte.endsWith('***') && parte.length > 6) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(3, -3), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}><em>{comResumos(parte.slice(3, -3),j,aoQuestao,buscar)}</em></strong>
     // O negrito pode ter itálico dentro: **Correta: D (*Kingella kingae*).**
-    if (parte.startsWith('**') && parte.endsWith('**') && parte.length > 4) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(2, -2), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}>{formatarLinha(parte.slice(2, -2), false, aoQuestao)}</strong>
-    if (parte.startsWith('==') && parte.endsWith('==') && parte.length > 4) return <mark key={j} className="te-destaque">{parte.slice(2, -2)}</mark>
+    if (parte.startsWith('**') && parte.endsWith('**') && parte.length > 4) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(2, -2), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}>{formatarLinha(parte.slice(2, -2), false, aoQuestao,buscar)}</strong>
+    if (parte.startsWith('==') && parte.endsWith('==') && parte.length > 4) return <mark key={j} className="te-destaque">{comResumos(parte.slice(2, -2),j,aoQuestao,buscar)}</mark>
     // "2*3*4" não é itálico: o asterisco de abertura precisa vir depois de espaço ou pontuação.
-    if (parte.length > 2 && parte.startsWith('*') && parte.endsWith('*') && !/[\p{L}\p{N}]$/u.test(partes[j - 1] ?? '')) return <em key={j}>{parte.slice(1, -1)}</em>
-    return comQuestoes(parte, j, aoQuestao)
+    if (parte.length > 2 && parte.startsWith('*') && parte.endsWith('*') && !/[\p{L}\p{N}]$/u.test(partes[j - 1] ?? '')) return <em key={j}>{comResumos(parte.slice(1, -1),j,aoQuestao,buscar)}</em>
+    return comResumos(parte,j,aoQuestao,buscar)
   })
 }
 
@@ -96,7 +116,7 @@ function quadroDeProva(linha: string): { rotulo: string; texto: string } | null 
 
 /** Só a formatação em linha (**negrito** e ==destaque==), sem parágrafos: enunciados e alternativas. */
 export function TextoEmLinha({ texto }: { texto: string }) {
-  return <>{formatarLinha(texto)}</>
+  return <>{formatarLinha(texto,false,undefined,useContext(Mencoes))}</>
 }
 
 /**
@@ -150,6 +170,7 @@ export function celulasDaLinha(linha: string): string[] {
  * vez de uma tabela cortada que só rola de lado sem aviso.
  */
 function Tabela({ linhas }: { linhas: string[] }) {
+  const buscar=useContext(Mencoes)
   const celulas = linhas
     .filter((l) => !/^\|[\s:|-]+\|$/.test(l))
     .map(celulasDaLinha)
@@ -168,8 +189,8 @@ function Tabela({ linhas }: { linhas: string[] }) {
   return (
     <div className={'te-tabela' + (cartoes ? ' te-tabela--cartoes' : '')}>
       <table>
-        <thead><tr>{cabecalho.map((c, k) => <th key={k}>{formatarLinha(c)}</th>)}</tr></thead>
-        <tbody>{corpo.map((linha, k) => <tr key={k}>{linha.map((c, m) => <td key={m} data-rotulo={cartoes && m > 0 ? cabecalho[m]?.replace(/\*\*|==/g, '') : undefined} data-grupo={cartoes && m === 0 && grupos[k] ? grupos[k] : undefined}>{formatarLinha(c)}</td>)}</tr>)}</tbody>
+        <thead><tr>{cabecalho.map((c, k) => <th key={k}>{formatarLinha(c,false,undefined,buscar)}</th>)}</tr></thead>
+        <tbody>{corpo.map((linha, k) => <tr key={k}>{linha.map((c, m) => <td key={m} data-rotulo={cartoes && m > 0 ? cabecalho[m]?.replace(/\*\*|==/g, '') : undefined} data-grupo={cartoes && m === 0 && grupos[k] ? grupos[k] : undefined}>{formatarLinha(c,false,undefined,buscar)}</td>)}</tr>)}</tbody>
       </table>
     </div>
   )
@@ -183,7 +204,8 @@ function Tabela({ linhas }: { linhas: string[] }) {
  */
 export function TextoEditorial({ texto, realce = false, aoQuestao }: { texto: string; realce?: boolean; aoQuestao?: AoQuestao }) {
   const blocos = texto.split(/\n\s*\n/).filter((b) => b.trim())
-  const linha = (l: string) => formatarLinha(l, realce, aoQuestao)
+  const buscar=useContext(Mencoes)
+  const linha = (l: string) => formatarLinha(l, realce, aoQuestao,buscar)
   return (
     <div className={'texto-editorial' + (realce ? ' texto-editorial--realce' : '')}>
       {blocos.map((bloco, i) => {
@@ -198,7 +220,7 @@ export function TextoEditorial({ texto, realce = false, aoQuestao }: { texto: st
             return <figure key={chave} className="te-figura"><a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={endereco} alt={legenda} loading="lazy" data-dimensoes="reserva" width={800} height={600} decoding="async"/></a><figcaption>{linha(legenda)}</figcaption></figure>
           }
           if (grupo.tipo === 'tabela') return <Tabela key={chave} linhas={grupo.linhas} />
-          if (grupo.tipo === 'titulo') return <h4 key={chave} className="te-titulo">{formatarLinha(grupo.linhas[0].replace(/^#{2,3} /, ''))}</h4>
+          if (grupo.tipo === 'titulo') return <h4 key={chave} className="te-titulo">{linha(grupo.linhas[0].replace(/^#{2,3} /, ''))}</h4>
           const quadro = realce ? quadroDeProva(grupo.linhas[0]) : null
           if (quadro) return (
             <aside key={chave} className="te-prova">

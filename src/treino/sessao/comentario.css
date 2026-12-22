@@ -93,7 +93,7 @@
 
 /* Material de apoio */
 .ped-apoio{margin-block:1.75em .5em;border:1px solid var(--ped-traco);border-radius:18px;overflow:hidden;background:var(--ped-cartao);scroll-margin-top:var(--ped-rolagem,12px)}
-.ped-apoio:not(:has(>.ped-resumo,>details)){display:none}
+.ped-apoio:not(:has(>.ped-resumo,>details,>.ped-continuar)){display:none}
 .ped-cm>.ped-apoio:first-child,.ped-cm-preparo+.ped-apoio,.ped-cm-espera+.ped-apoio{margin-top:1em}
 .ped-apoio>header{padding:1.1em 1.3em .85em;background:linear-gradient(105deg,var(--ped-marca-veu),transparent)}
 .ped-apoio>header span{font:750 .72em/1.2 var(--fonte-texto);letter-spacing:.09em;text-transform:uppercase;color:var(--ped-marca-forte)}
@@ -147,3 +147,8 @@
 
 /* Os quadros do comentário ("No livro", "Na prova") são <aside>: não herdam a lateral presa da sessão. */
 .ped-sessao .texto-editorial aside.te-nota,.ped-sessao .ped-cm aside.te-nota{position:relative;top:auto;display:block;padding:2.5rem 1rem .9rem}
+
+.ped-continuar{display:flex;align-items:center;flex-wrap:wrap;gap:0 1em;color:var(--ped-texto-2);font-size:.9em}
+.ped-apoio>.ped-continuar{padding:.5em 1.3em}
+.ped-sessao .ped-continuar a{display:inline-flex;align-items:center;min-height:44px;font-size:1em;font-weight:650;color:var(--ped-marca-forte);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.ped-continuar span{flex-basis:100%}}
