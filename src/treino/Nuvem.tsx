@@ -112,6 +112,7 @@ function comunicar(texto:string){
   eventos.dispatchEvent(new Event("estado"));
 }
 
+export const copiaCompletaAtiva=()=>Boolean(desligar);
 let desligar: (()=>void)|undefined;
 function parar(){
   desligar?.();
@@ -243,7 +244,7 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   return <details className="bloco" onToggle={e=>{if(!e.currentTarget.open&&!ocupado)limpar()}}>
     <summary>Progresso na nuvem</summary>
     {automatico && <p role="status">{automatico} <button type="button" className="botao" onClick={parar}>Desativar</button></p>}
-    <p>A cópia inclui respostas, favoritas, notas, perfil (nome, etapa e prova) e conquistas. O envio exige sua confirmação. Evite dados de pacientes nas notas.</p>
+    <p>A cópia inclui respostas, favoritas, notas, perfil (nome, etapa e prova) e conquistas. O desempenho sincroniza automaticamente. A cópia completa exige sua confirmação. Evite dados de pacientes nas notas.</p>
     <p>Leituras, filtros e sessões ficam neste aparelho. Se o navegador for compartilhado, confira se o histórico é seu.</p>
     {ocupado && <p role="status">Aguarde…</p>}
     {erro && <p role="alert">{erro}</p>}

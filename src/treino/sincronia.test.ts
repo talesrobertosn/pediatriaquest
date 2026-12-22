@@ -1,0 +1,65 @@
+import {expect,test,vi,afterEach} from "vitest";
+import {createClient} from "@supabase/supabase-js";
+import {unirHistorico,sincronizar} from "./sincronia";
+import {chaveDados,gravar,lerDados,selecionarEstudo} from "./historico";
+import type {Tentativa} from "./tipos";
+
+const t:Tentativa={id:"tep-1",data:100,modo:"treino",certa:true,resposta:"A",segundos:2};
+afterEach(()=>vi.unstubAllGlobals());
+test("une os dois aparelhos por questão e instante sem repetir tentativas",()=>{
+  const b={...t,data:200};
+  expect(unirHistorico([b],[t,b])).toEqual([t,b]);
+  expect(()=>unirHistorico([t],[{...t,resposta:"B"}])).toThrow();
+  expect(()=>unirHistorico([],[{...t,data:NaN}])).toThrow();
+});
+test("isola visitantes e contas e conserva o histórico legado depois de sair",()=>{
+  const itens=new Map();
+  vi.stubGlobal("window",new EventTarget());
+  vi.stubGlobal("StorageEvent",Event);
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k),setItem:(k:string,v:string)=>itens.set(k,v)});
+  gravar(chaveDados,{...lerDados(),historico:[t]});
+  selecionarEstudo("ana",true);
+  expect(lerDados().historico).toEqual([t]);
+  selecionarEstudo(null);
+  expect(lerDados().historico).toEqual([]);
+  selecionarEstudo("bia",true);
+  expect(lerDados().historico).toEqual([]);
+  selecionarEstudo("ana");
+  expect(lerDados().historico).toEqual([t]);
+});
+test("um login novo não absorve o treino do visitante ao recarregar",()=>{
+  const itens=new Map();
+  vi.stubGlobal("window",new EventTarget());
+  vi.stubGlobal("StorageEvent",Event);
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k),setItem:(k:string,v:string)=>itens.set(k,v)});
+  selecionarEstudo(null);
+  gravar(chaveDados,{...lerDados(),historico:[t]});
+  selecionarEstudo("nova");
+  selecionarEstudo("nova",true);
+  expect(lerDados().historico).toEqual([]);
+  selecionarEstudo(null);
+  expect(lerDados().historico).toEqual([t]);
+});
+test("refaz a união após conflito sem publicar notas locais ou apagar a cópia remota",async()=>{
+  const itens=new Map();
+  vi.stubGlobal("window",new EventTarget());
+  vi.stubGlobal("StorageEvent",Event);
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k),setItem:(k:string,v:string)=>itens.set(k,v)});
+  gravar(chaveDados,{...lerDados(),historico:[t],notas:{a:"local"}});
+  let envios=0;
+  const cliente=createClient("https://exemplo.invalid","teste",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+    global:{fetch:async(_,init)=>{
+      if(init?.method==="PATCH"){
+        const corpo=JSON.parse(String(init.body));
+        expect(corpo.dados.notas).toEqual({b:"remota"});
+        expect(corpo.dados.historico).toHaveLength(2+envios);
+        return Response.json(envios++ ? [{versao:corpo.versao}] : []);
+      }
+      const historico=[{...t,data:200},...(envios?[{...t,data:300}]:[])];
+      return Response.json([{versao:crypto.randomUUID(),dados:{aplicativo:"Ped Questões",versao:1,historico,notas:{b:"remota"}}}]);
+    }}});
+  await sincronizar(cliente,"ana",()=>true);
+  expect(envios).toBe(2);
+  expect(lerDados().historico).toHaveLength(3);
+  expect(lerDados().notas).toEqual({a:"local"});
+});
