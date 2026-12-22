@@ -209,7 +209,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     </>}
   </button>;
 
-  const totalLinha=<p className="tn-resumo__total"><strong className="tn-num">{total===0?0:qtd(quantidade)}</strong> {questoesDe(quantidade)} <small>de {qtd(total)} {total===1?"disponível":"disponíveis"}</small></p>;
+  const totalLinha=<p className="tn-resumo__total"><strong className="tn-num">{total===0?0:qtd(quantidade)}</strong> {questoesDe(quantidade)}</p>;
   const escolhas=(sufixo:string)=><>
     <div className="tn-resumo__grupo">
       <span className="tn-resumo__rotulo" id={"tn-quantas"+sufixo}>Quantas questões</span>
@@ -358,13 +358,13 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           </div>
         </div>}
 
-        {bloco("prova","Prova",<>{qtd(nDoTipo)} {questoesDe(nDoTipo)}</>,"De qual prova vêm as questões. Ao trocar, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
+        {bloco("prova","Prova",null,"De qual prova vêm as questões. Ao trocar, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
           <div className="tn-provas" role="radiogroup" aria-label="Prova">
             {porTipo.map(t=><button key={t.tipo} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo}
               onClick={()=>{if(t.tipo!==f.tipo) aplicar({...padraoDoTipo(t.tipo),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
               <strong>{tipos[t.tipo].replace(" • "," · ")}</strong>
               <small>{DESCRICAO_TIPO[t.tipo]}</small>
-              <span className="tn-prova__n tn-num">{qtd(t.n)} {questoesDe(t.n)} · {t.cadernos} {t.cadernos===1?"caderno":"cadernos"}{t.de!==t.ate?", "+t.de+" a "+t.ate:""}</span>
+              <span className="tn-prova__n tn-num">{t.cadernos} {t.cadernos===1?"caderno":"cadernos"}{t.de!==t.ate?", "+t.de+" a "+t.ate:""}</span>
               <Check size={16} aria-hidden="true"/>
             </button>)}
           </div>
@@ -380,7 +380,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           {f.tipo==="objetiva" && <a className="tn-incidencia" href="#/temas"><ChartNoAxesColumn size={16} aria-hidden="true"/><span>Não sabe por onde começar? <b>Veja os temas que mais caem</b></span></a>}
         </>)}
 
-        {bloco("situacao","Situação",<>{qtd(contagem.porEstado[f.estado])} {questoesDe(contagem.porEstado[f.estado])}</>,DESCRICAO_SITUACAO[f.estado],<>
+        {bloco("situacao","Situação",contagem.porEstado[f.estado]<nDoTipo?<>{qtd(contagem.porEstado[f.estado])} {questoesDe(contagem.porEstado[f.estado])}</>:null,DESCRICAO_SITUACAO[f.estado],<>
           <div className="tn-pilulas" role="group" aria-label="Situação da questão">
             {situacoes.map(k=><button key={k} type="button" className="tn-pilula" aria-pressed={f.estado===k}
               disabled={k!=="todas"&&k!==f.estado&&!contagem.porEstado[k]} onClick={()=>atualizar({estado:k})}>
