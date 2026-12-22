@@ -5,6 +5,14 @@ import {fechado} from "../treino/niveis";
 import {PortaoConta} from "./ConviteConta";
 import "../calculadoras.css";
 
+import {Objeto} from "./Objeto";
+import {Passeio} from "./Passeio";
+
+const objetos:Record<string,string>={
+  Neonatologia:"apgar","Pronto-socorro":"emergencia","Hidratação e glicose":"hidratacao",
+  "Crescimento e nutrição":"taxa", Crescimento:"crescimento","Terapia intensiva":"plantao","Via aérea e sedação":"vacinas"
+};
+const grupos=[...new Set(ferramentas.map(f=>f.grupo))];
 const curtos:Record<string,string>={
   "pecarn-menor-2":"PECARN < 2 anos","pecarn-2-ou-mais":"PECARN ≥ 2 anos",
   "hidratacao-manutencao":"Hidratação de manutenção","taxa-infusao-glicose":"Glicose · TIG",
@@ -26,6 +34,7 @@ export function lembrar(id:string){
   try{sessionStorage.setItem("ped-recentes",[id,...recentes().filter(x=>x!==id)].slice(0,4).join(","));sessionStorage.setItem("ped-ultima",id)}catch{/* somente navegação */}
 }
 export function Nuvem({atual}:{atual?:string}){
+  const [grupo,filtrar]=useState("");
   const [busca,buscar]=useState("");
   const [favoritas,fixar]=useState(()=>ler("ped:calc:favoritas"));
   const [aviso,avisar]=useState(false);
@@ -36,7 +45,7 @@ export function Nuvem({atual}:{atual?:string}){
   const ordem=(id:string)=>favoritas.includes(id)?-2:ultimas.includes(id)?ultimas.indexOf(id):10;
   const lista=ferramentas.filter(f=>{
     const texto=normalizar([f.nome,curtos[f.id],f.descricao,f.grupo,f.id,f.publico].join(" "));
-    return termos.every(t=>texto.includes(t));
+    return (!grupo||grupo===f.grupo)&&termos.every(t=>texto.includes(t));
   }).sort((a,b)=>ordem(a.id)-ordem(b.id));
   useEffect(()=>{
     if(atual)return;
@@ -56,14 +65,34 @@ export function Nuvem({atual}:{atual?:string}){
   }
   return <div className="calc-nuvem">
     {portao&&<PortaoConta motivo="calculadora" fechar={()=>abrirPortao(false)}/>}
+    {!atual&&<div className="calc-abertura">
+      <div><span className="etiqueta">Consultório</span><h1>Calculadoras</h1>
+        <a className="botao" href="#/calculadoras/curvas">Curvas de crescimento</a>
+        <a className="botao" href="#/calculadoras/pressao">Pressão arterial</a>
+      </div>
+      <Passeio rota="calculadoras"/>
+    </div>}
     <div className="calc-busca">
       <Search size={20} aria-hidden/>
       <input ref={campo} type="search" autoComplete="off" placeholder="Buscar por nome ou tema" aria-label="Buscar calculadora"
        value={busca} onChange={e=>buscar(e.target.value)} onKeyDown={e=>{
          if(e.key==="Enter" && lista.length===1) location.hash="#/calculadoras/"+lista[0].id;
        }}/>
+      {!atual&&!busca&&<kbd>/</kbd>}
       {busca && <button aria-label="Limpar busca" onClick={()=>{buscar("");campo.current?.focus()}}><X size={19}/></button>}
     </div>
+    {!atual&&<div className="calc-bancada" role="group" aria-label="Filtrar por área">
+      {["",...grupos].map(g=><button type="button" key={g} aria-pressed={grupo===g}
+        onClick={()=>filtrar(grupo===g?"":g)} onPointerMove={e=>{
+          if(e.pointerType!=="mouse") return;
+          const rect=e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty("--giro",((e.clientX-rect.left)/rect.width-.5)*24+"deg");
+        }}><Objeto id={objetos[g]??"calculadoras"}/>{g||"Todas"}</button>)}
+    </div>}
+    {!atual&&favoritas.length>0&&<div className="calc-favoritas">
+      <strong>Favoritas</strong>{ferramentas.filter(f=>favoritas.includes(f.id)).map(f=>
+        <a key={f.id} href={"#/calculadoras/"+f.id}>{curtos[f.id]??f.nome}</a>)}
+    </div>}
     <div className="calc-atalhos" aria-label="Acesso rápido" role="group">
       {lista.map(f=>{
         const marcada=favoritas.includes(f.id);
@@ -78,6 +107,6 @@ export function Nuvem({atual}:{atual?:string}){
         </span>
       })}
     </div>
-    <p role="status" className="calc-legenda">{aviso?"Não foi possível salvar as favoritas neste navegador.":lista.length===0?"Nenhuma calculadora encontrada. Limpe a busca para ver todas.":lista.length===1?"Pressione Enter na busca para abrir.":"Toque na estrela para fixar. As recentes aparecem com um relógio."}</p>
+    <p role="status" className="calc-legenda">{aviso?"Não foi possível salvar as favoritas neste navegador.":lista.length===0?"Nenhuma calculadora encontrada. Limpe a busca ou mude a área.":lista.length===1?"Pressione Enter na busca para abrir.":"Toque na estrela para fixar. As recentes aparecem com um relógio."}</p>
   </div>
 }

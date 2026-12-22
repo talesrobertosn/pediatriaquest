@@ -1,19 +1,14 @@
 import { CapaInvestiga } from "../investiga/Capa";
 import {Objeto} from "../componentes/Objeto";
 import {Nuvem} from "../componentes/Nuvem";
-import {Passeio} from "../componentes/Passeio";
+
 import {ferramentas} from "../../nucleo/catalogo";
 
 export function Calculadoras(){
   const grupos=[...new Set(ferramentas.map(f=>f.grupo))];
   return <div className="pagina calc-inicio">
-    <div className="calc-abertura">
-      <div><span className="etiqueta">Acesso rápido</span><h1>Calculadoras</h1></div>
-      <Passeio rota="calculadoras"/>
-    </div>
-    <a className="botao" href="#/calculadoras/curvas">Curvas de crescimento</a>
-    {__INVESTIGA_PED__ && <a className="botao" href="#/investiga"><CapaInvestiga/> Gigi Investiga</a>}
     <Nuvem/>
+    {__INVESTIGA_PED__ && <a className="botao" style={{marginBlock:20}} href="#/investiga"><CapaInvestiga/> Gigi Investiga</a>}
     <details className="calc-catalogo">
       <summary>Explorar por área e indicação</summary>
       {grupos.map(g=><section className="bloco" key={g}>
