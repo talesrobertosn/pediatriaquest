@@ -1,0 +1,81 @@
+{
+ "7": {
+  "conceito": "Um lactente de 8 meses, nunca vacinado, sobreviveu a sepse e artrite por *Haemophilus influenzae* tipo b (Hib). A intuição diz que quem teve a doença está imune. Para o Hib em criança pequena, a intuição falha, e a questão cobra o porquê.\n\n### Por que a doença não protege o lactente\n\nA defesa contra o Hib depende de anticorpos contra a cápsula da bactéria, feita de um açúcar chamado polirribosil-ribitol-fosfato (PRP). Açúcares puros são antígenos independentes do timo: estimulam o linfócito B sem a ajuda do linfócito T. O lactente e a criança pequena têm um atraso de maturação justamente nesse tipo de resposta, e é essa a explicação apontada para a alta incidência de doença por Hib nos primeiros anos de vida antes da vacina.\n\nA infecção natural apresenta ao organismo o mesmo açúcar puro. Resultado: o menor de 2 anos que teve doença invasiva pode não produzir anticorpos suficientes e continua em risco de um segundo episódio.\n\n### O que a vacina conjugada faz de diferente\n\nNa vacina conjugada, o PRP vem ligado a uma proteína carreadora. Isso transforma o açúcar em antígeno dependente do timo: o linfócito T entra na resposta, o lactente produz anticorpos e forma memória.\n\n| Característica | Vacina conjugada | Vacina polissacarídica pura |\n|---|---|---|\n| Resposta dependente de linfócito T | sim | não |\n| Memória imunológica | sim | não |\n| Efeito de reforço | sim | não |\n| Redução do estado de portador | sim | não |\n\n### A conduta depois da doença invasiva\n\nO Red Book 2024 é explícito: a criança com menos de 24 meses que teve infecção invasiva por Hib deve ser vacinada pelo esquema da idade para não vacinados, como se nunca tivesse recebido dose alguma, começando um mês depois do início da doença ou assim que possível a partir daí. Aos 8 meses, isso significa iniciar a série da vacina conjugada, que no Brasil vem na pentavalente.\n\nDois complementos. Quando há na casa crianças menores de 4 anos não completamente vacinadas, indica-se rifampicina para todos os contatos domiciliares e para o próprio paciente, com o objetivo de eliminar o estado de portador. E a criança que adoece por Hib apesar de 2 ou 3 doses de vacina merece investigação imunológica.\n\n> **Na prova:** doença invasiva por Hib antes dos 2 anos não imuniza; vacinar com a conjugada como se a criança nunca tivesse sido vacinada.",
+  "correta": "**A: indicar a vacina conjugada anti-H. influenza b, pois a doença não confere imunidade permanente.** O menor de 24 meses responde mal ao polissacarídeo capsular puro, que é o que a infecção natural lhe apresenta, e por isso pode ter novo episódio de doença invasiva. A recomendação é vacinar com a conjugada pelo esquema da idade, como não vacinado (Red Book 2024, capítulo Haemophilus influenzae Infections; Nelson, 22ª ed., cap. 240).",
+  "incorretas": {
+   "B": "**Aguardar os dois anos para indicar a vacina tetravalente** deixa a criança sem proteção exatamente na faixa de maior risco, a dos primeiros anos de vida. A vacina conjugada foi criada para funcionar no lactente, por recrutar o linfócito T; não há motivo para esperar a maturação da resposta. Aguardar os 2 anos era a limitação das vacinas polissacarídicas puras.",
+   "C": "**Vacina polissacarídica pura por induzir melhor imunidade neste grupo etário** afirma o contrário do que acontece. O polissacarídeo sem proteína carreadora é antígeno independente do timo, não gera memória e não produz resposta confiável no lactente. É por essa razão que a vacina conjugada o substituiu.",
+   "D": "**Não indicar vacina porque a doença confere imunidade permanente** é a intuição que a questão quer desfazer. Nesta idade a infecção não garante anticorpos protetores, e a criança permanece em risco de segundo episódio. A afirmação seria mais aceitável para uma criança maior, mas mesmo aí a conduta é seguir o calendário.",
+   "E": "**Vacinar 15 dias após a alta para aproveitar o estímulo da infecção** propõe a vacina certa com a justificativa errada. Não existe \"estímulo inicial\" a aproveitar: o problema é justamente a infecção não ter preparado o sistema imune do lactente. O momento recomendado é contado do início da doença (um mês depois, ou assim que possível), e o esquema é o completo para a idade, não uma dose de reforço."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, capítulo Haemophilus influenzae Infections, seção Recommendations for Immunization (Indications and Schedule)",
+    "pagina": "407"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 240 (Haemophilus influenzae), seções Immunity e Prevention",
+    "pagina": "1756 e 1758"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), Tabela 215.5 (Characteristics of Polysaccharide and Conjugate Vaccines)",
+    "pagina": "1589"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina Haemophilus influenza tipo b (Hib)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "36": {
+  "alerta": "A questão é de 2005, quando nem a vacina contra influenza nem a pneumocócica faziam parte da rotina da criança sadia; por isso ambas eram \"complementares\". Hoje a pneumocócica conjugada 10-valente é dada a todos (2 e 4 meses, reforço aos 12) e a influenza entra na campanha anual para todas as crianças de 6 meses a menos de 6 anos. Para a criança com doença crônica, o Centro de Referência para Imunobiológicos Especiais (CRIE) usa hoje o esquema sequencial: primeiro uma vacina conjugada de espectro maior (13-valente) e, depois, a polissacarídica 23-valente a partir dos 2 anos. A resposta \"só polissacarídica\" é a norma da época; o par de doenças a prevenir, influenza e pneumococo, continua o mesmo.",
+  "conceito": "Asma grave e pneumonias de repetição aos 3 anos, calendário básico completo. O CRIE existe para oferecer vacinas além da rotina a quem tem risco aumentado. A questão pede que se identifique, para uma pneumopatia crônica, quais são os dois agentes que mais ameaçam e qual formulação cabe na idade.\n\n### Os dois agentes\n\nA criança com doença pulmonar crônica tem mais chance de complicar quando pega gripe e mais chance de ter doença pneumocócica. O Tratado de Pediatria da SBP, 6ª ed., inclui a asma, nominalmente, entre as doenças pulmonares crônicas com indicação de vacina contra influenza, e lista as pneumopatias, \"incluindo asma moderada e grave\", entre as doenças crônicas que pedem atenção especial na vacinação. O Nelson, 22ª ed., coloca a doença pulmonar crônica, com a asma persistente moderada ou grave, entre as condições de risco para infecção pneumocócica invasiva.\n\nO hemófilo b não entra nessa conta: a criança já recebeu a vacina no esquema básico, e as indicações de doses extras de Hib são outras, como asplenia, infecção por HIV, deficiência de imunoglobulina, quimioterapia e transplante.\n\n### Conjugada ou polissacarídica: a idade decide\n\nAs duas vacinas pneumocócicas usam o açúcar da cápsula da bactéria, mas de formas diferentes. Na polissacarídica 23-valente o açúcar vem puro; ela cobre mais sorotipos, mas não gera memória imunológica e só é licenciada a partir dos 2 anos. Na conjugada, o açúcar vem ligado a uma proteína, o que permite resposta e memória desde os 2 meses de idade.\n\nEm 2005, a norma citada pela banca indicava a polissacarídica para o asmático grave com mais de 2 anos. O paciente tem 3 anos: polissacarídica.\n\n### Como se faz hoje\n\nO esquema sequencial junta as vantagens das duas: a conjugada primeiro, para preparar a memória, e a polissacarídica depois, para ampliar o número de sorotipos.\n\n| Etapa | Vacina | Intervalo |\n|---|---|---|\n| 1 | conjugada 13-valente | conforme a idade |\n| 2 | polissacarídica 23-valente | 2 meses depois, a partir dos 2 anos de idade |\n| 3 | segunda dose da polissacarídica 23-valente | 5 anos depois da primeira |\n\nA vacina contra influenza é anual; na primeira vez, o menor de 9 anos recebe duas doses com 30 dias de intervalo.",
+  "correta": "**D: antiinfluenza e antipneumocócica polissacarídica.** Asma grave é pneumopatia crônica, com risco aumentado para complicações da influenza e para doença pneumocócica (Tratado de Pediatria da SBP, 6ª ed., seção 20, cap. 11, e seção 21, cap. 5; Nelson, 22ª ed., cap. 228). Como a criança tem mais de 2 anos, a norma de 2005 indicava a vacina polissacarídica 23-valente. Hoje o CRIE faz o esquema sequencial, com a conjugada antes da polissacarídica; ver o alerta.",
+  "incorretas": {
+   "A": "**Anti-hemófilos B e antiinfluenza** acerta a influenza e gasta a segunda escolha com uma vacina que a criança já tem. O esquema básico completo inclui a Hib, e asma não está entre as condições que pedem doses adicionais dela. Fica faltando a proteção contra o pneumococo, o principal agente de pneumonia bacteriana.",
+   "B": "**Antiinfluenza e antipneumocócica conjugada** identifica os dois agentes certos e erra a formulação segundo a norma de 2005, que reservava a polissacarídica para os maiores de 2 anos com esta indicação. É a alternativa que mais se aproxima da prática atual, em que a conjugada é dada primeiro e a polissacarídica depois; mesmo hoje, porém, ela estaria incompleta sem a polissacarídica.",
+   "C": "**Anti-hemófilos B e antipneumocócica conjugada** deixa de fora a influenza, indicação clássica do asmático, repete uma vacina já recebida e ainda escolhe a formulação pneumocócica que a norma da época não indicava para os 3 anos.",
+   "E": "**Anti-hemófilos B e antipneumocócica polissacarídica** acerta a vacina pneumocócica para a idade e troca a influenza pela Hib. A gripe é desencadeante importante de descompensação em quem tem doença pulmonar crônica, e a vacina anual é a medida de prevenção; a Hib já foi dada no esquema básico."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacinas pneumocócicas (Tabela 2 e Quadro 1)"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), seção Vacinação de crianças e adolescentes com doenças crônicas"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza), seção Recomendações para a imunização"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 228 (Streptococcus pneumoniae), Tabela 228.1 e seção Prevention",
+    "pagina": "1702 e 1704"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, capítulo Haemophilus influenzae Infections, Tabela 3.13",
+    "pagina": "408"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "13": {
+  "alerta": "A resposta continua valendo. Dois detalhes mudaram desde 2011: a vacina contra a poliomielite dos 2, 4 e 6 meses hoje é a inativada, obrigatoriamente, de modo que a pólio deixou de ser problema nesse lactente; e a conduta atual é individualizar por tipo de erro inato da imunidade, pois em alguns defeitos (complemento, por exemplo) nenhuma vacina é contraindicada (Tratado de Pediatria da SBP, 6ª ed., seção 13, cap. 2, Tabela 3).",
+  "conceito": "Imunodeficiência congênita é o nome antigo dos erros inatos da imunidade: defeitos genéticos de alguma parte do sistema de defesa. Diante de um lactente com essa suspeita, ainda sem diagnóstico fechado, a vacinação se organiza em torno de uma única distinção: a vacina contém agente vivo ou não?\n\n### Por que a vacina viva é o problema\n\nA vacina de agente vivo atenuado precisa se multiplicar no vacinado para funcionar. Quem não tem defesa para conter essa multiplicação pode adoecer pelo próprio agente vacinal. O Tratado de Pediatria da SBP (6ª ed., seção 13, cap. 2) dá os exemplos clássicos: BCGite (doença local pelo bacilo da vacina), BCGose (doença disseminada) e poliomielite vacinal pela vacina oral.\n\n### Por que a vacina inativada pode ser dada\n\nO mesmo capítulo resume a recomendação: as vacinas inativadas não representam ameaça à segurança, mas são menos imunogênicas, dependendo do tipo de defeito imunológico. Ou seja, o risco é a vacina não \"pegar\", não o de fazer mal. Como parte dos pacientes responde, e como as infecções é que definem o prognóstico dessas crianças, vale aplicar.\n\n### O que isso significa aos 2 meses\n\n| Vacina | Tipo | Conduta na suspeita de imunodeficiência |\n|---|---|---|\n| BCG | Bactéria viva atenuada | Adiar ou contraindicar |\n| Rotavírus | Vírus vivo atenuado, oral | Contraindicada em imunodeprimidos |\n| Pólio oral | Vírus vivo atenuado | Contraindicada no imunocomprometido e em quem mora com ele |\n| Hepatite B, tríplice bacteriana com Hib (pentavalente), pólio inativada, pneumocócica conjugada | Inativadas | Aplicar |\n\nAs três primeiras linhas estão no capítulo de vacinação da criança (seção 21, cap. 1): na história familiar ou suspeita de imunodeficiência a BCG pode ser postergada ou contraindicada; a vacina rotavírus é contraindicada em portadores de imunodepressão; a pólio oral, em imunocomprometidos e contatos domiciliares.\n\n### O refinamento depois do diagnóstico\n\nA Tabela 3 do capítulo de tratamento dos erros inatos mostra que a regra \"nenhuma viva\" é o ponto de partida seguro, não a palavra final. Na imunodeficiência combinada grave, todas as vacinas vivas, de vírus e de bactéria, estão contraindicadas. Nos defeitos de fagócitos, como a doença granulomatosa crônica, a proibição é só das vivas bacterianas (BCG), e as de vírus vivos são eficazes. Nas deficiências de complemento, nenhuma vacina é contraindicada, e pneumocócicas e meningocócicas são especialmente recomendadas. Antes de qualquer vacina de vírus vivo, o capítulo pede análise da competência imunológica, com subpopulações de linfócitos e dosagem de imunoglobulinas.\n\n> **Na prova:** suspeita de imunodeficiência congênita sem diagnóstico definido, só vacinas inativadas. Elas são seguras; o que pode faltar é a resposta.",
+  "correta": "**D: aplicar somente vacinas de agentes inativados.** As vacinas inativadas não representam ameaça à segurança no paciente com erro inato da imunidade, embora possam ser menos imunogênicas; as vivas atenuadas podem causar infecção pelo agente vacinal, como BCGite, BCGose e poliomielite vacinal (Tratado de Pediatria da SBP, 6ª ed., seção 13, cap. 2, seção Vacinas). Enquanto o tipo de defeito não está definido, a conduta segura é reter todas as vivas e aplicar as inativadas da idade.",
+  "incorretas": {
+   "A": "**Não aplicar nenhuma vacina** deixa sem proteção justamente a criança para quem a infecção é a maior ameaça. Não há motivo de segurança para negar vacinas inativadas; o que elas podem ter é resposta menor (Tratado, 6ª ed., seção 13, cap. 2).",
+   "B": "**Aplicar todas, exceto BCG** acerta a vacina mais lembrada e esquece as outras vivas da idade. Aos 2 meses o lactente receberia a vacina rotavírus, de vírus vivo e contraindicada em imunodeprimidos, e em 2011 também a pólio oral. Seria conduta aceitável só depois de um diagnóstico em que apenas as vivas bacterianas são proibidas, como nos defeitos de fagócitos (Tabela 3).",
+   "C": "**Aplicar todas as vacinas indicadas para a idade** ignora a suspeita. É a conduta da criança saudável. Na imunodeficiência combinada grave, BCG, rotavírus e pólio oral estão todas contraindicadas (Tratado, 6ª ed., seção 13, cap. 2, Tabela 3).",
+   "E": "**Aplicar somente vacinas com agentes atenuados** inverte a regra: escolhe exatamente o grupo perigoso e descarta o seguro. Vale notar que \"atenuado\" e \"inativado\" não são sinônimos; atenuado é vivo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia Clínica), cap. 2 (Erros inatos da imunidade: tratamento das doenças mais importantes na pediatria), seção Vacinas e Tabela 3"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina BCG, Vacinas Rotavírus e Vacina poliomielite"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), Particularidades da resposta imune"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "46": {
+  "alerta": "A resposta continua valendo, com dois ajustes. O limite de idade da vacina rotavírus hoje é outro: na vacina monovalente da rede pública, a primeira dose pode ser dada até 3 meses e 15 dias e a segunda até 7 meses e 29 dias (o comentário oficial falava em 14 e 24 semanas); com 1 ano o lactente continua fora da janela. E a BCG sem cicatriz deixou de ser motivo para revacinar: o que importa hoje é haver ou não comprovação da dose (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1).",
+  "conceito": "Criança sem cartão vacinal é situação comum: adoção, migração, desastre, mudança de cidade. A regra geral é simples e protege a criança: o que não está documentado é tratado como não feito.\n\n### A regra do cartão perdido\n\nO Red Book 2024 (seção Unknown or Uncertain Immunization Status) orienta aceitar como prova de vacinação apenas registro escrito ou eletrônico, datado e autêntico. Lembrança dos pais ou cuidadores pode não ser exata. Na dúvida, a pessoa deve ser considerada suscetível, e as vacinas recomendadas devem ser iniciadas sem demora, no esquema próprio para a idade atual. Repetir uma dose que talvez já tenha sido dada custa pouco; deixar sem proteção custa caro.\n\nA partir daí, para cada vacina do primeiro ano, restam duas perguntas: existe alguma prova da dose que não dependa do papel? E a criança ainda está na idade em que a vacina pode ser dada?\n\n### A única vacina que assina o braço\n\nA BCG é aplicada por via intradérmica na inserção do músculo deltoide do braço direito (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1) e costuma deixar cicatriz nesse ponto. Uma cicatriz típica no braço direito é a comprovação que o cartão perdido não pode dar. O Tratado manda vacinar as crianças menores de 5 anos comprovadamente não vacinadas; esta tem a marca da vacina, logo não repete.\n\n### A vacina que tem prazo de validade na criança\n\nA vacina rotavírus é a única do primeiro ano com idade máxima rígida. Na vacina monovalente, usada pelo Programa Nacional de Imunizações, a primeira dose só pode ser dada até 3 meses e 15 dias, e a segunda até 7 meses e 29 dias; na pentavalente, a terceira dose vai no máximo até 8 meses e 0 dia (Tratado, 6ª ed., seção 21, cap. 1). Com 1 ano, o lactente perdeu a janela, tenha ou não recebido a vacina antes. Não se inicia nem se completa o esquema.\n\n### O que sobra para aplicar\n\n| Vacina | Aos 12 meses, sem cartão |\n|---|---|\n| BCG | Não aplicar: há cicatriz |\n| Rotavírus | Não aplicar: passou da idade máxima |\n| Tríplice viral | Aplicar: é a vacina dos 12 meses |\n| Demais vacinas do primeiro ano (hepatite B, tríplice bacteriana com Hib, pólio, pneumocócica, meningocócica) | Aplicar, reiniciando os esquemas |\n\nA infecção de vias aéreas superiores do enunciado é distração: a frequência respiratória de 38 por minuto não indica gravidade, e quadro leve não adia vacina.\n\n> **Na prova:** cartão perdido, vacinar tudo de novo. Exceções: BCG com cicatriz e rotavírus fora da idade.",
+  "correta": "**C: BCG e vacina contra rotavírus.** Sem registro, a criança é considerada suscetível e as vacinas da idade são iniciadas sem demora (Red Book 2024, seção Unknown or Uncertain Immunization Status). Ficam de fora só duas. A BCG, porque a cicatriz no braço direito, local padronizado de aplicação, mostra que a dose foi feita, e só se vacinam as crianças comprovadamente não vacinadas. E a vacina rotavírus, porque a idade máxima para a primeira dose é de 3 meses e 15 dias e para a última é de 7 meses e 29 dias na monovalente (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1).",
+  "incorretas": {
+   "A": "**Tríplice viral** é exatamente a vacina que não pode faltar: ela é aplicada aos 12 meses, idade do paciente. Não há contraindicação no caso; resfriado não é uma. Quem marca esta opção costuma confundir \"vacina viva\" com \"vacina a evitar\".",
+   "B": "**BCG e tríplice viral** acerta a BCG e erra duas vezes: exclui a tríplice viral, indicada aos 12 meses, e mantém a vacina rotavírus, que não pode ser dada depois da idade máxima.",
+   "D": "**Tríplice viral e vacina contra rotavírus** acerta a exclusão da vacina rotavírus, mas tira a tríplice viral, que deve ser aplicada, e manda repetir a BCG em uma criança com cicatriz vacinal.",
+   "E": "**BCG, tríplice viral e vacina contra rotavírus** junta as duas exclusões corretas a uma errada. A tríplice viral está na idade certa e não tem como ser comprovada de outro modo: sem cartão, aplica-se."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina BCG, Vacinas Rotavírus e Vacina tríplice viral"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "ed. 2024",
+    "capitulo": "Active Immunization, seção Unknown or Uncertain Immunization Status",
+    "pagina": "67"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

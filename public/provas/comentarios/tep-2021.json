@@ -1,0 +1,116 @@
+{
+ "5": {
+  "alerta": "A questão retrata o primeiro momento da vacinação pediátrica contra a covid-19, quando o esquema era de duas doses. O gabarito segue certo para a época, mas os esquemas mudaram. Segundo o Tratado de Pediatria da SBP (6ª ed., 2025), a vacina de RNA mensageiro da Pfizer está autorizada a partir dos 6 meses e a CoronaVac a partir dos 3 anos; de 6 meses a 4 anos o esquema da Pfizer tem três doses; a partir dos 5 anos, depois das duas doses há reforço; e desde 2024 o PNI incluiu a vacina no calendário de rotina das crianças de 6 meses a 4 anos. O próprio Tratado avisa que as recomendações mudam conforme o cenário epidemiológico: confira a norma vigente antes de prescrever.",
+  "conceito": "Esta é uma questão de plataforma vacinal: de que é feita cada vacina contra a covid-19 e quais delas foram liberadas para crianças. Quem conhece as plataformas elimina três alternativas sem decorar nenhum esquema.\n\n### As três plataformas que aparecem\n\n- **RNA mensageiro (Pfizer, BNT162b2)**: leva às células a instrução para fabricar uma proteína do vírus, contra a qual o organismo monta a resposta. Não contém vírus.\n- **Vírus inativado (CoronaVac)**: vírus inteiro morto, a tecnologia clássica das vacinas inativadas.\n- **Vetor viral (AstraZeneca e Janssen)**: outro vírus, modificado, carrega o material genético do coronavírus. No Brasil, o Tratado de Pediatria da SBP (6ª ed., seção 21, cap. 1) lista como aprovadas para a pediatria apenas a CoronaVac e a Pfizer; as de vetor viral não constam dos esquemas pediátricos.\n\n### O que foi liberado para crianças\n\nSegundo o mesmo capítulo, a CoronaVac recebeu aprovação para a população pediátrica acima de 3 anos e a Pfizer foi autorizada a partir dos 6 meses. Os esquemas descritos no Tratado, com as recomendações do Ministério da Saúde de 2023:\n\n| Idade | Pfizer | CoronaVac |\n|---|---|---|\n| 6 meses a 4 anos | três doses: a segunda 4 semanas depois da primeira, a terceira 8 semanas depois da segunda | a partir de 3 anos: duas doses com 4 semanas de intervalo, e reforço 4 meses depois |\n| 5 a 11 anos | duas doses com 8 semanas de intervalo, e reforço pelo menos 4 meses depois | duas doses com 4 semanas de intervalo |\n| 12 a 17 anos | duas doses com 8 semanas de intervalo, e reforço pelo menos 4 meses depois | duas doses com 4 semanas de intervalo |\n\n### Por que vacinar criança\n\nNos dois primeiros anos de pandemia, a covid-19 matou no Brasil cerca de duas crianças menores de 5 anos por dia (1.439 no total), e a faixa de 29 dias a 1 ano foi a mais vulnerável. Há ainda a síndrome inflamatória multissistêmica pediátrica, rara e grave, e a covid longa. A SBP recomenda a vacina para todas as crianças e adolescentes nas idades em que cada produto está licenciado.\n\n### Imunocomprometido: vacinar mais, não menos\n\nNenhuma das duas vacinas pediátricas contém vírus vivo capaz de se multiplicar; o problema do imunocomprometido é responder menos, não adoecer pela vacina. Por isso o Tratado (seção 21, cap. 5) prevê para ele esquemas reforçados: adolescentes imunodeprimidos de 12 a 17 anos recebem três doses da Pfizer com 8 semanas de intervalo e depois reforço; de 5 a 11 anos, duas doses e reforço.\n\n### Segurança\n\nOs raros casos de miocardite e pericardite depois de vacinas de RNA mensageiro foram vistos sobretudo em adolescentes e adultos jovens, parecem depender da dose e do intervalo e foram relatados muito raramente com as formulações pediátricas, de dose menor. As anormalidades cardíacas ocorreram em taxa bem menor do que depois da infecção.",
+  "correta": "**A: RNAm (Pfizer) e inativada (Coronavac) no esquema de duas doses são recomendadas pela SBP para todas as crianças e adolescentes nas idades preconizadas.** São as duas vacinas aprovadas para a pediatria no Brasil: CoronaVac acima de 3 anos e Pfizer a partir de 6 meses (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1, seção Vacinação contra COVID-19 em crianças). O esquema primário de duas doses era o vigente quando a questão foi escrita e continua sendo o esquema primário a partir dos 5 anos; o que se acrescentou depois foram os reforços e a terceira dose dos menores de 5 anos.",
+  "incorretas": {
+   "B": "**RNAm e vetor viral contraindicadas em imunocomprometidos** inverte a indicação. O imunocomprometido é grupo prioritário, e o Tratado (6ª ed., seção 21, cap. 5) recomenda para ele justamente a vacina de RNA mensageiro, em esquema com mais doses. A frase copia a regra das vacinas de vírus vivos atenuados, como febre amarela e tríplice viral, essas sim contraindicadas na imunodepressão.",
+   "C": "**Vacinas do PNI não devem ser administradas na população pediátrica, segundo a SBP** é o oposto da posição da SBP. O capítulo de vacinação da criança do Tratado, livro da própria sociedade, defende a vacinação, descreve os esquemas do Ministério da Saúde e pede que o pediatra combata a hesitação vacinal.",
+   "D": "**Vetores virais em três doses a partir de três anos** erra a plataforma e o esquema. As vacinas de vetor viral não estão entre as aprovadas para a pediatria no Brasil. Três anos é a idade mínima da CoronaVac, que é inativada; três doses é o esquema da Pfizer para crianças de 6 meses a 4 anos. A alternativa embaralha dados verdadeiros de outras vacinas."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacinação contra COVID-19 em crianças e Tabelas 4 a 7"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), Considerações finais"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "A hepatite B adquirida no período neonatal é a que mais cronifica: cerca de 90% dos recém-nascidos infectados viram portadores crônicos, contra 5 a 10% dos adultos (Tratado de Pediatria da SBP, 6ª ed., seção 18, cap. 3). E existe uma janela curta, logo depois do parto, em que dá para impedir a infecção. Por isso esta é uma das condutas de sala de parto que o pediatra precisa saber de cor.\n\n### Onde acontece a transmissão\n\nO momento mais eficiente de transmissão é o parto, pela exposição ao sangue e às secreções maternas: responde por 95% dos casos. O risco depende da quantidade de vírus circulando na mãe, indicada pelo antígeno \"e\" (HBeAg) ou pelo DNA viral. Sem profilaxia, filhos de mãe HBeAg positiva têm 70 a 90% de risco de infecção perinatal; filhos de mãe HBeAg negativa, até 19% (Tratado, 6ª ed., seção 10, cap. 12).\n\nComo o contágio ocorre no parto, a criança nasce já exposta. A profilaxia é pós-exposição e corre contra o relógio.\n\n### As duas armas, juntas\n\n- **Imunoglobulina específica contra hepatite B (HBIG)**: anticorpo pronto, proteção imediata e passageira. Cobre o tempo que a vacina leva para funcionar.\n- **Vacina contra hepatite B**: faz o recém-nascido produzir os próprios anticorpos, proteção duradoura.\n\nAs duas são aplicadas em músculos diferentes. Juntas protegem de 85 a 95%; a vacina sozinha, de 70 a 85% (seção 10, cap. 12).\n\n### Os prazos, e por que os livros parecem discordar\n\n| Fonte no Tratado, 6ª ed. | Vacina | Imunoglobulina |\n|---|---|---|\n| Seção 10, cap. 12 (Infecções congênitas perinatais) | primeiras 12 horas | preferencialmente nas primeiras 12 horas, no máximo até 48 horas |\n| Seção 10, cap. 15 (Integração do cuidado hospitalar ao ambulatorial) | primeiras 12 horas | primeiras 12 horas, seja qual for o peso, a idade gestacional ou a condição hemodinâmica |\n| Seção 21, cap. 3 (Imunização do prematuro) | primeiras 12 horas | logo ao nascer |\n| Seção 18, cap. 3 (Hepatites virais) | menos de 24 horas de vida | até 72 horas de vida |\n\nOs números maiores são limites de tolerância; a meta é uma só: as duas nas primeiras 12 horas. Depois da dose do nascimento, o esquema vacinal é completado com as doses seguintes do calendário.\n\n### E o leite materno?\n\nA amamentação não é contraindicada (seção 10, cap. 12, texto e Quadro 2). O recém-nascido que recebeu vacina e imunoglobulina está protegido, e o benefício do aleitamento se mantém.\n\n> **Na prova:** mãe HBsAg positiva: vacina mais imunoglobulina nas primeiras 12 horas, em locais diferentes, e peito liberado.",
+  "correta": "**A: Amamentar, administrar a primeira dose da vacina e imunoglobulina específica contra hepatite B dentro das primeiras 12 horas de vida.** Todo recém-nascido de mãe HBsAg positiva, com ou sem HBeAg, deve receber imunização passiva e ativa: a imunoglobulina preferencialmente nas primeiras 12 horas e a vacina, em outro grupo muscular, dentro das primeiras 12 horas depois do parto; a amamentação não é contraindicada (Tratado de Pediatria da SBP, 6ª ed., seção 10, cap. 12, Vírus da hepatite B). O capítulo de imunização do prematuro repete a conduta (seção 21, cap. 3).",
+  "incorretas": {
+   "B": "**Não amamentar, vacina com 7 dias e imunoglobulina com 72 horas** erra os três itens. Suspender o peito não tem fundamento. A vacina aos 7 dias perde a janela em que funciona como profilaxia pós-exposição. E 72 horas aparece no Tratado apenas como limite máximo da imunoglobulina no capítulo de hepatologia, nunca como horário de escolha.",
+   "C": "**Amamentar, vacina no esquema regular, sem imunoglobulina** acerta o aleitamento e é a distratora mais perigosa, porque descreve o que se faz com o filho de mãe HBsAg negativa. Para o exposto, abrir mão da imunoglobulina derruba a proteção de 85 a 95% para 70 a 85% (seção 10, cap. 12), e \"esquema regular\" deixa de exigir a dose nas primeiras 12 horas.",
+   "D": "**Não amamentar, vacina e imunoglobulina em até 72 horas** acerta os dois produtos, mas proíbe o aleitamento sem motivo e troca a meta pelo limite. A vacina tem de ser feita nas primeiras 12 horas (no máximo nas primeiras 24, pelo capítulo de hepatologia); só a imunoglobulina tem alguma tolerância de prazo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 12 (Infecções congênitas perinatais), seção Vírus da hepatite B e Quadro 2"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 3 (Imunização do prematuro), seção sobre a vacina hepatite B"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18 (Hepatologia), cap. 3 (Hepatites virais), Hepatite B, prevenção e prognóstico"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 15 (Integração do cuidado hospitalar ao ambulatorial), trecho sobre vacinas do prematuro"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "21": {
+  "alerta": "O gabarito está certo para 2021, mas hoje uma das alternativas erradas também estaria correta. Na época, a vacina HPV do PNI era aplicada em duas doses, com 6 meses de intervalo. Segundo o Tratado de Pediatria da SBP (6ª ed., 2025, seção 36, cap. 9), em abril de 2024 o PNI passou a adotar dose única de HPV para crianças e adolescentes de 9 a 14 anos (imunodeprimidos continuam com três doses). Com a regra atual, febre amarela, meningocócica ACWY e HPV são, as três, de dose única para a adolescente de 12 anos sem cartão.",
+  "conceito": "Adolescente sem cartão de vacina é tratada como não vacinada: sem registro, a dose não existe. A tarefa é montar o esquema do zero, com o que o calendário público prevê para a idade, e a questão pede só um detalhe: quais vacinas se resolvem com uma única aplicação.\n\n### O raciocínio que separa dose única de esquema\n\n- Vacina **inativada** contra doença que exige memória construída aos poucos (tétano, difteria, hepatite B) precisa de série: a primeira dose apresenta o antígeno, as seguintes consolidam a resposta.\n- Vacina de **vírus vivo** costuma proteger bem com uma dose; a segunda existe para cobrir quem não respondeu à primeira (falha primária). É por isso que a tríplice viral tem duas doses até os 29 anos, embora cada dose seja potente.\n- Vacina **conjugada** em quem já passou da primeira infância gera boa resposta com uma dose.\n\n### O calendário público para a adolescente de 12 anos sem registro\n\n| Vacina | Esquema no PNI | Onde está no Tratado, 6ª ed. |\n|---|---|---|\n| Hepatite B | três doses | seção 21, cap. 1, Quadro 2; cap. 2 |\n| dT (dupla tipo adulto) | três doses (0, 2 e 4 meses), depois reforço a cada 10 anos | seção 21, cap. 1 e cap. 2 |\n| Tríplice viral | duas doses, com intervalo mínimo de 30 dias | seção 21, cap. 1 |\n| Febre amarela | dose única a partir dos 5 anos | seção 21, cap. 1 e cap. 2 |\n| Meningocócica ACWY | uma dose, oferecida aos 11 e 12 anos | seção 21, cap. 2 |\n| HPV | duas doses em 2021; dose única desde abril de 2024 | seção 21, cap. 2; seção 36, cap. 9 |\n\n### Onde a SBP pede mais do que o PNI\n\nA pergunta é sobre o calendário público. O da SBP é mais largo: considera desejável uma segunda dose de febre amarela mesmo em quem começou depois dos 5 anos, para prevenir falha vacinal; recomenda um reforço da ACWY 5 anos depois da dose do adolescente e acrescenta a meningocócica B; e prefere a dTpa (com componente coqueluche) à dT em uma das doses.\n\n### Por que \"não grávida\" está no enunciado\n\nPorque a gestação muda a lista: tríplice viral e febre amarela são de vírus vivos e ficam contraindicadas na gravidez (a febre amarela, salvo alto risco de infecção), e a gestante tem indicações próprias. A banca fechou essa porta para a resposta depender só do número de doses.\n\n> **Na prova:** sem cartão aos 12 anos: hepatite B e dT em três doses, tríplice viral em duas, febre amarela e ACWY em uma. HPV: duas doses nas provas até 2023, dose única no PNI desde 2024.",
+  "correta": "**A: Febre amarela e meningite ACWY.** Acima de 5 anos, o esquema da vacina febre amarela no PNI é de dose única (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1 e cap. 2). A meningocócica conjugada ACWY é disponibilizada pelo PNI aos adolescentes de 11 e 12 anos, em uma aplicação; o reforço 5 anos depois é recomendação da SBP, não do calendário público (seção 21, cap. 2).",
+  "incorretas": {
+   "B": "**Hepatite B e dupla tipo adulto** são justamente as duas vacinas de série mais longa da lista. Quem não tem registro recebe três doses de hepatite B, e a criança com 7 anos ou mais nunca imunizada ou com história vacinal desconhecida recebe três doses de vacina com componente tetânico (0, 2 e 4 meses). Dose única de dT só existe como reforço de quem tem o esquema básico comprovado.",
+   "C": "**Meningite ACWY e tríplice viral** acerta a primeira e erra a segunda. Para crianças, adolescentes e adultos suscetíveis até 29 anos, a tríplice viral é feita em duas doses, com intervalo mínimo de 30 dias; a dose única vale dos 30 aos 59 anos (seção 21, cap. 1).",
+   "D": "**HPV e febre amarela** era errada em 2021 por causa do HPV: de 9 a 14 anos o esquema tinha duas doses, com 6 meses de intervalo. É a alternativa que o tempo alcançou: desde abril de 2024 o PNI usa dose única de HPV nessa faixa, e hoje esta combinação também seria de dose única (ver o alerta)."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 2 (Vacinação do adolescente), seção Considerações sobre as vacinas recomendadas na adolescência"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina febre amarela, Vacina tríplice viral, Vacinas combinadas com o componente coqueluche, Vacina HPV e Quadro 2"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 36 (Ginecologia), cap. 9 (Vacina contra o papilomavírus humano: visão do ginecologista)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "25": {
+  "conceito": "Um recém-nascido de 7 dias, sem sintoma nenhum, com um exame de triagem alterado. A questão testa se o pediatra reconhece o que esse exame anuncia e qual é a primeira providência prática: mexer no calendário de vacinas antes que uma vacina viva seja aplicada.\n\n### O exame: TREC e KREC\n\nSão testes feitos por PCR no mesmo sangue seco em papel-filtro do teste do pezinho. Medem pequenos círculos de DNA que sobram quando o linfócito rearranja os genes do seu receptor: TREC, no timo, marca a produção de linfócitos T; KREC, na medula óssea, a de linfócitos B. Como esses círculos não se copiam quando a célula se divide, contam as células recém-produzidas. Valores baixos dos dois sugerem defeito combinado de células T e B (Tratado de Pediatria da SBP, 6ª ed., seção 13, cap. 1).\n\n### A doença que se quer achar\n\nA imunodeficiência combinada grave (SCID, da sigla em inglês) é o erro inato da imunidade em que falta linfócito T, com prejuízo também da função dos linfócitos B. Sem tratamento, leva a infecções graves e precoces e pode matar no primeiro ano de vida. O tratamento curativo é o transplante de células-tronco hematopoiéticas, e feito antes de 3 meses e meio de vida, antes das infecções, dá sobrevida acima de 90%. A triagem existe para achar a criança nessa janela, enquanto ela ainda parece saudável.\n\n### Por que as vacinas vivas viram perigo\n\nVacina atenuada depende de o organismo controlar a multiplicação do germe vacinal. Sem linfócito T, esse controle não existe, e a vacina pode causar a doença: o Tratado (seção 13, cap. 2) cita a BCGite (local), a BCGose (disseminada) e a poliomielite vacinal pela vacina oral.\n\n| Na SCID | Vacinas |\n|---|---|\n| Contraindicadas | todas as vivas: virais (rotavírus, pólio oral, febre amarela, varicela, tríplice e tetraviral, dengue) e bacteriana (BCG) |\n| Permitidas | as inativadas. São provavelmente ineficazes, mas não oferecem risco; recomendam-se as pneumocócicas e a de *Haemophilus influenzae* tipo b |\n\n### Na prática, aos 7 dias\n\n- **BCG**: se ainda não foi feita, fica suspensa. O capítulo de vacinação da criança diz que, na suspeita de imunodeficiência, a BCG pode ser postergada ou contraindicada. Se já foi aplicada na maternidade e a SCID se confirmar, o Tratado indica quimioprofilaxia mesmo no assintomático.\n- **Rotavírus** (2 e 4 meses): não fazer.\n- **Pólio**: só a inativada, inclusive para quem mora na casa, porque a oral é contraindicada para contatos domiciliares de imunocomprometidos.\n- As demais vacinas do calendário, inativadas, seguem, e a criança vai ao imunologista com urgência.\n\n> **Na prova:** triagem com linfócitos T e B baixos é SCID até prova em contrário. Nenhuma vacina de agente vivo, incluindo BCG e rotavírus.",
+  "correta": "**D: Devem ser excluídas todas as vacinas com agentes atenuados.** Na imunodeficiência combinada de linfócitos T e B, o Tratado de Pediatria da SBP (6ª ed., seção 13, cap. 2, Tabela 3) contraindica todas as vacinas de vírus vivos (rotavírus, pólio oral, febre amarela, varicela, tríplice e tetraviral, dengue) e a de bactéria viva (BCG). As inativadas não ameaçam a segurança, embora respondam mal. Como o resultado da triagem chegou aos 7 dias, a medida vale já para BCG e rotavírus, as primeiras vivas do calendário.",
+  "incorretas": {
+   "A": "**Seguir todo o calendário sem exclusão** ignora o resultado da triagem. O calendário de rotina inclui BCG ao nascer e rotavírus aos 2 meses, as duas com agente vivo. Num lactente sem linfócitos T, a BCG pode disseminar. A frase valeria para a triagem normal, ou para defeitos que não contraindicam vacinas, como a deficiência de properdina ou de fator B do complemento.",
+   "B": "**Excluir as vacinas contra doenças bacterianas** troca o critério: o que importa não é se o alvo é bactéria ou vírus, e sim se a vacina é viva ou inativada. Das vacinas contra bactérias, só a BCG é viva. As demais (pneumocócicas, *Haemophilus influenzae* tipo b, meningocócicas, difteria, tétano e coqueluche) são inativadas, e as duas primeiras são até especialmente recomendadas na SCID. Seguida ao pé da letra, a alternativa manteria rotavírus e pólio oral, que são vírus vivos. É a distratora perigosa.",
+   "C": "**Não fazer nenhuma vacina** peca pelo excesso. As inativadas não trazem risco ao imunodeficiente, e as vacinas dos contatos da casa são parte da proteção da criança. Suspender tudo tira o pouco de proteção possível sem ganhar segurança nenhuma."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia Clínica), cap. 2 (Erros inatos da imunidade: tratamento das doenças mais importantes na pediatria), seção Vacinas e Tabela 3"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia Clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico das doenças mais importantes na pediatria), trecho sobre triagem neonatal com TREC e KREC"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina BCG e Vacina poliomielite"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "12": {
+  "alerta": "Dois itens do gabarito não seriam indicados hoje. A BCG, pelo Tratado de Pediatria da SBP, 6ª ed. (2025), é dada a crianças de até 5 anos comprovadamente não vacinadas; um escolar de 7 anos não a receberia na rotina. E a tríplice viral, para quem nunca foi vacinado, é hoje em duas doses, com intervalo mínimo de 30 dias, e não em dose única. O restante segue atual: completar difteria e tétano com a dupla adulto (hoje, de preferência, com uma das doses de tríplice acelular do tipo adulto), completar a hepatite B sem reiniciar e não vacinar contra o hemófilo uma criança saudável de 7 anos. Nenhuma das alternativas descreve exatamente a conduta de hoje; para a prova de 2001, a resposta é B.",
+  "conceito": "Atualizar um cartão atrasado é um exercício de método. Para cada vacina, três perguntas: quantas doses válidas a criança já tem, quantas faltam para a idade dela, e se a idade mudou o produto ou tirou a indicação.\n\n### Vacina por vacina\n\n| Vacina | O que tem | O que a banca indicou em 2001 | O que mudou até o Tratado 6ª ed. |\n|---|---|---|---|\n| Tríplice bacteriana | 2 doses (2 e 4 meses) | 1 dose de dT | segue válido; uma das doses preferencialmente com dTpa |\n| Poliomielite | 4 doses | nada | doses atuais de reforço preferencialmente com a vacina inativada |\n| Hepatite B | 1 dose | mais 2 doses | segue válido |\n| Tríplice viral | nenhuma | 1 dose | hoje são 2 doses |\n| BCG | nenhuma | 1 dose | hoje só até os 5 anos |\n| Hemófilo tipo b | nenhuma | não aplicar | segue válido |\n\n### Difteria e tétano: completar, com o produto da idade\n\nAs duas doses do primeiro ano contam. Falta uma para fechar o esquema básico de três. Aos 7 anos, o produto deixa de ser a tríplice infantil: o Tratado registra que, acima de 7 anos, usa-se a dupla adulto (dT) ou a tríplice acelular do tipo adulto (dTpa). A dT tem menos toxoide diftérico que a formulação infantil. O comentário oficial justificou a troca pelo risco de reações graves ao componente coqueluche de células inteiras a partir dessa idade.\n\n### Hepatite B: a dose antiga vale\n\nA regra geral dos esquemas interrompidos é não reiniciar nem acrescentar doses (Red Book 2024). Com uma dose aos 3 anos e 5 meses, faltam duas para as três do esquema.\n\n### Hemófilo: a idade tirou a indicação\n\nA doença invasiva pelo *Haemophilus influenzae* tipo b é da criança pequena, e a vacinação de resgate da criança saudável vai até os 5 anos incompletos (Red Book 2024; tabela de atrasados do Nelson, 22ª ed., até 59 meses). Aos 7 anos, só se vacina quem tem condição de risco, como imunodeficiência, asplenia ou transplante.\n\n### BCG: a idade também tirou a indicação, mas depois de 2001\n\nEm 2001 o Ministério da Saúde vacinava o escolar sem BCG, sem exigir teste tuberculínico prévio. Hoje a vacina é dose única ao nascer e o resgate vai só até os 5 anos, porque a proteção mais sólida é contra as formas graves da criança pequena (meningoencefalite e tuberculose miliar).\n\n> **Na prova:** cartão atrasado se completa, nunca se reinicia. A idade muda o produto (dT a partir dos 7 anos) e retira indicações (Hib depois dos 5 anos; hoje, também a BCG).",
+  "correta": "**B: BCG + 1 dose de dT + 2 doses de anti-Hepatite B + 1 dose de Tríplice Viral.** Pela norma de 2001, completava-se o que faltava contando as doses já dadas: uma dose de dupla adulto, que acima de 7 anos substitui a tríplice infantil (Tratado de Pediatria da SBP, 6ª ed., seção 8, cap. 3, Anexo 3), duas de hepatite B para fechar as três do esquema, uma de tríplice viral e a BCG do escolar não vacinado. A vacina contra o hemófilo fica de fora pela idade. Hoje a BCG não seria aplicada e a tríplice viral teria duas doses; ver o alerta.",
+  "incorretas": {
+   "A": "**BCG + 2 doses de DPT + 1 dose de anti-Hepatite B + 1 dose de Tríplice Viral** erra o produto e a conta. Aos 7 anos não se usa mais a tríplice infantil, e sim a dupla adulto ou a tríplice acelular do tipo adulto. Na hepatite B, uma dose a mais deixaria a criança com duas, e o esquema é de três.",
+   "C": "**2 doses de anti-Hepatite B + 1 dose de Tríplice Viral + 2 doses de anti-Hib** esquece a difteria e o tétano, que estão incompletos, e inclui duas doses de uma vacina sem indicação para a criança saudável de 7 anos. Duas doses de vacina contra o hemófilo depois de 1 ano de idade só aparecem em situações especiais, como na criança que vive com HIV (Tratado, 6ª ed., seção 20, cap. 12).",
+   "D": "**1 dose de anti-Hib + 2 doses de anti-Hepatite B + 1 dose de Tríplice Viral** acerta hepatite B e tríplice viral, mas troca a dT, que é necessária, pela vacina contra o hemófilo, que não é. A dose única de Hib é o esquema da criança não vacinada entre 15 e 59 meses, e não o do escolar.",
+   "E": "**BCG + 1 dose de anti-Hib + 2 doses de anti-Hepatite B** deixa a criança sem proteção contra sarampo, caxumba e rubéola e com difteria e tétano incompletos, além de incluir o hemófilo fora da idade. É a alternativa que mais deixa lacunas."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina BCG, Vacina Hepatite B, Vacinas combinadas com o componente coqueluche, Vacina Haemophilus influenzae tipo b e Vacina tríplice viral"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose), seção Profilaxia primária"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8 (Drogas e Violência), cap. 3 (A violência na atualidade dentro e fora de casa), Anexo 3 (Profilaxia do tétano), esquema de vacinação por idade"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Active Immunization, Lapsed Immunizations",
+    "pagina": "66"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, Haemophilus influenzae Infections, Recommendations for Immunization",
+    "pagina": "407"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), tabela de vacinação de atrasados (Haemophilus influenzae type b)",
+    "pagina": "1600"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "48": {
+  "alerta": "Em 2001 a banca considerou a tabela \"totalmente correta\". Pelo Tratado de Pediatria da SBP, 6ª ed. (2025), duas linhas dela estão superadas e uma terceira pede ressalva. (1) Poliomielite: a vacina oral (SABIN) é contraindicada em toda criança que vive com HIV, com ou sem sintomas e com qualquer contagem de linfócitos CD4, e até na criança exposta em que a infecção foi excluída; usa-se só a inativada (SALK) em todas as doses. A tabela aceitava a oral na assintomática. (2) Sarampo: a tríplice viral não deve ser aplicada na criança sintomática ou com imunossupressão grave. A tabela marcava \"sim\" na sintomática. (3) BCG, a ressalva: o \"sim\" da assintomática vale hoje para a dose do nascimento, na criança exposta e sem sintomas; a criança sabidamente infectada que não recebeu a BCG ao nascer não a recebe mais. O curioso é que o próprio comentário oficial já dizia que a vacina contra a poliomielite deveria ser obrigatoriamente a inativada. Para a prova de 2001, a resposta é E.",
+  "conceito": "A tabela da questão cruza nove vacinas com dois tipos de criança infectada pelo HIV, a assintomática e a sintomática. Para julgá-la sem decorar, basta uma pergunta por linha: a vacina contém agente vivo?\n\n### A regra que organiza tudo\n\nVacinas inativadas não oferecem risco à criança que vive com HIV; no máximo respondem menos. Vacinas de agentes vivos atenuados podem causar doença pelo próprio agente vacinal no imunodeprimido, e seu uso é decidido caso a caso (Tratado de Pediatria da SBP, 6ª ed., seção 20, cap. 12). A criança infectada costuma nascer com resposta imune conservada, e por isso se vacina cedo, antes de uma possível deterioração.\n\n### A tabela de 2001 e a leitura de hoje\n\n| Vacina | Tipo | Tabela de 2001: assintomática / sintomática | Tratado 6ª ed. |\n|---|---|---|---|\n| BCG | viva | sim / não | ao nascer, no exposto assintomático; contraindicada no infectado não vacinado ao nascer; sem revacinação |\n| Tríplice bacteriana | inativada | sim / sim | rotina, na pentavalente |\n| Poliomielite oral | viva | sim, trocar pela inativada se disponível / não | contraindicada sempre |\n| Poliomielite inativada | inativada | sim / sim | a única usada, em todas as doses |\n| Sarampo | viva | sim / sim | tríplice viral: não na criança sintomática nem na imunossupressão grave |\n| Hemófilo tipo b | inativada | sim / sim | rotina; maior de 12 meses nunca vacinado recebe 2 doses |\n| Hepatite B | inativada | sim / sim | rotina; não vacinado previamente recebe 4 doses com dose dobrada |\n| Pneumococo | inativada | sim / sim | conjugada na rotina e polissacarídica 23-valente depois dos 2 anos |\n| Influenza | inativada | sim / sim | inativada, anual, a partir dos 6 meses |\n\n### O que define \"imunossupressão grave\"\n\nPara as vacinas virais vivas, o Tratado usa a contagem de linfócitos T CD4: menos de 15% nos menores de 5 anos, ou menos de 200 células por mm3 nos maiores de 5 anos. Acima disso, sem manifestações clínicas de imunodeficiência e com estabilidade por pelo menos 6 meses, tríplice viral e varicela são indicadas, em vacinas separadas (não na apresentação tetra viral).\n\n### Por que a oral contra a poliomielite sai até de quem não tem sintomas\n\nO vírus vacinal é eliminado nas fezes e pode alcançar pessoas imunodeprimidas da casa. Por isso a contraindicação vale também para os contatos domiciliares: a criança exposta ao HIV, mesmo não infectada, recebe a vacina inativada, porque convive com a mãe.\n\n> **Na prova:** no HIV, inativada sempre pode. Viva depende da imunidade: BCG só ao nascer no assintomático, tríplice viral só sem imunossupressão grave, poliomielite oral nunca.",
+  "correta": "**E: está totalmente correto.** Pelos critérios de 2001 a tabela não tinha erro: vacinas inativadas (tríplice bacteriana, SALK, hemófilo, hepatite B, pneumococo, influenza) para todas as crianças, BCG e SABIN vetadas na sintomática. As quatro vacinas citadas nas outras alternativas seguem indicadas até hoje (Tratado de Pediatria da SBP, 6ª ed., seção 20, cap. 12). O que envelheceu foram linhas que as alternativas não questionam: a poliomielite oral na assintomática e o sarampo na sintomática; ver o alerta.",
+  "incorretas": {
+   "A": "**Erro na indicação da vacina influenza** não existe. A vacina é inativada, sem risco para o imunodeprimido, e é indicada a partir dos 6 meses de idade, em dose anual; na primeira vez, o menor de 9 anos recebe duas doses (Tratado, 6ª ed., seção 20, cap. 12). Seria um erro se a tabela indicasse vacina de vírus vivo contra a gripe.",
+   "B": "**Erro na indicação da vacina hepatite B** não existe. É vacina inativada, indicada desde o nascimento. O cuidado atual vai no sentido de reforçar, e não de restringir: crianças e adolescentes com HIV não vacinados antes recebem quatro doses, com o dobro da dose (Tratado, 6ª ed., seção 20, cap. 12).",
+   "C": "**Erro na indicação da vacina hemófilos** não existe. A vacina conjugada contra o *Haemophilus influenzae* tipo b é inativada e faz parte da rotina. Na criança com HIV a preocupação é a resposta menor, o que leva a dar duas doses, com 2 meses de intervalo, ao maior de 12 meses nunca vacinado.",
+   "D": "**Erro na indicação da vacina BCG** é a distratora que exige mais cuidado, porque a BCG é vacina viva e a tabela a libera para a criança assintomática. Isso era, e é, a conduta brasileira: o filho de mãe com HIV, assintomático ao nascer, recebe BCG e hepatite B na maternidade (Tratado, 6ª ed., seção 21, cap. 5). A contraindicação na sintomática, que a tabela também traz, está correta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 12 (Aids), seção Vacinação"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5 (Vacinação da criança e do adolescente em situações especiais), seção Vacinação de crianças e adolescentes vivendo com HIV/Aids"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina poliomielite"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}
