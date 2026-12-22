@@ -1,7 +1,7 @@
 /* As três portas do Treinar (montar sessão, por prova, sessões) e as listas de cadernos e de sessões. */
 .mesa-ped { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 0 0 18px; font-family: var(--fonte-texto); }
 .mesa-ped__abas { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--ped-traco); border-radius: 14px; background: var(--ped-cartao); max-width: 100%; }
-.mesa-ped a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 650; color: var(--ped-texto-2); text-decoration: none; white-space: nowrap; }
+.mesa-ped a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 650; color: var(--ped-texto-2); text-decoration: none; white-space: nowrap; }
 .mesa-ped a:hover { color: var(--ped-texto); background: var(--ped-cartao-2); }
 .mesa-ped a[aria-current="page"] { background: var(--ped-marca-veu); color: var(--ped-marca-forte); box-shadow: inset 0 0 0 1px var(--ped-marca-forte); }
 .mesa-ped svg { width: 17px; height: 17px; flex: none; }
@@ -57,10 +57,9 @@
 
 @media (max-width: 64rem) { .mesa-espera { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 40rem) {
-  .mesa-ped { margin-bottom: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
-  .mesa-ped::-webkit-scrollbar { display: none; }
-  .mesa-ped__abas { flex: none; max-width: none; }
-  .mesa-ped a { padding: 0 11px; font-size: 14px; }
+  .mesa-ped { margin-bottom: 12px; justify-content: center; }
+  .mesa-ped__abas { width: 100%; flex-wrap: wrap; }
+  .mesa-ped a { flex: 1 1 auto; justify-content: center; padding: 0 8px; font-size: 14px; }
   .mesa-segmentos { justify-self: stretch; }
   .mesa-segmentos:has(button:nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .mesa-segmentos button { padding: 0 6px; font-size: 14px; }

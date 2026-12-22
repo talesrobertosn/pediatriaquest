@@ -168,18 +168,18 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
 
   return (
     <div className={"pt-busca" + (mostrar ? " pt-busca--aberta" : "")} role="search">
-      <label className="pt-busca__campo" htmlFor={`${id}-q`}>
+      <div className="pt-busca__campo">
         <Search size={20} aria-hidden="true" />
-        <span className="so-leitor">Buscar no site</span>
+        <label className="so-leitor" htmlFor={`${id}-q`}>Buscar no site</label>
         <input ref={campo} id={`${id}-q`} type="search" value={q} autoComplete="off" spellCheck={false} enterKeyHint="search"
-          placeholder="Buscar assunto, resumo ou calculadora (asma, Apgar…)"
+          placeholder="Buscar no site" title="Buscar assunto, resumo ou calculadora (asma, Apgar…)"
           onFocus={() => { definirFocado(true); carregar(); }} onBlur={() => window.setTimeout(() => definirFocado(false), 150)}
           onChange={(e) => { carregar(); definirQ(e.target.value); }} onKeyDown={teclas}
           role="combobox" aria-expanded={mostrar} aria-controls={`${id}-lista`} aria-autocomplete="list"
           aria-activedescendant={mostrar && resultados.length ? `${id}-r${ativo}` : undefined} />
         {q ? <button type="button" className="pt-busca__limpar" onClick={() => { definirQ(""); campo.current?.focus(); }} aria-label="Limpar a busca"><X size={16} aria-hidden="true" /></button>
           : <kbd className="pt-busca__atalho" aria-hidden="true">Ctrl K</kbd>}
-      </label>
+      </div>
       <p className="so-leitor" role="status" aria-live="polite">{buscando ? (estado === "carregando" ? "Abrindo os resumos" : resultados.length === 1 ? "1 resultado" : `${resultados.length} resultados`) : ""}</p>
       {mostrar && (
         <ul ref={lista} id={`${id}-lista`} className="pt-resultados" role="listbox" aria-label={buscando ? "Resultados da busca" : "Acessos recentes"}>
