@@ -233,8 +233,8 @@
   },
   {
    "id": "tb-17",
-   "frente": "Duração do tratamento da tuberculose e a principal exceção",
-   "verso": "==6 meses; meníngea, 12 meses== (osteoarticular pode ir a 12, a critério clínico). [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]]",
+   "frente": "Duração do tratamento da tuberculose pelo Tratado e a principal exceção",
+   "verso": "==6 meses; meníngea, 12 meses== (osteoarticular pode ir a 12, a critério clínico). A forma não grave tem alternativa de 4 meses desde 2024. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]] [[Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS, p. 3]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 1",
@@ -292,7 +292,7 @@
   {
    "id": "tb-21",
    "frente": "Sem cicatriz de BCG após 6 meses: revacinar?",
-   "verso": "==Não.== A revacinação não é recomendada. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]]",
+   "verso": "==Não.== A revacinação não é recomendada, salvo dose que possa ter sido inválida. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]] [[Instrução Normativa do Calendário Nacional de Vacinação 2025, MS, p. 1]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 1",
@@ -304,8 +304,8 @@
   },
   {
    "id": "tb-22",
-   "frente": "Quando a BCG é contraindicada?",
-   "verso": "==Imunossuprimido e recém-nascido com menos de 2.000 g.== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]]",
+   "frente": "BCG no imunossuprimido e no recém-nascido com menos de 2.000 g: qual a conduta?",
+   "verso": "==Imunossuprimido: contraindicada. Menos de 2.000 g: adiar até atingir o peso.== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]] [[Instrução Normativa do Calendário Nacional de Vacinação 2025, MS, p. 2]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 1",
@@ -335,8 +335,8 @@
   },
   {
    "id": "tb-24",
-   "frente": "Recém-nascido em profilaxia: o que fazer aos 3 meses?",
-   "verso": "==PT.== Menor que 5 mm: suspender e vacinar. 5 mm ou mais: completar a profilaxia, sem BCG. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]]",
+   "frente": "Recém-nascido em profilaxia com isoniazida: o que fazer aos 3 meses?",
+   "verso": "==PT.== Menor que 5 mm: suspender e vacinar. 5 mm ou mais: mais 3 meses, sem BCG. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]] [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 7]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 1",
@@ -357,7 +357,7 @@
   {
    "id": "tb-25",
    "frente": "Mãe com tuberculose pode amamentar?",
-   "verso": "==Sim==, com máscara comum quando bacilífera; a exceção é a mastite tuberculosa. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]]",
+   "verso": "==Sim==, com máscara comum enquanto a baciloscopia for positiva; a exceção é a mastite tuberculosa. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]] [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 164]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 1",
@@ -464,12 +464,12 @@
   },
   {
    "id": "tb-32",
-   "frente": "Antes de iniciar imunossupressor: PT de quanto já se trata?",
+   "frente": "Criança que vai iniciar imunossupressor, sem contato conhecido: PT de quanto já se trata?",
    "verso": "==5 mm ou mais==, depois de excluir doença ativa. [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 166]]",
    "fonte": {
     "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
     "edicao": "2ª ed. atualizada (2019)",
-    "capitulo": "Diagnóstico na criança, infecção latente, quimioprofilaxia, BCG e amamentação",
+    "capitulo": "Indicações de tratamento da infecção latente",
     "pagina": 166
    },
    "questoes": [
@@ -530,13 +530,52 @@
    "fonte": {
     "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
     "edicao": "2ª ed. atualizada (2019)",
-    "capitulo": "Diagnóstico na criança, infecção latente, quimioprofilaxia, BCG e amamentação",
+    "capitulo": "Diagnóstico das formas extrapulmonares",
     "pagina": 70
    },
    "questoes": [
     "tep-2010-6"
    ],
    "resumo": "tuberculose#derrame-miliar-e-abdome"
+  },
+  {
+   "id": "tb-37",
+   "frente": "Esquema preferido pelo Ministério (2024) no recém-nascido contato de bacilífero, e o que se faz ao fim",
+   "verso": "==Rifampicina por 4 meses, sem PT; BCG ao terminar.== [[Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS, p. 1]]",
+   "fonte": {
+    "livro": "Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento da infecção latente em crianças e recém-nascidos",
+    "pagina": 1
+   },
+   "questoes": [],
+   "resumo": "tuberculose#recem-nascido-exposto-e-amamentacao"
+  },
+  {
+   "id": "tb-38",
+   "frente": "Desde 2024, em que caso a criança pode tratar tuberculose por 4 meses?",
+   "verso": "==Tuberculose sensível não grave, dos 3 meses aos 16 anos.== Meningite e outras formas graves ficam de fora. [[Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS, p. 2]] [[Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS, p. 3]]",
+   "fonte": {
+    "livro": "Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento encurtado em crianças e adolescentes",
+    "pagina": 2
+   },
+   "questoes": [],
+   "resumo": "tuberculose#tratamento-da-doenca"
+  },
+  {
+   "id": "tb-39",
+   "frente": "Quais são os esquemas de 3 meses do Ministério para infecção latente abaixo de 10 anos?",
+   "verso": "==3RH (rifampicina com isoniazida, diário) e 3HP (rifapentina com isoniazida, semanal, a partir de 2 anos).== [[Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS, p. 1]]",
+   "fonte": {
+    "livro": "Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento da infecção latente em crianças e recém-nascidos",
+    "pagina": 1
+   },
+   "questoes": [],
+   "resumo": "tuberculose#contatos-e-infeccao-latente"
   }
  ]
 }
