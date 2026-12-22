@@ -68,3 +68,36 @@ test("não substitui o conteúdo local quando uma gravação antiga está danifi
   expect(mesclarEstudo(validarEstudo(dados))).toBe(false);
   expect(salvar).not.toHaveBeenCalled();
 });
+
+const leitura={bloco:"b4",fracao:0.35,progresso:41,em:123};
+const atual={...marca,id:crypto.randomUUID(),marcador:true,favorita:false,criadaEm:130};
+test("leva o progresso por bloco, grifos atuais e filtro de quantidade livre com comentário",()=>{
+  const nova={...dados,grifos:{vacinas:[marca,atual]},leituras:{
+    vacinas:{...leitura,bloco:"",progresso:100,concluidoEm:115},anemias:leitura
+  },filtros:[{nome:"Treino",f:{...padrao,comentario:true,limite:17}}]};
+  expect(mesclarEstudo(validarEstudo(nova))).toBe(true);
+  expect(exportarEstudo()).toEqual(nova);
+  const antes=salvar.mock.calls.length;
+  expect(mesclarEstudo(validarEstudo(nova))).toBe(true);
+  expect(salvar.mock.calls).toHaveLength(antes);
+});
+test("uma posição antiga também tem prioridade sobre o progresso importado",()=>{
+  conteudo.set("ped:leitor:v1:vacinas:pos",JSON.stringify("b8"));
+  conteudo.set("ped:livros:leituras",JSON.stringify({anemias:leitura}));
+  expect(mesclarEstudo(validarEstudo({...dados,posicoes:{vacinas:"b1",anemias:"b1"},
+    leituras:{vacinas:leitura,anemias:{...leitura,bloco:"b1"}}}))).toBe(true);
+  expect(exportarEstudo().posicoes).toEqual({vacinas:"b8"});
+  expect(exportarEstudo().leituras).toEqual({anemias:leitura});
+});
+test("rejeita posições, datas, identificadores e campos não previstos",()=>{
+  for(const l of [{fracao:-1},{fracao:1.1},{progresso:101},{bloco:"../a"},{em:"hoje"},{concluidoEm:-1},{texto:"privado"}]){
+    expect(()=>validarEstudo({...dados,leituras:{vacinas:{...leitura,...l}}})).toThrow();
+  }
+  for(const m of [{id:"texto"},{favorita:1},{marcador:"sim"},{criadaEm:Infinity}]){
+    expect(()=>validarEstudo({...dados,grifos:{vacinas:[{...atual,...m}]}})).toThrow();
+  }
+  for(const f of [{comentario:1},{limite:1.5},{limite:Number.MAX_VALUE}]){
+    expect(()=>validarEstudo({...dados,filtros:[{nome:"Teste",f:{...padrao,...f}}]})).toThrow();
+  }
+  expect(salvar).not.toHaveBeenCalled();
+});

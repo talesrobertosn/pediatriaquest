@@ -1,3 +1,4 @@
+import type {Leitura} from "../biblioteca/dados";
 import {cores,type Marca} from "../biblioteca/leitor/texto";
 import {CONTEXTO} from "../biblioteca/leitor/ancoras";
 import {chaveLocal,estados,ordens,tipos,type Salvo} from "./filtros/motor";
@@ -9,6 +10,7 @@ type Estudo={
   ultimo:{id:string;titulo:string}|null;
   grifos:Record<string,Marca[]>;
   posicoes:Record<string,string>;
+  leituras?:Record<string,Leitura>;
   filtros:Salvo[];
 };
 const livros="ped:livros:";
@@ -46,9 +48,38 @@ function unicos<T>(lista:T[],chave:(v:T)=>string){
     return true;
   });
 }
+function instante(v:unknown):asserts v is number{
+  exigir(typeof v==="number"&&Number.isSafeInteger(v)&&v>=0&&v<=8640000000000000);
+}
+function validarLeituras(v:unknown){
+  if(v===undefined)return;
+  objeto(v);
+  const itens:Record<string,Leitura>={};
+  exigir(Object.keys(v).length<=10000);
+  for(const [livro,l] of Object.entries(v)){
+    id(livro);
+    objeto(l,["bloco","fracao","progresso","em","concluidoEm"]);
+    texto(l.bloco,7,true);exigir(l.bloco===""||bloco.test(l.bloco));
+    exigir(typeof l.fracao==="number"&&l.fracao>=0&&l.fracao<=1);
+    exigir(typeof l.progresso==="number"&&Number.isInteger(l.progresso)&&l.progresso>=0&&l.progresso<=100);
+    instante(l.em);
+    if(l.concluidoEm!==undefined)instante(l.concluidoEm);
+    itens[livro]={bloco:l.bloco,fracao:l.fracao,progresso:l.progresso,em:l.em};
+    if(l.concluidoEm!==undefined)itens[livro].concluidoEm=l.concluidoEm;
+  }
+  return itens;
+}
 function marca(v:unknown,livro:string):Marca{
-  objeto(v,["id","ancora","cor","nota"]);
-  texto(v.id,16);exigir(/^[1-9]\d{0,15}$/.test(v.id)&&Number.isSafeInteger(Number(v.id)));
+  objeto(v,["id","ancora","cor","nota","favorita","marcador","criadaEm"]);
+  texto(v.id,36);
+  const antigo=/^[1-9]\d{0,15}$/.test(v.id)&&Number.isSafeInteger(Number(v.id));
+  exigir(antigo||/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(v.id));
+  const extras:Partial<Marca>={};
+  for(const campo of ["favorita","marcador"] as const){
+    const valor=v[campo];
+    if(valor!==undefined){exigir(typeof valor==="boolean");extras[campo]=valor}
+  }
+  if(v.criadaEm!==undefined){instante(v.criadaEm);extras.criadaEm=v.criadaEm}
   texto(v.cor,16);exigir(cores.includes(v.cor));
   texto(v.nota,200000,true);
   const a=v.ancora;
@@ -69,19 +100,20 @@ function marca(v:unknown,livro:string):Marca{
     exigir(typeof fim==="number"&&Number.isSafeInteger(fim)&&fim<=1000000&&fim-inicio===t.exato.length);
     return {bloco:t.bloco,inicio,fim,exato:t.exato};
   });
-  return {id:v.id,cor:v.cor,nota:v.nota,ancora:{capitulo:livro,versao:1,trechos,prefixo:a.prefixo,sufixo:a.sufixo}};
+  return {...extras,id:v.id,cor:v.cor,nota:v.nota,ancora:{capitulo:livro,versao:1,trechos,prefixo:a.prefixo,sufixo:a.sufixo}};
 }
 function filtro(v:unknown):Salvo{
   objeto(v,["nome","f"]);texto(v.nome,40);
   const f=v.f;
-  objeto(f,["tipo","estado","ordem","modo","provas","temas","busca","imagem","chave","limite","dificuldade"]);
+  objeto(f,["tipo","estado","ordem","modo","provas","temas","busca","imagem","chave","limite","dificuldade","comentario"]);
   for(const [k,opcoes] of [["tipo",tipos],["estado",estados],["ordem",ordens]] as const){
     const valor=f[k];exigir(typeof valor==="string"&&Object.hasOwn(opcoes,valor));
   }
   exigir(f.modo==="treino"||f.modo==="simulado");
   exigir(f.dificuldade===undefined||["","baixa","media","alta"].includes(String(f.dificuldade))&&typeof f.dificuldade==="string");
   exigir(typeof f.imagem==="boolean"&&typeof f.chave==="boolean");
-  exigir(typeof f.limite==="number"&&[0,5,10,20,30,50,100].includes(f.limite));
+  exigir(f.comentario===undefined||typeof f.comentario==="boolean");
+  exigir(typeof f.limite==="number"&&Number.isSafeInteger(f.limite)&&f.limite>=0);
   texto(f.busca,10000,true);
   lista(f.temas,10000);
   const temas=f.temas.map(t=>{texto(t,500);return t});
@@ -91,7 +123,7 @@ function filtro(v:unknown):Salvo{
 // O arquivo leva apenas os trechos selecionados e o contexto curto necessário
 // para reencontrá-los, sem o corpo dos resumos nem chaves livres do navegador.
 export function validarEstudo(bruto:unknown):Estudo{
-  objeto(bruto,["versao","favoritos","lidos","ultimo","grifos","posicoes","filtros"]);
+  objeto(bruto,["versao","favoritos","lidos","ultimo","grifos","posicoes","filtros","leituras"]);
   exigir(bruto.versao===1);
   let ultimo:Estudo["ultimo"]=null;
   if(bruto.ultimo!==null){
@@ -110,7 +142,8 @@ export function validarEstudo(bruto:unknown):Estudo{
     posicoes[livro]=pos;
   }
   lista(bruto.filtros,12);
-  return {versao:1,ultimo,favoritos:ids(bruto.favoritos),lidos:ids(bruto.lidos),grifos,posicoes,
+  const leituras=validarLeituras(bruto.leituras);
+  return {versao:1,...(leituras?{leituras}:{}),ultimo,favoritos:ids(bruto.favoritos),lidos:ids(bruto.lidos),grifos,posicoes,
     filtros:unicos(bruto.filtros.map(filtro),s=>s.nome)};
 }
 
@@ -130,7 +163,7 @@ export function exportarEstudo():Estudo{
     (pos?posicoes:grifos)[livro]=ler(chave,null);
   }
   return validarEstudo({versao:1,favoritos:ler(livros+"favoritos",[]),lidos:ler(livros+"lidos",[]),
-    ultimo:ler(livros+"ultimo",null),grifos,posicoes,filtros:ler(chaveLocal,[])});
+    ultimo:ler(livros+"ultimo",null),leituras:ler(livros+"leituras",undefined),grifos,posicoes,filtros:ler(chaveLocal,[])});
 }
 
 export function mesclarEstudo(validado:ReturnType<typeof validarEstudo>):boolean{
@@ -147,8 +180,16 @@ export function mesclarEstudo(validado:ReturnType<typeof validarEstudo>):boolean
       if(novo[campo].length)gravar(livros+campo,[...new Set([...local[campo],...novo[campo]])]);
     }
     if(!local.ultimo&&novo.ultimo)gravar(livros+"ultimo",novo.ultimo);
+    // O leitor consulta o progresso detalhado antes de tentar a posição antiga.
+    // Preservar os dois juntos evita que um arquivo altere uma retomada local.
+    const temPosicao=(livro:string)=>local.posicoes[livro]||local.leituras?.[livro];
+    const leituras={...local.leituras};
+    for(const [livro,l] of Object.entries(novo.leituras??{})){
+      if(!temPosicao(livro))leituras[livro]=l;
+    }
+    if(Object.keys(leituras).length)gravar(livros+"leituras",leituras);
     for(const [livro,pos] of Object.entries(novo.posicoes)){
-      if(!local.posicoes[livro])gravar(leitor+livro+":pos",pos);
+      if(!temPosicao(livro))gravar(leitor+livro+":pos",pos);
     }
     for(const [livro,marcas] of Object.entries(novo.grifos)){
       if(marcas.length)gravar(leitor+livro,unicos([...(local.grifos[livro]??[]),...marcas],m=>m.id));
