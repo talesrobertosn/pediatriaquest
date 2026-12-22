@@ -15,7 +15,7 @@ describe("registro", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const f of ferramentas) {
       expect(f.revisao).toBe("pendente");
-      expect(f.origem.pasta.startsWith("terceiros/")).toBe(true);
+      expect(f.origem.pasta).toMatch(/^(terceiros\/|nucleo$)/);
     }
   });
 

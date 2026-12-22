@@ -1,5 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import type { Entrada, Ferramenta, Valores } from "../../nucleo/registro";
+import type { Secao } from "../../nucleo/tipos";
+import { visiveis } from "../../nucleo/validar";
 import { Personagem } from "./Personagem";
 
 const lerNumero = (bruto: string): number | undefined => {
@@ -69,15 +71,40 @@ const Campo = ({ entrada, valor, erro, mudar }: { entrada: Entrada; valor: Valor
   );
 };
 
+/** Conteúdo longo do resultado: etapas, doses por droga e notas com a fonte. */
+const Secoes = ({ secoes }: { secoes: Secao[] }) => (
+  <section className="calc-secoes" aria-label="Detalhes do resultado">
+    {secoes.map((s) => (
+      <div className="calc-secao" key={s.titulo}>
+        <h2>{s.titulo}</h2>
+        {s.texto && <p>{s.texto}</p>}
+        {s.lista && <ul>{s.lista.map((t) => <li key={t}>{t}</li>)}</ul>}
+        {s.itens?.map((i) => (
+          <article className="calc-item" key={i.nome}>
+            <h3>{i.nome}</h3>
+            <p className="calc-dose">{i.valor ? <strong>{i.valor}</strong> : "Dose não calculada"}{i.volume && <span>{i.volume}</span>}</p>
+            {i.notas.length > 0 && <ul>{i.notas.map((t) => <li key={t}>{t}</li>)}</ul>}
+            {i.alertas.map((t) => <p className="calc-alerta" key={t}>{t}</p>)}
+            <p className="calc-fonte">Fonte: {i.fonte}</p>
+            {i.outras.length > 0 && <details><summary>Indicações e outras fontes</summary><ul>{i.outras.map((t) => <li key={t}>{t}</li>)}</ul></details>}
+          </article>
+        ))}
+        {s.fonte && <p className="calc-fonte">Fonte: {s.fonte}</p>}
+      </div>
+    ))}
+  </section>
+);
+
 export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta }) => {
   const [valores, setValores] = useState<Valores>({});
   const [versao, reiniciar] = useState(0);
   const painel = useRef<HTMLElement>(null);
   const resultado = useMemo(() => ferramenta.calcular(valores), [ferramenta, valores]);
-  const faltam = ferramenta.entradas.filter((e) => !e.opcional && valores[e.id] === undefined).length;
+  const entradas = visiveis(ferramenta.entradas, valores);
+  const faltam = entradas.filter((e) => !e.opcional && valores[e.id] === undefined).length;
 
-  const proximo = ferramenta.entradas.find(e => valores[e.id]!==undefined && resultado.erros[e.id]) ??
-    ferramenta.entradas.find(e=>!e.opcional && valores[e.id]===undefined);
+  const proximo = entradas.find(e => valores[e.id]!==undefined && resultado.erros[e.id]) ??
+    entradas.find(e=>!e.opcional && valores[e.id]===undefined);
   function localizar(){
     const campo = proximo && !resultado.ok ? document.getElementById("campo-"+proximo.id) : painel.current;
     const destino = campo?.querySelector<HTMLElement>("button,input") ?? campo;
@@ -96,7 +123,7 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
         <button type="button" onClick={localizar}>{resultado.ok?"Ver resultado":proximo?"Próximo campo":"Ver aviso"}{!resultado.ok && faltam>0?" · "+faltam+" pendente"+(faltam>1?"s":""):""}</button>
       </div>
       <form key={versao} onSubmit={(e) => e.preventDefault()} noValidate>
-        {ferramenta.entradas.map((e) => (
+        {entradas.map((e) => (
           <Campo
             key={e.id}
             entrada={e}
@@ -117,6 +144,7 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
               </div>
             ))}
             </div></div>
+            {resultado.alertas?.map((alerta) => <p className="calc-alerta" key={alerta}>{alerta}</p>)}
             {resultado.interpretacao && <p className="interpretacao">{resultado.interpretacao}</p>}
             <p className="calc-cuidado">{ferramenta.cuidado}</p>
             {resultado.avisos.filter((aviso) => aviso !== ferramenta.cuidado).map((aviso) => <p key={aviso}>{aviso}</p>)}
@@ -132,6 +160,7 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
           <p>Corrija os campos marcados.</p>
         )}
       </section>
+      {resultado.ok && resultado.secoes && <Secoes secoes={resultado.secoes} />}
     </div>
   );
 };

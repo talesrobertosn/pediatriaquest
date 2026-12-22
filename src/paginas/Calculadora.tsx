@@ -24,6 +24,7 @@ export const Calculadora = ({ id }: { id: string }) => {
       <div className="calc-titulo"><Objeto id={id}/><h1>{f.nome}</h1></div>
       <p className="publico">{f.publico}</p>
       <p className="calc-desc">{f.descricao}</p>
+      {f.fonteExterna && <p className="calc-alerta">Esta tabela não está nos livros da biblioteca; fonte: <a href={f.fonteExterna.url} target="_blank" rel="noopener noreferrer">{f.fonteExterna.texto} <span>(abre em nova aba)</span></a>.</p>}
       <button type="button" className="botao" onClick={()=>{
         document.getElementById("fonte-calculo")?.focus();
       }}>Consultar fonte</button>
@@ -46,7 +47,9 @@ export const Calculadora = ({ id }: { id: string }) => {
         </li>)}</ul> : <p>Fonte a confirmar.</p>}
         {f.revisao!=="aprovada" && <p><strong>Aguardando revisão da pediatra.</strong> {ficha && <><br/>Fonte a confirmar<br/>{ficha.pendencia}</>}</p>}
         <p className="origem">
-          Motor de cálculo: {f.origem.projeto}, licença {f.origem.licenca} (<a href="#/creditos">créditos</a>).
+          {f.origem.pasta.startsWith("terceiros/")
+            ? <>Motor de cálculo: {f.origem.projeto}, licença {f.origem.licenca} (<a href="#/creditos">créditos</a>).</>
+            : <>Motor de cálculo: próprio do Ped Questões, com testes automáticos.</>}{" "}
           Revisão clínica: {f.revisao === "aprovada" ? "aprovada" : "pendente"}.
         </p>
       </section>
