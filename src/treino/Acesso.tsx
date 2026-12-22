@@ -19,11 +19,12 @@ const mensagens:Record<string,string>={
   over_request_rate_limit:"Muitas tentativas. Aguarde alguns minutos e tente de novo."
 };
 
-export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean}){
+export function Acesso({cliente,google,inicial="entrar"}:{cliente:SupabaseClient;google:boolean;inicial?:"entrar"|"criar"}){
   const id=useId();
   const [visitante]=useState(treinoVisitante);
-  const [modo,mudar]=useState<Modo>("entrar");
+  const [modo,mudar]=useState<Modo>(inicial);
   const [email,editar]=useState("");
+  const [nome,chamar]=useState("");
   const [senha,definir]=useState("");
   const [repetida,repetir]=useState("");
   const [visivel,mostrar]=useState(false);
@@ -58,7 +59,7 @@ export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean})
         :link
           ?await auth.signInWithOtp({email:endereco,options:{emailRedirectTo:redirectTo,shouldCreateUser:false}})
           :criar
-            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo}})
+            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{nome:nome.replace(/\s+/g," ").trim()}}})
             :await auth.signInWithPassword({email:endereco,password:senha});
       if(resultado.error){
         const {code,status}=resultado.error;
@@ -92,6 +93,9 @@ export function Acesso({cliente,google}:{cliente:SupabaseClient;google:boolean})
     {link&&<p>Entre sem senha com o e-mail da sua conta. Abra o link neste mesmo navegador.</p>}
     {criar&&<p>Para confirmar seu cadastro, abra o e-mail neste mesmo navegador.</p>}
     <form onSubmit={submeter} aria-busy={ocupado}>
+      {criar&&<><label htmlFor={id+"-nome"}>Seu nome</label>
+        <input id={id+"-nome"} name="name" type="text" required minLength={2} maxLength={60} pattern=".*\S.*\S.*" title="Escreva pelo menos duas letras"
+          autoComplete="name" disabled={ocupado} value={nome} onChange={e=>chamar(e.target.value)}/></>}
       <label htmlFor={id+"-email"}>E-mail</label>
       <input id={id+"-email"} name="email" type="email" required autoComplete="username" autoCapitalize="none"
         spellCheck={false} disabled={ocupado} value={email} onChange={e=>editar(e.target.value)}/>

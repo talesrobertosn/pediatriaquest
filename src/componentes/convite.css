@@ -1,0 +1,14 @@
+/* Convite para entrar: a página inteira (ExigeConta) e a janela sobre a questão (PortaoConta). */
+.convite-conta { display: grid; justify-items: center; gap: 14px; max-width: 36rem; margin: 28px auto; padding: clamp(20px, 4vw, 36px); text-align: center;
+  background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: 26px; box-shadow: var(--sombra-2); }
+.convite-conta img { width: 150px; height: auto; }
+.convite-conta h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.12; text-wrap: balance; }
+.convite-conta p { margin: 0; max-width: 46ch; color: var(--ped-texto-2); text-wrap: pretty; }
+.convite-conta ul { list-style: none; display: grid; gap: 10px; margin: 4px 0 8px; padding: 0; text-align: left; }
+.convite-conta li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
+.convite-conta li svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--ped-marca-forte); }
+.convite-acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.convite-acoes .botao { min-height: 46px; justify-content: center; }
+.convite-saida { color: var(--ped-marca-forte); font-weight: 600; }
+.ped-janela .convite-acoes { justify-content: flex-start; margin-top: 18px; }
+@media (max-width: 30rem) { .convite-acoes { display: grid; width: 100%; } .convite-conta { margin: 10px auto; } }
