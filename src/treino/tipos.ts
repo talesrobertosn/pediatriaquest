@@ -2,7 +2,7 @@ export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discur
 export type Questao = {
   id:string; // prova.id + ":" + numero
   prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null;
-  imagem?:string; letras?:string; pagina?:number; destaque?:string;
+  imagem?:string; tamanhoImagem?:[number,number]; letras?:string; pagina?:number; destaque?:string;
   area:string; tema:string; subtema:string; comentario?:string; conceito?:string; alerta?:string; correta?:string; incorretas?:Record<string,string>;
   referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number})[]; porAlternativa?:Record<string,string>;
 };

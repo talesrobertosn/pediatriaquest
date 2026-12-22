@@ -23,8 +23,12 @@
 .ped-sessao .ped-enunciado,.ped-sessao .ped-comentario p{white-space:pre-line;line-height:1.65}
 .ped-sessao mark{background:#ffe292;color:#372332}
 .ped-sessao .ped-grifo{min-height:42px;margin-top:-10px}
-.ped-sessao .ped-figura{display:grid;justify-items:center;width:fit-content;max-width:100%;padding:6px;color:var(--ped-marca-forte)}
-.ped-sessao .ped-figura img{max-height:48vh;max-width:100%;object-fit:contain}
+.ped-sessao .ped-figura{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;min-height:110px;position:relative;background:var(--ped-cartao-2);border-radius:13px;margin-bottom:36px}
+.ped-sessao .ped-figura-abrir{width:100%;height:100%;padding:0;position:relative;min-height:0}
+.ped-sessao .ped-figura img{display:block;max-height:48vh;max-width:100%;height:auto;object-fit:contain}
+.ped-sessao .ped-figura-abrir span{display:flex;align-items:center;gap:4px;position:absolute;right:0;top:100%;padding:4px 8px;border-radius:10px;background:var(--ped-cartao);color:var(--ped-marca-forte)}
+.ped-sessao .ped-figura [role=status]{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:var(--ped-cartao-2);border-radius:13px}
+.ped-sessao .ped-figura-falha{display:grid;place-content:center;gap:6px;text-align:center;padding:6px}
 .ped-sessao .ped-aviso,.ped-sessao .ped-correcao{font-size:.95em;padding:14px 18px;border-radius:14px;background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
 .ped-sessao .ped-opcoes{display:grid;gap:10px}
 .ped-sessao .ped-opcao{display:flex;align-items:stretch;background:var(--ped-cartao);border:2px solid var(--ped-traco);border-radius:16px}
