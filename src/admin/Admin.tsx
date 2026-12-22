@@ -6,6 +6,7 @@ import "./painel.css";
 declare const __CONTA_PED__: ReturnType<typeof configurarConta>;
 import {numero,texto,valido,type Indicadores} from "./indicadores";
 import {Avisos} from "./EditorAviso";
+import {Simulados} from "./Simulados";
 import {Acervo} from "./Acervo";
 import gigi from "../arte/turma/caderno-gigi.webp";
 type Estado = "carregando" | "restrito" | "indisponivel" | Indicadores;
@@ -51,6 +52,7 @@ const partes=[
   {id:"comando",nome:"Agora",descricao:"Visão geral do Ped Questões",busca:"administração painel"},
   {id:"usuarios",nome:"Pessoas",descricao:"Cadastros, acessos e cópias na nuvem",busca:"usuários backup contas"},
   {id:"questoes",nome:"Questões",descricao:"Catálogo de provas e cobertura da correção",busca:"conteúdo estudo TEP discursivas gabaritos"},
+  {id:"simulados",nome:"Simulados",descricao:"Montar simulado do TEP",busca:"sorteio edição mensal prova temas"},
   {id:"aviso",nome:"Avisos",descricao:"Preparar aviso de topo",busca:"comunicação mensagem faixa novidade"}
 ];
 const link=(id:string)=>id==="comando"?"#/admin":"#/admin/"+id;
@@ -90,7 +92,7 @@ function Painel({dados:d,atualizar}:{dados:Indicadores;atualizar:()=>void}){
       <nav aria-label="Administração">{partes.map(p=><a key={p.id} href={link(p.id)} aria-current={p===atual?"page":undefined}>{p.nome}</a>)}</nav>
       <div>
         <div className="pa-linha"><h2>{atual.descricao}</h2>{atual.id!=="aviso"&&<button className="botao" onClick={atualizar}>Atualizar</button>}</div>
-        {atual.id==="aviso"?<Avisos/>:atual.id==="questoes"?<Acervo/>:<>
+        {atual.id==="simulados"?<Simulados/>:atual.id==="aviso"?<Avisos/>:atual.id==="questoes"?<Acervo/>:<>
           <p>Atualizado em {new Date(d.atualizado).toLocaleString("pt-BR")}</p>
           {atual.id==="comando"?<>
             <div className="pa-cards">{itens.map(([titulo,valor,nota])=><article key={titulo}>
