@@ -53,11 +53,11 @@ function mesmaSequencia(itens:Tentativa[],unidos:Tentativa[]){
 }
 
 // A versão impede sobrescrever uma cópia manual ou uma atualização de outra aba.
-export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()=>boolean){
+export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()=>boolean,sinal=new AbortController().signal){
   const chave=chaveDados;
   for(let tentativa=0;tentativa<3 && ativa() && chaveDados===chave;tentativa++){
-    const {data,error}=await cliente.from(tabela).select("versao,dados").eq("usuario",usuario).maybeSingle();
-    if(error)throw error;
+    const {data,error}=await cliente.from(tabela).select("versao,dados").eq("usuario",usuario).abortSignal(sinal).maybeSingle();
+    if(sinal.aborted||error)throw error??Error("Conexão interrompida");
     if(!ativa() || chaveDados!==chave)return;
     const remoto=data?.dados ?? {...vazio,aplicativo:"Ped Questões",versao:1};
     if(remoto.aplicativo!=="Ped Questões" || remoto.versao!==1 || !Array.isArray(remoto.historico))
@@ -76,7 +76,8 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
     const operacao=data
       ?cliente.from(tabela).update(valores).eq("usuario",usuario).eq("versao",data.versao)
       :cliente.from(tabela).insert({usuario,...valores});
-    const retorno=await operacao.select("versao").maybeSingle();
+    const retorno=await operacao.select("versao").abortSignal(sinal).maybeSingle();
+    if(sinal.aborted)throw Error("Confirmação pendente");
     if(retorno.error && retorno.error.code!=="23505")throw retorno.error;
     if(retorno.data?.versao===valores.versao){
       if(ativa() && chaveDados===chave)confirmarHistorico(usuario,historico);
@@ -90,28 +91,43 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
   status:(texto:string)=>void, expirar:()=>void){
   let ativo=true, ocupado=false, pendente=true, registrar=true;
   let temporizador=0, alterouDurante=false;
+  let pedido:AbortController|undefined;
   const ativa=()=>ativo && !completa();
+  const aviso="Sincronização pendente. Mantenha o histórico neste aparelho até reconectar.";
+  function desconectar(){
+    pendente=true;
+    window.clearTimeout(temporizador);
+    pedido?.abort();
+    if(ativo)status(aviso);
+  }
   async function verificar(){
     if(!ativo || ocupado)return;
+    if(navigator.onLine===false){desconectar();return}
     ocupado=true;
+    // Se a resposta do servidor se perder, a próxima consulta confere a versão
+    // gravada antes de decidir se ainda precisa enviar alguma tentativa.
+    const controle=pedido=new AbortController();
+    const prazo=window.setTimeout(()=>controle.abort(),18000);
     alterouDurante=false;
     try {
-      const {data,error}=await cliente.rpc("ped_sessao_atual",{registrar});
+      const {data,error}=await cliente.rpc("ped_sessao_atual",{registrar}).abortSignal(controle.signal);
       if(!ativo)return;
-      if(error || typeof data!=="boolean")throw Error();
+      if(controle.signal.aborted||error || typeof data!=="boolean")throw Error();
       if(!data){expirar();return}
       registrar=false;
       if(pendente && ativa()){
         pendente=false;
-        await sincronizar(cliente,usuario,ativa);
-        if(ativo && !pendente)status("Desempenho sincronizado com a conta.");
+        await sincronizar(cliente,usuario,ativa,controle.signal);
+        if(ativa() && !pendente)status("Desempenho sincronizado com a conta.");
       }
     }catch{
       pendente=true;
-      if(ativo)status("Sincronização pendente. Mantenha o histórico neste aparelho até reconectar.");
+      if(ativo)status(aviso);
     }finally{
+      window.clearTimeout(prazo);
+      pedido=undefined;
       ocupado=false;
-      if(ativo){
+      if(ativo&&navigator.onLine){
         window.clearTimeout(temporizador);
         temporizador=window.setTimeout(verificar,alterouDurante?100:pendente&&!registrar&&!completa()?5000:20000);
       }
@@ -134,15 +150,18 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
   }
   window.addEventListener("ped:alteracao",alteracao);
   window.addEventListener("ped:conferir-conta",retomar);
+  window.addEventListener("offline",desconectar);
   window.addEventListener("online",retomar);
   window.addEventListener("focus",retomar);
   document.addEventListener("visibilitychange",retomar);
   temporizador=window.setTimeout(verificar,0);
   return ()=>{
     ativo=false;
+    pedido?.abort();
     window.clearTimeout(temporizador);
     window.removeEventListener("ped:alteracao",alteracao);
     window.removeEventListener("ped:conferir-conta",retomar);
+    window.removeEventListener("offline",desconectar);
     window.removeEventListener("online",retomar);
     window.removeEventListener("focus",retomar);
     document.removeEventListener("visibilitychange",retomar);
