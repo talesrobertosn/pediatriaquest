@@ -1,4 +1,3 @@
-import selo from "../../arte/cronograma/mini-simulado.webp";
 import {useMemo,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,CalendarDays} from "lucide-react";
 import {diaCivil,chaveCivil,diaDaSemana,somarDias} from "../../util/dia";
@@ -7,6 +6,7 @@ import type {Plano} from "../ritmo";
 import type {Questao} from "../tipos";
 import {SEM3,assuntosDe,corDoTema,curta,longa,minutosDe,plural,resumosDoDia,temasDoDia,tempo,tinta,type Resumo} from "./apoio";
 import {ListaResumos} from "./Resumos";
+import selo from "../../arte/cronograma/mini-simulado.webp";
 
 type Estado="fora"|"folga"|"feito"|"vazio"|"plano"|"final"|"dia";
 type Celula={chave:string;outro:boolean;hoje:boolean;passado:boolean;plano:Roteiro["dias"][number]|null;feito:DiaFeito|null;estado:Estado;mini:boolean};
@@ -83,7 +83,7 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,vistaSalva
           return <li key={c.chave} className={c.outro?"cg-dia--outro":""}><button type="button" className={`cg-dia cg-dia--${c.estado}${c.hoje?" cg-dia--hoje":""}`}
             aria-pressed={sel.chave===c.chave} disabled={c.estado==="fora"} onClick={()=>escolher(c.chave)}
             aria-label={`${longa(c.chave)}: ${texto(c)||"sem tarefa"}${topo&&c.estado!=="folga"?", "+topo.nome:""}${c.mini?", dia de mini-simulado":""}`}>
-            <span className="cg-dia__n"><span><b className="cg-dia__sem">{SEM3[diaDaSemana(c.chave)]} </b>{+c.chave.slice(8)}{c.hoje && <em> hoje</em>}</span>{c.mini && <img src={selo} width={16} height={16} alt=""/>}</span>
+            <span className="cg-dia__n"><span><b className="cg-dia__sem">{SEM3[diaDaSemana(c.chave)]} </b>{+c.chave.slice(8)}{c.hoje && <em> hoje</em>}</span>{c.mini && <img className="cg-selo-mini" src={selo} alt="" width={22} height={22} loading="lazy" decoding="async" draggable={false}/>}</span>
             {lista.length>0 && c.estado!=="folga" && <span className="cg-dia__area">{lista.slice(0,naSemana?4:3).map(i=><span key={i.nome} style={tinta(i.nome)}>{naSemana && <b>{i.n} </b>}{i.nome}
               {naSemana && !c.passado && c.plano && <small>{assuntosDe([...c.plano.revisar,...c.plano.novas],porId,i.nome,2).join(" · ")}</small>}</span>)}
               {lista.length>(naSemana?4:3) && <small>+{lista.length-(naSemana?4:3)} {lista.length-(naSemana?4:3)===1?"tema":"temas"}</small>}
@@ -94,7 +94,7 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,vistaSalva
         })}
       </ol>
       <p className="cg-legenda"><span className="cg-legenda--feito">feito</span><span className="cg-legenda--hoje">hoje</span><span className="cg-legenda--folga">folga</span>
-        {plano.retaFinal>0 && prova && <span className="cg-legenda--reta">reta final</span>}<span><img src={selo} width={16} height={16} alt=""/> mini-simulado</span><span>a faixa colorida mostra os temas do dia</span></p>
+        {plano.retaFinal>0 && prova && <span className="cg-legenda--reta">reta final</span>}<span><img className="cg-selo-mini" src={selo} alt="" width={18} height={18} loading="lazy" decoding="async" draggable={false}/> mini-simulado</span><span>a faixa colorida mostra os temas do dia</span></p>
     </section>
 
     {/* Na semana, hoje já está inteiro na caixa "Hoje": o detalhe só abre para outro dia. */}

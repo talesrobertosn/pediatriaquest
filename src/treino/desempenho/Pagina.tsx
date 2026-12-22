@@ -21,10 +21,9 @@ import { Evolucao } from "./Evolucao";
 import { Assuntos, type Resumo } from "./Assuntos";
 import { ErrosComCerteza, ResumosIndicados, Retencao, type ResumoIndicado } from "./Retencao";
 import { Calendario } from "./Calendario";
-import turma from "../../arte/turma/telescopio-turma.webp";
-import estrela from "../../arte/turma/estrela-pepe.webp";
 import cenaDia from "../../arte/casa/desempenho-mesa-dia.webp";
 import cenaNoite from "../../arte/casa/desempenho-mesa-noite.webp";
+import telescopio from "../../arte/turma/telescopio-turma.webp";
 import "./pagina.css";
 
 /*
@@ -128,9 +127,9 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
 
   const hojeCartao = (
     <aside className="dp-hoje" aria-labelledby="dp-hoje-titulo">
-      {vazio ? <img alt="" className="personagem dp-turma" src={turma} width={176} height={132}/>
-        : streak.metaHojeAtingida ? <img alt="" className="personagem" src={estrela} width={132} height={132}/>
-        : <Personagem quem={fila.length ? "gigi" : "tata"} movimento={fila.length ? "pensando" : "aceno"} tamanho={132} />}
+      {vazio
+        ? <img className="dp-hoje__turma" src={telescopio} alt="" width={280} height={210} decoding="async" draggable={false} />
+        : <Personagem quem={streak.metaHojeAtingida ? "pepe" : fila.length ? "gigi" : "tata"} movimento={streak.metaHojeAtingida ? "festa" : fila.length ? "pensando" : "aceno"} tamanho={132} />}
       <p className="dp-rotulo"><Flame size={14} /> Hoje</p>
       <h2 id="dp-hoje-titulo">{vazio ? "Vamos começar?" : streak.metaHojeAtingida ? "Meta de hoje alcançada" : fila.length ? `${plural(fila.length, "revisão", "revisões")} para hoje` : "Seu treino de hoje"}</h2>
       <p>{vazio ? "Responda a primeira questão e esta página começa a contar a sua história de estudo."
@@ -266,7 +265,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         <Secao id="agora" rotulo="O que fazer agora" Icone={Compass} titulo="Sua próxima sessão" texto="Do que mais rende para o que mantém.">
           <div className="dp-agora">
             <figure className="dp-agora__arte" aria-hidden="true">
-              <img src={escuro ? cenaNoite : cenaDia} alt="" loading="lazy" decoding="async" draggable={false} />
+              <img src={escuro ? cenaNoite : cenaDia} alt="" width={760} height={760} loading="lazy" decoding="async" draggable={false} />
             </figure>
             <ol className="dp-passos">
               {(() => {
