@@ -1,3 +1,4 @@
+import {combinarNotas} from "./notasCopia";
 import type {Leitura} from "../biblioteca/dados";
 import {cores,type Marca} from "../biblioteca/leitor/texto";
 import {CONTEXTO} from "../biblioteca/leitor/ancoras";
@@ -84,7 +85,7 @@ function marca(v:unknown,livro:string):Marca{
   texto(v.nota,200000,true);
   const a=v.ancora;
   objeto(a,["capitulo","versao","trechos","prefixo","sufixo"]);
-  exigir(a.capitulo===livro&&a.versao===1);
+  exigir(a.capitulo===livro&&typeof a.versao==="number"&&Number.isSafeInteger(a.versao)&&a.versao>=1);
   texto(a.prefixo,CONTEXTO,true);
   texto(a.sufixo,CONTEXTO,true);
   lista(a.trechos,2000);exigir(a.trechos.length>0);
@@ -100,7 +101,7 @@ function marca(v:unknown,livro:string):Marca{
     exigir(typeof fim==="number"&&Number.isSafeInteger(fim)&&fim<=1000000&&fim-inicio===t.exato.length);
     return {bloco:t.bloco,inicio,fim,exato:t.exato};
   });
-  return {...extras,id:v.id,cor:v.cor,nota:v.nota,ancora:{capitulo:livro,versao:1,trechos,prefixo:a.prefixo,sufixo:a.sufixo}};
+  return {...extras,id:v.id,cor:v.cor,nota:v.nota,ancora:{capitulo:livro,versao:a.versao,trechos,prefixo:a.prefixo,sufixo:a.sufixo}};
 }
 function filtro(v:unknown):Salvo{
   objeto(v,["nome","f"]);texto(v.nome,40);
@@ -135,7 +136,9 @@ export function validarEstudo(bruto:unknown):Estudo{
   const grifos:Estudo["grifos"]={},posicoes:Estudo["posicoes"]={};
   for(const [livro,marcas] of Object.entries(bruto.grifos)){
     id(livro);lista(marcas,10000);
-    grifos[livro]=unicos(marcas.map(m=>marca(m,livro)),m=>m.id);
+    const validadas=marcas.map(m=>marca(m,livro));
+    exigir(new Set(validadas.map(m=>m.id)).size===validadas.length);
+    grifos[livro]=validadas;
   }
   for(const [livro,pos] of Object.entries(bruto.posicoes)){
     id(livro);texto(pos,7);exigir(bloco.test(pos));
@@ -166,6 +169,47 @@ export function exportarEstudo():Estudo{
     ultimo:ler(livros+"ultimo",null),leituras:ler(livros+"leituras",undefined),grifos,posicoes,filtros:ler(chaveLocal,[])});
 }
 
+// Uma marcação por correspondência. Duas notas criadas separadamente no mesmo
+// trecho de um único arquivo continuam separadas ao restaurar e reimportar.
+export function unirMarcas(locais:Marca[],recebidas:Marca[]){
+  const saida=[...locais];
+  const ids=new Map(locais.map((m,i)=>[m.id,i]));
+  const usadas=new Set<number>();
+  const chave=(m:Marca)=>JSON.stringify([m.ancora.capitulo,!!m.marcador,m.ancora.trechos]);
+  const porTrecho=new Map<string,number[]>();
+  function combinar(i:number,m:Marca){
+    const anterior=locais[i];
+    const nota=combinarNotas(anterior.nota,m.nota);
+    texto(nota,200000,true);
+    saida[i]={...anterior,nota,...(m.favorita?{favorita:true}:{})};
+    usadas.add(i);
+  }
+  const restantes=recebidas.filter(m=>{
+    const i=ids.get(m.id);
+    if(i===undefined||chave(locais[i])!==chave(m))return true;
+    combinar(i,m);
+    return false;
+  });
+  // Contexto e versão podem mudar sem que o trecho tenha mudado de lugar.
+  for(let i=locais.length-1;i>=0;i--){
+    if(usadas.has(i))continue;
+    const k=chave(locais[i]);
+    if(!porTrecho.has(k))porTrecho.set(k,[]);
+    porTrecho.get(k)!.push(i);
+  }
+  for(const m of restantes){
+    const i=porTrecho.get(chave(m))?.pop();
+    if(i!==undefined){combinar(i,m);continue}
+    // Colisão de identificadores em trechos diferentes. O leitor poderá
+    // reencontrar o original ou mostrá-lo como órfão na edição atual.
+    const nova=ids.has(m.id)?{...m,id:crypto.randomUUID()}:m;
+    ids.set(nova.id,saida.length);
+    saida.push(nova);
+  }
+  exigir(saida.length<=10000);
+  return saida;
+}
+
 export function mesclarEstudo(validado:ReturnType<typeof validarEstudo>):boolean{
   const antes=new Map<string,string|null>();
   try{
@@ -192,7 +236,7 @@ export function mesclarEstudo(validado:ReturnType<typeof validarEstudo>):boolean
       if(!temPosicao(livro))gravar(leitor+livro+":pos",pos);
     }
     for(const [livro,marcas] of Object.entries(novo.grifos)){
-      if(marcas.length)gravar(leitor+livro,unicos([...(local.grifos[livro]??[]),...marcas],m=>m.id));
+      if(marcas.length)gravar(leitor+livro,unirMarcas(local.grifos[livro]??[],marcas));
     }
     if(novo.filtros.length)gravar(chaveLocal,unicos([...local.filtros,...novo.filtros],s=>s.nome).slice(0,12));
     return true;

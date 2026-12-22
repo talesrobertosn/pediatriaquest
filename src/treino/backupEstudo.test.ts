@@ -32,7 +32,7 @@ test("validação pura e cópia de ida e volta sem capturar outras chaves",()=>{
   expect(conteudo.get("ped:leitor:v1:vacinas:texto")).toBe("sigilo");
   expect(conteudo.has(chaveLocal)).toBe(true);
 });
-test("prioriza notas, última leitura, filtros e posições locais sem duplicar",()=>{
+test("reúne notas e prioriza última leitura, filtros e posições locais sem duplicar",()=>{
   const local={...dados,ultimo:{id:"anemias",titulo:"Anemias"},favoritos:["anemias"],posicoes:{vacinas:"b9"},
     grifos:{vacinas:[{...marca,nota:"Local"}]},filtros:[{nome:"Revisar",f:{...padrao,limite:5}}]};
   expect(mesclarEstudo(validarEstudo(local))).toBe(true);
@@ -42,7 +42,7 @@ test("prioriza notas, última leitura, filtros e posições locais sem duplicar"
   expect(mesclarEstudo(entrada)).toBe(true);
   expect(salvar.mock.calls.length).toBe(chamadas);
   expect(exportarEstudo()).toEqual({...local,favoritos:["anemias","vacinas"],
-    grifos:{vacinas:[...local.grifos.vacinas,entrada.grifos.vacinas[1]]}});
+    grifos:{vacinas:[{...marca,nota:"Local\n\n•••\n\nLembrar"},entrada.grifos.vacinas[1]]}});
 });
 test("rejeita dados editoriais, chaves arbitrárias, âncoras inconsistentes e filtros inválidos",()=>{
   const f=(campo:object)=>({filtros:[{nome:"Teste",f:{...padrao,...campo}}]});
@@ -100,4 +100,33 @@ test("rejeita posições, datas, identificadores e campos não previstos",()=>{
     expect(()=>validarEstudo({...dados,filtros:[{nome:"Teste",f:{...padrao,...f}}]})).toThrow();
   }
   expect(salvar).not.toHaveBeenCalled();
+});
+
+test("reconhece o mesmo trecho em outra versão, preservando as notas e a favorita",()=>{
+  const revisada={...marca,id:crypto.randomUUID(),nota:"Anotação nova",favorita:true,
+    ancora:{...marca.ancora,versao:2,prefixo:"outra introdução"}};
+  const arquivo=validarEstudo({...dados,grifos:{vacinas:[revisada]}});
+  expect(mesclarEstudo(validarEstudo(dados))).toBe(true);
+  expect(mesclarEstudo(arquivo)).toBe(true);
+  expect(mesclarEstudo(arquivo)).toBe(true);
+  expect(exportarEstudo().grifos.vacinas).toEqual([{...marca,favorita:true,nota:"Lembrar\n\n•••\n\nAnotação nova"}]);
+});
+test("colisão de identificador preserva o trecho antigo sem repetir ao reimportar",()=>{
+  const outra={...marca,nota:"Original",ancora:{...marca.ancora,versao:2,
+    trechos:[{...marca.ancora.trechos[0],exato:"itens"}]}};
+  const arquivo=validarEstudo({...dados,grifos:{vacinas:[outra]}});
+  expect(mesclarEstudo(validarEstudo(dados))).toBe(true);
+  expect(mesclarEstudo(arquivo)).toBe(true);
+  const itens=exportarEstudo().grifos.vacinas;
+  expect(itens).toHaveLength(2);
+  expect(itens[1].id).not.toBe(marca.id);
+  expect(itens[1].ancora).toEqual(outra.ancora);
+  expect(mesclarEstudo(arquivo)).toBe(true);
+  expect(exportarEstudo().grifos.vacinas).toEqual(itens);
+});
+test("recusa versão inválida e identificador ambíguo no mesmo arquivo",()=>{
+  expect(()=>validarEstudo({...dados,grifos:{vacinas:[marca,{...marca,nota:"outra"}]}})).toThrow();
+  for(const versao of [0,-1,0.1,"1"]){
+    expect(()=>validarEstudo({...dados,grifos:{vacinas:[{...marca,ancora:{...marca.ancora,versao}}]}})).toThrow();
+  }
 });

@@ -140,6 +140,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       </>}
     </section>}
     {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.keys(extras.leituras??{}).length} registros de progresso · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
+    {previa&&extras&&Object.values(extras.grifos).some(lista=>lista.length>0)&&<p>As notas de grifos no mesmo trecho são reunidas. Trechos diferentes ficam separados, mesmo se o resumo tiver mudado.</p>}
     {previa&&notas&&notas.conflitos.length>0&&<section aria-label="Comparar notas">
       <h3>Notas diferentes na mesma questão ({notas.conflitos.length})</h3>
       <p>Por padrão, os dois textos ficam na mesma nota, primeiro o deste navegador. Abra uma questão para escolher outra opção.</p>
