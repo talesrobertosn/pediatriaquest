@@ -47,6 +47,36 @@ export async function confereArquivo(resposta:Response,a:Arquivo){
   const hash=await crypto.subtle.digest("SHA-256",dados);
   return "sha256-"+btoa(String.fromCharCode(...new Uint8Array(hash)))===a.integridade;
 }
+export async function auditarArquivos(p:Pacote,ler:(nome:string)=>Promise<Response|undefined>){
+  validarPacote(p);
+  let proximo=0,falhas=0,bytes=0;
+  async function conferir(){
+    while(proximo<p.arquivos.length){
+      const a=p.arquivos[proximo++];
+      const resposta=await ler(a.nome);
+      if(!resposta||!await confereArquivo(resposta,a)){
+        falhas++;
+        bytes+=a.bytes;
+      }
+    }
+  }
+  await Promise.all(Array.from({length:4},conferir));
+  return {falhas,bytes};
+}
+
+export function auditarPacote(atual:Instalado,oferta?:Pacote){
+  return exclusivo(async()=>{
+    if((await instalado())?.cache!==atual.cache)throw Error();
+    const cache=await caches.open(atual.cache);
+    const p:Pacote|undefined=oferta?.versao===atual.versao?oferta:await (await cache.match(manifesto()))?.json();
+    if(!p||p.versao!==atual.versao||tamanho(validarPacote(p))!==atual.bytes)return;
+    const resultado=await auditarArquivos(p,nome=>cache.match(base()+nome));
+    const registro=await navigator.serviceWorker.getRegistration(base());
+    const ativo=registro?.scope===base()&&registro.active?.scriptURL===base()+"ped-offline.js";
+    return {...resultado,ativo};
+  });
+}
+
 async function reaproveitar(cache:Cache|undefined,url:string,a:Arquivo){
   if(!cache)return;
   const salvo=await cache.match(url);
@@ -83,6 +113,8 @@ async function baixarPacote(p:Pacote,progresso:(n:number)=>void,signal:AbortSign
   try{
     await Promise.all(Array.from({length:6},baixar));
     if(falhou||signal.aborted)throw Error();
+    // A lista fica junto dos arquivos da edição para permitir conferência sem rede.
+    await cache.put(manifesto(),new Response(JSON.stringify(p)));
     const registro=await navigator.serviceWorker.register(base()+"ped-offline.js",{scope:base()});
     await navigator.serviceWorker.ready;
     if(registro.scope!==base()||signal.aborted)throw Error();
