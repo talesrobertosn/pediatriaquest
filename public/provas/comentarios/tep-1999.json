@@ -31,6 +31,56 @@
   "geradoEm": "2026-12-22",
   "conferido": false
  },
+ "16": {
+  "conceito": "O sopro tubário assusta, a consolidação assusta, a frequência de 50 assusta. Nenhum dos três, sozinho, interna uma criança. Esta questão mede se você sabe separar diagnóstico de pneumonia de critério de gravidade.\n\n### Primeiro, é pneumonia\n\nFebre há dois dias, tosse e taquipneia: em um pré-escolar de 4 anos, o corte é de 40 irpm ou mais [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]]. O sopro tubário é uma respiração soprosa, achado frequente ao exame da criança com pneumonia [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 529]]. A radiografia confirma a consolidação no lobo médio, imagem que sugere bactéria [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]], e o principal agente bacteriano é o pneumococo [[cap. 3, p. 917]].\n\nNote que a radiografia nem era obrigatória:\n\n> **No livro:** \"O diagnóstico de PAC é eminentemente clínico, dispensando a realização de radiografia de tórax\" [[cap. 3, p. 917]]\n\nEla fica para os casos graves ou que vão internar, para hipoxemia, esforço respiratório, suspeita de derrame ou falta de resposta [[cap. 3, p. 917 e 920]].\n\n### Depois, onde tratar\n\nA maioria das crianças com pneumonia adquirida na comunidade (PAC) pode ser tratada em casa. ==Internam: menor de 2 meses, tiragem subcostal, convulsão, sonolência excessiva, estridor em repouso, desnutrição grave, não ingerir líquidos, sinais de hipoxemia, comorbidades, problemas sociais, complicações radiológicas e falha do tratamento ambulatorial== [[cap. 3, p. 921]]. Saturação abaixo de 92% também é sinal de gravidade [[cap. 3, p. 918]].\n\nO enunciado responde a essa lista quase item por item: sem tiragem, sem toxemia, sem cianose, sem derrame, idade fora da faixa de risco. Falta a oximetria, que o Tratado manda fazer em todas as crianças com PAC [[cap. 3, p. 920]]; na vida real, meça antes de liberar.\n\n### E os exames de sangue?\n\nO reflexo de pedir hemograma, proteína C reativa e hemocultura não se sustenta aqui. ==No ambulatório, o hemograma não é rotina==, e a hemocultura não deve ser colhida de rotina na criança sem aparência tóxica, vacinada e com pneumonia tratável em casa [[cap. 3, p. 919 e 920]]. Proteína C reativa, velocidade de hemossedimentação e procalcitonina não separam, sozinhas, vírus de bactéria [[cap. 3, p. 920]]. A hemocultura passa a fazer sentido se não houver melhora, se houver piora depois de começado o antibiótico ou se a criança precisar de hospital [[cap. 3, p. 920]].\n\n### Por fim, o que prescrever\n\n> **No livro:** \"No nível ambulatorial, o antimicrobiano de escolha é amoxicilina\" [[cap. 3, p. 921]]\n\n==Amoxicilina 50 mg/kg/dia, de 8 em 8 ou de 12 em 12 horas, por 7 dias, com reavaliação em 48 a 72 horas, ou antes se piorar== [[cap. 3, p. 921]]. O capítulo registra que alguns autores consideram 5 dias comparáveis a 7 na criança previamente saudável [[cap. 3, p. 921]]. Junto da receita vão as orientações: manter a alimentação, aumentar líquidos e desobstruir as narinas [[cap. 3, p. 922]]. A falha se reconhece por febre que persiste, queda do estado geral ou sinais de gravidade, como tiragem subcostal, batimento de asas do nariz e gemido [[cap. 3, p. 921]].\n\n### Mude um dado do caso\n\n| Se houvesse | A conduta seria |\n|---|---|\n| tiragem subcostal | internar [[cap. 3, p. 921]] com penicilina cristalina ou ampicilina [[cap. 3, p. 923]] |\n| derrame pleural na radiografia | internar e avaliar punção [[cap. 3, p. 921 e 923]] |\n| vacinação em dia e boa evolução | nenhum exame de sangue de rotina [[cap. 3, p. 920]] |\n\n> **Na prova:** consolidação não interna. Sem sinal de gravidade nem comorbidade, pré-escolar com PAC vai para casa com amoxicilina e volta em 48 a 72 horas.\n\nNo resumo de Pneumonia estão os demais cenários, do recém-nascido ao escolar.",
+  "correta": "**C: tratamento ambulatorial + amoxicilina.** A criança tem PAC pelo critério clínico, com consolidação de aspecto bacteriano, e não preenche nenhum dos itens de internação: tem 4 anos, não faz tiragem, não está toxêmica nem cianótica e não há derrame [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]]. Para quem se trata em casa, a amoxicilina é a primeira escolha, porque cobre o pneumococo, principal bactéria nessa idade, é oral e tem posologia simples: 50 mg/kg/dia por 7 dias, com retorno em 48 a 72 horas [[cap. 3, p. 917 e 921]]. O retorno faz parte do tratamento, não é detalhe: é nele que a falha aparece.",
+  "incorretas": {
+   "A": "**Internação com penicilina IV** é a droga certa no lugar errado. A penicilina cristalina (ou a ampicilina) é o que o fluxograma do Tratado inicia na pneumonia grave, definida ali por tiragem, cianose central, saturação abaixo de 90%, desconforto intenso ou sinais de perigo [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 923]]. A criança do caso não tem nada disso. Não há ganho em internar e puncionar uma veia: a amoxicilina oral é a escolha para tratar em casa o mesmo pneumococo [[cap. 3, p. 921]]. Quem marca esta opção costuma se impressionar com o sopro tubário e a febre, que fazem diagnóstico, mas não medem gravidade.",
+   "B": "**Internação com broncoscopia** salta vários degraus. A broncoscopia com lavado broncoalveolar é reservada à criança imunocompetente com PAC grave quando os exames iniciais não esclarecem, e ao imunodeprimido, para dirigir a terapia ao agente [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 920]]. Um primeiro episódio, de dois dias, em criança sem toxemia não se encaixa. Ela entraria na conversa diante de outra história: suspeita de corpo estranho, em que é o padrão para diagnosticar e retirar [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 192]], ou obstrução brônquica com infecções repetidas no mesmo lugar [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 5, p. 940]].",
+   "D": "**Tratamento ambulatorial com cefalexina** acerta o local e erra a droga. A cefalexina, cefalosporina de primeira geração [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1848]], não consta dos esquemas de PAC do capítulo: a escolha é a amoxicilina, e a segunda opção é amoxicilina com clavulanato ou sulbactam, ou cefuroxima [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]], que é de segunda geração [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1849]]. O Tratado cita a cefalexina em outro contexto, contra Staphylococcus aureus nas exacerbações de bronquiectasias [[cap. 6, p. 951]]. A armadilha é pensar que qualquer betalactâmico oral serve, quando o alvo aqui é o pneumococo e a amoxicilina é a referência para ele.",
+   "E": "**Internação com oxacilina IV** é esquema para Staphylococcus aureus. O Tratado indica internar na suspeita de pneumonia estafilocócica [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]], cujo início pode ser igual ao da pneumocócica e que pode complicar a influenza [[cap. 3, p. 918]]. A oxacilina é droga de escolha quando a etiologia estafilocócica é provável [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1848]]. Pneumatocele, derrame e abscesso sugerem etiologia bacteriana e pedem internação [[cap. 3, p. 917 e 921]]. Nada disso está no caso, que é de consolidação lobar em criança em bom estado. Reservar a oxacilina para a suspeita fundamentada evita expor a criança a um antibiótico mal dirigido contra o agente mais provável."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias), Etiologia, Quadro clínico, Exames complementares, Tratamento, Quadro 2 e Figura 2",
+    "pagina": "916 a 923 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro (Coleção Pediatria do Instituto da Criança e do Adolescente HC-FMUSP), Manole",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "529 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 5 (Distúrbios traqueobrônquicos), Obstrução brônquica",
+    "pagina": "940 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 6 (Bronquiectasias), Quadro 3",
+    "pagina": "951 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 4 (Acidentes com corpo estranho)",
+    "pagina": "192 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 2 (Antimicrobianos), Cefalosporinas",
+    "pagina": "1848 e 1849 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
  "22": {
   "conceito": "Plantão de 7 às 19 horas, o colega avisa que vai atrasar, você sai às 19h45 e uma criança grave morre antes da chegada dele. A história é montada para você dividir a culpa com alguém. Guarde o seu palpite e veja o que o Código escreve.\n\n### Como o Código de Ética Médica é construído\n\nO Código em vigor é a Resolução CFM n. 2.217/2018. Ele tem princípios, direitos dos médicos (as normas diceológicas) e normas deontológicas, que são os deveres, quase todas redigidas como \"é vedado ao médico\". São essas últimas que, transgredidas, geram pena disciplinar [[Tratado SBP, 6ª ed., vol. 1, cap. 2, p. 28]].\n\nNo capítulo de Responsabilidade Profissional, três artigos resolvem a cena [[cap. 2, p. 30]]:\n\n| Artigo | O que veda | Onde aparece no caso |\n|---|---|---|\n| 1º | causar dano, por ação ou omissão, por imperícia, imprudência ou negligência; a responsabilidade é pessoal e não se presume | o intervalo sem médico |\n| 8º | afastar-se, mesmo temporariamente, sem deixar outro médico encarregado dos internados ou graves | a saída às 19h45 |\n| 9º | faltar a plantão no horário ou ==abandoná-lo sem a presença de substituto==, salvo justo impedimento | o centro da questão |\n\nO verbo do art. 9º é importante: exige a presença de substituto. Um telefonema informa que alguém virá, mas não coloca ninguém ao lado do leito. ==O fim do horário contratado não encerra o dever==; ele passa adiante quando há quem o receba.\n\n> **No livro:** \"Art. 9º Deixar de comparecer a plantão em horário preestabelecido ou abandoná-lo sem a presença de substituto, salvo por justo impedimento.\" [[cap. 2, p. 30]]\n\nA passagem tem ainda um conteúdo: o art. 55 veda deixar de informar ao substituto o quadro clínico dos pacientes na troca de turno [[cap. 2, p. 32]]. Sair antes também impede essa entrega.\n\n### E se o substituto simplesmente não vier\n\nO parágrafo único do art. 9º resolve: quem providencia a substituição é a direção técnica [[cap. 2, p. 30]]. O plantonista que está no posto avisa a direção e permanece até alguém assumir. A obrigação de arrumar outro médico é da direção; a de não deixar o paciente sozinho é de quem está ali.\n\n> **No livro:** \"Parágrafo único. Na ausência de médico plantonista substituto, a direção técnica do estabelecimento de saúde deve providenciar a substituição.\" [[cap. 2, p. 30]]\n\n### O que o pediatra atrasado e você deveriam ter feito\n\nA cena tem solução simples, na ordem:\n\n1. ao receber o aviso, confirmar o horário de chegada e dizer que vai esperar;\n2. se não puder esperar de jeito nenhum, acionar a direção técnica antes de sair, para que outro médico assuma presencialmente;\n3. passar o caso das crianças internadas, a grave em primeiro lugar, com o que foi feito e o que falta;\n4. registrar no prontuário a situação clínica e a hora em que o outro médico assumiu.\n\nO compromisso particular se resolve por telefone; a criança grave, não.\n\n### Negligência, imprudência, imperícia\n\nSão as três formas de culpa. Culpa, no sentido jurídico, existe quando não se quer o prejuízo, mas a conduta negligente, imprudente ou imperita acaba causando dano; dolo é a violação deliberada de um dever [[cap. 3, p. 37]]. Na prática, negligência é deixar de fazer o devido, imprudência é agir sem a cautela necessária e imperícia é fazer sem a habilidade exigida. Para responsabilizar alguém pelo dano é preciso nexo, a relação de causa entre a ação ou omissão e o que aconteceu [[cap. 3, p. 37]].\n\nRepare que são duas perguntas diferentes. Se a morte seria evitada com um pediatra presente é matéria de apuração, porque o enunciado fala em criança já grave há dois dias. Já o abandono do plantão está consumado no momento da saída, com ou sem óbito. A questão pergunta pela infração ética, e essa não depende do desfecho.\n\n### Mude um dado do caso\n\nSe você tivesse passado mal e precisado de atendimento, haveria um justo impedimento, a exceção que o próprio art. 9º abre. O capítulo não traz uma lista do que conta como justo, mas um compromisso particular, previsível e adiável, dificilmente convenceria um Conselho.\n\nA responsabilidade tem ainda várias camadas: civil, penal e ética, cada uma apurada por sua via [[cap. 3, p. 36 e 37]]. A questão fica na ética, julgada no Conselho.\n\n> **Na prova:** só se sai do plantão com o substituto presente e informado. Se ele não vem, a direção técnica providencia, e você espera.",
   "correta": "**B: a você, pediatra que saiu antes da chegada do substituto e deixou o plantão a descoberto de assistência médica.** O atraso tinha sido avisado, então você sabia que a clínica ficaria sem pediatra e que havia uma criança grave internada. Sair assim preenche o art. 9º (abandonar o plantão sem a presença do substituto) e o art. 8º (afastar-se sem deixar médico encarregado dos graves) [[Tratado SBP, 6ª ed., vol. 1, cap. 2, p. 30]]. O compromisso pessoal não é justo impedimento. A responsabilidade é pessoal (art. 1º, parágrafo único): não se dilui porque outra pessoa também chegou tarde.",
@@ -84,6 +134,69 @@
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 2",
     "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina Hepatite B, Vacinas combinadas com o componente coqueluche, Vacina poliomielite, Vacina tríplice viral e Quadro 2 (Calendário de vacinação)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "39": {
+  "alerta": "O leucograma transcrito no enunciado soma 90%, e não 100%. O livro da USP (cap. 30, p. 535) fala em quadros febris no esquema para suspeita de clamídia, em desacordo com o Tratado 2025 (cap. 3, p. 918) e com a tabela da própria USP (p. 527), que a descrevem sem febre. O gabarito (C) está de acordo com o Tratado.",
+  "conceito": "Quinze dias de tosse que se instala devagar, nenhum grau de febre, ganho de peso caindo. Bactéria que derruba o bebê não age assim. Quem age?\n\n### Organize o caso em três pistas\n\nA primeira é o tempo: início insidioso e progressivo. A segunda é o que falta: febre. No lactente jovem, a febre pode estar ausente nas infecções por Chlamydia trachomatis, Bordetella pertussis ou Ureaplasma [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]]. A terceira é o hemograma: 8% de eosinófilos em 12.000 leucócitos são 960 por mm3. ==Na pneumonia por clamídia é comum eosinofilia acima de 300 a 400 por mm3, e pode haver leucocitose acima de 10.000== [[cap. 3, p. 920]]. (As porcentagens transcritas no enunciado somam 90, e não 100, sinal de erro na transcrição do leucograma. O raciocínio se apoia no valor de eosinófilos informado, 8%.)\n\n### De onde vem e como se apresenta\n\nA clamídia é adquirida no canal vaginal no parto, e parte dos expostos (10 a 20%) faz pneumonia nos primeiros dois meses [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 526]]. ==A forma clássica acomete o lactente de 4 a 12 semanas, arrastada, sem febre, com tosse coqueluchoide (em acessos, lembrando a coqueluche) e taquipneia==, às vezes com crepitação; obstrução nasal é pródromo comum [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]]. A conjuntivite aparece em cerca de metade [[cap. 3, p. 918]]. O enunciado não a menciona, e isso não descarta nada: a outra metade não tem.\n\nA frequência de 56 irpm é taquipneia para 2 a 11 meses (corte de 50), mas não seria para menores de 2 meses, cujo corte é 60 [[cap. 3, p. 917]]. Infiltrado intersticial difuso com hiperdistensão é compatível: a tabela da USP descreve infiltrado intersticial bilateral e atelectasias subsegmentares na pneumonia afebril [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 527]]. Na radiografia abaixo, de um lactente de 2 meses sem febre e com sorologia positiva para clamídia, repare nas opacidades difusas ao redor do coração, que borram o seu contorno, o aspecto que o livro chama de \"coração felpudo\" [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 530]].\n\n![Fonte: Pronto-Socorro, Instituto da Criança e do Adolescente HCFMUSP, 4ª ed. (2023), cap. 30, Fig. 3, p. 532. Lactente de 2 meses, afebril: repare nas opacidades difusas ao lado do coração.](figuras/pneumologia/usp4-pneumonia-fig3.jpeg)\n\n### Conduta\n\n> **No livro:** \"Nas crianças com 6 meses de idade ou menos, com PAC de curso insidioso, tosse irritativa, com estado geral preservado, pode-se considerar o uso de macrolídeos\" [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]]\n\nO macrolídeo pode ser eritromicina, 30 a 50 mg/kg/dia de 6 em 6 horas, ou claritromicina, 15 mg/kg/dia de 12 em 12 horas, por 10 dias, no esquema da USP para lactentes de 3 semanas a 3 meses com suspeita de clamídia [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 534 e 535]]. O quadro de doses do Tratado traz para a eritromicina 40 a 50 mg/kg/dia [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 923]].\n\nUm detalhe que pode confundir quem estuda pela USP: nesse trecho o livro apresenta o esquema para \"quadros febris\". Isso destoa da forma clássica do Tratado, que tem ausência de febre [[cap. 3, p. 918]], e da própria tabela da USP, que coloca a clamídia na pneumonia afebril, afebril ou subfebril [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 527]]. Para a prova, lactente arrastado e sem febre continua sendo o retrato da clamídia. O livro da SOPERJ também indica macrolídeo na pneumonia afebril, com azitromicina ou claritromicina entre as opções [[Urgências e Emergências Pediátricas, SOPERJ, 2023, cap. 18, p. 192]].\n\nInternar ou não depende do que o exame mostrar: menor de 2 meses, tiragem subcostal, sinais de hipoxemia, recusa de líquidos ou problema social indicam hospital [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]]. O enunciado não traz tiragem nem saturação, e a saturação precisa ser medida em toda criança com pneumonia [[cap. 3, p. 920]].\n\nA confirmação existe, por sorologia (IgM elevada ou IgG em duas amostras) ou PCR, mas a resposta sorológica demora e o diagnóstico sai de forma retrospectiva [[cap. 3, p. 920]]. Trata-se pela clínica.\n\n### O diferencial que a banca deixou de fora\n\nCoqueluche também dá tosse em acessos sem febre no lactente. Ela ganha força com paroxismos, guincho, vômito após a tosse, cianose ou apneia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1959]], e o hemograma com mais de 10.000 linfócitos por mm3 se associa à cultura positiva [[cap. 14, p. 1960]]. Aqui os linfócitos são 39% de 12.000, ou 4.680, e o que sobra é eosinófilo.\n\n> **Na prova:** afebril, arrastado, intersticial e eosinofilia no lactente de 1 a 3 meses: clamídia.\n\nA tabela de agentes por idade está no resumo de Pneumonia.",
+  "correta": "**C: Chlamydia trachomatis.** Reúne a idade (4 a 12 semanas), a evolução arrastada, a ausência de febre, a taquipneia com crepitações e a obstrução nasal da forma clássica descrita no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]]. O hemograma reforça, com 960 eosinófilos por mm3 e 12.000 leucócitos, ambos dentro do que o livro descreve para essa infecção [[cap. 3, p. 920]]. A queda no ganho de peso acompanha uma doença que já dura duas semanas. A ausência de conjuntivite no relato não pesa contra, porque ela falta em cerca de metade dos casos [[cap. 3, p. 918]].",
+  "incorretas": {
+   "A": "**Vírus sincicial respiratório** é o forte candidato de quem lembra que os vírus são os principais agentes de pneumonia até os 5 anos nos países desenvolvidos, e que ele é o mais frequentemente encontrado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 916]]. O ritmo, porém, pesa contra: a bronquiolite costuma passar da coriza ao acometimento das vias aéreas inferiores em 2 a 3 dias, embora esse tempo varie e possa chegar a 2 semanas [[cap. 2, p. 904]]. Aqui há 15 dias de piora lenta e uma eosinofilia que o vírus não explica. Num lactente chiador com poucos dias de resfriado, sem esse hemograma, seria a resposta. Os \"raros sibilos\" do enunciado são a isca: a pneumonia afebril também pode ter sibilância [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 527]].",
+   "B": "**Adenovírus** é um dos vírus envolvidos na bronquiolite [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 2, p. 903]] e pode deixar sequelas como bronquiectasias [[cap. 6, p. 943]]. Ele também está entre as causas de tosse coqueluchoide que não são Bordetella pertussis, ao lado da própria clamídia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1959]], e é daí que vem a tentação. O achado que desempata é a eosinofilia, descrita pelo Tratado como comum na infecção por clamídia [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 920]]. Ele seria lembrado diante de uma tosse coqueluchoide sem eosinofilia, sempre ao lado da coqueluche, da clamídia e do micoplasma; com 960 eosinófilos por mm3, a clamídia passa à frente.",
+   "D": "**Estreptococo do grupo B** é a primeira lembrança no menor de 2 meses [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]], e a infecção precoce se define até 7 dias de vida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 927]]. A pneumonia bacteriana do lactente costuma vir com febre alta, toxemia, insuficiência respiratória e consolidação [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 527]], o oposto de um quadro que progride há 15 dias sem febre, com infiltrado intersticial. Se fosse um menor de 2 meses com frequência de 60 ou mais, tiragem subcostal grave ou gemido, o raciocínio mudaria para infecção bacteriana grave, com internação [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]].",
+   "E": "**Streptococcus pneumoniae** é o principal agente bacteriano da pneumonia na infância [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]] e aparece na lista de 2 a 6 meses [[cap. 3, p. 917]], o que torna a opção aparentemente segura. O quadro típico, porém, é de febre e taquipneia de início agudo [[cap. 3, p. 918]], com imagem de consolidação [[cap. 3, p. 917]]. Temos o contrário em cada ponto: instalação lenta, temperatura de 36,8 ºC, padrão intersticial e eosinófilos altos. É a alternativa de quem responde \"qual é o germe mais comum\" em vez de \"qual germe explica este doente\"."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias), Etiologia, Quadro clínico, Exames complementares e Tratamento",
+    "pagina": "916 a 921 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 2 (Bronquiolite viral aguda), Diagnóstico",
+    "pagina": "904 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro (Coleção Pediatria do Instituto da Criança e do Adolescente HC-FMUSP), Manole",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "526 a 535 (Tabela 1 e Figura 3) da edição digital"
+   },
+   {
+    "livro": "Urgências e Emergências Pediátricas, SOPERJ, Manole",
+    "edicao": "2023",
+    "capitulo": "Seção III (Emergências respiratórias), cap. 18 (Pneumonia aguda e suas complicações)",
+    "pagina": "192 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 14 (Coqueluche)",
+    "pagina": "1959 e 1960 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "927 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 6 (Bronquiectasias), Etiologia",
+    "pagina": "943 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3, Quadro 2, e cap. 2 (Bronquiolite viral aguda), Epidemiologia",
+    "pagina": "903 e 923 da edição digital"
    }
   ],
   "geradoEm": "2026-12-22",
