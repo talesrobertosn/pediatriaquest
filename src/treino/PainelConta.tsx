@@ -1,7 +1,7 @@
 import {refletirConta} from "../componentes/AcessoConta";
 import {selecionarEstudo} from "./historico";
-import {acompanharDesempenho} from "./sincronia";
-import {useEffect, useState, useSyncExternalStore} from "react";
+import {acompanharDesempenho,saldoHistorico} from "./sincronia";
+import {useEffect, useMemo, useState, useSyncExternalStore} from "react";
 import {createClient, type SupabaseClient} from "@supabase/supabase-js";
 
 let cliente: SupabaseClient | undefined;
@@ -74,6 +74,18 @@ import {Nuvem,copiaCompletaAtiva} from "./Nuvem";
 export default function PainelConta({url,chave,...props}:ContaProps & {url:string;chave:string}) {
   const sincronizacao=useSyncExternalStore(observar,()=>avisoSync);
   const [conta, identificar] = useState<User|null>();
+  const [versao, atualizar] = useState(0);
+  useEffect(()=>{
+    const conferir=()=>atualizar(n=>n+1);
+    window.addEventListener("ped:confirmacao",conferir);
+    window.addEventListener("storage",conferir);
+    return ()=>{
+      window.removeEventListener("ped:confirmacao",conferir);
+      window.removeEventListener("storage",conferir);
+    };
+  },[]);
+  const saldo=useMemo(()=>conta && saldoHistorico(conta.id,props.dados.historico),
+    [conta,props.dados.historico,versao,sincronizacao]);
   const [aviso, avisar] = useState("");
   const [ocupado, aguardar] = useState(false);
   const [google, ativar] = useState(false);
@@ -112,7 +124,15 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
     <p role="status">{aviso}</p>
     {conta===undefined || !cliente ? <p>Verificando acesso…</p> : conta ? <>
       <div><strong>{conta.email}</strong><button className="botao" disabled={ocupado} onClick={sair}>Sair neste dispositivo</button></div>
-      <p role="status">{sincronizacao}</p>
+      {!copiaCompletaAtiva() && <p role="status">{sincronizacao}</p>}
+      {saldo && <div className="ped-saldo">
+        <strong>{saldo.pendentes===0?"Nenhuma resposta aguardando confirmação":
+          saldo.pendentes===1?"1 resposta aguardando confirmação":saldo.pendentes+" respostas aguardando confirmação"}</strong>
+        <p>{saldo.em ? "Última confirmação da conta neste aparelho em "+new Date(saldo.em).toLocaleString("pt-BR")+"."
+          : "Ainda sem confirmação do histórico neste aparelho."}</p>
+        {saldo.pendentes>0 && !copiaCompletaAtiva() && <button type="button" className="botao"
+          onClick={()=>window.dispatchEvent(new Event("ped:conferir-conta"))}>Tentar sincronizar agora</button>}
+      </div>}
       <Nuvem key={conta.id} cliente={cliente} usuario={conta.id} {...props}/>
     </> : <a className="botao principal" href="#/conta">Entrar ou criar conta</a>}
   </section>;

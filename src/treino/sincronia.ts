@@ -1,8 +1,28 @@
 import type {SupabaseClient} from "@supabase/supabase-js";
-import {chaveDados,gravar,lerDados} from "./historico";
+import {chaveDados,gravar,ler,lerDados} from "./historico";
 import type {Dados,Tentativa} from "./tipos";
 
 const tabela="ped_progresso";
+type Recibo={em:number;ids:string[]};
+const reciboDe=(usuario:string)=>"ped:confirmacao:v1:"+usuario;
+const identificador=(t:Tentativa)=>t.id+"/"+t.data;
+
+export function confirmarHistorico(usuario:string,historico:Tentativa[]){
+  // Só após resposta do servidor. O recibo não guarda texto, notas ou alternativas.
+  const recibo:Recibo={em:Date.now(),ids:historico.map(identificador)};
+  if(gravar(reciboDe(usuario),recibo) && typeof window!=="undefined")
+    window.dispatchEvent(new Event("ped:confirmacao"));
+}
+
+export function saldoHistorico(usuario:string,historico:Tentativa[]){
+  const recibo=ler<Recibo|null>(reciboDe(usuario),null);
+  const valido=recibo && Number.isSafeInteger(recibo.em) && recibo.em>0 &&
+    recibo.em<=8640000000000000 && Array.isArray(recibo.ids);
+  const salvas=new Set(valido?recibo.ids:[]);
+  const pendentes=new Set(historico.map(identificador).filter(id=>!salvas.has(id)));
+  return {em:valido?recibo.em:null,pendentes:pendentes.size};
+}
+
 const vazio:Dados={historico:[],notas:{},favoritas:[]};
 
 function conferir(t:Tentativa){
@@ -18,7 +38,7 @@ export function unirHistorico(conta:Tentativa[],local:Tentativa[]){
   const unicas=new Map<string,Tentativa>();
   for(const item of [...conta,...local]){
     const t=conferir(item);
-    const chave=t.id+"/"+t.data;
+    const chave=identificador(t);
     const anterior=unicas.get(chave);
     if(anterior && JSON.stringify(anterior)!==JSON.stringify(t))throw Error("Respostas divergentes");
     unicas.set(chave,t);
@@ -42,14 +62,20 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
       if(!gravar(chave,{...local,historico}))throw Error("Sem espaço");
       window.dispatchEvent(new StorageEvent("storage",{key:chave}));
     }
-    if(historico.length===remoto.historico.length)return;
+    if(historico.length===remoto.historico.length){
+      if(data)confirmarHistorico(usuario,historico);
+      return;
+    }
     const valores={versao:crypto.randomUUID(),dados:{...remoto,historico,exportadoEm:new Date().toISOString()}};
     const operacao=data
       ?cliente.from(tabela).update(valores).eq("usuario",usuario).eq("versao",data.versao)
       :cliente.from(tabela).insert({usuario,...valores});
     const retorno=await operacao.select("versao").maybeSingle();
     if(retorno.error && retorno.error.code!=="23505")throw retorno.error;
-    if(retorno.data?.versao===valores.versao)return;
+    if(retorno.data?.versao===valores.versao){
+      if(ativa() && chaveDados===chave)confirmarHistorico(usuario,historico);
+      return;
+    }
   }
   if(ativa())throw Error("O histórico mudou");
 }
@@ -93,8 +119,15 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
     if(!completa())status("Salvando desempenho…");
     void verificar();
   }
-  function retomar(){if(!document.hidden){pendente=true;void verificar()}}
+  function retomar(){
+    if(!document.hidden){
+      pendente=true;
+      alterouDurante=ocupado;
+      void verificar();
+    }
+  }
   window.addEventListener("ped:alteracao",alteracao);
+  window.addEventListener("ped:conferir-conta",retomar);
   window.addEventListener("online",retomar);
   window.addEventListener("focus",retomar);
   document.addEventListener("visibilitychange",retomar);
@@ -103,6 +136,7 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
     ativo=false;
     window.clearTimeout(temporizador);
     window.removeEventListener("ped:alteracao",alteracao);
+    window.removeEventListener("ped:conferir-conta",retomar);
     window.removeEventListener("online",retomar);
     window.removeEventListener("focus",retomar);
     document.removeEventListener("visibilitychange",retomar);

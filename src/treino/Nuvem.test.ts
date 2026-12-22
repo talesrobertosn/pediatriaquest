@@ -229,3 +229,13 @@ describe("Perfil e conquistas da conta",()=>{
     }finally{sair();mock.mockRestore()}
   });
 });
+test("guarda as duas notas sem repetir o texto em uma nova união",()=>{
+  const conta={...dados,notas:{[id]:"outra"}};
+  const r=comparar(dados,conta,"conta",true);
+  expect(r.diferentes).toEqual([id]);
+  expect(r.unidos.notas[id]).toContain("teste");
+  expect(r.unidos.notas[id]).toContain("outra");
+  expect(comparar(dados,r.unidos,"local",true).unidos.notas).toEqual(r.unidos.notas);
+  expect(comparar(r.unidos,conta,"local",true).unidos.notas).toEqual(r.unidos.notas);
+  expect(comparar(dados,{...dados,notas:{[id]:""}},"conta",true).unidos.notas).toEqual(dados.notas);
+});
