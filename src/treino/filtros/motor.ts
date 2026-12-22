@@ -7,7 +7,7 @@ import {temFigura} from "../imagens";
 import type {Dados, Modo, Questao} from "../tipos";
 
 export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas",simulado:"Ped Simulados"};
-export const estados = {todas:"Todas", novas:"Não respondidas", erradas:"Errei", certas:"Acertei", favoritas:"Favoritas", revisarHoje:"Revisar hoje",incertas:"Chute ou dúvida",dominadas:"Dominadas",notas:"Com anotações"};
+export const estados = {todas:"Todas", novas:"Não respondidas", erradas:"Errei", certas:"Acertei", favoritas:"Favoritas", revisarHoje:"Revisar hoje",incertas:"Chute ou dúvida",dominadas:"Dominadas",notas:"Com anotações",turmaErra:"O que a turma mais erra"};
 export const ordens = {mista:"Embaralhar", recente:"Mais recentes", antiga:"Mais antigas", prova:"Ordem do caderno"};
 export type Recorte = {
   tipo: keyof typeof tipos; estado: keyof typeof estados; ordem: keyof typeof ordens;
@@ -25,14 +25,16 @@ export const doTipo=(q:Questao,f:Pick<Recorte,"tipo"|"simulados">)=>q.prova.tipo
 export const padrao: Recorte = {tipo:"objetiva",estado:"novas",ordem:"mista",provas:[],temas:[],busca:"",imagem:false,chave:false,limite:20,modo:"treino"};
 export const normalizar = (s:string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export const caminho = (q:Questao) => [q.tema,q.subtema].join("/");
-export function indexar(questoes:Questao[], dados:Dados) {
+export function indexar(questoes:Questao[], dados:Dados, turma?:ReadonlyMap<string,number>|null) {
   const ultima=registros(dados);
   const fila=idsRevisaoHoje(ultima,lerPlano());
   const favoritas = new Set(dados.favoritas);
   return questoes.map(q=>{
     const t=ultima[q.id];
+    const acertoTurma=q.gabarito&&q.prova.tipo!=="discursiva"?turma?.get(q.id):undefined;
     return {q,tema:caminho(q),texto:normalizar([q.prova.nome,q.id,q.tema,q.subtema,q.area,q.enunciado,...(q.alternativas??[])].join(" ")),
       dificuldade:t?.c===false || t?.confianca==="chute" ? "alta" : t?.c===true ? (t.confianca==="duvida"?"media":"baixa") : "",
+      acertoTurma,turmaErra:acertoTurma!==undefined,
       todas:true,novas:!t,erradas:t?.c===false,certas:t?.c===true,
       revisarHoje:fila.has(q.id),dominadas:dominada(t),incertas:t?.confianca==="chute"||t?.confianca==="duvida",
       favoritas:favoritas.has(q.id),notas:!!dados.notas[q.id]?.trim(),
@@ -86,6 +88,8 @@ export function montarSessao(filtradas:Linha[],f:Recorte,semente:number) {
       (a.prova.ano-b.prova.ano)*(f.ordem==="antiga"?1:-1)) ||
       a.prova.id.localeCompare(b.prova.id) || a.numero-b.numero);
   }
+  // A ordem escolhida desempata as porcentagens iguais.
+  if(f.estado==="turmaErra") lista.sort((a,b)=>a.acertoTurma!-b.acertoTurma!);
   return (f.limite ? lista.slice(0,f.limite) : lista).map(x=>x.q.id);
 }
 export type Salvo={nome:string;f:Recorte};
@@ -136,7 +140,7 @@ export function temaMaisCobrado(base:Linha[]) {
   return [...n].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"pt-BR"))[0]?.[0];
 }
 
-export type Atalho={id:"erradas"|"revisar"|"ineditas"|"favoritas"|"simulado"|"prova"; titulo:string; dica:string; n:number; recorte:Recorte};
+export type Atalho={id:"turmaErra"|"erradas"|"revisar"|"ineditas"|"favoritas"|"simulado"|"prova"; titulo:string; dica:string; n:number; recorte:Recorte};
 /** Sessões prontas, com quantas questões cada uma tem agora. Saem das objetivas com gabarito e, no que é da pessoa (erros, revisão e favoritas), também dos Ped Simulados. */
 export function atalhos(base:Linha[]):Atalho[] {
   const comum:Recorte={...padrao,tipo:"objetiva",chave:true};
@@ -150,6 +154,8 @@ export function atalhos(base:Linha[]):Atalho[] {
     {id:"simulado",titulo:"Simulado de 30",dica:"gabarito só no fim",recorte:{...comum,estado:"todas",limite:30,modo:"simulado",minutos:60}},
     {id:"prova",titulo:"Treinar como prova",dica:"100 questões em 4 horas, gabarito só no fim",recorte:{...comum,estado:"todas",limite:100,modo:"simulado",minutos:240}}
   ];
+  if(base.some(l=>l.turmaErra&&doTipo(l.q,comum))) lista.splice(2,0,{id:"turmaErra",titulo:estados.turmaErra,
+    dica:"menos de 50% acertaram de primeira",recorte:{...comum,estado:"turmaErra"}});
   return lista.map(a=>({...a,n:filtrar(base,a.recorte).length}));
 }
 
