@@ -39,3 +39,24 @@ test("rejeita duplicatas e questões retiradas do acervo",()=>{
   arquivo.ids[0]=arquivo.ids[1];
   expect(()=>restaurar(pool,JSON.stringify(arquivo))).toThrow();
 });
+
+import {calendario,conferirAgenda,sugerir} from "./agenda";
+const agenda=sugerir("2027-01",10);
+test("exporta horários de Brasília em UTC e mantém o calendário privado",()=>{
+  expect(conferirAgenda(agenda,edicao.mes).ultimo).toBe("2027-01-07T19:40");
+  const ics=calendario(agenda,edicao.mes,1,10);
+  expect(ics).toContain("DTSTART:20270101T110000Z");
+  expect(ics).toContain("DTEND:20270107T230000Z");
+  expect(ics).toContain("CLASS:PRIVATE");
+  expect(ics).not.toContain("tep-2019:");
+});
+test("restaura as datas sem aceitar campos estranhos no calendário",()=>{
+  const rascunho=serializar({...edicao,agenda:{...agenda,extra:"privado"} as typeof agenda});
+  expect(rascunho).not.toContain("privado");
+  expect(restaurar(pool,rascunho)).toEqual({...edicao,agenda});
+});
+test("rejeita outro mês, data inexistente e duração incompatível",()=>{
+  for(const patch of [{abre:"2027-02-01T08:00"},{fecha:"2027-02-29T12:00"},{minutos:0},{minutos:3.2},{fecha:"2027-01-01T08:19"}]){
+    expect(()=>restaurar(pool,JSON.stringify({...JSON.parse(serializar(edicao)),agenda:{...agenda,...patch}}))).toThrow();
+  }
+});

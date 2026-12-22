@@ -1,4 +1,5 @@
 import {useEffect,useState} from "react";
+import {calendario,conferirAgenda,sugerir,type Agenda} from "./agenda";
 import {acervo} from "../treino/acervo";
 import type {Questao} from "../treino/tipos";
 import {candidatas,montar,trocar,tamanhos,serializar,restaurar,type Edicao} from "./montagem";
@@ -30,7 +31,9 @@ function Montagem({pool}:{pool:Questao[]}){
   function sortear(){
     const rodada=edicao?.mes===mes&&edicao.itens.length===total?edicao.rodada+1:1;
     try{
-      definir(montar(disponiveis,mes,total,rodada));
+      const nova=montar(disponiveis,mes,total,rodada);
+      if(edicao?.mes===mes&&edicao.agenda)nova.agenda=edicao.agenda;
+      definir(nova);
       avisar("Sorteio "+rodada+" concluído. Confira os temas e as questões.");
     }catch{avisar("Confira o mês e a quantidade de questões disponíveis.")}
   }
@@ -41,11 +44,22 @@ function Montagem({pool}:{pool:Questao[]}){
     definir(nova);
     avisar("Questão "+(pos+1)+" substituída por outra do mesmo tema.");
   }
-  function baixar(){
+  function agendar(agenda?:Agenda){
+    if(edicao)definir({...edicao,agenda});
+    avisar("");
+  }
+  let problema="",ultimo="";
+  if(edicao?.agenda){
+    try{ultimo=conferirAgenda(edicao.agenda,edicao.mes).ultimo}
+    catch(e){problema=e instanceof Error?e.message:"Confira o calendário."}
+  }
+  function baixar(ics=false){
     if(!edicao)return;
-    const url=URL.createObjectURL(new Blob([serializar(edicao)],{type:"application/json"}));
+    if(problema)return;
+    const arquivo=ics&&edicao.agenda?calendario(edicao.agenda,edicao.mes,edicao.rodada,edicao.itens.length):serializar(edicao);
+    const url=URL.createObjectURL(new Blob([arquivo],{type:ics?"text/calendar;charset=utf-8":"application/json"}));
     const a=document.createElement("a");
-    a.href=url;a.download="simulado-tep-"+edicao.mes+"-"+edicao.rodada+".json";a.click();
+    a.href=url;a.download="simulado-tep-"+edicao.mes+"-"+edicao.rodada+(ics?".ics":".json");a.click();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   async function abrir(file?:File,bloquear=false){
@@ -84,9 +98,26 @@ function Montagem({pool}:{pool:Questao[]}){
     <p role="status">{mensagem}</p>
     {edicao&&<>
       <div className="pa-linha"><h3>TEP · {edicao.mes.split("-").reverse().join("/")} · {edicao.itens.length} questões</h3>
-        <button className="botao" onClick={baixar}>Baixar rascunho</button>
+        <button className="botao" disabled={!!problema||lendo} onClick={()=>baixar()}>Baixar rascunho</button>
       </div>
       <p>Baixe antes de sair ou sortear de novo. O arquivo guarda a ordem e os identificadores das questões. Nada será publicado aos alunos.</p>
+      <article>
+        <h3>Calendário da edição</h3>
+        <p>Horário de Brasília. As datas são uma sugestão para o rascunho. O calendário não abre a prova para os alunos.</p>
+        {edicao.agenda?<fieldset disabled={lendo} className="pa-agenda">
+          <legend>Período e duração</legend>
+          <div className="pa-opcoes">
+            <label>Abertura<input type="datetime-local" value={edicao.agenda.abre} onChange={e=>agendar({...edicao.agenda!,abre:e.target.value})}/></label>
+            <label>Encerramento<input type="datetime-local" value={edicao.agenda.fecha} onChange={e=>agendar({...edicao.agenda!,fecha:e.target.value})}/></label>
+            <label>Duração em minutos<input type="number" min={1} max={1440} value={edicao.agenda.minutos||""} onChange={e=>agendar({...edicao.agenda!,minutos:Number(e.target.value)})}/></label>
+          </div>
+          {problema?<p role="alert">{problema}</p>:<p>Último início com tempo integral · {ultimo.slice(0,10).split("-").reverse().join("/")} às {ultimo.slice(11)}</p>}
+          <div className="pa-linha">
+            <button className="botao" disabled={!!problema} onClick={()=>baixar(true)}>Baixar calendário (.ics)</button>
+            <button className="botao" onClick={()=>agendar()}>Remover datas</button>
+          </div>
+        </fieldset>:<button className="botao" disabled={lendo} onClick={()=>agendar(sugerir(edicao.mes,edicao.itens.length))}>Planejar datas</button>}
+      </article>
       <details><summary>Distribuição por tema</summary>
         <ul>{[...temas].sort((a,b)=>b[1]-a[1]).map(([tema,n])=><li key={tema}>{tema} · {n}</li>)}</ul>
       </details>
