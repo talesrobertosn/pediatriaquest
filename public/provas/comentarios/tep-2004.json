@@ -1,0 +1,74 @@
+{
+ "39": {
+  "conceito": "Mãe portadora do vírus da hepatite B, recém-nascido na sala de parto. O enunciado já entrega a profilaxia (vacina e imunoglobulina) e pergunta só uma coisa: a amamentação precisa esperar?\n\n### Onde está o risco de transmissão\n\nHBsAg é o antígeno de superfície do vírus da hepatite B; a mãe HBsAg positiva tem o vírus circulando. A transmissão para o filho acontece quase toda no parto, pelo contato com o sangue materno. O Tratado de Pediatria da SBP, 6ª ed., dá os números: sem profilaxia, o risco para o recém-nascido é de 70 a 90% quando a mãe tem também o HBeAg, marcador de carga viral alta, e de 5 a 20% quando só o HBsAg é positivo. A transmissão dentro do útero ocorre em menos de 2% das gestações.\n\nO que torna essa infecção tão importante é a idade em que ela acontece: adquirida no período neonatal, a hepatite B se torna crônica em cerca de 90% dos casos, contra 5 a 10% no adulto.\n\n### E o leite?\n\nO HBsAg é encontrado no leite materno, assim como na saliva e nas lágrimas. Mas detectar o antígeno não significa transmitir a doença. Os estudos mostram que a amamentação por mães HBsAg positivas não aumenta de forma significativa o risco de infecção do lactente, e a vacina com a imunoglobulina elimina qualquer risco teórico restante. O quadro de infecções de transmissão vertical do Tratado resume em duas colunas: risco de transmissão pelo aleitamento, não; amamentação indicada, sim.\n\nDaí a recomendação expressa do Red Book 2024: não é preciso adiar o início da amamentação até que a criança seja imunizada.\n\n### A profilaxia, que corre em paralelo\n\n- Vacina contra hepatite B nas primeiras 12 horas de vida.\n- Imunoglobulina hiperimune contra hepatite B (HBIG) também logo ao nascer, em outro local de aplicação. O capítulo de hepatites virais do Tratado admite a imunoglobulina até 72 horas de vida, mas a recomendação do capítulo de imunizações e do Red Book é fazê-la junto com a vacina, nas primeiras 12 horas.\n- Completar o esquema vacinal; com a pentavalente, o lactente recebe quatro doses ao todo (nascimento, 2, 4 e 6 meses).\n- Testar a criança (anti-HBs e HBsAg) entre 9 e 12 meses, para confirmar que ficou protegida e não se infectou.\n\nAs duas medidas, profilaxia e amamentação, não disputam a primeira hora de vida. Atrasar a mamada para esperar a injeção não reduz risco algum e tira do recém-nascido o contato precoce com o peito.\n\n> **Na prova:** mãe HBsAg positiva amamenta desde a sala de parto; vacina e imunoglobulina nas primeiras 12 horas, sem condicionar uma coisa à outra.",
+  "correta": "**B: permitir a amamentação logo após o parto, independentemente da criança ter recebido vacina e imunoglobulina.** A amamentação por mãe HBsAg positiva não aumenta de forma significativa o risco de infecção, e não há necessidade de adiar o seu início até a imunização (Red Book 2024, Breastfeeding and Human Milk). O Tratado de Pediatria da SBP, 6ª ed. (seção 10, cap. 12, Quadro 2), classifica o aleitamento como indicado na hepatite B materna. A profilaxia é feita em paralelo, nas primeiras 12 horas.",
+  "incorretas": {
+   "A": "**Não amamentar até a criança receber a vacina** condiciona a primeira mamada a uma medida que protege contra a exposição ocorrida no parto, não contra o leite. Como o aleitamento não acrescenta risco significativo, esperar pela vacina só atrasa o início da amamentação.",
+   "C": "**Não amamentar até a criança receber a imunoglobulina** parte da mesma premissa errada, a de que o leite seria uma via relevante de transmissão. A imunoglobulina deve ser dada cedo por causa do contato com o sangue materno no nascimento; ela não é pré-requisito para o peito.",
+   "D": "**Amamentar, desde que vacina e imunoglobulina sejam feitas em duas horas** acerta ao liberar a amamentação logo após o parto e erra ao impor uma condição que não existe. O prazo recomendado para a profilaxia é de 12 horas, e ele não tem relação com a liberação do aleitamento. É a distratora mais perigosa, porque parece a resposta certa com um cuidado a mais.",
+   "E": "**Não amamentar até vacina e imunoglobulina serem aplicadas** é a versão mais restritiva do mesmo erro. Seria a conduta se o leite transmitisse a infecção de forma relevante, o que os estudos não mostram. Na prática, a espera favorece o uso de complemento e atrapalha o estabelecimento da amamentação, que foi o motivo declarado pela banca para a questão."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 2, Breastfeeding and Human Milk, seção Transmission of Infectious Agents via Human Milk (Hepatitis B Virus)",
+    "pagina": "138"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, capítulo Hepatitis B, seção Control Measures",
+    "pagina": "449 e 450"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 12 (Infecções congênitas perinatais), Quadro 2"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 3 (Imunização do prematuro) e cap. 4 (Vacinação da gestante na prevenção do lactente), seção Vacina hepatite B"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18 (Hepatologia), cap. 3 (Hepatites virais), seções Prevenção e Prognóstico"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "45": {
+  "conceito": "Uma criança de 2 anos com difteria confirmada e quatro pessoas da casa sem sintomas. A difteria é rara, e por isso mesmo a conduta com os contatos costuma ser esquecida. Ela tem quatro peças, e a questão é montada trocando ou retirando uma delas em cada alternativa.\n\n### Quem é contato\n\nContato próximo é quem mora na mesma casa ou tem contato respiratório íntimo ou contato físico habitual com o doente. Pai, mãe e os dois irmãos entram todos.\n\n### As três medidas que valem para todos, vacinados ou não\n\n1. **Vigilância por 7 dias**, à procura de sinais da doença.\n2. **Cultura** de nariz e garganta para o *Corynebacterium diphtheriae*, que identifica o portador, isto é, quem carrega a bactéria sem adoecer e pode transmiti-la.\n3. **Antibiótico profilático**: eritromicina por via oral durante 7 a 10 dias, ou penicilina benzatina em dose única intramuscular. A penicilina benzatina é preferida para o contato que não poderá ser acompanhado.\n\nO ponto que as alternativas exploram: o antibiótico é dado a todos os contatos próximos, qualquer que seja a situação vacinal. Estar vacinado não dispensa a profilaxia.\n\n### A quarta medida depende da carteira de vacinação\n\nA vacina contra a difteria é um toxoide, a toxina inativada, e entra de acordo com o que cada contato já recebeu:\n\n| Situação vacinal do contato | Vacina |\n|---|---|\n| Imunizado, com reforço nos últimos 5 anos | não precisa |\n| Imunizado, sem reforço nos últimos 5 anos | uma dose de reforço, na formulação da idade |\n| Criança que ainda não recebeu a quarta dose | aplicar a dose |\n| Menos de 3 doses ou situação desconhecida | iniciar ou completar o esquema primário |\n\nNo calendário brasileiro, as doses com componente diftérico são dadas aos 2, 4 e 6 meses, com reforços aos 15 meses e aos 4 anos. Os irmãos de 3 e 5 anos, se estiverem em dia, receberam dose há menos de 5 anos; os pais muito provavelmente precisarão do reforço.\n\n### O que não se faz e o que vem depois\n\nA antitoxina diftérica (o soro) é tratamento do doente; não é recomendada para contatos, mesmo não imunizados, por não haver evidência de benefício adicional. Se a cultura de um contato vier positiva, ele é portador: repete-se a cultura depois do antibiótico e, se persistir positiva, faz-se novo curso de eritromicina.",
+  "correta": "**A: solicitar cultura de nasofaringe, observar por sete dias e prescrever eritromicina e toxóide diftérico para aqueles que não receberam reforço nos últimos cinco anos.** Estão aqui as quatro peças: cultura, vigilância por 7 dias, antibiótico profilático e vacina condicionada ao tempo desde o último reforço (Nelson, 22ª ed., cap. 233; Red Book 2024, capítulo Diphtheria). A leitura correta da frase é a da banca: eritromicina para todos os contatos, e o toxoide reservado a quem está há mais de 5 anos sem reforço. A eritromicina não depende da situação vacinal.",
+  "incorretas": {
+   "B": "**Eritromicina e toxoide para as crianças; cultura e eritromicina para os adultos** divide a conduta pela idade, quando o critério é a situação vacinal. Cultura é para todos os contatos, e a vacina vai para quem está sem reforço há mais de 5 anos, o que é mais provável nos pais do que nas crianças de 3 e 5 anos com calendário em dia.",
+   "C": "**Eritromicina só para os não vacinados nos últimos cinco anos e apenas toxoide para os vacinados** inverte a lógica. O antibiótico é para todos, independentemente de vacina, e quem recebeu reforço nos últimos 5 anos é justamente quem não precisa de nova dose do toxoide. A alternativa ainda omite a cultura e a vigilância.",
+   "D": "**Cultura, observação e eritromicina e toxoide para crianças e adultos** acerta três peças e erra a quarta ao vacinar todos sem olhar a carteira. Quem recebeu reforço nos últimos 5 anos não precisa de nova dose. É a distratora mais próxima da correta, e o detalhe que a derruba é só esse.",
+   "E": "**Apenas cultura de nasofaringe e observação clínica** deixa os contatos sem antibiótico profilático e sem atualização vacinal. Esperar o resultado da cultura para agir não é a recomendação: a profilaxia é iniciada em todos os contatos próximos, e a cultura serve para identificar portadores que precisarão de controle depois do tratamento."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 233 (Diphtheria), seção Asymptomatic Case Contacts",
+    "pagina": "1728"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, capítulo Diphtheria, seção Control Measures (Care of Exposed People)",
+    "pagina": "359 e 360"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacinas combinadas com o componente coqueluche"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

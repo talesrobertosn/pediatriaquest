@@ -1,0 +1,39 @@
+{
+ "22": {
+  "alerta": "A resposta continua valendo: encefalopatia nos sete dias seguintes a uma vacina com componente coqueluche contraindica qualquer nova dose desse componente, de células inteiras ou acelular. O que mudou foi o calendário em volta do caso: hoje a segunda dose contra sarampo, caxumba e rubéola é dada aos 15 meses (tetra viral), e não mais como reforço entre 4 e 6 anos, e o segundo reforço da tríplice bacteriana é aos 4 anos (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1).",
+  "conceito": "A vacina tríplice bacteriana junta três antígenos: o toxoide diftérico, o toxoide tetânico e o componente coqueluche (pertussis). Quase tudo o que ela causa de reação vem do terceiro. Por isso, diante de um evento adverso importante, a pergunta prática é uma só: dá para manter o componente coqueluche trocando a formulação, ou é preciso tirá-lo de vez?\n\n### O que o componente coqueluche pode causar\n\nO Tratado de Pediatria da SBP (6ª ed., seção 21, cap. 1) descreve o componente pertussis como o responsável pela maior reatogenicidade da vacina: febre, irritabilidade, sonolência e reações no local da aplicação. Entre os eventos graves, cita a síndrome hipotônica hiporresponsiva (que o Red Book 2024 também chama de colapso ou estado semelhante a choque), a convulsão febril e o choro persistente. A vacina acelular, feita só com frações purificadas da bactéria, tem risco menor desses eventos e eficácia semelhante à de células inteiras.\n\n### Três degraus de conduta\n\n| O que aconteceu depois da dose | O que fazer nas doses seguintes |\n|---|---|\n| Febre alta, irritabilidade, choro persistente, episódio hipotônico hiporresponsivo, convulsão febril | Notificar e continuar o esquema com a tríplice acelular (DTPa) |\n| Encefalopatia nos sete dias seguintes | Contraindicar qualquer vacina com componente coqueluche, de células inteiras ou acelular, e completar com a dupla infantil (DT) |\n| Criança que chega aos 7 anos com esquema por completar | Passar para a dupla adulto (dT) ou a tríplice acelular do adulto (dTpa) |\n\nAs duas primeiras linhas estão no Tratado de Pediatria da SBP, 4ª ed. (seção 14, cap. 25); a terceira, no quadro de profilaxia do tétano da 6ª ed. (seção 8, cap. 3, Anexo 3), que separa os produtos por idade: DTP ou DT de 1 a 7 anos, dT ou dTpa acima de 7 anos. O Red Book 2024 diz o mesmo com outras palavras: encefalopatia (coma, rebaixamento do nível de consciência ou convulsões prolongadas) sem outra causa identificável, até sete dias depois de uma dose, é contraindicação ao componente pertussis; já o episódio hipotônico hiporresponsivo não contraindica doses seguintes.\n\n### Lendo o caso\n\nA criança teve, no quinto dia depois da tríplice bacteriana, três crises convulsivas e alteração de comportamento que durou 72 horas. Não é uma convulsão febril isolada nas primeiras horas: é um quadro neurológico prolongado, dentro da janela de sete dias. Isso é encefalopatia pós-vacinal, e o degrau é o segundo. Aos 5 anos ela ainda está na faixa da dupla infantil. A história não muda nada na vacina de sarampo, caxumba e rubéola, que não tem relação com o evento.\n\n> **Na prova:** convulsão ou episódio hipotônico depois da DTP, trocar por acelular. Encefalopatia em até sete dias, nunca mais coqueluche: dupla infantil até os 7 anos, dupla adulto depois.",
+  "correta": "**C: dupla do tipo infantil.** Convulsões repetidas com alteração de comportamento por 72 horas, no quinto dia depois da tríplice bacteriana, configuram encefalopatia. Nesses casos está contraindicada qualquer dose seguinte, seja com a vacina de células inteiras, seja com a acelular, e o esquema é completado com a dupla infantil (Tratado de Pediatria da SBP, 4ª ed., seção 14, cap. 25, vacina tríplice bacteriana; mesma regra no Red Book 2024, capítulo Pertussis). Aos 5 anos a formulação é a infantil, usada de 1 a 7 anos (Tratado, 6ª ed., seção 8, cap. 3, Anexo 3).",
+  "incorretas": {
+   "A": "**Tetravalente** era, em 2008, a tríplice bacteriana de células inteiras combinada com a vacina contra o *Haemophilus influenzae* tipo b. Traz o componente coqueluche inteiro, justamente o que está proibido para esta criança. Além disso, era vacina do primeiro ano de vida, não do reforço dos 5 anos.",
+   "B": "**Dupla do tipo adulto** acerta ao retirar o componente coqueluche, mas erra a faixa etária. A dT fica para quem tem mais de 7 anos; de 1 a 7 anos o produto é a DT (Tratado, 6ª ed., seção 8, cap. 3, Anexo 3). Seria a resposta se o mesmo paciente chegasse com 7 anos ou mais.",
+   "D": "**Tríplice bacteriana celular** repete exatamente a vacina que provocou o quadro. Depois de encefalopatia, nenhuma dose com componente coqueluche pode ser aplicada (Tratado, 4ª ed., seção 14, cap. 25).",
+   "E": "**Tríplice bacteriana acelular** é a distratora que mais engana, porque é a troca certa para os eventos graves mais comuns: episódio hipotônico hiporresponsivo e convulsão febril. A acelular reduz o risco, mas ainda contém antígenos da coqueluche. Na encefalopatia a contraindicação alcança as duas formulações (Tratado, 4ª ed., seção 14, cap. 25; Red Book 2024, capítulo Pertussis)."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacinas combinadas com o componente coqueluche"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 14 (Infectologia), cap. 25 (Imunizações), vacina tríplice bacteriana",
+    "pagina": "1083"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8 (Drogas e Violência), cap. 3 (A violência na atualidade dentro e fora de casa), Anexo 3 (Profilaxia do tétano)"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "ed. 2024",
+    "capitulo": "Pertussis (Whooping Cough), seção Contraindications and Precautions to DTaP Immunization",
+    "pagina": "664"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

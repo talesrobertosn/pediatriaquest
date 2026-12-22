@@ -1,0 +1,27 @@
+{
+ "21": {
+  "alerta": "A resposta continua correta, e hoje por um motivo mais forte. Em 2015 o Ministério da Saúde ainda mandava aplicar uma segunda dose de BCG na criança sem cicatriz depois de 6 meses da vacina; com 1 mês de vida, portanto, era cedo demais para pensar nisso. Essa regra caiu: a repetição da BCG nas crianças que não desenvolveram cicatriz não é mais recomendada, em idade nenhuma (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1). Para a prova atual: sem cicatriz, com dose registrada, não se revacina.",
+  "conceito": "A BCG é a única vacina do calendário que o pediatra consegue \"ver\" no exame físico. Isso criou a tentação de tratar a cicatriz como prova de proteção, e a ausência dela como prova de falha. As duas leituras estão erradas, e a questão explora exatamente esse engano em um lactente de 1 mês.\n\n### Como a lesão vacinal evolui\n\nA vacina é aplicada por via intradérmica na inserção do músculo deltoide do braço direito, de preferência ainda na maternidade, em recém-nascidos com pelo menos 2.000 g (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1). A reação local demora. O Tratado, 4ª ed. (seção 14, cap. 25), descreve o tempo de evolução da lesão como de 6 a 12 semanas, podendo se estender até 24 semanas. A 6ª ed. acrescenta que a cicatrização pode ser mais lenta, com evolução de mais de 6 meses.\n\nUm lactente vacinado ao nascer e examinado com 1 mês está na quarta ou quinta semana depois da dose. Não ter cicatriz nesse momento é o esperado, não um achado.\n\n### O que a cicatriz diz e o que não diz\n\nA cicatriz é um registro de que a vacina foi aplicada. Ela não mede imunidade. O comentário oficial da banca lembra que parte das crianças vacinadas nunca forma cicatriz e que não há evidência de relação entre cicatriz e proteção; por isso a ausência de marca não permite afirmar que a criança não está imunizada. A norma atual vai na mesma direção ao dispensar a revacinação.\n\n### A regra de revacinação, antes e agora\n\n| Época | Criança vacinada, sem cicatriz |\n|---|---|\n| Até a regra antiga (Tratado, 4ª ed., 2017) | Segunda dose se, após 6 meses da primeira, não houvesse cicatriz |\n| Atual (Tratado, 6ª ed., 2025) | Não revacinar |\n\nO que continua valendo é vacinar quem comprovadamente não recebeu a dose: crianças menores de 5 anos não vacinadas devem receber a BCG.\n\n### E a prova tuberculínica?\n\nA prova tuberculínica (PPD) serve para investigar infecção pelo bacilo da tuberculose, por exemplo em contatos de um doente. Ela não entra na decisão sobre a cicatriz vacinal: nem a regra antiga nem a atual pedem o teste para decidir se a BCG \"pegou\".\n\n### Aplicando ao caso\n\nDose registrada na maternidade, 1 mês de vida, sem cicatriz. A conduta é tranquilizar a família, explicar que a lesão ainda pode aparecer e seguir a puericultura. Nenhum exame, nenhuma nova dose.\n\n> **Na prova:** BCG sem cicatriz não se repete. Cicatriz registra a vacina, não mede a proteção.",
+  "correta": "**B: não há necessidade de repetir a vacina.** Com 1 mês de vida a lesão vacinal ainda está no começo da evolução, que leva de 6 a 12 semanas e pode chegar a 24 (Tratado de Pediatria da SBP, 4ª ed., seção 14, cap. 25). Na regra da época, a segunda dose só era cogitada se não houvesse cicatriz depois de 6 meses da primeira. Na regra atual, a repetição da BCG em quem não apresentou cicatriz não é mais recomendada (Tratado, 6ª ed., seção 21, cap. 1). Pelos dois caminhos, não se revacina este lactente.",
+  "incorretas": {
+   "A": "**Solicitar um PPD** não tem lugar aqui. A prova tuberculínica investiga infecção tuberculosa; não é exame para conferir resposta à vacina, e a decisão sobre a BCG nunca dependeu dela. Em um lactente saudável de 1 mês, sem contato com tuberculose, o teste só geraria dúvida.",
+   "C": "**A ausência de cicatriz é certeza de que a criança não está imunizada** confunde marca com proteção. A cicatriz indica que a vacina foi aplicada; a falta dela não prova falha vacinal. E, no caso, com 1 mês, nem sequer houve tempo para a cicatriz se formar.",
+   "D": "**Até o sexto mês poderá ser revacinada, sem PPD anterior** é a distratora mais perigosa, porque mistura um trecho verdadeiro com um falso. É verdade que não se pede PPD. Mas a regra antiga era o contrário do que a frase diz: esperava-se completar 6 meses da primeira dose para então revacinar, justamente porque a lesão pode demorar. Revacinar antes disso nunca foi recomendado, e hoje não se revacina em momento algum."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina BCG"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 14 (Infectologia), cap. 25 (Imunizações), vacina BCG, esquema vacinal e evolução da lesão vacinal",
+    "pagina": "1079-1080"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}
