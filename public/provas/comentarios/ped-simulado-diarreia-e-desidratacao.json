@@ -1,0 +1,792 @@
+{
+ "1": {
+  "conceito": "A criança não tem nenhum sinal de desidratação: é ==plano A==, tratamento em casa [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]]. O objetivo não é corrigir uma falta, é impedir que ela apareça.\n\n### Quanto oferecer depois de cada evacuação\n\n| Idade | Volume |\n|---|---|\n| menos de 1 ano | 50 a 100 mL |\n| 1 a 10 anos | ==100 a 200 mL== |\n| mais de 10 anos | o que aceitar |\n\nÉ o quadro do Ministério [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]], repetido pelo Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]] e pela SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 268]]. A USP muda o corte: 50 a 100 mL até os 2 anos [[Pronto-Socorro USP, cap. 32, p. 565]]. Aos 3 anos, todos dão a mesma resposta.\n\n### O que serve e o que não serve\n\nO intestino doente continua absorvendo ==sódio e glicose juntos, e a água vai atrás== [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 268]] [[cap. 25, p. 269]]. Servem o soro oral, a água, a água de coco e a sopa. Não servem refrigerante, café, suco industrializado e chá adoçado [[Pronto-Socorro USP, cap. 32, p. 565]].\n\nO chá sem açúcar divide os livros: Ministério e USP aceitam [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]] [[Pronto-Socorro USP, cap. 32, p. 565]]; o capítulo de emergências do Tratado não indica [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]. Por isso ele ficou fora das opções.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 13), perguntando por que refrigerante não reidrata, e pode cobrar assim: dar a consulta pronta e pedir a orientação sobre bebidas em casa.",
+  "correta": "**C: Soro oral, água e água de coco, com 100 a 200 mL após cada evacuação.** As bebidas são as aceitas pela USP [[Pronto-Socorro USP, cap. 32, p. 565]] e o volume é o da faixa de 1 a 10 anos [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]].",
+  "incorretas": {
+   "A": "**Refrigerante sem gás.** Tirar o gás não muda a composição. O Ministério e o Tratado mandam não usar refrigerante [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]].",
+   "B": "**Suco adoçado.** Suco industrializado está na lista de líquidos inadequados da USP [[Pronto-Socorro USP, cap. 32, p. 565]]. A oferta também é por evacuação, e não por refeição.",
+   "D": "**Só água e pausa dos sólidos.** Água pode, mas a alimentação habitual continua, para prevenir desnutrição [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1571"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "268, 269"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "565"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Decore um número e deduza o resto: na solução hiposmolar, ==sódio e glicose são iguais, 75 e 75== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]].\n\n| Componente | Padrão | Hiposmolar |\n|---|---|---|\n| Sódio | 90 | ==75== |\n| Potássio | 20 | 20 |\n| Cloro | 80 | 65 |\n| Glicose | 111 | ==75== |\n| Osmolaridade | 311 | ==245== |\n\nFonte: [[cap. 4, p. 1571]]. **Osmolaridade** é a concentração total de partículas.\n\n### Por que os dois números andam juntos\n\nO sódio e a glicose entram na célula do intestino pelo mesmo transporte, e a água segue. Essa porta continua aberta durante a gastroenterite, seja qual for o agente [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 268]] [[cap. 25, p. 269]].\n\n### O que se ganhou com menos partículas\n\nA versão hiposmolar reduziu vômitos, volume e duração da diarreia em lactentes e a chance de sódio alto [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]]. A USP acrescenta menos necessidade de hidratação venosa [[Pronto-Socorro USP, cap. 32, p. 565]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 13), sobre o sódio do refrigerante, e pode cobrar assim: pedir a composição do soro que de fato reidrata.",
+  "correta": "**A: Sódio 75, glicose 75 e osmolaridade total de 245.** É a coluna hiposmolar da tabela do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]], com os 245 confirmados pela USP [[Pronto-Socorro USP, cap. 32, p. 565]].",
+  "incorretas": {
+   "B": "**Sódio 90 e osmolaridade 311.** É a solução padrão, mais antiga, que perdeu para a hiposmolar em vômitos e volume de fezes [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]].",
+   "C": "**Sódio 154 sem glicose.** É o soro fisiológico, de uso venoso [[Pronto-Socorro USP, cap. 77, p. 1469]]. Sem glicose, falta o par que leva o sódio para dentro da célula [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 268]].",
+   "D": "**Pouco sódio e muito açúcar.** Composição inventada para lembrar uma bebida doce. Líquido açucarado pode piorar a desidratação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1571"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "268, 269"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "565"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 77 (Fluidoterapia de manutenção)",
+    "pagina": "1469"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "O primeiro passo diante do vômito é sempre o mesmo: ==menos volume, mais vezes==. Em geral ele cede com a própria reidratação [[Pronto-Socorro USP, cap. 32, p. 567]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]]. Aqui isso já foi feito. E agora?\n\n### O segundo passo mudou\n\nA norma de 2023 manda dar ==uma dose de ondansetrona== quando os vômitos persistem no plano B [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]]:\n\n| Idade | Dose |\n|---|---|\n| 6 meses a 2 anos | ==2 mg (0,2 a 0,4 mg/kg)== |\n| mais de 2 a 10 anos (até 30 kg) | 4 mg |\n| mais de 10 anos (mais de 30 kg) | 8 mg |\n\nNão usar em gestantes. O Tratado traz os mesmos números [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]]. Nos 10 kg do caso, 2 mg são 0,2 mg/kg.\n\n### Onde os livros diferem\n\nA USP escreve 0,1 mg/kg [[Pronto-Socorro USP, cap. 32, p. 567]]; a SOPERJ, 0,1 mg/kg (0,15 a 0,3), até 4 mg [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 273]]. O enunciado nomeia a norma para não haver dúvida.\n\nA sonda nasogástrica também é saída para o vômito que persiste, com 20 mL/kg por hora [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]]. Ela não aparece entre as opções.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 14) e em 1999 (questão 9), com a criança que vomita o soro, e pode cobrar assim: o fracionamento já foi feito e não bastou.",
+  "correta": "**D: Ondansetrona, 2 mg em dose única, e seguir com o soro oral.** É a dose da norma para 6 meses a 2 anos, e o soro continua [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]].",
+  "incorretas": {
+   "A": "**Metoclopramida.** A USP diz que não há evidência para indicá-la na diarreia aguda [[Pronto-Socorro USP, cap. 32, p. 567]]. Parar o soro por quatro horas agrava a falta de líquido.",
+   "B": "**Loperamida e soro diluído.** Antiperistáltico aumenta a gravidade e as complicações em criança [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]]. Diluir mais o envelope desfaz a proporção entre sódio e glicose [[cap. 4, p. 1571]].",
+   "C": "**Seis horas sem líquidos.** O plano B pede soro de forma contínua, até os sinais desaparecerem [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "567"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "272, 273"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1571, 1572, 1573"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Depois de algumas horas de plano B, o lactente cai em uma de três portas [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]]:\n\n1. os sinais sumiram: plano A;\n2. ==continua desidratado, sem gravidade: sonda nasogástrica (gastróclise)==;\n3. piorou para grave: plano C.\n\n**Gastróclise** é o soro oral correndo devagar pela sonda. O remédio é o mesmo; muda o caminho.\n\n### Por que não é a terceira porta\n\nEle está desperto, bebe e tem pulso cheio. Os sinais que definem gravidade são consciência alterada, não conseguir beber e pulso fraco ou ausente [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]].\n\n### A conta\n\nO cartaz do Ministério indica a sonda, mas não diz a velocidade. Quem dá o número é o Tratado: ==20 mL/kg por hora, por 4 a 6 horas== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]]. Para 9 kg: 20 x 9 = 180 mL por hora.\n\nA sonda é tão efetiva quanto a veia na desidratação moderada, menos cara e evita excesso de líquido [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]. O relógio continua contando: sem melhora após 6 horas de tratamento, o Ministério manda encaminhar ao hospital de referência [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questão 9) e 2007 (questão 42), quando a sonda era a opção precipitada, e pode cobrar assim: mudar o caso para que a sonda seja a resposta.",
+  "correta": "**B: Passar sonda nasogástrica e dar o soro oral a 180 mL por hora.** Desidratação que persiste, sem gravidade, vai para a sonda [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]], na velocidade do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]].",
+  "incorretas": {
+   "A": "**Expansão venosa.** Os 270 mL são 30 mL/kg, a primeira etapa do plano C. Faltam os sinais de gravidade que a justificam [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].",
+   "C": "**Soro concentrado.** Dois envelopes por litro dobram o sódio e a osmolaridade. A vantagem da solução atual é ter menos partículas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]].",
+   "D": "**Alta.** O paciente fica no serviço até a reidratação completa [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]]. Ter sede é sinal de falta de líquido."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1571, 1572"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Irritado, olhos fundos, sede ávida: são três sinais da coluna do meio, e dois já bastam para ==desidratação sem gravidade, plano B== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]].\n\n### A conta\n\nA norma dá ==50 a 100 mL/kg, média de 75, em 4 a 6 horas== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]]. Para 8 kg:\n\n- mínimo: 50 x 8 = 400 mL;\n- ==média: 75 x 8 = 600 mL==;\n- máximo: 100 x 8 = 800 mL.\n\nÉ só o ponto de partida. A quantidade real depende da sede, e o soro continua até os sinais desaparecerem [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]].\n\n### Os livros mudam o relógio\n\n| Fonte | Volume | Tempo |\n|---|---|---|\n| Ministério, Tratado (diarreia) e SOPERJ | 50 a 100 mL/kg | 4 a 6 horas [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 270]] |\n| Tratado (emergências) | 50 a 100 mL/kg | 2 a 4 horas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]] |\n| USP | 75 mL/kg | 4 horas [[Pronto-Socorro USP, cap. 32, p. 565]] |\n\nO leite materno continua durante a reidratação; os outros alimentos esperam [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 270]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2001 (questão 4) e 2009 (questão 41), pedindo só o plano, e pode cobrar assim: pedir também o volume, o tempo e o lugar.",
+  "correta": "**B: 600 mL de soro oral em 4 a 6 horas, no serviço.** São 75 mL/kg, no tempo da norma e sob supervisão [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]].",
+  "incorretas": {
+   "A": "**Soro pela veia.** São 20 mL/kg, volume de expansão para desidratação grave [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]. Ele bebe e tem pulso cheio.",
+   "C": "**O volume certo no lugar errado.** O plano B é feito no serviço de saúde, e a criança fica até reidratar [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]]. Em 24 horas, a correção atrasa.",
+   "D": "**200 mL/kg.** É o dobro do máximo sugerido pela norma [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "270"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "565"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Quantos sinais são precisos para sair do plano A? ==Dois== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]].\n\n| Plano | Exigência |\n|---|---|\n| A | sem sinais de desidratação |\n| B | dois ou mais sinais |\n| C | dois ou mais, com ao menos um de gravidade |\n\nAqui há um só: boca \"seca ou levemente seca\" é sinal da coluna B [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]]. Todo o resto é normal. A escala da OMS, no Tratado, segue a mesma lógica: sem dois sinais, não há desidratação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].\n\n### Contar evacuações não classifica\n\nO número de evacuações não está no quadro. Ele pesa de outro modo: mais de cinco evacuações ou mais de dois vômitos em 24 horas são ==fatores de risco== para desidratar [[Pronto-Socorro USP, cap. 32, p. 559]]. Servem para vigiar melhor, não para mudar de plano.\n\n### Duas ressalvas\n\n- A regra do ==pior cenário== não muda a resposta. O quadro a escreve para a dúvida entre ==desidratação e desidratação grave==, e não para um sinal isolado [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]].\n- A USP usa outra ferramenta, uma escala de 0 a 8 com aparência, olhos, mucosas e lágrimas. Nela, 1 a 4 pontos já são alguma desidratação [[Pronto-Socorro USP, cap. 32, p. 563]], e saliva espessa faria 1 ponto. Só que essa escala é indicada de ==1 mês a 3 anos== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 221]]. Esta criança tem quatro.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2004 (questão 26), com sinais discretos que ainda assim fechavam plano B, e pode cobrar assim: um sinal isolado, que não fecha.",
+  "correta": "**D: Sem desidratação: plano A, com sinais de alerta para retorno.** Com um sinal isolado, não se fecha desidratação pelo quadro [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]]. A família leva líquidos, dieta e sinais de alerta [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]].",
+  "incorretas": {
+   "A": "**Um sinal basta.** O quadro pede dois ou mais [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]]. Um ponto só já conta na escala da USP [[Pronto-Socorro USP, cap. 32, p. 563]], mas ela é outra ferramenta, indicada até os 3 anos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 221]].",
+   "B": "**Pelo número de evacuações.** Frequência é fator de risco [[Pronto-Socorro USP, cap. 32, p. 559]], não critério do quadro.",
+   "C": "**Grave por precaução.** Falta qualquer sinal de gravidade: consciência alterada, incapacidade de beber ou pulso fraco [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "559, 563"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "221, 222"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Na desidratação, nem todo sinal tem o mesmo peso. O quadro do Ministério marca três com asterisco, e ==sem ao menos um deles não há forma grave== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]]:\n\n- estado geral: comatoso, hipotônico, letárgico ou inconsciente;\n- sede: ==não é capaz de beber==;\n- pulso: fraco ou ausente.\n\nO Tratado mantém os mesmos três [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]]. A SOPERJ acrescenta um quarto, o enchimento capilar acima de 5 segundos [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 267]].\n\n### A sede muda de lado\n\nA sede cresce com a desidratação até certo ponto. Beber com avidez é coluna B. Quando a criança bebe mal ou não consegue beber, passou para a C [[cap. 25, p. 267]].\n\n### Sinais que enganam\n\nLágrimas ausentes aparecem nas duas colunas, B e C [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]]. Sozinhas, não separam uma da outra. O mesmo vale para os olhos fundos no quadro do Ministério [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]].\n\nOs sinais que melhor se associam à desidratação moderada a grave são enchimento capilar lento, turgor reduzido e respiração alterada [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 221]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2009 (questão 41), em que beber com avidez afastava a forma grave, e pode cobrar assim: perguntar qual achado faria o caso virar grave.",
+  "correta": "**A: Não conseguir beber o soro oferecido.** É um dos três sinais marcados como de gravidade [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]].",
+  "incorretas": {
+   "B": "**Sem lágrimas.** Está nas colunas B e C, sem asterisco [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]]. Não muda a classe.",
+   "C": "**Sede ávida.** É o sinal típico do plano B [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]], o contrário de não conseguir beber.",
+   "D": "**Irritação.** Fica na coluna B [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]]. O Tratado cita irritabilidade entre os critérios de veia na página seguinte [[cap. 4, p. 1572]], mas a tabela que classifica e a norma a mantêm no plano B [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1571, 1572"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "267"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "221"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "O caso é grave: consciência alterada, não bebe, pulso fraco. ==Plano C== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]]. A pergunta é o relógio.\n\n### A norma separa pela idade de 1 ano\n\n| Idade | Primeira etapa | Segunda etapa | Total |\n|---|---|---|---|\n| ==menos de 1 ano== | 30 mL/kg em ==1 hora== | 70 mL/kg em ==5 horas== | 6 horas |\n| a partir de 1 ano | 30 mL/kg em 30 minutos | 70 mL/kg em 2 horas e 30 minutos | 3 horas |\n\nFonte: [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]], repetida no capítulo de diarreia do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]]. O volume é igual. O bebê recebe na metade da velocidade.\n\n### A conta para 6 kg\n\n- 30 x 6 = ==180 mL== na primeira hora;\n- 70 x 6 = ==420 mL== nas cinco seguintes.\n\n### O outro esquema que ainda está nos livros\n\nO capítulo de emergências do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]] e a SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]] trazem 20 mL/kg em 30 minutos até os 5 anos, repetidos até hidratar. Daria 120 mL. Foi essa a conta da prova de 2019. Os dois livros citam a versão anterior do cartaz do Ministério. Leia no enunciado qual fonte a banca nomeia.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2019 (questão 10), com 20 mL/kg em 30 minutos num lactente, e pode cobrar assim: a mesma conta pela norma que passou a valer em 2023.",
+  "correta": "**C: 180 mL em 1 hora e, depois, 420 mL em 5 horas.** É o esquema da norma para menores de 1 ano [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]].",
+  "incorretas": {
+   "A": "**O relógio de quem já fez 1 ano.** Os volumes estão certos, mas o tempo é o da outra faixa [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].",
+   "B": "**Começar com 10 mL/kg.** Essa redução é para recém-nascidos e menores de 5 anos com cardiopatia grave [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].",
+   "D": "**Soro de manutenção.** Glicosado com fisiológico entra na fase seguinte, depois da expansão [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]. Em 24 horas, a perfusão demora demais a voltar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "271"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "A fase de expansão soma sempre ==100 mL/kg==: 30 na primeira etapa e 70 na segunda [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]. O que muda com a idade é o tempo.\n\n### A conta para 14 kg\n\n| Etapa | Volume | Tempo |\n|---|---|---|\n| 1ª | 30 x 14 = 420 mL | 30 minutos |\n| 2ª | 70 x 14 = 980 mL | 2 horas e 30 minutos |\n| ==Total== | ==1.400 mL== | ==3 horas== |\n\nA partir de 1 ano, 3 horas. Antes de 1 ano, 6 horas [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]].\n\nA USP lembra que não há consenso sobre volume e velocidade, e resume a recomendação da OMS como 100 mL/kg em 3 a 6 horas, conforme a idade [[Pronto-Socorro USP, cap. 32, p. 566]]. É a mesma conta.\n\n### O total não é piloto automático\n\nO paciente é avaliado o tempo todo. Se a desidratação não melhora, aumenta-se a velocidade [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]. A USP sugere rever a cada 30 minutos no início e depois a cada hora [[Pronto-Socorro USP, cap. 32, p. 566]].\n\nPelo esquema de 20 mL/kg em 30 minutos, do capítulo de emergências do Tratado, não há total fixo: repete-se até melhorar [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2012 (questão 9) e 2019 (questão 10), com a primeira alíquota da expansão, e pode cobrar assim: pedir o volume e o tempo totais.",
+  "correta": "**D: 1.400 mL em 3 horas.** São 420 mL em 30 minutos mais 980 mL em 2 horas e 30 minutos [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].",
+  "incorretas": {
+   "A": "**O tempo do bebê.** Seis horas são para menores de 1 ano [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].",
+   "B": "**Metade do volume.** São 50 mL/kg, o mínimo do plano B, feito por via oral [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano B]].",
+   "C": "**A manutenção do dia.** 1.000 + 50 x 4 = 1.200 mL é o cálculo da fase seguinte, para 24 horas [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "566"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "O que muda quando o coração já trabalha no limite? O volume de cada etapa, não a via.\n\n==Recém-nascidos e cardiopatas graves começam com 10 mL/kg==. Concordam nisso o Ministério [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]], os dois capítulos do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]] e a SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]]. O tempo é de 30 minutos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].\n\nA conta: 10 x 5 = ==50 mL==.\n\n### Por que reavaliar antes de repetir\n\nO capítulo de emergências manda procurar sinais de ==sobrecarga hídrica== antes de cada nova infusão [[cap. 8, p. 222]]. No cardiopata, essa parada pesa ainda mais.\n\n### Por que a veia continua obrigatória\n\n> **No livro:** \"Contudo, em caso de desidratação grave, a TRV é mandatória.\" [[cap. 8, p. 222]]\n\nTRV é a terapia de reposição venosa. Se a veia não sai, considere o acesso intraósseo [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]].\n\nO Ministério restringe a regra a recém-nascidos e a menores de 5 anos com cardiopatia grave [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]. Este lactente se encaixa.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2019 (questão 10), com a expansão do lactente sem outras doenças, e pode cobrar assim: acrescentar a cardiopatia que muda o volume.",
+  "correta": "**A: 50 mL em 30 minutos, com reavaliação antes de repetir.** São 10 mL/kg, com busca de sobrecarga antes de cada nova alíquota [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].",
+  "incorretas": {
+   "B": "**Volume de qualquer lactente.** São 30 mL/kg, a primeira etapa habitual antes de 1 ano [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]. A cardiopatia grave é a exceção.",
+   "C": "**20 mL/kg.** É a alíquota do esquema de emergências para quem não tem cardiopatia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].",
+   "D": "**Só a sonda.** Sonolência e desidratação grave limitam o uso do soro oral, por boca ou sonda [[Pronto-Socorro USP, cap. 32, p. 566]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "271"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "566"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Veia e boca não se excluem. Quando a criança consegue beber, ==em geral 2 a 3 horas depois do início, começa o soro oral junto com o venoso== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].\n\n### Quando tirar a veia\n\nSó quando ele ==ingere soro oral em quantidade suficiente para se manter hidratado== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]. O Tratado diz o mesmo [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]], e a SOPERJ também [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]].\n\n### A sequência\n\n1. expandir pela veia;\n2. acordou e bebe: soro oral ao mesmo tempo;\n3. bebe o que perde: suspender a veia;\n4. observar por ==pelo menos 6 horas== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]];\n5. reclassificar e escolher o plano A, B ou C [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].\n\nA SOPERJ conta essas 6 horas a partir da hidratação restabelecida [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]]. A alimentação volta assim que for tolerada [[cap. 25, p. 272]].\n\n### E se não melhora?\n\nSe a desidratação persiste, aumenta-se a velocidade de infusão [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]. Aqui ele melhorou, mas ainda não terminou: os olhos fundos contam.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2016 (questão 26) e 2019 (questão 10), sempre no início da expansão, e pode cobrar assim: o que fazer quando a criança acorda.",
+  "correta": "**B: Começar o soro oral já e manter a veia até ele beber o suficiente.** As duas vias se somam até a oral dar conta das perdas [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]].",
+  "incorretas": {
+   "A": "**Alta imediata.** Faltam terminar a reidratação e observar por pelo menos 6 horas [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].",
+   "C": "**Jejum de 24 horas.** A oferta oral é mantida durante a hidratação venosa, conforme a aceitação [[Pronto-Socorro USP, cap. 32, p. 566]].",
+   "D": "**Glicosado puro.** A expansão é com soro fisiológico ou Ringer; na fase seguinte, o glicosado entra misturado ao fisiológico [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "272"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "566"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Os dois servem para expandir. A norma escreve ==soro fisiológico a 0,9% ou Ringer lactato== nas duas etapas [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]], e o capítulo de diarreia do Tratado também [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]].\n\n### Frasco contra frasco\n\n| Por litro | Fisiológico | Ringer lactato |\n|---|---|---|\n| Sódio (mEq) | 154 | 130 |\n| Cloro (mEq) | ==154== | ==109== |\n| Potássio (mEq) | não tem | 4 |\n| Lactato (mEq) | não tem | 28 |\n| Osmolaridade (mOsm) | 308 | 274 |\n\nFonte: [[Pronto-Socorro USP, cap. 77, p. 1469]]. O cabeçalho do livro diz mEq por mL; é erro de impressão, os valores são por litro.\n\n### O que o cloro faz\n\n> **No livro:** \"O soro fisiológico, ou cloreto de sódio 0,9%, contém concentração de sódio próxima à do plasma, mas quantidade suprafisiológica de cloro.\" [[cap. 77, p. 1468]]\n\nInfundido depressa e em grande quantidade, ele pode causar acidose com cloro alto. O lactato ocupa parte do lugar do cloro no Ringer [[cap. 77, p. 1468]].\n\nO capítulo de emergências do Tratado prefere a solução salina a 0,9%, porque reduz edema cerebral e distúrbio eletrolítico [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]. A USP aceita as duas [[Pronto-Socorro USP, cap. 32, p. 566]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2016 (questão 26) e 2012 (questão 9), com a composição do soro fisiológico, e pode cobrar assim: perguntar pelo Ringer lactato, que a norma atual também aceita.",
+  "correta": "**C: Tem menos cloro, contém lactato e é aceito na expansão.** São 109 contra 154 mEq/L de cloro, com 28 de lactato [[Pronto-Socorro USP, cap. 77, p. 1469]], e a norma o aceita [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano C]].",
+  "incorretas": {
+   "A": "**Mais cloro.** É o inverso: quem tem mais cloro e maior osmolaridade é o fisiológico [[Pronto-Socorro USP, cap. 77, p. 1469]].",
+   "B": "**Só para manutenção.** São 130 mEq/L de sódio [[Pronto-Socorro USP, cap. 77, p. 1469]]. A USP o cita entre as soluções preferíveis na desidratação grave [[cap. 32, p. 566]].",
+   "D": "**Glicose a 5%.** Ela não consta da composição do Ringer lactato na tabela [[Pronto-Socorro USP, cap. 77, p. 1469]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 77 (Fluidoterapia de manutenção)",
+    "pagina": "1468, 1469"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "566"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "Febre alta faz a mão coçar para prescrever. Pergunte antes: ==há sangue nas fezes?==\n\n### Quando o antibiótico entra\n\nA norma de 2023 restringe a ==disenteria com comprometimento do estado geral== e à cólera grave [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, uso de medicamentos]]. USP e SOPERJ somam imunodeprimidos, portadores de prótese e disseminação para fora do intestino [[Pronto-Socorro USP, cap. 32, p. 568]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]]. Esta criança não está em nenhum grupo.\n\n### O que fazer com os 39,4 ºC\n\nA mesma norma responde: com ==39 ºC ou mais==, além da diarreia, investigar e tratar outras causas, como pneumonia, otite, amigdalite e infecção urinária [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]]. O Tratado avisa que a diarreia do lactente pode acompanhar pneumonia, otite, infecção urinária, meningite e sepse [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1570]].\n\n### Por que não tratar por garantia\n\nO uso sem critério traz resistência, mais síndrome hemolítico-urêmica quando o agente é a Escherichia coli da toxina shiga e diarreia mais longa por SALMONELLA [[cap. 4, p. 1573]].\n\n> **No livro:** \"Diarreia aquosa apenas se houver exposição à cólera.\" [[Pronto-Socorro USP, cap. 32, p. 568]]\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questão 17), em que o sangue, e não a febre, abria a indicação, e pode cobrar assim: tirar o sangue e deixar a febre.",
+  "correta": "**D: Não dar antibiótico e procurar outro foco para a febre.** Fezes aquosas em criança sem risco não pedem antibiótico [[Pronto-Socorro USP, cap. 32, p. 568]], e a febre de 39 ºC ou mais pede outro diagnóstico [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]].",
+  "incorretas": {
+   "A": "**Azitromicina pela febre.** A febre alta reforça a indicação quando há sangue; sozinha, não a abre [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]].",
+   "B": "**Metronidazol.** Antiparasitário é só para amebíase ou giardíase nas situações definidas pela norma [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, uso de medicamentos]]. Um dia de diarreia aquosa não é uma delas.",
+   "C": "**Ceftriaxona até a cultura.** Exames nem são rotina na diarreia aguda comum [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1570]]. Falta a indicação que sustentaria a injeção."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "568"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "272"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1570, 1573"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "**Disenteria** é diarreia com sangue ou leucócitos nas fezes [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1568]]. A principal suspeita é a SHIGELLA [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]]. A criança tem sangue e estado geral comprometido, febre persistente e tenesmo: a indicação está fechada [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]].\n\n### A tabela que vale hoje\n\n| Quem | Primeira escolha | Alternativa |\n|---|---|---|\n| até 30 kg (até 10 anos), a partir de 3 meses | ==azitromicina 10 mg/kg no 1º dia e 5 mg/kg por mais 4== | ceftriaxona 50 mg/kg, intramuscular, 3 a 5 dias |\n| menos de 3 meses ou imunodeficiência | ceftriaxona 50 a 100 mg/kg, endovenosa | |\n| mais de 30 kg (mais de 10 anos) | ciprofloxacino 500 mg de 12 em 12 horas, 3 dias | ceftriaxona 50 a 100 mg/kg, intramuscular, 3 a 5 dias |\n\nFonte: [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]]. Conta para 16 kg: 10 x 16 = 160 mg e 5 x 16 = 80 mg.\n\n### Por que os livros parecem discordar\n\nA SOPERJ traz ciprofloxacino para a criança [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]], que era o esquema do cartaz anterior [[Ministério da Saúde, Manejo do paciente com diarreia, versão anterior de 2013]]. O Tratado cita ceftriaxona ou azitromicina, sem dizer qual vem primeiro [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]]. A USP usa outra dose de azitromicina na SHIGELLA: 12 mg/kg e depois 6 mg/kg [[Pronto-Socorro USP, cap. 32, p. 569]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questão 18), quando a resposta era sulfametoxazol-trimetoprim, e pode cobrar assim: a mesma cena com a norma atual, que trocou a droga.",
+  "correta": "**A: Azitromicina oral: 160 mg no primeiro dia e 80 mg por dia por mais quatro dias.** É a primeira escolha da norma até 30 kg, com a dose calculada para 16 kg [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]].",
+  "incorretas": {
+   "B": "**A resposta de 1999.** A SOPERJ registra que ele não é mais recomendado, pela alta resistência da SHIGELLA no Brasil [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]].",
+   "C": "**Dose de quem pesa mais de 30 kg.** Na norma atual, o ciprofloxacino é para maiores de 10 anos [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]].",
+   "D": "**Metronidazol.** Fica para a amebíase: quando falha o tratamento da SHIGELLA ou o exame mostra a ameba com hemácias dentro [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, uso de medicamentos]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1568, 1573"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "272"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "569"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia (cartaz, versão anterior)",
+    "edicao": "arquivo de 2013, Biblioteca Virtual em Saúde",
+    "capitulo": "Identificar disenteria; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://bvsms.saude.gov.br/bvs/cartazes/manejo_paciente_diarreia_cartaz.pdf"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "Quem começa antibiótico para disenteria marca o retorno: ==reavaliar em 2 dias== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]].\n\n### O que decide é a idade\n\nSe o sangue persiste 48 horas após o início do tratamento [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]]:\n\n| Idade | Conduta |\n|---|---|\n| ==até 10 anos== | ==encaminhar para internação== |\n| mais de 10 anos, bom estado | planos A, B ou C, sem antibiótico |\n| mais de 10 anos, estado comprometido | ceftriaxona intramuscular ou internação |\n\nRepare: na criança, estar hidratada e desperta não muda o destino.\n\n### O que pode estar por trás\n\n- **Ameba.** A norma reserva o metronidazol para quando falha o tratamento da SHIGELLA ou o exame mostra a ameba com hemácias dentro [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, uso de medicamentos]].\n- **Escherichia coli da toxina shiga.** Causa sangue nas fezes e pode levar à síndrome hemolítico-urêmica [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1569]]: anemia hemolítica, plaquetas baixas e lesão renal aguda [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 103]].\n- **Invaginação intestinal** no lactente com diarreia e sangue [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 266]].\n\nSão motivos para investigar no hospital, e não para prolongar a tentativa em casa.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questões 17 e 18), com a indicação e a droga, e pode cobrar assim: o que fazer quando o sangue não some.",
+  "correta": "**C: Encaminhar para internação hospitalar.** Até os 10 anos, sangue que persiste após 48 horas de tratamento leva à internação [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]].",
+  "incorretas": {
+   "A": "**Esperar o fim do esquema.** O corte da norma é de 48 horas [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]], e não de cinco dias.",
+   "B": "**Loperamida.** Aumenta a gravidade e as complicações, sobretudo na diarreia invasiva [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]].",
+   "D": "**Sulfametoxazol-trimetoprim.** Deixou de ser recomendado pela resistência da SHIGELLA [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1569, 1573"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 3 (Síndrome hemolítico-urêmica)",
+    "pagina": "103"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "266, 272"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Sangue nas fezes costuma empurrar para o antibiótico. Esta bactéria é a exceção.\n\n### Por que não tratar\n\nA USP não recomenda antibiótico na Escherichia coli produtora de toxina shiga, pelo ==risco de evolução para síndrome hemolítico-urêmica== [[Pronto-Socorro USP, cap. 32, p. 569]]. O Tratado lista o mesmo risco entre os danos do uso sem critério [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]].\n\n### O que vigiar\n\nA **síndrome hemolítico-urêmica** junta três achados [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 103]]:\n\n- anemia hemolítica, com hemácias quebradas;\n- plaquetas baixas;\n- ==lesão renal aguda==.\n\nA infecção por essa bactéria é a causa mais comum da síndrome na infância [[cap. 3, p. 103]]. Por isso se acompanham palidez, urina, hemograma e função renal.\n\n### Uma pista na tabela do Tratado\n\nO grupo êntero-hemorrágico tem o gado como principal reservatório e causa sangue sem leucócitos nas fezes [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1569]].\n\nE sem o resultado do exame? Vale a regra da norma: sangue com comprometimento do estado geral, febre alta persistente, dor ou tenesmo [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, etapa D]]. A coprocultura ajuda a corrigir a rota [[Pronto-Socorro USP, cap. 32, p. 564]]. A síndrome está no resumo de Síndromes glomerulares.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1999 (questão 17), em que sangue nas fezes levava ao antibiótico, e pode cobrar assim: mostrar o agente em que o antibiótico faz mal.",
+  "correta": "**B: Manter a hidratação, sem antibiótico, e vigiar hemograma e função renal.** Não se dá antibiótico para esse agente [[Pronto-Socorro USP, cap. 32, p. 569]]. O cuidado é hidratar e procurar cedo anemia, plaquetas baixas e lesão renal [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 103]].",
+  "incorretas": {
+   "A": "**Azitromicina.** Serve para SHIGELLA, Campylobacter e Escherichia coli enterotoxigênica [[Pronto-Socorro USP, cap. 32, p. 569]]. Para a produtora de toxina shiga, a mesma tabela não recomenda antibiótico.",
+   "C": "**Ceftriaxona pelo sangue.** O sangue abre a suspeita, mas o agente já foi identificado e muda a decisão [[Pronto-Socorro USP, cap. 32, p. 569]].",
+   "D": "**Loperamida.** Antiperistáltico não é recomendado em criança com diarreia aguda e aumenta as complicações [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "564, 569"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1569, 1573"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 3 (Síndrome hemolítico-urêmica)",
+    "pagina": "103"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "O mecanismo é conhecido: a **lactase**, enzima que quebra o açúcar do leite, fica no topo da vilosidade e ==cai mais que as outras quando a mucosa é lesada==, como na diarreia por rotavírus [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1665]]. A lactose que sobra é fermentada no cólon, e ==as fezes ácidas provocam assadura== [[cap. 5, p. 1577]].\n\nEntão basta tirar a lactose? Na maioria das vezes, não.\n\n### O que os livros mandam fazer com o leite\n\n- Tratado: na maioria das vezes não é preciso ==diluir o leite nem usar fórmula sem lactose== [[cap. 4, p. 1572]].\n- SOPERJ: em casa, não diluir nem trocar [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]].\n- USP: a restrição pode beneficiar ==desnutridos com desidratação grave== [[Pronto-Socorro USP, cap. 32, p. 567]].\n\nO lactente do caso é eutrófico e está hidratado.\n\n### E a pele\n\nDobras poupadas falam por ==dermatite irritativa== [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 2, p. 1772]]. Limpeza suave, sem lenço umedecido, troca frequente e creme de barreira previnem e reduzem as lesões [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 7, p. 1355]].\n\nA candidíase seria outra coisa: área úmida e bem demarcada, com pequenas lesões satélites [[cap. 4, p. 1324]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2011 (questão 21), pela causa da assadura, e pode cobrar assim: pedir a conduta, em que o aluno se apressa a trocar o leite.",
+  "correta": "**A: Manter a fórmula sem diluir, trocar mais a fralda e usar creme de barreira.** A alimentação habitual segue [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]], e a pele se trata com higiene e barreira [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 7, p. 1355]].",
+  "incorretas": {
+   "B": "**Tirar a lactose.** Não é rotina em criança eutrófica com quadro agudo [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]]. Fórmula sem lactose é tema da diarreia persistente [[cap. 4, p. 1573]].",
+   "C": "**Diluir a fórmula.** O Tratado e a SOPERJ não recomendam [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]]. O lactente receberia menos calorias quando mais precisa.",
+   "D": "**Pausa e antifúngico.** Não há jejum em criança hidratada [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]], e faltam os sinais de candidíase [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 4, p. 1324]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 12 (Intolerância aos açúcares da dieta)",
+    "pagina": "1665"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 5 (Diarreia crônica)",
+    "pagina": "1577"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572, 1573"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "269"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "567"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 36 (Ginecologia), cap. 2 (Vulvovaginite na infância)",
+    "pagina": "1772"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 7 (Dermatite de contato em crianças)",
+    "pagina": "1355"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 4 (Micoses superficiais)",
+    "pagina": "1324"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "A regra é curta: ==vomitou ou regurgitou, não se repete a dose== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]]. A norma do Ministério diz o mesmo [[Instrução Normativa do Calendário Nacional de Vacinação 2026, p. 16 a 18]].\n\n### O esquema\n\nA vacina é de vírus vivo atenuado, por boca [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]]:\n\n| Vacina | Rede | Doses |\n|---|---|---|\n| Monovalente | pública | ==2 e 4 meses== |\n| Pentavalente | privada | 2, 4 e 6 meses |\n\nEla protege sobretudo contra as formas graves [[cap. 1, p. 25]].\n\n### Os limites de idade mudaram\n\n| Dose da rede pública | Norma vigente | Tratado de 2025 |\n|---|---|---|\n| 1ª | até 11 meses e 29 dias [[Instrução Normativa do Calendário Nacional de Vacinação 2026, p. 16 a 18]] | até 3 meses e 15 dias [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]] |\n| 2ª | até 23 meses e 29 dias [[Instrução Normativa do Calendário Nacional de Vacinação 2026, p. 16 a 18]] | até 7 meses e 29 dias [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]] |\n\nNa prática, vale a norma. O lactente do caso está dentro dos dois limites.\n\n### Quando adiar ou não dar\n\nAdie diante de doença grave, vômitos ou diarreia. Imunodepressão e malformação do tubo digestivo contraindicam [[cap. 1, p. 26]]. A norma acrescenta quem já teve invaginação intestinal [[Instrução Normativa do Calendário Nacional de Vacinação 2026, p. 16 a 18]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2015 (questão 4), com a idade em que a vacina é dada, e pode cobrar assim: a dúvida que aparece na sala de vacina.",
+  "correta": "**D: Não repetir e manter a próxima dose para os quatro meses.** Não se repete a dose regurgitada [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]] [[Instrução Normativa do Calendário Nacional de Vacinação 2026, p. 16 a 18]], e a segunda segue aos 4 meses.",
+  "incorretas": {
+   "A": "**Repetir na hora.** O Tratado diz que não é recomendado repetir em caso de vômito ou regurgitação [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]].",
+   "B": "**Outra vacina em uma semana.** A norma pede 60 dias entre as doses, com mínimo de 30 em situação excepcional [[Instrução Normativa do Calendário Nacional de Vacinação 2026, p. 16 a 18]]. O Tratado cita 4 semanas [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]]. Entrar uma pentavalente de rotavírus ainda obrigaria a três doses no total [[cap. 1, p. 25]].",
+   "C": "**Abandonar.** Regurgitar não está entre as contraindicações [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 26]]. Sem a segunda dose, o esquema fica incompleto."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "25, 26"
+   },
+   {
+    "livro": "Ministério da Saúde, Instrução Normativa do Calendário Nacional de Vacinação 2026",
+    "edicao": "4ª edição (atualizada em 08/10/2026)",
+    "capitulo": "Vacina rotavírus",
+    "pagina": "16 a 18",
+    "url": "https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Muitos casos ao mesmo tempo apontam para uma fonte comum. Tratar a água age antes de sair o exame.\n\n### O passo a passo\n\n1. filtrar ou coar em filtro doméstico, coador de papel ou pano limpo;\n2. ==2 gotas de hipoclorito de sódio a 2,5% para cada litro==;\n3. misturar e ==esperar 30 minutos== [[Ministério da Saúde, folheto Orientações à população em situação de enchentes, p. 1]].\n\nSem hipoclorito, ferver por 5 minutos depois de levantar fervura e deixar esfriar [[Ministério da Saúde, folheto Orientações à população em situação de enchentes, p. 1]]. Água sanitária serve se tiver de 2,0 a 2,5% de cloro ativo e nenhum aditivo, como perfume ou alvejante [[Ministério da Saúde, folheto Orientações à população em situação de enchentes, p. 1]].\n\n### Quem costuma estar por trás\n\nO norovírus é o principal agente dos surtos de gastroenterite viral por água ou alimentos, em todas as idades [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1569]]. A maioria dos agentes passa por via fecal-oral ou de pessoa a pessoa [[cap. 4, p. 1570]]. Por isso a lavagem das mãos entra na mesma conversa [[cap. 4, p. 1574]].\n\n### Os doentes\n\nClorar a água não trata quem já adoeceu. Cada criança é classificada e segue o plano A, B ou C [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, quadro de avaliação]]. Antibiótico para todos não tem lugar [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, uso de medicamentos]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2011 (questão 5), em que a resposta era clorar a água do alojamento, e pode cobrar assim: perguntar como se faz.",
+  "correta": "**B: Coar, pingar 2 gotas de hipoclorito a 2,5% por litro e esperar 30 minutos.** É a sequência do Ministério: coar, 2 gotas por litro, 30 minutos [[Ministério da Saúde, folheto Orientações à população em situação de enchentes, p. 1]].",
+  "incorretas": {
+   "A": "**Dez vezes a dose e sem espera.** São 2 gotas por litro, e os 30 minutos fazem parte do processo [[Ministério da Saúde, folheto Orientações à população em situação de enchentes, p. 1]].",
+   "C": "**Só coar.** É a primeira etapa. Falta o hipoclorito ou a fervura [[Ministério da Saúde, folheto Orientações à população em situação de enchentes, p. 1]].",
+   "D": "**Meia hora de sol.** Não está entre os métodos da orientação, que são hipoclorito ou fervura por 5 minutos [[Ministério da Saúde, folheto Orientações à população em situação de enchentes, p. 1]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1569, 1570, 1574"
+   },
+   {
+    "livro": "Ministério da Saúde, Orientações à população em situação de enchentes",
+    "edicao": "folheto, sem data impressa",
+    "capitulo": "Tratamento da água",
+    "pagina": "1",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/e/enchentes/publicacoes/orientacoes-a-populacao-em-situacao-de-enchentes.pdf"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Dois números resolvem: ==10 mg até os 6 meses, 20 mg depois==. O tempo é o mesmo, ==10 a 14 dias==, uma vez ao dia, até antes dos 5 anos [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]].\n\nTratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]], USP [[Pronto-Socorro USP, cap. 32, p. 567]] e SOPERJ [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]] trazem a mesma dose.\n\n### Por que continuar depois que a diarreia para\n\nO zinco encurta e abranda o episódio e reduz novos episódios nos 2 a 3 meses seguintes [[Pronto-Socorro USP, cap. 32, p. 567]]. Ao manter 10 a 14 dias, repõe-se o que foi perdido nas fezes [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]].\n\n### Onde a USP é mais seletiva\n\nO Ministério indica para todos os menores de 5 anos com diarreia [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, uso de medicamentos]]. A USP propõe considerar nos grupos de risco: menores de 5 anos, desnutridos ou com diarreia ou internação recente [[Pronto-Socorro USP, cap. 32, p. 567]]. O lactente do caso entra nas duas leituras.\n\n### Dois lembretes para a mãe\n\n- O zinco pode causar vômito, em geral uma vez só, nos 10 minutos após a dose. Não é motivo para parar [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]].\n- Em aleitamento exclusivo, o único líquido além do leite materno é o ==soro oral== [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2011 (questão 21), com o zinco só como opção errada, e em 2009 (questão 41), com o tratamento do lactente com diarreia, e pode cobrar assim: a dose e o tempo do zinco.",
+  "correta": "**C: 10 mg uma vez ao dia, por 10 a 14 dias.** É a dose até os 6 meses, pelo tempo completo [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]].",
+  "incorretas": {
+   "A": "**20 mg.** É a dose de quem já passou dos 6 meses [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]].",
+   "B": "**Parar com a diarreia.** São 10 a 14 dias, para repor o que se perdeu e reduzir novos episódios [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 269]].",
+   "D": "**Esperar os 6 meses.** A norma traz dose própria para os menores, de 10 mg por dia [[Ministério da Saúde, Manejo do paciente com diarreia, 2023, plano A]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, USP",
+    "edicao": "edição digital",
+    "capitulo": "cap. 32 (Diarreia aguda)",
+    "pagina": "567"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V (Emergências gastrointestinais), cap. 25 (Gastroenterite aguda)",
+    "pagina": "269"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia: avaliação do estado de hidratação do paciente (cartaz)",
+    "edicao": "arquivo de 2023, portal gov.br",
+    "capitulo": "Quadro de avaliação; planos A, B e C; etapa D; uso de medicamentos",
+    "pagina": "cartaz de uma página",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-de-hidratacao-do-paciente-arquivo-com-marcas-de-corte/@@download/file"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}
