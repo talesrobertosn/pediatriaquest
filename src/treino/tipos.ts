@@ -14,10 +14,15 @@ export type Questao = {
 export type Tentativa = {id:string; resposta:string; certa:boolean|null; data:number; segundos:number; confianca?:"chute"|"duvida"|"seguro"; modo:Modo};
 export type Modo = "treino"|"simulado";
 export type Dados = {historico:Tentativa[]; favoritas:string[]; notas:Record<string,string>};
-export type PainelProps = {questoes:Questao[]; dados:Dados; iniciar:(ids:string[],modo:Modo)=>void};
+/** O que valia para cada questão antes da revisão: no fim, o resultado diz o que mudou. */
+export type RevisaoDaSessao = {recuperacaoAtiva:boolean; antes:Record<string,{c:boolean|null;q:number;sequencia:number}>};
+export type Iniciar = (ids:string[],modo:Modo,revisao?:boolean)=>void;
+export type PainelProps = {questoes:Questao[]; dados:Dados; iniciar:Iniciar};
 export type DesempenhoProps = PainelProps & {aba:string; favoritar:(id:string)=>void};
 export type SessaoProps = {
   questoes:Questao[]; dados:Dados; modo:Modo; chave:string;
   registrar:(tentativas:Tentativa[])=>void; favoritar:(id:string)=>void; anotar:(id:string,texto:string)=>void;
   sair:()=>void; reiniciar:(ids:string[])=>void;
+  /** O acervo inteiro, para refazer erros de outros dias e treinar um tema ao fim da sessão. */
+  acervo:Questao[]; iniciar:Iniciar; revisao?:RevisaoDaSessao; titulo:string;
 };

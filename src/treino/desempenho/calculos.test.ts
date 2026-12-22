@@ -24,7 +24,7 @@ const ev = (lista: Tentativa[]) => eventosDe(lista, mapa);
 test("a primeira resposta de cada questão é marcada uma vez, em ordem de data", () => {
   const e = ev([t("a", true, 1), t("a", false, 9), t("x", true, 2), t("b", null, 3)]);
   expect(e.map((x) => [x.id, x.primeira])).toEqual([["a", true], ["b", true], ["a", false]]);
-  expect(e[0]).toMatchObject({ tema: "Neonatologia", assunto: "Icterícia", prova: "tep-2019", confianca: null });
+  expect(e[0]).toMatchObject({ tema: "Neonatologia", assunto: "Icterícia", prova: "tep-2019", confianca: "seguro" });
 });
 
 test("margem de Wilson: larga com poucas respostas, estreita com muitas", () => {
@@ -70,7 +70,7 @@ test("estados de retenção", () => {
 
 test("erros em aberto, erros com certeza e incertas olham a última resposta", () => {
   const q = porQuestao(ev([
-    t("a", false, 5, { confianca: "seguro" }), t("b", false, 5), t("c", false, 9, { confianca: "seguro" }), t("c", true, 1, { confianca: "duvida" }),
+    t("a", false, 5, { confianca: "seguro" }), t("b", false, 5, { modo: "simulado" }), t("c", false, 9, { confianca: "seguro" }), t("c", true, 1, { confianca: "duvida" }),
     t("e", true, 2, { confianca: "chute" }),
   ]));
   expect(errosPendentes(q).sort()).toEqual(["a", "b"]);

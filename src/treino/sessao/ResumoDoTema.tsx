@@ -7,6 +7,19 @@ import {Referencias} from "../../biblioteca/Referencias";
 import {TextoEditorial} from "./TextoEditorial";
 import {parteQueExplica,partesDoResumo,trechoMaisRelevante} from "./trechoDoResumo";
 
+/** Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título). */
+export function resumoDaQuestao(livros:NonNullable<ReturnType<typeof usarLivros>>,q:Questao){
+  // Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título).
+  const vinculada=livros.find(l=>l.ligacoes?.some(x=>x.questoes.includes(q.id)));
+  if(vinculada) return vinculada;
+  const longa=livros.find(l=>l.aprofundamento?.ligacoes?.some(x=>x.questoes.includes(q.id))||l.aprofundamento?.questoes?.includes(q.id));
+  if(longa) return aprofundar(longa);
+  const direto=livros.find(l=>l.questoes?.includes(q.id)) ?? livros.find(l=>l.subtemas?.includes(q.subtema));
+  if(direto) return direto;
+  const achado=indiceDeResumos(livros)(q.subtema);
+  return achado&&livros.find(l=>l.id===achado.id);
+}
+
 /**
  * O resumo do assunto, embaixo da questão corrigida. Recolhido por padrão: título, tempo de leitura e a parte que
  * mais conversa com a questão. "Ler aqui" abre o texto ali mesmo, parte por parte; "Abrir no leitor" leva ao leitor
@@ -15,18 +28,7 @@ import {parteQueExplica,partesDoResumo,trechoMaisRelevante} from "./trechoDoResu
 export function ResumoDoTema({q}:{q:Questao}){
   const livros=usarLivros();
   const [aberto,abrir]=useState(false);
-  const livro=useMemo(()=>{
-    if(!livros) return undefined;
-    // Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título).
-    const vinculada=livros.find(l=>l.ligacoes?.some(x=>x.questoes.includes(q.id)));
-    if(vinculada)return vinculada;
-    const longa=livros.find(l=>l.aprofundamento?.ligacoes?.some(x=>x.questoes.includes(q.id))||l.aprofundamento?.questoes?.includes(q.id));
-    if(longa)return aprofundar(longa);
-    const direto=livros.find(l=>l.questoes?.includes(q.id)) ?? livros.find(l=>l.subtemas?.includes(q.subtema));
-    if(direto) return direto;
-    const achado=indiceDeResumos(livros)(q.subtema);
-    return achado&&livros.find(l=>l.id===achado.id);
-  },[livros,q.id,q.subtema]);
+  const livro=useMemo(()=>livros?resumoDaQuestao(livros,q):undefined,[livros,q.id,q.subtema]);
   const partes=useMemo(()=>livro?partesDoResumo(livro.blocos):[],[livro]);
   const trecho=useMemo(()=>{
     const certa=q.gabarito&&q.alternativas?.[(q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ").indexOf(q.gabarito)];

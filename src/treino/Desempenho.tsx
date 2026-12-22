@@ -2,7 +2,8 @@ import {Incidencia} from "./desempenho/Incidencia";
 import {useEffect, useMemo, useState} from "react";
 import {ArrowRight, Bookmark, Trophy, ChevronRight, Clock3, Search} from "lucide-react";
 import type {DesempenhoProps} from "./tipos";
-import {registros} from "./historico";
+import {lembrarAntes,mudarLembrarAntes,registros} from "./historico";
+import {confiancaDa} from "./desempenho/calculos";
 import {chaveDoDia, somarDias, diaDaSemana} from "../util/dia";
 import {agrupar, analisar, curto, ordenarRevisao, type Estado} from "./desempenho/metricas";
 import {Objeto} from "../componentes/Objeto";
@@ -36,7 +37,7 @@ function Abas(props:DesempenhoProps) {
   const registro=useMemo(()=>registros(dados),[dados]);
   const {itens,tentativas}=useMemo(()=>analisar(questoes,dados.historico,registro,agora),[questoes,dados.historico,registro,agora]);
   const fila=itens.filter(i=>i.devida).sort(ordenarRevisao);
-  const comecar:Comecar=lista=>{if(lista.length) iniciar(lista.map(i=>i.q.id),"treino")};
+  const comecar:Comecar=lista=>{if(lista.length) iniciar(lista.map(i=>i.q.id),"treino",aba==="revisao")};
   const titulo=abas.find(([id])=>id===aba)?.[1]??"Desempenho";
   return <div className="ped-ds">
     <div className="ds-cabeca"><h1>{titulo}</h1><a href="#/treinar">Treinar <ArrowRight size={17}/></a></div>
@@ -65,9 +66,9 @@ function Caderno({itens,hoje,fila,comecar,props}:{
   const [limite,ampliar]=useState(12);
   const favoritas=new Set(dados.favoritas);
   const rev=aba==="revisao",erros=aba==="erros";
-  const opcoes=rev?["Para agora","Próximas","Concluídas"]:erros?["Em aberto","Corrigidos","Todos os erros"]:["Favoritas","Com anotações"];
+  const opcoes=rev?["Para agora","Próximas","Concluídas"]:erros?["Em aberto","Com certeza","Corrigidos","Todos os erros"]:["Favoritas","Com anotações"];
   const listas=rev?[fila,itens.filter(e=>!e.devida&&e.proxima).sort(ordenarRevisao),itens.filter(e=>e.dominada)]:
-    erros?[itens.filter(e=>e.ultimaCorrigida?.certa===false).sort((a,b)=>b.erros-a.erros),itens.filter(e=>e.erros&&e.ultimaCorrigida?.certa),itens.filter(e=>e.erros>0)]:
+    erros?[itens.filter(e=>e.ultimaCorrigida?.certa===false).sort((a,b)=>b.erros-a.erros),itens.filter(e=>e.ultimaCorrigida?.certa===false&&confiancaDa(e.ultimaCorrigida)==="seguro"),itens.filter(e=>e.erros&&e.ultimaCorrigida?.certa),itens.filter(e=>e.erros>0)]:
     [itens.filter(e=>favoritas.has(e.q.id)),itens.filter(e=>dados.notas[e.q.id]?.trim())];
   const atual=Math.max(opcoes.indexOf(grupo),0);
   const base=listas[atual];
@@ -81,7 +82,7 @@ function Caderno({itens,hoje,fila,comecar,props}:{
     <div className="ds-filtros">{opcoes.map((op,i)=><button key={op} aria-pressed={atual===i} onClick={()=>{trocar(op);limpar()}}>
       {op} · {listas[i].length}</button>)}</div>
     <p>{rev?["Os erros têm prioridade. A fila respeita o limite diário e as folgas do cronograma.","Questões agendadas para depois. O retorno depende da sua confiança e do ritmo de estudo.","Questões que já passaram por todas as etapas da revisão."][atual]:
-      erros?["A última resposta corrigida foi um erro. Comece pelas questões que mais errou.","Você já acertou estas questões depois de errar.","Todas as questões que você já errou pelo menos uma vez."][atual]:
+      erros?["A última resposta corrigida foi um erro. Comece pelas questões que mais errou.","Você marcou que tinha certeza e errou. É o erro que mais engana: leia o comentário com calma antes de refazer.","Você já acertou estas questões depois de errar.","Todas as questões que você já errou pelo menos uma vez."][atual]:
       ["Suas questões salvas, mesmo as que ainda não respondeu.","Pesquise pelo texto da questão ou por algo que você anotou."][atual]}</p>
     {desfazer&&!favoritas.has(desfazer)&&<div className="ds-cabeca" role="status">Questão removida das favoritas.
       <button className="botao" onClick={()=>{favoritar(desfazer);guardar("")}}>Desfazer</button></div>}
@@ -103,7 +104,7 @@ function Caderno({itens,hoje,fila,comecar,props}:{
     {resultado.length===0?<div className="ds-convite">
       <img src={base.length?gigi:erros||rev?pepe:tata} alt=""/>
       <div><h2>{base.length?"Nenhum resultado":rev?["Tudo em dia","Sem revisões agendadas","Nenhuma revisão concluída"][atual]:
-        erros?["Nenhum erro em aberto","Nenhum erro corrigido ainda","Nenhum erro registrado"][atual]:["Seu caderno está vazio","Nenhuma anotação ainda"][atual]}</h2>
+        erros?["Nenhum erro em aberto","Nenhum erro com certeza","Nenhum erro corrigido ainda","Nenhum erro registrado"][atual]:["Seu caderno está vazio","Nenhuma anotação ainda"][atual]}</h2>
         {base.length?<button className="botao" onClick={limpar}>Limpar filtros</button>:
         <a href="#/treinar">Abrir as provas</a>}</div>
     </div>:<>
@@ -112,7 +113,7 @@ function Caderno({itens,hoje,fila,comecar,props}:{
         <div className="ds-cabeca"><h3>{q.prova.nome} · {q.prova.ano} · Questão {q.numero}</h3>
           <button className="ds-marca" aria-label={"Favoritar questão "+q.numero} aria-pressed={favoritas.has(q.id)} onClick={()=>{guardar(favoritas.has(q.id)?q.id:"");favoritar(q.id)}}><Bookmark size={20} fill={favoritas.has(q.id)?"currentColor":"none"}/></button></div>
         <small>{[q.area,q.tema,q.subtema].filter(Boolean).join(" · ")}</small>
-        <p>{q.enunciado? q.enunciado.slice(0,210)+(q.enunciado.length>210?"…":"") : "Consulte o caderno oficial da prova."}</p>
+        <p>{q.enunciado? q.enunciado.slice(0,210)+(q.enunciado.length>210?"…":"") : "O enunciado desta questão não está no site."}</p>
         {erros && ultimaCorrigida && <details><summary>Conferir última tentativa</summary>
           <p>Você marcou {ultimaCorrigida.resposta}. Gabarito da questão, alternativa {q.gabarito}.</p>
         </details>}
@@ -133,6 +134,7 @@ function Agenda({itens,hoje,comecar}:{itens:Estado[];hoje:string;comecar:Comecar
   const recorte=foco?doDia(foco):[];
   const [semana,paginar]=useState(0);
   const [mensal,mudarVisao]=useState(false);
+  const [lembrar,marcarLembrar]=useState(lembrarAntes);
   const ano=Number(hoje.slice(0,4)),mes=Number(hoje.slice(5,7))-1+semana;
   const primeiro=new Date(Date.UTC(ano,mes,1));
   const primeiroDia=primeiro.toISOString().slice(0,10);
@@ -154,6 +156,7 @@ function Agenda({itens,hoje,comecar}:{itens:Estado[];hoje:string;comecar:Comecar
     </div>
     {foco&&<div className="ds-cabeca" role="status"><p>{curto(foco)}/{foco.slice(0,4)} · {recorte.length?agrupar(recorte,q=>q.tema).map(g=>g.nome+" ("+g.itens.length+")").join(", "):"Sem revisões."}</p>
       {recorte.length>0&&<button className="botao" onClick={()=>comecar(recorte.slice(0,20))}>Treinar agora · {Math.min(20,recorte.length)}</button>}</div>}
+    <label className="ds-lembrar"><input type="checkbox" checked={lembrar} onChange={e=>{mudarLembrarAntes(e.target.checked);marcarLembrar(e.target.checked)}}/> <span>Tentar lembrar antes de ver as alternativas<small>Nas sessões abertas daqui, as opções aparecem só quando você pedir.</small></span></label>
     <small><Clock3 size={14}/> Hoje inclui as atrasadas e as que ainda vão vencer. A previsão muda quando você responde.</small>
     <details><summary>Como funciona a revisão?</summary>
       <p>Ao errar, você volta ao início da sequência. Cada acerto agenda uma nova tentativa conforme a confiança marcada. Depois de acertar a última revisão, a questão sai da fila.</p>

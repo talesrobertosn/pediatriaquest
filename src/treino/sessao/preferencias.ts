@@ -11,21 +11,21 @@ function gravarJson(chave: string, valor: unknown) {
   try { localStorage.setItem(chave, JSON.stringify(valor)) } catch { /* sem armazenamento: vale só nesta visita */ }
 }
 
+/** Título e explicação de cada opção, na ordem em que aparecem em Preferências (do Orto, src/paginas/Sessao.tsx). */
 export const opcoes = {
-  embaralhar: "Embaralhar alternativas ao repetir questões no treino",
-  mapa: "Mapa ao lado no computador",
-  placar: "Placar de acertos no treino",
-  atalhos: "Atalhos ao lado",
-  dicasTeclado: "Dicas de teclado abaixo das alternativas",
-  pomodoro: "Pomodoro de foco e pausa",
-  somPomodoro: "Som ao fim de cada fase",
-  leitura: "Ocultar alternativas ao ler o comentário",
-  etiquetas: "Mostrar temas no treino",
-  etiquetasSimulado: "Mostrar temas no simulado"
-};
+  placar: ["Placar da sessão","Acertos até aqui e as sequências de acertos, na barra do alto."],
+  mapa: ["Mapa ao lado","Todas as questões da sessão ao lado da questão, no computador."],
+  atalhos: ["Atalhos ao lado","A lista de teclas ao lado da questão, no computador."],
+  dicasTeclado: ["Dica de teclas embaixo das alternativas","A linha “Teclas 1 a 5 selecionam…”, no computador."],
+  embaralhar: ["Revisão em ordem nova","Ao repetir uma questão, as alternativas mudam de lugar: vale o raciocínio, e não a letra."],
+  pomodoro: ["Pomodoro","Blocos de foco com pausa, que continuam ao trocar de questão."],
+  somPomodoro: ["Som do Pomodoro","Duas notas suaves ao fim de cada fase."],
+  etiquetas: ["Temas no treino","Área e assunto no alto da questão."],
+  etiquetasSimulado: ["Temas no simulado","Na prova de verdade o tema não aparece."]
+} as const;
 type Opcao = keyof typeof opcoes;
-const padrao:Record<Opcao,boolean> = {embaralhar:false,mapa:false,placar:false,atalhos:false,dicasTeclado:false,
-  pomodoro:false,somPomodoro:true,leitura:false,etiquetas:true,etiquetasSimulado:false};
+export const padrao:Record<Opcao,boolean> = {embaralhar:true,mapa:false,placar:false,atalhos:false,dicasTeclado:false,
+  pomodoro:false,somPomodoro:true,etiquetas:true,etiquetasSimulado:false};
 
 export function usarPreferenciasSessao(){
   const [prefs,definir]=useState(()=>{

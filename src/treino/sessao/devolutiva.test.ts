@@ -24,6 +24,7 @@ describe("devolutiva",()=>{
     expect(devolutiva({...base,certa:null,gabarito:undefined}).tipo).toBe("neutro");
     expect(devolutiva({...base,emBranco:true,certa:null}).frase).toBe("Ana, o gabarito é B.");
     expect(devolutiva({...base,discursiva:true,certa:null}).rotulo).toBe("Resposta registrada");
+    expect(devolutiva({...base,discursiva:true,certa:false}).tipo).toBe("erro");
   });
   it("diz quando a questão volta conforme a confiança",()=>{
     const r=proximoRegistro(undefined,true,1000,"seguro","B");

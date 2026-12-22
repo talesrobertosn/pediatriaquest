@@ -13,13 +13,16 @@ export function devolutiva({id,nome,certa,gabarito,marcada,turma,discursiva,emBr
 }):Devolutiva{
   const chamar=(texto:string)=>nome?nome+", "+texto:maiuscula(texto);
   const acerto=turma?.acerto??null;
-  if(emBranco) return {tipo:"neutro",rotulo:"Em branco",frase:gabarito?chamar("o gabarito é "+gabarito+"."):"Você deixou esta sem resposta."};
-  if(discursiva) return {tipo:"neutro",rotulo:"Resposta registrada",frase:chamar("compare a sua resposta com o que a banca esperava.")};
+  if(emBranco&&!discursiva) return {tipo:"neutro",rotulo:"Em branco",frase:gabarito?chamar("o gabarito é "+gabarito+"."):"Você deixou esta sem resposta."};
+  if(discursiva) return certa===null
+    ?{tipo:"neutro",rotulo:"Resposta registrada",frase:comentada?chamar("compare a sua resposta com a resposta esperada."):"Sua resposta ficou guardada. A resposta esperada desta questão ainda está em preparo."}
+    :certa?{tipo:"acerto",rotulo:"Você acertou",frase:chamar("resposta registrada como acerto.")}
+    :{tipo:"erro",rotulo:"Para revisar",frase:chamar("resposta registrada como erro.")};
   if(certa===null) return {tipo:"neutro",rotulo:"Sem nota",frase:"Esta questão está sem gabarito confirmado e não entra no seu desempenho."};
   if(certa){
     // A mesma questão elogia sempre do mesmo jeito: a frase não muda quando a tela se redesenha.
     const elogio=ELOGIOS[hashTexto(id)%ELOGIOS.length]+(nome?", "+nome:"");
-    return {tipo:"acerto",rotulo:"Resposta certa",
+    return {tipo:"acerto",rotulo:"Você acertou",
       frase:elogio+", você acertou"+(acerto!==null&&acerto<=40?" uma questão que a maioria erra.":acerto!==null&&acerto<=60?" uma questão que muita gente erra.":"."),
       detalhe:"Gabarito "+gabarito+"."};
   }

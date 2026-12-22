@@ -1,8 +1,13 @@
 import type { Modo, Questao, Tentativa } from "../tipos";
 import type { Grifo } from "./Leitura";
 
-export const confiancas = {seguro:"Tenho certeza", duvida:"Tenho dúvida", chute:"Chutei"};
+export const confiancas = {seguro:"Tenho certeza", duvida:"Tenho dúvida", chute:"Foi um chute"};
 export type Confianca = keyof typeof confiancas;
+/** Como no Orto: uma das três está sempre marcada, começa em certeza, e nenhuma resposta do treino vai sem ela. */
+export const CONFIANCA_PADRAO:Confianca = "seguro";
+/** Na discursiva quem corrige é a própria pessoa, comparando com a resposta esperada. */
+export type Avaliacao = "certa"|"parcial"|"errada";
+export const SEM_TEXTO = "Sem resposta escrita";
 export type Item = {
   valor?: string;
   riscos?: string[];
@@ -11,6 +16,7 @@ export type Item = {
   confianca?: Confianca;
   enviada?: boolean;
   tempo?: number;
+  avaliacao?: Avaliacao;
 };
 export type Estado = {
   ordens?:Record<string,string>;
@@ -22,6 +28,8 @@ export type Estado = {
   inicio:number;
   pausada:boolean;
   assinatura:string;
+  /** Quando a sessão começou. Sessões guardadas antes deste campo não o têm. */
+  criada?:number;
 };
 
 export const formatar = (ms:number) => {
@@ -37,32 +45,45 @@ export function abrir(chave:string, questoes:Questao[], modo:Modo):Estado {
     const v = JSON.parse(localStorage.getItem(chave) || "null") as Estado | null;
     if (v?.assinatura===assinatura && v.itens && questoes[v.pos]) return v;
   } catch { /* Uma gravação interrompida não deve impedir o acesso ao caderno. */ }
-  return {pos:0, fim:false, itens:{}, limite:0, decorrido:0, inicio:Date.now(), pausada:false, assinatura};
+  return {pos:0, fim:false, itens:{}, limite:0, decorrido:0, inicio:Date.now(), pausada:false, assinatura, criada:Date.now()};
 }
 
 export function pontuar(q:Questao, resposta?:string) {
   return q.prova.tipo!=="discursiva" && q.gabarito && resposta ? resposta===q.gabarito : null;
 }
 
+export const discursiva = (q:Questao) => q.prova.tipo==="discursiva";
+/** Discursiva com a resposta esperada publicada: dá para comparar e se avaliar. */
+export const autoavaliavel = (q:Questao) => discursiva(q) && !!q.comentada;
+export function certaDoItem(q:Questao, item?:Item):boolean|null {
+  if (discursiva(q)) return item?.avaliacao ? item.avaliacao!=="errada" : null;
+  return pontuar(q,item?.valor);
+}
+
+/** No simulado a confiança não é perguntada, então não é gravada; no treino ela vai sempre. */
 export function confirmar(q:Questao, item:Item, modo:Modo, data:number):Tentativa {
-  const resposta = item.valor!.trim();
+  const resposta = item.valor?.trim() || SEM_TEXTO;
+  const confianca = item.avaliacao ? item.avaliacao==="parcial" ? "duvida" : "seguro"
+    : item.confianca ?? (modo==="treino" ? CONFIANCA_PADRAO : undefined);
   return {
-    id:q.id, resposta, certa:pontuar(q,resposta), modo, data, segundos:Math.round((item.tempo ?? 0)/1000),
-    ...(item.confianca ? {confianca:item.confianca} : {})
+    id:q.id, resposta, certa:certaDoItem(q,item), modo, data, segundos:Math.round((item.tempo ?? 0)/1000),
+    ...(confianca ? {confianca} : {})
   };
 }
 
-export function cronometrar(estado:Estado, q:Questao, agora:number):Estado {
+/** `oculto`: quanto tempo a aba ficou escondida desde a última marca. O relógio da sessão corre; o da questão não. */
+export function cronometrar(estado:Estado, q:Questao, agora:number, oculto=0):Estado {
   if (estado.fim || estado.pausada) return estado;
   const restante = estado.limite ? estado.limite - estado.decorrido : Infinity;
   const intervalo = Math.max(0, Math.min(agora - estado.inicio, restante));
   const item = estado.itens[q.id] ?? {};
   return {...estado, inicio:agora, decorrido:estado.decorrido + intervalo,
-    itens:{...estado.itens,[q.id]:{...item,tempo:(item.tempo ?? 0)+intervalo}}};
+    itens:{...estado.itens,[q.id]:{...item,tempo:(item.tempo ?? 0)+Math.max(0,intervalo-oculto)}}};
 }
 
 export function estadoItem(q:Questao,item:Item|undefined,simulado:boolean,fim:boolean) {
-  if (!item?.valor?.trim()) return "Em branco";
+  if (item?.avaliacao) return item.avaliacao==="errada" ? "Erro" : "Acerto";
+  if (!item?.valor?.trim() && !(item?.enviada && discursiva(q))) return "Em branco";
   if (!item.enviada && !fim) return simulado ? "Respondida" : "Rascunho";
   const ok = pontuar(q,item.valor);
   return ok===null ? "Sem nota" : ok ? "Acerto" : "Erro";

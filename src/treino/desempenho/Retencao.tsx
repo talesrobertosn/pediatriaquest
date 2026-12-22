@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowRight, BookOpen, CircleCheck, CircleHelp, Dices, TriangleAlert } from "lucide-react";
+import { ArrowRight, BookOpen, Check, CircleCheck, CircleHelp, Dices, TriangleAlert } from "lucide-react";
 import { DIAS_CONSOLIDAR, intervalo, MINIMO_LEITURA, type EstadoRetencao } from "./calculos";
 
 /*
@@ -40,24 +40,25 @@ export function Retencao({ conta, erradas, onRevisar }: { conta: Record<EstadoRe
 }
 
 /** Calibração da confiança e os erros com certeza: a última resposta foi erro e a pessoa marcou "Tenho certeza". */
-export function ErrosComCerteza({ ids, porConfianca, onRevisar }: {
-  ids: string[]; porConfianca: Record<"seguro" | "duvida" | "chute", { certas: number; total: number }>; onRevisar: () => void
+export function ErrosComCerteza({ ids, novas, porConfianca, onRevisar, onVistos }: {
+  ids: string[]; novas: number; onVistos: () => void; porConfianca: Record<"seguro" | "duvida" | "chute", { certas: number; total: number }>; onRevisar: () => void
 }) {
   const linhas = [["seguro", "Certeza", CircleCheck], ["duvida", "Dúvida", CircleHelp], ["chute", "Chute", Dices]] as const;
   return (
     <section className="ds-cartao cf" aria-labelledby="cf-titulo">
       <div className="ds-cartao__cabeca">
         <h3 id="cf-titulo">Sua sensação combina com o resultado?</h3>
-        <p>Acerto pelo que você marcou ao responder. Com menos de {MINIMO_LEITURA} respostas, a porcentagem ainda não diz muito. Respostas sem confiança marcada ficam de fora.</p>
+        <p>Acerto pelo que você marcou ao responder. Com menos de {MINIMO_LEITURA} respostas, a porcentagem ainda não diz muito. No treino, sem trocar a marca, vale certeza. O simulado fica de fora: ali a confiança não é perguntada.</p>
       </div>
       {ids.length > 0 && <div className="cf__alarme">
         <span className="cf__icone" aria-hidden="true"><TriangleAlert size={20} /></span>
         <div>
-          <strong>{ids.length} {ids.length === 1 ? "questão errada com certeza" : "questões erradas com certeza"}</strong>
-          <span>É o erro mais perigoso: você tinha certeza e o gabarito diz o contrário. Vale ler o comentário com calma.</span>
+          <strong>{ids.length} {ids.length === 1 ? "questão errada com certeza" : "questões erradas com certeza"}{novas > 0 && novas < ids.length && ` · ${novas} ${novas === 1 ? "nova" : "novas"}`}</strong>
+          <span>{novas ? "É o erro mais perigoso: você tinha certeza e o gabarito diz o contrário. Vale ler o comentário com calma." : "Você já marcou estas como vistas. Elas saem daqui quando você acertar."}</span>
         </div>
         <span className="cf__acoes">
           <button type="button" className="dp-botao dp-botao--principal" onClick={onRevisar}>Revisar {Math.min(20, ids.length)} <ArrowRight size={16} /></button>
+          {novas > 0 && <button type="button" className="dp-botao" onClick={onVistos}><Check size={16} /> Marcar {ids.length === 1 ? "como vista" : "todas como vistas"}</button>}
         </span>
       </div>}
       <div className="cf__linhas">

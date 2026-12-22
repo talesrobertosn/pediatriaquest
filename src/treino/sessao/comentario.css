@@ -2,7 +2,7 @@
    Medidas em em: o texto acompanha o "Tamanho do texto" das preferências da sessão. */
 .ped-sessao .ped-cm{--cm-certo:var(--ped-marca-forte);--cm-certo-veu:var(--ped-marca-veu);--cm-erro:var(--ped-erro);
   --cm-erro-veu:color-mix(in srgb,var(--ped-erro) 8%,var(--ped-cartao));--cm-raio:16px;
-  margin-block:1.6em .4em;padding-top:1.5em;border-top:1px solid var(--ped-traco);scroll-margin-top:84px;min-width:0}
+  margin-block:1.6em .4em;padding-top:1.5em;border-top:1px solid var(--ped-traco);scroll-margin-top:var(--ped-rolagem,12px);min-width:0}
 .ped-sessao .ped-cm svg{width:1.05em;height:1.05em}
 .ped-sessao .ped-cm :is(h2,h3,h4,h5){margin:0}
 
@@ -12,11 +12,6 @@
 .ped-sessao .ped-cm .ped-cm-cabeca__icone svg{width:1.3em;height:1.3em}
 .ped-sessao .ped-cm .ped-cm-cabeca h2{font-size:1.5em;line-height:1.1}
 .ped-sessao .ped-cm .ped-cm-cabeca p{margin:.15em 0 0;font-size:.9em;line-height:1.4;color:var(--ped-texto-2);white-space:normal}
-
-/* Selo de revisão */
-.ped-sessao .ped-cm .ped-cm-selo{display:inline-flex;align-items:center;gap:.45em;margin:0 0 1.1em;padding:.32em .8em;border-radius:99px;font-size:.82em;font-weight:650;line-height:1.3;
-  background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto);border:1px solid color-mix(in srgb,var(--ped-aviso-texto) 22%,transparent)}
-.ped-sessao .ped-cm .ped-cm-selo--ok{background:var(--cm-certo-veu);color:var(--cm-certo);border-color:color-mix(in srgb,var(--cm-certo) 30%,transparent)}
 
 /* "Neste comentário" */
 .ped-cm-indice{display:flex;flex-wrap:wrap;align-items:center;gap:.45em;margin:0 0 1.4em}
@@ -41,14 +36,14 @@
 
 /* Rótulos e títulos de seção */
 .ped-sessao .ped-cm .ped-cm-rotulo{display:flex;align-items:center;gap:.45em;margin:0 0 .7em;font:700 .8em/1.2 var(--fonte-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--ped-marca-forte)}
-.ped-sessao .ped-cm .ped-cm-secao{display:flex;align-items:center;gap:.6em;margin:1.7em 0 .8em;font:700 1.12em/1.25 var(--fonte-titulo);color:var(--ped-texto);scroll-margin-top:84px}
+.ped-sessao .ped-cm .ped-cm-secao{display:flex;align-items:center;gap:.6em;margin:1.7em 0 .8em;font:700 1.12em/1.25 var(--fonte-titulo);color:var(--ped-texto);scroll-margin-top:var(--ped-rolagem,12px)}
 .ped-sessao .ped-cm .ped-cm-secao::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--ped-marca)}
 .ped-sessao .ped-cm .ped-cm-secao::after{content:"";flex:1;border-top:1px solid var(--ped-traco)}
 .ped-sessao .ped-cm .ped-cm-secao--meio{margin-top:1.1em}
 
 /* Conceito-chave */
 .ped-cm-conceito{padding:clamp(1em,2.6vw,1.5em) clamp(1em,2.8vw,1.6em);border:1px solid color-mix(in srgb,var(--ped-marca-forte) 28%,var(--ped-traco));
-  border-left:5px solid var(--ped-marca);border-radius:var(--cm-raio);background:color-mix(in srgb,var(--ped-marca-veu) 45%,var(--ped-cartao));scroll-margin-top:84px}
+  border-left:5px solid var(--ped-marca);border-radius:var(--cm-raio);background:color-mix(in srgb,var(--ped-marca-veu) 45%,var(--ped-cartao));scroll-margin-top:var(--ped-rolagem,12px)}
 
 /* Análise por alternativa */
 .ped-cm-alternativas{display:grid;grid-template-columns:minmax(0,1fr);gap:.75em}
@@ -97,7 +92,7 @@
 .ped-sessao .ped-cm .te-nota::before{color:var(--ped-aviso-fundo)}
 
 /* Material de apoio */
-.ped-apoio{margin-block:1.75em .5em;border:1px solid var(--ped-traco);border-radius:18px;overflow:hidden;background:var(--ped-cartao);scroll-margin-top:84px}
+.ped-apoio{margin-block:1.75em .5em;border:1px solid var(--ped-traco);border-radius:18px;overflow:hidden;background:var(--ped-cartao);scroll-margin-top:var(--ped-rolagem,12px)}
 .ped-apoio:not(:has(>.ped-resumo,>details)){display:none}
 .ped-cm>.ped-apoio:first-child,.ped-cm-preparo+.ped-apoio,.ped-cm-espera+.ped-apoio{margin-top:1em}
 .ped-apoio>header{padding:1.1em 1.3em .85em;background:linear-gradient(105deg,var(--ped-marca-veu),transparent)}

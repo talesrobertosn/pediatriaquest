@@ -88,3 +88,7 @@
  .ped-ds .ds-frequencia{align-items:flex-start}
  .ped-ds .ds-filtros select{flex:auto;min-width:0}
 }
+
+.ped-ds .ds-lembrar{display:flex;align-items:flex-start;gap:10px;margin:14px 0;cursor:pointer}
+.ped-ds .ds-lembrar input{width:20px;height:20px;margin-top:2px;accent-color:var(--ped-marca-forte)}
+.ped-ds .ds-lembrar small{display:block}
