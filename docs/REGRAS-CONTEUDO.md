@@ -102,8 +102,9 @@ Publicação em `scripts/resumos/` (um `<id>.json` por resumo em `../conteudo-pe
 - Comentário: campo `imagens` (0 a 2 por questão), cada uma com `arquivo`, `legenda`, `largura`, `altura`.
 - **Nunca foto com rosto nem dado de paciente** (conferir nome, data e hora nos cantos de radiografias).
 - Cada decisão é registrada com o motivo (`id`, sim ou não, figura, motivo).
-- **Onde as figuras ficam publicadas é decisão em aberto do Tales** (o repositório do Ped é público; o do Orto é
-  privado). Até ele decidir, os recortes ficam em `~/PedQuestoes/Biblioteca/figuras/`, fora do git.
+- **Onde ficam (Tales, 22/12/2026: "pode ir subindo tudo no público"):** os recortes usados no site entram no
+  repositório, em `public/figuras/<area>/<livro>-<capitulo>-<figura>.jpeg`, sempre com a legenda de fonte. Só o
+  recorte usado entra; o livro inteiro, a prova original e o texto extraído continuam fora do git.
 
 ## 6. Fontes e citação
 
