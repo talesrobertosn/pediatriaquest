@@ -21,7 +21,7 @@
 .ped-admin progress {display:block;width:100%;accent-color:var(--ped-marca-forte);margin-bottom:.75rem}
 .pa-filtros {margin-top:1rem;align-items:end;padding:1rem;background:var(--ped-cartao-2);border-radius:var(--raio-2)}
 .pa-filtros label {max-width:100%}
-.ped-admin :is(input[type=search],select) {display:block;width:100%;min-height:44px;margin-top:.3rem;border:1px solid var(--ped-texto-2);padding:.45rem;border-radius:var(--raio-1);background:var(--ped-cartao);color:inherit;font:inherit}
+.ped-admin :is(input[type=search],input[type=text],select) {display:block;width:100%;min-height:44px;margin-top:.3rem;border:1px solid var(--ped-texto-2);padding:.45rem;border-radius:var(--raio-1);background:var(--ped-cartao);color:inherit;font:inherit}
 .pa-lista {list-style:none;padding:0}
 .pa-lista li {padding:1rem .2rem;border-top:1px solid var(--ped-traco)}
 .pa-alerta {background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto);border-radius:var(--raio-1);padding:.3rem .6rem}
@@ -37,4 +37,14 @@
   .pa-topo button,.pa-filtros label {width:100%}
   .pa-topo kbd {display:none}
   .pa-caminhos {gap:0}
+}
+
+.pa-avisos article {margin-top:1rem}
+.pa-opcoes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-top:1rem}
+.pa-opcoes label {min-width:0}
+.pa-celular {max-width:340px;border:5px solid var(--ped-traco);border-radius:1.2rem;overflow:hidden;margin:1.25rem auto}
+@media(max-width:560px){
+  .pa-celular {display:none}
+  .pa-avisos .botao {margin-top:1rem}
+  .pa-corpo nav {display:grid;grid-template-columns:1fr 1fr;text-align:center}
 }
