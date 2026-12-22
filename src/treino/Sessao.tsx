@@ -336,7 +336,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const medir=()=>{
       const alto=cabecalho&&getComputedStyle(cabecalho).position==="sticky"?cabecalho.offsetHeight:0;
       pagina.style.setProperty("--ped-cab",alto+"px");
-      pagina.style.setProperty("--ped-topo-fixo",alto+(barra.current?.offsetHeight??0)+"px");
+      const total=alto+(barra.current?.offsetHeight??0);
+      pagina.style.setProperty("--ped-topo-fixo",total+"px");
+      // O site já reserva o cabeçalho (scroll-padding-top): a margem de rolagem é só o que falta para a barra.
+      pagina.style.setProperty("--ped-rolagem",Math.max(0,total+12-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0))+"px");
     };
     const olho=new ResizeObserver(medir);
     olho.observe(barra.current);if(cabecalho) olho.observe(cabecalho);

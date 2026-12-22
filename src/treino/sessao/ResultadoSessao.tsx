@@ -66,7 +66,8 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
   const maior=Math.max(1,...r.linhas.map(l=>l.segundos));
   const lenta=r.linhas.find(l=>l.segundos===maior);
   const temConfianca=r.porConfianca.seguro.total+r.porConfianca.duvida.total+r.porConfianca.chute.total>0;
-  const treinarTema=(tema:string)=>iniciar(questoesDoTema(acervo,tema,registro),"treino");
+  const doTema=(tema:string)=>questoesDoTema(acervo,tema,registro);
+  const treinarTema=(tema:string)=>iniciar(doTema(tema),"treino");
   function exportar(){
     const url=URL.createObjectURL(new Blob(["\ufeff"+csvDaSessao(r,titulo,new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}))],{type:"text/csv;charset=utf-8"}));
     const a=document.createElement("a");
@@ -119,7 +120,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
       {(resumos[0]||r.fraco)&&<div className="rs-cartao rs-aprofundar">
         <h3>Aprofundar um tema</h3>
         {resumos[0]&&<div><span><strong>{resumos[0].titulo}</strong><small>Resumo ligado aos erros desta sessão · {resumos[0].minutos} min</small></span><a href={urlResumo(resumos[0].id)}><BookOpen aria-hidden="true"/>Ler resumo</a></div>}
-        {r.fraco&&<div><span><strong>{r.fraco.nome}</strong><small>{plural(r.fraco.erradas.length,"erro","erros")} nesta sessão</small></span><button onClick={()=>treinarTema(r.fraco!.nome)}><Target aria-hidden="true"/>Treinar 10</button></div>}
+        {r.fraco&&doTema(r.fraco.nome).length>0&&<div><span><strong>{r.fraco.nome}</strong><small>{plural(r.fraco.erradas.length,"erro","erros")} nesta sessão</small></span><button onClick={()=>treinarTema(r.fraco!.nome)}><Target aria-hidden="true"/>Treinar {doTema(r.fraco.nome).length}</button></div>}
       </div>}
       <div className="ped-linha">
         {!!marcadas.length&&<button onClick={()=>reiniciar(marcadas.map(q=>q.id))}>Treinar marcadas</button>}
@@ -154,7 +155,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
         <div className="rs-cartao">{r.porTema.map(t=>{
           const p=Math.round(100*t.certas/t.total),resumo=resumos.find(x=>x.tema===t.nome);
           return <div className="rs-linha rs-linha--tema" key={t.nome}><span>{t.nome}</span><Trilho p={p}/><b>{t.certas}/{t.total}<small>{p}%</small></b>
-            {t.nome!=="Sem classificação"&&<span className="rs-linha__acoes rs-tela">{resumo&&<a href={urlResumo(resumo.id)} title={resumo.titulo}>Resumo</a>}<button onClick={()=>treinarTema(t.nome)}>Treinar</button></span>}</div>;
+            {t.nome!=="Sem classificação"&&<span className="rs-linha__acoes rs-tela">{resumo&&<a href={urlResumo(resumo.id)} title={resumo.titulo}>Resumo</a>}{doTema(t.nome).length>0&&<button onClick={()=>treinarTema(t.nome)}>Treinar</button>}</span>}</div>;
         })}</div>
       </Secao>
     </div>}
@@ -175,7 +176,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
     </Secao>
 
     <Secao titulo="Constância" texto="O progresso da meta diária e uma cópia deste resultado.">
-      <div className="rs-cartao"><strong>{streak.metaHojeAtingida?"Meta de hoje cumprida · "+plural(streak.atual,"dia seguido","dias seguidos"):"Faltam "+(META_STREAK_DIARIA-streak.hojeContagem)+" para a meta de hoje"}</strong>
+      <div className="rs-cartao"><strong>{streak.metaHojeAtingida?"Meta de hoje cumprida · "+plural(streak.atual,"dia seguido","dias seguidos"):(META_STREAK_DIARIA-streak.hojeContagem===1?"Falta 1":"Faltam "+(META_STREAK_DIARIA-streak.hojeContagem))+" para a meta de hoje"}</strong>
         <Trilho p={Math.min(100,Math.round(100*streak.hojeContagem/META_STREAK_DIARIA))}/>
         <small>{plural(streak.hojeContagem,"questão respondida hoje","questões respondidas hoje")} · recorde de {plural(streak.recorde,"dia","dias")}</small></div>
       <div className="ped-linha rs-tela"><a href="#/revisao">Revisão</a><a href="#/desempenho">Desempenho geral</a><a href="#/conquistas">Conquistas</a>

@@ -67,7 +67,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
       {partes.map(([parte,nome])=><button key={parte} type="button" onClick={()=>irPara(parte)}>{nome}</button>)}
     </nav>}
 
-    {ordem && <p className="ped-cm-nota">Se o texto citar alguma letra, é a da prova: {[...ordem].map(l=>vista(l)+" aqui é "+l+" na prova").join(", ")}.</p>}
+    {ordem && <p className="ped-cm-nota">Se o texto citar alguma letra, é a da prova: {[...ordem].filter(l=>vista(l)!==l).map(l=>vista(l)+" aqui é "+l+" na prova").join(", ")}.</p>}
 
     {c.alerta && <div className="ped-cm-alerta" role="note">
       <TriangleAlert aria-hidden="true"/>

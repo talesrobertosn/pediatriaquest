@@ -39,7 +39,7 @@ export function AvaliarComentario({id,versao=null}:{id:string;versao?:string|nul
     pedir(nota<=NOTA_PEDE_MOTIVO);
   }
   if(atual&&pedindo) return <div className="ped-av ped-av--motivo">
-    <p className="ped-av__pergunta"><span className="ped-av__dada" style={cor(atual.nota)}>{atual.nota}</span><span role="status">Nota enviada. Obrigado!</span>
+    <p className="ped-av__pergunta"><span className="ped-av__dada" style={cor(atual.nota)}>{atual.nota}</span><span role="status">Nota registrada. Obrigado!</span>
       <button type="button" className="ped-av__fechar" aria-label="Fechar" onClick={()=>pedir(false)}><X aria-hidden="true"/></button></p>
     <p className="ped-av__sub">Se quiser, conte o que faltou. É opcional e ajuda a reescrever.</p>
     <div className="ped-linha" role="group" aria-label="O que faltou">{MOTIVOS_NOTA.map(([valor,rotulo])=>

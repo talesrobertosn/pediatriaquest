@@ -6,7 +6,7 @@
 .ped-sessao button.ped-principal,.ped-janela button.ped-principal{background:var(--ped-marca);color:var(--ped-sobre-marca);border:2px solid #3b2a3a;box-shadow:0 3px #3b2a3a;padding:10px 17px}
 .ped-sessao svg,.ped-janela svg{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
 .ped-sessao .ped-linha,.ped-janela .ped-linha{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.ped-sessao .ped-barra h1{font-size:clamp(18px,2vw,23px);margin:0;white-space:nowrap;outline:none}
+.ped-sessao .ped-barra h1{font-size:clamp(17px,2vw,23px);margin:0;white-space:nowrap;outline:none}
 .ped-sessao .ped-tempo{font-variant-numeric:tabular-nums;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .ped-sessao progress{display:block;width:100%;margin:8px 0 4px;height:10px;border:none;border-radius:8px;overflow:hidden;background:var(--ped-traco);accent-color:var(--ped-marca)}
 .ped-sessao progress::-webkit-progress-bar{background:var(--ped-traco)}
@@ -151,7 +151,7 @@
 .ped-sessao .ped-viva[data-destaque=true]{color:var(--ped-marca-forte);font-weight:700}
 .ped-sessao .ped-tempo{margin-left:auto;white-space:nowrap}
 .ped-sessao .ped-tempo[data-acabando=true]{color:var(--ped-nao)}
-.ped-sessao .ped-ancora-comentario{scroll-margin-top:calc(var(--ped-topo-fixo,86px) + 12px)}
+.ped-sessao .ped-ancora-comentario{scroll-margin-top:var(--ped-rolagem,12px)}
 
 /* ---------- Responder: confiança e botão numa peça só ---------- */
 .ped-sessao .ped-acao{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
@@ -202,6 +202,7 @@
 .ped-janela .ped-ajuste small{display:block;font-size:.88rem;line-height:1.4;color:var(--ped-texto-2)}
 
 /* ---------- Nota do comentário ---------- */
+.ped-sessao .ped-av p{margin:0;max-width:none}
 .ped-sessao .ped-av{display:grid;gap:8px;margin-top:1.4em;padding:12px 16px;border:1px solid var(--ped-traco);border-radius:16px;background:var(--ped-cartao-2)}
 .ped-sessao .ped-av--feito{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ped-texto-2);font-size:.92rem}
 .ped-sessao .ped-av__linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
@@ -223,7 +224,8 @@
  .ped-sessao .ped-barra .ped-largo,.ped-sessao .ped-viva:not([data-destaque=true]){display:none}
  .ped-sessao .ped-barra button{padding:8px}
  .ped-sessao .ped-viva[data-destaque=true]{position:absolute;top:100%;left:0;right:0;justify-content:center;white-space:normal;padding:7px 12px;background:var(--ped-marca-veu)}
- .ped-sessao .ped-tempo svg{display:none}
+ .ped-sessao .ped-tempo svg,.ped-sessao .ped-barra:has(.ped-barra__proxima) .ped-tempo{display:none}
+ .ped-sessao .ped-barra__proxima{margin-left:auto}
  .ped-sessao .ped-segmentos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
  .ped-sessao .ped-segmentos button{padding:0 4px;text-transform:none}
  .ped-sessao .ped-segmentos__antes{display:none}
