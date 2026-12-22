@@ -1,5 +1,6 @@
 import type { Questao, Tentativa } from "../tipos";
 import type { Estado } from "./motor";
+import { temFigura } from "../imagens";
 
 // Mesmo mapa do Orto: CADB significa que o botão A representa a letra C da banca.
 const LETRAS = "ABCDE";
@@ -54,7 +55,7 @@ const CITA = /\b(?:todas|nenhuma|ambas)\s+(?:(?:as|das)\s+)?(?:alternativas|opç
 
 function elegivel(q:Questao) {
   const a=q.alternativas;
-  if (q.prova.tipo!=="objetiva" || !a || a.length<3 || a.length>5 || !q.gabarito || q.imagem) return false;
+  if (q.prova.tipo!=="objetiva" || !a || a.length<3 || a.length>5 || !q.gabarito || temFigura(q)) return false;
   const letras=LETRAS.slice(0,a.length);
   if ((q.letras ?? letras)!==letras || q.gabarito.length!==1 || !letras.includes(q.gabarito)) return false;
   if (CITA.test(q.enunciado ?? "") || a.some(t=>!t.trim() || CITA.test(t))) return false;

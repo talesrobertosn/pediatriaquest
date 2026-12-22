@@ -1,5 +1,7 @@
 import {useEffect,useMemo,useState} from "react";
 import {acervo} from "../treino/acervo";
+import {aplicarEdicao,carregarEdicoes} from "../treino/edicoes";
+import {temFigura} from "../treino/imagens";
 import {chaveDados,chaveSessoes,chaveSessao,abrirRodada,ler,lerDados,registros,rodadas,type Rodada} from "../treino/historico";
 import {calcular} from "../treino/conquistas/motor";
 import {roteiro} from "../treino/plano/roteiro";
@@ -75,7 +77,7 @@ function semente(texto:string){
 }
 
 export type Amostra={prova:Prova;numero:number;enunciado:string;alternativas:string[];gabarito:string};
-type Bruta={numero:number;enunciado?:string;alternativas?:string[];gabarito?:string|null;imagem?:string};
+type Bruta={numero:number;enunciado?:string;alternativas?:string[];gabarito?:string|null;imagem?:string;figuras?:Questao["figuras"]};
 /**
  * A questão de amostra do visitante: uma objetiva real do TEP, com o gabarito da banca, curta e sem imagem.
  * Muda a cada dia. Baixa só o catálogo e um caderno, para aparecer logo.
@@ -86,8 +88,10 @@ export async function amostraDoDia(dia=chaveDoDia()):Promise<Amostra>{
   const s=semente("amostra:"+dia);
   for(let i=0;i<provas.length;i++){
     const prova=provas[(s+i)%provas.length];
-    const itens:Bruta[]=await fetch(base+"provas/"+prova.id+".json").then(r=>{if(!r.ok)throw Error();return r.json()});
-    const boas=itens.filter(q=>q.gabarito&&/^[A-E]$/.test(q.gabarito)&&!q.imagem&&q.enunciado&&q.alternativas&&q.alternativas.length>=4&&
+    const brutas:Bruta[]=await fetch(base+"provas/"+prova.id+".json").then(r=>{if(!r.ok)throw Error();return r.json()});
+    const edicoes=await carregarEdicoes();
+    const itens=brutas.map(q=>aplicarEdicao(q,edicoes.get(prova.id+":"+q.numero)));
+    const boas=itens.filter(q=>q.gabarito&&/^[A-E]$/.test(q.gabarito)&&!temFigura(q)&&q.enunciado&&q.alternativas&&q.alternativas.length>=4&&
       q.alternativas.every(a=>a.trim())&&q.enunciado.length>=120&&q.enunciado.length+q.alternativas.join("").length<=560);
     if(boas.length){
       const q=boas[s%boas.length];

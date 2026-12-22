@@ -3,6 +3,7 @@ import {idsRevisaoHoje} from "../../estado/planoRevisao";
 import {lerPlano} from "../ritmo";
 import {dominada} from "../../estado/revisao";
 import {ehUmaDas13} from "../temas/areas";
+import {temFigura} from "../imagens";
 import type {Dados, Modo, Questao} from "../tipos";
 
 export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas"};
@@ -38,7 +39,7 @@ export function filtrar(base:Linha[], f:Recorte) {
   const provas=new Set(f.provas), temas=new Set(f.temas);
   return base.filter(x=>x.q.prova.tipo===f.tipo && x[f.estado] && (!f.dificuldade || x.dificuldade===f.dificuldade) &&
     (!provas.size || provas.has(x.q.prova.id)) && (!temas.size || temas.has(x.tema)) &&
-    (!f.chave || x.q.gabarito) && (!f.imagem || x.q.imagem) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
+    (!f.chave || x.q.gabarito) && (!f.imagem || temFigura(x.q)) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
 }
 
 export function arvoreAssuntos(base:Linha[]) {

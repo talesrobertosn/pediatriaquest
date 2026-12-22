@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { TextoEditorial } from './TextoEditorial'
@@ -31,5 +31,25 @@ describe('TextoEditorial', () => {
   })
   it('não aceita imagem de fora de public/figuras', () => {
     expect(html('![x](https://exemplo.com/a.jpeg)')).not.toContain('<img')
+  })
+  describe('imagem enviada pelo administrador', () => {
+    const host = 'https://abcdefghijklmnopqrst.supabase.co'
+    const bucket = host + '/storage/v1/object/public/ped-questoes/'
+    afterEach(() => vi.unstubAllGlobals())
+    it('aceita o bucket de imagens do próprio projeto', () => {
+      vi.stubGlobal('__CONTA_PED__', { url: host, chave: 'x' })
+      const saida = html('### Alta\n\n![Fonte: Tratado, Fig. 1.](' + bucket + 'tep-2021/17/1-fig.webp)')
+      expect(saida).toContain('<img src="' + bucket + 'tep-2021/17/1-fig.webp"')
+      expect(saida).toContain('<figcaption>Fonte: Tratado, Fig. 1.</figcaption>')
+    })
+    it('recusa outro projeto, outro bucket, subida de pasta e outro tipo de arquivo', () => {
+      vi.stubGlobal('__CONTA_PED__', { url: host, chave: 'x' })
+      for (const ruim of [bucket.replace('abc', 'xyz') + 'a.webp', bucket.replace('ped-questoes', 'outro') + 'a.webp', bucket + '../outro/a.webp', bucket + 'a.svg',
+        bucket + 'a.webp?x=1', 'https://mau.example/' + bucket + 'a.webp', 'javascript:alert(1)//a.webp', 'figuras/../provas/a.webp'])
+        expect(html('![Fonte: x](' + ruim + ')'), ruim).not.toContain('<img')
+    })
+    it('sem Supabase configurado, só vale public/figuras', () => {
+      expect(html('![Fonte: x](' + bucket + 'a.webp)')).not.toContain('<img')
+    })
   })
 })
