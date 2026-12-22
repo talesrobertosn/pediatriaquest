@@ -1,0 +1,54 @@
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {afterEach,expect,test,vi} from "vitest";
+import catalogo from "../../public/provas/catalogo.json";
+import {Cadernos} from "../paginas/Treinar";
+import {Filtros} from "./Filtros";
+import {PaginaDesempenho} from "./desempenho/Pagina";
+import {Catalogo} from "../biblioteca/Estante";
+import {montar} from "../biblioteca/dados";
+import type {Questao} from "./tipos";
+
+vi.mock("../componentes/Turma",()=>({useTurma:()=>({guia:"gigi"})}));
+vi.mock("../componentes/Passeio",()=>({Passeio:()=>null}));
+vi.mock("../rota",()=>({lerConsulta:()=>new URLSearchParams("edicao=tep-2019&n=todas&ordem=prova")}));
+
+// O catálogo muda a cada publicação. Inclui números sem separador e com separador de milhar.
+test("textos públicos, metadados e telas não anunciam o tamanho do acervo",()=>{
+  const fontes=import.meta.glob<string>(["../**/*.{tsx,ts}","!../**/*.test.ts","../../index.html",
+    "../../scripts/sitePublico.ts","../../scripts/blog/*.ts"],{query:"?raw",import:"default",eager:true});
+  const soma=(tipo?:string)=>catalogo.reduce((s,p)=>!tipo||p.tipo===tipo?s+p.total:s,0);
+  for(const n of [soma(),soma("objetiva")]){
+    const numero=String(n).replace(/(?=\d{3}$)/,"[.\\s,]?");
+    const anuncio=new RegExp("\\b"+numero+"\\b","u");
+    expect(Object.keys(fontes).length).toBeGreaterThan(10);
+    expect(Object.keys(fontes).filter(k=>anuncio.test(fontes[k]))).toEqual([]);
+  }
+});
+
+// Um único caderno e assunto faz o mesmo total reaparecer em todos os agrupamentos.
+const total=137;
+const prova={id:"tep-2019",nome:"TEP 2019",ano:2019,tipo:"objetiva" as const,total,corrigidas:total,fonte:""};
+const questoes:Questao[]=Array.from({length:total},(_,i)=>({prova,id:prova.id+":"+(i+1),numero:i+1010,
+  gabarito:"A",alternativas:["a","b"],area:"Pediatria",tema:"Neonatologia",subtema:"Icterícia"}));
+afterEach(()=>{vi.unstubAllGlobals()});
+test.each(["visitante","aluno"])("%s não vê o total em cadernos, filtros, desempenho ou resumos, inclusive nos rótulos acessíveis",perfil=>{
+  // Sem servidor configurado, o modo local dá acesso às funções de aluno.
+  if(perfil==="visitante") vi.stubGlobal("__CONTA_PED__",{url:"https://teste.invalid"});
+  const dados={historico:[],favoritas:[],notas:{}};
+  const historico=[{id:questoes[0].id,resposta:"A",certa:true,data:Date.now(),segundos:45,modo:"treino" as const}];
+  const livros=montar([{id:"neo",titulo:"Neonatologia",area:"Neonatologia",texto:""}]);
+  for(const tela of [
+    createElement(Cadernos,{questoes}),
+    createElement(Filtros,{dados,questoes,iniciar:()=>{}}),
+    createElement(PaginaDesempenho,{dados:{...dados,historico},questoes,iniciar:()=>{}}),
+    createElement(Catalogo,{livros,filtrados:livros,ativos:true,area:"",busca:"",leituraDe:()=>undefined,favoritos:[],
+      questoes:()=>perfil==="aluno"?total:0,erros:[],aoArea:()=>{},aoLimpar:()=>{},aoLista:()=>{},aoAbrir:()=>{}})
+  ]){
+    const html=renderToStaticMarkup(tela);
+    const texto=html.replace(/<[^>]+>/g," ")+" "+(html.match(/(?:title|aria-label|alt)="[^"]*"/g)??[]).join(" ");
+    if(tela.type===PaginaDesempenho) expect(texto).toContain("1 questão vista");
+    expect(texto).toMatch(/TEP 2019|Neonatologia/);
+    expect(texto).not.toMatch(new RegExp(`\\b${total}\\b`));
+  }
+});

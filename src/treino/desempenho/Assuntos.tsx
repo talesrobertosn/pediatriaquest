@@ -14,6 +14,10 @@ type Ordem = "prioridade" | "piora" | "acerto" | "respondidas" | "incidencia";
 const ORDENS: Array<[Ordem, string]> = [["prioridade", "Prioridade para o TEP"], ["piora", "Piora recente"], ["acerto", "Menor acerto"], ["respondidas", "Mais respondidas"], ["incidencia", "Mais aparece no TEP"]];
 export type Resumo = { id: string; titulo: string };
 
+function cobertura(l: LinhaAssunto) {
+  return <>{l.respondidas} <small>· {Math.round(100 * l.respondidas / Math.max(1, l.noAcervo))}%</small></>;
+}
+
 function ordenar(lista: LinhaAssunto[], ordem: Ordem) {
   const acerto = (l: LinhaAssunto) => (l.n ? l.certas / l.n : 2);
   const f: Record<Ordem, (a: LinhaAssunto, b: LinhaAssunto) => number> = {
@@ -100,7 +104,7 @@ export function Assuntos({ temas, assuntos, resumos, treinar, refazer }: {
                   {l.prioridade >= 20 && <span className="as-selo">prioridade</span>}
                 </span>
                 <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={l.certas} n={l.n} /></span>
-                <span role="cell" data-rotulo="Visto do acervo" className="ds-num">{l.respondidas} <small>de {l.noAcervo} · {Math.round((l.respondidas / Math.max(1, l.noAcervo)) * 100)}%</small></span>
+                <span role="cell" data-rotulo="Visto do acervo" className="ds-num">{cobertura(l)}</span>
                 <span role="cell" data-rotulo="30 dias"><Tendencia v={l.tendencia} /></span>
                 <span role="cell" data-rotulo="Erros a refazer" className="ds-num">{l.pendentes.length ? <button type="button" className="as-erros" onClick={() => refazer(l.pendentes)} aria-label={`Refazer ${Math.min(20, l.pendentes.length)} de ${l.pendentes.length} erros de ${l.nome}`}>{l.pendentes.length}</button> : "0"}</span>
                 <span role="cell" className="as-acoes">
@@ -109,9 +113,9 @@ export function Assuntos({ temas, assuntos, resumos, treinar, refazer }: {
                 </span>
               </div>
               {estaAberto && sub.map((a) => <div key={a.chave} className="as-linha as-linha--assunto" role="row">
-                <span role="cell" className="as-nome"><span>{a.nome}</span>{a.incidencia > 0 && <small className="as-inc">{a.incidencia} no TEP</small>}</span>
+                <span role="cell" className="as-nome"><span>{a.nome}</span>{a.incidencia > 0 && <small className="as-inc">Caiu no TEP</small>}</span>
                 <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={a.certas} n={a.n} /></span>
-                <span role="cell" data-rotulo="Visto do acervo" className="ds-num">{a.respondidas} <small>de {a.noAcervo}</small></span>
+                <span role="cell" data-rotulo="Visto do acervo" className="ds-num">{cobertura(a)}</span>
                 <span role="cell" data-rotulo="30 dias"><Tendencia v={a.tendencia} /></span>
                 <span role="cell" data-rotulo="Erros a refazer" className="ds-num">{a.pendentes.length}</span>
                 <span role="cell" className="as-acoes">
@@ -132,6 +136,8 @@ function MapaPrioridades({ temas, assuntos, treinar }: { temas: LinhaAssunto[]; 
   const [nivel, definirNivel] = useState<"temas" | "assuntos">("temas");
   const [foco, definirFoco] = useState<LinhaAssunto | null>(null);
   const [ref, L] = usarLargura<HTMLDivElement>(640);
+  const classificadas = temas.reduce((s, l) => s + l.incidencia, 0);
+  const peso = (l: LinhaAssunto) => (l.incidencia / Math.max(1, classificadas)).toLocaleString("pt-BR", { style: "percent", maximumFractionDigits: 1 });
   const pontos = (nivel === "temas" ? temas : assuntos).filter((l) => l.n >= 3 && l.incidencia > 0);
   const A = L < 520 ? 280 : 320, m = { e: 44, d: 16, t: 14, b: 40 };
   const maxX = Math.max(1, ...pontos.map((p) => p.incidencia));
@@ -176,7 +182,7 @@ function MapaPrioridades({ temas, assuntos, treinar }: { temas: LinhaAssunto[]; 
           {[...pontos].sort((a, b) => b.n - a.n).map((p) => {
             const ac = p.certas / p.n;
             return <g key={p.chave} tabIndex={0} role="button" className={"mp__marca" + (foco?.chave === p.chave ? " mp__marca--foco" : "")}
-              aria-label={`${p.nome}: ${Math.round(ac * 100)}% de acerto em ${p.n} respostas, ${p.incidencia} questões no TEP. Treinar.`}
+              aria-label={`${p.nome}: ${Math.round(ac * 100)}% de acerto em ${p.n} respostas, ${peso(p)} das objetivas classificadas do TEP. Treinar.`}
               onMouseEnter={() => definirFoco(p)} onFocus={() => definirFoco(p)}
               onClick={() => treinar(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); treinar(p); } }}>
               <circle cx={x(p.incidencia)} cy={y(ac)} r={Math.max(14, r(p.n))} fill="transparent" />
@@ -186,12 +192,12 @@ function MapaPrioridades({ temas, assuntos, treinar }: { temas: LinhaAssunto[]; 
           {rotulos.filter((t) => t.chave !== foco?.chave).map((t) => <text key={`t${t.chave}`} x={t.x} y={t.y} textAnchor="middle" className="mp__nome">{t.texto}</text>)}
           {foco && <text x={Math.min(L - m.d - 60, Math.max(m.e + 60, x(foco.incidencia)))} y={Math.max(12, y(foco.certas / foco.n) - r(foco.n) - 6)} textAnchor="middle" className="mp__rotulo">{foco.nome}</text>}
         </svg>
-        <p className="ds-grafico__leitura" aria-live="polite">{foco ? `${foco.nome}: ${Math.round((foco.certas / foco.n) * 100)}% de acerto em ${foco.n} respostas · ${foco.incidencia} questões nas objetivas do TEP. Clique para treinar.` : "Passe o mouse ou o foco num círculo para ver os números."}</p>
+        <p className="ds-grafico__leitura" aria-live="polite">{foco ? `${foco.nome}: ${Math.round((foco.certas / foco.n) * 100)}% de acerto em ${foco.n} respostas · ${peso(foco)} das objetivas classificadas do TEP. Clique para treinar.` : "Passe o mouse ou o foco num círculo para ver os números."}</p>
         <details className="ds-tabela">
           <summary>Ver em tabela</summary>
           <div className="ds-rolagem"><table>
-            <thead><tr><th scope="col">{nivel === "temas" ? "Área" : "Assunto"}</th><th scope="col">Questões no TEP</th><th scope="col">Acerto de primeira</th><th scope="col">Respostas</th></tr></thead>
-            <tbody>{tabela.map((p) => <tr key={p.chave}><th scope="row">{p.nome}</th><td>{p.incidencia}</td><td>{Math.round((p.certas / p.n) * 100)}%</td><td>{p.n}</td></tr>)}</tbody>
+            <thead><tr><th scope="col">{nivel === "temas" ? "Área" : "Assunto"}</th><th scope="col">Peso nas objetivas classificadas do TEP</th><th scope="col">Acerto de primeira</th><th scope="col">Respostas</th></tr></thead>
+            <tbody>{tabela.map((p) => <tr key={p.chave}><th scope="row">{p.nome}</th><td>{peso(p)}</td><td>{Math.round((p.certas / p.n) * 100)}%</td><td>{p.n}</td></tr>)}</tbody>
           </table></div>
         </details>
       </>}

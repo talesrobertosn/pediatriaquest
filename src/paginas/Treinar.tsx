@@ -42,7 +42,7 @@ function Abas({atual}:{atual:"montar"|"provas"|"historico"}){
   </nav>;
 }
 
-function Cadernos({questoes}:{questoes:Questao[]}){
+export function Cadernos({questoes}:{questoes:Questao[]}){
   const [tipo, escolher] = useState<keyof typeof tipos>(()=>{
     // A última prova escolhida fica guardada, como no Orto.
     const t=ler<string>("ped:provas:tipo:v1","objetiva");
@@ -60,12 +60,12 @@ function Cadernos({questoes}:{questoes:Questao[]}){
       <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>{escolher(t);gravar("ped:provas:tipo:v1",t)}}>{tipos[t]}</button>)}</div>
     <ul className="mesa-grade">{provas.map(p=>{
       const andamento=progresso({chave:"prova-"+p.id} as Rodada), feito=andamento.fim?p.total:Math.min(andamento.pos,p.total);
-      const chave=tipo==="simulado" ? "Gabarito do Ped Questões" : tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? p.corrigidas+" com chave do PedCurso" : "Gabarito da banca";
+      const chave=tipo==="simulado" ? "Gabarito do Ped Questões" : tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? "Gabarito parcial do PedCurso" : "Gabarito da banca";
       return <li key={p.id}><a className="mesa-caderno" href={"#/treinar/"+p.id}>
         <span className="mesa-caderno__ano" aria-hidden="true">{p.ano}</span>
-        <span className="mesa-caderno__texto"><strong>{p.nome}</strong><small>{plural(p.total)} · {chave}</small></span>
+        <span className="mesa-caderno__texto"><strong>{p.nome}</strong><small>{chave}</small></span>
         <span className="mesa-barra" aria-hidden="true"><i style={{width:Math.round(100*feito/Math.max(1,p.total))+"%"}}/></span>
-        <span className={"mesa-caderno__acao"+(andamento.fim?" mesa-caderno__acao--fim":"")}>{andamento.fim?<><Check size={15} aria-hidden="true"/>Concluída, ver resultado</>:feito?<>Continuar · {feito} de {p.total}</>:<>Começar</>}<ArrowRight size={15} aria-hidden="true"/></span>
+        <span className={"mesa-caderno__acao"+(andamento.fim?" mesa-caderno__acao--fim":"")}>{andamento.fim?<><Check size={15} aria-hidden="true"/>Concluída, ver resultado</>:feito?<>Continuar · {Math.round(100*feito/p.total)}%</>:<>Começar</>}<ArrowRight size={15} aria-hidden="true"/></span>
       </a></li>;
     })}</ul>
   </section>;
@@ -84,12 +84,13 @@ function Historico({recentes}:{recentes:Rodada[]}){
       <div><a className="mesa-botao" href="#/treinar">Montar o primeiro treino <ArrowRight size={16} aria-hidden="true"/></a><a className="mesa-link" href="#/treinar/provas">Abrir uma prova inteira</a></div>
     </div> :
     <ul className="mesa-grade">{recentes.map(r=>{
+      const caderno=r.chave.startsWith("prova-");
       const p=progresso(r), feito=p.fim?r.ids.length:Math.min(p.pos,r.ids.length);
       return <li key={r.chave}><a className="mesa-caderno" href={destino(r)}>
         <span className="mesa-caderno__texto"><strong>{r.titulo}</strong>
-          <small>{r.modo==="simulado"?"Simulado":r.chave.startsWith("prova-")?"Prova inteira":"Treino"} · {plural(r.ids.length)}{r.inicio>0 && " · "+new Date(r.inicio).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</small></span>
+          <small>{caderno?"Prova inteira":(r.modo==="simulado"?"Simulado":"Treino")+" · "+plural(r.ids.length)}{r.inicio>0 && " · "+new Date(r.inicio).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</small></span>
         <span className="mesa-barra" aria-hidden="true"><i style={{width:Math.round(100*feito/Math.max(1,r.ids.length))+"%"}}/></span>
-        <span className={"mesa-caderno__acao"+(p.fim?" mesa-caderno__acao--fim":"")}>{p.fim?<><Check size={15} aria-hidden="true"/>Ver resultado</>:<>Continuar · {feito} de {r.ids.length}</>}<ArrowRight size={15} aria-hidden="true"/></span>
+        <span className={"mesa-caderno__acao"+(p.fim?" mesa-caderno__acao--fim":"")}>{p.fim?<><Check size={15} aria-hidden="true"/>Ver resultado</>:<>Continuar · {caderno?Math.round(100*feito/Math.max(1,r.ids.length))+"%":feito+" de "+r.ids.length}</>}<ArrowRight size={15} aria-hidden="true"/></span>
       </a></li>;
     })}</ul>}
   </section>;

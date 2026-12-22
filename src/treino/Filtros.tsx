@@ -9,7 +9,6 @@ import {progresso, type Rodada} from "./historico";
 import {lerConsulta,trocarConsulta} from "../rota";
 import {daConsulta,paraConsulta} from "./filtros/consulta";
 import {usarPreferenciasSessao} from "./sessao/preferencias";
-import {usarAcesso} from "./niveis";
 import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {corDaArea} from "./temas/areas";
@@ -32,7 +31,7 @@ const padraoDoTipo=(tipo:Tipo):Recorte=>({...padrao,tipo,chave:tipo==="objetiva"
 const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0]);
 const mesmo=(a:Recorte,b:Recorte)=>chaveDoRecorte(a)===chaveDoRecorte(b);
 /** Situações que são da pessoa. "Todas" e "Não respondidas" sozinhas mostrariam o tamanho do banco. */
-const pessoal=(e:Estado)=>e!=="todas"&&e!=="novas";
+const pessoal=(e:Estado)=>e!=="todas"&&e!=="novas"&&e!=="turmaErra";
 const DURACOES=[[0,"Sem limite"],[60,"1 h"],[120,"2 h"],[180,"3 h"],[240,"4 h"]] as const;
 const LIMITES=[5,10,20,30,50,100];
 const MAXIMO_SALVOS=12;
@@ -84,8 +83,6 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const turma=usarMaisErradas();
   const base=useMemo(()=>indexar(questoes,dados,turma),[questoes,dados,turma]);
   const nome=usarNome();
-  // As contagens por assunto são o ranking dos temas: quem não entrou vê só o começo dele, em Temas que mais caem.
-  const visitante=usarAcesso("temas")!=="livre";
   const {prefs,alternar:alternarPreferencia}=usarPreferenciasSessao();
   function doEndereco():Recorte|null{
     const pedido=daConsulta(lerConsulta(),tipo=>arvoreAssuntos(base.filter(l=>l.q.prova.tipo===tipo)));
@@ -155,11 +152,8 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const [rascunhoQtd,rascunharQtd]=useState<string|null>(null);
 
   const total=contagem.total;
-  // Os números só aparecem quando há um recorte valendo: o tamanho do banco não é mostrado em lugar nenhum.
-  const semAssunto=!!(f.provas.length||f.busca.trim()||f.dificuldade||pessoal(f.estado));
-  const semEdicao=!!(f.temas.length||f.busca.trim()||f.dificuldade||pessoal(f.estado));
-  const recortado=semAssunto||semEdicao||f.imagem||!!f.comentario;
-  const tudo=!f.limite&&!recortado;
+  // Mesmo com filtros, somar as edições ou os assuntos revelaria o tamanho do banco.
+  const tudo=total>0&&(!f.limite||f.limite>=total)&&!pessoal(f.estado);
   const quantidade=f.limite?Math.min(f.limite,total):total;
   const simulado=f.modo==="simulado";
   const minutos=Math.max(1,Math.round(quantidade*(simulado?1.5:0.8)));
@@ -270,7 +264,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           <span className="so-leitor">Quantidade personalizada</span>
           <input className="tn-entrada" type="number" inputMode="numeric" min="1" step="1" placeholder="Outra"
             value={rascunhoQtd??(f.limite&&!LIMITES.includes(f.limite)?f.limite:"")} onChange={e=>rascunharQtd(e.target.value)}
-            onBlur={()=>{if(rascunhoQtd===null) return;const n=Math.floor(Number(rascunhoQtd));atualizar({limite:rascunhoQtd&&n>0?Math.max(1,Math.min(total||1,n)):0});rascunharQtd(null)}}
+            onBlur={()=>{if(rascunhoQtd===null) return;const n=Math.floor(Number(rascunhoQtd));atualizar({limite:n>0?Math.min(n,9999):0});rascunharQtd(null)}}
             onKeyDown={e=>{if(e.key==="Enter") e.currentTarget.blur()}}/>
         </label>
       </div>
@@ -366,7 +360,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       <ul>
         {prontos.map(a=>{
           const Icone=ICONE_ATALHO[a.id], vai=a.recorte.limite?Math.min(a.recorte.limite,a.n):a.n;
-          const meu=a.id!=="turmaErra"&&pessoal(a.recorte.estado);
+          const meu=pessoal(a.recorte.estado);
           return <li key={a.id}>
             <button type="button" className="tn-atalho" disabled={!a.n} onClick={()=>rapida(a.recorte)}
               aria-label={a.titulo+": "+(a.n?"começar "+vai+(meu&&a.n>vai?" de "+qtd(a.n):"")+", "+a.dica:"nenhuma questão agora")}>
@@ -377,10 +371,10 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           </li>;
         })}
         {provaInteira && <li>
-          <a className="tn-atalho" href={"#/treinar/"+provaInteira.id} aria-label={"Prova inteira: "+provaInteira.nome+", "+provaInteira.total+" questões na ordem do caderno"}>
+          <a className="tn-atalho" href={"#/treinar/"+provaInteira.id} aria-label={"Prova inteira: "+provaInteira.nome+", na ordem do caderno"}>
             <BookOpen size={18} aria-hidden="true"/>
             <span className="tn-atalho__nome">Prova inteira<small>{provaInteira.nome}, na ordem do caderno</small></span>
-            <b className="tn-num tn-atalho__n">{provaInteira.total}</b>
+            <ArrowRight size={18} aria-hidden="true"/>
           </a>
         </li>}
       </ul>
@@ -435,7 +429,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
         {bloco("assuntos","Assuntos",selecionados?selecionados+(selecionados===1?" marcado":" marcados"):"Todos os assuntos",
           selecionados?"A sessão sai só do que está marcado. Toque de novo para desmarcar.":"Sem marcar nenhum, entram todas as áreas. Marque a área inteira ou só os assuntos que quiser.",<>
           {temClassificacao
-            ?<SeletorArvore arvore={arvore} marcados={f.temas} porArea={contagem.porArea} porAssunto={contagem.porAssunto} contas={semAssunto&&!visitante} aoMudar={temas=>atualizar({temas})}/>
+            ?<SeletorArvore arvore={arvore} marcados={f.temas} porArea={contagem.porArea} porAssunto={contagem.porAssunto} aoMudar={temas=>atualizar({temas})}/>
             :<p className="tn-aviso">Estas questões ainda não foram separadas por área. Use a busca no texto ou as edições, em Mais filtros.</p>}
           {f.tipo==="objetiva" && <a className="tn-incidencia" href="#/temas"><ChartNoAxesColumn size={16} aria-hidden="true"/><span>Não sabe por onde começar? <b>Veja os temas que mais caem</b></span></a>}
         </>)}
@@ -475,7 +469,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
               {provas.map(p=>{
                 const marcada=f.provas.includes(p.id), n=contagem.porProva.get(p.id)??0;
                 return <button key={p.id} type="button" className="tn-pilula" aria-pressed={marcada} disabled={!marcada&&!n}
-                  onClick={()=>atualizar({provas:alternar(f.provas,p.id)})}>{porNome||p.tipo==="simulado"?p.nome:p.ano}{semEdicao && <span className="tn-num">{qtd(n)}</span>}</button>;
+                  onClick={()=>atualizar({provas:alternar(f.provas,p.id)})}>{porNome||p.tipo==="simulado"?p.nome:p.ano}</button>;
               })}
             </div>
           </div>
@@ -544,13 +538,14 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
         </header>
         {!vistas.length?<p className="tn-nota">Nenhuma sessão por aqui ainda. A primeira que você começar aparece neste espaço, pronta para continuar de onde parou.</p>
         :<ul>{vistas.map(r=>{
+          const caderno=r.chave.startsWith("prova-");
           const p=progresso(r), feito=p.fim?r.ids.length:Math.min(p.pos,r.ids.length);
           return <li key={r.chave}>
             <a className="tn-sessao" href={destino(r)}>
               <span className="tn-sessao__nome"><strong>{r.titulo}</strong>
-                <small>{r.modo==="simulado"?"Simulado":"Treino"} · {r.ids.length} {questoesDe(r.ids.length)}{r.inicio>0?" · "+new Date(r.inicio).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}):""}</small></span>
+                <small>{caderno?"Prova inteira":(r.modo==="simulado"?"Simulado":"Treino")+" · "+r.ids.length+" "+questoesDe(r.ids.length)}{r.inicio>0?" · "+new Date(r.inicio).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}):""}</small></span>
               <span className="tn-sessao__barra" aria-hidden="true"><i style={{width:Math.round(100*feito/Math.max(1,r.ids.length))+"%"}}/></span>
-              <span className={"tn-sessao__acao"+(p.fim?" tn-sessao__acao--fim":"")}>{p.fim?"Ver resultado":feito?"Continuar · "+feito+" de "+r.ids.length:"Começar"}</span>
+              <span className={"tn-sessao__acao"+(p.fim?" tn-sessao__acao--fim":"")}>{p.fim?"Ver resultado":feito?"Continuar · "+(caderno?Math.round(100*feito/Math.max(1,r.ids.length))+"%":feito+" de "+r.ids.length):"Começar"}</span>
             </a>
           </li>;
         })}</ul>}
