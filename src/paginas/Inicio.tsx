@@ -26,7 +26,7 @@ const INCENTIVOS=["Um pouco por dia leva longe.","Sessões curtas e frequentes f
 interface Acao {selo:string; titulo:string; detalhe:ReactNode; botao:ReactNode; destino?:string; aoClicar?:()=>void; progresso?:{feitas:number;total:number}}
 
 export function Inicio(){
-  const {guia}=useTurma();
+  const {guia,pausa}=useTurma();
   const aluno=usarContaAtiva();
   const {agora,dados}=usarEstudo();
   const {questoes,erro}=usarAcervo(aluno);
@@ -52,8 +52,8 @@ export function Inicio(){
             <a className="link-casa" href="#/conta">Entrar na minha conta</a>
           </div>
         </div>
-        <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto/></Sossego></div>
-        {legenda}
+        <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
+        {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
 
       <section className="ini-nivel ini-experimente" aria-labelledby="ini-experimente-titulo">

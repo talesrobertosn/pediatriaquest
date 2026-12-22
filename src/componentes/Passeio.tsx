@@ -30,6 +30,7 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
   const [esquerda, virar] = useState(false);
   const [visivel, mostrar] = useState(false);
   const favorito = guia === quem;
+  const soGesto = rodape && (rota === "inicio" || rota === "conta");
   useEffect(() => {
     const observador = new IntersectionObserver(([item]) => mostrar(item.isIntersecting));
     observador.observe(ref.current!);
@@ -89,9 +90,9 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     rota === "treinar" || rota === "resumos" ? "pensando" : lista[0];
   return <button className="caminhante" type="button" ref={ref}
     data-esquerda={esquerda} data-andando={andando} data-quem={quem}
-    aria-label={nomes[quem] + " como companhia"} aria-pressed={favorito}
+    aria-label={nomes[quem] + (soGesto ? ", próximo gesto" : " como companhia")} aria-pressed={soGesto ? undefined : favorito}
     title={"Passear com " + nomes[quem]}
-    onClick={() => { acompanhar(quem); reagir(g => g + 1); }}>
+    onClick={() => { if (!soGesto) acompanhar(quem); reagir(g => g + 1); }}>
     <span className="passada" />
     <span className="pouso">
       {!rodape && rota!=="conquistas" ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :
