@@ -3,7 +3,8 @@ import {useState} from "react";
 import type {ContaProps} from "./Conta";
 import {importar} from "./Backup";
 import {contagemVisitante,treinoVisitante,vigiarConta} from "./historico";
-import {combinarNotas,copiaCompletaAtiva} from "./Nuvem";
+import {combinarNotas} from "./notasCopia";
+import {copiaCompletaAtiva} from "./Nuvem";
 import {unirHistorico} from "./sincronia";
 import type {Dados,Questao} from "./tipos";
 
