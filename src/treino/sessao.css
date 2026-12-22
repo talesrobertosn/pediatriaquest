@@ -123,7 +123,6 @@
 .ped-sessao .ped-resultado[data-agora=true] .ped-resultado__selo{animation:ped-selo .26s ease-out both}
 @keyframes ped-selo{from{transform:scale(.6)}}
 .ped-sessao .ped-turma-resumo,.ped-sessao .ped-volta{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;line-height:1.5;color:var(--ped-texto-2)}
-.ped-sessao .ped-turma-resumo b{color:var(--ped-texto)}
 .ped-sessao :is(.ped-turma-resumo,.ped-volta) svg{margin-top:2px;color:var(--ped-marca-forte)}
 .ped-sessao .ped-tentativas{font-size:.92rem}
 .ped-sessao .ped-tentativas summary{cursor:pointer;font-weight:700;padding:6px 0}
@@ -241,3 +240,4 @@
 }
 @media(max-width:480px){.ped-sessao .ped-av__regua{width:100%;gap:2px}.ped-sessao .ped-av button.ped-av__nota{flex:1;width:auto;min-width:0;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.ped-sessao button.ped-dica{animation:none}}
+.ped-sessao .ped-selo-turma{display:inline-block;padding:5px 10px;border-radius:14px;font-size:.88rem;font-weight:700;background:var(--ped-marca-veu);color:var(--ped-marca-forte)}

@@ -1,3 +1,4 @@
+import {rotaDoEndereco} from "../../rota";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { ferramentas } from "../../../nucleo/catalogo";
@@ -36,7 +37,7 @@ export function lerRecentes(): string[] {
   } catch { return []; }
 }
 export function registrarVisita() {
-  const id = location.hash.replace(/^#\/?/, "").replace(/\?.*$/, "");
+  const id = rotaDoEndereco().replace(/^#\/?/, "").replace(/\?.*$/, "");
   if (!id || id.startsWith("sessao") || id === "menu") return;
   try { sessionStorage.setItem(CHAVE_RECENTES, JSON.stringify([id, ...lerRecentes().filter((r) => r !== id)].slice(0, 4))); }
   catch { /* O menu também funciona sem armazenamento. */ }
@@ -102,7 +103,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   const termos = useMemo(() => palavras(qAdiada), [qAdiada]);
   const resultados = useMemo<Resultado[]>(() => {
     if (!termos.length) {
-      const aqui = location.hash.replace(/^#\/?/, "").replace(/\?.*$/, "");
+      const aqui = rotaDoEndereco().replace(/^#\/?/, "").replace(/\?.*$/, "");
       return recentes.filter((r) => r !== aqui).map((r) => prontas.find(({ p }) => p.destino === "/" + r && !p.trecho)?.p)
         .filter((p): p is Pagina => !!p)
         .map((p) => ({ chave: "rec" + p.destino, grupo: "Recentes" as const, titulo: p.rotulo, destino: p.destino, icone: p.icone }));
@@ -168,18 +169,18 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
 
   return (
     <div className={"pt-busca" + (mostrar ? " pt-busca--aberta" : "")} role="search">
-      <label className="pt-busca__campo" htmlFor={`${id}-q`}>
+      <div className="pt-busca__campo">
         <Search size={20} aria-hidden="true" />
-        <span className="so-leitor">Buscar no site</span>
+        <label className="so-leitor" htmlFor={`${id}-q`}>Buscar no site</label>
         <input ref={campo} id={`${id}-q`} type="search" value={q} autoComplete="off" spellCheck={false} enterKeyHint="search"
-          placeholder="Buscar assunto, resumo ou calculadora (asma, Apgar…)"
+          placeholder="Buscar no site" title="Buscar assunto, resumo ou calculadora (asma, Apgar…)"
           onFocus={() => { definirFocado(true); carregar(); }} onBlur={() => window.setTimeout(() => definirFocado(false), 150)}
           onChange={(e) => { carregar(); definirQ(e.target.value); }} onKeyDown={teclas}
           role="combobox" aria-expanded={mostrar} aria-controls={`${id}-lista`} aria-autocomplete="list"
           aria-activedescendant={mostrar && resultados.length ? `${id}-r${ativo}` : undefined} />
         {q ? <button type="button" className="pt-busca__limpar" onClick={() => { definirQ(""); campo.current?.focus(); }} aria-label="Limpar a busca"><X size={16} aria-hidden="true" /></button>
           : <kbd className="pt-busca__atalho" aria-hidden="true">Ctrl K</kbd>}
-      </label>
+      </div>
       <p className="so-leitor" role="status" aria-live="polite">{buscando ? (estado === "carregando" ? "Abrindo os resumos" : resultados.length === 1 ? "1 resultado" : `${resultados.length} resultados`) : ""}</p>
       {mostrar && (
         <ul ref={lista} id={`${id}-lista`} className="pt-resultados" role="listbox" aria-label={buscando ? "Resultados da busca" : "Acessos recentes"}>

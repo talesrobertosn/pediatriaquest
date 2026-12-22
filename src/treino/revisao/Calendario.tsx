@@ -70,6 +70,7 @@ export function Calendario({mapa,eventos,plano,folgas,agora,dia,minutos,curta,ao
           {celulas.map(d=>{const q=d.ids.length, fora=d.k<minimo;
             return <li key={d.k}><button type="button" disabled={fora} data-tempo={d.k===hoje?"hoje":d.passado?"passado":"futuro"} aria-pressed={d.k===escolhido} aria-current={d.k===hoje?"date":undefined} onClick={()=>abrir(d.k)}
               aria-label={nomeDoDia(d.k)+", "+(q?revisoes(q)+(d.passado?(q===1?" feita":" feitas"):(q===1?" prevista":" previstas")):d.folga&&!d.passado?"folga":"nada")+d.areas.slice(0,3).map(([a,x])=>", "+a+" "+x).join("")}>
+              <span className="rv-cal__dia" aria-hidden="true">{SEMANA[(diaDaSemana(d.k)+6)%7]}</span>
               <span className="rv-cal__num">{+d.k.slice(8)}{d.passado&&q>0&&<Check size={12} aria-hidden="true"/>}</span>
               {q>0?<b>{q}</b>:d.folga&&!d.passado?<small>folga</small>:null}
               {q>0&&<span className="rv-cal__faixa" aria-hidden="true">{d.areas.map(([a,x])=><i key={a} style={{flexGrow:x,background:corDaArea(a)}}/>)}</span>}

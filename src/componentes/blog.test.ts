@@ -8,7 +8,7 @@ describe.each(["https://talesrobertosn.github.io/pediatriaquest/","https://pedqu
   const mapa=String(arquivos.get("sitemap.xml"));
   test("somente páginas públicas com endereço próprio aparecem no mapa",()=>{
     const urls=[...mapa.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-    expect(urls).toEqual([base+"blog/",...guias.map(g=>base+"blog/"+g.slug+"/")]);
+    expect(urls).toEqual([base,base+"temas/",base+"resumos/",base+"blog/",...guias.map(g=>base+"blog/"+g.slug+"/")]);
     expect(new Set(urls).size).toBe(urls.length);
     expect(arquivos.get("robots.txt")).toContain("Sitemap: "+base+"sitemap.xml");
   });

@@ -1,7 +1,7 @@
 /* Caderneta de estudos: a página do aluno. A capa, a costura e as folhas são do objeto; o texto continua HTML. */
 .cad{
   --cad-papel:#fffaf0; --cad-tinta:#3b2a3a; --cad-nota:#7a5f52; --cad-link:#12766c; --cad-linha:#d9b88a66;
-  --cad-capa:#17877b; --cad-capa-sombra:#0e5a52; --cad-ouro:#f2b632; --cad-tecido:url("../arte/casa/caderneta-capa-dia.webp");
+  --cad-capa:#10695f; --cad-capa-sombra:#0e5a52; --cad-ouro:#f2b632; --cad-tecido:url("../arte/casa/caderneta-capa-dia.webp");
   display:grid;gap:18px;padding:4px 0 36px;overflow-wrap:anywhere;
 }
 :root[data-tema="escuro"] .cad{
@@ -83,7 +83,7 @@
 
 /* Selos */
 .cad-titulo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
-.cad-folhear{display:flex;align-items:center;gap:7px;font-size:.87rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cad-folhear{display:flex;align-items:center;gap:7px;font-size:.87rem;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .cad-folhear button,.cad-colecao button{background:none;border:1px solid transparent;cursor:pointer;color:var(--cad-link);border-radius:12px;padding:0;font:inherit;display:grid;place-items:center;min-height:44px;min-width:44px}
 .cad-folhear button:enabled{border-color:var(--cad-linha)}
 .cad-folhear button:disabled{opacity:.36;cursor:default}
@@ -101,7 +101,7 @@
 .cad-escriva p{margin:2px 0 7px;font-size:.87rem;color:var(--cad-nota);line-height:1.35}
 .cad-marco{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
 .cad-marco span{font-size:.83rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cad-link)}
-.cad-marco button{color:var(--cad-link);cursor:pointer;background:none;border:0;padding:0;min-height:32px;margin-block:-5px;font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cad-marco button{color:var(--cad-link);cursor:pointer;background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .cad progress{appearance:none;display:block;width:100%;height:8px;border:0;border-radius:6px;overflow:hidden;background:var(--cad-linha);accent-color:var(--cad-link)}
 .cad progress::-webkit-progress-bar{background:transparent}
 .cad progress::-webkit-progress-value{background:var(--cad-link);border-radius:6px}
@@ -185,14 +185,14 @@
 .cad-salvar--pendente p{color:var(--ped-aviso-texto);font-weight:650}
 .cad-salvar .botao:disabled{opacity:.5;cursor:default;transform:none}
 .cad-sumario{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
-.cad-sumario button{padding:0 14px;min-height:42px;font:700 .88rem var(--fonte-texto);background:var(--ped-marca-veu);color:var(--ped-marca-forte);border:1px solid var(--ped-traco);border-radius:999px;cursor:pointer}
+.cad-sumario button{padding:0 14px;min-height:44px;font:700 .88rem var(--fonte-texto);background:var(--ped-marca-veu);color:var(--ped-marca-forte);border:1px solid var(--ped-traco);border-radius:999px;cursor:pointer}
 .cad-sumario button:hover{border-color:currentColor}
 .cad-opcao{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
 .cad-opcao__rotulo{font-weight:650;font-size:.95rem}
 .cad-opcao__rotulo output{margin-left:6px;color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
 .cad-opcao--faixa input{flex:1 1 12rem;max-width:22rem;min-height:44px;accent-color:var(--ped-marca-forte)}
 .cad-seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--ped-fundo);border:1px solid var(--ped-traco)}
-.cad-seg button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ped-texto-2);font:700 .9rem var(--fonte-texto);cursor:pointer}
+.cad-seg button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ped-texto-2);font:700 .9rem var(--fonte-texto);cursor:pointer}
 .cad-seg button[aria-pressed=true]{background:var(--ped-cartao);color:var(--ped-marca-forte);box-shadow:0 1px 0 var(--ped-traco),0 0 0 1px var(--ped-traco)}
 .cad-prefs{display:grid}
 .cad-pref{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--ped-traco)}
@@ -294,3 +294,10 @@
 .mp-conta form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-block:12px}
 .mp-conta label{display:grid;gap:5px;flex:1 1 240px;min-width:0}
 .mp-conta input{min-width:0;padding:12px;border-radius:12px;background:var(--ped-cartao);color:inherit;font:inherit;border:1px solid var(--ped-traco)}
+
+.cad-colecao button[aria-pressed="true"]:focus-visible { outline: 3px solid var(--cad-link); outline-offset: 1px; }
+@media (max-width: 26rem) {
+  .cad-indice:has(.cad-ir-selos) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cad-ir-selos { grid-column: 1 / -1; }
+  .cad-sessoes a, .cad-registros dd, .cad-seg button { overflow-wrap: anywhere; }
+}

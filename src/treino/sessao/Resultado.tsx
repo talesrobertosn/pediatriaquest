@@ -39,7 +39,7 @@ export function Resultado({q,item,dados,turma,certa,rotulo,ordem,agora,comentada
     {turma&&turma.respondentes>0&&<p className="ped-turma-resumo"><Users aria-hidden="true"/>
       <span>{turma.acerto===null
         ?<>A porcentagem da turma aparece a partir de {MINIMO_TURMA} pessoas (até agora, {pessoas(turma.respondentes)}).</>
-        :<><b>{turma.acerto}% acertaram de primeira.</b> Conta a primeira resposta de {pessoas(turma.respondentes)}.
+        :<><b className="ped-selo-turma">{turma.acerto}% de acerto da turma</b> Na primeira tentativa de {pessoas(turma.respondentes)}.
           {turma.pegadinha&&<> A pegadinha é a {letraExibida(ordem,turma.pegadinha)}: {turma.porLetra?.[turma.pegadinha]}% marcaram.</>}</>}</span></p>}
     {volta&&<p className="ped-volta"><CalendarClock aria-hidden="true"/><span>{volta}</span></p>}
   </div>;

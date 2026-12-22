@@ -15,7 +15,7 @@ for(const livro of ler("biblioteca-tep.json"))
   for(const m of livro.texto.matchAll(/^!figura\s+\S+\s+imagem=(\S+)/gm))
     if(caminhoFigura(m[1])) figuras.add("figuras/"+m[1]);
 const nomes=[
-  "index.html","treino.json","biblioteca-tep.json","provas/catalogo.json","provas/temas.json",
+  "index.html","vacinas/calendario.json","treino.json","biblioteca-tep.json","provas/catalogo.json","provas/temas.json",
   "gigi.png","gigi-q-16.png","gigi-q-32.png","gigi-q-48.png",
   ...listar("assets",/\.(js|css|webp|woff2)$/),
   ...comentarios,...[...figuras].sort(),

@@ -1,6 +1,7 @@
+import {usarMaisErradas} from "./turma";
 import {useDeferredValue, useEffect, useMemo, useState, type ReactNode} from "react";
 import {ArrowRight, BookOpen, CalendarCheck, Heart, Layers, Link2, CalendarDays, ChartNoAxesColumn, Check, Clock, History, Pencil, RefreshCcw, RotateCcw, Search,
-  SlidersHorizontal, Sparkles, Star, Target, Timer, Trash2, X, Zap, type LucideIcon} from "lucide-react";
+  SlidersHorizontal, Sparkles, Star, Target, Timer, Trash2, X, Zap, Users, type LucideIcon} from "lucide-react";
 import {Passeio} from "../componentes/Passeio";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
@@ -58,14 +59,15 @@ const DESCRICAO_SITUACAO:Record<Estado,string>={
   certas:"As que você acertou na última vez que respondeu.",
   favoritas:"As que você marcou como favoritas durante as sessões.",
   revisarHoje:"As que o seu ritmo de revisão separou para hoje.",
+  turmaErra:"Menos de 50% da turma acertou de primeira. As questões com menor taxa de acerto vêm primeiro.",
   incertas:"As que você marcou como chute ou dúvida ao responder.",
   dominadas:"As que você acertou em todas as revisões programadas.",
   notas:"As que têm uma anotação sua."
 };
 const SITUACAO_CURTA:Record<Estado,string>={todas:"todas",novas:"não respondidas",erradas:"que errei",certas:"que acertei",favoritas:"favoritas",
-  revisarHoje:"revisar hoje",incertas:"chute ou dúvida",dominadas:"dominadas",notas:"com anotações"};
+  revisarHoje:"revisar hoje",incertas:"chute ou dúvida",dominadas:"dominadas",notas:"com anotações",turmaErra:"que a turma mais erra"};
 const DIFICULDADES=[["alta","Errei ou chutei"],["media","Acertei com dúvida"],["baixa","Acertei com certeza"]] as const;
-const ICONE_ATALHO:Record<Atalho["id"],LucideIcon>={erradas:RotateCcw,revisar:CalendarCheck,ineditas:Target,favoritas:Heart,simulado:Timer,prova:Clock};
+const ICONE_ATALHO:Record<Atalho["id"],LucideIcon>={turmaErra:Users,erradas:RotateCcw,revisar:CalendarCheck,ineditas:Target,favoritas:Heart,simulado:Timer,prova:Clock};
 
 /** Frase do topo: curta, com o que os dados da pessoa dizem. */
 function fraseTreinar(respondidas:number,acerto:number|null,revisar:number,nome:string){
@@ -79,7 +81,8 @@ type Props=PainelProps & {recentes?:Rodada[]; diaria?:Questao; destino?:(r:Rodad
 
 export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"#/treinar"}:Props){
   const {guia}=useTurma();
-  const base=useMemo(()=>indexar(questoes,dados),[questoes,dados]);
+  const turma=usarMaisErradas();
+  const base=useMemo(()=>indexar(questoes,dados,turma),[questoes,dados,turma]);
   const nome=usarNome();
   // As contagens por assunto são o ranking dos temas: quem não entrou vê só o começo dele, em Temas que mais caem.
   const visitante=usarAcesso("temas")!=="livre";
@@ -108,12 +111,16 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   },[digitada]);
   const adiado=useDeferredValue(f);
   const contagem=useMemo(()=>contar(base,adiado),[base,adiado]);
-  const pendente=digitada!==f.busca||adiado!==f;
+  const pendente=(f.estado==="turmaErra"&&turma===undefined)||digitada!==f.busca||adiado!==f;
   // Questão não respondida não tem dificuldade: nesse caso as pílulas contam (e escolhem) entre todas as respondidas.
   const porDificuldade=useMemo(()=>adiado.estado==="novas"?contar(base,{...adiado,estado:"todas"}).porDificuldade:contagem.porDificuldade,[base,adiado,contagem]);
 
   const grupo=useMemo(()=>base.filter(l=>doTipo(l.q,f)),[base,f.tipo,f.simulados]); // eslint-disable-line react-hooks/exhaustive-deps
   const arvore=useMemo(()=>arvoreAssuntos(grupo),[grupo]);
+  const temTurma=grupo.some(l=>l.turmaErra);
+  useEffect(()=>{
+    if(f.estado==="turmaErra"&&turma!==undefined&&!temTurma) atualizar({estado:"todas"});
+  },[f.estado,turma,temTurma]);
   // O endereço acompanha o filtro: dá para copiar, guardar nos favoritos do navegador e voltar. Tocar em Treinar de novo volta ao padrão.
   useEffect(()=>{trocarConsulta(paraConsulta(f,arvore))},[f,arvore]);
   useEffect(()=>{
@@ -192,6 +199,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     try{localStorage.setItem(chaveLocal,JSON.stringify(lista));guardarSalvos(lista);avisar("");return true}
     catch{avisar("O navegador bloqueou o armazenamento. Você ainda pode iniciar a sessão.");return false}
   }
+  const visiveis=salvos.filter(s=>s.f.estado!=="turmaErra"||base.some(l=>l.turmaErra&&doTipo(l.q,s.f)));
   const salvoAtual=salvos.find(s=>mesmo(s.f,f));
   function aplicar(novo:Recorte){
     definir(semInexistentes(base,novo));
@@ -315,7 +323,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   </section>;
 
   const sugestoes=total===0&&!pendente?recuperar(base,f):[];
-  const situacoes=chaves(estados).filter(k=>!livres||SITUACOES_LIVRES.includes(k));
+  const situacoes=chaves(estados).filter(k=>k==="turmaErra"?temTurma:!livres||SITUACOES_LIVRES.includes(k));
   const nAvancados=avancados(f);
   const nMais=nAvancados-Number(!!f.dificuldade)+Number(!!f.busca.trim());
   // Tudo aberto, uma seção embaixo da outra: título, o que está valendo agora e o conteúdo.
@@ -358,7 +366,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       <ul>
         {prontos.map(a=>{
           const Icone=ICONE_ATALHO[a.id], vai=a.recorte.limite?Math.min(a.recorte.limite,a.n):a.n;
-          const meu=pessoal(a.recorte.estado);
+          const meu=a.id!=="turmaErra"&&pessoal(a.recorte.estado);
           return <li key={a.id}>
             <button type="button" className="tn-atalho" disabled={!a.n} onClick={()=>rapida(a.recorte)}
               aria-label={a.titulo+": "+(a.n?"começar "+vai+(meu&&a.n>vai?" de "+qtd(a.n):"")+", "+a.dica:"nenhuma questão agora")}>
@@ -378,10 +386,10 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       </ul>
     </section>
 
-    {salvos.length>0 && <section className="tn-salvos" aria-labelledby="tn-salvos-titulo">
+    {visiveis.length>0 && <section className="tn-salvos" aria-labelledby="tn-salvos-titulo">
       <h2 id="tn-salvos-titulo" className="tn-rotulo"><Star size={15} aria-hidden="true"/> Seus filtros salvos</h2>
       <ul className="tn-salvos__lista">
-        {salvos.map(s=><li key={s.nome} className="tn-salvo">
+        {visiveis.map(s=><li key={s.nome} className="tn-salvo">
           <button type="button" className="tn-salvo__usar" aria-pressed={s===salvoAtual} onClick={()=>aplicar(s.f)}>
             <strong>{s.nome}</strong><small>{rotuloFiltro(s.f)}</small>
           </button>
@@ -483,7 +491,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             </div>
           </div>
           <div className="tn-grupo">
-            <span className="tn-grupo__rotulo" id="tn-ordem">Ordem</span>
+            <span className="tn-grupo__rotulo" id="tn-ordem">{f.estado==="turmaErra"?"Ordem em caso de empate":"Ordem"}</span>
             <div className="tn-segmentos" role="radiogroup" aria-labelledby="tn-ordem">
               {chaves(ordens).map(o=><button key={o} type="button" role="radio" className="tn-segmento" aria-checked={f.ordem===o} onClick={()=>atualizar({ordem:o})}>{ordens[o]}</button>)}
             </div>
