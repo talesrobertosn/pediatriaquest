@@ -20,7 +20,7 @@ export function montarRevisao(ids:string[],dados:Dados):RevisaoDaSessao{
   return {recuperacaoAtiva:lembrarAntes(),antes:Object.fromEntries(ids.filter(i=>r[i]).map(i=>[i,{c:r[i].c,q:r[i].q,sequencia:r[i].sequencia??0}]))};
 }
 
-export type Rodada = {chave:string; ids:string[]; modo:Modo; inicio:number; titulo:string; revisao?:RevisaoDaSessao};
+export type Rodada = {chave:string; ids:string[]; modo:Modo; inicio:number; titulo:string; revisao?:RevisaoDaSessao; minutos?:number};
 const original = "ped:estudo:v1";
 const dono = "ped:estudo:dono:v1";
 const separado = "ped:estudo:separado:v1";
@@ -80,7 +80,7 @@ export function chaveSessao(id:string){
   return prefixo+id;
 }
 
-export function abrirRodada(ids:string[],modo:Modo,titulo:string,revisao?:RevisaoDaSessao){
+export function abrirRodada(ids:string[],modo:Modo,titulo:string,revisao?:RevisaoDaSessao,minutos?:number){
   if(!ids.length)return false;
   // Sem conta, o treino pedido fica guardado e abre logo depois de entrar.
   if(exigeConta()){
@@ -89,7 +89,7 @@ export function abrirRodada(ids:string[],modo:Modo,titulo:string,revisao?:Revisa
     return true;
   }
   const chave=crypto.randomUUID();
-  const lista=[{chave,ids,modo,inicio:Date.now(),titulo,...(revisao?{revisao}:{})},...rodadas()];
+  const lista=[{chave,ids,modo,inicio:Date.now(),titulo,...(revisao?{revisao}:{}),...(minutos&&modo==="simulado"?{minutos}:{})},...rodadas()];
   if(!gravar(chaveSessoes,lista.slice(0,30)))return false;
   for(const antiga of lista.slice(30)){
     try{localStorage.removeItem(chaveSessao(antiga.chave))}catch{ /* O índice já foi salvo. */ }

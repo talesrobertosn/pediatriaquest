@@ -22,7 +22,7 @@ function IconeBarra({destino}:{destino:string}){
   return <i className="navegacao-mobile__arte" style={{maskPosition:posicao,WebkitMaskPosition:posicao}}/>;
 }
 
-const lerCaminho = () => "/" + location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
+const lerCaminho = () => "/" + location.hash.replace(/^#\/?/, "").replace(/\?.*$/, "").replace(/\/+$/, "");
 
 export function Navegacao({ celular = false }: { atual?: string; celular?: boolean }) {
   const nav = useRef<HTMLElement>(null);

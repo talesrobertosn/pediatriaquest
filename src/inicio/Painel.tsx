@@ -1,5 +1,5 @@
 import type {CSSProperties} from "react";
-import {ArrowRight,CalendarDays,ChevronRight} from "lucide-react";
+import {ArrowRight,CalendarDays,Check,ChevronRight} from "lucide-react";
 import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
@@ -9,7 +9,7 @@ import {useProgresso} from "../flashcards/progresso";
 import {META_STREAK_DIARIA} from "../estado/streak";
 import {inicioDaChave} from "../util/dia";
 import {duracao} from "../treino/ritmo";
-import type {Prova,Questao} from "../treino/tipos";
+import type {Questao} from "../treino/tipos";
 import {AteAProva,Banners,Cabeca,CartaoCronograma,Estante,MaisCobrados,QuadroTurma} from "./Comuns";
 import {LEGENDA_DIA,destinoDaRodada,iniciarSessao,type Resumo} from "./dados";
 
@@ -103,14 +103,14 @@ function Caminho({resumo}:{resumo:Resumo}){
 }
 
 /** As seções do painel de quem já estuda, abaixo do quarto e da missão do dia. */
-export default function Painel({resumo,questoes,provas,erro}:{resumo:Resumo|null;questoes:Questao[]|null;provas:Prova[]|null;erro:boolean}){
+export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questoes:Questao[]|null;erro:boolean}){
   const {guia}=useTurma();
   const flashcards=useProgresso();
   if(!resumo||!questoes) return <div className="ini-reserva" role="status">
     {erro?<>Não foi possível abrir as provas. <button type="button" className="botao" onClick={()=>location.reload()}>Tentar novamente</button></>:"Abrindo o seu painel…"}
   </div>;
   const comecar=(ids:string[])=>()=>{iniciarSessao(questoes,ids)};
-  const {sequencia,revisarHoje,novas,rot,emblemas,quaseLa,fragil,diaria,semana,totalSemana,acertoSemana,diasAtivos,maximo,listaTemas,sessoes,dominadas,respondidas,plano}=resumo;
+  const {sequencia,revisarHoje,novas,rot,emblemas,quaseLa,fragil,diaria,diariaFeita,semana,totalSemana,acertoSemana,diasAtivos,maximo,listaTemas,sessoes,dominadas,respondidas,plano}=resumo;
   const conquistadas=emblemas.filter(e=>e.ganhou).length;
   const comData=rot.ate!==null&&rot.ate>0&&!!plano.dataProva;
   const cartoes=contar(montarFila(Object.keys(flashcards.cartoes),flashcards));
@@ -183,9 +183,10 @@ export default function Painel({resumo,questoes,provas,erro}:{resumo:Resumo|null
                 <Objeto id="revisao"/><span><strong>Revisar hoje</strong><small>Retome o que precisa fixar</small></span><b>{revisarHoje.length.toLocaleString("pt-BR")}</b></button>:
               <a className="ini-item" href="#/revisao"><Objeto id="revisao"/><span><strong>Revisar hoje</strong><small>Nada vencido. Veja a agenda</small></span><ChevronRight size={18} aria-hidden="true"/></a>}</li>
             {novas.length>0&&<li><button type="button" className="ini-item" onClick={comecar(novas)}>
-              <Objeto id="treinar"/><span><strong>Questões novas</strong><small>{novas.length} do TEP que você ainda não viu</small></span><ChevronRight size={18} aria-hidden="true"/></button></li>}
-            {diaria&&<li><button type="button" className="ini-item" onClick={comecar([diaria.id])}>
-              <Objeto id="livro"/><span><strong>Questão do dia</strong><small>{diaria.prova.nome} · {diaria.tema}</small></span><ChevronRight size={18} aria-hidden="true"/></button></li>}
+              <Objeto id="treinar"/><span><strong>Questões novas</strong><small>Do TEP, que você ainda não viu</small></span><ChevronRight size={18} aria-hidden="true"/></button></li>}
+            {diaria&&<li><a className="ini-item" href={"#/questao/"+encodeURIComponent(diaria.id)}>
+              <Objeto id="livro"/><span><strong>Questão do dia</strong><small>{!diariaFeita?diaria.prova.nome+" · "+diaria.tema:diariaFeita.certa?"Você acertou a de hoje. Ver o comentário":diariaFeita.certa===false?"Hoje não foi. Ver o comentário":"Você já respondeu a de hoje"}</small></span>
+              {diariaFeita?<Check size={18} aria-label="Feita"/>:<ChevronRight size={18} aria-hidden="true"/>}</a></li>}
             <li><a className="ini-item" href="#/desempenho">
               <Objeto id="desempenho"/><span><strong>Dominadas</strong><small>Ciclo de revisão completo</small></span>
               {dominadas>=MINIMO?<b>{dominadas.toLocaleString("pt-BR")}</b>:<ChevronRight size={18} aria-hidden="true"/>}</a></li>
@@ -236,13 +237,13 @@ export default function Painel({resumo,questoes,provas,erro}:{resumo:Resumo|null
           const pct=t.total?Math.round(t.vistas/t.total*100):0;
           return <li key={t.nome}><button type="button" className="ini-tema" data-novo={t.vistas===0} onClick={comecar(loteDoTema(t))}>
             <span className="ini-tema__nome">{t.nome}</span>
-            <span className="ini-tema__pct">{t.vistas>0?Math.max(1,pct)+"%":"Novo"}<span className="ini-so-leitor">{t.vistas>0?" visto":""}, {t.total} questões</span></span>
+            <span className="ini-tema__pct">{t.vistas>0?Math.max(1,pct)+"%":"Novo"}<span className="ini-so-leitor">{t.vistas>0?" visto":""}</span></span>
             <span className="ini-barra" aria-hidden="true"><span style={{width:Math.max(t.vistas>0?2:0,pct)+"%"}}/></span>
           </button></li>;
         })}</ul>
       </section>
       <MaisCobrados questoes={questoes}/>
-      {!comData&&respondidas<30&&<AteAProva provas={provas}/>}
+      {!comData&&respondidas<30&&<AteAProva/>}
     </section>
   </>;
 }

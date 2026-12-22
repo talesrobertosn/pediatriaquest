@@ -344,7 +344,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
             <ul className="cad-lista-metas">
               <li><span><strong>Meta de hoje</strong><small>{META_STREAK_DIARIA} respostas mantêm a sequência</small></span><Barra valor={sequencia.hojeContagem} meta={META_STREAK_DIARIA} rotulo="Meta de hoje"/></li>
               {album.marco&&<li><span><strong>Próximo marco</strong><small>{album.marco} dias seguidos</small></span><Barra valor={sequencia.atual} meta={album.marco} rotulo="Próximo marco de sequência"/></li>}
-              <li><span><strong>Banco do TEP</strong><small>Objetivas do cronograma já respondidas</small></span><Barra valor={plano.total-plano.pendentes} meta={plano.total||1} rotulo="Banco do TEP"/></li>
+              <li><span><strong>Banco do TEP</strong><small>Parte das objetivas do cronograma já respondida, em %</small></span><Barra valor={plano.total?Math.floor(100*(plano.total-plano.pendentes)/plano.total):0} meta={100} rotulo="Banco do TEP, em porcentagem"/></li>
               {proximo&&<li className="cad-meta-emblema"><Medalha id={proximo.id} tamanho={44} bloqueada/><span><strong>{proximo.nome}</strong><small>Próximo emblema · {NIVEIS[proximo.nivel]}</small></span><Barra valor={proximo.valor} meta={proximo.meta} rotulo={proximo.nome}/></li>}
             </ul>
             <a className="cad-ver" href="#/cronograma">Ajustar meu ritmo no cronograma <ChevronRight size={14}/></a>

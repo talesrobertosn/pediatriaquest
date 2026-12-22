@@ -39,13 +39,13 @@ export const formatar = (ms:number) => {
   return partes.map(p=>String(p).padStart(2,"0")).join(":");
 };
 
-export function abrir(chave:string, questoes:Questao[], modo:Modo):Estado {
+export function abrir(chave:string, questoes:Questao[], modo:Modo, minutos=0):Estado {
   const assinatura = modo + ":" + questoes.map(q=>q.id).join("|");
   try {
     const v = JSON.parse(localStorage.getItem(chave) || "null") as Estado | null;
     if (v?.assinatura===assinatura && v.itens && questoes[v.pos]) return v;
   } catch { /* Uma gravação interrompida não deve impedir o acesso ao caderno. */ }
-  return {pos:0, fim:false, itens:{}, limite:0, decorrido:0, inicio:Date.now(), pausada:false, assinatura, criada:Date.now()};
+  return {pos:0, fim:false, itens:{}, limite:modo==="simulado"?minutos*60000:0, decorrido:0, inicio:Date.now(), pausada:false, assinatura, criada:Date.now()};
 }
 
 export function pontuar(q:Questao, resposta?:string) {

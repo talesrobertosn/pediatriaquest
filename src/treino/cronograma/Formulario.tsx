@@ -142,14 +142,14 @@ export function Formulario({questoes,dados,atual,agora,aoSalvar,aoCancelar,erro}
       <aside className="cg-ao-vivo" aria-live="polite" aria-label="Seu cronograma">
         <p className="cg-rotulo">Seu cronograma</p>
         {primeiroPronto?<>
-          <p className="cg-ao-vivo__dias">{sim.ate!==null?<><strong>{sim.ate}</strong> {sim.ate===1?"dia":"dias"} até a prova</>:<><strong>{sim.pendentes}</strong> questões novas pela frente</>}</p>
+          <p className="cg-ao-vivo__dias">{sim.ate!==null?<><strong>{sim.ate}</strong> {sim.ate===1?"dia":"dias"} até a prova</>:<>Sem data, o plano segue no seu ritmo</>}</p>
           <dl className="cg-ao-vivo__lista">
             <div><dt>Num dia de estudo</dt><dd><b>{tempo(adiado.minutos)}</b><small>até {sim.capacidade} questões, revisões primeiro</small></dd></div>
             <div><dt>Questões novas</dt><dd><b>{sim.novas}</b> por dia<small>{sim.ate!==null?"o que o prazo pede, dentro do seu limite de "+adiado.novas:"o seu limite diário"}</small></dd></div>
             <div><dt>Semana</dt><dd><b>{7-adiado.folgas.length}</b> dias de estudo{adiado.folgas.length>0 && <small>folga: {adiado.folgas.map(d=>SEM3[d]).join(", ")}</small>}</dd></div>
             {!!adiado.dataProva && <div><dt>Reta final</dt><dd><b>{adiado.retaFinal?adiado.retaFinal+" dias":"Desligada"}</b><small>{adiado.retaFinal?"só de revisão":"questões novas até a véspera"}</small></dd></div>}
           </dl>
-          {sim.ate!==null && sim.pendentes>0 && <p className="cg-ao-vivo__total">{sim.fora>0?<>Cabem <span>{sim.pendentes-sim.fora}</span> das {sim.pendentes} questões novas. Ficam de fora {sim.fora}.</>:<>O plano cobre as <span>{sim.pendentes}</span> questões novas que faltam.</>}</p>}
+          {sim.ate!==null && sim.pendentes>0 && <p className="cg-ao-vivo__total">{sim.fora>0?<>Cabem <span>{sim.cobre}%</span> das questões novas que faltam.</>:<>O plano cobre <span>todas</span> as questões novas que faltam.</>}</p>}
           <p className="cg-nota">Atrasou, o plano redistribui pelos dias que faltam. Adiantou, os próximos dias ficam mais leves.</p>
         </>:<p className="cg-nota">Informe a data da prova e o cronograma aparece aqui, se formando enquanto você responde.</p>}
       </aside>

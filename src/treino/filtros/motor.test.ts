@@ -110,6 +110,8 @@ describe("atalhos",()=>{
     expect(a.erradas.n).toBe(1);
     expect(a.ineditas.titulo).toBe("Inéditas de Infectologia");
     expect(a.ineditas.n).toBe(1); // só a 3: a 6 não tem gabarito
+    expect(a.favoritas.n).toBe(1);
+    expect(a.prova.recorte).toMatchObject({modo:"simulado",limite:100,minutos:240});
     expect(a.simulado.recorte).toMatchObject({modo:"simulado",limite:30,chave:true});
     expect(a.simulado.n).toBe(6);
     expect(a.revisar.n).toBe(contar(base,{...todas,estado:"revisarHoje"}).total);
