@@ -83,8 +83,8 @@
 
 /* Quadros dos resumos do padrão novo. As cores saem do lugar em que o texto está (leitor ou comentário). */
 .texto-editorial { --te-realce: var(--lr-realce, var(--ped-marca-forte)); --te-veu: var(--lr-veu, var(--ped-marca-veu)); --te-traco: var(--lr-traco, var(--ped-traco)); --te-cartao: var(--lr-cartao, var(--ped-cartao)); --te-apoio: var(--lr-texto-2, var(--ped-texto-2)); }
-.te-nota--prova, .te-nota--banca, .te-nota--atencao, .te-nota--armadilha { padding: 2.35rem 1rem 0.9rem; font-family: var(--fonte-texto); font-size: 0.94em; line-height: 1.6; break-inside: avoid; }
-.te-nota--prova::before, .te-nota--banca::before, .te-nota--atencao::before, .te-nota--armadilha::before {
+.te-nota--prova, .te-nota--banca, .te-nota--atencao, .te-nota--armadilha, .te-nota--livro { padding: 2.35rem 1rem 0.9rem; font-family: var(--fonte-texto); font-size: 0.94em; line-height: 1.6; break-inside: avoid; }
+.te-nota--prova::before, .te-nota--banca::before, .te-nota--atencao::before, .te-nota--armadilha::before, .te-nota--livro::before {
   left: 1rem; top: 0.75rem; width: auto; height: auto; padding: 0.12rem 0.6rem; border-radius: 999px; font: 800 0.72rem/1.5 var(--fonte-texto); letter-spacing: 0.06em; text-transform: uppercase;
 }
 .te-nota--prova, .lr-pagina .te-nota--prova { background: var(--te-veu); border: 1px solid color-mix(in srgb, var(--te-realce) 40%, transparent); border-left-width: 5px; border-left-color: var(--te-realce); }
@@ -92,6 +92,8 @@
 .te-nota--banca, .lr-pagina .te-nota--banca { background: var(--te-cartao); border: 1px solid var(--te-traco); border-left: 5px solid #FF9F7A; }
 .te-nota--banca::before { content: "Como caiu no TEP"; background: #FF9F7A; color: #3B2A3A; }
 .te-nota--atencao, .te-nota--armadilha, .lr-pagina .te-nota--atencao, .lr-pagina .te-nota--armadilha { background: color-mix(in srgb, #FFD24D 20%, var(--te-cartao)); border: 1px solid color-mix(in srgb, #B8860B 40%, var(--te-traco)); border-left-width: 5px; }
+.te-nota--livro, .lr-pagina .te-nota--livro { background: color-mix(in srgb, #FF9F7A 10%, var(--te-cartao, var(--ped-cartao))); border: 1px solid color-mix(in srgb, #FF9F7A 45%, transparent); border-left: 5px solid #FF9F7A; font-family: var(--fonte-titulo, inherit); }
+.te-nota--livro::before { content: "No livro"; background: #FF9F7A; color: #3B2A3A; }
 .te-nota--atencao::before { content: "Atenção"; background: #FFD24D; color: #3B2A3A; }
 .te-nota--armadilha::before { content: "Armadilha"; background: #FFD24D; color: #3B2A3A; }
 .texto-editorial .te-nota p, .lr-pagina .texto-editorial .te-nota p { margin: 0; }
@@ -112,3 +114,11 @@ button.te-questao:hover { background: var(--te-veu); }
 .te-referencias ol { margin: 0; padding-left: 1.4em; display: grid; gap: 0.35rem; }
 .te-referencias li b { font-weight: 700; }
 .te-referencias p { margin: 0.6rem 0 0; color: var(--lr-texto-2, var(--ped-texto-2)); }
+
+/* Figura de livro no comentário: moldura clara, legenda com a fonte. */
+.te-figura { margin: 1rem 0; padding: 0.6rem; border-radius: var(--raio-cartao, 14px); background: #fff; border: 2px solid var(--ped-traco, #E7E1D8); break-inside: avoid; }
+.te-figura a { display: block; }
+.te-figura img { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 8px; }
+.te-figura figcaption { margin-top: 0.5rem; padding: 0 0.2rem; font: 500 0.86em/1.5 var(--fonte-texto); color: var(--ped-texto-2, #6F6080); }
+:root[data-tema="escuro"] .te-figura { border-color: var(--ped-traco); }
+:root[data-tema="escuro"] .te-figura figcaption { color: #5B4E6B; }

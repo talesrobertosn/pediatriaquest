@@ -64,6 +64,11 @@ Campos (origem em `../conteudo-ped/claude/comentarios/tep-<ano>.json`, chave `<a
 - **Etiqueta de fonte** (`[[Tratado SBP, 6ª ed., vol. 1, cap. 5, p. 43]]`; nas seguintes do mesmo livro,
   `[[cap. 5, p. 44]]`): toda citação de livro ou norma vai nela, no fim da frase que sustenta. O site desenha uma
   etiqueta sempre igual, na cor pêssego do Ped, para o olho reconhecer e pular. Nunca a citação solta entre parênteses.
+- **Trecho do livro ao pé da letra** (Tales, 22/12/2026: "vejo isso como muito valor"): quando a letra do livro
+  decide ou diz melhor, citar a frase entre aspas num quadro próprio, `> **No livro:** "frase curta." [[cap. 5, p. 45]]`.
+  Uma ou duas por comentário, de uma a três linhas; sem obrigação, só onde vale.
+- **Figura do livro** no ponto do texto em que ela ajuda, numa linha só:
+  `![Fonte: livro, edição, capítulo, Fig. N, p. X. O que olhar.](figuras/<area>/<arquivo>.jpeg)`.
 - **Marca-texto** (`==trecho==`) nas duas a oito frases que o aluno precisa levar: a regra, o número, a exceção.
   Marcar pouco; se tudo está marcado, nada está.
 - **Cada alternativa é um parágrafo** (em geral 500 a 900 caracteres): o que afirma, o que a derruba, quando seria
@@ -118,7 +123,8 @@ Publicação em `scripts/resumos/` (um `<id>.json` por resumo em `../conteudo-pe
 - **Legenda:** "Fonte: <livro>, <edição> (<ano>), <capítulo>, Fig. ou Quadro N. <o que a figura mostra, em uma ou
   duas frases nossas>".
 - **O texto diz o que olhar na figura**, no ponto da explicação em que ela entra.
-- Comentário: campo `imagens` (0 a 2 por questão), cada uma com `arquivo`, `legenda`, `largura`, `altura`.
+- Comentário: a figura entra no próprio texto (0 a 2 por questão), na linha `![Fonte: ...](figuras/<area>/<arquivo>.jpeg)`;
+  o publicador recusa figura fora de `figuras/` ou com legenda que não comece por "Fonte:".
 - **Nunca foto com rosto nem dado de paciente** (conferir nome, data e hora nos cantos de radiografias).
 - Cada decisão é registrada com o motivo (`id`, sim ou não, figura, motivo).
 - **Onde ficam (Tales, 22/12/2026: "pode ir subindo tudo no público"):** os recortes usados no site entram no

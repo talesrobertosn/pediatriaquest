@@ -60,9 +60,10 @@ function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao) {
 
 /**
  * Os quadros dos resumos (linhas "> "): o rótulo em negrito da primeira linha diz o tipo. "Na prova" é a frase de
- * memória; "Como caiu no TEP" abre o quadro da banca (questões, o que a banca quer, armadilha, atenção).
+ * memória; "Como caiu no TEP" abre o quadro da banca (questões, o que a banca quer, armadilha, atenção); "No livro" é o
+ * trecho citado ao pé da letra, entre aspas, com a etiqueta de fonte.
  */
-const TIPOS_DE_QUADRO: [RegExp, string][] = [[/^\*\*\s*na prova/i, 'prova'], [/^\*\*\s*como caiu/i, 'banca'], [/^\*\*\s*aten[cç][aã]o/i, 'atencao'], [/^\*\*\s*armadilha/i, 'armadilha']]
+const TIPOS_DE_QUADRO: [RegExp, string][] = [[/^\*\*\s*na prova/i, 'prova'], [/^\*\*\s*como caiu/i, 'banca'], [/^\*\*\s*aten[cç][aã]o/i, 'atencao'], [/^\*\*\s*armadilha/i, 'armadilha'], [/^\*\*\s*no livro/i, 'livro']]
 const tipoDoQuadro = (linha: string) => TIPOS_DE_QUADRO.find(([padrao]) => padrao.test(linha))?.[1]
 /** A etiqueta do quadro já diz o rótulo: ele sai da primeira linha e a frase começa com maiúscula. */
 const semRotulo = (l: string) => l.replace(/^\*\*[^*]+\*\*\s*[:.]?\s*/, '').replace(/^(\s*[*"“(]*)(\p{Ll})/u, (_, antes: string, letra: string) => antes + letra.toUpperCase())
@@ -97,8 +98,14 @@ export function TextoEmLinha({ texto }: { texto: string }) {
   return <>{formatarLinha(texto)}</>
 }
 
-type TipoLinha = 'lista' | 'numerada' | 'nota' | 'titulo' | 'tabela' | 'texto'
+/**
+ * Figura de livro: uma linha só, "![Fonte: livro, capítulo, figura, página. O que olhar.](figuras/area/arquivo.jpeg)".
+ * Só aceita arquivo de public/figuras; a legenda é o texto entre colchetes e sempre começa pela fonte.
+ */
+export const FIGURA = /^!\[([^\]]+)\]\((figuras\/[\w./-]+\.(?:jpe?g|png|webp))\)$/
+type TipoLinha = 'lista' | 'numerada' | 'nota' | 'titulo' | 'tabela' | 'figura' | 'texto'
 function tipoDaLinha(linha: string): TipoLinha {
+  if (FIGURA.test(linha)) return 'figura'
   if (linha.startsWith('- ')) return 'lista'
   if (/^\d+\.\s/.test(linha)) return 'numerada'
   if (linha.startsWith('> ')) return 'nota'
@@ -118,7 +125,7 @@ function agruparLinhas(linhas: string[]) {
   for (const linha of linhas) {
     const tipo = tipoDaLinha(linha)
     const ultimo = grupos[grupos.length - 1]
-    if (ultimo && ultimo.tipo === tipo && tipo !== 'titulo' && tipo !== 'texto') ultimo.linhas.push(linha)
+    if (ultimo && ultimo.tipo === tipo && tipo !== 'titulo' && tipo !== 'texto' && tipo !== 'figura') ultimo.linhas.push(linha)
     else grupos.push({ tipo, linhas: [linha] })
   }
   return grupos
@@ -179,6 +186,10 @@ export function TextoEditorial({ texto, realce = false, aoQuestao }: { texto: st
           if (grupo.tipo === 'lista') return <ul key={chave}>{grupo.linhas.map((l, k) => <li key={k}>{linha(l.slice(2))}</li>)}</ul>
           if (grupo.tipo === 'numerada') return <ol key={chave}>{grupo.linhas.map((l, k) => <li key={k}>{linha(l.replace(/^\d+\.\s/, ''))}</li>)}</ol>
           if (grupo.tipo === 'nota') return <Quadro key={chave} linhas={grupo.linhas.map((l) => l.slice(2))} linha={linha} aoQuestao={aoQuestao} />
+          if (grupo.tipo === 'figura') {
+            const [, legenda, arquivo] = FIGURA.exec(grupo.linhas[0])!
+            return <figure key={chave} className="te-figura"><a href={import.meta.env.BASE_URL + arquivo} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={import.meta.env.BASE_URL + arquivo} alt={legenda} loading="lazy" /></a><figcaption>{linha(legenda)}</figcaption></figure>
+          }
           if (grupo.tipo === 'tabela') return <Tabela key={chave} linhas={grupo.linhas} />
           if (grupo.tipo === 'titulo') return <h4 key={chave} className="te-titulo">{formatarLinha(grupo.linhas[0].replace(/^#{2,3} /, ''))}</h4>
           const quadro = realce ? quadroDeProva(grupo.linhas[0]) : null
