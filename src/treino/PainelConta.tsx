@@ -7,7 +7,6 @@ import {useEffect, useMemo, useState, useSyncExternalStore} from "react";
 import {createClient, type SupabaseClient} from "@supabase/supabase-js";
 
 let cliente: SupabaseClient | undefined;
-let entrada: Promise<boolean> | undefined;
 
 let avisoSync="";
 const sinais=new EventTarget();
@@ -58,13 +57,6 @@ export function iniciar(url:string, chave:string) {
       });
     });
   }
-  const params = new URLSearchParams(location.search);
-  if (params.get("ped_login")==="1") {
-    const code = params.get("code");
-    history.replaceState(null, "", location.pathname+"#/minha-pagina");
-    entrada = code ? cliente.auth.exchangeCodeForSession(code).then(r=>!r.error,()=>false) : Promise.resolve(false);
-    void entrada.then(ok=>{if(!ok)location.replace("#/conta")});
-  }
   return cliente;
 }
 
@@ -99,11 +91,6 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
     fetch(url+"/auth/v1/settings",{headers:{apikey:chave},signal:abort.signal})
       .then(r=>r.ok?r.json():null).then(s=>{if(ativo) ativar(s?.external?.google===true)}).catch(()=>{});
     const {data} = auth.onAuthStateChange((_,sessao)=>identificar(sessao?.user ?? null));
-    entrada?.then(ok=>{
-      if (!ativo) return;
-      entrada=undefined;
-      avisar(ok?"Acesso confirmado.":"Link inválido ou expirado. Solicite outro neste navegador.");
-    });
     return ()=>{ativo=false;abort.abort();data.subscription.unsubscribe()};
   },[url,chave]);
 
