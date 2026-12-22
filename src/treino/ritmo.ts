@@ -2,6 +2,8 @@ import {RITMO_PADRAO,type RitmoRevisao} from "../estado/planoRevisao";
 import {gravar,ler} from "./historico";
 
 export const chaveRitmo="ped:ritmo:v1";
+/** Sábado mais próximo de 19 de novembro de 2027. É só a sugestão inicial: a SBP ainda não publicou o edital do TEP de 2027. */
+export const DATA_PROVAVEL_TEP="2027-11-20";
 export type Plano=RitmoRevisao & {novas:number; minutos:number; dataProva:string; retaFinal:number; teto:number|null};
 export const limites=[5,10,15,20,30,40,50,100];
 export const metas=[0,5,10,15,20,30,40,50];
