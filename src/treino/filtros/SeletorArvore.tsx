@@ -1,5 +1,5 @@
-import {Fragment, useId, useMemo, useState} from "react";
-import {ChevronDown, ListFilter, X} from "lucide-react";
+import {useId, useMemo, useState} from "react";
+import {ListFilter, X} from "lucide-react";
 import {corDaArea} from "../temas/areas";
 import {normalizar} from "./motor";
 
@@ -10,15 +10,14 @@ const ordenar=(nomes:string[])=>[...nomes].sort((a,b)=>Number(resto(a))-Number(r
 const n=(x:number)=>x.toLocaleString("pt-BR");
 
 /**
- * Árvore área > assunto, como o seletor do Orto Questões. Marcar a área quer dizer a área inteira;
- * abrir a área mostra os assuntos para marcar um a um. A seleção é a lista de caminhos "Área/Assunto".
+ * Árvore área > assunto, como o seletor do Orto Questões, sempre aberta: cada área mostra os seus assuntos
+ * sem precisar abrir nada. Marcar a área quer dizer a área inteira. A seleção é a lista de caminhos "Área/Assunto".
  */
 export function SeletorArvore({arvore,marcados,porArea,porAssunto,aoMudar}:{
   arvore:NoArea[]; marcados:string[]; porArea:Map<string,number>; porAssunto:Map<string,number>; aoMudar:(temas:string[])=>void;
 }){
   const [busca,buscar]=useState("");
   const [soMarcados,verMarcados]=useState(false);
-  const [abertos,abrir]=useState<string[]>([]);
   const idBusca=useId();
   const conjunto=useMemo(()=>new Set(marcados),[marcados]);
   const nome=(no:NoArea,c:string)=>c.slice(no.nome.length+1);
@@ -73,52 +72,33 @@ export function SeletorArvore({arvore,marcados,porArea,porAssunto,aoMudar}:{
         {soMarcados?"Ver todos os assuntos":total===1?"Ver só o marcado":"Ver só os "+total+" marcados"}</button>}
     </div>
 
-    <div className="seletor__grade">
+    <div className="seletor__grade" role="group" aria-label="Áreas e assuntos" tabIndex={0}>
       {!filtrada.length && <p className="tn-nota">{soMarcados&&!buscando?"Nenhum assunto marcado.":"Nenhum assunto com esse nome. Apague a busca para ver a lista inteira."}</p>}
       {filtrada.map(no=>{
         const todos=arvore.find(a=>a.nome===no.nome)?.filhos??no.filhos;
         const aqui=todos.filter(c=>conjunto.has(c)).length;
         const marcado=aqui===todos.length, parcial=!marcado&&aqui>0;
-        const expandido=buscando||abertos.includes(no.nome);
-        const idPainel="sub-"+normalizar(no.nome).replace(/[^a-z0-9]+/g,"-");
-        return <Fragment key={no.nome}>
-          <div className={"tema-cartao"+(marcado?" tema-cartao--marcado":"")+(parcial?" tema-cartao--parcial":"")+(expandido?" tema-cartao--aberto":"")}
-            style={{"--cor":corDaArea(no.nome)} as React.CSSProperties}>
-            <label className="tema-cartao__principal">
-              <input type="checkbox" checked={marcado} ref={el=>{if(el) el.indeterminate=parcial}} onChange={()=>mudar(todos,!marcado)}/>
-              <span className="tema-cartao__texto">
-                <span className="tema-cartao__nome">{destaque(no.nome)}</span>
-                <span className="tema-cartao__estado">{marcado?"Área inteira":parcial?aqui+" de "+todos.length+" assuntos":n(porArea.get(no.nome)??0)+((porArea.get(no.nome)??0)===1?" questão":" questões")}</span>
-              </span>
-            </label>
-            <button type="button" className="tema-cartao__sub" aria-expanded={expandido} aria-controls={expandido?idPainel:undefined} disabled={buscando}
-              aria-label={(expandido?"Fechar":"Abrir")+" os "+todos.length+" assuntos de "+no.nome}
-              onClick={()=>abrir(a=>a.includes(no.nome)?a.filter(x=>x!==no.nome):[...a,no.nome])}>
-              <span>{todos.length} {todos.length===1?"assunto":"assuntos"}</span><ChevronDown size={16} aria-hidden="true"/>
-            </button>
-          </div>
-          {expandido && <div className="subtemas-painel" id={idPainel} style={{"--cor":corDaArea(no.nome)} as React.CSSProperties}>
-            <div className="subtemas-painel__cabeca">
-              <p className="subtemas-painel__titulo">{marcado?no.nome+" inteira está marcada. Desmarque um assunto para tirar só ele.":"Assuntos de "+no.nome+", em ordem alfabética"}</p>
-              <span className="subtemas-painel__acoes">
-                <button type="button" className="subtemas-painel__acao" onClick={()=>mudar(todos,true)} disabled={marcado}>Marcar todos</button>
-                <button type="button" className="subtemas-painel__acao" onClick={()=>mudar(todos,false)} disabled={!aqui}>Desmarcar todos</button>
-              </span>
-            </div>
-            <ul className="subtemas-lista">
-              {no.filhos.map(c=>{
-                const ativo=conjunto.has(c), q=porAssunto.get(c)??0, vazio=q===0&&!ativo;
-                return <li key={c} className={"subtemas-lista__item"+(ativo?" subtemas-lista__item--ativo":"")+(q===0?" subtemas-lista__item--vazio":"")}>
-                  <label title={vazio?"Sem questões com os filtros de agora":undefined}>
-                    <input type="checkbox" checked={ativo} disabled={vazio} onChange={()=>mudar([c],!ativo)}/>
-                    <span className="subtemas-lista__nome">{destaque(nome(no,c))}</span>
-                    <span className="subtemas-lista__qtd">{vazio?<><span className="so-leitor">sem questões agora</span><span aria-hidden="true">0</span></>:n(q)}</span>
-                  </label>
-                </li>;
-              })}
-            </ul>
-          </div>}
-        </Fragment>;
+        const q=porArea.get(no.nome)??0;
+        return <section key={no.nome} className={"tema-cartao"+(marcado?" tema-cartao--marcado":"")+(parcial?" tema-cartao--parcial":"")}
+          style={{"--cor":corDaArea(no.nome)} as React.CSSProperties} aria-label={no.nome}>
+          <label className="tema-cartao__principal">
+            <input type="checkbox" checked={marcado} ref={el=>{if(el) el.indeterminate=parcial}} onChange={()=>mudar(todos,!marcado)}/>
+            <span className="tema-cartao__nome">{destaque(no.nome)}</span>
+            <span className="tema-cartao__estado">{marcado?"Área inteira · ":parcial?aqui+" de "+todos.length+" assuntos · ":""}{n(q)} {q===1?"questão":"questões"}</span>
+          </label>
+          <ul className="subtemas-lista">
+            {no.filhos.map(c=>{
+              const ativo=conjunto.has(c), q=porAssunto.get(c)??0, vazio=q===0&&!ativo;
+              return <li key={c} className={"subtemas-lista__item"+(ativo?" subtemas-lista__item--ativo":"")+(q===0?" subtemas-lista__item--vazio":"")}>
+                <label title={vazio?"Sem questões com os filtros de agora":undefined}>
+                  <input type="checkbox" checked={ativo} disabled={vazio} onChange={()=>mudar([c],!ativo)}/>
+                  <span className="subtemas-lista__nome">{destaque(nome(no,c))}</span>
+                  <span className="subtemas-lista__qtd">{vazio?<><span className="so-leitor">sem questões agora</span><span aria-hidden="true">0</span></>:n(q)}</span>
+                </label>
+              </li>;
+            })}
+          </ul>
+        </section>;
       })}
     </div>
     <div className="seletor__rodape">
