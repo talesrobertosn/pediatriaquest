@@ -7,8 +7,8 @@
   python3 scripts/livros/livros.py buscar <livro|todos> "<termos>" [--max N]
   python3 scripts/livros/livros.py ler <livro> <folha> [ate]  texto das folhas pedidas
 
-"Folha" é a posição no arquivo, só para navegar: nunca vai para o texto do site. O Tratado da SBP (6ª ed.) é
-edição digital sem página impressa; nele a citação é seção, capítulo e título da parte lida.
+"Folha" é a posição no arquivo. Nos livros sem número impresso, esse número é citado no site como página da edição
+digital, sem escrever "folha" nem "PDF" (docs/REGRAS-CONTEUDO.md, regra da página).
 A pasta pode ser trocada com PED_BIBLIOTECA.
 """
 import os, re, subprocess, sys, unicodedata

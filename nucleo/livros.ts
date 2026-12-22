@@ -15,7 +15,7 @@ export interface Fonte { livro: Livro; local: string; pagina: number }
 export const f = (livro: Livro, local: string, pagina: number): Fonte => ({ livro, local, pagina });
 
 /** Citação completa, para a lista de fontes. A página é a posição no arquivo digital. */
-export const citar = (x: Fonte): string => `${livros[x.livro]}, ${x.local}, p. ${x.pagina} do PDF.`;
+export const citar = (x: Fonte): string => `${livros[x.livro]}, ${x.local}, p. ${x.pagina} da edição digital.`;
 
 /** Citação curta, ao lado de cada número. */
 export const citarCurto = (x: Fonte): string => `${curtos[x.livro]}, p. ${x.pagina}`;

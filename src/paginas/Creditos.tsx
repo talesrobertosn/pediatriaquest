@@ -21,7 +21,15 @@ const atlas = [
 
 export const Creditos = () => (
   <div className="pagina estreita">
-    <h1>Créditos</h1>
+    <h1>Direitos autorais e fontes</h1>
+    <p className="faixa-teste">Texto em revisão</p>
+    <section className="bloco">
+      <h2>Provas e livros</h2>
+      <p>Usamos questões das provas públicas do Título de Especialista em Pediatria (TEP) para estudo. A publicação da prova não transfere os direitos sobre as questões ao Ped Questões.</p>
+      <p>Nos comentários e resumos, indicamos a fonte dos livros consultados e identificamos os trechos curtos citados e as figuras usadas. Os direitos continuam com os respectivos titulares.</p>
+      <p>Para pedir uma correção de crédito ou a retirada de material, envie o endereço da página e a referência da obra pelo <a href="#/contato">Contato</a>.</p>
+    </section>
+    <h2 className="bloco">Créditos de código aberto</h2>
     <p className="lide">
       O Ped Questões usa código aberto dos projetos abaixo. Estes autores não são parceiros nem revisores do Ped Questões.
     </p>
@@ -38,7 +46,7 @@ export const Creditos = () => (
       <h2>Atlas 3D de anatomia</h2>
       <p>
         O atlas veio do Orto Questões. Os modelos não são do Ped Questões: seguem as licenças abaixo e continuam sob CC BY-SA, sem alteração de forma. Os textos das fichas são do Orto Questões, com fatos conferidos no Netter Atlas de Anatomia Ortopédica, 2ª ed., e no Netter Atlas of Human Anatomy, 6ª ed. Material educativo, com anatomia de adulto.{" "}
-        <a href="./atlas3d/v1/LICENCAS.md" rel="noreferrer">Ler o texto completo das licenças dos modelos</a>.
+        <a href={import.meta.env.BASE_URL+"atlas3d/v1/LICENCAS.md"} rel="noreferrer">Ler o texto completo das licenças dos modelos</a>.
       </p>
       <ul className="creditos">
         {atlas.map((p) => (
@@ -53,7 +61,7 @@ export const Creditos = () => (
     <section className="bloco">
       <h2>Dados de referência</h2>
       <p>
-        Organização Mundial da Saúde (padrões de crescimento de 2006 e referência de 2007); CDC (curvas de 2000); critérios Phoenix de sepse pediátrica (Sanchez-Pinto, Bennett e colaboradores, 2024); regra PECARN (Kuppermann e colaboradores, 2009).
+        Organização Mundial da Saúde (padrões de crescimento de 2006 e referência de 2007); CDC (curvas de 2000); critérios Phoenix de sepse pediátrica (Sanchez-Pinto, Bennett e colaboradores, 2024); Brooks e colaboradores (2011), Zemel e colaboradores (2015), Flynn e colaboradores (2017), NHLBI, estudo ERICA (Jardim e colaboradores, 2020), Lo e colaboradores (2013), Gemelli e colaboradores (1990), diretrizes ESPGHAN/ESPEN/ESPR/CSPEN (2018) e regra PECARN (Kuppermann e colaboradores, 2009).
       </p>
     </section>
   </div>
