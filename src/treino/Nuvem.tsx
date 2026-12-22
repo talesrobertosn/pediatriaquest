@@ -1,3 +1,4 @@
+import {combinarNotas} from "./notasCopia";
 import {useState,useSyncExternalStore} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Dados,Questao,Tentativa} from "./tipos";
@@ -59,15 +60,6 @@ function conferir(bruto:unknown,mapa:Props["mapa"]):Dados {
     }
     return {...acrescentar(vazio,d.historico),notas:d.notas,favoritas:[...new Set(d.favoritas)]};
   } catch(e) {throw e instanceof Aviso?e:new Aviso(invalido)}
-}
-
-export function combinarNotas(local:string,conta:string){
-  if(!local || local===conta)return conta;
-  if(!conta)return local;
-  const divisor="\n\n•••\n\n";
-  if(local.split(divisor).includes(conta))return local;
-  if(conta.split(divisor).includes(local))return conta;
-  return local+divisor+conta;
 }
 
 export function comparar(local:Dados,conta:Dados,prioridade:Preferencia,ambas=false) {

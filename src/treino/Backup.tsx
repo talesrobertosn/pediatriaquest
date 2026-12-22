@@ -1,3 +1,4 @@
+import {compararNotas,unirNotas,type EscolhaNota} from "./notasCopia";
 import {EstudoOffline} from "./EstudoOffline";
 import {descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,type PreviaRitmo} from "./backupRitmo";
 import {exportarPerfil,validarPerfil,mesclarPerfil,type BackupPerfil} from "./backupPerfil";
@@ -37,6 +38,8 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   const [ritmo,verRitmo]=useState<PreviaRitmo>();
   const [preferir,usarArquivo]=useState(false);
   const [previa,conferir]=useState<Dados>();
+  const [notas,comparar]=useState<ReturnType<typeof compararNotas>>();
+  const [escolhas,escolher]=useState<Record<string,EscolhaNota>>({});
   const [erro,falha]=useState("");
   const [pessoal,preparar]=useState<BackupPerfil>();
   const [extras,estudo]=useState<Extras>();
@@ -57,6 +60,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   }
   async function abrir(file?:File){
     conferir(undefined);estudo(undefined);preparar(undefined);falha("");informar("");
+    comparar(undefined);escolher({});
     verRitmo(undefined);usarArquivo(false);
     if(!file)return;
     aguardar(true);
@@ -85,12 +89,24 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       }
       verRitmo(prepararRitmo(plano));
       preparar(validarPerfil(recebido));
+      comparar(compararNotas(dados.notas,base.notas));
       conferir(base);
     }catch{falha("Não foi possível validar esta cópia. Confira o arquivo e o limite de 8 MB.")}finally{aguardar(false)}
   }
   function unir(){
-    if(!previa||!vigente())return;
-    const gravou=salvar(d=>({...acrescentar({...d,historico:previa.historico},d.historico),favoritas:[...new Set([...d.favoritas,...previa.favoritas])],notas:{...previa.notas,...d.notas}}));
+    if(!previa||!notas||!vigente())return;
+    let gravou=false;
+    try{
+      gravou=salvar(d=>({
+        ...acrescentar({...d,historico:previa.historico},d.historico),
+        favoritas:[...new Set([...d.favoritas,...previa.favoritas])],
+        notas:unirNotas(notas,d.notas,escolhas)
+      }));
+    }catch{
+      conferir(undefined);
+      falha("Uma nota mudou depois da comparação. Importe o arquivo de novo para conferir os textos.");
+      return;
+    }
     if(!gravou){falha("Sem espaço para gravar o histórico. Libere espaço e tente novamente.");return}
     if(extras&&!mesclarEstudo(extras)){
       falha("O histórico foi salvo, mas a biblioteca ou os filtros não couberam. Guarde o arquivo para tentar novamente.");return
@@ -124,7 +140,27 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       </>}
     </section>}
     {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.keys(extras.leituras??{}).length} registros de progresso · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
-    {previa && <><p>{previa.historico.length} respostas e {previa.favoritas.length} favoritas no arquivo. Os dados locais têm prioridade em conflitos, salvo escolha no cronograma. São mantidos até 12 filtros salvos.</p>
+    {previa&&notas&&notas.conflitos.length>0&&<section aria-label="Comparar notas">
+      <h3>Notas diferentes na mesma questão ({notas.conflitos.length})</h3>
+      <p>Por padrão, os dois textos ficam na mesma nota, primeiro o deste navegador. Abra uma questão para escolher outra opção.</p>
+      {notas.conflitos.map(id=>{
+        const q=mapa.get(id)!;
+        const escolha=escolhas[id]??"ambas";
+        return <details key={id}>
+          <summary>{q.prova.nome} · Questão {q.numero} · {escolha==="ambas"?"Guardar ambas":escolha==="local"?"Só navegador":"Só arquivo"}</summary>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,15rem),1fr))",gap:"1rem",overflowWrap:"anywhere",whiteSpace:"pre-wrap"}}>
+            <div><strong>Neste navegador</strong><p>{notas.local[id]||"Nota vazia"}</p></div>
+            <div><strong>No arquivo</strong><p>{notas.arquivo[id]||"Nota vazia"}</p></div>
+          </div>
+          <label>Qual texto guardar? <select value={escolha} style={{maxWidth:"100%"}} onChange={e=>escolher({...escolhas,[id]:e.target.value as EscolhaNota})}>
+            <option value="ambas">Os dois textos</option>
+            <option value="local">Só o deste navegador</option>
+            <option value="arquivo">Só o do arquivo</option>
+          </select></label>
+        </details>;
+      })}
+    </section>}
+    {previa && <><p>{previa.historico.length} respostas, {previa.favoritas.length} favoritas e {Object.keys(previa.notas).length} notas no arquivo. Nas demais diferenças, os dados locais têm prioridade. São mantidos até 12 filtros salvos.</p>
     <button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={()=>conferir(undefined)}>Cancelar</button></>}
   </details>;
 }
