@@ -43,6 +43,9 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,vistaSalva
     return lista;
   },[naSemana,semana,mes,doPlano,feitos,plano.folgas,hoje,inicio,prova,fim]);
   const sel=celulas.find(c=>c.chave===escolhida)??celulas.find(c=>c.hoje)??celulas.find(c=>!c.outro)!;
+  // Na vista mensal a grade também começa na segunda-feira.
+  const inicioDaSemana=naSemana?0:Math.floor(celulas.indexOf(sel)/7)*7;
+  const paraImprimir=celulas.slice(inicioDaSemana,inicioDaSemana+7);
   const doMes=celulas.filter(c=>!c.outro);
   const totais={agendadas:doMes.reduce((s,c)=>s+(c.passado||!c.plano?0:c.plano.novas.length+c.plano.revisar.length),0),
     feitas:doMes.reduce((s,c)=>s+(c.feito?.n??0),0),estudo:doMes.filter(c=>!c.passado&&(c.estado==="plano"||c.estado==="final")).length};
@@ -66,6 +69,17 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,vistaSalva
 
   return <>
     <section className={`cg-caixa cg-mes cg-mes--${vista}`} id="calendario" aria-labelledby="cg-mes-titulo">
+      <div className="cg-papel">
+        <h1>Cronograma · TEP</h1>
+        <p>{curta(paraImprimir[0].chave)} a {curta(paraImprimir[6].chave)}/{paraImprimir[6].chave.slice(0,4)}</p>
+        <ol>{paraImprimir.map(c=><li key={c.chave}>
+          <strong>{longa(c.chave)}</strong>
+          <div>{texto(c)||"Sem tarefa"}{c.mini&&" · mini-simulado"}
+            {c.estado!=="folga"&&itens(c).map(i=><p key={i.nome}><b>{i.n} · {i.nome}</b>
+              {c.plano&&!c.passado&&<small>{assuntosDe([...c.plano.revisar,...c.plano.novas],porId,i.nome).join(" · ")}</small>}</p>)}
+          </div>
+        </li>)}</ol>
+      </div>
       <header className="cg-caixa__cabeca">
         <h2 className="cg-caixa__titulo" id="cg-mes-titulo"><span className="cg-mes__nome">{naSemana?tituloSemana:F_MES.format(diaCivil(mes+"-01"))}</span>
           <small>{plural(totais.estudo,"dia","dias")} de estudo pela frente · {totais.agendadas} questões agendadas · {totais.feitas} feitas</small></h2>
