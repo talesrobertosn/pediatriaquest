@@ -22,6 +22,6 @@ self.addEventListener("fetch",evento=>{
   const url=new URL(r.url);
   const caminho=url.pathname.slice(new URL(base).pathname.length);
   if(url.search&&!(caminho==="treino.json"&&/^\?v=[0-9a-f]{20}$/.test(url.search)))return;
-  if(!/^(?:index\.html|treino\.json|biblioteca-tep\.json|gigi[\w-]*\.png|assets\/[\w.-]+|provas\/(?:catalogo|temas)\.json|provas\/(?:figuras|comentarios)\/[\w.-]+)?$/.test(caminho))return;
+  if(!/^(?:index\.html|treino\.json|biblioteca-tep\.json|gigi[\w-]*\.png|assets\/[\w.-]+|figuras\/[\w-]+\/[\w-][\w.-]*\.jpeg|provas\/(?:catalogo|temas)\.json|provas\/(?:figuras|comentarios)\/[\w.-]+)?$/.test(caminho))return;
   evento.respondWith(buscar(r,base+(caminho||"index.html")));
 });

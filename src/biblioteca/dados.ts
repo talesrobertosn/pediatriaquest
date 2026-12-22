@@ -104,6 +104,12 @@ export function questoesDoResumo(l:Ligacoes|null,livro:{titulo:string;subtemas?:
   return [...new Set([...[...chaves].flatMap(k=>l.porResumo.get(k)??[]),...(livro.questoes??[]).filter(q=>l.classe.has(q))])];
 }
 
+export function separarQuestoes(ids:string[]){
+  const provas:string[]=[],simulados:string[]=[];
+  for(const id of ids) (id.startsWith("ped-simulado-")?simulados:provas).push(id);
+  return {provas,simulados};
+}
+
 /** Abre uma sessão de treino com as questões do tema, no mesmo formato de rodada que o Treinar grava. */
 export async function praticar(ids:string[],titulo:string){
   const vigente=vigiarConta();

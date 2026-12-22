@@ -1,4 +1,4 @@
-export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discursiva"|"externa"; total:number; corrigidas:number; fonte:string};
+export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discursiva"|"externa"|"simulado"; total:number; corrigidas:number; fonte:string};
 /** Figura posta pelo administrador na questão: arquivo de public/figuras ou endereço do bucket do projeto. */
 export type FiguraQuestao = {arquivo:string; legenda:string; tamanho?:[number,number]};
 export type Questao = {
@@ -8,6 +8,7 @@ export type Questao = {
   /** Já tem comentário publicado (posto no treino.json a partir de public/provas/comentarios). */
   comentada?:boolean;
   area:string; tema:string; subtema:string; comentario?:string; conceito?:string; alerta?:string; correta?:string; incorretas?:Record<string,string>;
+  baseadaEm?:string[];
   referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number;url?:string})[]; porAlternativa?:Record<string,string>;
 };
 export type Tentativa = {id:string; resposta:string; certa:boolean|null; data:number; segundos:number; confianca?:"chute"|"duvida"|"seguro"; modo:Modo};

@@ -55,7 +55,8 @@ export function usarCatalogo(){
   return provas;
 }
 
-export function numerosDoAcervo(provas:Prova[]){
+export function numerosDoAcervo(catalogo:Prova[]){
+  const provas=catalogo.filter(p=>p.tipo!=="simulado");
   const objetivasTep=provas.filter(p=>p.tipo==="objetiva"&&p.id.startsWith("tep-"));
   const anos=objetivasTep.map(p=>p.ano);
   const grupos=new Map<string,number>();

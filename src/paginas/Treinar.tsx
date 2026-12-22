@@ -16,7 +16,7 @@ import {Sessao} from "../treino/Sessao";
 import {Desempenho} from "../treino/Desempenho";
 import "./Treinar.css";
 
-const tipos = {objetiva:"Objetivas", discursiva:"Discursivas", externa:"Outras provas"};
+const tipos = {objetiva:"Objetivas", discursiva:"Discursivas", externa:"Outras provas",simulado:"Ped Simulados"};
 export const abas = ["desempenho","favoritas","erros","temas","revisao"];
 
 const destino=(r:Rodada)=>r.chave.startsWith("prova-")?"#/treinar/"+r.chave.slice(6):"#/sessao/"+r.chave;
@@ -47,13 +47,13 @@ function Cadernos({questoes}:{questoes:Questao[]}){
     <header className="mesa-cabeca">
       <p className="mesa-trilha"><a href="#/treinar">Treinar</a><span aria-hidden="true">/</span><span>Por prova</span></p>
       <h1>Treinar por prova</h1>
-      <p>{provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {provas.length} cadernos. {tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
+      <p>{plural(provas.reduce((n,p)=>n+p.total,0))} em {provas.length} {provas.length===1?"caderno":"cadernos"}. {tipo==="simulado" ? "Questões autorais do Ped Questões, baseadas no que já caiu." : tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
     </header>
-    <div className="mesa-segmentos" role="group" aria-label="Tipo de prova">{(Object.keys(tipos) as (keyof typeof tipos)[]).map(t=>
+    <div className="mesa-segmentos" role="group" aria-label="Tipo de prova">{(Object.keys(tipos) as (keyof typeof tipos)[]).filter(t=>t!=="simulado"||todas.some(p=>p.tipo===t)).map(t=>
       <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>escolher(t)}>{tipos[t]}<small>{todas.filter(p=>p.tipo===t).length}</small></button>)}</div>
     <ul className="mesa-grade">{provas.map(p=>{
       const andamento=progresso({chave:"prova-"+p.id} as Rodada), feito=andamento.fim?p.total:Math.min(andamento.pos,p.total);
-      const chave=tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? p.corrigidas+" com chave do PedCurso" : "Gabarito da banca";
+      const chave=tipo==="simulado" ? "Gabarito do Ped Questões" : tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? p.corrigidas+" com chave do PedCurso" : "Gabarito da banca";
       return <li key={p.id}><a className="mesa-caderno" href={"#/treinar/"+p.id}>
         <span className="mesa-caderno__ano" aria-hidden="true">{p.ano}</span>
         <span className="mesa-caderno__texto"><strong>{p.nome}</strong><small>{plural(p.total)} · {chave}</small></span>
@@ -89,7 +89,7 @@ function Historico({recentes}:{recentes:Rodada[]}){
 }
 
 export function Treinar({rota}:{rota:string[]}) {
-  const [pagina,id] = rota;
+  const [pagina,id,numero] = rota;
   const [questoes,listar] = useState<Questao[]>([]);
   const [dados,atualizar] = useState(lerDados);
   const [erro,falhar] = useState(false);
@@ -111,10 +111,15 @@ export function Treinar({rota}:{rota:string[]}) {
     if(pagina==="sessao") return sessoes.find(r=>r.chave===id);
     if(pagina==="questao" && mapa.has(id)) return {chave:"questao-"+id,ids:[id],modo:"treino",inicio:0,titulo:mapa.get(id)!.prova.nome};
     if(pagina==="treinar" && id){
+      if(numero){
+        const q=mapa.get(id+":"+numero);
+        if(q) return {chave:"questao-"+q.id,ids:[q.id],modo:"treino",inicio:0,titulo:q.prova.nome};
+        return;
+      }
       const itens=questoes.filter(q=>q.prova.id===id);
       if(itens.length) return {chave:"prova-"+id,ids:itens.map(q=>q.id),modo:"treino",inicio:0,titulo:itens[0].prova.nome};
     }
-  },[pagina,id,sessoes,questoes,mapa]);
+  },[pagina,id,numero,mapa,sessoes,questoes]);
   const selecao = useMemo(()=>atual?.ids.map(i=>mapa.get(i)).filter((q):q is Questao=>!!q) ?? [],[atual,mapa]);
 
   const montagem=pagina==="treinar" && (!id || id==="provas" || id==="historico");

@@ -6,10 +6,10 @@ import {
 } from "lucide-react";
 import {useTurma} from "../componentes/Turma";
 import {gravar,ler} from "../treino/historico";
-import {TextoEditorial,TextoEmLinha} from "../treino/sessao/TextoEditorial";
+import {BlocoEditorial} from "./leitor/BlocoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
-import {AREAS,AVISO_CLINICO,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
+import {AREAS,AVISO_CLINICO,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
 import {Guia,usarGuiaDaPrimeiraVez,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import "./leitor.css";
@@ -79,7 +79,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const concluiu=useRef(false);
   const paginado=visual.modo==="paginas";
   const lido=est.lidos.includes(livro.id),favorito=est.favoritos.includes(livro.id);
-  const ids=useMemo(()=>questoesDoResumo(ligacoes,livro),[ligacoes,livro]);
+  const {provas,simulados}=useMemo(()=>separarQuestoes(questoesDoResumo(ligacoes,livro)),[ligacoes,livro]);
   const ordenados=useMemo(()=>Object.keys(AREAS).flatMap(a=>novosPrimeiro(livros.filter(l=>l.area===a))),[livros]);
   const proximo=ordenados[ordenados.findIndex(l=>l.id===livro.id)+1];
   const partes=useMemo(()=>livro.secoes.filter(s=>s.nivel===2),[livro]);
@@ -372,9 +372,9 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const tituloDaSecao=(bloco:string)=>{const n=Number(bloco.slice(1));let a="Abertura";for(const s of partes)if(Number(s.id.slice(1))<=n)a=s.titulo;return a};
   const pct=Math.round(pos.pct),restam=Math.max(0,Math.ceil(livro.minutos*(1-pos.pct/100)));
   const marcaAberta=cartao?resolvidas.find(m=>m.id===cartao.id):undefined;
-  const praticarTema=async()=>{
+  const praticarTema=async(ids:string[],titulo:string)=>{
     definirPraticando(true);gravarPos.current();
-    if(!await praticar(ids,"Resumo: "+livro.titulo).catch(()=>false)){definirPraticando(false);avisar({texto:"Não foi possível abrir as questões agora. Tente de novo."})}
+    if(!await praticar(ids,titulo+" · "+livro.titulo).catch(()=>false)){definirPraticando(false);avisar({texto:"Não foi possível abrir as questões agora. Tente de novo."})}
   };
   // Questão citada no texto ("TEP 2019, questão 38") ou o botão de um quadro "Como caiu no TEP": abre o treino com elas.
   const fazerQuestoes=async(lista:string[])=>{
@@ -419,13 +419,13 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>
           <p className="lr-selo">Resumo Ped Questões · {livro.area}</p>
           <h1>{livro.titulo}</h1>
-          <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length} partes</span>{ids.length>0&&<span>{ids.length} {ids.length===1?"questão":"questões"} do tema</span>}</p>
+          <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length} partes</span>{provas.length>0&&<span>{provas.length} {provas.length===1?"questão":"questões"} de prova</span>}{simulados.length>0&&<span>Ped Simulados · {simulados.length}</span>}</p>
           <p className="lr-dica">Selecione qualquer trecho para destacar ou anotar. Tudo fica salvo neste navegador.</p>
           <p className="lr-clinico">{AVISO_CLINICO}</p>
           {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
         </header>
         {livro.blocos.map(b=><div className={"lr-bloco"+(b.nivel?" lr-bloco--titulo lr-bloco--n"+b.nivel:"")+(marcados.has(b.id)?" lr-marcado":"")} key={b.id}>
-          <div data-bloco={b.id}>{b.nivel===2?<h2><TextoEmLinha texto={b.texto}/></h2>:b.nivel===3?<h3><TextoEmLinha texto={b.texto}/></h3>:<TextoEditorial texto={b.texto} aoQuestao={fazerQuestoes}/>}</div>
+          <div data-bloco={b.id}><BlocoEditorial bloco={b} abrir={fazerQuestoes}/></div>
           {comNota.has(b.id)&&<button type="button" className="lr-margem" aria-label="Abrir a nota deste trecho" title={comNota.get(b.id)!.nota}
             onClick={e=>{e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();abrirCartao({id:comNota.get(b.id)!.id,x:r.left,y:r.bottom})}}><StickyNote size={16}/></button>}
         </div>)}
@@ -433,9 +433,12 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
         <section className="lr-fim" aria-label="Fim do resumo">
           <p className="lr-fim__selo">{lido?<><Check size={15} strokeWidth={3}/> Leitura concluída</>:"Fim do resumo"}</p>
           <h2>{lido?<>Você concluiu <em>{livro.titulo}</em></>:<>Você chegou ao fim de <em>{livro.titulo}</em></>}</h2>
-          <p className="lr-fim__texto">{ids.length>0?"A leitura fixa melhor quando vira questão. O banco tem questões de prova deste mesmo tema.":"Seus grifos e notas deste resumo estão em Meu caderno."}</p>
+          <p className="lr-fim__texto">{provas.length||simulados.length?"Pratique o que você leu neste resumo.":"Seus grifos e notas deste resumo estão em Meu caderno."}</p>
           <div className="lr-fim__acoes">
-            {ids.length>0&&<button type="button" className="lr-acao lr-acao--forte" disabled={praticando} onClick={praticarTema}><Target size={18}/><span><b>Praticar as {ids.length} {ids.length===1?"questão":"questões"}</b><small>do tema {livro.titulo}</small></span></button>}
+            {([["Questões de prova",provas],["Ped Simulados",simulados]] as const).map(([nome,ids])=>ids.length>0&&
+              <button key={nome} type="button" className="lr-acao lr-acao--forte" disabled={praticando} onClick={()=>praticarTema(ids,nome)}>
+                <Target size={18}/><span><b>{nome}</b><small>Praticar {ids.length} {ids.length===1?"questão":"questões"}</small></span>
+              </button>)}
             {proximo&&<a className="lr-acao" href={urlResumo(proximo.id)}><ArrowRight size={18}/><span><b>Próximo resumo</b><small>{proximo.titulo}</small></span></a>}
             {destaques.length>0&&<button type="button" className="lr-acao" onClick={()=>abrirPainel("notas")}><NotebookPen size={18}/><span><b>Revisar meus destaques</b><small>{destaques.length} neste resumo</small></span></button>}
             <button type="button" className="lr-acao" aria-pressed={favorito} onClick={()=>est.alternar("favoritos",livro.id)}><Star size={18} fill={favorito?"currentColor":"none"}/><span><b>{favorito?"Nos favoritos":"Favoritar"}</b><small>{favorito?"Toque para tirar":"Para achar depressa na estante"}</small></span></button>

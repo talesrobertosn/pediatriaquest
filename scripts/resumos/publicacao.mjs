@@ -2,6 +2,9 @@
 // Origem: conteudo-ped/claude/resumos/<id>.json (formato em METODO-RESUMOS.md, seção 9).
 // Saída: o item de mesmo id em public/biblioteca-tep.json, só com o que o aluno vê.
 
+import { radar, vinculos } from "./blocos.mjs";
+import { existeFigura } from "../figuras.mjs";
+
 /** Campos que vão para o site, nesta ordem. `pendencias` e `questoesNaoCobertas` são internos e nunca saem daqui. */
 export const CAMPOS_PUBLICOS = ["id", "titulo", "area", "subtemas", "texto", "questoes", "ligacoes", "referencias", "geradoEm", "conferido"];
 export const CAMPOS_INTERNOS = ["pendencias", "questoesNaoCobertas"];
@@ -51,12 +54,24 @@ export function publicarResumo(id, origem, acervo = {}) {
   const existe = (q) => typeof q === "string" && ID_QUESTAO.test(q) && (!acervo.questoes || acervo.questoes.has(q));
   const fora = new Set();
   const filtrar = (ids) => [...new Set(lista(ids))].filter((q) => existe(q) || (fora.add(String(q)), false));
-  const questoes = filtrar(origem.questoes);
+  for (const linha of corpo.match(/^!figura .*$/gm)??[]) {
+    const arquivo = linha.match(/imagem=(\S+)/)?.[1];
+    if (!existeFigura(arquivo)) return recusar("figura ausente ou inválida: "+arquivo);
+  }
+  const derivadas = vinculos(corpo);
+  const questoes = filtrar([...lista(origem.questoes), ...derivadas.flatMap(l=>l.questoes)]);
   const ligacoes = lista(origem.ligacoes)
     .map((l) => ({ secao: texto(l?.secao), questoes: filtrar(l?.questoes) }))
     .filter((l) => l.secao && l.questoes.length);
+  for (const l of derivadas) {
+    const ids = filtrar(l.questoes);
+    if (!ids.length) continue;
+    const anterior = ligacoes.find(a=>a.secao===l.secao);
+    if (anterior) anterior.questoes = [...new Set([...anterior.questoes,...ids])];
+    else ligacoes.push({secao:l.secao,questoes:ids});
+  }
   if (fora.size) avisos.push(id + ": questões citadas que não existem no site (ficaram fora das ligações): " + [...fora].join(", "));
-  const secoes = new Set([...corpo.matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].replace(/\*\*|==/g, "").trim()));
+  const secoes = new Set([...corpo.matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].replace(radar,"").replace(/\*\*|==/g, "").trim()));
   const semSecao = ligacoes.filter((l) => !secoes.has(l.secao)).map((l) => l.secao);
   if (semSecao.length) avisos.push(id + ": ligações para seções que não estão no texto: " + semSecao.join(" | "));
 

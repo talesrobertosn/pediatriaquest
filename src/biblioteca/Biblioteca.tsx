@@ -7,7 +7,7 @@ import {BookOpen,ChevronRight,CircleHelp,LayoutGrid,List,NotebookPen,Search,Star
 import {useTurma} from "../componentes/Turma";
 import {lerDados} from "../treino/historico";
 import {
-  AREAS,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
+  AREAS,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
   type Estado,type Leitura,type Livro,
 } from "./dados";
 import {Capa,Catalogo} from "./Estante";
@@ -76,7 +76,7 @@ function Salao({livros}:{livros:Livro[]}){
   usarGuiaDaPrimeiraVez("biblioteca",900,()=>definirGuia(true));
 
   const leitura=useCallback((l:Livro)=>leituraDe(l,est.leituras,est.lidos),[est.leituras,est.lidos]);
-  const nQuestoes=useCallback((l:Livro)=>questoesDoResumo(ligacoes,l).length,[ligacoes]);
+  const nQuestoes=useCallback((l:Livro)=>separarQuestoes(questoesDoResumo(ligacoes,l)).provas.length,[ligacoes]);
   const indexados=useMemo(()=>livros.map(l=>{
     const grifos=lerMarcas(l.id);
     return {l,grifos:grifos.filter(m=>!m.marcador).length,indice:normal(l.titulo+" "+l.area+" "+l.texto+" "+grifos.map(m=>m.nota).join(" "))};
