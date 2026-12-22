@@ -1,10 +1,14 @@
+import {MetaSemanal} from "./MetaSemanal";
+import {csvDesempenho} from "./exportar";
+import {baixarCsv} from "../csv";
+import {usarAcesso} from "../niveis";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, ChartNoAxesColumn, ChartSpline, Compass, Flame, History, ListFilter, Map as Mapa, RotateCcw,
   Sparkles, Target, Timer, Trophy, type LucideIcon,
 } from "lucide-react";
 import type { PainelProps } from "../tipos";
-import { registros, rodadas, progresso, type Rodada } from "../historico";
+import { chaveDados, registros, rodadas, progresso, type Rodada } from "../historico";
 import { lerPlano } from "../ritmo";
 import { calcularStreak, META_STREAK_DIARIA } from "../../estado/streak";
 import { escolherQuestaoDoDia } from "../../estado/questaoDoDia";
@@ -70,6 +74,8 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   }, []);
   const { escuro } = useTurma();
   const hoje = chaveDoDia(agora);
+  const pessoal = usarAcesso("painel")==="livre";
+  const chaveMeta = "ped:ritmo:semana:"+chaveDados;
   const mapa = useMemo(() => new Map(questoes.map((q) => [q.id, q])), [questoes]);
   const { itens, tentativas } = useMemo(() => analisar(questoes, dados.historico, registros(dados), agora), [questoes, dados, agora]);
   const fila = useMemo(() => itens.filter((i) => i.devida).sort(ordenarRevisao).map((i) => i.q.id), [itens]);
@@ -159,6 +165,8 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
             <div className="ds-seg" role="group" aria-label="Período do desempenho">
               {PERIODOS.map(([p, r]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => definirPeriodo(p)}>{r}</button>)}
             </div>
+            {pessoal && d.distintas>0 && <button className="dp-botao dp-csv" onClick={()=>
+              baixarCsv("ped-desempenho-"+hoje+".csv",csvDesempenho(tentativas,mapa,limite))}>Baixar período em CSV</button>}
             <small>Sequência, retenção e calendário contam sempre o total.</small>
           </div>}
         </header>
@@ -199,6 +207,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         </div>
       </section>
 
+      {pessoal && <MetaSemanal key={chaveMeta} chave={chaveMeta} tentativas={tentativas} hoje={hoje}/>}
       {vazio ? <Vazio /> : <>
         <Secao id="ritmo" rotulo="Ritmo e metas" Icone={CalendarDays} titulo="Seu estudo está dando resultado?" texto="A meta de hoje, a constância das duas últimas semanas e o que o seu cronograma espera de você.">
           <section className="ds-cartao rc" aria-labelledby="rc-titulo">
