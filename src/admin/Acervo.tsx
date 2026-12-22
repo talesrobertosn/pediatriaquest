@@ -1,7 +1,7 @@
 import {useEffect,useState} from "react";
 import type {Prova} from "../treino/tipos";
 import {Edicoes} from "./questoes/Edicoes";
-import {contar,numero,selecionar,tipos} from "./indicadores";
+import {contar,selecionar,tipos} from "./indicadores";
 
 export function Acervo(){
   const [provas,definir]=useState<Prova[]>();
@@ -26,6 +26,7 @@ export function Acervo(){
   if(!provas)return <p role="status">Abrindo catálogo…</p>;
   const lista=selecionar(provas,busca,tipo,pendentes);
   const soma=contar(lista);
+  const objetivas=soma.automaticas+soma.pendentes;
   return <>
     <Edicoes provas={provas}/>
     <div className="pa-filtros">
@@ -37,7 +38,7 @@ export function Acervo(){
       <label><input type="checkbox" disabled={tipo==="discursiva"||tipo==="simulado"} checked={pendentes} onChange={e=>limitar(e.target.checked)}/> Só com objetivas sem correção</label>
       <button className="botao" onClick={()=>{buscar("");filtrar("");limitar(false)}}>Limpar</button>
     </div>
-    <p role="status">{lista.length} {lista.length===1?"caderno":"cadernos"} · {numero(soma.total)} questões · {numero(soma.automaticas)} com correção automática · {numero(soma.pendentes)} {soma.pendentes===1?"objetiva":"objetivas"} sem correção · {numero(soma.manuais)} {soma.manuais===1?"discursiva":"discursivas"}</p>
+    <p role="status">{lista.length} {lista.length===1?"caderno":"cadernos"}{objetivas>0&&" · "+(soma.automaticas/objetivas).toLocaleString("pt-BR",{style:"percent",maximumFractionDigits:1})+" das objetivas com correção automática"}</p>
     {lista.length===0?<p>Nenhum caderno encontrado. Tente outro ano ou limpe os filtros.</p>:
     <ul className="pa-lista">{lista.map(p=><li key={p.id}>
       <div><b>{p.nome}</b><small>{tipos[p.tipo]} · {p.total} {p.total===1?"questão":"questões"}</small></div>

@@ -1,3 +1,4 @@
+import {mudancas} from "../triagem";
 import {useDeferredValue,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowDown,ArrowUp,ImagePlus,Trash2} from "lucide-react";
 import {acervo} from "../../treino/acervo";
@@ -8,7 +9,7 @@ import {FigurasDaQuestao,Figura} from "../../treino/sessao/Leitura";
 import type {Questao} from "../../treino/tipos";
 import {camposRef,destinos,inserirFigura,paraEdicao,problemas,refVazia,type Formulario,type RefForm} from "./formulario";
 import {JanelaImagem} from "./JanelaImagem";
-import {abrirQuestao,desfazerEdicao,formularioDe,salvarFormulario,type Aberta} from "./servico";
+import {abrirQuestao,desfazerEdicao,formularioDe,salvarFormulario,type Aberta,type Registro} from "./servico";
 import "../../treino/sessao.css";
 import "./editor.css";
 
@@ -162,9 +163,10 @@ export function EditorQuestao({id}:{id:string}){
           </div>
         </div>
 
-        {historico.length>0&&<details className="eq-historico"><summary>Histórico ({historico.length})</summary>
+        {historico.length>0&&<details className="eq-historico"><summary>Histórico de edições ({historico.length} de até 20)</summary>
           <ol>{historico.map((h,i)=><li key={i}>
             <span>{dataHora(h.quando)} · {h.quem??"conta removida"} · {h.acao==="salvar"?"salvou":"desfez as edições"}</span>
+            <Comparacao atual={h} anterior={historico[i+1]}/>
             {h.dados&&i>0&&<button type="button" disabled={ocupado} onClick={()=>{editar(formularioDe(aberta,h.dados));avisar("")}}>Trazer esta versão</button>}
           </li>)}</ol>
           <small>Trazer uma versão só preenche o formulário. Ela vale depois de salvar.</small>
@@ -194,4 +196,26 @@ function Previa({aberta,form}:{aberta:Aberta;form:Formulario}){
         alternativas={q.alternativas??letras.split("").map(()=>"")} originais={letras} ordem={null}/>
     </div></div>
   </aside>;
+}
+
+function valorHistorico(v:unknown):string{
+  if(v===undefined)return "Original do arquivo";
+  if(v===null)return "Removido";
+  if(typeof v==="string")return v;
+  if(Array.isArray(v))return v.map(valorHistorico).join("\n");
+  if(typeof v==="object")return Object.entries(v).map(([k,d])=>k+": "+valorHistorico(d)).join("\n");
+  return typeof v==="boolean"?(v?"Sim":"Não"):String(v);
+}
+
+function Comparacao({atual,anterior}:{atual:Registro;anterior?:Registro}){
+  const [aberta,mostrar]=useState(false);
+  const campos=useMemo(()=>aberta?mudancas(atual,anterior):[],[aberta,atual,anterior]);
+  return <details onToggle={e=>mostrar(e.currentTarget.open)}>
+    <summary>{anterior?"Comparar com a anterior":"Ver estado registrado"}</summary>
+    {campos.map(m=><div key={m.campo}><b>{m.campo}</b>
+      {anterior&&<pre>Antes: {valorHistorico(m.antes)}</pre>}
+      <pre>{anterior?"Depois: ":""}{valorHistorico(m.depois)}</pre>
+    </div>)}
+    {aberta&&!campos.length&&<p>{atual.dados?"Sem mudança nos campos.":"Versão original do arquivo."}</p>}
+  </details>;
 }
