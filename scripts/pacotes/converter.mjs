@@ -69,12 +69,13 @@ export function converter({id,resumo,estrutura,simulados,cartoes},{provas,biblio
   if(r.item)erros.push(...conferirSecoes({...origem,texto:r.item.texto},disponiveis));
   const baralho={area,subtema,cartoes:lista(cartoes).map(c=>{
     const t=secoes.get(c.resumo);
-    if(!t)erros.push(c.id+": seção inexistente: "+c.resumo);
-    return {...c,resumo:id+"#"+slug(t??""),questoes:lista(c.questoes).map(q=>chave(q).replace(/:(\d+)$/,"-$1"))};
+    if(c.resumo!==undefined&&!t)erros.push(c.id+": seção inexistente: "+c.resumo);
+    return {...c,resumo:t?id+"#"+slug(t):undefined,questoes:lista(c.questoes).map(q=>chave(q).replace(/:(\d+)$/,"-$1"))};
   })};
   const caminho=caminhoDoBaralho(area??"",subtema);
   const todos=[...arquivos.filter(a=>a.caminho!==caminho),{caminho,baralho}];
-  const cards=conferirBaralhos(todos,{...acervo,questoes:disponiveis});
+  const livros=r.item?juntar(biblioteca,[r.item]):biblioteca;
+  const cards=conferirBaralhos(todos,{...acervo,biblioteca:livros,questoes:disponiveis});
   erros.push(...cards.erros);
-  return {erros:[...new Set(erros)],lote,biblioteca:r.item?juntar(biblioteca,[r.item]):biblioteca,baralho,caminho,indice:cards.indice};
+  return {erros:[...new Set(erros)],lote,biblioteca:livros,baralho,caminho,indice:cards.indice};
 }

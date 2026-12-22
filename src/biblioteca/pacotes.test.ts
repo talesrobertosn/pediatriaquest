@@ -36,10 +36,10 @@ test("pacote só grava após validação completa e guarda o longo uma única ve
     })));
     const carta = {id:"exemplo-1",frente:"Frente",verso:"Verso",resumo:"parte",fonte};
     const cartas = "origem/exemplo/flashcards.json";
-    gravar(cartas, [carta]);
+    gravar(cartas, [{...carta,resumo:undefined}]);
     expect(publicar("--com-aprofundamento").stderr).toContain("sem questão de origem");
     expect(ler("public/provas/catalogo.json")).toHaveLength(1);
-    gravar(cartas, [{...carta,questoes:["tep-2018-3"]}]);
+    gravar(cartas, [carta,{...carta,id:"exemplo-2",resumo:undefined,questoes:["tep-2018-3"]}]);
     const resultado = publicar("--conferir");
     expect(resultado.status, resultado.stderr).toBe(0);
     expect(publicar().status).toBe(1);

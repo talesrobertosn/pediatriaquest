@@ -68,8 +68,8 @@ O conferidor lê juntos os arquivos abaixo.
 - `simulados.json` contém 20 questões com id terminado em número único, alternativas por letra
   de A a D, gabarito, origem (lista de chaves ano-número do TEP), justificativa, comentario e
   secaoDoResumo. O número final do id identifica a questão no site.
-- `flashcards.json` contém a lista de cartões do baralho. Cada cartão indica a seção em
-  resumo, a fonte e pelo menos uma questão de origem. Sem id personalizado, use o título
+- `flashcards.json` contém a lista de cartões do baralho. Cada cartão indica a fonte e pelo menos
+  uma origem, que pode ser uma seção existente em resumo ou uma questão em questoes. Sem id personalizado, use o título
   em minúsculas sem acentos e com hífens no lugar dos espaços.
 
 Qualquer recusa impede a gravação do pacote. Para instalar localmente um pacote aprovado
