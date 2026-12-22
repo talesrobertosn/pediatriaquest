@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from "react";
 import {chaveDoDia,msAteAmanha} from "../util/dia";
 import {gravar} from "./historico";
-import {chaveRitmo,lerPlano,normalizar,type Plano} from "./ritmo";
+import {chaveRitmo,lerPlano,normalizar,planoMontado,type Plano} from "./ritmo";
 import {roteiro} from "./plano/roteiro";
 import type {PainelProps} from "./tipos";
 import {gravarPainel,lerPainel,type Painel} from "./cronograma/apoio";
@@ -9,7 +9,6 @@ import {Formulario} from "./cronograma/Formulario";
 import {Visao} from "./cronograma/Visao";
 import "./cronograma.css";
 
-const temPlano=()=>{try{return localStorage.getItem(chaveRitmo)!==null}catch{return true}};
 
 /**
  * Cronograma do TEP. Sem plano salvo, abre as quatro perguntas; com plano, o painel.
@@ -18,8 +17,8 @@ const temPlano=()=>{try{return localStorage.getItem(chaveRitmo)!==null}catch{ret
 export function Cronograma({dados,questoes,iniciar}:PainelProps){
   const [plano,definir]=useState(lerPlano);
   const [painel,definirPainel]=useState(lerPainel);
-  const [editando,editar]=useState(()=>!temPlano());
-  const [criado,criar]=useState(temPlano);
+  const [editando,editar]=useState(()=>!planoMontado());
+  const [criado,criar]=useState(planoMontado);
   const [erro,avisar]=useState(false);
   const [agora,atualizar]=useState(Date.now);
   useEffect(()=>{

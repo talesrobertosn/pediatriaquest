@@ -5,7 +5,7 @@ import {temFigura} from "../treino/imagens";
 import {chaveDados,chaveSessoes,chaveSessao,abrirRodada,ler,lerDados,registros,rodadas,type Rodada} from "../treino/historico";
 import {calcular} from "../treino/conquistas/motor";
 import {roteiro} from "../treino/plano/roteiro";
-import {chaveRitmo,lerPlano,type Plano} from "../treino/ritmo";
+import {chaveRitmo,lerPlano,planoMontado,type Plano} from "../treino/ritmo";
 import {idsRevisaoHoje} from "../estado/planoRevisao";
 import {dominada} from "../estado/revisao";
 import {META_STREAK_DIARIA} from "../estado/streak";
@@ -55,7 +55,8 @@ export function usarCatalogo(){
   return provas;
 }
 
-export function numerosDoAcervo(provas:Prova[]){
+export function numerosDoAcervo(catalogo:Prova[]){
+  const provas=catalogo.filter(p=>p.tipo!=="simulado");
   const objetivasTep=provas.filter(p=>p.tipo==="objetiva"&&p.id.startsWith("tep-"));
   const anos=objetivasTep.map(p=>p.ano);
   const grupos=new Map<string,number>();
@@ -141,7 +142,7 @@ export const LEGENDA_DIA:Record<EstadoDia,string>={
 /** Tudo o que o painel do dia mostra, calculado de uma vez. */
 export function resumoDoAluno(questoes:Questao[],dados:Dados,agora:number){
   const plano:Plano=lerPlano();
-  const planoPersonalizado=Array.isArray(ler<Plano|null>(chaveRitmo,null)?.folgas);
+  const planoPersonalizado=planoMontado();
   const {historico,pendente,valida}=sessoesLocais(questoes);
   const r=registros(dados);
   const rot=roteiro(questoes,dados,plano,agora);
@@ -149,6 +150,7 @@ export function resumoDoAluno(questoes:Questao[],dados:Dados,agora:number){
   const porId=new Map(questoes.map(q=>[q.id,q]));
   const revisarHoje=[...idsRevisaoHoje(r,plano,agora)].filter(id=>porId.has(id));
   const hoje=chaveDoDia(agora);
+  const diaria=escolherQuestaoDoDia(questoes,hoje);
 
   // Sete dias corridos: quantas respostas e quantos acertos em cada um.
   const semana=Array.from({length:7},(_,i)=>({chave:somarDias(hoje,i-6),hoje:i===6,total:0,corrigidas:0,acertos:0}));
@@ -208,7 +210,7 @@ export function resumoDoAluno(questoes:Questao[],dados:Dados,agora:number){
     trilha,listaTemas,fragil,sessoes,respondidas,
     dominadas:Object.values(r).filter(x=>dominada(x)).length,
     primeira:dados.historico.find(t=>t.data>0)?.data??null,
-    diaria:escolherQuestaoDoDia(questoes,hoje),
+    diaria,diariaFeita:diaria?dados.historico.filter(t=>t.id===diaria.id&&chaveDoDia(t.data)===hoje).at(-1):undefined,
   };
 }
 export type Resumo=ReturnType<typeof resumoDoAluno>;

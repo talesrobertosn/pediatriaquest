@@ -6,7 +6,7 @@ import {ehUmaDas13} from "../temas/areas";
 import {temFigura} from "../imagens";
 import type {Dados, Modo, Questao} from "../tipos";
 
-export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas"};
+export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas",simulado:"Ped Simulados"};
 export const estados = {todas:"Todas", novas:"Não respondidas", erradas:"Errei", certas:"Acertei", favoritas:"Favoritas", revisarHoje:"Revisar hoje",incertas:"Chute ou dúvida",dominadas:"Dominadas",notas:"Com anotações"};
 export const ordens = {mista:"Embaralhar", recente:"Mais recentes", antiga:"Mais antigas", prova:"Ordem do caderno"};
 export type Recorte = {
@@ -15,7 +15,13 @@ export type Recorte = {
   limite:number; modo:Modo; dificuldade?:"alta"|"media"|"baixa"|"";
   /** Só questões com comentário. Campo opcional: filtros salvos antes dele continuam valendo. */
   comentario?:boolean;
+  /** Junta os Ped Simulados às objetivas do TEP. */
+  simulados?:boolean;
+  /** Tempo total do simulado, em minutos. Sem valor, o relógio só conta. */
+  minutos?:number;
 };
+/** A questão é do tipo escolhido (ou é um Ped Simulado, quando ele entra junto das objetivas). */
+export const doTipo=(q:Questao,f:Pick<Recorte,"tipo"|"simulados">)=>q.prova.tipo===f.tipo||(!!f.simulados&&f.tipo==="objetiva"&&q.prova.tipo==="simulado");
 export const padrao: Recorte = {tipo:"objetiva",estado:"novas",ordem:"mista",provas:[],temas:[],busca:"",imagem:false,chave:false,limite:20,modo:"treino"};
 export const normalizar = (s:string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export const caminho = (q:Questao) => [q.tema,q.subtema].join("/");
@@ -30,14 +36,14 @@ export function indexar(questoes:Questao[], dados:Dados) {
       todas:true,novas:!t,erradas:t?.c===false,certas:t?.c===true,
       revisarHoje:fila.has(q.id),dominadas:dominada(t),incertas:t?.confianca==="chute"||t?.confianca==="duvida",
       favoritas:favoritas.has(q.id),notas:!!dados.notas[q.id]?.trim(),
-      comentada:!!(q.comentada||q.comentario||q.correta||q.conceito||q.porAlternativa)};
+      comentada:q.prova.tipo==="simulado"||!!(q.comentada||q.comentario||q.correta||q.conceito||q.porAlternativa)};
   });
 }
 export type Linha = ReturnType<typeof indexar>[number];
 export function filtrar(base:Linha[], f:Recorte) {
   const termos=normalizar(f.busca).split(/\s+/).filter(Boolean);
   const provas=new Set(f.provas), temas=new Set(f.temas);
-  return base.filter(x=>x.q.prova.tipo===f.tipo && x[f.estado] && (!f.dificuldade || x.dificuldade===f.dificuldade) &&
+  return base.filter(x=>doTipo(x.q,f) && x[f.estado] && (!f.dificuldade || x.dificuldade===f.dificuldade) &&
     (!provas.size || provas.has(x.q.prova.id)) && (!temas.size || temas.has(x.tema)) &&
     (!f.chave || x.q.gabarito) && (!f.imagem || temFigura(x.q)) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
 }
@@ -90,6 +96,8 @@ export const recorteValido=(f:Recorte|null|undefined):f is Recorte=>!!f && typeo
       typeof f.imagem==="boolean" && typeof f.chave==="boolean" &&
       (f.dificuldade===undefined||["","alta","media","baixa"].includes(f.dificuldade)) &&
       (f.comentario===undefined||typeof f.comentario==="boolean") &&
+      (f.simulados===undefined||typeof f.simulados==="boolean") &&
+      (f.minutos===undefined||Number.isInteger(f.minutos)&&f.minutos>=0) &&
       Number.isInteger(f.limite)&&f.limite>=0 && [f.temas,f.provas].every(x=>Array.isArray(x)&&x.every(y=>typeof y==="string"));
 export function lerSalvos():Salvo[]{
   try{
@@ -103,7 +111,7 @@ export function lerSalvos():Salvo[]{
  * próprio grupo solto: assim o número ao lado de uma opção diz quantas questões ela traria se fosse marcada.
  */
 export function contar(base:Linha[], f:Recorte) {
-  const grupo=base.filter(x=>x.q.prova.tipo===f.tipo);
+  const grupo=base.filter(x=>doTipo(x.q,f));
   const total=filtrar(grupo,f).length;
   const porEstado=Object.fromEntries(Object.keys(estados).map(k=>[k,0])) as Record<keyof typeof estados,number>;
   for(const l of filtrar(grupo,{...f,estado:"todas"})) for(const k of Object.keys(estados) as (keyof typeof estados)[]) if(l[k]) porEstado[k]++;
@@ -128,17 +136,19 @@ export function temaMaisCobrado(base:Linha[]) {
   return [...n].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"pt-BR"))[0]?.[0];
 }
 
-export type Atalho={id:"erradas"|"revisar"|"ineditas"|"simulado"; titulo:string; dica:string; n:number; recorte:Recorte};
-/** Sessões prontas, com quantas questões cada uma tem agora. Todas saem das objetivas com gabarito. */
+export type Atalho={id:"erradas"|"revisar"|"ineditas"|"favoritas"|"simulado"|"prova"; titulo:string; dica:string; n:number; recorte:Recorte};
+/** Sessões prontas, com quantas questões cada uma tem agora. Saem das objetivas com gabarito e, no que é da pessoa (erros, revisão e favoritas), também dos Ped Simulados. */
 export function atalhos(base:Linha[]):Atalho[] {
   const comum:Recorte={...padrao,tipo:"objetiva",chave:true};
   const tema=temaMaisCobrado(base);
   const caminhos=tema?[...new Set(base.filter(l=>l.q.prova.tipo==="objetiva"&&l.q.tema===tema).map(l=>l.tema))]:[];
   const lista:Omit<Atalho,"n">[]=[
-    {id:"erradas",titulo:"Só o que errei",dica:"erradas na última resposta",recorte:{...comum,estado:"erradas",limite:20}},
-    {id:"revisar",titulo:"Revisar hoje",dica:"no ponto de revisão",recorte:{...comum,chave:false,estado:"revisarHoje",limite:20}},
+    {id:"erradas",titulo:"Só o que errei",dica:"erradas na última resposta",recorte:{...comum,estado:"erradas",simulados:true,limite:20}},
+    {id:"revisar",titulo:"Revisar hoje",dica:"no ponto de revisão",recorte:{...comum,chave:false,estado:"revisarHoje",simulados:true,limite:20}},
     {id:"ineditas",titulo:tema?"Inéditas de "+tema:"Inéditas",dica:tema?"o tema mais cobrado":"nunca respondidas",recorte:{...comum,estado:"novas",temas:caminhos,limite:10}},
-    {id:"simulado",titulo:"Simulado de 30",dica:"gabarito só no fim",recorte:{...comum,estado:"todas",limite:30,modo:"simulado"}}
+    {id:"favoritas",titulo:"Minhas favoritas",dica:"as que você guardou",recorte:{...comum,chave:false,estado:"favoritas",simulados:true,limite:20}},
+    {id:"simulado",titulo:"Simulado de 30",dica:"gabarito só no fim",recorte:{...comum,estado:"todas",limite:30,modo:"simulado",minutos:60}},
+    {id:"prova",titulo:"Treinar como prova",dica:"100 questões em 4 horas, gabarito só no fim",recorte:{...comum,estado:"todas",limite:100,modo:"simulado",minutos:240}}
   ];
   return lista.map(a=>({...a,n:filtrar(base,a.recorte).length}));
 }
@@ -167,11 +177,11 @@ export function recuperar(base:Linha[], f:Recorte) {
 /** Quantos filtros de "Mais filtros" estão fora do padrão do tipo. */
 export function avancados(f:Recorte) {
   return f.provas.length+Number(!!f.dificuldade)+Number(f.imagem)+
-    Number(f.chave!==(f.tipo==="objetiva"))+Number(f.ordem!=="mista");
+    Number(!!f.simulados)+Number(f.chave!==(f.tipo==="objetiva"))+Number(f.ordem!=="mista");
 }
 /** Tira do recorte o que não existe mais no acervo (assunto renomeado, edição retirada). */
 export function semInexistentes(base:Linha[], f:Recorte):Recorte {
-  const grupo=base.filter(x=>x.q.prova.tipo===f.tipo);
+  const grupo=base.filter(x=>doTipo(x.q,f));
   const temas=new Set(grupo.map(l=>l.tema)), provas=new Set(grupo.map(l=>l.q.prova.id));
   const limpo={...f,temas:f.temas.filter(t=>temas.has(t)),provas:f.provas.filter(p=>provas.has(p))};
   return limpo.temas.length===f.temas.length&&limpo.provas.length===f.provas.length?f:limpo;

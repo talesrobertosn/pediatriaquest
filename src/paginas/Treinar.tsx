@@ -8,7 +8,7 @@ import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter,
 import {acervo} from "../treino/acervo";
 import {exigeConta} from "../treino/situacaoConta";
 import {aoMudarEdicoes} from "../treino/edicoes";
-import {acrescentar,chaveDados,chaveSessoes,chaveSessao,abrirRodada,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
+import {acrescentar,ler,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRevisao,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
 import {Filtros} from "../treino/Filtros";
@@ -16,7 +16,7 @@ import {Sessao} from "../treino/Sessao";
 import {Desempenho} from "../treino/Desempenho";
 import "./Treinar.css";
 
-const tipos = {objetiva:"Objetivas", discursiva:"Discursivas", externa:"Outras provas"};
+const tipos = {objetiva:"Objetivas", discursiva:"Discursivas", externa:"Outras provas",simulado:"Ped Simulados"};
 export const abas = ["desempenho","favoritas","erros","temas","revisao"];
 
 const destino=(r:Rodada)=>r.chave.startsWith("prova-")?"#/treinar/"+r.chave.slice(6):"#/sessao/"+r.chave;
@@ -40,20 +40,24 @@ function Abas({atual}:{atual:"montar"|"provas"|"historico"}){
 }
 
 function Cadernos({questoes}:{questoes:Questao[]}){
-  const [tipo, escolher] = useState<keyof typeof tipos>("objetiva");
+  const [tipo, escolher] = useState<keyof typeof tipos>(()=>{
+    // A última prova escolhida fica guardada, como no Orto.
+    const t=ler<string>("ped:provas:tipo:v1","objetiva");
+    return Object.hasOwn(tipos,t)&&questoes.some(q=>q.prova.tipo===t)?t as keyof typeof tipos:"objetiva";
+  });
   const todas = [...new Map(questoes.map(q=>[q.prova.id,q.prova])).values()];
   const provas = todas.filter(p=>p.tipo===tipo).sort((a,b)=>b.ano-a.ano||a.nome.localeCompare(b.nome,"pt-BR"));
   return <section className="mesa-pagina">
     <header className="mesa-cabeca">
       <p className="mesa-trilha"><a href="#/treinar">Treinar</a><span aria-hidden="true">/</span><span>Por prova</span></p>
       <h1>Treinar por prova</h1>
-      <p>{provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {provas.length} cadernos. {tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
+      <p>{tipo==="simulado" ? "Questões autorais do Ped Questões, baseadas no que já caiu." : tipo==="externa" ? "Marque aqui as respostas das provas que você já tem em mãos: o enunciado delas não está no site." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
     </header>
-    <div className="mesa-segmentos" role="group" aria-label="Tipo de prova">{(Object.keys(tipos) as (keyof typeof tipos)[]).map(t=>
-      <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>escolher(t)}>{tipos[t]}<small>{todas.filter(p=>p.tipo===t).length}</small></button>)}</div>
+    <div className="mesa-segmentos" role="group" aria-label="Tipo de prova">{(Object.keys(tipos) as (keyof typeof tipos)[]).filter(t=>t!=="simulado"||todas.some(p=>p.tipo===t)).map(t=>
+      <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>{escolher(t);gravar("ped:provas:tipo:v1",t)}}>{tipos[t]}</button>)}</div>
     <ul className="mesa-grade">{provas.map(p=>{
       const andamento=progresso({chave:"prova-"+p.id} as Rodada), feito=andamento.fim?p.total:Math.min(andamento.pos,p.total);
-      const chave=tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? p.corrigidas+" com chave do PedCurso" : "Gabarito da banca";
+      const chave=tipo==="simulado" ? "Gabarito do Ped Questões" : tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? p.corrigidas+" com chave do PedCurso" : "Gabarito da banca";
       return <li key={p.id}><a className="mesa-caderno" href={"#/treinar/"+p.id}>
         <span className="mesa-caderno__ano" aria-hidden="true">{p.ano}</span>
         <span className="mesa-caderno__texto"><strong>{p.nome}</strong><small>{plural(p.total)} · {chave}</small></span>
@@ -89,7 +93,7 @@ function Historico({recentes}:{recentes:Rodada[]}){
 }
 
 export function Treinar({rota}:{rota:string[]}) {
-  const [pagina,id] = rota;
+  const [pagina,id,numero] = rota;
   const [questoes,listar] = useState<Questao[]>([]);
   const [dados,atualizar] = useState(lerDados);
   const [erro,falhar] = useState(false);
@@ -111,10 +115,15 @@ export function Treinar({rota}:{rota:string[]}) {
     if(pagina==="sessao") return sessoes.find(r=>r.chave===id);
     if(pagina==="questao" && mapa.has(id)) return {chave:"questao-"+id,ids:[id],modo:"treino",inicio:0,titulo:mapa.get(id)!.prova.nome};
     if(pagina==="treinar" && id){
+      if(numero){
+        const q=mapa.get(id+":"+numero);
+        if(q) return {chave:"questao-"+q.id,ids:[q.id],modo:"treino",inicio:0,titulo:q.prova.nome};
+        return;
+      }
       const itens=questoes.filter(q=>q.prova.id===id);
       if(itens.length) return {chave:"prova-"+id,ids:itens.map(q=>q.id),modo:"treino",inicio:0,titulo:itens[0].prova.nome};
     }
-  },[pagina,id,sessoes,questoes,mapa]);
+  },[pagina,id,numero,mapa,sessoes,questoes]);
   const selecao = useMemo(()=>atual?.ids.map(i=>mapa.get(i)).filter((q):q is Questao=>!!q) ?? [],[atual,mapa]);
 
   const montagem=pagina==="treinar" && (!id || id==="provas" || id==="historico");
@@ -138,19 +147,20 @@ export function Treinar({rota}:{rota:string[]}) {
     return ok;
   }
   const favoritar=(item:string)=>salvar(d=>({...d,favoritas:d.favoritas.includes(item)?d.favoritas.filter(i=>i!==item):[...d.favoritas,item]}));
-  function iniciar(ids:string[],modo:Modo){
+  function iniciar(ids:string[],modo:Modo,revisao=false,minutos=0){
     const unicos=[...new Set(ids)].filter(i=>mapa.has(i));
     if(!unicos.length||!vigente()) return;
     const primeira=mapa.get(unicos[0])!;
     const titulo=unicos.every(i=>mapa.get(i)?.prova.id===primeira.prova.id)?primeira.prova.nome:"Provas variadas";
-    if(!abrirRodada(unicos,modo,titulo))avisar(true);
+    if(!abrirRodada(unicos,modo,titulo,revisao?montarRevisao(unicos,lerDados()):undefined,minutos))avisar(true);
   }
   const aviso=<>{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}<AvisosConquistas dados={dados} questoes={questoes}/></>;
   if(atual && selecao.length && selecao.length===atual.ids.length) return <>{aviso}
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
       registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
-      sair={()=>{location.hash=pagina==="questao"&&exigeConta()?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
+      sair={()=>{location.hash=pagina==="questao"&&exigeConta()?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
+      acervo={questoes} iniciar={iniciar} minutos={atual.minutos} revisao={atual.revisao} titulo={atual.titulo}/>
   </>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
@@ -166,7 +176,7 @@ export function Treinar({rota}:{rota:string[]}) {
     <Abas atual={id==="provas"?"provas":id==="historico"?"historico":"montar"}/>
     {indisponivel ? <div className="mesa-vazio">
        <h1>{pagina==="questao"?"Questão não encontrada":"Sessão indisponível neste navegador"}</h1>
-       <p>{pagina==="questao"?"Confira o endereço ou monte um treino.":"Ela pode ter sido aberta em outro aparelho ou ter saído da lista das 30 mais recentes."}</p>
+       <p>{pagina==="questao"?"A questão "+id+" não está no site. Confira o endereço, procure pelo texto dela ou monte um treino.":"Ela pode ter sido aberta em outro aparelho ou ter saído da lista das 30 mais recentes."}</p>
        <div><a className="mesa-botao" href="#/treinar">Montar uma sessão <ArrowRight size={16} aria-hidden="true"/></a><a className="mesa-link" href="#/treinar/historico">Ver as sessões guardadas</a></div>
      </div> :
      id==="provas" ? <Cadernos questoes={questoes}/> :

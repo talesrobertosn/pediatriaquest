@@ -62,7 +62,7 @@
 .tn-recortes { display: grid; gap: 12px; margin-top: -22px; padding: 16px 20px 18px; border: var(--fio); border-radius: 0 0 var(--rm) var(--rm); background: var(--s1); box-shadow: var(--sombra-media); }
 .tn-recortes__cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
 .tn-recortes__titulo { font: 800 1.08rem/1.2 var(--fonte-titulo); }
-.tn-recortes ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.tn-recortes ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .tn-recortes li { display: grid; min-width: 0; }
 .tn-atalho { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 68px; padding: 8px 12px; text-align: left; text-decoration: none;
   border: 0; border-radius: var(--rc); background: var(--s2); box-shadow: inset 0 0 0 1px var(--ped-traco); color: var(--t1); cursor: pointer; transition: background-color .12s ease, transform .12s ease; }
@@ -99,6 +99,7 @@
 .tn-bloco__cabeca p { margin-top: 2px; color: var(--t2); font-size: var(--menor); max-width: 64ch; text-wrap: pretty; }
 
 /* Prova: três cartões; o escolhido em véu com o sinal de certo. */
+@media (min-width: 40.01rem) { .tn-provas:has(:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 .tn-provas { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 8px; }
 .tn-prova { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 3px; min-height: 6.6rem; padding: 14px; text-align: left; cursor: pointer;
   border: var(--fio); border-radius: var(--rc); background: var(--s2); transition: background-color .12s ease, transform .12s ease; }
@@ -209,6 +210,7 @@
 .tn-resumo__grupo { display: grid; gap: 8px; }
 .tn-quantas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .tn-escolha { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border: var(--fio); border-radius: var(--rc); background: var(--s1); font-size: var(--menor); font-weight: 650; font-variant-numeric: tabular-nums; cursor: pointer; }
+.tn-escolha--tempo { padding: 0 11px; }
 .tn-escolha:hover:not(:disabled) { border-color: var(--fio-forte); background: var(--s2); }
 .tn-escolha:disabled { opacity: 0.45; cursor: default; }
 :is(.tn, .tn-gaveta) .tn-escolha[aria-pressed="true"] { border-color: var(--v); background: var(--veu); color: var(--v); box-shadow: inset 0 0 0 1px var(--v); font-weight: 750; }
@@ -252,6 +254,8 @@
 .tn-area { min-height: 28px; border-color: var(--ped-traco); background: var(--s2); color: var(--t1); }
 .tn-dia__texto { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; font-size: 1rem; line-height: 1.55; white-space: pre-line; }
 .tn-dia__pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.tn-dia__feita { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--t2); }
+.tn-dia__feita[data-certa="true"] { color: var(--v); }
 .tn-dia__pe small { color: var(--t2); font-size: var(--meta); }
 .tn-recentes ul { display: grid; gap: 6px; }
 .tn-sessao { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 10px 12px; border-radius: var(--rc); background: var(--s2); color: var(--t1); text-decoration: none; }

@@ -2,10 +2,23 @@ import {useMemo,useState,type CSSProperties} from "react";
 import {BookOpen,ChevronDown,ExternalLink} from "lucide-react";
 import type {Questao} from "../tipos";
 import {indiceDeResumos} from "../temas/areas";
-import {AVISO_CLINICO,SELO_ANTIGO,urlResumo,usarLivros} from "../../biblioteca/dados";
+import {aprofundar,urlLongo,AVISO_CLINICO,SELO_ANTIGO,urlResumo,usarLivros} from "../../biblioteca/dados";
 import {Referencias} from "../../biblioteca/Referencias";
 import {TextoEditorial} from "./TextoEditorial";
 import {parteQueExplica,partesDoResumo,trechoMaisRelevante} from "./trechoDoResumo";
+
+/** Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título). */
+export function resumoDaQuestao(livros:NonNullable<ReturnType<typeof usarLivros>>,q:Questao){
+  // Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título).
+  const vinculada=livros.find(l=>l.ligacoes?.some(x=>x.questoes.includes(q.id)));
+  if(vinculada) return vinculada;
+  const longa=livros.find(l=>l.aprofundamento?.ligacoes?.some(x=>x.questoes.includes(q.id))||l.aprofundamento?.questoes?.includes(q.id));
+  if(longa) return aprofundar(longa);
+  const direto=livros.find(l=>l.questoes?.includes(q.id)) ?? livros.find(l=>l.subtemas?.includes(q.subtema));
+  if(direto) return direto;
+  const achado=indiceDeResumos(livros)(q.subtema);
+  return achado&&livros.find(l=>l.id===achado.id);
+}
 
 /**
  * O resumo do assunto, embaixo da questão corrigida. Recolhido por padrão: título, tempo de leitura e a parte que
@@ -15,14 +28,7 @@ import {parteQueExplica,partesDoResumo,trechoMaisRelevante} from "./trechoDoResu
 export function ResumoDoTema({q}:{q:Questao}){
   const livros=usarLivros();
   const [aberto,abrir]=useState(false);
-  const livro=useMemo(()=>{
-    if(!livros) return undefined;
-    // Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título).
-    const direto=livros.find(l=>l.questoes?.includes(q.id)) ?? livros.find(l=>l.subtemas?.includes(q.subtema));
-    if(direto) return direto;
-    const achado=indiceDeResumos(livros)(q.subtema);
-    return achado&&livros.find(l=>l.id===achado.id);
-  },[livros,q.id,q.subtema]);
+  const livro=useMemo(()=>livros?resumoDaQuestao(livros,q):undefined,[livros,q.id,q.subtema]);
   const partes=useMemo(()=>livro?partesDoResumo(livro.blocos):[],[livro]);
   const trecho=useMemo(()=>{
     const certa=q.gabarito&&q.alternativas?.[(q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ").indexOf(q.gabarito)];
@@ -34,6 +40,7 @@ export function ResumoDoTema({q}:{q:Questao}){
     return {...naParte,pontos:1,bloco:explica.bloco,explicada:true,secao:explica.secao};
   },[partes,q,livro]);
   if(!livro||!trecho) return null;
+  const endereco=livros?.includes(livro)?urlResumo:urlLongo;
   const idPainel="ped-resumo-"+livro.id;
   const comTitulo=partes.filter(p=>p.titulo);
   return <section className="ped-resumo" style={{"--capa":livro.cor} as CSSProperties} aria-label="Resumo deste tema">
@@ -52,7 +59,7 @@ export function ResumoDoTema({q}:{q:Questao}){
       <button type="button" className="ped-principal" aria-expanded={aberto} aria-controls={idPainel} onClick={()=>abrir(!aberto)}>
         <ChevronDown aria-hidden="true" data-virado={aberto}/>{aberto?"Recolher o resumo":"Ler aqui"}
       </button>
-      <a href={urlResumo(livro.id,trecho.bloco)}><BookOpen aria-hidden="true"/>Abrir no leitor</a>
+      <a href={endereco(livro.id,trecho.bloco)}><BookOpen aria-hidden="true"/>Abrir no leitor</a>
     </div>
     {aberto && <div className="ped-resumo__painel" id={idPainel}>
       {partes.map(p=>p.titulo
@@ -60,7 +67,7 @@ export function ResumoDoTema({q}:{q:Questao}){
             <summary><span>{p.titulo}</span>{p===trecho.parte&&trecho.pontos>0&&<em>{trecho.explicada?"explica esta questão":"mais perto desta questão"}</em>}<ChevronDown aria-hidden="true"/></summary>
             <div className="ped-resumo__parte">
               {p.blocos.map(b=>b.nivel===3?<h5 key={b.id}>{b.texto.replace(/\*\*|==/g,"")}</h5>:<TextoEditorial key={b.id} texto={b.texto}/>)}
-              <a className="ped-resumo__ir" href={urlResumo(livro.id,p.id)}>Abrir esta parte no leitor <ExternalLink aria-hidden="true"/></a>
+              <a className="ped-resumo__ir" href={endereco(livro.id,p.id)}>Abrir esta parte no leitor <ExternalLink aria-hidden="true"/></a>
             </div>
           </details>
         : <div key={p.id} className="ped-resumo__parte ped-resumo__parte--solta">{p.blocos.map(b=><TextoEditorial key={b.id} texto={b.texto}/>)}</div>)}

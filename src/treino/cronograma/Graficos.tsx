@@ -48,9 +48,9 @@ export function GraficoProgresso({feitos,p,inicio,ritmo,fim}:{feitos:Feitos;p:Ro
   const projetado=ritmo?Math.min(alvo,soma+ritmo*diasEstudo):null;
   const linha=(ps:[number,number][])=>ps.map(([a,b],i)=>`${i?"L":"M"}${a.toFixed(1)},${b.toFixed(1)}`).join(" ");
   return <>
-    <svg className="cg-grafico" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Progresso: ${feitas} de ${p.total} questões do banco do plano respondidas.`}>
+    <svg className="cg-grafico" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Progresso: ${Math.round(100*feitas/alvo)}% das questões do plano respondidas.`}>
       <line x1="0" x2={W} y1={base} y2={base} className="cg-g-eixo"/><line x1="0" x2={W} y1={topo} y2={topo} className="cg-g-grade"/>
-      <text x="2" y={topo-3} className="cg-g-texto">{p.total} questões</text>
+      <text x="2" y={topo-3} className="cg-g-texto">100%</text>
       {fim && <line x1={x(p.hoje)} y1={ultimo[1]} x2={W} y2={y(p.total-p.fora)} className="cg-g-plano"/>}
       {projetado!==null && <line x1={ultimo[0]} y1={ultimo[1]} x2={W} y2={y(projetado)} className="cg-g-proj"/>}
       <path d={`${linha(pontos)} L${ultimo[0]},${base} L0,${base} Z`} className="cg-g-area"/><path d={linha(pontos)} className="cg-g-linha"/>
@@ -58,7 +58,7 @@ export function GraficoProgresso({feitos,p,inicio,ritmo,fim}:{feitos:Feitos;p:Ro
       <text x="0" y={H-6} className="cg-g-texto">{curta(inicio)}</text><text x={W} y={H-6} className="cg-g-texto" textAnchor="end">{fim?"última nova ":""}{curta(ate)}</text>
       {ultimo[0]>60 && ultimo[0]<W-110 && <text x={ultimo[0]} y={H-6} className="cg-g-texto cg-g-texto--foco" textAnchor="middle">hoje</text>}
     </svg>
-    <p className="cg-legenda cg-legenda--grafico"><span className="cg-l-feito">feito: <b>{feitas}</b></span>
+    <p className="cg-legenda cg-legenda--grafico"><span className="cg-l-feito">feito: <b>{Math.round(100*feitas/alvo)}%</b></span>
       {fim && <span className="cg-l-plano">o plano leva a <b>{Math.round(100*(p.total-p.fora)/alvo)}%</b></span>}
       {projetado!==null && <span className="cg-l-proj">no seu ritmo você chega a <b>{Math.round(100*projetado/alvo)}%</b></span>}</p>
   </>;
@@ -121,10 +121,9 @@ export function FaltaPorTema({p}:{p:Roteiro}){
   if(!lista.length) return <p className="cg-nota">Nenhuma questão nova agendada.</p>;
   const maior=lista[0].n,total=lista.reduce((s,a)=>s+a.n,0);
   return <>
-    <div className="cg-pilhada" role="img" aria-label={`Distribuição das ${total} questões novas agendadas por tema`}>{lista.map(a=><i key={a.nome} style={{flexGrow:a.n,background:corDoTema(a.nome)}} title={`${a.nome}: ${a.n}`}/>)}</div>
+    <div className="cg-pilhada" role="img" aria-label={"Parte de cada tema nas questões novas agendadas"}>{lista.map(a=><i key={a.nome} style={{flexGrow:a.n,background:corDoTema(a.nome)}} title={`${a.nome}: ${Math.round(100*a.n/total)}%`}/>)}</div>
     <ul className="cg-falta">{lista.map(a=><li key={a.nome} style={tinta(a.nome)}>
-      <strong>{a.nome}</strong><span className="cg-trilho cg-trilho--area" aria-hidden="true"><i style={{width:`${a.n/maior*100}%`}}/></span><b>{a.n}</b>
-      <small>{Math.round(100*a.n/total)}% · {tempo(minutosDe(a.n))}</small>
+      <strong>{a.nome}</strong><span className="cg-trilho cg-trilho--area" aria-hidden="true"><i style={{width:`${a.n/maior*100}%`}}/></span><b>{Math.round(100*a.n/total)}%</b>
     </li>)}</ul>
   </>;
 }

@@ -52,6 +52,8 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     const data=somarDias(dia,i-6);
     return {data,n:porDia.get(data)??0};
   });
+  // Em porcentagem, para o tamanho do banco não aparecer na barra do emblema.
+  const parte=(n:number,de:number)=>Math.floor(100*n/de);
   const emblema=(id:number,nome:string,descricao:string,valor:number,meta=1):Emblema=>({id,nome,descricao,valor,meta,ganhou:valor>=meta});
   // A área mais adiantada: a que tem a maior parte das questões já respondida.
   const frente=[...porTema.values()].sort((a,b)=>b.feitas/b.total-a.feitas/a.total||a.total-b.total)[0]??{total:1,feitas:0};
@@ -79,8 +81,8 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     emblema(24,"Todas as áreas praticadas","Acerte em cada grande tema do acervo.",dominadas.size,total),
     emblema(5,"Primeiro resumo lido","Marque um resumo como lido na biblioteca.",extras.lidos??0),
     emblema(7,"10 resumos lidos","Marque dez resumos como lidos na biblioteca.",extras.lidos??0,10),
-    emblema(8,"Primeira área concluída","Responda todas as questões de um grande tema.",frente.feitas,frente.total),
-    emblema(20,"Plano concluído","Responda todas as objetivas do banco do cronograma.",banco.vistos,banco.total),
+    emblema(8,"Primeira área concluída","Responda todas as questões de um grande tema.",parte(frente.feitas,frente.total),100),
+    emblema(20,"Plano concluído","Responda todas as objetivas do banco do cronograma.",parte(banco.vistos,banco.total),100),
     {...emblema(18,"Primeiro lote de cartões","Os cartões de revisão ainda estão em preparo.",0),emBreve:true}
   ];
   const numeros={respondidas:anteriores.size,respostas:eventos.length,acerto:avaliadas?Math.round(100*certas/avaliadas):null,

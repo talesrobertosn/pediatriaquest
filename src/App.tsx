@@ -26,8 +26,11 @@ import { Inicio } from "./paginas/Inicio";
 import { Menu } from "./paginas/Menu";
 import { NaoEncontrada } from "./paginas/NaoEncontrada";
 import { Sobre } from "./paginas/Sobre";
-import { useRota } from "./rota";
+import { lerConsulta, useRota } from "./rota";
 import { secaoPorId } from "./secoes";
+
+/** O filtro do link sobrevive a entrar na conta. */
+const comConsulta = () => { const c = lerConsulta().toString(); return c ? "?" + c : ""; };
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
@@ -40,7 +43,7 @@ const pagina = (rota: string[]) => {
   if (primeiro==="atlas" || primeiro?.startsWith("atlas?")) return <Suspense fallback={<p role="status">Abrindo o atlas…</p>}><Atlas3D/></Suspense>;
   if (estudo.includes(primeiro)) {
     const area = <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
-    return soComConta.includes(primeiro) ? <ExigeConta caminho={"/"+rota.join("/")}>{area}</ExigeConta> : area;
+    return soComConta.includes(primeiro) ? <ExigeConta caminho={"/"+rota.join("/")+comConsulta()}>{area}</ExigeConta> : area;
   }
   if (!primeiro) return <Inicio />;
   if (primeiro === "calculadoras") return segundo ? <Suspense fallback={<p role="status">Abrindo calculadora…</p>}><Calculadora id={segundo} /></Suspense> : <Calculadoras />;
@@ -60,7 +63,7 @@ export const App = () => {
       <Cabecalho atual={["sessao","questao"].includes(rota[0])?"treinar":rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
         <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
       </main>

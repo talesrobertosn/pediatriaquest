@@ -62,6 +62,7 @@
   .mesa-ped__abas { flex: none; max-width: none; }
   .mesa-ped a { padding: 0 11px; font-size: 14px; }
   .mesa-segmentos { justify-self: stretch; }
+  .mesa-segmentos:has(button:nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .mesa-segmentos button { padding: 0 6px; font-size: 14px; }
   .mesa-espera__palco { min-height: 380px !important; }
 }

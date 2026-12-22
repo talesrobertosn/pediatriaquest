@@ -1,14 +1,19 @@
 import {useDeferredValue, useEffect, useMemo, useState, type ReactNode} from "react";
-import {ArrowRight, BookOpen, CalendarCheck, CalendarDays, ChartNoAxesColumn, Check, Clock, History, Pencil, RefreshCcw, RotateCcw, Search,
+import {ArrowRight, BookOpen, CalendarCheck, Heart, Layers, Link2, CalendarDays, ChartNoAxesColumn, Check, Clock, History, Pencil, RefreshCcw, RotateCcw, Search,
   SlidersHorizontal, Sparkles, Star, Target, Timer, Trash2, X, Zap, type LucideIcon} from "lucide-react";
 import {Passeio} from "../componentes/Passeio";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
 import {progresso, type Rodada} from "./historico";
+import {lerConsulta,trocarConsulta} from "../rota";
+import {daConsulta,paraConsulta} from "./filtros/consulta";
+import {usarPreferenciasSessao} from "./sessao/preferencias";
+import {usarNome} from "./nome";
+import {chaveDoDia} from "../util/dia";
 import {corDaArea} from "./temas/areas";
 import {temFigura} from "./imagens";
 import type {PainelProps, Questao} from "./tipos";
-import {arvoreAssuntos,atalhos,avancados,chaveLocal,contar,estados,filtrar,indexar,lerSalvos,montarSessao,ordens,padrao,recorteValido,
+import {arvoreAssuntos,atalhos,avancados,chaveLocal,contar,doTipo,estados,filtrar,indexar,lerSalvos,montarSessao,ordens,padrao,recorteValido,
   recuperar,semInexistentes,tipos,type Atalho,type Recorte,type Salvo} from "./filtros/motor";
 import {SeletorArvore} from "./filtros/SeletorArvore";
 import {Gaveta, PedirNome} from "./filtros/Gaveta";
@@ -22,7 +27,11 @@ const questoesDe=(n:number)=>n===1?"questão":"questões";
 
 const PADRAO:Recorte={...padrao,chave:true};
 const padraoDoTipo=(tipo:Tipo):Recorte=>({...padrao,tipo,chave:tipo==="objetiva"});
-const mesmo=(a:Recorte,b:Recorte)=>JSON.stringify({...a,dificuldade:a.dificuldade||"",comentario:!!a.comentario})===JSON.stringify({...b,dificuldade:b.dificuldade||"",comentario:!!b.comentario});
+const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0]);
+const mesmo=(a:Recorte,b:Recorte)=>chaveDoRecorte(a)===chaveDoRecorte(b);
+/** Situações que são da pessoa. "Todas" e "Não respondidas" sozinhas mostrariam o tamanho do banco. */
+const pessoal=(e:Estado)=>e!=="todas"&&e!=="novas";
+const DURACOES=[[0,"Sem limite"],[60,"1 h"],[120,"2 h"],[180,"3 h"],[240,"4 h"]] as const;
 const LIMITES=[5,10,20,30,50,100];
 const MAXIMO_SALVOS=12;
 /** Rascunho da montagem enquanto a aba estiver aberta: voltar de uma sessão não desmonta o filtro. */
@@ -33,11 +42,12 @@ function lerRascunho():Recorte{
 }
 
 const DESCRICAO_TIPO:Record<Tipo,string>={
+  simulado:"Questões autorais do Ped Questões, baseadas no que já caiu",
   objetiva:"Múltipla escolha do Título de Especialista em Pediatria",
   discursiva:"Casos de resposta livre, sem correção automática",
-  externa:"Residência e áreas de atuação. O enunciado fica no PDF da instituição"
+  externa:"Residência e áreas de atuação. O enunciado não está no site"
 };
-const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Outras provas"};
+const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Outras provas",simulado:"Ped Simulados"};
 const SITUACOES_LIVRES:Estado[]=["todas","novas","favoritas","notas"];
 /** O que cada situação seleciona, dito por extenso. */
 const DESCRICAO_SITUACAO:Record<Estado,string>={
@@ -54,11 +64,11 @@ const DESCRICAO_SITUACAO:Record<Estado,string>={
 const SITUACAO_CURTA:Record<Estado,string>={todas:"todas",novas:"não respondidas",erradas:"que errei",certas:"que acertei",favoritas:"favoritas",
   revisarHoje:"revisar hoje",incertas:"chute ou dúvida",dominadas:"dominadas",notas:"com anotações"};
 const DIFICULDADES=[["alta","Errei ou chutei"],["media","Acertei com dúvida"],["baixa","Acertei com certeza"]] as const;
-const ICONE_ATALHO:Record<Atalho["id"],LucideIcon>={erradas:RotateCcw,revisar:CalendarCheck,ineditas:Target,simulado:Timer};
+const ICONE_ATALHO:Record<Atalho["id"],LucideIcon>={erradas:RotateCcw,revisar:CalendarCheck,ineditas:Target,favoritas:Heart,simulado:Timer,prova:Clock};
 
 /** Frase do topo: curta, com o que os dados da pessoa dizem. */
-function fraseTreinar(respondidas:number,acerto:number|null,revisar:number){
-  if(revisar>=10) return qtd(revisar)+" questões estão no ponto de revisão hoje.";
+function fraseTreinar(respondidas:number,acerto:number|null,revisar:number,nome:string){
+  if(revisar>=10) return (nome?nome+", ":"")+qtd(revisar)+" questões estão no ponto de revisão hoje.";
   if(respondidas>=10&&acerto!==null&&acerto>=50) return qtd(respondidas)+" respondidas e "+acerto+"% de acerto. Vamos para a próxima?";
   if(respondidas>=10) return qtd(respondidas)+" questões respondidas. Cada uma deixa a próxima mais fácil.";
   return "Comece com 10 ou monte a sessão do seu jeito.";
@@ -69,8 +79,15 @@ type Props=PainelProps & {recentes?:Rodada[]; diaria?:Questao; destino?:(r:Rodad
 export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"#/treinar"}:Props){
   const {guia}=useTurma();
   const base=useMemo(()=>indexar(questoes,dados),[questoes,dados]);
+  const nome=usarNome();
+  const {prefs,alternar:alternarPreferencia}=usarPreferenciasSessao();
+  function doEndereco():Recorte|null{
+    const pedido=daConsulta(lerConsulta(),tipo=>arvoreAssuntos(base.filter(l=>l.q.prova.tipo===tipo)));
+    return pedido&&semInexistentes(base,pedido);
+  }
   const [f,definir]=useState<Recorte>(()=>{
-    const inicial=semInexistentes(base,lerRascunho());
+    // O endereço manda; sem filtro nele, volta a montagem desta aba.
+    const inicial=doEndereco()??semInexistentes(base,lerRascunho());
     // Quem já respondeu tudo cai em "Todas", não em zero questões.
     return mesmo(inicial,PADRAO)&&!filtrar(base,PADRAO).length?{...PADRAO,estado:"todas"}:inicial;
   });
@@ -92,8 +109,19 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   // Questão não respondida não tem dificuldade: nesse caso as pílulas contam (e escolhem) entre todas as respondidas.
   const porDificuldade=useMemo(()=>adiado.estado==="novas"?contar(base,{...adiado,estado:"todas"}).porDificuldade:contagem.porDificuldade,[base,adiado,contagem]);
 
-  const grupo=useMemo(()=>base.filter(l=>l.q.prova.tipo===f.tipo),[base,f.tipo]);
+  const grupo=useMemo(()=>base.filter(l=>doTipo(l.q,f)),[base,f.tipo,f.simulados]); // eslint-disable-line react-hooks/exhaustive-deps
   const arvore=useMemo(()=>arvoreAssuntos(grupo),[grupo]);
+  // O endereço acompanha o filtro: dá para copiar, guardar nos favoritos do navegador e voltar. Tocar em Treinar de novo volta ao padrão.
+  useEffect(()=>{trocarConsulta(paraConsulta(f,arvore))},[f,arvore]);
+  useEffect(()=>{
+    const ouvir=()=>{
+      if(!/^#\/?treinar\/?(\?|$)/.test(location.hash)) return;
+      const pedido=doEndereco();
+      if(pedido) definir(pedido); else limpar();
+    };
+    window.addEventListener("hashchange",ouvir);
+    return ()=>window.removeEventListener("hashchange",ouvir);
+  });
   const provas=useMemo(()=>[...new Map(grupo.map(({q})=>[q.prova.id,q.prova])).values()].sort((a,b)=>b.ano-a.ano||a.nome.localeCompare(b.nome,"pt-BR")),[grupo]);
   const porTipo=useMemo(()=>chaves(tipos).map(tipo=>{
     const linhas=base.filter(l=>l.q.prova.tipo===tipo), anos=linhas.map(l=>l.q.prova.ano);
@@ -102,6 +130,8 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const prontos=useMemo(()=>atalhos(base),[base]);
   const temClassificacao=arvore.some(t=>t.nome!=="Sem classificação");
   const temImagem=grupo.some(l=>temFigura(l.q)), temComentario=grupo.some(l=>l.comentada);
+  const porNome=f.tipo==="externa"||f.tipo==="simulado";
+  const temPed=porTipo.some(t=>t.tipo==="simulado");
   const livres=f.tipo==="discursiva";
 
   // A próxima edição inteira: a mais recente com gabarito da banca que ainda não foi concluída.
@@ -115,6 +145,11 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const [rascunhoQtd,rascunharQtd]=useState<string|null>(null);
 
   const total=contagem.total;
+  // Os números só aparecem quando há um recorte valendo: o tamanho do banco não é mostrado em lugar nenhum.
+  const semAssunto=!!(f.provas.length||f.busca.trim()||f.dificuldade||pessoal(f.estado));
+  const semEdicao=!!(f.temas.length||f.busca.trim()||f.dificuldade||pessoal(f.estado));
+  const recortado=semAssunto||semEdicao||f.imagem||!!f.comentario;
+  const tudo=!f.limite&&!recortado;
   const quantidade=f.limite?Math.min(f.limite,total):total;
   const simulado=f.modo==="simulado";
   const minutos=Math.max(1,Math.round(quantidade*(simulado?1.5:0.8)));
@@ -171,10 +206,15 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
   function comecar(){
     if(!total||pendente) return;
-    iniciar(montarSessao(filtrar(base,f),f,semente),f.modo);
+    iniciar(montarSessao(filtrar(base,f),f,semente),f.modo,false,f.minutos);
   }
+  async function copiarLink(){
+    try{await navigator.clipboard.writeText(location.href);avisar("Link copiado. Ele abre esta mesma montagem em outro aparelho.")}
+    catch{avisar("Não deu para copiar sozinho. O endereço no alto do navegador já é o link deste filtro.")}
+  }
+  const feitaHoje=diaria?dados.historico.filter(t=>t.id===diaria.id&&chaveDoDia(t.data)===chaveDoDia(Date.now())).at(-1):undefined;
   function rapida(r:Recorte){
-    iniciar(montarSessao(filtrar(base,r),r,Date.now()),r.modo);
+    iniciar(montarSessao(filtrar(base,r),r,Date.now()),r.modo,false,r.minutos);
   }
   const rapida10:Recorte={...PADRAO,estado:"todas",limite:10};
   const nRapida=useMemo(()=>filtrar(base,rapida10).length,[base]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -184,9 +224,10 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
   // Filtros fora do caminho principal que estão valendo, cada um com o seu "tirar".
   const valem:{rotulo:string;tirar:Partial<Recorte>}[]=[
-    ...provas.filter(p=>f.provas.includes(p.id)).map(p=>({rotulo:f.tipo==="externa"?p.nome:String(p.ano),tirar:{provas:f.provas.filter(x=>x!==p.id)}})),
+    ...provas.filter(p=>f.provas.includes(p.id)).map(p=>({rotulo:porNome||p.tipo==="simulado"?p.nome:String(p.ano),tirar:{provas:f.provas.filter(x=>x!==p.id)}})),
     ...(f.dificuldade?[{rotulo:DIFICULDADES.find(d=>d[0]===f.dificuldade)![1],tirar:{dificuldade:"" as const}}]:[]),
     ...(f.busca.trim()?[{rotulo:"texto “"+f.busca.trim()+"”",tirar:{busca:""}}]:[]),
+    ...(f.simulados?[{rotulo:"com Ped Simulados",tirar:{simulados:false}}]:[]),
     ...(f.imagem?[{rotulo:"só com imagem",tirar:{imagem:false}}]:[]),
     ...(f.comentario?[{rotulo:"só com comentário",tirar:{comentario:false}}]:[]),
     ...(f.tipo==="objetiva"&&!f.chave?[{rotulo:"inclui sem gabarito",tirar:{chave:true}}]:[]),
@@ -199,15 +240,15 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
   const escolha=rotuloOQue(f)+" · "+SITUACAO_CURTA[f.estado];
   const verbo=simulado?"Iniciar simulado":"Responder";
-  const rotuloComecar=total===0?"Ajuste os filtros":verbo+" "+quantidade+" · "+escolha;
+  const rotuloComecar=total===0?"Ajuste os filtros":verbo+" "+(tudo?"todas":quantidade)+" · "+escolha;
   const botaoComecar=(classe:string)=><button type="button" className={"tn-comecar "+classe} disabled={total===0||pendente} onClick={comecar} title={rotuloComecar} aria-label={rotuloComecar}>
     {total===0?"Ajuste os filtros":<>
-      <span className="tn-comecar__verbo">{verbo} <b className="tn-num">{quantidade}</b> <ArrowRight size={18} aria-hidden="true"/></span>
+      <span className="tn-comecar__verbo">{verbo} <b className="tn-num">{tudo?"todas":quantidade}</b> <ArrowRight size={18} aria-hidden="true"/></span>
       <span className="tn-comecar__escolha">{escolha}</span>
     </>}
   </button>;
 
-  const totalLinha=<p className="tn-resumo__total"><strong className="tn-num">{total===0?0:qtd(quantidade)}</strong> {questoesDe(quantidade)} <small>de {qtd(total)} {total===1?"disponível":"disponíveis"}</small></p>;
+  const totalLinha=<p className="tn-resumo__total"><strong className="tn-num">{total===0?0:tudo?"Todas":qtd(quantidade)}</strong> {tudo?"as questões":questoesDe(quantidade)}</p>;
   const escolhas=(sufixo:string)=><>
     <div className="tn-resumo__grupo">
       <span className="tn-resumo__rotulo" id={"tn-quantas"+sufixo}>Quantas questões</span>
@@ -216,7 +257,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
         <button type="button" className="tn-escolha" aria-pressed={f.limite===0} onClick={()=>atualizar({limite:0})}>Todas</button>
         <label className="tn-outra">
           <span className="so-leitor">Quantidade personalizada</span>
-          <input className="tn-entrada" type="number" inputMode="numeric" min="1" step="1" max={Math.max(total,1)} placeholder="Outra"
+          <input className="tn-entrada" type="number" inputMode="numeric" min="1" step="1" placeholder="Outra"
             value={rascunhoQtd??(f.limite&&!LIMITES.includes(f.limite)?f.limite:"")} onChange={e=>rascunharQtd(e.target.value)}
             onBlur={()=>{if(rascunhoQtd===null) return;const n=Math.floor(Number(rascunhoQtd));atualizar({limite:rascunhoQtd&&n>0?Math.max(1,Math.min(total||1,n)):0});rascunharQtd(null)}}
             onKeyDown={e=>{if(e.key==="Enter") e.currentTarget.blur()}}/>
@@ -233,14 +274,20 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           <Clock size={18} aria-hidden="true"/><span><strong>Simulado</strong><small>Cronômetro e gabarito no fim</small></span>
         </button>
       </div>
-      {simulado && <p className="tn-nota">O tempo total do simulado pode ser ajustado dentro da sessão.</p>}
-    </div>
+      </div>
+    {simulado && <div className="tn-resumo__grupo">
+      <span className="tn-resumo__rotulo" id={"tn-tempo"+sufixo}>Tempo de prova</span>
+      <div className="tn-quantas" role="group" aria-labelledby={"tn-tempo"+sufixo}>
+        {DURACOES.map(([n,rotulo])=><button key={n} type="button" className="tn-escolha tn-escolha--tempo" aria-pressed={(f.minutos||0)===n} onClick={()=>atualizar({minutos:n||undefined})}>{rotulo}</button>)}
+      </div>
+      <p className="tn-nota">{f.minutos?quantidade>0&&!tudo?"Dá cerca de "+(f.minutos/quantidade).toLocaleString("pt-BR",{maximumFractionDigits:1})+" min por questão. Dá para mudar dentro da sessão.":"Dá para mudar dentro da sessão.":"O relógio só conta o tempo. No TEP são 4 horas."}</p>
+    </div>}
   </>;
   const linhasResumo=<dl className="tn-resumo__dados">
     <div><dt>Prova</dt><dd>{tipos[f.tipo].replace(" • "," · ")}</dd></div>
     <div><dt>Assunto</dt><dd>{selecionados?rotuloOQue(f):"Todos"}</dd></div>
     <div><dt>Situação</dt><dd>{estados[f.estado]}</dd></div>
-    {total>0 && <div><dt>Duração</dt><dd>cerca de {minutos} min</dd></div>}
+    {total>0 && !tudo && <div><dt>Duração</dt><dd>{simulado&&f.minutos?f.minutos/60+" h":"cerca de "+minutos+" min"}</dd></div>}
     {acerto!==null && <div><dt>Seu acerto</dt><dd className="tn-num">{acerto}%</dd></div>}
   </dl>;
   const acoesResumo=<>
@@ -249,6 +296,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
         title={salvoAtual?"Salvo como “"+salvoAtual.nome+"”":"Guardar este filtro com um nome"}>
         {salvoAtual?<Check size={16} aria-hidden="true"/>:<Star size={16} aria-hidden="true"/>} {salvoAtual?"Filtro salvo":"Salvar filtro"}
       </button>
+      <button type="button" className="tn-fantasma" title="O link abre esta mesma montagem em outro aparelho" onClick={copiarLink}><Link2 size={16} aria-hidden="true"/> Copiar link do filtro</button>
       <button type="button" className="tn-fantasma" title="Voltar ao padrão: TEP objetivas, não respondidas, 20" onClick={limpar}><RefreshCcw size={16} aria-hidden="true"/> Limpar tudo</button>
     </div>
     {desfazer && <p className="tn-desfazer" role="status">{desfazer.texto} <button type="button" onClick={()=>{desfazer.voltar();definirDesfazer(null)}}>Desfazer</button></p>}
@@ -260,7 +308,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       {f.ordem==="mista" && <button type="button" className="tn-fantasma" onClick={()=>sortear(Date.now())}><RefreshCcw size={15} aria-hidden="true"/> Sortear de novo</button>}
     </header>
     <ol>{ids.slice(0,20).map(id=>{const q=mapa.get(id)!;return <li key={id}>{q.prova.nome} · nº {q.numero}</li>})}</ol>
-    {ids.length>20 && <p className="tn-nota">Mais {qtd(ids.length-20)} {questoesDe(ids.length-20)}</p>}
+    {ids.length>20 && <p className="tn-nota">{tudo?"E todas as outras":"Mais "+qtd(ids.length-20)+" "+questoesDe(ids.length-20)}</p>}
   </section>;
 
   const sugestoes=total===0&&!pendente?recuperar(base,f):[];
@@ -277,7 +325,6 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       </header>
       {filhos}
     </section>;
-  const nDoTipo=porTipo.find(t=>t.tipo===f.tipo)?.n??0;
 
   const vistas=recentes.slice(0,4);
 
@@ -286,14 +333,15 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       <div className="tn-palco__texto">
         <p className="tn-trilha"><span>Estudar</span><span aria-hidden="true">/</span><span>Treinar</span></p>
         <h1 id="tn-titulo">Montar sessão</h1>
-        <p className="tn-palco__frase">{fraseTreinar(respondidas,acerto,prontos.find(a=>a.id==="revisar")?.n??0)}</p>
+        <p className="tn-palco__frase">{fraseTreinar(respondidas,acerto,prontos.find(a=>a.id==="revisar")?.n??0,nome)}</p>
         <button type="button" className="tn-rapido" disabled={!nRapida} onClick={()=>rapida(rapida10)}>
           <Zap size={20} aria-hidden="true"/>
           <span><strong>Sessão rápida de 10</strong><small>TEP com gabarito, revisões e novas intercaladas</small></span>
         </button>
         <p className="tn-palco__links">
           <a href="#/temas"><ChartNoAxesColumn size={15} aria-hidden="true"/> Temas que mais caem</a>
-          <a href="#/cronograma"><CalendarDays size={15} aria-hidden="true"/> Cronograma</a>
+          <a href="#/cronograma"><CalendarDays size={15} aria-hidden="true"/> Hoje no cronograma</a>
+          <a href="#/flashcards"><Layers size={15} aria-hidden="true"/> Flashcards</a>
         </p>
       </div>
       <div className="tn-palco__arte"><Passeio rota="treinar"/></div>
@@ -307,12 +355,13 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       <ul>
         {prontos.map(a=>{
           const Icone=ICONE_ATALHO[a.id], vai=a.recorte.limite?Math.min(a.recorte.limite,a.n):a.n;
+          const meu=pessoal(a.recorte.estado);
           return <li key={a.id}>
             <button type="button" className="tn-atalho" disabled={!a.n} onClick={()=>rapida(a.recorte)}
-              aria-label={a.titulo+": "+(a.n?"começar "+vai+" de "+qtd(a.n)+", "+a.dica:"nenhuma questão agora")}>
+              aria-label={a.titulo+": "+(a.n?"começar "+vai+(meu&&a.n>vai?" de "+qtd(a.n):"")+", "+a.dica:"nenhuma questão agora")}>
               <Icone size={18} aria-hidden="true"/>
               <span className="tn-atalho__nome">{a.titulo}<small>{a.n?a.dica:"nenhuma agora"}</small></span>
-              <b className="tn-num tn-atalho__n">{qtd(a.id==="simulado"?vai:a.n)}</b>
+              <b className="tn-num tn-atalho__n">{qtd(meu?a.n:vai)}</b>
             </button>
           </li>;
         })}
@@ -350,43 +399,45 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             <p>{f.busca.trim()?"Nenhuma questão contém “"+f.busca.trim()+"”. A busca procura no enunciado, nas alternativas, no tema e na prova, e exige todas as palavras."
               :sugestoes.length?"O jeito mais curto de voltar a ter questões:":"Tire um filtro por vez. O botão volta a habilitar assim que houver questões."}</p>
             <div className="tn-estado__acoes">
-              {sugestoes.map(s=><button key={s.rotulo} type="button" className="tn-botao tn-botao--contorno" onClick={()=>atualizar(s.parcial)}>{s.rotulo} ({qtd(s.n)})</button>)}
+              {sugestoes.map(s=><button key={s.rotulo} type="button" className="tn-botao tn-botao--contorno" onClick={()=>atualizar(s.parcial)}>{s.rotulo}</button>)}
               <button type="button" className="tn-fantasma" onClick={limpar}><RefreshCcw size={16} aria-hidden="true"/> Voltar ao padrão</button>
             </div>
           </div>
         </div>}
 
-        {bloco("prova","Prova",<>{qtd(nDoTipo)} {questoesDe(nDoTipo)}</>,"De qual prova vêm as questões. Ao trocar, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
+        {bloco("prova","Prova",null,"De qual prova vêm as questões. Ao trocar, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
           <div className="tn-provas" role="radiogroup" aria-label="Prova">
             {porTipo.map(t=><button key={t.tipo} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo}
               onClick={()=>{if(t.tipo!==f.tipo) aplicar({...padraoDoTipo(t.tipo),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
               <strong>{tipos[t.tipo].replace(" • "," · ")}</strong>
               <small>{DESCRICAO_TIPO[t.tipo]}</small>
-              <span className="tn-prova__n tn-num">{qtd(t.n)} {questoesDe(t.n)} · {t.cadernos} {t.cadernos===1?"caderno":"cadernos"}{t.de!==t.ate?", "+t.de+" a "+t.ate:""}</span>
+              <span className="tn-prova__n tn-num">{t.de!==t.ate?t.de+" a "+t.ate:t.ate}</span>
               <Check size={16} aria-hidden="true"/>
             </button>)}
           </div>
-          {f.tipo==="externa" && <p className="tn-aviso">Nas outras provas você lê o enunciado no PDF da instituição e marca a resposta aqui. A busca usa os dados dos cadernos.</p>}
+          {f.tipo==="objetiva" && temPed && <label className="tn-caixa"><input type="checkbox" checked={!!f.simulados} onChange={e=>atualizar({simulados:e.target.checked||undefined,...(e.target.checked?{}:{provas:f.provas.filter(p=>base.some(l=>l.q.prova.id===p&&l.q.prova.tipo==="objetiva"))})})}/>
+            <span>Juntar os Ped Simulados<small>Questões autorais, com quatro alternativas, no meio das do TEP.</small></span></label>}
+          {f.tipo==="externa" && <p className="tn-aviso">Nas outras provas o enunciado não está no site: com a prova em mãos, você marca a resposta aqui. A busca usa os dados dos cadernos.</p>}
           {livres && <p className="tn-aviso">Nas discursivas você escreve a resposta e compara com o padrão. Não há correção automática.</p>}
         </>)}
 
         {bloco("assuntos","Assuntos",selecionados?selecionados+(selecionados===1?" marcado":" marcados"):"Todos os assuntos",
           selecionados?"A sessão sai só do que está marcado. Toque de novo para desmarcar.":"Sem marcar nenhum, entram todas as áreas. Marque a área inteira ou só os assuntos que quiser.",<>
           {temClassificacao
-            ?<SeletorArvore arvore={arvore} marcados={f.temas} porArea={contagem.porArea} porAssunto={contagem.porAssunto} aoMudar={temas=>atualizar({temas})}/>
+            ?<SeletorArvore arvore={arvore} marcados={f.temas} porArea={contagem.porArea} porAssunto={contagem.porAssunto} contas={semAssunto} aoMudar={temas=>atualizar({temas})}/>
             :<p className="tn-aviso">Estas questões ainda não foram separadas por área. Use a busca no texto ou as edições, em Mais filtros.</p>}
           {f.tipo==="objetiva" && <a className="tn-incidencia" href="#/temas"><ChartNoAxesColumn size={16} aria-hidden="true"/><span>Não sabe por onde começar? <b>Veja os temas que mais caem</b></span></a>}
         </>)}
 
-        {bloco("situacao","Situação",<>{qtd(contagem.porEstado[f.estado])} {questoesDe(contagem.porEstado[f.estado])}</>,DESCRICAO_SITUACAO[f.estado],<>
+        {bloco("situacao","Situação",pessoal(f.estado)?<>{qtd(contagem.porEstado[f.estado])} {questoesDe(contagem.porEstado[f.estado])}</>:null,DESCRICAO_SITUACAO[f.estado],<>
           <div className="tn-pilulas" role="group" aria-label="Situação da questão">
             {situacoes.map(k=><button key={k} type="button" className="tn-pilula" aria-pressed={f.estado===k}
               disabled={k!=="todas"&&k!==f.estado&&!contagem.porEstado[k]} onClick={()=>atualizar({estado:k})}>
-              {estados[k]}<span className="tn-num">{qtd(contagem.porEstado[k])}</span>
+              {estados[k]}{pessoal(k) && <span className="tn-num">{qtd(contagem.porEstado[k])}</span>}
             </button>)}
           </div>
           <label className={"tn-caixa"+(temComentario?"":" tn-caixa--parada")}><input type="checkbox" checked={!!f.comentario} disabled={!temComentario&&!f.comentario} onChange={e=>atualizar({comentario:e.target.checked})}/>
-            <span>Só questões com comentário<small>{temComentario?qtd(contagem.comentadas)+" "+questoesDe(contagem.comentadas)+" com os outros filtros":"Ainda não há questões comentadas nesta prova."}</small></span></label>
+            <span>Só questões com comentário{!temComentario && <small>Ainda não há questões comentadas nesta prova.</small>}</span></label>
           {(f.estado==="favoritas"||f.estado==="revisarHoje"||f.estado==="erradas") && <p className="tn-nota">
             {f.estado==="favoritas" && <a href="#/favoritas">Ver a lista das favoritas</a>}
             {f.estado==="revisarHoje" && <a href="#/revisao">Ajustar o ritmo da revisão</a>}
@@ -407,13 +458,13 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
         {bloco("mais","Mais filtros",nMais?nMais+(nMais===1?" ativo":" ativos"):"Nenhum ativo","Opcional. Edição, opções, ordem das questões e busca no texto.",<>
           <div className="tn-grupo">
-            <span className="tn-grupo__rotulo" id="tn-edicoes">{f.tipo==="externa"?"Caderno":"Edição"}</span>
-            <div className={"tn-pilulas"+(f.tipo==="externa"?" tn-pilulas--longas":"")} role="group" aria-labelledby="tn-edicoes">
+            <span className="tn-grupo__rotulo" id="tn-edicoes">{porNome?"Caderno":"Edição"}</span>
+            <div className={"tn-pilulas"+(porNome?" tn-pilulas--longas":"")} role="group" aria-labelledby="tn-edicoes">
               <button type="button" className="tn-pilula" aria-pressed={!f.provas.length} onClick={()=>atualizar({provas:[]})}>Todas</button>
               {provas.map(p=>{
                 const marcada=f.provas.includes(p.id), n=contagem.porProva.get(p.id)??0;
                 return <button key={p.id} type="button" className="tn-pilula" aria-pressed={marcada} disabled={!marcada&&!n}
-                  onClick={()=>atualizar({provas:alternar(f.provas,p.id)})}>{f.tipo==="externa"?p.nome:p.ano}<span className="tn-num">{qtd(n)}</span></button>;
+                  onClick={()=>atualizar({provas:alternar(f.provas,p.id)})}>{porNome||p.tipo==="simulado"?p.nome:p.ano}{semEdicao && <span className="tn-num">{qtd(n)}</span>}</button>;
               })}
             </div>
           </div>
@@ -424,6 +475,8 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
                 <span>Só questões com gabarito{f.tipo==="objetiva" && <small>Desmarque para incluir as edições de 2021, 2023 e 2024 que ainda estão sem nota.</small>}</span></label>}
               <label className={"tn-caixa"+(temImagem?"":" tn-caixa--parada")}><input type="checkbox" checked={f.imagem} disabled={!temImagem&&!f.imagem} onChange={e=>atualizar({imagem:e.target.checked})}/>
                 <span>Só questões com imagem no enunciado{!temImagem && <small>Nenhuma questão desta prova tem imagem.</small>}</span></label>
+              <label className="tn-caixa"><input type="checkbox" checked={!prefs.etiquetas} onChange={()=>alternarPreferencia("etiquetas")}/>
+                <span>Esconder área e assunto durante o treino<small>O tema às vezes entrega a resposta. Vale para todas as sessões, e dá para mudar em Preferências.</small></span></label>
             </div>
           </div>
           <div className="tn-grupo">
@@ -466,9 +519,11 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           <span className="tn-area" style={{"--cor":corDaArea(diaria.tema)} as React.CSSProperties}><i aria-hidden="true"/>{diaria.tema}</span>
         </header>
         <p className="tn-dia__texto">{diaria.enunciado}</p>
+        {feitaHoje && <p className="tn-dia__feita" data-certa={feitaHoje.certa??undefined} role="status">{feitaHoje.certa?<><Check size={16} aria-hidden="true"/> Você acertou a de hoje.</>:feitaHoje.certa===false?<><X size={16} aria-hidden="true"/> Hoje não foi. Amanhã tem outra.</>:"Você já respondeu a de hoje."}</p>}
         <div className="tn-dia__pe">
           <small>{diaria.prova.nome} · nº {diaria.numero} · a mesma para todo mundo hoje</small>
-          <button type="button" className="tn-botao" onClick={()=>iniciar([diaria.id],"treino")}>Responder <ArrowRight size={16} aria-hidden="true"/></button>
+          {feitaHoje?<a className="tn-botao tn-botao--contorno" href={"#/questao/"+encodeURIComponent(diaria.id)}>Ver o comentário <ArrowRight size={16} aria-hidden="true"/></a>
+            :<a className="tn-botao" href={"#/questao/"+encodeURIComponent(diaria.id)}>Responder <ArrowRight size={16} aria-hidden="true"/></a>}
         </div>
       </section>}
       <section className="tn-cartao tn-recentes" aria-labelledby="tn-recentes-titulo">
@@ -493,8 +548,8 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
     <div className="tn-barra" role="region" aria-label="Começar a sessão">
       <button type="button" className="tn-barra__resumo" onClick={()=>abrirGaveta(true)} aria-haspopup="dialog"
-        aria-label={(total===0?"Nenhuma questão":quantidade+" "+questoesDe(quantidade))+", modo "+(simulado?"Simulado":"Treino")+". Ajustar quantas questões e o modo"}>
-        <strong>{total===0?"Nenhuma questão":<><span className="tn-num">{qtd(quantidade)}</span> {questoesDe(quantidade)}</>} <SlidersHorizontal size={14} aria-hidden="true"/></strong>
+        aria-label={(total===0?"Nenhuma questão":tudo?"Todas as questões":quantidade+" "+questoesDe(quantidade))+", modo "+(simulado?"Simulado":"Treino")+". Ajustar quantas questões e o modo"}>
+        <strong>{total===0?"Nenhuma questão":tudo?"Todas":<><span className="tn-num">{qtd(quantidade)}</span> {questoesDe(quantidade)}</>} <SlidersHorizontal size={14} aria-hidden="true"/></strong>
         <span>{simulado?"Simulado":"Treino"} · ajustar</span>
       </button>
       {botaoComecar("tn-barra__comecar")}

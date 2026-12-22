@@ -20,6 +20,7 @@ import { GraficoColunas, Medidor } from "./graficos";
 import { Evolucao } from "./Evolucao";
 import { Assuntos, type Resumo } from "./Assuntos";
 import { ErrosComCerteza, ResumosIndicados, Retencao, type ResumoIndicado } from "./Retencao";
+import { lerVistos, marcarVistos } from "./vistos";
 import { Calendario } from "./Calendario";
 import cenaDia from "../../arte/casa/desempenho-mesa-dia.webp";
 import cenaNoite from "../../arte/casa/desempenho-mesa-noite.webp";
@@ -86,6 +87,8 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const linhas = useMemo(() => linhasAssuntos(questoes, todos, eventos, agora), [questoes, todos, eventos, agora]);
   const retencao = useMemo(() => contarRetencao(historico), [historico]);
   const certeza = useMemo(() => errosComCerteza(historico), [historico]);
+  const [vistos, verCerteza] = useState(lerVistos);
+  const novasDeCerteza = certeza.filter((id) => (historico.get(id)?.at(-1)?.em ?? 0) > (vistos[id] ?? 0)).length;
   const pendentes = useMemo(() => errosPendentes(historico), [historico]);
   const duvidas = useMemo(() => incertas(historico), [historico]);
   const porConfianca = useMemo(() => acertoPorConfianca(eventos), [eventos]);
@@ -253,7 +256,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         <Secao id="erros" rotulo="Erros e retenção" Icone={Target} titulo="O que eu realmente fixei?" texto="Cada questão que você errou, do erro novo até a consolidada, e o que ler antes de refazer.">
           <Retencao conta={retencao.conta} erradas={retencao.erradas} onRevisar={(estado: EstadoRetencao) => comecar(retencao.ids[estado])} />
           <ResumosIndicados lista={indicados} />
-          {temConfianca && <ErrosComCerteza ids={certeza} porConfianca={porConfianca} onRevisar={() => comecar(certeza)} />}
+          {temConfianca && <ErrosComCerteza ids={certeza} novas={novasDeCerteza} onVistos={() => verCerteza(marcarVistos(historico, certeza))} porConfianca={porConfianca} onRevisar={() => comecar(certeza)} />}
         </Secao>
 
         <Secao id="calendario" rotulo="Calendário" Icone={CalendarDays} titulo="Quanto e quando eu estudei?" texto="Cada quadrado é um dia. Toque num dia para ver o que você estudou.">
@@ -345,7 +348,7 @@ function Numeros({ d }: { d: D }) {
         <div className="ds-numero"><dt>Acerto na 1ª tentativa</dt><dd>{primeira === null ? "–" : `${primeira}%`}</dd><small>{plural(d.primeiras.total, "questão corrigida", "questões corrigidas")} pela primeira vez</small></div>
         <div className="ds-numero"><dt>Acerto nas revisões</dt><dd>{revisao === null ? "–" : `${revisao}%`}</dd><small>{revisao !== null && primeira !== null ? `${revisao >= primeira ? "+" : "−"}${Math.abs(revisao - primeira)} pontos sobre a 1ª vez` : `${plural(d.repetidas.total, "resposta repetida", "respostas repetidas")}`}</small></div>
         <div className="ds-numero"><dt>Erros recuperados</dt><dd>{d.comErro ? `${pctDe(d.recuperadas, d.comErro)}%` : "–"}</dd><small>{d.comErro ? `${n(d.recuperadas)} de ${plural(d.comErro, "questão errada", "questões erradas")} já acertadas depois` : "nenhum erro registrado"}</small></div>
-        <div className="ds-numero"><dt>Acervo visto</dt><dd>{visto}%</dd><small>{n(d.vistas)} de {n(d.acervo)} questões</small><Medidor valor={visto} fina /></div>
+        <div className="ds-numero"><dt>Acervo visto</dt><dd>{visto}%</dd><small>{plural(d.vistas, "questão vista", "questões vistas")}</small><Medidor valor={visto} fina /></div>
         {ativo?.total > 0 && <div className="ds-numero"><dt>Dia que mais estuda</dt><dd>{DIAS[ativo.i]}</dd><small>{pctDe(ativo.total, d.total)}% das suas respostas corrigidas</small></div>}
         {melhor && <div className="ds-numero"><dt>Dia de melhor acerto</dt><dd>{DIAS[melhor.i]}</dd><small>{pctDe(melhor.certas, melhor.total)}% de acerto em {n(melhor.total)} respostas</small></div>}
       </dl>

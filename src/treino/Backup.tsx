@@ -23,7 +23,8 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
        !["treino","simulado"].includes(t.modo) || (t.confianca!==undefined && !["seguro","chute","duvida"].includes(t.confianca))) throw Error();
     const q=mapa.get(t.id)!;
     if(q.prova.tipo!=="discursiva" && !(q.letras??"ABCDE".slice(0,q.alternativas?.length)).split("").includes(t.resposta)) throw Error();
-    return {id:t.id,modo:t.modo,resposta:t.resposta,certa:pontuar(q,t.resposta),segundos:t.segundos,data:t.data,confianca:t.confianca};
+    return {id:t.id,modo:t.modo,resposta:t.resposta,// Na discursiva a nota é a autoavaliação: vem da cópia. Nas outras, é recalculada pelo gabarito.
+      certa:q.prova.tipo==="discursiva"&&typeof t.certa==="boolean"?t.certa:pontuar(q,t.resposta),segundos:t.segundos,data:t.data,confianca:t.confianca};
   });
   return {historico,notas:b.notas,favoritas:b.favoritas};
 }

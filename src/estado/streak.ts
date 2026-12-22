@@ -88,8 +88,8 @@ export function proximoMarco(atual: number): number | null {
  */
 const FRASES_SEQUENCIA = [
   'respondendo questões',
-  'resolvendo questões de ortopedia',
-  'treinando com questões do banco',
+  'resolvendo questões de pediatria',
+  'treinando com questões do TEP',
   'mantendo as questões em dia',
   'encarando questões de prova',
 ]

@@ -13,7 +13,9 @@ import { chaveDoDia, diaDaSemana, inicioDaChave, somarDias } from "../../util/di
 
 export type Confianca = "seguro" | "duvida" | "chute";
 export interface Evento {
-  id: string; em: number; correta: boolean | null; confianca: Confianca | null;
+  id: string; em: number; correta: boolean | null;
+  /** No treino, sem marcar vale certeza (como no Orto). No simulado ninguém pergunta: fica nulo. */
+  confianca: Confianca | null;
   /** Primeira resposta da questão em todo o histórico. */
   primeira: boolean;
   tema: string; assunto: string; prova: string; segundos: number; modo: Modo;
@@ -30,6 +32,9 @@ export const META_TEMA = 0.8;
 export const SEM_TEMA = "Sem classificação";
 
 /** Todas as respostas (em ordem de data) com tema, assunto e a marca de primeira vez. */
+/** Sem marcar, no treino, vale certeza (como no Orto). No simulado a confiança não é perguntada. */
+export const confiancaDa = (t: Pick<Tentativa, "confianca" | "modo">): Confianca | null => t.confianca ?? (t.modo === "treino" ? "seguro" : null);
+
 export function eventosDe(tentativas: Tentativa[], questoes: Map<string, Questao>): Evento[] {
   const vistos = new Set<string>();
   const lista: Evento[] = [];
@@ -37,7 +42,7 @@ export function eventosDe(tentativas: Tentativa[], questoes: Map<string, Questao
     const q = questoes.get(t.id);
     if (!q) continue;
     lista.push({
-      id: t.id, em: t.data, correta: t.certa, confianca: t.confianca ?? null, primeira: !vistos.has(t.id),
+      id: t.id, em: t.data, correta: t.certa, confianca: confiancaDa(t), primeira: !vistos.has(t.id),
       tema: q.tema || SEM_TEMA, assunto: q.subtema || "Sem subtema", prova: q.prova.id,
       segundos: Number.isFinite(t.segundos) ? Math.max(0, t.segundos) : 0, modo: t.modo,
     });

@@ -15,7 +15,7 @@ export type Referencia=string|{livro:string;edicao?:string;capitulo?:string;pagi
  * Os campos opcionais só existem nos resumos do padrão novo (scripts/resumos/publicar.mjs): assuntos do banco,
  * questões explicadas, a seção em que cada uma aparece e as referências de livro.
  */
-export type Resumo={id:string;titulo:string;area:string;texto:string;subtemas?:string[];questoes?:string[];
+export type Resumo={versao?:"compacto";aprofundamento?:Resumo;id:string;titulo:string;area:string;texto:string;subtemas?:string[];questoes?:string[];
   ligacoes?:{secao:string;questoes:string[]}[];referencias?:Referencia[];geradoEm?:string;conferido?:boolean};
 export type Secao={id:string;titulo:string;nivel:number};
 /** `antigo`: resumo curto da primeira leva, ainda não reescrito no padrão novo. Vai para o fim das fileiras. */
@@ -104,6 +104,12 @@ export function questoesDoResumo(l:Ligacoes|null,livro:{titulo:string;subtemas?:
   return [...new Set([...[...chaves].flatMap(k=>l.porResumo.get(k)??[]),...(livro.questoes??[]).filter(q=>l.classe.has(q))])];
 }
 
+export function separarQuestoes(ids:string[]){
+  const provas:string[]=[],simulados:string[]=[];
+  for(const id of ids) (id.startsWith("ped-simulado-")?simulados:provas).push(id);
+  return {provas,simulados};
+}
+
 /** Abre uma sessão de treino com as questões do tema, no mesmo formato de rodada que o Treinar grava. */
 export async function praticar(ids:string[],titulo:string){
   const vigente=vigiarConta();
@@ -124,10 +130,12 @@ export const lerLeituras=()=>{const l=ler<Record<string,Leitura>>(CH+"leituras",
  * A leitura de um resumo. Quem já usava o site antes do progresso existir não perde nada: o bloco guardado
  * em ped:leitor:v1:<id>:pos e a lista de lidos viram o estado inicial.
  */
+export const idDeLeitura=(livro:Livro)=>livro.versao==="compacto"?livro.id+"-compacto":livro.id;
 export function leituraDe(livro:Livro,leituras:Record<string,Leitura>,lidos:string[]):Leitura|undefined{
-  const l=leituras[livro.id],lido=lidos.includes(livro.id);
+  const id=idDeLeitura(livro);
+  const l=leituras[id],lido=lidos.includes(id);
   if(l)return lido&&!l.concluidoEm?{...l,concluidoEm:l.em||1}:!lido&&l.concluidoEm?{...l,concluidoEm:undefined}:l;
-  const pos=ler<string>(chaveMarcas(livro.id)+":pos","");
+  const pos=ler<string>(chaveMarcas(id)+":pos","");
   const i=livro.blocos.findIndex(b=>b.id===pos);
   if(lido)return {bloco:i>0?pos:"",fracao:0,progresso:100,em:1,concluidoEm:1};
   if(i>0)return {bloco:pos,fracao:0,progresso:Math.max(1,Math.round(i/livro.blocos.length*100)),em:1};
@@ -177,3 +185,9 @@ export function usarGuardado<T>(nome:string,padrao:T){
 
 export const semMovimento=()=>typeof matchMedia!=="undefined"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const urlResumo=(id:string,bloco?:string)=>"#/resumos/"+encodeURIComponent(id)+(bloco?"?bloco="+encodeURIComponent(bloco):"");
+
+export function aprofundar(livro:Livro){
+  if(!livro.aprofundamento)return;
+  return {...montar([livro.aprofundamento])[0],volume:livro.volume};
+}
+export const urlLongo=(id:string,bloco?:string)=>urlResumo(id)+"?aprofundar=1"+(bloco?"&bloco="+encodeURIComponent(bloco):"");

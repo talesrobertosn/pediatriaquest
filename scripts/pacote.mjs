@@ -1,13 +1,24 @@
+import {figurasDoComentario} from "./comentarios/publicacao.mjs";
 import {readFileSync,readdirSync,writeFileSync} from "node:fs";
+import {caminhoFigura} from "./resumos/blocos.mjs";
 import {createHash} from "node:crypto";
 
 // Incluir só o aplicativo estático e os dados públicos usados pelas páginas de estudo.
 const listar=(pasta,ext)=>readdirSync("dist/"+pasta).filter(nome=>ext.test(nome)).sort().map(n=>pasta+"/"+n);
+// Só as figuras citadas no que foi publicado. A mesma imagem pode ser reutilizada.
+const comentarios=listar("provas/comentarios",/\.json$/);
+const ler=nome=>JSON.parse(readFileSync("dist/"+nome,"utf8"));
+const figuras=new Set();
+for(const arquivo of comentarios) for(const c of Object.values(ler(arquivo)))
+  for(const {arquivo} of figurasDoComentario(c)) if(arquivo.startsWith("figuras/") && caminhoFigura(arquivo.slice(8))) figuras.add(arquivo);
+for(const livro of ler("biblioteca-tep.json"))
+  for(const m of livro.texto.matchAll(/^!figura\s+\S+\s+imagem=(\S+)/gm))
+    if(caminhoFigura(m[1])) figuras.add("figuras/"+m[1]);
 const nomes=[
   "index.html","treino.json","biblioteca-tep.json","provas/catalogo.json","provas/temas.json",
   "gigi.png","gigi-q-16.png","gigi-q-32.png","gigi-q-48.png",
   ...listar("assets",/\.(js|css|webp|woff2)$/),
-  ...listar("provas/comentarios",/\.json$/),
+  ...comentarios,...[...figuras].sort(),
   ...listar("provas/figuras",/\.png$/)
 ];
 const arquivos=nomes.map(nome=>{

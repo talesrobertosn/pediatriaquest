@@ -1,0 +1,28 @@
+/* O cartão do fim da sessão (estrutura do Orto, estilos/componentes/FimSessao.css; cores do Ped). */
+.ped-fim{width:min(94vw,30rem);max-height:calc(100dvh - 2rem);padding:0 0 22px;border:2px solid #3b2a3a;border-radius:24px;background:var(--ped-cartao);color:var(--ped-texto);text-align:center;overflow:auto}
+.ped-fim::backdrop{background:#191329ac}
+.ped-fim[open]{animation:ped-fim-entra .28s cubic-bezier(.2,.9,.3,1.1)}
+.ped-fim button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid var(--ped-marca-forte);border-radius:14px;background:var(--ped-cartao);color:var(--ped-marca-forte);font:600 .97rem var(--fonte-texto);cursor:pointer}
+.ped-fim button.ped-principal{min-height:54px;border:2px solid #3b2a3a;background:var(--ped-marca);color:var(--ped-sobre-marca);box-shadow:0 3px #3b2a3a}
+.ped-fim button:focus-visible{outline:3px solid var(--ped-sol);outline-offset:3px}
+.ped-fim svg{width:18px;height:18px}
+.ped-fim .ped-fim__fechar{position:absolute;top:12px;right:12px;width:44px;min-height:44px;padding:0;border-color:var(--ped-traco);color:var(--ped-texto-2)}
+.ped-fim__mesa{display:grid;justify-items:center;padding:18px 20px;background:var(--ped-marca-veu);border-bottom:1px solid var(--ped-traco)}
+.ped-fim__folha{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:min(100%,22rem);margin:0;padding:14px;border:1px solid var(--ped-traco);border-radius:14px;background:var(--ped-cartao);list-style:none}
+.ped-fim__folha li{width:14px;height:14px;border-radius:5px;background:var(--ped-traco)}
+.ped-fim__folha li[data-situacao=certa],.ped-fim__folha[data-neutra=true] li:not([data-situacao=pulada]){background:var(--ped-marca)}
+.ped-fim__folha:not([data-neutra=true]) li[data-situacao=errada]{background:var(--ped-erro)}
+.ped-fim__folha[data-compacta=true]{gap:2px}.ped-fim__folha[data-compacta=true] li{width:5px;height:18px;border-radius:2px}
+.ped-fim .ped-fim__rotulo{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;color:var(--ped-marca-forte);font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ped-fim h2{margin:4px 22px 0;font-size:1.7rem;line-height:1.15;text-wrap:balance}
+.ped-fim dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:16px 22px;border-block:1px solid var(--ped-traco)}
+.ped-fim dl div{display:flex;flex-direction:column-reverse;gap:2px;padding:11px 4px}
+.ped-fim dl div+div{border-left:1px solid var(--ped-traco)}
+.ped-fim dt{font-size:.78rem;font-weight:600;color:var(--ped-texto-2)}
+.ped-fim dd{margin:0;font:700 1.35rem/1 var(--fonte-titulo);white-space:nowrap}
+.ped-fim p{margin:4px 26px;max-width:none}
+.ped-fim__acoes{display:grid;gap:11px;margin:18px 22px 12px}
+.ped-fim small{color:var(--ped-texto-2)}
+@media(hover:none){.ped-fim small{display:none}}
+@keyframes ped-fim-entra{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.ped-fim[open]{animation:none}}

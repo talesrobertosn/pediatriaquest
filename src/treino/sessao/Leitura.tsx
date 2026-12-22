@@ -75,7 +75,7 @@ export function FigurasDaQuestao({q}:{q:Questao}) {
 export type Grifo = [number,number];
 export function Enunciado({texto, grifos, salvar}: {texto:string; grifos:Grifo[]; salvar:(v:Grifo[])=>void}) {
   const corpo = useRef<HTMLDivElement>(null);
-  const [trecho, selecionar] = useState<Grifo>();
+  const [trecho, selecionar] = useState<{grifo:Grifo;x:number;y:number}>();
   useEffect(() => {
     function ler() {
       const sel = window.getSelection();
@@ -88,7 +88,9 @@ export function Enunciado({texto, grifos, salvar}: {texto:string; grifos:Grifo[]
       antes.selectNodeContents(corpo.current);
       antes.setEnd(parte.startContainer, parte.startOffset);
       const ini = antes.toString().length;
-      selecionar([ini, ini + parte.toString().length]);
+      const area = parte.getBoundingClientRect(), base = corpo.current.getBoundingClientRect();
+      const x = Math.min(Math.max(area.left+area.width/2-base.left,60),Math.max(60,base.width-60));
+      selecionar({grifo:[ini, ini + parte.toString().length], x, y:area.bottom-base.top+8});
     }
     document.addEventListener("selectionchange", ler);
     return () => document.removeEventListener("selectionchange", ler);
@@ -102,15 +104,15 @@ export function Enunciado({texto, grifos, salvar}: {texto:string; grifos:Grifo[]
   }
   segmentos.push(texto.slice(pos));
   return <>
-    <div className="ped-enunciado" ref={corpo}>{segmentos}</div>
-    <div className="ped-linha ped-grifo">
-      {trecho ? <button onMouseDown={e=>e.preventDefault()} onClick={()=>{
-        const [ini,fim] = trecho;
-        salvar([...grifos.filter(([a,b])=> b<=ini || a>=fim),trecho]);
+    <div className="ped-enunciado-area">
+      <div className="ped-enunciado" ref={corpo}>{segmentos}</div>
+      {trecho && <button className="ped-grifar" style={{left:trecho.x,top:trecho.y}} onMouseDown={e=>e.preventDefault()} onClick={()=>{
+        const [ini,fim] = trecho.grifo;
+        salvar([...grifos.filter(([a,b])=> b<=ini || a>=fim),trecho.grifo]);
         window.getSelection()?.removeAllRanges();
         selecionar(undefined);
-      }}><Highlighter/>Grifar trecho</button> : <small>Selecione um trecho para grifar.</small>}
-      {!!grifos.length && <button onClick={() => salvar(grifos.slice(0,-1))}><RotateCcw/>Desfazer grifo</button>}
+      }}><Highlighter/>Grifar</button>}
     </div>
+    {!!grifos.length && <button className="ped-discreto" onClick={() => salvar(grifos.slice(0,-1))}><RotateCcw/>Desfazer último grifo</button>}
   </>;
 }
