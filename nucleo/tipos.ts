@@ -21,12 +21,35 @@ export interface Entrada {
   opcional?: boolean;
   ajuda?: string;
   opcoes?: Opcao[];
+  /** Quando existe, o campo só aparece (e só é cobrado) se a resposta for verdadeira. */
+  visivel?: (valores: Valores) => boolean;
 }
 
 export interface Linha {
   rotulo: string;
   valor: string;
   unidade?: string;
+}
+
+/** Item de uma seção longa do resultado, por exemplo uma droga com a dose. */
+export interface Item {
+  nome: string;
+  /** Ausente quando a dose não foi calculada; o motivo vai em alertas. */
+  valor?: string;
+  volume?: string;
+  fonte: string;
+  notas: string[];
+  alertas: string[];
+  /** Outras fontes e detalhes, em texto recolhido. */
+  outras: string[];
+}
+
+export interface Secao {
+  titulo: string;
+  texto?: string;
+  fonte?: string;
+  lista?: string[];
+  itens?: Item[];
 }
 
 export interface Resultado {
@@ -36,6 +59,10 @@ export interface Resultado {
   linhas: Linha[];
   interpretacao?: string;
   criterios?: string[];
+  /** Alertas de segurança, mostrados em destaque. */
+  alertas?: string[];
+  /** Conteúdo longo, mostrado abaixo do formulário. */
+  secoes?: Secao[];
   avisos: string[];
 }
 
@@ -55,6 +82,8 @@ export interface Ferramenta {
   entradas: Entrada[];
   metodo?: string;
   cuidado: string;
+  /** Preenchido quando a tabela não está nos livros da biblioteca. A tela avisa e dá o endereço. */
+  fonteExterna?: { texto: string; url: string };
   origem: Origem;
   /** "pendente" até a pediatra revisar contra a fonte. Só "aprovada" pode aparecer para o aluno. */
   revisao: "pendente" | "aprovada";

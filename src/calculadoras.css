@@ -43,6 +43,20 @@
 .calc-detalhe .resultado .linha{flex-wrap:wrap;gap:4px}
 .calc-detalhe .resultado .linha strong{white-space:normal;font-size:28px}
 .calc-detalhe .calc-cuidado{font-size:14px;margin-top:10px}
+.calc-detalhe .resultado .calc-alerta,.calc-alerta{background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto);border-radius:12px;padding:9px 13px;margin:8px 0;font-size:15px;font-weight:600}
+.calc-alerta a{color:inherit;overflow-wrap:anywhere}
+.calc-secoes{grid-column:1/-1;display:grid;gap:12px;margin-top:8px}
+.calc-secao{border:1px solid var(--ped-traco);border-radius:18px;background:var(--ped-cartao);padding:14px 18px;overflow-wrap:anywhere}
+.calc-secao h2{font-size:20px;margin:0 0 6px}
+.calc-secao p{margin:4px 0;max-width:75ch}
+.calc-secao ul{margin:6px 0;padding-left:20px;font-size:15px}
+.calc-item{border-top:1px dashed var(--ped-traco);padding:12px 0 6px;margin-top:10px}
+.calc-item h3{font-size:18px;margin:0}
+.calc-dose{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.calc-dose strong{font:700 24px/1.25 var(--fonte-titulo);font-variant-numeric:tabular-nums}
+.calc-dose span{font-weight:700;color:var(--ped-marca-forte)}
+.calc-secao .calc-fonte{font-size:14px;color:var(--ped-texto-2)}
+.calc-item summary{cursor:pointer;color:var(--ped-marca-forte);font-weight:600;font-size:15px;padding:10px 0}
 @media(min-width:720px){
 .calc-opcoes[data-binario=true]{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
 .calc-opcoes[data-binario=true] legend{float:left;margin:0}
