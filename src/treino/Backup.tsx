@@ -3,7 +3,7 @@ import {exportarPerfil,validarPerfil,mesclarPerfil,type BackupPerfil} from "./ba
 import {exportarEstudo,validarEstudo,mesclarEstudo} from "./backupEstudo";
 type Extras=ReturnType<typeof validarEstudo>;
 import {useState} from "react";
-import {acrescentar} from "./historico";
+import {acrescentar,versaoConta,vigiarConta} from "./historico";
 import type {Dados,Questao,Tentativa} from "./tipos";
 import {pontuar} from "./sessao/motor";
 
@@ -25,7 +25,14 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   return {historico,notas:b.notas,favoritas:b.favoritas};
 }
 
-export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean;aberto?:boolean}){
+type PropsBackup={dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean;aberto?:boolean};
+
+export function Backup(props:PropsBackup){
+  return <Arquivo key={versaoConta} {...props}/>;
+}
+
+function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
+  const [vigente]=useState(()=>vigiarConta());
   const [ritmo,verRitmo]=useState<PreviaRitmo>();
   const [preferir,usarArquivo]=useState(false);
   const [previa,conferir]=useState<Dados>();
@@ -35,6 +42,7 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
   const [mensagem,informar]=useState("");
   const [abrindo,aguardar]=useState(false);
   function baixar(){
+    if(!vigente())return;
     falha("");informar("");
     let copia:Blob;
     try{
@@ -54,6 +62,7 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
     try{
       if(file.size>8*1024*1024)throw Error();
       const texto=await file.text();
+      if(!vigente())return;
       const base=importar(texto,mapa);
       const {estudo:extra,pessoal:recebido,ritmo:plano}=JSON.parse(texto);
       if(extra!==undefined){
@@ -70,6 +79,7 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
           if(livros.some(id=>!catalogo.has(id)))throw Error();
           if(validado.ultimo)validado.ultimo.titulo=catalogo.get(validado.ultimo.id)!;
         }
+        if(!vigente())return;
         estudo(validado);
       }
       verRitmo(prepararRitmo(plano));
@@ -78,7 +88,7 @@ export function Backup({dados,mapa,salvar,aberto=false}:{dados:Dados;mapa:Map<st
     }catch{falha("Não foi possível validar esta cópia. Confira o arquivo e o limite de 8 MB.")}finally{aguardar(false)}
   }
   function unir(){
-    if(!previa)return;
+    if(!previa||!vigente())return;
     const gravou=salvar(d=>({...acrescentar({...d,historico:previa.historico},d.historico),favoritas:[...new Set([...d.favoritas,...previa.favoritas])],notas:{...previa.notas,...d.notas}}));
     if(!gravou){falha("Sem espaço para gravar o histórico. Libere espaço e tente novamente.");return}
     if(extras&&!mesclarEstudo(extras)){

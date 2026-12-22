@@ -46,6 +46,12 @@ export function unirHistorico(conta:Tentativa[],local:Tentativa[]){
   return [...unicas.values()].sort((a,b)=>a.data-b.data || a.id.localeCompare(b.id));
 }
 
+// Uma duplicata pode ocupar o lugar de outra resposta sem mudar a contagem.
+// unirHistorico já conferiu os demais campos e rejeitou divergências.
+function mesmaSequencia(itens:Tentativa[],unidos:Tentativa[]){
+  return itens.length===unidos.length && itens.every((t,i)=>t.id===unidos[i].id&&t.data===unidos[i].data);
+}
+
 // A versão impede sobrescrever uma cópia manual ou uma atualização de outra aba.
 export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()=>boolean){
   const chave=chaveDados;
@@ -58,11 +64,11 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
       throw Error("Versão incompatível");
     const local=lerDados();
     const historico=unirHistorico(remoto.historico,local.historico);
-    if(historico.length!==local.historico.length){
+    if(!mesmaSequencia(local.historico,historico)){
       if(!gravar(chave,{...local,historico}))throw Error("Sem espaço");
       window.dispatchEvent(new StorageEvent("storage",{key:chave}));
     }
-    if(historico.length===remoto.historico.length){
+    if(mesmaSequencia(remoto.historico,historico)){
       if(data)confirmarHistorico(usuario,historico);
       return;
     }
