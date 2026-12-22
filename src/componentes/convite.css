@@ -12,3 +12,14 @@
 .convite-saida { color: var(--ped-marca-forte); font-weight: 600; }
 .ped-janela .convite-acoes { justify-content: flex-start; margin-top: 18px; }
 @media (max-width: 30rem) { .convite-acoes { display: grid; width: 100%; } .convite-conta { margin: 10px auto; } }
+
+/* Pedido do nome, uma vez, para quem criou a conta sem ele. */
+.pedir-nome { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 24px; margin: 14px 0 22px; padding: 16px 20px; background: var(--ped-marca-veu); border: 1px solid var(--ped-traco); border-radius: 20px; }
+.pedir-nome > div { flex: 1 1 17rem; }
+.pedir-nome h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.pedir-nome p { margin: 0; color: var(--ped-texto-2); font-size: .92rem; line-height: 1.45; }
+.pedir-nome form { flex: 2 1 26rem; display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.pedir-nome label { flex: 1 1 9rem; min-width: 0; font-weight: 600; font-size: .9rem; }
+.pedir-nome input { display: block; box-sizing: border-box; width: 100%; min-height: 46px; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--ped-traco); border-radius: 12px; background: var(--ped-cartao); color: var(--ped-texto); font: 400 1rem var(--fonte-texto); }
+.pedir-nome .botao { min-height: 46px; }
+.pedir-nome [role=alert] { flex-basis: 100%; color: var(--ped-texto); font-weight: 600; }

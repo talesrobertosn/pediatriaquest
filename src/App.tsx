@@ -10,6 +10,7 @@ const estudo = ["treinar","sessao","cronograma","minha-pagina","conquistas","des
 // Ver questões e abrir sessões, só com conta. A questão avulsa (#/questao/ID) abre para ler; responder pede a conta.
 const soComConta = ["treinar","sessao","favoritas","erros","revisao"];
 import { ExigeConta } from "./componentes/ConviteConta";
+import { PedirNome } from "./componentes/PedirNome";
 import { Passeio } from "./componentes/Passeio";
 import { Cabecalho } from "./componentes/Cabecalho";
 import { BarraCelular } from "./componentes/BarraCelular";
@@ -55,6 +56,7 @@ export const App = () => {
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+        {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
         <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
       </main>
       {rota[0]!=="admin" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
