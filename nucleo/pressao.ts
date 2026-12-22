@@ -30,14 +30,25 @@ function classificar(idade: number, sistolica: number, diastolica: number,
   return atingiu(elevada) ? categorias.elevated : categorias.normal;
 }
 
-export function referenciaPa(sexo: keyof typeof tabelas, idade: number, estatura: number) {
+export function percentilEstatura(sexo: keyof typeof tabelas, idade: number, estatura: number) {
   const tabela = tabelas[sexo];
   const lms = lookupLms(idade < 24 ? tabela.comprimento : tabela.estatura, idade);
   if (!lms) return null;
   // Mesma transformação LMS de height.ts, sem arredondamento ou extrapolação da OMS.
   const { L, M, S } = lms;
   const z = Math.abs(L) < 1e-10 ? Math.log(estatura / M) / S : ((estatura / M) ** L - 1) / (L * S);
-  return lookupGaussianWithHeight(tabela.pressao, idade, 100 * pnorm(z));
+  return 100 * pnorm(z);
+}
+
+// A tabela da AAP tem colunas de percentil de estatura e vale a mais próxima. Para desenhar a curva por idade
+// mantém-se o percentil da criança, não a estatura em cm, que faria a linha pular de coluna em coluna.
+export function referenciaPorPercentil(sexo: keyof typeof tabelas, idade: number, percentil: number) {
+  return lookupGaussianWithHeight(tabelas[sexo].pressao, idade, percentil);
+}
+
+export function referenciaPa(sexo: keyof typeof tabelas, idade: number, estatura: number) {
+  const percentil = percentilEstatura(sexo, idade, estatura);
+  return percentil === null ? null : referenciaPorPercentil(sexo, idade, percentil);
 }
 
 export function percentisPa(ref: ReturnType<typeof lookupGaussianWithHeight>, p: number) {

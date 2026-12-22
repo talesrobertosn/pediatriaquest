@@ -9,6 +9,8 @@
 .ci-linha{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ci-barra,.ci-painel{padding:18px;background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:20px;min-width:0;display:grid;gap:12px;align-content:start;grid-template-columns:minmax(0,1fr)}
 .ci-barra{position:sticky;top:65px;z-index:3;gap:6px;padding:8px 14px;box-shadow:0 5px 12px #3b2a3a12;max-height:55dvh;overflow:auto}
+/* Aberta, a barra rola com a página; só recolhida ela acompanha a leitura. */
+@media (min-width:901px){.ci-barra:not(:has(.ci-form[data-recolhida=true])){position:static;max-height:none}}
 .ci-barra>.ci-linha:first-child{justify-content:space-between;font-size:14px;font-weight:700;color:var(--ped-marca-forte)}
 .ci-barra>.ci-linha button{border:0;padding-inline:6px;align-items:center}
 .ci-dados,.ci-par,.ci-grade{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}

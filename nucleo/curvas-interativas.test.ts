@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { crescimento } from "./crescimento";
-import { cortesPa, pressao, referenciaPa } from "./pressao";
+import { cortesPa, percentilEstatura, percentisPa, pressao, referenciaPa, referenciaPorPercentil } from "./pressao";
 import { avaliar, entreDatas, idade, ler, linhasOms, mediaPa, vazio } from "../src/calculadoras/modelo";
 import { computeZScore } from "../terceiros/pedi-growth/src/calculator";
 import { referencia } from "../src/calculadoras/modelo";
@@ -55,5 +55,14 @@ describe("Curvas interativas",()=>{
         expect(r.interpretacao).toBe(["PA Elevada","HAS Estágio 1","HAS Estágio 2"][i]);
       });
     }
+  });
+});
+
+describe("curva da pressão por idade",()=>{
+  it("segue o percentil de estatura, passa pelos cortes da criança e não faz dente de serra",()=>{
+    const canal=percentilEstatura("masculino",96,128)!;
+    expect(percentisPa(referenciaPorPercentil("masculino",96,canal),.95)).toEqual(percentisPa(referenciaPa("masculino",96,128)!,.95));
+    const p95=Array.from({length:193},(_,i)=>percentisPa(referenciaPorPercentil("masculino",12+i,canal),.95)[0]);
+    for(let i=1;i<p95.length;i++) expect(p95[i]).toBeGreaterThanOrEqual(p95[i-1]-.01);
   });
 });

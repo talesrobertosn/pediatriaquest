@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cortesPa, percentisPa, referenciaPa } from "../../nucleo/pressao";
+import { cortesPa, percentilEstatura, percentisPa, referenciaPa, referenciaPorPercentil } from "../../nucleo/pressao";
 import { numero } from "../../nucleo/tipos";
 import { normalCdf } from "../../terceiros/pedi-growth/src/calculator";
 import { BarraPaciente, CampoNumero, Regua, type Dados } from "./Base";
@@ -108,6 +108,7 @@ function Pressao({sexo,medida,pares,mudar}:Painel) {
   const ref=sexo&&meses>=12&&meses<=204&&Number.isFinite(altura)&&altura>0?referenciaPa(sexo,meses,altura):null;
   const r=sexo?mediaPa(sexo,medida,pares):undefined;
   const cortes=ref?cortesPa(meses,ref):[];
+  const canal=ref&&sexo?percentilEstatura(sexo,meses,altura)!:50;
   const indice=cortes.reduce((n,c,i)=>r?.valores?.some((v,j)=>v>=c[j])?i+1:n,0);
   return <>
     <div className="ci-grade">
@@ -145,11 +146,11 @@ function Pressao({sexo,medida,pares,mudar}:Painel) {
       </section>
     </div>
     {ref&&sexo?<div className="ci-grade ci-dupla">{componentes.map((nome,i)=><section className="ci-painel" key={nome}>
-      <Grafico titulo={nome+" · "+numero(altura)+" cm"} unidade="mmHg" eixo="meses" min={12} max={204} foco={meses}
+      <Grafico titulo={nome+" · estatura no percentil "+numero(canal,0)} unidade="mmHg" eixo="meses" min={12} max={204} foco={meses}
         pontos={r?.valores?[{x:meses,y:r.valores[i]}]:[]} legendas={["P50","P90","P95"]}
         ler={x=>{
-          const base=referenciaPa(sexo,x,altura);
-          return base?[0.5,0.9,0.95].map(p=>percentisPa(base,p)[i]):[];
+          const base=referenciaPorPercentil(sexo,x,canal);
+          return [0.5,0.9,0.95].map(p=>percentisPa(base,p)[i]);
         }}/>
     </section>)}</div>:<p>Informe sexo, idade de 12 a 204 meses e estatura para abrir os gráficos.</p>}
   </>;

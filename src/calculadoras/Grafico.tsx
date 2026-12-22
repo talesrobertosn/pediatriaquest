@@ -24,7 +24,9 @@ export function Grafico({titulo,eixo,unidade,min,max,foco,pontos,legendas,ler,ex
   const svg=useRef<SVGSVGElement>(null);
   const [largura,ajustar]=useState(620);
   const [tabela,mostrar]=useState(false);
-  const [zoom,ampliar]=useState(false);
+  const [escolha,ampliar]=useState<boolean>();
+  // Com medidas na série, a curva de crescimento já abre enquadrada nelas.
+  const zoom=escolha??(eixo==="meses"&&legendas.length>3&&pontos.length>0);
   const [cursor,mover]=useState<number>();
   useLayoutEffect(()=>mover(undefined),[foco]);
   useLayoutEffect(()=>{
@@ -35,9 +37,11 @@ export function Grafico({titulo,eixo,unidade,min,max,foco,pontos,legendas,ler,ex
   const limitar=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x));
   const centro=Number.isFinite(foco)?limitar(foco,min,max):min;
   const passo=eixo==="cm"?0.1:1;
-  const intervalo=zoom?Math.min(max-min,eixo==="cm"?20:24):max-min;
-  const inicio=limitar(Math.round(centro-intervalo/2),min,max-intervalo), fim=inicio+intervalo;
-  const atual=limitar(cursor??centro,inicio,fim);
+  const alvos=[...pontos.map(p=>p.x),...(Number.isFinite(foco)||!pontos.length?[centro]:[])];
+  const menor=Math.min(...alvos), maior=Math.max(...alvos);
+  const intervalo=zoom?Math.min(max-min,Math.max(eixo==="cm"?20:24,Math.ceil(maior-menor)+6)):max-min;
+  const inicio=limitar(Math.round((menor+maior)/2-intervalo/2),min,max-intervalo), fim=inicio+intervalo;
+  const atual=limitar(cursor??(Number.isFinite(foco)||!pontos.length?centro:maior),inicio,fim);
   const visiveis=pontos.filter(p=>p.x>=inicio&&p.x<=fim);
   const amostras=Array.from({length:Math.ceil(intervalo/passo)+1},(_,i)=>Math.min(fim,inicio+i*passo));
   for (const x of [centro,...visiveis.map(p=>p.x)]) {
