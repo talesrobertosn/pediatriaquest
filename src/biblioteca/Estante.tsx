@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
 import {Check,ChevronLeft,ChevronRight,List,Star} from "lucide-react";
-import {AREAS,NOME_ESTADO,estadoDe,parouEm,pctDe,semMovimento,urlResumo,type Leitura,type Livro} from "./dados";
+import {AREAS,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,urlResumo,type Leitura,type Livro} from "./dados";
 
 /**
  * A estante da Biblioteca, na linguagem do catálogo do Orto Questões: fileiras que deslizam para o lado e cartões em
@@ -38,8 +38,8 @@ export type PropsCatalogo={
 export function Catalogo({livros,filtrados,ativos,area,busca,leituraDe,favoritos,questoes,erros,aoArea,aoLimpar,aoLista,aoAbrir}:PropsCatalogo){
   const continuar=useMemo(()=>livros.map(l=>({l,r:leituraDe(l)})).filter(x=>estadoDe(x.r)==="andamento")
     .sort((a,b)=>b.r!.em-a.r!.em).slice(0,12),[livros,leituraDe]);
-  const cobrados=useMemo(()=>livros.filter(l=>questoes(l)>0).sort((a,b)=>questoes(b)-questoes(a)).slice(0,MAX_FILEIRA),[livros,questoes]);
-  const areas=useMemo(()=>Object.keys(AREAS).map(nome=>({nome,itens:livros.filter(l=>l.area===nome)})).filter(a=>a.itens.length),[livros]);
+  const cobrados=useMemo(()=>novosPrimeiro(livros.filter(l=>questoes(l)>0).sort((a,b)=>questoes(b)-questoes(a))).slice(0,MAX_FILEIRA),[livros,questoes]);
+  const areas=useMemo(()=>Object.keys(AREAS).map(nome=>({nome,itens:novosPrimeiro(livros.filter(l=>l.area===nome))})).filter(a=>a.itens.length),[livros]);
   const cartao=(l:Livro,extra?:string)=><CartaoResumo key={l.id} livro={l} leitura={leituraDe(l)} favorito={favoritos.includes(l.id)} questoes={questoes(l)} extra={extra} aoAbrir={aoAbrir}/>;
   const plural=(n:number)=>n+(n===1?" resumo":" resumos");
   return <section className="bbc" id="bb-resultados" aria-label="Resumos">
@@ -106,11 +106,12 @@ function CartaoResumo({livro,leitura,favorito,questoes,extra,aoAbrir}:{livro:Liv
   const estado=estadoDe(leitura),pct=pctDe(leitura);
   return <a className={"bbc-cartao bbc-cartao--"+estado} href={urlResumo(livro.id)} data-cap={livro.id}
     onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();aoAbrir(livro)}}
-    aria-label={`${livro.titulo}, ${livro.area}, ${livro.minutos} minutos de leitura${questoes?`, ${questoes} questões do tema`:""}, ${estado==="andamento"?pct+"% lido":NOME_ESTADO[estado].toLowerCase()}${favorito?", favorito":""}`}>
+    aria-label={`${livro.titulo}, ${livro.area}, ${livro.minutos} minutos de leitura${questoes?`, ${questoes} questões do tema`:""}, ${estado==="andamento"?pct+"% lido":NOME_ESTADO[estado].toLowerCase()}${favorito?", favorito":""}${livro.antigo?", "+SELO_ANTIGO:""}`}>
     <Capa livro={livro} leitura={leitura} favorito={favorito}/>
     <span className="bbc-info">
       <small>{livro.minutos} min{questoes>0&&<> · {questoes} {questoes===1?"questão":"questões"}</>}</small>
       {extra&&<small className="bbc-info__extra">{extra}</small>}
+      {livro.antigo&&<small className="bbc-info__antigo">{SELO_ANTIGO}</small>}
     </span>
   </a>;
 }

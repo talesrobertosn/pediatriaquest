@@ -52,13 +52,33 @@ export function selecionarEstudo(usuario:string | null, legado=false){
   vinculo={usuario};
   versaoConta++;
   chaveDados=proxima;
+  chaveSessoes=indiceRodadas();
   window.dispatchEvent(new StorageEvent("storage",{key:chaveDados}));
 }
 export function pertenceAConta(chave:string,usuario:string){
   return !!usuario && usuario!=="visitante" &&
     (chave===original+":"+usuario || (chave===original&&ler<string>(dono,"")===usuario));
 }
-export const chaveSessoes = "ped:rodadas:v1";
+// As sessões antigas seguem o mesmo espaço do histórico original.
+// A chave da URL nunca escolhe o titular nem o prefixo do armazenamento.
+const indiceRodadas=()=>"ped:rodadas:v1"+chaveDados.slice(original.length);
+export let chaveSessoes=indiceRodadas();
+export function chaveSessao(id:string){
+  const prefixo=chaveDados===original?"ped-sessao:":chaveDados+":sessao:";
+  return prefixo+id;
+}
+
+export function abrirRodada(ids:string[],modo:Modo,titulo:string){
+  if(!ids.length)return false;
+  const chave=crypto.randomUUID();
+  const lista=[{chave,ids,modo,inicio:Date.now(),titulo},...rodadas()];
+  if(!gravar(chaveSessoes,lista.slice(0,30)))return false;
+  for(const antiga of lista.slice(30)){
+    try{localStorage.removeItem(chaveSessao(antiga.chave))}catch{ /* O índice já foi salvo. */ }
+  }
+  location.hash="#/sessao/"+chave;
+  return true;
+}
 
 export function ler<T>(chave:string,padrao:T):T {
   try {return JSON.parse(localStorage.getItem(chave) ?? "null") ?? padrao}
@@ -78,7 +98,7 @@ export function lerDados():Dados {
 }
 export function rodadas():Rodada[] {return ler(chaveSessoes,[])}
 export function progresso(r:Rodada) {
-  return ler("ped-sessao:"+r.chave,{pos:0,fim:false});
+  return ler(chaveSessao(r.chave),{pos:0,fim:false});
 }
 export function acrescentar(d:Dados,novas:Tentativa[]):Dados {
   const unicas = new Map<string,Tentativa>();

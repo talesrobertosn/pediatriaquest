@@ -1,0 +1,38 @@
+{
+ "26": {
+  "alerta": "A resposta desta questão é de 2010 e hoje estaria incompleta. Na época, quem tomava a vacina contra a febre amarela aos 9 meses só voltava a recebê-la 10 anos depois, e por isso a banca a deixou de fora. Hoje o esquema de quem começou antes dos 5 anos é de duas doses (9 meses e 4 anos), e quem recebeu uma dose antes de completar 5 anos deve receber a segunda (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1 e cap. 2). Com o calendário atual, este escolar de 7 anos receberia a vacina com componente tetânico para maiores de 7 anos (dT ou, de preferência, dTpa), a segunda dose da tríplice viral e também a febre amarela, além de conferir a pólio e a varicela, cujos reforços hoje são aos 4 anos. Para a prova, guarde o raciocínio, que não mudou: resfriado não adia vacina, e aos 7 anos completos a tríplice bacteriana infantil dá lugar à formulação do adulto.",
+  "conceito": "Atualizar um cartão vacinal atrasado é um exercício de três passos: descobrir o que está faltando para a idade, ver qual produto serve para a idade que a criança tem hoje, e checar se existe algum motivo real para não aplicar tudo na mesma visita.\n\n### Passo 1: o que falta\n\nA criança recebeu tudo até os 15 meses e nada depois. No calendário de 2010, o que vinha depois dos 15 meses eram os reforços dos 4 aos 6 anos: o segundo reforço contra difteria, tétano e coqueluche e a segunda dose da tríplice viral. A febre amarela, dada aos 9 meses, só seria repetida 10 anos mais tarde, segundo a regra da época.\n\n### Passo 2: qual produto aos 7 anos\n\nO componente contra difteria e tétano muda de formulação com a idade. O quadro de profilaxia do tétano do Tratado de Pediatria da SBP (6ª ed., seção 8, cap. 3, Anexo 3) separa assim: de 1 a 7 anos, DTP ou DT (dupla infantil); acima de 7 anos, dT (dupla adulto) ou dTpa (tríplice acelular do adulto). O capítulo de vacinação da criança (seção 21, cap. 1) repete o corte ao falar das crianças com 7 anos ou mais sem vacinação: recebem vacina com componente tetânico, uma das doses de preferência com a tríplice acelular. Portanto, o reforço que deveria ter sido feito com a tríplice bacteriana aos 4 anos, agora, aos 7 anos completos, é feito com a formulação do adulto.\n\n| Idade | Produto contra difteria e tétano |\n|---|---|\n| Menor de 1 ano | Pentavalente |\n| 1 a 7 anos | DTP ou DT (dupla infantil) |\n| Acima de 7 anos | dT (dupla adulto) ou dTpa |\n\n### Passo 3: há motivo para adiar?\n\nDois falsos motivos aparecem no enunciado. O primeiro é a tosse com coriza e exame físico normal. O que justifica adiar uma vacina é doença aguda moderada ou grave, com ou sem febre (Red Book 2024, capítulo Pertussis, precauções); um resfriado não entra nessa categoria. O segundo é aplicar duas vacinas no mesmo dia. A Tabela 1 do Tratado (seção 21, cap. 1) é clara: vacina inativada com vacina atenuada pode ser dada no mesmo dia ou com qualquer intervalo. A dupla adulto é inativada e a tríplice viral é atenuada: não há espera entre elas.\n\n### O que o calendário atual acrescenta\n\nHoje a tríplice bacteriana e a pólio têm reforço aos 15 meses e aos 4 anos, a varicela tem segunda dose aos 4 anos e a febre amarela tem reforço aos 4 anos. Um escolar de 7 anos sem nenhuma vacina depois dos 15 meses teria mais itens em aberto do que em 2010.\n\n> **Na prova:** 7 anos completos, sai a tríplice bacteriana e a dupla infantil, entra a dupla adulto. Resfriado não é contraindicação.",
+  "correta": "**A: aplicar as vacinas dupla do tipo adulto e tríplice viral.** Pelo calendário de 2010, faltavam ao paciente o reforço contra difteria e tétano e a segunda dose da tríplice viral. Aos 7 anos completos o produto contra difteria e tétano é o do adulto (Tratado de Pediatria da SBP, 6ª ed., seção 8, cap. 3, Anexo 3, e seção 21, cap. 1). As duas vacinas podem ser aplicadas na mesma visita, porque inativada e atenuada não exigem intervalo (seção 21, cap. 1, Tabela 1), e o quadro respiratório leve não é motivo para adiar. Pelo calendário atual, a febre amarela também entraria (ver o alerta).",
+  "incorretas": {
+   "B": "**Febre amarela e tríplice bacteriana** erra nos dois produtos para a regra de 2010. A tríplice bacteriana infantil não é usada depois dos 7 anos, e a febre amarela, na época, só seria repetida 10 anos depois da primeira dose. Além disso, esquece a segunda dose da tríplice viral.",
+   "C": "**Febre amarela, dupla do tipo infantil e tríplice viral** é a alternativa que mais se aproxima do que se faria hoje, e mesmo assim tem um erro que não mudou: a dupla infantil (DT) é para a faixa de 1 a 7 anos; aos 7 anos completos usa-se a dupla adulto. Em 2010 também sobrava a febre amarela.",
+   "D": "**Tríplice bacteriana agora e tríplice viral em 15 dias** usa o produto errado para a idade e inventa um intervalo. Vacina inativada e vacina atenuada podem ser aplicadas no mesmo dia (Tratado, 6ª ed., seção 21, cap. 1, Tabela 1). Intervalo mínimo existe entre duas vacinas atenuadas injetáveis que não foram dadas juntas, e é de 4 semanas, não de 15 dias.",
+   "E": "**Não aplicar nenhuma vacina e reagendar em 15 dias** trata um resfriado como contraindicação. É a oportunidade perdida clássica: a criança já está há anos sem vacina e pode não voltar. Só doença aguda moderada ou grave justifica adiar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), Tabela 1 e seções Vacinas combinadas com o componente coqueluche, Vacina tríplice viral e Vacina febre amarela"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 2 (Vacinação do adolescente), Calendário vacinal do adolescente"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8 (Drogas e Violência), cap. 3 (A violência na atualidade dentro e fora de casa), Anexo 3 (Profilaxia do tétano)"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "ed. 2024",
+    "capitulo": "Pertussis (Whooping Cough), seção Contraindications and Precautions to DTaP Immunization",
+    "pagina": "664"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

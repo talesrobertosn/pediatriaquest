@@ -70,3 +70,35 @@
   .te-tabela--cartoes td:empty:not([data-grupo]) { display: none; }
   .te-tabela--cartoes td[data-grupo]:empty::before { content: attr(data-grupo); font-weight: 700; opacity: 0.85; }
 }
+
+/* Quadros dos resumos do padrão novo. As cores saem do lugar em que o texto está (leitor ou comentário). */
+.texto-editorial { --te-realce: var(--lr-realce, var(--ped-marca-forte)); --te-veu: var(--lr-veu, var(--ped-marca-veu)); --te-traco: var(--lr-traco, var(--ped-traco)); --te-cartao: var(--lr-cartao, var(--ped-cartao)); --te-apoio: var(--lr-texto-2, var(--ped-texto-2)); }
+.te-nota--prova, .te-nota--banca, .te-nota--atencao, .te-nota--armadilha { padding: 2.35rem 1rem 0.9rem; font-family: var(--fonte-texto); font-size: 0.94em; line-height: 1.6; break-inside: avoid; }
+.te-nota--prova::before, .te-nota--banca::before, .te-nota--atencao::before, .te-nota--armadilha::before {
+  left: 1rem; top: 0.75rem; width: auto; height: auto; padding: 0.12rem 0.6rem; border-radius: 999px; font: 800 0.72rem/1.5 var(--fonte-texto); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.te-nota--prova, .lr-pagina .te-nota--prova { background: var(--te-veu); border: 1px solid color-mix(in srgb, var(--te-realce) 40%, transparent); border-left-width: 5px; border-left-color: var(--te-realce); }
+.te-nota--prova::before { content: "Na prova"; background: var(--te-realce); color: var(--lr-sobre, #fff); }
+.te-nota--banca, .lr-pagina .te-nota--banca { background: var(--te-cartao); border: 1px solid var(--te-traco); border-left: 5px solid #FF9F7A; }
+.te-nota--banca::before { content: "Como caiu no TEP"; background: #FF9F7A; color: #3B2A3A; }
+.te-nota--atencao, .te-nota--armadilha, .lr-pagina .te-nota--atencao, .lr-pagina .te-nota--armadilha { background: color-mix(in srgb, #FFD24D 20%, var(--te-cartao)); border: 1px solid color-mix(in srgb, #B8860B 40%, var(--te-traco)); border-left-width: 5px; }
+.te-nota--atencao::before { content: "Atenção"; background: #FFD24D; color: #3B2A3A; }
+.te-nota--armadilha::before { content: "Armadilha"; background: #FFD24D; color: #3B2A3A; }
+.texto-editorial .te-nota p, .lr-pagina .texto-editorial .te-nota p { margin: 0; }
+.texto-editorial .te-nota p + p, .lr-pagina .texto-editorial .te-nota p + p { margin-top: 0.6rem; }
+.te-nota--banca > p + p { margin-top: 0.6rem; }
+.te-nota--banca > p.te-nota__atencao { padding: 0.6rem 0.75rem; border-radius: 10px; background: color-mix(in srgb, #FFD24D 22%, transparent); }
+.te-nota--banca > p.te-nota__armadilha > strong:first-child { color: #B4532A; }
+:is(.lr[data-tema=noite], :root[data-tema="escuro"] .ped-cm) .te-nota--banca > p.te-nota__armadilha > strong:first-child { color: #FFB59A; }
+.te-questao { display: inline-block; margin: 0.1rem 0.1rem; padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--te-realce) 45%, transparent); background: var(--te-cartao); color: var(--te-realce); font: 650 0.86em/1.5 var(--fonte-texto); white-space: nowrap; }
+button.te-questao { cursor: pointer; min-height: 30px; }
+button.te-questao:hover { background: var(--te-veu); }
+.te-nota__fazer { margin-top: 0.75rem; min-height: 42px; padding: 0.45rem 1.1rem; border-radius: 999px; border: 2px solid #3B2A3A; background: var(--ped-marca, #2BB3A3); color: #12302C; font: 700 0.92rem/1.2 var(--fonte-texto); cursor: pointer; }
+.texto-editorial p.te-legenda, .lr-pagina .texto-editorial p.te-legenda { margin: 1.2em 0 0.45em; font-family: var(--fonte-texto); font-size: 0.8em; line-height: 1.4; color: var(--te-apoio); }
+.texto-editorial p.te-legenda strong { font-weight: 700; color: inherit; }
+/* Referências de livro no fim do resumo (leitor e resumo embaixo da questão). */
+.te-referencias { margin: 2rem 0 0; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--lr-traco, var(--ped-traco)); background: var(--lr-cartao, var(--ped-cartao)); font-family: var(--fonte-texto); font-size: 0.86em; line-height: 1.5; }
+.te-referencias__titulo { margin: 0 0 0.5rem; font: 700 1.1em/1.3 var(--fonte-titulo); }
+.te-referencias ol { margin: 0; padding-left: 1.4em; display: grid; gap: 0.35rem; }
+.te-referencias li b { font-weight: 700; }
+.te-referencias p { margin: 0.6rem 0 0; color: var(--lr-texto-2, var(--ped-texto-2)); }

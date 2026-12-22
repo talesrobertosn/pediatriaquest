@@ -1,0 +1,126 @@
+{
+ "7": {
+  "alerta": "As alternativas descrevem esquemas de vacina antirrábica com dose diária por 5, 7 ou 10 dias e reforços, que não correspondem às vacinas usadas hoje. As vacinas atuais, de cultivo celular, são dadas em poucas doses espaçadas (no Red Book 2024, dias 0, 3, 7 e 14 para quem nunca foi vacinado), junto com a imunoglobulina antirrábica infiltrada na ferida quando ela é indicada. O raciocínio do gabarito continua válido: cão sadio e que pode ser observado por 10 dias dispensa vacina e soro enquanto permanecer sadio. A norma brasileira vigente de profilaxia da raiva deve ser consultada para o esquema em uso no país.",
+  "conceito": "Mordida e arranhão superficiais nos braços, cão do vizinho, portanto com dono, endereço e possibilidade de ser vigiado. A pergunta que resolve a questão não é \"a ferida é feia?\", e sim \"o que se sabe do animal?\".\n\n### Por que dez dias de observação bastam\n\nO vírus da raiva chega à ferida pela saliva do animal e precisa alcançar o tecido nervoso para causar doença; a profilaxia existe para impedir esse caminho. Cães, gatos e furões eliminam o vírus pela saliva apenas por alguns dias antes de mostrarem sinais da doença. Por isso, se o animal continua sadio durante 10 dias depois da agressão, ele não estava transmitindo raiva naquele dia. O Red Book 2024 registra que nenhum caso de raiva humana nos Estados Unidos foi atribuído a cão, gato ou furão que tenha permanecido sadio durante os 10 dias de confinamento.\n\n### A conduta depende do animal\n\n| Situação do cão, gato ou furão | Conduta com a pessoa agredida |\n|---|---|\n| Sadio e disponível para 10 dias de observação | profilaxia só se o animal apresentar sinais de raiva |\n| Raivoso ou suspeito de raiva | vacina e imunoglobulina antirrábica imediatamente |\n| Desconhecido ou fugiu | decidir com a vigilância em saúde |\n\nSe o cão adoecer durante a observação, a profilaxia começa ao primeiro sinal, com imunoglobulina e vacina. Morcegos e carnívoros silvestres seguem outra regra: são considerados raivosos até prova em contrário.\n\n### O que não pode ser esquecido no dia do atendimento\n\nLavar a ferida de forma abundante com água e sabão é parte do tratamento, porque o vírus pode ficar algum tempo restrito ao local da mordida. O mesmo atendimento serve para avaliar a profilaxia do tétano: mordedura é ferimento de alto risco. O enunciado informa uma dose de dupla tipo adulto (dT) aos 14 anos justamente para isso. Pelo Tratado de Pediatria da SBP, 6ª ed., quem tem 3 doses ou mais e a última há menos de 5 anos não precisa de nada; se a última dose foi dada entre 5 e 10 anos antes, recebe um reforço da vacina, sem soro nem imunoglobulina antitetânica.\n\n> **Na prova:** cão ou gato sadio e observável: lavar, observar 10 dias e só tratar se o animal adoecer, morrer ou sumir.",
+  "correta": "**A: observar o animal durante dez dias e encerrar o caso se o cão permanecer sadio.** O animal é conhecido, está sadio e pode ser vigiado. Para cães, gatos e furões nessa condição, a recomendação é observar por 10 dias e iniciar a profilaxia apenas se surgirem sinais de raiva (Red Book 2024, capítulo Rabies, Tabela 3.53). Como o animal só elimina vírus poucos dias antes de adoecer, permanecer sadio por 10 dias afasta o risco daquela exposição.",
+  "incorretas": {
+   "B": "**Vacinar todos os dias até completar dez dias de observação** trata como suspeito um animal que o enunciado apresenta como sadio e observável. A vacina de imediato cabe quando o animal é raivoso ou suspeito no momento da agressão; nesse caso ela é acompanhada de imunoglobulina e não é suspensa por calendário de observação. O esquema de dose diária também não é o das vacinas atuais.",
+   "C": "**Cinco doses diárias de vacina, encerrando se o animal estiver sadio no décimo dia** repete o erro de iniciar vacina sem indicação. Com cão sadio e disponível, a observação por si só define a conduta; a vacina só entra se o animal apresentar sinais de raiva nesse período.",
+   "D": "**Sete doses diárias e reforços no décimo e no vigésimo dias** é um esquema completo de vacinação, reservado a quem foi exposto a animal raivoso, suspeito ou que não pode ser avaliado. Aplicá-lo a uma lesão superficial por cão sadio e observável expõe a paciente a tratamento desnecessário, e o número de doses descrito não corresponde ao esquema atual.",
+   "E": "**Soro e vacina caso o cão morra ou desapareça** acerta a ideia de que a mudança no estado do animal muda a conduta, e de que a imunoglobulina acompanha a primeira dose da vacina quando a profilaxia completa é indicada. Erra como resposta porque descreve uma situação que não aconteceu: no momento do atendimento o cão está sadio, e a melhor conduta é observar. Seria o caminho se o animal apresentasse sinais de raiva durante os 10 dias."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, capítulo Rabies, seções Epidemiology e Control Measures (Care of Exposed People), Tabela 3.53",
+    "pagina": "702 a 707"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8 (Drogas e Violência), cap. 3 (A violência na atualidade dentro e fora de casa), Anexo 3 (Profilaxia do tétano)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "12": {
+  "alerta": "A lista de vacinas do gabarito é a do calendário de 2002. Desde então mudou muito: a vacina isolada contra o sarampo deixou de ser usada e a proteção passou a ser dada pela tríplice viral aos 12 meses (antes disso só como dose extra em surto, a partir dos 6 meses); DTP, hepatite B e hemófilo b vêm juntas na pentavalente; as três primeiras doses contra a poliomielite são obrigatoriamente da vacina inativada injetável (VIP), e a vacina oral ficou restrita a reforços e campanhas. Um lactente de 10 meses nunca vacinado receberia hoje também as vacinas pneumocócica e meningocócica conjugadas, febre amarela e influenza. O princípio cobrado não mudou: vacinar na hora, tudo o que estiver atrasado, sem esperar a cura de um quadro leve.",
+  "conceito": "Dez meses de vida e uma única vacina, recebida por acaso numa campanha. A criança veio por febre e tosse, sem taquipneia e sem tiragem: um quadro respiratório leve. A consulta é a chance de colocar o calendário em dia, e a questão testa três ideias que evitam perder essa chance.\n\n### Doença leve não adia vacina\n\nInfecção de vias aéreas superiores, com ou sem febre, não contraindica vacinação. O adiamento é reservado à doença moderada ou grave, até a recuperação. O Nelson, 22ª ed., lembra que estudos com crianças de vacinação incompleta mostraram oportunidades perdidas justamente porque uma doença leve foi tratada como contraindicação, o que ela não é. Mandar a família voltar outro dia tem custo real: muitas não voltam.\n\n### Várias vacinas no mesmo dia\n\nLactentes têm capacidade imunológica para responder a vários antígenos ao mesmo tempo; a resposta a uma vacina em geral não atrapalha a das outras, e os eventos adversos não aumentam. Aplicar na mesma visita tudo o que está indicado é a prática recomendada.\n\n### E a Sabin de sete dias atrás?\n\nO intervalo entre vacinas depende do tipo de cada uma. A tabela do Tratado de Pediatria da SBP, 6ª ed., resume:\n\n| Combinação | Intervalo mínimo |\n|---|---|\n| Inativada com inativada | nenhum |\n| Inativada com atenuada (oral ou injetável) | nenhum |\n| Atenuada injetável com atenuada injetável | mesmo dia ou 4 semanas de intervalo |\n| Atenuada injetável com atenuada oral | nenhum |\n\nA vacina oral contra a poliomielite é de vírus vivo atenuado, dada pela boca; a do sarampo é de vírus vivo atenuado, injetável. Para esse par não há intervalo a respeitar. A espera de 4 semanas só existe entre duas vacinas atenuadas injetáveis que não foram aplicadas no mesmo dia.\n\n### Atraso não zera o esquema\n\nUma série interrompida ou nunca iniciada não precisa de doses extras: aplica-se a dose devida na primeira oportunidade e segue-se o esquema a partir dali. Para a BCG, o Tratado orienta vacinar a criança menor de 5 anos comprovadamente não vacinada.",
+  "correta": "**C: vacinar imediatamente com as vacinas BCG, anti-hepatite B, anti-hemófilos B, tríplice bacteriana e contra sarampo.** O quadro é leve e não contraindica vacinas; todas as atrasadas podem ser dadas na mesma visita; e a vacina oral contra a poliomielite recebida há 7 dias não exige intervalo para a vacina do sarampo, porque uma é atenuada oral e a outra atenuada injetável (Tratado de Pediatria da SBP, 6ª ed., seção 21, cap. 1, Tabela 1). Aos 10 meses, no calendário de 2002, a criança já estava na idade da vacina contra o sarampo.",
+  "incorretas": {
+   "A": "**Vacinar agora, mas adiar o sarampo para 15 dias depois da Sabin** acerta ao não esperar a cura e erra ao criar um intervalo que não existe. Entre vacina atenuada oral e vacina atenuada injetável não há intervalo mínimo. A alternativa seria defensável se as duas fossem atenuadas injetáveis aplicadas em dias diferentes, e nesse caso a espera seria de 4 semanas, não de 15 dias.",
+   "B": "**Vacinar só no retorno e ainda adiar o sarampo** soma dois erros: perde a oportunidade da consulta por causa de um quadro leve, que não contraindica vacina, e inventa um intervalo entre a vacina oral da poliomielite e a do sarampo.",
+   "D": "**Esperar a cura do quadro respiratório para aplicar todas as vacinas** é a oportunidade perdida clássica. Febre baixa e tosse sem sinais de gravidade não são motivo para adiar. O adiamento seria correto diante de doença moderada ou grave, até a criança se recuperar.",
+   "E": "**Aplicar tudo, mas apenas na consulta de retorno** escolhe as vacinas certas e o momento errado. Não há o que esperar: nem a doença leve nem a vacina oral recebida há 7 dias impedem a aplicação imediata, e um lactente de 10 meses sem nenhuma proteção não deve sair do serviço sem vacina."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Princípios básicos da vacinação (Tabela 1) e Vacinas recomendadas para crianças"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), seções Precautions and Contraindications e Improving Immunization Coverage",
+    "pagina": "1609"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Active Immunization, seções Simultaneous Administration of Multiple Vaccines e Lapsed Immunizations",
+    "pagina": "63 e 66"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Ferida perfurante no pé, em área rural, há 48 horas. História vacinal: uma dose de vacina antitetânica há três anos e nada mais que se possa comprovar. A profilaxia do tétano depois de um ferimento se decide com duas perguntas, e a questão cobra exatamente esse cruzamento.\n\n### Primeira pergunta: que ferimento é este?\n\nO *Clostridium tetani* é uma bactéria anaeróbia, isto é, que cresce onde falta oxigênio, e produz a toxina responsável pela doença. Ferimentos profundos e estreitos, com terra, fezes, saliva ou tecido morto, oferecem esse ambiente. O Tratado de Pediatria da SBP, 6ª ed., separa o ferimento limpo e superficial do ferimento de alto risco, em que entram queimadura, ferida puntiforme, ferida por arma branca ou de fogo, fratura exposta, politraumatismo e mordedura. O caso é de alto risco.\n\n### Segunda pergunta: quantas doses a pessoa tem?\n\n| História vacinal | Ferimento limpo e superficial | Ferimento de alto risco |\n|---|---|---|\n| Menos de 3 doses, ou desconhecida | vacina | vacina e soro ou imunoglobulina |\n| 3 doses, última há menos de 5 anos | nada | nada |\n| 3 doses, última entre 5 e 10 anos | nada | vacina (1 dose) |\n| 3 doses, última há mais de 10 anos | vacina (1 dose) | vacina (1 dose) |\n\nHistória incerta conta como esquema incompleto: o Red Book 2024 manda tratar como não imune quem não completou a série primária e, no fluxograma, junta \"não\" e \"desconhecido\" no mesmo ramo. Aqui só há uma dose conhecida.\n\n### Por que a vacina sozinha não resolve\n\nA vacina é imunização ativa: o organismo precisa de tempo para fabricar anticorpos. Eles aparecem 4 a 7 dias depois da dose, atingem o pico em 2 a 4 semanas, e uma primeira dose não garante nível protetor. Quem tem ferimento de risco e esquema incompleto precisa de proteção já, e ela vem pronta na imunização passiva: imunoglobulina humana antitetânica (IGHAT) ou soro antitetânico (SAT, de origem animal, que exige teste de sensibilidade). Vacina e imunoglobulina são aplicadas no mesmo atendimento, com seringas e locais diferentes, e isso não prejudica a resposta à vacina.\n\n### O que completa a conduta\n\nLimpar a ferida e retirar sujeira e tecido desvitalizado; em ferida puntiforme, o desbridamento extenso não é necessário. Antibiótico não entra na profilaxia: não há demonstração de que previna o tétano, e ele não é recomendado para esse fim. Por fim, agendar o restante do esquema: a partir dos 7 anos, quem tem história vacinal desconhecida recebe três doses de vacina com componente tetânico, uma delas de preferência a tríplice acelular (dTpa).",
+  "correta": "**D: vacina dupla tipo adulto e imunoglobulina antitetânica.** Ferida puntiforme é ferimento de alto risco e a adolescente tem menos de 3 doses comprovadas. Nessa casa da tabela, o Tratado de Pediatria da SBP, 6ª ed. (seção 8, cap. 3, Anexo 3), indica vacina, iniciando ou completando o esquema, mais soro ou imunoglobulina antitetânica. A dupla tipo adulto (dT) é a apresentação para maiores de 7 anos; o Tratado aceita também a dTpa.",
+  "incorretas": {
+   "A": "**Penicilina benzatina isolada** deixa a paciente sem nenhuma proteção contra a toxina. Antibiótico profilático não previne tétano e não é recomendado com essa finalidade (Red Book 2024). Antibiótico teria lugar para tratar infecção bacteriana da ferida, o que o enunciado não descreve.",
+   "B": "**Apenas a vacina dupla tipo adulto** seria a resposta se houvesse 3 doses comprovadas e a última tivesse sido aplicada entre 5 e 10 anos antes. Com uma dose conhecida, a vacina de hoje demora dias a semanas para gerar anticorpos e não protege contra a toxina deste ferimento; falta a imunização passiva.",
+   "C": "**Vacina dupla e penicilina benzatina** troca a imunoglobulina, que neutraliza a toxina enquanto a vacina ainda não fez efeito, por um antibiótico sem papel na prevenção do tétano. A paciente continuaria desprotegida nas semanas seguintes.",
+   "E": "**Vacina, imunoglobulina e penicilina benzatina** contém a conduta certa e acrescenta um medicamento desnecessário. É a distratora mais tentadora, porque \"fazer tudo\" parece mais seguro; mas a profilaxia antimicrobiana não é recomendada no tétano, e não há sinal de infecção da ferida que justifique tratar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8 (Drogas e Violência), cap. 3 (A violência na atualidade dentro e fora de casa), Anexo 3 (Profilaxia do tétano)"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, capítulo Tetanus, seção Control Measures (Care of Exposed People) e Figura 3.19",
+    "pagina": "850 e 851"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacinas combinadas com o componente coqueluche"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "24": {
+  "conceito": "A mãe veio por uma dúvida de vacina e a criança está em crise leve de asma. A questão embute duas decisões independentes: a crise muda a vacinação? E este padrão de crises pede corticoide inalatório?\n\n### Quantas doses de vacina contra o hemófilo b, e por que depende da idade\n\nO *Haemophilus influenzae* tipo b (Hib) causava doença invasiva, como meningite e sepse, quase sempre em crianças pequenas: na era pré-vacinal, mais de 90% dos casos ocorriam antes dos 5 anos. A vacina é conjugada, ou seja, o açúcar da cápsula da bactéria vem ligado a uma proteína, o que permite ao lactente responder e formar memória.\n\nO número de doses cai com a idade porque a resposta imune amadurece. No esquema de rotina são três doses no primeiro ano (2, 4 e 6 meses) e, pela SBP, um reforço aos 15 meses. Para quem começa atrasado, a tabela de atualização vacinal reproduzida no Nelson, 22ª ed., é direta: se a primeira dose é aplicada aos 15 meses ou mais, não são necessárias outras doses. Uma criança sadia de 2 anos e 6 meses nunca vacinada precisa, portanto, de uma dose só.\n\nNo Brasil de hoje a vacina Hib vem combinada na pentavalente, e encontrar um pré-escolar sem ela é raro; o raciocínio da dose única por idade continua o mesmo.\n\n### Crise leve não adia vacina\n\nDoença leve não contraindica vacinação, e adiar por causa dela é a forma mais comum de perder a oportunidade. A criança tem uma crise leve, que cede com broncodilatador: vacina no mesmo atendimento.\n\n### Este padrão pede tratamento de manutenção?\n\nO Tratado de Pediatria da SBP, 6ª ed., orienta que o lactente ou pré-escolar com sibilância recorrente de caráter intermitente receba, nas crises, beta-2 agonista de curta ação, por um ou mais dias, até os sintomas desaparecerem. Esse é o passo 1. O corticoide inalatório em dose baixa (passo 2) é tratamento de controle, indicado quando os sintomas sugerem asma com episódios frequentes ou não controlados, ou quando os episódios, mesmo menos frequentes, são graves.\n\nA criança do enunciado fica assintomática entre as crises, que são leves e cedem rapidamente com beta-2 em casa. Na classificação usada pela banca em 2002 isso era asma leve (ou intermitente), sem indicação de corticoide inalatório.\n\n> **Na prova:** vacina Hib iniciada depois dos 15 meses, em criança sadia: dose única.",
+  "correta": "**B: aplicar naquele momento a única dose da vacina.** Aos 2 anos e 6 meses, uma dose da vacina conjugada contra o hemófilo b completa o esquema: nenhuma outra é necessária quando a primeira é dada aos 15 meses ou mais (Nelson, 22ª ed., cap. 215, Tabela 215.7). A crise leve não é contraindicação, e o padrão intermitente, com intervalos sem sintomas e boa resposta ao beta-2, não pede corticoide inalatório (Tratado de Pediatria da SBP, 6ª ed., seção 12, cap. 10).",
+  "incorretas": {
+   "A": "**Corticoide inalatório e não aplicar a vacina** erra nas duas decisões. O tratamento de controle é reservado a episódios frequentes, não controlados ou graves, e a crise leve não contraindica a vacina. Deixar de vacinar seria correto apenas diante de doença moderada ou grave, até a recuperação.",
+   "C": "**Aplicar agora a primeira dose da vacina** acerta o momento e erra o número. Falar em \"primeira dose\" supõe uma série, que só existe para quem começa no primeiro ano de vida ou entre 12 e 14 meses. A partir dos 15 meses, a criança sadia recebe dose única.",
+   "D": "**Corticoide inalatório e dose única da vacina** acerta a vacina e exagera no tratamento. É a distratora mais próxima da correta, e cai quem associa \"asma\" a corticoide inalatório sem olhar o padrão: crises leves, que cedem com beta-2 e deixam a criança sem sintomas no intervalo, tratam-se só na crise.",
+   "E": "**Corticoide inalatório e primeira dose da vacina** junta os dois erros já descritos: indica tratamento de manutenção sem critério e trata como início de série uma vacina que, nesta idade, é de dose única."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), Tabela 215.7 (Recommended Catch-Up Immunization Schedule)",
+    "pagina": "1600"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 240 (Haemophilus influenzae), seção Epidemiology",
+    "pagina": "1755"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 10 (Sibilância recorrente em lactente e pré-escolar), seção Tratamento de manutenção"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seção Vacina Haemophilus influenza tipo b (Hib)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

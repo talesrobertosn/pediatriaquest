@@ -7,7 +7,7 @@ import {BookOpen,ChevronRight,CircleHelp,LayoutGrid,List,NotebookPen,Search,Star
 import {useTurma} from "../componentes/Turma";
 import {lerDados} from "../treino/historico";
 import {
-  AREAS,AVISO_CLINICO,NOME_ESTADO,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
+  AREAS,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
   type Estado,type Leitura,type Livro,
 } from "./dados";
 import {Capa,Catalogo} from "./Estante";
@@ -98,7 +98,7 @@ function Salao({livros}:{livros:Livro[]}){
     if(ordem==="questoes")return [...lista].sort((a,b)=>nQuestoes(b)-nQuestoes(a));
     if(ordem==="curtos")return [...lista].sort((a,b)=>a.palavras-b.palavras);
     if(ordem==="recentes")return [...lista].sort((a,b)=>(leitura(b)?.em??0)-(leitura(a)?.em??0));
-    return lista;
+    return novosPrimeiro(lista);
   },[semGrupo,grupo,ordem,nQuestoes,leitura]); // eslint-disable-line react-hooks/exhaustive-deps
   const contagem=Object.fromEntries(GRUPOS.map(g=>[g,semGrupo.filter(x=>passa(g,x.l,x.grifos)).length]));
   const ativos=!!(busca.trim()||area||grupo!=="Todos");
@@ -339,7 +339,7 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
 function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
   filtrados:Livro[];agrupar:boolean;leitura:(l:Livro)=>Leitura|undefined;questoes:(l:Livro)=>number;favoritos:string[];grifos:Map<string,number>;aoAbrir:(l:Livro)=>void;
 }){
-  const grupos=agrupar?Object.keys(AREAS).map(a=>({nome:a,itens:filtrados.filter(l=>l.area===a)})).filter(g=>g.itens.length):[{nome:"",itens:filtrados}];
+  const grupos=agrupar?Object.keys(AREAS).map(a=>({nome:a,itens:novosPrimeiro(filtrados.filter(l=>l.area===a))})).filter(g=>g.itens.length):[{nome:"",itens:filtrados}];
   return <div className="bb-grupos">{grupos.map(g=><section key={g.nome||"todos"} className="bb-grupo" aria-label={g.nome||"Resumos"}>
     {g.nome&&<header className="bb-grupo__topo" style={{"--capa":AREAS[g.nome].cor} as CSSProperties}>
       <span className="bb-grupo__marca" aria-hidden="true"/>
@@ -352,7 +352,7 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
         <a className="bb-linha__capa" href={urlResumo(l.id)} tabIndex={-1} aria-hidden="true"><Capa livro={l} leitura={r} mini/></a>
         <div className="bb-linha__corpo">
           <h3 className="bb-linha__titulo"><a href={urlResumo(l.id)}>{l.titulo}</a>{favoritos.includes(l.id)&&<Star size={15} fill="currentColor" aria-label="Favorito"/>}</h3>
-          <p className="bb-linha__meta"><span className="bb-linha__area"><i style={{background:l.cor}}/> {l.area}</span><span>{l.minutos} min</span><span>{l.secoes.filter(s=>s.nivel===2).length} partes</span>{nq>0&&<span>{nq} {nq===1?"questão":"questões"} do tema</span>}{ng>0&&<span>{ng} {ng===1?"grifo":"grifos"}</span>}</p>
+          <p className="bb-linha__meta"><span className="bb-linha__area"><i style={{background:l.cor}}/> {l.area}</span><span>{l.minutos} min</span><span>{l.secoes.filter(s=>s.nivel===2).length} partes</span>{nq>0&&<span>{nq} {nq===1?"questão":"questões"} do tema</span>}{ng>0&&<span>{ng} {ng===1?"grifo":"grifos"}</span>}{l.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
           {parou&&<p className="bb-linha__parou">Parou em: {parou}</p>}
         </div>
         <div className="bb-linha__lado">
@@ -394,7 +394,7 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
       <button type="button" className="bb-inspecao__fechar" onClick={aoFechar} aria-label="Fechar a ficha"><X size={20}/></button>
       <div className="bb-insp__palco" aria-hidden="true"><span className="bb-insp__alca"/><Capa livro={livro} leitura={leitura} favorito={favorito}/></div>
       <div className="bb-insp__dados">
-        <p className="bb-insp__linha"><span className="bb-insp__area"><i/> {livro.area}</span><span>Volume {livro.volume} da área</span></p>
+        <p className="bb-insp__linha"><span className="bb-insp__area"><i/> {livro.area}</span><span>Volume {livro.volume} da área</span>{livro.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
         <h2 className="bb-insp__titulo">{livro.titulo}</h2>
         <dl className="bb-insp__atributos">
           <div><dt>Leitura</dt><dd>~{livro.minutos} min</dd></div>

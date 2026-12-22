@@ -1,0 +1,126 @@
+{
+ "23": {
+  "alerta": "O raciocínio cobrado continua correto (esquema atrasado se completa, não se reinicia, e ter tido coqueluche não dispensa a vacina), mas quase todas as vacinas do enunciado mudaram. Pelo Tratado de Pediatria da SBP, 6ª ed. (2025): as três primeiras doses contra a poliomielite são obrigatoriamente com a vacina inativada injetável, e não mais com a oral; a tríplice bacteriana vem combinada (pentavalente na rede pública, com hepatite B e *Haemophilus influenzae* tipo b); a hepatite B começa nas primeiras 24 horas de vida; e a vacina isolada contra o sarampo aos 9 meses deu lugar à tríplice viral aos 12 meses, com a tetra viral aos 15 meses. Um lactente de 9 meses atrasado, hoje, ainda teria a atualizar vacinas que não existiam no calendário de 1999, como a pneumocócica e a meningocócica conjugadas e a de febre amarela.",
+  "conceito": "Duas dúvidas se escondem neste caso. A primeira: um esquema interrompido há meses precisa recomeçar do zero? A segunda: a criança que já teve coqueluche ainda precisa da vacina contra coqueluche? A resposta às duas é a mesma lógica: aproveita-se o que foi feito e completa-se o que falta.\n\n### Dose dada não se perde\n\nO sistema imune guarda memória das doses recebidas. Por isso o atraso não invalida o que foi aplicado. O Red Book 2024 formula a regra assim: uma interrupção na série de vacinas não exige reiniciar a série nem acrescentar doses; a dose perdida é dada na primeira oportunidade e o esquema segue daí. O que precisa ser respeitado é o intervalo mínimo entre as doses, e não o máximo.\n\nPara o lactente do enunciado, que tem uma dose de tríplice bacteriana e duas contra a poliomielite, isso significa contar a partir delas: faltam duas doses de tríplice e uma de poliomielite para fechar o esquema primário de três doses.\n\n### Ter tido coqueluche não substitui a vacina\n\nA infecção pela *Bordetella pertussis* protege contra nova infecção por algum tempo, mas a duração dessa proteção é desconhecida. A recomendação do Red Book 2024 é completar o esquema de vacina com componente coqueluche normalmente em quem já teve a doença, sem intervalo mínimo entre a doença e a vacina. Além disso, a tríplice protege contra difteria e tétano, que a coqueluche obviamente não imuniza.\n\nTrocar a tríplice pela dupla (difteria e tétano, sem coqueluche) só tem lugar quando existe contraindicação verdadeira ao componente coqueluche, que é a encefalopatia sem outra causa nos 7 dias seguintes a uma dose anterior. Doença prévia não é contraindicação.\n\n### O que faltava começar em 1999\n\nO calendário da época previa a vacina contra o sarampo aos 9 meses, idade exata da criança, e a hepatite B, que ela nunca recebeu. Daí \"iniciar\" essas duas. Hoje a proteção contra o sarampo de rotina começa aos 12 meses, com a tríplice viral; uma dose antes disso, a partir dos 6 meses, só em situação de surto (a chamada dose zero, que não conta para o esquema).\n\n> **Na prova:** atraso vacinal nunca manda reiniciar esquema. Doença prévia por coqueluche não dispensa a vacina.",
+  "correta": "**D: completar as doses de anti-pólio, DPT, e iniciar sarampo e hepatite B.** As doses já recebidas valem, e o esquema continua de onde parou (Red Book 2024, Lapsed Immunizations). Quem teve coqueluche completa o esquema com componente coqueluche do mesmo modo, porque a duração da proteção dada pela doença é desconhecida (Red Book 2024, Pertussis). Sarampo e hepatite B, nunca recebidas, eram iniciadas pelo calendário vigente em 1999.",
+  "incorretas": {
+   "A": "**Completar pólio, sarampo e hepatite B, mas usar DT (2 doses)** acerta ao não reiniciar e erra ao retirar o componente coqueluche. É a distratora mais atraente, porque parece lógico \"não vacinar contra o que a criança já teve\". A coqueluche não garante imunidade duradoura, e a dupla só substitui a tríplice quando há contraindicação ao componente coqueluche (Red Book 2024, Pertussis).",
+   "B": "**Reiniciar todo o esquema, usando DT** soma os dois erros da questão: despreza doses válidas e ainda retira a proteção contra coqueluche. Reiniciar expõe a criança a injeções desnecessárias e atrasa a conclusão do esquema.",
+   "C": "**Reiniciar todo o esquema, inclusive a DPT** mantém a tríplice, o que é certo, mas descarta uma dose de DPT e duas de poliomielite sem motivo. A regra é que interrupção não exige reinício nem doses extras (Red Book 2024, Lapsed Immunizations).",
+   "E": "**Completar pólio, mas reiniciar DPT, hepatite B e sarampo** é incoerente: aplica a regra certa a uma vacina e a errada à outra. A dose de DPT já recebida conta do mesmo modo que as de poliomielite. Hepatite B e sarampo não se \"reiniciam\" porque nunca foram começadas."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Active Immunization, Lapsed Immunizations",
+    "pagina": "66"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, Pertussis (Whooping Cough), Recommendations for Scheduling Pertussis Immunization in Special Circumstances e Contraindications and Precautions",
+    "pagina": "663"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina Hepatite B, Vacinas combinadas com o componente coqueluche, Vacina poliomielite, Vacina tríplice viral e Quadro 2 (Calendário de vacinação)"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "43": {
+  "alerta": "Duas vacinas do gabarito mudaram. A vacina oral contra a poliomielite (VOP, a antiga SABIN) não é mais usada no esquema primário: pelo Tratado de Pediatria da SBP, 6ª ed. (2025), as doses de 2, 4 e 6 meses são obrigatoriamente com a vacina inativada injetável (VIP). E DPT, hepatite B e *Haemophilus influenzae* tipo b não são mais três injeções: vêm juntas na pentavalente da rede pública. Os dois princípios cobrados seguem atuais: doença leve não adia vacina, e meningite por hemófilo antes dos 2 anos não dispensa a vacina contra o hemófilo.",
+  "conceito": "O caso foi montado com três iscas para fazer o candidato vacinar de menos: um resfriado com fezes amolecidas, uma meningite recente e uma lista de vacinas a conferir.\n\n### Doença leve não adia vacina\n\nO critério é a gravidade, e não a presença de sintomas. O Nelson (22ª ed.) resume: adia-se a vacinação na doença aguda moderada ou grave, com ou sem febre, até a recuperação; a criança com doença leve pode ser vacinada. O mesmo texto lembra que muitas oportunidades de vacinar são perdidas porque a doença leve é usada como contraindicação inválida. O lactente do enunciado está em bom estado geral, afebril, com coriza clara e quatro evacuações amolecidas por dia: é doença leve.\n\n### Quem teve meningite por hemófilo precisa da vacina contra o hemófilo\n\nParece contraditório, e é o ponto central da questão. O *Haemophilus influenzae* tipo b (Hib) tem uma cápsula de polissacarídeo, e o lactente pequeno responde mal a esse tipo de antígeno. Por isso a doença natural, antes dos 2 anos, pode não deixar imunidade. O Red Book 2024 afirma que a criança com doença invasiva por Hib antes dos 24 meses pode continuar em risco de um segundo episódio e deve ser vacinada conforme o esquema para a idade, como se nunca tivesse recebido dose alguma, começando 1 mês depois do início da doença ou assim que possível. O Nelson confirma: lactentes não vacinados com infecção invasiva por Hib têm risco aumentado de recorrência, porque tipicamente não desenvolvem resposta imune protetora.\n\nA vacina funciona onde a doença falha porque é conjugada: o polissacarídeo vem ligado a uma proteína, o que permite ao lactente responder desde os 2 meses.\n\n### Conferindo o cartão\n\nAos 6 meses, com tríplice bacteriana e poliomielite aos 2 e 4 meses, falta a terceira dose de cada uma. Da hepatite B ele só tem a dose do nascimento: a série está atrasada e deve continuar, sem reiniciar. E falta toda a proteção contra o Hib. Nenhuma dessas vacinas interfere na outra: a aplicação simultânea das vacinas de rotina é segura e eficaz.\n\n> **Na prova:** doença invasiva por Hib antes dos 2 anos não imuniza; vacinar 1 mês depois do início da doença, como não vacinado.",
+  "correta": "**C: DPT, SABIN, anti-hepatite B e anti-Haemophilus influenzae tipo b.** É a única opção que completa tudo o que falta. O quadro atual é doença leve, que não contraindica vacinas (Nelson, 22ª ed., cap. 215). A meningite por Hib aos 4 meses não garante imunidade: a criança menor de 24 meses deve ser vacinada como não vacinada a partir de 1 mês do início da doença (Red Book 2024, *Haemophilus influenzae* Infections). Hoje, no lugar da SABIN, a dose dos 6 meses é com a vacina inativada.",
+  "incorretas": {
+   "A": "**DPT e anti-hepatite B** deixa de fora a poliomielite e o hemófilo. A omissão da vacina oral provavelmente explora o medo da diarreia, mas quatro evacuações amolecidas, sem sangue e sem febre, são doença leve. E a falta da vacina contra o Hib repete o engano de considerar a criança imunizada pela meningite.",
+   "B": "**DPT, SABIN e anti-hepatite B** é a distratora principal: está certa em tudo o que inclui e erra por omissão. Quem a marca raciocinou que \"já teve a doença, não precisa da vacina\". Para o Hib antes dos 2 anos é o contrário: o risco de segundo episódio persiste e a vacinação é indicada (Red Book 2024).",
+   "D": "**Nenhuma vacina até desaparecerem os sintomas** transforma um resfriado em contraindicação. Só a doença aguda moderada ou grave adia vacinas (Nelson, 22ª ed., cap. 215). Seria verdadeira se o lactente estivesse febril e prostrado, ou com diarreia importante e desidratação.",
+   "E": "**DPT, SABIN e vacina conjugada anti-hepatite A e B** erra duas vezes. Omite a vacina contra o Hib e propõe hepatite A aos 6 meses, quando essa vacina é aplicada a partir dos 12 meses (Tratado, 6ª ed., seção 21, cap. 1, Quadro 2). Além disso, a vacina combinada de hepatite A e B não é \"conjugada\": conjugadas são as vacinas de polissacarídeo ligado a proteína, como a do Hib."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices), seção Precautions and Contraindications",
+    "pagina": "1609"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 3, Haemophilus influenzae Infections, Recommendations for Immunization: Indications and Schedule",
+    "pagina": "407"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 240 (Haemophilus influenzae), seção Epidemiology",
+    "pagina": "1755"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Active Immunization, Simultaneous Administration of Multiple Vaccines e Lapsed Immunizations",
+    "pagina": "63"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina Haemophilus influenzae tipo b, Vacina poliomielite e Quadro 2"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "53": {
+  "alerta": "A resposta da banca segue válida nos princípios (desnutrição não contraindica vacinas; desnutrido grave sem complicação é tratado no ambulatório, com retornos próximos), mas a lista de vacinas é a de 1999. Hoje, pelo Tratado de Pediatria da SBP, 6ª ed. (2025), a BCG é dada a menores de 5 anos não vacinados; a tríplice bacteriana vem na pentavalente; as três primeiras doses contra a poliomielite são com a vacina inativada, e não com a oral; e a vacina isolada contra o sarampo aos 9 meses foi substituída pela tríplice viral aos 12 meses. A classificação da desnutrição também mudou de régua: a atual usa escore Z das curvas da OMS, e não percentil do NCHS ou percentual da mediana.",
+  "conceito": "A questão pede duas decisões diante de um lactente de 9 meses com 5,3 kg e nenhuma vacina: dar nome à gravidade do quadro nutricional e decidir se a desnutrição atrapalha a vacinação.\n\n### Como classificar\n\nPeso de 5,3 kg aos 9 meses é muito pouco. O Tratado de Pediatria da SBP, 6ª ed., lembra os marcos do crescimento: a criança duplica o peso de nascimento por volta do quarto mês e o triplica com 1 ano. Um lactente de 9 meses com 5,3 kg mal passou do dobro do peso de um recém-nascido pequeno.\n\nDuas réguas dão o nome \"grave\":\n\n| Classificação | Índice | Leve | Moderada | Grave |\n|---|---|---|---|---|\n| GÓMEZ (a usada na época) | peso para a idade, em % da mediana | 90 a 75% | 75 a 60% | menos de 60% |\n| OMS (a atual) | escore Z | -1 a -1,99 | -2 a -2,99 | menor que -3 |\n\nO escore Z mede quantos desvios-padrão a criança está abaixo da mediana de referência.\n\n### Internar ou não\n\nDesnutrição grave não é sinônimo de internação. O Tratado afirma que o tratamento da desnutrição primária pode ser ambulatorial ou hospitalar, e que a internação é recomendada quando há complicações clínicas: falta de apetite, vômitos intratáveis, convulsão ou piora da consciência, desidratação grave ou choque, hipoglicemia, hipotermia, febre alta, infecção, anemia grave, dermatose intensa, edema grave ou sinais oculares de deficiência de vitamina A. O enunciado não descreve nenhuma delas. O caminho é o acompanhamento de perto, com retornos curtos.\n\n### Vacinar o desnutrido\n\nA desnutrição aumenta a suscetibilidade a infecções; é mais um motivo para vacinar, e não para adiar. No roteiro de tratamento da desnutrição aguda grave reproduzido pelo Nelson (22ª ed., cap. 62), a vacina contra o sarampo para a criança não imunizada com mais de 6 meses faz parte do passo de prevenção de infecções. E não há por que dividir as vacinas em várias visitas: a aplicação simultânea das vacinas de rotina é segura e eficaz, e o lactente tem capacidade imunológica para responder a vários antígenos ao mesmo tempo (Red Book 2024).\n\nA consulta de uma criança assim, que raramente chega ao serviço, é oportunidade que não se perde.\n\n> **Na prova:** desnutrição, mesmo grave, não contraindica vacina. Interna-se pela complicação, e não pelo peso.",
+  "correta": "**D: desnutrido grave, suas consultas ao posto devem ser agendadas com intervalos menores e deve tomar as vacinas BCG, DPT, SABIN e anti-sarampo.** O peso de 5,3 kg aos 9 meses corresponde a desnutrição grave; sem complicações clínicas, o tratamento pode ser ambulatorial (Tratado de Pediatria da SBP, 6ª ed., seção 24, cap. 5), com retornos próximos. As vacinas em atraso são aplicadas no mesmo dia, pois a administração simultânea é segura (Red Book 2024). A lista de vacinas é a do calendário de 1999; ver o alerta.",
+  "incorretas": {
+   "A": "**Desnutrido grave, internar e aguardar a recuperação para vacinar** acerta a classificação e erra as duas condutas. A internação é para a desnutrição grave com complicação clínica, que o enunciado não traz. E esperar a recuperação nutricional deixa sem proteção justamente a criança mais vulnerável a infecções; no hospital, a vacina contra o sarampo faz parte do tratamento do desnutrido grave (Nelson, 22ª ed., cap. 62).",
+   "B": "**Desnutrido grave, retornos curtos e apenas a BCG** é a distratora perigosa: tudo certo, menos a economia de vacinas. Não existe razão para escolher uma só. As vacinas de rotina podem ser dadas juntas, e cada visita adiada é risco de a criança não voltar.",
+   "C": "**Desnutrido moderado, com as quatro vacinas e retorno em até 15 dias** acerta as condutas e erra o diagnóstico nutricional. Pela classificação de GÓMEZ, moderado é o peso entre 75 e 60% da mediana para a idade (Nelson, 22ª ed., cap. 62, Tabela 62.2); a banca situou a criança muito abaixo do terceiro percentil da curva do NCHS, na faixa grave.",
+   "E": "**Desnutrido moderado, com as quatro vacinas e consultas pelo calendário oficial** erra a classificação e o seguimento. A criança em recuperação nutricional não pode ser vista só nas datas de rotina; precisa de retornos próximos para acompanhar o ganho de peso e detectar complicações cedo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5 (Desnutrição em pediatria), classificação por escore Z, Quadro 1 e Quadro 2 (critérios de hospitalização)"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 62 (Nutrition, Food Security, and Health), Tabela 62.2 (Classification of Undernutrition)",
+    "pagina": "423"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 62 (Nutrition, Food Security, and Health), tratamento da desnutrição aguda grave, passo Prevent/treat infections",
+    "pagina": "429"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Section 1, Active Immunization, Simultaneous Administration of Multiple Vaccines",
+    "pagina": "63"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 2 (Fundamentos da atenção à saúde da criança e do adolescente), cap. 2.1 (Vigilância do crescimento), tabela de ganho de peso e estatura"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança), seções Vacina BCG, Vacina poliomielite e Vacina tríplice viral"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}

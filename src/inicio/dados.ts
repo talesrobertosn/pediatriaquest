@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from "react";
 import {acervo} from "../treino/acervo";
-import {chaveDados,chaveSessoes,gravar,ler,lerDados,registros,rodadas,type Rodada} from "../treino/historico";
+import {chaveDados,chaveSessoes,chaveSessao,abrirRodada,ler,lerDados,registros,rodadas,type Rodada} from "../treino/historico";
 import {calcular} from "../treino/conquistas/motor";
 import {roteiro} from "../treino/plano/roteiro";
 import {chaveRitmo,lerPlano,type Plano} from "../treino/ritmo";
@@ -102,14 +102,9 @@ export function iniciarSessao(questoes:Questao[],ids:string[],modo:Modo="treino"
   const mapa=new Map(questoes.map(q=>[q.id,q]));
   const unicos=[...new Set(ids)].filter(i=>mapa.has(i));
   if(!unicos.length) return false;
-  const chave=crypto.randomUUID();
   const primeira=mapa.get(unicos[0])!;
   const titulo=unicos.every(i=>mapa.get(i)?.prova.id===primeira.prova.id)?primeira.prova.nome:"Provas variadas";
-  const lista=[{chave,ids:unicos,modo,inicio:Date.now(),titulo},...rodadas()];
-  if(!gravar(chaveSessoes,lista.slice(0,30))) return false;
-  for(const antiga of lista.slice(30)) localStorage.removeItem("ped-sessao:"+antiga.chave);
-  location.hash="#/sessao/"+chave;
-  return true;
+  return abrirRodada(unicos,modo,titulo);
 }
 
 export const destinoDaRodada=(r:Rodada)=>r.chave.startsWith("prova-")?"#/treinar/"+r.chave.slice(6):"#/sessao/"+r.chave;
@@ -124,7 +119,7 @@ function sessoesLocais(questoes:Questao[]){
   }
   const salvas=rodadas();
   const sessoes=(Array.isArray(salvas)?salvas:[]).filter(r=>r&&Array.isArray(r.ids)&&r.ids.length&&r.ids.every(id=>ids.has(id)));
-  const abrir=(rodada:Rodada)=>({rodada,estado:ler<Estado|null>("ped-sessao:"+rodada.chave,null)});
+  const abrir=(rodada:Rodada)=>({rodada,estado:ler<Estado|null>(chaveSessao(rodada.chave),null)});
   const historico=sessoes.map(abrir);
   const valida=({estado:e,rodada:r}:{estado:Estado|null;rodada:Rodada})=>!!e&&!!e.itens&&e.assinatura===r.modo+":"+r.ids.join("|");
   const pendente=[...historico,...Array.from(provas.values(),abrir)]
