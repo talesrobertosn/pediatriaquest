@@ -73,6 +73,7 @@ export const GRUPOS: Grupo[] = [
     itens: [
       { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "sobre", chaves: "inicio home pagina inicial quintal casa" },
       { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "menu-9", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
+      { destino: "/planos", rotulo: "Planos", texto: "Veja as opções de acesso em estudo.", icone: "cronograma", selo: "Prévia", chaves: "assinatura preco mensal pagamento valores acesso tep" },
       { destino: "/creditos", rotulo: "Créditos", texto: "Projetos abertos que servem de base.", icone: "creditos", chaves: "creditos licencas codigo aberto terceiros" },
     ],
   },
@@ -104,7 +105,7 @@ export const LINKS_CELULAR: Destino[] = [
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
   { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
   { titulo: "Ferramentas", links: [["/cronograma", "Cronograma"], ["/temas", "Temas que mais caem"], ["/resumos", "Resumos"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"], ["/vacinas", "Vacinas"]] },
-  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/creditos", "Créditos"], ["/menu", "Todas as páginas"]] },
+  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Créditos"], ["/menu", "Todas as páginas"]] },
 ];
 
 /**
@@ -112,7 +113,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = ["", "treinar", "sessao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "conquistas", "resumos", "calculadoras", "emergencia", "vacinas", "sobre", "creditos", "menu"];
+  "minha-pagina", "conta", "conquistas", "resumos", "calculadoras", "emergencia", "vacinas", "sobre", "planos", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {
