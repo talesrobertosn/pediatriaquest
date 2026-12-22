@@ -31,6 +31,10 @@ export function gerar(base=pages){
       ...(guia?{isPartOf:{"@type":"Blog",url:blog,name:"Blog Ped Questões"}}:
         {blogPost:guias.map(g=>({"@type":"BlogPosting",url:blog+g.slug+"/",headline:g.titulo}))})
     };
+    const caminho=guia?{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[
+      {"@type":"ListItem",position:1,name:"Blog Ped Questões",item:blog},
+      {"@type":"ListItem",position:2,name:titulo,item:url}
+    ]}:null;
     const capa=(nome:string)=>`<picture><source media="(prefers-color-scheme: dark)" srcset="${rel}${nome}-noite.webp"><img src="${rel}${nome}-dia.webp" alt="" ${nome===arte?'fetchpriority="high"':'loading="lazy"'}></picture>`;
     const cards=guias.filter(g=>g!==guia).map(g=>`<a class="cartao" href="${rel}${g.slug}/">${capa(g.arte)}
       <div><b>${g.tema}</b><h3>${escapar(g.titulo)}</h3><p>${escapar(g.resumo)}</p><span>Ler guia</span></div></a>`).join("");
@@ -48,11 +52,13 @@ export function gerar(base=pages){
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${site}gigi-q-48.png"><link rel="stylesheet" href="${rel}blog.css">
 <script type="application/ld+json">${JSON.stringify(dados).replaceAll("<","\\u003c")}</script>
+${caminho?`<script type="application/ld+json">${JSON.stringify(caminho).replaceAll("<","\\u003c")}</script>`:""}
 </head><body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header><a class="marca" href="${site}" aria-label="Ped Questões, início"><img src="${rel}marca.webp" alt="Ped Questões" width="164" height="55"><img class="letras" src="${rel}marca.webp" alt="" width="164" height="55"></a>
 <nav aria-label="Navegação do blog"><a href="${rel}">Blog</a><a class="acao" href="${site}#/treinar">Treinar</a></nav></header>
 <main id="conteudo">
+${guia?`<nav class="caminho" aria-label="Caminho da página"><a href="../">Blog Ped Questões</a> <span aria-hidden="true">/</span> <span aria-current="page">${escapar(titulo)}</span></nav>`:""}
 <section class="capa"><div><b>${guia?.tema??"Blog Ped Questões"}</b>
 <h1>${escapar(titulo)}</h1><p>${escapar(resumo)}</p></div><aside aria-hidden="true">${capa(arte)}${guia?"":'<img class="gigi" src="estudando.webp" alt="">'}</aside></section>
 ${guia?`<article>
