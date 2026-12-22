@@ -4,7 +4,7 @@ import type {Dados,Tentativa} from "./tipos";
 
 const tabela="ped_progresso";
 type Recibo={em:number;ids:string[]};
-const reciboDe=(usuario:string)=>"ped:confirmacao:v1:"+usuario;
+export const reciboDe=(usuario:string)=>"ped:confirmacao:v1:"+usuario;
 const identificador=(t:Tentativa)=>t.id+"/"+t.data;
 
 export function confirmarHistorico(usuario:string,historico:Tentativa[]){

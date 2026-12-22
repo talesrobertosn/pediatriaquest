@@ -1,4 +1,5 @@
 import {refletirConta} from "../componentes/AcessoConta";
+import {conferirSaida} from "./saidaLocal";
 import {TreinoVisitante} from "./TreinoVisitante";
 import {selecionarEstudo} from "./historico";
 import {acompanharDesempenho,saldoHistorico} from "./sincronia";
@@ -106,13 +107,25 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
     return ()=>{ativo=false;abort.abort();data.subscription.unsubscribe()};
   },[url,chave]);
 
-  async function sair(){
-    if (ocupado || !cliente) return;
-    aguardar(true);
+  const [autorizada,autorizar]=useState<string>();
+  async function sair(remover=false){
+    if (ocupado || !cliente || !conta || (remover&&autorizada!==conta.id)) return;
+    aguardar(true);autorizar(undefined);
     try {
+      let limpar:(()=>boolean)|undefined;
+      if(remover){
+        avisar("Conferindo respostas, notas e favoritas na nuvem…");
+        limpar=await conferirSaida(cliente,conta.id,props.dados).catch(()=>undefined);
+        if(!limpar){
+          avisar("Não foi possível confirmar todos os dados na nuvem. Você continua na conta. Confira Progresso na nuvem ou saia mantendo a cópia local.");
+          return;
+        }
+      }
       const {error} = await cliente.auth.signOut({scope:"local"});
       if (error) throw error;
-      avisar("Você saiu neste dispositivo.");
+      avisar(!limpar?"Você saiu neste dispositivo.":limpar()
+        ?"Você saiu. A cópia local das respostas, notas e favoritas desta conta foi removida."
+        :"Você saiu, mas não foi possível confirmar a remoção local. Confira os dados neste aparelho.");
     } catch {
       avisar("Não foi possível sair. Tente novamente.");
     } finally { aguardar(false) }
@@ -121,10 +134,20 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
   return <section className="mp-avanco mp-conta" id="ped-login" tabIndex={-1}>
     <h2>Conta Ped Questões</h2>
     <p>{google?"Use o Google para entrar ou criar sua conta. ":""}Por enquanto, o envio de e-mails de confirmação e links de acesso está limitado à equipe.</p>
-    <p>As cópias locais permanecem neste navegador mesmo depois de sair. Use um dispositivo pessoal.</p>
+    <p>A saída comum mantém a cópia local neste navegador. Prefira um dispositivo pessoal.</p>
     <p role="status">{aviso}</p>
     {conta===undefined || !cliente ? <p>Verificando acesso…</p> : conta ? <>
-      <div><strong>{conta.email}</strong><button className="botao" disabled={ocupado} onClick={sair}>Sair neste dispositivo</button></div>
+      <div><strong>{conta.email}</strong><button className="botao" disabled={ocupado} onClick={()=>void sair()}>Sair neste dispositivo</button></div>
+      {!!(props.dados.historico.length||props.dados.favoritas.length||Object.keys(props.dados.notas).length)&&
+        <details key={conta.id} className="pa-visitante" onToggle={e=>{if(!e.currentTarget.open)autorizar(undefined)}}>
+          <summary>Sair e remover a cópia de treino deste aparelho</summary>
+          <p>Vamos conferir na nuvem todas as respostas, notas e favoritas desta conta antes de remover a cópia local. Ao voltar, use Progresso na nuvem para recuperar notas e favoritas.</p>
+          <p>O treino sem login, as sessões, o perfil, as leituras e outros dados deste navegador permanecem aqui.</p>
+          <label><input type="checkbox" disabled={ocupado} checked={autorizada===conta.id}
+            onChange={e=>autorizar(e.target.checked?conta.id:undefined)}/> Quero remover apenas a cópia local confirmada na nuvem.</label>
+          <button type="button" className="botao" disabled={ocupado||autorizada!==conta.id}
+            onClick={()=>void sair(true)}>Conferir, sair e remover</button>
+        </details>}
       {!copiaCompletaAtiva() && <p role="status">{sincronizacao}</p>}
       {saldo && <div className="ped-saldo">
         <strong>{saldo.pendentes===0?"Nenhuma resposta aguardando confirmação":

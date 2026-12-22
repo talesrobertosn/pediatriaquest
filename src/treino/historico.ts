@@ -54,6 +54,10 @@ export function selecionarEstudo(usuario:string | null, legado=false){
   chaveDados=proxima;
   window.dispatchEvent(new StorageEvent("storage",{key:chaveDados}));
 }
+export function pertenceAConta(chave:string,usuario:string){
+  return !!usuario && usuario!=="visitante" &&
+    (chave===original+":"+usuario || (chave===original&&ler<string>(dono,"")===usuario));
+}
 export const chaveSessoes = "ped:rodadas:v1";
 
 export function ler<T>(chave:string,padrao:T):T {
