@@ -37,3 +37,19 @@ Escolha uma fonte de luz para cada cena. No quintal, a sombra da árvore atraves
 ## Assinatura da Gigi
 
 Use a Gigi lendo o livro azul de castelo em `src/arte/marca.webp`. A assinatura acompanha o tema automaticamente. Preserve as cores da girafa, do livro e da estrela. As letras passam de castanho no modo claro a creme no escuro sobre fundo transparente. Evite uma placa branca atrás da marca.
+
+## Guache fosca, sempre
+
+(Decisão do Tales, 22/12/2026, depois de recusar uma leva de artes "muito 3D".)
+
+A arte é pintura de guache fosca em 2D. Não tem brilho de plástico, vidro ou metal, degradê liso, luz de contorno nem volume de boneco. A saturação não passa da que está nas imagens aprovadas. O contorno castanho é fino e varia de espessura.
+
+Toda arte nova parte das imagens aprovadas como entrada do gerador, e não só da descrição em palavras: `src/arte/turma/leitura-gigi-1.webp`, `leitura-pepe-1.webp` e `leitura-tata-1.webp` para personagens e objetos; `src/arte/casa/quintal-dia.webp` e `quintal-noite.webp` para cenários. Antes de entrar no site, a arte nova é posta ao lado delas. Se não parecer do mesmo livro e da mesma mão, é refeita.
+
+## Tudo se mexe
+
+(Pedido do Tales, 22/12/2026: animação "quase como em 30 FPS".)
+
+A turma e os cenários têm movimento contínuo e fluido, com pelo menos 30 quadros por segundo: respiração, piscada irregular, orelha, cauda, folhas, cortina, luz. Cada gesto tem preparação e assentamento. O movimento nunca muda o rosto, a proporção ou a pincelada aprovados.
+
+Continuam valendo: ninguém se mexe durante uma questão, a pausa e a preferência por menos movimento mostram a arte parada, e a área de leitura fica livre.
