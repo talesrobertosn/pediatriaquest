@@ -1,3 +1,4 @@
+import {EstudoOffline} from "./EstudoOffline";
 import {descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,type PreviaRitmo} from "./backupRitmo";
 import {exportarPerfil,validarPerfil,mesclarPerfil,type BackupPerfil} from "./backupPerfil";
 import {exportarEstudo,validarEstudo,mesclarEstudo} from "./backupEstudo";
@@ -28,7 +29,7 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
 type PropsBackup={dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean;aberto?:boolean};
 
 export function Backup(props:PropsBackup){
-  return <Arquivo key={versaoConta} {...props}/>;
+  return <><Arquivo key={versaoConta} {...props}/><EstudoOffline/></>;
 }
 
 function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
