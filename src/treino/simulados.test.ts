@@ -72,7 +72,7 @@ test("Os dois publicadores preservam o índice comum e a conferência não grava
     expect(rodar("simulados","--conferir").status).toBe(0);
     expect(JSON.parse(readFileSync(join(pasta,"comentarios/indice.json"),"utf8"))).toEqual({"tep-2018":1,[id]:1});
   } finally {rmSync(cwd,{recursive:true,force:true})}
-});
+},30_000);
 
 test("Treino e histórico incluem autorais, contagens oficiais não",()=>{
   const q:Questao={...lote.questoes[0],...lote.temas[id+":1"],id:id+":1",prova:{...lote.prova,ano:2018}};

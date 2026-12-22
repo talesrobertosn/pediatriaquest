@@ -30,5 +30,5 @@ export type ResumoCurto = {id:string; titulo:string};
 /** Índice dos resumos pelo título, para achar o resumo de um assunto. */
 export function indiceDeResumos(resumos:ResumoCurto[]) {
   const porTitulo=new Map(resumos.map(r=>[semAcento(r.titulo),r]));
-  return (assunto:string)=>porTitulo.get(semAcento(APELIDOS[assunto]??assunto));
+  return (assunto:string)=>porTitulo.get(semAcento(assunto))??porTitulo.get(semAcento(APELIDOS[assunto]??""));
 }
