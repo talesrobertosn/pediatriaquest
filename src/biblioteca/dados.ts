@@ -10,9 +10,16 @@ import {cores,separar,type Bloco,type Marca} from "./leitor/texto";
  *   ped:leitor:v1:<id> (grifos e notas), ped:leitor:v1:<id>:pos (bloco em que parou), ped:leitor:visual:v1.
  * Chaves novas, só acrescentadas: ped:livros:leituras (progresso por resumo) e ped:livros:vista.
  */
-export type Resumo={id:string;titulo:string;area:string;texto:string};
+export type Referencia=string|{livro:string;edicao?:string;capitulo?:string;pagina?:string};
+/**
+ * Os campos opcionais só existem nos resumos do padrão novo (scripts/resumos/publicar.mjs): assuntos do banco,
+ * questões explicadas, a seção em que cada uma aparece e as referências de livro.
+ */
+export type Resumo={id:string;titulo:string;area:string;texto:string;subtemas?:string[];questoes?:string[];
+  ligacoes?:{secao:string;questoes:string[]}[];referencias?:Referencia[];geradoEm?:string;conferido?:boolean};
 export type Secao={id:string;titulo:string;nivel:number};
-export type Livro=Resumo&{slug:string;cor:string;volume:number;palavras:number;minutos:number;blocos:Bloco[];secoes:Secao[]};
+/** `antigo`: resumo curto da primeira leva, ainda não reescrito no padrão novo. Vai para o fim das fileiras. */
+export type Livro=Resumo&{antigo:boolean;slug:string;cor:string;volume:number;palavras:number;minutos:number;blocos:Bloco[];secoes:Secao[]};
 export type Leitura={bloco:string;fracao:number;progresso:number;em:number;concluidoEm?:number};
 export type Estado="novo"|"andamento"|"concluido";
 
@@ -21,7 +28,12 @@ export const AVISO_CLINICO="Prévia para estudo do TEP. Os textos aguardam revis
 export const normal=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export const slug=(s:string)=>normal(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
-/** As 13 grandes áreas: cor da capa e o tema correspondente no banco de questões. */
+export const SELO_ANTIGO="versão antiga, em reescrita";
+/** Os resumos do padrão novo primeiro; os antigos no fim, na ordem em que estavam. */
+export const novosPrimeiro=<T extends {antigo:boolean}>(lista:T[])=>[...lista.filter(l=>!l.antigo),...lista.filter(l=>l.antigo)];
+export const textoDaReferencia=(r:Referencia)=>typeof r==="string"?r:[r.livro,r.edicao,r.capitulo,r.pagina&&(/^\s*p/i.test(r.pagina)?r.pagina:"p. "+r.pagina)].filter(Boolean).join(", ");
+
+/** As 15 grandes áreas: cor da capa e o tema correspondente no banco de questões. */
 export const AREAS:Record<string,{cor:string;tema:string}>={
   "Adolescência":{cor:"#7A4E8C",tema:"Adolescência"},
   "Cardio":{cor:"#B0453E",tema:"Cardiologia"},
@@ -36,6 +48,8 @@ export const AREAS:Record<string,{cor:string;tema:string}>={
   "Neonatologia":{cor:"#A8506E",tema:"Neonatologia"},
   "Neuro":{cor:"#5553A6",tema:"Neurologia"},
   "Respiratório":{cor:"#237890",tema:"Respiratório"},
+  "Ética e proteção da criança":{cor:"#4A6274",tema:"Ética e proteção da criança"},
+  "Outros temas":{cor:"#6B5B4D",tema:"Outros temas"},
 };
 export const corDaArea=(area:string)=>AREAS[area]?.cor ?? "#6F6080";
 
@@ -45,7 +59,7 @@ export function montar(itens:Resumo[]):Livro[]{
     const blocos=separar(r.texto);
     const volume=(ordem.get(r.area)??0)+1;ordem.set(r.area,volume);
     const palavras=r.texto.split(/\s+/).length;
-    return {...r,slug:slug(r.area),cor:corDaArea(r.area),volume,palavras,minutos:Math.ceil(palavras/200),blocos,
+    return {...r,antigo:!Array.isArray(r.referencias),slug:slug(r.area),cor:corDaArea(r.area),volume,palavras,minutos:Math.ceil(palavras/200),blocos,
       secoes:blocos.filter(b=>b.nivel).map(b=>({id:b.id,titulo:b.texto.replace(/\*\*|==/g,""),nivel:b.nivel}))};
   });
 }
@@ -83,7 +97,12 @@ export function usarLigacoes(){
   useEffect(()=>{let vivo=true;carregarLigacoes().then(x=>{if(vivo)definir(x)}).catch(()=>{});return ()=>{vivo=false}},[]);
   return l;
 }
-export const questoesDoResumo=(l:Ligacoes|null,livro:{titulo:string})=>l?.porResumo.get(normal(livro.titulo)) ?? [];
+/** As questões do assunto (pelo título e pelos subtemas do resumo) mais as que o resumo explica, sem repetir. */
+export function questoesDoResumo(l:Ligacoes|null,livro:{titulo:string;subtemas?:string[];questoes?:string[]}){
+  if(!l)return [];
+  const chaves=new Set([livro.titulo,...(livro.subtemas??[])].map(normal));
+  return [...new Set([...[...chaves].flatMap(k=>l.porResumo.get(k)??[]),...(livro.questoes??[]).filter(q=>l.classe.has(q))])];
+}
 
 /** Abre uma sessão de treino com as questões do tema, no mesmo formato de rodada que o Treinar grava. */
 export async function praticar(ids:string[],titulo:string){

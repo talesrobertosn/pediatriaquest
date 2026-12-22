@@ -9,8 +9,9 @@ import {gravar,ler} from "../treino/historico";
 import {TextoEditorial,TextoEmLinha} from "../treino/sessao/TextoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
-import {AREAS,AVISO_CLINICO,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
+import {AREAS,AVISO_CLINICO,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
 import {Guia,guiaVisto,type PassoGuia} from "./Guia";
+import {Referencias} from "./Referencias";
 import "./leitor.css";
 
 /**
@@ -79,7 +80,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const paginado=visual.modo==="paginas";
   const lido=est.lidos.includes(livro.id),favorito=est.favoritos.includes(livro.id);
   const ids=useMemo(()=>questoesDoResumo(ligacoes,livro),[ligacoes,livro]);
-  const ordenados=useMemo(()=>Object.keys(AREAS).flatMap(a=>livros.filter(l=>l.area===a)),[livros]);
+  const ordenados=useMemo(()=>Object.keys(AREAS).flatMap(a=>novosPrimeiro(livros.filter(l=>l.area===a))),[livros]);
   const proximo=ordenados[ordenados.findIndex(l=>l.id===livro.id)+1];
   const partes=useMemo(()=>livro.secoes.filter(s=>s.nivel===2),[livro]);
 
@@ -375,6 +376,11 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     definirPraticando(true);gravarPos.current();
     if(!await praticar(ids,"Resumo: "+livro.titulo).catch(()=>false)){definirPraticando(false);avisar({texto:"Não foi possível abrir as questões agora. Tente de novo."})}
   };
+  // Questão citada no texto ("TEP 2019, questão 38") ou o botão de um quadro "Como caiu no TEP": abre o treino com elas.
+  const fazerQuestoes=async(lista:string[])=>{
+    gravarPos.current();
+    if(!await praticar(lista,"Resumo: "+livro.titulo).catch(()=>false))avisar({texto:"Não foi possível abrir a questão agora. Tente de novo."});
+  };
   const estilo={"--lr-fonte":visual.fonte+"px","--lr-linha":String(visual.espaco),"--lr-largura":visual.largura+"px","--capa":livro.cor} as CSSProperties;
   const botao=(nome:string,rotulo:string,icone:ReactNode,p:Painel,extra?:ReactNode)=><button type="button" className="lr-ferr" data-guia={"lr-"+nome} aria-expanded={painel===p} aria-controls="lr-painel" onClick={()=>alternarPainel(p)} title={rotulo}>{icone}<span>{rotulo}</span>{extra}</button>;
 
@@ -416,12 +422,14 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
           <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length} partes</span>{ids.length>0&&<span>{ids.length} {ids.length===1?"questão":"questões"} do tema</span>}</p>
           <p className="lr-dica">Selecione qualquer trecho para destacar ou anotar. Tudo fica salvo neste navegador.</p>
           <p className="lr-clinico">{AVISO_CLINICO}</p>
+          {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
         </header>
         {livro.blocos.map(b=><div className={"lr-bloco"+(b.nivel?" lr-bloco--titulo lr-bloco--n"+b.nivel:"")+(marcados.has(b.id)?" lr-marcado":"")} key={b.id}>
-          <div data-bloco={b.id}>{b.nivel===2?<h2><TextoEmLinha texto={b.texto}/></h2>:b.nivel===3?<h3><TextoEmLinha texto={b.texto}/></h3>:<TextoEditorial texto={b.texto}/>}</div>
+          <div data-bloco={b.id}>{b.nivel===2?<h2><TextoEmLinha texto={b.texto}/></h2>:b.nivel===3?<h3><TextoEmLinha texto={b.texto}/></h3>:<TextoEditorial texto={b.texto} aoQuestao={fazerQuestoes}/>}</div>
           {comNota.has(b.id)&&<button type="button" className="lr-margem" aria-label="Abrir a nota deste trecho" title={comNota.get(b.id)!.nota}
             onClick={e=>{e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();abrirCartao({id:comNota.get(b.id)!.id,x:r.left,y:r.bottom})}}><StickyNote size={16}/></button>}
         </div>)}
+        <Referencias lista={livro.referencias}/>
         <section className="lr-fim" aria-label="Fim do resumo">
           <p className="lr-fim__selo">{lido?<><Check size={15} strokeWidth={3}/> Leitura concluída</>:"Fim do resumo"}</p>
           <h2>{lido?<>Você concluiu <em>{livro.titulo}</em></>:<>Você chegou ao fim de <em>{livro.titulo}</em></>}</h2>
