@@ -1,6 +1,7 @@
-import {createReadStream,createWriteStream,existsSync,mkdirSync,readdirSync,renameSync,rmSync,statSync} from "node:fs";
+import {createReadStream,createWriteStream,existsSync,linkSync,mkdirSync,readdirSync,rmSync,statSync} from "node:fs";
 import {extname,join,resolve} from "node:path";
 import {pipeline} from "node:stream/promises";
+import type {WriteStream} from "node:fs";
 import type {Plugin} from "vite";
 
 /**
@@ -41,8 +42,15 @@ export function bibliotecaLocal():Plugin{
     const dir=join(raiz,pasta);
     if(!existsSync(dir))return [];
     return readdirSync(dir,{withFileTypes:true}).filter(e=>e.isFile()&&nomeSeguro(e.name))
-      .map(e=>{const s=statSync(join(dir,e.name));return {nome:e.name.normalize("NFC"),tamanho:s.size,em:s.mtimeMs}})
+      // O nome vai como está no disco: um arquivo posto direto na pasta pode ter os acentos em outra forma Unicode.
+      .map(e=>{const s=statSync(join(dir,e.name));return {nome:e.name,tamanho:s.size,em:s.mtimeMs}})
       .sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  };
+  /** O nome real, no disco, do arquivo pedido (a comparação ignora a forma Unicode dos acentos). */
+  const achar=(pasta:string,nome:string):string|undefined=>{
+    const dir=join(raiz,pasta);
+    if(!existsSync(dir))return undefined;
+    return readdirSync(dir,{withFileTypes:true}).find(e=>e.isFile()&&e.name.normalize("NFC")===nome)?.name;
   };
   return {
     name:"biblioteca-local-ped",
@@ -64,9 +72,10 @@ export function bibliotecaLocal():Plugin{
           const [pasta,bruto]=partes;
           const nome=partes.length===2&&PASTAS.includes(pasta as Pasta)?nomeSeguro(bruto):null;
           if(!nome)return responder(400,{erro:"Arquivo não aceito. Use PDF, EPUB, planilha, documento, imagem ou ZIP."});
-          const destino=join(raiz,pasta,nome);
+          const real=achar(pasta,nome);
           if(req.method==="GET"){
-            if(!existsSync(destino))return responder(404,{erro:"Arquivo não encontrado."});
+            if(!real)return responder(404,{erro:"Arquivo não encontrado."});
+            const destino=join(raiz,pasta,real);
             res.setHeader("Content-Type",TIPOS[extname(nome).toLowerCase()]);
             res.setHeader("Content-Length",statSync(destino).size);
             res.setHeader("Content-Disposition","inline; filename*=UTF-8''"+encodeURIComponent(nome));
@@ -75,13 +84,25 @@ export function bibliotecaLocal():Plugin{
           if(req.method==="PUT"){
             // O cabeçalho próprio impede que outro site aberto no navegador mande arquivos para cá.
             if(req.headers["x-ped-local"]!=="1")return responder(403,{erro:"Pedido recusado."});
-            if(existsSync(destino))return responder(409,{erro:"Já existe um arquivo com este nome na pasta."});
+            const repetido=()=>responder(409,{erro:"Já existe um arquivo com este nome na pasta, ou ele está sendo enviado agora."});
+            if(real)return repetido();
             mkdirSync(join(raiz,pasta),{recursive:true});
-            const parte=destino+".parte";
+            const destino=join(raiz,pasta,nome),parte=destino+".parte";
+            // "wx" reserva o nome: de dois envios iguais ao mesmo tempo, só o primeiro abre o arquivo; o outro recebe 409
+            // sem tocar no que o primeiro está gravando.
+            let saida:WriteStream;
+            try{saida=createWriteStream(parte,{flags:"wx"});await new Promise<void>((ok,falha)=>{saida.once("open",()=>ok());saida.once("error",falha)})}
+            catch(e){if((e as NodeJS.ErrnoException).code==="EEXIST")return repetido();throw e}
             try{
-              await pipeline(req,createWriteStream(parte));
-              renameSync(parte,destino);
-            }catch(e){rmSync(parte,{force:true});throw e}
+              await pipeline(req,saida);
+              // linkSync falha se o destino já existir; renameSync substituiria.
+              linkSync(parte,destino);
+            }catch(e){
+              rmSync(parte,{force:true});
+              if((e as NodeJS.ErrnoException).code==="EEXIST")return repetido();
+              throw e;
+            }
+            rmSync(parte,{force:true});
             return responder(201,{nome,tamanho:statSync(destino).size});
           }
           responder(405,{erro:"Pedido não aceito."});
