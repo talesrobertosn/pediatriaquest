@@ -1,0 +1,16 @@
+Ped Questões
+
+Confirme sua identidade
+
+Para concluir a alteração na sua conta, digite este código na tela em que fez o pedido. Não compartilhe o código com ninguém.
+
+{{ .Token }}
+
+O botão abre o site e não confirma a alteração.
+
+Abrir o Ped Questões
+{{ .SiteURL }}
+
+A Gigi marcou a página enquanto você cuida da conta.
+
+Você recebeu esta mensagem em {{ .Email }} porque uma alteração na conta exigiu uma nova verificação no Ped Questões. Se não reconhece o pedido, pode ignorar esta mensagem.
