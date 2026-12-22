@@ -1,3 +1,4 @@
+import {usarFocoModal} from "../../componentes/usarFocoModal";
 import { useEffect, useState } from 'react'
 import { Icone } from '../ped'
 
@@ -69,6 +70,7 @@ function Dedos({ gesto }: { gesto: Gesto }) {
  * na primeira visita; depois, só pelo botão "Como usar".
  */
 export function GuiaControles({ toque, aoFechar }: { toque: boolean; aoFechar: () => void }) {
+  const modal=usarFocoModal();
   const passos = toque ? PASSOS_TOQUE : PASSOS_MOUSE
   const [i, definirI] = useState(0)
   const p = passos[i]
@@ -83,7 +85,7 @@ export function GuiaControles({ toque, aoFechar }: { toque: boolean; aoFechar: (
     return () => window.removeEventListener('keydown', tecla)
   }, [passos.length, aoFechar])
   return (
-    <div className="gc" role="dialog" aria-labelledby="gc-titulo">
+    <div className="gc" ref={modal} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="gc-titulo">
       <div className="gc__cartao">
         <button type="button" className="at-convite__fechar" onClick={aoFechar} aria-label="Fechar o tutorial" title="Fechar (abre de novo em Como usar)"><Icone nome="fechar" tamanho={18} /></button>
         <p className="at-selo">{toque ? 'Como usar com os dedos' : 'Como usar com o mouse'} · {i + 1}/{passos.length}</p>

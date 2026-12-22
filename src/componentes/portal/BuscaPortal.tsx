@@ -1,4 +1,5 @@
 import {rotaDoEndereco} from "../../rota";
+import {lerRecentes} from "./recentes";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { ferramentas } from "../../../nucleo/catalogo";
@@ -26,22 +27,8 @@ interface Livro { id: string; titulo: string; area: string; partes: string[] }
 export const normalizar = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const palavras = (t: string) => normalizar(t).split(/[^a-z0-9]+/).filter(Boolean);
 
-const CHAVE_RECENTES = "ped:portal:recentes";
-const calculadoras: Pagina[] = ferramentas.map((f) => ({ destino: "/calculadoras/" + f.id, rotulo: f.nome, texto: f.descricao, icone: "calculadoras", chaves: f.grupo }));
 
-/** As últimas páginas abertas nesta visita (só os endereços; some ao fechar a aba). */
-export function lerRecentes(): string[] {
-  try {
-    const ids: unknown = JSON.parse(sessionStorage.getItem(CHAVE_RECENTES) ?? "[]");
-    return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
-  } catch { return []; }
-}
-export function registrarVisita() {
-  const id = rotaDoEndereco().replace(/^#\/?/, "").replace(/\?.*$/, "");
-  if (!id || id.startsWith("sessao") || id === "menu") return;
-  try { sessionStorage.setItem(CHAVE_RECENTES, JSON.stringify([id, ...lerRecentes().filter((r) => r !== id)].slice(0, 4))); }
-  catch { /* O menu também funciona sem armazenamento. */ }
-}
+const calculadoras: Pagina[] = ferramentas.map((f) => ({ destino: "/calculadoras/" + f.id, rotulo: f.nome, texto: f.descricao, icone: "calculadoras", chaves: f.grupo }));
 
 let livrosP: Promise<Livro[]> | null = null;
 const carregarLivros = () => (livrosP ??= fetch(import.meta.env.BASE_URL + "biblioteca-tep.json")

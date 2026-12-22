@@ -239,5 +239,5 @@ export type ResumoBiblioteca={id:string;titulo:string;area:string;minutos:number
 let pedidoBiblioteca:Promise<ResumoBiblioteca[]>|undefined;
 /** Os resumos publicados (título, área e tempo de leitura). O texto não fica na memória da página inicial. */
 export function biblioteca(){
-  return pedidoBiblioteca??=Promise.resolve(__LIVROS_PED__);
+  return pedidoBiblioteca??=import("./livros").then(m=>m.livros);
 }

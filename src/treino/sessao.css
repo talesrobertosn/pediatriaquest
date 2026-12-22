@@ -211,8 +211,8 @@
 .ped-sessao .ped-av__fechar{margin-left:auto}
 .ped-sessao .ped-av__regua{display:flex;gap:4px}
 .ped-sessao .ped-av button.ped-av__nota{width:34px;min-height:36px;padding:0;border-radius:9px;color:var(--ped-texto-2);font-weight:700;font-variant-numeric:tabular-nums}
-.ped-sessao .ped-av button.ped-av__nota:is([data-acesa=true],[aria-checked=true]){background:var(--av-cor);border-color:var(--av-cor);color:#fff}
-.ped-sessao .ped-av__dada{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--av-cor);color:#fff;font-weight:700}
+.ped-sessao .ped-av button.ped-av__nota:is([data-acesa=true],[aria-checked=true]){background:var(--av-cor);border-color:var(--av-cor);color:var(--av-tinta)}
+.ped-sessao .ped-av__dada{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--av-cor);color:var(--av-tinta);font-weight:700}
 .ped-sessao .ped-av__mudar{border:0;background:none;color:var(--ped-marca-forte);text-decoration:underline}
 .ped-sessao .ped-av__acoes{justify-content:space-between}
 .ped-sessao .ped-av__erro{border-style:dashed;color:var(--ped-nao)}

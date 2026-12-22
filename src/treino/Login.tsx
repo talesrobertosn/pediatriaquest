@@ -41,7 +41,7 @@ export default function Login(){
         <p>Suas respostas acompanham a conta. Ao entrar aqui, você sai do outro aparelho. Para responder às questões, é preciso ter uma conta.</p>
         <a href="#/temas">Ver os temas que mais caem</a>
       </div>
-      <img src={gigi} alt="" width="560" height="560"/>
+      <img src={gigi} alt="" width="560" height="560" decoding="async" {...{fetchpriority:"high"}}/>
       {confirmando?<p role="status" className="ped-acesso">Confirmando o acesso…</p>:
         ativa&&mensagem?<section className="ped-acesso"><p>Já existe uma conta aberta neste navegador.</p>
           <a href="#/minha-pagina">Abrir Minha página</a>{" · "}<a href="#/minha-pagina/dados">Conferir conta e sair</a></section>:

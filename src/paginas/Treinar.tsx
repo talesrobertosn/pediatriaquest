@@ -1,10 +1,10 @@
 import {ConferirAvulsa} from "../treino/nacional/Chamada";
-import {Conquistas} from "../treino/Conquistas";
+const Conquistas=lazy(()=>import("../treino/Conquistas").then(m=>({default:m.Conquistas})));
 import {AvisosConquistas} from "../treino/conquistas/AvisosConquistas";
-import {MinhaPagina} from "../treino/MinhaPagina";
-import {Cronograma} from "../treino/Cronograma";
-import {Backup} from "../treino/Backup";
-import {useEffect,useMemo,useState} from "react";
+const MinhaPagina=lazy(()=>import("../treino/MinhaPagina").then(m=>({default:m.MinhaPagina})));
+const Cronograma=lazy(()=>import("../treino/Cronograma").then(m=>({default:m.Cronograma})));
+const Backup=lazy(()=>import("../treino/Backup").then(m=>({default:m.Backup})));
+import {lazy,useEffect,useMemo,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {acervo} from "../treino/acervo";
 import {usarAcesso} from "../treino/niveis";
@@ -16,9 +16,9 @@ import {acrescentar,ler,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRe
 import {usarDiaAtual} from "../util/usarDiaAtual";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
-import {Filtros} from "../treino/Filtros";
-import {Sessao} from "../treino/Sessao";
-import {Desempenho} from "../treino/Desempenho";
+const Filtros=lazy(()=>import("../treino/Filtros").then(m=>({default:m.Filtros})));
+const Sessao=lazy(()=>import("../treino/Sessao").then(m=>({default:m.Sessao})));
+const Desempenho=lazy(()=>import("../treino/Desempenho").then(m=>({default:m.Desempenho})));
 import "./Treinar.css";
 
 const tipos = {objetiva:"Objetivas", discursiva:"Discursivas", externa:"Outras provas",simulado:"Ped Simulados"};

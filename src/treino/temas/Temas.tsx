@@ -126,7 +126,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const avisoRecentes=semTemas.length>0&&<>As edições de {listar(semTemas.map(e=>e.ano))} ainda não têm questões com tema e ficam fora de qualquer período.</>;
 
   if(!ranking.base) return <section className="tq"><div className="tq-vazio">
-    <img className="tq-vazio__arte" src={escuro?vazioNoite:vazioDia} alt="" width={200} height={150} decoding="async" draggable={false}/>
+    <img className="tq-vazio__arte" src={escuro?vazioNoite:vazioDia} alt="" width={200} height={150} decoding="async" draggable={false} loading="lazy"/>
     <div><h2>Ainda não há questões com tema para contar</h2>
       <p>O ranking aparece aqui assim que as objetivas do TEP forem classificadas por área e por assunto. Enquanto isso, você pode treinar por edição.</p>
       <a className="botao principal" href="#/treinar">Treinar por prova <ArrowRight size={16}/></a></div>
@@ -216,7 +216,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
             :"Que tal começar pelo primeiro dos "+top.length+" assuntos que mais caíram?"}</p>}
       </div>
       <div className="tq-heroi__lado">
-        <img className="tq-heroi__gigi" src={escuro?gigiNoite:gigiDia} alt="" width={260} height={195} decoding="async" draggable={false}/>
+        <img className="tq-heroi__gigi" src={escuro?gigiNoite:gigiDia} alt="" width={260} height={195} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
         <ol className="tq-passos" aria-label="Como usar esta página">
           <li><span className="tq-numero" aria-hidden="true">1</span><span><strong>Escolha a área</strong><span>A barra mostra quanto ela ocupou das provas.</span></span></li>
           <li><span className="tq-numero" aria-hidden="true">2</span><span><strong>Veja os assuntos que mais caíram</strong><span>Em ordem, do mais cobrado para o menos.</span></span></li>

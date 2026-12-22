@@ -1,4 +1,5 @@
-import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from "react";
+import {usarFocoModal} from "../componentes/usarFocoModal";
+import {useEffect,useLayoutEffect,useState,type CSSProperties} from "react";
 import {createPortal} from "react-dom";
 import {ChevronLeft,ChevronRight,X} from "lucide-react";
 import {gravar,ler} from "../treino/historico";
@@ -31,7 +32,7 @@ export function Guia({id,titulo,passos,aoFechar}:{id:string;titulo:string;passos
   const [validos]=useState(()=>passos.filter(p=>!p.alvo||document.querySelector(p.alvo)));
   const [n,ir]=useState(0);
   const [caixa,medir]=useState<DOMRect|null>(null);
-  const cartao=useRef<HTMLDivElement>(null);
+  const cartao=usarFocoModal();
   const passo=validos[n];
   const fechar=aoFechar;
   // "Já vi" vale desde que o tour abre: quem sai da página sem fechar não encontra o tour de novo.

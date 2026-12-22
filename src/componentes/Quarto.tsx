@@ -38,8 +38,8 @@ export function Quarto({vitrine=false}:{vitrine?:boolean}) {
   const luz = escuro ? "Ver de dia" : "Ver à noite";
   return (
     <div className={vertical ? "quarto-turma vertical" : "quarto-turma"} role="group" aria-label="Quarto da turma" data-noite={escuro} data-pausa={pausa}>
-      <picture><source media="(max-width:600px)" srcSet={verticalDia}/><img className="cenario" src={dia} alt="" /></picture>
-      <picture><source media="(max-width:600px)" srcSet={verticalNoite}/><img className="cenario lunar" src={noite} alt="" /></picture>
+      <picture><source media="(max-width:600px)" srcSet={verticalDia}/><img className="cenario" src={dia} alt="" width={1168} height={657} decoding="async" {...{fetchpriority:!escuro?"high":"low"}}/></picture>
+      <picture><source media="(max-width:600px)" srcSet={verticalNoite}/><img className="cenario lunar" src={noite} alt="" width={1168} height={657} decoding="async" {...{fetchpriority:escuro?"high":"low"}}/></picture>
       <button type="button" title={luz} aria-label={luz} className="abajur" onClick={trocar} />
       {ordem.map((quem) => <Ator key={quem} quem={quem} pausa={pausa} rodada={rodada} vitrine={vitrine} />)}
       <div className="controle-quarto">

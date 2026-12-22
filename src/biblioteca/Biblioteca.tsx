@@ -1,3 +1,4 @@
+import {usarFocoModal} from "../componentes/usarFocoModal";
 import altaDia from "../arte/casa/biblioteca-alta-dia.webp";
 import altaNoite from "../arte/casa/biblioteca-alta-noite.webp";
 import tataLivros from "../arte/turma/biblioteca-vazia-tata.webp";
@@ -57,7 +58,7 @@ export function Biblioteca({id}:{id?:string}){
 
 function Arte(){
   const {escuro}=useTurma();
-  return <picture><source media="(max-width: 860px)" srcSet={escuro?altaNoite:altaDia}/><img className="bb-palco__arte" src={escuro?salaNoite:salaDia} alt="" width={1254} height={410} decoding="async" draggable={false}/></picture>;
+  return <picture><source media="(max-width: 860px)" srcSet={escuro?altaNoite:altaDia}/><img className="bb-palco__arte" src={escuro?salaNoite:salaDia} alt="" width={1254} height={410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></picture>;
 }
 const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div></header>;
 
@@ -135,7 +136,7 @@ function Salao({livros}:{livros:Livro[]}){
 
   return <div className={"bb bb--"+vista}>
     <header className="bb-salao">
-      <div className="bb-palco"><Arte/><span className="bb-palco__veu" aria-hidden="true"/><img className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false}/></div>
+      <div className="bb-palco"><Arte/><span className="bb-palco__veu" aria-hidden="true"/><img className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
       <div className="bb-entrada">
         <div className="bb-placa">
           <p className="bb-placa__selo">Biblioteca do TEP</p>
@@ -181,7 +182,7 @@ function Salao({livros}:{livros:Livro[]}){
     </div>}
 
     {!filtrados.length&&<div className="bb-vazio" role="status">
-      <img src={tataLivros} alt="" width={140} height={105}/>
+      <img src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       {soBusca>0?<>
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
         <p>A busca acha, mas a área ou o progresso escolhidos tiram {soBusca===1?"ele":"eles"} da tela.</p>
@@ -377,23 +378,16 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
 
 // ── A ficha do volume: abre ao lado (no celular, sobe de baixo) ──
 function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{livro:Livro;leitura?:Leitura;questoes:number|null;grifos:number;favorito:boolean;aoFavoritar:()=>void;aoFechar:()=>void}){
-  const caixa=useRef<HTMLDivElement>(null);
+  const caixa=usarFocoModal();
   const [todas,verTodas]=useState(false);
   useEffect(()=>{
-    const antes=document.activeElement as HTMLElement|null;
-    caixa.current?.focus();
     const rolagem=document.documentElement.style.overflow;
     document.documentElement.style.overflow="hidden";
     const tecla=(e:globalThis.KeyboardEvent)=>{
       if(e.key==="Escape"){e.preventDefault();aoFechar();return}
-      if(e.key!=="Tab"||!caixa.current)return;
-      const f=[...caixa.current.querySelectorAll<HTMLElement>("a[href],button:not(:disabled)")];
-      if(!f.length)return;
-      if(e.shiftKey&&(document.activeElement===f[0]||document.activeElement===caixa.current)){e.preventDefault();f[f.length-1].focus()}
-      else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}
     };
     window.addEventListener("keydown",tecla);
-    return ()=>{window.removeEventListener("keydown",tecla);document.documentElement.style.overflow=rolagem;antes?.focus?.()};
+    return ()=>{window.removeEventListener("keydown",tecla);document.documentElement.style.overflow=rolagem};
   },[]); // eslint-disable-line react-hooks/exhaustive-deps
   const estado=estadoDe(leitura),pct=pctDe(leitura),parou=parouEm(livro,leitura);
   const partes=livro.secoes.filter(s=>s.nivel===2),previa=previaDe(livro);

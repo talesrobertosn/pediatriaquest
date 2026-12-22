@@ -2,13 +2,13 @@ import {Chamada} from "../treino/nacional/Chamada";
 import {usarContaAtiva} from "../componentes/AcessoConta";
 import {lazy,Suspense,useCallback,useState,type ReactNode} from "react";
 import {ArrowRight,CalendarCheck,CornerUpLeft,Zap} from "lucide-react";
-import {ferramentas} from "../../nucleo/catalogo";
+import {usarProximidade} from "../inicio/usarProximidade";
 import {Personagem} from "../componentes/Personagem";
 import {Quarto} from "../componentes/Quarto";
 import {nomes,Sossego,useTurma} from "../componentes/Turma";
 import {duracao} from "../treino/ritmo";
 import {Amostra} from "../inicio/Amostra";
-import {destinoDaRodada,iniciarSessao,numerosDoAcervo,usarAcervo,usarCatalogo,usarEstudo,usarResumo} from "../inicio/dados";
+import {destinoDaRodada,iniciarSessao,usarAcervo,usarEstudo,usarResumo} from "../inicio/dados";
 import "../inicio/inicio.css";
 
 /*
@@ -31,7 +31,7 @@ export function Inicio(){
   const aluno=usarContaAtiva();
   const {agora,dados}=usarEstudo();
   const {questoes,erro}=usarAcervo(aluno);
-  const provas=usarCatalogo();
+  const {alvo,perto}=usarProximidade<HTMLSpanElement>(!aluno);
   const resumo=usarResumo(aluno?questoes:null,dados,agora);
   const [amostra,acompanhar]=useState<{emJogo:boolean;acertou:boolean|null}>({emJogo:false,acertou:null});
   const aoMudar=useCallback((e:{emJogo:boolean;acertou:boolean|null})=>acompanhar(a=>a.emJogo===e.emJogo&&a.acertou===e.acertou?a:e),[]);
@@ -41,7 +41,6 @@ export function Inicio(){
   const reserva=<div className="ini-reserva" role="status">Abrindo a página…</div>;
 
   if(!aluno){
-    const n=provas?numerosDoAcervo(provas):null;
     return <div className="ini ini--vitrine">
       <section className="heroi ini-heroi" aria-labelledby="ini-titulo">
         <div className="boas-vindas">
@@ -74,18 +73,8 @@ export function Inicio(){
         </div>
       </section>
 
-      <section className="ini-nivel ini-acervo" aria-label="O que há no acervo">
-        <p className="ini-rotulo">No acervo</p>
-        <dl className="ini-acervo__numeros" aria-busy={!n}>
-          <div><dt>edições do TEP{n?", de "+n.de+" a "+n.ate:""}</dt><dd>{n?n.edicoesTep:"…"}</dd></div>
-          <div><dt>calculadoras em teste</dt><dd>{ferramentas.length}</dd></div>
-        </dl>
-        <ul className="ini-acervo__provas" aria-label="Provas no acervo">
-          {n?n.grupos.map(g=><li key={g.nome}>{g.nome}</li>):<li aria-hidden="true">&nbsp;</li>}
-        </ul>
-      </section>
-
-      <Suspense fallback={reserva}><Vitrine questoes={questoes} provas={provas}/></Suspense>
+      <span ref={alvo} aria-hidden="true" style={{display:"block"}}/>
+      {perto&&<Suspense fallback={reserva}><Vitrine questoes={questoes}/></Suspense>}
     </div>;
   }
 

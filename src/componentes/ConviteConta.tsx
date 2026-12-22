@@ -51,7 +51,7 @@ export function ExigeConta({caminho,sobre,children}:{caminho:string;sobre:Motivo
   if(!exige) return <AguardaConta>{children}</AguardaConta>;
   const {titulo,texto}=CONVITES[sobre];
   return <section className="convite-conta" aria-labelledby="convite-titulo">
-    <img src={gigi} alt="" width="150" height="150"/>
+    <img src={gigi} alt="" width="150" height="150" decoding="async" loading="lazy"/>
     <h1 id="convite-titulo">{titulo}</h1>
     <p>{texto}</p>
     <ul>

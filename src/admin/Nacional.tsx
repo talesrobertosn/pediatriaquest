@@ -167,8 +167,8 @@ function Editor({base,lista,banco,voltar,indisponivel}:Props){
         const q=mapa.get(i.id_questao)
         return <details key={i.id_questao}><summary>{i.ordem}. {i.area} · {q?.prova.nome} · {q?.numero}{usadas.has(i.id_questao)?" · Já usada":""}</summary>
           <p>{q?.enunciado}</p>
-          {q?.imagem&&<img className="pa-figura" loading="lazy" src={import.meta.env.BASE_URL+"provas/"+q.imagem} alt="Figura da questão"/>}
-          {q?.figuras?.map(f=><img className="pa-figura" key={f.arquivo} src={enderecoDaFigura(f.arquivo)??undefined} alt={f.legenda}/>)}
+          {q?.imagem&&<img className="pa-figura" loading="lazy" src={import.meta.env.BASE_URL+"provas/"+q.imagem} alt="Figura da questão" data-dimensoes="reserva" width={800} height={600} decoding="async"/>}
+          {q?.figuras?.map(f=><img className="pa-figura" key={f.arquivo} src={enderecoDaFigura(f.arquivo)??undefined} alt={f.legenda} data-dimensoes="reserva" width={800} height={600} decoding="async" loading="lazy"/>)}
           {[...i.permutacao].map((l,j)=><p key={l}>{"ABCDE"[j]}. {q?.alternativas?.["ABCDE".indexOf(l)]}{i.gabarito_original===l&&" (correta)"}</p>)}
           {!bloqueado&&<button onClick={()=>trocar(i.ordem)}>Trocar por outra da área</button>}
         </details>

@@ -1,3 +1,4 @@
+import {usarFocoModal} from "../componentes/usarFocoModal";
 import {idDeLeitura,urlLongo} from "./dados";
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
 import {createPortal} from "react-dom";
@@ -402,7 +403,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     if(!await praticar(lista,"Resumo: "+livro.titulo).catch(()=>false))avisar({texto:"Não foi possível abrir a questão agora. Tente de novo."});
   };
   const estilo={"--lr-fonte":visual.fonte+"px","--lr-linha":String(visual.espaco),"--lr-largura":visual.largura+"px","--capa":livro.cor} as CSSProperties;
-  const botao=(nome:string,rotulo:string,icone:ReactNode,p:Painel,extra?:ReactNode)=><button type="button" className="lr-ferr" data-guia={"lr-"+nome} aria-expanded={painel===p} aria-controls="lr-painel" onClick={()=>alternarPainel(p)} title={rotulo}>{icone}<span>{rotulo}</span>{extra}</button>;
+  const botao=(nome:string,rotulo:string,icone:ReactNode,p:Painel,extra?:ReactNode)=><button type="button" className="lr-ferr" data-guia={"lr-"+nome} aria-expanded={painel===p} aria-controls="lr-painel" onClick={()=>alternarPainel(p)} aria-label={rotulo} title={rotulo}>{icone}<span>{rotulo}</span>{extra}</button>;
 
   return createPortal(<div className="lr" ref={raiz} tabIndex={-1} data-tema={visual.tema as Tema} data-modo={visual.modo} data-familia={visual.familia} data-foco={foco||undefined} data-justo={visual.justificar||undefined} style={estilo} role="region" aria-label={"Leitor: "+livro.titulo}>
     <header className="lr-barra">
@@ -415,7 +416,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
       <nav className="lr-ferramentas" aria-label="Ferramentas de leitura">
         {botao("indice","Índice",<List size={19}/>,"indice")}
         {botao("busca","Buscar",<Search size={19}/>,"busca")}
-        <button type="button" className="lr-ferr" data-guia="lr-marcar" aria-pressed={marcados.has(pos.bloco)} onClick={marcarPagina} title="Marcar a página"><Flag size={19} fill={marcados.has(pos.bloco)?"currentColor":"none"}/><span>Marcar página</span></button>
+        <button type="button" className="lr-ferr" data-guia="lr-marcar" aria-pressed={marcados.has(pos.bloco)} onClick={marcarPagina} aria-label="Marcar página" title="Marcar a página"><Flag size={19} fill={marcados.has(pos.bloco)?"currentColor":"none"}/><span>Marcar página</span></button>
         {botao("notas","Notas",<PencilLine size={19}/>,"notas",marcas.length?<i className="lr-conta">{marcas.length}</i>:null)}
         {botao("aparencia","Aparência",<b className="lr-aa" aria-hidden="true">Aa</b>,"aparencia")}
         {typeof document.documentElement.requestFullscreen==="function"&&<button type="button" className="lr-ferr lr-ferr--so-icone lr-ferr--largo" aria-pressed={cheia} onClick={telaCheia} title="Tela cheia" aria-label="Tela cheia">{cheia?<Minimize size={19}/>:<Maximize size={19}/>}</button>}
@@ -597,7 +598,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
 
 /** O cartão de um destaque: cor, nota (salva enquanto escreve), favorito e remover. */
 function CartaoMarca({marca,x,y,mudar,remover,fechar}:{marca:Resolvida;x:number;y:number;mudar:(m:Partial<Marca>)=>void;remover:()=>void;fechar:()=>void}){
-  const caixa=useRef<HTMLDivElement>(null);
+  const caixa=usarFocoModal();
   const [pos,definir]=useState<CSSProperties>({left:x,top:y,visibility:"hidden"});
   useLayoutEffect(()=>{
     const el=caixa.current;
@@ -607,7 +608,7 @@ function CartaoMarca({marca,x,y,mudar,remover,fechar}:{marca:Resolvida;x:number;
     definir({left:Math.max(12,Math.min(window.innerWidth-l-12,x-l/2)),top:y+18+a>window.innerHeight-12?Math.max(12,y-a-18):y+18});
   },[x,y,marca.id]);
   useEffect(()=>{if(!marca.nota)caixa.current?.querySelector("textarea")?.focus()},[marca.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  return <div className="lr-cartao" ref={caixa} style={pos} role="dialog" aria-label="Destaque" onClick={e=>e.stopPropagation()}>
+  return <div className="lr-cartao" ref={caixa} style={pos} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Destaque" onClick={e=>e.stopPropagation()}>
     <q className="lr-cartao__trecho" data-cor={marca.cor}>{trecho(marca,170)}</q>
     <div className="lr-cartao__cores" role="group" aria-label="Cor do destaque">
       {cores.map(c=><button key={c} type="button" className="lr-ponto" data-cor={c} aria-pressed={marca.cor===c} aria-label={NOME_COR[c]} title={NOME_COR[c]} onClick={()=>mudar({cor:c})}/>)}
