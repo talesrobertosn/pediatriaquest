@@ -58,3 +58,6 @@ footer{border-top:1px solid var(--linha);font-size:.9rem;margin-top:3.5rem;paddi
  .gigi{width:30%;bottom:5%;right:12%}
  .capa picture{grid-column:1}
 }
+
+.caminho{font-size:.94rem;margin:.25rem 0 1.25rem;overflow-wrap:anywhere}
+.caminho [aria-hidden]{margin:0 .4rem}

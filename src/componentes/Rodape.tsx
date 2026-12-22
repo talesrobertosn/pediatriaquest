@@ -16,6 +16,7 @@ export const Rodape = () => (
           <nav key={coluna.titulo} className="rodape-coluna" aria-label={coluna.titulo}>
             <p className="rodape-coluna__titulo">{coluna.titulo}</p>
             <div className="rodape-coluna__links">
+              {coluna.titulo==="Projeto"&&<a href={import.meta.env.BASE_URL+"blog/"}>Blog do Ped Questões</a>}
               {coluna.links.map(([destino, rotulo]) => {
                 const destaque = destino === "/cronograma";
                 return <a key={destino} href={href(destino)} className={destaque ? "rodape-coluna__destaque" : undefined}>{destaque && <CalendarDays size={15} aria-hidden="true"/>}{rotulo}</a>;
