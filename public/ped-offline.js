@@ -18,7 +18,7 @@ async function buscar(pedido,endereco){
 }
 self.addEventListener("fetch",evento=>{
   const r=evento.request;
-  if(r.method!=="GET"||!r.url.startsWith(base)||r.headers.has("authorization")||r.headers.has("range"))return;
+  if(r.integrity||r.method!=="GET"||!r.url.startsWith(base)||r.headers.has("authorization")||r.headers.has("range"))return;
   const url=new URL(r.url);
   const caminho=url.pathname.slice(new URL(base).pathname.length);
   if(url.search&&!(caminho==="treino.json"&&/^\?v=[0-9a-f]{20}$/.test(url.search)))return;
