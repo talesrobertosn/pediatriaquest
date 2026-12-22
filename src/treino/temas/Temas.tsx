@@ -27,6 +27,7 @@ const EXPLICA_NIVEL:Record<Nivel,string>={
 const ICONE_NIVEL={4:Signal,3:SignalHigh,2:SignalMedium,1:SignalLow};
 const TOP=20;
 const CHAVE_PERIODO="ped:temas:periodo";
+const CHAVE_COMENTADAS="ped:temas:so-comentadas";
 
 const num=(n:number)=>n.toLocaleString("pt-BR");
 const questoes=(n:number)=>num(n)+(n===1?" questão":" questões");
@@ -45,6 +46,9 @@ function SeloTendencia({t}:{t:Assunto["tendencia"]}) {
   return <span className={"tq-tendencia tq-tendencia--"+t}>
     {t==="alta"?<TrendingUp size={12} aria-hidden="true"/>:<TrendingDown size={12} aria-hidden="true"/>}{t==="alta"?"em alta":"em queda"}</span>;
 }
+
+/** Quantas questões do assunto já têm comentário publicado. */
+const comentadas=(m:Marca)=>m.comentadas===m.total?"todas comentadas":m.comentadas?num(m.comentadas)+(m.comentadas===1?" comentada":" comentadas"):"comentários em preparo";
 
 /** O que a pessoa já fez no assunto, em uma frase curta. */
 function progresso(m:Marca):string {
@@ -99,6 +103,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const [salvo,salvar]=useState(()=>ler<string>(CHAVE_PERIODO,"todas"));
   const periodo=recortar(edicoes,salvo).length?salvo:"todas";
   const escolherPeriodo=(v:string)=>{salvar(v);gravar(CHAVE_PERIODO,v)};
+  const [soComentadas,limitar]=useState(()=>ler<boolean>(CHAVE_COMENTADAS,false)===true);
   const ranking=useMemo(()=>montarRanking(recortar(edicoes,periodo)),[edicoes,periodo]);
   const [areaNome,definirArea]=useState("");
   const [tabela,alternarTabela]=useState(false);
@@ -153,13 +158,15 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
     });
   }
 
-  const treinar=(lista:Estado[])=>comecar(paraTreinar(lista));
+  const treinar=(lista:Estado[])=>comecar(paraTreinar(lista,soComentadas));
+  const semTreino=(m:Marca)=>soComentadas&&!m.comentadas;
+  const totalComentadas=[...marcas.values()].reduce((s,m)=>s+m.comentadas,0);
   function acoes(a:Assunto,curto:boolean) {
     const r=resumoDe(a.nome);
     return <span className="tq-acoes">
       {r&&<a className="tq-acao tq-acao--leve" href={"#/resumos/"+encodeURIComponent(r.id)} aria-label={"Ler o resumo: "+r.titulo}>
         <BookOpen size={15} aria-hidden="true"/><span className={curto?"tq-leitor":"tq-acao__mais"}>Ler o resumo</span></a>}
-      <button type="button" className="tq-acao" onClick={()=>treinar(a.itens)} aria-label={"Treinar este tema: "+a.nome}>
+      <button type="button" className="tq-acao" disabled={semTreino(marcas.get(a.chave)!)} title={semTreino(marcas.get(a.chave)!)?"Ainda sem questão comentada":undefined} onClick={()=>treinar(a.itens)} aria-label={"Treinar este tema: "+a.nome}>
         <span>Treinar<span className="tq-acao__mais">{curto?"":" este tema"}</span></span><ArrowRight size={14} aria-hidden="true"/></button>
     </span>;
   }
@@ -171,7 +178,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       <span className="tq-foco__marca" aria-hidden="true">{feito?<Check size={14}/>:null}</span>
       <span className="tq-foco__nome">
         <strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
-        <span className="tq-meta">{questoes(a.n)}{presenca(a)}
+        <span className="tq-meta">{questoes(a.n)} · {comentadas(m)}{presenca(a)}
           {fezAlgo&&<> · <span className={feito?"tq-foco__feito":"tq-foco__novo"}>{progresso(m)}</span></>}</span>
       </span>
       {acoes(a,false)}
@@ -228,6 +235,9 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           {edicoes.filter(e=>e.contadas.length).map(e=><option key={e.id} value={e.id}>TEP {e.ano}</option>)}
         </select>
       </div>
+      <label className="tq-comentadas"><input type="checkbox" checked={soComentadas} disabled={!totalComentadas&&!soComentadas}
+        onChange={e=>{limitar(e.target.checked);gravar(CHAVE_COMENTADAS,e.target.checked)}}/>
+        <span>Treinar só questões com comentário<small>{totalComentadas?questoes(totalComentadas)+" neste período. A contagem dos temas não muda.":"Ainda não há questões comentadas neste período."}</small></span></label>
       <p className="tq-conta" role="status"><Info size={16} aria-hidden="true"/><span>
         <b>Entram na conta {num(ranking.base)} de {num(ranking.objetivas)} objetivas</b> {umaEdicao?"do TEP "+anoMin:"das "+ranking.edicoes.length+" edições de "+anos}
         {ranking.semClassificacao>0?<>; {questoes(ranking.semClassificacao)} {umaEdicao?"desta edição":"dessas edições"} ainda {ranking.semClassificacao===1?"está":"estão"} sem tema</>:null}. {avisoRecentes} Frequência
@@ -244,7 +254,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           const m=marcas.get(a.chave)!;
           return <li key={a.chave} style={corDe(a.area)}>
             <strong>{a.nome}</strong>
-            <span className="tq-meta">{a.area} · {questoes(a.n)}{fezAlgo?" · "+progresso(m):""}</span>
+            <span className="tq-meta">{a.area} · {questoes(a.n)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span>
             {acoes(a,true)}
           </li>;
         })}
@@ -300,7 +310,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         </div>)}
         {escondidos>0&&<button type="button" className="tq-alternar tq-mais" onClick={()=>abrir(v=>({...v,[area.nome]:true}))}>
           <ChevronDown size={15}/>Ver os outros {escondidos} assuntos (prioridade média e baixa)</button>}
-        <button type="button" className="botao principal tq-area__treinar" onClick={()=>treinar(area.itens)}>
+        <button type="button" className="botao principal tq-area__treinar" disabled={semTreino(mArea)} onClick={()=>treinar(area.itens)}>
           <Zap size={16}/>Treinar a área inteira</button>
         <p className="tq-meta">Cada treino abre até {QUESTOES_POR_TREINO} questões: primeiro as que você ainda não fez, depois os seus erros.</p>
       </div>
@@ -323,7 +333,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           <span className="tq-top__posicao">{lugarGeral.get(a.chave)}</span>
           <span className="tq-top__nome"><strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
             <span className="tq-meta">{feito&&<span className="tq-top__visto" aria-hidden="true"><Check size={13}/></span>}
-              <span className="tq-ponto" aria-hidden="true"/>{a.area} · {questoes(a.n)}{fezAlgo?" · "+progresso(m):""}</span></span>
+              <span className="tq-ponto" aria-hidden="true"/>{a.area} · {questoes(a.n)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span></span>
           {acoes(a,true)}
         </li>;
       })}</ol>
@@ -332,6 +342,9 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
     <section className="tq-proximo" aria-label="Próximos passos">
       <a className="tq-proximo__cartao" href="#/cronograma"><Objeto id="cronograma"/>
         <span><strong>Leve esta ordem para o cronograma</strong><span>Monte as metas da semana começando pelas áreas e pelos assuntos que mais caíram.</span></span>
+        <ArrowRight size={18} aria-hidden="true"/></a>
+      <a className="tq-proximo__cartao" href="#/revisao"><Objeto id="revisao"/>
+        <span><strong>Revisão</strong><span>O que você errou ou marcou com dúvida volta no dia certo. A fila de hoje está aqui.</span></span>
         <ArrowRight size={18} aria-hidden="true"/></a>
       <a className="tq-proximo__cartao" href="#/resumos"><Objeto id="resumos"/>
         <span><strong>Resumos do TEP</strong><span>{resumos.length?resumos.length+" resumos em prévia, aguardando revisão clínica.":"Biblioteca em prévia, aguardando revisão clínica."} Os assuntos com resumo têm o botão de leitura ao lado.</span></span>

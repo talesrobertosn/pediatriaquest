@@ -10,7 +10,7 @@ import {TextoEditorial,TextoEmLinha} from "../treino/sessao/TextoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
 import {AREAS,AVISO_CLINICO,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
-import {Guia,guiaVisto,type PassoGuia} from "./Guia";
+import {Guia,usarGuiaDaPrimeiraVez,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import "./leitor.css";
 
@@ -95,7 +95,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     return ()=>{html.style.overflow=antes;app?.removeAttribute("inert");document.removeEventListener("fullscreenchange",tela);if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})};
   },[livro.id,livro.titulo]);
   useLayoutEffect(()=>{if(artigo.current)definirMapa(mapear(artigo.current))},[livro.id]);
-  useEffect(()=>{if(guiaVisto("leitor"))return;const t=window.setTimeout(()=>definirGuia(true),1400);return ()=>window.clearTimeout(t)},[]);
+  usarGuiaDaPrimeiraVez("leitor",1400,()=>definirGuia(true));
   useEffect(()=>{if(!aviso)return;const t=window.setTimeout(()=>avisar(null),7000);return ()=>window.clearTimeout(t)},[aviso]);
 
   const ajustar=(m:Partial<Visual>)=>{const novo={...visual,...m};definirVisual(novo);avisarFalha(!gravar(CHAVE_VISUAL,novo))};

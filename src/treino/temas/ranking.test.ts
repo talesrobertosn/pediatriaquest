@@ -60,9 +60,12 @@ test("Em alta e em queda só com oito edições e cinco questões do assunto",()
 
 test("Acerto pessoal só com cinco corrigidas; o treino começa pelas inéditas e depois pelos erros",()=>{
   const itens=[item(2019,1,"X","Y",true),item(2019,2,"X","Y",false),item(2019,3,"X","Y"),item(2019,4,"X","Y",true)];
-  expect(marca(itens)).toEqual({total:4,feitas:3,corrigidas:3,certas:2,acerto:null});
+  expect(marca(itens)).toEqual({total:4,comentadas:0,feitas:3,corrigidas:3,certas:2,acerto:null});
   expect(marca([...itens,item(2019,5,"X","Y",true),item(2019,6,"X","Y",true)]).acerto).toBe(80);
   expect(paraTreinar(itens).map(e=>e.q.numero)).toEqual([3,2,1,4]);
+  const comentadas=itens.map(e=>e.q.numero===2||e.q.numero===4?{...e,q:{...e.q,comentada:true}}:e);
+  expect(paraTreinar(comentadas,true).map(e=>e.q.numero)).toEqual([2,4]);
+  expect(paraTreinar(itens,true)).toEqual([]);
   const a={pct:10,itens};
   expect(prioridade(a,{total:4,feitas:0,corrigidas:0,certas:0,acerto:null})).toBeGreaterThan(prioridade(a,{total:4,feitas:4,corrigidas:4,certas:4,acerto:100}));
 });

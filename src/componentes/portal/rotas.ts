@@ -32,10 +32,10 @@ export const href = (destino: string) => "#" + destino;
 /** Ferramentas de estudo: os oito atalhos do alto do menu. */
 export const PRINCIPAIS: Pagina[] = [
   { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "treinar", chaves: "questoes fazer praticar sessao estudar prova treino filtros tep" },
+  { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "menu-1", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
   { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "menu-0", chaves: "revisar repeticao espacada voltar fila hoje" },
   { destino: "/resumos", rotulo: "Resumos", texto: "Leia os resumos do TEP por área.", icone: "resumos", selo: "Prévia", chaves: "livro capitulo resumo biblioteca leitura ler tratado" },
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
-  { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "menu-1", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
   { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "painel inicio pessoal meta hoje retomar continuar" },
@@ -90,37 +90,40 @@ export const SO_NA_BUSCA: Pagina[] = [
 export interface Destino { destino: string; rotulo: string; curto?: string; secundario?: boolean; selo?: string }
 export const LINKS: Destino[] = [
   { destino: "/treinar", rotulo: "Treinar" },
+  { destino: "/temas", rotulo: "Temas que mais caem", curto: "Temas" },
   { destino: "/resumos", rotulo: "Resumos" },
-  { destino: "/revisao", rotulo: "Revisão", secundario: true },
   { destino: "/calculadoras", rotulo: "Calculadoras", curto: "Cálculos", secundario: true, selo: "Teste" },
   { destino: "/cronograma", rotulo: "Cronograma", secundario: true },
   { destino: "/desempenho", rotulo: "Desempenho" },
 ];
-/** Barra de baixo (celular): Início, os destinos principais e o Menu (o botão entra no fim, no componente). */
+/**
+ * Barra de baixo (celular): Início, os destinos principais e o Menu (o botão entra no fim, no componente). Sete casas é
+ * o que cabe em 375 px: as calculadoras, ainda em teste, ficam no Menu.
+ */
 export const LINKS_CELULAR: Destino[] = [
   { destino: "/", rotulo: "Início" },
-  LINKS[0], LINKS[1], LINKS[3], LINKS[4], LINKS[5],
+  LINKS[0], LINKS[1], LINKS[2], LINKS[4], LINKS[5],
 ];
 
 /** Rodapé: três colunas curtas, como no Orto. */
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
-  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
-  { titulo: "Ferramentas", links: [["/cronograma", "Cronograma"], ["/temas", "Temas que mais caem"], ["/resumos", "Resumos"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"], ["/vacinas", "Vacinas"]] },
+  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
+  { titulo: "Ferramentas", links: [["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"], ["/vacinas", "Vacinas"]] },
   { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Créditos"], ["/menu", "Todas as páginas"]] },
 ];
 
 /**
- * Os primeiros trechos de endereço que o site sabe abrir (src/App.tsx). "sessao" precisa de uma chave e não entra em
- * menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
+ * Os primeiros trechos de endereço que o site sabe abrir (src/App.tsx). "sessao" precisa de uma chave e "questao", do
+ * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
-export const ROTAS_DO_SITE = ["", "treinar", "sessao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
+export const ROTAS_DO_SITE = ["", "treinar", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
   "minha-pagina", "conta", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "vacinas", "sobre", "planos", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {
   if (destino === "/") return caminho === "/";
   return caminho === destino || caminho.startsWith(destino + "/")
-    || (destino === "/treinar" && caminho.startsWith("/sessao"))
+    || (destino === "/treinar" && /^\/(sessao|questao)\//.test(caminho))
     || (destino === "/desempenho" && caminho === "/conquistas");
 }
 

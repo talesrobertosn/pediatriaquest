@@ -82,3 +82,8 @@ test("O comentário editado só é pedido para a questão que tem um",async()=>{
   expect(await edicaoDoComentario("tep-2021:1")).toEqual({conceito:"Editado"});
   expect(String(rede.mock.calls.at(-1)![0])).toBe(host+"/rest/v1/rpc/ped_edicao_comentario?item=tep-2021%3A1");
 });
+
+test("comentário escrito no editor conta no filtro de comentadas",()=>{
+  expect(aplicarEdicao({enunciado:"x"} as {enunciado:string;comentada?:boolean},{comentado:true}).comentada).toBe(true);
+  expect(aplicarEdicao({enunciado:"x"} as {enunciado:string;comentada?:boolean},{comentado:false}).comentada).toBeUndefined();
+});

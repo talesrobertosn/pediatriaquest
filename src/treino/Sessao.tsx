@@ -8,13 +8,17 @@ import { abrir, confirmar, cronometrar, estadoItem, formatar, type Estado, type 
 import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
+import {PortaoConta} from "../componentes/ConviteConta";
+import {escolhaTrazida} from "./passagem";
+import {exigeConta} from "./situacaoConta";
+import {letraExibida} from "./sessao/ordemAlternativas";
 import {SaldoTreino} from "./sessao/SaldoTreino";
 import {anteciparFigura} from "./sessao/anteciparFigura";
 import {entregaMaisRecente,entregarUmaVez} from "./sessao/entrega";
 import {chaveSessao,vigiarConta} from "./historico";
 import "./sessao.css";
 
-type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa";
+type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa" | "Conta";
 const atalhos = [
   ["1 a 5","Selecionar alternativa"], ["Shift + número","Riscar ou restaurar"],
   ["Enter","Confirmar ou avançar"], ["← / →","Questão anterior ou próxima"],
@@ -22,6 +26,13 @@ const atalhos = [
   ["A","Anotar na questão"], ["Esc","Fechar a nota e voltar à questão"],
   ["M","Mapa de questões"], ["E","Mostrar ou ocultar temas"], ["L","Leitura do comentário"], ["?","Atalhos"]
 ];
+
+/** Quantas das últimas respostas corrigidas, todas desta sessão, foram acertos em sequência. */
+function contarSeguidas(historico:SessaoProps["dados"]["historico"],itens:Record<string,Item>) {
+  let n=0;
+  for(let i=historico.length-1;i>=0&&historico[i].certa&&itens[historico[i].id]?.enviada;i--) n++;
+  return n;
+}
 
 export function Sessao(props:SessaoProps) {
   if (!props.questoes.length) return <section><h1>Sessão vazia</h1><button onClick={props.sair}>Voltar ao treino</button></section>;
@@ -32,7 +43,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const armazenamento = chaveSessao(chave);
   const {prefs,alternar,ajustar} = usarPreferenciasSessao();
   const [estado, salvar] = useState(()=>{
-    const salvo=abrir(armazenamento,questoes,modo);
+    let salvo=abrir(armazenamento,questoes,modo);
+    // A alternativa que a pessoa marcou antes de entrar na conta volta marcada, ainda por confirmar.
+    const trazida=escolhaTrazida();
+    if(trazida&&!salvo.fim&&questoes.some(v=>v.id===trazida.id)&&!salvo.itens[trazida.id]?.valor)
+      salvo={...salvo,itens:{...salvo.itens,[trazida.id]:{...salvo.itens[trazida.id],valor:trazida.valor}}};
     if (salvo.ordens || modo==="simulado") return salvo;
     return prepararOrdens(salvo,questoes,dados.historico,chave,prefs.embaralhar);
   });
@@ -69,6 +84,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const acertos = questoes.filter(v=>status(v)==="Acerto").length;
   const erradas = questoes.filter(v=>status(v)==="Erro");
   const avaliadas = acertos+erradas.length;
+  const seguidas = contarSeguidas(dados.historico,itens);
+  const marcada = item.valor?.trim();
+  const convite = !marcada ? q.prova.tipo==="discursiva"?"Escreva a sua resposta":"Escolha uma alternativa"
+    : q.prova.tipo==="discursiva" ? "Registrar resposta" : "Responder "+letraExibida(ordem,marcada);
 
   const [vigente]=useState(()=>vigiarConta());
   const atual=useRef(estado);
@@ -130,7 +149,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     gravar({...cronometrar(estado,q,Date.now()),pos:n});
     exibir(null); revisar(true); subir();
   }
-  function responder(){entregar(confirmarItem)}
+  // Sem conta dá para ler e marcar; registrar e ver o gabarito pedem a conta. Nada do que foi marcado se perde.
+  function comConta(acao:()=>void){if(exigeConta()) exibir("Conta");else entregar(acao)}
+  function responder(){if(!corrigir&&item.valor?.trim()) comConta(confirmarItem)}
   function confirmarItem() {
     if (corrigir || simulado || !item.valor?.trim() || pausada) return;
     const data=Date.now();
@@ -140,7 +161,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     lembrarPosicao(q,ordem,data);
     registrar([confirmar(q,novo.itens[q.id],modo,data)]);
   }
-  function concluir(){entregar(finalizar)}
+  function concluir(){comConta(finalizar)}
   function finalizar() {
     if (encerrada.current) return;
     const data=Date.now();
@@ -247,7 +268,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       <button title="Preferências" aria-label="Preferências" onClick={()=>exibir("Preferências")}><Settings/></button>
       <button aria-haspopup="dialog" onClick={()=>exibir("Mapa")}><Grid3X3/>Mapa</button>
     </div>
-    <progress max={total} value={feitas} aria-label="Questões respondidas"/>
+    {total>1&&total<=40 ? <div className="ped-trilha" role="group" aria-label={feitas+" de "+total+" respondidas"}>
+      {questoes.map((v,n)=><button key={v.id} data-estado={status(v)} data-rever={!!itens[v.id]?.revisar} aria-current={n===pos?"step":undefined}
+        aria-label={"Questão "+(n+1)+", "+status(v)} title={"Questão "+(n+1)+" · "+status(v)} onClick={()=>ir(n)}/>)}
+    </div> : <progress max={total} value={feitas} aria-label="Questões respondidas"/>}
     {prefs.pomodoro&&!fim&&<div className="ped-pomodoro ped-linha">
       <strong role="timer">{pomo.estado.fase==="foco"?"Foco":"Pausa"} · {formatarRelogio(restante(pomo.estado,pomo.agora))}</strong>
       <button onClick={ativo?pomo.pausar:pomo.iniciar} aria-label={ativo?"Pausar Pomodoro":"Iniciar Pomodoro"}>{ativo?<Pause/>:<Play/>}</button>
@@ -270,11 +294,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
           if(!a || e.touches.length || window.getSelection()?.toString()) return;
           if(Math.abs(a.x-b.clientX)>85 && Math.abs(a.y-b.clientY)<40) ir(pos+(a.x>b.clientX?1:-1));
         }}>
-        <Cartao botaoNotas={botaoNotas} key={q.id} {...{q,item,dados,favoritar,anotar,trocar,escolher,riscar,corrigir,leitura,etiquetas,ordem}}/>
+        <Cartao botaoNotas={botaoNotas} key={q.id} {...{q,item,dados,favoritar,anotar,trocar,escolher,riscar,corrigir,leitura,etiquetas,ordem,seguidas}}/>
         {prefs.dicasTeclado&&<small>1 a 5 para selecionar · Shift + número para riscar · A para anotar · ? para ver atalhos</small>}
-        <div className="ped-linha ped-rodar">
+        <div className="ped-linha ped-rodar" data-corrigida={corrigir}>
           <button disabled={!pos} onClick={()=>ir(pos-1)}><ArrowLeft/>Anterior</button>
-          {!simulado && !corrigir && <button className="ped-principal" disabled={!item.valor?.trim()} onClick={responder}>Confirmar resposta</button>}
+          {!simulado && !corrigir && <button className="ped-principal" disabled={!item.valor?.trim()} onClick={responder}>{convite}</button>}
           <button className={simulado||corrigir?"ped-principal":""} onClick={avancar}>{pos+1<total?"Próxima":fim?"Resultado":"Concluir"}<ArrowRight/></button>
         </div>
         <SaldoTreino historico={dados.historico}/>
@@ -287,7 +311,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         {acoes}
       </aside>}
     </div>
-    {janela && <Janela titulo={janela} fechar={retomar}>
+    {janela==="Conta" && <PortaoConta fechar={retomar} destino={marcada?{escolha:{id:q.id,valor:marcada}}:undefined}/>}
+    {janela && janela!=="Conta" && <Janela titulo={janela} fechar={retomar}>
       {janela==="Pausa" && <button className="ped-principal" onClick={pausar}><Play/>Retomar sessão</button>}
       {janela==="Mapa" && <>
         <p>{feitas} de {total} respondidas · {marcadas.length} marcadas para rever</p>

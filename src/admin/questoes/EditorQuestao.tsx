@@ -191,7 +191,7 @@ function Previa({aberta,form}:{aberta:Aberta;form:Formulario}){
       {q.alternativas&&<div className="ped-opcoes">{q.alternativas.map((a,i)=><div className="ped-opcao" key={i} data-estado={letras[i]===q.gabarito?"certa":""}>
         <button type="button" disabled><b>{letras[i]}</b><span>{a}</span></button></div>)}</div>}
       <Comentario q={q} comentario={aplicarNoComentario(aberta.comentario,edicao.comentario)} estado="pronto" tentar={()=>{}}
-        alternativas={q.alternativas??letras.split("").map(()=>"")} originais={letras} rotulo={l=>l} ordem={null} rolar={false}/>
+        alternativas={q.alternativas??letras.split("").map(()=>"")} originais={letras} rotulo={l=>l} ordem={null}/>
     </div></div>
   </aside>;
 }

@@ -49,6 +49,7 @@ export function Inicio(){
           <p className="lide">Questões das provas do Título de Especialista em Pediatria com o gabarito da banca, revisão no dia certo e um cronograma até a prova.</p>
           <div className="acoes">
             <a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={19} aria-hidden="true"/></a>
+            <a className="botao" href="#/temas">Temas que mais caem</a>
             <a className="link-casa" href="#/conta">Entrar na minha conta</a>
           </div>
         </div>
@@ -62,13 +63,12 @@ export function Inicio(){
           <Personagem quem={guia} tamanho={150} quieto={amostra.acertou===null}
             movimento={amostra.acertou===null?"pensando":amostra.acertou?"festa":"aceno"}/>
           <h2 id="ini-experimente-titulo">Comece respondendo uma.</h2>
-          <p>Sem cadastro. No treino, cada resposta leva junto o quanto você tinha certeza, e é isso que decide quando a questão volta.</p>
+          <p>Marque a sua resposta e entre na conta para ver o gabarito. No treino, cada resposta leva junto o quanto você tinha certeza, e é isso que decide quando a questão volta.</p>
           <ul>
             <li><b>Errou?</b> A questão volta no mesmo dia.</li>
             <li><b>Chutou ou ficou em dúvida?</b> Volta em poucos dias.</li>
             <li><b>Tinha certeza?</b> Só reaparece bem mais tarde.</li>
           </ul>
-          <p className="ini-nota">O histórico fica guardado neste navegador.</p>
         </div>
       </section>
 

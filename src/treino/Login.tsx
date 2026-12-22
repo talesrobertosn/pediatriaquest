@@ -1,7 +1,7 @@
 import {useEffect,useState} from "react";
 import {useTurma} from "../componentes/Turma";
 import {usarContaAtiva} from "../componentes/AcessoConta";
-import {Amostra} from "../inicio/Amostra";
+import {seguirDepoisDeEntrar} from "./depoisDeEntrar";
 import {retorno} from "./Conta";
 import {mensagemRetorno} from "./retorno";
 import {Acesso} from "./Acesso";
@@ -31,25 +31,21 @@ export default function Login(){
       .then(r=>r.json()).then(s=>disponivel(s.external?.google===true)).catch(()=>{});
     return ()=>ac.abort();
   },[conf]);
-  useEffect(()=>{if(ativa&&!confirmando&&(!mensagem||!jaEntrou))location.replace("#/minha-pagina")},[ativa,confirmando,mensagem,jaEntrou]);
+  useEffect(()=>{if(ativa&&!confirmando&&(!mensagem||!jaEntrou)){if(jaEntrou)location.replace("#/minha-pagina");else seguirDepoisDeEntrar()}},[ativa,confirmando,mensagem,jaEntrou]);
   return <div className="entrada-ped">
     <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
       <div className="ep-texto">
         <strong>PED QUESTÕES</strong>
         {mensagem&&<p role="alert">{mensagem}</p>}
         <h1>Um capítulo por vez, até o TEP.</h1>
-        <p>Suas respostas acompanham a conta. Ao entrar aqui, você sai do outro aparelho. O treino sem login fica neste navegador.</p>
-        <a href="#/treinar">Treinar sem entrar</a>
+        <p>Suas respostas acompanham a conta. Ao entrar aqui, você sai do outro aparelho. Para responder às questões, é preciso ter uma conta.</p>
+        <a href="#/temas">Ver os temas que mais caem</a>
       </div>
       <img src={gigi} alt="" width="560" height="560"/>
       {confirmando?<p role="status" className="ped-acesso">Confirmando o acesso…</p>:
         ativa&&mensagem?<section className="ped-acesso"><p>Já existe uma conta aberta neste navegador.</p>
           <a href="#/minha-pagina">Abrir Minha página</a>{" · "}<a href="#/minha-pagina/dados">Conferir conta e sair</a></section>:
-        cliente?<Acesso cliente={cliente} google={google}/>:<p role="status">{conf?"Abrindo sua conta…":"Acesso à conta indisponível neste ambiente."}</p>}
-    </section>
-    <section className="ini ep-amostra">
-      <div><h2>Experimente uma questão do TEP</h2><p>Responda aqui, sem cadastro. Esta tentativa fica fora do seu desempenho.</p></div>
-      <Amostra/>
+        cliente?<Acesso cliente={cliente} google={google} inicial={location.hash==="#/conta/criar"?"criar":"entrar"}/>:<p role="status">{conf?"Abrindo sua conta…":"Acesso à conta indisponível neste ambiente."}</p>}
     </section>
   </div>;
 }

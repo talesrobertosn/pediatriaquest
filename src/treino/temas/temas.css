@@ -58,6 +58,11 @@
   min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ped-traco); background: var(--ped-cartao);
   color: var(--ped-texto); font-weight: 700; cursor: pointer;
 }
+.tq .tq-comentadas { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 6px 0; cursor: pointer; font-weight: 600; }
+.tq .tq-comentadas input { flex: none; width: 1.2rem; height: 1.2rem; margin: 2px 0 0; accent-color: var(--ped-marca-forte); }
+.tq .tq-comentadas span { display: grid; gap: 2px; }
+.tq .tq-comentadas small { color: var(--ped-texto-2); font-weight: 400; }
+.tq :is(.tq-acao, .tq-area__treinar):disabled { opacity: .5; cursor: default; }
 .tq .tq-periodo button:hover, .tq .tq-periodo select:hover { border-color: var(--ped-marca-forte); }
 .tq .tq-periodo button[aria-pressed=true] { background: var(--ped-marca); border-color: #12504b; color: var(--ped-sobre-marca); box-shadow: 0 3px 0 #12504b; }
 .tq .tq-conta { display: flex; gap: 10px; align-items: flex-start; max-width: none; padding: 10px 14px; border-radius: 14px; background: var(--ped-aviso-fundo); color: var(--ped-aviso-texto); font-size: .9rem; line-height: 1.5; }
