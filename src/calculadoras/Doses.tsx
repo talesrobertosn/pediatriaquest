@@ -84,97 +84,98 @@ function Conta({ r, i, peso, meses }: { r: Remedio; i: Indicacao } & Pessoa) {
             )}
           </div>
           <div className="ms-resultado" aria-live="polite">
-            {i.dose && (
-              <p>
-                {intervalo([...new Set([i.dose.min, i.dose.max])])} {i.dose.unidade}{" "}
-                {i.dose.base === "porDia" ? "por dia" : "por tomada"} × {fmt(peso)} kg{" "}
-                {i.dose.base === "porDia" ? "÷ " + y.tomadas + (y.tomadas === 1 ? " tomada" : " tomadas") : ""}
-              </p>
-            )}
-            {y.rotulo && <p>{y.rotulo}</p>}
-            {y.porTomada.some((v) => v === y.teto) && (
-              <strong className="ms-aviso">
-                Teto atingido · {fmt(y.teto)} {y.unidade} por tomada
-              </strong>
-            )}
-            <div className="ms-duas">
-              <div>
-                {hora ? "Por hora" : i.doseUnica ? "Dose única" : "Por tomada"}
+            <ol className="ms-passos">
+              <li>
+                {i.dose ? (
+                  <>
+                    <small>Dose por kg · {i.dose.base === "porDia" ? "por dia" : "por tomada"}</small>
+                    <strong>
+                      {intervalo([...new Set([i.dose.min, i.dose.max])])} {i.dose.unidade} × {fmt(peso)} kg
+                    </strong>
+                  </>
+                ) : (
+                  <strong>Dose fixa</strong>
+                )}
+                {y.rotulo && <p>{y.rotulo}</p>}
+              </li>
+              {Number.isFinite(y.teto) && (
+                <li>
+                  <small>Teto por tomada</small>
+                  <strong className={y.porTomada.includes(y.teto) ? "ms-aviso" : undefined}>
+                    {y.porTomada.includes(y.teto) && "Teto atingido · "}
+                    {fmt(y.teto)} {y.unidade}
+                  </strong>
+                </li>
+              )}
+              <li>
+                {!i.doseUnica && !hora && (
+                  <>
+                    <small>{inalacao ? "Total do esquema" : "Por dia"}</small>
+                    <strong>
+                      {intervalo(y.porDia)} {y.unidade} ÷ {y.tomadas} {y.tomadas === 1 ? "tomada" : "tomadas"}{" "}
+                      {inalacao ? "no esquema" : "por dia"}
+                    </strong>
+                    {!inalacao && y.tomadas > 1 && 24 % y.tomadas === 0 && (
+                      <small>Intervalo de {24 / y.tomadas} h</small>
+                    )}
+                  </>
+                )}
                 <b>
-                  {intervalo(y.porTomada)} {y.unidade}
+                  {intervalo(y.porTomada)} {y.unidade}{" "}
+                  {hora ? "por hora" : i.doseUnica ? "em dose única" : "por tomada"}
                 </b>
-                <Selo fonte={i.fonte} />
-              </div>
-              {!i.doseUnica && !hora && (
-                <div>
-                  {inalacao ? "Total do esquema" : "Por dia"}
-                  <b>
-                    {intervalo(y.porDia)} {y.unidade}
-                  </b>
-                  <Selo fonte={i.fonte} />
-                </div>
-              )}
-            </div>
-            {!i.doseUnica && !hora && (
-              <p>
-                {y.tomadas} {y.tomadas === 1 ? "tomada" : "tomadas"} {inalacao ? "no esquema" : "por dia"}
-                {!inalacao && y.tomadas > 1 && 24 % y.tomadas === 0
-                  ? " · intervalo de " + 24 / y.tomadas + " h"
-                  : ""}
-              </p>
-            )}
-          </div>
-          {opcoes.length ? (
-            <label>
-              Apresentação
-              <select
-                value={a ?? ""}
-                onChange={(e) => escolher(e.target.value === "" ? undefined : +e.target.value)}
-              >
-                <option value="">Somente dose</option>
-                {opcoes.map((j) => (
-                  <option key={j} value={j}>
-                    {r.apresentacoes[j].descricao}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : (
-            <p>Sem apresentação confirmada para esta via e indicação.</p>
-          )}
-          {produto && (
-            <div className="ms-resultado" aria-live="polite">
-              <strong>{produto.descricao}</strong>
-              <p>{produto.nota}</p>
-              {y.volumes ? (
-                y.volumes.map((v, j) => (
-                  <div key={j}>
-                    <b>
-                      {y.volumes!.length > 1 ? (j ? "Máximo · " : "Mínimo · ") : ""}
-                      {fmt(v.mL ?? v.gotas)} {v.mL ? "mL" : "gotas"} por tomada
-                    </b>
-                    {v.mL != null && <Seringa ml={v.mL} maior={Math.max(...y.volumes!.map((o) => o.mL ?? 0))} />}
-                    Quantidade entregue · {fmt(v.entregue)} {y.unidade}
-                    <Selo fonte={produto.fonte} />
+              </li>
+              <li>
+                {opcoes.length ? (
+                  <label>
+                    Apresentação
+                    <select
+                      value={a ?? ""}
+                      onChange={(e) => escolher(e.target.value === "" ? undefined : +e.target.value)}
+                    >
+                      <option value="">Somente dose</option>
+                      {opcoes.map((j) => (
+                        <option key={j} value={j}>
+                          {r.apresentacoes[j].descricao}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : (
+                  <p>Sem apresentação confirmada para esta via e indicação.</p>
+                )}
+                {produto && (
+                  <div className="ms-volume">
+                    <strong>{produto.descricao}</strong>
+                    <Selo fonte={produto.fonte} comum={i.fonte} />
+                    <p>{produto.nota}</p>
+                    {y.volumes ? (
+                      y.volumes.map((v, j) => (
+                        <div key={j}>
+                          <b>
+                            {y.volumes!.length > 1 ? (j ? "Máximo · " : "Mínimo · ") : ""}
+                            {fmt(v.mL ?? v.gotas)} {v.mL ? "mL" : "gotas"} por tomada
+                          </b>
+                          {v.mL != null && (
+                            <Seringa ml={v.mL} maior={Math.max(...y.volumes!.map((o) => o.mL ?? 0))} />
+                          )}
+                          Quantidade entregue · {fmt(v.entregue)} {y.unidade}
+                        </div>
+                      ))
+                    ) : (
+                      <>
+                        <p>
+                          Sem volume calculado. Confira fracionamento ou diluição conforme o protocolo do
+                          serviço.
+                        </p>
+                      </>
+                    )}
                   </div>
-                ))
-              ) : (
-                <>
-                  <p>Sem volume calculado. Confira fracionamento ou diluição conforme o protocolo do serviço.</p>
-                  <Selo fonte={produto.fonte} />
-                </>
-              )}
-            </div>
-          )}
-          {[i.preparo, i.nota].map(
-            (t) =>
-              t && (
-                <div key={t}>
-                  {t}
-                  <Selo fonte={i.fonte} />
-                </div>
-              ),
-          )}
+                )}
+              </li>
+            </ol>
+          </div>
+          {[i.preparo, i.nota].map((t) => t && <div key={t}>{t}</div>)}
         </>
       ) : (
         <p role="status" className="ms-aviso">
@@ -200,7 +201,8 @@ export function Doses({ lista, peso, meses }: Pessoa & { lista: Remedio[] }) {
         ),
     )
     .sort(
-      (a, b) => Number(fav.includes(b.id)) - Number(fav.includes(a.id)) || a.nome.localeCompare(b.nome, "pt-BR"),
+      (a, b) =>
+        Number(fav.includes(b.id)) - Number(fav.includes(a.id)) || a.nome.localeCompare(b.nome, "pt-BR"),
     );
   const r = resultados.find((x) => x.id === sel) ?? resultados[0];
   const i = r?.indicacoes[idx] ?? r?.indicacoes[0];
