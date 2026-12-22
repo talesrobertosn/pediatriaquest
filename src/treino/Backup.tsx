@@ -69,7 +69,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
         const validado=validarEstudo(extra);
         const provas=new Set([...mapa.values()].map(q=>q.prova.id));
         if(validado.filtros.some(s=>s.f.provas.some(id=>!provas.has(id))))throw Error();
-        const livros=[...validado.lidos,...validado.favoritos,...Object.keys(validado.grifos),...Object.keys(validado.posicoes)];
+        const livros=[...validado.lidos,...validado.favoritos,...Object.keys(validado.grifos),...Object.keys(validado.posicoes),...Object.keys(validado.leituras??{})];
         if(validado.ultimo)livros.push(validado.ultimo.id);
         if(livros.length){
           const r=await fetch(import.meta.env.BASE_URL+"biblioteca-tep.json");
@@ -105,7 +105,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   }
   return <details className="bloco" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
-    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, leituras, trechos grifados nos resumos, perfil, conquistas e ritmo do cronograma. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
+    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, progresso de leitura, marcadores e grifos dos resumos, perfil, conquistas e ritmo do cronograma. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>
     <p><label>Importar cópia do Ped Questões <input style={{maxWidth:"100%"}} disabled={abrindo} type="file" accept=".json" onChange={e=>{abrir(e.target.files?.[0]);e.target.value=""}}/></label></p>
     {abrindo && <p role="status">Conferindo a cópia…</p>}
@@ -122,7 +122,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
         <label><input type="checkbox" checked={preferir} onChange={e=>usarArquivo(e.target.checked)}/> Usar os valores do arquivo quando o cronograma for diferente</label>
       </>}
     </section>}
-    {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
+    {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.keys(extras.leituras??{}).length} registros de progresso · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
     {previa && <><p>{previa.historico.length} respostas e {previa.favoritas.length} favoritas no arquivo. Os dados locais têm prioridade em conflitos, salvo escolha no cronograma. São mantidos até 12 filtros salvos.</p>
     <button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={()=>conferir(undefined)}>Cancelar</button></>}
   </details>;
