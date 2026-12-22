@@ -1,0 +1,69 @@
+{
+  "atualizadoEm": "2026-12-22",
+  "aviso": "EXEMPLO fictício, sem valor clínico.",
+  "fontes": [
+    {
+      "id": "a",
+      "nome": "EXEMPLO A"
+    },
+    {
+      "id": "b",
+      "nome": "EXEMPLO B"
+    }
+  ],
+  "idades": [
+    "Ao nascer",
+    "2 meses",
+    "4 meses"
+  ],
+  "vacinas": [
+    {
+      "id": "lua",
+      "nome": "EXEMPLO Lua",
+      "protege": "EXEMPLO fictício",
+      "doses": [
+        {
+          "idade": "Ao nascer",
+          "rotulo": "EXEMPLO",
+          "porFonte": {
+            "a": "EXEMPLO A",
+            "b": null
+          },
+          "diverge": false
+        }
+      ]
+    },
+    {
+      "id": "sol",
+      "nome": "EXEMPLO Sol",
+      "protege": "EXEMPLO fictício",
+      "doses": [
+        {
+          "idade": "2 meses",
+          "rotulo": "EXEMPLO",
+          "porFonte": {
+            "a": "EXEMPLO A",
+            "b": "EXEMPLO B"
+          },
+          "diverge": true
+        }
+      ]
+    },
+    {
+      "id": "estrela",
+      "nome": "EXEMPLO Estrela",
+      "protege": "EXEMPLO fictício",
+      "doses": [
+        {
+          "idade": "4 meses",
+          "rotulo": "EXEMPLO",
+          "porFonte": {
+            "a": "EXEMPLO A",
+            "b": "EXEMPLO A"
+          },
+          "diverge": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1902 @@
+{
+ "atualizadoEm": "2026-12-22",
+ "aviso": "Material de estudo para a prova de título em pediatria, não é prescrição. Cada célula vem de um documento citado; quando não há informação lida naquela fonte, o campo fica vazio. Os livros são anteriores a mudanças do calendário: onde divergem, vale o calendário oficial vigente. Confira sempre a norma atual antes de vacinar. Conteúdo sujeito a revisão pela pediatra.",
+ "fontes": [
+  {
+   "id": "pni",
+   "nome": "Ministério da Saúde, Instrução Normativa do Calendário Nacional de Vacinação 2026, 4ª edição (atualizada em 08/10/2026)",
+   "ano": 2026,
+   "url": "https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf"
+  },
+  {
+   "id": "sbp",
+   "nome": "Sociedade Brasileira de Pediatria, Calendário de Vacinação da SBP, atualização 2026/2027 (Documento Científico nº 56, 28/07/2026)",
+   "ano": 2026,
+   "url": "https://www.sbp.com.br/acervo/calendario-de-vacinacao-da-sbp-atualizacao-2026-2027/"
+  },
+  {
+   "id": "sbim",
+   "nome": "Sociedade Brasileira de Imunizações, Calendários de vacinação SBIm 2026/2027 (versão de 29/09/2026)",
+   "ano": 2026,
+   "url": "https://sbim.org.br/images/livreto-Calend-SBIm-2026-27-260929.pdf_2026-10-02.pdf"
+  },
+  {
+   "id": "tratado",
+   "nome": "Tratado de Pediatria SBP, 6ª ed. (2025)",
+   "ano": 2025,
+   "pagina": "vol. 2, seção 21, cap. 1 a 5, p. 23 a 68"
+  },
+  {
+   "id": "soperj",
+   "nome": "Urgências e emergências pediátricas, Soperj (2023)",
+   "ano": 2023,
+   "pagina": "p. 333 e 590 a 591 (não tem capítulo de imunizações)"
+  },
+  {
+   "id": "usp",
+   "nome": "Pronto-socorro em pediatria (USP)",
+   "ano": null,
+   "pagina": "trechos sobre influenza e dengue (não tem capítulo de imunizações)"
+  }
+ ],
+ "idades": [
+  "Ao nascer",
+  "2 meses",
+  "3 meses",
+  "4 meses",
+  "5 meses",
+  "6 meses",
+  "7 meses",
+  "9 meses",
+  "12 meses",
+  "15 meses",
+  "18 meses",
+  "4 anos",
+  "5 anos",
+  "9 a 14 anos",
+  "Adolescente",
+  "Gestante"
+ ],
+ "vacinas": [
+  {
+   "id": "bcg",
+   "nome": "BCG",
+   "protege": "Formas graves de tuberculose (meníngea e miliar); proteção também usada em contatos de hanseníase",
+   "tipo": "viva atenuada",
+   "via": "intradérmica, na inserção do deltoide direito",
+   "doses": [
+    {
+     "idade": "Ao nascer",
+     "rotulo": "dose única",
+     "porFonte": {
+      "pni": "Dose única ao nascer; 0,05 mL em menor de 1 ano. Adiar se peso abaixo de 2.000 g. Sem revacinação por falta de cicatriz.",
+      "sbp": "Dose única ao nascer, com peso maior que 2.000 g; sem revacinação. Esperar a triagem neonatal de erros inatos da imunidade.",
+      "sbim": "Dose única ao nascer, com peso de pelo menos 2.000 g; sem revacinação.",
+      "tratado": "Dose única, de preferência na maternidade, com pelo menos 2.000 g. Não se repete se faltar cicatriz."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 9 a 12",
+      "sbp": "p. 2",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 24 e 25"
+     },
+     "diverge": true,
+     "nota": "Todas dão dose única ao nascer sem revacinar. O Tratado, no capítulo do prematuro, cita 0,1 mL; o vigente no PNI é 0,05 mL em menor de 1 ano."
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Idade de 5 anos ou mais (exceto contatos de hanseníase), imunodeficiência, corticoide em dose imunossupressora, neoplasia, terapia imunossupressora, gestação e uso materno de anti-TNF ou anti-CD20 nos dois últimos trimestres (IN CNV 2026, p. 9 a 12).",
+    "tratado": "Suspeita de imunodeficiência ou mãe que usou biológicos na gestação: adiar ou contraindicar (vol. 2, seção 21, cap. 1, p. 25)."
+   },
+   "eventosAdversos": {
+    "tratado": "Em geral sem eventos sistêmicos. Pode haver cicatrização lenta, com mais de 6 meses, ou gânglios aumentados e supurados (vol. 2, seção 21, cap. 1, p. 25)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Recém-nascido contato de tuberculose pulmonar ou laríngea: tratamento preventivo primeiro, depois prova tuberculínica, e vacinar se negativa. Contato de hanseníase com 1 ano ou mais: conforme as doses já registradas (sem dose, 1 dose; 1 dose, outra após 6 meses; 2 doses, nenhuma). Exposto ao HIV: vacinar ao nascer; com HIV e 5 anos ou mais, não vacinar (IN CNV 2026, p. 9 a 12).",
+    "sbp": "Mãe em uso de imunossupressor: adiar pelo menos 6 meses ou contraindicar. Contatos domiciliares de hanseníase: segunda dose (p. 2).",
+    "sbim": "Prematuro com menos de 2.000 g: adiar (p. 4 e 5).",
+    "tratado": "Filho de mãe com HIV assintomático ao nascer pode receber. Mãe com biológico nos dois últimos trimestres: adiar pelo menos 6 meses; SBP e SBIm falam em 6 a 8 meses (vol. 2, seção 21, cap. 5, p. 63 e 67)."
+   },
+   "naProva": [
+    "tep-1998:29",
+    "tep-1998:56",
+    "tep-2001:48",
+    "tep-2005:22",
+    "tep-2005:34",
+    "tep-2009:17",
+    "tep-2011:11",
+    "tep-2011:13",
+    "tep-2011:46",
+    "tep-2012:25",
+    "tep-2015:21",
+    "tep-2016:10",
+    "tep-2016:38",
+    "tep-2017:28",
+    "tep-2018:3"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "hepb",
+   "nome": "Hepatite B (monovalente)",
+   "protege": "Hepatite B, cirrose e carcinoma hepatocelular por esse vírus",
+   "tipo": "inativada",
+   "via": "intramuscular (vasto lateral em menor de 2 anos)",
+   "doses": [
+    {
+     "idade": "Ao nascer",
+     "rotulo": "1ª dose (monovalente)",
+     "porFonte": {
+      "pni": "1 dose nas primeiras 12 horas de vida, seguida de penta aos 2, 4 e 6 meses.",
+      "sbp": "Nas primeiras 12 horas de vida.",
+      "sbim": "Ao nascer; esquema de 3 ou 4 doses.",
+      "tratado": "Nas primeiras 24 horas de vida, na maternidade."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 6 a 9",
+      "sbp": "p. 2",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 25"
+     },
+     "diverge": true,
+     "nota": "O Tratado fala em 24 horas. O vigente no PNI é nas primeiras 12 horas."
+    },
+    {
+     "idade": "2 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "Coberta pela penta.",
+      "sbp": "2ª dose com 1 ou 2 meses; 3 doses na rede privada (0, 2 e 6) ou 4 com a penta.",
+      "sbim": "Conforme o esquema de 3 ou 4 doses.",
+      "tratado": "2ª dose (esquema 0, 2 e 6) ou pela pentavalente."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 6 a 9",
+      "sbp": "p. 2",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 25"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "6 meses",
+     "rotulo": "3ª dose",
+     "porFonte": {
+      "pni": "Coberta pela 3ª dose da penta.",
+      "sbp": "3ª dose aos 6 meses.",
+      "sbim": "Última dose do esquema de 3 ou 4 doses.",
+      "tratado": "3ª dose após os 6 meses de idade."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 6 a 9",
+      "sbp": "p. 2",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 25"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade a componente; púrpura trombocitopênica após dose anterior (IN CNV 2026, p. 6 a 9)."
+   },
+   "eventosAdversos": {
+    "tratado": "Raríssimos: dor no local, febre e irritabilidade (vol. 2, seção 21, cap. 1, p. 25)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Mãe HBsAg positivo: imunoglobulina específica e vacina nas primeiras 12 horas (no máximo 24); imunoglobulina aceita até 7 dias; anti-HBs 30 a 60 dias após a última dose. A dose monovalente do nascimento vale até 1 mês de idade; 7 anos ou mais: 0, 1 e 6 meses (IN CNV 2026, p. 6 a 9).",
+    "sbp": "Peso de até 2 kg ou menos de 33 semanas: 4 doses (0, 2, 4 e 6 meses). HBsAg materno positivo: imunoglobulina 0,5 mL até o 7º dia (p. 2).",
+    "sbim": "Menor de 2.000 g ou menos de 33 semanas: 4 doses (0, 2, 4 e 6 meses) (p. 4 e 5).",
+    "tratado": "Prematuro menor de 2.000 g ou 33 semanas: 4 doses, descritas como 0, 1, 2 e 6 meses (vol. 2, seção 21, cap. 3, p. 45), o que difere de SBP e SBIm 2026."
+   },
+   "naProva": [
+    "tep-1998:42",
+    "tep-1999:43",
+    "tep-2001:12",
+    "tep-2004:39",
+    "tep-2005:43",
+    "tep-2017:29",
+    "tep-2018:50",
+    "tep-2019:12"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "penta",
+   "nome": "Pentavalente (DTP, Hib e hepatite B) e DTP ou DTPa",
+   "protege": "Difteria, tétano, coqueluche, Haemophilus influenzae tipo b e hepatite B",
+   "tipo": "inativada (toxoides, bactéria inteira ou componentes acelulares e conjugados)",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "2 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "Penta (células inteiras).",
+      "sbp": "DTP ou DTPa; DTPa de preferência.",
+      "sbim": "DTPw ou DTPa.",
+      "tratado": "DTP ou DTPa; acelular sempre que possível."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 13 a 15",
+      "sbp": "p. 1 e 2",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": true,
+     "nota": "O PNI usa a vacina de células inteiras de rotina; SBP e Tratado preferem a acelular."
+    },
+    {
+     "idade": "4 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "Penta.",
+      "sbp": "DTP ou DTPa.",
+      "sbim": "DTPw ou DTPa.",
+      "tratado": "DTP ou DTPa."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 13 a 15",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "6 meses",
+     "rotulo": "3ª dose",
+     "porFonte": {
+      "pni": "Penta (nunca antes dos 6 meses).",
+      "sbp": "DTP ou DTPa.",
+      "sbim": "DTPw ou DTPa.",
+      "tratado": "DTP ou DTPa."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 13 a 15",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "15 meses",
+     "rotulo": "1º reforço (DTP)",
+     "porFonte": {
+      "pni": "DTP.",
+      "sbp": "DTP ou DTPa.",
+      "sbim": "Reforço entre 15 e 18 meses.",
+      "tratado": "Reforço aos 15 meses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 40 a 42",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "4 anos",
+     "rotulo": "2º reforço (DTP)",
+     "porFonte": {
+      "pni": "DTP.",
+      "sbp": "Reforço entre 4 e 6 anos.",
+      "sbim": "Reforço entre 4 e 6 anos (DTPa ou dTpa, com VIP).",
+      "tratado": "Reforço aos 4 anos."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 40 a 42",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade; 7 anos ou mais; doença neurológica em atividade; após dose anterior, convulsão em até 72 horas, episódio hipotônico-hiporresponsivo em até 48 horas ou encefalopatia aguda grave. Na DTP valem as mesmas (IN CNV 2026, p. 13 a 15 e 40 a 42)."
+   },
+   "eventosAdversos": {
+    "tratado": "O componente coqueluche causa febre, irritabilidade, sonolência e reação local; podem ocorrer episódio hipotônico-hiporresponsivo, convulsão febril e choro persistente. A acelular tem menor risco (vol. 2, seção 21, cap. 1, p. 28)."
+   },
+   "situacoesEspeciais": {
+    "pni": "História familiar de convulsão, febre alta ou choro: antitérmico. Menor de 1.000 g pode ter mais apneia (IN CNV 2026, p. 13 a 15). A partir de 7 anos usa-se dT e hepatite B.",
+    "sbim": "Prematuro: preferir coqueluche acelular e hexavalente (p. 4 e 5).",
+    "tratado": "Acelular nos CRIE para internados e menores de 1.000 g ou 31 semanas (vol. 2, seção 21, cap. 3, p. 47)."
+   },
+   "naProva": [
+    "tep-1998:24",
+    "tep-1999:23",
+    "tep-2008:22",
+    "tep-2009:10",
+    "tep-2016:38",
+    "tep-2004:45"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "hib",
+   "nome": "Haemophilus influenzae tipo b (Hib)",
+   "protege": "Meningite e outras doenças invasivas pelo Hib",
+   "tipo": "inativada conjugada",
+   "via": "intramuscular, em geral dentro da penta ou hexa",
+   "doses": [
+    {
+     "idade": "2 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "Dentro da penta.",
+      "sbp": "Dose aos 2 meses.",
+      "sbim": "Dose aos 2 meses.",
+      "tratado": "Dose aos 2 meses (penta ou hexa)."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 13",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "4 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "Dentro da penta.",
+      "sbp": "Dose aos 4 meses.",
+      "sbim": "Dose aos 4 meses.",
+      "tratado": "Dose aos 4 meses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 13",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "6 meses",
+     "rotulo": "3ª dose",
+     "porFonte": {
+      "pni": "Dentro da penta.",
+      "sbp": "Dose aos 6 meses.",
+      "sbim": "Dose aos 6 meses.",
+      "tratado": "Dose aos 6 meses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 13",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "15 meses",
+     "rotulo": "reforço",
+     "porFonte": {
+      "pni": null,
+      "sbp": "Aos 15 meses; necessário se usada combinação acelular.",
+      "sbim": "Reforço entre 15 e 18 meses.",
+      "tratado": "Reforço aos 15 meses, sobretudo se usada combinação acelular."
+     },
+     "paginas": {
+      "sbp": "p. 1 e 3",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": true,
+     "nota": "O PNI não prevê reforço de Hib de rotina (o reforço é só com DTP); SBP, SBIm e Tratado indicam."
+    }
+   ],
+   "contraindicacoes": {},
+   "eventosAdversos": {
+    "tratado": "Vacina descrita como extremamente segura (vol. 2, seção 21, cap. 1, p. 28)."
+   },
+   "situacoesEspeciais": {
+    "sbim": "Prematuro: reforço aos 15 meses (p. 4 e 5).",
+    "tratado": "Transplante de órgãos sólidos ou de células-tronco: indicada em qualquer idade nos CRIE (vol. 2, seção 21, cap. 5, p. 64 e 65).",
+    "usp": "Quimioprofilaxia de contatos de doença invasiva por Hib depende também do estado vacinal (Pronto-socorro USP, p. 715)."
+   },
+   "naProva": [
+    "tep-1999:43",
+    "tep-2000:37",
+    "tep-2002:24",
+    "tep-2005:7",
+    "tep-2010:9"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "dt-dtpa",
+   "nome": "dT e dTpa (reforços do adolescente e gestante)",
+   "protege": "Difteria e tétano (dT); também coqueluche (dTpa)",
+   "tipo": "inativada (toxoides e componentes acelulares)",
+   "via": "intramuscular (deltoide)",
+   "doses": [
+    {
+     "idade": "9 a 14 anos",
+     "rotulo": "reforço com dTpa",
+     "porFonte": {
+      "pni": null,
+      "sbp": null,
+      "sbim": "Reforço com dTpa aos 9 anos (5 anos após o de 4 a 6 anos, de preferência entre 9 e 11).",
+      "tratado": null
+     },
+     "paginas": {
+      "sbim": "p. 10 e 6"
+     },
+     "diverge": true,
+     "nota": "Só a SBIm antecipa o reforço para 9 a 11 anos."
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "reforço aos 14 anos",
+     "porFonte": {
+      "pni": "dT aos 14 anos (10 anos após a DTP dos 4); depois a cada 10 anos, ou 5 se houver exposição.",
+      "sbp": "dTpa (preferida) ou dT aos 14 anos; a partir de 7 anos sem vacina: 3 doses (0, 2 e 4 meses), uma delas dTpa.",
+      "sbim": "dTpa 10 anos após a última (5 se conviver com lactentes); sem vacina: 1 dTpa e 2 dT.",
+      "tratado": "Quadro comparativo: reforço com dTpa ou dT aos 14 anos."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 54 e 55",
+      "sbp": "p. 2 e 3",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 2, p. 41"
+     },
+     "diverge": true,
+     "nota": "O PNI dá dT no adolescente; SBP prefere dTpa; SBIm usa dTpa e conta o intervalo desde a dose de 9 a 11 anos."
+    },
+    {
+     "idade": "Gestante",
+     "rotulo": "dTpa em cada gestação",
+     "porFonte": {
+      "pni": "1 dTpa a partir da 20ª semana, em toda gestação; puérpera até 45 dias. Sem histórico: 2 dT e 1 dTpa; 1 dose prévia: 1 dT e 1 dTpa.",
+      "sbp": "dTpa a partir da 20ª semana.",
+      "sbim": "dTpa a partir da 20ª semana em cada gestação; completar o esquema com dT se preciso.",
+      "tratado": "dTpa após a 20ª semana; se esquema incompleto, completar com dT."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 2 a 4",
+      "sbp": "p. 6",
+      "sbim": "p. 8",
+      "tratado": "vol. 2, seção 21, cap. 4, p. 52 e 53"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "dTpa: anafilaxia; encefalopatia em até 7 dias após vacina com coqueluche (seguir com dT). Precaução após febre de 40 °C, episódio hipotônico, choro por 3 horas ou convulsão. dT: hipersensibilidade e reação neurológica como neuropatia do plexo braquial; avaliar história de Guillain-Barré (IN CNV 2026, p. 2 a 4 e 54)."
+   },
+   "eventosAdversos": {},
+   "situacoesEspeciais": {
+    "tratado": "Transplante de células-tronco: 3 doses e reforço a cada 10 anos (vol. 2, seção 21, cap. 5, p. 65).",
+    "soperj": "Mordedura: avaliar atualizar a antitetânica e aplicar soro antitetânico conforme o estado vacinal (Soperj, seção XII, p. 591)."
+   },
+   "naProva": [
+    "tep-2002:20",
+    "tep-2013:10",
+    "tep-2017:29",
+    "tep-2018:23",
+    "tep-2019:38"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "vip",
+   "nome": "Poliomielite inativada (VIP); a VOP saiu do calendário",
+   "protege": "Poliomielite",
+   "tipo": "inativada (a antiga VOP era viva atenuada)",
+   "via": "intramuscular (subcutânea em casos especiais)",
+   "doses": [
+    {
+     "idade": "2 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "VIP.",
+      "sbp": "VIP.",
+      "sbim": "VIP.",
+      "tratado": "VIP obrigatória."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 15 e 16",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "4 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "VIP.",
+      "sbp": "VIP.",
+      "sbim": "VIP.",
+      "tratado": "VIP obrigatória."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 15 e 16",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "6 meses",
+     "rotulo": "3ª dose",
+     "porFonte": {
+      "pni": "VIP.",
+      "sbp": "VIP.",
+      "sbim": "VIP.",
+      "tratado": "VIP obrigatória."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 15 e 16",
+      "sbp": "p. 1",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "15 meses",
+     "rotulo": "1º reforço",
+     "porFonte": {
+      "pni": "VIP (mínimo de 6 meses após a 3ª dose).",
+      "sbp": "VIP.",
+      "sbim": "VIP.",
+      "tratado": "VIP de preferência; aceitava VOP bivalente do PNI."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 15 e 16",
+      "sbp": "p. 1 e 3",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": true,
+     "nota": "O Tratado ainda descreve reforços com VOP. O vigente é VIP em todas as doses."
+    },
+    {
+     "idade": "4 anos",
+     "rotulo": "2º reforço",
+     "porFonte": {
+      "pni": "VIP (reforço dos 4 anos de volta ao calendário).",
+      "sbp": "VIP entre 4 e 6 anos; o PNI reincorporou em agosto de 2026.",
+      "sbim": "VIP entre 4 e 6 anos.",
+      "tratado": "Reforço aos 4 anos; VOP aceita no PNI da época."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 15 e 16",
+      "sbp": "p. 1 e 3",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28"
+     },
+     "diverge": true,
+     "nota": "O livro é anterior à saída da VOP. O vigente é VIP aos 4 anos."
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade a componente (IN CNV 2026, p. 15 e 16).",
+    "tratado": "VOP (histórica): contraindicada em imunocomprometidos e seus contatos (vol. 2, seção 21, cap. 1, p. 28)."
+   },
+   "eventosAdversos": {
+    "tratado": "Segura, com raros eventos adversos (vol. 2, seção 21, cap. 1, p. 28)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Viajantes com 5 anos ou mais têm indicação própria; calendário vale até 4 anos, 11 meses e 29 dias (IN CNV 2026, p. 15 e 16).",
+    "tratado": "HIV ou exposição perinatal: VIP em todas as doses, nunca VOP (vol. 2, seção 21, cap. 5, p. 63)."
+   },
+   "naProva": [
+    "tep-2013:32",
+    "tep-2016:38",
+    "tep-2017:28",
+    "tep-2018:15"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "rotavirus",
+   "nome": "Rotavírus (VR1 no PNI, VR5 na rede privada)",
+   "protege": "Gastroenterite grave por rotavírus",
+   "tipo": "viva atenuada",
+   "via": "oral",
+   "doses": [
+    {
+     "idade": "2 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "VR1: 1ª dose de 1 mês e 15 dias até 11 meses e 29 dias.",
+      "sbp": "VR1 ou VR5; 1ª dose até 11 meses e 29 dias.",
+      "sbim": "1ª dose a partir de 6 semanas, até 11 meses e 29 dias.",
+      "tratado": "VR1 ou VR5; 1ª dose até 3 meses e 15 dias."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 16 a 18",
+      "sbp": "p. 2",
+      "sbim": "p. 10 e 11",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 25"
+     },
+     "diverge": true,
+     "nota": "O Tratado traz o limite antigo (1ª dose até 3 meses e 15 dias). O vigente vai até 11 meses e 29 dias."
+    },
+    {
+     "idade": "4 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "VR1: 2ª dose de 3 meses e 15 dias até 23 meses e 29 dias.",
+      "sbp": "2ª dose; última até 23 meses e 29 dias.",
+      "sbim": "2ª dose; última até 23 meses e 29 dias.",
+      "tratado": "VR1 até 7 meses e 29 dias."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 16 a 18",
+      "sbp": "p. 2",
+      "sbim": "p. 10 e 11",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 25"
+     },
+     "diverge": true,
+     "nota": "Tratado: última dose da VR1 até 7 meses e 29 dias e da VR5 até 8 meses e 0 dia. Vigente: até 23 meses e 29 dias."
+    },
+    {
+     "idade": "6 meses",
+     "rotulo": "3ª dose (só VR5)",
+     "porFonte": {
+      "pni": null,
+      "sbp": "3ª dose da VR5 (rede privada).",
+      "sbim": "3ª dose se VR5.",
+      "tratado": "3ª dose da VR5."
+     },
+     "paginas": {
+      "sbp": "p. 2",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 25"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Invaginação prévia, malformação gastrointestinal não corrigida (como Meckel), imunodepressão grave ou corticoide imunossupressor, fora da faixa etária e hipersensibilidade (IN CNV 2026, p. 16 a 18).",
+    "sbp": "Suspeita de imunodeficiência ou mãe que usou rituximabe: contraindicada até 6 meses (p. 2).",
+    "tratado": "Anafilaxia a componente, doença gastrointestinal crônica ou malformação e imunodepressão (vol. 2, seção 21, cap. 1, p. 26)."
+   },
+   "eventosAdversos": {
+    "tratado": "Irritabilidade, febre, choro, diarreia e vômitos; raramente sangramento intestinal (vol. 2, seção 21, cap. 1, p. 25 e 26)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Exposto ao HIV sem imunodepressão pode receber. Não repetir se regurgitar; intervalo de 60 dias, mínimo 30 (IN CNV 2026, p. 16 a 18).",
+    "sbp": "Não vacinar o lactente internado (p. 2).",
+    "sbim": "Prematuro: pela idade cronológica, fora do hospital (p. 4 e 5).",
+    "tratado": "Vacina viva contraindicada no prematuro ainda internado (vol. 2, seção 21, cap. 3, p. 44)."
+   },
+   "naProva": [
+    "tep-2011:46",
+    "tep-2015:4"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "pneumococica",
+   "nome": "Pneumocócica conjugada (10, 13, 15 ou 20 valente; 23 polissacarídica em risco)",
+   "protege": "Doença pneumocócica invasiva, pneumonia e otite pelos sorotipos da vacina",
+   "tipo": "inativada conjugada (a 23 é polissacarídica)",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "2 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "Pneumocócica 20 valente.",
+      "sbp": "20 ou 15 valente (esquema 3+1).",
+      "sbim": "De preferência 20 ou 15 valente (3+1).",
+      "tratado": "PNI da época: 10 valente; SBP: 13 ou 15 valente (3+1)."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 18 a 22",
+      "sbp": "p. 3",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 26"
+     },
+     "diverge": true,
+     "nota": "O Tratado é anterior à 20 valente no PNI. Vigente no PNI: VPC20 na 1ª dose."
+    },
+    {
+     "idade": "4 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "Transição: 10 valente (se faltar, usar a 20).",
+      "sbp": "2ª dose (20 ou 15 valente).",
+      "sbim": "2ª dose.",
+      "tratado": "2ª dose."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 18 a 23",
+      "sbp": "p. 3",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 26"
+     },
+     "diverge": true,
+     "nota": "No PNI a 2ª dose ainda pode ser VPC10 na transição."
+    },
+    {
+     "idade": "6 meses",
+     "rotulo": "3ª dose (esquema 3+1)",
+     "porFonte": {
+      "pni": null,
+      "sbp": "3ª dose (20 ou 15 valente).",
+      "sbim": "3ª dose (preferência 3+1).",
+      "tratado": "3ª dose da 13 ou 15 valente (SBP)."
+     },
+     "paginas": {
+      "sbp": "p. 1 e 3",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 26"
+     },
+     "diverge": true,
+     "nota": "PNI faz 2 doses mais reforço; sociedades preferem 3 mais reforço."
+    },
+    {
+     "idade": "12 meses",
+     "rotulo": "reforço",
+     "porFonte": {
+      "pni": "Reforço com a 20 valente.",
+      "sbp": "Reforço entre 12 e 15 meses.",
+      "sbim": "Reforço entre 12 e 15 meses.",
+      "tratado": "Reforço aos 12 meses (PNI)."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 18 a 22",
+      "sbp": "p. 3",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 26"
+     },
+     "diverge": true,
+     "nota": "O capítulo do prematuro do Tratado cita reforço do PNI aos 15 meses; o capítulo da criança e o PNI vigente: 12 meses."
+    },
+    {
+     "idade": "5 anos",
+     "rotulo": "situação especial",
+     "porFonte": {
+      "pni": "1 dose de VPC20 só para indígenas sem vacina conjugada prévia.",
+      "sbp": "Menor de 6 anos vacinado com 10 valente pode receber dose extra de 20 ou 15.",
+      "sbim": null,
+      "tratado": "Até 5 anos, dose adicional de 13 ou 15 após esquema com 10 valente."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 18 a 22",
+      "sbp": "p. 3",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 26"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "Gestante",
+     "rotulo": "situação especial",
+     "porFonte": {
+      "pni": null,
+      "sbp": null,
+      "sbim": "Em situações especiais: VPC20 em dose única.",
+      "tratado": null
+     },
+     "paginas": {
+      "sbim": "p. 8"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Anafilaxia a dose anterior ou componente, inclusive toxoide diftérico (IN CNV 2026, p. 18 a 22)."
+   },
+   "eventosAdversos": {
+    "tratado": "Dor, inchaço e vermelhidão; febre, irritabilidade, perda de apetite e choro, por até 3 a 5 dias (vol. 2, seção 21, cap. 1, p. 26)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Recuperação: conforme idade e doses (2+1 com VPC10 já vale como completo; sem dose entre 13 meses e 4 anos: 1 dose). Prematuro de até 28 semanas: observar apneia por 48 horas (IN CNV 2026, p. 18 a 22).",
+    "sbim": "Prematuro: 3+1 com 20 ou 15; nos CRIE o PNI dá VPC20 a prematuros até 36 semanas e 6 dias, até os 23 meses (p. 4 e 5).",
+    "tratado": "Condições de risco (HIV, câncer, transplante, asplenia, imunodeficiência, fibrose cística, fístula liquórica, DVP): conjugada desde 2 meses e sequência com a 23 valente a partir de 2 anos (vol. 2, seção 21, cap. 1, p. 26)."
+   },
+   "naProva": [
+    "tep-1999:34",
+    "tep-2005:36",
+    "tep-2006:22",
+    "tep-2006:23",
+    "tep-2017:43"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "menc",
+   "nome": "Meningocócica C conjugada (lactente)",
+   "protege": "Doença meningocócica pelo sorogrupo C",
+   "tipo": "inativada conjugada",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "3 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "MenC.",
+      "sbp": "MenC ou, de preferência, ACWY.",
+      "sbim": "ACWY de preferência, ou C.",
+      "tratado": "PNI: MenC; SBP: ACWY."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 23 a 25",
+      "sbp": "p. 3 e 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27"
+     },
+     "diverge": true,
+     "nota": "Sociedades preferem ACWY desde o lactente; o PNI usa a C."
+    },
+    {
+     "idade": "5 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "MenC.",
+      "sbp": "MenC ou ACWY.",
+      "sbim": "ACWY de preferência, ou C.",
+      "tratado": "PNI: MenC; SBP: ACWY."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 23 a 25",
+      "sbp": "p. 3 e 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade; menor de 2 meses (IN CNV 2026, p. 23 a 25)."
+   },
+   "eventosAdversos": {
+    "tratado": "Dor, edema e hiperemia; cefaleia, sonolência, febre, irritabilidade e sintomas gastrointestinais, até 72 horas (vol. 2, seção 21, cap. 1, p. 28)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Recuperação até 4 anos, 11 meses e 29 dias; de 12 meses a 4 anos sem vacina: 1 dose de ACWY. Prematuro de até 28 semanas: monitorar apneia (IN CNV 2026, p. 23 a 25)."
+   },
+   "naProva": [
+    "tep-2001:38",
+    "tep-2017:29",
+    "tep-2018:15"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "acwy",
+   "nome": "Meningocócica ACWY conjugada",
+   "protege": "Doença meningocócica pelos sorogrupos A, C, W e Y",
+   "tipo": "inativada conjugada",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "12 meses",
+     "rotulo": "reforço",
+     "porFonte": {
+      "pni": "1 dose de ACWY.",
+      "sbp": "Reforço aos 12 meses.",
+      "sbim": "Reforço entre 12 e 15 meses.",
+      "tratado": "Reforço aos 12 meses (PNI: MenC; SBP: ACWY)."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 36 e 37",
+      "sbp": "p. 3 e 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27"
+     },
+     "diverge": true,
+     "nota": "O Tratado descreve o reforço do PNI com MenC; o vigente usa ACWY aos 12 meses."
+    },
+    {
+     "idade": "5 anos",
+     "rotulo": "2º reforço",
+     "porFonte": {
+      "pni": null,
+      "sbp": "Reforço entre 4 e 6 anos.",
+      "sbim": "Reforço entre 5 e 6 anos.",
+      "tratado": "Reforço entre 4 e 6 anos (SBP)."
+     },
+     "paginas": {
+      "sbp": "p. 3 e 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27"
+     },
+     "diverge": true,
+     "nota": "Reforço da infância não existe no PNI."
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "reforço aos 11 anos",
+     "porFonte": {
+      "pni": "1 dose entre 11 e 14 anos.",
+      "sbp": "Reforço aos 11 e 12 anos e aos 16; nunca vacinado até 15: 2 doses com 5 anos de intervalo.",
+      "sbim": "Reforço aos 11 anos ou 5 anos após o último; nunca vacinado até 15: 2 doses; a partir de 16: 1.",
+      "tratado": "SBP: entre 10 e 15 anos com reforço após 5; de 16 a 18, 1 dose. O quadro comparativo cita PNI aos 11 a 13 anos."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 36 e 37",
+      "sbp": "p. 3 e 4",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27 e cap. 2, p. 40 e 41"
+     },
+     "diverge": true,
+     "nota": "O Tratado diverge entre si sobre a faixa do PNI (11 a 14, 11 a 13, 11 e 12). Vigente: 11 a 14 anos, 1 dose."
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade; na gestação só com orientação (IN CNV 2026, p. 36 e 37)."
+   },
+   "eventosAdversos": {
+    "tratado": "Os mesmos das meningocócicas: locais e febre, cefaleia e sintomas gastrointestinais, até 72 horas (vol. 2, seção 21, cap. 1, p. 28)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Usada em bloqueio de surto. Quem já recebeu MenC entre 12 meses e 4 anos é considerado vacinado (IN CNV 2026, p. 36 e 37).",
+    "sbim": "Gestante em situação especial: 1 dose (p. 8).",
+    "tratado": "HIV: desde os 3 meses e reforço a cada 5 anos (vol. 2, seção 21, cap. 5, p. 63)."
+   },
+   "naProva": [
+    "tep-2017:29",
+    "tep-2001:38"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "menb",
+   "nome": "Meningocócica B recombinante",
+   "protege": "Doença meningocócica pelo sorogrupo B",
+   "tipo": "inativada (proteínas recombinantes)",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "3 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": null,
+      "sbp": "Início entre 2 e 12 meses: 2 doses com 2 meses de intervalo mínimo (calendário: 3 e 5 meses).",
+      "sbim": "Dose aos 3 meses (pode começar aos 2).",
+      "tratado": "Aos 3 meses."
+     },
+     "paginas": {
+      "sbp": "p. 1, 3 e 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27"
+     },
+     "diverge": true,
+     "nota": "Não está no PNI."
+    },
+    {
+     "idade": "5 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": null,
+      "sbp": "2ª dose.",
+      "sbim": "Dose aos 5 meses.",
+      "tratado": "Aos 5 meses."
+     },
+     "paginas": {
+      "sbp": "p. 1, 3 e 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27"
+     },
+     "diverge": true,
+     "nota": "Não está no PNI."
+    },
+    {
+     "idade": "12 meses",
+     "rotulo": "reforço",
+     "porFonte": {
+      "pni": null,
+      "sbp": "Reforço no 2º ano.",
+      "sbim": "Reforço entre 12 e 15 meses.",
+      "tratado": "Reforço aos 12 meses; início de 12 a 23 meses: 2 doses e reforço."
+     },
+     "paginas": {
+      "sbp": "p. 1, 3 e 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27"
+     },
+     "diverge": true,
+     "nota": "Não está no PNI."
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "não vacinados",
+     "porFonte": {
+      "pni": null,
+      "sbp": "A partir de 2 anos: 2 doses com intervalo mínimo de 1 mês.",
+      "sbim": "2 doses com intervalo mínimo de 1 mês.",
+      "tratado": "2 doses com 1 a 2 meses de intervalo."
+     },
+     "paginas": {
+      "sbp": "p. 3 e 4",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 27"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {},
+   "eventosAdversos": {
+    "tratado": "Dor, edema, hiperemia, febre, irritabilidade e sintomas gastrointestinais, até 72 horas (vol. 2, seção 21, cap. 1, p. 28)."
+   },
+   "situacoesEspeciais": {
+    "sbim": "Prematuro: aplicar de preferência em separado, com paracetamol profilático nas primeiras 24 horas (p. 4 e 5). Gestante em situação especial: 2 doses (p. 8)."
+   },
+   "naProva": [],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "febre-amarela",
+   "nome": "Febre amarela",
+   "protege": "Febre amarela",
+   "tipo": "viva atenuada",
+   "via": "subcutânea",
+   "doses": [
+    {
+     "idade": "9 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "Dose aos 9 meses (de 6 a 8 meses só em circulação confirmada, como dose zero).",
+      "sbp": "Aos 9 meses; de 6 a 9 em área de circulação (não conta).",
+      "sbim": "Aos 9 meses.",
+      "tratado": "Aos 9 meses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 29 a 35",
+      "sbp": "p. 4 e 5",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 30"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "4 anos",
+     "rotulo": "reforço",
+     "porFonte": {
+      "pni": "Reforço aos 4 anos.",
+      "sbp": "2ª dose aos 4 anos.",
+      "sbim": "2ª dose aos 4 anos.",
+      "tratado": "Reforço aos 4 anos."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 29 a 35",
+      "sbp": "p. 4 e 5",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 30"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "não vacinados ou com 1 dose",
+     "porFonte": {
+      "pni": "Sem vacina: 1 dose (5 a 59 anos). Só 1 dose antes dos 5 anos: 1 reforço.",
+      "sbp": "Não vacinados a partir de 9 anos: 2 doses; 2ª dose preferível para todos.",
+      "sbim": "2 doses; se a 1ª foi aos 5 anos ou mais, 2ª após 10 anos.",
+      "tratado": "PNI: dose única a partir de 5 anos; 2ª dose desejável."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 29 a 35",
+      "sbp": "p. 4 e 5",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 30"
+     },
+     "diverge": true,
+     "nota": "Com início aos 5 anos ou mais, o PNI dá dose única; SBP e SBIm querem 2 doses."
+    },
+    {
+     "idade": "Gestante",
+     "rotulo": "caso a caso",
+     "porFonte": {
+      "pni": "Em geral não; avaliar risco caso a caso.",
+      "sbp": null,
+      "sbim": "Em geral contraindicada; 2ª dose se a 1ª foi antes dos 5 anos (PNI).",
+      "tratado": "Só se houver risco."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 29 a 35",
+      "sbim": "p. 8",
+      "tratado": "vol. 2, seção 21, cap. 4, p. 54"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Menor de 6 meses, imunodeficiência, HIV com imunidade comprometida, neoplasia, transplante de órgão sólido, corticoide imunossupressor, biológicos, doença do timo, anafilaxia, doença reumatológica e anemia falciforme em hidroxiureia com neutrófilos abaixo de 1.500 (IN CNV 2026, p. 29 a 35).",
+    "tratado": "Também: doença neurológica desmielinizante em até 6 semanas após dose anterior (vol. 2, seção 21, cap. 1, p. 30)."
+   },
+   "eventosAdversos": {
+    "tratado": "Cefaleia, mialgia e febre do 3º ao 10º dia; dor local. Muito raros: reação alérgica, doença neurológica e doença viscerotrópica (0,42 por 100 mil no Brasil, 2007 a 2012) (vol. 2, seção 21, cap. 1, p. 30)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Menor de 2 anos: não aplicar junto com tríplice ou tetraviral (intervalo de 30 dias, mínimo 15, salvo emergência). Lactante com bebê menor de 6 meses: evitar ou suspender a amamentação por 10 dias. HIV sem alteração imune pode vacinar (IN CNV 2026, p. 29 a 35).",
+    "sbp": "Lactante de menor de 6 meses: suspender aleitamento por 10 dias (p. 4 e 5).",
+    "tratado": "HIV estável e sem imunodepressão grave: pode, conforme CD4. Transplante de células-tronco: após 24 meses, 1 dose (vol. 2, seção 21, cap. 5, p. 63 e 65)."
+   },
+   "naProva": [
+    "tep-2010:26",
+    "tep-2018:3",
+    "tep-2019:17"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "triplice-viral",
+   "nome": "Tríplice viral (SCR)",
+   "protege": "Sarampo, caxumba e rubéola",
+   "tipo": "viva atenuada",
+   "via": "subcutânea",
+   "doses": [
+    {
+     "idade": "12 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "SCR.",
+      "sbp": "SCR com varicela separada, ou tetraviral (SCRV tem mais febre na 1ª dose).",
+      "sbim": "SCR (tetraviral é opção).",
+      "tratado": "SCR; SBP prefere tetraviral ou separadas."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 37 a 40",
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 29"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "15 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "SCR (mais varicela monovalente).",
+      "sbp": "2ª dose, de preferência SCRV.",
+      "sbim": "2ª dose entre 15 e 24 meses.",
+      "tratado": "PNI: tetraviral; SBP: 2ª dose aos 15 meses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 37 a 40",
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 29"
+     },
+     "diverge": true,
+     "nota": "O Tratado diz que o PNI usa tetraviral aos 15 meses. No calendário vigente são SCR e varicela monovalente."
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "completar 2 doses",
+     "porFonte": {
+      "pni": "2 doses de 12 meses a 29 anos (intervalo de 30 dias); 30 a 59 anos, 1 dose.",
+      "sbp": null,
+      "sbim": "2 doses com intervalo mínimo de 1 mês.",
+      "tratado": "2 doses até 29 anos."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 37 a 40",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 29 e cap. 2, p. 36 a 42"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade (ver o produto: alergia à proteína do leite de vaca com a vacina do Serum Institute), gestação, menor de 6 meses, imunodeficiência grave, doença aguda, leucemia. Evitar engravidar por 1 mês (IN CNV 2026, p. 37 a 40).",
+    "tratado": "Gestantes, anafilaxia a dose prévia, gelatina ou neomicina, imunocomprometidos. Alergia a ovo não contraindica (vol. 2, seção 21, cap. 1, p. 29)."
+   },
+   "eventosAdversos": {
+    "tratado": "Dor local por 2 a 3 dias; 5 a 12 dias depois, febre alta (5 a 15%) e exantema (2%); convulsão febril e plaquetopenia transitória rara (vol. 2, seção 21, cap. 1, p. 29)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Dose zero de 6 a 11 meses em surto. Após imunoglobulina ou transfusão, adiar (3 meses em regra) (IN CNV 2026, p. 37 a 40).",
+    "sbp": "Dose zero entre 6 e 12 meses em surto (p. 4).",
+    "tratado": "Pós-exposição ao sarampo: até 72 horas. HIV sem imunodepressão grave pode receber. Prednisona de 2 mg/kg/dia ou 20 mg/dia por mais de 14 dias impede vacinas vivas (vol. 2, seção 21, cap. 1, p. 29 e cap. 5, p. 63 e 66).",
+    "soperj": "Após imunoglobulina (SIM-P e Kawasaki), adiar vacinas vivas por 12 meses (Soperj, seção VII, p. 333)."
+   },
+   "naProva": [
+    "tep-2003:59",
+    "tep-2009:10",
+    "tep-2013:31",
+    "tep-2018:3",
+    "tep-2018:34",
+    "tep-2019:49"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "tetraviral",
+   "nome": "Tetraviral (SCR e varicela combinadas)",
+   "protege": "Sarampo, caxumba, rubéola e varicela",
+   "tipo": "viva atenuada",
+   "via": "subcutânea",
+   "doses": [
+    {
+     "idade": "12 meses",
+     "rotulo": "opção à SCR mais varicela",
+     "porFonte": {
+      "pni": null,
+      "sbp": "Pode ser usada; mais febre na 1ª dose que as vacinas separadas.",
+      "sbim": "Pode ser usada a partir de 12 meses.",
+      "tratado": "SBP e SBIm: tetraviral ou separadas aos 12 e 15 meses."
+     },
+     "paginas": {
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 29"
+     },
+     "diverge": true,
+     "nota": "No PNI vigente não é rotina aos 12 meses."
+    },
+    {
+     "idade": "15 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "Não é rotina; pode substituir se faltar a varicela monovalente.",
+      "sbp": "Preferida na 2ª dose.",
+      "sbim": "2ª dose pode ser a partir de 15 meses, 3 meses após a anterior.",
+      "tratado": "PNI (na época): tetraviral aos 15 meses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 42 a 46",
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 29 e 30"
+     },
+     "diverge": true,
+     "nota": "Mudança em relação ao livro: hoje o PNI aplica SCR e varicela separadas."
+    }
+   ],
+   "contraindicacoes": {
+    "tratado": "Não usar a combinada em crianças com HIV (vol. 2, seção 21, cap. 5, p. 63); demais contraindicações como SCR e varicela."
+   },
+   "eventosAdversos": {
+    "tratado": "Como SCR, podendo haver quadro semelhante à varicela (vol. 2, seção 21, cap. 1, p. 29)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Mesmas regras de intervalo com febre amarela da tríplice viral (IN CNV 2026, p. 29 a 35)."
+   },
+   "naProva": [
+    "tep-2018:3",
+    "tep-2018:15"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "varicela",
+   "nome": "Varicela",
+   "protege": "Varicela (catapora) e suas complicações",
+   "tipo": "viva atenuada",
+   "via": "subcutânea",
+   "doses": [
+    {
+     "idade": "12 meses",
+     "rotulo": "1ª dose (privada)",
+     "porFonte": {
+      "pni": null,
+      "sbp": "1ª dose aos 12 meses.",
+      "sbim": "1ª dose aos 12 meses.",
+      "tratado": "SBP: 1ª dose aos 12 meses."
+     },
+     "paginas": {
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 30"
+     },
+     "diverge": true,
+     "nota": "O PNI começa aos 15 meses."
+    },
+    {
+     "idade": "15 meses",
+     "rotulo": "1ª dose no PNI",
+     "porFonte": {
+      "pni": "Varicela monovalente.",
+      "sbp": "2ª dose (com SCR ou como SCRV), 3 meses após a 1ª.",
+      "sbim": "2ª dose entre 15 e 24 meses.",
+      "tratado": "PNI (na época): tetraviral aos 15 meses. SBP: 2ª dose."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 42 a 46",
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 30"
+     },
+     "diverge": true,
+     "nota": "Idade da 1ª dose difere; o PNI vigente usa a monovalente."
+    },
+    {
+     "idade": "4 anos",
+     "rotulo": "2ª dose no PNI",
+     "porFonte": {
+      "pni": "2ª dose.",
+      "sbp": null,
+      "sbim": "PNI na tabela: 15 meses e 4 a 6 anos.",
+      "tratado": "PNI: monovalente aos 4 anos."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 42 a 46",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 30"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "completar 2 doses",
+     "porFonte": {
+      "pni": "Calendário do adolescente: 2 doses para profissionais de saúde e indígenas.",
+      "sbp": "2 doses; intervalo de 3 meses abaixo de 13 anos, 1 a 2 meses a partir de 13.",
+      "sbim": "2 doses; mesmos intervalos.",
+      "tratado": "2 doses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 42 a 46",
+      "sbp": "p. 4",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 2, p. 36 a 42"
+     },
+     "diverge": true,
+     "nota": "No PNI, após 7 anos a varicela se restringe a grupos."
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Gestação, menor de 9 meses, imunodeficiência, hipersensibilidade. Evitar AAS e gravidez após a dose (IN CNV 2026, p. 42 a 46).",
+    "tratado": "Gestantes, anafilaxia a dose prévia e imunocomprometidos (vol. 2, seção 21, cap. 1, p. 30)."
+   },
+   "eventosAdversos": {
+    "tratado": "Raros (vol. 2, seção 21, cap. 1, p. 30)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Pós-exposição: vacina em até 120 horas; imunoglobulina específica em até 96 horas para quem não pode vacinar; contato de 9 a 11 meses: dose zero (IN CNV 2026, p. 42 a 46).",
+    "sbp": "Pós-exposição até 5 dias, de preferência em 72 horas; a partir de 9 meses em surto, sem contar (p. 4).",
+    "tratado": "Transplante de células-tronco: 2 doses a partir de 24 meses (vol. 2, seção 21, cap. 5, p. 65)."
+   },
+   "naProva": [
+    "tep-2003:46",
+    "tep-2006:9",
+    "tep-2009:11",
+    "tep-2019:6"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "hepa",
+   "nome": "Hepatite A",
+   "protege": "Hepatite A",
+   "tipo": "inativada",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "12 meses",
+     "rotulo": "1ª dose (privada)",
+     "porFonte": {
+      "pni": null,
+      "sbp": "1ª dose aos 12 meses.",
+      "sbim": "1ª dose aos 12 meses.",
+      "tratado": "PNI: dose única aos 12 meses; 2 doses a partir de 1 ano."
+     },
+     "paginas": {
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 30"
+     },
+     "diverge": true,
+     "nota": "O Tratado diz que o PNI aplica aos 12 meses. O vigente é aos 15 meses."
+    },
+    {
+     "idade": "15 meses",
+     "rotulo": "dose única no PNI",
+     "porFonte": {
+      "pni": "1 dose aos 15 meses (até 4 anos, 11 meses e 29 dias).",
+      "sbp": null,
+      "sbim": "Na coluna do PNI: dose única aos 15 meses.",
+      "tratado": null
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 46 e 47",
+      "sbim": "p. 10"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "18 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": null,
+      "sbp": "2ª dose aos 18 meses.",
+      "sbim": "2ª dose aos 18 meses.",
+      "tratado": "2ª dose 6 meses após a 1ª."
+     },
+     "paginas": {
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 30"
+     },
+     "diverge": true,
+     "nota": "O PNI faz dose única."
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "não vacinados",
+     "porFonte": {
+      "pni": null,
+      "sbp": "2 doses (0 e 6 meses).",
+      "sbim": "2 doses (0 e 6 meses); combinada A e B é opção.",
+      "tratado": "2 doses."
+     },
+     "paginas": {
+      "sbp": "p. 4",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 2, p. 36 a 42"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade; menor de 12 meses (IN CNV 2026, p. 46 e 47)."
+   },
+   "eventosAdversos": {
+    "tratado": "Raros (vol. 2, seção 21, cap. 1, p. 30)."
+   },
+   "situacoesEspeciais": {
+    "sbim": "Gestante em situação especial: 2 doses (p. 8).",
+    "tratado": "Transplante: indicada aos suscetíveis e também aos conviventes (vol. 2, seção 21, cap. 5, p. 64 e 65)."
+   },
+   "naProva": [
+    "tep-2005:43",
+    "tep-2017:6"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "hepa-hepb",
+   "nome": "Hepatite A e B combinada",
+   "protege": "Hepatites A e B",
+   "tipo": "inativada",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "Adolescente",
+     "rotulo": "opção na rede privada",
+     "porFonte": {
+      "pni": null,
+      "sbp": "De 1 a 15 anos, 2 doses; a partir de 16, 3 doses.",
+      "sbim": "Menor de 16: 2 doses (0 e 6 meses); a partir de 16: 3 doses.",
+      "tratado": null
+     },
+     "paginas": {
+      "sbp": "p. 2",
+      "sbim": "p. 6"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "Gestante",
+     "rotulo": "situação especial",
+     "porFonte": {
+      "pni": null,
+      "sbp": null,
+      "sbim": "Pode ser usada na gestação em situações especiais.",
+      "tratado": null
+     },
+     "paginas": {
+      "sbim": "p. 8"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {},
+   "eventosAdversos": {},
+   "situacoesEspeciais": {},
+   "naProva": [],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "hpv",
+   "nome": "HPV (quadrivalente e nonavalente)",
+   "protege": "Câncer de colo, vulva, vagina, ânus, pênis e orofaringe por HPV; verrugas genitais",
+   "tipo": "inativada (partículas semelhantes ao vírus)",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "9 a 14 anos",
+     "rotulo": "dose do calendário",
+     "porFonte": {
+      "pni": "HPV4 em dose única aos 9 anos, meninas e meninos (vale de 9 a 14).",
+      "sbp": "2 doses (0 e 6 meses) de 9 a 19 anos; preferir HPV9.",
+      "sbim": "2 doses a partir dos 9 anos; preferir HPV9.",
+      "tratado": "2 doses com 6 meses de intervalo bastam antes dos 15 anos; PNI da época: 2 doses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 47 a 50",
+      "sbp": "p. 4 e 5",
+      "sbim": "p. 10 e 6",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 31"
+     },
+     "diverge": true,
+     "nota": "PNI vigente: dose única. SBP e SBIm: 2 doses. O Tratado traz o esquema antigo do PNI de 2 doses."
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "resgate e 3 doses",
+     "porFonte": {
+      "pni": "Resgate de 15 a 19 anos em dose única conforme o estado. Imunodeprimidos de 9 a 45: 3 doses (0, 2 e 6).",
+      "sbp": "A partir de 20 anos e imunocomprometidos: 3 doses (0, 1 a 2 e 6).",
+      "sbim": "Até 19 anos, 2 doses.",
+      "tratado": "Maiores de 15 anos: 3 doses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 47 a 50",
+      "sbp": "p. 4 e 5",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 2, p. 40"
+     },
+     "diverge": true,
+     "nota": "O Tratado muda para 3 doses aos 15; SBP 2026 mantém 2 até os 19."
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Gestação e hipersensibilidade; lactante pode receber (IN CNV 2026, p. 47 a 50)."
+   },
+   "eventosAdversos": {
+    "tratado": "Dor, vermelhidão e edema, febre, mal-estar e cefaleia em 5 a 10% (vol. 2, seção 21, cap. 1, p. 31)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Violência sexual: 9 a 14 anos, 2 doses (0 e 6); 15 a 45, 3 doses; 2 a 8 anos, 1 dose que não conta para o calendário. PrEP (15 a 45), lesão NIC2 ou maior e papilomatose respiratória: 3 doses (IN CNV 2026, p. 47 a 50).",
+    "sbp": "Quem tem HPV4 completa pode fazer 2 doses de HPV9, após 1 ano (p. 4 e 5).",
+    "tratado": "HIV: sempre 3 doses (0, 2 e 6), a partir de 9 anos (vol. 2, seção 21, cap. 5, p. 63)."
+   },
+   "naProva": [
+    "tep-2014:49",
+    "tep-2017:29",
+    "tep-2018:33"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "influenza",
+   "nome": "Influenza (trivalente ou quadrivalente)",
+   "protege": "Gripe e suas complicações",
+   "tipo": "inativada",
+   "via": "intramuscular ou subcutânea",
+   "doses": [
+    {
+     "idade": "6 meses",
+     "rotulo": "início (2 doses na primeira vez)",
+     "porFonte": {
+      "pni": "Trivalente de 6 meses a 5 anos, 11 meses e 29 dias; na primeira vez, 2 doses com 30 dias; 0,25 mL até 2 anos.",
+      "sbp": "A partir de 6 meses, para todos; menor de 9 anos na primeira vez, 2 doses.",
+      "sbim": "A partir de 6 meses, para todos; menor de 9 anos na primeira vez, 2 doses.",
+      "tratado": "Menor de 9 anos: 2 doses no primeiro ano. SBP e SBIm: universal, quadrivalente de preferência."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 25 a 27",
+      "sbp": "p. 4",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 28 e 29"
+     },
+     "diverge": true,
+     "nota": "PNI limita a faixa etária e usa a trivalente; sociedades vacinam todos a partir de 6 meses."
+    },
+    {
+     "idade": "Adolescente",
+     "rotulo": "anual",
+     "porFonte": {
+      "pni": null,
+      "sbp": "Anual para todos.",
+      "sbim": "Anual para todos.",
+      "tratado": "SBP e SBIm: anual."
+     },
+     "paginas": {
+      "sbp": "p. 4",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 29"
+     },
+     "diverge": true,
+     "nota": "No PNI, adolescente sadio não entra na rotina."
+    },
+    {
+     "idade": "Gestante",
+     "rotulo": "1 dose por temporada",
+     "porFonte": {
+      "pni": "1 dose por temporada; puérpera até 45 dias.",
+      "sbp": null,
+      "sbim": "Anual; 2ª dose 3 meses depois pode ser considerada.",
+      "tratado": "Em qualquer trimestre; quadrivalente de preferência."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 25 a 27",
+      "sbim": "p. 8",
+      "tratado": "vol. 2, seção 21, cap. 4, p. 53"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Menor de 6 meses; anafilaxia grave a dose anterior. Alergia a ovo não contraindica. Guillain-Barré em até 42 dias de dose anterior: cautela (IN CNV 2026, p. 25 a 27)."
+   },
+   "eventosAdversos": {
+    "tratado": "Dor local, febre, mialgia, cefaleia e cansaço nas primeiras 48 horas; reação alérgica imediata muito rara (vol. 2, seção 21, cap. 1, p. 29)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Grupos especiais e comorbidades têm indicação em outras idades (IN CNV 2026, p. 25 a 27).",
+    "sbim": "Em risco, considerar 2ª dose 3 meses após a anual (p. 10).",
+    "tratado": "Câncer: anual em qualquer fase. Conviventes de imunodeprimidos devem vacinar (vol. 2, seção 21, cap. 5, p. 65).",
+    "usp": "Vacinação anual de profissionais de saúde; oseltamivir pós-exposição em grupo de risco não vacinado (Pronto-socorro USP, p. 554)."
+   },
+   "naProva": [
+    "tep-2003:57",
+    "tep-2005:36",
+    "tep-2006:22",
+    "tep-2009:50"
+   ],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "covid19",
+   "nome": "Covid-19",
+   "protege": "Covid-19 grave",
+   "tipo": "inativada ou de RNA mensageiro (não viva)",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "6 meses",
+     "rotulo": "1ª dose",
+     "porFonte": {
+      "pni": "Pfizer: 3 doses aos 6, 7 e 9 meses (Moderna: 2 doses, 6 e 7).",
+      "sbp": "De 6 meses a menor de 5 anos.",
+      "sbim": "De 6 meses a menor de 5 anos.",
+      "tratado": "PNI: esquema de 3 doses da Pfizer de 6 meses a 4 anos (dados de 2023)."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 27 a 29",
+      "sbp": "p. 5",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 32"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "7 meses",
+     "rotulo": "2ª dose",
+     "porFonte": {
+      "pni": "2ª dose, 4 semanas após a 1ª.",
+      "sbp": null,
+      "sbim": null,
+      "tratado": "4 semanas após a 1ª."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 27 a 29",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 32"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "9 meses",
+     "rotulo": "3ª dose",
+     "porFonte": {
+      "pni": "3ª dose, 8 semanas após a 2ª.",
+      "sbp": null,
+      "sbim": null,
+      "tratado": "8 semanas após a 2ª."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 27 a 29",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 32"
+     },
+     "diverge": false,
+     "nota": ""
+    },
+    {
+     "idade": "Gestante",
+     "rotulo": "1 dose por gestação",
+     "porFonte": {
+      "pni": "1 dose em cada gestação, em qualquer idade gestacional, com 6 meses da anterior.",
+      "sbp": "Pode ser feita em qualquer momento.",
+      "sbim": "1 dose em cada gestação.",
+      "tratado": "PNI 2024: dose bivalente a cada 6 meses."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 27 a 29",
+      "sbp": "p. 6",
+      "sbim": "p. 8",
+      "tratado": "vol. 2, seção 21, cap. 4, p. 54"
+     },
+     "diverge": true,
+     "nota": "O Tratado traz a regra de 2024; vigente: 1 dose por gestação."
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade grave ou anafilaxia (IN CNV 2026, p. 27 a 29)."
+   },
+   "eventosAdversos": {
+    "tratado": "Raros casos de miocardite e pericardite, sobretudo em adolescentes e adultos jovens com vacina de RNAm, muito raros na dose pediátrica (vol. 2, seção 21, cap. 1, p. 31 e 32)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Imunocomprometido: mesmo esquema e doses periódicas a cada 6 meses; comorbidade, indígena, quilombola e ribeirinho: anual; 60 anos ou mais: a cada 6 meses (IN CNV 2026, p. 27 a 29).",
+    "sbp": "Também para vulneráveis de qualquer idade (p. 5).",
+    "soperj": "Após SIM-P, o CDC citado pela Soperj admite vacinar após recuperação e 90 dias do diagnóstico (Soperj, seção VII, p. 333)."
+   },
+   "naProva": [],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "dengue",
+   "nome": "Dengue (Qdenga, TAK-003)",
+   "protege": "Dengue, sobretudo formas graves",
+   "tipo": "viva atenuada",
+   "via": "subcutânea",
+   "doses": [
+    {
+     "idade": "4 anos",
+     "rotulo": "início na rede privada",
+     "porFonte": {
+      "pni": null,
+      "sbp": "A partir de 4 anos (até 60): 2 doses com 3 meses, com ou sem dengue prévia.",
+      "sbim": "A partir de 4 anos: 2 doses (0 e 3 meses).",
+      "tratado": "De 4 a 59 anos: 2 doses com 3 meses; SBP recomenda desde os 4."
+     },
+     "paginas": {
+      "sbp": "p. 5",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 32"
+     },
+     "diverge": true,
+     "nota": "O PNI só vacina de 10 a 14 anos."
+    },
+    {
+     "idade": "9 a 14 anos",
+     "rotulo": "2 doses no PNI",
+     "porFonte": {
+      "pni": "De 10 a 14 anos, 2 doses com 3 meses de intervalo.",
+      "sbp": "2 doses com 3 meses.",
+      "sbim": "2 doses (0 e 3 meses).",
+      "tratado": "PNI começou em 2024, de 10 a 14, em municípios selecionados.",
+      "usp": "Só Dengvaxia: 9 a 45 anos já infectados, 3 doses a cada 6 meses (desatualizado)."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 50 a 54",
+      "sbp": "p. 5",
+      "sbim": "p. 6",
+      "tratado": "vol. 2, seção 21, cap. 1, p. 32",
+      "usp": "p. 787 e 788"
+     },
+     "diverge": true,
+     "nota": "O quadro de 2021 do próprio Tratado traz a regra antiga (a partir de 9 anos com dengue prévia)."
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade, imunodeficiência ou imunossupressão, HIV sintomático ou com imunidade comprometida, gestação, amamentação, menor de 4 ou 60 anos ou mais (IN CNV 2026, p. 50 a 54).",
+    "tratado": "Gestantes, lactantes e imunocomprometidos (vol. 2, seção 21, cap. 1, p. 32)."
+   },
+   "eventosAdversos": {
+    "pni": "Há sinal de anafilaxia: observar por 15 minutos, 30 se história de alergia grave (IN CNV 2026, p. 50 a 54).",
+    "tratado": "Comuns às demais vacinas, com boa tolerabilidade (vol. 2, seção 21, cap. 1, p. 32)."
+   },
+   "situacoesEspeciais": {
+    "pni": "Após dengue, esperar 6 meses. Evitar engravidar por 30 dias. Com outra vacina viva: mesmo dia ou 1 mês de intervalo (IN CNV 2026, p. 50 a 54)."
+   },
+   "naProva": [],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "vsr-anticorpo",
+   "nome": "Anticorpo contra o VSR (nirsevimabe, clesrovimabe; palivizumabe nos livros)",
+   "protege": "Doença grave pelo vírus sincicial respiratório no lactente",
+   "tipo": "imunização passiva (anticorpo monoclonal)",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "Ao nascer",
+     "rotulo": "dose única no 1º ano",
+     "porFonte": {
+      "pni": null,
+      "sbp": "Dose única no 1º ano; de preferência na maternidade se a mãe não vacinou, em qualquer época. Descreve o PNI: menores de 37 semanas e menores de 6 meses; comorbidades até 23 meses na sazonalidade.",
+      "sbim": "Menores de 12 meses (nirsevimabe ou clesrovimabe).",
+      "tratado": "Palivizumabe mensal (até 5 doses de 15 mg/kg) para grupos de risco; nirsevimabe em dose única citado como novidade."
+     },
+     "paginas": {
+      "sbp": "p. 5 e 6",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 3, p. 45 e 46"
+     },
+     "diverge": true,
+     "nota": "SBP e SBIm indicam para todo lactente; o PNI restringe a prematuros e comorbidades (informação lida em SBP e SBIm, não na Instrução Normativa, que não traz o anticorpo). O Tratado está desatualizado."
+    },
+    {
+     "idade": "18 meses",
+     "rotulo": "2ª sazonalidade em alto risco",
+     "porFonte": {
+      "pni": null,
+      "sbp": "12 a 23 meses de alto risco: nirsevimabe 200 mg.",
+      "sbim": "De 12 a menor de 24 meses de alto risco: só nirsevimabe.",
+      "tratado": "Nirsevimabe 200 mg na 2ª sazonalidade; palivizumabe até o 2º ano em displasia e cardiopatia."
+     },
+     "paginas": {
+      "sbp": "p. 5 e 6",
+      "sbim": "p. 10",
+      "tratado": "vol. 2, seção 21, cap. 3, p. 45 e 46"
+     },
+     "diverge": false,
+     "nota": ""
+    }
+   ],
+   "contraindicacoes": {},
+   "eventosAdversos": {},
+   "situacoesEspeciais": {
+    "sbp": "Considerar mesmo com mãe vacinada se imunocomprometida, vacinada há menos de 14 dias do parto, prematuro ou alto risco. Nirsevimabe 50 mg abaixo de 5 kg e 100 mg a partir de 5 kg; clesrovimabe 105 mg abaixo de 12 meses; dose extra após circulação extracorpórea (p. 5 e 6).",
+    "sbim": "Prematuro: menor de 37 semanas, abaixo de 12 meses, em qualquer época (PNI: abaixo de 6 meses) (p. 4 e 5).",
+    "tratado": "Palivizumabe: até 28 semanas no 1º ano; 28 a 32 semanas nos primeiros 6 meses; displasia e cardiopatia até o 2º ano (vol. 2, seção 21, cap. 3, p. 45)."
+   },
+   "naProva": [],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  },
+  {
+   "id": "vsr-gestante",
+   "nome": "Vacina contra o VSR na gestante",
+   "protege": "Doença pelo vírus sincicial respiratório no recém-nascido e lactente jovem",
+   "tipo": "inativada",
+   "via": "intramuscular",
+   "doses": [
+    {
+     "idade": "Gestante",
+     "rotulo": "1 dose em cada gestação",
+     "porFonte": {
+      "pni": "A partir da 28ª semana, 1 dose em cada gestação, em qualquer idade materna.",
+      "sbp": "Abrysvo a partir da 28ª semana (no PNI).",
+      "sbim": "Abrysvo a partir da 28ª semana (licenciada de 24 a 36; de 24 a 27 a critério médico).",
+      "tratado": "Ainda sem vacina materna aprovada no texto (em estudos ou submetida à Anvisa)."
+     },
+     "paginas": {
+      "pni": "IN CNV 2026, p. 5 e 6",
+      "sbp": "p. 5 e 6",
+      "sbim": "p. 8",
+      "tratado": "vol. 2, seção 21, cap. 3, p. 45 e 46 e cap. 4, p. 54 e 55"
+     },
+     "diverge": true,
+     "nota": "O Tratado é anterior à aprovação e à entrada no PNI. Vigente: 1 dose a partir da 28ª semana."
+    }
+   ],
+   "contraindicacoes": {
+    "pni": "Hipersensibilidade; sem limite superior de idade gestacional, exceto trabalho de parto ativo (IN CNV 2026, p. 5 e 6)."
+   },
+   "eventosAdversos": {},
+   "situacoesEspeciais": {},
+   "naProva": [],
+   "resumoLigado": "vacinacao-e-imunobiologicos"
+  }
+ ]
+}
