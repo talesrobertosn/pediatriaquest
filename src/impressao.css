@@ -1,0 +1,114 @@
+/* Regras do Orto (estilos/impressao.css) adaptadas às quatro páginas de estudo. */
+.cg-papel { display: none; }
+
+@media print {
+  @page estudo { margin: 16mm; }
+  :root:has(.lr, #ce-titulo, .cg-papel, .dpg) {
+    page: estudo;
+    color-scheme: light;
+    --ped-fundo: white;
+    --ped-cartao: white;
+    --ped-cartao-2: white;
+    --ped-texto: #111;
+    --ped-texto-2: #333;
+    --ped-traco: #aaa;
+    --ped-marca-forte: #115951;
+    --ped-marca-veu: white;
+    --ped-erro: #822;
+    overflow: visible !important;
+  }
+  body:has(.lr, #ce-titulo, .cg-papel, .dpg) {
+    background: white;
+    color: #111;
+    font-size: 11pt;
+    line-height: 1.45;
+    padding: 0;
+  }
+  body:has(.lr) > :not(.lr),
+  #raiz:has(#ce-titulo, .cg-papel, .dpg) > :not(main),
+  main:has(#ce-titulo, .cg-papel, .dpg) > :not(.folha) { display: none !important; }
+  :is(main, .folha):has(#ce-titulo, .cg-papel, .dpg), .lr, .lr-rolagem, .lr-pagina {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    columns: auto !important;
+    background: white !important;
+  }
+  :is(.lr, .cd:has(#ce-titulo), .cg:has(.cg-papel), .dpg) * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  :is(.lr, .cd:has(#ce-titulo), .cg-papel) * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #aaa !important;
+  }
+
+  /* O leitor é montado fora da aplicação e pode estar em páginas horizontais. */
+  .lr > :not(.lr-rolagem), .lr-barra, .lr-trilha, .lr-dica, .lr-meta, .lr-fim,
+  .lr-margem, .lr-links-secao, .lr .te-nota__fazer, .lr .te-fonte svg { display: none !important; }
+  .lr .lr-pagina { font-size: 11pt; line-height: 1.45; color-scheme: light; }
+  .lr .lr-capa { padding: 0; margin-bottom: 1em; }
+  .lr .lr-capa h1 { font-size: 22pt; }
+  .lr-bloco--titulo, .lr-bloco:has(.te-legenda), .te-referencias__titulo,
+  .dp-secao__cabeca, .ds-cartao__cabeca { break-after: avoid; }
+  .lr .te-fonte { display: inline; padding: 0; border: none; font-size: 9pt; }
+  .lr .te-fonte__rotulo { position: static; clip-path: none; white-space: normal; }
+  .lr .te-tabela, .lr table, .lr tr, .lr figure, .te-referencias li,
+  .dpg tr, .dpg li, .ds-cartao, .as-linha, .dp-topo, .cg-papel li { break-inside: avoid; }
+  .lr .te-tabela, .ds-rolagem { overflow: visible !important; }
+  .lr .te-tabela table { width: 100%; min-width: 0; overflow-wrap: anywhere; font-size: 9pt; }
+  .lr .te-tabela :is(td, th) { padding: 4pt; white-space: normal; overflow-wrap: anywhere; }
+  .lr figure img { max-height: 190mm; object-fit: contain; }
+
+  /* Mantém as respostas e anotações sem o limite de linhas da tela. */
+  .cd:has(#ce-titulo), .cd:has(#ce-titulo) .cd-item { display: block; background: white; }
+  .cd:has(#ce-titulo) :is(.personagem, .cd-item__icone, .cd-leve, .cd-acao, .cd-topo__texto > p:not(.cd-selo)) { display: none; }
+  .cd:has(#ce-titulo) .cd-item { padding: 10pt 0; }
+  .cd:has(#ce-titulo) .cd-item__corpo { display: block; overflow-wrap: anywhere; }
+
+  .cd:has(#ce-titulo) .cd-item .cd-respostas p > span {
+    display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset;
+  }
+
+  /* Uma linha por dia, inclusive ao imprimir a partir do mês. */
+  .cg:has(.cg-papel) > :not(.cg-grade), .cg-grade:has(.cg-papel) > :not(#calendario),
+  #calendario:has(.cg-papel) > :not(.cg-papel) { display: none !important; }
+  :is(.cg, .cg-grade, #calendario):has(.cg-papel), .cg-papel {
+    display: block; padding: 0; margin: 0; border: none; background: white;
+  }
+  .cg-papel ol { list-style: none; padding: 0; }
+  .cg-papel li { display: grid; grid-template-columns: 28% 1fr; gap: 12pt; padding: 7pt 0; border-top: 1px solid; }
+  .cg-papel strong { text-transform: capitalize; }
+  .cg-papel p { margin: 2pt 0; }
+  .cg-papel small { display: block; font-size: 9pt; }
+
+  /* Mantém as cores que codificam dados nos gráficos e no calendário. */
+  .dpg, .dpg .dp-secao { display: block; }
+  :root[data-tema] .dpg {
+    print-color-adjust: exact;
+    --dp-verde: #115951;
+    --ds-serie: #0a8f7f;
+    --ds-serie-2: #d9643a;
+    --ds-ruim: #b8343a;
+    --ds-medio: #a8700e;
+  }
+  .dpg :is(.dp-atalhos, .dp-botao, .dp-hoje, .dp-agora__arte, .dp-legenda, .as-acoes,
+    .ds-grafico__leitura, .as-ordem, .ds-seg button[aria-pressed=false], .ds-tabela:not([open]), .dp-passos__fim) { display: none !important; }
+  .dpg :is(.dp-topo, .dp-topo__painel, .ds-cartao, .dp-secao__cabeca) {
+    background: white; padding: 8pt; margin: 0 0 8pt; overflow: visible;
+  }
+  .dpg .dp-topo__painel { display: block; }
+  .dpg .cal { --cal-q: 9px; }
+  .dpg .cal__grade { gap: 2px; }
+  .dpg :is(.ds-grafico, .mp, .cal__grade) { break-inside: avoid; }
+  .dpg .as { break-inside: auto; }
+}

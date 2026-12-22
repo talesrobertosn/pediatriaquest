@@ -1,3 +1,4 @@
+import {flushSync} from "react-dom";
 import {useEffect,useMemo,useState} from "react";
 import {ArrowRight,BookOpen,CalendarCheck,Check,ChevronUp,Printer,RotateCcw,Search,Target,TriangleAlert,X,Zap} from "lucide-react";
 import {linkTreinar} from "../filtros/consulta";
@@ -34,6 +35,18 @@ export function CadernoErros({questoes,dados,iniciar,registro,devidas}:PainelPro
   const [tema,definirTema]=useState("");
   const [prova,definirProva]=useState("");
   const [busca,buscar]=useState("");
+  // A prévia precisa receber todo o filtro antes que o navegador capture a página.
+  const [imprimindo,imprimir]=useState(false);
+  useEffect(()=>{
+    const antes=()=>flushSync(()=>imprimir(true));
+    const depois=()=>imprimir(false);
+    window.addEventListener("beforeprint",antes);
+    window.addEventListener("afterprint",depois);
+    return ()=>{
+      window.removeEventListener("beforeprint",antes);
+      window.removeEventListener("afterprint",depois);
+    };
+  },[]);
   const [limite,ampliar]=useState(POR_PAGINA);
   useEffect(()=>ampliar(POR_PAGINA),[situacao,ordem,tema,prova,busca]);
 
@@ -105,7 +118,7 @@ export function CadernoErros({questoes,dados,iniciar,registro,devidas}:PainelPro
       :situacao==="abertos"?<Vazio titulo="Nenhum erro em aberto" texto="Você corrigiu todos. Pode descansar até a próxima sessão."><a className="cd-leve" href="#/treinar">Começar uma sessão nova</a></Vazio>
       :situacao==="certeza"?<Vazio titulo="Nenhum erro com certeza" texto="Aqui ficam as que você errou marcando que tinha certeza. É o erro que mais engana, e agora não há nenhum."/>
       :<Vazio titulo="Nenhum erro recuperado ainda" texto="Refaça um erro e acerte: ele aparece aqui, para você ver o progresso."/>
-    :<ol className="cd-lista">{visiveis.slice(0,limite).map(e=><Item key={e.q.id} erro={e} nota={dados.notas[e.q.id]}/>)}</ol>}
+    :<ol className="cd-lista">{(imprimindo?visiveis:visiveis.slice(0,limite)).map(e=><Item key={e.q.id} erro={e} nota={dados.notas[e.q.id]}/>)}</ol>}
 
     {visiveis.length>limite&&<button type="button" className="cd-leve cd-mais cd-nao-imprime" onClick={()=>ampliar(n=>n+POR_PAGINA)}>
       Mostrar mais {Math.min(POR_PAGINA,visiveis.length-limite)} de {visiveis.length-limite}</button>}
