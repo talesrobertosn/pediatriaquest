@@ -29,7 +29,7 @@
 .ped-sessao .ped-figura-abrir span{display:flex;align-items:center;gap:4px;position:absolute;right:0;top:100%;padding:4px 8px;border-radius:10px;background:var(--ped-cartao);color:var(--ped-marca-forte)}
 .ped-sessao .ped-figura [role=status]{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:var(--ped-cartao-2);border-radius:13px}
 .ped-sessao .ped-figura-falha{display:grid;place-content:center;gap:6px;text-align:center;padding:6px}
-.ped-sessao .ped-aviso,.ped-sessao .ped-correcao{font-size:.95em;padding:14px 18px;border-radius:14px;background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
+.ped-sessao .ped-aviso{font-size:.95em;padding:14px 18px;border-radius:14px;background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
 .ped-sessao .ped-opcoes{display:grid;gap:10px}
 .ped-sessao .ped-opcao{display:flex;align-items:stretch;background:var(--ped-cartao);border:2px solid var(--ped-traco);border-radius:16px}
 .ped-sessao .ped-opcao button{background:none;color:inherit;border:none;opacity:1}
@@ -40,8 +40,8 @@
 .ped-sessao .ped-opcao[data-riscada=true] span,.ped-sessao .ped-opcao[data-riscada=true] b{color:var(--ped-texto-2);text-decoration:line-through}
 .ped-sessao .ped-opcao[data-marcada=true],.ped-sessao .ped-opcao:has(button:enabled:hover){border-color:var(--ped-marca);background:var(--ped-marca-veu)}
 .ped-sessao .ped-opcao[data-marcada=true] b{background:var(--ped-marca);color:var(--ped-sobre-marca)}
-.ped-sessao .ped-opcao[data-estado=certa],.ped-sessao .ped-correcao[data-certa=true]{border-color:var(--ped-sim);background:var(--ped-marca-veu);color:var(--ped-sim)}
-.ped-sessao .ped-opcao[data-estado=errada],.ped-sessao .ped-correcao[data-certa=false]{border-color:var(--ped-nao);color:var(--ped-nao);background:color-mix(in srgb,var(--ped-nao) 7%,var(--ped-cartao))}
+.ped-sessao .ped-opcao[data-estado=certa]{border-color:var(--ped-sim);background:var(--ped-marca-veu);color:var(--ped-sim)}
+.ped-sessao .ped-opcao[data-estado=errada]{border-color:var(--ped-nao);color:var(--ped-nao);background:color-mix(in srgb,var(--ped-nao) 7%,var(--ped-cartao))}
 .ped-sessao .ped-opcao[data-estado=errada] b{background:var(--ped-cartao)}
 .ped-sessao .ped-externa{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
 .ped-sessao .ped-confianca button{font-size:.83rem;border-radius:22px}
@@ -97,3 +97,56 @@
 .ped-sessao .ped-atalhos-admin{padding-top:12px;border-top:1px dashed var(--ped-traco)}
 .ped-sessao .ped-atalhos-admin a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 13px;font:600 .9rem/1.28 var(--fonte-texto)}
 .ped-sessao .ped-atalhos-admin small{margin-left:auto}
+
+/* ---------- Devolutiva e turma (comportamento do Orto, cores do Ped) ---------- */
+.ped-sessao .ped-trilha{display:flex;gap:3px;margin:14px 0 20px}
+.ped-sessao .ped-trilha button{flex:1 1 0;min-width:0;min-height:24px;padding:7px 0;border:0;border-radius:0;background:none}
+.ped-sessao .ped-trilha button::before{content:"";width:100%;height:10px;border-radius:5px;background:var(--ped-traco)}
+.ped-sessao .ped-trilha button:is([data-estado="Acerto"],[data-estado="Respondida"],[data-estado="Sem nota"])::before{background:var(--ped-marca)}
+.ped-sessao .ped-trilha button[data-estado="Erro"]::before{background:var(--ped-nao)}
+.ped-sessao .ped-trilha button[data-estado="Rascunho"]::before,.ped-sessao .ped-trilha button[data-rever=true]::before{box-shadow:inset 0 -4px var(--ped-sol)}
+.ped-sessao .ped-trilha button[aria-current]::before{outline:3px solid var(--ped-sol);outline-offset:1px}
+.ped-sessao .ped-opcao{position:relative;isolation:isolate;overflow:hidden}
+.ped-sessao .ped-opcao[data-recua=true]:not([data-turma=true]){opacity:.72}
+.ped-sessao .ped-opcao[data-turma=true]{--turma-cor:var(--ped-texto-2)}
+.ped-sessao .ped-opcao[data-turma=true]::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--turma,0%);background:color-mix(in srgb,var(--turma-cor) 14%,transparent);border-right:2px dashed color-mix(in srgb,var(--turma-cor) 45%,transparent);transform-origin:left;animation:ped-turma-enche .3s ease-out both}
+.ped-sessao .ped-opcao[data-turma=true][data-pegadinha=true]{--turma-cor:var(--ped-aviso-texto)}
+.ped-sessao .ped-opcao[data-turma=true][data-estado=certa]{--turma-cor:var(--ped-sim)}
+.ped-sessao .ped-opcao[data-turma=true][data-estado=errada]{--turma-cor:var(--ped-nao)}
+@keyframes ped-turma-enche{from{transform:scaleX(0)}}
+.ped-sessao .ped-turma{flex:none;display:grid;align-content:center;justify-items:end;padding:6px 14px 6px 4px;line-height:1.1}
+.ped-sessao .ped-turma b{display:block;width:auto;height:auto;background:none!important;color:var(--turma-cor)!important;font:700 1.3rem/1 var(--fonte-titulo);font-variant-numeric:tabular-nums}
+.ped-sessao .ped-turma small{font-size:.7rem;white-space:nowrap}
+.ped-sessao .ped-marca-opcao{flex:none;max-width:8rem;font:700 .76rem/1.25 var(--fonte-texto);text-align:right}
+.ped-sessao .ped-confianca small{flex-basis:100%}
+.ped-sessao .ped-devolutiva{display:grid;gap:10px;scroll-margin-top:12px}
+.ped-sessao .ped-resultado{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border:2px solid var(--ped-traco);border-radius:18px;background:var(--ped-cartao-2);--tom:var(--ped-texto-2)}
+.ped-sessao .ped-resultado[data-tipo=acerto]{--tom:var(--ped-sim);border-color:var(--ped-marca);background:var(--ped-marca-veu)}
+.ped-sessao .ped-resultado[data-tipo=erro]{--tom:var(--ped-nao);border-color:color-mix(in srgb,var(--ped-nao) 55%,var(--ped-traco));background:color-mix(in srgb,var(--ped-nao) 7%,var(--ped-cartao))}
+.ped-sessao .ped-resultado>div{display:grid;gap:4px;min-width:0}
+.ped-sessao .ped-resultado__selo{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tom);color:var(--ped-cartao)}
+.ped-sessao .ped-resultado__rotulo{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tom)}
+.ped-sessao .ped-resultado strong{font:700 1.3rem/1.25 var(--fonte-titulo);text-wrap:pretty}
+.ped-sessao .ped-resultado p{color:var(--ped-texto-2);line-height:1.45}
+.ped-sessao .ped-resultado[data-agora=true] .ped-resultado__selo{animation:ped-selo .26s ease-out both}
+@keyframes ped-selo{from{transform:scale(.6)}}
+.ped-sessao .ped-turma-resumo,.ped-sessao .ped-volta{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;line-height:1.5;color:var(--ped-texto-2)}
+.ped-sessao .ped-turma-resumo b{color:var(--ped-texto)}
+.ped-sessao :is(.ped-turma-resumo,.ped-volta) svg{margin-top:2px;color:var(--ped-marca-forte)}
+.ped-sessao .ped-tentativas{font-size:.92rem}
+.ped-sessao .ped-tentativas summary{cursor:pointer;font-weight:700;padding:6px 0}
+.ped-sessao .ped-tentativas ol{margin:4px 0;padding-left:22px;line-height:1.7}
+.ped-sessao button.ped-relatar{justify-self:start;border-color:transparent;background:none;color:var(--ped-texto-2)}
+.ped-sessao .ped-relato{display:grid;gap:10px;padding:16px;border:1px solid var(--ped-traco);border-radius:16px;background:var(--ped-cartao-2)}
+.ped-sessao .ped-relato label{font-weight:600}
+.ped-sessao .ped-relato>button{justify-self:start}
+/* Depois de corrigida, a "Próxima" acompanha a leitura do comentário na base da tela. */
+.ped-sessao .ped-rodar[data-corrigida=true]{position:sticky;bottom:10px;z-index:3;margin:20px 0;padding:8px;border:1px solid var(--ped-traco);border-radius:18px;background:var(--ped-cartao);box-shadow:var(--sombra-2)}
+@media(max-width:40rem){
+ .ped-sessao .ped-rodar[data-corrigida=true]{bottom:calc(var(--altura-nav-mobile) + env(safe-area-inset-bottom) + 6px)}
+ .ped-sessao .ped-opcao button:first-child{flex-wrap:wrap}
+ .ped-sessao .ped-marca-opcao{flex-basis:100%;max-width:none;text-align:left;padding-left:42px}
+ .ped-sessao .ped-turma{padding-right:10px}
+}
+@media(prefers-reduced-motion:reduce){.ped-sessao .ped-opcao[data-turma=true]::after,.ped-sessao .ped-resultado__selo{animation:none!important}}
+[data-pausa=true] .ped-sessao :is(.ped-opcao[data-turma=true]::after,.ped-resultado__selo){animation:none}
