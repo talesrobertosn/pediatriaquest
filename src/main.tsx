@@ -5,6 +5,7 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "./estilo.css";
 import "./casa.css";
+import "./impressao.css";
 import { Turma } from "./componentes/Turma";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

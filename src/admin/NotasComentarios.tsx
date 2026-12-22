@@ -8,7 +8,8 @@ import {numero} from "./indicadores";
 import "./notas.css";
 
 type Nota=NotaRecente&{usuario?:string|null;comentario_em?:string|null};
-type Relato={id:number;questao:string;tipo:string;texto:string;situacao:"aberto"|"resolvido"|"descartado";criado:string;quem:string|null};
+import {estados,pendente,selecionarRelatos,type Relato} from "./triagem";
+import {baixar} from "./pessoas";
 type Leitura<T>={estado:"carregando"}|{estado:"falta"|"falha"}|{estado:"pronto";dados:T};
 
 const TIPOS:Record<string,string>={gabarito:"Gabarito",enunciado:"Enunciado",imagem:"Imagem",comentario:"Comentário",outro:"Outro"};
@@ -53,7 +54,7 @@ export function NotasComentarios(){
   useEffect(()=>{acervo().then(l=>definir(new Map(l.map(q=>[q.id,q])))).catch(()=>{ /* sem o acervo, aparece o código da questão */ })},[]);
   const titulo=(id:string)=>{const q=questoes.get(id);return q?q.prova.nome+" · Questão "+q.numero+" · "+q.tema:id};
   const mensagens=recentes.estado==="pronto"?recentes.dados.filter(a=>a.observacao?.trim()||ehNotaRuim(a)):[];
-  const abertos=relatos.estado==="pronto"?relatos.dados.filter(r=>r.situacao==="aberto").length:0;
+  const abertos=relatos.estado==="pronto"?relatos.dados.filter(pendente).length:0;
   return <div className="nc">
     <div className="nc-abas" role="group" aria-label="O que ver">
       {([["notas","Notas por faixa"],["mensagens","Para ler"+(mensagens.length?" · "+mensagens.length:"")],["relatos","Erros relatados"+(abertos?" · "+abertos:"")]] as const).map(([id,nome])=>
@@ -116,21 +117,34 @@ function Painel({resumos,recentes,titulo}:{resumos:ResumoNota[];recentes:Nota[];
   </>;
 }
 
-function Relatos({lista,titulo,mudar}:{lista:Relato[];titulo:(id:string)=>string;mudar:(id:number,nova:Relato["situacao"])=>Promise<boolean>}){
-  const [todos,mostrar]=useState(false);
+export function Relatos({lista,titulo,mudar}:{lista:Relato[];titulo:(id:string)=>string;mudar:(id:number,nova:Relato["situacao"])=>Promise<boolean>}){
+  const [estado,mostrar]=useState("pendentes"),[tipo,filtrar]=useState(""),[busca,buscar]=useState("");
   const [mudando,ocupar]=useState(0);
   const [falhou,avisar]=useState(false);
-  const visiveis=todos?lista:lista.filter(r=>r.situacao==="aberto");
+  const aceitaVisto=lista.some(r=>r.aceita_visto);
+  const visiveis=selecionarRelatos(lista,estado,tipo,busca,titulo);
   async function definir(r:Relato,nova:Relato["situacao"]){
     ocupar(r.id);avisar(!await mudar(r.id,nova));ocupar(0);
   }
   return <>
-    <label><input type="checkbox" checked={todos} onChange={e=>mostrar(e.target.checked)}/> Mostrar também os resolvidos e descartados</label>
-    {falhou&&<p role="alert">A mudança não foi salva. Tente de novo.</p>}
-    {!visiveis.length?<p>Nenhum relato em aberto.</p>:<ul className="pa-lista">{visiveis.map(r=><li key={r.id}>
-      <div><b>{titulo(r.questao)}</b><p className="nc-texto">{r.texto}</p><small>{TIPOS[r.tipo]??r.tipo} · {r.quem??"Conta excluída"} · {quando(r.criado)}{r.situacao!=="aberto"&&" · "+r.situacao}</small></div>
+    <div className="pa-filtros">
+      <label>Buscar relato<input type="search" value={busca} onChange={e=>buscar(e.target.value)} placeholder="Questão, texto ou pessoa"/></label>
+      <label>Situação<select value={estado} onChange={e=>mostrar(e.target.value)}>
+        <option value="pendentes">Pendentes</option><option value="">Todas</option>
+        {Object.entries(estados).filter(([k])=>k!=="visto"||aceitaVisto).map(([k,v])=><option key={k} value={k}>{v}</option>)}
+      </select></label>
+      <label>Tipo<select value={tipo} onChange={e=>filtrar(e.target.value)}><option value="">Todos</option>
+        {Object.entries(TIPOS).map(([k,v])=><option key={k} value={k}>{v}</option>)}
+      </select></label>
+      <button className="botao" disabled={!visiveis.length} onClick={()=>baixar("relatos",[["Questão","Data","Situação","Tipo","Texto"],...visiveis.map(r=>[r.questao,r.criado,estados[r.situacao],TIPOS[r.tipo],r.texto])])}>Exportar CSV</button>
+    </div>
+    <p>{visiveis.length} de {lista.length} relatos carregados. Limite de 200, com prioridade para pendentes.</p>
+    {falhou&&<p role="alert">A mudança não foi confirmada. Atualize a lista.</p>}
+    {!visiveis.length?<p>Nenhum relato nesta seleção.</p>:<ul className="pa-lista">{visiveis.map(r=><li key={r.id}>
+      <div><b>{titulo(r.questao)}</b><p className="nc-texto">{r.texto}</p><small>{TIPOS[r.tipo]??r.tipo} · {r.quem??"Conta excluída"} · {quando(r.criado)} · {estados[r.situacao]}</small></div>
       <a href={editor(r.questao)}>Editar</a>
-      {r.situacao==="aberto"?<><button className="botao" disabled={!!mudando} onClick={()=>void definir(r,"resolvido")}>Resolver</button><button className="botao" disabled={!!mudando} onClick={()=>void definir(r,"descartado")}>Descartar</button></>
+      {r.aceita_visto&&r.situacao==="aberto"&&<button className="botao" disabled={!!mudando} onClick={()=>void definir(r,"visto")}>Marcar como visto</button>}
+      {pendente(r)?<><button className="botao" disabled={!!mudando} onClick={()=>void definir(r,"resolvido")}>Resolver</button><button className="botao" disabled={!!mudando} onClick={()=>void definir(r,"descartado")}>Descartar</button></>
         :<button className="botao" disabled={!!mudando} onClick={()=>void definir(r,"aberto")}>Reabrir</button>}</li>)}</ul>}
   </>;
 }

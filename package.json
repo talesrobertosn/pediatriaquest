@@ -8,7 +8,8 @@
     "test:contas": "node --import tsx --test terceiros/pediatric-calculators/lib/engine.test.ts",
     "dev": "vite",
     "build": "tsc -p tsconfig.json && vite build && node scripts/pacote.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "divulgacao": "npm run build && node scripts/divulgacao/gerar.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -17,6 +18,7 @@
     "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^6.3.1",
     "esbuild": "^0.28.0",
+    "puppeteer-core": "^26.3.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.3",
     "vitest": "^4.0.16"
