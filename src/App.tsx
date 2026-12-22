@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+const AvisoSite=lazy(()=>import("./admin/AvisoSite"));
 const Admin=lazy(()=>import("./admin/Admin"));
 const Planos=lazy(()=>import("./paginas/Planos"));
 const Login=lazy(()=>import("./treino/Login"));
@@ -44,6 +45,7 @@ export const App = () => {
       <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
       <Cabecalho atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
+      {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","conta","calculadoras","treinar","menu","cronograma","resumos"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
       </main>

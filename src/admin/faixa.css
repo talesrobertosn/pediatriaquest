@@ -3,3 +3,4 @@
 .ped-comunicado-alerta {background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
 .ped-comunicado :is(a,u) {font-weight:700;color:inherit;text-decoration:underline}
 .ped-comunicado b {margin-inline-end:.5rem}
+.ped-comunicado button {margin-inline-start:.75rem;background:transparent;color:inherit;border:1px solid currentColor;border-radius:1rem;padding:.35rem .75rem;font:inherit;cursor:pointer}
