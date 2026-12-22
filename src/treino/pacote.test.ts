@@ -1,5 +1,5 @@
 import {expect,test} from "vitest";
-import {confereArquivo,tamanho,validarPacote} from "./pacote";
+import {auditarArquivos,confereArquivo,tamanho,validarPacote} from "./pacote";
 const arquivo=(nome:string)=>({nome,integridade:"sha256-"+"A".repeat(43)+"=",bytes:10});
 const p={versao:"a1b2c3d4e5f6",arquivos:["index.html","treino.json","assets/arte.webp","provas/figuras/2019-1.png"].map(arquivo)};
 test("soma somente os arquivos públicos de estudo",()=>{
@@ -19,4 +19,11 @@ test("só reutiliza o conteúdo exato da nova edição, mesmo com nome e tamanho
   expect(await confereArquivo(new Response("abd"),a)).toBe(false);
   expect(await confereArquivo(new Response("ab"),a)).toBe(false);
   expect(await confereArquivo(new Response("abc",{status:404}),a)).toBe(false);
+});
+
+test("confere a mesma versão e soma apenas o que falta ou mudou",async()=>{
+  const pacote={...p,arquivos:p.arquivos.map(a=>({...a,bytes:3,integridade:"sha256-ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0="}))};
+  const ler=async(nome:string)=>nome==="treino.json"?undefined:new Response(nome==="index.html"?"abd":"abc");
+  expect(await auditarArquivos(pacote,ler)).toEqual({falhas:2,bytes:6});
+  expect(await auditarArquivos(pacote,async()=>new Response("abc"))).toEqual({falhas:0,bytes:0});
 });
