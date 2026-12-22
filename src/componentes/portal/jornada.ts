@@ -1,6 +1,6 @@
 import { calcularStreak, META_STREAK_DIARIA } from "../../estado/streak";
 import { idsRevisaoHoje } from "../../estado/planoRevisao";
-import { ler, lerDados, registros, rodadas } from "../../treino/historico";
+import { chaveSessao, ler, lerDados, registros, rodadas } from "../../treino/historico";
 import { lerPlano } from "../../treino/ritmo";
 import { chaveDoDia, inicioDoDia } from "../../util/dia";
 
@@ -24,18 +24,19 @@ export function lerJornada(agora = Date.now()) {
   const salvas = rodadas();
   for (const r of Array.isArray(salvas) ? salvas : []) {
     if (!r || !Array.isArray(r.ids) || !r.ids.length) continue;
-    const e = ler<EstadoSessao | null>("ped-sessao:" + r.chave, null);
+    const e = ler<EstadoSessao | null>(chaveSessao(r.chave), null);
     if (!e || e.fim || !e.itens || e.assinatura !== r.modo + ":" + r.ids.join("|")) continue;
     candidatas.push({ destino: "/sessao/" + r.chave, titulo: r.titulo, total: r.ids.length, feitas: Object.values(e.itens).filter(respondida).length, inicio: e.inicio ?? r.inicio });
   }
+  const prefixo=chaveSessao("prova-");
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const chave = localStorage.key(i) ?? "";
-      if (!chave.startsWith("ped-sessao:prova-")) continue;
+      if (!chave.startsWith(prefixo)) continue;
       const e = ler<EstadoSessao | null>(chave, null);
       const total = e?.assinatura?.split("|").length ?? 0;
       if (!e || e.fim || !e.itens || !total) continue;
-      candidatas.push({ destino: "/treinar/" + chave.slice(17), titulo: "Caderno por prova", total, feitas: Object.values(e.itens).filter(respondida).length, inicio: e.inicio ?? 0 });
+      candidatas.push({ destino: "/treinar/" + chave.slice(prefixo.length), titulo: "Caderno por prova", total, feitas: Object.values(e.itens).filter(respondida).length, inicio: e.inicio ?? 0 });
     }
   } catch { /* sem armazenamento, não há sessão para retomar */ }
   const pendente = candidatas.filter((c) => c.feitas < c.total).sort((a, b) => b.inicio - a.inicio)[0] ?? null;

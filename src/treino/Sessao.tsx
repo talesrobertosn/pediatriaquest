@@ -8,6 +8,7 @@ import { abrir, confirmar, cronometrar, estadoItem, formatar, type Estado, type 
 import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
+import {chaveSessao} from "./historico";
 import "./sessao.css";
 
 type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa";
@@ -20,11 +21,11 @@ const atalhos = [
 
 export function Sessao(props:SessaoProps) {
   if (!props.questoes.length) return <section><h1>Sessão vazia</h1><button onClick={props.sair}>Voltar ao treino</button></section>;
-  return <Caderno key={props.chave} {...props}/>;
+  return <Caderno key={chaveSessao(props.chave)} {...props}/>;
 }
 
 function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,reiniciar}:SessaoProps) {
-  const armazenamento = "ped-sessao:"+chave;
+  const armazenamento = chaveSessao(chave);
   const {prefs,alternar,ajustar} = usarPreferenciasSessao();
   const [estado, salvar] = useState(()=>{
     const salvo=abrir(armazenamento,questoes,modo);

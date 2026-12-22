@@ -6,7 +6,7 @@ import {Backup} from "../treino/Backup";
 import {useEffect,useMemo,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {acervo} from "../treino/acervo";
-import {acrescentar,chaveDados,chaveSessoes,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
+import {acrescentar,chaveDados,chaveSessoes,chaveSessao,abrirRodada,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
 import {Filtros} from "../treino/Filtros";
@@ -100,7 +100,8 @@ export function Treinar({rota}:{rota:string[]}) {
     return ()=>{ativo=false;window.removeEventListener("storage",sincronizar)};
   },[]);
   const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
-  const sessoes = useMemo(()=>rodadas(),[]);
+  const vigente=vigiarConta();
+  const sessoes = useMemo(()=>rodadas(),[chaveSessoes]);
   const diaria = useMemo(()=>escolherQuestaoDoDia(questoes),[questoes]);
   const atual = useMemo(():Rodada|undefined=>{
     if(pagina==="sessao") return sessoes.find(r=>r.chave===id);
@@ -122,6 +123,7 @@ export function Treinar({rota}:{rota:string[]}) {
       <span className="mesa-espera__palco"/><span/><span/><span/><span/>
     </div> : <p role="status">Abrindo cadernos…</p>;
   function salvar(acao:(d:Dados)=>Dados){
+    if(!vigente())return false;
     const antes=falhaLocal?dados:lerDados();
     const novo=acao(antes);
     const ok=gravar(chaveDados,novo);
@@ -133,15 +135,10 @@ export function Treinar({rota}:{rota:string[]}) {
   const favoritar=(item:string)=>salvar(d=>({...d,favoritas:d.favoritas.includes(item)?d.favoritas.filter(i=>i!==item):[...d.favoritas,item]}));
   function iniciar(ids:string[],modo:Modo){
     const unicos=[...new Set(ids)].filter(i=>mapa.has(i));
-    if(!unicos.length) return;
-    const chave=crypto.randomUUID();
+    if(!unicos.length||!vigente()) return;
     const primeira=mapa.get(unicos[0])!;
     const titulo=unicos.every(i=>mapa.get(i)?.prova.id===primeira.prova.id)?primeira.prova.nome:"Provas variadas";
-    const nova={chave,ids:unicos,modo,inicio:Date.now(),titulo};
-    const lista=[nova,...rodadas()];
-    if(!gravar(chaveSessoes,lista.slice(0,30))){avisar(true);return}
-    for(const antiga of lista.slice(30)) localStorage.removeItem("ped-sessao:"+antiga.chave);
-    location.hash="#/sessao/"+chave;
+    if(!abrirRodada(unicos,modo,titulo))avisar(true);
   }
   const aviso=<>{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}<AvisosConquistas dados={dados} questoes={questoes}/></>;
   if(atual && selecao.length && selecao.length===atual.ids.length) return <>{aviso}
@@ -156,7 +153,7 @@ export function Treinar({rota}:{rota:string[]}) {
   if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;
   const recentes=[...sessoes];
   for(const p of new Set(questoes.map(q=>q.prova))) {
-    if(localStorage.getItem("ped-sessao:prova-"+p.id)) recentes.push({chave:"prova-"+p.id,ids:questoes.filter(q=>q.prova===p).map(q=>q.id),inicio:0,modo:"treino",titulo:p.nome});
+    if(localStorage.getItem(chaveSessao("prova-"+p.id))) recentes.push({chave:"prova-"+p.id,ids:questoes.filter(q=>q.prova===p).map(q=>q.id),inicio:0,modo:"treino",titulo:p.nome});
   }
   const indisponivel=pagina==="sessao" || (!!id && !["historico","provas"].includes(id));
   return <>
