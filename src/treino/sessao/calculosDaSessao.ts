@@ -1,3 +1,4 @@
+import {campo} from "../csv";
 import type {Dados,Questao} from "../tipos";
 import {certaDoItem,discursiva,type Confianca,type Item} from "./motor";
 import {letraExibida} from "./ordemAlternativas";
@@ -62,7 +63,7 @@ export function manchete(pct:number|null,nome:string){
   const voce=nome?", "+nome:"";
   return pct===null?"Sessão encerrada":pct>=85?"Excelente"+voce+"!":pct>=70?"Muito bem"+voce+"!":pct>=50?"Bom treino"+voce+".":"Sessão de aprendizado"+voce+".";
 }
-const campo=(v:string|number)=>typeof v==="number"?String(v):'"'+(/^[\t\r\n]|^\s*[=+@-]/.test(v)?"'"+v:v).replace(/"/g,'""')+'"';
+
 export function csvDaSessao(r:ResultadoMontado,titulo:string,quando:string){
   return ["Ped Questões: resultado da sessão",campo(titulo),"Data: "+quando,"Respondidas: "+r.respondidas.length+" de "+r.linhas.length,
     "Acerto: "+(r.pct===null?"sem nota":r.pct+"%"),"","numero;id;tema;ano;prova;marcada;gabarito;confianca;segundos;resultado",

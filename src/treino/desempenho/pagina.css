@@ -436,3 +436,17 @@ main:has(.dpg) > .folha > .dpg > .dp-topo { border-radius: 0 0 24px 24px; border
   .cal__dia, .rc__dia { border: 1px solid CanvasText; }
 }
 .dpg--vazio .dp-topo__mensagem { align-content: center; }
+
+.dpg .dp-semana, .dp-semana form, .dp-semana label {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.dpg .dp-semana { justify-content: space-between; }
+.dp-semana > div { display: grid; gap: 6px; }
+.dp-semana h2 { font-size: 1.2rem; }
+.dp-semana p { margin: 0; font-weight: 700; color: var(--dp-verde); }
+.dp-semana small { color: var(--dp-tinta-2); }
+.dp-semana input {
+  font: inherit; padding: 8px; width: 7rem; min-height: 44px; color: var(--dp-tinta);
+  background: var(--dp-papel); border: 1px solid var(--dp-verde); border-radius: 10px;
+}
+@media print { .dp-semana form, .dp-semana button, .dp-csv { display: none; } }

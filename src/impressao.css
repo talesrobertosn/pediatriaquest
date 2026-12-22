@@ -112,3 +112,24 @@
   .dpg :is(.ds-grafico, .mp, .cal__grade) { break-inside: avoid; }
   .dpg .as { break-inside: auto; }
 }
+
+.ped-folha-respostas { display: none; }
+@media print {
+  @page respostas { size: A4; margin: 14mm; }
+  :root:has(.ped-folha-respostas), body:has(.ped-folha-respostas) {
+    page: respostas; background: white; color: black; overflow: visible !important;
+    height: auto !important; margin: 0; padding: 0; color-scheme: light;
+  }
+  body:has(.ped-folha-respostas) > :not(.ped-folha-respostas) { display: none !important; }
+  .ped-folha-respostas { display: block; font: 11pt/1.4 sans-serif; }
+  .ped-folha-respostas h1 { font-size: 16pt; color: black; }
+  .ped-folha-respostas p { max-width: none; color: black; }
+  .ped-folha-respostas > div { columns: 3; column-gap: 5mm; }
+  .ped-folha-respostas > div > div {
+    display: flex; align-items: center; gap: 1.5mm; min-height: 9mm;
+    border-bottom: .2mm solid #bbb; break-inside: avoid;
+  }
+  .ped-folha-respostas b { min-width: 9mm; }
+  .ped-folha-respostas span { text-align: center; width: 6mm; line-height: 6mm; border: .3mm solid; border-radius: 50%; }
+  .ped-folha-respostas .discursiva { column-span: all; align-items: start; min-height: 65mm; padding-top: 3mm; }
+}

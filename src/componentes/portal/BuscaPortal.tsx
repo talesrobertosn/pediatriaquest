@@ -1,3 +1,6 @@
+import {normalizar,indexar,trecho,type Entrada} from "./conteudo";
+import {usarConteudo} from "./usarConteudo";
+import {usarAcesso} from "../../treino/niveis";
 import {rotaDoEndereco} from "../../rota";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
@@ -16,14 +19,14 @@ import { href, type IconeMenu as Nome, type Pagina } from "./rotas";
  * - Questões: uma questão pelo endereço ("tep 2019 12"), os assuntos, que abrem o Treinar já filtrado, e sempre, por
  *   último, a busca da palavra nos enunciados e nas alternativas;
  * - Resumos: o resumo e a PARTE dele (os títulos internos), sobre a biblioteca, que só desce no primeiro foco;
- * - Flashcards: o baralho do assunto.
+ * - Flashcards: o baralho e o texto dos cartões. Com acesso, inclui também o corpo dos resumos.
  * Campo vazio mostra os acessos recentes desta visita. Sem acento, palavra por palavra. Nada de resultado inventado.
  */
 type GrupoBusca = "Recentes" | "Ferramentas" | "Assuntos" | "Calculadoras" | "Resumos" | "Flashcards" | "Questões";
 interface Resultado { chave: string; grupo: GrupoBusca; titulo: ReactNode; texto?: ReactNode; destino: string; icone: Nome }
-interface Livro { id: string; titulo: string; area: string; partes: string[] }
+interface Livro { id: string; titulo: string; area: string; indice: ReturnType<typeof indexar>; partes: string[] }
 
-export const normalizar = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+export {normalizar};
 const palavras = (t: string) => normalizar(t).split(/[^a-z0-9]+/).filter(Boolean);
 
 const CHAVE_RECENTES = "ped:portal:recentes";
@@ -46,7 +49,7 @@ export function registrarVisita() {
 let livrosP: Promise<Livro[]> | null = null;
 const carregarLivros = () => (livrosP ??= fetch(import.meta.env.BASE_URL + "biblioteca-tep.json")
   .then((r) => { if (!r.ok) throw Error(); return r.json() as Promise<{ id: string; titulo: string; area: string; texto: string }[]>; })
-  .then((lista) => lista.map((l) => ({ id: l.id, titulo: l.titulo, area: l.area, partes: [...l.texto.matchAll(/^##+\s+(.+)$/gm)].map((m) => m[1].trim()) })))
+  .then((lista) => lista.map((l) => ({ id: l.id, titulo: l.titulo, area: l.area, indice:indexar(l.texto), partes: [...l.texto.matchAll(/^##+\s+(.+)$/gm)].map((m) => m[1].trim()) })))
   .catch((e) => { livrosP = null; throw e; }));
 
 /** Marca no texto o começo das palavras procuradas (sem acento). */
@@ -74,6 +77,8 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   const lista = useRef<HTMLUListElement>(null);
   const [q, definirQ] = useState("");
   const qAdiada = useDeferredValue(q);
+  const {questoes,cartoes,falhas}=usarConteudo(qAdiada);
+  const resumoLivre=usarAcesso("resumoInteiro")==="livre";
   const [focado, definirFocado] = useState(false);
   const [ativo, definirAtivo] = useState(0);
   const [livros, definirLivros] = useState<Livro[]>([]);
@@ -146,10 +151,35 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
       chave: "f" + b.caminho, grupo: "Flashcards", icone: "menu-3", texto: "Baralho · " + b.area,
       titulo: <Realce texto={b.subtema} termos={termos} />, destino: "/flashcards/estudar/" + b.caminho,
     });
-    saida.push({ chave: "nas-questoes", grupo: "Questões", icone: "treinar", destino: linkTreinar({ busca: qAdiada.trim() }).slice(1),
+    if(qAdiada.trim().length>=2){
+      if(resumoLivre) for(const l of livros){
+        if(n>=4) break;
+        if(saida.some(r=>r.chave==="r"+l.id)) continue;
+        const texto=trecho(l.indice,termos);
+        if(!texto) continue;
+        n++;
+        saida.push({chave:"r"+l.id,grupo:"Resumos",icone:"resumos",titulo:l.titulo,
+          destino:"/resumos/"+encodeURIComponent(l.id),texto:<Realce texto={texto} termos={termos}/>});
+      }
+      function incluir(lista:Entrada[]|undefined,grupo:"Flashcards"|"Questões"){
+        let quantidade=0;
+        for(const item of lista??[]){
+          if(grupo==="Questões"&&item.id===direta) continue;
+          const texto=trecho(item.indice,termos);
+          if(!texto) continue;
+          saida.push({chave:item.destino,grupo,icone:grupo==="Questões"?"treinar":"menu-3",
+            titulo:item.titulo,destino:item.destino,texto:<Realce texto={texto} termos={termos}/>});
+          if(++quantidade===3) break;
+        }
+      }
+      incluir(cartoes,"Flashcards");
+      incluir(questoes,"Questões");
+    }
+    saida.push({ chave: "nas-questoes", grupo: "Questões", icone: "treinar", destino: linkTreinar({ estado:"todas", busca: qAdiada.trim() }).slice(1),
       titulo: <>Buscar “{qAdiada.trim()}” nas questões</>, texto: "Enunciados e alternativas" });
-    return saida;
-  }, [termos, qAdiada, prontas, livrosProntos, recentes, ligacoes, assuntos, baralhos]);
+    // A ordem das setas precisa acompanhar os grupos visíveis, inclusive após as cargas.
+    return [...new Set(saida.map(r=>r.grupo))].flatMap(grupo=>saida.filter(r=>r.grupo===grupo));
+  }, [termos, qAdiada, prontas, livrosProntos, recentes, ligacoes, assuntos, baralhos, livros, resumoLivre, questoes, cartoes]);
 
   useEffect(() => { definirAtivo(0); }, [qAdiada]);
   useEffect(() => { lista.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }); }, [ativo]);
@@ -173,7 +203,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
         <Search size={20} aria-hidden="true" />
         <label className="so-leitor" htmlFor={`${id}-q`}>Buscar no site</label>
         <input ref={campo} id={`${id}-q`} type="search" value={q} autoComplete="off" spellCheck={false} enterKeyHint="search"
-          placeholder="Buscar no site" title="Buscar assunto, resumo ou calculadora (asma, Apgar…)"
+          placeholder="Buscar no site" title="Buscar questão, resumo, cartão ou calculadora"
           onFocus={() => { definirFocado(true); carregar(); }} onBlur={() => window.setTimeout(() => definirFocado(false), 150)}
           onChange={(e) => { carregar(); definirQ(e.target.value); }} onKeyDown={teclas}
           role="combobox" aria-expanded={mostrar} aria-controls={`${id}-lista`} aria-autocomplete="list"
@@ -186,6 +216,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
         <ul ref={lista} id={`${id}-lista`} className="pt-resultados" role="listbox" aria-label={buscando ? "Resultados da busca" : "Acessos recentes"}>
           {buscando && estado === "carregando" && <li className="pt-resultados__aviso" role="presentation"><span className="pt-girando" aria-hidden="true" /> Abrindo os resumos…</li>}
           {buscando && estado === "erro" && <li className="pt-resultados__aviso" role="presentation">Não deu para abrir os resumos agora. As páginas e as calculadoras continuam aqui.</li>}
+          {buscando && falhas.length>0 && <li className="pt-resultados__aviso" role="presentation">Busca incompleta em {falhas.join(" e ")}. Tente de novo.</li>}
           {vazio && <li className="pt-resultados__aviso" role="presentation">Nenhum resultado. Tente outro nome ou tema.</li>}
           {grupos.map((g) => (
             <li key={g} role="presentation" className="pt-resultados__grupo">

@@ -1,6 +1,6 @@
 import {ListaBaralhos} from "./ListaBaralhos";
 import {Estudo} from "./Estudo";
-import {Navegador} from "./Navegador";
+import {Navegador,CartaoDaBusca} from "./Navegador";
 import {useIndice} from "./baralhos";
 import {noRecorte} from "./fila";
 import {chaveDados} from "../treino/historico";
@@ -23,6 +23,7 @@ export default function Flashcards({ rota }: { rota: string[] }) {
   const [, pagina, area = "", subtema = ""] = rota;
   if (!pagina || !baralhos.length) return <ListaBaralhos baralhos={baralhos} />;
   const comConta = (tela: JSX.Element) => <ExigeConta sobre="flashcards" caminho={"/" + rota.join("/")}>{tela}</ExigeConta>;
+  if (pagina === "cartoes" && area) return comConta(<CartaoDaBusca baralhos={baralhos} id={area}/>);
   if (pagina === "cartoes") return comConta(<Navegador baralhos={baralhos} />);
   const caminho = [area, subtema].filter(Boolean).join("/");
   const itens = pagina === "estudar" ? noRecorte(baralhos, caminho) : [];

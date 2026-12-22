@@ -1,3 +1,4 @@
+import {baixarCsv} from "../csv";
 import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
 import {ArrowRight,BookOpen,CircleCheck,CircleHelp,Clock,Dices,Download,Eye,Flame,Printer,RotateCcw,Target,TriangleAlert} from "lucide-react";
 import {Personagem} from "../../componentes/Personagem";
@@ -69,10 +70,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
   const doTema=(tema:string)=>questoesDoTema(acervo,tema,registro);
   const treinarTema=(tema:string)=>iniciar(doTema(tema),"treino");
   function exportar(){
-    const url=URL.createObjectURL(new Blob(["\ufeff"+csvDaSessao(r,titulo,new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}))],{type:"text/csv;charset=utf-8"}));
-    const a=document.createElement("a");
-    a.href=url;a.download="ped-questoes-sessao.csv";a.click();
-    URL.revokeObjectURL(url);
+    baixarCsv("ped-questoes-sessao.csv",csvDaSessao(r,titulo,new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})));
   }
   return <article className="ped-sessao rs">
     {revisao&&<ResultadoRevisao revisao={revisao} linhas={r.linhas} registro={registro}/>}
