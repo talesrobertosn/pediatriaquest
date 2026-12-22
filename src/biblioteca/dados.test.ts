@@ -18,9 +18,9 @@ test("monta o livro com partes, minutos, volume e cor da área, sem mexer no tex
   expect(livro).toMatchObject({slug:"respiratorio",volume:1,minutos:1,cor:AREAS["Respiratório"].cor});
   expect(slug("Crescimento e nutrição")).toBe("crescimento-e-nutricao");
 });
-test("as 13 grandes áreas têm cor própria e tema do banco de questões",()=>{
-  expect(Object.keys(AREAS)).toHaveLength(13);
-  expect(new Set(Object.values(AREAS).map(a=>a.cor)).size).toBe(13);
+test("as 15 grandes áreas têm cor própria e tema do banco de questões",()=>{
+  expect(Object.keys(AREAS)).toHaveLength(15);
+  expect(new Set(Object.values(AREAS).map(a=>a.cor)).size).toBe(15);
 });
 test("quem já usava o site não perde a leitura: a posição e os lidos antigos viram progresso",()=>{
   expect(leituraDe(livro,{},[])).toBeUndefined();

@@ -40,9 +40,9 @@ test("Toda objetiva do TEP tem tema, salvo as listadas com motivo, e nenhum assu
   expect(semAcentoNemCaixa.size).toBe(nomes.length);
 });
 
-test("Os 45 resumos continuam achados a partir de um assunto do acervo",()=>{
+test("Os resumos (os 45 antigos e os novos) continuam achados a partir de um assunto do acervo",()=>{
   const resumos:{id:string;titulo:string}[]=ler("public/biblioteca-tep.json");
-  expect(resumos.length).toBe(45);
+  expect(resumos.length).toBeGreaterThanOrEqual(45);
   const achar=indiceDeResumos(resumos);
   const achados=new Set([...new Set(idsDoTep.map(id=>temas[id].subtema))].map(a=>achar(a)?.id).filter(Boolean));
   expect(resumos.filter(r=>!achados.has(r.id)).map(r=>r.titulo)).toEqual([]);

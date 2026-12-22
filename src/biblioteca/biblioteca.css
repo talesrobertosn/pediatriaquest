@@ -131,6 +131,8 @@
 .bbc-cartao:hover .bbc-capa,.bbc-cartao:focus-visible .bbc-capa{transform:translateY(-4px) rotate(-1.2deg);box-shadow:0 1px 0 #ffffff40 inset,0 5px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22),0 18px 24px #2a152f40}
 .bbc-info{display:grid;gap:1px;padding-left:2px}
 .bbc-info small{font-size:13px;color:var(--ped-texto-2)}
+.bbc-info__antigo,.bb-antigo{font-size:12px!important;font-style:italic;color:var(--ped-texto-2);opacity:.9}
+.bbc-cartao:has(.bbc-info__antigo) .bbc-capa{filter:saturate(.6)}
 .bbc-info__extra{color:var(--ped-marca-forte)!important;font-weight:650}
 .bbc-capa--mini{aspect-ratio:3/4;width:64px;flex:0 0 auto;padding:8px 6px 7px 13px;border-radius:4px 8px 8px 4px;box-shadow:0 3px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22);
   background:linear-gradient(90deg,#0000003d 0,#0000003d 5px,#ffffff38 5px,#ffffff38 6px,transparent 10px),linear-gradient(160deg,color-mix(in srgb,var(--capa) 80%,#fff) 0,var(--capa) 46%,color-mix(in srgb,var(--capa) 72%,#1b0f22) 100%)}
