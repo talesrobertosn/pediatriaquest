@@ -64,7 +64,7 @@ export function JanelaImagem({q,destinos,inicial,acao,confirmar,fechar}:{
       <button type="button" className="eq-zona" data-sobre={sobre} disabled={ocupado} onClick={()=>seletor.current?.click()}
         onDragOver={e=>{e.preventDefault();arrastar(true)}} onDragLeave={()=>arrastar(false)}
         onDrop={e=>{e.preventDefault();arrastar(false);pegar(imagemDaTransferencia(e.dataTransfer))}}>
-        {arquivo?<img src={previa} alt="Prévia da imagem escolhida"/>:<ImagePlus aria-hidden="true"/>}
+        {arquivo?<img src={previa} alt="Prévia da imagem escolhida" data-dimensoes="reserva" width={800} height={600} decoding="async" loading="lazy"/>:<ImagePlus aria-hidden="true"/>}
         <span>{sobre?"Solte aqui":arquivo?"Trocar a imagem":"Cole com Ctrl+V, arraste ou toque para escolher"}</span>
       </button>
       <input ref={seletor} type="file" accept="image/*" hidden onChange={e=>{const f=e.target.files?.[0];e.target.value="";if(f) pegar(f)}}/>

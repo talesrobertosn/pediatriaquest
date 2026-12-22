@@ -1,3 +1,4 @@
+import {tabularDialogo} from "../componentes/usarFocoModal";
 import {Pessoas,Movimento} from "./Estudo";
 import { useEffect, useRef, useState } from "react";
 import { iniciar } from "../treino/PainelConta";
@@ -94,7 +95,7 @@ function Painel({dados:d,atualizar}:{dados:Indicadores;atualizar:()=>void}){
   ] as const;
   return <section className="ped-admin">
     <div className="pa-topo">
-      <img src={gigi} alt="" width="90" height="90"/>
+      <img src={gigi} alt="" width="90" height="90" decoding="async" loading="lazy"/>
       <div><small>Administração do Ped Questões</small><h1>{atual.nome}</h1></div>
       <button className="botao" onClick={abrir} aria-keyshortcuts="Control+k Meta+k">Buscar no painel <kbd>Ctrl K</kbd></button>
     </div>
@@ -126,7 +127,7 @@ function Painel({dados:d,atualizar}:{dados:Indicadores;atualizar:()=>void}){
         </>}
       </div>
     </div>
-    <dialog ref={caixa} aria-label="Buscar no painel">
+    <dialog onKeyDown={tabularDialogo} ref={caixa} aria-label="Buscar no painel">
       <form onSubmit={e=>{e.preventDefault();if(resultados.length){caixa.current?.close();location.hash=link(resultados[0].id)}}}>
         <label>Buscar no painel<input ref={campo} type="search" value={busca} onChange={e=>buscar(e.target.value)}/></label>
         {resultados.map(p=><a key={p.id} href={link(p.id)} onClick={()=>caixa.current?.close()}>{p.nome}<small>{p.descricao}</small></a>)}

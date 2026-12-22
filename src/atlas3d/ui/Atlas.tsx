@@ -1,3 +1,4 @@
+import {usarFocoModal} from "../../componentes/usarFocoModal";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Motor, type Corte, type EixoCorte, type Passagem, type Vista } from '../motor/Motor'
 import { carregarAreas, carregarArvore, carregarCatalogo, carregarNomesTa2, carregarPontos } from '../motor/carregador'
@@ -39,6 +40,7 @@ interface Aberto { nos: number[]; titulo: string; cor?: string; sistema?: string
  * No Ped todas as camadas são abertas: não há conta nem plano no caminho.
  */
 export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; consulta: URLSearchParams; aoFechar: () => void }) {
+  const modal=usarFocoModal();
   const palco = useRef<HTMLDivElement>(null)
   const motorRef = useRef<Motor | null>(null)
   const larga = usarTelaLarga('56rem')
@@ -612,12 +614,12 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
   const tituloExplorar = regiao ? `${regiao.nome}${regiao.membro && lado !== 'ambos' ? ` · ${lado === 'd' ? 'direito' : 'esquerdo'}` : ''}` : sistemaAtual ? sistemaAtual.nome : corpo ? 'Sistemas' : 'Regiões'
 
   return (
-    <div className={`atlas${larga ? ' atlas--larga' : ' atlas--estreita'}${estrutura && !estudo ? ' atlas--selecao' : ''}${corpo ? ' atlas--corpo' : ''}${estudo ? ' atlas--estudo' : ''}`} role="dialog" aria-modal="true" aria-label="Atlas 3D de anatomia">
+    <div className={`atlas${larga ? ' atlas--larga' : ' atlas--estreita'}${estrutura && !estudo ? ' atlas--selecao' : ''}${corpo ? ' atlas--corpo' : ''}${estudo ? ' atlas--estudo' : ''}`} ref={modal} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Atlas 3D de anatomia">
       <div className="atlas__palco" ref={palco} />
 
       {/* topo: explorar · modo · ferramentas */}
       <header className="atlas__topo">
-        <button type="button" className={`at-chip at-chip--explorar${explorar ? ' at-chip--ativo' : ''}`} onClick={() => definirExplorar((v) => !v)} aria-expanded={explorar}>
+        <button type="button" className={`at-chip at-chip--explorar${explorar ? ' at-chip--ativo' : ''}`} onClick={() => definirExplorar((v) => !v)} aria-label={tituloExplorar} aria-expanded={explorar}>
           <Icone nome={corpo ? 'cubo' : 'mapa'} tamanho={17} /><span>{tituloExplorar}</span>
         </button>
         <div className="at-modo" role="radiogroup" aria-label="Modo do atlas">
@@ -626,7 +628,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
           <i className="at-modo__marca" aria-hidden="true" />
         </div>
         <div className="atlas__acoes-topo">
-          <button type="button" className={`at-chip at-chip--estudo${estudo ? ' at-chip--ativo' : ''}`} onClick={() => (estudo ? definirEstudo(false) : iniciarEstudo())} aria-pressed={estudo} title="Teste-se: treine os nomes por grupo (T)"><Icone nome="alvo" tamanho={17} /><span>Teste-se</span></button>
+          <button type="button" className={`at-chip at-chip--estudo${estudo ? ' at-chip--ativo' : ''}`} onClick={() => (estudo ? definirEstudo(false) : iniciarEstudo())} aria-pressed={estudo} aria-label="Teste-se" title="Teste-se: treine os nomes por grupo (T)"><Icone nome="alvo" tamanho={17} /><span>Teste-se</span></button>
           {larga && <button type="button" className={`at-botao-icone at-ajuda${guia || !pref.dicasVistas ? ' at-botao-icone--ativo' : ''}`} onClick={() => definirGuia((v) => !v)} aria-expanded={guia || !pref.dicasVistas} aria-label="Como usar" title="Como usar"><Icone nome="interrogacao" tamanho={18} /></button>}
           <button type="button" className={`at-botao-icone${personalizar ? ' at-botao-icone--ativo' : ''}`} onClick={() => { definirPersonalizar((v) => !v); if (guia || !pref.dicasVistas) { definirGuia(false); definirPref((p) => ({ ...p, dicasVistas: true })) } }} aria-label="Ferramentas e ajustes" title="Ferramentas e ajustes"><Icone nome="ajustes" tamanho={19} /></button>
           <button type="button" className="at-botao-icone" onClick={aoFechar} aria-label="Fechar o atlas" title="Fechar (volta à página anterior)"><Icone nome="fechar" tamanho={19} /></button>

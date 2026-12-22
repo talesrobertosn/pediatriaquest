@@ -1,4 +1,5 @@
-import {useEffect,useRef} from "react";
+import {tabularDialogo} from "../../componentes/usarFocoModal";
+import {useLayoutEffect,useRef} from "react";
 import {ArrowRight,BookOpen,Check,Flag,X} from "lucide-react";
 import {Personagem} from "../../componentes/Personagem";
 import {duracaoCurta} from "./calculosDaSessao";
@@ -15,7 +16,7 @@ type Props={total:number;acertos:number;simulado:boolean;nome:string;melhorTema:
 export function FimSessao({total,acertos,simulado,nome,melhorTema,oportunidade,folha,segundos,concluir,ler}:Props){
   const caixa=useRef<HTMLDialogElement>(null);
   const principal=useRef<HTMLButtonElement>(null);
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const el=caixa.current!;
     el.showModal();
     principal.current?.focus();
@@ -32,7 +33,7 @@ export function FimSessao({total,acertos,simulado,nome,melhorTema,oportunidade,f
     ...(mostra?[[acertos===1?"acerto":"acertos",String(acertos)] as [string,string]]:[]),
     ...(segundos>0?[["de estudo",duracaoCurta(segundos)] as [string,string]]:[])
   ];
-  return <dialog className="ped-fim" ref={caixa} aria-labelledby="ped-fim-titulo" onCancel={e=>{e.preventDefault();ler()}}>
+  return <dialog onKeyDown={tabularDialogo} className="ped-fim" ref={caixa} aria-labelledby="ped-fim-titulo" onCancel={e=>{e.preventDefault();ler()}}>
     <button type="button" className="ped-fim__fechar" aria-label={simulado?"Fechar e revisar antes de entregar":"Fechar e ler o comentário da última questão"} onClick={ler}><X aria-hidden="true"/></button>
     <div className="ped-fim__mesa" aria-hidden="true">
       <Personagem quem={mostra?"pepe":"gigi"} movimento={mostra?"festa":"aceno"} tamanho={116}/>

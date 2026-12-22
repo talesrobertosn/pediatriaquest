@@ -31,7 +31,7 @@ export function Topo({id,selo,icone:Icone,cena,titulo,placas,children}:{id:strin
       <h1 id={id}>{titulo}</h1>
       {children}
     </div>
-    <img className="cd-topo__cena" src={cenas[`../../arte/casa/${cena}-${escuro?"noite":"dia"}.webp`]} alt="" width={cena==="revisao"?1620:1254} height={cena==="revisao"?540:410} decoding="async" draggable={false}/>
+    <img className="cd-topo__cena" src={cenas[`../../arte/casa/${cena}-${escuro?"noite":"dia"}.webp`]} alt="" width={cena==="revisao"?1620:1254} height={cena==="revisao"?540:410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
     {placas&&<dl className="cd-placas">{placas}</dl>}
   </section>;
 }

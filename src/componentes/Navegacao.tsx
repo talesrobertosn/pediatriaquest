@@ -2,7 +2,9 @@ import {rotaDoEndereco} from "../rota";
 import { useEffect, useRef, useState } from "react";
 import { TrendingUp } from "lucide-react";
 import rostoPepe from "../arte/turma/retrato-pepe.webp";
-import { MenuModal, registrarVisita } from "./portal/Portal";
+import {lazy,Suspense} from "react";
+import {registrarVisita} from "./portal/recentes";
+const MenuModal=lazy(()=>import("./portal/Portal").then(m=>({default:m.MenuModal})));
 import { LINKS, LINKS_CELULAR, estaEm, href } from "./portal/rotas";
 import { Personagem } from "./Personagem";
 import { useTurma } from "./Turma";
@@ -39,7 +41,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
   // Ctrl+K / Cmd+K abre o menu já na busca, de qualquer página. Só a barra que está à vista responde.
   useEffect(() => {
     function atalho(e: KeyboardEvent) {
-      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== "k" || !nav.current?.offsetWidth || document.querySelector("dialog[open]")) return;
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== "k" || !nav.current?.offsetWidth || document.querySelector('dialog[open],[aria-modal="true"]')) return;
       e.preventDefault();
       abrir("busca");
     }
@@ -47,7 +49,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
     return () => window.removeEventListener("keydown", atalho);
   }, []);
   const atual = (destino: string) => (estaEm(caminho, destino) ? "page" as const : undefined);
-  const janela = menu && <MenuModal buscar={menu === "busca"} encerrar={() => abrir(null)} caminho={caminho} />;
+  const janela = menu && <Suspense fallback={<span role="status">Abrindo menu…</span>}><MenuModal buscar={menu === "busca"} encerrar={() => abrir(null)} caminho={caminho} /></Suspense>;
 
   if (celular) return <>
     <nav ref={nav} className="navegacao-mobile" aria-label="Navegação móvel">

@@ -18,7 +18,7 @@ export function Capa({livro,leitura,mini=false,favorito=false}:{livro:Livro;leit
   const longa=Math.max(...livro.titulo.split(/[\s-]+/).map(p=>p.length));
   return <span className={"bbc-capa bbc-capa--"+estado+(mini?" bbc-capa--mini":"")+(arte?" bbc-capa--arte":"")} style={{"--capa":livro.cor} as CSSProperties} aria-hidden="true">
     <span className="bbc-capa__area" style={{fontSize:"max(8px,"+Math.min(9.6,74/Math.max(...livro.area.split(/\s+/).map(p=>p.length))).toFixed(1)+"cqw)"}}>{livro.area}</span>
-    {arte?<img className="bbc-capa__arte" src={arte} alt="" loading="lazy" decoding="async"/>
+    {arte?<img className="bbc-capa__arte" src={arte} alt="" loading="lazy" decoding="async" width={300} height={400}/>
       :<span className="bbc-capa__num">{livro.volume}</span>}
     {!mini&&<span className="bbc-capa__titulo" lang="pt-BR" style={{fontSize:Math.min(arte?13:15.5,148/longa).toFixed(1)+"cqw"}}>{livro.titulo}</span>}
     {!mini&&<span className="bbc-capa__pe">Resumo do TEP</span>}

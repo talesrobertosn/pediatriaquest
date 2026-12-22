@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import {tabularDialogo} from "../../componentes/usarFocoModal";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { validar, type Calendario, type Vacina, type Dose } from "../../../scripts/vacinas/formato.mjs";
 import { inicioEmMeses } from "./idade";
 import "./pagina.css";
@@ -11,7 +12,7 @@ type Escolha = { v: Vacina; d: Dose };
 function Detalhe({ c, v, d, fechar }: Escolha & { c: Calendario; fechar: () => void }) {
   const caixa = useRef<HTMLDialogElement>(null);
   const resumo = v.resumoLigado || v.resumo;
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = caixa.current!;
     el.showModal();
     return () => el.close();
@@ -20,7 +21,7 @@ function Detalhe({ c, v, d, fechar }: Escolha & { c: Calendario; fechar: () => v
     ["tipo","Tipo"], ["via","Via"], ["contraindicacoes","Contraindicações"],
     ["eventosAdversos","Eventos adversos"], ["situacoesEspeciais","Situações especiais"]
   ] as const;
-  return <dialog ref={caixa} aria-labelledby="titulo-dose" onClose={e => { if (!e.currentTarget.open) fechar(); }}>
+  return <dialog onKeyDown={tabularDialogo} ref={caixa} aria-labelledby="titulo-dose" onClose={e => { if (!e.currentTarget.open) fechar(); }}>
     <header><h2 id="titulo-dose">{v.nome} · {d.idade}</h2>
       <button onClick={() => caixa.current?.close()}>Fechar</button></header>
     <strong>{d.rotulo}</strong>

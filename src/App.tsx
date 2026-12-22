@@ -23,13 +23,13 @@ import { Cabecalho } from "./componentes/Cabecalho";
 import { BarraCelular } from "./componentes/BarraCelular";
 import { Rodape } from "./componentes/Rodape";
 const Calculadora=lazy(()=>import("./paginas/Calculadora").then(m=>({default:m.Calculadora})));
-import { Calculadoras } from "./paginas/Calculadoras";
-import { Creditos } from "./paginas/Creditos";
-import { EmConstrucao } from "./paginas/EmConstrucao";
-import { Inicio } from "./paginas/Inicio";
-import { Menu } from "./paginas/Menu";
-import { NaoEncontrada } from "./paginas/NaoEncontrada";
-import { Sobre } from "./paginas/Sobre";
+const Calculadoras=lazy(()=>import("./paginas/Calculadoras").then(m=>({default:m.Calculadoras})));
+const Creditos=lazy(()=>import("./paginas/Creditos").then(m=>({default:m.Creditos})));
+const EmConstrucao=lazy(()=>import("./paginas/EmConstrucao").then(m=>({default:m.EmConstrucao})));
+const Inicio=lazy(()=>import("./paginas/Inicio").then(m=>({default:m.Inicio})));
+const Menu=lazy(()=>import("./paginas/Menu").then(m=>({default:m.Menu})));
+const NaoEncontrada=lazy(()=>import("./paginas/NaoEncontrada").then(m=>({default:m.NaoEncontrada})));
+const Sobre=lazy(()=>import("./paginas/Sobre").then(m=>({default:m.Sobre})));
 import { lerConsulta, useRota } from "./rota";
 import { secaoPorId } from "./secoes";
 
@@ -64,7 +64,7 @@ const pagina = (rota: string[]) => {
 
 export const App = () => {
   const rota = useRota();
-  useEffect(()=>atualizarPagina(rota),[rota]);
+  useEffect(()=>{void atualizarPagina(rota)},[rota]);
   return (
     <>
       <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
@@ -73,7 +73,7 @@ export const App = () => {
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["admin","simulado-nacional","conta","calculadoras","treinar","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
-        <div className="folha" key={rota.join("/")}>{pagina(rota)}</div>
+        <div className="folha" key={rota.join("/")}><Suspense fallback={<p role="status">Abrindo página…</p>}>{pagina(rota)}</Suspense></div>
       </main>
       {rota[0]!=="admin" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />

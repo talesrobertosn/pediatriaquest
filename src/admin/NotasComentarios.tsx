@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useMemo,useState,type CSSProperties} from "react";
 import {acervo} from "../treino/acervo";
-import {ROTULO_FAIXA,ROTULO_MOTIVO,corDaNota,distribuicaoNotas,efeitoReescritas,ehNotaRuim,faixaDaNota,mediaFormatada,motivosSomados,
+import {ROTULO_FAIXA,ROTULO_MOTIVO,corDaNota,tintaDaNota,distribuicaoNotas,efeitoReescritas,ehNotaRuim,faixaDaNota,mediaFormatada,motivosSomados,
   notasPorSemana,ordenarResumos,resumoGeral,saldoNotas,type FaixaNota,type NotaRecente,type ResumoNota} from "../treino/notasComentario";
 import type {Questao} from "../treino/tipos";
 import {cliente} from "./questoes/administrador";
@@ -74,7 +74,7 @@ export function NotasComentarios(){
   </div>;
 }
 function Selo({nota}:{nota:number|string}){
-  return <span className="nc-selo" style={{"--av-cor":corDaNota(Number(nota))} as CSSProperties}>{Number.isInteger(nota)?nota:mediaFormatada(nota)}</span>;
+  return <span className="nc-selo" style={{"--av-cor":corDaNota(Number(nota)),"--av-tinta":tintaDaNota(Number(nota))} as CSSProperties}>{Number.isInteger(nota)?nota:mediaFormatada(nota)}</span>;
 }
 
 function Painel({resumos,recentes,titulo}:{resumos:ResumoNota[];recentes:Nota[];titulo:(id:string)=>string}){

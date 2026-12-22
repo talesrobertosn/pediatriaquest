@@ -4,11 +4,11 @@ import {contaDoEstudo} from "../historico";
 import {contaPed} from "../imagens";
 import {usarSituacao} from "../situacaoConta";
 import {lerAvaliacoes,reenviarPendentes,salvarAvaliacao,type Avaliacao} from "../avaliacoes";
-import {MOTIVOS_NOTA,NOTA_PEDE_MOTIVO,ajudouComNota,corDaNota,type MotivoNota} from "../notasComentario";
+import {MOTIVOS_NOTA,NOTA_PEDE_MOTIVO,ajudouComNota,corDaNota,tintaDaNota,type MotivoNota} from "../notasComentario";
 import {pedirRelato} from "./RelatarErro";
 
 const NOTAS=[1,2,3,4,5,6,7,8,9,10];
-const cor=(n:number)=>({"--av-cor":corDaNota(n)}) as CSSProperties;
+const cor=(n:number)=>({"--av-cor":corDaNota(n),"--av-tinta":tintaDaNota(n)}) as CSSProperties;
 
 /**
  * Nota de 1 a 10 para o comentário (do Orto, src/componentes/AvaliarComentario.tsx): uma linha no fim do comentário,
