@@ -1,10 +1,10 @@
 {
  "1": {
-  "conceito": "O avô ainda elimina bacilos, então o bebê entra na quimioprofilaxia primária, que impede a infecção e é exclusiva do recém-nascido.\n\n> **No livro:** \"A quimioprofilaxia primária, exclusiva do RN, deve ser realizada quando o caso fonte (mãe ou outros familiares) ainda for bacilífero após o nascimento da criança\" [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]]\n\nNo fluxograma, o remédio é isoniazida ou rifampicina. A PT vem três meses depois: menor que 5 mm, suspende e vacina; 5 mm ou mais, mantém mais três meses de isoniazida ou um de rifampicina, sem BCG [[cap. 22, p. 2048]].\n\n### O resto da decisão\n\nBacilífero é quem tem bacilo no escarro: é essa informação que liga a profilaxia. Se o avô já fosse não bacilífero, o bebê seguiria a rotina, com BCG no primeiro mês, por via intradérmica no braço direito [[cap. 22, p. 2047]].\n\nA vacina protege sobretudo contra meningoencefalite e tuberculose miliar [[cap. 22, p. 2047]]. Por isso ela não é abandonada, só adiada: volta a ser aplicada quando a PT do terceiro mês mostra que o bebê não se infectou [[cap. 22, p. 2048]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 56) e 2012 (questão 25) e pode cobrar assim: quem convive com o bebê é bacilífero e é preciso escolher o que fazer já na alta.",
-  "correta": "**B: Adiar a BCG, iniciar isoniazida ou rifampicina e programar PT aos três meses.** O avô é bacilífero e o bebê ainda não foi vacinado: é a situação em que a vacina espera e o remédio começa agora [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]] [[cap. 22, p. 2048]].",
+  "conceito": "O avô ainda elimina bacilos, então o bebê entra na quimioprofilaxia primária: remédio antes de saber se houve infecção, e BCG adiada.\n\n> **No livro:** \"A quimioprofilaxia primária, exclusiva do RN, deve ser realizada quando o caso fonte (mãe ou outros familiares) ainda for bacilífero após o nascimento da criança\" [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]]\n\n### O que vem depois mudou\n\nO fluxograma do Tratado usa isoniazida ou rifampicina, com PT aos três meses [[cap. 22, p. 2048]]. Desde 2024 o Ministério da Saúde prefere ==rifampicina por 4 meses, sem PT, e BCG ao terminar== [[Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS, p. 1]]. A nota do fim de 2024 aceita também isoniazida por 3 meses ou rifampicina com isoniazida por 3 meses, e só pede a PT de quem está em isoniazida [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 7]].\n\nNos dois caminhos o começo é igual: não vacinar agora e iniciar o remédio já. Antes, afaste doença no bebê [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 164]].\n\nSe o avô já não fosse bacilífero, o bebê seguiria a rotina, com BCG ao nascer, por via intradérmica no braço direito [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 56) e 2012 (questão 25) e pode cobrar assim: quem convive com o bebê é bacilífero e é preciso escolher o que fazer já na alta.",
+  "correta": "**B: Adiar a BCG e começar já o remédio preventivo, sem esperar teste.** O avô é bacilífero e o bebê ainda não foi vacinado: a vacina espera e o remédio começa agora [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]] [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 7]].",
   "incorretas": {
    "A": "**A vacina não entra agora.** Com fonte bacilífera, o caminho é a quimioprofilaxia antes da BCG, e sem remédio o bebê fica exposto [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
-   "C": "**A PT vem depois.** O remédio começa sem esperar o teste, que é feito aos três meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].",
+   "C": "**A PT não vem antes do remédio.** A profilaxia começa sem teste; no esquema atual preferido ele nem é feito [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]] [[Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS, p. 1]].",
    "D": "**Três drogas tratam doença.** O bebê está sem sintomas e só foi exposto; o fluxograma usa uma droga [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]]."
   },
   "referencias": [
@@ -19,14 +19,32 @@
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
     "pagina": "2048"
+   },
+   {
+    "livro": "Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento da infecção latente em crianças e recém-nascidos",
+    "pagina": "1"
+   },
+   {
+    "livro": "Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Indicações, algoritmos e esquemas da infecção latente",
+    "pagina": "7"
+   },
+   {
+    "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2019)",
+    "capitulo": "Tratamento da infecção latente",
+    "pagina": "164"
    }
   ],
   "geradoEm": "2026-12-22",
   "conferido": false
  },
  "2": {
-  "conceito": "A PT do terceiro mês é a bifurcação do fluxograma. Menor que 5 mm, o bebê não se infectou: para o remédio e vacina. Com 5 mm ou mais, completa mais três meses de isoniazida (ou um de rifampicina) e não recebe BCG [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].\n\n### Os três caminhos que o bebê pode ter\n\nReator aos três meses: completa a profilaxia (mais três meses de isoniazida ou um de rifampicina) sem BCG. Não reator: para o remédio e vacina [[cap. 22, p. 2048]]. E quando não há como fazer a PT, ou a BCG foi aplicada por engano, a isoniazida vai por seis meses seguidos [[cap. 22, p. 2047]].\n\nEm qualquer momento, sintomas mudam a conversa: o contato sintomático é avaliado até o diagnóstico [[cap. 22, p. 2048]]. As questões antigas costumavam citar só a isoniazida; o fluxograma atual aceita também a rifampicina.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 56) e 2012 (questão 25) e pode cobrar assim: a questão avança três meses e pergunta o que fazer com a PT na mão.",
-  "correta": "**D: Suspender a isoniazida e aplicar a BCG.** PT de 2 mm está abaixo de 5: encerra a profilaxia e vacina [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].",
+  "conceito": "O bebê usa isoniazida, e nesse esquema a PT do terceiro mês é a bifurcação. Menor que 5 mm, não se infectou: para o remédio e vacina. Com 5 mm ou mais, mantém por mais três meses e não recebe BCG [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]] [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 7]].\n\n### O esquema preferido hoje não usa PT\n\nDesde 2024 o Ministério da Saúde prefere rifampicina por 4 meses no recém-nascido contato, sem PT, com BCG ao terminar [[Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS, p. 1]]. O Tratado ainda desenha a PT também para a rifampicina, com mais um mês se reatora [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]]. A rifampicina com isoniazida por 3 meses é outra opção que dispensa a PT [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 7]]. Se a questão disser isoniazida, pense em PT aos três meses; se disser rifampicina, confira de que ano é a conduta que a banca pede.\n\nSem PT disponível, ou se a BCG foi aplicada por engano, o Tratado manda completar seis meses de isoniazida [[cap. 22, p. 2047]]. Em qualquer momento, sintomas mudam a conversa: o contato sintomático é investigado até o diagnóstico [[cap. 22, p. 2048]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 1998 (questão 56) e 2012 (questão 25) e pode cobrar assim: a questão avança três meses e pergunta o que fazer com a PT na mão.",
+  "correta": "**D: Suspender a isoniazida e aplicar a BCG.** PT de 2 mm está abaixo de 5: encerra a profilaxia e vacina [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]] [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 7]].",
   "incorretas": {
    "A": "**Não há motivo para um ano.** A decisão é tomada na PT do terceiro mês [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].",
    "B": "**Não há doença.** O lactente está bem e a PT é baixa; três drogas são para tuberculose ativa [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2046]].",
@@ -50,13 +68,25 @@
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
     "pagina": "2048"
+   },
+   {
+    "livro": "Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento da infecção latente em crianças e recém-nascidos",
+    "pagina": "1"
+   },
+   {
+    "livro": "Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Indicações, algoritmos e esquemas da infecção latente",
+    "pagina": "7"
    }
   ],
   "geradoEm": "2026-12-22",
   "conferido": false
  },
  "3": {
-  "conceito": "Tuberculose materna não suspende o peito. O cuidado é com a via respiratória: máscara comum enquanto a mãe é bacilífera, e o bebê recebe quimioprofilaxia. A exceção para amamentar é a mastite tuberculosa, rara.\n\n> **No livro:** \"Não existe contraindicação da amamentação, que deve ser feita com máscara comum (a exceção quando houver mastite tuberculosa, que é rara).\" [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]]\n\n### E quando a mãe deixa de ser bacilífera\n\nA regra da profilaxia primária é para o caso fonte que ainda elimina bacilo depois do parto [[cap. 22, p. 2047]]. Em 2016, a banca tratou a mãe com um mês de remédio e escarro negativo há três semanas como livre para amamentar sem restrições, embora a frase do capítulo sobre a máscara possa ser lida de modo mais amplo.\n\nSe a mãe adoeceu na gestação, vale ainda afastar tuberculose congênita no bebê, que é muito rara: exame clínico e, se possível, radiografia de tórax e ultrassonografia de abdome [[cap. 22, p. 2047]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2000 (questão 22) e 2016 (questão 15) e pode cobrar assim: a mãe ainda elimina bacilos e a família pergunta sobre o peito.",
+  "conceito": "Tuberculose materna não suspende o peito. O cuidado é com a via respiratória: máscara comum enquanto a mãe é bacilífera, e o bebê recebe quimioprofilaxia. A exceção para amamentar é a mastite tuberculosa, rara.\n\n> **No livro:** \"Não existe contraindicação da amamentação, que deve ser feita com máscara comum (a exceção quando houver mastite tuberculosa, que é rara).\" [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]]\n\n### E quando a mãe deixa de ser bacilífera\n\nA regra da profilaxia primária é para o caso fonte que ainda elimina bacilo depois do parto [[cap. 22, p. 2047]]. O Manual do Ministério diz até quando vai a máscara: enquanto a baciloscopia do escarro for positiva [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 164]]. Por isso, em 2016, a mãe com um mês de remédio e escarro negativo há três semanas foi considerada livre para amamentar sem restrições.\n\nSe a mãe adoeceu na gestação, vale ainda afastar tuberculose congênita no bebê, que é muito rara: exame clínico e, se possível, radiografia de tórax e ultrassonografia de abdome [[cap. 22, p. 2047]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2000 (questão 22) e 2016 (questão 15) e pode cobrar assim: a mãe ainda elimina bacilos e a família pergunta sobre o peito.",
   "correta": "**A: Manter o peito, com máscara comum, e dar quimioprofilaxia ao bebê.** Junta as três peças: peito mantido, máscara na mãe e remédio para o bebê, porque a fonte é bacilífera [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
   "incorretas": {
    "B": "**Não se suspende o leite.** O capítulo não contraindica a amamentação por tuberculose [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
@@ -69,13 +99,19 @@
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
     "pagina": "2047"
+   },
+   {
+    "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2019)",
+    "capitulo": "Tratamento da infecção latente",
+    "pagina": "164"
    }
   ],
   "geradoEm": "2026-12-22",
   "conferido": false
  },
  "4": {
-  "conceito": "A falta de cicatriz depois do sexto mês não pede nova dose. A BCG é dose única intradérmica no primeiro mês e protege sobretudo contra meningoencefalite e tuberculose miliar [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].\n\n### O que lembrar da vacina\n\nA BCG é feita com bactéria viva atenuada e deve ser aplicada no primeiro mês, de preferência ainda na maternidade [[cap. 22, p. 2047]]. A cicatriz pode levar cerca de 12 semanas para se formar [[cap. 22, p. 2047]], e a proteção contra a forma pulmonar é bem mais variável, de 0 a 80% nos estudos [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]].\n\nPor isso, uma criança vacinada continua podendo ter tuberculose, e a vacina não substitui a investigação quando há contato. A indicação de vacinar quem nunca recebeu vai até os 5 anos [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2012 (questão 25) e 2005 (questão 22), em que a decisão passava pela vacina e pode cobrar assim: a BCG aparece sozinha, pela cicatriz que não veio.",
+  "conceito": "A falta de cicatriz depois do sexto mês não pede nova dose. A BCG é dose única intradérmica, o mais cedo possível e protege sobretudo contra meningoencefalite e tuberculose miliar [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].\n\n### O que lembrar da vacina\n\nA BCG é feita com bactéria viva atenuada e deve ser aplicada no primeiro mês, de preferência ainda na maternidade [[cap. 22, p. 2047]]. A cicatriz pode levar cerca de 12 semanas para se formar [[cap. 22, p. 2047]], e a proteção contra a forma pulmonar é bem mais variável, de 0 a 80% nos estudos [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]].\n\nPor isso, uma criança vacinada continua podendo ter tuberculose, e a vacina não substitui a investigação quando há contato. Quem nunca recebeu pode ser vacinado até os 4 anos, 11 meses e 29 dias [[Instrução Normativa do Calendário Nacional de Vacinação 2025, MS, p. 1]]. A única ressalva oficial é a dose que possa ter sido inválida, situação excepcional que o enunciado não traz: aí se observa por três meses e, sem cicatriz, revacina-se [[Instrução Normativa do Calendário Nacional de Vacinação 2025, MS, p. 1]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2012 (questão 25) e 2005 (questão 22), em que a decisão passava pela vacina e pode cobrar assim: a BCG aparece sozinha, pela cicatriz que não veio.",
   "correta": "**C: Não revacinar e seguir o calendário.** Sem cicatriz e sem contato, não há o que fazer além de manter o calendário [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
   "incorretas": {
    "A": "**A revacinação não é mais recomendada.** Vale mesmo sem reação vacinal [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
@@ -94,13 +130,19 @@
     "edicao": "6ª ed. (2025), vol. 2",
     "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
     "pagina": "25"
+   },
+   {
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação 2025, MS",
+    "edicao": "2025",
+    "capitulo": "Vacina BCG",
+    "pagina": "1"
    }
   ],
   "geradoEm": "2026-12-22",
   "conferido": false
  },
  "5": {
-  "conceito": "Contato menor de 10 anos faz PT e radiografia. Assintomático, com PT reatora e radiografia normal, tem infecção latente e é tratado. Com PT não reatora, repete-se o teste oito semanas depois [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].\n\nO menor tem 11 mm, acima dos dois cortes que o capítulo mostra (5 mm no texto; 10 mm na figura para vacinado há menos de dois anos) [[cap. 22, p. 2044]] [[cap. 22, p. 2050]]. O maior, com 3 mm, ainda pode estar na janela antes da conversão.\n\n### Por que os dois saem diferentes\n\nOs dois dividem a mesma casa, mas estar exposto não é o mesmo que estar infectado. A PT mostra infecção, não doença, e pode demorar a positivar [[cap. 22, p. 2044]]. O primeiro resultado do maior, portanto, é uma fotografia precoce.\n\nAntes de tratar infecção latente, confirme que não há sintomas e que a radiografia está normal, porque remédio único em quem está doente é tratamento insuficiente [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 163]]. O menor de 5 anos é o que mais adoece depois de infectado, o que torna a decisão no irmão pequeno ainda mais urgente [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2001 (questão 43) e pode cobrar assim: dois irmãos expostos ao mesmo adulto têm resultados diferentes.",
+  "conceito": "Contato menor de 10 anos faz PT e radiografia. Assintomático, com PT reatora e radiografia normal, tem infecção latente e é tratado. Com PT não reatora, repete-se o teste oito semanas depois [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].\n\nO menor tem 11 mm, acima dos dois cortes que o capítulo mostra (5 mm no texto; 10 mm na figura para vacinado há menos de dois anos) [[cap. 22, p. 2044]] [[cap. 22, p. 2050]]. O maior, com 3 mm, ainda pode estar na janela antes da conversão.\n\n### Por que os dois saem diferentes\n\nOs dois dividem a mesma casa, mas estar exposto não é o mesmo que estar infectado. A PT mostra infecção, não doença, e pode demorar a positivar [[cap. 22, p. 2044]]. O primeiro resultado do maior, portanto, é uma fotografia precoce. No segundo teste, o Ministério da Saúde chama de conversão o aumento de pelo menos 10 mm em relação ao primeiro [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 7]].\n\nAntes de tratar infecção latente, confirme que não há sintomas e que a radiografia está normal, porque remédio único em quem está doente é tratamento insuficiente [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 163]]. O menor de 5 anos é o que mais adoece depois de infectado, o que torna a decisão no irmão pequeno ainda mais urgente [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2001 (questão 43) e pode cobrar assim: dois irmãos expostos ao mesmo adulto têm resultados diferentes.",
   "correta": "**B: Tratar a infecção latente no menor e repetir a PT do maior em oito semanas.** Cada irmão segue um ramo: o reator trata a ILTB e o não reator volta para nova PT [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].",
   "incorretas": {
    "A": "**O menor já está infectado.** Esperar sintomas perde a chance de prevenir a doença [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].",
@@ -135,15 +177,21 @@
    {
     "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
     "edicao": "2ª ed. atualizada (2019)",
-    "capitulo": "Diagnóstico na criança, infecção latente, quimioprofilaxia, BCG e amamentação",
+    "capitulo": "Tratamento da infecção latente",
     "pagina": "163"
+   },
+   {
+    "livro": "Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Indicações, algoritmos e esquemas da infecção latente",
+    "pagina": "7"
    }
   ],
   "geradoEm": "2026-12-22",
   "conferido": false
  },
  "6": {
-  "conceito": "Uma PT negativa logo após a exposição não encerra o caso. São duas PT não reatoras, com oito semanas de intervalo, e radiografia normal para seguir só com acompanhamento clínico, sobretudo nos dois primeiros anos [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].\n\n### O que o segundo teste procura\n\nA conversão: uma PT que era não reatora e passa a mostrar infecção. Se converter, trata-se a infecção latente; se continuar baixa, faz-se acompanhamento clínico [[cap. 22, p. 2048]]. A figura do capítulo fala em alta com orientação, e o texto fala em acompanhar, com ênfase nos dois primeiros anos; siga o texto e oriente a família a voltar se houver sintomas [[cap. 22, p. 2048]] [[cap. 22, p. 2050]].\n\nSintomas a procurar: febre, tosse persistente, perda de apetite e perda de peso [[cap. 22, p. 2041]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2001 (questão 43) e 2015 (questão 43) e pode cobrar assim: o primeiro exame do contato vem negativo e a questão pergunta se pode dar alta.",
+  "conceito": "Uma PT negativa logo após a exposição não encerra o caso. São duas PT não reatoras, com oito semanas de intervalo, e radiografia normal para seguir só com acompanhamento clínico, sobretudo nos dois primeiros anos [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].\n\n### O que o segundo teste procura\n\nA conversão: uma PT que era não reatora e passa a mostrar infecção, definida como aumento de pelo menos 10 mm sobre a primeira [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 7]]. Se converter, trata-se a infecção latente; sem conversão, faz-se acompanhamento clínico [[cap. 22, p. 2048]]. A figura do capítulo fala em alta com orientação, e o texto fala em acompanhar, com ênfase nos dois primeiros anos; siga o texto e oriente a família a voltar se houver sintomas [[cap. 22, p. 2048]] [[cap. 22, p. 2050]].\n\nSintomas a procurar: febre, tosse persistente, perda de apetite e perda de peso [[cap. 22, p. 2041]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2001 (questão 43) e 2015 (questão 43) e pode cobrar assim: o primeiro exame do contato vem negativo e a questão pergunta se pode dar alta.",
   "correta": "**D: Repetir a prova tuberculínica em oito semanas.** O segundo teste, oito semanas depois, procura a conversão [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].",
   "incorretas": {
    "A": "**Falta o segundo teste.** E mesmo com dois negativos o seguimento clínico continua [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2048]].",
@@ -174,14 +222,20 @@
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
     "pagina": "2050"
+   },
+   {
+    "livro": "Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Indicações, algoritmos e esquemas da infecção latente",
+    "pagina": "7"
    }
   ],
   "geradoEm": "2026-12-22",
   "conferido": false
  },
  "7": {
-  "conceito": "Há dois caminhos para a ILTB. Isoniazida 10 mg/kg uma vez ao dia, de preferência em jejum, por seis a nove meses (180 a 270 doses), ou rifampicina 15 mg/kg/dia por quatro meses (120 doses em até seis meses) [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2049]].\n\n### Cuidados do acompanhamento\n\nNão se pedem exames para dar alta e não se repete a PT, porque o tratamento não a torna negativa [[cap. 22, p. 2050]]. O seguimento procura sintomas de doença ativa e efeitos adversos [[cap. 22, p. 2050]].\n\nA isoniazida vai na dose de 10 mg/kg por dia, podendo variar de 7 a 15, com máximo de 300 mg [[cap. 22, p. 2049]]. Contato de tuberculose resistente é outra história: vai para serviço de referência [[cap. 22, p. 2050]]. Muitas provas antigas trazem só a isoniazida por seis meses, chamada de quimioprofilaxia.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2015 (questão 43) e 2012 (questão 26) e pode cobrar assim: o esquema com rifampicina entra como alternativa.",
-  "correta": "**A: Rifampicina 15 mg/kg/dia por 4 meses.** É o esquema de quatro meses, na dose do capítulo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2049]].",
+  "conceito": "Para a infecção latente, o Tratado traz dois caminhos: isoniazida 10 mg/kg uma vez ao dia por seis a nove meses (180 a 270 doses), ou rifampicina 15 mg/kg/dia por quatro meses (120 doses) [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2049]]. A tabela do Ministério de 2024 mantém os quatro meses de rifampicina nessa dose para menores de 10 anos [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 9]].\n\n### O que o Ministério oferece primeiro hoje\n\nPara menores de 10 anos entraram dois esquemas de três meses. Rifampicina com isoniazida diárias (3RH), em comprimidos dispersíveis, para quem pesa de 4 a 25 kg e não engole comprimido. Rifapentina com isoniazida semanal (3HP), a partir de 2 anos, para quem engole comprimido e não tem HIV. A mesma nota reserva a suspensão de rifampicina para menores de 4 kg e a isoniazida para quando os outros não puderem ser usados [[Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS, p. 1]]. Numa questão com 3RH ou 3HP entre as alternativas, considere os dois.\n\n### Acompanhamento\n\nNão se pedem exames para dar alta nem se repete a PT, porque o tratamento não a torna negativa [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2050]]. O seguimento procura sintomas de doença e efeitos adversos [[cap. 22, p. 2050]]. Contato de tuberculose resistente vai para serviço de referência [[cap. 22, p. 2050]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2015 (questão 43) e 2012 (questão 26) e pode cobrar assim: o esquema com rifampicina aparece no lugar da isoniazida.",
+  "correta": "**A: Rifampicina 15 mg/kg/dia por 4 meses.** É o esquema de quatro meses do Tratado, na dose dele, e segue na tabela do Ministério [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2049]] [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 9]].",
   "incorretas": {
    "B": "**Tempo curto demais.** A isoniazida vai de seis a nove meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2049]].",
    "C": "**É tratamento de doença.** Três drogas tratam tuberculose ativa, não infecção latente [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2046]].",
@@ -205,6 +259,18 @@
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
     "pagina": "2050"
+   },
+   {
+    "livro": "Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento da infecção latente em crianças e recém-nascidos",
+    "pagina": "1"
+   },
+   {
+    "livro": "Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Indicações, algoritmos e esquemas da infecção latente",
+    "pagina": "9"
    }
   ],
   "geradoEm": "2026-12-22",
@@ -365,7 +431,7 @@
   "conferido": false
  },
  "12": {
-  "conceito": "A forma miliar aparece como infiltrado micronodular difuso [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2044]], com febre persistente, perda de peso e visceromegalia [[cap. 22, p. 2042]]. É uma das formas graves que a BCG previne [[cap. 22, p. 2047]].\n\n### Depois da suspeita\n\nProcure o bacilo com o que estiver disponível (baciloscopia, cultura e teste molecular) e procure o adulto doente [[cap. 22, p. 2043]] [[cap. 22, p. 2044]]. Teste negativo não afasta o diagnóstico na criança [[cap. 22, p. 2045]].\n\nA falta de BCG pesa porque a vacina protege sobretudo contra a disseminação, miliar e meningite [[cap. 22, p. 2047]]. A PT pode vir baixa nas formas graves ou com imunidade comprometida, então não espere por ela para agir quando o quadro e a imagem falam [[cap. 22, p. 2044]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2002 (questão 3) e pode cobrar assim: a imagem descrita é a pista principal.",
+  "conceito": "A forma miliar aparece como infiltrado micronodular difuso [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2044]], com febre persistente, perda de peso e visceromegalia [[cap. 22, p. 2042]]. É uma das formas graves que a BCG previne [[cap. 22, p. 2047]].\n\n### Depois da suspeita\n\nProcure o bacilo com o que estiver disponível (baciloscopia, cultura e teste molecular) e procure o adulto doente [[cap. 22, p. 2043]] [[cap. 22, p. 2044]]. Teste negativo não afasta o diagnóstico na criança [[cap. 22, p. 2045]].\n\nA falta de BCG pesa porque a vacina protege sobretudo contra a disseminação, miliar e meningite [[cap. 22, p. 2047]]. A PT pode vir falsamente baixa quando a imunidade está comprometida, então não espere por ela para agir quando o quadro e a imagem falam [[cap. 22, p. 2044]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2002 (questão 3) e pode cobrar assim: a imagem descrita é a pista principal.",
   "correta": "**C: Tuberculose miliar.** Micronódulos difusos, febre arrastada e falta de BCG fecham a suspeita [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2044]] [[cap. 22, p. 2047]].",
   "incorretas": {
    "A": "**Não dura um mês nem dá esses nódulos.** O quadro aqui é arrastado e consumptivo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2042]].",
@@ -408,10 +474,10 @@
   "conferido": false
  },
  "13": {
-  "conceito": "Menores de 10 anos com menos de 25 kg: dois meses de RHZ (75/50/150 mg) e quatro meses de RH (75/50 mg). De 12 a 15 kg são três comprimidos ao dia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2046]].\n\n### O resto do plano\n\nDepois dos dois meses vêm quatro meses de RH (75/50 mg), no mesmo número de comprimidos da faixa de peso [[cap. 22, p. 2046]]. O ideal é o tratamento diretamente observado por profissional treinado, e não por familiar [[cap. 22, p. 2047]].\n\nA consulta é ao menos mensal, os sintomas costumam sumir no primeiro mês e a radiografia se repete no primeiro ou segundo mês e ao fim [[cap. 22, p. 2047]]. O peso muda durante o tratamento: ajuste o número de comprimidos sempre que a criança mudar de faixa.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2011 (questão 9) e 2008 (questão 39) e pode cobrar assim: o esquema é perguntado junto com o peso.",
+  "conceito": "Menores de 10 anos com menos de 25 kg: dois meses de RHZ (75/50/150 mg) e quatro meses de RH (75/50 mg). De 12 a 15 kg são três comprimidos ao dia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2046]].\n\n### O resto do plano\n\nDepois dos dois meses vêm quatro meses de RH (75/50 mg), no mesmo número de comprimidos [[cap. 22, p. 2046]]. Desde 2024, a tuberculose pulmonar não grave, dos 3 meses aos 9 anos, pode ter manutenção de só dois meses, quatro no total; o esquema de seis meses continua sendo o principal [[Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS, p. 2]] [[Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS, p. 3]]. A fase intensiva não muda.\n\nO ideal é o tratamento diretamente observado por profissional treinado, e não por familiar [[cap. 22, p. 2047]].\n\nA consulta é ao menos mensal, os sintomas costumam sumir no primeiro mês e a radiografia se repete no primeiro ou segundo mês e ao fim [[cap. 22, p. 2047]]. O peso muda durante o tratamento: ajuste o número de comprimidos sempre que a criança mudar de faixa.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2011 (questão 9) e 2008 (questão 39) e pode cobrar assim: o esquema é perguntado junto com o peso.",
   "correta": "**B: RHZ, 3 comprimidos ao dia por 2 meses.** 13 kg cai na faixa de 12 a 15 kg, e a fase intensiva tem três drogas por dois meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2046]].",
   "incorretas": {
-   "A": "**Dose e tempo errados.** Um comprimido é de 4 a 7 kg, e RHZ dura dois meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2046]].",
+   "A": "**Fármacos e número de comprimidos errados.** Um comprimido é da faixa de 4 a 7 kg, e a combinação com pirazinamida dura só os dois primeiros meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2046]].",
    "C": "**RH é a manutenção.** A intensiva inclui a pirazinamida [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2046]].",
    "D": "**Esquema de adulto é para maiores de 10 anos.** Aqui valem os dispersíveis por peso [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]]."
   },
@@ -433,6 +499,18 @@
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
     "pagina": "2047"
+   },
+   {
+    "livro": "Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento encurtado em crianças e adolescentes",
+    "pagina": "2"
+   },
+   {
+    "livro": "Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento encurtado em crianças e adolescentes",
+    "pagina": "3"
    }
   ],
   "geradoEm": "2026-12-22",
@@ -480,7 +558,7 @@
    {
     "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
     "edicao": "2ª ed. atualizada (2019)",
-    "capitulo": "Diagnóstico na criança, infecção latente, quimioprofilaxia, BCG e amamentação",
+    "capitulo": "Esquema básico para crianças",
     "pagina": "108"
    }
   ],
@@ -488,12 +566,12 @@
   "conferido": false
  },
  "15": {
-  "conceito": "As formas em geral se tratam em seis meses; a meníngea, em doze, com a manutenção alongada de quatro para dez meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]]. Questões antigas falavam em nove meses.\n\n### Onde o tempo muda\n\nSó a fase de manutenção se alonga: a intensiva continua com dois meses, e a manutenção passa de quatro para dez. A forma osteoarticular pode chegar a doze meses, a critério clínico [[cap. 22, p. 2045]].\n\nA meningite é, com a miliar, a forma grave que a BCG mais previne [[cap. 22, p. 2047]]. Uma criança pequena com febre arrastada, irritação ou sonolência e contato com tuberculose precisa dessa hipótese cedo. Se a questão for antiga, pode oferecer nove meses como resposta. Responda pelo que foi oferecido e leve para o plantão os doze meses.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2008 (questão 39) e pode cobrar assim: o examinador troca a forma da doença e pergunta a duração.",
+  "conceito": "As formas em geral se tratam em seis meses; a meníngea, em doze, com a manutenção alongada de quatro para dez meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]]. Questões antigas falavam em nove meses.\n\n### Onde o tempo muda\n\nSó a fase de manutenção se alonga: a intensiva continua com dois meses, e a manutenção passa de quatro para dez. A forma osteoarticular pode chegar a doze meses, a critério clínico [[cap. 22, p. 2045]].\n\nDesde 2024 existe um esquema de quatro meses, mas só para a tuberculose não grave; a meningite continua com doze [[Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS, p. 3]].\n\nA meningite é, com a miliar, a forma grave que a BCG mais previne [[cap. 22, p. 2047]]. Uma criança pequena com febre arrastada, irritação ou sonolência e contato com tuberculose precisa dessa hipótese cedo. Uma questão antiga pode trazer nove meses como resposta certa: era a regra da época.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2008 (questão 39) e pode cobrar assim: o examinador troca a forma da doença e pergunta a duração.",
   "correta": "**A: 12 meses.** Doze meses é a exceção da meningite [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]].",
   "incorretas": {
    "B": "**É o tempo das outras formas.** A meníngea foge da regra [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]].",
    "C": "**Era o esquema antigo.** O Tratado traz doze meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2045]].",
-   "D": "**Quatro meses é da rifampicina na infecção latente.** Não trata meningite [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2049]]."
+   "D": "**Curto demais.** Quatro meses servem à tuberculose não grave e à rifampicina na infecção latente, nunca à meningite [[Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS, p. 3]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2049]]."
   },
   "referencias": [
    {
@@ -513,6 +591,12 @@
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
     "pagina": "2049"
+   },
+   {
+    "livro": "Nota Informativa nº 5/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento encurtado em crianças e adolescentes",
+    "pagina": "3"
    }
   ],
   "geradoEm": "2026-12-22",
@@ -554,7 +638,7 @@
   "correta": "**C: Adenosina deaminase elevada.** A ADA é a enzima que o capítulo cita como apoio [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 929]].",
   "incorretas": {
    "A": "**Não é o marcador citado.** O apoio vem de ADA e DHL [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 929]].",
-   "B": "**Sugerem líquido quiloso.** Não falam a favor de tuberculose [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].",
+   "B": "**Não é o marcador citado.** O capítulo do derrame não usa triglicerídeos para apontar tuberculose; cita ADA e DHL [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 929]].",
    "D": "**Não tem valor aqui.** O capítulo não usa sódio para essa distinção [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 929]]."
   },
   "referencias": [
@@ -587,8 +671,8 @@
   "conferido": false
  },
  "18": {
-  "conceito": "A BCG é contraindicada no imunossuprimido e no recém-nascido com menos de 2.000 g [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]]. Fonte bacilífera em casa também adia a vacina até o fim da profilaxia [[cap. 22, p. 2048]].\n\n### Outras situações em que se espera\n\nRecém-nascido que convive com bacilífero recebe quimioprofilaxia primária e só depois decide a vacina, pela PT do terceiro mês [[cap. 22, p. 2048]]. Na criança com HIV, a BCG é feita ao nascimento e não se aplica na já infectada que ficou sem ela [[cap. 12, p. 1943]].\n\nHistórico familiar de imunodeficiência, ou mãe que usou imunobiológico na gestação, também pode adiar ou contraindicar a vacina [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]]. E lembre que a falta de cicatriz não é motivo para nova dose [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2001 (questão 55), em que o HIV pesava na conduta, e 2012 (questão 25) e pode cobrar assim: a contraindicação da vacina é cobrada direto.",
-  "correta": "**D: Prematuro com 1.750 g, estável.** 1.750 g está abaixo do limite de 2.000 g [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
+  "conceito": "A BCG é contraindicada no imunossuprimido. No recém-nascido com menos de 2.000 g ela não é aplicada: o Tratado escreve contraindicada [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]] e o calendário do Ministério manda adiar até atingir esse peso [[Instrução Normativa do Calendário Nacional de Vacinação 2025, MS, p. 2]]. Fonte bacilífera em casa também adia a vacina até o fim da profilaxia [[cap. 22, p. 2048]].\n\n### Outras situações em que se espera\n\nRecém-nascido que convive com bacilífero recebe quimioprofilaxia primária e só depois decide a vacina, pela PT do terceiro mês [[cap. 22, p. 2048]]. Na criança exposta ao HIV, a BCG é feita ao nascimento [[cap. 12, p. 1943]]. Para a já infectada que ficou sem a vacina, o Tratado contraindica [[cap. 12, p. 1943]], e o calendário de 2025 admite vacinar se não houver sintoma nem alteração imunológica, até os 5 anos [[Instrução Normativa do Calendário Nacional de Vacinação 2025, MS, p. 2]].\n\nHistórico familiar de imunodeficiência, ou mãe que usou imunobiológico na gestação, também pode adiar ou contraindicar a vacina [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]]. E lembre que a falta de cicatriz não é motivo para nova dose [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2001 (questão 55), em que o HIV pesava na conduta, e 2012 (questão 25) e pode cobrar assim: a contraindicação da vacina é cobrada direto.",
+  "correta": "**D: Prematuro com 1.750 g, estável.** 1.750 g está abaixo de 2.000 g: a vacina espera o ganho de peso [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]] [[Instrução Normativa do Calendário Nacional de Vacinação 2025, MS, p. 2]].",
   "incorretas": {
    "A": "**Sem restrição.** Vacina no primeiro mês, de preferência antes da alta [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
    "B": "**Peso adequado e sem fonte ativa.** Doença materna antiga e tratada não é caso fonte bacilífero [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
@@ -618,13 +702,19 @@
     "edicao": "6ª ed. (2025), vol. 2",
     "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
     "pagina": "25"
+   },
+   {
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação 2025, MS",
+    "edicao": "2025",
+    "capitulo": "Vacina BCG",
+    "pagina": "2"
    }
   ],
   "geradoEm": "2026-12-22",
   "conferido": false
  },
  "19": {
-  "conceito": "Quem vai usar imunossupressor faz PT antes, e com 5 mm ou mais trata a infecção latente [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 166]]. Antes de dar remédio único, é preciso afastar doença ativa [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 163]].\n\n### Por que agir antes\n\nDepois que a imunidade cai, a PT perde força: imunossupressão é causa de falso negativo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2044]]. O momento de testar é antes do remédio que derruba a defesa.\n\nFeito o diagnóstico de infecção latente, os esquemas são os de sempre: isoniazida 10 mg/kg por dia por seis a nove meses, ou rifampicina 15 mg/kg por dia por quatro [[cap. 22, p. 2049]], lembrando de checar interações com o imunossupressor e a piridoxina quando indicada [[cap. 22, p. 2045]]. Em 2009, a banca resumiu essa conduta como quimioprofilaxia.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2009 (questão 20) e pode cobrar assim: o remédio imunossupressor muda, o raciocínio permanece.",
+  "conceito": "Quem vai usar imunossupressor faz PT antes, e com 5 mm ou mais trata a infecção latente [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 166]]. Antes de dar remédio único, é preciso afastar doença ativa [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 163]].\n\nA nota de 2024 mantém o corte de 5 mm para quem vai usar imunossupressor. Em três situações ela trata sem pedir PT: contato de caso confirmado, PT reatora antiga não tratada e cicatriz de tuberculose na radiografia [[Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS, p. 2]].\n\n### Por que agir antes\n\nDepois que a imunidade cai, a PT perde força: imunossupressão é causa de falso negativo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2044]]. O momento de testar é antes do remédio que derruba a defesa.\n\nFeito o diagnóstico de infecção latente, os esquemas são os de sempre: isoniazida 10 mg/kg por dia por seis a nove meses, ou rifampicina 15 mg/kg por dia por quatro [[cap. 22, p. 2049]], além dos esquemas de três meses do Ministério [[Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS, p. 1]], lembrando de checar interações com o imunossupressor e a piridoxina quando indicada [[cap. 22, p. 2045]]. Em 2009, a banca resumiu essa conduta como quimioprofilaxia.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou assim em 2009 (questão 20) e pode cobrar assim: o remédio imunossupressor muda, o raciocínio permanece.",
   "correta": "**A: Tratar a infecção latente, depois de excluir doença ativa.** PT de 8 mm passa do corte de 5 mm, e não há sinal de doença [[Manual de Recomendações para o Controle da Tuberculose no Brasil, MS, 2ª ed., 2019, p. 166]].",
   "incorretas": {
    "B": "**BCG é vacina viva e não se repete.** E é contraindicada no imunossuprimido [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
@@ -635,13 +725,13 @@
    {
     "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
     "edicao": "2ª ed. atualizada (2019)",
-    "capitulo": "Diagnóstico na criança, infecção latente, quimioprofilaxia, BCG e amamentação",
+    "capitulo": "Tratamento da infecção latente",
     "pagina": "163"
    },
    {
     "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
     "edicao": "2ª ed. atualizada (2019)",
-    "capitulo": "Diagnóstico na criança, infecção latente, quimioprofilaxia, BCG e amamentação",
+    "capitulo": "Indicações de tratamento da infecção latente",
     "pagina": "166"
    },
    {
@@ -673,6 +763,18 @@
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
     "pagina": "2049"
+   },
+   {
+    "livro": "Nota Informativa nº 15/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Indicações, algoritmos e esquemas da infecção latente",
+    "pagina": "2"
+   },
+   {
+    "livro": "Nota Informativa nº 6/2024-CGTM/DATHI/SVSA/MS",
+    "edicao": "2024",
+    "capitulo": "Tratamento da infecção latente em crianças e recém-nascidos",
+    "pagina": "1"
    }
   ],
   "geradoEm": "2026-12-22",
@@ -690,7 +792,7 @@
    {
     "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
     "edicao": "2ª ed. atualizada (2019)",
-    "capitulo": "Diagnóstico na criança, infecção latente, quimioprofilaxia, BCG e amamentação",
+    "capitulo": "Diagnóstico das formas extrapulmonares",
     "pagina": "70"
    },
    {
