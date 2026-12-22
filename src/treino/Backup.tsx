@@ -2,6 +2,7 @@ import {compararNotas,unirNotas,type EscolhaNota} from "./notasCopia";
 import {EstudoOffline} from "./EstudoOffline";
 import {descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,type PreviaRitmo} from "./backupRitmo";
 import {exportarPerfil,validarPerfil,mesclarPerfil,type BackupPerfil} from "./backupPerfil";
+import {exportarFlashcards,unirNoAparelho,validar as validarFlashcards,type Progresso as Flashcards} from "../flashcards/progresso";
 import {exportarEstudo,validarEstudo,mesclarEstudo} from "./backupEstudo";
 type Extras=ReturnType<typeof validarEstudo>;
 import {useState} from "react";
@@ -43,6 +44,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   const [erro,falha]=useState("");
   const [pessoal,preparar]=useState<BackupPerfil>();
   const [extras,estudo]=useState<Extras>();
+  const [cartoes,receberCartoes]=useState<Flashcards>();
   const [mensagem,informar]=useState("");
   const [abrindo,aguardar]=useState(false);
   function baixar(){
@@ -50,7 +52,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
     falha("");informar("");
     let copia:Blob;
     try{
-      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo()})],{type:"application/json"});
+      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo(),flashcards:exportarFlashcards()})],{type:"application/json"});
     }catch{falha("Não foi possível ler os dados de estudo deste navegador.");return}
     if(copia.size>8*1024*1024){falha("A cópia ultrapassa o limite de 8 MB.");return}
     const url=URL.createObjectURL(copia);
@@ -60,7 +62,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   }
   async function abrir(file?:File){
     conferir(undefined);estudo(undefined);preparar(undefined);falha("");informar("");
-    comparar(undefined);escolher({});
+    comparar(undefined);escolher({});receberCartoes(undefined);
     verRitmo(undefined);usarArquivo(false);
     if(!file)return;
     aguardar(true);
@@ -69,7 +71,8 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       const texto=await file.text();
       if(!vigente())return;
       const base=importar(texto,mapa);
-      const {estudo:extra,pessoal:recebido,ritmo:plano}=JSON.parse(texto);
+      const {estudo:extra,pessoal:recebido,ritmo:plano,flashcards}=JSON.parse(texto);
+      if(flashcards!==undefined)receberCartoes(validarFlashcards(flashcards));
       if(extra!==undefined){
         const validado=validarEstudo(extra);
         const provas=new Set([...mapa.values()].map(q=>q.prova.id));
@@ -114,6 +117,9 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
     if((pessoal?.perfil||pessoal?.conquistas)&&!mesclarPerfil(pessoal)){
       falha("O histórico foi salvo, mas não foi possível unir o perfil e as conquistas. Guarde o arquivo para tentar novamente.");return
     }
+    if(cartoes&&!unirNoAparelho(cartoes)){
+      falha("O histórico foi salvo, mas os flashcards não couberam. Guarde o arquivo para tentar novamente.");return
+    }
     if(ritmo&&!unirRitmo(ritmo,preferir)){
       falha("O histórico foi salvo. O plano mudou ou faltou espaço. Confira o cronograma e importe o arquivo de novo.");
       conferir(undefined);return
@@ -122,7 +128,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   }
   return <details className="bloco" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
-    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, progresso de leitura, marcadores e grifos dos resumos, perfil, conquistas e ritmo do cronograma. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
+    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, progresso de leitura, marcadores e grifos dos resumos, perfil, conquistas, ritmo do cronograma e progresso dos flashcards. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>
     <p><label>Importar cópia do Ped Questões <input style={{maxWidth:"100%"}} disabled={abrindo} type="file" accept=".json" onChange={e=>{abrir(e.target.files?.[0]);e.target.value=""}}/></label></p>
     {abrindo && <p role="status">Conferindo a cópia…</p>}
@@ -139,6 +145,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
         <label><input type="checkbox" checked={preferir} onChange={e=>usarArquivo(e.target.checked)}/> Usar os valores do arquivo quando o cronograma for diferente</label>
       </>}
     </section>}
+    {cartoes && previa && <p>{Object.keys(cartoes.cartoes).length} flashcards com progresso. Em cada um, vale a mudança mais recente.</p>}
     {extras && previa && <p>{extras.lidos.length} leituras concluídas · {Object.keys(extras.leituras??{}).length} registros de progresso · {Object.values(extras.grifos).flat().length} marcações · {extras.filtros.length} filtros salvos</p>}
     {previa&&extras&&Object.values(extras.grifos).some(lista=>lista.length>0)&&<p>As notas de grifos no mesmo trecho são reunidas. Trechos diferentes ficam separados, mesmo se o resumo tiver mudado.</p>}
     {previa&&notas&&notas.conflitos.length>0&&<section aria-label="Comparar notas">
