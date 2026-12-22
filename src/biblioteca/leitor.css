@@ -260,3 +260,6 @@
 .lr-links-secao{font:600 .92rem/1.5 var(--fonte-texto);color:inherit;break-inside:avoid;overflow-wrap:anywhere}
 .lr-links-secao summary,.lr-links-secao a{display:block;padding:11px 0;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .lr-links-secao summary{display:list-item}
+.lr-menu{gap:5px;padding:5px 8px}
+.lr-menu .lr-menu__nota{min-height:44px;padding:0 8px}
+@media(max-width:360px){.lr-menu{gap:3px}.lr-menu .lr-ponto{width:26px;height:26px}.lr-menu .lr-menu__nota{padding:0 5px}}

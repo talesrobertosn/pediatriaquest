@@ -1,3 +1,4 @@
+import {BotaoCartao} from "./Editor";
 import {useMemo,useState} from "react";
 import {ArrowLeft,Eye,EyeOff,Flag,Search} from "lucide-react";
 import {normal} from "../biblioteca/dados";
@@ -21,16 +22,16 @@ function estado(f: Ficha | undefined) {
 }
 
 /** Todos os cartões, com busca no texto, filtro por baralho e situação, marcar e suspender. */
-export function Navegador({ baralhos }: { baralhos: ItemIndice[] }) {
+export function Navegador({ baralhos, meus=false }: { meus?:boolean; baralhos: ItemIndice[] }) {
   const progresso = useProgresso();
   const [busca, buscar] = useState("");
   const [onde, escolher] = useState("");
   const [filtro, filtrar] = useState<Filtro>("todos");
   const [limite, ampliar] = useState(POR_VEZ);
   const [erro, falhar] = useState(false);
-  const { valor, tentar } = useCarga("todos", async () => (await Promise.all(baralhos.map(async b => {
-    const { cartoes } = await carregarBaralho(b.caminho);
-    return cartoes.map(cartao => ({ cartao, dono: b, procura: normal([cartao.frente, cartao.verso, cartao.fonte.livro, b.subtema].map(simples).join(" ")) }));
+  const { valor, tentar } = useCarga(JSON.stringify(baralhos.flatMap(b=>b.pessoais?.map(c=>[c.id,c.em])??[])),  async () => (await Promise.all(baralhos.map(async b => {
+    const cartoes:Cartao[] = b.pessoais ?? (await carregarBaralho(b.caminho)).cartoes;
+    return cartoes.map(cartao => ({ cartao, dono: b, procura: normal([cartao.frente, cartao.verso, cartao.fonte?.livro??"meu", b.subtema].map(simples).join(" ")) }));
   }))).flat());
   const lista = useMemo(() => {
     const palavras = normal(busca).split(/\s+/).filter(Boolean);
@@ -44,7 +45,8 @@ export function Navegador({ baralhos }: { baralhos: ItemIndice[] }) {
   const mudar = (acao: () => void) => { acao(); ampliar(POR_VEZ); };
 
   return <section className="fl">
-    <header className="fl-barra"><a className="fl-link" href="#/flashcards"><ArrowLeft size={17} aria-hidden="true" /> Baralhos</a><h1>Todos os cartões</h1></header>
+    <header className="fl-barra"><a className="fl-link" href="#/flashcards"><ArrowLeft size={17} aria-hidden="true" /> Baralhos</a><h1>{meus?"Meus cartões":"Todos os cartões"}</h1></header>
+    {meus&&<nav className="fl-atalhos"><BotaoCartao/>{baralhos.length>0&&<a className="fl-link" href="#/flashcards/estudar/meus">Estudar meus cartões</a>}</nav>}
     <div className="fl-filtros">
       <label className="fl-busca"><Search size={17} aria-hidden="true" /><input type="search" value={busca} onChange={e => mudar(() => buscar(e.target.value))} placeholder="Buscar no texto dos cartões" aria-label="Buscar no texto dos cartões" /></label>
       <select aria-label="Baralho" value={onde} onChange={e => mudar(() => escolher(e.target.value))}>
@@ -62,10 +64,10 @@ export function Navegador({ baralhos }: { baralhos: ItemIndice[] }) {
     {valor === undefined ? <p role="status">Abrindo os cartões…</p>
       : valor === null ? <p role="alert">Não foi possível abrir os cartões. <button type="button" className="fl-link" onClick={tentar}>Tentar de novo</button></p>
       : <>
-        <p className="fl-total" role="status">{lista.length === 1 ? "1 cartão" : lista.length.toLocaleString("pt-BR") + " cartões"}</p>
+        {(meus||onde)&&<p className="fl-total" role="status">{lista.length === 1 ? "1 cartão" : lista.length.toLocaleString("pt-BR") + " cartões"}</p>}
         <ul className="fl-lista">{lista.slice(0, limite).map(({ cartao, dono }) =>
           <Linha key={cartao.id} cartao={cartao} dono={dono} ficha={progresso.cartoes[cartao.id]} falhar={falhar} />)}</ul>
-        {!lista.length && <p className="fl-nada">Nenhum cartão com esses filtros.</p>}
+        {!lista.length && <p className="fl-nada">{meus&&!baralhos.length?"Crie seu primeiro cartão aqui, em uma questão ou ao selecionar um trecho de um resumo.":"Nenhum cartão com esses filtros."}</p>}
         {lista.length > limite && <button type="button" className="fl-acao" onClick={() => ampliar(n => n + POR_VEZ)}>Mostrar mais {Math.min(POR_VEZ, lista.length - limite)}</button>}
       </>}
   </section>;
@@ -76,10 +78,11 @@ function Linha({ cartao, dono, ficha, falhar, inicial=false }: { inicial?:boolea
   const { suspenso = false, marcado = false } = ficha ?? {};
   return <li data-suspenso={suspenso}>
     <details open={aberto} onToggle={e => abrir(e.currentTarget.open)}>
-      <summary><span className="fl-lista__frente">{simples(cartao.frente)}</span><small>{dono.subtema} · {estado(ficha)}</small></summary>
+      <summary><span className="fl-lista__frente">{simples(cartao.frente)}</span><small>{!cartao.fonte&&"Meu · "}{dono.subtema} · {estado(ficha)}</small></summary>
       {aberto && <div className="fl-lista__cartao"><Frente cartao={cartao} virado /><hr /><Verso cartao={cartao} subtema={dono.subtema} /></div>}
     </details>
     <span className="fl-lista__acoes">
+      {!cartao.fonte&&<BotaoCartao cartao={cartao}/>}
       <button type="button" className="fl-acao" title="Marcar" aria-pressed={marcado} onClick={() => falhar(!marcarCartao(cartao.id, { marcado: !marcado }))}><Flag size={16} fill={marcado ? "currentColor" : "none"} aria-hidden="true" /><span>{marcado ? "Marcado" : "Marcar"}</span></button>
       <button type="button" className="fl-acao" title={suspenso ? "Reativar" : "Suspender"} aria-pressed={suspenso} onClick={() => falhar(!marcarCartao(cartao.id, { suspenso: !suspenso }))}>{suspenso ? <Eye size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />}<span>{suspenso ? "Reativar" : "Suspender"}</span></button>
     </span>
@@ -89,8 +92,8 @@ function Linha({ cartao, dono, ficha, falhar, inicial=false }: { inicial?:boolea
 /** Abrir um resultado não conta como revisão. Só precisamos baixar o baralho dono do cartão. */
 export function CartaoDaBusca({baralhos,id}:{baralhos:ItemIndice[];id:string}){
   const dono=baralhos.find(b=>b.ids.includes(id));
-  const {valor,tentar}=useCarga(id,()=>dono?carregarBaralho(dono.caminho):Promise.resolve(null));
-  const cartao=valor?.cartoes.find(c=>c.id===id);
+  const {valor,tentar}=useCarga(id,()=>dono&&!dono.pessoais?carregarBaralho(dono.caminho):Promise.resolve(null));
+  const cartao=dono?.pessoais?.find(c=>c.id===id)??valor?.cartoes.find(c=>c.id===id);
   const progresso=useProgresso();
   const [erro,falhar]=useState(false);
   return <section className="fl">

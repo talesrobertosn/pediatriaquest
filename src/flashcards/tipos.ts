@@ -13,12 +13,12 @@ export type Cartao = {
   id: string;
   frente: string;
   verso: string;
-  fonte: Fonte;
+
   resumo?: string;
   /** Questões de origem, no formato "tep-2017-31". */
   questoes?: string[];
   figura?: FiguraCartao;
-};
+} & ({fonte:Fonte; assunto?:never} | (import("./pessoais").Pessoal & {fonte?:never}));
 export type Baralho = { area: string; subtema: string; cartoes: Cartao[] };
 
 /** Uma linha de public/flashcards/indice.json: o bastante para contar sem baixar os cartões. */
@@ -29,5 +29,6 @@ export type ItemIndice = {
   /** Questões do TEP classificadas neste subtema. Os cartões novos seguem esta ordem, do mais cobrado ao menos. */
   cobrado: number;
   ids: string[];
+  pessoais?: import("./pessoais").Pessoal[];
 };
 export type Indice = { versao: 1; baralhos: ItemIndice[] };

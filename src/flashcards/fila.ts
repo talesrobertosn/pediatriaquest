@@ -1,4 +1,4 @@
-import {chaveDoDia} from "../util/dia";
+import {chaveDoDia,somarDias} from "../util/dia";
 import {situacao} from "./agenda";
 import type {Progresso} from "./progresso";
 import type {ItemIndice} from "./tipos";
@@ -25,15 +25,16 @@ export function saldoDoDia(p: Progresso, agora = Date.now()) {
   return { novosFeitos: novos, revisoesFeitas: revisoes, novos: Math.max(0, p.limites.novos - novos), revisoes: Math.max(0, p.limites.revisoes - revisoes) };
 }
 
-export function montarFila(ids: string[], p: Progresso, agora = Date.now(), saldo = saldoDoDia(p, agora)): Fila {
+export function montarFila(ids: string[], p: Progresso, agora = Date.now(), saldo = saldoDoDia(p, agora), adiantar=false): Fila {
+  const antecipados=adiantar ? new Set(deAmanha(ids,p,agora)) : null;
   const aprender: string[] = [], revisar: string[] = [], novos: string[] = [];
   for (const id of ids) {
     const f = p.cartoes[id];
     if (f?.suspenso) continue;
     const s = situacao(f?.r, agora);
-    if (s === "novo") novos.push(id);
+    if (s === "novo" && !adiantar) novos.push(id);
     else if (s === "aprender") aprender.push(id);
-    else if (s === "revisar") revisar.push(id);
+    else if (antecipados ? antecipados.has(id) : s === "revisar") revisar.push(id);
   }
   aprender.sort((a, b) => p.cartoes[a].r!.q - p.cartoes[b].r!.q);
   revisar.sort((a, b) => p.cartoes[a].r!.proximaRevisao! - p.cartoes[b].r!.proximaRevisao!);
@@ -77,3 +78,28 @@ export function porArea(baralhos: ItemIndice[]): Area[] {
 export const noRecorte = (baralhos: ItemIndice[], caminho: string) => baralhos
   .filter(b => !caminho || b.caminho === caminho || b.caminho.startsWith(caminho + "/"))
   .sort((a, b) => b.cobrado - a.cobrado || a.caminho.localeCompare(b.caminho));
+
+/** Vencimentos reais, antes do limite. Hoje inclui atrasados e erros ainda em aprendizado. */
+export function quinzena(ids:string[],p:Progresso,agora=Date.now()){
+  const hoje=chaveDoDia(agora);
+  const dias=Array.from({length:14},(_,i)=>({data:somarDias(hoje,i),quantidade:0}));
+  const porDia=new Map(dias.map(d=>[d.data,d]));
+  for(const id of ids){
+    const f=p.cartoes[id];
+    if(!f?.r||f.suspenso)continue;
+    const s=situacao(f.r,agora);
+    if(s==="dominado")continue;
+    const dia=s==="espera"?porDia.get(chaveDoDia(f.r.proximaRevisao!)):dias[0];
+    if(dia)dia.quantidade++;
+  }
+  return dias;
+}
+
+/** Não antecipar de novo uma resposta dada hoje, mesmo que tenha intervalo de um dia. */
+export function deAmanha(ids:string[],p:Progresso,agora=Date.now()){
+  const hoje=chaveDoDia(agora), amanha=somarDias(hoje,1);
+  return ids.filter(id=>{
+    const f=p.cartoes[id],r=f?.r;
+    return !f?.suspenso && r && situacao(r,agora)==="espera" && chaveDoDia(r.q)<hoje && chaveDoDia(r.proximaRevisao!)===amanha;
+  });
+}

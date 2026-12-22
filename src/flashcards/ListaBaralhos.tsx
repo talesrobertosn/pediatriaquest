@@ -1,3 +1,4 @@
+import {BotaoCartao} from "./Editor";
 import {useMemo,useState} from "react";
 import {ChevronDown,LayoutList,Search} from "lucide-react";
 import {normal} from "../biblioteca/dados";
@@ -33,6 +34,7 @@ export function ListaBaralhos({ baralhos }: { baralhos: ItemIndice[] }) {
       </div>
       {total > 0 && <a className="fl-mostrar" href="#/flashcards/estudar">Estudar tudo</a>}
     </header>
+    <nav className="fl-atalhos"><BotaoCartao/><a className="fl-link" href="#/flashcards/meus">Meus cartões</a><a className="fl-link" href="#/flashcards/agenda">Agenda de flashcards</a></nav>
     {semLogin && <SemLogin {...semLogin} />}
     {!baralhos.length ? <div className="fl-vazio">
       <h2>Os primeiros baralhos estão chegando</h2>
@@ -71,7 +73,7 @@ function Numeros({ novos, aprender, revisar }: Contagem) {
   </span>;
 }
 
-function Limites({ progresso, saldo }: { progresso: Progresso; saldo: ReturnType<typeof saldoDoDia> }) {
+export function Limites({ progresso, saldo }: { progresso: Progresso; saldo: ReturnType<typeof saldoDoDia> }) {
   const [novos, mudarNovos] = useState(String(progresso.limites.novos));
   const [revisoes, mudarRevisoes] = useState(String(progresso.limites.revisoes));
   const [erro, falhar] = useState(false);
