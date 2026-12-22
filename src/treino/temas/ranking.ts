@@ -118,4 +118,5 @@ export function prioridade(a:Pick<Assunto,"pct"|"itens">,m:Marca):number {
 
 export const QUESTOES_POR_TREINO=20;
 /** Inéditas primeiro, depois os erros, depois o resto. */
-export const paraTreinar=(itens:Estado[])=>priorizar(itens).slice(0,QUESTOES_POR_TREINO);
+export const paraTreinar=(itens:Estado[],soComentadas=false)=>
+  priorizar(soComentadas?itens.filter(e=>e.q.comentada):itens).slice(0,QUESTOES_POR_TREINO);
