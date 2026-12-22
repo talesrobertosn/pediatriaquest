@@ -107,7 +107,7 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
   const lugar = rota === "treinar" || rota === "cronograma" || rota === "desempenho" || rota === "resumos" ? rota :
     ["calculadoras", "emergencia", "vacinas"].includes(rota) ? "calculadoras" :
     ["creditos","temas","favoritas"].includes(rota) ? "biblioteca" :
-    ["revisao","erros"].includes(rota) ? "revisao" :
+    ["revisao","erros","flashcards"].includes(rota) ? "revisao" :
     rota==="conquistas" ? "ranking" : ["sobre","minha-pagina"].includes(rota) ? "varanda" : "quintal";
   const { escuro } = useTurma();
   const fundo = fundos[`../arte/casa/${lugar}-${escuro ? "noite" : "dia"}.webp`];
