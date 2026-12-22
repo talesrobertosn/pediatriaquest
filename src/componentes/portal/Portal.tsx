@@ -11,6 +11,7 @@ import { lerJornada, type Jornada } from "./jornada";
 import { GRUPOS, PRINCIPAIS, SO_NA_BUSCA, atualNoMenu, href, type Grupo, type Pagina } from "./rotas";
 import { AcessoConta } from "../AcessoConta";
 import "./portal.css";
+import { CapaInvestiga } from "../../investiga/Capa";
 
 
 /**
@@ -74,7 +75,7 @@ export function Portal({ caminho, fechar, focarBusca = false }: { caminho: strin
           <nav className="pt-atalhos" aria-label="Ferramentas de estudo">
             {PRINCIPAIS.map((p) => (
               <a key={p.destino} className="pt-atalho" href={href(p.destino)} onClick={fechar} aria-current={atual === p.destino ? "page" : undefined}>
-                <span className="pt-atalho__icone"><IconeMenu nome={p.icone} /></span>
+                <span className="pt-atalho__icone">{p.destino==="/investiga"?<CapaInvestiga/>:<IconeMenu nome={p.icone} />}</span>
                 <span className="pt-atalho__texto">
                   <strong>{p.rotulo}{p.selo && <Selo texto={p.selo} />}</strong>
                   <small>{p.texto}</small>
