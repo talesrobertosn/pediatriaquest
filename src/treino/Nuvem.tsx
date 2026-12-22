@@ -1,6 +1,7 @@
 import {useState,useSyncExternalStore} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Dados,Questao,Tentativa} from "./tipos";
+import {combinarRitmo,descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,validarRitmo,type RitmoSalvo,type PreviaRitmo} from "./backupRitmo";
 import {importar} from "./Backup";
 import {confirmarHistorico} from "./sincronia";
 import {acrescentar,chaveDados,vigiarConta} from "./historico";
@@ -15,7 +16,7 @@ type Props = {
 };
 type Preferencia = "local"|"conta";
 type Remoto = {versao:string; dados:Dados; pessoal:BackupPerfil};
-type Consulta = {vigente:()=>boolean;remoto:Remoto|null; local:Dados; origem:Dados; pessoal:BackupPerfil};
+type Consulta = {plano?:PreviaRitmo; ritmo?:RitmoSalvo; vigente:()=>boolean;remoto:Remoto|null; local:Dados; origem:Dados; pessoal:BackupPerfil};
 const tabela="ped_progresso";
 const uuid=/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 const vazio:Dados={historico:[],favoritas:[],notas:{}};
@@ -23,8 +24,8 @@ class Aviso extends Error {}
 const conflito="A cópia da conta mudou. Consulte novamente antes de gravar.";
 const mudou="Os dados deste navegador mudaram. Consulte novamente para comparar.";
 const invalido="Cópia incompatível com este acervo. Nenhum dado foi substituído.";
-const empacotar=({historico,favoritas,notas}:Dados,pessoal?:BackupPerfil)=>({
-  aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),historico,favoritas,notas,pessoal
+const empacotar=({historico,favoritas,notas}:Dados,pessoal?:BackupPerfil,ritmo?:RitmoSalvo)=>({
+  aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),historico,favoritas,notas,pessoal,ritmo
 });
 const chave=(t:Tentativa)=>t.id+"/"+t.data;
 
@@ -92,18 +93,20 @@ export async function consultarCopia({cliente,usuario,mapa,dados}:Omit<Props,"sa
   const pessoal=lerPessoal();
   const {data,error}=await cliente.from(tabela).select("versao,dados").eq("usuario",usuario).maybeSingle();
   if(error)throw new Aviso("Não foi possível consultar a conta. Confira sua sessão e tente novamente.");
-  if(data===null)return {vigente,origem:dados,local,pessoal,remoto:null};
+  const ritmo=typeof localStorage==="undefined"?undefined:exportarRitmo();
+  if(data===null)return {ritmo,vigente,origem:dados,local,pessoal,remoto:null};
   if(typeof data.versao!=="string"||!uuid.test(data.versao))throw new Aviso(invalido);
   const remoto=conferir(data.dados,mapa);
   try{
-    return {vigente,origem:dados,local,pessoal,remoto:{versao:data.versao,dados:remoto,pessoal:validarPerfil(data.dados.pessoal)}};
+    return {ritmo,plano:prepararRitmo(data.dados.ritmo),vigente,origem:dados,local,pessoal,remoto:{versao:data.versao,dados:remoto,pessoal:validarPerfil(data.dados.pessoal)}};
   }catch{throw new Aviso(invalido)}
 }
 
-export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">,anterior:string|null,pessoal=lerPessoal()) {
+export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">,anterior:string|null,pessoal=lerPessoal(),ritmo?:RitmoSalvo) {
   const versao=crypto.randomUUID();
   const validado=validarPerfil(pessoal);
-  const valores={dados:empacotar(conferir(empacotar(dados,validado),mapa),validado),versao};
+  const plano=validarRitmo(ritmo);
+  const valores={dados:empacotar(conferir(empacotar(dados,validado,plano),mapa),validado,plano),versao};
   const consulta=anterior===null
     ?cliente.from(tabela).insert({usuario,...valores})
     :cliente.from(tabela).update(valores).eq("usuario",usuario).eq("versao",anterior);
@@ -136,7 +139,7 @@ function parar(){
   if(estavaAtiva)window.dispatchEvent(new Event("ped:conferir-conta"));
 }
 
-export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerPessoal()){
+export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerPessoal(),ritmo?:RitmoSalvo){
   parar();
   const normalizar=(dados:Dados)=>JSON.stringify(conferir(empacotar(dados),props.mapa));
   let anterior=normalizar(props.dados);
@@ -155,7 +158,7 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerP
     comunicar("Salvando na conta…");
     fila=fila.then(async()=>{
       if(!ativo)return;
-      versao=await gravarCopia({...props,dados},versao,perfil);
+      versao=await gravarCopia({...props,dados},versao,perfil,ritmo);
       if(ativo && alvo===revisao)comunicar(salvo);
     }).catch(pausa);
   }
@@ -208,6 +211,8 @@ export function Nuvem(props:Props) {
 
 function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   const automatico=useSyncExternalStore(ouvir,()=>estado);
+  const [incluir,selecionar]=useState(false);
+  const [origemPlano,escolherPlano]=useState<Preferencia>();
   const [aceito,aceitar]=useState(false);
   const [ambas,preservar]=useState(true);
   const [previa,mostrar]=useState<Consulta>();
@@ -218,10 +223,13 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   const [sucesso,informar]=useState("");
   const comparacao=previa && comparar(previa.local,previa.remoto?.dados??vazio,prioridade??"local",ambas);
   const pessoal=previa && compararPessoal(previa.pessoal,previa.remoto?.pessoal??{},prioridade??"local");
+  const plano=previa?.plano;
+  const previsto=plano?combinarRitmo(plano,origemPlano==="conta"):previa?.ritmo;
+  const faltaEscolha=incluir&&plano?.conflito&&!origemPlano;
   const conflitos=!!((!ambas && comparacao?.notas)||comparacao?.respostas||pessoal?.diferencas);
   const mudouLocal=previa && previa.origem!==dados;
   function limpar(){
-    preservar(true);aceitar(false);
+    selecionar(false);escolherPlano(undefined);preservar(true);aceitar(false);
     mostrar(undefined);escolher(undefined);preferir(undefined);falhar("");informar("");
   }
   async function executar(acao:()=>Promise<void>){
@@ -245,14 +253,16 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
     });
   }
   function confirmar(){
-    if(!previa||!comparacao||!pessoal||!destino||mudouLocal||ocupado||(conflitos&&!prioridade))return;
+    if(faltaEscolha||!previa||!comparacao||!pessoal||!destino||mudouLocal||ocupado||(conflitos&&!prioridade))return;
     void executar(async()=>{
       conferirVinculo(previa.vigente);
       checarPessoal(previa.pessoal);
+      if(incluir&&JSON.stringify(exportarRitmo())!==JSON.stringify(previa.ritmo))throw new Aviso(mudou);
+      const ritmo=incluir?previsto:plano?.recebido;
       parar();
       const envio={cliente,usuario,mapa,dados:comparacao.unidos};
       const versao=destino==="conta"
-        ?await gravarCopia(envio,previa.remoto?.versao??null,pessoal.unido)
+        ?await gravarCopia(envio,previa.remoto?.versao??null,pessoal.unido,ritmo)
         :null;
       conferirVinculo(previa.vigente);
       if(destino==="local"||aceito){
@@ -263,7 +273,8 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
         });
         if(!ok)throw new Aviso(versao?"Cópia salva na conta, mas sem espaço neste navegador.":"Não foi possível guardar o histórico neste navegador. Confira o espaço disponível.");
         if(!salvarPerfil(pessoal.unido))throw new Aviso("Histórico unido, mas não foi possível salvar o perfil e as conquistas. O salvamento automático está desligado.");
-        if(versao&&aceito)acompanhar(envio,versao,pessoal.unido);
+        if(incluir&&plano&&!unirRitmo(plano,origemPlano==="conta"))throw new Aviso("Histórico unido. Não foi possível atualizar o cronograma neste navegador. Confira o plano novamente.");
+        if(versao&&aceito)acompanhar(envio,versao,pessoal.unido,ritmo);
       }
       limpar();informar(aceito?"Cópia unida neste navegador e na conta.":destino==="conta"?"Cópia salva na conta. O navegador permaneceu igual.":"Histórico unido neste navegador. A conta permaneceu igual.");
     });
@@ -282,6 +293,19 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
       <p><strong>Neste navegador</strong> · {contagem(previa.local,previa.pessoal)}</p>
       <p><strong>Na conta</strong> · {previa.remoto?contagem(previa.remoto.dados,previa.remoto.pessoal):"Ainda sem cópia"}</p>
       <p><strong>Após unir</strong> · {contagem(comparacao.unidos,pessoal.unido)}</p>
+      {(previa.ritmo||plano)&&<fieldset disabled={!!destino} style={{minWidth:0}}>
+        <legend>Ritmo do cronograma</legend>
+        <p>Neste navegador · {previa.ritmo?descreverRitmo(previa.ritmo):"Sem plano"}</p>
+        <p>Na conta · {plano?descreverRitmo(plano.recebido):"Sem plano"}</p>
+        <label><input type="checkbox" checked={incluir} onChange={e=>selecionar(e.target.checked)}/> Incluir o cronograma nesta união</label>
+        {incluir&&plano?.conflito&&<div>
+          <p>Qual plano tem prioridade nos campos diferentes?</p>
+          <label><input type="radio" name="origem-plano" checked={origemPlano==="local"} onChange={()=>escolherPlano("local")}/> Plano do navegador</label>{" "}
+          <label><input type="radio" name="origem-plano" checked={origemPlano==="conta"} onChange={()=>escolherPlano("conta")}/> Plano da conta</label>
+        </div>}
+        {incluir&&!faltaEscolha&&previsto&&<p>Após unir · {descreverRitmo(previsto)}</p>}
+        <p>O plano só é transferido nesta operação. Para copiar mudanças futuras, consulte novamente.</p>
+      </fieldset>}
       {comparacao.notas>0 && previa.remoto && <fieldset disabled={!!destino} style={{minWidth:0}}>
         <legend>Notas diferentes na mesma questão</legend>
         {comparacao.diferentes.map(id=>{
@@ -307,8 +331,8 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
       {destino ? <p><button className="botao" type="button" onClick={confirmar}>
         {destino==="conta"?"Confirmar envio para a conta":"Confirmar união no navegador"}
       </button></p> : <p>
-        <button type="button" className="botao" disabled={conflitos&&!prioridade} onClick={()=>escolher("conta")}>Salvar união na conta</button>{" "}
-        {previa.remoto&&<button type="button" className="botao" disabled={conflitos&&!prioridade} onClick={()=>escolher("local")}>Trazer para este navegador</button>}
+        <button type="button" className="botao" disabled={faltaEscolha||conflitos&&!prioridade} onClick={()=>escolher("conta")}>Salvar união na conta</button>{" "}
+        {previa.remoto&&<button type="button" className="botao" disabled={faltaEscolha||conflitos&&!prioridade} onClick={()=>escolher("local")}>Trazer para este navegador</button>}
       </p>}
       <button type="button" className="botao" onClick={limpar}>Cancelar</button>
     </>}

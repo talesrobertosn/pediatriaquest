@@ -255,3 +255,20 @@ test("alteração em outra aba interrompe a fila de cópias antes de transmitir 
     expect(chamadas).toHaveLength(0);
   }finally{mock.mockRestore();vi.unstubAllGlobals()}
 });
+
+test("transporta o plano aprovado sem mudar o formato do cronograma",async()=>{
+  const ritmo={folgas:[0,6],minutos:45,dataProva:"2027-05-01"};
+  const {props,chamadas}=preparar(c=>[{versao:c.versao}]);
+  await gravarCopia(props,null,{},ritmo);
+  expect(chamadas[0].corpo.dados.ritmo).toEqual(ritmo);
+  vi.stubGlobal("localStorage",{getItem:()=>null});
+  try{
+    const outra=preparar(()=>[chamadas[0].corpo]);
+    expect((await consultarCopia(outra.props)).plano?.recebido).toEqual(ritmo);
+  }finally{vi.unstubAllGlobals()}
+});
+test("rejeita plano inválido na conta antes de oferecer união",async()=>{
+  const {props,chamadas}=preparar(()=>[{versao,dados:{...copia,ritmo:{folgas:[9]}}}]);
+  await expect(consultarCopia(props)).rejects.toThrow("incompatível");
+  expect(chamadas.map(c=>c.metodo)).toEqual(["GET"]);
+});
