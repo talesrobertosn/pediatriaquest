@@ -5,9 +5,13 @@ import { Objeto } from "../componentes/Objeto";
 import { ferramentaPorId } from "../../nucleo/registro";
 import { FormularioFerramenta } from "../componentes/FormularioFerramenta";
 import { NaoEncontrada } from "./NaoEncontrada";
+import { usarAcesso } from "../treino/niveis";
+import { BotoesConta } from "../componentes/ConviteConta";
+import { SoParaVer } from "../componentes/Exemplo";
 
 export const Calculadora = ({ id }: { id: string }) => {
   const f = ferramentaPorId(id);
+  const fechada = usarAcesso("calculadoras") === "fechado";
   useEffect(() => {
     if (f) lembrar(f.id);
   }, [f]);
@@ -23,7 +27,10 @@ export const Calculadora = ({ id }: { id: string }) => {
       <button type="button" className="botao" onClick={()=>{
         document.getElementById("fonte-calculo")?.focus();
       }}>Consultar fonte</button>
-      <FormularioFerramenta key={f.id} ferramenta={f} />
+      {fechada ? <>
+        <div className="calc-trava"><p><strong>Entre para preencher.</strong> Você pode ver os campos, a explicação e a fonte. Para fazer a conta, é preciso ter uma conta no site.</p><BotoesConta /></div>
+        <SoParaVer motivo="calculadora"><FormularioFerramenta key={f.id} ferramenta={f} /></SoParaVer>
+      </> : <FormularioFerramenta key={f.id} ferramenta={f} />}
       <section className="bloco detalhes">
         <h2>Entenda a conta</h2>
         <h3>O que é</h3>

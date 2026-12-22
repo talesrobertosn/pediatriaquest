@@ -28,3 +28,8 @@ test("vence em 24 horas e não quebra com conteúdo estranho",()=>{
   guardarVoltar({rota:"/treinar"});guardarVoltar(null);
   expect(tomarVoltar()).toBeNull();
 });
+test("quem só estava lendo volta à questão, e o simulado volta com o tempo escolhido",()=>{
+  guardarVoltar({rota:"/treinar",rodada:{ids:["a","b"],modo:"simulado",titulo:"T",minutos:40},escolha:{id:"b",valor:""}});
+  expect(tomarVoltar()).toEqual({rota:"/treinar",rodada:{ids:["a","b"],modo:"simulado",titulo:"T",minutos:40}});
+  expect(escolhaTrazida()).toEqual({id:"b",valor:""});
+});

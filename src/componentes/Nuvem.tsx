@@ -1,6 +1,8 @@
 import {useEffect,useRef,useState} from "react";
 import {Search,Star,Clock3,X} from "lucide-react";
 import {ferramentas} from "../../nucleo/catalogo";
+import {fechado} from "../treino/niveis";
+import {PortaoConta} from "./ConviteConta";
 import "../calculadoras.css";
 
 const curtos:Record<string,string>={
@@ -24,6 +26,7 @@ export function Nuvem({atual}:{atual?:string}){
   const [busca,buscar]=useState("");
   const [favoritas,fixar]=useState(()=>ler("ped:calc:favoritas"));
   const [aviso,avisar]=useState(false);
+  const [portao,abrirPortao]=useState(false);
   const campo=useRef<HTMLInputElement>(null);
   const ultimas=recentes();
   const termos=normalizar(busca).split(/\s+/);
@@ -43,11 +46,13 @@ export function Nuvem({atual}:{atual?:string}){
     return ()=>window.removeEventListener("keydown",focar);
   },[atual]);
   function alternar(id:string){
+    if(fechado("calculadoras")){abrirPortao(true);return}
     const nova=favoritas.includes(id)?favoritas.filter(x=>x!==id):[...favoritas,id];
     fixar(nova);
     try{localStorage.setItem("ped:calc:favoritas",JSON.stringify(nova))}catch{avisar(true)}
   }
   return <div className="calc-nuvem">
+    {portao&&<PortaoConta motivo="calculadora" fechar={()=>abrirPortao(false)}/>}
     <div className="calc-busca">
       <Search size={20} aria-hidden/>
       <input ref={campo} type="search" autoComplete="off" placeholder="Buscar por nome ou tema" aria-label="Buscar calculadora"

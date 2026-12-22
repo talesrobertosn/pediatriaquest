@@ -8,6 +8,7 @@ import {progresso, type Rodada} from "./historico";
 import {lerConsulta,trocarConsulta} from "../rota";
 import {daConsulta,paraConsulta} from "./filtros/consulta";
 import {usarPreferenciasSessao} from "./sessao/preferencias";
+import {usarAcesso} from "./niveis";
 import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {corDaArea} from "./temas/areas";
@@ -80,6 +81,8 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const {guia}=useTurma();
   const base=useMemo(()=>indexar(questoes,dados),[questoes,dados]);
   const nome=usarNome();
+  // As contagens por assunto são o ranking dos temas: quem não entrou vê só o começo dele, em Temas que mais caem.
+  const visitante=usarAcesso("temas")!=="livre";
   const {prefs,alternar:alternarPreferencia}=usarPreferenciasSessao();
   function doEndereco():Recorte|null{
     const pedido=daConsulta(lerConsulta(),tipo=>arvoreAssuntos(base.filter(l=>l.q.prova.tipo===tipo)));
@@ -424,7 +427,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
         {bloco("assuntos","Assuntos",selecionados?selecionados+(selecionados===1?" marcado":" marcados"):"Todos os assuntos",
           selecionados?"A sessão sai só do que está marcado. Toque de novo para desmarcar.":"Sem marcar nenhum, entram todas as áreas. Marque a área inteira ou só os assuntos que quiser.",<>
           {temClassificacao
-            ?<SeletorArvore arvore={arvore} marcados={f.temas} porArea={contagem.porArea} porAssunto={contagem.porAssunto} contas={semAssunto} aoMudar={temas=>atualizar({temas})}/>
+            ?<SeletorArvore arvore={arvore} marcados={f.temas} porArea={contagem.porArea} porAssunto={contagem.porAssunto} contas={semAssunto&&!visitante} aoMudar={temas=>atualizar({temas})}/>
             :<p className="tn-aviso">Estas questões ainda não foram separadas por área. Use a busca no texto ou as edições, em Mais filtros.</p>}
           {f.tipo==="objetiva" && <a className="tn-incidencia" href="#/temas"><ChartNoAxesColumn size={16} aria-hidden="true"/><span>Não sabe por onde começar? <b>Veja os temas que mais caem</b></span></a>}
         </>)}
