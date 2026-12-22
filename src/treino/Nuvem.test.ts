@@ -1,6 +1,7 @@
 import {beforeEach,afterEach,describe,expect,test,vi} from "vitest";
 import {createClient} from "@supabase/supabase-js";
 import {acompanhar,comparar,compararPessoal,consultarCopia,gravarCopia} from "./Nuvem";
+import {chaveDados} from "./historico";
 import type {Dados,Questao,Tentativa} from "./tipos";
 
 const usuario=crypto.randomUUID();
@@ -238,4 +239,19 @@ test("guarda as duas notas sem repetir o texto em uma nova união",()=>{
   expect(comparar(dados,r.unidos,"local",true).unidos.notas).toEqual(r.unidos.notas);
   expect(comparar(r.unidos,conta,"local",true).unidos.notas).toEqual(r.unidos.notas);
   expect(comparar(dados,{...dados,notas:{[id]:""}},"conta",true).unidos.notas).toEqual(dados.notas);
+});
+
+test("alteração em outra aba interrompe a fila de cópias antes de transmitir dados antigos",async()=>{
+  vi.stubGlobal("window",new EventTarget());
+  const {props,chamadas}=preparar(corpo=>[{versao:corpo.versao}]);
+  const mock=vi.spyOn(props.cliente.auth,"onAuthStateChange").mockReturnValue({
+    data:{subscription:{unsubscribe(){}}}
+  } as any);
+  try{
+    acompanhar(props,versao);
+    window.dispatchEvent(new CustomEvent("ped:alteracao",{detail:{antes:dados,dados:{...dados,favoritas:[]}}}));
+    window.dispatchEvent(Object.assign(new Event("storage"),{key:chaveDados}));
+    await new Promise(resolve=>setTimeout(resolve,10));
+    expect(chamadas).toHaveLength(0);
+  }finally{mock.mockRestore();vi.unstubAllGlobals()}
 });

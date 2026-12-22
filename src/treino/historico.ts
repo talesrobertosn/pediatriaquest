@@ -15,6 +15,14 @@ const dono = "ped:estudo:dono:v1";
 const separado = "ped:estudo:separado:v1";
 export let chaveDados = ler<string>(dono,"") ? original+":visitante" : original;
 
+// Identidade em memória. Uma saída seguida de novo login também invalida operações antigas.
+let vinculo:{usuario:string|null}={usuario:null};
+export let versaoConta=0;
+export function vigiarConta(usuario:string|null=vinculo.usuario){
+  const inicio=vinculo;
+  return ()=>inicio===vinculo && inicio.usuario===usuario;
+}
+
 // Apenas a sessão já presente na atualização pode assumir o histórico legado.
 // Logins posteriores têm seu próprio espaço, inclusive em computadores compartilhados.
 export function selecionarEstudo(usuario:string | null, legado=false){
@@ -25,7 +33,9 @@ export function selecionarEstudo(usuario:string | null, legado=false){
   if(usuario && !titular)gravar(separado,true);
   const proxima=usuario ? (titular===usuario?original:original+":"+usuario)
     : titular ? original+":visitante" : original;
-  if(chaveDados===proxima)return;
+  if(vinculo.usuario===usuario && chaveDados===proxima)return;
+  vinculo={usuario};
+  versaoConta++;
   chaveDados=proxima;
   window.dispatchEvent(new StorageEvent("storage",{key:chaveDados}));
 }

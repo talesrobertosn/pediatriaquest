@@ -3,7 +3,7 @@ import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Dados,Questao,Tentativa} from "./tipos";
 import {importar} from "./Backup";
 import {confirmarHistorico} from "./sincronia";
-import {acrescentar} from "./historico";
+import {acrescentar,chaveDados,vigiarConta} from "./historico";
 import {chavesPerfil,exportarPerfil,salvarPerfil,unirPerfil,validarPerfil,type BackupPerfil} from "./backupPerfil";
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
 };
 type Preferencia = "local"|"conta";
 type Remoto = {versao:string; dados:Dados; pessoal:BackupPerfil};
-type Consulta = {remoto:Remoto|null; local:Dados; origem:Dados; pessoal:BackupPerfil};
+type Consulta = {vigente:()=>boolean;remoto:Remoto|null; local:Dados; origem:Dados; pessoal:BackupPerfil};
 const tabela="ped_progresso";
 const uuid=/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 const vazio:Dados={historico:[],favoritas:[],notas:{}};
@@ -87,15 +87,16 @@ export function comparar(local:Dados,conta:Dados,prioridade:Preferencia,ambas=fa
 }
 
 export async function consultarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">):Promise<Consulta>{
+  const vigente=vigiarConta(usuario);
   const local=conferir(empacotar(dados),mapa);
   const pessoal=lerPessoal();
   const {data,error}=await cliente.from(tabela).select("versao,dados").eq("usuario",usuario).maybeSingle();
   if(error)throw new Aviso("Não foi possível consultar a conta. Confira sua sessão e tente novamente.");
-  if(data===null)return {origem:dados,local,pessoal,remoto:null};
+  if(data===null)return {vigente,origem:dados,local,pessoal,remoto:null};
   if(typeof data.versao!=="string"||!uuid.test(data.versao))throw new Aviso(invalido);
   const remoto=conferir(data.dados,mapa);
   try{
-    return {origem:dados,local,pessoal,remoto:{versao:data.versao,dados:remoto,pessoal:validarPerfil(data.dados.pessoal)}};
+    return {vigente,origem:dados,local,pessoal,remoto:{versao:data.versao,dados:remoto,pessoal:validarPerfil(data.dados.pessoal)}};
   }catch{throw new Aviso(invalido)}
 }
 
@@ -178,7 +179,7 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerP
     }catch{pausa()}
   }
   function outraAba(e:StorageEvent){
-    if(e.key===null||chavesPerfil.includes(e.key))pausa();
+    if(e.key===null||e.key===chaveDados||chavesPerfil.includes(e.key))pausa();
   }
   const {data}=props.cliente.auth.onAuthStateChange((_,s)=>{
     if(ativo&&s?.user.id!==props.usuario)parar();
@@ -231,19 +232,29 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
       falhar(e instanceof Aviso?e.message:"Não foi possível concluir a operação. Consulte novamente.");
     } finally {aguardar(false)}
   }
+  function conferirVinculo(vigente:()=>boolean){
+    if(!vigente())throw new Aviso("A conta mudou. Consulte a cópia novamente.");
+  }
   function consultar(){
     limpar();
-    void executar(async()=>mostrar(await consultarCopia({cliente,usuario,dados,mapa})));
+    void executar(async()=>{
+      conferirVinculo(vigiarConta(usuario));
+      const consulta=await consultarCopia({cliente,usuario,dados,mapa});
+      conferirVinculo(consulta.vigente);
+      mostrar(consulta);
+    });
   }
   function confirmar(){
     if(!previa||!comparacao||!pessoal||!destino||mudouLocal||ocupado||(conflitos&&!prioridade))return;
     void executar(async()=>{
+      conferirVinculo(previa.vigente);
       checarPessoal(previa.pessoal);
       parar();
       const envio={cliente,usuario,mapa,dados:comparacao.unidos};
       const versao=destino==="conta"
         ?await gravarCopia(envio,previa.remoto?.versao??null,pessoal.unido)
         :null;
+      conferirVinculo(previa.vigente);
       if(destino==="local"||aceito){
         checarPessoal(previa.pessoal);
         const ok=salvar(atual=>{

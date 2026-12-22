@@ -1,7 +1,7 @@
 import {expect,test,vi,afterEach} from "vitest";
 import {createClient} from "@supabase/supabase-js";
 import {unirHistorico,sincronizar,confirmarHistorico,saldoHistorico} from "./sincronia";
-import {chaveDados,gravar,lerDados,selecionarEstudo} from "./historico";
+import {chaveDados,gravar,lerDados,selecionarEstudo,vigiarConta} from "./historico";
 import type {Tentativa} from "./tipos";
 
 const t:Tentativa={id:"tep-1",data:100,modo:"treino",certa:true,resposta:"A",segundos:2};
@@ -74,4 +74,52 @@ test("recibo distingue tentativas offline, duplicatas e troca de usuário",()=>{
   expect(saldoHistorico("bia",fila)).toEqual({em:null,pendentes:4});
   confirmarHistorico("ana",fila);
   expect(saldoHistorico("ana",fila).pendentes).toBe(0);
+});
+
+test("prévia da conta vence ao trocar de pessoa ou sair e voltar",()=>{
+  const itens=new Map();
+  vi.stubGlobal("window",new EventTarget());
+  vi.stubGlobal("StorageEvent",Event);
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k),setItem:(k:string,v:string)=>itens.set(k,v)});
+  selecionarEstudo("ana");
+  const vigente=vigiarConta("ana");
+  expect(vigiarConta("bia")()).toBe(false);
+  selecionarEstudo("ana");
+  expect(vigente()).toBe(true);
+  selecionarEstudo(null);
+  selecionarEstudo("ana");
+  expect(vigente()).toBe(false);
+  const nova=vigiarConta("ana");
+  selecionarEstudo("bia");
+  expect(nova()).toBe(false);
+  selecionarEstudo(null);
+});
+
+test("contagens iguais com duplicatas não confirmam histórico incompleto",async()=>{
+  const itens=new Map();
+  vi.stubGlobal("window",new EventTarget());
+  vi.stubGlobal("StorageEvent",Event);
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k),setItem:(k:string,v:string)=>itens.set(k,v)});
+  const outra={...t,data:200};
+  gravar(chaveDados,{...lerDados(),historico:[t,t]});
+  let remoto=[outra,outra];
+  let envios=0;
+  const cliente=createClient("https://exemplo.invalid","teste",{
+    auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+    global:{fetch:async(_,init)=>{
+      if(init?.method==="PATCH"){
+        const corpo=JSON.parse(String(init.body));
+        remoto=corpo.dados.historico;
+        envios++;
+        return Response.json([{versao:corpo.versao}]);
+      }
+      return Response.json([{versao:crypto.randomUUID(),dados:{aplicativo:"Ped Questões",versao:1,historico:remoto}}]);
+    }}
+  });
+  await sincronizar(cliente,"ana",()=>true);
+  expect(remoto).toEqual([t,outra]);
+  expect(lerDados().historico).toEqual(remoto);
+  expect(saldoHistorico("ana",remoto).pendentes).toBe(0);
+  await sincronizar(cliente,"ana",()=>true);
+  expect(envios).toBe(1);
 });
