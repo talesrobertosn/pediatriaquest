@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+import {atualizarPagina} from "./sitePublico";
+import { lazy, Suspense, useEffect } from "react";
 const AvisoSite=lazy(()=>import("./admin/AvisoSite"));
 const Admin=lazy(()=>import("./admin/Admin"));
 const Flashcards=lazy(()=>import("./flashcards/Pagina"));
@@ -56,6 +57,7 @@ const pagina = (rota: string[]) => {
 
 export const App = () => {
   const rota = useRota();
+  useEffect(()=>atualizarPagina(rota),[rota]);
   return (
     <>
       <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>

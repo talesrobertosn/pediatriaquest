@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 
+export const rotaDoEndereco=()=>location.hash || "#/"+location.pathname.slice(import.meta.env.BASE_URL.length).replace(/(index\.html|\/)$/,"");
+
 /** O que vem depois do "#", separado em caminho e consulta. Ex.: "#/treinar?situacao=erradas". */
 const partes = (): [string, string] => {
-  const hash = window.location.hash.replace(/^#\/?/, "");
+  const hash = rotaDoEndereco().replace(/^#\/?/, "");
   const corte = hash.indexOf("?");
   // O atlas lê a própria consulta e recomeça quando ela muda: para ele o endereço fica inteiro.
   return corte < 0 || hash.startsWith("atlas?") ? [hash, ""] : [hash.slice(0, corte), hash.slice(corte + 1)];
@@ -27,7 +29,13 @@ export const useRota = (): string[] => {
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", aoMudar);
-    return () => window.removeEventListener("hashchange", aoMudar);
+    // Voltar entre duas páginas sem fragmento não dispara hashchange.
+    const aoVoltar=()=>{if(!location.hash)aoMudar()};
+    window.addEventListener("popstate",aoVoltar);
+    return () => {
+      window.removeEventListener("hashchange",aoMudar);
+      window.removeEventListener("popstate",aoVoltar);
+    };
   }, []);
   return rota;
 };

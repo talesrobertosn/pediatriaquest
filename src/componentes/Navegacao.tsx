@@ -1,3 +1,4 @@
+import {rotaDoEndereco} from "../rota";
 import { useEffect, useRef, useState } from "react";
 import { TrendingUp } from "lucide-react";
 import rostoPepe from "../arte/turma/retrato-pepe.webp";
@@ -22,7 +23,7 @@ function IconeBarra({destino}:{destino:string}){
   return <i className="navegacao-mobile__arte" style={{maskPosition:posicao,WebkitMaskPosition:posicao}}/>;
 }
 
-const lerCaminho = () => "/" + location.hash.replace(/^#\/?/, "").replace(/\?.*$/, "").replace(/\/+$/, "");
+const lerCaminho = () => "/" + rotaDoEndereco().replace(/^#\/?/, "").replace(/\?.*$/, "").replace(/\/+$/, "");
 
 export function Navegacao({ celular = false }: { atual?: string; celular?: boolean }) {
   const nav = useRef<HTMLElement>(null);
