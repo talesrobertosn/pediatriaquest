@@ -11,6 +11,7 @@ import {chavesPerfil,exportarPerfil,salvarPerfil,unirPerfil,validarPerfil,type B
 type Props = {
   cliente:SupabaseClient;
   usuario:string;
+  email?:string;
   dados:Dados;
   mapa:Map<string,Questao>;
   salvar:(acao:(d:Dados)=>Dados)=>boolean;
@@ -131,7 +132,7 @@ function parar(){
   if(estavaAtiva)window.dispatchEvent(new Event("ped:conferir-conta"));
 }
 
-export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerPessoal(),ritmo?:RitmoSalvo){
+export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal:BackupPerfil={},ritmo?:RitmoSalvo,comPerfil=false){
   parar();
   const normalizar=(dados:Dados)=>JSON.stringify(conferir(empacotar(dados),props.mapa));
   let anterior=normalizar(props.dados);
@@ -174,13 +175,13 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerP
     }catch{pausa()}
   }
   function outraAba(e:StorageEvent){
-    if(e.key===null||e.key===chaveDados||chavesPerfil.includes(e.key))pausa();
+    if(e.key===null||e.key===chaveDados||comPerfil&&chavesPerfil.includes(e.key))pausa();
   }
   const {data}=props.cliente.auth.onAuthStateChange((_,s)=>{
     if(ativo&&s?.user.id!==props.usuario)parar();
   });
   window.addEventListener("ped:alteracao",alterar);
-  window.addEventListener("ped:perfil-alterado",alterarPerfil);
+  if(comPerfil)window.addEventListener("ped:perfil-alterado",alterarPerfil);
   window.addEventListener("storage",outraAba);
   desligar=()=>{
     ativo=false;
@@ -192,16 +193,22 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal=lerP
   comunicar(salvo);
 }
 
-function contagem(d:Dados,p:BackupPerfil) {
+function resumoPerfil(p:BackupPerfil){
+  const perfil=p.perfil;
+  return [perfil?[perfil.nome,perfil.etapa,perfil.prova].filter(Boolean).join(" · ")||"Perfil sem nome":"Sem perfil",
+    Object.keys(p.conquistas?.ganhas??{}).length+" conquistas"].join(" · ");
+}
+function contagem(d:Dados,p?:BackupPerfil) {
   return [d.historico.length+" respostas",d.favoritas.length+" favoritas",Object.keys(d.notas).length+" notas",
-    p.perfil?"com perfil":"sem perfil",Object.keys(p.conquistas?.ganhas??{}).length+" conquistas"].join(" · ");
+    ...(p?[p.perfil?"com perfil":"sem perfil",Object.keys(p.conquistas?.ganhas??{}).length+" conquistas"]:[])].join(" · ");
 }
 
 export function Nuvem(props:Props) {
   return <Painel key={props.usuario} {...props}/>;
 }
 
-function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
+function Painel({cliente,usuario,email,dados,mapa,salvar}:Props) {
+  const [comPerfil,incluirPerfil]=useState(false);
   const automatico=useSyncExternalStore(ouvir,()=>estado);
   const [incluir,selecionar]=useState(false);
   const [origemPlano,escolherPlano]=useState<Preferencia>();
@@ -214,14 +221,15 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   const [erro,falhar]=useState("");
   const [sucesso,informar]=useState("");
   const comparacao=previa && comparar(previa.local,previa.remoto?.dados??vazio,prioridade??"local",ambas);
-  const pessoal=previa && compararPessoal(previa.pessoal,previa.remoto?.pessoal??{},prioridade??"local");
+  const remoto=previa?.remoto?.pessoal??{};
+  const pessoal=previa && (comPerfil?compararPessoal(previa.pessoal,remoto,prioridade??"local"):{unido:remoto,diferencas:0});
   const plano=previa?.plano;
   const previsto=plano?combinarRitmo(plano,origemPlano==="conta"):previa?.ritmo;
   const faltaEscolha=incluir&&plano?.conflito&&!origemPlano;
   const conflitos=!!((!ambas && comparacao?.notas)||comparacao?.respostas||pessoal?.diferencas);
   const mudouLocal=previa && previa.origem!==dados;
   function limpar(){
-    selecionar(false);escolherPlano(undefined);preservar(true);aceitar(false);
+    incluirPerfil(false);selecionar(false);escolherPlano(undefined);preservar(true);aceitar(false);
     mostrar(undefined);escolher(undefined);preferir(undefined);falhar("");informar("");
   }
   async function executar(acao:()=>Promise<void>){
@@ -248,7 +256,7 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
     if(faltaEscolha||!previa||!comparacao||!pessoal||!destino||mudouLocal||ocupado||(conflitos&&!prioridade))return;
     void executar(async()=>{
       conferirVinculo(previa.vigente);
-      checarPessoal(previa.pessoal);
+      if(comPerfil)checarPessoal(previa.pessoal);
       if(incluir&&JSON.stringify(exportarRitmo())!==JSON.stringify(previa.ritmo))throw new Aviso(mudou);
       const ritmo=incluir?previsto:plano?.recebido;
       parar();
@@ -258,15 +266,15 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
         :null;
       conferirVinculo(previa.vigente);
       if(destino==="local"||aceito){
-        checarPessoal(previa.pessoal);
+        if(comPerfil)checarPessoal(previa.pessoal);
         const ok=salvar(atual=>{
           if(JSON.stringify(atual)!==JSON.stringify(previa.origem))throw new Aviso(mudou);
           return comparacao.unidos;
         });
         if(!ok)throw new Aviso(versao?"Cópia salva na conta, mas sem espaço neste navegador.":"Não foi possível guardar o histórico neste navegador. Confira o espaço disponível.");
-        if(!salvarPerfil(pessoal.unido))throw new Aviso("Histórico unido, mas não foi possível salvar o perfil e as conquistas. O salvamento automático está desligado.");
+        if(comPerfil&&!salvarPerfil(pessoal.unido))throw new Aviso("Histórico unido, mas não foi possível salvar o perfil e as conquistas. O salvamento automático está desligado.");
         if(incluir&&plano&&!unirRitmo(plano,origemPlano==="conta"))throw new Aviso("Histórico unido. Não foi possível atualizar o cronograma neste navegador. Confira o plano novamente.");
-        if(versao&&aceito)acompanhar(envio,versao,pessoal.unido,ritmo);
+        if(versao&&aceito)acompanhar(envio,versao,pessoal.unido,ritmo,comPerfil);
       }
       limpar();informar(aceito?"Cópia unida neste navegador e na conta.":destino==="conta"?"Cópia salva na conta. O navegador permaneceu igual.":"Histórico unido neste navegador. A conta permaneceu igual.");
     });
@@ -274,7 +282,7 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
   return <details className="bloco" onToggle={e=>{if(!e.currentTarget.open&&!ocupado)limpar()}}>
     <summary>Progresso na nuvem</summary>
     {automatico && <p role="status">{automatico} <button type="button" className="botao" onClick={parar}>Desativar</button></p>}
-    <p>A cópia inclui respostas, favoritas, notas, perfil (nome, etapa e prova) e conquistas. O desempenho sincroniza automaticamente. A cópia completa exige sua confirmação. Evite dados de pacientes nas notas.</p>
+    <p>O desempenho sincroniza automaticamente. Você escolhe se quer unir notas e favoritas à conta. Perfil, conquistas e cronograma são opcionais. Evite dados de pacientes nas notas.</p>
     <p>Leituras, filtros e sessões ficam neste aparelho. Se o navegador for compartilhado, confira se o histórico é seu.</p>
     {ocupado && <p role="status">Aguarde…</p>}
     {erro && <p role="alert">{erro}</p>}
@@ -284,7 +292,14 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
     {!ocupado && previa && comparacao && pessoal && !mudouLocal && <>
       <p><strong>Neste navegador</strong> · {contagem(previa.local,previa.pessoal)}</p>
       <p><strong>Na conta</strong> · {previa.remoto?contagem(previa.remoto.dados,previa.remoto.pessoal):"Ainda sem cópia"}</p>
-      <p><strong>Após unir</strong> · {contagem(comparacao.unidos,pessoal.unido)}</p>
+      <p><strong>Após unir</strong> · {contagem(comparacao.unidos,comPerfil?pessoal.unido:undefined)}</p>
+      <fieldset disabled={!!destino} style={{minWidth:0,overflowWrap:"anywhere"}}>
+        <legend>Perfil e conquistas</legend>
+        <p>Neste navegador · {resumoPerfil(previa.pessoal)}</p>
+        <p>Na conta · {resumoPerfil(remoto)}</p>
+        <label><input type="checkbox" checked={comPerfil} onChange={e=>incluirPerfil(e.target.checked)}/> Incluir perfil e conquistas nesta união</label>
+        <p>{comPerfil?"Após unir · "+resumoPerfil(pessoal.unido):"Cada lado mantém seu perfil e suas conquistas. Em aparelho compartilhado, confira a quem pertencem os dados antes de unir."}</p>
+      </fieldset>
       {(previa.ritmo||plano)&&<fieldset disabled={!!destino} style={{minWidth:0}}>
         <legend>Ritmo do cronograma</legend>
         <p>Neste navegador · {previa.ritmo?descreverRitmo(previa.ritmo):"Sem plano"}</p>
@@ -319,7 +334,8 @@ function Painel({cliente,usuario,dados,mapa,salvar}:Props) {
         <label><input type="radio" name="preferencia-nuvem" checked={prioridade==="conta"} onChange={()=>preferir("conta")}/> Manter a da conta</label>
       </fieldset>}
       <p>Ao unir, as favoritas e notas excluídas em um aparelho podem reaparecer.</p>
-      {destino==="conta" && <label><input type="checkbox" checked={aceito} onChange={e=>aceitar(e.target.checked)}/> Unir também neste navegador e salvar automaticamente respostas, favoritas, notas, alterações do perfil e conquistas desta aba até recarregar ou sair.</label>}
+      {email&&<p style={{overflowWrap:"anywhere"}}><strong>{destino==="local"?"Conta de origem":"Conta de destino"}</strong> · {email}</p>}
+      {destino==="conta" && <label><input type="checkbox" checked={aceito} onChange={e=>aceitar(e.target.checked)}/> Unir também neste navegador e salvar automaticamente {comPerfil?"respostas, favoritas, notas, perfil e conquistas":"respostas, favoritas e notas"} desta aba até recarregar ou sair.</label>}
       {destino ? <p><button className="botao" type="button" onClick={confirmar}>
         {destino==="conta"?"Confirmar envio para a conta":"Confirmar união no navegador"}
       </button></p> : <p>
