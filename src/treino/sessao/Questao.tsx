@@ -47,7 +47,7 @@ export function Cartao({ordem,q,item,trocar,escolher,riscar,corrigir,leitura,eti
     </a>}
     {externa && !q.enunciado && <p>Leia a questão {q.numero} no PDF da instituição e selecione a alternativa abaixo.</p>}
     {q.enunciado && <Enunciado texto={q.enunciado} grifos={item.grifos ?? []} salvar={grifos=>trocar({grifos})}/>}
-    {q.imagem && <Figura url={import.meta.env.BASE_URL+"provas/"+q.imagem} indice={q.numero}/>}
+    {q.imagem && <Figura tamanho={q.tamanhoImagem} url={import.meta.env.BASE_URL+"provas/"+q.imagem} indice={q.numero}/>}
     {!livro && !q.gabarito && <p className="ped-aviso">Sem gabarito confirmado. Esta questão não entra na nota.</p>}
     {ordem&&<small>Alternativas em ordem de revisão. As letras originais aparecem na correção.</small>}
     {livro ? <label className="ped-notas">Sua resposta

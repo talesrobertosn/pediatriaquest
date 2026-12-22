@@ -17,18 +17,37 @@ export function Janela({titulo, fechar, children}: {titulo:string; fechar:()=>vo
   </dialog>;
 }
 
-export function Figura({url, indice}: {url:string; indice:number}) {
+export function Figura({url, indice, tamanho}: {url:string; indice:number; tamanho?:[number,number]}) {
   const [aberta, abrir] = useState(false);
   const [zoom, ampliar] = useState(1);
-  const [erro, avisar] = useState(false);
+  const [fase,alterar]=useState<"carregando"|"pronta"|"erro">("carregando");
+  const [tentativa,tentar]=useState(0);
   const titulo = "Figura " + indice;
-  if (erro) return <p role="alert">{titulo} indisponível. Confira a conexão e tente novamente.
-    <button onClick={() => avisar(false)}>Recarregar figura</button></p>;
+  const pronta=fase==="pronta";
+  function recarregar(){
+    alterar("carregando");tentar(n=>n+1);
+  }
+  useEffect(()=>{
+    if(fase!=="erro")return;
+    window.addEventListener("online",recarregar);
+    return ()=>window.removeEventListener("online",recarregar);
+  },[fase]);
+  const estilo=tamanho?{width:"min("+tamanho[0]+"px, "+(48*tamanho[0]/tamanho[1])+"vh)",aspectRatio:tamanho.join("/")}:undefined;
   return <>
-    <button className="ped-figura" aria-label={"Ampliar " + titulo} onClick={() => {ampliar(1); abrir(true);}}>
-      <img src={url} alt={titulo + " do enunciado"} onError={() => avisar(true)}/>
-      <span><ZoomIn/>Ampliar</span>
-    </button>
+    <div className="ped-figura" style={estilo}>
+      {fase==="erro"?<div className="ped-figura-falha">
+        <span role="alert">{titulo} indisponível. Confira a conexão.</span>
+        <button type="button" onClick={recarregar}>Recarregar figura</button>
+      </div>:<>
+        <button type="button" className="ped-figura-abrir" disabled={!pronta} aria-label={"Ampliar " + titulo}
+          onClick={()=>{ampliar(1);abrir(true)}}>
+          <img key={tentativa} src={url} width={tamanho?.[0]} height={tamanho?.[1]} alt={titulo+" do enunciado"}
+            decoding="async" onLoad={()=>alterar("pronta")} onError={()=>alterar("erro")}/>
+          {pronta&&<span><ZoomIn/>Ampliar</span>}
+        </button>
+        {!pronta&&<span role="status">Carregando figura…</span>}
+      </>}
+    </div>
     {aberta && <Janela titulo={titulo} fechar={() => abrir(false)}>
       <div className="ped-linha">
         <button disabled={zoom <= 1} aria-label="Diminuir" onClick={() => ampliar(zoom - .5)}><ZoomOut/></button>

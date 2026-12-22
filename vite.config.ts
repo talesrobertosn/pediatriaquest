@@ -14,7 +14,17 @@ function acervo():Plugin {
   function montar() {
     const provas = ler("catalogo");
     const temas = existsSync(arquivo("temas")) ? ler("temas") : {};
-    return JSON.stringify({provas,temas,itens:provas.map(({id}:{id:string})=>ler(id))});
+    const itens=provas.map(({id}:{id:string})=>ler(id).map((q:{imagem?:string})=>{
+      if(!q.imagem||!/^figuras\/[a-zA-Z0-9_-]+\.png$/.test(q.imagem))return q;
+      // O IHDR do PNG informa largura e altura antes de o navegador baixar a figura.
+      const png=readFileSync("public/provas/"+q.imagem);
+      if(png.toString("hex",0,8)!=="89504e470d0a1a0a"||png.toString("ascii",12,16)!=="IHDR")
+        throw Error("Figura PNG inválida em "+id);
+      const largura=png.readUInt32BE(16),altura=png.readUInt32BE(20);
+      if(!largura||!altura)throw Error("Figura sem dimensões em "+id);
+      return {...q,tamanhoImagem:[largura,altura]};
+    }));
+    return JSON.stringify({provas,temas,itens});
   }
   let banco:string;
   return {
