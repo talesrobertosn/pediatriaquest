@@ -69,8 +69,8 @@ export function Jogo({
     return (
       <div className="iv-intro">
         <Figura nome="pepe-estetoscopio" />
-        <h2>Um caso para a turma</h2>
-        <p>Peça pistas e descubra o que o Bento tem.</p>
+        <h2>Caso clínico</h2>
+        <p>Revele os achados um a um e feche o diagnóstico com o menor número deles.</p>
         <button onClick={() => pular(false)}>Pular abertura</button>
       </div>
     );
@@ -78,7 +78,7 @@ export function Jogo({
     <>
       {!fim ? (
         <>
-          <h2>{visitante ? "Caso de exemplo" : "Caso surpresa"}</h2>
+          <h2>{visitante ? "Caso de exemplo" : "Caso clínico"}</h2>
           <ol aria-live="polite">
             {caso.marcados.slice(0, n).map((i) => (
               <li className="iv-chega" key={i}>
@@ -88,10 +88,10 @@ export function Jogo({
           </ol>
           {n < caso.marcados.length && (
             <button className="iv-ouro" onClick={() => revelar(n + 1)}>
-              Revelar pista · gastar 1 pergunta
+              Revelar o próximo achado
             </button>
           )}
-          <p>Perguntas restantes · {caso.marcados.length - n}</p>
+          <p>Achados ainda ocultos · {caso.marcados.length - n}</p>
           {escolha("Qual é a sua hipótese?", palpite, cravar)}
           {escolha("Qual não podia deixar passar?", risco, cobrir, true)}
           <button
@@ -109,12 +109,12 @@ export function Jogo({
               }
             }}
           >
-            Cravar diagnóstico
+            Confirmar diagnóstico
           </button>
         </>
       ) : (
         <>
-          <h2>{acertou ? "Você encontrou a resposta!" : "Vamos juntar as pistas?"}</h2>
+          <h2>{acertou ? "Diagnóstico certo" : "Reveja o raciocínio"}</h2>
           <p role="status">
             {solucao.nome} · {n} {n === 1 ? "pista usada" : "pistas usadas"}.{" "}
             {cobriu

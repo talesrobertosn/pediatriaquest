@@ -162,7 +162,7 @@ export function Dossie({
         <label>
           Comparar duas hipóteses
           <select value={outra} onChange={(e) => comparar(e.target.value)}>
-            <option value="">Escolha a segunda pasta</option>
+            <option value="">Escolha a segunda hipótese</option>
             {lista
               .filter((h) => h !== a)
               .map((h) => (

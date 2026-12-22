@@ -269,12 +269,12 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
   });
   const painel = (
     <>
-      <h2>Mural de pistas</h2>
+      <h2>Hipóteses</h2>
       <div role="status">
         {r.faltam
-          ? "Marque pelo menos três pistas."
+          ? "Marque pelo menos três achados."
           : !r.hipoteses.length
-            ? "Nenhuma combinação. Revise as pistas."
+            ? "Nenhuma hipótese combina. Revise os achados."
             : "Primeira hipótese · " + r.hipoteses[0].doenca.nome}
       </div>
       {pergunta && (
@@ -305,7 +305,7 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
         final={false}
       />
       <details>
-        <summary>Como ler o mural</summary>
+        <summary>Como ler as hipóteses</summary>
         <p>
           Marca da doença pesa mais que achado comum, e achado comum pesa mais que achado possível. Pista rara, que
           aparece em poucas doenças, pesa mais que pista que aparece em muitas. A idade ajuda ou atrapalha.
@@ -442,10 +442,10 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
                     {regiao ||
                       (
                         {
-                          Bento: "Onde investigar?",
-                          Mapa: "Onde vive?",
-                          Idade: "Idade do Bento",
-                          Exames: "Gaveta de laudos",
+                          Bento: "O que a criança tem?",
+                          Mapa: "Onde a criança vive?",
+                          Idade: "Idade da criança",
+                          Exames: "Exames e laudos",
                           Lista: "Modo lista",
                         } as Record<string, string>
                       )[etapa]}
@@ -456,7 +456,7 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
                 </div>
                 {visitante ? (
                   <>
-                    <p>Explore um caso com a Gigi. Entre na sua conta para montar outras investigações.</p>
+                    <p>Resolva um caso de exemplo. Entre na sua conta para montar as suas próprias investigações.</p>
                     <button className="iv-ouro" onClick={nova}>
                       <Dices /> Caso de exemplo
                     </button>
@@ -475,7 +475,7 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
                                   {etiquetas[i]} ×
                                 </button>
                               ))
-                          : "Junte três pistas para abrir o mural."}
+                          : "Marque três achados para ver as hipóteses."}
                       </div>
                     )}
                     {!lista && !!r.hipoteses.length && (
@@ -519,14 +519,14 @@ function Quarto({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
           return (
             <button key={e} aria-current={e === etapa ? "step" : undefined} onClick={() => ir(e)}>
               <Icone />
-              {e}
+              {({ Bento: "Achados", Mapa: "Local", Mural: "Hipóteses" } as Record<string, string>)[e] ?? e}
               {e === "Mural" && !jogo && ids.length > 0 && <b>{ids.length}</b>}
             </button>
           );
         })}
-        <button className="iv-ouro" aria-label="Caso surpresa" onClick={nova}>
+        <button className="iv-ouro" aria-label="Caso clínico" onClick={nova}>
           <Dices />
-          Caso<span>surpresa</span>
+          Caso<span>clínico</span>
         </button>
       </nav>
       <footer>{aviso}</footer>

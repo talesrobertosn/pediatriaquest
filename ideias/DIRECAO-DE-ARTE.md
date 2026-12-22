@@ -53,3 +53,15 @@ Toda arte nova parte das imagens aprovadas como entrada do gerador, e não só d
 A turma e os cenários têm movimento contínuo e fluido, com pelo menos 30 quadros por segundo: respiração, piscada irregular, orelha, cauda, folhas, cortina, luz. Cada gesto tem preparação e assentamento. O movimento nunca muda o rosto, a proporção ou a pincelada aprovados.
 
 Continuam valendo: ninguém se mexe durante uma questão, a pausa e a preferência por menos movimento mostram a arte parada, e a área de leitura fica livre.
+
+## Pediátrico, sem ser infantil
+
+(Pedido do Tales, 22/12/2026: "é importante por ser pediátrico, mas deixa menos infantil".)
+
+Quem usa o site é médico. O encanto está na pintura, na luz e nos detalhes. A linguagem, a organização e as ferramentas são de adulto.
+
+- Texto com termo médico e frase direta: "Achados", "Hipóteses", "Caso clínico", "Faixa de idade". Sem diminutivo, sem falar com o aluno como se fala com criança.
+- A turma acompanha e assina. Não ocupa o centro de uma ferramenta clínica nem cobre a informação. Uma figura da turma por tela de trabalho, pequena.
+- Onde o corpo importa, use uma criança desenhada como em atlas de semiologia, na mesma guache, e não um brinquedo.
+- Cores mais calmas nas telas de estudo: fundo claro, água-marinha e castanho. Amarelo e rosa só em detalhe.
+- Botões, cartões e painéis com borda fina e sombra leve, sem aspecto de brinquedo.

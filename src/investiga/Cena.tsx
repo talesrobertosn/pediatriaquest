@@ -187,20 +187,20 @@ export function Cena({
             : "urso";
   const Icone = areas === mapa ? MapPin : areas === roupas ? Shirt : etapa === "Exames" ? Files : Search;
   return (
-    <section className="iv-cena" aria-label="Quarto da turma">
+    <section className="iv-cena" aria-label="Sala de investigação">
       <div className="iv-fala">
         <Icone />
         {jogo
-          ? "Caso surpresa"
+          ? "Caso clínico"
           : etapa === "Mural"
-            ? "Mural de pistas"
+            ? "Hipóteses"
             : areas === mapa
-              ? "Explore o mapa"
+              ? "Onde a criança vive"
               : areas === roupas
-                ? "Escolha uma roupinha"
+                ? "Faixa de idade"
                 : etapa === "Exames"
-                  ? "Abra a gaveta de laudos"
-                  : toque || regiao || "Toque no Bento"}
+                  ? "Exames e laudos"
+                  : toque || regiao || "Escolha a região"}
       </div>
       <Figura nome={feliz ? "gigi-comemora" : etapa === "Mural" ? "gigi-aponta" : "gigi-lupa"} classe="iv-gigi" />
       <div

@@ -6,25 +6,25 @@ As 19 ilustrações ficam em `src/arte/investiga/`. Use a capa do horário no Me
 
 | Arquivo | Pixels | Bytes | Transparência |
 |---|---:|---:|---|
-| alfinete.webp | 256 × 234 | 6914 | Sim |
-| capa-dia.webp | 900 × 507 | 160176 | Não |
-| capa-noite.webp | 900 × 507 | 147950 | Não |
-| cartao.webp | 960 × 480 | 89110 | Sim |
-| fundo-dia.webp | 2400 × 1350 | 336452 | Não |
-| fundo-noite.webp | 2400 × 1350 | 318460 | Não |
-| gigi-aponta.webp | 823 × 900 | 115152 | Sim |
-| gigi-comemora.webp | 823 × 900 | 125776 | Sim |
-| gigi-lupa.webp | 900 × 900 | 136520 | Sim |
-| mapa.webp | 1500 × 1000 | 346484 | Não |
-| mesa.webp | 1500 × 500 | 206880 | Sim |
-| pasta.webp | 960 × 720 | 121818 | Sim |
-| pepe-estetoscopio.webp | 900 × 900 | 132980 | Sim |
-| prateleira-alerta.webp | 1500 × 500 | 136760 | Sim |
-| roupinhas.webp | 1500 × 500 | 215684 | Sim |
-| tata-fareja.webp | 1350 × 900 | 270640 | Sim |
-| urso-febre.webp | 1400 × 1400 | 306320 | Sim |
-| urso-melhor.webp | 1400 × 1400 | 296798 | Sim |
-| urso.webp | 1400 × 1400 | 342472 | Sim |
+| alfinete.webp | 256 × 234 | 8412 | Sim |
+| capa-dia.webp | 900 × 507 | 167076 | Não |
+| capa-noite.webp | 900 × 507 | 150604 | Não |
+| cartao.webp | 960 × 480 | 95178 | Sim |
+| fundo-dia.webp | 2400 × 1350 | 307086 | Não |
+| fundo-noite.webp | 2400 × 1350 | 290632 | Não |
+| gigi-aponta.webp | 823 × 900 | 126342 | Sim |
+| gigi-comemora.webp | 823 × 900 | 137932 | Sim |
+| gigi-lupa.webp | 900 × 900 | 165966 | Sim |
+| mapa.webp | 1500 × 1000 | 329432 | Não |
+| mesa.webp | 1500 × 500 | 223578 | Sim |
+| pasta.webp | 960 × 720 | 146900 | Sim |
+| pepe-estetoscopio.webp | 900 × 900 | 154838 | Sim |
+| prateleira-alerta.webp | 1500 × 500 | 108870 | Sim |
+| roupinhas.webp | 1500 × 500 | 224906 | Sim |
+| tata-fareja.webp | 1350 × 900 | 306808 | Sim |
+| urso-febre.webp | 1400 × 1400 | 301124 | Sim |
+| urso-melhor.webp | 1400 × 1400 | 310394 | Sim |
+| urso.webp | 1400 × 1400 | 337372 | Sim |
 
 ## Áreas de toque
 

@@ -984,3 +984,11 @@
     font-size: clamp(18px, 5.4vw, 23px);
   }
 }
+
+@media (max-width: 480px) {
+  .iv nav button {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    padding-inline: 0;
+  }
+}
