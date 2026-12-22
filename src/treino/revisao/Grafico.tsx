@@ -5,13 +5,16 @@ export type Serie={nome:string;valores:(number|null)[];linha?:boolean};
 const inteira=(d:string)=>d.split("-").reverse().join("/"), curta=(d:string)=>d.slice(8)+"/"+d.slice(5,7);
 
 /** Colunas e linhas por dia. O mesmo valor aparece no desenho, na legenda (toque, cursor ou setas) e na tabela. */
-export function Grafico({datas,series,rotulo,porcentagem=false,teto}:{datas:string[];series:Serie[];rotulo:string;porcentagem?:boolean;teto?:number|null}){
+export function Grafico({datas,series,rotulo,porcentagem=false,teto:pedido,inicial}:{datas:string[];series:Serie[];rotulo:string;porcentagem?:boolean;teto?:number|null;inicial?:number}){
   const [ref,largura]=usarLargura<HTMLDivElement>(560);
   const [ativo,definir]=useState<number|null>(null);
-  const alto=porcentagem?100:tetoRedondo(Math.max(teto??0,...series.flatMap(s=>s.valores.map(v=>v??0))));
-  const H=190,E=40,D=10,T=12,B=26, fatia=(largura-E-D)/Math.max(1,datas.length);
+  const maior=Math.max(0,...series.flatMap(s=>s.valores.map(v=>v??0)));
+  // Um teto muito acima do que foi feito achataria as colunas: aí ele não é desenhado.
+  const teto=pedido!=null&&pedido<=3*maior?pedido:null;
+  const alto=porcentagem?100:tetoRedondo(Math.max(teto??0,maior));
+  const H=190,E=46,D=10,T=12,B=26, fatia=(largura-E-D)/Math.max(1,datas.length);
   const x=(i:number)=>E+(i+.5)*fatia, y=(v:number)=>T+(1-v/alto)*(H-T-B);
-  const mostrado=Math.min(ativo??datas.length-1,datas.length-1), colunas=series.filter(s=>!s.linha), w=Math.min(18,fatia*.76/Math.max(1,colunas.length));
+  const mostrado=Math.min(ativo??inicial??datas.length-1,datas.length-1), colunas=series.filter(s=>!s.linha), w=Math.min(18,fatia*.76/Math.max(1,colunas.length));
   const passo=Math.max(1,Math.ceil(datas.length/(largura<400?3:6)));
   const caminho=(v:(number|null)[])=>{let d="",antes=false;v.forEach((n,i)=>{if(n===null){antes=false;return}d+=(antes?"L":"M")+x(i)+" "+y(n);antes=true});return d};
   const valor=(v:number|null)=>v===null?"sem dados":v.toLocaleString("pt-BR")+(porcentagem?"%":"");
@@ -27,7 +30,7 @@ export function Grafico({datas,series,rotulo,porcentagem=false,teto}:{datas:stri
         {colunas.map((s,j)=><g key={s.nome} data-serie={series.indexOf(s)}>{s.valores.map((v,i)=>v?<path key={i} d={colunaPath(x(i)+(j-colunas.length/2)*w,y(v),Math.max(1.5,w-1.5),y(0)-y(v))}/>:null)}</g>)}
         {series.filter(s=>s.linha).map(s=><g key={s.nome} data-serie={series.indexOf(s)} data-linha>
           <path d={caminho(s.valores)}/>{s.valores.map((v,i)=>v===null?null:<circle key={i} cx={x(i)} cy={y(v)} r={i===mostrado?4.5:datas.length>40?1.6:3}/>)}</g>)}
-        {datas.map((d,i)=><g key={d}>{(i===datas.length-1||i%passo===0&&datas.length-1-i>=passo*.6)&&<text x={x(i)} y={H-7} textAnchor={i===datas.length-1&&datas.length>10?"end":"middle"}>{curta(d)}</text>}
+        {datas.map((d,i)=><g key={d}>{(i===datas.length-1||i%passo===0&&datas.length-1-i>=passo)&&<text x={x(i)} y={H-7} textAnchor={i===datas.length-1&&datas.length>10?"end":"middle"}>{curta(d)}</text>}
           <rect x={E+i*fatia} y={0} width={fatia} height={H} fill="transparent" onMouseEnter={()=>definir(i)} onClick={()=>definir(i)}/></g>)}
       </svg>
     </div>

@@ -43,12 +43,12 @@ export function Analise({registros,eventos,historico,mapa,plano,teto,retratos,ag
       <div><dt>Questões diferentes</dt><dd>{milhar(atual.unicas)}</dd><small>Repetir a mesma não aumenta este número</small></div>
     </dl>
     <div className="rv-graficos">
-      <Cartao largo titulo="Revisões ao longo do tempo" texto="Respostas e questões distintas por dia. A linha tracejada é o teto de agora.">
+      <Cartao largo titulo="Revisões ao longo do tempo" texto="Respostas e questões distintas por dia.">
         <Grafico rotulo="Atividade em revisão" teto={teto} datas={d.serie.map(x=>x.dia)} series={[{nome:"Questões distintas",valores:d.serie.map(x=>x.unicas)},{nome:"Respostas",valores:d.serie.map(x=>x.feitas),linha:true}]}/></Cartao>
       <Cartao titulo="Seu acerto nas revisões" texto="Dia sem resposta fica sem ponto.">
         <Grafico rotulo="Acerto por dia em revisão" porcentagem datas={d.serie.map(x=>x.dia)} series={[{nome:"Acerto",valores:d.serie.map(x=>x.acerto),linha:true}]}/></Cartao>
       <Cartao titulo="Próximas duas semanas" texto="O que já está agendado. Novas respostas mudam esta previsão.">
-        <Grafico rotulo="Revisões planejadas" teto={teto} datas={frente} series={[{nome:"Planejadas",valores:frente.map(k=>plano.get(k)?.ids.length??0)}]}/></Cartao>
+        <Grafico inicial={0} rotulo="Revisões planejadas" teto={teto} datas={frente} series={[{nome:"Planejadas",valores:frente.map(k=>plano.get(k)?.ids.length??0)}]}/></Cartao>
       <Cartao titulo="Acerto depois de uma pausa" texto="Pelo tempo desde a resposta anterior. Menos de um dia é reaprendizado, ainda não é memória longa.">
         <Barras linhas={d.retencao.map(f=>({nome:f.nome,valor:f.acerto===null?"–":f.acerto+"%",parte:f.acerto??0,nota:f.n+(f.n===1?" resposta":" respostas")+(f.n>0&&f.n<10?", ainda poucas":"")}))}/></Cartao>
       <Cartao titulo="Há quanto tempo venceram" texto="Pela data original da revisão, antes de o ritmo distribuir.">

@@ -112,7 +112,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
         <Indicador rotulo="Hoje" valor={semDias?"—":`${p.usadas}/${cargaHoje}`} nota={semDias?"sem meta":folgaHoje?"folga":metaFeita||!treino.length?"em dia":`faltam ${treino.length}`}/>
         <Indicador rotulo="Sequência" valor={String(sequencia.atual)} nota={`${sequencia.atual===1?"dia":"dias"} · recorde ${sequencia.recorde}`}/>
         <Indicador rotulo="Seu ritmo" valor={prev.ritmo!==null?String(Math.round(prev.ritmo)):"—"} nota={`novas por dia · o plano pede ${prev.precisa}`} tom={prev.ritmo!==null && prev.ritmo<prev.precisa*.85?"aviso":undefined}/>
-        <Indicador rotulo="Banco visto" valor={pctPlano+"%"} nota={`${feitasPlano} de ${p.total}`}/>
+        <Indicador rotulo="Banco visto" valor={pctPlano+"%"} nota={plural(feitasPlano,"questão vista","questões vistas")}/>
         <Indicador rotulo="Acerto" valor={media!==null?media+"%":"—"} nota="média dos temas"/>
         <Indicador rotulo="Erros a refazer" valor={String(erros.pendentes.length)} nota={erros.resolvidos?`${erros.resolvidos} já resolvidos`:"última resposta errada"} tom={erros.pendentes.length>30?"aviso":undefined}/>
       </dl>
@@ -207,7 +207,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
       <section className={"cg-caixa "+(semDias?"cg-col-6":"cg-col-4")} aria-label="Previsão no seu ritmo">
         <p className="cg-rotulo">Previsão no seu ritmo</p>
         <Previsao p={p} plano={plano} prev={prev} naRetaFinal={naRetaFinal} semDias={semDias}/>
-        {p.ate!==null && p.ate>0 && p.pendentes>0 && <p className="cg-nota"><strong>Até a prova</strong> · cabem {p.pendentes-p.fora} das {p.pendentes} novas{p.fora>0?` · ${p.fora} ficam de fora`:""}</p>}
+        {p.ate!==null && p.ate>0 && p.pendentes>0 && <p className="cg-nota"><strong>Até a prova</strong> · {p.fora>0?<>cabem {Math.round(100*(p.pendentes-p.fora)/p.pendentes)}% das questões novas no seu ritmo</>:"cabem todas as questões novas que faltam"}</p>}
       </section>
 
       {/* 5. Os gráficos */}
@@ -236,7 +236,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
         </section>
       </div>
       <section className="cg-caixa cg-col-6" aria-labelledby="cg-g-falta">
-        <h2 className="cg-caixa__titulo" id="cg-g-falta">O que ainda vem, por tema <small>{p.pendentes-p.fora>0?`${p.pendentes-p.fora} questões novas agendadas · cerca de ${tempo(minutosDe(p.pendentes-p.fora))} de estudo`:"questões novas agendadas"}</small></h2>
+        <h2 className="cg-caixa__titulo" id="cg-g-falta">O que ainda vem, por tema <small>{p.pendentes-p.fora>0?"a parte de cada tema nas questões novas do plano":"questões novas agendadas"}</small></h2>
         <FaltaPorTema p={p}/>
       </section>
 
@@ -250,7 +250,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
             <span role="cell" className="cg-tabela__barra">{a.acerto!==null?<>
               <span className="cg-trilho" aria-hidden="true"><i style={{width:a.acerto+"%"}}/>{media!==null && <u style={{left:media+"%"}}/>}</span>
               <b>{a.acerto}%</b><small>{a.diferenca?`${a.diferenca>0?"+":""}${a.diferenca} pts`:"na média"}</small></>:<small>menos de 3 respostas</small>}</span>
-            <span role="cell" className="cg-tabela__vistas"><b>{a.cobertura}%</b><small>{a.vistas} de {a.total}</small></span>
+            <span role="cell" className="cg-tabela__vistas"><b>{a.cobertura}%</b><small>{plural(a.vistas,"vista","vistas")}</small></span>
             <span role="cell"><button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,a.nome),"treino")} aria-label={`Treinar 15 questões de ${a.nome}`}>treinar 15</button></span>
           </div>)}
           <p className="cg-nota">O acerto usa a última resposta de cada questão do TEP. O traço em cada barra é a sua média. "Melhorar" são os temas 5 pontos ou mais abaixo dela. O cronograma já reforça esses temas sozinho.</p>
@@ -260,7 +260,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
         <section className="cg-caixa" aria-labelledby="cg-risco-titulo">
           <h2 className="cg-caixa__titulo" id="cg-risco-titulo">Assuntos em risco <small>com 3 respostas ou mais e menos de 65% de acerto</small></h2>
           {riscos.length?<ul className="cg-riscos">{riscos.slice(0,6).map(r=><li key={r.tema+r.assunto}>
-            <span><strong>{r.assunto}</strong><small>{r.tema} · {r.vistas} respondidas de {r.total}</small></span>
+            <span><strong>{r.assunto}</strong><small>{r.tema} · {r.vistas} respondidas</small></span>
             <b className="cg-riscos__pct">{r.acerto}%</b>
             <button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,r.tema,15,r.assunto),"treino")} aria-label={`Treinar ${r.assunto}`}>treinar</button>
           </li>)}</ul>:<p className="cg-nota">Nenhum assunto abaixo de 65% com pelo menos 3 respostas. Continue.</p>}
@@ -323,7 +323,7 @@ function Previsao({p,plano,prev,naRetaFinal,semDias}:{p:Roteiro;plano:Plano;prev
   const ritmo=String(prev.ritmo).replace(".",",");
   return <>
     <p className={"cg-previsao"+(atrasa?" cg-previsao--aviso":"")}><b>{curta(prev.termina)}</b><span>{prev.folga===null?"é quando as questões novas acabam":atrasa?`${-prev.folga} dias depois do prazo das novas (${curta(prev.limite!)})`:`${prev.folga} dias antes do prazo das novas (${curta(prev.limite!)})`}</span></p>
-    <p className="cg-nota">É quando o banco acaba se você mantiver <b>{ritmo} questões novas por dia de estudo</b>, a média dos últimos 7 dias. {atrasa?<>Para fechar no prazo, o plano pede <b>{prev.precisa} por dia</b>{p.fora>0?"; o que não cabe no seu tempo diário fica de fora":""}.</>:prev.folga!==null?<>O plano pede {prev.precisa} por dia: você está com folga.</>:null} Faltam <b>{p.pendentes}</b> questões novas.</p>
+    <p className="cg-nota">É quando o banco acaba se você mantiver <b>{ritmo} questões novas por dia de estudo</b>, a média dos últimos 7 dias. {atrasa?<>Para fechar no prazo, o plano pede <b>{prev.precisa} por dia</b>{p.fora>0?"; o que não cabe no seu tempo diário fica de fora":""}.</>:prev.folga!==null?<>O plano pede {prev.precisa} por dia: você está com folga.</>:null}</p>
     {atrasa && <details className="cg-linha--sep">
       <summary>Como recuperar o atraso</summary>
       <ul className="cg-extras">

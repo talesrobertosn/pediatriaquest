@@ -133,13 +133,13 @@ export function MaisCobrados({questoes}:{questoes:Questao[]|null}){
     <div className="ini-cobrados__cabeca">
       <Objeto id="desempenho"/>
       <div><h3 id="ini-cobrados-titulo">O que o TEP mais cobra</h3>
-        <p>{dados?<>Contagem das objetivas do TEP já classificadas, em {dados.edicoes} edições.</>:"Contando as questões classificadas…"}</p></div>
+        <p>{dados?<>Os temas mais frequentes nas objetivas do TEP, em {dados.edicoes} edições.</>:"Contando as questões classificadas…"}</p></div>
     </div>
     <ol aria-busy={!dados}>
       {dados?topo.map((t,i)=><li key={t.nome}>
         <span className="ini-cobrados__posicao" aria-hidden="true">{i+1}</span>
         <span className="ini-cobrados__nome">{t.nome}</span>
-        <span className="ini-cobrados__conta">{t.questoes} questões · {t.edicoes} edições</span>
+        <span className="ini-cobrados__conta">em {t.edicoes} de {dados.edicoes} edições</span>
         <span className="ini-barra" aria-hidden="true"><span style={{width:Math.round(t.questoes/maior*100)+"%"}}/></span>
       </li>):Array.from({length:6},(_,i)=><li key={i} className="ini-cobrados__vazio" aria-hidden="true"/>)}
     </ol>
@@ -170,14 +170,12 @@ export function CartaoCronograma(){
 
 const RITMOS=[5,10,20,30];
 /** A conta até a prova: ritmo por dia vezes os dias até a data que a pessoa informar. Nenhuma data é presumida. */
-export function AteAProva({provas}:{provas:Prova[]|null}){
+export function AteAProva(){
   const hoje=chaveDoDia();
   const [ritmo,escolher]=useState(10);
   const [data,definir]=useState(()=>{const salva=lerPlano().dataProva;return salva>hoje?salva:""});
   const dias=data?Math.round((Date.parse(data)-Date.parse(hoje))/86400000):null;
-  const banco=provas?.filter(p=>p.tipo==="objetiva"&&p.id.startsWith("tep-")&&p.ano<=2019).reduce((s,p)=>s+p.corrigidas,0)??null;
   const total=dias!==null&&dias>0?dias*ritmo:null;
-  const voltas=banco?Math.ceil(banco/ritmo):null;
   return <section className="ini-conta" aria-labelledby="ini-conta-titulo">
     <div className="ini-conta__texto">
       <p className="ini-selo">Seu tempo rende mais aqui</p>
@@ -196,7 +194,6 @@ export function AteAProva({provas}:{provas:Prova[]|null}){
         {total!==null?<><strong>{total.toLocaleString("pt-BR")}</strong> <span>questões em {dias} {dias===1?"dia":"dias"}, nesse ritmo.</span></>:
           <span>Escolha a data da sua prova para ver a conta.</span>}
       </p>
-      {banco&&voltas?<p className="ini-nota">A {ritmo} por dia, dá para passar por todas as objetivas do TEP com gabarito da banca em {voltas} dias.</p>:null}
       <a className="botao principal" href="#/cronograma">Montar meu cronograma <ArrowRight size={18} aria-hidden="true"/></a>
     </div>
   </section>;

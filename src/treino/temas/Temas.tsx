@@ -47,13 +47,13 @@ function SeloTendencia({t}:{t:Assunto["tendencia"]}) {
     {t==="alta"?<TrendingUp size={12} aria-hidden="true"/>:<TrendingDown size={12} aria-hidden="true"/>}{t==="alta"?"em alta":"em queda"}</span>;
 }
 
-/** Quantas questões do assunto já têm comentário publicado. */
-const comentadas=(m:Marca)=>m.comentadas===m.total?"todas comentadas":m.comentadas?num(m.comentadas)+(m.comentadas===1?" comentada":" comentadas"):"comentários em preparo";
+/** Se as questões do assunto já têm comentário publicado. O tamanho do acervo não aparece em lugar nenhum. */
+const comentadas=(m:Marca)=>m.comentadas===m.total?"todas comentadas":m.comentadas?"parte já comentada":"comentários em preparo";
 
 /** O que a pessoa já fez no assunto, em uma frase curta. */
 function progresso(m:Marca):string {
   if(!m.feitas) return "ainda não visto";
-  const base=m.feitas===m.total?"você fez todas":"você fez "+num(m.feitas)+" de "+num(m.total);
+  const base=m.feitas===m.total?"você fez todas":"você já fez "+num(m.feitas);
   return m.acerto===null?base:base+", "+m.acerto+"% de acerto";
 }
 
@@ -78,20 +78,20 @@ function AoLongoDasEdicoes({area}:{area:Area}) {
         {tabela?<ChartNoAxesColumn size={15}/>:<Table2 size={15}/>}{tabela?"Ver gráfico":"Ver tabela"}</button>
     </div>
     {tabela?<div className="tq-rolagem"><table className="tq-tabela">
-      <caption className="tq-leitor">Questões de {area.nome} por edição do TEP</caption>
-      <thead><tr><th scope="col">Edição</th><th scope="col">Da área</th><th scope="col">Contadas</th><th scope="col">Parte</th></tr></thead>
-      <tbody>{pontos.map(x=><tr key={x.ano}><th scope="row">TEP {x.ano}</th><td>{x.n}</td><td>{x.total}</td><td>{um(x.pct)}%</td></tr>)}</tbody>
+      <caption className="tq-leitor">Parte de {area.nome} em cada edição do TEP</caption>
+      <thead><tr><th scope="col">Edição</th><th scope="col">Parte</th></tr></thead>
+      <tbody>{pontos.map(x=><tr key={x.ano}><th scope="row">TEP {x.ano}</th><td>{um(x.pct)}%</td></tr>)}</tbody>
     </table></div>:<>
       <div className="tq-colunas" style={{gridTemplateColumns:"repeat("+pontos.length+",minmax(0,1fr))"}} onMouseLeave={()=>focar(null)}>
         <span className="tq-colunas__teto" aria-hidden="true">{teto}%</span>
         {pontos.map((x,i)=><button type="button" key={x.ano} className="tq-coluna" aria-pressed={foco===i}
-          aria-label={"TEP "+x.ano+": "+questoes(x.n)+" de "+x.total+", "+um(x.pct)+"%"}
+          aria-label={"TEP "+x.ano+": "+um(x.pct)+"% da prova"}
           onMouseEnter={()=>focar(i)} onFocus={()=>focar(i)} onBlur={()=>focar(null)} onClick={()=>focar(i)}>
           <span style={{height:(x.pct/teto*100)+"%"}}/></button>)}
       </div>
       <div className="tq-colunas__eixo" aria-hidden="true"><span>{pontos[0].ano}</span><span>{pontos[metade].ano}</span><span>{pontos[pontos.length-1].ano}</span></div>
       <p className="tq-serie__leitura" role="status">{p
-        ?<><b>TEP {p.ano}</b> · {questoes(p.n)} de {p.total} contadas ({um(p.pct)}%)</>
+        ?<><b>TEP {p.ano}</b> · {um(p.pct)}% das questões</>
         :<>Primeira metade das edições: {um(antes)}%. Segunda metade: {um(depois)}%. Toque numa coluna para ver a edição.</>}</p>
     </>}
   </div>;
@@ -123,8 +123,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const fezAlgo=useMemo(()=>ranking.assuntos.some(a=>marcas.get(a.chave)!.feitas>0),[ranking,marcas]);
 
   const semTemas=edicoes.filter(e=>!e.contadas.length).sort((a,b)=>a.ano-b.ano);
-  const questoesSemTemas=semTemas.reduce((s,e)=>s+e.itens.length,0);
-  const avisoRecentes=semTemas.length>0&&<>As edições de {listar(semTemas.map(e=>e.ano))} ({questoes(questoesSemTemas)}) ainda não têm nenhuma questão com tema e ficam fora de qualquer período.</>;
+  const avisoRecentes=semTemas.length>0&&<>As edições de {listar(semTemas.map(e=>e.ano))} ainda não têm questões com tema e ficam fora de qualquer período.</>;
 
   if(!ranking.base) return <section className="tq"><div className="tq-vazio">
     <img className="tq-vazio__arte" src={escuro?vazioNoite:vazioDia} alt="" width={200} height={150} decoding="async" draggable={false}/>
@@ -170,6 +169,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <span>Treinar<span className="tq-acao__mais">{curto?"":" este tema"}</span></span><ArrowRight size={14} aria-hidden="true"/></button>
     </span>;
   }
+  const parte=(a:Assunto)=>num(a.pct)+"% das questões";
   const presenca=(a:Assunto)=>umaEdicao?"":" · "+a.presenca+" de "+edicoesTexto(ranking.edicoes.length)+" · última em "+a.ultimoAno;
   function linha(a:Assunto) {
     const m=marcas.get(a.chave)!;
@@ -178,7 +178,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       <span className="tq-foco__marca" aria-hidden="true">{feito?<Check size={14}/>:null}</span>
       <span className="tq-foco__nome">
         <strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
-        <span className="tq-meta">{questoes(a.n)} · {comentadas(m)}{presenca(a)}
+        <span className="tq-meta">{parte(a)} · {comentadas(m)}{presenca(a)}
           {fezAlgo&&<> · <span className={feito?"tq-foco__feito":"tq-foco__novo"}>{progresso(m)}</span></>}</span>
       </span>
       {acoes(a,false)}
@@ -195,7 +195,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const nomeMin=area.nome.toLocaleLowerCase("pt-BR");
   const fraseArea=!fezAlgo?"Os "+maximos.length+" assuntos de prioridade máxima são um bom ponto de partida em "+nomeMin+"."
     :!mArea.feitas?"Você ainda não respondeu questões de "+nomeMin+"."
-    :"Você fez "+num(mArea.feitas)+" de "+questoes(mArea.total)+" de "+nomeMin+(mArea.acerto===null?"":", com "+mArea.acerto+"% de acerto")+
+    :"Você fez "+questoes(mArea.feitas)+" de "+nomeMin+(mArea.acerto===null?"":", com "+mArea.acerto+"% de acerto")+
       ". Dos "+maximos.length+" assuntos de prioridade máxima, já treinou "+maximosTreinados+".";
 
   const sugeridos=[...assuntos].sort((a,b)=>fezAlgo?prioridade(b,marcas.get(b.chave)!)-prioridade(a,marcas.get(a.chave)!):b.n-a.n).slice(0,3);
@@ -208,10 +208,9 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
     <section className="tq-heroi" aria-labelledby="tq-titulo">
       <div className="tq-heroi__texto">
         <p className="tq-selo">Temas que mais caem · TEP</p>
-        <h2 id="tq-titulo">Estude primeiro o que o TEP mais cobrou</h2>
+        <h1 id="tq-titulo">Estude primeiro o que o TEP mais cobrou</h1>
         <p className="tq-heroi__lead">O que as provas objetivas cobraram, área por área e assunto por assunto.</p>
-        <p>Contamos uma por uma as <b>{num(ranking.base)}</b> questões objetivas de {edicoesTexto(ranking.edicoes.length)} do TEP ({anos}) que
-          já têm tema no acervo: {nAreas13} áreas{outras>0?" e um grupo de outros temas":""}, {num(assuntos.length)} assuntos.</p>
+        <p>Contamos uma por uma as questões objetivas de <b>{edicoesTexto(ranking.edicoes.length)}</b> do TEP ({anos}): {nAreas13} áreas{outras>0?" e um grupo de outros temas":""}, {num(assuntos.length)} assuntos.</p>
         {fezAlgo&&<p className="tq-heroi__pessoal"><Target size={16} aria-hidden="true"/>
           {topTreinados?"Você já treinou "+(topTreinados===top.length?"todos os":topTreinados+" dos")+" "+top.length+" assuntos que mais caíram."
             :"Que tal começar pelo primeiro dos "+top.length+" assuntos que mais caíram?"}</p>}
@@ -237,10 +236,9 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       </div>
       <label className="tq-comentadas"><input type="checkbox" checked={soComentadas} disabled={!totalComentadas&&!soComentadas}
         onChange={e=>{limitar(e.target.checked);gravar(CHAVE_COMENTADAS,e.target.checked)}}/>
-        <span>Treinar só questões com comentário<small>{totalComentadas?questoes(totalComentadas)+" neste período. A contagem dos temas não muda.":"Ainda não há questões comentadas neste período."}</small></span></label>
+        <span>Treinar só questões com comentário<small>{totalComentadas?"O ranking dos temas não muda.":"Ainda não há questões comentadas neste período."}</small></span></label>
       <p className="tq-conta" role="status"><Info size={16} aria-hidden="true"/><span>
-        <b>Entram na conta {num(ranking.base)} de {num(ranking.objetivas)} objetivas</b> {umaEdicao?"do TEP "+anoMin:"das "+ranking.edicoes.length+" edições de "+anos}
-        {ranking.semClassificacao>0?<>; {questoes(ranking.semClassificacao)} {umaEdicao?"desta edição":"dessas edições"} ainda {ranking.semClassificacao===1?"está":"estão"} sem tema</>:null}. {avisoRecentes} Frequência
+        <b>{umaEdicao?"Só o TEP "+anoMin:"As "+ranking.edicoes.length+" edições de "+anos}</b>, contando as objetivas que já têm tema. {avisoRecentes} Frequência
         passada não garante a prova seguinte.</span></p>
     </section>
 
@@ -254,7 +252,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           const m=marcas.get(a.chave)!;
           return <li key={a.chave} style={corDe(a.area)}>
             <strong>{a.nome}</strong>
-            <span className="tq-meta">{a.area} · {questoes(a.n)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span>
+            <span className="tq-meta">{a.area} · {parte(a)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span>
             {acoes(a,true)}
           </li>;
         })}
@@ -271,17 +269,17 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       <div className="tq-grafico">
         <header className="tq-cabeca"><span className="tq-numero" aria-hidden="true">1</span><div>
           <h2 id="tq-areas-titulo">Ranking das áreas</h2>
-          <p>Quanto cada área ocupa das {num(ranking.base)} questões contadas. Toque numa área para ver os assuntos dela.</p>
+          <p>Quanto cada área ocupa das questões contadas. Toque numa área para ver os assuntos dela.</p>
         </div></header>
         <button type="button" className="tq-alternar" aria-pressed={tabela} onClick={()=>alternarTabela(!tabela)}>
           {tabela?<ChartNoAxesColumn size={15}/>:<Table2 size={15}/>}{tabela?"Ver como gráfico":"Ver como tabela"}</button>
         {tabela?<table className="tq-tabela">
           <caption className="tq-leitor">Questões por área, da que mais caiu para a que menos caiu</caption>
-          <thead><tr><th scope="col">Lugar</th><th scope="col">Área</th><th scope="col">Questões</th><th scope="col">Parte</th></tr></thead>
+          <thead><tr><th scope="col">Lugar</th><th scope="col">Área</th><th scope="col">Assuntos</th><th scope="col">Parte</th></tr></thead>
           <tbody>{areas.map((a,i)=><tr key={a.nome} aria-current={a===area?"true":undefined}>
             <td>{i+1}º</td>
             <th scope="row"><button type="button" className="tq-tabela__area" onClick={()=>escolher(a.nome)}><EmblemaArea area={a.nome}/>{a.nome}</button></th>
-            <td>{num(a.n)}</td><td>{num(a.pct)}%</td>
+            <td>{a.assuntos.length}</td><td>{num(a.pct)}%</td>
           </tr>)}</tbody>
         </table>:<ol className="tq-barras">{areas.map((a,i)=>{
           const atual=a===area;
@@ -289,7 +287,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
             aria-pressed={atual} aria-controls="tq-detalhe" onClick={()=>escolher(a.nome)}>
             <span className="tq-barra__lugar">{i+1}º</span>
             <EmblemaArea area={a.nome}/>
-            <span className="tq-barra__nome"><strong>{a.nome}</strong><span className="tq-meta">{questoes(a.n)}</span></span>
+            <span className="tq-barra__nome"><strong>{a.nome}</strong><span className="tq-meta">{a.assuntos.length} {a.assuntos.length===1?"assunto":"assuntos"}</span></span>
             <span className="tq-barra__trilho" aria-hidden="true"><span className="tq-barra__marca" style={{width:(a.pct/maxPct*100)+"%"}}/></span>
             <span className="tq-barra__pct">{num(a.pct)}%</span>
           </button></li>;
@@ -300,7 +298,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <header className="tq-cabeca"><span className="tq-numero" aria-hidden="true">2</span><div>
           <p className="tq-detalhe__sobre">{lugarArea}º lugar · {num(area.pct)}% das questões contadas</p>
           <h2 id="tq-detalhe-titulo">{area.nome}</h2>
-          <p>{questoes(area.n)} · {area.assuntos.length} {area.assuntos.length===1?"assunto":"assuntos"}</p>
+          <p>{area.assuntos.length} {area.assuntos.length===1?"assunto":"assuntos"}</p>
         </div><EmblemaArea area={area.nome}/></header>
         <p className="tq-detalhe__pessoal">{fraseArea}</p>
         <AoLongoDasEdicoes key={area.nome+periodo} area={area}/>
@@ -333,7 +331,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           <span className="tq-top__posicao">{lugarGeral.get(a.chave)}</span>
           <span className="tq-top__nome"><strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
             <span className="tq-meta">{feito&&<span className="tq-top__visto" aria-hidden="true"><Check size={13}/></span>}
-              <span className="tq-ponto" aria-hidden="true"/>{a.area} · {questoes(a.n)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span></span>
+              <span className="tq-ponto" aria-hidden="true"/>{a.area} · {parte(a)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span></span>
           {acoes(a,true)}
         </li>;
       })}</ol>
@@ -355,10 +353,10 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       <h2 id="tq-perguntas-titulo">Perguntas rápidas</h2>
       <dl>
         <div><dt>De onde vêm os números?</dt>
-          <dd>Das provas objetivas do TEP que estão no acervo. Cada questão com área e assunto conta uma vez. O número ao lado de cada assunto
-            é quantas questões dele há no período escolhido; a porcentagem da área é a parte dela nesse total. As discursivas e as provas de outras instituições não entram.</dd></div>
+          <dd>Das provas objetivas do TEP que estão no acervo. Cada questão com área e assunto conta uma vez. A porcentagem ao lado da área e do
+            assunto é a parte deles nas questões do período escolhido. As discursivas e as provas de outras instituições não entram.</dd></div>
         <div><dt>O que fica de fora?</dt>
-          <dd>{ranking.semClassificacao>0?<>Neste período, {questoes(ranking.semClassificacao)} ainda sem tema. </>:null}{avisoRecentes||"Todas as edições do acervo já têm questões com tema."} A
+          <dd>{ranking.semClassificacao>0?<>Neste período, algumas questões ainda estão sem tema. </>:null}{avisoRecentes||"Todas as edições do acervo já têm questões com tema."} A
             classificação está em andamento e alguns assuntos ainda aparecem com dois nomes parecidos, o que divide a contagem deles.</dd></div>
         <div><dt>Isso garante o que vai cair?</dt>
           <dd>Não. O ranking mostra o que mais caiu nas provas passadas e serve para decidir por onde começar; não é previsão nem chance de cair.

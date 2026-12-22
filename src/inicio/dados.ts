@@ -150,6 +150,7 @@ export function resumoDoAluno(questoes:Questao[],dados:Dados,agora:number){
   const porId=new Map(questoes.map(q=>[q.id,q]));
   const revisarHoje=[...idsRevisaoHoje(r,plano,agora)].filter(id=>porId.has(id));
   const hoje=chaveDoDia(agora);
+  const diaria=escolherQuestaoDoDia(questoes,hoje);
 
   // Sete dias corridos: quantas respostas e quantos acertos em cada um.
   const semana=Array.from({length:7},(_,i)=>({chave:somarDias(hoje,i-6),hoje:i===6,total:0,corrigidas:0,acertos:0}));
@@ -209,7 +210,7 @@ export function resumoDoAluno(questoes:Questao[],dados:Dados,agora:number){
     trilha,listaTemas,fragil,sessoes,respondidas,
     dominadas:Object.values(r).filter(x=>dominada(x)).length,
     primeira:dados.historico.find(t=>t.data>0)?.data??null,
-    diaria:escolherQuestaoDoDia(questoes,hoje),
+    diaria,diariaFeita:diaria?dados.historico.filter(t=>t.id===diaria.id&&chaveDoDia(t.data)===hoje).at(-1):undefined,
   };
 }
 export type Resumo=ReturnType<typeof resumoDoAluno>;

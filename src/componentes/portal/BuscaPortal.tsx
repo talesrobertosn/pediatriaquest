@@ -1,6 +1,10 @@
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { ferramentas } from "../../../nucleo/catalogo";
+import type { Ligacoes } from "../../biblioteca/dados";
+import type { ItemIndice } from "../../flashcards/tipos";
+import { linkTreinar } from "../../treino/filtros/consulta";
+import { acharAssuntos, questaoPeloEndereco } from "./buscaQuestoes";
 import { IconeMenu } from "./IconeMenu";
 import { href, type IconeMenu as Nome, type Pagina } from "./rotas";
 
@@ -8,10 +12,13 @@ import { href, type IconeMenu as Nome, type Pagina } from "./rotas";
  * A busca do menu: uma caixa só, a primeira coisa do portal. Acha, em grupos:
  * - Ferramentas: as páginas do site (nome, frase e palavras de quem procura);
  * - Calculadoras: cada calculadora, pelo nome e pela descrição;
- * - Resumos: o resumo e a PARTE dele (os títulos internos), sobre a biblioteca, que só desce no primeiro foco.
+ * - Questões: uma questão pelo endereço ("tep 2019 12"), os assuntos, que abrem o Treinar já filtrado, e sempre, por
+ *   último, a busca da palavra nos enunciados e nas alternativas;
+ * - Resumos: o resumo e a PARTE dele (os títulos internos), sobre a biblioteca, que só desce no primeiro foco;
+ * - Flashcards: o baralho do assunto.
  * Campo vazio mostra os acessos recentes desta visita. Sem acento, palavra por palavra. Nada de resultado inventado.
  */
-type GrupoBusca = "Recentes" | "Ferramentas" | "Calculadoras" | "Resumos";
+type GrupoBusca = "Recentes" | "Ferramentas" | "Assuntos" | "Calculadoras" | "Resumos" | "Flashcards" | "Questões";
 interface Resultado { chave: string; grupo: GrupoBusca; titulo: ReactNode; texto?: ReactNode; destino: string; icone: Nome }
 interface Livro { id: string; titulo: string; area: string; partes: string[] }
 
@@ -69,6 +76,8 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   const [focado, definirFocado] = useState(false);
   const [ativo, definirAtivo] = useState(0);
   const [livros, definirLivros] = useState<Livro[]>([]);
+  const [ligacoes, definirLigacoes] = useState<Ligacoes | null>(null);
+  const [baralhos, definirBaralhos] = useState<ItemIndice[]>([]);
   const [estado, definirEstado] = useState<"parado" | "carregando" | "pronto" | "erro">("parado");
   const [recentes] = useState(lerRecentes);
 
@@ -79,11 +88,16 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   const carregar = () => {
     if (estado !== "parado") return;
     definirEstado("carregando");
+    // Assuntos e baralhos: sem eles a busca continua com o resto.
+    import("../../biblioteca/dados").then((m) => m.carregarLigacoes()).then(definirLigacoes).catch(() => {});
+    import("../../flashcards/baralhos").then((m) => m.carregarIndice()).then(definirBaralhos).catch(() => {});
     carregarLivros().then((l) => { definirLivros(l); definirEstado("pronto"); }).catch(() => definirEstado("erro"));
   };
 
   const prontas = useMemo(() => [...paginas, ...calculadoras].map((p) => ({ p, nome: normalizar(p.rotulo), w: palavras(`${p.rotulo} ${p.texto} ${p.chaves ?? ""}`) })), [paginas]);
   const livrosProntos = useMemo(() => livros.map((l) => ({ l, w: palavras(l.titulo + " " + l.area), partes: l.partes.map((t) => ({ t, w: palavras(t) })) })), [livros]);
+
+  const assuntos = useMemo(() => ligacoes ? [...new Map([...ligacoes.classe].filter(([id]) => id.startsWith("tep-")).map(([, c]) => c).filter((c) => c.subtema && !/^(Sem subtema|Prova de )/.test(c.subtema)).map((c) => [c.tema + "/" + c.subtema, c])).values()].map((c) => ({ ...c, w: palavras(c.subtema) })) : [], [ligacoes]);
 
   const termos = useMemo(() => palavras(qAdiada), [qAdiada]);
   const resultados = useMemo<Resultado[]>(() => {
@@ -106,7 +120,13 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
         saida.push({ chave: grupo + p.destino + p.rotulo, grupo, titulo: <Realce texto={p.rotulo} termos={termos} />, texto: p.texto, destino: p.destino, icone: p.icone });
       }
     };
+    const direta = ligacoes && questaoPeloEndereco(qAdiada, (id) => ligacoes.classe.has(id));
+    if (direta) saida.push({ chave: "q" + direta, grupo: "Questões", icone: "treinar", destino: "/questao/" + encodeURIComponent(direta), titulo: "Abrir esta questão", texto: ligacoes.classe.get(direta)!.subtema });
     juntar("Ferramentas", 4, false);
+    for (const a of acharAssuntos(assuntos, termos)) saida.push({
+      chave: "a" + a.tema + a.subtema, grupo: "Assuntos", icone: "menu-1", texto: "Treinar · " + a.tema,
+      titulo: <Realce texto={a.subtema} termos={termos} />, destino: linkTreinar({ temas: [a.tema + "/" + a.subtema] }).slice(1),
+    });
     juntar("Calculadoras", 4, true);
     let n = 0;
     for (const { l, w, partes } of livrosProntos) {
@@ -121,8 +141,14 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
         texto: parte ? <>Parte: <Realce texto={parte.t} termos={termos} /> · {l.area}</> : l.area,
       });
     }
+    for (const b of acharAssuntos(baralhos.map((x) => ({ ...x, w: palavras(x.subtema) })), termos, 2)) saida.push({
+      chave: "f" + b.caminho, grupo: "Flashcards", icone: "menu-3", texto: "Baralho · " + b.area,
+      titulo: <Realce texto={b.subtema} termos={termos} />, destino: "/flashcards/estudar/" + b.caminho,
+    });
+    saida.push({ chave: "nas-questoes", grupo: "Questões", icone: "treinar", destino: linkTreinar({ busca: qAdiada.trim() }).slice(1),
+      titulo: <>Buscar “{qAdiada.trim()}” nas questões</>, texto: "Enunciados e alternativas" });
     return saida;
-  }, [termos, prontas, livrosProntos, recentes]);
+  }, [termos, qAdiada, prontas, livrosProntos, recentes, ligacoes, assuntos, baralhos]);
 
   useEffect(() => { definirAtivo(0); }, [qAdiada]);
   useEffect(() => { lista.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }); }, [ativo]);
@@ -146,7 +172,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
         <Search size={20} aria-hidden="true" />
         <span className="so-leitor">Buscar no site</span>
         <input ref={campo} id={`${id}-q`} type="search" value={q} autoComplete="off" spellCheck={false} enterKeyHint="search"
-          placeholder="Buscar página, resumo ou calculadora (vacinas, Apgar…)"
+          placeholder="Buscar assunto, resumo ou calculadora (asma, Apgar…)"
           onFocus={() => { definirFocado(true); carregar(); }} onBlur={() => window.setTimeout(() => definirFocado(false), 150)}
           onChange={(e) => { carregar(); definirQ(e.target.value); }} onKeyDown={teclas}
           role="combobox" aria-expanded={mostrar} aria-controls={`${id}-lista`} aria-autocomplete="list"

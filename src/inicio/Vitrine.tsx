@@ -44,7 +44,7 @@ export default function Vitrine({questoes,provas}:{questoes:Questao[]|null;prova
     <section className="ini-nivel" aria-labelledby="ini-plano-titulo">
       <Cabeca id="ini-plano-titulo" titulo="Um plano até a prova"/>
       <CartaoCronograma/>
-      <AteAProva provas={provas}/>
+      <AteAProva/>
     </section>
 
     <section className="ini-nivel ini-convite" aria-labelledby="ini-convite-titulo">

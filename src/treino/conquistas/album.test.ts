@@ -33,7 +33,7 @@ describe("Armário de emblemas",()=>{
   });
   it("repetir a mesma questão não conclui a área",()=>{
     const a=calcular(dados([t("p:1"),t("p:1",true,agora-500)]),[q(1,"Neonatologia"),q(2,"Neonatologia")],[],agora);
-    expect(a.emblemas.find(e=>e.id===8)).toMatchObject({valor:1,meta:2,ganhou:false});
+    expect(a.emblemas.find(e=>e.id===8)).toMatchObject({valor:50,meta:100,ganhou:false});
   });
 });
 

@@ -152,6 +152,6 @@ export function Inicio(){
       <div className="palco"><Quarto/></div>
       {legenda}
     </section>
-    <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} provas={provas} erro={erro}/></Suspense>
+    <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>
   </div>;
 }

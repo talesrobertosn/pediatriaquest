@@ -30,7 +30,7 @@
   background: linear-gradient(135deg, var(--ped-marca-veu), var(--ped-cartao-2) 78%);
 }
 .tq .tq-selo { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ped-marca-forte); }
-.tq .tq-heroi h2 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.05; max-width: 17ch; margin-top: 6px; }
+.tq .tq-heroi h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.05; max-width: 17ch; margin-top: 6px; }
 .tq .tq-heroi__texto > p:not(.tq-selo) { margin-top: 10px; color: var(--ped-texto-2); max-width: 54ch; }
 .tq .tq-heroi__texto > p.tq-heroi__lead { color: var(--ped-texto); font-size: clamp(17px, 2vw, 19px); font-weight: 650; }
 .tq .tq-heroi__texto b { color: var(--ped-texto); }
