@@ -1,0 +1,535 @@
+{
+ "area": "Infectologia",
+ "subtema": "Parasitoses",
+ "cartoes": [
+  {
+   "id": "par-01",
+   "frente": "Qual parasitose intestinal é a mais frequente no Brasil?",
+   "verso": "==Ascaridíase.== [[Tratado, p. 2015]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2015
+   },
+   "questoes": [],
+   "resumo": "parasitoses#o-que-a-prova-cobra"
+  },
+  {
+   "id": "par-02",
+   "frente": "Quantas amostras de fezes o Tratado pede, e com que intervalo?",
+   "verso": "==3 amostras, uma a cada 7 dias.== [[Tratado, p. 2017]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2017
+   },
+   "questoes": [],
+   "resumo": "parasitoses#como-pedir-o-exame"
+  },
+  {
+   "id": "par-03",
+   "frente": "Um parasitológico de fezes negativo afasta parasitose?",
+   "verso": "==Não. O negativo não afasta; o positivo confirma.== [[Tratado, p. 2017]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2017
+   },
+   "questoes": [],
+   "resumo": "parasitoses#como-pedir-o-exame"
+  },
+  {
+   "id": "par-04",
+   "frente": "Método que procura larvas de Strongyloides nas fezes?",
+   "verso": "==BAERMANN-MORAES ou RUGAI.== [[Tratado, p. 2017]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2017
+   },
+   "questoes": [
+    "tep-2000-17"
+   ],
+   "resumo": "parasitoses#como-pedir-o-exame"
+  },
+  {
+   "id": "par-05",
+   "frente": "Método de GRAHAM: o que procura?",
+   "verso": "==Ovos de Enterobius, com fita adesiva perianal.== [[Tratado, p. 2017]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2017
+   },
+   "questoes": [
+    "tep-2018-14"
+   ],
+   "resumo": "parasitoses#como-pedir-o-exame"
+  },
+  {
+   "id": "par-06",
+   "frente": "Qual o exame de maior rendimento para Giardia?",
+   "verso": "==Antígeno nas fezes (ELISA ou imunofluorescência).== [[Guia SBP 2020, p. 6]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 6
+   },
+   "questoes": [
+    "tep-2005-29"
+   ],
+   "resumo": "parasitoses#giardiase-e-amebiase"
+  },
+  {
+   "id": "par-07",
+   "frente": "A giardíase costuma dar eosinofilia?",
+   "verso": "==Não.== [[Guia SBP 2020, p. 20]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 20
+   },
+   "questoes": [],
+   "resumo": "parasitoses#giardiase-e-amebiase"
+  },
+  {
+   "id": "par-08",
+   "frente": "Criança com diarreia gordurosa, gases, distensão e peso parado: qual parasita lembrar?",
+   "verso": "==Giardia.== [[Guia SBP 2020, p. 19]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 19
+   },
+   "questoes": [
+    "tep-2005-29",
+    "tep-2008-11"
+   ],
+   "resumo": "parasitoses#giardiase-e-amebiase"
+  },
+  {
+   "id": "par-09",
+   "frente": "Trofozoítos de Giardia e de Entamoeba histolytica nas fezes diarreicas: qual droga pega as duas, e o que vem depois?",
+   "verso": "==Metronidazol; depois, amebicida de luz por causa da histolytica.== [[Guia SBP 2020, p. 9]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 9
+   },
+   "questoes": [
+    "tep-1998-12"
+   ],
+   "resumo": "parasitoses#giardiase-e-amebiase"
+  },
+  {
+   "id": "par-10",
+   "frente": "Pelo guia da SBP de 2020, portador de cisto de Entamoeba histolytica sem sintomas recebe o quê?",
+   "verso": "==Amebicida de luz (teclosana ou etofamida).== [[Guia SBP 2020, p. 18]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 18
+   },
+   "questoes": [],
+   "resumo": "parasitoses#giardiase-e-amebiase"
+  },
+  {
+   "id": "par-11",
+   "frente": "Quem separa Entamoeba histolytica de Entamoeba dispar?",
+   "verso": "==Antígeno ou biologia molecular; ao microscópio são iguais.== [[Guia SBP 2020, p. 18]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 18
+   },
+   "questoes": [],
+   "resumo": "parasitoses#giardiase-e-amebiase"
+  },
+  {
+   "id": "par-12",
+   "frente": "Droga de escolha na Hymenolepis nana?",
+   "verso": "==Praziquantel.== [[Guia SBP 2020, p. 8]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 8
+   },
+   "questoes": [
+    "tep-2004-43"
+   ],
+   "resumo": "parasitoses#tenias-e-hymenolepis-nana"
+  },
+  {
+   "id": "par-13",
+   "frente": "A Hymenolepis nana precisa de hospedeiro intermediário, segundo o Guia da SBP de 2020?",
+   "verso": "==Não, e permite autoinfestação.== [[Guia SBP 2020, p. 16]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 16
+   },
+   "questoes": [],
+   "resumo": "parasitoses#tenias-e-hymenolepis-nana"
+  },
+  {
+   "id": "par-14",
+   "frente": "Engolir ovos de Taenia solium causa qual doença grave?",
+   "verso": "==Cisticercose, inclusive no sistema nervoso.== [[Guia SBP 2020, p. 15]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 15
+   },
+   "questoes": [],
+   "resumo": "parasitoses#tenias-e-hymenolepis-nana"
+  },
+  {
+   "id": "par-15",
+   "frente": "Primeiros passos na suboclusão por Ascaris sem sofrimento de alça?",
+   "verso": "==Internação, jejum, sonda nasogástrica e óleo mineral.== [[Tratado, p. 2019]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2019
+   },
+   "questoes": [],
+   "resumo": "parasitoses#ascaridiase-e-obstrucao-intestinal"
+  },
+  {
+   "id": "par-16",
+   "frente": "Na suboclusão por Ascaris, quando entra o ascaricida?",
+   "verso": "==Quando começa a eliminação dos vermes.== [[Tratado, p. 2019]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2019
+   },
+   "questoes": [],
+   "resumo": "parasitoses#ascaridiase-e-obstrucao-intestinal"
+  },
+  {
+   "id": "par-17",
+   "frente": "Infiltrado pulmonar passageiro, chiado e eosinofilia: nome do quadro?",
+   "verso": "==Síndrome de LÖFFLER.== [[Guia SBP 2020, p. 10]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 10
+   },
+   "questoes": [
+    "tep-1999-60",
+    "tep-2010-22"
+   ],
+   "resumo": "parasitoses#sindrome-de-loffler"
+  },
+  {
+   "id": "par-18",
+   "frente": "Quais helmintos têm larva que passa pelo pulmão?",
+   "verso": "==Ascaris, ancilostomídeos e Strongyloides.== [[Guia SBP 2020, p. 6]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 6
+   },
+   "questoes": [
+    "tep-2002-21"
+   ],
+   "resumo": "parasitoses#sindrome-de-loffler"
+  },
+  {
+   "id": "par-19",
+   "frente": "Por que o parasitológico costuma ser negativo no LÖFFLER?",
+   "verso": "==Ainda não há verme adulto pondo ovos.== [[Guia SBP 2020, p. 10]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 10
+   },
+   "questoes": [
+    "tep-2002-21"
+   ],
+   "resumo": "parasitoses#sindrome-de-loffler"
+  },
+  {
+   "id": "par-20",
+   "frente": "Segundo o Tratado, qual verminose é a principal causa de anemia ferropriva na infância?",
+   "verso": "==Ancilostomíase.== [[Tratado, p. 2018]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2018
+   },
+   "questoes": [
+    "tep-2012-27"
+   ],
+   "resumo": "parasitoses#ancilostomiase-e-estrongiloidiase"
+  },
+  {
+   "id": "par-21",
+   "frente": "Complicação da ancilostomíase além da anemia, ligada a edema?",
+   "verso": "==Hipoproteinemia.== [[Guia SBP 2020, p. 12]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 12
+   },
+   "questoes": [
+    "tep-2012-27"
+   ],
+   "resumo": "parasitoses#ancilostomiase-e-estrongiloidiase"
+  },
+  {
+   "id": "par-22",
+   "frente": "Qual verme causa hiperinfecção com o uso de corticoide?",
+   "verso": "==Strongyloides stercoralis.== [[Guia SBP 2020, p. 13]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 13
+   },
+   "questoes": [],
+   "resumo": "parasitoses#ancilostomiase-e-estrongiloidiase"
+  },
+  {
+   "id": "par-23",
+   "frente": "Antes de corticoide em dose alta, em quem vem de área de risco, o que fazer contra o Strongyloides (criança com 15 kg ou mais)?",
+   "verso": "==Pesquisar e tratar com ivermectina.== [[Guia SBP 2020, p. 7]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 7
+   },
+   "questoes": [],
+   "resumo": "parasitoses#ancilostomiase-e-estrongiloidiase"
+  },
+  {
+   "id": "par-24",
+   "frente": "Coceira anal à noite em escolar: qual o agente?",
+   "verso": "==Enterobius vermicularis (oxiúro).== [[Guia SBP 2020, p. 14]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 14
+   },
+   "questoes": [
+    "tep-2018-14",
+    "tep-2008-46"
+   ],
+   "resumo": "parasitoses#enterobiase-e-tricuriase"
+  },
+  {
+   "id": "par-25",
+   "frente": "O oxiúro tem ciclo pulmonar?",
+   "verso": "==Não: ovo engolido, eclosão e adultos no intestino grosso.== [[Guia SBP 2020, p. 14]]",
+   "fonte": {
+    "livro": "Guia Prático de Atualização SBP nº 7, Parasitoses intestinais",
+    "edicao": "2020",
+    "capitulo": "Diagnóstico e tratamento",
+    "pagina": 14
+   },
+   "questoes": [
+    "tep-2008-46"
+   ],
+   "resumo": "parasitoses#enterobiase-e-tricuriase"
+  },
+  {
+   "id": "par-26",
+   "frente": "Que sinal retal sugere tricuríase maciça?",
+   "verso": "==Prolapso retal, com disenteria.== [[Tratado, p. 2018]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2018
+   },
+   "questoes": [],
+   "resumo": "parasitoses#enterobiase-e-tricuriase"
+  },
+  {
+   "id": "par-27",
+   "frente": "Por que a toxocaríase não aparece no parasitológico de fezes?",
+   "verso": "==No ser humano a larva não vira adulto e não há ovos.== [[CDC, DPDx, Toxocariasis, referência internacional]]",
+   "fonte": {
+    "livro": "CDC, DPDx, Toxocariasis (referência internacional, só para a biologia do verme)",
+    "edicao": "página consultada em 22/12/2026",
+    "capitulo": "Life cycle e Laboratory diagnosis",
+    "pagina": "página única"
+   },
+   "questoes": [
+    "tep-2009-12"
+   ],
+   "resumo": "parasitoses#toxocariase-e-eosinofilia-muito-alta"
+  },
+  {
+   "id": "par-28",
+   "frente": "Exame que apoia o diagnóstico de toxocaríase?",
+   "verso": "==Sorologia ELISA IgG.== [[JPed 2011, p. 106]]",
+   "fonte": {
+    "livro": "Jornal de Pediatria, Toxocaríase, Carvalho e Rocha",
+    "edicao": "2011",
+    "capitulo": "Artigo de revisão",
+    "pagina": 106
+   },
+   "questoes": [
+    "tep-2001-45",
+    "tep-2007-38"
+   ],
+   "resumo": "parasitoses#toxocariase-e-eosinofilia-muito-alta"
+  },
+  {
+   "id": "par-29",
+   "frente": "Na toxocaríase ocular, os eosinófilos costumam estar altos?",
+   "verso": "==Não; em geral são normais.== [[JPed 2011, p. 103]]",
+   "fonte": {
+    "livro": "Jornal de Pediatria, Toxocaríase, Carvalho e Rocha",
+    "edicao": "2011",
+    "capitulo": "Artigo de revisão",
+    "pagina": 103
+   },
+   "questoes": [],
+   "resumo": "parasitoses#toxocariase-e-eosinofilia-muito-alta"
+  },
+  {
+   "id": "par-30",
+   "frente": "A partir de quantos eosinófilos por mm3 a eosinofilia é grave?",
+   "verso": "==Acima de 5.000.== [[Tratado, p. 687]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 1 (Interpretação do hemograma)",
+    "pagina": 687
+   },
+   "questoes": [
+    "tep-2009-12"
+   ],
+   "resumo": "parasitoses#toxocariase-e-eosinofilia-muito-alta"
+  },
+  {
+   "id": "par-31",
+   "frente": "Pápula amarelada com ponto escuro central no pé: qual o agente?",
+   "verso": "==A fêmea da pulga Tunga penetrans.== [[Tratado, p. 1333]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 5 (Dermatoses parasitárias da infância)",
+    "pagina": 1333
+   },
+   "questoes": [
+    "tep-1998-86",
+    "tep-2007-25"
+   ],
+   "resumo": "parasitoses#tungiase-e-outras-lesoes-de-pele"
+  },
+  {
+   "id": "par-32",
+   "frente": "Em março de 2026, o que o SUS incorporou para a tungíase?",
+   "verso": "==Dimeticona 92%, de uso tópico.== [[Conitec, relatório para a sociedade nº 586, p. 3]]",
+   "fonte": {
+    "livro": "Conitec, Relatório para a sociedade nº 586, dimeticona 92% para tungíase",
+    "edicao": "2026",
+    "capitulo": "Decisão final (Portaria SCTIE/MS nº 18, de 20 de março de 2026)",
+    "pagina": 3
+   },
+   "questoes": [],
+   "resumo": "parasitoses#tungiase-e-outras-lesoes-de-pele"
+  },
+  {
+   "id": "par-33",
+   "frente": "Trajeto serpiginoso pruriginoso que avança na pele: qual o agente?",
+   "verso": "==Larvas de ancilóstomos de cão e gato.== [[Tratado, p. 1331]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 5 (Dermatoses parasitárias da infância)",
+    "pagina": 1331
+   },
+   "questoes": [],
+   "resumo": "parasitoses#tungiase-e-outras-lesoes-de-pele"
+  },
+  {
+   "id": "par-34",
+   "frente": "Exame de escolha na doença de Chagas aguda?",
+   "verso": "==Pesquisa direta do parasita no sangue.== [[PCDT 2018, p. 7]]",
+   "fonte": {
+    "livro": "PCDT Doença de Chagas, Ministério da Saúde",
+    "edicao": "2018",
+    "capitulo": "Fase aguda",
+    "pagina": 7
+   },
+   "questoes": [
+    "tep-2006-16"
+   ],
+   "resumo": "parasitoses#doenca-de-chagas-aguda"
+  },
+  {
+   "id": "par-35",
+   "frente": "O que é o sinal de ROMAÑA?",
+   "verso": "==Edema indolor das pálpebras de um lado, com gânglio satélite.== [[PCDT 2018, p. 6]]",
+   "fonte": {
+    "livro": "PCDT Doença de Chagas, Ministério da Saúde",
+    "edicao": "2018",
+    "capitulo": "Fase aguda",
+    "pagina": 6
+   },
+   "questoes": [
+    "tep-2006-16"
+   ],
+   "resumo": "parasitoses#doenca-de-chagas-aguda"
+  },
+  {
+   "id": "par-36",
+   "frente": "Abaixo de 1 ano, faz-se tratamento empírico para parasitose?",
+   "verso": "==Não; trata-se só o que foi confirmado.== [[Tratado, p. 2020]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2020
+   },
+   "questoes": [],
+   "resumo": "parasitoses#varios-parasitas-tratamento-sem-exame-e-prevencao"
+  },
+  {
+   "id": "par-37",
+   "frente": "Segundo a Figura 2 do Tratado, o mebendazol está marcado para estrongiloidíase?",
+   "verso": "==Não.== [[Tratado, p. 2020]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20 (Parasitoses intestinais)",
+    "pagina": 2020
+   },
+   "questoes": [],
+   "resumo": "parasitoses#onde-as-fontes-divergem",
+   "figura": {
+    "arquivo": "figuras/infectologia/sbp1-20-20-fig2.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed., vol. 1, seção 20, cap. 20, Figura 2, p. 2020.",
+    "lado": "verso"
+   }
+  }
+ ]
+}
