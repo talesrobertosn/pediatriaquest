@@ -22,7 +22,7 @@ const atlas = [
 export const Creditos = () => (
   <div className="pagina estreita">
     <h1>Direitos autorais e fontes</h1>
-    <p className="faixa-teste">Rascunho para revisão do Tales</p>
+    <p className="faixa-teste">Texto em revisão</p>
     <section className="bloco">
       <h2>Provas e livros</h2>
       <p>Usamos questões das provas públicas do Título de Especialista em Pediatria (TEP) para estudo. A publicação da prova não transfere os direitos sobre as questões ao Ped Questões.</p>

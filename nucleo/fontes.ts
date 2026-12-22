@@ -13,14 +13,14 @@ const APENDICE="Apêndice, Medicamentos habitualmente usados no pronto-socorro";
 const AMPOLAS="seção 31, cap. 13, Trauma cranioencefálico, tabela 1";
 const pecarn:Ficha={
   fontes:[
-    tratado("seção 3, cap. 11, Traumatismo cranioencefálico, p. 249 do PDF."),
+    tratado("seção 3, cap. 11, Traumatismo cranioencefálico, p. 249 da edição digital."),
     artigo("Kuppermann et al. Estudo PECARN sobre trauma craniano. Lancet, 2009.","19758692")
   ],
   pendencia:"Tradução dos critérios e descrição do mecanismo de trauma por idade."
 };
 const crescimento:Ficha={
   fontes:[
-    tratado("seção 2, cap. 2.1, Vigilância do crescimento, p. 134 do PDF."),
+    tratado("seção 2, cap. 2.1, Vigilância do crescimento, p. 134 da edição digital."),
     {texto:"OMS. Padrões de crescimento infantil, 2006.",url:"https://www.who.int/tools/child-growth-standards/standards"},
     {texto:"OMS. Referência de crescimento para escolares e adolescentes, 2007.",url:"https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators"}
   ],
@@ -33,7 +33,7 @@ export const fichas:Record<string,Ficha>={
     pendencia:"Tradução dos itens e interpretação da pontuação."
   },
   "silverman-andersen":{
-    fontes:[tratado("seção 10, cap. 9, Distúrbios respiratórios do recém-nascido, figura 3, p. 902 do PDF.")],
+    fontes:[tratado("seção 10, cap. 9, Distúrbios respiratórios do recém-nascido, figura 3, p. 902 da edição digital.")],
     pendencia:"Descritores dos itens e faixas de interpretação."
   },
   westley:{
@@ -43,7 +43,7 @@ export const fichas:Record<string,Ficha>={
   "pecarn-menor-2":pecarn,
   "pecarn-2-ou-mais":pecarn,
   "hidratacao-manutencao":{
-    fontes:[{texto:"Pronto-Socorro do Instituto da Criança e do Adolescente do HCFMUSP, 4ª ed., cap. 77, Fluidoterapia de manutenção, p. 1470 do PDF."}],
+    fontes:[{texto:"Pronto-Socorro do Instituto da Criança e do Adolescente do HCFMUSP, 4ª ed., cap. 77, Fluidoterapia de manutenção, p. 1470 da edição digital."}],
     pendencia:"Limites de idade e peso e teto diário aplicado pelo motor."
   },
   "taxa-infusao-glicose":{
@@ -55,7 +55,7 @@ export const fichas:Record<string,Ficha>={
     pendencia:"Limites de entrada e arredondamento do resultado."
   },
   imc:{
-    fontes:[tratado("seção 2, cap. 2.1, Vigilância do crescimento, p. 133 do PDF.")],
+    fontes:[tratado("seção 2, cap. 2.1, Vigilância do crescimento, p. 133 da edição digital.")],
     pendencia:"Limites de entrada e orientações exibidas junto ao resultado."
   },
   "peso-para-idade":crescimento,

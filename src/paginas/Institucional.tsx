@@ -58,7 +58,7 @@ export default function Institucional({pagina}:{pagina:"termos"|"privacidade"|"c
   return <article className="pagina estreita institucional">
     {pagina==="contato"?<Contato/>:<>
       <h1>{pagina==="termos"?"Termos de uso":"Privacidade"}</h1>
-      <p className="faixa-teste">Rascunho para revisão do Tales</p>
+      <p className="faixa-teste">Texto em revisão</p>
       {pagina==="termos"?<Termos/>:<Privacidade/>}
     </>}
   </article>;
