@@ -1,3 +1,4 @@
+import {Chamada} from "../treino/nacional/Chamada";
 import {usarContaAtiva} from "../componentes/AcessoConta";
 import {lazy,Suspense,useCallback,useState,type ReactNode} from "react";
 import {ArrowRight,CalendarCheck,CornerUpLeft,Zap} from "lucide-react";
@@ -56,6 +57,7 @@ export function Inicio(){
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
         {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
+    <Chamada/>
 
       <section className="ini-nivel ini-experimente" aria-labelledby="ini-experimente-titulo">
         <Amostra aoMudar={aoMudar}/>
@@ -152,6 +154,7 @@ export function Inicio(){
       <div className="palco"><Quarto/></div>
       {legenda}
     </section>
+    <Chamada/>
     <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>
   </div>;
 }

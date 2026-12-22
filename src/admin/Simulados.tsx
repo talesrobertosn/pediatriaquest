@@ -5,7 +5,17 @@ import {enderecoDaFigura,temFigura} from "../treino/imagens";
 import type {Questao} from "../treino/tipos";
 import {candidatas,montar,trocar,tamanhos,serializar,restaurar,type Edicao} from "./montagem";
 
+import {Nacional} from "./Nacional";
+
 export function Simulados(){
+  const [privado,mudar]=useState(false);
+  return <>
+    <div className="pa-linha"><button className="botao" onClick={()=>mudar(!privado)}>{privado?"Simulado Nacional":"Rascunho privado em arquivo"}</button></div>
+    {privado?<Privado/>:<Nacional/>}
+  </>;
+}
+
+function Privado(){
   const [pool,receber]=useState<Questao[]>();
   const [erro,falhar]=useState(false);
   useEffect(()=>{
@@ -80,7 +90,7 @@ function Montagem({pool}:{pool:Questao[]}){
     finally{aguardar(false)}
   }
   return <>
-    <p>Rascunho privado. Há {pool.length.toLocaleString("pt-BR")} questões objetivas do TEP com gabarito. A distribuição segue a frequência dos temas no acervo.</p>
+    <p>Rascunho privado. O sorteio usa questões objetivas do TEP com gabarito. A distribuição segue a frequência dos temas no acervo.</p>
     <div className="pa-filtros">
       <label>Mês da edição<input type="month" value={mes} onChange={e=>definirMes(e.target.value)}/></label>
       <label>Questões<select value={total} onChange={e=>definirTotal(Number(e.target.value))}>
