@@ -1,0 +1,676 @@
+{
+ "1": {
+  "conceito": "Dez dias de anti-histamínico e o inchaço só cresceu. O que a alergia não explica aqui: ascite e proteína de quatro cruzes.\n\n> **No livro:** \"Frequentemente, o edema é postural: ao acordar, predomina no polo cefálico e ao longo do dia migra para os membros inferiores, e é confundido com manifestação alérgica e tratado como tal.\" [[Pronto-Socorro USP, cap. 59, p. 1092]]\n\nA **síndrome nefrótica** nasce quando a barreira de filtração do glomérulo (o novelo de capilares que filtra o sangue) deixa passar proteína demais. O Tratado faz o diagnóstico com ==proteinúria maciça somada a albumina baixa ou edema== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 158]]. O raciocínio pede, então, duas medidas: quanto se perde na urina e quanto sobrou no sangue.\n\nNa criança pequena, colher urina de 24 horas é difícil. A amostra isolada, de preferência a primeira da manhã, tem boa correlação com ela [[cap. 1, p. 81]], e relação proteína/creatinina acima de 2 é faixa nefrótica [[cap. 8, p. 158]].\n\nO corte da albumina muda com o livro: até 2,5 g/dL no Tratado [[cap. 8, p. 158]], abaixo de 2,5 na Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 308]] e abaixo de 3,0 na USP [[Pronto-Socorro USP, cap. 59, p. 1091]] e no protocolo do Ministério da Saúde de 2026 [[PCDT Síndrome nefrótica primária, Ministério da Saúde, 2026, p. 4]]. Os exames pedidos são os mesmos em todos. O colesterol costuma subir, mas não faz parte dos critérios [[Pronto-Socorro USP, cap. 59, p. 1093]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 1999 (questão 19) e o de 2018 (questão 41) pediram os exames que fecham a síndrome nefrótica. Pode voltar com a criança tratada como alérgica e com a relação proteína/creatinina no lugar da urina de 24 horas.",
+  "correta": "**C: Albumina sérica e relação proteína/creatinina na urina.** Uma mede a perda e a outra, a consequência dela. A Soperj pede exatamente isso na suspeita: albumina, lipidograma e, se possível, a proteinúria quantificada em amostra única ou em 24 horas [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 308]].",
+  "incorretas": {
+   "A": "**IgE e eosinófilos.** Repetem o engano do primeiro atendimento. A IgE pode até estar aumentada na síndrome nefrótica [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]], o que alimentaria a confusão, mas não mede proteína na urina nem albumina no sangue.",
+   "B": "**Anti-DNase B e C3.** É a dupla da nefrite pós-estreptocócica [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 308]], que viria com hipertensão e hematúria. O C3 entra na investigação da nefrótica porque, se baixo, indica biópsia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]], mas não é ele que define a síndrome.",
+   "D": "**Ecocardiograma e troponina.** Coração que falha também incha, porém a proteína de quatro cruzes aponta para o rim. Com 3+ ou 4+ na urina, a USP já direciona o diagnóstico para a síndrome nefrótica [[Pronto-Socorro USP, cap. 59, p. 1092]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 1 (Interpretação do EAS, proteinúria e hematúria)",
+    "pagina": "81"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "158 e 162"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 59 (Síndrome nefrótica)",
+    "pagina": "1091, 1092 e 1093"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "308"
+   },
+   {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas: Síndrome Nefrótica Primária em Crianças e Adolescentes, Ministério da Saúde",
+    "edicao": "Portaria Conjunta SAES/SCTIE nº 87, de 15/10/2026",
+    "capitulo": "Protocolo",
+    "pagina": "4"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "O edema é o mesmo no espelho, mas a água chegou ali por caminhos diferentes.\n\nNa **síndrome nefrítica**, o glomérulo inflamado filtra menos e o túbulo continua reabsorvendo sódio e água. Sobra volume dentro do vaso [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 152 e 153]]. Por isso a tríade é edema, hipertensão e hematúria [[cap. 7, p. 146]].\n\nNa **síndrome nefrótica**, a barreira perde proteína, a albumina cai e a água sai do vaso [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 307]]. A pressão na lesão mínima, a forma mais comum, geralmente é normal [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 161]].\n\n| Achado | Glomerulonefrite aguda | Síndrome nefrótica |\n|---|---|---|\n| pressão | alta | sem hipertensão |\n| hematúria | na maioria | em regra ausente |\n| ascite | ausente em geral | presente |\n| C3 | baixo | normal |\n| colesterol | normal | alto |\n\nFonte: [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]].\n\nO quadro é uma régua, não uma lei. O Tratado encontra hematúria, geralmente microscópica, em 25% das lesões mínimas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]], e há crianças com as duas síndromes ao mesmo tempo, a forma mista [[cap. 7, p. 154]]. ==Leia o conjunto, nunca um achado sozinho.==\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2010 (questão 36), o de 2013 (questão 16) e o de 2018 (questão 41) dependeram de separar as duas síndromes pelo edema, pela pressão e pela urina. Pode cair como comparação direta de achados.",
+  "correta": "**A: Hipertensão, hematúria, C3 baixo e colesterol normal.** Os quatro itens estão na coluna da glomerulonefrite no quadro comparativo da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]]. A hipertensão e a hematúria mostram glomérulo inflamado com volume retido; o C3 cai porque o complemento é consumido [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]].",
+  "incorretas": {
+   "B": "**Ascite, pressão normal, albumina baixa e colesterol alto.** É o retrato da nefrótica [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]]. O colesterol sobe porque o fígado aumenta a síntese de lipoproteínas e o receptor de LDL trabalha menos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 161]].",
+   "C": "**Proteína de quatro cruzes, C3 normal e IgG baixa.** Perda maciça de proteína com complemento preservado e IgG muito baixa é o padrão descrito na lesão mínima [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]]. Na nefrite, a proteinúria costuma ser não nefrótica [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]].",
+   "D": "**Edema mole e intenso, urina espumosa e função normal.** O edema intenso, mole e depressível descreve a lesão mínima, e a espuma vem da proteína [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 161]]. Na nefrite, o edema não costuma ser muito intenso [[cap. 7, p. 154]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "146, 152, 153, 154 e 155"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "161 e 162"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "307 e 309"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "A antiestreptolisina O normal parece desmentir a história. Não desmente: ela depende da porta por onde o estreptococo entrou.\n\nA **glomerulonefrite pós-estreptocócica** é uma resposta imune tardia, sem bactéria no rim. Prova-se a infecção passada pelos anticorpos contra produtos do estreptococo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 149]]. A **antiestreptolisina O** (ASLO) sobe depois da faringite, mas ==em geral não se eleva depois de infecção de pele== [[cap. 7, p. 155]]. A **anti-DNase B**, anticorpo contra uma enzima da bactéria, é a de maior acurácia [[cap. 7, p. 155]].\n\nA USP dá os números: ASLO elevada em 80% das nefrites após faringite e baixa após piodermite; nesse caso, a anti-hialuronidase e a anti-DNase B estão aumentadas em 80 a 90% [[Pronto-Socorro USP, cap. 58, p. 1066]].\n\nE a cultura? Rende pouco: sensibilidade de 23% na garganta ou na pele [[cap. 58, p. 1066]], porque a infecção costuma já ter acabado [[cap. 58, p. 1070]].\n\nO tempo do caso também cabe. Depois da pele, a USP conta 3 a 6 semanas de intervalo [[cap. 58, p. 1065]] e a Soperj, 4 a 6 [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 307]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2015 (questão 31) testou se a antiestreptolisina O negativa afasta a nefrite depois de piodermite, e o de 2001 (questão 36) pôs a anti-DNase B entre as opções. Pode cair perguntando qual anticorpo pedir.",
+  "correta": "**D: Anti-DNase B, mais informativa quando a porta é a pele.** Com porta de entrada cutânea, é ela que costuma subir [[Pronto-Socorro USP, cap. 58, p. 1066]], e o Tratado a aponta como a de maior acurácia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. O C3 baixo já sustentava o diagnóstico [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 308]]; o anticorpo documenta o estreptococo.",
+  "incorretas": {
+   "A": "**Antimembrana basal glomerular.** Procura a síndrome de GOODPASTURE, nefrite de evolução rápida com quadro pulmonar [[Pronto-Socorro USP, cap. 58, p. 1073]]. Nada no caso sugere isso, e ele não informa sobre estreptococo.",
+   "B": "**Nova antiestreptolisina O.** A justificativa está invertida: a ASLO sobe depois da garganta e fica baixa depois da pele [[Pronto-Socorro USP, cap. 58, p. 1066]]. Repetir a dosagem ajuda na suspeita pós-faringite, porque o aumento seriado vale mais que uma medida única [[cap. 58, p. 1066]].",
+   "C": "**Anticorpo contra citoplasma de neutrófilos.** O ANCA serve às vasculites, como a poliangeíte granulomatosa [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 149]]. Não documenta infecção estreptocócica."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "149 e 155"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1065, 1066, 1070 e 1073"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "307 e 308"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "O **complemento** é um conjunto de proteínas do sangue que participa da defesa. Quando imunocomplexos (antígeno grudado em anticorpo) param no glomérulo, ele é consumido e o nível no sangue cai.\n\nHá mais de uma porta de ativação. Na nefrite pós-estreptocócica predomina a **via alternativa**, que gasta C3 e em geral poupa C4 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. ==C3 baixo com C4 normal é a assinatura mais comum.==\n\n> **No livro:** \"Os níveis de C4, em geral, encontram-se normais, refletindo a ativação principalmente pela via alternada do sistema complemento.\" [[cap. 7, p. 155]]\n\nDuas ressalvas. O C3 pode vir normal em 5 a 15% dos casos [[cap. 7, p. 155]], então um valor normal não afasta a doença. E alguns pacientes ativam também a via clássica, com queda passageira de C1q, C2 ou C4 [[Pronto-Socorro USP, cap. 58, p. 1065]].\n\nO padrão ajuda a separar as nefrites. Na nefropatia por IgA, C3 e C4 são normais; no lúpus, podem cair um ou os dois [[cap. 58, p. 1060]]. E o tempo conta: na pós-estreptocócica o C3 volta em 6 a 8 semanas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2017 (questão 18) pediu o complemento como marcador da glomerulonefrite aguda e o de 2015 (questão 31) descreveu o C3 diminuído. Pode avançar um passo e perguntar o padrão de C3 e C4.",
+  "correta": "**B: C3 baixo com C4 normal, por ativação da via alternativa.** Faringite, duas semanas de intervalo e tríade nefrítica apontam para a doença pós-estreptocócica, em que cai sobretudo o C3 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. A USP encontra C3 e CH50 reduzidos em 90 a 100% dos casos [[Pronto-Socorro USP, cap. 58, p. 1066]].",
+  "incorretas": {
+   "A": "**C3 e C4 normais.** É o perfil da nefropatia por IgA e da nefrite da púrpura de HENOCH-SCHÖNLEIN [[Pronto-Socorro USP, cap. 58, p. 1060]]. A justificativa também falha, porque a nefrite pós-estreptocócica se faz com imunocomplexos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 152]].",
+   "C": "**C3 normal com C4 baixo.** A via clássica pode participar em alguns pacientes [[Pronto-Socorro USP, cap. 58, p. 1065]], mas não é o padrão habitual. C4 baixo com sintomas em outros órgãos faria pensar em lúpus [[cap. 58, p. 1060]].",
+   "D": "**C3 e C4 elevados.** O consumo derruba o C3, não o eleva. O Tratado classifica a doença entre as glomerulopatias com complemento baixo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 149]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "149, 152 e 155"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1060, 1065 e 1066"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Tosse em criança inchada e hipertensa: o pulmão pode ser só o lugar onde a água apareceu.\n\nSome os achados que vieram do rim: edema, pressão alta e hematúria. É a **síndrome nefrítica** [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 146]], e as crostas sugerem piodermite anterior. O glomérulo inflamado filtra menos, o túbulo segue reabsorvendo sódio e água, e a criança continua bebendo e comendo sal. O volume circulante cresce [[cap. 7, p. 152 e 153]].\n\n> **No livro:** \"A congestão cardiocirculatória é a complicação mais frequente, caracterizada por sinais clínicos de hipervolemia\" [[cap. 7, p. 154]]\n\nO Tratado a encontra em até metade dos casos, somando clínica e radiografia, com ==taquicardia, dispneia, tosse, estertores nas bases e, às vezes, fígado aumentado== [[cap. 7, p. 154]]. Na radiografia, coração grande e infiltrado [[cap. 7, p. 155]].\n\nA Soperj escreve que edema pulmonar normalmente não está presente [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 307]]. Vale para o caso comum. A USP lembra que os quadros graves podem evoluir para insuficiência cardíaca e edema pulmonar [[Pronto-Socorro USP, cap. 58, p. 1065]]. Reconhecer muda a conduta: internar, restringir água e sal e dar diurético de alça [[cap. 58, p. 1068 e 1070]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2013 (questão 16) e o de 2017 (questão 18) descreveram estertores, fígado palpável e coração aumentado numa criança com nefrite. Pode voltar perguntando o mecanismo dos achados do pulmão.",
+  "correta": "**B: Hipervolemia por retenção renal de sódio e água.** Edema, hipertensão, estertores, fígado palpável e coração aumentado são o mesmo fenômeno em lugares diferentes: volume retido [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 154]]. O tratamento mira esse volume [[cap. 7, p. 157]].",
+  "incorretas": {
+   "A": "**Pneumonia pelo estreptococo da pele.** Não há febre, o infiltrado é bilateral e a pneumonia não explicaria hipertensão nem hematúria. O infiltrado da congestão já é descrito na nefrite [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]].",
+   "C": "**Queda da albumina.** É a explicação do edema na síndrome nefrótica [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]]. Com proteína de uma cruz e pressão alta, não há perda maciça de proteína que a sustente.",
+   "D": "**Hemorragia alveolar.** É o risco da síndrome de GOODPASTURE, cuja mortalidade se liga ao sangramento do pulmão [[Pronto-Socorro USP, cap. 58, p. 1074]]. Esperaria escarro com sangue e perda rápida de função renal, que o caso não traz."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "146, 152, 153, 154, 155 e 157"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1065, 1068, 1070 e 1074"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "307 e 309"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Se o problema é sal e água que o rim não consegue eliminar, o tratamento é óbvio: oferecer menos e ajudar a sair.\n\n> **No livro:** \"A hipertensão arterial é basicamente resultado da retenção de sódio e da expansão do volume extracelular\" [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]\n\n==Restrição de sódio e de líquidos enquanto houver oligúria, edema e hipertensão== [[cap. 7, p. 156]], e diurético de alça, a **furosemida**, para a pressão e a congestão [[Pronto-Socorro USP, cap. 58, p. 1070]]. Se a pressão continuar alta ou for grave, entra um vasodilatador, como anlodipino ou hidralazina [[cap. 58, p. 1070]]. A Soperj segue a mesma ordem [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]].\n\nAcompanhe todo dia peso, pressão, diurese e edema [[Pronto-Socorro USP, cap. 58, p. 1068]]. Nos casos sem complicação, a diurese costuma aumentar depois de 3 a 7 dias, e então a restrição se afrouxa [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 156]].\n\nE o antibiótico? Não trata a nefrite. O Tratado o usa para erradicar o estado de portador [[cap. 7, p. 157]]; a USP o reserva para teste, cultura ou sinais clínicos de infecção [[Pronto-Socorro USP, cap. 58, p. 1070]]. Por isso a pergunta é sobre a base do tratamento, em que os livros não divergem.\n\nMude um dado: com sonolência, visão borrada ou convulsão [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 150]], passa a ser emergência, com droga na veia. Cefaleia leve, sozinha, ainda cabe na urgência, tratada por via oral [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2013 (questão 16) cobrou restrição hídrica e diurético como tratamento inicial da síndrome nefrítica. Pode cair de novo com o corticoide e a albumina como iscas.",
+  "correta": "**D: Restrição de sódio e água, com furosemida.** Trata a causa da pressão e do edema, que é o excesso de volume [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. É a primeira medida nos três livros [[Pronto-Socorro USP, cap. 58, p. 1070]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]].",
+  "incorretas": {
+   "A": "**Prednisona diária.** É a base da síndrome nefrótica [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 164]]. Na nefrite pós-estreptocócica o tratamento é de suporte [[cap. 7, p. 156]], e a USP reserva imunossupressores à forma rapidamente progressiva com crescentes [[Pronto-Socorro USP, cap. 58, p. 1070]].",
+   "B": "**Albumina seguida de furosemida.** Serve ao nefrótico com edema volumoso e persistente [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 163]]. Aqui o vaso já está cheio, e a administração excessiva de albumina é causa de hipervolemia [[Pronto-Socorro USP, cap. 59, p. 1095]].",
+   "C": "**Enalapril isolado, com dieta livre.** Dieta livre mantém a entrada de sal. O inibidor da enzima conversora pede cuidado na lesão renal aguda, pelo risco de potássio alto e de queda da filtração [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]], e a Soperj o evita na crise hipertensiva da glomerulonefrite [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 153]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "156 e 157"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "163 e 164"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1068 e 1070"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 59 (Síndrome nefrótica)",
+    "pagina": "1095"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção II, cap. 14 (Crise hipertensiva)",
+    "pagina": "150 e 153"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "309"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Quando a urina escurece, o estreptococo já fez o que tinha de fazer. O que inflama o glomérulo é a resposta imune, com antígenos depositados e imunocomplexos formados no próprio rim [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 151]]. Matar a bactéria não apaga essa reação.\n\n> **No livro:** \"O tratamento com antibióticos após o início da GNDA-PE não altera o curso da doença\" [[cap. 7, p. 157]]\n\nEntão, por que tratar? Porque a criança ainda pode carregar e passar adiante a **cepa nefritogênica**, a linhagem capaz de causar nefrite. ==O antibiótico protege a comunidade, não o glomérulo== [[cap. 7, p. 157]].\n\nOs livros diferem em quem deve receber:\n\n| Obra | Indicação |\n|---|---|\n| Tratado | erradicar o portador; penicilina e derivados ou eritromicina |\n| USP | teste rápido ou cultura positivos, ou infecção clínica; penicilina ou amoxicilina oral por 10 dias |\n| Soperj | pode ser necessário, sobretudo com piodermite na admissão |\n\nFontes: [[cap. 7, p. 157]] [[Pronto-Socorro USP, cap. 58, p. 1070]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]].\n\nCom lesões ativas, como neste caso, os três concordam. A dúvida aparece quando a infecção ficou no passado, como no enunciado de 2015. A USP indica ainda profilaxia para familiares e contatos íntimos [[Pronto-Socorro USP, cap. 58, p. 1070]]; o Tratado fala dela em epidemias [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2015 (questão 31) considerou correta a penicilina no esquema inicial de uma nefrite após piodermite. Pode cair perguntando para que ela serve, com lesões de pele ativas.",
+  "correta": "**A: Erradicar a cepa nefritogênica e reduzir a transmissão.** É o objetivo que o Tratado escreve: eliminar o estado de portador e a disseminação da cepa [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. A Soperj usa a mesma ideia, com destaque para a piodermite na chegada [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]].",
+  "incorretas": {
+   "B": "**Encurtar a hipertensão e a hematúria.** A pressão cai quando o volume retido sai, com restrição de sal e diurético [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. O antibiótico iniciado depois da nefrite não muda esse curso [[cap. 7, p. 157]].",
+   "C": "**Evitar crescentes.** Crescentes são resposta a uma agressão grave da parede do capilar [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. Nenhum dos capítulos atribui ao antibiótico esse efeito preventivo.",
+   "D": "**Normalizar o C3 mais depressa.** O C3 volta em torno de 6 a 8 semanas do início da doença [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. O tempo é o da reação imune, e não o do tratamento da pele."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "151, 155 e 157"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1070"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "309"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Repare que o número da pressão não é o que decide. O que decide é o cérebro.\n\nCrise hipertensiva com lesão aguda de órgão é **emergência**; sem lesão, é **urgência** [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 149]]. Sonolência e visão borrada são lesão de órgão-alvo [[cap. 14, p. 150]]. O nome aqui é **encefalopatia hipertensiva**, a forma mais comum de crise hipertensiva na nefrite [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 154]].\n\n==Na emergência, o anti-hipertensivo começa por via endovenosa== [[cap. 13, p. 251]], com infusão titulada para não faltar sangue ao cérebro [[cap. 7, p. 157]]. A USP acrescenta a terapia intensiva e o diurético de alça [[Pronto-Socorro USP, cap. 58, p. 1070]]. A Soperj também manda usar a veia [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 150]] e valoriza o diurético na glomerulonefrite [[cap. 14, p. 153]].\n\nOnde os livros divergem, para você não se surpreender:\n\n- **qual droga:** Tratado e USP citam o nitroprussiato [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]] [[Pronto-Socorro USP, cap. 58, p. 1070]]; a Soperj diz que ele não é a melhor escolha na glomerulonefrite, pela perfusão cerebral [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 153]];\n- **velocidade:** o Tratado limita a queda a 25% da redução prevista nas primeiras 8 horas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251]], e a USP, a 25% da pressão média no mesmo prazo [[Pronto-Socorro USP, cap. 26, p. 464]]; a Soperj admite tratamento mais agressivo na glomerulonefrite [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 153]].\n\nNenhum dos três recomenda nifedipina sublingual. Ela aparece por via oral nas tabelas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 253]], com alerta da Soperj para queda abrupta e imprevisível [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 156]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2003 (questão 47) e o de 2009 (questão 35) descreveram nefrite com sofrimento cerebral. O gabarito de 2003 trazia nifedipina sublingual, que os livros de hoje não recomendam. Pode voltar pedindo a conduta atual.",
+  "correta": "**C: Anti-hipertensivo venoso titulado e furosemida venosa, em terapia intensiva.** Veia e diurético para o volume estão nos três livros [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251, 253 e 254]] [[Pronto-Socorro USP, cap. 58, p. 1070]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 150 e 153]]. A titulação está no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]] e na USP, e a terapia intensiva, na USP [[Pronto-Socorro USP, cap. 58, p. 1070]]. A resposta não depende da droga nem da velocidade, em que os livros divergem.",
+  "incorretas": {
+   "A": "**Nifedipina sublingual.** Era o gabarito de 2003 e não é conduta de hoje. A nifedipina pode baixar a pressão de modo abrupto e imprevisível, com risco de isquemia cerebral [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 156]].",
+   "B": "**Captopril oral e retorno.** Via oral é para a urgência, sem lesão de órgão [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251]]. E os inibidores da enzima conversora devem ser evitados na glomerulonefrite em crise [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 153]]. Mandar para casa uma criança sonolenta é o erro maior.",
+   "D": "**Ressonância antes de tratar.** A imagem avalia o dano e confirma a encefalopatia posterior reversível [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 154]], mas exame complementar não deve atrasar o início do tratamento [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 148]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "154 e 157"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13 (Hipertensão arterial)",
+    "pagina": "251, 253 e 254"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1070"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 26 (Crise hipertensiva)",
+    "pagina": "464"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção II, cap. 14 (Crise hipertensiva)",
+    "pagina": "148, 149, 150, 153 e 156"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "A visão turva nem sempre nasce no olho. Aqui, a ressonância mostra o problema na parte de trás do cérebro, onde a visão é processada.\n\nA **síndrome da encefalopatia posterior reversível** (PRES, na sigla em inglês) é o edema da substância branca que aparece quando a pressão vence a autorregulação do fluxo cerebral [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 250]]. Prefere as ==regiões parieto-occipitais, dos dois lados e de forma simétrica==, e o diagnóstico definitivo é por ressonância [[cap. 7, p. 154]].\n\nO Tratado manda pensar nela sempre que houver sintoma neurológico na síndrome nefrítica: cefaleia, alteração visual, alucinação, convulsão, coma [[cap. 7, p. 154]]. O nome diz reversível, e em geral é, embora haja raros relatos de sequela duradoura [[cap. 13, p. 250]].\n\nA conduta não espera a imagem. São duas frentes:\n\n- parar a convulsão: crise acima de 5 minutos recebe benzodiazepínico [[Urgências e emergências pediátricas 2023 Soperj, cap. 20, p. 215]];\n- baixar a pressão, que é a causa, por via endovenosa [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251]], com diurético de alça [[Pronto-Socorro USP, cap. 58, p. 1070]].\n\nFoi essa dupla, anticonvulsivante e anti-hipertensivo, que a banca pediu em 2009.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2009 (questão 35) trouxe um escolar com nefrite que convulsiona. Pode voltar com a imagem descrita, pedindo o nome da complicação.",
+  "correta": "**D: Síndrome da encefalopatia posterior reversível.** Edema simétrico posterior depois de crise hipertensiva, em criança com nefrite, é a descrição do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 154]]. O edema vem da falha da autorregulação do fluxo cerebral [[cap. 13, p. 250]], e por isso o tratamento é baixar a pressão.",
+  "incorretas": {
+   "A": "**Hemorragia intracraniana.** Está no diagnóstico diferencial da encefalopatia hipertensiva [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 250]] e é uma das razões para a imagem. A ressonância não mostrou sangue.",
+   "B": "**Trombose venosa cerebral.** A perda urinária de antitrombina é mecanismo da síndrome nefrótica [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 164]], não desta criança com nefrite. As veias estavam pérvias.",
+   "C": "**Encefalopatia urêmica.** Também entra no diferencial [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 250]], mas exigiria retenção importante de escórias. Com creatinina de 0,7 mg/dL, não se sustenta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "154"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "164"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13 (Hipertensão arterial)",
+    "pagina": "250 e 251"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1070"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção IV, cap. 20 (Crise epiléptica)",
+    "pagina": "215"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Parece uma consulta tranquila. O que incomoda é um número que já deveria ter voltado.\n\nNa doença pós-estreptocócica, o C3 cai no começo e ==se normaliza em torno de 6 a 8 semanas== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. Se passa disso, a pergunta muda de \"quando melhora?\" para \"será que era isso mesmo?\".\n\nO Tratado indica biópsia com complemento baixo por mais de 8 semanas [[cap. 7, p. 155]]; a USP usa a faixa de 8 a 12 [[Pronto-Socorro USP, cap. 58, p. 1067]]. Com 14 semanas, o menino passou das duas.\n\nA principal suspeita é a **glomerulopatia do C3**, doença rara em que a via alternativa do complemento fica desregulada. Ela pode começar igual à nefrite pós-infecciosa, mas mantém o C3 baixo por mais de 8 a 12 semanas e tende a ser crônica [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 156]]. Na biópsia, a imunofluorescência mostra depósito predominante de C3, com pouca ou nenhuma imunoglobulina [[cap. 7, p. 156]].\n\nO lúpus também derruba o complemento [[cap. 7, p. 149]], e por isso vale rever sintomas fora do rim, FAN e anti-DNA.\n\nNão confunda os relógios: quem pode durar 1 a 2 anos é a hematúria microscópica [[cap. 7, p. 155]], e não o C3 baixo.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2001 (questão 36) perguntou qual exame acompanhar depois da alta, e a resposta foi o complemento. Pode dar o passo seguinte: o que fazer quando ele não se normaliza.",
+  "correta": "**C: Discutir biópsia renal, pela suspeita de outra glomerulopatia.** C3 baixo além do prazo é critério de biópsia nos dois livros [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]] [[Pronto-Socorro USP, cap. 58, p. 1067]]. Ela separa a glomerulopatia do C3 e o lúpus da nefrite pós-infecciosa, que têm evolução e tratamento diferentes [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 156]].",
+  "incorretas": {
+   "A": "**Repetir em um ano.** Troca o relógio: até dois anos é o prazo da hematúria microscópica [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. Esperar um ano atrasa o diagnóstico de uma doença que pode evoluir para doença renal crônica [[cap. 7, p. 156]].",
+   "B": "**Novo curso de penicilina.** O antibiótico erradica o portador e não muda o curso da nefrite [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. C3 baixo além do prazo pede outra explicação, e não outro curso de antibiótico.",
+   "D": "**Alta pela pressão normal.** A pressão é um dos primeiros sinais a melhorar, 2 a 3 dias depois do edema [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. Ela normal não encerra o seguimento quando o C3 e a urina seguem alterados."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "149, 155, 156 e 157"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1067"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Cada sinal da nefrite tem o seu relógio, e o da urina é o mais lento.\n\n| Achado | Tempo esperado |\n|---|---|\n| edema | some em 7 a 15 dias |\n| pressão | normaliza 2 a 3 dias depois do edema |\n| estado geral | recupera na terceira ou quarta semana |\n| C3 | normaliza em 6 a 8 semanas |\n| hematúria microscópica | pode durar 1 a 2 anos |\n\nFonte: [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]].\n\n> **No livro:** \"a hematúria microscópica pode persistir por 1-2 anos, sem necessariamente implicar um quadro de complicação\" [[cap. 7, p. 155]]\n\nAos seis meses, a pergunta útil é: ==a hematúria está sozinha?== Aqui está. Não há proteína, a pressão e a função renal estão boas e o C3 voltou. A USP só considera biópsia pela hematúria microscópica depois de 2 anos [[Pronto-Socorro USP, cap. 58, p. 1067]].\n\nO que mudaria a conduta: C3 baixo além do prazo, proteinúria persistente, pressão alta ou função renal alterada [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. História familiar de doença renal também pesa, porque levanta nefropatia genética [[Pronto-Socorro USP, cap. 58, p. 1067]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2001 (questão 36) tratou do acompanhamento depois da alta. Pode cair o achado que assusta e é esperado: a hematúria microscópica que persiste por meses.",
+  "correta": "**A: Manter o acompanhamento clínico, com urina, pressão e função renal.** Hematúria microscópica isolada aos seis meses cabe na evolução esperada [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. Seguir com exames simples permite notar se aparecer proteína, hipertensão ou perda de função.",
+  "incorretas": {
+   "B": "**Biópsia pela duração.** Seis meses ainda estão dentro do prazo. A USP reserva a biópsia por hematúria microscópica para mais de 2 anos [[Pronto-Socorro USP, cap. 58, p. 1067]]. O que não pode durar é a hematúria macroscópica, cujo limite é de 3 a 4 semanas [[cap. 58, p. 1067]].",
+   "C": "**Prednisona.** O tratamento da doença pós-estreptocócica é de suporte [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 156]]. Imunossupressão fica para a forma rapidamente progressiva [[Pronto-Socorro USP, cap. 58, p. 1070]].",
+   "D": "**Penicilina contínua.** O antibiótico elimina o portador e não altera o curso da nefrite [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. O esquema da USP dura 10 dias, para quem tem infecção documentada ou clínica [[Pronto-Socorro USP, cap. 58, p. 1070]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "155, 156 e 157"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1067 e 1070"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "A nefrite comum melhora na primeira quinzena. Esta piorou cinco vezes em oito dias.\n\nO nome é **glomerulonefrite rapidamente progressiva**: perda da função renal em dias a semanas, com hematúria, proteinúria e formação de **crescentes** [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. Crescente é um acúmulo de células dentro da cápsula de BOWMAN, o envoltório do glomérulo, que vai sendo espremido por fora.\n\nA síndrome tem várias causas: a própria nefrite pós-infecciosa, lúpus, nefropatia por IgA, doença antimembrana basal, vasculites com ANCA [[Pronto-Socorro USP, cap. 58, p. 1071 e 1072]]. Por isso a biópsia é fundamental [[cap. 58, p. 1072]]. Pouca urina por 48 a 72 horas e piora progressiva em dias já são indicações [[cap. 58, p. 1067]].\n\n==O tratamento é precoce e agressivo.== A USP recomenda pulsos venosos de metilprednisolona, 30 mg/kg por pulso, no máximo 1 g, em 3 a 6 pulsos, seguidos de prednisona oral, muitas vezes com ciclofosfamida [[cap. 58, p. 1074]]. Se a causa for a pós-estreptocócica, ela reserva o imunossupressor à forma com crescentes em mais de metade dos glomérulos [[cap. 58, p. 1070]]: mais um motivo para a biópsia vir junto.\n\nO Tratado é mais cauteloso: chama esses esquemas de empíricos e diz que faltam diretrizes bem estabelecidas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. Por isso o enunciado nomeia a USP. Mas também indica a biópsia nesse quadro [[cap. 7, p. 155]] e manda encaminhar de imediato ao nefrologista [[cap. 7, p. 156]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2005 (questão 31) indicou biópsia e pulso de metilprednisolona numa nefrite que não seguia o curso habitual. Pode voltar com a creatinina subindo em poucos dias.",
+  "correta": "**B: Biópsia renal e pulsos venosos de metilprednisolona.** A biópsia mostra a causa, que orienta o tempo de corticoide, e a proporção de crescentes, ligada ao prognóstico. O tratamento é precoce porque os crescentes evoluem para fibrose [[Pronto-Socorro USP, cap. 58, p. 1073 e 1074]]. Foi essa a combinação do gabarito de 2005.",
+  "incorretas": {
+   "A": "**Aguardar seis semanas.** O prognóstico muito bom vale para a evolução habitual [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]]. Na forma com muitos crescentes, mais da metade evolui para doença renal terminal [[Pronto-Socorro USP, cap. 58, p. 1071]].",
+   "C": "**Penicilina e creatinina em um mês.** O antibiótico não muda o curso da nefrite [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]], e um mês é tempo de os crescentes virarem fibrose [[Pronto-Socorro USP, cap. 58, p. 1073]].",
+   "D": "**Prednisona oral, sem biópsia.** É o começo do tratamento da síndrome nefrótica típica [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162 e 164]]. Aqui falta a investigação da causa, e a corticoterapia oral vem depois dos pulsos [[Pronto-Socorro USP, cap. 58, p. 1074]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "155, 156 e 157"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "162 e 164"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1067, 1070, 1071, 1072, 1073 e 1074"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "Dor de garganta e urina escura ao mesmo tempo. Na nefrite pós-estreptocócica, haveria semanas entre uma e outra.\n\nEssa simultaneidade tem nome: **sinfaringítica**. Na **nefropatia por IgA**, a doença de BERGER, a hematúria macroscópica aparece 1 a 3 dias depois do início da infecção respiratória e volta em novas infecções [[Pronto-Socorro USP, cap. 58, p. 1078]].\n\n| Pista | Nefropatia por IgA | Pós-estreptocócica |\n|---|---|---|\n| intervalo | 1 a 3 dias | semanas |\n| episódios | recorrentes | não costuma recorrer |\n| C3 | normal | baixo na maioria |\n\nFontes: [[cap. 58, p. 1078]] [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 310]].\n\nA clínica sugere, mas ==quem confirma é a biópsia==: IgA predominante no **mesângio**, o tecido que sustenta os capilares do glomérulo [[Pronto-Socorro USP, cap. 58, p. 1078]]. O Tratado diz o mesmo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 156]].\n\nConfirmar não quer dizer biopsiar todo mundo no primeiro episódio. A decisão pesa a chance de achar lesão tratável ou informação de prognóstico [[cap. 1, p. 86]]. Proteína persistente na urina, por exemplo, muda o tratamento [[Pronto-Socorro USP, cap. 58, p. 1078]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP repetiu em 2014 (questão 37) e 2018 (questão 26) a hematúria que volta a cada infecção respiratória, com resposta doença de BERGER. Pode avançar e perguntar o que confirma o diagnóstico.",
+  "correta": "**D: Biópsia renal com depósito de IgA no mesângio.** Não há marcador de laboratório específico; o diagnóstico requer ver o depósito de IgA no glomérulo [[Pronto-Socorro USP, cap. 58, p. 1078]].",
+  "incorretas": {
+   "A": "**IgA sérica alta.** É a isca, porque leva o nome da doença. Pode estar aumentada, mas o achado é pouco sensível e inespecífico [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 149]], e não define o diagnóstico [[Pronto-Socorro USP, cap. 58, p. 1078]].",
+   "B": "**Queda de C3 e C4.** O complemento é normal na nefropatia por IgA, e isso ajuda a separá-la da pós-estreptocócica [[Pronto-Socorro USP, cap. 58, p. 1078]]. Queda dos dois faria pensar em lúpus [[cap. 58, p. 1060]].",
+   "C": "**Antiestreptolisina O alta.** Mostra contato com o estreptococo, não a causa da hematúria. A própria amigdalite estreptocócica pode desencadear a nefropatia por IgA [[Pronto-Socorro USP, cap. 58, p. 1078]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 1 (Interpretação do EAS, proteinúria e hematúria)",
+    "pagina": "86"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "149, 155 e 156"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1060 e 1078"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "310"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Sem a segunda frase do enunciado, seria doença de BERGER. O tio muda a resposta.\n\nA **síndrome de ALPORT** é uma doença renal de herança familiar que pode vir com surdez e alterações dos olhos.\n\n> **No livro:** \"história familiar de surdez e doença renal crônica leva a pensar em síndrome de Alport\" [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 1, p. 81]]\n\nDiante de ==hematúria com surdez e doença renal na família==, o Tratado manda fazer audiograma [[cap. 1, p. 86]]. A USP acrescenta perguntar sobre alterações dos olhos, como o lenticone anterior, uma deformação da lente [[Pronto-Socorro USP, cap. 58, p. 1060]].\n\nNote o que confunde: a urina escura durante resfriados também aparece aqui. Por isso a recorrência, sozinha, não fecha diagnóstico. A sequência que funciona no plantão é perguntar pela família, examinar a urina dos pais e irmãos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 1, p. 85]] e só então escolher o exame.\n\nA Soperj coloca ALPORT entre os diferenciais da nefrite pós-estreptocócica [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 308]]. O complemento normal e a falta de intervalo afastam esta última.\n\n### Por que esta questão foi criada\n\nCriada porque a síndrome de ALPORT foi alternativa incorreta nas questões de hematúria recorrente do TEP de 2014 (questão 37) e 2018 (questão 26). Pode passar a ser a resposta quando o enunciado der a história familiar.",
+  "correta": "**A: Audiometria.** Procura a perda auditiva que acompanha a doença e tem indicação expressa na suspeita de ALPORT [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 1, p. 86]]. É simples e não invasiva.",
+  "incorretas": {
+   "B": "**Antiestreptolisina O.** Documenta infecção estreptocócica recente [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 308]]. Não explica hematúria persistente com surdez na família, e o C3 normal enfraquece ainda mais a hipótese pós-estreptocócica.",
+   "C": "**Calciúria de 24 horas.** Serve à hematúria não glomerular [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 1, p. 86]]. O excesso de cálcio na urina é causa comum de hematúria microscópica persistente [[cap. 1, p. 86]], mas não explica o tio surdo em diálise.",
+   "D": "**Cistoscopia.** Procura a fonte de um sangramento das vias urinárias, quando os outros exames não esclarecem [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 1, p. 86]]. A história aponta para o glomérulo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 1 (Interpretação do EAS, proteinúria e hematúria)",
+    "pagina": "81, 85 e 86"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1060"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "308"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "A pele dá o diagnóstico. O rim dá o prognóstico, e ele pode chegar atrasado.\n\nA **vasculite por IgA**, antes chamada púrpura de HENOCH-SCHÖNLEIN, pede púrpura palpável ou petéquias sem queda de plaquetas, mais um destes: dor abdominal, artrite ou artralgia, nefrite, ou histologia compatível [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1021]]. A menina tem dois.\n\n> **No livro:** \"O envolvimento renal é a manifestação mais grave e principal determinante prognóstico em longo prazo.\" [[cap. 6, p. 1021]]\n\nEle ocorre em 10 a 50% dos pacientes, ==geralmente nos primeiros 6 meses==, quase sempre como hematúria microscópica e proteinúria leve [[cap. 6, p. 1021]]. A USP descreve um estudo brasileiro em que 47% tiveram sinais nos primeiros 3 meses e um quarto dos pacientes só mostrou alteração discreta depois, no acompanhamento [[Pronto-Socorro USP, cap. 58, p. 1080]].\n\nO seguimento do Tratado é frequente no começo e depois se espaça: no primeiro mês, de 3 em 3 meses no primeiro ano e a cada 6 meses adiante, com pressão, função renal e urina [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1022]].\n\nSíndrome nefrítica ou nefrótica, perda de função e proteinúria persistente levam à biópsia [[Pronto-Socorro USP, cap. 58, p. 1081]].\n\n### Por que esta questão foi criada\n\nCriada porque a púrpura de HENOCH-SCHÖNLEIN apareceu como alternativa incorreta no TEP de 2014 (questão 37) e 2018 (questão 26). Pode virar o centro da questão pelo acompanhamento do rim.",
+  "correta": "**B: Repetir urina e pressão nos meses seguintes, mesmo com a urina normal hoje.** A nefrite pode surgir depois da pele, e quase sempre sem sintoma [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1021]]. Fita urinária e medida da pressão a encontram cedo.",
+  "incorretas": {
+   "A": "**Urina normal afasta nefrite.** Vale só para hoje. O acometimento renal aparece em geral ao longo dos primeiros 6 meses [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1021]], e dispensar o controle perde os casos silenciosos.",
+   "C": "**Biópsia antes de tratar a dor.** Biópsia tem indicações: síndrome nefrítica ou nefrótica, suspeita de forma rapidamente progressiva ou proteinúria persistente [[Pronto-Socorro USP, cap. 58, p. 1081]]. Com urina normal, nenhuma existe.",
+   "D": "**C3 mensal.** O complemento é normal na nefrite da púrpura de HENOCH-SCHÖNLEIN [[Pronto-Socorro USP, cap. 58, p. 1060]]. Vigiar o C3 daria falsa tranquilidade enquanto a proteína subisse na urina."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 6 (Vasculites primárias)",
+    "pagina": "1021 e 1022"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1060, 1080 e 1081"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "O rim é só o capítulo mais recente. A história começou há dois meses, nas articulações e no sangue.\n\nNa síndrome nefrítica, o Tratado manda valorizar os sintomas fora do rim [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 156]]. Aqui são muitos: febre, artralgia, leucócitos e plaquetas baixos. Em menina adolescente, isso é **lúpus eritematoso sistêmico** até prova em contrário.\n\nPelos critérios SLICC, bastam 4 critérios entre 17, com pelo menos um clínico e um imunológico [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 3, p. 998]]. Leucócitos abaixo de 4.000 e plaquetas abaixo de 100.000 contam entre os clínicos; ==FAN, anti-DNA e complemento baixo contam entre os imunológicos== [[cap. 3, p. 998]].\n\nO complemento também dá uma pista. Na pós-estreptocócica cai sobretudo o C3, com C4 em geral normal [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. No lúpus, C3 e C4 podem cair juntos [[Pronto-Socorro USP, cap. 58, p. 1060]].\n\nA biópsia mostra a classe da nefrite, e a classe orienta o tratamento [[cap. 58, p. 1085]]. A hipertensão e o edema não esperam o resultado: são tratados desde já [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 157]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2004 (questão 33) descreveu adolescente com febre longa, leucopenia, anemia e síndrome renal grave, com resposta nefrite lúpica. Pode voltar pedindo a investigação.",
+  "correta": "**C: FAN, anti-DNA e biópsia renal.** FAN e anti-DNA são os exames centrais para o lúpus [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 149]], e a biópsia define a lesão renal que guiará o tratamento [[Pronto-Socorro USP, cap. 58, p. 1085]].",
+  "incorretas": {
+   "A": "**Antiestreptolisina O e cultura.** Buscam estreptococo, útil quando há faringite ou piodermite recente [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 308]]. Não explicariam dois meses de febre, artralgia e citopenias.",
+   "B": "**Antimembrana basal e tomografia.** Investigam a síndrome de GOODPASTURE, nefrite com quadro pulmonar [[Pronto-Socorro USP, cap. 58, p. 1072 e 1073]]. A menina não tem sintoma respiratório, e a queda de C3 e C4 aponta para outro lado.",
+   "D": "**Toxina Shiga.** É a causa da síndrome hemolítico-urêmica típica, que se segue a diarreia com sangue em criança pequena [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 106]]. Plaquetas baixas confundem, mas falta a diarreia e sobram sinais de doença sistêmica longa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 3 (Síndrome hemolítico-urêmica)",
+    "pagina": "106"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "149, 155, 156 e 157"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 3 (Lúpus eritematoso sistêmico juvenil)",
+    "pagina": "998"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica)",
+    "pagina": "1060, 1072, 1073 e 1085"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "308"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Por que tratar sem ver o rim? Porque, nesta idade e com este quadro, a resposta ao remédio é o melhor exame.\n\nEntre 1 e 10 anos, com sintomas típicos e complemento normal, a criança é tratada como portadora de **lesão histológica mínima**, forma em que o glomérulo parece normal ao microscópio comum [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 159 e 162]]. De 80 a 90% dos casos idiopáticos respondem ao corticoide, em geral em 4 semanas [[cap. 8, p. 159]]. A USP usa a mesma faixa de idade [[Pronto-Socorro USP, cap. 59, p. 1093]].\n\nO esquema do Tratado:\n\n- **prednisona diária** 60 mg/m² ou 2 mg/kg/dia, no máximo 60 mg, por 4 a 6 semanas;\n- se houve remissão, 40 mg/m² ou 1,5 mg/kg em dias alternados, no máximo 40 mg, por mais 4 a 6 semanas, e suspender [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 164]].\n\n==Prolongar a retirada por mais de 12 semanas não reduz recidivas== e aumenta os efeitos colaterais [[cap. 8, p. 164]]. O protocolo do Ministério da Saúde de 2026 traz as mesmas doses e os mesmos prazos [[PCDT Síndrome nefrótica primária, Ministério da Saúde, 2026, p. 6]].\n\nAvise a família desde o início: cerca de 80% dos que respondem terão recidiva [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 159]]. Isso não significa falha.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2010 (questão 36) deu edema, oligúria e proteinúria num pré-escolar sem hipertensão e cobrou corticoide. Pode voltar opondo tratar logo a biopsiar antes.",
+  "correta": "**B: Prednisona diária, sem biópsia prévia.** Idade, quadro típico, C3 normal e causas secundárias afastadas autorizam começar [[Pronto-Socorro USP, cap. 59, p. 1093]] [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]]. A prednisona é a base do tratamento também na Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 309]].",
+  "incorretas": {
+   "A": "**Biópsia antes de tratar.** Fica para quem foge do padrão: menos de 1 ou mais de 10 anos, hematúria macroscópica, hipertensão grave, C3 baixo, disfunção renal ou falta de resposta ao corticoide [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162 e 163]]. O protocolo do Ministério também dispensa a biópsia no início [[PCDT Síndrome nefrótica primária, Ministério da Saúde, 2026, p. 4]].",
+   "C": "**Furosemida e restrição de água.** Trata o inchaço, não a doença. Muitos nefróticos têm pouco volume dentro do vaso, e o diurético pode piorar a função renal [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 163]]. Sem hipervolemia, a ingestão de água é livre [[cap. 8, p. 163]].",
+   "D": "**Ciclosporina primeiro.** O inibidor da calcineurina é primeira linha na forma corticorresistente [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 165]]. Este menino ainda não recebeu corticoide."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "159, 162, 163, 164 e 165"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 59 (Síndrome nefrótica)",
+    "pagina": "1093"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "309"
+   },
+   {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas: Síndrome Nefrótica Primária em Crianças e Adolescentes, Ministério da Saúde",
+    "edicao": "Portaria Conjunta SAES/SCTIE nº 87, de 15/10/2026",
+    "capitulo": "Protocolo",
+    "pagina": "4 e 6"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "A maioria das crianças nefróticas nunca precisará de biópsia. O treino é reconhecer a exceção.\n\nO Tratado lista as indicações [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162 e 163]]:\n\n- menos de 1 ano ou mais de 10 anos;\n- hematúria macroscópica, ou microscópica que persiste;\n- hipertensão grave ou disfunção renal;\n- **C3 baixo**;\n- sintomas fora do rim, como exantema ou púrpura;\n- falta de resposta ao corticoide;\n- vigilância da toxicidade dos inibidores da calcineurina.\n\nRepare no que une a lista: tudo sugere que não é lesão mínima. Nela, e também na esclerose segmentar e focal, o complemento é normal [[cap. 8, p. 162]]. ==Complemento baixo aponta para outra doença==: lúpus, glomerulonefrite membranoproliferativa, forma crescêntica, nefrite do shunt [[cap. 8, p. 162]].\n\nDois achados comuns assustam sem indicar biópsia. O colesterol alto faz parte do quadro [[cap. 8, p. 162]]. E a recidiva é a regra: cerca de 80% dos corticossensíveis recaem [[cap. 8, p. 159]]. O que pesa é não entrar em remissão [[cap. 8, p. 163]].\n\nO enunciado nomeia o Tratado porque o protocolo do Ministério da Saúde de 2026 usa uma lista mais curta: mais de 12 anos, corticorresistência ou possível causa secundária [[PCDT Síndrome nefrótica primária, Ministério da Saúde, 2026, p. 4]]. C3 baixo levanta essa última suspeita, e a resposta é a mesma.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP cobrou corticoide sem biópsia em 2010 (questão 36) e biópsia numa nefrite atípica em 2005 (questão 31). Pode juntar as duas ideias e perguntar qual nefrótico foge do padrão.",
+  "correta": "**D: Menina de 8 anos, primeiro episódio, C3 baixo.** A hipocomplementemia é, nas palavras do Tratado, indicação formal de biópsia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]]. A idade de 8 anos e o primeiro episódio não anulam esse dado.",
+  "incorretas": {
+   "A": "**Três anos, tudo típico.** É a criança entre 1 e 10 anos com complemento normal, que o Tratado manda tratar como lesão mínima [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]].",
+   "B": "**Segunda recidiva em dois anos.** Ela responde ao corticoide, e 93% dos que respondem têm lesão mínima [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 159]]. Nem chega ao critério de recidivante frequente, que pede 2 recidivas em 6 meses ou 4 em 12 no Tratado [[cap. 8, p. 160]], e 3 em 12 no protocolo do Ministério [[PCDT Síndrome nefrótica primária, Ministério da Saúde, 2026, p. 7]].",
+   "C": "**Colesterol de 430 mg/dL.** Vem do aumento da síntese hepática de lipoproteínas e da menor remoção delas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 161]]. Mede a consequência da doença, não o tipo de lesão."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "159, 160, 161, 162 e 163"
+   },
+   {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas: Síndrome Nefrótica Primária em Crianças e Adolescentes, Ministério da Saúde",
+    "edicao": "Portaria Conjunta SAES/SCTIE nº 87, de 15/10/2026",
+    "capitulo": "Protocolo",
+    "pagina": "4 e 7"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Barriga cheia de líquido, febre e dor: o líquido precisa ser examinado hoje.\n\nA **peritonite bacteriana espontânea** é a infecção da ascite sem uma causa cirúrgica no abdome [[Pronto-Socorro USP, cap. 35, p. 607]]. No nefrótico, a ascite funciona como meio de cultura [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 164]] e as defesas estão baixas pela perda urinária de IgG e de fatores do complemento [[cap. 8, p. 162]]. É uma das principais causas de morte na doença [[cap. 8, p. 164]].\n\n> **No livro:** \"Sempre na suspeita de PBE deve-se realizar a paracentese diagnóstica.\" [[Pronto-Socorro USP, cap. 35, p. 609]]\n\nA ordem importa, mas nenhuma etapa espera a outra por muito tempo:\n\n- **puncionar** logo, para não atrasar o antibiótico nem colher depois dele [[cap. 35, p. 609]];\n- **contar as células**: mais de 250 polimorfonucleares fazem o diagnóstico, sem depender da cultura [[cap. 35, p. 610 e 612]];\n- **tratar** de imediato, com cefalosporina de terceira geração, como cefotaxima ou ceftriaxona, por 5 a 10 dias [[cap. 35, p. 612]].\n\nPneumococo e E. coli são os principais agentes [[cap. 35, p. 608]].\n\nDos três livros, só a USP descreve a ordem entre punção e antibiótico, e por isso o enunciado a nomeia. No capítulo da síndrome nefrótica, o Tratado pede antibiótico precoce, sem citar a punção [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 163]]. A Soperj pede confirmação por laboratório e imagem e antibiótico de amplo espectro [[Urgências e emergências pediátricas 2023 Soperj, cap. 24, p. 260]]. Se ela for atrasar, não segure o antibiótico: a USP quer o tratamento o quanto antes e a coleta prévia de preferência [[Pronto-Socorro USP, cap. 35, p. 612]].\n\nNa questão de 2006, a banca aceitou só iniciar o antibiótico, e o enunciado não dizia haver ascite. Com ascite descrita, colha antes.\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2000 (questão 55) pediu punção do líquido e antibiótico, e o de 2006 (questão 48) pediu antibiótico no nefrótico com febre e dor abdominal. Pode voltar com a ascite descrita e a ordem das medidas como decisão.",
+  "correta": "**A: Paracentese com contagem de células e cultura e, em seguida, antibiótico venoso.** Segue o que a USP recomenda: líquido de preferência antes da primeira dose e antibiótico o quanto antes [[Pronto-Socorro USP, cap. 35, p. 612]]. Foi a resposta do TEP em 2000.",
+  "incorretas": {
+   "B": "**Laparotomia de urgência.** A dor do nefrótico pode simular apendicite [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]]. O líquido ajuda a separar: várias bactérias, proteína acima de 1,0 g/dL e glicose abaixo de 50 mg/dL sugerem causa cirúrgica, com imagem e avaliação da cirurgia [[Pronto-Socorro USP, cap. 35, p. 611]].",
+   "C": "**Furosemida e reavaliar em 24 horas.** Trata o volume da ascite e ignora a infecção. O tratamento antimicrobiano deve ser precoce [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 163]], e o diurético sem avaliar a volemia pode piorar o rim [[cap. 8, p. 163]].",
+   "D": "**Esperar a cultura.** Metade certa: a punção está correta. Mas o diagnóstico inicial não depende da cultura [[Pronto-Socorro USP, cap. 35, p. 612]], e o antibiótico deve começar o quanto antes [[cap. 35, p. 612]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "162, 163 e 164"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 35 (Peritonite bacteriana espontânea)",
+    "pagina": "607, 608, 609, 610, 611 e 612"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção V, cap. 24 (Dor abdominal aguda)",
+    "pagina": "260"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Tem água em todo lugar, menos onde ele precisa.\n\nO corpo inchado engana. Com a albumina baixa, a água passa do vaso para os tecidos, e a criança pode estar em anasarca e **hipovolêmica** ao mesmo tempo [[Pronto-Socorro USP, cap. 59, p. 1095]]. Procure os sinais do vaso vazio: ==taquicardia, extremidades frias, pulsos fracos, hipotensão, hematócrito e ureia elevados== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 163]]. Ele tem todos.\n\nA pouca urina aqui é resposta do rim à falta de volume. Forçar a diurese tira mais água de onde já falta.\n\n> **No livro:** \"Os diuréticos devem ser evitados, de forma geral, pelo risco de piora da função renal\" [[cap. 8, p. 163]]\n\nOs livros começam a reposição por caminhos diferentes:\n\n- **Tratado:** solução salina 10 a 20 mL/kg em 20 a 30 minutos, e albumina se não responder [[cap. 8, p. 163]];\n- **USP:** albumina a 20% [[Pronto-Socorro USP, cap. 59, p. 1098]];\n- **Soperj:** albumina a 20% se houver hipovolemia [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 310]].\n\nA pergunta não depende dessa diferença. O protocolo do Ministério da Saúde de 2026 é direto: nada de diurético com taquicardia, hipotensão ou enchimento capilar lento, pelo risco de trombose e de insuficiência renal [[PCDT Síndrome nefrótica primária, Ministério da Saúde, 2026, p. 23]]. Diurético tem lugar depois, no edema grave de quem não está hipovolêmico [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 163]].\n\n### Por que esta questão foi criada\n\nCriada porque o TEP de 2010 (questão 36) ofereceu diurético como isca num pré-escolar inchado, com pouca urina e pressão de 80 x 60 mmHg. Pode voltar perguntando diretamente qual prescrição é perigosa.",
+  "correta": "**C: Furosemida isolada, para reduzir o edema.** É a resposta porque a pergunta pede a prescrição perigosa. Na criança nefrótica com volume intravascular baixo, o diurético aumenta o risco de lesão renal aguda e de trombose [[Pronto-Socorro USP, cap. 59, p. 1099]].",
+  "incorretas": {
+   "A": "**Solução salina.** É a primeira medida do Tratado na hipovolemia, em 20 a 30 minutos, repetida se necessário [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 163]]. Protege o rim ao devolver fluxo.",
+   "B": "**Albumina a 20%.** Indicada na hipovolemia com hemoconcentração [[Pronto-Socorro USP, cap. 59, p. 1098]]. Tem riscos, como hipervolemia, e por isso a infusão é vigiada [[cap. 59, p. 1095 e 1098]], mas aqui corrige o problema.",
+   "D": "**Suspender o enalapril.** A USP orienta considerar essa suspensão na hipovolemia, porque a droga pode levar à injúria renal aguda [[Pronto-Socorro USP, cap. 59, p. 1098]]. É medida de proteção."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "163"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 59 (Síndrome nefrótica)",
+    "pagina": "1095, 1098 e 1099"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI, cap. 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "310"
+   },
+   {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas: Síndrome Nefrótica Primária em Crianças e Adolescentes, Ministério da Saúde",
+    "edicao": "Portaria Conjunta SAES/SCTIE nº 87, de 15/10/2026",
+    "capitulo": "Protocolo",
+    "pagina": "23"
+   }
+  ],
+  "geradoEm": "2026-12-22",
+  "conferido": false
+ }
+}
