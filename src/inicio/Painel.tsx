@@ -110,11 +110,11 @@ export default function Painel({resumo,questoes,provas,erro}:{resumo:Resumo|null
   const comData=rot.ate!==null&&rot.ate>0&&!!plano.dataProva;
   const atalhos=[
     {id:"treinar",nome:"Treinar",texto:"Monte a sessão"},
+    {id:"temas",nome:"Temas que mais caem",texto:"O que o TEP cobra"},
     {id:"revisao",nome:"Revisão",texto:revisarHoje.length?revisarHoje.length.toLocaleString("pt-BR")+" para hoje":"Em dia",contador:revisarHoje.length},
     {id:"cronograma",nome:"Cronograma",texto:comData?rot.ate+" "+plural(rot.ate!,"dia","dias")+" para o TEP":"Até a prova"},
     {id:"resumos",nome:"Resumos",texto:"Antes das questões"},
     {id:"desempenho",nome:"Desempenho",texto:"Acertos por área"},
-    {id:"temas",nome:"Temas que mais caem",texto:"O que o TEP cobra"},
     {id:"erros",nome:"Caderno de erros",texto:"O que errou"},
     {id:"favoritas",nome:"Favoritas",texto:"O que você guardou"},
     {id:"conquistas",nome:"Conquistas",texto:conquistadas+" de "+emblemas.length},

@@ -46,6 +46,9 @@ function SeloTendencia({t}:{t:Assunto["tendencia"]}) {
     {t==="alta"?<TrendingUp size={12} aria-hidden="true"/>:<TrendingDown size={12} aria-hidden="true"/>}{t==="alta"?"em alta":"em queda"}</span>;
 }
 
+/** Quantas questões do assunto já têm comentário publicado. */
+const comentadas=(m:Marca)=>m.comentadas===m.total?"todas comentadas":m.comentadas?num(m.comentadas)+(m.comentadas===1?" comentada":" comentadas"):"comentários em preparo";
+
 /** O que a pessoa já fez no assunto, em uma frase curta. */
 function progresso(m:Marca):string {
   if(!m.feitas) return "ainda não visto";
@@ -171,7 +174,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       <span className="tq-foco__marca" aria-hidden="true">{feito?<Check size={14}/>:null}</span>
       <span className="tq-foco__nome">
         <strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
-        <span className="tq-meta">{questoes(a.n)}{presenca(a)}
+        <span className="tq-meta">{questoes(a.n)} · {comentadas(m)}{presenca(a)}
           {fezAlgo&&<> · <span className={feito?"tq-foco__feito":"tq-foco__novo"}>{progresso(m)}</span></>}</span>
       </span>
       {acoes(a,false)}
@@ -244,7 +247,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           const m=marcas.get(a.chave)!;
           return <li key={a.chave} style={corDe(a.area)}>
             <strong>{a.nome}</strong>
-            <span className="tq-meta">{a.area} · {questoes(a.n)}{fezAlgo?" · "+progresso(m):""}</span>
+            <span className="tq-meta">{a.area} · {questoes(a.n)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span>
             {acoes(a,true)}
           </li>;
         })}
@@ -323,7 +326,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           <span className="tq-top__posicao">{lugarGeral.get(a.chave)}</span>
           <span className="tq-top__nome"><strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
             <span className="tq-meta">{feito&&<span className="tq-top__visto" aria-hidden="true"><Check size={13}/></span>}
-              <span className="tq-ponto" aria-hidden="true"/>{a.area} · {questoes(a.n)}{fezAlgo?" · "+progresso(m):""}</span></span>
+              <span className="tq-ponto" aria-hidden="true"/>{a.area} · {questoes(a.n)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span></span>
           {acoes(a,true)}
         </li>;
       })}</ol>
@@ -332,6 +335,9 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
     <section className="tq-proximo" aria-label="Próximos passos">
       <a className="tq-proximo__cartao" href="#/cronograma"><Objeto id="cronograma"/>
         <span><strong>Leve esta ordem para o cronograma</strong><span>Monte as metas da semana começando pelas áreas e pelos assuntos que mais caíram.</span></span>
+        <ArrowRight size={18} aria-hidden="true"/></a>
+      <a className="tq-proximo__cartao" href="#/revisao"><Objeto id="revisao"/>
+        <span><strong>Revisão</strong><span>O que você errou ou marcou com dúvida volta no dia certo. A fila de hoje está aqui.</span></span>
         <ArrowRight size={18} aria-hidden="true"/></a>
       <a className="tq-proximo__cartao" href="#/resumos"><Objeto id="resumos"/>
         <span><strong>Resumos do TEP</strong><span>{resumos.length?resumos.length+" resumos em prévia, aguardando revisão clínica.":"Biblioteca em prévia, aguardando revisão clínica."} Os assuntos com resumo têm o botão de leitura ao lado.</span></span>

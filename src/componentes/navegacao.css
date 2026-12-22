@@ -62,6 +62,12 @@
   .nav-link--secundario { display: none; }
   .cabecalho .cabecalho__marca img { width: 150px; }
 }
+/* Em telas médias o nome comprido encolhe; o leitor de tela continua ouvindo o nome inteiro. */
+.nav-link__curto { display: none; }
+@media (max-width: 50rem) {
+  .nav-link__longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav-link__curto { display: inline; }
+}
 /* No celular os destinos descem para a barra de baixo; em cima ficam a marca e as preferências. */
 @media (max-width: 40rem) {
   .cabecalho .cabecalho__interno { min-height: 56px; }
