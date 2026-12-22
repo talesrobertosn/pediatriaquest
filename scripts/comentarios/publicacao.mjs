@@ -5,7 +5,7 @@
 /** Campos que vão para o site. `pendencias` e `paginasLidas` são internos e nunca saem daqui. */
 export const CAMPOS_PUBLICOS = ["alerta", "conceito", "correta", "incorretas", "referencias", "geradoEm", "conferido"];
 export const CAMPOS_INTERNOS = ["pendencias", "paginasLidas"];
-const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina"];
+const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina", "url"]; // url: endereço oficial da norma lida fora dos livros
 
 /** Figuras citadas no texto ("![Fonte: ...](figuras/...)"): o publicar.mjs confere se o arquivo existe em public/. */
 const FIGURA = /!\[([^\]]*)\]\(([^)]+)\)/g;

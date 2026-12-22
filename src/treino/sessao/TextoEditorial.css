@@ -92,7 +92,9 @@
 .te-nota--banca, .lr-pagina .te-nota--banca { background: var(--te-cartao); border: 1px solid var(--te-traco); border-left: 5px solid #FF9F7A; }
 .te-nota--banca::before { content: "Como caiu no TEP"; background: #FF9F7A; color: #3B2A3A; }
 .te-nota--atencao, .te-nota--armadilha, .lr-pagina .te-nota--atencao, .lr-pagina .te-nota--armadilha { background: color-mix(in srgb, #FFD24D 20%, var(--te-cartao)); border: 1px solid color-mix(in srgb, #B8860B 40%, var(--te-traco)); border-left-width: 5px; }
-.te-nota--livro, .lr-pagina .te-nota--livro { background: color-mix(in srgb, #FF9F7A 10%, var(--te-cartao, var(--ped-cartao))); border: 1px solid color-mix(in srgb, #FF9F7A 45%, transparent); border-left: 5px solid #FF9F7A; font-family: var(--fonte-titulo, inherit); }
+.te-nota--livro, .lr-pagina .te-nota--livro { background: color-mix(in srgb, #FF9F7A 10%, var(--te-cartao, var(--ped-cartao))); border: 1px solid color-mix(in srgb, #FF9F7A 45%, transparent); border-left: 5px solid #FF9F7A; }
+/* Dentro da sessão, ".ped-sessao aside" troca o recuo dos quadros: o rótulo precisa do espaço de cima de volta. */
+.texto-editorial .te-nota.te-nota--livro { padding: 2.5rem 1rem 0.9rem; border-radius: var(--raio-cartao, 14px); box-shadow: none; }
 .te-nota--livro::before { content: "No livro"; background: #FF9F7A; color: #3B2A3A; }
 .te-nota--atencao::before { content: "Atenção"; background: #FFD24D; color: #3B2A3A; }
 .te-nota--armadilha::before { content: "Armadilha"; background: #FFD24D; color: #3B2A3A; }
