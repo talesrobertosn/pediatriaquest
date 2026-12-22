@@ -39,7 +39,8 @@ o repositório pediatriaquest"). Até essa data a fase era só de ideias.
 ## Pastas no computador do Tales
 
 `~/PedQuestoes/` é a pasta-mãe: `pediatriaquest/` (este repositório) e `Biblioteca/` (livros, provas e
-planilhas, fora do git).
+planilhas, fora do git). Para colocar arquivos na Biblioteca: `npm run dev` e abrir `#/biblioteca-local`
+(página só de desenvolvimento, `scripts/biblioteca-local.ts`; não existe no site publicado).
 
 ## Endereço do site
 
