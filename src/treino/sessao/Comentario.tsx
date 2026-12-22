@@ -1,25 +1,26 @@
-import {BadgeCheck,BookOpen,Check,Hourglass,Target,TriangleAlert,X} from "lucide-react";
+import {BookOpen,Check,Hourglass,Target,TriangleAlert,X} from "lucide-react";
 import type {Questao} from "../tipos";
 import type {Comentario as Dados,EstadoComentario} from "../comentarios";
 import {TextoEditorial} from "./TextoEditorial";
 import {semEco} from "./ecoAlternativa";
 import {ResumoDoTema} from "./ResumoDoTema";
+import {AvaliarComentario} from "./AvaliarComentario";
+import {letraExibida} from "./ordemAlternativas";
 import "./comentario.css";
 
 /**
  * A questão depois de corrigida, na estrutura do Orto Questões: cabeçalho do comentário, atalhos ("Neste
  * comentário"), aviso sobre o gabarito, conceito-chave, por que a correta está certa, por que as outras não
- * servem e, embaixo, o material de apoio (resumo do tema e referências).
+ * servem e, embaixo, o material de apoio (resumo do tema e referências) e a nota do comentário.
  */
 type Props={
   q:Questao; comentario:Dados|null; estado:EstadoComentario; tentar:()=>void;
-  escolhida?:string; alternativas:string[]; originais:string; rotulo:(letra:string)=>string;
-  ordem:string|null;
+  escolhida?:string; alternativas:string[]; originais:string;   ordem:string|null;
 };
 
 const suave=()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,originais,rotulo,ordem}:Props){
+export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,originais,ordem}:Props){
   const livro=q.prova.tipo==="discursiva";
   const gabarito=q.gabarito||null;
 
@@ -27,12 +28,14 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
   const letras=originais.slice(0,alternativas.length).split("");
   const analisadas=Object.keys(c?.incorretas ?? {});
   // Todas as outras letras aparecem, mesmo sem análise: sumir com uma deixaria a dúvida se o comentário está incompleto.
-  const erradas=(letras.length?letras:analisadas).filter(l=>l!==gabarito);
+  // Com a ordem nova, tudo aqui segue a letra que a pessoa viu, na sequência da tela.
+  const vista=(letra:string)=>letraExibida(ordem,letra);
+  const erradas=(letras.length?letras:analisadas).filter(l=>l!==gabarito).sort((a,b)=>vista(a).localeCompare(vista(b)));
   const idParte=(parte:string)=>"ped-cm-"+q.id.replace(/[^a-z0-9]/gi,"-")+"-"+parte;
   const partes:[string,string][]=[];
   if(c?.conceito) partes.push(["conceito","Conceito-chave"]);
   if(c&&!livro){
-    if(gabarito) partes.push(["correta","Por que a "+gabarito]);
+    if(gabarito) partes.push(["correta","Por que a "+vista(gabarito)]);
     if(erradas.length) partes.push(["alternativas",gabarito?"As outras":"Alternativas"]);
   }
   if(c) partes.push(["apoio","Material de apoio"]);
@@ -45,7 +48,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
     {estado==="falhou" && <p className="ped-cm-espera" role="status">O comentário não pôde ser carregado. <button type="button" className="ped-cm-vinculo" onClick={tentar}>Tentar de novo</button></p>}
     {estado==="pronto" && <p className="ped-cm-preparo">
       <Hourglass aria-hidden="true"/>
-      <span><strong>Comentário em preparo.</strong> {livro?"Compare a sua resposta com o caderno original.":gabarito?"Por enquanto vale o gabarito da banca: "+rotulo(gabarito)+".":"Esta questão está sem gabarito confirmado."}</span>
+      <span><strong>Comentário em preparo.</strong> {livro?"Sua resposta fica guardada para comparar quando ele chegar.":gabarito?"Por enquanto vale o gabarito da banca: "+vista(gabarito)+".":"Esta questão está sem gabarito confirmado."}</span>
     </p>}
     {estado!=="carregando" && apoio}
   </section>;
@@ -59,16 +62,12 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
       </div>
     </header>
 
-    {c.conferido
-      ? <p className="ped-cm-selo ped-cm-selo--ok"><BadgeCheck aria-hidden="true"/> Comentário conferido pela pediatra</p>
-      : <p className="ped-cm-selo"><Hourglass aria-hidden="true"/> Comentário aguardando revisão da pediatra</p>}
-
     {partes.length>=3 && <nav className="ped-cm-indice" aria-label="Neste comentário">
       <span>Neste comentário</span>
       {partes.map(([parte,nome])=><button key={parte} type="button" onClick={()=>irPara(parte)}>{nome}</button>)}
     </nav>}
 
-    {ordem && <p className="ped-cm-nota">As letras citadas no texto do comentário são as do caderno original.</p>}
+    {ordem && <p className="ped-cm-nota">Se o texto citar alguma letra, é a da prova: {[...ordem].map(l=>vista(l)+" aqui é "+l+" na prova").join(", ")}.</p>}
 
     {c.alerta && <div className="ped-cm-alerta" role="note">
       <TriangleAlert aria-hidden="true"/>
@@ -85,20 +84,19 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
       <TextoEditorial texto={c.correta} realce/>
     </section> : <>
       {gabarito
-        ? <h3 className="ped-cm-secao" id={idParte("correta")}>Por que a {gabarito} está certa</h3>
+        ? <h3 className="ped-cm-secao" id={idParte("correta")}>Por que a {vista(gabarito)} está certa</h3>
         : <h3 className="ped-cm-secao" id={idParte("alternativas")}>Alternativa por alternativa</h3>}
       {!gabarito && c.correta?.trim() && <TextoEditorial texto={c.correta} realce/>}
       <div className="ped-cm-alternativas">
         {gabarito && <article className="ped-cm-alt ped-cm-alt--certa">
           <header>
-            <b>{gabarito}</b>
+            <b>{vista(gabarito)}</b>
             <strong>{texto(gabarito) ?? "Alternativa correta"}</strong>
             <span className="ped-cm-selos">
               <i data-tipo="certa"><Check aria-hidden="true"/> Gabarito</i>
               {escolhida===gabarito && <i data-tipo="sua">Sua escolha</i>}
             </span>
           </header>
-          {ordem && <p className="ped-cm-nota">{rotulo(gabarito)}</p>}
           {c.correta?.trim()
             ? <TextoEditorial texto={semEco(c.correta,texto(gabarito))} realce/>
             : <p className="ped-cm-espera">A explicação da alternativa correta está em preparo.</p>}
@@ -110,13 +108,12 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
           const sua=escolhida===letra;
           return <article key={letra} className={"ped-cm-alt"+(sua?" ped-cm-alt--marcada":escolhida?" ped-cm-alt--discreta":"")}>
             <header>
-              <b>{letra}</b>
+              <b>{vista(letra)}</b>
               <strong>{texto(letra) ?? "Alternativa"}</strong>
               <span className="ped-cm-selos">
                 {sua ? <i data-tipo="erro"><X aria-hidden="true"/> Sua escolha</i> : <i>{gabarito?"Incorreta":"Análise"}</i>}
               </span>
             </header>
-            {ordem && <p className="ped-cm-nota">{rotulo(letra)}</p>}
             {analise
               ? <TextoEditorial texto={semEco(analise,texto(letra))} realce/>
               : <p className="ped-cm-espera">Sem análise desta alternativa.</p>}
@@ -126,6 +123,7 @@ export function Comentario({q,comentario:c,estado,tentar,escolhida,alternativas,
     </>}
 
     {apoio}
+    <AvaliarComentario key={q.id} id={q.id} versao={c.geradoEm}/>
   </section>;
 }
 
@@ -143,7 +141,7 @@ function Apoio({q,id,referencias}:{q:Questao;id:string;referencias?:Ref[]}){
     <ResumoDoTema q={q}/>
     {!!referencias?.length && <details className="ped-apoio__referencias">
       <summary>Referências · {referencias.length}</summary>
-      <ol>{referencias.map((r,i)=><li key={i}>{linhaDaReferencia(r)}{typeof r!=="string"&&r.url&&/^https:\/\//.test(r.url)&&<> <a href={r.url} target="_blank" rel="noreferrer">Abrir a fonte oficial</a></>}</li>)}</ol>
+      <ol>{referencias.map((r,i)=><li key={i}>{linhaDaReferencia(r)}</li>)}</ol>
     </details>}
   </section>;
 }

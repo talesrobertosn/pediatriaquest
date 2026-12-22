@@ -1,5 +1,5 @@
 import type {SupabaseClient} from "@supabase/supabase-js";
-import {chaveDados,pertenceAConta,versaoConta,vigiarConta} from "./historico";
+import {chaveDados,ler,pertenceAConta,versaoConta,vigiarConta} from "./historico";
 import {reciboDe,unirHistorico} from "./sincronia";
 import type {Dados} from "./tipos";
 
@@ -33,6 +33,11 @@ export async function conferirSaida(cliente:SupabaseClient,usuario:string,dados:
         chaveDados===chave||localStorage.getItem(chave)!==original)return false;
       localStorage.removeItem(chave);
       localStorage.removeItem(reciboDe(usuario));
+      localStorage.removeItem(chave.replace("ped:estudo:v1","ped:certeza-vista:v1"));
+      // As notas dos comentários saem junto, menos quando alguma ainda não chegou à conta.
+      const notas=chave.replace("ped:estudo:v1","ped:avaliacoes:v1");
+      const guardadas=Object.values(ler<Record<string,{enviada?:boolean}>>(notas,{}));
+      if(guardadas.every(a=>a?.enviada)) localStorage.removeItem(notas);
       return true;
     }catch{return false}
   };

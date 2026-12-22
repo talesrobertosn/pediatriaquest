@@ -20,6 +20,7 @@ import { GraficoColunas, Medidor } from "./graficos";
 import { Evolucao } from "./Evolucao";
 import { Assuntos, type Resumo } from "./Assuntos";
 import { ErrosComCerteza, ResumosIndicados, Retencao, type ResumoIndicado } from "./Retencao";
+import { lerVistos, marcarVistos } from "./vistos";
 import { Calendario } from "./Calendario";
 import cenaDia from "../../arte/casa/desempenho-mesa-dia.webp";
 import cenaNoite from "../../arte/casa/desempenho-mesa-noite.webp";
@@ -86,6 +87,8 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const linhas = useMemo(() => linhasAssuntos(questoes, todos, eventos, agora), [questoes, todos, eventos, agora]);
   const retencao = useMemo(() => contarRetencao(historico), [historico]);
   const certeza = useMemo(() => errosComCerteza(historico), [historico]);
+  const [vistos, verCerteza] = useState(lerVistos);
+  const novasDeCerteza = certeza.filter((id) => (historico.get(id)?.at(-1)?.em ?? 0) > (vistos[id] ?? 0)).length;
   const pendentes = useMemo(() => errosPendentes(historico), [historico]);
   const duvidas = useMemo(() => incertas(historico), [historico]);
   const porConfianca = useMemo(() => acertoPorConfianca(eventos), [eventos]);
@@ -253,7 +256,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         <Secao id="erros" rotulo="Erros e retenção" Icone={Target} titulo="O que eu realmente fixei?" texto="Cada questão que você errou, do erro novo até a consolidada, e o que ler antes de refazer.">
           <Retencao conta={retencao.conta} erradas={retencao.erradas} onRevisar={(estado: EstadoRetencao) => comecar(retencao.ids[estado])} />
           <ResumosIndicados lista={indicados} />
-          {temConfianca && <ErrosComCerteza ids={certeza} porConfianca={porConfianca} onRevisar={() => comecar(certeza)} />}
+          {temConfianca && <ErrosComCerteza ids={certeza} novas={novasDeCerteza} onVistos={() => verCerteza(marcarVistos(historico, certeza))} porConfianca={porConfianca} onRevisar={() => comecar(certeza)} />}
         </Secao>
 
         <Secao id="calendario" rotulo="Calendário" Icone={CalendarDays} titulo="Quanto e quando eu estudei?" texto="Cada quadrado é um dia. Toque num dia para ver o que você estudou.">

@@ -101,7 +101,7 @@ export function EditorQuestao({id}:{id:string}){
         <fieldset disabled={ocupado}>
           <legend>Questão</legend>
           {original.enunciado&&<Campo rotulo="Enunciado" linhas={7} marcas={false} valor={form.enunciado} mudar={enunciado=>mudar({enunciado})}/>}
-          {!original.enunciado&&<p>O enunciado desta prova fica no PDF da instituição. Aqui dá para corrigir o gabarito, a classificação e o comentário.</p>}
+          {!original.enunciado&&<p>O enunciado desta prova não está no site. Aqui dá para corrigir o gabarito, a classificação e o comentário.</p>}
           {original.imagem&&<label className="eq-marcar"><input type="checkbox" checked={form.manterImagem} onChange={e=>mudar({manterImagem:e.target.checked})}/> Manter a figura que veio com a prova</label>}
           {form.figuras.map((f,i)=><div className="eq-figura" key={f.arquivo}>
             <img src={enderecoDaFigura(f.arquivo)??undefined} alt="Figura da questão"/>
@@ -191,7 +191,7 @@ function Previa({aberta,form}:{aberta:Aberta;form:Formulario}){
       {q.alternativas&&<div className="ped-opcoes">{q.alternativas.map((a,i)=><div className="ped-opcao" key={i} data-estado={letras[i]===q.gabarito?"certa":""}>
         <button type="button" disabled><b>{letras[i]}</b><span>{a}</span></button></div>)}</div>}
       <Comentario q={q} comentario={aplicarNoComentario(aberta.comentario,edicao.comentario)} estado="pronto" tentar={()=>{}}
-        alternativas={q.alternativas??letras.split("").map(()=>"")} originais={letras} rotulo={l=>l} ordem={null}/>
+        alternativas={q.alternativas??letras.split("").map(()=>"")} originais={letras} ordem={null}/>
     </div></div>
   </aside>;
 }

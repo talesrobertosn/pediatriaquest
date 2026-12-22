@@ -35,7 +35,7 @@ function lerRascunho():Recorte{
 const DESCRICAO_TIPO:Record<Tipo,string>={
   objetiva:"Múltipla escolha do Título de Especialista em Pediatria",
   discursiva:"Casos de resposta livre, sem correção automática",
-  externa:"Residência e áreas de atuação. O enunciado fica no PDF da instituição"
+  externa:"Residência e áreas de atuação. O enunciado não está no site"
 };
 const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Outras provas"};
 const SITUACOES_LIVRES:Estado[]=["todas","novas","favoritas","notas"];
@@ -366,7 +366,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
               <Check size={16} aria-hidden="true"/>
             </button>)}
           </div>
-          {f.tipo==="externa" && <p className="tn-aviso">Nas outras provas você lê o enunciado no PDF da instituição e marca a resposta aqui. A busca usa os dados dos cadernos.</p>}
+          {f.tipo==="externa" && <p className="tn-aviso">Nas outras provas o enunciado não está no site: com a prova em mãos, você marca a resposta aqui. A busca usa os dados dos cadernos.</p>}
           {livres && <p className="tn-aviso">Nas discursivas você escreve a resposta e compara com o padrão. Não há correção automática.</p>}
         </>)}
 

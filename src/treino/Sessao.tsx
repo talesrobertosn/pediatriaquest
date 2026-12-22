@@ -1,31 +1,40 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Clock, Flag, Grid3X3, Keyboard, Pause, Play, Settings } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Ellipsis, Flag, Flame, Grid3X3, Keyboard, Pause, Play, Settings, Timer } from "lucide-react";
 import type { Questao, SessaoProps } from "./tipos";
-import { Personagem } from "../componentes/Personagem";
 import { Janela } from "./sessao/Leitura";
 import { Cartao } from "./sessao/Questao";
-import { abrir, confirmar, cronometrar, estadoItem, formatar, type Estado, type Item } from "./sessao/motor";
+import { autoavaliavel, abrir, confirmar, cronometrar, discursiva, estadoItem, formatar, type Avaliacao, type Estado, type Item } from "./sessao/motor";
 import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
 import {PortaoConta} from "../componentes/ConviteConta";
 import {escolhaTrazida} from "./passagem";
 import {exigeConta} from "./situacaoConta";
-import {letraExibida} from "./sessao/ordemAlternativas";
 import {SaldoTreino} from "./sessao/SaldoTreino";
+import {FimSessao} from "./sessao/FimSessao";
+import {ResultadoSessao} from "./sessao/ResultadoSessao";
+import {montarResultado} from "./sessao/calculosDaSessao";
+import {questoesDoTema} from "./sessao/treinarTema";
+import {fraseDaSequencia} from "./sessao/devolutiva";
+import {usarDeslizar} from "./sessao/usarDeslizar";
+import {carregarComentario} from "./comentarios";
+import {usarNome} from "./nome";
+import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
 import {entregaMaisRecente,entregarUmaVez} from "./sessao/entrega";
-import {chaveSessao,vigiarConta} from "./historico";
+import {chaveSessao,registros,vigiarConta} from "./historico";
 import "./sessao.css";
 
-type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa" | "Conta";
+type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa" | "Conta" | "Fim";
+type Desfeito = {id:string;nome:string;favorita?:true;item?:Item};
 const atalhos = [
   ["1 a 5","Selecionar alternativa"], ["Shift + número","Riscar ou restaurar"],
-  ["Enter","Confirmar ou avançar"], ["← / →","Questão anterior ou próxima"],
-  ["S / D / C","Certeza, dúvida ou chute"], ["F / R","Favoritar ou marcar para rever"],
+  ["Enter","Confirmar ou avançar"], ["S / D / C","Certeza, dúvida ou chute"],
+  ["← / →","Questão anterior ou próxima (também P e N)"], ["F / R","Favoritar ou marcar para rever"],
   ["A","Anotar na questão"], ["Esc","Fechar a nota e voltar à questão"],
-  ["M","Mapa de questões"], ["E","Mostrar ou ocultar temas"], ["L","Leitura do comentário"], ["?","Atalhos"]
+  ["M","Mapa de questões"], ["E","Mostrar ou ocultar temas"], ["L","Modo leitura, depois do gabarito"], ["?","Atalhos"]
 ];
+const semMovimento=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Quantas das últimas respostas corrigidas, todas desta sessão, foram acertos em sequência. */
 function contarSeguidas(historico:SessaoProps["dados"]["historico"],itens:Record<string,Item>) {
@@ -33,61 +42,92 @@ function contarSeguidas(historico:SessaoProps["dados"]["historico"],itens:Record
   for(let i=historico.length-1;i>=0&&historico[i].certa&&itens[historico[i].id]?.enviada;i--) n++;
   return n;
 }
+const vista=(chave:string)=>{try{return sessionStorage.getItem(chave)==="1"}catch{return true}};
+const marcarVista=(chave:string)=>{try{sessionStorage.setItem(chave,"1")}catch{ /* sem armazenamento: pode aparecer de novo */ }};
 
 export function Sessao(props:SessaoProps) {
   if (!props.questoes.length) return <section><h1>Sessão vazia</h1><button onClick={props.sair}>Voltar ao treino</button></section>;
   return <Caderno key={chaveSessao(props.chave)} {...props}/>;
 }
 
-function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,reiniciar}:SessaoProps) {
+function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,reiniciar,acervo,iniciar,revisao,titulo}:SessaoProps) {
   const armazenamento = chaveSessao(chave);
+  // Questão aberta pelo link, fora de uma sessão: responde sozinha e não tem mapa, próxima nem resultado.
+  const avulsa = chave.startsWith("questao-");
+  const simulado = modo==="simulado";
   const {prefs,alternar,ajustar} = usarPreferenciasSessao();
+  const nome = usarNome();
+  const oculto = useRef({desde:document.visibilityState==="hidden"?Date.now():0,ms:0});
   const [estado, salvar] = useState(()=>{
     let salvo=abrir(armazenamento,questoes,modo);
+    if(avulsa&&salvo.itens[questoes[0].id]?.enviada){
+      // Recarregar no mesmo dia mostra a resposta dada; em outro dia, a questão volta em branco.
+      const ultima=dados.historico.filter(t=>t.id===questoes[0].id).at(-1);
+      if(ultima&&chaveDoDia(ultima.data)!==chaveDoDia()) salvo={...salvo,itens:{},ordens:undefined,fim:false,decorrido:0,inicio:Date.now(),criada:Date.now()};
+    }
+    // Com o site fechado ninguém está lendo: no treino o relógio recomeça agora; no simulado ele correu, a questão não.
+    if(!salvo.fim&&!salvo.pausada){
+      if(simulado) oculto.current.ms=Math.max(0,Date.now()-salvo.inicio);
+      else salvo={...salvo,inicio:Date.now()};
+    }
     // A alternativa que a pessoa marcou antes de entrar na conta volta marcada, ainda por confirmar.
     const trazida=escolhaTrazida();
     if(trazida&&!salvo.fim&&questoes.some(v=>v.id===trazida.id)&&!salvo.itens[trazida.id]?.valor)
       salvo={...salvo,itens:{...salvo.itens,[trazida.id]:{...salvo.itens[trazida.id],valor:trazida.valor}}};
-    if (salvo.ordens || modo==="simulado") return salvo;
+    if (salvo.ordens || simulado) return salvo;
     return prepararOrdens(salvo,questoes,dados.historico,chave,prefs.embaralhar);
   });
   const [agora, relogio] = useState(Date.now);
   const [erro, falhou] = useState(false);
   const [modal, exibir] = useState<Modal | null>(null);
   const [revisando, revisar] = useState(false);
+  const [leitura, ler] = useState(false);
+  const [naProva, mostrarNaProva] = useState(false);
+  const [reveladas, revelar] = useState<string[]>([]);
+  const [desfeito, lembrar] = useState<Desfeito>();
+  const [elogio, elogiar] = useState("");
+  const [avisoTempo, avisar] = useState("");
+  const [dica, dicar] = useState<""|"dedo"|"teclas">("");
 
-  const {leitura,fonte}=prefs;
-  const temas=modo==="simulado"?"etiquetasSimulado":"etiquetas";
-  const etiquetas=prefs[temas];
+  const {fonte}=prefs;
+  const temas=simulado?"etiquetasSimulado":"etiquetas";
   const pomo=usarPomodoro(prefs.pomodoro&&!estado.fim&&!estado.pausada,prefs.somPomodoro);
   const ativo=correndo(pomo.estado);
-  const toque = useRef<{x:number;y:number}>();
+  const area = useRef<HTMLElement>(null);
+  const barra = useRef<HTMLDivElement>(null);
+  const palco = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
   const topo = useRef<HTMLHeadingElement>(null);
-  const botaoNotas=useRef<HTMLButtonElement>(null);
+  const caixaNotas=useRef<HTMLDetailsElement>(null);
   const {pos,itens,fim,pausada,limite} = estado;
   const q = questoes[pos], total=questoes.length;
   const item = itens[q.id] ?? {};
-  const simulado = modo==="simulado";
-  const proximaFigura=questoes[pos+1]?.imagem;
+  const proxima=questoes[pos+1];
+  const proximaFigura=proxima?.imagem;
   useEffect(()=>{
     if(!fim&&!pausada&&!q.imagem&&proximaFigura)return anteciparFigura(proximaFigura);
   },[fim,pausada,q.imagem,proximaFigura]);
-  const ordem=simulado?null:validarOrdem(q,estado.ordens?.[q.id]);
+  // No treino, o comentário desta e da próxima já vem no caminho: quando a pessoa responde, ele está pronto.
+  useEffect(()=>{
+    if(simulado&&!fim) return;
+    for(const v of [q,proxima]) if(v?.comentada) carregarComentario(v).catch(()=>{ /* a questão tenta de novo ao corrigir */ });
+  },[q,proxima,simulado,fim]);
+  const guardada=simulado?null:validarOrdem(q,estado.ordens?.[q.id]);
+  const ordem=naProva?null:guardada;
   const corrigir = fim || !!item.enviada;
   const encerrada = useRef(fim);
   const duracao = estado.decorrido + (fim || pausada ? 0 : Math.max(0,agora-estado.inicio));
   const esgotado = !!limite && duracao >= limite;
   const status = (v:Questao) => estadoItem(v,itens[v.id],simulado,fim);
-  const feitas = questoes.filter(v=>!["Em branco","Rascunho"].includes(status(v))).length;
+  const pendente=(v:Questao)=>["Em branco","Rascunho"].includes(status(v));
+  const feitas = questoes.filter(v=>!pendente(v)).length;
   const marcadas = questoes.filter(v=>itens[v.id]?.revisar);
   const rascunhos = questoes.filter(v=>status(v)==="Rascunho").length;
   const acertos = questoes.filter(v=>status(v)==="Acerto").length;
-  const erradas = questoes.filter(v=>status(v)==="Erro");
-  const avaliadas = acertos+erradas.length;
+  const avaliadas = acertos+questoes.filter(v=>status(v)==="Erro").length;
   const seguidas = contarSeguidas(dados.historico,itens);
-  const marcada = item.valor?.trim();
-  const convite = !marcada ? q.prova.tipo==="discursiva"?"Escreva a sua resposta":"Escolha uma alternativa"
-    : q.prova.tipo==="discursiva" ? "Registrar resposta" : "Responder "+letraExibida(ordem,marcada);
+  const lembrarAntes = !!revisao?.recuperacaoAtiva&&!discursiva(q)&&!corrigir&&!item.valor&&!reveladas.includes(q.id);
+  const completa = feitas===total&&!fim&&!avulsa;
 
   const [vigente]=useState(()=>vigiarConta());
   const atual=useRef(estado);
@@ -109,6 +149,21 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     catch { falhou(true); }
     return true;
   }
+  /** Fecha a conta do tempo até `data`. Aba escondida não conta como tempo na questão. */
+  function marcarTempo(data:number){
+    const o=oculto.current,ms=o.ms+(o.desde?data-o.desde:0);
+    o.ms=0;if(o.desde)o.desde=data;
+    return cronometrar(estado,q,data,ms);
+  }
+  useEffect(()=>{
+    function mudou(){
+      const o=oculto.current;
+      if(document.visibilityState==="hidden") o.desde||=Date.now();
+      else if(o.desde){o.ms+=Date.now()-o.desde;o.desde=0}
+    }
+    document.addEventListener("visibilitychange",mudou);
+    return ()=>document.removeEventListener("visibilitychange",mudou);
+  },[]);
   useEffect(()=>{
     montada.current=true;
     gravar(estado);
@@ -126,63 +181,102 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   function trocar(parcial:Item) {
     gravar({...estado,itens:{...itens,[q.id]:{...item,...parcial}}});
   }
+  /** Marcar de novo a mesma alternativa não desmarca (como no Orto). No simulado, marcar já responde. */
   function escolher(letra:string) {
-    if (corrigir || pausada) return;
-    trocar({valor: item.valor===letra ? "" : letra, riscos:item.riscos?.filter(l=>l!==letra)});
+    if (corrigir || pausada || lembrarAntes || item.valor===letra) return;
+    trocar({valor:letra, riscos:item.riscos?.filter(l=>l!==letra)});
   }
   function riscar(letra:string) {
-    if (corrigir || pausada) return;
+    if (corrigir || pausada || lembrarAntes) return;
     const riscos = item.riscos ?? [];
+    lembrar({id:q.id,nome:"alternativa riscada",item:{riscos,valor:item.valor}});
     trocar({riscos:riscos.includes(letra)?riscos.filter(r=>r!==letra):[...riscos,letra],
       valor:item.valor===letra?"":item.valor});
   }
-  function subir() {
-    window.scrollTo(0,0);
+  function marcar(){lembrar({id:q.id,nome:"marca para rever",item:{revisar:!!item.revisar}});trocar({revisar:!item.revisar})}
+  function favorita(){lembrar({id:q.id,nome:"favorita",favorita:true});favoritar(q.id)}
+  function desfazer(){
+    if(!desfeito) return;
+    if(desfeito.favorita) favoritar(q.id);
+    else if(desfeito.item&&!(corrigir&&"riscos" in desfeito.item)) trocar(desfeito.item);
+    lembrar(undefined);
+  }
+  function focarTitulo() {
     requestAnimationFrame(()=>{
       if(!document.activeElement?.matches("textarea,input,select,[contenteditable=true]")&&!document.querySelector("dialog[open]")){
         topo.current?.focus({preventScroll:true});
       }
     });
   }
+  // Trocar de questão só sobe, e só até o começo do cartão, logo abaixo da barra. Sem animação de rolagem.
+  const anterior=useRef(pos);
+  useLayoutEffect(()=>{
+    if(anterior.current===pos) return;
+    const el=palco.current;
+    if(el&&!el.dataset.deslizou&&!semMovimento()) el.animate?.(
+      [{transform:"translateX("+(pos>anterior.current?32:-32)+"px)",opacity:.25},{transform:"none",opacity:1}],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)"});
+    anterior.current=pos;
+    const fixo=barra.current?.getBoundingClientRect().bottom ?? 0;
+    const cartao=el?.querySelector(".ped-cartao")?.getBoundingClientRect().top ?? fixo;
+    if(cartao<fixo) window.scrollBy({top:cartao-fixo-12,behavior:"instant" as ScrollBehavior});
+    focarTitulo();
+  },[pos]);
   function ir(n:number) {
     if (n<0 || n>=total) return;
-    gravar({...cronometrar(estado,q,Date.now()),pos:n});
-    exibir(null); revisar(true); subir();
+    const novo=marcarTempo(Date.now());
+    if(!gravar({...novo,pos:n})) return;
+    if(menu.current) menu.current.open=false;
+    ler(false);mostrarNaProva(false);dicar("");
+    exibir(null);
+    if(fim&&!revisando) window.scrollTo(0,0);
+    revisar(true);
   }
+  function verResultado(){revisar(false);window.scrollTo(0,0)}
   // Sem conta dá para ler e marcar; registrar e ver o gabarito pedem a conta. Nada do que foi marcado se perde.
   function comConta(acao:()=>void){if(exigeConta()) exibir("Conta");else entregar(acao)}
-  function responder(){if(!corrigir&&item.valor?.trim()) comConta(confirmarItem)}
+  const respondivel=!!item.valor?.trim()||autoavaliavel(q);
+  function responder(){if(!corrigir&&!simulado&&!lembrarAntes&&respondivel) comConta(confirmarItem)}
   function confirmarItem() {
-    if (corrigir || simulado || !item.valor?.trim() || pausada) return;
+    if (corrigir || pausada) return;
     const data=Date.now();
-    const novo=cronometrar(estado,q,data);
+    const novo=marcarTempo(data);
     novo.itens[q.id].enviada=true;
     if(!gravar(novo))return;
     lembrarPosicao(q,ordem,data);
-    registrar([confirmar(q,novo.itens[q.id],modo,data)]);
+    // A discursiva com resposta esperada entra no histórico quando a pessoa diz como foi.
+    if(!autoavaliavel(q)) registrar([confirmar(q,novo.itens[q.id],modo,data)]);
   }
-  function concluir(){comConta(finalizar)}
+  function avaliar(avaliacao:Avaliacao){
+    if(!corrigir||item.avaliacao) return;
+    entregar(()=>{
+      const novo={...item,enviada:true,avaliacao};
+      if(gravar({...estado,itens:{...itens,[q.id]:novo}})) registrar([confirmar(q,novo,modo,Date.now())]);
+    });
+  }
+  function concluir(){exibir(null);comConta(finalizar)}
   function finalizar() {
     if (encerrada.current) return;
     const data=Date.now();
-    const novo=cronometrar(estado,q,data);
+    const novo=marcarTempo(data);
     const pendentes = questoes.filter(v=>novo.itens[v.id]?.valor?.trim() && !novo.itens[v.id].enviada);
-    const lote=pendentes.map(v=>confirmar(v,novo.itens[v.id],modo,data));
+    const lote=pendentes.filter(v=>!autoavaliavel(v)).map(v=>confirmar(v,novo.itens[v.id],modo,data));
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};
     if(!gravar({...novo,fim:true,pausada:false}))return;
     encerrada.current=true;
     if (!simulado) for (const v of pendentes) lembrarPosicao(v,validarOrdem(v,estado.ordens?.[v.id]),data);
     if (lote.length) registrar(lote);
-    exibir(null); revisar(false); subir();
+    exibir(null); verResultado();
   }
   function avancar() {
     if (pos+1<total) ir(pos+1);
-    else if (fim) { revisar(false); subir(); }
+    else if (avulsa) return;
+    else if (fim) verResultado();
+    else if (completa) concluir();
     else exibir("Encerrar sessão");
   }
   function pausar() {
     const agora=Date.now();
-    gravar({...cronometrar(estado,q,agora),inicio:agora,pausada:!pausada});
+    gravar({...marcarTempo(agora),inicio:agora,pausada:!pausada});
     relogio(agora); exibir(null);
   }
 
@@ -194,37 +288,117 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   useEffect(()=>{
     if (esgotado && !fim && !pausada) concluir();
   },[esgotado,fim,pausada]);
+
+  // Ao responder a última, o fim da sessão se apresenta sozinho, uma vez.
+  const feitasAntes=useRef(feitas);
+  useEffect(()=>{
+    const antes=feitasAntes.current;
+    feitasAntes.current=feitas;
+    const chaveFim="ped:fim-visto:"+armazenamento;
+    if(!completa||antes>=feitas||vista(chaveFim)) return;
+    const t=window.setTimeout(()=>{
+      if(document.querySelector("dialog[open]")) return;
+      marcarVista(chaveFim);exibir("Fim");
+    },simulado?300:900);
+    return ()=>window.clearTimeout(t);
+  },[feitas,completa]);
+  // Cinco e dez acertos seguidos, na barra do alto, por um instante.
+  const seguidasAntes=useRef(seguidas);
+  useEffect(()=>{
+    const antes=seguidasAntes.current;
+    seguidasAntes.current=seguidas;
+    if(simulado||seguidas!==antes+1) return;
+    const frase=fraseDaSequencia(seguidas,nome);
+    if(frase) elogiar(frase);
+  },[seguidas]);
+  useEffect(()=>{
+    if(!elogio) return;
+    const t=window.setTimeout(()=>elogiar(""),3600);
+    return ()=>window.clearTimeout(t);
+  },[elogio]);
+  // Simulado com tempo: um aviso calmo com 15 e com 5 minutos, uma vez cada.
+  const falta=limite?limite-duracao:Infinity;
+  const faixaTempo=!limite||fim?0:falta<=5*60000?5:falta<=15*60000?15:0;
+  const faixaAntes=useRef(faixaTempo);
+  useEffect(()=>{
+    const antes=faixaAntes.current;
+    faixaAntes.current=faixaTempo;
+    if(!faixaTempo||antes===faixaTempo||limite<=faixaTempo*60000) return;
+    avisar(faixaTempo===15?"Faltam 15 minutos. Dá tempo de rever as marcadas.":"Faltam 5 minutos. O que estiver marcado entra na entrega.");
+    const t=window.setTimeout(()=>avisar(""),9000);
+    return ()=>window.clearTimeout(t);
+  },[faixaTempo]);
+
+  // A altura do que fica preso no alto: é até ali que a página sobe e é ali que o comentário começa.
+  useEffect(()=>{
+    const pagina=area.current,cabecalho=document.querySelector<HTMLElement>(".cabecalho");
+    if(!pagina||!barra.current) return;
+    const medir=()=>{
+      const alto=cabecalho&&getComputedStyle(cabecalho).position==="sticky"?cabecalho.offsetHeight:0;
+      pagina.style.setProperty("--ped-cab",alto+"px");
+      pagina.style.setProperty("--ped-topo-fixo",alto+(barra.current?.offsetHeight??0)+"px");
+    };
+    const olho=new ResizeObserver(medir);
+    olho.observe(barra.current);if(cabecalho) olho.observe(cabecalho);
+    medir();
+    return ()=>olho.disconnect();
+  },[fim&&!revisando]);
+
+  const espiar=usarDeslizar({area,palco,pronto:!fim||revisando,ativo:!modal&&!pausada,podeAvancar:pos+1<total,podeVoltar:pos>0,
+    aoAvancar:()=>ir(pos+1),aoVoltar:()=>ir(pos-1)});
+  // A dica de trocar de questão: três segundos, uma vez por sessão. Qualquer toque a dispensa.
+  const espiarAtual=useRef(espiar);espiarAtual.current=espiar;
+  useEffect(()=>{
+    const chaveDica="ped:dica-vista:"+armazenamento;
+    if(total<2||fim||vista(chaveDica)) return;
+    const dedo=window.matchMedia("(pointer: coarse)").matches;
+    let fechar=0;
+    const abre=window.setTimeout(()=>{
+      if(document.querySelector("dialog[open]")) return;
+      marcarVista(chaveDica);dicar(dedo?"dedo":"teclas");
+      if(dedo) espiarAtual.current();
+      fechar=window.setTimeout(()=>dicar(""),3000);
+    },900);
+    return ()=>{window.clearTimeout(abre);window.clearTimeout(fechar)};
+  },[armazenamento]);
+
   useEffect(()=>{
     function teclado(e:KeyboardEvent) {
       if (e.defaultPrevented || e.isComposing || document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]') || pausada || (fim && !revisando) || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
-      if ((e.target as HTMLElement)?.closest("textarea,input,select,[contenteditable=true]")) return;
+      const alvo=e.target as HTMLElement;
+      if (alvo?.closest("textarea,input,select,[contenteditable=true]")) return;
       const k=e.key.toLowerCase();
       const digito=Number(e.code.match(/^(?:Digit|Numpad)(\d)$/)?.[1] ?? k);
       if (digito>0 && digito<=(q.alternativas?.length ?? q.letras?.length ?? 0)) {
         const letra=ordem?.[digito-1] ?? q.letras?.[digito-1] ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[digito-1];
         if (e.shiftKey) riscar(letra); else escolher(letra);
         topo.current?.focus({preventScroll:true});
-      } else if (k==="enter" && !(e.target as HTMLElement)?.closest("button,a,summary")) {
-        if (corrigir || simulado) avancar(); else responder();
-      } else if (k==="arrowright" || k==="n") avancar();
+      // Com o foco na alternativa ou na confiança que a pessoa acabou de clicar, Enter confirma a resposta.
+      } else if (k==="enter" && (!alvo?.closest("button,a,summary") || alvo.closest(".ped-opcao>button:first-child,.ped-segmentos button"))) {
+        if (corrigir || simulado) avancar(); else if(lembrarAntes) revelar(r=>[...r,q.id]); else responder();
+      } else if (k==="arrowright" || k==="n") { if(pos+1<total) ir(pos+1); else if(!avulsa) avancar(); }
       else if (k==="arrowleft" || k==="p") ir(pos-1);
       else if (k==="a") {
-        const campo=document.querySelector<HTMLTextAreaElement>(".ped-cartao textarea[data-nota-questao]");
-        if(campo)campo.focus();else botaoNotas.current?.click();
+        if(!caixaNotas.current) return;
+        caixaNotas.current.open=true;
+        caixaNotas.current.querySelector("textarea")?.focus();
       }
-      else if (k==="m") exibir("Mapa");
-      else if (k==="f") favoritar(q.id);
-      else if (k==="r") trocar({revisar:!item.revisar});
+      else if (k==="m" && !avulsa) exibir("Mapa");
+      else if (k==="f") favorita();
+      else if (k==="r") marcar();
       else if (k==="e") alternar(temas);
-      else if (k==="l") alternar("leitura");
+      else if (k==="l" && corrigir) ler(!leitura);
       else if (k==="?") exibir("Atalhos");
-      else if (["s","d","c"].includes(k) && !corrigir) trocar({confianca:k==="s"?"seguro":k==="d"?"duvida":"chute"});
+      else if (["s","d","c"].includes(k) && !corrigir && !simulado && !discursiva(q)) trocar({confianca:k==="s"?"seguro":k==="d"?"duvida":"chute"});
       else return;
       e.preventDefault();
     }
     window.addEventListener("keydown",teclado);
     return ()=>window.removeEventListener("keydown",teclado);
   });
+
+  if (fim && !revisando) return <ResultadoSessao {...{questoes,dados,estado,simulado,reiniciar,acervo,iniciar,revisao,titulo}}
+    esgotado={!!limite&&estado.decorrido>=limite} abrir={ir}/>;
 
   const mapa = <div className="ped-mapa" aria-label="Questões da sessão">
     {questoes.map((v,n)=><button key={v.id} title={v.prova.nome+" · "+v.numero}
@@ -233,47 +407,41 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       {n+1}{itens[v.id]?.revisar?<Flag/>:status(v)==="Acerto"?<Check/>:null}
     </button>)}
   </div>;
-  if (fim && !revisando) return <section className="ped-sessao ped-balanco">
-    <Personagem quem="pepe" movimento="festa" tamanho={126}/>
-    <h1 ref={topo} tabIndex={-1}>{esgotado?"Tempo esgotado":"Sessão concluída"}</h1>
-    <p>{feitas} de {total} respondidas em {formatar(estado.decorrido)}. {total-feitas} em branco.</p>
-    <h2>{avaliadas ? acertos+" de "+avaliadas+" acertos nas questões corrigidas" : "Sem questões pontuadas"}</h2>
-    <SaldoTreino historico={dados.historico}/>
-    <p>{feitas-avaliadas} respostas sem nota. {marcadas.length} marcadas para rever.</p>
-    {questoes.some(v=>v.prova.ano===2021 && v.prova.tipo==="objetiva") && <p>A correção do TEP 2021 usa a chave provisória do PedCurso.</p>}
-    <div className="ped-linha">
-      <button className="ped-principal" onClick={()=>ir(0)}>Revisar respostas</button>
-      {!!erradas.length && <button onClick={()=>reiniciar(erradas.map(v=>v.id))}>Refazer erros</button>}
-      {!!marcadas.length && <button onClick={()=>reiniciar(marcadas.map(v=>v.id))}>Treinar marcadas</button>}
-      <button onClick={()=>reiniciar(questoes.map(v=>v.id))}>Recomeçar</button>
-      <button onClick={sair}>Voltar ao treino</button>
-    </div>
-    {mapa}
-  </section>;
-
-  const lateral = prefs.mapa || prefs.atalhos;
+  const lateral = !avulsa&&(prefs.mapa || prefs.atalhos);
   const placar = (prefs.placar||simulado||fim)&&<p>{simulado&&!fim?"Você pode mudar a resposta até a entrega.":avaliadas?acertos+" acertos em "+avaliadas+" corrigidas.":"Sem correção até o momento."}</p>;
+  const encerrar=()=>{ if (fim) { exibir(null); verResultado(); } else exibir("Encerrar sessão"); };
   const acoes = <>
         <button onClick={()=>exibir("Atalhos")}><Keyboard/>Atalhos</button>
-        <button onClick={()=>{ if (fim) { exibir(null); revisar(false); subir(); } else exibir("Encerrar sessão"); }}>{fim?"Resultado":"Encerrar sessão"}</button>
+        <button onClick={encerrar}>{fim?"Resultado":"Encerrar sessão"}</button>
   </>;
-  const janela=pausada?"Pausa":modal;
+  const aberta=pausada?"Pausa":modal;
   const retomar=()=>pausada?pausar():exibir(null);
-  return <section className="ped-sessao">
-    <div className="ped-linha ped-barra">
-      <button onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...cronometrar(estado,q,Date.now()),pausada:true}); sair(); }}><ArrowLeft/>Sair</button>
-      <h1 ref={topo} tabIndex={-1}>{fim?"Revisão":simulado?"Simulado":"Treino"} · {pos+1} de {total}</h1>
-      <span className="ped-tempo" role="timer"><Clock/>{formatar(limite&&!fim ? limite-duracao : duracao)}</span>
-      {!fim && <button aria-label="Pausar sessão" title="Pausar" onClick={pausar}><Pause/></button>}
-      <button title="Preferências" aria-label="Preferências" onClick={()=>exibir("Preferências")}><Settings/></button>
-      <button aria-haspopup="dialog" onClick={()=>exibir("Mapa")}><Grid3X3/>Mapa</button>
+  const nomeAvancar=pos+1<total?"Próxima questão":fim||completa?"Ver o resultado":"Concluir a sessão";
+  const pendentesDepois=questoes.findIndex((v,n)=>n>pos&&pendente(v));
+  const proximaPendente=pendentesDepois>=0?pendentesDepois:questoes.findIndex((v,n)=>n!==pos&&pendente(v));
+  const viva=avisoTempo||elogio||(prefs.placar&&!simulado&&!avulsa&&(seguidas>=3?seguidas+" acertos seguidos":avaliadas?acertos+" de "+avaliadas+" certas":""));
+  const doTema=avulsa&&corrigir?questoesDoTema(acervo,q.tema,registros(dados),new Set([q.id])):[];
+  const resumoFim=aberta==="Fim"?montarResultado(questoes,itens,simulado,estado.ordens):null;
+  return <section className="ped-sessao ped-gestos" ref={area}>
+    <div className="ped-topo" ref={barra}>
+      <div className="ped-linha ped-barra">
+        <button aria-label="Sair da sessão" onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); sair(); }}><ArrowLeft/><span className="ped-largo">Sair</span></button>
+        <h1 ref={topo} tabIndex={-1}><span className="ped-largo">{fim?"Revisão":simulado?"Simulado":avulsa?"Questão":revisao?"Revisão":"Treino"}{!avulsa&&" · "}</span>{!avulsa&&<>{pos+1} de {total}</>}</h1>
+        {!avulsa&&<span className="ped-viva" data-destaque={!!(avisoTempo||elogio)}>{viva?<>{avisoTempo?<Clock/>:(elogio||seguidas>=3)&&<Flame/>}{viva}</>:feitas+" de "+total+" respondidas"}</span>}
+        <span className="ped-oculto" role="status" aria-live="polite">{avisoTempo||elogio}</span>
+        <span className="ped-tempo" role="timer" data-acabando={falta<=300000}><Clock/>{formatar(limite&&!fim ? limite-duracao : duracao)}</span>
+        {!fim && !avulsa && <button aria-label="Pausar sessão" title="Pausar" onClick={pausar}><Pause/></button>}
+        <button title="Preferências" aria-label="Preferências" onClick={()=>exibir("Preferências")}><Settings/></button>
+        {!avulsa&&<button aria-haspopup="dialog" aria-label="Mapa de questões" title="Mapa (M)" onClick={()=>exibir("Mapa")}><Grid3X3/><span className="ped-largo">Mapa</span></button>}
+        {corrigir&&!avulsa&&<button className="ped-principal ped-barra__proxima" onClick={avancar}>{pos+1<total?"Próxima":fim?"Resultado":"Concluir"}<ArrowRight/></button>}
+      </div>
+      {avulsa?null:total<=40 ? <div className="ped-trilha" role="group" aria-label={feitas+" de "+total+" respondidas"}>
+        {questoes.map((v,n)=><button key={v.id} data-estado={status(v)} data-rever={!!itens[v.id]?.revisar} aria-current={n===pos?"step":undefined}
+          aria-label={"Questão "+(n+1)+", "+status(v)} title={"Questão "+(n+1)+" · "+status(v)} onClick={()=>ir(n)}/>)}
+      </div> : <progress max={total} value={feitas} aria-label="Questões respondidas"/>}
     </div>
-    {total>1&&total<=40 ? <div className="ped-trilha" role="group" aria-label={feitas+" de "+total+" respondidas"}>
-      {questoes.map((v,n)=><button key={v.id} data-estado={status(v)} data-rever={!!itens[v.id]?.revisar} aria-current={n===pos?"step":undefined}
-        aria-label={"Questão "+(n+1)+", "+status(v)} title={"Questão "+(n+1)+" · "+status(v)} onClick={()=>ir(n)}/>)}
-    </div> : <progress max={total} value={feitas} aria-label="Questões respondidas"/>}
     {prefs.pomodoro&&!fim&&<div className="ped-pomodoro ped-linha">
-      <strong role="timer">{pomo.estado.fase==="foco"?"Foco":"Pausa"} · {formatarRelogio(restante(pomo.estado,pomo.agora))}</strong>
+      <strong role="timer"><Timer/> {pomo.estado.fase==="foco"?"Foco":"Pausa"} · {formatarRelogio(restante(pomo.estado,pomo.agora))}</strong>
       <button onClick={ativo?pomo.pausar:pomo.iniciar} aria-label={ativo?"Pausar Pomodoro":"Iniciar Pomodoro"}>{ativo?<Pause/>:<Play/>}</button>
       <button onClick={pomo.reiniciar}>Reiniciar fase</button>
       <select aria-label="Minutos de foco e pausa" value={pomo.estado.minutosFoco} onChange={e=>{
@@ -285,22 +453,22 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     </div>}
     {erro && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
     <div className={lateral ? "ped-paineis" : undefined}>
-      <div style={{fontSize:fonte+"%"}}
-        onTouchStart={e=>{
-          const p=e.touches[0];
-          toque.current=e.touches.length===1 && !(e.target as HTMLElement).closest("textarea,button,dialog")?{x:p.clientX,y:p.clientY}:undefined;
-        }} onTouchEnd={e=>{
-          const a=toque.current,b=e.changedTouches[0]; toque.current=undefined;
-          if(!a || e.touches.length || window.getSelection()?.toString()) return;
-          if(Math.abs(a.x-b.clientX)>85 && Math.abs(a.y-b.clientY)<40) ir(pos+(a.x>b.clientX?1:-1));
-        }}>
-        <Cartao botaoNotas={botaoNotas} key={q.id} {...{q,item,dados,favoritar,anotar,trocar,escolher,riscar,corrigir,leitura,etiquetas,ordem,seguidas}}/>
-        {prefs.dicasTeclado&&<small>1 a 5 para selecionar · Shift + número para riscar · A para anotar · ? para ver atalhos</small>}
-        <div className="ped-linha ped-rodar" data-corrigida={corrigir}>
-          <button disabled={!pos} onClick={()=>ir(pos-1)}><ArrowLeft/>Anterior</button>
-          {!simulado && !corrigir && <button className="ped-principal" disabled={!item.valor?.trim()} onClick={responder}>{convite}</button>}
-          <button className={simulado||corrigir?"ped-principal":""} onClick={avancar}>{pos+1<total?"Próxima":fim?"Resultado":"Concluir"}<ArrowRight/></button>
+      <div style={{fontSize:fonte+"%"}}>
+        <div className="ped-palco" ref={palco}>
+          <Cartao key={q.id} {...{q,item,dados,anotar,trocar,escolher,riscar,marcar,responder,avaliar,corrigir,simulado,caixaNotas,naProva,leitura,avancar}}
+            ordem={guardada} alternarOrdem={()=>mostrarNaProva(!naProva)} favoritar={favorita} etiquetas={prefs[temas]} alternarEtiquetas={()=>alternar(temas)}
+            dicasTeclado={prefs.dicasTeclado} alternarLeitura={()=>ler(!leitura)} lembrar={lembrarAntes} revelar={()=>revelar(r=>[...r,q.id])}
+            desfazer={desfeito?.id===q.id&&!(corrigir&&desfeito.item&&"riscos" in desfeito.item)?{nome:desfeito.nome,acao:desfazer}:undefined}
+            proxima={avulsa?"":nomeAvancar} avulsa={avulsa?{treinarTema:doTema.length?()=>iniciar(doTema,"treino"):undefined}:undefined}/>
         </div>
+        {!avulsa&&<div className="ped-linha ped-rodar">
+          <button disabled={!pos} onClick={()=>ir(pos-1)}><ArrowLeft/>Anterior</button>
+          <details className="ped-menu" ref={menu}><summary aria-label="Mais opções da sessão" title="Mais opções"><Ellipsis/></summary><div>
+            {proximaPendente>=0&&!fim&&<button onClick={()=>ir(proximaPendente)}>Próxima não respondida</button>}
+            <button onClick={()=>exibir("Mapa")}>Ver o mapa</button>
+            <button onClick={encerrar}>{fim?"Ver o resultado":"Encerrar a sessão"}</button></div></details>
+          <button className={simulado?"ped-principal":""} onClick={avancar}>{pos+1<total?"Próxima":fim||completa?"Resultado":"Concluir"}<ArrowRight/></button>
+        </div>}
         <SaldoTreino historico={dados.historico}/>
       </div>
       {lateral && <aside>
@@ -311,32 +479,38 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         {acoes}
       </aside>}
     </div>
-    {janela==="Conta" && <PortaoConta fechar={retomar} destino={marcada?{escolha:{id:q.id,valor:marcada}}:undefined}/>}
-    {janela && janela!=="Conta" && <Janela titulo={janela} fechar={retomar}>
-      {janela==="Pausa" && <button className="ped-principal" onClick={pausar}><Play/>Retomar sessão</button>}
-      {janela==="Mapa" && <>
+    {!avulsa&&pos>0&&<button className="ped-seta" data-lado="esquerda" aria-label="Questão anterior" title="Anterior (←)" onClick={()=>ir(pos-1)}><ChevronLeft/></button>}
+    {!avulsa&&pos+1<total&&<button className="ped-seta" data-lado="direita" aria-label="Próxima questão" title="Próxima (→)" onClick={()=>ir(pos+1)}><ChevronRight/></button>}
+    {completa&&aberta!=="Fim"&&<button className="ped-principal ped-concluir" onClick={concluir}>{simulado?<Flag/>:<Check/>}{simulado?"Entregar o simulado":"Concluir e ver resultado"}</button>}
+    {dica&&!aberta&&<button className="ped-dica" onClick={()=>dicar("")} aria-label="Dica. Toque para fechar">{dica==="dedo"?"Arraste a questão para o lado para trocar":<><kbd>←</kbd> <kbd>→</kbd> trocam de questão</>}</button>}
+    {resumoFim&&<FimSessao total={total} acertos={acertos} simulado={simulado} nome={nome} melhorTema={resumoFim.forte} oportunidade={resumoFim.fraco&&resumoFim.fraco.erradas.length>=2?resumoFim.fraco.nome:null}
+      folha={simulado?questoes.map(()=>"sem-nota" as const):resumoFim.linhas.map(l=>l.situacao)} segundos={resumoFim.segundos} concluir={concluir} ler={()=>exibir(null)}/>}
+    {aberta==="Conta" && <PortaoConta fechar={retomar} destino={item.valor?.trim()?{escolha:{id:q.id,valor:item.valor.trim()}}:undefined}/>}
+    {aberta && aberta!=="Conta" && aberta!=="Fim" && <Janela titulo={aberta} fechar={retomar}>
+      {aberta==="Pausa" && <button className="ped-principal" onClick={pausar}><Play/>Retomar sessão</button>}
+      {aberta==="Mapa" && <>
         <p>{feitas} de {total} respondidas · {marcadas.length} marcadas para rever</p>
         <div className="ped-linha">
-          {feitas<total && <button onClick={()=>ir(questoes.findIndex(v=>["Em branco","Rascunho"].includes(status(v))))}>Primeira pendente</button>}
+          {feitas<total && <button onClick={()=>ir(questoes.findIndex(pendente))}>Primeira pendente</button>}
           {!!marcadas.length && <button onClick={()=>ir(questoes.indexOf(marcadas[0]))}>Primeira marcada</button>}
         </div>
         {mapa}
         {placar}
         <div className="ped-linha">{acoes}</div>
       </>}
-      {janela==="Encerrar sessão" && <>
+      {aberta==="Encerrar sessão" && <>
         <p>{feitas+rascunhos} respostas e {total-feitas-rascunhos} questões em branco. {marcadas.length} marcadas para rever.</p>
         {!!rascunhos && <p>Ao entregar, você também confirma os {rascunhos} rascunhos.</p>}
         <div className="ped-linha"><button onClick={retomar}>Continuar</button><button className="ped-principal" onClick={concluir}>Entregar respostas</button></div></>}
-      {janela==="Atalhos" && atalhos.map(([k,t])=><p key={k}><kbd>{k}</kbd> {t}</p>)}
-      {janela==="Preferências" && <div className="ped-ajustes">
+      {aberta==="Atalhos" && atalhos.map(([k,t])=><p key={k}><kbd>{k}</kbd> {t}</p>)}
+      {aberta==="Preferências" && <div className="ped-ajustes">
         <label>Tamanho do texto · {fonte}% <input type="range" min={90} max={150} step={10} value={fonte} onChange={e=>ajustar(+e.target.value)}/></label>
         {(Object.keys(opcoes) as (keyof typeof opcoes)[]).map(k=>{
           if(k==="somPomodoro"&&!prefs.pomodoro) return null;
-          return <label key={k}><input type="checkbox" checked={prefs[k]} onChange={()=>{
+          return <label key={k} className="ped-ajuste"><input type="checkbox" checked={prefs[k]} onChange={()=>{
             if(k==="embaralhar"&&!simulado) gravar(prepararOrdens(estado,questoes,dados.historico,chave,!prefs[k]));
             alternar(k);
-          }}/> {opcoes[k]}</label>;
+          }}/> <span><strong>{opcoes[k][0]}</strong><small>{opcoes[k][1]}</small></span></label>;
         })}
         {simulado&&!fim&&<label>Tempo total do simulado <select value={limite} onChange={e=>gravar({...estado,limite:+e.target.value})}>
           <option value={0}>Sem limite</option>

@@ -31,8 +31,10 @@ describe("Validar uma cópia do Ped Questões",()=>{
     expect(uma({resposta:"D",certa:true}).historico[0].certa).toBe(false);
   });
   test("preserva respostas sem nota como não corrigidas",()=>{
-    const d=uma({id:"livre:1",resposta:"Texto livre"});
+    const d=uma({id:"livre:1",resposta:"Texto livre",certa:null});
     expect(d.historico[0].certa).toBeNull();
+    // Na discursiva a nota é a autoavaliação da pessoa, e a cópia a preserva.
+    expect(uma({id:"livre:1",resposta:"Texto livre",certa:false,confianca:"seguro"}).historico[0].certa).toBe(false);
     expect(revisarHoje(registros(d)["livre:1"])).toBe(false);
     expect(uma({id:"externa:1",resposta:"E"}).historico[0].certa).toBeNull();
   });

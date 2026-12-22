@@ -8,7 +8,7 @@ import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter,
 import {acervo} from "../treino/acervo";
 import {exigeConta} from "../treino/situacaoConta";
 import {aoMudarEdicoes} from "../treino/edicoes";
-import {acrescentar,chaveDados,chaveSessoes,chaveSessao,abrirRodada,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
+import {acrescentar,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRevisao,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
 import {Filtros} from "../treino/Filtros";
@@ -47,7 +47,7 @@ function Cadernos({questoes}:{questoes:Questao[]}){
     <header className="mesa-cabeca">
       <p className="mesa-trilha"><a href="#/treinar">Treinar</a><span aria-hidden="true">/</span><span>Por prova</span></p>
       <h1>Treinar por prova</h1>
-      <p>{provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {provas.length} cadernos. {tipo==="externa" ? "Leia o PDF da instituição e marque a resposta aqui." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
+      <p>{provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR")} questões em {provas.length} cadernos. {tipo==="externa" ? "Marque aqui as respostas das provas que você já tem em mãos: o enunciado delas não está no site." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
     </header>
     <div className="mesa-segmentos" role="group" aria-label="Tipo de prova">{(Object.keys(tipos) as (keyof typeof tipos)[]).map(t=>
       <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>escolher(t)}>{tipos[t]}<small>{todas.filter(p=>p.tipo===t).length}</small></button>)}</div>
@@ -138,19 +138,20 @@ export function Treinar({rota}:{rota:string[]}) {
     return ok;
   }
   const favoritar=(item:string)=>salvar(d=>({...d,favoritas:d.favoritas.includes(item)?d.favoritas.filter(i=>i!==item):[...d.favoritas,item]}));
-  function iniciar(ids:string[],modo:Modo){
+  function iniciar(ids:string[],modo:Modo,revisao=false){
     const unicos=[...new Set(ids)].filter(i=>mapa.has(i));
     if(!unicos.length||!vigente()) return;
     const primeira=mapa.get(unicos[0])!;
     const titulo=unicos.every(i=>mapa.get(i)?.prova.id===primeira.prova.id)?primeira.prova.nome:"Provas variadas";
-    if(!abrirRodada(unicos,modo,titulo))avisar(true);
+    if(!abrirRodada(unicos,modo,titulo,revisao?montarRevisao(unicos,lerDados()):undefined))avisar(true);
   }
   const aviso=<>{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}<AvisosConquistas dados={dados} questoes={questoes}/></>;
   if(atual && selecao.length && selecao.length===atual.ids.length) return <>{aviso}
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
       registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
-      sair={()=>{location.hash=pagina==="questao"&&exigeConta()?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}/>
+      sair={()=>{location.hash=pagina==="questao"&&exigeConta()?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
+      acervo={questoes} iniciar={iniciar} revisao={atual.revisao} titulo={atual.titulo}/>
   </>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
