@@ -13,7 +13,22 @@ export type Rodada = {chave:string; ids:string[]; modo:Modo; inicio:number; titu
 const original = "ped:estudo:v1";
 const dono = "ped:estudo:dono:v1";
 const separado = "ped:estudo:separado:v1";
-export let chaveDados = ler<string>(dono,"") ? original+":visitante" : original;
+const chaveVisitante=()=>ler<string>(dono,"") ? original+":visitante" : original;
+export let chaveDados = chaveVisitante();
+
+export function treinoVisitante(){
+  const chave=chaveVisitante();
+  if(vinculo.usuario && chave===chaveDados)return null;
+  const d=ler<Dados|null>(chave,null);
+  if(!d||!Array.isArray(d.historico)||!Array.isArray(d.favoritas)||
+    !d.notas||typeof d.notas!=="object"||Array.isArray(d.notas))return null;
+  return d.historico.length||d.favoritas.length||Object.keys(d.notas).length?d:null;
+}
+export function contagemVisitante(d:Dados){
+  const n=Object.keys(d.notas).length;
+  return [d.historico.length===1?"1 resposta":d.historico.length+" respostas",
+    n===1?"1 nota":n+" notas",d.favoritas.length===1?"1 favorita":d.favoritas.length+" favoritas"].join(" · ");
+}
 
 // Identidade em memória. Uma saída seguida de novo login também invalida operações antigas.
 let vinculo:{usuario:string|null}={usuario:null};
