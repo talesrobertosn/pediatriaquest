@@ -50,7 +50,7 @@ export function Sessao(props:SessaoProps) {
   return <Caderno key={chaveSessao(props.chave)} {...props}/>;
 }
 
-function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,reiniciar,acervo,iniciar,revisao,titulo}:SessaoProps) {
+function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,reiniciar,acervo,iniciar,revisao,titulo,minutos}:SessaoProps) {
   const armazenamento = chaveSessao(chave);
   // Questão aberta pelo link, fora de uma sessão: responde sozinha e não tem mapa, próxima nem resultado.
   const avulsa = chave.startsWith("questao-");
@@ -59,7 +59,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const nome = usarNome();
   const oculto = useRef({desde:document.visibilityState==="hidden"?Date.now():0,ms:0});
   const [estado, salvar] = useState(()=>{
-    let salvo=abrir(armazenamento,questoes,modo);
+    let salvo=abrir(armazenamento,questoes,modo,minutos);
     if(avulsa&&salvo.itens[questoes[0].id]?.enviada){
       // Recarregar no mesmo dia mostra a resposta dada; em outro dia, a questão volta em branco.
       const ultima=dados.historico.filter(t=>t.id===questoes[0].id).at(-1);
@@ -134,7 +134,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const montada=useRef(false);
   function conferirOutraAba(){
     if(!vigente())return true;
-    const salvo=abrir(armazenamento,questoes,modo);
+    const salvo=abrir(armazenamento,questoes,modo,minutos);
     if(!entregaMaisRecente(atual.current,salvo))return false;
     atual.current=salvo;
     encerrada.current=salvo.fim;

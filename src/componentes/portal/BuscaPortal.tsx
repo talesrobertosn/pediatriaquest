@@ -29,7 +29,7 @@ export function lerRecentes(): string[] {
   } catch { return []; }
 }
 export function registrarVisita() {
-  const id = location.hash.replace(/^#\/?/, "");
+  const id = location.hash.replace(/^#\/?/, "").replace(/\?.*$/, "");
   if (!id || id.startsWith("sessao") || id === "menu") return;
   try { sessionStorage.setItem(CHAVE_RECENTES, JSON.stringify([id, ...lerRecentes().filter((r) => r !== id)].slice(0, 4))); }
   catch { /* O menu também funciona sem armazenamento. */ }
@@ -88,7 +88,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   const termos = useMemo(() => palavras(qAdiada), [qAdiada]);
   const resultados = useMemo<Resultado[]>(() => {
     if (!termos.length) {
-      const aqui = location.hash.replace(/^#\/?/, "");
+      const aqui = location.hash.replace(/^#\/?/, "").replace(/\?.*$/, "");
       return recentes.filter((r) => r !== aqui).map((r) => prontas.find(({ p }) => p.destino === "/" + r && !p.trecho)?.p)
         .filter((p): p is Pagina => !!p)
         .map((p) => ({ chave: "rec" + p.destino, grupo: "Recentes" as const, titulo: p.rotulo, destino: p.destino, icone: p.icone }));

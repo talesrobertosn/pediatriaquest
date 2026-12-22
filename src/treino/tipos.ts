@@ -16,7 +16,7 @@ export type Modo = "treino"|"simulado";
 export type Dados = {historico:Tentativa[]; favoritas:string[]; notas:Record<string,string>};
 /** O que valia para cada questão antes da revisão: no fim, o resultado diz o que mudou. */
 export type RevisaoDaSessao = {recuperacaoAtiva:boolean; antes:Record<string,{c:boolean|null;q:number;sequencia:number}>};
-export type Iniciar = (ids:string[],modo:Modo,revisao?:boolean)=>void;
+export type Iniciar = (ids:string[],modo:Modo,revisao?:boolean,minutos?:number)=>void;
 export type PainelProps = {questoes:Questao[]; dados:Dados; iniciar:Iniciar};
 export type DesempenhoProps = PainelProps & {aba:string; favoritar:(id:string)=>void};
 export type SessaoProps = {
@@ -25,4 +25,6 @@ export type SessaoProps = {
   sair:()=>void; reiniciar:(ids:string[])=>void;
   /** O acervo inteiro, para refazer erros de outros dias e treinar um tema ao fim da sessão. */
   acervo:Questao[]; iniciar:Iniciar; revisao?:RevisaoDaSessao; titulo:string;
+  /** Tempo total escolhido ao montar o simulado, em minutos. */
+  minutos?:number;
 };
