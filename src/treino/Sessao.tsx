@@ -8,6 +8,7 @@ import { abrir, confirmar, cronometrar, estadoItem, formatar, type Estado, type 
 import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
+import {anteciparFigura} from "./sessao/anteciparFigura";
 import {entregaMaisRecente,entregarUmaVez} from "./sessao/entrega";
 import {chaveSessao,vigiarConta} from "./historico";
 import "./sessao.css";
@@ -49,6 +50,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const q = questoes[pos], total=questoes.length;
   const item = itens[q.id] ?? {};
   const simulado = modo==="simulado";
+  const proximaFigura=questoes[pos+1]?.imagem;
+  useEffect(()=>{
+    if(!fim&&!pausada&&!q.imagem&&proximaFigura)return anteciparFigura(proximaFigura);
+  },[fim,pausada,q.imagem,proximaFigura]);
   const ordem=simulado?null:validarOrdem(q,estado.ordens?.[q.id]);
   const corrigir = fim || !!item.enviada;
   const encerrada = useRef(fim);
