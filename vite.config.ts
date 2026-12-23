@@ -1,3 +1,5 @@
+import {equivalencias} from "./src/treino/equivalencias.ts";
+import type {Questao} from "./src/treino/tipos.ts";
 import {leituras} from "./scripts/leituras.ts";
 import {dominio} from "./src/sitePublico.ts";
 import { ferramentas } from "./nucleo/registro.ts";
@@ -38,9 +40,11 @@ function acervo():Plugin {
   // Os painéis usam a mesma classificação e o mesmo gabarito, sem baixar o texto das provas.
   function indicadores(fonte:string){
     const {provas,temas,itens}=JSON.parse(fonte);
-    return JSON.stringify({provas,temas,itens:itens.map((lista:import("./src/treino/tipos").Questao[])=>
+    const grupos=equivalencias(itens.flatMap((lista:Questao[],i:number)=>
+      lista.map(q=>({...q,prova:provas[i],id:provas[i].id+":"+q.numero}))));
+    return JSON.stringify({provas,temas,itens:itens.map((lista:Questao[],i:number)=>
       lista.map(({numero,gabarito,provavel,comentada,letras,alternativas,enunciado,imagem,figuras})=>({
-        numero,gabarito,provavel,comentada,imagem,figuras,
+        numero,gabarito,provavel,comentada,imagem,figuras,equivalente:grupos.get(provas[i].id+":"+numero),
         caracteres:enunciado&&alternativas?[enunciado.length,alternativas.join("").length]:undefined,
         letras:letras??"ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0,alternativas?.length??0)
       })))});

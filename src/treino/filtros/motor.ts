@@ -1,3 +1,4 @@
+import {equivalencias} from "../equivalencias";
 import {dadosReais,faixa,faixas,type Faixa,type BancoReal} from "../provaReal";
 import {registros} from "../historico";
 import {idsRevisaoHoje} from "../../estado/planoRevisao";
@@ -28,28 +29,47 @@ export const normalizar = (s:string) => s.normalize("NFD").replace(/[\u0300-\u03
 export const caminho = (q:Questao) => [q.tema,q.subtema].join("/");
 export function indexar(questoes:Questao[], dados:Dados, turma?:ReadonlyMap<string,number>|null,banco?:BancoReal|null) {
   const ultima=registros(dados);
+  const grupos=equivalencias(questoes);
+  const vistos=new Set<string>();
+  for(const [id,grupo] of grupos) if(ultima[id]) vistos.add(grupo);
   const fila=idsRevisaoHoje(ultima,lerPlano());
   const favoritas = new Set(dados.favoritas);
   return questoes.map(q=>{
-    const t=ultima[q.id];
+    const t=ultima[q.id], grupo=grupos.get(q.id);
     const acertoTurma=q.gabarito&&q.prova.tipo!=="discursiva"?turma?.get(q.id):undefined;
     const real=banco&&dadosReais(q,banco);
     return {q,faixaReal:real?faixa(real.acerto):undefined,tema:caminho(q),texto:normalizar([q.prova.nome,q.id,q.tema,q.subtema,q.area,q.enunciado,...(q.alternativas??[])].join(" ")),
       dificuldade:t?.c===false || t?.confianca==="chute" ? "alta" : t?.c===true ? (t.confianca==="duvida"?"media":"baixa") : "",
       acertoTurma,turmaErra:acertoTurma!==undefined,
-      todas:true,novas:!t,erradas:t?.c===false,certas:t?.c===true,
+      todas:true,grupo,novas:!t&&!(grupo&&vistos.has(grupo)),erradas:t?.c===false,certas:t?.c===true,
       revisarHoje:fila.has(q.id),dominadas:dominada(t),incertas:t?.confianca==="chute"||t?.confianca==="duvida",
       favoritas:favoritas.has(q.id),notas:!!dados.notas[q.id]?.trim(),
       comentada:q.prova.tipo==="simulado"||!!(q.comentada||q.comentario||q.correta||q.conceito||q.porAlternativa)};
   });
 }
 export type Linha = ReturnType<typeof indexar>[number];
-export function filtrar(base:Linha[], f:Recorte) {
+function selecionar(base:Linha[], f:Recorte) {
   const termos=normalizar(f.busca).split(/\s+/).filter(Boolean);
   const provas=new Set(f.provas), temas=new Set(f.temas);
   return base.filter(x=>doTipo(x.q,f) && x[f.estado] && (!f.real||x.faixaReal===f.real) && (!f.dificuldade || x.dificuldade===f.dificuldade) &&
     (!provas.size || provas.has(x.q.prova.id)) && (!temas.size || temas.has(x.tema)) &&
     (!f.chave || x.q.gabarito || x.q.provavel) && (!f.imagem || temFigura(x.q)) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
+}
+
+function unicas(lista:Linha[],por?:(l:Linha)=>string){
+  const vistos=new Set<string>();
+  return lista.filter(l=>{
+    if(!l.grupo)return true;
+    const chave=por?JSON.stringify([por(l),l.grupo]):l.grupo;
+    if(vistos.has(chave))return false;
+    vistos.add(chave);
+    return true;
+  });
+}
+
+export function filtrar(base:Linha[],f:Recorte,por?:(l:Linha)=>string){
+  const lista=selecionar(base,f);
+  return f.estado==="novas"&&f.tipo==="externa"?unicas(lista,por):lista;
 }
 
 export function arvoreAssuntos(base:Linha[]) {
@@ -122,13 +142,14 @@ export function contar(base:Linha[], f:Recorte) {
   const total=filtrar(grupo,f).length;
   const porEstado=Object.fromEntries(Object.keys(estados).map(k=>[k,0])) as Record<keyof typeof estados,number>;
   for(const l of filtrar(grupo,{...f,estado:"todas"})) for(const k of Object.keys(estados) as (keyof typeof estados)[]) if(l[k]) porEstado[k]++;
+  if(f.tipo==="externa")porEstado.novas=filtrar(grupo,{...f,estado:"novas"}).length;
   const porAssunto=new Map<string,number>(), porArea=new Map<string,number>();
-  for(const l of filtrar(grupo,{...f,temas:[]})){
+  for(const l of filtrar(grupo,{...f,temas:[]},x=>x.tema)){
     porAssunto.set(l.tema,1+(porAssunto.get(l.tema)??0));
-    porArea.set(l.q.tema,1+(porArea.get(l.q.tema)??0));
   }
+  for(const l of filtrar(grupo,{...f,temas:[]},x=>x.q.tema))porArea.set(l.q.tema,1+(porArea.get(l.q.tema)??0));
   const porProva=new Map<string,number>();
-  for(const l of filtrar(grupo,{...f,provas:[]})) porProva.set(l.q.prova.id,1+(porProva.get(l.q.prova.id)??0));
+  for(const l of filtrar(grupo,{...f,provas:[]},x=>x.q.prova.id)) porProva.set(l.q.prova.id,1+(porProva.get(l.q.prova.id)??0));
   const porDificuldade={alta:0,media:0,baixa:0};
   for(const l of filtrar(grupo,{...f,dificuldade:""})) if(l.dificuldade) porDificuldade[l.dificuldade as "alta"|"media"|"baixa"]++;
   const comentadas=filtrar(grupo,{...f,comentario:true}).length;

@@ -8,6 +8,8 @@ export type Questao = {
   prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null; provavel?:string;
   /** No índice dos painéis, comprimentos do enunciado e das alternativas para a questão do dia. */
   caracteres?:[number,number];
+  /** Identificador comum a itens externos idênticos no índice sem texto. */
+  equivalente?:string;
   imagem?:string; tamanhoImagem?:[number,number]; figuras?:FiguraQuestao[]; letras?:string; pagina?:number; destaque?:string;
   /** Já tem comentário publicado (posto no treino.json a partir de public/provas/comentarios). */
   comentada?:boolean;

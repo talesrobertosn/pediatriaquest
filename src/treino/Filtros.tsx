@@ -469,6 +469,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
               {estados[k]}{pessoal(k) && <span className="tn-num">{qtd(contagem.porEstado[k])}</span>}
             </button>)}
           </div>
+          {f.tipo==="externa"&&f.estado==="novas"&&<p className="tn-nota">Questões sem imagem com o mesmo enunciado e as mesmas alternativas contam uma vez, mesmo quando aparecem em mais de uma prova.</p>}
           <label className={"tn-caixa"+(temComentario?"":" tn-caixa--parada")}><input type="checkbox" checked={!!f.comentario} disabled={!temComentario&&!f.comentario} onChange={e=>atualizar({comentario:e.target.checked})}/>
             <span>Só questões com comentário{!temComentario && <small>Ainda não há questões comentadas nesta prova.</small>}</span></label>
           {(f.estado==="favoritas"||f.estado==="revisarHoje"||f.estado==="erradas") && <p className="tn-nota">
