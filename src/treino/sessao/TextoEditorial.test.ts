@@ -9,7 +9,8 @@ describe('TextoEditorial', () => {
   it('mostra a fonte do livro como etiqueta própria', () => {
     const saida = html('A alta é ato do médico [[Tratado SBP, cap. 5, p. 43]]. ==Leve isto.==')
     expect(saida).toContain('<cite class="te-fonte">')
-    expect(saida).toContain('Tratado SBP, cap. 5, p. 43</cite>')
+    expect(saida.split('<cite class="te-fonte">')[1].split('</cite>')[0].replace(/<[^>]+>/g, '')).toBe('Fonte: Tratado SBP, cap. 5, p. 43')
+    expect(saida).toMatch(/te-fonte__inicio"><svg.*?<\/svg>Tratado<\/span>/) // o ícone vai preso à primeira palavra
     expect(saida).not.toContain('[[')
     expect(saida).toContain('<mark class="te-destaque">Leve isto.</mark>')
   })
