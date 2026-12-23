@@ -1,3 +1,4 @@
+import {lerGrupo,mediasPorArea,ordenarTemas,abaixoDaMedia,type Leitura} from "./dificuldade";
 import {test,expect} from "vitest";
 import {readFileSync} from "node:fs";
 import {edicoesTep} from "../desempenho/frequencia";
@@ -93,4 +94,33 @@ test("Os números do acervo publicado batem com a contagem feita à mão",()=>{
   expect(r.areas.reduce((s,a)=>s+a.n,0)).toBe(r.base);
   expect(r.assuntos.reduce((s,a)=>s+a.n,0)).toBe(r.base);
   expect(r.base+r.semClassificacao).toBe(r.objetivas);
+});
+
+
+test("A média só usa gabaritos com percentual válido, inclusive zero. Anos sem percentual ficam na linha do tempo",()=>{
+  const lista=[1,2,3,4,5,6].map(n=>item(2010,n,"Área","Tema",n>2));
+  const qs=lista.map(i=>i.q);
+  const banco={"2010-1":{A:0},"2010-2":{A:25},"2010-3":{A:50},"2010-4":{A:75},"2010-5":{A:100},"2010-6":{B:99}};
+  expect(lerGrupo(qs.slice(1),banco).media).toBeNull();
+  expect(marca(lista.slice(0,4)).acerto).toBeNull();
+  expect(marca(lista.slice(0,5)).acerto).toBe(60);
+  const leitura=lerGrupo([...qs,item(1999,1,"Área","Tema").q],banco);
+  expect(leitura.media).toBe(50);
+  expect(lerGrupo([...qs],banco)).toBe(lerGrupo(qs,banco));
+  expect(lerGrupo(qs.slice(0,4),banco).media).toBeNull();
+  expect(leitura.decadas).toEqual([[1990,[1999]],[2010,[2010]]]);
+  expect(leitura.dificeis.map(q=>q.numero)).toEqual([1,2,3]);
+  expect(mediasPorArea(qs,banco).get("Área")).toBe(50);
+  expect(mediasPorArea(qs.slice(1),banco).get("Área")).toBeNull();
+});
+
+test("Menor média primeiro, desempate por frequência, poucos dados no fim e mesmos cinco assuntos para visitante",()=>{
+  const lista=montarRanking(edicoesTep(Array.from({length:6},(_,i)=>item(2010,i+1,"Área",String(i))))).assuntos;
+  const leituras=new Map<string,Leitura>(lista.map((a,i)=>[a.chave,{media:[null,70,20,20,30,10][i],decadas:[],dificeis:[]}]));
+  expect(ordenarTemas(lista,leituras,"derruba").map(a=>a.nome)).toEqual(["5","2","3","4","1","0"]);
+  expect(ordenarTemas(lista,leituras,"derruba",true).map(a=>a.nome)).toEqual(["2","3","4","1","0"]);
+  expect(ordenarTemas(lista,leituras,"cai",true)).toEqual(lista.slice(0,5));
+  expect(abaixoDaMedia(lista,leituras,()=>null)).toEqual([]);
+  expect(abaixoDaMedia(lista,leituras,()=>20)).toEqual([lista[1],lista[4]]);
+  expect(abaixoDaMedia(lista,leituras,()=>0)).toHaveLength(3);
 });

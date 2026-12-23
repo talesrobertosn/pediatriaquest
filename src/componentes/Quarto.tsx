@@ -2,10 +2,6 @@ import { Ambiente, Animado, proprias, type Acao } from "./Animado";
 import { useEffect, useState } from "react";
 import { useTurma } from "./Turma";
 import { Maximize2, Minimize2, Pause, Play } from "lucide-react";
-import verticalDia from "../arte/casa/celular-dia.webp";
-import verticalNoite from "../arte/casa/celular-noite.webp";
-import dia from "../arte/turma/dia.webp";
-import noite from "../arte/turma/noite.webp";
 import { Personagem, type Quem } from "./Personagem";
 import { nomes } from "./Turma";
 import "./Quarto.css";
@@ -38,8 +34,6 @@ export function Quarto({vitrine=false}:{vitrine?:boolean}) {
   const luz = escuro ? "Ver de dia" : "Ver à noite";
   return (
     <div className={vertical ? "quarto-turma vertical" : "quarto-turma"} role="group" aria-label="Quarto da turma" data-noite={escuro} data-pausa={pausa}>
-      <picture><source media="(max-width:600px)" srcSet={verticalDia}/><img className="cenario" src={dia} alt="" width={1168} height={657} decoding="async" {...{fetchpriority:!escuro?"high":"low"}}/></picture>
-      <picture><source media="(max-width:600px)" srcSet={verticalNoite}/><img className="cenario lunar" src={noite} alt="" width={1168} height={657} decoding="async" {...{fetchpriority:escuro?"high":"low"}}/></picture>
       <Ambiente/>
       <button type="button" title={luz} aria-label={luz} className="abajur" onClick={trocar} />
       {ordem.map((quem) => <Ator key={quem} quem={quem} pausa={pausa} rodada={rodada} vitrine={vitrine} />)}

@@ -4,9 +4,14 @@ type Desenhar = (segundos: number) => void;
 const ativos = new Set<Desenhar>();
 let pedido = 0;
 let ultimo = 0;
+let proximo = 0;
+const intervalo = 1000 / 30;
 
 function quadro(agora: number) {
   pedido = 0;
+  // Mantém a fase mesmo em monitores de 60, 90 ou 120 Hz.
+  if (agora + 1 < proximo) return agendar();
+  proximo = (proximo && agora - proximo < intervalo ? proximo : agora) + intervalo;
   const passo = ultimo ? Math.min(64, agora - ultimo) / 1000 : 0;
   ultimo = agora;
   ativos.forEach(desenhar => desenhar(passo));
@@ -16,7 +21,7 @@ function quadro(agora: number) {
 function agendar() {
   if (document.hidden || !ativos.size) {
     cancelAnimationFrame(pedido);
-    pedido = ultimo = 0;
+    pedido = ultimo = proximo = 0;
   } else if (!pedido) pedido = requestAnimationFrame(quadro);
 }
 

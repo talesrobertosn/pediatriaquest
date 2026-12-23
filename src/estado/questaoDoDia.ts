@@ -22,11 +22,16 @@ function embaralhado<T>(lista: T[], s: number): T[] {
   return copia
 }
 
+function cabeNoCartao(q:Questao){
+  const enunciado=q.enunciado?.length??q.caracteres?.[0]??0;
+  const alternativas=q.alternativas?.join("").length??q.caracteres?.[1];
+  return enunciado>0 && alternativas!==undefined && enunciado+alternativas<=LIMITE_CARACTERES;
+}
+
 export function escolherQuestaoDoDia(questoes:Questao[], dia=chaveDoDia()) {
   const s = semente("questao-do-dia:"+dia)
   const candidatas = questoes.filter(q=>q.prova.tipo==="objetiva" && q.prova.ano<=2019 &&
-    q.gabarito && !temFigura(q) && q.enunciado && q.alternativas &&
-    q.enunciado.length + q.alternativas.join("").length <= LIMITE_CARACTERES)
+    q.gabarito && !temFigura(q) && cabeNoCartao(q))
   const tema = embaralhado([...new Set(candidatas.map(q=>q.tema))],s)[0]
   return embaralhado(candidatas.filter(q=>q.tema===tema),s)[0]
 }

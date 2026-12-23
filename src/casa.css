@@ -152,7 +152,6 @@ main:has(.heroi){max-width:1440px;padding-top:20px}
 .palco{position:relative;align-self:stretch;min-height:clamp(480px,46vw,680px)}
 .palco .quarto-turma{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-radius:26px}
 .palco .quarto-turma::after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#180e1aea 0%,#211424bf 24%,#21142400 58%)}
-.palco .quarto-turma .cenario{object-position:center 60%}
 .palco .ator,.palco .controle-quarto{z-index:1}
 .palco .quarto-turma .abajur{top:36%;height:15%;width:8%}
 .boas-vindas{position:relative;width:43%;z-index:1;padding:44px 0 48px clamp(28px,4vw,68px);color:#fff8ee;text-shadow:0 2px 7px #170e1c70}
@@ -179,7 +178,6 @@ main:has(.heroi){max-width:1440px;padding-top:20px}
   .palco{min-height:clamp(466px,127vw,620px)}
   .palco .quarto-turma{border-radius:0 0 22px 22px}
   .palco:has(.vertical){aspect-ratio:9/16;width:100%}
-  .palco .quarto-turma .cenario{object-position:center 50%}
   .palco .quarto-turma::after{background:linear-gradient(180deg,#130e19e8,#201527ac 25%,transparent 52%,transparent 77%,#160e19c9)}
   .boas-vindas{width:100%;padding:24px 20px 0;align-self:stretch;pointer-events:none}
   .boas-vindas a{pointer-events:auto}

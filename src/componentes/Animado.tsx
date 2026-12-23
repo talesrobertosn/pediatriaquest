@@ -1,4 +1,4 @@
-import { useMemo, useState, useLayoutEffect, type CSSProperties } from "react";
+import { useMemo, useRef, useState, useLayoutEffect, type CSSProperties } from "react";
 import mapas from "../arte/animada/pivos.json";
 import { usePalco } from "../arte/animada/relogio";
 import { useTurma } from "./Turma";
@@ -119,77 +119,131 @@ export function Animado({personagem,acao="parado",tamanho=160,quieto=false}:{
   </span>;
 }
 
-const cenas = {
-  quarto:{proporcao:1168/657, topo:.6, estrelas:[[31,13],[34,16],[40,21],[37,11],[28,17]], foco:[48,49]},
-  celular:{proporcao:9/16, topo:.5, estrelas:[[40,15],[46,18],[37,20],[39,23]], foco:[51,40]},
-  quintal:{proporcao:3, topo:.9, estrelas:[[49,20],[54,10],[61,22],[73,9],[81,18]], foco:[32,59]}
-};
-type Lugar=keyof typeof cenas;
+const fundos = import.meta.glob("../arte/cenarios/*.webp", { eager:true, import:"default" }) as Record<string,string>;
+const proporcoes = { quarto:16/9, celular:9/16, quintal:3, patio:3 };
+type Lugar = keyof typeof proporcoes;
+type Cena = `${Lugar}-${"dia"|"noite"}`;
+const fundo = (nome:Cena) => fundos["../arte/cenarios/"+nome+".webp"];
 
-function montarAmbiente(lugar:Lugar, noite:boolean) {
-  const chave=`${lugar}-${noite?"noite":"dia"}` as const;
-  const mapa:Folha=mapas[chave];
-  const {estrelas,foco,proporcao}=cenas[lugar];
-  const objetos:Record<string,HTMLElement|null>={};
-  const registrar=(id:string)=>(el:HTMLElement|null)=>{objetos[id]=el;};
-  const motas=Array.from({length:12},(_,i)=>[
-    foco[0]+(i*13%29-14)*(lugar==="celular"?1.8:1),
-    foco[1]+(i*17%35-17)
-  ]);
-  let t=0;
-  function desenhar(dt:number){
-    t+=dt;
-    const vento=sin(t*1.5)+.4*sin(t*3.2);
-    for(const [id,el] of Object.entries(objetos)){
-      if(!el) continue;
+function montarAmbiente(nome:Cena) {
+  const mapa:Folha = mapas[nome];
+  const objetos:Record<string,HTMLElement|null> = {};
+  const registrar = (id:string) => (el:HTMLElement|null) => { objetos[id]=el; };
+  const vertical = nome.startsWith("celular");
+  const partes = Object.entries(mapa.pecas).map(([id,dados]) => {
+    if (id!=="po") return <span key={id} ref={registrar(id)} data-peca={id}
+      style={{...estilo(nome,mapa,dados),opacity:id==="luz" || id==="cordao" || id.startsWith("estrela") ? 0 : 1}}/>;
+    return Array.from({length:12},(_,i)=>{
+      const x=(i*17%29)/29;
+      const y=(i*11%23)/23;
+      const esquerda=vertical ? 26+x*35+y*17 : 46+x*9+y*10;
+      const topo=vertical ? 47+y*19 : 26+y*47;
+      return <span key={i} data-peca="po" ref={registrar(String(i))}
+        style={{...estilo(nome,mapa,dados),left:esquerda+"%",top:topo/proporcoes[vertical?"celular":"quarto"]+"%",opacity:0}}/>;
+    });
+  });
+  function desenhar(t:number) {
+    const vento=sin(t*1.48)+.32*sin(t*3.1);
+    for (const id in objetos) {
+      const el=objetos[id];
+      if (!el) continue;
       const s=el.style;
-      if(id==="luz") s.opacity=String(.52+.18*sin(t*4.3)+.07*sin(t*10));
-      else if(id==="sombra") s.transform=`translateX(${vento*1.3}%) skewX(${vento}deg)`;
-      else if(id==="cortina") s.transform=`skewX(${sin(t*1.54)*2}deg)`;
-      else if(id==="folhas" || id==="ramo") s.transform=`rotate(${vento*(id==="ramo"?4:2.1)}deg)`;
-      else if(id==="pipa" || id==="outra") s.transform=`translate(${sin(t)*4}%,${sin(t*1.4+id.length)*10}%) rotate(${vento*4}deg)`;
-      else if(id.startsWith("estrela")) s.opacity=String(.42+.38*sin(t*1.7+Number(id.slice(7))*2));
-      else {
+      if (id==="luz") s.opacity=String(.39+.21*sin(t*2.2)+.09*sin(t*5.7));
+      else if (id==="cordao") s.opacity=String(.41+.32*sin(t*1.84+.9));
+      else if (id==="sombra") s.transform=`translateX(${vento*.74}%) skewX(${vento*.9}deg)`;
+      else if (id==="cortina") s.transform=`skewX(${sin(t*1.48-.35)*.82+.18*sin(t*3)}deg)`;
+      else if (id==="varal") s.transform=`skewX(${vento*1.1}deg) scaleY(${1+.009*sin(t*1.48-.6)})`;
+      else if (id==="nuvem") s.transform=`translateX(${sin(t*.27)*9}%)`;
+      else if (id==="folhas" || id==="ramo") s.transform=`rotate(${vento*(id==="ramo"?2.4:1.45)}deg)`;
+      else if (id.startsWith("estrela")) {
+        const i=Number(id.slice(7));
+        s.opacity=String(.42+.38*sin(t*(1.6+i*.17)+i*2));
+      } else {
         const i=Number(id);
         const f=(t*(.12+i*.004)+i*.347)%1;
-        s.transform=`translate(${sin(5*f+i)*9}px,${-34*f}px)`;
-        s.opacity=String(sin(PI*f)**2*.73);
+        s.transform=`translate(${sin(5*f+i)*140}%,${-480*f}%) scale(${.62+.13*(i%3)})`;
+        s.opacity=String(sin(PI*f)**2*.88);
       }
     }
   }
-  const conteudo=<span className="plano-turma" style={{height:"auto",bottom:"auto",aspectRatio:1}}>
-    {Object.entries(mapa.pecas).map(([id,dados])=><span key={id} ref={registrar(id)} data-peca={id}
-      style={estilo(chave,mapa,dados)}/>)}
-    {(noite?estrelas:motas).map(([x,y],i)=><span key={i} className={noite?"cintila":"poeira"}
-      ref={registrar((noite?"estrela":"")+i)} style={{left:x+"%",top:y/proporcao+"%"}}/>)}
-  </span>;
-  return {conteudo,desenhar};
+  return {nome,desenhar,partes};
 }
 
 export function Ambiente({quintal=false}:{quintal?:boolean}) {
   const {pausa,escuro}=useTurma();
-  const [lugar,definir]=useState<Lugar>(quintal?"quintal":"quarto");
-  const {desenhar,conteudo}=useMemo(()=>montarAmbiente(lugar,escuro),[lugar,escuro]);
+  const media=useMemo(()=>matchMedia("(max-width:600px)"),[]);
+  const [pequeno,ajustar]=useState(media.matches);
+  const lugar:Lugar=quintal ? pequeno?"patio":"quintal" : pequeno?"celular":"quarto";
+  const destino:Cena=`${lugar}-${escuro?"noite":"dia"}`;
+  const [base,definir]=useState(destino);
+  const [entrada,receber]=useState<Cena>();
+  const anterior=useMemo(()=>montarAmbiente(base),[base]);
+  const nova=useMemo(()=>entrada && montarAmbiente(entrada),[entrada]);
+  const tempo=useRef(0);
+  const mistura=useRef(0);
+  const frente=useRef<HTMLSpanElement>(null);
+  const desenhar=useMemo(()=> (dt:number)=>{
+    tempo.current+=dt;
+    anterior.desenhar(tempo.current);
+    if (!nova || !frente.current) return;
+    nova.desenhar(tempo.current);
+    // Inverter a troca no meio do gesto conserva a luz daquele instante.
+    const sentido=destino===nova.nome?1:-1;
+    const f=mistura.current=Math.max(0,Math.min(1,mistura.current+sentido*dt/.6));
+    frente.current.style.opacity=String(f*f*(3-2*f));
+    if (f===1 || (f===0 && sentido<0)) {
+      if (f===1) definir(nova.nome);
+      receber(undefined);
+      mistura.current=0;
+    }
+  },[anterior,nova,destino]);
   const {ref,visivel}=usePalco(pausa,desenhar);
+
+  useLayoutEffect(()=>{
+    const atualizar=()=>ajustar(media.matches);
+    media.addEventListener("change",atualizar);
+    return ()=>media.removeEventListener("change",atualizar);
+  },[media]);
+
   useLayoutEffect(()=>{
     const el=ref.current!;
-    const media=matchMedia("(max-width:600px)");
-    const ajustar=()=>{
-      const cena=quintal?"quintal":media.matches?"celular":"quarto";
-      definir(cena);
-      const {proporcao,topo}=cenas[cena];
+    const proporcao=proporcoes[lugar];
+    const dimensionar=()=>{
       const {clientWidth:w,clientHeight:h}=el.parentElement!;
       const largura=Math.max(w,h*proporcao);
       el.style.width=largura+"px";
       el.style.height=largura/proporcao+"px";
       el.style.left=(w-largura)/2+"px";
-      el.style.top=(h-largura/proporcao)*topo+"px";
+      el.style.top=(h-largura/proporcao)*(quintal ? .9 : pequeno ? .5 : .6)+"px";
     };
-    const tamanho=new ResizeObserver(ajustar);
+    const tamanho=new ResizeObserver(dimensionar);
     tamanho.observe(el.parentElement!);
-    media.addEventListener("change",ajustar);
-    ajustar();
-    return ()=>{tamanho.disconnect();media.removeEventListener("change",ajustar)};
-  },[quintal,ref]);
-  return <span aria-hidden="true" className="ambiente animado" ref={ref}>{visivel&&!pausa&&conteudo}</span>;
+    dimensionar();
+    return ()=>tamanho.disconnect();
+  },[lugar,pequeno,quintal,ref]);
+
+  useLayoutEffect(()=>{
+    if (!visivel || pausa || !base.startsWith(lugar)) {
+      definir(destino);
+      receber(undefined);
+      mistura.current=0;
+      return;
+    }
+    if (base===destino || entrada) return;
+    let cancelado=false;
+    const imagem=new Image();
+    imagem.src=fundo(destino);
+    imagem.decode().then(()=>{ if (!cancelado) receber(destino); }).catch(()=>{ /* Mantém a pintura anterior. */ });
+    return ()=>{ cancelado=true; };
+  },[base,destino,entrada,lugar,pausa,visivel]);
+
+  function plano(cena:ReturnType<typeof montarAmbiente>,sobrepor=false) {
+    return <span className="plano-turma" key={cena.nome} ref={sobrepor?frente:undefined}
+      style={{backgroundImage:`url(${fundo(cena.nome)})`,backgroundSize:"100% 100%",opacity:sobrepor?0:1}}>
+      {visivel && !pausa && <span className="plano-turma" style={{bottom:"auto",aspectRatio:1}}>{cena.partes}</span>}
+    </span>;
+  }
+  return <span aria-hidden="true" className="ambiente animado" ref={ref}>
+    {plano(anterior)}{nova && plano(nova,true)}
+  </span>;
 }

@@ -21,12 +21,12 @@ function aguardarRede(){
   });
 }
 
-async function baixar():Promise<Banco>{
+async function baixar(endereco:string):Promise<Banco>{
   for(let tentativa=0;;tentativa++){
     let resposta:Response;
     try{
       // Apenas o JSON público tem versão por conteúdo. No servidor local, sempre revalidar.
-      resposta=await fetch(url,{cache:tentativa?"reload":versao?"force-cache":"no-cache"});
+      resposta=await fetch(endereco,{cache:tentativa?"reload":versao&&endereco===url?"force-cache":"no-cache"});
       if(resposta.ok){
         const banco:Banco=await resposta.json();
         if(!Array.isArray(banco?.provas)||!banco.provas.length||!Array.isArray(banco.itens)||
@@ -44,25 +44,45 @@ async function baixar():Promise<Banco>{
   }
 }
 
-/** As questões como estão nos arquivos, sem as edições do administrador. O editor compara com elas. */
-export function acervoOriginal(){
-  return carregando ??= baixar().then(({provas,temas,itens})=>
+function lerBanco(endereco:string){
+  return baixar(endereco).then(({provas,temas,itens})=>
     provas.flatMap((prova,n)=>itens[n].map(item=>{
       const id=prova.id+":"+item.numero;
       const categoria=temas[id] ?? {area:"Pediatria",tema:"Sem classificação",subtema:"Sem subtema"};
       return {...item,...categoria,id,prova};
     }))
-  ).catch(e=>{carregando=undefined;throw e});
+  );
+}
+
+/** As questões como estão nos arquivos, sem as edições do administrador. O editor compara com elas. */
+export function acervoOriginal(){
+  return carregando ??= lerBanco(url).catch(e=>{carregando=undefined;throw e});
+}
+
+function comAjustes(base:Promise<Questao[]>){
+  return Promise.all([base,carregarEdicoes()])
+    .then(([todas,edicoes])=>edicoes.size?todas.map(q=>aplicarEdicao(q,edicoes.get(q.id))):todas);
 }
 
 /** O acervo que o site usa: os arquivos com as edições por cima. Refeito quando uma edição é salva. */
 export function acervo(){
   const versao=versaoDasEdicoes();
   if(comEdicoes?.versao!==versao){
-    const questoes=Promise.all([acervoOriginal(),carregarEdicoes()])
-      .then(([todas,edicoes])=>edicoes.size?todas.map(q=>aplicarEdicao(q,edicoes.get(q.id))):todas)
+    const questoes=comAjustes(acervoOriginal())
       .catch(e=>{comEdicoes=undefined;throw e});
     comEdicoes={versao,questoes};
   }
   return comEdicoes.questoes;
+}
+
+let indice:typeof comEdicoes;
+/** Apenas para painéis. A abertura de uma questão continua usando o acervo completo. */
+export function indicadores(){
+  const versao=versaoDasEdicoes();
+  if(indice?.versao!==versao){
+    const questoes=comAjustes(lerBanco(import.meta.env.BASE_URL+"provas/indicadores.json"))
+      .catch(e=>{indice=undefined;throw e});
+    indice={versao,questoes};
+  }
+  return indice.questoes;
 }

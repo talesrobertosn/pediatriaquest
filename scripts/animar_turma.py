@@ -1,6 +1,7 @@
 """Monta folhas WebP com pivôs em coordenadas da pintura. Requer Pillow e numpy.
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -368,35 +369,86 @@ def investigar():
 
 
 def ambientes():
-    # Janelas recortadas na própria pintura, com margem suave para a oscilação.
-    for cena,pasta,largura,regioes in [
-        ('quarto','turma/',960,dict(folhas=(30,8,93,79),cortina=(94,28,119,134),
-          sombra=(89,210,342,252),luz=(197,93,270,167))),
-        ('celular','casa/celular-',360,dict(folhas=(14,40,44,96),cortina=(43,38,58,115),
-          sombra=(21,188,158,224),luz=(68,106,112,152))),
-        ('quintal','casa/quintal-',960,dict(folhas=(111,0,234,48),ramo=(102,31,168,83),
-          sombra=(147,133,362,159),pipa=(301,1,347,27),outra=(255,10,283,33)))]:
-        for tema in ['dia','noite']:
-            a = abrir(arte,pasta+tema,largura)
+    # Coordenadas dos estudos com 900 px de largura (354 no quarto vertical).
+    # A mesma pintura reduzida alimenta o fundo e os recortes.
+    fundos = arte/'cenarios'
+    fundos.mkdir(exist_ok=True)
+    for cena, pasta, largura in [
+        ('quarto','turma/',1024), ('celular','casa/celular-',432),
+        ('quintal','casa/quintal-',1152), ('patio','casa/quintal-',600)
+    ]:
+        vertical = cena == 'celular'
+        fora = cena in ('quintal','patio')
+        escala = largura / (354 if vertical else 900)
+        for tema in ('dia','noite'):
+            nome = cena+'-'+tema
+            noite = tema == 'noite'
+            caminho = fundos/(nome+'.webp')
+            abrir(arte,pasta+tema,largura).convert('RGB').save(caminho,quality=75,method=6)
+            a = Image.open(caminho).convert('RGBA')
             pecas = {}
-            for k,(x,y,r,b) in regioes.items():
-                if k=='luz' and tema=='dia':
-                    continue
-                m = Image.new('L',a.size)
-                d = ImageDraw.Draw(m)
-                borda = min(10,r-x-2,b-y-2)
-                d.rectangle((2*x+borda,2*y+borda,2*r-borda,2*b-borda),255)
-                m = m.filter(ImageFilter.GaussianBlur(borda*.58))
-                parte = recorte(a,m)
-                if k=='luz':
-                    parte = parte.point(lambda v:min(255,v*1.24))
-                pecas[k] = parte,x+r,2*y
-            salvar(cena+'-'+tema,pecas,largura,78)
+
+            def parte(chave, pontos, borda, ganho=1):
+                pontos = [(round(x*escala),round(y*escala)) for x,y in pontos]
+                mascara = Image.new('L',a.size)
+                ImageDraw.Draw(mascara).polygon(pontos,255)
+                # Só a cobertura da borda varia. Preserva cada pincelada.
+                mascara = mascara.filter(ImageFilter.GaussianBlur(borda*escala))
+                if chave.startswith('estrela'):
+                    # Isola a tinta da estrela, sem clarear o azul do céu ou da parede.
+                    limite = 26 if fora else 85
+                    tinta = a.getchannel('R').point(lambda v: max(0,min(255,(v-limite)*10)))
+                    mascara = ImageChops.multiply(mascara,tinta)
+                trecho = recorte(a,mascara)
+                if ganho != 1:
+                    trecho = Image.merge('RGBA',[
+                        canal.point(lambda v: min(255,v*ganho)) for canal in trecho.split()[:3]
+                    ]+[mascara])
+                l,t,r,_ = trecho.getbbox()
+                pecas[chave] = trecho,(l+r)//2,t
+
+            if fora:
+                parte('folhas',[(318,4),(426,5),(437,49),(399,48),(389,90),(367,87),(331,51)],5)
+                parte('ramo',[(256,89),(286,78),(328,101),(302,155),(258,140)],4)
+                parte('nuvem',[(442,68),(479,54),(515,66),(515,84),(443,85)],3)
+                if noite:
+                    parte('luz',[(87,134),(168,125),(184,227),(169,264),(99,254),(74,208)],13,1.28)
+                    for i,(x,y) in enumerate([(441,47),(614,64),(707,14)]):
+                        parte('estrela'+str(i),[(x-2,y-2),(x+2,y-2),(x+2,y+2),(x-2,y+2)],1,2.8)
+                else:
+                    parte('sombra',[(321,237),(472,246),(655,261),(623,294),(337,288)],6)
+                    parte('varal',[(123,113),(187,112),(168,162),(115,206),(80,226),(81,182)],6)
+            else:
+                if vertical:
+                    parte('cortina',[(92,94),(107,98),(108,225),(91,226)],2)
+                    parte('folhas',[(29,131),(73,144),(48,164),(29,179)],2)
+                else:
+                    parte('cortina',[(183,52),(211,56),(214,198),(201,203),(200,251),(182,252)],3)
+                    parte('folhas',[(83,38),(116,42),(163,63),(140,97),(88,136),(75,119)],4)
+                if noite:
+                    parte('luz',[(141,214),(212,216),(207,289),(150,293)] if vertical else
+                          [(387,187),(487,190),(502,272),(449,302),(382,282)],12,1.23)
+                    parte('cordao',[(289,193),(309,194),(324,235),(285,225)] if vertical else
+                          [(743,122),(773,121),(804,196),(721,191)],5,1.36)
+                    estrelas = [(144,94),(132,114),(149,124),(165,105)] if vertical else [
+                        (250,84),(277,68),(278,103),(333,83),(364,108)]
+                    for i,(x,y) in enumerate(estrelas):
+                        parte('estrela'+str(i),[(x-6,y-6),(x+6,y-6),(x+6,y+6),(x-6,y+6)],2,1.55)
+                else:
+                    parte('sombra',[(50,374),(174,360),(274,396),(176,425),(40,413)] if vertical else
+                          [(199,412),(402,398),(597,418),(582,461),(202,454)],6)
+                    # Um fragmento claro do miolo da lâmpada, com a própria silhueta.
+                    x,y = (304,206) if vertical else (747,132)
+                    parte('po',[(x-1,y),(x,y-2),(x+1,y-1),(x+1,y+1),(x-1,y+1)],.5,1.35)
+            salvar(nome,pecas,largura,74)
 
 
 ambientes()
-
-leitura()
-gestos()
-investigar()
+if '--cenarios' in sys.argv:
+    anterior = json.loads((destino/'pivos.json').read_text())
+    mapas.update({k:v for k,v in anterior.items() if k not in mapas})
+else:
+    leitura()
+    gestos()
+    investigar()
 (destino/'pivos.json').write_text(json.dumps(mapas,ensure_ascii=False,indent=1)+'\n')

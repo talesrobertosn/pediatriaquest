@@ -40,7 +40,7 @@ export function dadosDeExemplo(exemplo:Questao[],agora:number):Dados{
       const revisao=i%4===3&&voltam.length>4,q=revisao?voltam.shift()!:fila[proxima++];
       if(!q) break;
       const chance=0.56+0.3*sorte("tema"+q.tema)+(revisao?0.12:0)+0.08*(1-atras/DIAS),certa=sorte(atras+q.id)<chance;
-      const outras="ABCDE".slice(0,q.alternativas?.length||4).split("").filter(l=>l!==q.gabarito);
+      const outras="ABCDE".slice(0,q.alternativas?.length||q.letras?.length||4).split("").filter(l=>l!==q.gabarito);
       const c=sorte("certeza"+q.id);
       if(!certa) voltam.push(q);
       historico.push({id:q.id,resposta:certa?q.gabarito!:outras[Math.floor(sorte("letra"+q.id)*outras.length)],certa,

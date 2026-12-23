@@ -17,6 +17,17 @@ A ordem é sempre **do assunto que mais cai para o que menos cai** (contagem das
 
 Só depois disso passa-se ao assunto seguinte.
 
+## 0.1. Orientações de 23/12/2026 (prevalecem sobre o resto)
+
+- Todo comentário é miniaula, também nos Ped Questões Simulados, no nível dos OrtoQuestões Simulados. Comentário de
+  três parágrafos não vale e é refeito.
+- Livro com moderação: em geral uma etiqueta por parágrafo, sem narrar o livro a cada frase. Sempre que possível,
+  mais de um livro, comparados quando divergem.
+- O resumo ensina o tema a partir das questões. Resumo curto não vale: 25 a 45 mil caracteres.
+- Todas as provas que temos ficam no site, comentadas.
+- Comentário, simulado e resumo são escritos só pelo Claude, nunca pelo Codex.
+- Leitura do resumo: coluna larga, letra de 19 a 20 px, entrelinha normal, texto justificado, em rolagem.
+
 ## 1. A regra de ouro: explicar para um R1
 
 Todo comentário e todo resumo é escrito como quem explica para um residente do primeiro ano de pediatria.

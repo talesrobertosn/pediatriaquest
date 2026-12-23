@@ -4,6 +4,8 @@ export type FiguraQuestao = {arquivo:string; legenda:string; tamanho?:[number,nu
 export type Questao = {
   id:string; // prova.id + ":" + numero
   prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null;
+  /** No índice dos painéis, comprimentos do enunciado e das alternativas para a questão do dia. */
+  caracteres?:[number,number];
   imagem?:string; tamanhoImagem?:[number,number]; figuras?:FiguraQuestao[]; letras?:string; pagina?:number; destaque?:string;
   /** Já tem comentário publicado (posto no treino.json a partir de public/provas/comentarios). */
   comentada?:boolean;

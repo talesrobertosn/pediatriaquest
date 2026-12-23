@@ -55,3 +55,24 @@ test.each([new Response(null,{status:503}),new Response("{"),Response.json({})])
   expect(await pedido).toHaveLength(1);
   expect(rede).toHaveBeenCalledTimes(2);
 });
+
+test("painéis compartilham o índice sem carregar enunciados nem substituir o treino",async()=>{
+  rede.mockResolvedValueOnce(Response.json(banco)).mockResolvedValueOnce(Response.json({...banco,itens:[[{numero:1,enunciado:"Teste"}]]}));
+  const {indicadores,acervo}=await import("./acervo");
+  const a=indicadores();
+  expect(indicadores()).toBe(a);
+  expect((await a)[0].enunciado).toBeUndefined();
+  expect(rede.mock.calls.map(c=>c[0])).toEqual(["/provas/indicadores.json"]);
+  expect((await acervo())[0].enunciado).toBe("Teste");
+});
+
+test("o índice mantém o limite da questão do dia mesmo após uma edição",async()=>{
+  const {escolherQuestaoDoDia}=await import("../estado/questaoDoDia");
+  const {aplicarEdicao}=await import("./edicoes");
+  const {indicadores}=await import("./acervo");
+  rede.mockResolvedValueOnce(Response.json({...banco,provas:[{id:"tep-2019",tipo:"objetiva",ano:2019}],
+    itens:[[{numero:1,gabarito:"A",letras:"AB",caracteres:[600,20]}]]}));
+  const lista=await indicadores();
+  expect(escolherQuestaoDoDia(lista)?.id).toBe("tep-2019:1");
+  expect(escolherQuestaoDoDia([aplicarEdicao(lista[0],{alternativas:["a".repeat(20),"b"]})])).toBeUndefined();
+});

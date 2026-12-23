@@ -1,9 +1,7 @@
 .animado{position:relative;width:var(--largura);max-width:100%;aspect-ratio:1;pointer-events:none;vertical-align:middle}
 .plano-turma,.animado [data-peca]{position:absolute;display:block;inset:0;transform-origin:50% 96%;background-repeat:no-repeat}
-.animado [data-peca^=folha],.animado [data-peca=olhos]{opacity:0}
+.personagem.animado [data-peca^=folha],.animado [data-peca=olhos]{opacity:0}
 .ambiente.animado{position:absolute;max-width:none;overflow:hidden}
-.ambiente :is(.poeira,.cintila){position:absolute;opacity:0;background:#ffefbe;border-radius:50%;width:clamp(1px,.22vw,3px);aspect-ratio:1;box-shadow:0 0 4px #ffe9a1}
-.ambiente .cintila{width:clamp(2px,.34vw,5px);box-shadow:0 0 7px 2px #ffd78b}
 .ator>.animado{filter:drop-shadow(1px 3px 1px #35160e40)}
 [data-noite=true] .ator>.animado{filter:brightness(.85) saturate(.8) drop-shadow(1px 3px 2px #180c2299)}
 [data-noite=true] .ator-gigi>.animado{filter:brightness(.96) sepia(.12) drop-shadow(-1px 0 3px #e9914640)}

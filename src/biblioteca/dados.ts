@@ -7,7 +7,7 @@ import {cores,separar,type Bloco,type Marca} from "./leitor/texto";
  * Dados da Biblioteca do Ped. O conteúdo vem de public/biblioteca-tep.json (texto em markdown, sem alteração).
  * O que é do aluno continua nas chaves que o site já usava (nada muda de formato):
  *   ped:livros:favoritos, ped:livros:lidos, ped:livros:ultimo, ped:livros:busca|area|grupo|cor,
- *   ped:leitor:v1:<id> (grifos e notas), ped:leitor:v1:<id>:pos (bloco em que parou), ped:leitor:visual:v1.
+ *   ped:leitor:v1:<id> (grifos e notas), ped:leitor:v1:<id>:pos (bloco em que parou), ped:leitor:visual:v2.
  * Chaves novas, só acrescentadas: ped:livros:leituras (progresso por resumo) e ped:livros:vista.
  */
 export type Referencia=string|{livro:string;edicao?:string;capitulo?:string;pagina?:string};

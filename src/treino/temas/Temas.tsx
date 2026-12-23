@@ -1,4 +1,5 @@
-import {useEffect,useMemo,useRef,useState,type CSSProperties} from "react";
+import {livros as resumos} from "../../inicio/livros";
+import {useMemo,useRef,useState,type CSSProperties} from "react";
 import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronDown,Info,Search,Signal,SignalHigh,SignalLow,SignalMedium,
   Table2,Target,TrendingDown,TrendingUp,Zap} from "lucide-react";
 import gigiDia from "../../arte/turma/temas-gigi-dia.webp";
@@ -11,11 +12,14 @@ import {Objeto} from "../../componentes/Objeto";
 import type {Estado} from "../desempenho/metricas";
 import {edicoesTep} from "../desempenho/frequencia";
 import {gravar,ler} from "../historico";
-import {corDaArea,ehUmaDas13,indiceDeResumos,semAcento,type ResumoCurto} from "./areas";
+import {corDaArea,ehUmaDas13,indiceDeResumos,semAcento} from "./areas";
 import {PERIODOS,QUESTOES_POR_TREINO,marca,montarRanking,paraTreinar,prioridade,recortar,
   type Area,type Assunto,type Marca,type Nivel} from "./ranking";
+import {Detalhes,usarDificuldade} from "./Comparacao";
+import {abaixoDaMedia,ordenarTemas} from "./dificuldade";
 import "./temas.css";
 
+const resumoDe=indiceDeResumos(resumos);
 const NIVEIS:Nivel[]=[4,3,2,1];
 const ROTULO_NIVEL:Record<Nivel,string>={4:"Prioridade máxima",3:"Prioridade alta",2:"Prioridade média",1:"Prioridade baixa"};
 const EXPLICA_NIVEL:Record<Nivel,string>={
@@ -51,10 +55,10 @@ export function SeloTendencia({t}:{t:Assunto["tendencia"]}) {
 const comentadas=(m:Marca)=>m.comentadas===m.total?"todas comentadas":m.comentadas?"parte já comentada":"comentários em preparo";
 
 /** O que a pessoa já fez no assunto, em uma frase curta. */
-function progresso(m:Marca):string {
+function progresso(m:Marca,comparado:boolean):string {
   if(!m.feitas) return "ainda não visto";
   const base=m.feitas===m.total?"você fez todas":"você já fez "+num(m.feitas);
-  return m.acerto===null?base:base+", "+m.acerto+"% de acerto";
+  return comparado||m.acerto===null?base:base+", "+m.acerto+"% de acerto";
 }
 
 /** Parte da área em cada edição contada: colunas com leitura por toque, foco ou tabela. */
@@ -105,20 +109,12 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const escolherPeriodo=(v:string)=>{salvar(v);gravar(CHAVE_PERIODO,v)};
   const [soComentadas,limitar]=useState(()=>ler<boolean>(CHAVE_COMENTADAS,false)===true);
   const ranking=useMemo(()=>montarRanking(recortar(edicoes,periodo)),[edicoes,periodo]);
+  const {leituras,assuntos,controle,derruba}=usarDificuldade(ranking.assuntos);
   const [areaNome,definirArea]=useState("");
   const [tabela,alternarTabela]=useState(false);
   const [verTodos,abrir]=useState<Record<string,boolean>>({});
   const [busca,digitar]=useState("");
-  const [resumos,carregar]=useState<ResumoCurto[]>([]);
   const detalheRef=useRef<HTMLDivElement>(null);
-  useEffect(()=>{
-    const c=new AbortController();
-    // Só para saber quais assuntos têm resumo. Sem a lista, a tela funciona sem o botão.
-    fetch(import.meta.env.BASE_URL+"biblioteca-tep.json",{signal:c.signal})
-      .then(r=>r.ok?r.json():[]).then((l:ResumoCurto[])=>carregar(l.map(({id,titulo})=>({id,titulo})))).catch(()=>{});
-    return ()=>c.abort();
-  },[]);
-  const resumoDe=useMemo(()=>indiceDeResumos(resumos),[resumos]);
   const marcas=useMemo(()=>new Map(ranking.assuntos.map(a=>[a.chave,marca(a.itens)])),[ranking]);
   const fezAlgo=useMemo(()=>ranking.assuntos.some(a=>marcas.get(a.chave)!.feitas>0),[ranking,marcas]);
 
@@ -132,7 +128,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       <a className="botao principal" href="#/treinar">Treinar por prova <ArrowRight size={16}/></a></div>
   </div></section>;
 
-  const {areas,assuntos}=ranking;
+  const {areas}=ranking;
   const area=areas.find(a=>a.nome===areaNome)??areas[0];
   const anoMin=ranking.edicoes[0].ano, anoMax=ranking.edicoes[ranking.edicoes.length-1].ano;
   const anos=anoMin===anoMax?String(anoMin):anoMin+" a "+anoMax;
@@ -141,7 +137,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const nAreas13=areas.filter(a=>ehUmaDas13(a.nome)).length;
   const outras=areas.length-nAreas13;
   const top=assuntos.slice(0,TOP);
-  const topTreinados=top.filter(a=>marcas.get(a.chave)!.feitas>0).length;
+  const topTreinados=ranking.assuntos.slice(0,TOP).filter(a=>marcas.get(a.chave)!.feitas>0).length;
   const comTendencia=assuntos.some(a=>a.tendencia);
 
   function escolher(nome:string) {
@@ -169,6 +165,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <span>Treinar<span className="tq-acao__mais">{curto?"":" este tema"}</span></span><ArrowRight size={14} aria-hidden="true"/></button>
     </span>;
   }
+  const detalhes=(a:Assunto)=><Detalhes leitura={leituras.get(a.chave)} pessoal={marcas.get(a.chave)!.acerto}/>;
   const parte=(a:Assunto)=>num(a.pct)+"% das questões";
   const presenca=(a:Assunto)=>umaEdicao?"":" · "+a.presenca+" de "+edicoesTexto(ranking.edicoes.length)+" · última em "+a.ultimoAno;
   function linha(a:Assunto) {
@@ -179,7 +176,8 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       <span className="tq-foco__nome">
         <strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
         <span className="tq-meta">{parte(a)} · {comentadas(m)}{presenca(a)}
-          {fezAlgo&&<> · <span className={feito?"tq-foco__feito":"tq-foco__novo"}>{progresso(m)}</span></>}</span>
+          {fezAlgo&&<> · <span className={feito?"tq-foco__feito":"tq-foco__novo"}>{progresso(m,leituras.get(a.chave)?.media!=null)}</span></>}</span>
+        {detalhes(a)}
       </span>
       {acoes(a,false)}
     </li>;
@@ -188,8 +186,8 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const mArea=marca(area.itens);
   const lugarArea=areas.indexOf(area)+1;
   const grupos=NIVEIS.map(n=>({n,lista:area.assuntos.filter(a=>a.nivel===n)})).filter(g=>g.lista.length);
-  const visiveis=verTodos[area.nome]?grupos:grupos.filter(g=>g.n>=3);
-  const escondidos=grupos.filter(g=>!visiveis.includes(g)).reduce((s,g)=>s+g.lista.length,0);
+  const visiveis=derruba?[{n:0 as const,lista:ordenarTemas(area.assuntos,leituras,"derruba")}]:verTodos[area.nome]?grupos:grupos.filter(g=>g.n>=3);
+  const escondidos=derruba?0:grupos.filter(g=>!visiveis.some(v=>v.n===g.n)).reduce((s,g)=>s+g.lista.length,0);
   const maximos=area.assuntos.filter(a=>a.nivel===4);
   const maximosTreinados=maximos.filter(a=>marcas.get(a.chave)!.feitas>0).length;
   const nomeMin=area.nome.toLocaleLowerCase("pt-BR");
@@ -198,7 +196,9 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
     :"Você fez "+questoes(mArea.feitas)+" de "+nomeMin+(mArea.acerto===null?"":", com "+mArea.acerto+"% de acerto")+
       ". Dos "+maximos.length+" assuntos de prioridade máxima, já treinou "+maximosTreinados+".";
 
-  const sugeridos=[...assuntos].sort((a,b)=>fezAlgo?prioridade(b,marcas.get(b.chave)!)-prioridade(a,marcas.get(a.chave)!):b.n-a.n).slice(0,3);
+  const abaixo=abaixoDaMedia(ranking.assuntos,leituras,a=>marcas.get(a.chave)!.acerto);
+  const sugeridos=abaixo.length?abaixo:derruba||!fezAlgo?top.slice(0,3):
+    [...assuntos].sort((a,b)=>prioridade(b,marcas.get(b.chave)!)-prioridade(a,marcas.get(a.chave)!)).slice(0,3);
   const termo=semAcento(busca);
   const achados=termo?assuntos.filter(a=>semAcento(a.nome+" "+a.area).includes(termo)):top;
   const lugarGeral=new Map(assuntos.map((a,i)=>[a.chave,i+1]));
@@ -219,7 +219,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <img className="tq-heroi__gigi" src={escuro?gigiNoite:gigiDia} alt="" width={260} height={195} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
         <ol className="tq-passos" aria-label="Como usar esta página">
           <li><span className="tq-numero" aria-hidden="true">1</span><span><strong>Escolha a área</strong><span>A barra mostra quanto ela ocupou das provas.</span></span></li>
-          <li><span className="tq-numero" aria-hidden="true">2</span><span><strong>Veja os assuntos que mais caíram</strong><span>Em ordem, do mais cobrado para o menos.</span></span></li>
+          <li><span className="tq-numero" aria-hidden="true">2</span><span><strong>Compare os assuntos</strong><span>Escolha entre frequência e dificuldade.</span></span></li>
           <li><span className="tq-numero" aria-hidden="true">3</span><span><strong>Treine ou leia o resumo</strong><span>O treino começa pelas questões que você ainda não fez.</span></span></li>
         </ol>
       </div>
@@ -234,6 +234,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           {edicoes.filter(e=>e.contadas.length).map(e=><option key={e.id} value={e.id}>TEP {e.ano}</option>)}
         </select>
       </div>
+      {controle}
       <label className="tq-comentadas"><input type="checkbox" checked={soComentadas} disabled={!totalComentadas&&!soComentadas}
         onChange={e=>{limitar(e.target.checked);gravar(CHAVE_COMENTADAS,e.target.checked)}}/>
         <span>Treinar só questões com comentário<small>{totalComentadas?"O ranking dos temas não muda.":"Ainda não há questões comentadas neste período."}</small></span></label>
@@ -244,15 +245,16 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
 
     <section className="tq-sugestao" aria-labelledby="tq-sug-titulo">
       <header className="tq-cabeca"><span className="tq-numero" aria-hidden="true"><Zap size={15}/></span><div>
-        <h2 id="tq-sug-titulo">{fezAlgo?"O que estudar agora":"Por onde começar"}</h2>
-        <p>{fezAlgo?"Pesa o quanto o assunto caiu, o quanto você erra e o quanto falta fazer.":"Os três assuntos com mais questões neste período."}</p>
+        <h2 id="tq-sug-titulo">{abaixo.length?"Comece por aqui":derruba?"Dificuldade na prova real":fezAlgo?"O que estudar agora":"Por onde começar"}</h2>
+        <p>{abaixo.length?"Onde seu acerto ficou mais abaixo da média do TEP.":derruba?"Primeiros assuntos na ordem escolhida.":fezAlgo?"Pesa o quanto o assunto caiu, o quanto você erra e o quanto falta fazer.":"Os três assuntos com mais questões neste período."}</p>
       </div></header>
       <ol className="tq-sugestao__lista">
         {sugeridos.map(a=>{
           const m=marcas.get(a.chave)!;
           return <li key={a.chave} style={corDe(a.area)}>
             <strong>{a.nome}</strong>
-            <span className="tq-meta">{a.area} · {parte(a)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span>
+            <span className="tq-meta">{a.area} · {parte(a)} · {comentadas(m)}{fezAlgo?" · "+progresso(m,leituras.get(a.chave)?.media!=null):""}</span>
+            {detalhes(a)}
             {acoes(a,true)}
           </li>;
         })}
@@ -303,7 +305,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <p className="tq-detalhe__pessoal">{fraseArea}</p>
         <AoLongoDasEdicoes key={area.nome+periodo} area={area}/>
         {visiveis.map(g=><div key={g.n} className="tq-grupo">
-          <div className="tq-grupo__cabeca"><SeloNivel nivel={g.n}/><span className="tq-meta">{g.lista.length} {g.lista.length===1?"assunto":"assuntos"}</span></div>
+          <div className="tq-grupo__cabeca">{g.n?<SeloNivel nivel={g.n}/>:<b>Mais derruba</b>}<span className="tq-meta">{g.lista.length} {g.lista.length===1?"assunto":"assuntos"}</span></div>
           <ul className="tq-focos">{g.lista.map(linha)}</ul>
         </div>)}
         {escondidos>0&&<button type="button" className="tq-alternar tq-mais" onClick={()=>abrir(v=>({...v,[area.nome]:true}))}>
@@ -316,8 +318,8 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
 
     <section className="tq-top" aria-labelledby="tq-top-titulo">
       <header className="tq-cabeca"><span className="tq-numero" aria-hidden="true">3</span><div>
-        <h2 id="tq-top-titulo">{termo?"Assuntos encontrados":"Tempo curto? Os "+top.length+" assuntos com mais questões"}</h2>
-        <p>{termo?achados.length+" de "+assuntos.length+" assuntos, com o lugar no ranking geral.":"Somando todas as áreas, do mais frequente para o menos."}</p>
+        <h2 id="tq-top-titulo">{termo?"Assuntos encontrados":derruba?"Assuntos por dificuldade":"Tempo curto? Os "+top.length+" assuntos com mais questões"}</h2>
+        <p>{termo?achados.length+" de "+assuntos.length+" assuntos, com o lugar no ranking geral.":derruba?"Todas as áreas, começando pelo menor acerto na prova real.":"Somando todas as áreas, do mais frequente para o menos."}</p>
       </div>
         <label className="tq-busca"><Search size={17} aria-hidden="true"/>
           <input type="search" aria-label="Buscar assunto ou área" placeholder="Buscar assunto ou área" value={busca} onChange={e=>digitar(e.target.value)}/></label>
@@ -331,7 +333,8 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           <span className="tq-top__posicao">{lugarGeral.get(a.chave)}</span>
           <span className="tq-top__nome"><strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
             <span className="tq-meta">{feito&&<span className="tq-top__visto" aria-hidden="true"><Check size={13}/></span>}
-              <span className="tq-ponto" aria-hidden="true"/>{a.area} · {parte(a)} · {comentadas(m)}{fezAlgo?" · "+progresso(m):""}</span></span>
+              <span className="tq-ponto" aria-hidden="true"/>{a.area} · {parte(a)} · {comentadas(m)}{fezAlgo?" · "+progresso(m,leituras.get(a.chave)?.media!=null):""}</span>
+            {detalhes(a)}</span>
           {acoes(a,true)}
         </li>;
       })}</ol>
@@ -355,6 +358,8 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <div><dt>De onde vêm os números?</dt>
           <dd>Das provas objetivas do TEP que estão no acervo. Cada questão com área e assunto conta uma vez. A porcentagem ao lado da área e do
             assunto é a parte deles nas questões do período escolhido. As discursivas e as provas de outras instituições não entram.</dd></div>
+        <div><dt>Como comparar os acertos?</dt>
+          <dd>A média do TEP dá o mesmo peso a cada questão com percentual publicado no período. São necessárias cinco questões com dados. Para comparar, usamos sua última resposta corrigida em pelo menos cinco questões distintas do assunto.</dd></div>
         <div><dt>O que fica de fora?</dt>
           <dd>{ranking.semClassificacao>0?<>Neste período, algumas questões ainda estão sem tema. </>:null}{avisoRecentes||"Todas as edições do acervo já têm questões com tema."} A
             classificação está em andamento e alguns assuntos ainda aparecem com dois nomes parecidos, o que divide a contagem deles.</dd></div>
