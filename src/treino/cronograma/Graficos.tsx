@@ -121,10 +121,9 @@ export function FaltaPorTema({p}:{p:Roteiro}){
   if(!lista.length) return <p className="cg-nota">Nenhuma questão nova agendada.</p>;
   const maior=lista[0].n,total=lista.reduce((s,a)=>s+a.n,0);
   return <>
-    <div className="cg-pilhada" role="img" aria-label={"Parte de cada tema nas questões novas agendadas"}>{lista.map(a=><i key={a.nome} style={{flexGrow:a.n,background:corDoTema(a.nome)}} title={`${a.nome}: ${Math.round(100*a.n/total)}%`}/>)}</div>
+    <div className="cg-pilhada" role="img" aria-label={"Parte de cada tema nas questões novas agendadas"}>{lista.map(a=><i key={a.nome} style={{flexGrow:Math.round(100*a.n/total),background:corDoTema(a.nome)}} title={`${a.nome}: ${Math.round(100*a.n/total)}%`}/>)}</div>
     <ul className="cg-falta">{lista.map(a=><li key={a.nome} style={tinta(a.nome)}>
-      <strong>{a.nome}</strong><span className="cg-trilho cg-trilho--area" aria-hidden="true"><i style={{width:`${a.n/maior*100}%`}}/></span><b>{a.n}</b>
-      <small>{Math.round(100*a.n/total)}% · {tempo(minutosDe(a.n,p.minutosQuestao))}</small>
+      <strong>{a.nome}</strong><span className="cg-trilho cg-trilho--area" aria-hidden="true"><i style={{width:`${Math.round(a.n/maior*100)}%`}}/></span><b>{Math.round(100*a.n/total)}%</b>
     </li>)}</ul>
   </>;
 }
