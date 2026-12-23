@@ -49,7 +49,7 @@ function Privacidade(){
       <p>Enquanto a conta existir, mantemos o cadastro e o progresso. A exclusão remove esses dados da base ativa. Podemos conservar informações quando houver obrigação legal. Ainda estamos definindo os prazos para registros técnicos e cópias de segurança.</p>
       <p>Os dados locais podem ficar no aparelho mesmo depois de sair ou excluir a conta. Para removê-los, limpe os dados do site no navegador. Isso também apaga estudos de outras pessoas nesse navegador.</p></section>
     <section><h2>Seus direitos pela LGPD</h2>
-      <p>Em <a href="#/minha-conta">Minha conta</a>, você pode corrigir seu nome, baixar dados de estudo e solicitar a exclusão digitando EXCLUIR.</p>
+      <p>Em <a href="#/minha-pagina">Minha página</a>, você pode corrigir seu nome, baixar dados de estudo e solicitar a exclusão digitando EXCLUIR.</p>
       <p>Se a exclusão estiver indisponível, use <a href="#/contato">Contato</a> para pedir a exclusão pelo e-mail cadastrado. Você também pode pedir acesso, correção e informações sobre compartilhamento. Não envie sua senha.</p></section>
   </>;
 }

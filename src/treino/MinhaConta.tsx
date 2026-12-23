@@ -11,7 +11,8 @@ import {excluirConta,meusDados} from "./dadosConta";
 import "../paginas/institucional.css";
 
 const config=contaPed();
-export default function MinhaConta(){
+type Parte={parte:"perfil"|"dados"};
+export default function MinhaConta({parte}:Parte){
   const [usuario,identificar]=useState<User|null>();
   const [fim,concluir]=useState("");
   const [cliente]=useState(()=>config&&iniciar(config.url,config.chave));
@@ -20,18 +21,17 @@ export default function MinhaConta(){
     const {data}=cliente.auth.onAuthStateChange((_,sessao)=>identificar(sessao?.user??null));
     return ()=>data.subscription.unsubscribe();
   },[cliente]);
-  return <article className="pagina estreita institucional">
-    <h1>Minha conta</h1>
+  return <section className="institucional cad-pilha">
     {fim?<p role="status">{fim}</p>:!cliente?<p>Acesso à conta indisponível neste ambiente.</p>:
       usuario===undefined?<p role="status">Verificando acesso…</p>:usuario?
-        <Ajustes key={usuario.id} usuario={usuario} cliente={cliente} concluir={concluir}/>:
+        <Ajustes parte={parte} key={usuario.id} usuario={usuario} cliente={cliente} concluir={concluir}/>:
         <section><p>Entre para alterar seu nome e sua senha, baixar seus dados ou excluir sua conta.</p>
-          <a className="botao principal" href="#/conta" onClick={()=>guardarVoltar({rota:"/minha-conta"})}>Entrar</a></section>}
-  </article>;
+          <a className="botao principal" href="#/conta" onClick={()=>guardarVoltar({rota:"/minha-pagina/"+parte})}>Entrar</a></section>}
+  </section>;
 }
 
-type Acao="formacao"|"nome"|"senha"|"dados"|"excluir";
-function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient;concluir:(texto:string)=>void}){
+type Acao="perfil"|"senha"|"dados"|"excluir";
+function Ajustes({parte,usuario,cliente,concluir}:Parte & {usuario:User;cliente:SupabaseClient;concluir:(texto:string)=>void}){
   const [ocupado,aguardar]=useState<Acao>();
   const [aviso,avisar]=useState<{acao:Acao;texto:string;erro?:boolean}>();
   const [confirmacao,confirmar]=useState("");
@@ -48,16 +48,12 @@ function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient
     aguardar(acao);
     try{
       if(!vigente())throw Error();
-      if(acao==="nome"){
+      if(acao==="perfil"){
         const nome=arrumarNome(campo("nome")),sobrenome=arrumarNome(campo("sobrenome"));
         if(nome.length<2)return falha("Digite seu nome com pelo menos duas letras.");
-        const {error}=await cliente.auth.updateUser({data:{nome,sobrenome}});
-        if(error)throw error;
-        avisar({acao,texto:"Nome atualizado."});
-      }else if(acao==="formacao"){
-        const {error}=await cliente.auth.updateUser({data:{ped_formacao:dadosFormacao(dados)}});
+        const {error}=await cliente.auth.updateUser({data:{nome,sobrenome,ped_formacao:dadosFormacao(dados)}});
         if(error||!vigente())throw Error();
-        avisar({acao,texto:"Perfil de estudo salvo na conta."});
+        avisar({acao,texto:"Dados salvos na sua conta."});
       }else if(acao==="senha"){
         const senha=campo("senha");
         if(senha!==campo("repetir"))return falha("As senhas são diferentes.");
@@ -86,23 +82,18 @@ function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient
     }finally{aguardar(undefined)}
   };
   const meta=usuario.user_metadata;
-  return <>
-    <p className="lide">{usuario.email}</p>
-    <p><a href="#/minha-pagina">Minha página</a> · <a href="#/minha-pagina/dados">Backup e saída da conta</a></p>
-    <form className="institucional-bloco" onSubmit={enviar("nome")}>
-      <h2>Nome na conta</h2>
+  if(parte==="perfil")return <form className="institucional-bloco" onSubmit={enviar("perfil")}>
+      <h2>Meus dados</h2>
+      <p>{usuario.email}</p>
       <div className="institucional-par">
         <label>Nome<input name="nome" defaultValue={meta.nome??meta.given_name} autoComplete="given-name" required minLength={2} maxLength={40}/></label>
         <label>Sobrenome<input name="sobrenome" defaultValue={meta.sobrenome??meta.family_name} autoComplete="family-name" maxLength={60}/></label>
       </div>
-      <button className="botao principal" disabled={!!ocupado}>Salvar nome</button>{status("nome")}
-    </form>
-    <form className="institucional-bloco" onSubmit={enviar("formacao")}>
-      <h2>Formação e objetivo</h2>
-      <p>Essas informações ficam na sua conta. Deixe em branco o que preferir retirar.</p>
       <FormacaoConta valor={meta.ped_formacao} ocupado={!!ocupado}/>
-      <button className="botao principal" disabled={!!ocupado}>Salvar perfil de estudo</button>{status("formacao")}
-    </form>
+      <button className="botao principal" disabled={!!ocupado}>Salvar meus dados</button>{status("perfil")}
+      <p><a href="#/minha-pagina/dados">Senha, backup e segurança</a></p>
+    </form>;
+  return <>
     <form className="institucional-bloco" onSubmit={enviar("senha")}>
       <h2>Trocar senha</h2>
       <p>Use pelo menos 8 caracteres.</p>
