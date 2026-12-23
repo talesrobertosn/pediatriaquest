@@ -10,7 +10,7 @@
 .vac button[aria-pressed=true], .vac dialog button { background: var(--ped-marca); color: var(--ped-sobre-marca); border-color: transparent }
 .vac-imprimir { margin-left: auto }
 .vac-aviso, .vac-nota { color: var(--ped-aviso-texto); background: var(--ped-aviso-fundo); padding: 8px 14px; border-radius: 12px }
-.vac-aviso { font-weight: bold; position: sticky; top: 82px; z-index: 3; margin-top: 12px }
+.vac-aviso { font-weight: bold; margin-top: 12px }
 .vac summary { color: var(--ped-marca-forte); padding: 9px 0; min-height: 44px }
 .vac-filtros { background: var(--ped-cartao-2); padding: 16px; border-radius: 18px; font-size: .94rem }
 .vac-filtros > div + div { margin-top: 12px; align-items: end; gap: 14px }
@@ -35,7 +35,6 @@ body:has(.vac dialog[open]) { overflow: hidden }
 .vac dialog header { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; background: var(--ped-cartao); padding: 14px 0 }
 .vac dialog h3 { margin: 20px 0 8px }
 .vac dialog a { display: inline-block; padding-block: 10px }
-@media (max-width: 940px) { .vac-aviso { top: 66px } }
 .vac :is(button,input,summary,a) { scroll-margin-block: 155px 85px }
 .vac-grade button { scroll-margin-block: 0 }
 @media (max-width: 740px), print {
@@ -47,12 +46,55 @@ body:has(.vac dialog[open]) { overflow: hidden }
   .vac-filtros button { padding-inline: 9px }
 }
 @media print {
-  body:has(.vac) > #root > :not(main), .vac-filtros, .vac-imprimir, main:has(.vac) > :not(.folha) { display: none }
+  body:has(.vac) > #raiz > :not(main), .vac-filtros, .vac-imprimir, main:has(.vac) > :not(.folha) { display: none }
   body:has(.vac), .vac * { color: black !important; background: white !important; overflow: visible }
-  .vac-aviso { position: static }
+  .vac dialog { display:none }
   .vac-lista h2 { break-after: avoid }
   .vac .vac-lista button { break-inside: avoid; margin: 0; min-height: 0; padding: 4px; border-bottom: 1px solid #aaa; border-radius: 0 }
   .vac button :is(strong,small) { display: inline }
 }
 .vac-grade:has(td button small:only-child) td:has(button small) { min-width: 165px }
 .vac button small { font-size: .85rem; font-weight: 500 }
+
+.vac-modos { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; background:var(--ped-cartao-2); border-radius:16px }
+.vac-modos button, .vac-fontes button { font-size:.925rem; border-color:transparent }
+.vac-modos button:not([aria-pressed=true]) { background:transparent }
+.vac-fontes { margin:14px 0 }
+.vac-fontes button { border-color:var(--ped-traco) }
+.vac-regua, .vac-desafio { border-radius:16px; padding:16px 22px; background:var(--ped-marca-veu) }
+.vac-regua .vac-linha { justify-content:center }
+.vac-regua button { font-size:24px; line-height:1; width:44px }
+.vac-regua button:disabled { opacity:.45; cursor:default }
+.vac-regua select { font:inherit; font-weight:700; color:inherit; border:0; background:var(--ped-cartao); border-radius:12px; min-height:44px; padding:0 10px }
+.vac .vac-regua input[type=range] { padding:0; margin:6px 0; accent-color:var(--ped-marca-forte); cursor:pointer; background:transparent; border:none }
+.vac-marcas { display:flex; justify-content:space-between; font-size:.82rem; font-weight:600 }
+.vac-cartoes { display:grid; gap:14px; margin-top:16px }
+.vac .vac-cartao, .vac-item { border:1px solid var(--ped-traco); border-radius:16px; padding:16px; text-align:left; background:var(--ped-cartao); min-width:0; font-weight:400 }
+.vac-cartao strong { font-size:1.1rem }
+.vac-comparar { display:grid; gap:12px; grid-auto-columns:1fr; grid-auto-flow:column; margin:12px 0 }
+.vac-cita { display:flex; flex-direction:column; gap:6px; font-size:.95rem; line-height:1.5 }
+.vac-cita b,.vac button .vac-mais { color:var(--ped-marca-forte); font-weight:700 }
+.vac-cita small { color:var(--ped-texto-2); margin-top:auto }
+.vac-comparar .vac-cita+.vac-cita { border-left:1px solid var(--ped-traco); padding-left:12px }
+.vac-item { margin-top:12px }
+.vac-item label { cursor:pointer }
+.vac-item input { flex:none }
+.vac-item button { text-align:left; width:100%; font-weight:400; background:var(--ped-cartao-2); border:none }
+.vac-desafio h2 { margin:6px 0 16px }
+@media (prefers-reduced-motion:no-preference) {
+  :root[data-pausa=false] .vac-cartoes { animation:vac-entrada 180ms ease-out }
+}
+@keyframes vac-entrada { from { opacity:.4; transform:translateY(5px) } }
+@media(max-width:740px) {
+  .vac-modos { grid-template-columns:1fr 1fr }
+  .vac-modos button,.vac-fontes button { font-size:.85rem; padding:6px 7px }
+  .vac-fontes { gap:5px }
+  .vac-fontes button { flex:auto }
+  .vac-regua,.vac-desafio,.vac .vac-cartao,.vac-item { padding:12px }
+  .vac-comparar { grid-auto-flow:row; gap:10px }
+  .vac-comparar .vac-cita+.vac-cita { border:0; padding:10px 0 0; border-top:1px solid var(--ped-traco) }
+  .vac-cita { display:grid; grid-template-columns:48px 1fr; font-size:.9rem }
+  .vac-cita small { grid-column:2 }
+}
+@media screen { .vac-so-imprimir { display:none } }
+@media print { .vac-modos,.vac-estudo,.vac-fontes { display:none } }
