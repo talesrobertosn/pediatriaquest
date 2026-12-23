@@ -16,12 +16,12 @@
  },
  {
   "numero": 2,
-  "enunciado": "Menina a termo, primeira filha, fica amarela com 16 horas de vida. Mãe O positivo, sem transfusões anteriores; bebê B positivo. O teste de COOMBS direto é negativo e a lâmina mostra esferócitos. Qual é a causa mais provável?",
+  "enunciado": "Menina a termo, primeira filha, fica amarela com 16 horas de vida. Mãe O positivo, sem transfusões anteriores; bebê B positivo. Não houve contato com medicamentos nem com naftalina, e ninguém na família tem anemia ou retirou o baço. O teste de COOMBS direto é negativo e a lâmina mostra esferócitos. Qual é a causa mais provável?",
   "alternativas": [
    "Incompatibilidade ABO entre mãe e filha.",
    "Incompatibilidade Rh pelo antígeno D.",
    "Icterícia fisiológica de início adiantado.",
-   "Icterícia associada ao leite materno."
+   "Deficiência de glicose-6-fosfato desidrogenase."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -63,7 +63,7 @@
   "alternativas": [
    "Permitir o sol antes das 10 horas, só de fraldas.",
    "Permitir o sol filtrado pela janela, duas vezes ao dia.",
-   "Permitir o sol apenas se o amarelo passar do umbigo.",
+   "Não expor agora e liberar o sol depois do primeiro mês de vida.",
    "Não expor ao sol e garantir o retorno para reavaliar."
   ],
   "gabarito": "D",
@@ -78,7 +78,7 @@
    "Hemograma com reticulócitos, tipagem de mãe e filho e COOMBS direto.",
    "Transaminases, gama-GT e sorologias para hepatites virais.",
    "Ultrassonografia de abdome, tempo de protrombina e albumina.",
-   "Hemocultura, urocultura e líquor, antes de qualquer outro exame."
+   "Hemocultura, urocultura e proteína C-reativa."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -87,12 +87,12 @@
  },
  {
   "numero": 7,
-  "enunciado": "Menino a termo, de três dias, chega muito ictérico e pálido. As roupas do enxoval estavam guardadas com bolinhas de naftalina. Mãe A positivo, bebê A positivo, COOMBS direto negativo, anemia e reticulócitos altos. Qual é a hipótese mais provável?",
+  "enunciado": "Menino a termo, de três dias, chega muito ictérico e pálido. As roupas do enxoval estavam guardadas com bolinhas de naftalina. Mãe A positivo, bebê A positivo, COOMBS direto negativo. O hemograma mostra anemia e reticulócitos altos, sem esferócitos na lâmina. Qual é a hipótese mais provável?",
   "alternativas": [
    "Incompatibilidade ABO com COOMBS direto falsamente negativo.",
    "Icterícia do leite materno de início acentuado.",
    "Deficiência de glicose-6-fosfato desidrogenase.",
-   "Doença hemolítica Rh por antígeno D."
+   "Esferocitose hereditária em sua primeira manifestação."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -150,8 +150,8 @@
   "numero": 11,
   "enunciado": "Recém-nascido de 39 semanas, com doença hemolítica ABO, volta com 72 horas de vida: bilirrubina total de 19 mg/dL, sucção fraca, letargia alternada com choro agudo e arqueamento do tronco. Qual é a conduta?",
   "alternativas": [
-   "Fototerapia intensiva isolada, com nova dosagem em 12 horas.",
-   "Fototerapia convencional e hidratação venosa, com reavaliação no dia seguinte.",
+   "Fototerapia intensiva, com nova dosagem em 4 a 6 horas e troca se a bilirrubina subir.",
+   "Imunoglobulina endovenosa e fototerapia, reservando a troca para a falha.",
    "Exsanguinotransfusão imediata, com fototerapia intensiva enquanto se prepara.",
    "Aguardar a bilirrubina chegar ao nível de troca da tabela para indicá-la."
   ],
@@ -165,10 +165,10 @@
   "numero": 12,
   "enunciado": "Menina de 36 semanas, sem hemólise nem outros agravantes, tem com 48 horas bilirrubina total de 15 mg/dL (direta 0,5). Está ativa e suga bem. O que indicar?",
   "alternativas": [
-   "Alta com retorno em 48 horas, por estar abaixo do nível de um bebê a termo.",
+   "Alta com retorno em 48 horas, pois ela está ativa e suga bem.",
    "Fototerapia intensiva, apoio à amamentação e nova dosagem.",
    "Exsanguinotransfusão, pelo valor elevado para a prematuridade.",
-   "Suspensão do leite materno e observação sem luz por 24 horas."
+   "Nova dosagem em 24 horas e luz só se passar de 17 mg/dL."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -178,7 +178,7 @@
  },
  {
   "numero": 13,
-  "enunciado": "Você usa a tabela de fototerapia do Tratado para um bebê de 38 semanas com icterícia. Qual destes achados manda reduzir em 2 mg/dL o nível de indicação?",
+  "enunciado": "Recém-nascido de 38 semanas, com 72 horas de vida, tem bilirrubina total de 14 mg/dL. Pela tabela do Tratado de Pediatria, a luz entraria com 15 mg/dL. Qual achado, sozinho, baixa esse nível e indica fototerapia agora?",
   "alternativas": [
    "Perda de 9% do peso de nascimento.",
    "Irmão mais velho que precisou de fototerapia.",
@@ -193,12 +193,12 @@
  },
  {
   "numero": 14,
-  "enunciado": "Um recém-nascido a termo está sob fototerapia há algumas horas e a bilirrubina total continua subindo. O radiômetro, ao nível da pele, marca 6 µW/cm²/nm. O que fazer com o equipamento?",
+  "enunciado": "Recém-nascido de 39 semanas, com doença hemolítica ABO, está sob fototerapia desde as 48 horas de vida, quando tinha bilirrubina total de 14 mg/dL. Com 60 horas, o valor é 15,5 mg/dL e o exame neurológico é normal. O radiômetro, ao nível da pele, marca 6 µW/cm²/nm. Qual é a conduta?",
   "alternativas": [
    "Substituir as lâmpadas e montar fototerapia intensiva, com maior área exposta.",
-   "Manter como está, pois 6 µW/cm²/nm é a irradiância da fototerapia intensiva.",
+   "Manter como está, porque a queda da bilirrubina costuma levar mais de um dia.",
    "Afastar a fonte de luz, para ampliar o foco e elevar a irradiância.",
-   "Cobrir o bebê com uma manta, para concentrar a luz refletida."
+   "Suspender a luz e indicar exsanguinotransfusão por falha da fototerapia."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -272,8 +272,8 @@
   "alternativas": [
    "Encerrar a hipótese de tireoide e atribuir o quadro ao leite materno.",
    "Repetir somente o TSH em papel-filtro e rever em um mês.",
-   "Dosar bilirrubinas com frações, TSH e T4 livre no sangue e avaliar a hipófise.",
-   "Suspender o aleitamento e observar a bilirrubina por 72 horas."
+   "Dosar glicemia, frações da bilirrubina, TSH e T4 livre no sangue e avaliar a hipófise.",
+   "Iniciar levotiroxina já, antes dos exames, pelo quadro clínico."
   ],
   "gabarito": "C",
   "baseadaEm": [
