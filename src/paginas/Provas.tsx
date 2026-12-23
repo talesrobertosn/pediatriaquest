@@ -1,5 +1,5 @@
-import {useMemo,useState,useRef} from "react";
-import {registros,ler,gravar,chaveSessao} from "../treino/historico";
+import {useEffect,useMemo,useState,useRef} from "react";
+import {registros,ler,gravar,chaveSessao,versaoConta} from "../treino/historico";
 import type {PainelProps,Prova,Questao} from "../treino/tipos";
 import {usePalco} from "../arte/animada/relogio";
 import {useTurma} from "../componentes/Turma";
@@ -66,16 +66,31 @@ export function buscarProvas(provas:ReturnType<typeof catalogar>,busca:string){
   });
 }
 
+// A busca só acompanha a navegação nesta aba, durante a mesma sessão da conta.
+type Retorno={conta:number;tipo:string;filtro:string;ano:string;busca:string;limite:number;edicao:string};
+let retorno:Retorno|undefined;
+
 export function Provas({questoes,dados,iniciar}:PainelProps){
   const provas=useMemo(()=>catalogar(questoes,dados),[questoes,dados]);
+  const [volta]=useState(()=>retorno?.conta===versaoConta&&provas.some(({p})=>p.id===retorno?.edicao)?retorno:undefined);
+  const alvo=useRef<HTMLAnchorElement>(null);
+  useEffect(()=>{
+    retorno=undefined;
+    if(!volta)return;
+    const id=requestAnimationFrame(()=>{
+      alvo.current?.focus({preventScroll:true});
+      alvo.current?.scrollIntoView({block:"center"});
+    });
+    return ()=>cancelAnimationFrame(id);
+  },[volta]);
   const [tipo,mudarTipo]=useState(()=>{
-    const t=ler<string>(chaveTipo,"");
+    const t=volta?.tipo??ler<string>(chaveTipo,"");
     return provas.some(({p})=>p.tipo===t)?t:"";
   });
-  const [filtro,filtrar]=useState("");
-  const [ano,escolher]=useState("");
-  const [busca,buscar]=useState("");
-  const [limite,mostrar]=useState(porPagina);
+  const [filtro,filtrar]=useState(volta?.filtro??"");
+  const [ano,escolher]=useState(volta?.ano??"");
+  const [busca,buscar]=useState(volta?.busca??"");
+  const [limite,mostrar]=useState(volta?.limite??porPagina);
   const disponiveis=provas.filter(({p})=>!tipo||p.tipo===tipo);
   const bancas=[...new Set(disponiveis.map(p=>p.banca))].sort((a,b)=>a==="TEP"?-1:b==="TEP"?1:a.localeCompare(b,"pt-BR"));
   const lista=disponiveis.filter(p=>!filtro||p.banca===filtro);
@@ -117,7 +132,8 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
         <h2>{p.nome}{!p.nome.includes(String(p.ano))&&" · "+p.ano}{p.tipo==="objetiva"?" · Objetiva":p.tipo==="discursiva"?" · Discursiva":""}</h2>
         <p>{estados.filter(e=>e!=="Discursiva").join(" · ")}</p>
         <div>
-          <a className="mesa-botao" href={"#/treinar/"+p.id}>{andamento?.fim?"Ver resultado":andamento?"Continuar na questão "+(andamento.pos+1):"Prova inteira"}</a>
+          <a className="mesa-botao" href={"#/treinar/"+p.id} ref={volta?.edicao===p.id?alvo:undefined}
+            onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)retorno={conta:versaoConta,tipo,filtro,ano,busca,limite,edicao:p.id}}}>{andamento?.fim?"Ver resultado":andamento?"Continuar na questão "+(andamento.pos+1):"Prova inteira"}</a>
           {andamento&&<button type="button" onClick={()=>iniciar(ids,"treino")}>Nova tentativa</button>}
           {!!erros.length&&<button type="button" onClick={()=>iniciar(erros,"treino",true)}>Só erradas ({erros.length})</button>}
         </div>

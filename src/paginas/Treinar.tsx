@@ -13,7 +13,7 @@ import {Exemplo} from "../componentes/Exemplo";
 import {PortaoConta} from "../componentes/ConviteConta";
 import {dadosDeExemplo,gavetaDeExemplo,questoesDeExemplo} from "../treino/modelo/exemplo";
 import {aoMudarEdicoes} from "../treino/edicoes";
-import {acrescentar,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRevisao,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
+import {acrescentar,versaoConta,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRevisao,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
 import {usarDiaAtual} from "../util/usarDiaAtual";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
@@ -165,12 +165,12 @@ export function Treinar({rota}:{rota:string[]}) {
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
       registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
-      sair={()=>{location.hash=pagina==="questao"&&soLer?"#/":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
+      sair={()=>{location.hash=pagina==="questao"&&soLer?"#/":atual.chave.startsWith("prova-")?"#/provas":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
       acervo={questoes} iniciar={iniciar} minutos={atual.minutos} revisao={atual.revisao} titulo={atual.titulo}/>
     </>;
     return pagina==="questao"||pagina==="treinar"&&numero?<ConferirAvulsa id={selecao[0].id}>{tela}</ConferirAvulsa>:tela;
   }
-  if(pagina==="provas"||(pagina==="treinar"&&id==="provas")) return <>{aviso}<Abas atual="provas"/><Provas {...{questoes,dados,iniciar}}/></>;
+  if(pagina==="provas"||(pagina==="treinar"&&id==="provas")) return <>{aviso}<Abas atual="provas"/><Provas key={versaoConta} {...{questoes,dados,iniciar}}/></>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
