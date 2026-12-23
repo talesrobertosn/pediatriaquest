@@ -202,7 +202,12 @@
    "questoes": [
     "tep-2017-44"
    ],
-   "resumo": "ortopedia#epifisiolise-femoral-superior-do-adolescente"
+   "resumo": "ortopedia#epifisiolise-femoral-superior-do-adolescente",
+   "figura": {
+    "arquivo": "figuras/ortopedia/sbp2-epifisiolise-bilateral-fig4.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 2, seção 34, cap. 6, Fig. 4, p. 1485. Epifisiólise nos dois quadris",
+    "lado": "verso"
+   }
   },
   {
    "id": "orto-14",
@@ -280,7 +285,8 @@
     "pagina": 2058
    },
    "questoes": [
-    "tep-2005-18"
+    "tep-2005-18",
+    "tep-2023-25"
    ],
    "resumo": "ortopedia#displasia-do-desenvolvimento-do-quadril"
   },
@@ -378,12 +384,17 @@
     "pagina": 1469
    },
    "questoes": [],
-   "resumo": "ortopedia#joelhos-marcha-e-pes"
+   "resumo": "ortopedia#joelhos-marcha-e-pes",
+   "figura": {
+    "arquivo": "figuras/ortopedia/sbp2-pe-torto-congenito-fig1.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 2, seção 34, cap. 5, Fig. 1, p. 1467. Pé torto congênito dos dois lados",
+    "lado": "verso"
+   }
   },
   {
    "id": "orto-25",
    "frente": "Dor e aumento de volume na tuberosidade anterior da tíbia no adolescente esportista?",
-   "verso": "==Doença de OSGOOD-SCHLATTER==, de diagnóstico clínico. [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 6, p. 1486]]",
+   "verso": "==Doença de OSGOOD-SCHLATTER==, de diagnóstico clínico e evolução autolimitada. [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 6, p. 1486]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 2",
@@ -399,16 +410,16 @@
   },
   {
    "id": "orto-26",
-   "frente": "Evolução da doença de OSGOOD-SCHLATTER?",
-   "verso": "==Autolimitada==; na maioria resolve com a maturidade esquelética. [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 6, p. 1486]]",
+   "frente": "Menina de 13 anos com dor na patela ao subir e descer escadas e tuberosidade da tíbia indolor: qual é o diagnóstico?",
+   "verso": "==Dor patelofemoral==, chamada de condromalácia da patela na prova. [[OrthoInfo AAOS, Patellofemoral Pain Syndrome]]",
    "fonte": {
-    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
-    "edicao": "6ª ed. (2025), vol. 2",
-    "capitulo": "Seção 34 (Ortopedia), cap. 6 (Dor nos membros inferiores)",
-    "pagina": 1486
+    "livro": "OrthoInfo, American Academy of Orthopaedic Surgeons",
+    "edicao": "página na web, consultada em 22/12/2026, referência internacional",
+    "capitulo": "Patellofemoral Pain Syndrome",
+    "pagina": "página na web"
    },
    "questoes": [
-    "tep-2009-3"
+    "tep-2015-19"
    ],
    "resumo": "ortopedia#dor-por-sobrecarga-e-dor-na-frente-do-joelho"
   },
@@ -422,10 +433,13 @@
     "capitulo": "Seção 34 (Ortopedia), cap. 6 (Dor nos membros inferiores)",
     "pagina": 1488
    },
-   "questoes": [
-    "tep-2015-19"
-   ],
-   "resumo": "ortopedia#dor-por-sobrecarga-e-dor-na-frente-do-joelho"
+   "questoes": [],
+   "resumo": "ortopedia#dor-por-sobrecarga-e-dor-na-frente-do-joelho",
+   "figura": {
+    "arquivo": "figuras/ortopedia/sbp2-sever-calcaneo-fig7.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 2, seção 34, cap. 6, Fig. 7, p. 1488. Apófise do calcâneo densa, apontada pelas setas",
+    "lado": "verso"
+   }
   },
   {
    "id": "orto-28",
@@ -438,7 +452,12 @@
     "pagina": 1482
    },
    "questoes": [],
-   "resumo": "ortopedia#dor-por-sobrecarga-e-dor-na-frente-do-joelho"
+   "resumo": "ortopedia#dor-por-sobrecarga-e-dor-na-frente-do-joelho",
+   "figura": {
+    "arquivo": "figuras/ortopedia/sbp2-fratura-estresse-tibia-fig5.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 2, seção 34, cap. 7, Fig. 5, p. 1498. Linha de fratura por estresse na tíbia, nas setas",
+    "lado": "verso"
+   }
   },
   {
    "id": "orto-29",
@@ -585,6 +604,42 @@
     "pagina": 1481
    },
    "questoes": [],
+   "resumo": "ortopedia#pronacao-dolorosa-e-outras-dores-agudas"
+  },
+  {
+   "id": "orto-39",
+   "frente": "Bebê de 3 meses com abdução limitada do quadril e pregas assimétricas: que exame confirma a displasia?",
+   "verso": "==Ultrassonografia do quadril.== A radiografia ganha a vez depois dos 6 meses. [[Tratado SBP, 6ª ed., vol. 2, seção 41, cap. 8, p. 2058]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 41 (Radiologia), cap. 8 (Sistema musculoesquelético)",
+    "pagina": 2058
+   },
+   "questoes": [
+    "tep-2023-25"
+   ],
+   "resumo": "ortopedia#displasia-do-desenvolvimento-do-quadril",
+   "figura": {
+    "arquivo": "figuras/ortopedia/sbp2-quadril-ultrassom-fig4.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 2, seção 41, cap. 8, Fig. 4, p. 2059. Quadril luxado comparado com quadril normal",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "orto-40",
+   "frente": "Criança pequena puxada pela mão, com braço parado e sem inchaço: qual é a conduta?",
+   "verso": "==Redução por manobra (hiperpronação ou supinação com flexão)==, sem radiografia e sem sedação. [[Manual MSD para profissionais, Redução da subluxação da cabeça do rádio]]",
+   "fonte": {
+    "livro": "Manual MSD, Como fazer a redução da subluxação da cabeça do rádio",
+    "edicao": "revisão de agosto de 2025, referência internacional",
+    "capitulo": "página do procedimento",
+    "pagina": "página na web"
+   },
+   "questoes": [
+    "tep-2007-8",
+    "tep-2012-6"
+   ],
    "resumo": "ortopedia#pronacao-dolorosa-e-outras-dores-agudas"
   }
  ]
