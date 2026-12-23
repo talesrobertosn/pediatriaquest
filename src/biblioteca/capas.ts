@@ -1,0 +1,36 @@
+import {areaDaCapa,slug} from "./dados";
+
+// A primeira pintura também atende resumos novos. As demais ficam ligadas
+// ao id, mesmo quando a ordem muda por busca, leitura ou número de questões.
+const pinturas:Record<string,Record<string,string[]>>={
+  "Adolescência":{fones:[],mochila:["sigilo-e-autonomia"],livros:["saude-sexual-e-reprodutiva"]},
+  "Cardio":{estetoscopio:[],pressao:["hipertensao-arterial"],ausculta:["febre-reumatica"]},
+  "Crescimento e nutrição":{
+    frutas:[],regua:["desenvolvimento-neuropsicomotor"],legumes:["obesidade-e-sobrepeso"],
+    leite:["aleitamento-materno","desnutricao"],
+  },
+  "Emergência":{maleta:[],pressao:["choque-e-sepse"],jarra:["disturbios-hidroeletroliticos"]},
+  "Endócrino":{medidor:[],caneta:["diabetes-e-cetoacidose"]},
+  "Gastro":{mingau:[],amostras:["hepatites-e-colestase"],legumes:["abdome-agudo"]},
+  "Hemato-onco":{tubos:[],amostras:["anemias","anemia-ferropriva"],microscopio:["purpuras-e-hemostasia"]},
+  "Imunizações":{vacina:[]},
+  "Infectologia":{
+    microscopio:[],placas:["parasitoses","infeccoes-cutaneas","arboviroses"],
+    termometro:["tuberculose","faringoamigdalite","mononucleose"],
+  },
+  "Nefro":{jarra:[],fita:["infeccao-urinaria"]},
+  "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal"]},
+  "Neuro":{martelo:[],livros:["transtornos-do-neurodesenvolvimento"],regua:["tdah-e-dificuldade-escolar"]},
+  "Respiratório":{ausculta:[],espacador:["asma"],otoscopio:["otite-media"]},
+  "Ética e proteção da criança":{casa:[],livros:["etica-e-bioetica"]},
+  "Outros temas":{lupa:[],livros:["reumatologia"],martelo:["ortopedia"],tesoura:["cirurgia-pediatrica"]},
+};
+
+export function pinturaDaCapa(area:string,id:string,noite=false){
+  const nome=areaDaCapa(area);
+  const opcoes=pinturas[nome];
+  if(!opcoes)return;
+  const nomes=Object.keys(opcoes);
+  const objeto=nomes.find(n=>opcoes[n].includes(id))??nomes[0];
+  return {tecido:slug(nome)+(noite?"-noite":"-dia"),objeto};
+}

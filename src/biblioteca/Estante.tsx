@@ -2,15 +2,15 @@ import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} fro
 import {Check,ChevronLeft,ChevronRight,List,Star} from "lucide-react";
 import {AREAS,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,urlResumo,type Leitura,type Livro} from "./dados";
 
+import {pinturaDaCapa} from "./capas";
 import {useTurma} from "../componentes/Turma";
 
 // O catálogo também traz nomes por extenso além das 15 áreas dos filtros.
 export const areasNaEstante=(livros:Livro[])=>[...new Set([...Object.keys(AREAS),...livros.map(l=>l.area)])];
 const artes=import.meta.glob("../arte/estudo/*.webp",{eager:true,import:"default"}) as Record<string,string>;
-export const arteDaCapa=(slugArea:string,noite=false):string|undefined=>
-  artes[`../arte/estudo/${slugArea}-${noite?"noite":"dia"}.webp`];
+const arquivo=(nome:string)=>artes[`../arte/estudo/${nome}.webp`];
 
-function Pintura({src}:{src:string}){
+function Pintura({tecido,objeto}:{tecido:string;objeto:string}){
   const ref=useRef<HTMLSpanElement>(null);
   const [visivel,mostrar]=useState(false);
   useEffect(()=>{
@@ -18,22 +18,42 @@ function Pintura({src}:{src:string}){
     observador.observe(ref.current!);
     return ()=>observador.disconnect();
   },[]);
-  return <span className="bbc-capa__arte" ref={ref}>
-    {visivel&&<img src={src} alt="" loading="lazy" decoding="async" width={500} height={200}/>}
+  return <span className="bbc-capa__arte" data-noite={tecido.endsWith("-noite")} ref={ref}>
+    {visivel&&<>
+      <img className="bbc-capa__tecido" src={arquivo(tecido)} alt="" loading="lazy" decoding="async" width={324} height={432}/>
+      <img className="bbc-capa__objeto" src={arquivo(objeto)} width={210} height={172} alt="" loading="lazy" decoding="async"/>
+    </>}
   </span>;
 }
 
 const MAX_FILEIRA=18;
 
+// A faixa inferior comporta três linhas na fonte usual. Mede também depois
+// de carregar a fonte para manter quatro linhas abaixo da ilustração.
+function TituloCapa({titulo}:{titulo:string}){
+  const ref=useRef<HTMLSpanElement>(null);
+  const longa=Math.max(...titulo.split(/[\s-]+/).map(p=>p.length));
+  const tamanho=Math.min(titulo.length>30?9:titulo.length>21?10.2:11.5,138/longa);
+  useEffect(()=>{
+    const texto=ref.current!;
+    const observador=new ResizeObserver(()=>{
+      if(texto.offsetHeight>texto.parentElement!.clientHeight*.24){
+        texto.style.fontSize=Math.min(tamanho,7.4)+"cqw";
+      }
+    });
+    observador.observe(texto);
+    return ()=>observador.disconnect();
+  },[tamanho]);
+  return <span ref={ref} className="bbc-capa__titulo" lang="pt-BR" style={{fontSize:tamanho.toFixed(1)+"cqw"}}>{titulo}</span>;
+}
+
 export function Capa({livro,leitura,mini=false,favorito=false}:{livro:Livro;leitura?:Leitura;mini?:boolean;favorito?:boolean}){
-  const estado=estadoDe(leitura),pct=pctDe(leitura),arte=arteDaCapa(livro.slug,useTurma()?.escuro);
-  // Palavra comprida (hidroeletrolíticos, neuropsicomotor) não pode quebrar no meio: a letra diminui.
-  const longa=Math.max(...livro.titulo.split(/[\s-]+/).map(p=>p.length));
+  const estado=estadoDe(leitura),pct=pctDe(leitura),arte=pinturaDaCapa(livro.area,livro.id,useTurma()?.escuro);
   return <span className={"bbc-capa bbc-capa--"+estado+(mini?" bbc-capa--mini":"")+(arte?" bbc-capa--arte":"")} style={{"--capa":livro.cor} as CSSProperties} aria-hidden="true">
-    <span className="bbc-capa__area" style={{fontSize:"max(8px,"+Math.min(9.6,74/Math.max(...livro.area.split(/\s+/).map(p=>p.length))).toFixed(1)+"cqw)"}}>{livro.area}</span>
-    {arte?<Pintura src={arte}/>
+    <span className="bbc-capa__area" style={{fontSize:Math.min(livro.area.length>20?6:7.3,89/Math.max(...livro.area.split(/\s+/).map(p=>p.length))).toFixed(1)+"cqw"}}>{livro.area}</span>
+    {arte?<Pintura {...arte}/>
       :<span className="bbc-capa__num">{livro.volume}</span>}
-    {!mini&&<span className="bbc-capa__titulo" lang="pt-BR" style={{fontSize:Math.min(arte?13:15.5,148/longa).toFixed(1)+"cqw"}}>{livro.titulo}</span>}
+    {!mini&&<TituloCapa key={livro.id} titulo={livro.titulo}/>}
     {!mini&&<span className="bbc-capa__pe">Resumo do TEP</span>}
     {!mini&&favorito&&<span className="bbc-capa__fav"><Star size={13} fill="currentColor"/></span>}
     {!mini&&estado==="concluido"&&<span className="bbc-capa__lido"><Check size={14} strokeWidth={3}/></span>}
@@ -122,7 +142,7 @@ function CartaoResumo({livro,leitura,favorito,questoes,extra,aoAbrir}:{livro:Liv
     aria-label={`${livro.titulo}, ${livro.area}, ${livro.minutos} minutos de leitura${questoes?", com questões de prova":""}, ${estado==="andamento"?pct+"% lido":NOME_ESTADO[estado].toLowerCase()}${favorito?", favorito":""}${livro.antigo?", "+SELO_ANTIGO:""}`}>
     <Capa livro={livro} leitura={leitura} favorito={favorito}/>
     <span className="bbc-info">
-      <small>{livro.minutos} min{questoes>0&&" · Com questões"}</small>
+      <small>{livro.minutos} min{questoes>0&&" · Questões"}</small>
       {extra&&<small className="bbc-info__extra">{extra}</small>}
       {livro.antigo&&<small className="bbc-info__antigo">{SELO_ANTIGO}</small>}
     </span>
