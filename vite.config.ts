@@ -19,8 +19,9 @@ function acervo():Plugin {
     const temas = existsSync(arquivo("temas")) ? ler("temas") : {};
     const itens=provas.map(({id}:{id:string})=>{
       const comentarios=existsSync(arquivo("comentarios/"+id)) ? ler("comentarios/"+id) : {};
-      return ler(id).map((bruta:{numero:number;imagem?:string})=>{
-      const q=comentarios[bruta.numero]?{...bruta,comentada:true}:bruta;
+      return ler(id).map((bruta:Pick<import("./src/treino/tipos").Questao,"numero"|"imagem"|"gabarito">)=>{
+      const comentario=comentarios[bruta.numero];
+      const q=comentario?{...bruta,comentada:true,...(!bruta.gabarito&&comentario.provavel?{provavel:comentario.provavel}:{})}:bruta;
       if(!q.imagem||!/^figuras\/[a-zA-Z0-9_-]+\.png$/.test(q.imagem))return q;
       // O IHDR do PNG informa largura e altura antes de o navegador baixar a figura.
       const png=readFileSync("public/provas/"+q.imagem);
@@ -37,8 +38,8 @@ function acervo():Plugin {
   function indicadores(fonte:string){
     const {provas,temas,itens}=JSON.parse(fonte);
     return JSON.stringify({provas,temas,itens:itens.map((lista:import("./src/treino/tipos").Questao[])=>
-      lista.map(({numero,gabarito,comentada,letras,alternativas,enunciado,imagem,figuras})=>({
-        numero,gabarito,comentada,imagem,figuras,
+      lista.map(({numero,gabarito,provavel,comentada,letras,alternativas,enunciado,imagem,figuras})=>({
+        numero,gabarito,provavel,comentada,imagem,figuras,
         caracteres:enunciado&&alternativas?[enunciado.length,alternativas.join("").length]:undefined,
         letras:letras??"ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0,alternativas?.length??0)
       })))});

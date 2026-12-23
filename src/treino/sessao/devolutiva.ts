@@ -8,12 +8,13 @@ export type Devolutiva={tipo:"acerto"|"erro"|"neutro";rotulo:string;frase:string
 const maiuscula=(s:string)=>s[0].toLocaleUpperCase("pt-BR")+s.slice(1);
 const ELOGIOS=["Boa","Isso","Muito bem","Mandou bem"];
 
-export function devolutiva({id,nome,certa,gabarito,marcada,turma,discursiva,emBranco,comentada=true}:{
-  id:string;nome:string;certa:boolean|null;gabarito?:string;marcada?:string;turma:Turma|null;discursiva:boolean;emBranco:boolean;comentada?:boolean;
+export function devolutiva({id,nome,certa,gabarito,marcada,turma,discursiva,emBranco,provavel=false,comentada=true}:{
+  id:string;nome:string;certa:boolean|null;gabarito?:string;marcada?:string;turma:Turma|null;discursiva:boolean;emBranco:boolean;provavel?:boolean;comentada?:boolean;
 }):Devolutiva{
   const chamar=(texto:string)=>nome?nome+", "+texto:maiuscula(texto);
+  const chave=provavel?"a resposta provável":"o gabarito";
   const acerto=turma?.acerto??null;
-  if(emBranco&&!discursiva) return {tipo:"neutro",rotulo:"Em branco",frase:gabarito?chamar("o gabarito é "+gabarito+"."):"Você deixou esta sem resposta."};
+  if(emBranco&&!discursiva) return {tipo:"neutro",rotulo:"Em branco",frase:gabarito?chamar(chave+" é "+gabarito+"."):"Você deixou esta sem resposta."};
   if(discursiva) return certa===null
     ?{tipo:"neutro",rotulo:"Resposta registrada",frase:comentada?chamar("compare a sua resposta com a resposta esperada."):"Sua resposta ficou guardada. A resposta esperada desta questão ainda está em preparo."}
     :certa?{tipo:"acerto",rotulo:"Você acertou",frase:chamar("resposta registrada como acerto.")}
@@ -24,9 +25,9 @@ export function devolutiva({id,nome,certa,gabarito,marcada,turma,discursiva,emBr
     const elogio=ELOGIOS[hashTexto(id)%ELOGIOS.length]+(nome?", "+nome:"");
     return {tipo:"acerto",rotulo:"Você acertou",
       frase:elogio+", você acertou"+(acerto!==null&&acerto<=40?" uma questão que a maioria erra.":acerto!==null&&acerto<=60?" uma questão que muita gente erra.":"."),
-      detalhe:"Gabarito "+gabarito+"."};
+      detalhe:(provavel?"Resposta provável ":"Gabarito ")+gabarito+"."};
   }
-  return {tipo:"erro",rotulo:"Para revisar",frase:chamar("o gabarito é "+gabarito+"."),
+  return {tipo:"erro",rotulo:"Para revisar",frase:chamar(chave+" é "+gabarito+"."),
     detalhe:"Você marcou "+marcada+(comentada?": o comentário mostra a diferença.":".")+
       (acerto===null?"":acerto<=40?" A maioria também erra esta.":acerto>=80?" Quase todo mundo acerta esta: vale reler com calma.":"")};
 }

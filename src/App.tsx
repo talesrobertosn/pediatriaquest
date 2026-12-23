@@ -15,7 +15,7 @@ const Treinar = lazy(()=>import("./paginas/Treinar").then(m=>({default:m.Treinar
 const BibliotecaLocal = import.meta.env.DEV ? lazy(()=>import("./biblioteca/BibliotecaLocal")) : null;
 const Animacoes = import.meta.env.DEV ? lazy(()=>import("./paginas/Animacoes")) : null;
 const Atlas3D = lazy(()=>import("./atlas3d/PaginaAtlas").then(m=>({default:m.PaginaAtlas})));
-const estudo = ["treinar","sessao","cronograma","minha-pagina","conquistas","desempenho","favoritas","erros","revisao","temas","questao"];
+const estudo = ["provas","treinar","sessao","cronograma","minha-pagina","conquistas","desempenho","favoritas","erros","revisao","temas","questao"];
 // Páginas que só existem com conta: o visitante vê o convite, como no Orto. O resto da área de estudo abre para todos,
 // e a própria página decide o que mostra (exemplo, começo da lista ou a questão só para ler).
 const soComConta = { favoritas:"favoritas", erros:"erros", revisao:"revisao" } as const;
@@ -82,7 +82,7 @@ export const App = () => {
       <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["investiga","admin","animacoes","simulado-nacional","conta","calculadoras","treinar","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["investiga","admin","animacoes","simulado-nacional","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
         <div className="folha" key={rota.join("/")}><Suspense fallback={<p role="status">Abrindo página…</p>}>{pagina(rota)}</Suspense></div>
       </main>

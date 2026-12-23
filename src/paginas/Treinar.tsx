@@ -20,6 +20,7 @@ import type {Dados,Modo,Questao} from "../treino/tipos";
 const Filtros=lazy(()=>import("../treino/Filtros").then(m=>({default:m.Filtros})));
 const Sessao=lazy(()=>import("../treino/Sessao").then(m=>({default:m.Sessao})));
 const Desempenho=lazy(()=>import("../treino/Desempenho").then(m=>({default:m.Desempenho})));
+import {Provas} from "./Provas";
 import "./Treinar.css";
 
 const tipos = {objetiva:"Objetivas", discursiva:"Discursivas", externa:"Outras provas",simulado:"Ped Simulados"};
@@ -35,7 +36,7 @@ function Abas({atual}:{atual:"montar"|"provas"|"historico"}){
   return <nav className="mesa-ped" aria-label="Treinar">
     <div className="mesa-ped__abas">
       {aba("montar","#/treinar",ListFilter,"Montar sessão")}
-      {aba("provas","#/treinar/provas",BookOpen,"Por prova")}
+      {aba("provas","#/provas",BookOpen,"Provas")}
       {aba("historico","#/treinar/historico",History,"Sessões")}
     </div>
     <div className="mesa-ped__atalhos">
@@ -58,16 +59,16 @@ export function Cadernos({questoes}:{questoes:Questao[]}){
     <header className="mesa-cabeca">
       <p className="mesa-trilha"><a href="#/treinar">Treinar</a><span aria-hidden="true">/</span><span>Por prova</span></p>
       <h1>Treinar por prova</h1>
-      <p>{tipo==="simulado" ? "Questões autorais do Ped Questões, baseadas no que já caiu." : tipo==="externa" ? "Marque aqui as respostas das provas que você já tem em mãos: o enunciado delas não está no site." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
+      <p>{tipo==="simulado" ? "Questões autorais do Ped Questões, baseadas no que já caiu." : tipo==="externa" ? "Escolha uma prova de residência ou de área de atuação." : tipo==="discursiva" ? "Escreva uma resposta livre para cada caso. Sem correção automática." : "Escolha uma edição do Título de Especialista em Pediatria e responda na ordem do caderno."}</p>
     </header>
     <div className="mesa-segmentos" role="group" aria-label="Tipo de prova">{(Object.keys(tipos) as (keyof typeof tipos)[]).filter(t=>t!=="simulado"||todas.some(p=>p.tipo===t)).map(t=>
       <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>{escolher(t);gravar("ped:provas:tipo:v1",t)}}>{tipos[t]}</button>)}</div>
     <ul className="mesa-grade">{provas.map(p=>{
       const andamento=progresso({chave:"prova-"+p.id} as Rodada), feito=andamento.fim?p.total:Math.min(andamento.pos,p.total);
-      const chave=tipo==="simulado" ? "Gabarito do Ped Questões" : tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? "Gabarito parcial do PedCurso" : "Gabarito da banca";
+      const chave=tipo==="simulado" ? "Gabarito do Ped Questões" : tipo==="discursiva" ? "Resposta livre" : !p.corrigidas ? "Sem gabarito oficial" : p.ano===2021 && tipo==="objetiva" ? "Chave provisória, não oficial" : "Gabarito da banca";
       return <li key={p.id}><a className="mesa-caderno" href={"#/treinar/"+p.id}>
         <span className="mesa-caderno__ano" aria-hidden="true">{p.ano}</span>
-        <span className="mesa-caderno__texto"><strong>{p.nome}</strong><small>{chave}</small></span>
+        <span className="mesa-caderno__texto"><strong>{p.nome}</strong><small>{chave}{tipo==="externa"&&questoes.some(q=>q.prova.id===p.id&&!q.enunciado?.trim())&&" · Tenha a prova em mãos"}</small></span>
         <span className="mesa-barra" aria-hidden="true"><i style={{width:Math.round(100*feito/Math.max(1,p.total))+"%"}}/></span>
         <span className={"mesa-caderno__acao"+(andamento.fim?" mesa-caderno__acao--fim":"")}>{andamento.fim?<><Check size={15} aria-hidden="true"/>Concluída, ver resultado</>:feito?<>Continuar · {Math.round(100*feito/p.total)}%</>:<>Começar</>}<ArrowRight size={15} aria-hidden="true"/></span>
       </a></li>;
@@ -199,6 +200,7 @@ export function Treinar({rota}:{rota:string[]}) {
     </>;
     return pagina==="questao"||pagina==="treinar"&&numero?<ConferirAvulsa id={selecao[0].id}>{tela}</ConferirAvulsa>:tela;
   }
+  if(pagina==="provas") return <>{aviso}<Abas atual="provas"/><Provas {...{questoes,dados,iniciar}}/></>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;

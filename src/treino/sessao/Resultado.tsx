@@ -4,7 +4,7 @@ import {usarNome} from "../nome";
 import {MINIMO_TURMA,type Turma} from "../turma";
 import type {Dados,Questao} from "../tipos";
 import {devolutiva,quandoVolta} from "./devolutiva";
-import {confiancas,formatar,type Item} from "./motor";
+import {AVISO_PROVAVEL,confiancas,formatar,type Item} from "./motor";
 import {letraExibida} from "./ordemAlternativas";
 
 const ICONES={acerto:Check,erro:RotateCcw,neutro:CircleMinus};
@@ -19,20 +19,21 @@ export function Resultado({q,item,dados,turma,certa,rotulo,ordem,agora,comentada
   const discursiva=q.prova.tipo==="discursiva";
   const emBranco=!item.valor?.trim();
   const provisoria=q.prova.ano===2021&&q.prova.tipo==="objetiva";
-  const d=devolutiva({id:q.id,nome,certa,turma,discursiva,emBranco,comentada,
-    gabarito:q.gabarito?rotulo(q.gabarito):undefined,marcada:item.valor?rotulo(item.valor):undefined});
+  const d=item.avaliacao==="parcial"?{tipo:"neutro" as const,rotulo:"Parcial",frase:"Você acertou em parte."}:devolutiva({id:q.id,nome,certa,turma,discursiva,emBranco,comentada,
+    provavel:!q.gabarito&&!!q.provavel,gabarito:q.gabarito?rotulo(q.gabarito):q.provavel?rotulo(q.provavel):undefined,marcada:item.valor?rotulo(item.valor):undefined});
   const Icone=ICONES[d.tipo];
   const tentativas=dados.historico.filter(t=>t.id===q.id);
-  const volta=emBranco||(discursiva&&certa===null)?null:quandoVolta(registros({...dados,historico:tentativas})[q.id],certa,item.confianca);
+  const volta=emBranco||(discursiva&&certa===null)?null:quandoVolta(registros({...dados,historico:tentativas})[q.id],certa,item.avaliacao==="parcial"?"duvida":item.confianca);
   return <div className="ped-devolutiva">
     <div className="ped-resultado" role="status" data-tipo={d.tipo} data-agora={agora}>
       <span className="ped-resultado__selo" aria-hidden="true"><Icone/></span>
       <div>
         <span className="ped-resultado__rotulo">{d.rotulo}</span>
         <strong>{d.frase}</strong>
+        {!q.gabarito&&q.provavel&&<small>{AVISO_PROVAVEL}</small>}
         {d.detalhe&&<p>{d.detalhe}</p>}
-        {!discursiva&&!q.gabarito&&q.destaque&&<p>O arquivo recebido destaca {q.destaque}. A banca não confirmou essa chave neste material.</p>}
-        {q.gabarito&&!discursiva&&<small>{q.prova.tipo==="simulado"?"Gabarito do Ped Questões":provisoria?"Chave provisória do PedCurso":"Gabarito da banca"}
+        {!discursiva&&!q.gabarito&&!q.provavel&&q.destaque&&<p>O arquivo recebido destaca {q.destaque}. A banca não confirmou essa chave neste material.</p>}
+        {q.gabarito&&!discursiva&&<small>{q.prova.tipo==="simulado"?"Gabarito do Ped Questões":provisoria?"Chave provisória, não oficial":"Gabarito da banca"}
           {ordem&&": "+q.gabarito+" na prova, "+letraExibida(ordem,q.gabarito)+" aqui"}{item.confianca&&" · "+confiancas[item.confianca]}</small>}
       </div>
     </div>
@@ -52,7 +53,7 @@ export function HistoricoDaQuestao({q,dados}:{q:Questao;dados:Dados}){
   return <details className="ped-tentativas"><summary>Histórico desta questão <b>{tentativas.length}</b></summary>
     <ol>{[...tentativas].reverse().slice(0,8).map(t=><li key={t.data} data-certa={t.certa??undefined}>
       {new Date(t.data).toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric",timeZone:"America/Sao_Paulo"})}
-      {q.prova.tipo!=="discursiva"&&" · marcou "+t.resposta} · {t.certa===null?"sem nota":t.certa?"acertou":"errou"}
+      {q.prova.tipo!=="discursiva"&&" · marcou "+t.resposta} · {t.certa===null?"sem nota":q.prova.tipo==="discursiva"&&t.certa&&t.confianca==="duvida"?"parcial":t.certa?"acertou":"errou"}
       {t.confianca&&t.confianca!=="seguro"&&" · "+(t.confianca==="chute"?"chute":"dúvida")} · {formatar(t.segundos*1000)}</li>)}</ol>
   </details>;
 }

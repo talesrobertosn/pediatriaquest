@@ -17,6 +17,7 @@ export type Item = {
   enviada?: boolean;
   tempo?: number;
   avaliacao?: Avaliacao;
+  notasItens?: Record<number,Avaliacao>;
 };
 export type Estado = {
   ordens?:Record<string,string>;
@@ -48,8 +49,18 @@ export function abrir(chave:string, questoes:Questao[], modo:Modo, minutos=0):Es
   return {pos:0, fim:false, itens:{}, limite:modo==="simulado"?minutos*60000:0, decorrido:0, inicio:Date.now(), pausada:false, assinatura, criada:Date.now()};
 }
 
+export const AVISO_PROVAVEL="Resposta provável, pela bibliografia. A banca não publicou gabarito.";
+export const chaveDeCorrecao=(q:Questao)=>q.gabarito||q.provavel;
+
+export function juntarNotas(notas:Record<number,Avaliacao>,total:number):Avaliacao|undefined {
+  const lista=Array.from({length:total},(_,i)=>notas[i]);
+  if(!total||!lista.every(Boolean)) return undefined;
+  return lista.every(n=>n===lista[0])?lista[0]:"parcial";
+}
+
 export function pontuar(q:Questao, resposta?:string) {
-  return q.prova.tipo!=="discursiva" && q.gabarito && resposta ? resposta===q.gabarito : null;
+  const chave=chaveDeCorrecao(q);
+  return q.prova.tipo!=="discursiva" && chave && resposta ? resposta===chave : null;
 }
 
 export const discursiva = (q:Questao) => q.prova.tipo==="discursiva";

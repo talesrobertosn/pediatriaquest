@@ -1,6 +1,6 @@
 import type {Avaliacao} from "./motor";
 
-const OPCOES:[Avaliacao,string][]=[["certa","Acertei"],["parcial","Acertei em parte"],["errada","Errei"]];
+const OPCOES:[Avaliacao,string][]=[["certa","Acertei"],["parcial","Parcial"],["errada","Errei"]];
 const DEPOIS:Record<Avaliacao,string>={
   certa:"Você marcou que acertou.",
   parcial:"Você marcou que acertou em parte: ela volta antes para revisão.",

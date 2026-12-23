@@ -5,10 +5,10 @@
 //   node scripts/comentarios/publicar.mjs <pasta>         lê de outra pasta (ou use a variável PED_COMENTARIOS)
 //   node scripts/comentarios/publicar.mjs --conferir      não grava; sai com erro se o publicado estiver diferente da origem
 //
-// A origem fica fora do repositório (tep-<ano>.json, chave "<ano>-<numero>"). O que sai daqui:
-//   public/provas/comentarios/tep-<ano>.json   comentários da prova, por número da questão, sem os campos internos
+// A origem fica fora do repositório (tep-<ano>.json ou discursiva-<ano>.json, chave "<ano>-<numero>"). O que sai daqui:
+//   public/provas/comentarios/tep-<ano>.json ou discursiva-<ano>.json   comentários da prova, por número da questão, sem os campos internos
 //   public/provas/comentarios/indice.json      quantos comentários cada prova tem (o site lê este primeiro)
-// O site só baixa o arquivo da prova quando uma questão dela é corrigida. O tep-<ano>.json das questões não é tocado.
+// O site só baixa o arquivo da prova quando uma questão dela é corrigida. O tep-<ano>.json ou discursiva-<ano>.json das questões não é tocado.
 // Comentário com problema não é publicado e aparece na lista de erros; os outros seguem.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -39,7 +39,7 @@ function gravar(nome, conteudo) {
   else { writeFileSync(caminho, conteudo); gravados++; }
 }
 
-for (const arquivo of readdirSync(origem).filter((n) => /^tep-\d{4}\.json$/.test(n)).sort()) {
+for (const arquivo of readdirSync(origem).filter((n) => /^(?:tep|discursiva)-\d{4}\.json$/.test(n)).sort()) {
   const id = arquivo.replace(".json", "");
   if (!catalogo.has(id)) { erros.push(id + ": prova fora do catálogo"); continue; }
   let dados;
@@ -54,7 +54,7 @@ for (const arquivo of readdirSync(origem).filter((n) => /^tep-\d{4}\.json$/.test
 // O índice sai do que está publicado, para nunca apontar para arquivo que não existe.
 if (!conferir || existsSync(DESTINO)) {
   const indice = {};
-  for (const arquivo of readdirSync(DESTINO).filter((n) => /^(?:tep-\d{4}|ped-simulado-[a-z0-9-]+)\.json$/.test(n)).sort())
+  for (const arquivo of readdirSync(DESTINO).filter((n) => /^(?:(?:tep|discursiva)-\d{4}|ped-simulado-[a-z0-9-]+)\.json$/.test(n)).sort())
     indice[arquivo.replace(".json", "")] = Object.keys(ler(join(DESTINO, arquivo))).length;
   gravar("indice.json", serializar(indice));
 }

@@ -11,6 +11,7 @@ import {
   Sparkles, Target, Timer, Trophy, type LucideIcon,
 } from "lucide-react";
 import type { PainelProps } from "../tipos";
+import {AVISO_PROVAVEL} from "../sessao/motor";
 import { chaveDados, registros, rodadas, progresso, type Rodada } from "../historico";
 import { lerPlano } from "../ritmo";
 import { calcularStreak, META_STREAK_DIARIA } from "../../estado/streak";
@@ -398,6 +399,7 @@ function Provas({ provas, comecar, historico }: { provas: ReturnType<typeof porP
               <strong>{p.nome}</strong>
               <span>{acerto === null ? "sem correção" : <><b>{acerto}%</b> de acerto</>}</span>
             </div>
+            {p.provavel&&<small>{AVISO_PROVAVEL}</small>}
             <Medidor valor={visto} fina />
             <small>{plural(p.vistas, "questão vista", "questões vistas")} ({visto}%) · {plural(p.respostas, "resposta", "respostas")} no período</small>
             {novas.length > 0 && <button type="button" className="dp-botao dp-botao--pequeno" onClick={() => comecar(novas)} aria-label={`Continuar ${p.nome} com ${Math.min(10, novas.length)} inéditas`}>Continuar · {Math.min(10, novas.length)} inéditas <ArrowRight size={14} /></button>}

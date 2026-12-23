@@ -152,3 +152,6 @@
 .ped-apoio>.ped-continuar{padding:.5em 1.3em}
 .ped-sessao .ped-continuar a{display:inline-flex;align-items:center;min-height:44px;font-size:1em;font-weight:650;color:var(--ped-marca-forte);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.ped-continuar span{flex-basis:100%}}
+
+.ped-modelo {border:1px solid var(--ped-traco);border-radius:12px;padding:4px 14px;margin:10px 0;overflow-wrap:anywhere}
+.ped-modelo summary {cursor:pointer;padding:12px 0;min-height:44px;color:var(--ped-marca-forte);font-weight:700}

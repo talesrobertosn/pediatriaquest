@@ -7,7 +7,7 @@ import {aoMudarEdicoes,aplicarNoComentario,edicaoDoComentario} from "./edicoes";
  * Arquivos: provas/comentarios/indice.json (quantos comentários cada prova tem) e provas/comentarios/<prova>.json
  * (objeto por número da questão). São gerados por `node scripts/comentarios/publicar.mjs`.
  */
-export type Comentario = Pick<Questao,"alerta"|"conceito"|"correta"|"incorretas"|"referencias"> & {geradoEm?:string; conferido?:boolean};
+export type Comentario = Pick<Questao,"provavel"|"alerta"|"conceito"|"correta"|"incorretas"|"referencias"> & {discursiva?:true; respostaModelo?:string; itens?:{pergunta:string;resposta:string}[]; geradoEm?:string; conferido?:boolean};
 type DaProva = Record<string,Comentario>;
 
 const base=()=>import.meta.env.BASE_URL+"provas/comentarios/";
