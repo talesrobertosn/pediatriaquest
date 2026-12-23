@@ -1,5 +1,6 @@
 import type {indiceMencoes} from "./mencoes"
-import { createContext,useContext,type ReactNode } from 'react'
+import {createPortal} from 'react-dom'
+import { createContext,useContext,useEffect,useRef,useState,type ReactNode } from 'react'
 import { BookOpen } from 'lucide-react'
 import { enderecoDaFigura } from '../imagens'
 import './TextoEditorial.css'
@@ -71,10 +72,43 @@ function comResumos(linha:string,j:number,aoQuestao?:AoQuestao,buscar?:Buscar):R
   return comQuestoes(linha,j,aoQuestao)
 }
 
+function rotuloFonte(texto:string){
+  const pagina=texto.match(/\bp{1,2}\.\s*(\d+(?:\s*[-–]\s*\d+)?)/i)?.[1]
+  const volume=texto.match(/\bvol\.\s*(\d+)/i)?.[1]
+  const livro=texto.match(/\b(SBP|USP|SOPERJ|Nelson)\b/i)?.[1]
+  const nome=livro ? livro+(volume?" v. "+volume:"") : ""
+  const local=pagina?"p. "+pagina:texto.match(/\bcap\.\s*\d+/i)?.[0]
+  return [nome,local].filter(Boolean).join(", ") || "Ver fonte"
+}
+
+// O rótulo visual não acrescenta caracteres às posições salvas de grifos e notas.
+function Fonte({texto,children}:{texto:string;children:ReactNode}){
+  const [destino,abrir]=useState<Element|null>(null)
+  const caixa=useRef<HTMLDialogElement>(null)
+  useEffect(()=>{if(destino)caixa.current?.showModal()},[destino])
+  const icone=<BookOpen size={13} strokeWidth={2.4} aria-hidden="true"/>
+  return <>
+    {typeof children==="string"&&<button type="button" className="te-curta" data-fonte={rotuloFonte(texto)}
+      aria-label={"Fonte: "+texto} aria-haspopup="dialog"
+      onClick={e=>abrir(e.currentTarget.closest(".lr")??document.body)}>{icone}</button>}
+    <cite className="te-fonte">{icone}<span className="te-fonte__rotulo">Fonte: </span>{children}</cite>
+    {destino&&createPortal(<dialog ref={caixa} className="te-referencia" aria-label="Referência completa"
+      onKeyDown={e=>e.stopPropagation()} onClose={()=>abrir(null)}
+      onClick={e=>{e.stopPropagation();if(e.target===e.currentTarget)caixa.current?.close()}}>
+      <strong>Referência completa</strong>
+      <p>{texto}</p>
+      <button type="button" onClick={()=>caixa.current?.close()}>Fechar</button>
+    </dialog>,destino)}
+  </>
+}
+
 function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao, buscar?:Buscar):ReactNode {
   const partes = linha.split(MARCAS)
   return partes.map((parte, j) => {
-    if (parte.startsWith('[[') && parte.endsWith(']]') && parte.length > 4) return <cite key={j} className="te-fonte"><BookOpen size={13} strokeWidth={2.4} aria-hidden="true" /><span className="te-fonte__rotulo">Fonte: </span>{aoQuestao?comQuestoes(parte.slice(2,-2),j,{...aoQuestao,citar:t=>aoQuestao.citar(t).filter(m=>/questão|tep-/i.test(m.texto))}):parte.slice(2,-2)}</cite>
+    if (parte.startsWith('[[') && parte.endsWith(']]') && parte.length > 4) {
+      const texto=parte.slice(2,-2)
+      return <Fonte key={j} texto={texto}>{aoQuestao?comQuestoes(texto,j,{...aoQuestao,citar:t=>aoQuestao.citar(t).filter(m=>/questão|tep-/i.test(m.texto))}):texto}</Fonte>
+    }
     // ***negrito e itálico*** (nome de germe em destaque, por exemplo).
     if (parte.startsWith('***') && parte.endsWith('***') && parte.length > 6) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(3, -3), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}><em>{comResumos(parte.slice(3, -3),j,aoQuestao,buscar)}</em></strong>
     // O negrito pode ter itálico dentro: **Correta: D (*Kingella kingae*).**

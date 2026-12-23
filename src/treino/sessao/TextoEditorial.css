@@ -124,3 +124,25 @@ button.te-questao:hover { background: var(--te-veu); }
 .te-figura figcaption { margin-top: 0.5rem; padding: 0 0.2rem; font: 500 0.86em/1.5 var(--fonte-texto); color: var(--ped-texto-2, #6F6080); }
 :root[data-tema="escuro"] .te-figura { border-color: var(--ped-traco); }
 :root[data-tema="escuro"] .te-figura figcaption { color: #5B4E6B; }
+
+button.te-curta { display:none }
+@media screen and (max-width:640px){
+  .te-curta + .te-fonte { display:none }
+  .texto-editorial button.te-curta, button.te-curta {
+    display:inline-flex; position:relative; align-items:center; gap:4px; vertical-align:middle; max-width:100%;
+    padding:3px 7px; margin:0 .1em; border:1px solid var(--lr-traco,var(--ped-traco)); border-radius:12px;
+    background:var(--lr-veu,var(--ped-marca-veu)); color:var(--lr-tinta,var(--ped-marca-forte));
+    font:650 13px/1.4 var(--fonte-texto); text-align:left; cursor:pointer;
+  }
+  .te-curta::before { content:""; position:absolute; inset:50% 0 auto; transform:translateY(-50%); height:44px }
+  .te-curta::after { content:attr(data-fonte); overflow-wrap:anywhere }
+  .te-curta svg { flex:none }
+}
+.te-referencia {
+  width:min(340px,90vw); padding:20px; border-radius:18px; margin:auto; text-align:left;
+  border:1px solid var(--lr-traco,var(--ped-traco)); background:var(--lr-cartao,var(--ped-cartao));
+  color:var(--lr-texto,var(--ped-texto)); font:16px/1.5 var(--fonte-texto); overflow-wrap:anywhere;
+}
+.te-referencia::backdrop { background:#19132880 }
+dialog.te-referencia p { margin:12px 0 }
+.te-referencia button { width:100%; min-height:44px; background:var(--lr-veu,var(--ped-marca-veu)); border:0; border-radius:12px; color:inherit }

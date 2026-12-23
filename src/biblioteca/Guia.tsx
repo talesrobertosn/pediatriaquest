@@ -3,7 +3,7 @@ import {useEffect,useLayoutEffect,useState,type CSSProperties} from "react";
 import {createPortal} from "react-dom";
 import {ChevronLeft,ChevronRight,X} from "lucide-react";
 import {gravar,ler} from "../treino/historico";
-import {usarSituacao} from "../treino/situacaoConta";
+import {usarMeta,usarSituacao} from "../treino/situacaoConta";
 import {avisoVistoNaConta,marcarAvisoNaConta} from "../treino/avisosVistos";
 
 /** Tour de ajuda (o "Como usar" da Biblioteca e a ajuda do leitor), no molde do Orto Questões. */
@@ -12,19 +12,21 @@ const chave=(id:string)=>"ped:livros:guia:"+id;
 /** Já viu neste navegador ou, com a conta aberta, em qualquer outro. */
 export const guiaVisto=(id:string)=>ler<boolean>(chave(id),false)||avisoVistoNaConta("guia-"+id);
 
-/**
- * Abre o tour sozinho só na primeira visita. A conferência é feita na hora de abrir, não ao montar a página: a conta
- * pode chegar nesse intervalo e trazer o "já vi" de outro aparelho.
- */
-export function usarGuiaDaPrimeiraVez(id:string,espera:number,abrir:()=>void){
+function marcarGuia(id:string){
+  gravar(chave(id),true);
+  marcarAvisoNaConta("guia-"+id);
+}
+
+export function ConviteGuia({id,abrir}:{id:string;abrir:()=>void}){
   const situacao=usarSituacao();
-  // Quem viu o tour antes de entrar leva o "já vi" para a conta.
+  usarMeta();
+  const [dispensado,dispensar]=useState(false);
   useEffect(()=>{if(situacao==="ativa"&&ler<boolean>(chave(id),false)) marcarAvisoNaConta("guia-"+id)},[id,situacao]);
-  useEffect(()=>{
-    if(guiaVisto(id)) return;
-    const t=window.setTimeout(()=>{if(!guiaVisto(id)) abrir()},espera);
-    return ()=>window.clearTimeout(t);
-  },[id]);
+  if(dispensado||guiaVisto(id))return null;
+  return <div className="bb-convite">
+    <button type="button" onClick={abrir} aria-haspopup="dialog">Conhecer a Biblioteca <ChevronRight size={16}/></button>
+    <button type="button" aria-label="Dispensar convite" onClick={()=>{marcarGuia(id);dispensar(true)}}><X size={17}/></button>
+  </div>;
 }
 
 export function Guia({id,titulo,passos,aoFechar}:{id:string;titulo:string;passos:PassoGuia[];aoFechar:()=>void}){
@@ -36,7 +38,7 @@ export function Guia({id,titulo,passos,aoFechar}:{id:string;titulo:string;passos
   const passo=validos[n];
   const fechar=aoFechar;
   // "Já vi" vale desde que o tour abre: quem sai da página sem fechar não encontra o tour de novo.
-  useEffect(()=>{gravar(chave(id),true);marcarAvisoNaConta("guia-"+id)},[id]);
+  useEffect(()=>marcarGuia(id),[id]);
   useLayoutEffect(()=>{
     const el=passo?.alvo?document.querySelector<HTMLElement>(passo.alvo):null;
     if(!el){medir(null);return}

@@ -64,11 +64,7 @@ function Dedos({ gesto }: { gesto: Gesto }) {
   )
 }
 
-/**
- * Tutorial curto dos controles, num cartão no canto de cima (perto do botão "Como usar"), sem cobrir
- * nem travar o modelo: a pessoa já pode girar enquanto lê (pedido do Tales, 25/10/2026). Abre sozinho
- * na primeira visita; depois, só pelo botão "Como usar".
- */
+/** Tutorial aberto pelo convite ou pelo botão "Como usar". */
 export function GuiaControles({ toque, aoFechar }: { toque: boolean; aoFechar: () => void }) {
   const modal=usarFocoModal();
   const passos = toque ? PASSOS_TOQUE : PASSOS_MOUSE

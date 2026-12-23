@@ -319,3 +319,8 @@
   .bb-fundo,.bb-inspecao{animation:none}
 }
 [data-pausa=true] :is(.bb-fundo,.bb-inspecao){animation:none}
+
+.bb-convite{display:flex;align-items:center;width:fit-content;max-width:100%;border-radius:14px;background:var(--ped-marca-veu);color:var(--ped-texto)}
+.bb-convite button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;border:0;background:none;color:inherit;font:650 14px var(--fonte-texto)}
+.bb-convite button:first-child{padding-inline:14px 8px}
+.bb-convite button:hover{text-decoration:underline}
