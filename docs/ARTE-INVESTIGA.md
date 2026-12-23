@@ -1,10 +1,10 @@
-# Gigi Investiga
+# Investiga
 
-A página usa as pinturas em `src/arte/investiga/`. As capas mostram a Gigi examinando o prontuário em branco. No painel de trabalho ela fica no cabeçalho. Durante o caso só aparece no resultado de um diagnóstico correto.
+A página usa as pinturas em `src/arte/investiga/`. As capas mostram a Gigi examinando o prontuário em branco. A área de estudo usa só as pinturas do atlas e do mapa.
 
 ## Pinturas e enquadramento
 
-As versões com febre e sem febre têm o mesmo enquadramento. Os arquivos menores têm 800 px de altura e são usados em telas de até 760 px de largura. As figuras mantêm a transparência e as proporções originais. A cena ocupa 38 das 100 partes da grade no computador. Até 900 px em retrato, fica sobre o painel clínico.
+As versões com febre e sem febre têm o mesmo enquadramento. Os arquivos menores têm 800 px de altura e são usados em telas de até 760 px de largura. As figuras mantêm a transparência e as proporções originais. O atlas ocupa 30% do painel de até 1120 px no computador. Até 950 px, fica acima dos achados e das hipóteses na rolagem normal.
 
 | Arquivo | Pixels | Bytes |
 |---|---:|---:|
@@ -36,7 +36,7 @@ Em `src/investiga/Cena.tsx`, cada linha de `corpo` define o nome da região e do
 | Urina | 48 | 58 | 50 | 66 |
 | Braços e pernas | 60 | 74 | 70 | 75 |
 
-Os botões se alternam entre esquerda e direita, com centros a 10%, 30%, 50%, 70% e 90% da altura. As linhas ligam os botões aos pontos. Com o painel ampliado no celular, os botões de texto passam para o painel. Em Hipóteses e Caso clínico, a pintura não recebe toques.
+Os botões se alternam entre esquerda e direita, com centros a 10%, 30%, 50%, 70% e 90% da altura. As linhas ligam os botões aos pontos. No Caso clínico, a pintura acompanha os achados revelados e não recebe toques. Na investigação, L leva à busca e M às hipóteses.
 
 ## Faixa de idade
 

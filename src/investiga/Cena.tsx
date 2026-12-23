@@ -1,25 +1,11 @@
-import { Animado } from "../componentes/Animado";
-import { useEffect, useRef, useState } from "react";
-import { useTurma } from "../componentes/Turma";
-import { Search, MapPin, CalendarRange, Files } from "lucide-react";
-
-const artes = import.meta.glob("../arte/investiga/*.webp", { eager: true, import: "default" }) as Record<
-  string,
-  string
->;
+import { useState } from "react";
+const artes = import.meta.glob("../arte/investiga/{crianca,lactente,mapa}*.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
 export const arte = (nome: string) => artes["../arte/investiga/" + nome + ".webp"];
 export function Figura({ nome, classe = "" }: { nome: string; classe?: string }) {
-  if (nome === "gigi-lupa" || nome === "gigi-aponta" || nome === "gigi-comemora") {
-    const acao = nome === "gigi-lupa" ? "lupa" : nome === "gigi-aponta" ? "aponta" : "vitoria";
-    return (
-      <span className={classe}>
-        <Animado personagem="gigi" acao={acao} tamanho="100%" />
-      </span>
-    );
-  }
   const medidas: Record<string, number[]> = {
-    "fundo-dia": [2400, 1350],
-    "fundo-noite": [2400, 1350],
     crianca: [656, 1199],
     "crianca-febre": [656, 1199],
     lactente: [768, 1024],
@@ -97,23 +83,6 @@ export function gruposDaRegiao(r: string) {
   );
 }
 
-function Luz() {
-  const { escuro, pausa } = useTurma();
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (pausa) return;
-    const mover = (e: DeviceOrientationEvent) =>
-      ref.current?.style.setProperty("--ix", Math.max(-6, Math.min(6, (e.gamma ?? 0) / 5)) + "px");
-    window.addEventListener("deviceorientation", mover);
-    return () => window.removeEventListener("deviceorientation", mover);
-  }, [pausa]);
-  return (
-    <div className="iv-luz" aria-hidden ref={ref}>
-      <Figura nome={escuro ? "fundo-noite" : "fundo-dia"} classe="iv-fundo" />
-    </div>
-  );
-}
-
 function Regua({ atual, escolher }: { atual: string; escolher: (r: string) => void }) {
   const [arrasto, mover] = useState<number | null>(null);
   const indice = arrasto ?? tamanhos.indexOf(atual);
@@ -160,7 +129,6 @@ export function Cena({
   ativa,
   lactente,
   febre,
-  faixa,
 }: {
   etapa: string;
   regiao: string;
@@ -168,45 +136,91 @@ export function Cena({
   ativa: (r: string) => boolean;
   lactente: boolean;
   febre: boolean;
-  faixa: string;
 }) {
-  const [toque, setToque] = useState("");
-  const jogo = etapa === "Caso";
-  const local = etapa === "Mapa";
-  const idade = etapa === "Idade";
+  const caso = etapa === "Caso";
   const imagem = (lactente ? "lactente" : "crianca") + (febre ? "-febre" : "");
-  const Icone = local ? MapPin : idade ? CalendarRange : etapa === "Exames" ? Files : Search;
-  const titulo = jogo
-    ? "Caso clínico"
-    : etapa === "Mural"
-      ? "Hipóteses"
-      : local
-        ? "Onde a criança vive"
-        : idade
-          ? "Faixa de idade"
-          : etapa === "Exames"
-            ? "Exames e laudos"
-            : toque || regiao || "Escolha a região";
   return (
-    <section className="iv-cena" aria-label="Sala de investigação">
-      <Luz />
-      <div className="iv-fala">
-        <Icone size={18} />
-        {titulo}
+    <section className="iv-cena">
+      <h2>{caso ? "Caso clínico" : "Regiões"}</h2>
+      <div
+        className="iv-atlas"
+        onClick={(e) => {
+          if (caso || (e.target as HTMLElement).closest("button")) return;
+          // No rosto, dois círculos de 44 px podem se cruzar. Prevalece o ponto mais próximo.
+          let distancia = 22;
+          let alvo = "";
+          e.currentTarget.querySelectorAll("circle").forEach((ponto, i) => {
+            const caixa = ponto.getBoundingClientRect();
+            const d = Math.hypot(
+              e.clientX - caixa.x - caixa.width / 2,
+              e.clientY - caixa.y - caixa.height / 2,
+            );
+            if (d <= distancia) {
+              alvo = corpo[i][0];
+              distancia = d;
+            }
+          });
+          if (alvo) escolher(alvo);
+        }}
+      >
+        <Figura nome={imagem} classe={lactente ? "iv-lactente" : "iv-crianca"} />
+        {!caso &&
+          corpo.map(([r, x, y, bx, by], i) => {
+            const direita = i % 2 === 1;
+            const altura = 10 + Math.floor(i / 2) * 20;
+            const px = lactente ? bx : x;
+            const py = lactente ? by : y;
+            // A largura da pintura é proporcional à altura do atlas (cqh).
+            const dx = (px - 50) * (lactente ? 0.75 : 656 / 1199);
+            return (
+              <div key={r} className={direita ? "iv-direita" : "iv-esquerda"}>
+                <button
+                  aria-pressed={ativa(r)}
+                  data-atual={regiao === r}
+                  style={{ top: altura + "%" }}
+                  onClick={() => escolher(r)}
+                >
+                  {r}
+                </button>
+                <svg aria-hidden width="100%" height="100%">
+                  <line
+                    x1={direita ? "79%" : "21%"}
+                    y1={altura + "%"}
+                    x2={`calc(50% + ${dx}cqh)`}
+                    y2={py + "%"}
+                  />
+                  <circle cx={`calc(50% + ${dx}cqh)`} cy={py + "%"} r="3" />
+                </svg>
+              </div>
+            );
+          })}
       </div>
-      {idade ? (
-        <div className="iv-idade">
-          <Figura nome={imagem} classe="iv-previa" />
-          <Regua atual={regiao || faixa} escolher={escolher} />
-        </div>
-      ) : local ? (
+    </section>
+  );
+}
+
+export function FiltrosAtlas({
+  etapa,
+  regiao,
+  faixa,
+  escolher,
+}: {
+  etapa: string;
+  regiao: string;
+  faixa: string;
+  escolher: (r: string) => void;
+}) {
+  return (
+    <>
+      {etapa === "Idade" && <Regua atual={regiao || faixa} escolher={escolher} />}
+      {etapa === "Contexto" && (
         <div className="iv-mapa">
           <Figura nome="mapa" />
           {mapa.map(([r, x, y, w, h]) => (
             <button
               key={r}
               className="iv-alvo"
-              aria-pressed={ativa(r)}
+              aria-pressed={regiao === r}
               style={{ left: x + "%", top: y + "%", width: w + "%", height: h + "%" }}
               onClick={() => escolher(r)}
             >
@@ -214,74 +228,7 @@ export function Cena({
             </button>
           ))}
         </div>
-      ) : (
-        <div
-          className="iv-atlas"
-          onClick={(e) => {
-            if (jogo || etapa === "Mural" || (e.target as HTMLElement).closest("button")) return;
-            // No rosto, dois círculos de 44 px podem se cruzar. Prevalece o ponto mais próximo.
-            let distancia = 22;
-            let alvo = "";
-            e.currentTarget.querySelectorAll("circle").forEach((ponto, i) => {
-              const caixa = ponto.getBoundingClientRect();
-              const d = Math.hypot(
-                e.clientX - caixa.x - caixa.width / 2,
-                e.clientY - caixa.y - caixa.height / 2,
-              );
-              if (d <= distancia) {
-                alvo = corpo[i][0];
-                distancia = d;
-              }
-            });
-            if (alvo) escolher(alvo);
-          }}
-        >
-          <Figura nome={imagem} classe={lactente ? "iv-lactente" : "iv-crianca"} />
-          {!jogo &&
-            etapa !== "Mural" &&
-            corpo.map(([r, x, y, bx, by], i) => {
-              const direita = i % 2 === 1;
-              const altura = 10 + Math.floor(i / 2) * 20;
-              const px = lactente ? bx : x;
-              const py = lactente ? by : y;
-              // A largura da pintura é proporcional à altura do atlas (cqh).
-              const dx = (px - 50) * (lactente ? 0.75 : 656 / 1199);
-              return (
-                <div key={r} className={direita ? "iv-direita" : "iv-esquerda"}>
-                  <button
-                    aria-pressed={ativa(r)}
-                    data-atual={regiao === r}
-                    style={{ top: altura + "%" }}
-                    onPointerEnter={() => setToque(r)}
-                    onPointerLeave={() => setToque("")}
-                    onFocus={() => setToque(r)}
-                    onBlur={() => setToque("")}
-                    onClick={() => {
-                      setToque("");
-                      escolher(r);
-                    }}
-                  >
-                    {r}
-                  </button>
-                  <svg aria-hidden width="100%" height="100%">
-                    <line
-                      x1={direita ? "79%" : "21%"}
-                      y1={altura + "%"}
-                      x2={`calc(50% + ${dx}cqh)`}
-                      y2={py + "%"}
-                    />
-                    <circle cx={`calc(50% + ${dx}cqh)`} cy={py + "%"} r="4" />
-                  </svg>
-                </div>
-              );
-            })}
-        </div>
       )}
-      {!jogo && (
-        <button className="iv-laudos" aria-label="Abrir gaveta de laudos" onClick={() => escolher("Exames")}>
-          <Files size={16} /> Laudos
-        </button>
-      )}
-    </section>
+    </>
   );
 }
