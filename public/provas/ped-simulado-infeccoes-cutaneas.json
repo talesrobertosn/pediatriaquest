@@ -3,8 +3,8 @@
   "numero": 1,
   "enunciado": "Menina de 4 anos, ativa e sem febre, tem há três dias duas lesões ao lado da narina, de cerca de 1 cm, cobertas por crosta amarelada e aderida. Não há outras lesões no corpo. Qual é a melhor conduta?",
   "alternativas": [
-   "Cefalexina oral por sete dias, sem cuidado local.",
-   "Penicilina benzatina em dose única e alta.",
+   "Cefalexina oral por sete dias, associada à limpeza das lesões.",
+   "Penicilina benzatina intramuscular em dose única.",
    "Limpar, remover as crostas e aplicar mupirocina tópica.",
    "Aplicar pomada de neomicina com bacitracina até sarar."
   ],
@@ -33,7 +33,7 @@
   "numero": 3,
   "enunciado": "Escolar de 7 anos coçou picadas na perna e, dez dias depois, tem três úlceras com crosta grossa, bordas elevadas e halo vermelho. Ao retirar a crosta, o fundo é bem mais fundo que a superfície sugeria. Não há animal doente em casa nem cordão de nódulos. Qual é a conduta?",
   "alternativas": [
-   "Aplicar mupirocina sobre as crostas, sem remover, por três dias.",
+   "Cobrir as lesões com mupirocina por sete dias, mantendo as crostas.",
    "Iniciar itraconazol oral e manter por pelo menos três meses.",
    "Fazer biópsia e aguardar o resultado antes de qualquer remédio.",
    "Fazer limpeza local e prescrever antibiótico por via sistêmica."
@@ -62,9 +62,9 @@
   "enunciado": "Menino de 5 anos, vacinado, tem há um dia vermelhidão mal delimitada, endurecida e dolorosa na bochecha, a partir de um arranhão, com febre de 39 °C e prostração. Qual é a melhor conduta?",
   "alternativas": [
    "Internar e iniciar oxacilina por via endovenosa.",
-   "Prescrever cefalexina oral e rever em uma semana.",
+   "Prescrever cefalexina oral e rever em 48 horas.",
    "Aplicar mupirocina no arranhão e compressas mornas.",
-   "Dar sulfametoxazol com trimetoprima em casa."
+   "Prescrever sulfametoxazol com trimetoprima oral e rever em 48 horas."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -76,9 +76,9 @@
   "enunciado": "Lactente de 14 meses, que não usou nenhum medicamento, tem conjuntivite com secreção há três dias e hoje amanheceu febril, com a pele vermelha e dolorida, crostas ao redor da boca e bolhas moles nas axilas que se abrem ao menor atrito. A mucosa da boca está normal. Qual é a conduta?",
   "alternativas": [
    "Prescrever corticoide oral e anti-histamínico, com retorno em dois dias.",
-   "Tratar em casa com antibiótico tópico nas áreas abertas.",
+   "Tratar em casa com mupirocina tópica nas áreas abertas e curativo.",
    "Internar, com antibiótico endovenoso contra estafilococo e suporte.",
-   "Passar antifúngico nas dobras e trocar o sabonete do banho."
+   "Tratar como candidíase das dobras, com nistatina tópica e retorno."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -91,7 +91,7 @@
   "alternativas": [
    "Manter rifampicina oral por seis meses seguidos.",
    "Pedir painel imunológico amplo antes de qualquer medida.",
-   "Usar antifúngico em xampu na família duas vezes por semana.",
+   "Manter cefalexina em dose baixa todos os dias, por três meses.",
    "Descolonizar com mupirocina nas narinas e banho antisséptico."
   ],
   "gabarito": "D",
@@ -178,7 +178,7 @@
  },
  {
   "numero": 13,
-  "enunciado": "Escolar de 7 anos, 24 kg, de cidade do Nordeste, tem tinha do couro cabeludo com cultura positiva para Trichophyton tonsurans. Pela tabela de tratamento do Tratado da SBP, qual é a prescrição preferida?",
+  "enunciado": "Escolar de 7 anos, 24 kg, de cidade do Nordeste, tem tinha do couro cabeludo com cultura positiva para Trichophyton tonsurans. Não usa outros remédios, e as enzimas do fígado estão normais. Qual é a prescrição mais adequada?",
   "alternativas": [
    "Terbinafina oral 62,5 mg ao dia por quatro semanas.",
    "Clotrimazol creme duas vezes ao dia por quatro semanas.",
@@ -211,8 +211,8 @@
   "alternativas": [
    "Griseofulvina oral por dois meses e repouso do esporte.",
    "Antifúngico tópico por duas a quatro semanas e pés secos.",
-   "Corticoide tópico potente e meias sintéticas justas.",
-   "Antibiótico tópico e banhos sem secar entre os dedos."
+   "Corticoide tópico de média potência por duas semanas e troca diária das meias.",
+   "Antibiótico tópico por uma semana e talco dentro do tênis."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -236,10 +236,10 @@
  },
  {
   "numero": 17,
-  "enunciado": "Lactente de 5 meses tem, há uma semana, vermelhidão viva e úmida na área da fralda, pegando o fundo das dobras, com pequenas pápulas e pústulas soltas ao redor. Além de trocas frequentes, o que o Tratado de 2025 coloca como primeira linha?",
+  "enunciado": "Lactente de 5 meses tem, há uma semana, vermelhidão viva e úmida na área da fralda, que ocupa o fundo das dobras, com pequenas pápulas e pústulas soltas ao redor. Mama bem e está afebril. Além das trocas frequentes e da limpeza suave, qual é o tratamento inicial?",
   "alternativas": [
    "Corticoide tópico de alta potência.",
-   "Mupirocina em todas as trocas.",
+   "Mupirocina tópica em todas as trocas, por uma semana.",
    "Nistatina tópica por cerca de duas semanas.",
    "Griseofulvina oral por quatro semanas."
   ],
@@ -254,7 +254,7 @@
   "alternativas": [
    "Observar, pois a inflamação costuma anunciar a regressão.",
    "Iniciar cefalexina oral por sete dias.",
-   "Curetar todas as lesões com urgência.",
+   "Curetar logo a lesão inflamada e todas as demais.",
    "Prescrever aciclovir oral por cinco dias."
   ],
   "gabarito": "A",
