@@ -8,13 +8,13 @@ import {BookOpen,ChevronRight,CircleHelp,LayoutGrid,List,NotebookPen,Search,Star
 import {useTurma} from "../componentes/Turma";
 import {lerDados} from "../treino/historico";
 import {
-  aprofundar,idDeLeitura,AREAS,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
+  aprofundar,idDeLeitura,AREAS,corDaArea,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
   type Estado,type Leitura,type Livro,
 } from "./dados";
 import {cortarLivro,previaDe} from "./porta";
 import {usarAcesso} from "../treino/niveis";
 import {ExigeConta,PortaoConta} from "../componentes/ConviteConta";
-import {Capa,Catalogo} from "./Estante";
+import {areasNaEstante,Capa,Catalogo} from "./Estante";
 import {Guia,usarGuiaDaPrimeiraVez,type PassoGuia} from "./Guia";
 import salaDia from "../arte/casa/biblioteca-dia.webp";
 import salaNoite from "../arte/casa/biblioteca-noite.webp";
@@ -171,7 +171,7 @@ function Salao({livros}:{livros:Livro[]}){
         {GRUPOS.map(g=><button key={g} type="button" aria-pressed={grupo===g} onClick={()=>filtrar(g)}>{g} <small>{contagem[g]}</small></button>)}
       </div>
       <label className="bb-campo"><span>Área</span>
-        <select value={area} onChange={e=>escolher(e.target.value)}><option value="">Todas as áreas</option>{Object.keys(AREAS).map(a=><option key={a}>{a}</option>)}</select></label>
+        <select value={area} onChange={e=>escolher(e.target.value)}><option value="">Todas as áreas</option>{areasNaEstante(livros).map(a=><option key={a}>{a}</option>)}</select></label>
       <label className="bb-campo"><span>Ordem</span>
         <select value={ordem} onChange={e=>ordenar(e.target.value as Ordem)}>
           <option value="area">Por área</option><option value="titulo">Título, de A a Z</option>
@@ -242,7 +242,7 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
     if(!nq)return [];
     const resumos=livros.filter(l=>normal(l.titulo).includes(nq)).slice(0,5);
     const partes=livros.flatMap(l=>l.secoes.filter(s=>normal(s.titulo).includes(nq)).map(s=>({tipo:"parte" as const,l,secao:s}))).slice(0,4);
-    const areas=Object.keys(AREAS).filter(a=>normal(a).includes(nq)||normal(AREAS[a].tema).includes(nq)).map(nome=>({tipo:"area" as const,nome,total:livros.filter(l=>l.area===nome).length})).filter(a=>a.total);
+    const areas=areasNaEstante(livros).filter(a=>normal(a).includes(nq)||normal(AREAS[a]?.tema??a).includes(nq)).map(nome=>({tipo:"area" as const,nome,total:livros.filter(l=>l.area===nome).length})).filter(a=>a.total);
     const trechos:Opcao[]=[];
     let total=0;
     for(const l of livros){
@@ -348,9 +348,9 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
 function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
   filtrados:Livro[];agrupar:boolean;leitura:(l:Livro)=>Leitura|undefined;questoes:(l:Livro)=>number;favoritos:string[];grifos:Map<string,number>;aoAbrir:(l:Livro)=>void;
 }){
-  const grupos=agrupar?Object.keys(AREAS).map(a=>({nome:a,itens:novosPrimeiro(filtrados.filter(l=>l.area===a))})).filter(g=>g.itens.length):[{nome:"",itens:filtrados}];
+  const grupos=agrupar?areasNaEstante(filtrados).map(a=>({nome:a,itens:novosPrimeiro(filtrados.filter(l=>l.area===a))})).filter(g=>g.itens.length):[{nome:"",itens:filtrados}];
   return <div className="bb-grupos">{grupos.map(g=><section key={g.nome||"todos"} className="bb-grupo" aria-label={g.nome||"Resumos"}>
-    {g.nome&&<header className="bb-grupo__topo" style={{"--capa":AREAS[g.nome].cor} as CSSProperties}>
+    {g.nome&&<header className="bb-grupo__topo" style={{"--capa":corDaArea(g.nome)} as CSSProperties}>
       <span className="bb-grupo__marca" aria-hidden="true"/>
       <h2>{g.nome}</h2>
       <p className="bb-grupo__conta">{g.itens.length} {g.itens.length===1?"resumo":"resumos"} · {g.itens.filter(l=>estadoDe(leitura(l))==="concluido").length} lidos</p>

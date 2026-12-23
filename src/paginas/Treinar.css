@@ -77,3 +77,18 @@
 .provas-edicao p {color:var(--ped-texto-2);font-size:.9rem;line-height:1.5;margin-bottom:auto}
 .provas-edicao div button,.provas-edicao div button:not(.mesa-botao) {flex:1 0 auto;font-size:14px;justify-content:center;padding-inline:9px}
 .provas-edicao div button:disabled {color:var(--ped-texto-2);cursor:default;border-style:dashed}
+
+.provas-sala{height:min(13vw,17svh,160px);position:relative;overflow:hidden;border-radius:15px;pointer-events:none}
+.provas-sala img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 76%}
+.provas-sala span{position:absolute;inset:54% 0 0 15%;width:54%;background:#ffefa533;mix-blend-mode:screen;clip-path:polygon(7% 0,21% 0,43% 100%,29% 100%,7% 0,24% 0,39% 0,61% 100%,46% 100%,24% 0)}
+[data-tema=escuro] .provas-sala span{background:#bbe4ff29}
+@media(max-width:760px){.provas-sala{height:min(23vw,12svh,104px)}}
+@media(max-width:760px){
+  .mesa-pagina:has(>.provas-sala){gap:10px}
+  .provas-sala~.provas-filtros{row-gap:2px}
+  .provas-sala~section>h2{margin-block:0 8px}
+}
+@media(max-height:700px){
+  .provas-sala{height:min(15vw,9svh)}
+  .provas-sala~.mesa-cabeca{gap:0}
+}

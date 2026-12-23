@@ -29,6 +29,15 @@ function Secao({titulo,texto,children}:{titulo:string;texto?:string;children:Rea
 }
 function Trilho({p}:{p:number}){return <span className="rs-trilho" aria-hidden="true"><i data-faixa={p>=70?"bom":p>=50?"medio":"baixo"} style={{width:p+"%"}}/></span>}
 
+export function TurmaDoResultado({pct}:{pct:number|null}){
+  const acao=pct===null||pct<50?"pensa":pct<70?"aceno":"comemora";
+  return <span className="rs-turma" aria-hidden="true">
+    <Animado compacto personagem="pepe" acao={acao}/>
+    <Animado compacto personagem="gigi" acao={acao==="pensa"?"aceno":acao}/>
+    <Animado compacto personagem="tata" acao={acao}/>
+  </span>;
+}
+
 type Props=Pick<SessaoProps,"questoes"|"dados"|"reiniciar"|"acervo"|"iniciar"|"revisao"|"titulo"> & {
   estado:Estado;simulado:boolean;esgotado:boolean;abrir:(n:number)=>void;
 };
@@ -76,7 +85,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
   return <article className="ped-sessao rs">
     {revisao&&<ResultadoRevisao revisao={revisao} linhas={r.linhas} registro={registro}/>}
     <section className="rs-topo">
-      <Animado personagem={r.pct!==null&&r.pct>=70?"pepe":"gigi"} acao={r.pct!==null&&r.pct>=70?"comemora":"pensa"} tamanho={132}/>
+      <TurmaDoResultado pct={r.pct}/>
       <div className="rs-topo__texto">
         <p className="rs-rotulo">{esgotado?"Tempo esgotado":simulado?"Simulado entregue":"Sessão concluída"} · {titulo}</p>
         <h1 ref={topo} tabIndex={-1}>{manchete(r.pct,nome)}</h1>

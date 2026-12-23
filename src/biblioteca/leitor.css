@@ -60,9 +60,9 @@
 .lr-capa h1{font:700 clamp(32px,7vw,48px)/1.06 var(--fonte-titulo);letter-spacing:-.01em;text-wrap:balance;color:var(--lr-texto)}
 .lr[data-familia=livro] .lr-capa h1{font-family:var(--lr-livro);letter-spacing:-.015em}
 .lr-meta{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14px;color:var(--lr-texto-2)}
-.lr-dica,.lr-clinico{padding:10px 13px;border-radius:12px;border:1px solid var(--lr-traco);font-size:13.5px;color:var(--lr-texto-2)}
+.lr-dica{padding:10px 13px;border-radius:12px;border:1px solid var(--lr-traco);font-size:13.5px;color:var(--lr-texto-2)}
 .lr-antigo{margin:0;font:italic 13.5px/1.5 var(--fonte-texto);color:var(--lr-texto-2)}
-.lr-clinico{background:color-mix(in srgb,#FFD24D 22%,var(--lr-fundo));border-color:color-mix(in srgb,#B8860B 35%,var(--lr-traco));color:var(--lr-texto)}
+.lr .lr-clinico{margin-top:24px;font:400 13px/1.5 var(--fonte-texto);color:var(--lr-texto-2)}
 
 .lr-bloco{position:relative}
 .lr-bloco [data-bloco]{scroll-margin-top:24px}
