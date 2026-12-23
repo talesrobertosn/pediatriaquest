@@ -52,7 +52,6 @@ const pagina = (rota: string[]) => {
   if(primeiro==="exantemas")return <AguardaConta><Exantemas id={segundo}/></AguardaConta>;
   if(primeiro==="investiga")return <AguardaConta><Investiga/></AguardaConta>;
   if(primeiro==="simulado-nacional")return <AguardaConta><Suspense fallback={<p role="status">Abrindo o simulado…</p>}><Nacional edicao={segundo??lerConsulta().get("edicao")}/></Suspense></AguardaConta>;
-  if(primeiro==="admin")return <Suspense fallback={<p role="status">Verificando acesso…</p>}><Admin/></Suspense>;
   if(primeiro==="flashcards")return <Suspense fallback={<p role="status">Abrindo os flashcards…</p>}><Flashcards rota={rota}/></Suspense>;
   if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
   if(primeiro==="minha-conta")return <ContaAntiga/>;
@@ -81,14 +80,17 @@ const pagina = (rota: string[]) => {
 export const App = () => {
   const rota = useRota();
   useEffect(()=>{void atualizarPagina(rota)},[rota]);
+  const pular=<a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>;
+  // O painel tem a própria moldura e não recomeça ao trocar de tela: o editor guarda o que está sendo escrito.
+  if(rota[0]==="admin")return <>{pular}<RecuperarPagina><Suspense fallback={<main id="conteudo" tabIndex={-1}><p role="status">Verificando acesso…</p></main>}><Admin rota={rota}/></Suspense></RecuperarPagina></>;
   return (
     <>
-      <a className="pular" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
+      {pular}
       <Cabecalho atual={["sessao","questao"].includes(rota[0])?"treinar":rota[0] ?? ""} />
       {["calculadoras","emergencia"].includes(rota[0]) && <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>}
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
-      {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","admin","animacoes","simulado-nacional","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      {import.meta.env.VITE_AVISOS_PED==="1"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {!rota[0] && <PedirNome/>}
         <div className="folha" key={rota.join("/")}>
           <RecuperarPagina>
@@ -96,7 +98,7 @@ export const App = () => {
           </RecuperarPagina>
         </div>
       </main>
-      {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="admin" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
+      {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />
       <BarraCelular atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
     </>
