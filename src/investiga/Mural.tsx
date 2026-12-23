@@ -252,14 +252,12 @@ export function Mural({
                 <span>
                   <b>{h.doenca.nome}</b>
                   {r.alertas.includes(h) && <em>Não perder</em>}
-                  {f !== "vale lembrar" && (
-                    <small>
-                      {h.somou
-                        .slice(0, 4)
-                        .map((m) => nomes[m.id])
-                        .join(" · ")}
-                    </small>
-                  )}
+                  <small>
+                    {h.somou
+                      .slice(0, 4)
+                      .map((m) => nomes[m.id])
+                      .join(" · ")}
+                  </small>
                   {f !== "vale lembrar" && !!h.contra.length && (
                     <small data-contra>
                       Contra:{" "}
