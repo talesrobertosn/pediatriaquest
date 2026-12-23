@@ -1,3 +1,4 @@
+import {estimada} from "../chaves";
 /*
  * Cálculos da página de Desempenho, portados do Orto Questões (src/dados/desempenho.ts) para os dados do Ped.
  * Sem React, para testar (calculos.test.ts). Definições, as mesmas em toda a página:
@@ -42,7 +43,7 @@ export function eventosDe(tentativas: Tentativa[], questoes: Map<string, Questao
     const q = questoes.get(t.id);
     if (!q) continue;
     lista.push({
-      id: t.id, em: t.data, correta: t.certa, confianca: confiancaDa(t), primeira: !vistos.has(t.id),
+      id: t.id, em: t.data, correta: estimada(q)?null:t.certa, confianca: confiancaDa(t), primeira: !vistos.has(t.id),
       tema: q.tema || SEM_TEMA, assunto: q.subtema || "Sem subtema", prova: q.prova.id,
       segundos: Number.isFinite(t.segundos) ? Math.max(0, t.segundos) : 0, modo: t.modo,
     });
@@ -316,7 +317,7 @@ export function porProva(questoes: Questao[], periodo: Evento[], todos: Evento[]
   }
   return [...provas.values()].map((p) => {
     const ev = periodo.filter((e) => e.prova === p.id);
-    return { ...p, provavel:ev.some(e=>e.correta!==null&&provaveis.has(e.id)), vistas: vistas.get(p.id)?.size ?? 0, respostas: ev.length, ...soma(ev) };
+    return { ...p, provavel:ev.some(e=>provaveis.has(e.id)), vistas: vistas.get(p.id)?.size ?? 0, respostas: ev.length, ...soma(ev) };
   }).filter((p) => p.respostas > 0).sort((a, b) => b.ano - a.ano || b.respostas - a.respostas);
 }
 

@@ -1,3 +1,4 @@
+import {estimada} from "../chaves";
 import {campo} from "../csv";
 import type {Dados,Questao} from "../tipos";
 import {certaDoItem,discursiva,type Confianca,type Item} from "./motor";
@@ -19,7 +20,7 @@ export function montarResultado(questoes:Questao[],itens:Record<string,Item>,sim
   const linhas=questoes.map((q,i):Linha=>{
     const item=itens[q.id]??{};
     const respondida=!!item.valor?.trim()||!!item.avaliacao;
-    const certa=respondida?certaDoItem(q,item):null;
+    const certa=respondida&&!estimada(q)?certaDoItem(q,item):null;
     const letra=(l?:string|null)=>l&&!discursiva(q)?letraExibida(simulado?null:ordens[q.id],l):null;
     return {numero:i+1,q,item,segundos:Math.round((item.tempo??0)/1000),marcada:respondida?letra(item.valor?.trim()):null,gabarito:letra(q.gabarito),
       situacao:!respondida?"pulada":certa===null?"sem-nota":certa?"certa":"errada",

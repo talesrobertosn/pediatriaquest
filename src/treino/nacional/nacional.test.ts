@@ -52,7 +52,7 @@ function exemplo(i:number):Questao{
 describe("Prova e entrega",()=>{
   it("sorteia as duas origens, sem anuladas ou enunciados repetidos, com as cotas pedidas",()=>{
     const banco=Array.from({length:40},(_,i)=>exemplo(i+1))
-    const pool=candidatas([...banco,{...exemplo(42),gabarito:null},{...exemplo(43),enunciado:"Exemplo 1"}],["TEP","Ped Simulados"])
+    const pool=candidatas([...banco,{...exemplo(45),prova:{...exemplo(45).prova,ano:2021,id:"tep-2021"}},{...exemplo(47),gabarito:null,provavel:"A"},{...exemplo(42),gabarito:null},{...exemplo(43),enunciado:"Exemplo 1"}],["TEP","Ped Simulados"])
     expect(pool).toHaveLength(40)
     const opcoes={total:10,cotas:{"Tema 1":6,"Tema 2":4}}
     const lista=sortearEdicao(pool,prova.edicao,opcoes)
