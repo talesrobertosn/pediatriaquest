@@ -25,7 +25,6 @@ export const ehPrograma=(id:unknown):id is Programa=>typeof id==="string"&&Objec
 // Alguns programas constam no edital ou na concorrência, fora do caderno.
 const documentos:Record<string,string>={
   "ses-df-2013-pediatria":"https://cdn.cebraspe.org.br/concursos/SES_DF_12_RESIDENCIA_2/arquivos/ED_1_2_2012_RES_M__D___ABT.PDF",
-  "ses-df-2014-pediatria":"https://cdn.cebraspe.org.br/concursos/SES_DF_13_RESIDENCIA_2/arquivos/ED_1_2013_RES_M__D_H_BASE_ABERTURA.PDF",
   "ses-go-2020-pediatria":"https://centrodeselecao.ufg.br/2020/coreme-ses/sistema/editais/EDITAL_ABERTURA_COREME_SES_retificado_n1_chamada_p%C3%BAblica.pdf",
   "ses-go-2021-pediatria":"https://centrodeselecao.ufg.br/2021/coreme-ses/sistema/arquivos/Editais/EDITAL_ABERTURA_COREME_SES_CHAMADA_P%C3%9ABLICA_REMOTA_N5.pdf",
   "ses-go-2022-pediatria":"https://centrodeselecao.ufg.br/2022/coreme-ses/sistema/arquivos/editais/EDITAL_ABERTURA_COREME_SES_2022_retificado_n4.pdf",
@@ -56,7 +55,6 @@ const documentos:Record<string,string>={
   "ufpr-2018-pediatria-remanescente":"https://servicos.nc.ufpr.br/documentos/coreme2018/remanescente/Guia%20do%20Candidato%20-%20Acesso%20Direto%20e%20%C3%81reas%20com%20Pr%C3%A9-requisito.pdf",
   "ufpr-2019-pediatria-remanescente":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=812",
   "ufpr-2020-pediatria-remanescente":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=2008",
-  "unicamp-2023":"https://portal.fcm.unicamp.br/wp-content/uploads/sites/58/2025/07/005-Edital-Especialidades-Pediatricas-2023.pdf",
   "fuvest-2023-especialidades-pediatricas":"https://www.fuvest.br/wp-content/uploads/rm2023_relacao_candidato_por_vaga.pdf",
   "fuvest-2026-especialidades-pediatricas":"https://www.fuvest.br/wp-content/uploads/rm2026_edital_03-2025.pdf",
   "fuvest-especialidades-pediatricas-2025":"https://www.fuvest.br/wp-content/uploads/2024-10-01_rm2025_edital.pdf",
@@ -65,8 +63,6 @@ const documentos:Record<string,string>={
   "ses-pe-2017-grupo-04-pediatria":"https://www.upenet.com.br/concluido/2017/17_residencia_medica_17/Local_prova/ResidMedica-Concorrencia.pdf",
   "ses-pe-2017-ii-grupo-04-pediatria":"https://www.upenet.com.br/concluido/2017/17_residencia_medica_17%2C2/Resultado/150317=ResidMedica-2%20-%20CONCORRENCIA-15-03-2017.pdf",
   "ufpr-2019-pediatria":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=189",
-  "ufpr-2020-pediatria":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=1348",
-  "ufpr-2021-pediatria":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=2431",
   "ufpr-2022-pediatria":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=3254",
 };
 export const documentoPrograma=(id:string,fonte:string)=>documentos[id]??fonte;
@@ -228,8 +224,6 @@ const fontes:Record<string,[number,Programa,...Programa[]]>={
   "ses-pe-2017-grupo-04-pediatria":[2,"alergia","oncologia","cardiologia","endocrinologia","gastro","intensiva","nefrologia","neonatologia","pneumo"],
   "ses-pe-2017-ii-grupo-04-pediatria":[1,"oncologia","nefrologia","neonatologia","endocrinologia","hemato"],
   "ufpr-2019-pediatria":[2,"endocrinologia","intensiva","oncologia","hemato","neonatologia","neurologia","pneumo","infectologia","alergia"],
-  "ufpr-2020-pediatria":[2,"endocrinologia","intensiva","oncologia","hemato","neonatologia","neurologia","pneumo","infectologia","alergia"],
-  "ufpr-2021-pediatria":[2,"endocrinologia","intensiva","oncologia","hemato","neonatologia","neurologia","pneumo","infectologia","alergia"],
   "ufpr-2022-pediatria":[2,"endocrinologia","intensiva","oncologia","hemato","neonatologia","neurologia","pneumo","infectologia","alergia"],
   "funesa-2018-huse-neonatologia":[1,"neonatologia"],
   "funesa-2019-huse-neonatologia":[1,"neonatologia"],
@@ -240,7 +234,6 @@ const fontes:Record<string,[number,Programa,...Programa[]]>={
   "fgv-2025-huem-pediatria":[1,"intensiva","neonatologia","neurologia"],
   // SES-GO 2026 exclui os dois anos adicionais R3. UFPR 2018 regular e SES-DF 2012 aguardam confirmação.
   "ses-df-2013-pediatria":[3,"oncologia","alergia","cardiologia","endocrinologia","gastro","hemato","infectologia","adolescente","intensiva","nefrologia","neonatologia","neurologia","pneumo","reumatologia"],
-  "ses-df-2014-pediatria":[2,"oncologia","alergia","cardiologia","endocrinologia","gastro","hemato","adolescente","intensiva","nefrologia","neurologia","pneumo","reumatologia"],
   "ses-go-2020-pediatria":[3,"infectologia","intensiva","neonatologia"],
   "ses-go-2021-pediatria":[3,"infectologia","intensiva","neonatologia"],
   "ses-go-2022-pediatria":[3,"infectologia","intensiva","neonatologia"],
@@ -271,7 +264,6 @@ const fontes:Record<string,[number,Programa,...Programa[]]>={
   "ufpr-2018-pediatria-remanescente":[4,"oncologia","hemato"],
   "ufpr-2019-pediatria-remanescente":[1,"oncologia"],
   "ufpr-2020-pediatria-remanescente":[1,"oncologia","neurologia","infectologia"],
-  "unicamp-2023":[1,"oncologia","alergia","cardiologia","endocrinologia","gastro","hemato","adolescente","intensiva","nefrologia","neonatologia","pneumo","reumatologia","emergencia"],
 };
 export const paginaPrograma=(id:string)=>fontes[id]?.[0];
 const porId=new Map(Object.entries(fontes).map(([id,[,...areas]])=>[id,areas]));
