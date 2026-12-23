@@ -16,7 +16,7 @@ const pinturas:Record<string,Record<string,string[]>>={
   "Imunizações":{vacina:[]},
   "Infectologia":{
     microscopio:[],placas:["parasitoses","infeccoes-cutaneas","arboviroses"],
-    termometro:["tuberculose","faringoamigdalite","mononucleose"],
+    termometro:["faringoamigdalite","mononucleose"],
   },
   "Nefro":{jarra:[],fita:["infeccao-urinaria"]},
   "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal"]},

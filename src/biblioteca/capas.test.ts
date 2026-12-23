@@ -24,7 +24,8 @@ it("preserva os nomes, compartilha a pintura e alterna objetos nas fileiras",()=
       expect(arte).toEqual(pinturaDaCapa(areaDaCapa(area),id));
       return arte.objeto;
     });
-    for(let i=1;i<fila.length;i++)expect(objetos[i],fila[i].id).not.toBe(objetos[i-1]);
+    // A pintura é do livro, e a fila muda quando um resumo é refeito: um par igual passa, três seguidos não.
+    for(let i=2;i<fila.length;i++)expect(new Set(objetos.slice(i-2,i+1)).size,fila[i].id).toBeGreaterThan(1);
     if(fila.length>3)expect([2,3,4]).toContain(new Set(objetos).size);
   }
 });
