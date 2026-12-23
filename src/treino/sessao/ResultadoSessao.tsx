@@ -114,7 +114,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
         <button onClick={()=>abrir(0)}><Eye aria-hidden="true"/>Revisar respostas</button>
       </div>
       <SaldoTreino historico={dados.historico}/>
-      {questoes.some(estimada)&&<small>Respostas prováveis e chaves provisórias servem para revisão e ficam fora da nota.</small>}
+      {questoes.some(estimada)&&<small>Respostas prováveis, chaves provisórias e gabaritos preliminares servem para revisão e ficam fora da nota.</small>}
       {questoes.some(q=>q.prova.ano===2021&&q.prova.tipo==="objetiva")&&<small>A correção do TEP 2021 usa uma chave provisória, que não é da banca.</small>}
     </section>
 

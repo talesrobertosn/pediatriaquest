@@ -1,3 +1,4 @@
+import {estimada} from "../treino/chaves";
 import {conferirAgenda,type Agenda} from "./agenda";
 import type {Questao} from "../treino/tipos";
 
@@ -9,7 +10,7 @@ export function candidatas(banco:Questao[]){
   const vistas=new Set<string>();
   return banco.filter(q=>{
     const enunciado=chave(q);
-    if(q.prova.tipo!=="objetiva"||!/^tep-\d{4}$/.test(q.prova.id)||!enunciado||!q.gabarito||
+    if(estimada(q)||q.prova.tipo!=="objetiva"||!/^tep-\d{4}$/.test(q.prova.id)||!enunciado||!q.gabarito||
       !q.alternativas||q.alternativas.length<2||q.alternativas.some(a=>!a.trim()))return false;
     const letras=q.letras??"ABCDE".slice(0,q.alternativas.length);
     if(letras.length!==q.alternativas.length||!letras.split("").includes(q.gabarito)||vistas.has(enunciado))return false;

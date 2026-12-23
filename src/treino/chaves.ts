@@ -5,12 +5,13 @@ export function origemChave(q:Questao){
   if(!q.gabarito) return q.provavel?"Resposta provável":"Sem gabarito";
   if(q.prova.tipo==="simulado") return "Gabarito autoral";
   if(q.prova.tipo==="objetiva"&&q.prova.ano===2021) return "Chave provisória";
+  if(q.prova.preliminar) return "Gabarito preliminar da banca";
   return "Gabarito da banca";
 }
 
 export function estimada(q:Questao){
   const origem=origemChave(q);
-  return origem==="Resposta provável"||origem==="Chave provisória";
+  return origem==="Resposta provável"||origem==="Chave provisória"||origem==="Gabarito preliminar da banca";
 }
 
 export function resumoChaves(ids:string[],mapa:Map<string,Questao>,contar=true){

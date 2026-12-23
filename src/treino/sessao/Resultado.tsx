@@ -33,7 +33,7 @@ export function Resultado({q,item,dados,turma,certa,rotulo,ordem,agora,comentada
         {!q.gabarito&&q.provavel&&<small>{AVISO_PROVAVEL}</small>}
         {d.detalhe&&<p>{d.detalhe}</p>}
         {!discursiva&&!q.gabarito&&!q.provavel&&q.destaque&&<p>O arquivo recebido destaca {q.destaque}. A banca não confirmou essa chave neste material.</p>}
-        {q.gabarito&&!discursiva&&<small>{q.prova.tipo==="simulado"?"Gabarito do Ped Questões":provisoria?"Chave provisória, não oficial":"Gabarito da banca"}
+        {q.gabarito&&!discursiva&&<small>{q.prova.tipo==="simulado"?"Gabarito do Ped Questões":provisoria?"Chave provisória, não oficial":q.prova.preliminar?"Gabarito preliminar da banca":"Gabarito da banca"}
           {ordem&&": "+q.gabarito+" na prova, "+letraExibida(ordem,q.gabarito)+" aqui"}{item.confianca&&" · "+confiancas[item.confianca]}</small>}
       </div>
     </div>
