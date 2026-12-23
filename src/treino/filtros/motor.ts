@@ -6,9 +6,10 @@ import {lerPlano} from "../ritmo";
 import {dominada} from "../../estado/revisao";
 import {ehUmaDas13} from "../temas/areas";
 import {temFigura} from "../imagens";
+import {categoria,categorias,type Categoria} from "../categorias";
 import type {Dados, Modo, Questao} from "../tipos";
 
-export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Outras provas",simulado:"Ped Simulados"};
+export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Residências e concursos",simulado:"Ped Simulados"};
 export const estados = {todas:"Todas", novas:"Não respondidas", erradas:"Errei", certas:"Acertei", favoritas:"Favoritas", revisarHoje:"Revisar hoje",incertas:"Chute ou dúvida",dominadas:"Dominadas",notas:"Com anotações",turmaErra:"O que a turma mais erra"};
 export const ordens = {mista:"Embaralhar", recente:"Mais recentes", antiga:"Mais antigas", prova:"Ordem do caderno"};
 export type Recorte = {
@@ -17,13 +18,15 @@ export type Recorte = {
   limite:number; modo:Modo; real?:Faixa; dificuldade?:"alta"|"media"|"baixa"|"";
   /** Só questões com comentário. Campo opcional: filtros salvos antes dele continuam valendo. */
   comentario?:boolean;
+  /** Só nas provas que não são do TEP: R4, R1, Revalida, concursos ou título. Sem valor, entram todas. */
+  categoria?:Categoria;
   /** Junta os Ped Simulados às objetivas do TEP. */
   simulados?:boolean;
   /** Tempo total do simulado, em minutos. Sem valor, o relógio só conta. */
   minutos?:number;
 };
 /** A questão é do tipo escolhido (ou é um Ped Simulado, quando ele entra junto das objetivas). */
-export const doTipo=(q:Questao,f:Pick<Recorte,"tipo"|"simulados">)=>q.prova.tipo===f.tipo||(!!f.simulados&&f.tipo==="objetiva"&&q.prova.tipo==="simulado");
+export const doTipo=(q:Questao,f:Pick<Recorte,"tipo"|"simulados"|"categoria">)=>q.prova.tipo===f.tipo&&(!f.categoria||categoria(q.prova)===f.categoria)||(!!f.simulados&&f.tipo==="objetiva"&&q.prova.tipo==="simulado");
 export const padrao: Recorte = {tipo:"objetiva",estado:"novas",ordem:"mista",provas:[],temas:[],busca:"",imagem:false,chave:false,limite:20,modo:"treino"};
 export const normalizar = (s:string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export const caminho = (q:Questao) => [q.tema,q.subtema].join("/");
@@ -123,6 +126,7 @@ export const recorteValido=(f:Recorte|null|undefined):f is Recorte=>!!f && typeo
       (f.real===undefined||f.tipo==="objetiva"&&Object.hasOwn(faixas,f.real)) &&
       (f.dificuldade===undefined||["","alta","media","baixa"].includes(f.dificuldade)) &&
       (f.comentario===undefined||typeof f.comentario==="boolean") &&
+      (f.categoria===undefined||f.tipo==="externa"&&Object.hasOwn(categorias,f.categoria)) &&
       (f.simulados===undefined||typeof f.simulados==="boolean") &&
       (f.minutos===undefined||Number.isInteger(f.minutos)&&f.minutos>=0) &&
       Number.isInteger(f.limite)&&f.limite>=0 && [f.temas,f.provas].every(x=>Array.isArray(x)&&x.every(y=>typeof y==="string"));

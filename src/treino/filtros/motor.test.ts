@@ -1,5 +1,6 @@
 import {describe,expect,test} from "vitest";
 import type {Dados,Prova,Questao,Tentativa} from "../tipos";
+import {daConsulta,paraConsulta} from "./consulta";
 import {arvoreAssuntos,atalhos,avancados,contar,filtrar,indexar,montarSessao,padrao,recorteValido,recuperar,semInexistentes,temaMaisCobrado,type Recorte} from "./motor";
 
 const prova=(id:string,ano:number,tipo:Prova["tipo"]="objetiva"):Prova=>({id,nome:id.toUpperCase(),ano,tipo,total:0,corrigidas:0,fonte:""});
@@ -175,6 +176,25 @@ describe("O que a turma mais erra",()=>{
     const f={...atalho.recorte,limite:2,chave:false};
     expect(montarSessao(filtrar(linhas,f),f,42)).toEqual([id(2),id(4)]);
     expect(contar(linhas,{...f,temas:["Infectologia/Dengue"]}).porEstado.turmaErra).toBe(2);
+  });
+});
+
+describe("categoria da prova",()=>{
+  const r4=q({...prova("ufpr-2021-pediatria",2021,"externa"),nome:"UFPR · Pré-requisito em Pediatria 2021"},"Neonatologia","Triagem");
+  const conc=q({...prova("olinda",2021,"externa"),nome:"Prefeitura de Olinda · Pediatra 2021"},"Neonatologia","Triagem");
+  const linhas=indexar([r4,conc],{historico:[],favoritas:[],notas:{}});
+  test("separa as residências dos concursos e, sem categoria, junta tudo",()=>{
+    const f:Recorte={...padrao,tipo:"externa",estado:"todas"};
+    expect(filtrar(linhas,{...f,categoria:"r4"}).map(l=>l.q.id)).toEqual([r4.id]);
+    expect(contar(linhas,{...f,categoria:"concurso"}).total).toBe(1);
+    expect(filtrar(linhas,f)).toHaveLength(2);
+  });
+  test("vai e volta pelo endereço e não vale para o TEP",()=>{
+    const f:Recorte={...padrao,tipo:"externa",categoria:"r4"};
+    expect(daConsulta(new URLSearchParams(paraConsulta(f)))).toEqual(f);
+    expect(daConsulta(new URLSearchParams("categoria=r4"))).not.toHaveProperty("categoria");
+    expect(daConsulta(new URLSearchParams("prova=externa&categoria=xx"))).not.toHaveProperty("categoria");
+    expect(recorteValido({...padrao,categoria:"r4"})).toBe(false);
   });
 });
 

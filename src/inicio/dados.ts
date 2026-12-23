@@ -59,15 +59,9 @@ export function numerosDoAcervo(catalogo:Prova[]){
   const provas=catalogo.filter(p=>p.tipo!=="simulado");
   const objetivasTep=provas.filter(p=>p.tipo==="objetiva"&&p.id.startsWith("tep-"));
   const anos=objetivasTep.map(p=>p.ano);
-  const grupos=new Map<string,number>();
-  for(const p of provas){
-    const nome=p.id.startsWith("tep-")||p.id.startsWith("discursiva-")?(p.tipo==="discursiva"?"TEP discursivas":"TEP objetivas"):p.nome.split(" · ")[0];
-    grupos.set(nome,(grupos.get(nome)??0)+1);
-  }
   return {
     questoes:provas.reduce((s,p)=>s+p.total,0),cadernos:provas.length,
     edicoesTep:objetivasTep.length,de:Math.min(...anos),ate:Math.max(...anos),
-    grupos:[...grupos.entries()].map(([nome,cadernos])=>({nome,cadernos})),
   };
 }
 
