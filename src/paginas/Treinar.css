@@ -69,13 +69,15 @@
 [data-pausa="true"] .mesa-espera span { animation: none; }
 
 .provas-filtros,.provas-edicao div {display:flex;flex-wrap:wrap;align-items:end;gap:10px}
-.provas-filtros label {display:grid;gap:5px;font-weight:700}
-.provas-filtros select,.provas-edicao button:not(.mesa-botao) {background:var(--ped-cartao);color:var(--ped-marca-forte);min-height:44px;padding:0 10px;border:1px solid var(--ped-traco);border-radius:12px;font:inherit;cursor:pointer}
+.provas-filtros label {display:grid;min-width:0;max-width:100%;gap:5px;font-weight:700}
+.provas-filtros :is(input,select) {min-width:0;max-width:min(100%,21rem);width:100%}
+.provas-filtros :is(input,select),.provas-edicao button:not(.mesa-botao) {background:var(--ped-cartao);color:var(--ped-marca-forte);min-height:44px;padding:0 10px;border:1px solid var(--ped-traco);border-radius:12px;font:inherit;cursor:pointer}
 .provas-filtros .mesa-link {align-self:end;min-height:44px;display:inline-flex;align-items:center}
 .provas-edicao {display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--ped-traco);border-radius:18px;background:var(--ped-cartao);color:var(--ped-texto)}
-.provas-edicao h3,.provas-edicao p {margin:0}
+.provas-edicao h2 {margin:0;font-size:1.13rem;overflow-wrap:anywhere}
+.provas-edicao p {margin:0}
 .provas-edicao p {color:var(--ped-texto-2);font-size:.9rem;line-height:1.5;margin-bottom:auto}
-.provas-edicao div button,.provas-edicao div button:not(.mesa-botao) {flex:1 0 auto;font-size:14px;justify-content:center;padding-inline:9px}
+.provas-edicao div .mesa-botao,.provas-edicao div button:not(.mesa-botao) {flex:1 0 auto;font-size:14px;justify-content:center;padding-inline:9px}
 .provas-edicao div button:disabled {color:var(--ped-texto-2);cursor:default;border-style:dashed}
 
 .provas-sala{height:min(13vw,17svh,160px);position:relative;overflow:hidden;border-radius:15px;pointer-events:none}

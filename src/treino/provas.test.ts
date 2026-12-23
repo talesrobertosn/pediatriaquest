@@ -47,3 +47,12 @@ test("A prévia descreve as fontes sem revelar o tamanho do banco e a nota exclu
   expect(r.validas.map(l=>l.q.id)).toEqual(["oficial"]);
   expect(r.certas).toHaveLength(1);
 });
+
+test("a busca por caderno combina termos, ano e tipo sem depender de acentos ou da ordem",async()=>{
+  const {buscarProvas}=await import("../paginas/Provas");
+  const externa={...q,id:"sp:1",prova:{...q.prova,id:"sp",nome:"São José · Pediatria",tipo:"externa" as const}};
+  const lista=catalogar([q,externa],{notas:{},favoritas:[],historico:[]});
+  expect(buscarProvas(lista,"2024 jose SAO").map(x=>x.p.id)).toEqual(["sp"]);
+  expect(buscarProvas(lista,"TEP objetivas").map(x=>x.p.id)).toEqual(["tep-2024"]);
+  expect(buscarProvas(lista,"2022")).toHaveLength(0);
+});

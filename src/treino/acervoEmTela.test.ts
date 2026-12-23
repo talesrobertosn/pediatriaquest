@@ -2,7 +2,7 @@ import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {afterEach,expect,test,vi} from "vitest";
 import catalogo from "../../public/provas/catalogo.json";
-import {Cadernos} from "../paginas/Treinar";
+import {Provas} from "../paginas/Provas";
 import {Filtros} from "./Filtros";
 import {TemasVisitante} from "./temas/TemasVisitante";
 import {PaginaDesempenho} from "./desempenho/Pagina";
@@ -41,7 +41,7 @@ test.each(["visitante","aluno"])("%s não vê o total em cadernos, filtros, dese
   const historico=[{id:questoes[0].id,resposta:"A",certa:true,data:Date.now(),segundos:45,modo:"treino" as const}];
   const livros=montar([{id:"neo",titulo:"Neonatologia",area:"Neonatologia",texto:""}]);
   for(const tela of [
-    createElement(Cadernos,{questoes}),
+    createElement(Provas,{questoes,dados,iniciar:()=>{}}),
     createElement(Filtros,{dados,questoes,iniciar:()=>{}}),
     createElement(PaginaDesempenho,{dados:{...dados,historico},questoes,iniciar:()=>{}}),
     createElement(Catalogo,{livros,filtrados:livros,ativos:true,area:"",busca:"",leituraDe:()=>undefined,favoritos:[],

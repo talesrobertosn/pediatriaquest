@@ -1,5 +1,5 @@
 import {useMemo,useState,useRef} from "react";
-import {registros} from "../treino/historico";
+import {registros,ler,gravar,chaveSessao} from "../treino/historico";
 import type {PainelProps,Prova,Questao} from "../treino/tipos";
 import {usePalco} from "../arte/animada/relogio";
 import {useTurma} from "../componentes/Turma";
@@ -53,43 +53,77 @@ export function catalogar(questoes:Questao[],dados:PainelProps["dados"]){
   }).sort((a,b)=>b.p.ano-a.p.ano||a.p.nome.localeCompare(b.p.nome,"pt-BR",{numeric:true}));
 }
 
+const tipos={objetiva:"TEP objetivas",discursiva:"Discursivas",externa:"Outras provas",simulado:"Ped Simulados"};
+const porPagina=12;
+const chaveTipo="ped:provas:tipo:v1";
+const normalizar=(texto:string)=>texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+export function buscarProvas(provas:ReturnType<typeof catalogar>,busca:string){
+  const termos=normalizar(busca).trim().split(/\s+/);
+  return provas.filter(({p,banca})=>{
+    const texto=normalizar([p.nome,p.ano,banca,tipos[p.tipo]].join(" "));
+    return termos.every(t=>texto.includes(t));
+  });
+}
+
 export function Provas({questoes,dados,iniciar}:PainelProps){
   const provas=useMemo(()=>catalogar(questoes,dados),[questoes,dados]);
-  const bancas=[...new Set(provas.map(p=>p.banca))].sort((a,b)=>a==="TEP"?-1:b==="TEP"?1:a.localeCompare(b,"pt-BR"));
+  const [tipo,mudarTipo]=useState(()=>{
+    const t=ler<string>(chaveTipo,"");
+    return provas.some(({p})=>p.tipo===t)?t:"";
+  });
   const [filtro,filtrar]=useState("");
   const [ano,escolher]=useState("");
-  const lista=provas.filter(p=>!filtro||p.banca===filtro);
+  const [busca,buscar]=useState("");
+  const [limite,mostrar]=useState(porPagina);
+  const disponiveis=provas.filter(({p})=>!tipo||p.tipo===tipo);
+  const bancas=[...new Set(disponiveis.map(p=>p.banca))].sort((a,b)=>a==="TEP"?-1:b==="TEP"?1:a.localeCompare(b,"pt-BR"));
+  const lista=disponiveis.filter(p=>!filtro||p.banca===filtro);
+  const resultado=buscarProvas(lista.filter(({p})=>!ano||p.ano===+ano),busca);
+  if(!tipo&&!filtro&&!busca.trim()) resultado.sort((a,b)=>Number(b.banca==="TEP")-Number(a.banca==="TEP"));
+  const visiveis=resultado.slice(0,limite);
+  function selecionar(t:string){
+    mudarTipo(t);gravar(chaveTipo,t);filtrar("");escolher("");mostrar(porPagina);
+  }
   return <section className="mesa-pagina">
     <SalaDeProva/>
     <header className="mesa-cabeca">
       <h1>Provas</h1>
-      <p>Responda na ordem do caderno ou refaça só as questões que errou na última tentativa.</p>
+      <p>Escolha um caderno para começar ou continuar de onde parou. Você também pode refazer só as questões que errou.</p>
     </header>
     <div className="provas-filtros">
-      <label>Banca<select value={filtro} onChange={e=>{filtrar(e.target.value);escolher("")}}>
-        <option value="">Todas as bancas</option>
+      <label>Buscar prova<input type="search" placeholder="Ex. Neonatologia 2024" value={busca}
+        onChange={e=>{buscar(e.target.value);mostrar(porPagina)}}/></label>
+      <label>Tipo<select value={tipo} onChange={e=>selecionar(e.target.value)}>
+        <option value="">Todos os tipos</option>
+        {Object.entries(tipos).filter(([t])=>provas.some(({p})=>p.tipo===t)).map(([t,n])=><option key={t} value={t}>{n}</option>)}
+      </select></label>
+      <label>Instituição ou prova<select value={filtro} onChange={e=>{filtrar(e.target.value);escolher("");mostrar(porPagina)}}>
+        <option value="">Todas</option>
         {bancas.map(b=><option key={b}>{b}</option>)}
       </select></label>
-      <label>Ano<select value={ano} onChange={e=>escolher(e.target.value)}>
+      <label>Ano<select value={ano} onChange={e=>{escolher(e.target.value);mostrar(porPagina)}}>
         <option value="">Todos os anos</option>
         {[...new Set(lista.map(({p})=>p.ano))].map(a=><option key={a}>{a}</option>)}
       </select></label>
-      <a className="mesa-link" href="#/treinar/historico">Continuar uma sessão</a>
-      <a className="mesa-link" href="#/treinar/provas">Cadernos por tipo</a>
+      {(busca||tipo||filtro||ano)&&<button type="button" className="mesa-link" onClick={()=>{buscar("");selecionar("")}}>Limpar filtros</button>}
+      <a className="mesa-link" href="#/treinar/historico">Histórico de sessões</a>
     </div>
-    {bancas.map(b=>{
-      const edicoes=lista.filter(v=>v.banca===b&&(!ano||v.p.ano===+ano));
-      return edicoes.length>0&&<section key={b}><h2>{b}</h2>
-        <ul className="mesa-grade">{edicoes.map(({p,ids,estados,erros})=>
-          <li key={p.id}><article className="provas-edicao">
-            <h3>{p.nome}{!p.nome.includes(String(p.ano))&&" · "+p.ano}{p.tipo==="objetiva"?" · Objetiva":p.tipo==="discursiva"?" · Discursiva":""}</h3>
-            <p>{estados.filter(e=>e!=="Discursiva").join(" · ")}</p>
-            <div>
-              <button className="mesa-botao" onClick={()=>iniciar(ids,"treino")}>Prova inteira</button>
-              <button disabled={!erros.length} onClick={()=>iniciar(erros,"treino",true)}>Só erradas ({erros.length})</button>
-            </div>
-          </article></li>)}</ul>
-      </section>;
-    })}
+    <p role="status" className="mesa-nota">{!visiveis.length?"Nenhuma prova encontrada. Tente outro nome ou limpe os filtros.":visiveis.length===1?"Uma prova encontrada.":visiveis.length+" provas em exibição."}</p>
+    <ul className="mesa-grade">{visiveis.map(({p,ids,estados,erros})=>{
+      const salva=ler<{pos:number;fim:boolean;assinatura:string}|null>(chaveSessao("prova-"+p.id),null);
+      const andamento=salva?.assinatura==="treino:"+ids.join("|")?salva:null;
+      return <li key={p.id}><article className="provas-edicao">
+        <h2>{p.nome}{!p.nome.includes(String(p.ano))&&" · "+p.ano}{p.tipo==="objetiva"?" · Objetiva":p.tipo==="discursiva"?" · Discursiva":""}</h2>
+        <p>{estados.filter(e=>e!=="Discursiva").join(" · ")}</p>
+        <div>
+          <a className="mesa-botao" href={"#/treinar/"+p.id}>{andamento?.fim?"Ver resultado":andamento?"Continuar na questão "+(andamento.pos+1):"Prova inteira"}</a>
+          {andamento&&<button type="button" onClick={()=>iniciar(ids,"treino")}>Nova tentativa</button>}
+          {!!erros.length&&<button type="button" onClick={()=>iniciar(erros,"treino",true)}>Só erradas ({erros.length})</button>}
+        </div>
+      </article></li>;
+    })}</ul>
+    {limite<resultado.length&&<div><button type="button" className="mesa-botao" onClick={()=>mostrar(n=>n+porPagina)}>Mostrar mais provas</button></div>}
+    <p className="mesa-nota">Provas históricas para estudo. As recomendações podem ter mudado.</p>
   </section>;
 }
