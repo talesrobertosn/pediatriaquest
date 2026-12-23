@@ -51,6 +51,8 @@ test("pacote só grava após validação completa e guarda o longo uma única ve
     expect(item.versao).toBe("compacto");
     expect(item.texto).not.toContain("![");
     expect(item.ligacoes[0].questoes).toHaveLength(21);
+    expect(publicar("--descartar-antigo").status).toBe(0);
+    expect(ler(bib)[0].aprofundamento).toBeUndefined();
     expect(ler("public/flashcards/teste/exemplo.json").cartoes[0].resumo).toBe("exemplo#parte");
   } finally {
     rmSync(cwd, {recursive:true,force:true});

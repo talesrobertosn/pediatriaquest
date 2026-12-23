@@ -90,6 +90,8 @@ function aplicativo():Plugin {
         parte.imports.forEach(incluir);
       }
       for(const parte of Object.values(bundle)){
+        // As figuras da régua funcionam sem rede.
+        if(parte.type==="asset" && parte.originalFileNames.some(n=>n.includes("arte/criancas/vacinas/")))arquivos.add(parte.fileName);
         if(parte.type==="chunk"&&(parte.isEntry||parte.name==="Inicio"||parte.facadeModuleId?.endsWith("/biblioteca/vacinas/Pagina.tsx")))incluir(parte.fileName);
       }
       const codigo=readFileSync("public/ped-offline.js","utf8");

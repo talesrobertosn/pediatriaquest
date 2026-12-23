@@ -22,12 +22,33 @@ export function caderneta(c: Calendario, idade: string, fonte: string, feitas: R
   return { linhas, faltam: linhas.filter(r => !feitas.has(r.chave)) };
 }
 
-export function rodada(c: Calendario, fonte: string, inicio: string) {
-  const idades = idadesDeEstudo(c);
-  const pos = Math.max(0, idades.indexOf(inicio));
-  return [...idades.slice(pos), ...idades.slice(0,pos)].flatMap(idade => {
-    const doses = registros(c, idade, fonte);
-    if (!doses.length || doses.some(r => !r.d.paginas?.[fonte])) return [];
-    return [{idade, doses}];
-  }).slice(0,5);
+export function divergem(d: Dose) {
+  return d.diverge && new Set(fontes.map(f => d.porFonte[f]).filter(Boolean)).size > 1;
+}
+
+// Alinha palavras em ordem, inclusive quando há uma inserção no meio da frase.
+export function diferencas(d: Dose, fonte: string) {
+  const texto = d.porFonte[fonte] || "";
+  const partes = texto.split(/(\s+)/);
+  const palavras = partes.filter((_,i) => i%2 === 0);
+  const comuns = new Set(palavras.keys());
+  if (divergem(d) && fontes.includes(fonte)) {
+    for (const f of fontes) {
+      if (!d.porFonte[f] || f === fonte) continue;
+      const outras = d.porFonte[f]!.split(/\s+/);
+      const n = palavras.length, m = outras.length;
+      const tabela = Array.from({length:n+1}, () => new Uint16Array(m+1));
+      const igual = (i:number,j:number) => palavras[i].toLowerCase() === outras[j].toLowerCase();
+      for (let i=n-1;i>=0;i--) for (let j=m-1;j>=0;j--) {
+        tabela[i][j] = igual(i,j) ? 1+tabela[i+1][j+1] : Math.max(tabela[i+1][j],tabela[i][j+1]);
+      }
+      let j = 0;
+      for (let i=0;i<n;i++) {
+        while (j<m && !igual(i,j) && tabela[i][j+1]>tabela[i+1][j]) j++;
+        if (j<m && igual(i,j)) j++;
+        else comuns.delete(i);
+      }
+    }
+  }
+  return partes.map((valor,i) => ({valor, destaque:i%2 === 0 && !comuns.has(i/2)}));
 }

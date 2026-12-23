@@ -20,8 +20,8 @@ type Novidade = {
 
 // Acrescente uma linha no início.
 const catalogo: Novidade[] = [
-  {data:"2026-12-23", titulo:"Todas as provas", frase:"Escolha a banca e o ano, com comentário questão a questão.", destino:"/provas", capa:prova, categoria:"Provas"},
-  {data:"2026-12-23", titulo:"Calendário de vacinação", frase:"Compare as fontes e monte uma caderneta.", destino:"/vacinas", capa:vacinas, categoria:"Ferramenta"},
+  {data:"2026-12-23", titulo:"Todas as provas", frase:"Escolha a banca e o ano, com comentário questão a questão.", destino:"/provas", capa:simulado, categoria:"Provas"},
+  {data:"2026-12-23", titulo:"Calendário de vacinação", frase:"Compare as fontes, monte a caderneta e faça o desafio.", destino:"/vacinas", capa:vacinas, categoria:"Ferramenta"},
   {data:"2026-12-22", titulo:"Prova real", frase:"Veja o acerto e a distribuição por alternativa no TEP 2019.", destino:"/treinar?edicao=tep-2019&situacao=todas", capa:prova, categoria:"Provas"},
   {data:"2026-12-22", titulo:"As que mais derrubaram", frase:"Treine com o filtro de menor acerto no TEP.", destino:"/treinar?real=dificil&situacao=todas", capa:dificeis, categoria:"Provas"},
   {data:"2026-12-22", titulo:"Investiga", frase:"Explore os achados e compare hipóteses.", destino:"/investiga", capa:investiga, categoria:"Ferramenta"},

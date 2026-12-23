@@ -9,8 +9,8 @@ import {converter} from "./converter.mjs";
 
 function executar(args){
   const [id,...flags]=args;
-  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id??"")||flags.some(f=>!["--conferir","--com-aprofundamento"].includes(f)))
-    throw Error("Uso: node scripts/pacotes/publicar.mjs <id> [--conferir] [--com-aprofundamento]");
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id??"")||flags.some(f=>!["--conferir","--com-aprofundamento","--descartar-antigo"].includes(f)))
+    throw Error("Uso: node scripts/pacotes/publicar.mjs <id> [--conferir] [--com-aprofundamento | --descartar-antigo]");
   const pasta=join(process.env.PED_PACOTES??"../conteudo-ped/claude/pacotes",id);
   const obter=nome=>ler(join(pasta,nome+".json"));
   const pacote={id,resumo:obter("resumo-publicavel"),estrutura:existsSync(join(pasta,"resumo.json"))?obter("resumo"):null,
@@ -21,7 +21,8 @@ function executar(args){
   if(erros.length)throw Error(erros.join("\n"));
   console.log(id+": resumo, "+saida.lote.questoes.length+" questões e "+saida.baralho.cartoes.length+" cartões validados.");
   if(flags.includes("--conferir"))return;
-  if(!flags.includes("--com-aprofundamento"))throw Error("Nada gravado. Para ativar o compacto preservando o longo, use --com-aprofundamento.");
+  if(!flags.some(f=>f!=="--conferir"))throw Error("Nada gravado. Use --com-aprofundamento para guardar o texto anterior ou --descartar-antigo para retirá-lo.");
+  if(flags.includes("--descartar-antigo"))delete saida.biblioteca.find(l=>l.id===id).aprofundamento;
   const dir="public/provas/",l=saida.lote,sid=l.prova.id;
   const catalogo=ler(dir+"catalogo.json"),temas=banco.acervo.classes,indice=ler(dir+"comentarios/indice.json");
   const pos=catalogo.findIndex(p=>p.id===sid);
