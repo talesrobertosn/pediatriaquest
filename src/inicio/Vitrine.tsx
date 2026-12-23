@@ -8,7 +8,7 @@ import {AteAProva,Banners,Cabeca,CartaoCronograma,Estante,MaisCobrados,QuadroTur
 import {usarCatalogo,numerosDoAcervo} from "./dados";
 
 const passos=[
-  {objeto:"treinar",titulo:"Questões de provas oficiais",texto:"As provas do TEP, edição por edição, com o gabarito da banca. Os comentários estão em preparo."},
+  {objeto:"treinar",titulo:"Questões de provas oficiais",texto:"As provas do TEP, edição por edição, com comentário baseado nos livros."},
   {objeto:"livro",titulo:"Revisão no dia certo",texto:"Errou, a questão volta logo. Acertou com certeza, só bem mais tarde."},
   {objeto:"cronograma",titulo:"Cronograma até a prova",texto:"A lista de cada dia, com as suas folgas e o tempo que você tem."},
   {objeto:"desempenho",titulo:"Seu desempenho por tema",texto:"Onde você acerta, onde erra e o que treinar a seguir."},

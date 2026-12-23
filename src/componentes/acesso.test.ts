@@ -14,7 +14,7 @@ test("imagens com espaço reservado, controles nomeados e tabulação natural",(
         const falha=(motivo:string)=>falhas.push(arquivo+":"+(fonte.getLineAndCharacterOfPosition(tag.getStart()).line+1)+" "+motivo);
         if(nome==="img"){
           for(const prop of ["alt=","width=","height=",'decoding="async"'])if(!atributos.includes(prop))falha(prop);
-          if(!/loading="lazy"|fetchpriority/.test(atributos))falha("prioridade");
+          if(!/loading="lazy"|fetchpriority/i.test(atributos))falha("prioridade");
         }
         if(/tabIndex=\{?[1-9]/.test(atributos))falha("ordem");
         if(nome==="button"&&!/aria-label(ledby)?=/.test(atributos)){

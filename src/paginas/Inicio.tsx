@@ -1,4 +1,5 @@
 import {FaixaNovidades} from "../inicio/FaixaNovidades";
+import {Hub} from "../inicio/Hub";
 import {Chamada} from "../treino/nacional/Chamada";
 import {usarContaAtiva} from "../componentes/AcessoConta";
 import {lazy,Suspense,useCallback,useState,type ReactNode} from "react";
@@ -57,6 +58,7 @@ export function Inicio(){
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
         {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
+    <Hub/>
     <FaixaNovidades/>
     <Chamada/>
 
@@ -145,6 +147,7 @@ export function Inicio(){
       <div className="palco"><Quarto/></div>
       {legenda}
     </section>
+    <Hub resumo={resumo}/>
     <FaixaNovidades/>
     <Chamada/>
     <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>

@@ -1,6 +1,7 @@
 import vacinas from "../arte/novidades/vacinas.webp";
 import prova from "../arte/novidades/prova.webp";
 import dificeis from "../arte/novidades/dificeis.webp";
+import exantemas from "../arte/novidades/exantemas.webp";
 import investiga from "../arte/novidades/investiga.webp";
 import calculadoras from "../arte/novidades/calculadoras.webp";
 import simulado from "../arte/novidades/simulado.webp";
@@ -20,7 +21,7 @@ type Novidade = {
 
 // Acrescente uma linha no início.
 const catalogo: Novidade[] = [
-  {data:"2026-12-23", titulo:"Manual de exantemas", frase:"Acompanhe a evolução dia a dia e pratique com casos.", destino:"/exantemas", capa:investiga, categoria:"Ferramenta"},
+  {data:"2026-12-23", titulo:"Manual de exantemas", frase:"Fotos dos livros, evolução dia a dia e casos para praticar.", destino:"/exantemas", capa:exantemas, categoria:"Ferramenta"},
   {data:"2026-12-23", titulo:"Alergia alimentar", frase:"Resumo novo, com simulados e flashcards sobre leite de vaca, dieta e anafilaxia.", destino:"/resumos/alergia-alimentar", capa:resumos, categoria:"Resumo"},
   {data:"2026-12-23", titulo:"Responda dentro do resumo", frase:"Abra a questão da prova sem sair da leitura e veja o comentário.", destino:"/resumos/infeccao-urinaria", capa:resumos, categoria:"Resumo"},
   {data:"2026-12-23", titulo:"Todas as provas", frase:"Escolha a banca e o ano, com comentário questão a questão.", destino:"/provas", capa:simulado, categoria:"Provas"},

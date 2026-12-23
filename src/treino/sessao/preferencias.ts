@@ -24,18 +24,23 @@ export const opcoes = {
   etiquetasSimulado: ["Temas no simulado","Na prova de verdade o tema não aparece."]
 } as const;
 type Opcao = keyof typeof opcoes;
+/** Quanto espaço a questão ocupa. A compacta é a de quem nunca mexeu: enunciado, alternativas e botão na mesma tela. */
+export const espacos = {compacto:"Compacto",confortavel:"Espaçoso"} as const;
+export type Espaco = keyof typeof espacos;
+export const FONTE = {min:80,max:150,passo:5} as const;
 export const padrao:Record<Opcao,boolean> = {embaralhar:true,mapa:false,placar:false,atalhos:false,dicasTeclado:false,
   pomodoro:false,somPomodoro:true,etiquetas:true,etiquetasSimulado:false};
 
 export function usarPreferenciasSessao(){
   const [prefs,definir]=useState(()=>{
-    const salvo=lerJson(CHAVE_PREFERENCIAS) as Partial<typeof padrao & {fonte:number}> | null;
-    const inicio={...padrao,fonte:100};
+    const salvo=lerJson(CHAVE_PREFERENCIAS) as Partial<typeof padrao & {fonte:number;espaco:Espaco}> | null;
+    const inicio={...padrao,fonte:100,espaco:"compacto" as Espaco};
     for (const k of Object.keys(padrao) as Opcao[]) {
       const v=salvo?.[k];
       if (typeof v==="boolean") inicio[k]=v;
     }
-    if (typeof salvo?.fonte==="number" && salvo.fonte>=90 && salvo.fonte<=150) inicio.fonte=salvo.fonte;
+    if (typeof salvo?.fonte==="number" && salvo.fonte>=FONTE.min && salvo.fonte<=FONTE.max) inicio.fonte=salvo.fonte;
+    if (salvo?.espaco && Object.hasOwn(espacos,salvo.espaco)) inicio.espaco=salvo.espaco;
     return inicio;
   });
   function alterar(mudanca:Partial<typeof prefs>){
@@ -43,7 +48,7 @@ export function usarPreferenciasSessao(){
     definir(novo);
     gravarJson(CHAVE_PREFERENCIAS,novo);
   }
-  return {prefs, alternar:(k:Opcao)=>alterar({[k]:!prefs[k]}), ajustar:(fonte:number)=>alterar({fonte})};
+  return {prefs, alternar:(k:Opcao)=>alterar({[k]:!prefs[k]}), ajustar:(fonte:number)=>alterar({fonte:Math.min(FONTE.max,Math.max(FONTE.min,fonte))}), espacar:(espaco:Espaco)=>alterar({espaco})};
 }
 /** Som curto de fim de fase: duas notas suaves. Sem áudio no aparelho, só o aviso escrito. */
 function tocarAviso(fase: FasePomodoro) {

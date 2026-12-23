@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from "react";
-import { Printer } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Activity, ArrowLeft, Images, Printer } from "lucide-react";
+import { capa, Fotos, fotoDe, Miniatura } from "./Fotos";
 import { Citacao, Corpo, Cursor, Evolucao, Faixas } from "./Evolucao";
-import { campos, encontrar, gravidades, limites, type Banco, type Ficha, type Nota } from "./modelo";
+import { campos, encontrar, gravidades, limites, normal, type Banco, type Ficha, type Nota } from "./modelo";
 export type Links = { ficha: (id: string) => string; comparar: (ids: string[]) => string };
 export function Texto({ n }: { n?: Nota | null }) {
   return n ? (
@@ -11,121 +12,261 @@ export function Texto({ n }: { n?: Nota | null }) {
     </p>
   ) : null;
 }
-function Bloco({ titulo, itens }: { titulo: string; itens?: (Nota | undefined)[] }) {
+function Bloco({ titulo, itens, classe }: { titulo: string; itens?: (Nota | undefined)[]; classe?: string }) {
   return itens?.some(Boolean) ? (
-    <section className="ex-caixa">
-      <h2>{titulo}</h2>
+    <section className={classe}>
+      <h3>{titulo}</h3>
       {itens.map((n, i) => (
         <Texto n={n} key={i} />
       ))}
     </section>
   ) : null;
 }
-export function Leitura({ d, ds, links }: { d: Ficha; ds: Ficha[]; links: Links }) {
-  const identidade = d.identidade;
+/** Todas as doenças ao lado da ficha, no computador: troca de uma para outra sem voltar. */
+function Indice({ d, ds, links }: { d: Ficha; ds: Ficha[]; links: Links }) {
+  const [busca, buscar] = useState("");
+  const lista = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const ul = lista.current,
+      atual = ul?.querySelector<HTMLElement>("[aria-current]");
+    if (ul && atual) ul.scrollTop = atual.offsetTop - ul.offsetTop - ul.clientHeight / 2;
+  }, [d.id]);
   return (
-    <article className="ex-leitura">
-      <div className="ex-linha">
-        <a href={links.ficha("")}>Voltar ao manual</a>
-        <button onClick={() => window.print()}>
-          <Printer size={17} /> Imprimir
-        </button>
-      </div>
-      <div className="ex-linha">
-        <h1>{d.nome}</h1>
-        <strong className="ex-selo">{gravidades[d.gravidade]}</strong>
-      </div>
-      {d.frase && <p>{d.frase}</p>}
-      {d.primeiroPasso && (
-        <section className="ex-destaque">
-          <h2>Primeiro passo</h2>
-          <Texto n={d.primeiroPasso} />
-        </section>
+    <nav className="ex-indice" aria-label="Doenças">
+      <input
+        type="search"
+        aria-label="Buscar doença"
+        placeholder="Buscar doença"
+        value={busca}
+        onChange={(ev) => buscar(ev.target.value)}
+      />
+      <ul ref={lista}>
+        {ds
+          .filter((o) => normal([o.nome, ...(o.outrosNomes ?? [])].join(" ")).includes(normal(busca)))
+          .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+          .map((o) => (
+            <li key={o.id}>
+              <a href={links.ficha(o.id)} aria-current={o.id === d.id ? "page" : undefined}>
+                <Miniatura d={o} />
+                {o.nome}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </nav>
+  );
+}
+function Visual({ d }: { d: Ficha }) {
+  const fotos = d.figuras ?? [],
+    evolui = !!(d.tempo || d.corpo);
+  const [vista, ver] = useState(fotos.length && (capa(d) || !evolui) ? "fotos" : "evolucao");
+  if (!fotos.length && !evolui) return null;
+  return (
+    <section className="ex-visual" aria-label="Imagens e evolução">
+      {!!fotos.length && evolui && (
+        <div className="ex-troca" role="group" aria-label="O que ver">
+          <button aria-pressed={vista === "fotos"} onClick={() => ver("fotos")}>
+            <Images size={16} aria-hidden /> {capa(d) ? "Fotos" : "Gráfico"}
+          </button>
+          <button aria-pressed={vista === "evolucao"} onClick={() => ver("evolucao")}>
+            <Activity size={16} aria-hidden /> {d.tempo ? "Dia a dia" : "Distribuição"}
+          </button>
+        </div>
       )}
-      <Evolucao d={d} />
-      <Bloco titulo="Quadro clínico" itens={d.quadro} />
-      {d.figuras?.map((f) => (
-        <figure key={f.arquivo}>
-          <img
-            width={720}
-            height={480}
-            decoding="async"
-            loading="lazy"
-            alt={f.legenda}
-            src={import.meta.env.BASE_URL + "figuras/" + f.arquivo}
-          />
-          <figcaption>{f.legenda}</figcaption>
-        </figure>
-      ))}
-      <Bloco titulo="Sinais de alarme" itens={d.alarmes} />
-      {identidade && Object.values(identidade).some(Boolean) && (
-        <section className="ex-caixa">
-          <h2>Identidade</h2>
-          <table>
-            <tbody>
+      {!!fotos.length && (
+        <div data-vista={vista === "fotos"}>
+          <Fotos figuras={fotos} />
+        </div>
+      )}
+      {evolui && (
+        <div data-vista={vista === "evolucao"}>
+          <Evolucao d={d} />
+        </div>
+      )}
+    </section>
+  );
+}
+export function Leitura({ d, ds, links }: { d: Ficha; ds: Ficha[]; links: Links }) {
+  const [escolhida, escolher] = useState("reconhecer");
+  const texto = useRef<HTMLDivElement>(null);
+  const identidade = d.identidade;
+  const leituras = [d.tempo, d.corpo].flatMap((x) => (x?.leitura ? [{ texto: x.leitura, fonte: x.fonte }] : []));
+  const partes: [string, string, ReactNode][] = [
+    [
+      "reconhecer",
+      "Reconhecer",
+      <>
+        <Bloco titulo="Primeiro passo" itens={[d.primeiroPasso]} classe="ex-destaque" />
+        <Bloco titulo="Quadro clínico" itens={d.quadro} />
+        <Bloco titulo="Evolução" itens={leituras} />
+        <Bloco titulo="Sinais de alarme" itens={d.alarmes} classe="ex-perigo" />
+      </>,
+    ],
+    [
+      "conduta",
+      "Conduta",
+      (!!d.comoConfirmar?.length || !!d.conduta?.length || !!d.complicacoes?.length) && (
+        <>
+          <Bloco titulo="Confirmação" itens={d.comoConfirmar} />
+          <Bloco titulo="Conduta" itens={d.conduta} />
+          <Bloco titulo="Complicações" itens={d.complicacoes} />
+        </>
+      ),
+    ],
+    [
+      "contagio",
+      "Contágio",
+      ((identidade && Object.values(identidade).some(Boolean)) || !!d.contactantes?.length || d.notificacao) && (
+        <>
+          {identidade && Object.values(identidade).some(Boolean) && (
+            <dl className="ex-identidade">
               {(Object.keys(campos) as (keyof typeof campos)[]).map(
                 (k) =>
                   identidade[k] && (
-                    <tr key={k}>
-                      <th scope="row">{campos[k]}</th>
-                      <td>
+                    <div key={k}>
+                      <dt>{campos[k]}</dt>
+                      <dd>
                         <Texto n={identidade[k]} />
-                      </td>
-                    </tr>
+                      </dd>
+                    </div>
                   ),
               )}
-            </tbody>
-          </table>
-        </section>
-      )}
-      <Bloco titulo="Confirmação" itens={d.comoConfirmar} />
-      <Bloco titulo="Conduta" itens={d.conduta} />
-      <Bloco titulo="Complicações" itens={d.complicacoes} />
-      <Bloco titulo="Contactantes" itens={d.contactantes} />
-      <Bloco titulo="Notificação" itens={[d.notificacao]} />
-      {!!d.naoConfundir?.length && (
-        <section className="ex-caixa">
-          <h2>Não confundir</h2>
-          {d.naoConfundir.map((n) => {
+            </dl>
+          )}
+          <Bloco titulo="Contactantes" itens={d.contactantes} />
+          <Bloco titulo="Notificação" itens={[d.notificacao]} />
+        </>
+      ),
+    ],
+    [
+      "diferencial",
+      "Não confundir",
+      (!!d.naoConfundir?.length || !!d.divergencias?.length) && (
+        <>
+          {d.naoConfundir?.map((n) => {
             const outra = encontrar(ds, n.doenca);
             return (
-              <div key={n.doenca}>
-                <div className="ex-linha">
-                  <h3>{outra?.nome ?? n.doenca.replaceAll("-", " ")}</h3>
-                  {outra && <a href={links.comparar([d.id, outra.id])}>Comparar</a>}
+              <section key={n.doenca} className="ex-par">
+                {outra && <Miniatura d={outra} />}
+                <div>
+                  <div className="ex-linha">
+                    <h3>{outra?.nome ?? n.doenca.replaceAll("-", " ")}</h3>
+                    {outra && <a href={links.comparar([d.id, outra.id])}>Comparar</a>}
+                  </div>
+                  <Texto n={{ texto: n.diferenca, fonte: n.fonte }} />
                 </div>
-                <Texto n={{ texto: n.diferenca, fonte: n.fonte }} />
-              </div>
+              </section>
             );
           })}
-        </section>
-      )}
-      <Bloco titulo="Pegadinha de prova" itens={[d.pegadinhaDeProva]} />
-      {(!!d.questoes?.length || d.resumo) && (
-        <section className="ex-caixa">
-          <h2>Estudar mais</h2>
-          {d.questoes?.map((q) => (
-            <a key={q} href={"#/questao/" + encodeURIComponent(q)}>
-              {q.replace("tep-", "TEP ").replace("ped-simulado-", "Ped Simulado ").replace(":", " · ")}
-            </a>
-          ))}
-          {d.resumo && <a href={"#/resumos/" + encodeURIComponent(d.resumo)}>Ler resumo</a>}
-        </section>
-      )}
-      {!!d.divergencias?.length && (
-        <section className="ex-caixa">
-          <h2>Divergências entre livros</h2>
-          {d.divergencias.map((x, i) => (
-            <p key={i}>
-              {x.texto}
-              {x.fontes.map((f, j) => (
-                <Citacao key={j} f={f} />
+          {!!d.divergencias?.length && (
+            <section>
+              <h3>Divergências entre livros</h3>
+              {d.divergencias.map((x, i) => (
+                <p key={i}>
+                  {x.texto}
+                  {x.fontes.map((f, j) => (
+                    <span key={j}>
+                      {j ? " · " : " "}
+                      <Citacao f={f} />
+                    </span>
+                  ))}
+                </p>
               ))}
-            </p>
-          ))}
-        </section>
-      )}
-    </article>
+            </section>
+          )}
+        </>
+      ),
+    ],
+    [
+      "prova",
+      "Na prova",
+      (d.pegadinhaDeProva || !!d.questoes?.length || d.resumo) && (
+        <>
+          <Bloco titulo="Pegadinha de prova" itens={[d.pegadinhaDeProva]} classe="ex-destaque" />
+          {(!!d.questoes?.length || d.resumo) && (
+            <section>
+              <h3>Estudar mais</h3>
+              <div className="ex-estudar">
+                {d.questoes?.map((q) => (
+                  <a key={q} href={"#/questao/" + encodeURIComponent(q)}>
+                    {q.replace("tep-", "TEP ").replace("ped-simulado-", "Ped Simulado ").replace(":", " · ")}
+                  </a>
+                ))}
+                {d.resumo && <a href={"#/resumos/" + encodeURIComponent(d.resumo)}>Ler resumo</a>}
+              </div>
+            </section>
+          )}
+        </>
+      ),
+    ],
+  ];
+  const abas = partes.filter((p) => p[2]);
+  const aba = abas.some((p) => p[0] === escolhida) ? escolhida : abas[0][0];
+  useEffect(() => {
+    if (texto.current) texto.current.scrollTop = 0;
+  }, [aba, d.id]);
+  return (
+    <div className="ex-app ex-app-ficha">
+      <Indice {...{ d, ds, links }} />
+      <article className="ex-leitura">
+        <header>
+          <div>
+            <a className="ex-voltar" href={links.ficha("")}>
+              <ArrowLeft size={16} aria-hidden /> Manual
+            </a>
+            <h1>{d.nome}</h1>
+            <strong className="ex-selo" data-gravidade={d.gravidade}>
+              {gravidades[d.gravidade]}
+            </strong>
+            <button onClick={() => window.print()}>
+              <Printer size={16} aria-hidden /> Imprimir
+            </button>
+          </div>
+          {d.frase && <p>{d.frase}</p>}
+        </header>
+        <div className="ex-ficha">
+          <Visual d={d} key={d.id} />
+          <div className="ex-texto">
+            <div className="ex-abas" role="tablist" aria-label="Partes da ficha">
+              {abas.map(([id, nome], i) => (
+                <button
+                  key={id}
+                  role="tab"
+                  id={"ex-aba-" + id}
+                  aria-controls={"ex-parte-" + id}
+                  aria-selected={aba === id}
+                  tabIndex={aba === id ? 0 : -1}
+                  onClick={() => escolher(id)}
+                  onKeyDown={(ev) => {
+                    const passo = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+                    if (!passo) return;
+                    ev.preventDefault();
+                    const outra = abas[(i + passo + abas.length) % abas.length][0];
+                    escolher(outra);
+                    document.getElementById("ex-aba-" + outra)?.focus();
+                  }}
+                >
+                  {nome}
+                </button>
+              ))}
+            </div>
+            <div className="ex-partes" ref={texto} tabIndex={0} role="group" aria-label="Texto da ficha">
+              {abas.map(([id, , conteudo]) => (
+                <div
+                  key={id}
+                  role="tabpanel"
+                  id={"ex-parte-" + id}
+                  aria-labelledby={"ex-aba-" + id}
+                  data-vista={aba === id}
+                >
+                  {conteudo}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   );
 }
 
@@ -161,7 +302,6 @@ export function Comparar({
   }
   return (
     <>
-      <h2>Comparar</h2>
       <div className="ex-grade">
         {Array.from({ length: Math.min(3, b.doencas.length) }, (_, i) => (
           <label key={i}>
@@ -202,6 +342,17 @@ export function Comparar({
             </a>
           ))}
         </div>
+        {linha("Foto", (d) => {
+          const f = capa(d);
+          return (
+            f && (
+              <figure className="ex-lado">
+                <img src={fotoDe(f)} alt={f.legenda} width="320" height="210" loading="lazy" decoding="async" />
+                <figcaption>{f.legenda}</figcaption>
+              </figure>
+            )
+          );
+        })}
         {linha("Linha do tempo", (d) => d.tempo && <Faixas {...{ d, dia, e }} completa />)}
         {linha(
           "Corpo",

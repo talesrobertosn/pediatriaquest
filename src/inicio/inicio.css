@@ -249,17 +249,7 @@ a.ini-lombada:is(:hover,:focus-visible){transform:translateY(-6px)}
 .ini-medidor{display:flex;gap:3px;margin-top:4px}
 .ini-medidor i{width:16px;height:7px;border-radius:4px;background:var(--ped-traco)}
 .ini-medidor i[data-cheio=true]{background:var(--ped-marca)}
-
-/* ── Painel: acesso rápido ── */
-.ini--painel .ini-atalhos{margin-top:18px}
-.ini-atalhos ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.ini-atalhos a{position:relative;display:grid;justify-items:center;gap:2px;height:100%;padding:14px 8px 12px;border-radius:20px;background:var(--ini-papel);border:1px solid var(--ped-traco);text-align:center;text-decoration:none;color:var(--ped-texto)}
-.ini-atalhos a:is(:hover,:focus-visible){border-color:var(--ped-marca);background:var(--ped-marca-veu);color:var(--ped-texto)}
 .ini-brinquedo{display:block;width:54px;aspect-ratio:1;background:url("../arte/turma/atalhos.webp") no-repeat 0 0/500% 100%}
-.ini-atalhos :is(.objeto,.pt-medalha){width:54px}
-.ini-atalhos__nome{font:700 17px/1.15 var(--fonte-titulo)}
-.ini-atalhos small{font-size:12.5px;line-height:1.3;color:var(--ped-texto-2)}
-.ini-atalhos__contador{position:absolute;top:8px;right:10px;min-width:24px;padding:1px 7px;border-radius:999px;background:var(--ped-quente);color:#3b2a3a;font:700 13px/22px var(--fonte-texto)}
 
 /* ── Painel: o caminho até a prova ── */
 .ini-caminho{display:grid;gap:14px;padding:clamp(14px,2.4vw,24px);text-decoration:none;color:var(--ped-texto)}
@@ -350,11 +340,6 @@ a.ini-lombada:is(:hover,:focus-visible){transform:translateY(-6px)}
   .ini-experimente__lado .personagem{display:none}
   .ini-trilha{grid-template-columns:minmax(0,1fr) auto}
   .ini-dias{grid-column:1/-1;order:3;max-width:none}
-  .ini-atalhos ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ini-atalhos a{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:10px;padding:10px 12px}
-  .ini-atalhos :is(.objeto,.ini-brinquedo,.pt-medalha){grid-row:span 2;width:44px}
-  .ini-atalhos__nome{align-self:end;font-size:16px}
-  .ini-atalhos small{align-self:start}
   .ini-turma{flex-direction:row;align-items:center}
   .ini-turma__retratos{flex:0 0 42%}
 }

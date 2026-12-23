@@ -3,14 +3,11 @@ import {ArrowRight,CalendarDays,Check,ChevronRight} from "lucide-react";
 import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
-import {IconeMenu} from "../componentes/portal/IconeMenu";
-import {contar,montarFila} from "../flashcards/fila";
-import {useProgresso} from "../flashcards/progresso";
 import {META_STREAK_DIARIA} from "../estado/streak";
 import {inicioDaChave} from "../util/dia";
 import {duracao} from "../treino/ritmo";
 import type {Questao} from "../treino/tipos";
-import {AteAProva,Banners,Cabeca,CartaoCronograma,Estante,MaisCobrados,QuadroTurma} from "./Comuns";
+import {AteAProva,Cabeca,CartaoCronograma,Estante,MaisCobrados,QuadroTurma} from "./Comuns";
 import {LEGENDA_DIA,destinoDaRodada,iniciarSessao,type Resumo} from "./dados";
 
 /** Abaixo de 10 questões o número não aparece: no começo, a contagem pequena desanima mais do que informa. */
@@ -20,13 +17,6 @@ const dataLonga=(chave:string)=>new Date(inicioDaChave(chave)).toLocaleDateStrin
 const dataCurta=(ms:number)=>new Date(ms).toLocaleDateString("pt-BR",{day:"numeric",month:"short",timeZone:FUSO}).replace(".","");
 const semanaCurta=(chave:string)=>new Date(inicioDaChave(chave)).toLocaleDateString("pt-BR",{weekday:"short",timeZone:FUSO}).replace(".","");
 const plural=(n:number,um:string,varios:string)=>n===1?um:varios;
-
-const atalhosPintados=["revisao","erros","temas","conquistas","favoritas"];
-function IconeAtalho({id}:{id:string}){
-  if(id==="flashcards")return <IconeMenu nome="menu-3"/>;
-  const i=atalhosPintados.indexOf(id);
-  return i<0?<Objeto id={id}/>:<span aria-hidden="true" className="ini-brinquedo" style={{backgroundPosition:i*25+"% center"}}/>;
-}
 
 /** O abajur se acende nos marcos de 1, 3, 7 e 14 dias. */
 function Trilha({resumo}:{resumo:Resumo}){
@@ -105,7 +95,6 @@ function Caminho({resumo}:{resumo:Resumo}){
 /** As seções do painel de quem já estuda, abaixo do quarto e da missão do dia. */
 export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questoes:Questao[]|null;erro:boolean}){
   const {guia}=useTurma();
-  const flashcards=useProgresso();
   if(!resumo||!questoes) return <div className="ini-reserva" role="status">
     {erro?<>Não foi possível abrir as provas. <button type="button" className="botao" onClick={()=>location.reload()}>Tentar novamente</button></>:"Abrindo o seu painel…"}
   </div>;
@@ -113,36 +102,10 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
   const {sequencia,revisarHoje,novas,rot,emblemas,quaseLa,fragil,diaria,diariaFeita,semana,totalSemana,acertoSemana,diasAtivos,maximo,listaTemas,sessoes,dominadas,respondidas,plano}=resumo;
   const conquistadas=emblemas.filter(e=>e.ganhou).length;
   const comData=rot.ate!==null&&rot.ate>0&&!!plano.dataProva;
-  const cartoes=contar(montarFila(Object.keys(flashcards.cartoes),flashcards));
-  const cartoesHoje=cartoes.aprender+cartoes.revisar;
-  const atalhos=[
-    {id:"treinar",nome:"Treinar",texto:"Monte a sessão"},
-    {id:"temas",nome:"Temas que mais caem",texto:"O que o TEP cobra"},
-    {id:"revisao",nome:"Revisão",texto:revisarHoje.length?revisarHoje.length.toLocaleString("pt-BR")+" para hoje":"Em dia",contador:revisarHoje.length},
-    {id:"flashcards",nome:"Flashcards",texto:cartoesHoje?cartoesHoje.toLocaleString("pt-BR")+" para hoje":"Revisão espaçada",contador:cartoesHoje},
-    {id:"cronograma",nome:"Cronograma",texto:comData?rot.ate+" "+plural(rot.ate!,"dia","dias")+" para o TEP":"Até a prova"},
-    {id:"resumos",nome:"Resumos",texto:"Antes das questões"},
-    {id:"desempenho",nome:"Desempenho",texto:"Acertos por área"},
-    {id:"erros",nome:"Caderno de erros",texto:"O que errou"},
-    {id:"favoritas",nome:"Favoritas",texto:"O que você guardou"},
-    {id:"conquistas",nome:"Conquistas",texto:conquistadas+" de "+emblemas.length},
-    {id:"calculadoras",nome:"Calculadoras",texto:"Em teste"},
-  ];
   const acertoFragil=fragil?Math.round(fragil.acertos/fragil.tentativas*100):0;
   const loteDoTema=(t:{fila:string[];todas:string[]})=>(t.fila.length?t.fila:t.todas).slice(0,10);
   return <>
     <Trilha resumo={resumo}/>
-
-    <nav className="ini-nivel ini-atalhos" aria-label="Acesso rápido">
-      <ul>{atalhos.map(a=><li key={a.id}><a href={"#/"+a.id}>
-        <IconeAtalho id={a.id}/>
-        <span className="ini-atalhos__nome">{a.nome}</span>
-        <small>{a.texto}</small>
-        {a.contador?<b className="ini-atalhos__contador" aria-hidden="true">{a.contador>99?"99+":a.contador}</b>:null}
-      </a></li>)}</ul>
-    </nav>
-
-    <div className="ini-nivel"><Banners conquistadas={conquistadas}/></div>
 
     <section className="ini-nivel ini-progresso" aria-labelledby="ini-progresso-titulo">
       <Cabeca id="ini-progresso-titulo" titulo="Seu progresso"><a className="link-casa" href="#/desempenho">Ver desempenho <ArrowRight size={16} aria-hidden="true"/></a></Cabeca>
