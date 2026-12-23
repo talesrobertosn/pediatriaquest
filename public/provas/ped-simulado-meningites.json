@@ -6,7 +6,7 @@
    "O pescoço livre torna improvável a infecção pelo meningococo",
    "Púrpura com choque confirma o meningococo e exclui outras bactérias",
    "Pode haver septicemia meningocócica com coagulação intravascular disseminada, sem meningite",
-   "O antibiótico deve aguardar o crescimento da bactéria na hemocultura"
+   "A punção lombar deve vir antes do volume e do antibiótico, para confirmar o agente"
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -33,7 +33,7 @@
   "alternativas": [
    "Puncionar agora, com retirada de pouco volume de líquor",
    "Aguardar o laudo da tomografia para decidir sobre o antibiótico",
-   "Colher sangue e aguardar a bacterioscopia da hemocultura",
+   "Dar dexametasona agora e deixar o antibiótico para depois da punção",
    "Colher hemocultura e iniciar o antibiótico empírico"
   ],
   "gabarito": "D",
@@ -48,7 +48,7 @@
    "Tomografia de crânio antes da punção, como rotina na suspeita de meningite",
    "Hemocultura e punção lombar imediatas, com antibiótico na sequência",
    "Observação por 24 horas e punção se a febre persistir",
-   "Antibiótico por via oral e retorno em 48 horas"
+   "Hemocultura e antibiótico venoso agora, com punção lombar no dia seguinte"
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -72,7 +72,7 @@
  },
  {
   "numero": 6,
-  "enunciado": "Criança de 3 anos faz punção lombar difícil. O líquor tem 30.000 hemácias/mm3, 64 leucócitos/mm3 e proteína de 70 mg/dL. Usando os descontos do Tratado de Pediatria da SBP (6ª edição) para acidente de punção, quais são os valores corrigidos?",
+  "enunciado": "Criança de 3 anos, com febre e vômitos desde ontem, está alerta e em bom estado. A punção lombar foi difícil, e o líquor saiu rosado, mas ficou límpido após a centrifugação. O exame mostra 30.000 hemácias/mm3, 64 leucócitos/mm3 e proteína de 70 mg/dL. Pelos descontos que o Tratado de Pediatria da SBP (6ª edição) adota no acidente de punção, quais são os valores corrigidos?",
   "alternativas": [
    "34 leucócitos/mm3 e proteína de 40 mg/dL",
    "58 leucócitos/mm3 e proteína de 67 mg/dL",
@@ -89,7 +89,7 @@
   "enunciado": "Escolar de 9 anos tem febre, dor de cabeça e vômitos há dois dias. Está alerta, sem convulsão ou sinal focal, com rigidez de nuca leve. Líquor: 180 leucócitos/mm3 (82% linfócitos), glicose de 62 mg/dL (glicemia de 92), proteína de 48 mg/dL e bacterioscopia negativa. Hemograma com 5.000 neutrófilos/mm3. Qual é a hipótese e o tratamento?",
   "alternativas": [
    "Meningite viral; tratamento sintomático",
-   "Meningite tuberculosa; esquema com quatro drogas",
+   "Meningite tuberculosa; esquema antituberculose prolongado",
    "Meningite bacteriana; ceftriaxona por 14 dias",
    "Encefalite herpética; aciclovir por 21 dias"
   ],
@@ -114,10 +114,10 @@
  },
  {
   "numero": 9,
-  "enunciado": "Recém-nascido a termo, com 20 dias de vida, está hipoativo, com temperatura de 35,6°C, recusa do peito e fontanela abaulada. Após a hemocultura, o líquor sai turvo. Entre as opções, qual é o esquema empírico adequado?",
+  "enunciado": "Recém-nascido a termo, em casa desde o segundo dia de vida, tem hoje 20 dias. Está hipoativo e ainda ictérico, com temperatura de 35,6°C, recusa do peito e fontanela abaulada. Após a hemocultura, o líquor sai turvo. Entre as opções, qual é o esquema empírico adequado?",
   "alternativas": [
-   "Ceftriaxona isolada",
-   "Vancomicina isolada",
+   "Ampicilina com ceftriaxona",
+   "Oxacilina com amicacina",
    "Vancomicina com ceftriaxona",
    "Ampicilina com cefotaxima"
   ],
@@ -159,7 +159,7 @@
   "enunciado": "Menino de 5 anos completa hoje 7 dias de ampicilina venosa por meningite meningocócica. Está sem febre desde o segundo dia, com exame neurológico normal, e vai receber alta. O que ainda precisa ser feito em relação ao meningococo?",
   "alternativas": [
    "Repetir a punção lombar e dar alta só com líquor normal",
-   "Dar a quimioprofilaxia antes da alta, pois ele não usou cefalosporina de terceira geração",
+   "Dar a ele a quimioprofilaxia, para eliminar o estado de portador",
    "Trocar para ceftriaxona e recomeçar a contagem de 7 dias",
    "Manter amoxicilina por via oral até completar 14 dias"
   ],
@@ -190,7 +190,7 @@
    "Radiografia simples do joelho",
    "Punção lombar de controle",
    "Dosagem de proteína C reativa no sangue",
-   "Punção do joelho, com contagem de células, Gram e cultura do líquido"
+   "Punção do joelho para análise do líquido"
   ],
   "gabarito": "D",
   "baseadaEm": [
@@ -203,8 +203,8 @@
   "alternativas": [
    "Evento esperado, com o mesmo significado de uma crise generalizada no primeiro dia",
    "Complicação vascular, como trombose venosa ou isquemia, com prognóstico mais reservado",
-   "Crise febril simples, sem necessidade de investigar",
-   "Reação à dexametasona, que se resolve com a suspensão"
+   "Crise febril complexa, que dispensa exame de imagem",
+   "Resistência do pneumococo, que se resolve com a troca do antibiótico, sem exame de imagem"
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -218,7 +218,7 @@
    "Aluno de outra turma, que cruzou com ela no pátio durante o recreio",
    "Enfermeira que mediu a pressão, sem participar de procedimento respiratório",
    "Colega que se senta ao lado dela, na mesma sala fechada, cinco horas por dia",
-   "Vizinha que conversou com a mãe, sem encontrar a paciente"
+   "Primo que dormiu no quarto dela por uma noite, três semanas antes dos sintomas"
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -274,7 +274,7 @@
    "Imunoglobulina intravenosa",
    "Aciclovir por 21 dias",
    "Vancomicina com ceftriaxona por 14 dias",
-   "Prednisona oral em dose baixa, com nova avaliação em 3 meses"
+   "Prednisona oral em redução gradual, à espera do efeito tardio do pulso"
   ],
   "gabarito": "A",
   "baseadaEm": [
