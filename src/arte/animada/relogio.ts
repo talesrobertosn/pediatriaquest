@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type Desenhar = (segundos: number) => void;
 const ativos = new Set<Desenhar>();
@@ -29,6 +29,11 @@ function agendar() {
 export function usePalco(pausa: boolean, desenhar: Desenhar) {
   const ref = useRef<HTMLSpanElement>(null);
   const [visivel, mostrar] = useState(false);
+  // O que já nasce na tela pede o desenho na hora: o observador avisa tarde enquanto a página ainda monta.
+  useLayoutEffect(() => {
+    const {top, bottom} = ref.current!.getBoundingClientRect();
+    if (bottom > 0 && top < innerHeight) mostrar(true);
+  }, []);
   useEffect(() => {
     const observador = new IntersectionObserver(([item]) => mostrar(item.isIntersecting));
     observador.observe(ref.current!);
