@@ -8,7 +8,18 @@ export const CONFIANCA_PADRAO:Confianca = "seguro";
 /** Na discursiva quem corrige é a própria pessoa, comparando com a resposta esperada. */
 export type Avaliacao = "certa"|"parcial"|"errada";
 export const SEM_TEXTO = "Sem resposta escrita";
+export const motivos = {
+  conteudo:["Não sabia o assunto","Antes de rever o comentário, explique o conceito em uma frase."],
+  confusao:["Confundi duas hipóteses","Compare as duas hipóteses. Qual pista muda a escolha?"],
+  leitura:["Interpretei mal o enunciado","Releia o pedido da questão e grife a palavra que mudou o sentido."],
+  criterio:["Esqueci um critério","Tente listar os critérios de memória e confira o que faltou."],
+  calculo:["Errei a conta","Refaça a conta anotando as unidades em cada etapa."],
+  troca:["Troquei a alternativa","Que evidência fez você mudar de ideia?"],
+  tempo:["Faltou tempo","Resolva sem relógio e identifique a etapa mais demorada."],
+  imagem:["Não reconheci a imagem","Descreva o que vê antes de olhar as alternativas."]
+} as const;
 export type Item = {
+  motivo?: keyof typeof motivos;
   valor?: string;
   riscos?: string[];
   grifos?: Grifo[];
@@ -44,7 +55,14 @@ export function abrir(chave:string, questoes:Questao[], modo:Modo, minutos=0):Es
   const assinatura = modo + ":" + questoes.map(q=>q.id).join("|");
   try {
     const v = JSON.parse(localStorage.getItem(chave) || "null") as Estado | null;
-    if (v?.assinatura===assinatura && v.itens && questoes[v.pos]) return v;
+    if (v?.assinatura===assinatura && v.itens && questoes[v.pos]) {
+      // Uma classificação antiga ou inválida não deve impedir a retomada da resposta.
+      for(const item of Object.values(v.itens)){
+        if(item && typeof item==="object" && item.motivo!==undefined &&
+          (typeof item.motivo!=="string"||!Object.prototype.hasOwnProperty.call(motivos,item.motivo))) delete item.motivo;
+      }
+      return v;
+    }
   } catch { /* Uma gravação interrompida não deve impedir o acesso ao caderno. */ }
   return {pos:0, fim:false, itens:{}, limite:modo==="simulado"?minutos*60000:0, decorrido:0, inicio:Date.now(), pausada:false, assinatura, criada:Date.now()};
 }

@@ -1,3 +1,4 @@
+import {estimada} from "../chaves"
 import type {Questao} from "../tipos"
 import {edicoesTep} from "../desempenho/frequencia"
 import {montarRanking} from "../temas/ranking"
@@ -14,7 +15,7 @@ export function candidatas(banco:Questao[],provas:string[]):CandidataNacional[]{
     const texto=q.enunciado?.trim().replace(/\s+/g," ").toLowerCase()
     const n=q.alternativas?.length??0
     const letras="ABCDE".slice(0,n)
-    if(!provas.includes(prova)||!texto||vistas.has(texto)||n<2||n>5||q.alternativas?.some(a=>!a.trim())||
+    if(estimada(q)||!provas.includes(prova)||!texto||vistas.has(texto)||n<2||n>5||q.alternativas?.some(a=>!a.trim())||
       (q.letras??letras)!==letras||!q.gabarito||q.gabarito.length!==1||!letras.includes(q.gabarito))return []
     vistas.add(texto)
     return [{id:q.id,area:q.tema,areaSlug:q.tema,foco:q.subtema,nivel:niveis.get(q.tema+"/"+q.subtema)??0,

@@ -450,3 +450,17 @@ main:has(.dpg) > .folha > .dpg > .dp-topo { border-radius: 0 0 24px 24px; border
   background: var(--dp-papel); border: 1px solid var(--dp-verde); border-radius: 10px;
 }
 @media print { .dp-semana form, .dp-semana button, .dp-csv { display: none; } }
+
+.dp-sugestao {
+  display:flex; flex-wrap:wrap; align-items:center; gap:var(--e-4);
+  padding:clamp(16px,3vw,28px); border:1px solid var(--dp-linha);
+  border-inline-start:5px solid var(--dp-verde); border-radius:var(--raio-cartao); background:var(--dp-papel);
+}
+.dp-sugestao > div {flex:1 1 27rem; min-width:0}
+.dp-sugestao h2 {font-size:clamp(1.25rem,2vw,1.6rem); line-height:1.2}
+.dp-sugestao p {margin:0 0 var(--e-2); line-height:1.5}
+.dp-sugestao h2 + p {margin-top:var(--e-2)}
+.dp-sugestao summary {cursor:pointer; color:var(--dp-verde); font-weight:700; padding-block:10px}
+.dp-sugestao details {font-size:var(--corpo-menor); color:var(--dp-tinta-2)}
+.dp-sugestao ul {margin:0; padding-inline-start:1.3em; line-height:1.6}
+.dp-sugestao .dp-botao {max-width:100%; white-space:normal}

@@ -1,3 +1,5 @@
+import {equivalencias} from "../equivalencias";
+import {estimada} from "../chaves";
 /*
  * Cálculos da página de Desempenho, portados do Orto Questões (src/dados/desempenho.ts) para os dados do Ped.
  * Sem React, para testar (calculos.test.ts). Definições, as mesmas em toda a página:
@@ -18,6 +20,8 @@ export interface Evento {
   confianca: Confianca | null;
   /** Primeira resposta da questão em todo o histórico. */
   primeira: boolean;
+  /** Primeira questão nova e pontuada do assunto depois de um erro anterior. */
+  novaAposErro?: boolean;
   tema: string; assunto: string; prova: string; segundos: number; modo: Modo;
 }
 
@@ -37,12 +41,25 @@ export const confiancaDa = (t: Pick<Tentativa, "confianca" | "modo">): Confianca
 
 export function eventosDe(tentativas: Tentativa[], questoes: Map<string, Questao>): Evento[] {
   const vistos = new Set<string>();
+  const grupos=equivalencias(questoes.values());
+  const estudadas=new Set<string>();
+  const pendencias=new Map<string,number>();
   const lista: Evento[] = [];
   for (const t of [...tentativas].sort((a, b) => a.data - b.data)) {
     const q = questoes.get(t.id);
     if (!q) continue;
+    const correta=estimada(q)?null:t.certa;
+    const identidade=grupos.get(q.id)??q.id;
+    const assunto=JSON.stringify([q.tema,q.subtema]);
+    const elegivel=correta!==null&&q.prova.tipo!=="discursiva"&&!!q.tema&&!!q.subtema&&
+      q.tema!==SEM_TEMA&&q.subtema!=="Sem subtema"&&q.subtema!=="Outros"&&q.tema!=="Outros temas";
+    // A repetição da mesma questão não encerra a espera por uma pergunta diferente.
+    const novaAposErro=elegivel&&!estudadas.has(identidade)&&(pendencias.get(assunto)??Infinity)<t.data;
+    if(novaAposErro)pendencias.delete(assunto);
+    if(elegivel&&correta===false&&!pendencias.has(assunto))pendencias.set(assunto,t.data);
+    estudadas.add(identidade);
     lista.push({
-      id: t.id, em: t.data, correta: t.certa, confianca: confiancaDa(t), primeira: !vistos.has(t.id),
+      id: t.id, em: t.data, correta, novaAposErro, confianca: confiancaDa(t), primeira: !vistos.has(t.id),
       tema: q.tema || SEM_TEMA, assunto: q.subtema || "Sem subtema", prova: q.prova.id,
       segundos: Number.isFinite(t.segundos) ? Math.max(0, t.segundos) : 0, modo: t.modo,
     });
@@ -238,6 +255,26 @@ export function linhasAssuntos(questoes: Questao[], todos: Evento[], periodo: Ev
   return { temas: [...temas.values()].map((l) => fechar(l, maxT)), assuntos: [...assuntos.values()].map((l) => fechar(l, maxA)) };
 }
 
+/** Seleciona um assunto já tentado com erro no período e questões do TEP ainda não vistas.
+ * A prioridade segue a tabela de assuntos. A amostra descreve as mesmas primeiras tentativas.
+ */
+export function proximoAssunto(assuntos:LinhaAssunto[],mapa:Map<string,Questao>,historico:Map<string,Evento[]>){
+  const candidatos=assuntos.filter(l=>l.prioridade>0&&l.n>l.certas&&l.tema!==SEM_TEMA&&
+    l.tema!=="Outros temas"&&l.nome!=="Outros"&&l.nome!=="Sem subtema"&&l.nome!==SEM_TEMA);
+  candidatos.sort((a,b)=>b.prioridade-a.prioridade||b.incidencia-a.incidencia||a.chave.localeCompare(b.chave,"pt-BR"));
+  for(const linha of candidatos){
+    const novas:Questao[]=[];
+    for(const id of linha.ids){
+      const q=mapa.get(id);
+      if(q&&doTep(q)&&!historico.has(id)&&q.gabarito&&!estimada(q))novas.push(q);
+    }
+    if(!novas.length)continue;
+    novas.sort((a,b)=>b.prova.ano-a.prova.ano||a.numero-b.numero);
+    return {linha,questoes:novas.slice(0,5)};
+  }
+  return null;
+}
+
 /* ───────────── Calendário ───────────── */
 
 export interface DiaCalendario { chave: string; inicio: number; n: number; certas: number; corrigidas: number; novas: number; revisoes: number; segundos: number }
@@ -294,6 +331,7 @@ export function numeros(periodo: Evento[], todos: Evento[], acervo: number, agor
     total: contadas.length, certas: contadas.filter((e) => e.correta).length, respostas: periodo.length,
     distintas: new Set(periodo.map((e) => e.id)).size,
     primeiras: soma(periodo.filter((e) => e.primeira)), repetidas: soma(periodo.filter((e) => !e.primeira)),
+    novasAposErro:soma(contadas.filter(e=>e.novaAposErro)),
     comErro, recuperadas, vistas: historico.size, acervo, porDia,
     dias28: new Set(ultimas.map((e) => chaveDoDia(e.em))).size, respostas28: ultimas.length,
     tempo: {
@@ -316,7 +354,7 @@ export function porProva(questoes: Questao[], periodo: Evento[], todos: Evento[]
   }
   return [...provas.values()].map((p) => {
     const ev = periodo.filter((e) => e.prova === p.id);
-    return { ...p, provavel:ev.some(e=>e.correta!==null&&provaveis.has(e.id)), vistas: vistas.get(p.id)?.size ?? 0, respostas: ev.length, ...soma(ev) };
+    return { ...p, provavel:ev.some(e=>provaveis.has(e.id)), vistas: vistas.get(p.id)?.size ?? 0, respostas: ev.length, ...soma(ev) };
   }).filter((p) => p.respostas > 0).sort((a, b) => b.ano - a.ano || b.respostas - a.respostas);
 }
 

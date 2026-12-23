@@ -130,3 +130,54 @@ test("constância: folga sem estudo não pesa e hoje só conta depois de cumprid
   expect(c.ultimos.filter((d) => d.estado === "folga")).toHaveLength(4);
   expect(c).toMatchObject({ cumpridos: 1, validos: 9, aderencia: 11 });
 });
+
+test("separa acertar a repetição e acertar uma inédita do assunto no período",()=>{
+  const todos=ev([t("c",false,6),t("c",true,4),t("a",true,3),t("e",true,2),t("e",true,1)]);
+  expect(numeros(todos.slice(1,3),todos,5,agora).novasAposErro).toEqual({certas:0,total:0});
+  expect(numeros(todos.slice(3),todos,5,agora).novasAposErro).toEqual({certas:1,total:1});
+  expect(numeros(todos,todos,5,agora).recuperadas).toBe(1);
+});
+
+test("uma repetição entre edições, nota estimada ou resposta simultânea não mede recuperação",()=>{
+  const banco=new Map(mapa);
+  banco.set("c",{...mapa.get("c")!,equivalente:"c"});
+  banco.set("e",{...mapa.get("e")!,equivalente:"c"});
+  banco.set("f",{...mapa.get("e")!,id:"f",provavel:"B"});
+  banco.set("g",{...mapa.get("e")!,id:"g"});
+  banco.set("h",{...mapa.get("e")!,id:"h"});
+  banco.set("i",{...mapa.get("e")!,id:"i"});
+  const todos=eventosDe([t("c",false,6),t("g",true,6),t("e",true,5),t("f",true,4),t("h",false,3),t("i",true,2)],banco);
+  expect(todos.filter(x=>x.novaAposErro).map(x=>x.id)).toEqual(["h","i"]);
+  expect(numeros(todos,todos,8,agora).novasAposErro).toEqual({certas:1,total:2});
+});
+
+test("o próximo assunto usa o período mas exclui do treino tudo que já foi visto",async()=>{
+  const {proximoAssunto}=await import("./calculos");
+  const criar=(id:string,ano:number,extra:Partial<Questao>={}):Questao=>({
+    ...questoes[0],id,gabarito:"A",prova:{...tep,id:"tep-"+ano,ano},...extra
+  });
+  const banco=[criar("a",2016),criar("anterior",2019),criar("b",2017),criar("c",2018),
+    criar("provisoria",2021),criar("provavel",2024,{gabarito:null,provavel:"A"}),criar("sem",2023,{gabarito:null}),
+    criar("externa",2018,{prova:outra}),criar("preliminar",2015,{prova:{...tep,preliminar:true}})];
+  const indice=new Map(banco.map(q=>[q.id,q]));
+  const todos=eventosDe([t("anterior",true,40),t("a",false,3),t("a",true,2)],indice);
+  const historico=porQuestao(todos);
+  const linhas=linhasAssuntos(banco,todos,todos.slice(1),agora);
+  const sugestao=proximoAssunto(linhas.assuntos,indice,historico);
+  expect(sugestao?.linha).toMatchObject({n:1,certas:0,nome:"Icterícia"});
+  expect(sugestao?.questoes.map(q=>q.id)).toEqual(["c","b"]);
+  expect(proximoAssunto(linhasAssuntos(banco,todos,[],agora).assuntos,indice,historico)).toBeNull();
+  expect(proximoAssunto(linhas.assuntos,new Map(),historico)).toBeNull();
+});
+
+test("a recomendação evita temas genéricos e limita a prévia a cinco questões",async()=>{
+  const {proximoAssunto}=await import("./calculos");
+  const banco=Array.from({length:8},(_,i)=>({...questoes[0],id:String(i),numero:i+1,gabarito:"B"}));
+  const indice=new Map(banco.map(q=>[q.id,q]));
+  const todos=eventosDe([t("0",false,2)],indice);
+  const [l]=linhasAssuntos(banco,todos,todos,agora).assuntos;
+  const alternativas=[{...l,nome:"Sem subtema",prioridade:100},{...l,certas:l.n,prioridade:100},l];
+  const sugestao=proximoAssunto(alternativas,indice,porQuestao(todos));
+  expect(sugestao?.linha).toBe(l);
+  expect(sugestao?.questoes.map(q=>q.numero)).toEqual([2,3,4,5,6]);
+});

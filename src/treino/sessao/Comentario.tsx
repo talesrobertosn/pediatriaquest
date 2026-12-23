@@ -130,7 +130,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
             <b>{vista(gabarito)}</b>
             <strong>{texto(gabarito) ?? "Alternativa correta"}</strong>
             <span className="ped-cm-selos">
-              <i data-tipo="certa"><Check aria-hidden="true"/> {!q.gabarito?"Resposta provável":q.prova.ano===2021&&q.prova.tipo==="objetiva"?"Chave provisória":"Gabarito"}</i>
+              <i data-tipo="certa"><Check aria-hidden="true"/> {!q.gabarito?"Resposta provável":q.prova.ano===2021&&q.prova.tipo==="objetiva"?"Chave provisória":q.prova.preliminar?"Gabarito preliminar":"Gabarito"}</i>
               {escolhida===gabarito && <i data-tipo="sua">Sua escolha</i>}
             </span>
           </header>

@@ -52,7 +52,7 @@ function exemplo(i:number):Questao{
 describe("Prova e entrega",()=>{
   it("sorteia as duas origens, sem anuladas ou enunciados repetidos, com as cotas pedidas",()=>{
     const banco=Array.from({length:40},(_,i)=>exemplo(i+1))
-    const pool=candidatas([...banco,{...exemplo(42),gabarito:null},{...exemplo(43),enunciado:"Exemplo 1"}],["TEP","Ped Simulados"])
+    const pool=candidatas([...banco,{...exemplo(45),prova:{...exemplo(45).prova,ano:2021,id:"tep-2021"}},{...exemplo(47),gabarito:null,provavel:"A"},{...exemplo(42),gabarito:null},{...exemplo(43),enunciado:"Exemplo 1"}],["TEP","Ped Simulados"])
     expect(pool).toHaveLength(40)
     const opcoes={total:10,cotas:{"Tema 1":6,"Tema 2":4}}
     const lista=sortearEdicao(pool,prova.edicao,opcoes)
@@ -90,4 +90,17 @@ it("abre a página sem a configuração do banco, com aviso e acesso a Treinar",
   expect(html).toContain("A agenda ainda não está disponível")
   expect(html).toContain("20/11/2027")
   expect(html).toContain("#/treinar")
+})
+
+it("diferencia agenda não exposta de falha transitória sem mascarar operações de prova",async()=>{
+  const {erroDaChamada,AgendaIndisponivel}=await import("./api")
+  for(const nome of ["obter","destaque_inicio"]){
+    for(const code of ["PGRST202","42883"]){
+      const erro=erroDaChamada(nome,{code,message:"detalhe interno"})
+      expect(erro).toBeInstanceOf(AgendaIndisponivel)
+      expect(erro.message).not.toContain("detalhe interno")
+    }
+    expect(erroDaChamada(nome,{code:"500",message:"rede"})).not.toBeInstanceOf(AgendaIndisponivel)
+  }
+  expect(erroDaChamada("entregar",{code:"PGRST202",message:"ja_entregue"}).message).toBe("ja_entregue")
 })

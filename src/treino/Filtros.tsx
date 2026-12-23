@@ -1,3 +1,4 @@
+import {estimada,origemChave,resumoChaves} from "./chaves";
 import {carregarBanco} from "./Percentuais";
 import {faixas,type BancoReal} from "./provaReal";
 import {usarMaisErradas} from "./turma";
@@ -75,7 +76,7 @@ function fraseTreinar(respondidas:number,acerto:number|null,revisar:number,nome:
   if(revisar>=10) return (nome?nome+", ":"")+qtd(revisar)+" questões estão no ponto de revisão hoje.";
   if(respondidas>=10&&acerto!==null&&acerto>=50) return qtd(respondidas)+" respondidas e "+acerto+"% de acerto. Vamos para a próxima?";
   if(respondidas>=10) return qtd(respondidas)+" questões respondidas. Cada uma deixa a próxima mais fácil.";
-  return "Comece com 10 ou monte a sessão do seu jeito.";
+  return "Escolha o assunto e quantas questões cabem no seu tempo.";
 }
 
 type Props=PainelProps & {recentes?:Rodada[]; diaria?:Questao; destino?:(r:Rodada)=>string};
@@ -179,7 +180,11 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const quantidade=f.limite?Math.min(f.limite,total):total;
   const simulado=f.modo==="simulado";
   const minutos=Math.max(1,Math.round(quantidade*(simulado?1.5:0.8)));
-  const corrigidas=dados.historico.filter(t=>t.certa!==null);
+  const mapa=useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
+  const corrigidas=useMemo(()=>dados.historico.filter(t=>{
+    const q=mapa.get(t.id);
+    return t.certa!==null&&q&&!estimada(q);
+  }),[dados.historico,mapa]);
   const acerto=corrigidas.length?Math.round(100*corrigidas.filter(t=>t.certa).length/corrigidas.length):null;
   const respondidas=useMemo(()=>new Set(dados.historico.map(t=>t.id)).size,[dados.historico]);
 
@@ -243,11 +248,9 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   function rapida(r:Recorte){
     iniciar(montarSessao(filtrar(base,r),r,Date.now()),r.modo,false,r.minutos);
   }
-  const rapida10:Recorte={...PADRAO,estado:"todas",limite:10};
-  const nRapida=useMemo(()=>filtrar(base,rapida10).length,[base]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ids=useMemo(()=>total&&!pendente?montarSessao(filtrar(base,f),f,semente):[],[base,f,semente,total,pendente]);
-  const mapa=useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
+
 
   // Filtros fora do caminho principal que estão valendo, cada um com o seu "tirar".
   const valem:{rotulo:string;tirar:Partial<Recorte>}[]=[
@@ -311,9 +314,11 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       <p className="tn-nota">{f.minutos?quantidade>0&&!tudo?"Dá cerca de "+(f.minutos/quantidade).toLocaleString("pt-BR",{maximumFractionDigits:1})+" min por questão. Dá para mudar dentro da sessão.":"Dá para mudar dentro da sessão.":"O relógio só conta o tempo. No TEP são 4 horas."}</p>
     </div>}
   </>;
+  const fontesSessao=useMemo(()=>resumoChaves(ids,mapa,!tudo),[ids,mapa,tudo]);
   const linhasResumo=<dl className="tn-resumo__dados">
     <div><dt>Prova</dt><dd>{tipos[f.tipo].replace(" • "," · ")}</dd></div>
     <div><dt>Assunto</dt><dd>{selecionados?rotuloOQue(f):"Todos"}</dd></div>
+    {fontesSessao&&<div><dt>Correção</dt><dd>{fontesSessao}</dd></div>}
     <div><dt>Situação</dt><dd>{estados[f.estado]}</dd></div>
     {total>0 && !tudo && <div><dt>Duração</dt><dd>{simulado&&f.minutos?f.minutos/60+" h":"cerca de "+minutos+" min"}</dd></div>}
     {acerto!==null && <div><dt>Seu acerto</dt><dd className="tn-num">{acerto}%</dd></div>}
@@ -335,7 +340,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       <h3 id="tn-previa-titulo">Prévia da sessão</h3>
       {f.ordem==="mista" && <button type="button" className="tn-fantasma" onClick={()=>sortear(Date.now())}><RefreshCcw size={15} aria-hidden="true"/> Sortear de novo</button>}
     </header>
-    <ol>{ids.slice(0,20).map(id=>{const q=mapa.get(id)!;return <li key={id}>{q.prova.nome} · nº {q.numero}</li>})}</ol>
+    <ol>{ids.slice(0,20).map(id=>{const q=mapa.get(id)!;return <li key={id}>{q.prova.nome} · nº {q.numero} · {origemChave(q)}</li>})}</ol>
     {ids.length>20 && <p className="tn-nota">{tudo?"E todas as outras":"Mais "+qtd(ids.length-20)+" "+questoesDe(ids.length-20)}</p>}
   </section>;
 
@@ -362,9 +367,9 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
         <p className="tn-trilha"><span>Estudar</span><span aria-hidden="true">/</span><span>Treinar</span></p>
         <h1 id="tn-titulo">Montar sessão</h1>
         <p className="tn-palco__frase">{fraseTreinar(respondidas,acerto,prontos.find(a=>a.id==="revisar")?.n??0,nome)}</p>
-        <button type="button" className="tn-rapido" disabled={!nRapida} onClick={()=>rapida(rapida10)}>
+        <button type="button" className="tn-rapido" disabled={!total||pendente} onClick={comecar}>
           <Zap size={20} aria-hidden="true"/>
-          <span><strong>Sessão rápida de 10</strong><small>TEP com gabarito, revisões e novas intercaladas</small></span>
+          <span><strong>{!total?"Ajuste os filtros":verbo+" "+(tudo?"todas":quantidade)}</strong><small>{escolha}</small></span>
         </button>
         <p className="tn-palco__links">
           <a href="#/temas"><ChartNoAxesColumn size={15} aria-hidden="true"/> Temas que mais caem</a>
@@ -464,6 +469,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
               {estados[k]}{pessoal(k) && <span className="tn-num">{qtd(contagem.porEstado[k])}</span>}
             </button>)}
           </div>
+          {f.tipo==="externa"&&f.estado==="novas"&&<p className="tn-nota">Questões sem imagem com o mesmo enunciado e as mesmas alternativas contam uma vez, mesmo quando aparecem em mais de uma prova.</p>}
           <label className={"tn-caixa"+(temComentario?"":" tn-caixa--parada")}><input type="checkbox" checked={!!f.comentario} disabled={!temComentario&&!f.comentario} onChange={e=>atualizar({comentario:e.target.checked})}/>
             <span>Só questões com comentário{!temComentario && <small>Ainda não há questões comentadas nesta prova.</small>}</span></label>
           {(f.estado==="favoritas"||f.estado==="revisarHoje"||f.estado==="erradas") && <p className="tn-nota">

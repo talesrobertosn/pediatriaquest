@@ -11,6 +11,8 @@ const q=pool[0];
 const edicao=montar(pool,"2027-01",10);
 test("só objetivas TEP completas com resposta possível e texto único",()=>{
   expect(candidatas([q,{...q,enunciado:"  TEXTO   0",id:"outro"},
+    {...pool[6],prova:{...q.prova,ano:2021,id:"tep-2021"}},
+    {...pool[7],prova:{...q.prova,preliminar:true}},
     {...pool[1],gabarito:"C"},{...pool[2],gabarito:null},{...pool[3],alternativas:["","b"]},
     {...pool[4],prova:{...q.prova,tipo:"discursiva"}},{...pool[5],prova:{...q.prova,id:"outra"}}])).toEqual([q]);
 });

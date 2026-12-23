@@ -177,3 +177,32 @@ describe("O que a turma mais erra",()=>{
     expect(contar(linhas,{...f,temas:["Infectologia/Dengue"]}).porEstado.turmaErra).toBe(2);
   });
 });
+
+describe("inéditas de outras bancas",()=>{
+  const a=q(ext,"Neonatologia","Triagem",{enunciado:"Qual conduta?",alternativas:["Uma","Outra"]});
+  const b=q(prova("ufg-2021",2021,"externa"),"Neonatologia","Triagem",
+    {enunciado:"  QUAL   conduta? ",alternativas:["Outra","Uma"],gabarito:"B"});
+  const f:Recorte={...padrao,tipo:"externa"};
+  const vazio:Dados={historico:[],favoritas:[],notas:{}};
+  test("conta uma vez no conjunto, sem ocultar a edição selecionada",()=>{
+    const linhas=indexar([a,b],vazio);
+    const contagem=contar(linhas,f);
+    expect(contagem.total).toBe(1);
+    expect(contagem.porEstado.novas).toBe(1);
+    expect(contagem.porProva.get(b.prova.id)).toBe(1);
+    expect(contagem.porAssunto.get("Neonatologia/Triagem")).toBe(1);
+    expect(filtrar(linhas,{...f,provas:[b.prova.id]}).map(l=>l.q.id)).toEqual([b.id]);
+    expect(filtrar(linhas,{...f,estado:"todas"})).toHaveLength(2);
+  });
+  test("a resposta a uma edição impede que a outra seja tratada como inédita",()=>{
+    const linhas=indexar([a,b],{...vazio,historico:[{...t(1,false),id:b.id}]});
+    expect(filtrar(linhas,{...f,provas:[a.prova.id]})).toHaveLength(0);
+    expect(filtrar(linhas,{...f,estado:"erradas"}).map(l=>l.q.id)).toEqual([b.id]);
+  });
+  test("preserva questões incompletas, figuras diferentes e alternativas distintas",()=>{
+    const outras=[{...a,imagem:"um.png"},{...b,imagem:"dois.png"},
+      {...a,id:"x",alternativas:undefined},{...b,id:"y",alternativas:undefined},
+      {...b,id:"z",alternativas:["Uma","Terceira"]}];
+    expect(filtrar(indexar([a,...outras],vazio),f)).toHaveLength(6);
+  });
+});

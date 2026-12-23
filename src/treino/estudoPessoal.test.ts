@@ -57,3 +57,12 @@ test("o caderno encontra uma questão pelo texto da anotação, mesmo sem acento
   expect(casaBusca(q,"Rever amanhã","amanha teste")).toBe(true);
   expect(casaBusca(q,undefined,"amanha teste")).toBe(false);
 });
+
+test("a exportação do painel identifica respostas estimadas sem transformá-las em acertos",()=>{
+  const estimativas=[{...q,provavel:"B",gabarito:null},{...q,prova:{...q.prova,ano:2021}},{...q,prova:{...q.prova,preliminar:true}}];
+  const csv=csvDesempenho(estimativas.map((_,i)=>({...tentativa(segunda+i),id:String(i)})),
+    new Map(estimativas.map((item,i)=>[String(i),item])),segunda);
+  expect(csv.match(/Sem nota/g)).toHaveLength(3);
+  expect(csv).not.toContain("Acerto");
+  for(const origem of ["Resposta provável","Chave provisória","Gabarito preliminar da banca"])expect(csv).toContain(origem);
+});

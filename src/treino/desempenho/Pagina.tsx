@@ -22,7 +22,7 @@ import { useTurma } from "../../componentes/Turma";
 import { analisar, ordenarRevisao, tempo } from "./metricas";
 import {
   acertoPorConfianca, calendario, constancia, contarRetencao, errosComCerteza, errosPendentes, eventosDe, incertas, linhasAssuntos,
-  numeros, porProva, porQuestao, SEM_TEMA, type EstadoRetencao, type Evento, type LinhaAssunto,
+  numeros, porProva, porQuestao, proximoAssunto, MINIMO_LEITURA, SEM_TEMA, type EstadoRetencao, type Evento, type LinhaAssunto,
 } from "./calculos";
 import { GraficoColunas, Medidor } from "./graficos";
 import { Evolucao } from "./Evolucao";
@@ -82,6 +82,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const streak = useMemo(() => calcularStreak(Object.fromEntries(tentativas.map((t, i) => [i, { q: t.data }])), agora), [tentativas, agora]);
   const plano = useMemo(lerPlano, []);
   const linhas = useMemo(() => linhasAssuntos(questoes, todos, eventos, agora), [questoes, todos, eventos, agora]);
+  const sugestao=useMemo(()=>pessoal?proximoAssunto(linhas.assuntos,mapa,historico):null,[pessoal,linhas,mapa,historico]);
   const retencao = useMemo(() => contarRetencao(historico), [historico]);
   const certeza = useMemo(() => errosComCerteza(historico), [historico]);
   const [vistos, verCerteza] = useState(lerVistos);
@@ -197,6 +198,23 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         </div>
       </section>
 
+      {sugestao&&<section className="dp-sugestao" aria-labelledby="dp-proximo">
+        <div>
+          <p className="dp-rotulo"><Target size={16} aria-hidden="true"/> Próximo assunto · {sugestao.linha.tema}</p>
+          <h2 id="dp-proximo">{sugestao.linha.nome}</h2>
+          <p>Você acertou <strong>{n(sugestao.linha.certas)} de {n(sugestao.linha.n)}</strong> na primeira tentativa no período selecionado.
+            {" "}O assunto apareceu em {plural(sugestao.linha.incidencia,"questão objetiva","questões objetivas")} do TEP no acervo.
+            {sugestao.linha.n<MINIMO_LEITURA&&" A amostra ainda é pequena."}</p>
+          <details>
+            <summary>Por que este assunto? Ver questões</summary>
+            <p>A sugestão combina a frequência no TEP com a distância até 80% de acerto. Quando há poucas respostas, sua média geral também pesa. O treino usa questões com gabarito que você ainda não respondeu.</p>
+            <ul>{sugestao.questoes.map(q=><li key={q.id}>{q.prova.nome} · Questão {q.numero}</li>)}</ul>
+          </details>
+        </div>
+        <button type="button" className="dp-botao dp-botao--principal" onClick={()=>comecar(sugestao.questoes.map(q=>q.id))}>
+          Treinar {plural(sugestao.questoes.length,"questão nova","questões novas")} <ArrowRight size={16} aria-hidden="true"/>
+        </button>
+      </section>}
       {pessoal && <MetaSemanal key={chaveMeta} chave={chaveMeta} tentativas={tentativas} hoje={hoje}/>}
       {vazio ? <Vazio /> : <>
         <Secao id="ritmo" rotulo="Ritmo e metas" Icone={CalendarDays} titulo="Seu estudo está dando resultado?" texto="A meta de hoje, a constância das duas últimas semanas e o que o seu cronograma espera de você.">
@@ -347,6 +365,10 @@ function Numeros({ d }: { d: D }) {
         <div className="ds-numero"><dt>Acerto na 1ª tentativa</dt><dd>{primeira === null ? "–" : `${primeira}%`}</dd><small>{plural(d.primeiras.total, "questão corrigida", "questões corrigidas")} pela primeira vez</small></div>
         <div className="ds-numero"><dt>Acerto nas revisões</dt><dd>{revisao === null ? "–" : `${revisao}%`}</dd><small>{revisao !== null && primeira !== null ? `${revisao >= primeira ? "+" : "−"}${Math.abs(revisao - primeira)} pontos sobre a 1ª vez` : `${plural(d.repetidas.total, "resposta repetida", "respostas repetidas")}`}</small></div>
         <div className="ds-numero"><dt>Erros recuperados</dt><dd>{d.comErro ? `${pctDe(d.recuperadas, d.comErro)}%` : "–"}</dd><small>{d.comErro ? `${n(d.recuperadas)} de ${plural(d.comErro, "questão errada", "questões erradas")} já acertadas depois` : "nenhum erro registrado"}</small></div>
+        <div className="ds-numero"><dt>Questão nova após um erro</dt>
+          <dd>{d.novasAposErro.total ? n(d.novasAposErro.certas)+" de "+n(d.novasAposErro.total) : "–"}</dd>
+          <small>Acertos na primeira questão inédita com nota do mesmo assunto após um erro. Refazer a questão original não conta aqui.</small>
+        </div>
         <div className="ds-numero"><dt>Acervo visto</dt><dd>{visto}%</dd><small>{plural(d.vistas, "questão vista", "questões vistas")}</small><Medidor valor={visto} fina /></div>
         {ativo?.total > 0 && <div className="ds-numero"><dt>Dia que mais estuda</dt><dd>{DIAS[ativo.i]}</dd><small>{pctDe(ativo.total, d.total)}% das suas respostas corrigidas</small></div>}
         {melhor && <div className="ds-numero"><dt>Dia de melhor acerto</dt><dd>{DIAS[melhor.i]}</dd><small>{pctDe(melhor.certas, melhor.total)}% de acerto em {n(melhor.total)} respostas</small></div>}
