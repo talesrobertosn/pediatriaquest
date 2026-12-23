@@ -226,3 +226,26 @@ describe("inéditas de outras bancas",()=>{
     expect(filtrar(indexar([a,...outras],vazio),f)).toHaveLength(6);
   });
 });
+
+describe("sessões mistas e especialidades de residência",()=>{
+  const geral=q({...prova("hcpa-2024-pr-pediatria",2024,"externa"),nome:"HCPA · Pediatria 2024"},"Pediatria","A");
+  const endo=q({...prova("enare-2026-endocrinologia-pediatrica",2026,"externa"),nome:"Enare · Endocrinologia pediátrica 2026"},"Pediatria","B");
+  const linhas=indexar([geral,endo,questoes[0],questoes[8],q(prova("sim",2026,"simulado"),"Pediatria","C")],{historico:[],favoritas:[],notas:{}});
+  test("todas mistura as quatro origens, preserva o link e respeita a quantidade",()=>{
+    const f:Recorte={...padrao,tipo:"todas",estado:"todas",limite:3};
+    expect(daConsulta(new URLSearchParams(paraConsulta(f)))).toEqual(f);
+    expect(new Set(filtrar(linhas,f).map(l=>l.q.prova.tipo)).size).toBe(4);
+    const mista=montarSessao(filtrar(linhas,f),f,42);
+    expect(mista).toHaveLength(3);
+    expect(new Set(mista.map(id=>linhas.find(l=>l.q.id===id)?.q.prova.tipo)).size).toBe(3);
+    expect(contar(linhas,{...f,provas:[endo.prova.id,disc.id]}).total).toBe(2);
+  });
+  test("o programa filtra o caderno mesmo quando a questão é de outro assunto",()=>{
+    const f:Recorte={...padrao,tipo:"externa",estado:"todas",categoria:"r4",programa:"endocrinologia"};
+    expect(daConsulta(new URLSearchParams(paraConsulta(f)))).toEqual(f);
+    expect(filtrar(linhas,f).map(l=>l.q.id)).toEqual([endo.id]);
+    expect(filtrar(linhas,{...f,programa:"neonatologia"}).map(l=>l.q.id)).toEqual([geral.id]);
+    expect(recorteValido({...f,categoria:"r1"})).toBe(false);
+    expect(recorteValido({...f,programa:"inventado"})).toBe(false);
+  });
+});

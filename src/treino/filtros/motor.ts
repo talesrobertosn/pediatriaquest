@@ -1,3 +1,4 @@
+import {ehPrograma,programas,programasDe,type Programa} from "../programasR4";
 import {equivalencias} from "../equivalencias";
 import {dadosReais,faixa,faixas,type Faixa,type BancoReal} from "../provaReal";
 import {registros} from "../historico";
@@ -9,7 +10,7 @@ import {temFigura} from "../imagens";
 import {categoria,categorias,type Categoria} from "../categorias";
 import type {Dados, Modo, Questao} from "../tipos";
 
-export const tipos = {objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Residências e concursos",simulado:"Ped Simulados"};
+export const tipos = {todas:"Todas as provas",objetiva:"TEP • Objetivas", discursiva:"TEP • Discursivas", externa:"Residências e concursos",simulado:"Ped Simulados"};
 export const estados = {todas:"Todas", novas:"Não respondidas", erradas:"Errei", certas:"Acertei", favoritas:"Favoritas", revisarHoje:"Revisar hoje",incertas:"Chute ou dúvida",dominadas:"Dominadas",notas:"Com anotações",turmaErra:"O que a turma mais erra"};
 export const ordens = {mista:"Embaralhar", recente:"Mais recentes", antiga:"Mais antigas", prova:"Ordem do caderno"};
 export type Recorte = {
@@ -19,14 +20,19 @@ export type Recorte = {
   /** Só questões com comentário. Campo opcional: filtros salvos antes dele continuam valendo. */
   comentario?:boolean;
   /** Só nas provas que não são do TEP: R4, R1, Revalida, concursos ou título. Sem valor, entram todas. */
-  categoria?:Categoria;
+  categoria?:Categoria; programa?:Programa;
   /** Junta os Ped Simulados às objetivas do TEP. */
   simulados?:boolean;
   /** Tempo total do simulado, em minutos. Sem valor, o relógio só conta. */
   minutos?:number;
 };
 /** A questão é do tipo escolhido (ou é um Ped Simulado, quando ele entra junto das objetivas). */
-export const doTipo=(q:Questao,f:Pick<Recorte,"tipo"|"simulados"|"categoria">)=>q.prova.tipo===f.tipo&&(!f.categoria||categoria(q.prova)===f.categoria)||(!!f.simulados&&f.tipo==="objetiva"&&q.prova.tipo==="simulado");
+export function doTipo(q:Questao,f:Pick<Recorte,"tipo"|"simulados"|"categoria"|"programa">){
+  if(f.tipo==="todas")return true;
+  if(f.tipo==="objetiva"&&f.simulados&&q.prova.tipo==="simulado")return true;
+  return q.prova.tipo===f.tipo&&(!f.categoria||categoria(q.prova)===f.categoria)&&
+    (!f.programa||programasDe(q.prova.id).includes(f.programa));
+}
 export const padrao: Recorte = {tipo:"objetiva",estado:"novas",ordem:"mista",provas:[],temas:[],busca:"",imagem:false,chave:false,limite:20,modo:"treino"};
 export const normalizar = (s:string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export const caminho = (q:Questao) => [q.tema,q.subtema].join("/");
@@ -41,7 +47,7 @@ export function indexar(questoes:Questao[], dados:Dados, turma?:ReadonlyMap<stri
     const t=ultima[q.id], grupo=grupos.get(q.id);
     const acertoTurma=q.gabarito&&q.prova.tipo!=="discursiva"?turma?.get(q.id):undefined;
     const real=banco&&dadosReais(q,banco);
-    return {q,faixaReal:real?faixa(real.acerto):undefined,tema:caminho(q),texto:normalizar([q.prova.nome,q.id,q.tema,q.subtema,q.area,q.enunciado,...(q.alternativas??[])].join(" ")),
+    return {q,faixaReal:real?faixa(real.acerto):undefined,tema:caminho(q),texto:normalizar([q.prova.nome,...(categoria(q.prova)==="r4"?programasDe(q.prova.id).map(id=>programas[id]):[]),q.id,q.tema,q.subtema,q.area,q.enunciado,...(q.alternativas??[])].join(" ")),
       dificuldade:t?.c===false || t?.confianca==="chute" ? "alta" : t?.c===true ? (t.confianca==="duvida"?"media":"baixa") : "",
       acertoTurma,turmaErra:acertoTurma!==undefined,
       todas:true,grupo,novas:!t&&!(grupo&&vistos.has(grupo)),erradas:t?.c===false,certas:t?.c===true,
@@ -72,7 +78,7 @@ function unicas(lista:Linha[],por?:(l:Linha)=>string){
 
 export function filtrar(base:Linha[],f:Recorte,por?:(l:Linha)=>string){
   const lista=selecionar(base,f);
-  return f.estado==="novas"&&f.tipo==="externa"?unicas(lista,por):lista;
+  return f.estado==="novas"&&(f.tipo==="externa"||f.tipo==="todas")?unicas(lista,por):lista;
 }
 
 export function arvoreAssuntos(base:Linha[]) {
@@ -107,6 +113,17 @@ export function montarSessao(filtradas:Linha[],f:Recorte,semente:number) {
       for(let i=0;i<Math.max(...grupos.map(g=>g.length));i++)
         for(const g of grupos) if(g[i]) lista.push(g[i]);
     }
+    // Na mistura livre, garantir variedade mesmo quando uma banca domina o acervo.
+    if(f.tipo==="todas"&&f.estado!=="turmaErra"){
+      const origens=new Set<string>();
+      const inicio:Linha[]=[],resto:Linha[]=[];
+      for(const linha of lista){
+        const p=linha.q.prova,origem=categoria(p)??p.tipo;
+        (origens.has(origem)?resto:inicio).push(linha);
+        origens.add(origem);
+      }
+      lista.splice(0,lista.length,...inicio,...resto);
+    }
   }else{
     const provas=new Map(lista.map(x=>x.q.prova.id).map((id,i)=>[id,i]));
     lista.sort(({q:a},{q:b})=>(f.ordem==="prova" ? (provas.get(a.prova.id)!-provas.get(b.prova.id)!) :
@@ -126,6 +143,7 @@ export const recorteValido=(f:Recorte|null|undefined):f is Recorte=>!!f && typeo
       (f.real===undefined||f.tipo==="objetiva"&&Object.hasOwn(faixas,f.real)) &&
       (f.dificuldade===undefined||["","alta","media","baixa"].includes(f.dificuldade)) &&
       (f.comentario===undefined||typeof f.comentario==="boolean") &&
+      (f.programa===undefined||f.categoria==="r4"&&ehPrograma(f.programa)) &&
       (f.categoria===undefined||f.tipo==="externa"&&Object.hasOwn(categorias,f.categoria)) &&
       (f.simulados===undefined||typeof f.simulados==="boolean") &&
       (f.minutos===undefined||Number.isInteger(f.minutos)&&f.minutos>=0) &&
@@ -146,7 +164,7 @@ export function contar(base:Linha[], f:Recorte) {
   const total=filtrar(grupo,f).length;
   const porEstado=Object.fromEntries(Object.keys(estados).map(k=>[k,0])) as Record<keyof typeof estados,number>;
   for(const l of filtrar(grupo,{...f,estado:"todas"})) for(const k of Object.keys(estados) as (keyof typeof estados)[]) if(l[k]) porEstado[k]++;
-  if(f.tipo==="externa")porEstado.novas=filtrar(grupo,{...f,estado:"novas"}).length;
+  if(f.tipo==="externa"||f.tipo==="todas")porEstado.novas=filtrar(grupo,{...f,estado:"novas"}).length;
   const porAssunto=new Map<string,number>(), porArea=new Map<string,number>();
   for(const l of filtrar(grupo,{...f,temas:[]},x=>x.tema)){
     porAssunto.set(l.tema,1+(porAssunto.get(l.tema)??0));

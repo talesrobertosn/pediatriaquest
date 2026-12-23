@@ -1,3 +1,5 @@
+import {lerConsulta} from "../rota";
+import {programasDe,programas,ehPrograma,paginaPrograma,urlR4,listaProgramas} from "../treino/programasR4";
 import {useEffect,useMemo,useState,useRef} from "react";
 import {registros,ler,gravar,chaveSessao,versaoConta} from "../treino/historico";
 import type {PainelProps,Prova,Questao} from "../treino/tipos";
@@ -50,7 +52,7 @@ export function catalogar(questoes:Questao[],dados:PainelProps["dados"]){
       p.tipo==="externa"&&lista.some(q=>!q.enunciado?.trim())&&"Tenha a prova em mãos"
     ].filter(Boolean);
     const ids=lista.map(q=>q.id);
-    return {p,banca:banca(p),grupo:grupoDe(p),areas:p.tipo==="externa"?especialidades(p):[],estados,ids,erros:ids.filter(id=>historico[id]?.c===false)};
+    return {p,banca:banca(p),grupo:grupoDe(p),areas:categoria(p)==="r4"?programasDe(p.id).map(id=>programas[id]):p.tipo==="externa"?especialidades(p):[],estados,ids,erros:ids.filter(id=>historico[id]?.c===false)};
   }).sort((a,b)=>b.p.ano-a.p.ano||a.p.nome.localeCompare(b.p.nome,"pt-BR",{numeric:true}));
 }
 
@@ -86,18 +88,20 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
     });
     return ()=>cancelAnimationFrame(id);
   },[volta]);
+  const entrada=lerConsulta();
+  const inicial=entrada.get("programa");
   const [tipo,mudarTipo]=useState(()=>{
-    const t=volta?.tipo??ler<string>(chaveTipo,"");
+    const t=volta?.tipo??(entrada.get("categoria")==="r4"?"r4":ler<string>(chaveTipo,""));
     return provas.some(({grupo})=>grupo===t)?t:"";
   });
   const [filtro,filtrar]=useState(volta?.filtro??"");
-  const [area,especificar]=useState(volta?.area??"");
+  const [area,especificar]=useState(volta?.area??(tipo==="r4"&&ehPrograma(inicial)?programas[inicial]:""));
   const [ano,escolher]=useState(volta?.ano??"");
   const [busca,buscar]=useState(volta?.busca??"");
   const [limite,mostrar]=useState(volta?.limite??porPagina);
   const disponiveis=provas.filter(({grupo})=>!tipo||grupo===tipo);
   const areas=[...new Set(disponiveis.flatMap(p=>p.areas))].sort((a,b)=>a==="Pediatria geral"?-1:b==="Pediatria geral"?1:a.localeCompare(b,"pt-BR"));
-  const bancas=[...new Set(disponiveis.map(p=>p.banca))].sort((a,b)=>a==="TEP"?-1:b==="TEP"?1:a.localeCompare(b,"pt-BR"));
+  const bancas=[...new Set(disponiveis.filter(p=>!area||p.areas.includes(area)).map(p=>p.banca))].sort((a,b)=>a==="TEP"?-1:b==="TEP"?1:a.localeCompare(b,"pt-BR"));
   const lista=disponiveis.filter(p=>(!filtro||p.banca===filtro)&&(!area||p.areas.includes(area)));
   const resultado=buscarProvas(lista.filter(({p})=>!ano||p.ano===+ano),busca);
   if(!tipo&&!filtro&&!area&&!busca.trim()) resultado.sort((a,b)=>Number(b.banca==="TEP")-Number(a.banca==="TEP"));
@@ -111,6 +115,12 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
       <h1>Provas</h1>
       <p>Escolha um caderno para começar ou continuar de onde parou. Você também pode refazer só as questões que errou.</p>
     </header>
+    <label className="provas-categoria">Tipo de prova
+      <select value={tipo} onChange={e=>selecionar(e.target.value)}>
+        <option value="">Todas</option>
+        {Object.entries(grupos).filter(([t])=>provas.some(({grupo})=>grupo===t)).map(([t,n])=><option key={t} value={t}>{n}</option>)}
+      </select>
+    </label>
     <div className="provas-grupos" role="group" aria-label="Tipo de prova">
       <button type="button" aria-pressed={!tipo} onClick={()=>selecionar("")}>Todas</button>
       {Object.entries(grupos).filter(([t])=>provas.some(({grupo})=>grupo===t)).map(([t,n])=>
@@ -119,7 +129,7 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
     <div className="provas-filtros">
       <label>Buscar prova<input type="search" placeholder="Ex. Neonatologia 2024" value={busca}
         onChange={e=>{buscar(e.target.value);mostrar(porPagina)}}/></label>
-      {areas.length>1&&<label>Especialidade<select value={area} onChange={e=>{especificar(e.target.value);escolher("");mostrar(porPagina)}}>
+      {areas.length>1&&<label>Especialidade<select value={area} onChange={e=>{especificar(e.target.value);filtrar("");escolher("");mostrar(porPagina)}}>
         <option value="">Todas</option>
         {areas.map(a=><option key={a}>{a}</option>)}
       </select></label>}
@@ -134,12 +144,16 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
       {(busca||tipo||filtro||area||ano)&&<button type="button" className="mesa-link" onClick={()=>{buscar("");selecionar("")}}>Limpar filtros</button>}
       <a className="mesa-link" href="#/treinar/historico">Histórico de sessões</a>
     </div>
-    <p role="status" className="mesa-nota">{!visiveis.length?"Nenhuma prova encontrada. Tente outro nome ou limpe os filtros.":visiveis.length===1?"Uma prova encontrada.":visiveis.length+" provas em exibição."}</p>
-    <ul className="mesa-grade">{visiveis.map(({p,ids,estados,erros})=>{
+    {tipo==="r4"&&<p className="mesa-nota"><a className="mesa-link" href={urlR4(listaProgramas.find(id=>programas[id]===area))}>Treinar {area===programas.geral?"cadernos sem especialidade identificada":area||"R4"} em todas as instituições</a> · Confira os requisitos de ingresso no edital de cada ano.</p>}
+    {!tipo&&<a className="mesa-link" href="#/treinar?prova=todas">Treinar todas as provas juntas</a>}
+    <p role="status" className="mesa-nota">{!visiveis.length?"Nenhuma prova encontrada. Tente outro nome ou limpe os filtros.":resultado.length===1?"Uma prova encontrada.":visiveis.length+" de "+resultado.length+" cadernos em exibição."}</p>
+    <ul className="mesa-grade">{visiveis.map(({p,ids,estados,erros,grupo,areas})=>{
       const salva=ler<{pos:number;fim:boolean;assinatura:string}|null>(chaveSessao("prova-"+p.id),null);
       const andamento=salva?.assinatura==="treino:"+ids.join("|")?salva:null;
       return <li key={p.id}><article className="provas-edicao">
         <h2>{p.nome}{!p.nome.includes(String(p.ano))&&" · "+p.ano}{p.tipo==="objetiva"?" · Objetiva":p.tipo==="discursiva"?" · Discursiva":""}</h2>
+        {grupo==="r4"&&<p><strong>{areas.length>1?"Caderno compartilhado":areas[0]===programas.geral?"Programa a confirmar":"Programa"}</strong> · {areas.join(" · ")}
+          {paginaPrograma(p.id)&&p.fonte&&<><br/><a className="mesa-link" href={p.fonte.split("#")[0]+"#page="+paginaPrograma(p.id)} target="_blank" rel="noreferrer">Fonte da banca, pág. {paginaPrograma(p.id)}</a></>}</p>}
         <p>{estados.filter(e=>e!=="Discursiva").join(" · ")}</p>
         <div>
           <a className="mesa-botao" href={"#/treinar/"+p.id} ref={volta?.edicao===p.id?alvo:undefined}

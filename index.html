@@ -2,6 +2,33 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // A entrada do Vite pode faltar durante a troca de versão. Só recuperar antes de montar o app.
+      (() => {
+        const chave = "ped:recuperacao-inicial";
+        let terminou = false;
+        const falhou = () => {
+          if (terminou || !document.getElementById("ped-abrindo")) return;
+          terminou = true;
+          try {
+            const ultima = Number(sessionStorage.getItem(chave));
+            if (navigator.onLine && Date.now() - ultima > 60000 && !/access_token=|[?&]code=/.test(location.href)) {
+              sessionStorage.setItem(chave, String(Date.now()));
+              location.reload();
+              return;
+            }
+          } catch {}
+          document.getElementById("ped-abrindo").hidden = true;
+          document.getElementById("ped-retomar").hidden = false;
+        };
+        window.addEventListener("error", e => {
+          if (e.target instanceof HTMLScriptElement && e.target.type === "module" && e.target.src) falhou();
+        }, true);
+        window.addEventListener("load", () => {
+          if (document.getElementById("ped-abrindo")) setTimeout(falhou, 2000);
+        }, {once:true});
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- inicio-ped --><title>Ped Questões</title><!-- fim-ped -->
     <meta name="theme-color" content="#2BB3A3" />
@@ -12,7 +39,16 @@
     <link rel="apple-touch-icon" href="%BASE_URL%gigi.png" />
   </head>
   <body>
-    <div id="raiz"></div>
+    <div id="raiz">
+      <div style="margin:18vh auto;text-align:center;font:16px/1.6 system-ui,sans-serif">
+        <img src="%BASE_URL%gigi-q-48.png" width="48" height="48" alt=""/>
+        <p id="ped-abrindo" role="status">Abrindo o Ped Questões…</p>
+        <div id="ped-retomar" hidden role="alert">
+          <p>Não foi possível abrir o site. Confira sua conexão.</p>
+          <button type="button" style="min-height:44px;padding:10px 20px" onclick="location.reload()">Tentar novamente</button>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
