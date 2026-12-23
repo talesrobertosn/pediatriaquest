@@ -1,3 +1,4 @@
+import { RecuperarPagina } from "./componentes/RecuperarPagina";
 import { Aplicativo } from "./componentes/Aplicativo";
 import {atualizarPagina} from "./sitePublico";
 import { lazy, Suspense, useEffect } from "react";
@@ -89,7 +90,11 @@ export const App = () => {
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","admin","animacoes","simulado-nacional","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {!rota[0] && <PedirNome/>}
-        <div className="folha" key={rota.join("/")}><Suspense fallback={<p role="status">Abrindo página…</p>}>{pagina(rota)}</Suspense></div>
+        <div className="folha" key={rota.join("/")}>
+          <RecuperarPagina>
+            <Suspense fallback={<p role="status">Abrindo página…</p>}>{pagina(rota)}</Suspense>
+          </RecuperarPagina>
+        </div>
       </main>
       {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="admin" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />
