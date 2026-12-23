@@ -36,7 +36,7 @@ export function conferirModelo(nome, assunto, html, texto) {
     assert.match(corpo, /porque .*pode ignorar/);
   }
   assert.doesNotMatch(texto, /<[^>]+>|https?:\/\//);
-  for (const linha of texto.split("\n").filter(Boolean)) assert(html.includes(linha), "texto divergente: "+linha);
+  for (const linha of texto.split(/\r?\n/).filter(Boolean)) assert(html.includes(linha), "texto divergente: "+linha);
 }
 
 export function conferir() {

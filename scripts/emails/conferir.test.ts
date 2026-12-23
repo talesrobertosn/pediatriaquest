@@ -10,6 +10,12 @@ const nome = "link-magico";
 const ler = (ext:string) => readFileSync("supabase/templates/"+nome+ext,"utf8");
 const html = ler(".html");
 const texto = ler(".txt");
+it("compara as linhas em LF e CRLF sem aceitar texto diferente", () => {
+  const crlf = texto.replace(/\r?\n/g, "\r\n");
+  expect(() => conferirModelo(nome, assuntos[nome], html, crlf)).not.toThrow();
+  expect(() => conferirModelo(nome, assuntos[nome], html, crlf + "\r\nOutra frase")).toThrow(/divergente/);
+});
+
 it.each([
   html+" ".repeat(100000),
   html+"<img>",
