@@ -1,22 +1,31 @@
 """Gera as provas de outras bancas com enunciado, alternativas e figura.
 Uso, na raiz do repositório: python scripts/bancas/gerar.py ../conteudo-ped/provas ../Biblioteca/provas
+Para só algumas: acrescente os ids no fim. Prova nova entra primeiro em scripts/bancas/novas.json.
 Lê as questões já extraídas e os cadernos originais (fora do repositório). Precisa do PyMuPDF."""
 import json, re, subprocess, sys, unicodedata, collections
 from pathlib import Path
 import pymupdf as fitz
 
 ORIGEM, CADERNOS, SAIDA = Path(sys.argv[1]), Path(sys.argv[2]), Path("public/provas")
-NOVAS = [
-    {"id": "fuvest-especialidades-pediatricas-2025", "nome": "Fuvest · Especialidades pediátricas 2025", "ano": 2025},
-    {"id": "sbp-ten-2017", "nome": "SBP · Neonatologia 2017", "ano": 2017},
-]
+NOVAS = json.loads(Path("scripts/bancas/novas.json").read_text(encoding="utf-8"))
+SO = set(sys.argv[3:])  # com ids, refaz só essas provas e compara as repetidas com o que já está publicado
 # A banca retirou a imagem destas questões; sem ela não há como responder.
-SEM_IMAGEM = {("fuvest-especialidades-pediatricas-2025", n) for n in (5, 21, 49)}
+# Falam de imagem ou curva no texto, mas o caderno não traz figura nenhuma: podem entrar assim.
+SEM_FIGURA_MESMO = {tuple(x) for x in json.loads(Path("scripts/bancas/sem-figura.json").read_text(encoding="utf-8"))}
+SEM_IMAGEM = {("fuvest-especialidades-pediatricas-2025", n) for n in (5, 21, 49)} | {("revalida-2015-acesso-direto", 28)}  # gráfico sem a legenda das linhas
 # Conferidas no olho, página a página: (página, [retângulos], letras das alternativas). None tira o que não é figura.
 FUV, U20, U21, N21 = "fuvest-especialidades-pediatricas-2025", "ufg-2020-pneumologia-pediatrica", "ufg-2021-pre-requisito-pediatria", "ufg-2021-pre-requisito-pediatria-nefrologia"
 CURVA, TABELA = (5, [(38, 169, 549, 530)], ""), (12, [(143, 106, 450, 533)], "")
+F23, F26 = "fuvest-2023-especialidades-pediatricas", "fuvest-2026-especialidades-pediatricas"
+TORAX = [(31, (327, 291, 545, 522), "Tórax esquerdo"), (31, (325, 533, 546, 778), "Tórax esquerdo"), (32, (50, 54, 288, 251), "Tórax esquerdo"), (32, (50, 286, 283, 513), "Tórax direito"), (32, (50, 519, 284, 706), "Tórax direito"), (32, (319, 55, 555, 248), "Tórax direito")]
+ABDOME = [(33, (61, 71, 272, 222), ""), (33, (62, 227, 271, 375), ""), (33, (63, 381, 270, 544), ""), (33, (61, 550, 272, 700), "")]
 CARTEIRA = (9, [(45, 298, 548, 528)], "")
 FIXAS = {
+    ("ses-go-2023-acesso-direto", 20): None,
+    ("revalida-2013-acesso-direto", 9): (4, [(184, 536, 411, 705)], ""),
+    ("revalida-2013-acesso-direto", 30): [(11, fitz.Rect(140, 102, 458, 792), ""), (12, fitz.Rect(144, 76, 484, 621), "")],
+    ("ses-pe-2020-acesso-direto-pediatria", 67): None,
+    ("ses-pe-2020-acesso-direto-pediatria", 68): [(15, fitz.Rect(123, 473, 472, 639), "")],
     (FUV, 51): (12, [(340, 231, 510, 380), (340, 383, 510, 514), (340, 518, 510, 637), (340, 640, 510, 786)], "ABCD"),
     (FUV, 52): (13, [(34, 243, 283, 449), (74, 510, 243, 672)], ""),
     (FUV, 53): (13, [(320, 107, 552, 310)], ""),
@@ -28,6 +37,15 @@ FIXAS = {
     (U21, 15): None, (U21, 16): CURVA, (U21, 17): CURVA,
     (N21, 48): None, (N21, 49): TABELA, (N21, 50): TABELA,
     ("ufg-2022-neonatologia", 29): CARTEIRA, ("ufg-2022-neonatologia", 30): CARTEIRA,
+    # Lista: (página, retângulo, legenda), empilhados.
+    (F26, 59): [(13, (60, 105, 536, 341), "Eletrocardiograma"), (13, (68, 429, 266, 577), "A"), (13, (68, 594, 239, 747), "B"), (13, (328, 423, 514, 583), "C"), (13, (328, 600, 519, 741), "D")],
+    (F26, 60): [(13, (60, 105, 536, 341), ""), (14, (74, 110, 244, 272), "")],
+    (F26, 101): [(24, (70, 106, 292, 313), "Janela paraesternal eixo longo"), (24, (303, 106, 525, 313), "Janela paraesternal eixo curto")],
+    (F26, 103): None, (F26, 120): None,
+    (F26, 105): [(25, (52, 319, 543, 540))], (F26, 108): [(25, (52, 319, 543, 540))],
+    (F26, 106): [(25, (52, 319, 543, 540), ""), (26, (52, 102, 265, 275), ""), (26, (52, 277, 265, 436), "")],
+    (F26, 109): [(25, (52, 319, 543, 540), ""), (27, (81, 109, 236, 256), "")],
+    (F23, 133): TORAX, (F23, 134): ABDOME, (F23, 135): ABDOME,
     ("sbp-ten-2017", 70): None, ("sbp-ten-2018", 70): None,
 }
 # Trechos que a extração perdeu ou colou, refeitos do caderno.
@@ -46,28 +64,54 @@ RODAPE = re.compile(r"\s*GRUPO \d+ [-–/] [A-ZÀ-Ú0-9 ]+[-–]?\s*$")
 TABELA_VAZIA = re.compile(r" Idade Ao nascer Meses Anos 2 3 4.*?Palivizumabe")
 TEMAS = json.loads(Path("scripts/bancas/temas.json").read_text(encoding="utf-8"))
 
+ALTERNATIVAS_EM_IMAGEM = {(FUV, 51), (FUV, 89), (F26, 59)}
 CITA = re.compile(r"\b(figuras?|imagem|imagens|gráficos?|curvas?|tabelas?|quadro abaixo|quadro a seguir|traçado|fotografia|foto|heredograma)\b|radiografias?[^.]{0,40}(a seguir|abaixo)|(a seguir|abaixo)[^.]{0,20}radiografia|observe", re.I)
+FIG = r"(?:figura|imag(?:em|ens)|gráfico|tabela|quadro|traçado|foto(?:grafia)?|radiografia|raio-?x|tomografia|ressonância|ultrassonografia|eletrocardiograma|ecg|eeg|heredograma|heredrograma|lâmina|curva|esquema|fluxograma|mapa)s?"
+# Só quando o texto manda olhar para algo que deveria estar na página.
+APONTA = re.compile(FIG + r"[^.?:]{0,45}(?:a seguir|abaixo|ao lado|em anexo|anex[ao]s?|mostrad[ao]s?|apresentad[ao]s? (?:a seguir|abaixo|acima)|seguinte)\b|(?:a seguir|abaixo|seguintes?)[^.?:]{0,12} " + FIG + r"|(?:observe|analise|veja|conforme|segundo)\s+(?:a|o|as|os)?\s*" + FIG, re.I)
 ler = lambda p: json.loads(p.read_text(encoding="utf-8"))
 def norma(s): return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", s.lower()))
 palavra = re.compile(r"[a-zà-úâêôãõç]+", re.I)
 
 catalogo, temas = ler(SAIDA / "catalogo.json"), ler(SAIDA / "temas.json")
 externas = [p for p in catalogo if p["tipo"] == "externa"] + [p for p in NOVAS if p["id"] not in {c["id"] for c in catalogo}]
-brutas = {p["id"]: ler(ORIGEM / (p["id"] + ".json")) for p in externas}
+externas = [p for p in externas if not SO or p["id"] in SO]
+# Concursos que juntam português e matemática: só as questões da especialidade.
+ENUNCIADOS = json.loads(Path("scripts/bancas/enunciados.json").read_text(encoding="utf-8"))
+ALTERNATIVAS = json.loads(Path("scripts/bancas/alternativas.json").read_text(encoding="utf-8"))  # trechos que o texto do arquivo perdeu, copiados da página
+SOMENTE = json.loads(Path("scripts/bancas/somente.json").read_text(encoding="utf-8"))
+brutas = {p["id"]: [q for q in ler(ORIGEM / (p["id"] + ".json")) if p["id"] not in SOMENTE or SOMENTE[p["id"]][0] <= q["numero"] <= SOMENTE[p["id"]][1]] for p in externas}
 vocab = collections.Counter()
 for arq in SAIDA.glob("tep-*.json"): vocab.update(w.lower() for w in palavra.findall(arq.read_text(encoding="utf-8")))
 for lista in brutas.values():
-    for q in lista: vocab.update(w.lower() for w in palavra.findall(q["enunciado"] + " " + " ".join(q["alternativas"].values())))
+    for q in lista: vocab.update(w.lower() for w in palavra.findall((q["enunciado"] or "") + " " + " ".join(v or "" for v in q["alternativas"].values())))
 
+SIMBOLOS = str.maketrans({"\uf0b7": "•", "\uf0fc": "•", "\uf0a7": "•", "\uf0d8": "•", "\uf0ad": "↑", "\uf0af": "↓", "\uf0b3": "≥", "\uf0a3": "≤", "\uf03c": "<", "\uf03e": ">", "\uf0b0": "°", "\uf0b1": "±", "\uf06d": "µ", "\uf061": "α", "\uf062": "β", "\uf0ae": "→", "„": "“", "‟": "”", "\u00ad": None, "\u200b": None})
 def limpo(s):
+    s = unicodedata.normalize("NFC", s).translate(SIMBOLOS)
+    s = re.sub("([ﬀ-ﬄ]) ?(?=[a-zà-ú])", lambda m: unicodedata.normalize("NFKC", m[1]), s)  # "reﬂ uxo"
+    def ligadura(m):  # "eletrocardiográ? co": a transcrição perdeu fi, fl ou ffi
+        for l in ("fi", "fl", "ffi", "ff"):
+            if vocab[(m[1] + l + m[2]).lower()]: return m[1] + l + m[2]
+        return m[0]
+    s = re.sub(r"([a-zà-ú]*)\? ?([a-zà-ú]+)", ligadura, s)
+    s = re.sub(r" \? (?=[\wÀ-Ú])", " – ", s)
+    s = re.sub(r"(^|[\s(])\?(\w[^?\n]{0,120}?)\?(?=[\s.,;:)]|$)", r"\1“\2”", s)  # aspas perdidas na transcrição
     def une(m):
         a, b = m.group(1), m.group(2)
         return a + b if vocab[(a + b).lower()] and (vocab[a.lower()] < vocab[(a + b).lower()]) else m.group(0)
     s = re.sub(r"([a-zà-úâêôãõç]+) ?- ([a-zà-úâêôãõç]+)", une, s, flags=re.I)
     return re.sub(r"[ \t]+", " ", s).strip()
 
+def procura(pag, texto, tamanhos=(60, 40, 25, 15)):
+    texto = re.sub(r"\s+", " ", texto or "").strip()
+    for tam in tamanhos:
+        rs = len(texto) >= 8 and pag.search_for(texto[:tam])
+        if rs: return rs
+    return []
+
 def figuras(pid, lista):
-    """Retângulo das imagens entre o começo de cada questão e o da seguinte, coluna a coluna."""
+    """Cada imagem vai para a questão que começa antes dela; imagem no caso comum vai para todas as questões do caso."""
     doc = fitz.open(CADERNOS / pid / "original.pdf")
     caixas, vistas = collections.defaultdict(list), collections.Counter()
     for i, pag in enumerate(doc):
@@ -75,39 +119,86 @@ def figuras(pid, lista):
             r = fitz.Rect(info["bbox"]) & pag.rect
             if r.width < 45 or r.height < 35 or r.width * r.height > .8 * pag.rect.get_area(): continue
             caixas[i].append(r); vistas[tuple(round(v / 4) for v in r)] += 1
-    marcos = []  # (página, coluna, y, número)
+    grupos = collections.defaultdict(list)
     for q in lista:
-        i = q["pagina"] - 1; pag = doc[i]; achado = None
-        for tam in (60, 40, 25, 15):
-            rs = pag.search_for(re.sub(r"\s+", " ", q["enunciado"])[:tam], quads=False)
-            if rs: achado = rs; break
-        if not achado: continue
-        meio = pag.rect.width / 2
-        repetido = [r for r in achado]
-        r = repetido[0]
-        # o mesmo caso serve a mais de uma questão: use o número da questão, se ele aparecer
-        for alvo in (f"QUESTÃO {q['numero']:02d}", f"QUESTÃO {q['numero']}", f"Questão {q['numero']}"):
-            n = pag.search_for(alvo)
-            if n: r = n[0]; break
-        marcos.append((i, 0 if r.x0 < meio - 20 else 1, r.y0, q["numero"]))
-    duas = sum(m[1] for m in marcos) > len(marcos) * .15
-    marcos = sorted((p, c if duas else 0, y, n) for p, c, y, n in marcos)
-    dono = collections.defaultdict(lambda: collections.defaultdict(list))
-    for i, rs in caixas.items():
-        for r in rs:
-            if vistas[tuple(round(v / 4) for v in r)] > 2: continue
-            c = 1 if duas and r.x0 > doc[i].rect.width / 2 - 20 else 0
-            antes = [m for m in marcos if (m[0], m[1], m[2]) <= (i, c, r.y0 + 3)]
-            if antes: dono[antes[-1][3]][i].append(r)
+        if q["enunciado"]: grupos[norma(q["enunciado"])[:90]].append(q)
+    marcos = []  # (página, x, y, números)
+    def marca(q, texto, numeros, voltas=2):
+        for i in range(q["pagina"] - 1, max(-1, q["pagina"] - 1 - voltas), -1):
+            rs = procura(doc[i], texto)
+            if rs: marcos.append((i, rs[0].x0, rs[0].y0, numeros)); return
+    for g in grupos.values():
+        # Mesma abertura em questões distantes ("Observe a imagem a seguir") não é caso comum.
+        juntas = len(g) > 1 and all(b["numero"] - a["numero"] == 1 for a, b in zip(g, g[1:]))
+        for q in g:
+            i = q["pagina"] - 1
+            if juntas:
+                marca(q, q["enunciado"].strip().split("\n\n")[-1] if "\n\n" in q["enunciado"].strip() else q["enunciado"][-45:], [q["numero"]], 1)
+            else:
+                rs = next((r for alvo in (f"QUESTÃO {q['numero']:02d}", f"QUESTÃO {q['numero']}") if (r := doc[i].search_for(alvo))), None) or procura(doc[i], q["enunciado"])
+                # abertura repetida na mesma página: a ordem das questões diz qual é qual
+                iguais = [x["numero"] for x in g if x["pagina"] == q["pagina"]]
+                if rs:
+                    meio = doc[i].rect.width / 2
+                    rs = sorted(rs, key=lambda r: (r.x0 > meio - 20, r.y0))
+                    r = rs[min(iguais.index(q["numero"]), len(rs) - 1)] if len(rs) == len(iguais) else rs[0]
+                    marcos.append((i, r.x0, r.y0, [q["numero"]]))
+        if juntas: marca(g[0], g[0]["enunciado"], [q["numero"] for q in g])
+    # Prova geral: as questões que ficaram de fora também marcam onde começam, para não emprestar a imagem delas.
+    tem, achou = {q["numero"] for q in lista}, 0
+    if any(b - a > 1 for a, b in zip(sorted(tem), sorted(tem)[1:])):
+        for i, pag in enumerate(doc):
+            ws = pag.get_text("words")
+            for a, b in zip(ws, ws[1:]):
+                if re.fullmatch(r"quest[ãa]o", a[4], re.I) and (m := re.fullmatch(r"(\d{1,3})[.:)]?", b[4])) and abs(a[1] - b[1]) < 6:
+                    achou += 1
+                    if int(m[1]) not in tem: marcos.append((i, a[0], a[1], []))
+        if not achou: marcos.append((-1, 0, 0, []))
+    solta = any(m[0] == -1 for m in marcos)  # sem cabeçalho para guiar: só com o texto pedindo a figura
+    marcos = [m for m in marcos if m[0] >= 0]
+    pede = {q["numero"] for q in lista if CITA.search(q["enunciado"] or "") or APONTA.search(q["enunciado"] or "")}
+    duas = sum(x > doc[p].rect.width / 2 - 20 for p, x, _, _ in marcos) > len(marcos) * .15
+    col = lambda p, x: 1 if duas and x > doc[p].rect.width / 2 - 20 else 0
+    marcos = sorted((p, col(p, x), y, n) for p, x, y, n in marcos)
+    dono = collections.defaultdict(list)
+    for i, rs in sorted(caixas.items()):
+        for r in sorted(rs, key=lambda r: (col(i, r.x0), round(r.y0 / 12), r.x0)):
+            if vistas[tuple(round(v / 4) for v in r)] > 2 or (r.y1 < 95 and i < 1): continue
+            antes = [m for m in marcos if m[:3] <= (i, col(i, r.x0), r.y0 + 3)]
+            if antes and i - antes[-1][0] <= 1:
+                for n in antes[-1][3]:
+                    if not solta or n in pede: dono[n].append((i, r))
     return doc, dono
 
-def recorta(doc, porPagina, destino):
-    i, rs = max(porPagina.items(), key=lambda t: len(t[1]))
-    r = fitz.Rect(rs[0])
-    for o in rs[1:]: r |= o
-    r = (r + (-4, -1, 4, 4)) & doc[i].rect
-    escala = min(3, 1000 / r.width)
-    doc[i].get_pixmap(matrix=fitz.Matrix(escala, escala), clip=r, colorspace=fitz.csRGB).save(destino)
+def recorta(doc, partes, destino):
+    """Junta as imagens da questão. Pedaços colados viram um só; os demais ficam empilhados (mais de quatro, em duas colunas), com a legenda dada ou a que estiver logo em cima."""
+    blocos = []
+    for i, r, *nome in partes:
+        for b in blocos:
+            if not nome and b[0] == i and (b[1] + (-12, -12, 12, 12)).intersects(r): b[1] |= r; break
+        else: blocos.append([i, fitz.Rect(r), nome[0] if nome else None])
+    if len(blocos) == 1:
+        i, r, _ = blocos[0]; r = (r + (-4, -1, 4, 4)) & doc[i].rect; z = min(3, 1000 / r.width)
+        doc[i].get_pixmap(matrix=fitz.Matrix(z, z), clip=r, colorspace=fitz.csRGB).save(destino); return
+    for b in blocos:
+        if b[2] is None:
+            linhas = [t.strip() for t in doc[b[0]].get_textbox(b[1] + (-30, -20, 30, -b[1].height)).split("\n") if t.strip()]
+            b[2] = linhas[-1] if len(linhas) == 1 and len(linhas[0]) < 48 and re.match(r"(imag|figura|foto|\(?[A-E1-9I]\)?\.?$)", linhas[0], re.I) else ""
+    colunas = 2 if len(blocos) > 4 else 1
+    comum = sorted(r.width for _, r, _ in blocos)[len(blocos) // 2]
+    largo = lambda r: colunas == 2 and r.width > 1.5 * comum
+    L = max(r.width for _, r, _ in blocos if not largo(r)) + 12; L = max(L, max(r.width for _, r, _ in blocos) / colunas + 6)
+    pos, y, c, h = [], 2, 0, 0
+    for _, r, t in blocos:
+        if c == colunas or (c and largo(r)): y += h + 8; c = h = 0
+        pos.append((c * L, y, L * colunas if largo(r) else L)); h = max(h, r.height + (15 if t else 0)); c += colunas if largo(r) else 1
+    y += h + 8
+    folha = fitz.open(); pag = folha.new_page(width=L * colunas, height=y)
+    for (i, r, t), (x, yy, larg) in zip(blocos, pos):
+        if t: pag.insert_text((x + 6, yy + 11), t, fontsize=12, fontname="hebo"); yy += 15
+        xx = x + (larg - r.width) / 2
+        pag.insert_image(fitz.Rect(xx, yy, xx + r.width, yy + r.height), pixmap=doc[i].get_pixmap(dpi=200, clip=r))
+    z = min(3, 1000 / pag.rect.width, 1600 / pag.rect.height); pag.get_pixmap(matrix=fitz.Matrix(z, z)).save(destino)
 
 def monta(doc, pagina, caixas, letras, destino):
     """Junta recortes separados numa figura só; com letras, escreve A, B, C, D ao lado de cada um."""
@@ -128,9 +219,14 @@ def publicadas(pid):
     r = subprocess.run(["git", "show", f"origin/main:public/provas/{pid}.json"], capture_output=True)
     return {q["numero"] for q in json.loads(r.stdout)} if r.returncode == 0 else set()
 antigas = {p["id"]: publicadas(p["id"]) for p in externas}
-chave = lambda q: norma(q["enunciado"] + "".join(q["alternativas"][k] for k in sorted(q["alternativas"])))
+chave = lambda q: norma((q["enunciado"] or "") + "".join(q["alternativas"][k] or "" for k in sorted(q["alternativas"])))
 for p in externas:
     for velha in (SAIDA / "figuras").glob(p["id"] + "-*.png"): velha.unlink()
+if SO:
+    for c in catalogo:
+        if c["id"] in SO or c["tipo"] == "discursiva": continue
+        for q in ler(SAIDA / (c["id"] + ".json")):
+            if q.get("enunciado"): vistos.setdefault(norma(q["enunciado"] + "".join(q.get("alternativas") or [])), (c["id"], q["numero"]))
 for p in externas:  # quem já está no site fica onde está, para não perder o histórico do aluno
     for q in brutas[p["id"]]:
         if q["numero"] in antigas[p["id"]]: vistos.setdefault(chave(q), (p["id"], q["numero"]))
@@ -145,21 +241,29 @@ for p in externas:
         distinta = any("Não unir" in x for x in q["pendencias"])
         if not distinta and n not in antigas[pid] and vistos.setdefault(k, (pid, n)) != (pid, n): fora["repetida em outro caderno"] += 1; continue
         letras = sorted(q["alternativas"])
+        if not q["enunciado"] or ((pid, n) not in ALTERNATIVAS_EM_IMAGEM and not all(q["alternativas"].values())): fora["texto incompleto"] += 1; print("  incompleta", pid, n); continue
         assert letras == list("ABCDEF"[:len(letras)]) and q["gabarito"] in letras, (pid, n)
-        alts = [limpo(RODAPE.sub("", q["alternativas"][l])) or "Imagem " + l for l in letras]
+        alts = [limpo(RODAPE.sub("", q["alternativas"][l] or "")) or "Imagem " + l for l in letras]
+        alts = [re.sub(r"(?:\s+(?:quest[ãa]o|- PEDIATRIA -))+$", "", a) for a in alts]  # começo da questão seguinte
         item = {"numero": n, "enunciado": limpo(q["enunciado"]), "alternativas": alts, "gabarito": q["gabarito"], "pagina": q["pagina"]}
         if (pid, n) in TROCAS:
             assert TROCAS[pid, n][0] in item["enunciado"]; item["enunciado"] = item["enunciado"].replace(*TROCAS[pid, n])
+        item["enunciado"] = ENUNCIADOS.get(f"{pid}:{n}", item["enunciado"])
+        for letra, certo in ALTERNATIVAS.get(f"{pid}:{n}", {}).items(): alts[letras.index(letra)] = certo
         item["enunciado"] = TABELA_VAZIA.sub("", item["enunciado"])
         contexto = norma(q["enunciado"])[:90]
+        # Depois da última questão costumam vir logotipos e a folha de rascunho.
+        if q is lista[-1] and SO and n in dono and not CITA.search(q["enunciado"]) and not APONTA.search(q["enunciado"]): del dono[n]
         if (pid, n) in FIXAS:
             if FIXAS[pid, n]:
-                nome = f"{pid}-{n:03d}.png"; monta(doc, *FIXAS[pid, n], SAIDA / "figuras" / nome); item["imagem"] = "figuras/" + nome
+                nome = f"{pid}-{n:03d}.png"; f = FIXAS[pid, n]; (recorta(doc, [(a - 1, *b) for a, *b in f], SAIDA / "figuras" / nome) if isinstance(f, list) else monta(doc, *f, SAIDA / "figuras" / nome)); item["imagem"] = "figuras/" + nome
             ultimo = {}
         elif n in dono:
             nome = f"{pid}-{n:03d}.png"; recorta(doc, dono[n], SAIDA / "figuras" / nome); item["imagem"] = "figuras/" + nome; ultimo = {"c": contexto, "f": item["imagem"]}
         elif ultimo.get("c") == contexto: item["imagem"] = ultimo["f"]
-        elif CITA.search(q["enunciado"]): semFigura.append(f"{pid}:{n} p{q['pagina']} {CITA.search(q['enunciado']).group(0)} | {item['enunciado'][-110:]}")
+        elif CITA.search(q["enunciado"]):
+            if SO and APONTA.search(q["enunciado"]) and n not in antigas[pid] and (pid, n) not in SEM_FIGURA_MESMO: fora["figura a conferir"] += 1; semFigura.append(f"{pid}:{n} p{q['pagina']} SEGURA | {item['enunciado'][-300:]!r}"); continue
+            semFigura.append(f"{pid}:{n} p{q['pagina']} {CITA.search(q['enunciado']).group(0)} | {item['enunciado'][-110:]}")
         sai.append(item)
         tema, sub = TEMAS.get(f"{pid}:{n}", ("Sem classificação", "Sem subtema"))
         temas[f"{pid}:{n}"] = {"area": "Pediatria", "tema": tema, "subtema": sub}
@@ -168,11 +272,13 @@ for p in externas:
     (SAIDA / (pid + ".json")).write_text(json.dumps(sai, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="")
     reg = next((c for c in catalogo if c["id"] == pid), None)
     if not reg: reg = {**p, "tipo": "externa", "total": 0, "corrigidas": 0, "fonte": lista[0]["fonte"]}; catalogo.append(reg)
+    if not sai: catalogo.remove(reg); (SAIDA / (pid + ".json")).unlink(); print("vazia", pid); continue
+    if (novo := next((x for x in NOVAS if x["id"] == pid), None)): reg["nome"] = novo["nome"]
     reg["total"] = reg["corrigidas"] = len(sai); total += len(sai)
     print(pid, len(sai), "figuras", sum("imagem" in q for q in sai))
 for nome, dado in (("catalogo", catalogo), ("temas", temas)):
     (SAIDA / (nome + ".json")).write_text(json.dumps(dado, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="")
-print("total", total, dict(fora)); print("citam figura e ficaram sem:", len(semFigura)); print("\n".join(semFigura))
+print("total", total, dict(fora)); semFigura = [x for x in semFigura if "SEGURA" in x]; print("apontam figura e ficaram sem:", len(semFigura)); print("\n".join(semFigura))
 
 # Paleta de 256 cores e largura de até 800: a figura continua legível e pesa bem menos no celular.
 from concurrent.futures import ThreadPoolExecutor
