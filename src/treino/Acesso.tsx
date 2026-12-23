@@ -22,7 +22,7 @@ const mensagens:Record<string,string>={
   over_request_rate_limit:"Muitas tentativas. Aguarde alguns minutos e tente de novo."
 };
 
-export function Acesso({cliente,google,inicial="entrar"}:{cliente:SupabaseClient;google:boolean;inicial?:"entrar"|"criar"}){
+export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:SupabaseClient;google:boolean;tentarGoogle?:()=>void;inicial?:"entrar"|"criar"}){
   const id=useId();
   const [visitante]=useState(treinoVisitante);
   const [modo,mudar]=useState<Modo>(inicial);
@@ -92,6 +92,10 @@ export function Acesso({cliente,google,inicial="entrar"}:{cliente:SupabaseClient
       {(["entrar","criar"] as Modo[]).map(m=><button key={m} type="button" disabled={ocupado}
         aria-pressed={modo===m} onClick={()=>trocar(m)}>{modos[m]}</button>)}
     </div>
+    {tentarGoogle&&<div>
+      <p role="status">Não foi possível verificar o acesso pelo Google. Você ainda pode entrar com e-mail e senha.</p>
+      <button type="button" className="botao" disabled={ocupado} onClick={tentarGoogle}>Verificar Google novamente</button>
+    </div>}
     {google&&<button className="botao pa-google" type="button" disabled={ocupado} onClick={()=>void enviar(true)}>Continuar com Google</button>}
     {google&&!link&&<p className="pa-ou">ou use seu e-mail</p>}
     {link&&<p>Entre sem senha com o e-mail da sua conta. Abra o link neste mesmo navegador.</p>}
