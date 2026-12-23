@@ -14,6 +14,10 @@ for arq in sorted(a for l in lotes for a in l.glob("*.json")):
     if pid in noar or pid in FORA: continue
     try: qs = json.loads(arq.read_text(encoding="utf-8"))
     except ValueError: print("ainda sendo escrita:", pid); continue
+    if any(not q["pagina"] for q in qs): print("sem página, descartadas:", pid, [q["numero"] for q in qs if not q["pagina"]]); qs = [q for q in qs if q["pagina"]]
+    for q in qs:  # item de Certo ou Errado: C e E do gabarito viram as duas alternativas do site
+        if not q["alternativas"]: q["alternativas"] = {"A": None, "B": None}  # sem alternativas no arquivo: fica de fora como incompleta
+        if set(q["alternativas"] or {}) == {"C", "E"}: q["alternativas"] = {"A": "Certo", "B": "Errado"}; q["gabarito"] = {"C": "A", "E": "B"}.get(q["gabarito"])
     erros = []
     if not (cadernos / pid / "original.pdf").exists(): erros.append("sem caderno")
     if len({q["numero"] for q in qs}) != len(qs): erros.append("número repetido")
@@ -42,7 +46,7 @@ for arq in sorted(a for l in lotes for a in l.glob("*.json")):
     if "-ii-" in pid: nome = re.sub(r" (\d{4})$", r", 2ª edição \1", re.sub(r" ii (?=\d{4}$)", " ", nome))
     nome = NOMES.get(pid, nome)
     print(pid, "|", nome, "|", len(qs), "sem gabarito", dom.get(None, 0), "preliminar", sum(bool(x.get("gabarito_preliminar")) for x in qs))
-    shutil.copy(arq, origem / arq.name); prontos.append(pid)
+    (origem / arq.name).write_text(json.dumps(qs, ensure_ascii=False, indent=1), encoding="utf-8"); prontos.append(pid)
     novas = [n for n in novas if n["id"] != pid]; novas.append({"id": pid, "nome": nome, "ano": ano})
 reg.write_text("[\n" + ",\n".join(json.dumps(n, ensure_ascii=False) for n in novas) + "\n]\n", encoding="utf-8", newline="")
 Path("../.fila/lote.txt").write_text(" ".join(prontos))
