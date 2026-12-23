@@ -21,6 +21,13 @@ TORAX = [(31, (327, 291, 545, 522), "Tórax esquerdo"), (31, (325, 533, 546, 778
 ABDOME = [(33, (61, 71, 272, 222), ""), (33, (62, 227, 271, 375), ""), (33, (63, 381, 270, 544), ""), (33, (61, 550, 272, 700), "")]
 CARTEIRA = (9, [(45, 298, 548, 528)], "")
 FIXAS = {
+    ("fuvest-2023-acesso-direto", 115): (42, [(152, 249, 458, 479)], ""),
+    ("fuvest-2023-acesso-direto", 12): (7, [(50, 435, 291, 616)], ""),
+    ("fuvest-2023-acesso-direto", 83): [(26, fitz.Rect(78, 210, 355, 325), "A"), (26, fitz.Rect(78, 336, 355, 454), "B"), (26, fitz.Rect(78, 464, 355, 583), "C"), (26, fitz.Rect(78, 593, 355, 710), "D")],
+    ("fuvest-2023-acesso-direto", 97): (30, [(347, 399, 452, 496), (347, 507, 452, 581), (347, 591, 458, 685), (347, 696, 459, 788)], "ABCD"),
+    ("fuvest-2023-acesso-direto", 113): [(39, fitz.Rect(92, 428, 410, 644), "A"), (40, fitz.Rect(91, 55, 388, 257), "B"), (40, fitz.Rect(91, 276, 400, 494), "C"), (40, fitz.Rect(91, 506, 416, 750), "D")],
+    ("fuvest-2023-acesso-direto", 114): (41, [(78, 240, 243, 434), (79, 444, 241, 629), (276, 240, 444, 433), (277, 444, 443, 623)], "ABCD"),
+    ("fuvest-2023-acesso-direto", 116): [(42, fitz.Rect(152, 249, 458, 479), "Radiografia"), (43, fitz.Rect(78, 96, 430, 250), "A"), (43, fitz.Rect(78, 262, 430, 414), "B"), (43, fitz.Rect(78, 424, 430, 584), "C"), (43, fitz.Rect(78, 590, 430, 754), "D")],
     ("uepa-2021-acesso-direto", 63): None,
     ("uepa-2022-acesso-direto", 23): None,
     ("fuvest-2025-acesso-direto", 73): None,
@@ -86,7 +93,7 @@ RODAPE = re.compile(r"\s*GRUPO \d+ [-–/] [A-ZÀ-Ú0-9 ]+[-–]?\s*$")
 TABELA_VAZIA = re.compile(r" Idade Ao nascer Meses Anos 2 3 4.*?Palivizumabe")
 TEMAS = json.loads(Path("scripts/bancas/temas.json").read_text(encoding="utf-8"))
 
-ALTERNATIVAS_EM_IMAGEM = {("fuvest-2025-acesso-direto", n) for n in (104, 114, 117, 119)} | {("fuvest-2026-acesso-direto", n) for n in (49, 54, 66, 69, 70, 72)} | {(FUV, 51), (FUV, 89), (F26, 59)}
+ALTERNATIVAS_EM_IMAGEM = {("fuvest-2023-acesso-direto", n) for n in (83, 97, 113, 114)} | {("fuvest-2025-acesso-direto", n) for n in (104, 114, 117, 119)} | {("fuvest-2026-acesso-direto", n) for n in (49, 54, 66, 69, 70, 72)} | {(FUV, 51), (FUV, 89), (F26, 59)}
 CITA = re.compile(r"\b(figuras?|imagem|imagens|gráficos?|curvas?|tabelas?|quadro abaixo|quadro a seguir|traçado|fotografia|foto|heredograma)\b|radiografias?[^.]{0,40}(a seguir|abaixo)|(a seguir|abaixo)[^.]{0,20}radiografia|observe", re.I)
 FIG = r"(?:figura|imag(?:em|ens)|gráfico|tabela|quadro|traçado|foto(?:grafia)?|radiografia|raio-?x|tomografia|ressonância|ultrassonografia|eletrocardiograma|ecg|eeg|heredograma|heredrograma|lâmina|curva|esquema|fluxograma|mapa)s?"
 # Só quando o texto manda olhar para algo que deveria estar na página.
