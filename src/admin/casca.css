@@ -198,8 +198,7 @@ a.pn-mais{font-weight:600;text-decoration:none}
 .pn-colunas>.parcial>span>i{opacity:.62}
 .pn-colunas>.ativa>span{background-color:var(--ped-marca-veu)}
 .pn-colunas>.ativa>span>i{opacity:1}
-.pn-colunas small{position:relative;display:block;height:20px;color:var(--ped-texto-2);font-size:11.5px;line-height:20px;white-space:nowrap;direction:rtl}
-.pn-colunas>div:first-child small{direction:ltr}
+.pn-colunas small{display:flex;justify-content:center;height:20px;color:var(--ped-texto-2);font-size:11.5px;line-height:20px;white-space:nowrap}
 .pn-dados{margin-top:6px;font-size:13px}
 .pn-dados summary{width:max-content;padding:8px 0;color:var(--ped-marca-forte);font-weight:600;cursor:pointer}
 .pn-dados>div{max-height:260px;overflow:auto}
@@ -255,6 +254,8 @@ dialog.pn-paleta{width:min(560px,calc(100vw - 24px));max-height:min(520px,80dvh)
   .pn-dados summary{padding:12px 0}
   .pn .pa-lista a:not(.botao){display:inline-flex;align-items:center;min-height:44px}
   .pn .ped-admin summary{min-height:44px;padding-block:11px}
+  .pn .ped-admin button,.pn .ped-admin .eq-form button,.pn .ped-admin .eq-historico button{min-height:44px;min-width:44px}
+  .pn .ped-admin :is(div,section)>a:not(.botao){display:inline-flex;align-items:center;min-height:44px}
 }
 @media(max-width:899px){
   .pn-casca{display:block}

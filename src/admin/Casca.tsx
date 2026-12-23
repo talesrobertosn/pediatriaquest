@@ -61,7 +61,7 @@ function Moldura({rota,dados,versao,situacao,atualizar}:{rota:string[];dados:Ind
   const unica=irmas.length===1;
   return <div className="pn pn-casca">
     <aside className="pn-lateral">
-      <a className="pn-marca" href="#/admin"><img src={gigi} alt="" width="36" height="36"/><span><b>Ped Questões</b><small>Administração</small></span></a>
+      <a className="pn-marca" href="#/admin"><img src={gigi} alt="" width="36" height="36" loading="lazy" decoding="async"/><span><b>Ped Questões</b><small>Administração</small></span></a>
       <button type="button" className="pn-gatilho" onClick={()=>buscar(true)} aria-keyshortcuts="Control+k Meta+k"><Search size={16} aria-hidden="true"/><span>Buscar</span><kbd>Ctrl K</kbd></button>
       <nav aria-label="Áreas do painel">{grupos.map(g=><div key={g.nome} role="group" aria-label={g.nome}><small aria-hidden="true">{g.nome}</small>{g.areas.map(a=>{
         const Icone=icones[a.id],dela=partesDe(a.id),aberta=a===area;

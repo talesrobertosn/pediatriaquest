@@ -16,7 +16,7 @@ export function Financeiro({parte}:{parte:Parte}){
   return <>
     <Cabeca parte={parte}/>
     <ComFonte fonte="cobrancas" promessa={promessaCobrancas}>{lista=><Recebido lista={lista}/>}</ComFonte>
-    <ComFonte fonte="assinantes" promessa={{...promessaAssinantes,oque:"Valor dos planos ativos",itens:["Quanto os planos ativos valem por mês","A parte de cada plano","O que vence nos próximos 30 dias"]}}>{lista=>{
+    <ComFonte fonte="assinantes" curto promessa={{...promessaAssinantes,oque:"Valor dos planos ativos",itens:["Quanto os planos ativos valem por mês","A parte de cada plano","O que vence nos próximos 30 dias"]}}>{lista=>{
       const r=resumoAssinantes(lista);
       return <div className="pn-duas">
         <Quadro titulo="Quanto os planos valem por mês" descricao={"Total: "+reais(r.mensal)+". Cada plano dividido pelos seus meses, pelo valor que a pessoa pagou."}>
