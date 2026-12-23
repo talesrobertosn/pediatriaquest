@@ -37,13 +37,34 @@ function conferir(t:Tentativa){
 
 class Divergencia extends Error {}
 
+// O identificador já comparou a questão e a data. Evita serializar o histórico a cada envio.
+function mesmaResposta(a:Tentativa,b:Tentativa){
+  return a.resposta===b.resposta&&a.certa===b.certa&&a.modo===b.modo&&
+    a.segundos===b.segundos&&a.confianca===b.confianca;
+}
+
+// Um mesmo id e instante podem identificar versões incompatíveis após importar uma cópia.
+// Só a interseção exata pode receber um recibo, sem gravar respostas no recibo.
+export function confirmarCoincidentes(usuario:string,conta:Tentativa[],local:Tentativa[]){
+  const versoes=new Map<string,Tentativa|null>();
+  for(const item of conta){
+    const id=identificador(item),anterior=versoes.get(id);
+    versoes.set(id,anterior===undefined||(anterior&&mesmaResposta(anterior,item))?item:null);
+  }
+  for(const item of local){
+    const id=identificador(item),remota=versoes.get(id);
+    if(remota&&!mesmaResposta(remota,item))versoes.delete(id);
+  }
+  confirmarHistorico(usuario,local.filter(t=>versoes.get(identificador(t))));
+}
+
 export function unirHistorico(conta:Tentativa[],local:Tentativa[]){
   const unicas=new Map<string,Tentativa>();
   for(const item of [...conta,...local]){
     const t=conferir(item);
     const chave=identificador(t);
     const anterior=unicas.get(chave);
-    if(anterior && JSON.stringify(anterior)!==JSON.stringify(t))throw new Divergencia("Respostas divergentes");
+    if(anterior && !mesmaResposta(anterior,t))throw new Divergencia("Respostas divergentes");
     unicas.set(chave,t);
   }
   return [...unicas.values()].sort((a,b)=>a.data-b.data || a.id.localeCompare(b.id));
@@ -66,7 +87,13 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
     if(remoto.aplicativo!=="Ped Questões" || remoto.versao!==1 || !Array.isArray(remoto.historico))
       throw Error("Versão incompatível");
     const local=lerDados();
-    const historico=unirHistorico(remoto.historico,local.historico);
+    let historico:Tentativa[];
+    try{
+      historico=unirHistorico(remoto.historico,local.historico);
+    }catch(erro){
+      if(erro instanceof Divergencia)confirmarCoincidentes(usuario,remoto.historico,local.historico);
+      throw erro;
+    }
     if(!mesmaSequencia(local.historico,historico)){
       if(!gravar(chave,{...local,historico}))throw Error("Sem espaço");
       window.dispatchEvent(new StorageEvent("storage",{key:chave}));
@@ -86,7 +113,7 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
     if(sinal.aborted)throw Error("Confirmação pendente");
     if(retorno.error && retorno.error.code!=="23505")throw retorno.error;
     if(retorno.data?.versao===valores.versao){
-      if(ativa() && chaveDados===chave)confirmarHistorico(usuario,historico);
+      if(ativa() && chaveDados===chave)confirmarCoincidentes(usuario,historico,lerDados().historico);
       return;
     }
   }
