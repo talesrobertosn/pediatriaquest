@@ -3,10 +3,10 @@
   "numero": 1,
   "enunciado": "Menino de 3 anos, não vacinado, está no quinto dia de manchas pelo corpo que começaram atrás das orelhas, precedidas de tosse intensa e olhos vermelhos. A mãe conta que a temperatura segue em 39,5 °C desde então, sem nenhum dia de melhora, e agora ele chora ao tocar o ouvido. Qual é a leitura correta?",
   "alternativas": [
-   "Evolução habitual, pois a febre do sarampo costuma durar até o fim da descamação.",
-   "Reação à vacina, que costuma repetir o quadro da doença.",
+   "Evolução habitual, pois no sarampo a febre acompanha as manchas até a pele se recuperar.",
+   "Pneumonite causada pelo próprio vírus, já que a tosse intensa persiste no quinto dia.",
    "Complicação bacteriana provável, já que a febre deveria estar cedendo nesta fase.",
-   "Diagnóstico errado, porque o sarampo não provoca febre depois que as manchas surgem."
+   "Outro diagnóstico, porque no sarampo a febre cai assim que as manchas aparecem."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -48,7 +48,7 @@
    "Panencefalite esclerosante na própria criança anos depois.",
    "Dano ao feto, caso a gestante seja suscetível.",
    "Aneurisma de coronárias na criança.",
-   "Crise aplástica nos colegas saudáveis."
+   "Crise aplástica nos colegas com doença falciforme."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -57,12 +57,12 @@
  },
  {
   "numero": 5,
-  "enunciado": "Menina de 8 anos chega com um lado do rosto parado desde a véspera, incluindo a testa. A família conta que há cerca de um mês ela voltou de um acampamento na mata com picadas de carrapato e que depois teve mancha vermelha na coxa, febre e dor no corpo. Qual é a melhor leitura do quadro?",
+  "enunciado": "Menina de 8 anos chega com um lado do rosto parado desde a véspera, incluindo a testa. A família conta que há cerca de um mês ela voltou de um acampamento na mata com picadas de carrapato. Dias depois surgiu na coxa uma mancha vermelha que foi crescendo, com febre e dor no corpo. Não há vesículas na orelha nem fraqueza nos membros. Qual é a melhor leitura do quadro?",
   "alternativas": [
    "Paralisia central, porque o acometimento da testa indica lesão no cérebro.",
    "Paralisia periférica que pede investigação de causa infecciosa, como a doença de LYME.",
-   "Paralisia de BELL, que pode ser firmada sem considerar a história recente.",
-   "Fraqueza de origem psicológica, pois o quadro veio depois de uma viagem."
+   "Paralisia de BELL, a causa mais comum, sem necessidade de valorizar a história recente.",
+   "Síndrome de RAMSAY-HUNT, por reativação do vírus varicela-zóster no nervo facial."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -88,7 +88,7 @@
   "enunciado": "Bebê de 10 meses começou a tomar amoxicilina no segundo dia de uma febre alta sem foco. No quarto dia a febre desapareceu e surgiram pápulas róseas no tronco, que se estendem para o rosto. Está ativo e mamando bem. Qual é a hipótese mais provável?",
   "alternativas": [
    "Exantema súbito.",
-   "Mononucleose infecciosa.",
+   "Exantema tardio pela amoxicilina.",
    "Sarampo.",
    "Escarlatina."
   ],
@@ -134,7 +134,7 @@
    "Síndrome de malformações esqueléticas múltiplas.",
    "Catarata e cardiopatia pela ação teratogênica do vírus.",
    "Anemia grave com hidropsia.",
-   "Varicela fetal com cicatrizes na pele."
+   "Microcefalia com calcificações cerebrais."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -144,12 +144,12 @@
  },
  {
   "numero": 11,
-  "enunciado": "Menino de 7 anos tem febre, dor de garganta e pele áspera, com teste rápido para estreptococo do grupo A positivo. Não tem alergia, aceita remédio e a família é cuidadosa com horários. Qual é o tratamento de primeira escolha segundo o Tratado da SBP?",
+  "enunciado": "Menino de 7 anos tem febre e dor de garganta há dois dias. A pele do tronco ficou vermelha e áspera, mais marcada nas dobras, e o teste rápido para estreptococo do grupo A é positivo. Não tem alergias, engole bem, e a família cumpre horários e pede para evitar injeção. Qual é a prescrição mais adequada?",
   "alternativas": [
    "Amoxicilina por via oral durante dez dias.",
    "Sulfametoxazol com trimetoprima por dez dias.",
    "Azitromicina por cinco dias.",
-   "Apenas antitérmico, pois a doença cede sozinha."
+   "Amoxicilina por via oral até 48 horas depois do fim da febre."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -164,7 +164,7 @@
    "Depois dos dez dias completos de antibiótico.",
    "Quando estiver sem febre e com pelo menos 12 horas de antibiótico.",
    "Só quando terminar a descamação da pele.",
-   "Assim que tomar a primeira dose, mesmo com febre."
+   "Assim que a febre passar, mesmo que não tome o antibiótico."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -173,12 +173,12 @@
  },
  {
   "numero": 13,
-  "enunciado": "Pré-escolar de 2 anos está com febre há seis dias, muito irritado. Há conjuntivite nos dois olhos sem secreção, lábios rachados, mãos e pés inchados, um linfonodo cervical de 2 cm e exantema difuso. Recebeu antibiótico há quatro dias sem melhora. Qual é a conduta?",
+  "enunciado": "Pré-escolar de 2 anos está com febre alta há seis dias e muito irritado. O exantema difuso surgiu no segundo dia, antes da amoxicilina, que ele toma há quatro dias sem melhora. Tem conjuntivas vermelhas dos dois lados sem secreção, lábios rachados, dorso das mãos e dos pés inchado e um linfonodo cervical de 2 cm. Qual é a conduta?",
   "alternativas": [
    "Trocar o antibiótico por penicilina benzatina e reavaliar em 48 horas.",
-   "Observar em casa, pois é virose em resolução.",
-   "Iniciar aciclovir venoso.",
-   "Internar, fazer ecocardiograma e dar imunoglobulina venosa."
+   "Suspender a amoxicilina, dar anti-histamínico e observar em casa.",
+   "Fazer ecocardiograma e só dar imunoglobulina se houver aneurisma de coronária.",
+   "Internar, dar imunoglobulina venosa com ácido acetilsalicílico e fazer ecocardiograma."
   ],
   "gabarito": "D",
   "baseadaEm": [
@@ -220,7 +220,7 @@
    "Meningite bacteriana.",
    "Síndrome de REYE.",
    "Ataxia cerebelar pós-infecciosa.",
-   "Púrpura fulminante."
+   "Encefalite cerebral difusa pela varicela."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -260,7 +260,7 @@
  },
  {
   "numero": 19,
-  "enunciado": "Na creche, um menino de 3 anos, sadio, nunca vacinado e sem história de catapora, teve contato há dois dias com um colega com varicela. Qual é a melhor medida?",
+  "enunciado": "Um menino de 3 anos, sadio, nunca recebeu vacina contra varicela nem teve a doença. Há dois dias brincou a tarde toda, na creche, com um colega que hoje está cheio de vesículas. Ele não tem sintomas nem contraindicação a vacinas. Qual é a melhor medida?",
   "alternativas": [
    "Imunoglobulina específica antivaricela.",
    "Vacina contra varicela.",
@@ -275,7 +275,7 @@
  },
  {
   "numero": 20,
-  "enunciado": "Na UTI neonatal, um profissional com varicela teve contato próximo com um prematuro nascido com 26 semanas. A mãe do bebê teve catapora na infância. O que fazer pelo bebê?",
+  "enunciado": "Na UTI neonatal, um prematuro nascido com 26 semanas, hoje com 10 dias de vida, foi cuidado ontem por um profissional que amanheceu com varicela. O bebê está estável e sem lesões. A mãe teve catapora na infância. O que fazer pelo bebê?",
   "alternativas": [
    "Nada, porque a mãe é imune e isso protege o filho.",
    "Vacina contra varicela nas primeiras 72 horas.",
