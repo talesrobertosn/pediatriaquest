@@ -5,6 +5,7 @@ import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
 import type {Questao} from "../treino/tipos";
 import {AteAProva,Cabeca,CartaoCronograma,Estante,QuadroTurma} from "./Comuns";
+import {milQuestoes} from "../totalQuestoes";
 import {usarCatalogo,numerosDoAcervo} from "./dados";
 
 const passos=[
@@ -23,6 +24,7 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
       <section className="ini-nivel ini-acervo" aria-label="O que há no acervo">
         <p className="ini-rotulo">No acervo</p>
         <dl className="ini-acervo__numeros" aria-busy={!n}>
+          <div><dt>questões, com os simulados</dt><dd>+{milQuestoes} mil</dd></div>
           <div><dt>edições do TEP{n?", de "+n.de+" a "+n.ate:""}</dt><dd>{n?n.edicoesTep:"…"}</dd></div>
           <div><dt>calculadoras em teste</dt><dd>{ferramentas.length}</dd></div>
         </dl>

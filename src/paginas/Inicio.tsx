@@ -1,5 +1,6 @@
 import {FaixaNovidades} from "../inicio/FaixaNovidades";
 import {Hub} from "../inicio/Hub";
+import {maisDeQuestoes} from "../totalQuestoes";
 import {ProvasPorObjetivo} from "../inicio/ProvasPorObjetivo";
 import {Chamada} from "../treino/nacional/Chamada";
 import {usarContaAtiva} from "../componentes/AcessoConta";
@@ -47,9 +48,9 @@ export function Inicio(){
     return <div className="ini ini--vitrine">
       <section className="heroi ini-heroi" aria-labelledby="ini-titulo">
         <div className="boas-vindas">
-          <span className="data-dia">TEP, residência, Revalida e concursos</span>
+          <span className="data-dia">TEP, R4, Revalida e concursos</span>
           <h1 id="ini-titulo">Pediatria para a prova <em>e o plantão.</em></h1>
-          <p className="lide">Questões oficiais do TEP, das residências R4 e R1, do Revalida e dos concursos para pediatra, com revisão no dia certo e um cronograma até a prova.</p>
+          <p className="lide"><strong>{maisDeQuestoes[0].toUpperCase()+maisDeQuestoes.slice(1)}</strong> do TEP, das residências R4 e R1, do Revalida, de concursos para pediatra e de simulados, com revisão no dia certo e um cronograma até a prova.</p>
           <div className="acoes">
             <a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={19} aria-hidden="true"/></a>
             <a className="botao" href="#/temas">Temas que mais caem</a>
