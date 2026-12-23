@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Activity, ArrowLeft, Images, Printer } from "lucide-react";
 import { capa, Fotos, fotoDe, Miniatura } from "./Fotos";
-import { Citacao, Corpo, Cursor, Evolucao, Faixas } from "./Evolucao";
+import { Caminho, Citacao, Cursor, Evolucao, Faixas } from "./Evolucao";
 import { campos, encontrar, gravidades, limites, normal, type Banco, type Ficha, type Nota } from "./modelo";
 export type Links = { ficha: (id: string) => string; comparar: (ids: string[]) => string };
 export function Texto({ n }: { n?: Nota | null }) {
@@ -359,7 +359,7 @@ export function Comparar({
           (d) =>
             d.corpo && (
               <>
-                <Corpo {...{ d, dia }} />
+                <Caminho {...{ d, dia }} />
                 {d.corpo.leitura}
                 <Citacao f={d.corpo.fonte} />
               </>

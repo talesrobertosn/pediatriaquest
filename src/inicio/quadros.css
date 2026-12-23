@@ -1,0 +1,130 @@
+/* Os quadros do Início: cada ferramenta com a sua cena e um pedaço dela funcionando. */
+.qd-parede>h2{margin:0 0 14px;font-size:clamp(24px,3vw,32px)}
+.qd-grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.qd{--creme:#fff8ee;--tinta:#3b2a3a;position:relative;isolation:isolate;overflow:hidden;grid-column:span 6;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:center;min-height:330px;padding:clamp(18px,2vw,28px);border-radius:24px;background:#241a29;color:#fff;box-shadow:var(--sombra-2)}
+.qd *{min-width:0}
+.qd:is([data-quadro=exantemas],[data-quadro=investiga]){grid-column:1/-1;min-height:400px}
+.qd:is([data-quadro=vacinas],[data-quadro=temas]){grid-column:span 7}
+.qd:is([data-quadro=atlas],[data-quadro=flashcards]){grid-column:span 5}
+.qd-cena{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.qd::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1b1120f2 0%,#1b1120d9 30%,#1b112040 58%,#1b112000 80%)}
+.qd-texto{display:flex;flex-direction:column;align-items:flex-start;align-self:stretch;gap:9px}
+.qd h3{margin:0;font:700 clamp(23px,2.1vw,31px)/1.1 var(--fonte-titulo);text-wrap:balance}
+.qd h3 a{color:#fff;text-decoration:none}
+.qd p{margin:0;font-size:15px;line-height:1.45;color:#f6ecdf}
+.qd-selo{padding:2px 10px;border-radius:99px;background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)!important;font-weight:700;font-size:12.5px!important}
+.qd-ir{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:11px 17px;border-radius:99px;background:#ffd24d;color:#372331;font:700 14.5px/1.2 var(--fonte-texto);text-decoration:none}
+.qd-ir:is(:hover,:focus-visible){background:#ffe6a1;color:#372331}
+.qd :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.qd button{font:600 14px/1.25 var(--fonte-texto);cursor:pointer}
+.qd-opcoes{display:grid;gap:6px;margin:9px 0}
+.qd .qd-opcoes button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px;padding:6px 13px;border:1px solid #d9c8b4;border-radius:10px;background:#fff;color:var(--tinta);text-align:left}
+.qd .qd-opcoes button:hover:enabled{border-color:#14776b;color:#14776b}
+.qd .qd-opcoes [data-certa=true]{background:#dcf4ef;border-color:#14776b;color:#0d5d53}
+.qd .qd-opcoes [data-errada=true]{border-color:#b0434f;color:#9a2f3c}
+
+/* A foto na moldura e a pergunta ao lado. */
+.qd-mancha{display:grid;grid-template-columns:minmax(0,350px) minmax(0,260px);gap:16px;align-items:center}
+.qd-mancha figure{margin:0;padding:9px;background:#8a5a37;border-radius:6px;box-shadow:0 12px 26px #0008,inset 0 0 0 2px #5d3a24}
+.qd-mancha img{display:block;width:100%;height:100%;height:330px;min-height:0;max-height:none;object-fit:cover;border:7px solid var(--creme);border-radius:2px;background:var(--creme)}
+.qd-mancha>div{padding:14px;border-radius:14px;background:var(--creme);color:var(--tinta);box-shadow:0 10px 24px #0006}
+.qd-mancha strong{font:700 16.5px/1.25 var(--fonte-titulo)}
+.qd-vivo p{color:#6b5a68;font-size:13px}
+.qd-vivo p a{color:#0d5d53;font-weight:700}
+.qd .qd-vivo p button,.qd .qd-mais{border:0;background:none;color:#0d5d53;text-decoration:underline;padding:6px 4px}
+
+/* A caderneta. */
+.qd-caderneta{padding:14px 16px;border-radius:14px;background:var(--creme);color:var(--tinta);box-shadow:0 10px 24px #0006;border-top:9px solid #14776b}
+.qd-caderneta label{display:flex;flex-wrap:wrap;justify-content:space-between;font:600 13.5px var(--fonte-texto)}
+.qd-caderneta output{font:700 19px var(--fonte-titulo);color:#0d5d53}
+.qd-caderneta input{width:100%;height:36px;accent-color:#14776b;cursor:pointer}
+.qd-caderneta ul{list-style:none;margin:0;padding:0;min-height:168px;font-size:13.5px}
+.qd-caderneta li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed #d9c8b4}
+.qd-caderneta span{color:#6b5a68}
+
+/* As fichas do caso, viradas uma a uma. */
+.qd-caso ol{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0}
+.qd-caso{align-self:start;padding:30px 4px 0 9%}
+.qd-caso li{position:relative;padding:14px 14px 9px;border-radius:3px;background:var(--creme);color:var(--tinta);box-shadow:0 5px 10px #0005;font:600 13.5px/1.3 var(--fonte-texto)}
+.qd-caso li::before{content:"";position:absolute;top:3px;left:50%;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#b8433a;box-shadow:0 1px 2px #0007}
+.qd-caso li:nth-child(odd){rotate:-1.4deg}
+.qd-caso li:nth-child(3n){rotate:1.6deg}
+.qd-caso li[data-virada=false]{min-width:58px;text-align:center;background:#ecd9bb;color:#5d3a24}
+.qd-caso .qd-opcoes{margin-top:18px;max-width:420px}
+.qd-caso>p{margin-top:18px;padding:12px 16px;border-radius:4px;background:var(--creme);color:var(--tinta);font-size:15.5px;box-shadow:0 5px 10px #0005}
+.qd .qd-caso .qd-mais{background:var(--creme);padding:9px 14px;border-radius:99px;text-decoration:none}
+
+.qd[data-quadro=exantemas]{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
+.qd[data-quadro=investiga]{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
+.qd[data-quadro=temas]{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+.qd[data-quadro=temas] .qd-cena{transform:scale(1.22);transform-origin:100% 0}
+.qd[data-quadro=vacinas]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.qd[data-quadro=investiga]::after{background:linear-gradient(90deg,#1b1120f2 0%,#1b1120cc 24%,#1b112000 38%)}
+.qd-osso{position:absolute;right:9%;top:14px;height:calc(100% + 150px);width:auto;filter:drop-shadow(0 10px 18px #000a)}
+.qd[data-quadro=atlas]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+/* O cartão que vira. */
+.qd-carta{display:grid;justify-items:center;gap:4px;perspective:1100px}
+.qd-carta>button:first-child{position:relative;width:min(100%,300px);height:210px;padding:0;border:0;background:none;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.qd-carta>button[data-virada=true]{transform:rotateY(180deg)}
+.qd-carta>button>span{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:20px;border-radius:16px;background:var(--creme);color:var(--tinta);border:2px solid #d9b98c;box-shadow:0 12px 26px #0007;backface-visibility:hidden;font:700 18px/1.3 var(--fonte-titulo);text-align:center}
+.qd-carta>button>span:last-child{transform:rotateY(180deg);background:#dcf4ef;border-color:#14776b}
+.qd-carta small{font:500 12.5px var(--fonte-texto);color:#6b5a68}
+.qd .qd-carta .qd-mais{display:inline-flex;align-items:center;gap:6px;color:#fff;min-height:40px}
+
+/* A lista no quadro-negro. */
+.qd:is([data-quadro=temas],[data-quadro=investiga]) .qd-vivo{align-self:start}
+.qd-lousa{list-style:none;margin:0;padding:2px 18px}
+@media(min-width:601px){.qd-lousa{text-shadow:0 1px 2px #0008}}
+.qd-lousa li{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;font:600 16px/1.25 var(--fonte-titulo);color:#fdf6e6}
+.qd-lousa li+li{border-top:1px dashed #ffffff33}
+.qd-lousa b{color:#ffd24d}
+.qd-lousa small{font:500 12.5px var(--fonte-texto);color:#cfe0d9}
+
+.qd-contas{list-style:none;margin:0;padding:0;display:grid;gap:7px;justify-content:end}
+.qd-contas a{display:block;padding:10px 16px;border-radius:10px;background:var(--creme);color:var(--tinta);font:700 15px var(--fonte-titulo);text-decoration:none;box-shadow:0 5px 14px #0006}
+.qd-contas a:hover{background:#ffe6a1}
+.qd:is([data-quadro=calculadoras],[data-quadro=conquistas]){min-height:250px}
+
+@media(max-width:1080px){.qd.qd{grid-column:1/-1}}
+@media(max-width:600px){
+ .qd-grade{gap:12px}
+ .qd,.qd[data-quadro]{grid-template-columns:minmax(0,1fr);gap:14px;min-height:0;padding:18px 16px;border-radius:20px}
+ .qd-texto{display:contents}
+ .qd-texto>*{justify-self:start}
+ .qd-ir{order:3;margin:0}
+ .qd-vivo{order:2}
+ .qd.qd::after,.qd[data-quadro=investiga]::after{background:linear-gradient(180deg,#1b1120f0,#1b1120a6 55%,#1b1120d9)}
+ .qd-mancha{grid-template-columns:minmax(0,1fr)}
+ .qd-mancha img{height:210px;min-height:0}
+ .qd[data-quadro=atlas]{min-height:330px;grid-template-rows:auto auto 1fr}
+ .qd[data-quadro=atlas] .qd-ir{align-self:end}
+ .qd[data-quadro=atlas] .qd-vivo{display:contents}
+ .qd-caso{padding:4px 0 0}
+ .qd[data-quadro=atlas] :is(p,h3){max-width:58%}
+ .qd-osso{right:3%}
+ .qd-contas{grid-template-columns:1fr 1fr;justify-content:stretch}
+ .qd-carta>button:first-child{height:180px}
+ .qd-caderneta ul{min-height:0}
+ .qd-lousa{background:#1f3f35;border-radius:8px}
+}
+@media(prefers-reduced-motion:reduce){.qd-carta>button:first-child{transition:none}}
+
+/* Os atalhos: objetos soltos numa prateleira, sem caixa. */
+.ini .atalhos-faixa{margin-top:14px}
+.atalhos-faixa ul{list-style:none;margin:0;padding:0 0 4px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px}
+.atalhos-faixa a{position:relative;display:grid;justify-items:center;gap:3px;padding:8px 2px;border-radius:12px;color:var(--ped-texto);text-decoration:none;text-align:center;font:600 13px/1.2 var(--fonte-texto)}
+.atalhos-faixa a:is(:hover,:focus-visible){background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
+.atalhos-faixa :is(.objeto,.ini-brinquedo,.pt-medalha){display:block;width:50px;aspect-ratio:1;transition:transform .2s}
+.atalhos-faixa a:hover :is(.objeto,.ini-brinquedo,.pt-medalha){transform:translateY(-4px) rotate(-3deg)}
+.atalhos-faixa .pt-medalha{background:url("../arte/turma/objetos-menu.webp") 0 0/400% 400% no-repeat}
+.atalhos-faixa b{position:absolute;top:3px;right:calc(50% - 34px);min-width:22px;padding:0 6px;border-radius:99px;background:var(--ped-quente);color:#3b2a3a;font:700 12.5px/21px var(--fonte-texto)}
+@media(max-width:1080px){.atalhos-faixa ul{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:88px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}.atalhos-faixa li{scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.atalhos-faixa *{transition:none!important}}
+@media(min-width:1041px){
+ .ini .palco{min-height:clamp(410px,32vw,470px)}
+ .ini .boas-vindas{padding-block:24px}
+ .ini .boas-vindas h1{font-size:clamp(34px,3.6vw,54px);margin:8px 0 10px}
+ .ini .ini-missao{min-height:176px;margin-top:14px;padding:14px 18px}
+ .ini .ini-heroi .legenda{margin-top:8px}
+}

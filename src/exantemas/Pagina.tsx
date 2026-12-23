@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
-import { AlertTriangle, ArrowRight, BookOpen, ClipboardList, Columns2, ListChecks, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AlertTriangle, ArrowRight, BookOpen, Check, ClipboardList, Columns2, ListChecks, X } from "lucide-react";
 import { BotoesConta } from "../componentes/ConviteConta";
 import { usarSituacao } from "../treino/situacaoConta";
 import { lerConsulta, trocarConsulta } from "../rota";
+import { Forca, forcas } from "../componentes/Forca";
 import { Citacao } from "./Evolucao";
 import { capa, Fotos, Miniatura } from "./Fotos";
 import { Comparar, Leitura, type Links } from "./Leitura";
@@ -158,26 +159,37 @@ function Montar({ b, links, q, atualizar }: Painel) {
     ),
     g = b.grupos[pos];
   const nomes = Object.fromEntries(b.grupos.flatMap((g) => g.itens.map((i) => [i.id, i.rotulo])));
-  const { hipoteses, alertas, perguntas } = resultado(b.doencas, sim),
-    proxima = perguntas[0];
+  const { hipoteses, alertas, perguntas } = resultado(b.doencas, sim);
+  const [puladas, pular] = useState<string[]>([]);
+  const proxima = perguntas.find((p) => !puladas.includes(p));
   const [todos, mostrar] = useState(false);
+  const saida = useRef<HTMLElement>(null);
+  const lista = [...new Set([...hipoteses, ...alertas])];
   function marcar(id: string) {
     const idade = b.grupos[0].itens.some((i) => i.id === id);
     const outros = sim.filter((i) => i !== id && (!idade || !b.grupos[0].itens.some((a) => a.id === i)));
     atualizar({ achados: (sim.includes(id) ? outros : [...outros, id]).join(",") });
   }
-  function hipotese(h: Hipotese) {
+  function hipotese(h: Hipotese, forte: boolean) {
+    const d = h.doenca as Ficha;
     return (
-      <details className="ex-hipotese" key={h.doenca.id} name="ex-hipotese">
+      <details className="ex-hipotese" key={d.id} name="ex-hipotese" data-forte={forte}>
         <summary>
-          <Miniatura d={h.doenca as Ficha} />
+          <Miniatura d={d} />
           <span>
-            <strong>{h.doenca.nome}</strong>
-            <small>{h.somou.map((a) => nomes[a.id]).join(" · ")}</small>
+            <strong>{d.nome}</strong>
+            {alertas.includes(h) && <em>Não perder</em>}
+            <small>
+              <Check size={13} aria-label="Combina" /> {h.somou.map((a) => nomes[a.id]).join(" · ")}
+            </small>
+            {!!h.contra.length && (
+              <small data-contra>
+                <X size={13} aria-label="Pesa contra" /> {h.contra.map((a) => nomes[a.id]).join(" · ")}
+              </small>
+            )}
           </span>
-          <b data-faixa={h.faixa}>{h.faixa}</b>
         </summary>
-        <a className="ex-abrir" href={links.ficha(h.doenca.id)}>
+        <a className="ex-abrir" href={links.ficha(d.id)}>
           Abrir a ficha <ArrowRight size={16} aria-hidden />
         </a>
         {(["somou", "contra", "faltam"] as const).map(
@@ -196,8 +208,6 @@ function Montar({ b, links, q, atualizar }: Painel) {
       </details>
     );
   }
-  const outras = hipoteses.filter((h) => !alertas.includes(h));
-  const poucos = todos ? alertas : alertas.slice(0, 3);
   return (
     <div className="ex-app ex-app-quadro">
       <nav className="ex-etapas" aria-label="Grupos de achados">
@@ -247,9 +257,9 @@ function Montar({ b, links, q, atualizar }: Painel) {
           </div>
         )}
       </section>
-      <section className="ex-saida" aria-label="Resultados">
+      <section className="ex-saida" aria-label="Resultados" ref={saida} tabIndex={-1}>
         <p className="ped-oculto-ex" role="status">
-          {sim.length ? alertas.length + outras.length + " hipóteses" : ""}
+          {sim.length ? lista.length + " hipóteses" : ""}
         </p>
         {proxima && (
           <div className="ex-pergunta">
@@ -258,38 +268,60 @@ function Montar({ b, links, q, atualizar }: Painel) {
               {nomes[proxima]}?
             </span>
             <button onClick={() => marcar(proxima)}>Sim</button>
+            <button onClick={() => pular([...puladas, proxima])}>Não</button>
           </div>
         )}
-        {!!alertas.length && (
-          <div className="ex-alarme">
-            <h2>
-              <AlertTriangle size={17} aria-hidden /> Não perder
-            </h2>
-            {poucos.map(hipotese)}
-            {alertas.length > 3 && (
-              <button className="ex-mais" onClick={() => mostrar(!todos)}>
-                {todos ? "Mostrar menos" : "Mais " + (alertas.length - 3) + " para afastar"}
-              </button>
-            )}
-          </div>
-        )}
-        {!!outras.length && (
-          <>
-            <h2>Hipóteses</h2>
-            {outras.map(hipotese)}
-          </>
-        )}
-        {!hipoteses.length && !alertas.length && (
+        {forcas.map((f) => {
+          const daFaixa = lista
+            .filter((h) => h.faixa === f)
+            .sort((x, y) => Number(alertas.includes(y)) - Number(alertas.includes(x)));
+          if (!daFaixa.length) return null;
+          const limite = f === "vale lembrar" && !todos ? 4 : daFaixa.length;
+          const resto = daFaixa.slice(limite);
+          const graves = resto.filter((h) => alertas.includes(h)).length;
+          return (
+            <section key={f} className="ex-forca" data-forca={f}>
+              <h2>
+                <Forca faixa={f} />
+              </h2>
+              {daFaixa.slice(0, limite).map((h) => hipotese(h, f === "combina muito"))}
+              {f === "vale lembrar" && daFaixa.length > 4 && (
+                <button className="ex-mais" onClick={() => mostrar(!todos)}>
+                  {todos
+                    ? "Mostrar menos"
+                    : "Mais " + resto.length + (graves ? ", " + graves + " para não perder" : "")}
+                </button>
+              )}
+            </section>
+          );
+        })}
+        {!lista.length && (
           <div className="ex-vazio">
             <h2>Hipóteses</h2>
             <p>
               {sim.length
                 ? "Ainda não há correspondência. Marque outros achados."
-                : "Marque os achados e as hipóteses aparecem aqui, com o que combina e o que pesa contra."}
+                : "Marque os achados e as hipóteses aparecem aqui, separadas pelo quanto combinam."}
             </p>
           </div>
         )}
       </section>
+      {lista[0] && (
+        <button
+          className="ex-barra"
+          onClick={() => {
+            saida.current?.focus({ preventScroll: true });
+            saida.current?.scrollIntoView({ block: "start" });
+          }}
+        >
+          <Miniatura d={lista[0].doenca as Ficha} />
+          <span>
+            <b>{lista[0].doenca.nome}</b>
+            <Forca faixa={lista[0].faixa} />
+          </span>
+          Ver {lista.length}
+        </button>
+      )}
     </div>
   );
 }
@@ -347,7 +379,7 @@ function Lista({ b, q, links, atualizar }: Painel) {
         {lista.map((d) => (
           <li key={d.id}>
             <a href={links.ficha(d.id)}>
-              <Miniatura d={d} grande />
+              <Miniatura d={d} />
               <span>
                 <strong>{d.nome}</strong>
                 <small>{d.frase}</small>

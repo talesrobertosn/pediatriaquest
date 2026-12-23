@@ -1,3 +1,4 @@
+import fotos from "../exantemas/fotosAbertas.json";
 // Lista espelhada de AVISOS-DE-TERCEIROS.md (a fonte da verdade fica lá).
 const projetos = [
   { projeto: "sferurek/PedsCore", endereco: "https://github.com/sferurek/PedsCore", licenca: "MIT", direito: "Copyright (c) 2026 Sergio Fernández" },
@@ -42,6 +43,19 @@ export const Creditos = () => (
         </li>
       ))}
     </ul>
+    <section className="bloco">
+      <h2>Fotos de licença aberta</h2>
+      <p>Fotos do Manual de exantemas publicadas pelos autores no Wikimedia Commons. Foram recortadas e reduzidas; o recorte segue a mesma licença do original.</p>
+      <ul className="creditos">
+        {fotos.map(f => (
+          <li key={f.arquivo}>
+            <a href={f.pagina} rel="noreferrer">{f.assunto}</a>
+            <span>{f.enderecoLicenca ? <a href={f.enderecoLicenca} rel="noreferrer license">{f.licenca}</a> : f.licenca}</span>
+            <span>{f.autor}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
     <section className="bloco">
       <h2>Atlas 3D de anatomia</h2>
       <p>

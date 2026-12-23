@@ -1,339 +1,313 @@
+/* Investiga: idade e queixa de um lado, a próxima pergunta e as hipóteses do outro. */
 main:has(.iv) {
-  padding-block: 16px;
+  max-width: 1400px;
+  padding-block: 14px;
 }
 .iv {
-  max-width: 1120px;
-  margin: auto;
-  font: 400 14px/1.45 var(--fonte-texto);
-  overflow-wrap: anywhere;
+  font: 400 15.5px/1.5 var(--fonte-texto);
+  overflow-wrap: break-word;
   --borda: 1px solid var(--ped-traco);
   --cor: var(--ped-marca-forte);
   --leve: var(--ped-marca-veu);
   --base: var(--ped-cartao);
 }
+.iv * {
+  min-width: 0;
+}
 .iv :is(h1, h2, h3) {
-  font: 700 18px/1.25 var(--fonte-texto);
-  letter-spacing: -0.025em;
+  font: 700 18px/1.25 var(--fonte-titulo);
   margin: 0;
 }
 .iv h1 {
-  font-size: 30px;
+  font-size: clamp(26px, 2.7vw, 36px);
 }
-.iv h3 {
-  font-size: 15px;
+.iv p {
+  margin: 0 0 10px;
 }
-.iv :is(input, select, button, summary) {
-  font: inherit;
-  min-height: 44px;
-  min-width: 0;
+.iv small {
+  color: var(--ped-texto-2);
+}
+.iv :is(button, input, select, summary) {
+  font: 600 14.5px/1.3 var(--fonte-texto);
+  min-height: 42px;
   max-width: 100%;
-  color: inherit;
+  color: var(--ped-texto);
   cursor: pointer;
-  border-radius: 8px;
 }
-.iv :is(input, select, button) {
+.iv :is(button, input, select) {
   background: var(--base);
   border: var(--borda);
-  padding: 6px 10px;
+  border-radius: 10px;
+  padding: 7px 13px;
 }
-.iv button,
-.iv summary {
-  font-weight: 600;
-}
-.iv :is(input, select) {
-  display: block;
-  width: 100%;
-  font-size: 16px;
-  margin: 6px 0 12px;
+.iv button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 .iv input {
+  width: 100%;
   cursor: text;
-  accent-color: var(--cor);
+  font-size: 16px;
 }
-.iv summary {
-  padding-block: 12px;
+.iv button:hover {
+  border-color: var(--cor);
 }
-.iv button:is(:hover, :focus-visible, [aria-pressed="true"], [data-atual="true"]) {
+.iv :is(button, input, select, summary, a):focus-visible {
+  outline: 3px solid var(--cor);
+  outline-offset: 1px;
+}
+.iv button:is([aria-pressed="true"], [aria-expanded="true"]) {
   background: var(--leve);
   color: var(--cor);
   border-color: var(--cor);
 }
+.iv button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
 .iv button.iv-acao {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
   background: var(--cor);
   color: var(--ped-fundo);
   border-color: transparent;
-  padding-inline: 14px;
 }
-.iv button.iv-acao:hover {
-  opacity: 0.88;
+.iv button.iv-mais {
+  background: none;
+  border-color: transparent;
+  text-decoration: underline;
 }
-.iv button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-.iv-topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.iv > .iv-topo {
-  margin-bottom: 14px;
-}
-.iv-topo span,
 .iv-status,
-.iv-selo,
 .iv-aviso {
   color: var(--ped-texto-2);
+  font-size: 13.5px;
 }
 .iv-aviso {
-  margin: 10px 0 0;
+  text-align: center;
   max-width: none;
-  font-size: 13px;
+  margin: 14px 0 0 !important;
 }
-.iv-paineis {
+.iv-capa {
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 18px 22px 16px;
+  margin-bottom: 14px;
+  color: #fff;
+  background:
+    linear-gradient(90deg, #1b1120ee 0%, #1b1120bf 42%, #1b112026 100%),
+    url("../arte/quadros/investiga-dia.webp") right 45% / cover;
+}
+[data-tema="escuro"] .iv-capa {
+  background-image:
+    linear-gradient(90deg, #1b1120ee 0%, #1b1120bf 42%, #1b112026 100%),
+    url("../arte/quadros/investiga-noite.webp");
+}
+.iv-capa :is(h1, p) {
+  color: #fff;
+}
+.iv-capa > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.iv-capa button[aria-pressed="true"] {
+  background: var(--cor);
+  color: var(--ped-fundo);
+}
+.iv-mesa,
+.iv-caso {
   display: grid;
-  grid-template-columns: 30% 33% 37%;
-  height: clamp(500px, 62vh, 590px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.iv-mesa > section,
+.iv-caso > section,
+.iv-convite {
   border: var(--borda);
   border-radius: 16px;
   background: var(--base);
-  overflow: hidden;
+  padding: 16px 18px;
 }
-.iv-paineis > section {
-  min-width: 0;
-  overflow: auto;
-  padding: 16px;
-  scrollbar-width: thin;
+.iv-convite {
+  margin-top: 14px;
 }
-.iv-paineis > section + section {
-  border-left: var(--borda);
-}
-.iv-paineis .iv-convite {
-  grid-column: span 2;
-  align-self: center;
-  padding: 32px;
-}
-.iv-convite p,
-.iv-caso details {
-  margin-block: 16px;
-}
-.iv-paineis .iv-cena {
+.iv-chips,
+.iv-sistemas,
+.iv-selecao {
   display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  gap: 10px;
-  container-type: inline-size;
-  padding: 16px 6px;
-  background: color-mix(in srgb, var(--leve) 35%, var(--base));
-}
-.iv-cena h2 {
-  text-align: center;
-}
-.iv-atlas {
-  position: relative;
-  container-type: size;
-  flex: none;
-  height: min(105cqw, 380px);
-  min-height: 224px;
-}
-.iv-atlas:has(.iv-lactente) {
-  height: min(80cqw, 320px);
-}
-.iv-atlas picture {
-  position: absolute;
-  height: 100%;
-  left: 50%;
-  translate: -50% 0;
-  width: 54.7123cqh;
-}
-.iv-atlas .iv-lactente {
-  width: 75cqh;
-}
-.iv-mapa img,
-.iv-cena img {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.iv-atlas svg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  color: var(--cor);
-}
-.iv-atlas line {
-  stroke: currentColor;
-  stroke-width: 1;
-  opacity: 0.6;
-}
-.iv-atlas circle {
-  fill: var(--cor);
-  stroke: var(--base);
-  stroke-width: 1;
-}
-.iv-atlas button {
-  position: absolute;
-  translate: 0 -50%;
-  width: 23%;
-  z-index: 1;
-  padding: 1px;
-  font-size: clamp(11px, 3.8cqw, 13px);
-  line-height: 1.15;
-  border-color: transparent;
-  background: transparent;
-}
-.iv-direita button {
-  right: 0;
-}
-.iv-esquerda button {
-  left: 0;
-}
-.iv-atlas button:is([data-atual="true"], :hover, :focus-visible) + svg line {
-  opacity: 1;
-  stroke-width: 1.5;
-}
-.iv-atlas button:is([data-atual="true"], :hover, :focus-visible) + svg circle {
-  stroke: color-mix(in srgb, var(--cor) 30%, transparent);
-  stroke-width: 10;
-}
-.iv-mapa {
-  position: relative;
-  width: min(100%, 260px);
-  margin: auto;
-  flex: none;
-}
-.iv-mapa button {
-  position: absolute;
-  background: transparent;
-  border: none;
-  padding: 0;
-  font-size: 12px;
-}
-.iv-mapa i {
-  background: var(--base);
-  padding: 3px;
-  border-radius: 4px;
-  font-style: normal;
-}
-.iv-marcos,
-.iv-filtros,
-.iv-opcoes {
-  display: flex;
-  gap: 3px;
-}
-.iv-marcos {
   flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 16px;
 }
-.iv :is(.iv-marcos, .iv-filtros, .iv-opcoes) button {
-  flex: auto;
-  padding: 3px;
-  font-size: 13px;
+.iv-chips button {
+  border-radius: 99px;
 }
-.iv-filtros {
-  margin-bottom: 10px;
+.iv-sistemas {
+  margin: 8px 0 10px;
 }
-.iv-filtros button {
-  border-color: transparent;
+.iv-sistemas b {
+  min-width: 21px;
+  border-radius: 99px;
+  background: var(--cor);
+  color: var(--ped-fundo);
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 21px;
 }
-.iv fieldset {
-  border: none;
-  min-width: 0;
-  padding: 4px 0 12px;
+.iv-outros input {
+  margin-top: 8px;
+}
+.iv-achados {
+  list-style: none;
   margin: 0;
-}
-.iv legend {
   padding: 0;
-  font-weight: 500;
 }
-.iv-lista .iv-topo {
-  margin: 10px 0;
-  min-height: 32px;
-}
-.iv-lista > button,
-.iv-resultados details button,
-.iv-alerta button {
-  margin: 2px;
-}
-.iv-vazio {
-  margin-top: 20px;
-  color: var(--ped-texto-2);
-}
-.iv-vazio strong,
-.iv-ficha b,
-.iv-lista h3 {
-  color: var(--cor);
-}
-.iv-vazio progress {
-  display: block;
-  width: 100%;
-  accent-color: var(--cor);
-  margin: 6px 0 12px;
-}
-.iv-vazio b {
-  display: block;
-  border-top: var(--borda);
-  padding: 16px 0 5px;
-  color: var(--ped-texto);
-}
-.iv-status {
-  margin: 8px 0;
-}
-.iv-ficha {
-  border-top: var(--borda);
-  padding: 6px 0 14px;
-}
-.iv-ficha button {
-  width: 100%;
-  text-align: left;
+.iv-achados li {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 0;
-  font-size: 16px;
-  border-color: transparent;
+  gap: 10px;
+  padding: 5px 0;
+  border-top: var(--borda);
 }
-.iv-ficha svg {
+.iv-achados li > span:last-child {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.iv-achados button {
+  min-height: 38px;
+  padding: 4px 10px;
+  font-size: 13.5px;
+}
+.iv-achados button + button[aria-pressed="true"] {
+  background: var(--ped-cartao-2);
+  color: var(--ped-texto);
+  border-color: var(--ped-texto-2);
+}
+.iv-pergunta {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--leve);
+  margin-bottom: 12px;
+}
+.iv-pergunta strong {
+  display: block;
+  margin: 2px 0 10px;
+  font: 700 22px/1.25 var(--fonte-titulo);
+}
+.iv-pergunta p {
+  margin: 0;
+}
+.iv-pergunta div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.iv-pergunta button {
+  justify-content: center;
+  min-height: 48px;
+}
+.iv-pergunta button:first-child {
+  background: var(--cor);
+  color: var(--ped-fundo);
+}
+.iv-selecao {
+  margin: 0 0 12px;
+}
+.iv-selecao button {
+  min-height: 34px;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+.iv-faixa-forca {
+  margin: 10px 0 16px;
+}
+.iv-faixa-forca h3 {
+  margin-bottom: 6px;
+}
+.iv .iv-hipotese {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 5px;
+  font-weight: 400;
+}
+.iv-hipotese b {
+  font-size: 15.5px;
+}
+.iv-hipotese em {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--ped-aviso-fundo);
+  color: var(--ped-aviso-texto);
+  font: 700 12px/1.5 var(--fonte-texto);
+}
+.iv-hipotese small {
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.iv-hipotese small[data-contra] {
+  color: var(--ped-erro);
+}
+.iv-hipotese svg {
   flex: none;
   color: var(--cor);
 }
-.iv-ficha div {
-  margin-top: 4px;
-}
-.iv-ficha div b {
-  color: inherit;
-}
-.iv-alerta,
-.iv-diferenca {
-  padding: 4px 12px;
-  background: var(--ped-aviso-fundo);
-  color: var(--ped-aviso-texto);
-  border-radius: 10px;
-  margin: 10px 0;
-}
-.iv-alerta button {
-  color: var(--ped-texto);
-}
-.iv-diferenca {
+.iv [data-forca="combina muito"] .iv-hipotese {
+  border: 2px solid var(--cor);
   background: var(--leve);
-  color: inherit;
-  padding: 12px;
+  padding: 12px 14px;
 }
-.iv ol {
-  padding-left: 22px;
+.iv [data-forca="combina muito"] .iv-hipotese b {
+  font: 700 19px/1.25 var(--fonte-titulo);
 }
-.iv li {
+.iv-caso ol {
+  padding-left: 24px;
+  margin: 10px 0 14px;
+}
+.iv-caso li {
   padding: 6px 0;
+  font-size: 16.5px;
 }
-.iv li::marker {
+.iv-caso li::marker {
   color: var(--cor);
   font-weight: 700;
 }
-.iv-atalho {
+.iv-alternativas {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 14px;
+}
+.iv-alternativas button {
+  justify-content: space-between;
+  text-align: left;
+  min-height: 48px;
+}
+.iv-alternativas [data-certa="true"] {
+  background: var(--leve);
+  border-color: var(--cor);
+  color: var(--cor);
+  opacity: 1;
+}
+.iv-alternativas [data-errada="true"] {
+  border-color: var(--ped-erro);
+  color: var(--ped-erro);
+  opacity: 1;
+}
+.iv-caso h2 + * + h2,
+.iv-acao + h2 {
+  margin-top: 20px;
+}
+.iv .iv-barra {
   display: none;
+}
+.iv-diferenca {
+  padding: 12px;
+  background: var(--leve);
+  border-radius: 10px;
+  margin: 10px 0;
 }
 .iv-janela {
   width: min(1120px, 80vw);
@@ -377,95 +351,85 @@ main:has(.iv) {
   padding-block: 10px;
   min-height: 44px;
 }
+
+.iv-mesa {
+  grid-template-areas: "entrada saida" "outros saida";
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.iv-entrada {
+  grid-area: entrada;
+}
+.iv-saida {
+  grid-area: saida;
+}
+.iv-outros {
+  grid-area: outros;
+}
+.iv-entrada .iv-chips:last-child {
+  margin-bottom: 0;
+}
+@media (min-width: 951px) and (min-height: 620px) {
+  .iv-mesa {
+    height: max(520px, calc(100dvh - 268px));
+  }
+  .iv-mesa > section {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+}
 @media (max-width: 950px) {
-  .iv-paineis {
-    display: block;
-    height: auto;
-  }
-  .iv-paineis > section {
-    overflow: visible;
-    padding: 14px;
-  }
-  .iv-paineis > section + section {
-    border-left: 0;
-    border-top: var(--borda);
-  }
-  .iv-atlas {
-    width: min(100%, 380px);
-    margin: auto;
-  }
-  .iv-paineis .iv-cena {
-    padding: 10px 4px;
-  }
-  .iv-atalho {
-    display: block;
-    width: 100%;
-  }
+  .iv-mesa,
+  .iv-caso,
   .iv-dupla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .iv-mesa {
+    grid-template-areas: "entrada" "saida" "outros";
+    grid-template-rows: none;
+  }
+  .iv-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -14px;
+    padding: 3px 14px;
+  }
+  .iv-chips button {
+    flex: none;
+  }
+  .iv-mesa > section {
+    padding: 14px;
+    scroll-margin-top: 80px;
+  }
+  .iv :is(button, input, select) {
+    min-height: 44px;
+  }
+  .iv-chips button {
+    padding: 6px 12px;
+  }
+  /* A melhor hipótese acompanha a rolagem, logo acima do menu de baixo. */
+  .iv .iv-barra {
+    position: sticky;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    border-color: var(--cor);
+    color: var(--cor);
+    box-shadow: 0 6px 20px #1a0f2033;
+  }
+  .iv-barra span {
+    color: var(--ped-texto);
+    text-align: left;
+  }
+  .iv-barra b {
     display: block;
   }
   .iv-janela {
+    width: 96vw;
+    max-width: 96vw;
+    max-height: 88dvh;
     padding-inline: 14px;
-  }
-  .iv-caso .iv-atlas {
-    height: 175px;
-    min-height: 0;
-  }
-  .iv > .iv-topo button {
-    max-width: 48%;
-    padding: 6px 9px;
-  }
-  .iv > .iv-topo span {
-    font-size: 13px;
-  }
-  .iv-filtros {
-    flex-wrap: wrap;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-pausa="true"]) .iv :is(.iv-lista, .iv-ficha, .iv-janela, .iv-caso li) {
-    animation: iv-entrada 0.18s ease-out;
-  }
-  :root:not([data-pausa="true"]) .iv button {
-    transition:
-      background-color 0.18s,
-      border-color 0.18s;
-  }
-}
-@keyframes iv-entrada {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-}
-
-.iv-centro,
-.iv-resultados,
-.iv input,
-.iv h2 {
-  scroll-margin-top: 90px;
-}
-.iv input::placeholder {
-  color: var(--ped-texto-2);
-  opacity: 1;
-}
-.iv-mapa {
-  margin-block: 8px;
-}
-.iv-caso li:last-child {
-  color: var(--cor);
-}
-.iv :is(button, summary, select, a) {
-  scroll-margin-block: 90px;
-}
-.iv-janela :is(button, summary, select, a) {
-  scroll-margin-block: 50px;
-}
-@media (max-width: 950px) {
-  .iv-atlas {
-    height: min(83cqw, 290px);
-  }
-  .iv-paineis .iv-convite {
-    padding: 16px;
   }
 }

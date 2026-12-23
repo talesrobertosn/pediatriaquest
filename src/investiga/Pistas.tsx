@@ -1,118 +1,101 @@
-import { useState } from "react";
-import type { Grupo } from "../../nucleo/investiga";
-import { filtros, gruposDaRegiao, tamanhos } from "./Cena";
-export const etapas = ["Achados", "Idade", "Contexto", "Exames"];
+import { Check, X } from "lucide-react";
+import { classificar, pesos, type Doenca, type Grupo } from "../../nucleo/investiga";
+
 export type Resposta = "Tem" | "Não tem" | "Não sei";
 export type Escolhas = Record<string, Resposta>;
-export const origem =
-  "alguns livros relacionam certas doenças à origem da família; a doença pode ocorrer em qualquer pessoa";
 export const normal = (s: string) =>
   s
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-export function Opcoes({
-  id,
-  valor,
-  responder,
-}: {
-  id: string;
-  valor?: Resposta;
-  responder: (id: string, v: Resposta) => void;
-}) {
-  return (
-    <div className="iv-opcoes">
-      {(["Tem", "Não tem", "Não sei"] as const).map((v) => (
-        <button key={v} aria-pressed={v === valor} onClick={() => responder(id, v)}>
-          {v}
-        </button>
-      ))}
-    </div>
-  );
+
+/** Nomes curtos dos grupos, na ordem em que o exame costuma andar. */
+export const sistemas: Record<string, string> = {
+  geral: "Estado geral",
+  tempo: "Tempo",
+  respiratorio: "Respiração",
+  cabeca: "Cabeça e pescoço",
+  coracao: "Circulação",
+  barriga: "Abdome",
+  urina: "Urina e genitais",
+  pele: "Pele",
+  ossos: "Ossos e juntas",
+  nervoso: "Neurológico",
+  inicio: "Antecedentes",
+  lugar: "Onde vive",
+  familia: "Família",
+  exame: "Exames",
+};
+export const queixas: [string, string][] = [
+  ["febre", "Febre"],
+  ["tosse", "Tosse"],
+  ["esforco-para-respirar", "Falta de ar"],
+  ["chiado", "Chiado"],
+  ["dor-de-garganta", "Dor de garganta"],
+  ["dor-de-ouvido", "Dor de ouvido"],
+  ["vomitos", "Vômitos"],
+  ["diarreia", "Diarreia"],
+  ["dor-abdominal", "Dor abdominal"],
+  ["exantema-vermelho-com-manchas-e-papulas", "Manchas na pele"],
+  ["manchas-roxas", "Manchas roxas"],
+  ["ictericia", "Icterícia"],
+  ["palidez", "Palidez"],
+  ["dor-de-cabeca", "Dor de cabeça"],
+  ["convulsao-com-febre", "Convulsão com febre"],
+  ["convulsao-sem-febre", "Convulsão sem febre"],
+  ["dor-ou-ardor-para-urinar", "Ardor ao urinar"],
+  ["edema-generalizado", "Edema"],
+  ["manca-ou-nao-apoia-a-perna", "Manca"],
+  ["nao-ganha-peso", "Não ganha peso"],
+];
+
+/** Antes dos três achados o motor ainda não pergunta: aqui vale o que mais aparece nas doenças que já combinam. */
+export function primeirasPerguntas(banco: Doenca[], estado: Escolhas, idades: string[]) {
+  const sim = Object.keys(estado).filter((i) => estado[i] === "Tem");
+  const queixa = sim.some((i) => !idades.includes(i));
+  if (!queixa) return [];
+  const conta = new Map<string, number>();
+  for (const h of classificar(banco, sim).hipoteses.slice(0, 12))
+    for (const a of h.faltam)
+      if (!estado[a.id] && !a.id.includes("ancestralidade"))
+        conta.set(a.id, (conta.get(a.id) ?? 0) + pesos[a.peso]);
+  return [...conta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map((a) => a[0]).slice(0, 5);
 }
+
 export function Pistas({
   grupos,
-  etapa,
-  regiao,
+  sistema,
   busca,
-  limpar,
   estado,
   responder,
-  dia,
-  discar,
 }: {
   grupos: Grupo[];
-  etapa: string;
-  regiao: string;
+  sistema: string;
   busca: string;
-  limpar: () => void;
   estado: Escolhas;
   responder: (id: string, v: Resposta) => void;
-  dia: number;
-  discar: (n: number) => void;
 }) {
-  const [limite, mais] = useState(6);
   const filtro = normal(busca.trim());
-  const faixa = tamanhos.indexOf(regiao);
-  const categorias =
-    etapa === "Idade"
-      ? ["idade"]
-      : etapa === "Exames"
-        ? ["exame"]
-        : regiao
-          ? gruposDaRegiao(regiao)
-          : etapa === "Contexto"
-            ? ["lugar", "inicio", "familia"]
-            : ["geral", "tempo"];
-  const itens = (filtro ? grupos : categorias.map((id) => grupos.find((g) => g.id === id)!)).flatMap((g) => {
-    const lista =
-      !filtro && faixa >= 0 ? g.itens.slice([0, 2, 4, 6, 7][faixa], [2, 4, 6, 7, 8][faixa]) : g.itens;
-    return lista
-      .filter((i) =>
-        filtro ? normal(i.rotulo).includes(filtro) : !filtros[regiao] || filtros[regiao].test(i.id),
-      )
-      .map((i) => ({ ...i, grupo: g.id }));
-  });
-  const caixa = ({ id, rotulo, grupo }: (typeof itens)[number]) =>
-    grupo === "idade" ? (
-      <button key={id} aria-pressed={!!estado[id]} onClick={() => responder(id, "Tem")}>
-        {rotulo}
-      </button>
-    ) : (
-      <fieldset key={id}>
-        <legend>{rotulo}</legend>
-        <Opcoes id={id} valor={estado[id]} responder={responder} />
-      </fieldset>
-    );
-  const ancestral = itens.filter((i) => i.id.includes("ancestralidade"));
-  const comuns = itens.filter((i) => !i.id.includes("ancestralidade"));
+  const itens = grupos
+    .filter((g) => g.id !== "idade" && (filtro ? true : g.id === sistema))
+    .flatMap((g) => g.itens)
+    .filter((i) => !i.id.includes("ancestralidade") && (!filtro || normal(i.rotulo).includes(filtro)));
+  if (!itens.length) return <p role="status">Nenhum achado encontrado.</p>;
   return (
-    <div className="iv-lista">
-      <div className="iv-topo">
-        <h3>
-          {filtro ? "Resultados" : regiao || (etapa === "Achados" ? "Gerais" : etapa)} · {itens.length}
-        </h3>
-        {(regiao || filtro) && <button onClick={limpar}>Voltar</button>}
-      </div>
-      {!filtro && faixa === 0 && (
-        <label>
-          Dias de vida · {dia}
-          <input type="range" min={0} max={29} value={dia} onChange={(e) => discar(+e.target.value)} />
-        </label>
-      )}
-      {!filtro && faixa === 0 && (
-        <p role="status">{grupos.find((g) => g.id === "idade")?.itens.find((i) => estado[i.id])?.rotulo}</p>
-      )}
-      {!itens.length && <p role="status">Nenhum achado encontrado.</p>}
-      {(filtro || faixa !== 0) && comuns.slice(0, limite).map(caixa)}
-      {limite < comuns.length && <button onClick={() => mais(limite + 6)}>Mais achados</button>}
-      {!!ancestral.length && (
-        <details>
-          <summary>Ancestralidade opcional</summary>
-          <p>{origem}</p>
-          {ancestral.map(caixa)}
-        </details>
-      )}
-    </div>
+    <ul className="iv-achados">
+      {itens.map((i) => (
+        <li key={i.id} data-resposta={estado[i.id]}>
+          <span id={"iv-" + i.id}>{i.rotulo}</span>
+          <span role="group" aria-labelledby={"iv-" + i.id}>
+            <button aria-pressed={estado[i.id] === "Tem"} onClick={() => responder(i.id, "Tem")}>
+              <Check size={15} aria-hidden /> Tem
+            </button>
+            <button aria-pressed={estado[i.id] === "Não tem"} onClick={() => responder(i.id, "Não tem")}>
+              <X size={15} aria-hidden /> Não tem
+            </button>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

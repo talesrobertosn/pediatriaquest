@@ -6,7 +6,7 @@ import { novidades, novo } from "./novidades";
 it("abre destinos cadastrados e o filtro das difíceis", () => {
   for (const n of novidades) {
     const url = new URL(n.destino, "https://pedquestoes.com.br");
-    expect(ROTAS_DO_SITE.map(r => "/" + r)).toContain(url.pathname);
+    expect(ROTAS_DO_SITE).toContain(url.pathname.split("/")[1]);
     if (n.titulo === "Prova real")
       expect(daConsulta(url.searchParams)).toMatchObject({provas:["tep-2019"], estado:"todas"});
     if (n.titulo === "As que mais derrubaram")

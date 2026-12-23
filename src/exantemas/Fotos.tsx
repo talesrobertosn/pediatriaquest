@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { X, ZoomIn } from "lucide-react";
-import { Pintura } from "./Evolucao";
-import type { Ficha } from "./modelo";
+import { tipos, type Ficha } from "./modelo";
 
 type Foto = NonNullable<Ficha["figuras"]>[number];
 export const fotoDe = (f: Foto) => import.meta.env.BASE_URL + "figuras/" + f.arquivo;
@@ -9,13 +8,16 @@ export const fotoDe = (f: Foto) => import.meta.env.BASE_URL + "figuras/" + f.arq
 export const grafico = (f: Foto) => /-(evolucao|fases|marcos)-/.test(f.arquivo);
 export const capa = (d: Ficha) => d.figuras?.find((f) => !grafico(f));
 
-/** Foto do livro; sem foto, a distribuição na pintura (cartão grande) ou a textura da lesão (lista). */
-export function Miniatura({ d, grande }: { d: Ficha; grande?: boolean }) {
-  const f = capa(d),
-    corpo = !f && grande && !!d.corpo;
+/** Foto da lesão. Sem foto, só o nome do tipo de lesão: nada de desenho no lugar da pele. */
+export function Miniatura({ d }: { d: Ficha }) {
+  const f = capa(d);
   return (
-    <span className={"ex-mini" + (corpo ? " ex-mini-corpo" : f ? "" : " ex-mini-pele " + d.grupo)} aria-hidden="true">
-      {f ? <img src={fotoDe(f)} alt="" width="84" height="104" loading="lazy" decoding="async" /> : corpo && <Pintura d={d} />}
+    <span className={"ex-mini" + (f ? "" : " ex-mini-tipo")} aria-hidden="true">
+      {f ? (
+        <img src={fotoDe(f)} alt="" width="84" height="104" loading="lazy" decoding="async" />
+      ) : (
+        tipos[d.grupo]
+      )}
     </span>
   );
 }
