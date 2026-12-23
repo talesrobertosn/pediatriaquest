@@ -52,7 +52,7 @@ test("a rede renova a leitura e a cópia só entra na queda ou erro do servidor"
   expect(await buscar(r,"leitura")).toBe(nova);
   expect(caches.match).not.toHaveBeenCalled();
   expect(put).toHaveBeenCalledWith(r.url,expect.any(Response));
-  caches.match.mockResolvedValue(put.mock.calls[0][1]);
+  caches.match.mockImplementation(async(url:string)=>url===r.url?put.mock.calls[0][1]:undefined);
   for(let i=0;i<2;i++)expect(await buscar(r,"leitura")).toBe(put.mock.calls[0][1]);
   expect(fetch).toHaveBeenCalledTimes(3);
 });
@@ -80,7 +80,7 @@ test("o índice versionado respeita o cache HTTP e a nova tentativa, mantendo a 
     expect(fetch).toHaveBeenLastCalledWith(r,{credentials:"omit",cache});
   }
   fetch.mockRejectedValueOnce(Error());
-  caches.match.mockResolvedValueOnce(new Response("reserva"));
+  caches.match.mockResolvedValueOnce(undefined).mockResolvedValueOnce(new Response("reserva"));
   expect(await (await buscar(pedido(nome+"?v=12345678901234567890"),"leitura")).text()).toBe("reserva");
   expect(caches.match).toHaveBeenCalledWith(base+nome,expect.anything());
 });
@@ -103,3 +103,22 @@ test("Manual e Investiga recuperam os seis arquivos públicos da instalação se
       expect(estrategia(pedido(pasta+"/"+outro))).toBeUndefined();
   }
 });
+
+test.each(["treino.json?v=12345678901234567890","provas/indicadores.json?v=12345678901234567890","flashcards/indice.json"])(
+  "uma leitura antiga não esconde a edição instalada de %s",async nome=>{
+    const {buscar,caches,fetch,put}=servico();
+    const prefixo="ped-estudo-v1:"+base,cache=prefixo+":atual";
+    const r=pedido(nome),chave=r.url.split("?")[0];
+    let instalado=true;
+    caches.match.mockImplementation(async(url:string,op:{cacheName:string})=>{
+      if(url===base+"pacote.json"&&op.cacheName===prefixo)return Response.json({cache});
+      if(url===chave&&op.cacheName===cache&&instalado)return new Response("instalado");
+      if(url===chave&&op.cacheName==="ped-leituras:"+base)return new Response("leitura");
+    });
+    fetch.mockRejectedValueOnce(Error()).mockResolvedValueOnce(new Response("",{status:503})).mockRejectedValueOnce(Error());
+    for(let i=0;i<2;i++)expect(await (await buscar(r,"leitura")).text()).toBe("instalado");
+    instalado=false;
+    expect(await (await buscar(r,"leitura")).text()).toBe("leitura");
+    expect(put).not.toHaveBeenCalled();
+  }
+);
