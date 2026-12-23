@@ -29,7 +29,7 @@ async function baixar(endereco:string):Promise<Banco>{
     let resposta:Response;
     try{
       // O índice e a prova têm versões independentes. Em desenvolvimento sempre revalidamos.
-      const versionado=(versao&&endereco===url)||(versaoIndice&&endereco===urlIndice);
+      const versionado=(hashTep&&endereco.endsWith("treino-tep-"+hashTep+".json"))||(versao&&endereco===url)||(versaoIndice&&endereco===urlIndice);
       resposta=await fetch(endereco,{cache:tentativa?"reload":versionado?"force-cache":"no-cache"});
       if(resposta.ok){
         const banco:Banco=await resposta.json();
@@ -89,4 +89,22 @@ export function indicadores(){
     indice={versao,questoes};
   }
   return indice.questoes;
+}
+
+declare const __VERSAO_TEP__:string;
+const hashTep=typeof __VERSAO_TEP__==="string"?__VERSAO_TEP__:"";
+let reduzido:Promise<Questao[]>|undefined;
+
+// Apenas sessões já definidas. Os filtros e as sessões mistas exigem o texto de todas as provas.
+export function soTep(ids:string[]){
+  return ids.length>0&&ids.every(id=>/^(?:tep-\d{4}|discursiva-\d{4}|ped-simulado-[a-z0-9-]+):\d+$/.test(id));
+}
+
+export function acervoTep(){
+  if(!hashTep||carregando||(!reduzido&&navigator.onLine===false))return acervo();
+  reduzido??=lerBanco(import.meta.env.BASE_URL+"treino-tep-"+hashTep+".json").catch(e=>{
+    reduzido=undefined;
+    throw e;
+  });
+  return comAjustes(reduzido).catch(()=>acervo());
 }
