@@ -39,6 +39,15 @@ def folhas(pdf):
     if not txt.exists(): sys.exit("Falta extrair o texto: python3 scripts/livros/livros.py extrair")
     return txt.read_text(errors="ignore").split("\f")
 
+def folhas_planas(pdf, pags):
+    """Texto sem acento e em minúsculas, guardado em disco: refazer isso a cada busca levava vários segundos por livro."""
+    txt, guardado = TEXTO / (pdf.stem + ".txt"), TEXTO / (pdf.stem + ".plano")
+    if not guardado.exists() or guardado.stat().st_mtime < txt.stat().st_mtime:
+        novo = guardado.with_suffix(f".{os.getpid()}.tmp")
+        novo.write_text("\f".join(plano(p) for p in pags)); os.replace(novo, guardado)
+    planas = guardado.read_text().split("\f")
+    return planas if len(planas) == len(pags) else [plano(p) for p in pags]
+
 def sumario(pags):
     """[(folha, 'SEÇÃO'|'CAPÍTULO', número, título)] a partir dos cabeçalhos no alto das folhas."""
     itens = []
@@ -82,8 +91,7 @@ def main():
         termos = [plano(t) for t in a[2].split()]
         for pdf in (arquivos() if a[1] == "todos" else [achar(a[1])]):
             pags = folhas(pdf); itens = sumario(pags); achados = []
-            for i, p in enumerate(pags):
-                t = plano(p)
+            for i, t in enumerate(folhas_planas(pdf, pags)):
                 if all(x in t for x in termos): achados.append((sum(t.count(x) for x in termos), i + 1))
             print(f"== {pdf.stem}: {len(achados)} folhas")
             for n, f in sorted(achados, reverse=True)[:maximo]:
