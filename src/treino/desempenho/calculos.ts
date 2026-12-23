@@ -255,6 +255,26 @@ export function linhasAssuntos(questoes: Questao[], todos: Evento[], periodo: Ev
   return { temas: [...temas.values()].map((l) => fechar(l, maxT)), assuntos: [...assuntos.values()].map((l) => fechar(l, maxA)) };
 }
 
+/** Seleciona um assunto já tentado com erro no período e questões do TEP ainda não vistas.
+ * A prioridade segue a tabela de assuntos. A amostra descreve as mesmas primeiras tentativas.
+ */
+export function proximoAssunto(assuntos:LinhaAssunto[],mapa:Map<string,Questao>,historico:Map<string,Evento[]>){
+  const candidatos=assuntos.filter(l=>l.prioridade>0&&l.n>l.certas&&l.tema!==SEM_TEMA&&
+    l.tema!=="Outros temas"&&l.nome!=="Outros"&&l.nome!=="Sem subtema"&&l.nome!==SEM_TEMA);
+  candidatos.sort((a,b)=>b.prioridade-a.prioridade||b.incidencia-a.incidencia||a.chave.localeCompare(b.chave,"pt-BR"));
+  for(const linha of candidatos){
+    const novas:Questao[]=[];
+    for(const id of linha.ids){
+      const q=mapa.get(id);
+      if(q&&doTep(q)&&!historico.has(id)&&q.gabarito&&!estimada(q))novas.push(q);
+    }
+    if(!novas.length)continue;
+    novas.sort((a,b)=>b.prova.ano-a.prova.ano||a.numero-b.numero);
+    return {linha,questoes:novas.slice(0,5)};
+  }
+  return null;
+}
+
 /* ───────────── Calendário ───────────── */
 
 export interface DiaCalendario { chave: string; inicio: number; n: number; certas: number; corrigidas: number; novas: number; revisoes: number; segundos: number }

@@ -150,3 +150,34 @@ test("uma repetição entre edições, nota estimada ou resposta simultânea nã
   expect(todos.filter(x=>x.novaAposErro).map(x=>x.id)).toEqual(["h","i"]);
   expect(numeros(todos,todos,8,agora).novasAposErro).toEqual({certas:1,total:2});
 });
+
+test("o próximo assunto usa o período mas exclui do treino tudo que já foi visto",async()=>{
+  const {proximoAssunto}=await import("./calculos");
+  const criar=(id:string,ano:number,extra:Partial<Questao>={}):Questao=>({
+    ...questoes[0],id,gabarito:"A",prova:{...tep,id:"tep-"+ano,ano},...extra
+  });
+  const banco=[criar("a",2016),criar("anterior",2019),criar("b",2017),criar("c",2018),
+    criar("provisoria",2021),criar("provavel",2024,{gabarito:null,provavel:"A"}),criar("sem",2023,{gabarito:null}),
+    criar("externa",2018,{prova:outra}),criar("preliminar",2015,{prova:{...tep,preliminar:true}})];
+  const indice=new Map(banco.map(q=>[q.id,q]));
+  const todos=eventosDe([t("anterior",true,40),t("a",false,3),t("a",true,2)],indice);
+  const historico=porQuestao(todos);
+  const linhas=linhasAssuntos(banco,todos,todos.slice(1),agora);
+  const sugestao=proximoAssunto(linhas.assuntos,indice,historico);
+  expect(sugestao?.linha).toMatchObject({n:1,certas:0,nome:"Icterícia"});
+  expect(sugestao?.questoes.map(q=>q.id)).toEqual(["c","b"]);
+  expect(proximoAssunto(linhasAssuntos(banco,todos,[],agora).assuntos,indice,historico)).toBeNull();
+  expect(proximoAssunto(linhas.assuntos,new Map(),historico)).toBeNull();
+});
+
+test("a recomendação evita temas genéricos e limita a prévia a cinco questões",async()=>{
+  const {proximoAssunto}=await import("./calculos");
+  const banco=Array.from({length:8},(_,i)=>({...questoes[0],id:String(i),numero:i+1,gabarito:"B"}));
+  const indice=new Map(banco.map(q=>[q.id,q]));
+  const todos=eventosDe([t("0",false,2)],indice);
+  const [l]=linhasAssuntos(banco,todos,todos,agora).assuntos;
+  const alternativas=[{...l,nome:"Sem subtema",prioridade:100},{...l,certas:l.n,prioridade:100},l];
+  const sugestao=proximoAssunto(alternativas,indice,porQuestao(todos));
+  expect(sugestao?.linha).toBe(l);
+  expect(sugestao?.questoes.map(q=>q.numero)).toEqual([2,3,4,5,6]);
+});

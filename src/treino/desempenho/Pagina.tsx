@@ -22,7 +22,7 @@ import { useTurma } from "../../componentes/Turma";
 import { analisar, ordenarRevisao, tempo } from "./metricas";
 import {
   acertoPorConfianca, calendario, constancia, contarRetencao, errosComCerteza, errosPendentes, eventosDe, incertas, linhasAssuntos,
-  numeros, porProva, porQuestao, SEM_TEMA, type EstadoRetencao, type Evento, type LinhaAssunto,
+  numeros, porProva, porQuestao, proximoAssunto, MINIMO_LEITURA, SEM_TEMA, type EstadoRetencao, type Evento, type LinhaAssunto,
 } from "./calculos";
 import { GraficoColunas, Medidor } from "./graficos";
 import { Evolucao } from "./Evolucao";
@@ -82,6 +82,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const streak = useMemo(() => calcularStreak(Object.fromEntries(tentativas.map((t, i) => [i, { q: t.data }])), agora), [tentativas, agora]);
   const plano = useMemo(lerPlano, []);
   const linhas = useMemo(() => linhasAssuntos(questoes, todos, eventos, agora), [questoes, todos, eventos, agora]);
+  const sugestao=useMemo(()=>pessoal?proximoAssunto(linhas.assuntos,mapa,historico):null,[pessoal,linhas,mapa,historico]);
   const retencao = useMemo(() => contarRetencao(historico), [historico]);
   const certeza = useMemo(() => errosComCerteza(historico), [historico]);
   const [vistos, verCerteza] = useState(lerVistos);
@@ -197,6 +198,23 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         </div>
       </section>
 
+      {sugestao&&<section className="dp-sugestao" aria-labelledby="dp-proximo">
+        <div>
+          <p className="dp-rotulo"><Target size={16} aria-hidden="true"/> Próximo assunto · {sugestao.linha.tema}</p>
+          <h2 id="dp-proximo">{sugestao.linha.nome}</h2>
+          <p>Você acertou <strong>{n(sugestao.linha.certas)} de {n(sugestao.linha.n)}</strong> na primeira tentativa no período selecionado.
+            {" "}O assunto apareceu em {plural(sugestao.linha.incidencia,"questão objetiva","questões objetivas")} do TEP no acervo.
+            {sugestao.linha.n<MINIMO_LEITURA&&" A amostra ainda é pequena."}</p>
+          <details>
+            <summary>Por que este assunto? Ver questões</summary>
+            <p>A sugestão combina a frequência no TEP com a distância até 80% de acerto. Quando há poucas respostas, sua média geral também pesa. O treino usa questões com gabarito que você ainda não respondeu.</p>
+            <ul>{sugestao.questoes.map(q=><li key={q.id}>{q.prova.nome} · Questão {q.numero}</li>)}</ul>
+          </details>
+        </div>
+        <button type="button" className="dp-botao dp-botao--principal" onClick={()=>comecar(sugestao.questoes.map(q=>q.id))}>
+          Treinar {plural(sugestao.questoes.length,"questão nova","questões novas")} <ArrowRight size={16} aria-hidden="true"/>
+        </button>
+      </section>}
       {pessoal && <MetaSemanal key={chaveMeta} chave={chaveMeta} tentativas={tentativas} hoje={hoje}/>}
       {vazio ? <Vazio /> : <>
         <Secao id="ritmo" rotulo="Ritmo e metas" Icone={CalendarDays} titulo="Seu estudo está dando resultado?" texto="A meta de hoje, a constância das duas últimas semanas e o que o seu cronograma espera de você.">
