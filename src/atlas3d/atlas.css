@@ -839,3 +839,14 @@ body:has(.atlas) > #raiz { display: none; }
 /* à noite o Teste-se continua legível: amarelo cheio com a tinta castanha */
 :root[data-tema="escuro"] .at-chip--estudo { background: var(--px-ouro); border-color: transparent; color: var(--px-tinta); }
 :root[data-tema="escuro"] .at-chip--estudo:hover { background: #FFDD73; }
+
+.at-apresentacao {
+  position:absolute; top:calc(4rem + env(safe-area-inset-top)); right:var(--e-3); z-index:3;
+  display:flex; align-items:center; background:var(--superficie); color:var(--texto);
+  border:1px solid var(--at-borda); border-radius:14px;
+}
+.at-apresentacao button {
+  display:grid; place-content:center; text-align:left; background:none; color:inherit;
+  min-width:44px; min-height:44px; padding:6px 12px; border:0; cursor:pointer; font:700 14px/1.35 var(--fonte-texto);
+}
+.at-apresentacao small { font-size:12px; font-weight:500 }

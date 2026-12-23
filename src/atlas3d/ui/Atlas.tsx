@@ -611,6 +611,11 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
   const gruposBarra = GRUPOS_DO_MODO[modo]
   const corpo = modo === 'corpo'
   const sistemaAtual = aberto?.sistema ? SISTEMAS.find((s) => s.id === aberto.sistema) : undefined
+  function encerrarAjuda() {
+    definirGuia(false)
+    definirPref(p => ({ ...p, dicasVistas: true }))
+  }
+
   const tituloExplorar = regiao ? `${regiao.nome}${regiao.membro && lado !== 'ambos' ? ` · ${lado === 'd' ? 'direito' : 'esquerdo'}` : ''}` : sistemaAtual ? sistemaAtual.nome : corpo ? 'Sistemas' : 'Regiões'
 
   return (
@@ -629,8 +634,8 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
         </div>
         <div className="atlas__acoes-topo">
           <button type="button" className={`at-chip at-chip--estudo${estudo ? ' at-chip--ativo' : ''}`} onClick={() => (estudo ? definirEstudo(false) : iniciarEstudo())} aria-pressed={estudo} aria-label="Teste-se" title="Teste-se: treine os nomes por grupo (T)"><Icone nome="alvo" tamanho={17} /><span>Teste-se</span></button>
-          {larga && <button type="button" className={`at-botao-icone at-ajuda${guia || !pref.dicasVistas ? ' at-botao-icone--ativo' : ''}`} onClick={() => definirGuia((v) => !v)} aria-expanded={guia || !pref.dicasVistas} aria-label="Como usar" title="Como usar"><Icone nome="interrogacao" tamanho={18} /></button>}
-          <button type="button" className={`at-botao-icone${personalizar ? ' at-botao-icone--ativo' : ''}`} onClick={() => { definirPersonalizar((v) => !v); if (guia || !pref.dicasVistas) { definirGuia(false); definirPref((p) => ({ ...p, dicasVistas: true })) } }} aria-label="Ferramentas e ajustes" title="Ferramentas e ajustes"><Icone nome="ajustes" tamanho={19} /></button>
+          {larga && <button type="button" className={`at-botao-icone at-ajuda${guia ? ' at-botao-icone--ativo' : ''}`} onClick={() => guia ? encerrarAjuda() : definirGuia(true)} aria-expanded={guia} aria-label="Como usar" title="Como usar"><Icone nome="interrogacao" tamanho={18} /></button>}
+          <button type="button" className={`at-botao-icone${personalizar ? ' at-botao-icone--ativo' : ''}`} onClick={() => { definirPersonalizar((v) => !v); if (guia) encerrarAjuda() }} aria-label="Ferramentas e ajustes" title="Ferramentas e ajustes"><Icone nome="ajustes" tamanho={19} /></button>
           <button type="button" className="at-botao-icone" onClick={aoFechar} aria-label="Fechar o atlas" title="Fechar (volta à página anterior)"><Icone nome="fechar" tamanho={19} /></button>
         </div>
       </header>
@@ -754,9 +759,15 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
       {catalogo && carregando.length > 0 && <div className="atlas__aviso-carga">Carregando {carregando.map((g) => GRUPOS[g].rotulo.toLowerCase()).join(', ')}… {Math.round(Math.min(...carregando.map((g) => progresso[g] ?? 0)) * 100)}%</div>}
       {aviso && <div className="atlas__aviso" role="status">{aviso}</div>}
       {erro && <div className="atlas__carregando"><p>{erro}</p><button type="button" className="at-ouro at-ouro--curto" onClick={() => location.reload()}>Tentar de novo</button></div>}
-      {catalogo && (guia || !pref.dicasVistas) && (
-        <GuiaControles toque={toque} aoFechar={() => { definirGuia(false); definirPref((p) => ({ ...p, dicasVistas: true })) }} />
+      {catalogo && !guia && !pref.dicasVistas && !personalizar && !estudo && !estrutura && (larga || !explorar) && (
+        <div className="at-apresentacao">
+          <button type="button" onClick={() => definirGuia(true)} aria-haspopup="dialog">
+            Como usar o Atlas<small>Modelo de adulto</small>
+          </button>
+          <button type="button" aria-label="Dispensar convite" onClick={encerrarAjuda}><Icone nome="fechar" tamanho={17} /></button>
+        </div>
       )}
+      {catalogo && guia && <GuiaControles toque={toque} aoFechar={encerrarAjuda} />}
     </div>
   )
 }

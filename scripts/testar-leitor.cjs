@@ -1,0 +1,111 @@
+// Com o Vite local na porta 5177 e Playwright disponível, execute node scripts/testar-leitor.cjs.
+// CAPTURAS define uma pasta opcional fora do repositório.
+const {chromium}=require("playwright")
+const assert=require("node:assert/strict")
+const base="http://127.0.0.1:5177"
+;(async()=>{
+ const browser=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
+ try{
+ for(const width of [390,1440])for(const tema of ["claro","noite"]){
+  const contexto=await browser.newContext({viewport:{width,height:width===390?780:960},deviceScaleFactor:2,hasTouch:width===390,reducedMotion:"reduce",serviceWorkers:"block"})
+  await contexto.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort())
+  const p=await contexto.newPage()
+  p.setDefaultTimeout(8000)
+  const erros=[]
+  p.on("pageerror",e=>erros.push(e.message))
+  const el=s=>p.locator(s)
+  const foto=async nome=>{
+    await p.evaluate(()=>document.fonts.ready)
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    if(process.env.CAPTURAS)await p.screenshot({path:process.env.CAPTURAS+"/"+width+"-"+tema+"-"+nome+".png"})
+  }
+  await p.goto(base+"/#/resumos")
+  await el(".bb-convite").waitFor()
+  await p.evaluate(async tema=>{
+    localStorage.setItem("ped-tema",tema==="noite"?"escuro":"claro")
+    localStorage.setItem("ped:leitor:visual:v2",JSON.stringify({tema}))
+  },tema)
+  await p.reload()
+  await el(".bb-convite").waitFor()
+  await p.waitForTimeout(1100)
+  assert.equal(await el(".gt").count(),0)
+  await foto("biblioteca")
+  if(tema==="noite"){
+    await el('.bb-convite [aria-label="Dispensar convite"]').click()
+    await p.reload()
+    await el(".bb-entrada").waitFor()
+    assert.equal(await el(".bb-convite").count(),0)
+    await p.getByRole("button",{name:"Como usar",exact:true}).click()
+  }else await el(".bb-convite button").first().click()
+  await el(".gt__fechar").click()
+  await p.evaluate(async()=>{
+    const h=await import("/src/treino/historico.ts")
+    h.selecionarEstudo("teste-leitor")
+    ;(await import("/src/treino/situacaoConta.ts")).refletirConta(true)
+  })
+  await p.evaluate(()=>location.hash="/resumos/meningites")
+  await el(".lr-links-secao").first().waitFor()
+  const fonte=el('.te-curta[data-fonte^="SBP v."]').first()
+  await fonte.evaluate(e=>e.parentElement.scrollIntoView({block:"center"}))
+  await foto("fonte")
+  if(width===390){
+    await fonte.tap()
+    assert.equal(await el(".te-referencia p").innerText(),(await fonte.getAttribute("aria-label")).slice(7))
+    await foto("referencia")
+    await el(".te-referencia button").click()
+  }
+  const indice=async()=>{
+    await el('[data-guia="lr-indice"]').click()
+    const faltam=await el(".lr-indice small").evaluateAll(itens=>itens.map(i=>Number(i.textContent.match(/Faltam? (\d+)/)?.[1]??0)))
+    await el(".lr-painel__fechar").click()
+    return faltam
+  }
+  const antes=await indice()
+  const lista=el(".lr-links-secao").first()
+  await lista.locator("summary").click()
+  const iniciar=lista.locator(".lr-restantes")
+  await iniciar.evaluate(e=>e.scrollIntoView({block:"center"}))
+  const posicao=()=>el(".lr-rolagem").evaluate(e=>[e.scrollLeft,e.scrollTop])
+  const inicio=await posicao()
+  assert(inicio[1]>0)
+  await iniciar.click()
+  const titulo=await el("#lr-prova-titulo").evaluate(e=>e.firstChild.textContent)
+  const alvo=await p.evaluate(async titulo=>{
+    const banco=await (await import("/src/treino/acervo.ts")).acervo()
+    const q=banco.find(q=>q.prova.nome+" · Questão "+q.numero===titulo)
+    if(!q?.comentada||!q.gabarito)throw Error("A primeira questão da seção precisa ter comentário e gabarito")
+    return {id:q.id,origem:q.prova.nome+" · nº "+q.numero,indice:q.alternativas.findIndex((_,i)=>(q.letras??"ABCDEFGHIJKLMNOPQRSTUVWXYZ")[i]!==q.gabarito)}
+  },titulo)
+  assert(await el(".lr-confirmar").isDisabled())
+  await el(".lr-alternativas button").nth(alvo.indice).click()
+  await el(".lr-confirmar").click()
+  assert.equal(await el(".lr-resultado strong").innerText(),"Você errou")
+  await el(".lr-acoes [aria-expanded]").click()
+  await el(".lr-prova .ped-cm-cabeca").waitFor()
+  await foto("comentario")
+  await el(".lr-acoes .lr-confirmar").click()
+  assert.match(await el("#lr-prova-titulo small").innerText(),/^2 de /)
+  await el('[aria-label="Fechar questão"]').click()
+  assert.deepEqual(await posicao(),inicio)
+  assert.equal(await lista.locator("button span").first().innerText(),"Errada")
+  assert((await indice()).some((n,i)=>antes[i]>0&&n===antes[i]-1))
+  const historico=await p.evaluate(async()=> (await import("/src/treino/historico.ts")).lerDados().historico)
+  assert.deepEqual(historico.map(t=>[t.id,t.certa]),[[alvo.id,false]])
+  await p.evaluate(()=>location.hash="/erros")
+  assert.equal(await el(".cd-item__topo b").innerText(),alvo.origem)
+  await p.evaluate(()=>location.hash="/desempenho")
+  assert.equal(await el(".dp-numero").filter({hasText:"questões diferentes"}).locator("dd b").innerText(),"1")
+  await p.evaluate(()=>location.hash="/atlas")
+  await el(".at-apresentacao").waitFor({timeout:20000})
+  assert.equal(await el(".gc").count(),0)
+  await p.waitForTimeout(1700)
+  await foto("atlas")
+  await el(".at-apresentacao button").first().click()
+  await el(".gc [aria-label='Fechar o tutorial']").click()
+  assert.equal(await el(".at-apresentacao").count(),0)
+  assert.deepEqual(erros,[])
+  await contexto.close()
+  console.log(width,tema,"OK")
+ }
+ }finally{await browser.close()}
+})()

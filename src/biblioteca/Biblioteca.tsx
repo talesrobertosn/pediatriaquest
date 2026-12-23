@@ -15,7 +15,7 @@ import {cortarLivro,previaDe} from "./porta";
 import {usarAcesso} from "../treino/niveis";
 import {ExigeConta,PortaoConta} from "../componentes/ConviteConta";
 import {areasNaEstante,Capa,Catalogo} from "./Estante";
-import {Guia,usarGuiaDaPrimeiraVez,type PassoGuia} from "./Guia";
+import {Guia,ConviteGuia,type PassoGuia} from "./Guia";
 import salaDia from "../arte/casa/biblioteca-dia.webp";
 import salaNoite from "../arte/casa/biblioteca-noite.webp";
 import gigiLendo from "../arte/turma/leitura-gigi-1.webp";
@@ -83,7 +83,6 @@ function Salao({livros}:{livros:Livro[]}){
   const [vista,definirVista]=usarGuardado<"estante"|"lista">("vista","estante");
   const [ficha,abrirFicha]=useState<Livro|null>(null);
   const [guia,definirGuia]=useState(false);
-  usarGuiaDaPrimeiraVez("biblioteca",900,()=>definirGuia(true));
 
   const leitura=useCallback((l:Livro)=>leituraDe(l,est.leituras,est.lidos),[est.leituras,est.lidos]);
   const nQuestoes=useCallback((l:Livro)=>separarQuestoes(questoesDoResumo(ligacoes,l)).provas.length,[ligacoes]);
@@ -150,6 +149,7 @@ function Salao({livros}:{livros:Livro[]}){
             {lidos>0&&<p className="bb-trofeu__seus">{lidos} {lidos===1?"lido":"lidos"} por você</p>}
           </div>
         </div>
+        <ConviteGuia id="biblioteca" abrir={()=>definirGuia(true)}/>
         <BuscaPrincipal livros={livros} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
           aoArea={a=>{buscar("");escolherArea(a)}} aoVerResultados={irResultados}/>
         <p className="bb-porta bib-aviso">{AVISO_CLINICO}</p>
