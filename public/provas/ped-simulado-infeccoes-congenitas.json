@@ -1,7 +1,7 @@
 [
  {
   "numero": 1,
-  "enunciado": "Recém-nascida a termo, com 2 dias de vida, tem sífilis congênita confirmada. O VDRL do líquor é reagente. Qual é o esquema indicado?",
+  "enunciado": "Recém-nascida a termo, com 2 dias de vida, é filha de mulher que não tratou a sífilis diagnosticada na gestação. O exame físico é normal. O VDRL é 1:16 no sangue periférico e 1:2 no líquor, colhido sem sangue, com 12 leucócitos/mm3 e proteína de 90 mg/dL. Qual é o esquema indicado?",
   "alternativas": [
    "Benzilpenicilina procaína IM, 50.000 UI/kg, uma vez ao dia, por 10 dias.",
    "Benzilpenicilina benzatina IM, 50.000 UI/kg, em aplicação única.",
@@ -16,7 +16,7 @@
  },
  {
   "numero": 2,
-  "enunciado": "Um lactente recebe penicilina cristalina por sífilis congênita. No sexto dia, por problema de abastecimento, ficou 30 horas além do horário sem a dose prevista. Qual é a conduta?",
+  "enunciado": "Um recém-nascido recebe penicilina cristalina por sífilis congênita. No sexto dia de tratamento, o hospital fica sem o medicamento, e a dose seguinte só pode ser aplicada 30 horas depois do horário previsto. Qual é a conduta?",
   "alternativas": [
    "Recomeçar o curso, contando novamente os 10 dias de tratamento.",
    "Seguir de onde parou até somar 10 dias de doses recebidas.",
@@ -60,7 +60,7 @@
  },
  {
   "numero": 5,
-  "enunciado": "Recém-nascido sem alterações ao exame. A mãe teve sífilis e recebeu três doses semanais de benzatina, a primeira na 20ª semana. No parto, o VDRL é 1:8 nela e 1:4 nele. Como proceder?",
+  "enunciado": "Recém-nascido a termo, sem alterações ao exame. Na gestação, a mãe teve sífilis latente de duração ignorada, com VDRL de 1:64, e recebeu três doses semanais de benzatina, com intervalos de sete dias, a primeira na 20ª semana. Tudo está registrado na caderneta. No parto, o VDRL em sangue periférico é 1:8 nela e 1:4 nele. Como proceder?",
   "alternativas": [
    "Aplicar benzatina em dose única antes da alta.",
    "Não dar antibiótico e manter acompanhamento clínico com testes não treponêmicos seriados.",
@@ -79,7 +79,7 @@
    "Criança apenas exposta, porque o tratamento da mãe foi adequado: acompanhar.",
    "Resultado esperado de anticorpos maternos: repetir o VDRL em 40 dias antes de decidir.",
    "Infecção provável sem necessidade de exames: benzatina em dose única e alta.",
-   "Sífilis congênita: notificar, completar a avaliação com hemograma e líquor e tratar com penicilina."
+   "Sífilis congênita: notificar, completar a investigação, incluindo líquor, e tratar com penicilina."
   ],
   "gabarito": "D",
   "baseadaEm": [
@@ -89,7 +89,7 @@
  },
  {
   "numero": 7,
-  "enunciado": "Neonato de 4 dias, filho de mulher sem tratamento para sífilis, tem VDRL sérico reagente. No líquor há 60 leucócitos/mm3 e proteína de 210 mg/dL, com VDRL não reagente. Outras causas foram afastadas. Que tratamento instituir?",
+  "enunciado": "Neonato a termo, com 4 dias de vida, filho de mulher sem tratamento para sífilis, tem VDRL sérico reagente. No líquor, colhido sem sangue, há 60 leucócitos/mm3 e proteína de 210 mg/dL, com VDRL não reagente. Outras causas foram afastadas. Que tratamento instituir?",
   "alternativas": [
    "Penicilina G cristalina endovenosa durante 10 dias, como neurossífilis.",
    "Penicilina G procaína intramuscular durante 10 dias, pois o VDRL do líquor é negativo.",
@@ -118,11 +118,11 @@
  },
  {
   "numero": 9,
-  "enunciado": "Lactente de 5 semanas quase não mexe o braço direito e chora quando o tocam. Nasceu de parto sem intercorrências e movia bem os dois braços na alta. Tem coriza com raias de sangue, fígado aumentado e descamação nas plantas. Qual é a explicação mais provável?",
+  "enunciado": "Lactente de 5 semanas, sem febre, quase não mexe o braço direito e chora quando o tocam. Nasceu de parto sem intercorrências e movia bem os dois braços na alta. Tem coriza com raias de sangue, fígado aumentado e descamação nas plantas. Qual é a explicação mais provável?",
   "alternativas": [
    "Lesão do plexo braquial ocorrida no nascimento.",
    "Fratura de clavícula por tocotraumatismo.",
-   "Toxoplasmose congênita com comprometimento motor.",
+   "Osteomielite aguda do úmero, por bactéria vinda do sangue.",
    "Dor por lesão óssea da sífilis congênita, com pseudoparalisia do membro."
   ],
   "gabarito": "D",
@@ -147,12 +147,12 @@
  },
  {
   "numero": 11,
-  "enunciado": "Gestante teve soroconversão para toxoplasmose na 32ª semana e usou somente espiramicina. O filho nasceu com exame normal. Pela tabela de tratamento da criança do capítulo de Toxoplasmose do Tratado, o que fazer?",
+  "enunciado": "Gestante com IgG e IgM negativas para toxoplasmose no primeiro trimestre teve soroconversão na 32ª semana. Recebeu somente espiramicina até o parto. O filho nasceu a termo, tem exame físico normal, e a sorologia dele ainda não ficou pronta. Pela Tabela 3 (tratamento da criança) do capítulo de Toxoplasmose do Tratado de Pediatria da SBP, o que fazer?",
   "alternativas": [
    "Manter espiramicina na criança até completar um ano.",
    "Dar alta sem exames e colher IgG somente aos 12 meses.",
-   "Investigar olhos, cérebro e sorologia e iniciar sulfadiazina, pirimetamina e ácido folínico.",
-   "Considerar a infecção afastada porque o exame físico é normal."
+   "Investigar olhos, cérebro e sorologia e já iniciar sulfadiazina, pirimetamina e ácido folínico.",
+   "Investigar olhos, cérebro e sorologia e iniciar o tratamento somente se algum exame vier alterado."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -161,7 +161,7 @@
  },
  {
   "numero": 12,
-  "enunciado": "Recém-nascido assintomático, filho de mulher com suspeita de toxoplasmose na gestação, tem IgG anti-T. gondii positiva e IgM e IgA negativas. Como interpretar?",
+  "enunciado": "Recém-nascido a termo, assintomático, é filho de mulher com suspeita de toxoplasmose aguda na gestação. A sorologia colhida com 12 dias de vida mostra IgG anti-T. gondii positiva e IgM e IgA negativas. O fundo de olho e a ultrassonografia transfontanela são normais. Como interpretar?",
   "alternativas": [
    "A infecção não está confirmada nem afastada, e a investigação e o seguimento da IgG continuam.",
    "A infecção está confirmada pela presença de IgG.",
@@ -176,11 +176,11 @@
  },
  {
   "numero": 13,
-  "enunciado": "Um neonato com toxoplasmose congênita começou sulfadiazina, pirimetamina e ácido folínico. O líquor mostra proteína de 1,4 g/dL e há retinocoroidite ativa perto da mácula. O que associar?",
+  "enunciado": "Um neonato com toxoplasmose congênita confirmada começou sulfadiazina, pirimetamina e ácido folínico. O líquor mostra proteína de 1,4 g/dL, e o fundo de olho, retinocoroidite ativa perto da mácula. Qual é a mudança correta no esquema?",
   "alternativas": [
    "Prednisolona, mantida até a inflamação regredir, sem retirar os antiparasitários.",
    "Espiramicina, para reforçar o efeito sobre o sistema nervoso.",
-   "Ganciclovir, pela extensão da lesão ocular.",
+   "Prednisolona no lugar dos antiparasitários, até a lesão ocular cicatrizar.",
    "Ácido fólico em substituição ao folínico, para poupar a medula."
   ],
   "gabarito": "A",
@@ -232,7 +232,7 @@
  },
  {
   "numero": 17,
-  "enunciado": "Recém-nascido sem alterações clínicas, com triagem auditiva normal, teve PCR para CMV positiva na saliva no quinto dia, confirmada na urina. Qual é a conduta?",
+  "enunciado": "Recém-nascido a termo teve PCR para citomegalovírus positiva na saliva colhida no quinto dia de vida, confirmada na urina. O exame físico, o hemograma, as transaminases, o fundo de olho e a ultrassonografia transfontanela são normais, assim como a triagem auditiva. Qual é a conduta?",
   "alternativas": [
    "Iniciar valganciclovir por 6 meses para prevenir surdez.",
    "Não usar antiviral e programar avaliações auditivas periódicas, mesmo com a triagem normal.",
@@ -246,7 +246,7 @@
  },
  {
   "numero": 18,
-  "enunciado": "Nasceu um prematuro de 26 semanas, com 850 g. A mãe tem IgG positiva para citomegalovírus. A equipe vai iniciar colostroterapia. Pelo critério do Tratado da SBP, como deve ser o colostro?",
+  "enunciado": "Nasceu um prematuro de 26 semanas, com 850 g. A mãe tem IgG positiva para citomegalovírus. A equipe vai iniciar colostroterapia. Pelo critério do capítulo \"Amamentação em situações especiais\" do Tratado de Pediatria da SBP, como deve ser o colostro?",
   "alternativas": [
    "Cru e fresco, porque a mãe já tem anticorpos e o bebê está protegido.",
    "Substituído por fórmula durante toda a internação.",
