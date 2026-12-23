@@ -3,6 +3,8 @@ import type {SupabaseClient,User} from "@supabase/supabase-js";
 import {iniciar} from "./PainelConta";
 import {contaPed} from "./imagens";
 import {guardarVoltar} from "./passagem";
+import {FormacaoConta} from "./FormacaoConta";
+import {dadosFormacao,formacao} from "./formacao";
 import {arrumarNome} from "./nome";
 import {vigiarConta} from "./historico";
 import {excluirConta,meusDados} from "./dadosConta";
@@ -28,7 +30,7 @@ export default function MinhaConta(){
   </article>;
 }
 
-type Acao="nome"|"senha"|"dados"|"excluir";
+type Acao="formacao"|"nome"|"senha"|"dados"|"excluir";
 function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient;concluir:(texto:string)=>void}){
   const [ocupado,aguardar]=useState<Acao>();
   const [aviso,avisar]=useState<{acao:Acao;texto:string;erro?:boolean}>();
@@ -52,6 +54,10 @@ function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient
         const {error}=await cliente.auth.updateUser({data:{nome,sobrenome}});
         if(error)throw error;
         avisar({acao,texto:"Nome atualizado."});
+      }else if(acao==="formacao"){
+        const {error}=await cliente.auth.updateUser({data:{ped_formacao:dadosFormacao(dados)}});
+        if(error||!vigente())throw Error();
+        avisar({acao,texto:"Perfil de estudo salvo na conta."});
       }else if(acao==="senha"){
         const senha=campo("senha");
         if(senha!==campo("repetir"))return falha("As senhas são diferentes.");
@@ -63,7 +69,7 @@ function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient
         const copia=await meusDados(cliente,usuario.id);
         if(!vigente())throw Error();
         const link=document.createElement("a");
-        link.href=URL.createObjectURL(new Blob([JSON.stringify(copia,null,2)],{type:"application/json"}));
+        link.href=URL.createObjectURL(new Blob([JSON.stringify({...copia,formacao:formacao(usuario.user_metadata.ped_formacao)},null,2)],{type:"application/json"}));
         link.download="ped-meus-dados-"+copia.exportadoEm.slice(0,10)+".json";
         link.click();
         setTimeout(()=>URL.revokeObjectURL(link.href),2000);
@@ -90,6 +96,12 @@ function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient
         <label>Sobrenome<input name="sobrenome" defaultValue={meta.sobrenome??meta.family_name} autoComplete="family-name" maxLength={60}/></label>
       </div>
       <button className="botao principal" disabled={!!ocupado}>Salvar nome</button>{status("nome")}
+    </form>
+    <form className="institucional-bloco" onSubmit={enviar("formacao")}>
+      <h2>Formação e objetivo</h2>
+      <p>Essas informações ficam na sua conta. Deixe em branco o que preferir retirar.</p>
+      <FormacaoConta valor={meta.ped_formacao} ocupado={!!ocupado}/>
+      <button className="botao principal" disabled={!!ocupado}>Salvar perfil de estudo</button>{status("formacao")}
     </form>
     <form className="institucional-bloco" onSubmit={enviar("senha")}>
       <h2>Trocar senha</h2>

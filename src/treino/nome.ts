@@ -10,7 +10,6 @@ export function primeiroNome(texto:unknown):string{
   return nome[0].toLocaleUpperCase("pt-BR")+(nome===nome.toLocaleUpperCase("pt-BR")?nome.slice(1).toLocaleLowerCase("pt-BR"):nome.slice(1));
 }
 export const arrumarNome=(v:string)=>v.replace(/\s+/g," ").trim();
-export const nomeDoPerfil=()=>normalizarPerfil(ler(chavePerfil,null)).nome;
 const daConta=(m:Record<string,unknown>)=>[m.nome,m.given_name,m.full_name,m.name];
 
 /** O nome da conta vem primeiro: a ficha da Minha página é do aparelho, que pode ser de mais de uma pessoa. */
@@ -19,7 +18,7 @@ export function escolherNome(meta:Record<string,unknown>,perfil:string):string{
 }
 export function usarNome(){
   const meta=usarMeta();
-  return usarSituacao()==="ativa"?escolherNome(meta,nomeDoPerfil()):"";
+  return usarSituacao()==="ativa"?escolherNome(meta,""):"";
 }
 
 const pulou=(usuario:string)=>"ped:nome-pulado:"+usuario;
