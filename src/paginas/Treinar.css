@@ -68,6 +68,10 @@
 @media (prefers-reduced-motion: reduce) { .mesa-espera span { animation: none; } .mesa-caderno { transition: none; } .mesa-caderno:hover { transform: none; } }
 [data-pausa="true"] .mesa-espera span { animation: none; }
 
+.provas-grupos {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.provas-grupos button {min-height:44px;padding:0 16px;border:1px solid var(--ped-traco);border-radius:999px;background:var(--ped-cartao);color:var(--ped-texto);font:inherit;font-weight:700;cursor:pointer}
+.provas-grupos button:hover {border-color:var(--ped-marca)}
+.provas-grupos button[aria-pressed=true] {border-color:var(--ped-marca-forte);background:var(--ped-marca-veu);color:var(--ped-marca-forte);box-shadow:inset 0 0 0 1px var(--ped-marca-forte)}
 .provas-filtros,.provas-edicao div {display:flex;flex-wrap:wrap;align-items:end;gap:10px}
 .provas-filtros label {display:grid;min-width:0;max-width:100%;gap:5px;font-weight:700}
 .provas-filtros :is(input,select) {min-width:0;max-width:min(100%,21rem);width:100%}

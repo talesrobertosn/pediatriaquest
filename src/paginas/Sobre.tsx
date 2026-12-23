@@ -20,7 +20,7 @@ export function Sobre() {
       <section className="bloco">
         <h2>O que já funciona</h2>
         <ul>
-          <li><a href="#/treinar">Treino por edição do TEP</a> e cadernos de residência.</li>
+          <li><a href="#/treinar">Treino por edição do TEP</a> e cadernos de residência, Revalida e concursos.</li>
           <li>{ferramentas.length} calculadoras em português, todas com testes automáticos.</li>
           <li><a href="#/atlas">Atlas 3D</a> com anatomia de adulto.</li>
           <li>Modo dia e modo noite, no celular e no computador.</li>

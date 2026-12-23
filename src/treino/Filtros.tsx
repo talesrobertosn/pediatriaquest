@@ -1,3 +1,4 @@
+import {categoria,categorias,listaCategorias} from "./categorias";
 import {estimada,origemChave,resumoChaves} from "./chaves";
 import {carregarBanco} from "./Percentuais";
 import {faixas,type BancoReal} from "./provaReal";
@@ -31,7 +32,7 @@ const questoesDe=(n:number)=>n===1?"questão":"questões";
 
 const PADRAO:Recorte={...padrao,chave:true};
 const padraoDoTipo=(tipo:Tipo):Recorte=>({...padrao,tipo,chave:tipo==="objetiva"});
-const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.real||"",r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0]);
+const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.real||"",r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0,r.categoria||""]);
 const mesmo=(a:Recorte,b:Recorte)=>chaveDoRecorte(a)===chaveDoRecorte(b);
 /** Situações que são da pessoa. "Todas" e "Não respondidas" sozinhas mostrariam o tamanho do banco. */
 const pessoal=(e:Estado)=>e!=="todas"&&e!=="novas"&&e!=="turmaErra";
@@ -49,9 +50,10 @@ const DESCRICAO_TIPO:Record<Tipo,string>={
   simulado:"Questões autorais do Ped Questões, baseadas no que já caiu",
   objetiva:"Múltipla escolha do Título de Especialista em Pediatria",
   discursiva:"Casos de resposta livre, sem correção automática",
-  externa:"Residência e áreas de atuação"
+  externa:"Todas as residências, os concursos e o título juntos"
 };
-const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Outras provas",simulado:"Ped Simulados"};
+const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Residências e concursos",simulado:"Ped Simulados"};
+const nomeCurto=(r:Recorte)=>r.categoria?categorias[r.categoria].curto:TIPO_CURTO[r.tipo];
 const SITUACOES_LIVRES:Estado[]=["todas","novas","favoritas","notas"];
 /** O que cada situação seleciona, dito por extenso. */
 const DESCRICAO_SITUACAO:Record<Estado,string>={
@@ -135,7 +137,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   // Questão não respondida não tem dificuldade: nesse caso as pílulas contam (e escolhem) entre todas as respondidas.
   const porDificuldade=useMemo(()=>adiado.estado==="novas"?contar(base,{...adiado,estado:"todas"}).porDificuldade:contagem.porDificuldade,[base,adiado,contagem]);
 
-  const grupo=useMemo(()=>base.filter(l=>doTipo(l.q,f)),[base,f.tipo,f.simulados]); // eslint-disable-line react-hooks/exhaustive-deps
+  const grupo=useMemo(()=>base.filter(l=>doTipo(l.q,f)),[base,f.tipo,f.simulados,f.categoria]); // eslint-disable-line react-hooks/exhaustive-deps
   const arvore=useMemo(()=>arvoreAssuntos(grupo),[grupo]);
   const temTurma=grupo.some(l=>l.turmaErra);
   useEffect(()=>{
@@ -153,9 +155,11 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     return ()=>window.removeEventListener("hashchange",ouvir);
   });
   const provas=useMemo(()=>[...new Map(grupo.map(({q})=>[q.prova.id,q.prova])).values()].sort((a,b)=>b.ano-a.ano||a.nome.localeCompare(b.nome,"pt-BR")),[grupo]);
-  const porTipo=useMemo(()=>chaves(tipos).map(tipo=>{
-    const linhas=base.filter(l=>l.q.prova.tipo===tipo), anos=linhas.map(l=>l.q.prova.ano);
-    return {tipo,n:linhas.length,cadernos:new Set(linhas.map(l=>l.q.prova.id)).size,de:Math.min(...anos),ate:Math.max(...anos)};
+  // Um cartão por prova. As que não são do TEP aparecem por categoria e, no fim delas, todas juntas.
+  const porTipo=useMemo(()=>chaves(tipos).flatMap((tipo):Pick<Recorte,"tipo"|"categoria">[]=>tipo==="externa"?[...listaCategorias.map(c=>({tipo,categoria:c})),{tipo}]:[{tipo}]).map(t=>{
+    const linhas=base.filter(l=>l.q.prova.tipo===t.tipo&&(!t.categoria||categoria(l.q.prova)===t.categoria)), anos=linhas.map(l=>l.q.prova.ano);
+    return {...t,n:linhas.length,nome:t.categoria?categorias[t.categoria].nome:tipos[t.tipo].replace(" • "," · "),
+      descricao:t.categoria?categorias[t.categoria].descricao:DESCRICAO_TIPO[t.tipo],de:Math.min(...anos),ate:Math.max(...anos)};
   }).filter(t=>t.n),[base]);
   const prontos=useMemo(()=>atalhos(base),[base]);
   const temClassificacao=arvore.some(t=>t.nome!=="Sem classificação");
@@ -199,10 +203,10 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       const areas=new Set(r.temas.map(c=>c.split("/")[0]));
       if(r.temas.length===1) return r.temas[0].split("/").slice(1).join("/");
       if(areas.size===1) return [...areas][0];
-      return r.temas.length?r.temas.length+" assuntos":TIPO_CURTO[r.tipo];
+      return r.temas.length?r.temas.length+" assuntos":nomeCurto(r);
     }
     if(selecionados===1) return inteiras[0]?.nome??soltos[0];
-    return selecionados>1?selecionados+" assuntos":TIPO_CURTO[f.tipo];
+    return selecionados>1?selecionados+" assuntos":nomeCurto(f);
   }
   const rotuloFiltro=(r:Recorte)=>[rotuloOQue(r),SITUACAO_CURTA[r.estado],r.real&&faixas[r.real]+" na prova real",r.limite||"todas"].filter(Boolean).join(" · ");
 
@@ -316,7 +320,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   </>;
   const fontesSessao=useMemo(()=>resumoChaves(ids,mapa,!tudo),[ids,mapa,tudo]);
   const linhasResumo=<dl className="tn-resumo__dados">
-    <div><dt>Prova</dt><dd>{tipos[f.tipo].replace(" • "," · ")}</dd></div>
+    <div><dt>Prova</dt><dd>{f.categoria?categorias[f.categoria].nome:tipos[f.tipo].replace(" • "," · ")}</dd></div>
     <div><dt>Assunto</dt><dd>{selecionados?rotuloOQue(f):"Todos"}</dd></div>
     {fontesSessao&&<div><dt>Correção</dt><dd>{fontesSessao}</dd></div>}
     <div><dt>Situação</dt><dd>{estados[f.estado]}</dd></div>
@@ -440,10 +444,10 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
         {bloco("prova","Prova",null,"De qual prova vêm as questões. Ao trocar, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
           <div className="tn-provas" role="radiogroup" aria-label="Prova">
-            {porTipo.map(t=><button key={t.tipo} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo}
-              onClick={()=>{if(t.tipo!==f.tipo) aplicar({...padraoDoTipo(t.tipo),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
-              <strong>{tipos[t.tipo].replace(" • "," · ")}</strong>
-              <small>{DESCRICAO_TIPO[t.tipo]}</small>
+            {porTipo.map(t=><button key={t.tipo+(t.categoria??"")} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo&&f.categoria===t.categoria}
+              onClick={()=>{if(t.tipo!==f.tipo||t.categoria!==f.categoria) aplicar({...padraoDoTipo(t.tipo),...(t.categoria?{categoria:t.categoria}:{}),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
+              <strong>{t.nome}</strong>
+              <small>{t.descricao}</small>
               <span className="tn-prova__n tn-num">{t.de!==t.ate?t.de+" a "+t.ate:t.ate}</span>
               <Check size={16} aria-hidden="true"/>
             </button>)}

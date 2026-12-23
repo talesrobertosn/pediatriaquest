@@ -6,7 +6,7 @@ type Pagina={titulo:string;descricao:string;caminho?:string};
 
 export function paginasPublicas(livros:Livro[]):Pagina[]{
   return [
-    {caminho:"",titulo:"Ped Questões | Pediatria para o TEP",descricao:"Estude para a prova de título em Pediatria com questões comentadas, resumos por área e um cronograma de revisão."},
+    {caminho:"",titulo:"Ped Questões | Pediatria para TEP, R4, Revalida e concursos",descricao:"Questões oficiais de pediatria do TEP, da residência R4 e R1, do Revalida e de concursos, com resumos por área e cronograma de revisão."},
     {caminho:"temas/",titulo:"Temas que mais caem no TEP | Ped Questões",descricao:"Veja quais assuntos apareceram com mais frequência nas provas de Pediatria e escolha o que revisar por área e período."},
     {caminho:"resumos/",titulo:"Resumos de Pediatria para o TEP | Ped Questões",descricao:"Explore a biblioteca por área, encontre um assunto e retome a leitura dos resumos para a prova de título em Pediatria."},
     ...livros.map(l=>({caminho:"resumos/"+l.id+"/",titulo:l.titulo+" | Ped Questões",
@@ -27,7 +27,7 @@ const outras=new Map<string,string[]>([
   ["atlas",["Atlas 3D","Explore as estruturas do corpo em três dimensões."]],
   ["sessao",["Sessão de estudo","Continue seu treino de Pediatria."]],
   ["questao",["Questão de Pediatria","Leia a questão e confira as alternativas."]],
-  ["provas",["Provas","Escolha a banca e o ano e responda na ordem do caderno."]],
+  ["provas",["Provas","Escolha TEP, residência, Revalida ou concurso e responda na ordem do caderno."]],
   ["treinar/provas",["Treinar por prova","Escolha uma edição para estudar."]],
   ["treinar/historico",["Suas sessões","Retome ou reveja seus treinos."]],
   ["resumos/caderno",["Meu caderno","Releia os destaques dos seus resumos."]]

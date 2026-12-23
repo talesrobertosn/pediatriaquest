@@ -8,7 +8,7 @@ import {AteAProva,Cabeca,CartaoCronograma,Estante,QuadroTurma} from "./Comuns";
 import {usarCatalogo,numerosDoAcervo} from "./dados";
 
 const passos=[
-  {objeto:"treinar",titulo:"Questões de provas oficiais",texto:"As provas do TEP, edição por edição, com comentário baseado nos livros."},
+  {objeto:"treinar",titulo:"Questões de provas oficiais",texto:"TEP, residência R4 e R1, Revalida e concursos, cada prova no seu lugar."},
   {objeto:"livro",titulo:"Revisão no dia certo",texto:"Errou, a questão volta logo. Acertou com certeza, só bem mais tarde."},
   {objeto:"cronograma",titulo:"Cronograma até a prova",texto:"A lista de cada dia, com as suas folgas e o tempo que você tem."},
   {objeto:"desempenho",titulo:"Seu desempenho por tema",texto:"Onde você acerta, onde erra e o que treinar a seguir."},
@@ -26,9 +26,6 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
           <div><dt>edições do TEP{n?", de "+n.de+" a "+n.ate:""}</dt><dd>{n?n.edicoesTep:"…"}</dd></div>
           <div><dt>calculadoras em teste</dt><dd>{ferramentas.length}</dd></div>
         </dl>
-        <ul className="ini-acervo__provas" aria-label="Provas no acervo">
-          {n?n.grupos.map(g=><li key={g.nome}>{g.nome}</li>):<li aria-hidden="true">&nbsp;</li>}
-        </ul>
       </section>
 
     <section className="ini-nivel ini-metodo" aria-labelledby="ini-metodo-titulo">
@@ -67,8 +64,8 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
     </section>
 
     <section className="ini-nivel ini-sobre" aria-labelledby="ini-sobre-titulo">
-      <h2 id="ini-sobre-titulo">Ped Questões: questões de pediatria para o TEP</h2>
-      <p>O Ped Questões reúne provas do Título de Especialista em Pediatria e outras provas de pediatria{n?<>, com o TEP de {n.de} a {n.ate}</>:null}.
+      <h2 id="ini-sobre-titulo">Ped Questões: questões de pediatria para o TEP, a residência e os concursos</h2>
+      <p>O Ped Questões reúne provas do Título de Especialista em Pediatria, de residência com pré-requisito (R4), de acesso direto (R1), do Revalida, do Enamed e de concursos para pediatra{n?<>, com o TEP de {n.de} a {n.ate}</>:null}.
         Estude por prova ou por tema, revise o que errou e acompanhe o seu desempenho. As {ferramentas.length} calculadoras ainda aguardam revisão clínica.</p>
       <nav aria-label="Conheça o acervo e organize o estudo">
         <h3>Páginas por assunto</h3>

@@ -21,7 +21,7 @@ export const planos: Plano[] = [
 ];
 
 export const recursos = [
-  "Questões de provas anteriores e simulados",
+  "Questões do TEP, de residência, do Revalida e de concursos, além de simulados",
   "Caderno de erros e revisão espaçada",
   "Cronograma e desempenho por tema",
 ];

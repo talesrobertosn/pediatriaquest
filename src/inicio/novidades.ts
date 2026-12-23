@@ -24,7 +24,7 @@ const catalogo: Novidade[] = [
   {data:"2026-12-23", titulo:"Manual de exantemas", frase:"Fotos dos livros, evolução dia a dia e casos para praticar.", destino:"/exantemas", capa:exantemas, categoria:"Ferramenta"},
   {data:"2026-12-23", titulo:"Alergia alimentar", frase:"Resumo novo, com simulados e flashcards sobre leite de vaca, dieta e anafilaxia.", destino:"/resumos/alergia-alimentar", capa:resumos, categoria:"Resumo"},
   {data:"2026-12-23", titulo:"Responda dentro do resumo", frase:"Abra a questão da prova sem sair da leitura e veja o comentário.", destino:"/resumos/infeccao-urinaria", capa:resumos, categoria:"Resumo"},
-  {data:"2026-12-23", titulo:"Todas as provas", frase:"Escolha a banca e o ano, com comentário questão a questão.", destino:"/provas", capa:simulado, categoria:"Provas"},
+  {data:"2026-12-23", titulo:"Provas por objetivo", frase:"R4, R1, Revalida, concursos e título, cada um na sua categoria.", destino:"/provas", capa:simulado, categoria:"Provas"},
   {data:"2026-12-23", titulo:"Calendário de vacinação", frase:"Compare as fontes, monte a caderneta e faça o desafio.", destino:"/vacinas", capa:vacinas, categoria:"Ferramenta"},
   {data:"2026-12-22", titulo:"Prova real", frase:"Veja o acerto e a distribuição por alternativa no TEP 2019.", destino:"/treinar?edicao=tep-2019&situacao=todas", capa:prova, categoria:"Provas"},
   {data:"2026-12-22", titulo:"As que mais derrubaram", frase:"Treine com o filtro de menor acerto no TEP.", destino:"/treinar?real=dificil&situacao=todas", capa:dificeis, categoria:"Provas"},
