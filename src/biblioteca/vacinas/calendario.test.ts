@@ -31,7 +31,7 @@ it.each([real, exemplo])("renderiza cada dose na grade e na lista por idade", da
   expect(html.match(/não é prescrição/gi)).toHaveLength(1);
 });
 
-import { caderneta, fontes, idadesDeEstudo, registros, rodada } from "./estudo";
+import { caderneta, fontes, idadesDeEstudo, registros, diferencas, divergem } from "./estudo";
 
 const calendario = validar(real);
 it("limita a caderneta por idade, fonte e marcações, sem extrapolar para gestação", () => {
@@ -43,11 +43,60 @@ it("limita a caderneta por idade, fonte e marcações, sem extrapolar para gesta
   expect(linhas.every(r => r.d.porFonte.sbp && r.d.idade !== "Gestante")).toBe(true);
   expect(new Set(linhas.map(r => r.chave)).size).toBe(linhas.length);
 });
-it.each(fontes)("seleciona cinco idades distintas com fonte e página em %s", fonte => {
+
+import { acertou, atribuicoes, nomeDose, rodada } from "./rodada";
+
+it.each(fontes)("gera uma única combinação válida por etapa em %s", fonte => {
+  const todos = calendario.idades.flatMap(i => registros(calendario,i,fonte));
   for (const inicio of idadesDeEstudo(calendario)) {
     const lista = rodada(calendario,fonte,inicio);
-    expect(new Set(lista.map(r => r.idade)).size).toBe(5);
-    for (const r of lista) expect(r.doses.every(({d}) => d.idade === r.idade && d.porFonte[fonte] && d.paginas?.[fonte])).toBe(true);
+    expect(lista.map(e => e.tipo)).toEqual(["doses","idade","fonte","doses","idade"]);
+    for (const e of lista) {
+      const opcoes = e.opcoes;
+      const combinacoes = Array.from({length:2**opcoes.length},(_,n) => opcoes.filter((_,i) => n & (1<<i)));
+      const validas = combinacoes.filter(m => acertou(e,m));
+      expect(validas).toHaveLength(1);
+      const [resposta] = validas;
+      expect(resposta.length).toBeGreaterThan(0);
+      expect(resposta.length).toBeLessThan(opcoes.length);
+      if (e.tipo === "fonte") {
+        const d = e.alvo.d;
+        expect(d.diverge).toBe(true);
+        expect(fontes.every(f => d.porFonte[f] && d.paginas?.[f])).toBe(true);
+        expect(fontes.filter(f => d.porFonte[f] === d.porFonte[e.fonte])).toEqual(resposta);
+      } else {
+        for (const item of e.itens) {
+          expect(todos.filter(t => nomeDose(t)===nomeDose(item))).toHaveLength(1);
+          expect(item.d.paginas?.[fonte]).toBeTruthy();
+        }
+        if (e.tipo === "doses") {
+          expect(new Set(e.itens.map(nomeDose)).size).toBe(6);
+          expect(resposta).toEqual(e.itens.filter(t => t.d.idade===e.alvo.d.idade).map(t => t.chave));
+        } else expect(resposta).toEqual([e.alvo.d.idade]);
+      }
+    }
   }
   expect(rodada({...calendario, vacinas:[]},fonte,"Ao nascer")).toEqual([]);
+});
+
+it("exclui citações duplicadas, condicionais ou sem página", () => {
+  const itens = calendario.idades.flatMap(i => registros(calendario,i)).filter(r => atribuicoes(r).length);
+  expect(itens.length).toBeGreaterThan(0);
+  for (const r of itens) {
+    const [f] = atribuicoes(r);
+    const outra = fontes.find(x => x!==f)!;
+    const d = r.d;
+    expect(atribuicoes({...r,d:{...d,paginas:{}}})).toEqual([]);
+    for (const valor of [d.porFonte[outra],null,"Se A"]) {
+      expect(atribuicoes({...r,d:{...d,porFonte:{...d.porFonte,[f]:valor}}})).toEqual([]);
+    }
+  }
+});
+
+it("preserva o texto original, marcando só as palavras diferentes", () => {
+  const d = {...calendario.vacinas[0].doses[0], diverge:true, porFonte:{pni:"A B C D",sbp:"A C D",sbim:"A E C D"}};
+  const trechos = diferencas(d,"pni");
+  expect(trechos.map(t => t.valor).join("")).toBe(d.porFonte.pni);
+  expect(trechos.filter(t => t.destaque).map(t => t.valor)).toEqual(["B"]);
+  expect(divergem({...d,porFonte:{pni:"A",sbp:null,sbim:"A"}})).toBe(false);
 });

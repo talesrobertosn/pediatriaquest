@@ -1,12 +1,20 @@
 import { useState } from "react";
-import type { Calendario } from "../../../scripts/vacinas/formato.mjs";
-import { caderneta, fontes, idadesDeEstudo, registros, rodada, sigla, type Escolha, type Registro } from "./estudo";
+import { Check, BookOpen } from "lucide-react";
+import { CriancaQueCresce } from "../../componentes/CriancaQueCresce";
+import { faseDaCrianca, fases } from "../../arte/criancas/vacinas";
+import type { Calendario, Dose } from "../../../scripts/vacinas/formato.mjs";
+import { caderneta, diferencas, divergem, fontes, idadesDeEstudo, registros, sigla, type Escolha, type Registro } from "./estudo";
+import { inicioEmMeses } from "./idade";
 
-type Props = { c: Calendario; idade: string; fonte: string; abrir: (item: Escolha) => void };
+export type Props = { c: Calendario; idade: string; fonte: string; abrir: (item: Escolha) => void };
 
-export function Regua({c, idade, mudar}: Pick<Props,"c"|"idade"> & {mudar: (i:string) => void}) {
+export function Regua({c, idade, fonte, mudar}: Omit<Props,"abrir"> & {mudar: (i:string) => void}) {
   const idades = idadesDeEstudo(c);
   const pos = idades.indexOf(idade);
+  const fracao = pos/Math.max(1,idades.length-1);
+  const meses = idades.map(i => inicioEmMeses(i) ?? 144);
+  const fase = faseDaCrianca(meses[pos] ?? 0);
+  const quantidades = idades.map(i => registros(c,i,fonte).length);
   return <div className="vac-regua">
     <div className="vac-linha">
       <button aria-label="Idade anterior" disabled={!pos} onClick={() => mudar(idades[pos-1])}>‹</button>
@@ -15,89 +23,98 @@ export function Regua({c, idade, mudar}: Pick<Props,"c"|"idade"> & {mudar: (i:st
       </select>
       <button aria-label="Próxima idade" disabled={pos === idades.length-1} onClick={() => mudar(idades[pos+1])}>›</button>
     </div>
-    <input type="range" aria-label="Linha da idade" aria-valuetext={idade} min={0} max={idades.length-1}
-      list="vac-marcos" value={pos} onChange={e => mudar(idades[e.target.valueAsNumber])}/>
-    <datalist id="vac-marcos">{idades.map((i,n) => <option key={i} value={n}/>)}</datalist>
-    <div className="vac-marcas" aria-hidden="true">{[0, Math.floor(idades.length/2), idades.length-1].map(n =>
-      <span key={n}>{idades[n]}</span>)}</div>
+    <div className="vac-trilho">
+      <div className="vac-sombras" aria-hidden="true">{fases.map(f => {
+        const n = meses.findIndex(m => faseDaCrianca(m) === f.meses);
+        return n >= 0 && f.meses !== fase && <img key={f.meses} src={f.imagem} alt="" width="360" height="660" loading="lazy" decoding="async"
+          style={{left:n/Math.max(1,idades.length-1)*100+"%"}}/>;
+      })}</div>
+      <div className="vac-figura" aria-hidden="true" style={{transform:'translateX('+fracao*100+'%)'}}>
+        <div><CriancaQueCresce idadeMeses={meses[pos] ?? 0}/></div>
+      </div>
+      <input type="range" aria-label="Linha da idade" aria-valuetext={idade+" · "+quantidades[pos]+" registros"}
+        min={0} max={idades.length-1} value={pos} onChange={e => mudar(idades[e.target.valueAsNumber])}/>
+      <div className="vac-pontos" aria-hidden="true">{idades.map((i,n) =>
+        <span key={i} data-atual={pos===n}><b>{i}</b>{Array.from({length:quantidades[n]},(_,k) => <i key={k}/>)}</span>)}</div>
+    </div>
+    <div className="vac-marcas"><span>{idades[0]}</span><span>{quantidades[pos]} {quantidades[pos]===1?"registro":"registros"}</span><span>{idades.at(-1)}</span></div>
   </div>;
 }
 
-function Citacao({item:{d}, fonte}: {item:Registro; fonte:string}) {
+export function TextoFonte({d,fonte}:{d:Dose; fonte:string}) {
+  return <>{diferencas(d,fonte).map(({valor,destaque},i) => destaque ? <mark key={i}>{valor}</mark> : valor)}</>;
+}
+
+export function Citacao({item:{d}, fonte, comparar=false}: {item:Registro; fonte:string; comparar?:boolean}) {
   return <span className="vac-cita">
     <b>{sigla(fonte)}</b>
-    <span>{d.porFonte[fonte] || "Sem registro"}</span>
+    {d.porFonte[fonte] && <span>{comparar ? <TextoFonte d={d} fonte={fonte}/> : d.porFonte[fonte]}</span>}
     {d.porFonte[fonte] && <small>{d.paginas?.[fonte] || "Página não informada"}</small>}
+    {!d.porFonte[fonte] && <span>Sem registro</span>}
   </span>;
 }
 
-function Cartao({item, fonte, abrir}: Pick<Props,"fonte"|"abrir"> & {item:Registro}) {
-  return <button className="vac-cartao" aria-haspopup="dialog" onClick={() => abrir(item)}>
-    <strong>{item.v.nome} · {item.d.rotulo}</strong>
-    <span className="vac-comparar">{(fonte ? [fonte] : fontes).map(f =>
-      <Citacao key={f} item={item} fonte={f}/>)}</span>
-    <small className="vac-mais">Ver detalhes e fontes ›</small>
-  </button>;
-}
-
 export function Linha({c,idade,fonte,abrir}: Props) {
-  const doses = registros(c, idade, fonte);
-  return <div className="vac-cartoes" key={idade+fonte}>
-    {doses.map(item => <Cartao key={item.chave} {...{item,fonte,abrir}}/>)}
-    {!doses.length && <p role="status">Sem registros para esta idade e fonte.</p>}
-  </div>;
+  const [soDiferentes, filtrar] = useState(false);
+  const doses = registros(c, idade, fonte).filter(r => fonte || !soDiferentes || divergem(r.d));
+  return <>
+    {!fonte && <label><input type="checkbox" checked={soDiferentes} onChange={e => filtrar(e.target.checked)}/>Só onde divergem</label>}
+    <div className="vac-cartoes" key={idade+fonte}>
+      {doses.map(item => <button className="vac-cartao" key={item.chave} aria-haspopup="dialog" onClick={() => abrir(item)}>
+        <strong>{item.v.nome} · {item.d.rotulo}</strong>
+        <span className="vac-comparar">{(fonte ? [fonte] : fontes).map(f =>
+          <Citacao key={f} item={item} fonte={f} comparar={!fonte}/>)}</span>
+        <small className="vac-mais">Ver detalhes e fontes ›</small>
+      </button>)}
+      {!doses.length && <p role="status">Sem registros para esta seleção.</p>}
+    </div>
+  </>;
 }
 
 export function Caderneta({c,idade,fonte,abrir}: Props) {
   const [feitas, marcar] = useState(new Set<string>());
   const [conferir, mostrar] = useState(false);
   const {linhas,faltam} = caderneta(c,idade,fonte,feitas);
+  const colunas = [...new Set(linhas.map(r => r.d.idade))];
+  function alternar(chave:string) {
+    const copia = new Set(feitas);
+    if (!copia.delete(chave)) copia.add(chave);
+    marcar(copia);
+  }
+  function carimbo(r:Registro) {
+    const marcada = feitas.has(r.chave);
+    return <button className="vac-carimbo" aria-pressed={marcada} onClick={() => alternar(r.chave)}
+      aria-label={[r.v.nome,r.d.idade,r.d.rotulo].join(", ")}>
+      {marcada && <Check aria-hidden size={21}/>}{r.d.rotulo}
+    </button>;
+  }
   return <>
-    <p>Marque as doses da criança fictícia até a faixa escolhida. Confira as condições de cada registro. As marcações ficam só nesta atividade.</p>
+    <p>Esta simulação inclui registros condicionais e não calcula doses em atraso.</p>
     <div className="vac-linha">
-      <button aria-pressed={conferir} onClick={() => mostrar(!conferir)}>{conferir ? "Ver todas" : "Conferir o que falta"}</button>
+      <button aria-pressed={conferir} onClick={() => mostrar(!conferir)}>{conferir ? "Voltar à caderneta" : "Ver o que falta"}</button>
       <button onClick={() => { marcar(new Set()); mostrar(false); }}>Recomeçar</button>
+      <strong role="status">{conferir ? faltam.length+" sem marcação" : (linhas.length-faltam.length)+" de "+linhas.length+" marcadas"}</strong>
     </div>
-    {conferir && <p role="status" className="vac-nota">{sigla(fonte)} · {idade} · Registros sem marcação: {faltam.length}.
-      {" "}A lista inclui registros condicionais. Quando a fonte não traz esta regra, não calculamos intervalos nem limites para doses em atraso.</p>}
-    {(conferir ? faltam : linhas).map(item => <div className="vac-item" key={item.chave}>
-      <label><input type="checkbox" checked={feitas.has(item.chave)} onChange={e => {
-        const copia = new Set(feitas);
-        if (e.target.checked) copia.add(item.chave);
-        else copia.delete(item.chave);
-        marcar(copia);
-      }}/>{item.d.idade} · {item.v.nome} · {item.d.rotulo}</label>
+    {conferir ? faltam.map(item => <div className="vac-item" key={item.chave}>
+      <strong>{item.d.idade} · {item.v.nome}</strong>
+      {carimbo(item)}
       <button aria-haspopup="dialog" onClick={() => abrir(item)}>
         <Citacao item={item} fonte={fonte}/><small className="vac-mais">Ver detalhes e fontes ›</small>
       </button>
-    </div>)}
+    </div>) : !!linhas.length && <div className="vac-grade vac-caderneta" tabIndex={0} role="region" aria-label="Caderneta por idade, com rolagem">
+      <table><thead><tr><th scope="col">Vacina</th>{colunas.map(i => <th scope="col" key={i}>{i}</th>)}</tr></thead>
+        <tbody>{c.vacinas.map(v => {
+          const grupo = linhas.filter(r => r.v === v);
+          return grupo.length ? <tr key={v.id}><th scope="row">{v.nome}</th>
+            {colunas.map(i => <td key={i}>{grupo.filter(r => r.d.idade === i).map(r =>
+              <div key={r.chave}>{carimbo(r)}
+                <button aria-label={"Detalhes de "+v.nome+", "+i+", "+r.d.rotulo} aria-haspopup="dialog" onClick={() => abrir(r)}>
+                  <BookOpen aria-hidden size={17}/> Fonte
+                </button>
+              </div>)}</td>)}
+          </tr> : null;
+        })}</tbody>
+      </table>
+    </div>}
   </>;
-}
-
-export function Desafio({c,idade,fonte,abrir}: Props) {
-  const [inicio, iniciar] = useState(idade);
-  const [pos, avancar] = useState(0);
-  const [visivel, revelar] = useState(false);
-  const lista = rodada(c,fonte,inicio);
-  if (lista.length < 5) return <p>Faltam registros com página para uma rodada completa.</p>;
-  const atual = lista[pos];
-  const comparar = pos % 2 === 1 ? atual.doses.find(({d}) => d.diverge &&
-    fontes.some(f => f !== fonte && d.porFonte[f] && d.porFonte[f] !== d.porFonte[fonte]) &&
-    fontes.every(f => !d.porFonte[f] || d.paginas?.[f])) : undefined;
-  return <section className="vac-desafio">
-    <div aria-live="polite">
-      <strong>Desafio {pos+1} de 5 · {sigla(fonte)}</strong>
-      <h2>{atual.idade} · {comparar ? <>O que muda entre as fontes para {comparar.v.nome} ({comparar.d.rotulo})?</> :
-        "Quais doses aparecem nesta fonte?"}</h2>
-    </div>
-    <button onClick={() => {
-      if (!visivel) return revelar(true);
-      revelar(false);
-      if (pos === 4) { iniciar(atual.idade); avancar(0); }
-      else avancar(pos+1);
-    }}>{!visivel ? "Ver resposta" : pos === 4 ? "Nova rodada" : "Próxima"}</button>
-    {visivel && <div className="vac-cartoes">{comparar ?
-      <Cartao item={comparar} fonte="" abrir={abrir}/> : atual.doses.map(item =>
-      <Cartao key={item.chave} {...{item,fonte,abrir}}/>)}</div>}
-  </section>;
 }

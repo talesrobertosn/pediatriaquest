@@ -3,8 +3,9 @@ import { memo, useLayoutEffect, useEffect, useRef, useState } from "react";
 import { validar, type Calendario, type Vacina } from "../../../scripts/vacinas/formato.mjs";
 import { inicioEmMeses } from "./idade";
 import { lerConsulta, trocarConsulta } from "../../rota";
-import { fontes, idadesDeEstudo, sigla, type Escolha } from "./estudo";
-import { Regua, Linha, Caderneta, Desafio } from "./Estacoes";
+import { divergem, fontes, idadesDeEstudo, sigla, type Escolha } from "./estudo";
+import { Regua, Linha, Caderneta, TextoFonte } from "./Estacoes";
+import { Desafio } from "./Desafio";
 import "./pagina.css";
 
 const modos = ["Linha da idade", "Monte a caderneta", "Desafio rápido", "Ver tabela completa"];
@@ -32,7 +33,7 @@ function Detalhe({ c, v, d, fechar }: Escolha & { c: Calendario; fechar: () => v
     {d.nota && <p className="vac-nota">{d.nota}</p>}
     <h3>O que diz cada fonte</h3>
     {c.fontes.map(f => <p key={f.id}>
-      <strong>{sigla(f.id)} · </strong>{Object.hasOwn(d.porFonte, f.id) && d.porFonte[f.id] || "não consta nesta fonte"}
+      <strong>{sigla(f.id)} · </strong>{Object.hasOwn(d.porFonte, f.id) && d.porFonte[f.id] ? <TextoFonte d={d} fonte={f.id}/> : "não consta nesta fonte"}
       {d.paginas && Object.hasOwn(d.paginas, f.id) && d.paginas[f.id] && <small> ({d.paginas[f.id]})</small>}
     </p>)}
     {campos.map(([k, titulo]) => {
@@ -83,6 +84,9 @@ export function Painel({ c }: { c: Calendario }) {
   const props = {c,idade,fonte,abrir};
   return <article className="vac">
     <div className="vac-linha"><h1>Calendário de vacinação</h1>
+      <details className="vac-menu"><summary aria-label="Menu da página">•••</summary>
+        <button onClick={e => { e.currentTarget.closest("details")!.open=false; window.print(); }}>Imprimir</button>
+      </details>
       <button className="vac-imprimir" onClick={() => window.print()}>Imprimir</button></div>
     <div className="vac-aviso">{aviso}</div>
     <details><summary>Fontes e referências · {c.atualizadoEm.split("-").reverse().join("/")}</summary>
@@ -98,7 +102,7 @@ export function Painel({ c }: { c: Calendario }) {
         onClick={() => mudar({fonte:id})}>{id ? sigla(id) : "Comparar"}</button>)}
     </div>
     {modo !== 3 && <div className="vac-estudo">
-      {modo !== 2 && <Regua c={c} idade={idade} mudar={i => mudar({idade:i})}/>}
+      {modo !== 2 && <Regua fonte={fonte} c={c} idade={idade} mudar={i => mudar({idade:i})}/>}
       {modo === 0 && <Linha {...props}/>}
       {modo === 1 && <Caderneta {...props}/>}
       {modo === 2 && <Desafio key={fonte+idade} {...props}/>}
@@ -120,18 +124,18 @@ const Tabela = memo(function Tabela({c,fonte,selecionar,abrir}: {
   const linhas = c.vacinas.filter(v => normalizar(v.nome).includes(normalizar(busca))).map(v => ({
     ...v, doses: v.doses.filter(d =>
       (!meses || (!invalida && (inicioEmMeses(d.idade) ?? Infinity) <= Number(meses))) &&
-      (!diverge || d.diverge) && (!fonte || (Object.hasOwn(d.porFonte, fonte) && d.porFonte[fonte])))
+      (!diverge || divergem(d)) && (!fonte || (Object.hasOwn(d.porFonte, fonte) && d.porFonte[fonte])))
   })).filter(v => v.doses.length);
   const idades = c.idades.filter(i => linhas.some(v => v.doses.some(d => d.idade === i)));
   const modo = fonte ? sigla(fonte) : "Comparar";
   function celula(v: Vacina, idade: string, lista = false) {
     return v.doses.filter(d => d.idade === idade).map((d,i) =>
-      <button key={i} aria-haspopup="dialog" className={!fonte && d.diverge ? "vac-dif" : ""}
-        aria-label={[v.nome, idade, d.rotulo, d.diverge && "Fontes divergentes"].filter(Boolean).join(", ")}
+      <button key={i} aria-haspopup="dialog" className={!fonte && divergem(d) ? "vac-dif" : ""}
+        aria-label={[v.nome, idade, d.rotulo, divergem(d) && "Fontes divergentes"].filter(Boolean).join(", ")}
         onClick={() => abrir({v,d})}>
         {lista && <strong>{v.nome}</strong>} {d.rotulo}
         {fonte && <small>{d.porFonte[fonte]}</small>}
-        {!fonte && d.diverge && <small>Diverge</small>}
+        {!fonte && divergem(d) && <small>Diverge</small>}
       </button>);
   }
   return <>
@@ -140,7 +144,7 @@ const Tabela = memo(function Tabela({c,fonte,selecionar,abrir}: {
         <label>Buscar vacina<input type="search" value={busca} onChange={e => buscar(e.target.value)}/></label>
         <label>Até a idade de (meses)<input inputMode="numeric" placeholder="Todas as idades" value={meses}
           aria-invalid={invalida} onChange={e => limitar(e.target.value)}/></label>
-        <label><input type="checkbox" checked={diverge} onChange={e => filtrar(e.target.checked)}/> Só o que diverge</label>
+        <label><input type="checkbox" checked={diverge} onChange={e => filtrar(e.target.checked)}/> Só onde divergem</label>
         <button onClick={() => { buscar(""); limitar(""); filtrar(false); selecionar?.(""); }}>Limpar filtros</button>
       </div>
     </div>
