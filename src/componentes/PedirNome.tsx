@@ -1,6 +1,6 @@
 import {useState,type FormEvent} from "react";
 import {contaDoEstudo} from "../treino/historico";
-import {arrumarNome,gravarNome,nomeDoPerfil,nomePendente,pularNome} from "../treino/nome";
+import {arrumarNome,gravarNome,nomePendente,pularNome} from "../treino/nome";
 import {usarMeta,usarSituacao} from "../treino/situacaoConta";
 import "./convite.css";
 
@@ -10,12 +10,28 @@ import "./convite.css";
  */
 export function PedirNome(){
   const ativa=usarSituacao()==="ativa";
-  usarMeta();
-  const [nome,chamar]=useState(nomeDoPerfil);
+  const meta=usarMeta();
+  const usuario=contaDoEstudo();
+  if(!ativa||!usuario)return null;
+  return <Pedido key={usuario} usuario={usuario} meta={meta}/>;
+}
+
+const adiados=new Set<string>();
+
+function Pedido({usuario,meta}:{usuario:string;meta:Record<string,unknown>}){
+  const [nome,chamar]=useState("");
   const [sobrenome,completar]=useState("");
   const [estado,mudar]=useState<"livre"|"salvando"|"erro"|"fechado">("livre");
-  const usuario=contaDoEstudo();
-  if(!ativa||!usuario||estado==="fechado"||!nomePendente(usuario)) return null;
+  if(estado==="fechado")return null;
+  if(!nomePendente(usuario,meta)){
+    if(meta.ped_formacao!=null||adiados.has(usuario))return null;
+    return <section className="pedir-nome">
+      <div><h2>Qual é seu objetivo de estudo?</h2>
+        <p>Você pode informar sua etapa e a prova que está preparando.</p></div>
+      <a className="botao" href="#/minha-conta">Informar formação</a>
+      <button className="botao" type="button" onClick={()=>{adiados.add(usuario);mudar("fechado")}}>Agora não</button>
+    </section>;
+  }
   async function salvar(e:FormEvent){
     e.preventDefault();
     if(estado==="salvando"||arrumarNome(nome).length<2) return;

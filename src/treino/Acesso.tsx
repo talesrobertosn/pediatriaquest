@@ -1,6 +1,8 @@
 import {useId,useRef,useState,type FormEvent} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {Eye,EyeOff,Mail,ArrowRight} from "lucide-react";
+import {FormacaoConta} from "./FormacaoConta";
+import {dadosFormacao} from "./formacao";
 import {arrumarNome} from "./nome";
 import {contagemVisitante,treinoVisitante} from "./historico";
 import "./acesso.css";
@@ -43,7 +45,7 @@ export function Acesso({cliente,google,inicial="entrar"}:{cliente:SupabaseClient
     if(ocupado||modo===proximo)return;
     mudar(proximo);limpar();falhar("");avisar("");
   }
-  async function enviar(peloGoogle=false){
+  async function enviar(peloGoogle=false,campos?:FormData){
     if(ocupado)return;
     falhar("");avisar("");
     if(!peloGoogle&&criar&&senha!==repetida){
@@ -61,7 +63,7 @@ export function Acesso({cliente,google,inicial="entrar"}:{cliente:SupabaseClient
         :link
           ?await auth.signInWithOtp({email:endereco,options:{emailRedirectTo:redirectTo,shouldCreateUser:false}})
           :criar
-            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
+            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{...(campos?{ped_formacao:dadosFormacao(campos)}:{}),nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
             :await auth.signInWithPassword({email:endereco,password:senha});
       if(resultado.error){
         const {code,status}=resultado.error;
@@ -81,7 +83,7 @@ export function Acesso({cliente,google,inicial="entrar"}:{cliente:SupabaseClient
       falhar("Não foi possível conectar. Confira sua conexão e tente novamente.");
     }finally{aguardar(false)}
   }
-  function submeter(e:FormEvent<HTMLFormElement>){e.preventDefault();void enviar()}
+  function submeter(e:FormEvent<HTMLFormElement>){e.preventDefault();void enviar(false,criar?new FormData(e.currentTarget):undefined)}
   return <section className="ped-acesso" aria-labelledby={id+"-titulo"}>
     <h2 id={id+"-titulo"}>{criar?"Crie sua conta":link?"Receba um link de acesso":"Entre na sua conta"}</h2>
     {visitante&&<p className="pa-visitante"><strong>Treino sem login neste navegador</strong><br/>
@@ -100,7 +102,11 @@ export function Acesso({cliente,google,inicial="entrar"}:{cliente:SupabaseClient
           placeholder="Como podemos chamar você?" autoComplete="given-name" disabled={ocupado} value={nome} onChange={e=>chamar(e.target.value)}/>
         <label htmlFor={id+"-sobrenome"}>Sobrenome · opcional</label>
         <input id={id+"-sobrenome"} name="family-name" type="text" maxLength={60}
-          autoComplete="family-name" disabled={ocupado} value={sobrenome} onChange={e=>completar(e.target.value)}/></>}
+          autoComplete="family-name" disabled={ocupado} value={sobrenome} onChange={e=>completar(e.target.value)}/>
+      </>}
+      <details hidden={!criar}><summary>Formação e objetivo de estudo · opcional</summary>
+        <FormacaoConta ocupado={!criar||ocupado}/>
+      </details>
       <label htmlFor={id+"-email"}>E-mail</label>
       <input id={id+"-email"} name="email" type="email" required autoComplete="username" autoCapitalize="none"
         spellCheck={false} disabled={ocupado} value={email} onChange={e=>editar(e.target.value)}/>
