@@ -71,7 +71,7 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
     <section className="ini-nivel ini-sobre" aria-labelledby="ini-sobre-titulo">
       <h2 id="ini-sobre-titulo">Ped Questões: questões de pediatria para o TEP</h2>
       <p>O Ped Questões reúne provas do Título de Especialista em Pediatria e outras provas de pediatria{n?<>, com o TEP de {n.de} a {n.ate}</>:null}.
-        Estude por prova ou por tema, revise o que errou e acompanhe o seu desempenho. As {ferramentas.length} calculadoras e os resumos ainda aguardam revisão clínica.</p>
+        Estude por prova ou por tema, revise o que errou e acompanhe o seu desempenho. As {ferramentas.length} calculadoras ainda aguardam revisão clínica.</p>
       <nav aria-label="Conheça o acervo e organize o estudo">
         <h3>Páginas por assunto</h3>
         <ul>

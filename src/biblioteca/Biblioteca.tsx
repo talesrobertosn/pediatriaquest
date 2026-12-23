@@ -200,7 +200,7 @@ function Salao({livros}:{livros:Livro[]}){
       :filtrados.length>0&&<Lista filtrados={filtrados} agrupar={ordem==="area"&&!palavras.length} leitura={leitura} questoes={nQuestoes} favoritos={est.favoritos}
           grifos={new Map(indexados.map(x=>[x.l.id,x.grifos]))} aoAbrir={abrirFicha}/>}
 
-    <p className="bb-nota">Os resumos são material de estudo do Ped Questões, em revisão clínica. As questões ligadas a cada tema vêm da classificação do acervo do site.</p>
+    <p className="bb-nota">Os resumos são material de estudo do Ped Questões e não orientam atendimento. As questões ligadas a cada tema vêm da classificação do acervo do site.</p>
     {portao&&<PortaoConta motivo="grifo" fechar={()=>abrirPortao(false)}/>}
     {ficha&&<Ficha livro={ficha} leitura={leitura(ficha)} questoes={ligacoes?nQuestoes(ficha):null} grifos={indexados.find(x=>x.l.id===ficha.id)?.grifos??0}
       favorito={est.favoritos.includes(ficha.id)} aoFavoritar={()=>{if(semConta){abrirFicha(null);abrirPortao(true)}else est.alternar("favoritos",ficha.id)}} aoFechar={()=>abrirFicha(null)}/>}

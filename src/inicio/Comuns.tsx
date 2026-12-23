@@ -87,7 +87,7 @@ export function Estante(){
       <p className="ini-selo"><BookOpen size={15} aria-hidden="true"/> Biblioteca de resumos</p>
       <h3 id="ini-estante-titulo"><a href="#/resumos">Resumos do TEP, área por área.</a></h3>
       <p>{resumos?<><b>{resumos.length} resumos</b> em {areas.length} áreas{feitos>0?<>, {feitos} {feitos===1?"lido":"lidos"}</>:null}. </>:null}
-        Prévia para estudo: os textos aguardam revisão clínica e não devem orientar atendimento.</p>
+        Material de estudo para o TEP. Não use para orientar atendimento.</p>
       {sugestao&&<a className="ini-ficha" href={"#/resumos/"+encodeURIComponent(sugestao.id)}>
         <span className="ini-ficha__selo">{lendo?<><Clock3 size={14} aria-hidden="true"/> Continue de onde parou</>:<><Star size={14} aria-hidden="true"/> Um resumo para começar</>}</span>
         <strong>{sugestao.titulo}</strong>

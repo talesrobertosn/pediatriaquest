@@ -141,7 +141,7 @@ export function Visao({p,plano,questoes,dados,agora,painel,aoPainel,iniciar,aoAj
               :!leitura.length?<p className="cg-nota">Os temas {diaLeitura.deHoje?"de hoje":"desse dia"} ainda não têm resumo próprio. Veja a <a className="cg-link" href="#/resumos">Biblioteca</a>.</p>
               :<ListaResumos destaque itens={leitura} total={diaLeitura.total}/>}
             {leitura.length>0 && <div className="cg-linha"><button type="button" className="cg-mini" aria-pressed={leituraFeita} onClick={()=>aoPainel({leitura:leituraFeita?undefined:hoje})}>{leituraFeita?"Leitura feita · desfazer":"Marcar leitura como feita"}</button>
-              <span className="cg-nota">Prévias em revisão clínica: servem para estudo, não para atendimento.</span></div>}
+              <span className="cg-nota">Servem para estudo, não para atendimento.</span></div>}
             <FlashcardsDoDia ids={treino} porId={porId}/>
           </div>
           <div className={"cg-passo cg-questoes"+(metaFeita?" cg-passo--feito":"")}>

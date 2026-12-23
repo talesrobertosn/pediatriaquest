@@ -348,7 +348,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <span><strong>Revisão</strong><span>O que você errou ou marcou com dúvida volta no dia certo. A fila de hoje está aqui.</span></span>
         <ArrowRight size={18} aria-hidden="true"/></a>
       <a className="tq-proximo__cartao" href="#/resumos"><Objeto id="resumos"/>
-        <span><strong>Resumos do TEP</strong><span>{resumos.length?resumos.length+" resumos em prévia, aguardando revisão clínica.":"Biblioteca em prévia, aguardando revisão clínica."} Os assuntos com resumo têm o botão de leitura ao lado.</span></span>
+        <span><strong>Resumos do TEP</strong><span>Material de estudo por assunto. Os assuntos com resumo têm o botão de leitura ao lado.</span></span>
         <ArrowRight size={18} aria-hidden="true"/></a>
     </section>
 
