@@ -1,5 +1,4 @@
 import {Star} from "lucide-react";
-import mochila from "../arte/estudo/mochila.webp";
 import {IconeCartao,IconePix} from "./IconesPagamento";
 import {cobranca,desconto,economia,planos,porMes,reais,semMoeda,type Plano} from "./planos";
 
@@ -15,7 +14,6 @@ export function CartoesPlanos({aberta,aoEscolher,local="topo"}:{aberta:boolean;a
       const titulo=`vd-plano-${local}-${p.id}`,menos=desconto(p);
       return <li key={p.id} className={`vd-plano vd-plano--${p.id}`+(p.destaque?" vd-plano--destaque":"")} aria-labelledby={titulo}>
         {p.destaque&&<span className="vd-plano__selo"><Star size={13} aria-hidden="true"/> Melhor preço</span>}
-        {p.destaque&&local==="topo"&&<img className="vd-plano__bau" src={mochila} alt="" width={76} height={76} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>}
         <header className="vd-plano__topo"><h3 id={titulo}>{p.nome}</h3><span className="vd-plano__tamanho">{p.tamanho}</span></header>
         <p className="vd-plano__chamada">{p.chamada}</p>
         <p className="vd-plano__mes"><small>R$</small><strong>{semMoeda(porMes(p))}</strong><small>/mês</small></p>

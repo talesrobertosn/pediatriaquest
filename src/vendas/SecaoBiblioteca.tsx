@@ -1,5 +1,7 @@
 import {useEffect,useState} from "react";
 import {ArrowRight,Check} from "lucide-react";
+import capa from "../arte/capas/adolescencia.webp";
+import lombadas from "../arte/turma/lombadas.webp";
 import {biblioteca,type ResumoBiblioteca} from "../inicio/dados";
 import {usarProximidade} from "../inicio/usarProximidade";
 import {trecho} from "./temas";
@@ -27,7 +29,7 @@ export function SecaoBiblioteca(){
     <div className="vd-bib__grade">
       <ol className="vd-bib__passos">{como.map(([titulo,texto],i)=><li key={titulo} data-revelar><span className="px-numero" aria-hidden="true">{i+1}</span><div><h3>{titulo}</h3><p>{texto}</p></div></li>)}</ol>
       <a className="vd-bib__cartao" href={"#/resumos/"+trecho.id} data-revelar>
-        <span className="vd-bib__fonte">{trecho.fonte}</span>
+        <span className="vd-bib__fonte"><img src={capa} alt="" width={52} height={52} loading="lazy" decoding="async"/>{trecho.fonte}</span>
         <span className="vd-bib__texto">{trecho.texto}</span>
         <span className="vd-bib__questao"><span className="vd-bib__selo">Na prova</span><span className="vd-bib__conceito">{trecho.naProva[0].toUpperCase()+trecho.naProva.slice(1)}</span></span>
         <span className="vd-bib__legenda">Trecho real do resumo. <b>Ler o resumo <ArrowRight size={13} aria-hidden="true"/></b></span>
@@ -38,6 +40,7 @@ export function SecaoBiblioteca(){
         <ul className="vd-lista">{usar.map(([titulo,texto])=><li key={titulo}><Check size={16} aria-hidden="true"/><span><strong>{titulo}</strong> {texto}</span></li>)}</ul>
         <p className="vd-nota">Material de estudo, ainda em revisão pela pediatra. Não use para orientar atendimento.</p></div>
       <div className="vd-bib__estante">
+        <img className="vd-bib__lombadas" src={lombadas} alt="" width={1248} height={512} loading="lazy" decoding="async"/>
         <p className="vd-bib__estante-titulo">Já na estante</p>
         {resumos.length>0&&<ul>{resumos.slice(0,6).map(r=><li key={r.id}><a href={"#/resumos/"+encodeURIComponent(r.id)}><i aria-hidden="true"/><span>{r.titulo}</span><small>~{r.minutos} min</small></a></li>)}</ul>}
         <a className="vd-link vd-bib__todos" href="#/resumos">Ver a estante inteira <ArrowRight size={14} aria-hidden="true"/></a>

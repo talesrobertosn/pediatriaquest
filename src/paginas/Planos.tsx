@@ -1,12 +1,20 @@
 import {useEffect,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from "react";
-import {ArrowRight,Check,Clock3,House,LockKeyhole,Mail,ShieldCheck,Smartphone} from "lucide-react";
-import livros from "../arte/estudo/livros.webp";
-import lupa from "../arte/estudo/lupa.webp";
-import relogio from "../arte/cronograma/mini-simulado.webp";
-import gigi from "../arte/turma/leitura-gigi-1.webp";
-import varandaDia from "../arte/quadros/flashcards-dia.webp";
-import varandaNoite from "../arte/quadros/flashcards-noite.webp";
-import {Objeto} from "../componentes/Objeto";
+import {ArrowRight,Check,LockKeyhole,Mail,ShieldCheck} from "lucide-react";
+import gigi from "../arte/turma/caderno-gigi.webp";
+import tata from "../arte/turma/leitura-tata-1.webp";
+import pepe from "../arte/turma/leitura-pepe-1.webp";
+import ambulancia from "../arte/capas/emergencia.webp";
+import estetoscopio from "../arte/estudo/estetoscopio.webp";
+import casa from "../arte/estudo/casa.webp";
+import infectologia from "../arte/capas/infectologia.webp";
+import respiratorio from "../arte/capas/respiratorio.webp";
+import crescimento from "../arte/capas/crescimento-e-nutricao.webp";
+import atlas from "../arte/novidades/atlas.webp";
+import exantemas from "../arte/novidades/exantemas.webp";
+import vacinas from "../arte/novidades/vacinas.webp";
+import calculadoras from "../arte/novidades/calculadoras.webp";
+import dificeis from "../arte/novidades/dificeis.webp";
+import desempenho from "../arte/casa/desempenho-dia.webp";
 import {useTurma} from "../componentes/Turma";
 import {usarNome} from "../treino/nome";
 import {maisDeQuestoes} from "../totalQuestoes";
@@ -21,6 +29,10 @@ import {plano,planos,porMes,reais,vendasAbertas} from "../vendas/planos";
 import {areasQueCaem,assuntosQueCaem} from "../vendas/temas";
 import {usarRevelar} from "../vendas/usarRevelar";
 import "./planos.css";
+
+const cenarios=import.meta.glob<string>("../arte/{casa/{calculadoras,treinar,varanda},quadros/flashcards,investiga/capa}-{dia,noite}.webp",{eager:true,import:"default"});
+/** O cenário acompanha o tema, como nas outras páginas: de dia no claro, de noite no escuro. */
+const usarCenario=(nome:string)=>cenarios[`../arte/${nome}-${useTurma().escuro?"noite":"dia"}.webp`];
 
 /*
  * Página de vendas: a do Orto Questões (src/paginas/Assinatura.tsx), com os textos, a arte e as regras do Ped. Os planos
@@ -80,16 +92,18 @@ function Cabeca({id,sobre,titulo,children}:{id:string;sobre:string;titulo:ReactN
 }
 
 function Topo({alvo,nome}:{alvo:RefObject<HTMLElement>;nome:string}){
+  const cenario=usarCenario("casa/calculadoras");
   return <section className="vd-heroi" ref={alvo} aria-labelledby="vd-titulo">
+    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}} draggable={false}/></div>
     <div className="vd-heroi__texto">
       <p className="tr-heroi__selo">Planos do Ped Questões</p>
       <h1 id="vd-titulo">{nome?nome+", o":"O"} plantão já ocupa o seu dia. <em>O que estudar, deixe com a gente.</em></h1>
-      <p className="vd-heroi__lide">Você diz a data da prova e quanto tempo tem. O cronograma monta a lista de cada dia, e você só abre e faz: entre um paciente e outro, no descanso do plantão ou à noite em casa.</p>
+      <p className="vd-heroi__lide">Você diz a data da prova e quanto tempo tem. O cronograma monta a lista de cada dia com <strong>{maisDeQuestoes}</strong>, contando os simulados, e você só abre e faz.</p>
     </div>
-    <aside className="vd-heroi__lado" aria-label="O acervo">
-      <img src={livros} alt="" width={64} height={64} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
-      <p className="vd-total"><strong>{maisDeQuestoes[0].toUpperCase()+maisDeQuestoes.slice(1)}</strong> <span>para treinar, contando os simulados.</span></p>
-    </aside>
+    <div className="vd-heroi__lado" aria-hidden="true">
+      <img className="vd-ator--gigi" src={gigi} alt="" width={560} height={560} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
+      <img className="vd-ator--tata" src={tata} alt="" width={420} height={420} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
+    </div>
     <div className="vd-heroi__planos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
       <CartoesPlanos aberta={vendasAbertas} local="topo"/>
       {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
@@ -111,18 +125,19 @@ function Rodape(){
 }
 
 const momentos=[
-  [Clock3,"No descanso do plantão","Quinze minutos viram dez questões do assunto certo. Sem escolher filtro, sem pensar no que fazer."],
-  [Smartphone,"Entre um paciente e outro","Abre no celular, faz algumas, fecha. O site guarda onde você parou e o plano conta o que já foi feito."],
-  [House,"À noite, em casa","Senta, faz a lista do dia e descansa. O que fica para amanhã já está marcado."]
+  [ambulancia,"No descanso do plantão","Quinze minutos viram dez questões do assunto certo. Sem escolher filtro, sem pensar no que fazer."],
+  [estetoscopio,"Entre um paciente e outro","Abre no celular, faz algumas, fecha. O site guarda onde você parou e o plano conta o que já foi feito."],
+  [casa,"À noite, em casa","Senta, faz a lista do dia e descansa. O que fica para amanhã já está marcado."]
 ] as const;
 function Tempo(){
+  const cenario=usarCenario("casa/treinar");
   return <section className="vd-secao vd-tempo" aria-labelledby="vd-tempo">
     <Cabeca id="vd-tempo" sobre="O que mais falta na escala" titulo={<>Não falta vontade. <em>Falta tempo.</em></>}>Plantão, enfermaria, ambulatório, sala de parto. Quando sobra meia hora, o pior é gastar dez minutos decidindo o que estudar. O plano existe para isso: cada minuto livre vira a questão certa.</Cabeca>
     <div className="vd-tempo__grade">
-      <ul className="vd-momentos">{momentos.map(([Icone,quando,texto])=><li key={quando} className="vd-momento" data-revelar>
-        <span className="vd-momento__icone"><Icone size={20} aria-hidden="true"/></span><div><h3>{quando}</h3><p>{texto}</p></div></li>)}</ul>
+      <ul className="vd-momentos">{momentos.map(([arte,quando,texto])=><li key={quando} className="vd-momento" data-revelar>
+        <img src={arte} alt="" width={68} height={68} loading="lazy" decoding="async" draggable={false}/><div><h3>{quando}</h3><p>{texto}</p></div></li>)}</ul>
       <div className="vd-promessa" data-revelar>
-        <img src={relogio} alt="" width={72} height={72} loading="lazy" decoding="async" draggable={false}/>
+        <img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/>
         <p className="vd-promessa__texto"><strong>A promessa é simples:</strong> você abre o site e o dia de hoje já está pronto. Faz, fecha, segue a vida. O repertório vem do treino de todo dia, um pouco por vez.</p>
       </div>
     </div>
@@ -145,6 +160,7 @@ function Cronograma(){
   </section>;
 }
 
+const artesDasAreas=[infectologia,respiratorio,crescimento];
 function Temas(){
   return <section className="vd-secao vd-temas" aria-labelledby="vd-temas">
     <div>
@@ -157,10 +173,10 @@ function Temas(){
       <a className="vd-link" href="#/temas" data-revelar>Ver a página dos temas <ArrowRight size={14} aria-hidden="true"/></a>
     </div>
     <figure className="vd-ranking" data-revelar aria-label="Começo do ranking das áreas do TEP">
-      <figcaption><Objeto id="desempenho"/> Ranking das áreas <small>pelo que o TEP já cobrou</small></figcaption>
+      <figcaption>Ranking das áreas <small>pelo que o TEP já cobrou</small></figcaption>
       <ol>
-        {areasQueCaem.map((a,i)=><li key={a.nome} style={{"--largura":a.barra+"%"} as CSSProperties}><b>{i+1}º</b><span className="vd-ranking__nome">{a.nome}<i/></span></li>)}
-        {[64, 58, 52].map((l,i)=><li key={l} className="vd-ranking__oculto" aria-hidden="true" style={{"--largura":l+"%"} as CSSProperties}><b>{i+4}º</b><span className="vd-ranking__nome">██████████<i/></span></li>)}
+        {areasQueCaem.map((a,i)=><li key={a.nome} style={{"--largura":a.barra+"%"} as CSSProperties}><img src={artesDasAreas[i]} alt="" width={54} height={54} loading="lazy" decoding="async"/><span className="vd-ranking__nome"><span><b>{i+1}º</b>{a.nome}</span><i/></span></li>)}
+        {[64, 58, 52].map((l,i)=><li key={l} className="vd-ranking__oculto" aria-hidden="true" style={{"--largura":l+"%"} as CSSProperties}><span/><span className="vd-ranking__nome">██████████<i/></span></li>)}
       </ol>
       <div className="vd-ranking__assuntos"><p>Os assuntos campeões:</p>
         <ul>{assuntosQueCaem.map(n=><li key={n}>{n}</li>)}<li className="vd-ranking__trava"><LockKeyhole size={12} aria-hidden="true"/> o ranking completo, com a sua conta</li></ul></div>
@@ -184,8 +200,9 @@ const engenharia=[
   ["Escrevemos as questões","A partir disso e dos livros, escrevemos questões novas no formato do TEP, com comentário."]
 ];
 function Simulados(){
+  const cenario=usarCenario("investiga/capa");
   return <section className="vd-secao vd-engenharia" aria-labelledby="vd-simulados">
-    <div className="vd-engenharia__arte" aria-hidden="true" data-revelar><img src={lupa} alt="" width={180} height={150} loading="lazy" decoding="async" draggable={false}/></div>
+    <div className="vd-engenharia__arte" aria-hidden="true" data-revelar><img src={cenario} alt="" width={900} height={506} loading="lazy" decoding="async" draggable={false}/></div>
     <div>
       <Cabeca id="vd-simulados" sobre="Ped Questões Simulados" titulo={<>Engenharia reversa <em>da banca.</em></>}>As provas oficiais acabam. Para você treinar além delas, escrevemos questões do jeito que a prova costuma perguntar.</Cabeca>
       <ol className="vd-engenharia__passos">{engenharia.map(([titulo,texto],i)=><li key={titulo} data-revelar><span className="px-numero" aria-hidden="true">{i+1}</span><div><h3>{titulo}</h3><p>{texto}</p></div></li>)}</ol>
@@ -195,30 +212,30 @@ function Simulados(){
 }
 
 function Flashcards(){
-  const {escuro}=useTurma();
+  const cenario=usarCenario("quadros/flashcards");
   return <section className="vd-secao vd-flash" aria-labelledby="vd-flash">
     <div>
       <Cabeca id="vd-flash" sobre="Revisão e flashcards" titulo={<>O que você erra <em>volta na hora certa.</em></>}>Você responde e diz se teve certeza. O que errou volta logo; o que acertou com certeza volta bem mais tarde.</Cabeca>
       <ul className="vd-lista" data-revelar>{["Revisão marcada sem planilha nem anotação","Caderno de erros montado sozinho","Um flashcard leva segundos: cabe na fila do café"].map(x=><li key={x}><Check size={15} aria-hidden="true"/> {x}</li>)}</ul>
       <a className="vd-link" href="#/flashcards" data-revelar>Conhecer os flashcards <ArrowRight size={14} aria-hidden="true"/></a>
     </div>
-    <img className="vd-flash__capa" src={escuro?varandaNoite:varandaDia} alt="" width={520} height={325} loading="lazy" decoding="async" data-revelar/>
+    <img className="vd-flash__capa" src={cenario} alt="" width={1600} height={640} loading="lazy" decoding="async" data-revelar/>
   </section>;
 }
 
 const recursos=[
-  ["desempenho","Desempenho por tema","Seu acerto em cada área, os temas que estão ficando para trás e onde vale gastar o próximo minuto.","/desempenho",""],
-  ["plantao","Atlas 3D","Anatomia de um adulto para girar, aproximar e explorar por camadas, no navegador.","/atlas",""],
-  ["livro","Manual de exantemas","Monte o quadro da criança e compare as doenças lado a lado.","/exantemas",""],
-  ["vacinas","Vacinas","O calendário vacinal por idade.","/vacinas","Prévia"],
-  ["revisao","Caderno de erros","As questões que você errou, juntas, para refazer até acertar.","/erros",""],
-  ["taxa","Calculadoras","Para estudo. Ainda não foram revisadas pela pediatra: não use com paciente.","/calculadoras","Em teste"]
+  [desempenho,"Desempenho por tema","Seu acerto em cada área, os temas que estão ficando para trás e onde vale gastar o próximo minuto.","/desempenho",""],
+  [atlas,"Atlas 3D","Anatomia de um adulto para girar, aproximar e explorar por camadas, no navegador.","/atlas",""],
+  [exantemas,"Manual de exantemas","Monte o quadro da criança e compare as doenças lado a lado.","/exantemas",""],
+  [vacinas,"Vacinas","O calendário vacinal por idade.","/vacinas","Prévia"],
+  [dificeis,"Caderno de erros","As questões que você errou, juntas, para refazer até acertar.","/erros",""],
+  [calculadoras,"Calculadoras","Para estudo. Ainda não foram revisadas pela pediatra: não use com paciente.","/calculadoras","Em teste"]
 ] as const;
 function Recursos(){
   return <section className="vd-secao" aria-labelledby="vd-recursos">
     <Cabeca id="vd-recursos" sobre="Tudo o que vem junto" titulo={<>E para saber <em>se você está pronto.</em></>}>Os três planos liberam tudo isto. Nenhum recurso fica de fora do mensal.</Cabeca>
-    <div className="vd-recursos">{recursos.map(([objeto,titulo,texto,destino,estado])=><a key={titulo} className="vd-recurso" href={"#"+destino} data-revelar>
-      <Objeto id={objeto}/><h3>{titulo}{estado&&<small>{estado}</small>}</h3><p>{texto}</p><span className="vd-recurso__ver">Ver como funciona <ArrowRight size={13} aria-hidden="true"/></span></a>)}</div>
+    <div className="vd-recursos">{recursos.map(([arte,titulo,texto,destino,estado])=><a key={titulo} className="vd-recurso" href={"#"+destino} data-revelar>
+      <img src={arte} alt="" width={612} height={304} loading="lazy" decoding="async"/><h3>{titulo}{estado&&<small>{estado}</small>}</h3><p>{texto}</p><span className="vd-recurso__ver">Ver como funciona <ArrowRight size={13} aria-hidden="true"/></span></a>)}</div>
   </section>;
 }
 
@@ -253,11 +270,13 @@ function Duvidas(){
 }
 
 function Fim({alvo,nome}:{alvo:RefObject<HTMLElement>;nome:string}){
+  const cenario=usarCenario("casa/varanda");
   return <section className="vd-final" ref={alvo} aria-labelledby="vd-final">
-    <div className="vd-final__cabeca" data-revelar>
-      <img className="vd-final__gigi" src={gigi} alt="" width={96} height={96} loading="lazy" decoding="async" draggable={false}/>
+    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/></div>
+    <div className="vd-final__cabeca">
       <div><h2 id="vd-final">{nome?nome+", que tal":"Que tal"} deixar o próximo dia de estudo pronto?</h2>
         <p>Mensal, semestral ou anual: os três liberam os mesmos recursos.</p></div>
+      <img className="vd-final__pepe" src={pepe} alt="" width={420} height={420} loading="lazy" decoding="async" draggable={false}/>
     </div>
     <CartoesPlanos aberta={vendasAbertas} local="final"/>
     <p className="vd-final__gratis">{vendasAbertas?"Ainda não é a hora?":"Nada é cobrado hoje."} <a href="#/treinar">{vendasAbertas?"Comece por um treino":"Comece agora por um treino"}</a>.</p>
