@@ -20,7 +20,7 @@ export function carregar(pasta=process.env.PED_PACOTES) {
     const arquivo=join(pasta,nome,"simulados.json");
     if(existsSync(arquivo)) pacotes.push([nome,ler(arquivo)]);
   }
-  return {catalogo:provas(), biblioteca:ler("public/biblioteca-tep.json"), pacotes,
+  return {exantemas:ler("public/exantemas/doencas.json"),catalogo:provas(), biblioteca:ler("public/biblioteca-tep.json"), pacotes,
     baralhos:json("public/flashcards"), comentarios:json("public/provas/comentarios"),
     figuras:arquivos("public/figuras",/\.(?:jpe?g|png|webp|gif|svg|avif)$/i).map(a=>a.slice("public/".length))};
 }
@@ -73,7 +73,7 @@ function conferirTexto(texto, erro, questao, figura) {
   return secoes;
 }
 
-export function conferir({catalogo,biblioteca,figuras,comentarios,baralhos,pacotes=[]}){
+export function conferir({exantemas=[],catalogo,biblioteca,figuras,comentarios,baralhos,pacotes=[]}){
   const erros=new Set(), disponiveis=new Set(figuras), usadas=new Set();
   const questoes=new Set(), oficiais=new Set(), donos=new Map(), destinos=new Set();
   function registrar(id,origem){
@@ -111,6 +111,12 @@ export function conferir({catalogo,biblioteca,figuras,comentarios,baralhos,pacot
       if(valor.arquivo?.startsWith("figuras/")) figura(origem,valor.arquivo);
       for(const campo of Object.values(valor)) imagens(origem,campo);
     }
+  }
+  for(const d of exantemas){
+    const nome="exantemas/"+d.id;
+    if(d.resumo&&!biblioteca.some(l=>l.id===d.resumo)) erros.add(nome+": resumo inexistente: "+d.resumo);
+    for(const q of d.questoes??[]) if(!questoes.has(q)) erros.add(nome+": questão inexistente: "+q);
+    for(const f of d.figuras??[]) figura(nome,"figuras/"+f.arquivo);
   }
   for(const livro of biblioteca){
     for(const r of [livro,livro.aprofundamento].filter(Boolean)){
