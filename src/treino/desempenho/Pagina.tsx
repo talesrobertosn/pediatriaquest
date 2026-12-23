@@ -203,7 +203,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
           <p className="dp-rotulo"><Target size={16} aria-hidden="true"/> Próximo assunto · {sugestao.linha.tema}</p>
           <h2 id="dp-proximo">{sugestao.linha.nome}</h2>
           <p>Você acertou <strong>{n(sugestao.linha.certas)} de {n(sugestao.linha.n)}</strong> na primeira tentativa no período selecionado.
-            {" "}O assunto apareceu em {plural(sugestao.linha.incidencia,"questão objetiva","questões objetivas")} do TEP no acervo.
+            {sugestao.linha.incidencia>0&&" O assunto já apareceu nas objetivas do TEP."}
             {sugestao.linha.n<MINIMO_LEITURA&&" A amostra ainda é pequena."}</p>
           <details>
             <summary>Por que este assunto? Ver questões</summary>
@@ -423,7 +423,7 @@ function Provas({ provas, comecar, historico }: { provas: ReturnType<typeof porP
             </div>
             {p.provavel&&<small>{AVISO_PROVAVEL}</small>}
             <Medidor valor={visto} fina />
-            <small>{plural(p.vistas, "questão vista", "questões vistas")} ({visto}%) · {plural(p.respostas, "resposta", "respostas")} no período</small>
+            <small>{visto}% do caderno visto · {plural(p.respostas, "resposta", "respostas")} no período</small>
             {novas.length > 0 && <button type="button" className="dp-botao dp-botao--pequeno" onClick={() => comecar(novas)} aria-label={`Continuar ${p.nome} com ${Math.min(10, novas.length)} inéditas`}>Continuar · {Math.min(10, novas.length)} inéditas <ArrowRight size={14} /></button>}
           </li>;
         })}

@@ -108,8 +108,8 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const [dispensado,dispensar]=useState(()=>ler(chaveConvite,false));
   const progresso=(id:string,lida:boolean)=>{
     const ids=secoes.indice.get(id)??[];
-    const n=ids.filter(i=>!estudo.respostas.has(i)).length;
-    return [lida?"Lida":"Não lida",ids.length?(n===0?"Todas respondidas":n===1?"Falta 1 questão":"Faltam "+n+" questões"):""].filter(Boolean).join(" · ");
+    const falta=ids.some(i=>!estudo.respostas.has(i));
+    return [lida?"Lida":"Não lida",ids.length?(falta?"Há questões por responder":"Todas respondidas"):""].filter(Boolean).join(" · ");
   };
   const partes=useMemo(()=>livro.secoes.filter(s=>s.nivel===2),[livro]);
 
@@ -485,7 +485,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
             {longo&&<a className="lr-acao" href={urlResumo(livro.id)}><BookOpen size={18}/><span>Voltar ao compacto</span></a>}
             {([["Questões de prova",provas],["Ped Simulados",simulados]] as const).map(([nome,ids])=>ids.length>0&&
               <button key={nome} type="button" className="lr-acao lr-acao--forte" disabled={praticando} onClick={()=>praticarTema(ids,nome)}>
-                <Target size={18}/><span><b>{nome}</b><small>Praticar {ids.length} {ids.length===1?"questão":"questões"}</small></span>
+                <Target size={18}/><span><b>{nome}</b><small>Praticar este tema</small></span>
               </button>)}
             {proximo&&<a className="lr-acao" href={urlResumo(proximo.id)}><ArrowRight size={18}/><span><b>Próximo resumo</b><small>{proximo.titulo}</small></span></a>}
             {destaques.length>0&&<button type="button" className="lr-acao" onClick={()=>abrirPainel("notas")}><NotebookPen size={18}/><span><b>Revisar meus destaques</b><small>{destaques.length} neste resumo</small></span></button>}
