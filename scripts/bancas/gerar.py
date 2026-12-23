@@ -15,6 +15,7 @@ SEM_IMAGEM = {("fuvest-especialidades-pediatricas-2025", n) for n in (5, 21, 49)
 # Conferidas no olho, página a página: (página, [retângulos], letras das alternativas). None tira o que não é figura.
 FUV, U20, U21, N21 = "fuvest-especialidades-pediatricas-2025", "ufg-2020-pneumologia-pediatrica", "ufg-2021-pre-requisito-pediatria", "ufg-2021-pre-requisito-pediatria-nefrologia"
 CURVA, TABELA = (5, [(38, 169, 549, 530)], ""), (12, [(143, 106, 450, 533)], "")
+CARTEIRA = (9, [(45, 298, 548, 528)], "")
 FIXAS = {
     (FUV, 51): (12, [(340, 231, 510, 380), (340, 383, 510, 514), (340, 518, 510, 637), (340, 640, 510, 786)], "ABCD"),
     (FUV, 52): (13, [(34, 243, 283, 449), (74, 510, 243, 672)], ""),
@@ -26,8 +27,25 @@ FIXAS = {
     (U20, 29): None, (U20, 30): (8, [(308, 482, 432, 646), (438, 482, 563, 648)], ""),
     (U21, 15): None, (U21, 16): CURVA, (U21, 17): CURVA,
     (N21, 48): None, (N21, 49): TABELA, (N21, 50): TABELA,
+    ("ufg-2022-neonatologia", 29): CARTEIRA, ("ufg-2022-neonatologia", 30): CARTEIRA,
     ("sbp-ten-2017", 70): None, ("sbp-ten-2018", 70): None,
 }
+# Trechos que a extração perdeu ou colou, refeitos do caderno.
+TROCAS = {
+    ("ses-pe-2026-grupo-22-neurologia-pediatrica", 45): ("atende os seguintes casos:", """atende os seguintes casos:
+
+Caso 1. Menina, 5 anos, foi levada à consulta de rotina pelos pais. Relatam que estão passando por um divórcio e a filha está com dificuldades de se adaptar à nova rotina. Questionam o que podem fazer para ajudar nesse processo, pois percebem que a criança está mais quieta e triste.
+
+Caso 2. Menino de 8 anos chega à consulta acompanhado por avó. Cuidadora traz como queixa que neto está mais agressivo, desde que o pai foi preso. Atualmente está morando com os avós, e a mãe o visita durante a semana dependendo dos horários de trabalho.
+
+Caso 3. Criança do sexo masculino, 3 anos, iniciou há 1 mês a vida escolar. Genitora refere que, nos primeiros dias de adaptação, chorou pedindo para voltar para casa. Hoje, no entanto, já conta quais brincadeiras fizeram na escola e fala dos amigos que fez. A mãe está preocupada, pois ainda precisou buscá-lo mais cedo um dia na última semana devido aos pedidos da criança.
+
+Ao fim do expediente, você reflete sobre os efeitos dos fatores estressantes no desenvolvimento infantil e classifica, respectivamente, os pacientes acima em relação aos tipos de estresse da seguinte forma:"""),
+}
+RODAPE = re.compile(r"\s*GRUPO \d+ [-–/] [A-ZÀ-Ú0-9 ]+[-–]?\s*$")
+TABELA_VAZIA = re.compile(r" Idade Ao nascer Meses Anos 2 3 4.*?Palivizumabe")
+TEMAS = json.loads(Path("scripts/bancas/temas.json").read_text(encoding="utf-8"))
+
 CITA = re.compile(r"\b(figuras?|imagem|imagens|gráficos?|curvas?|tabelas?|quadro abaixo|quadro a seguir|traçado|fotografia|foto|heredograma)\b|radiografias?[^.]{0,40}(a seguir|abaixo)|(a seguir|abaixo)[^.]{0,20}radiografia|observe", re.I)
 ler = lambda p: json.loads(p.read_text(encoding="utf-8"))
 def norma(s): return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", s.lower()))
@@ -128,8 +146,11 @@ for p in externas:
         if not distinta and n not in antigas[pid] and vistos.setdefault(k, (pid, n)) != (pid, n): fora["repetida em outro caderno"] += 1; continue
         letras = sorted(q["alternativas"])
         assert letras == list("ABCDEF"[:len(letras)]) and q["gabarito"] in letras, (pid, n)
-        alts = [limpo(q["alternativas"][l]) or "Imagem " + l for l in letras]
+        alts = [limpo(RODAPE.sub("", q["alternativas"][l])) or "Imagem " + l for l in letras]
         item = {"numero": n, "enunciado": limpo(q["enunciado"]), "alternativas": alts, "gabarito": q["gabarito"], "pagina": q["pagina"]}
+        if (pid, n) in TROCAS:
+            assert TROCAS[pid, n][0] in item["enunciado"]; item["enunciado"] = item["enunciado"].replace(*TROCAS[pid, n])
+        item["enunciado"] = TABELA_VAZIA.sub("", item["enunciado"])
         contexto = norma(q["enunciado"])[:90]
         if (pid, n) in FIXAS:
             if FIXAS[pid, n]:
@@ -140,7 +161,8 @@ for p in externas:
         elif ultimo.get("c") == contexto: item["imagem"] = ultimo["f"]
         elif CITA.search(q["enunciado"]): semFigura.append(f"{pid}:{n} p{q['pagina']} {CITA.search(q['enunciado']).group(0)} | {item['enunciado'][-110:]}")
         sai.append(item)
-        temas.setdefault(f"{pid}:{n}", {"area": "Pediatria", "tema": "Sem classificação", "subtema": "Sem subtema"})
+        tema, sub = TEMAS.get(f"{pid}:{n}", ("Sem classificação", "Sem subtema"))
+        temas[f"{pid}:{n}"] = {"area": "Pediatria", "tema": tema, "subtema": sub}
     faltou = antigas[pid] - {q["numero"] for q in sai}
     if faltou: print("ATENÇÃO, saiu do site:", pid, sorted(faltou))
     (SAIDA / (pid + ".json")).write_text(json.dumps(sai, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="")
