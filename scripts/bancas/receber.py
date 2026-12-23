@@ -8,6 +8,7 @@ noar = {p["id"] for p in json.loads(subprocess.run(["git", "show", "origin/main:
 NOMES = json.loads(Path("scripts/bancas/nomes.json").read_text(encoding="utf-8"))
 prontos = []
 # Escaneada, precisa de tratamento à parte; e a mesma prova que chegou com outro nome.
+CASAS = [("Secretaria de Saúde de Pernambuco", "SES-PE"), ("Hospital de Clínicas de Porto Alegre", "HCPA"), ("Grupo Hospitalar Conceição", "GHC"), ("UFCSPA / Santa Casa de Porto Alegre", "UFCSPA"), ("Hospital Universitário da Universidade Federal do Maranhão", "UFMA"), ("Universidade Federal de Santa Maria", "UFSM"), ("Universidade Federal do Estado do Rio de Janeiro", "Unirio"), ("Hospital Universitário Oswaldo Cruz — UPE", "HUOC/UPE"), ("CISAM — Universidade de Pernambuco", "CISAM/UPE"), ("Universidade de Pernambuco", "UPE"), ("Santa Luzia dOeste", "Santa Luzia d'Oeste")]
 FORA = {"fuvest-2024-acesso-direto", "fuvest-2024-especialidades-pediatricas", "verbena-2024-inhumas-medico-pediatra", "fgv-2022-manaus-pediatra", "fgv-2023-sjc-pediatra", "fgv-2024-caraguatatuba-pediatra"}
 for arq in sorted(a for l in lotes for a in l.glob("*.json")):
     pid = arq.stem
@@ -43,7 +44,18 @@ for arq in sorted(a for l in lotes for a in l.glob("*.json")):
     if pid.startswith("enare"): nome = f"Enare · Pediatria {ano}"
     nome = re.sub(r"· (?:S\d+ )?médico (?=pediatra|neo|neuro|cirurg|intensiv|plant|ambul)", "· ", nome, flags=re.I); nome = re.sub(r"(?<=· )\w", lambda m: m[0].upper(), nome).replace(" - pediatra", " pediatra")
     nome = re.sub(r"^Osasco ·", "Prefeitura de Osasco ·", nome)
-    if "-ii-" in pid: nome = re.sub(r" (\d{4})$", r", 2ª edição \1", re.sub(r" ii (?=\d{4}$)", " ", nome))
+    for longo, curto in CASAS: nome = re.sub("^" + longo + " · ", curto + " · ", nome)
+    if pid.startswith("ibade") and not nome.startswith(("Prefeitura", "IABAS")): nome = "Prefeitura de " + nome
+    if pid.startswith("upenet-2013-saude"): nome = nome.replace("SES-PE · ", "SES-PE · Concurso, ")
+    if re.search(r"· Residência médica – ", nome):
+        nome = nome.replace("Residência médica – acesso direto", "Acesso direto, pediatria").replace("Residência médica – pré-requisito em pediatria", "Pré-requisito em Pediatria").replace("Residência médica – ", "Residência, ")
+        nome = re.sub(r"(?<=Residência, )\w", lambda m: m[0].upper(), nome)
+        if "suplementar" in pid: nome = re.sub(r" (\d{4})$", r", prova suplementar \1", nome)
+    nome = nome.replace("Pré-requisito, pediatria", "Pré-requisito em Pediatria"); nome = re.sub(r"(?<=Pré-requisito, )\w", lambda m: m[0].upper(), nome)
+    if pid.startswith("ufsm") and pid.endswith("acesso-direto"): nome = f"UFSM · Acesso direto, pediatria {ano}"
+    for sem, com in (("Medico", "Médico"), ("pediatrica", "pediátrica"), ("pediatrico", "pediátrico"), ("Cirurgiao", "Cirurgião"), ("clinico", "clínico")): nome = nome.replace(sem, com)
+    nome = re.sub(r"· Médico (?:especialista )?(?=\w)", "· ", nome); nome = re.sub(r"(?<=· )\w", lambda m: m[0].upper(), nome)
+    if "-ii-" in pid and "2ª edição" not in nome: nome = re.sub(r" (\d{4})$", r", 2ª edição \1", re.sub(r" ii (?=\d{4}$)", " ", nome))
     nome = NOMES.get(pid, nome)
     print(pid, "|", nome, "|", len(qs), "sem gabarito", dom.get(None, 0), "preliminar", sum(bool(x.get("gabarito_preliminar")) for x in qs))
     (origem / arq.name).write_text(json.dumps(qs, ensure_ascii=False, indent=1), encoding="utf-8"); prontos.append(pid)
