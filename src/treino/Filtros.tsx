@@ -1,4 +1,4 @@
-import {origemChave,resumoChaves} from "./chaves";
+import {estimada,origemChave,resumoChaves} from "./chaves";
 import {carregarBanco} from "./Percentuais";
 import {faixas,type BancoReal} from "./provaReal";
 import {usarMaisErradas} from "./turma";
@@ -180,7 +180,11 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const quantidade=f.limite?Math.min(f.limite,total):total;
   const simulado=f.modo==="simulado";
   const minutos=Math.max(1,Math.round(quantidade*(simulado?1.5:0.8)));
-  const corrigidas=dados.historico.filter(t=>t.certa!==null);
+  const mapa=useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
+  const corrigidas=useMemo(()=>dados.historico.filter(t=>{
+    const q=mapa.get(t.id);
+    return t.certa!==null&&q&&!estimada(q);
+  }),[dados.historico,mapa]);
   const acerto=corrigidas.length?Math.round(100*corrigidas.filter(t=>t.certa).length/corrigidas.length):null;
   const respondidas=useMemo(()=>new Set(dados.historico.map(t=>t.id)).size,[dados.historico]);
 
@@ -246,7 +250,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   }
 
   const ids=useMemo(()=>total&&!pendente?montarSessao(filtrar(base,f),f,semente):[],[base,f,semente,total,pendente]);
-  const mapa=useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
+
 
   // Filtros fora do caminho principal que estão valendo, cada um com o seu "tirar".
   const valem:{rotulo:string;tirar:Partial<Recorte>}[]=[

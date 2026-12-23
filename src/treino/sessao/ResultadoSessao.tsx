@@ -66,7 +66,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
   }, [livros,r]);
   useEffect(()=>topo.current?.focus({preventScroll:true}),[]);
 
-  const media=mediaAnterior(dados,estado.criada);
+  const media=useMemo(()=>mediaAnterior(dados,estado.criada,acervo),[dados,estado.criada,acervo]);
   const diferenca=r.pct!==null&&media!==null?r.pct-media:null;
   const puladas=r.linhas.length-r.respondidas.length;
   const marcadas=questoes.filter(q=>estado.itens[q.id]?.revisar);
