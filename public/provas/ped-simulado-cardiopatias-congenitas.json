@@ -1,9 +1,9 @@
 [
  {
   "numero": 1,
-  "enunciado": "Recém-nascido a termo, com 20 horas de vida, apresenta cianose progressiva, sem gemido nem retrações. A saturação é de 68% em ar ambiente e, sob oxigênio a 100%, a PaO2 arterial é de 42 mmHg. A radiografia mostra pulmões sem opacidades e trama vascular diminuída. O hospital só terá ecocardiograma no dia seguinte. A conduta imediata é:",
+  "enunciado": "Recém-nascido a termo, com Apgar 9 e 10, desenvolve cianose progressiva com 20 horas de vida, sem gemido nem retrações. Os pulsos são simétricos e a perfusão é normal. A saturação é de 68% em ar ambiente e, sob oxigênio a 100%, a PaO2 na artéria radial direita é de 42 mmHg. A radiografia mostra pulmões sem opacidades e trama vascular diminuída. O hospital só terá ecocardiograma no dia seguinte. A conduta imediata é:",
   "alternativas": [
-   "aguardar o ecocardiograma antes de qualquer droga vasoativa",
+   "manter oxigênio a 100% e aguardar o ecocardiograma para escolher a droga",
    "iniciar infusão contínua de prostaglandina E1",
    "administrar indometacina por via venosa",
    "iniciar óxido nítrico inalatório como tratamento único"
@@ -33,8 +33,8 @@
   "numero": 3,
   "enunciado": "Recém-nascido de 39 semanas, assintomático, no alojamento conjunto, passa pela triagem com oximetria de pulso quando completa 30 horas: saturação de 98% na mão direita e de 93% no pé esquerdo. A conduta é:",
   "alternativas": [
-   "dar alta, pois as duas medidas estão acima de 90%",
-   "iniciar prostaglandina E1 imediatamente",
+   "considerar o teste normal, pois a mão direita está acima de 95%",
+   "solicitar ecocardiograma de imediato, sem nova medida",
    "repetir a oximetria após uma hora",
    "oferecer oxigênio e repetir a medida sob suplementação"
   ],
@@ -50,8 +50,8 @@
   "alternativas": [
    "realizar atriosseptostomia com balão",
    "suspender a prostaglandina por falha terapêutica",
-   "limitar o tratamento a aumentar a fração inspirada de oxigênio",
-   "aguardar a cirurgia de Jatene ao fim do primeiro mês sem outra intervenção"
+   "associar óxido nítrico inalatório e reavaliar em 24 horas",
+   "encaminhar direto para a operação de JATENE, sem ampliar a comunicação atrial"
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -135,12 +135,12 @@
  },
  {
   "numero": 10,
-  "enunciado": "Recém-nascido de 4 dias, com interrupção do arco aórtico, recebe prostaglandina E1 e a perfusão melhora apenas em parte. Antes da transferência, a equipe aumenta a dose. Qual efeito adverso, mais frequente com doses altas, exige preparo para intubação?",
+  "enunciado": "Recém-nascido de 4 dias, com interrupção do arco aórtico, recebe prostaglandina E1 e respira sem esforço em ar ambiente. Como a perfusão melhorou apenas em parte, a equipe aumenta a dose antes do transporte para o centro de cirurgia cardíaca. Entre os efeitos adversos da droga, qual obriga a deixar pronto o material de intubação, mesmo com o bebê respirando bem?",
   "alternativas": [
    "apneia",
-   "hipotermia",
-   "hipertensão arterial",
-   "bradicardia por bloqueio atrioventricular"
+   "hipertermia",
+   "hipotensão arterial",
+   "edema de mãos e pés"
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -153,8 +153,8 @@
   "enunciado": "Lactente de 4 meses com tetralogia de FALLOT começa a chorar após evacuar, fica muito cianótico e taquipneico no consultório. Ainda não há acesso venoso. A primeira medida é:",
   "alternativas": [
    "furosemida por via intramuscular",
-   "digoxina por via oral",
-   "expansão rápida com coloide",
+   "propranolol por via oral, para relaxar o infundíbulo",
+   "punção venosa para morfina, antes de qualquer outra medida",
    "posição joelho-tórax com oferta de oxigênio"
   ],
   "gabarito": "D",
@@ -184,8 +184,8 @@
   "alternativas": [
    "furosemida diária",
    "propranolol oral e controle da hemoglobina",
-   "restrição hídrica",
-   "oxigênio domiciliar contínuo como única medida"
+   "restrição hídrica e de sódio",
+   "oxigênio domiciliar contínuo"
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -195,7 +195,7 @@
  },
  {
   "numero": 14,
-  "enunciado": "Lactente de 2 meses com tetralogia de FALLOT e artérias pulmonares hipoplásicas mantém crise de hipóxia apesar de joelho-tórax, oxigênio, morfina, betabloqueador, cetamina, bicarbonato e vasoconstritor. O passo indicado é:",
+  "enunciado": "Lactente de 2 meses com tetralogia de FALLOT e artérias pulmonares hipoplásicas mantém crise de hipóxia apesar de joelho-tórax, oxigênio, morfina, betabloqueador, bicarbonato e vasoconstritor. O passo indicado é:",
   "alternativas": [
    "cirurgia paliativa de derivação sistêmico-pulmonar",
    "bandagem da artéria pulmonar",
@@ -289,7 +289,7 @@
    "pesquisar desdobramento fixo da segunda bulha",
    "comparar pulsos e pressão entre membros superiores e inferiores",
    "medir a envergadura",
-   "medir a saturação apenas na mão direita"
+   "procurar sopro abdominal de estenose da artéria renal"
   ],
   "gabarito": "B",
   "baseadaEm": [
