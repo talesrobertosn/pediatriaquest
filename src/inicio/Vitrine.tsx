@@ -4,8 +4,7 @@ import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
 import type {Questao} from "../treino/tipos";
-import {AteAProva,Cabeca,CartaoCronograma,Estante,QuadroTurma} from "./Comuns";
-import {milQuestoes} from "../totalQuestoes";
+import {AteAProva,Cabeca,Estante,QuadroTurma} from "./Comuns";
 import {usarCatalogo,numerosDoAcervo} from "./dados";
 
 const passos=[
@@ -15,21 +14,12 @@ const passos=[
   {objeto:"desempenho",titulo:"Seu desempenho por tema",texto:"Onde você acerta, onde erra e o que treinar a seguir."},
 ];
 
-/** As seções da vitrine do visitante, abaixo do quarto e da questão de amostra. */
+/** As seções da vitrine do visitante, abaixo das ferramentas. */
 export default function Vitrine({questoes}:{questoes:Questao[]|null}){
   const provas=usarCatalogo();
   const {guia}=useTurma();
   const n=provas?numerosDoAcervo(provas):null;
   return <>
-      <section className="ini-nivel ini-acervo" aria-label="O que há no acervo">
-        <p className="ini-rotulo">No acervo</p>
-        <dl className="ini-acervo__numeros" aria-busy={!n}>
-          <div><dt>questões, com os simulados</dt><dd>+{milQuestoes} mil</dd></div>
-          <div><dt>edições do TEP{n?", de "+n.de+" a "+n.ate:""}</dt><dd>{n?n.edicoesTep:"…"}</dd></div>
-          <div><dt>calculadoras em teste</dt><dd>{ferramentas.length}</dd></div>
-        </dl>
-      </section>
-
     <section className="ini-nivel ini-metodo" aria-labelledby="ini-metodo-titulo">
       <Cabeca id="ini-metodo-titulo" centro titulo="O que o Ped Questões faz por você" texto="Do primeiro enunciado ao dia da prova, o estudo segue um caminho só."/>
       <ol className="ini-jornada">
@@ -43,7 +33,7 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
     </section>
 
     <section className="ini-nivel" aria-labelledby="ini-dentro-titulo">
-      <Cabeca id="ini-dentro-titulo" titulo="Biblioteca"/>
+      <Cabeca id="ini-dentro-titulo" titulo="Resumos para ler e revisar"/>
       <div className="ini-galeria">
         <Estante/>
         <QuadroTurma/>
@@ -52,7 +42,6 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
 
     <section className="ini-nivel" aria-labelledby="ini-plano-titulo">
       <Cabeca id="ini-plano-titulo" titulo="Um plano até a prova"/>
-      <CartaoCronograma/>
       <AteAProva/>
     </section>
 
