@@ -6,7 +6,7 @@ export type Serie={nome:string;valores:number[]};
 export function teto(maximo:number){
   if(maximo<=4)return 4;
   const casa=10**Math.floor(Math.log10(maximo));
-  return [1,2,4,5,8,10].map(n=>n*casa).find(n=>n>=maximo)!;
+  return [1,2,4,6,8,10].map(n=>n*casa).find(n=>n>=maximo)!;
 }
 /** Colunas empilhadas. As setas andam de coluna em coluna e o valor é lido em voz alta. */
 export function Colunas({titulo,rotulos,series,formato=numero,parcial}:{titulo:string;rotulos:string[];series:Serie[];formato?:(n:number)=>string;parcial?:boolean}){
