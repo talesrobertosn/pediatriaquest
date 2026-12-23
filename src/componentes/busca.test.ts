@@ -3,6 +3,9 @@ import {paginasDeBusca} from "../../scripts/busca/index";
 import {gerar} from "../../scripts/blog/index";
 import {ferramentasComConferencia,EM_CONFERENCIA} from "../../nucleo/registro";
 import {daConsulta} from "../treino/filtros/consulta";
+import {listaProgramas,programasDe} from "../treino/programasR4";
+import {categoria} from "../treino/categorias";
+import catalogo from "../../public/provas/catalogo.json";
 import temas from "../../public/provas/temas.json";
 
 const base="https://pedquestoes.com.br/",paginas=paginasDeBusca(base);
@@ -36,4 +39,15 @@ test("o botão de treinar por tema abre assuntos que existem",()=>{
     expect(f.temas.length).toBeGreaterThan(0);
     for(const t of f.temas)expect(validos.has(t),t).toBe(true);
   }
+});
+test("as páginas de R4 contam pelo programa documentado e mantêm os endereços publicados",()=>{
+  const enderecos=["alergia-e-imunologia","cardiologia","emergencia","endocrinologia","gastroenterologia","hematologia","infectologia","medicina-do-adolescente","medicina-intensiva","nefrologia","neonatologia","neurologia","nutrologia","oncologia","pneumologia","reumatologia","pediatria-geral"];
+  const r4=(catalogo as any[]).filter(p=>categoria(p)==="r4");
+  listaProgramas.forEach((id,i)=>{
+    const l=r4.filter(p=>programasDe(p.id).includes(id)),n=l.reduce((s,p)=>s+p.total,0),p=por.get(`residencia-r4-pediatria/${enderecos[i]}/`);
+    if(!l.length)return;
+    expect(p,id).toBeDefined();
+    expect(p!.html,id).toContain(`<strong>${String(n).replace(/\B(?=(\d{3})+$)/g,".")} quest`);
+    expect(p!.html).toContain(`categoria=r4&amp;programa=${id}"`);
+  });
 });
