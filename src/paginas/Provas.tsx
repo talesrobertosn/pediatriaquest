@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState,useRef} from "react";
 import {registros,ler,gravar,chaveSessao,versaoConta} from "../treino/historico";
 import type {PainelProps,Prova,Questao} from "../treino/tipos";
+import {categoria,categorias,especialidades,listaCategorias} from "../treino/categorias";
 import {usePalco} from "../arte/animada/relogio";
 import {useTurma} from "../componentes/Turma";
 import manha from "../arte/estudo/sala-dia.webp";
@@ -49,25 +50,27 @@ export function catalogar(questoes:Questao[],dados:PainelProps["dados"]){
       p.tipo==="externa"&&lista.some(q=>!q.enunciado?.trim())&&"Tenha a prova em mãos"
     ].filter(Boolean);
     const ids=lista.map(q=>q.id);
-    return {p,banca:banca(p),estados,ids,erros:ids.filter(id=>historico[id]?.c===false)};
+    return {p,banca:banca(p),grupo:grupoDe(p),areas:p.tipo==="externa"?especialidades(p):[],estados,ids,erros:ids.filter(id=>historico[id]?.c===false)};
   }).sort((a,b)=>b.p.ano-a.p.ano||a.p.nome.localeCompare(b.p.nome,"pt-BR",{numeric:true}));
 }
 
-const tipos={objetiva:"TEP objetivas",discursiva:"Discursivas",externa:"Outras provas",simulado:"Ped Simulados"};
+const grupoDe=(p:Prova)=>categoria(p)??p.tipo;
+const grupos:Record<string,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",
+  ...Object.fromEntries(listaCategorias.map(c=>[c,categorias[c].nome])),simulado:"Ped Simulados"};
 const porPagina=12;
 const chaveTipo="ped:provas:tipo:v1";
 const normalizar=(texto:string)=>texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
 export function buscarProvas(provas:ReturnType<typeof catalogar>,busca:string){
   const termos=normalizar(busca).trim().split(/\s+/);
-  return provas.filter(({p,banca})=>{
-    const texto=normalizar([p.nome,p.ano,banca,tipos[p.tipo]].join(" "));
+  return provas.filter(({p,banca,grupo,areas})=>{
+    const texto=normalizar([p.nome,p.ano,banca,grupos[grupo],...areas].join(" "));
     return termos.every(t=>texto.includes(t));
   });
 }
 
 // A busca só acompanha a navegação nesta aba, durante a mesma sessão da conta.
-type Retorno={conta:number;tipo:string;filtro:string;ano:string;busca:string;limite:number;edicao:string};
+type Retorno={conta:number;tipo:string;filtro:string;area:string;ano:string;busca:string;limite:number;edicao:string};
 let retorno:Retorno|undefined;
 
 export function Provas({questoes,dados,iniciar}:PainelProps){
@@ -85,20 +88,22 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
   },[volta]);
   const [tipo,mudarTipo]=useState(()=>{
     const t=volta?.tipo??ler<string>(chaveTipo,"");
-    return provas.some(({p})=>p.tipo===t)?t:"";
+    return provas.some(({grupo})=>grupo===t)?t:"";
   });
   const [filtro,filtrar]=useState(volta?.filtro??"");
+  const [area,especificar]=useState(volta?.area??"");
   const [ano,escolher]=useState(volta?.ano??"");
   const [busca,buscar]=useState(volta?.busca??"");
   const [limite,mostrar]=useState(volta?.limite??porPagina);
-  const disponiveis=provas.filter(({p})=>!tipo||p.tipo===tipo);
+  const disponiveis=provas.filter(({grupo})=>!tipo||grupo===tipo);
+  const areas=[...new Set(disponiveis.flatMap(p=>p.areas))].sort((a,b)=>a==="Pediatria geral"?-1:b==="Pediatria geral"?1:a.localeCompare(b,"pt-BR"));
   const bancas=[...new Set(disponiveis.map(p=>p.banca))].sort((a,b)=>a==="TEP"?-1:b==="TEP"?1:a.localeCompare(b,"pt-BR"));
-  const lista=disponiveis.filter(p=>!filtro||p.banca===filtro);
+  const lista=disponiveis.filter(p=>(!filtro||p.banca===filtro)&&(!area||p.areas.includes(area)));
   const resultado=buscarProvas(lista.filter(({p})=>!ano||p.ano===+ano),busca);
-  if(!tipo&&!filtro&&!busca.trim()) resultado.sort((a,b)=>Number(b.banca==="TEP")-Number(a.banca==="TEP"));
+  if(!tipo&&!filtro&&!area&&!busca.trim()) resultado.sort((a,b)=>Number(b.banca==="TEP")-Number(a.banca==="TEP"));
   const visiveis=resultado.slice(0,limite);
   function selecionar(t:string){
-    mudarTipo(t);gravar(chaveTipo,t);filtrar("");escolher("");mostrar(porPagina);
+    mudarTipo(t);gravar(chaveTipo,t);filtrar("");especificar("");escolher("");mostrar(porPagina);
   }
   return <section className="mesa-pagina">
     <SalaDeProva/>
@@ -106,13 +111,18 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
       <h1>Provas</h1>
       <p>Escolha um caderno para começar ou continuar de onde parou. Você também pode refazer só as questões que errou.</p>
     </header>
+    <div className="provas-grupos" role="group" aria-label="Tipo de prova">
+      <button type="button" aria-pressed={!tipo} onClick={()=>selecionar("")}>Todas</button>
+      {Object.entries(grupos).filter(([t])=>provas.some(({grupo})=>grupo===t)).map(([t,n])=>
+        <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>selecionar(t)}>{n}</button>)}
+    </div>
     <div className="provas-filtros">
       <label>Buscar prova<input type="search" placeholder="Ex. Neonatologia 2024" value={busca}
         onChange={e=>{buscar(e.target.value);mostrar(porPagina)}}/></label>
-      <label>Tipo<select value={tipo} onChange={e=>selecionar(e.target.value)}>
-        <option value="">Todos os tipos</option>
-        {Object.entries(tipos).filter(([t])=>provas.some(({p})=>p.tipo===t)).map(([t,n])=><option key={t} value={t}>{n}</option>)}
-      </select></label>
+      {areas.length>1&&<label>Especialidade<select value={area} onChange={e=>{especificar(e.target.value);escolher("");mostrar(porPagina)}}>
+        <option value="">Todas</option>
+        {areas.map(a=><option key={a}>{a}</option>)}
+      </select></label>}
       <label>Instituição ou prova<select value={filtro} onChange={e=>{filtrar(e.target.value);escolher("");mostrar(porPagina)}}>
         <option value="">Todas</option>
         {bancas.map(b=><option key={b}>{b}</option>)}
@@ -121,7 +131,7 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
         <option value="">Todos os anos</option>
         {[...new Set(lista.map(({p})=>p.ano))].map(a=><option key={a}>{a}</option>)}
       </select></label>
-      {(busca||tipo||filtro||ano)&&<button type="button" className="mesa-link" onClick={()=>{buscar("");selecionar("")}}>Limpar filtros</button>}
+      {(busca||tipo||filtro||area||ano)&&<button type="button" className="mesa-link" onClick={()=>{buscar("");selecionar("")}}>Limpar filtros</button>}
       <a className="mesa-link" href="#/treinar/historico">Histórico de sessões</a>
     </div>
     <p role="status" className="mesa-nota">{!visiveis.length?"Nenhuma prova encontrada. Tente outro nome ou limpe os filtros.":visiveis.length===1?"Uma prova encontrada.":visiveis.length+" provas em exibição."}</p>
@@ -133,7 +143,7 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
         <p>{estados.filter(e=>e!=="Discursiva").join(" · ")}</p>
         <div>
           <a className="mesa-botao" href={"#/treinar/"+p.id} ref={volta?.edicao===p.id?alvo:undefined}
-            onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)retorno={conta:versaoConta,tipo,filtro,ano,busca,limite,edicao:p.id}}}>{andamento?.fim?"Ver resultado":andamento?"Continuar na questão "+(andamento.pos+1):"Prova inteira"}</a>
+            onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)retorno={conta:versaoConta,tipo,filtro,area,ano,busca,limite,edicao:p.id}}}>{andamento?.fim?"Ver resultado":andamento?"Continuar na questão "+(andamento.pos+1):"Prova inteira"}</a>
           {andamento&&<button type="button" onClick={()=>iniciar(ids,"treino")}>Nova tentativa</button>}
           {!!erros.length&&<button type="button" onClick={()=>iniciar(erros,"treino",true)}>Só erradas ({erros.length})</button>}
         </div>

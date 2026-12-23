@@ -1,3 +1,4 @@
+import {categorias,type Categoria} from "../categorias";
 import {faixas,type Faixa} from "../provaReal";
 import {estados,ordens,padrao,recorteValido,tipos,type Recorte} from "./motor";
 
@@ -13,6 +14,7 @@ const DIFICULDADES=["alta","media","baixa"];
 export function paraConsulta(f:Recorte,arvore:No[]=[]):string{
   const p=new URLSearchParams(), base=padraoDe(f.tipo);
   if(f.tipo!=="objetiva") p.set("prova",f.tipo);
+  if(f.categoria) p.set("categoria",f.categoria);
   if(f.estado!==base.estado) p.set("situacao",f.estado);
   const marcados=new Set(f.temas), inteiras=arvore.filter(n=>n.filhos.length&&n.filhos.every(c=>marcados.has(c)));
   const cobertos=new Set(inteiras.flatMap(n=>n.filhos));
@@ -49,6 +51,7 @@ export function daConsulta(p:URLSearchParams,arvoreDe:(tipo:Recorte["tipo"])=>No
     limite:n==="todas"?0:n&&/^\d{1,4}$/.test(n)?Number(n):base.limite,
     modo:p.get("modo")==="simulado"?"simulado":"treino",
     ...(tipo==="objetiva"&&um<Faixa>("real",faixas)?{real:um<Faixa>("real",faixas)}:{}),
+    ...(tipo==="externa"&&um<Categoria>("categoria",categorias)?{categoria:um<Categoria>("categoria",categorias)}:{}),
     ...(DIFICULDADES.includes(dif)?{dificuldade:dif as Recorte["dificuldade"]}:{}),
     ...(p.get("comentario")==="1"?{comentario:true}:{}),
     ...(p.get("ped")==="1"&&tipo==="objetiva"?{simulados:true}:{}),

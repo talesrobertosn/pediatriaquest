@@ -1,0 +1,44 @@
+import {ArrowRight} from "lucide-react";
+import {categoria,categorias,listaCategorias} from "../treino/categorias";
+import {linkTreinar} from "../treino/filtros/consulta";
+import type {Prova} from "../treino/tipos";
+import {Cabeca} from "./Comuns";
+import {usarCatalogo} from "./dados";
+
+const periodo=(provas:Prova[])=>{
+  if(!provas.length) return "";
+  const anos=provas.map(p=>p.ano), de=Math.min(...anos), ate=Math.max(...anos);
+  return de===ate?String(ate):de+" a "+ate;
+};
+/** As instituições com mais cadernos na categoria, para a pessoa reconhecer a prova dela. */
+function instituicoes(provas:Prova[]){
+  const n=new Map<string,number>();
+  for(const p of provas){const nome=p.nome.split(" · ")[0];n.set(nome,(n.get(nome)??0)+1)}
+  return [...n].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"pt-BR")).slice(0,6).map(([nome])=>nome);
+}
+
+/** A divisão do acervo por quem faz a prova. Cada cartão abre o treino já filtrado. */
+export function ProvasPorObjetivo(){
+  const provas=usarCatalogo();
+  const tep=provas?.filter(p=>p.tipo==="objetiva"||p.tipo==="discursiva")??[];
+  const cartoes=[
+    {id:"tep",nome:"Título de Especialista em Pediatria",publico:"Para quem vai fazer o TEP. As provas da Sociedade Brasileira de Pediatria, edição por edição.",
+      lista:tep,nomes:["Objetivas","Discursivas"],destino:linkTreinar({})},
+    ...listaCategorias.map(c=>{
+      const lista=provas?.filter(p=>categoria(p)===c)??[];
+      return {id:c,nome:categorias[c].nome,publico:categorias[c].publico,lista,nomes:instituicoes(lista),destino:linkTreinar({tipo:"externa",categoria:c})};
+    })
+  ];
+  return <section className="ini-nivel" aria-labelledby="ini-objetivo-titulo">
+    <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto="Questões oficiais de pediatria separadas por objetivo, com o gabarito da banca."/>
+    <ul className="ini-objetivos" aria-busy={!provas}>
+      {cartoes.map(c=><li key={c.id}><a href={c.destino}>
+        <span className="ini-objetivos__anos">{periodo(c.lista)||"\u00a0"}</span>
+        <h3>{c.nome}</h3>
+        <p>{c.publico}</p>
+        <span className="ini-objetivos__casas">{c.nomes.join(" · ")||"\u00a0"}</span>
+        <b>Treinar <ArrowRight size={16} aria-hidden="true"/></b>
+      </a></li>)}
+    </ul>
+  </section>;
+}

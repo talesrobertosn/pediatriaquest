@@ -1,5 +1,6 @@
 import {FaixaNovidades} from "../inicio/FaixaNovidades";
 import {Hub} from "../inicio/Hub";
+import {ProvasPorObjetivo} from "../inicio/ProvasPorObjetivo";
 import {Chamada} from "../treino/nacional/Chamada";
 import {usarContaAtiva} from "../componentes/AcessoConta";
 import {lazy,Suspense,useCallback,useState,type ReactNode} from "react";
@@ -46,9 +47,9 @@ export function Inicio(){
     return <div className="ini ini--vitrine">
       <section className="heroi ini-heroi" aria-labelledby="ini-titulo">
         <div className="boas-vindas">
-          <span className="data-dia">Provas do TEP para treinar</span>
+          <span className="data-dia">TEP, residência, Revalida e concursos</span>
           <h1 id="ini-titulo">Pediatria para a prova <em>e o plantão.</em></h1>
-          <p className="lide">Questões das provas do Título de Especialista em Pediatria com o gabarito da banca, revisão no dia certo e um cronograma até a prova.</p>
+          <p className="lide">Questões oficiais do TEP, das residências R4 e R1, do Revalida e dos concursos para pediatra, com revisão no dia certo e um cronograma até a prova.</p>
           <div className="acoes">
             <a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={19} aria-hidden="true"/></a>
             <a className="botao" href="#/temas">Temas que mais caem</a>
@@ -58,6 +59,7 @@ export function Inicio(){
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
         {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
+    <ProvasPorObjetivo/>
     <Hub/>
     <FaixaNovidades/>
     <Chamada/>
@@ -148,6 +150,7 @@ export function Inicio(){
       {legenda}
     </section>
     <Hub resumo={resumo}/>
+    <ProvasPorObjetivo/>
     <FaixaNovidades/>
     <Chamada/>
     <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>
