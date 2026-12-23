@@ -1,12 +1,12 @@
 [
  {
   "numero": 1,
-  "enunciado": "Criança de três anos tem fezes líquidas desde ontem. Está ativa, com lágrimas, boca úmida e prega que volta de imediato. O pai pergunta o que oferecer para beber em casa. Qual orientação está certa?",
+  "enunciado": "Criança de três anos tem fezes líquidas desde ontem, sem sangue. Está ativa, com lágrimas, boca úmida e prega que volta de imediato. O pai pergunta o que oferecer para beber em casa. Qual orientação está certa?",
   "alternativas": [
-   "Refrigerante sem gás, em goles pequenos, para dar energia.",
-   "Suco de caixinha adoçado, 200 mL após cada refeição.",
+   "Refrigerante sem gás, diluído em água e dado em goles, para manter a energia.",
+   "Suco de caixinha, 100 a 200 mL após cada evacuação, por conter açúcar e potássio.",
    "Soro oral, água e água de coco, com 100 a 200 mL após cada evacuação.",
-   "Só água, com pausa dos alimentos sólidos até as fezes firmarem."
+   "Água à vontade, com pausa dos alimentos sólidos até as fezes firmarem."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -15,12 +15,12 @@
  },
  {
   "numero": 2,
-  "enunciado": "Uma unidade de saúde vai conferir se o envelope que distribui é a solução de reidratação oral hiposmolar, preconizada hoje pela OMS. Qual composição, em mmol por litro, ela deve encontrar?",
+  "enunciado": "Uma unidade de saúde vai conferir se o envelope que distribui é a solução de reidratação oral hiposmolar, preconizada hoje pela OMS. Depois do preparo, qual composição ela deve encontrar? Considere sódio e glicose em mmol/L e osmolaridade em mOsm/L.",
   "alternativas": [
    "Sódio 75, glicose 75 e osmolaridade total de 245.",
    "Sódio 90, glicose 111 e osmolaridade total de 311.",
    "Sódio 154, sem glicose, e osmolaridade total de 308.",
-   "Sódio 30, glicose 278 e osmolaridade total de 350."
+   "Sódio 77, glicose 139 e osmolaridade total de 293."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -31,9 +31,9 @@
   "numero": 3,
   "enunciado": "Lactente de 14 meses e 10 kg está em plano B. O soro oral já é dado em colheradas, com intervalos curtos, mas ele continua a vomitar repetidamente. Está irritado, com pulso cheio, e tem sede. Pela norma de 2023 do Ministério da Saúde, qual medida cabe agora?",
   "alternativas": [
-   "Metoclopramida intramuscular e pausa de quatro horas.",
-   "Loperamida por via oral e soro mais diluído.",
-   "Suspender líquidos até completar seis horas sem vômitos.",
+   "Metoclopramida intramuscular e pausa do soro por uma hora.",
+   "Trocar a via oral por expansão venosa, com 300 mL de soro fisiológico.",
+   "Preparar o soro oral com o dobro de água, para ficar menos salgado.",
    "Ondansetrona, 2 mg em dose única, e seguir com o soro oral."
   ],
   "gabarito": "D",
@@ -44,12 +44,12 @@
  },
  {
   "numero": 4,
-  "enunciado": "Lactente de 11 meses e 9 kg faz plano B há quatro horas, sem vômitos. Tem sede, mas toma devagar e só chegou à metade do volume calculado. Continua com olhos fundos e prega lenta. Está desperto, com pulso cheio. Pelo Ministério da Saúde, o que fazer?",
+  "enunciado": "Lactente de 11 meses e 9 kg faz plano B há quatro horas, sem vômitos. Tem sede, mas toma devagar e só chegou à metade do volume calculado, apesar da insistência da mãe e da equipe. Continua com olhos fundos e prega lenta. Está desperto, com pulso cheio e abdome normal. Qual é a conduta agora?",
   "alternativas": [
    "Expandir pela veia com 270 mL de soro fisiológico em uma hora.",
    "Passar sonda nasogástrica e dar o soro oral a 180 mL por hora.",
-   "Dissolver dois envelopes por litro, para render mais em menos volume.",
-   "Dar alta com plano A, porque ele não vomita e tem sede."
+   "Passar sonda nasogástrica e dar 900 mL de soro oral em uma hora.",
+   "Dar alta com soro oral em casa, porque ele não vomita e tem sede."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -89,7 +89,7 @@
  },
  {
   "numero": 7,
-  "enunciado": "Lactente de nove meses com diarreia tem olhos fundos e prega que desaparece devagar. Qual achado, somado a esses dois, muda a classificação de desidratação para desidratação grave?",
+  "enunciado": "Lactente de nove meses com diarreia tem olhos fundos e prega que desaparece devagar. O pulso é cheio. Pelo quadro do Ministério da Saúde, qual achado, somado a esses dois, muda a classificação de desidratação para desidratação grave?",
   "alternativas": [
    "Não conseguir beber o soro oferecido.",
    "Chorar sem lágrimas durante o exame.",
@@ -104,12 +104,12 @@
  },
  {
   "numero": 8,
-  "enunciado": "Lactente de cinco meses e 6 kg, com diarreia, está letárgico, não bebe e tem pulso fraco. Não tem cardiopatia. Pela norma de 2023 do Ministério da Saúde, como fazer a expansão com soro fisiológico ou Ringer lactato?",
+  "enunciado": "Lactente de cinco meses e 6 kg, com diarreia, está letárgico, não bebe e tem pulso fraco. Não tem cardiopatia. A norma de 2023 do Ministério da Saúde divide a expansão com soro fisiológico ou Ringer lactato em duas etapas. Seguindo essa norma, como prescrevê-las?",
   "alternativas": [
    "180 mL em 30 minutos e, depois, 420 mL em 2 horas e 30 minutos.",
    "60 mL em 30 minutos e, depois, 540 mL em 24 horas.",
    "180 mL em 1 hora e, depois, 420 mL em 5 horas.",
-   "600 mL em 24 horas, misturados com soro glicosado."
+   "300 mL em 1 hora e, depois, 300 mL em 5 horas."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -119,7 +119,7 @@
  },
  {
   "numero": 9,
-  "enunciado": "Criança de três anos e 14 kg tem desidratação grave por diarreia, sem outras doenças. Seguindo a norma de 2023 do Ministério da Saúde, qual é o total das duas etapas da fase de expansão?",
+  "enunciado": "Criança de três anos e 14 kg, com diarreia, está letárgica, com olhos muito fundos e pulso fraco. Não tem outras doenças. Seguindo a norma de 2023 do Ministério da Saúde, qual é o total das duas etapas da fase de expansão?",
   "alternativas": [
    "1.400 mL em 6 horas.",
    "700 mL em 3 horas.",
@@ -134,12 +134,12 @@
  },
  {
   "numero": 10,
-  "enunciado": "Lactente de três meses e 5 kg, com cardiopatia congênita grave, chega com desidratação grave por diarreia, letárgico e com pulso fraco. Qual é a primeira alíquota de soro fisiológico?",
+  "enunciado": "Lactente de três meses e 5 kg, com comunicação interventricular ampla e insuficiência cardíaca em tratamento, chega com desidratação grave por diarreia. Está letárgico e com pulso fraco. O fígado está no tamanho habitual, e a ausculta pulmonar é limpa. Há acesso venoso. Qual é a conduta inicial?",
   "alternativas": [
-   "50 mL em 30 minutos, com reavaliação antes de repetir.",
-   "150 mL em 1 hora, como em qualquer lactente.",
-   "100 mL em 30 minutos, repetidos até hidratar.",
-   "Nenhuma: usar soro oral por sonda, para poupar o coração."
+   "50 mL de soro fisiológico em meia hora, com reavaliação antes de repetir.",
+   "150 mL de soro fisiológico em 1 hora, seguidos de 350 mL em 5 horas.",
+   "100 mL de soro fisiológico em meia hora, repetidos até hidratar.",
+   "100 mL de soro oral por hora, em sonda nasogástrica, para poupar o coração."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -149,12 +149,12 @@
  },
  {
   "numero": 11,
-  "enunciado": "Lactente em plano C recebe expansão venosa há duas horas e meia. Agora está desperto e aceita líquidos, mas ainda tem olhos fundos. O que fazer com o soro oral e com a veia?",
+  "enunciado": "Lactente de oito meses e 8 kg, internado por diarreia com desidratação grave, segue o plano C da norma de 2023 do Ministério da Saúde. Já recebeu a primeira etapa e está na segunda, de 70 mL/kg em 5 horas. Passadas duas horas e meia do início da infusão, está desperto, tem pulso cheio e bebe o que lhe oferecem. Os olhos continuam fundos e a prega ainda volta devagar. O que fazer com o soro oral e com o acesso venoso?",
   "alternativas": [
-   "Retirar o acesso, dar alta e seguir com soro oral em casa.",
+   "Interromper a infusão, já que ele bebe, e completar a reidratação só com soro oral.",
    "Começar o soro oral já e manter a veia até ele beber o suficiente.",
-   "Manter jejum até terminar 24 horas de soro pela veia.",
-   "Trocar a expansão por soro glicosado puro e liberar a dieta."
+   "Manter jejum até o fim das duas etapas e só então testar o soro oral.",
+   "Passar ao soro de manutenção com glicose e deixar o soro oral para a alta."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -179,10 +179,10 @@
  },
  {
   "numero": 13,
-  "enunciado": "Criança de dois anos, antes saudável e com vacinas em dia, tem fezes aquosas sem sangue nem muco há um dia. Está ativa e hidratada. A temperatura é de 39,4 ºC. Não viajou. Qual é a conduta?",
+  "enunciado": "Criança de dois anos, antes saudável e com vacinas em dia, tem fezes aquosas há um dia, sem sangue nem muco. Está ativa e hidratada. A temperatura é de 39,4 ºC. Não viajou e não houve contato com cólera. Segundo a norma de 2023 do Ministério da Saúde, qual é a conduta?",
   "alternativas": [
    "Azitromicina oral, pela febre acima de 39 ºC.",
-   "Metronidazol oral, para cobrir parasitas.",
+   "Não dar antibiótico e dispensar outra investigação, porque a diarreia já explica a febre.",
    "Ceftriaxona intramuscular, até sair a coprocultura.",
    "Não dar antibiótico e procurar outro foco para a febre."
   ],
@@ -212,9 +212,9 @@
   "enunciado": "Criança de cinco anos com disenteria toma azitromicina na dose certa. Volta 48 horas depois, hidratada e desperta, mas as fezes ainda têm sangue. Pela norma do Ministério da Saúde, qual é o próximo passo nessa idade?",
   "alternativas": [
    "Completar os cinco dias e reavaliar só no fim do esquema.",
-   "Associar loperamida, para reduzir as evacuações.",
+   "Suspender o antibiótico e seguir no plano A, porque o estado geral está bom.",
    "Encaminhar para internação hospitalar.",
-   "Trocar por sulfametoxazol-trimetoprim em casa."
+   "Trocar por ceftriaxona intramuscular e continuar o tratamento em casa."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -254,7 +254,7 @@
   "numero": 18,
   "enunciado": "Lactente saudável de dois meses recebe na rede pública a primeira dose da vacina oral contra rotavírus e cospe quase tudo em seguida. O que orientar?",
   "alternativas": [
-   "Repetir a dose agora, com metade do volume.",
+   "Repetir a dose inteira agora, porque quase nada foi engolido.",
    "Repetir a dose em uma semana, com a vacina pentavalente de rotavírus.",
    "Abandonar o esquema, pelo risco de nova regurgitação.",
    "Não repetir e manter a próxima dose para os quatro meses."
