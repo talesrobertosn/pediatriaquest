@@ -32,7 +32,7 @@ it("toda foto aberta tem autor, licença e origem, e está em alguma ficha",()=>
   expect(readdirSync("public/figuras/exantemas").map(a=>"exantemas/"+a).sort()).toEqual(fotos.map(f=>f.arquivo).sort());
   for(const f of fotos){
     expect(f.autor.length).toBeGreaterThan(1);
-    expect(f.pagina).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+    expect(f.pagina).toMatch(/^https:\/\/(commons\.wikimedia\.org|wwwn\.cdc\.gov\/phil|pmc\.ncbi\.nlm\.nih\.gov\/articles)\//);
     if(!f.licenca.startsWith("Dom")) expect(f.enderecoLicenca).toContain("creativecommons.org");
     expect(texto).toContain(f.arquivo);
   }
