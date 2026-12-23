@@ -108,7 +108,6 @@
 .ini-objetivos h3{font-size:20px;line-height:1.2;text-wrap:balance}
 .ini-objetivos p{font-size:15px;line-height:1.5;color:var(--ped-texto-2)}
 .ini-objetivos__anos{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13.5px;font-weight:700;color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
-.ini-objetivos__anos span+span{font-weight:600;color:var(--ped-texto-2)}
 .ini-objetivos__casas{font-size:13.5px;font-weight:600;line-height:1.5}
 .ini-objetivos b{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px;color:var(--ped-marca-forte)}
 .ini-objetivos [data-prova=tep] a{background:var(--ped-marca-veu);border-color:color-mix(in srgb,var(--ped-marca) 45%,var(--ped-traco))}

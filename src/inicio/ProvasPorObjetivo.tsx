@@ -38,10 +38,10 @@ export function ProvasPorObjetivo(){
   return <section className="ini-nivel" aria-labelledby="ini-objetivo-titulo">
     <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto="Questões oficiais de pediatria separadas por objetivo. Quando a banca não divulgou o gabarito, a resposta vem marcada como provável ou provisória."/>
     <ul className="ini-objetivos" aria-busy={!provas}>
-      {cartoes.map(c=>{const arte=artes[`../arte/objetivos/${c.id}.webp`],n=c.lista.reduce((s,p)=>s+p.total,0);return <li key={c.id} data-prova={c.id}><a href={c.destino}>
+      {cartoes.map(c=>{const arte=artes[`../arte/objetivos/${c.id}.webp`];return <li key={c.id} data-prova={c.id}><a href={c.destino}>
         {arte?<img src={arte} alt="" width="900" height="600" loading="lazy" decoding="async"/>:c.id==="tep"&&<Cena lugar="treinar"/>}
         <h3>{c.nome}</h3>
-        <span className="ini-objetivos__anos">{n?<><span>{n.toLocaleString("pt-BR")} questões</span> <span>{periodo(c.lista)}</span></>:"\u00a0"}</span>
+        <span className="ini-objetivos__anos">{periodo(c.lista)||"\u00a0"}</span>
         <p>{c.publico}</p>
         <span className="ini-objetivos__casas">{c.nomes.join(" · ")||"\u00a0"}</span>
         <b>Treinar <ArrowRight size={16} aria-hidden="true"/></b>
