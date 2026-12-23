@@ -1,8 +1,8 @@
 import {useState} from "react";
-import {ChevronRight} from "lucide-react";
+import {ChevronRight,Download} from "lucide-react";
 import gigi from "../../arte/turma/caderno-gigi.webp";
 import {numero,type Indicadores} from "../indicadores";
-import {sinal,type Dia,type Pessoa} from "../pessoas";
+import {baixar,sinal,type Dia,type Pessoa} from "../pessoas";
 import {enderecoDe,linkDaPessoa,type Parte} from "../rotas";
 import {pendente} from "../triagem";
 import {faixaDaNota} from "../../treino/notasComentario";
@@ -14,6 +14,7 @@ import {Cabeca,ComFonte,Escolha,Mostrar,Numeros,Quadro,Quem,Tabela} from "../ui/
 
 export function Agora({parte,dados}:{parte:Parte;dados:Indicadores}){
   const pessoas=usarFonte("pessoas");
+  const fracao=(n:number)=>dados.cadastros?(n/dados.cadastros).toLocaleString("pt-BR",{style:"percent",maximumFractionDigits:1})+" das contas":undefined;
   return <>
     <Cabeca parte={parte} arte={gigi}/>
     <Mostrar vista={pessoas}>{lista=><Hoje lista={estudantes(lista)}/>}</Mostrar>
@@ -24,8 +25,8 @@ export function Agora({parte,dados}:{parte:Parte;dados:Indicadores}){
         <Quadro titulo="Desde o começo" descricao="Todas as contas, com a equipe.">
           <Numeros itens={[
             {nome:"Contas",valor:dados.cadastros,href:enderecoDe("usuarios")},
-            {nome:"Entraram em 7 dias",valor:dados.recentes},
-            {nome:"Com cópia na nuvem",valor:dados.copias}
+            {nome:"Entraram em 7 dias",valor:dados.recentes,nota:fracao(dados.recentes)},
+            {nome:"Com cópia na nuvem",valor:dados.copias,nota:fracao(dados.copias)}
           ]}/>
         </Quadro>
       </div>
@@ -84,10 +85,11 @@ export function Movimento({dias}:{dias:Dia[]}){
   const [n,escolher]=useState<"7"|"14"|"30">("14");
   const lista=dias.slice(-Number(n)),rotulos=lista.map(d=>curto(d.dia));
   return <>
-    <div className="pn-linha"><h2>Dia a dia</h2><Escolha rotulo="Período" valor={n} opcoes={[["7","7 dias"],["14","14 dias"],["30","30 dias"]]} mudar={escolher}/></div>
+    <div className="pn-linha"><h2>Dia a dia</h2><Escolha rotulo="Período" valor={n} opcoes={[["7","7 dias"],["14","14 dias"],["30","30 dias"]]} mudar={escolher}/>
+      <button type="button" className="pn-botao contorno" onClick={()=>baixar("movimento",[["Dia","Cadastros","Acessos"],...lista.map(d=>[d.dia,d.cadastros,d.acessos])])}><Download size={16} aria-hidden="true"/>Exportar CSV</button></div>
     <div className="pn-duas">
       <Quadro titulo="Cadastros por dia" descricao="Contas criadas, com a equipe."><Colunas titulo="Cadastros por dia" rotulos={rotulos} parcial series={[{nome:"Cadastros",valores:lista.map(d=>d.cadastros)}]}/></Quadro>
-      <Quadro titulo="Acessos por dia" descricao="Contas que fizeram login no dia. Acessos antigos podem faltar depois que a sessão termina."><Colunas titulo="Acessos por dia" rotulos={rotulos} parcial series={[{nome:"Contas",valores:lista.map(d=>d.acessos)}]}/></Quadro>
+      <Quadro titulo="Acessos por dia" descricao="Contas que fizeram login no dia, com a equipe. Acessos antigos podem faltar depois que a sessão termina."><Colunas titulo="Acessos por dia" rotulos={rotulos} parcial series={[{nome:"Contas",valores:lista.map(d=>d.acessos)}]}/></Quadro>
     </div>
   </>;
 }

@@ -76,6 +76,7 @@ main.pn-porta{display:grid;place-content:center;justify-items:center;gap:18px;ma
 .pn-tres{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pn-pilha{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .pn-linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.pn-linha h2{flex:1 1 auto}
 .pn-folga{padding:12px 18px;max-width:none}
 .pn-numeros{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
 .pn-numeros>div{position:relative;padding:14px 18px;border-left:1px solid var(--ped-traco)}
