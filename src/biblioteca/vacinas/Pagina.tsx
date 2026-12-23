@@ -1,13 +1,16 @@
 import {tabularDialogo} from "../../componentes/usarFocoModal";
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
-import { validar, type Calendario, type Vacina, type Dose } from "../../../scripts/vacinas/formato.mjs";
+import { memo, useLayoutEffect, useEffect, useRef, useState } from "react";
+import { validar, type Calendario, type Vacina } from "../../../scripts/vacinas/formato.mjs";
 import { inicioEmMeses } from "./idade";
+import { lerConsulta, trocarConsulta } from "../../rota";
+import { fontes, idadesDeEstudo, sigla, type Escolha } from "./estudo";
+import { Regua, Linha, Caderneta, Desafio } from "./Estacoes";
 import "./pagina.css";
 
-const sigla = (id: string) => id === "sbim" ? "SBIm" : id === "tratado" ? "Tratado" : id.toUpperCase();
+const modos = ["Linha da idade", "Monte a caderneta", "Desafio rápido", "Ver tabela completa"];
 const normalizar = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
 const aviso = "Material de estudo para a prova. Não é prescrição.";
-type Escolha = { v: Vacina; d: Dose };
+
 
 function Detalhe({ c, v, d, fechar }: Escolha & { c: Calendario; fechar: () => void }) {
   const caixa = useRef<HTMLDialogElement>(null);
@@ -42,16 +45,77 @@ function Detalhe({ c, v, d, fechar }: Escolha & { c: Calendario; fechar: () => v
     {!!v.naProva?.length && <><h3>Na prova</h3><div className="vac-linha">
       {v.naProva.map(q => <a key={q} href={"#/questao/" + encodeURIComponent(q)}>{q.replace("tep-", "TEP ").replace(":", " · questão ")}</a>)}
     </div></>}
-    <p>{aviso}</p>
+
   </dialog>;
 }
 
 export function Painel({ c }: { c: Calendario }) {
-  const [fonte, selecionar] = useState("");
+  const idades = idadesDeEstudo(c);
+  function endereco() {
+    const p = typeof window === "undefined" ? new URLSearchParams() : lerConsulta();
+    const aba = Number(p.get("modo"));
+    const modo = Number.isInteger(aba) && modos[aba] ? aba : 0;
+    const idade = idades.find(i => i === p.get("idade")) ?? idades[0];
+    const fonte = c.fontes.find(f => f.id === p.get("fonte"))?.id ?? "";
+    return { modo, idade, fonte };
+  }
+  const [estado, definir] = useState(endereco);
+  useEffect(() => {
+    const ler = () => definir(endereco());
+    window.addEventListener("hashchange", ler);
+    return () => window.removeEventListener("hashchange", ler);
+  }, [c]);
+  const {idade, modo} = estado;
+  function ajustarFonte(m: number, f: string) {
+    if (m === 3 || fontes.includes(f)) return f;
+    return m === 0 ? "" : "pni";
+  }
+  const comparar = modo === 0 || modo === 3;
+  const opcoes = modo === 3 ? c.fontes.map(f => f.id) : fontes;
+  const fonte = ajustarFonte(modo, estado.fonte);
+  function mudar(parte: Partial<typeof estado>) {
+    const proximo = {modo, idade, fonte, ...parte};
+    proximo.fonte = ajustarFonte(proximo.modo, proximo.fonte);
+    definir(proximo);
+    trocarConsulta(new URLSearchParams({...proximo, modo:String(proximo.modo)}).toString());
+  }
+  const [aberta, abrir] = useState<Escolha>();
+  const props = {c,idade,fonte,abrir};
+  return <article className="vac">
+    <div className="vac-linha"><h1>Calendário de vacinação</h1>
+      <button className="vac-imprimir" onClick={() => window.print()}>Imprimir</button></div>
+    <div className="vac-aviso">{aviso}</div>
+    <details><summary>Fontes e referências · {c.atualizadoEm.split("-").reverse().join("/")}</summary>
+      {c.aviso && <p>{c.aviso.replace(/^Material de estudo[^.]+\.\s*/, "")}</p>}
+      {c.fontes.map(f => <p key={f.id}><strong>{sigla(f.id)} · </strong>
+        {f.url ? <a href={f.url}>{f.nome}</a> : f.nome} {f.pagina}</p>)}
+    </details>
+    <div className="vac-modos" role="group" aria-label="Atividade">
+      {modos.map((m,i) => <button key={m} aria-pressed={modo === i} onClick={() => mudar({modo:i})}>{m}</button>)}
+    </div>
+    <div role="group" aria-label="Fonte do calendário" className="vac-fontes vac-linha">
+      {(comparar ? ["",...opcoes] : opcoes).map(id => <button key={id} aria-pressed={fonte === id}
+        onClick={() => mudar({fonte:id})}>{id ? sigla(id) : "Comparar"}</button>)}
+    </div>
+    {modo !== 3 && <div className="vac-estudo">
+      {modo !== 2 && <Regua c={c} idade={idade} mudar={i => mudar({idade:i})}/>}
+      {modo === 0 && <Linha {...props}/>}
+      {modo === 1 && <Caderneta {...props}/>}
+      {modo === 2 && <Desafio key={fonte+idade} {...props}/>}
+    </div>}
+    <div className={modo === 3 ? "" : "vac-so-imprimir"}>
+      <Tabela c={c} fonte={modo === 3 ? fonte : ""} key={modo === 3 ? "tabela" : "imprimir"} selecionar={modo === 3 ? f => mudar({fonte:f}) : undefined} abrir={abrir}/>
+    </div>
+    {aberta && <Detalhe {...aberta} c={c} fechar={() => abrir(undefined)}/>}
+  </article>;
+}
+
+const Tabela = memo(function Tabela({c,fonte,selecionar,abrir}: {
+  c: Calendario; fonte:string; selecionar?:(f:string)=>void; abrir:(item:Escolha)=>void;
+}) {
   const [busca, buscar] = useState("");
   const [meses, limitar] = useState("");
   const [diverge, filtrar] = useState(false);
-  const [aberta, abrir] = useState<Escolha>();
   const invalida = !/^\d*$/.test(meses) || !Number.isSafeInteger(Number(meses));
   const linhas = c.vacinas.filter(v => normalizar(v.nome).includes(normalizar(busca))).map(v => ({
     ...v, doses: v.doses.filter(d =>
@@ -70,26 +134,14 @@ export function Painel({ c }: { c: Calendario }) {
         {!fonte && d.diverge && <small>Diverge</small>}
       </button>);
   }
-  return <article className="vac">
-    <div className="vac-linha"><h1>Calendário de vacinação</h1>
-      <button className="vac-imprimir" onClick={() => window.print()}>Imprimir</button></div>
-    <div className="vac-aviso">{aviso}</div>
-    {c.aviso && <p>{c.aviso}</p>}
-    <details><summary>Fontes e referências · {c.atualizadoEm.split("-").reverse().join("/")}</summary>
-      {c.fontes.map(f => <p key={f.id}><strong>{sigla(f.id)} · </strong>
-        {f.url ? <a href={f.url}>{f.nome}</a> : f.nome} {f.pagina}</p>)}
-    </details>
+  return <>
     <div className="vac-filtros">
-      <div role="group" aria-label="Fonte do calendário" className="vac-linha">
-        {["", ...c.fontes.map(f => f.id)].map(id => <button key={id} aria-pressed={fonte === id}
-          onClick={() => selecionar(id)}>{id ? sigla(id) : "Comparar"}</button>)}
-      </div>
       <div className="vac-linha">
         <label>Buscar vacina<input type="search" value={busca} onChange={e => buscar(e.target.value)}/></label>
         <label>Até a idade de (meses)<input inputMode="numeric" placeholder="Todas as idades" value={meses}
           aria-invalid={invalida} onChange={e => limitar(e.target.value)}/></label>
         <label><input type="checkbox" checked={diverge} onChange={e => filtrar(e.target.checked)}/> Só o que diverge</label>
-        <button onClick={() => { buscar(""); limitar(""); filtrar(false); selecionar(""); }}>Limpar filtros</button>
+        <button onClick={() => { buscar(""); limitar(""); filtrar(false); selecionar?.(""); }}>Limpar filtros</button>
       </div>
     </div>
     <p role="status">{invalida ? "Informe os meses em números inteiros a partir de zero." :
@@ -108,16 +160,15 @@ export function Painel({ c }: { c: Calendario }) {
       <div className="vac-lista">{idades.map(i => <section key={i}><h2>{i}</h2>
         {linhas.map(v => <div key={v.id}>{celula(v,i,true)}</div>)}</section>)}</div>
     </>}
-    {aberta && <Detalhe {...aberta} c={c} fechar={() => abrir(undefined)}/>}
-  </article>;
-}
+  </>;
+});
 
 export default function Pagina() {
   const [dados, definir] = useState<Calendario | null>();
   const [tentativa, repetir] = useState(0);
   useEffect(() => {
     const controle = new AbortController();
-    fetch("/vacinas/calendario.json", { signal: controle.signal })
+    fetch(import.meta.env.BASE_URL + "vacinas/calendario.json", { signal: controle.signal })
       .then(r => { if (!r.ok) throw Error(); return r.json(); })
       .then(validar).then(definir).catch(() => { if (!controle.signal.aborted) definir(null); });
     return () => controle.abort();

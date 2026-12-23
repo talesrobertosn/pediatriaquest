@@ -1,3 +1,4 @@
+import {FaixaNovidades} from "../inicio/FaixaNovidades";
 import {Chamada} from "../treino/nacional/Chamada";
 import {usarContaAtiva} from "../componentes/AcessoConta";
 import {lazy,Suspense,useCallback,useState,type ReactNode} from "react";
@@ -56,6 +57,7 @@ export function Inicio(){
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
         {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
+    <FaixaNovidades/>
     <Chamada/>
 
       <section className="ini-nivel ini-experimente" aria-labelledby="ini-experimente-titulo">
@@ -143,6 +145,7 @@ export function Inicio(){
       <div className="palco"><Quarto/></div>
       {legenda}
     </section>
+    <FaixaNovidades/>
     <Chamada/>
     <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>
   </div>;

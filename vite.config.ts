@@ -80,7 +80,7 @@ function aplicativo():Plugin {
         const caminho=opcoes.dir+"/calculadoras/"+id+".json";
         if(existsSync(caminho))unlinkSync(caminho);
       }
-      const arquivos=new Set(["index.html","manifest.webmanifest","gigi.png","gigi-q-192.png","gigi-q-512.png"]);
+      const arquivos=new Set(["index.html","vacinas/calendario.json","manifest.webmanifest","gigi.png","gigi-q-192.png","gigi-q-512.png"]);
       function incluir(nome:string){
         const parte=bundle[nome];
         if(!parte||parte.type!=="chunk"||arquivos.has(nome))return;
@@ -89,7 +89,7 @@ function aplicativo():Plugin {
         parte.imports.forEach(incluir);
       }
       for(const parte of Object.values(bundle)){
-        if(parte.type==="chunk"&&(parte.isEntry||parte.name==="Inicio"))incluir(parte.fileName);
+        if(parte.type==="chunk"&&(parte.isEntry||parte.name==="Inicio"||parte.facadeModuleId?.endsWith("/biblioteca/vacinas/Pagina.tsx")))incluir(parte.fileName);
       }
       const codigo=readFileSync("public/ped-offline.js","utf8");
       const hash=createHash("sha256").update(codigo);
