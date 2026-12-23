@@ -22,7 +22,7 @@ it("o caso do Início é um caso do Investiga",()=>{
   expect(CASO.opcoes).toContain(CASO.certa);
 });
 it("os cartões do Início são iguais aos do baralho",()=>{
-  const todos=readdirSync("public/flashcards",{recursive:true}).map(String).filter(a=>a.includes("/")&&a.endsWith(".json"))
+  const todos=readdirSync("public/flashcards",{recursive:true}).map(String).filter(a=>/[\\/]/.test(a)&&a.endsWith(".json"))
     .flatMap(a=>json("public/flashcards/"+a).cartoes as {id:string;frente:string;verso:string}[]);
   for(const c of CARTAS){const o=todos.find(x=>x.id===c.id)!;expect(lisa(c.frente)).toBe(lisa(o.frente));expect(lisa(c.verso)).toBe(lisa(o.verso))}
 });
