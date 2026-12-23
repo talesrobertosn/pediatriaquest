@@ -19,7 +19,7 @@
   },
   {
    "id": "glom-02",
-   "frente": "Criança com pálpebras inchadas pela manhã, tratada como alergia: qual exame simples pedir primeiro?",
+   "frente": "Criança com pálpebras inchadas pela manhã, tratada como alergia sem melhora: qual exame simples pedir primeiro?",
    "verso": "==Exame de urina, à procura de proteína== [[Pronto-Socorro USP, cap. 59, p. 1092]]",
    "fonte": {
     "livro": "Pronto-Socorro de Pediatria da USP",
@@ -334,7 +334,7 @@
   },
   {
    "id": "glom-23",
-   "frente": "C3 baixo por mais de 12 semanas após uma nefrite: qual doença rara do complemento considerar?",
+   "frente": "C3 ainda baixo 14 semanas depois de uma nefrite: qual doença do complemento considerar?",
    "verso": "==Glomerulopatia do C3== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 156]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
@@ -349,7 +349,7 @@
   },
   {
    "id": "glom-24",
-   "frente": "Qual lesão da biópsia caracteriza a glomerulonefrite rapidamente progressiva?",
+   "frente": "Qual lesão da biópsia marca a glomerulonefrite rapidamente progressiva?",
    "verso": "==Crescentes na cápsula de BOWMAN== [[Pronto-Socorro USP, cap. 58, p. 1071]]",
    "fonte": {
     "livro": "Pronto-Socorro de Pediatria da USP",
@@ -515,7 +515,7 @@
   },
   {
    "id": "glom-35",
-   "frente": "Nefrótico com ascite, febre e dor abdominal: qual procedimento a USP manda fazer antes do antibiótico?",
+   "frente": "Nefrótico estável, com ascite, febre e dor abdominal: que procedimento vem antes da primeira dose do antibiótico?",
    "verso": "==Paracentese diagnóstica== [[Pronto-Socorro USP, cap. 35, p. 609]]",
    "fonte": {
     "livro": "Pronto-Socorro de Pediatria da USP",
@@ -571,6 +571,36 @@
    },
    "questoes": [
     "tep-2006-48"
+   ],
+   "resumo": "sindromes-glomerulares#sindrome-nefrotica-infeccao-volume-e-trombose"
+  },
+  {
+   "id": "glom-39",
+   "frente": "O corticoide profilático previne a nefrite da vasculite por IgA?",
+   "verso": "==Não, nem em curto nem em longo prazo== [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1022]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 6 (Vasculites primárias)",
+    "pagina": 1022
+   },
+   "questoes": [
+    "tep-2014-37"
+   ],
+   "resumo": "sindromes-glomerulares#hematuria-que-vai-e-volta"
+  },
+  {
+   "id": "glom-40",
+   "frente": "Nefrótico frio, taquicárdico e com hematócrito alto: por que a furosemida isolada é perigosa?",
+   "verso": "==Agrava a falta de volume, com risco de lesão renal e trombose== [[Pronto-Socorro USP, cap. 59, p. 1099]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 59 (Síndrome nefrótica)",
+    "pagina": 1099
+   },
+   "questoes": [
+    "tep-2010-36"
    ],
    "resumo": "sindromes-glomerulares#sindrome-nefrotica-infeccao-volume-e-trombose"
   }
