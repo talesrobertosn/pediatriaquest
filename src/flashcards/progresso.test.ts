@@ -3,7 +3,7 @@ import {afterEach,beforeEach,expect,test,vi} from "vitest";
 import {createClient} from "@supabase/supabase-js";
 import {selecionarEstudo} from "../treino/historico";
 import {acompanharDesempenho,sincronizar} from "../treino/sincronia";
-import {contar,deAmanha,quinzena,montarFila,noRecorte,porArea,proximaData,proximo,saldoDoDia} from "./fila";
+import {contar,deAmanha,quinzena,montarFila,noRecorte,porArea,proximaData,proximo,saldoDoDia,sugestoesDoDia} from "./fila";
 import {chaveFlashcards,compararComConta,desfazerResposta,exportarFlashcards,gravarProgresso,lerProgresso,marcarCartao,mudarLimites,responderCartao,unir,validar} from "./progresso";
 
 const DIA=86400000;
@@ -227,4 +227,28 @@ test("adiantar respeita o saldo, não repete a resposta de hoje e permite desfaz
   expect(montarFila(lote,lerProgresso(),t0,undefined,true)).toMatchObject({aprender:["c-1"],revisar:[]});
   desfazerResposta("c-1",antes.cartoes["c-1"].r,t0+1);
   expect(deAmanha(ids,lerProgresso(),t0)).toEqual(lote);
+});
+
+const baralho=(caminho:string,ids:string[])=>({area:"A",subtema:caminho,caminho,cobrado:1,ids});
+test("cronograma divide o saldo de novos e não conta o mesmo cartão em dois temas",()=>{
+  mudarLimites(3,10,t0);
+  responderCartao("c-outro","bom",t0);
+  const a=baralho("a",["c-1","c-1"]),b=baralho("b",["c-1","c-2","c-3"]);
+  expect(sugestoesDoDia([a,b],lerProgresso(),t0)).toEqual([
+    {baralho:a,rever:0,novos:1},{baralho:b,rever:0,novos:1}
+  ]);
+  responderCartao("c-1","bom",t0);
+  responderCartao("c-2","bom",t0);
+  expect(sugestoesDoDia([a,b],lerProgresso(),t0)).toEqual([]);
+});
+test("cronograma prioriza o vencimento mais antigo entre baralhos e mantém os cartões em aprendizado",()=>{
+  responderCartao("c-1","bom",t0);
+  responderCartao("c-2","dificil",t0);
+  const agora=t0+3*DIA;
+  responderCartao("c-3","denovo",agora);
+  mudarLimites(0,1,agora);
+  const a=baralho("a",["c-1","c-3"]),b=baralho("b",["c-2","c-3"]);
+  expect(sugestoesDoDia([a,b],lerProgresso(),agora)).toEqual([
+    {baralho:b,rever:1,novos:0},{baralho:a,rever:1,novos:0}
+  ]);
 });

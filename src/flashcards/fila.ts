@@ -45,6 +45,26 @@ export function montarFila(ids: string[], p: Progresso, agora = Date.now(), sald
 }
 export const contar = (f: Fila): Contagem => ({ novos: f.novos.length, aprender: f.aprender.length, revisar: f.revisar.length });
 
+/** Os atalhos do cronograma dividem a mesma cota. Um cartão compartilhado entra só no primeiro baralho. */
+export function sugestoesDoDia(baralhos:ItemIndice[],p:Progresso,agora=Date.now()){
+  const origem=new Map<string,ItemIndice>();
+  for(const baralho of baralhos){
+    for(const id of baralho.ids)if(!origem.has(id))origem.set(id,baralho);
+  }
+  const fila=montarFila([...origem.keys()],p,agora);
+  const grupos=new Map<string,{baralho:ItemIndice;rever:number;novos:number}>();
+  function incluir(id:string,tipo:"rever"|"novos"){
+    const baralho=origem.get(id)!;
+    const grupo=grupos.get(baralho.caminho)??{baralho,rever:0,novos:0};
+    grupo[tipo]++;
+    grupos.set(baralho.caminho,grupo);
+  }
+  for(const id of fila.revisar)incluir(id,"rever");
+  for(const id of fila.aprender)incluir(id,"rever");
+  for(const id of fila.novos)incluir(id,"novos");
+  return [...grupos.values()].slice(0,4);
+}
+
 /** Revisões vencidas antes das novidades, como no Orto; o que errou volta em dez minutos ou no fim da fila. */
 export function proximo(f: Fila, p: Progresso, agora = Date.now()): string | null {
   const errado = f.aprender[0];

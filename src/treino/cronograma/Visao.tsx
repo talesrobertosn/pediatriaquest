@@ -11,7 +11,7 @@ import {FlashcardsDoDia} from "../../flashcards/DoDia";
 import {TAMANHO_MINI,assuntosEmRisco,constancia,sessaoPendente,type EstadoMini,errosPendentes,etapas,fimDasNovas,historicoDosDias,idsDoTema,previsao,temasParados,temasParaMelhorar,type Roteiro} from "../plano/painel";
 import type {Plano} from "../ritmo";
 import type {Dados,Modo,Questao} from "../tipos";
-import {SEM3,SEMANA,assuntosDe,corDoTema,curta,diaSemana,gerarIcs,juntar,lerLidos,longa,minutosDe,plural,porExtenso,resumosDoDia,temasDoDia,tempo,tinta,useResumos} from "./apoio";
+import {SEM3,SEMANA,assuntosDe,corDoTema,curta,diaSemana,gerarIcs,juntar,lerLidos,longa,minutosDe,plural,porExtenso,porQuestao,resumosDoDia,temasDoDia,tempo,tinta,useResumos} from "./apoio";
 import {Calendario} from "./Calendario";
 import {CenaTopo} from "./Formulario";
 import {FaltaPorTema,GraficoAcerto,GraficoProgresso,GraficoRitmo,Resumo14} from "./Graficos";
@@ -57,6 +57,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
   const capacidade=p.capacidade;
   const pendente=sessaoPendente(painel.sessoes,hoje,rodadas(),progresso);
   const proximo=p.dias.slice(1).find(d=>d.novas.length+d.revisar.length>0);
+  const retomarMini=statusMini.estado==="iniciado"&&!!statusMini.chave;
   const miniFeitoHoje=statusMini.estado==="concluido";
   const miniHoje=dia?.mini && mini.length>=TAMANHO_MINI && !folgaHoje;
   function abrirMini(){
@@ -69,7 +70,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
   if(!semDias){
     if(pendente) botao={rotulo:`Continuar: faltam ${pendente.total-pendente.feitas}`,detalhe:`${pendente.feitas} de ${pendente.total} respondidas`,href:"#/sessao/"+pendente.chave};
     else if(treino.length) botao={rotulo:p.usadas>0?`Continuar: faltam ${plural(treino.length,"questão","questões")}`:`Começar: ${plural(treino.length,"questão","questões")}`,detalhe:"cerca de "+tempo(minutosDe(treino.length,p.minutosQuestao)),aoClicar:()=>iniciar(treino,"treino",{tipo:naRetaFinal?"final":"dia"})};
-    else if(miniHoje && !miniFeitoHoje) botao={rotulo:"Fazer o mini-simulado",detalhe:`${TAMANHO_MINI} questões, cerca de ${tempo(minutosDe(TAMANHO_MINI,p.minutosQuestao))}`,aoClicar:()=>abrirMini()};
+    else if(miniHoje && !miniFeitoHoje) botao={rotulo:retomarMini?"Retomar o mini-simulado":"Fazer o mini-simulado",detalhe:`${TAMANHO_MINI} questões, cerca de ${tempo(minutosDe(TAMANHO_MINI,p.minutosQuestao))}`,aoClicar:()=>abrirMini()};
     else if(proximo){
       const ids=[...proximo.revisar,...proximo.novas];
       botao={rotulo:`Adiantar ${diaSemana(proximo.data)}: ${plural(ids.length,"questão","questões")}`,detalhe:"cerca de "+tempo(minutosDe(ids.length,p.minutosQuestao)),aoClicar:()=>iniciar(ids,"treino",{tipo:"adiantar",alvo:proximo.data,reservar:true})};
@@ -139,7 +140,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
               :<ListaResumos destaque itens={leitura} total={diaLeitura.total}/>}
             {leitura.length>0 && <div className="cg-linha"><button type="button" className="cg-mini" aria-pressed={leituraFeita} onClick={()=>aoMarcar({leitura:!leituraFeita})}>{leituraFeita?"Leitura feita · desfazer":"Marcar leitura como feita"}</button>
               <span className="cg-nota">Servem para estudo, não para atendimento.</span></div>}
-            <FlashcardsDoDia ids={treino} porId={porId}/>
+            <FlashcardsDoDia agora={agora} ids={treino} porId={porId}/>
           </div>
           <div className={"cg-passo cg-questoes"+(metaFeita?" cg-passo--feito":"")}>
             <h3><b>2</b>{folgaHoje?"Sem questões hoje":!treino.length?"Questões de hoje":naRetaFinal?`${plural(dia.revisar.length,"questão","questões")} para rever`:dia.revisar.length?`${dia.novas.length} novas + ${dia.revisar.length} para rever`:plural(dia.novas.length,"questão nova","questões novas")}
@@ -153,7 +154,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
             <div className="cg-linha">
               {Acao("cg-ir--claro")}
               {!pendente && treino.length>DIA_CURTO && <button type="button" className="cg-btn" onClick={()=>iniciar(treino.slice(0,DIA_CURTO),"treino",{tipo:"curto"})} title="Abre só as 10 primeiras de hoje. O resto continua no dia.">Pouco tempo? Só {DIA_CURTO}</button>}
-              {miniHoje && !miniFeitoHoje && treino.length>0 && <button type="button" className="cg-btn" onClick={()=>abrirMini()}>Mini-simulado</button>}
+              {miniHoje && !miniFeitoHoje && (treino.length>0||pendente) && <button type="button" className="cg-btn" onClick={abrirMini}>{retomarMini?"Retomar mini-simulado":"Mini-simulado"}</button>}
             </div>
           </div>
         </div>}
@@ -194,7 +195,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
       <section className={"cg-caixa "+(semDias?"cg-col-6":"cg-col-4")} aria-label="Mais para hoje">
         <p className="cg-rotulo">Mais para hoje <small>fora da meta</small></p>
         <ul className="cg-extras">
-          <li><img className="cg-selo-mini" src={selo} alt="" width={22} height={22} decoding="async" loading="lazy"/><span><strong>Mini-simulado{miniFeitoHoje?" · feito":""}</strong><small>{mini.length>=TAMANHO_MINI?`${TAMANHO_MINI} questões já vistas, cronometradas, com os erros primeiro`:`abre com ${TAMANHO_MINI} questões respondidas (você tem ${mini.length})`}</small></span>{mini.length>=TAMANHO_MINI && <button type="button" className="cg-mini" onClick={()=>abrirMini()}>fazer</button>}</li>
+          <li><img className="cg-selo-mini" src={selo} alt="" width={22} height={22} decoding="async" loading="lazy"/><span><strong>Mini-simulado{miniFeitoHoje?" · feito":""}</strong><small>{mini.length>=TAMANHO_MINI?`${TAMANHO_MINI} questões já vistas, cronometradas, com os erros primeiro`:`abre com ${TAMANHO_MINI} questões respondidas (você tem ${mini.length})`}</small></span>{!miniFeitoHoje && !miniHoje && mini.length>=TAMANHO_MINI && <button type="button" className="cg-mini" onClick={abrirMini}>{retomarMini?"retomar":"fazer"}</button>}</li>
           <li><History size={16}/><span><strong>Prova inteira</strong><small>uma edição do TEP do começo ao fim</small></span><a className="cg-mini" href="#/treinar/provas">abrir</a></li>
           <li><RotateCcw size={16}/><span><strong>{dia?.revisar.length?plural(dia.revisar.length,"revisão na meta de hoje","revisões na meta de hoje"):"Revisões em dia"}</strong><small>a fila completa fica na página Revisão</small></span><a className="cg-mini" href="#/revisao">ver</a></li>
           {parados.slice(0,2).map(e=><li key={e.nome}><Clock3 size={16}/><span><strong>{e.nome} está parado</strong><small>{e.dias} dias sem resposta · {plural(e.erros,"erro guardado","erros guardados")}</small></span><button type="button" className="cg-mini" onClick={()=>iniciar(idsDoTema(questoes,dados,e.nome),"treino",{tipo:"tema"})}>reativar</button></li>)}
@@ -338,12 +339,12 @@ function Previsao({p,plano,prev,naRetaFinal,semDias}:{p:Roteiro;plano:Plano;prev
 
 function ComoFunciona({plano,p,capacidade}:{plano:Plano;p:Roteiro;capacidade:number}){
   const perguntas:{p:string;r:ReactNode}[]=[
-    {p:"Quais questões eu faço hoje?",r:<>As do passo 2. Primeiro entram as <b>revisões que vencem hoje</b> (os erros na frente) e, no tempo que sobra, <b>questões novas do TEP</b>. No seu tempo diário cabem {capacidade} questões, a 1 min e 30 s cada.</>},
+    {p:"Quais questões eu faço hoje?",r:<>As do passo 2. Primeiro entram as <b>revisões que vencem hoje</b> (os erros na frente) e, no tempo que sobra, <b>questões novas do TEP</b>. Em um dia normal, cabem até {capacidade} questões, com uma estimativa de {porQuestao(p.minutosQuestao)} por questão. Nos dias de plantão, vale o limite do dia leve.</>},
     {p:"Como as questões novas são escolhidas?",r:<>Só objetivas do TEP até 2019 com gabarito da banca que você ainda não respondeu. Temas maiores no acervo e temas em que você erra ou tem dúvida recebem mais questões.</>},
     {p:"E se eu não terminar o dia?",r:<>Nada se perde. O que faltou volta para a fila e o plano divide de novo pelos dias que restam{p.ate!==null?", sempre dentro do seu tempo diário e do limite de novas":""}. Se não couber tudo até a prova, a previsão avisa quantas ficam de fora.</>},
     {p:"E se eu fizer a mais?",r:<>O que você responder sai da fila. Em "Próximos dias" e no calendário dá para fazer agora as questões de qualquer dia, e os dias seguintes ficam mais leves.</>},
     {p:"Onde entram os erros e as revisões?",r:<>Cada resposta agenda a volta da questão conforme a sua confiança: chute volta cedo, certeza espaça mais, erro volta já. O teto de revisões por dia empurra o excesso para o próximo dia com espaço. "Refaça o que errou" reúne as questões cuja última resposta foi errada.</>},
-    {p:"O que é o mini-simulado?",r:<>{TAMANHO_MINI} questões que você já viu, cronometradas, com os erros e as dúvidas primeiro. O calendário sugere um a cada 14 dias, e ele fica em "Mais para hoje" a qualquer momento. Não muda a meta do dia.</>},
+    {p:"O que é o mini-simulado?",r:<>{TAMANHO_MINI} questões que você já viu, cronometradas, com os erros e as dúvidas primeiro. A cada 14 dias, o calendário reserva tempo para o mini-simulado se for um dia normal de estudo, fora da reta final, com tempo suficiente e questões disponíveis.</>},
     ...(plano.dataProva && plano.retaFinal?[{p:"Como é a reta final?",r:<>Nos últimos {plano.retaFinal} dias antes da prova acabam as questões novas: cada dia traz só as revisões que vencem. Dá para desligar ou mudar o tamanho em "Data, ritmo e folgas".</>}]:[]),
     {p:"Folga e dia da prova?",r:<>Dia de folga não tem meta nem revisão. No dia da prova o cronograma não pede nada. Sem data informada, o plano segue pelo tempo diário, sem contar os dias.</>}
   ];
