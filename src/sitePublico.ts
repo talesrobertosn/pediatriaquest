@@ -28,6 +28,7 @@ const outras=new Map<string,string[]>([
   ["atlas",["Atlas 3D","Explore as estruturas do corpo em três dimensões."]],
   ["sessao",["Sessão de estudo","Continue seu treino de Pediatria."]],
   ["questao",["Questão de Pediatria","Leia a questão e confira as alternativas."]],
+  ["provas",["Provas","Escolha a banca e o ano e responda na ordem do caderno."]],
   ["treinar/provas",["Treinar por prova","Escolha uma edição para estudar."]],
   ["treinar/historico",["Suas sessões","Retome ou reveja seus treinos."]],
   ["resumos/caderno",["Meu caderno","Releia os destaques dos seus resumos."]]
