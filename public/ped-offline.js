@@ -30,7 +30,7 @@ function estrategia(r){
   if(url.search&&!((nome==="treino.json"||nome==="provas/indicadores.json")&&/^\?v=[0-9a-f]{20}$/.test(url.search)))return;
   // A navegação nunca é gravada. Na queda da rede, só servir o HTML estático da instalação.
   if(r.mode==="navigate"){
-    if(/^(?:index\.html|temas\/|resumos\/(?:[a-z0-9-]+\/)?)?$/.test(nome))return "pagina";
+    if(/^(?:index\.html|(?:temas|vacinas)\/|resumos\/(?:[a-z0-9-]+\/)?)?$/.test(nome))return "pagina";
     return;
   }
   if(/^assets\/[\w.-]+\.(?:js|css|webp|png|woff2?)$/.test(nome))return "arte";
