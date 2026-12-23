@@ -1,5 +1,5 @@
 import {lerConsulta} from "../rota";
-import {programasDe,programas,ehPrograma,paginaPrograma,urlR4,listaProgramas} from "../treino/programasR4";
+import {programasDe,programas,ehPrograma,documentoPrograma,paginaPrograma,urlR4,listaProgramas} from "../treino/programasR4";
 import {useEffect,useMemo,useState,useRef} from "react";
 import {registros,ler,gravar,chaveSessao,versaoConta} from "../treino/historico";
 import type {PainelProps,Prova,Questao} from "../treino/tipos";
@@ -153,7 +153,7 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
       return <li key={p.id}><article className="provas-edicao">
         <h2>{p.nome}{!p.nome.includes(String(p.ano))&&" · "+p.ano}{p.tipo==="objetiva"?" · Objetiva":p.tipo==="discursiva"?" · Discursiva":""}</h2>
         {grupo==="r4"&&<p><strong>{areas.length>1?"Caderno compartilhado":areas[0]===programas.geral?"Programa a confirmar":"Programa"}</strong> · {areas.join(" · ")}
-          {paginaPrograma(p.id)&&p.fonte&&<><br/><a className="mesa-link" href={p.fonte.split("#")[0]+"#page="+paginaPrograma(p.id)} target="_blank" rel="noreferrer">Fonte da banca, pág. {paginaPrograma(p.id)}</a></>}</p>}
+          {paginaPrograma(p.id)&&p.fonte&&<><br/><a className="mesa-link" href={documentoPrograma(p.id,p.fonte).split("#")[0]+"#page="+paginaPrograma(p.id)} target="_blank" rel="noreferrer">Fonte da banca, pág. {paginaPrograma(p.id)}</a></>}</p>}
         <p>{estados.filter(e=>e!=="Discursiva").join(" · ")}</p>
         <div>
           <a className="mesa-botao" href={"#/treinar/"+p.id} ref={volta?.edicao===p.id?alvo:undefined}

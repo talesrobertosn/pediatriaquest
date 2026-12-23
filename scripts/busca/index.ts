@@ -3,7 +3,8 @@ import {ferramentas} from "../../nucleo/registro.ts";
 import {montar,slug,type Resumo} from "../../src/biblioteca/modelo.ts";
 import {cortarLivro} from "../../src/biblioteca/porta.ts";
 import {maisDeQuestoes} from "../../src/totalQuestoes.ts";
-import {categoria,especialidades,type Categoria} from "../../src/treino/categorias.ts";
+import {categoria,type Categoria} from "../../src/treino/categorias.ts";
+import {listaProgramas,programas,programasDe,type Programa} from "../../src/treino/programasR4.ts";
 import {objetivos} from "./objetivos.ts";
 
 /**
@@ -38,6 +39,11 @@ export function texto(s:string){
 }
 const lista=(itens:string[],classe="lista-busca")=>`<ul class="${classe}">${itens.map(i=>`<li>${i}</li>`).join("")}</ul>`;
 const tabela=(titulos:string[],linhas:string[][])=>`<div class="rolar"><table><thead><tr>${titulos.map(t=>`<th scope="col">${t}</th>`).join("")}</tr></thead><tbody>${linhas.map(l=>`<tr>${l.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+/** Endereços publicados em 23/12/2026: não mudam, mesmo que o nome do programa mude. */
+const ENDERECO:Record<Programa,string>={alergia:"alergia-e-imunologia",cardiologia:"cardiologia",emergencia:"emergencia",endocrinologia:"endocrinologia",gastro:"gastroenterologia",
+  hemato:"hematologia",infectologia:"infectologia",adolescente:"medicina-do-adolescente",intensiva:"medicina-intensiva",nefrologia:"nefrologia",neonatologia:"neonatologia",
+  neurologia:"neurologia",nutrologia:"nutrologia",oncologia:"oncologia",pneumo:"pneumologia",reumatologia:"reumatologia",geral:"pediatria-geral"};
+const nomePrograma=(id:Programa)=>id==="geral"?"Pré-requisito em Pediatria, provas gerais":programas[id];
 const SEM_PAGINA=/^(Outros|Fora da pediatria|Sem subtema)$/;
 const PEDE_FIGURA=/figura|imagem|imagens|gráfico|abaixo|acima|a seguir|ao lado|tabela|traçado|foto|caso anterior/i;
 
@@ -119,8 +125,8 @@ ${corpo}
   const anos=(l:Prova[])=>{const v=l.map(p=>p.ano);const x=Math.min(...v),y=Math.max(...v);return x===y?String(x):x+" a "+y};
   const quadro=tabela(["Prova","Para quem","Anos","Questões"],objetivos.map(o=>{const l=provasDe(o.grupo);return [a(o.caminho,o.nome),escapar(o.nivel),anos(l),mil(totalDe(l))]}));
 
-  const porEspecialidade=[...Map.groupBy(provasDe("r4").flatMap(p=>especialidades(p).map(e=>({e,p}))),x=>x.e)].map(([e,x])=>[e,x.map(y=>y.p)] as const).sort((x,y)=>totalDe(y[1])-totalDe(x[1]));
-  const rotaEspecialidade=(e:string)=>"residencia-r4-pediatria/"+slug(e)+"/";
+  const porEspecialidade=listaProgramas.map(id=>[id,provasDe("r4").filter(p=>programasDe(p.id).includes(id))] as const).filter(([,l])=>l.length).sort((x,y)=>totalDe(y[1])-totalDe(x[1]));
+  const rotaEspecialidade=(e:Programa)=>"residencia-r4-pediatria/"+ENDERECO[e]+"/";
   const bancas=[...Map.groupBy(provas.filter(p=>p.tipo==="externa"&&p.nome.includes(" · ")&&temPagina(p)),p=>p.nome.split(" · ")[0])].filter(([,l])=>l.length>=3).sort((x,y)=>y[1].length-x[1].length);
   const rotaBanca=(b:string)=>"provas-anteriores/banca-"+slug(b)+"/";
 
@@ -132,7 +138,7 @@ ${corpo}
       o.texto.map(p=>`<p>${escapar(p)}</p>`).join("")
       +`<p class="numeros"><strong>${conta(totalDe(l))}</strong> em <strong>${conta(l.length,"caderno","cadernos")}</strong>, de ${anos(l)}.</p>`
       +app(o.rota,o.acao)
-      +(especialidade.length?"<h2>Questões por especialidade</h2>"+tabela(["Especialidade","Cadernos","Questões"],especialidade.map(([e,x])=>[x.filter(temPagina).length>1?a(rotaEspecialidade(e),e):escapar(e),mil(x.length),mil(totalDe(x))]))+"<p>Um caderno que serve a duas especialidades aparece nas duas linhas.</p>":"")
+      +(especialidade.length?"<h2>Questões por especialidade</h2>"+tabela(["Especialidade","Questões","Provas"],especialidade.map(([e,x])=>[a(rotaEspecialidade(e),nomePrograma(e)),mil(totalDe(x)),mil(x.length)]))+"<p>A especialidade é a da vaga, conforme o caderno ou o edital. Uma prova que seleciona para duas áreas conta nas duas linhas.</p>":"")
       +"<h2>Os assuntos que mais aparecem</h2>"+tabela(["Assunto","Questões"],contagem(meus).slice(0,20).map(([s,n])=>[linkTema(s),mil(n)]))
       +(o.grupo==="tep"?`<p>${a("temas/","Ver os temas que mais caem no TEP por área e período")}</p>`:"")
       +`<h2>Provas anteriores com gabarito</h2>`+lista(l.map(p=>linkProva(p)+` <small>${conta(p.total)}</small>`),"lista-busca colunas")
@@ -159,15 +165,20 @@ ${corpo}
   // Quem busca "prova de R4 de neonatologia" ou "Enare pediatria" cai direto na lista certa.
   const R4=objetivos.find(o=>o.grupo==="r4")!;
   for(const [e,l] of porEspecialidade){
-    const cadernos=l.filter(temPagina),q=l.flatMap(p=>daProva.get(p.id)??[]),geral=e==="Pediatria geral";
-    if(cadernos.length<2)continue;
-    pagina(rotaEspecialidade(e),`R4 de ${geral?"pediatria geral":e.toLowerCase()+(geral||/adolescente|pediátrica|Neonatologia/.test(e)?"":" pediátrica")}: provas e gabarito`,
-      `Provas de residência com pré-requisito em Pediatria para ${e.toLowerCase()}: ${conta(totalDe(l))} em ${conta(l.length,"caderno","cadernos")} de ${anos(l)}, com gabarito.`,[[R4.caminho,R4.nome]],"R4: "+e,
-      `<p>${conta(totalDe(l))} de provas que selecionam para ${escapar(e.toLowerCase())}, de ${anos(l)}. Alguns cadernos servem a mais de uma especialidade.</p>`+app(`treinar?prova=externa&${cadernos.map(p=>"edicao="+encodeURIComponent(p.id)).join("&")}`,"Treinar com estas provas")
-      +"<h2>Provas com gabarito</h2>"+lista(cadernos.map(p=>linkProva(p)+` <small>${conta(p.total)}</small>`),"lista-busca colunas")
+    const q=l.flatMap(p=>daProva.get(p.id)??[]),nome=nomePrograma(e),geral=e==="geral",juntas=geral?0:l.filter(p=>programasDe(p.id).length>1).length;
+    pagina(rotaEspecialidade(e),geral?"R4 de pediatria: provas gerais com gabarito":`R4 de ${nome}: provas e gabarito`,
+      geral?`${conta(totalDe(l))} de ${conta(l.length,"prova","provas")} de R4 com pré-requisito em Pediatria, de ${anos(l)}, com gabarito.`
+        :`${conta(totalDe(l))} de ${conta(l.length,"prova","provas")} que ${l.length===1?"seleciona":"selecionam"} para ${nome}, de ${anos(l)}, com gabarito.`,[[R4.caminho,R4.nome]],geral?nome:"R4: "+nome,
+      `<p class="numeros"><strong>${conta(totalDe(l))}</strong> de ${conta(l.length,"prova","provas")}, de ${anos(l)}.</p>`
+      +(geral?"<p>São provas de R4 com pré-requisito em Pediatria em que o programa da vaga ainda não foi identificado no caderno.</p>"
+        :`<p>Estas provas selecionam para ${escapar(nome)}. Elas cobram pediatria geral e, em parte, a especialidade. Algumas podem estar incompletas no acervo.</p>`)
+      +(juntas?`<p>${conta(juntas,"dessas provas também seleciona","dessas provas também selecionam")} para outras áreas.</p>`:"")
+      +app("treinar?prova=externa&categoria=r4&programa="+e,"Treinar com estas provas")
+      +"<h2>Provas com gabarito</h2>"+lista(l.map(p=>linkProva(p)+` <small>${conta(p.total)}</small>`),"lista-busca colunas")
       +"<h2>O que mais caiu</h2>"+tabela(["Assunto","Questões"],contagem(q).slice(0,15).map(([s,n])=>[linkTema(s),mil(n)]))
       +(q.some(serve)?"<h2>Questões com gabarito</h2>"+q.filter(serve).slice(0,4).map(amostra).join(""):"")
-      +"<h2>Outras especialidades</h2>"+lista(porEspecialidade.filter(([x,y])=>x!==e&&y.filter(temPagina).length>1).map(([x])=>a(rotaEspecialidade(x),x)),"lista-busca colunas"));
+      +"<p>Confira no edital os programas e os pré-requisitos do ano.</p>"
+      +"<h2>Outras especialidades</h2>"+lista(porEspecialidade.filter(([x])=>x!==e).map(([x])=>a(rotaEspecialidade(x),nomePrograma(x))),"lista-busca colunas"));
   }
   for(const [b,l] of bancas){
     const q=l.flatMap(p=>daProva.get(p.id)??[]);

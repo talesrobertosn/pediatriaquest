@@ -1,4 +1,4 @@
-import {programasDe,paginaPrograma,listaProgramas} from "./programasR4";
+import {documentoPrograma,programasDe,paginaPrograma,listaProgramas} from "./programasR4";
 import {readFileSync} from "node:fs";
 import {expect,it} from "vitest";
 import {categoria,especialidades,listaCategorias} from "./categorias";
@@ -39,10 +39,24 @@ it("confere as fontes de cada área de R4 e separa pré-requisito de programa",(
     expect(p.fonte).toMatch(/^https?:/);
     expect(new Set(programasDe(p.id)).size).toBe(programasDe(p.id).length);
   }
-  expect(programasDe("ses-go-2025-pediatria-ou-gastroenterologia")).toEqual(["geral"]);
+  expect(programasDe("ses-go-2025-pediatria-ou-gastroenterologia")).toEqual(["gastro"]);
+  expect(programasDe("ses-go-2026-pediatria")).toEqual(["neonatologia","gastro","infectologia","intensiva"]);
+  expect(programasDe("ufpr-2018-pediatria")).toEqual(["geral"]);
+  expect(programasDe("ufpr-2018-pediatria-remanescente")).toEqual(["oncologia","hemato"]);
+  expect(documentoPrograma("fuvest-2023-especialidades-pediatricas","")).toContain("fuvest.br/");
+  expect(programasDe("ses-pe-2024-grupo-04-pediatria")).not.toContain("endocrinologia");
   expect(programasDe("comperve-2012-pediatria")).toContain("endocrinologia");
   expect(paginaPrograma("comperve-2012-pediatria")).toBe(3);
   expect(programasDe("uepa-2026-pediatria")).toContain("cardiologia");
   expect(paginaPrograma("ufcspa-2026-pr-endocrinologia-pediatrica")).toBe(82);
   expect(r4.some(p=>p.id.endsWith("pediatria-r3"))).toBe(false);
+});
+
+it("mantém no catálogo geral as ligações indiretas sem prova específica do caderno",()=>{
+  for(const id of ["ufpr-2020-pediatria","ufpr-2021-pediatria","ses-df-2012-pediatria","ses-df-2014-pediatria","unicamp-2023"]){
+    expect(programasDe(id),id).toEqual(["geral"]);
+    expect(paginaPrograma(id),id).toBeUndefined();
+  }
+  expect(programasDe("ufpr-2020-pediatria-remanescente")).toContain("neurologia");
+  expect(programasDe("ses-df-2013-pediatria")).toContain("endocrinologia");
 });
