@@ -21,6 +21,18 @@ TORAX = [(31, (327, 291, 545, 522), "Tórax esquerdo"), (31, (325, 533, 546, 778
 ABDOME = [(33, (61, 71, 272, 222), ""), (33, (62, 227, 271, 375), ""), (33, (63, 381, 270, 544), ""), (33, (61, 550, 272, 700), "")]
 CARTEIRA = (9, [(45, 298, 548, 528)], "")
 FIXAS = {
+    ("hcpa-2023-pr-endocrinologia-pediatrica", 20): None,
+    ("hcpa-2026-pr-endocrinologia-pediatrica", 3): None,
+    ("ufcspa-2025-pr-cardiologia-pediatrica", 7): None,
+    ("hcpa-2026-pr-endocrinologia-pediatrica", 1): [(48, fitz.Rect(60, 98, 392, 304), "Figura 1: Gráfico de crescimento"), (48, fitz.Rect(406, 107, 502, 312), "Figura 2: Raio X da idade óssea")],
+    ("hcpa-2021-pr-endocrinologia-pediatrica", 12): (37, [(66, 454, 530, 563)], ""),
+    ("upenet-2013-huoc-pneumologista-pediatrico", 43): (13, [(213, 176, 396, 335)], ""),
+    ("upenet-2013-huoc-pneumologista-pediatrico", 44): None,
+    ("upenet-2013-huoc-pneumologista-pediatrico", 46): (13, [(57, 618, 266, 773)], ""),
+    ("upenet-2013-huoc-pneumologista-pediatrico", 47): (14, [(57, 89, 153, 238)], ""),
+    ("upenet-2013-huoc-intensivista-pediatrico", 43): [(11, fitz.Rect(57, 540, 386, 694), "Paciente A"), (12, fitz.Rect(64, 43, 357, 190), "Paciente B"), (12, fitz.Rect(60, 226, 334, 370), "Paciente C")],
+    ("upenet-2013-huoc-intensivista-pediatrico", 44): (12, [(46, 488, 505, 690)], ""),
+    ("ses-pe-2011-grupo-05-pediatria", 6): (3, [(50, 84, 560, 362)], ""),
     ("fuvest-2023-acesso-direto", 115): (42, [(152, 249, 458, 479)], ""),
     ("fuvest-2023-acesso-direto", 12): (7, [(50, 435, 291, 616)], ""),
     ("fuvest-2023-acesso-direto", 83): [(26, fitz.Rect(78, 210, 355, 325), "A"), (26, fitz.Rect(78, 336, 355, 454), "B"), (26, fitz.Rect(78, 464, 355, 583), "C"), (26, fitz.Rect(78, 593, 355, 710), "D")],
@@ -277,6 +289,7 @@ for p in externas:
         if not distinta and n not in antigas[pid] and vistos.setdefault(k, (pid, n)) != (pid, n): fora["repetida em outro caderno"] += 1; continue
         letras = sorted(q["alternativas"])
         if not q["enunciado"] or ((pid, n) not in ALTERNATIVAS_EM_IMAGEM and not all(q["alternativas"].values())): fora["texto incompleto"] += 1; print("  incompleta", pid, n); continue
+        if q["gabarito"] and [" ".join(str(a).split()) for a in q["alternativas"].values()].count(" ".join(str(q["alternativas"][q["gabarito"]]).split())) > 1: fora["resposta em duas alternativas iguais"] += 1; print("  alternativas iguais", pid, n); continue
         assert letras == list("ABCDEF"[:len(letras)]) and q["gabarito"] in letras, (pid, n)
         alts = [limpo(RODAPE.sub("", q["alternativas"][l] or "")) or "Imagem " + l for l in letras]
         alts = [re.sub(r"(?:\s+(?:quest[ãa]o|- PEDIATRIA -))+$", "", a) for a in alts]  # começo da questão seguinte

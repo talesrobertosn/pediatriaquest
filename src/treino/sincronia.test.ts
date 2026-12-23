@@ -9,7 +9,9 @@ afterEach(()=>vi.unstubAllGlobals());
 test("une os dois aparelhos por questão e instante sem repetir tentativas",()=>{
   const b={...t,data:200};
   expect(unirHistorico([b],[t,b])).toEqual([t,b]);
-  expect(()=>unirHistorico([t],[{...t,resposta:"B"}])).toThrow();
+  for(const patch of [{resposta:"B"},{modo:"simulado" as const},{segundos:3},{certa:false},{confianca:"duvida" as const}]){
+    expect(()=>unirHistorico([t],[{...t,...patch}])).toThrow("Respostas divergentes");
+  }
   expect(()=>unirHistorico([],[{...t,data:NaN}])).toThrow();
 });
 test("isola visitantes e contas e conserva o histórico legado depois de sair",()=>{
@@ -174,4 +176,30 @@ test("interrompe a espera travada e suspende consultas sem conexão",async()=>{
     expect(expirar).not.toHaveBeenCalled();
   }finally{parar();vi.useRealTimers()}
   expect(sinais[1].aborted).toBe(true);
+});
+
+test("um conflito revoga o recibo antigo apenas das tentativas sem confirmação",async()=>{
+  const itens=new Map<string,string>();
+  vi.stubGlobal("window",new EventTarget());
+  vi.stubGlobal("StorageEvent",Event);
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k),setItem:(k:string,v:string)=>itens.set(k,v)});
+  const outra={...t,data:200},nova={...t,data:300};
+  const local=[t,outra,nova];
+  gravar(chaveDados,{...lerDados(),historico:local});
+  confirmarHistorico("ana",local);
+  confirmarHistorico("bia",local);
+  let remoto=[{...t,resposta:"B"},outra];
+  const chamadas=vi.fn(async()=>Response.json([{versao:crypto.randomUUID(),dados:{aplicativo:"Ped Questões",versao:1,historico:remoto}}]));
+  const cliente=createClient("https://exemplo.invalid","teste",{
+    auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:chamadas}
+  });
+  await expect(sincronizar(cliente,"ana",()=>true)).rejects.toThrow("Respostas divergentes");
+  expect(chamadas).toHaveBeenCalledTimes(1);
+  expect(lerDados().historico).toEqual(local);
+  expect(saldoHistorico("ana",local).pendentes).toBe(2);
+  expect(saldoHistorico("ana",[outra]).pendentes).toBe(0);
+  expect(saldoHistorico("bia",local).pendentes).toBe(0);
+  remoto=local;
+  await sincronizar(cliente,"ana",()=>true);
+  expect(saldoHistorico("ana",local).pendentes).toBe(0);
 });
