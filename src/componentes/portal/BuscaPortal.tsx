@@ -1,3 +1,4 @@
+import {carregarLivros,usarTextos} from "../../biblioteca/arquivos";
 import {normalizar,indexar,trecho,type Entrada} from "./conteudo";
 import {usarConteudo} from "./usarConteudo";
 import {usarAcesso} from "../../treino/niveis";
@@ -25,19 +26,13 @@ import { href, type IconeMenu as Nome, type Pagina } from "./rotas";
  */
 type GrupoBusca = "Recentes" | "Ferramentas" | "Assuntos" | "Calculadoras" | "Resumos" | "Flashcards" | "Questões";
 interface Resultado { chave: string; grupo: GrupoBusca; titulo: ReactNode; texto?: ReactNode; destino: string; icone: Nome }
-interface Livro { id: string; titulo: string; area: string; indice: ReturnType<typeof indexar>; partes: string[] }
+interface Livro { id: string; titulo: string; area: string; partes: string[] }
 
 export {normalizar};
 const palavras = (t: string) => normalizar(t).split(/[^a-z0-9]+/).filter(Boolean);
 
 
 const calculadoras: Pagina[] = ferramentas.map((f) => ({ destino: "/calculadoras/" + f.id, rotulo: f.nome, texto: f.descricao, icone: "calculadoras", chaves: f.grupo }));
-
-let livrosP: Promise<Livro[]> | null = null;
-const carregarLivros = () => (livrosP ??= fetch(import.meta.env.BASE_URL + "biblioteca-tep.json")
-  .then((r) => { if (!r.ok) throw Error(); return r.json() as Promise<{ id: string; titulo: string; area: string; texto: string }[]>; })
-  .then((lista) => lista.map((l) => ({ id: l.id, titulo: l.titulo, area: l.area, indice:indexar(l.texto), partes: [...l.texto.matchAll(/^##+\s+(.+)$/gm)].map((m) => m[1].trim()) })))
-  .catch((e) => { livrosP = null; throw e; }));
 
 /** Marca no texto o começo das palavras procuradas (sem acento). */
 function Realce({ texto, termos }: { texto: string; termos: string[] }) {
@@ -79,12 +74,12 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
 
   // A biblioteca desce no primeiro foco ou na primeira tecla (o menu abre sem esperar por ela).
   const carregar = () => {
-    if (estado !== "parado") return;
+    if (estado !== "parado" && estado !== "erro") return;
     definirEstado("carregando");
     // Assuntos e baralhos: sem eles a busca continua com o resto.
     import("../../biblioteca/dados").then((m) => m.carregarLigacoes()).then(definirLigacoes).catch(() => {});
     import("../../flashcards/baralhos").then((m) => m.carregarIndice()).then(definirBaralhos).catch(() => {});
-    carregarLivros().then((l) => { definirLivros(l); definirEstado("pronto"); }).catch(() => definirEstado("erro"));
+    carregarLivros().then((l) => { definirLivros(l.map(x=>({...x,partes:x.partesPortal??x.secoes.map(s=>s.titulo)}))); definirEstado("pronto"); }).catch(() => definirEstado("erro"));
   };
 
   const prontas = useMemo(() => [...paginas, ...calculadoras].map((p) => ({ p, nome: normalizar(p.rotulo), w: palavras(`${p.rotulo} ${p.texto} ${p.chaves ?? ""}`) })), [paginas]);
@@ -93,6 +88,16 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   const assuntos = useMemo(() => ligacoes ? [...new Map([...ligacoes.classe].filter(([id]) => id.startsWith("tep-")).map(([, c]) => c).filter((c) => c.subtema && !/^(Sem subtema|Prova de )/.test(c.subtema)).map((c) => [c.tema + "/" + c.subtema, c])).values()].map((c) => ({ ...c, w: palavras(c.subtema) })) : [], [ligacoes]);
 
   const termos = useMemo(() => palavras(qAdiada), [qAdiada]);
+  // Com quatro resultados por título ou seção já não há espaço para trechos.
+  const porTitulo=useMemo(()=>livrosProntos.flatMap<{l:Livro;parte?:{t:string}}>(({l,w,partes})=>{
+    const combina=(lista:string[])=>termos.every(t=>lista.some(x=>x.startsWith(t)));
+    if(combina(w))return [{l,parte:undefined}];
+    const parte=partes.find(p=>combina(p.w));
+    return parte?[{l,parte}]:[];
+  }).slice(0,4),[livrosProntos,termos]);
+  const buscarTexto=resumoLivre&&estado==="pronto"&&porTitulo.length<4&&termos.length>0&&qAdiada.trim().length>=2;
+  const {valor:textos,tentar}=usarTextos(buscarTexto?qAdiada:"",false);
+  const indices=useMemo(()=>new Map(Array.from(textos??[],([id,d])=>[id,indexar(d.texto)])),[textos]);
   const resultados = useMemo<Resultado[]>(() => {
     if (!termos.length) {
       const aqui = rotaDoEndereco().replace(/^#\/?/, "").replace(/\?.*$/, "");
@@ -122,11 +127,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
     });
     juntar("Calculadoras", 4, true);
     let n = 0;
-    for (const { l, w, partes } of livrosProntos) {
-      if (n >= 4) break;
-      const noTitulo = termos.every((t) => w.some((x) => x.startsWith(t)));
-      const parte = noTitulo ? undefined : partes.find((p) => termos.every((t) => p.w.some((x) => x.startsWith(t))));
-      if (!noTitulo && !parte) continue;
+    for (const {l,parte} of porTitulo) {
       n++;
       saida.push({
         chave: "r" + l.id, grupo: "Resumos", icone: "resumos", destino: "/resumos/" + encodeURIComponent(l.id),
@@ -142,7 +143,9 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
       if(resumoLivre) for(const l of livros){
         if(n>=4) break;
         if(saida.some(r=>r.chave==="r"+l.id)) continue;
-        const texto=trecho(l.indice,termos);
+        const indice=indices.get(l.id);
+        if(!indice)continue;
+        const texto=trecho(indice,termos);
         if(!texto) continue;
         n++;
         saida.push({chave:"r"+l.id,grupo:"Resumos",icone:"resumos",titulo:l.titulo,
@@ -166,7 +169,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
       titulo: <>Buscar “{qAdiada.trim()}” nas questões</>, texto: "Enunciados e alternativas" });
     // A ordem das setas precisa acompanhar os grupos visíveis, inclusive após as cargas.
     return [...new Set(saida.map(r=>r.grupo))].flatMap(grupo=>saida.filter(r=>r.grupo===grupo));
-  }, [termos, qAdiada, prontas, livrosProntos, recentes, ligacoes, assuntos, baralhos, livros, resumoLivre, questoes, cartoes]);
+  }, [termos, qAdiada, prontas, porTitulo, recentes, ligacoes, assuntos, baralhos, livros, indices, resumoLivre, questoes, cartoes]);
 
   useEffect(() => { definirAtivo(0); }, [qAdiada]);
   useEffect(() => { lista.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }); }, [ativo]);
@@ -202,7 +205,9 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
       {mostrar && (
         <ul ref={lista} id={`${id}-lista`} className="pt-resultados" role="listbox" aria-label={buscando ? "Resultados da busca" : "Acessos recentes"}>
           {buscando && estado === "carregando" && <li className="pt-resultados__aviso" role="presentation"><span className="pt-girando" aria-hidden="true" /> Abrindo os resumos…</li>}
-          {buscando && estado === "erro" && <li className="pt-resultados__aviso" role="presentation">Não deu para abrir os resumos agora. As páginas e as calculadoras continuam aqui.</li>}
+          {buscando && estado === "erro" && <li className="pt-resultados__aviso" role="presentation">Não deu para abrir os resumos. <button className="botao" onClick={carregar}>Tentar de novo</button></li>}
+          {buscando && buscarTexto && textos===undefined && <li className="pt-resultados__aviso" role="presentation">Buscando no texto dos resumos…</li>}
+          {buscando && textos===null && <li className="pt-resultados__aviso" role="presentation">A busca no texto dos resumos falhou. <button className="botao" onClick={tentar}>Tentar de novo</button></li>}
           {buscando && falhas.length>0 && <li className="pt-resultados__aviso" role="presentation">Busca incompleta em {falhas.join(" e ")}. Tente de novo.</li>}
           {vazio && <li className="pt-resultados__aviso" role="presentation">Nenhum resultado. Tente outro nome ou tema.</li>}
           {grupos.map((g) => (

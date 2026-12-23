@@ -1,3 +1,4 @@
+import {leituras} from "./scripts/leituras.ts";
 import {dominio} from "./src/sitePublico.ts";
 import { ferramentas } from "./nucleo/registro.ts";
 import {temasMaisCobrados} from "./src/inicio/contagem.ts";
@@ -124,7 +125,7 @@ export default defineConfig(({mode}) => {
     __LIVROS_PED__: JSON.stringify(livros)
   },
   base: new URL(site).pathname,
-  plugins: [react(),acervo(),blog(site,livros),aplicativo(),bibliotecaLocal()],
+  plugins: [react(),leituras(),acervo(),blog(site,livros),aplicativo(),bibliotecaLocal()],
   build: { outDir: "dist", sourcemap: false }
   };
 });

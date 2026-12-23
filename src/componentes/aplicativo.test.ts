@@ -29,7 +29,7 @@ test("só a casca, artes e leituras públicas passam pelo serviço",()=>{
   const {estrategia}=servico();
   for(const nome of ["assets/index-ab.js","assets/Inicio.css","assets/gigi.webp","assets/inter.woff2"])
     expect(estrategia(pedido(nome))).toBe("arte");
-  for(const nome of ["biblioteca-tep.json","treino.json?v=12345678901234567890","provas/tep-2023.json",
+  for(const nome of ["leituras/indice-12345678901234567890.json","leituras/resumo-12345678901234567890.json","leituras/comentarios-12345678901234567890.json","biblioteca-tep.json","treino.json?v=12345678901234567890","provas/tep-2023.json",
     "provas/comentarios/tep-2023.json","provas/figuras/tep-2023-1.png","flashcards/indice.json",
     "flashcards/neonatologia/ictericia.json","figuras/area/figura.jpeg"])
     expect(estrategia(pedido(nome))).toBe("leitura");

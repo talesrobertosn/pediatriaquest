@@ -325,3 +325,6 @@
 .bb-convite button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;border:0;background:none;color:inherit;font:650 14px var(--fonte-texto)}
 .bb-convite button:first-child{padding-inline:14px 8px}
 .bb-convite button:hover{text-decoration:underline}
+.bb-espera--leitor{min-height:80dvh;display:grid;place-items:center}
+.bb-entrada--espera{min-height:520px;align-items:center}
+@media(max-width:860px){.bb-entrada--espera{min-height:390px}}

@@ -1,3 +1,4 @@
+import {carregarLivros} from "../../biblioteca/arquivos";
 import {useEffect,useState,type CSSProperties} from "react";
 import {diaCivil,diaDaSemana} from "../../util/dia";
 import {gravar,ler} from "../historico";
@@ -58,14 +59,12 @@ export function useResumos(){
   const [lista,definir]=useState<Resumo[]|null>(cache??null);
   useEffect(()=>{
     if(cache) return;
-    const c=new AbortController();
-    fetch(import.meta.env.BASE_URL+"biblioteca-tep.json",{signal:c.signal})
-      .then(r=>{if(!r.ok) throw Error();return r.json()})
-      .then((itens:{id:string;titulo:string;area:string;texto:string}[])=>{
-        cache=itens.map(r=>({id:r.id,titulo:r.titulo,tema:apelidos[r.area]??r.area,minutos:Math.max(2,Math.round(r.texto.split(/\s+/).length/180))}));
-        definir(cache);
-      }).catch(()=>{if(!c.signal.aborted) definir([])});
-    return ()=>c.abort();
+    let vivo=true;
+    carregarLivros().then(itens=>{
+      cache=itens.map(r=>({id:r.id,titulo:r.titulo,tema:apelidos[r.area]??r.area,minutos:Math.max(2,Math.round(r.palavras/180))}));
+      if(vivo)definir(cache);
+    }).catch(()=>{if(vivo)definir([])});
+    return ()=>{vivo=false};
   },[]);
   return lista;
 }

@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
 import {Check,ChevronLeft,ChevronRight,List,Star} from "lucide-react";
-import {AREAS,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,urlResumo,type Leitura,type Livro} from "./dados";
+import {AREAS,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,urlResumo,type Leitura,type FichaLivro as Livro} from "./dados";
 
 import {pinturaDaCapa} from "./capas";
 import {useTurma} from "../componentes/Turma";

@@ -1,4 +1,4 @@
-import type {Livro} from "./dados";
+import type {Livro,FichaLivro} from "./modelo";
 import type {Bloco} from "./leitor/texto";
 
 /**
@@ -47,9 +47,9 @@ export function cortarLivro(livro:Livro,fracao=FRACAO_ABERTA):LivroCortado{
   // Título sozinho no fim da prévia não diz nada: a parte dele começa fechada.
   while(blocos.length&&blocos[blocos.length-1].nivel){const b=blocos.pop()!;usado-=peso(b);continuar=b.id}
   const abertos=new Set(blocos.map(b=>b.id));
-  return {...livro,blocos,texto:blocos.map(b=>b.texto).join("\n\n"),
+  return {...livro,blocos,quantidadeBlocos:blocos.length,texto:blocos.map(b=>b.texto).join("\n\n"),
     secoes:livro.secoes.filter(s=>abertos.has(s.id)),
     previa:{fechadas:livro.secoes.filter(s=>s.nivel===2&&!abertos.has(s.id)).length,fracao:total?usado/total:0,continuar}};
 }
 /** A prévia, quando o livro veio cortado. */
-export const previaDe=(livro:Livro):Previa|undefined=>(livro as Partial<LivroCortado>).previa;
+export const previaDe=(livro:Livro|FichaLivro):Previa|undefined=>(livro as Partial<LivroCortado>).previa;

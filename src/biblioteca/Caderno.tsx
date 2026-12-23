@@ -5,7 +5,7 @@ import {useMemo,useState,type CSSProperties} from "react";
 import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
 import {gravar} from "../treino/historico";
 import {cores,type Marca} from "./leitor/texto";
-import {aprofundar,idDeLeitura,urlLongo,AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,urlResumo,usarEstante,type Livro} from "./dados";
+import {idDeLeitura,urlLongo,AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,urlResumo,usarEstante,type FichaLivro as Livro} from "./dados";
 import {Capa} from "./Estante";
 import "./biblioteca.css";
 
@@ -45,7 +45,7 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [revisao,revisar]=useState(-1);
   const [desfazer,guardar]=useState<{id:string;lista:Marca[]}|null>(null);
   const versoes=useMemo(()=>livros.flatMap(l=>{
-    const longo=aprofundar(l);
+    const longo=l.aprofundamento;
     return longo?[l,longo]:[l];
   }),[livros]);
   const link=(l:Livro,b?:string)=>l.versao||!livros.some(x=>x.id===l.id&&x.aprofundamento)?urlResumo(l.id,b):urlLongo(l.id,b);

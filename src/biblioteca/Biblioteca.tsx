@@ -8,10 +8,11 @@ import {BookOpen,ChevronRight,CircleHelp,LayoutGrid,List,NotebookPen,Search,Star
 import {useTurma} from "../componentes/Turma";
 import {lerDados} from "../treino/historico";
 import {
-  aprofundar,idDeLeitura,AREAS,corDaArea,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,usarLivros,
-  type Estado,type Leitura,type Livro,
+  idDeLeitura,AREAS,corDaArea,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,
+  type Estado,type Leitura,type FichaLivro as Livro,
 } from "./dados";
-import {cortarLivro,previaDe} from "./porta";
+import {usarIndiceLivros,usarLivro,usarTextos,fichaAberta} from "./arquivos";
+import {previaDe} from "./porta";
 import {usarAcesso} from "../treino/niveis";
 import {ExigeConta,PortaoConta} from "../componentes/ConviteConta";
 import {areasNaEstante,Capa,Catalogo} from "./Estante";
@@ -39,19 +40,23 @@ const PASSOS:PassoGuia[]=[
  */
 export function Biblioteca({id}:{id?:string}){
   const [sub,consulta=""]=(id??"").split("?");
-  const inteiros=usarLivros(),acesso=usarAcesso("resumoInteiro");
+  const {valor:inteiros,tentar:reabrir}=usarIndiceLivros(),acesso=usarAcesso("resumoInteiro");
   // Para quem não entrou, os livros já chegam cortados: nenhuma tela daqui para baixo conhece a parte fechada.
-  const livros=useMemo(()=>acesso==="conferindo"?undefined:inteiros&&acesso==="fechado"?inteiros.map(l=>cortarLivro(l)):inteiros,[inteiros,acesso]);
-  const espera=<p role="status" className="bb-espera">Abrindo a biblioteca…</p>;
-  if(livros===null)return <section className="bb-erro"><h1>Não foi possível abrir a biblioteca</h1><p>Confira a conexão e tente de novo, por gentileza.</p><button type="button" className="botao principal" onClick={()=>location.reload()}>Tentar de novo</button></section>;
-  if(livros===undefined)return sub?espera:<div className="bb"><SalaVazia/>{espera}</div>;
+  const livros=useMemo(()=>acesso==="conferindo"?undefined:inteiros&&acesso==="fechado"?inteiros.map(fichaAberta):inteiros,[inteiros,acesso]);
+  const opcoes=new URLSearchParams(consulta);
+  const alvo=inteiros?.find(l=>l.id===sub);
+  const ficha=opcoes.get("aprofundar")==="1"?alvo?.aprofundamento??alvo:alvo;
+  const {valor:aberto,tentar}=usarLivro(acesso==="conferindo"?undefined:ficha,acesso==="fechado");
+  const espera=<p role="status" className={"bb-espera"+(sub?" bb-espera--leitor":"")}>{sub?"Abrindo a leitura…":"Abrindo a biblioteca…"}</p>;
+  if(livros===null)return <section className="bb-erro"><h1>Não foi possível abrir a biblioteca</h1><p>Confira a conexão e tente de novo, por gentileza.</p><button type="button" className="botao principal" onClick={reabrir}>Tentar de novo</button></section>;
+  if(livros===undefined)return sub?espera:<div className="bb"><SalaVazia/></div>;
   if(sub==="caderno")return <ExigeConta sobre="caderno" caminho="/resumos/caderno"><Suspense fallback={espera}><Caderno livros={livros}/></Suspense></ExigeConta>;
   if(sub){
     const livro=livros.find(l=>l.id===sub);
     if(!livro)return <section className="bb-erro"><h1>Resumo não encontrado</h1><p>Este resumo ainda não foi escrito, ou o endereço mudou.</p><a className="botao principal" href="#/resumos">Ver a biblioteca</a></section>;
-    const opcoes=new URLSearchParams(consulta);
-    const completo=opcoes.get("aprofundar")==="1"?aprofundar(livro):undefined,longo=completo&&acesso==="fechado"?cortarLivro(completo):completo;
-    return <Suspense fallback={espera}><Leitor key={acesso+consulta} livro={longo??livro} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
+    if(aberto===undefined)return espera;
+    if(!aberto)return <section className="bb-erro" role="alert"><h1>Não foi possível abrir o resumo</h1><button className="botao principal" onClick={tentar}>Tentar de novo</button><a href="#/resumos">Voltar à biblioteca</a></section>;
+    return <Suspense fallback={espera}><Leitor key={sub+acesso+consulta} livro={aberto} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
   }
   return <Salao livros={livros}/>;
 }
@@ -60,7 +65,7 @@ function Arte(){
   const {escuro}=useTurma();
   return <picture><source media="(max-width: 860px)" srcSet={escuro?altaNoite:altaDia}/><img className="bb-palco__arte" src={escuro?salaNoite:salaDia} alt="" width={1254} height={410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></picture>;
 }
-const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div></header>;
+const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div><div className="bb-entrada bb-entrada--espera"><p role="status" className="bb-espera">Abrindo a biblioteca…</p></div></header>;
 
 function usarSessao(nome:string,padrao:string){
   const chave="ped:livros:sessao:"+nome;
@@ -86,10 +91,12 @@ function Salao({livros}:{livros:Livro[]}){
 
   const leitura=useCallback((l:Livro)=>leituraDe(l,est.leituras,est.lidos),[est.leituras,est.lidos]);
   const nQuestoes=useCallback((l:Livro)=>separarQuestoes(questoesDoResumo(ligacoes,l)).provas.length,[ligacoes]);
-  const indexados=useMemo(()=>livros.map(l=>{
+  const {valor:textos,tentar}=usarTextos(busca,semConta);
+  const pesquisaveis=useMemo(()=>livros.map(l=>({...l,texto:"",blocos:[],...textos?.get(l.id)})),[livros,textos]);
+  const indexados=useMemo(()=>pesquisaveis.map(l=>{
     const grifos=lerMarcas(idDeLeitura(l));
     return {l,grifos:grifos.filter(m=>!m.marcador).length,indice:normal(l.titulo+" "+l.area+" "+l.texto+" "+grifos.map(m=>m.nota).join(" "))};
-  }),[livros]);
+  }),[pesquisaveis]);
   const palavras=normal(busca).split(/\s+/).filter(Boolean);
   const passa=(g:string,l:Livro,grifos:number)=>{
     const e=estadoDe(leitura(l));
@@ -97,7 +104,7 @@ function Salao({livros}:{livros:Livro[]}){
   };
   const semGrupo=indexados.filter(x=>(!area||x.l.area===area)&&palavras.every(p=>x.indice.includes(p)));
   const filtrados=useMemo(()=>{
-    const lista=semGrupo.filter(x=>passa(grupo,x.l,x.grifos)).map(x=>x.l);
+    const lista:Livro[]=semGrupo.filter(x=>passa(grupo,x.l,x.grifos)).map(x=>x.l);
     if(palavras.length&&ordem==="area"){
       // Com busca, quem tem o termo no título vem primeiro.
       const peso=(l:Livro)=>palavras.every(p=>normal(l.titulo).includes(p))?0:1;
@@ -150,7 +157,7 @@ function Salao({livros}:{livros:Livro[]}){
           </div>
         </div>
         <ConviteGuia id="biblioteca" abrir={()=>definirGuia(true)}/>
-        <BuscaPrincipal livros={livros} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
+        <BuscaPrincipal livros={pesquisaveis} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
           aoArea={a=>{buscar("");escolherArea(a)}} aoVerResultados={irResultados}/>
         <p className="bb-porta bib-aviso">{AVISO_CLINICO}</p>
         {est.falha&&<p className="bb-porta" role="alert">Não foi possível gravar neste navegador.</p>}
@@ -162,6 +169,8 @@ function Salao({livros}:{livros:Livro[]}){
       </div>
     </header>
 
+    {busca.trim()&&textos===undefined&&<p className="bb-porta" role="status">Buscando no texto…</p>}
+    {busca.trim()&&textos===null&&<p className="bb-porta" role="alert">A busca no texto falhou. <button className="botao" onClick={tentar}>Tentar de novo</button></p>}
     {vista==="lista"&&<div className="bb-barra-filtros" id="bb-resultados">
       <div className="bb-modo" role="group" aria-label="Modo de exibição">
         <button type="button" aria-pressed={false} onClick={()=>definirVista("estante")}><LayoutGrid size={16}/> Estante</button>
@@ -181,7 +190,7 @@ function Salao({livros}:{livros:Livro[]}){
       <p className="bb-achados" role="status"><b>{filtrados.length}</b> de {livros.length} {ativos&&<button type="button" onClick={limpar}>Limpar filtros</button>}</p>
     </div>}
 
-    {!filtrados.length&&<div className="bb-vazio" role="status">
+    {!filtrados.length&&(!busca.trim()||textos)&&<div className="bb-vazio" role="status">
       <img src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       {soBusca>0?<>
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
@@ -231,7 +240,7 @@ function Realce({texto,q}:{texto:string;q:string}){
 }
 
 function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResultados}:{
-  livros:Livro[];leitura:(l:Livro)=>Leitura|undefined;valor:string;aoMudar:(q:string)=>void;aoAbrir:(l:Livro)=>void;aoArea:(a:string)=>void;aoVerResultados:()=>void;
+  livros:(Livro&{blocos:import("./leitor/texto").Bloco[]})[];leitura:(l:Livro)=>Leitura|undefined;valor:string;aoMudar:(q:string)=>void;aoAbrir:(l:Livro)=>void;aoArea:(a:string)=>void;aoVerResultados:()=>void;
 }){
   const id=useId();
   const campo=useRef<HTMLInputElement>(null);

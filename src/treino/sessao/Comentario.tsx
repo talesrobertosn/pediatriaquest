@@ -33,7 +33,17 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
   useLayoutEffect(()=>{
     const ponto=pontoDeVolta(q.id);
     if(!ponto||!raiz.current||livros===undefined||estado==="carregando"||estado==="parado")return;
-    restaurar(ponto,raiz.current);
+    // Ao voltar do leitor, as seções do painel só existem depois de chegar o resumo.
+    const elemento=raiz.current;
+    const esperando=()=>elemento.querySelector('.ped-resumo[aria-busy="true"]');
+    if(!esperando())return restaurar(ponto,elemento);
+    const observar=new MutationObserver(()=>{
+      if(esperando())return;
+      observar.disconnect();
+      restaurar(ponto,elemento);
+    });
+    observar.observe(elemento,{childList:true,subtree:true,attributeFilter:["aria-busy"]});
+    return ()=>observar.disconnect();
   },[livros,estado,q.id]);
   const livro=q.prova.tipo==="discursiva";
   const gabarito=chaveDeCorrecao(q);
