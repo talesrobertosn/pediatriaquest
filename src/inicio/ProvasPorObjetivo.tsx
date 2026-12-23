@@ -36,7 +36,7 @@ export function ProvasPorObjetivo(){
     })
   ];
   return <section className="ini-nivel" aria-labelledby="ini-objetivo-titulo">
-    <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto="Questões oficiais de pediatria separadas por objetivo, com o gabarito da banca."/>
+    <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto="Questões oficiais de pediatria separadas por objetivo. Quando a banca não divulgou o gabarito, a resposta vem marcada como provável ou provisória."/>
     <ul className="ini-objetivos" aria-busy={!provas}>
       {cartoes.map(c=>{const arte=artes[`../arte/objetivos/${c.id}.webp`],n=c.lista.reduce((s,p)=>s+p.total,0);return <li key={c.id} data-prova={c.id}><a href={c.destino}>
         {arte?<img src={arte} alt="" width="900" height="600" loading="lazy" decoding="async"/>:c.id==="tep"&&<Cena lugar="treinar"/>}
