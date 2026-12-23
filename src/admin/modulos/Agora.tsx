@@ -1,6 +1,9 @@
 import {useState} from "react";
 import {ChevronRight,Download} from "lucide-react";
+import {useTurma} from "../../componentes/Turma";
 import gigi from "../../arte/turma/caderno-gigi.webp";
+import dia from "../../arte/casa/desempenho-dia.webp";
+import noite from "../../arte/casa/desempenho-noite.webp";
 import {numero,type Indicadores} from "../indicadores";
 import {baixar,sinal,type Dia,type Pessoa} from "../pessoas";
 import {enderecoDe,linkDaPessoa,type Parte} from "../rotas";
@@ -13,10 +16,10 @@ import {Colunas} from "../ui/graficos";
 import {Cabeca,ComFonte,Escolha,Mostrar,Numeros,Quadro,Quem,Tabela} from "../ui/kit";
 
 export function Agora({parte,dados}:{parte:Parte;dados:Indicadores}){
-  const pessoas=usarFonte("pessoas");
+  const pessoas=usarFonte("pessoas"),{escuro}=useTurma();
   const fracao=(n:number)=>dados.cadastros?(n/dados.cadastros).toLocaleString("pt-BR",{style:"percent",maximumFractionDigits:1})+" das contas":undefined;
   return <>
-    <Cabeca parte={parte} arte={gigi}/>
+    <Cabeca parte={parte} arte={gigi} cena={escuro?noite:dia}/>
     <Mostrar vista={pessoas}>{lista=><Hoje lista={estudantes(lista)}/>}</Mostrar>
     <div className="pn-duas larga">
       <Quadro titulo="Quem passou por aqui" descricao="Estudantes, sem a equipe. Abra uma pessoa para ver a ficha." justo><Mostrar vista={pessoas}>{lista=><Passaram lista={estudantes(lista)}/>}</Mostrar></Quadro>

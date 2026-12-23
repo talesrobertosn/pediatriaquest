@@ -28,6 +28,8 @@ Para quem escreve as funções no Supabase. O painel lê tudo por `src/admin/dad
 | `ped_estudo_admin` | `{modo:"dias"}` | Agora, Crescimento, Exportar |
 | `ped_relatos_admin` | `{acao:"listar"}` | Contador do menu, Agora, Relatos e avaliações, Exportar |
 | `ped_notas_comentarios_admin` | nenhum | Agora, Relatos e avaliações |
+| `ped_uso_supabase_admin` | nenhum | Ajustes, Uso do Supabase. Escrita em `20261223200000_painel_crescimento_uso.sql`, liga quando a migração for aplicada |
+| `ped_crescimento_admin` | nenhum | Crescimento, parte de baixo. Mesma migração. `origens` vem vazia: o site ainda não registra a origem |
 
 Edições de questões, avisos do topo e simulados continuam com as funções próprias que já tinham.
 
@@ -119,7 +121,7 @@ Um objeto. Tela: Ajustes, Acesso e pagamentos, só para leitura.
 
 Os preços não vêm daqui. O painel usa `supabase/functions/_shared/precos.ts`.
 
-### 6. `ped_uso_supabase_admin()`
+### 6. `ped_uso_supabase_admin()` (escrita)
 
 Um objeto. Tela: Ajustes, Uso do Supabase.
 
@@ -133,7 +135,7 @@ Um objeto. Tela: Ajustes, Uso do Supabase.
 | `tabelas` | lista de `{nome, bytes, linhas}` | As 10 maiores, com índices |
 | `baldes` | lista de `{nome, arquivos, bytes}` | |
 
-### 7. `ped_crescimento_admin()`
+### 7. `ped_crescimento_admin()` (escrita)
 
 Um objeto, sem a equipe. Tela: Crescimento, parte de baixo.
 

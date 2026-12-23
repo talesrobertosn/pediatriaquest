@@ -49,11 +49,18 @@ function Moldura({rota,dados,versao,situacao,atualizar}:{rota:string[];dados:Ind
   },[]);
   // No celular, a parte e a área abertas ficam à vista dentro das próprias barras.
   useEffect(()=>{
-    for(const nav of [trilho.current,barra.current]){
-      const item=nav?.querySelector<HTMLElement>("[aria-current]");
-      if(nav&&item)nav.scrollLeft=item.offsetLeft-(nav.clientWidth-item.offsetWidth)/2;
-    }
-  },[parte.id]);
+    let vale=true;
+    const mostrar=()=>{
+      if(vale)for(const nav of [trilho.current,barra.current]){
+        const item=nav?.querySelector<HTMLElement>("[aria-current]");
+        if(nav&&item){const n=nav.getBoundingClientRect(),i=item.getBoundingClientRect();nav.scrollLeft+=i.left-n.left-(n.width-i.width)/2}
+      }
+    };
+    mostrar();
+    // A letra do site e o contador de relatos chegam depois e alargam os itens.
+    void document.fonts?.ready.then(mostrar);
+    return ()=>{vale=false};
+  },[parte.id,abertos]);
   const conta=(id:IdParte)=>contas[id]?<i className="pn-conta" aria-label={numero(contas[id]!)+" pendentes"}>{numero(contas[id]!)}</i>:null;
   const daArea=(id:IdArea)=>partesDe(id).some(p=>contas[p.id]);
   const lendo=situacao==="lendo";

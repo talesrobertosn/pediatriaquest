@@ -26,7 +26,7 @@ export function Colunas({titulo,rotulos,series,formato=numero,parcial}:{titulo:s
       <div className="pn-colunas" tabIndex={0} role="group" aria-label={titulo+". Use as setas para ver cada coluna."} onKeyDown={tecla} style={{"--n":rotulos.length} as CSSProperties}>
         {rotulos.map((r,c)=><div key={c} className={(c===i?"ativa":"")+(parcial&&c===rotulos.length-1?" parcial":"")} onPointerEnter={()=>escolher(c)} onClick={()=>escolher(c)} aria-hidden="true">
           <span>{series.map((s,n)=><i key={s.nome} className={"s"+n} style={{height:100*s.valores[c]/alto+"%"}}/>)}</span>
-          <small>{(rotulos.length-1-c)%salto===0?r:""}</small></div>)}
+          <small className={(rotulos.length-1-c)/salto%2===1?"some":undefined}>{(rotulos.length-1-c)%salto===0?r:""}</small></div>)}
       </div>
     </div>
     <Dados titulo={titulo} cabecas={["Período",...series.map(s=>s.nome)]} linhas={rotulos.map((r,c)=>[r,...series.map(s=>formato(s.valores[c]))])}/>
