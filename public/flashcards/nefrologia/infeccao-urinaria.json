@@ -1,0 +1,551 @@
+{
+ "area": "Nefrologia",
+ "subtema": "Infecção urinária",
+ "cartoes": [
+  {
+   "id": "itu-01",
+   "frente": "Bebê de um mês com recusa alimentar, vômitos, palidez e icterícia, sem foco. Que exame de urina não pode faltar?",
+   "verso": "==Urocultura==, colhida por método confiável. Nessa idade a ITU se apresenta como sepse ou quadro arrastado, sem queixa urinária [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 92]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 92
+   },
+   "questoes": [
+    "tep-1998-79"
+   ],
+   "resumo": "infeccao-urinaria#a-idade-muda-a-cara-da-doenca"
+  },
+  {
+   "id": "itu-02",
+   "frente": "Em que proporção dos recém-nascidos com ITU há febre?",
+   "verso": "==Só 30 a 40%.== A ausência de febre não afasta [[Pronto-Socorro USP, cap. 57, p. 1035]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Seção IX, cap. 57 (Infecção urinária)",
+    "pagina": 1035
+   },
+   "resumo": "infeccao-urinaria#a-idade-muda-a-cara-da-doenca",
+   "questoes": []
+  },
+  {
+   "id": "itu-03",
+   "frente": "Qual é a principal manifestação da ITU no lactente?",
+   "verso": "==Febre==, muitas vezes o único sinal [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 92]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 92
+   },
+   "resumo": "infeccao-urinaria#a-idade-muda-a-cara-da-doenca",
+   "questoes": []
+  },
+  {
+   "id": "itu-04",
+   "frente": "A vacinação completa contra pneumococo e hemófilo reduz a chance de ITU no lactente febril sem foco?",
+   "verso": "==Não.== Ela reduz a bacteremia oculta; o risco urinário fica igual [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1838]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 1 (Febre sem sinais localizatórios)",
+    "pagina": 1838
+   },
+   "resumo": "infeccao-urinaria#a-idade-muda-a-cara-da-doenca",
+   "questoes": []
+  },
+  {
+   "id": "itu-05",
+   "frente": "Febre sem foco e bom estado: em que três grupos o protocolo do Tratado manda colher urina e urocultura?",
+   "verso": "==Meninas com menos de 24 meses, meninos não circuncidados com menos de 12 e circuncidados com menos de 6== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 1 (Febre sem sinais localizatórios)",
+    "pagina": 1842
+   },
+   "resumo": "infeccao-urinaria#a-idade-muda-a-cara-da-doenca",
+   "questoes": []
+  },
+  {
+   "id": "itu-06",
+   "frente": "Por que via a bactéria costuma chegar ao trato urinário, e qual a exceção no recém-nascido?",
+   "verso": "==Via ascendente==, a partir da região periuretral. No recém-nascido conta também a via hematogênica [[Pronto-Socorro USP, cap. 57, p. 1031]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Seção IX, cap. 57 (Infecção urinária)",
+    "pagina": 1031
+   },
+   "resumo": "infeccao-urinaria#a-idade-muda-a-cara-da-doenca",
+   "questoes": []
+  },
+  {
+   "id": "itu-07",
+   "frente": "Que resultado de urocultura colhida por saco coletor é confiável?",
+   "verso": "==Só o negativo.== O positivo pede nova coleta por método confiável [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 93]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 93
+   },
+   "resumo": "infeccao-urinaria#a-amostra-como-colher-e-o-que-o-laudo-vale",
+   "questoes": []
+  },
+  {
+   "id": "itu-08",
+   "frente": "Lactente de fralda, febril, vai receber antibiótico já. Como colher a urina para cultura?",
+   "verso": "==Cateterismo vesical ou punção suprapúbica== [[Urgências e emergências pediátricas 2023 Soperj, cap. 28, p. 302]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI (Emergências nefrourológicas), cap. 28 (Infecção do trato urinário)",
+    "pagina": 302
+   },
+   "resumo": "infeccao-urinaria#a-amostra-como-colher-e-o-que-o-laudo-vale",
+   "questoes": []
+  },
+  {
+   "id": "itu-09",
+   "frente": "Pelo Tratado, quantas colônias confirmam ITU na punção suprapúbica?",
+   "verso": "==Qualquer número== de uropatógeno (exceto 2 a 3 mil de estafilococo coagulase-negativo) [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 95]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 95
+   },
+   "resumo": "infeccao-urinaria#a-amostra-como-colher-e-o-que-o-laudo-vale",
+   "questoes": []
+  },
+  {
+   "id": "itu-10",
+   "frente": "Quantas colônias confirmam ITU no jato médio?",
+   "verso": "==Mais de 100 mil UFC/mL== de um germe único [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 95]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 95
+   },
+   "resumo": "infeccao-urinaria#a-amostra-como-colher-e-o-que-o-laudo-vale",
+   "questoes": []
+  },
+  {
+   "id": "itu-11",
+   "frente": "Urocultura com dois germes diferentes na mesma amostra sugere o quê?",
+   "verso": "==Contaminação== na coleta ou no processamento [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 95]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 95
+   },
+   "resumo": "infeccao-urinaria#a-amostra-como-colher-e-o-que-o-laudo-vale",
+   "questoes": []
+  },
+  {
+   "id": "itu-12",
+   "frente": "Por que o nitrito costuma vir negativo no lactente com ITU?",
+   "verso": "A conversão leva ==cerca de 4 horas==, e ele esvazia a bexiga antes disso [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 1, p. 77]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 1 (Interpretação do EAS, proteinúria e hematúria)",
+    "pagina": 77
+   },
+   "resumo": "infeccao-urinaria#a-amostra-como-colher-e-o-que-o-laudo-vale",
+   "questoes": []
+  },
+  {
+   "id": "itu-13",
+   "frente": "Na fita urinária, qual é o teste mais específico para ITU?",
+   "verso": "==Nitrito==, com especificidade de 98% [[Pronto-Socorro USP, cap. 57, p. 1041]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Seção IX, cap. 57 (Infecção urinária)",
+    "pagina": 1041
+   },
+   "resumo": "infeccao-urinaria#a-amostra-como-colher-e-o-que-o-laudo-vale",
+   "questoes": []
+  },
+  {
+   "id": "itu-14",
+   "frente": "Qual é o corte de piúria por mL de urina?",
+   "verso": "==10 mil leucócitos por mL== (ou 5 por campo na urina centrifugada) [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 94]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 94
+   },
+   "resumo": "infeccao-urinaria#a-amostra-como-colher-e-o-que-o-laudo-vale",
+   "questoes": []
+  },
+  {
+   "id": "itu-15",
+   "frente": "Que achado do sedimento leva a infecção urinária da bexiga para o rim?",
+   "verso": "==Cilindros piocitários== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 94]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 94
+   },
+   "questoes": [
+    "tep-2018-40"
+   ],
+   "resumo": "infeccao-urinaria#cistite-pielonefrite-ou-so-bacteria-na-urina"
+  },
+  {
+   "id": "itu-16",
+   "frente": "Escolar com disúria e polaciúria, sem febre e em bom estado: cistite ou pielonefrite?",
+   "verso": "==Cistite.== A ausência de febre é a pista mais útil [[Urgências e emergências pediátricas 2023 Soperj, cap. 28, p. 300]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI (Emergências nefrourológicas), cap. 28 (Infecção do trato urinário)",
+    "pagina": 300
+   },
+   "resumo": "infeccao-urinaria#cistite-pielonefrite-ou-so-bacteria-na-urina",
+   "questoes": []
+  },
+  {
+   "id": "itu-17",
+   "frente": "Criança com bexiga neurogênica, sem sintomas, tem urocultura positiva. Trata?",
+   "verso": "==Não.== É bacteriúria assintomática; tratar abre espaço para germes mais virulentos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 96]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 96
+   },
+   "resumo": "infeccao-urinaria#cistite-pielonefrite-ou-so-bacteria-na-urina",
+   "questoes": []
+  },
+  {
+   "id": "itu-18",
+   "frente": "Que germe urinário lembra menino, urina alcalina e cálculo?",
+   "verso": "==Proteus mirabilis==, produtor de urease [[Pronto-Socorro USP, cap. 57, p. 1035]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Seção IX, cap. 57 (Infecção urinária)",
+    "pagina": 1035
+   },
+   "resumo": "infeccao-urinaria#cistite-pielonefrite-ou-so-bacteria-na-urina",
+   "questoes": []
+  },
+  {
+   "id": "itu-19",
+   "frente": "Qual é o agente da maioria das primeiras ITUs?",
+   "verso": "==Escherichia coli==, 80 a 90% dos casos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 95]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 95
+   },
+   "resumo": "infeccao-urinaria#cistite-pielonefrite-ou-so-bacteria-na-urina",
+   "questoes": []
+  },
+  {
+   "id": "itu-20",
+   "frente": "Na suspeita forte de ITU, qual é a ordem entre urocultura e antibiótico?",
+   "verso": "==Colher primeiro, tratar logo depois==, sem esperar o resultado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 96]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 96
+   },
+   "questoes": [
+    "tep-2010-31",
+    "tep-2013-17"
+   ],
+   "resumo": "infeccao-urinaria#colher-comecar-e-decidir-onde-tratar"
+  },
+  {
+   "id": "itu-21",
+   "frente": "Lactente com menos de 3 meses e ITU: que via de tratamento a Soperj recomenda?",
+   "verso": "==Parenteral, sempre==, pelo risco de sepse [[Urgências e emergências pediátricas 2023 Soperj, cap. 28, p. 304]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI (Emergências nefrourológicas), cap. 28 (Infecção do trato urinário)",
+    "pagina": 304
+   },
+   "questoes": [
+    "tep-2012-22"
+   ],
+   "resumo": "infeccao-urinaria#colher-comecar-e-decidir-onde-tratar"
+  },
+  {
+   "id": "itu-22",
+   "frente": "Lactente com ITU e vômitos que não param. Onde tratar?",
+   "verso": "==No hospital==, com hidratação e antibiótico parenteral [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 96]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 96
+   },
+   "questoes": [
+    "tep-2013-17"
+   ],
+   "resumo": "infeccao-urinaria#colher-comecar-e-decidir-onde-tratar"
+  },
+  {
+   "id": "itu-23",
+   "frente": "Que esquema inicial o Tratado indica na ITU do recém-nascido?",
+   "verso": "==Penicilina ou ampicilina com aminoglicosídeo==, como na sepse precoce [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 98]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 98
+   },
+   "resumo": "infeccao-urinaria#colher-comecar-e-decidir-onde-tratar",
+   "questoes": []
+  },
+  {
+   "id": "itu-24",
+   "frente": "Por que a nitrofurantoína não serve para a criança febril com ITU?",
+   "verso": "==Não atinge concentração terapêutica no sangue==; fica restrita à cistite [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 97]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 97
+   },
+   "resumo": "infeccao-urinaria#qual-antimicrobiano-por-qual-via-e-por-quanto-tempo",
+   "questoes": []
+  },
+  {
+   "id": "itu-25",
+   "frente": "Quanto dura, em média, o tratamento da ITU no Tratado?",
+   "verso": "==10 dias==, com faixa de 7 a 14 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 97]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 97
+   },
+   "resumo": "infeccao-urinaria#qual-antimicrobiano-por-qual-via-e-por-quanto-tempo",
+   "questoes": []
+  },
+  {
+   "id": "itu-26",
+   "frente": "Por quantos dias a USP trata a cistite esporádica?",
+   "verso": "==5 a 7 dias.== A de repetição, 10 [[Pronto-Socorro USP, cap. 57, p. 1051]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Seção IX, cap. 57 (Infecção urinária)",
+    "pagina": 1051
+   },
+   "resumo": "infeccao-urinaria#qual-antimicrobiano-por-qual-via-e-por-quanto-tempo",
+   "questoes": []
+  },
+  {
+   "id": "itu-27",
+   "frente": "Febre persiste depois de 48 a 72 horas de antibiótico na pielonefrite. O que pedir?",
+   "verso": "==Urocultura de controle e ultrassonografia==, à procura de resistência, obstrução ou abscesso [[Pronto-Socorro USP, cap. 57, p. 1051]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Seção IX, cap. 57 (Infecção urinária)",
+    "pagina": 1051
+   },
+   "resumo": "infeccao-urinaria#qual-antimicrobiano-por-qual-via-e-por-quanto-tempo",
+   "questoes": []
+  },
+  {
+   "id": "itu-28",
+   "frente": "Nas provas de 2001 e 2004, que conduta a banca aceitou para a criança que melhorou, mas tem E. coli resistente ao remédio em uso?",
+   "verso": "==Manter o esquema.== Atenção: os livros atuais mandam ajustar ao antibiograma [[Urgências e emergências pediátricas 2023 Soperj, cap. 28, p. 303]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção VI (Emergências nefrourológicas), cap. 28 (Infecção do trato urinário)",
+    "pagina": 303
+   },
+   "questoes": [
+    "tep-2001-39",
+    "tep-2004-19"
+   ],
+   "resumo": "infeccao-urinaria#o-antibiograma-voltou-resistente-e-a-crianca-melhorou"
+  },
+  {
+   "id": "itu-29",
+   "frente": "A criança melhorou com ceftriaxona e a E. coli é sensível a drogas simples. O que fazer com o espectro?",
+   "verso": "==Reduzir== para a droga de menor espectro, mesmo com boa evolução [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 17, p. 302]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 17 (Infecção hospitalar em unidade pediátrica)",
+    "pagina": 302
+   },
+   "resumo": "infeccao-urinaria#o-antibiograma-voltou-resistente-e-a-crianca-melhorou",
+   "questoes": []
+  },
+  {
+   "id": "itu-30",
+   "frente": "Qual é o primeiro exame de imagem depois de uma ITU confirmada?",
+   "verso": "==Ultrassonografia== de rins e vias urinárias [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 99]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 99
+   },
+   "questoes": [
+    "tep-2017-46",
+    "tep-2002-10"
+   ],
+   "resumo": "infeccao-urinaria#depois-da-cura-qual-exame-pedir"
+  },
+  {
+   "id": "itu-31",
+   "frente": "Primeira ITU febril em lactente, com ultrassonografia normal. Qual é o próximo passo no algoritmo do Tratado?",
+   "verso": "==Observar.== A uretrocistografia fica para a recidiva [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 102]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 102
+   },
+   "resumo": "infeccao-urinaria#depois-da-cura-qual-exame-pedir",
+   "questoes": []
+  },
+  {
+   "id": "itu-32",
+   "frente": "Que exame mostra o refluxo vesicoureteral e a uretra?",
+   "verso": "==Uretrocistografia miccional==, feita depois do tratamento [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 99]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 99
+   },
+   "questoes": [
+    "tep-2002-10"
+   ],
+   "resumo": "infeccao-urinaria#depois-da-cura-qual-exame-pedir"
+  },
+  {
+   "id": "itu-33",
+   "frente": "DMSA ou DTPA: qual procura cicatriz no rim?",
+   "verso": "==DMSA.== O DTPA avalia a drenagem e a obstrução [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 100]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 100
+   },
+   "resumo": "infeccao-urinaria#depois-da-cura-qual-exame-pedir",
+   "questoes": []
+  },
+  {
+   "id": "itu-34",
+   "frente": "Menino com jato fino, gotejamento e bexiga palpável após urinar. Que malformação lembrar?",
+   "verso": "==Válvula de uretra posterior== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 93]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 93
+   },
+   "resumo": "infeccao-urinaria#depois-da-cura-qual-exame-pedir",
+   "questoes": []
+  },
+  {
+   "id": "itu-35",
+   "frente": "Em que graus de refluxo o Tratado indica profilaxia de forma habitual?",
+   "verso": "==Graus III a V.== Nos graus I e II, se há ITU repetida ou cintilografia alterada [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 98]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 98
+   },
+   "questoes": [
+    "tep-1999-26"
+   ],
+   "resumo": "infeccao-urinaria#refluxo-e-quimioprofilaxia"
+  },
+  {
+   "id": "itu-36",
+   "frente": "O que a profilaxia antibiótica reduz, e o que não reduz?",
+   "verso": "Reduz ==ITU sintomática==. Não mostrou reduzir ==novas cicatrizes== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 99]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 99
+   },
+   "resumo": "infeccao-urinaria#refluxo-e-quimioprofilaxia",
+   "questoes": []
+  },
+  {
+   "id": "itu-37",
+   "frente": "Pré-escolar com ITU de repetição, urgência, escapes e fezes duras. O que tratar primeiro?",
+   "verso": "==A constipação== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 123]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 4 (Disfunção vesical e intestinal)",
+    "pagina": 123
+   },
+   "questoes": [
+    "tep-2015-37"
+   ],
+   "resumo": "infeccao-urinaria#quando-o-problema-esta-no-intestino"
+  },
+  {
+   "id": "itu-38",
+   "frente": "Qual laxante é a primeira escolha hoje na manutenção, e qual foi o gabarito do TEP de 2015?",
+   "verso": "Hoje, ==polietilenoglicol==. Em 2015 o gabarito foi lactulona, agora segunda opção [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 123]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 4 (Disfunção vesical e intestinal)",
+    "pagina": 123
+   },
+   "questoes": [
+    "tep-2015-37"
+   ],
+   "resumo": "infeccao-urinaria#quando-o-problema-esta-no-intestino"
+  },
+  {
+   "id": "itu-39",
+   "frente": "Por que a oxibutinina não é o primeiro passo na disfunção vesical com constipação?",
+   "verso": "O anticolinérgico ==piora a constipação== e pode aumentar o resíduo de urina [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 123]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 4 (Disfunção vesical e intestinal)",
+    "pagina": 123
+   },
+   "resumo": "infeccao-urinaria#quando-o-problema-esta-no-intestino",
+   "questoes": []
+  },
+  {
+   "id": "itu-40",
+   "frente": "Que achado nas costas faz investigar bexiga neurogênica na criança com ITU de repetição?",
+   "verso": "==Tufo de pelos, fosseta, mancha, lipoma ou desvio da fenda glútea== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 93]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 2 (Infecção do trato urinário)",
+    "pagina": 93
+   },
+   "resumo": "infeccao-urinaria#quando-o-problema-esta-no-intestino",
+   "questoes": []
+  }
+ ]
+}
