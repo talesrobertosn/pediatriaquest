@@ -91,7 +91,10 @@ function Fonte({texto,children}:{texto:string;children:ReactNode}){
     {typeof children==="string"&&<button type="button" className="te-curta" data-fonte={rotuloFonte(texto)}
       aria-label={"Fonte: "+texto} aria-haspopup="dialog"
       onClick={e=>abrir(e.currentTarget.closest(".lr")??document.body)}>{icone}</button>}
-    <cite className="te-fonte">{icone}<span className="te-fonte__rotulo">Fonte: </span>{children}</cite>
+    <cite className="te-fonte"><span className="te-fonte__rotulo">Fonte: </span>{typeof children==="string"
+      // O ícone nunca fica sozinho no fim da linha: vai preso à primeira palavra.
+      ?<><span className="te-fonte__inicio">{icone}{children.split(" ",1)[0]}</span>{children.slice(children.split(" ",1)[0].length)}</>
+      :<>{icone}{children}</>}</cite>
     {destino&&createPortal(<dialog ref={caixa} className="te-referencia" aria-label="Referência completa"
       onKeyDown={e=>e.stopPropagation()} onClose={()=>abrir(null)}
       onClick={e=>{e.stopPropagation();if(e.target===e.currentTarget)caixa.current?.close()}}>
