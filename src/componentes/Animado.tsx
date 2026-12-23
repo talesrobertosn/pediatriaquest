@@ -8,6 +8,7 @@ import "./Animado.css";
 export type Acao = "parado" | "aceno" | "comemora" | "pensa" | "pagina" | "ambulancia" | "fareja"
   | "lupa" | "aponta" | "vitoria";
 type Folha = { lado: number; altura: number; pecas: Record<string, number[]> };
+const compactas = import.meta.glob("../arte/resultado/*.webp", { eager: true, import: "default" }) as Record<string,string>;
 const arquivos = import.meta.glob("../arte/animada/*.webp", { eager: true, import: "default" }) as Record<string,string>;
 export const proprias = {gigi:"pagina",pepe:"ambulancia",tata:"fareja"} as const;
 const poses = {lupa:"investiga-lupa",aponta:"investiga-aponta",vitoria:"investiga-comemora"};
@@ -20,17 +21,17 @@ function desenho(quem:Quem, acao:Acao) {
   return ["aceno","comemora","pensa"].includes(acao) ? quem+"-"+acao : quem;
 }
 
-function estilo(nome:string, {lado,altura}:Folha, [l,t,w,h,px,py,x,y]:number[]):CSSProperties {
+function estilo(nome:string, {lado,altura}:Folha, [l,t,w,h,px,py,x,y]:number[], compacto=false):CSSProperties {
   return {
     left:100*l/lado+"%", top:100*t/lado+"%", width:100*w/lado+"%", height:100*h/lado+"%",
     transformOrigin:100*(px-l)/w+"% "+100*(py-t)/h+"%",
-    backgroundImage:"url("+arquivos["../arte/animada/"+nome+".webp"]+")",
+    backgroundImage:"url("+((compacto && compactas["../arte/resultado/"+nome+".webp"]) || arquivos["../arte/animada/"+nome+".webp"])+")",
     backgroundSize:200*lado/w+"% "+100*altura/h+"%",
     backgroundPosition:100*x/(2*lado-w)+"% "+100*y/(altura-h)+"%"
   };
 }
 
-function montar(quem:Quem, acao:Acao, nome:string) {
+function montar(quem:Quem, acao:Acao, nome:string, compacto:boolean) {
   const mapa:Folha = mapas[nome as keyof typeof mapas];
   const partes:Record<string,HTMLElement|null> = {};
   const ligar = (id:string) => (el:HTMLElement|null) => { partes[id]=el; };
@@ -83,13 +84,13 @@ function montar(quem:Quem, acao:Acao, nome:string) {
     }
   }
 
-  function pintura(id:string, folha:Folha) {
+  function pintura(folha:Folha) {
     const {pecas,lado}=folha;
     const rosto=["cabeca","olhos","orelha","boca","nariz"];
     const parte=(chave:string) => {
       if(chave.startsWith("folha") && acao!=="pagina") return null;
       return <span key={chave} data-peca={chave} ref={ligar(chave)}
-        style={estilo(id,folha,pecas[chave])}/>;
+        style={estilo(nome,folha,pecas[chave],compacto)}/>;
     };
     const [,,,,x,y]=pecas.cabeca || pecas.corpo;
     return Object.keys(pecas).map(chave => {
@@ -101,17 +102,17 @@ function montar(quem:Quem, acao:Acao, nome:string) {
   }
 
   const camadas=<span ref={ligar("tronco")} className="plano-turma">
-    {pintura(nome,mapa)}
+    {pintura(mapa)}
   </span>;
   return {desenhar, camadas};
 }
 
-export function Animado({personagem,acao="parado",tamanho=160,quieto=false}:{
-  personagem:Quem; acao?:Acao; tamanho?:number|string; quieto?:boolean
+export function Animado({personagem,acao="parado",tamanho=160,quieto=false,compacto=false}:{
+  personagem:Quem; acao?:Acao; tamanho?:number|string; quieto?:boolean; compacto?:boolean
 }) {
   const pausa=useTurma().pausa || quieto;
   const nome=desenho(personagem,acao);
-  const {desenhar,camadas}=useMemo(()=>montar(personagem,acao,nome),[personagem,acao,nome]);
+  const {desenhar,camadas}=useMemo(()=>montar(personagem,acao,nome,compacto),[personagem,acao,nome,compacto]);
   const {ref,visivel}=usePalco(pausa,desenhar);
   return <span ref={ref} className="personagem animado" aria-hidden="true"
     data-ator={personagem} data-acao={acao} style={{aspectRatio:nome==="investiga-aponta" || nome==="investiga-comemora" ? "823/900" : undefined,"--largura":typeof tamanho==="number"?tamanho+"px":tamanho} as CSSProperties}>

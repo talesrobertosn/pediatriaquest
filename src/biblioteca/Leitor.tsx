@@ -1,4 +1,4 @@
-import {abrirComVolta,pontoDeVolta,restaurar,voltar} from "./volta";
+import {pontoDeVolta,restaurar,voltar} from "./volta";
 import {Editor as EditorCartao} from "../flashcards/Editor";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import {idDeLeitura,urlLongo} from "./dados";
@@ -10,11 +10,12 @@ import {
 } from "lucide-react";
 import {useTurma} from "../componentes/Turma";
 import {gravar,ler} from "../treino/historico";
-import {questoesDaSecao} from "./ligacoes";
+import {organizarSecoes} from "./leitor/citacoes";
+import {Lista,PainelQuestoes,usarQuestoes} from "./leitor/Questoes";
 import {BlocoEditorial} from "./leitor/BlocoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
-import {AREAS,AVISO_CLINICO,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
+import {AREAS,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
 import {Guia,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import {previaDe} from "./porta";
@@ -98,15 +99,18 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const {provas,simulados}=useMemo(()=>separarQuestoes(questoesDoResumo(ligacoes,livro)),[ligacoes,livro]);
   const ordenados=useMemo(()=>Object.keys(AREAS).flatMap(a=>novosPrimeiro(livros.filter(l=>l.area===a))),[livros]);
   const proximo=ordenados[ordenados.findIndex(l=>l.id===livro.id)+1];
-  const questoesNoFim=useMemo(()=>{
-    const mapa=new Map<string,string[]>();
-    let titulo="";
-    livro.blocos.forEach((b,i)=>{
-      if(b.nivel)titulo=b.texto;
-      if(titulo&&(!livro.blocos[i+1]||livro.blocos[i+1].nivel))mapa.set(b.id,questoesDaSecao(livro,titulo));
-    });
-    return mapa;
-  },[livro]);
+  const estudo=usarQuestoes();
+  const secoes=useMemo(()=>organizarSecoes(livro,estudo.banco),[livro,estudo.banco]);
+  const blocosEditoriais=useMemo(()=>livro.blocos.map(b=>
+    <BlocoEditorial key={b.id} bloco={b} acoes={{abrir:estudo.abrir,existe:id=>estudo.banco.has(id),citar:secoes.porBloco.get(b.id)!}}/>
+  ),[livro,secoes,estudo.abrir,estudo.banco]);
+  const chaveConvite=chaveMarcas(livro.id)+":sem-convite";
+  const [dispensado,dispensar]=useState(()=>ler(chaveConvite,false));
+  const progresso=(id:string,lida:boolean)=>{
+    const ids=secoes.indice.get(id)??[];
+    const n=ids.filter(i=>!estudo.respostas.has(i)).length;
+    return [lida?"Lida":"Não lida",ids.length?(n===0?"Todas respondidas":n===1?"Falta 1 questão":"Faltam "+n+" questões"):""].filter(Boolean).join(" · ");
+  };
   const partes=useMemo(()=>livro.secoes.filter(s=>s.nivel===2),[livro]);
 
   // ── Tela inteira sobre o site: o resto da página fica inerte enquanto o leitor está aberto ──
@@ -119,7 +123,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     document.addEventListener("fullscreenchange",tela);
     return ()=>{html.style.overflow=antes;app?.removeAttribute("inert");document.removeEventListener("fullscreenchange",tela);if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})};
   },[livro.id,livro.titulo]);
-  useLayoutEffect(()=>{if(artigo.current)definirMapa(mapear(artigo.current))},[livro.id]);
+  useLayoutEffect(()=>{if(artigo.current)definirMapa(mapear(artigo.current))},[livro.id,secoes]);
   useEffect(()=>{if(!aviso)return;const t=window.setTimeout(()=>avisar(null),7000);return ()=>window.clearTimeout(t)},[aviso]);
 
   const ajustar=(m:Partial<Visual>)=>{const novo={...visual,...m};definirVisual(novo);avisarFalha(!gravar(CHAVE_VISUAL,novo))};
@@ -255,11 +259,11 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const primeira=useRef(true);
   useLayoutEffect(()=>{
     if(primeira.current){primeira.current=false;return}
-    const {bloco,fracao}=posRef.current;
+    const {bloco,fracao,pct}=posRef.current;
     ajustarPaginas.current();
-    const quadro=requestAnimationFrame(()=>{if(bloco)irPara(bloco,fracao);medir()});
+    const quadro=requestAnimationFrame(()=>{if(bloco&&pct>0)irPara(bloco,fracao);medir()});
     return ()=>cancelAnimationFrame(quadro);
-  },[visual.fonte,visual.espaco,visual.largura,visual.familia,visual.justificar,visual.modo,foco]); // eslint-disable-line react-hooks/exhaustive-deps
+  },[visual.fonte,visual.espaco,visual.largura,visual.familia,visual.justificar,visual.modo,foco,secoes,dispensado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Grava a posição (com folga) enquanto lê, e ao sair.
   const gravarPos=useRef(()=>{});
@@ -367,7 +371,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
   const telaCheia=()=>{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else raiz.current?.requestFullscreen?.().catch(()=>{})};
   const teclas=useRef((_:KeyboardEvent)=>{});
   teclas.current=e=>{
-    if(guia||portao||trechoCartao)return;
+    if(guia||portao||trechoCartao||estudo.fila.length)return;
     const alvo=e.target as HTMLElement|null;
     const emCampo=!!alvo&&(/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)||alvo.isContentEditable);
     if(e.key==="Escape"){
@@ -376,6 +380,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
       else return;
       e.preventDefault();return;
     }
+    if(e.key===" "&&alvo?.closest("button,summary"))return;
     if(emCampo||e.ctrlKey||e.metaKey||e.altKey)return;
     const k=e.key.toLowerCase();
     if(k==="/"){e.preventDefault();abrirPainel("busca")}
@@ -405,10 +410,17 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     definirPraticando(true);gravarPos.current();
     if(!await praticar(ids,titulo+" · "+livro.titulo).catch(()=>false)){definirPraticando(false);avisar({texto:"Não foi possível abrir as questões agora. Tente de novo."})}
   };
-  // Questão citada no texto ("TEP 2019, questão 38") ou o botão de um quadro "Como caiu no TEP": abre o treino com elas.
-  const fazerQuestoes=async(lista:string[])=>{
-    gravarPos.current();
-    if(!await praticar(lista,"Resumo: "+livro.titulo).catch(()=>false))avisar({texto:"Não foi possível abrir a questão agora. Tente de novo."});
+  const convite=(id:string)=>{
+    const ids=secoes.inicio.get(id);
+    if(dispensado||!ids?.length)return null;
+    const primeira=ids.find(i=>!estudo.respostas.has(i));
+    return <div className="lr-convite">
+      <button type="button" aria-haspopup="dialog" onClick={()=>estudo.abrir([primeira??ids[0]])}>
+        <Target size={17} aria-hidden="true"/>{primeira?"Tente uma questão antes":"Rever questão"}</button>
+      <button type="button" aria-label="Dispensar convites neste resumo" onClick={()=>{
+        dispensar(true);avisarFalha(!gravar(chaveConvite,true));
+      }}><X size={16}/></button>
+    </div>;
   };
   const estilo={"--lr-fonte":visual.fonte+"px","--lr-linha":String(visual.espaco),"--lr-largura":visual.largura+"px","--capa":livro.cor} as CSSProperties;
   const botao=(nome:string,rotulo:string,icone:ReactNode,p:Painel,extra?:ReactNode)=><button type="button" className="lr-ferr" data-guia={"lr-"+nome} aria-expanded={painel===p} aria-controls="lr-painel" onClick={()=>alternarPainel(p)} aria-label={rotulo} title={rotulo}>{icone}<span>{rotulo}</span>{extra}</button>;
@@ -443,21 +455,21 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
         const dx=e.changedTouches[0].clientX-a.x,dy=e.changedTouches[0].clientY-a.y;
         if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)virar(dx<0?1:-1);
       }}>
-      <article className="lr-pagina" ref={artigo} onClick={e=>{
-        if(rolagem.current&&(e.target as Element).closest(".lr-links-secao a"))abrirComVolta(e,chave,rolagem.current);
-      }}>
+      <article className="lr-pagina" ref={artigo}>
         <header className="lr-capa">
           <p className="lr-trilha"><a href="#/resumos">Biblioteca</a><ChevronRight size={13}/><span>{livro.area}</span></p>
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>
           <h1>{livro.titulo}</h1>
           <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>Com questões de prova</span>}{simulados.length>0&&<span>Ped Simulados</span>}</p>
           {previa&&<p className="lr-dica">O começo deste resumo é aberto. Para ler até o fim, destacar e anotar, entre na sua conta.</p>}
-          <p className="lr-clinico">{AVISO_CLINICO}</p>
+          {estudo.falha&&<p role="alert">Não foi possível abrir as questões. <button type="button" onClick={estudo.tentar}>Tentar de novo</button></p>}
           {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
         </header>
-        {livro.blocos.map(b=><div className={"lr-bloco"+(b.nivel?" lr-bloco--titulo lr-bloco--n"+b.nivel:"")+(marcados.has(b.id)?" lr-marcado":"")} key={b.id}>
-          <div data-bloco={b.id}><BlocoEditorial bloco={b} abrir={fazerQuestoes}/></div>
-          {questoesNoFim.has(b.id)&&<QuestoesDaSecao ids={questoesNoFim.get(b.id)!}/>}
+        {convite("")}
+        {livro.blocos.map((b,i)=><div className={"lr-bloco"+(b.nivel?" lr-bloco--titulo lr-bloco--n"+b.nivel:"")+(marcados.has(b.id)?" lr-marcado":"")} key={b.id}>
+          <div data-bloco={b.id}>{blocosEditoriais[i]}</div>
+          {convite(b.id)}
+          {secoes.fim.has(b.id)&&<Lista ids={secoes.fim.get(b.id)!} estudo={estudo}/>}
           {comNota.has(b.id)&&<button type="button" className="lr-margem" aria-label="Abrir a nota deste trecho" title={comNota.get(b.id)!.nota}
             onClick={e=>{e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();abrirCartao({id:comNota.get(b.id)!.id,x:r.left,y:r.bottom})}}><StickyNote size={16}/></button>}
         </div>)}
@@ -482,6 +494,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
           <button type="button" className="lr-fim__lido" aria-pressed={lido} onClick={alternarLido}>{lido?"Desmarcar como lido":"Marcar como lido"}</button>
         </section>
         </>}
+        <p className="lr-clinico">Material de estudo para prova. Não orienta atendimento.</p>
       </article>
     </div>
 
@@ -501,11 +514,12 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
         {painel==="indice"&&<>
           <p className="lr-painel__apoio">{pct}% lido · {restam>0?`~${restam} min restantes`:"leitura no fim"}</p>
           <ol className="lr-indice">
-            <li><button type="button" aria-current={!secaoAtual?"location":undefined} onClick={()=>{rolagem.current?.scrollTo({top:0,left:0});abrirPainel("")}}><i>0</i><span>Abertura</span>{!secaoAtual&&<small>Você está aqui</small>}</button></li>
+            <li><button type="button" aria-current={!secaoAtual?"location":undefined} onClick={()=>{rolagem.current?.scrollTo({top:0,left:0});abrirPainel("")}}><i>0</i><span>Abertura</span><small>{!secaoAtual&&"Você está aqui · "}{progresso("",lido||!!secaoAtual)}</small></button></li>
             {livro.secoes.map(s=>{
-              const n=partes.indexOf(s)+1,atual=secaoAtual===s.id,passou=!atual&&Number(s.id.slice(1))<Number(pos.bloco.slice(1)||0);
+              const n=partes.indexOf(s)+1,atual=secaoAtual===s.id,proxima=livro.secoes.find(p=>p.nivel<=s.nivel&&Number(p.id.slice(1))>Number(s.id.slice(1)));
+              const passou=lido||!!proxima&&Number(proxima.id.slice(1))<=Number(pos.bloco.slice(1)||0);
               return <li key={s.id} className={(s.nivel===3?"lr-indice__sub":"")+(passou?" lr-indice__lida":"")}>
-                <button type="button" aria-current={atual?"location":undefined} onClick={()=>{irPara(s.id,0,true);abrirPainel("")}}><i>{s.nivel===2?n:""}</i><span>{s.titulo}</span>{atual&&<small>Você está aqui</small>}</button>
+                <button type="button" aria-current={atual?"location":undefined} onClick={()=>{irPara(s.id,0,true);abrirPainel("")}}><i>{s.nivel===2?n:""}</i><span>{s.titulo}</span><small>{atual&&"Você está aqui · "}{progresso(s.id,passou)}</small></button>
               </li>;
             })}
           </ol>
@@ -606,6 +620,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
       {aviso.acao&&<button type="button" onClick={()=>{aviso.acao!();avisar(null)}}>{aviso.rotulo}</button>}
       <button type="button" className="lr-aviso__x" onClick={()=>avisar(null)} aria-label="Fechar o aviso"><X size={16}/></button>
     </div>}
+    {!!estudo.fila.length&&<PainelQuestoes estudo={estudo}/>}
     {portao&&<PortaoConta motivo="grifo" fechar={()=>abrirPortao(false)}/>}
     {guia&&<Guia id="leitor" titulo="Ajuda do leitor" passos={PASSOS} aoFechar={()=>definirGuia(false)}/>}
   </div>,document.body);
@@ -635,17 +650,4 @@ function CartaoMarca({marca,x,y,mudar,remover,fechar}:{marca:Resolvida;x:number;
       <button type="button" className="lr-cartao__ok" onClick={fechar}>Pronto</button>
     </div>
   </div>;
-}
-
-function QuestoesDaSecao({ids}:{ids:string[]}){
-  if(!ids.length)return null;
-  return <details className="lr-links-secao">
-    <summary>Questões desta seção ({ids.length})</summary>
-    {ids.map(id=>{
-      const [prova,numero]=id.split(":");
-      if(prova.startsWith("ped-simulado-"))return <a href={"#/treinar/"+prova+"/"+numero} key={id}>Ped Simulados · questão {numero}</a>;
-      const nome=prova.replace(/^tep-(\d{4})$/,"TEP $1").replace(/^ped-simulado-/,"Ped Simulados · ").replaceAll("-"," ");
-      return <a href={"#/questao/"+id} key={id}>{nome}, questão {numero}</a>;
-    })}
-  </details>;
 }

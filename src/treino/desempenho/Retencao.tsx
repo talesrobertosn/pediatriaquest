@@ -90,7 +90,7 @@ export function ResumosIndicados({ lista }: { lista: ResumoIndicado[] }) {
     <section className="ds-cartao ri" aria-labelledby="ri-titulo">
       <div className="ds-cartao__cabeca">
         <h3 id="ri-titulo"><BookOpen size={19} /> Leia antes de refazer</h3>
-        <p>Resumos da biblioteca nas áreas em que você tem mais erros em aberto. Os resumos ainda estão em revisão clínica.</p>
+        <p>Resumos da biblioteca nas áreas em que você tem mais erros em aberto.</p>
       </div>
       <ul className="ri__lista">
         {lista.map((r) => <li key={r.id}>

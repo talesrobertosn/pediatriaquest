@@ -23,7 +23,7 @@ export type Livro=Resumo&{antigo:boolean;slug:string;cor:string;volume:number;pa
 export type Leitura={bloco:string;fracao:number;progresso:number;em:number;concluidoEm?:number};
 export type Estado="novo"|"andamento"|"concluido";
 
-export const AVISO_CLINICO="Prévia para estudo do TEP. Os textos aguardam revisão clínica e não devem orientar atendimento.";
+export const AVISO_CLINICO="Material de estudo para o TEP. Não use para orientar atendimento.";
 
 export const normal=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export const slug=(s:string)=>normal(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");

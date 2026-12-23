@@ -29,20 +29,27 @@ function classeDoNegrito(conteudo: string, abreLinha: boolean, depois: string): 
 }
 
 /** Chamado quando a pessoa toca numa questão citada no texto ("tep-2019:38") ou no botão de um quadro "Como caiu". */
-export type AoQuestao = (ids: string[]) => void
+export type AoQuestao = {
+  abrir:(ids:string[])=>void
+  existe:(id:string)=>boolean
+  citar:(texto:string)=>{inicio:number;tamanho:number;texto:string;ids:string[]}[]
+}
 const ID_QUESTAO = /\b(tep-\d{4}:\d+)\b/
 export const idsDeQuestao = (texto: string) => [...new Set(texto.match(new RegExp(ID_QUESTAO, 'g')) ?? [])]
 /** "tep-2019:38" vira "TEP 2019, questão 38": botão quando há a quem avisar, texto simples nos outros lugares. */
 function comQuestoes(texto: string, chave: number, aoQuestao?: AoQuestao) {
-  if (!ID_QUESTAO.test(texto)) return texto
-  return texto.split(ID_QUESTAO).map((pedaco, k) => {
-    if (k % 2 === 0) return pedaco
-    const [, ano, numero] = /^tep-(\d{4}):(\d+)$/.exec(pedaco)!
-    const rotulo = `TEP ${ano}, questão ${numero}`
-    return aoQuestao
-      ? <button key={chave + '-' + k} type="button" className="te-questao" onClick={() => aoQuestao([pedaco])} title="Fazer esta questão">{rotulo}</button>
-      : <span key={chave + '-' + k} className="te-questao">{rotulo}</span>
-  })
+  if (!aoQuestao && !ID_QUESTAO.test(texto)) return texto
+  if (!aoQuestao) return texto.split(ID_QUESTAO).map((parte,i)=>i%2
+    ? <span key={i} className="te-questao">{parte.replace(/^tep-(\d+):(\d+)$/, "TEP $1, questão $2")}</span> : parte)
+  const partes:ReactNode[]=[]
+  let inicio=0
+  for(const m of aoQuestao.citar(texto)){
+    partes.push(texto.slice(inicio,m.inicio),
+      <button key={chave+"-"+m.inicio} type="button" className="te-questao" aria-haspopup="dialog"
+        onClick={()=>aoQuestao.abrir(m.ids)}>{m.texto}</button>)
+    inicio=m.inicio+m.tamanho
+  }
+  return inicio?[...partes,texto.slice(inicio)]:texto
 }
 
 type Buscar=ReturnType<typeof indiceMencoes>
@@ -67,7 +74,7 @@ function comResumos(linha:string,j:number,aoQuestao?:AoQuestao,buscar?:Buscar):R
 function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao, buscar?:Buscar):ReactNode {
   const partes = linha.split(MARCAS)
   return partes.map((parte, j) => {
-    if (parte.startsWith('[[') && parte.endsWith(']]') && parte.length > 4) return <cite key={j} className="te-fonte"><BookOpen size={13} strokeWidth={2.4} aria-hidden="true" /><span className="te-fonte__rotulo">Fonte: </span>{parte.slice(2, -2)}</cite>
+    if (parte.startsWith('[[') && parte.endsWith(']]') && parte.length > 4) return <cite key={j} className="te-fonte"><BookOpen size={13} strokeWidth={2.4} aria-hidden="true" /><span className="te-fonte__rotulo">Fonte: </span>{aoQuestao?comQuestoes(parte.slice(2,-2),j,{...aoQuestao,citar:t=>aoQuestao.citar(t).filter(m=>/questão|tep-/i.test(m.texto))}):parte.slice(2,-2)}</cite>
     // ***negrito e itálico*** (nome de germe em destaque, por exemplo).
     if (parte.startsWith('***') && parte.endsWith('***') && parte.length > 6) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(3, -3), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}><em>{comResumos(parte.slice(3, -3),j,aoQuestao,buscar)}</em></strong>
     // O negrito pode ter itálico dentro: **Correta: D (*Kingella kingae*).**
@@ -90,11 +97,11 @@ const tipoDoQuadro = (linha: string) => TIPOS_DE_QUADRO.find(([padrao]) => padra
 const semRotulo = (l: string) => l.replace(/^\*\*[^*]+\*\*\s*[:.]?\s*/, '').replace(/^(\s*[*"“(]*)(\p{Ll})/u, (_, antes: string, letra: string) => antes + letra.toUpperCase())
 function Quadro({ linhas, linha, aoQuestao }: { linhas: string[]; linha: (l: string) => ReactNode; aoQuestao?: AoQuestao }) {
   const tipo = tipoDoQuadro(linhas[0])
-  const ids = tipo === 'banca' ? idsDeQuestao(linhas.join(' ')) : []
+  const ids = tipo === 'banca' ? idsDeQuestao(linhas.join(' ')).filter(id=>aoQuestao?.existe(id)) : []
   return (
     <aside className={'te-nota' + (tipo ? ' te-nota--' + tipo : '')}>
       {linhas.map((l, k) => <p key={k} className={tipoDoQuadro(l) && k > 0 ? 'te-nota__' + tipoDoQuadro(l) : undefined}>{linha(k === 0 && tipo ? semRotulo(l) : l)}</p>)}
-      {aoQuestao && ids.length > 1 && <button type="button" className="te-nota__fazer" onClick={() => aoQuestao(ids)}>Fazer estas {ids.length} questões</button>}
+      {aoQuestao && ids.length > 1 && <button type="button" className="te-nota__fazer" onClick={() => aoQuestao.abrir(ids)}>Fazer estas {ids.length} questões</button>}
     </aside>
   )
 }
@@ -115,8 +122,8 @@ function quadroDeProva(linha: string): { rotulo: string; texto: string } | null 
 }
 
 /** Só a formatação em linha (**negrito** e ==destaque==), sem parágrafos: enunciados e alternativas. */
-export function TextoEmLinha({ texto }: { texto: string }) {
-  return <>{formatarLinha(texto,false,undefined,useContext(Mencoes))}</>
+export function TextoEmLinha({ texto,aoQuestao }: { texto: string;aoQuestao?:AoQuestao }) {
+  return <>{formatarLinha(texto,false,aoQuestao,useContext(Mencoes))}</>
 }
 
 /**
@@ -169,7 +176,7 @@ export function celulasDaLinha(linha: string): string[] {
  * colunas ou mais, no celular cada linha vira um cartão ("Coluna: valor"), em
  * vez de uma tabela cortada que só rola de lado sem aviso.
  */
-function Tabela({ linhas }: { linhas: string[] }) {
+function Tabela({ linhas,aoQuestao }: { linhas: string[];aoQuestao?:AoQuestao }) {
   const buscar=useContext(Mencoes)
   const celulas = linhas
     .filter((l) => !/^\|[\s:|-]+\|$/.test(l))
@@ -189,8 +196,8 @@ function Tabela({ linhas }: { linhas: string[] }) {
   return (
     <div className={'te-tabela' + (cartoes ? ' te-tabela--cartoes' : '')}>
       <table>
-        <thead><tr>{cabecalho.map((c, k) => <th key={k}>{formatarLinha(c,false,undefined,buscar)}</th>)}</tr></thead>
-        <tbody>{corpo.map((linha, k) => <tr key={k}>{linha.map((c, m) => <td key={m} data-rotulo={cartoes && m > 0 ? cabecalho[m]?.replace(/\*\*|==/g, '') : undefined} data-grupo={cartoes && m === 0 && grupos[k] ? grupos[k] : undefined}>{formatarLinha(c,false,undefined,buscar)}</td>)}</tr>)}</tbody>
+        <thead><tr>{cabecalho.map((c, k) => <th key={k}>{formatarLinha(c,false,aoQuestao,buscar)}</th>)}</tr></thead>
+        <tbody>{corpo.map((linha, k) => <tr key={k}>{linha.map((c, m) => <td key={m} data-rotulo={cartoes && m > 0 ? cabecalho[m]?.replace(/\*\*|==/g, '') : undefined} data-grupo={cartoes && m === 0 && grupos[k] ? grupos[k] : undefined}>{formatarLinha(c,false,aoQuestao,buscar)}</td>)}</tr>)}</tbody>
       </table>
     </div>
   )
@@ -219,7 +226,7 @@ export function TextoEditorial({ texto, realce = false, aoQuestao }: { texto: st
             const { legenda, endereco } = figuraDaLinha(grupo.linhas[0])!
             return <figure key={chave} className="te-figura"><a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={endereco} alt={legenda} loading="lazy" data-dimensoes="reserva" width={800} height={600} decoding="async"/></a><figcaption>{linha(legenda)}</figcaption></figure>
           }
-          if (grupo.tipo === 'tabela') return <Tabela key={chave} linhas={grupo.linhas} />
+          if (grupo.tipo === 'tabela') return <Tabela aoQuestao={aoQuestao} key={chave} linhas={grupo.linhas} />
           if (grupo.tipo === 'titulo') return <h4 key={chave} className="te-titulo">{linha(grupo.linhas[0].replace(/^#{2,3} /, ''))}</h4>
           const quadro = realce ? quadroDeProva(grupo.linhas[0]) : null
           if (quadro) return (

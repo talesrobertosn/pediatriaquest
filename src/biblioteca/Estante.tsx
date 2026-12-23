@@ -2,23 +2,36 @@ import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} fro
 import {Check,ChevronLeft,ChevronRight,List,Star} from "lucide-react";
 import {AREAS,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,urlResumo,type Leitura,type Livro} from "./dados";
 
-/**
- * A estante da Biblioteca, na linguagem do catálogo do Orto Questões: fileiras que deslizam para o lado e cartões em
- * forma de capa de livro. A capa é composição tipográfica (cor da grande área, lombada, filete, número do volume e
- * título). Quando a ilustração da área chegar em src/arte/capas/<area>.webp, ela ocupa a janela no alto da capa.
- */
-const artes=import.meta.glob("../arte/capas/*.webp",{eager:true,import:"default"}) as Record<string,string>;
-export const arteDaCapa=(slugArea:string):string|undefined=>artes[`../arte/capas/${slugArea}.webp`];
+import {useTurma} from "../componentes/Turma";
+
+// O catálogo também traz nomes por extenso além das 15 áreas dos filtros.
+export const areasNaEstante=(livros:Livro[])=>[...new Set([...Object.keys(AREAS),...livros.map(l=>l.area)])];
+const artes=import.meta.glob("../arte/estudo/*.webp",{eager:true,import:"default"}) as Record<string,string>;
+export const arteDaCapa=(slugArea:string,noite=false):string|undefined=>
+  artes[`../arte/estudo/${slugArea}-${noite?"noite":"dia"}.webp`];
+
+function Pintura({src}:{src:string}){
+  const ref=useRef<HTMLSpanElement>(null);
+  const [visivel,mostrar]=useState(false);
+  useEffect(()=>{
+    const observador=new IntersectionObserver(([item])=>mostrar(item.isIntersecting));
+    observador.observe(ref.current!);
+    return ()=>observador.disconnect();
+  },[]);
+  return <span className="bbc-capa__arte" ref={ref}>
+    {visivel&&<img src={src} alt="" loading="lazy" decoding="async" width={500} height={200}/>}
+  </span>;
+}
 
 const MAX_FILEIRA=18;
 
 export function Capa({livro,leitura,mini=false,favorito=false}:{livro:Livro;leitura?:Leitura;mini?:boolean;favorito?:boolean}){
-  const estado=estadoDe(leitura),pct=pctDe(leitura),arte=arteDaCapa(livro.slug);
+  const estado=estadoDe(leitura),pct=pctDe(leitura),arte=arteDaCapa(livro.slug,useTurma()?.escuro);
   // Palavra comprida (hidroeletrolíticos, neuropsicomotor) não pode quebrar no meio: a letra diminui.
   const longa=Math.max(...livro.titulo.split(/[\s-]+/).map(p=>p.length));
   return <span className={"bbc-capa bbc-capa--"+estado+(mini?" bbc-capa--mini":"")+(arte?" bbc-capa--arte":"")} style={{"--capa":livro.cor} as CSSProperties} aria-hidden="true">
     <span className="bbc-capa__area" style={{fontSize:"max(8px,"+Math.min(9.6,74/Math.max(...livro.area.split(/\s+/).map(p=>p.length))).toFixed(1)+"cqw)"}}>{livro.area}</span>
-    {arte?<img className="bbc-capa__arte" src={arte} alt="" loading="lazy" decoding="async" width={300} height={400}/>
+    {arte?<Pintura src={arte}/>
       :<span className="bbc-capa__num">{livro.volume}</span>}
     {!mini&&<span className="bbc-capa__titulo" lang="pt-BR" style={{fontSize:Math.min(arte?13:15.5,148/longa).toFixed(1)+"cqw"}}>{livro.titulo}</span>}
     {!mini&&<span className="bbc-capa__pe">Resumo do TEP</span>}
@@ -39,7 +52,7 @@ export function Catalogo({livros,filtrados,ativos,area,busca,leituraDe,favoritos
   const continuar=useMemo(()=>livros.map(l=>({l,r:leituraDe(l)})).filter(x=>estadoDe(x.r)==="andamento")
     .sort((a,b)=>b.r!.em-a.r!.em).slice(0,12),[livros,leituraDe]);
   const cobrados=useMemo(()=>novosPrimeiro(livros.filter(l=>questoes(l)>0).sort((a,b)=>questoes(b)-questoes(a))).slice(0,MAX_FILEIRA),[livros,questoes]);
-  const areas=useMemo(()=>Object.keys(AREAS).map(nome=>({nome,itens:novosPrimeiro(livros.filter(l=>l.area===nome))})).filter(a=>a.itens.length),[livros]);
+  const areas=useMemo(()=>areasNaEstante(livros).map(nome=>({nome,itens:novosPrimeiro(livros.filter(l=>l.area===nome))})).filter(a=>a.itens.length),[livros]);
   const cartao=(l:Livro,extra?:string)=><CartaoResumo key={l.id} livro={l} leitura={leituraDe(l)} favorito={favoritos.includes(l.id)} questoes={questoes(l)} extra={extra} aoAbrir={aoAbrir}/>;
   const plural=(n:number)=>n+(n===1?" resumo":" resumos");
   return <section className="bbc" id="bb-resultados" aria-label="Resumos">

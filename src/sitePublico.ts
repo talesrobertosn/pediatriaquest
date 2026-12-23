@@ -10,7 +10,7 @@ export function paginasPublicas(livros:Livro[]):Pagina[]{
     {caminho:"temas/",titulo:"Temas que mais caem no TEP | Ped Questões",descricao:"Veja quais assuntos apareceram com mais frequência nas provas de Pediatria e escolha o que revisar por área e período."},
     {caminho:"resumos/",titulo:"Resumos de Pediatria para o TEP | Ped Questões",descricao:"Explore a biblioteca por área, encontre um assunto e retome a leitura dos resumos para a prova de título em Pediatria."},
     ...livros.map(l=>({caminho:"resumos/"+l.id+"/",titulo:l.titulo+" | Ped Questões",
-      descricao:"Revise "+l.titulo+" para o TEP. Resumo de Pediatria na área de "+l.area+", em revisão clínica."}))
+      descricao:"Revise "+l.titulo+" para o TEP. Resumo de Pediatria na área de "+l.area+"."}))
   ];
 }
 
