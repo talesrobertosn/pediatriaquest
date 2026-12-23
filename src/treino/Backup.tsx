@@ -3,6 +3,7 @@ import {compararNotas,unirNotas,type EscolhaNota} from "./notasCopia";
 import {EstudoOffline} from "./EstudoOffline";
 import {descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,type PreviaRitmo} from "./backupRitmo";
 import {exportarPerfil,validarPerfil,mesclarPerfil,type BackupPerfil} from "./backupPerfil";
+import {exportarPessoais,prepararPessoais,previaAtual,unirPessoais} from "../flashcards/pessoais";
 import {exportarFlashcards,unirNoAparelho,validar as validarFlashcards,type Progresso as Flashcards} from "../flashcards/progresso";
 import {exportarEstudo,validarEstudo,mesclarEstudo} from "./backupEstudo";
 type Extras=ReturnType<typeof validarEstudo>;
@@ -46,6 +47,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   const [erro,falha]=useState("");
   const [pessoal,preparar]=useState<BackupPerfil>();
   const [extras,estudo]=useState<Extras>();
+  const [pessoais,receberPessoais]=useState<ReturnType<typeof prepararPessoais>>();
   const [cartoes,receberCartoes]=useState<Flashcards>();
   const [mensagem,informar]=useState("");
   const [abrindo,aguardar]=useState(false);
@@ -54,7 +56,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
     falha("");informar("");
     let copia:Blob;
     try{
-      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo(),flashcards:exportarFlashcards()})],{type:"application/json"});
+      copia=new Blob([JSON.stringify({...dados,aplicativo:"Ped Questões",versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo(),flashcards:exportarFlashcards(),cartoesPessoais:exportarPessoais()})],{type:"application/json"});
     }catch{falha("Não foi possível ler os dados de estudo deste navegador.");return}
     if(copia.size>8*1024*1024){falha("A cópia ultrapassa o limite de 8 MB.");return}
     const url=URL.createObjectURL(copia);
@@ -64,7 +66,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   }
   async function abrir(file?:File){
     conferir(undefined);estudo(undefined);preparar(undefined);falha("");informar("");
-    comparar(undefined);escolher({});receberCartoes(undefined);
+    comparar(undefined);escolher({});receberCartoes(undefined);receberPessoais(undefined);
     verRitmo(undefined);usarArquivo(false);
     if(!file)return;
     aguardar(true);
@@ -73,8 +75,14 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       const texto=await file.text();
       if(!vigente())return;
       const base=importar(texto,mapa);
-      const {estudo:extra,pessoal:recebido,ritmo:plano,flashcards}=JSON.parse(texto);
-      if(flashcards!==undefined)receberCartoes(validarFlashcards(flashcards));
+      const {estudo:extra,pessoal:recebido,ritmo:plano,flashcards,cartoesPessoais}=JSON.parse(texto);
+      const lista=prepararPessoais(cartoesPessoais);
+      receberPessoais(lista);
+      if(flashcards!==undefined){
+        const progresso=validarFlashcards(flashcards);
+        for(const c of lista?.conflitos??[])delete progresso.cartoes[c.id];
+        receberCartoes(progresso);
+      }
       if(extra!==undefined){
         const validado=validarEstudo(extra);
         const provas=new Set([...mapa.values()].map(q=>q.prova.id));
@@ -100,6 +108,10 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   }
   function unir(){
     if(!previa||!notas||!vigente())return;
+    if(pessoais&&!previaAtual(pessoais)){
+      conferir(undefined);
+      falha("Os cartões pessoais mudaram. Abra a cópia novamente para comparar.");return
+    }
     let gravou=false;
     try{
       gravou=salvar(d=>({
@@ -119,6 +131,9 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
     if((pessoal?.perfil||pessoal?.conquistas)&&!mesclarPerfil(pessoal)){
       falha("O histórico foi salvo, mas não foi possível unir o perfil e as conquistas. Guarde o arquivo para tentar novamente.");return
     }
+    if(pessoais&&!unirPessoais(pessoais)){
+      falha("O histórico foi salvo, mas os cartões pessoais não foram unidos. Guarde a cópia e abra o arquivo novamente.");return
+    }
     if(cartoes&&!unirNoAparelho(cartoes)){
       falha("O histórico foi salvo, mas os flashcards não couberam. Guarde o arquivo para tentar novamente.");return
     }
@@ -130,7 +145,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   }
   return <details className="bloco" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
-    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, progresso de leitura, marcadores e grifos dos resumos, perfil, conquistas, ritmo do cronograma e progresso dos flashcards. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
+    <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, progresso de leitura, marcadores e grifos dos resumos, perfil, conquistas, ritmo do cronograma, cartões pessoais e progresso dos flashcards. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>
     <p><label>Importar cópia do Ped Questões <input style={{maxWidth:"100%"}} disabled={abrindo} type="file" accept=".json" onChange={e=>{abrir(e.target.files?.[0]);e.target.value=""}}/></label></p>
     {abrindo && <p role="status">Conferindo a cópia…</p>}
@@ -145,6 +160,15 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       {ritmo.conflito&&ritmo.local&&<>
         <p><strong>Neste aparelho</strong> · {descreverRitmo(ritmo.local)}</p>
         <label><input type="checkbox" checked={preferir} onChange={e=>usarArquivo(e.target.checked)}/> Usar os valores do arquivo quando o cronograma for diferente</label>
+      </>}
+    </section>}
+    {previa&&pessoais&&<section aria-label="Cartões pessoais">
+      <p>Cartões pessoais a adicionar: {pessoais.novos.length}. Cartões idênticos não serão duplicados.</p>
+      {!!pessoais.conflitos.length&&<>
+        <p>Cartões com versões diferentes: {pessoais.conflitos.length}. O texto e a agenda deste aparelho serão mantidos. Confira os textos do arquivo antes de unir.</p>
+        {pessoais.conflitos.map(c=><details key={c.id} style={{overflowWrap:"anywhere"}}>
+          <summary>{c.assunto} · {c.frente}</summary><p>{c.verso}</p>
+        </details>)}
       </>}
     </section>}
     {cartoes && previa && <p>{Object.keys(cartoes.cartoes).length} flashcards com progresso. Em cada um, vale a mudança mais recente.</p>}
