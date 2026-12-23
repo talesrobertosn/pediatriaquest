@@ -3,10 +3,10 @@ body:has(.pn){padding-bottom:0}
 .pn{--pn-acao:var(--ped-marca-forte);--pn-sobre:#fff;--pn-serie-1:var(--ped-marca-forte);--pn-serie-2:#C9632F;--pn-recuo:var(--ped-cartao-2);--pn-toque:36px;
   min-height:100dvh;background:var(--ped-fundo);color:var(--ped-texto);font:400 14.5px/1.5 var(--fonte-texto);overflow-wrap:break-word}
 [data-tema=escuro] .pn{--pn-sobre:var(--ped-sobre-marca);--pn-serie-2:#FFAE84}
-.pn :where(ul,ol,dl,dd,figure,p){margin:0}
-.pn :where(ul,ol){padding:0;list-style:none}
+.pn :where(ul,ol,dl,dd,figure,p):not(:where(.ped-admin *)){margin:0}
+.pn :where(ul,ol):not(:where(.ped-admin *)){padding:0;list-style:none}
 .pn :where(button,input,select){font:inherit;color:inherit}
-.pn :where(h1,h2,h3){margin:0}
+.pn :where(h1,h2,h3):not(:where(.ped-admin *)){margin:0}
 .pn main{min-width:0}
 .pn-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pn-mudo{color:var(--ped-texto-2);font-size:13px}
@@ -89,6 +89,7 @@ main.pn-porta{display:grid;place-content:center;justify-items:center;gap:18px;ma
 .pn-destaque .pn-numeros dd:not(.pn-mudo){font-size:31px}
 .pn-pilha .pn-quadro-corpo>.pn-numeros{margin:-8px -18px -14px}
 .pn-pilha .pn-numeros>div{padding:12px}
+.pn-pilha .pn-numeros>div:first-child{padding-left:18px}
 .pn-pares>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--ped-traco)}
 .pn-pares>div:last-child{border:0}
 .pn-pares dt{color:var(--ped-texto-2)}
@@ -252,6 +253,8 @@ dialog.pn-paleta{width:min(560px,calc(100vw - 24px));max-height:min(520px,80dvh)
   .pn{--pn-toque:44px}
   .pn-escolha button,.pn :is(.pn-busca,.pn-campo) :is(input,select),.pn-lateral nav li a,.pn-dados summary,.pn-gatilho{min-height:44px}
   .pn-dados summary{padding:12px 0}
+  .pn .pa-lista a:not(.botao){display:inline-flex;align-items:center;min-height:44px}
+  .pn .ped-admin summary{min-height:44px;padding-block:11px}
 }
 @media(max-width:899px){
   .pn-casca{display:block}
@@ -277,7 +280,6 @@ dialog.pn-paleta{width:min(560px,calc(100vw - 24px));max-height:min(520px,80dvh)
 }
 @media(max-width:720px){
   .pn-duas,.pn-precos,.pn-caixa,.pn-caixa.modelos{grid-template-columns:minmax(0,1fr)}
-  .pn-cabeca>small{display:none}
   .pn-numeros>div{padding:12px 14px}
   .pn-destaque .pn-numeros dd:not(.pn-mudo){font-size:25px}
   .pn-pilha .pn-numeros{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -291,7 +293,7 @@ dialog.pn-paleta{width:min(560px,calc(100vw - 24px));max-height:min(520px,80dvh)
   .pn-tabela thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .pn-tabela tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:12px 18px;border-bottom:1px solid var(--ped-traco)}
   .pn-tabela tbody tr:last-child{border-bottom:0}
-  .pn-tabela td,.pn-tabela :is(td):first-child,.pn-tabela :is(td):last-child{padding:0;border:0;text-align:left}
+  .pn-tabela td,.pn-tabela td.numero,.pn-tabela td:first-child,.pn-tabela td:last-child{padding:0;border:0;text-align:left}
   .pn-tabela td.principal{grid-column:1/-1}
   .pn-tabela td:not(.principal)::before{content:attr(data-titulo);display:block;color:var(--ped-texto-2);font-size:12px}
 }
@@ -310,3 +312,4 @@ dialog.pn-paleta{width:min(560px,calc(100vw - 24px));max-height:min(520px,80dvh)
 .pn .ped-admin .botao:hover:enabled,.pn .ped-admin a.botao:hover{border-color:var(--ped-marca-forte);background:var(--ped-marca-veu)}
 .pn .ped-admin .botao.principal{border-color:var(--pn-acao);background:var(--pn-acao);color:var(--pn-sobre)}
 .pn .ped-admin .botao:disabled{opacity:.6}
+.pn .ped-admin .pa-linha{margin-bottom:12px}

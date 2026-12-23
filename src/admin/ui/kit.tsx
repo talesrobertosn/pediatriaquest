@@ -7,9 +7,10 @@ import {areas,type Parte} from "../rotas";
 import tata from "../../arte/turma/soneca-tata.webp";
 
 export function Cabeca({parte,titulo,pergunta,acoes,arte}:{parte:Parte;titulo?:string;pergunta?:ReactNode;acoes?:ReactNode;arte?:string}){
+  const area=areas.find(a=>a.id===parte.area)!.nome;
   return <header className="pn-cabeca">
     {arte&&<img src={arte} alt="" width="76" height="76" decoding="async"/>}
-    <div><small>{areas.find(a=>a.id===parte.area)!.nome}</small><h1>{titulo??parte.nome}</h1><p>{pergunta??parte.pergunta}</p></div>
+    <div>{area!==(titulo??parte.nome)&&<small>{area}</small>}<h1>{titulo??parte.nome}</h1><p>{pergunta??parte.pergunta}</p></div>
     {acoes&&<div className="pn-acoes">{acoes}</div>}
   </header>;
 }

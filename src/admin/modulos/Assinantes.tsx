@@ -16,7 +16,7 @@ export const SituacaoAssinante=({a}:{a:Assinante})=><Selo tom={situacoes[a.situa
 export const meios={cartao:"Cartão",pix:"Pix"};
 
 export function Precos(){
-  return <Quadro titulo="Preços do site" descricao="Lidos do mesmo arquivo que a página de planos e a cobrança usam."><ul className="pn-precos">{tabelaDePrecos().map(p=>
+  return <Quadro titulo="Preços do site" descricao="Lidos da fonte única de preços do projeto. O painel não muda preço."><ul className="pn-precos">{tabelaDePrecos().map(p=>
     <li key={p.id}><b>{p.nome}</b><strong>{reais(p.centavos)}</strong><small>{p.meses===1?"por mês":"a cada "+p.meses+" meses, "+reais(p.porMes)+" por mês"}</small></li>)}</ul></Quadro>;
 }
 export function Assinantes({parte}:{parte:Parte}){
