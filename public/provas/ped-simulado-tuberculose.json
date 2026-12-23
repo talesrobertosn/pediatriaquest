@@ -46,12 +46,12 @@
  },
  {
   "numero": 4,
-  "enunciado": "Um bebê de oito meses, sadio, foi vacinado com BCG na maternidade, mas não formou cicatriz. Não há contato com tuberculose. O que orientar?",
+  "enunciado": "Um bebê de oito meses, sadio, recebeu BCG na maternidade, em aplicação registrada sem intercorrência, mas não formou cicatriz. Não há contato com tuberculose. O que orientar?",
   "alternativas": [
    "Aplicar nova dose de BCG no braço direito.",
    "Fazer PT e revacinar se o resultado for negativo.",
    "Não revacinar e seguir o calendário.",
-   "Iniciar isoniazida até surgir a cicatriz."
+   "Aguardar até 1 ano e revacinar se a cicatriz não surgir."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -61,7 +61,7 @@
  },
  {
   "numero": 5,
-  "enunciado": "Irmãos de 2 e 6 anos moram com um tio bacilífero. Ambos estão assintomáticos, com radiografia de tórax normal e BCG ao nascer. A PT é de 11 mm no menor e de 3 mm no maior. A melhor conduta é:",
+  "enunciado": "Irmãos de 2 e 6 anos, sem doença que comprometa a imunidade, moram com um tio bacilífero. Ambos estão assintomáticos, com radiografia de tórax normal e BCG ao nascer. A PT é de 11 mm no menor e de 3 mm no maior. A melhor conduta é:",
   "alternativas": [
    "Observar os dois e repetir a PT apenas se surgirem sintomas.",
    "Tratar a infecção latente no menor e repetir a PT do maior em oito semanas.",
@@ -75,7 +75,7 @@
  },
  {
   "numero": 6,
-  "enunciado": "Escolar de 7 anos, contato domiciliar de adulto bacilífero, está sem sintomas, com radiografia normal e PT de 1 mm. O próximo passo é:",
+  "enunciado": "Escolar de 7 anos, imunocompetente, contato domiciliar de adulto bacilífero, está sem sintomas, com radiografia normal e PT de 1 mm. O próximo passo é:",
   "alternativas": [
    "Dar alta definitiva neste atendimento.",
    "Iniciar isoniazida por nove meses.",
@@ -90,12 +90,12 @@
  },
  {
   "numero": 7,
-  "enunciado": "Menina de 5 anos, 18 kg, tem infecção latente por tuberculose confirmada, sem doença ativa. Qual das prescrições abaixo é um esquema aceito para tratá-la?",
+  "enunciado": "Menina de 5 anos, 18 kg, tem infecção latente por tuberculose confirmada, com doença ativa já afastada. Não tem HIV nem doença do fígado, e o adulto que a contaminou tem bacilo sensível. Ela não consegue engolir comprimidos. Qual esquema o Ministério da Saúde prefere hoje?",
   "alternativas": [
-   "Rifampicina 15 mg/kg/dia por 4 meses.",
-   "Isoniazida 10 mg/kg/dia por 2 meses.",
-   "Isoniazida com rifampicina e pirazinamida por 6 meses.",
-   "Rifampicina 5 mg/kg/dia por 2 meses."
+   "Rifampicina com isoniazida, 4 comprimidos dispersíveis ao dia, por 3 meses.",
+   "Isoniazida isolada, 10 mg/kg/dia, por 2 meses.",
+   "Rifampicina, isoniazida e pirazinamida dispersíveis por 6 meses.",
+   "Rifampicina isolada, 15 mg/kg/dia, por 2 meses."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -110,7 +110,7 @@
    "25 pontos, diagnóstico pouco provável.",
    "35 pontos, diagnóstico possível.",
    "45 pontos, diagnóstico muito provável.",
-   "55 pontos, diagnóstico confirmado por cultura."
+   "50 pontos, diagnóstico muito provável."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -120,7 +120,7 @@
  },
  {
   "numero": 9,
-  "enunciado": "Lactente de 14 meses tem febre e tosse há três dias, com condensação lobar. O pai é bacilífero. A PT é de 3 mm, o peso é adequado e ainda não recebeu antibiótico. A conduta mais adequada agora é:",
+  "enunciado": "Lactente de 14 meses tem febre e tosse há três dias, com condensação lobar. Está corado, hidratado e sem esforço respiratório. O pai é bacilífero. A PT é de 3 mm, o peso é adequado e ainda não recebeu antibiótico. A conduta mais adequada agora é:",
   "alternativas": [
    "Iniciar o esquema com três drogas.",
    "Tratar como pneumonia bacteriana, reavaliar e manter a investigação do contato.",
@@ -134,11 +134,11 @@
  },
  {
   "numero": 10,
-  "enunciado": "Pré-escolar de 4 anos tem tosse há cinco semanas e febre vespertina, já tratou dois ciclos de antibiótico e mantém consolidação no lobo superior direito. Qual informação e qual exame mais ajudam agora?",
+  "enunciado": "Pré-escolar de 4 anos tem tosse há cinco semanas e febre vespertina, já tratou dois ciclos de antibiótico e mantém consolidação no lobo superior direito, agora com gânglio hilar aumentado do mesmo lado. Qual informação e qual exame mais ajudam agora?",
   "alternativas": [
-   "Vacinas em atraso e proteína C reativa.",
-   "Alergias na família e espirometria.",
-   "Viagem recente e hemocultura.",
+   "Vacinação contra pneumococo e hemocultura.",
+   "Crises anteriores de sibilância e prova com broncodilatador.",
+   "Episódio de engasgo e broncoscopia.",
    "Contato com adulto com tosse crônica e prova tuberculínica."
   ],
   "gabarito": "D",
@@ -149,12 +149,12 @@
  },
  {
   "numero": 11,
-  "enunciado": "Criança de 3 anos com forte suspeita de tuberculose tem PT de 0 mm. Qual situação explica melhor um resultado falsamente negativo?",
+  "enunciado": "Criança de 3 anos, sem imunodeficiência conhecida, tem forte suspeita de tuberculose e PT de 0 mm. Qual situação explica melhor um resultado falsamente negativo?",
   "alternativas": [
-   "Vacina de vírus vivo atenuado aplicada há poucos dias.",
+   "Vacina tríplice viral aplicada há dez dias.",
    "BCG aplicada ao nascimento.",
-   "Colonização por micobactéria não tuberculosa.",
-   "Cicatriz vacinal grande no braço direito."
+   "Contato prévio com micobactéria não tuberculosa.",
+   "Outra PT aplicada há três semanas."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -166,10 +166,10 @@
   "numero": 12,
   "enunciado": "Lactente de 11 meses, não vacinado com BCG, tem febre há um mês, perda de peso e fígado e baço aumentados. A radiografia mostra inúmeros nódulos pequenos e difusos nos dois pulmões. O diagnóstico a perseguir é:",
   "alternativas": [
-   "Bronquiolite viral aguda.",
-   "Pneumonia pneumocócica.",
+   "Pneumonia por vírus sincicial respiratório.",
+   "Pneumonia estafilocócica.",
    "Tuberculose miliar.",
-   "Aspiração de corpo estranho."
+   "Aspiração recorrente por refluxo."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -180,7 +180,7 @@
   "numero": 13,
   "enunciado": "Menino de 2 anos, 13 kg, tem tuberculose pulmonar e não há suspeita de resistência. Com os comprimidos dispersíveis, a fase intensiva é:",
   "alternativas": [
-   "RHZ, 1 comprimido ao dia por 6 meses.",
+   "RHZ, 2 comprimidos ao dia por 2 meses.",
    "RHZ, 3 comprimidos ao dia por 2 meses.",
    "RH, 3 comprimidos ao dia por 2 meses.",
    "Os quatro fármacos do adulto por 2 meses."
@@ -193,11 +193,11 @@
  },
  {
   "numero": 14,
-  "enunciado": "Criança de 6 anos vivendo com HIV vai iniciar isoniazida para infecção latente. Qual cuidado o capítulo manda acrescentar?",
+  "enunciado": "Criança de 6 anos vivendo com HIV usa antirretroviral que interage com a rifampicina e vai iniciar isoniazida para infecção latente, já excluída a doença ativa. Qual cuidado deve acompanhar a prescrição?",
   "alternativas": [
-   "Repetir a PT todo mês para dar alta.",
-   "Radiografia mensal durante o tratamento.",
-   "Revacinar com BCG ao terminar.",
+   "Repetir a prova tuberculínica ao fim, para confirmar a cura.",
+   "Fazer radiografia de tórax todo mês durante o tratamento.",
+   "Reforçar a BCG ao terminar a isoniazida.",
    "Prescrever piridoxina junto."
   ],
   "gabarito": "D",
@@ -208,7 +208,7 @@
  },
  {
   "numero": 15,
-  "enunciado": "Pré-escolar tem meningite tuberculosa sem suspeita de resistência. Qual a duração total recomendada do tratamento?",
+  "enunciado": "Pré-escolar tem meningite tuberculosa, com bacilo sensível às drogas do esquema básico. Qual a duração total recomendada do tratamento no Brasil?",
   "alternativas": [
    "12 meses.",
    "6 meses.",
@@ -222,11 +222,11 @@
  },
  {
   "numero": 16,
-  "enunciado": "Adolescente de 13 anos tem febre há três semanas, dor torácica e derrame volumoso à esquerda. O líquido é amarelo citrino, exsudato, com 90% de linfócitos. A principal hipótese é:",
+  "enunciado": "Adolescente de 13 anos tem febre há três semanas, dor torácica e derrame volumoso à esquerda. O estado geral é razoável. O líquido é amarelo citrino, exsudato, com 90% de linfócitos. A principal hipótese é:",
   "alternativas": [
    "Empiema por pneumococo.",
    "Tuberculose pleural.",
-   "Transudato por insuficiência cardíaca.",
+   "Derrame por insuficiência cardíaca.",
    "Quilotórax."
   ],
   "gabarito": "B",
@@ -237,12 +237,12 @@
  },
  {
   "numero": 17,
-  "enunciado": "No derrame linfocítico de um escolar com suspeita de tuberculose, qual dosagem no líquido pleural reforça a hipótese, sem confirmá-la?",
+  "enunciado": "No derrame linfocítico de um escolar com suspeita de tuberculose, qual achado no líquido pleural reforça a hipótese, sem confirmá-la?",
   "alternativas": [
-   "Amilase reduzida.",
+   "Amilase elevada.",
    "Triglicerídeos elevados.",
    "Adenosina deaminase elevada.",
-   "Sódio reduzido."
+   "pH abaixo de 7,2."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -252,10 +252,10 @@
  },
  {
   "numero": 18,
-  "enunciado": "Em qual destes recém-nascidos a BCG deve ser adiada por causa do peso ou contraindicada por outro motivo?",
+  "enunciado": "Quatro recém-nascidos recebem alta da maternidade no mesmo dia. Nenhum terá contato com pessoa com tuberculose em casa. Em qual deles a BCG deve esperar?",
   "alternativas": [
-   "A termo, 3.200 g, filho de mãe sadia.",
-   "A termo, 2.600 g, com mãe que tratou tuberculose antes da gestação.",
+   "A termo, 3.200 g, exposto ao HIV pela mãe, sem sintomas.",
+   "A termo, 2.600 g, cuja mãe terminou o tratamento de tuberculose antes de engravidar.",
    "A termo, 3.000 g, com icterícia fisiológica.",
    "Prematuro com 1.750 g, estável."
   ],
@@ -266,11 +266,11 @@
  },
  {
   "numero": 19,
-  "enunciado": "Escolar de 9 anos, assintomático e com radiografia normal, vai começar terapia imunossupressora e tem PT de 8 mm. Antes de iniciar o imunossupressor, a orientação é:",
+  "enunciado": "Escolar de 9 anos, vacinado com BCG ao nascer, assintomático e com radiografia normal, vai começar um inibidor do TNF por artrite idiopática juvenil. Não conhece ninguém com tuberculose e tem PT de 8 mm. Antes de iniciar o remédio, a orientação é:",
   "alternativas": [
    "Tratar a infecção latente, depois de excluir doença ativa.",
-   "Aplicar BCG de reforço.",
-   "Ignorar o resultado, pois está abaixo de 10 mm.",
+   "Repetir a PT em oito semanas e decidir pela conversão.",
+   "Liberar o imunossupressor, pois o corte é de 10 mm para quem tomou BCG.",
    "Iniciar o esquema completo de tuberculose doença."
   ],
   "gabarito": "A",
@@ -282,9 +282,9 @@
   "numero": 20,
   "enunciado": "Menino de 8 anos, emagrecido, tem febre há dois meses, ascite e gânglios mesentéricos aglomerados na tomografia. O pai tem tosse há meses sem diagnóstico. Além de PT e radiografia, o passo mais importante é:",
   "alternativas": [
-   "Iniciar corticoide e reavaliar em um mês.",
-   "Repetir a tomografia em três meses.",
-   "Buscar o bacilo e amostra de tecido ou líquido, sem descartar linfoma, e examinar o pai.",
+   "Iniciar corticoide para reduzir a ascite e os gânglios.",
+   "Iniciar o esquema de tuberculose e adiar a biópsia por dois meses.",
+   "Buscar o bacilo e obter tecido ou líquido, sem descartar linfoma, e examinar o pai.",
    "Tratar parasitose e acompanhar o peso."
   ],
   "gabarito": "C",
