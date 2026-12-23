@@ -19,7 +19,6 @@ import {montarResultado} from "./sessao/calculosDaSessao";
 import {questoesDoTema} from "./sessao/treinarTema";
 import {fraseDaSequencia} from "./sessao/devolutiva";
 import {usarDeslizar} from "./sessao/usarDeslizar";
-import {carregarComentario} from "./comentarios";
 import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
@@ -124,11 +123,6 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   useEffect(()=>{
     if(!fim&&!pausada&&!q.imagem&&proximaFigura)return anteciparFigura(proximaFigura);
   },[fim,pausada,q.imagem,proximaFigura]);
-  // No treino, o comentário desta e da próxima já vem no caminho: quando a pessoa responde, ele está pronto.
-  useEffect(()=>{
-    if(soLer||simulado&&!fim) return;
-    for(const v of [q,proxima]) if(v?.comentada) carregarComentario(v).catch(()=>{ /* a questão tenta de novo ao corrigir */ });
-  },[q,proxima,simulado,fim,soLer]);
   const guardada=simulado?null:validarOrdem(q,estado.ordens?.[q.id]);
   const ordem=naProva?null:guardada;
   const corrigir = fim || !!item.enviada;

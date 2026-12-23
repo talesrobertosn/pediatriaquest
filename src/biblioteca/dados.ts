@@ -1,85 +1,11 @@
 import {useCallback,useEffect,useState} from "react";
 import {gravar,ler,abrirRodada,vigiarConta} from "../treino/historico";
 import {acervo} from "../treino/acervo";
-import {cores,separar,type Bloco,type Marca} from "./leitor/texto";
+import {cores,type Marca} from "./leitor/texto";
 
-/**
- * Dados da Biblioteca do Ped. O conteúdo vem de public/biblioteca-tep.json (texto em markdown, sem alteração).
- * O que é do aluno continua nas chaves que o site já usava (nada muda de formato):
- *   ped:livros:favoritos, ped:livros:lidos, ped:livros:ultimo, ped:livros:busca|area|grupo|cor,
- *   ped:leitor:v1:<id> (grifos e notas), ped:leitor:v1:<id>:pos (bloco em que parou), ped:leitor:visual:v2.
- * Chaves novas, só acrescentadas: ped:livros:leituras (progresso por resumo) e ped:livros:vista.
- */
-export type Referencia=string|{livro:string;edicao?:string;capitulo?:string;pagina?:string};
-/**
- * Os campos opcionais só existem nos resumos do padrão novo (scripts/resumos/publicar.mjs): assuntos do banco,
- * questões explicadas, a seção em que cada uma aparece e as referências de livro.
- */
-export type Resumo={versao?:"compacto";aprofundamento?:Resumo;id:string;titulo:string;area:string;texto:string;subtemas?:string[];questoes?:string[];
-  ligacoes?:{secao:string;questoes:string[]}[];referencias?:Referencia[];geradoEm?:string;conferido?:boolean};
-export type Secao={id:string;titulo:string;nivel:number};
-/** `antigo`: resumo curto da primeira leva, ainda não reescrito no padrão novo. Vai para o fim das fileiras. */
-export type Livro=Resumo&{antigo:boolean;slug:string;cor:string;volume:number;palavras:number;minutos:number;blocos:Bloco[];secoes:Secao[]};
-export type Leitura={bloco:string;fracao:number;progresso:number;em:number;concluidoEm?:number};
-export type Estado="novo"|"andamento"|"concluido";
-
-export const AVISO_CLINICO="Material de estudo para o TEP. Não use para orientar atendimento.";
-
-export const normal=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-export const slug=(s:string)=>normal(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-
-export const SELO_ANTIGO="versão antiga, em reescrita";
-/** Os resumos do padrão novo primeiro; os antigos no fim, na ordem em que estavam. */
-export const novosPrimeiro=<T extends {antigo:boolean}>(lista:T[])=>[...lista.filter(l=>!l.antigo),...lista.filter(l=>l.antigo)];
-export const textoDaReferencia=(r:Referencia)=>typeof r==="string"?r:[r.livro,r.edicao,r.capitulo,r.pagina&&(/^\s*p/i.test(r.pagina)?r.pagina:"p. "+r.pagina)].filter(Boolean).join(", ");
-
-/** As 15 grandes áreas: cor da capa e o tema correspondente no banco de questões. */
-export const AREAS:Record<string,{cor:string;tema:string}>={
-  "Adolescência":{cor:"#7A4E8C",tema:"Adolescência"},
-  "Cardio":{cor:"#B0453E",tema:"Cardiologia"},
-  "Crescimento e nutrição":{cor:"#3E7D4F",tema:"Crescimento e nutrição"},
-  "Emergência":{cor:"#BD5429",tema:"Emergências"},
-  "Endócrino":{cor:"#8F6815",tema:"Endocrinologia"},
-  "Gastro":{cor:"#8A5A3C",tema:"Gastroenterologia"},
-  "Hemato-onco":{cor:"#9B3559",tema:"Hemato-oncologia"},
-  "Imunizações":{cor:"#1F7F86",tema:"Imunizações"},
-  "Infectologia":{cor:"#56793A",tema:"Infectologia"},
-  "Nefro":{cor:"#2F6FA3",tema:"Nefrologia"},
-  "Neonatologia":{cor:"#A8506E",tema:"Neonatologia"},
-  "Neuro":{cor:"#5553A6",tema:"Neurologia"},
-  "Respiratório":{cor:"#237890",tema:"Respiratório"},
-  "Ética e proteção da criança":{cor:"#4A6274",tema:"Ética e proteção da criança"},
-  "Outros temas":{cor:"#6B5B4D",tema:"Outros temas"},
-};
-// Mantém os nomes publicados nos filtros, mas reúne as duas grafias no livro.
-export const areaDaCapa=(area:string)=>Object.keys(AREAS).find(nome=>AREAS[nome].tema===area)??area;
-export const corDaArea=(area:string)=>AREAS[areaDaCapa(area)]?.cor ?? "#6F6080";
-
-export function montar(itens:Resumo[]):Livro[]{
-  const ordem=new Map<string,number>();
-  return itens.map(r=>{
-    const blocos=separar(r.texto);
-    const volume=(ordem.get(r.area)??0)+1;ordem.set(r.area,volume);
-    const palavras=r.texto.split(/\s+/).length;
-    return {...r,antigo:!Array.isArray(r.referencias),slug:slug(r.area),cor:corDaArea(r.area),volume,palavras,minutos:Math.ceil(palavras/200),blocos,
-      secoes:blocos.filter(b=>b.nivel).map(b=>({id:b.id,titulo:b.texto.replace(/\*\*|==/g,""),nivel:b.nivel}))};
-  });
-}
-
-let cache:Livro[]|undefined;
-let pedido:Promise<Livro[]>|undefined;
-export function carregarLivros(){
-  return pedido??=fetch(import.meta.env.BASE_URL+"biblioteca-tep.json",{cache:"no-cache"})
-    .then(r=>{if(!r.ok)throw Error();return r.json()})
-    .then((itens:Resumo[])=>cache=montar(itens))
-    .catch(e=>{pedido=undefined;throw e});
-}
-/** undefined: carregando; null: falhou. */
-export function usarLivros(){
-  const [livros,definir]=useState<Livro[]|null|undefined>(cache);
-  useEffect(()=>{let vivo=true;carregarLivros().then(l=>{if(vivo)definir(l)}).catch(()=>{if(vivo)definir(null)});return ()=>{vivo=false}},[]);
-  return livros;
-}
+export * from "./modelo";
+import {normal,montar,type Livro,type FichaLivro,type Leitura,type Estado} from "./modelo";
+export {carregarLivros,usarLivros} from "./arquivos";
 
 // ── Questões do banco ligadas a cada resumo (pelo subtema da classificação, igual ao título do resumo) ──
 type Classe={area:string;tema:string;subtema:string};
@@ -132,21 +58,21 @@ export const lerLeituras=()=>{const l=ler<Record<string,Leitura>>(CH+"leituras",
  * A leitura de um resumo. Quem já usava o site antes do progresso existir não perde nada: o bloco guardado
  * em ped:leitor:v1:<id>:pos e a lista de lidos viram o estado inicial.
  */
-export const idDeLeitura=(livro:Livro)=>livro.versao==="compacto"?livro.id+"-compacto":livro.id;
-export function leituraDe(livro:Livro,leituras:Record<string,Leitura>,lidos:string[]):Leitura|undefined{
+export const idDeLeitura=(livro:Livro|FichaLivro)=>livro.versao==="compacto"?livro.id+"-compacto":livro.id;
+export function leituraDe(livro:Livro|FichaLivro,leituras:Record<string,Leitura>,lidos:string[]):Leitura|undefined{
   const id=idDeLeitura(livro);
   const l=leituras[id],lido=lidos.includes(id);
   if(l)return lido&&!l.concluidoEm?{...l,concluidoEm:l.em||1}:!lido&&l.concluidoEm?{...l,concluidoEm:undefined}:l;
   const pos=ler<string>(chaveMarcas(id)+":pos","");
-  const i=livro.blocos.findIndex(b=>b.id===pos);
+  const i=/^b\d+$/.test(pos)&&Number(pos.slice(1))<livro.quantidadeBlocos?Number(pos.slice(1)):-1;
   if(lido)return {bloco:i>0?pos:"",fracao:0,progresso:100,em:1,concluidoEm:1};
-  if(i>0)return {bloco:pos,fracao:0,progresso:Math.max(1,Math.round(i/livro.blocos.length*100)),em:1};
+  if(i>0)return {bloco:pos,fracao:0,progresso:Math.max(1,Math.round(i/livro.quantidadeBlocos*100)),em:1};
 }
 export const estadoDe=(l?:Leitura):Estado=>l?.concluidoEm?"concluido":l&&l.progresso>0?"andamento":"novo";
 export const pctDe=(l?:Leitura)=>l?.concluidoEm?100:Math.max(0,Math.min(100,Math.round(l?.progresso??0)));
 export const NOME_ESTADO:Record<Estado,string>={novo:"Não iniciado",andamento:"Em andamento",concluido:"Lido"};
 export const acaoDe=(l?:Leitura)=>({novo:"Ler o resumo",andamento:"Continuar a leitura",concluido:"Reler o resumo"})[estadoDe(l)];
-export function parouEm(livro:Livro,l?:Leitura){
+export function parouEm(livro:Livro|FichaLivro,l?:Leitura){
   if(!l?.bloco)return null;
   const n=Number(l.bloco.slice(1));
   let titulo:string|null=null;

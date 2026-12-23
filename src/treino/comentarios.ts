@@ -1,35 +1,24 @@
 import {useCallback,useEffect,useState} from "react";
+import {baixarLeitura} from "../biblioteca/arquivos";
 import type {Questao} from "./tipos";
 import {aoMudarEdicoes,aplicarNoComentario,edicaoDoComentario} from "./edicoes";
 
 /**
  * Comentários das questões, carregados só quando uma questão é corrigida (não pesam a abertura do acervo).
- * Arquivos: provas/comentarios/indice.json (quantos comentários cada prova tem) e provas/comentarios/<prova>.json
- * (objeto por número da questão). São gerados por `node scripts/comentarios/publicar.mjs`.
+ * O Vite divide os arquivos publicados em blocos de números consecutivos.
  */
 export type Comentario = Pick<Questao,"provavel"|"alerta"|"conceito"|"correta"|"incorretas"|"referencias"> & {discursiva?:true; respostaModelo?:string; itens?:{pergunta:string;resposta:string}[]; geradoEm?:string; conferido?:boolean};
 type DaProva = Record<string,Comentario>;
 
-const base=()=>import.meta.env.BASE_URL+"provas/comentarios/";
-async function baixar<T>(nome:string):Promise<T>{
-  const r=await fetch(base()+nome+".json",{cache:"no-cache"});
-  if(!r.ok) throw Error(nome);
-  return r.json();
-}
-let indice:Promise<Record<string,number>>|undefined;
-const provas=new Map<string,Promise<DaProva>>();
+declare const __INDICE_COMENTARIOS__:string;
+const indice=typeof __INDICE_COMENTARIOS__==="string"?__INDICE_COMENTARIOS__:"comentarios.json";
+type IndiceComentarios={tamanho:number;lotes:Record<string,Record<number,string>>};
 
-/** O comentário publicado da questão, ou null quando a prova ou a questão ainda não tem. Falha de rede rejeita. */
+/** Só o bloco da questão corrigida. Questões sem publicação não precisam de arquivo próprio. */
 export async function carregarComentario(q:Pick<Questao,"prova"|"numero">):Promise<Comentario|null>{
-  const id=q.prova.id;
-  const tem=await (indice??=baixar<Record<string,number>>("indice").catch(e=>{indice=undefined;throw e}));
-  if(!tem[id]) return null;
-  let pedido=provas.get(id);
-  if(!pedido){
-    pedido=baixar<DaProva>(id).catch(e=>{provas.delete(id);throw e});
-    provas.set(id,pedido);
-  }
-  return (await pedido)[q.numero] ?? null;
+  const {tamanho,lotes}=await baixarLeitura<IndiceComentarios>(indice);
+  const nome=lotes[q.prova.id]?.[Math.floor((q.numero-1)/tamanho)];
+  return nome?(await baixarLeitura<DaProva>(nome))[q.numero]??null:null;
 }
 
 /** O que já vem dentro da própria questão (cadernos que trazem o comentário junto). */

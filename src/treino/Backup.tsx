@@ -1,3 +1,4 @@
+import {carregarLivros} from "../biblioteca/arquivos";
 import {compararNotas,unirNotas,type EscolhaNota} from "./notasCopia";
 import {EstudoOffline} from "./EstudoOffline";
 import {descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,type PreviaRitmo} from "./backupRitmo";
@@ -81,10 +82,10 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
         const livros=[...validado.lidos,...validado.favoritos,...Object.keys(validado.grifos),...Object.keys(validado.posicoes),...Object.keys(validado.leituras??{})];
         if(validado.ultimo)livros.push(validado.ultimo.id);
         if(livros.length){
-          const r=await fetch(import.meta.env.BASE_URL+"biblioteca-tep.json");
-          if(!r.ok){falha("A biblioteca está indisponível. Tente importar novamente quando estiver online.");return}
-          const lista:{id:string;titulo:string}[]=await r.json();
+          const lista=await carregarLivros().catch(()=>null);
+          if(!lista){falha("A biblioteca está indisponível. Tente importar novamente quando estiver online.");return}
           const catalogo=new Map(lista.map(l=>[l.id,l.titulo]));
+          for(const l of lista)if(l.versao==="compacto")catalogo.set(l.id+"-compacto",l.titulo);
           if(livros.some(id=>!catalogo.has(id)))throw Error();
           if(validado.ultimo)validado.ultimo.titulo=catalogo.get(validado.ultimo.id)!;
         }

@@ -11,17 +11,17 @@ const ler=nome=>JSON.parse(readFileSync("dist/"+nome,"utf8"));
 const figuras=new Set();
 for(const arquivo of comentarios) for(const c of Object.values(ler(arquivo)))
   for(const {arquivo} of figurasDoComentario(c)) if(arquivo.startsWith("figuras/") && caminhoFigura(arquivo.slice(8))) figuras.add(arquivo);
-for(const livro of ler("biblioteca-tep.json"))
+for(const livro of ler("biblioteca-tep.json").flatMap(l=>l.aprofundamento?[l,l.aprofundamento]:[l]))
   for(const m of livro.texto.matchAll(/^!figura\s+\S+\s+imagem=(\S+)/gm))
     if(caminhoFigura(m[1])) figuras.add("figuras/"+m[1]);
 const investigacao=["achados","doencas","casos"].map(nome=>"investiga/"+nome+".json");
 const nomes=[
   ...(investigacao.every(nome=>existsSync("dist/"+nome))?investigacao:[]),
-  "index.html","vacinas/calendario.json","treino.json","biblioteca-tep.json","provas/catalogo.json","provas/temas.json",
+  "index.html","vacinas/calendario.json","treino.json","provas/catalogo.json","provas/temas.json",
   "provas/indicadores.json","provas/acertos.json",
   "gigi.png","gigi-q-16.png","gigi-q-32.png","gigi-q-48.png",
   ...listar("assets",/\.(js|css|webp|woff2)$/),
-  ...comentarios,...[...figuras].sort(),
+  ...listar("leituras",/\.json$/),...[...figuras].sort(),
   ...listar("provas/figuras",/\.png$/)
 ];
 const arquivos=nomes.map(nome=>{

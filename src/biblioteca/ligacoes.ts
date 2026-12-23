@@ -1,8 +1,8 @@
-import {normal,slug,type Livro} from "./dados";
+import {normal,slug,type FichaLivro as Livro} from "./dados";
 
 const limpar=(titulo:string)=>titulo.replace(/\*\*|==/g,"").trim();
 
-export function questoesDaSecao(livro:Livro,titulo:string){
+export function questoesDaSecao(livro:Pick<Livro,"ligacoes">,titulo:string){
   const nome=normal(limpar(titulo));
   return [...new Set((livro.ligacoes??[]).filter(l=>normal(l.secao)===nome).flatMap(l=>l.questoes))];
 }

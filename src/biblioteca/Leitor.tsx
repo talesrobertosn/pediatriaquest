@@ -15,7 +15,7 @@ import {Lista,PainelQuestoes,usarQuestoes} from "./leitor/Questoes";
 import {BlocoEditorial} from "./leitor/BlocoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
-import {AREAS,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
+import {AREAS,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro,type FichaLivro} from "./dados";
 import {Guia,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import {previaDe} from "./porta";
@@ -65,7 +65,7 @@ function lerVisual(escuro:boolean):Visual{
 }
 const trecho=(m:{ancora:Marca["ancora"]},max=140)=>{const t=m.ancora.trechos.map(x=>x.exato).join(" ").replace(/\s+/g," ").trim();return t.length>max?t.slice(0,max).trimEnd()+"…":t};
 
-export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];blocoInicial:string|null}){
+export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivro[];blocoInicial:string|null}){
   const chave=idDeLeitura(livro);
   const longo=!livro.versao&&livros.some(l=>l.id===livro.id&&l.aprofundamento);
   const {escuro}=useTurma();
@@ -480,7 +480,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
           <h2>{lido?<>Você concluiu <em>{livro.titulo}</em></>:<>Você chegou ao fim de <em>{livro.titulo}</em></>}</h2>
           <p className="lr-fim__texto">{provas.length||simulados.length?"Pratique o que você leu neste resumo.":"Seus grifos e notas deste resumo estão em Meu caderno."}</p>
           <div className="lr-fim__acoes">
-            {livro.aprofundamento&&<a className="lr-acao lr-acao--forte" href={urlLongo(livro.id)}><BookOpen size={18}/><span><b>Aprofundar</b><small>Ler o resumo completo</small></span></a>}
+            {!longo&&livros.some(l=>l.id===livro.id&&l.aprofundamento)&&<a className="lr-acao lr-acao--forte" href={urlLongo(livro.id)}><BookOpen size={18}/><span><b>Aprofundar</b><small>Ler o resumo completo</small></span></a>}
             {longo&&<a className="lr-acao" href={urlResumo(livro.id)}><BookOpen size={18}/><span>Voltar ao compacto</span></a>}
             {([["Questões de prova",provas],["Ped Simulados",simulados]] as const).map(([nome,ids])=>ids.length>0&&
               <button key={nome} type="button" className="lr-acao lr-acao--forte" disabled={praticando} onClick={()=>praticarTema(ids,nome)}>

@@ -7,7 +7,8 @@ import {useMemo,useState,type CSSProperties} from "react";
 import {ChevronDown,ExternalLink} from "lucide-react";
 import type {Questao} from "../tipos";
 import {indiceDeResumos} from "../temas/areas";
-import {aprofundar,urlLongo,AVISO_CLINICO,SELO_ANTIGO,urlResumo,usarLivros} from "../../biblioteca/dados";
+import {usarLivro,usarIndiceLivros} from "../../biblioteca/arquivos";
+import {urlLongo,AVISO_CLINICO,SELO_ANTIGO,urlResumo,usarLivros} from "../../biblioteca/dados";
 import {Referencias} from "../../biblioteca/Referencias";
 import {TextoEditorial} from "./TextoEditorial";
 import {parteQueExplica,partesDoResumo,trechoMaisRelevante} from "./trechoDoResumo";
@@ -18,7 +19,7 @@ export function resumoDaQuestao(livros:NonNullable<ReturnType<typeof usarLivros>
   const vinculada=livros.find(l=>l.ligacoes?.some(x=>x.questoes.includes(q.id)));
   if(vinculada) return vinculada;
   const longa=livros.find(l=>l.aprofundamento?.ligacoes?.some(x=>x.questoes.includes(q.id))||l.aprofundamento?.questoes?.includes(q.id));
-  if(longa) return aprofundar(longa);
+  if(longa) return longa.aprofundamento;
   const direto=livros.find(l=>l.questoes?.includes(q.id)) ?? livros.find(l=>l.subtemas?.includes(q.subtema));
   if(direto) return direto;
   const achado=indiceDeResumos(livros)(q.subtema);
@@ -31,10 +32,11 @@ export function resumoDaQuestao(livros:NonNullable<ReturnType<typeof usarLivros>
  * de resumos na mesma parte. Sem resumo para o assunto, não aparece nada.
  */
 export function ResumoDoTema({q}:{q:Questao}){
-  const livros=usarLivros();
+  const {valor:livros,tentar:reabrir}=usarIndiceLivros();
   const [aberto,abrir]=useState(()=>!!pontoDeVolta(q.id)?.painel);
   const inteiro=usarAcesso("resumoInteiro")==="livre";
-  const livro=useMemo(()=>livros?resumoDaQuestao(livros,q):undefined,[livros,q.id,q.subtema]);
+  const ficha=useMemo(()=>livros?resumoDaQuestao(livros,q):undefined,[livros,q.id,q.subtema]);
+  const {valor:livro,tentar}=usarLivro(inteiro?ficha:undefined);
   const partes=useMemo(()=>livro?partesDoResumo(livro.blocos):[],[livro]);
   const trecho=useMemo(()=>{
     const certa=q.gabarito&&q.alternativas?.[(q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ").indexOf(q.gabarito)];
@@ -45,8 +47,12 @@ export function ResumoDoTema({q}:{q:Questao}){
     const naParte=trechoMaisRelevante([explica.parte],[q.enunciado,certa,certa].filter(Boolean).join(" "))!;
     return {...naParte,pontos:1,bloco:explica.bloco,explicada:true,secao:explica.secao};
   },[partes,q,livro]);
-  if(!livro||!trecho||!inteiro)return <Continuar q={q} resumo={livro&&urlResumo(livro.id)}/>;
-  const endereco=livros?.includes(livro)?urlResumo:urlLongo;
+  if(livros===undefined||(inteiro&&ficha&&livro===undefined))
+    return <section className="ped-resumo" role="status" aria-busy="true">Abrindo o resumo…</section>;
+  if(livros===null||livro===null)
+    return <section className="ped-resumo" role="alert">Não foi possível abrir o resumo. <button className="ped-principal" onClick={livros===null?reabrir:tentar}>Tentar de novo</button></section>;
+  if(!ficha||!livro||!trecho||!inteiro)return <Continuar q={q} resumo={ficha&&urlResumo(ficha.id)}/>;
+  const endereco=livros?.includes(ficha)?urlResumo:urlLongo;
   const idPainel="ped-resumo-"+livro.id;
   const comTitulo=partes.filter(p=>p.titulo);
   return <section className="ped-resumo" style={{"--capa":livro.cor} as CSSProperties} aria-label="Resumo deste tema">

@@ -34,7 +34,7 @@ function estrategia(r){
     return;
   }
   if(/^assets\/[\w.-]+\.(?:js|css|webp|png|woff2?)$/.test(nome))return "arte";
-  if(/^(?:treino\.json|biblioteca-tep\.json|provas\/(?:comentarios\/)?[\w-]+\.json|provas\/figuras\/[\w-]+\.png|flashcards\/(?:[\w-]+\/)?[\w-]+\.json|figuras\/[\w-]+\/[\w.-]+\.jpeg)$/.test(nome))return "leitura";
+  if(/^(?:leituras\/(?:indice|comentarios|(?:indice|resumo|busca|previas|comentarios)-[a-f0-9]{20})\.json|treino\.json|biblioteca-tep\.json|provas\/(?:comentarios\/)?[\w-]+\.json|provas\/figuras\/[\w-]+\.png|flashcards\/(?:[\w-]+\/)?[\w-]+\.json|figuras\/[\w-]+\/[\w.-]+\.jpeg)$/.test(nome))return "leitura";
   if(/^(?:gigi(?:-q-\d+)?\.png|manifest\.webmanifest)$/.test(nome))return "marca";
   if(nome==="vacinas/calendario.json")return "pacote";
 }
