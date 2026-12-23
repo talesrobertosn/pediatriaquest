@@ -28,7 +28,7 @@ function Pedido({usuario,meta}:{usuario:string;meta:Record<string,unknown>}){
     return <section className="pedir-nome">
       <div><h2>Qual é seu objetivo de estudo?</h2>
         <p>Você pode informar sua etapa e a prova que está preparando.</p></div>
-      <a className="botao" href="#/minha-conta">Informar formação</a>
+      <a className="botao" href="#/minha-pagina/perfil">Informar formação</a>
       <button className="botao" type="button" onClick={()=>{adiados.add(usuario);mudar("fechado")}}>Agora não</button>
     </section>;
   }

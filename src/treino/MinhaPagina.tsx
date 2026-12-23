@@ -6,6 +6,10 @@ import {META_STREAK_DIARIA} from "../estado/streak";
 import {useRota} from "../rota";
 import {chaveDoDia,diaDaSemana,somarDias} from "../util/dia";
 import {Backup} from "./Backup";
+import MinhaConta from "./MinhaConta";
+import {usarMeta,usarSituacao} from "./situacaoConta";
+import {escolherNome} from "./nome";
+import {formacao} from "./formacao";
 import {Conta} from "./Conta";
 import {FAMILIAS,NIVEIS,proximoEmblema,usarAlbum,usarVitrine,type Album,type Item} from "./conquistas/album";
 import {Barra,Medalha,Pose} from "./conquistas/Medalha";
@@ -18,10 +22,10 @@ import "./minha-pagina.css";
 
 type Props=PainelProps & {salvar?:(acao:(d:Dados)=>Dados)=>boolean};
 const SECOES=[
-  ["perfil",UserRound,"Perfil","Apelido, etapa e prova que você vai fazer."],
+  ["perfil",UserRound,"Perfil","Nome, formação e objetivo de estudo."],
   ["preferencias",SlidersHorizontal,"Preferências","Tema, movimento, tamanho do texto e avisos."],
   ["historico",History,"Histórico","Sessões e dias de estudo neste aparelho."],
-  ["dados",Download,"Dados e backup","Leve seu histórico para outro navegador."]
+  ["dados",Download,"Dados e backup","Senha, segurança e cópia do histórico."]
 ] as const;
 type Secao=typeof SECOES[number][0];
 const n=(v:number)=>v.toLocaleString("pt-BR");
@@ -110,18 +114,18 @@ function Constancia({porDia,hoje}:{porDia:Map<string,number>;hoje:string}){
   </figure>;
 }
 
-function FormPerfil({perfil,salvar,album}:{perfil:Perfil;salvar:(p:Perfil)=>boolean;album:Album}){
+function FormPerfil({perfil,salvar,album,conta}:{conta:boolean;perfil:Perfil;salvar:(p:Perfil)=>boolean;album:Album}){
   const {guia,acompanhar}=useTurma();
   const [rascunho,editar]=useState(perfil);
   const plano=lerPlano();
   const [data,datar]=useState(plano.dataProva);
   const [estado,marcar]=useState<"parado"|"salvo"|"erro"|"data">("parado");
   const hoje=chaveDoDia(album.agora);
-  const mudou=JSON.stringify(rascunho)!==JSON.stringify(perfil)||data!==plano.dataProva;
+  const mudou=(!conta&&JSON.stringify(rascunho)!==JSON.stringify(perfil))||data!==plano.dataProva;
   function enviar(e:React.FormEvent){
     e.preventDefault();
     if(data&&(!dataValida(data)||data<hoje||data>somarDias(hoje,730))){marcar("data");return}
-    let ok=salvar(rascunho);
+    let ok=conta||salvar(rascunho);
     if(data!==plano.dataProva){
       // Só a data muda: o restante do plano do cronograma fica como está.
       const bruto=ler<Record<string,unknown>|null>(chaveRitmo,null);
@@ -132,15 +136,15 @@ function FormPerfil({perfil,salvar,album}:{perfil:Perfil;salvar:(p:Perfil)=>bool
   }
   const campo=(parte:Partial<Perfil>)=>{editar({...rascunho,...parte});marcar("parado")};
   return <form className="cad-cartao" onSubmit={enviar} noValidate>
-    <Cabeca icone={UserRound} titulo="Perfil" texto="Fica guardado só neste aparelho. O site não pede conta, e-mail nem foto."/>
-    <fieldset className="cad-grupo">
+    <Cabeca icone={UserRound} titulo={conta?"Cronograma e companhia":"Perfil"} texto="Estas escolhas ficam neste aparelho."/>
+    {!conta&&<fieldset className="cad-grupo">
       <legend>Quem estuda</legend>
       <label className="cad-campo">Nome ou apelido<input value={rascunho.nome} maxLength={40} autoComplete="nickname" placeholder="Como a Turma chama você" onChange={e=>campo({nome:e.target.value})}/></label>
       <label className="cad-campo">Etapa<select value={rascunho.etapa} onChange={e=>campo({etapa:e.target.value})}><option value="">Prefiro não dizer</option>{ETAPAS.map(x=><option key={x}>{x}</option>)}</select></label>
-    </fieldset>
+    </fieldset>}
     <fieldset className="cad-grupo">
       <legend>Prova alvo</legend>
-      <label className="cad-campo">Prova<select value={rascunho.prova} onChange={e=>campo({prova:e.target.value})}><option value="">Ainda não escolhi</option>{PROVAS.map(x=><option key={x}>{x}</option>)}</select></label>
+      {!conta&&<label className="cad-campo">Prova<select value={rascunho.prova} onChange={e=>campo({prova:e.target.value})}><option value="">Ainda não escolhi</option>{PROVAS.map(x=><option key={x}>{x}</option>)}</select></label>}
       <label className="cad-campo">Data da prova<input type="date" min={hoje} max={somarDias(hoje,730)} value={data} aria-invalid={estado==="data"} onChange={e=>{datar(e.target.value);marcar("parado")}}/></label>
       <p className="cad-nota">A data é a mesma do cronograma: mudar aqui reorganiza o plano de lá. Confira a data oficial no edital da sua prova.</p>
       {estado==="data"&&<p className="cad-nota cad-nota--erro" role="alert">Escolha uma data entre hoje e os próximos dois anos, ou deixe em branco.</p>}
@@ -153,8 +157,8 @@ function FormPerfil({perfil,salvar,album}:{perfil:Perfil;salvar:(p:Perfil)=>bool
       <p className="cad-nota">Quem você escolher aparece na sua ficha e passeia com você pelo site. Vale na hora.</p>
     </fieldset>
     <div className={"cad-salvar"+(mudou?" cad-salvar--pendente":"")}>
-      <p aria-live="polite">{estado==="salvo"&&!mudou?<><Check size={14}/> Perfil salvo neste aparelho.</>:estado==="erro"?"O navegador não deixou salvar. Libere espaço e tente de novo.":mudou?"Há alterações ainda não salvas.":"Tudo salvo."}</p>
-      <button className="botao principal" type="submit" disabled={!mudou}>Salvar perfil</button>
+      <p aria-live="polite">{estado==="salvo"&&!mudou?<><Check size={14}/> Alterações salvas neste aparelho.</>:estado==="erro"?"O navegador não deixou salvar. Libere espaço e tente de novo.":mudou?"Há alterações ainda não salvas.":"Tudo salvo."}</p>
+      <button className="botao principal" type="submit" disabled={!mudou}>{conta?"Salvar data":"Salvar perfil"}</button>
     </div>
   </form>;
 }
@@ -228,7 +232,10 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
   const secao=SECOES.find(s=>s[0]===rota[1])?.[0] as Secao|undefined;
   const {guia}=useTurma();
   const album=usarAlbum(dados,questoes);
-  const {perfil,salvar:salvarPerfil}=usarPerfil();
+  const {perfil:local,salvar:salvarPerfil}=usarPerfil();
+  const ativa=usarSituacao()==="ativa";
+  const meta=usarMeta();
+  const perfil=ativa?{nome:escolherNome(meta,""),...formacao(meta.ped_formacao)}:local;
   const {vitrine}=usarVitrine(album.emblemas);
   const [indice,abrirIndice]=useState(false);
   const mesa=useRef<HTMLDivElement>(null);
@@ -289,7 +296,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
                 <h2 id="cad-nome">{perfil.nome||"Seu perfil"}</h2>
                 <p>{perfil.etapa||"Com "+nomes[guia]+" na companhia"}</p>
                 {vitrine.length>0&&<span className="cad-vitrine" aria-label="Sua vitrine">{vitrine.map(id=><Medalha key={id} id={id} tamanho={34} rotulo={emblemas.find(e=>e.id===id)?.nome}/>)}</span>}
-                <a className="cad-ver" href="#/minha-pagina/perfil">{perfil.nome?"Editar perfil":"Completar perfil"} <ChevronRight size={14}/></a>
+                <a className="cad-ver" href="#/minha-pagina/perfil">{perfil.nome&&perfil.etapa?"Editar meus dados":"Cadastrar meus dados"} <ChevronRight size={14}/></a>
               </div>
             </div>
             <dl className="cad-registros">
@@ -366,18 +373,21 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
             <a className="cad-ver" href="#/desempenho">Ver desempenho por tema <ChevronRight size={14}/></a>
           </section>
         </div>
-        <p className="cad-rodape">Tudo nesta página fica guardado neste navegador, no horário de Brasília. <a href="#/minha-pagina/dados">Fazer uma cópia</a></p>
+        <p className="cad-rodape">Os dias de estudo seguem o horário de Brasília. <a href="#/minha-pagina/dados">Fazer uma cópia</a></p>
       </div>:<div className="cad-edicao" key={secao}>
         <div className="cad-trilha">
           <a className="cad-ver" href="#/minha-pagina"><ArrowLeft size={16}/> Voltar à caderneta</a>
           <span>{SECOES.findIndex(s=>s[0]===secao)+1} de {SECOES.length}</span>
         </div>
-        {secao==="perfil"&&<FormPerfil perfil={perfil} salvar={salvarPerfil} album={album}/>}
+        {secao==="perfil"&&<div className="cad-pilha">
+          {ativa&&<MinhaConta parte="perfil"/>}
+          <FormPerfil conta={ativa} perfil={perfil} salvar={salvarPerfil} album={album}/>
+        </div>}
         {secao==="preferencias"&&<Preferencias album={album}/>}
         {secao==="historico"&&<Historico album={album}/>}
         {secao==="dados"&&<section className="cad-cartao">
-          <Cabeca icone={Download} titulo="Dados e backup" texto="Seu estudo mora neste navegador. A cópia leva tudo para outro aparelho."/>
-          <p className="cad-nota">Respostas, favoritas e anotações entram no arquivo. O perfil, as preferências, os grifos e as sessões abertas ficam neste aparelho.</p>
+          <Cabeca icone={Download} titulo="Dados e backup" texto="Faça uma cópia do histórico deste navegador."/>
+          <p className="cad-nota">Respostas, favoritas e anotações entram no arquivo. As preferências, os grifos e as sessões abertas ficam neste aparelho.</p>
           {salvar?<div className="cad-backup"><Backup dados={dados} mapa={new Map(questoes.map(q=>[q.id,q]))} salvar={salvar} aberto/><Conta dados={dados} mapa={new Map(questoes.map(q=>[q.id,q]))} salvar={salvar}/></div>:
             <p className="cad-nota">A cópia do histórico fica em <a href="#/desempenho">Desempenho</a>.</p>}
           <ul className="cad-links-lista">
@@ -385,6 +395,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
             <li><a href="#/revisao"><CalendarDays size={17}/><span><strong>Minha revisão</strong><small>As questões que voltam para você rever.</small></span><ChevronRight size={16}/></a></li>
           </ul>
         </section>}
+        {secao==="dados"&&ativa&&<MinhaConta parte="dados"/>}
       </div>}
     </div>
   </article>;

@@ -41,7 +41,10 @@ import { secaoPorId } from "./secoes";
 const comConsulta = () => { const c = lerConsulta().toString(); return c ? "?" + c : ""; };
 
 const Institucional=lazy(()=>import("./paginas/Institucional"));
-const MinhaConta=lazy(()=>import("./treino/MinhaConta"));
+function ContaAntiga(){
+  useEffect(()=>{window.location.replace("#/minha-pagina")},[]);
+  return null;
+}
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
@@ -51,7 +54,7 @@ const pagina = (rota: string[]) => {
   if(primeiro==="admin")return <Suspense fallback={<p role="status">Verificando acesso…</p>}><Admin/></Suspense>;
   if(primeiro==="flashcards")return <Suspense fallback={<p role="status">Abrindo os flashcards…</p>}><Flashcards rota={rota}/></Suspense>;
   if(primeiro==="planos")return <Suspense fallback={<p role="status">Abrindo planos…</p>}><Planos/></Suspense>;
-  if(primeiro==="minha-conta")return <MinhaConta/>;
+  if(primeiro==="minha-conta")return <ContaAntiga/>;
   if(primeiro==="termos"||primeiro==="privacidade"||primeiro==="contato")return <Institucional pagina={primeiro}/>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
   if(Animacoes && primeiro==="animacoes") return <Animacoes/>;
@@ -85,7 +88,7 @@ export const App = () => {
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","admin","animacoes","simulado-nacional","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
-        {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
+        {!rota[0] && <PedirNome/>}
         <div className="folha" key={rota.join("/")}><Suspense fallback={<p role="status">Abrindo página…</p>}>{pagina(rota)}</Suspense></div>
       </main>
       {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="admin" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}

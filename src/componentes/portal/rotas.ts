@@ -44,7 +44,7 @@ export const PRINCIPAIS: Pagina[] = [
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "menu-12", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
-  { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "painel inicio pessoal meta hoje retomar continuar" },
+  { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "minha conta senha backup excluir painel inicio pessoal meta hoje retomar continuar" },
 ];
 
 export interface Grupo { id: string; titulo: string; itens: Pagina[] }
@@ -72,7 +72,7 @@ export const GRUPOS: Grupo[] = [
       { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "menu-5", chaves: "errei erradas erros" },
       { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "menu-6", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
-      { destino: "/minha-conta", rotulo: "Minha conta", texto: "Altere nome e senha, baixe seus dados ou exclua a conta.", icone: "menu-8", chaves: "dados excluir" },
+      { destino: "/minha-pagina/perfil", rotulo: "Meus dados", texto: "Cadastre seu nome, formação e objetivo em Minha página.", icone: "menu-8", chaves: "perfil cadastro" },
       { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
     ],
   },
@@ -119,7 +119,7 @@ export const LINKS_CELULAR: Destino[] = [
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
   { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
   { titulo: "Ferramentas", links: [["/atlas", "Atlas 3D"], ["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/exantemas", "Manual de exantemas"], ["/vacinas", "Vacinas"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
-  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Direitos autorais e fontes"], ["/minha-conta", "Minha conta"], ["/termos", "Termos de uso"], ["/privacidade", "Privacidade"], ["/contato", "Contato"], ["/menu", "Todas as páginas"]] },
+  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Direitos autorais e fontes"], ["/minha-pagina", "Minha conta"], ["/termos", "Termos de uso"], ["/privacidade", "Privacidade"], ["/contato", "Contato"], ["/menu", "Todas as páginas"]] },
 ];
 
 /**
@@ -127,7 +127,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = [...(investigacao ? ["investiga"] : []), "", "treinar", "provas", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "minha-conta", "termos", "privacidade", "contato", "creditos", "menu"];
+  "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "termos", "privacidade", "contato", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {

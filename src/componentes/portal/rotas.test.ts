@@ -10,6 +10,12 @@ const destinos = [
 const primeiro = (destino: string) => destino.split("/")[1] ?? "";
 
 describe("catálogo do menu", () => {
+  it("abre a caderneta e o cadastro em Minha página", () => {
+    expect(RODAPE.flatMap(g=>g.links)).toContainEqual(["/minha-pagina","Minha conta"]);
+    expect(menu.find(p=>p.rotulo==="Meus dados")?.destino).toBe("/minha-pagina/perfil");
+    expect(destinos).not.toContain("/minha-conta");
+  });
+
   it("oferece o Atlas nas ferramentas do menu e do rodapé", () => {
     expect(PRINCIPAIS.some(p => p.destino === "/atlas")).toBe(true);
     expect(RODAPE.find(g => g.titulo === "Ferramentas")?.links).toContainEqual(["/atlas", "Atlas 3D"]);
