@@ -5,8 +5,12 @@ const p={versao:"a1b2c3d4e5f6",arquivos:["index.html","treino.json","assets/arte
 test("soma somente os arquivos públicos de estudo",()=>{
   expect(tamanho(validarPacote(p))).toBe(40);
 });
+test("aceita o índice público e os baralhos por área",()=>{
+  const arquivos=[...p.arquivos,arquivo("flashcards/indice.json"),arquivo("flashcards/neo/primeiros-dias.json")];
+  expect(validarPacote({...p,arquivos}).arquivos).toEqual(arquivos);
+});
 test("recusa repetição, acesso privado, travessia, origem externa e arquivo sem conferência",()=>{
-  for(const nome of ["treino.json","../login","https://example.invalid/x","admin","assets/../abc.js","livro.pdf","index.html?code=exemplo"]){
+  for(const nome of ["treino.json","../login","https://example.invalid/x","admin","assets/../abc.js","livro.pdf","index.html?code=exemplo","flashcards/pessoais.json","flashcards/../perfil.json","flashcards/a/b/c.json","investiga/perfil.json"]){
     expect(()=>validarPacote({...p,arquivos:[...p.arquivos,arquivo(nome)]})).toThrow();
   }
   expect(()=>validarPacote({...p,arquivos:p.arquivos.slice(1)})).toThrow();

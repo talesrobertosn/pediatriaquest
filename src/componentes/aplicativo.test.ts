@@ -84,3 +84,22 @@ test("o índice versionado respeita o cache HTTP e a nova tentativa, mantendo a 
   expect(await (await buscar(pedido(nome+"?v=12345678901234567890"),"leitura")).text()).toBe("reserva");
   expect(caches.match).toHaveBeenCalledWith(base+nome,expect.anything());
 });
+
+test("Manual e Investiga recuperam os seis arquivos públicos da instalação sem rede",async()=>{
+  const {estrategia,buscar,caches,fetch}=servico();
+  const prefixo="ped-estudo-v1:"+base;
+  const cache=prefixo+":teste";
+  fetch.mockRejectedValue(Error());
+  for(const pasta of ["exantemas","investiga"]){
+    for(const arquivo of ["achados","doencas","casos"]){
+      const r=pedido(pasta+"/"+arquivo+".json");
+      expect(estrategia(r)).toBe("pacote");
+      caches.match.mockResolvedValueOnce(undefined).mockResolvedValueOnce(Response.json({cache}))
+        .mockResolvedValueOnce(new Response("instalado"));
+      expect(await (await buscar(r,"pacote")).text()).toBe("instalado");
+      expect(caches.match).toHaveBeenLastCalledWith(r.url,{cacheName:cache});
+    }
+    for(const outro of ["perfil.json","casos.json?token=x","casos/privado.json"])
+      expect(estrategia(pedido(pasta+"/"+outro))).toBeUndefined();
+  }
+});

@@ -57,7 +57,7 @@ export function EstudoOffline(){
   }
   return <details className="bloco" onToggle={e=>{if(e.currentTarget.open)void conferir()}}>
     <summary>Estudar sem internet</summary>
-    <p>Baixe as questões, figuras, comentários e resumos disponíveis para estudar neste navegador. Deixe esta página aberta até terminar.</p>
+    <p>Baixe questões, figuras, comentários, resumos, baralhos publicados e os casos disponíveis do Manual de exantemas e do Investiga neste navegador. Deixe esta página aberta até terminar.</p>
     <p>Você precisa de conexão para entrar, sincronizar, acessar o blog, abrir links externos e receber atualizações. O navegador pode liberar esse espaço. Confira o pacote antes de ficar sem rede.</p>
     {local&&<p>Pacote instalado · {mb(local.bytes)} · versão {local.versao}</p>}
     {oferta&&oferta.versao!==local?.versao&&<p>Disponível · {mb(tamanho(oferta))} · versão {oferta.versao}{local&&". Só vamos baixar arquivos novos ou alterados e repor os que faltam."}</p>}

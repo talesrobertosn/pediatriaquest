@@ -8,6 +8,12 @@ const listar=(pasta,ext)=>readdirSync("dist/"+pasta).filter(nome=>ext.test(nome)
 // Só as figuras citadas no que foi publicado. A mesma imagem pode ser reutilizada.
 const comentarios=listar("provas/comentarios",/\.json$/);
 const ler=nome=>JSON.parse(readFileSync("dist/"+nome,"utf8"));
+// Somente os baralhos que aparecem no índice público, nunca rascunhos ou cartões pessoais.
+const indiceCartoes="flashcards/indice.json";
+const baralhos=ler(indiceCartoes).baralhos.map(({caminho})=>{
+  if(typeof caminho!=="string"||!/^[\w-]+\/[\w-]+$/.test(caminho))throw Error("Caminho de baralho inválido");
+  return "flashcards/"+caminho+".json";
+});
 const figuras=new Set();
 for(const arquivo of comentarios) for(const c of Object.values(ler(arquivo)))
   for(const {arquivo} of figurasDoComentario(c)) if(arquivo.startsWith("figuras/") && caminhoFigura(arquivo.slice(8))) figuras.add(arquivo);
@@ -18,6 +24,7 @@ const investigacao=["achados","doencas","casos"].map(nome=>"investiga/"+nome+".j
 for(const d of ler("exantemas/doencas.json"))
   for(const f of d.figuras??[]) if(caminhoFigura(f.arquivo)) figuras.add("figuras/"+f.arquivo);
 const nomes=[
+  indiceCartoes,...new Set(baralhos),
   "exantemas/achados.json","exantemas/doencas.json","exantemas/casos.json",
   ...(investigacao.every(nome=>existsSync("dist/"+nome))?investigacao:[]),
   "index.html","vacinas/calendario.json","treino.json","provas/catalogo.json","provas/temas.json",
