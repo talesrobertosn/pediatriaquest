@@ -21,6 +21,14 @@ TORAX = [(31, (327, 291, 545, 522), "Tórax esquerdo"), (31, (325, 533, 546, 778
 ABDOME = [(33, (61, 71, 272, 222), ""), (33, (62, 227, 271, 375), ""), (33, (63, 381, 270, 544), ""), (33, (61, 550, 272, 700), "")]
 CARTEIRA = (9, [(45, 298, 548, 528)], "")
 FIXAS = {
+    ("ses-pe-2026-grupo-17-endocrinologia-pediatrica", 3): (3, [(109, 568, 486, 787)], ""),
+    ("ses-pe-2026-grupo-17-endocrinologia-pediatrica", 4): (3, [(109, 568, 486, 787)], ""),
+    ("ufg-2015-acesso-direto", 82): (17, [(361, 152, 490, 306)], ""),
+    ("uepa-2022-pediatria", 50): None,
+    ("ufg-2015-acesso-direto", 81): None,
+    ("ufg-2015-acesso-direto", 83): (17, [(361, 152, 490, 306)], ""),
+    ("enare-2024-hematologia-e-hemoterapia-pediatrica", 17): (5, [(313, 138, 548, 294)], ""),
+    ("ufg-2016-pneumologia-pediatrica", 46): (12, [(76, 100, 500, 196)], ""),
     ("hcpa-2023-pr-endocrinologia-pediatrica", 20): None,
     ("hcpa-2026-pr-endocrinologia-pediatrica", 3): None,
     ("ufcspa-2025-pr-cardiologia-pediatrica", 7): None,
