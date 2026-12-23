@@ -57,7 +57,12 @@ async function buscar(r,tipo){
   const chave=tipo==="pagina"?base+"index.html":r.url.split("?")[0];
   const nome=tipo==="leitura"?leituras:casca;
   const copia=()=>caches.match(chave,{cacheName:nome}).catch(()=>undefined);
-  const reserva=async()=>await copia()||doPacote(chave).catch(()=>undefined);
+  const instalado=()=>doPacote(chave).catch(()=>undefined);
+  // Uma leitura anterior pode ter sido guardada antes da atualização do pacote.
+  // Sem rede, o índice e os textos devem seguir a edição que a pessoa baixou.
+  const reserva=async()=>tipo==="leitura"
+    ?await instalado()||copia()
+    :await copia()||instalado();
   if(tipo==="arte"){
     const arte=await copia();
     if(arte)return arte;
