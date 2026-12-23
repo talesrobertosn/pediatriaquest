@@ -5,8 +5,8 @@ import type {Dados,Questao,Tentativa} from "./tipos";
 import {combinarRitmo,descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,validarRitmo,type RitmoSalvo,type PreviaRitmo} from "./backupRitmo";
 import {importar} from "./Backup";
 import {aoMudarFlashcards,lerProgresso,unir,unirNoAparelho,validar,exportarFlashcards,type Progresso as Flashcards} from "../flashcards/progresso";
-import {confirmarHistorico} from "./sincronia";
-import {acrescentar,chaveDados,vigiarConta} from "./historico";
+import {confirmarCoincidentes,confirmarHistorico} from "./sincronia";
+import {acrescentar,chaveDados,lerDados,vigiarConta} from "./historico";
 import {chavesPerfil,exportarPerfil,salvarPerfil,unirPerfil,validarPerfil,type BackupPerfil} from "./backupPerfil";
 
 type Props = {
@@ -99,6 +99,7 @@ export async function consultarCopia({cliente,usuario,mapa,dados}:Omit<Props,"sa
 }
 
 export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salvar">,anterior:string|null,pessoal=lerPessoal(),ritmo?:RitmoSalvo,daConta?:Flashcards) {
+  const vigente=vigiarConta(usuario);
   const versao=crypto.randomUUID();
   const validado=validarPerfil(pessoal);
   const plano=validarRitmo(ritmo);
@@ -111,7 +112,7 @@ export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salva
   const {data,error}=await consulta.select("versao").maybeSingle();
   if(error?.code==="23505"||(!error && data?.versao!==versao))throw new Aviso(conflito);
   if(error)throw new Aviso("Não foi possível confirmar a gravação na conta. Consulte novamente.");
-  confirmarHistorico(usuario,dados.historico);
+  if(vigente())confirmarCoincidentes(usuario,valores.dados.historico,lerDados().historico);
   return versao;
 }
 
@@ -284,6 +285,7 @@ function Painel({cliente,usuario,email,dados,mapa,salvar}:Props) {
           return comparacao.unidos;
         });
         if(!ok)throw new Aviso(versao?"Cópia salva na conta, mas sem espaço neste navegador.":"Não foi possível guardar o histórico neste navegador. Confira o espaço disponível.");
+        if(versao&&aceito)confirmarHistorico(usuario,comparacao.unidos.historico);
         if(comPerfil&&!salvarPerfil(pessoal.unido))throw new Aviso("Histórico unido, mas não foi possível salvar o perfil e as conquistas. O salvamento automático está desligado.");
         if(incluir&&plano&&!unirRitmo(plano,origemPlano==="conta"))throw new Aviso("Histórico unido. Não foi possível atualizar o cronograma neste navegador. Confira o plano novamente.");
         if(previa.remoto?.flashcards)unirNoAparelho(previa.remoto.flashcards,"conta");
