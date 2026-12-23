@@ -18,6 +18,7 @@ const investigacao=["achados","doencas","casos"].map(nome=>"investiga/"+nome+".j
 const nomes=[
   ...(investigacao.every(nome=>existsSync("dist/"+nome))?investigacao:[]),
   "index.html","vacinas/calendario.json","treino.json","biblioteca-tep.json","provas/catalogo.json","provas/temas.json",
+  "provas/indicadores.json","provas/acertos.json",
   "gigi.png","gigi-q-16.png","gigi-q-32.png","gigi-q-48.png",
   ...listar("assets",/\.(js|css|webp|woff2)$/),
   ...comentarios,...[...figuras].sort(),

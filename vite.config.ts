@@ -33,6 +33,16 @@ function acervo():Plugin {
     });
     return JSON.stringify({provas,temas,itens});
   }
+  // Os painéis usam a mesma classificação e o mesmo gabarito, sem baixar o texto das provas.
+  function indicadores(fonte:string){
+    const {provas,temas,itens}=JSON.parse(fonte);
+    return JSON.stringify({provas,temas,itens:itens.map((lista:import("./src/treino/tipos").Questao[])=>
+      lista.map(({numero,gabarito,comentada,letras,alternativas,enunciado,imagem,figuras})=>({
+        numero,gabarito,comentada,imagem,figuras,
+        caracteres:enunciado&&alternativas?[enunciado.length,alternativas.join("").length]:undefined,
+        letras:letras??"ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0,alternativas?.length??0)
+      })))});
+  }
   let banco:string;
   return {
     name:"acervo-ped",
@@ -45,12 +55,17 @@ function acervo():Plugin {
       return {define:{__VERSAO_ACERVO__:JSON.stringify(versao)}};
     },
     configureServer(server){
-      server.middlewares.use("/treino.json",(_req,res,next)=>{
-        try {res.setHeader("Content-Type","application/json");res.end(montar())}
-        catch(e){next(e)}
-      });
+      for(const [nome,gerar] of Object.entries({"treino.json":montar,"provas/indicadores.json":()=>indicadores(montar())})){
+        server.middlewares.use("/"+nome,(_req,res,next)=>{
+          try {res.setHeader("Content-Type","application/json");res.end(gerar())}
+          catch(e){next(e)}
+        });
+      }
     },
-    generateBundle(){this.emitFile({type:"asset",fileName:"treino.json",source:banco})}
+    generateBundle(){
+      this.emitFile({type:"asset",fileName:"treino.json",source:banco});
+      this.emitFile({type:"asset",fileName:"provas/indicadores.json",source:indicadores(banco)});
+    }
   };
 }
 

@@ -1,3 +1,6 @@
+import { livros } from "../../inicio/livros";
+import { usarBancoReal } from "../Percentuais";
+import { mediasPorArea } from "../temas/dificuldade";
 import {MetaSemanal} from "./MetaSemanal";
 import {csvDesempenho} from "./exportar";
 import {baixarCsv} from "../csv";
@@ -48,21 +51,6 @@ const numero = (v: number) => (v >= 0 && v <= 10 ? EXTENSO[v] : n(v));
 const plural = (v: number, um: string, varios: string) => `${n(v)} ${v === 1 ? um : varios}`;
 const semAcento = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-type Livro = Resumo & { area: string };
-/** Os resumos da biblioteca (o mesmo arquivo da tela Resumos), só com o que esta página usa. */
-function usarResumos(ligado: boolean) {
-  const [livros, definir] = useState<Livro[]>([]);
-  useEffect(() => {
-    if (!ligado) return;
-    const c = new AbortController();
-    fetch(import.meta.env.BASE_URL + "biblioteca-tep.json", { signal: c.signal })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((lista: Livro[]) => definir(Array.isArray(lista) ? lista.filter((l) => l?.id && l.titulo && l.area).map(({ id, titulo, area }) => ({ id, titulo, area })) : []))
-      .catch(() => undefined);
-    return () => c.abort();
-  }, [ligado]);
-  return livros;
-}
 /** "Hemato-onco" na biblioteca é "Hemato-oncologia" no acervo: casa pelo começo do nome. */
 const mesmaArea = (livro: string, tema: string) => { const a = semAcento(livro), b = semAcento(tema); return a.startsWith(b) || b.startsWith(a); };
 
@@ -75,6 +63,8 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const { escuro } = useTurma();
   const hoje = chaveDoDia(agora);
   const pessoal = usarAcesso("painel")==="livre";
+  const banco = usarBancoReal(pessoal);
+  const medias = useMemo(() => pessoal && banco ? mediasPorArea(questoes,banco) : new Map<string,number|null>(), [questoes,banco,pessoal]);
   const chaveMeta = "ped:ritmo:semana:"+chaveDados;
   const mapa = useMemo(() => new Map(questoes.map((q) => [q.id, q])), [questoes]);
   const { itens, tentativas } = useMemo(() => analisar(questoes, dados.historico, registros(dados), agora), [questoes, dados, agora]);
@@ -105,19 +95,18 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const sessoes = useMemo(() => rodadas().filter((r) => r.ids.some((id) => mapa.has(id))), [mapa]);
   const diaria = useMemo(() => escolherQuestaoDoDia(questoes), [questoes]);
 
-  const livros = usarResumos(todos.length > 0);
   const resumoPorTema = useMemo(() => {
     const m = new Map<string, Resumo>();
     for (const l of linhas.temas) { const livro = livros.find((x) => mesmaArea(x.area, l.tema)); if (livro) m.set(l.tema, livro); }
     return m;
-  }, [livros, linhas]);
+  }, [linhas]);
   const indicados = useMemo(() => {
     const lista: ResumoIndicado[] = [];
     for (const l of [...linhas.temas].filter((t) => t.pendentes.length && t.nome !== SEM_TEMA).sort((a, b) => b.pendentes.length - a.pendentes.length).slice(0, 2)) {
       for (const livro of livros.filter((x) => mesmaArea(x.area, l.tema)).slice(0, 2)) lista.push({ id: livro.id, titulo: livro.titulo, area: l.nome, erros: l.pendentes.length });
     }
     return lista;
-  }, [livros, linhas]);
+  }, [linhas]);
 
   /** Dez questões de uma área ou assunto: primeiro os erros em aberto, depois as inéditas, depois as demais. */
   const treinar = (l: LinhaAssunto) => {
@@ -258,7 +247,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         </Secao>
 
         <Secao id="areas" rotulo="Áreas e assuntos" Icone={Mapa} titulo="Onde estudar?" texto="Cada área e cada assunto, com quanto aparece nas provas do TEP do acervo. Comece pelos de prioridade.">
-          <Assuntos temas={linhas.temas} assuntos={linhas.assuntos} resumos={resumoPorTema} treinar={treinar} refazer={(ids) => comecar(ids)} />
+          <Assuntos medias={medias} temas={linhas.temas} assuntos={linhas.assuntos} resumos={resumoPorTema} treinar={treinar} refazer={(ids) => comecar(ids)} />
           <Provas provas={provas} comecar={(ids) => comecar(ids, 10)} historico={historico} />
         </Secao>
 

@@ -1,5 +1,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { BookOpen, ChevronDown, ChevronRight, List, ScatterChart, Target } from "lucide-react";
+import { Acerto } from "../temas/Comparacao";
+import { MINIMO } from "../temas/dificuldade";
 import { usarLargura } from "./graficos";
 import { intervalo, MINIMO_LEITURA, SEM_TEMA, type LinhaAssunto } from "./calculos";
 
@@ -53,8 +55,8 @@ function Tendencia({ v }: { v: number | null }) {
   return <span className="as-tend as-tend--forte">{v > 0 ? "▲" : v < 0 ? "▼" : "="} {Math.abs(v)}<span className="so-leitor">{v > 0 ? " pontos acima" : v < 0 ? " pontos abaixo" : " igual"}</span></span>;
 }
 
-export function Assuntos({ temas, assuntos, resumos, treinar, refazer }: {
-  temas: LinhaAssunto[]; assuntos: LinhaAssunto[]; resumos: Map<string, Resumo>;
+export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }: {
+  medias: Map<string,number|null>; temas: LinhaAssunto[]; assuntos: LinhaAssunto[]; resumos: Map<string, Resumo>;
   treinar: (l: LinhaAssunto) => void; refazer: (ids: string[]) => void;
 }) {
   const [vista, definirVista] = useState<"tabela" | "mapa">("tabela");
@@ -102,6 +104,7 @@ export function Assuntos({ temas, assuntos, resumos, treinar, refazer }: {
                     {estaAberto ? <ChevronDown size={15} /> : <ChevronRight size={15} />} {l.nome}
                   </button>
                   {l.prioridade >= 20 && <span className="as-selo">prioridade</span>}
+                  {medias.has(l.tema)&&<Acerto media={medias.get(l.tema)??null} pessoal={l.n>=MINIMO?Math.round(100*l.certas/l.n):null}/>}
                 </span>
                 <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={l.certas} n={l.n} /></span>
                 <span role="cell" data-rotulo="Visto do acervo" className="ds-num">{cobertura(l)}</span>

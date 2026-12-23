@@ -39,3 +39,22 @@ test("toda pose tem arte e as piscadas usam uma camada própria",()=>{
     expect(mapas[`investiga-${pose}` as keyof typeof mapas].pecas).toHaveProperty("braco");
   }
 });
+
+test("os oito fundos e recortes dos quatro cenários juntos cabem em 600 KB",()=>{
+  let bytes=0;
+  for (const lugar of ["quarto","celular","quintal","patio"] as const) {
+    for (const tema of ["dia","noite"] as const) {
+      const nome=`${lugar}-${tema}` as const;
+      for (const pasta of ["cenarios","animada"]) {
+        bytes+=statSync(`src/arte/${pasta}/${nome}.webp`).size;
+      }
+      const {pecas}=mapas[nome];
+      expect(pecas).toHaveProperty("folhas");
+      expect(pecas).toHaveProperty(tema==="dia"?"sombra":"luz");
+      const movimentos=new Set(Object.keys(pecas).map(id=>id.replace(/\d+$/,"")));
+      expect(movimentos.size).toBeGreaterThanOrEqual(3);
+      expect(movimentos.size).toBeLessThanOrEqual(5);
+    }
+  }
+  expect(bytes).toBeLessThanOrEqual(600_000);
+});

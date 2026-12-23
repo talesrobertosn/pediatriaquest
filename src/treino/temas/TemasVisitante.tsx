@@ -8,15 +8,18 @@ import {edicoesTep} from "../desempenho/frequencia";
 import type {Estado} from "../desempenho/metricas";
 import {montarRanking,paraTreinar,recortar} from "./ranking";
 import {SeloTendencia,corDe,edicoesTexto} from "./Temas";
+import {Detalhes,usarDificuldade} from "./Comparacao";
+import {ABERTOS} from "./dificuldade";
 import "./temas.css";
 
 /** Quantos assuntos o visitante vê. O resto não vai para a página. */
-export const ABERTOS=5;
+export {ABERTOS};
 
 /** Temas que mais caem para quem ainda não entrou: o começo da lista e, no lugar do resto, o convite. */
 export function TemasVisitante({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>void}){
   const {escuro}=useTurma();
-  const {base,edicoes,assuntos}=useMemo(()=>montarRanking(recortar(edicoesTep(itens),"todas")),[itens]);
+  const {base,edicoes,assuntos:lista}=useMemo(()=>montarRanking(recortar(edicoesTep(itens),"todas")),[itens]);
+  const {assuntos,controle,leituras}=usarDificuldade(lista,true);
   if(!base) return <p>Ainda não há questões com tema para contar. <a href="#/treinar">Montar um treino</a></p>;
   return <div className="tq">
     <section className="tq-heroi" aria-labelledby="tq-titulo">
@@ -31,12 +34,13 @@ export function TemasVisitante({itens,comecar}:{itens:Estado[];comecar:(lista:Es
     <section className="tq-top" aria-labelledby="tq-top-titulo">
       <header className="tq-cabeca"><div>
         <h2 id="tq-top-titulo">Os {ABERTOS} assuntos que mais caíram</h2>
-        <p>Somando todas as áreas, do mais frequente para o menos.</p>
+        {controle}
       </div></header>
-      <ol className="tq-top__lista">{assuntos.slice(0,ABERTOS).map((a,i)=><li key={a.chave} className="tq-top__item" style={corDe(a.area)}>
+      <ol className="tq-top__lista">{assuntos.map((a,i)=><li key={a.chave} className="tq-top__item" style={corDe(a.area)}>
         <span className="tq-top__posicao">{i+1}</span>
         <span className="tq-top__nome"><strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
-          <span className="tq-meta"><span className="tq-ponto" aria-hidden="true"/>{a.area} · {a.pct.toLocaleString("pt-BR")}% das questões</span></span>
+          <span className="tq-meta"><span className="tq-ponto" aria-hidden="true"/>{a.area} · {a.pct.toLocaleString("pt-BR")}% das questões</span>
+          <Detalhes leitura={leituras.get(a.chave)}/></span>
         <span className="tq-acoes"><button type="button" className="tq-acao" onClick={()=>comecar(paraTreinar(a.itens,false))} aria-label={"Ver questões deste tema: "+a.nome}>
           <span>Ver questões</span><ArrowRight size={14} aria-hidden="true"/></button></span>
       </li>)}</ol>

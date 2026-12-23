@@ -21,14 +21,14 @@ const texto=(v:unknown):v is string=>typeof v==="string"&&!!v.trim();
 const objeto=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==="object"&&!Array.isArray(v);
 export const letrasDe=(q:Pick<Questao,"letras"|"alternativas">)=>(q.letras??"ABCDEFGHIJKLMNOPQRSTUVWXYZ").slice(0,q.alternativas?.length??q.letras?.length??0);
 
-type Editavel=Partial<Pick<Questao,"enunciado"|"alternativas"|"gabarito"|"area"|"tema"|"subtema"|"imagem"|"tamanhoImagem"|"figuras"|"letras"|"comentada">>;
+type Editavel=Partial<Pick<Questao,"caracteres"|"enunciado"|"alternativas"|"gabarito"|"area"|"tema"|"subtema"|"imagem"|"tamanhoImagem"|"figuras"|"letras"|"comentada">>;
 /** A questão com a edição por cima. Campo fora do formato é ignorado: uma edição ruim nunca derruba a questão. */
 export function aplicarEdicao<T extends Editavel>(q:T,e:EdicaoPublica|undefined):T{
   if(!objeto(e)) return q;
   const nova:T={...q};
   for(const campo of ["enunciado","area","tema","subtema"] as const) if(texto(e[campo])) nova[campo]=e[campo];
   // O número de alternativas não muda: as respostas já guardadas dependem das letras.
-  if(Array.isArray(e.alternativas)&&e.alternativas.length===q.alternativas?.length&&e.alternativas.every(texto)) nova.alternativas=e.alternativas;
+  if(Array.isArray(e.alternativas)&&e.alternativas.length===(q.alternativas?.length??(q.caracteres?q.letras?.length:undefined))&&e.alternativas.every(texto)) nova.alternativas=e.alternativas;
   if(e.gabarito===null||texto(e.gabarito)&&e.gabarito.length===1&&letrasDe(q).includes(e.gabarito)) nova.gabarito=e.gabarito;
   if(e.comentado===true) nova.comentada=true;
   if(e.imagem===null){delete nova.imagem;delete nova.tamanhoImagem}

@@ -6,7 +6,8 @@ const Cronograma=lazy(()=>import("../treino/Cronograma").then(m=>({default:m.Cro
 const Backup=lazy(()=>import("../treino/Backup").then(m=>({default:m.Backup})));
 import {lazy,useEffect,useMemo,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
-import {acervo} from "../treino/acervo";
+import {carregarBanco} from "../treino/Percentuais";
+import {acervo,indicadores} from "../treino/acervo";
 import {usarAcesso} from "../treino/niveis";
 import {Exemplo} from "../componentes/Exemplo";
 import {PortaoConta} from "../componentes/ConviteConta";
@@ -118,19 +119,24 @@ export function Treinar({rota}:{rota:string[]}) {
   const visitante=usarAcesso("painel")==="fechado", soLer=usarAcesso("responder")==="fechado";
   const [portao,abrirPortao]=useState(false);
   const [pagina,id,numero] = rota;
+  const carregar=pagina==="temas"||pagina==="desempenho"?indicadores:acervo;
   const [questoes,listar] = useState<Questao[]>([]);
   const [dados,atualizar] = useState(lerDados);
   const [erro,falhar] = useState(false);
   const [falhaLocal,avisar] = useState(false);
   useEffect(()=>{
     let ativo=true;
-    acervo().then(q=>{if(ativo) listar(q)}).catch(()=>{if(ativo) falhar(true)});
+    if(carregar===indicadores){
+      void carregarBanco();
+      void import("../treino/Desempenho").catch(()=>{});
+    }
+    carregar().then(q=>{if(ativo) listar(q)}).catch(()=>{if(ativo) falhar(true)});
     const sincronizar=(e:StorageEvent)=>{if(e.key===chaveDados) atualizar(lerDados())};
     window.addEventListener("storage",sincronizar);
     // O administrador corrigiu uma questão: ela muda na tela sem recarregar. Se a busca falhar, fica como estava.
-    const parar=aoMudarEdicoes(()=>{acervo().then(q=>{if(ativo) listar(q)}).catch(()=>{})});
+    const parar=aoMudarEdicoes(()=>{carregar().then(q=>{if(ativo) listar(q)}).catch(()=>{})});
     return ()=>{ativo=false;parar();window.removeEventListener("storage",sincronizar)};
-  },[]);
+  },[carregar]);
   const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
   const vigente=vigiarConta();
   const sessoes = useMemo(()=>rodadas(),[chaveSessoes]);

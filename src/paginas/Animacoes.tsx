@@ -2,8 +2,6 @@ import {useState} from "react";
 import {Ambiente, Animado, proprias} from "../componentes/Animado";
 import {useTurma,nomes} from "../componentes/Turma";
 import {Quarto} from "../componentes/Quarto";
-import dia from "../arte/casa/quintal-dia.webp";
-import noite from "../arte/casa/quintal-noite.webp";
 import "./Animacoes.css";
 
 const gestos={propria:"Ação própria",parado:"Parado",aceno:"Aceno",comemora:"Comemora",pensa:"Pensa"};
@@ -35,6 +33,6 @@ export default function Animacoes(){
     <h2>Quarto</h2>
     <div className="palco"><Quarto vitrine/></div>
     <h2>Quintal</h2>
-    <div style={{position:"relative",overflow:"hidden"}}><img alt="" width={2172} height={724} loading="lazy" decoding="async" style={{width:"100%",height:"auto",display:"block"}} src={escuro?noite:dia}/><Ambiente quintal/></div>
+    <div style={{position:"relative",overflow:"hidden",aspectRatio:3}}><Ambiente quintal/></div>
   </section>;
 }

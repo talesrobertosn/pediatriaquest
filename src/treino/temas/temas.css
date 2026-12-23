@@ -274,3 +274,29 @@
 @media (forced-colors: active) {
   .tq :is(.tq-barra__marca, .tq-coluna span, .tq-ponto) { background: CanvasText; forced-color-adjust: none; }
 }
+
+/* Acerto na prova real, também na tabela de Desempenho. */
+.prova-media { display: block; flex-basis: 100%; color: var(--ped-texto-2); font-size: .84rem; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.prova-media b { color: var(--ped-texto); }
+.prova-media > span { display: block; max-width: 18rem; height: 5px; margin-top: 5px; border-radius: 4px; background: var(--ped-traco); }
+.prova-media i { display: block; height: 100%; background: var(--ped-marca-forte); border-radius: inherit; }
+.tq .tq-ordem { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.tq .tq-ordem button { min-height: 44px; padding: 6px 12px; color: var(--ped-texto); background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: 12px; cursor: pointer; font-weight: 700; font-size: .9rem; }
+.tq .tq-ordem button[aria-pressed=true] { background: var(--ped-marca); color: var(--ped-sobre-marca); border-color: var(--ped-marca); box-shadow: none; }
+.tq .tq-ordem p { margin: 0 0 0 4px; }
+.tq .tq-real { display: grid; margin-top: 7px; min-width: 0; }
+.tq .tq-real button, .tq .tq-real a { display: flex; align-items: center; justify-self: start; min-height: 44px; font-size: .84rem; color: var(--ped-marca-forte); font-weight: 700; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.tq .tq-anos { display: grid; padding: 10px; border-radius: 12px; background: var(--ped-marca-veu); font-size: .85rem; line-height: 1.5; }
+.tq .tq-anos > span { display: grid; grid-template-columns: 3rem 1fr; padding: 5px 0; border-bottom: 1px solid var(--ped-traco); }
+.tq .tq-anos > span b { color: var(--ped-marca-forte); }
+.tq .tq-anos > span + b { margin-top: 10px; }
+.tq .tq-sugestao__lista li { grid-template-areas: "n" "s" "r" "a"; }
+.tq .tq-sugestao__lista .tq-real { grid-area: r; }
+.tq .tq-top__lista { align-items: start; }
+@media (max-width: 640px) {
+  .tq .tq-ordem .tq-rotulo { display: block; width: 100%; }
+  .tq .tq-ordem p { margin-left: 0; }
+  .tq .tq-top__item, .tq .tq-foco { grid-template-columns: 32px minmax(0,1fr); align-items: start; padding: 12px 8px; }
+  .tq .tq-foco { grid-template-columns: 20px minmax(0,1fr); }
+  .tq :is(.tq-top__item,.tq-foco) .tq-acoes { grid-column: 2; }
+}

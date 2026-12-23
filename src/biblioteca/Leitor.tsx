@@ -15,7 +15,7 @@ import {BlocoEditorial} from "./leitor/BlocoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
 import {AREAS,AVISO_CLINICO,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro} from "./dados";
-import {Guia,usarGuiaDaPrimeiraVez,type PassoGuia} from "./Guia";
+import {Guia,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import {previaDe} from "./porta";
 import {CorteConta,PortaoConta} from "../componentes/ConviteConta";
@@ -32,7 +32,7 @@ type Painel=""|"indice"|"busca"|"notas"|"aparencia";
 type Resolvida=Marca&{estado:EstadoAncora;trechos:TrechoAncora[]};
 type Aviso={texto:string;rotulo?:string;acao?:()=>void};
 
-const CHAVE_VISUAL="ped:leitor:visual:v1";
+const CHAVE_VISUAL="ped:leitor:visual:v2",VISUAL_ANTIGO="ped:leitor:visual:v1";
 const NOME_COR:Record<string,string>={amarelo:"Amarelo",verde:"Verde",azul:"Azul",rosa:"Rosa",lilas:"Lilás"};
 const ESPACOS=[["Justo",1.45],["Normal",1.7],["Amplo",1.95]] as const;
 const LARGURAS=[["Estreita",560],["Média",680],["Larga",820]] as const;
@@ -49,13 +49,17 @@ const PASSOS:PassoGuia[]=[
 ];
 
 function lerVisual(escuro:boolean):Visual{
-  const s=ler<Partial<Visual>|null>(CHAVE_VISUAL,null)??{};
+  // Padrão de leitura escolhido pelo Tales em 23/12/2026: coluna larga, letra de 19 a 20, entrelinha normal, justificado,
+  // em rolagem. Quem já tinha ajustes começa do padrão novo e conserva só o tema e a família da letra.
+  const antigo=ler<Partial<Visual>|null>(VISUAL_ANTIGO,null)??{};
+  const s=ler<Partial<Visual>|null>(CHAVE_VISUAL,null)??{tema:antigo.tema,familia:antigo.familia};
+  const letra=typeof window!=="undefined"&&window.innerWidth>=900?20:19;
   const num=(v:unknown,min:number,max:number,padrao:number)=>typeof v==="number"&&v>=min&&v<=max?v:padrao;
   return {
-    fonte:num(s.fonte,14,28,19),largura:num(s.largura,400,1000,680),espaco:num(s.espaco,1.2,2.4,1.7),
+    fonte:num(s.fonte,14,28,letra),largura:num(s.largura,400,1000,820),espaco:num(s.espaco,1.2,2.4,1.7),
     // "site" era o padrão antigo: segue o tema do site. Sem preferência salva, o papel é sépia de dia e escuro à noite.
     tema:s.tema==="claro"||s.tema==="sepia"||s.tema==="noite"?s.tema:s.tema==="site"?(escuro?"noite":"claro"):(escuro?"noite":"sepia"),
-    modo:s.modo==="paginas"?"paginas":"rolagem",familia:s.familia==="moderna"?"moderna":"livro",justificar:s.justificar===true,
+    modo:s.modo==="paginas"?"paginas":"rolagem",familia:s.familia==="moderna"?"moderna":"livro",justificar:s.justificar!==false,
   };
 }
 const trecho=(m:{ancora:Marca["ancora"]},max=140)=>{const t=m.ancora.trechos.map(x=>x.exato).join(" ").replace(/\s+/g," ").trim();return t.length>max?t.slice(0,max).trimEnd()+"…":t};
@@ -116,7 +120,6 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
     return ()=>{html.style.overflow=antes;app?.removeAttribute("inert");document.removeEventListener("fullscreenchange",tela);if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})};
   },[livro.id,livro.titulo]);
   useLayoutEffect(()=>{if(artigo.current)definirMapa(mapear(artigo.current))},[livro.id]);
-  usarGuiaDaPrimeiraVez("leitor",1400,()=>definirGuia(true));
   useEffect(()=>{if(!aviso)return;const t=window.setTimeout(()=>avisar(null),7000);return ()=>window.clearTimeout(t)},[aviso]);
 
   const ajustar=(m:Partial<Visual>)=>{const novo={...visual,...m};definirVisual(novo);avisarFalha(!gravar(CHAVE_VISUAL,novo))};
@@ -446,10 +449,9 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:Livro[];b
         <header className="lr-capa">
           <p className="lr-trilha"><a href="#/resumos">Biblioteca</a><ChevronRight size={13}/><span>{livro.area}</span></p>
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>
-          <p className="lr-selo">Resumo Ped Questões · {livro.area}</p>
           <h1>{livro.titulo}</h1>
           <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>Com questões de prova</span>}{simulados.length>0&&<span>Ped Simulados</span>}</p>
-          <p className="lr-dica">{previa?"O começo deste resumo é aberto. Para ler até o fim, destacar e anotar, entre na sua conta.":"Selecione qualquer trecho para destacar ou anotar. Tudo fica salvo neste navegador."}</p>
+          {previa&&<p className="lr-dica">O começo deste resumo é aberto. Para ler até o fim, destacar e anotar, entre na sua conta.</p>}
           <p className="lr-clinico">{AVISO_CLINICO}</p>
           {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
         </header>

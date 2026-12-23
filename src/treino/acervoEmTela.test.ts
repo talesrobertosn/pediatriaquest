@@ -4,11 +4,13 @@ import {afterEach,expect,test,vi} from "vitest";
 import catalogo from "../../public/provas/catalogo.json";
 import {Cadernos} from "../paginas/Treinar";
 import {Filtros} from "./Filtros";
+import {TemasVisitante} from "./temas/TemasVisitante";
 import {PaginaDesempenho} from "./desempenho/Pagina";
 import {Catalogo} from "../biblioteca/Estante";
 import {montar} from "../biblioteca/dados";
 import type {Questao} from "./tipos";
 
+vi.mock("../inicio/livros",()=>({livros:[{id:"neo",area:"Neonatologia",titulo:"Icterícia",minutos:5}]}));
 vi.mock("../componentes/Turma",()=>({useTurma:()=>({guia:"gigi"})}));
 vi.mock("../componentes/Passeio",()=>({Passeio:()=>null}));
 vi.mock("../rota",()=>({lerConsulta:()=>new URLSearchParams("edicao=tep-2019&n=todas&ordem=prova")}));
@@ -51,4 +53,14 @@ test.each(["visitante","aluno"])("%s não vê o total em cadernos, filtros, dese
     expect(texto).toMatch(/TEP 2019|Neonatologia/);
     expect(texto).not.toMatch(new RegExp(`\\b${total}\\b`));
   }
+});
+
+test("a prévia do visitante não inclui o sexto assunto nem a comparação pessoal",()=>{
+  const itens=questoes.slice(0,6).map((q,i)=>({
+    q:{...q,subtema:"Assunto "+i},devida:false,dominada:false,erros:0
+  }));
+  const html=renderToStaticMarkup(createElement(TemasVisitante,{itens,comecar:()=>{}}));
+  expect(html).toContain("Assunto 4");
+  expect(html).not.toContain("Assunto 5");
+  expect(html).not.toContain("Comece por aqui");
 });
