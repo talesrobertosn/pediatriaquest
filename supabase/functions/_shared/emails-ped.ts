@@ -36,7 +36,7 @@ function mensagem(e: EventoEmailPed) {
       return {
         assunto: renovou ? "Sua assinatura do Ped Questões foi renovada" : "Seu acesso ao Ped Questões está liberado",
         paragrafos: [
-          renovou ? "Obrigado por continuar estudando comigo!" : "Obrigado por escolher o Ped Questões para estudar Pediatria!",
+          renovou ? "Agradecemos por continuar estudando com a gente!" : "Agradecemos por escolher o Ped Questões para estudar Pediatria!",
           "O pagamento " + meio + " foi aprovado. Seu " + plano + " está ativo até " + dataCivil(e.fimEm) + ".",
           renovou ? "Se quiser rever o ritmo de estudo, abra seu cronograma." :
             "Para começar, experimente montar seu cronograma com a data da prova e o tempo que você tem para estudar.",
@@ -49,7 +49,7 @@ function mensagem(e: EventoEmailPed) {
         assunto: "Um lembrete sobre seu acesso ao Ped Questões",
         paragrafos: [
           "O período atual do seu " + plano + " termina em " + dataCivil(e.fimEm) + ".",
-          "Quis te avisar com antecedência para você poder organizar os próximos dias de estudo.",
+          "Queremos avisar você com antecedência para você poder organizar os próximos dias de estudo.",
         ],
       };
     case "cancelamento":
@@ -58,7 +58,7 @@ function mensagem(e: EventoEmailPed) {
         paragrafos: [
           "O cancelamento do seu " + plano + " foi confirmado." +
             (e.fimEm === undefined ? "" : " Seu acesso continua até " + dataCivil(e.fimEm) + "."),
-          "Obrigado pelo tempo que você passou estudando comigo. Se quiser voltar, a porta fica aberta.",
+          "Agradecemos pelo tempo que você passou estudando com a gente. Se quiser voltar, a porta fica aberta.",
         ],
       };
     case "reembolso":
@@ -66,7 +66,7 @@ function mensagem(e: EventoEmailPed) {
         assunto: "Reembolso confirmado no Ped Questões",
         paragrafos: [
           "O Mercado Pago confirmou o reembolso do pagamento do seu " + plano + ".",
-          "Obrigado por ter experimentado o Ped Questões.",
+          "Agradecemos por ter experimentado o Ped Questões.",
         ],
       };
     default:
@@ -83,7 +83,7 @@ function escapar(t: string) {
 export function emailPed(e: EventoEmailPed) {
   const { assunto, paragrafos, link } = mensagem(e);
   const partes = [saudacao(e.nome), ...paragrafos];
-  const assinatura = "Um abraço,\nTales, do Ped Questões";
+  const assinatura = "Um abraço,\nEquipe Ped Questoes";
   const texto = [...partes, ...(link ? [link] : []), assinatura].join("\n\n");
   const bloco = (conteudo: string) => '<p style="margin:0 0 14px">' + conteudo + '</p>';
   const corpo = [
