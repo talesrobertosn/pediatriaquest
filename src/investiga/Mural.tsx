@@ -1,8 +1,7 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import type { Doenca, Fonte, Hipotese, Motivo } from "../../nucleo/investiga";
-import { useTurma } from "../componentes/Turma";
-import { arte } from "./Cena";
-
+import { useState } from "react";
+import { ChevronRight } from "lucide-react";
+import type { investigar, Doenca, Fonte, Hipotese, Motivo } from "../../nucleo/investiga";
+import { Opcoes, type Resposta } from "./Pistas";
 type Rotulos = Record<string, string>;
 function Selo({ f }: { f: Fonte }) {
   const texto = [
@@ -43,7 +42,8 @@ function Razao({ m, nomes }: { m: Motivo; nomes: Rotulos }) {
     <p>
       <b>
         {nomes[m.id]} · {forcas[m.forca]}
-      </b>{" "}
+      </b>
+      <br />
       {m.porque}
       <Selo f={m.fonte} />
     </p>
@@ -66,21 +66,19 @@ function Pasta({ h, nomes, doencas }: { h: Hipotese; nomes: Rotulos; doencas: Do
     );
   return (
     <article className="iv-pasta">
-      <h2>
-        <img src={arte("pasta")} alt="" width={54} height={41} decoding="async" loading="lazy" /> {d.nome}
-      </h2>
-      <h3>O que somou</h3>
+      <h2>{d.nome}</h2>
+      <h3>A favor</h3>
       {h.somou.map((m) => (
         <Razao key={m.id} m={m} nomes={nomes} />
       ))}
-      <h3>O que falou contra</h3>
+      <h3>Contra</h3>
       {h.contra.length ? (
         h.contra.map((m) => <Razao key={m.id} m={m} nomes={nomes} />)
       ) : (
-        <p>Nenhuma pista contrária marcada.</p>
+        <p>Nenhum achado contrário marcado.</p>
       )}
       {notas(
-        "O que falta procurar",
+        "O que falta perguntar",
         h.faltam
           .filter((a) => !a.id.includes("ancestralidade"))
           .map((a) => ({ texto: nomes[a.id] + " · " + a.porque, fonte: a.fonte })),
@@ -110,7 +108,11 @@ function Pasta({ h, nomes, doencas }: { h: Hipotese; nomes: Rotulos; doencas: Do
         </>
       )}
       <div className="iv-linha">
-        {d.resumo && <a href={"#/resumos/" + encodeURIComponent(d.resumo)}>Ler no resumo {d.trechoResumo}</a>}
+        {d.resumo ? (
+          <a href={"#/resumos/" + encodeURIComponent(d.resumo)}>Ler no resumo {d.trechoResumo}</a>
+        ) : (
+          <a href="#/resumos">Todos os resumos</a>
+        )}
         {d.questoes?.length ? (
           <details>
             <summary>Treinar questões</summary>
@@ -121,7 +123,7 @@ function Pasta({ h, nomes, doencas }: { h: Hipotese; nomes: Rotulos; doencas: Do
             ))}
           </details>
         ) : (
-          <a href="#/treinar">Treinar questões</a>
+          <a href="#/treinar">Todas as questões</a>
         )}
         <a href="#/flashcards">Rever flashcards</a>
       </div>
@@ -129,9 +131,9 @@ function Pasta({ h, nomes, doencas }: { h: Hipotese; nomes: Rotulos; doencas: Do
   );
 }
 
-export type Abertura = { h: Hipotese; m?: Motivo };
+export type Abertura = { h: Hipotese };
 export function Dossie({
-  aberto,
+  aberto: { h: a },
   lista,
   nomes,
   doencas,
@@ -141,213 +143,165 @@ export function Dossie({
   nomes: Rotulos;
   doencas: Doenca[];
 }) {
-  const [outra, comparar] = useState("");
-  const [fio, mostrar] = useState(aberto.m);
-  const a = aberto.h,
-    b = lista.find((x) => x.doenca.id === outra);
-  const comuns = a.doenca.achados.filter(
-    (x) => !x.id.includes("ancestralidade") && b?.doenca.achados.some((y) => x.id === y.id),
+  const opcoes = lista.filter((h) => h.doenca.id !== a.doenca.id);
+  const [outra, comparar] = useState(
+    (lista[1]?.doenca.id === a.doenca.id ? lista[0] : lista[1])?.doenca.id ?? "",
   );
-  if (fio)
-    return (
-      <>
-        <h2>{a.doenca.nome}</h2>
-        <Razao m={fio} nomes={nomes} />
-        <button onClick={() => mostrar(undefined)}>Abrir dossiê</button>
-      </>
-    );
+  const b = opcoes.find((h) => h.doenca.id === outra);
+  const direta = a.doenca.naoConfundir.find((x) => x.doenca === outra);
+  const inversa = b?.doenca.naoConfundir.find((x) => x.doenca === a.doenca.id);
+  const diferenca = direta ?? inversa;
+  const comuns = a.doenca.achados.filter(
+    (x) =>
+      !x.id.includes("ancestralidade") && b?.doenca.achados.some((y) => x.id === y.id && x.peso === y.peso),
+  );
   return (
     <>
-      {lista.length > 1 && (
+      <h2>{a.doenca.nome}</h2>
+      {!!opcoes.length && (
         <label>
-          Comparar duas hipóteses
+          Comparar com
           <select value={outra} onChange={(e) => comparar(e.target.value)}>
-            <option value="">Escolha a segunda hipótese</option>
-            {lista
-              .filter((h) => h !== a)
-              .map((h) => (
-                <option key={h.doenca.id} value={h.doenca.id}>
-                  {h.doenca.nome}
-                </option>
-              ))}
+            <option value="">Sem comparação</option>
+            {opcoes.map((h) => (
+              <option key={h.doenca.id} value={h.doenca.id}>
+                {h.doenca.nome}
+              </option>
+            ))}
           </select>
         </label>
       )}
+      {b && (
+        <section className="iv-diferenca">
+          <h3>O que diferencia as hipóteses</h3>
+          {diferenca ? (
+            <p>
+              <b>{direta ? a.doenca.nome : b.doenca.nome}</b> · {diferenca.diferenca}
+              <Selo f={diferenca.fonte} />
+            </p>
+          ) : (
+            [a, b].map((h, i) => {
+              const outra = i ? a : b;
+              const distintos = [...h.somou, ...h.contra].filter(
+                (m) =>
+                  ![...outra.somou, ...outra.contra].some(
+                    (x) => x.id === m.id && x.pontos === m.pontos && x.forca === m.forca,
+                  ),
+              );
+              return (
+                <p key={h.doenca.id}>
+                  <b>{h.doenca.nome}</b> ·{" "}
+                  {distintos.map((m) => nomes[m.id] + " (" + forcas[m.forca] + ")").join(", ") ||
+                    "Sem contribuição distinta nos achados marcados."}
+                </p>
+              );
+            })
+          )}
+          {!!comuns.length && (
+            <details>
+              <summary>Achados em comum</summary>
+              {comuns.map((x) => nomes[x.id]).join(", ")}
+            </details>
+          )}
+        </section>
+      )}
       <div className={b ? "iv-dupla" : ""}>
         <Pasta h={a} nomes={nomes} doencas={doencas} />
-        {b && (
-          <>
-            <section>
-              <h3>Pistas em comum</h3>
-              {comuns.length ? comuns.map((x) => <p key={x.id}>{nomes[x.id]}</p>) : "Sem pistas em comum."}
-            </section>
-            <Pasta h={b} nomes={nomes} doencas={doencas} />
-          </>
-        )}
+        {b && <Pasta h={b} nomes={nomes} doencas={doencas} />}
       </div>
     </>
   );
 }
 
-type Fio = { caminho: Path2D; alvo: Abertura };
 export function Mural({
-  lista,
-  ids,
+  r,
   nomes,
   abrir,
-  remover,
-  final,
+  responder,
 }: {
-  lista: Hipotese[];
-  ids: string[];
+  r: ReturnType<typeof investigar>;
   nomes: Rotulos;
   abrir: (a: Abertura) => void;
-  remover?: (i: string) => void;
-  final: boolean;
+  responder?: (id: string, v: Resposta) => void;
 }) {
-  const tela = useRef<HTMLCanvasElement>(null),
-    fios = useRef<Fio[]>([]),
-    anteriores = useRef(new Map<string, number>());
-  const { pausa } = useTurma();
   const [todos, expandir] = useState(false);
-  const topo = todos ? lista : lista.slice(0, 5);
-  useLayoutEffect(() => {
-    const c = tela.current!,
-      ctx = c.getContext("2d")!,
-      painel = c.parentElement!;
-    const cartoes = Array.from(painel.querySelectorAll<HTMLElement>("[data-ficha]"));
-    const marcadores = Array.from(painel.querySelectorAll<HTMLElement>("[data-pista]"));
-    const posicoes = new Map<string, number>();
-    cartoes.forEach((el, i) => {
-      const id = el.dataset.ficha!,
-        antes = anteriores.current.get(id);
-      posicoes.set(id, el.offsetTop);
-      if (!pausa && antes !== el.offsetTop)
-        el.animate(
-          [
-            { transform: "translateY(" + ((antes ?? el.offsetTop + 24) - el.offsetTop) + "px)" },
-            { transform: "translateY(0)" },
-          ],
-          { duration: 430, delay: i * 20, easing: "ease-out" },
-        );
-    });
-    anteriores.current = posicoes;
-    let quadro = 0;
-    function desenhar() {
-      cancelAnimationFrame(quadro);
-      const altura = Math.min(12000, painel.offsetHeight);
-      c.width = painel.offsetWidth * 2;
-      c.height = altura * 2;
-      c.style.height = altura + "px";
-      ctx.scale(2, 2);
-      fios.current = [];
-      const tracos: (() => void)[] = [];
-      marcadores.forEach((p) => {
-        topo.forEach((h, j) => {
-          const m = [...h.somou, ...h.contra].find((a) => a.id === p.dataset.pista);
-          if (!m) return;
-          const cartao = cartoes[j],
-            linha = new Path2D();
-          const x = p.offsetLeft + p.offsetWidth,
-            y = p.offsetTop + p.offsetHeight / 2,
-            u = cartao.offsetLeft,
-            v = cartao.offsetTop + cartao.offsetHeight / 2;
-          linha.moveTo(x, y);
-          linha.bezierCurveTo(x + 30, y, u - 30, v, u, v);
-          tracos.push(() => {
-            ctx.lineWidth = 1 + Math.min(7, Math.abs(m.pontos));
-            ctx.strokeStyle =
-              m.pontos < 0 ? "#ffad95" : ["#ffdf69", "#76ffdf", "#ffb69d", "#d6c2ff", "#fff"][j % 5];
-            ctx.setLineDash(m.pontos < 0 ? [7, 9] : []);
-            ctx.stroke(linha);
-          });
-          fios.current.push({ caminho: linha, alvo: { h, m } });
-        });
-      });
-      // Revele uma faixa nova por quadro sem repintar as linhas que já apareceram.
-      const inicio = performance.now();
-      let anterior = 0;
-      const pintar = (agora: number) => {
-        const t = pausa ? 1 : Math.min(1, Math.max(0, (agora - inicio) / (final ? 540 : 320)));
-        const limite = t === 1 ? painel.offsetWidth : Math.round(painel.offsetWidth * (0.35 + t * 0.22));
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(anterior, 0, limite - anterior, altura);
-        ctx.clip();
-        tracos.forEach((traco) => traco());
-        ctx.restore();
-        anterior = limite;
-        if (t < 1 && tracos.length) quadro = requestAnimationFrame(pintar);
-      };
-      pintar(inicio);
-    }
-    const ro = new ResizeObserver(desenhar);
-    ro.observe(painel);
-    return () => {
-      ro.disconnect();
-      cancelAnimationFrame(quadro);
-    };
-  }, [lista, todos, pausa, final, ids]);
+  if (r.faltam)
+    return (
+      <div className="iv-vazio" role="status">
+        <strong>{3 - r.faltam} de 3 achados</strong>
+        <progress value={3 - r.faltam} max={3} />
+        <p>Marque pelo menos três achados como presentes ou ausentes para comparar hipóteses.</p>
+        <b>A favor e contra</b>
+        <p>Veja quais achados sustentam ou enfraquecem cada hipótese.</p>
+        <b>O que falta perguntar</b>
+        <p>As próximas perguntas ajudam a distinguir as hipóteses.</p>
+      </div>
+    );
   return (
     <>
-      <div className="iv-rede">
-        <canvas
-          ref={tela}
-          aria-hidden
-          onClick={(e) => {
-            const c = e.currentTarget,
-              ctx = c.getContext("2d")!,
-              r = c.getBoundingClientRect();
-            ctx.setLineDash([]);
-            for (const largura of [6, 44]) {
-              ctx.lineWidth = largura;
-              const fio = fios.current.find((f) =>
-                ctx.isPointInStroke(f.caminho, 2 * (e.clientX - r.left), 2 * (e.clientY - r.top)),
-              );
-              if (fio) {
-                abrir(fio.alvo);
-                return;
-              }
-            }
-          }}
-        />
-        <div>
-          {ids.map((id) => (
-            <button
-              data-pista={id}
-              key={id}
-              disabled={!remover}
-              aria-label={remover ? "Remover " + nomes[id] : undefined}
-              onClick={() => remover?.(id)}
-            >
-              {nomes[id]} {remover ? "×" : ""}
-            </button>
-          ))}
-        </div>
-        <div>
-          {topo.map((h) => (
-            <button data-ficha={h.doenca.id} key={h.doenca.id} onClick={() => abrir({ h })}>
-              {h.doenca.nome}
-              <small>{h.faixa}</small>
-            </button>
-          ))}
-        </div>
+      <div role="status" className="iv-status">
+        {r.hipoteses.length
+          ? r.hipoteses.length + " em ordem de compatibilidade"
+          : "Nenhuma hipótese combina. Revise os achados."}
       </div>
-      {lista.length > 5 && (
+      {!!r.alertas.length && (
+        <details className="iv-alerta">
+          <summary>Ver alertas ({r.alertas.length})</summary>
+          {r.alertas.map((h) => (
+            <button key={h.doenca.id} onClick={() => abrir({ h })}>
+              {h.doenca.nome}
+            </button>
+          ))}
+        </details>
+      )}
+      {(todos ? r.hipoteses : r.hipoteses.slice(0, 5)).map((h, i) => (
+        <article className="iv-ficha" key={h.doenca.id}>
+          <button data-ficha={h.doenca.id} onClick={() => abrir({ h })}>
+            <b>
+              {i + 1}. {h.doenca.nome}
+            </b>
+            <ChevronRight size={18} />
+          </button>
+          <div>
+            <b>A favor</b> · {h.somou.map((m) => nomes[m.id]).join(", ")}
+          </div>
+          <div>
+            <b>Contra</b> ·{" "}
+            {h.contra
+              .map((m) =>
+                ["negada", "semObrigatoria"].includes(m.forca)
+                  ? forcas[m.forca] + " " + nomes[m.id]
+                  : nomes[m.id],
+              )
+              .join(", ") || "Nenhum registrado"}
+          </div>
+          <div>
+            <b>O que falta perguntar</b> ·{" "}
+            {h.faltam
+              .filter((x) => !x.id.includes("ancestralidade"))
+              .slice(0, 2)
+              .map((x) => nomes[x.id])
+              .join(", ") || "Sem pendências"}
+          </div>
+        </article>
+      ))}
+      {r.hipoteses.length > 5 && (
         <button onClick={() => expandir(!todos)}>{todos ? "Recolher" : "Outras hipóteses"}</button>
       )}
+      {responder && !!r.perguntas.length && (
+        <details open>
+          <summary>Próximas perguntas</summary>
+          {r.perguntas.map((id) => (
+            <fieldset key={id}>
+              <legend>{nomes[id]}?</legend>
+              <Opcoes id={id} responder={responder} />
+            </fieldset>
+          ))}
+        </details>
+      )}
       <details>
-        <summary>Por que cada fio?</summary>
-        {topo.map((h) => (
-          <details key={h.doenca.id}>
-            <summary>{h.doenca.nome}</summary>
-            {[...h.somou, ...h.contra].map((m) => (
-              <button key={m.id} onClick={() => abrir({ h, m })}>
-                {nomes[m.id]} · {forcas[m.forca]}
-              </button>
-            ))}
-          </details>
-        ))}
+        <summary>Como ler as hipóteses</summary>O peso e a raridade dos achados e a idade influenciam a ordem.
+        A posição não representa uma probabilidade.
       </details>
     </>
   );

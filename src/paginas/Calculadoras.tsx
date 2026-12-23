@@ -10,7 +10,7 @@ export function Calculadoras(){
   return <div className="pagina calc-inicio">
     {DOSES_LIBERADAS && <><a className="botao" href="#/calculadoras/eletrolitos">Mesa de eletrólitos</a><a className="botao" href="#/calculadoras/doses">Doses pediátricas</a></>}
     <Nuvem/>
-    {__INVESTIGA_PED__ && <a className="botao" style={{marginBlock:20}} href="#/investiga"><CapaInvestiga/> Gigi Investiga</a>}
+    {__INVESTIGA_PED__ && <a className="botao" style={{marginBlock:20}} href="#/investiga"><CapaInvestiga/> Investiga</a>}
     <details className="calc-catalogo">
       <summary>Explorar por área e indicação</summary>
       {grupos.map(g=><section className="bloco" key={g}>
