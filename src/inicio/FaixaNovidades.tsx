@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { IconeMenu } from "../componentes/portal/IconeMenu";
 import { href } from "../componentes/portal/rotas";
 import { novidades, novo } from "./novidades";
 
@@ -21,7 +20,8 @@ export function FaixaNovidades() {
     </header>
     <div ref={faixa}>
       {novidades.map(n => <a key={n.titulo} href={href(n.destino)}>
-        <span><IconeMenu nome={n.imagem}/><small>{n.categoria}</small>{novo(n.data) && <b>Novo</b>}</span>
+        <span className="ini-capa"><img src={n.capa} alt="" decoding="async" loading="lazy" width="612" height="304"/></span>
+        <span><small>{n.categoria}</small>{novo(n.data) && <b>Novo</b>}</span>
         <strong>{n.titulo}</strong>
         {n.frase}
       </a>)}

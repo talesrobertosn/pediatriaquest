@@ -1,4 +1,12 @@
-import { investigacao, type IconeMenu } from "../componentes/portal/rotas";
+import vacinas from "../arte/novidades/vacinas.webp";
+import prova from "../arte/novidades/prova.webp";
+import dificeis from "../arte/novidades/dificeis.webp";
+import investiga from "../arte/novidades/investiga.webp";
+import calculadoras from "../arte/novidades/calculadoras.webp";
+import simulado from "../arte/novidades/simulado.webp";
+import resumos from "../arte/novidades/resumos.webp";
+import atlas from "../arte/novidades/atlas.webp";
+import { investigacao } from "../componentes/portal/rotas";
 import { diasEntre, hojeBR } from "../util/dia";
 
 type Novidade = {
@@ -6,20 +14,21 @@ type Novidade = {
   titulo: string;
   frase: string;
   destino: string;
-  imagem: IconeMenu;
+  capa: string;
   categoria: "Ferramenta" | "Provas" | "Resumo";
 };
 
-// Acrescente uma linha no início. As imagens vêm das folhas de guache do menu.
+// Acrescente uma linha no início.
 const catalogo: Novidade[] = [
-  {data:"2026-12-23", titulo:"Calendário de vacinação", frase:"Compare as fontes e monte uma caderneta.", destino:"/vacinas", imagem:"vacinas", categoria:"Ferramenta"},
-  {data:"2026-12-22", titulo:"Prova real", frase:"Veja o acerto e a distribuição por alternativa no TEP 2019.", destino:"/treinar?edicao=tep-2019&situacao=todas", imagem:"desempenho", categoria:"Provas"},
-  {data:"2026-12-22", titulo:"As que mais derrubaram", frase:"Treine com o filtro de menor acerto no TEP.", destino:"/treinar?real=dificil&situacao=todas", imagem:"cronograma", categoria:"Provas"},
-  {data:"2026-12-22", titulo:"Investiga", frase:"Explore os achados e compare hipóteses.", destino:"/investiga", imagem:"livro", categoria:"Ferramenta"},
-  {data:"2026-12-22", titulo:"Calculadoras", frase:"Conheça as ferramentas de cálculo em teste.", destino:"/calculadoras", imagem:"calculadoras", categoria:"Ferramenta"},
-  {data:"2026-12-22", titulo:"Simulado Nacional", frase:"Acompanhe a prova do mês e o ranking.", destino:"/simulado-nacional", imagem:"treinar", categoria:"Provas"},
-  {data:"2026-12-22", titulo:"Resumos", frase:"Experimente a nova leitura por assunto.", destino:"/resumos", imagem:"resumos", categoria:"Resumo"},
-  {data:"2026-12-22", titulo:"Atlas 3D", frase:"Explore a anatomia do adulto em três dimensões.", destino:"/atlas", imagem:"plantao", categoria:"Ferramenta"},
+  {data:"2026-12-23", titulo:"Todas as provas", frase:"Escolha a banca e o ano, com comentário questão a questão.", destino:"/provas", capa:prova, categoria:"Provas"},
+  {data:"2026-12-23", titulo:"Calendário de vacinação", frase:"Compare as fontes e monte uma caderneta.", destino:"/vacinas", capa:vacinas, categoria:"Ferramenta"},
+  {data:"2026-12-22", titulo:"Prova real", frase:"Veja o acerto e a distribuição por alternativa no TEP 2019.", destino:"/treinar?edicao=tep-2019&situacao=todas", capa:prova, categoria:"Provas"},
+  {data:"2026-12-22", titulo:"As que mais derrubaram", frase:"Treine com o filtro de menor acerto no TEP.", destino:"/treinar?real=dificil&situacao=todas", capa:dificeis, categoria:"Provas"},
+  {data:"2026-12-22", titulo:"Investiga", frase:"Explore os achados e compare hipóteses.", destino:"/investiga", capa:investiga, categoria:"Ferramenta"},
+  {data:"2026-12-22", titulo:"Calculadoras", frase:"Conheça as ferramentas de cálculo em teste.", destino:"/calculadoras", capa:calculadoras, categoria:"Ferramenta"},
+  {data:"2026-12-22", titulo:"Simulado Nacional", frase:"Acompanhe a prova do mês e o ranking.", destino:"/simulado-nacional", capa:simulado, categoria:"Provas"},
+  {data:"2026-12-22", titulo:"Resumos", frase:"Experimente a nova leitura por assunto.", destino:"/resumos", capa:resumos, categoria:"Resumo"},
+  {data:"2026-12-22", titulo:"Atlas 3D", frase:"Explore a anatomia do adulto em três dimensões.", destino:"/atlas", capa:atlas, categoria:"Ferramenta"},
 ];
 
 export const novidades = catalogo.filter(n => investigacao || n.destino !== "/investiga");
