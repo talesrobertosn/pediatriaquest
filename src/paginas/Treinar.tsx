@@ -7,7 +7,7 @@ const Backup=lazy(()=>import("../treino/Backup").then(m=>({default:m.Backup})));
 import {lazy,useEffect,useMemo,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {carregarBanco} from "../treino/Percentuais";
-import {acervo,indicadores} from "../treino/acervo";
+import {acervo,acervoTep,soTep,indicadores} from "../treino/acervo";
 import {usarAcesso} from "../treino/niveis";
 import {Exemplo} from "../componentes/Exemplo";
 import {PortaoConta} from "../componentes/ConviteConta";
@@ -95,7 +95,10 @@ export function Treinar({rota}:{rota:string[]}) {
   const visitante=usarAcesso("painel")==="fechado", soLer=usarAcesso("responder")==="fechado";
   const [portao,abrirPortao]=useState(false);
   const [pagina,id,numero] = rota;
-  const carregar=pagina==="temas"||pagina==="desempenho"?indicadores:acervo;
+  const sessoes = useMemo(()=>rodadas(),[chaveSessoes]);
+  const leve=pagina==="questao"&&id?soTep([id]):
+    pagina==="sessao"?soTep(sessoes.find(r=>r.chave===id)?.ids??[]):false;
+  const carregar=pagina==="temas"||pagina==="desempenho"?indicadores:leve?acervoTep:acervo;
   const [questoes,listar] = useState<Questao[]>([]);
   const [dados,atualizar] = useState(lerDados);
   const [erro,falhar] = useState(false);
@@ -120,7 +123,6 @@ export function Treinar({rota}:{rota:string[]}) {
   },[pagina,id]);
   const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
   const vigente=vigiarConta();
-  const sessoes = useMemo(()=>rodadas(),[chaveSessoes]);
   const hoje = usarDiaAtual();
   const diaria = useMemo(()=>escolherQuestaoDoDia(questoes,hoje),[questoes,hoje]);
   const atual = useMemo(():Rodada|undefined=>{

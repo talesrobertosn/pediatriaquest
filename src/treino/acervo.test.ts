@@ -87,3 +87,37 @@ test("o índice de temas tem versão própria e só força nova leitura em caso 
   expect(rede.mock.calls.map(([url,op])=>[url,op?.cache])).toEqual(
     ["force-cache","reload"].map(cache=>["/provas/indicadores.json?v=12345678901234567890",cache]));
 });
+
+test("somente sessões inteiras do TEP ou simulados usam o banco menor",async()=>{
+  const {soTep}=await import("./acervo");
+  expect(soTep(["tep-2019:10","discursiva-2019:1","ped-simulado-asma:2"])).toBe(true);
+  expect(soTep(["tep-2019:10","ufsc-2015:75"])).toBe(false);
+  expect(soTep([])).toBe(false);
+});
+
+test("o banco leve não substitui o completo e reutiliza o completo se já disponível",async()=>{
+  vi.stubGlobal("__VERSAO_TEP__","abc");
+  rede.mockResolvedValueOnce(Response.json(banco)).mockResolvedValueOnce(Response.json(banco));
+  const {acervoTep,acervo}=await import("./acervo");
+  await Promise.all([acervoTep(),acervoTep()]);
+  await acervo();
+  await acervoTep();
+  expect(rede.mock.calls.map(c=>c[0])).toEqual(["/treino-tep-abc.json","/treino.json?v=abc123"]);
+});
+
+test("sem rede abre diretamente o arquivo do pacote offline",async()=>{
+  vi.stubGlobal("__VERSAO_TEP__","abc");
+  vi.stubGlobal("navigator",{onLine:false});
+  rede.mockResolvedValueOnce(Response.json(banco));
+  const {acervoTep}=await import("./acervo");
+  await acervoTep();
+  expect(rede.mock.calls.map(c=>c[0])).toEqual(["/treino.json?v=abc123"]);
+});
+
+test("sem arquivo leve volta ao pacote completo",async()=>{
+  vi.stubGlobal("__VERSAO_TEP__","abc");
+  rede.mockResolvedValueOnce(new Response(null,{status:404})).mockResolvedValueOnce(Response.json(banco));
+  const {acervoTep}=await import("./acervo");
+  expect((await acervoTep())[0].id).toBe("tep-2019:1");
+  expect(rede.mock.calls[1][0]).toContain("treino.json");
+});
