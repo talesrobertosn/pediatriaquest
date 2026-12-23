@@ -438,6 +438,11 @@
 .cg-passos-form button:disabled { opacity: .5; cursor: default; }
 @media (max-width: 30rem) { .cg-passos-form button { flex-direction: column; gap: 4px; font-size: 12px; } }
 .cg-form__titulo { font-size: clamp(24px, 4vw, 30px); outline: none; }
+.cg-form__titulo b { display:inline-grid; place-items:center; width:1.8em; height:1.8em; border-radius:50%; font:700 16px var(--fonte-texto); color:var(--cg-acao-texto); background:var(--cg-acao-veu); vertical-align:middle; }
+.cg-form__titulo small { display:block; margin-top:6px; font:400 14px/1.4 var(--fonte-texto); color:var(--cg-texto-2); }
+.cg-pessoal .cg-ajuste { flex-wrap:wrap; gap:8px; padding-block:12px; }
+.cg-pessoal select, .cg-pessoal .cg-pilula--tema { max-width:100%; white-space:normal; text-transform:none; }
+.cg-marco input { min-width:0; max-width:100%; min-height:44px; padding:0 8px; border:1px solid var(--cg-traco-forte); border-radius:10px; background:var(--cg-papel); color:var(--cg-texto); font:inherit; }
 .cg-form__campos { display: grid; gap: 10px; }
 .cg-form__sub { margin-top: 6px !important; font-family: var(--fonte-texto); font-size: 15px; font-weight: 800; }
 .cg-campo { display: grid; gap: 6px; max-width: 22rem; font-weight: 700; }

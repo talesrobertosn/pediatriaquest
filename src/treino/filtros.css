@@ -138,7 +138,7 @@
 .tn .seletor__so-marcados[aria-pressed="true"] { background: var(--v); color: var(--s1); }
 .seletor__achado { padding: 0 1px; border-radius: 2px; background: color-mix(in srgb, var(--ped-sol) 55%, transparent); color: inherit; box-shadow: inset 0 -2px 0 var(--ped-sol); }
 /* A árvore já vem aberta. Altura generosa com rolagem própria: as seções de baixo continuam ao alcance. */
-.seletor__grade { display: flex; flex-direction: column; gap: 10px; max-height: min(46rem, 82vh); overflow-y: auto; overscroll-behavior: auto; padding: 10px; border: var(--fio); border-radius: var(--rc); background: var(--s3); scrollbar-width: thin; }
+.seletor__grade { display: flex; flex-direction: column; gap: 10px; overscroll-behavior: auto; padding: 10px; border: var(--fio); border-radius: var(--rc); background: var(--s3); scrollbar-width: thin; }
 .seletor__rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 
 .tema-cartao { display: grid; flex: none; overflow: hidden; border: var(--fio); border-left: 5px solid var(--cor); border-radius: var(--rc); background: var(--s1); transition: border-color .12s ease, background-color .12s ease; }
@@ -319,7 +319,7 @@
   .seletor__filtro { grid-template-columns: minmax(0, 1fr); }
   .seletor__so-marcados { justify-self: start; }
   .subtemas-lista { columns: 1; padding: 8px 8px 2px !important; }
-  .seletor__grade { max-height: 72vh; padding: 8px; }
+  .seletor__grade { padding: 8px; }
   .tema-cartao__principal { grid-template-columns: auto minmax(0, 1fr); }
   .tema-cartao__estado { grid-column: 2; }
   .tn-montagem { gap: 12px; }

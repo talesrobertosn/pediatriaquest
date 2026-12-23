@@ -9,7 +9,7 @@ test.each(["semana","mes"] as const)("impressão da semana na virada do ano, vis
   const plano=normalizar({dataProva:"2027-02-01",folgas:[0]});
   const p=roteiro([],{historico:[],favoritas:[],notas:{}},plano,Date.parse("2027-01-01T12:00:00Z"));
   const html=renderToStaticMarkup(createElement(Calendario,{
-    p,plano,feitos:new Map(),inicio:"2026-12-01",porId:new Map(),resumos:[],lidos:[],
+    p,plano,marcas:{},opcoes:p.opcoes,feitos:new Map(),inicio:"2026-12-01",porId:new Map(),resumos:[],lidos:[],
     vistaSalva,aoMudarVista:()=>{},botaoHoje:null,
   }));
   const papel=html.split('class="cg-papel">')[1].split("</ol>")[0];

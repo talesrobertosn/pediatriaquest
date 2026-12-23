@@ -2,7 +2,7 @@ import {useState} from "react";
 import {diaDaSemana,diasEntre,somarDias} from "../../util/dia";
 import type {DiaFeito,Roteiro} from "../plano/painel";
 import type {Plano} from "../ritmo";
-import {SEM3,curta,minutosDe,tempo,tinta,corDoTema} from "./apoio";
+import {SEM3,curta,minutosDe,porQuestao,tempo,tinta,corDoTema} from "./apoio";
 
 type Feitos=Map<string,DiaFeito>;
 const ultimos14=(hoje:string)=>Array.from({length:14},(_,k)=>somarDias(hoje,k-13));
@@ -89,7 +89,7 @@ export function GraficoAcerto({feitos,hoje,media}:{feitos:Feitos;hoje:string;med
 }
 
 /** Os números dos últimos 7 dias comparados com os 7 anteriores, em quadros pequenos. */
-export function Resumo14({feitos,plano,hoje}:{feitos:Feitos;plano:Plano;hoje:string}){
+export function Resumo14({feitos,plano,hoje,minutos}:{feitos:Feitos;plano:Plano;hoje:string;minutos:number}){
   const de=(ini:number,fim:number)=>{
     let n=0,c=0,v=0,dias=0,estudo=0;
     for(let k=ini;k<fim;k++){
@@ -107,7 +107,7 @@ export function Resumo14({feitos,plano,hoje}:{feitos:Feitos;plano:Plano;hoje:str
       <div><dt>Questões</dt><dd><b>{s1.n}</b><small>antes: {s2.n}{seta(s1.n,s2.n)}</small></dd></div>
       <div><dt>Acerto</dt><dd><b>{s1.pct!==null?s1.pct+"%":"—"}</b><small>antes: {s2.pct!==null?s2.pct+"%":"—"}{seta(s1.pct,s2.pct)}{s1.pct!==null&&s2.pct!==null&&s1.pct!==s2.pct?" pts":""}</small></dd></div>
       <div><dt>Dias estudados</dt><dd><b>{s1.dias}</b><small>de {s1.estudo} dias de estudo</small></dd></div>
-      <div><dt>Tempo estimado</dt><dd><b>{s1.n?tempo(minutosDe(s1.n)):"0 min"}</b><small>1 min e 30 s por questão</small></dd></div>
+      <div><dt>Tempo estimado</dt><dd><b>{s1.n?tempo(minutosDe(s1.n,minutos)):"0 min"}</b><small>{porQuestao(minutos)} por questão{minutos===1.5?"":", o seu tempo médio"}</small></dd></div>
       <div><dt>Erros na semana</dt><dd><b>{s1.erros}</b><small>voltam em "Refaça o que errou"</small></dd></div>
       <div><dt>Por dia estudado</dt><dd><b>{s1.dias?Math.round(s1.n/s1.dias):0}</b><small>questões em média</small></dd></div>
     </dl>
@@ -123,7 +123,8 @@ export function FaltaPorTema({p}:{p:Roteiro}){
   return <>
     <div className="cg-pilhada" role="img" aria-label={"Parte de cada tema nas questões novas agendadas"}>{lista.map(a=><i key={a.nome} style={{flexGrow:a.n,background:corDoTema(a.nome)}} title={`${a.nome}: ${Math.round(100*a.n/total)}%`}/>)}</div>
     <ul className="cg-falta">{lista.map(a=><li key={a.nome} style={tinta(a.nome)}>
-      <strong>{a.nome}</strong><span className="cg-trilho cg-trilho--area" aria-hidden="true"><i style={{width:`${a.n/maior*100}%`}}/></span><b>{Math.round(100*a.n/total)}%</b>
+      <strong>{a.nome}</strong><span className="cg-trilho cg-trilho--area" aria-hidden="true"><i style={{width:`${a.n/maior*100}%`}}/></span><b>{a.n}</b>
+      <small>{Math.round(100*a.n/total)}% · {tempo(minutosDe(a.n,p.minutosQuestao))}</small>
     </li>)}</ul>
   </>;
 }
