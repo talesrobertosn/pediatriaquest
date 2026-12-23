@@ -30,6 +30,7 @@ export function conferirModelo(nome, assunto, html, texto) {
   assert.equal(links[1][2], url, "endereço visível");
   assert.match(links[0][0], /display:inline-block/);
   for (const corpo of [html,texto]) {
+    assert.equal(corpo.split("Equipe Ped Questoes").length, 2, "assinatura da equipe");
     const esperadas = ["{{ .Email }}",url];
     if (codigo) esperadas.push("{{ .Token }}");
     assert.deepEqual([...new Set(corpo.match(/{{.*?}}/g))].sort(), esperadas.sort(), "variáveis");

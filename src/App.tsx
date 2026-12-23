@@ -88,7 +88,7 @@ export const App = () => {
       {["calculadoras","emergencia"].includes(rota[0]) && <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>}
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","admin","animacoes","simulado-nacional","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","admin","animacoes","simulado-nacional","planos","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {!rota[0] && <PedirNome/>}
         <div className="folha" key={rota.join("/")}>
           <RecuperarPagina>

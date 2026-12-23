@@ -30,7 +30,7 @@ export function Cabeca({id,titulo,texto,children,centro}:{id:string;titulo:strin
 const lombadas=["Neonatologia","Infectologia","Respiratório","Crescimento e nutrição","Imunizações","Emergência",
   "Adolescência","Cardio","Gastro","Neuro","Hemato-onco","Endócrino","Nefro"];
 /** A estante de resumos: cada lombada é um resumo publicado, na cor da área. */
-export function Estante(){
+export function Estante({semNumeros=false}:{semNumeros?:boolean}){
   const {alvo,perto}=usarProximidade();
   const [resumos,definir]=useState<ResumoBiblioteca[]|null>(null);
   const [falhou,falhar]=useState(false);
@@ -47,7 +47,7 @@ export function Estante(){
     <div className="ini-estante__texto">
       <p className="ini-selo"><BookOpen size={15} aria-hidden="true"/> Biblioteca de resumos</p>
       <h3 id="ini-estante-titulo"><a href="#/resumos">Resumos do TEP, área por área.</a></h3>
-      <p>{resumos?<><b>{resumos.length} resumos</b> em {areas.length} áreas{feitos>0?<>, {feitos} {feitos===1?"lido":"lidos"}</>:null}. </>:null}
+      <p>{resumos&&!semNumeros?<><b>{resumos.length} resumos</b> em {areas.length} áreas{feitos>0?<>, {feitos} {feitos===1?"lido":"lidos"}</>:null}. </>:null}
         Material de estudo para o TEP. Não use para orientar atendimento.</p>
       {sugestao&&<a className="ini-ficha" href={"#/resumos/"+encodeURIComponent(sugestao.id)}>
         <span className="ini-ficha__selo">{lendo?<><Clock3 size={14} aria-hidden="true"/> Continue de onde parou</>:<><Star size={14} aria-hidden="true"/> Um resumo para começar</>}</span>
