@@ -22,7 +22,7 @@ export function Demonstracao({nome}:{nome:string}){
   const [antes,pista,depois]=exemplo.enunciado;
   return <section className="vd-secao vd-demo" id="experimentar" tabIndex={-1} aria-labelledby="vd-demo">
     <header className="vd-cabeca" data-revelar><p className="vd-sobre">O valor está no comentário</p>
-      <h2 id="vd-demo">Ficou entre duas alternativas? <em>É aí que o comentário faz diferença.</em></h2>
+      <h2 id="vd-demo">Ficou entre duas alternativas? <em>É aí que o comentário faz diferença.</em></h2>
       <p>Saber que errou é pouco. O comentário mostra o que decidia a questão e por que a sua alternativa parecia certa. {nome?nome+", responda":"Responda"} esta e veja.</p></header>
     <div className="vd-demo__quadro" data-revelar data-respondida={!!marcada}>
       <div className="vd-demo__questao">
