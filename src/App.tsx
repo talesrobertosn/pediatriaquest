@@ -1,6 +1,7 @@
 import { Aplicativo } from "./componentes/Aplicativo";
 import {atualizarPagina} from "./sitePublico";
 import { lazy, Suspense, useEffect } from "react";
+const Exantemas=lazy(()=>import("./exantemas/Pagina"));
 const Investiga=lazy(()=>import("./investiga/Pagina"));
 const AvisoSite=lazy(()=>import("./admin/AvisoSite"));
 const Nacional=lazy(()=>import("./treino/nacional/Nacional"));
@@ -44,6 +45,7 @@ const MinhaConta=lazy(()=>import("./treino/MinhaConta"));
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
+  if(primeiro==="exantemas")return <AguardaConta><Exantemas id={segundo}/></AguardaConta>;
   if(primeiro==="investiga")return <AguardaConta><Investiga/></AguardaConta>;
   if(primeiro==="simulado-nacional")return <AguardaConta><Suspense fallback={<p role="status">Abrindo o simulado…</p>}><Nacional edicao={segundo??lerConsulta().get("edicao")}/></Suspense></AguardaConta>;
   if(primeiro==="admin")return <Suspense fallback={<p role="status">Verificando acesso…</p>}><Admin/></Suspense>;
@@ -82,11 +84,11 @@ export const App = () => {
       {["calculadoras","emergencia"].includes(rota[0]) && <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>}
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["admin","sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["investiga","admin","animacoes","simulado-nacional","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","admin","animacoes","simulado-nacional","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {(!rota[0] || rota[0]==="minha-pagina") && <PedirNome/>}
         <div className="folha" key={rota.join("/")}><Suspense fallback={<p role="status">Abrindo página…</p>}>{pagina(rota)}</Suspense></div>
       </main>
-      {rota[0]!=="investiga" && rota[0]!=="admin" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
+      {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="admin" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />
       <BarraCelular atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
     </>

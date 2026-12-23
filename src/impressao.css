@@ -3,7 +3,7 @@
 
 @media print {
   @page estudo { margin: 16mm; }
-  :root:has(.lr, #ce-titulo, .cg-papel, .dpg) {
+  :root:has(.lr, #ce-titulo, .cg-papel, .dpg, .ex-leitura) {
     page: estudo;
     color-scheme: light;
     --ped-fundo: white;
@@ -17,7 +17,7 @@
     --ped-erro: #822;
     overflow: visible !important;
   }
-  body:has(.lr, #ce-titulo, .cg-papel, .dpg) {
+  body:has(.lr, #ce-titulo, .cg-papel, .dpg, .ex-leitura) {
     background: white;
     color: #111;
     font-size: 11pt;
@@ -25,9 +25,9 @@
     padding: 0;
   }
   body:has(.lr) > :not(.lr),
-  #raiz:has(#ce-titulo, .cg-papel, .dpg) > :not(main),
-  main:has(#ce-titulo, .cg-papel, .dpg) > :not(.folha) { display: none !important; }
-  :is(main, .folha):has(#ce-titulo, .cg-papel, .dpg), .lr, .lr-rolagem, .lr-pagina {
+  #raiz:has(#ce-titulo, .cg-papel, .dpg, .ex-leitura) > :not(main),
+  main:has(#ce-titulo, .cg-papel, .dpg, .ex-leitura) > :not(.folha) { display: none !important; }
+  :is(main, .folha):has(#ce-titulo, .cg-papel, .dpg, .ex-leitura), .lr, .lr-rolagem, .lr-pagina {
     position: static !important;
     display: block !important;
     width: auto !important;

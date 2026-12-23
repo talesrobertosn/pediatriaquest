@@ -294,6 +294,7 @@ function Painel({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
           </>
         )}
       </div>
+      <a className="botao" href="#/exantemas">Manual de exantemas</a>
       <p className="iv-aviso">{aviso}</p>
       {modal && (
         <Janela fechar={() => abrir(null)}>

@@ -460,6 +460,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
           <p className="lr-trilha"><a href="#/resumos">Biblioteca</a><ChevronRight size={13}/><span>{livro.area}</span></p>
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>
           <h1>{livro.titulo}</h1>
+          {livro.id==="doencas-exantematicas" && <a className="botao" href="#/exantemas">Manual de exantemas</a>}
           <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>Com questões de prova</span>}{simulados.length>0&&<span>Ped Simulados</span>}</p>
           {previa&&<p className="lr-dica">O começo deste resumo é aberto. Para ler até o fim, destacar e anotar, entre na sua conta.</p>}
           {estudo.falha&&<p role="alert">Não foi possível abrir as questões. <button type="button" onClick={estudo.tentar}>Tentar de novo</button></p>}

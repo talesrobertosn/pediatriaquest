@@ -16,6 +16,7 @@ export const secoes: Secao[] = [
   { id: "treinar", nome: "Treinar", grupo: "Estudar", resumo: "Questões do TEP por edição e provas de residência.", pronto: true },
   { id: "simulado-nacional", nome: "Simulado Nacional", grupo: "Estudar", resumo: "Prova com tempo marcado e comparação com a turma do TEP.", pronto: true },
   { id: "resumos", nome: "Resumos", grupo: "Estudar", resumo: "Biblioteca do TEP por área.", pronto: true },
+  { id: "exantemas", nome: "Manual de exantemas", grupo: "Estudar", resumo: "Monte o quadro e compare doenças.", pronto: true },
   { id: "vacinas", nome: "Vacinas", grupo: "Estudar", resumo: "Calendário vacinal por idade.", pronto: true },
   { id: "cronograma", nome: "Cronograma", grupo: "Acompanhar", resumo: "Metas diárias, folgas e revisões da semana.", pronto: true },
   { id: "desempenho", nome: "Desempenho", grupo: "Acompanhar", resumo: "Seus acertos por área e sua evolução.", pronto: true },

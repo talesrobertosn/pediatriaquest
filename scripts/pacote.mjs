@@ -15,7 +15,10 @@ for(const livro of ler("biblioteca-tep.json").flatMap(l=>l.aprofundamento?[l,l.a
   for(const m of livro.texto.matchAll(/^!figura\s+\S+\s+imagem=(\S+)/gm))
     if(caminhoFigura(m[1])) figuras.add("figuras/"+m[1]);
 const investigacao=["achados","doencas","casos"].map(nome=>"investiga/"+nome+".json");
+for(const d of ler("exantemas/doencas.json"))
+  for(const f of d.figuras??[]) if(caminhoFigura(f.arquivo)) figuras.add("figuras/"+f.arquivo);
 const nomes=[
+  "exantemas/achados.json","exantemas/doencas.json","exantemas/casos.json",
   ...(investigacao.every(nome=>existsSync("dist/"+nome))?investigacao:[]),
   "index.html","vacinas/calendario.json","treino.json","provas/catalogo.json","provas/temas.json",
   "provas/indicadores.json","provas/acertos.json",
