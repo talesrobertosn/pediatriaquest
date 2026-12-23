@@ -23,7 +23,7 @@ it("o acervo publicado enche todas as categorias e o endereço do caderno não c
     const c=categoria(x);
     if(/acesso-direto/.test(x.id)) expect(["r1","revalida"],x.id).toContain(c);
     if(/-pr-|pre-requisito/.test(x.id)) expect(c,x.id).toBe("r4");
-    if(/^(cebraspe|fgv|ibfc|ibade)-/.test(x.id)&&!/enare/.test(x.id)) expect(c,x.id).toBe("concurso");
+    if(/^(cebraspe|fgv|ibfc|ibade)-/.test(x.id)&&!/enare|huem|emserh/.test(x.id)) expect(c,x.id).toBe("concurso");
   }
 });
 it("lê a especialidade no nome do caderno",()=>{

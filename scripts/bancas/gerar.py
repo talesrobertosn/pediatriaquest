@@ -282,7 +282,7 @@ def publicadas(pid):
     r = subprocess.run(["git", "show", f"origin/main:public/provas/{pid}.json"], capture_output=True)
     return {q["numero"] for q in json.loads(r.stdout)} if r.returncode == 0 else set()
 antigas = {p["id"]: publicadas(p["id"]) for p in externas}
-chave = lambda q: norma((q["enunciado"] or "") + "".join(q["alternativas"][k] or "" for k in sorted(q["alternativas"])))
+chave = lambda q: norma(limpo(q["enunciado"] or "") + "".join(limpo(q["alternativas"][k] or "") for k in sorted(q["alternativas"])))  # já com as letras que a leitura perdeu
 for p in externas:
     for velha in (SAIDA / "figuras").glob(p["id"] + "-*.png"): velha.unlink()
 if SO:

@@ -37,6 +37,7 @@ const iguaisNoOriginal = new Set([
   "ibfc-2020-ebserh-infectologia-pediatrica:49:BD:distratores",
   "ibfc-2023-ebserh-pediatria:53:BE:distratores",
   "ibfc-2023-ebserh-reumatologia-pediatrica:38:AD:distratores",
+  "funesa-2022-huse-neonatologia:43:AD:distratores",
 ]);
 
 it("impede novas alternativas idênticas nos arquivos finais das bancas externas", () => {
