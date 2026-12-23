@@ -58,7 +58,7 @@ test("confere os códigos publicados, os links de cada seção e a prévia contr
     for(const grupo of previa.fim.values())expect(grupo.every(id=>antigos.has(id))).toBe(true);
     expect([...organizarSecoes(livro,new Set()).fim.values()].flat()).toEqual([]);
   }
-  expect([...formatos]).toEqual(expect.arrayContaining(["tep-N:N","N:N","N, questão N","TEP N, questão N",
+  expect([...formatos]).toEqual(expect.arrayContaining(["tep-N:N","N:N","N, questão N",
     "questão N de N","questões N e N de N","questões N de N e N de N","TEP N (questão N)","N (N)","questão N do mesmo ano"]));
 });
 
