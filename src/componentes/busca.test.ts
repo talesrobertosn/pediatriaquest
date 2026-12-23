@@ -65,3 +65,13 @@ test("cada página R4 abre o mesmo recorte e conta os mesmos itens do catálogo"
   expect(por.get("residencia-r4-pediatria/endocrinologia/")?.html).toContain("programa=endocrinologia");
   expect(por.has("residencia-r4-pediatria/pediatria-geral/")).toBe(true);
 });
+test("cada especialidade de R4 tem o texto próprio, com as afirmações ainda válidas para o acervo",()=>{
+  const vistos=new Set<string>();
+  for(const id of listaProgramas.filter(id=>id!=="geral")){
+    const p=paginas.find(p=>p.caminho.startsWith("residencia-r4-pediatria/")&&p.html.includes(`programa=${id}"`))!;
+    expect(p.html,id).toContain("<h2>Como cobram</h2>");
+    vistos.add(p.html.split("<h2>Como cobram</h2>")[1].slice(0,120));
+    expect(p.html,id).not.toMatch(/undefined|NaN|—/);
+  }
+  expect(vistos.size).toBe(16);
+});
