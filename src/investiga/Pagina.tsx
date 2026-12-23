@@ -11,7 +11,7 @@ import "./investiga.css";
 
 type Banco = { grupos: Grupo[]; doencas: Doenca[]; casos: Caso[] };
 const aviso =
-  "Ferramenta de estudo. Não substitui avaliação médica. Conteúdo ainda não revisado pela pediatra.";
+  "Ferramenta de estudo. Não substitui avaliação médica.";
 export default function Pagina() {
   const [banco, carregar] = useState<Banco | null>(),
     visitante = usarSituacao() !== "ativa";
