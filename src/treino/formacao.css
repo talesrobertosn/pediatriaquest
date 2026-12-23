@@ -1,0 +1,25 @@
+.ped-formacao {
+  display:grid;
+  gap:10px;
+  min-width:0;
+  margin:10px 0;
+  border:1px solid var(--ped-traco);
+  border-radius:14px;
+  padding:12px;
+}
+.ped-formacao legend {font-weight:700;padding-inline:4px}
+.ped-formacao label {display:grid;gap:6px;min-width:0}
+.ped-formacao :is(select,input) {
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  border:1px solid var(--ped-traco);
+  border-radius:12px;
+  background:var(--ped-fundo);
+  color:var(--ped-texto);
+  font:inherit;
+  font-size:1rem;
+  padding:8px;
+  box-sizing:border-box;
+}
+.ped-formacao :focus-visible {outline:3px solid var(--ped-marca-forte);outline-offset:2px}
