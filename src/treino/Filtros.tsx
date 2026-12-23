@@ -1,3 +1,4 @@
+import {ehPrograma,programas,programasDe,listaProgramas,catalogoR4} from "./programasR4";
 import {categoria,categorias,listaCategorias} from "./categorias";
 import {estimada,origemChave,resumoChaves} from "./chaves";
 import {carregarBanco} from "./Percentuais";
@@ -27,12 +28,13 @@ import "./filtros.css";
 type Tipo=Recorte["tipo"]; type Estado=Recorte["estado"];
 const chaves=<T extends object>(obj:T)=>Object.keys(obj) as (keyof T)[];
 const alternar=(lista:string[],id:string)=>lista.includes(id)?lista.filter(x=>x!==id):[...lista,id];
+const dobrar=(t:string)=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const qtd=(n:number)=>n.toLocaleString("pt-BR");
 const questoesDe=(n:number)=>n===1?"questão":"questões";
 
 const PADRAO:Recorte={...padrao,chave:true};
 const padraoDoTipo=(tipo:Tipo):Recorte=>({...padrao,tipo,chave:tipo==="objetiva"});
-const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.real||"",r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0,r.categoria||""]);
+const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.real||"",r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0,r.categoria||"",r.programa||""]);
 const mesmo=(a:Recorte,b:Recorte)=>chaveDoRecorte(a)===chaveDoRecorte(b);
 /** Situações que são da pessoa. "Todas" e "Não respondidas" sozinhas mostrariam o tamanho do banco. */
 const pessoal=(e:Estado)=>e!=="todas"&&e!=="novas"&&e!=="turmaErra";
@@ -47,13 +49,14 @@ function lerRascunho():Recorte{
 }
 
 const DESCRICAO_TIPO:Record<Tipo,string>={
+  todas:"TEP, residências, concursos, títulos e simulados na mesma sessão",
   simulado:"Questões autorais do Ped Questões, baseadas no que já caiu",
   objetiva:"Múltipla escolha do Título de Especialista em Pediatria",
   discursiva:"Casos de resposta livre, sem correção automática",
   externa:"Todas as residências, os concursos e o título juntos"
 };
-const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Residências e concursos",simulado:"Ped Simulados"};
-const nomeCurto=(r:Recorte)=>r.categoria?categorias[r.categoria].curto:TIPO_CURTO[r.tipo];
+const TIPO_CURTO:Record<Tipo,string>={todas:"Todas as provas",objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Residências e concursos",simulado:"Ped Simulados"};
+const nomeCurto=(r:Recorte)=>r.programa?programas[r.programa]:r.categoria?categorias[r.categoria].curto:TIPO_CURTO[r.tipo];
 const SITUACOES_LIVRES:Estado[]=["todas","novas","favoritas","notas"];
 /** O que cada situação seleciona, dito por extenso. */
 const DESCRICAO_SITUACAO:Record<Estado,string>={
@@ -92,7 +95,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const nome=usarNome();
   const {prefs,alternar:alternarPreferencia}=usarPreferenciasSessao();
   function doEndereco():Recorte|null{
-    const pedido=daConsulta(lerConsulta(),tipo=>arvoreAssuntos(base.filter(l=>l.q.prova.tipo===tipo)));
+    const pedido=daConsulta(lerConsulta(),tipo=>arvoreAssuntos(base.filter(l=>doTipo(l.q,{tipo}))));
     return pedido&&semInexistentes(base,pedido);
   }
   const [f,definir]=useState<Recorte>(()=>{
@@ -137,7 +140,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   // Questão não respondida não tem dificuldade: nesse caso as pílulas contam (e escolhem) entre todas as respondidas.
   const porDificuldade=useMemo(()=>adiado.estado==="novas"?contar(base,{...adiado,estado:"todas"}).porDificuldade:contagem.porDificuldade,[base,adiado,contagem]);
 
-  const grupo=useMemo(()=>base.filter(l=>doTipo(l.q,f)),[base,f.tipo,f.simulados,f.categoria]); // eslint-disable-line react-hooks/exhaustive-deps
+  const grupo=useMemo(()=>base.filter(l=>doTipo(l.q,f)),[base,f.tipo,f.simulados,f.categoria,f.programa]); // eslint-disable-line react-hooks/exhaustive-deps
   const arvore=useMemo(()=>arvoreAssuntos(grupo),[grupo]);
   const temTurma=grupo.some(l=>l.turmaErra);
   useEffect(()=>{
@@ -155,18 +158,35 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     return ()=>window.removeEventListener("hashchange",ouvir);
   });
   const provas=useMemo(()=>[...new Map(grupo.map(({q})=>[q.prova.id,q.prova])).values()].sort((a,b)=>b.ano-a.ano||a.nome.localeCompare(b.nome,"pt-BR")),[grupo]);
-  // Um cartão por prova. As que não são do TEP aparecem por categoria e, no fim delas, todas juntas.
+  // Mostrar apenas origens presentes no acervo.
   const porTipo=useMemo(()=>chaves(tipos).flatMap((tipo):Pick<Recorte,"tipo"|"categoria">[]=>tipo==="externa"?[...listaCategorias.map(c=>({tipo,categoria:c})),{tipo}]:[{tipo}]).map(t=>{
-    const linhas=base.filter(l=>l.q.prova.tipo===t.tipo&&(!t.categoria||categoria(l.q.prova)===t.categoria)), anos=linhas.map(l=>l.q.prova.ano);
-    return {...t,n:linhas.length,nome:t.categoria?categorias[t.categoria].nome:tipos[t.tipo].replace(" • "," · "),
-      descricao:t.categoria?categorias[t.categoria].descricao:DESCRICAO_TIPO[t.tipo],de:Math.min(...anos),ate:Math.max(...anos)};
-  }).filter(t=>t.n),[base]);
+    const existe=base.some(l=>doTipo(l.q,t));
+    return {...t,existe,nome:t.categoria?categorias[t.categoria].nome:tipos[t.tipo].replace(" • "," · "),
+      descricao:t.categoria?categorias[t.categoria].descricao:DESCRICAO_TIPO[t.tipo]};
+  }).filter(t=>t.existe),[base]);
   const prontos=useMemo(()=>atalhos(base),[base]);
   const temClassificacao=arvore.some(t=>t.nome!=="Sem classificação");
   const temImagem=grupo.some(l=>temFigura(l.q)), temComentario=grupo.some(l=>l.comentada);
-  const porNome=f.tipo==="externa"||f.tipo==="simulado";
+  const porNome=f.tipo==="todas"||f.tipo==="externa"||f.tipo==="simulado";
   const temPed=porTipo.some(t=>t.tipo==="simulado");
   const livres=f.tipo==="discursiva";
+  const [caderno,buscarCaderno]=useState("");
+  const [expandir,mostrarTodos]=useState(false);
+
+  const edicoes=useMemo(()=>{
+    if(!caderno.trim())return provas;
+    const termos=dobrar(caderno).trim().split(/\s+/);
+    return provas.filter(p=>{
+      const texto=dobrar(p.nome+" "+p.ano);
+      return termos.every(t=>texto.includes(t));
+    });
+  },[provas,caderno]);
+  const oferecidas=expandir?edicoes:edicoes.filter((p,i)=>i<8||f.provas.includes(p.id));
+  const areasR4=useMemo(()=>{
+    const edicoes=new Map(base.map(l=>[l.q.prova.id,l.q.prova]));
+    return new Set([...edicoes.values()].filter(p=>categoria(p)==="r4").flatMap(p=>programasDe(p.id)));
+  },[base]);
+  useEffect(()=>{buscarCaderno("");mostrarTodos(false)},[f.tipo,f.categoria,f.programa]);
 
   // A próxima edição inteira: a mais recente com gabarito da banca que ainda não foi concluída.
   const provaInteira=useMemo(()=>{
@@ -320,7 +340,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   </>;
   const fontesSessao=useMemo(()=>resumoChaves(ids,mapa,!tudo),[ids,mapa,tudo]);
   const linhasResumo=<dl className="tn-resumo__dados">
-    <div><dt>Prova</dt><dd>{f.categoria?categorias[f.categoria].nome:tipos[f.tipo].replace(" • "," · ")}</dd></div>
+    <div><dt>Prova</dt><dd>{f.programa?programas[f.programa]:f.categoria?categorias[f.categoria].nome:tipos[f.tipo].replace(" • "," · ")}</dd></div>
     <div><dt>Assunto</dt><dd>{selecionados?rotuloOQue(f):"Todos"}</dd></div>
     {fontesSessao&&<div><dt>Correção</dt><dd>{fontesSessao}</dd></div>}
     <div><dt>Situação</dt><dd>{estados[f.estado]}</dd></div>
@@ -351,16 +371,17 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const sugestoes=total===0&&!pendente?recuperar(base,f):[];
   const situacoes=chaves(estados).filter(k=>k==="turmaErra"?temTurma:!livres||SITUACOES_LIVRES.includes(k));
   const nAvancados=avancados(f);
-  const nMais=nAvancados-Number(!!f.dificuldade)+Number(!!f.busca.trim());
+  const nMais=nAvancados-Number(!!f.dificuldade);
   // Tudo aberto, uma seção embaixo da outra: título, o que está valendo agora e o conteúdo.
   const bloco=(id:string,titulo:string,conta:ReactNode,texto:ReactNode,filhos:ReactNode)=>
     <section className="tn-bloco" id={"tn-"+id} aria-labelledby={"tn-"+id+"-titulo"}>
-      <header className="tn-bloco__cabeca">
-        <h3 id={"tn-"+id+"-titulo"}>{titulo}</h3>
-        <span className="tn-bloco__n tn-num">{conta}</span>
-        <p>{texto}</p>
-      </header>
-      {filhos}
+      {id==="prova"?<>
+        <header className="tn-bloco__cabeca"><h3 id="tn-prova-titulo">{titulo}</h3><p>{texto}</p></header>
+        {filhos}
+      </>:<details>
+        <summary id={"tn-"+id+"-titulo"}>{titulo} <span className="tn-bloco__n tn-num">{conta||"Todas"}</span></summary>
+        <div className="tn-opcional"><p className="tn-nota">{texto}</p>{filhos}</div>
+      </details>}
     </section>;
 
   const vistas=recentes.slice(0,4);
@@ -376,6 +397,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           <span><strong>{!total?"Ajuste os filtros":verbo+" "+(tudo?"todas":quantidade)}</strong><small>{escolha}</small></span>
         </button>
         <p className="tn-palco__links">
+          <a href="#/provas"><BookOpen size={15} aria-hidden="true"/> Cadernos de prova</a>
           <a href="#/temas"><ChartNoAxesColumn size={15} aria-hidden="true"/> Temas que mais caem</a>
           <a href="#/cronograma"><CalendarDays size={15} aria-hidden="true"/> Hoje no cronograma</a>
           <a href="#/flashcards"><Layers size={15} aria-hidden="true"/> Flashcards</a>
@@ -384,11 +406,8 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       <div className="tn-palco__arte"><Passeio rota="treinar"/></div>
     </section>
 
-    <section className="tn-recortes" aria-labelledby="tn-atalhos-titulo">
-      <div className="tn-recortes__cabeca">
-        <h2 className="tn-recortes__titulo" id="tn-atalhos-titulo">Atalhos prontos</h2>
-        <p className="tn-nota">Começam na hora, sem passar pelos filtros.</p>
-      </div>
+    <details className="tn-recortes">
+      <summary>Atalhos rápidos <small>Comece sem montar filtros</small></summary>
       <ul>
         {prontos.map(a=>{
           const Icone=ICONE_ATALHO[a.id], vai=a.recorte.limite?Math.min(a.recorte.limite,a.n):a.n;
@@ -410,7 +429,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           </a>
         </li>}
       </ul>
-    </section>
+    </details>
 
     {visiveis.length>0 && <section className="tn-salvos" aria-labelledby="tn-salvos-titulo">
       <h2 id="tn-salvos-titulo" className="tn-rotulo"><Star size={15} aria-hidden="true"/> Seus filtros salvos</h2>
@@ -442,20 +461,42 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           </div>
         </div>}
 
-        {bloco("prova","Prova",null,"De qual prova vêm as questões. Ao trocar, os filtros voltam ao padrão dela. Quantidade, modo e ordem ficam como estão.",<>
+        {bloco("prova","Prova",null,"Escolha uma origem ou misture todas na mesma sessão.",<>
           <div className="tn-provas" role="radiogroup" aria-label="Prova">
             {porTipo.map(t=><button key={t.tipo+(t.categoria??"")} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo&&f.categoria===t.categoria}
-              onClick={()=>{if(t.tipo!==f.tipo||t.categoria!==f.categoria) aplicar({...padraoDoTipo(t.tipo),...(t.categoria?{categoria:t.categoria}:{}),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
+              title={t.descricao} onClick={()=>{if(t.tipo!==f.tipo||t.categoria!==f.categoria) aplicar({...padraoDoTipo(t.tipo),...(t.categoria?{categoria:t.categoria}:{}),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
               <strong>{t.nome}</strong>
-              <small>{t.descricao}</small>
-              <span className="tn-prova__n tn-num">{t.de!==t.ate?t.de+" a "+t.ate:t.ate}</span>
+              <small className="so-leitor">{t.descricao}</small>
               <Check size={16} aria-hidden="true"/>
             </button>)}
           </div>
+          {f.categoria==="r4"&&<div className="tn-r4">
+            <label>Especialidade de destino
+              <select className="tn-entrada" value={f.programa??""} onChange={e=>{
+                const v=e.target.value;
+                aplicar({...f,programa:ehPrograma(v)?v:undefined,provas:[],temas:[]});
+              }}>
+                <option value="">Todas as especialidades</option>
+                {listaProgramas.filter(id=>areasR4.has(id)).map(id=><option key={id} value={id}>{programas[id]}</option>)}
+              </select>
+            </label>
+            <a href={catalogoR4(f.programa)}>Ver cadernos e fontes</a>
+            <small>A seleção considera o programa do caderno, que pode atender a mais de uma área.</small>
+          </div>}
+          {f.tipo==="todas"&&<p className="tn-nota">Misture questões objetivas, discursivas e simulados. Para excluir as questões sem correção, marque a opção em Mais filtros.</p>}
           {f.tipo==="objetiva" && temPed && <label className="tn-caixa"><input type="checkbox" checked={!!f.simulados} onChange={e=>atualizar({simulados:e.target.checked||undefined,...(e.target.checked?{}:{provas:f.provas.filter(p=>base.some(l=>l.q.prova.id===p&&l.q.prova.tipo==="objetiva"))})})}/>
             <span>Juntar os Ped Simulados<small>Questões autorais, com quatro alternativas, no meio das do TEP.</small></span></label>}
-          {f.tipo==="externa" && grupo.some(({q})=>(!f.provas.length||f.provas.includes(q.prova.id))&&!q.enunciado?.trim()) && <p className="tn-aviso">Para as questões sem enunciado, tenha a prova em mãos e marque a resposta aqui.</p>}
-          {livres && <p className="tn-aviso">Nas discursivas você escreve a resposta e compara com o padrão. Não há correção automática.</p>}
+          {(f.tipo==="externa"||f.tipo==="todas") && grupo.some(({q})=>(!f.provas.length||f.provas.includes(q.prova.id))&&!q.enunciado?.trim()) && <p className="tn-aviso">Para as questões sem enunciado, tenha a prova em mãos e marque a resposta aqui.</p>}
+          {livres && <p className="tn-aviso">Nas discursivas você escreve a resposta. Não há correção automática.</p>}
+          <div className="tn-grupo tn-busca-texto">
+            <label className="tn-grupo__rotulo" htmlFor="busca-acervo">{f.tipo==="externa"?"Buscar nos cadernos":"Buscar no texto das questões"} <small>filtra a sessão pelas palavras</small></label>
+            <div className="tn-busca">
+              <Search size={18} aria-hidden="true"/>
+              <input id="busca-acervo" className="tn-entrada" type="search" autoComplete="off" placeholder={f.tipo==="externa"?"Instituição, ano ou especialidade":"Ex.: bronquiolite, Kawasaki, 2019"} value={digitada} onChange={e=>digitar(e.target.value)}/>
+              {digitada && <button type="button" className="tn-busca__limpar" onClick={()=>digitar("")} aria-label="Limpar as palavras do texto"><X size={16}/></button>}
+            </div>
+          </div>
+
         </>)}
 
         {bloco("assuntos","Assuntos",selecionados?selecionados+(selecionados===1?" marcado":" marcados"):"Todos os assuntos",
@@ -466,14 +507,14 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           {f.tipo==="objetiva" && <a className="tn-incidencia" href="#/temas"><ChartNoAxesColumn size={16} aria-hidden="true"/><span>Não sabe por onde começar? <b>Veja os temas que mais caem</b></span></a>}
         </>)}
 
-        {bloco("situacao","Situação",pessoal(f.estado)?<>{qtd(contagem.porEstado[f.estado])} {questoesDe(contagem.porEstado[f.estado])}</>:null,DESCRICAO_SITUACAO[f.estado],<>
+        {bloco("situacao","Situação",estados[f.estado],DESCRICAO_SITUACAO[f.estado],<>
           <div className="tn-pilulas" role="group" aria-label="Situação da questão">
             {situacoes.map(k=><button key={k} type="button" className="tn-pilula" aria-pressed={f.estado===k}
               disabled={k!=="todas"&&k!==f.estado&&!contagem.porEstado[k]} onClick={()=>atualizar({estado:k})}>
               {estados[k]}{pessoal(k) && <span className="tn-num">{qtd(contagem.porEstado[k])}</span>}
             </button>)}
           </div>
-          {f.tipo==="externa"&&f.estado==="novas"&&<p className="tn-nota">Questões sem imagem com o mesmo enunciado e as mesmas alternativas contam uma vez, mesmo quando aparecem em mais de uma prova.</p>}
+          {(f.tipo==="externa"||f.tipo==="todas")&&f.estado==="novas"&&<p className="tn-nota">Questões sem imagem com o mesmo enunciado e as mesmas alternativas contam uma vez, mesmo quando aparecem em mais de uma prova.</p>}
           <label className={"tn-caixa"+(temComentario?"":" tn-caixa--parada")}><input type="checkbox" checked={!!f.comentario} disabled={!temComentario&&!f.comentario} onChange={e=>atualizar({comentario:e.target.checked})}/>
             <span>Só questões com comentário{!temComentario && <small>Ainda não há questões comentadas nesta prova.</small>}</span></label>
           {(f.estado==="favoritas"||f.estado==="revisarHoje"||f.estado==="erradas") && <p className="tn-nota">
@@ -507,17 +548,20 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           {!respondidas && <p className="tn-nota">Aparece aqui depois das suas primeiras respostas.</p>}
         </>)}
 
-        {bloco("mais","Mais filtros",nMais?nMais+(nMais===1?" ativo":" ativos"):"Nenhum ativo","Opcional. Edição, opções, ordem das questões e busca no texto.",<>
+        {bloco("mais","Mais filtros",nMais?nMais+(nMais===1?" ativo":" ativos"):"Nenhum ativo","Escolha cadernos, opções de correção e ordem das questões.",<>
           <div className="tn-grupo">
             <span className="tn-grupo__rotulo" id="tn-edicoes">{porNome?"Caderno":"Edição"}</span>
+            {provas.length>8&&<input className="tn-entrada" type="search" aria-label="Localizar caderno" placeholder="Filtrar cadernos por nome ou ano" value={caderno} onChange={e=>{buscarCaderno(e.target.value);mostrarTodos(false)}}/>}
             <div className={"tn-pilulas"+(porNome?" tn-pilulas--longas":"")} role="group" aria-labelledby="tn-edicoes">
               <button type="button" className="tn-pilula" aria-pressed={!f.provas.length} onClick={()=>atualizar({provas:[]})}>Todas</button>
-              {provas.map(p=>{
+              {oferecidas.map(p=>{
                 const marcada=f.provas.includes(p.id), n=contagem.porProva.get(p.id)??0;
                 return <button key={p.id} type="button" className="tn-pilula" aria-pressed={marcada} disabled={!marcada&&!n}
                   onClick={()=>atualizar({provas:alternar(f.provas,p.id)})}>{porNome||p.tipo==="simulado"?p.nome:p.ano}</button>;
               })}
             </div>
+            {!edicoes.length&&<small>Nenhum caderno com esse nome ou ano.</small>}
+            {(expandir||edicoes.length>oferecidas.length)&&<button className="tn-fantasma" type="button" aria-expanded={expandir} onClick={()=>mostrarTodos(!expandir)}>{expandir?"Mostrar menos":"Ver todos os "+edicoes.length+" cadernos"}</button>}
           </div>
           <div className="tn-grupo">
             <span className="tn-grupo__rotulo">Opções</span>
@@ -534,14 +578,6 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             <span className="tn-grupo__rotulo" id="tn-ordem">{f.estado==="turmaErra"?"Ordem em caso de empate":"Ordem"}</span>
             <div className="tn-segmentos" role="radiogroup" aria-labelledby="tn-ordem">
               {chaves(ordens).map(o=><button key={o} type="button" role="radio" className="tn-segmento" aria-checked={f.ordem===o} onClick={()=>atualizar({ordem:o})}>{ordens[o]}</button>)}
-            </div>
-          </div>
-          <div className="tn-grupo tn-busca-texto">
-            <label className="tn-grupo__rotulo" htmlFor="busca-acervo">{f.tipo==="externa"?"Buscar nos cadernos":"Buscar no texto das questões"} <small>filtra a sessão pelas palavras</small></label>
-            <div className="tn-busca">
-              <Search size={18} aria-hidden="true"/>
-              <input id="busca-acervo" className="tn-entrada" type="search" autoComplete="off" placeholder={f.tipo==="externa"?"Instituição, ano ou especialidade":"Ex.: bronquiolite, Kawasaki, 2019"} value={digitada} onChange={e=>digitar(e.target.value)}/>
-              {digitada && <button type="button" className="tn-busca__limpar" onClick={()=>digitar("")} aria-label="Limpar as palavras do texto"><X size={16}/></button>}
             </div>
           </div>
         </>)}

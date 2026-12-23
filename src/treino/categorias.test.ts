@@ -1,3 +1,4 @@
+import {programasDe,paginaPrograma,listaProgramas} from "./programasR4";
 import {readFileSync} from "node:fs";
 import {expect,it} from "vitest";
 import {categoria,especialidades,listaCategorias} from "./categorias";
@@ -29,4 +30,19 @@ it("lê a especialidade no nome do caderno",()=>{
   expect(especialidades(p("a","UFG · Pré-requisito Pediatria, Nefrologia 2021"))).toEqual(["Nefrologia"]);
   expect(especialidades(p("b","GHC · Residência, Terapia intensiva pediátrica e neonatal 2026"))).toEqual(["Medicina intensiva","Neonatologia"]);
   expect(especialidades(p("c","Unicamp · Pediatria 2023"))).toEqual(["Pediatria geral"]);
+});
+
+it("confere as fontes de cada área de R4 e separa pré-requisito de programa",()=>{
+  const r4=catalogo.filter(p=>categoria(p)==="r4");
+  for(const area of listaProgramas)expect(r4.some(p=>programasDe(p.id).includes(area)),area).toBe(true);
+  for(const p of r4.filter(p=>paginaPrograma(p.id))){
+    expect(p.fonte).toMatch(/^https?:/);
+    expect(new Set(programasDe(p.id)).size).toBe(programasDe(p.id).length);
+  }
+  expect(programasDe("ses-go-2025-pediatria-ou-gastroenterologia")).toEqual(["geral"]);
+  expect(programasDe("comperve-2012-pediatria")).toContain("endocrinologia");
+  expect(paginaPrograma("comperve-2012-pediatria")).toBe(3);
+  expect(programasDe("uepa-2026-pediatria")).toContain("cardiologia");
+  expect(paginaPrograma("ufcspa-2026-pr-endocrinologia-pediatrica")).toBe(82);
+  expect(r4.some(p=>p.id.endsWith("pediatria-r3"))).toBe(false);
 });

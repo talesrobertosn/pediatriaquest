@@ -373,6 +373,8 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
             <a className="cad-ver" href="#/desempenho">Ver desempenho por tema <ChevronRight size={14}/></a>
           </section>
         </div>
+        <div className="cad-links"><a className="cad-ver" href="#/provas?categoria=r4">Explorar especialidades de R4 <ChevronRight size={14}/></a>
+          <a className="cad-ver" href="#/treinar?prova=todas">Treinar todas as provas juntas <ChevronRight size={14}/></a></div>
         <p className="cad-rodape">Os dias de estudo seguem o horário de Brasília. <a href="#/minha-pagina/dados">Fazer uma cópia</a></p>
       </div>:<div className="cad-edicao" key={secao}>
         <div className="cad-trilha">

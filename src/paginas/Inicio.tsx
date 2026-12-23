@@ -1,3 +1,4 @@
+import {Especialidades} from "../inicio/Especialidades";
 import {FaixaNovidades} from "../inicio/FaixaNovidades";
 import {Hub} from "../inicio/Hub";
 import {maisDeQuestoes} from "../totalQuestoes";
@@ -60,6 +61,7 @@ export function Inicio(){
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
         {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
+    <Especialidades/>
     <ProvasPorObjetivo/>
     <Hub/>
     <FaixaNovidades/>
@@ -151,6 +153,7 @@ export function Inicio(){
       {legenda}
     </section>
     <Hub resumo={resumo}/>
+    <Especialidades/>
     <ProvasPorObjetivo/>
     <FaixaNovidades/>
     <Chamada/>

@@ -1,3 +1,4 @@
+import {ehPrograma} from "../programasR4";
 import {categorias,type Categoria} from "../categorias";
 import {faixas,type Faixa} from "../provaReal";
 import {estados,ordens,padrao,recorteValido,tipos,type Recorte} from "./motor";
@@ -14,6 +15,7 @@ const DIFICULDADES=["alta","media","baixa"];
 export function paraConsulta(f:Recorte,arvore:No[]=[]):string{
   const p=new URLSearchParams(), base=padraoDe(f.tipo);
   if(f.tipo!=="objetiva") p.set("prova",f.tipo);
+  if(f.programa) p.set("programa",f.programa);
   if(f.categoria) p.set("categoria",f.categoria);
   if(f.estado!==base.estado) p.set("situacao",f.estado);
   const marcados=new Set(f.temas), inteiras=arvore.filter(n=>n.filhos.length&&n.filhos.every(c=>marcados.has(c)));
@@ -39,6 +41,7 @@ export function paraConsulta(f:Recorte,arvore:No[]=[]):string{
 export function daConsulta(p:URLSearchParams,arvoreDe:(tipo:Recorte["tipo"])=>No[]=()=>[]):Recorte|null{
   if(![...p.keys()].length) return null;
   const um=<T extends string>(k:string,validos:object)=>{const v=p.get(k);return v!==null&&Object.hasOwn(validos,v)?v as T:undefined};
+  const programa=p.get("programa");
   const tipo=um<Recorte["tipo"]>("prova",tipos)??"objetiva";
   const base=padraoDe(tipo), n=p.get("n"), gab=p.get("gabarito"), dif=p.get("dificuldade")??"", min=Number(p.get("minutos"));
   const arvore=arvoreDe(tipo);
@@ -51,6 +54,7 @@ export function daConsulta(p:URLSearchParams,arvoreDe:(tipo:Recorte["tipo"])=>No
     limite:n==="todas"?0:n&&/^\d{1,4}$/.test(n)?Number(n):base.limite,
     modo:p.get("modo")==="simulado"?"simulado":"treino",
     ...(tipo==="objetiva"&&um<Faixa>("real",faixas)?{real:um<Faixa>("real",faixas)}:{}),
+    ...(tipo==="externa"&&p.get("categoria")==="r4"&&ehPrograma(programa)?{programa}:{}),
     ...(tipo==="externa"&&um<Categoria>("categoria",categorias)?{categoria:um<Categoria>("categoria",categorias)}:{}),
     ...(DIFICULDADES.includes(dif)?{dificuldade:dif as Recorte["dificuldade"]}:{}),
     ...(p.get("comentario")==="1"?{comentario:true}:{}),

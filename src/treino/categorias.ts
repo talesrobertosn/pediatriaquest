@@ -4,6 +4,7 @@ import type {Prova} from "./tipos";
 export const categorias={
   r4:{nome:"Residência R4",curto:"Residência R4",descricao:"Pré-requisito em Pediatria e especialidades pediátricas",
     publico:"Para quem já é pediatra e vai fazer uma especialidade: neonatologia, UTI, cardiologia, neurologia e outras."},
+  outras:{nome:"Outras vias de residência",curto:"Outras vias",descricao:"Cirurgia pediátrica, psiquiatria e anos adicionais",publico:"Programas com outras vias de ingresso ou ano adicional. Confira o pré-requisito no edital."},
   r1:{nome:"Residência R1",curto:"Residência R1",descricao:"Acesso direto, só a parte de pediatria",
     publico:"Para quem vai entrar na residência. Só as questões de pediatria das provas de acesso direto."},
   revalida:{nome:"Revalida e Enamed",curto:"Revalida e Enamed",descricao:"Só as questões de pediatria",
@@ -22,6 +23,7 @@ const RESIDENCIAS=/^(SES-PE|UFCSPA|Unicamp|UFG|Fuvest|UFSM|Enare|GHC|HCPA|Unirio
 /** A categoria sai do nome do caderno. Caderno do TEP e simulado não têm categoria. */
 export function categoria(p:Pick<Prova,"id"|"nome"|"tipo">):Categoria|undefined{
   if(p.tipo!=="externa") return undefined;
+  if(/^enare-\d{4}-(cirurgia-pediatrica|psiquiatria-da-infancia-e-adolescencia|transplante-pediatria-r3)$/.test(p.id)||p.id==="ses-pe-2026-grupo-12-r3-oncologia-pediatrica")return "outras";
   if(p.id.startsWith("sbp-ten-")) return "ten";
   if(/Revalida|Enamed/i.test(p.nome)) return "revalida";
   if(/Concurso/i.test(p.nome)) return "concurso";

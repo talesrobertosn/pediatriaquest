@@ -403,3 +403,27 @@ a.ini-lombada:is(:hover,:focus-visible){transform:translateY(-6px)}
 .ini-novidades strong{display:block;margin:6px 0 4px;color:var(--ped-texto);font-size:17px;line-height:1.25}
 @media(max-width:600px){.ini-novidades>div{grid-auto-columns:86%}}
 @media(prefers-reduced-motion:no-preference){:root[data-pausa=false] .ini-novidades>div{scroll-behavior:smooth}}
+
+.r4-painel{display:grid;grid-template-columns:1fr 1.1fr;overflow:hidden;border:1px solid var(--ped-traco);border-radius:24px;background:var(--ped-cartao);box-shadow:0 6px 24px #3014240b}
+.r4-chamada{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,#172d30fa,#183637e6 45%,#18363718 88%),url("../arte/estudo/sala-dia.webp") center/cover;color:white;padding:32px 39% 32px 28px}
+[data-noite=true] .r4-chamada{background-image:linear-gradient(90deg,#141222fa,#181629e6 45%,#18162920 88%),url("../arte/estudo/sala-noite.webp")}
+.r4-chamada img{position:absolute;right:0;bottom:2%;object-fit:contain;width:40%;height:80%;object-position:center bottom;filter:drop-shadow(0 6px 4px #36172566)}
+.r4-chamada span{font:750 .8rem var(--fonte-texto);text-transform:uppercase;letter-spacing:.1em;color:#ffdf87}
+.r4-chamada h2{font:800 clamp(1.8rem,3vw,2.2rem)/1.05 var(--fonte-titulo);margin:14px 0;color:#fff}
+.r4-chamada p{color:#e2fff9;line-height:1.5;max-width:31ch}
+.r4-escolha{min-width:0;display:grid;align-content:center;gap:14px;padding:26px 30px}
+.r4-escolha label{display:grid;gap:6px;font-weight:650;min-width:0}
+.r4-escolha select{width:100%;min-width:0;background:var(--ped-cartao);color:var(--ped-texto);font:inherit;border:1px solid var(--ped-marca);border-radius:12px;padding:10px;min-height:48px}
+.r4-escolha p,.r4-escolha small{font-size:.875rem;line-height:1.55;color:var(--ped-texto-2)}
+.r4-links,.r4-misturar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-weight:700}
+.r4-misturar{justify-content:center;min-height:44px}
+.r4-links a:not(.botao),.r4-misturar{color:var(--ped-marca-forte);text-underline-offset:4px}
+@media(max-width:900px){.r4-painel{grid-template-columns:minmax(0,1fr)}.r4-chamada{padding:24px 38% 24px 24px}.r4-chamada p{max-width:45ch}}
+@media(max-width:510px){
+ .r4-chamada{padding:20px 35% 20px 18px}.r4-chamada img{width:39%;height:60%}
+
+ .r4-chamada h2{font-size:1.55rem;margin:9px 0}.r4-chamada p{font-size:.875rem}
+ .r4-escolha{padding:18px}.r4-links{gap:10px;justify-content:space-between;font-size:.875rem}.r4-links .botao{padding:10px 12px}
+ .r4-misturar{gap:6px;font-size:.86rem}
+ .r4-chamada h2{font-size:clamp(1.35rem,6.65vw,1.55rem)}
+}
