@@ -111,7 +111,7 @@ function Item({q,anterior,avancar,fechar}:{q:Questao;anterior?:Tentativa;avancar
   const comentario=useRef<HTMLDivElement>(null);
   const alternativas=q.alternativas??[],letras=q.letras??"ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   const chave=chaveDeCorrecao(q);
-  const rotulo=q.prova.tipo==="objetiva"&&q.prova.ano===2021?"Chave provisória":!q.gabarito&&q.provavel?"Resposta provável":"Gabarito";
+  const rotulo=!q.gabarito&&q.provavel?"Resposta provável":q.prova.tipo==="objetiva"&&q.prova.ano===2021?"Chave provisória":"Gabarito";
   const comentado=usarComentario(q,!!anterior&&mostrar);
   useLayoutEffect(()=>{
     const el=mostrar?comentario.current:valor&&anterior?resultado.current:null;

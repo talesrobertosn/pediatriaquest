@@ -25,7 +25,7 @@ function problema(id, q, c) {
     if ("provavel" in c || "incorretas" in c || "correta" in c) return "discursiva com campos de objetiva";
   } else {
     if ("discursiva" in c || "itens" in c || "respostaModelo" in c || !texto(c.correta)) return "formato de objetiva inválido";
-    if ("provavel" in c && (q.gabarito || !/^tep-202[34]$/.test(id) || typeof c.provavel !== "string" ||
+    if ("provavel" in c && (q.gabarito || !/^tep-202[134]$/.test(id) || typeof c.provavel !== "string" ||
         !/^[A-Z]$/.test(c.provavel) || !letrasDaQuestao(q).includes(c.provavel))) return "resposta provável inválida ou com gabarito oficial";
   }
 }
