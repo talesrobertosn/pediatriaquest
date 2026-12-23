@@ -3,7 +3,7 @@ export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discur
 export type FiguraQuestao = {arquivo:string; legenda:string; tamanho?:[number,number]};
 export type Questao = {
   id:string; // prova.id + ":" + numero
-  prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null;
+  prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null; provavel?:string;
   /** No índice dos painéis, comprimentos do enunciado e das alternativas para a questão do dia. */
   caracteres?:[number,number];
   imagem?:string; tamanhoImagem?:[number,number]; figuras?:FiguraQuestao[]; letras?:string; pagina?:number; destaque?:string;

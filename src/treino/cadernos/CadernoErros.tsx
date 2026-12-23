@@ -1,3 +1,4 @@
+import {chaveDeCorrecao,AVISO_PROVAVEL} from "../sessao/motor";
 import {flushSync} from "react-dom";
 import {useEffect,useMemo,useState} from "react";
 import {ArrowRight,BookOpen,CalendarCheck,Check,ChevronUp,Printer,RotateCcw,Search,Target,TriangleAlert,X,Zap} from "lucide-react";
@@ -133,7 +134,8 @@ function Item({erro,nota}:{erro:Erro;nota?:string}){
   const discursiva=q.prova.tipo==="discursiva";
   const marcada=discursiva?undefined:registro.m;
   const texto=(letra?:string|null)=>letra?q.alternativas?.[(q.letras??"ABCDEFGHIJ").indexOf(letra)]:undefined;
-  const porQueErrei=marcada&&marcada!==q.gabarito?comentario?.incorretas?.[marcada]:undefined;
+  const chave=chaveDeCorrecao(q);
+  const porQueErrei=marcada&&marcada!==chave?comentario?.incorretas?.[marcada]:undefined;
   const nada=estado==="pronto"&&!comentario?.conceito&&!porQueErrei&&!comentario?.correta;
   return <li className="cd-item" data-situacao={erro.aberto?"errou":"acertou"} data-aberto={aberto||undefined}>
     <span className="cd-item__icone" aria-hidden="true">{erro.aberto?<X size={17}/>:<Check size={17}/>}</span>
@@ -144,8 +146,8 @@ function Item({erro,nota}:{erro:Erro;nota?:string}){
       <p className="cd-item__assunto">{q.tema}{q.subtema&&" · "+q.subtema}</p>
       <p className={"cd-item__enunciado"+(aberto?"":" cd-item__enunciado--curto")}>{q.enunciado??"O enunciado desta questão não está no site."}</p>
       {!discursiva&&<div className="cd-respostas">
-        {marcada&&marcada!==q.gabarito&&erro.aberto&&<p data-tom="erro"><b>{marcada}</b><span><small>Você marcou</small>{texto(marcada)}</span></p>}
-        {q.gabarito&&<p data-tom="acerto"><b>{q.gabarito}</b><span><small>Gabarito</small>{texto(q.gabarito)}</span></p>}
+        {marcada&&marcada!==chave&&erro.aberto&&<p data-tom="erro"><b>{marcada}</b><span><small>Você marcou</small>{texto(marcada)}</span></p>}
+        {chave&&<p data-tom="acerto"><b>{chave}</b><span><small>{q.gabarito?"Gabarito":AVISO_PROVAVEL}</small>{texto(chave)}</span></p>}
       </div>}
       {nota?.trim()&&<blockquote><small>Sua anotação</small>{nota}</blockquote>}
       {aberto&&<div className="cd-porque">
@@ -154,7 +156,8 @@ function Item({erro,nota}:{erro:Erro;nota?:string}){
         {nada&&<p>Esta questão ainda não tem comentário.</p>}
         {comentario?.conceito&&<><h4>Conceito-chave</h4><TextoEditorial texto={comentario.conceito}/></>}
         {porQueErrei&&<><h4>Por que a {marcada} está errada</h4><TextoEditorial texto={porQueErrei}/></>}
-        {comentario?.correta&&<><h4>{discursiva?"Resposta esperada":"Por que a "+q.gabarito+" está certa"}</h4><TextoEditorial texto={comentario.correta}/></>}
+        {comentario?.respostaModelo&&<><h4>Resposta-modelo</h4><TextoEditorial texto={comentario.respostaModelo}/></>}
+        {comentario?.correta&&<><h4>{discursiva?"Resposta esperada":"Por que a "+chave+" está certa"}</h4><TextoEditorial texto={comentario.correta}/></>}
       </div>}
       <div className="cd-item__pe"><small>Errou {erro.erros} {erro.erros===1?"vez":"vezes"} · última resposta em {dataCurta(registro.q)}</small>
         <span className="cd-item__acoes cd-nao-imprime">

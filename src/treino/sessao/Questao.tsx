@@ -12,7 +12,7 @@ import { RelatarErro } from "./RelatarErro";
 import { usarTurma } from "../turma";
 import { Enunciado, Figura, FigurasDaQuestao } from "./Leitura";
 import { AtalhosAdmin } from "../../admin/questoes/AtalhosAdmin";
-import { autoavaliavel, certaDoItem, type Avaliacao, type Item } from "./motor";
+import { AVISO_PROVAVEL, chaveDeCorrecao, juntarNotas, autoavaliavel, certaDoItem, type Avaliacao, type Item } from "./motor";
 import type { Questao, SessaoProps } from "../tipos";
 
 type Props = Pick<SessaoProps,"dados"|"anotar"> & {
@@ -20,7 +20,7 @@ type Props = Pick<SessaoProps,"dados"|"anotar"> & {
   /** A ordem nova guardada na sessão, e se a pessoa pediu para ver a da prova. */
   ordem:string|null; naProva:boolean; alternarOrdem:()=>void;
   q:Questao; item:Item; trocar:(parcial:Item)=>void; escolher:(letra:string)=>void; riscar:(letra:string)=>void;
-  favoritar:()=>void; marcar:()=>void; responder:()=>void; avaliar:(v:Avaliacao)=>void;
+  favoritar:()=>void; marcar:()=>void; responder:()=>void; avaliar:(v:Avaliacao,notas?:Item["notasItens"])=>void;
   corrigir:boolean; simulado:boolean; etiquetas:boolean; alternarEtiquetas:()=>void; dicasTeclado:boolean;
   leitura:boolean; alternarLeitura:()=>void; lembrar:boolean; revelar:()=>void;
   desfazer?:{nome:string;acao:()=>void}; avancar:()=>void; proxima:string; avulsa?:{treinarTema?:()=>void};
@@ -31,11 +31,12 @@ export function Cartao(props:Props) {
   const ordem = naProva ? null : props.ordem;
   const favorita = dados.favoritas.includes(q.id);
   const livro = q.prova.tipo==="discursiva";
+  const chave=chaveDeCorrecao(q);
   const externa = q.prova.tipo==="externa";
   const provisoria = q.prova.ano===2021 && q.prova.tipo==="objetiva";
   const certa = certaDoItem(q,item);
   const nota = dados.notas[q.id] ?? "";
-  const alternativas = q.alternativas ?? q.letras?.split("").map(()=>"") ?? [];
+  const alternativas = q.alternativas?.length?q.alternativas:q.letras?.split("").map(()=>"") ?? [];
   const originais=q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   const letras=originais.slice(0,alternativas.length);
   // O comentário só aparece depois da correção (no simulado, só depois da entrega).
@@ -69,7 +70,7 @@ export function Cartao(props:Props) {
   const marcada=item.valor?.trim();
   return <article className="ped-cartao">
     <div className="ped-linha ped-metadados">
-      <strong>{q.prova.nome} · {livro ? "Caso" : "Questão"} {q.numero}</strong>
+      <strong>{q.prova.nome}{externa&&!q.prova.nome.includes(String(q.prova.ano))&&" · "+q.prova.ano} · {livro ? "Caso" : "Questão"} {q.numero}</strong>
       <div className="ped-linha">
         {!corrigir&&<button title={(etiquetas?"Esconder":"Mostrar")+" os temas (E)"} aria-label={etiquetas?"Esconder os temas":"Mostrar os temas"} aria-pressed={etiquetas} onClick={props.alternarEtiquetas}>{etiquetas?<Eye/>:<EyeOff/>}</button>}
         <button title="Favorita (F)" aria-label="Favorita" aria-pressed={favorita} onClick={props.favoritar}><Bookmark fill={favorita?"currentColor":"none"}/></button>
@@ -80,11 +81,11 @@ export function Cartao(props:Props) {
     </div>
     {copiado && <small role="status">{copiado}</small>}
     {mostrarTemas && <p className="ped-tags">{temas.join(" · ")}</p>}
-    {externa && !q.enunciado && <p>O enunciado desta questão não está no site. Com a prova em mãos, marque aqui a sua alternativa.</p>}
+    {externa && !q.enunciado?.trim() && <p>O enunciado desta questão não está no site. Com a prova em mãos, marque aqui a sua alternativa.</p>}
     {q.enunciado && <Enunciado texto={q.enunciado} grifos={item.grifos ?? []} salvar={grifos=>trocar({grifos})}/>}
     {q.imagem && <Figura tamanho={q.tamanhoImagem} url={import.meta.env.BASE_URL+"provas/"+q.imagem} indice={q.numero}/>}
     <FigurasDaQuestao q={q}/>
-    {!livro && !q.gabarito && <p className="ped-aviso">Sem gabarito confirmado. Esta questão não entra na nota.</p>}
+    {!livro && !q.gabarito && (!corrigir||!q.provavel) && <p className="ped-aviso">{q.provavel?AVISO_PROVAVEL:"Sem gabarito confirmado. Esta questão não entra na nota."}</p>}
     {props.ordem&&!lendo&&!props.lembrar&&<p className="ped-ordem"><RotateCcw aria-hidden="true"/><span>{naProva?"Alternativas na ordem da prova.":"Revisão em ordem nova: raciocine, não lembre a letra."}</span>
       <button type="button" className="ped-discreto" onClick={props.alternarOrdem}>{naProva?"Voltar à ordem nova":"Ver na ordem da prova"}</button></p>}
     {props.lembrar && !corrigir ? <div className="ped-lembrar">
@@ -101,7 +102,7 @@ export function Cartao(props:Props) {
       {!corrigir&&!simulado&&<div className="ped-acao"><button type="button" className="ped-principal ped-responder" disabled={!autoavaliavel(q)&&!marcada} onClick={props.responder}>
         {!autoavaliavel(q)?marcada?"Registrar resposta":"Escreva a sua resposta":marcada?"Ver a resposta esperada":"Ver a resposta sem escrever"}</button></div>}
     </> :
-    !lendo && <div className={externa ? "ped-opcoes ped-externa" : "ped-opcoes"} role="group" aria-label="Alternativas">
+    !lendo && <div className={externa && !q.alternativas?.length ? "ped-opcoes ped-externa" : "ped-opcoes"} role="group" aria-label="Alternativas">
       {real&&<ResumoReal real={real} ano={q.prova.ano} ordem={ordem}/>}
       {alternativas.map((_,i)=>{
         const exibida=originais[i];
@@ -109,10 +110,10 @@ export function Cartao(props:Props) {
         const texto=alternativas[originais.indexOf(letra)];
         const sua=item.valor===letra;
         const riscada=!!item.riscos?.includes(letra) && !corrigir;
-        const estado=corrigir && q.gabarito ? q.gabarito===letra?"certa":sua?"errada":"" : "";
+        const estado=corrigir && chave ? chave===letra?"certa":sua?"errada":"" : "";
         const pct=turma?.porLetra?.[letra];
         return <div className="ped-opcao" key={letra} data-estado={estado} data-riscada={riscada} data-marcada={sua}
-          data-recua={!real&&corrigir&&!!q.gabarito&&!estado} data-turma={!real&&pct!==undefined} data-pegadinha={turma?.pegadinha===letra}
+          data-recua={!real&&corrigir&&!!chave&&!estado} data-turma={!real&&pct!==undefined} data-pegadinha={turma?.pegadinha===letra}
           style={pct!==undefined?{"--turma":pct+"%"} as CSSProperties:undefined}>
           <button type="button" aria-pressed={sua} disabled={corrigir}
             onPointerDown={e=>{aperto.current=e.pointerType==="mouse"?{x:e.clientX,y:e.clientY}:undefined}}
@@ -123,7 +124,7 @@ export function Cartao(props:Props) {
               escolher(letra);
             }}>
             <b>{exibida}</b><span>{texto}</span>{estado==="certa"?<Check aria-hidden="true"/>:estado==="errada"?<X aria-hidden="true"/>:null}
-            {estado&&<em className="ped-marca-opcao">{estado==="certa"?sua?"Sua resposta, correta":"Gabarito":"Sua resposta"}</em>}
+            {estado&&<em className="ped-marca-opcao">{estado==="certa"?!q.gabarito?"Resposta provável":sua?"Sua resposta, correta":"Gabarito":"Sua resposta"}</em>}
           </button>
           {real?<Barras real={real} letra={letra} certa={estado==="certa"} turma={pct}/>:pct!==undefined&&<span className="ped-turma"><b>{pct}%</b><small>da turma</small></span>}
           {!corrigir && <button className="ped-riscar" aria-label={(riscada?"Restaurar":"Riscar")+" alternativa "+exibida} title={(riscada?"Restaurar ":"Riscar ")+exibida+" (Shift + "+(i+1)+")"} aria-pressed={riscada} onClick={()=>riscar(letra)}><Scissors/></button>}
@@ -142,8 +143,19 @@ export function Cartao(props:Props) {
     })}</p>}
     {corrigir && <div className="ped-ancora-comentario" ref={blocoComentario}>
       <Comentario q={q} comentario={comentado.comentario} estado={comentado.estado} tentar={comentado.tentar}
+        avaliarItem={(i,total)=>{
+          const nota=item.notasItens?.[i];
+          if(nota) return <p>{({certa:"Acertei",parcial:"Parcial",errada:"Errei"})[nota]}</p>;
+          if(item.avaliacao) return null;
+          return <Autoavaliacao avaliar={valor=>{
+            const notas={...item.notasItens,[i]:valor};
+            const final=juntarNotas(notas,total);
+            if(final) props.avaliar(final,notas);
+            else trocar({notasItens:notas});
+          }}/>;
+        }}
         escolhida={item.valor} alternativas={alternativas} originais={originais} ordem={ordem}/></div>}
-    {corrigir && autoavaliavel(q) && <Autoavaliacao valor={item.avaliacao} avaliar={props.avaliar}/>}
+    {corrigir && autoavaliavel(q) && comentario && (!comentado.comentario?.itens?.length||item.avaliacao) && <Autoavaliacao valor={item.avaliacao} avaliar={props.avaliar}/>}
     <footer className="ped-pe">
       <details className="ped-anotacoes" ref={caixaNotas}>
         <summary aria-keyshortcuts="A"><NotebookPen aria-hidden="true"/>Minhas anotações {nota.trim()&&<b>1</b>}</summary>
@@ -163,7 +175,7 @@ export function Cartao(props:Props) {
     </footer>
     {corrigir && props.proxima && <button type="button" className="ped-principal ped-proxima" onClick={props.avancar}>{props.proxima}<ArrowRight aria-hidden="true"/></button>}
     {corrigir && props.avulsa && <div className="ped-linha">{props.avulsa.treinarTema&&<button type="button" className="ped-principal" onClick={props.avulsa.treinarTema}>Treinar este tema</button>}<a href="#/treinar">Montar outra sessão</a></div>}
-    {provisoria && <small>O PedCurso identifica a prova como 2021. O documento rotulado 2022 repete a prova. A chave é provisória.</small>}
+    {provisoria && <small>A chave desta prova é provisória e não veio da banca.</small>}
     <small>{q.prova.tipo!=="simulado" && "Material histórico para estudo. As orientações podem ter mudado. · "}<span className="ped-id">{q.id}</span></small>
     {corrigir && <AtalhosAdmin q={q}/>}
   </article>;

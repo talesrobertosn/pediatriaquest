@@ -65,3 +65,28 @@ test("Questão que já traz o comentário dentro de si continua aparecendo",()=>
   expect(comentarioDoAcervo(base)).toBeNull();
   expect(comentarioDoAcervo({...base,comentario:"Texto antigo.",porAlternativa:{A:"Não."}})).toMatchObject({conceito:"Texto antigo.",incorretas:{A:"Não."}});
 });
+
+test("A letra provável precisa existir, não pode ser oficial nem entrar nas incorretas",()=>{
+  const banco=[{...questoes[0],gabarito:null}];
+  const publicar=(provavel:unknown)=>publicarProva("tep-2024",{"2024-1":{...completo,provavel}},banco);
+  const {saida,erros}=publicar("B");
+  expect(erros).toEqual([]);
+  expect(saida[1].provavel).toBe("B");
+  expect(banco[0].gabarito).toBeNull();
+  for(const letra of ["A","Z","AB","",null]) expect(publicar(letra).erros).toHaveLength(1);
+  expect(publicarProva("tep-2024",{"2024-1":{...completo,provavel:"B"}},questoes).erros).toHaveLength(1);
+  expect(conferirPublicado("tep-2024",saida,questoes)).toHaveLength(1);
+});
+
+test("Discursiva publica só os campos de leitura e valida todos os itens",()=>{
+  const modelo={discursiva:true,conceito:"X",respostaModelo:"Y",itens:[{pergunta:"I",resposta:"II",interno:true}],alerta:"Z",referencias:["R"]};
+  const banco=[{numero:1}];
+  const publicar=(c:unknown)=>publicarProva("discursiva-2023",{"2023-1":c},banco);
+  const {saida,erros}=publicar(modelo);
+  expect(erros).toEqual([]);
+  expect(saida[1]).toEqual({...modelo,itens:[{pergunta:"I",resposta:"II"}],conferido:false});
+  expect(conferirPublicado("discursiva-2023",saida,banco)).toEqual([]);
+  for(const campos of [{itens:[]},{itens:[{}]},{respostaModelo:" "},{provavel:"A"},{discursiva:false}])
+    expect(publicar({...modelo,...campos}).erros).toHaveLength(1);
+  expect(publicarProva("tep-2023",{"2023-1":modelo},banco).erros).toHaveLength(1);
+});

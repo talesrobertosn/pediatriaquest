@@ -3,19 +3,32 @@
 // Saída: public/provas/comentarios/<id da prova>.json, objeto por número da questão, só com o que o aluno vê.
 
 /** Campos que vão para o site. `pendencias` e `paginasLidas` são internos e nunca saem daqui. */
-export const CAMPOS_PUBLICOS = ["alerta", "conceito", "correta", "incorretas", "referencias", "geradoEm", "conferido"];
+export const CAMPOS_PUBLICOS = ["provavel", "discursiva", "respostaModelo", "itens", "alerta", "conceito", "correta", "incorretas", "referencias", "geradoEm", "conferido"];
 export const CAMPOS_INTERNOS = ["pendencias", "paginasLidas"];
 const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina", "url"]; // url: endereço oficial da norma lida fora dos livros
 
 /** Figuras citadas no texto ("![Fonte: ...](figuras/...)"): o publicar.mjs confere se o arquivo existe em public/. */
 const FIGURA = /!\[([^\]]*)\]\(([^)]+)\)/g;
 export function figurasDoComentario(c) {
-  const partes = [c.conceito, c.correta, ...Object.values(c.incorretas ?? {})].filter((t) => typeof t === "string");
+  const partes = [c.conceito, c.correta, c.respostaModelo, ...(Array.isArray(c.itens) ? c.itens.flatMap(i => [i?.pergunta, i?.resposta]) : []), ...Object.values(c.incorretas ?? {})].filter((t) => typeof t === "string");
   return partes.flatMap((t) => [...t.matchAll(FIGURA)].map((m) => ({ legenda: m[1].trim(), arquivo: m[2].trim() })));
 }
 
 const texto = (v) => (typeof v === "string" ? v.trim() : "");
 export const letrasDaQuestao = (q) => (q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ").slice(0, q.alternativas?.length ?? q.letras?.length ?? 0);
+
+function problema(id, q, c) {
+  if (!texto(c.conceito)) return "falta conceito";
+  if (id.startsWith("discursiva-")) {
+    if (c.discursiva !== true || !texto(c.respostaModelo) || !Array.isArray(c.itens) || !c.itens.length ||
+        c.itens.some(i => !texto(i?.pergunta) || !texto(i?.resposta))) return "discursiva sem modelo ou com itens incompletos";
+    if ("provavel" in c || "incorretas" in c || "correta" in c) return "discursiva com campos de objetiva";
+  } else {
+    if ("discursiva" in c || "itens" in c || "respostaModelo" in c || !texto(c.correta)) return "formato de objetiva inválido";
+    if ("provavel" in c && (q.gabarito || !/^tep-202[34]$/.test(id) || typeof c.provavel !== "string" ||
+        !/^[A-Z]$/.test(c.provavel) || !letrasDaQuestao(q).includes(c.provavel))) return "resposta provável inválida ou com gabarito oficial";
+  }
+}
 
 function limparReferencias(lista) {
   if (!Array.isArray(lista)) return [];
@@ -39,7 +52,7 @@ function limparReferencias(lista) {
  * @returns {{saida: Record<string, any>, erros: string[]}} comentário com erro não é publicado
  */
 export function publicarProva(idProva, origem, questoes) {
-  const ano = idProva.replace(/^tep-/, "");
+  const ano = idProva.replace(/^(?:tep|discursiva)-/, "");
   const porNumero = new Map(questoes.map((q) => [q.numero, q]));
   const saida = {}, erros = [];
   const chaves = Object.keys(origem).sort((a, b) => Number(a.split("-").at(-1)) - Number(b.split("-").at(-1)));
@@ -51,18 +64,27 @@ export function publicarProva(idProva, origem, questoes) {
     const q = porNumero.get(numero);
     if (!q) { recusar("a prova não tem a questão " + numero); continue; }
     if (!c || typeof c !== "object") { recusar("comentário vazio"); continue; }
-    if (!texto(c.conceito) || !texto(c.correta)) { recusar("falta conceito ou correta"); continue; }
+    const motivo = problema(idProva, q, c);
+    if (motivo) { recusar(motivo); continue; }
     const figuraRuim = figurasDoComentario(c).find((f) => !/^figuras\/[\w./-]+\.(jpe?g|png|webp)$/.test(f.arquivo) || !f.legenda.startsWith("Fonte:"));
     if (figuraRuim) { recusar("figura fora de figuras/ ou com legenda que não começa por Fonte: " + figuraRuim.arquivo); continue; }
     const letras = letrasDaQuestao(q);
     const incorretas = {};
     let letraRuim = "";
     for (const [letra, analise] of Object.entries(c.incorretas ?? {})) {
-      if (!letras.includes(letra) || letra === q.gabarito) letraRuim ||= letra;
+      if (!letras.includes(letra) || letra === (q.gabarito || c.provavel)) letraRuim ||= letra;
       else if (texto(analise)) incorretas[letra] = texto(analise);
     }
     if (letraRuim) { recusar("análise de alternativa que não existe ou que é o gabarito: " + letraRuim); continue; }
     const limpo = { conceito: texto(c.conceito), correta: texto(c.correta), incorretas, referencias: limparReferencias(c.referencias), conferido: c.conferido === true };
+    if (c.provavel) limpo.provavel = c.provavel;
+    if (c.discursiva) {
+      delete limpo.correta;
+      delete limpo.incorretas;
+      limpo.discursiva = true;
+      limpo.respostaModelo = texto(c.respostaModelo);
+      limpo.itens = c.itens.map(i => ({ pergunta: texto(i.pergunta), resposta: texto(i.resposta) }));
+    }
     if (texto(c.alerta)) limpo.alerta = texto(c.alerta);
     if (texto(c.geradoEm)) limpo.geradoEm = texto(c.geradoEm);
     // A ordem dos campos é fixa para o arquivo publicado não mudar à toa entre uma publicação e outra.
@@ -80,11 +102,12 @@ export function conferirPublicado(idProva, publicado, questoes) {
     if (!q) { erros.push(idProva + ":" + numero + " não existe na prova"); continue; }
     const estranhos = Object.keys(c).filter((k) => !CAMPOS_PUBLICOS.includes(k));
     if (estranhos.length) erros.push(idProva + ":" + numero + " tem campo que não é público: " + estranhos.join(", "));
-    if (!texto(c.conceito) || !texto(c.correta)) erros.push(idProva + ":" + numero + " sem conceito ou correta");
+    const motivo = problema(idProva, q, c);
+    if (motivo) erros.push(idProva + ":" + numero + " " + motivo);
     if (typeof c.conferido !== "boolean") erros.push(idProva + ":" + numero + " sem o campo conferido");
     const letras = letrasDaQuestao(q);
     for (const letra of Object.keys(c.incorretas ?? {}))
-      if (!letras.includes(letra) || letra === q.gabarito) erros.push(idProva + ":" + numero + " analisa a letra " + letra + ", que não é uma alternativa errada");
+      if (!letras.includes(letra) || letra === (q.gabarito || c.provavel)) erros.push(idProva + ":" + numero + " analisa a letra " + letra + ", que não é uma alternativa errada");
   }
   return erros;
 }

@@ -49,7 +49,7 @@ export function filtrar(base:Linha[], f:Recorte) {
   const provas=new Set(f.provas), temas=new Set(f.temas);
   return base.filter(x=>doTipo(x.q,f) && x[f.estado] && (!f.real||x.faixaReal===f.real) && (!f.dificuldade || x.dificuldade===f.dificuldade) &&
     (!provas.size || provas.has(x.q.prova.id)) && (!temas.size || temas.has(x.tema)) &&
-    (!f.chave || x.q.gabarito) && (!f.imagem || temFigura(x.q)) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
+    (!f.chave || x.q.gabarito || x.q.provavel) && (!f.imagem || temFigura(x.q)) && (!f.comentario || x.comentada) && termos.every(t=>x.texto.includes(t)));
 }
 
 export function arvoreAssuntos(base:Linha[]) {

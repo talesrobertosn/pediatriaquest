@@ -48,7 +48,7 @@ const DESCRICAO_TIPO:Record<Tipo,string>={
   simulado:"Questões autorais do Ped Questões, baseadas no que já caiu",
   objetiva:"Múltipla escolha do Título de Especialista em Pediatria",
   discursiva:"Casos de resposta livre, sem correção automática",
-  externa:"Residência e áreas de atuação. O enunciado não está no site"
+  externa:"Residência e áreas de atuação"
 };
 const TIPO_CURTO:Record<Tipo,string>={objetiva:"TEP objetivas",discursiva:"TEP discursivas",externa:"Outras provas",simulado:"Ped Simulados"};
 const SITUACOES_LIVRES:Estado[]=["todas","novas","favoritas","notas"];
@@ -258,8 +258,8 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     ...(f.simulados?[{rotulo:"com Ped Simulados",tirar:{simulados:false}}]:[]),
     ...(f.imagem?[{rotulo:"só com imagem",tirar:{imagem:false}}]:[]),
     ...(f.comentario?[{rotulo:"só com comentário",tirar:{comentario:false}}]:[]),
-    ...(f.tipo==="objetiva"&&!f.chave?[{rotulo:"inclui sem gabarito",tirar:{chave:true}}]:[]),
-    ...(f.tipo!=="objetiva"&&f.chave?[{rotulo:"só com gabarito",tirar:{chave:false}}]:[]),
+    ...(f.tipo==="objetiva"&&!f.chave?[{rotulo:"inclui sem correção",tirar:{chave:true}}]:[]),
+    ...(f.tipo!=="objetiva"&&f.chave?[{rotulo:"só com correção",tirar:{chave:false}}]:[]),
     ...(f.ordem!=="mista"?[{rotulo:ordens[f.ordem].toLowerCase(),tirar:{ordem:"mista" as const}}]:[])
   ];
   const listaValem=valem.length>0 && <ul className="tn-valem" aria-label="Outros filtros que valem">
@@ -445,7 +445,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           </div>
           {f.tipo==="objetiva" && temPed && <label className="tn-caixa"><input type="checkbox" checked={!!f.simulados} onChange={e=>atualizar({simulados:e.target.checked||undefined,...(e.target.checked?{}:{provas:f.provas.filter(p=>base.some(l=>l.q.prova.id===p&&l.q.prova.tipo==="objetiva"))})})}/>
             <span>Juntar os Ped Simulados<small>Questões autorais, com quatro alternativas, no meio das do TEP.</small></span></label>}
-          {f.tipo==="externa" && <p className="tn-aviso">Nas outras provas o enunciado não está no site: com a prova em mãos, você marca a resposta aqui. A busca usa os dados dos cadernos.</p>}
+          {f.tipo==="externa" && grupo.some(({q})=>(!f.provas.length||f.provas.includes(q.prova.id))&&!q.enunciado?.trim()) && <p className="tn-aviso">Para as questões sem enunciado, tenha a prova em mãos e marque a resposta aqui.</p>}
           {livres && <p className="tn-aviso">Nas discursivas você escreve a resposta e compara com o padrão. Não há correção automática.</p>}
         </>)}
 
@@ -513,7 +513,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             <span className="tn-grupo__rotulo">Opções</span>
             <div className="tn-opcoes">
               {!livres && <label className="tn-caixa"><input type="checkbox" checked={f.chave} onChange={e=>atualizar({chave:e.target.checked})}/>
-                <span>Só questões com gabarito{f.tipo==="objetiva" && <small>Desmarque para incluir as edições de 2021, 2023 e 2024 que ainda estão sem nota.</small>}</span></label>}
+                <span>Só questões com correção{f.tipo==="objetiva" && <small>Inclui respostas prováveis identificadas. Desmarque para incluir questões sem nota.</small>}</span></label>}
               <label className={"tn-caixa"+(temImagem?"":" tn-caixa--parada")}><input type="checkbox" checked={f.imagem} disabled={!temImagem&&!f.imagem} onChange={e=>atualizar({imagem:e.target.checked})}/>
                 <span>Só questões com imagem no enunciado{!temImagem && <small>Nenhuma questão desta prova tem imagem.</small>}</span></label>
               <label className="tn-caixa"><input type="checkbox" checked={!prefs.etiquetas} onChange={()=>alternarPreferencia("etiquetas")}/>

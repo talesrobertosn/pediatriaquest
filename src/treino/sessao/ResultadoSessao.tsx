@@ -8,7 +8,7 @@ import {calcularStreak,META_STREAK_DIARIA} from "../../estado/streak";
 import {registros} from "../historico";
 import {usarNome} from "../nome";
 import type {SessaoProps} from "../tipos";
-import type {Estado} from "./motor";
+import {AVISO_PROVAVEL,type Estado} from "./motor";
 import {resumoDaQuestao} from "./ResumoDoTema";
 import {ErrosAposSessao,ResultadoRevisao} from "./RevisaoDepois";
 import {SaldoTreino} from "./SaldoTreino";
@@ -21,7 +21,7 @@ const ROTULO={seguro:"Certeza",duvida:"Dúvida",chute:"Chute"} as const;
 const ICONE={seguro:CircleCheck,duvida:CircleHelp,chute:Dices} as const;
 const SITUACAO={certa:"certa",errada:"errada","sem-nota":"sem nota",pulada:"sem resposta"} as const;
 const incerta=(l:Linha)=>l.confianca==="duvida"||l.confianca==="chute";
-const descrever=(l:Linha)=>[SITUACAO[l.situacao],l.marcada&&"marcou "+l.marcada,l.situacao==="errada"&&l.gabarito&&"gabarito "+l.gabarito,
+const descrever=(l:Linha)=>[l.item.avaliacao==="parcial"?"parcial":SITUACAO[l.situacao],l.marcada&&"marcou "+l.marcada,l.situacao==="errada"&&l.gabarito&&"gabarito "+l.gabarito,
   incerta(l)&&ROTULO[l.confianca!].toLocaleLowerCase("pt-BR"),l.item.revisar&&"marcada para rever"].filter(Boolean).join(", ");
 
 function Secao({titulo,texto,children}:{titulo:string;texto?:string;children:ReactNode}){
@@ -104,7 +104,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
         <button onClick={()=>abrir(0)}><Eye aria-hidden="true"/>Revisar respostas</button>
       </div>
       <SaldoTreino historico={dados.historico}/>
-      {questoes.some(q=>q.prova.ano===2021&&q.prova.tipo==="objetiva")&&<small>A correção do TEP 2021 usa a chave provisória do PedCurso.</small>}
+      {questoes.some(q=>q.prova.ano===2021&&q.prova.tipo==="objetiva")&&<small>A correção do TEP 2021 usa uma chave provisória, que não é da banca.</small>}
     </section>
 
     <div ref={agora} className="rs-ancora rs-tela"><Secao titulo="O que fazer agora">
@@ -171,7 +171,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
         <ul className="rs-lista">{visiveis.map(l=><li key={l.q.id}><button onClick={()=>abrir(l.numero-1)}>
           <b data-situacao={l.situacao}>{l.numero}</b>
           <span><strong>{l.q.prova.nome} · Questão {l.q.numero}</strong>{l.q.enunciado&&<span className="rs-lista__trecho">{l.q.enunciado.slice(0,160)}{l.q.enunciado.length>160?"…":""}</span>}
-            <small>{l.q.tema} · {descrever(l)}{l.segundos?" · "+duracaoCurta(l.segundos):""}</small></span><ArrowRight aria-hidden="true"/></button></li>)}</ul>}
+            <small>{l.q.tema} · {descrever(l)}{!l.q.gabarito&&l.q.provavel&&" · "+AVISO_PROVAVEL}{l.segundos?" · "+duracaoCurta(l.segundos):""}</small></span><ArrowRight aria-hidden="true"/></button></li>)}</ul>}
       </div>
     </Secao>
 

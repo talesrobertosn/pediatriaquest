@@ -136,7 +136,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const duracao = estado.decorrido + (fim || pausada ? 0 : Math.max(0,agora-estado.inicio));
   const esgotado = !!limite && duracao >= limite;
   const status = (v:Questao) => estadoItem(v,itens[v.id],simulado,fim);
-  const pendente=(v:Questao)=>["Em branco","Rascunho"].includes(status(v));
+  const pendente=(v:Questao)=>["Em branco","Rascunho"].includes(status(v)) ||
+    (!simulado&&autoavaliavel(v)&&!itens[v.id]?.avaliacao);
   const feitas = questoes.filter(v=>!pendente(v)).length;
   const marcadas = questoes.filter(v=>itens[v.id]?.revisar);
   const rascunhos = questoes.filter(v=>status(v)==="Rascunho").length;
@@ -269,10 +270,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     // A discursiva com resposta esperada entra no histórico quando a pessoa diz como foi.
     if(!autoavaliavel(q)) registrar([confirmar(q,novo.itens[q.id],modo,data)]);
   }
-  function avaliar(avaliacao:Avaliacao){
+  function avaliar(avaliacao:Avaliacao,notasItens?:Item["notasItens"]){
     if(!corrigir||item.avaliacao) return;
     entregar(()=>{
-      const novo={...item,enviada:true,avaliacao};
+      const novo={...item,enviada:true,avaliacao,notasItens};
       if(gravar({...estado,itens:{...itens,[q.id]:novo}})) registrar([confirmar(q,novo,modo,Date.now())]);
     });
   }

@@ -306,6 +306,7 @@ export function numeros(periodo: Evento[], todos: Evento[], acervo: number, agor
 
 /** Resultado por caderno de prova: respostas e acerto no período, e quanto do caderno já foi visto no histórico. */
 export function porProva(questoes: Questao[], periodo: Evento[], todos: Evento[]) {
+  const provaveis = new Set(questoes.filter(q=>!q.gabarito&&q.provavel).map(q=>q.id));
   const vistas = new Map<string, Set<string>>();
   for (const e of todos) { const s = vistas.get(e.prova) ?? new Set(); s.add(e.id); vistas.set(e.prova, s); }
   const provas = new Map<string, { id: string; nome: string; ano: number; tipo: string; total: number; ids: string[] }>();
@@ -315,7 +316,7 @@ export function porProva(questoes: Questao[], periodo: Evento[], todos: Evento[]
   }
   return [...provas.values()].map((p) => {
     const ev = periodo.filter((e) => e.prova === p.id);
-    return { ...p, vistas: vistas.get(p.id)?.size ?? 0, respostas: ev.length, ...soma(ev) };
+    return { ...p, provavel:ev.some(e=>e.correta!==null&&provaveis.has(e.id)), vistas: vistas.get(p.id)?.size ?? 0, respostas: ev.length, ...soma(ev) };
   }).filter((p) => p.respostas > 0).sort((a, b) => b.ano - a.ano || b.respostas - a.respostas);
 }
 

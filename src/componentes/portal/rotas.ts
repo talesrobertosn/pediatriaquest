@@ -52,6 +52,7 @@ export const GRUPOS: Grupo[] = [
   {
     id: "estudar", titulo: "Estudar",
     itens: [
+      { destino: "/provas", rotulo: "Provas", texto: "Escolha a banca e o ano ou refaça as erradas.", icone: "menu-2", chaves: "tep ten ufg unicamp ses-pe ufcspa discursivas" },
       { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "menu-2", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
       { destino: "/simulado-nacional", rotulo: "Simulado Nacional", texto: "Faça a prova do mês e compare sua nota com a turma.", icone: "treinar", chaves: "tep simulado prova nacional ranking vespera" },
       { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-3", chaves: "historico sessoes continuar retomar resultado" },
@@ -124,7 +125,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * Os primeiros trechos de endereço que o site sabe abrir (src/App.tsx). "sessao" precisa de uma chave e "questao", do
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
-export const ROTAS_DO_SITE = [...(investigacao ? ["investiga"] : []), "", "treinar", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
+export const ROTAS_DO_SITE = [...(investigacao ? ["investiga"] : []), "", "treinar", "provas", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
   "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "vacinas", "sobre", "planos", "minha-conta", "termos", "privacidade", "contato", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
