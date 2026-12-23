@@ -5,6 +5,9 @@ type Banco = {provas:Prova[]; temas:Record<string,Classificacao>; itens:Questao[
 declare const __VERSAO_ACERVO__:string;
 const versao=typeof __VERSAO_ACERVO__==="string"?__VERSAO_ACERVO__:"";
 const url=import.meta.env.BASE_URL+"treino.json"+(versao?"?v="+versao:"");
+declare const __VERSAO_INDICADORES__:string;
+const versaoIndice=typeof __VERSAO_INDICADORES__==="string"?__VERSAO_INDICADORES__:"";
+const urlIndice=import.meta.env.BASE_URL+"provas/indicadores.json"+(versaoIndice?"?v="+versaoIndice:"");
 let carregando:Promise<Questao[]>|undefined;
 let comEdicoes:{versao:number;questoes:Promise<Questao[]>}|undefined;
 
@@ -25,8 +28,9 @@ async function baixar(endereco:string):Promise<Banco>{
   for(let tentativa=0;;tentativa++){
     let resposta:Response;
     try{
-      // Apenas o JSON público tem versão por conteúdo. No servidor local, sempre revalidar.
-      resposta=await fetch(endereco,{cache:tentativa?"reload":versao&&endereco===url?"force-cache":"no-cache"});
+      // O índice e a prova têm versões independentes. Em desenvolvimento sempre revalidamos.
+      const versionado=(versao&&endereco===url)||(versaoIndice&&endereco===urlIndice);
+      resposta=await fetch(endereco,{cache:tentativa?"reload":versionado?"force-cache":"no-cache"});
       if(resposta.ok){
         const banco:Banco=await resposta.json();
         if(!Array.isArray(banco?.provas)||!banco.provas.length||!Array.isArray(banco.itens)||
@@ -80,7 +84,7 @@ let indice:typeof comEdicoes;
 export function indicadores(){
   const versao=versaoDasEdicoes();
   if(indice?.versao!==versao){
-    const questoes=comAjustes(lerBanco(import.meta.env.BASE_URL+"provas/indicadores.json"))
+    const questoes=comAjustes(lerBanco(urlIndice))
       .catch(e=>{indice=undefined;throw e});
     indice={versao,questoes};
   }
