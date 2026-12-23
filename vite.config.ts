@@ -46,15 +46,18 @@ function acervo():Plugin {
       })))});
   }
   let banco:string;
+  let indice:string;
   return {
     name:"acervo-ped",
     config(_,ambiente){
-      let versao="";
+      let versao="",versaoIndice="";
       if(ambiente.command==="build"){
         banco=montar();
+        indice=indicadores(banco);
+        versaoIndice=createHash("sha256").update(indice).digest("hex").slice(0,20);
         versao=createHash("sha256").update(banco).digest("hex").slice(0,20);
       }
-      return {define:{__VERSAO_ACERVO__:JSON.stringify(versao)}};
+      return {define:{__VERSAO_ACERVO__:JSON.stringify(versao),__VERSAO_INDICADORES__:JSON.stringify(versaoIndice)}};
     },
     configureServer(server){
       for(const [nome,gerar] of Object.entries({"treino.json":montar,"provas/indicadores.json":()=>indicadores(montar())})){
@@ -66,7 +69,7 @@ function acervo():Plugin {
     },
     generateBundle(){
       this.emitFile({type:"asset",fileName:"treino.json",source:banco});
-      this.emitFile({type:"asset",fileName:"provas/indicadores.json",source:indicadores(banco)});
+      this.emitFile({type:"asset",fileName:"provas/indicadores.json",source:indice});
     }
   };
 }
