@@ -1,0 +1,548 @@
+{
+ "area": "Emergências",
+ "subtema": "Choque e sepse",
+ "cartoes": [
+  {
+   "id": "choque-01",
+   "frente": "Choque se define pela pressão arterial ou pela perfusão?",
+   "verso": "==Pela perfusão.== É entrega de oxigênio insuficiente para o que os tecidos gastam [[Pronto-Socorro USP, cap. 5, p. 121]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": 121
+   },
+   "resumo": "choque-e-sepse#a-conta-que-o-corpo-nao-consegue-fechar",
+   "questoes": []
+  },
+  {
+   "id": "choque-02",
+   "frente": "Que três fatores determinam o volume de cada batimento?",
+   "verso": "==Pré-carga, contratilidade e pós-carga== [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 82]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 8 (Choque)",
+    "pagina": 82
+   },
+   "resumo": "choque-e-sepse#a-conta-que-o-corpo-nao-consegue-fechar",
+   "questoes": []
+  },
+  {
+   "id": "choque-03",
+   "frente": "No choque séptico da criança, o que aparece primeiro: taquicardia ou hipotensão?",
+   "verso": "==Taquicardia.== A hipotensão é tardia e não é necessária para o diagnóstico [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 14, p. 275]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 14 (Abordagem da sepse e choque séptico na unidade de emergência)",
+    "pagina": 275
+   },
+   "questoes": [
+    "tep-2013-21"
+   ],
+   "resumo": "choque-e-sepse#a-pressao-normal-que-engana"
+  },
+  {
+   "id": "choque-04",
+   "frente": "Qual é a sistólica mínima esperada de 1 a 10 anos?",
+   "verso": "==70 + 2 x idade em anos==, em mmHg [[Urgências e emergências pediátricas 2023 Soperj, cap. 2, p. 35]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 2 (Abordagem do paciente grave na emergência)",
+    "pagina": 35
+   },
+   "resumo": "choque-e-sepse#a-pressao-normal-que-engana",
+   "questoes": []
+  },
+  {
+   "id": "choque-05",
+   "frente": "Qual é a sistólica mínima esperada de 1 a 12 meses?",
+   "verso": "==70 mmHg== [[Urgências e emergências pediátricas 2023 Soperj, cap. 2, p. 35]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 2 (Abordagem do paciente grave na emergência)",
+    "pagina": 35
+   },
+   "resumo": "choque-e-sepse#a-pressao-normal-que-engana",
+   "questoes": []
+  },
+  {
+   "id": "choque-06",
+   "frente": "Lactente de 11 meses com diarreia, enchimento de 3 segundos, pulsos finos e pressão de 90 x 40. Choque compensado ou descompensado?",
+   "verso": "==Compensado.== A sistólica está acima do mínimo de 70 para a idade [[Urgências e emergências pediátricas 2023 Soperj, cap. 2, p. 35]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 2 (Abordagem do paciente grave na emergência)",
+    "pagina": 35
+   },
+   "questoes": [
+    "tep-2016-40"
+   ],
+   "resumo": "choque-e-sepse#a-pressao-normal-que-engana"
+  },
+  {
+   "id": "choque-07",
+   "frente": "O que separa o choque descompensado do compensado?",
+   "verso": "==Sistólica abaixo do percentil 5 da idade.== Enchimento lento e sonolência mostram gravidade, mas não mudam o nome [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 4, p. 1116]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 4 (Politraumatizado)",
+    "pagina": 1116
+   },
+   "questoes": [
+    "tep-2016-40"
+   ],
+   "resumo": "choque-e-sepse#a-pressao-normal-que-engana"
+  },
+  {
+   "id": "choque-08",
+   "frente": "Na hemorragia da criança, a hipotensão costuma surgir depois de perder quanto da volemia?",
+   "verso": "==Mais de 45%==, segundo o Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 4, p. 1116]]. A Soperj já espera queda acima de 30% [[Urgências e emergências pediátricas 2023 Soperj, cap. 52, p. 536]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 4 (Politraumatizado)",
+    "pagina": 1116
+   },
+   "resumo": "choque-e-sepse#a-pressao-normal-que-engana",
+   "questoes": []
+  },
+  {
+   "id": "choque-09",
+   "frente": "Qual é o tipo de choque mais comum na criança?",
+   "verso": "==Hipovolêmico== [[Pronto-Socorro USP, cap. 5, p. 122]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": 122
+   },
+   "resumo": "choque-e-sepse#bomba-tanque-cano-ou-obstrucao",
+   "questoes": []
+  },
+  {
+   "id": "choque-10",
+   "frente": "Que achados do exame apontam choque cardiogênico?",
+   "verso": "==Galope, hepatomegalia, crepitações e turgência jugular==, com má perfusão [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 84]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 8 (Choque)",
+    "pagina": 84
+   },
+   "resumo": "choque-e-sepse#bomba-tanque-cano-ou-obstrucao",
+   "questoes": []
+  },
+  {
+   "id": "choque-11",
+   "frente": "Que volume se usa por vez no choque cardiogênico, se for preciso expandir?",
+   "verso": "==5 a 10 mL/kg, em pelo menos 10 a 20 minutos==, com reavaliação [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 88]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 8 (Choque)",
+    "pagina": 88
+   },
+   "resumo": "choque-e-sepse#bomba-tanque-cano-ou-obstrucao",
+   "questoes": []
+  },
+  {
+   "id": "choque-12",
+   "frente": "Trauma, choque, murmúrio abolido e timpanismo de um lado. Radiografia antes da descompressão?",
+   "verso": "==Não.== É pneumotórax hipertensivo: descomprimir com agulha e depois drenar [[Urgências e emergências pediátricas 2023 Soperj, cap. 52, p. 535]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 52 (Atendimento ao paciente politraumatizado)",
+    "pagina": 535
+   },
+   "resumo": "choque-e-sepse#bomba-tanque-cano-ou-obstrucao",
+   "questoes": []
+  },
+  {
+   "id": "choque-13",
+   "frente": "Quais são os três achados da tríade de BECK?",
+   "verso": "==Jugular distendida, hipotensão e bulhas abafadas== [[Urgências e emergências pediátricas 2023 Soperj, cap. 52, p. 536]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 52 (Atendimento ao paciente politraumatizado)",
+    "pagina": 536
+   },
+   "resumo": "choque-e-sepse#bomba-tanque-cano-ou-obstrucao",
+   "questoes": []
+  },
+  {
+   "id": "choque-14",
+   "frente": "Recém-nascido em choque com pulsos femorais ausentes. Que droga iniciar na suspeita?",
+   "verso": "==Prostaglandina E1==, para reabrir o canal arterial [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1253]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": 1253
+   },
+   "resumo": "choque-e-sepse#bomba-tanque-cano-ou-obstrucao",
+   "questoes": []
+  },
+  {
+   "id": "choque-15",
+   "frente": "Trauma cervical, hipotensão, pele quente e sem taquicardia. Que choque é esse?",
+   "verso": "==Neurogênico==, por perda do comando simpático [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 85]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 8 (Choque)",
+    "pagina": 85
+   },
+   "resumo": "choque-e-sepse#bomba-tanque-cano-ou-obstrucao",
+   "questoes": []
+  },
+  {
+   "id": "choque-16",
+   "frente": "No choque frio, como está o enchimento capilar?",
+   "verso": "==Lento, acima de 2 segundos==, com extremidades frias e pulsos finos [[Pronto-Socorro USP, cap. 5, p. 127]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": 127
+   },
+   "questoes": [
+    "tep-2013-21"
+   ],
+   "resumo": "choque-e-sepse#reconhecer-a-sepse-sem-esperar-o-escore"
+  },
+  {
+   "id": "choque-17",
+   "frente": "Pelos critérios Phoenix, quando há sepse?",
+   "verso": "Infecção suspeita ou confirmada com ==2 pontos ou mais== no escore [[Critérios Phoenix, JAMA 2024, manuscrito dos autores, p. 30]]",
+   "fonte": {
+    "livro": "International Consensus Criteria for Pediatric Sepsis and Septic Shock (critérios Phoenix), Schlapbach e colaboradores",
+    "edicao": "JAMA, 2024 (referência internacional, manuscrito aceito dos autores)",
+    "capitulo": "Tabela do Phoenix Sepsis Score e quadro de conceitos",
+    "pagina": 30
+   },
+   "resumo": "choque-e-sepse#reconhecer-a-sepse-sem-esperar-o-escore",
+   "questoes": []
+  },
+  {
+   "id": "choque-18",
+   "frente": "Que expressões os critérios Phoenix abandonaram?",
+   "verso": "==Síndrome da resposta inflamatória sistêmica e sepse grave== [[Critérios Phoenix, JAMA 2024, manuscrito dos autores, p. 33]]",
+   "fonte": {
+    "livro": "International Consensus Criteria for Pediatric Sepsis and Septic Shock (critérios Phoenix), Schlapbach e colaboradores",
+    "edicao": "JAMA, 2024 (referência internacional, manuscrito aceito dos autores)",
+    "capitulo": "Tabela do Phoenix Sepsis Score e quadro de conceitos",
+    "pagina": 33
+   },
+   "resumo": "choque-e-sepse#reconhecer-a-sepse-sem-esperar-o-escore",
+   "questoes": []
+  },
+  {
+   "id": "choque-19",
+   "frente": "O escore Phoenix serve para triagem na emergência?",
+   "verso": "==Não.== Ele define sepse; o tratamento começa pelo exame [[Critérios Phoenix, JAMA 2024, manuscrito dos autores, p. 15]]",
+   "fonte": {
+    "livro": "International Consensus Criteria for Pediatric Sepsis and Septic Shock (critérios Phoenix), Schlapbach e colaboradores",
+    "edicao": "JAMA, 2024 (referência internacional, manuscrito aceito dos autores)",
+    "capitulo": "Tabela do Phoenix Sepsis Score e quadro de conceitos",
+    "pagina": 15
+   },
+   "resumo": "choque-e-sepse#reconhecer-a-sepse-sem-esperar-o-escore",
+   "questoes": []
+  },
+  {
+   "id": "choque-20",
+   "frente": "No choque séptico, qual é o prazo máximo para o antibiótico?",
+   "verso": "==1 hora== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1190]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 12 (Choque séptico, Surviving Sepsis Campaign 2020)",
+    "pagina": 1190
+   },
+   "resumo": "choque-e-sepse#a-primeira-hora-tudo-ao-mesmo-tempo",
+   "questoes": []
+  },
+  {
+   "id": "choque-21",
+   "frente": "A hemocultura não foi colhida e a criança está em choque. O antibiótico espera?",
+   "verso": "==Não.== A coleta vem antes só se não atrasar a dose [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1190]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 12 (Choque séptico, Surviving Sepsis Campaign 2020)",
+    "pagina": 1190
+   },
+   "questoes": [
+    "tep-2013-21"
+   ],
+   "resumo": "choque-e-sepse#a-primeira-hora-tudo-ao-mesmo-tempo"
+  },
+  {
+   "id": "choque-22",
+   "frente": "Escolar com febre, púrpura e enchimento de 3 segundos. O que não pode faltar na conduta inicial?",
+   "verso": "==Oxigênio, acesso, etapa rápida de volume, antibiótico e exames, juntos== [[Urgências e emergências pediátricas 2023 Soperj, cap. 39, p. 407]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 39 (Doenças exantemáticas)",
+    "pagina": 407
+   },
+   "questoes": [
+    "tep-2013-36"
+   ],
+   "resumo": "choque-e-sepse#a-primeira-hora-tudo-ao-mesmo-tempo"
+  },
+  {
+   "id": "choque-23",
+   "frente": "Suspeita de meningococcemia com choque. Faz punção lombar agora?",
+   "verso": "==Não.== O choque é a exceção; trata-se primeiro [[Urgências e emergências pediátricas 2023 Soperj, cap. 39, p. 407]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 39 (Doenças exantemáticas)",
+    "pagina": 407
+   },
+   "resumo": "choque-e-sepse#a-primeira-hora-tudo-ao-mesmo-tempo",
+   "questoes": []
+  },
+  {
+   "id": "choque-24",
+   "frente": "Veia não obtida em cerca de 90 segundos na criança em choque. Qual é o próximo acesso?",
+   "verso": "==Intraósseo== [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 388]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 37 (Sepse e choque séptico)",
+    "pagina": 388
+   },
+   "resumo": "choque-e-sepse#a-primeira-hora-tudo-ao-mesmo-tempo",
+   "questoes": []
+  },
+  {
+   "id": "choque-25",
+   "frente": "Vinte mL/kg em duas horas tratam o choque?",
+   "verso": "==Não.== A dose está certa, mas a etapa precisa ser rápida, em 10 a 20 minutos [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 388]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 37 (Sepse e choque séptico)",
+    "pagina": 388
+   },
+   "questoes": [
+    "tep-2013-36"
+   ],
+   "resumo": "choque-e-sepse#vinte-por-quilo-em-que-velocidade-e-em-que-hospital"
+  },
+  {
+   "id": "choque-26",
+   "frente": "Choque séptico, sem terapia intensiva e sem hipotensão. Faz etapa rápida?",
+   "verso": "==Não.== Volume de manutenção e reavaliação [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1191]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 12 (Choque séptico, Surviving Sepsis Campaign 2020)",
+    "pagina": 1191
+   },
+   "resumo": "choque-e-sepse#vinte-por-quilo-em-que-velocidade-e-em-que-hospital",
+   "questoes": []
+  },
+  {
+   "id": "choque-27",
+   "frente": "Que sinais mandam parar o volume, mesmo com choque persistente?",
+   "verso": "==Hepatomegalia, crepitações e galope== [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 389]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 37 (Sepse e choque séptico)",
+    "pagina": 389
+   },
+   "resumo": "choque-e-sepse#vinte-por-quilo-em-que-velocidade-e-em-que-hospital",
+   "questoes": []
+  },
+  {
+   "id": "choque-28",
+   "frente": "Qual é o cristaloide preferido no choque séptico?",
+   "verso": "==Balanceado, como o Ringer lactato==. O soro fisiológico serve se for o que há [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1190]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 12 (Choque séptico, Surviving Sepsis Campaign 2020)",
+    "pagina": 1190
+   },
+   "resumo": "choque-e-sepse#vinte-por-quilo-em-que-velocidade-e-em-que-hospital",
+   "questoes": []
+  },
+  {
+   "id": "choque-29",
+   "frente": "Qual é o volume de cada etapa no recém-nascido em choque séptico?",
+   "verso": "==10 mL/kg==, no máximo duas vezes [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 945]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 945
+   },
+   "resumo": "choque-e-sepse#vinte-por-quilo-em-que-velocidade-e-em-que-hospital",
+   "questoes": []
+  },
+  {
+   "id": "choque-30",
+   "frente": "Choque depois de volume, extremidades vermelhas, enchimento de 1 segundo, débito alto e hipotensão. Qual droga?",
+   "verso": "==Noradrenalina==, porque falta resistência vascular [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 14, p. 277]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 14 (Abordagem da sepse e choque séptico na unidade de emergência)",
+    "pagina": 277
+   },
+   "questoes": [
+    "tep-2008-3"
+   ],
+   "resumo": "choque-e-sepse#forca-ou-aperto-escolher-a-droga-pelo-que-falta"
+  },
+  {
+   "id": "choque-31",
+   "frente": "Lactente frio, moteado, enchimento de 4 segundos e hipotenso na sepse. Volume e qual droga?",
+   "verso": "==Adrenalina==, de 0,05 a 0,3 mcg/kg/min [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 14, p. 277]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 14 (Abordagem da sepse e choque séptico na unidade de emergência)",
+    "pagina": 277
+   },
+   "questoes": [
+    "tep-2014-2"
+   ],
+   "resumo": "choque-e-sepse#forca-ou-aperto-escolher-a-droga-pelo-que-falta"
+  },
+  {
+   "id": "choque-32",
+   "frente": "Dá para começar vasoativo sem acesso central?",
+   "verso": "==Sim, em veia periférica ou intraóssea==, com solução diluída [[Pronto-Socorro USP, cap. 5, p. 135]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": 135
+   },
+   "resumo": "choque-e-sepse#forca-ou-aperto-escolher-a-droga-pelo-que-falta",
+   "questoes": []
+  },
+  {
+   "id": "choque-33",
+   "frente": "Em que grupo a dopamina ainda é a primeira escolha no choque séptico?",
+   "verso": "==No recém-nascido== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 946]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 946
+   },
+   "resumo": "choque-e-sepse#forca-ou-aperto-escolher-a-droga-pelo-que-falta",
+   "questoes": []
+  },
+  {
+   "id": "choque-34",
+   "frente": "Quem deve receber hidrocortisona no choque séptico sem discussão?",
+   "verso": "==Quem tem risco de insuficiência suprarrenal==: uso de corticoide, doença do eixo, púrpura fulminante [[Pronto-Socorro USP, cap. 5, p. 136]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": 136
+   },
+   "resumo": "choque-e-sepse#quando-volume-e-droga-nao-bastam",
+   "questoes": []
+  },
+  {
+   "id": "choque-35",
+   "frente": "Que sedativo se evita na intubação do choque séptico, e por quê?",
+   "verso": "==Etomidato==, porque suprime a produção de cortisol [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 14, p. 277]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 14 (Abordagem da sepse e choque séptico na unidade de emergência)",
+    "pagina": 277
+   },
+   "resumo": "choque-e-sepse#quando-volume-e-droga-nao-bastam",
+   "questoes": []
+  },
+  {
+   "id": "choque-36",
+   "frente": "Febre de 40 °C, exantema difuso, mucosas vermelhas, vômitos e hipotensão. Qual é a hipótese?",
+   "verso": "==Síndrome do choque tóxico== [[Pronto-Socorro USP, cap. 46, p. 826]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 46 (Síndrome do choque tóxico)",
+    "pagina": 826
+   },
+   "questoes": [
+    "tep-2004-13"
+   ],
+   "resumo": "choque-e-sepse#febre-pele-vermelha-e-pressao-no-chao"
+  },
+  {
+   "id": "choque-37",
+   "frente": "Por que associar clindamicina no choque tóxico?",
+   "verso": "==Ela diminui a produção da toxina== [[Pronto-Socorro USP, cap. 46, p. 830]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 46 (Síndrome do choque tóxico)",
+    "pagina": 830
+   },
+   "resumo": "choque-e-sepse#febre-pele-vermelha-e-pressao-no-chao",
+   "questoes": []
+  },
+  {
+   "id": "choque-38",
+   "frente": "A hemocultura negativa afasta choque tóxico estafilocócico?",
+   "verso": "==Não.== A bacteremia ocorre em menos de 5% dos casos [[Pronto-Socorro USP, cap. 46, p. 824]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 46 (Síndrome do choque tóxico)",
+    "pagina": 824
+   },
+   "resumo": "choque-e-sepse#febre-pele-vermelha-e-pressao-no-chao",
+   "questoes": []
+  },
+  {
+   "id": "choque-39",
+   "frente": "Anafilaxia com hipotensão e sem dispneia intensa. Em que posição fica o paciente?",
+   "verso": "==Deitado de costas, com as pernas elevadas== [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 529]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": 529
+   },
+   "questoes": [
+    "tep-2017-41"
+   ],
+   "resumo": "choque-e-sepse#deitar-primeiro-e-nunca-por-em-pe"
+  },
+  {
+   "id": "choque-40",
+   "frente": "Qual é a dose e o local da adrenalina na anafilaxia?",
+   "verso": "==0,01 mg/kg intramuscular, na face anterolateral da coxa== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "resumo": "choque-e-sepse#deitar-primeiro-e-nunca-por-em-pe",
+   "questoes": []
+  }
+ ]
+}
