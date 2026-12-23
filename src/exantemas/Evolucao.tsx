@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import type { Fonte } from "../../nucleo/investiga";
-import { Figura } from "../investiga/Cena";
 import { faixas, limites, noDia, proximoDia, type Ficha } from "./modelo";
 
 export function Citacao({ f }: { f: Fonte }) {
@@ -11,82 +10,6 @@ export function Citacao({ f }: { f: Fonte }) {
     </small>
   );
 }
-// Centro, largura, altura e rotação em relação à pintura completa.
-type Area = [number, number, number, number, number?];
-const crianca: Record<string, Area[]> = {
-  "couro-cabeludo": [[50, 6, 31, 9]],
-  "atras-da-orelha": [
-    [36, 15, 6, 8],
-    [64, 15, 6, 8],
-  ],
-  rosto: [[50, 16, 25, 13]],
-  olhos: [
-    [44, 14.5, 7, 4],
-    [56, 14.5, 7, 4],
-  ],
-  pescoco: [[50, 25, 14, 5]],
-  tronco: [[50, 39, 30, 26]],
-  axilas: [
-    [34, 35, 6, 5],
-    [66, 35, 6, 5],
-  ],
-  virilha: [[50, 59, 21, 6]],
-  bracos: [
-    [30, 35, 8, 14, 8],
-    [70, 35, 8, 14, -8],
-    [22, 47, 8, 14, 24],
-    [78, 47, 8, 14, -24],
-  ],
-  maos: [
-    [14, 57, 11, 9, 23],
-    [86, 57, 11, 9, -23],
-  ],
-  pernas: [
-    [39, 79, 11, 25, 4],
-    [61, 79, 11, 25, -4],
-  ],
-  pes: [
-    [35, 95, 13, 6],
-    [65, 95, 13, 6],
-  ],
-};
-const bebe: Record<string, Area[]> = {
-  "couro-cabeludo": [[52, 9, 40, 10]],
-  "atras-da-orelha": [
-    [30, 27, 7, 11],
-    [74, 27, 7, 11],
-  ],
-  rosto: [[52, 25, 36, 26]],
-  olhos: [
-    [44, 27, 10, 7],
-    [63, 27, 10, 7],
-  ],
-  pescoco: [[52, 41, 12, 3]],
-  tronco: [[52, 50, 29, 15]],
-  axilas: [
-    [36, 49, 6, 5],
-    [68, 49, 6, 5],
-  ],
-  virilha: [[52, 68, 21, 9]],
-  bracos: [
-    [30, 49, 16, 8, -14],
-    [74, 49, 16, 8, 14],
-  ],
-  maos: [
-    [16, 50, 12, 8],
-    [88, 50, 12, 8],
-  ],
-  pernas: [
-    [33, 72, 18, 15],
-    [71, 72, 18, 15],
-    [35, 82, 16, 9, 42],
-    [69, 82, 16, 9, -42],
-  ],
-  pes: [
-    [41, 91, 11, 10],
-    [62, 91, 11, 10],
-  ],
-};
 const rotulos: Record<string, string> = {
   "atras-da-orelha": "atrás da orelha",
   "couro-cabeludo": "couro cabeludo",
@@ -97,58 +20,31 @@ const rotulos: Record<string, string> = {
   maos: "mãos",
   pes: "pés",
 };
-/** A criança pintada com as regiões da lesão acesas. Sem dia, mostra a distribuição completa. */
-export function Pintura({ d, dia = Infinity }: { d: Ficha; dia?: number }) {
+/** O caminho da lesão pelo corpo, em ordem. A etapa já alcançada no dia fica acesa. */
+export function Caminho({ d, dia = Infinity }: { d: Ficha; dia?: number }) {
   const c = d.corpo;
   if (!c) return null;
-  const { febre, regioes } = noDia(d, dia);
-  const pequeno =
-    ["rn", "lactente", "um-dois"].some((i) => d.idades[i] === 3) &&
-    !["pre-escolar", "escolar", "adolescente"].some((i) => d.idades[i] === 3);
-  const mapa = pequeno ? bebe : crianca;
+  const { regioes } = noDia(d, dia);
+  const nome = (r: string) => rotulos[r] ?? r;
   return (
-    <span
-      aria-hidden="true"
-      className="ex-pintura"
-      style={{ aspectRatio: pequeno ? "768/1024" : "656/1199" }}
-    >
-      <Figura nome={(pequeno ? "lactente" : "crianca") + (febre ? "-febre" : "")} />
-      {[...new Set([...regioes, ...(c.poupa ?? [])])].flatMap((r) =>
-        mapa[r]?.map(([x, y, w, h, a], i) => (
-          <i
-            key={r + i}
-            className={c.poupa?.includes(r) ? "poupa" : d.grupo}
-            style={{
-              left: x + "%",
-              top: y + "%",
-              width: w + "%",
-              height: h + "%",
-              transform: "translate(-50%,-50%) rotate(" + (a ?? 0) + "deg)",
-              opacity: c.reforca?.includes(r) ? 1 : undefined,
-            }}
-          />
-        )),
-      )}
-    </span>
-  );
-}
-export function Corpo({ d, dia }: { d: Ficha; dia: number }) {
-  const c = d.corpo;
-  if (!c) return null;
-  const { febre, regioes } = noDia(d, dia);
-  const areas = [...new Set([...regioes, ...(c.poupa ?? [])])];
-  return (
-    <div className="ex-corpo">
-      <Pintura {...{ d, dia }} />
-      <div aria-live="polite">
-        {febre && <b>Com febre</b>}
-        {areas.map((r) => (
-          <span key={r}>
-            {c.poupa?.includes(r) ? "Poupa " : c.reforca?.includes(r) ? "Reforça " : ""}
-            {rotulos[r] ?? r}
-          </span>
+    <div className="ex-caminho">
+      <ol aria-label="Por onde a lesão passa">
+        {c.passos.map((p, i) => (
+          <li key={i} data-acesa={p.some((r) => regioes.includes(r))}>
+            {p.map(nome).join(", ")}
+          </li>
         ))}
-      </div>
+      </ol>
+      {!!c.reforca?.length && (
+        <p>
+          <b>Mais intensa em</b> {c.reforca.map(nome).join(", ")}
+        </p>
+      )}
+      {!!c.poupa?.length && (
+        <p>
+          <b>Poupa</b> {c.poupa.map(nome).join(", ")}
+        </p>
+      )}
     </div>
   );
 }
@@ -271,7 +167,7 @@ export function Evolucao({ d }: { d: Ficha }) {
   return (
     <div className="ex-evolucao">
       {d.tempo && <Cursor {...{ e, dia, mudar }} ds={[d]} />}
-      <Corpo {...{ d, dia }} />
+      <Caminho {...{ d, dia }} />
       {d.tempo && <Faixas {...{ d, e, dia }} />}
       {d.tempo && d.corpo && d.corpo.passos.length > 1 && (
         <small>

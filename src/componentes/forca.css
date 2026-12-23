@@ -1,0 +1,33 @@
+.forca {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 13.5px/1.2 var(--fonte-texto);
+  color: var(--ped-texto-2);
+  white-space: nowrap;
+}
+.forca > span {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.forca i {
+  width: 5px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--ped-traco);
+}
+.forca i:nth-child(2) {
+  height: 11px;
+}
+.forca i:nth-child(3) {
+  height: 15px;
+}
+.forca i:first-child,
+.forca[data-forca^="combina"] i:nth-child(2),
+.forca[data-forca="combina muito"] i {
+  background: currentColor;
+}
+.forca[data-forca^="combina"] {
+  color: var(--ped-marca-forte);
+}

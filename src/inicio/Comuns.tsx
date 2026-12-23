@@ -1,14 +1,10 @@
 import {useEffect,useMemo,useState,type CSSProperties,type ReactNode} from "react";
-import {ArrowRight,BookOpen,CalendarDays,Calculator,Clock3,Medal,Star,TrendingUp} from "lucide-react";
-import {ferramentas} from "../../nucleo/catalogo";
-import {Objeto} from "../componentes/Objeto";
+import {ArrowRight,BookOpen,CalendarDays,Clock3,Star} from "lucide-react";
 import {Personagem} from "../componentes/Personagem";
 import {amigos,nomes,useTurma} from "../componentes/Turma";
-import {calcular} from "../treino/conquistas/motor";
 import {ler} from "../treino/historico";
 import {DATA_PROVAVEL_TEP,duracao,lerPlano} from "../treino/ritmo";
 import {chaveDoDia,somarDias} from "../util/dia";
-import type {Prova,Questao} from "../treino/tipos";
 import {usarProximidade} from "./usarProximidade";
 import {biblioteca,type ResumoBiblioteca} from "./dados";
 
@@ -29,41 +25,6 @@ export function Cabeca({id,titulo,texto,children,centro}:{id:string;titulo:strin
     <div><h2 id={id}>{titulo}</h2>{texto&&<p>{texto}</p>}</div>
     {children}
   </header>;
-}
-
-const curtos:Record<string,string>={
-  "hidratacao-manutencao":"Hidratação de manutenção","pecarn-menor-2":"PECARN em menores de 2 anos","taxa-infusao-glicose":"Taxa de infusão de glicose",
-};
-const destaques=["hidratacao-manutencao","apgar","pecarn-menor-2","taxa-infusao-glicose"];
-const totalEmblemas=calcular({historico:[],favoritas:[],notas:{}},[],[],0).emblemas.length;
-
-/** Os dois banners de destaque. No Orto são Ranking e Classificações; aqui, Conquistas e Calculadoras. */
-export function Banners({conquistadas}:{conquistadas?:number}){
-  const emDestaque=destaques.map(id=>ferramentas.find(f=>f.id===id)).filter(f=>!!f);
-  return <div className="ini-banners">
-    <section className="ini-banner" aria-labelledby="ini-b-conquistas">
-      <Cena lugar="ranking"/>
-      <div className="ini-banner__texto">
-        <p className="ini-selo ini-selo--claro"><Medal size={15} aria-hidden="true"/> Conquistas</p>
-        <h2 id="ini-b-conquistas">Cada dia de estudo <em>vira emblema</em></h2>
-        <p>{conquistadas!==undefined?<>Você tem <b>{conquistadas} de {totalEmblemas}</b> emblemas. </>:<><b>{totalEmblemas} emblemas</b> para conquistar, da primeira questão aos sete dias seguidos. </>}
-          O ranking entre alunos está em preparo.</p>
-        <a className="ini-botao-cena" href="#/conquistas">Ver conquistas <ArrowRight size={17} aria-hidden="true"/></a>
-      </div>
-    </section>
-    <section className="ini-banner" aria-labelledby="ini-b-calculadoras">
-      <Cena lugar="calculadoras"/>
-      <div className="ini-banner__texto">
-        <p className="ini-selo ini-selo--claro"><Calculator size={15} aria-hidden="true"/> Calculadoras</p>
-        <h2 id="ini-b-calculadoras">Escores e contas <em>do plantão</em></h2>
-        <p><b>{ferramentas.length} ferramentas</b> em teste. Ainda não foram revisadas pela pediatra: não usar com paciente.</p>
-        <ul className="ini-banner__fichas" aria-label="Calculadoras em destaque">
-          {emDestaque.map(f=><li key={f.id}><a href={"#/calculadoras/"+f.id}>{curtos[f.id]??f.nome}</a></li>)}
-        </ul>
-        <a className="ini-botao-cena" href="#/calculadoras">Abrir calculadoras <ArrowRight size={17} aria-hidden="true"/></a>
-      </div>
-    </section>
-  </div>;
 }
 
 const lombadas=["Neonatologia","Infectologia","Respiratório","Crescimento e nutrição","Imunizações","Emergência",
@@ -124,29 +85,6 @@ export function QuadroTurma(){
       <b>Ver o projeto <ArrowRight size={16} aria-hidden="true"/></b>
     </span>
   </a>;
-}
-
-/** O que o TEP mais cobra, contado nas objetivas já classificadas. */
-export function MaisCobrados({questoes}:{questoes:Questao[]|null}){
-  const dados=__TEMAS_PED__;
-  const topo=dados?.lista.slice(0,6)??[];
-  const maior=topo[0]?.questoes??1;
-  return <section className="ini-cobrados" aria-labelledby="ini-cobrados-titulo">
-    <div className="ini-cobrados__cabeca">
-      <Objeto id="desempenho"/>
-      <div><h3 id="ini-cobrados-titulo">O que o TEP mais cobra</h3>
-        <p>{dados?<>Os temas mais frequentes nas objetivas do TEP, em {dados.edicoes} edições.</>:"Contando as questões classificadas…"}</p></div>
-    </div>
-    <ol aria-busy={!dados}>
-      {dados?topo.map((t,i)=><li key={t.nome}>
-        <span className="ini-cobrados__posicao" aria-hidden="true">{i+1}</span>
-        <span className="ini-cobrados__nome">{t.nome}</span>
-        <span className="ini-cobrados__conta">em {t.edicoes} de {dados.edicoes} edições</span>
-        <span className="ini-barra" aria-hidden="true"><span style={{width:Math.round(t.questoes/maior*100)+"%"}}/></span>
-      </li>):Array.from({length:6},(_,i)=><li key={i} className="ini-cobrados__vazio" aria-hidden="true"/>)}
-    </ol>
-    <a className="link-casa" href="#/temas"><TrendingUp size={17} aria-hidden="true"/> Ver os temas que mais caem</a>
-  </section>;
 }
 
 /** O convite do cronograma, com a estufa ao fundo. */

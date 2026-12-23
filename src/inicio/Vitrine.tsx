@@ -4,7 +4,7 @@ import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
 import type {Questao} from "../treino/tipos";
-import {AteAProva,Banners,Cabeca,CartaoCronograma,Estante,MaisCobrados,QuadroTurma} from "./Comuns";
+import {AteAProva,Cabeca,CartaoCronograma,Estante,QuadroTurma} from "./Comuns";
 import {usarCatalogo,numerosDoAcervo} from "./dados";
 
 const passos=[
@@ -44,13 +44,11 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
     </section>
 
     <section className="ini-nivel" aria-labelledby="ini-dentro-titulo">
-      <Cabeca id="ini-dentro-titulo" titulo="Por dentro do site"/>
-      <Banners/>
+      <Cabeca id="ini-dentro-titulo" titulo="Biblioteca"/>
       <div className="ini-galeria">
         <Estante/>
         <QuadroTurma/>
       </div>
-      <MaisCobrados questoes={questoes}/>
     </section>
 
     <section className="ini-nivel" aria-labelledby="ini-plano-titulo">

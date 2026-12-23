@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import type { investigar, Doenca, Fonte, Hipotese, Motivo } from "../../nucleo/investiga";
-import { Opcoes, type Resposta } from "./Pistas";
+import { Forca, forcas } from "../componentes/Forca";
 type Rotulos = Record<string, string>;
 function Selo({ f }: { f: Fonte }) {
   const texto = [
@@ -27,7 +27,7 @@ function Selo({ f }: { f: Fonte }) {
     </small>
   );
 }
-const forcas: Record<Motivo["forca"], string> = {
+const forcasDoMotivo: Record<Motivo["forca"], string> = {
   marca: "marca da doença",
   comum: "comum",
   possivel: "possível",
@@ -41,7 +41,7 @@ function Razao({ m, nomes }: { m: Motivo; nomes: Rotulos }) {
   return (
     <p>
       <b>
-        {nomes[m.id]} · {forcas[m.forca]}
+        {nomes[m.id]} · {forcasDoMotivo[m.forca]}
       </b>
       <br />
       {m.porque}
@@ -191,7 +191,7 @@ export function Dossie({
               return (
                 <p key={h.doenca.id}>
                   <b>{h.doenca.nome}</b> ·{" "}
-                  {distintos.map((m) => nomes[m.id] + " (" + forcas[m.forca] + ")").join(", ") ||
+                  {distintos.map((m) => nomes[m.id] + " (" + forcasDoMotivo[m.forca] + ")").join(", ") ||
                     "Sem contribuição distinta nos achados marcados."}
                 </p>
               );
@@ -213,96 +213,81 @@ export function Dossie({
   );
 }
 
+/** Hipóteses separadas pela força com que combinam. As que não podem passar levam a marca, onde quer que estejam. */
 export function Mural({
   r,
   nomes,
   abrir,
-  responder,
 }: {
   r: ReturnType<typeof investigar>;
   nomes: Rotulos;
   abrir: (a: Abertura) => void;
-  responder?: (id: string, v: Resposta) => void;
 }) {
   const [todos, expandir] = useState(false);
-  if (r.faltam)
-    return (
-      <div className="iv-vazio" role="status">
-        <strong>{3 - r.faltam} de 3 achados</strong>
-        <progress value={3 - r.faltam} max={3} />
-        <p>Marque pelo menos três achados como presentes ou ausentes para comparar hipóteses.</p>
-        <b>A favor e contra</b>
-        <p>Veja quais achados sustentam ou enfraquecem cada hipótese.</p>
-        <b>O que falta perguntar</b>
-        <p>As próximas perguntas ajudam a distinguir as hipóteses.</p>
-      </div>
-    );
+  const lista = [...new Set([...r.hipoteses, ...r.alertas])];
+  if (!lista.length)
+    return <p className="iv-status">Nenhuma hipótese combina ainda. Marque outros achados.</p>;
   return (
     <>
-      <div role="status" className="iv-status">
-        {r.hipoteses.length
-          ? r.hipoteses.length + " em ordem de compatibilidade"
-          : "Nenhuma hipótese combina. Revise os achados."}
-      </div>
-      {!!r.alertas.length && (
-        <details className="iv-alerta">
-          <summary>Ver alertas ({r.alertas.length})</summary>
-          {r.alertas.map((h) => (
-            <button key={h.doenca.id} onClick={() => abrir({ h })}>
-              {h.doenca.nome}
-            </button>
-          ))}
-        </details>
-      )}
-      {(todos ? r.hipoteses : r.hipoteses.slice(0, 5)).map((h, i) => (
-        <article className="iv-ficha" key={h.doenca.id}>
-          <button data-ficha={h.doenca.id} onClick={() => abrir({ h })}>
-            <b>
-              {i + 1}. {h.doenca.nome}
-            </b>
-            <ChevronRight size={18} />
-          </button>
-          <div>
-            <b>A favor</b> · {h.somou.map((m) => nomes[m.id]).join(", ")}
-          </div>
-          <div>
-            <b>Contra</b> ·{" "}
-            {h.contra
-              .map((m) =>
-                ["negada", "semObrigatoria"].includes(m.forca)
-                  ? forcas[m.forca] + " " + nomes[m.id]
-                  : nomes[m.id],
-              )
-              .join(", ") || "Nenhum registrado"}
-          </div>
-          <div>
-            <b>O que falta perguntar</b> ·{" "}
-            {h.faltam
-              .filter((x) => !x.id.includes("ancestralidade"))
-              .slice(0, 2)
-              .map((x) => nomes[x.id])
-              .join(", ") || "Sem pendências"}
-          </div>
-        </article>
-      ))}
-      {r.hipoteses.length > 5 && (
-        <button onClick={() => expandir(!todos)}>{todos ? "Recolher" : "Outras hipóteses"}</button>
-      )}
-      {responder && !!r.perguntas.length && (
-        <details open>
-          <summary>Próximas perguntas</summary>
-          {r.perguntas.map((id) => (
-            <fieldset key={id}>
-              <legend>{nomes[id]}?</legend>
-              <Opcoes id={id} responder={responder} />
-            </fieldset>
-          ))}
-        </details>
-      )}
-      <details>
-        <summary>Como ler as hipóteses</summary>O peso e a raridade dos achados e a idade influenciam a ordem.
-        A posição não representa uma probabilidade.
-      </details>
+      {forcas.map((f) => {
+        const daFaixa = lista
+          .filter((h) => h.faixa === f)
+          .sort((a, b) => Number(r.alertas.includes(b)) - Number(r.alertas.includes(a)));
+        if (!daFaixa.length) return null;
+        const limite = f === "vale lembrar" && !todos ? 4 : daFaixa.length;
+        const resto = daFaixa.slice(limite);
+        const graves = resto.filter((h) => r.alertas.includes(h)).length;
+        return (
+          <section key={f} className="iv-faixa-forca" data-forca={f}>
+            <h3>
+              <Forca faixa={f} />
+            </h3>
+            {daFaixa.slice(0, limite).map((h) => (
+              <button
+                className="iv-hipotese"
+                key={h.doenca.id}
+                data-ficha={h.doenca.id}
+                onClick={() => abrir({ h })}
+              >
+                <span>
+                  <b>{h.doenca.nome}</b>
+                  {r.alertas.includes(h) && <em>Não perder</em>}
+                  {f !== "vale lembrar" && (
+                    <small>
+                      {h.somou
+                        .slice(0, 4)
+                        .map((m) => nomes[m.id])
+                        .join(" · ")}
+                    </small>
+                  )}
+                  {f !== "vale lembrar" && !!h.contra.length && (
+                    <small data-contra>
+                      Contra:{" "}
+                      {h.contra
+                        .slice(0, 2)
+                        .map((m) =>
+                          ["negada", "semObrigatoria"].includes(m.forca)
+                            ? forcasDoMotivo[m.forca] + " " + nomes[m.id]
+                            : nomes[m.id],
+                        )
+                        .join(" · ")}
+                    </small>
+                  )}
+                </span>
+                <ChevronRight size={18} aria-hidden />
+              </button>
+            ))}
+            {f === "vale lembrar" && daFaixa.length > 4 && (
+              <button className="iv-mais" onClick={() => expandir(!todos)}>
+                {todos
+                  ? "Mostrar menos"
+                  : "Mais " + resto.length + (graves ? ", " + graves + " para não perder" : "")}
+              </button>
+            )}
+          </section>
+        );
+      })}
+      <p className="iv-status">A ordem segue o peso dos achados e a idade. Não é uma probabilidade.</p>
     </>
   );
 }

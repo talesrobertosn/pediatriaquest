@@ -7,7 +7,7 @@ import {META_STREAK_DIARIA} from "../estado/streak";
 import {inicioDaChave} from "../util/dia";
 import {duracao} from "../treino/ritmo";
 import type {Questao} from "../treino/tipos";
-import {AteAProva,Cabeca,CartaoCronograma,Estante,MaisCobrados,QuadroTurma} from "./Comuns";
+import {AteAProva,Cabeca,CartaoCronograma,Estante,QuadroTurma} from "./Comuns";
 import {LEGENDA_DIA,destinoDaRodada,iniciarSessao,type Resumo} from "./dados";
 
 /** Abaixo de 10 questões o número não aparece: no começo, a contagem pequena desanima mais do que informa. */
@@ -205,7 +205,6 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
           </button></li>;
         })}</ul>
       </section>
-      <MaisCobrados questoes={questoes}/>
       {!comData&&respondidas<30&&<AteAProva/>}
     </section>
   </>;

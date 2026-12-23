@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { investigar, type Caso, type Doenca } from "../../nucleo/investiga";
+import { Check, X } from "lucide-react";
+import type { Caso, Doenca, investigar } from "../../nucleo/investiga";
 import { Mural, type Abertura } from "./Mural";
 
 const chave = "ped-investiga-album";
@@ -10,6 +11,22 @@ function ler() {
   } catch {
     return [];
   }
+}
+/** A resposta e as doenças com que ela mais se confunde, em ordem alfabética para não entregar qual é. */
+export function alternativas(caso: Caso, doencas: Doenca[]) {
+  const certa = doencas.find((d) => d.id === caso.esperado);
+  if (!certa) return [];
+  const ids = [
+    certa.id,
+    ...certa.naoConfundir.map((n) => n.doenca),
+    ...doencas.filter((d) => d.naoConfundir.some((n) => n.doenca === certa.id)).map((d) => d.id),
+    ...doencas.filter((d) => d.grupo === certa.grupo).map((d) => d.id),
+    ...doencas.map((d) => d.id),
+  ];
+  return [...new Set(ids)]
+    .flatMap((id) => doencas.find((d) => d.id === id) ?? [])
+    .slice(0, 5)
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 }
 export function CasoClinico({
   caso,
@@ -36,121 +53,80 @@ export function CasoClinico({
   finalizar: (v: boolean) => void;
   r: ReturnType<typeof investigar>;
 }) {
-  const [historico, registrar] = useState<string[]>([]);
   const [escolha, selecionar] = useState("");
-  const [risco, indicar] = useState("");
   const [album, guardar] = useState(ler);
-  const campo = useRef<HTMLSelectElement>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
-  const ultima = n === caso.marcados.length;
-  const opcoes = [...doencas]
-    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
-    .map((d) => (
-      <option key={d.id} value={d.id}>
-        {d.nome}
-      </option>
-    ));
-  const nome = (id: string) => doencas.find((d) => d.id === id)?.nome;
-  function avancar() {
-    registrar([...historico, escolha]);
-    if (!ultima) {
-      revelar(n + 1);
-      selecionar("");
-      campo.current?.focus();
-      return;
-    }
+  const total = caso.marcados.length;
+  const certa = doencas.find((d) => d.id === caso.esperado)!;
+  const acertou = escolha === caso.esperado;
+  function responder(id: string) {
+    selecionar(id);
     finalizar(true);
     requestAnimationFrame(() => titulo.current?.focus());
-    if (escolha === caso.esperado) {
-      const codigo = caso.esperado + "#" + caso.marcados.reduce((s, i) => (s * 31 + i.length) >>> 0, 0);
-      const lista = [...new Set([...album, codigo])];
-      guardar(lista);
-      try {
-        localStorage.setItem(chave, JSON.stringify(lista));
-      } catch {}
-    }
+    if (id !== caso.esperado) return;
+    const codigo = caso.esperado + "#" + caso.marcados.reduce((s, i) => (s * 31 + i.length) >>> 0, 0);
+    const lista = [...new Set([...album, codigo])];
+    guardar(lista);
+    try {
+      localStorage.setItem(chave, JSON.stringify(lista));
+    } catch {}
   }
   return (
-    <>
-      <section>
-        <h2>{visitante ? "Caso de exemplo" : "Achados"}</h2>
+    <div className="iv-caso">
+      <section aria-label="Achados do caso">
+        <h2>{visitante ? "Caso de exemplo" : "O caso até aqui"}</h2>
         <ol aria-live="polite">
-          {caso.marcados.slice(0, n).map((id, i) => (
-            <li key={i}>{nomes[id]}</li>
+          {caso.marcados.slice(0, fim ? total : n).map((id) => (
+            <li key={id}>{nomes[id]}</li>
           ))}
         </ol>
         {!fim && (
-          <>
-            <label>
-              Sua hipótese · {n} de {caso.marcados.length}
-              <select ref={campo} value={escolha} onChange={(e) => selecionar(e.target.value)}>
-                <option value="">Selecione a hipótese</option>
-                {opcoes}
-              </select>
-            </label>
-            {ultima && (
-              <label>
-                Hipótese em alerta
-                <select value={risco} onChange={(e) => indicar(e.target.value)}>
-                  <option value="">Selecione uma opção</option>
-                  <option value="nenhuma">Nenhuma em alerta</option>
-                  {opcoes}
-                </select>
-              </label>
-            )}
-            <button className="iv-acao" disabled={!escolha || (ultima && !risco)} onClick={avancar}>
-              {ultima ? "Concluir caso" : "Revelar próximo achado"}
-            </button>
-          </>
-        )}
-        {fim && (
-          <button className="iv-acao" onClick={novo}>
-            {visitante ? "Repetir caso" : "Novo caso"}
+          <button disabled={n >= total} onClick={() => revelar(n + 1)}>
+            {n >= total ? "Todos os achados à vista" : "Pedir mais um achado (" + n + " de " + total + ")"}
           </button>
         )}
-        <details>
-          <summary>Casos resolvidos ({album.length})</summary>
-          {album.map((id) => (
-            <p key={id}>{nome(id.split("#")[0])}</p>
-          ))}
-        </details>
-      </section>
-      <section>
-        {fim && (
-          <div className="iv-diferenca">
-            <h2 ref={titulo} tabIndex={-1}>
-              Conclusão
-            </h2>
-            <div>
-              <b>Hipótese final</b> · {nome(escolha)}
-            </div>
-            <div>
-              <b>Hipótese esperada</b> · {nome(caso.esperado)}
-            </div>
-            <div>
-              <b>Alerta</b> ·{" "}
-              {(r.alertas.length ? r.alertas.some((h) => h.doenca.id === risco) : risco === "nenhuma")
-                ? "Escolha compatível"
-                : r.alertas.length
-                  ? "Confira os alertas abaixo"
-                  : "Nenhum alerta no caso"}
-            </div>
-          </div>
+        {!!album.length && (
+          <p className="iv-status">
+            {album.length} {album.length === 1 ? "caso resolvido" : "casos resolvidos"} neste navegador.
+          </p>
         )}
-        <h2>Evolução das hipóteses</h2>
-        {!historico.length && <p>Registre uma hipótese a cada achado para acompanhar o que mudou.</p>}
-        <ol aria-live="polite">
-          {historico.map((id, i) => (
-            <li key={i}>
-              {nomes[caso.marcados[i]]}
-              <br />
-              <b>{nome(id)}</b>
-              {i > 0 && (historico[i - 1] === id ? " · mantida" : " · alterada")}
-            </li>
-          ))}
-        </ol>
-        {fim && <Mural {...{ r, nomes, abrir }} />}
       </section>
-    </>
+      <section aria-label="Hipótese">
+        <h2 ref={titulo} tabIndex={-1}>
+          {fim ? (acertou ? "Você acertou com " + n + (n === 1 ? " achado" : " achados") : "Era outra") : "Qual é a hipótese?"}
+        </h2>
+        <div className="iv-alternativas">
+          {alternativas(caso, doencas).map((d) => (
+            <button
+              key={d.id}
+              disabled={fim}
+              data-certa={fim && d.id === caso.esperado}
+              data-errada={fim && d.id === escolha && !acertou}
+              onClick={() => responder(d.id)}
+            >
+              {d.nome}
+              {fim && d.id === caso.esperado && <Check size={17} aria-label="Resposta certa" />}
+              {fim && d.id === escolha && !acertou && <X size={17} aria-label="Sua resposta" />}
+            </button>
+          ))}
+        </div>
+        {fim && (
+          <>
+            <p>
+              <b>Primeiro passo.</b> {certa.primeiroPasso.texto}{" "}
+              <small>
+                {certa.primeiroPasso.fonte.obra}
+                {certa.primeiroPasso.fonte.pagina && ", p. " + certa.primeiroPasso.fonte.pagina}
+              </small>
+            </p>
+            <button className="iv-acao" onClick={novo}>
+              {visitante ? "Repetir caso" : "Próximo caso"}
+            </button>
+            <h2>Como o quadro se organiza</h2>
+            <Mural {...{ r, nomes, abrir }} />
+          </>
+        )}
+      </section>
+    </div>
   );
 }

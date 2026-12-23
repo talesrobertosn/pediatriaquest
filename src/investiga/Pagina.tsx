@@ -1,10 +1,10 @@
 import { useEffect, useState, useRef, type ReactNode } from "react";
-import { X, ClipboardList, ArrowLeft } from "lucide-react";
+import { ClipboardList, Search, X } from "lucide-react";
 import { investigar, type Grupo, type Doenca, type Caso } from "../../nucleo/investiga";
 import { usarSituacao } from "../treino/situacaoConta";
 import { BotoesConta } from "../componentes/ConviteConta";
-import { Cena, FiltrosAtlas, gruposDaRegiao, filtros, locais, tamanhos } from "./Cena";
-import { etapas, Pistas, type Resposta, type Escolhas } from "./Pistas";
+import { Forca } from "../componentes/Forca";
+import { Pistas, primeirasPerguntas, queixas, sistemas, type Escolhas, type Resposta } from "./Pistas";
 import { Dossie, Mural, type Abertura } from "./Mural";
 import { CasoClinico } from "./Caso";
 import "./investiga.css";
@@ -67,97 +67,35 @@ function Janela({ fechar, children }: { fechar: () => void; children: ReactNode 
 
 function Painel({ grupos, doencas, casos, visitante }: Banco & { visitante: boolean }) {
   const [estado, alterar] = useState<Escolhas>({});
-  const [etapa, mudar] = useState("Achados");
-  const [regiao, focar] = useState("");
+  const [sistema, mudar] = useState("");
   const [busca, buscar] = useState("");
-  const [dia, dias] = useState(0);
-  const [modal, abrir] = useState<Abertura | "conta" | null>(null);
-  const [caso, iniciar] = useState<Caso | null>(null);
+  const [modal, abrir] = useState<Abertura | null>(null);
+  const [caso, iniciar] = useState<Caso | null>(visitante ? casos[0] : null);
   const [rodada, reiniciar] = useState(0);
-  const [n, revelar] = useState(1);
+  const [n, revelar] = useState(2);
   const [fim, finalizar] = useState(false);
-  const centro = useRef<HTMLElement>(null),
-    direita = useRef<HTMLElement>(null);
+  const saida = useRef<HTMLElement>(null);
   const nomes = Object.fromEntries(grupos.flatMap((g) => g.itens.map((i) => [i.id, i.rotulo])));
-  const idades = grupos.find((g) => g.id === "idade")!.itens.map((i) => i.id);
+  const idades = grupos.find((g) => g.id === "idade")!.itens;
   const ids = Object.keys(estado);
-  const sim = caso ? caso.marcados.slice(0, n) : ids.filter((i) => estado[i] === "Tem");
-  const idade = idades.findIndex((i) => sim.includes(i));
-  const faixa = tamanhos[[0, 0, 1, 1, 2, 2, 3, 4][idade]];
+  const de = (v: Resposta) => ids.filter((i) => estado[i] === v);
   const r = caso
-    ? investigar(doencas, fim ? sim : [])
-    : investigar(
-        doencas,
-        sim,
-        ids.filter((i) => estado[i] === "Não tem"),
-        ids.filter((i) => estado[i] === "Não sei"),
-      );
+    ? investigar(doencas, caso.marcados)
+    : investigar(doencas, de("Tem"), de("Não tem"), de("Não sei"));
   const lista = [...new Set([...r.hipoteses, ...r.alertas])];
-  useEffect(() => {
-    if (modal || caso || visitante) return;
-    function tecla(e: KeyboardEvent) {
-      if (
-        e.altKey ||
-        e.ctrlKey ||
-        e.metaKey ||
-        /INPUT|SELECT|TEXTAREA/.test((e.target as HTMLElement).tagName)
-      )
-        return;
-      if (e.key.toLowerCase() === "l") {
-        e.preventDefault();
-        centro.current?.querySelector("input")?.focus();
-      }
-      if (e.key.toLowerCase() === "m") {
-        direita.current?.focus();
-        direita.current?.scrollIntoView({ block: "nearest" });
-      }
-    }
-    window.addEventListener("keydown", tecla);
-    return () => window.removeEventListener("keydown", tecla);
-  }, [modal, caso, visitante]);
-  function responder(id: string, v: Resposta, fixar = false) {
-    if (visitante) {
-      abrir("conta");
-      return;
-    }
+  const pergunta = (r.faltam ? primeirasPerguntas(doencas, estado, idades.map((i) => i.id)) : r.perguntas)[0];
+  const melhor = r.hipoteses[0];
+  function responder(id: string, v: Resposta) {
     const copia = { ...estado };
-    if (idades.includes(id)) {
-      idades.forEach((i) => delete copia[i]);
-      if (!fixar && tamanhos.includes(regiao)) focar("");
-    }
-    if (estado[id] === v && !fixar) delete copia[id];
+    if (idades.some((i) => i.id === id)) idades.forEach((i) => delete copia[i.id]);
+    if (estado[id] === v) delete copia[id];
     else copia[id] = v;
     alterar(copia);
-    direita.current?.scrollTo(0, 0);
-  }
-  function discar(d: number) {
-    dias(d);
-    responder(idades[d < 7 ? 0 : d < 29 ? 1 : 2], "Tem", true);
-  }
-  function ir(e: string, alvo = "") {
-    mudar(e);
-    focar(alvo);
-    buscar("");
-    centro.current?.scrollTo(0, 0);
-  }
-  function selecionar(nome: string) {
-    if (visitante) {
-      abrir("conta");
-      return;
-    }
-    const pos = tamanhos.indexOf(nome);
-    if (pos < 0 && !locais.includes(nome) && matchMedia("(max-width:950px)").matches)
-      requestAnimationFrame(() => centro.current?.scrollIntoView({ block: "start" }));
-    if (pos >= 0) {
-      ir("Idade", nome);
-      if (!pos) discar(dia);
-      if (pos >= 3) responder(idades[pos + 3], "Tem", true);
-    } else ir(locais.includes(nome) ? "Contexto" : "Achados", !busca && regiao === nome ? "" : nome);
   }
   function trocar(proximo: Caso | null) {
     reiniciar((v) => v + 1);
     iniciar(proximo);
-    revelar(1);
+    revelar(2);
     finalizar(false);
   }
   function novo() {
@@ -166,146 +104,162 @@ function Painel({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
   }
   return (
     <div className="iv">
-      <div className="iv-topo">
-        <div>
-          <h1>Investiga</h1>
-          <span>Do achado à hipótese</span>
-        </div>
-        <button className="iv-acao" onClick={() => (caso ? trocar(null) : novo())}>
-          {caso ? (
-            <>
-              <ArrowLeft size={17} />
-              Voltar à investigação
-            </>
-          ) : (
-            <>
-              <ClipboardList size={17} />
-              Caso clínico
-            </>
-          )}
-        </button>
-      </div>
-      <div className={"iv-paineis" + (caso ? " iv-caso" : "")}>
-        <Cena
-          etapa={caso ? "Caso" : etapa}
-          regiao={busca ? "" : regiao}
-          escolher={selecionar}
-          lactente={idade >= 0 && idade < 5}
-          febre={sim.some((i) => i.startsWith("febre"))}
-          ativa={(nome) =>
-            grupos.some(
-              (g) =>
-                gruposDaRegiao(nome).includes(g.id) &&
-                g.itens.some((i) => sim.includes(i.id) && (!filtros[nome] || filtros[nome].test(i.id))),
-            )
-          }
-        />
-        {caso ? (
+      <header className="iv-capa">
+        <h1>Investiga</h1>
+        <p>Da queixa à hipótese, uma pergunta por vez.</p>
+        {!visitante && (
+          <div role="group" aria-label="Modo">
+            <button aria-pressed={!caso} onClick={() => trocar(null)}>
+              <Search size={17} aria-hidden /> Investigar
+            </button>
+            <button aria-pressed={!!caso} onClick={() => caso ?? novo()}>
+              <ClipboardList size={17} aria-hidden /> Resolver um caso
+            </button>
+          </div>
+        )}
+      </header>
+      {caso ? (
+        <>
           <CasoClinico
             key={rodada}
             {...{ caso, n, revelar, doencas, nomes, novo, visitante, fim, finalizar, abrir, r }}
           />
-        ) : visitante ? (
-          <section className="iv-convite">
-            <h2>Achados e hipóteses</h2>
-            <p>
-              Explore um caso de exemplo ou entre na sua conta para selecionar achados e comparar hipóteses.
-            </p>
-            <button className="iv-acao" onClick={novo}>
-              Caso de exemplo
-            </button>
-            <BotoesConta />
-          </section>
-        ) : (
-          <>
-            <section className="iv-centro" aria-label="Achados" ref={centro}>
-              <div className="iv-filtros">
-                {etapas.map((e) => (
-                  <button key={e} aria-pressed={!busca && etapa === e} onClick={() => ir(e)}>
-                    {e}
+          {visitante && (
+            <section className="iv-convite">
+              <h2>Monte a sua investigação</h2>
+              <p>Com a sua conta, você marca os achados de um quadro e compara as hipóteses.</p>
+              <BotoesConta />
+            </section>
+          )}
+        </>
+      ) : (
+        <div className="iv-mesa">
+          <section className="iv-entrada" aria-label="Achados">
+            <h2>Idade</h2>
+            <div className="iv-chips">
+              {idades.map((i) => (
+                <button key={i.id} aria-pressed={!!estado[i.id]} onClick={() => responder(i.id, "Tem")}>
+                  {i.rotulo}
+                </button>
+              ))}
+            </div>
+            <h2>Queixa principal</h2>
+            <div className="iv-chips">
+              {queixas
+                .filter(([id]) => nomes[id])
+                .map(([id, nome]) => (
+                  <button key={id} aria-pressed={estado[id] === "Tem"} onClick={() => responder(id, "Tem")}>
+                    {nome}
                   </button>
                 ))}
-              </div>
-              <input
-                type="search"
-                aria-label="Buscar achados"
-                aria-keyshortcuts="L"
-                placeholder="Buscar em todos os achados"
-                value={busca}
-                onChange={(e) => buscar(e.target.value)}
-              />
-              <button
-                className="iv-atalho"
-                onClick={() => {
-                  direita.current?.focus();
-                  direita.current?.scrollIntoView({ block: "start" });
-                }}
-              >
-                Hipóteses · {r.hipoteses.length}
-              </button>
-              {!busca && <FiltrosAtlas {...{ etapa, regiao, faixa }} escolher={selecionar} />}
-              <Pistas
-                key={etapa + regiao + busca}
-                {...{ grupos, etapa, regiao, busca, estado, responder, dia, discar }}
-                limpar={() => ir(etapa)}
-              />
-            </section>
-            <section
-              className="iv-resultados"
-              ref={direita}
-              tabIndex={-1}
-              aria-label="Hipóteses"
-              aria-keyshortcuts="M"
-            >
-              <div className="iv-topo">
-                <h2>Hipóteses</h2>
-                {!!ids.length && (
-                  <button
-                    onClick={() => {
-                      alterar({});
-                      dias(0);
-                      ir("Achados");
-                    }}
-                  >
-                    Limpar
-                  </button>
-                )}
-              </div>
-              {!!ids.length && (
-                <details open={ids.length <= 3}>
-                  <summary>Seleção ({ids.length})</summary>
-                  {ids.map((id) => (
-                    <button
-                      key={id}
-                      onClick={() => responder(id, estado[id])}
-                      aria-label={"Remover " + nomes[id]}
-                    >
-                      {estado[id] !== "Tem" && estado[id] + " · "}
-                      {nomes[id]} ×
+            </div>
+          </section>
+          <section className="iv-saida" ref={saida} tabIndex={-1} aria-label="Investigação">
+            {pergunta ? (
+              <div className="iv-pergunta" aria-live="polite">
+                <small>Próxima pergunta</small>
+                <strong>{nomes[pergunta]}?</strong>
+                <div>
+                  {(["Tem", "Não tem", "Não sei"] as const).map((v) => (
+                    <button key={v} onClick={() => responder(pergunta, v)}>
+                      {v}
                     </button>
                   ))}
-                </details>
-              )}
-              <Mural {...{ r, nomes, abrir, responder }} />
-              <button className="iv-atalho" onClick={() => centro.current?.querySelector("input")?.focus()}>
-                Voltar aos achados
-              </button>
-            </section>
-          </>
-        )}
-      </div>
-      <a className="botao" href="#/exantemas">Manual de exantemas</a>
-      <p className="iv-aviso">{aviso}</p>
+                </div>
+              </div>
+            ) : (
+              !ids.length && (
+                <div className="iv-pergunta">
+                  <small>Para começar</small>
+                  <strong>Marque a idade e a queixa.</strong>
+                  <p>A partir daí, cada pergunta é escolhida para separar as hipóteses que sobraram.</p>
+                </div>
+              )
+            )}
+            {!!ids.length && (
+              <div className="iv-selecao">
+                {ids
+                  .filter((id) => estado[id] !== "Não sei")
+                  .map((id) => (
+                    <button
+                      key={id}
+                      data-resposta={estado[id]}
+                      aria-label={"Remover " + nomes[id]}
+                      onClick={() => responder(id, estado[id])}
+                    >
+                      {estado[id] === "Não tem" && "Sem: "}
+                      {nomes[id]} <X size={13} aria-hidden />
+                    </button>
+                  ))}
+                <button className="iv-mais" onClick={() => alterar({})}>
+                  Limpar
+                </button>
+              </div>
+            )}
+            <h2>Hipóteses</h2>
+            {r.faltam ? (
+              <p className="iv-status" role="status">
+                {r.faltam === 1 ? "Falta 1 resposta" : "Faltam " + r.faltam + " respostas"} para comparar as
+                hipóteses.
+              </p>
+            ) : (
+              <Mural {...{ r, nomes, abrir }} />
+            )}
+          </section>
+          <section className="iv-outros" aria-label="Outros achados">
+            <h2>Outros achados</h2>
+            <input
+              type="search"
+              aria-label="Buscar achados"
+              placeholder="Buscar: sopro, estridor, plaquetas"
+              value={busca}
+              onChange={(e) => buscar(e.target.value)}
+            />
+            {!busca && (
+              <div className="iv-sistemas">
+                {Object.entries(sistemas).map(([id, nome]) => {
+                  const g = grupos.find((x) => x.id === id);
+                  const marcados = g?.itens.filter((i) => estado[i.id]).length;
+                  return (
+                    g && (
+                      <button
+                        key={id}
+                        aria-expanded={sistema === id}
+                        onClick={() => mudar(sistema === id ? "" : id)}
+                      >
+                        {nome}
+                        {!!marcados && <b>{marcados}</b>}
+                      </button>
+                    )
+                  );
+                })}
+              </div>
+            )}
+            {(busca.trim() || sistema) && <Pistas {...{ grupos, sistema, busca, estado, responder }} />}
+          </section>
+          {melhor && (
+            <button
+              className="iv-barra"
+              onClick={() => {
+                saida.current?.focus({ preventScroll: true });
+                saida.current?.scrollIntoView({ block: "start" });
+              }}
+            >
+              <span>
+                <b>{melhor.doenca.nome}</b>
+                <Forca faixa={melhor.faixa} />
+              </span>
+              Ver hipóteses
+            </button>
+          )}
+        </div>
+      )}
+      <p className="iv-aviso">
+        {aviso} <a href="#/exantemas">Manual de exantemas</a>
+      </p>
       {modal && (
         <Janela fechar={() => abrir(null)}>
-          {modal === "conta" ? (
-            <>
-              <h2>Entre para investigar</h2>
-              <BotoesConta />
-            </>
-          ) : (
-            <Dossie aberto={modal} lista={lista} nomes={nomes} doencas={doencas} />
-          )}
+          <Dossie aberto={modal} lista={lista} nomes={nomes} doencas={doencas} />
         </Janela>
       )}
     </div>

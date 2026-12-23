@@ -204,37 +204,18 @@ main:has(.ex) {
   height: 100%;
   object-fit: cover;
 }
-.ex-mini-pele:is(.maculopapular, .papular) {
-  background-image:
-    radial-gradient(circle at 25% 30%, #b32941a8 15%, transparent 30%),
-    radial-gradient(circle at 67% 75%, #bd374aa0 16%, transparent 32%);
-  background-size:
-    15px 14px,
-    19px 17px;
+.ex-mini-tipo {
+  display: none;
 }
-.ex-mini-pele.difuso {
-  background-image: radial-gradient(ellipse, #cf4a55a0, #cf4a5540 75%);
-}
-.ex-mini-pele.purpurico {
-  background-image: radial-gradient(circle, #6d1f42c0 24%, transparent 40%);
-  background-size: 11px 11px;
-}
-.ex-mini-pele.vesicobolhoso {
-  background-image: radial-gradient(circle, #ffeeda 17%, #b03942a8 27%, transparent 45%);
-  background-size: 21px 20px;
-}
-.ex-mini-pele:is(.urticado, .escamocrostoso) {
-  background-image: radial-gradient(ellipse, #eab39a 25%, #c2566088 48%, transparent 66%);
-  background-size: 29px 23px;
-}
-
-.ex-mini-corpo {
+.ex-lista .ex-mini-tipo {
   display: grid;
   place-items: center;
+  padding: 6px;
   background: var(--ped-cartao-2);
-}
-.ex-mini-corpo .ex-pintura {
-  height: 100px;
+  color: var(--ped-texto-2);
+  font: 600 12px/1.25 var(--fonte-texto);
+  text-align: center;
+  hyphens: auto;
 }
 
 /* ---------- Montar o quadro ---------- */
@@ -330,6 +311,9 @@ main:has(.ex) {
   gap: 6px;
   margin: 4px 4px 6px;
 }
+.ex-pergunta > span {
+  flex: 1;
+}
 .ex-pergunta {
   display: flex;
   align-items: center;
@@ -345,19 +329,47 @@ main:has(.ex) {
   display: block;
   font-weight: 500;
 }
-.ex-alarme {
-  border-radius: 12px;
-  background: var(--ped-aviso-fundo);
-  padding: 8px;
-  margin-bottom: 10px;
+.ex-forca {
+  margin: 12px 0 16px;
 }
-.ex-alarme h2 {
+.ex-hipotese em {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--ped-aviso-fundo);
   color: var(--ped-aviso-texto);
+  font: 700 12px/1.5 var(--fonte-texto);
+  white-space: nowrap;
+}
+.ex-hipotese small svg {
+  flex: none;
+  vertical-align: -2px;
+  color: var(--acao);
+}
+.ex-hipotese small[data-contra],
+.ex-hipotese small[data-contra] svg {
+  color: var(--ped-erro);
+}
+.ex-hipotese[data-forte="true"] {
+  border: 2px solid var(--acao);
+  background: var(--leve);
+}
+.ex-hipotese[data-forte="true"] .ex-mini {
+  width: 92px;
+}
+.ex-hipotese[data-forte="true"] strong {
+  font: 700 19px/1.2 var(--fonte-titulo);
+}
+.ex-hipotese[data-forte="true"] summary small {
+  -webkit-line-clamp: 3;
+  font-size: 13.5px;
+}
+.ex .ex-barra {
+  display: none;
 }
 .ex .ex-mais {
   background: none;
   border-color: transparent;
-  color: var(--ped-aviso-texto);
   text-decoration: underline;
 }
 .ex-hipotese {
@@ -385,22 +397,6 @@ main:has(.ex) {
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-weight: 400;
-}
-.ex-hipotese summary b {
-  flex: none;
-  font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: var(--ped-cartao-2);
-  color: var(--ped-texto-2);
-}
-.ex-hipotese summary b[data-faixa="combina muito"] {
-  background: var(--acao);
-  color: var(--ped-fundo);
-}
-.ex-hipotese summary b[data-faixa="combina"] {
-  background: var(--leve);
-  color: var(--acao);
 }
 .ex-hipotese summary:hover strong {
   color: var(--acao);
@@ -768,65 +764,45 @@ main:has(.ex) {
   inset-block: -4px;
   transform: translateX(-50%);
 }
-.ex-corpo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  justify-content: center;
+.ex-caminho ol {
+  list-style: none;
+  counter-reset: passo;
+  margin: 6px 0 12px;
+  padding: 0;
 }
-.ex-pintura {
-  display: block;
+.ex-caminho li {
+  counter-increment: passo;
   position: relative;
-  height: clamp(190px, 34vh, 290px);
-  max-width: 100%;
-  flex: none;
+  padding: 5px 0 11px 36px;
+  color: var(--ped-texto-2);
 }
-.ex-pintura img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.ex-corpo span,
-.ex-corpo b {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-.ex-corpo span {
-  border: var(--linha);
-  padding: 2px 6px;
-  border-radius: 7px;
-}
-.ex-pintura i {
+.ex-caminho li::before {
+  content: counter(passo);
   position: absolute;
-  opacity: 0.79;
+  left: 0;
+  top: 3px;
+  width: 25px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #bd2e4577, transparent 72%);
-  mask-image: radial-gradient(ellipse, #000 45%, transparent 73%);
+  background: var(--ped-cartao-2);
+  text-align: center;
+  font: 700 13px/25px var(--fonte-texto);
 }
-.ex-pintura :is(.maculopapular, .papular, .purpurico, .vesicobolhoso, .escamocrostoso, .urticado) {
-  background:
-    radial-gradient(circle at 25% 30%, #b32941ba 16%, transparent 27%) 0 0/10px 9px,
-    radial-gradient(circle at 67% 75%, #bd374abf 17%, transparent 25%) 0 0/13px 11px,
-    #cd334328;
+.ex-caminho li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 30px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--ped-traco);
 }
-.ex-pintura .purpurico {
-  background: radial-gradient(circle, #702142 22%, transparent 36%) 0 0/5px 5px;
+.ex-caminho li[data-acesa="true"] {
+  color: var(--ped-texto);
+  font-weight: 600;
 }
-.ex-pintura .vesicobolhoso {
-  background: radial-gradient(circle, #ffe7cd 11%, #b03942c9 23%, transparent 40%) 0 0/11px 12px;
-}
-.ex-pintura :is(.urticado, .escamocrostoso) {
-  background: radial-gradient(ellipse, #dc8c7177 25%, #ad354da8 48%, transparent 70%) 0 0/19px 13px;
-}
-.ex-pintura .poupa {
-  border: 2px dashed #145452;
-  background: transparent;
-  mask-image: none;
-  opacity: 1;
-}
-.ex-evolucao .ex-corpo {
-  margin: 4px 0 10px;
+.ex-caminho li[data-acesa="true"]::before {
+  background: #b0434f;
+  color: #fff;
 }
 
 /* ---------- Comparar ---------- */
@@ -878,9 +854,6 @@ main:has(.ex) {
   height: 210px;
   object-fit: contain;
   object-position: left;
-}
-.ex-criterio .ex-pintura {
-  height: 215px;
 }
 
 /* ---------- Casos ---------- */
@@ -955,6 +928,26 @@ main:has(.ex) {
   }
 }
 @media (max-width: 999px) {
+  /* A melhor hipótese acompanha a rolagem, logo acima do menu de baixo. */
+  .ex .ex-barra {
+    position: sticky;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 4;
+    display: flex;
+    border-color: var(--acao);
+    color: var(--acao);
+    box-shadow: 0 6px 20px #1a0f2033;
+  }
+  .ex-barra > span:not(.ex-mini) {
+    flex: 1;
+    color: var(--ped-texto);
+  }
+  .ex-barra b {
+    display: block;
+  }
+  .ex-saida {
+    scroll-margin-top: 80px;
+  }
   .ex-app-quadro,
   .ex-ficha {
     grid-template-columns: minmax(0, 1fr);
@@ -1054,14 +1047,6 @@ main:has(.ex) {
   }
   .ex-comparacao {
     font-size: 14px;
-  }
-  .ex-criterio .ex-corpo {
-    flex-direction: column;
-  }
-  .ex-criterio .ex-pintura {
-    height: auto;
-    width: 100%;
-    max-width: 120px;
   }
   .ex-comparacao .ex-faixas .ex-linha {
     display: block;
