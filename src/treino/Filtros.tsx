@@ -4,7 +4,7 @@ import {estimada,origemChave,resumoChaves} from "./chaves";
 import {carregarBanco} from "./Percentuais";
 import {faixas,type BancoReal} from "./provaReal";
 import {usarMaisErradas} from "./turma";
-import {useDeferredValue, useEffect, useMemo, useState, type ReactNode} from "react";
+import {useDeferredValue, useEffect, useRef, useMemo, useState, type ReactNode} from "react";
 import {ArrowRight, BookOpen, CalendarCheck, Heart, Layers, Link2, CalendarDays, ChartNoAxesColumn, Check, Clock, History, Pencil, RefreshCcw, RotateCcw, Search,
   SlidersHorizontal, Sparkles, Star, Target, Timer, Trash2, X, Zap, Users, type LucideIcon} from "lucide-react";
 import {Passeio} from "../componentes/Passeio";
@@ -148,15 +148,20 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   },[f.estado,turma,temTurma]);
   // O endereço acompanha o filtro: dá para copiar, guardar nos favoritos do navegador e voltar. Tocar em Treinar de novo volta ao padrão.
   useEffect(()=>{trocarConsulta(paraConsulta(f,arvore))},[f,arvore]);
+  // Mantenha o ouvinte durante as renderizações disparadas pela navegação.
+  const relerFiltro=useRef<()=>void>(()=>{});
   useEffect(()=>{
-    const ouvir=()=>{
+    relerFiltro.current=()=>{
       if(!/^#\/?treinar\/?(\?|$)/.test(location.hash)) return;
       const pedido=doEndereco();
       if(pedido) definir(pedido); else limpar();
     };
+  });
+  useEffect(()=>{
+    const ouvir=()=>relerFiltro.current();
     window.addEventListener("hashchange",ouvir);
     return ()=>window.removeEventListener("hashchange",ouvir);
-  });
+  },[]);
   const provas=useMemo(()=>[...new Map(grupo.map(({q})=>[q.prova.id,q.prova])).values()].sort((a,b)=>b.ano-a.ano||a.nome.localeCompare(b.nome,"pt-BR")),[grupo]);
   // Mostrar apenas origens presentes no acervo.
   const porTipo=useMemo(()=>chaves(tipos).flatMap((tipo):Pick<Recorte,"tipo"|"categoria">[]=>tipo==="externa"?[...listaCategorias.map(c=>({tipo,categoria:c})),{tipo}]:[{tipo}]).map(t=>{
