@@ -40,3 +40,7 @@ O atlas é material educativo. Não é ferramenta diagnóstica nem cirúrgica e 
 ## Fotos do Manual de exantemas (Wikimedia Commons, CDC PHIL e PubMed Central)
 
 As fotos em `public/figuras/exantemas/` são de domínio público ou de licença Creative Commons (CC BY e CC BY-SA). Autor, licença e página de origem de cada uma estão em `src/exantemas/fotosAbertas.json` e aparecem na legenda e na página Direitos autorais e fontes. Foram recortadas e reduzidas; os recortes de fotos CC BY-SA continuam sob a mesma licença.
+
+## Fonte Plus Jakarta Sans
+
+`src/fontes/plus-jakarta-sans.woff2`, usada nos títulos da página de planos. Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans). SIL Open Font License 1.1 (https://openfontlicense.org). Veio do Orto Questões, do mesmo dono, já reduzida aos caracteres usados.
