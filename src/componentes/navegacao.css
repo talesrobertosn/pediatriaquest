@@ -58,13 +58,13 @@
   .cabecalho__nav-principal .nav-link:not(.nav-link--menu)::after { left: 0.5rem; right: 0.5rem; }
   .nav-link .selo-beta { display: none; }
 }
-@media (max-width: 60rem) {
+@media (max-width: 63rem) {
   .nav-link--secundario { display: none; }
   .cabecalho .cabecalho__marca img { width: 150px; }
 }
 /* Em telas médias o nome comprido encolhe; o leitor de tela continua ouvindo o nome inteiro. */
 .nav-link__curto { display: none; }
-@media (max-width: 50rem) {
+@media (max-width: 53rem) {
   .nav-link__longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .nav-link__curto { display: inline; }
 }
@@ -174,7 +174,7 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 }
 .ped-link-conta:hover,.ped-link-conta[aria-current=page]{box-shadow:inset 0 0 0 1px var(--ped-marca)}
 .pt-cabeca .ped-link-conta{background:var(--ped-cartao);min-height:44px}
-@media(max-width:73rem) and (min-width:40.0625rem), (max-width:30rem){
+@media(max-width:75rem) and (min-width:40.0625rem), (max-width:30rem){
   .cabecalho .ped-link-conta{padding:0}
   .cabecalho .ped-link-conta span{display:none}
 }
@@ -202,16 +202,16 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   .cabecalho .cabecalho__marca img{width:108px}
   .cabecalho .cabecalho__acoes{gap:3px}
 }
-@media(min-width:60.0625rem) and (max-width:65rem){
+@media(min-width:63.0625rem) and (max-width:68rem){
   .cabecalho .cabecalho__marca img{width:143px}
   .cabecalho__nav-principal .nav-link:not(.nav-link--menu){padding-inline:.28rem}
   .cabecalho .cabecalho__interno{gap:.5rem}
 }
-@media(min-width:68.0625rem) and (max-width:73rem){
+@media(min-width:68.0625rem) and (max-width:75rem){
   .cabecalho__nav-principal .selo-beta{display:none}
   .cabecalho .cabecalho__interno{gap:.65rem}
 }
-@media(min-width:73.0625rem){
+@media(min-width:75.0625rem){
   .cabecalho .cabecalho__interno{gap:.75rem}
   .cabecalho__nav-principal .nav-link:not(.nav-link--menu){padding-inline:.45rem}
   .cabecalho .ped-link-conta{padding-inline:.55rem}
