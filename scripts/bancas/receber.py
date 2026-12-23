@@ -8,7 +8,7 @@ noar = {p["id"] for p in json.loads(subprocess.run(["git", "show", "origin/main:
 NOMES = json.loads(Path("scripts/bancas/nomes.json").read_text(encoding="utf-8"))
 prontos = []
 # Escaneada, precisa de tratamento à parte; e a mesma prova que chegou com outro nome.
-FORA = {"fuvest-2024-especialidades-pediatricas", "verbena-2024-inhumas-medico-pediatra", "fgv-2022-manaus-pediatra", "fgv-2023-sjc-pediatra", "fgv-2024-caraguatatuba-pediatra"}
+FORA = {"fuvest-2024-acesso-direto", "fuvest-2024-especialidades-pediatricas", "verbena-2024-inhumas-medico-pediatra", "fgv-2022-manaus-pediatra", "fgv-2023-sjc-pediatra", "fgv-2024-caraguatatuba-pediatra"}
 for arq in sorted(a for l in lotes for a in l.glob("*.json")):
     pid = arq.stem
     if pid in noar or pid in FORA: continue
@@ -19,7 +19,7 @@ for arq in sorted(a for l in lotes for a in l.glob("*.json")):
     if len({q["numero"] for q in qs}) != len(qs): erros.append("número repetido")
     dom = {}
     for q in qs: dom[q.get("gabarito")] = dom.get(q.get("gabarito"), 0) + 1
-    if len(qs) >= 20 and max(dom.values()) > .55 * len(qs): erros.append("gabarito concentrado numa letra")
+    if len(qs) >= 20 and max(dom.values()) > (.8 if set(dom) <= {"A", "B", None} else .55) * len(qs): erros.append("gabarito concentrado numa letra")
     if erros: print("RECUSADA", pid, erros, dom); continue
     q = qs[0]; ano = int(q["ano"])
     prova = re.sub(r"\s+", " ", str(q.get("prova") or "Pediatria")).replace(str(ano), "").strip(" ,·-")
@@ -31,7 +31,11 @@ for arq in sorted(a for l in lotes for a in l.glob("*.json")):
     if (m := re.match(r"revalida-(\d{4})(?:-(\d))?", pid)): nome = f"Revalida · Pediatria {m[1]}" + (f"/{m[2]}" if m[2] else "")
     if "acesso-direto" in pid and pid.startswith("ses-pe"): nome = f"SES-PE · Acesso direto, pediatria {ano}"
     if pid.startswith("enamed"): nome = "Enamed · Pediatria" + (", reaplicação" if "reaplicacao" in pid else "") + f" {ano}"
-    if pid.endswith("acesso-direto") and pid.startswith(("ses-go", "ufg", "santa-casa")): nome = f"{q['instituicao']} · Acesso direto, pediatria {ano}"
+    if pid.endswith("acesso-direto") and pid.startswith(("ses-go", "ufg", "santa-casa", "ufpr", "ufsc", "fuvest")): nome = f"{q['instituicao']} · Acesso direto, pediatria {ano}"
+    if re.fullmatch(r"ufrn-\d{4}-acesso-direto", pid): nome = f"UFRN · Acesso direto, pediatria {ano}"
+    if pid.startswith("fuvest"): nome = re.sub(r"^.*? · ", "Fuvest · ", nome)
+    if re.fullmatch(r"comperve-\d{4}-pediatria", pid): nome = f"UFRN · Pré-requisito em Pediatria {ano}"
+    if re.fullmatch(r"ufpr-\d{4}-pediatria(-remanescente)?", pid): nome = "UFPR · Pré-requisito em Pediatria" + (", vagas remanescentes" if "rem" in pid else "") + f" {ano}"
     if pid.startswith("enare"): nome = f"Enare · Pediatria {ano}"
     nome = re.sub(r"· (?:S\d+ )?médico (?=pediatra|neo|neuro|cirurg|intensiv|plant|ambul)", "· ", nome, flags=re.I); nome = re.sub(r"(?<=· )\w", lambda m: m[0].upper(), nome).replace(" - pediatra", " pediatra")
     nome = re.sub(r"^Osasco ·", "Prefeitura de Osasco ·", nome)

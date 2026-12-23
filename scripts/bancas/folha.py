@@ -4,6 +4,7 @@ from pathlib import Path
 import pymupdf as f
 fs = []
 for i in sys.argv[2:]:
+    if not Path(f"public/provas/{i}.json").exists(): continue
     for q in json.loads(Path(f"public/provas/{i}.json").read_text(encoding="utf-8")):
         if q.get("imagem"): fs.append((q["imagem"], f"{i}:{q['numero']}", q["enunciado"][-190:].replace("\n", " ")))
 for b in range(0, len(fs), 18):
