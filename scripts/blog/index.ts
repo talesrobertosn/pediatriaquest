@@ -1,5 +1,6 @@
 import {dominio,paginasPublicas} from "../../src/sitePublico.ts";
 import {cabecalho,erro404} from "../sitePublico.ts";
+import {aberturasDosResumos,comTexto,paginasDeBusca,textoDaTela,textoInicial} from "../busca/index.ts";
 import {readFileSync} from "node:fs";
 import type {Plugin} from "vite";
 import {guias} from "./guias";
@@ -8,11 +9,16 @@ const pages="https://talesrobertosn.github.io/pediatriaquest/";
 const marca="Ped Questões";
 const escapar=(s:string)=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 
-export function gerar(base=dominio,publicas=paginasPublicas([])){
+export function gerar(base=dominio,publicas=paginasPublicas([]),busca:ReturnType<typeof paginasDeBusca>=[]){
   if(![pages,"https://pedquestoes.com.br/","https://www.pedquestoes.com.br/"].includes(base))throw Error("Origem do blog inválida");
   const blog=base+"blog/";
   const arquivos=new Map<string,string|Buffer>();
   const urls=publicas.map(p=>`<url><loc>${base}${p.caminho}</loc></url>`);
+  for(const p of busca){
+    if(arquivos.has(p.caminho+"index.html")||publicas.some(x=>x.caminho===p.caminho))throw Error("Endereço repetido: "+p.caminho);
+    arquivos.set(p.caminho+"index.html",p.html);
+    urls.push(`<url><loc>${base}${p.caminho}</loc></url>`);
+  }
   arquivos.set("404.html",erro404(base));
   for(const guia of [undefined,...guias]){
     const pasta=guia?guia.slug+"/":"";
@@ -89,17 +95,21 @@ export function blog(base:string,livros:Parameters<typeof paginasPublicas>[0]):P
   return {
     name:"blog-ped",
     enforce:"post",
-    transformIndexHtml(html){return cabecalho(html,publicas[0],base)},
+    transformIndexHtml(html){return comTexto(cabecalho(html,publicas[0],base),textoInicial(base))},
     generateBundle(_,bundle){
       const inicio=bundle["index.html"];
       if(inicio?.type!=="asset")throw Error("Faltou a página inicial");
+      const casca=String(inicio.source),resumos=aberturasDosResumos();
       for(const p of publicas.slice(1)){
-        this.emitFile({type:"asset",fileName:p.caminho+"index.html",source:cabecalho(String(inicio.source),p,base)});
+        const id=/^resumos\/(.+)\/$/.exec(p.caminho??"")?.[1],livro=livros.find(l=>l.id===id);
+        const conteudo=livro?`<h1>${escapar(livro.titulo)}</h1>${resumos.get(livro.id)??""}`:`<h1>${escapar(p.titulo.split(" | ")[0])}</h1><p>${escapar(p.descricao)}</p>`+textoDaTela(p.caminho,base)
+          +(p.caminho==="resumos/"?`<ul>${livros.map(l=>`<li><a href="${new URL(base).pathname}resumos/${l.id}/">${escapar(l.titulo)}</a></li>`).join("")}</ul>`:"");
+        this.emitFile({type:"asset",fileName:p.caminho+"index.html",source:cabecalho(casca,p,base).replace(textoInicial(base),()=>conteudo)});
       }
-      for(const [fileName,source] of gerar(base,publicas))this.emitFile({type:"asset",fileName,source});
+      for(const [fileName,source] of gerar(base,publicas,paginasDeBusca(base)))this.emitFile({type:"asset",fileName,source});
     },
     configureServer(server){
-      const arquivos=gerar(base,publicas);
+      const arquivos=gerar(base,publicas,paginasDeBusca(base));
       server.middlewares.use((req,res,next)=>{
         const caminho=req.url?.split("?")[0].slice(1)??"";
         const nome=caminho.endsWith("/")?caminho+"index.html":caminho;

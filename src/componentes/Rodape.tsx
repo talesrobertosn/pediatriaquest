@@ -16,6 +16,8 @@ export const Rodape = () => (
           <nav key={coluna.titulo} className="rodape-coluna" aria-label={coluna.titulo}>
             <p className="rodape-coluna__titulo">{coluna.titulo}</p>
             <div className="rodape-coluna__links">
+              {coluna.titulo==="Estudar"&&<><a href={import.meta.env.BASE_URL+"provas-anteriores/"}>Provas anteriores com gabarito</a><a href={import.meta.env.BASE_URL+"questoes/"}>Questões por tema</a></>}
+              {coluna.titulo==="Projeto"&&<a href={import.meta.env.BASE_URL+"banco-de-questoes-de-pediatria/"}>Tudo o que o site tem</a>}
               {coluna.titulo==="Projeto"&&<a href={import.meta.env.BASE_URL+"blog/"}>Blog do Ped Questões</a>}
               {coluna.links.map(([destino, rotulo]) => {
                 const destaque = destino === "/cronograma";

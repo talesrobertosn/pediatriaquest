@@ -61,3 +61,23 @@ footer{border-top:1px solid var(--linha);font-size:.9rem;margin-top:3.5rem;paddi
 
 .caminho{font-size:.94rem;margin:.25rem 0 1.25rem;overflow-wrap:anywhere}
 .caminho [aria-hidden]{margin:0 .4rem}
+
+/* Páginas de busca: provas, temas, questões e calculadoras. */
+.busca header nav a{font-size:.95rem}
+.busca article{max-width:54rem;margin:1rem auto 3rem;font-size:1.06rem;line-height:1.7}
+.busca h1{font-size:clamp(1.8rem,4vw,2.7rem)}
+.busca h3{font-size:1.2rem;margin:1.4rem 0 .4rem}
+.busca small{opacity:.8}
+.busca .acao{margin:.3rem .4rem .6rem 0}
+.lista-busca{padding-left:1.2rem}
+.lista-busca li{margin:.35rem 0;overflow-wrap:anywhere;break-inside:avoid}
+.colunas{columns:2;column-gap:2.5rem}
+.rolar{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.questao{border:1px solid var(--linha);border-radius:1rem;padding:.4rem 1.3rem 1rem;margin:1rem 0}
+.questao img{max-width:100%;height:auto;background:#fff}
+.alternativas li{margin:.3rem 0;padding-left:.3rem}
+.aviso{background:var(--detalhe);border-radius:.8rem;padding:.9rem 1.1rem}
+.busca footer nav{justify-content:flex-start;gap:.5rem 1.2rem}
+@media(max-width:760px){.colunas{columns:1}.busca header nav{gap:.35rem 1rem}}
