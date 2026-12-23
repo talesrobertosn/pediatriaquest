@@ -17,8 +17,13 @@ import {acrescentar,versaoConta,chaveDados,chaveSessoes,chaveSessao,abrirRodada,
 import {usarDiaAtual} from "../util/usarDiaAtual";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
 import type {Dados,Modo,Questao} from "../treino/tipos";
-const Filtros=lazy(()=>import("../treino/Filtros").then(m=>({default:m.Filtros})));
-const Sessao=lazy(()=>import("../treino/Sessao").then(m=>({default:m.Sessao})));
+import {compartilharModulo,moduloTreino} from "../treino/moduloTreino";
+const modulos={
+  filtros:compartilharModulo(()=>import("../treino/Filtros").then(m=>({default:m.Filtros}))),
+  sessao:compartilharModulo(()=>import("../treino/Sessao").then(m=>({default:m.Sessao}))),
+};
+const Filtros=lazy(modulos.filtros);
+const Sessao=lazy(modulos.sessao);
 const Desempenho=lazy(()=>import("../treino/Desempenho").then(m=>({default:m.Desempenho})));
 import {Provas} from "./Provas";
 import "./Treinar.css";
@@ -108,6 +113,11 @@ export function Treinar({rota}:{rota:string[]}) {
     const parar=aoMudarEdicoes(()=>{carregar().then(q=>{if(ativo) listar(q)}).catch(()=>{})});
     return ()=>{ativo=false;parar();window.removeEventListener("storage",sincronizar)};
   },[carregar]);
+  // Baixar só a interface escolhida enquanto o acervo chega.
+  useEffect(()=>{
+    const alvo=moduloTreino(pagina,id);
+    if(alvo)void modulos[alvo]().catch(()=>{ /* React.lazy recebe a rejeição original. */ });
+  },[pagina,id]);
   const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
   const vigente=vigiarConta();
   const sessoes = useMemo(()=>rodadas(),[chaveSessoes]);
