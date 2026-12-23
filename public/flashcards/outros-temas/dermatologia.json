@@ -29,7 +29,8 @@
    },
    "resumo": "dermatologia#dermatite-atopica-como-reconhecer",
    "questoes": [
-    "tep-1998-88"
+    "tep-1998-88",
+    "tep-2021-47"
    ]
   },
   {
@@ -45,11 +46,16 @@
    "resumo": "dermatologia#dermatite-atopica-como-reconhecer",
    "questoes": [
     "tep-2006-32"
-   ]
+   ],
+   "figura": {
+    "arquivo": "figuras/dermatologia/sbp1-12-2-fig3-poplitea.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 1, seção 12, cap. 2, Fig. 3 (parte), p. 1089. Eczema simétrico nas pregas de trás dos joelhos.",
+    "lado": "verso"
+   }
   },
   {
    "id": "der-04",
-   "frente": "Qual é o sintoma obrigatório no critério clínico da dermatite atópica, e quantos itens se somam a ele?",
+   "frente": "Quais são os dois componentes do critério clínico da dermatite atópica?",
    "verso": "==Prurido nos últimos 12 meses mais pelo menos três critérios.== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 2, p. 1090]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
@@ -130,7 +136,8 @@
    },
    "resumo": "dermatologia#dermatite-atopica-os-degraus-do-tratamento",
    "questoes": [
-    "tep-2005-16"
+    "tep-2005-16",
+    "tep-2021-47"
    ]
   },
   {
@@ -224,7 +231,9 @@
     "pagina": 1348
    },
    "resumo": "dermatologia#dermatite-de-contato-e-dermatite-de-fraldas",
-   "questoes": []
+   "questoes": [
+    "tep-2023-7"
+   ]
   },
   {
    "id": "der-17",
@@ -315,7 +324,7 @@
   {
    "id": "der-23",
    "frente": "Quando o hemangioma da infância cresce mais rápido?",
-   "verso": "==Nos primeiros 3 meses== (o capítulo de dermatoses neonatais estende até 4 a 6 meses). [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1357]]",
+   "verso": "==Nos primeiros 3 meses.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1357]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 1",
@@ -355,7 +364,7 @@
   },
   {
    "id": "der-26",
-   "frente": "Mancha vinho do Porto na área do ramo oftálmico: que síndrome investigar?",
+   "frente": "Mancha vinho do Porto em testa e pálpebra superior: que síndrome investigar?",
    "verso": "==STURGE-WEBER.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1366]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
@@ -384,7 +393,7 @@
   {
    "id": "der-28",
    "frente": "Qual o tratamento de escolha do hemangioma que ameaça a função?",
-   "verso": "==Propranolol oral (em 2002 a banca deu corticoide oral).== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 16, p. 1655]]",
+   "verso": "==Propranolol oral.== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 16, p. 1655]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 2",
@@ -398,7 +407,7 @@
   },
   {
    "id": "der-29",
-   "frente": "Que doenças contraindicam o propranolol no hemangioma?",
+   "frente": "Que doenças contraindicam o propranolol no hemangioma da infância?",
    "verso": "==Asma e cardiopatia que impeça betabloqueador.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1362]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
@@ -452,7 +461,7 @@
   },
   {
    "id": "der-33",
-   "frente": "Pústulas na face aos 30 dias, sem comedões: hipótese?",
+   "frente": "Pápulas e pústulas na face aos 30 dias, sem cravos: qual a hipótese?",
    "verso": "==Pustulose cefálica neonatal.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 2, p. 1293]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
@@ -461,12 +470,14 @@
     "pagina": 1293
    },
    "resumo": "dermatologia#pele-do-recem-nascido-e-acne-neonatal",
-   "questoes": []
+   "questoes": [
+    "tep-2024-45"
+   ]
   },
   {
    "id": "der-34",
-   "frente": "Com que idade mínima o prurigo estrófulo começa e por quê?",
-   "verso": "==Depois dos 6 meses, porque precisa de sensibilização.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 13, p. 1405]]",
+   "frente": "A partir de que idade surge o prurigo estrófulo?",
+   "verso": "==Depois dos 6 meses, porque depende de sensibilização.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 13, p. 1405]]",
    "fonte": {
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 1",
@@ -475,6 +486,99 @@
    },
    "resumo": "dermatologia#prurigo-estrofulo",
    "questoes": []
+  },
+  {
+   "id": "der-35",
+   "frente": "Quantos gramas de hidratante por semana para um lactente com dermatite atópica?",
+   "verso": "==150 g.== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 2, p. 1093]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 2 (Dermatite atópica)",
+    "pagina": 1093
+   },
+   "questoes": [
+    "tep-2008-36"
+   ],
+   "resumo": "dermatologia#dermatite-atopica-o-cuidado-de-todos-os-dias"
+  },
+  {
+   "id": "der-36",
+   "frente": "Dermatite atópica na face ou nas pregas: que classe de anti-inflamatório tópico o Tratado atual prefere?",
+   "verso": "==Inibidor da calcineurina, porque não causa atrofia.== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 2, p. 1093]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 2 (Dermatite atópica)",
+    "pagina": 1093
+   },
+   "questoes": [
+    "tep-2019-46"
+   ],
+   "resumo": "dermatologia#dermatite-atopica-os-degraus-do-tratamento"
+  },
+  {
+   "id": "der-37",
+   "frente": "Dermatite de fraldas com pregas vermelhas e pápulas satélites: qual o agente?",
+   "verso": "==Candida.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 4, p. 1324]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 4 (Micoses superficiais)",
+    "pagina": 1324
+   },
+   "questoes": [
+    "tep-2023-7"
+   ],
+   "resumo": "dermatologia#dermatite-de-contato-e-dermatite-de-fraldas"
+  },
+  {
+   "id": "der-38",
+   "frente": "Lactente com mais de 6 semanas, pápulas na região malar e cravos: qual a hipótese?",
+   "verso": "==Acne do lactente.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 9, p. 1372]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 9 (Acne)",
+    "pagina": 1372
+   },
+   "questoes": [
+    "tep-2024-45"
+   ],
+   "resumo": "dermatologia#pele-do-recem-nascido-e-acne-neonatal"
+  },
+  {
+   "id": "der-39",
+   "frente": "Pústulas já presentes ao nascer, que se rompem e deixam manchas escuras: qual o diagnóstico?",
+   "verso": "==Melanose pustulosa transitória neonatal.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 2, p. 1289]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 2 (Dermatopatias neonatais)",
+    "pagina": 1289
+   },
+   "resumo": "dermatologia#pele-do-recem-nascido-e-acne-neonatal",
+   "figura": {
+    "arquivo": "figuras/neonatologia/sbp1-melanose-pustulosa-fig3.jpeg",
+    "legenda": "Fonte: Tratado de Pediatria, SBP, 6ª ed. (2025), vol. 1, seção 15, cap. 2, Fig. 3, p. 1290. Observe os pequenos pontos escuros no lugar das pústulas rompidas.",
+    "lado": "verso"
+   },
+   "questoes": []
+  },
+  {
+   "id": "der-40",
+   "frente": "Propranolol no hemangioma: que cuidado em toda dose previne a hipoglicemia?",
+   "verso": "==Dar junto da mamada; sem mamar, não dar.== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1363]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 8 (Lesões vasculares em pediatria)",
+    "pagina": 1363
+   },
+   "questoes": [
+    "tep-2002-25"
+   ],
+   "resumo": "dermatologia#hemangioma-da-infancia-quando-e-como-tratar"
   }
  ]
 }

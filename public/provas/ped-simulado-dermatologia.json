@@ -1,7 +1,7 @@
 [
  {
   "numero": 1,
-  "enunciado": "Bebê de 5 meses não dorme de tanto se coçar há dois meses. A pele é seca e há placas vermelhas, úmidas, nas bochechas e na face de fora dos antebraços e pernas. O nariz e o contorno da boca estão poupados. A tia tem rinite. Qual é o diagnóstico mais provável?",
+  "enunciado": "Bebê de 5 meses não dorme de tanto se coçar há dois meses. A pele é seca e há placas vermelhas, úmidas, nas bochechas e na face de fora dos antebraços e das pernas. O nariz e o contorno da boca estão poupados. A mãe tem rinite, e ninguém mais em casa se coça. Qual é o diagnóstico mais provável?",
   "alternativas": [
    "Dermatite seborreica do lactente.",
    "Psoríase em placas.",
@@ -20,7 +20,7 @@
    "O diagnóstico é clínico, pelo prurido somado a critérios de história e de distribuição.",
    "A confirmação depende de IgE sérica total elevada.",
    "É preciso teste cutâneo positivo para algum alimento.",
-   "A biópsia de pele é obrigatória antes de tratar."
+   "A IgE específica para ácaros, quando positiva, fecha o diagnóstico."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -46,9 +46,9 @@
   "numero": 4,
   "enunciado": "Recém-nascido de 30 dias, mamando bem e afebril, apresenta pápulas vermelhas e pústulas nas bochechas, na testa e no couro cabeludo há uma semana. Não se veem cravos. Qual é o diagnóstico e a orientação?",
   "alternativas": [
-   "Acne neonatal; iniciar isotretinoína tópica.",
+   "Acne neonatal; investigar excesso de andrógenos.",
    "Impetigo; antibiótico por via oral.",
-   "Eritema tóxico; investigar sepse.",
+   "Eritema tóxico neonatal; aguardar a resolução em poucos dias.",
    "Pustulose cefálica; evolução espontânea, com imidazólico tópico se muito extensa."
   ],
   "gabarito": "D",
@@ -60,10 +60,10 @@
   "numero": 5,
   "enunciado": "Lactente de 10 meses com dermatite atópica está sem lesões há um mês. A mãe pergunta como cuidar da pele agora. O que recomendar?",
   "alternativas": [
-   "Suspender o hidratante até a próxima crise.",
+   "Hidratante só nos dias em que a pele parecer seca, já que não há lesão.",
    "Banho curto e suave, com hidratante na pele ainda úmida, todos os dias.",
-   "Banho de imersão quente e demorado, duas vezes ao dia.",
-   "Corticoide tópico no corpo todo, diariamente, por tempo indefinido."
+   "Hidrocortisona uma vez ao dia nas áreas que já tiveram lesão, sem data para parar.",
+   "Dieta sem leite de vaca e sem ovo, para evitar a próxima crise."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -72,11 +72,11 @@
  },
  {
   "numero": 6,
-  "enunciado": "Menino de 7 meses, atópico, está em crise, com eczema nas bochechas sem sinais de infecção, apesar de hidratação correta. Qual medicamento tópico associar?",
+  "enunciado": "Menino de 7 meses, atópico, está em crise, com placas de eczema nas bochechas sem sinais de infecção, apesar de hidratação correta. Nunca usou anti-inflamatório tópico. Entre as opções, qual medicamento associar?",
   "alternativas": [
    "Propionato de clobetasol pomada.",
    "Dipropionato de betametasona creme.",
-   "Neomicina pomada.",
+   "Tacrolimo pomada a 0,1%.",
    "Hidrocortisona creme."
   ],
   "gabarito": "D",
@@ -92,7 +92,7 @@
    "Manter anti-inflamatório tópico de forma programada entre as crises.",
    "Prescrever prednisolona por via oral em ciclos mensais.",
    "Excluir leite de vaca e ovo sem investigação.",
-   "Trocar o hidratante por antifúngico diário."
+   "Anti-histamínico sedativo todas as noites, por tempo indeterminado."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -103,10 +103,10 @@
   "numero": 8,
   "enunciado": "Pré-escolar com eczema atópico antigo passa a ter, há três dias, áreas úmidas com crostas cor de mel sobre as lesões dos braços. Está afebril e em bom estado. Como interpretar?",
   "alternativas": [
-   "É colonização esperada, sem necessidade de qualquer mudança.",
-   "É eczema herpético, que exige apenas hidratante.",
+   "É colonização esperada da pele atópica, e basta manter o hidratante.",
+   "É eczema herpético, e o aciclovir deve começar hoje.",
    "Há infecção bacteriana secundária, que deve ser tratada junto com o eczema.",
-   "É dermatite seborreica sobreposta, tratada com xampu."
+   "É crise sem infecção, e o indicado é curativo úmido sobre o corticoide."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -116,10 +116,10 @@
  },
  {
   "numero": 9,
-  "enunciado": "Menina de 2 anos com dermatite atópica apresenta febre e, de um dia para o outro, numerosas vesículas espalhadas sobre as áreas de eczema. Qual a principal hipótese?",
+  "enunciado": "Menina de 2 anos com dermatite atópica e vacinação em dia apresenta febre e, de um dia para o outro, numerosas vesículas concentradas sobre as áreas de eczema. Várias já se romperam e deixaram erosões com crosta escura. Qual a principal hipótese?",
   "alternativas": [
-   "Crise habitual de dermatite atópica.",
-   "Dermatite de contato pelo hidratante.",
+   "Impetigo sobre a dermatite atópica.",
+   "Varicela.",
    "Prurigo estrófulo.",
    "Infecção disseminada por herpes simples."
   ],
@@ -159,12 +159,12 @@
  },
  {
   "numero": 12,
-  "enunciado": "Lactente de 10 meses, após episódio de diarreia, tem vermelhidão em nádegas e coxas, com as pregas preservadas. Qual a conduta inicial?",
+  "enunciado": "Lactente de 10 meses, após três dias de diarreia, tem vermelhidão brilhante nas nádegas e na face interna das coxas. O fundo das pregas está preservado, e não há pápulas satélites, pústulas nem febre. Qual a conduta inicial?",
   "alternativas": [
    "Antibiótico por via oral.",
-   "Corticoide de alta potência sob a fralda.",
+   "Creme que associa corticoide, antifúngico e antibiótico, a cada troca.",
    "Limpeza suave, trocas frequentes e creme de barreira.",
-   "Lenço umedecido perfumado a cada troca."
+   "Lenço umedecido perfumado a cada troca, para reduzir a contaminação."
   ],
   "gabarito": "C",
   "baseadaEm": [
@@ -178,7 +178,7 @@
   "alternativas": [
    "Aplicar emoliente antes do banho, escovar com suavidade e lavar.",
    "Passar azeite de oliva e deixar de um dia para o outro.",
-   "Iniciar corticoide por via oral.",
+   "Hidrocortisona no couro cabeludo, todos os dias, até sair a última escama.",
    "Excluir leite de vaca da dieta materna."
   ],
   "gabarito": "A",
@@ -191,8 +191,8 @@
   "enunciado": "Menino de 7 anos tem há seis semanas falha de cabelo no alto da cabeça, com escamas evidentes e vários fios partidos rente à pele. Há gânglio palpável atrás do pescoço. Qual a conduta?",
   "alternativas": [
    "Corticoide tópico potente e reavaliar em três meses.",
-   "Apenas observar, pois há repilação espontânea.",
-   "Xampu anticaspa como tratamento único.",
+   "Apenas observar, pois costuma haver repilação espontânea.",
+   "Xampu de cetoconazol como tratamento único.",
    "Colher cultura para fungos e tratar com antifúngico por via oral."
   ],
   "gabarito": "D",
@@ -234,8 +234,8 @@
   "alternativas": [
    "Avaliar olhos e sistema nervoso central, pela possibilidade de STURGE-WEBER.",
    "Iniciar propranolol para impedir o crescimento.",
-   "Tranquilizar, pois desaparece até os 3 anos.",
-   "Pedir apenas hemograma para contar plaquetas."
+   "Tranquilizar, pois a mancha desaparece até os 3 anos.",
+   "Acompanhar até 1 ano e encaminhar apenas se a mancha crescer."
   ],
   "gabarito": "A",
   "baseadaEm": [
@@ -247,8 +247,8 @@
   "enunciado": "Lactente de 2 meses, nascida a termo e saudável, tem hemangioma da infância de 2 cm na pálpebra inferior, em crescimento, já encobrindo parte da pupila. Exame cardiopulmonar normal. Qual a melhor conduta?",
   "alternativas": [
    "Observar até a involução.",
-   "Indicar ressecção imediata.",
-   "Aplicar radioterapia local.",
+   "Timolol tópico e revisão em três meses.",
+   "Corticoide por via oral como primeira escolha.",
    "Iniciar propranolol por via oral, com acompanhamento especializado."
   ],
   "gabarito": "D",
@@ -261,10 +261,10 @@
   "numero": 19,
   "enunciado": "Lactente de 6 semanas tem sete pequenos hemangiomas da infância espalhados pelo tronco e membros, todos sem úlcera. Qual avaliação é prioritária?",
   "alternativas": [
-   "Nenhuma, pois as lesões são pequenas.",
+   "Nenhuma, pois as lesões são pequenas e nenhuma ulcerou.",
    "Ultrassonografia de abdome à procura de hemangiomas no fígado.",
-   "Biópsia de todas as lesões.",
-   "Teste de contato."
+   "Ressonância de crânio com estudo das artérias, à procura de PHACES.",
+   "Contagem de plaquetas em série, pelo risco de KASABACH-MERRITT."
   ],
   "gabarito": "B",
   "baseadaEm": [
@@ -275,10 +275,10 @@
   "numero": 20,
   "enunciado": "Escolar de 8 anos, usando carbamazepina há três semanas, apresenta febre, pele dolorida, máculas purpúricas com bolhas no tronco e face, além de erosões na boca e conjuntivite. Há descolamento em cerca de 5% da superfície. Qual a conduta?",
   "alternativas": [
+   "Trocar a carbamazepina por fenobarbital e tratar em casa com corticoide tópico.",
    "Manter o anticonvulsivante e associar anti-histamínico.",
-   "Tratar em casa com corticoide tópico.",
    "Suspender o medicamento e internar em UTI ou unidade de queimados.",
-   "Prescrever antibiótico oral e rever em dois dias."
+   "Suspender o medicamento, iniciar antibiótico profilático e rever em dois dias."
   ],
   "gabarito": "C",
   "baseadaEm": [
