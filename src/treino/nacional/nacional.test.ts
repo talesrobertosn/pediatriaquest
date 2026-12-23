@@ -91,3 +91,16 @@ it("abre a página sem a configuração do banco, com aviso e acesso a Treinar",
   expect(html).toContain("20/11/2027")
   expect(html).toContain("#/treinar")
 })
+
+it("diferencia agenda não exposta de falha transitória sem mascarar operações de prova",async()=>{
+  const {erroDaChamada,AgendaIndisponivel}=await import("./api")
+  for(const nome of ["obter","destaque_inicio"]){
+    for(const code of ["PGRST202","42883"]){
+      const erro=erroDaChamada(nome,{code,message:"detalhe interno"})
+      expect(erro).toBeInstanceOf(AgendaIndisponivel)
+      expect(erro.message).not.toContain("detalhe interno")
+    }
+    expect(erroDaChamada(nome,{code:"500",message:"rede"})).not.toBeInstanceOf(AgendaIndisponivel)
+  }
+  expect(erroDaChamada("entregar",{code:"PGRST202",message:"ja_entregue"}).message).toBe("ja_entregue")
+})

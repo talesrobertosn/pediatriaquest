@@ -182,6 +182,16 @@ export interface EstatisticasSN {
   mais_erradas: Array<{ id_questao: string; ordem: number; erros: number; total: number }>
 }
 
+export class AgendaIndisponivel extends Error {
+  constructor(){super("A agenda do Simulado Nacional está temporariamente indisponível. Volte mais tarde para conferir as edições.")}
+}
+
+export function erroDaChamada(nome:string,erro:{code?:string;message:string}){
+  if((nome==="obter"||nome==="destaque_inicio")&&
+    (erro.code==="PGRST202"||erro.code==="42883"))return new AgendaIndisponivel()
+  return new Error(erro.message)
+}
+
 export async function chamar<T>(nome:string,parametros:Record<string,unknown>={},dono=contaDoEstudo()):Promise<T>{
   const conta=contaPed()
   if(!conta)throw Error("indisponivel")
@@ -189,7 +199,7 @@ export async function chamar<T>(nome:string,parametros:Record<string,unknown>={}
   if(dono!==contaDoEstudo())throw Error("conta")
   const {data,error}=await cliente.rpc("sn_"+nome,parametros).abortSignal(AbortSignal.timeout(15000))
   if(dono!==contaDoEstudo())throw Error("conta")
-  if(error)throw Error(error.message)
+  if(error)throw erroDaChamada(nome,error)
   return data as T
 }
 export const link=(edicao:string)=>"#/simulado-nacional/"+encodeURIComponent(edicao)

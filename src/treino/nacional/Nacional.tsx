@@ -7,7 +7,7 @@ import {contaDoEstudo} from "../historico"
 import {guardarVoltar} from "../passagem"
 import {usarSituacao,usarMeta} from "../situacaoConta"
 import type {Questao} from "../tipos"
-import {chamar,link,type EdicaoSN,type InicioSN} from "./api"
+import {AgendaIndisponivel,chamar,link,type EdicaoSN,type InicioSN} from "./api"
 import {contagem,dataPorExtenso,evolucaoHistorico,icsDaEdicao,segundosRestantes,situacao,tempoCurto} from "./regras"
 import {Prova} from "./Prova"
 import {Ranking,Resultado} from "./Resultado"
@@ -57,6 +57,7 @@ function Pagina({edicao,dono}:{edicao:string|null;dono:string|null}){
   const [desvio,ajustar]=useState(0)
   const [agora,tique]=useState(Date.now)
   const [erro,avisar]=useState(contaPed()?"":"A agenda ainda não está disponível aqui. Você pode treinar enquanto isso.")
+  const [semServico,marcarSemServico]=useState(!contaPed())
   const [vez,atualizar]=useState(0)
   const [ocupado,aguardar]=useState(false)
   const [prova,abrir]=useState<{inicio:InicioSN;mapa:Map<string,Questao>}>()
@@ -65,12 +66,19 @@ function Pagina({edicao,dono}:{edicao:string|null;dono:string|null}){
     let ativo=true
     if(!contaPed()){definir(null);avisar("A agenda ainda não está disponível aqui. Você pode treinar enquanto isso.");return}
     avisar("")
+    marcarSemServico(false)
     chamar<EdicaoSN>("obter",{p_edicao:edicao}).then(r=>{
       if(!ativo)return
+      if(!Number.isFinite(Date.parse(r.agora))||!(r.edicao===null||typeof r.edicao==="string"&&r.edicao.trim()))throw Error("agenda inválida")
       ajustar(Date.parse(r.agora)-Date.now())
       tique(Date.parse(r.agora))
       definir(r.edicao?r as Publicada:null)
-    }).catch(()=>{if(ativo){definir(null);avisar("Não conseguimos consultar a agenda agora. Você pode tentar de novo em instantes.")}})
+    }).catch(erro=>{
+      if(!ativo)return
+      definir(null)
+      marcarSemServico(erro instanceof AgendaIndisponivel)
+      avisar(erro instanceof AgendaIndisponivel?erro.message:"Não conseguimos consultar a agenda agora. Você pode tentar de novo em instantes.")
+    })
     return ()=>{ativo=false}
   },[vez,edicao])
   useEffect(()=>{
@@ -85,7 +93,7 @@ function Pagina({edicao,dono}:{edicao:string|null;dono:string|null}){
       <p>Na edição mensal, você tem duas horas para resolver 50 questões do TEP e dos Ped Simulados.</p>
       <p role="status">{erro||"Ainda não há uma edição disponível aqui. Enquanto isso, você pode montar um treino no seu ritmo."}</p>
       <div className="sn-acoes"><a className="botao principal" href="#/treinar">Treinar agora</a>
-      {edicao?<a href="#/simulado-nacional">Voltar à agenda</a>:<button onClick={recarregar}>Consultar agenda</button>}</div></div>
+      {edicao?<a href="#/simulado-nacional">Voltar à agenda</a>:!semServico&&<button onClick={recarregar}>Consultar agenda</button>}</div></div>
       <img src={gigi} alt="" width={560} height={560} style={{height:"auto"}} decoding="async" {...{fetchpriority:"high"}}/></section><Orientacao/><Duvidas/></div>
   const e=ed
   const estado=situacao(e,agora)
