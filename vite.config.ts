@@ -51,6 +51,7 @@ function acervo():Plugin {
   }
   let banco:string;
   let indice:string;
+  let leve:string,hashLeve="";
   return {
     name:"acervo-ped",
     config(_,ambiente){
@@ -58,10 +59,17 @@ function acervo():Plugin {
       if(ambiente.command==="build"){
         banco=montar();
         indice=indicadores(banco);
+        // O resultado da sessão ainda consulta o histórico e os temas de todas as bancas.
+        const parcial=JSON.parse(indice), completo=JSON.parse(banco);
+        parcial.provas.forEach((p:{tipo:string},i:number)=>{
+          if(p.tipo!=="externa") parcial.itens[i]=completo.itens[i];
+        });
+        leve=JSON.stringify(parcial);
+        hashLeve=createHash("sha256").update(leve).digest("hex").slice(0,20);
         versaoIndice=createHash("sha256").update(indice).digest("hex").slice(0,20);
         versao=createHash("sha256").update(banco).digest("hex").slice(0,20);
       }
-      return {define:{__VERSAO_ACERVO__:JSON.stringify(versao),__VERSAO_INDICADORES__:JSON.stringify(versaoIndice)}};
+      return {define:{__VERSAO_TEP__:JSON.stringify(hashLeve),__VERSAO_ACERVO__:JSON.stringify(versao),__VERSAO_INDICADORES__:JSON.stringify(versaoIndice)}};
     },
     configureServer(server){
       for(const [nome,gerar] of Object.entries({"treino.json":montar,"provas/indicadores.json":()=>indicadores(montar())})){
@@ -72,6 +80,7 @@ function acervo():Plugin {
       }
     },
     generateBundle(){
+      this.emitFile({type:"asset",fileName:"treino-tep-"+hashLeve+".json",source:leve});
       this.emitFile({type:"asset",fileName:"treino.json",source:banco});
       this.emitFile({type:"asset",fileName:"provas/indicadores.json",source:indice});
     }
