@@ -79,6 +79,8 @@ FIXAS = {
     ("ses-go-2023-acesso-direto", 20): None,
     ("revalida-2013-acesso-direto", 9): (4, [(184, 536, 411, 705)], ""),
     ("revalida-2013-acesso-direto", 30): [(11, fitz.Rect(140, 102, 458, 792), ""), (12, fitz.Rect(144, 76, 484, 621), "")],
+    ("ses-pe-2024-acesso-direto-pediatria", 74): [(20, fitz.Rect(201, 382, 394, 528), ""), (20, fitz.Rect(128, 560, 460, 785), "")],
+    ("ses-pe-2024-acesso-direto-pediatria", 77): [(21, fitz.Rect(166, 643, 440, 790), "")],
     ("ses-pe-2020-acesso-direto-pediatria", 67): None,
     ("ses-pe-2020-acesso-direto-pediatria", 68): [(15, fitz.Rect(123, 473, 472, 639), "")],
     (FUV, 51): (12, [(340, 231, 510, 380), (340, 383, 510, 514), (340, 518, 510, 637), (340, 640, 510, 786)], "ABCD"),
@@ -303,7 +305,8 @@ for p in externas:
         if not distinta and n not in antigas[pid] and vistos.setdefault(k, (pid, n)) != (pid, n): fora["repetida em outro caderno"] += 1; continue
         letras = sorted(q["alternativas"])
         if not q["enunciado"] or ((pid, n) not in ALTERNATIVAS_EM_IMAGEM and not all(q["alternativas"].values())): fora["texto incompleto"] += 1; print("  incompleta", pid, n); continue
-        if q["gabarito"] and [" ".join(str(a).split()) for a in q["alternativas"].values()].count(" ".join(str(q["alternativas"][q["gabarito"]]).split())) > 1: fora["resposta em duas alternativas iguais"] += 1; print("  alternativas iguais", pid, n); continue
+        final = {**q["alternativas"], **ALTERNATIVAS.get(f"{pid}:{n}", {})}  # já com a correção feita pelo original
+        if q["gabarito"] and [" ".join(str(a).split()) for a in final.values()].count(" ".join(str(final[q["gabarito"]]).split())) > 1: fora["resposta em duas alternativas iguais"] += 1; print("  alternativas iguais", pid, n); continue
         assert letras == list("ABCDEF"[:len(letras)]) and q["gabarito"] in letras, (pid, n)
         alts = [limpo(RODAPE.sub("", q["alternativas"][l] or "")) or "Imagem " + l for l in letras]
         alts = [re.sub(r"(?:\s+(?:quest[ãa]o|- PEDIATRIA -))+$", "", a) for a in alts]  # começo da questão seguinte

@@ -7,7 +7,8 @@ const catalogo = ler("catalogo");
 // A banca usou a mesma questão em dois cadernos e as duas já estavam publicadas. Ficam as duas, para não perder o histórico do aluno.
 const reusadas = new Set([
   "ses-pe-2026-grupo-12-r3-oncologia-pediatrica:13","ses-pe-2026-grupo-22-neurologia-pediatrica:26","ses-pe-2026-grupo-22-neurologia-pediatrica:35",
-  "ufg-2020-nefrologia-pediatrica:2","ufg-2020-pneumologia-pediatrica:5"
+  "ufg-2020-nefrologia-pediatrica:2","ufg-2020-pneumologia-pediatrica:5",
+  "ses-pe-2024-acesso-direto-pediatria:67"
 ]);
 
 test("Catálogo sem duplicatas e com todas as figuras", () => {

@@ -17,13 +17,16 @@ function instituicoes(provas:Prova[]){
   return [...n].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"pt-BR")).slice(0,6).map(([nome])=>nome);
 }
 
+// O endereço diz a prova: sem parâmetro, o Treinar restaura o último filtro da aba.
+export const DESTINO_TEP="#/treinar?prova=objetiva";
+
 /** A divisão do acervo por quem faz a prova. Cada cartão abre o treino já filtrado. */
 export function ProvasPorObjetivo(){
   const provas=usarCatalogo();
   const tep=provas?.filter(p=>p.tipo==="objetiva"||p.tipo==="discursiva")??[];
   const cartoes=[
     {id:"tep",nome:"Título de Especialista em Pediatria",publico:"Para quem vai fazer o TEP. As provas da Sociedade Brasileira de Pediatria, edição por edição.",
-      lista:tep,nomes:["Objetivas","Discursivas"],destino:linkTreinar({})},
+      lista:tep,nomes:["Objetivas","Discursivas"],destino:DESTINO_TEP},
     ...listaCategorias.map(c=>{
       const lista=provas?.filter(p=>categoria(p)===c)??[];
       return {id:c,nome:categorias[c].nome,publico:categorias[c].publico,lista,nomes:instituicoes(lista),destino:linkTreinar({tipo:"externa",categoria:c})};

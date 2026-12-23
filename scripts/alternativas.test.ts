@@ -25,10 +25,10 @@ it("distingue colisão do gabarito de distratores iguais, preservando caixa e si
   ]);
 });
 
-// Pendências em e8ea3fc para conferência com os cadernos. Remover cada
-// registro após a correção. Não usar esta lista para validar respostas.
-const pendentes = new Set([
-  "ses-pe-2024-acesso-direto-pediatria:67:DE:gabarito",
+// Conferidos em 23/12/2026: o caderno da própria banca imprime as duas
+// alternativas iguais. Manter como está no original e não usar esta lista
+// para validar respostas.
+const iguaisNoOriginal = new Set([
   "ses-pe-2020-ii-grupo-04-pediatria:29:BE:distratores",
   "fgv-2022-semsa-manaus-es-medico-intensivista-neonatologista:70:AB:distratores",
   "fgv-2014-osasco-pediatra:54:BD:distratores",
@@ -49,7 +49,7 @@ it("impede novas alternativas idênticas nos arquivos finais das bancas externas
     total += questoes.length;
     for (const q of questoes) {
       for (const caso of repetidas(prova.id, q)) {
-        if (!pendentes.has(caso)) novas.push(caso);
+        if (!iguaisNoOriginal.has(caso)) novas.push(caso);
       }
     }
   }
