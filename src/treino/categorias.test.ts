@@ -51,3 +51,12 @@ it("confere as fontes de cada área de R4 e separa pré-requisito de programa",(
   expect(paginaPrograma("ufcspa-2026-pr-endocrinologia-pediatrica")).toBe(82);
   expect(r4.some(p=>p.id.endsWith("pediatria-r3"))).toBe(false);
 });
+
+it("mantém no catálogo geral as ligações indiretas sem prova específica do caderno",()=>{
+  for(const id of ["ufpr-2020-pediatria","ufpr-2021-pediatria","ses-df-2012-pediatria","ses-df-2014-pediatria","unicamp-2023"]){
+    expect(programasDe(id),id).toEqual(["geral"]);
+    expect(paginaPrograma(id),id).toBeUndefined();
+  }
+  expect(programasDe("ufpr-2020-pediatria-remanescente")).toContain("neurologia");
+  expect(programasDe("ses-df-2013-pediatria")).toContain("endocrinologia");
+});
