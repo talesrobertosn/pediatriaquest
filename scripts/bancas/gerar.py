@@ -21,6 +21,12 @@ TORAX = [(31, (327, 291, 545, 522), "Tórax esquerdo"), (31, (325, 533, 546, 778
 ABDOME = [(33, (61, 71, 272, 222), ""), (33, (62, 227, 271, 375), ""), (33, (63, 381, 270, 544), ""), (33, (61, 550, 272, 700), "")]
 CARTEIRA = (9, [(45, 298, 548, 528)], "")
 FIXAS = {
+    ("hcpa-2022-acesso-direto", 2): (3, [(55, 466, 274, 666)], ""),
+    ("enare-2026-hematologia-e-hemoterapia-pediatrica", 2): (3, [(43, 382, 284, 606)], ""),
+    ("enare-2026-hematologia-e-hemoterapia-pediatrica", 10): (5, [(81, 154, 244, 319)], ""),
+    ("enare-2026-hematologia-e-hemoterapia-pediatrica", 16): (7, [(322, 383, 543, 561)], ""),
+    ("enare-2025-hematologia-e-hemoterapia-pediatrica", 22): (6, [(48, 510, 278, 699)], ""),
+    ("enare-2026-oncologia-pediatrica", 26): (8, [(49, 108, 546, 302)], ""),
     ("ses-pe-2026-grupo-17-endocrinologia-pediatrica", 3): (3, [(109, 568, 486, 787)], ""),
     ("ses-pe-2026-grupo-17-endocrinologia-pediatrica", 4): (3, [(109, 568, 486, 787)], ""),
     ("ufg-2015-acesso-direto", 82): (17, [(361, 152, 490, 306)], ""),
@@ -114,10 +120,10 @@ TABELA_VAZIA = re.compile(r" Idade Ao nascer Meses Anos 2 3 4.*?Palivizumabe")
 TEMAS = json.loads(Path("scripts/bancas/temas.json").read_text(encoding="utf-8"))
 
 ALTERNATIVAS_EM_IMAGEM = {("fuvest-2023-acesso-direto", n) for n in (83, 97, 113, 114)} | {("fuvest-2025-acesso-direto", n) for n in (104, 114, 117, 119)} | {("fuvest-2026-acesso-direto", n) for n in (49, 54, 66, 69, 70, 72)} | {(FUV, 51), (FUV, 89), (F26, 59)}
-CITA = re.compile(r"\b(figuras?|imagem|imagens|gráficos?|curvas?|tabelas?|quadro abaixo|quadro a seguir|traçado|fotografia|foto|heredograma)\b|radiografias?[^.]{0,40}(a seguir|abaixo)|(a seguir|abaixo)[^.]{0,20}radiografia|observe", re.I)
+CITA = re.compile(r"\b(figuras?|imagem|imagens|gráficos?|curvas?|tabelas?|quadro abaixo|quadro a seguir|traçado|fotografia|foto|heredograma)\b|radiografias?[^.]{0,40}(a seguir|abaixo)|(a seguir|abaixo)[^.]{0,20}radiografia|observe" + r"|esfregaço[^.:]{0,45}(?:abaixo|a seguir)|(?:raio x|radiografia|tomografia|HPLC|cromatografia|eletroforese|eletrocardiograma|genotipagem)[^:]{0,90}(?:reproduzid|mostrad)[ao]s? (?:abaixo|a seguir)", re.I)
 FIG = r"(?:figura|imag(?:em|ens)|gráfico|tabela|quadro|traçado|foto(?:grafia)?|radiografia|raio-?x|tomografia|ressonância|ultrassonografia|eletrocardiograma|ecg|eeg|heredograma|heredrograma|lâmina|curva|esquema|fluxograma|mapa)s?"
 # Só quando o texto manda olhar para algo que deveria estar na página.
-APONTA = re.compile(FIG + r"[^.?:]{0,45}(?:a seguir|abaixo|ao lado|em anexo|anex[ao]s?|mostrad[ao]s?|apresentad[ao]s? (?:a seguir|abaixo|acima)|seguinte)\b|(?:a seguir|abaixo|seguintes?)[^.?:]{0,12} " + FIG + r"|(?:observe|analise|veja|conforme|segundo)\s+(?:a|o|as|os)?\s*" + FIG, re.I)
+APONTA = re.compile(FIG + r"[^.?:]{0,45}(?:a seguir|abaixo|ao lado|em anexo|anex[ao]s?|mostrad[ao]s?|apresentad[ao]s? (?:a seguir|abaixo|acima)|seguinte)\b|(?:a seguir|abaixo|seguintes?)[^.?:]{0,12} " + FIG + r"|(?:observe|analise|veja|conforme|segundo)\s+(?:a|o|as|os)?\s*" + FIG + r"|esfregaço[^.:]{0,45}(?:abaixo|a seguir)|(?:raio x|radiografia|tomografia|HPLC|cromatografia|eletroforese|eletrocardiograma|genotipagem)[^:]{0,90}(?:reproduzid|mostrad)[ao]s? (?:abaixo|a seguir)", re.I)
 ler = lambda p: json.loads(p.read_text(encoding="utf-8"))
 def norma(s): return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", s.lower()))
 palavra = re.compile(r"[a-zà-úâêôãõç]+", re.I)
