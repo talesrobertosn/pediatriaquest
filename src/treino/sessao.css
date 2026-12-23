@@ -241,3 +241,62 @@
 @media(max-width:480px){.ped-sessao .ped-av__regua{width:100%;gap:2px}.ped-sessao .ped-av button.ped-av__nota{flex:1;width:auto;min-width:0;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.ped-sessao button.ped-dica{animation:none}}
 .ped-sessao .ped-selo-turma{display:inline-block;padding:5px 10px;border-radius:14px;font-size:.88rem;font-weight:700;background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
+
+/* ---------- Tamanho da questão: o texto e o espaço são da pessoa; o compacto é o padrão ---------- */
+.ped-sessao .ped-texto{font-size:calc(1em*var(--ped-fonte,1))}
+.ped-sessao .ped-letras{display:inline-flex}
+.ped-sessao .ped-letras button{font-weight:700;padding:8px 10px}
+.ped-sessao .ped-letras button:first-child{border-radius:13px 0 0 13px}
+.ped-sessao .ped-letras button:last-child{border-radius:0 13px 13px 0;margin-left:-1px}
+.ped-janela .ped-espaco{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
+.ped-janela .ped-espaco legend{padding:0;margin-bottom:6px}
+.ped-janela .ped-espaco button[aria-pressed=true]{background:var(--ped-marca-veu);color:var(--ped-marca-forte);border-color:var(--ped-marca-forte)}
+.ped-janela .ped-espaco small{flex-basis:100%;font-size:.88rem;color:var(--ped-texto-2)}
+main:has(.ped-sessao[data-espaco=compacto]){padding-top:8px}
+.ped-sessao[data-espaco=compacto]{
+ .ped-texto{font-size:calc(1rem*var(--ped-fonte,1))}
+ .ped-topo{margin-bottom:10px;padding-block:5px 4px}
+ .ped-barra h1{font-size:18px}
+ .ped-cartao{gap:9px;padding:14px clamp(14px,1.8vw,24px);border-radius:18px}
+ .ped-metadados{font-size:1.02rem}
+ .ped-tags{font-size:.84rem;margin-top:-6px}
+ .ped-enunciado{line-height:1.5}
+ .ped-aviso{padding:8px 14px}
+ .ped-opcoes{gap:6px}
+ .ped-opcao{border-width:1.5px;border-radius:12px}
+ .ped-opcao button:first-child{padding:6px 12px;line-height:1.4;gap:10px}
+ .ped-opcao b{width:28px;height:28px;font-size:1rem}
+ .ped-figura img{max-height:36vh}
+ .ped-acao{gap:6px 14px}
+ .ped-pe{padding-top:4px}
+ .ped-rodar{margin:12px 0}
+}
+@media(min-width:40.01rem){
+ .ped-sessao[data-espaco=compacto]{
+  .ped-barra button{min-height:36px;padding:5px 10px}
+  .ped-metadados button{min-height:34px;padding:6px 9px}
+  .ped-opcao button{min-height:40px}
+  .ped-segmentos button{min-height:38px;padding:0 14px}
+  button.ped-responder{min-height:42px}
+  .ped-acao p{flex-basis:auto}
+  /* Enunciado comprido ou com imagem: o botão de responder acompanha a leitura no pé da janela. */
+  .ped-acao{position:sticky;bottom:0;z-index:3;margin-inline:-8px;padding:7px 8px;background:var(--ped-cartao)}
+ }
+}
+/* Uma imagem só: ela fica ao lado das alternativas, e não empurra tudo para baixo. */
+@media(min-width:62rem){
+ .ped-sessao[data-espaco=compacto] .ped-cartao:has(>.ped-figura):has(>.ped-opcoes):not(:has(>.ped-figura-extra)){
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-auto-flow:dense;column-gap:22px;
+  >*{grid-column:1/-1}
+  >.ped-figura{grid-column:1;align-self:start}
+  >.ped-opcoes{grid-column:2;align-content:start}
+ }
+}
+@media(max-width:40rem){
+ .ped-sessao .ped-letras{display:none}
+ .ped-sessao[data-espaco=compacto] .ped-metadados{flex-wrap:nowrap;font-size:.95rem;
+  >strong{flex:1;min-width:0}
+  .ped-linha{flex-wrap:nowrap;gap:4px}
+  button{min-height:38px;padding:8px}
+ }
+}

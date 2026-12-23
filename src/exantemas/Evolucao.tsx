@@ -97,7 +97,8 @@ const rotulos: Record<string, string> = {
   maos: "mãos",
   pes: "pés",
 };
-export function Corpo({ d, dia }: { d: Ficha; dia: number }) {
+/** A criança pintada com as regiões da lesão acesas. Sem dia, mostra a distribuição completa. */
+export function Pintura({ d, dia = Infinity }: { d: Ficha; dia?: number }) {
   const c = d.corpo;
   if (!c) return null;
   const { febre, regioes } = noDia(d, dia);
@@ -105,32 +106,40 @@ export function Corpo({ d, dia }: { d: Ficha; dia: number }) {
     ["rn", "lactente", "um-dois"].some((i) => d.idades[i] === 3) &&
     !["pre-escolar", "escolar", "adolescente"].some((i) => d.idades[i] === 3);
   const mapa = pequeno ? bebe : crianca;
+  return (
+    <span
+      aria-hidden="true"
+      className="ex-pintura"
+      style={{ aspectRatio: pequeno ? "768/1024" : "656/1199" }}
+    >
+      <Figura nome={(pequeno ? "lactente" : "crianca") + (febre ? "-febre" : "")} />
+      {[...new Set([...regioes, ...(c.poupa ?? [])])].flatMap((r) =>
+        mapa[r]?.map(([x, y, w, h, a], i) => (
+          <i
+            key={r + i}
+            className={c.poupa?.includes(r) ? "poupa" : d.grupo}
+            style={{
+              left: x + "%",
+              top: y + "%",
+              width: w + "%",
+              height: h + "%",
+              transform: "translate(-50%,-50%) rotate(" + (a ?? 0) + "deg)",
+              opacity: c.reforca?.includes(r) ? 1 : undefined,
+            }}
+          />
+        )),
+      )}
+    </span>
+  );
+}
+export function Corpo({ d, dia }: { d: Ficha; dia: number }) {
+  const c = d.corpo;
+  if (!c) return null;
+  const { febre, regioes } = noDia(d, dia);
   const areas = [...new Set([...regioes, ...(c.poupa ?? [])])];
   return (
     <div className="ex-corpo">
-      <div
-        aria-hidden="true"
-        className="ex-pintura"
-        style={{ aspectRatio: pequeno ? "768/1024" : "656/1199" }}
-      >
-        <Figura nome={(pequeno ? "lactente" : "crianca") + (febre ? "-febre" : "")} />
-        {areas.flatMap((r) =>
-          mapa[r]?.map(([x, y, w, h, a], i) => (
-            <i
-              key={r + i}
-              className={c.poupa?.includes(r) ? "poupa" : d.grupo}
-              style={{
-                left: x + "%",
-                top: y + "%",
-                width: w + "%",
-                height: h + "%",
-                transform: "translate(-50%,-50%) rotate(" + (a ?? 0) + "deg)",
-                opacity: c.reforca?.includes(r) ? 1 : undefined,
-              }}
-            />
-          )),
-        )}
-      </div>
+      <Pintura {...{ d, dia }} />
       <div aria-live="polite">
         {febre && <b>Com febre</b>}
         {areas.map((r) => (
@@ -259,34 +268,16 @@ export function Faixas({
 export function Evolucao({ d }: { d: Ficha }) {
   const [dia, mudar] = useState(0),
     e = limites([d]);
-  if (!d.tempo && !d.corpo) return null;
   return (
-    <section className="ex-caixa">
-      <h2>{d.tempo ? "Linha do tempo" : "Distribuição"}</h2>
-      <div className={d.corpo && d.tempo ? "ex-evolucao" : ""}>
-        {d.tempo && (
-          <div>
-            <Cursor {...{ e, dia, mudar }} ds={[d]} />
-            <Faixas {...{ d, e, dia }} />
-          </div>
-        )}
-        <Corpo {...{ d, dia }} />
-      </div>
-      {d.tempo?.leitura && (
-        <p>
-          {d.tempo.leitura} <Citacao f={d.tempo.fonte} />
-        </p>
-      )}
-      {d.corpo && (
-        <p>
-          {d.corpo.leitura} <Citacao f={d.corpo.fonte} />
-        </p>
-      )}
+    <div className="ex-evolucao">
+      {d.tempo && <Cursor {...{ e, dia, mudar }} ds={[d]} />}
+      <Corpo {...{ d, dia }} />
+      {d.tempo && <Faixas {...{ d, e, dia }} />}
       {d.tempo && d.corpo && d.corpo.passos.length > 1 && (
         <small>
           Sequência ilustrativa de regiões alcançadas. A ordem das etapas não indica datas exatas.
         </small>
       )}
-    </section>
+    </div>
   );
 }

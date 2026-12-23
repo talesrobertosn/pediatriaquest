@@ -1,12 +1,12 @@
 import {abrirComVolta,pontoDeVolta} from "../biblioteca/volta";
 import {FolhaRespostas} from "./sessao/FolhaRespostas";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Ellipsis, Flag, Flame, Grid3X3, Keyboard, Pause, Play, Settings, Timer } from "lucide-react";
 import type { Questao, SessaoProps } from "./tipos";
 import { Janela } from "./sessao/Leitura";
 import { Cartao } from "./sessao/Questao";
 import { autoavaliavel, abrir, confirmar, cronometrar, discursiva, estadoItem, formatar, type Avaliacao, type Estado, type Item } from "./sessao/motor";
-import { opcoes, usarPreferenciasSessao, usarPomodoro } from "./sessao/preferencias";
+import { espacos, FONTE, opcoes, usarPreferenciasSessao, usarPomodoro, type Espaco } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
 import {PortaoConta} from "../componentes/ConviteConta";
@@ -67,7 +67,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const avulsa = chave.startsWith("questao-");
   const simulado = modo==="simulado";
   const comFolha = simulado || chave.startsWith("prova-");
-  const {prefs,alternar,ajustar} = usarPreferenciasSessao();
+  const {prefs,alternar,ajustar,espacar} = usarPreferenciasSessao();
   const nome = usarNome();
   const oculto = useRef({desde:document.visibilityState==="hidden"?Date.now():0,ms:0});
   const [estado, salvar] = useState(()=>{
@@ -444,7 +444,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const doTema=avulsa&&corrigir?questoesDoTema(acervo,q.tema,registros(dados),new Set([q.id])):[];
   const resumoFim=aberta==="Fim"?montarResultado(questoes,itens,simulado,estado.ordens):null;
   const veioDoResumo=history.state?.pedOrigem?.startsWith("#/resumos/");
-  return <section className="ped-sessao ped-gestos" ref={area} onClick={e=>{
+  return <section className="ped-sessao ped-gestos" data-espaco={prefs.espaco} ref={area} onClick={e=>{
     if(!(e.target as Element).closest('.ped-comentario a[href^="#/"]')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     if(!fim&&!gravar(marcarTempo(Date.now()))){e.preventDefault();return}
     abrirComVolta(e,q.id,undefined,{leitura,naProva});
@@ -458,6 +458,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         <span className="ped-oculto" role="status" aria-live="polite">{avisoTempo||elogio}</span>
         <span className="ped-tempo" role="timer" data-acabando={falta<=300000}><Clock/>{formatar(limite&&!fim ? limite-duracao : duracao)}</span>
         {!fim && !avulsa && <button aria-label="Pausar sessão" title="Pausar" onClick={pausar}><Pause/></button>}
+        <span className="ped-letras" role="group" aria-label="Tamanho do texto">
+          <button aria-label="Diminuir o texto" title={"Diminuir o texto · "+fonte+"%"} disabled={fonte<=FONTE.min} onClick={()=>ajustar(fonte-FONTE.passo)}>A−</button>
+          <button aria-label="Aumentar o texto" title={"Aumentar o texto · "+fonte+"%"} disabled={fonte>=FONTE.max} onClick={()=>ajustar(fonte+FONTE.passo)}>A+</button></span>
         <button title="Preferências" aria-label="Preferências" onClick={()=>exibir("Preferências")}><Settings/></button>
         {!avulsa&&<button aria-haspopup="dialog" aria-label="Mapa de questões" title="Mapa (M)" onClick={()=>exibir("Mapa")}><Grid3X3/><span className="ped-largo">Mapa</span></button>}
         {corrigir&&!avulsa&&<button className="ped-principal ped-barra__proxima" onClick={avancar}>{pos+1<total?"Próxima":fim?"Resultado":"Concluir"}<ArrowRight/></button>}
@@ -480,7 +483,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     </div>}
     {erro && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
     <div className={lateral ? "ped-paineis" : undefined}>
-      <div style={{fontSize:fonte+"%"}}>
+      <div className="ped-texto" style={{"--ped-fonte":fonte/100} as CSSProperties}>
         <div className="ped-palco" ref={palco}>
           <Cartao key={q.id} {...{q,item,dados,escolher,riscar,responder,avaliar,corrigir,simulado,caixaNotas,naProva,leitura,avancar}}
             trocar={trocarNoCartao} anotar={(id,texto)=>guardar(()=>anotar(id,texto))} marcar={()=>guardar(marcar)} favoritar={()=>guardar(favorita)}
@@ -535,7 +538,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         <div className="ped-linha"><button onClick={retomar}>Continuar</button><button className="ped-principal" onClick={concluir}>Entregar respostas</button></div></>}
       {aberta==="Atalhos" && atalhos.map(([k,t])=><p key={k}><kbd>{k}</kbd> {t}</p>)}
       {aberta==="Preferências" && <div className="ped-ajustes">
-        <label>Tamanho do texto · {fonte}% <input type="range" min={90} max={150} step={10} value={fonte} onChange={e=>ajustar(+e.target.value)}/></label>
+        <label>Tamanho do texto · {fonte}% <input type="range" min={FONTE.min} max={FONTE.max} step={FONTE.passo} value={fonte} onChange={e=>ajustar(+e.target.value)}/></label>
+        <fieldset className="ped-espaco"><legend>Espaço da questão</legend>
+          {(Object.keys(espacos) as Espaco[]).map(k=><button key={k} type="button" aria-pressed={prefs.espaco===k} onClick={()=>espacar(k)}>{espacos[k]}</button>)}
+          <small>No compacto, a questão e o botão de responder cabem na mesma tela na maioria das vezes.</small></fieldset>
         {(Object.keys(opcoes) as (keyof typeof opcoes)[]).map(k=>{
           if(k==="somPomodoro"&&!prefs.pomodoro) return null;
           return <label key={k} className="ped-ajuste"><input type="checkbox" checked={prefs[k]} onChange={()=>{

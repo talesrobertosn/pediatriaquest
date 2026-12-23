@@ -32,17 +32,17 @@ export const href = (destino: string) => "#" + destino;
 /** Ferramentas de estudo: os atalhos do alto do menu. */
 export const investigacao = typeof __INVESTIGA_PED__ !== "undefined" && __INVESTIGA_PED__;
 export const PRINCIPAIS: Pagina[] = [
-  ...(investigacao ? [{ destino: "/investiga", rotulo: "Investiga", texto: "Do achado à hipótese", icone: "livro" as const, chaves: "diagnostico hipoteses caso" }] : []),
+  ...(investigacao ? [{ destino: "/investiga", rotulo: "Investiga", texto: "Do achado à hipótese", icone: "menu-11" as const, chaves: "diagnostico hipoteses caso" }] : []),
   { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "treinar", chaves: "questoes fazer praticar sessao estudar prova treino filtros tep" },
   { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "menu-1", chaves: "incidencia mais cobrado o que cai assuntos areas tep" },
   { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "menu-0", chaves: "revisar repeticao espacada voltar fila hoje" },
-  { destino: "/flashcards", rotulo: "Flashcards", texto: "Memorize com revisões rápidas.", icone: "menu-3", selo: "Prévia", chaves: "cartas cartoes cards memorizar anki baralho repeticao espacada" },
+  { destino: "/flashcards", rotulo: "Flashcards", texto: "Memorize com revisões rápidas.", icone: "menu-15", selo: "Prévia", chaves: "cartas cartoes cards memorizar anki baralho repeticao espacada" },
   { destino: "/resumos", rotulo: "Resumos", texto: "Leia os resumos do TEP por área.", icone: "resumos", selo: "Prévia", chaves: "livro capitulo resumo biblioteca leitura ler tratado" },
-  { destino: "/exantemas", rotulo: "Manual de exantemas", texto: "Monte o quadro e compare doenças.", icone: "livro", chaves: "exantema exantematicas pele lesao manchas diagnostico hipoteses casos" },
+  { destino: "/exantemas", rotulo: "Manual de exantemas", texto: "Monte o quadro e compare doenças.", icone: "menu-10", chaves: "exantema exantematicas pele lesao manchas diagnostico hipoteses casos" },
   { destino: "/vacinas", rotulo: "Vacinas", texto: "Calendário vacinal por idade.", icone: "vacinas", selo: "Prévia", chaves: "vacina calendario vacinal imunizacao" },
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
-  { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "plantao", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
+  { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "menu-12", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
   { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "painel inicio pessoal meta hoje retomar continuar" },
 ];
@@ -53,9 +53,9 @@ export const GRUPOS: Grupo[] = [
   {
     id: "estudar", titulo: "Estudar",
     itens: [
-      { destino: "/provas", rotulo: "Provas", texto: "Escolha a banca e o ano ou refaça as erradas.", icone: "menu-2", chaves: "tep ten ufg unicamp ses-pe ufcspa discursivas" },
+      { destino: "/provas", rotulo: "Provas", texto: "Escolha a banca e o ano ou refaça as erradas.", icone: "menu-13", chaves: "tep ten ufg unicamp ses-pe ufcspa discursivas" },
       { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "menu-2", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
-      { destino: "/simulado-nacional", rotulo: "Simulado Nacional", texto: "Faça a prova do mês e compare sua nota com a turma.", icone: "treinar", chaves: "tep simulado prova nacional ranking vespera" },
+      { destino: "/simulado-nacional", rotulo: "Simulado Nacional", texto: "Faça a prova do mês e compare sua nota com a turma.", icone: "menu-14", chaves: "tep simulado prova nacional ranking vespera" },
       { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-3", chaves: "historico sessoes continuar retomar resultado" },
       { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "menu-4", trecho: true, chaves: "questao do dia diaria hoje" },
     ],

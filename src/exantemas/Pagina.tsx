@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { AlertTriangle, BookOpen, ClipboardList, Columns2, ListChecks } from "lucide-react";
+import { AlertTriangle, ArrowRight, BookOpen, ClipboardList, Columns2, ListChecks, X } from "lucide-react";
 import { BotoesConta } from "../componentes/ConviteConta";
 import { usarSituacao } from "../treino/situacaoConta";
 import { lerConsulta, trocarConsulta } from "../rota";
 import { Citacao } from "./Evolucao";
+import { capa, Fotos, Miniatura } from "./Fotos";
 import { Comparar, Leitura, type Links } from "./Leitura";
 import {
   endereco,
@@ -91,9 +92,9 @@ function Manual({ b, id, visitante }: { b: Banco; id?: string; visitante: boolea
   const ids = [...new Set(q.get("ids")?.split(","))]
     .filter((i) => b.doencas.some((o) => o.id === i))
     .slice(0, 3);
-  for (const d of b.doencas) {
+  for (const id of ["sarampo", "rubeola", ...b.doencas.map((d) => d.id)]) {
     if (ids.length >= 2) break;
-    if (!ids.includes(d.id)) ids.push(d.id);
+    if (!ids.includes(id) && b.doencas.some((d) => d.id === id)) ids.push(id);
   }
   const convite = (
     <section className="ex-caixa">
@@ -116,19 +117,23 @@ function Manual({ b, id, visitante }: { b: Banco; id?: string; visitante: boolea
     );
   return (
     <>
-      <h1>Manual de exantemas</h1>
-      <nav aria-label="Manual de exantemas">
-        {abas.map(([chave, nome, Icone]) => (
-          <a
-            key={chave}
-            aria-current={aba === chave ? "page" : undefined}
-            href={endereco(q, "", { aba: chave === "quadro" ? "" : chave })}
-          >
-            <Icone size={18} aria-hidden />
-            {nome}
-          </a>
-        ))}
-      </nav>
+      <header className="ex-faixa">
+        <h1>Manual de exantemas</h1>
+        <p>
+          Do achado à hipótese, com fotos, evolução dia a dia e a página do livro em cada informação.</p>
+        <nav aria-label="Manual de exantemas">
+          {abas.map(([chave, nome, Icone]) => (
+            <a
+              key={chave}
+              aria-current={aba === chave ? "page" : undefined}
+              href={endereco(q, "", { aba: chave === "quadro" ? "" : chave })}
+            >
+              <Icone size={18} aria-hidden />
+              {nome}
+            </a>
+          ))}
+        </nav>
+      </header>
       {aba === "casos" ? (
         <Casos {...{ b, links, visitante }} />
       ) : visitante ? (
@@ -146,217 +151,216 @@ function Manual({ b, id, visitante }: { b: Banco; id?: string; visitante: boolea
 
 type Painel = Props & { q: URLSearchParams; atualizar: Atualizar };
 function Montar({ b, links, q, atualizar }: Painel) {
-  const sim = quadro(b, q),
-    grupos = b.grupos.filter((g) => g.id !== "alarme"),
-    alarme = b.grupos.find((g) => g.id === "alarme")!;
+  const sim = quadro(b, q);
   const pos = Math.max(
       0,
-      grupos.findIndex((g) => g.id === q.get("grupo")),
+      b.grupos.findIndex((g) => g.id === q.get("grupo")),
     ),
-    g = grupos[pos];
+    g = b.grupos[pos];
   const nomes = Object.fromEntries(b.grupos.flatMap((g) => g.itens.map((i) => [i.id, i.rotulo])));
   const { hipoteses, alertas, perguntas } = resultado(b.doencas, sim),
     proxima = perguntas[0];
+  const [todos, mostrar] = useState(false);
   function marcar(id: string) {
-    const idade = grupos[0].itens.some((i) => i.id === id);
-    const outros = sim.filter((i) => i !== id && (!idade || !grupos[0].itens.some((a) => a.id === i)));
+    const idade = b.grupos[0].itens.some((i) => i.id === id);
+    const outros = sim.filter((i) => i !== id && (!idade || !b.grupos[0].itens.some((a) => a.id === i)));
     atualizar({ achados: (sim.includes(id) ? outros : [...outros, id]).join(",") });
   }
-  function botoes(grupo: typeof g) {
+  function hipotese(h: Hipotese) {
     return (
-      <div className="ex-grade">
-        {grupo.itens.map((i) => (
-          <button key={i.id} aria-pressed={sim.includes(i.id)} onClick={() => marcar(i.id)}>
-            {i.rotulo}
-          </button>
-        ))}
-      </div>
-    );
-  }
-  function hipotese(h: Hipotese, aberta: boolean) {
-    return (
-      <article className="ex-caixa" key={h.doenca.id}>
-        <div className="ex-linha">
-          <a href={links.ficha(h.doenca.id)}>{h.doenca.nome}</a>
-          <b>{h.faixa}</b>
-        </div>
+      <details className="ex-hipotese" key={h.doenca.id} name="ex-hipotese">
+        <summary>
+          <Miniatura d={h.doenca as Ficha} />
+          <span>
+            <strong>{h.doenca.nome}</strong>
+            <small>{h.somou.map((a) => nomes[a.id]).join(" · ")}</small>
+          </span>
+          <b data-faixa={h.faixa}>{h.faixa}</b>
+        </summary>
+        <a className="ex-abrir" href={links.ficha(h.doenca.id)}>
+          Abrir a ficha <ArrowRight size={16} aria-hidden />
+        </a>
         {(["somou", "contra", "faltam"] as const).map(
           (k) =>
             !!h[k].length && (
-              <details key={k} open={aberta && k === "somou"}>
-                <summary>
-                  {{ somou: "Combinou", contra: "Pesa contra", faltam: "Falta perguntar" }[k]}
-                </summary>
+              <section key={k} data-lado={k}>
+                <h4>{{ somou: "Combinou", contra: "Pesa contra", faltam: "Falta perguntar" }[k]}</h4>
                 {h[k].map((a) => (
                   <p key={a.id}>
                     <b>{nomes[a.id]}</b> · {a.porque} <Citacao f={a.fonte} />
                   </p>
                 ))}
-              </details>
+              </section>
             ),
         )}
-      </article>
+      </details>
     );
   }
   const outras = hipoteses.filter((h) => !alertas.includes(h));
+  const poucos = todos ? alertas : alertas.slice(0, 3);
   return (
-    <>
-      <details className="ex-alarme">
-        <summary>
-          <AlertTriangle size={17} />
-          {alarme.pergunta} <span>{alarme.itens.filter((i) => sim.includes(i.id)).length || ""}</span>
-        </summary>
-        {botoes(alarme)}
-      </details>
-      {!!alertas.length && (
-        <div className="ex-resumo-alertas">
-          <b>Não perder</b>
-          {alertas.slice(0, 4).map((h) => (
-            <a key={h.doenca.id} href={links.ficha(h.doenca.id)}>
-              {h.doenca.nome}
-            </a>
-          ))}
-          {alertas.length > 4 && <span>{alertas.length === 5 ? "e mais uma" : "e mais " + (alertas.length - 4)} abaixo</span>}
-        </div>
-      )}
-      <div className="ex-paineis">
-        <section className="ex-caixa">
-          <div className="ex-linha">
-            <b>
-              Etapa {pos + 1} de {grupos.length}
-            </b>
-            <select
-              aria-label="Grupo de achados"
-              value={g.id}
-              onChange={(ev) => atualizar({ grupo: ev.target.value })}
+    <div className="ex-app ex-app-quadro">
+      <nav className="ex-etapas" aria-label="Grupos de achados">
+        {b.grupos.map((a) => {
+          const n = a.itens.filter((i) => sim.includes(i.id)).length;
+          return (
+            <button
+              key={a.id}
+              data-alarme={a.id === "alarme"}
+              aria-current={a === g ? "step" : undefined}
+              onClick={() => atualizar({ grupo: a.id })}
             >
-              {grupos.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.nome}
-                </option>
-              ))}
-            </select>
-          </div>
-          <h2>{g.pergunta}</h2>
-          <div className="ex-linha ex-passos">
-            <button disabled={!pos} onClick={() => atualizar({ grupo: grupos[pos - 1].id })}>
-              Voltar
+              {a.id === "alarme" && <AlertTriangle size={16} aria-hidden />}
+              {a.nome}
+              {!!n && <b aria-label={n + (n === 1 ? " marcado" : " marcados")}>{n}</b>}
             </button>
-            {pos < grupos.length - 1 && (
-              <button className="ex-acao" onClick={() => atualizar({ grupo: grupos[pos + 1].id })}>
-                {g.itens.some((i) => sim.includes(i.id)) ? "Avançar" : "Pular"}
+          );
+        })}
+      </nav>
+      <section className="ex-marcar" aria-label="Achados">
+        <div className="ex-linha">
+          <h2>{g.pergunta}</h2>
+          {pos < b.grupos.length - 1 && (
+            <button className="ex-acao" onClick={() => atualizar({ grupo: b.grupos[pos + 1].id })}>
+              {b.grupos[pos + 1].nome} <ArrowRight size={16} aria-hidden />
+            </button>
+          )}
+        </div>
+        <div className="ex-chips">
+          {g.itens.map((i) => (
+            <button key={i.id} aria-pressed={sim.includes(i.id)} onClick={() => marcar(i.id)}>
+              {i.rotulo}
+            </button>
+          ))}
+        </div>
+        {!!sim.length && (
+          <div className="ex-selecao">
+            <b>No quadro</b>
+            {sim.map((i) => (
+              <button key={i} onClick={() => marcar(i)} aria-label={"Remover " + nomes[i]}>
+                {nomes[i]} <X size={13} aria-hidden />
+              </button>
+            ))}
+            <button className="ex-limpar" onClick={() => atualizar({ achados: "", grupo: "" })}>
+              Limpar tudo
+            </button>
+          </div>
+        )}
+      </section>
+      <section className="ex-saida" aria-label="Resultados">
+        <p className="ped-oculto-ex" role="status">
+          {sim.length ? alertas.length + outras.length + " hipóteses" : ""}
+        </p>
+        {proxima && (
+          <div className="ex-pergunta">
+            <span>
+              <small>Próxima pergunta</small>
+              {nomes[proxima]}?
+            </span>
+            <button onClick={() => marcar(proxima)}>Sim</button>
+          </div>
+        )}
+        {!!alertas.length && (
+          <div className="ex-alarme">
+            <h2>
+              <AlertTriangle size={17} aria-hidden /> Não perder
+            </h2>
+            {poucos.map(hipotese)}
+            {alertas.length > 3 && (
+              <button className="ex-mais" onClick={() => mostrar(!todos)}>
+                {todos ? "Mostrar menos" : "Mais " + (alertas.length - 3) + " para afastar"}
               </button>
             )}
           </div>
-          {botoes(g)}
-          {!!sim.length && (
-            <div className="ex-selecao">
-              <div className="ex-linha">
-                <b>Achados selecionados</b>
-                <button onClick={() => atualizar({ achados: "", grupo: "" })}>Limpar</button>
-              </div>
-              {sim.map((i) => (
-                <button key={i} onClick={() => marcar(i)} aria-label={"Remover " + nomes[i]}>
-                  {nomes[i]} ×
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
-        <section aria-label="Resultados">
-          <div role="status">
-            {!!alertas.length && (
-              <div className="ex-alarme">
-                <h2>Não perder</h2>
-                {alertas.map((h, i) => hipotese(h, i < 2))}
-              </div>
-            )}
-            {proxima && (
-              <div className="ex-destaque">
-                <h3>Próxima pergunta</h3>
-                <p>{nomes[proxima]}?</p>
-                <button onClick={() => marcar(proxima)}>Marcar como presente</button>
-              </div>
-            )}
-            {!hipoteses.length && !alertas.length && (
-              <div className="ex-caixa">
-                <h2>Hipóteses</h2>
-                <p>
-                  {sim.length
-                    ? "Ainda não há correspondência. Selecione outros achados."
-                    : "Selecione os achados para ver o que combina e o que pesa contra cada hipótese."}
-                </p>
-              </div>
-            )}
+        )}
+        {!!outras.length && (
+          <>
+            <h2>Hipóteses</h2>
+            {outras.map(hipotese)}
+          </>
+        )}
+        {!hipoteses.length && !alertas.length && (
+          <div className="ex-vazio">
+            <h2>Hipóteses</h2>
+            <p>
+              {sim.length
+                ? "Ainda não há correspondência. Marque outros achados."
+                : "Marque os achados e as hipóteses aparecem aqui, com o que combina e o que pesa contra."}
+            </p>
           </div>
-          {!!outras.length && (
-            <>
-              <h2>Hipóteses</h2>
-              {outras.map((h, i) => hipotese(h, i < 2))}
-            </>
-          )}
-        </section>
-      </div>
-    </>
+        )}
+      </section>
+    </div>
   );
 }
 
 function Lista({ b, q, links, atualizar }: Painel) {
   const busca = q.get("busca") ?? "",
-    idade = q.get("idade") ?? "";
-  const ds = b.doencas.filter(
-    (d) =>
-      normal([d.nome, ...(d.outrosNomes ?? [])].join(" ")).includes(normal(busca)) &&
-      (!idade || (d.fonteIdade && d.idades[idade] > 0)) &&
-      (!q.get("origem") || q.get("origem") === d.origem) &&
-      (!q.get("gravidade") || q.get("gravidade") === d.gravidade),
-  );
+    idade = q.get("idade") ?? "",
+    tipo = q.get("tipo") ?? "";
+  const passa = (d: Ficha, t: string) => !t || d.grupo === t || !!d.tambem?.includes(t);
+  const ds = b.doencas
+    .filter(
+      (d) =>
+        normal([d.nome, ...(d.outrosNomes ?? [])].join(" ")).includes(normal(busca)) &&
+        (!idade || (d.fonteIdade && d.idades[idade] > 0)) &&
+        (!q.get("origem") || q.get("origem") === d.origem) &&
+        (!q.get("gravidade") || q.get("gravidade") === d.gravidade),
+    )
+    .sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR"));
+  const lista = ds.filter((d) => passa(d, tipo));
   function filtro(k: string, nome: string, op: Record<string, string>) {
     return (
-      <label>
-        {nome}
-        <select value={q.get(k) ?? ""} onChange={(ev) => atualizar({ [k]: ev.target.value })}>
-          <option value="">Todas</option>
-          {Object.entries(op).map(([id, n]) => (
-            <option key={id} value={id}>
-              {n}
-            </option>
-          ))}
-        </select>
-      </label>
+      <select aria-label={nome} value={q.get(k) ?? ""} onChange={(ev) => atualizar({ [k]: ev.target.value })}>
+        <option value="">{nome}: todas</option>
+        {Object.entries(op).map(([id, n]) => (
+          <option key={id} value={id}>
+            {n}
+          </option>
+        ))}
+      </select>
     );
   }
   return (
     <>
-      <div className="ex-grade">
-        <label>
-          Buscar doença
-          <input type="search" value={busca} onChange={(ev) => atualizar({ busca: ev.target.value })} />
-        </label>
+      <div className="ex-filtros">
+        <input
+          type="search"
+          aria-label="Buscar doença"
+          placeholder="Buscar doença"
+          value={busca}
+          onChange={(ev) => atualizar({ busca: ev.target.value })}
+        />
         {filtro("origem", "Origem", origens)}
         {filtro("idade", "Idade", Object.fromEntries(b.grupos[0].itens.map((i) => [i.id, i.rotulo])))}
         {filtro("gravidade", "Gravidade", gravidades)}
       </div>
-      {!ds.length && <p role="status">Nenhuma doença encontrada.</p>}
-      {Object.entries(tipos).map(([k, nome]) => {
-        const lista = ds.filter((d) => d.grupo === k || d.tambem?.includes(k));
-        return lista.length ? (
-          <section key={k}>
-            <h2>{nome}</h2>
-            <div className="ex-lista">
-              {lista.map((d) => (
-                <article className="ex-caixa" key={d.id}>
-                  <div className="ex-linha">
-                    <a href={links.ficha(d.id)}>{d.nome}</a>
-                    <small>{gravidades[d.gravidade]}</small>
-                  </div>
-                  {d.frase}
-                </article>
-              ))}
-            </div>
-          </section>
-        ) : null;
-      })}
+      <div className="ex-tipos" role="group" aria-label="Tipo de lesão">
+        {[["", "Todas"], ...Object.entries(tipos)].map(([k, nome]) => (
+          <button key={k} aria-pressed={tipo === k} onClick={() => atualizar({ tipo: k })}>
+            {nome} <small>{ds.filter((d) => passa(d, k)).length}</small>
+          </button>
+        ))}
+      </div>
+      {!lista.length && <p role="status">Nenhuma doença encontrada.</p>}
+      <ul className="ex-lista">
+        {lista.map((d) => (
+          <li key={d.id}>
+            <a href={links.ficha(d.id)}>
+              <Miniatura d={d} grande />
+              <span>
+                <strong>{d.nome}</strong>
+                <small>{d.frase}</small>
+              </span>
+              {d.gravidade !== "ambulatorio" && (
+                <b className="ex-selo" data-gravidade={d.gravidade}>
+                  {gravidades[d.gravidade]}
+                </b>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
@@ -423,6 +427,7 @@ function Rodada({
             {c.explica}
             <Citacao f={c.fonte} />
           </p>
+          {capa(d) && <Fotos figuras={[capa(d)!]} />}
           <div className="ex-linha">
             <a href={links.ficha(d.id)}>Abrir ficha</a>
             <button onClick={() => (visitante || b.casos.length === 1 ? responder("") : avancar())}>
