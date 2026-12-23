@@ -88,6 +88,17 @@ export function limites(ds: Ficha[]) {
       );
   return { min: Math.min(...dias), max: Math.max(...dias) };
 }
+// Doença de meses toca de marco em marco; a de dias, um dia por vez.
+export function proximoDia(ds: Ficha[], e: { min: number; max: number }, dia: number) {
+  if (e.max - e.min <= 30) return Math.min(dia + 1, e.max);
+  const paradas = [e.max];
+  for (const { tempo: t, corpo: c } of ds) {
+    for (const m of t?.marcos ?? []) paradas.push(m.dia);
+    for (const a of [t?.febre, t?.exantema, t?.contagio]) if (a) paradas.push(...a);
+    c?.passos.forEach((_, i) => paradas.push(i));
+  }
+  return Math.min(...paradas.filter((p) => p > dia), e.max);
+}
 export function noDia(d: Ficha, dia: number) {
   const t = d.tempo,
     f = t?.febre,

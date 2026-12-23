@@ -44,6 +44,20 @@ export function Leitura({ d, ds, links }: { d: Ficha; ds: Ficha[]; links: Links 
       )}
       <Evolucao d={d} />
       <Bloco titulo="Quadro clínico" itens={d.quadro} />
+      {d.figuras?.map((f) => (
+        <figure key={f.arquivo}>
+          <img
+            width={720}
+            height={480}
+            decoding="async"
+            loading="lazy"
+            alt={f.legenda}
+            src={import.meta.env.BASE_URL + "figuras/" + f.arquivo}
+          />
+          <figcaption>{f.legenda}</figcaption>
+        </figure>
+      ))}
+      <Bloco titulo="Sinais de alarme" itens={d.alarmes} />
       {identidade && Object.values(identidade).some(Boolean) && (
         <section className="ex-caixa">
           <h2>Identidade</h2>
@@ -67,7 +81,6 @@ export function Leitura({ d, ds, links }: { d: Ficha; ds: Ficha[]; links: Links 
       <Bloco titulo="Confirmação" itens={d.comoConfirmar} />
       <Bloco titulo="Conduta" itens={d.conduta} />
       <Bloco titulo="Complicações" itens={d.complicacoes} />
-      <Bloco titulo="Sinais de alarme" itens={d.alarmes} />
       <Bloco titulo="Contactantes" itens={d.contactantes} />
       <Bloco titulo="Notificação" itens={[d.notificacao]} />
       {!!d.naoConfundir?.length && (
@@ -88,19 +101,6 @@ export function Leitura({ d, ds, links }: { d: Ficha; ds: Ficha[]; links: Links 
         </section>
       )}
       <Bloco titulo="Pegadinha de prova" itens={[d.pegadinhaDeProva]} />
-      {d.figuras?.map((f) => (
-        <figure key={f.arquivo}>
-          <img
-            width={720}
-            height={480}
-            decoding="async"
-            loading="lazy"
-            alt={f.legenda}
-            src={import.meta.env.BASE_URL + "figuras/" + f.arquivo}
-          />
-          <figcaption>{f.legenda}</figcaption>
-        </figure>
-      ))}
       {(!!d.questoes?.length || d.resumo) && (
         <section className="ex-caixa">
           <h2>Estudar mais</h2>
@@ -188,7 +188,7 @@ export function Comparar({
         ))}
       </div>
       {ds.length === 1 && <p>A comparação lado a lado fica disponível com a segunda ficha.</p>}
-      <Cursor key={ids.join()} {...{ e, dia, mudar }} />
+      <Cursor key={ids.join()} {...{ e, dia, mudar, ds }} />
       {ds.some((d) => d.tempo && d.corpo && d.corpo.passos.length > 1) && (
         <small>
           Sequência ilustrativa de regiões alcançadas. A ordem das etapas não indica datas exatas.

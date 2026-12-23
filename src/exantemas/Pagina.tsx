@@ -173,7 +173,7 @@ function Montar({ b, links, q, atualizar }: Painel) {
       </div>
     );
   }
-  function hipotese(h: Hipotese) {
+  function hipotese(h: Hipotese, aberta: boolean) {
     return (
       <article className="ex-caixa" key={h.doenca.id}>
         <div className="ex-linha">
@@ -183,7 +183,7 @@ function Montar({ b, links, q, atualizar }: Painel) {
         {(["somou", "contra", "faltam"] as const).map(
           (k) =>
             !!h[k].length && (
-              <details key={k} open={k === "somou"}>
+              <details key={k} open={aberta && k === "somou"}>
                 <summary>
                   {{ somou: "Combinou", contra: "Pesa contra", faltam: "Falta perguntar" }[k]}
                 </summary>
@@ -211,11 +211,12 @@ function Montar({ b, links, q, atualizar }: Painel) {
       {!!alertas.length && (
         <div className="ex-resumo-alertas">
           <b>Não perder</b>
-          {alertas.map((h) => (
+          {alertas.slice(0, 4).map((h) => (
             <a key={h.doenca.id} href={links.ficha(h.doenca.id)}>
               {h.doenca.nome}
             </a>
           ))}
+          {alertas.length > 4 && <span>{alertas.length === 5 ? "e mais uma" : "e mais " + (alertas.length - 4)} abaixo</span>}
         </div>
       )}
       <div className="ex-paineis">
@@ -267,7 +268,7 @@ function Montar({ b, links, q, atualizar }: Painel) {
             {!!alertas.length && (
               <div className="ex-alarme">
                 <h2>Não perder</h2>
-                {alertas.map((h) => hipotese(h))}
+                {alertas.map((h, i) => hipotese(h, i < 2))}
               </div>
             )}
             {proxima && (
@@ -291,7 +292,7 @@ function Montar({ b, links, q, atualizar }: Painel) {
           {!!outras.length && (
             <>
               <h2>Hipóteses</h2>
-              {outras.map(hipotese)}
+              {outras.map((h, i) => hipotese(h, i < 2))}
             </>
           )}
         </section>
@@ -361,7 +362,16 @@ function Lista({ b, q, links, atualizar }: Painel) {
 }
 function Casos({ b, links, visitante }: Props & { visitante: boolean }) {
   const [indice, proximo] = useState(0);
-  const c = b.casos[indice],
+  const [ordem] = useState(() => {
+    const o = b.casos.map((_, i) => i);
+    if (!visitante)
+      for (let i = o.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [o[i], o[j]] = [o[j], o[i]];
+      }
+    return o;
+  });
+  const c = b.casos[ordem[indice]],
     d = b.doencas.find((o) => o.id === c?.esperado);
   if (!d) return <p>Nenhum caso disponível.</p>;
   return (

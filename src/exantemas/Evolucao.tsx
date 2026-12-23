@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import type { Fonte } from "../../nucleo/investiga";
 import { Figura } from "../investiga/Cena";
-import { faixas, limites, noDia, type Ficha } from "./modelo";
+import { faixas, limites, noDia, proximoDia, type Ficha } from "./modelo";
 
 export function Citacao({ f }: { f: Fonte }) {
   return (
@@ -15,6 +15,10 @@ export function Citacao({ f }: { f: Fonte }) {
 type Area = [number, number, number, number, number?];
 const crianca: Record<string, Area[]> = {
   "couro-cabeludo": [[50, 6, 31, 9]],
+  "atras-da-orelha": [
+    [36, 15, 6, 8],
+    [64, 15, 6, 8],
+  ],
   rosto: [[50, 16, 25, 13]],
   olhos: [
     [44, 14.5, 7, 4],
@@ -48,6 +52,10 @@ const crianca: Record<string, Area[]> = {
 };
 const bebe: Record<string, Area[]> = {
   "couro-cabeludo": [[52, 9, 40, 10]],
+  "atras-da-orelha": [
+    [30, 27, 7, 11],
+    [74, 27, 7, 11],
+  ],
   rosto: [[52, 25, 36, 26]],
   olhos: [
     [44, 27, 10, 7],
@@ -137,17 +145,28 @@ export function Corpo({ d, dia }: { d: Ficha; dia: number }) {
 }
 type Eixo = ReturnType<typeof limites>;
 const pos = (dia: number, e: Eixo) => (e.max === e.min ? 50 : (100 * (dia - e.min)) / (e.max - e.min));
-export function Cursor({ e, dia, mudar }: { e: Eixo; dia: number; mudar: (v: number) => void }) {
+export function Cursor({
+  e,
+  dia,
+  mudar,
+  ds,
+}: {
+  e: Eixo;
+  dia: number;
+  mudar: (v: number) => void;
+  ds: Ficha[];
+}) {
   const [ativo, tocar] = useState(false);
+  const seguinte = proximoDia(ds, e, dia);
   useEffect(() => {
     if (!ativo) return;
     if (dia >= e.max) {
       tocar(false);
       return;
     }
-    const id = setTimeout(() => mudar(dia + 1), 1250);
+    const id = setTimeout(() => mudar(seguinte), 1250);
     return () => clearTimeout(id);
-  }, [ativo, dia, e.max, mudar]);
+  }, [ativo, dia, seguinte, e.max, mudar]);
   if (e.min === e.max) return null;
   return (
     <div className="ex-cursor">
@@ -247,7 +266,7 @@ export function Evolucao({ d }: { d: Ficha }) {
       <div className={d.corpo && d.tempo ? "ex-evolucao" : ""}>
         {d.tempo && (
           <div>
-            <Cursor {...{ e, dia, mudar }} />
+            <Cursor {...{ e, dia, mudar }} ds={[d]} />
             <Faixas {...{ d, e, dia }} />
           </div>
         )}
