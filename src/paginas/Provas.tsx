@@ -43,7 +43,7 @@ export function catalogar(questoes:Questao[],dados:PainelProps["dados"]){
     const estados=[
       p.tipo==="discursiva"?"Discursiva":p.tipo==="simulado"?"Gabarito do Ped Questões":
       p.tipo==="objetiva"&&p.ano===2021?"Chave provisória, não oficial":
-      lista.some(q=>q.gabarito)?"Com gabarito":"Sem gabarito oficial",
+      lista.some(q=>q.gabarito)?p.preliminar?"Gabarito preliminar da banca":"Com gabarito":"Sem gabarito oficial",
       lista.some(q=>!q.gabarito&&q.provavel)&&"Resposta provável",
       comentarios===lista.length?"Comentada":comentarios?"Parcialmente comentada":"Sem comentários",
       p.tipo==="externa"&&lista.some(q=>!q.enunciado?.trim())&&"Tenha a prova em mãos"

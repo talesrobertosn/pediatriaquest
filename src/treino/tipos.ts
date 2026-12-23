@@ -1,4 +1,6 @@
-export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discursiva"|"externa"|"simulado"; total:number; corrigidas:number; fonte:string};
+export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discursiva"|"externa"|"simulado"; total:number; corrigidas:number; fonte:string;
+  /** A banca só divulgou o gabarito preliminar. */
+  preliminar?:boolean};
 /** Figura posta pelo administrador na questão: arquivo de public/figuras ou endereço do bucket do projeto. */
 export type FiguraQuestao = {arquivo:string; legenda:string; tamanho?:[number,number]};
 export type Questao = {
