@@ -466,3 +466,10 @@ main:has(.vd){max-width:1200px}
   .vd-barra{border-radius:22px}
   .vd-abertura--faixa{border-radius:18px}
 }
+/* Quem já assina e os avisos da compra, no lugar ou acima dos preços. */
+.vd-minha{display:grid;justify-items:start;gap:.7rem;padding:clamp(1.2rem,3vw,1.9rem);border-radius:var(--vd-raio);background:var(--superficie);color:var(--texto);box-shadow:var(--vd-sombra-heroi)}
+.vd .vd-minha h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+.vd-minha>p:not(.vd-sobre){max-width:62ch;color:var(--texto-2)}
+.vd-minha>div{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.3rem}
+.vd-aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1rem;margin-bottom:1.1rem;padding:.8rem 1rem;border-radius:16px;background:var(--superficie);color:var(--texto);font-size:var(--corpo-menor);line-height:1.45}
+.vd-aviso>span{flex:1 1 16rem}

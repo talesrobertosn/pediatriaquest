@@ -7,7 +7,7 @@ import {cobranca,desconto,economia,planos,porMes,reais,semMoeda,type Plano} from
  * subgrid, então todos precisam do mesmo número de filhos. No celular o anual vem primeiro e inteiro, e os outros dois
  * ficam logo abaixo, lado a lado.
  */
-export function CartoesPlanos({aberta,aoEscolher,local="topo"}:{aberta:boolean;aoEscolher?:(p:Plano)=>void;local?:"topo"|"final"}){
+export function CartoesPlanos({aberta,aoEscolher,local="topo",rotulo,ocupado}:{aberta:boolean;aoEscolher?:(p:Plano)=>void;local?:"topo"|"final";rotulo?:(p:Plano)=>string;ocupado?:boolean}){
   const compra=aberta&&!!aoEscolher;
   return <ul className={"vd-planos vd-planos--"+local} aria-label="Planos de assinatura">
     {planos.map(p=>{
@@ -21,8 +21,8 @@ export function CartoesPlanos({aberta,aoEscolher,local="topo"}:{aberta:boolean;a
         <p className="vd-plano__ganho">{menos>0?<><span className="vd-plano__desconto">-{menos}%</span> economia de {reais(economia(p))}</>:
           <span className="vd-plano__neutro">Um mês de cada vez</span>}</p>
         <p className="vd-plano__lembrete"><strong>Os mesmos recursos nos três</strong> Mudou de ideia? São 7 dias para desistir e receber de volta.</p>
-        <button type="button" className={"botao botao--largo vd-plano__cta "+(p.destaque?"vd-botao-destaque":"vd-botao-verde")} disabled={!compra}
-          aria-describedby={titulo} onClick={()=>aoEscolher?.(p)}>{compra?"Assinar o "+p.nome.toLowerCase():"Em breve"}</button>
+        <button type="button" className={"botao botao--largo vd-plano__cta "+(p.destaque?"vd-botao-destaque":"vd-botao-verde")} disabled={!compra||ocupado}
+          aria-describedby={titulo} onClick={()=>aoEscolher?.(p)}>{compra?rotulo?.(p)??"Assinar o "+p.nome.toLowerCase():"Em breve"}</button>
         <p className="vd-plano__meios">{!compra&&"Será por "}<span className="vd-plano__pix"><IconePix tamanho={13}/> Pix</span> ou <span className="vd-plano__cartao"><IconeCartao tamanho={14}/> cartão</span></p>
       </li>;
     })}

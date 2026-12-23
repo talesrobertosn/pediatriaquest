@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from "react";
+import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from "react";
 import {ArrowRight,Check,LockKeyhole,Mail,ShieldCheck} from "lucide-react";
 import gigi from "../arte/turma/caderno-gigi.webp";
 import tata from "../arte/turma/leitura-tata-1.webp";
@@ -25,10 +25,17 @@ import {PreviaCronograma} from "../vendas/PreviaCronograma";
 import {SecaoBiblioteca} from "../vendas/SecaoBiblioteca";
 import {SeletorR4} from "../vendas/SeletorR4";
 import {objetivos} from "../vendas/objetivos";
-import {plano,planos,porMes,reais,vendasAbertas} from "../vendas/planos";
+import {plano,planos,porMes,reais,vendasAbertas,type Plano} from "../vendas/planos";
+import {dia} from "../vendas/cobranca";
+import {usarCompra,type Compra} from "../vendas/usarCompra";
+import {guardarVoltar} from "../treino/passagem";
+import {lerConsulta,trocarConsulta} from "../rota";
 import {areasQueCaem,assuntosQueCaem} from "../vendas/temas";
 import {usarRevelar} from "../vendas/usarRevelar";
 import "./planos.css";
+
+/** A janela de pagamento só é baixada por quem vai comprar. */
+const Checkout=lazy(()=>import("../vendas/Checkout"));
 
 const cenarios=import.meta.glob<string>("../arte/{casa/{calculadoras,treinar,varanda},quadros/flashcards,investiga/capa}-{dia,noite}.webp",{eager:true,import:"default"});
 /** O cenário acompanha o tema, como nas outras páginas: de dia no claro, de noite no escuro. */
@@ -38,8 +45,12 @@ const usarCenario=(nome:string)=>cenarios[`../arte/${nome}-${useTurma().escuro?"
  * Página de vendas: a do Orto Questões (src/paginas/Assinatura.tsx), com os textos, a arte e as regras do Ped. Os planos
  * ficam no topo e voltam no fim. O nome vem da conta aberta (usarNome) e some ao sair ou trocar de conta: nada dele é
  * guardado aqui. Só o total geral de questões aparece; nenhuma contagem por área, prova ou tema.
- * Com as vendas fechadas, nenhum botão compra.
+ * Com as vendas fechadas, nenhum botão compra. Voltar do Mercado Pago para esta página não prova pagamento: o acesso
+ * vem sempre de ped_minha_assinatura (vendas/usarCompra.ts).
  */
+/** O Mercado Pago devolve a pessoa com estes dados no endereço. Servem só para avisar que a confirmação pode demorar. */
+const voltouDoPagamento=()=>typeof location!=="undefined"&&(new URLSearchParams(location.search).has("preapproval_id")||lerConsulta().has("preapproval_id"));
+type Venda={compra:Compra;escolher:(p:Plano)=>void;rotulo:(p:Plano)=>string;ocupado:boolean;verPix:()=>void};
 const calmo=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function irPara(id:string){
   const alvo=document.getElementById(id);
@@ -64,9 +75,32 @@ export default function Planos(){
     return ()=>o.disconnect();
   },[]);
   usarRevelar(raiz);
+  const compra=usarCompra();
+  const [escolhido,escolherPlano]=useState<Plano|null>(null);
+  const {conta,entrando,lendo,assinatura,pix}=compra,ativa=!!assinatura?.ativa;
+  // Sair ou trocar de conta fecha a compra.
+  useEffect(()=>escolherPlano(null),[conta]);
+  // Quem criou a conta a partir de um plano volta para ele.
+  useEffect(()=>{
+    if(!vendasAbertas||!conta||lendo) return;
+    const pedido=planos.find(p=>p.id===lerConsulta().get("plano"));
+    if(!pedido) return;
+    trocarConsulta("");
+    if(!ativa) escolherPlano(pedido);
+  },[conta,lendo,ativa]);
+  const venda:Venda={compra,ocupado:entrando||lendo,
+    rotulo:p=>entrando||lendo?"Conferindo…":conta?"Assinar o "+p.nome.toLowerCase():"Criar conta e assinar",
+    verPix:()=>pix&&escolherPlano(pix.plano),
+    escolher:p=>{
+      if(!vendasAbertas||ativa||entrando||lendo) return;
+      if(!conta){guardarVoltar({rota:"/planos?plano="+p.id});location.hash="#/conta/criar";return}
+      // Um código encerrado não fica no caminho de uma compra nova; um que ainda espera, continua.
+      if(pix&&pix.estado!=="pending") compra.esquecerPix();
+      escolherPlano(pix?.estado==="pending"?pix.plano:p);
+    }};
   const melhor=planos.find(p=>p.destaque)!;
   return <div className="vd" ref={raiz}>
-    <Topo alvo={topo} nome={nome}/>
+    <Topo alvo={topo} nome={nome} venda={venda}/>
     <Demonstracao nome={nome}/>
     <Tempo/>
     <Cronograma/>
@@ -78,12 +112,13 @@ export default function Planos(){
     <Recursos/>
     <Garantia/>
     <Duvidas/>
-    <Fim alvo={fim} nome={nome}/>
-    <div className={"vd-barra"+(barra?" vd-barra--visivel":"")}>
+    <Fim alvo={fim} nome={nome} venda={venda}/>
+    {vendasAbertas&&conta&&escolhido&&<Suspense fallback={null}><Checkout key={conta+escolhido.id} plano={escolhido} compra={compra} fechar={()=>escolherPlano(null)}/></Suspense>}
+    {!ativa&&<div className={"vd-barra"+(barra?" vd-barra--visivel":"")}>
       <span className="vd-barra__preco"><strong>{reais(porMes(melhor))}</strong>/mês<span className="vd-barra__extra"> no {melhor.nome.toLowerCase()}</span></span>
       <span className="vd-barra__garantia">{vendasAbertas?"Pix ou cartão":"As assinaturas ainda não abriram"}</span>
       <button type="button" className="botao vd-botao-destaque" onClick={()=>irPara("planos")}>Ver os 3 planos</button>
-    </div>
+    </div>}
   </div>;
 }
 
@@ -91,7 +126,29 @@ function Cabeca({id,sobre,titulo,children}:{id:string;sobre:string;titulo:ReactN
   return <header className="vd-cabeca" data-revelar><p className="vd-sobre">{sobre}</p><h2 id={id}>{titulo}</h2>{children&&<p>{children}</p>}</header>;
 }
 
-function Topo({alvo,nome}:{alvo:RefObject<HTMLElement>;nome:string}){
+/** Quem já assina vê o próprio plano no lugar dos preços, como em "Minha assinatura" do Orto. */
+function MinhaAssinatura({compra}:{compra:Compra}){
+  const {plano:id,ate}=compra.assinatura!;
+  return <section className="vd-minha" aria-labelledby="vd-minha">
+    <p className="vd-sobre">Sua assinatura</p>
+    <h2 id="vd-minha">{id?"Plano "+plano(id).nome.toLowerCase():"Acesso"} ativo até {dia(ate!)}</h2>
+    <p>No Pix, o acesso termina nesta data e não há cobrança automática. No cartão, a assinatura renova até você cancelar no Mercado Pago.</p>
+    <div><a className="botao vd-botao-destaque" href="#/cronograma">Abrir o cronograma</a><a className="botao vd-botao-contorno" href="#/contato">Falar sobre a assinatura</a></div>
+  </section>;
+}
+/** O que a pessoa precisa saber antes dos preços: Pix esperando, volta do cartão ou falha ao consultar a conta. */
+function Avisos({venda:{compra,verPix}}:{venda:Venda}){
+  const [voltou]=useState(voltouDoPagamento),[vendo,ver]=useState(false);
+  const {conta,pix,falhou,lendo}=compra;
+  if(!vendasAbertas||!conta) return null;
+  const conferir=async()=>{ver(true);await compra.conferir();ver(false)};
+  if(pix?.estado==="pending") return <p className="vd-aviso" role="status"><span><strong>Você tem um Pix esperando.</strong> É do plano {pix.plano.nome.toLowerCase()}, de {reais(pix.plano.centavos)}.</span> <button type="button" className="botao" onClick={verPix}>Ver o código</button></p>;
+  if(!lendo&&(voltou||falhou)) return <p className="vd-aviso" role="status"><span>{voltou?<><strong>Ainda não recebemos a confirmação do cartão.</strong> Se você concluiu no Mercado Pago, ela pode levar alguns minutos. Não precisa pagar de novo.</>:
+    <><strong>Não conseguimos ver a sua assinatura agora.</strong> Se você já assina, não precisa pagar de novo.</>}</span> <button type="button" className="botao" disabled={vendo} onClick={()=>void conferir()}>{vendo?"Conferindo…":"Conferir de novo"}</button></p>;
+  return null;
+}
+
+function Topo({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
   const cenario=usarCenario("casa/calculadoras");
   return <section className="vd-heroi" ref={alvo} aria-labelledby="vd-titulo">
     <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}} draggable={false}/></div>
@@ -105,7 +162,8 @@ function Topo({alvo,nome}:{alvo:RefObject<HTMLElement>;nome:string}){
       <img className="vd-ator--tata" src={tata} alt="" width={420} height={420} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
     </div>
     <div className="vd-heroi__planos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
-      <CartoesPlanos aberta={vendasAbertas} local="topo"/>
+      {venda.compra.assinatura?.ativa?<MinhaAssinatura compra={venda.compra}/>:<><Avisos venda={venda}/>
+      <CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/></>}
       {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
       <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
         <li className="vd-confianca__pix"><IconePix/> <span><strong>Pix</strong>, pagamento único pelo período</span></li>
@@ -269,7 +327,7 @@ function Duvidas(){
   </section>;
 }
 
-function Fim({alvo,nome}:{alvo:RefObject<HTMLElement>;nome:string}){
+function Fim({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
   const cenario=usarCenario("casa/varanda");
   return <section className="vd-final" ref={alvo} aria-labelledby="vd-final">
     <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/></div>
@@ -278,7 +336,7 @@ function Fim({alvo,nome}:{alvo:RefObject<HTMLElement>;nome:string}){
         <p>Mensal, semestral ou anual: os três liberam os mesmos recursos.</p></div>
       <img className="vd-final__pepe" src={pepe} alt="" width={420} height={420} loading="lazy" decoding="async" draggable={false}/>
     </div>
-    <CartoesPlanos aberta={vendasAbertas} local="final"/>
+    {!venda.compra.assinatura?.ativa&&<CartoesPlanos aberta={vendasAbertas} local="final" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
     <p className="vd-final__gratis">{vendasAbertas?"Ainda não é a hora?":"Nada é cobrado hoje."} <a href="#/treinar">{vendasAbertas?"Comece por um treino":"Comece agora por um treino"}</a>.</p>
     <Rodape/>
   </section>;
