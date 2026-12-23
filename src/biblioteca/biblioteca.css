@@ -106,40 +106,42 @@
 }
 
 /* A capa: composição tipográfica na cor da grande área, com lombada, filete e selo de progresso */
-.bbc-cartao{display:grid;gap:8px;text-decoration:none;color:inherit;min-width:0;border-radius:8px 14px 14px 8px}
-.bbc-capa{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;padding:13px 12px 12px 21px;border-radius:6px 13px 13px 6px;overflow:hidden;isolation:isolate;color:#FFF8EE;
-  background:
-    linear-gradient(90deg,#0000003d 0,#0000003d 8px,#ffffff38 8px,#ffffff38 9px,#00000026 9px,transparent 15px),
-    repeating-linear-gradient(135deg,#ffffff0a 0 2px,transparent 2px 7px),
-    linear-gradient(160deg,color-mix(in srgb,var(--capa) 80%,#fff) 0,var(--capa) 46%,color-mix(in srgb,var(--capa) 72%,#1b0f22) 100%);
-  box-shadow:0 1px 0 #ffffff40 inset,0 5px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22),0 12px 18px #2a152f2e;transition:transform .18s ease,box-shadow .18s ease}
-.bbc-capa::after{content:"";position:absolute;inset:7px 7px 7px 16px;border:1.5px solid #ffe9a880;border-radius:3px 8px 8px 3px;pointer-events:none;z-index:1}
-.bbc-capa__area{font:700 max(9.5px,9.6cqw)/1.25 var(--fonte-texto);letter-spacing:.06em;text-transform:uppercase;color:#FFE28A;padding-right:22px;overflow-wrap:normal;word-break:keep-all;hyphens:none}
-.bbc-capa__num{font:700 34px/1 var(--fonte-titulo);color:#FFD24D;margin-top:5px;text-shadow:0 2px 0 #0000002e;font-variant-numeric:tabular-nums}
-.bbc-capa__arte{display:block;width:calc(100% + 8px);aspect-ratio:5/2;flex:none;margin:7px -4px;border-radius:4px;overflow:hidden}
-.bbc-capa__arte img{display:block;width:100%;height:100%;object-fit:cover}
-.bbc-capa{container-type:inline-size}
-.bbc-capa__titulo{margin-top:auto;font:700 16.5px/1.12 var(--fonte-titulo);font-size:15.5cqw;text-wrap:balance;overflow-wrap:break-word;hyphens:manual;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 0 #00000030}
-.bbc-capa--arte .bbc-capa__titulo{-webkit-line-clamp:unset;font-size:13cqw;overflow:visible}
-.bbc-capa__pe{margin-top:6px;font:700 9.5px/1.2 var(--fonte-texto);letter-spacing:.12em;text-transform:uppercase;color:#fff8eeb8}
-.bbc-capa__lido,.bbc-capa__fav{position:absolute;z-index:2;top:11px;right:11px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#FFF8EE;color:#1F7F70;box-shadow:0 2px 0 #0000002e}
+.bbc-cartao{align-content:start;display:grid;gap:8px;text-decoration:none;color:inherit;min-width:0;border-radius:8px 14px 14px 8px}
+.bbc-capa{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;container-type:inline-size;border-radius:5px 11px 11px 5px;overflow:hidden;isolation:isolate;color:#FFF8EE;
+  background:var(--capa);box-shadow:0 2px 0 #ffebcc,0 5px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22),0 12px 18px #2a152f2e}
+.bbc-capa::before,.bbc-capa::after{content:"";position:absolute;pointer-events:none;z-index:1}
+.bbc-capa::before{inset:0;background:linear-gradient(90deg,#1c0b2066,#fff2cb38 3%,#230f2259 6%,#230f2270 7%,#fff2cb40 8%,transparent 11%);box-shadow:inset 0 1px 0 #fff5, inset -2px -2px 3px #180e223b}
+.bbc-capa::after{inset:3.5% 4.5% 3.5% 11%;border:1px solid #ffe9a880;border-radius:2px 6px 6px 2px}
+.bbc-capa__area,.bbc-capa__titulo,.bbc-capa__pe{position:absolute;left:15%;right:9%}
+.bbc-capa__area{top:7%;right:21%;font:700 7cqw/1.1 var(--fonte-texto);letter-spacing:.04em;text-transform:uppercase;color:#ffe7ae;text-wrap:balance}
+.bbc-capa__num{margin:auto;font:700 34px/1 var(--fonte-titulo);color:#FFD24D}
+.bbc-capa__arte,.bbc-capa__tecido{position:absolute;inset:0;width:100%;height:100%}
+.bbc-capa__arte{z-index:-1}
+.bbc-capa__objeto{position:absolute;left:21%;top:20.5%;width:65%;height:39.8%;object-fit:contain;filter:drop-shadow(1px 3px 1px #1c0c1a75)}
+.bbc-capa__arte[data-noite=true] .bbc-capa__objeto{filter:drop-shadow(1px 3px 2px #100616bf) brightness(.85) saturate(.84)}
+.bbc-capa__titulo{bottom:15%;font:700 11cqw/1.05 var(--fonte-titulo);text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.bbc-capa__pe{bottom:7%;font:700 6cqw/1.2 var(--fonte-texto);letter-spacing:.12em;text-transform:uppercase;color:#ffe7ae}
+.bbc-capa__lido,.bbc-capa__fav{position:absolute;z-index:2;top:5%;right:5%;display:grid;place-items:center;width:14cqw;height:14cqw;border-radius:50%;background:#FFF8EE;color:#1F7F70;box-shadow:0 2px 0 #0000002e}
 .bbc-capa__fav{background:#FFD24D;color:#3B2A3A}
-.bbc-capa__lido+.bbc-capa__fav,.bbc-capa__fav:has(+.bbc-capa__lido){top:39px}
+.bbc-capa__lido+.bbc-capa__fav,.bbc-capa__fav:has(+.bbc-capa__lido){top:17%}
 .bbc-capa__prog{position:absolute;z-index:2;left:21px;right:12px;bottom:6px;height:5px;border-radius:9px;background:#0000004d;overflow:hidden}
 .bbc-capa__prog i{display:block;height:100%;background:#FFD24D;border-radius:9px}
 .bbc-capa--andamento .bbc-capa__pe{visibility:hidden}
 .bbc-cartao--concluido .bbc-capa{filter:saturate(.82)}
-.bbc-cartao:hover .bbc-capa,.bbc-cartao:focus-visible .bbc-capa{transform:translateY(-4px) rotate(-1.2deg);box-shadow:0 1px 0 #ffffff40 inset,0 5px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22),0 18px 24px #2a152f40}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-pausa=true]) :is(.bbc-capa,.bbc-capa__objeto){transition:transform .32s cubic-bezier(.2,.7,.3,1)}
+  :root:not([data-pausa=true]) :is(.bbc-cartao,.bbc-continuar,.bb-linha,.bb-insp__palco):is(:hover,:focus-within) .bbc-capa{transform:translateY(-3px) rotate(-1.5deg)}
+  :root:not([data-pausa=true]) :is(.bbc-cartao,.bbc-continuar,.bb-linha,.bb-insp__palco):is(:hover,:focus-within) .bbc-capa__objeto{transform:translate(2px,-2px)}
+}
+
 .bbc-info{display:grid;gap:1px;padding-left:2px}
 .bbc-info small{font-size:13px;color:var(--ped-texto-2)}
 .bbc-info__antigo,.bb-antigo{font-size:12px!important;font-style:italic;color:var(--ped-texto-2);opacity:.9}
 .bbc-cartao:has(.bbc-info__antigo) .bbc-capa{filter:saturate(.6)}
 .bbc-info__extra{color:var(--ped-marca-forte)!important;font-weight:650}
-.bbc-capa--mini{aspect-ratio:3/4;width:64px;flex:0 0 auto;padding:8px 6px 7px 13px;border-radius:4px 8px 8px 4px;box-shadow:0 3px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22);
-  background:linear-gradient(90deg,#0000003d 0,#0000003d 5px,#ffffff38 5px,#ffffff38 6px,transparent 10px),linear-gradient(160deg,color-mix(in srgb,var(--capa) 80%,#fff) 0,var(--capa) 46%,color-mix(in srgb,var(--capa) 72%,#1b0f22) 100%)}
-.bbc-capa--mini::after{inset:4px 4px 4px 10px;border-width:1px}
-.bbc-capa--mini .bbc-capa__area{display:none}
-.bbc-capa--mini .bbc-capa__arte{margin:auto -3px;aspect-ratio:1.6}
+.bbc-capa--mini{width:64px;flex:0 0 auto;border-radius:4px 8px 8px 4px;box-shadow:0 3px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22)}
+.bbc-capa--mini::after,.bbc-capa--mini .bbc-capa__area{display:none}
+.bbc-capa--mini .bbc-capa__objeto{left:13%;top:16%;width:83%;height:68%}
 .bbc-capa--mini .bbc-capa__num{margin:auto;font-size:24px;padding-left:1px}
 
 .bbc-continuar{display:flex;gap:14px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;border:2px solid var(--ped-traco);background:var(--ped-cartao);text-decoration:none;color:inherit;min-width:0;box-shadow:0 4px 0 var(--ped-traco)}
@@ -315,7 +317,6 @@
 .bb-busca input:focus-visible,.bb-caderno__busca input:focus-visible{outline:0}
 @media(prefers-reduced-motion:reduce){
   .bbc-capa,.gt__luz{transition:none}
-  .bbc-cartao:hover .bbc-capa,.bbc-cartao:focus-visible .bbc-capa{transform:none}
   .bb-fundo,.bb-inspecao{animation:none}
 }
 [data-pausa=true] :is(.bb-fundo,.bb-inspecao){animation:none}

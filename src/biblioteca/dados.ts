@@ -51,7 +51,9 @@ export const AREAS:Record<string,{cor:string;tema:string}>={
   "Ética e proteção da criança":{cor:"#4A6274",tema:"Ética e proteção da criança"},
   "Outros temas":{cor:"#6B5B4D",tema:"Outros temas"},
 };
-export const corDaArea=(area:string)=>AREAS[area]?.cor ?? "#6F6080";
+// Mantém os nomes publicados nos filtros, mas reúne as duas grafias no livro.
+export const areaDaCapa=(area:string)=>Object.keys(AREAS).find(nome=>AREAS[nome].tema===area)??area;
+export const corDaArea=(area:string)=>AREAS[areaDaCapa(area)]?.cor ?? "#6F6080";
 
 export function montar(itens:Resumo[]):Livro[]{
   const ordem=new Map<string,number>();
