@@ -22,7 +22,23 @@ export type Programa=keyof typeof programas;
 export const listaProgramas=Object.keys(programas) as Programa[];
 export const ehPrograma=(id:unknown):id is Programa=>typeof id==="string"&&Object.hasOwn(programas,id);
 
-// ID do catálogo → página do PDF oficial (campo fonte), seguida das áreas atendidas.
+// Alguns programas constam no edital ou na concorrência, fora do caderno.
+const documentos:Record<string,string>={
+  "fuvest-2023-especialidades-pediatricas":"https://www.fuvest.br/wp-content/uploads/rm2023_relacao_candidato_por_vaga.pdf",
+  "fuvest-2026-especialidades-pediatricas":"https://www.fuvest.br/wp-content/uploads/rm2026_edital_03-2025.pdf",
+  "fuvest-especialidades-pediatricas-2025":"https://www.fuvest.br/wp-content/uploads/2024-10-01_rm2025_edital.pdf",
+  "ses-pe-2014-grupo-04-pediatria":"https://www.upenet.com.br/concluido/2014/residencia_medica_14/arquivos/0702_ResidMedica_Concorrencia.pdf",
+  "ses-pe-2015-grupo-04-pediatria":"https://www.upenet.com.br/concluido/2015/15_residencia_medica_15/arquivos/ResMedica-Concorrencia.pdf",
+  "ses-pe-2017-grupo-04-pediatria":"https://www.upenet.com.br/concluido/2017/17_residencia_medica_17/Local_prova/ResidMedica-Concorrencia.pdf",
+  "ses-pe-2017-ii-grupo-04-pediatria":"https://www.upenet.com.br/concluido/2017/17_residencia_medica_17%2C2/Resultado/150317=ResidMedica-2%20-%20CONCORRENCIA-15-03-2017.pdf",
+  "ufpr-2019-pediatria":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=189",
+  "ufpr-2020-pediatria":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=1348",
+  "ufpr-2021-pediatria":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=2431",
+  "ufpr-2022-pediatria":"https://servicos.nc.ufpr.br/PortalNC/obterDocumento?pub=3254",
+};
+export const documentoPrograma=(id:string,fonte:string)=>documentos[id]??fonte;
+
+// ID do catálogo → primeira página de referência no documento oficial e áreas atendidas.
 // Arquivos reunidos em um só PDF têm páginas diferentes por programa.
 const fontes:Record<string,[number,Programa,...Programa[]]>={
   "comperve-2012-pediatria":[3,"endocrinologia","gastro","neonatologia","neurologia"],
@@ -171,6 +187,24 @@ const fontes:Record<string,[number,Programa,...Programa[]]>={
   "ufsm-2026-neonatologia":[1,"neonatologia"],
   "unirio-2017-neonatologia":[1,"neonatologia"],
   "unirio-2017-pneumologia-pediatrica":[1,"pneumo"],
+  "fuvest-2023-especialidades-pediatricas":[2,"alergia","cardiologia","emergencia","endocrinologia","gastro","hemato","infectologia","adolescente","intensiva","nefrologia","neonatologia","neurologia","oncologia","pneumo","reumatologia"],
+  "fuvest-2026-especialidades-pediatricas":[6,"alergia","cardiologia","emergencia","endocrinologia","gastro","hemato","infectologia","adolescente","intensiva","nefrologia","neonatologia","neurologia","oncologia","pneumo","reumatologia","nutrologia"],
+  "fuvest-especialidades-pediatricas-2025":[5,"alergia","cardiologia","emergencia","endocrinologia","gastro","hemato","infectologia","adolescente","intensiva","nefrologia","neonatologia","neurologia","oncologia","pneumo","reumatologia","nutrologia"],
+  "ses-pe-2014-grupo-04-pediatria":[2,"oncologia","cardiologia","endocrinologia","gastro","intensiva","nefrologia","neonatologia","pneumo"],
+  "ses-pe-2015-grupo-04-pediatria":[2,"alergia","oncologia","cardiologia","endocrinologia","gastro","intensiva","nefrologia","neonatologia","pneumo"],
+  "ses-pe-2017-grupo-04-pediatria":[2,"alergia","oncologia","cardiologia","endocrinologia","gastro","intensiva","nefrologia","neonatologia","pneumo"],
+  "ses-pe-2017-ii-grupo-04-pediatria":[1,"oncologia","nefrologia","neonatologia","endocrinologia","hemato"],
+  "ufpr-2019-pediatria":[2,"endocrinologia","intensiva","oncologia","hemato","neonatologia","neurologia","pneumo","infectologia","alergia"],
+  "ufpr-2020-pediatria":[2,"endocrinologia","intensiva","oncologia","hemato","neonatologia","neurologia","pneumo","infectologia","alergia"],
+  "ufpr-2021-pediatria":[2,"endocrinologia","intensiva","oncologia","hemato","neonatologia","neurologia","pneumo","infectologia","alergia"],
+  "ufpr-2022-pediatria":[2,"endocrinologia","intensiva","oncologia","hemato","neonatologia","neurologia","pneumo","infectologia","alergia"],
+  "funesa-2018-huse-neonatologia":[1,"neonatologia"],
+  "funesa-2019-huse-neonatologia":[1,"neonatologia"],
+  "funesa-2021-huse-neonatologia":[1,"neonatologia"],
+  "funesa-2022-huse-neonatologia":[1,"neonatologia"],
+  "funesa-2024-huse-neonatologia":[1,"neonatologia"],
+  "funesa-2025-huse-neonatologia":[1,"neonatologia"],
+  "fgv-2025-huem-pediatria":[1,"intensiva","neonatologia","neurologia"],
 };
 export const paginaPrograma=(id:string)=>fontes[id]?.[0];
 const porId=new Map(Object.entries(fontes).map(([id,[,...areas]])=>[id,areas]));
