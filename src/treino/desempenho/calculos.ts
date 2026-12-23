@@ -1,3 +1,4 @@
+import {equivalencias} from "../equivalencias";
 import {estimada} from "../chaves";
 /*
  * Cálculos da página de Desempenho, portados do Orto Questões (src/dados/desempenho.ts) para os dados do Ped.
@@ -19,6 +20,8 @@ export interface Evento {
   confianca: Confianca | null;
   /** Primeira resposta da questão em todo o histórico. */
   primeira: boolean;
+  /** Primeira questão nova e pontuada do assunto depois de um erro anterior. */
+  novaAposErro?: boolean;
   tema: string; assunto: string; prova: string; segundos: number; modo: Modo;
 }
 
@@ -38,12 +41,25 @@ export const confiancaDa = (t: Pick<Tentativa, "confianca" | "modo">): Confianca
 
 export function eventosDe(tentativas: Tentativa[], questoes: Map<string, Questao>): Evento[] {
   const vistos = new Set<string>();
+  const grupos=equivalencias(questoes.values());
+  const estudadas=new Set<string>();
+  const pendencias=new Map<string,number>();
   const lista: Evento[] = [];
   for (const t of [...tentativas].sort((a, b) => a.data - b.data)) {
     const q = questoes.get(t.id);
     if (!q) continue;
+    const correta=estimada(q)?null:t.certa;
+    const identidade=grupos.get(q.id)??q.id;
+    const assunto=JSON.stringify([q.tema,q.subtema]);
+    const elegivel=correta!==null&&q.prova.tipo!=="discursiva"&&!!q.tema&&!!q.subtema&&
+      q.tema!==SEM_TEMA&&q.subtema!=="Sem subtema"&&q.subtema!=="Outros"&&q.tema!=="Outros temas";
+    // A repetição da mesma questão não encerra a espera por uma pergunta diferente.
+    const novaAposErro=elegivel&&!estudadas.has(identidade)&&(pendencias.get(assunto)??Infinity)<t.data;
+    if(novaAposErro)pendencias.delete(assunto);
+    if(elegivel&&correta===false&&!pendencias.has(assunto))pendencias.set(assunto,t.data);
+    estudadas.add(identidade);
     lista.push({
-      id: t.id, em: t.data, correta: estimada(q)?null:t.certa, confianca: confiancaDa(t), primeira: !vistos.has(t.id),
+      id: t.id, em: t.data, correta, novaAposErro, confianca: confiancaDa(t), primeira: !vistos.has(t.id),
       tema: q.tema || SEM_TEMA, assunto: q.subtema || "Sem subtema", prova: q.prova.id,
       segundos: Number.isFinite(t.segundos) ? Math.max(0, t.segundos) : 0, modo: t.modo,
     });
@@ -295,6 +311,7 @@ export function numeros(periodo: Evento[], todos: Evento[], acervo: number, agor
     total: contadas.length, certas: contadas.filter((e) => e.correta).length, respostas: periodo.length,
     distintas: new Set(periodo.map((e) => e.id)).size,
     primeiras: soma(periodo.filter((e) => e.primeira)), repetidas: soma(periodo.filter((e) => !e.primeira)),
+    novasAposErro:soma(contadas.filter(e=>e.novaAposErro)),
     comErro, recuperadas, vistas: historico.size, acervo, porDia,
     dias28: new Set(ultimas.map((e) => chaveDoDia(e.em))).size, respostas28: ultimas.length,
     tempo: {

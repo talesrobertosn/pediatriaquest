@@ -130,3 +130,23 @@ test("constância: folga sem estudo não pesa e hoje só conta depois de cumprid
   expect(c.ultimos.filter((d) => d.estado === "folga")).toHaveLength(4);
   expect(c).toMatchObject({ cumpridos: 1, validos: 9, aderencia: 11 });
 });
+
+test("separa acertar a repetição e acertar uma inédita do assunto no período",()=>{
+  const todos=ev([t("c",false,6),t("c",true,4),t("a",true,3),t("e",true,2),t("e",true,1)]);
+  expect(numeros(todos.slice(1,3),todos,5,agora).novasAposErro).toEqual({certas:0,total:0});
+  expect(numeros(todos.slice(3),todos,5,agora).novasAposErro).toEqual({certas:1,total:1});
+  expect(numeros(todos,todos,5,agora).recuperadas).toBe(1);
+});
+
+test("uma repetição entre edições, nota estimada ou resposta simultânea não mede recuperação",()=>{
+  const banco=new Map(mapa);
+  banco.set("c",{...mapa.get("c")!,equivalente:"c"});
+  banco.set("e",{...mapa.get("e")!,equivalente:"c"});
+  banco.set("f",{...mapa.get("e")!,id:"f",provavel:"B"});
+  banco.set("g",{...mapa.get("e")!,id:"g"});
+  banco.set("h",{...mapa.get("e")!,id:"h"});
+  banco.set("i",{...mapa.get("e")!,id:"i"});
+  const todos=eventosDe([t("c",false,6),t("g",true,6),t("e",true,5),t("f",true,4),t("h",false,3),t("i",true,2)],banco);
+  expect(todos.filter(x=>x.novaAposErro).map(x=>x.id)).toEqual(["h","i"]);
+  expect(numeros(todos,todos,8,agora).novasAposErro).toEqual({certas:1,total:2});
+});

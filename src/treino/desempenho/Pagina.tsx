@@ -347,6 +347,10 @@ function Numeros({ d }: { d: D }) {
         <div className="ds-numero"><dt>Acerto na 1ª tentativa</dt><dd>{primeira === null ? "–" : `${primeira}%`}</dd><small>{plural(d.primeiras.total, "questão corrigida", "questões corrigidas")} pela primeira vez</small></div>
         <div className="ds-numero"><dt>Acerto nas revisões</dt><dd>{revisao === null ? "–" : `${revisao}%`}</dd><small>{revisao !== null && primeira !== null ? `${revisao >= primeira ? "+" : "−"}${Math.abs(revisao - primeira)} pontos sobre a 1ª vez` : `${plural(d.repetidas.total, "resposta repetida", "respostas repetidas")}`}</small></div>
         <div className="ds-numero"><dt>Erros recuperados</dt><dd>{d.comErro ? `${pctDe(d.recuperadas, d.comErro)}%` : "–"}</dd><small>{d.comErro ? `${n(d.recuperadas)} de ${plural(d.comErro, "questão errada", "questões erradas")} já acertadas depois` : "nenhum erro registrado"}</small></div>
+        <div className="ds-numero"><dt>Questão nova após um erro</dt>
+          <dd>{d.novasAposErro.total ? n(d.novasAposErro.certas)+" de "+n(d.novasAposErro.total) : "–"}</dd>
+          <small>Acertos na primeira questão inédita com nota do mesmo assunto após um erro. Refazer a questão original não conta aqui.</small>
+        </div>
         <div className="ds-numero"><dt>Acervo visto</dt><dd>{visto}%</dd><small>{plural(d.vistas, "questão vista", "questões vistas")}</small><Medidor valor={visto} fina /></div>
         {ativo?.total > 0 && <div className="ds-numero"><dt>Dia que mais estuda</dt><dd>{DIAS[ativo.i]}</dd><small>{pctDe(ativo.total, d.total)}% das suas respostas corrigidas</small></div>}
         {melhor && <div className="ds-numero"><dt>Dia de melhor acerto</dt><dd>{DIAS[melhor.i]}</dd><small>{pctDe(melhor.certas, melhor.total)}% de acerto em {n(melhor.total)} respostas</small></div>}
