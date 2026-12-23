@@ -37,6 +37,6 @@ derivados **não** são código do Ped Questões e seguem as licenças das fonte
 Os modelos continuam sob CC BY-SA: quem modificar os arquivos de `public/atlas3d/v1/modelos/` precisa manter a mesma licença e os créditos acima.
 O atlas é material educativo. Não é ferramenta diagnóstica nem cirúrgica e mostra anatomia de adulto.
 
-## Fotos do Manual de exantemas (Wikimedia Commons)
+## Fotos do Manual de exantemas (Wikimedia Commons, CDC PHIL e PubMed Central)
 
 As fotos em `public/figuras/exantemas/` são de domínio público ou de licença Creative Commons (CC BY e CC BY-SA). Autor, licença e página de origem de cada uma estão em `src/exantemas/fotosAbertas.json` e aparecem na legenda e na página Direitos autorais e fontes. Foram recortadas e reduzidas; os recortes de fotos CC BY-SA continuam sob a mesma licença.

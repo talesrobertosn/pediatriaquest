@@ -45,7 +45,7 @@ export const Creditos = () => (
     </ul>
     <section className="bloco">
       <h2>Fotos de licença aberta</h2>
-      <p>Fotos do Manual de exantemas publicadas pelos autores no Wikimedia Commons. Foram recortadas e reduzidas; o recorte segue a mesma licença do original.</p>
+      <p>Fotos do Manual de exantemas publicadas com licença aberta no Wikimedia Commons, no acervo do CDC e em artigos do PubMed Central. Foram recortadas e reduzidas; o recorte segue a mesma licença do original.</p>
       <ul className="creditos">
         {fotos.map(f => (
           <li key={f.arquivo}>
