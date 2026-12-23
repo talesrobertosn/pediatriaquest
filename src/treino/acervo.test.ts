@@ -76,3 +76,14 @@ test("o índice mantém o limite da questão do dia mesmo após uma edição",as
   expect(escolherQuestaoDoDia(lista)?.id).toBe("tep-2019:1");
   expect(escolherQuestaoDoDia([aplicarEdicao(lista[0],{alternativas:["a".repeat(20),"b"]})])).toBeUndefined();
 });
+
+test("o índice de temas tem versão própria e só força nova leitura em caso de falha",async()=>{
+  vi.stubGlobal("__VERSAO_INDICADORES__","12345678901234567890");
+  rede.mockResolvedValueOnce(Response.json({})).mockResolvedValueOnce(Response.json(banco));
+  const {indicadores}=await import("./acervo");
+  const resultado=indicadores();
+  await vi.advanceTimersByTimeAsync(800);
+  expect(await resultado).toHaveLength(1);
+  expect(rede.mock.calls.map(([url,op])=>[url,op?.cache])).toEqual(
+    ["force-cache","reload"].map(cache=>["/provas/indicadores.json?v=12345678901234567890",cache]));
+});

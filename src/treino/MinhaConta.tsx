@@ -66,7 +66,7 @@ function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient
         form.reset();
         avisar({acao,texto:"Senha atualizada."});
       }else if(acao==="dados"){
-        const copia=await meusDados(cliente,usuario.id);
+        const copia=await meusDados(cliente,usuario.id,dados.has("compartilhados"));
         if(!vigente())throw Error();
         const link=document.createElement("a");
         link.href=URL.createObjectURL(new Blob([JSON.stringify({...copia,formacao:formacao(usuario.user_metadata.ped_formacao)},null,2)],{type:"application/json"}));
@@ -114,7 +114,9 @@ function Ajustes({usuario,cliente,concluir}:{usuario:User;cliente:SupabaseClient
     </form>
     <form className="institucional-bloco" onSubmit={enviar("dados")}>
       <h2>Meus dados</h2>
-      <p>O arquivo JSON separa as respostas, anotações, favoritas e metas deste navegador das que estão na nuvem. O Cronograma é compartilhado por quem usa este navegador.</p>
+      <p>O arquivo JSON separa os dados deste navegador dos salvos na conta. Inclui respostas, anotações, favoritas, metas, formação, progresso dos flashcards e cartões pessoais deste aparelho.</p>
+      <p>O perfil e as conquistas já enviados à conta entram automaticamente.</p>
+      <label><input type="checkbox" name="compartilhados" disabled={!!ocupado} style={{display:"inline-block",verticalAlign:"middle",width:20,height:20,minHeight:0,margin:"0 6px 0 0"}}/> Incluir também a ficha, as conquistas e o cronograma locais. Marque apenas se esses dados compartilhados no navegador forem seus.</label>
       <button className="botao principal" disabled={!!ocupado}>Baixar meus dados</button>{status("dados")}
     </form>
     <form className="institucional-bloco" onSubmit={enviar("excluir")}>

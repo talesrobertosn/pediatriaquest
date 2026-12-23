@@ -36,7 +36,7 @@ test("só a casca, artes e leituras públicas passam pelo serviço",()=>{
   expect(estrategia(pedido("",{mode:"navigate"}))).toBe("pagina");
   for(const nome of ["https://exemplo.supabase.co/rest/v1/respostas","https://exemplo.supabase.co/ped/assets/x.js",
     "/assets/fora.js","auth/v1/user","rest/v1/perfil","conta/","admin/","?code=privado","index.html?token=x",
-    "provas/tep.json?token=x","flashcards/perfil/privado/a.json","assets/dados.json","provas/../conta","pacote.json"]){
+    "provas/indicadores.json?v=abc","provas/indicadores.json?v=12345678901234567890&token=x","provas/tep.json?token=x","flashcards/perfil/privado/a.json","assets/dados.json","provas/../conta","pacote.json"]){
     expect(estrategia(pedido(nome))).toBeUndefined();
     expect(estrategia(pedido(nome,{mode:"navigate"}))).toBeUndefined();
   }
@@ -67,4 +67,20 @@ test("não grava navegações, redirecionamentos, erros nem respostas privadas",
   fetch.mockResolvedValue(ok);
   await buscar(pedido(""),"pagina");
   expect(put).not.toHaveBeenCalled();
+});
+
+test("o índice versionado respeita o cache HTTP e a nova tentativa, mantendo a reserva offline",async()=>{
+  const {buscar,estrategia,fetch,caches}=servico();
+  const nome="provas/indicadores.json";
+  for(const cache of ["force-cache","reload"]){
+    const r=pedido(nome+"?v=12345678901234567890",{cache});
+    expect(estrategia(r)).toBe("leitura");
+    fetch.mockResolvedValueOnce(new Response("ok"));
+    await buscar(r,"leitura");
+    expect(fetch).toHaveBeenLastCalledWith(r,{credentials:"omit",cache});
+  }
+  fetch.mockRejectedValueOnce(Error());
+  caches.match.mockResolvedValueOnce(new Response("reserva"));
+  expect(await (await buscar(pedido(nome+"?v=12345678901234567890"),"leitura")).text()).toBe("reserva");
+  expect(caches.match).toHaveBeenCalledWith(base+nome,expect.anything());
 });

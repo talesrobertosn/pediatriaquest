@@ -12,7 +12,7 @@ SO = set(sys.argv[3:])  # com ids, refaz só essas provas e compara as repetidas
 # A banca retirou a imagem destas questões; sem ela não há como responder.
 # Falam de imagem ou curva no texto, mas o caderno não traz figura nenhuma: podem entrar assim.
 SEM_FIGURA_MESMO = {tuple(x) for x in json.loads(Path("scripts/bancas/sem-figura.json").read_text(encoding="utf-8"))}
-SEM_IMAGEM = {("fuvest-especialidades-pediatricas-2025", n) for n in (5, 21, 49)} | {("revalida-2015-acesso-direto", 28)}  # gráfico sem a legenda das linhas
+SEM_IMAGEM = {("fuvest-especialidades-pediatricas-2025", n) for n in (5, 21, 49)} | {("fuvest-2026-acesso-direto", 62), ("fuvest-2026-acesso-direto", 63)} | {("revalida-2015-acesso-direto", 28)}  # gráfico sem a legenda das linhas
 # Conferidas no olho, página a página: (página, [retângulos], letras das alternativas). None tira o que não é figura.
 FUV, U20, U21, N21 = "fuvest-especialidades-pediatricas-2025", "ufg-2020-pneumologia-pediatrica", "ufg-2021-pre-requisito-pediatria", "ufg-2021-pre-requisito-pediatria-nefrologia"
 CURVA, TABELA = (5, [(38, 169, 549, 530)], ""), (12, [(143, 106, 450, 533)], "")
@@ -21,6 +21,35 @@ TORAX = [(31, (327, 291, 545, 522), "Tórax esquerdo"), (31, (325, 533, 546, 778
 ABDOME = [(33, (61, 71, 272, 222), ""), (33, (62, 227, 271, 375), ""), (33, (63, 381, 270, 544), ""), (33, (61, 550, 272, 700), "")]
 CARTEIRA = (9, [(45, 298, 548, 528)], "")
 FIXAS = {
+    ("fuvest-2023-acesso-direto", 115): (42, [(152, 249, 458, 479)], ""),
+    ("fuvest-2023-acesso-direto", 12): (7, [(50, 435, 291, 616)], ""),
+    ("fuvest-2023-acesso-direto", 83): [(26, fitz.Rect(78, 210, 355, 325), "A"), (26, fitz.Rect(78, 336, 355, 454), "B"), (26, fitz.Rect(78, 464, 355, 583), "C"), (26, fitz.Rect(78, 593, 355, 710), "D")],
+    ("fuvest-2023-acesso-direto", 97): (30, [(347, 399, 452, 496), (347, 507, 452, 581), (347, 591, 458, 685), (347, 696, 459, 788)], "ABCD"),
+    ("fuvest-2023-acesso-direto", 113): [(39, fitz.Rect(92, 428, 410, 644), "A"), (40, fitz.Rect(91, 55, 388, 257), "B"), (40, fitz.Rect(91, 276, 400, 494), "C"), (40, fitz.Rect(91, 506, 416, 750), "D")],
+    ("fuvest-2023-acesso-direto", 114): (41, [(78, 240, 243, 434), (79, 444, 241, 629), (276, 240, 444, 433), (277, 444, 443, 623)], "ABCD"),
+    ("fuvest-2023-acesso-direto", 116): [(42, fitz.Rect(152, 249, 458, 479), "Radiografia"), (43, fitz.Rect(78, 96, 430, 250), "A"), (43, fitz.Rect(78, 262, 430, 414), "B"), (43, fitz.Rect(78, 424, 430, 584), "C"), (43, fitz.Rect(78, 590, 430, 754), "D")],
+    ("uepa-2021-acesso-direto", 63): None,
+    ("uepa-2022-acesso-direto", 23): None,
+    ("fuvest-2025-acesso-direto", 73): None,
+    ("fuvest-2025-acesso-direto", 99): (36, [(78, 124, 518, 247)], ""),
+    ("fuvest-2025-acesso-direto", 100): (36, [(73, 467, 522, 620)], ""),
+    ("ufsc-2011-acesso-direto", 47): None,
+    ("ufsc-2013-acesso-direto", 69): (18, [(98, 316, 512, 403)], ""),
+    ("ufsc-2017-acesso-direto", 72): None,
+    ("fuvest-2025-acesso-direto", 104): (38, [(62, 278, 178, 379), (62, 381, 179, 483), (62, 489, 216, 637), (62, 647, 216, 767)], "ABCD"),
+    ("fuvest-2025-acesso-direto", 114): (41, [(345, 133, 496, 284), (345, 291, 496, 438), (345, 445, 496, 586), (345, 594, 496, 732)], "ABCD"),
+    ("fuvest-2025-acesso-direto", 117): [(43, fitz.Rect(190, 164, 404, 313), ""), (43, fitz.Rect(62, 349, 226, 451), "A"), (43, fitz.Rect(62, 456, 226, 562), "B"), (43, fitz.Rect(62, 567, 226, 672), "C"), (43, fitz.Rect(62, 677, 226, 783), "D")],
+    ("fuvest-2025-acesso-direto", 119): (45, [(62, 133, 171, 269), (62, 274, 170, 411), (62, 416, 176, 552), (62, 558, 174, 694)], "ABCD"),
+    ("fuvest-2026-acesso-direto", 49): (19, [(63, 305, 204, 415), (63, 423, 204, 533), (63, 541, 204, 651), (63, 659, 204, 770)], "ABCD"),
+    ("fuvest-2026-acesso-direto", 50): (19, [(356, 102, 517, 282)], ""),
+    ("fuvest-2026-acesso-direto", 51): None,
+    ("fuvest-2026-acesso-direto", 54): (21, [(63, 581, 184, 630), (63, 633, 185, 692), (63, 698, 185, 730), (63, 741, 185, 784)], "ABCD"),
+    ("fuvest-2026-acesso-direto", 55): (21, [(324, 220, 556, 570)], ""),
+    ("fuvest-2026-acesso-direto", 66): [(26, fitz.Rect(193, 123, 402, 282), ""), (26, fitz.Rect(63, 315, 331, 409), "A"), (26, fitz.Rect(63, 420, 223, 544), "B"), (26, fitz.Rect(63, 547, 221, 661), "C"), (26, fitz.Rect(63, 666, 222, 791), "D")],
+    ("fuvest-2026-acesso-direto", 69): (27, [(345, 210, 492, 320), (345, 328, 495, 431), (345, 439, 486, 549), (345, 561, 493, 658)], "ABCD"),
+    ("fuvest-2026-acesso-direto", 70): [(28, fitz.Rect(38, 210, 279, 337), "Prévio"), (28, fitz.Rect(38, 359, 279, 486), "Atual"), (28, fitz.Rect(68, 540, 209, 647), "A"), (28, fitz.Rect(68, 655, 209, 766), "B"), (28, fitz.Rect(345, 41, 487, 148), "C"), (28, fitz.Rect(345, 157, 487, 263), "D")],
+    ("fuvest-2026-acesso-direto", 71): (28, [(328, 400, 545, 602)], ""),
+    ("fuvest-2026-acesso-direto", 72): [(29, fitz.Rect(82, a, 451, b), l) for a, b, l in ((134, 232, "A"), (232, 330, "B"), (335, 420, "C"), (429, 514, "D"))],
     ("ses-go-2023-acesso-direto", 20): None,
     ("revalida-2013-acesso-direto", 9): (4, [(184, 536, 411, 705)], ""),
     ("revalida-2013-acesso-direto", 30): [(11, fitz.Rect(140, 102, 458, 792), ""), (12, fitz.Rect(144, 76, 484, 621), "")],
@@ -64,7 +93,7 @@ RODAPE = re.compile(r"\s*GRUPO \d+ [-–/] [A-ZÀ-Ú0-9 ]+[-–]?\s*$")
 TABELA_VAZIA = re.compile(r" Idade Ao nascer Meses Anos 2 3 4.*?Palivizumabe")
 TEMAS = json.loads(Path("scripts/bancas/temas.json").read_text(encoding="utf-8"))
 
-ALTERNATIVAS_EM_IMAGEM = {(FUV, 51), (FUV, 89), (F26, 59)}
+ALTERNATIVAS_EM_IMAGEM = {("fuvest-2023-acesso-direto", n) for n in (83, 97, 113, 114)} | {("fuvest-2025-acesso-direto", n) for n in (104, 114, 117, 119)} | {("fuvest-2026-acesso-direto", n) for n in (49, 54, 66, 69, 70, 72)} | {(FUV, 51), (FUV, 89), (F26, 59)}
 CITA = re.compile(r"\b(figuras?|imagem|imagens|gráficos?|curvas?|tabelas?|quadro abaixo|quadro a seguir|traçado|fotografia|foto|heredograma)\b|radiografias?[^.]{0,40}(a seguir|abaixo)|(a seguir|abaixo)[^.]{0,20}radiografia|observe", re.I)
 FIG = r"(?:figura|imag(?:em|ens)|gráfico|tabela|quadro|traçado|foto(?:grafia)?|radiografia|raio-?x|tomografia|ressonância|ultrassonografia|eletrocardiograma|ecg|eeg|heredograma|heredrograma|lâmina|curva|esquema|fluxograma|mapa)s?"
 # Só quando o texto manda olhar para algo que deveria estar na página.
@@ -118,6 +147,7 @@ def figuras(pid, lista):
         for info in pag.get_image_info():
             r = fitz.Rect(info["bbox"]) & pag.rect
             if r.width < 45 or r.height < 35 or r.width * r.height > .8 * pag.rect.get_area(): continue
+            if r in caixas[i]: continue  # a mesma imagem desenhada mais de uma vez
             caixas[i].append(r); vistas[tuple(round(v / 4) for v in r)] += 1
     grupos = collections.defaultdict(list)
     for q in lista:
@@ -168,6 +198,11 @@ def figuras(pid, lista):
             if antes and i - antes[-1][0] <= 1:
                 for n in antes[-1][3]:
                     if not solta or n in pede: dono[n].append((i, r))
+    # Figura ao lado do texto começa antes da questão e cai na anterior: se só a seguinte pede figura, é dela.
+    onde = {q["numero"]: q["pagina"] - 1 for q in lista}
+    for n in sorted(pede):
+        if n in dono or n - 1 not in dono or n - 1 in pede: continue
+        if all(i == onde[n] for i, _ in dono[n - 1]): dono[n] = dono.pop(n - 1)
     return doc, dono
 
 def recorta(doc, partes, destino):
@@ -248,6 +283,7 @@ for p in externas:
         item = {"numero": n, "enunciado": limpo(q["enunciado"]), "alternativas": alts, "gabarito": q["gabarito"], "pagina": q["pagina"]}
         if (pid, n) in TROCAS:
             assert TROCAS[pid, n][0] in item["enunciado"]; item["enunciado"] = item["enunciado"].replace(*TROCAS[pid, n])
+        item["enunciado"] = re.sub(r"\s*IMAGEM REMOVIDA NOS TERMOS DO\s+ESTATUTO DA CRIANÇA E DO\s+ADOLESCENTE\.?", "", item["enunciado"])
         item["enunciado"] = ENUNCIADOS.get(f"{pid}:{n}", item["enunciado"])
         for letra, certo in ALTERNATIVAS.get(f"{pid}:{n}", {}).items(): alts[letras.index(letra)] = certo
         item["enunciado"] = TABELA_VAZIA.sub("", item["enunciado"])
@@ -274,6 +310,7 @@ for p in externas:
     if not reg: reg = {**p, "tipo": "externa", "total": 0, "corrigidas": 0, "fonte": lista[0]["fonte"]}; catalogo.append(reg)
     if not sai: catalogo.remove(reg); (SAIDA / (pid + ".json")).unlink(); print("vazia", pid); continue
     if (novo := next((x for x in NOVAS if x["id"] == pid), None)): reg["nome"] = novo["nome"]
+    if any(q.get("gabarito_preliminar") for q in lista): reg["preliminar"] = True
     reg["total"] = reg["corrigidas"] = len(sai); total += len(sai)
     print(pid, len(sai), "figuras", sum("imagem" in q for q in sai))
 for nome, dado in (("catalogo", catalogo), ("temas", temas)):

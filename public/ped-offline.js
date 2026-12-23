@@ -27,7 +27,7 @@ function estrategia(r){
     ["authorization","apikey","range"].some(h=>r.headers.has(h)))return;
   const url=new URL(r.url);
   const nome=url.pathname.slice(new URL(base).pathname.length);
-  if(url.search&&!(nome==="treino.json"&&/^\?v=[0-9a-f]{20}$/.test(url.search)))return;
+  if(url.search&&!((nome==="treino.json"||nome==="provas/indicadores.json")&&/^\?v=[0-9a-f]{20}$/.test(url.search)))return;
   // A navegação nunca é gravada. Na queda da rede, só servir o HTML estático da instalação.
   if(r.mode==="navigate"){
     if(/^(?:index\.html|temas\/|resumos\/(?:[a-z0-9-]+\/)?)?$/.test(nome))return "pagina";
@@ -64,7 +64,10 @@ async function buscar(r,tipo){
   }
   let resposta;
   try{
-    resposta=await fetch(r,tipo==="pagina"?{cache:"no-cache"}:{credentials:"omit",cache:tipo==="arte"?"default":"no-cache"});
+    // Apenas treino e indicadores podem ter consulta, sempre com uma versão validada em estrategia.
+    const versionado=tipo==="leitura"&&new URL(r.url).search;
+    const cache=versionado&&["force-cache","reload"].includes(r.cache)?r.cache:tipo==="arte"?"default":"no-cache";
+    resposta=await fetch(r,tipo==="pagina"?{cache:"no-cache"}:{credentials:"omit",cache});
   }catch(erro){
     const salva=await reserva();
     if(salva)return salva;

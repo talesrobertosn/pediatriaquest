@@ -147,6 +147,7 @@ export function Cartao(props:Props) {
       </label>
       <p role="status">{item.motivo&&motivos[item.motivo]?.[1]}</p>
     </div>}
+    {corrigir && q.prova.preliminar && <p>Esta prova usa o gabarito preliminar da banca. Uma resposta pode ter mudado depois dos recursos.</p>}
     {corrigir && !!q.baseadaEm?.length && <p>Baseada em: {q.baseadaEm.map((chave,i)=>{
       const [id,numero]=chave.split(":");
       const nome=id.replace(/^tep-(\d{4})$/,"TEP $1").replace(/^discursiva-(\d{4})$/,"TEP $1 discursiva");
