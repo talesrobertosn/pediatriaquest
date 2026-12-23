@@ -5,10 +5,10 @@ import {cobranca,desconto,economia,planos,porMes,reais,semMoeda,type Plano} from
  * Os três planos lado a lado, com as linhas alinhadas. O de menor preço por mês é o destaque e,
  * no celular, vem primeiro e inteiro; os outros dois ficam logo abaixo, lado a lado.
  */
-export function CartoesPlanos({local,aberta,aoEscolher}:{local:"topo"|"final";aberta:boolean;aoEscolher?:(p:Plano)=>void}){
+export function CartoesPlanos({aberta,aoEscolher}:{aberta:boolean;aoEscolher?:(p:Plano)=>void}){
   return <ul className="vd-planos" aria-label="Planos de assinatura">
     {planos.map(p=>{
-      const titulo=`vd-plano-${local}-${p.id}`,menos=desconto(p),compra=aberta&&aoEscolher;
+      const titulo=`vd-plano-${p.id}`,menos=desconto(p),compra=aberta&&aoEscolher;
       return <li key={p.id} className="vd-plano" data-plano={p.id} data-destaque={p.destaque||undefined}>
         {p.destaque&&<span className="vd-plano__selo"><Star size={14} aria-hidden="true"/> Melhor preço</span>}
         <h3 id={titulo}>{p.nome} <small>{p.tamanho}</small></h3>

@@ -1,30 +1,41 @@
-import {useEffect,useMemo,useRef,useState,type ReactNode,type RefObject} from "react";
-import {ArrowRight,CalendarDays,Check,CreditCard,Clock3,House,QrCode,ShieldCheck,Smartphone} from "lucide-react";
+import {useEffect,useRef,useState,type ReactNode,type RefObject} from "react";
+import {ArrowDown,ArrowRight,CalendarDays,Check,CreditCard,Clock3,House,QrCode,ShieldCheck,Smartphone} from "lucide-react";
 import {Personagem} from "../componentes/Personagem";
 import {Objeto} from "../componentes/Objeto";
 import {AteAProva,Cena,Estante} from "../inicio/Comuns";
-import {numerosDoAcervo,usarCatalogo} from "../inicio/dados";
-import {usarProximidade} from "../inicio/usarProximidade";
-import {lerDados} from "../treino/historico";
-import {listaProgramas} from "../treino/programasR4";
-import {milQuestoes} from "../totalQuestoes";
-import {areasCobradas,type AreaCobrada} from "../vendas/areas";
+import {usarNome} from "../treino/nome";
+import {listaProgramas,programas,urlR4} from "../treino/programasR4";
+import {maisDeQuestoes} from "../totalQuestoes";
 import {CartoesPlanos} from "../vendas/CartoesPlanos";
+import {Demonstracao} from "../vendas/Demonstracao";
+import {objetivos,type Objetivo} from "../vendas/objetivos";
 import {plano,planos,porMes,reais,vendasAbertas} from "../vendas/planos";
 import "../inicio/inicio.css";
 import "./planos.css";
 
 /*
- * Página de vendas, na ordem da do Orto Questões: topo com os três planos, o tempo de quem estuda,
- * o cronograma, o que mais cai, os resumos, as ferramentas, a garantia, as dúvidas e os planos de novo.
- * Só promete o que o site já faz. Com as vendas fechadas, nenhum botão compra.
+ * Página de vendas, com as partes da do Orto Questões. A pessoa diz a prova, experimenta um comentário e só depois
+ * vê o preço. O nome vem da conta aberta (usarNome) e some ao sair ou trocar de conta: nada dele é guardado aqui.
+ * Só o total geral de questões aparece; nenhuma contagem por área, prova ou tema.
+ * Com as vendas fechadas, nenhum botão compra.
  */
+const artes=import.meta.glob<string>("../arte/objetivos/*.webp",{eager:true,import:"default"});
+const artesR4=import.meta.glob<string>("../arte/r4/*.webp",{eager:true,import:"default"});
+const calmo=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function irPara(id:string){
+  const alvo=document.getElementById(id);
+  alvo?.scrollIntoView({block:"start",behavior:calmo()?"auto":"smooth"});
+  alvo?.focus({preventScroll:true});
+}
+
 export default function Planos(){
-  const topo=useRef<HTMLElement>(null),fim=useRef<HTMLElement>(null);
+  const nome=usarNome();
+  const [objetivo,escolher]=useState<Objetivo|null>(null);
+  const topo=useRef<HTMLElement>(null),oferta=useRef<HTMLElement>(null);
   const [barra,mostrarBarra]=useState(false);
-  // A barra com o preço aparece entre o topo e os planos do fim, para nunca repetir os cartões na tela.
+  // A barra com o preço aparece quando nem o topo nem os planos estão na tela.
   useEffect(()=>{
-    const alvos=[topo.current,fim.current].filter(x=>x!==null);
+    const alvos=[topo.current,oferta.current].filter(x=>x!==null);
     if(typeof IntersectionObserver==="undefined"||alvos.length<2) return;
     const vistos=new Map<Element,boolean>();
     const o=new IntersectionObserver(l=>{
@@ -36,32 +47,27 @@ export default function Planos(){
   },[]);
   const melhor=planos.find(p=>p.destaque)!;
   return <div className="ini vd">
-    <Topo alvo={topo}/>
+    <Topo alvo={topo} nome={nome} objetivo={objetivo} escolher={escolher}/>
+    <Demonstracao nome={nome}/>
     <Tempo/>
     <Cronograma/>
-    <Areas/>
-    <section className="vd-secao" aria-labelledby="vd-resumos">
-      <Cabeca id="vd-resumos" sobre="Biblioteca de resumos" titulo="Leia o tema antes de treinar">Cada resumo segue o que o TEP já cobrou e cita os livros usados.</Cabeca>
-      <Estante/>
-    </section>
     <Ferramentas/>
+    <section className="vd-secao" aria-labelledby="vd-resumos">
+      <Cabeca id="vd-resumos" sobre="Biblioteca de resumos" titulo="Errou o tema? Leia o resumo e volte.">Cada resumo segue o que o TEP já cobrou e cita os livros usados.</Cabeca>
+      <Estante semNumeros/>
+    </section>
+    <Oferta alvo={oferta}/>
     <Garantia/>
     <Duvidas/>
-    <section className="vd-secao vd-final" aria-labelledby="vd-final" ref={fim}>
-      <header className="vd-final__cabeca">
-        <Personagem quem="gigi" movimento="aceno" tamanho={104} quieto/>
-        <div><h2 id="vd-final">Deixe o próximo dia de estudo pronto</h2>
-          <p>Mensal, semestral ou anual: os três liberam os mesmos recursos. Muda só o tempo e o valor por mês.</p></div>
-      </header>
-      <CartoesPlanos local="final" aberta={vendasAbertas}/>
-      <p className="vd-nota">Ainda não é a hora? <a href="#/treinar">Continue treinando</a>.</p>
+    <section className="vd-secao vd-convite" aria-labelledby="vd-convite">
+      <Personagem quem="gigi" movimento="aceno" tamanho={132} quieto/>
+      <div><h2 id="vd-convite">Vamos montar seu primeiro treino{nome&&", "+nome}?</h2>
+        <p>{objetivo?`Já deixamos separado: ${objetivo.nome}.`:"Escolha a prova e comece por poucas questões."} {vendasAbertas?"":"Nada é cobrado hoje."}</p>
+        <a className="botao principal" href={objetivo?.destino??"#/treinar"}>{objetivo?"Abrir meu treino":"Montar meu treino"} <ArrowRight size={18} aria-hidden="true"/></a></div>
     </section>
     <div className="vd-barra" data-visivel={barra}>
-      <p><strong>{reais(porMes(melhor))}</strong> por mês no plano {melhor.nome.toLowerCase()}<span>{vendasAbertas?"Pix ou cartão":"As assinaturas ainda não abriram"}</span></p>
-      <button type="button" className="botao principal" onClick={()=>{
-        const alvo=document.getElementById("planos");
-        alvo?.scrollIntoView({block:"start"});alvo?.focus({preventScroll:true});
-      }}>Ver os 3 planos</button>
+      <p><strong>{reais(porMes(melhor))}</strong> por mês no plano {melhor.nome.toLowerCase()}<span>{reais(melhor.centavos)} por ano<i>. {vendasAbertas?"Pix ou cartão":"As assinaturas ainda não abriram"}</i></span></p>
+      <button type="button" className="botao principal" onClick={()=>irPara("planos")}>Ver os 3 planos</button>
     </div>
   </div>;
 }
@@ -70,36 +76,42 @@ function Cabeca({id,sobre,titulo,children}:{id:string;sobre:string;titulo:ReactN
   return <header className="vd-cabeca"><p className="ini-selo">{sobre}</p><h2 id={id}>{titulo}</h2>{children&&<p>{children}</p>}</header>;
 }
 
-function Topo({alvo}:{alvo:RefObject<HTMLElement>}){
-  const catalogo=usarCatalogo(),n=catalogo?numerosDoAcervo(catalogo):null;
-  const feitas=useMemo(()=>{const h=lerDados().historico;return Array.isArray(h)?new Set(h.map(r=>r.id)).size:0},[]);
+function Topo({alvo,nome,objetivo,escolher}:{alvo:RefObject<HTMLElement>;nome:string;objetivo:Objetivo|null;escolher:(o:Objetivo)=>void}){
   return <section className="vd-topo" ref={alvo} aria-labelledby="vd-titulo">
     <div className="vd-topo__quadro">
       <Cena lugar="varanda"/>
       <span className="vd-topo__turma" aria-hidden="true">{(["pepe","gigi","tata"] as const).map(q=><Personagem key={q} quem={q} movimento="aceno" tamanho={q==="gigi"?210:150} quieto/>)}</span>
       <div className="vd-topo__texto">
         <p className="ini-selo ini-selo--claro">Planos do Ped Questões</p>
-        <h1 id="vd-titulo">{feitas>=10?<>Você já respondeu {feitas.toLocaleString("pt-BR")} questões. <em>Deixe o plano escolher a próxima.</em></>:
-          <>O plantão já ocupa o seu dia. <em>O que estudar, deixe com a gente.</em></>}</h1>
-        <p>Você diz a data da prova e quanto tempo tem. O cronograma monta a lista de cada dia, e você só abre e faz: entre um paciente e outro, no plantão ou à noite em casa.</p>
+        <h1 id="vd-titulo">{nome?<>{nome}, para qual prova <em>você está estudando?</em></>:<>Para qual prova <em>você está estudando?</em></>}</h1>
+        <p>São {maisDeQuestoes}, contando os simulados. Você treina para a sua prova e entende por que errou.</p>
+        <p className="vd-topo__acoes"><button type="button" className="botao principal" onClick={()=>irPara("experimentar")}>Experimentar uma questão <ArrowDown size={17} aria-hidden="true"/></button>
+          <button type="button" className="vd-topo__link" onClick={()=>irPara("planos")}>Ver planos e preços</button></p>
       </div>
     </div>
-    <div className="vd-oferta" id="planos" tabIndex={-1} role="group" aria-label="Escolha do plano">
-      {!vendasAbertas&&<p className="vd-aviso"><CalendarDays size={20} aria-hidden="true"/><span><b>As assinaturas ainda não abriram.</b> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
-      <CartoesPlanos local="topo" aberta={vendasAbertas}/>
-      <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
-        <li><QrCode size={18} aria-hidden="true"/><span><b>Pix</b>, pagamento único pelo período</span></li>
-        <li><CreditCard size={18} aria-hidden="true"/><span><b>Cartão</b>, pelo Mercado Pago</span></li>
-        <li><ShieldCheck size={18} aria-hidden="true"/><span><b>7 dias</b> para desistir e receber de volta</span></li>
-      </ul>
-      <p className="vd-nota">Dúvida sobre os planos? <a href="#/contato">Fale com a gente</a>.</p>
-    </div>
-    <dl className="vd-numeros" aria-busy={!n}>
-      <div><dt>questões, com os simulados</dt><dd>+{milQuestoes} mil</dd></div>
-      <div><dt>provas anteriores</dt><dd>{n?n.cadernos.toLocaleString("pt-BR"):"…"}</dd></div>
-      <div><dt>edições do TEP</dt><dd>{n?n.edicoesTep:"…"}</dd></div>
-      <div><dt>especialidades no R4</dt><dd>{listaProgramas.filter(id=>id!=="geral").length}</dd></div>
-    </dl>
+    <div className="vd-objetivos" role="group" aria-label="Escolha a sua prova">{objetivos.map(o=>
+      <button key={o.id} type="button" aria-pressed={objetivo?.id===o.id} onClick={()=>escolher(o)}>
+        <img src={artes[`../arte/objetivos/${o.id}.webp`]} alt="" width="900" height="600" loading="lazy" decoding="async"/><span>{o.nome}</span></button>)}</div>
+    <div aria-live="polite">{objetivo&&<div className="vd-escolhido" key={objetivo.id}>
+      <div><h2>{objetivo.titulo}</h2><p>{objetivo.texto}</p></div>
+      <a className="botao principal" href={objetivo.destino}>Treinar agora <ArrowRight size={17} aria-hidden="true"/></a>
+      {objetivo.id==="r4"&&<ul className="vd-r4" aria-label="Especialidades do R4">{listaProgramas.filter(id=>id!=="geral").map(id=>
+        <li key={id}><a href={urlR4(id)}><img src={artesR4[`../arte/r4/${id}.webp`]} alt="" width="900" height="600" loading="lazy" decoding="async"/>{programas[id].replace(/ Pediátrica$/,"")}</a></li>)}</ul>}
+    </div>}</div>
+  </section>;
+}
+
+function Oferta({alvo}:{alvo:RefObject<HTMLElement>}){
+  return <section className="vd-secao vd-oferta" id="planos" tabIndex={-1} ref={alvo} aria-labelledby="vd-oferta">
+    <Cabeca id="vd-oferta" sobre="Planos" titulo="Escolha por quanto tempo vai estudar">Os três liberam os mesmos recursos. Muda o tempo e o valor por mês.</Cabeca>
+    {!vendasAbertas&&<p className="vd-aviso"><CalendarDays size={20} aria-hidden="true"/><span><b>As assinaturas ainda não abriram.</b> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
+    <CartoesPlanos aberta={vendasAbertas}/>
+    <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
+      <li><QrCode size={18} aria-hidden="true"/><span><b>Pix</b>, pagamento único pelo período</span></li>
+      <li><CreditCard size={18} aria-hidden="true"/><span><b>Cartão</b>, pelo Mercado Pago</span></li>
+      <li><ShieldCheck size={18} aria-hidden="true"/><span><b>7 dias</b> para desistir e receber de volta</span></li>
+    </ul>
+    <p className="vd-nota">Dúvida sobre os planos? <a href="#/contato">Fale com a gente</a>.</p>
   </section>;
 }
 
@@ -110,7 +122,7 @@ const momentos=[
 ] as const;
 function Tempo(){
   return <section className="vd-secao vd-duas" aria-labelledby="vd-tempo">
-    <Cabeca id="vd-tempo" sobre="Para quem está na escala" titulo={<>Não falta vontade. <em>Falta tempo.</em></>}>Plantão, enfermaria, ambulatório e consultório. Quando sobra meia hora, o pior é gastar dez minutos decidindo o que estudar.</Cabeca>
+    <Cabeca id="vd-tempo" sobre="Para quem está na escala" titulo={<>O plantão já ocupa o seu dia. <em>O que estudar, deixe com a gente.</em></>}>Quando sobra meia hora, o pior é gastar dez minutos decidindo por onde começar.</Cabeca>
     <ul className="vd-momentos">{momentos.map(([Icone,quando,texto])=><li key={quando}><Icone size={22} aria-hidden="true"/><div><h3>{quando}</h3><p>{texto}</p></div></li>)}</ul>
   </section>;
 }
@@ -131,50 +143,22 @@ function Cronograma(){
   </section>;
 }
 
-const pct=(v:number)=>v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
-function Areas(){
-  const {alvo,perto}=usarProximidade();
-  const catalogo=usarCatalogo();
-  const [areas,definir]=useState<AreaCobrada[]|null>(null);
-  const [falhou,falhar]=useState(false);
-  useEffect(()=>{
-    if(!perto||!catalogo) return;
-    const c=new AbortController();
-    fetch(import.meta.env.BASE_URL+"provas/temas.json",{signal:c.signal}).then(r=>{if(!r.ok)throw Error();return r.json()})
-      .then(t=>definir(areasCobradas(catalogo,t)),()=>{if(!c.signal.aborted)falhar(true)});
-    return ()=>c.abort();
-  },[perto,catalogo]);
-  // "Outros temas" reúne o que não cabe nas áreas: fica na conta, mas não é uma área para mostrar.
-  const lista=areas?.filter(a=>a.nome!=="Outros temas").slice(0,6);
-  return <section className="vd-secao vd-duas" ref={alvo} aria-labelledby="vd-areas">
-    <div>
-      <Cabeca id="vd-areas" sobre="Temas que mais caem" titulo={<>Veja o que já caiu. <em>Estude isso primeiro.</em></>}>Contamos as questões objetivas do TEP, uma por uma, por área e por assunto. É uma ordem de estudo pelo que já caiu; não garante a próxima prova.</Cabeca>
-      <a className="botao" href="#/temas">Ver os temas <ArrowRight size={17} aria-hidden="true"/></a>
-    </div>
-    <figure className="vd-ranking" aria-busy={!areas&&!falhou}>
-      <figcaption>Parte de cada área nas objetivas do TEP</figcaption>
-      {falhou?<p className="ini-nota">Não foi possível carregar a contagem agora. <a href="#/temas">Abrir a página de temas</a></p>:
-      <ol>{(lista??Array.from({length:6},()=>null)).map((a,i)=><li key={a?.nome??i}>
-        <span>{a?.nome??"\u00a0"}</span><b>{a?pct(a.pct):"\u00a0"}</b>
-        <i aria-hidden="true"><i style={{width:a&&lista?100*a.pct/lista[0].pct+"%":0}}/></i>
-      </li>)}</ol>}
-    </figure>
-  </section>;
-}
-
 const ferramentas=[
-  ["treinar","Todas as provas em um lugar só","TEP, R4, R1, Revalida e concursos. As objetivas do TEP têm a maior parte dos comentários; os das outras provas ainda estão por vir.","/treinar"],
-  ["revisao","Revisão e caderno de erros","O que você errou volta logo. O que você acertou com certeza volta bem mais tarde.","/revisao"],
-  ["desempenho","Desempenho por tema","Seu acerto em cada área e o que vale treinar a seguir.","/desempenho"],
-  ["livro","Flashcards","Cartões rápidos para memorizar, com a revisão marcada.","/flashcards"],
-  ["plantao","Atlas 3D","Anatomia de um adulto para girar, aproximar e explorar por camadas.","/atlas"],
-  ["vacinas","Vacinas e manual de exantemas","Calendário por idade e fotos de lesões de pele para reconhecer.","/vacinas"]
+  ["revisao","Revisão e caderno de erros","O que você errou volta logo. O que você acertou com certeza volta bem mais tarde.","/revisao",""],
+  ["treinar","Temas que mais caem","Infectologia, respiratório, neonatologia: veja o que o TEP já cobrou e comece por aí. Não garante a próxima prova.","/temas",""],
+  ["desempenho","Desempenho por tema","Seu acerto em cada área e o que vale treinar a seguir.","/desempenho",""],
+  ["livro","Flashcards","Cartões rápidos para memorizar, com a revisão marcada.","/flashcards",""],
+  ["treinar","Simulados","Provas no formato do TEP, com questões escritas pelo Ped Questões e identificadas na tela.","/treinar?prova=objetiva&ped=1",""],
+  ["plantao","Atlas 3D","Anatomia de um adulto para girar, aproximar e explorar por camadas.","/atlas",""],
+  ["vacinas","Vacinas","O calendário vacinal por idade.","/vacinas","Prévia"],
+  ["livro","Manual de exantemas","Monte o quadro da criança e compare as doenças.","/exantemas",""],
+  ["plantao","Calculadoras","Para estudo. Ainda não foram revisadas pela pediatra: não use com paciente.","/calculadoras","Em teste"]
 ] as const;
 function Ferramentas(){
   return <section className="vd-secao" aria-labelledby="vd-ferramentas">
     <Cabeca id="vd-ferramentas" sobre="Tudo o que vem junto" titulo="O mesmo acesso nos três planos">Nenhum recurso fica de fora do mensal.</Cabeca>
-    <ul className="vd-ferramentas">{ferramentas.map(([objeto,titulo,texto,destino])=><li key={titulo}><a href={"#"+destino}>
-      <Objeto id={objeto}/><h3>{titulo}</h3><p>{texto}</p><b>Ver como funciona <ArrowRight size={15} aria-hidden="true"/></b>
+    <ul className="vd-ferramentas">{ferramentas.map(([objeto,titulo,texto,destino,estado])=><li key={titulo}><a href={"#"+destino}>
+      <Objeto id={objeto}/><h3>{titulo}{estado&&<small>{estado}</small>}</h3><p>{texto}</p><b>Abrir <ArrowRight size={15} aria-hidden="true"/></b>
     </a></li>)}</ul>
   </section>;
 }
@@ -195,7 +179,7 @@ function Duvidas(){
     ["Qual plano escolher?",<>Os três liberam os mesmos recursos. O mensal custa {reais(m.centavos)} por mês. O semestral, {reais(s.centavos)} a cada 6 meses, o que dá {reais(porMes(s))} por mês. O anual, {reais(a.centavos)} por ano, o que dá {reais(porMes(a))} por mês. Se você ainda não sabe quanto tempo vai estudar, comece pelo mensal.</>],
     ...(!vendasAbertas?[["Já posso assinar?",<>Ainda não. Esta página mostra os planos e os valores, mas nenhum pagamento é aceito. Enquanto isso, <a href="#/treinar">treine à vontade</a>.</>] as [string,ReactNode]]:[]),
     ["Serve para o TEP e para o R4? E para outras provas?",<>Sim. O acervo tem as provas do Título de Especialista em Pediatria, da residência com pré-requisito em Pediatria (R4), do acesso direto (R1), do Revalida e de concursos para pediatra, cada uma no seu lugar.</>],
-    ["Todas as questões têm comentário?",<>Não. Os comentários começaram pelo TEP e continuam sendo escritos. As outras provas têm a resposta da banca. Quando a banca não divulgou o gabarito, a resposta aparece como provável ou provisória.</>],
+    ["Todas as questões têm comentário?",<>Não. Os comentários começaram pelo TEP e continuam sendo escritos. Eles citam os livros usados, mas ainda não passaram pela revisão da pediatra. As outras provas têm a resposta da banca. Quando a banca não divulgou o gabarito, a resposta aparece como provável ou provisória.</>],
     ["O que são os Ped Questões Simulados?",<>Provas montadas com questões escritas pelo Ped Questões, no formato do TEP. Não são questões oficiais, e isso está indicado na tela.</>],
     ["Posso usar junto com um curso?",<>Pode. O Ped Questões não é um curso: é onde você treina com as provas e organiza o que estudar a cada dia.</>],
     ["Funciona no celular?",<>Sim, no celular, no tablet e no computador, sem instalar nada.</>],
