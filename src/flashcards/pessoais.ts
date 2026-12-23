@@ -17,6 +17,11 @@ function interpretar(bruto:string):Pessoal[] | null {
       && Number.isSafeInteger(c.em) && [c.assunto,c.frente,c.verso].every(t=>typeof t==="string" && t.trim())) ? itens : null;
   } catch { return null; }
 }
+export function exportarPessoais(){
+  const itens=interpretar(ler());
+  if(!itens)throw Error("Não foi possível ler os cartões pessoais.");
+  return itens.map(({id,assunto,frente,verso,em})=>({id,assunto,frente,verso,em}));
+}
 function assinar(cb:()=>void){
   window.addEventListener(evento,cb);
   window.addEventListener("storage",cb);
