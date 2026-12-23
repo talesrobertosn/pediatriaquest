@@ -47,7 +47,7 @@ export function Lista({ids,estudo}:{ids:string[];estudo:Estudo}){
   const faltam=ids.filter(id=>!respostas.has(id));
   if(!ids.length)return null;
   return <details className="lr-links-secao">
-    <summary>Questões desta seção ({ids.length})</summary>
+    <summary>Questões desta seção</summary>
     {ids.map(id=>{
       const t=respostas.get(id);
       const Icone=!t?Circle:t.certa===false?CircleX:CheckCircle2;
