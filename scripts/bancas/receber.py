@@ -1,0 +1,44 @@
+"""Recebe um lote de provas transcritas: confere, copia para a origem e registra o nome.
+Uso: python scripts/bancas/receber.py <pastas com os json...> ../conteudo-ped/provas ../Biblioteca/provas"""
+import json, re, shutil, subprocess, sys
+from pathlib import Path
+*lotes, origem, cadernos = map(Path, sys.argv[1:])
+reg = Path("scripts/bancas/novas.json"); novas = json.loads(reg.read_text(encoding="utf-8")); tem = {n["id"] for n in novas}
+noar = {p["id"] for p in json.loads(subprocess.run(["git", "show", "origin/main:public/provas/catalogo.json"], capture_output=True).stdout)}
+NOMES = json.loads(Path("scripts/bancas/nomes.json").read_text(encoding="utf-8"))
+prontos = []
+# Escaneada, precisa de tratamento à parte; e a mesma prova que chegou com outro nome.
+FORA = {"fuvest-2024-especialidades-pediatricas", "verbena-2024-inhumas-medico-pediatra", "fgv-2022-manaus-pediatra", "fgv-2023-sjc-pediatra", "fgv-2024-caraguatatuba-pediatra"}
+for arq in sorted(a for l in lotes for a in l.glob("*.json")):
+    pid = arq.stem
+    if pid in noar or pid in FORA: continue
+    try: qs = json.loads(arq.read_text(encoding="utf-8"))
+    except ValueError: print("ainda sendo escrita:", pid); continue
+    erros = []
+    if not (cadernos / pid / "original.pdf").exists(): erros.append("sem caderno")
+    if len({q["numero"] for q in qs}) != len(qs): erros.append("número repetido")
+    dom = {}
+    for q in qs: dom[q.get("gabarito")] = dom.get(q.get("gabarito"), 0) + 1
+    if len(qs) >= 20 and max(dom.values()) > .55 * len(qs): erros.append("gabarito concentrado numa letra")
+    if erros: print("RECUSADA", pid, erros, dom); continue
+    q = qs[0]; ano = int(q["ano"])
+    prova = re.sub(r"\s+", " ", str(q.get("prova") or "Pediatria")).replace(str(ano), "").strip(" ,·-")
+    segunda = bool(re.search(r"-II\b", prova)); prova = re.sub(r"-II\b", "", prova)
+    prova = re.sub(r"^(Grupo \d+) (.+)", lambda m: m[1] + ", " + m[2].capitalize(), prova) + (", 2ª edição" if segunda else "")
+    prova = re.sub(r"\s*\((?:MED|N[íi]vel[^)]*)\)", "", prova); prova = re.sub(r"^ES-", "", prova); prova = re.sub(r"^(?:Aluno Oficial.*?|Oficial Médico|Médico)\s+[-–]\s+(?=.)", "", prova, flags=re.I); prova = re.sub(r"^.*Oficiais Médicos - ", "", prova); prova = prova.replace("Médico RQE ", "")
+    if not prova.startswith("Grupo"): prova = prova.capitalize()
+    nome = f"{q['instituicao']} · {prova} {ano}"
+    if (m := re.match(r"revalida-(\d{4})(?:-(\d))?", pid)): nome = f"Revalida · Pediatria {m[1]}" + (f"/{m[2]}" if m[2] else "")
+    if "acesso-direto" in pid and pid.startswith("ses-pe"): nome = f"SES-PE · Acesso direto, pediatria {ano}"
+    if pid.startswith("enamed"): nome = "Enamed · Pediatria" + (", reaplicação" if "reaplicacao" in pid else "") + f" {ano}"
+    if pid.endswith("acesso-direto") and pid.startswith(("ses-go", "ufg", "santa-casa")): nome = f"{q['instituicao']} · Acesso direto, pediatria {ano}"
+    if pid.startswith("enare"): nome = f"Enare · Pediatria {ano}"
+    nome = re.sub(r"· (?:S\d+ )?médico (?=pediatra|neo|neuro|cirurg|intensiv|plant|ambul)", "· ", nome, flags=re.I); nome = re.sub(r"(?<=· )\w", lambda m: m[0].upper(), nome).replace(" - pediatra", " pediatra")
+    nome = re.sub(r"^Osasco ·", "Prefeitura de Osasco ·", nome)
+    if "-ii-" in pid: nome = re.sub(r" (\d{4})$", r", 2ª edição \1", re.sub(r" ii (?=\d{4}$)", " ", nome))
+    nome = NOMES.get(pid, nome)
+    print(pid, "|", nome, "|", len(qs), "sem gabarito", dom.get(None, 0), "preliminar", sum(bool(x.get("gabarito_preliminar")) for x in qs))
+    shutil.copy(arq, origem / arq.name); prontos.append(pid)
+    novas = [n for n in novas if n["id"] != pid]; novas.append({"id": pid, "nome": nome, "ano": ano})
+reg.write_text("[\n" + ",\n".join(json.dumps(n, ensure_ascii=False) for n in novas) + "\n]\n", encoding="utf-8", newline="")
+Path("../.fila/lote.txt").write_text(" ".join(prontos))
