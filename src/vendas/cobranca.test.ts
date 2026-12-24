@@ -1,5 +1,6 @@
 import {readFileSync} from "node:fs";
 import {beforeEach,expect,test,vi} from "vitest";
+import {condicoes} from "./termos";
 import {cpfValido,explicar,FalhaCompra,formatarCpf,lerAssinatura,lerEndereco,lerEstado,lerPix} from "./cobranca";
 
 const pedido="11111111-2222-4333-8444-555555555555";
@@ -43,7 +44,7 @@ test("cada recusa do servidor tem uma explicação própria",()=>{
 test("a compra não guarda, não registra e não põe o CPF no endereço",()=>{
   for(const f of ["cobranca.ts","servico.ts","usarCompra.ts","Checkout.tsx"]) expect(readFileSync("src/vendas/"+f,"utf8"),f).not.toMatch(/localStorage|sessionStorage|console\.|gravar\(|gtag|sendBeacon|history\./);
   const chamadas=[...readFileSync("src/vendas/servico.ts","utf8").matchAll(/chamar\("([^"]+)",(\{[^}]*\})/g)].map(m=>m[1]+m[2]);
-  expect(chamadas).toEqual(['criar-pix{plano,cpf:cpf.replace(/\\D/g,"")}',"criar-pix{pedido_id:pedido}","criar-checkout{plano}"]);
+  expect(chamadas).toEqual(['criar-pix{plano,cpf:cpf.replace(/\\D/g,""),...aceite}',"criar-pix{pedido_id:pedido}","criar-checkout{plano,...aceite}"]);
 });
 
 const invocar=vi.fn(),rpc=vi.fn();let sessao:object|null={};
@@ -55,7 +56,7 @@ test("servidor: envia o contrato, lê o erro e não chama nada sem sessão",asyn
   const {servico}=await import("./servico");
   invocar.mockResolvedValueOnce({data:bruto,error:null});
   await servico.criarPix("anual","529.982.247-25");
-  expect(invocar).toHaveBeenLastCalledWith("criar-pix",{body:{plano:"anual",cpf:"52998224725"}});
+  expect(invocar).toHaveBeenLastCalledWith("criar-pix",{body:{plano:"anual",cpf:"52998224725",aceite_confirmado:true,aceite_termos_versao:condicoes.versao}});
   invocar.mockResolvedValueOnce(recusa(409,{erro:"plano_existente"}));
   await expect(servico.criarCartao("mensal")).rejects.toMatchObject({codigo:"plano_existente"});
   invocar.mockResolvedValueOnce(recusa(401,{message:"jwt"}));
