@@ -38,7 +38,6 @@ export default function ListaAssinantes({lista}:{lista:Assinante[]}){
   return <div className="gx">
     <Placar c={c}/>
     <Vencem c={c} agora={agora}/>
-    <Risco c={c}/>
     <Quadro titulo="Todas as assinaturas" descricao={explica[grupo]} justo acoes={<button type="button" className="pn-botao contorno" disabled={!vistos.length} onClick={()=>baixar("assinantes",[["Nome","E-mail","Plano","Meio","Situação","Valor","Desde","Vale até","Renova sozinha","Motivo"],...vistos.map(a=>[a.nome,a.email,nomesPlanos[a.plano],a.meio&&meios[a.meio],situacoes[a.situacao][0],decimal(a.centavos),data(a.inicio),a.vence&&data(a.vence),a.renova?"Sim":"Não",a.motivo])])}><Download size={16} aria-hidden="true"/>Exportar seleção</button>}>
       <Escolha rotulo="Situação" valor={grupo} mudar={abrir} opcoes={(Object.keys(grupos) as (keyof typeof grupos)[]).map(k=>[k,grupos[k],da[k].length] as const)}/>
       <div className="pn-filtros gx-filtros"><Busca rotulo="Buscar por nome ou e-mail" valor={busca} mudar={buscar}/>
@@ -50,12 +49,13 @@ export default function ListaAssinantes({lista}:{lista:Assinante[]}){
       <Tabela key={grupo+busca+plano+meio+dias+ordem} rotulo="Assinantes" linhas={vistos} chave={a=>a.id} href={a=>linkDaPessoa(a.conta)+"?parte=assinatura"} vazio="Nenhuma assinatura nesta seleção." colunas={[
         {titulo:"Pessoa",celula:a=>{const x=acesso.get(a.conta);return <Quem nome={a.nome} email={a.email} selo={<>{x&&(x.grupo!=="assinante"||grupo!=="vigentes")&&<SeloAcesso a={x}/>}{renovacoes.has(a.id)&&<Selo>Renovação</Selo>}</>}/>}},
         {titulo:"Situação",celula:a=><><SituacaoAssinante a={a}/>{(a.motivo||a.situacao==="cancelada"&&comAcesso(a))&&<small>{a.motivo??"com acesso até vencer"}</small>}</>},
-        {titulo:"Plano",celula:a=><>{nomesPlanos[a.plano]}<small>{a.meio?meios[a.meio]:"Meio não informado"}</small></>},
-        {titulo:"Valor",numero:true,celula:a=>reais(a.centavos)},
+        {titulo:"Plano",celula:a=><><span className="gx-junto">{nomesPlanos[a.plano]}</span><small>{a.meio?meios[a.meio]:"Meio não informado"}</small></>},
+        {titulo:"Valor",numero:true,celula:a=><span className="gx-junto">{reais(a.centavos)}</span>},
         {titulo:"Período pago",celula:a=><Vigencia a={a} agora={agora}/>},
         {titulo:"Desde",numero:true,celula:a=><>{data(a.inicio)}<small>{haQuanto(a.inicio,agora)}</small></>},
         {titulo:"Próxima data",numero:true,celula:a=>a.vence?<>{data(a.vence)}<small>{Date.parse(a.vence)<agora?"terminou":a.renova?"renova sozinha":a.meio==="cartao"?"termina, não renova":"termina, Pix"}</small></>:"Sem data"}]}/>
     </Quadro>
+    <Risco c={c}/>
   </div>;
 }
 function Vigencia({a,agora}:{a:Assinante;agora:number}){

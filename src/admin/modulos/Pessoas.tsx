@@ -2,9 +2,9 @@ import {lazy,Suspense,useEffect,useMemo,useRef,useState} from "react";
 import {Download} from "lucide-react";
 import {lerConsulta} from "../../rota";
 import {numero} from "../indicadores";
-import {baixar,linhasPessoas,ordens,sinal,taxa,type Pessoa} from "../pessoas";
+import {baixar,linhasPessoas,ordens,taxa,type Pessoa} from "../pessoas";
 import {enderecoDe,linkDaPessoa,type Parte} from "../rotas";
-import {escolherPessoas,filtrosPessoas,lerFiltro,precisaDeSinais,serve,type Contexto,type FiltroPessoa} from "../dados/sinais";
+import {escolherPessoas,filtrosPessoas,lerFiltro,precisaDeSinais,serve,ultimoSinal,type Contexto,type FiltroPessoa} from "../dados/sinais";
 import {data,haQuanto} from "../dados/tempo";
 import {usarPresentes} from "../dados/usarFonte";
 import {SeloAcesso,usarAcessos} from "../ui/acesso";
@@ -49,7 +49,7 @@ function Lista({lista}:{lista:Pessoa[]}){
       {titulo:"7 dias",numero:true,celula:p=>numero(p.semana)},
       {titulo:"Questões",numero:true,celula:p=>numero(p.questoes)},
       {titulo:"Acerto",numero:true,celula:p=><>{taxa(p.acertos,p.corrigidas)}{p.corrigidas>0&&<small>{numero(p.acertos)} de {numero(p.corrigidas)}</small>}</>},
-      {titulo:"Último acesso",numero:true,celula:p=>haQuanto(Math.max(sinal(p),Date.parse(sinais.get(p.id)?.visto??"")||0)||null)},
+      {titulo:"Último acesso",numero:true,celula:p=>haQuanto(ultimoSinal(p,c)||null)},
       {titulo:"Cadastro",numero:true,celula:p=>data(p.cadastro)}
     ]}/>
     <p className="pn-folga pn-mudo">Só aparece o estudo que a pessoa sincronizou.</p>

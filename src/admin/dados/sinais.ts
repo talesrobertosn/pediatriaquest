@@ -1,7 +1,7 @@
 import {estudantes} from "./calculos";
 import type {Assinante,AvisoPagamento,Decisao,EmailEnviado,Sinal} from "./fontes";
 import type {Pessoa} from "../pessoas";
-import {sinal as ultimoSinal,ordens,selecionarPessoas} from "../pessoas";
+import {sinal,ordens,selecionarPessoas} from "../pessoas";
 import {nomesPlanos} from "./dinheiro";
 import {data,diaDe,haQuanto} from "./tempo";
 import type {Pagante} from "./carteira";
@@ -75,7 +75,7 @@ export function serve(p:Pessoa,filtro:FiltroPessoa,c:Contexto,agora=Date.now()){
     case "hoje":return p.hoje>0;
     case "ativos":return p.semana>0;
     case "novos":return idade<14;
-    case "parados_novos":return !p.equipe&&idade>=2&&idade<=30&&p.questoes<10&&agora-ultimoSinal(p)>2*DIA;
+    case "parados_novos":return !p.equipe&&idade>=2&&idade<=30&&p.questoes<10&&agora-sinal(p)>2*DIA;
     case "compra":return !!s?.compra&&grupo!=="assinante";
     case "limite":return !!s?.bateu;
     case "assinantes":return grupo==="assinante";
@@ -88,7 +88,12 @@ export function serve(p:Pessoa,filtro:FiltroPessoa,c:Contexto,agora=Date.now()){
     default:return true;
   }
 }
-export const escolherPessoas=(lista:Pessoa[],busca:string,filtro:FiltroPessoa,ordem:string,c:Contexto)=>selecionarPessoas(lista,busca,"Todos",ordem).filter(p=>serve(p,filtro,c));
+export const escolherPessoas=(lista:Pessoa[],busca:string,filtro:FiltroPessoa,ordem:string,c:Contexto)=>{
+  const vistos=selecionarPessoas(lista,busca,"Todos",ordem).filter(p=>serve(p,filtro,c));
+  // A presença é mais nova que o login guardado: a ordem segue o mesmo horário que a tabela mostra.
+  return ordem===ordens[0]?vistos.sort((a,b)=>ultimoSinal(b,c)-ultimoSinal(a,c)):vistos;
+};
+export const ultimoSinal=(p:Pessoa,c:Contexto)=>Math.max(sinal(p),Date.parse(c.sinais.get(p.id)?.visto??"")||0);
 export {ordens};
 
 export type Pendencia={id:string;peso:0|1|2|3;titulo:string;nota:string;conta?:string;parte?:"pagamentos"|"notas"|"usuarios"|"historico"|"assinantes";consulta?:string};
