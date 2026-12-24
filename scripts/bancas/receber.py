@@ -9,7 +9,7 @@ NOMES = json.loads(Path("scripts/bancas/nomes.json").read_text(encoding="utf-8")
 prontos = []
 # Escaneada, precisa de tratamento à parte; e a mesma prova que chegou com outro nome.
 CASAS = [("Secretaria de Saúde de Pernambuco", "SES-PE"), ("Hospital de Clínicas de Porto Alegre", "HCPA"), ("Grupo Hospitalar Conceição", "GHC"), ("UFCSPA / Santa Casa de Porto Alegre", "UFCSPA"), ("Hospital Universitário da Universidade Federal do Maranhão", "UFMA"), ("Universidade Federal de Santa Maria", "UFSM"), ("Universidade Federal do Estado do Rio de Janeiro", "Unirio"), ("Hospital Universitário Oswaldo Cruz — UPE", "HUOC/UPE"), ("CISAM — Universidade de Pernambuco", "CISAM/UPE"), ("Universidade de Pernambuco", "UPE"), ("Santa Luzia dOeste", "Santa Luzia d'Oeste")]
-FORA = {"fuvest-2024-acesso-direto", "fuvest-2024-especialidades-pediatricas", "verbena-2024-inhumas-medico-pediatra", "fgv-2022-manaus-pediatra", "fgv-2023-sjc-pediatra", "fgv-2024-caraguatatuba-pediatra"}
+FORA = {"verbena-2024-inhumas-medico-pediatra", "fgv-2022-manaus-pediatra", "fgv-2023-sjc-pediatra", "fgv-2024-caraguatatuba-pediatra"}
 for arq in sorted(a for l in lotes for a in l.glob("*.json")):
     pid = arq.stem
     if pid in noar or pid in FORA: continue

@@ -102,12 +102,13 @@ export const App = () => {
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       {import.meta.env.VITE_LIMITES_HABILITADOS==="true"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoLimite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","condicoes-assinatura","emails","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
-        {!!rota.length && rotaDePerfil(rota) && <Suspense fallback={null}><CompletarPerfil/></Suspense>}
         <div className="folha" key={chaveDaPagina(rota)}>
           <RecuperarPagina>
             <Suspense fallback={<EsperaDaRota rota={rota}/>}>{pagina(rota)}</Suspense>
           </RecuperarPagina>
         </div>
+        {/* Depois da página: a conta responde mais tarde, e o convite no alto empurrava o que já estava sendo lido. */}
+        {!!rota.length && rotaDePerfil(rota) && <Suspense fallback={null}><CompletarPerfil/></Suspense>}
         {["calculadoras","emergencia"].includes(rota[0]) && <NotaCalculadoras/>}
       </main>
       {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
