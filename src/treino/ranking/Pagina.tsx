@@ -54,7 +54,7 @@ export default function PaginaRanking(){
       <button type="button" className="botao" onClick={recarregar}>Tentar de novo</button></section>:
     <div className="rk-corpo">
       <div className="rk-lista"><Lista r={r} periodo={periodo}/></div>
-      <Voce r={r} periodo={periodo} aoMudar={recarregar}/>
+      <PerfilRanking r={r} periodo={periodo} aoMudar={recarregar}/>
     </div>}
 
     <section className="rk-regras" aria-labelledby="rk-regras-t">
@@ -83,7 +83,7 @@ function Lista({r,periodo}:{r:Ranking;periodo:Periodo}){
   </section>;
 }
 
-function Voce({r,periodo,aoMudar}:{r:Ranking;periodo:Periodo;aoMudar:()=>void}){
+export function PerfilRanking({r,periodo,aoMudar}:{r:Ranking;periodo:Periodo;aoMudar:()=>void}){
   const {voce}=r,total=periodo==="semana"?voce.semana:voce.geral,subir=paraSubir(r);
   const [editando,editar]=useState(false);
   const [nome,escrever]=useState(voce.apelido??"");
@@ -116,7 +116,7 @@ function Voce({r,periodo,aoMudar}:{r:Ranking;periodo:Periodo;aoMudar:()=>void}){
         voce.geral<r.minimo?"Faltam "+questoes(r.minimo-voce.geral)+" para entrar na lista.":r.participantes<r.gente?"Você já está participando.":periodo==="semana"&&!total?"Responda uma questão para entrar na lista da semana.":"Sua posição aparece na próxima atualização."}</p>
       {editando?formulario:<div className="rk-acoes"><a className="botao principal" href="#/treinar">Treinar</a>
         <button type="button" className="rk-leve" onClick={()=>editar(true)}>Trocar apelido</button>
-        <button type="button" className="rk-leve" disabled={salvando} onClick={()=>void enviar(null)}>Sair do ranking</button></div>}
+        <button type="button" className="rk-leve" disabled={salvando} onClick={()=>{if(window.confirm("Sair do ranking? Seu apelido deixa de aparecer e você pode voltar quando quiser."))void enviar(null)}}>Sair do ranking</button></div>}
       {!editando&&erro&&<p className="rk-erro" role="alert">{erro}</p>}
     </>}
   </aside>;

@@ -1,0 +1,6 @@
+.cad-ranking .rk-voce{position:static;background:var(--ped-marca-veu);padding:clamp(12px,3vw,20px)}
+.cad-ranking .rk-voce,.cad-ranking .rk-forma{min-width:0}
+.cad-ranking .rk-forma input{min-width:0}
+.cad-outras{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid var(--ped-traco)}
+.cad-outras a{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+@media(min-width:1061px){.cad .cad-indice{max-height:calc(100dvh - 84px);overflow-y:auto}}
