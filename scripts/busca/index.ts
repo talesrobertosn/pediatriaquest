@@ -1,3 +1,4 @@
+import {temaSalvo} from "../tema.ts";
 import {existsSync,readFileSync} from "node:fs";
 import {ferramentas} from "../../nucleo/registro.ts";
 import {montar,slug,type Resumo} from "../../src/biblioteca/modelo.ts";
@@ -110,7 +111,9 @@ export function paginasDeBusca(base:string):PaginaDeBusca[]{
       publisher:{"@type":"Organization",name:"Ped Questões",url:base,logo:base+"gigi-q-512.png"},audience:{"@type":"EducationalAudience",educationalRole:"student"}},
       {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:passos.map(([item,name],i)=>({"@type":"ListItem",position:i+1,name,item:base+item}))}];
     saida.push({caminho,titulo:completo,descricao:resumo,html:`<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8">
+${temaSalvo}
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapar(completo)}</title>
 <meta name="description" content="${escapar(resumo)}">
 <link rel="canonical" href="${url}">
