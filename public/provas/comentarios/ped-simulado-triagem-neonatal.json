@@ -1,0 +1,526 @@
+{
+ "1": {
+  "conceito": "A menina está ótima, e o aparelho discorda um pouco. Quase todo plantonista já viveu essa cena. O teste foi desenhado para ela, com uma resposta do meio entre \"alta\" e \"ecocardiograma\".\n\n### Três resultados, e não dois\n\nCostuma-se pensar no **teste do coraçãozinho** como aprovado ou reprovado. O protocolo tem três saídas [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240 e 1241]]:\n\n| Resultado | O que o aparelho mostra | O que fazer |\n|---|---|---|\n| Negativo | 95% ou mais nos dois pontos e diferença de até 3 | cuidados habituais |\n| Duvidoso | algum valor entre 90 e 94%, ou diferença de 4 ou mais | repetir em 1 hora |\n| Positivo | 89% ou menos na mão ou no pé | avaliação cardiológica com ecocardiograma |\n\n==Para ser negativo, o teste precisa passar nas duas contas: o valor e a diferença.== Os 93% e os 92% reprovam na primeira, ainda que a diferença seja mínima.\n\n### Por que a mão direita e o pé\n\nO **canal arterial** é o vaso que, no feto, liga a artéria pulmonar à aorta. Ele entra na aorta depois da saída do ramo que irriga o braço direito. A mão direita recebe sangue de antes do canal; o pé, de depois. Comparar os dois revela sangue pouco oxigenado que atravessa o canal.\n\nQuando os dois números estão baixos e parecidos, como aqui, o problema pode ser mistura de sangue dentro do coração, doença do pulmão ou, muitas vezes, só um pé frio e um sensor mal colocado.\n\n### O valor de uma hora\n\nRepetir não é adiar. A segunda e a terceira medidas reduzem bastante os falsos-positivos [[cap. 3, p. 1241]]. Aproveite o intervalo: aqueça a menina, espere que se acalme, confira o sensor e examine pulsos e respiração.\n\nE se continuar igual? Aqui os textos divergem:\n\n- o capítulo de cardiologia do Tratado aceita um **terceiro teste**, uma hora depois, e só então chama de positivo [[cap. 3, p. 1241]];\n- o capítulo de neonatologia, no mesmo livro, segue a regra de 2011: persistindo alterado na segunda medida, ecocardiograma em até 24 horas [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]].\n\nAs duas versões concordam no primeiro passo, que é o que se pergunta.\n\n> **Na prova:** primeira medida entre 90 e 94% se repete em 1 hora. A partir da repetição, leia qual regra a banca adotou.\n\n### Por que esta questão foi criada\n\nO TEP de 2023, questão 23, trouxe um recém-nascido já com duas medidas alteradas e perguntou o passo seguinte. Esta questão volta uma hora no tempo, para a decisão que vem antes, e usa uma diferença pequena para testar se você olha também o valor absoluto.",
+  "correta": "**B: Repetir as duas medidas em uma hora.** As duas saturações estão entre 90 e 94%, a faixa duvidosa [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]]. O teste deve ser refeito uma hora depois, nos mesmos dois lugares. A menina está bem, foi examinada na janela de 24 a 48 horas e nasceu com mais de 35 semanas, então cumpre as condições do protocolo [[cap. 3, p. 1240]]. Ela não recebe alta enquanto a dúvida não se resolver. O ecocardiograma fica para o caso de a alteração persistir.",
+  "incorretas": {
+   "A": "**Ecocardiograma e jejum já.** A preocupação com cardiopatia é boa, e a pressa sai do lugar. O exame imediato cabe quando a saturação é de 89% ou menos [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]], ou quando há sinais clínicos que falam por si. Pular a repetição levaria muitos bebês saudáveis ao ecocardiograma, já que parte das medidas duvidosas se normaliza. O jejum tampouco se justifica em quem mama bem. Com 88% no pé, a resposta mudaria.",
+   "C": "**Cuidados habituais, pois a diferença é de 1 ponto.** Metade da regra foi cumprida. A diferença de até 3 pontos é aceitável, mas só vale junto com saturação de 95% ou mais nos dois pontos [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. Um coração que mistura o sangue antes de distribuí-lo dá valores baixos e iguais na mão e no pé. Quem olha apenas a subtração deixa passar esse grupo. Com 96% e 95%, a conduta seria esta.",
+   "D": "**Repetir em 24 horas.** O intervalo é longo demais. Em cardiopatias que dependem do canal arterial, o fechamento funcional se completa até o terceiro ou quarto dia [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1237]], e o bebê pode piorar de repente nesse período. O protocolo pede 1 hora justamente para decidir no mesmo turno [[cap. 3, p. 1241]]. O número 24 confunde porque aparece em outros pontos da regra, como a idade mínima para fazer o teste."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1237 e 1240 e 1241 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal), triagens neonatais",
+    "pagina": "814 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "\"Teste alterado se repete em uma hora.\" A frase está certa quase sempre, e é por isso que esta questão existe. Há um número em que a repetição deixa de ser cuidado e vira atraso.\n\n### A linha dos 89%\n\n==Saturação de 89% ou menos, em qualquer um dos dois pontos, já é teste positivo na primeira medida== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. Não há segunda chance, porque a chance de ser ruído do aparelho ficou pequena, e a de haver doença grave, grande.\n\nO enunciado retirou os dois culpados habituais: o bebê está aquecido e a onda de pulso é boa.\n\n### O que os olhos perdem\n\nVocê poderia argumentar que o menino não parece azul. O reconhecimento da cianose é fácil com saturação abaixo de 80%. Entre 80 e 90%, é muito difícil [[cap. 3, p. 1238]]. O pé dele, com 85%, está bem nessa zona cega. O oxímetro existe para enxergar aí.\n\n### A diferença também fala\n\nEntre a mão e o pé há 5 pontos. O pé recebe sangue que passou pelo canal arterial, vindo da artéria pulmonar, e por isso satura menos. É o que se espera quando o corpo depende do lado direito para receber sangue, como na coarctação crítica e na **síndrome de hipoplasia do coração esquerdo**.\n\n### O que fazer na prática\n\n1. Reexaminar com calma: perfusão, pulsos nos quatro membros, frequência respiratória, fígado.\n2. Chamar a cardiologia e fazer o ecocardiograma.\n3. Suspender a alta até a definição [[cap. 3, p. 1240]].\n4. Se a hipótese clínica for de cardiopatia dependente do canal, com fluxo pulmonar ou sistêmico em risco, iniciar **prostaglandina E1** sem esperar o exame [[cap. 3, p. 1242]].\n\nO quarto passo surpreende. O livro é claro: ==o tratamento que mantém o canal aberto não pode aguardar o ecocardiograma==, porque a espera pode definir o desfecho. Num hospital sem cardiologista, isso significa tratar e transferir ao mesmo tempo.\n\n> **Na prova:** 90 a 94% se repete. 89% ou menos se investiga.\n\n### Por que esta questão foi criada\n\nNa questão 23 do TEP de 2023, o menor valor era 90%, e a repetição já havia sido feita. Baixar o número poucos pontos muda o caminho inteiro. Esta questão treina a fronteira, que é onde o candidato que decorou \"repetir em 1 hora\" tropeça.",
+  "correta": "**D: Reexaminar agora e pedir avaliação cardiológica com ecocardiograma, sem dar alta.** O pé marca 85%, abaixo da linha de 89%, e isso basta para o teste ser positivo na primeira medida [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. O recém-nascido precisa ser reavaliado de forma minuciosa pelo pediatra e passar por avaliação cardiológica com ecocardiograma antes da alta. Mamar devagar reforça a suspeita. O exame também deve incluir pulsos e perfusão, já que a queda maior no pé aponta para um defeito em que o corpo depende do canal arterial.",
+  "incorretas": {
+   "A": "**Repetir até o terceiro teste.** Essa sequência existe e pertence à faixa **duvidosa**: valores entre 90 e 94%, ou diferença de 4 pontos ou mais [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]]. A mão, com 90%, cairia nela, e isso engana. Vale o pior dos dois números. Repetir duas vezes gastaria duas horas em um bebê cujo canal pode estar se fechando. Se os valores fossem 93% e 90%, esta seria a resposta certa.",
+   "B": "**Alta com consulta em sete dias.** Marcar cardiologia parece responsável, mas troca uma emergência por um agendamento. O canal costuma fechar funcionalmente até o terceiro ou quarto dia [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1237]], antes da consulta. O Tratado proíbe a alta antes da avaliação quando o teste é positivo [[cap. 3, p. 1240]]. O prazo ambulatorial caberia em um sopro discreto, com oximetria e pulsos normais e bebê bem.",
+   "C": "**Oxigênio até chegar a 95%.** Corrigir o número esconde a pergunta. Em doença do pulmão, o oxigênio trata e melhora a saturação. Em cardiopatia com mistura de sangue, pode subir pouco ou subir o bastante para acalmar a equipe, e a causa continua ali. Alcançar 95% com oxigênio não torna o teste negativo, pois os valores do protocolo pressupõem um bebê bem, no alojamento conjunto [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. A alta depois disso seria perigosa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1237 e 1238 e 1240 a 1242 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "O aparelho deu nota boa. A criança, não. Quando um exame e o paciente se contradizem, com quem você fica?\n\n### O que o oxímetro mede e o que não mede\n\nO teste do coraçãozinho procura **hipóxia**, a falta de oxigênio no sangue. Acha muito bem os defeitos em que sangue escuro passa para o corpo. Não foi feito para achar os defeitos em que sangue já oxigenado volta para o pulmão, nem todos os que obstruem a saída da aorta.\n\nA sensibilidade é de 76% e a especificidade, de 99% [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1239]]. Leia o primeiro número de trás para a frente: de cada quatro cardiopatias críticas, cerca de uma escapa.\n\n> **No livro:** \"Vale ressaltar que um teste do coraçãozinho negativo não exclui completamente a presença de cardiopatia congênita.\" [[cap. 3, p. 1240]]\n\n### Os dois sinais que valem por um alarme\n\nDe todos os sinais de cardiopatia grave no bebê aparentemente bem, o Tratado destaca dois [[cap. 3, p. 1239]]:\n\n- saturação abaixo de 95% depois de 24 horas de vida;\n- ==frequência respiratória acima de 70 por minuto.==\n\nBasta um deles, mesmo em bebê com bom aspecto. A menina tem o segundo.\n\n### Por que ela respira tão depressa\n\nDepois do nascimento, a resistência dos vasos do pulmão cai. Se há uma comunicação ampla entre os lados do coração, mais sangue vai para o pulmão, que fica pesado e úmido. O bebê compensa respirando rápido. Mamar exige fôlego, e ele se cansa.\n\nNos defeitos obstrutivos do lado esquerdo, a sequência é outra: baixo débito, palidez, pulsos finos e choque, em geral a partir das primeiras 24 horas até o fim da primeira semana [[cap. 3, p. 1239]].\n\nDoença do pulmão, infecção e distúrbio metabólico também aceleram a respiração. Entram na investigação ao lado do coração, e nenhum deles autoriza a alta.\n\n### Contar direito\n\nConte por um minuto inteiro, com a criança dormindo ou calma. Febre, choro e mamada recente aumentam o número. Três contagens seguidas, em repouso, dão segurança ao achado.\n\n> **Na prova:** \"teste do coraçãozinho normal\" no enunciado é convite para procurar o que o exame não vê.\n\n### Por que esta questão foi criada\n\nO TEP de 2014, questão 29, mostrou uma diferença grande entre mão e pé, e o ecocardiograma decorria do número. Aqui o número está limpo e a indicação vem do exame físico. É a situação em que a triagem pode dar falsa tranquilidade.",
+  "correta": "**A: Pedir avaliação cardiológica com ecocardiograma, apesar do teste negativo.** Frequência acima de 70 por minuto em repouso é um dos dois sinais que mais alertam para cardiopatia grave, mesmo em bebê com boa aparência [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1239]]. O cansaço ao mamar reforça. O Tratado pede avaliação cardiológica mais detalhada quando há sinais clínicos sugestivos, ainda que a oximetria seja negativa [[cap. 3, p. 1240]]. Enquanto o exame é providenciado, investigam-se também causas pulmonares e infecciosas, com a menina em observação.",
+  "incorretas": {
+   "B": "**Teste negativo afasta cardiopatia.** É a frase que o próprio livro desmente [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. Um resultado normal torna a cardiopatia crítica pouco provável no bebê **sem sintomas**, que é a população para a qual o teste foi criado. Esta menina tem sintoma, então deixou de ser caso de triagem e passou a ser caso de diagnóstico. Se respirasse 45 vezes por minuto e mamasse bem, a liberação estaria correta.",
+   "C": "**Repetir a oximetria em uma hora.** A repetição resolve dúvida de número, com valores entre 90 e 94% ou diferença de 4 pontos ou mais [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]]. Aqui não há dúvida: 97% e 96% são normais. Medir de novo daria provavelmente o mesmo resultado e a mesma falsa segurança. O dado que precisa de explicação é a respiração. Se a segunda medida viesse normal, a taquipneia continuaria sem causa.",
+   "D": "**Retorno em uma semana.** Uma semana é o período em que muitas cardiopatias graves se revelam, às vezes já em choque [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1239 e 1240]]. Mandar para casa uma criança que respira 78 vezes por minuto dormindo transfere para a família a vigilância que cabe ao hospital. Retorno precoce é ótimo para bebês sem alterações, como parte do acompanhamento. Não substitui a investigação de um sinal já presente."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1239 a 1241 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Triagem é uma palavra com regras. Ela procura doença em quem parece saudável, na hora em que o exame erra menos. Tire uma dessas condições e o teste perde o sentido.\n\n### Três perguntas antes de ligar o oxímetro\n\n| Pergunta | Resposta que autoriza |\n|---|---|\n| Quantas semanas? | 35 ou mais |\n| Como está? | bem, sem sintomas, no alojamento conjunto |\n| Quantas horas de vida? | de preferência entre 24 e 48 |\n\nFonte: [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]].\n\n==As três precisam ser respondidas com sim.== É comum lembrar da hora e esquecer das outras duas.\n\n### Por que esperar 24 horas\n\nNas primeiras horas, a circulação está mudando do modo fetal para o modo definitivo. A resistência do pulmão ainda é alta, e a saturação oscila em bebês perfeitamente normais.\n\nO Tratado mede o preço da pressa: ==0,5% de falsos-positivos antes de 24 horas, contra 0,05% depois== [[cap. 3, p. 1240]]. Dez vezes mais famílias assustadas e ecocardiogramas à toa.\n\n### Por que não esperar demais\n\nO canal arterial se fecha, do ponto de vista funcional, até o terceiro ou quarto dia [[cap. 3, p. 1237]]. As cardiopatias que dependem dele podem se revelar nesse momento, com a criança já em casa. Cerca de 30% das cardiopatias críticas ainda são diagnosticadas depois da alta [[cap. 3, p. 1235]]. O teste, portanto, precisa caber entre a adaptação e a despedida.\n\n### Quem está fora da triagem não está fora do cuidado\n\nO prematuro da UTI usa oxímetro o tempo todo e tem pulmão imaturo, que confunde a leitura. Ele será avaliado por outros caminhos. O bebê com cianose não precisa de triagem: precisa de diagnóstico, agora. Nele, a saturação é medida como parte do atendimento, e não como um teste de alojamento.\n\n### Um detalhe de técnica\n\nMede-se na **mão direita** e em **um** dos pés, com sensor próprio para recém-nascido, extremidades aquecidas e boa onda. A mão esquerda não serve, porque o sangue dela pode já ter recebido a mistura do canal.\n\n> **Na prova:** leia idade gestacional, estado clínico e horas de vida nessa ordem. O erro costuma estar em uma das duas primeiras.\n\n### Por que esta questão foi criada\n\nO bebê da questão 50 do TEP de 2024 tinha 40 semanas e 40 horas de vida, e a dúvida era interpretar os valores. A indicação passou despercebida, porque estava perfeita. Aqui ela é a pergunta, com quatro crianças que diferem em um item de cada vez.",
+  "correta": "**C: Menino de 36 semanas, 30 horas de vida, bem, no alojamento conjunto.** Ele cumpre as três condições: 35 semanas ou mais, bom estado no alojamento conjunto e idade entre 24 e 48 horas [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. O detalhe que faz hesitar é a prematuridade. Com 36 semanas, ele é um pré-termo tardio, e o protocolo o inclui, porque o corte é 35, e não 37. Se as duas medidas forem de 95% ou mais, com diferença de até 3 pontos, segue os cuidados habituais.",
+  "incorretas": {
+   "A": "**39 semanas, com 10 horas de vida.** A idade gestacional e o estado clínico estão certos. Falta tempo. Antes de 24 horas, a taxa de falso-positivo é dez vezes maior [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]], porque a circulação ainda se adapta. A tentação aparece quando o hospital quer acelerar a alta. O melhor é programar o teste para o dia seguinte. A mesma menina, com 26 horas, seria a indicação perfeita.",
+   "B": "**31 semanas, com pressão positiva na UTI.** As 40 horas de vida estão na janela e atraem quem só decorou o horário. O protocolo vale para 35 semanas ou mais, em bebê clinicamente bem [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. Este tem pulmão imaturo e suporte respiratório, duas razões para saturar mal sem defeito no coração. Se houver sopro, pulsos anormais ou oxigenação que não se explica pelo pulmão, pede-se o ecocardiograma diretamente.",
+   "D": "**Lábios azulados e gemência.** Aqui o tempo e a idade gestacional estão corretos, e o estado clínico não. Cianose visível e desconforto respiratório pedem atendimento imediato: medir a saturação, dar suporte, pensar em pulmão, infecção, coração e hipertensão pulmonar. Tratar isso como triagem, com repetição em 1 hora, seria um atraso. A cianose fica fácil de ver em geral abaixo de 80% [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]], sinal de que o quadro já é grave."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1235, 1237 e 1238 e 1240 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Em vez de decorar uma lista, siga o caminho de uma hemácia. Ela vai ao pulmão, enche-se de oxigênio e volta ao coração. O teste só apita se alguma hemácia **escura** conseguir chegar à mão ou ao pé.\n\n### Para que lado o sangue escapa\n\nQuando há um furo entre os ventrículos, o sangue corre para onde a pressão é menor. Depois do nascimento, esse lado é o direito, o do pulmão. Sangue que já estava vermelho passeia pelo pulmão outra vez. Para o corpo, continua saindo sangue vermelho.\n\n==Desvio da esquerda para a direita não baixa a saturação.== O oxímetro lê 98% e está certo.\n\n### As quatro famílias\n\n| Família | Exemplos | Cianose no início |\n|---|---|---|\n| Fluxo do pulmão depende do canal | atresia pulmonar, estenose pulmonar crítica | marcante |\n| Fluxo do corpo depende do canal | hipoplasia do coração esquerdo, coarctação crítica | discreta |\n| Circulações em paralelo | transposição das grandes artérias | marcante |\n| Desvio da esquerda para a direita | comunicação interventricular, persistência do canal arterial | ausente |\n\nAdaptada da tabela do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]].\n\nAs três primeiras são os alvos do teste. A quarta fica de fora por natureza, e não por falha técnica.\n\n### Quando a comunicação interventricular aparece\n\nA resistência dos vasos do pulmão demora semanas para cair por completo [[cap. 3, p. 1237]]. À medida que cai, o desvio aumenta. Por isso o bebê sai bem da maternidade e, em geral, após a segunda semana, começa a respirar depressa e a se cansar ao mamar [[cap. 3, p. 1239]]. O sopro também pode surgir só nesse período.\n\nIsso tem um recado para a consulta das primeiras semanas: ==coração se examina de novo, mesmo com a caderneta mostrando teste normal.==\n\n### Um aviso sobre a hipoplasia do coração esquerdo\n\nA cianose dela é discreta, e alguns casos escapam da oximetria. O que a denuncia é o choque com pulsos fracos quando o canal se fecha. Entre as quatro opções, porém, é um dos alvos da triagem, e a comunicação interventricular não é.\n\n> **Na prova:** \"o teste detecta comunicação interventricular?\" Não. Nem interatrial, nem persistência do canal.\n\n### Por que esta questão foi criada\n\nO TEP de 2014, questão 29, partiu de um teste alterado e pediu a conduta. Várias bancas perguntam o que vem antes: quais doenças o teste procura. Esta questão inverte a lista e pergunta quem consegue passar por ele, para que o resultado normal seja lido com o tamanho que tem.",
+  "correta": "**A: Comunicação interventricular ampla.** Na comunicação interventricular, o sangue desvia da esquerda para a direita, e a tabela do Tratado marca ausência de cianose [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. O sangue que chega à mão e ao pé é bem oxigenado, então o teste é negativo mesmo com um defeito grande. Os sintomas costumam aparecer depois da segunda semana, com a queda da resistência pulmonar [[cap. 3, p. 1239]]. O diagnóstico depende de sopro, taquipneia, cansaço às mamadas e ganho de peso ruim.",
+  "incorretas": {
+   "B": "**Atresia pulmonar com septo íntegro.** A valva que leva ao pulmão não se abriu. Todo o sangue pulmonar chega pelo canal arterial, e parte do sangue escuro vai direto para o corpo. A cianose é marcante [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]] e piora conforme o canal se fecha [[cap. 3, p. 1238]]. É o tipo de doença que justificou a triagem. Poderia passar em um exame feito muito cedo, com o canal ainda bem aberto, mas aqui já são 36 horas.",
+   "C": "**Transposição das grandes artérias.** A aorta sai do ventrículo direito, e a pulmonar, do esquerdo. O sangue escuro volta para o corpo sem passar pelo pulmão, e a vida depende de pontos de mistura [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]]. A saturação é baixa desde cedo, com cianose marcante [[cap. 3, p. 1240]]. O bebê costuma ter bom peso e pouco esforço para respirar, o que engana o olho, mas não o oxímetro.",
+   "D": "**Hipoplasia do coração esquerdo.** Esta é a dúvida mais honesta da lista, porque a cianose costuma ser discreta [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]] e o quadro principal é de baixo débito. Ainda assim, o corpo recebe pelo canal sangue misturado, e a saturação tende a cair, sobretudo no pé. Pertence ao grupo que o teste busca. Se a comunicação interventricular não estivesse entre as opções, seria a mais provável de escapar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1237 a 1240 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Entre o verde e o vermelho existe o amarelo. Na triagem do hipotireoidismo, muita gente só guarda dois números e fica sem saber o que fazer com os valores do meio.\n\n### O que o TSH do papel conta\n\nO **TSH** é o hormônio com que a hipófise cobra trabalho da tireoide. Se a glândula produz pouco, a cobrança sobe. Medir TSH no papel-filtro é uma maneira simples de encontrar glândulas que não estão dando conta.\n\nA doença importa pelo que causa. O hipotireoidismo congênito é a principal causa evitável de deficiência intelectual, com 1 caso para cada 2 a 4 mil nascidos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]]. E quase não dá sinal nas primeiras semanas.\n\n### Duas réguas no mesmo país\n\n| Leitura | Faixas do PNTN | Faixas mais novas | O que fazer |\n|---|---|---|---|\n| Normal | menor que 10 | menor que 5 | nada |\n| Limítrofe | 10 a 20 | 5 a 10 | nova amostra em papel-filtro |\n| Sugestivo | maior que 20 | maior que 10 | avaliação urgente, com TSH e T4 livre no sangue |\n\nValores em mU/L [[cap. 7, p. 1485]].\n\nPerceba o problema. ==O mesmo 14 é limítrofe em uma régua e sugestivo na outra.== Muitos centros brasileiros já adotam a segunda, para não perder casos leves. Por isso o laudo traz a faixa do serviço, e é ela que se segue. Se o laudo não informar, ligue para o serviço de referência.\n\n### Por que não basta observar\n\nUm exame limítrofe pode ser resto do pico de TSH que ocorre após o parto, uma forma leve ou passageira da doença, ou o começo de uma forma verdadeira. O exame físico não separa esses três. A nova amostra separa.\n\nE ela tem pressa. O tratamento, quando necessário, deve começar de preferência nos primeiros 10 dias [[cap. 7, p. 1486]]. ==Limítrofe não é \"para quando der\": é contato ativo com a família hoje.==\n\n### Se a segunda amostra vier alterada\n\nAí se passa ao sangue da veia. TSH sérico acima de 20 indica levotiroxina, mesmo com T4 livre normal. TSH pouco elevado com T4 livre baixo, também [[cap. 7, p. 1486]].\n\n> **Na prova:** procure no enunciado qual faixa a banca usa. TSH do papel leva a novo papel ou ao sangue da veia, conforme o tamanho.\n\n### Por que esta questão foi criada\n\nO bebê da questão 96 do TEP de 1998 tinha TSH de 28 e precisou de dosagem no sangue. Um valor menor, na faixa intermediária, pede outro caminho, e outras provas da Sociedade Brasileira de Pediatria já exploraram isso. A régua foi escrita no enunciado porque hoje há duas em uso.",
+  "correta": "**C: Convocar para nova amostra de TSH em papel-filtro.** Com a régua informada, 14 mU/L fica entre 10 e 20, faixa limítrofe, e a conduta é convocar para nova amostra de TSH em papel-filtro [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. A coleta foi no 4º dia, então o pico normal do nascimento já deveria ter passado. A convocação precisa ser rápida e ativa. Se a segunda amostra continuar alterada, ou se o serviço usar o corte de 10 para suspeita, o passo seguinte é TSH e T4 livre no sangue venoso.",
+  "incorretas": {
+   "A": "**Normal, porque não há sintomas.** Quase todos os bebês com a doença parecem saudáveis no começo ou têm sinais pouco expressivos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]]. É a razão de existir a triagem. A ausência de sintomas não rebaixa um exame limítrofe. Icterícia prolongada, sonolência e constipação aparecem devagar, quando o cérebro já perdeu tempo. Com TSH de 6 nesta régua, o registro como normal estaria certo.",
+   "B": "**Levotiroxina hoje e exames em 30 dias.** O medo de atrasar é compreensível. Só que iniciar o remédio sem colher sangue apaga a pista: em 30 dias, com tratamento, ninguém saberá se ela tinha a doença. O início antes do resultado se reserva ao TSH de triagem acima de 40, e mesmo assim logo **depois** da coleta [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]. Com 14, há tempo para uma nova amostra.",
+   "D": "**Cintilografia primeiro.** O exame mostra se a glândula existe e onde está, e ajuda a descobrir a causa. A pergunta anterior, porém, ainda não foi respondida: há hipotireoidismo? A investigação da causa pode ser feita na primeira avaliação ou mais tarde, desde que não atrase o tratamento [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]. Fazer imagem em toda criança com TSH limítrofe exporia muitas a um exame sem necessidade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "1484 a 1486 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Três dias não parecem muito. Para um cérebro de 11 dias de vida sem hormônio da tireoide, são. A questão inteira cabe nessa conta.\n\n### O número que muda a ordem\n\nA sequência habitual da medicina é examinar, confirmar e tratar. No hipotireoidismo congênito há um ponto em que ela se inverte em parte:\n\n==TSH acima de 40 mU/L na triagem: colhe-se o sangue e começa-se o tratamento sem esperar o resultado== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]].\n\nE se não houver como colher rapidamente? Trata-se do mesmo jeito [[cap. 7, p. 1486]]. A coleta é importante, mas não é uma porta trancada.\n\n### A lógica do corte\n\nCom TSH tão alto, a chance de ser um falso alarme é pequena. O remédio, na dose certa, é seguro por alguns dias. A demora, não. ==O risco de tratar três dias à toa é muito menor que o de esperar três dias com a doença.==\n\n| TSH do papel, em mU/L | Primeiro passo |\n|---|---|\n| Limítrofe, conforme a régua do serviço | nova amostra em papel-filtro |\n| Sugestivo, até 40 | sangue venoso com urgência, e decidir pelo resultado |\n| Acima de 40 | sangue venoso e levotiroxina no mesmo dia |\n\nFonte: [[cap. 7, p. 1485 e 1486]].\n\n### Como começar\n\n- **Levotiroxina**, 10 a 15 mcg/kg por dia, por boca, uma vez ao dia.\n- Comprimido macerado, dissolvido em água ou leite e oferecido com colher.\n- Sempre no mesmo horário, longe de proteína de soja e fibras.\n- Se houver cardiopatia com risco de insuficiência cardíaca, começar com metade da dose.\n\nEssas orientações estão no Tratado [[cap. 7, p. 1486]]. Um bebê de 3,5 kg receberia entre 35 e 52 mcg, na prática um comprimido inteiro próximo dessa faixa. O TSH e o T4 livre são repetidos em 1 a 2 semanas [[cap. 7, p. 1486]].\n\n### E a causa?\n\nA mais comum é a **disgenesia**: a glândula não se formou, é pequena ou está fora do lugar, em 65% dos casos [[cap. 7, p. 1484]]. Ultrassonografia e cintilografia ajudam a esclarecer, sem segurar a primeira dose.\n\n> **Na prova:** acima de 40, a palavra é \"colher e tratar\". Entre os dois verbos não cabe \"aguardar\".\n\n### Por que esta questão foi criada\n\nEm 1998, na questão 96, o TSH era 28, e a resposta foi dosar de novo, com o comentário da banca de que o tratamento viria depois da coleta. Esta questão eleva o TSH acima de 40, faixa em que a coleta continua vindo primeiro, mas o resultado deixa de ser condição para tratar.",
+  "correta": "**D: Colher sangue para TSH e T4 livre e iniciar levotiroxina logo em seguida.** O TSH de 62 passa do limite de 40 [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]. A unidade colhe sangue, então se colhe agora, para documentar a doença antes do remédio, e a primeira dose vem em seguida. O menino já tem 11 dias, e o Tratado recomenda começar de preferência nos primeiros 10 [[cap. 7, p. 1486]]. O exame físico normal não muda nada, porque os sinais demoram a aparecer. O encaminhamento ao centro de referência segue em paralelo.",
+  "incorretas": {
+   "A": "**Repetir o teste do pezinho.** Nova amostra em papel é a conduta para o valor **limítrofe** [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Com 62, a triagem já cumpriu o papel dela, que era levantar a suspeita. Repeti-la só confirmaria a suspeita com outro exame de triagem e consumiria dias. A opção engana porque é a regra para outros testes do mesmo cartão, como a tripsina da fibrose cística. Com TSH de 12 na régua do PNTN, ela estaria certa.",
+   "B": "**Colher e aguardar o resultado.** É a escolha de quem conhece o caminho e não conhece o atalho. Para TSH de triagem entre 20 e 40, colher com urgência e decidir pelo resultado é correto [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Acima de 40, a espera não acrescenta segurança, já que a probabilidade da doença é muito alta, e custa mais três dias a quem passou do prazo ideal. O laudo servirá para ajustar o tratamento.",
+   "C": "**Encaminhar e deixar os exames para a consulta.** O centro de referência é parte do cuidado, e o encaminhamento deve ser imediato [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. O erro está em condicionar tudo à consulta, que pode demorar. Colher sangue e prescrever levotiroxina estão ao alcance de qualquer pediatra. Se o especialista atendesse no mesmo dia, no mesmo prédio, a diferença seria pequena. O enunciado não oferece essa garantia."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "1484 a 1486 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Um mesmo erro de relógio produz dois defeitos opostos. Se você entender de onde vem cada substância medida, não precisará decorar qual é qual.\n\n### TSH: começa alto e desce\n\nO parto é um susto para o corpo do bebê. A hipófise responde soltando muito **TSH**, o hormônio que estimula a tireoide. Isso é normal e passageiro: em torno de 72 horas, os valores caem abaixo de 10 µUI/mL [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]].\n\nQuem colhe no meio da subida encontra TSH alto em uma tireoide saudável. É um **falso-positivo**: alarme sem doença.\n\n### Fenilalanina: começa baixa e sobe\n\nA **fenilalanina** é um aminoácido que vem do leite. Na fenilcetonúria, falta a enzima que a transforma em tirosina [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 8, p. 397]]. Durante a gestação, a placenta e o fígado da mãe resolvem o problema. Depois do parto, o acúmulo depende do que o bebê come.\n\nQuem colhe antes de o leite chegar encontra um valor ainda baixo em uma criança doente. É um **falso-negativo**: doença sem alarme. O Tratado pede que o bebê tenha recebido leite ou aminoácidos antes da coleta [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]].\n\n| Exame | Se colhido cedo | Consequência |\n|---|---|---|\n| TSH | alto demais | família convocada à toa |\n| Fenilalanina | baixa demais | criança doente liberada |\n\n==O falso-positivo assusta; o falso-negativo machuca.==\n\n### A janela brasileira\n\nO teste é colhido entre o 3º e o 5º dia de vida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 815]], de preferência no 3º [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]], e depois de 48 horas [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Não é preciso jejum. Pelo contrário, o bebê deve estar mamando.\n\nOutros países colhem antes. O Nelson fala em 24 a 48 horas, depois de oferecer proteína, e observa que a fenilalanina pode subir já nas primeiras horas, mesmo sem alimentação [[Nelson, 22ª ed., cap. 105, p. 812]]. Os programas ajustam o corte e o método à idade da coleta. ==Na prova brasileira, vale a janela do 3º ao 5º dia.==\n\n### E quem tem alta com 36 horas?\n\nSai com a coleta agendada, com data, local e responsável por conferir. Alta precoce sem esse plano é a maneira mais comum de um bebê ficar sem o exame.\n\n> **Na prova:** cedo demais, o TSH engana para mais e a fenilalanina engana para menos.\n\n### Por que esta questão foi criada\n\nO TEP de 2003, questão 40, falou de uma alta com 72 horas e perguntou de quem é a responsabilidade pelo teste. O horário estava certo e não foi discutido. Esta questão adianta o relógio e pergunta o que se perde, assunto de outras provas de acesso.",
+  "correta": "**B: Hipotireoidismo aparece onde não existe, e fenilcetonúria deixa de ser detectada.** Antes de 48 horas, o TSH ainda está elevado pela liberação fisiológica do nascimento, o que leva a suspeitar de hipotireoidismo em bebê saudável [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]. Ao mesmo tempo, com pouca ingestão de leite, a fenilalanina pode não ter subido, e a fenilcetonúria passa despercebida [[cap. 13, p. 1302]]. A maternidade deve transferir a coleta para o 3º ao 5º dia, ou agendá-la na unidade básica antes de liberar a família.",
+  "incorretas": {
+   "A": "**Os dois deixam de ser detectados.** A metade da fenilcetonúria está certa. A do hipotireoidismo, não: na coleta precoce, o TSH sobra em vez de faltar. O hipotireoidismo que escapa da triagem é outro, como o de origem central, em que o TSH não sobe, ou o do prematuro, em que sobe tarde [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Quem pensa \"exame precoce é exame insuficiente\" generaliza e marca aqui. Cada substância tem a própria curva.",
+   "C": "**A troca exata das duas.** É a opção de quem lembrou que os erros são opostos e trocou os lados. Refaça o raciocínio pela origem. O TSH vem da hipófise do bebê, que dispara com o parto. A fenilalanina vem do leite, que ainda é pouco. Um já está alto, a outra ainda está baixa. Se a coleta fosse feita em bebê alimentado e com 72 horas, nenhum dos dois erros seria esperado por causa do horário.",
+   "D": "**Os dois aparecem onde não existem.** Vale para o TSH. Para a fenilalanina, o aumento sem doença pode ocorrer por outros motivos, e é por isso que valores intermediários são repetidos [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1303]]. O horário precoce, porém, empurra o resultado para baixo. A opção atrai quem associa qualquer erro de triagem a alarme falso. Aqui um dos erros é silencioso, e só será percebido quando a criança atrasar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 16 (Neonatologia), cap. 13 (Importância da triagem neonatal universal)",
+    "pagina": "1302 e 1303"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4, cap. 8 (Deficiência intelectual)",
+    "pagina": "397 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal), triagens neonatais",
+    "pagina": "815 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "1485 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 105 (Defects in Metabolism of Amino Acids)",
+    "pagina": "812"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "O exame foi feito no dia certo, da maneira certa, e deu normal. Ainda assim, falta algo. A idade certa para um bebê de termo pode ser cedo demais para quem nasceu onze semanas antes.\n\n### Uma hipófise que ainda está aprendendo\n\nO teste depende de uma conversa. A tireoide produz pouco, a hipófise percebe e solta TSH. No prematuro pequeno, esse circuito é imaturo. A glândula pode falhar, e a hipófise demora a reclamar. O TSH, que deveria estar alto, vem normal na primeira semana e só sobe depois.\n\nÉ a **elevação tardia do TSH**. O nome do erro é falso-negativo: a doença está lá, e o exame não vê.\n\n### Quem precisa de segunda amostra\n\nO Tratado lista [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]:\n\n- prematuro, baixo peso ao nascer ou recém-nascido doente: novo teste com 2 a 4 semanas;\n- **síndrome de Down**: segunda amostra no fim do período neonatal;\n- gêmeos, sobretudo do mesmo sexo: segunda amostra com 2 a 4 semanas;\n- exposição a excesso de iodo, em antissépticos ou contraste: repetir até 1 mês depois.\n\n==Em todos esses, o primeiro TSH normal não encerra a triagem.==\n\n### Uma repetição basta?\n\nOs livros não falam a mesma língua. A 4ª edição do Tratado manda, no prematuro, colher até o sétimo dia e repetir com 30 dias [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]. A edição de 2025 diz que uma repetição única ainda perde casos, principalmente abaixo de 33 semanas, e sugere uma série: 1, 2 e 4 semanas, e ao completar a idade corrigida de termo [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Ela mesma reconhece que não há consenso.\n\nPara a menina, com 29 semanas, a ideia da série se aplica bem. Siga o calendário do seu serviço, mas não aceite uma amostra só.\n\n### Outros exames do mesmo cartão também mudam\n\nA 17-hidroxiprogesterona, da hiperplasia adrenal, erra para o lado contrário e costuma vir alta no prematuro saudável [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]]. E a transfusão confunde a pesquisa de hemoglobinas [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]. ==Prematuro é sinônimo de cartão com asterisco.==\n\n> **Na prova:** prematuro com TSH normal pede repetição. Prematuro com 17-hidroxiprogesterona pouco alta pede cautela antes do diagnóstico.\n\n### Por que esta questão foi criada\n\nA questão 40 do TEP de 2003 tratava de um recém-nascido sem intercorrências, em que uma coleta resolve. Metade das dúvidas reais vem da UTI neonatal. Esta questão coloca a mesma obrigação em um bebê para quem uma única amostra não cumpre o objetivo.",
+  "correta": "**A: Colher nova amostra agora, porque o TSH pode subir mais tarde nela.** Ela reúne prematuridade extrema e baixo peso, situações em que a primeira triagem pode ser falso-negativa. O Tratado indica segundo teste com 2 a 4 semanas de vida, e ela está com 3 [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Como nasceu antes de 33 semanas, vale planejar outras amostras, com 4 semanas e na idade corrigida de termo. A ausência de sinais não dispensa a coleta, porque o quadro clínico é tardio e pouco específico.",
+  "incorretas": {
+   "B": "**Triagem encerrada.** Para um bebê de termo, saudável, a frase estaria perfeita: coleta entre o 3º e o 5º dia, resultado normal, fim. O que a derruba é a população. O falso-negativo é conhecido em prematuros, em baixo peso e em doentes [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]], e a menina é os três. Encerrar aqui significa confiar que uma hipófise de 29 semanas responde como a de 39. A alta da UTI é um bom momento para conferir se a repetição foi feita.",
+   "C": "**Colher só se houver sintomas.** Icterícia e constipação são sinais da doença, mas numa prematura de 3 semanas têm dezenas de outras causas, e podem faltar. A observação clínica isolada é limitada para o diagnóstico precoce [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Esperar por eles troca a triagem pelo diagnóstico tardio, que ela existe para evitar. Se esses sinais aparecessem, a conduta seria TSH e T4 livre no sangue da veia, e não novo papel-filtro.",
+   "D": "**Levotiroxina preventiva.** Trata uma doença que não foi demonstrada. A indicação do remédio depende de TSH muito alto na triagem ou de exames séricos alterados [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]. O excesso também tem custo, com taquicardia e risco para um coração pequeno. O peso de 2.500 g não serve de critério para começar nem para parar. Se a segunda amostra viesse com TSH acima de 40, o tratamento começaria junto com a coleta do sangue."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "1485 e 1486 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 16 (Neonatologia), cap. 13 (Importância da triagem neonatal universal)",
+    "pagina": "1302"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 9 (Doenças das suprarrenais)",
+    "pagina": "1505 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "O sangue que corre neste bebê é, em parte, de um adulto desconhecido. A pergunta é quais exames se importam com isso.\n\n### O que veio na bolsa\n\nO concentrado traz hemácias do doador, cheias de **hemoglobina A**. O recém-nascido tem principalmente **hemoglobina F**, a fetal, e um pouco da hemoglobina que terá na vida adulta.\n\nA triagem da doença falciforme separa essas hemoglobinas e as escreve em ordem, da mais abundante para a menos abundante [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]. Um bebê com a doença teria o padrão FS. Depois da transfusão, a hemoglobina A do doador entra na conta, e o laudo pode parecer FAS, que é o do **traço falciforme**, uma condição de portador.\n\n==A transfusão pode fabricar um portador onde há um doente.== O engano custaria caro, porque ele ficaria sem vacinas especiais e sem penicilina.\n\n### Por quanto tempo o erro dura\n\nAs hemácias transfundidas circulam por semanas a meses. Daí o prazo de espera: nova coleta 3 meses após a **última** transfusão, ou no sexto mês de vida, quando o padrão de hemoglobinas costuma estar definido [[cap. 4, p. 725]]. A 4ª edição do Tratado fala em 90 dias [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]. Vale também para transfusão dentro do útero.\n\n### E as outras doenças?\n\nElas não podem esperar três meses. O hipotireoidismo deve ser tratado de preferência nos primeiros 10 dias [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]], e a crise da hiperplasia adrenal aparece por volta da segunda ou terceira semana [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]].\n\n| Parte do teste | Depois de transfusão |\n|---|---|\n| TSH, fenilalanina, tripsina, 17-hidroxiprogesterona | colher no tempo habitual |\n| Hemoglobinas | repetir após cerca de 90 dias |\n\nFonte da regra: [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]].\n\n==Colhe-se agora o que não pode esperar e repete-se depois o que foi contaminado.==\n\n### Na UTI, antecipe\n\nSe houver transfusão programada, combine com a equipe a coleta do cartão antes da bolsa, quando a urgência permitir. Anote sempre no cartão a data da transfusão. Um laboratório que não sabe dela não tem como desconfiar.\n\n> **Na prova:** transfusão atrapalha a hemoglobina, não o calendário inteiro.\n\n### Por que esta questão foi criada\n\nO TEP de 2003, questão 38, perguntou para que serve procurar a anemia falciforme no recém-nascido, e a resposta foi evitar mortes por infecção. O benefício só existe se o exame for confiável. Esta questão mostra a situação que mais o distorce e pergunta como não perder o diagnóstico.",
+  "correta": "**D: Colher hoje e repetir a pesquisa de hemoglobinas cerca de três meses após a transfusão.** A coleta de hoje está na janela do 3º ao 5º dia e serve para as demais doenças, que têm prazo curto [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]. A parte das hemoglobinas está contaminada pelo sangue do doador e precisa ser repetida cerca de 3 meses após a última transfusão, ou aos 6 meses [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]. Registre a transfusão no cartão e deixe a segunda coleta marcada, com a família sabendo o motivo. Sem isso, a repetição costuma ser esquecida.",
+  "incorretas": {
+   "A": "**Adiar tudo por 90 dias.** O prazo é verdadeiro, mas pertence a uma parte do exame. Estendê-lo a todas as doenças deixaria um possível hipotireoidismo três meses sem tratamento, com dano ao desenvolvimento, e uma hiperplasia adrenal sem aviso antes da crise. O Tratado separa as duas coisas e manda colher as demais no tempo recomendado [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]. Adiar só faria sentido para a eletroforese de confirmação.",
+   "B": "**Colher e aceitar tudo.** A primeira metade está certa, e é isso que torna a opção convincente. O problema é a palavra \"todos\". O TSH e a fenilalanina deste bebê dizem respeito a ele. As hemoglobinas dizem respeito a ele **e** ao doador. Um laudo FA pode ser do doador, e um FAS pode esconder doença. Em um recém-nascido nunca transfundido, aceitar todos os resultados seria o correto.",
+   "C": "**Trocar pela eletroforese dos pais.** Conhecer a hemoglobina dos pais ajuda no aconselhamento e pode sugerir o risco. Não substitui o exame da criança: dois portadores podem ter filho doente, portador ou sem o gene. E a troca eliminaria a triagem de todas as outras doenças do cartão, que não têm relação com a hemoglobina. Os exames dos pais entram como complemento quando o resultado do filho deixa dúvida."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4 (Hemoglobinopatias)",
+    "pagina": "725 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 16 (Neonatologia), cap. 13 (Importância da triagem neonatal universal)",
+    "pagina": "1302"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "1486 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 22 (Atenção ao recém-nascido no serviço de emergências pediátricas)",
+    "pagina": "338 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "O bebê mama bem, a família respira aliviada, e o papel diz FS. Entre a boa aparência e o papel, há um prazo correndo.\n\n### Lendo as letras\n\nO laudo escreve as hemoglobinas da mais abundante para a menos abundante. No recém-nascido, a F, fetal, vem sempre primeiro [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]].\n\n| Laudo | Leitura |\n|---|---|\n| FA | sem doença falciforme |\n| FAS | traço falciforme |\n| FS | doença falciforme SS, S com betatalassemia zero, ou S com persistência da hemoglobina fetal |\n| FSC | doença falciforme SC |\n| FSA | S com betatalassemia mais |\n\nFonte: [[cap. 4, p. 726]].\n\n==Procure a letra A e veja a posição dela.== No FAS, a A vem antes da S: portador. No FS, a A não aparece: não há hemoglobina normal de adulto.\n\n### Por que ele está tão bem\n\nA hemoglobina fetal atrapalha o afoiçamento. Nas primeiras semanas ela domina, e nem mesmo a lâmina mostra hemácias em foice [[cap. 4, p. 725]]. À medida que cai, a doença aparece. O baço perde a função aos poucos, até que 94% dos pacientes estejam sem ela aos 5 anos [[cap. 4, p. 724]].\n\nSem baço, bactérias com cápsula circulam à vontade. O pneumococo responde por mais de 70% das infecções [[cap. 4, p. 724]]. A primeira pode ser fatal.\n\n### O que se faz enquanto ele está bem\n\n1. **Serviço de referência** já nas próximas semanas.\n2. **Penicilina** profilática dos 3 meses aos 5 anos [[cap. 4, p. 726]]. Uma opção é a benzatina, 50.000 U/kg por dose, a cada 21 a 28 dias.\n3. **Vacinas** contra pneumococo, Haemophilus, meningococo e influenza, sem atraso.\n4. **Família treinada**: febre é urgência, com avaliação em até 4 horas [[cap. 4, p. 726]]; palidez súbita ou barriga crescendo também.\n5. **Eletroforese** depois dos 6 meses, para confirmar [[cap. 4, p. 725]].\n\n==A confirmação vem aos 6 meses. A proteção, aos 3.== Esperar a primeira para começar a segunda deixa três meses sem cobertura.\n\n### E a família\n\nÉ uma doença herdada dos dois pais. Ofereça a investigação deles e dos irmãos, e conversa sobre futuras gestações. Explique sem culpar ninguém.\n\n> **Na prova:** FAS orienta; FS protege.\n\n### Por que esta questão foi criada\n\nEm 2003, na questão 38, a banca quis saber por que se triam recém-nascidos para anemia falciforme. A resposta falava em reduzir mortes por infecção. Aqui o resultado chega à sua mesa, e a pergunta passa a ser como transformar esse objetivo em conduta.",
+  "correta": "**B: Encaminhar já, planejar penicilina a partir dos 3 meses e confirmar após os 6 meses.** FS sem hemoglobina A, em bebê nunca transfundido, significa doença falciforme até prova em contrário [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]. O cuidado começa com o resultado da triagem: encaminhamento, vacinas, orientação sobre febre e penicilina a partir dos 3 meses [[cap. 4, p. 726]]. A eletroforese depois dos 6 meses confirma o tipo exato [[cap. 4, p. 725]]. A pequena possibilidade de uma forma benigna, com hemoglobina fetal persistente, não justifica deixar o bebê sem proteção.",
+  "incorretas": {
+   "A": "**Esperar os 6 meses.** A eletroforese aos 6 meses é mesmo a confirmação [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]], e a opção se apoia nela. O erro é parar tudo até lá. A penicilina começa aos 3 meses, e a redução de mortes obtida pela triagem depende dessa antecedência [[cap. 4, p. 725 e 726]]. Um bebê sem orientação pode ter a primeira febre aos 4 meses e ser tratado como virose. A espera seria aceitável diante de um padrão FA com dúvida de laboratório.",
+   "C": "**FS é traço falciforme.** A troca entre FS e FAS é a armadilha clássica. O portador tem hemoglobina A, e ela aparece **antes** da S no laudo [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]. Ele leva vida normal e recebe orientação genética. No FS, a A está ausente, e o significado muda por completo. Uma letra separa as duas conversas. Se o laudo fosse FAS, tranquilizar e oferecer aconselhamento à família seria o caminho.",
+   "D": "**Transfusões mensais.** O programa de transfusão regular existe para situações escolhidas, como prevenção de acidente vascular cerebral em quem tem risco aumentado. Não é rotina para lactente assintomático. Traria sobrecarga de ferro, anticorpos e a contaminação da própria eletroforese que falta fazer [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]. A opção soa forte porque promete agir cedo, e agir cedo é certo. A ação precoce correta é a prevenção de infecções."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4 (Hemoglobinopatias)",
+    "pagina": "724 a 726 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Uma família ligou aflita: \"deu fibrose cística no pezinho\". Não deu. Deu um pedido de segunda opinião, e com prazo.\n\n### O que a tripsina está contando\n\nO pâncreas fabrica o **tripsinogênio** e o envia ao intestino. Na **fibrose cística**, a secreção é grossa e entope os ductos. Sem saída, a substância volta para o sangue e a dosagem sobe [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. Os laudos chamam o exame de tripsina imunorreativa ou pela sigla IRT, e o Tratado usa também TIR. É o mesmo exame.\n\nPortanto, ela mostra **sofrimento do pâncreas**, e não a doença em si. Outros motivos podem elevá-la por alguns dias.\n\n### Por que repetir separa os dois grupos\n\nEm bebês sem a doença, a segunda dosagem costuma vir normal. Em quem tem, continua alta [[Nelson, 22ª ed., cap. 454, p. 2668]]. O segundo exame funciona como peneira mais fina.\n\nMesmo com as duas alteradas, o diagnóstico ainda não está feito. Nos programas de duas dosagens que o Nelson descreve, só cerca de 20% dos bebês com triagem positiva confirmam a doença no suor [[cap. 454, p. 2668]]. ==Triagem positiva é suspeita. Quem diagnostica é o teste do suor.==\n\n### O prazo de validade\n\n| Momento | Exame | Se alterado |\n|---|---|---|\n| 3º ao 5º dia | 1ª tripsina, corte em geral de 70 ng/mL | 2ª tripsina |\n| até 30 dias de vida | 2ª tripsina | teste do suor |\n| qualquer idade, com suspeita clínica | teste do suor | confirmar em outro dia |\n\nFontes: [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]] [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1303]].\n\nA tripsina só é interpretada dessa forma entre 3 e 30 dias de vida [[cap. 13, p. 1303]]. O pâncreas doente vai perdendo tecido, e o valor cai com o tempo. ==Colhida tarde, uma tripsina normal pode enganar.== A 4ª edição do Tratado marca a repetição para a 3ª ou 4ª semana; a atual diz até 30 dias [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]].\n\n### O que contar à família\n\nDiga três coisas: o exame levanta uma suspeita, a maioria dos bebês convocados não tem a doença, e a segunda coleta tem data-limite. Marque o dia antes de encerrar a conversa.\n\n> **Na prova:** uma tripsina alta leva a outra tripsina, até 30 dias. Duas altas levam ao suor.\n\n### Por que esta questão foi criada\n\nO TEP de 2017, questão 35, deu a tripsina aumentada em um bebê de 20 dias e pediu o achado físico que combinaria com ela. A conduta ficou de fora. Aqui a menina não tem achado nenhum, como a maioria, e a decisão precisa ser tomada só com o número e o calendário.",
+  "correta": "**C: Colher nova dosagem de tripsina antes de completar 30 dias de vida.** A primeira dosagem passou do corte e a menina tem 12 dias, dentro do prazo para a segunda, que deve ser feita até os 30 dias [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. Se vier normal, a triagem se encerra e o acompanhamento segue como o de qualquer criança. Se continuar alta, ela vai para o teste do suor. O bom estado não muda a regra, porque o objetivo é chegar antes da desnutrição e das infecções respiratórias.",
+  "incorretas": {
+   "A": "**Diagnóstico e enzimas.** Transforma uma suspeita em doença. A confirmação exige cloreto no suor de 60 mEq/L ou mais, em dois testes, ou duas variantes causadoras no gene CFTR [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. As enzimas pancreáticas servem para quem tem insuficiência do pâncreas, com fezes gordurosas e ganho de peso ruim, e a menina cresce bem. O tratamento começaria já se houvesse a confirmação e sinais de má digestão.",
+   "B": "**Arquivar, porque ela ganha peso.** Muitos bebês com fibrose cística ganham peso nas primeiras semanas, sobretudo quando o pâncreas ainda funciona em parte. A triagem foi pensada para eles: diagnosticados cedo, crescem melhor [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 897]]. Arquivar por boa aparência desperdiça o exame. O raciocínio seria válido depois de uma segunda dosagem normal, sem sintomas.",
+   "D": "**Repetir aos 3 meses.** Inverte a verdade: com o tempo, o exame fica menos confiável, e não mais. A interpretação vale até 30 dias de vida [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1303]]. Aos 3 meses, um valor normal não afastaria nada, e a família teria esperado em vão. Se ela só reaparecesse nessa idade, com a segunda coleta perdida, o caminho seria o teste do suor."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "896 e 897 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2668"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 16 (Neonatologia), cap. 13 (Importância da triagem neonatal universal)",
+    "pagina": "1303"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "Leia a história sem olhar a caderneta: pulmão, intestino, nutrição e um reto que se exteriorizou. Que doença reúne tudo isso? Agora abra a caderneta e veja o \"normal\" do teste do pezinho. Ele muda sua resposta? Não deveria.\n\n### O que faz a triagem falhar\n\nA **fibrose cística** é uma doença do canal que leva cloro através das células. As secreções ficam espessas no pulmão, no pâncreas, no intestino e no fígado.\n\nA triagem mede a tripsina, que sobe quando os ductos do pâncreas entopem. Ela depende de o pâncreas já estar sofrendo ao nascer. ==Se ele ainda funciona bem na primeira semana, o teste pode vir negativo== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. O Tratado calcula de 3 a 5% de falsos-negativos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 6, p. 946]].\n\nEm um programa que tria todos os nascidos, é um número pequeno de crianças. Para cada uma delas, é um atraso grande.\n\n### O diagnóstico que vem do suor\n\nO canal defeituoso também está na glândula do suor, que deixa de reabsorver o sal. O cloreto se acumula.\n\n| Cloreto no suor | Leitura |\n|---|---|\n| 60 mEq/L ou mais | confirma, com um segundo teste em outro dia |\n| 30 a 59 mEq/L | duvidoso, repetir e acompanhar |\n| abaixo de 30 mEq/L | doença improvável |\n| acima de 160 mEq/L | erro de coleta ou de dosagem |\n\nOs cortes estão em [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]; a leitura abaixo de 30 é a consequência das faixas do livro.\n\nSe o suor ficar no meio, a análise do gene **CFTR** ajuda: duas variantes causadoras fecham o diagnóstico [[cap. 1, p. 896]].\n\n### O prolapso retal tem peso próprio\n\nAté 20% dos pacientes entre 6 e 36 meses com pâncreas insuficiente têm prolapso, por fezes volumosas, desnutrição e tosse [[cap. 1, p. 895]]. O Tratado recomenda ==teste do suor em todo lactente que apresente prolapso retal== [[cap. 1, p. 895]]. Este menino teria indicação mesmo sem as pneumonias.\n\n### Generalize a lição\n\nTriagem negativa diminui a probabilidade de uma doença. Sintomas aumentam. Quando os dois brigam, investigue com o exame de diagnóstico, e não com a triagem de novo.\n\n> **Na prova:** \"teste do pezinho normal\" em lactente com pneumonias e esteatorreia está ali para fazer você desistir.\n\n### Por que esta questão foi criada\n\nO TEP de 2017, na questão 35, partiu de uma tripsina alterada. O caminho contrário é mais perigoso, porque não há laudo cobrando atitude. Esta questão apresenta a doença com triagem normal e verifica se o quadro clínico fala mais alto.",
+  "correta": "**B: Dosagem de cloreto no suor.** Desnutrição, esteatorreia, pneumonias repetidas e prolapso formam um quadro muito sugestivo de fibrose cística. A dosagem quantitativa de cloreto no suor é o procedimento de escolha para o diagnóstico [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]] e está indicada em todo lactente com prolapso retal [[cap. 1, p. 895]]. A triagem normal não a dispensa, já que há de 3 a 5% de falsos-negativos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 6, p. 946]]. Um valor de 60 mEq/L ou mais precisa ser confirmado com segundo teste.",
+  "incorretas": {
+   "A": "**Nova tripsina em papel-filtro.** O exame perdeu a hora. Ele é interpretado entre 3 e 30 dias de vida [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1303]], e aos 9 meses um pâncreas muito lesado pode já não elevá-la. Repetir a triagem em quem tem sintomas é usar a ferramenta errada: a pergunta deixou de ser \"há suspeita?\" e passou a ser \"há doença?\". Com 20 dias de vida e primeira tripsina alterada, a segunda dosagem seria a conduta.",
+   "C": "**Parasitas, e encerrar se negativo.** Parasitose intestinal causa diarreia e pode acompanhar prolapso, sobretudo em crianças maiores e desnutridas. Pedir o exame junto não é erro. O erro é usá-lo como ponto final, porque três pneumonias em um lactente não se explicam por parasitas intestinais. A opção seria razoável em um pré-escolar com prolapso isolado, boa nutrição e pulmão saudável, ao lado do teste do suor.",
+   "D": "**O teste do pezinho afasta.** É o pensamento que atrasa o diagnóstico. A triagem olha o pâncreas na primeira semana, de modo indireto [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. Não examina o gene nem o suor. Um resultado normal tranquiliza quem está bem, e o Tratado recomenda o teste do suor mesmo em crianças triadas quando a clínica sugere [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 6, p. 946]]. Se o menino crescesse bem e tivesse apenas resfriados, aí sim não haveria motivo para investigar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "895 e 896 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 6 (Bronquiectasias)",
+    "pagina": "946 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 16 (Neonatologia), cap. 13 (Importância da triagem neonatal universal)",
+    "pagina": "1303"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "O telefonema da triagem chegou junto com o paciente. Nem sempre é assim: às vezes o bebê chega primeiro. Nos dois casos, o relógio é o da segunda semana.\n\n### O que está faltando neste corpo\n\nNa **hiperplasia adrenal congênita**, quase sempre falta a enzima 21-hidroxilase. A suprarrenal não consegue terminar dois hormônios:\n\n- **cortisol**, que mantém a pressão e a glicose sob estresse;\n- **aldosterona**, que segura sódio e joga potássio fora.\n\nO que ficou parado antes do bloqueio se acumula. Esse material é a **17-hidroxiprogesterona**, a substância medida no cartão [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]]. Parte dela vira andrógeno.\n\n==Sódio baixo com potássio alto, em bebê que vomita, é suprarrenal até prova em contrário.==\n\n### Por que o menino é quem mais precisa da triagem\n\nA menina com a doença costuma nascer com clitóris aumentado ou genitália de aparência atípica, e alguém investiga. O menino tem genitália masculina normal [[cap. 9, p. 1503]]. Sai da maternidade sem suspeita e volta em choque, por volta da segunda ou terceira semana [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]]. A forma perdedora de sal é a mais comum, com cerca de 75% dos pacientes [[cap. 22, p. 338]].\n\n### Vômitos no recém-nascido: duas doenças parecidas\n\n| | Hiperplasia adrenal | Estenose do piloro |\n|---|---|---|\n| Potássio | alto | normal ou baixo |\n| Sangue | ácido | alcalino |\n| Conduta | hidrocortisona e volume | corrigir e operar |\n\nA coluna da esquerda vem de [[cap. 22, p. 338]]. A da direita é o padrão clássico da perda de ácido pelo vômito.\n\n### A ordem na emergência\n\n1. Colher sangue: 17-hidroxiprogesterona, cortisol, androstenediona, testosterona, sódio, potássio e glicose.\n2. Soro fisiológico, 20 mL/kg, em bolus.\n3. **Hidrocortisona** venosa. O capítulo de emergências cita 50 a 100 mg/m² por dia [[cap. 22, p. 338]]; o de suprarrenais, ataque de 100 mg/m² e depois manutenção [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]].\n4. Eletrocardiograma e tratamento do potássio alto, se houver alteração.\n\n==Colhe-se antes, mas não se espera o resultado.== Depois da fase aguda entram a fludrocortisona e o sal [[cap. 9, p. 1505]].\n\n> **Na prova:** menino, segunda semana, vômitos, sódio baixo, potássio alto. O remédio que salva é a hidrocortisona.\n\n### Por que esta questão foi criada\n\nO TEP de 2006, questão 24, mostrou genitália atípica com 17-hidroxiprogesterona elevada e perguntou a complicação esperada, a desidratação. Aqui a complicação já chegou, e a genitália não ajuda. Fica a pergunta da conduta.",
+  "correta": "**D: Colher sangue para os hormônios, repor volume com soro fisiológico e dar hidrocortisona na veia.** O conjunto fecha crise adrenal por perda de sal: idade de 13 dias, vômitos, hipotensão, sódio baixo, potássio alto e triagem muito alterada [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]]. A amostra de sangue é colhida na punção do acesso, para documentar o diagnóstico, e o tratamento começa em seguida, com volume e hidrocortisona. O resultado dos hormônios demora, e o choque por falta de cortisol não responde só ao soro. A internação deve ser em terapia intensiva.",
+  "incorretas": {
+   "A": "**Repetir em papel-filtro.** Nova amostra em papel serve ao bebê **assintomático** com valor pouco acima do corte para o peso [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]], situação comum em prematuros. Este tem valor muito elevado e está em choque. O próprio quadro do Tratado manda avaliação médica imediata quando o valor passa do dobro do limite [[cap. 9, p. 1505]]. Esperar outro cartão poderia custar a vida. A confirmação se faz no sangue da veia, junto com o tratamento.",
+   "B": "**Ultrassonografia de piloro.** A idade e os vômitos lembram estenose hipertrófica do piloro, um diferencial legítimo. O laboratório desfaz a dúvida: quem vomita ácido do estômago perde cloro e tende a potássio baixo, não a 7,4. Operar um bebê sem cortisol seria desastroso. Se ele tivesse vômitos em jato depois das mamadas, fome logo em seguida e alcalose, a ultrassonografia seria o exame certo.",
+   "C": "**Restringir líquidos e dar furosemida.** O potássio alto assusta, e a furosemida o elimina pela urina. Mas também leva sódio e água, que já faltam. Num bebê desidratado e hipotenso, a manobra aprofunda o choque. O potássio aqui sobe porque falta aldosterona, e cai com volume e corticoide, com medidas próprias se houver alteração no coração. Restrição e diurético caberiam em um bebê com excesso de líquido e rins doentes."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 9 (Doenças das suprarrenais)",
+    "pagina": "1503 e 1505 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 22 (Atenção ao recém-nascido no serviço de emergências pediátricas)",
+    "pagina": "338 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "Existe uma cena que se repete nas maternidades: a mãe ouve \"falhou na orelhinha\" e passa a noite batendo palmas perto do berço. O que você diz a ela pela manhã depende de entender o que falhou.\n\n### O eco da cóclea\n\nA orelha interna saudável recebe um som e devolve outro, muito fraco. O **teste da orelhinha** coloca uma sonda no canal do ouvido, emite estalos e procura esse eco. São as **emissões otoacústicas**.\n\nPara o eco aparecer, o som precisa entrar **e** sair. Líquido do parto, vérnix ou uma sonda mal ajustada bloqueiam o caminho, com a cóclea perfeita. O Tratado lembra que o líquido retido pode causar perda passageira [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 814]].\n\n==Falhar no teste quer dizer \"não consegui ouvir a resposta\", e não \"ela é surda\".==\n\n### Dar tempo, com data marcada\n\nO protocolo para quem não tem fator de risco [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]:\n\n1. emissões otoacústicas antes da alta;\n2. se falhar, reteste **15 dias após a alta**;\n3. se falhar de novo, diagnóstico médico e audiológico completo [[cap. 2, p. 815]].\n\nO intervalo dá tempo para o líquido sair. E ainda sobra folga para a meta que importa: diagnóstico até o 3º mês e aparelho, se necessário, até o 6º [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 816]].\n\n### Por que uma orelha só já conta\n\nPerda de um lado atrapalha localizar o som e entender a fala em lugar barulhento. Também pode ser o primeiro sinal de uma causa que atinge os dois lados. Aprovação exige resposta nas duas orelhas.\n\n### O tamanho do problema\n\nA perda auditiva ocorre em 2 a 3 de cada mil nascidos [[cap. 2, p. 811]]. É mais frequente do que qualquer doença do teste do pezinho listada na mesma tabela do livro. Sem triagem, o diagnóstico costuma vir aos 2 ou 3 anos, quando boa parte da linguagem já deveria existir.\n\n> **Na prova:** primeira falha sem risco, repetir. Segunda falha, investigar.\n\n### Por que esta questão foi criada\n\nO TEP de 2013, questão 47, perguntou em quem fazer o exame, e a resposta foi em todos os recém-nascidos, entre 24 e 48 horas. Esta questão continua a história no ponto em que o resultado sai alterado, que é quando a família procura você.",
+  "correta": "**C: Refazer o teste cerca de 15 dias depois da alta.** Sem fatores de risco, a primeira falha leva a um reteste cerca de 15 dias depois da alta [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]. O intervalo permite que o líquido e o vérnix saiam do canal. Agende antes de liberar a menina e teste as duas orelhas de novo. Explique que uma falha inicial não é diagnóstico de surdez, sem prometer resultado. Se falhar outra vez, ela segue para o otorrinolaringologista e o fonoaudiólogo.",
+  "incorretas": {
+   "A": "**Aparelho auditivo já.** Salta três etapas. Antes de um aparelho, é preciso reteste, exame diagnóstico que meça o grau da perda e avaliação médica [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 815]]. A pressa tem boa origem, porque a adaptação precoce muda a linguagem, mas a meta é até o 6º mês [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 816]]. Com perda confirmada aos 2 meses, o encaminhamento para aparelho seria imediato e correto. Com 30 horas de vida, há só uma suspeita.",
+   "B": "**Aprovada, porque uma orelha passou.** A orelha direita não responde pela esquerda. Perda unilateral existe e traz prejuízo para a escuta em ruído. A falta de fatores de risco também não a protege: a causa hereditária mais comum da surdez congênita é recessiva [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 812]], e os pais costumam ouvir bem. Se as duas orelhas tivessem passado, sem risco, a triagem estaria concluída, mantendo a vigilância da linguagem.",
+   "D": "**Aguardar os 6 meses.** Nessa idade, a menina já deveria estar com o tratamento em andamento, caso tivesse perda [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 816]]. Reagir a palmas e chocalhos também engana, porque ela pode perceber vibração, movimento ou sons graves. A observação do comportamento auditivo é útil em toda consulta, como complemento. Não resolve um exame alterado, que tem etapa seguinte definida."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 2 (Impacto da perda auditiva na infância: quando e como avaliar)",
+    "pagina": "811 e 812, 814 e 816 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal), triagens neonatais",
+    "pagina": "814 e 815 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Ouvir exige duas peças em bom estado: um microfone e um cabo. O teste mais usado nas maternidades confere só o microfone.\n\n### Até onde cada exame enxerga\n\nA **cóclea** é o microfone, que transforma vibração em sinal elétrico. O **nervo auditivo** e o tronco encefálico são o cabo que leva o sinal ao cérebro.\n\n| Exame | O que avalia |\n|---|---|\n| Emissões otoacústicas | cóclea |\n| Potencial evocado auditivo de tronco encefálico | cóclea, nervo e tronco encefálico |\n\nNos laudos, ele aparece como **PEATE** ou pela sigla inglesa BERA. A versão automática dá a resposta \"passa\" ou \"falha\", é rápida e não dói. Pode ser feita com o bebê dormindo no colo [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 812]].\n\n### A doença que passa no exame errado\n\nNo **espectro da neuropatia auditiva**, a cóclea pode responder, e o sinal se perde no caminho. As emissões vêm normais e a criança não entende a fala.\n\nO que favorece essa doença? Falta de oxigênio, prematuridade, remédios tóxicos para o ouvido e bilirrubina em nível de exsanguineotransfusão [[cap. 2, p. 812]]. É quase um resumo da internação em UTI neonatal. ==Por isso, quem passou pela UTI precisa de um exame que teste o cabo.==\n\n### Quem tem fator de risco\n\n- história familiar de surdez na infância;\n- infecção congênita;\n- malformações da cabeça e síndromes com perda auditiva;\n- UTI neonatal;\n- aminoglicosídeo por mais de 5 dias, asfixia, exsanguineotransfusão.\n\nAs listas estão em [[cap. 2, p. 811 e 812 e 815]]. O tempo de UTI varia dentro do próprio Tratado: um quadro fala em 2 dias ou mais [[cap. 2, p. 812]], e outros trechos, em mais de 5 [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]. Com 24 dias, ele cumpre os dois.\n\n### Passar não encerra\n\nCriança com risco segue em acompanhamento. Para UTI prolongada e aminoglicosídeo, o livro indica avaliação auditiva até os 9 meses, mesmo que ela tenha passado [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 814 e 815]]. ==O risco continua no prontuário depois do \"passou\".==\n\n> **Na prova:** sem risco, emissões otoacústicas. Com risco, potencial evocado automático.\n\n### Por que esta questão foi criada\n\nNa questão 47 do TEP de 2013, três alternativas citavam grupos de risco, e a resposta era que todos devem ser triados. Ficou no ar o que muda para esses grupos. Muda o exame. É isso que se cobra aqui, com um bebê que soma três fatores.",
+  "correta": "**A: Potencial evocado auditivo de tronco encefálico, no modo automático.** Prematuro, mais de 5 dias de UTI e mais de 5 dias de gentamicina: o Tratado indica o PEATE automático para quem tem fatores de risco, com destaque para a UTI [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]. O exame avalia também o nervo auditivo, onde a neuropatia se esconde. O melhor momento é perto da alta, com ele estável e dormindo. Se falhar, repete-se e investiga-se. Se passar, mantém-se a avaliação programada até os 9 meses.",
+  "incorretas": {
+   "B": "**Emissões otoacústicas isoladas.** É a escolha certa para o bebê **sem** risco [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]], e a mais disponível, o que a torna tentadora. Neste menino, um \"passou\" poderia ser falso: a cóclea responde e o nervo falha. Algumas maternidades fazem os dois exames, e o conjunto dá mais informação. O erro é parar nas emissões. Se ele tivesse nascido a termo, sem internação, a opção estaria correta.",
+   "C": "**Audiometria tonal com fones, com 1 ano.** Aos 12 meses, ninguém usa fones e levanta a mão ao ouvir um apito. Essa audiometria depende da colaboração da criança e é o exame recomendado para triagem a partir dos 4 anos [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 814]]. Além de inviável, o prazo é tardio: uma perda deveria estar diagnosticada até o 3º mês [[cap. 2, p. 816]]. O método serviria para um pré-escolar com queixa na escola.",
+   "D": "**Tomografia dos ossos temporais.** A imagem mostra a forma do ouvido, e não se ele funciona. Uma cóclea lesada por gentamicina tem aparência normal. O exame ainda usa radiação e pode exigir sedação. Tem lugar depois do diagnóstico de surdez, na busca da causa ou no preparo para implante coclear. Usá-lo como triagem deixaria a perda sem diagnóstico, com uma imagem tranquilizadora no prontuário."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 2 (Impacto da perda auditiva na infância: quando e como avaliar)",
+    "pagina": "811 e 812 e 814 a 816 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal), triagens neonatais",
+    "pagina": "814 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "O avô tem razão sobre o passado. Naquele dia, com horas de vida, a neta provavelmente ouvia. A pergunta é se ela ouve **hoje**.\n\n### Um retrato, não uma garantia\n\nO teste da orelhinha registra um momento. Cerca de 30% das perdas auditivas se desenvolvem nos primeiros anos da infância [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 814]]. São crianças que passaram no teste, com resultado verdadeiro, e perderam a audição depois.\n\nOutras já tinham perda leve ao nascer, abaixo do que a triagem percebe. Para as duas situações, o Tratado é direto: a triagem, com emissões otoacústicas ou potencial evocado, não substitui a avaliação completa [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 1, p. 797]].\n\n### Citomegalovírus: a causa que espera\n\nO **citomegalovírus** é a causa infecciosa mais frequente de surdez congênita. A perda pode ser progressiva e aparecer até os 5 anos [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 812]]. E pode vir em criança que nasceu sem nenhum sinal da infecção.\n\n==Citomegalovírus congênito com teste da orelhinha normal exige acompanhamento, não alta.== O livro pede avaliação auditiva até os 3 meses, seguida de monitorização durante a infância [[cap. 2, p. 814]].\n\n### Quando a audição entra na consulta\n\nPeça avaliação completa se houver:\n\n- atraso de linguagem, mesmo com triagem normal [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 1, p. 797]];\n- família ou professora achando que a criança não ouve;\n- meningite, encefalite ou trauma de crânio;\n- quimioterapia ou outra exposição tóxica;\n- fator de risco para perda tardia, ainda que ela fale bem [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 814]].\n\nOs pais identificam cerca de 70% das perdas dessa fase [[cap. 2, p. 814]]. ==Suspeita da família vale um exame. Tranquilidade da família não o dispensa.==\n\n### E se for autismo?\n\nFalta de resposta ao nome também levanta essa possibilidade. A avaliação auditiva entra no começo dos dois caminhos, e o próprio Tratado a recomenda em crianças autistas [[cap. 2, p. 814]]. Não se escolhe um diagnóstico antes de testar o outro. A pista desta menina é que ela atende quando **vê** a pessoa: usa os olhos no lugar dos ouvidos.\n\n> **Na prova:** atraso de fala com orelhinha normal pede avaliação auditiva. Sempre.\n\n### Por que esta questão foi criada\n\nO TEP de 2013, questão 47, estabeleceu que toda criança deve ser triada ao nascer. O passo que falta é saber quando não confiar no resultado antigo. Esta questão junta os dois motivos mais importantes: um sintoma atual e uma causa que age com atraso.",
+  "correta": "**B: Pedir avaliação auditiva completa agora.** Atraso de linguagem pede avaliação auditiva imediata [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 814]], mesmo com triagem neonatal normal e familiares seguros de que a criança escuta [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 1, p. 797]]. O citomegalovírus congênito aumenta a urgência, porque causa perda tardia e progressiva [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 812]]. A avaliação inclui exame dos ouvidos, medida da orelha média e exames que estimem o limiar em cada orelha, próprios para a idade. Fonoaudiologia e avaliação do desenvolvimento correm junto.",
+  "incorretas": {
+   "A": "**Aguardar os 2 anos.** Junta duas falsas garantias. O teste normal vale para o dia em que foi feito, e o citomegalovírus sem sintomas ao nascer também pode tirar a audição mais tarde [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 812]]. Seis meses de espera aos 18 meses pesam muito, porque a linguagem se forma nessa fase. Observar por algumas semanas seria aceitável em criança com poucas palavras, boa compreensão, audição avaliada e nenhum fator de risco.",
+   "C": "**Terapia de fala primeiro.** O encaminhamento ao fonoaudiólogo é bom e pode ser feito hoje. O defeito está em colocar a audição em segundo lugar. Uma criança que não ouve progride pouco na terapia, e a falta de progresso seria lida como problema de linguagem. O exame da audição vem no início, porque muda todo o plano: aparelho, implante, língua de sinais e tipo de estímulo.",
+   "D": "**Repetir as emissões e encerrar se passar.** Repetir a triagem parece prudente. As emissões avaliam a cóclea, não medem o grau de audição e podem ser normais em doença do nervo. O livro afirma que nenhum teste de triagem substitui a avaliação completa [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 1, p. 797]]. Elas podem fazer parte do conjunto. Encerrar por causa delas é o erro. Em lactente sem queixas e sem risco, seriam suficientes como triagem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 2 (Impacto da perda auditiva na infância: quando e como avaliar)",
+    "pagina": "812 e 814 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 1 (Alterações da linguagem e da aprendizagem na infância)",
+    "pagina": "797 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Todo mundo já viu olhos vermelhos em fotografia com flash. O defeito da foto é, para o pediatra, uma ótima notícia: a luz entrou, chegou ao fundo do olho e voltou.\n\n### O caminho da luz\n\nA luz do oftalmoscópio atravessa a córnea, o cristalino e o gel do olho, bate na retina e retorna com a cor dos vasos. Qualquer coisa opaca no trajeto apaga o reflexo. Uma massa clara na retina o torna branco.\n\n==O teste não diz qual é a doença. Diz que a luz não fez o caminho.==\n\n### Como examinar\n\n- sala na penumbra;\n- lente do aparelho no zero;\n- cerca de 50 cm de distância, iluminando os dois olhos;\n- comparar cor, brilho e simetria [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 2, p. 1235]].\n\nO normal vai do vermelho ao amarelo-alaranjado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]], conforme a cor da pele. O que se procura é diferença **entre** os olhos.\n\n### O que está por trás\n\n| Causa | Pista |\n|---|---|\n| Catarata congênita | reflexo apagado ou branco, olho de tamanho normal |\n| Glaucoma congênito | olho grande, córnea turva, lacrimejamento |\n| Retinoblastoma | pupila branca, estrabismo |\n| Grau muito diferente entre os olhos | assimetria de brilho |\n\nAs causas estão em [[cap. 2, p. 814]] e [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 2, p. 1238]]; as pistas são a apresentação habitual de cada uma.\n\n### O prazo está no cérebro\n\nAprender a ver depende de receber imagem nas primeiras semanas. Um olho tampado por catarata é ignorado pelo cérebro, e a visão se perde mesmo que a cirurgia venha depois. A operação pode ser necessária antes das 12 semanas [[cap. 2, p. 1238]]. Ela já tem 6.\n\nPor isso, reflexo ausente, branco ou assimétrico pede encaminhamento urgente, ==idealmente dentro de 1 mês, no máximo== [[cap. 2, p. 1238]]. E se for retinoblastoma, a pressa é pela vida.\n\n### Um teste para repetir\n\nO exame é feito até 72 horas de vida ou antes da alta, e repetido pelo menos 3 vezes por ano nos primeiros 3 anos [[cap. 2, p. 1237]]. A catarata pode progredir e o tumor pode surgir depois. A 4ª edição do Tratado traz um calendário próprio, com datas mais fechadas no primeiro ano [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1301]]. As duas edições concordam no principal: uma vez só não basta.\n\n> **Na prova:** reflexo diferente entre os olhos vale tanto quanto reflexo branco.\n\n### Por que esta questão foi criada\n\nO TEP de 2024, na questão 46, mostrou pupila branca em recém-nascido e pediu a hipótese. Aqui o reflexo não é branco, é apenas diferente, e existe um exame anterior normal. São as duas razões mais comuns para adiar um encaminhamento que não pode ser adiado.",
+  "correta": "**D: Encaminhar com urgência ao oftalmologista.** Assimetria do reflexo é teste alterado, com a mesma urgência do reflexo branco ou ausente [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 2, p. 1238]]. Com 6 semanas e pouca fixação do olhar, catarata congênita é uma forte possibilidade, e o tempo para operar com bom resultado está passando. O oftalmologista examinará o fundo do olho com a pupila dilatada. Ligue, combine a data e confirme que a menina foi atendida, em vez de apenas entregar o papel.",
+  "incorretas": {
+   "A": "**Repetir aos 4 meses.** Aos 4 meses, a janela de 12 semanas para uma catarata já terá passado [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 2, p. 1238]]. Repetir o teste é parte da rotina de quem tem exame **normal** [[cap. 2, p. 1237]]. Diante de alteração, ele perde a função, porque quem resolve a dúvida é o exame completo. Se a criança estivesse chorando e o reflexo não pudesse ser visto, caberia tentar de novo na mesma consulta.",
+   "B": "**Colírio em casa e novo teste em 30 dias.** Dilatar a pupila ajuda a enxergar o fundo do olho, e é o que o oftalmologista fará. Em casa, sem supervisão, o colírio pode ser absorvido e causar efeitos em um bebê pequeno. E os 30 dias consumiriam metade do tempo que resta. A dilatação faria sentido no consultório do especialista, no mesmo dia do exame.",
+   "C": "**O teste da maternidade foi normal.** Um resultado antigo não apaga o achado de hoje. O reflexo pode ter sido difícil de ver no recém-nascido, a opacidade pode ter aumentado, ou a alteração pode ser nova. É a razão de o Tratado mandar repetir o teste nas consultas [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 2, p. 1237]]. O teste normal tranquiliza quando o atual também é normal, com os olhos simétricos e a criança fixando o olhar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 32 (Oftalmologia), cap. 2 (A avaliação do sistema visual pelo pediatra)",
+    "pagina": "1235 e 1237 e 1238 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal), triagens neonatais",
+    "pagina": "814 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 16 (Neonatologia), cap. 13 (Importância da triagem neonatal universal)",
+    "pagina": "1301"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Algumas crianças nascem sem o exército e com uniforme emprestado. Parecem protegidas, porque os anticorpos da mãe circulam nelas. O teste desta questão conta os soldados.\n\n### Um anel que sobra da fabricação\n\nPara reconhecer milhares de germes, cada linfócito T recorta e emenda o próprio DNA dentro do timo. O pedaço que sobra se fecha em um pequeno anel, o **TREC**. No linfócito B, o recorte acontece na medula óssea, e o anel se chama **KREC**.\n\nO anel não se copia quando a célula se divide [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. Muitos anéis no sangue significam muitas células recém-saídas da fábrica.\n\n| Resultado | O que sugere |\n|---|---|\n| TREC muito baixo | falta de linfócitos T, como na imunodeficiência combinada grave |\n| KREC muito baixo | falta de linfócitos B, como na agamaglobulinemia ligada ao X |\n\nFonte: [[cap. 1, p. 1188]].\n\n==T de timo no TREC. K de kappa, uma cadeia de anticorpo, no KREC.==\n\n### Suspeita, e não diagnóstico\n\nTREC baixo não fecha o diagnóstico de **imunodeficiência combinada grave**, conhecida pela sigla SCID. Ele leva à contagem das subpopulações de linfócitos e ao estudo genético. Síndrome de deleção 22q11.2 e trissomia do 21 também podem baixá-lo [[Nelson, 22ª ed., cap. 165, p. 1264]].\n\n### Por que as vacinas entram na conversa\n\nVacina viva contém germe enfraquecido. Para vencê-lo, é preciso ter linfócito T. Sem ele, a **BCG** pode se espalhar pelo corpo, e o rotavírus da vacina pode causar doença. Na SCID, o Tratado contraindica ==todas as vacinas de vírus vivos e a BCG== [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]].\n\nNo Brasil, a BCG costuma ser dada na maternidade. O resultado da triagem pode chegar depois. Se ela já foi aplicada e a SCID se confirma, há indicação de tratamento preventivo, mesmo sem sintomas [[cap. 2, p. 1191]]. Avise o imunologista.\n\n### Uma emergência em criança saudável\n\nO tratamento é o transplante de células-tronco. Feito antes dos 3 meses e meio, a sobrevida passa de 90% [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. O Nelson fala em 95% nos primeiros 100 dias ou antes de qualquer infecção [[Nelson, 22ª ed., cap. 165, p. 1264]].\n\nA lei de 2021 previu essa triagem na etapa IV da ampliação do teste do pezinho. O Tratado de 2025 relata o exame em curso em São Paulo, Minas Gerais e Distrito Federal [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. Essa lista pode ter mudado.\n\n> **Na prova:** TREC baixo, pense em T e segure as vacinas vivas.\n\n### Por que esta questão foi criada\n\nO TEP de 2024, questão 33, deu TREC normal com KREC zerado e perguntou que linfócito investigar. Esta questão inverte o resultado e avança um passo: além de identificar a célula, é preciso proteger o bebê de uma conduta de rotina, a vacina.",
+  "correta": "**C: Suspender BCG e rotavírus e dosar as subpopulações de linfócitos.** TREC indetectável em duas amostras indica falta de linfócitos T novos [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. Até que se prove o contrário, trata-se como SCID. A quantificação das subpopulações de linfócitos é o exame seguinte [[Nelson, 22ª ed., cap. 165, p. 1264]], e BCG e rotavírus ficam suspensas, porque são vacinas vivas [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. O KREC normal mostra que há linfócitos B, mas eles funcionam mal sem a ajuda dos T. Oriente evitar contato com pessoas doentes enquanto a consulta não acontece.",
+  "incorretas": {
+   "A": "**Aplicar as vacinas logo.** O raciocínio vale para vacinas inativadas, que não causam infecção. As duas citadas são vivas. Em bebê sem linfócitos T, elas podem produzir a doença que deveriam evitar, com BCG disseminada [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1196]]. Além disso, a proteção seria provavelmente nula. Se a investigação mostrar linfócitos normais, o calendário é retomado sem prejuízo importante. Alguns dias de espera custam pouco.",
+   "B": "**Dosar IgG e liberar se normal.** Aos 6 dias, a IgG do menino é da mãe, que a passou pela placenta. Virá normal mesmo que ele não produza nenhuma. O exame não enxerga o linfócito T, que é o problema apontado. A dosagem de imunoglobulinas faz parte da avaliação completa [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1196]] e ganha valor com os meses. Sozinha, não autoriza vacina viva em quem tem TREC indetectável.",
+   "D": "**Aguardar a primeira infecção.** Era assim que se fazia o diagnóstico antes da triagem, e muitas crianças chegavam ao transplante já infectadas. Sem tratamento, a doença pode levar à morte no primeiro ano de vida [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. A vantagem do TREC é justamente agir com o bebê bem. A história de infecções graves continua servindo de pista em crianças que não fizeram o exame ampliado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1188 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1264"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1191 e 1196 e 1197 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "O menino é perfeito ao exame, e é isso que torna a conversa difícil. Você precisa convencer uma família de que há urgência em um bebê que dorme, mama e cresce.\n\n### Uma porta emperrada\n\nA **fenilalanina** é um aminoácido presente em quase toda proteína, inclusive na do leite. A enzima fenilalanina hidroxilase a transforma em tirosina [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 8, p. 397]]. Na **fenilcetonúria**, a porta emperra. A fenilalanina se acumula no sangue e chega ao cérebro em quantidade tóxica.\n\nA criança parece normal ao nascer. A deficiência intelectual se instala aos poucos e pode não ser percebida nos primeiros meses [[Nelson, 22ª ed., cap. 105, p. 812]]. ==Quando o atraso aparece, a melhor época de tratar já passou.==\n\n### O número decide a velocidade\n\n| Fenilalanina no papel, em mg/dL | Conduta |\n|---|---|\n| Abaixo de 4, após 48 horas de vida | normal |\n| De 4 a 10 | novas coletas, com intervalo de 1 mês |\n| 10 ou mais | consulta e sangue venoso |\n\nFaixas da 4ª edição do Tratado [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1303]]; confira as do seu serviço, porque podem ter mudado.\n\nCom 18, ele está na última linha.\n\n### Confirmar e classificar\n\nO diagnóstico se confirma com a dosagem no **plasma** e com o estudo do gene. Valores acima de 20 mg/dL, em dieta comum, caracterizam a forma clássica [[Nelson, 22ª ed., cap. 105, p. 812]]. Faz parte da avaliação procurar defeito da **tetra-hidrobiopterina**, a substância que ajuda a enzima, porque o tratamento muda [[cap. 105, p. 812]].\n\n### Tratar sem zerar\n\nO Nelson orienta começar a dieta de imediato quando a fenilalanina está acima de 10 mg/dL [[cap. 105, p. 813]]. A meta é manter o sangue entre 2 e 6 mg/dL por toda a vida.\n\nRepare no 2. ==Existe piso, porque a fenilalanina é essencial.== O corpo não a fabrica, e a falta causa letargia, anemia, lesões de pele e parada do crescimento [[cap. 105, p. 813]]. Na prática, usa-se uma fórmula sem fenilalanina, somada a uma quantidade calculada de leite comum ou materno, com exames frequentes.\n\n> **Na prova:** valor alto não se repete em papel. E a dieta é restrita, nunca zerada.\n\n### Por que esta questão foi criada\n\nO TEP de 2003, questão 40, cobrou quem responde pela realização do teste. Garantir a coleta é metade do dever. A outra metade é reagir ao resultado, e a fenilcetonúria foi escolhida porque o exame físico normal convida a esperar.",
+  "correta": "**A: Encaminhar já, para dosar a fenilalanina no sangue venoso e iniciar a dieta sem demora.** Com 18 mg/dL, ele passa do limite de 10, que leva à consulta e à coleta de sangue venoso [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1303]]. O centro de referência confirma, pesquisa o defeito da tetra-hidrobiopterina e começa a dieta com pouca fenilalanina, indicada de imediato acima de 10 mg/dL [[Nelson, 22ª ed., cap. 105, p. 813]]. Como há vaga no dia seguinte, o leite materno segue até lá, e a quantidade será ajustada pela equipe. O exame físico normal é o esperado.",
+  "incorretas": {
+   "B": "**Repetir em 1 mês.** O intervalo existe para valores entre 4 e 10 mg/dL [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1303]], faixa em que há formas leves e alterações passageiras. Com 18, um mês a mais significa um mês de cérebro exposto. A opção é atraente porque a regra é verdadeira e porque quase toda triagem se confirma com segunda amostra. O que muda é o tamanho do número. Com 6 mg/dL, ela estaria certa.",
+   "C": "**Suspender toda a fenilalanina para sempre.** Corrige um excesso criando uma falta. O aminoácido é essencial, e a carência traz letargia, anemia e parada do crescimento, e pode matar [[Nelson, 22ª ed., cap. 105, p. 813]]. O leite materno, em volume calculado, costuma ser compatível com o tratamento. O que dura a vida toda é a restrição controlada, com exames. Uma pausa completa e curta só teria lugar por decisão da equipe especializada.",
+   "D": "**Esperar sinais neurológicos.** Os sinais demoram meses e, quando chegam, indicam dano [[Nelson, 22ª ed., cap. 105, p. 812]]. A frase sobre bebês normais confunde duas coisas: ele **parece** normal agora, e o exame aponta que não vai continuar assim sem tratamento. A triagem existe para substituir a espera pelo sintoma. Observar seria razoável em bebê com valor normal na faixa do serviço, coletado depois de 48 horas e já mamando."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4, cap. 8 (Deficiência intelectual)",
+    "pagina": "397 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 105 (Defects in Metabolism of Amino Acids)",
+    "pagina": "812 e 813"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 16 (Neonatologia), cap. 13 (Importância da triagem neonatal universal)",
+    "pagina": "1303"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
