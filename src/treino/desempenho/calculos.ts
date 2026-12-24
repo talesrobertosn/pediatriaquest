@@ -352,10 +352,12 @@ export function porProva(questoes: Questao[], periodo: Evento[], todos: Evento[]
     const p = provas.get(q.prova.id) ?? { id: q.prova.id, nome: q.prova.nome, ano: q.prova.ano, tipo: q.prova.tipo, total: 0, ids: [] };
     p.total++; p.ids.push(q.id); provas.set(q.prova.id, p);
   }
-  return [...provas.values()].map((p) => {
-    const ev = periodo.filter((e) => e.prova === p.id);
+  const porCaderno = new Map<string, Evento[]>();
+  for (const e of periodo) { const l = porCaderno.get(e.prova); if (l) l.push(e); else porCaderno.set(e.prova, [e]); }
+  return [...provas.values()].filter((p) => porCaderno.has(p.id)).map((p) => {
+    const ev = porCaderno.get(p.id)!;
     return { ...p, provavel:ev.some(e=>provaveis.has(e.id)), vistas: vistas.get(p.id)?.size ?? 0, respostas: ev.length, ...soma(ev) };
-  }).filter((p) => p.respostas > 0).sort((a, b) => b.ano - a.ano || b.respostas - a.respostas);
+  }).sort((a, b) => b.ano - a.ano || b.respostas - a.respostas);
 }
 
 /* ───────────── Constância ───────────── */
