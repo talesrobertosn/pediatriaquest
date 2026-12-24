@@ -1,3 +1,5 @@
+import {Retrato} from "../../componentes/Retrato";
+import {cenaDaPose} from "../../componentes/repertorio";
 import type {ReactNode} from "react";
 import {useTurma} from "../../componentes/Turma";
 import type {Quem} from "../../componentes/Personagem";
@@ -11,10 +13,10 @@ export function Medalha({id,tamanho=72,bloqueada=false,rotulo=""}:{id:number;tam
     width={tamanho} height={tamanho} alt={rotulo} loading="lazy" decoding="async" draggable={false}/>;
 }
 
-/** Pose parada da Turma (sem animação): acompanha a ficha, os selos e o aviso de conquista. */
+/** Pose da turma: acompanha a ficha, os selos e o aviso de conquista. */
 export function Pose({quem,pose,tamanho=96}:{quem?:Quem;pose:"estudando"|"trofeu"|"pensando"|"retrato"|"festa"|"soneca"|"aceno";tamanho?:number}){
   const {guia}=useTurma();
-  return <img className="pose" src={poses[`../../arte/turma/${pose}-${quem??guia}.webp`]} width={tamanho} height={tamanho} alt="" draggable={false} decoding="async" loading="lazy"/>;
+  return <Retrato cena={cenaDaPose(pose,quem??guia)} className="pose" src={poses[`../../arte/turma/${pose}-${quem??guia}.webp`]} width={tamanho} height={tamanho} alt="" draggable={false} decoding="async" loading="lazy"/>;
 }
 
 export function Barra({valor,meta,rotulo}:{valor:number;meta:number;rotulo:string}){
