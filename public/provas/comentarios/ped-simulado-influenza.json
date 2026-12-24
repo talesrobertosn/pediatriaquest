@@ -1,0 +1,745 @@
+{
+ "1": {
+  "conceito": "Um menino de 14 meses não vai dizer que a cabeça dói. A definição sabe disso, e muda de regra para ele.\n\n### Duas portas para a mesma síndrome\n\n| Idade | O que precisa haver |\n|---|---|\n| ==2 anos ou mais== | febre de início súbito + tosse ou dor de garganta + cefaleia, mialgia ou artralgia |\n| ==Menos de 2 anos== | febre de início súbito + sintoma respiratório: tosse, coriza ou nariz obstruído |\n\nFonte: guia do Ministério da Saúde, 2023, p. 15. Vale para as duas: febre relatada pela família conta, e não pode haver outro diagnóstico que explique o quadro.\n\nO texto da USP explica a diferença: antes dos 2 anos, a criança não consegue contar dor de garganta nem dor no corpo. A definição mais aberta também serve para ==não deixar escapar um grupo de risco== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 549]].\n\n### Gripe não é resfriado forte\n\n- **Influenza:** começo súbito, febre geralmente alta por 3 a 4 dias, dor no corpo, cansaço que derruba, tosse.\n- **Resfriado:** começo aos poucos, espirros, coriza, garganta incomodando, febre incomum [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1933]].\n\nA diferença importa porque muda a receita. Suspeita de gripe em criança de risco leva a antiviral. Resfriado leva a nariz limpo.\n\n### Definição não é diagnóstico de vírus\n\nSíndrome gripal é um nome para o conjunto. Influenza, covid-19, vírus sincicial e outros podem produzi-la, e ==o exame físico não separa um do outro== [[Guia de influenza do Ministério da Saúde, 2023, p. 16]]. A época do ano ajuda: com o vírus circulando, a chance de acertar pela clínica aumenta [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1933]].\n\n### Mude um dado do caso\n\nSe a criança de 9 anos tivesse febre súbita medida em casa, mesmo sem febre na consulta, ela também entraria: tosse mais mialgia mais febre referida.\n\n> **Na prova:** olhe a idade antes de contar os critérios. Abaixo de 2 anos, febre súbita e sintoma respiratório bastam.\n\n### Por que esta questão foi criada\n\nEm 2016, questão 36, o TEP deu oseltamivir a um lactente de 18 meses com febre súbita e sintomas respiratórios. Esta questão treina o passo anterior: reconhecer a síndrome em quem ainda não fala.",
+  "correta": "**C: 14 meses: febre súbita desde ontem, tosse e nariz entupido.** Ele tem menos de 2 anos, febre de início súbito e sintomas respiratórios, o que basta para a definição [[Guia de influenza do Ministério da Saúde, 2023, p. 15]]. Além disso, a idade já o coloca entre as crianças com maior risco de internação [[Guia de influenza do Ministério da Saúde, 2023, p. 18]]. A conduta seguinte é avaliar gravidade e pensar no antiviral.",
+  "incorretas": {
+   "A": "**6 anos, coriza e espirros.** É o retrato do resfriado comum: sem febre, com espirros, ativo e há quatro dias. Falta o critério que abre a definição em qualquer idade, a febre súbita [[Guia de influenza do Ministério da Saúde, 2023, p. 15]]. Se a febre alta surgisse de repente, com tosse e dor no corpo, a classificação mudaria.",
+   "B": "**9 anos, sem febre.** Tosse, mialgia e cansaço lembram gripe, e ela pode até ter influenza. A definição, porém, exige febre, ainda que referida [[Guia de influenza do Ministério da Saúde, 2023, p. 15]]. O caso merece orientação de retorno. Vale perguntar de novo se houve febre antes do antitérmico dado em casa.",
+   "D": "**11 anos, sem sintoma respiratório.** Tem febre súbita e sintoma geral, mas faltam tosse e dor de garganta. Nessa combinação, a pergunta passa a ser outra: febre sem foco, dengue, meningite. Aplicar o rótulo de síndrome gripal cedo demais pode encerrar a investigação de uma doença mais grave."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 15, 16 e 18",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "549"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1933 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "O teste respondeu \"há influenza aqui\". Ele não respondeu \"há só influenza aqui\".\n\n### A gripe que imita sepse\n\nNos primeiros meses de vida, a influenza pode vir como bronquiolite, laringite ou ==quadro semelhante à sepse bacteriana== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]]. O Red Book descreve o mesmo, e lembra que alguns lactentes têm ==febre com poucos sintomas respiratórios== [[Red Book 2024, influenza, p. 511]]. O Nelson fala em bebê muito febril e de aspecto tóxico, que leva a uma investigação completa [[Nelson, 22ª ed., cap. 305, p. 2022]].\n\nÀ beira do leito, não há sinal que separe essa forma da sepse verdadeira.\n\n### Por que o positivo não encerra a conversa\n\nTrês motivos:\n\n1. O bebê está ==toxemiado==. Gemência, pele moteada e sucção fraca pesam mais do que qualquer teste.\n2. A influenza facilita infecção bacteriana junto. As coinfecções graves por estafilococo, pneumococo e estreptococo estão descritas [[Red Book 2024, influenza, p. 512]].\n3. O erro tem preços desiguais. Dar antibiótico por 48 horas a quem tinha só vírus custa pouco. Atrasar em um bebê com sepse custa a vida.\n\n### Na primeira hora\n\n- vias aéreas, oxigênio, acesso venoso e glicemia;\n- hemocultura, urocultura por coleta adequada e líquor quando ele estiver estável;\n- antibiótico venoso empírico para a idade, ==sem esperar resultado==;\n- volume se houver sinais de choque;\n- oseltamivir por via oral ou sonda, 3 mg/kg de 12 em 12 horas, porque ele pode ser usado nessa idade [[Guia de influenza do Ministério da Saúde, 2023, p. 24]];\n- precauções para gotículas.\n\nCulturas negativas e melhora permitem suspender o antibiótico depois. O antiviral continua por cinco dias.\n\n### Mude um dado do caso\n\nSe ele tivesse 14 meses, corado, brincando e com o mesmo teste positivo, poderia ir para casa com oseltamivir e retorno marcado.\n\n> **Na prova:** lactente pequeno e toxemiado recebe tratamento de sepse, mesmo com vírus identificado.\n\n### Por que esta questão foi criada\n\nEm 2016, questão 36, o TEP escolheu o antiviral para um lactente prostrado, com bom exame circulatório. Esta questão diminui a idade e piora o estado geral, para mostrar quando só o antiviral é pouco.",
+  "correta": "**A: Colher culturas, iniciar antibiótico e oseltamivir e internar.** Aos 49 dias e com sinais de toxemia, ele é tratado como sepse até prova em contrário. O teste positivo acrescenta o oseltamivir, sem retirar o antibiótico. A influenza pode simular sepse [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]] e pode vir acompanhada de bactéria [[Red Book 2024, influenza, p. 512]].",
+  "incorretas": {
+   "B": "**Oseltamivir em casa.** O antiviral está indicado, e o lugar está errado. Gemência, pele moteada e sucção fraca exigem hospital, seja qual for o resultado. Menores de 6 meses têm a maior mortalidade por influenza [[Guia de influenza do Ministério da Saúde, 2023, p. 18]]. A conduta caberia em criança maior, ativa e hidratada.",
+   "C": "**Só antitérmico.** Observar sem tratar perde tempo nas duas frentes: atrasa o antibiótico em uma possível sepse e o antiviral em um internado, que tem indicação dele [[Guia de influenza do Ministério da Saúde, 2023, p. 19]]. A febre pode ceder e dar falsa calma. Quem tranquiliza é a melhora da perfusão, do choro e da mamada.",
+   "D": "**Culturas e espera.** As culturas levam um a dois dias, e a sepse no lactente pequeno evolui em horas. Colher antes é correto quando não atrasa o remédio. Esperar resultado seria aceitável em criança bem, sem foco e com seguimento garantido. Ele não se encaixa em nenhum desses pontos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1932 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "511 e 512"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2022"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 18, 19 e 24",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "\"Passou de 48 horas, não adianta mais.\" Essa frase tira o remédio justamente de quem mais precisa.\n\n### Duas listas, duas regras\n\nO guia separa os pacientes assim [[Guia de influenza do Ministério da Saúde, 2023, p. 17 e 19]]:\n\n| Situação | Oseltamivir |\n|---|---|\n| Síndrome respiratória aguda grave | ==sempre, de imediato== |\n| Síndrome gripal com condição de risco | ==sempre, mesmo em casa e mesmo vacinado== |\n| Síndrome gripal sem risco | conforme julgamento, de preferência nas primeiras 48 horas |\n| Sem sintomas | não, salvo quimioprofilaxia em situações restritas |\n\n### Quem está na lista de risco\n\nEntre as crianças: menores de 5 anos, com maior peso abaixo de 2; asma e outras pneumopatias; cardiopatia; doença falciforme; diabetes; doença neurológica que comprometa a respiração; doença renal ou do fígado; imunossupressão; obesidade; uso prolongado de AAS; indígenas aldeados; adolescentes grávidas [[Guia de influenza do Ministério da Saúde, 2023, p. 18]].\n\n### E o prazo?\n\nQuanto antes, melhor. O ganho é maior nas primeiras 48 horas [[Nelson, 22ª ed., cap. 305, p. 2023]]. Mas esse prazo limita a decisão em criança ==sem== risco. Para quem tem risco, o Red Book indica o tratamento ==independentemente do tempo de sintomas== [[Red Book 2024, influenza, p. 515 e 516]].\n\n### Os livros não falam exatamente igual\n\nA USP restringe mais: antiviral para doença grave ou grupo de risco [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]. O Tratado, o Red Book e o guia deixam espaço para considerar o tratamento na criança hígida, com menos de dois dias de doença [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]. Na criança com risco, todos concordam.\n\n### Mude um dado do caso\n\nSe a menina de 9 anos estivesse no primeiro dia, com febre alta, e morasse com um irmão de 3 meses, tratá-la seria razoável, também para proteger o bebê [[Red Book 2024, influenza, p. 516]].\n\n> **Na prova:** ache o fator de risco antes de olhar o relógio.\n\n### Por que esta questão foi criada\n\nEm 2013, questão 50, o TEP indicou oseltamivir a um escolar com febre, tosse e taquidispneia de 24 horas. Aqui ninguém tem dispneia, e quem decide é a doença de base.",
+  "correta": "**D: 7 anos, com asma, terceiro dia de febre, tosse e mialgia.** Asma é condição de risco, e a criança tem febre, tosse e mialgia [[Guia de influenza do Ministério da Saúde, 2023, p. 15 e 18]]. O guia indica o antiviral em todos os casos assim, mesmo no ambulatório [[Guia de influenza do Ministério da Saúde, 2023, p. 17]]. O terceiro dia reduz parte do ganho, sem anular a indicação [[Red Book 2024, influenza, p. 516]].",
+  "incorretas": {
+   "A": "**6 anos, resfriada.** Sem febre, com espirros e coriza, o quadro é de resfriado. O oseltamivir age apenas contra a influenza e ==não deve ser usado para outros vírus== [[Guia de influenza do Ministério da Saúde, 2023, p. 27]]. Prescrever aqui só soma vômitos. Com febre súbita e doença de base, a história seria outra.",
+   "B": "**10 anos, contato sem sintomas.** Dar remédio a todo contato favorece resistência. O guia limita a prevenção com antiviral a imunodeprimidos graves e a surtos em instituições [[Guia de influenza do Ministério da Saúde, 2023, p. 35]]. Ele deve ser observado, orientado e vacinado. Se adoecer, a decisão recomeça.",
+   "C": "**9 anos, melhorando.** Hígida, no quinto dia e sem febre desde ontem, ela já passou pela fase em que o antiviral ajuda. Cansaço e tosse ainda podem durar uma ou duas semanas [[Guia de influenza do Ministério da Saúde, 2023, p. 9]]. Se a febre voltasse, seria preciso procurar complicação e tratar."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 9, 15, 17, 18, 19, 27 e 35",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2023"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "515 e 516"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "551"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1935 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Um teste que deixa passar até metade dos casos não tem autoridade para suspender remédio.\n\n### Ruim para excluir, bom para confirmar\n\nO teste rápido de antígeno é prático e fica pronto em minutos. Os números explicam seu limite [[Nelson, 22ª ed., cap. 305, p. 2022]]:\n\n- ==sensibilidade de 50 a 70%==: muitos doentes têm resultado negativo;\n- especificidade de 95 a 100%: positivo quase sempre é verdadeiro.\n\nA USP cita sensibilidade de 59 a 93%, contra cerca de 100% do teste molecular [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]. As faixas diferem, e a conclusão é a mesma.\n\n### A temporada muda o peso do resultado\n\nImagine 100 lactentes internados como ele no auge da circulação, e suponha que 60 tenham influenza. Um teste com sensibilidade de 60% acha 36 e ==perde 24==. Entre os negativos, estão esses 24 doentes e cerca de 40 sem a doença. Ou seja, um negativo ainda deixa mais de um terço de chance. No verão, com pouco vírus, o mesmo negativo convenceria muito mais.\n\nÉ um exemplo de cálculo, com números escolhidos para mostrar o raciocínio.\n\n### O que o teste pode e não pode decidir\n\nO oseltamivir ==não deve esperar o exame== [[Guia de influenza do Ministério da Saúde, 2023, p. 19 e 24]]. Em paciente de risco, o Nelson manda tratar mesmo com antígeno negativo e fazer outro tipo de teste para confirmar [[Nelson, 22ª ed., cap. 305, p. 2022]]. O exame preferido no internado é o ==molecular==, de secreção da nasofaringe, colhido o mais cedo possível [[Red Book 2024, influenza, p. 514]].\n\nCom um molecular negativo bem colhido e outra explicação para o quadro, aí sim se discute parar.\n\n### E as precauções?\n\nSeguem de pé, pela mesma razão. Outros vírus fazem o mesmo quadro, e nenhum deles deve visitar o leito vizinho.\n\n> **Na prova:** antígeno negativo na temporada, em criança internada, não suspende oseltamivir.\n\n### Por que esta questão foi criada\n\nEm 2016, questão 36, o TEP indicou oseltamivir pela clínica, em um lactente. Esta questão acrescenta um teste negativo, para ver se você mantém a decisão pelos motivos certos.",
+  "correta": "**B: Manter e colher teste molecular da nasofaringe.** Ele tem menos de 2 anos, está internado e é temporada: a probabilidade antes do teste é alta. O antígeno falha com frequência, e o Nelson orienta manter o tratamento empírico e confirmar por outro método [[Nelson, 22ª ed., cap. 305, p. 2022]]. O teste molecular dirá se vale seguir até o quinto dia.",
+  "incorretas": {
+   "A": "**Suspender pelo teste.** Trata a sensibilidade de 50 a 70% como se fosse 100%. No pico da temporada, os falsos negativos são ainda mais prováveis [[Red Book 2024, influenza, p. 515]]. Suspender deixaria sem antiviral um lactente com hipoxemia. A opção se sustentaria com teste molecular negativo e outro diagnóstico firme.",
+   "C": "**Esperar 72 horas de febre.** Cria uma pausa exatamente no período de maior benefício, as primeiras 48 horas [[Nelson, 22ª ed., cap. 305, p. 2023]]. A febre também não é um bom juiz: pode ceder com a doença respiratória ainda piorando. Tratamento iniciado em internado se mantém enquanto a suspeita se mantém.",
+   "D": "**Depender da radiografia.** Infiltrado ou atelectasia podem aparecer na influenza, em outros vírus e na pneumonia bacteriana [[Nelson, 22ª ed., cap. 305, p. 2022]]. A imagem ajuda a ver a extensão, sem apontar o vírus. A indicação do antiviral vem do quadro clínico, da idade e da internação, presentes com ou sem mancha."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2022 e 2023"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "551"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 19 e 24",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "514 e 515"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "A receita certa pode virar a dose errada na cozinha. Aqui a cozinha faz parte da prescrição.\n\n### Primeiro, a dose\n\nA partir de 1 ano, o oseltamivir vai por faixa de peso, de 12 em 12 horas, por cinco dias [[Guia de influenza do Ministério da Saúde, 2023, p. 24]]:\n\n| Peso | Dose |\n|---|---|\n| até 15 kg | 30 mg |\n| mais de 15 até 23 kg | ==45 mg== |\n| mais de 23 até 40 kg | 60 mg |\n| mais de 40 kg | 75 mg |\n\nCom 20 kg, ela recebe 45 mg por dose. A tabela do Nelson é a mesma [[Nelson, 22ª ed., cap. 305, p. 2024]].\n\n### Depois, o volume\n\nA cápsula de 75 mg em 5 mL de água dá ==15 mg por mL== [[Guia de influenza do Ministério da Saúde, 2023, p. 54]].\n\n45 mg divididos por 15 mg/mL = ==3 mL==.\n\nUm atalho para decorar: nessa diluição, 30 mg são 2 mL, 45 mg são 3 mL, 60 mg são 4 mL e 75 mg são 5 mL.\n\n### O que ensinar antes de ela sair\n\n- usar seringa graduada, e não colher de sopa;\n- abrir a cápsula e preparar ==na hora==, misturando bem; um pouco de pó pode ficar sem dissolver, e é normal [[Guia de influenza do Ministério da Saúde, 2023, p. 54]];\n- o gosto é ruim, então misturar a dose com pequena quantidade de algo doce;\n- o vômito é o efeito mais comum, em cerca de 5% das crianças [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]];\n- se ela ==vomitar até uma hora depois==, repetir a dose [[Guia de influenza do Ministério da Saúde, 2023, p. 26]].\n\nPeça à mãe que puxe 3 mL na seringa na sua frente. Leva meio minuto e revela metade dos erros.\n\n### Por que tratar, se ela está bem\n\nDoença falciforme é condição de risco [[Guia de influenza do Ministério da Saúde, 2023, p. 18]]. A indicação não espera piora. E oriente o retorno por febre que persiste, dor no peito ou cansaço para respirar, que nela podem ser síndrome torácica aguda.\n\n> **Na prova:** ache a faixa de peso, depois divida pela concentração. São duas contas, e o erro mora na segunda.\n\n### Por que esta questão foi criada\n\nEm 2016, questão 36, a resposta era o nome do remédio. Quem prescreve precisa do resto: dose, diluição e volume na seringa. Esta questão cobra essa parte.",
+  "correta": "**B: 3 mL a cada 12 horas, durante 5 dias.** Aos 20 kg, a dose é de 45 mg de 12 em 12 horas por 5 dias [[Guia de influenza do Ministério da Saúde, 2023, p. 24]]. Na concentração de 15 mg/mL [[Guia de influenza do Ministério da Saúde, 2023, p. 54]], 45 mg correspondem a 3 mL. O tratamento está indicado pela doença falciforme, mesmo com quadro leve.",
+  "incorretas": {
+   "A": "**2 mL.** São 30 mg, a dose de quem pesa até 15 kg [[Guia de influenza do Ministério da Saúde, 2023, p. 24]]. Para ela, falta um terço do remédio. O erro costuma nascer de decorar o exemplo do lactente e repeti-lo para todos. Seria o volume certo para uma criança de 2 anos com 12 kg.",
+   "C": "**3 mL uma vez ao dia, 10 dias.** O volume está certo, e o esquema é o da prevenção: mesma dose, uma vez ao dia, por mais tempo [[Guia de influenza do Ministério da Saúde, 2023, p. 36]]. Usá-lo em quem já está doente oferece metade da dose diária. Serviria a um contato imunodeprimido, sem sintomas.",
+   "D": "**4 mL.** São 60 mg, a dose de mais de 23 até 40 kg [[Guia de influenza do Ministério da Saúde, 2023, p. 24]]. O excesso, aqui, é de um terço e traria sobretudo mais vômito. Ela chegará a essa faixa daqui a uns anos. Pese na consulta: peso lembrado pela família muda a faixa com facilidade."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 18, 24, 26, 36 e 54",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2024"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "552"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "alerta": "O Tratado traz o limite antigo de 1 ano para o oseltamivir. O guia do Ministério da Saúde, o Red Book e o Nelson aceitam o uso desde o nascimento.",
+  "conceito": "A mãe não inventou. O que ela leu já esteve em bula, e ainda aparece em livro.\n\n### De onde veio o \"não pode\"\n\nO próprio Tratado registra o oseltamivir como aprovado ==para maiores de 1 ano== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]. O conhecimento andou. O guia do Ministério traz dose desde o nascimento [[Guia de influenza do Ministério da Saúde, 2023, p. 24 e 25]], e o Red Book considera que o remédio pode ser usado em recém-nascidos a termo e prematuros, porque ==o benefício provável supera o risco== [[Red Book 2024, influenza, p. 515]].\n\nÉ uma divergência entre fontes, e a prova pode usar qualquer uma. Para tratar, siga o guia.\n\n### Por que tratar justamente este\n\nAbaixo de 6 meses estão a maior mortalidade [[Guia de influenza do Ministério da Saúde, 2023, p. 18]] e nenhuma vacina disponível. Ele depende dos outros para não adoecer, e agora, doente há 20 horas, está no melhor momento para tratar.\n\n### A conta por quilo\n\nAntes de 1 ano, a faixa de peso sai de cena e entra o cálculo por quilo:\n\n| Idade | Dose, de 12 em 12 horas |\n|---|---|\n| 0 a 8 meses | ==3 mg/kg== |\n| 9 a 11 meses | 3,5 mg/kg no guia e na Academia Americana; 3 mg/kg na agência dos Estados Unidos |\n\nFonte: guia do Ministério da Saúde, 2023, p. 24; Nelson, p. 2024.\n\n3 x 6 = ==18 mg por dose==. Com a cápsula de 75 mg diluída em 5 mL, a 15 mg/mL, são 1,2 mL.\n\n### Atenção aos muito pequenos\n\nO prematuro elimina o remédio mais devagar, porque o rim é imaturo. O guia baixa a dose para 1 mg/kg antes de 38 semanas e 1,5 mg/kg entre 38 e 40 semanas [[Guia de influenza do Ministério da Saúde, 2023, p. 25]]. O Nelson esclarece que essa idade é a ==pós-menstrual==, gestação mais vida [[Nelson, 22ª ed., cap. 305, p. 2024]].\n\n### O que vigiar em casa\n\nMamada, número de fraldas molhadas, respiração e sono. Aos 4 meses, retorno em 24 a 48 horas é parte do tratamento.\n\n> **Na prova:** abaixo de 1 ano, oseltamivir por quilo: 3 mg/kg por dose, duas vezes ao dia.\n\n### Por que esta questão foi criada\n\nEm 2016, questão 36, o lactente tinha 18 meses, idade em que a dose segue faixas de peso. Esta questão desce para 4 meses, onde a conta muda e a insegurança aumenta.",
+  "correta": "**D: 18 mg a cada 12 horas, durante 5 dias.** De 0 a 8 meses, são 3 mg/kg de 12 em 12 horas por 5 dias [[Guia de influenza do Ministério da Saúde, 2023, p. 24]]. Com 6 kg, 18 mg por dose. Ele nasceu a termo e já passou da fase em que o rim imaturo reduz a dose. O benefício supera o risco [[Red Book 2024, influenza, p. 515]].",
+  "incorretas": {
+   "A": "**Nenhum antiviral.** Segue o limite antigo, ainda escrito no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]. O guia e o Red Book já indicam o remédio desde o nascimento [[Guia de influenza do Ministério da Saúde, 2023, p. 24]] [[Red Book 2024, influenza, p. 515]]. Recusar o tratamento deixaria sem proteção a idade de maior risco. O limite que permanece é outro: a ==prevenção== não é recomendada antes dos 3 meses, salvo situação crítica.",
+   "B": "**30 mg de 12 em 12 horas.** É a menor faixa da tabela por peso, que só vale a partir de 1 ano [[Guia de influenza do Ministério da Saúde, 2023, p. 24]]. Em 6 kg, isso dá 5 mg/kg por dose, bem acima dos 3 previstos. A dose estaria certa para um menino de 14 meses com 10 kg.",
+   "C": "**18 mg uma vez ao dia.** A conta por quilo foi bem feita e o intervalo, trocado. Uma vez ao dia é o esquema de prevenção [[Guia de influenza do Ministério da Saúde, 2023, p. 36]]. No tratamento, o intervalo é de 12 horas. Errar a frequência corta a dose diária pela metade, sem que ninguém perceba na seringa."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 18, 24, 25 e 36",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1935 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "515"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2024"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "A janela de 48 horas existe. Só não foi aberta para esta menina.\n\n### O que as 48 horas querem dizer\n\nNos estudos com doença leve, tratar cedo encurta os sintomas e reduz complicações. Depois de dois dias, em criança saudável que fica em casa, o ganho fica pequeno. Daí vem a janela.\n\nNo hospital, a pergunta é outra: ainda há vírus se multiplicando em uma criança que está falhando? Aí o Nelson recomenda tratar ==internados, quadros graves e pacientes de risco mesmo depois de 48 horas== [[Nelson, 22ª ed., cap. 305, p. 2023]]. O guia do Ministério admite benefício ==até quatro ou cinco dias== do início nos hospitalizados [[Guia de influenza do Ministério da Saúde, 2023, p. 17 e 23]]. O Red Book não põe limite de tempo para eles [[Red Book 2024, influenza, p. 515]].\n\n### Três frases que atrasam o antiviral\n\n| Frase | Resposta |\n|---|---|\n| \"Passou de 48 horas\" | Vale para o quadro leve, sem risco |\n| \"Falta o exame\" | A suspeita basta para começar |\n| \"Ela é vacinada\" | A vacina reduz o risco, não o zera |\n\n### Sobre a vacina\n\nEm crianças completamente vacinadas, a proteção contra a doença confirmada fica em torno de ==40 a 60%== [[Nelson, 22ª ed., cap. 305, p. 2025]]. Varia a cada ano. Muitas crianças vacinadas ainda adoecem, em geral com menos gravidade, e por isso as recomendações de tratamento valem ==independentemente da vacinação== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]].\n\n### O restante da internação\n\nOxigênio, hidratação com cuidado, precauções para gotículas, coleta de secreção da nasofaringe e notificação do caso. Procure também bactéria associada: dor torácica, derrame, toxemia ou febre que tinha ido embora e voltou. Antibiótico entra por suspeita real, e não por rotina [[Guia de influenza do Ministério da Saúde, 2023, p. 26]].\n\n### Mude um dado do caso\n\nMesma menina, quarto dia, já sem febre e correndo pela sala: ninguém precisaria tratar.\n\n> **Na prova:** internou com suspeita de influenza, trate, seja qual for o dia da doença.\n\n### Por que esta questão foi criada\n\nEm 2013, questão 50, o TEP colocou o quadro grave nas primeiras 24 horas, o cenário ideal. Esta questão traz o cenário comum, em que a criança chega tarde.",
+  "correta": "**A: Iniciar oseltamivir agora, sem esperar o resultado do teste.** Ela está internada, com tiragem e hipoxemia, e isso define síndrome respiratória aguda grave. O guia manda iniciar o antiviral de imediato, sem depender do exame [[Guia de influenza do Ministério da Saúde, 2023, p. 19]]. O quarto dia ainda está no período com possível benefício [[Guia de influenza do Ministério da Saúde, 2023, p. 23]], e a vacina não muda a indicação.",
+  "incorretas": {
+   "B": "**Mais de 48 horas.** Usa a regra da criança sem risco e com quadro leve [[Guia de influenza do Ministério da Saúde, 2023, p. 19]]. Em quem está internado, o tempo de doença não contraindica [[Red Book 2024, influenza, p. 515]]. A frase estaria correta para uma escolar hígida no quarto dia, já melhorando em casa.",
+   "C": "**Só com teste positivo.** O resultado molecular pode levar horas ou dias. Nesse intervalo, a chance de ajudar diminui. O guia separa as duas coisas: ==coletar, de preferência antes, e tratar imediatamente== [[Guia de influenza do Ministério da Saúde, 2023, p. 19]]. O exame serve para confirmar, orientar o isolamento e rever o plano depois.",
+   "D": "**Vacina torna improvável.** A vacina reduz o risco pela metade, aproximadamente [[Nelson, 22ª ed., cap. 305, p. 2025]]. No pico da temporada, com quadro típico, influenza continua no topo da lista. Usar a caderneta para negar tratamento castiga quem se vacinou. Ela ajuda a prevenir, não a excluir o diagnóstico."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2023 e 2025"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 17, 19, 23 e 26",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "515"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1935 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Ele anda como quem pisa em vidro. A família pensa em paralisia, e você pensa em músculo.\n\n### A miosite da gripe\n\nA inflamação muscular aguda aparece quando os sintomas respiratórios ==estão terminando==, e tem ligação maior com a influenza B [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]]. Pega os dois lados, sobretudo ==panturrilhas== [[Guia de influenza do Ministério da Saúde, 2023, p. 10]]. Criança pequena pode simplesmente recusar-se a andar [[Red Book 2024, influenza, p. 511]]. A marcha na ponta dos pés poupa o músculo dolorido.\n\nO curso habitual é curto e bom. Repouso, líquidos e analgésico sem AAS resolvem.\n\n### Duas doenças que não podem passar\n\n| | Miosite | GUILLAIN-BARRÉ |\n|---|---|---|\n| Queixa principal | dor | fraqueza que sobe |\n| Palpação da panturrilha | dolorosa | pouco ou nada dolorosa |\n| Reflexos | ==presentes== | ==diminuídos ou ausentes== |\n| CK | alta | em geral normal |\n\nQuadro de estudo. As duas complicações da influenza estão citadas no Tratado, p. 1932, e no Nelson, p. 2022.\n\nTeste a força pedindo que ele empurre com o pé deitado. Dor atrapalha a marcha. Fraqueza verdadeira não some quando ele está distraído.\n\n### Quando a miosite vira emergência\n\nO músculo muito lesado solta mioglobina. Ela escurece a urina e pode entupir e agredir o rim. É a rabdomiólise, descrita na influenza com ==dor nas panturrilhas, fraqueza e mioglobinúria== [[Nelson, 22ª ed., cap. 305, p. 2022]]. A USP cita a insuficiência renal como complicação desse processo [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 550]].\n\nUrina cor de cola pede hospital no mesmo dia: hidratação venosa, creatinina, potássio e nova CK. Pouca urina ou inchaço reforçam a pressa.\n\n### O que escrever na orientação\n\n\"Olhe a cor do xixi por três dias. Volte já se ficar escuro, se ele urinar pouco, se a dor piorar muito ou se as pernas ficarem fracas.\"\n\n> **Na prova:** depois da gripe, panturrilha dolorida com reflexos presentes é miosite. A cor da urina mostra se o rim está em risco.\n\n### Por que esta questão foi criada\n\nEm 2009, questão 39, o TEP pediu o nome da miosite pós-viral. Esta questão já entrega o quadro e pergunta o que mudaria a sua tranquilidade.",
+  "correta": "**C: Urina escura, cor de refrigerante de cola.** A urina escura sugere mioglobinúria, sinal de rabdomiólise, com risco para o rim [[Nelson, 22ª ed., cap. 305, p. 2022]] [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 550]]. Nesse caso, ele precisa de exames, líquido venoso e vigilância do potássio. Sem isso, com reflexos e força preservados, o tratamento em casa é adequado.",
+  "incorretas": {
+   "A": "**Dor no segundo dia.** É o curso esperado, porque a miosite costuma levar alguns dias para passar. O que preocupa é a dor que aumenta a cada dia, a perna tensa e inchada ou a dor em um lado só, que faria pensar em trombose, infecção ou síndrome compartimental.",
+   "B": "**Dor ao começar a andar.** O músculo inflamado reclama quando sai do repouso, e a queixa ao levantar é típica. Ela explica a ponta dos pés. Não indica gravidade por si. Se ele não conseguisse sustentar o peso por fraqueza, com reflexos apagados, a avaliação seria imediata.",
+   "D": "**Coriza sem febre.** Provavelmente é o final do mesmo quadro ou outro resfriado, muito comum na idade escolar. Não aponta lesão muscular nem renal. A volta da ==febre==, essa sim, mereceria consulta, pela possibilidade de infecção bacteriana depois da gripe [[Guia de influenza do Ministério da Saúde, 2023, p. 11]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1932 da edição digital"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 10 e 11",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "511"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2022"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "550"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "O quadro é leve. O perigo está na caixinha que ela abre todas as manhãs.\n\n### Um encontro que se deve evitar\n\nInfluenza e salicilato, juntos, estão ligados à síndrome de REYE: ==encefalopatia com degeneração gordurosa do fígado== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]]. O roteiro costuma ser uma virose que parece melhorar, seguida de ==vômitos que não param e mudança do comportamento==. As transaminases e a amônia sobem, a glicose pode cair, e a pele não amarela.\n\nA doença ficou muito rara depois que essa ligação foi reconhecida [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]] [[Red Book 2024, influenza, p. 512]]. ==Ela é rara porque a regra é obedecida.==\n\n### Por isso o AAS diário é condição de risco\n\nMenores de 19 anos em uso prolongado de salicilato estão na lista do guia, ao lado de asma, diabetes e imunossupressão [[Guia de influenza do Ministério da Saúde, 2023, p. 18]]. Eles têm duas indicações permanentes:\n\n- ==vacina da gripe todo ano==, para a criança e para quem mora com ela [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]];\n- ==oseltamivir em toda síndrome gripal==, mesmo leve e em casa [[Guia de influenza do Ministério da Saúde, 2023, p. 17]].\n\nAqui a primeira falhou. A segunda ainda dá tempo, com 12 horas de doença.\n\n### O que fazer com o AAS\n\nNão é decisão para a família tomar sozinha, nem para adiar. Ligue hoje para quem o prescreveu. Na artrite, há outros anti-inflamatórios. Em quem usa por causa das coronárias, depois de KAWASAKI, suspender sem plano também traz risco, e a troca precisa ser combinada.\n\n### Febre e fórmulas para gripe\n\nParacetamol ou dipirona, na dose para o peso. O ==salicilato escondido== aparece em comprimidos para resfriado com nome de fantasia, trazidos por um parente com boa intenção. Peça que a família leia a composição ou traga a caixa.\n\n### Sinais de volta imediata\n\nVômitos repetidos, sonolência, irritabilidade estranha ou confusão, ==mesmo que a febre já tenha acabado==. Nessa situação, glicemia, amônia e enzimas do fígado entram nos primeiros exames.\n\n> **Na prova:** criança em uso crônico de AAS é grupo de risco: vacina todo ano e oseltamivir ao primeiro sinal de gripe.\n\n### Por que esta questão foi criada\n\nEm 2003, questão 57, o TEP pôs o uso crônico de aspirina entre os grupos que devem receber a vacina da gripe. Esta questão mostra a razão daquela linha e o que fazer quando a vacina não veio.",
+  "correta": "**D: Iniciar oseltamivir e rever o salicilato com o reumatologista.** O quadro preenche síndrome gripal, e o uso prolongado de AAS é condição de risco, com antiviral indicado mesmo no ambulatório [[Guia de influenza do Ministério da Saúde, 2023, p. 17 e 18]]. O Red Book orienta não dar salicilato a criança com influenza ou suspeita dela [[Red Book 2024, influenza, p. 512]]. Como ela depende do remédio, a mudança é feita com o especialista, hoje.",
+  "incorretas": {
+   "A": "**Sintomáticos apenas.** Seria aceitável em criança hígida, com quadro leve e bom acompanhamento. Nela, a condição de risco muda a regra, e o benefício do antiviral é maior nas primeiras 48 horas [[Nelson, 22ª ed., cap. 305, p. 2023]]. A opção também ignora o salicilato, que continuaria sendo tomado todos os dias.",
+   "B": "**Manter o salicilato como antitérmico.** Ele baixa a febre, e é isso que torna a ideia convincente. Também é justamente a exposição que se associa à síndrome de REYE [[Red Book 2024, influenza, p. 512]]. Para a febre, há paracetamol e dipirona. O uso contínuo, por doença reumática, precisa de outra solução enquanto durar a gripe.",
+   "C": "**Decidir pelo resultado.** Colher o teste é razoável, e esperar por ele não é. O guia orienta não adiar o antiviral por falta de exame [[Guia de influenza do Ministério da Saúde, 2023, p. 24]]. Com contato confirmado em casa e quadro típico, a chance de influenza já é alta. O resultado serve depois, para confirmar e orientar a família."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1932 e 1935 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "512"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 17, 18 e 24",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2023"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "A febre desenhou duas montanhas no gráfico. Entre elas, dois dias de planície que contam a história inteira.\n\n### A segunda onda\n\nO vírus descasca o epitélio respiratório e paralisa os cílios. Fica uma ferida aberta, sem faxina. Bactérias que moravam no nariz descem. As mais citadas são ==*Staphylococcus aureus*, inclusive o resistente à meticilina, pneumococo e estreptococo do grupo A== [[Red Book 2024, influenza, p. 512]].\n\nO Nelson resume o sinal de alarme: febre que ==volta==, febre que se prolonga ou piora clínica [[Nelson, 22ª ed., cap. 305, p. 2025]]. O guia do Ministério usa um número prático: retorno da febre ==depois de 48 horas sem ela== [[Guia de influenza do Ministério da Saúde, 2023, p. 11]].\n\n### Viral primária ou bacteriana secundária?\n\n| | Viral primária | Bacteriana secundária |\n|---|---|---|\n| Quando | nos primeiros dias, sem melhora | ==depois de uma melhora== |\n| Início | piora contínua | febre nova, calafrio, dor torácica |\n| Imagem | infiltrado difuso | consolidação, derrame, cavidades |\n\nQuadro de estudo, a partir do Tratado, p. 1932; Nelson, p. 2022 e 2025; guia do Ministério, p. 11.\n\nNa vida real, as duas podem coexistir, e a imagem não separa com certeza.\n\n### O plano\n\n- Internar, com oxigênio e acesso venoso.\n- Hemocultura e punção do derrame, se houver volume.\n- Antibiótico venoso que alcance ==pneumococo e estafilococo==. A escolha segue a gravidade e a resistência local; toxemia ou cavidades pedem cobertura para o resistente.\n- Precauções para gotículas.\n- Oseltamivir: está internado com influenza, então recebe ou completa o tratamento.\n\n### Antibiótico na gripe, sim ou não?\n\nSem suspeita bacteriana, não há benefício [[Guia de influenza do Ministério da Saúde, 2023, p. 26]]. Dar amoxicilina no primeiro dia ==para prevenir== não evita a segunda montanha e seleciona bactérias mais difíceis.\n\n> **Na prova:** gripe que melhora e volta com febre alta: procure bactéria no pulmão ou no ouvido.\n\n### Por que esta questão foi criada\n\nEm 2005, questão 36, o TEP uniu influenza e pneumococo na vacinação de uma criança com pneumonias de repetição. Esta questão mostra por que as duas doenças andam juntas.",
+  "correta": "**A: Pneumonia bacteriana secundária; internar e tratar com antibiótico venoso.** O intervalo sem febre seguido de recaída, com consolidação e derrame, aponta para infecção bacteriana secundária [[Nelson, 22ª ed., cap. 305, p. 2025]] [[Guia de influenza do Ministério da Saúde, 2023, p. 11]]. A gravidade pede internação e cobertura para os agentes mais comuns nesse cenário, estafilococo e pneumococo [[Red Book 2024, influenza, p. 512]].",
+  "incorretas": {
+   "B": "**Curso natural.** A febre da gripe costuma durar de 2 a 4 dias [[Nelson, 22ª ed., cap. 305, p. 2022]] e some sem voltar. O que fica é tosse e cansaço. Recaída com 88% de saturação não espera 48 horas. Sintomáticos com revisão bastariam se ele só tossisse, sem febre e respirando bem.",
+   "C": "**Resistência ao oseltamivir.** Existe, é pouco vista e aparece mais em imunocomprometidos [[Guia de influenza do Ministério da Saúde, 2023, p. 27]]. Não faria a criança melhorar por dois dias e piorar com derrame. Dobrar a dose não trata bactéria. O prazo mais longo se discute na doença grave ou na imunossupressão [[Nelson, 22ª ed., cap. 305, p. 2023]].",
+   "D": "**Corticoide isolado.** A USP não recomenda corticoide para tratar a síndrome gripal [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 553]]. Usado sozinho aqui, deixaria a bactéria livre. Ele teria lugar por outro motivo, como crise de asma desencadeada pelo vírus, sempre junto do restante do tratamento."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "512"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2022, 2023 e 2025"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 11, 26 e 27",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1932 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "553"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "\"Volte se piorar\" é um conselho que cada família entende de um jeito. Piorar precisa ter nome.\n\n### O que a gripe costuma fazer\n\n- febre alta no começo, que cai em dois ou três dias e some ==por volta do sexto dia==;\n- sintomas respiratórios por mais três ou quatro dias depois da febre;\n- tosse, cansaço e mal-estar por ==uma a duas semanas==, às vezes mais [[Guia de influenza do Ministério da Saúde, 2023, p. 9]].\n\nRouquidão e ínguas no pescoço são mais comuns em crianças e fazem parte do quadro [[Guia de influenza do Ministério da Saúde, 2023, p. 9]].\n\n### O que ela não costuma fazer\n\nO guia do Ministério lista os sinais de agravamento na criança [[Guia de influenza do Ministério da Saúde, 2023, p. 12]]:\n\n- ==persistência ou retorno da febre==;\n- respiração rápida com esforço, gemência, estridor ou sibilos;\n- respiração lenta ou irregular, sinal de colapso próximo;\n- palidez, saturação de 94% ou menos;\n- irritabilidade fora do comum ou apatia.\n\nSome a desidratação e a piora de vômitos e diarreia [[Guia de influenza do Ministério da Saúde, 2023, p. 11]].\n\n### Por que a febre que volta pesa tanto\n\nA melhora mostra que o vírus perdeu força. Se a febre reaparece, algo novo pode ter começado: otite, sinusite ou pneumonia bacteriana. A otite chega a afetar ==até metade dos menores de 3 anos==, em geral depois de 3 a 4 dias [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]]; o Nelson fala em até um quarto [[Nelson, 22ª ed., cap. 305, p. 2022]]. A diferença entre os livros não muda a conduta: olhar o tímpano.\n\n### Uma orientação que cabe na geladeira\n\n1. Febre por mais de três dias, ou que foi e voltou.\n2. Respira rápido, afunda as costelas ou geme.\n3. Não bebe, ou passa muitas horas sem urinar.\n4. Fica largada mesmo sem febre, ou confusa.\n5. Lábios roxos: socorro imediato.\n\nE o que ==não== precisa de pressa: tosse seca, nariz escorrendo, pouco apetite por alguns dias.\n\n> **Na prova:** tosse e cansaço duram semanas. Febre que volta é o sinal a marcar.\n\n### Por que esta questão foi criada\n\nEm 2013, questão 50, a taquidispneia era o sinal que mudava a conduta. Esta questão amplia a lista e pede que você separe o que alarma do que apenas demora.",
+  "correta": "**B: Febre que retorna depois de dois dias sem ela.** O retorno da febre depois de cerca de 48 horas sem ela é sinal de agravamento e sugere pneumonite pelo vírus ou infecção bacteriana [[Guia de influenza do Ministério da Saúde, 2023, p. 11 e 12]]. O Nelson traz a mesma orientação [[Nelson, 22ª ed., cap. 305, p. 2025]]. Ela deve ser examinada no mesmo dia, com atenção a ouvidos e pulmões.",
+  "incorretas": {
+   "A": "**Tosse no oitavo dia.** Incomoda, e é esperada: tosse pode durar uma a duas semanas e, raramente, mais de seis [[Guia de influenza do Ministério da Saúde, 2023, p. 9]]. Passaria a preocupar se viesse com febre nova, respiração rápida ou secreção úmida por muitas semanas. Sozinha, pede mel depois de 1 ano, líquidos e paciência.",
+   "C": "**Cansaço na segunda semana.** A fadiga da influenza é conhecida por durar 2 a 3 semanas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1934]]. A volta ao esporte pode ser gradual. O alarme seria outro: falta de ar aos pequenos esforços, palidez, dor no peito ou desmaio, que fazem pensar em pneumonia ou miocardite.",
+   "D": "**Rouquidão e ínguas.** O guia descreve as duas como mais frequentes na criança com gripe [[Guia de influenza do Ministério da Saúde, 2023, p. 9]]. Assustam pelo toque e regridem sozinhas. Seria diferente se houvesse estridor em repouso, dificuldade para engolir a saliva ou um gânglio grande, quente e muito doloroso de um lado."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 9, 11 e 12",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1932 e 1934 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2022 e 2025"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Um ponto na saturação separa duas síndromes, dois leitos e uma notificação obrigatória.\n\n### Como se passa de uma para a outra\n\nSíndrome respiratória aguda grave é ==síndrome gripal mais dispneia ou sinal de gravidade== [[Guia de influenza do Ministério da Saúde, 2023, p. 15]]:\n\n- saturação de ==94% ou menos== em ar ambiente;\n- esforço respiratório ou frequência alta para a idade;\n- piora da doença de base;\n- hipotensão.\n\nNa criança, o guia manda olhar também ==asa de nariz, cianose, tiragem, desidratação e inapetência==. Este menino tem tiragem, 93% e não aceita líquidos. Um item bastaria.\n\nO texto da USP escreve \"abaixo de 95%\", que dá no mesmo [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 550]].\n\n### Por que não usar o corte da bronquiolite\n\nNa bronquiolite, muitos serviços aceitam 90 a 92% antes de dar oxigênio. Aquele corte responde a \"quem precisa de oxigênio\". O de 94% responde a ==\"quem é um caso grave de síndrome gripal\"==, para tratar cedo e para vigilância. Perguntas diferentes, números diferentes.\n\n### Quatro verbos\n\n1. **Internar**, com sinais vitais repetidos nas primeiras quatro horas [[Guia de influenza do Ministério da Saúde, 2023, p. 19]].\n2. **Tratar**: oseltamivir de imediato, hidratação e oxigênio conforme a necessidade.\n3. **Coletar** secreção respiratória, de preferência antes da primeira dose, ==sem atrasá-la==.\n4. **Notificar**: todo caso hospitalizado é de notificação obrigatória [[Guia de influenza do Ministério da Saúde, 2023, p. 44]].\n\nRadiografia está indicada nesse grupo [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]. Antibiótico entra se houver suspeita de bactéria.\n\n### Quem vai para a terapia intensiva\n\nChoque que não responde a volume, insuficiência respiratória com hipoxemia apesar do oxigênio, disfunção de outros órgãos [[Guia de influenza do Ministério da Saúde, 2023, p. 20]].\n\n### Mude um dado do caso\n\nCom 97%, sem tiragem e bebendo bem, seria síndrome gripal. Aos 3 anos, ele ainda teria a idade como condição de risco e receberia oseltamivir em casa.\n\n> **Na prova:** síndrome gripal com 94% ou menos já é grave, mesmo em criança que conversa com você.\n\n### Por que esta questão foi criada\n\nEm 2013, questão 50, o TEP ligou a dispneia à indicação de oseltamivir. Esta questão pede o nome dessa gravidade e os deveres que vêm com ele.",
+  "correta": "**C: Síndrome respiratória aguda grave; internar, tratar, coletar e notificar.** Ele tem febre súbita, tosse e mialgia, mais tiragem, saturação de 93% e recusa de líquidos, o que define a forma grave [[Guia de influenza do Ministério da Saúde, 2023, p. 15]]. O guia manda internar, iniciar o antiviral na suspeita e coletar amostra [[Guia de influenza do Ministério da Saúde, 2023, p. 19]]. Casos hospitalizados são notificados [[Guia de influenza do Ministério da Saúde, 2023, p. 44]].",
+  "incorretas": {
+   "A": "**Síndrome gripal com retorno.** O remédio está certo, e o lugar não. Tiragem e hipoxemia já o tiraram dessa categoria [[Guia de influenza do Ministério da Saúde, 2023, p. 15]]. Em 48 horas em casa, sem beber, ele pode desidratar e piorar a oxigenação. A conduta serviria ao mesmo menino com 97%, sem esforço e bem hidratado.",
+   "B": "**Saturação acima de 92%.** Importa um corte de outra doença. Para a síndrome gripal, o limite é 94% [[Guia de influenza do Ministério da Saúde, 2023, p. 15]]. E, mesmo que a saturação fosse normal, a tiragem seria suficiente. Além disso, menor de 5 anos tem indicação de antiviral, e não só de sintomáticos [[Guia de influenza do Ministério da Saúde, 2023, p. 17 e 18]].",
+   "D": "**Tratar após o resultado.** A classificação está correta, e o atraso, não. O guia pede início imediato, ==independentemente da coleta de material== [[Guia de influenza do Ministério da Saúde, 2023, p. 19]]. O resultado pode demorar mais do que a janela de melhor efeito. Coletar primeiro é bom quando a coleta está à mão."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 15, 17, 18, 19, 20 e 44",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "550 e 551"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "Ela está bem hoje. A gestação faz com que \"bem hoje\" valha menos do que parece.\n\n### Um corpo que respira com menos folga\n\nO útero empurra o diafragma, o coração trabalha mais, a imunidade se ajusta para tolerar o feto. O guia lembra que a mortalidade das gestantes foi maior ==na pandemia de 2009== e as coloca entre os grupos de risco, em ==qualquer idade gestacional e até duas semanas depois do parto== [[Guia de influenza do Ministério da Saúde, 2023, p. 18 e 20]]. Aborto e parto prematuro estão entre as complicações [[Guia de influenza do Ministério da Saúde, 2023, p. 11]].\n\n### A regra é simples\n\nToda gestante ou puérpera com síndrome gripal ==recebe oseltamivir, mesmo sem complicação e mesmo vacinada== [[Guia de influenza do Ministério da Saúde, 2023, p. 21]]. Dose habitual de adulto: 75 mg de 12 em 12 horas, por 5 dias [[Guia de influenza do Ministério da Saúde, 2023, p. 24]].\n\nO benefício é maior nos primeiros três dias, e ainda existe um pouco depois [[Guia de influenza do Ministério da Saúde, 2023, p. 23]].\n\n### O medo do remédio\n\nA família vai perguntar se faz mal ao bebê. A resposta do guia: ==não é contraindicado, e a segurança foi demonstrada== [[Guia de influenza do Ministério da Saúde, 2023, p. 21]]. O risco que se conhece é o da gripe sem tratamento. A febre da mãe também deve ser controlada, com paracetamol como primeira opção.\n\n### O que conferir na consulta\n\n| Sinal | Alarme na gestante |\n|---|---|\n| Frequência respiratória | acima de 20 |\n| Frequência cardíaca | acima de 100 |\n| Saturação | abaixo de 94%, conforme o guia |\n\nFonte: guia do Ministério da Saúde, 2023, p. 20 e 21.\n\nFalta de ar é queixa comum na gravidez. Com síndrome gripal, ela deve ser levada a sério. Radiografia necessária não se adia por causa da gestação [[Guia de influenza do Ministério da Saúde, 2023, p. 21]].\n\n### Por que isso é pediatria\n\nEla é adolescente, e o bebê será seu paciente. A vacina na gestação protege os dois: menores de 6 meses não podem ser vacinados e dependem da mãe [[Nelson, 22ª ed., cap. 305, p. 2025]].\n\n> **Na prova:** gestante com síndrome gripal sai da consulta com oseltamivir, sem esperar piora nem exame.\n\n### Por que esta questão foi criada\n\nEm 2003, questão 57, o TEP perguntou quem deve ter prioridade na vacina da gripe. Esta questão usa outro grupo de risco, a gestante, e mostra que a vacina não dispensa o tratamento.",
+  "correta": "**C: Iniciar hoje, na dose de adulto, em casa.** Gestação é condição de risco, e o guia indica o antiviral em toda gestante com síndrome gripal, complicada ou não, vacinada ou não [[Guia de influenza do Ministério da Saúde, 2023, p. 21]]. O quadro começou há um dia, no melhor momento. Os sinais vitais permitem tratar em casa, com retorno orientado.",
+  "incorretas": {
+   "A": "**Contraindicado na gestação.** O guia diz o contrário [[Guia de influenza do Ministério da Saúde, 2023, p. 21]]. O medo faz sentido com outros remédios e com vacinas de vírus vivo. Para o oseltamivir, deixar de tratar é o risco maior. A dúvida que caberia é o ajuste de dose, em caso de doença renal.",
+   "B": "**Esperar a falta de ar.** Transforma um tratamento preventivo de complicação em resgate. Quando a dispneia surge, a doença já avançou para o pulmão, e parte do benefício se perdeu [[Guia de influenza do Ministério da Saúde, 2023, p. 23]]. Observar sem antiviral seria aceitável em adolescente saudável, não grávida, com quadro leve.",
+   "D": "**Vacinada e com quadro leve.** Os dois argumentos são verdadeiros e insuficientes. A vacina protege de forma parcial, e o quadro leve é justamente aquele em que o remédio ainda evita a piora. O guia menciona as duas situações para dizer que não mudam a indicação [[Guia de influenza do Ministério da Saúde, 2023, p. 21]]."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 11, 18, 20, 21, 23 e 24",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2025"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Para quase toda criança exposta à gripe, a resposta é observar. Esta menina está no \"quase\".\n\n### Quem recebe prevenção com antiviral\n\nO guia do Ministério começa com uma negativa: não recomenda a quimioprofilaxia, ==exceto== em duas situações [[Guia de influenza do Ministério da Saúde, 2023, p. 35]]:\n\n1. pessoa com ==deficiência imunológica grave ou em uso de imunossupressores==, depois do contato;\n2. residente de risco em instituição de longa permanência, durante surto.\n\nO motivo da restrição é a resistência. A USP é mais aberta e inclui o grupo de risco não vacinado, ou vacinado há menos de duas semanas [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 554]]. Pelas duas fontes, ela entra.\n\n### As condições de tempo\n\nSó vale começar ==até 48 horas depois da última exposição== [[Guia de influenza do Ministério da Saúde, 2023, p. 35]]. O contato foi ontem. Dá tempo, mas o remédio não pode esperar a consulta da semana que vem.\n\n### A dose é a mesma, o ritmo muda\n\n| | Tratamento | Prevenção |\n|---|---|---|\n| Quantidade por dose | 45 mg, de 15 a 23 kg | 45 mg, de 15 a 23 kg |\n| Intervalo | 12 em 12 horas | ==uma vez ao dia== |\n| Duração | 5 dias | 7 a 10 dias, conforme a fonte |\n\nFonte: guia do Ministério, p. 24, 35 e 36; Nelson, p. 2024; Pronto-Socorro USP, p. 554.\n\nSobre a duração, as fontes não coincidem. O Nelson usa ==7 dias depois da última exposição== [[Nelson, 22ª ed., cap. 305, p. 2024]]. O guia traz os 7 dias no texto e ==10 dias na tabela== [[Guia de influenza do Ministério da Saúde, 2023, p. 35 e 36]]. A USP usa 10. Combine com a oncologia.\n\n### O remédio não fecha a porta\n\nEle reduz o risco, não o elimina. Se aparecer febre, ela é uma criança com ==neutropenia febril==: hospital, culturas e antibiótico na primeira hora, junto com a dose de tratamento.\n\n### E a vacina?\n\nA inativada protege menos durante a quimioterapia. Quando dá para planejar, o melhor é aplicá-la pelo menos ==duas semanas antes== do ciclo, em data combinada com a equipe [[Red Book 2024, influenza, p. 520]]. Vacine a casa inteira.\n\n> **Na prova:** prevenção é a mesma quantidade do tratamento, uma vez ao dia, para poucos escolhidos.\n\n### Por que esta questão foi criada\n\nEm 2001, questão 48, o TEP tratou da vacinação da criança com HIV, em que a influenza fazia parte do esquema. Esta questão segue com a imunossuprimida, agora já exposta ao vírus.",
+  "correta": "**A: 45 mg uma vez por dia, começando hoje.** Ela tem imunossupressão grave, o contato foi há menos de 48 horas e não há sintomas, o que preenche a indicação [[Guia de influenza do Ministério da Saúde, 2023, p. 35]]. Entre 15 e 23 kg, a dose é de 45 mg, dada uma vez ao dia na prevenção [[Guia de influenza do Ministério da Saúde, 2023, p. 36]]. Febre durante o uso muda tudo e exige hospital.",
+  "incorretas": {
+   "B": "**45 mg de 12 em 12 horas.** É o esquema de tratamento, para quem já está doente [[Guia de influenza do Ministério da Saúde, 2023, p. 24]]. Ela não tem sintomas. Se tivesse febre ou tosse, essa seria a dose, com avaliação no hospital. Usar o tratamento como prevenção dobra os efeitos adversos e termina cedo demais.",
+   "C": "**Esperar febre ou tosse.** É a orientação correta para o irmão saudável de um caso, e aqui custa caro. Com neutropenia, a primeira febre já é emergência. O prazo de 48 horas para a prevenção também terá passado [[Guia de influenza do Ministério da Saúde, 2023, p. 35]]. Observar cabe a quem tem defesa para esperar.",
+   "D": "**Dose única.** Soa como meio-termo e não existe para o oseltamivir. O remédio só protege enquanto está no corpo [[Red Book 2024, influenza, p. 522]], e a incubação vai de 1 a 4 dias [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1928]]. Uma dose cobriria o primeiro dia e a deixaria exposta nos seguintes."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 24, 35 e 36",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "554"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2024"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "520 e 522"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1928 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "O aniversário muda a idade. Não muda o que o sistema imunológico viu até hoje.\n\n### Por que duas doses\n\nNa criança pequena, a primeira vacina apresenta o vírus. A segunda ==transforma apresentação em proteção==. O Tratado explica que, antes dos 9 anos, muitas ainda não tiveram contato com o vírus e respondem menos a uma dose só [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1934]]. A regra ficou assim:\n\n| Idade no início da vacinação | Primeira vez | Anos seguintes |\n|---|---|---|\n| 6 meses a 8 anos | ==duas doses, com 4 semanas== | uma dose |\n| 9 anos ou mais | uma dose | uma dose |\n\nFonte: Tratado SBP, vol. 1, p. 1934; vol. 2, p. 28 e 29; Red Book 2024, p. 517 e 518.\n\n### E quem está na fronteira?\n\nO Red Book responde a esta situação exata: a criança de 8 anos que precisa de duas doses ==deve receber as duas, ainda que complete 9 entre uma e outra== [[Red Book 2024, influenza, p. 518]]. O esquema é definido no dia em que começa.\n\nA proteção se completa ==uma a duas semanas depois da segunda dose== [[Red Book 2024, influenza, p. 518]]. Por isso ela deve ser marcada já, antes do pico do inverno.\n\n### Detalhes que caem\n\n- O intervalo mínimo é de 4 semanas. Encurtar pode invalidar a dose.\n- As duas doses não precisam ser da mesma marca [[Red Book 2024, influenza, p. 518]].\n- Quem tomou uma única dose em anos anteriores e nunca completou ainda precisa de duas nesta temporada, segundo o Red Book.\n- No Brasil, a campanha gratuita inclui crianças de 6 meses a menos de 6 anos no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 28 e 29]], e a menos de 5 anos no guia de 2023 [[Guia de influenza do Ministério da Saúde, 2023, p. 41]]. ==Público da campanha não é o mesmo que indicação==. Ele pode ser vacinado fora dela.\n\n### Mude um dado do caso\n\nSe a primeira dose da vida fosse aplicada no dia do aniversário de 9 anos, uma bastaria.\n\n> **Na prova:** olhe a idade na primeira dose e o número de doses anteriores. O aniversário no meio do caminho não conta.\n\n### Por que esta questão foi criada\n\nEm 2009, questão 50, o TEP comparou irmãos de 6 e de 10 anos: duas doses para um, uma para o outro. Esta questão põe a criança bem na linha que separa os dois.",
+  "correta": "**D: Aplicar depois de quatro semanas, mesmo com 9 anos.** Ele começou antes dos 9 anos e nunca tinha sido vacinado, então precisa de duas doses com pelo menos 4 semanas de intervalo. O Red Book orienta manter a segunda mesmo que a criança complete 9 anos no período [[Red Book 2024, influenza, p. 518]]. Basta agendar.",
+  "incorretas": {
+   "A": "**Cancelar.** Aplica a regra da idade no dia errado. Uma dose serve a quem ==começa== com 9 anos ou mais [[Red Book 2024, influenza, p. 517]]. Ele começou antes, e a primeira dose pode não ter bastado para proteger. Cancelar daria à família a impressão de um esquema completo que não existe.",
+   "B": "**Adiar para o ano seguinte.** Deixa o menino com meia proteção no inverno que está chegando. E não resolve: a vacina muda todo ano, e a dose do próximo outono será a daquela temporada. O adiamento só se justifica em doença febril moderada ou grave, até a melhora [[Red Book 2024, influenza, p. 521]].",
+   "C": "**Aplicar em duas semanas.** Tenta ganhar da data de aniversário e perde a eficácia. O intervalo mínimo é de 4 semanas [[Red Book 2024, influenza, p. 518]]; o Tratado fala em um mês [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1934]]. Dose dada antes do tempo pode não valer. Como o aniversário não interfere, a pressa é inútil."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1934 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1",
+    "pagina": "28 e 29 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "517, 518 e 521"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 41",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "O primeiro impulso é afastar. O guia propõe algo mais difícil e melhor: deixar perto com método.\n\n### O que passa, e por onde\n\nA gripe viaja em ==gotículas e pelas mãos==. O perigo está no rosto próximo, na tosse e nos dedos, e não no leite. Proteja esses três pontos e o bebê pode continuar mamando.\n\n### As medidas do guia\n\nPara mãe com sintomas e recém-nascido estável [[Guia de influenza do Ministério da Saúde, 2023, p. 33]]:\n\n- quarto privativo para os dois, de preferência;\n- berço a pelo menos ==1 metro== da cama da mãe;\n- ==máscara cirúrgica== durante o cuidado e a mamada;\n- mãos limpas sempre antes de tocar no bebê e depois de tocar em nariz ou boca;\n- etiqueta respiratória;\n- equipe com precauções padrão e para gotículas.\n\nIsso continua por até ==sete dias do início da doença ou 24 horas depois de cessarem febre e sintomas respiratórios==, o que durar mais, enquanto estiver internada.\n\n### Trate a mãe hoje\n\nPuérpera até duas semanas depois do parto é grupo de risco [[Guia de influenza do Ministério da Saúde, 2023, p. 18]]. Recebe oseltamivir mesmo sem complicação [[Guia de influenza do Ministério da Saúde, 2023, p. 21]]. Tratá-la cuida dela e diminui o tempo de contágio.\n\n### E o bebê?\n\nPrevenção com antiviral ==não é recomendada antes dos 3 meses==, salvo situação julgada crítica [[Guia de influenza do Ministério da Saúde, 2023, p. 36]] [[Red Book 2024, influenza, p. 522]]. Vigie temperatura, sucção, respiração e cor. Recém-nascido com febre ou mamando mal é avaliado como possível sepse e, se houver suspeita de influenza, pode receber tratamento, que é outra história.\n\n### Quem mais entra no quarto\n\nO pai que tosse, a tia que veio ajudar, o irmão com coriza. ==Um acompanhante saudável== para as trocas e o banho reduz a exposição e deixa a mãe descansar. Contatos com 6 meses ou mais devem estar vacinados, porque o bebê ainda não pode ser [[Nelson, 22ª ed., cap. 305, p. 2025]].\n\n> **Na prova:** mãe com influenza amamenta, de máscara e com mãos limpas. Leite não é a via do problema.\n\n### Por que esta questão foi criada\n\nEm 2016, questão 36, o doente era o lactente. Esta questão volta alguns meses, ao alojamento conjunto, onde a decisão certa evita que ele adoeça.",
+  "correta": "**B: Manter juntos e no peito, com máscara, mãos limpas e berço a 1 metro.** O guia mantém mãe e bebê estável no mesmo quarto, com distância de 1 metro entre os leitos, máscara no cuidado e na amamentação e higiene das mãos [[Guia de influenza do Ministério da Saúde, 2023, p. 33]]. O leite continua sendo oferecido. A mãe deve receber oseltamivir, por ser puérpera [[Guia de influenza do Ministério da Saúde, 2023, p. 21]].",
+  "incorretas": {
+   "A": "**Separar e dar fórmula.** Tira do bebê o leite, atrapalha a descida e não é o que o guia pede para o recém-nascido estável [[Guia de influenza do Ministério da Saúde, 2023, p. 33]]. A separação pode ser necessária se a mãe estiver grave demais para cuidar dele. Mesmo então, o leite ordenhado com higiene pode ser oferecido.",
+   "C": "**Juntos, sem peito.** Mantém a proximidade, que transmite, e retira o leite, que não é o problema. O remédio da mãe também não exige pausa. Cinco dias sem mamar na primeira semana podem encerrar a amamentação. O cuidado está na máscara e nas mãos.",
+   "D": "**Oseltamivir preventivo.** A primeira parte está correta. O antiviral preventivo não é recomendado abaixo de 3 meses, por falta de dados, salvo em situação crítica [[Guia de influenza do Ministério da Saúde, 2023, p. 36]]. Este bebê está bem e pode ser vigiado. Se ele adoecesse, o ==tratamento== seria possível desde o nascimento."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 18, 21, 33 e 36",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "522"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2025"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "A pergunta é ótima. O sarampo usa o mesmo rosto há décadas; a gripe muda o penteado todo inverno.\n\n### Duas proteínas na capa\n\nO vírus tem duas proteínas de superfície que dão nome aos subtipos, como H1N1:\n\n- ==hemaglutinina, o H==: gruda na célula e é o principal alvo dos anticorpos [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1928]];\n- ==neuraminidase, o N==: solta os vírus novos para que infectem outras células [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1929]]. É ela que o oseltamivir bloqueia.\n\n### Mudança pequena, mudança grande\n\n| | Pequena, *drift* | Grande, *shift* |\n|---|---|---|\n| O que ocorre | mutações pontuais | troca por um H ou N novo para humanos |\n| Ritmo | contínuo | raro |\n| Resultado | ==epidemia de cada temporada== | ==possível pandemia== |\n| Tipo de vírus | A e B | só A |\n\nFonte: Red Book 2024, p. 512; Nelson, p. 2020; Tratado SBP, p. 1928.\n\nUma divergência: o Tratado associa a mudança pequena ao tipo A, enquanto Red Book e Nelson a descrevem ==em A e B==. A vacina, que traz cepas dos dois tipos, segue essa segunda lógica.\n\nA pandemia de 2009 é o exemplo da mudança grande: um H1N1 com genes de origem suína encontrou uma população com pouca defesa [[Red Book 2024, influenza, p. 512]].\n\n### O segundo motivo\n\nMesmo quando a vacina repete as cepas do ano anterior, ela deve ser tomada de novo, porque ==os anticorpos caem ao longo dos meses== [[Guia de influenza do Ministério da Saúde, 2023, p. 41]]. São duas razões somadas: o alvo muda e a defesa enfraquece.\n\n### Como contar aos pais\n\n\"O sarampo é sempre igual, e o corpo guarda bem a lembrança. A gripe troca um pouco de roupa a cada ano, e a lembrança desbota. A vacina atualiza a foto.\"\n\nConte também o que ela não faz: não evita resfriado e não garante zero gripe. Diminui a chance de adoecer e de complicar.\n\n> **Na prova:** *drift*, epidemia sazonal. *Shift*, pandemia, só com influenza A.\n\n### Por que esta questão foi criada\n\nEm 2009, questão 50, o esquema correto incluía uma dose anual para os irmãos. Esta questão explica o motivo dessa palavra, anual.",
+  "correta": "**A: O vírus sofre pequenas mutações, e os anticorpos caem com o tempo.** As mutações pontuais da hemaglutinina criam cepas que escapam da imunidade anterior [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1928]], e por isso a composição é revista. O guia acrescenta que a dose anual vale até quando as cepas se repetem, porque os anticorpos diminuem [[Guia de influenza do Ministério da Saúde, 2023, p. 41]].",
+  "incorretas": {
+   "B": "**Troca de tipo.** Os tipos A, B e C são vírus diferentes, e um não vira o outro. A e B circulam na mesma temporada, em proporções que variam, e o C causa quadros leves e esporádicos [[Red Book 2024, influenza, p. 512]]. O que muda são detalhes da superfície dentro de cada tipo.",
+   "C": "**Vírus vivo eliminado.** As vacinas usadas no Brasil são inativadas [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 553]]. E vacina viva não perde efeito porque o corpo a elimina: a do sarampo é viva e deixa memória duradoura. O que conta é o quanto a proteção dura e o quanto o vírus muda.",
+   "D": "**Completar o esquema.** O esquema da vacina da gripe não termina. Quem tomou duas doses no primeiro ano está bem preparado, e mesmo assim recebe uma dose por temporada [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1934]]. Reforço para completar combina com tétano e coqueluche, em que o alvo permanece o mesmo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1928, 1929 e 1934 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "512"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2020"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 41",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "553"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "A máscara muda conforme o que se faz com a criança, e não só conforme o vírus que ela tem.\n\n### Gota pesada, gota leve\n\nTosse, fala e espirro lançam gotículas que caem perto, em cerca de ==1 metro==. A máscara cirúrgica barra esse caminho. Alguns procedimentos quebram a secreção em partículas menores que ==flutuam por mais tempo==. Para elas, é preciso respirador.\n\n### O quadro do guia\n\n| Situação | O que usar |\n|---|---|\n| Todo paciente | precaução padrão: mãos, luvas e avental para secreções |\n| Influenza suspeita ou confirmada | padrão + ==gotículas: máscara cirúrgica a menos de 1 metro== |\n| Intubação, aspiração, nebulização | ==respirador N95 ou PFF2==, óculos, luvas e avental |\n| Transporte | máscara cirúrgica no paciente |\n\nFonte: guia do Ministério da Saúde, 2023, p. 29 e 30.\n\nAs mãos continuam na conta. O vírus pode ficar ==até 24 horas em superfícies== [[Red Book 2024, influenza, p. 512]], e ali a máscara não ajuda.\n\n### Quanto tempo\n\nQuarto privativo por ==sete dias== desde o início dos sintomas, ou até 24 horas depois do fim da febre e dos sintomas respiratórios, sem antitérmico [[Guia de influenza do Ministério da Saúde, 2023, p. 30]]. O Red Book mantém as gotículas durante toda a doença no hospital [[Red Book 2024, influenza, p. 517]]. Crianças pequenas e imunocomprometidos podem eliminar vírus por ==10 dias ou mais== [[Red Book 2024, influenza, p. 513]], e a prudência cresce com eles.\n\nSem quarto próprio, 1 metro entre leitos e crianças com o mesmo diagnóstico juntas.\n\n### A melhor precaução é evitar o procedimento\n\nNebulização sem necessidade espalha aerossol e não trata influenza. Se ela chiar e precisar de broncodilatador, ==spray com espaçador== resolve com menos partículas no ar.\n\n### E quem cuida\n\nProfissional com síndrome gripal se afasta até 24 horas depois do fim da febre [[Guia de influenza do Ministério da Saúde, 2023, p. 31]]. Vacina anual da equipe também é precaução.\n\n> **Na prova:** influenza é gotícula. O respirador entra na intubação, na aspiração e na nebulização.\n\n### Por que esta questão foi criada\n\nEm 2006, questão 22, o TEP protegeu com vacina um lactente com doença crônica. Dentro do hospital, crianças como aquela dependem também de barreiras, e é isso que esta questão cobra.",
+  "correta": "**D: Gotículas, com máscara cirúrgica; máscara N95 nos procedimentos com aerossol.** O guia soma precaução para gotículas à precaução padrão, com máscara cirúrgica perto do paciente [[Guia de influenza do Ministério da Saúde, 2023, p. 29]]. Em aspiração, intubação e nebulização, pede respirador N95 ou equivalente, óculos, luvas e avental [[Guia de influenza do Ministério da Saúde, 2023, p. 30]]. O Red Book também indica gotículas [[Red Book 2024, influenza, p. 517]].",
+  "incorretas": {
+   "A": "**Só precaução padrão.** Ela é a base e vale para todos, mas não protege o rosto de quem se aproxima de uma criança que tosse. A influenza exige a camada de gotículas [[Guia de influenza do Ministério da Saúde, 2023, p. 29]]. Só a padrão bastaria para uma internação sem doença transmissível por via respiratória.",
+   "B": "**Contato apenas.** Avental e luvas ajudam, porque a mão e a superfície transmitem. Falta a máscara, que cobre a principal via. O contato como foco combina mais com diarreia infecciosa ou escabiose. No lactente com vírus ainda desconhecido, somar contato e gotículas é razoável.",
+   "C": "**Aerossóis o tempo todo.** Pressão negativa e N95 contínua são para tuberculose, sarampo e varicela. Na influenza, aerossóis a curta distância podem ocorrer [[Red Book 2024, influenza, p. 512 e 513]], mas a recomendação de rotina é gotículas. Gastar o respirador no corredor pode fazer faltar na intubação."
+  },
+  "referencias": [
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 29, 30 e 31",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "512, 513 e 517"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Uma coisa veio depois da outra. A mãe concluiu, com lógica, que uma causou a outra. Comece reconhecendo isso.\n\n### O que havia na seringa\n\nAs vacinas usadas no Brasil têm ==vírus inativado, incapaz de causar a doença== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 553]]. O Nelson é igualmente direto: nem a vacina inativada nem a atenuada, usada em outros países, causam influenza [[Nelson, 22ª ed., cap. 305, p. 2025]].\n\n### Então, o que ela teve?\n\nA campanha acontece no outono, quando os vírus respiratórios circulam. Três explicações cobrem quase todos os relatos:\n\n1. ==Outro vírus==, como o rinovírus. Coriza e tosse, sem febre alta nem dor no corpo, combinam com resfriado.\n2. ==Influenza já em incubação==, que vai de 1 a 4 dias [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1928]].\n3. ==Reação à vacina==: dor no local, mal-estar ou febre no primeiro dia, sem coriza [[Red Book 2024, influenza, p. 521]].\n\nA proteção leva uma a duas semanas para se formar. Quem se contamina antes disso adoece apesar da vacina.\n\n### Por que insistir com esta menina\n\nDiabetes é condição de risco para gripe complicada [[Guia de influenza do Ministério da Saúde, 2023, p. 18]], e a infecção pode descompensar a glicemia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]]. Ela tem indicação de vacina ==em qualquer idade==, por causa da doença [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]].\n\n### A conversa que funciona\n\n- Ouça: \"entendo por que a senhora ligou uma coisa à outra\".\n- Explique em uma frase: \"o vírus da vacina está morto, não consegue virar gripe\".\n- Diga o limite: ela pode pegar gripe mesmo vacinada, com menos chance de complicar.\n- Combine o que fazer se vier febre, inclusive com a insulina e as cetonas.\n- Pergunte pela família: ==irmãos e pais vacinados== protegem a menina.\n\n### O que contraindica\n\nAnafilaxia a dose anterior da vacina [[Red Book 2024, influenza, p. 521]]. Coriza depois da injeção não entra na lista.\n\n> **Na prova:** vacina inativada não causa gripe. Resfriado no outono é coincidência frequente.\n\n### Por que esta questão foi criada\n\nEm 2003, questão 57, uma alternativa excluía o diabetes da lista de prioridade da vacina, e estava errada. Esta questão traz a menina com diabetes de volta, agora com a recusa da mãe.",
+  "correta": "**C: Vacinar: o vírus é inativado, e ela tem maior risco de complicação.** A vacina inativada não produz influenza [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 553]], e o quadro do ano passado é compatível com outro vírus da estação. Diabetes aumenta o risco de complicações [[Guia de influenza do Ministério da Saúde, 2023, p. 18]] e dá direito à vacina [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]. Explicar, sem repreender, aumenta a chance de ela aceitar.",
+  "incorretas": {
+   "A": "**Vacina causa gripe leve.** Confirma um engano e deixa sem proteção quem mais precisa. Não há vírus vivo na vacina brasileira, e o diabetes não muda isso. A reação possível é dor, mal-estar ou febre curta [[Red Book 2024, influenza, p. 521]]. Uma recusa teria base se houvesse anafilaxia anterior.",
+   "B": "**Oseltamivir no inverno.** Antiviral não substitui vacina [[Red Book 2024, influenza, p. 522]]. Seriam meses de cápsulas, com vômitos, custo e pressão para resistência, e a proteção acabaria no dia da última dose. Esse recurso fica para exposição pontual de criança com imunossupressão grave [[Guia de influenza do Ministério da Saúde, 2023, p. 35]].",
+   "D": "**Só se a campanha incluir a idade.** A faixa etária da campanha se aplica à criança saudável. Ela tem doença crônica, que garante a vacina por outra porta [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]] [[Guia de influenza do Ministério da Saúde, 2023, p. 41]]. A frase nega um direito por ler apenas a primeira linha do cartaz."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "553"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2025"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1928, 1932 e 1935 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "521 e 522"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 18, 35 e 41",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "O livro antigo não mentiu. O vírus é que não ficou parado esperando a próxima edição.\n\n### Três fechaduras diferentes\n\n| Classe | Alvo | Vírus | Situação |\n|---|---|---|---|\n| Amantadina, rimantadina | canal ==M2== | só A | ==não recomendada== |\n| Oseltamivir, zanamivir, peramivir | neuraminidase | A e B | primeira escolha: oseltamivir |\n| Baloxavir | endonuclease | A e B | dose única, com limite de idade |\n\nFonte: Tratado SBP, p. 1935; Nelson, p. 2022; Red Book 2024, p. 515 e 516.\n\nO M2 é o canal que ajuda o vírus A a se abrir dentro da célula. O vírus B não tem essa proteína, e por isso o remédio nunca serviu para ele [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]].\n\n### O que aconteceu com ela\n\nMudanças pequenas no gene do M2 bastaram para o vírus escapar. Elas se espalharam pelo mundo. O Nelson descreve ==resistência disseminada entre os vírus A em circulação== e não recomenda mais a classe [[Nelson, 22ª ed., cap. 305, p. 2022]]. Associar dois remédios só soma força quando os dois funcionam. Com um deles inútil, sobram os efeitos adversos.\n\n### Outros extras que não ajudam\n\nO texto da USP lista o que não traz benefício na síndrome gripal: ==corticoide, macrolídeo e imunoglobulina== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 553]]. O guia de 2023 também retirou o zanamivir da recomendação [[Guia de influenza do Ministério da Saúde, 2023, p. 24]], embora USP, Red Book e Nelson ainda o citem como alternativa em maiores de 7 anos.\n\n### O que realmente melhora o resultado\n\n- oseltamivir cedo, na dose certa e até o fim;\n- oxigênio e líquido na medida;\n- busca de bactéria se a febre voltar;\n- ==rever o diagnóstico== se ela não melhora: pneumonia, miocardite, outra infecção.\n\nEm imunossuprimidos, o vírus pode se multiplicar por mais tempo e criar resistência também ao oseltamivir [[Guia de influenza do Ministério da Saúde, 2023, p. 26 e 27]]. Nesse caso, chame a infectologia, e não a amantadina.\n\n### Mude um dado do caso\n\nSe o teste mostrasse influenza B, a amantadina não teria lugar nem no livro antigo.\n\n> **Na prova:** amantadina, M2, só vírus A e resistência. Oseltamivir, neuraminidase, A e B.\n\n### Por que esta questão foi criada\n\nEm 2016, questão 36, o TEP pôs o oseltamivir entre antibióticos e outros antivirais. Esta questão refina a escolha: por que ele, e não outro remédio que também leva o nome de antigripal.",
+  "correta": "**B: Porque os vírus A em circulação são, em grande parte, resistentes.** A resistência aos bloqueadores do canal M2 é ampla entre os vírus A, e o Nelson não recomenda mais a classe [[Nelson, 22ª ed., cap. 305, p. 2022]]. O Tratado já aponta a resistência e os efeitos adversos como seus limites [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]. Fica o oseltamivir, com suporte e reavaliação diária.",
+  "incorretas": {
+   "A": "**Só age contra o B.** Está invertido. A amantadina bloqueia o canal M2, que existe no vírus A e falta no B [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]. Quem decora ao contrário pode achar que ela serviria quando o teste mostra B. Hoje não serve para nenhum dos dois.",
+   "C": "**Corta o efeito da vacina.** O conflito entre antiviral e vacina existe com a vacina de vírus ==vivo atenuado==, que precisa se multiplicar [[Red Book 2024, influenza, p. 522]]. A inativada não depende disso e pode ser usada junto. E a pergunta trata de uma criança doente, em que a vacina não está em jogo.",
+   "D": "**Mesma proteína do oseltamivir.** São alvos distintos: M2 para a amantadina, neuraminidase para o oseltamivir [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]. Foi justamente essa diferença que animou o residente. A ideia de atacar por dois lados é boa em tese. Falha porque um dos lados já não responde."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 11 (Influenza)",
+    "pagina": "1935 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2022"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "553"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Influenza",
+    "pagina": "515, 516 e 522"
+   },
+   {
+    "livro": "Guia de Manejo e Tratamento de Influenza, Ministério da Saúde",
+    "edicao": "2023",
+    "capitulo": "Definições de caso, manejo clínico, tratamento, controle de infecção, quimioprofilaxia e vacinação",
+    "pagina": "p. 24, 26 e 27",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
