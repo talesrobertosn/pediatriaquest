@@ -48,7 +48,7 @@ function Privacidade(){
     <section><h2>O que guardamos e por quê</h2>
       <p>Usamos seu e-mail, nome quando informado e registros de sessão para identificar sua conta e controlar o acesso. O Supabase cuida do acesso e do armazenamento na nuvem. Se você escolher entrar pelo Google, recebemos dados do seu perfil para identificar você.</p>
       <p>Respostas, tempo de estudo, favoritas, anotações e metas ajudam a retomar o treino, calcular o desempenho e planejar revisões. O navegador guarda cópias locais e preferências. As respostas são sincronizadas e a cópia na nuvem pode incluir notas, favoritas, perfil e plano.</p>
-      <p>Usamos resultados para estatísticas da turma e classificações de simulados. A equipe pode consultar o progresso e analisar avaliações e relatos para corrigir problemas.</p></section>
+      <p>Usamos resultados para estatísticas da turma e classificações de simulados. O ranking entre alunos é opcional: a turma vê o apelido e o total de questões de quem escolhe participar, e sair apaga os dois da lista. A equipe pode consultar o progresso e analisar avaliações e relatos para corrigir problemas.</p></section>
     <section><h2>Se você assinar um plano</h2>
       <p>O pagamento é feito pelo Mercado Pago. Enviamos a ele o e-mail da sua conta, o plano e o valor e, no Pix, o CPF de quem paga. Não guardamos esse CPF nem recebemos os dados do cartão.</p>
       <p>Guardamos o plano, o valor, as datas, a situação e o número do pagamento para liberar o acesso, atender você e cumprir obrigações legais. Ao excluir a conta, esses registros deixam de estar ligados a ela.</p></section>

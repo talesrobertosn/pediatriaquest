@@ -72,6 +72,7 @@ export const GRUPOS: Grupo[] = [
       { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "menu-5", chaves: "errei erradas erros" },
       { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "menu-6", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
+      { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", selo: "Em preparo", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
       { destino: "/minha-pagina/perfil", rotulo: "Meus dados", texto: "Cadastre seu nome, formação e objetivo em Minha página.", icone: "menu-8", chaves: "perfil cadastro" },
       { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
     ],
@@ -118,7 +119,7 @@ export const LINKS_CELULAR: Destino[] = [
 
 /** Rodapé: três colunas curtas, como no Orto. */
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
-  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
+  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/ranking", "Ranking"], ["/treinar/provas", "Questões por prova"]] },
   { titulo: "Ferramentas", links: [["/atlas", "Atlas 3D"], ["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/exantemas", "Manual de exantemas"], ["/vacinas", "Vacinas"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
   { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Direitos autorais e fontes"], ["/minha-pagina", "Minha conta"], ["/termos", "Termos de uso"], ["/condicoes-assinatura", "Condições da Assinatura"], ["/privacidade", "Privacidade"], ["/contato", "Contato"], ["/menu", "Todas as páginas"]] },
 ];
@@ -128,14 +129,14 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = [...(investigacao ? ["investiga"] : []), "", "treinar", "provas", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
+  "minha-pagina", "conta", "flashcards", "conquistas", "ranking", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {
   if (destino === "/") return caminho === "/";
   return caminho === destino || caminho.startsWith(destino + "/")
     || (destino === "/treinar" && /^\/(sessao|questao)\//.test(caminho))
-    || (destino === "/desempenho" && caminho === "/conquistas");
+    || (destino === "/desempenho" && (caminho === "/conquistas" || caminho === "/ranking"));
 }
 
 /** Item atual do menu: igual ou "filha", e só um acende (o mais específico ganha; trechos nunca). */
