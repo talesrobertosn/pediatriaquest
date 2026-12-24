@@ -11,6 +11,7 @@ type Novidade = {
 
 // Acrescente uma linha no início.
 const catalogo: Novidade[] = [
+  {data:"2026-12-24", titulo:"Simulados de vacinação, ética e oncologia", frase:"Questões autorais comentadas passo a passo, com livro e página.", destino:"/temas", categoria:"Provas"},
   {data:"2026-12-23", titulo:"Manual de exantemas", frase:"Fotos dos livros, evolução dia a dia e casos para praticar.", destino:"/exantemas", categoria:"Ferramenta"},
   {data:"2026-12-23", titulo:"Alergia alimentar", frase:"Resumo novo, com simulados e flashcards sobre leite de vaca, dieta e anafilaxia.", destino:"/resumos/alergia-alimentar", categoria:"Resumo"},
   {data:"2026-12-23", titulo:"Responda dentro do resumo", frase:"Abra a questão da prova sem sair da leitura e veja o comentário.", destino:"/resumos/infeccao-urinaria", categoria:"Resumo"},
