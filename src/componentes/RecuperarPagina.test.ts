@@ -15,3 +15,10 @@ it("propaga falhas de API e de renderização sem sugerir atualização", () => 
     expect(() => RecuperarPagina.getDerivedStateFromError(erro)).toThrow(erro);
   }
 });
+
+it("preserva o conteúdo fora do menu e mostra a alternativa local quando o módulo falha",()=>{
+  const limite=new RecuperarPagina({children:"menu",alternativa:"continuar aqui"});
+  expect(limite.render()).toBe("menu");
+  limite.state=RecuperarPagina.getDerivedStateFromError(new TypeError("Failed to fetch dynamically imported module: /assets/Portal.js"));
+  expect(limite.render()).toBe("continuar aqui");
+});
