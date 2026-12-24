@@ -1,5 +1,6 @@
 import {estimada} from "../chaves";
-import {Barras,ResumoReal,usarProvaReal} from "../Percentuais";
+import {percentual} from "../provaReal";
+import {ResumoReal,usarProvaReal} from "../Percentuais";
 import {BotaoCartao} from "../../flashcards/Editor";
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ArrowRight, Bookmark, BookOpen, Check, Eye, EyeOff, Flag, Link2, NotebookPen, RotateCcw, Scissors, X } from "lucide-react";
@@ -17,6 +18,7 @@ import { AVISO_PROVAVEL, chaveDeCorrecao, juntarNotas, autoavaliavel, certaDoIte
 import type { Questao, SessaoProps } from "../tipos";
 
 type Props = Pick<SessaoProps,"dados"|"anotar"> & {
+  posicao?:{numero:number;total:number};
   caixaNotas:RefObject<HTMLDetailsElement>;
   /** A ordem nova guardada na sessão, e se a pessoa pediu para ver a da prova. */
   ordem:string|null; naProva:boolean; alternarOrdem:()=>void;
@@ -71,7 +73,10 @@ export function Cartao(props:Props) {
   const marcada=item.valor?.trim();
   return <article className="ped-cartao">
     <div className="ped-linha ped-metadados">
-      <strong>{q.prova.nome}{externa&&!q.prova.nome.includes(String(q.prova.ano))&&" · "+q.prova.ano} · {livro ? "Caso" : "Questão"} {q.numero}</strong>
+      <div className="ped-identidade">
+        {props.posicao&&<h2>{livro?"Caso":"Questão"} {props.posicao.numero} <small>de {props.posicao.total}</small></h2>}
+        <strong>{q.prova.nome}{externa&&!q.prova.nome.includes(String(q.prova.ano))&&" · "+q.prova.ano} · {livro ? "Caso" : "Questão"} {q.numero}</strong>
+      </div>
       <div className="ped-linha">
         {!corrigir&&<button title={(etiquetas?"Esconder":"Mostrar")+" os temas (E)"} aria-label={etiquetas?"Esconder os temas":"Mostrar os temas"} aria-pressed={etiquetas} onClick={props.alternarEtiquetas}>{etiquetas?<Eye/>:<EyeOff/>}</button>}
         <button title="Favorita (F)" aria-label="Favorita" aria-pressed={favorita} onClick={props.favoritar}><Bookmark fill={favorita?"currentColor":"none"}/></button>
@@ -81,7 +86,7 @@ export function Cartao(props:Props) {
       </div>
     </div>
     {copiado && <small role="status">{copiado}</small>}
-    {mostrarTemas && <p className="ped-tags">{temas.join(" · ")}</p>}
+    {mostrarTemas && <p className="ped-tags">{temas.map(t=><span key={t}>{t}</span>)}</p>}
     {externa && !q.enunciado?.trim() && <p>O enunciado desta questão não está no site. Com a prova em mãos, marque aqui a sua alternativa.</p>}
     {q.enunciado && <Enunciado texto={q.enunciado} grifos={item.grifos ?? []} salvar={grifos=>trocar({grifos})}/>}
     {q.imagem && <Figura tamanho={q.tamanhoImagem} url={import.meta.env.BASE_URL+"provas/"+q.imagem} indice={q.numero}/>}
@@ -104,7 +109,6 @@ export function Cartao(props:Props) {
         {!autoavaliavel(q)?marcada?"Registrar resposta":"Escreva a sua resposta":marcada?"Ver a resposta esperada":"Ver a resposta sem escrever"}</button></div>}
     </> :
     !lendo && <div className={externa && !q.alternativas?.length ? "ped-opcoes ped-externa" : "ped-opcoes"} role="group" aria-label="Alternativas">
-      {real&&<ResumoReal real={real} ano={q.prova.ano} ordem={ordem}/>}
       {alternativas.map((_,i)=>{
         const exibida=originais[i];
         const letra=letraGuardada(ordem,exibida);
@@ -113,9 +117,11 @@ export function Cartao(props:Props) {
         const riscada=!!item.riscos?.includes(letra) && !corrigir;
         const estado=corrigir && chave ? chave===letra?"certa":sua?"errada":"" : "";
         const pct=turma?.porLetra?.[letra];
+        const prova=real?.letras[letra];
+        const taxa=prova??pct;
         return <div className="ped-opcao" key={letra} data-estado={estado} data-riscada={riscada} data-marcada={sua}
-          data-recua={!real&&corrigir&&!!chave&&!estado} data-turma={!real&&pct!==undefined} data-pegadinha={turma?.pegadinha===letra}
-          style={pct!==undefined?{"--turma":pct+"%"} as CSSProperties:undefined}>
+          data-recua={!real&&corrigir&&!!chave&&!estado} data-turma={taxa!==undefined} data-pegadinha={turma?.pegadinha===letra}
+          style={taxa!==undefined?{"--turma":taxa+"%"} as CSSProperties:undefined}>
           <button type="button" aria-pressed={sua} disabled={corrigir}
             onPointerDown={e=>{aperto.current=e.pointerType==="mouse"?{x:e.clientX,y:e.clientY}:undefined}}
             onClick={e=>{
@@ -124,10 +130,14 @@ export function Cartao(props:Props) {
               if(a&&e.detail&&Math.hypot(e.clientX-a.x,e.clientY-a.y)>6) return;
               escolher(letra);
             }}>
-            <b>{exibida}</b><span>{texto}</span>{estado==="certa"?<Check aria-hidden="true"/>:estado==="errada"?<X aria-hidden="true"/>:null}
-            {estado&&<em className="ped-marca-opcao">{estado==="certa"?!q.gabarito?"Resposta provável":sua?"Sua resposta, correta":"Gabarito":"Sua resposta"}</em>}
+            <b>{exibida}</b><span>{texto}</span>
+            {prova!==undefined&&<span className="ped-turma"><strong>{percentual(prova)}</strong><small>na prova</small></span>}
+            {pct!==undefined&&<span className="ped-turma"><strong>{pct}%</strong><small>da turma</small></span>}
+            {estado&&<em className="ped-marca-opcao">
+              {estado==="certa"?<Check aria-hidden="true"/>:<X aria-hidden="true"/>}
+              {estado==="certa"?!q.gabarito?"Resposta provável":sua?"Sua resposta, correta":"Gabarito":"Sua resposta"}
+            </em>}
           </button>
-          {real?<Barras real={real} letra={letra} certa={estado==="certa"} turma={pct}/>:pct!==undefined&&<span className="ped-turma"><b>{pct}%</b><small>da turma</small></span>}
           {!corrigir && <button className="ped-riscar" aria-label={(riscada?"Restaurar":"Riscar")+" alternativa "+exibida} title={(riscada?"Restaurar ":"Riscar ")+exibida+" (Shift + "+(i+1)+")"} aria-pressed={riscada} onClick={()=>riscar(letra)}><Scissors/></button>}
         </div>;
       })}
@@ -137,6 +147,7 @@ export function Cartao(props:Props) {
       :<AcaoResponder confianca={item.confianca} marcada={!!marcada} teclas={props.dicasTeclado?letras.length:0} mudar={confianca=>trocar({confianca})}
         rotulo={marcada?"Responder "+letraExibida(ordem,marcada):"Escolha uma alternativa"} responder={props.responder}/>)}
     {corrigir && <Resultado {...{q,item,dados,turma,certa,ordem}} rotulo={l=>letraExibida(ordem,l)} agora={!abriuCorrigida} comentada={comentario}/>}
+    {!lendo&&!livro&&real&&<ResumoReal real={real} ano={q.prova.ano} ordem={ordem}/>}
     {corrigir && q.prova.preliminar && <p>Esta prova usa o gabarito preliminar da banca. Uma resposta pode ter mudado depois dos recursos.</p>}
     {corrigir && !!q.baseadaEm?.length && <p>Baseada em: {q.baseadaEm.map((chave,i)=>{
       const [id,numero]=chave.split(":");

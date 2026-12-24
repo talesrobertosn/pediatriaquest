@@ -480,7 +480,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const doTema=avulsa&&corrigir?questoesDoTema(acervo,q.tema,registros(dados),new Set([q.id])):[];
   const resumoFim=aberta==="Fim"?montarResultado(questoes,itens,simulado,estado.ordens):null;
   const veioDoResumo=history.state?.pedOrigem?.startsWith("#/resumos/");
-  return <section className="ped-sessao ped-gestos" data-espaco={prefs.espaco} ref={area} onClick={e=>{
+  return <section className="ped-sessao ped-gestos" data-espaco={prefs.espaco} data-lateral={!!lateral} ref={area} onClick={e=>{
     if(!(e.target as Element).closest('.ped-comentario a[href^="#/"]')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     if(!fim&&!gravar(marcarTempo(Date.now()))){e.preventDefault();return}
     abrirComVolta(e,q.id,undefined,{leitura,naProva});
@@ -489,7 +489,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     <div className="ped-topo" ref={barra}>
       <div className="ped-linha ped-barra">
         <button aria-label={veioDoResumo?"Voltar ao resumo":"Sair da sessão"} onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); if(veioDoResumo)history.back();else sair(); }}><ArrowLeft/><span className="ped-largo">{veioDoResumo?"Resumo":"Sair"}</span></button>
-        <h1 ref={topo} tabIndex={-1}><span className="ped-largo">{fim?"Revisão":simulado?"Simulado":avulsa?"Questão":revisao?"Revisão":"Treino"}{!avulsa&&" · "}</span>{!avulsa&&<>{pos+1} de {total}</>}</h1>
+        <h1 ref={topo} tabIndex={-1}><span className="ped-largo">{fim?"Revisão":simulado?"Simulado":avulsa?"Questão":revisao?"Revisão":"Treino"}</span>{!avulsa&&<span className="ped-posicao">{pos+1} de {total}</span>}</h1>
         {!avulsa&&<span className="ped-viva" data-destaque={!!(avisoTempo||elogio)}>{viva?<>{avisoTempo?<Clock/>:(elogio||seguidas>=3)&&<Flame/>}{viva}</>:feitas+" de "+total+" respondidas"}</span>}
         <span className="ped-oculto" role="status" aria-live="polite">{avisoTempo||elogio}</span>
         <span className="ped-tempo" role="timer" data-acabando={falta<=300000}><Clock/>{formatar(limite&&!fim ? limite-duracao : duracao)}</span>
@@ -499,7 +499,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
           <button aria-label="Aumentar o texto" title={"Aumentar o texto · "+fonte+"%"} disabled={fonte>=FONTE.max} onClick={()=>ajustar(fonte+FONTE.passo)}>A+</button></span>
         <button title="Preferências" aria-label="Preferências" onClick={()=>exibir("Preferências")}><Settings/></button>
         {!avulsa&&<button aria-haspopup="dialog" aria-label="Mapa de questões" title="Mapa (M)" onClick={()=>exibir("Mapa")}><Grid3X3/><span className="ped-largo">Mapa</span></button>}
-        {corrigir&&!avulsa&&<button className="ped-principal ped-barra__proxima" onClick={avancar}>{pos+1<total?"Próxima":fim?"Resultado":"Concluir"}<ArrowRight/></button>}
+        {corrigir&&!avulsa&&<button className="ped-principal ped-barra__proxima" onClick={avancar}><span>{pos+1<total?"Próxima":fim?"Resultado":"Concluir"}</span><ArrowRight/></button>}
       </div>
       {avulsa?null:total<=40 ? <div className="ped-trilha" role="group" aria-label={feitas+" de "+total+" respondidas"}>
         {questoes.map((v,n)=><button key={v.id} data-estado={status(v)} data-rever={!!itens[v.id]?.revisar} aria-current={n===pos?"step":undefined}
@@ -522,7 +522,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     <div className={lateral ? "ped-paineis" : undefined}>
       <div className="ped-texto" style={{"--ped-fonte":fonte/100} as CSSProperties}>
         <div className="ped-palco" ref={palco}>
-          <Cartao key={q.id} {...{q,item,dados,escolher,riscar,responder,avaliar,corrigir,simulado,caixaNotas,naProva,leitura,avancar}}
+          <Cartao key={q.id} posicao={avulsa?undefined:{numero:pos+1,total}} {...{q,item,dados,escolher,riscar,responder,avaliar,corrigir,simulado,caixaNotas,naProva,leitura,avancar}}
             trocar={trocarNoCartao} anotar={(id,texto)=>guardar(()=>anotar(id,texto))} marcar={()=>guardar(marcar)} favoritar={()=>guardar(favorita)}
             ordem={guardada} alternarOrdem={()=>mostrarNaProva(!naProva)} etiquetas={prefs[temas]} alternarEtiquetas={()=>alternar(temas)}
             dicasTeclado={prefs.dicasTeclado} alternarLeitura={()=>lerSo(!leitura)} lembrar={lembrarAntes} revelar={()=>revelar(r=>[...r,q.id])}
