@@ -14,7 +14,6 @@ import {Especialidades} from "./Especialidades";
 import {Quadros} from "./Quadros";
 import {FaixaNovidades} from "./FaixaNovidades";
 import {LEGENDA_DIA,destinoDaRodada,iniciarSessao,type Resumo} from "./dados";
-import podio from "../arte/turma/festa-pepe.webp";
 
 /** Abaixo de 10 questões o número não aparece: no começo, a contagem pequena desanima mais do que informa. */
 const MINIMO=10;
@@ -190,8 +189,6 @@ function Corpo({resumo,questoes}:{resumo:Resumo;questoes:Questao[]}){
               <progress value={e.valor} max={e.meta} aria-label={e.nome}/>
             </li>)}
           </ul>:<p className="ini-texto">Cada questão respondida conta para os emblemas e para a sua sequência de dias.</p>}
-          <div className="ini-ranking"><img src={podio} alt="" width={64} height={64} loading="lazy" decoding="async"/>
-            <p>Veja quem mais respondeu questões na turma. Participar é opcional.</p><a className="botao" href="#/ranking">Ver o ranking</a></div>
           {respondidas>=MINIMO&&<p className="ini-nota">{respondidas.toLocaleString("pt-BR")} questões diferentes respondidas neste navegador.</p>}
         </section>
       </div>

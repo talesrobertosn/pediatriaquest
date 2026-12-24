@@ -63,6 +63,8 @@ describe("catálogo do menu", () => {
     expect(barra?.secundario).toBeUndefined();
     expect(LINKS_CELULAR.map((l) => l.destino)).toContain("/temas");
     expect(LINKS_CELULAR).toHaveLength(6);
+    for (const lista of [LINKS, LINKS_CELULAR, PRINCIPAIS]) expect(lista.map((l) => l.destino)).toContain("/ranking");
+    expect(LINKS.find((l) => l.destino === "/ranking")?.secundario).toBeUndefined();
     expect(PRINCIPAIS[1].destino).toBe("/temas");
     expect(LINKS.some((l) => l.destino === "/revisao")).toBe(false);
     expect(PRINCIPAIS.map((p) => p.destino)).toContain("/revisao");
@@ -72,6 +74,8 @@ describe("catálogo do menu", () => {
     expect(estaEm("/sessao/abc", "/treinar")).toBe(true);
     expect(estaEm("/questao/tep-2010:3", "/treinar")).toBe(true);
     expect(estaEm("/conquistas", "/desempenho")).toBe(true);
+    expect(estaEm("/ranking", "/ranking")).toBe(true);
+    expect(estaEm("/ranking", "/desempenho")).toBe(false);
     expect(estaEm("/treinar", "/")).toBe(false);
     expect(estaEm("/revisao", "/resumos")).toBe(false);
   });
