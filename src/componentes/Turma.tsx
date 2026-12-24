@@ -25,7 +25,7 @@ function usePreferencias() {
     document.documentElement.dataset.tema = escuro ? "escuro" : "claro";
     document.documentElement.dataset.pausa = String(pausa);
   }, [escuro, pausa]);
-  return { escuro, pausa, guia,
+  return { escuro, pausa, guia, sossego: false,
     trocar() {
       localStorage.setItem("ped-tema", escuro ? "claro" : "escuro");
       mudarLuz(!escuro);
@@ -50,5 +50,5 @@ export const useTurma = () => useContext(Contexto)!;
 /** Sossega a turma num trecho da página (durante uma questão), sem mexer na preferência guardada. */
 export function Sossego({ ativo, children }: { ativo: boolean; children: ReactNode }) {
   const estado = useTurma();
-  return <Contexto.Provider value={ativo ? { ...estado, pausa: true } : estado}>{children}</Contexto.Provider>;
+  return <Contexto.Provider value={ativo ? { ...estado, pausa: true, sossego: true } : estado}>{children}</Contexto.Provider>;
 }

@@ -28,6 +28,7 @@ import { AguardaConta, ExigeConta } from "./componentes/ConviteConta";
 import {rotaDePerfil} from "./treino/passosPerfil";
 const CompletarPerfil=lazy(()=>import("./componentes/CompletarPerfil"));
 import { Passeio } from "./componentes/Passeio";
+import { Balao } from "./componentes/Balao";
 import { Cabecalho } from "./componentes/Cabecalho";
 import { BarraCelular } from "./componentes/BarraCelular";
 import { Rodape } from "./componentes/Rodape";
@@ -111,6 +112,7 @@ export const App = () => {
       </main>
       {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />
+      <Balao />
       <BarraCelular atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
     </>
   );

@@ -61,7 +61,7 @@ export function Inicio(){
   const aoMudar=useCallback((e:{emJogo:boolean;acertou:boolean|null})=>acompanhar(a=>a.emJogo===e.emJogo&&a.acertou===e.acertou?a:e),[]);
   const hoje=new Date(agora);
   const dataHoje=hoje.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",timeZone:"America/Sao_Paulo"});
-  const legenda=<p className="legenda">Toque na turma para escolher sua companhia. <b>Agora com {nomes[guia]}.</b></p>;
+  const legenda=<p className="legenda">Toque na turma para conversar e escolher sua companhia. <b>Agora com {nomes[guia]}.</b></p>;
   const reserva=<div className="ini-reserva" role="status">Abrindo a página…</div>;
 
   if(!aluno){
@@ -92,7 +92,7 @@ export function Inicio(){
           </div>
         </div>
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto inicio vitrine/></Sossego></div>
-        {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
+        {!amostra.emJogo && <p className="legenda">Toque na turma: a Gigi dá uma dica, o Pepê apronta e o Tatá reclama.</p>}
       </section>
       <FaixaPlanos/><Chamada/>
       <Acervo/>

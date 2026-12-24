@@ -22,6 +22,20 @@ export type AvisoPagamento={
   id:string;tipo:string;recurso:string|null;recebido:string;processado:string|null;
   situacao:"processado"|"ignorado"|"pendente"|"erro";erro:string|null;conta:string|null;nome:string|null;
 };
+/** O que cada conta mostra hoje: acesso pago, cortesia, teste, presença, limite, última compra em aberto e ritmo. */
+export type Sinal={
+  conta:string;plano:IdPlano|null;ate:string|null;renova:boolean;venceu:string|null;
+  especial:"cortesia"|"teste"|null;especial_ate:string|null;visto:string|null;oculto:boolean;usadas:number;bateu:boolean;
+  compra:string|null;compra_meio:"cartao"|"pix"|null;compra_plano:IdPlano|null;compra_centavos:number|null;compra_estado:string|null;compra_expira:string|null;
+  semana:number;anterior:number;mes:number;
+};
+export type EstudoDoDia={
+  dia:string;horas:{hora:number;hoje:number;ontem:number;semana:number}[];
+  ontem:{estudaram:number;respostas:number;cadastros:number};
+  estudaram:{conta:string;inicio:string;fim:string;respostas:number;questoes:number;avaliadas:number;certas:number}[];
+};
+export type Decisao={id:number;aviso:string;decisao:"conferido"|"ignorado"|"reaberto";nota:string|null;quando:string;autor:string|null};
+export type Divergencia={tipo:string;conta:string|null;nome:string|null;referencia:string|null;em:string|null};
 export type EmailEnviado={
   id:string;modelo:string;assunto:string;para:string|null;conta:string|null;criado:string;
   situacao:"fila"|"enviado"|"entregue"|"devolvido"|"falhou"|"reclamado";erro:string|null;
@@ -47,6 +61,7 @@ export type EstadoCarta="pendente"|"processando"|"enviado"|"adiado"|"falhou"|"in
 export type Fontes={
   pessoas:Pessoa[];dias:Dia[];relatos:Relato[];notas:ResumoNota[];
   assinantes:Assinante[];cobrancas:Cobranca[];avisosPagamento:AvisoPagamento[];
+  sinais:Sinal[];agora:EstudoDoDia;decisoes:Decisao[];auditoria:Divergencia[];
   emailsHoje:EmailEnviado[];emailsHistorico:EmailEnviado[];cartas:CartasPainel;
   configuracao:Configuracao;uso:UsoServidor;permanencia:Permanencia;
 }&FontesGestao;
@@ -66,7 +81,7 @@ export type Acesso={vendas:boolean;limite:boolean;questoes:number;flashcards:num
 export type IdFonte=keyof Fontes;
 export type Leitura<T>={estado:"pronto";dados:T}|{estado:"ausente"|"restrito"|"falha"};
 
-type Teste=(v:unknown)=>boolean;
+export type Teste=(v:unknown)=>boolean;
 const cadeia:Teste=v=>typeof v==="string";
 const logico:Teste=v=>typeof v==="boolean";
 const contagem:Teste=v=>Number.isSafeInteger(v)&&(v as number)>=0;
@@ -84,6 +99,8 @@ const estadosCarta=["pendente","processando","enviado","adiado","falhou","incert
 const email=lista(forma({id:cadeia,modelo:cadeia,assunto:cadeia,para:ou(cadeia),conta:ou(cadeia),criado:instante,
   situacao:um("fila","enviado","entregue","devolvido","falhou","reclamado"),erro:ou(cadeia)}));
 
+/** As mesmas conferências servem para a ficha, que lê uma conta por vez (ficha.ts). */
+export const confere={cadeia,logico,contagem,instante,dia,plano,meio,ou,um,lista,forma};
 const acesso=forma({vendas:logico,limite:logico,questoes:contagem,flashcards:contagem});
 
 export const definicoes:Record<IdFonte,{funcao:string;argumentos?:Record<string,unknown>;valida:Teste}>={
@@ -101,6 +118,14 @@ export const definicoes:Record<IdFonte,{funcao:string;argumentos?:Record<string,
     paga:ou(instante),primeira:logico,motivo:ou(cadeia)})(v)&&(v as Cobranca).devolvidos<=(v as Cobranca).centavos)},
   avisosPagamento:{funcao:"ped_avisos_pagamento_admin",valida:lista(forma({id:cadeia,tipo:cadeia,recurso:ou(cadeia),recebido:instante,
     processado:ou(instante),situacao:um("processado","ignorado","pendente","erro"),erro:ou(cadeia),conta:ou(cadeia),nome:ou(cadeia)}))},
+  sinais:{funcao:"ped_sinais_admin",valida:lista(forma({conta:cadeia,plano:ou(plano),ate:ou(instante),renova:logico,venceu:ou(instante),
+    especial:ou(um("cortesia","teste")),especial_ate:ou(instante),visto:ou(instante),oculto:logico,usadas:contagem,bateu:logico,compra:ou(instante),compra_meio:meio,
+    compra_plano:ou(plano),compra_centavos:ou(contagem),compra_estado:ou(cadeia),compra_expira:ou(instante),semana:contagem,anterior:contagem,mes:contagem}))},
+  agora:{funcao:"ped_agora_admin",valida:forma({dia,horas:lista(forma({hora:contagem,hoje:contagem,ontem:contagem,semana:contagem})),
+    ontem:forma({estudaram:contagem,respostas:contagem,cadastros:contagem}),
+    estudaram:lista(forma({conta:cadeia,inicio:instante,fim:instante,respostas:contagem,questoes:contagem,avaliadas:contagem,certas:contagem}))})},
+  decisoes:{funcao:"ped_avisos_decisoes_admin",valida:lista(forma({id:contagem,aviso:cadeia,decisao:um("conferido","ignorado","reaberto"),nota:ou(cadeia),quando:instante,autor:ou(cadeia)}))},
+  auditoria:{funcao:"ped_auditoria_pagamentos_admin",valida:lista(forma({tipo:cadeia,conta:ou(cadeia),nome:ou(cadeia),referencia:ou(cadeia),em:ou(instante)}))},
   emailsHoje:{funcao:"ped_emails_admin",argumentos:{modo:"hoje"},valida:email},
   emailsHistorico:{funcao:"ped_emails_admin",argumentos:{modo:"historico"},valida:email},
   cartas:{funcao:"ped_cartas_admin",argumentos:{acao:"estado"},valida:forma({ligado:logico,convites:logico,visto:ou(instante),mudou:ou(instante),hoje:dia,

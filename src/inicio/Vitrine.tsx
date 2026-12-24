@@ -40,7 +40,7 @@ export default function Vitrine({amostra}:{amostra:ReactNode}){
     <FaixaNovidades/>
 
     <section className="ini-nivel ini-aberta ini-aberta--virada" aria-labelledby="ini-convite-titulo">
-      <Cena lugar="varanda"/>
+      <Cena lugar="convite"/>
       <div className="ini-aberta__papel">
         <h2 id="ini-convite-titulo">Comece pela primeira questão</h2>
         <p>Escolha uma prova ou um tema e responda. A revisão e o cronograma se organizam a partir das suas respostas.</p>

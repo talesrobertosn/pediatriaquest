@@ -5,10 +5,14 @@ import {useTurma} from "../componentes/Turma";
 import {Cabeca} from "./Comuns";
 import {CASO,MANCHAS} from "./amostras";
 import exantemas from "../arte/novidades/exantemas.webp";
+import exantemasNoite from "../arte/novidades/exantemas-noite.webp";
 import vacinas from "../arte/novidades/vacinas.webp";
+import vacinasNoite from "../arte/novidades/vacinas-noite.webp";
 import investiga from "../arte/novidades/investiga.webp";
+import investigaNoite from "../arte/novidades/investiga-noite.webp";
 import atlas from "../arte/novidades/atlas.webp";
 import calculadoras from "../arte/novidades/calculadoras.webp";
+import calculadorasNoite from "../arte/novidades/calculadoras-noite.webp";
 import cartoesDia from "../arte/quadros/flashcards-dia.webp";
 import cartoesNoite from "../arte/quadros/flashcards-noite.webp";
 import temasDia from "../arte/quadros/temas-dia.webp";
@@ -63,17 +67,17 @@ export function Quadros(){
   return <section className="ini-nivel" aria-labelledby="qd-titulo">
     <Cabeca id="qd-titulo" titulo="Ferramentas de estudo" texto="Experimente duas aqui mesmo. As outras estão a um toque."/>
     <div className="ini-cartoes ini-cartoes--vivos">
-      <Quadro arte={exantemas} destino="/exantemas" titulo="Que mancha é esta?" chamada="Abrir o manual de exantemas"
+      <Quadro arte={exantemas} noite={exantemasNoite} destino="/exantemas" titulo="Que mancha é esta?" chamada="Abrir o manual de exantemas"
         texto="Marque o que você viu e o manual mostra o que combina, com foto e página do livro."><Manchas/></Quadro>
-      {investigacao&&<Quadro arte={investiga} destino="/investiga" titulo="Feche o caso com menos pistas" chamada="Abrir o Investiga"
+      {investigacao&&<Quadro arte={investiga} noite={investigaNoite} destino="/investiga" titulo="Feche o caso com menos pistas" chamada="Abrir o Investiga"
         texto="Da queixa à hipótese, um achado por vez."><Investigacao/></Quadro>}
     </div>
     <div className="ini-cartoes ini-cartoes--seis">
-      <Quadro arte={vacinas} destino="/vacinas" titulo="Calendário de vacinação" chamada="Abrir o calendário" texto="PNI, SBP e SBIm lado a lado, com a caderneta para treinar."/>
+      <Quadro arte={vacinas} noite={vacinasNoite} destino="/vacinas" titulo="Calendário de vacinação" chamada="Abrir o calendário" texto="PNI, SBP e SBIm lado a lado, com a caderneta para treinar."/>
       <Quadro arte={cartoesDia} noite={cartoesNoite} destino="/flashcards" titulo="Flashcards" chamada="Estudar os cartões" texto="O cartão volta no dia em que você começaria a esquecer."/>
       <Quadro arte={temasDia} noite={temasNoite} destino="/temas" titulo="O que o TEP mais cobra" chamada="Ver os temas" texto="Contado prova a prova. Comece pelo que mais cai."/>
       <Quadro arte={atlas} destino="/atlas" titulo="Atlas 3D" chamada="Abrir o atlas" texto="Ossos, músculos, nervos e vasos para girar e aproximar."/>
-      <Quadro arte={calculadoras} destino="/calculadoras" titulo="Calculadoras" chamada="Abrir as calculadoras" texto="Para estudo: entenda cada passo e confira na fonte."/>
+      <Quadro arte={calculadoras} noite={calculadorasNoite} destino="/calculadoras" titulo="Calculadoras" chamada="Abrir as calculadoras" texto="Para estudo: entenda cada passo e confira na fonte."/>
       <Quadro arte={armarioDia} noite={armarioNoite} destino="/conquistas" titulo="Conquistas" chamada="Ver as conquistas" texto="Emblemas que acompanham a sua constância."/>
     </div>
   </section>;

@@ -11,7 +11,7 @@ test("Busca no perfil, ordenação e ausência de nome e nota",()=>{
 
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {Ficha} from "./modulos/Pessoas";
+import {Ficha} from "./modulos/Ficha";
 import {csv,linhasExportacao,linhasPessoas} from "./pessoas";
 import {mudancas,selecionarRelatos,type Relato} from "./triagem";
 
