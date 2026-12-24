@@ -12,7 +12,7 @@ const semanas=(de:number,ate:number)=>de===ate?`Semana ${de}`:`Semanas ${de} a $
  * "Monte o seu em 10 segundos", do Orto (PreviaCronograma.tsx), com as etapas do cronograma do Ped: as três passadas e a
  * última semana só de revisão. É uma conta de ritmo por dias de estudo, só na tela: nada é guardado.
  */
-export function PreviaCronograma(){
+export function PreviaCronograma({semBotao=false}:{semBotao?:boolean}){
   const hoje=chaveDoDia();
   const [ritmo,escolher]=useState(10);
   const [folgas,folgar]=useState(1);
@@ -68,7 +68,7 @@ export function PreviaCronograma(){
     </div>
     <div className="vd-previa__rodape">
       <p>Aqui é uma estimativa por ritmo. No cronograma de verdade, as suas revisões e os seus erros entram na conta e mudam as passadas.</p>
-      <a className="botao vd-botao-contorno" href="#/cronograma">Montar o meu cronograma <ArrowRight size={15} aria-hidden="true"/></a>
+      {!semBotao&&<a className="botao vd-botao-contorno" href="#/cronograma">Montar o meu cronograma <ArrowRight size={15} aria-hidden="true"/></a>}
     </div>
   </div>;
 }

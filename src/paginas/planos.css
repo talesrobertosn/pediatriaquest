@@ -473,3 +473,27 @@ main:has(.vd){max-width:1200px}
 .vd-minha>div{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.3rem}
 .vd-aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1rem;margin-bottom:1.1rem;padding:.8rem 1rem;border-radius:16px;background:var(--superficie);color:var(--texto);font-size:var(--corpo-menor);line-height:1.45}
 .vd-aviso>span{flex:1 1 16rem}
+
+/* Sem conta, conta grátis e assinante (do Orto, .vd-compara). No celular o nome do recurso ocupa a linha de cima. */
+.vd-compara{overflow:clip;border-radius:var(--vd-raio);background:var(--superficie);border:1px solid var(--vd-borda);box-shadow:var(--vd-sombra)}
+.vd-compara__linha{position:relative;display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,9.5rem));align-items:stretch;border-top:1px solid var(--traco)}
+.vd-compara__linha:first-child{border-top:0}
+.vd-compara__linha>span{display:grid;place-items:center;align-content:center;padding:.8rem .7rem;text-align:center;font-size:var(--corpo-menor);line-height:1.35}
+.vd-compara__linha>.vd-compara__rotulo{justify-items:start;text-align:left;padding-left:1.1rem;font-weight:600}
+.vd-compara__linha>:last-child{background:var(--verdete-veu);font-weight:700}
+.vd-compara__cabeca{position:sticky;top:55px;z-index:2;background:var(--superficie-2);font-weight:700}
+.vd-compara svg{color:var(--verdete)}
+.vd-compara__lido{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:44rem){
+  .vd-compara__linha{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vd-compara__linha>.vd-compara__rotulo{grid-column:1/-1;padding:.8rem .9rem .1rem}
+  .vd-compara__linha>span{padding:.5rem .4rem .7rem;font-size:.875rem}
+  .vd-compara__linha>:last-child{border-top-left-radius:10px}
+  .vd-compara__cabeca>.vd-compara__rotulo{display:none}
+  .vd-compara__cabeca>:last-child{border-top-left-radius:0}
+}
+/* A montagem do cronograma fora da página de planos. */
+.vd.vd-solta{display:block;padding-bottom:0}
+.cg-aberto{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.cg-aberto .corte-conta{margin-top:0}
+.cg-aberto .corte-conta__cartao{margin-top:40px}

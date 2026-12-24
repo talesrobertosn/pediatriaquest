@@ -22,8 +22,12 @@ test("as vendas não abrem na publicação sem as Condições aprovadas e o forn
   if(condicoesProntas) return;
   expect(readFileSync(".github/workflows/pages.yml","utf8")).not.toContain("VITE_PAGAMENTOS_HABILITADOS");
   expect(texto).toContain("Minuta em revisão");
-  expect(texto).toContain("A completar: o que exige assinatura");
   expect(condicoes.fornecedor??texto).toContain("A completar antes da abertura das vendas");
+});
+test("as Condições dizem os limites da conta grátis, e as vendas não abrem sem eles ligados",()=>{
+  expect(texto).toContain("até 20 questões e estuda até 10 flashcards a cada 24 horas");
+  const publicacao=readFileSync(".github/workflows/pages.yml","utf8");
+  if(publicacao.includes("VITE_PAGAMENTOS_HABILITADOS")) expect(publicacao).toContain("VITE_LIMITES_HABILITADOS");
 });
 test("o aceite leva às Condições, com a versão",()=>{
   const janela=readFileSync("src/vendas/Checkout.tsx","utf8");

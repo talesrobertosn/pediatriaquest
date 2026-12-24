@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useRef,useState} from "react";
 import {contaDoEstudo} from "../treino/historico";
 import {usarMeta,usarSituacao} from "../treino/situacaoConta";
+import {conferirAcesso} from "../treino/cota";
 import type {Assinatura,EstadoPix,Pix} from "./cobranca";
 import type {Plano} from "./planos";
 import {servico} from "./servico";
@@ -26,6 +27,8 @@ export function usarCompra(){
     if(!dono) return null;
     const valor=await servico.assinatura().catch(()=>null);
     if(atual.current!==dono) return null;
+    // Pagamento confirmado: o resto do site abre sem recarregar.
+    if(valor?.ativa) void conferirAcesso();
     // Uma falha de rede não apaga o que já se sabia desta conta.
     ler(antes=>valor||antes?.conta!==dono?{conta:dono,valor}:antes);
     return valor;

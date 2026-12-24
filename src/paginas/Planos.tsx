@@ -18,7 +18,9 @@ import desempenho from "../arte/casa/desempenho-dia.webp";
 import {useTurma} from "../componentes/Turma";
 import {usarNome} from "../treino/nome";
 import {maisDeQuestoes} from "../totalQuestoes";
+import {GRATIS,LIMITES} from "../treino/cota";
 import {CartoesPlanos} from "../vendas/CartoesPlanos";
+import {Comparacao} from "../vendas/Comparacao";
 import {Demonstracao} from "../vendas/Demonstracao";
 import {IconeCartao,IconePix} from "../vendas/IconesPagamento";
 import {PreviaCronograma} from "../vendas/PreviaCronograma";
@@ -110,6 +112,11 @@ export default function Planos(){
     <Simulados/>
     <Flashcards/>
     <Recursos/>
+    {LIMITES&&<section className="vd-secao" aria-labelledby="vd-compara">
+      <Cabeca id="vd-compara" sobre="Conta grátis ou assinatura" titulo={<>O que abre <em>em cada uma.</em></>}>Dá para estudar todos os dias sem pagar. A assinatura tira os limites e abre o cronograma, os resumos inteiros e a lista completa do que mais cai.</Cabeca>
+      <Comparacao/>
+      <p className="vd-nota">As {GRATIS.questao} questões e os {GRATIS.flashcard} flashcards voltam 24 horas depois do primeiro. Refazer e revisar também contam.</p>
+    </section>}
     <Garantia/>
     <Duvidas/>
     <Fim alvo={fim} nome={nome} venda={venda}/>
@@ -291,7 +298,7 @@ const recursos=[
 ] as const;
 function Recursos(){
   return <section className="vd-secao" aria-labelledby="vd-recursos">
-    <Cabeca id="vd-recursos" sobre="Tudo o que vem junto" titulo={<>E para saber <em>se você está pronto.</em></>}>Os três planos liberam tudo isto. Nenhum recurso fica de fora do mensal.</Cabeca>
+    <Cabeca id="vd-recursos" sobre="Tudo o que vem junto" titulo={<>E para saber <em>se você está pronto.</em></>}>Os três planos liberam tudo isto{LIMITES?", e parte também abre na conta grátis":""}. Nenhum recurso fica de fora do mensal.</Cabeca>
     <div className="vd-recursos">{recursos.map(([arte,titulo,texto,destino,estado])=><a key={titulo} className="vd-recurso" href={"#"+destino} data-revelar>
       <img src={arte} alt="" width={612} height={304} loading="lazy" decoding="async"/><h3>{titulo}{estado&&<small>{estado}</small>}</h3><p>{texto}</p><span className="vd-recurso__ver">Ver como funciona <ArrowRight size={13} aria-hidden="true"/></span></a>)}</div>
   </section>;
@@ -313,7 +320,9 @@ function Duvidas(){
   const [m,s,a]=[plano("mensal"),plano("semestral"),plano("anual")];
   const itens:[string,ReactNode][]=[
     ["Qual plano escolher?",<>Os três liberam os mesmos recursos. O mensal custa {reais(m.centavos)} por mês. O semestral, {reais(s.centavos)} a cada 6 meses, o que dá {reais(porMes(s))} por mês. O anual, {reais(a.centavos)} por ano, o que dá {reais(porMes(a))} por mês. Se você ainda não sabe quanto tempo vai estudar, comece pelo mensal.</>],
-    ...(!vendasAbertas?[["Já posso assinar?",<>Ainda não. Esta página mostra os planos e os valores, mas nenhum pagamento é aceito. Enquanto isso, <a href="#/treinar">treine à vontade</a>.</>] as [string,ReactNode]]:[]),
+    ...(!vendasAbertas?[["Já posso assinar?",<>Ainda não. Esta página mostra os planos e os valores, mas nenhum pagamento é aceito. Enquanto isso, <a href="#/treinar">{LIMITES?"treine com a conta grátis":"treine à vontade"}</a>.</>] as [string,ReactNode]]:[]),
+    ...(LIMITES?[["O que dá para usar sem pagar?",<>Com a conta grátis, você responde {GRATIS.questao} questões e estuda {GRATIS.flashcard} flashcards a cada 24 horas, com revisão, caderno de erros e desempenho. A tabela acima mostra tudo.</>],
+      ["O que acontece com os meus dados se eu parar de assinar?",<>Suas respostas, revisões e o cronograma que você montou continuam guardados. A conta volta a ser grátis, e o que é do plano reabre se você assinar de novo.</>]] as [string,ReactNode][]:[]),
     ["Serve para o TEP e para o R4? E para outras provas?",<>Sim. O acervo tem as provas do Título de Especialista em Pediatria, da residência com pré-requisito em Pediatria (R4), do acesso direto (R1), do Revalida e de concursos para pediatra, cada uma no seu lugar.</>],
     ["Todas as questões têm comentário?",<>Não. Os comentários começaram pelo TEP e continuam sendo escritos. Eles citam os livros usados, mas ainda não passaram pela revisão da pediatra. As outras provas têm a resposta da banca. Quando a banca não divulgou o gabarito, a resposta aparece como provável ou provisória.</>],
     ["O que são os Ped Questões Simulados?",<>Provas montadas com questões escritas pelo Ped Questões, no formato do TEP. Não são questões oficiais, e isso está indicado na tela.</>],

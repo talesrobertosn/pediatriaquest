@@ -1,3 +1,4 @@
+import {LIMITES} from "../treino/cota";
 import {useState} from "react";
 import {endereco,mensagem} from "./contato";
 import "./institucional.css";
@@ -34,6 +35,7 @@ function Termos(){
     <section><h2>Cuidados com a conta</h2>
       <p>Use sua própria conta e mantenha sua senha em segredo. Ao entrar em outro aparelho, você encerra a sessão anterior. Não inclua dados de pacientes nas notas nem nos relatos de erro.</p></section>
     <section><h2>Planos pagos</h2>
+      {LIMITES&&<p>A conta grátis tem um limite de questões e de flashcards a cada 24 horas. A página de <a href="#/planos">Planos</a> mostra o que cada tipo de conta abre.</p>}
       <p>A compra, a renovação, o cancelamento e a devolução seguem as <a href="#/condicoes-assinatura">Condições da Assinatura</a>, aceitas à parte antes de cada compra.</p></section>
     <section><h2>Uso do material</h2>
       <p>Respeite os direitos de cada autor. Antes de republicar ou distribuir material, confira as permissões em <a href="#/creditos">Direitos autorais e fontes</a>. Não tente acessar dados de outras pessoas.</p>

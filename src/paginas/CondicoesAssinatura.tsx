@@ -1,5 +1,6 @@
 import {useRef,type ReactNode} from "react";
 import {IndicePagina,VoltarAoTopo} from "../componentes/IndicePagina";
+import {GRATIS} from "../treino/cota";
 import {plano,planos,reais} from "../vendas/planos";
 import {condicoes,condicoesProntas,dataDaVersao,proporcional} from "../vendas/termos";
 import {endereco} from "./contato";
@@ -57,7 +58,7 @@ export default function CondicoesAssinatura(){
 
     <section><h2>3. O que a assinatura inclui</h2>
       <I n="3.1">Os três planos liberam os mesmos recursos. A lista é a da página de <a href="#/planos">Planos</a> na data da compra.</I>
-      <I n="3.2">Parte do site pode ser usada sem pagar. {condicoes.aprovadas?"A página de Planos informa o que exige assinatura.":<mark>A completar: o que exige assinatura e o que continua aberto só com a conta.</mark>}</I>
+      <I n="3.2">Parte do site pode ser usada sem pagar. A conta grátis responde até {GRATIS.questao} questões e estuda até {GRATIS.flashcard} flashcards a cada 24 horas, lê o começo dos resumos e vê o começo da lista de temas que mais caem. A assinatura retira esses limites e libera os resumos inteiros, a lista completa de temas, o cronograma e as respostas da turma.</I>
       <I n="3.3">As questões dos Ped Questões Simulados são escritas pelo Ped Questões e não são oficiais. Comentários e resumos servem ao estudo e devem ser conferidos na bibliografia.</I>
       <I n="3.4">Recursos marcados como prévia ou em teste podem mudar. As calculadoras servem só para estudo e não devem ser usadas com paciente enquanto estiverem em teste.</I></section>
 

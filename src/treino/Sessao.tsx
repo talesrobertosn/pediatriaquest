@@ -11,6 +11,8 @@ import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
 import {PortaoConta} from "../componentes/ConviteConta";
 import {escolhaTrazida,esquecerEscolha} from "./passagem";
+import {SaldoCota,usarCota} from "../componentes/Cota";
+import {acessoCompleto} from "./cota";
 import {fechado,usarAcesso} from "./niveis";
 import {SaldoTreino} from "./sessao/SaldoTreino";
 import {FimSessao} from "./sessao/FimSessao";
@@ -93,6 +95,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   });
   const [agora, relogio] = useState(Date.now);
   const [erro, falhou] = useState(false);
+  const cota=usarCota("questao");
+  const [liberado,liberar]=useState<{acao:"confirmar"|"finalizar"|"desmarcar";ids:string[]}|null>(null);
   const [modal, exibir] = useState<Modal | null>(null);
   const [volta]=useState(()=>pontoDeVolta(questoes[estado.pos].id));
   const [revisando, revisar] = useState(!!volta);
@@ -196,10 +200,16 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   /** Marcar de novo a mesma alternativa não desmarca (como no Orto). No simulado, marcar já responde. */
   function escolher(letra:string) {
-    if (corrigir || pausada || lembrarAntes || item.valor===letra) return;
+    if (corrigir || pausada || lembrarAntes || item.valor===letra || esgotado&&!soLer) return;
     trocar({valor:letra, riscos:item.riscos?.filter(l=>l!==letra)});
-    if(simulado&&fechado("responder")) pedirConta("responder");
+    if(!simulado) return;
+    if(fechado("responder")) pedirConta("responder");
+    // No simulado, marcar já responde: a contagem corre por trás e só volta atrás se a cota tiver acabado.
+    else if(acessoCompleto()!==true&&!item.valor) void cota.pedir([pedidoDe(q.id)],true).then(pode=>{
+      if(pode&&!pode.has(q.id)) liberar({acao:"desmarcar",ids:[q.id]});
+    });
   }
+  const pedidoDe=(id:string)=>({id,semente:armazenamento+"|"+(estado.criada??0)});
   function riscar(letra:string) {
     if (corrigir || pausada || lembrarAntes) return;
     const riscos = item.riscos ?? [];
@@ -252,8 +262,29 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   function verResultado(){revisar(false);window.scrollTo(0,0)}
   // Sem conta dá para ler e marcar; registrar e ver o gabarito pedem a conta. Nada do que foi marcado se perde.
   function comConta(acao:()=>void){if(fechado("responder")) pedirConta("responder");else entregar(acao)}
+  /**
+   * Na conta grátis, registrar espera o servidor contar. A ação roda no desenho seguinte (liberado), sobre o estado do
+   * momento: enquanto se esperava, a pessoa pode ter mudado de questão ou outra aba pode ter respondido.
+   */
+  function comCota(acao:"confirmar"|"finalizar",ids:string[]){
+    const agir=()=>acao==="confirmar"?confirmarItem():finalizar();
+    if(fechado("responder")||acessoCompleto()===true||!ids.length){comConta(agir);return}
+    void cota.pedir(ids.map(pedidoDe)).then(pode=>{if(pode&&montada.current) liberar({acao,ids:ids.filter(id=>pode.has(id))})});
+  }
+  useEffect(()=>{
+    if(!liberado) return;
+    liberar(null);
+    const {acao,ids}=liberado;
+    if(acao==="desmarcar"){
+      const alvo=ids[0];
+      if(!fim&&itens[alvo]&&!itens[alvo].enviada) gravar({...estado,itens:{...itens,[alvo]:{...itens[alvo],valor:""}}});
+    }else if(acao==="confirmar"){if(ids[0]===q.id) entregar(confirmarItem)}
+    // Sem nada respondido e nenhuma resposta permitida, a sessão continua aberta e nada do que foi marcado se perde.
+    else if(ids.length||!porEntregar.length||questoes.some(v=>itens[v.id]?.enviada)) entregar(()=>finalizar(new Set(ids)));
+  },[liberado]);
+  const porEntregar=questoes.filter(v=>itens[v.id]?.valor?.trim()&&!itens[v.id].enviada).map(v=>v.id);
   const respondivel=!!item.valor?.trim()||autoavaliavel(q);
-  function responder(){if(!corrigir&&!simulado&&!lembrarAntes&&respondivel) comConta(confirmarItem)}
+  function responder(){if(!corrigir&&!simulado&&!lembrarAntes&&respondivel) comCota("confirmar",[q.id])}
   function confirmarItem() {
     if (corrigir || pausada) return;
     const data=Date.now();
@@ -271,14 +302,16 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       if(gravar({...estado,itens:{...itens,[q.id]:novo}})) registrar([confirmar(q,novo,modo,Date.now())]);
     });
   }
-  function concluir(){exibir(null);comConta(finalizar)}
-  function finalizar() {
+  function concluir(){exibir(null);comCota("finalizar",porEntregar)}
+  function finalizar(permitidas?:Set<string>) {
     if (encerrada.current) return;
     const data=Date.now();
     const novo=marcarTempo(data);
-    const pendentes = questoes.filter(v=>novo.itens[v.id]?.valor?.trim() && !novo.itens[v.id].enviada);
+    const pendentes = questoes.filter(v=>novo.itens[v.id]?.valor?.trim() && !novo.itens[v.id].enviada && (!permitidas||permitidas.has(v.id)));
     const lote=pendentes.filter(v=>!autoavaliavel(v)).map(v=>confirmar(v,novo.itens[v.id],modo,data));
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};
+    // O que passou da cota grátis fica em branco no resultado. O texto que a pessoa escreveu na discursiva fica.
+    if(permitidas) for(const id of porEntregar) if(!permitidas.has(id)&&questoes.find(v=>v.id===id)?.prova.tipo!=="discursiva") novo.itens[id]={...novo.itens[id],valor:""};
     if(!gravar({...novo,fim:true,pausada:false}))return;
     encerrada.current=true;
     if (!simulado) for (const v of pendentes) lembrarPosicao(v,validarOrdem(v,estado.ordens?.[v.id]),data);
@@ -418,8 +451,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     return ()=>window.removeEventListener("keydown",teclado);
   });
 
-  if (fim && !revisando) return <ResultadoSessao {...{questoes,dados,estado,simulado,reiniciar,acervo,iniciar,revisao,titulo}}
-    esgotado={!!limite&&estado.decorrido>=limite} abrir={ir}/>;
+  if (fim && !revisando) return <>{cota.janela}<ResultadoSessao {...{questoes,dados,estado,simulado,reiniciar,acervo,iniciar,revisao,titulo}}
+    esgotado={!!limite&&estado.decorrido>=limite} abrir={ir}/></>;
 
   const mapa = <div className="ped-mapa" aria-label="Questões da sessão">
     {questoes.map((v,n)=><button key={v.id} title={v.prova.nome+" · "+v.numero}
@@ -481,6 +514,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       <span>Ciclos completos · {pomo.estado.ciclos}</span>
       <strong role="status">{pomo.aviso}</strong>
     </div>}
+    {cota.janela}
     {erro && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
     <div className={lateral ? "ped-paineis" : undefined}>
       <div className="ped-texto" style={{"--ped-fonte":fonte/100} as CSSProperties}>
@@ -501,6 +535,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
             <button onClick={encerrar}>{fim?"Ver o resultado":"Encerrar a sessão"}</button></div></details>
           <button className={simulado?"ped-principal":""} onClick={avancar}>{pos+1<total?"Próxima":fim||completa?"Resultado":"Concluir"}<ArrowRight/></button>
         </div>}
+        <SaldoCota tipo="questao"/>
         <SaldoTreino historico={dados.historico}/>
       </div>
       {lateral && <aside>
