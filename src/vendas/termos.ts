@@ -12,7 +12,7 @@ export const condicoes:{versao:string;aprovadas:boolean;fornecedor:{nome:string;
   fornecedor:{nome:"Tales Roberto Siqueira Nascimento",documento:"pessoa física, CPF 027.298.132-09",endereco:"na Rua Alderico Bandeira de Lima, nº 1302, Edifício Zacarias, CEP 83430-000"}
 };
 /** Termos de uso e Privacidade andam juntos, com uma versão só. */
-export const versaoTermos="2026-12-24.3";
+export const versaoTermos="2026-12-24.4";
 export const condicoesProntas=condicoes.aprovadas&&condicoes.fornecedor!==null&&caixaPronta;
 export const dataDaVersao=(v:string)=>new Date(v.slice(0,10)+"T12:00:00Z").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 /** Devolução dia a dia: o valor pago, na proporção dos dias que faltam. */
