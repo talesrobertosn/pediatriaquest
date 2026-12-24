@@ -89,6 +89,25 @@ a.equal((await r('acesso_mudar_admin(true,true,25,10,$1)',[n1.atualizado])).muda
 await como(5);a.equal((await r('meu_acesso()')).questoes.limite,25)
 await como(1)
 a.deepEqual(await r('servidor_plano_admin()'),{plano:null,mudou:null});a.equal((await r("servidor_plano_admin('pro')")).plano,'pro');await a.rejects(r("servidor_plano_admin('x')"),invalido)
+
+// Conta de teste: sai de tudo, sem perder nada, e volta quando a marca sai.
+await db.exec("reset role;update auth.users set last_sign_in_at=now();insert into ped_interno.ranking_perfis(usuario,apelido) values('"+id(2)+"','Um'),('"+id(3)+"','Dois');insert into ped_interno.ranking_pontos(usuario,geral,semana) values('"+id(2)+"',9,9),('"+id(3)+"',8,8);"+
+  "insert into ped_interno.mp_pedidos(id,usuario,plano,meio,meses,centavos,estado) values('"+id(9)+"','"+id(2)+"','mensal','pix',1,5990,'approved');insert into ped_interno.mp_pagamentos(pagamento,pedido,estado,aprovado,atualizado) values('p1','"+id(9)+"','approved',now(),now())")
+const ler=async()=>{await como(1);const x={
+  contas:await contas(),jornada:(await r('jornada_admin()')).contas.length,questao:(await r('desempenho_questoes_admin()')).find(q=>q.questao==='tep-2019:1').pessoas,
+  estudaram:(await r('agora_admin()')).estudaram.map(p=>p.conta).includes(id(2)),acessos:(await r("estudo_admin('dias')")).at(-1).acessos,
+  assinantes:(await r('assinantes_admin()')).length,cobrancas:(await r('cobrancas_admin()')).length}
+  await db.exec('reset role');x.ranking=(await db.query("select count(*)::int n from ped_interno.ranking_ordem(false) where usuario='"+id(2)+"'")).rows[0].n;await como(1);return x}
+const estuda=(await db.query("select extract(hour from now() at time zone 'America/Sao_Paulo')>=3 v")).rows[0].v
+const antes=await ler();a.equal(antes.assinantes,1);a.equal(antes.cobrancas,1);a.equal(antes.ranking,1);if(estuda)a.ok(antes.estudaram)
+a.deepEqual(await r("ficha_acao($1,'teste')",[id(2)]),{ok:true})
+const depois=await ler()
+a.deepEqual(depois,{contas:antes.contas-1,jornada:antes.jornada-1,questao:antes.questao-1,estudaram:false,acessos:antes.acessos-1,assinantes:0,cobrancas:0,ranking:0})
+const gente=await r("estudo_admin('pessoas')");a.equal(gente.length,6);a.deepEqual(gente.filter(p=>p.teste).map(p=>p.id),[id(2)]);a.ok(gente.find(p=>p.id===id(2)).tentativas>0)
+a.equal((await r('ficha_admin($1)',[id(2)])).pedidos.length,1)
+await como(2);await a.rejects(r("estudo_admin('pessoas')"),negado);a.equal((await r('sou_admin()')),false);a.equal((await r('meu_acesso()')).questoes.limite,25)
+await a.rejects(db.query("select ped_interno.conta_teste($1)",[id(2)]),negado)
+await como(1);a.deepEqual(await r("ficha_acao($1,'retirar_teste')",[id(2)]),{ok:true});a.deepEqual(await ler(),antes)
 console.log('gestão: tudo certo')
 await db.close()
 })().catch(e=>{console.error(e);process.exit(1)})

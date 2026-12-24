@@ -105,7 +105,7 @@ const acesso=forma({vendas:logico,limite:logico,questoes:contagem,flashcards:con
 
 export const definicoes:Record<IdFonte,{funcao:string;argumentos?:Record<string,unknown>;valida:Teste}>={
   pessoas:{funcao:"ped_estudo_admin",argumentos:{modo:"pessoas"},valida:lista(forma({id:cadeia,nome:ou(cadeia),email:ou(cadeia),cadastro:instante,
-    equipe:logico,confirmado:logico,copia:logico,hoje:contagem,semana:contagem,dias:contagem,tentativas:contagem,questoes:contagem,
+    equipe:logico,teste:v=>v===undefined||logico(v),confirmado:logico,copia:logico,hoje:contagem,semana:contagem,dias:contagem,tentativas:contagem,questoes:contagem,
     corrigidas:contagem,acertos:contagem,avaliadas:contagem,certas:contagem}))},
   dias:{funcao:"ped_estudo_admin",argumentos:{modo:"dias"},valida:lista(forma({dia,cadastros:contagem,acessos:contagem}))},
   relatos:{funcao:"ped_relatos_admin",argumentos:{acao:"listar"},valida:lista(forma({situacao:cadeia,questao:cadeia}))},
