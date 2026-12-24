@@ -1,7 +1,5 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { BookOpen, ChevronDown, ChevronRight, List, ScatterChart, Target } from "lucide-react";
-import { Acerto } from "../temas/Comparacao";
-import { MINIMO } from "../temas/dificuldade";
 import { usarLargura } from "./graficos";
 import { intervalo, MINIMO_LEITURA, SEM_TEMA, type LinhaAssunto } from "./calculos";
 
@@ -12,6 +10,7 @@ import { intervalo, MINIMO_LEITURA, SEM_TEMA, type LinhaAssunto } from "./calcul
  * objetivas do TEP do acervo contra o seu acerto, com o canto "cai muito e você erra" marcado.
  */
 
+const VISIVEIS = 7;
 type Ordem = "prioridade" | "piora" | "acerto" | "respondidas" | "incidencia";
 const ORDENS: Array<[Ordem, string]> = [["prioridade", "Prioridade para o TEP"], ["piora", "Piora recente"], ["acerto", "Menor acerto"], ["respondidas", "Mais respondidas"], ["incidencia", "Mais aparece no TEP"]];
 export type Resumo = { id: string; titulo: string };
@@ -28,9 +27,10 @@ function ordenar(lista: LinhaAssunto[], ordem: Ordem) {
   return [...lista].sort((a, b) => Number(a.nome === SEM_TEMA) - Number(b.nome === SEM_TEMA) || f[ordem](a, b) || a.nome.localeCompare(b.nome, "pt-BR"));
 }
 
-/** Barra de acerto com a faixa da margem (95%) por trás; apagada com poucos dados. */
-export function BarraAcerto({ certas, n }: { certas: number; n: number }) {
-  if (!n) return <span className="as-barra as-barra--vazia">sem respostas</span>;
+/** Barra de acerto com a margem (95%) por trás, apagada com poucos dados, e um traço no acerto da prova real. */
+export function BarraAcerto({ certas, n, respondidas, real = null }: { certas: number; n: number; respondidas: number; real?: number | null }) {
+  const notas = [respondidas ? `${respondidas} ${respondidas === 1 ? "respondida" : "respondidas"}` : "sem respostas", n > 0 && n < MINIMO_LEITURA && "poucos dados", real !== null && `prova real ${Math.round(real)}%`].filter(Boolean).join(" · ");
+  if (!n) return <span className="as-barra as-barra--vazia">{notas}</span>;
   const p = Math.round((certas / n) * 100);
   const [lo, hi] = intervalo(certas, n);
   const pouco = n < MINIMO_LEITURA;
@@ -39,9 +39,10 @@ export function BarraAcerto({ certas, n }: { certas: number; n: number }) {
       <span className="as-barra__trilho" aria-hidden="true">
         <i className="as-barra__margem" style={{ left: `${lo * 100}%`, width: `${(hi - lo) * 100}%` }} />
         <i className="as-barra__valor" style={{ width: `${p}%` }} />
+        {real !== null && <u className="as-barra__real" style={{ left: `${real}%` }} />}
       </span>
       <b>{p}%</b>
-      {pouco && <small>poucos dados</small>}
+      <small>{notas}</small>
     </span>
   );
 }
@@ -58,6 +59,7 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
   const [vista, definirVista] = useState<"tabela" | "mapa">("tabela");
   const [ordem, definirOrdem] = useState<Ordem>("prioridade");
   const [aberto, definirAberto] = useState<string | null>(null);
+  const [todas, mostrar] = useState(false);
   const linhas = useMemo(() => ordenar(temas.filter((t) => t.noAcervo > 0), ordem), [temas, ordem]);
   const filhos = useMemo(() => {
     const m = new Map<string, LinhaAssunto[]>();
@@ -71,7 +73,7 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
       <div className="ds-cartao__cabeca ds-cartao__cabeca--linha">
         <div>
           <h3 id="as-titulo">Área por área, assunto por assunto</h3>
-          <p>Acerto de primeira vez. A faixa clara é a margem: com poucas respostas ela é larga, e o número ainda é uma pista.</p>
+          <p>Acerto de primeira vez. {medias.size > 0 && "O traço é o acerto de quem fez a prova real. "}A faixa clara é a margem: larga com poucas respostas.</p>
         </div>
         <div className="ds-seg" role="group" aria-label="Ver como">
           <button type="button" aria-pressed={vista === "tabela"} onClick={() => definirVista("tabela")}><List size={15} /> Tabela</button>
@@ -85,11 +87,11 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
         </label>
         <div className="as-tabela" role="table" aria-label="Desempenho por área e assunto">
           <div className="as-linha as-linha--cabeca" role="row">
-            <span role="columnheader">Área</span><span role="columnheader">Acerto</span><span role="columnheader">Respondidas</span>
-            <span role="columnheader" title="Últimos 30 dias contra antes">30 dias</span><span role="columnheader">Erros a refazer</span>
+            <span role="columnheader">Área</span><span role="columnheader">Acerto</span>
+            <span role="columnheader" title="Últimos 30 dias contra antes">30 dias</span><span role="columnheader">Erros</span>
             <span role="columnheader"><span className="so-leitor">Ações</span></span>
           </div>
-          {linhas.map((l) => {
+          {(todas ? linhas : linhas.slice(0, VISIVEIS)).map((l) => {
             const sub = filhos.get(l.tema) ?? [];
             const resumo = resumos.get(l.tema);
             const estaAberto = aberto === l.tema;
@@ -100,23 +102,20 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
                     {estaAberto ? <ChevronDown size={15} /> : <ChevronRight size={15} />} {l.nome}
                   </button>
                   {l.prioridade >= 20 && <span className="as-selo">prioridade</span>}
-                  {medias.has(l.tema)&&<Acerto media={medias.get(l.tema)??null} pessoal={l.n>=MINIMO?Math.round(100*l.certas/l.n):null}/>}
                 </span>
-                <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={l.certas} n={l.n} /></span>
-                <span role="cell" data-rotulo="Respondidas" className="ds-num">{l.respondidas}</span>
+                <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={l.certas} n={l.n} respondidas={l.respondidas} real={medias.get(l.tema)} /></span>
                 <span role="cell" data-rotulo="30 dias"><Tendencia v={l.tendencia} /></span>
-                <span role="cell" data-rotulo="Erros a refazer" className="ds-num">{l.pendentes.length ? <button type="button" className="as-erros" onClick={() => refazer(l.pendentes)} aria-label={`Refazer ${Math.min(20, l.pendentes.length)} de ${l.pendentes.length} erros de ${l.nome}`}>{l.pendentes.length}</button> : "0"}</span>
+                <span role="cell" data-rotulo="Erros" className="ds-num">{l.pendentes.length ? <button type="button" className="as-erros" onClick={() => refazer(l.pendentes)} aria-label={`Refazer ${Math.min(20, l.pendentes.length)} de ${l.pendentes.length} erros de ${l.nome}`}>{l.pendentes.length}</button> : "0"}</span>
                 <span role="cell" className="as-acoes">
                   <button type="button" className={"dp-botao dp-botao--pequeno" + (l.prioridade >= 20 ? " dp-botao--principal" : "")} onClick={() => treinar(l)} aria-label={`Treinar ${l.nome}`}><Target size={15} /> Treinar</button>
-                  {resumo && <a className="dp-botao dp-botao--pequeno" href={"#/resumos/" + encodeURIComponent(resumo.id)} title={resumo.titulo} aria-label={`Resumo: ${resumo.titulo}`}><BookOpen size={15} /> Resumo</a>}
+                  {resumo && <a className="dp-botao dp-botao--pequeno" href={"#/resumos/" + encodeURIComponent(resumo.id)} title={resumo.titulo} aria-label={`Resumo: ${resumo.titulo}`}><BookOpen size={15} /> <span>Resumo</span></a>}
                 </span>
               </div>
               {estaAberto && sub.map((a) => <div key={a.chave} className="as-linha as-linha--assunto" role="row">
                 <span role="cell" className="as-nome"><span>{a.nome}</span>{a.incidencia > 0 && <small className="as-inc">Caiu no TEP</small>}</span>
-                <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={a.certas} n={a.n} /></span>
-                <span role="cell" data-rotulo="Respondidas" className="ds-num">{a.respondidas}</span>
+                <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={a.certas} n={a.n} respondidas={a.respondidas} /></span>
                 <span role="cell" data-rotulo="30 dias"><Tendencia v={a.tendencia} /></span>
-                <span role="cell" data-rotulo="Erros a refazer" className="ds-num">{a.pendentes.length}</span>
+                <span role="cell" data-rotulo="Erros" className="ds-num">{a.pendentes.length}</span>
                 <span role="cell" className="as-acoes">
                   <button type="button" className="dp-botao dp-botao--pequeno" onClick={() => treinar(a)} aria-label={`Treinar ${a.nome}`}><Target size={15} /> Treinar</button>
                 </span>
@@ -124,7 +123,10 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
             </div>;
           })}
         </div>
-        <p className="dp-nota-rodape">"Prioridade" junta quanto a área aparece nas provas objetivas do TEP do acervo com o seu acerto nela. A classificação do acervo é parcial, e questões sem classificação ficam fora dessa conta.</p>
+        <div className="as-pe">
+          {linhas.length > VISIVEIS && <button type="button" className="dp-botao dp-botao--pequeno" aria-expanded={todas} onClick={() => mostrar(!todas)}>{todas ? "Mostrar menos" : "Mostrar todas as áreas"}</button>}
+          <p className="dp-nota-rodape">Prioridade: aparece muito nas objetivas do TEP e você ainda erra. Questões sem classificação ficam fora.</p>
+        </div>
       </>}
     </section>
   );

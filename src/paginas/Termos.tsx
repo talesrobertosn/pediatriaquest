@@ -78,7 +78,7 @@ export default function Termos(){
       <I n="9.4">O descumprimento pode levar às medidas da cláusula 15, sem prejuízo da reparação dos danos, na forma da lei.</I></section>
 
     <section><h2>10. Ranking e áreas compartilhadas</h2>
-      <I n="10.1"><strong>Ranking.</strong> A participação é opcional. Só entra quem escolhe participar na página do <a href="#/ranking">Ranking</a>, e dá para sair quando quiser. A turma vê o apelido escolhido, o total de questões diferentes respondidas e a posição. Nunca aparecem e-mail, respostas dadas ou percentual de acerto.</I>
+      <I n="10.1"><strong>Ranking.</strong> A participação é opcional. Só entra quem escolhe participar na página do <a href="#/ranking">Ranking</a>, e dá para sair quando quiser. A turma vê o apelido escolhido, o total de questões diferentes respondidas e a posição, além dos emblemas e dos dias seguidos de estudo se você escolher mostrar. Quem não tem conta vê só as iniciais do apelido, o total e a posição. Nunca aparecem e-mail, respostas dadas ou percentual de acerto.</I>
       <I n="10.2"><strong>Apelidos.</strong> O apelido não pode ser ofensivo, discriminatório, enganoso, trazer dados de outra pessoa ou se passar por alguém. O Ped Questões pode recusar ou retirar apelidos que violem esta regra e tirar do ranking contas que o manipulem.</I>
       <I n="10.3"><strong>Como a turma respondeu.</strong> Essas estatísticas são exibidas só de forma agregada, a partir de 3 pessoas, sem identificar ninguém.</I></section>
 
