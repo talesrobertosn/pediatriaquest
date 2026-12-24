@@ -42,6 +42,7 @@ export const PRINCIPAIS: Pagina[] = [
   { destino: "/vacinas", rotulo: "Vacinas", texto: "Calendário vacinal por idade.", icone: "vacinas", selo: "Prévia", chaves: "vacina calendario vacinal imunizacao" },
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
+  { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
   { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "menu-12", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", chaves: "calculo escore conta dose regra plantao calculos" },
   { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "minha conta senha backup excluir painel inicio pessoal meta hoje retomar continuar" },
@@ -72,7 +73,6 @@ export const GRUPOS: Grupo[] = [
       { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "menu-5", chaves: "errei erradas erros" },
       { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "menu-6", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
-      { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
       { destino: "/minha-pagina/perfil", rotulo: "Meus dados", texto: "Cadastre seu nome, formação e objetivo em Minha página.", icone: "menu-8", chaves: "perfil cadastro" },
       { destino: "/minha-pagina/assinatura", rotulo: "Dados da assinatura", texto: "Consulte sua assinatura, renovação e reembolso.", icone: "menu-8", chaves: "reembolso cancelamento pix cartao" },
       { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
@@ -105,17 +105,19 @@ export const LINKS: Destino[] = [
   { destino: "/treinar", rotulo: "Treinar" },
   { destino: "/temas", rotulo: "Temas que mais caem", curto: "Temas" },
   { destino: "/resumos", rotulo: "Resumos" },
+  // Pedido do Tales em 24/12/2026: o Ranking à vista, como no Orto.
+  { destino: "/ranking", rotulo: "Ranking" },
   { destino: "/calculadoras", rotulo: "Calculadoras", curto: "Cálculos", secundario: true },
   { destino: "/cronograma", rotulo: "Cronograma", secundario: true },
   { destino: "/desempenho", rotulo: "Desempenho" },
 ];
 /**
  * Barra de baixo (celular): Início, os destinos principais e o Menu (o botão entra no fim, no componente). Sete casas é
- * o que cabe em 375 px: as calculadoras ficam no Menu.
+ * o que cabe em 375 px: as calculadoras e o cronograma ficam no Menu.
  */
 export const LINKS_CELULAR: Destino[] = [
   { destino: "/", rotulo: "Início" },
-  LINKS[0], LINKS[1], LINKS[2], LINKS[4], LINKS[5],
+  LINKS[0], LINKS[1], LINKS[2], LINKS[3], LINKS[6],
 ];
 
 /** Rodapé: três colunas curtas, como no Orto. */
@@ -137,7 +139,7 @@ export function estaEm(caminho: string, destino: string) {
   if (destino === "/") return caminho === "/";
   return caminho === destino || caminho.startsWith(destino + "/")
     || (destino === "/treinar" && /^\/(sessao|questao)\//.test(caminho))
-    || (destino === "/desempenho" && (caminho === "/conquistas" || caminho === "/ranking"));
+    || (destino === "/desempenho" && caminho === "/conquistas");
 }
 
 /** Item atual do menu: igual ou "filha", e só um acende (o mais específico ganha; trechos nunca). */
