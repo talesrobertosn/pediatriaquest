@@ -1,31 +1,44 @@
+import {Medal} from "lucide-react";
+import {usarCompra} from "../vendas/usarCompra";
+import {DadosAssinatura,SeloPlano} from "../vendas/DadosAssinatura";
+import {usarMeuAcesso,semLimite} from "./cota";
 import {useEffect,useId,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,Award,BookOpen,CalendarDays,ChartNoAxesColumn,Check,ChevronDown,ChevronLeft,ChevronRight,Download,Flame,History,Moon,
   SlidersHorizontal,Sun,Target,UserRound} from "lucide-react";
+import {Trophy,Smartphone,ShieldCheck,FileText} from "lucide-react";
+import {Documentos,EntrarNaSecao,MeuRanking,TetoRevisao} from "./minha/Secoes";
 import {amigos,nomes,useTurma} from "../componentes/Turma";
 import {META_STREAK_DIARIA} from "../estado/streak";
 import {useRota} from "../rota";
 import {chaveDoDia,diaDaSemana,somarDias} from "../util/dia";
 import {Backup} from "./Backup";
 import MinhaConta from "./MinhaConta";
+import {usarAdministrador} from "../admin/questoes/administrador";
+import {PreferenciasEmail} from "./PreferenciasEmail";
 import {usarMeta,usarSituacao} from "./situacaoConta";
 import {escolherNome} from "./nome";
 import {formacao} from "./formacao";
 import {Conta} from "./Conta";
 import {FAMILIAS,NIVEIS,proximoEmblema,usarAlbum,usarVitrine,type Album,type Item} from "./conquistas/album";
 import {Barra,Medalha,Pose} from "./conquistas/Medalha";
-import {gravar,ler} from "./historico";
+import {contaDoEstudo,gravar,ler} from "./historico";
 import {ETAPAS,PROVAS,usarPerfil,type Perfil} from "./minha/perfil";
 import {chaveRitmo,dataValida,duracao,lerPlano} from "./ritmo";
-import {opcoes,usarPreferenciasSessao} from "./sessao/preferencias";
+import {espacos,FONTE,opcoes,usarPreferenciasSessao} from "./sessao/preferencias";
 import type {Dados,PainelProps,Questao} from "./tipos";
 import "./minha-pagina.css";
 
 type Props=PainelProps & {salvar?:(acao:(d:Dados)=>Dados)=>boolean};
 const SECOES=[
   ["perfil",UserRound,"Perfil","Nome, formação e objetivo de estudo."],
+  ["assinatura",Medal,"Assinatura e pagamentos","Plano, renovação e reembolso."],
   ["preferencias",SlidersHorizontal,"Preferências","Tema, movimento, tamanho do texto e avisos."],
+  ["ranking",Trophy,"Ranking e privacidade","Apelido, participação e emblemas."],
+  ["aparelhos",Smartphone,"Aparelhos e sincronização","Progresso na nuvem e saída da conta."],
+  ["seguranca",ShieldCheck,"Login e segurança","Senha e e-mail de acesso."],
   ["historico",History,"Histórico","Sessões e dias de estudo neste aparelho."],
-  ["dados",Download,"Dados e backup","Senha, segurança e cópia do histórico."]
+  ["dados",Download,"Dados e backup","Exportação e cópia do histórico."],
+  ["termos",FileText,"Termos e privacidade","Documentos e exclusão da conta."]
 ] as const;
 type Secao=typeof SECOES[number][0];
 const n=(v:number)=>v.toLocaleString("pt-BR");
@@ -40,14 +53,14 @@ function prazo(ate:number|null){
   return ate===null?"":ate<0?"A data da prova já passou":ate===0?"A prova é hoje":ate===1?"A prova é amanhã":"Faltam "+n(ate)+" dias para a prova";
 }
 
-function Interruptor({ligado,aoMudar,children,detalhe}:{ligado:boolean;aoMudar:(v:boolean)=>void;children:ReactNode;detalhe?:ReactNode}){
+export function Interruptor({ligado,aoMudar,children,detalhe}:{ligado:boolean;aoMudar:(v:boolean)=>void;children:ReactNode;detalhe?:ReactNode}){
   const id=useId();
   return <div className="cad-pref">
     <label className="cad-pref__texto" htmlFor={id}><span>{children}</span>{detalhe&&<small>{detalhe}</small>}</label>
     <label className="cad-interruptor"><input id={id} type="checkbox" role="switch" checked={ligado} onChange={e=>aoMudar(e.target.checked)}/><span aria-hidden="true"/></label>
   </div>;
 }
-const Cabeca=({icone:Icone,titulo,texto}:{icone:typeof UserRound;titulo:string;texto:string})=>
+export const Cabeca=({icone:Icone,titulo,texto}:{icone:typeof UserRound;titulo:string;texto:string})=>
   <header className="cad-cartao__cabeca"><span className="cad-icone"><Icone size={18}/></span><div><h2>{titulo}</h2><p>{texto}</p></div></header>;
 
 /** Os selos da caderneta: seis por folha, com o que falta para o escolhido. */
@@ -165,7 +178,7 @@ function FormPerfil({perfil,salvar,album,conta}:{conta:boolean;perfil:Perfil;sal
 
 function Preferencias({album}:{album:Album}){
   const {escuro,trocar,pausa,parar,guia,acompanhar}=useTurma();
-  const {prefs,alternar,ajustar}=usarPreferenciasSessao();
+  const {prefs,alternar,ajustar,espacar}=usarPreferenciasSessao();
   const ir=(alvo:string)=>{const d=document.getElementById("cad-"+alvo);d?.focus({preventScroll:true});d?.scrollIntoView({block:"start"})};
   return <div className="cad-pilha">
     <nav className="cad-sumario" aria-label="Ir para uma preferência">
@@ -186,8 +199,14 @@ function Preferencias({album}:{album:Album}){
     </section>
     <section id="cad-leitura" tabIndex={-1} className="cad-cartao">
       <Cabeca icone={BookOpen} titulo="Questões" texto="Como as questões aparecem no treino e no simulado."/>
+      <TetoRevisao recarregar={()=>album.recarregar()}/>
+      <div className="cad-opcao"><span className="cad-opcao__rotulo">Espaçamento das questões</span>
+        <div className="cad-seg" role="group" aria-label="Espaçamento das questões">
+          {(Object.keys(espacos) as (keyof typeof espacos)[]).map(k=><button key={k} type="button" aria-pressed={prefs.espaco===k} onClick={()=>espacar(k)}>{espacos[k]}</button>)}
+        </div>
+      </div>
       <label className="cad-opcao cad-opcao--faixa"><span className="cad-opcao__rotulo">Tamanho do texto <output>{prefs.fonte}%</output></span>
-        <input type="range" min={90} max={150} step={10} value={prefs.fonte} onChange={e=>ajustar(+e.target.value)}/></label>
+        <input type="range" min={FONTE.min} max={FONTE.max} step={FONTE.passo} value={prefs.fonte} onChange={e=>ajustar(+e.target.value)}/></label>
       <aside className="cad-amostra">
         <strong>Prévia</strong>
         <p style={{fontSize:prefs.fonte+"%"}}>O enunciado das questões aparece neste tamanho.</p>
@@ -258,13 +277,18 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
   const acao=rodada?<a className="botao principal" href={destino}>Retomar {rodada.modo} <ArrowRight size={18}/></a>:
     lote.length?<button className="botao principal" type="button" onClick={()=>iniciar(lote,"treino")}>Começar treino de hoje <ArrowRight size={18}/></button>:
     <a className="botao principal" href={dataProva?"#/treinar":"#/minha-pagina/perfil"}>{dataProva?"Montar um treino":"Definir a data da prova"} <ArrowRight size={18}/></a>;
+  // Como no Orto: só aparece para quem o servidor confirma. O painel e os dados dele têm a própria trava no servidor.
+  const admin=usarAdministrador();
+  const compra=usarCompra(),acesso=usarMeuAcesso();
+  const proxima=SECOES[SECOES.findIndex(s=>s[0]===secao)+1];
   const titulo=SECOES.find(s=>s[0]===secao)?.[2];
 
   return <article className="cad">
     {!secao?<header className="cad-topo">
       <div><p className="cad-selo">Minha página</p><h1>Caderneta de estudos</h1>
         <p>{[perfil.nome,objetivo].filter(Boolean).join(" · ")}</p></div>
-      <div className="cad-acoes">{acao}</div>
+      <div className="cad-acoes">{acao}
+        {admin&&<a className="botao" href="#/admin"><ChartNoAxesColumn size={18} aria-hidden="true"/> Painel do admin</a>}</div>
     </header>:<header className="cad-cabeca">
       <Pose pose="retrato" tamanho={52}/>
       <div><span>Minha página</span><h1>{titulo}</h1></div>
@@ -294,12 +318,14 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
               <a className="cad-retrato" href="#/minha-pagina/perfil" aria-label={"Sua companhia é "+nomes[guia]+". Abrir o perfil"}><Pose pose="retrato" tamanho={104}/></a>
               <div>
                 <h2 id="cad-nome">{perfil.nome||"Seu perfil"}</h2>
+                <SeloPlano assinatura={compra.assinatura}/>
                 <p>{perfil.etapa||"Com "+nomes[guia]+" na companhia"}</p>
                 {vitrine.length>0&&<span className="cad-vitrine" aria-label="Sua vitrine">{vitrine.map(id=><Medalha key={id} id={id} tamanho={34} rotulo={emblemas.find(e=>e.id===id)?.nome}/>)}</span>}
                 <a className="cad-ver" href="#/minha-pagina/perfil">{perfil.nome&&perfil.etapa?"Editar meus dados":"Cadastrar meus dados"} <ChevronRight size={14}/></a>
               </div>
             </div>
             <dl className="cad-registros">
+              <div><dt>Plano</dt><dd><a href="#/minha-pagina/assinatura">Dados da assinatura <ChevronRight size={14}/></a></dd></div>
               <div><dt>Etapa</dt><dd>{perfil.etapa||<a href="#/minha-pagina/perfil">Definir minha etapa</a>}</dd></div>
               <div><dt>Prova alvo</dt><dd>{perfil.prova||<a href="#/minha-pagina/perfil">Escolher a prova</a>}</dd></div>
               <div><dt>Data</dt><dd>{dataProva?<>{dataLonga(dataProva)}{plano.ate!==null&&plano.ate>=0&&<small> · {plano.ate===0?"hoje":plano.ate===1?"amanhã":"em "+n(plano.ate)+" dias"}</small>}</>:<a href="#/minha-pagina/perfil">Definir a data da prova</a>}</dd></div>
@@ -381,11 +407,34 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
           <a className="cad-ver" href="#/minha-pagina"><ArrowLeft size={16}/> Voltar à caderneta</a>
           <span>{SECOES.findIndex(s=>s[0]===secao)+1} de {SECOES.length}</span>
         </div>
+        {secao==="assinatura"&&<DadosAssinatura compra={compra} livre={!!acesso&&semLimite(acesso)}/>}
         {secao==="perfil"&&<div className="cad-pilha">
           {ativa&&<MinhaConta parte="perfil"/>}
           <FormPerfil conta={ativa} perfil={perfil} salvar={salvarPerfil} album={album}/>
         </div>}
         {secao==="preferencias"&&<Preferencias album={album}/>}
+        {secao==="preferencias"&&ativa&&<PreferenciasEmail/>}
+        {secao==="ranking"&&<section className="cad-cartao">
+          <Cabeca icone={Trophy} titulo="Seu nome na turma" texto="Participar é opcional. Só o apelido e o total de questões diferentes aparecem para a turma."/>
+          {ativa?<MeuRanking key={contaDoEstudo()}/>:<EntrarNaSecao parte="ranking"/>}
+          <ul className="cad-links-lista">
+            <li><a href="#/ranking"><Trophy size={17}/><span><strong>Ver ranking</strong><small>Classificação geral e dos últimos 7 dias.</small></span><ChevronRight size={16}/></a></li>
+            <li><a href="#/conquistas"><Award size={17}/><span><strong>Escolher meus emblemas</strong><small>Eles aparecem na sua caderneta de estudos.</small></span><ChevronRight size={16}/></a></li>
+          </ul>
+        </section>}
+        {secao==="aparelhos"&&<section className="cad-cartao">
+          <Cabeca icone={Smartphone} titulo="Este aparelho" texto="A conta fica aberta em um aparelho por vez. O treino em andamento fica neste navegador."/>
+          {ativa?<><p className="cad-nota">O desempenho e os flashcards sincronizam automaticamente. Na cópia da nuvem, você decide se deseja incluir notas e favoritas.</p>
+            {salvar?<div className="cad-backup"><Conta dados={dados} mapa={new Map(questoes.map(q=>[q.id,q]))} salvar={salvar}/></div>:<a href="#/desempenho">Abrir os dados do estudo</a>}</>:<EntrarNaSecao parte="aparelhos"/>}
+        </section>}
+        {secao==="seguranca"&&<MinhaConta parte="seguranca"/>}
+        {secao==="termos"&&<div className="cad-pilha">
+          <section className="cad-cartao">
+            <Cabeca icone={FileText} titulo="Documentos da conta" texto="Consulte as regras do site e escolha como cuidar dos seus dados."/>
+            <Documentos versao={ativa?meta.termos_versao:undefined}/>
+          </section>
+          {ativa&&<MinhaConta parte="termos"/>}
+        </div>}
         {secao==="historico"&&<Historico album={album}/>}
         {secao==="dados"&&<section className="cad-cartao">
           <Cabeca icone={Download} titulo="Dados e backup" texto="Faça uma cópia do histórico deste navegador."/>
@@ -393,11 +442,17 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
           {salvar?<div className="cad-backup"><Backup dados={dados} mapa={new Map(questoes.map(q=>[q.id,q]))} salvar={salvar} aberto/><Conta dados={dados} mapa={new Map(questoes.map(q=>[q.id,q]))} salvar={salvar}/></div>:
             <p className="cad-nota">A cópia do histórico fica em <a href="#/desempenho">Desempenho</a>.</p>}
           <ul className="cad-links-lista">
+            <li><a href="#/minha-pagina/seguranca"><ShieldCheck size={17}/><span><strong>Login e segurança</strong><small>Trocar a senha ou o e-mail de acesso.</small></span><ChevronRight size={16}/></a></li>
+            <li><a href="#/minha-pagina/termos"><FileText size={17}/><span><strong>Termos e privacidade</strong><small>Documentos e exclusão da conta.</small></span><ChevronRight size={16}/></a></li>
             <li><a href="#/desempenho"><ChartNoAxesColumn size={17}/><span><strong>Desempenho</strong><small>Seus números por tema e por prova.</small></span><ChevronRight size={16}/></a></li>
             <li><a href="#/revisao"><CalendarDays size={17}/><span><strong>Minha revisão</strong><small>As questões que voltam para você rever.</small></span><ChevronRight size={16}/></a></li>
           </ul>
         </section>}
         {secao==="dados"&&ativa&&<MinhaConta parte="dados"/>}
+        <nav className="cad-outras" aria-label="Outras seções">
+          <a className="cad-ver" href="#/minha-pagina"><BookOpen size={16}/>Minha página</a>
+          {proxima&&<a className="cad-ver" href={"#/minha-pagina/"+proxima[0]}>{proxima[2]}<ArrowRight size={16}/></a>}
+        </nav>
       </div>}
     </div>
   </article>;

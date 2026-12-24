@@ -465,3 +465,11 @@ a.ini-lombada:is(:hover,:focus-visible){transform:translateY(-6px)}
  .r4-links .botao{width:100%;justify-content:center}
 }
 .r4-mais{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 32px;text-align:center}
+
+.ini-planos{display:flex;align-items:center;gap:14px;padding:12px 20px;border-radius:18px;background:var(--ped-marca-veu);color:var(--ped-marca-forte);margin:16px 0}
+.ini-planos a{display:flex;align-items:center;gap:12px;color:inherit;font-weight:700;min-height:42px;text-underline-offset:.22em}
+.ini-planos a:first-of-type{text-decoration:none;flex:1}
+.ini-planos a:first-of-type:hover strong{text-decoration:underline}
+.ini-planos a span{font-size:.93rem;font-weight:450;color:var(--ped-texto)}
+@media(max-width:880px){.ini-planos a span{display:none}}
+@media(max-width:560px){.ini-planos{display:grid;grid-template-columns:auto 1fr;gap:0 12px;padding:8px 16px}.ini-planos a:last-child{grid-column:2;font-size:.92rem}}
