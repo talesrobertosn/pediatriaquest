@@ -8,6 +8,7 @@ import {cpfValido,dia,explicar,FalhaCompra,formatarCpf,hora,type Meio} from "./c
 import {IconeCartao,IconePix} from "./IconesPagamento";
 import {cobranca,economia,porMes,reais,type Plano} from "./planos";
 import {servico} from "./servico";
+import {condicoes} from "./termos";
 import type {Compra} from "./usarCompra";
 import "./checkout.css";
 
@@ -112,7 +113,7 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
             aria-invalid={cpfErrado} aria-describedby="ck-cpf-ajuda" onChange={e=>{digitar(formatarCpf(e.target.value));mostrar(null)}}/>
           <small id="ck-cpf-ajuda" className={cpfErrado?"ck__erro":undefined}>{cpfErrado?"Este CPF não é válido. Confira os números.":"Vai para o Mercado Pago gerar o código. Não fica guardado no Ped Questões."}</small></label>}
         <label className="ck__aceite"><input type="checkbox" checked={aceite} disabled={ocupado} onChange={e=>aceitar(e.target.checked)}/>
-          <span>Concordo com este plano, este valor, {meio==="cartao"?"a renovação automática, ":""}os 7 dias para desistir e os <a href="#/termos" target="_blank" rel="noopener noreferrer">Termos de uso</a>.</span></label>
+          <span>Li e aceito as <a href="#/condicoes-assinatura" target="_blank" rel="noopener noreferrer">Condições da Assinatura</a> (versão {condicoes.versao}) e os <a href="#/termos" target="_blank" rel="noopener noreferrer">Termos de uso</a>, para este plano e este valor{meio==="cartao"?", com renovação automática":""}.</span></label>
         <button type="submit" className="botao vd-botao-destaque botao--largo ck__cta" disabled={!pronto}>
           {ocupado?"Preparando o pagamento…":meio==="pix"?<><IconePix tamanho={18}/> Gerar Pix de {reais(plano.centavos)}</>:<><LockKeyhole size={16} aria-hidden="true"/> Continuar no Mercado Pago</>}</button>
       </form>}

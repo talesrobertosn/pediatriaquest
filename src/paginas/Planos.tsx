@@ -304,7 +304,7 @@ function Garantia(){
       <p className="vd-sobre">Para experimentar sem risco</p>
       <h2 id="vd-garantia">Não gostou? O dinheiro volta.</h2>
       <p>{vendasAbertas?"Você tem":"Quando as assinaturas abrirem, você terá"} 7 dias depois da compra para desistir, sem justificar, e receber o valor inteiro de volta, no Pix ou no cartão.</p>
-      <p className="vd-nota">Suas respostas, revisões e desempenho continuam guardados.</p>
+      <p className="vd-nota">Suas respostas, revisões e desempenho continuam guardados. <a href="#/condicoes-assinatura">Ler as Condições da Assinatura</a></p>
     </div>
   </section>;
 }

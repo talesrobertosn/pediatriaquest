@@ -20,6 +20,7 @@ const outras=new Map<string,string[]>([
   ["calculadoras/curvas",["Curvas de crescimento","Peso, estatura, IMC e perímetro cefálico nas curvas da OMS."]],
   ["menu",["Menu","Encontre as páginas do Ped Questões."]],
   ["termos",["Termos de uso","Conheça as regras de uso do site."]],
+  ["condicoes-assinatura",["Condições da Assinatura","Veja as regras de compra, renovação, cancelamento e devolução."]],
   ["privacidade",["Privacidade","Veja como cuidamos dos seus dados."]],
   ["contato",["Contato","Prepare uma mensagem para a equipe."]],
   ["conta",["Minha conta","Acesse sua conta do Ped Questões."]],
