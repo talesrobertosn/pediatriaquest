@@ -156,7 +156,7 @@ export function EnviosDeCartas(){
   if(vista.estado!=="pronto"||!vista.dados.envios.length)return null;
   return <Quadro titulo="Envios de cartas" descricao="Os últimos dias em que alguém da equipe iniciou um envio." justo><Tabela rotulo="Envios de cartas" linhas={vista.dados.envios} chave={e=>e.dia} colunas={[
     {titulo:"Dia",celula:e=><strong>{curto(e.dia)}</strong>},
-    ...(["enviado","adiado","falhou","incerto"] as const).map(s=>({titulo:estados[s][0]+(s==="adiado"?"":"s"),numero:true,celula:(e:CartasPainel["envios"][number])=>numero(e.contagem[s]??0)}))]}/></Quadro>;
+    ...([["enviado","Enviadas"],["adiado","Não saíram"],["falhou","Falharam"],["incerto","Incertas"]] as const).map(([s,titulo])=>({titulo,numero:true,celula:(e:CartasPainel["envios"][number])=>numero(e.contagem[s]??0)}))]}/></Quadro>;
 }
 
 export function RegrasDasCartas(){
