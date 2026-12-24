@@ -43,6 +43,8 @@ export async function excluirConta(cliente:SupabaseClient,usuario:string,confirm
   if(confirmacao!=="EXCLUIR"||!vigiarConta(usuario)())throw Error();
   const {data,error}=await cliente.rpc("ped_excluir_minha_conta",{conta_exibida:usuario,confirmacao});
   if(error?.code==="PGRST202"||error?.code==="42883")return "indisponivel";
+  // O servidor não exclui a conta enquanto o cartão ainda renova.
+  if(error?.code==="55000")return "cartao";
   if(error||data!==true)throw Error();
   return "excluida";
 }

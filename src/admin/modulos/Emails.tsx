@@ -3,21 +3,22 @@ import {numero,texto} from "../indicadores";
 import {linkDaPessoa,type Parte} from "../rotas";
 import type {EmailEnviado} from "../dados/fontes";
 import {dataHora,hora} from "../dados/tempo";
-import {Busca,Cabeca,Carregando,ComFonte,Escolha,Faixa,Numeros,Quadro,Selo,Tabela,Travado,type Tom} from "../ui/kit";
+import {Busca,Cabeca,Carregando,ComFonte,Escolha,Faixa,Numeros,Quadro,Selo,Tabela,type Tom} from "../ui/kit";
+import {CartasDoDia,CatalogoDeCartas,EnviosDeCartas,RegrasDasCartas} from "./Cartas";
 import assuntos from "../../../supabase/templates/assuntos.json";
 
 const situacoes:Record<EmailEnviado["situacao"],[string,Tom]>={fila:["Na fila","aviso"],enviado:["Enviado","neutro"],entregue:["Entregue","ok"],devolvido:["Devolvido","erro"],falhou:["Falhou","erro"],reclamado:["Marcado como spam","erro"]};
 const ruins=["devolvido","falhou","reclamado"];
 export function EmailsHoje({parte}:{parte:Parte}){
   return <><Cabeca parte={parte}/>
+    <CartasDoDia/>
     <ComFonte fonte="emailsHoje" promessa={{oque:"E-mails de hoje",itens:["Quantos saíram, chegaram e falharam","A lista do dia, com o modelo, o destino e o horário","Os que ainda esperam na fila"]}}>{lista=><>
       <section className="pn-quadro pn-destaque" aria-label="Resumo do dia"><Numeros itens={[{nome:"No dia",valor:lista.length},{nome:"Entregues",valor:lista.filter(e=>e.situacao==="entregue").length},{nome:"Na fila",valor:lista.filter(e=>e.situacao==="fila").length},{nome:"Com problema",valor:lista.filter(e=>ruins.includes(e.situacao)).length}]}/></section>
       <Lista titulo="Envios de hoje" lista={lista} quando={hora}/></>}</ComFonte>
-    <Quadro titulo="Enviar agora"><Travado motivo="O painel só mostra os envios. Quem envia é o servidor, quando algo acontece na conta da pessoa.">Preparar um envio</Travado></Quadro>
   </>;
 }
 export function EmailsHistorico({parte}:{parte:Parte}){
-  return <><Cabeca parte={parte}/><ComFonte fonte="emailsHistorico" promessa={{oque:"Histórico de e-mails",itens:["Todos os envios, do mais recente ao mais antigo","Busca por pessoa, assunto ou modelo","O motivo, quando um e-mail volta ou falha"]}}>{lista=><Lista titulo="Registro de envios" lista={lista} quando={dataHora}/>}</ComFonte></>;
+  return <><Cabeca parte={parte}/><EnviosDeCartas/><ComFonte fonte="emailsHistorico" promessa={{oque:"Histórico de e-mails",itens:["Todos os envios, do mais recente ao mais antigo","Busca por pessoa, assunto ou modelo","O motivo, quando um e-mail volta ou falha"]}}>{lista=><Lista titulo="Registro de envios" lista={lista} quando={dataHora}/>}</ComFonte></>;
 }
 function Lista({titulo,lista,quando}:{titulo:string;lista:EmailEnviado[];quando:(v:string)=>string}){
   const [busca,buscar]=useState(""),[filtro,mudar]=useState<"todos"|"problema">("todos");
@@ -58,8 +59,10 @@ export function Modelos({parte}:{parte:Parte}){
     return ()=>{vivo=false};
   },[aberto]);
   return <><Cabeca parte={parte}/>
-    <Faixa>Estes são os modelos guardados no projeto. O painel não consegue conferir qual versão está instalada no servidor. Trechos entre chaves são trocados na hora do envio.</Faixa>
-    <Quadro titulo={numero(ids.length)+" modelos"} justo><div className="pn-caixa modelos">
+    <RegrasDasCartas/>
+    <CatalogoDeCartas/>
+    <Faixa>Abaixo, os e-mails de acesso à conta guardados no projeto. O painel não consegue conferir qual versão está instalada no servidor. Trechos entre chaves são trocados na hora do envio.</Faixa>
+    <Quadro titulo="E-mails de acesso à conta" justo><div className="pn-caixa modelos">
       <ul>{ids.map(id=><li key={id}><button type="button" aria-pressed={id===aberto} onClick={()=>abrir(id)}><span><b>{nomes[id]?.[0]??id}</b><small>{nomes[id]?.[1]}</small></span></button></li>)}</ul>
       <article><small className="pn-mudo">Assunto</small><h3>{assuntos[aberto]}</h3>
         {html===null?<Faixa tom="erro">Não foi possível abrir este modelo.</Faixa>:html?<iframe title={"Prévia: "+(nomes[aberto]?.[0]??aberto)} sandbox="" srcDoc={html}/>:<Carregando/>}</article>

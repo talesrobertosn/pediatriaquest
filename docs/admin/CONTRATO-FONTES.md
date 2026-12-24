@@ -145,6 +145,21 @@ Um objeto, sem a equipe. Tela: Crescimento, parte de baixo.
 | `origens` | lista de `{origem, contas}` | Nome pronto para exibir. Quem não tem origem vem como "Não informada" |
 | `horas` | lista de `{dia, hora, respostas}` | `dia` de 0 (domingo) a 6; `hora` de 0 a 23, em Brasília |
 
+### 8. `ped_cartas_admin(acao text)` (escrita)
+
+Um objeto. Telas: E-mails, Hoje, Histórico e Modelos e regras. `{acao:"estado"}` só lê. `ligar`, `desligar`, `convites_ligar`, `convites_desligar`, `pausar`, `retomar` e `repetir` mudam e devolvem o estado novo. A chave guarda quem mudou e quando.
+
+| Campo | Tipo | Conteúdo |
+|---|---|---|
+| `ligado`, `convites` | sim ou não | As duas chaves. Nascem desligadas |
+| `visto` | data e hora ou null | Última vez que o relógio da fila respondeu |
+| `mudou` | data e hora ou null | Última mudança de uma chave |
+| `hoje` | dia | O dia corrente em Brasília |
+| `envios` | lista de `{dia, pausado, criado, contagem}` | Os 14 mais recentes. `contagem` tem a quantidade por estado |
+| `itens` | lista de `{id, conta, nome, tipo, assunto, estado, motivo, automatica, atualizado}` | Os de hoje, os automáticos de 3 dias e os que falharam em 7 dias. Sem o corpo |
+
+`estado`: `pendente`, `processando`, `enviado`, `adiado`, `falhou` ou `incerto`. Quem pode receber e o início do envio passam pela função `cartas`, que confere se a conta é de administrador e refaz a seleção. Ver [as cartas](../emails/PED.md).
+
 ## O que o painel não faz
 
-Cobrar, devolver, enviar e-mail, dar cortesia, encerrar sessão, processar um aviso de novo e mudar configuração aparecem travados, com o motivo. Para ligar qualquer um é preciso função própria, com registro de quem fez, e mudança na tela.
+Cobrar, devolver, dar cortesia, encerrar sessão, processar um aviso de novo e mudar configuração aparecem travados, com o motivo. E-mail só sai pelas cartas do item 8: não há mensagem avulsa. Para ligar qualquer um é preciso função própria, com registro de quem fez, e mudança na tela.

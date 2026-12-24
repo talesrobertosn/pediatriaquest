@@ -34,6 +34,8 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
   const [copiado,marcar]=useState(false);
   const {conta,pix}=compra;
   const nome=plano.nome.toLowerCase();
+  // Renovando nos dias finais do Pix, o período novo começa quando o atual termina.
+  const comeca=compra.assinatura?.renovar?compra.assinatura.ate:null;
   const etapa=!pix?"dados":pix.estado;
 
   useLayoutEffect(()=>{const el=caixa.current!;el.showModal();return ()=>el.close()},[]);
@@ -101,11 +103,11 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
           <legend>Forma de pagamento</legend>
           <label className="ck__meio"><input type="radio" name="ck-meio" checked={meio==="pix"} onChange={()=>trocar("pix")}/>
             <span className="ck__icone ck__icone--pix"><IconePix tamanho={24}/></span>
-            <span><strong>Pix</strong><small>Pagamento único de {reais(plano.centavos)}. Vale por {periodo(plano)} e não renova sozinho.</small></span>
+            <span><strong>Pix</strong><small>Pagamento único de {reais(plano.centavos)}. {comeca?"O novo período, de "+periodo(plano)+", começa em "+dia(comeca)+".":"Vale por "+periodo(plano)+" e não renova sozinho."}</small></span>
             <span className="ck__marca" aria-hidden="true"><Check size={14}/></span></label>
           <label className="ck__meio"><input type="radio" name="ck-meio" checked={meio==="cartao"} onChange={()=>trocar("cartao")}/>
             <span className="ck__icone"><IconeCartao tamanho={24}/></span>
-            <span><strong>Cartão de crédito</strong><small>{reais(plano.centavos)} agora e de novo a cada {plano.meses===1?"mês":periodo(plano)}, até você cancelar.</small></span>
+            <span><strong>Cartão de crédito</strong><small>{comeca?"Nada é cobrado hoje. "+reais(plano.centavos)+" em "+dia(comeca)+", quando o Pix termina,":reais(plano.centavos)+" agora"} e de novo a cada {plano.meses===1?"mês":periodo(plano)}, até você cancelar.</small></span>
             <span className="ck__marca" aria-hidden="true"><Check size={14}/></span></label>
         </fieldset>
         {meio==="pix"&&<label className="ck__cpf"><span>CPF de quem vai pagar</span>
@@ -145,7 +147,7 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
         {etapa==="expired"&&<button type="button" className="botao vd-botao-contorno botao--largo" disabled={ocupado} onClick={()=>void conferirPix()}>{ocupado?"Conferindo…":"Já paguei, conferir de novo"}</button>}
       </div>}
       <div role="status">{erro&&<p className="ck__mensagem">{erro.texto} {erro.entrar&&<a href="#/conta" onClick={()=>guardarVoltar({rota:"/planos?plano="+plano.id})}>Entrar de novo</a>}</p>}</div>
-      {erro&&<p className="ck__ajuda">Não deu certo? <a href="#/contato">Fale com a gente</a>.</p>}
+      {erro&&<p className="ck__ajuda">Não deu certo? <a href="#/contato?assunto=pagar">Fale com a gente</a>.</p>}
       {etapa!=="approved"&&<p className="ck__seguro"><LockKeyhole size={14} aria-hidden="true"/> <span>O pagamento é feito pelo Mercado Pago. O Ped Questões não recebe os dados do seu cartão.</span></p>}
     </div>
   </dialog>;

@@ -22,6 +22,7 @@ const outras=new Map<string,string[]>([
   ["termos",["Termos de uso","Conheça as regras de uso do site."]],
   ["condicoes-assinatura",["Condições da Assinatura","Veja as regras de compra, renovação, cancelamento e devolução."]],
   ["privacidade",["Privacidade","Veja como cuidamos dos seus dados."]],
+  ["emails",["E-mails do site","Escolha quais e-mails do Ped Questões você quer receber."]],
   ["contato",["Contato","Prepare uma mensagem para a equipe."]],
   ["conta",["Minha conta","Acesse sua conta do Ped Questões."]],
   ["conta/criar",["Criar conta","Cadastre-se para guardar seu progresso."]],
