@@ -1,11 +1,12 @@
-import {checkout,notificar} from "../functions/_shared/pagamentos.ts"
+import {checkout,gerenciar,notificar} from "../functions/_shared/pagamentos.ts"
 import {PRECOS} from "../functions/_shared/precos.ts"
 
 const origem="https://pedquestoes.com.br"
 const id=crypto.randomUUID(),usuario=crypto.randomUUID()
 const ambiente:Record<string,string>={SUPABASE_URL:"https://exemplo.invalid",SUPABASE_SERVICE_ROLE_KEY:"local",
  MERCADO_PAGO_ACCESS_TOKEN:"APP_USR-simulado",PED_MP_VENDEDOR:"700",PED_MP_APLICACAO:"888",PED_MP_AMBIENTE:"producao",
- MERCADO_PAGO_WEBHOOK_SECRET:"simulado",PED_VENDAS_ABERTAS:"true"}
+ MERCADO_PAGO_WEBHOOK_SECRET:"simulado",PED_VENDAS_ABERTAS:"true",PED_CONDICOES_VERSAO:"v1"}
+const aceite={aceite_confirmado:true,aceite_termos_versao:"v1"}
 const env=(k:string)=>ambiente[k]??""
 function conferir(ok:boolean){if(!ok)throw Error("verificação falhou")}
 const post=(body:object)=>new Request(origem,{method:"POST",headers:{origin:origem,authorization:"Bearer conta"},body:JSON.stringify(body)})
@@ -25,7 +26,7 @@ for(const [plano,preco] of Object.entries(PRECOS))for(const meio of ["pix","cart
     init_point:"https://www.mercadopago.com.br/subscriptions/checkout?preapproval_id=123",
     point_of_interaction:{transaction_data:{qr_code:"000201teste",qr_code_base64:"YWJj"}}})
   }
-  const r=await checkout(post({plano,cpf:"12345678909",centavos:1}),meio,{env,http})
+  const r=await checkout(post({plano,cpf:"12345678909",centavos:1,...aceite}),meio,{env,http})
   conferir(r.status===200&&salvo&&!JSON.stringify(await r.json()).includes("12345678909"))
  })
 }
@@ -64,4 +65,79 @@ Deno.test("webhook exige assinatura, vínculo, vendedor, moeda e valor, sem conf
  pg.collector_id=999
  conferir((await notificar(req(),{env,http})).status===503)
  conferir(eventos.join()==="refunded")
+})
+/** Mercado Pago e banco simulados: guarda o estado e o que foi pedido. */
+function simulado(ini:{pedidos:object[];sub?:string;pix?:string;aprovado?:string;recusa?:boolean;sempre?:boolean}){
+ const e={sub:ini.sub??"pending",pix:ini.pix??"pending",feito:[] as string[],banco:[] as string[],lendo:""}
+ const base={collector_id:700,currency_id:"BRL",live_mode:true,date_last_updated:new Date().toISOString(),last_modified:new Date().toISOString()}
+ const http:typeof fetch=async(url,o)=>{
+  const u=String(url),m=o?.method??"GET",b=o?.body?JSON.parse(String(o.body)):null
+  if(u.endsWith("/user"))return Response.json({id:usuario,email:"teste@example.invalid",email_confirmed_at:"hoje"})
+  if(u.includes("ped_mp_pedido")){
+   e.banco.push(b.acao+(b.d.estado?":"+b.d.estado:""))
+   if(b.acao==="reservar"||b.acao==="gerir")return Response.json((ini.sempre?ini.pedidos[0]:ini.pedidos.shift())??null)
+   const externo=b.d.externo??(e.lendo||"pg")
+   return Response.json({id,meio:externo==="sub"?"cartao":"pix",externo,centavos:7980,meses:1})
+  }
+  if(m!=="GET")e.feito.push(m+" "+u.split(".com/")[1])
+  if(m==="PUT"){if(ini.recusa)return Response.json({},{status:400});if(u.includes("preapproval"))e.sub="cancelled";else e.pix="cancelled"}
+  if(u.endsWith("/refunds")){e.pix="refunded";return Response.json({id:"99"})}
+  const cartao=u.includes("preapproval")
+  e.lendo=cartao?"sub":"pg"
+  if(m==="POST")return Response.json({...base,...b,id:cartao?"sub":"pg",init_point:"https://www.mercadopago.com.br/subscriptions/checkout?preapproval_id=sub",
+   point_of_interaction:{transaction_data:{qr_code:"000201teste",qr_code_base64:"YWJj"}}})
+  return Response.json({...base,id:cartao?"sub":"pg",status:cartao?e.sub:e.pix,external_reference:"ped:"+id,transaction_amount:79.8,payment_method_id:"pix",
+   date_approved:ini.aprovado??new Date().toISOString(),auto_recurring:{frequency:1,frequency_type:"months",transaction_amount:79.8,currency_id:"BRL"},
+   init_point:"https://www.mercadopago.com.br/subscriptions/checkout?preapproval_id=sub",point_of_interaction:{transaction_data:{qr_code:"000201teste",qr_code_base64:"YWJj"}}})
+ }
+ return Object.assign(e,{http})
+}
+const pedido=(x:object={})=>({id,meio:"cartao",plano:"mensal",centavos:7980,meses:1,externo:"sub",estado:"pending",expira:new Date(Date.now()+864e5).toISOString(),...x})
+const novo=pedido({meio:"pix",externo:null})
+const comprar=(s:{http:typeof fetch},x:object=aceite)=>checkout(post({plano:"mensal",cpf:"12345678909",...x}),"pix",{env,http:s.http})
+Deno.test("sem o aceite da versão em vigor nada é reservado",async()=>{
+ for(const x of [{},{aceite_confirmado:"true",aceite_termos_versao:"v1"},{aceite_confirmado:true,aceite_termos_versao:"v0"}]){
+  const s=simulado({pedidos:[novo]}),r=await comprar(s,x)
+  conferir(r.status===409&&(await r.json()).erro==="condicoes"&&!s.banco.length)
+ }
+ const s=simulado({pedidos:[novo]})
+ conferir((await checkout(post({plano:"mensal",cpf:"12345678909",...aceite}),"pix",{env:k=>k==="PED_CONDICOES_VERSAO"?"":env(k),http:s.http})).status===503&&!s.banco.length)
+})
+Deno.test("compra aberta no cartão é cancelada antes de começar o Pix",async()=>{
+ const s=simulado({pedidos:[pedido({trocar:true}),novo]}),r=await comprar(s)
+ conferir(r.status===200&&s.feito.join()==="PUT preapproval/sub,POST v1/payments"&&s.banco.join()==="reservar,encerrar,reservar,vincular")
+})
+Deno.test("compra anterior já autorizada não é cancelada nem duplicada",async()=>{
+ const s=simulado({pedidos:[pedido({trocar:true}),novo],sub:"authorized"}),r=await comprar(s)
+ conferir(r.status===409&&!s.feito.length&&s.banco.includes("evento:authorized")&&!s.banco.includes("encerrar"))
+ const t=simulado({pedidos:[pedido({trocar:true}),novo],recusa:true}),q=await comprar(t)
+ conferir(q.status===409&&!t.feito.some(f=>f.startsWith("POST"))&&!t.banco.includes("encerrar"))
+})
+Deno.test("mesmo Pix: reabre o código; já pago registra; vencido começa outro",async()=>{
+ const p=pedido({meio:"pix",externo:"pg"})
+ let s=simulado({pedidos:[p]});conferir((await comprar(s)).status===200&&!s.feito.length)
+ s=simulado({pedidos:[p],pix:"approved"});let r=await comprar(s)
+ conferir(r.status===409&&(await r.json()).erro==="plano_existente"&&!s.feito.length&&s.banco.includes("evento:approved"))
+ s=simulado({pedidos:[p,novo],pix:"cancelled"});r=await comprar(s)
+ conferir(r.status===200&&s.feito.join()==="POST v1/payments")
+})
+const gerir=(s:{http:typeof fetch},acao:unknown)=>gerenciar(post({acao}),{env,http:s.http})
+Deno.test("cancelar para a renovação e não devolve",async()=>{
+ const s=simulado({pedidos:[pedido({estado:"authorized",pagamento:"pg",aprovado:"2020-01-01T00:00:00Z"})],sub:"authorized"}),r=await gerir(s,"cancelar")
+ conferir(r.status===200&&(await r.json()).devolvido===false&&s.feito.join()==="PUT preapproval/sub"&&s.banco.includes("evento:cancelled"))
+ conferir((await gerir(simulado({pedidos:[pedido({meio:"pix",externo:"pg",pagamento:"pg"})]}),"cancelar")).status===409)
+ conferir((await gerir(simulado({pedidos:[]}),"cancelar")).status===404)
+ conferir((await gerir(simulado({pedidos:[]}),"apagar")).status===400)
+ const f=simulado({pedidos:[pedido({estado:"authorized"})],sub:"authorized",recusa:true})
+ conferir((await gerir(f,"cancelar")).status===502&&!f.banco.some(x=>x.startsWith("evento")))
+})
+Deno.test("desistir em 7 dias devolve tudo, com o cartão cancelado antes",async()=>{
+ const agora=new Date(Date.now()-864e5).toISOString()
+ const s=simulado({pedidos:[pedido({estado:"authorized",pagamento:"pg",aprovado:agora})],sub:"authorized",pix:"approved"}),r=await gerir(s,"desistir")
+ conferir(r.status===200&&(await r.json()).devolvido===true&&s.feito.join()==="PUT preapproval/sub,POST v1/payments/pg/refunds")
+ const x=simulado({pedidos:[pedido({meio:"pix",externo:"pg",pagamento:"pg",aprovado:agora})],pix:"approved"})
+ conferir((await gerir(x,"desistir")).status===200&&x.feito.join()==="POST v1/payments/pg/refunds"&&x.banco.includes("evento:refunded"))
+ const tarde=simulado({pedidos:[pedido({pagamento:"pg",aprovado:new Date(Date.now()-8*864e5).toISOString()})]})
+ conferir((await gerir(tarde,"desistir")).status===409&&!tarde.feito.length)
+ const sem=post({acao:"cancelar"});sem.headers.delete("authorization");conferir((await gerenciar(sem,{env,http:s.http})).status===401)
 })

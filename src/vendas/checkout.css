@@ -57,3 +57,5 @@
 .ck__seguro{display:flex;gap:.45rem;align-items:flex-start;color:var(--texto-2);font-size:var(--meta);line-height:1.45}
 .ck__seguro svg{flex:none;margin-top:.15rem}
 @media (max-width:420px){.ck__corpo{padding-inline:1rem}.ck__resumo{margin-inline:-1rem;padding-left:1rem}.ck__resumo>img{width:72px;height:72px}.ck__preco strong{font-size:1.9rem}}
+.ck__gerir{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center}
+.ped-janela .ck__gerir{margin-top:1rem}

@@ -72,6 +72,7 @@ function Ajustes({parte,usuario,cliente,concluir}:Parte & {usuario:User;cliente:
         avisar({acao,texto:"Arquivo preparado. Guarde a cópia em um local seguro."});
       }else{
         const resultado=await excluirConta(cliente,usuario.id,confirmacao);
+        if(resultado==="cartao")return falha("Sua assinatura no cartão ainda renova. Cancele a renovação na página de Planos e depois exclua a conta.");
         if(resultado==="indisponivel")return falha("A exclusão automática ainda não está disponível. Peça a exclusão pelo canal de contato.");
         if(!vigente())return;
         const saiu=await cliente.auth.signOut({scope:"local"}).then(r=>!r.error,()=>false);

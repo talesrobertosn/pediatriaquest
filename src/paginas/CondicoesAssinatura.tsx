@@ -79,11 +79,11 @@ export default function CondicoesAssinatura(){
     <section><h2>7. Sete dias para desistir</h2>
       <I n="7.1">Você pode desistir em até 7 dias da contratação e receber o valor inteiro de volta, como garante o artigo 49 do Código de Defesa do Consumidor.</I>
       <I n="7.2">O Ped Questões estende esse prazo a cada cobrança aprovada, inclusive às renovações no cartão. Não é preciso explicar o motivo.</I>
-      <I n="7.3">Peça pelo {contato}. Vale a data em que você enviou o pedido.</I>
+      <I n="7.3">Peça na página de Planos ou pelo {contato}. Vale a data em que você enviou o pedido.</I>
       <I n="7.4">A devolução é pedida ao Mercado Pago sem demora. No Pix, o valor volta para a conta que pagou. No cartão, volta na fatura, no prazo do emissor. Com a devolução, o acesso pago termina e a renovação é cancelada. Suas respostas e revisões continuam na conta.</I></section>
 
     <section><h2>8. Cancelamento da renovação</h2>
-      <I n="8.1">Você pode cancelar a renovação do cartão a qualquer momento, sem multa e sem explicar o motivo, no Mercado Pago ou pelo {contato}.</I>
+      <I n="8.1">Você pode cancelar a renovação do cartão a qualquer momento, sem multa e sem explicar o motivo, na página de Planos, no Mercado Pago ou pelo {contato}.</I>
       <I n="8.2">Depois dos 7 dias da cláusula 7, o acesso continua até o fim do período pago, sem devolução dos dias restantes, a não ser nos casos das cláusulas 10 e 12 e da lei.</I>
       <I n="8.3">Cancelar não apaga suas respostas, revisões nem o histórico. <strong>Excluir a conta não cancela o cartão:</strong> cancele a renovação antes de excluir.</I></section>
 

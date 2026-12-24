@@ -21,6 +21,7 @@ import {maisDeQuestoes} from "../totalQuestoes";
 import {GRATIS,LIMITES} from "../treino/cota";
 import {CartoesPlanos} from "../vendas/CartoesPlanos";
 import {Comparacao} from "../vendas/Comparacao";
+import {Gerenciar} from "../vendas/Gerenciar";
 import {Demonstracao} from "../vendas/Demonstracao";
 import {IconeCartao,IconePix} from "../vendas/IconesPagamento";
 import {PreviaCronograma} from "../vendas/PreviaCronograma";
@@ -139,8 +140,9 @@ function MinhaAssinatura({compra}:{compra:Compra}){
   return <section className="vd-minha" aria-labelledby="vd-minha">
     <p className="vd-sobre">Sua assinatura</p>
     <h2 id="vd-minha">{id?"Plano "+plano(id).nome.toLowerCase():"Acesso"} ativo até {dia(ate!)}</h2>
-    <p>No Pix, o acesso termina nesta data e não há cobrança automática. No cartão, a assinatura renova até você cancelar no Mercado Pago.</p>
+    <p>No Pix, o acesso termina nesta data e não há cobrança automática. No cartão, a assinatura renova até você cancelar.</p>
     <div><a className="botao vd-botao-destaque" href="#/cronograma">Abrir o cronograma</a><a className="botao vd-botao-contorno" href="#/contato">Falar sobre a assinatura</a></div>
+    <Gerenciar compra={compra}/>
   </section>;
 }
 /** O que a pessoa precisa saber antes dos preços: Pix esperando, volta do cartão ou falha ao consultar a conta. */
@@ -150,6 +152,7 @@ function Avisos({venda:{compra,verPix}}:{venda:Venda}){
   if(!vendasAbertas||!conta) return null;
   const conferir=async()=>{ver(true);await compra.conferir();ver(false)};
   if(pix?.estado==="pending") return <p className="vd-aviso" role="status"><span><strong>Você tem um Pix esperando.</strong> É do plano {pix.plano.nome.toLowerCase()}, de {reais(pix.plano.centavos)}.</span> <button type="button" className="botao" onClick={verPix}>Ver o código</button></p>;
+  if(!lendo&&compra.assinatura?.renova&&!compra.assinatura.ativa) return <div className="vd-aviso"><span role="status"><strong>Há uma assinatura no cartão sem pagamento confirmado.</strong> O Mercado Pago pode tentar cobrar de novo. Se não quiser continuar, cancele.</span> <Gerenciar compra={compra}/></div>;
   if(!lendo&&(voltou||falhou)) return <p className="vd-aviso" role="status"><span>{voltou?<><strong>Ainda não recebemos a confirmação do cartão.</strong> Se você concluiu no Mercado Pago, ela pode levar alguns minutos. Não precisa pagar de novo.</>:
     <><strong>Não conseguimos ver a sua assinatura agora.</strong> Se você já assina, não precisa pagar de novo.</>}</span> <button type="button" className="botao" disabled={vendo} onClick={()=>void conferir()}>{vendo?"Conferindo…":"Conferir de novo"}</button></p>;
   return null;

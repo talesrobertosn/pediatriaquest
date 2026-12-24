@@ -2,7 +2,7 @@ import {PRECOS,type IdPlano} from "./precos.ts"
 import {autentico} from "./mercado-pago.ts"
 
 type Meio="pix"|"cartao"
-type Pedido={id:string;meio:Meio;plano:IdPlano;centavos:number;meses:number;externo:string|null;estado:string;expira:string;erro?:string}
+type Pedido={id:string;meio:Meio;plano:IdPlano;centavos:number;meses:number;externo:string|null;estado:string;expira:string;erro?:string;trocar?:boolean;pagamento?:string|null;aprovado?:string|null}
 type Config={env:(k:string)=>string;http:typeof fetch}
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 const seguro=(v:unknown)=>typeof v==="string"&&/^[a-z0-9_-]{1,100}$/i.test(v)
@@ -27,8 +27,8 @@ function servicos({env,http}:Config){
   if(!r.ok)throw Error("banco")
   return r.json()
  }
- async function mp(path:string,body?:object,key?:string){
-  const r=await http("https://api.mercadopago.com/"+path,{method:body?"POST":"GET",
+ async function mp(path:string,body?:object,key?:string,metodo=body?"POST":"GET"){
+  const r=await http("https://api.mercadopago.com/"+path,{method:metodo,
    headers:{Authorization:"Bearer "+token,"Content-Type":"application/json",...(key?{"X-Idempotency-Key":key}:{})},
    body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(7500),redirect:"error"})
   if(!r.ok)throw Error([400,422].includes(r.status)?"recusado":"provedor")
@@ -76,7 +76,33 @@ function servicos({env,http}:Config){
   await banco("evento",{id:p.id,externo:p.externo,pagamento:pg?pid:null,estado,atualizado,aprovado:pg?.date_approved??null})
   return true
  }
- return {pronto,banco,mp,consultar,sincronizar,base,chave}
+ /** Fecha uma compra que ficou aberta. Nunca mexe no que já foi pago ou autorizado: aí devolve false. */
+ async function encerrar(p:Pedido,usuario:string){
+  if(p.externo){
+   const pix=p.meio==="pix",path=pix?"v1/payments":"preapproval",aberta=pix?["pending","in_process"]:["pending"]
+   const fechada=(e:unknown)=>["cancelled","rejected","expired"].includes(String(e))
+   let obj=await consultar(path,p.externo)
+   if(obj.external_reference!=="ped:"+p.id)throw Error("vinculo")
+   if(aberta.includes(obj.status)){
+    // Se o pagamento entrar neste instante, o Mercado Pago recusa o cancelamento e a nova consulta mostra o estado real.
+    await mp(path+"/"+p.externo,{status:"cancelled"},undefined,"PUT").catch(()=>null)
+    obj=await consultar(path,p.externo)
+   }
+   if(!fechada(obj.status)){
+    await sincronizar(pix?"payment":"subscription_preapproval",p.externo).catch(()=>false)
+    return false
+   }
+  }
+  const r=await banco("encerrar",{id:p.id,usuario})
+  return !!r&&!r.erro
+ }
+ async function titular(auth:string){
+  const r=await http(base+"/auth/v1/user",{headers:{apikey:chave,Authorization:auth},redirect:"error",signal:AbortSignal.timeout(4500)})
+  if(!r.ok)return null
+  const u=await r.json()
+  return uuid.test(u?.id)?u as {id:string;email?:string;email_confirmed_at?:string}:null
+ }
+ return {pronto,banco,mp,consultar,sincronizar,encerrar,titular,base,chave}
 }
 export async function notificar(req:Request,c:Config){
  const s=servicos(c),secret=c.env("MERCADO_PAGO_WEBHOOK_SECRET")
@@ -99,10 +125,9 @@ export async function checkout(req:Request,meio:Meio,c:Config){
  if(!/^Bearer \S+$/i.test(auth))return erro("sessao",401)
  if(!s.pronto||!c.env("MERCADO_PAGO_WEBHOOK_SECRET"))return erro("indisponivel",503)
  try{
-  const r=await c.http(s.base+"/auth/v1/user",{headers:{apikey:s.chave,Authorization:auth},redirect:"error",signal:AbortSignal.timeout(4500)})
-  if(!r.ok)return erro("sessao",401)
-  const u=await r.json()
-  if(!uuid.test(u.id)||!u.email||!u.email_confirmed_at)return erro("confirme_email",403)
+  const u=await s.titular(auth)
+  if(!u)return erro("sessao",401)
+  if(!u.email||!u.email_confirmed_at)return erro("confirme_email",403)
   const b=await req.json().catch(()=>null)
   if(meio==="pix"&&typeof b?.pedido_id==="string"&&uuid.test(b.pedido_id)){
    const p=await s.banco("ler",{id:b.pedido_id,usuario:u.id})
@@ -114,18 +139,39 @@ export async function checkout(req:Request,meio:Meio,c:Config){
   const plano=b.plano as IdPlano,preco=PRECOS[plano]
   const cpf=typeof b.cpf==="string"?b.cpf.replace(/[.\s-]/g,""):""
   if(meio==="pix"&&!cpfValido(cpf))return erro("cpf",400)
-  const p=await s.banco("reservar",{usuario:u.id,meio,plano,...preco})
+  // Só vale o aceite da versão que está em vigor. Sem versão configurada, nada é vendido.
+  const versao=c.env("PED_CONDICOES_VERSAO")
+  if(!versao)return erro("vendas_fechadas",503)
+  if(b.aceite_confirmado!==true||b.aceite_termos_versao!==versao)return erro("condicoes",409)
+  const pix=meio==="pix",path=pix?"v1/payments":"preapproval"
+  const reservar=()=>s.banco("reservar",{usuario:u.id,meio,plano,versao,...preco})
+  let p=await reservar(),obj
+  // Uma compra aberta em outro plano ou outra forma de pagamento é encerrada, e a nova começa.
+  if(p?.trocar){
+   if(!await s.encerrar(p,u.id))return erro("pedido_em_andamento",409)
+   p=await reservar()
+  }
+  if(p&&!p.erro&&!p.trocar&&p.externo){
+   obj=await s.consultar(path,p.externo)
+   if(["cancelled","rejected","expired"].includes(obj.status)){
+    if(!await s.encerrar(p,u.id))return erro("pedido_em_andamento",409)
+    p=await reservar();obj=undefined
+   }else if(!["pending","in_process"].includes(obj.status)){
+    // Já foi pago ou autorizado e o aviso ainda não chegou: registra agora, sem criar outra cobrança.
+    await s.sincronizar(pix?"payment":"subscription_preapproval",p.externo)
+    return erro("plano_existente",409)
+   }
+  }
   if(!p)return erro("pedido",503)
   if(p.erro)return erro(p.erro,409)
-  const pix=meio==="pix",path=pix?"v1/payments":"preapproval"
+  if(p.trocar)return erro("pedido_em_andamento",409)
   const description="Ped Questoes - "+plano,external_reference="ped:"+p.id
   const valor=p.centavos/100
   const body=pix?{transaction_amount:valor,description,external_reference,payment_method_id:"pix",
     date_of_expiration:new Date(p.expira).toISOString(),payer:{email:u.email,identification:{type:"CPF",number:cpf}}}:
    {reason:description,external_reference,payer_email:u.email,back_url:origem+"/#/planos",status:"pending",
     auto_recurring:{frequency:p.meses,frequency_type:"months",transaction_amount:valor,currency_id:"BRL"}}
-  let obj
-  try{obj=p.externo?await s.consultar(path,p.externo):await s.mp(path,body,p.id)}
+  try{obj??=p.externo?await s.consultar(path,p.externo):await s.mp(path,body,p.id)}
   catch(e){
    if(!p.externo&&e instanceof Error&&e.message==="recusado"){await s.banco("recusado",{id:p.id});return erro("recusado",422)}
    throw e
@@ -146,4 +192,52 @@ export async function checkout(req:Request,meio:Meio,c:Config){
     url.searchParams.get("preapproval_id")!==String(obj.id))throw Error("redirecionamento")
   return resp({url:url.href})
  }catch{return erro("falha_no_pagamento",502)}
+}
+const DIA=864e5
+/**
+ * Cancelar a renovação do cartão ou desistir em até 7 dias da cobrança, com o valor inteiro de volta (do Orto,
+ * gerenciar-plano). Quem decide o pedido é a própria conta. O estado gravado é sempre o que o Mercado Pago confirma.
+ */
+export async function gerenciar(req:Request,c:Config){
+ if(req.method==="OPTIONS")return new Response(null,{headers})
+ if(req.method!=="POST"||req.headers.get("origin")!==origem)return erro("origem",403)
+ const s=servicos(c),auth=req.headers.get("authorization")??""
+ if(!/^Bearer \S+$/i.test(auth))return erro("sessao",401)
+ if(!s.pronto)return erro("indisponivel",503)
+ try{
+  const u=await s.titular(auth)
+  if(!u)return erro("sessao",401)
+  const b=await req.json().catch(()=>null),acao=b?.acao
+  if(acao!=="cancelar"&&acao!=="desistir")return erro("acao",400)
+  const p=await s.banco("gerir",{usuario:u.id})
+  if(!p?.externo)return erro("sem_plano",404)
+  if(acao==="cancelar"&&p.meio!=="cartao")return erro("sem_renovacao",409)
+  if(acao==="desistir"){
+   const idade=Date.now()-Date.parse(p.aprovado??"")
+   if(!p.pagamento||!(idade>=0&&idade<=7*DIA))return erro("prazo",409)
+  }
+  // A renovação para antes da devolução: uma falha no meio nunca deixa a cobrança seguir.
+  if(p.meio==="cartao"){
+   let sub=await s.consultar("preapproval",p.externo)
+   if(sub.external_reference!=="ped:"+p.id)throw Error("vinculo")
+   if(sub.status!=="cancelled"){
+    await s.mp("preapproval/"+p.externo,{status:"cancelled"},undefined,"PUT")
+    sub=await s.consultar("preapproval",p.externo)
+    if(sub.status!=="cancelled")throw Error("cancelamento")
+   }
+   await s.sincronizar("subscription_preapproval",p.externo)
+  }
+  if(acao==="desistir"){
+   const id=p.pagamento!
+   let pg=await s.consultar("v1/payments",id)
+   if(pg.transaction_amount!==p.centavos/100||pg.currency_id!=="BRL")throw Error("valor")
+   if(pg.status==="approved"){
+    await s.mp("v1/payments/"+id+"/refunds",{},"desistir-"+id)
+    pg=await s.consultar("v1/payments",id)
+   }
+   if(pg.status!=="refunded")return erro("devolucao_pendente",502)
+   await s.sincronizar("payment",id)
+  }
+  return resp({ok:true,devolvido:acao==="desistir"})
+ }catch{return erro("falha_ao_gerenciar",502)}
 }
