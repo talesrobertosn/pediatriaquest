@@ -22,6 +22,7 @@ import {GRATIS,LIMITES} from "../treino/cota";
 import {CartoesPlanos} from "../vendas/CartoesPlanos";
 import {Comparacao} from "../vendas/Comparacao";
 import {Gerenciar} from "../vendas/Gerenciar";
+import {RenovacaoPix} from "../vendas/RenovacaoPix";
 import {Demonstracao} from "../vendas/Demonstracao";
 import {IconeCartao,IconePix} from "../vendas/IconesPagamento";
 import {PreviaCronograma} from "../vendas/PreviaCronograma";
@@ -80,7 +81,7 @@ export default function Planos(){
   usarRevelar(raiz);
   const compra=usarCompra();
   const [escolhido,escolherPlano]=useState<Plano|null>(null);
-  const {conta,entrando,lendo,assinatura,pix}=compra,ativa=!!assinatura?.ativa;
+  const {conta,entrando,lendo,assinatura,pix}=compra,ativa=!!assinatura?.ativa,renovar=ativa&&!!assinatura?.renovar;
   // Sair ou trocar de conta fecha a compra.
   useEffect(()=>escolherPlano(null),[conta]);
   // Quem criou a conta a partir de um plano volta para ele.
@@ -89,13 +90,13 @@ export default function Planos(){
     const pedido=planos.find(p=>p.id===lerConsulta().get("plano"));
     if(!pedido) return;
     trocarConsulta("");
-    if(!ativa) escolherPlano(pedido);
-  },[conta,lendo,ativa]);
+    if(!ativa||renovar) escolherPlano(pedido);
+  },[conta,lendo,ativa,renovar]);
   const venda:Venda={compra,ocupado:entrando||lendo,
-    rotulo:p=>entrando||lendo?"Conferindo…":conta?"Assinar o "+p.nome.toLowerCase():"Criar conta e assinar",
+    rotulo:p=>entrando||lendo?"Conferindo…":conta?(renovar?"Renovar com o ":"Assinar o ")+p.nome.toLowerCase():"Criar conta e assinar",
     verPix:()=>pix&&escolherPlano(pix.plano),
     escolher:p=>{
-      if(!vendasAbertas||ativa||entrando||lendo) return;
+      if(!vendasAbertas||(ativa&&!renovar)||entrando||lendo) return;
       if(!conta){guardarVoltar({rota:"/planos?plano="+p.id});location.hash="#/conta/criar";return}
       // Um código encerrado não fica no caminho de uma compra nova; um que ainda espera, continua.
       if(pix&&pix.estado!=="pending") compra.esquecerPix();
@@ -135,13 +136,15 @@ function Cabeca({id,sobre,titulo,children}:{id:string;sobre:string;titulo:ReactN
 }
 
 /** Quem já assina vê o próprio plano no lugar dos preços, como em "Minha assinatura" do Orto. */
-function MinhaAssinatura({compra}:{compra:Compra}){
-  const {plano:id,ate}=compra.assinatura!;
+function MinhaAssinatura({venda}:{venda:Venda}){
+  const {compra}=venda,a=compra.assinatura!,{plano:id,ate}=a,espera=compra.pix?.estado==="pending"?compra.pix:null;
   return <section className="vd-minha" aria-labelledby="vd-minha">
     <p className="vd-sobre">Sua assinatura</p>
     <h2 id="vd-minha">{id?"Plano "+plano(id).nome.toLowerCase():"Acesso"} ativo até {dia(ate!)}</h2>
-    <p>No Pix, o acesso termina nesta data e não há cobrança automática. No cartão, a assinatura renova até você cancelar.</p>
-    <div><a className="botao vd-botao-destaque" href="#/cronograma">Abrir o cronograma</a><a className="botao vd-botao-contorno" href="#/contato">Falar sobre a assinatura</a></div>
+    <p>{a.renova?a.meio==="pix"?"Depois do Pix, a assinatura segue no cartão e renova sozinha até você cancelar.":"No cartão, a assinatura renova sozinha até você cancelar.":
+      a.meio==="cartao"?"A renovação está cancelada. O acesso termina nesta data, sem nova cobrança.":"Foi pago por Pix. O acesso termina nesta data e não há cobrança automática."}</p>
+    {espera?<p className="vd-aviso" role="status"><span><strong>Você tem um Pix esperando.</strong> É do plano {espera.plano.nome.toLowerCase()}, de {reais(espera.plano.centavos)}.</span> <button type="button" className="botao" onClick={venda.verPix}>Ver o código</button></p>:<RenovacaoPix a={a}/>}
+    <div><a className="botao vd-botao-destaque" href="#/cronograma">Abrir o cronograma</a><a className="botao vd-botao-contorno" href="#/contato?assunto=assinatura">Falar sobre a assinatura</a></div>
     <Gerenciar compra={compra}/>
   </section>;
 }
@@ -172,8 +175,8 @@ function Topo({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:V
       <img className="vd-ator--tata" src={tata} alt="" width={420} height={420} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
     </div>
     <div className="vd-heroi__planos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
-      {venda.compra.assinatura?.ativa?<MinhaAssinatura compra={venda.compra}/>:<><Avisos venda={venda}/>
-      <CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/></>}
+      {venda.compra.assinatura?.ativa?<MinhaAssinatura venda={venda}/>:<Avisos venda={venda}/>}
+      {(!venda.compra.assinatura?.ativa||venda.compra.assinatura.renovar)&&<CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
       {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
       <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
         <li className="vd-confianca__pix"><IconePix/> <span><strong>Pix</strong>, pagamento único pelo período</span></li>
@@ -326,6 +329,7 @@ function Duvidas(){
     ...(!vendasAbertas?[["Já posso assinar?",<>Ainda não. Esta página mostra os planos e os valores, mas nenhum pagamento é aceito. Enquanto isso, <a href="#/treinar">{LIMITES?"treine com a conta grátis":"treine à vontade"}</a>.</>] as [string,ReactNode]]:[]),
     ...(LIMITES?[["O que dá para usar sem pagar?",<>Com a conta grátis, você responde {GRATIS.questao} questões e estuda {GRATIS.flashcard} flashcards a cada 24 horas, com revisão, caderno de erros e desempenho. A tabela acima mostra tudo.</>],
       ["O que acontece com os meus dados se eu parar de assinar?",<>Suas respostas, revisões e o cronograma que você montou continuam guardados. A conta volta a ser grátis, e o que é do plano reabre se você assinar de novo.</>]] as [string,ReactNode][]:[]),
+    ["O plano renova sozinho?",<>No cartão, sim, no fim de cada período, até você cancelar nesta página. No Pix, não: é um pagamento único. Nos 7 dias finais do Pix, dá para pagar o período seguinte ou passar para o cartão, sem perder nenhum dia.</>],
     ["Serve para o TEP e para o R4? E para outras provas?",<>Sim. O acervo tem as provas do Título de Especialista em Pediatria, da residência com pré-requisito em Pediatria (R4), do acesso direto (R1), do Revalida e de concursos para pediatra, cada uma no seu lugar.</>],
     ["Todas as questões têm comentário?",<>Não. Os comentários começaram pelo TEP e continuam sendo escritos. Eles citam os livros usados, mas ainda não passaram pela revisão da pediatra. As outras provas têm a resposta da banca. Quando a banca não divulgou o gabarito, a resposta aparece como provável ou provisória.</>],
     ["O que são os Ped Questões Simulados?",<>Provas montadas com questões escritas pelo Ped Questões, no formato do TEP. Não são questões oficiais, e isso está indicado na tela.</>],

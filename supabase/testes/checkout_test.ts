@@ -51,9 +51,10 @@ Deno.test("webhook exige assinatura, vínculo, vendedor, moeda e valor, sem conf
   body:JSON.stringify({type:"payment",data:{id:"123"},live_mode:true,status:"approved"})})
  const pg={id:123,live_mode:true,external_reference:"ped:"+id,collector_id:700,currency_id:"BRL",transaction_amount:79.8,
   payment_method_id:"pix",status:"refunded",date_last_updated:new Date().toISOString()}
- const eventos:string[]=[]
+ const eventos:string[]=[],notas:string[]=[]
  const http:typeof fetch=async(_,o)=>{
   if(!o?.body)return Response.json(pg)
+  if(String(_).endsWith("ped_mp_registro")){notas.push(JSON.parse(String(o.body)).d.situacao);throw Error("registro fora do ar")}
   const {acao,d}=JSON.parse(String(o.body))
   if(acao==="evento")eventos.push(d.estado)
   return Response.json({id,meio:"pix",externo:"123",centavos:7980})
@@ -65,6 +66,18 @@ Deno.test("webhook exige assinatura, vínculo, vendedor, moeda e valor, sem conf
  pg.collector_id=999
  conferir((await notificar(req(),{env,http})).status===503)
  conferir(eventos.join()==="refunded")
+ conferir(notas.join()==="pendente,processado,pendente,ignorado,pendente,erro")
+ // Cartão devolvido ou contestado no Mercado Pago, sem dizer a assinatura: vale a gravada no pedido, se for do mesmo pedido.
+ let ref="ped:"+id
+ const cartao:typeof fetch=async(u,o)=>{
+  if(o?.body){const {acao,d}=JSON.parse(String(o.body));if(acao==="evento")eventos.push(d.externo+":"+d.estado);return Response.json({id,meio:"cartao",externo:"sub",centavos:7980,meses:1})}
+  if(String(u).includes("/preapproval/"))return Response.json({id:"sub",collector_id:700,external_reference:ref,status:"authorized",last_modified:pg.date_last_updated,
+   auto_recurring:{frequency:1,frequency_type:"months",transaction_amount:79.8,currency_id:"BRL"}})
+  return Response.json({...pg,collector_id:700,transaction_amount:79.8,payment_method_id:"master",status:"charged_back"})
+ }
+ conferir((await notificar(req(),{env,http:cartao})).status===200&&eventos.at(-1)==="sub:charged_back")
+ ref="ped:"+usuario
+ conferir((await notificar(req(),{env,http:cartao})).status===503&&eventos.length===2)
 })
 /** Mercado Pago e banco simulados: guarda o estado e o que foi pedido. */
 function simulado(ini:{pedidos:object[];sub?:string;pix?:string;aprovado?:string;recusa?:boolean;sempre?:boolean}){
@@ -146,4 +159,23 @@ Deno.test("passar do Pix para o cartão marca a primeira cobrança no fim do Pix
  const s=simulado({pedidos:[pedido({externo:null,comeca})]}),http:typeof fetch=(u,o)=>{if(String(u).endsWith("/preapproval"))corpo=JSON.parse(String(o?.body));return s.http(u,o)}
  const r=await checkout(post({plano:"mensal",...aceite}),"cartao",{env,http})
  conferir(r.status===200&&corpo.auto_recurring?.start_date===comeca)
+})
+Deno.test("devolução do cartão desliga o acesso mesmo se o pagamento não disser a assinatura",async()=>{
+ const caso=async(extra:object)=>{
+  const s=simulado({pedidos:[pedido({estado:"authorized",pagamento:"pg",aprovado:new Date(Date.now()-864e5).toISOString()})],sub:"authorized",pix:"approved"})
+  const http:typeof fetch=async(u,o)=>{
+   const r=await s.http(u,o)
+   if(!String(u).endsWith("/v1/payments/pg"))return r
+   const {preapproval_id:_a,metadata:_b,external_reference:_c,point_of_interaction:_d,...pg}=await r.json()
+   return Response.json({...pg,payment_method_id:"master",...extra})
+  }
+  const r=await gerenciar(post({acao:"desistir"}),{env,http})
+  return {status:r.status,registrou:s.banco.includes("evento:refunded")}
+ }
+ const p=pedido({})
+ for(const extra of [{},{external_reference:"ped:"+p.id},{preapproval_id:"sub"},{metadata:{preapproval_id:"sub"}}]){
+  const r=await caso(extra);conferir(r.status===200&&r.registrou)
+ }
+ // De outra assinatura: nunca responde que deu certo sem ter registrado.
+ const outra=await caso({preapproval_id:"outra"});conferir(outra.status===502&&!outra.registrou)
 })

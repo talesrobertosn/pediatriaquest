@@ -5,6 +5,7 @@ import {FormacaoConta} from "./FormacaoConta";
 import {dadosFormacao} from "./formacao";
 import {arrumarNome} from "./nome";
 import {contagemVisitante,treinoVisitante} from "./historico";
+import {versaoTermos} from "../vendas/termos";
 import "./acesso.css";
 
 const modos={entrar:"Entrar",criar:"Criar conta",link:"Link mágico"};
@@ -63,7 +64,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
         :link
           ?await auth.signInWithOtp({email:endereco,options:{emailRedirectTo:redirectTo,shouldCreateUser:false}})
           :criar
-            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{...(campos?{ped_formacao:dadosFormacao(campos)}:{}),nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
+            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{termos_versao:versaoTermos,...(campos?{ped_formacao:dadosFormacao(campos)}:{}),nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
             :await auth.signInWithPassword({email:endereco,password:senha});
       if(resultado.error){
         const {code,status}=resultado.error;
@@ -134,6 +135,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
       </button>
     </form>
     {modo!=="entrar"&&<p>O envio de e-mails ainda está em teste com a equipe. {google&&"Para criar sua conta agora, use o Google."}</p>}
+    {(criar||google)&&<p className="pa-termos">Ao criar a conta{google?", também pelo Google":""}, você concorda com os <a href="#/termos">Termos de uso</a> e a <a href="#/privacidade">Privacidade</a>.</p>}
     <p role="alert">{erro}</p><p role="status">{aviso}</p>
   </section>;
 }

@@ -71,3 +71,10 @@ test("servidor: envia o contrato, lê o erro e não chama nada sem sessão",asyn
   await expect(servico.criarPix("anual","52998224725")).rejects.toMatchObject({codigo:"sessao"});
   expect(invocar).not.toHaveBeenCalled();
 });
+test("renovação antecipada: só com a palavra do servidor, e a devolução diz o que sobra",()=>{
+  const agora=Date.parse("2027-01-28T00:00:00Z"),ate="2027-02-01T00:00:00Z",desde="2027-01-25T00:00:00Z";
+  const a=lerAssinatura({ativa:true,plano:"mensal",ate,meio:"pix",renovar:true,renovar_desde:desde,desistir_centavos:7980,desistir_resta:null},agora);
+  expect(a).toEqual({ativa:true,plano:"mensal",ate,meio:"pix",renovar:true,renovarDesde:desde,desistirCentavos:7980});
+  expect(lerAssinatura({ativa:true,plano:"mensal",ate,renovar:true},agora).renovar).toBeUndefined();
+  expect(lerAssinatura({ativa:true,plano:"mensal",ate,meio:"boleto",renovar_desde:desde,desistir_resta:ate},agora)).toEqual({ativa:true,plano:"mensal",ate,renovar:false,renovarDesde:desde,desistirResta:ate});
+});
