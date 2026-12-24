@@ -16,14 +16,11 @@ export function MetaSemanal({chave,tentativas,hoje}:{chave:string;tentativas:Ten
     avisar("");
     editar(false);
   }
-  return <section className="ds-cartao dp-semana" aria-labelledby="meta-semanal">
-    <div>
-      <h2 id="meta-semanal">Meta semanal · {curto(segunda)} a {curto(domingo)}</h2>
-      <p role="status">{feitas} {meta!==null&&"de "+meta+" "}{(meta??feitas)===1?"resposta":"respostas"}
-        {meta!==null&&feitas>=meta&&" · Meta alcançada"}</p>
+  return <section className="rc__bloco dp-semana" aria-labelledby="meta-semanal">
+      <h3 id="meta-semanal" className="rc__rotulo">Semana · {curto(segunda)} a {curto(domingo)}</h3>
+      <p role="status" className="rc__valor">{feitas} <small>{meta!==null&&"de "+meta+" "}{(meta??feitas)===1?"resposta":"respostas"}
+        {meta!==null&&feitas>=meta&&" · alcançada"}</small></p>
       {meta!==null&&<Medidor valor={100*feitas/meta}/>}
-      <small>A meta fica neste navegador e recomeça toda segunda-feira.</small>
-    </div>
     {editando?<form onSubmit={e=>{
       e.preventDefault();
       const valor=validarMeta(Number(new FormData(e.currentTarget).get("meta")));
@@ -31,10 +28,10 @@ export function MetaSemanal({chave,tentativas,hoje}:{chave:string;tentativas:Ten
       salvar(valor);
     }}>
       <label>Respostas por semana <input name="meta" type="number" inputMode="numeric" min="1" required defaultValue={meta??""}/></label>
-      <button className="dp-botao dp-botao--principal">Salvar</button>
-      <button type="button" className="dp-botao" onClick={()=>{editar(false);avisar("")}}>Cancelar</button>
-      {meta!==null&&<button type="button" className="dp-botao" onClick={()=>salvar(null)}>Remover meta</button>}
+      <button className="dp-botao dp-botao--pequeno dp-botao--principal">Salvar</button>
+      <button type="button" className="dp-botao dp-botao--pequeno" onClick={()=>{editar(false);avisar("")}}>Cancelar</button>
+      {meta!==null&&<button type="button" className="dp-botao dp-botao--pequeno" onClick={()=>salvar(null)}>Remover meta</button>}
       {erro&&<p role="alert">{erro}</p>}
-    </form>:<button className="dp-botao" onClick={()=>editar(true)}>{meta?"Alterar meta":"Definir meta"}</button>}
+    </form>:<button type="button" className="dp-link" onClick={()=>editar(true)} title="A meta fica neste navegador e recomeça toda segunda-feira.">{meta?"Alterar meta":"Definir meta da semana"}</button>}
   </section>;
 }

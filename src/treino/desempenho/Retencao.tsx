@@ -9,10 +9,10 @@ import { DIAS_CONSOLIDAR, intervalo, MINIMO_LEITURA, type EstadoRetencao } from 
  */
 
 const ESTADOS: Array<[Exclude<EstadoRetencao, "nunca_errou">, string, string]> = [
-  ["erro_novo", "Erros novos", "Errou e ainda não acertou de novo."],
+  ["erro_novo", "Erros novos", "Ainda não acertou de novo."],
   ["recuperada", "Recuperadas", `Acertou depois do erro, há menos de ${DIAS_CONSOLIDAR} dias. Ainda pode escapar.`],
-  ["consolidada", "Consolidadas", `Acertou de novo ${DIAS_CONSOLIDAR} dias ou mais depois do erro. Isso é aprendizado.`],
-  ["reincidente", "Reincidentes", "Já tinha acertado e errou de novo. O ponto que mais engana."],
+  ["consolidada", "Consolidadas", `Acertou de novo ${DIAS_CONSOLIDAR} dias ou mais depois do erro.`],
+  ["reincidente", "Reincidentes", "Já tinha acertado e errou de novo."],
 ];
 const n = (v: number) => v.toLocaleString("pt-BR");
 
@@ -23,7 +23,7 @@ export function Retencao({ conta, erradas, onRevisar }: { conta: Record<EstadoRe
     <section className="ds-cartao rt" aria-labelledby="rt-titulo">
       <div className="ds-cartao__cabeca">
         <h3 id="rt-titulo">O que você errou e já fixou</h3>
-        <p>{erradas === 1 ? "Da questão que você já errou" : `Das ${n(erradas)} questões que você já errou alguma vez`}, <b>{taxa}%</b> {erradas === 1 ? "está consolidada" : "estão consolidadas"}: acertadas de novo {DIAS_CONSOLIDAR} dias ou mais depois do erro.</p>
+        <p><b>{taxa}%</b> {erradas === 1 ? "da questão que você já errou está consolidada" : `das ${n(erradas)} questões que você já errou estão consolidadas`}.</p>
       </div>
       <ol className="rt__funil">
         {ESTADOS.map(([estado, rotulo, ajuda]) => {
@@ -48,13 +48,13 @@ export function ErrosComCerteza({ ids, novas, porConfianca, onRevisar, onVistos 
     <section className="ds-cartao cf" aria-labelledby="cf-titulo">
       <div className="ds-cartao__cabeca">
         <h3 id="cf-titulo">Sua sensação combina com o resultado?</h3>
-        <p>Acerto pelo que você marcou ao responder. Com menos de {MINIMO_LEITURA} respostas, a porcentagem ainda não diz muito. No treino, sem trocar a marca, vale certeza. O simulado fica de fora: ali a confiança não é perguntada.</p>
+        <p>Acerto pelo que você marcou no treino. Sem trocar a marca, vale certeza.</p>
       </div>
       {ids.length > 0 && <div className="cf__alarme">
         <span className="cf__icone" aria-hidden="true"><TriangleAlert size={20} /></span>
         <div>
           <strong>{ids.length} {ids.length === 1 ? "questão errada com certeza" : "questões erradas com certeza"}{novas > 0 && novas < ids.length && ` · ${novas} ${novas === 1 ? "nova" : "novas"}`}</strong>
-          <span>{novas ? "É o erro mais perigoso: você tinha certeza e o gabarito diz o contrário. Vale ler o comentário com calma." : "Você já marcou estas como vistas. Elas saem daqui quando você acertar."}</span>
+          <span>{novas ? "Você tinha certeza e o gabarito diz o contrário. Leia o comentário com calma." : "Você já marcou estas como vistas. Elas saem daqui quando você acertar."}</span>
         </div>
         <span className="cf__acoes">
           <button type="button" className="dp-botao dp-botao--principal" onClick={onRevisar}>Revisar {Math.min(20, ids.length)} <ArrowRight size={16} /></button>

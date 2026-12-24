@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {usarLargura} from "../desempenho/graficos";
 import {diaDaSemana,diasEntre,somarDias} from "../../util/dia";
 import type {DiaFeito,Roteiro} from "../plano/painel";
 import type {Plano} from "../ritmo";
@@ -10,34 +11,37 @@ const ultimos14=(hoje:string)=>Array.from({length:14},(_,k)=>somarDias(hoje,k-13
 const barra=(x:number,y:number,w:number,h:number)=>{const r=Math.min(4,h,w/2);return `M${x},${y+h} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h} Z`};
 
 export function GraficoRitmo({feitos,plano,hoje,meta}:{feitos:Feitos;plano:Plano;hoje:string;meta:number}){
+  const [ref,W]=usarLargura<HTMLDivElement>(560);
   const dias=ultimos14(hoje).map(d=>{const f=feitos.get(d);return {d,n:f?.n??0,acerto:f?.validas?Math.round(100*f.certas/f.validas):null,folga:plano.folgas.includes(diaDaSemana(d))}});
   const [foco,focar]=useState(13);
   const teto=Math.max(meta,...dias.map(x=>x.n),10);
-  const W=560,H=150,base=124,larg=W/14;
-  const y=(v:number)=>base-v/teto*(base-10);
+  const H=196,base=168,larg=W/14;
+  const y=(v:number)=>base-v/teto*(base-18);
   const f=dias[foco],total=dias.reduce((s,x)=>s+x.n,0);
   return <>
-    <svg className="cg-grafico" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Questões respondidas por dia nos últimos 14 dias: ${total} no total. O tempo diário comporta ${meta}.`}>
+    <div className="cg-grafico" ref={ref}><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Questões respondidas por dia nos últimos 14 dias: ${total} no total. O tempo diário comporta ${meta}.`}>
       <line x1="0" x2={W} y1={base} y2={base} className="cg-g-eixo"/>
       {dias.map((x,i)=><g key={x.d} onMouseEnter={()=>focar(i)} onFocus={()=>focar(i)} onClick={()=>focar(i)} tabIndex={0} role="img" aria-label={`${SEM3[diaDaSemana(x.d)]} ${curta(x.d)}: ${x.folga&&!x.n?"folga":x.n+" questões"}`}>
         <rect x={i*larg} y="0" width={larg} height={H} fill="transparent"/>
         {x.n>0?<path d={barra(i*larg+5,y(x.n),larg-10,base-y(x.n))} className={"cg-g-barra"+(x.n>=meta?" cg-g-barra--meta":"")+(i===foco?" cg-g-foco":"")}/>
           :<rect x={i*larg+5} y={base-2} width={larg-10} height="2" className={x.folga?"cg-g-folga":"cg-g-zero"}/>}
+        {i===foco && x.n>0 && <text x={i*larg+larg/2} y={y(x.n)-5} className="cg-g-texto cg-g-texto--foco" textAnchor="middle">{x.n}</text>}
         <text x={i*larg+larg/2} y={H-8} className={"cg-g-texto"+(i===foco?" cg-g-texto--foco":"")} textAnchor="middle">{+x.d.slice(8)}</text>
       </g>)}
       {meta>0 && <><line x1="0" x2={W} y1={y(meta)} y2={y(meta)} className="cg-g-meta"/><text x={W-2} y={y(meta)-4} className="cg-g-texto" textAnchor="end">cabem {meta}</text></>}
-    </svg>
+    </svg></div>
     <p className="cg-leitura"><b>{SEM3[diaDaSemana(f.d)]} {curta(f.d)}</b>: {f.folga&&!f.n?"folga":<>{f.n} questões{f.acerto!==null?`, ${f.acerto}% de acerto`:""}</>} <span>· 14 dias: {total} questões, média de {Math.round(total/Math.max(1,dias.filter(x=>!x.folga||x.n).length))} por dia de estudo</span></p>
   </>;
 }
 
 export function GraficoProgresso({feitos,p,inicio,ritmo,fim}:{feitos:Feitos;p:Roteiro;inicio:string;ritmo:number|null;fim:string|null}){
+  const [ref,W]=usarLargura<HTMLDivElement>(560);
   const alvo=Math.max(1,p.total),feitas=p.total-p.pendentes;
   const novasDesde=[...feitos].filter(([d])=>d>=inicio).reduce((s,[,f])=>s+f.novas,0);
   const base0=Math.max(0,feitas-novasDesde);
   const ate=fim && fim>p.hoje?fim:somarDias(p.hoje,Math.max(14,ritmo?Math.ceil(p.pendentes/ritmo):60));
   const total=Math.max(1,diasEntre(inicio,ate));
-  const W=560,H=150,topo=14,base=126;
+  const H=196,topo=14,base=172;
   const x=(d:string)=>Math.min(W,Math.max(0,diasEntre(inicio,d)/total*W));
   const y=(v:number)=>base-Math.min(alvo,v)/alvo*(base-topo);
   const pontos:[number,number][]=[[0,y(base0)]];
@@ -48,7 +52,7 @@ export function GraficoProgresso({feitos,p,inicio,ritmo,fim}:{feitos:Feitos;p:Ro
   const projetado=ritmo?Math.min(alvo,soma+ritmo*diasEstudo):null;
   const linha=(ps:[number,number][])=>ps.map(([a,b],i)=>`${i?"L":"M"}${a.toFixed(1)},${b.toFixed(1)}`).join(" ");
   return <>
-    <svg className="cg-grafico" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Progresso: ${Math.round(100*feitas/alvo)}% das questões do plano respondidas.`}>
+    <div className="cg-grafico" ref={ref}><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Progresso: ${Math.round(100*feitas/alvo)}% das questões do plano respondidas.`}>
       <line x1="0" x2={W} y1={base} y2={base} className="cg-g-eixo"/><line x1="0" x2={W} y1={topo} y2={topo} className="cg-g-grade"/>
       <text x="2" y={topo-3} className="cg-g-texto">100%</text>
       {fim && <line x1={x(p.hoje)} y1={ultimo[1]} x2={W} y2={y(p.total-p.fora)} className="cg-g-plano"/>}
@@ -57,7 +61,7 @@ export function GraficoProgresso({feitos,p,inicio,ritmo,fim}:{feitos:Feitos;p:Ro
       <circle cx={ultimo[0]} cy={ultimo[1]} r="4.5" className="cg-g-ponto"/>
       <text x="0" y={H-6} className="cg-g-texto">{curta(inicio)}</text><text x={W} y={H-6} className="cg-g-texto" textAnchor="end">{fim?"última nova ":""}{curta(ate)}</text>
       {ultimo[0]>60 && ultimo[0]<W-110 && <text x={ultimo[0]} y={H-6} className="cg-g-texto cg-g-texto--foco" textAnchor="middle">hoje</text>}
-    </svg>
+    </svg></div>
     <p className="cg-legenda cg-legenda--grafico"><span className="cg-l-feito">feito: <b>{Math.round(100*feitas/alvo)}%</b></span>
       {fim && <span className="cg-l-plano">o plano leva a <b>{Math.round(100*(p.total-p.fora)/alvo)}%</b></span>}
       {projetado!==null && <span className="cg-l-proj">no seu ritmo você chega a <b>{Math.round(100*projetado/alvo)}%</b></span>}</p>
@@ -65,16 +69,17 @@ export function GraficoProgresso({feitos,p,inicio,ritmo,fim}:{feitos:Feitos;p:Ro
 }
 
 export function GraficoAcerto({feitos,hoje,media}:{feitos:Feitos;hoje:string;media:number|null}){
+  const [ref,W]=usarLargura<HTMLDivElement>(560);
   const dias=ultimos14(hoje).map((d,i)=>{const f=feitos.get(d);return {d,i,pct:f&&f.validas>=3?Math.round(100*f.certas/f.validas):null,n:f?.validas??0}});
   const com=dias.filter(x=>x.pct!==null);
   const [foco,focar]=useState<number|null>(null);
   if(com.length<2) return <p className="cg-nota">O gráfico aparece com dois dias de estudo (3 respostas ou mais em cada um). Ele mostra se o seu acerto está subindo ou caindo.</p>;
-  const W=560,H=150,topo=12,base=124,larg=W/14;
+  const H=196,topo=12,base=168,larg=W/14;
   const x=(i:number)=>i*larg+larg/2,y=(v:number)=>base-v/100*(base-topo);
   const f=com.find(c=>c.i===foco)??com[com.length-1];
   const melhor=com.reduce((a,b)=>b.pct!>a.pct!?b:a),pior=com.reduce((a,b)=>b.pct!<a.pct!?b:a);
   return <>
-    <svg className="cg-grafico" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Acerto por dia nos últimos 14 dias: melhor dia ${melhor.pct}%, mais difícil ${pior.pct}%.`}>
+    <div className="cg-grafico" ref={ref}><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Acerto por dia nos últimos 14 dias: melhor dia ${melhor.pct}%, mais difícil ${pior.pct}%.`}>
       <line x1="0" x2={W} y1={base} y2={base} className="cg-g-eixo"/><line x1="0" x2={W} y1={y(50)} y2={y(50)} className="cg-g-grade"/><line x1="0" x2={W} y1={y(100)} y2={y(100)} className="cg-g-grade"/>
       <text x="2" y={y(100)-2} className="cg-g-texto">100%</text><text x="2" y={y(50)-2} className="cg-g-texto">50%</text>
       {media!==null && <><line x1="0" x2={W} y1={y(media)} y2={y(media)} className="cg-g-meta"/><text x={W-2} y={y(media)-4} className="cg-g-texto" textAnchor="end">média {media}%</text></>}
@@ -83,7 +88,7 @@ export function GraficoAcerto({feitos,hoje,media}:{feitos:Feitos;hoje:string;med
         <rect x={c.i*larg} y="0" width={larg} height={H} fill="transparent"/><circle cx={x(c.i)} cy={y(c.pct!)} r={c.i===f.i?6:4.5} className="cg-g-ponto"/>
       </g>)}
       {dias.map(d=><text key={d.d} x={x(d.i)} y={H-8} className={"cg-g-texto"+(d.i===f.i?" cg-g-texto--foco":"")} textAnchor="middle">{+d.d.slice(8)}</text>)}
-    </svg>
+    </svg></div>
     <p className="cg-leitura"><b>{SEM3[diaDaSemana(f.d)]} {curta(f.d)}</b>: {f.pct}% de acerto em {f.n} questões <span>· melhor dia: {melhor.pct}% ({curta(melhor.d)}) · mais difícil: {pior.pct}% ({curta(pior.d)})</span></p>
   </>;
 }
@@ -101,17 +106,14 @@ export function Resumo14({feitos,plano,hoje,minutos}:{feitos:Feitos;plano:Plano;
   };
   const s1=de(0,7),s2=de(7,14);
   const seta=(a:number|null,b:number|null)=>a===null||b===null||a===b?"":a>b?` · subiu ${a-b}`:` · caiu ${b-a}`;
-  return <section className="cg-caixa" aria-label="Resumo dos últimos 14 dias">
-    <p className="cg-rotulo">Últimos 7 dias <small>comparados com os 7 anteriores</small></p>
-    <dl className="cg-quadros">
+  return <dl className="cg-quadros">
       <div><dt>Questões</dt><dd><b>{s1.n}</b><small>antes: {s2.n}{seta(s1.n,s2.n)}</small></dd></div>
       <div><dt>Acerto</dt><dd><b>{s1.pct!==null?s1.pct+"%":"—"}</b><small>antes: {s2.pct!==null?s2.pct+"%":"—"}{seta(s1.pct,s2.pct)}{s1.pct!==null&&s2.pct!==null&&s1.pct!==s2.pct?" pts":""}</small></dd></div>
       <div><dt>Dias estudados</dt><dd><b>{s1.dias}</b><small>de {s1.estudo} dias de estudo</small></dd></div>
-      <div><dt>Tempo estimado</dt><dd><b>{s1.n?tempo(minutosDe(s1.n,minutos)):"0 min"}</b><small>{porQuestao(minutos)} por questão{minutos===1.5?"":", o seu tempo médio"}</small></dd></div>
-      <div><dt>Erros na semana</dt><dd><b>{s1.erros}</b><small>voltam em "Refaça o que errou"</small></dd></div>
+      <div><dt>Tempo estimado</dt><dd><b>{s1.n?tempo(minutosDe(s1.n,minutos)):"0 min"}</b><small>{porQuestao(minutos)} por questão</small></dd></div>
+      <div><dt>Erros na semana</dt><dd><b>{s1.erros}</b><small>voltam para refazer</small></dd></div>
       <div><dt>Por dia estudado</dt><dd><b>{s1.dias?Math.round(s1.n/s1.dias):0}</b><small>questões em média</small></dd></div>
-    </dl>
-  </section>;
+    </dl>;
 }
 
 export function FaltaPorTema({p}:{p:Roteiro}){

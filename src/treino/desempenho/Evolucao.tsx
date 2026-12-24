@@ -60,7 +60,7 @@ export function Evolucao({ eventos, agora }: { eventos: Evento[]; agora: number 
       <div className="ds-cartao__cabeca ds-cartao__cabeca--linha">
         <div>
           <h3 id="ev-titulo">Evolução do acerto</h3>
-          <p>A linha cheia é o acerto de primeira vez, o que mais se parece com a prova. A tracejada é o das revisões. Períodos com menos de três respostas ficam sem ponto.</p>
+          <p>Em cima, o acerto; embaixo, quantas respostas. Menos de três respostas, sem ponto.</p>
         </div>
         <div className="ds-seg" role="group" aria-label="Escala do gráfico">
           {ESCALAS.map(([e, r]) => <button key={e} type="button" aria-pressed={escala === e} onClick={() => { definirEscala(e); definirAtivo(null); }}>{r}</button>)}
@@ -72,7 +72,7 @@ export function Evolucao({ eventos, agora }: { eventos: Evento[]; agora: number 
           <dt>Acerto de primeira · {nomePeriodo}</dt>
           <dd><b>{comparacao.atual.acerto === null ? "–" : `${Math.round(comparacao.atual.acerto * 100)}%`}</b>
             {comparacao.diferenca !== null && <span className="ev__var">
-              {comparacao.diferenca > 0 ? "▲" : comparacao.diferenca < 0 ? "▼" : "="} {Math.abs(comparacao.diferenca)} {Math.abs(comparacao.diferenca) === 1 ? "ponto" : "pontos"} em relação ao período anterior
+              {comparacao.diferenca > 0 ? "▲" : comparacao.diferenca < 0 ? "▼" : "="} {Math.abs(comparacao.diferenca)} {Math.abs(comparacao.diferenca) === 1 ? "ponto" : "pontos"} contra o período anterior
             </span>}
             {comparacao.diferenca === null && comparacao.atual.n > 0 && <span className="ev__var">poucos dados para comparar</span>}
           </dd>
