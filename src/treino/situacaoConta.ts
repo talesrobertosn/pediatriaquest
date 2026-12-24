@@ -30,6 +30,8 @@ export const contaAtiva=()=>situacao==="ativa";
 /** Só responde quem entrou na conta (Tales, 22/12/2026). A tabela do que cada um pode está em niveis.ts. */
 export const exigeConta=()=>contaPed()!==null&&situacao==="visitante";
 
+/** Entrou, saiu ou trocou de conta, ou mudou os dados dela. */
+export const aoMudarConta=(f:()=>void)=>acompanhar(f);
 function acompanhar(mudar:()=>void){
   mudancas.addEventListener("change",mudar);
   return ()=>mudancas.removeEventListener("change",mudar);
