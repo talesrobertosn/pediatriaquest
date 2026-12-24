@@ -1,6 +1,7 @@
 import {Animado} from "../componentes/Animado";
 import {usarMeuAcesso} from "../treino/cota";
 import {FaixaAtalhos} from "../inicio/FaixaAtalhos";
+import {FaixaRanking} from "../inicio/FaixaRanking";
 import {Acervo} from "../inicio/Acervo";
 import {maisDeQuestoes} from "../totalQuestoes";
 import {ProvasPorObjetivo} from "../inicio/ProvasPorObjetivo";
@@ -97,6 +98,7 @@ export function Inicio(){
       <FaixaPlanos/><Chamada/>
       <Acervo/>
       <ProvasPorObjetivo/>
+      <FaixaRanking/>
 
       <span ref={alvo} aria-hidden="true" style={{display:"block"}}/>
       {perto&&<Suspense fallback={reserva}><Vitrine amostra={quadroAmostra}/></Suspense>}
@@ -169,6 +171,6 @@ export function Inicio(){
       {legenda}
     </section>
     <FaixaAtalhos resumo={resumo}/>
-    <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro} avisos={<><FaixaPlanos aluno/><Chamada/><Suspense fallback={null}><CompletarPerfil/></Suspense></>}/></Suspense>
+    <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro} avisos={<><FaixaPlanos aluno/><Chamada/><FaixaRanking/><Suspense fallback={null}><CompletarPerfil/></Suspense></>}/></Suspense>
   </div>;
 }

@@ -236,7 +236,7 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 
 /* Lugar para o botão Planos: as calculadoras saem antes; depois os nomes encurtam e o disco do Menu some. */
 @media(max-width:83rem){ .cabecalho__nav-principal .nav-link[href="#/calculadoras"]{display:none} }
-@media(max-width:63rem){
+@media(max-width:75rem){
   .cabecalho__nav-principal .nav-link__longo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .cabecalho__nav-principal .nav-link__curto{display:inline}
 }
@@ -251,3 +251,10 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   .cabecalho__nav-principal .nav-link{font-size:.84rem}
 }
 @media(max-width:23rem){ .cabecalho__planos{padding-inline:.65rem;font-size:.8rem} }
+/* Com o Ranking na barra: o Desempenho fica só no Menu no tablet em pé, e "Cálculos" cabe onde "Calculadoras" não cabia. */
+@media(max-width:56.5rem){ .cabecalho__nav-principal .nav-link[href="#/desempenho"]{display:none} }
+@media(min-width:83.0625rem){
+  .cabecalho__nav-principal .nav-link[href="#/calculadoras"] .nav-link__longo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .cabecalho__nav-principal .nav-link[href="#/calculadoras"] .nav-link__curto{display:inline}
+  .cabecalho__nav-principal .nav-link:not(.nav-link--menu){padding-inline:.38rem}
+}
