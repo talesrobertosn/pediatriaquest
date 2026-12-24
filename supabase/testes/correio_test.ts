@@ -11,7 +11,7 @@ const venda:Venda={pedido:crypto.randomUUID(),usuario:crypto.randomUUID(),nome:"
 type Corpo={to:string[];subject:string;html:string;text:string;reply_to?:string;attachments?:{filename:string}[]}
 /** Banco e Resend simulados. As chaves reservadas ficam guardadas, como na tabela. */
 function rede(v:unknown=venda,status=200){
- const e={cartas:[] as Corpo[],estados:new Map<string,string>(),status}
+ const e={cartas:[] as Corpo[],estados:new Map<string,string>(),assuntos:[] as string[],status}
  const http:typeof fetch=async(url,o)=>{
   const u=String(url),b=o?.body?JSON.parse(String(o.body)):null
   if(u.includes("resend.com")){
@@ -22,7 +22,7 @@ function rede(v:unknown=venda,status=200){
   if(u.endsWith("ped_suporte_conta"))return Response.json({nome:"Ana Lima",assinatura:{plano:"anual",meio:"cartao",ate:"2027-12-24T12:00:00Z",renova:true},ultimo:null})
   if(u.endsWith("/user"))return Response.json({id:venda.usuario,email:"ana@example.invalid"})
   const {acao,d}=b,atual=e.estados.get(d.chave)
-  if(acao==="reservar"){if(atual&&atual!=="falhou")return Response.json(false);e.estados.set(d.chave,"enviando");return Response.json(true)}
+  if(acao==="reservar"){if(atual&&atual!=="falhou")return Response.json(false);e.estados.set(d.chave,"enviando");e.assuntos.push(d.assunto);return Response.json(true)}
   e.estados.set(d.chave,acao);return Response.json(true)
  }
  return Object.assign(e,{http})
@@ -32,6 +32,7 @@ Deno.test("uma venda manda um e-mail à equipe e um ao aluno, uma vez só",async
  await avisar(c,venda.pedido,"777");await avisar(c,venda.pedido,"777")
  conferir(r.cartas.length===2)
  const [equipe,aluno]=r.cartas
+ conferir(!r.assuntos.join().includes("Lima")&&equipe.subject.includes("Lima"),"nome fora do registro")
  conferir(equipe.to[0]===ambiente.PED_AVISOS_PARA&&equipe.reply_to===venda.email&&equipe.subject.startsWith("Nova assinatura: Anual, R$ 717,60"),"equipe")
  for(const t of ["ana@example.invalid","R$ 717,60","Anual (12 meses)","Pix","23/12/2026","22:30","777"])conferir(equipe.text.includes(t),t)
  conferir(!equipe.html.includes("<b>Lima")&&equipe.html.includes("&lt;b&gt;Lima"),"escape")

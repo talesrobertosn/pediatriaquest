@@ -27,9 +27,10 @@ export function correio({env,http}:Config){
  const api=env("RESEND_API_KEY"),remetente=env("EMAIL_REMETENTE"),responderPara=env("EMAIL_RESPONDER_PARA")
  const rpc=servico(env("SUPABASE_URL"),env("SUPABASE_SERVICE_ROLE_KEY"),http)
  const pronto=!!api&&!!remetente
+ // O nome de quem comprou ou escreveu fica só no e-mail à equipe: o registro continua sem ele se a conta for excluída.
  async function enviar(e:Envio):Promise<"enviado"|"repetido"|"desligado"|"recusado">{
   if(!pronto||!e.para)return "desligado"
-  if(!await rpc<boolean>("ped_correio",{acao:"reservar",d:{chave:e.chave,modelo:e.modelo,assunto:e.carta.assunto,usuario:e.usuario??null,equipe:!!e.equipe}}))return "repetido"
+  if(!await rpc<boolean>("ped_correio",{acao:"reservar",d:{chave:e.chave,modelo:e.modelo,assunto:e.equipe?e.carta.assunto.split(" · ")[0]:e.carta.assunto,usuario:e.usuario??null,equipe:!!e.equipe}}))return "repetido"
   const responder=e.responder||responderPara
   let r:Response
   try{
