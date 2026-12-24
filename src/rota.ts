@@ -39,3 +39,6 @@ export const useRota = (): string[] => {
   }, []);
   return rota;
 };
+
+/** O login e o cadastro são o mesmo formulário. Desmontá-lo ao voltar apaga o recado de confirmação da Gigi. */
+export const chaveDaPagina=(rota:string[])=>rota[0]==="conta"&&rota[1]==="criar"?"conta":rota.join("/");

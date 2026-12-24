@@ -1,3 +1,4 @@
+import {EsperaTurma} from "../../componentes/EsperaTurma";
 import {useEffect,useState,type FormEvent} from "react";
 import {RotateCw} from "lucide-react";
 import dia from "../../arte/casa/ranking-dia.webp";
@@ -43,7 +44,7 @@ export default function PaginaRanking(){
       <div className="rk-cena"><img src={escuro?noite:dia} alt="" width={1620} height={540} decoding="async" {...{fetchpriority:"high"}}/></div>
     </header>
 
-    {situacao==="conferindo"?<p role="status">Conferindo sua conta…</p>:
+    {situacao==="conferindo"?<EsperaTurma>Conferindo sua conta…</EsperaTurma>:
     !ativa?<section className="rk-aviso"><h2>Entre para ver o ranking</h2>
       <p>Com a conta, você acompanha a turma e escolhe se quer aparecer, com um apelido. Criar não pede cartão.</p><BotoesConta/></section>:
     !leitura?<div className="rk-espera" role="status"><span className="so-leitor">Carregando o ranking…</span><i/><i/><i/><i/></div>:
