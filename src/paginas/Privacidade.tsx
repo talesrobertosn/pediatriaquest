@@ -36,7 +36,7 @@ export default function Privacidade(){
         ["Segurança, uma sessão por vez, prevenção de fraude e suporte","Execução do contrato (inciso V) e legítimo interesse (inciso IX)"],
         ["Enviar cartas de estudo, que você pode desligar","Legítimo interesse (inciso IX)"],
         ["Enviar novidades e convites","Consentimento (inciso I), dado nas preferências de e-mail"],
-        ["Mostrar seu apelido e seu total no ranking e, se você ligar, seus emblemas e dias seguidos","Consentimento (inciso I), dado ao entrar no ranking e ao escolher o que mostrar"],
+        ["Mostrar seu primeiro nome ou apelido e seu total no ranking e, se você ligar, seus emblemas e dias seguidos","Consentimento (inciso I), dado ao entrar no ranking e ao escolher o que mostrar"],
         ["Estatísticas agregadas da turma e melhoria do conteúdo e do site","Legítimo interesse (inciso IX)"]]}/>
       <I n="3.1">Não usamos seus dados para decisões automatizadas sobre preço, acesso ou cobrança, e não montamos perfil para anúncios.</I></section>
 
@@ -58,7 +58,7 @@ export default function Privacidade(){
 
     <section><h2>7. Seus direitos</h2>
       <I n="7.1">A LGPD garante a você: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação do que for excessivo, portabilidade, informação sobre compartilhamento, revogação do consentimento e oposição ao uso baseado em legítimo interesse.</I>
-      <I n="7.2">Em <a href="#/minha-pagina">Minha página</a>, você corrige o perfil, baixa seus dados e exclui a conta digitando EXCLUIR. A saída do ranking fica na página do <a href="#/ranking">Ranking</a>. Os demais pedidos são recebidos pelo <a href="#/contato?assunto=exclusao-conta">Contato</a> e respondidos em até 15 dias, e podemos pedir a confirmação de que a conta é sua. Você também pode recorrer à ANPD.</I></section>
+      <I n="7.2">Em <a href="#/minha-pagina">Minha página</a>, você corrige o perfil, baixa seus dados e exclui a conta digitando EXCLUIR. Em <a href="#/minha-pagina/ranking">Ranking e privacidade</a>, você pode trocar o apelido, sair ou voltar. A opção de participar com o primeiro nome vem marcada no cadastro e pode ser desmarcada. Os demais pedidos são recebidos pelo <a href="#/contato?assunto=exclusao-conta">Contato</a> e respondidos em até 15 dias, e podemos pedir a confirmação de que a conta é sua. Você também pode recorrer à ANPD.</I></section>
 
     <section><h2>8. Segurança</h2>
       <I n="8.1">Usamos conexão criptografada, acesso restrito por conta, senhas guardadas só pelo serviço de acesso e painel administrativo com login. Nenhum sistema é totalmente imune a falhas. Se houver incidente com risco ou dano relevante, avisamos as pessoas afetadas e a ANPD, na forma do artigo 48 da LGPD.</I></section>

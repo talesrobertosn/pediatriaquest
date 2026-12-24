@@ -15,7 +15,7 @@ export default function Termos(){
       <li><strong>O conteúdo pode ter erros.</strong> Parte dele é escrita com apoio de inteligência artificial a partir da bibliografia. Confira na fonte e nunca use o site para decidir a conduta de um paciente. Se achar um erro, relate na própria questão.</li>
       <li><strong>A conta é só sua:</strong> não compartilhe, não revenda o acesso e não copie o acervo.</li>
       <li><strong>Os planos são opcionais.</strong> As regras de compra, devolução e cancelamento estão nas Condições da Assinatura.</li>
-      <li><strong>O ranking é opcional:</strong> você só aparece se escolher participar, com o apelido que quiser, e sai quando quiser.</li>
+      <li><strong>O ranking é opcional:</strong> a opção vem marcada no cadastro. Você pode desmarcar ou sair em Minha página.</li>
       <li><strong>Algum problema?</strong> Fale com a gente. A resposta sai em até 5 dias, e seus direitos de consumidor continuam garantidos.</li></>}>
 
     <section><h2>1. Quem somos e como estes Termos se aplicam</h2>
@@ -78,7 +78,7 @@ export default function Termos(){
       <I n="9.4">O descumprimento pode levar às medidas da cláusula 15, sem prejuízo da reparação dos danos, na forma da lei.</I></section>
 
     <section><h2>10. Ranking e áreas compartilhadas</h2>
-      <I n="10.1"><strong>Ranking.</strong> A participação é opcional. Só entra quem escolhe participar na página do <a href="#/ranking">Ranking</a>, e dá para sair quando quiser. A turma vê o apelido escolhido, o total de questões diferentes respondidas e a posição, além dos emblemas e dos dias seguidos de estudo se você escolher mostrar. Quem não tem conta vê só as iniciais do apelido, o total e a posição. Nunca aparecem e-mail, respostas dadas ou percentual de acerto.</I>
+      <I n="10.1"><strong>Ranking.</strong> A participação é opcional. O cadastro oferece participação com o primeiro nome, com um número se necessário. A opção vem marcada e pode ser desmarcada. A partir de cinco questões diferentes, você pode aparecer na lista. Para trocar o apelido, sair ou voltar, use <a href="#/minha-pagina/ranking">Minha página</a>. A turma vê o apelido escolhido, o total de questões diferentes respondidas e a posição, além dos emblemas e dos dias seguidos de estudo se você escolher mostrar. Quem não tem conta vê só as iniciais do apelido, o total e a posição. Nunca aparecem e-mail, respostas dadas ou percentual de acerto.</I>
       <I n="10.2"><strong>Apelidos.</strong> O apelido não pode ser ofensivo, discriminatório, enganoso, trazer dados de outra pessoa ou se passar por alguém. O Ped Questões pode recusar ou retirar apelidos que violem esta regra e tirar do ranking contas que o manipulem.</I>
       <I n="10.3"><strong>Como a turma respondeu.</strong> Essas estatísticas são exibidas só de forma agregada, a partir de 3 pessoas, sem identificar ninguém.</I></section>
 

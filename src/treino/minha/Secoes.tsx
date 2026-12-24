@@ -18,8 +18,10 @@ export function MeuRanking(){
   const [vez,reler]=useState(0);
   useEffect(()=>{
     let ativo=true;
+    const entrou=()=>reler(n=>n+1);
+    window.addEventListener("ped:ranking",entrou);
     void buscarRanking("geral").then(r=>{if(ativo)definir(r)});
-    return ()=>{ativo=false};
+    return ()=>{ativo=false;window.removeEventListener("ped:ranking",entrou)};
   },[vez]);
   const atualizar=()=>{definir(undefined);reler(v=>v+1)};
   if(!leitura)return <Esqueleto forma="lista">Consultando sua participação…</Esqueleto>;
