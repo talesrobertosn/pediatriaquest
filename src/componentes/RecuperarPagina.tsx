@@ -51,7 +51,8 @@ function PaginaNaoAbriu() {
   </section>;
 }
 
-export class RecuperarPagina extends Component<{children: ReactNode}> {
+// `alternativa`: o que aparece no lugar de um pedaço da tela (o Menu), sem recarregar nem tirar a pessoa da página.
+export class RecuperarPagina extends Component<{children: ReactNode; alternativa?: ReactNode}> {
   state = { falhou: false };
 
   static getDerivedStateFromError(erro: unknown) {
@@ -60,8 +61,11 @@ export class RecuperarPagina extends Component<{children: ReactNode}> {
   }
 
   componentDidCatch() {
-    if (podeRecarregar()) window.location.reload();
+    if (!this.props.alternativa && podeRecarregar()) window.location.reload();
   }
 
-  render() { return this.state.falhou ? <PaginaNaoAbriu /> : this.props.children; }
+  render() {
+    if (!this.state.falhou) return this.props.children;
+    return this.props.alternativa ?? <PaginaNaoAbriu />;
+  }
 }

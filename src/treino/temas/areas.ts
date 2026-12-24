@@ -24,7 +24,8 @@ export const semAcento=(s:string)=>s.trim().toLowerCase().normalize("NFD").repla
  * sobram os dois assuntos que se separaram de Anemias e continuam cobertos pelo mesmo resumo.
  */
 const APELIDOS:Record<string,string> = {
-  "Anemia ferropriva":"Anemias","Doença falciforme":"Anemias"
+  "Anemia ferropriva":"Anemias","Doença falciforme":"Anemias",
+  "Alimentação complementar":"Alimentação da criança","Escolhas alimentares e nutrientes":"Alimentação da criança"
 };
 export type ResumoCurto = {id:string; titulo:string};
 /** Índice dos resumos pelo título, para achar o resumo de um assunto. */

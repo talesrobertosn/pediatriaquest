@@ -27,3 +27,9 @@ it("atualiza sozinha uma vez, sem laço e sem internet não tenta", () => {
   vi.stubGlobal("sessionStorage", { getItem() { throw Error(); } });
   expect(podeRecarregar(2e12, true)).toBe(false);
 });
+it("preserva o conteúdo fora do menu e mostra a alternativa local quando o módulo falha",()=>{
+  const limite=new RecuperarPagina({children:"menu",alternativa:"continuar aqui"});
+  expect(limite.render()).toBe("menu");
+  limite.state=RecuperarPagina.getDerivedStateFromError(new TypeError("Failed to fetch dynamically imported module: /assets/Portal.js"));
+  expect(limite.render()).toBe("continuar aqui");
+});

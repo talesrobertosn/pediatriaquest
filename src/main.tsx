@@ -1,3 +1,4 @@
+import {RecuperarPagina} from "./componentes/RecuperarPagina";
 import "@fontsource/baloo-2/600.css";
 import "@fontsource/baloo-2/700.css";
 import "@fontsource/inter/400.css";
@@ -16,6 +17,6 @@ import {prepararRetorno} from "./treino/Conta";
 prepararRetorno();
 createRoot(document.getElementById("raiz") as HTMLElement).render(
   <StrictMode>
-    <Turma><App /></Turma>
+    <RecuperarPagina><Turma><App /></Turma></RecuperarPagina>
   </StrictMode>
 );
