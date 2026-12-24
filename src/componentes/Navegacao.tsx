@@ -1,4 +1,5 @@
 import {rotaDoEndereco} from "../rota";
+import {RecuperarPagina} from "./RecuperarPagina";
 import { useEffect, useRef, useState } from "react";
 import { TrendingUp } from "lucide-react";
 import rostoPepe from "../arte/turma/retrato-pepe.webp";
@@ -49,7 +50,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
     return () => window.removeEventListener("keydown", atalho);
   }, []);
   const atual = (destino: string) => (estaEm(caminho, destino) ? "page" as const : undefined);
-  const janela = menu && <Suspense fallback={<span role="status">Abrindo menu…</span>}><MenuModal buscar={menu === "busca"} encerrar={() => abrir(null)} caminho={caminho} /></Suspense>;
+  const janela = menu && <RecuperarPagina><Suspense fallback={<span role="status">Abrindo menu…</span>}><MenuModal buscar={menu === "busca"} encerrar={() => abrir(null)} caminho={caminho} /></Suspense></RecuperarPagina>;
 
   if (celular) return <>
     <nav ref={nav} className="navegacao-mobile" aria-label="Navegação móvel">
@@ -77,7 +78,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
       {LINKS.map((link) => {
         const aqui = atual(link.destino);
         return <a key={link.destino} className={"nav-link" + (link.secundario ? " nav-link--secundario" : "")} href={href(link.destino)} aria-current={aqui}>
-          {aqui && <span className="nav-link__guia" aria-hidden="true"><Personagem quem={guia} tamanho={27} quieto={pausa} movimento="retrato" /></span>}
+          {aqui && <span className="nav-link__guia" data-rosto={guia} aria-hidden="true"><Personagem quem={guia} tamanho={27} quieto={pausa} movimento="retrato" /></span>}
           {link.curto && !link.secundario ? <><span className="nav-link__longo">{link.rotulo}</span><span className="nav-link__curto" aria-hidden="true">{link.curto}</span></> : link.rotulo}
           {link.selo && <span className="selo-beta">{link.selo}</span>}
         </a>;

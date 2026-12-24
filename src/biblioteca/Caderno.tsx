@@ -1,3 +1,4 @@
+import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import gigiCaderno from "../arte/turma/caderno-gigi.webp";
 import tataLivros from "../arte/turma/biblioteca-vazia-tata.webp";
@@ -77,7 +78,7 @@ export function Caderno({livros}:{livros:Livro[]}){
     <p className="bb-caderno__trilha"><a href="#/resumos"><ChevronLeft size={16}/> Biblioteca</a></p>
     <header className="bb-caderno__topo">
       <div style={{flex:"1 1 0",minWidth:0}}>
-        <img src={gigiCaderno} alt="" width={150} height={150} style={{float:"right",width:"clamp(96px,14vw,150px)",height:"auto"}} decoding="async" loading="lazy"/>
+        <Retrato cena="leitura" src={gigiCaderno} alt="" width={150} height={150} style={{float:"right",width:"clamp(96px,14vw,150px)",height:"auto"}} decoding="async" loading="lazy"/>
         <p className="bb-placa__selo">Biblioteca do TEP</p>
         <h1>Meu caderno de estudo</h1>
         <p className="bb-caderno__apoio">{todos.length?`${todos.length} ${todos.length===1?"destaque":"destaques"} em ${new Set(todos.map(i=>i.livro.id)).size} ${new Set(todos.map(i=>i.livro.id)).size===1?"resumo":"resumos"}, ${todos.filter(i=>i.marca.nota.trim()).length} com nota. Tudo guardado neste navegador.`:"Seus grifos e notas de todos os resumos aparecem aqui, guardados neste navegador."}</p>
@@ -98,7 +99,7 @@ export function Caderno({livros}:{livros:Livro[]}){
     </section>}
 
     {todos.length===0?<div className="bb-vazio">
-      <img src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
+      <Retrato cena="descanso" src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       <strong>Seu caderno ainda está em branco.</strong>
       <p>Abra um resumo, selecione um trecho e escolha uma cor. Para anotar, toque em Nota.</p>
       <a className="bb-botao-ler" href="#/resumos">Escolher um resumo</a>

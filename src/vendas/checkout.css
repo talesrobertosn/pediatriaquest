@@ -9,7 +9,7 @@
 .ck__fechar:disabled{opacity:.5;cursor:default}
 .ck__resumo{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;margin:0 -1.4rem;padding:1.2rem 3.6rem 0 1.4rem;background:var(--vd-escuro);color:var(--sobre-heroi)}
 .ck__resumo>div{display:grid;gap:.2rem;min-width:0;padding-bottom:1.15rem}
-.ck__resumo>img{flex:none;width:96px;height:96px;object-fit:contain;object-position:bottom}
+.ck__resumo>.ck__gigi{flex:none;width:96px;height:96px;position:relative}
 .ck__selo{width:fit-content;padding:.2rem .7rem;border-radius:99px;background:rgba(255,218,120,.16);color:#ffe3a3;font-size:var(--meta);font-weight:700}
 .ck__preco{display:flex;align-items:baseline;gap:.25rem;margin-top:.2rem}
 .ck__preco strong{font-family:var(--fonte-marca);font-size:2.2rem;font-weight:700;line-height:1.1}
@@ -56,6 +56,13 @@
 .ck__ajuda{font-size:var(--corpo-menor);color:var(--texto-2)}
 .ck__seguro{display:flex;gap:.45rem;align-items:flex-start;color:var(--texto-2);font-size:var(--meta);line-height:1.45}
 .ck__seguro svg{flex:none;margin-top:.15rem}
-@media (max-width:420px){.ck__corpo{padding-inline:1rem}.ck__resumo{margin-inline:-1rem;padding-left:1rem}.ck__resumo>img{width:72px;height:72px}.ck__preco strong{font-size:1.9rem}}
+@media (max-width:420px){.ck__corpo{padding-inline:1rem}.ck__resumo{margin-inline:-1rem;padding-left:1rem}.ck__resumo>.ck__gigi{width:72px;height:72px}.ck__preco strong{font-size:1.9rem}}
 .ck__gerir{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center}
 .ped-janela .ck__gerir{margin-top:1rem}
+
+@media(prefers-reduced-motion:no-preference){
+  :root[data-pausa=false] .ck__gigi[data-momento=sucesso] .animado[data-acao=comemora]{animation:ck-viva 1.35s cubic-bezier(.33,0,.23,1);transform-origin:50% 95%}
+  :root[data-pausa=false] .ck__gigi [data-peca=trofeu]{animation:ck-taca 1.5s ease-in-out}
+}
+@keyframes ck-viva{0%,42%,73%,100%{translate:0 0;rotate:0deg}12%{translate:0 2%;rotate:-3deg}27%{translate:0 -10%;rotate:3deg}56%{translate:0 -4%;rotate:-2deg}}
+@keyframes ck-taca{0%,100%{translate:0 0}24%,50%{translate:0 -13%}40%{translate:0 -7%}}

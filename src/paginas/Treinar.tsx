@@ -1,3 +1,4 @@
+import {EsperaTurma} from "../componentes/EsperaTurma";
 import {ConferirAvulsa} from "../treino/nacional/Chamada";
 const Conquistas=lazy(()=>import("../treino/Conquistas").then(m=>({default:m.Conquistas})));
 import {AvisosConquistas} from "../treino/conquistas/AvisosConquistas";
@@ -151,9 +152,9 @@ export function Treinar({rota}:{rota:string[]}) {
       <p>Pode ter sido a conexão. Suas respostas continuam guardadas neste navegador: é só tentar de novo em instantes.</p>
       <div><button className="mesa-botao" onClick={()=>location.reload()}><RefreshCcw size={16} aria-hidden="true"/> Tentar de novo</button></div>
     </section> : <section><h1>Não foi possível abrir as provas</h1><button className="botao" onClick={()=>location.reload()}>Tentar novamente</button></section>;
-  if(!questoes.length) return montagem ? <div className="mesa-espera" role="status" aria-label="Carregando os filtros">
-      <span className="mesa-espera__palco"/><span/><span/><span/><span/>
-    </div> : <p role="status">Abrindo cadernos…</p>;
+  if(!questoes.length) return montagem ? <div className="mesa-espera">
+      <div className="mesa-espera__palco"><EsperaTurma compacta>Carregando os filtros…</EsperaTurma></div><span/><span/><span/><span/>
+    </div> : <EsperaTurma>Abrindo cadernos…</EsperaTurma>;
   // Com o limite ligado, criar a conta não abre o cronograma: a página modelo prometeria o que não vem.
   if(visitante && Object.hasOwn(MODELOS,pagina) && !(LIMITES&&pagina==="cronograma")) return <PaginaModelo pagina={pagina as keyof typeof MODELOS} questoes={questoes}/>;
   function salvar(acao:(d:Dados)=>Dados){
@@ -190,7 +191,7 @@ export function Treinar({rota}:{rota:string[]}) {
   if(pagina==="provas"||(pagina==="treinar"&&id==="provas")) return <>{aviso}<Abas atual="provas"/><Provas key={versaoConta} {...{questoes,dados,iniciar}}/></>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
-  if(pagina==="cronograma"&&cronograma!=="livre") return cronograma==="fechado"?<CronogramaFechado/>:<p role="status">Conferindo sua conta…</p>;
+  if(pagina==="cronograma"&&cronograma!=="livre") return cronograma==="fechado"?<CronogramaFechado/>:<EsperaTurma>Conferindo sua conta…</EsperaTurma>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;
   const recentes=[...sessoes];

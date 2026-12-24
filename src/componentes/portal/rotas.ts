@@ -74,6 +74,7 @@ export const GRUPOS: Grupo[] = [
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
       { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", selo: "Em preparo", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
       { destino: "/minha-pagina/perfil", rotulo: "Meus dados", texto: "Cadastre seu nome, formação e objetivo em Minha página.", icone: "menu-8", chaves: "perfil cadastro" },
+      { destino: "/minha-pagina/assinatura", rotulo: "Dados da assinatura", texto: "Consulte sua assinatura, renovação e reembolso.", icone: "menu-8", chaves: "reembolso cancelamento pix cartao" },
       { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
     ],
   },
@@ -82,7 +83,7 @@ export const GRUPOS: Grupo[] = [
     itens: [
       { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "sobre", chaves: "inicio home pagina inicial quintal casa" },
       { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "menu-9", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
-      { destino: "/planos", rotulo: "Planos", texto: "Compare os três planos.", icone: "cronograma", selo: "Prévia", chaves: "assinatura preco mensal pagamento valores acesso tep" },
+      { destino: "/planos", rotulo: "Planos", texto: "Compare os três planos e veja os valores.", icone: "cronograma", chaves: "assinatura preco mensal pagamento valores acesso tep" },
       { destino: "/termos", rotulo: "Termos de uso", texto: "Conheça as regras de uso do site.", icone: "livro", chaves: "regras" },
       { destino: "/condicoes-assinatura", rotulo: "Condições da Assinatura", texto: "Compra, renovação, cancelamento e devolução.", icone: "menu-8", chaves: "plano reembolso cancelar pagamento" },
       { destino: "/privacidade", rotulo: "Privacidade", texto: "Veja como cuidamos dos seus dados.", icone: "menu-8", chaves: "lgpd dados" },

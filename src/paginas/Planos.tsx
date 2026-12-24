@@ -1,3 +1,4 @@
+import {Retrato} from "../componentes/Retrato";
 import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from "react";
 import {ArrowRight,Check,LockKeyhole,Mail,ShieldCheck} from "lucide-react";
 import gigi from "../arte/turma/caderno-gigi.webp";
@@ -145,6 +146,8 @@ function MinhaAssinatura({venda}:{venda:Venda}){
       a.meio==="cartao"?"A renovação está cancelada. O acesso termina nesta data, sem nova cobrança.":"Foi pago por Pix. O acesso termina nesta data e não há cobrança automática."}</p>
     {espera?<p className="vd-aviso" role="status"><span><strong>Você tem um Pix esperando.</strong> É do plano {espera.plano.nome.toLowerCase()}, de {reais(espera.plano.centavos)}.</span> <button type="button" className="botao" onClick={venda.verPix}>Ver o código</button></p>:<RenovacaoPix a={a}/>}
     <div><a className="botao vd-botao-destaque" href="#/cronograma">Abrir o cronograma</a><a className="botao vd-botao-contorno" href="#/contato?assunto=assinatura">Falar sobre a assinatura</a></div>
+    <p><a className="botao" href="#/minha-pagina/assinatura">Dados da assinatura</a></p>
+    {!a.renovar&&<details className="vd-consulta"><summary>Comparar planos e preços</summary><ul>{planos.map(p=><li key={p.id}><strong>{p.nome}</strong> · {reais(p.centavos)} por {p.tamanho}</li>)}</ul></details>}
     <Gerenciar compra={compra}/>
   </section>;
 }
@@ -171,8 +174,8 @@ function Topo({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:V
       <p className="vd-heroi__lide">Você diz a data da prova e quanto tempo tem. O cronograma monta a lista de cada dia com <strong>{maisDeQuestoes}</strong>, contando os simulados, e você só abre e faz.</p>
     </div>
     <div className="vd-heroi__lado" aria-hidden="true">
-      <img className="vd-ator--gigi" src={gigi} alt="" width={560} height={560} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
-      <img className="vd-ator--tata" src={tata} alt="" width={420} height={420} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
+      <Retrato cena="leitura" className="vd-ator--gigi" src={gigi} alt="" width={560} height={560} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
+      <Retrato cena="descanso" className="vd-ator--tata" src={tata} alt="" width={420} height={420} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
     </div>
     <div className="vd-heroi__planos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
       {venda.compra.assinatura?.ativa?<MinhaAssinatura venda={venda}/>:<Avisos venda={venda}/>}
@@ -350,7 +353,7 @@ function Fim({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Ve
     <div className="vd-final__cabeca">
       <div><h2 id="vd-final">{nome?nome+", que tal":"Que tal"} deixar o próximo dia de estudo pronto?</h2>
         <p>Mensal, semestral ou anual: os três liberam os mesmos recursos.</p></div>
-      <img className="vd-final__pepe" src={pepe} alt="" width={420} height={420} loading="lazy" decoding="async" draggable={false}/>
+      <Retrato cena="leitura" className="vd-final__pepe" src={pepe} alt="" width={420} height={420} loading="lazy" decoding="async" draggable={false}/>
     </div>
     {!venda.compra.assinatura?.ativa&&<CartoesPlanos aberta={vendasAbertas} local="final" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
     <p className="vd-final__gratis">{vendasAbertas?"Ainda não é a hora?":"Nada é cobrado hoje."} <a href="#/treinar">{vendasAbertas?"Comece por um treino":"Comece agora por um treino"}</a>.</p>

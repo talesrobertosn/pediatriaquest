@@ -5,7 +5,7 @@
   background:radial-gradient(color-mix(in srgb,var(--capa) 24%,transparent) 1px,transparent 1.5px) 9px 9px/18px 18px,color-mix(in srgb,var(--capa) 11%,var(--ped-cartao))}
 .ped-convite__livro{position:relative;display:block;width:calc(var(--l) + 8px);height:calc(var(--a) + 20px);-webkit-tap-highlight-color:transparent}
 .ped-convite__flutua,.ped-convite__corpo{position:absolute;inset:0;display:block}
-.ped-convite__corpo{height:calc(var(--a) + 8px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ped-convite__corpo{height:calc(var(--a) + 8px);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .ped-convite__corpo>span{position:absolute;display:block}
 .ped-convite__fundo{left:0;top:5px;width:calc(var(--l) + 7px);height:calc(var(--a) + 2px);border-radius:5px 12px 12px 5px;background:color-mix(in srgb,var(--capa) 52%,#1b0f22)}
 .ped-convite__miolo{left:9px;top:6px;width:calc(var(--l) - 5px);height:calc(var(--a) - 3px);border-radius:0 8px 8px 0;background:repeating-linear-gradient(to bottom,var(--papel) 0 3px,var(--linha) 3px 4px)}
@@ -30,7 +30,8 @@
 .ped-sessao .ped-cm .ped-convite p{margin:0;max-width:34rem;font-size:1rem;line-height:1.55;color:var(--ped-texto-2);white-space:normal;text-wrap:pretty}
 .ped-convite p strong{color:var(--ped-texto)}
 .ped-convite__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:.45rem}
-.ped-sessao a.ped-convite__botao{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;text-decoration:none}
+.ped-sessao .ped-cm a.ped-convite__botao{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:9px 20px;border:2px solid #3b2a3a;border-radius:999px;background:var(--ped-marca);color:var(--ped-sobre-marca);box-shadow:0 3px #3b2a3a;font:700 1rem var(--fonte-texto);text-decoration:none}
+.ped-sessao .ped-cm a.ped-convite__botao:active{transform:translateY(2px);box-shadow:0 1px #3b2a3a}
 .ped-convite__botao svg{width:18px;height:18px}
 .ped-convite__acoes small{font-size:.84rem;color:var(--ped-texto-2)}
 
@@ -62,7 +63,7 @@
 @keyframes pc-chao{50%{transform:scaleX(.86);opacity:.65}}
 @keyframes pc-espia{0%,82%,97%,100%{transform:perspective(900px) rotateY(0)}86%{transform:perspective(900px) rotateY(-26deg)}90%{transform:perspective(900px) rotateY(-6deg)}93%{transform:perspective(900px) rotateY(-13deg)}}
 @keyframes pc-cintila{0%,78%,100%{opacity:0;transform:scale(.3) rotate(0)}88%{opacity:1;transform:scale(1) rotate(45deg)}}
-@keyframes pc-abre{to{transform:translateX(38px) translateY(-8px) scale(1.04)}}
+@keyframes pc-abre{to{transform:translateX(calc(var(--l)*.5)) scale(.68)}}
 @keyframes pc-tampa{to{transform:perspective(900px) rotateY(-122deg)}}
 @keyframes pc-verso{from{transform:perspective(900px) rotateY(0) translateX(100%) rotateY(180deg)}to{transform:perspective(900px) rotateY(-122deg) translateX(100%) rotateY(180deg)}}
 @keyframes pc-folha{from{z-index:var(--z);transform:perspective(900px) rotateY(0)}to{z-index:var(--z);transform:perspective(900px) rotateY(var(--g))}}
@@ -73,7 +74,7 @@
   .ped-convite__palco{min-height:15rem}
   .ped-convite__texto{padding:.5rem .5rem 0}
   .ped-sessao .ped-cm .ped-convite h4{font-size:1.25rem}
-  .ped-sessao a.ped-convite__botao{flex:1 1 100%;justify-content:center;min-height:50px}
+  .ped-sessao .ped-cm a.ped-convite__botao{flex:1 1 100%;justify-content:center;min-height:50px}
 }
 
 /* O livro já diz o assunto: o cabeçalho do bloco só aparece quando não há resumo. */

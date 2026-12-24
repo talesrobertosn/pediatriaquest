@@ -29,8 +29,11 @@
 .cabecalho__nav-principal .nav-link[aria-current="page"]::after { background: var(--ped-marca); opacity: 1; transform: scaleX(1); }
 .cabecalho__nav-principal .nav-link:focus-visible { outline: 2px solid var(--nav-verde); outline-offset: -6px; border-radius: 10px; }
 /* Quem acompanha o estudo espia por cima do link da página atual. */
-.nav-link__guia { position: absolute; left: 50%; top: 0; width: 27px; height: 19px; overflow: hidden; transform: translateX(-50%); line-height: 0; pointer-events: none; }
-.nav-link__guia .personagem { width: 27px; height: 27px; }
+.nav-link__guia { position:absolute; left:50%; top:1px; width:32px; height:23px; transform:translateX(-50%); line-height:0; pointer-events:none; }
+.nav-link__guia .personagem { position:absolute; max-width:none; width:36px; height:36px; left:-2px; top:-1px; clip-path:ellipse(35% 29% at 50% 32%); transform-origin:50% 36%; }
+.nav-link__guia[data-rosto="gigi"] .personagem { clip-path:polygon(16% 12%,34% 12%,34% 3%,67% 3%,67% 13%,84% 13%,84% 37%,78% 45%,75% 53%,64% 59%,55% 61%,45% 61%,35% 59%,24% 52%,20% 41%,16% 35%); }
+.nav-link__guia[data-rosto="pepe"] .personagem { width:40px; height:40px; left:-4px; top:-3px; clip-path:ellipse(30% 27% at 50% 34%); }
+.nav-link__guia[data-rosto="tata"] .personagem { width:40px; height:40px; left:0; top:-4px; transform-origin:40% 38%; clip-path:polygon(12% 11%,72% 11%,72% 28%,65% 37%,66% 44%,61% 55%,53% 62%,42% 65%,31% 64%,21% 58%,12% 47%); }
 
 /* Menu: separado dos destinos por um traço fino; pílula clara com o ícone num disco verde. */
 .nav-link--menu { isolation: isolate; gap: 0.45rem; margin-left: 0.5rem; padding-inline: 0.3rem 1.05rem; border: 0; background: none; font-weight: 700; color: var(--nav-verde); cursor: pointer; }

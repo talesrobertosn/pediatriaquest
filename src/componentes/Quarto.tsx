@@ -1,28 +1,31 @@
 import { Ambiente, Animado, proprias, type Acao } from "./Animado";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTurma } from "./Turma";
 import { Maximize2, Minimize2 } from "lucide-react";
 import { Personagem, type Quem } from "./Personagem";
 import { nomes } from "./Turma";
+import { sortear } from "./repertorio";
 import "./Quarto.css";
 
 const ordem: Quem[] = ["gigi", "pepe", "tata"];
-const acoes:Record<string,Acao>={aceno:"aceno",pensando:"pensa",festa:"comemora"};
-const gestos = ["aceno","esconde","pensando","festa","soneca"];
+const acoes:Record<string,Acao>={aceno:"aceno",pensando:"pensa",festa:"comemora",escuta:"escuta",concorda:"concorda",surpresa:"surpresa"};
+const gestos = ["aceno","escuta","esconde","concorda","pensando","surpresa","festa","soneca"];
 function Ator({ quem, pausa, vitrine }: { quem: Quem; pausa: boolean; vitrine: boolean }) {
   const { acompanhar } = useTurma();
-  const [toque, tocar] = useState(0);
+  const anterior = useRef("");
   const [gesto, mostrar] = useState("");
   useEffect(() => {
-    if (pausa || !toque) return mostrar("");
-    mostrar(gestos[(toque - 1) % gestos.length]);
+    if (pausa || !gesto) return mostrar("");
     const timer = setTimeout(() => mostrar(""), 2400);
     return () => clearTimeout(timer);
-  }, [toque, pausa]);
+  }, [gesto, pausa]);
   return <button type="button" data-gesto={gesto} className={"ator ator-" + quem} aria-label={nomes[quem] + " • próximo gesto"}
-    disabled={vitrine && pausa} onClick={() => { if (!vitrine) acompanhar(quem); if (!pausa) tocar(t => t+1); }}>
+    disabled={vitrine && pausa} onClick={() => { if (!vitrine) acompanhar(quem); if (!pausa) {
+      anterior.current = sortear(gestos, anterior.current);
+      mostrar(anterior.current);
+    } }}>
     {!pausa && gesto && !acoes[gesto] ?
-      <span className="resposta-turma" key={toque}><Personagem quem={quem} movimento={gesto} quieto/></span> :
+      <span className="resposta-turma" key={gesto}><Personagem quem={quem} movimento={gesto} quieto/></span> :
       <Animado personagem={quem} tamanho="100%" acao={pausa ? "parado" : acoes[gesto] || proprias[quem]}/>}
   </button>;
 }

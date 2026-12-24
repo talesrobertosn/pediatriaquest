@@ -1,4 +1,5 @@
-import {useId,useRef,useState,type FormEvent} from "react";
+import {Animado} from "../componentes/Animado";
+import {useEffect,useId,useRef,useState,type FormEvent} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {Eye,EyeOff,Mail,ArrowRight} from "lucide-react";
 import {FormacaoConta} from "./FormacaoConta";
@@ -38,6 +39,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
   const [ocupado,aguardar]=useState(false);
   const [erro,falhar]=useState("");
   const [aviso,avisar]=useState("");
+  const [digitando,focar]=useState(false);
   const [pendente,confirmar]=useState(false);
   const campoEmail=useRef<HTMLInputElement>(null);
   const campoSenha=useRef<HTMLInputElement>(null);
@@ -57,6 +59,10 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
   function limpar(){
     definir("");repetir("");mostrar(false);
   }
+  useEffect(()=>{
+    mudar(inicial);limpar();falhar("");avisar("");
+    if(inicial==="criar")confirmar(false);
+  },[inicial]);
   function trocar(proximo:Modo){
     if(ocupado||modo===proximo)return;
     mudar(proximo);limpar();falhar("");avisar("");
@@ -104,7 +110,10 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
   }
   function submeter(e:FormEvent<HTMLFormElement>){e.preventDefault();void enviar(false,criar?new FormData(e.currentTarget):undefined)}
   return <section className="ped-acesso" aria-labelledby={id+"-titulo"}>
-    <h2 id={id+"-titulo"}>{criar?"Crie sua conta":link?"Receba um link de acesso":"Entre na sua conta"}</h2>
+    <div className="pa-boas-vindas">
+      <h2 id={id+"-titulo"}>{criar?"Crie sua conta":link?"Receba um link de acesso":"Entre na sua conta"}</h2>
+      <Animado compacto personagem={criar?"pepe":"tata"} acao={ocupado?"escuta":digitando?"pensa":"aceno"} quieto={pendente} tamanho="clamp(60px,9vw,82px)"/>
+    </div>
     {visitante&&<p className="pa-visitante"><strong>Treino sem login neste navegador</strong><br/>
       {contagemVisitante(visitante)}<br/>Ao entrar, você decide se quer copiar esse treino em Minha página, na seção Dados e backup.</p>}
     <div className="pa-modos" role="group" aria-label="Como acessar">
@@ -119,7 +128,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
     {google&&!link&&<p className="pa-ou">ou use seu e-mail</p>}
     {link&&<p>Entre sem senha com o e-mail da sua conta. Abra o link neste mesmo navegador.</p>}
     {criar&&<p>Para confirmar seu cadastro, abra o e-mail neste mesmo navegador.</p>}
-    <form onSubmit={submeter} aria-busy={ocupado}>
+    <form onFocus={e=>focar(e.target instanceof HTMLInputElement)} onBlur={()=>focar(false)} onSubmit={submeter} aria-busy={ocupado}>
       {criar&&<><label htmlFor={id+"-nome"}>Nome</label>
         <input id={id+"-nome"} name="given-name" type="text" required minLength={2} maxLength={40} pattern=".*\S.*\S.*" title="Escreva pelo menos duas letras"
           placeholder="Como podemos chamar você?" autoComplete="given-name" disabled={ocupado} value={nome} onChange={e=>chamar(e.target.value)}/>
