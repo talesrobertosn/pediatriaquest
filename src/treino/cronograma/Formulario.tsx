@@ -1,3 +1,4 @@
+import {Brisa} from "../../componentes/Brisa";
 import {Retrato} from "../../componentes/Retrato";
 import {useDeferredValue,useMemo,useState} from "react";
 import {Clock3} from "lucide-react";
@@ -16,7 +17,7 @@ export const cenario=(escuro:boolean)=>fundos[`../../arte/casa/cronograma-capa-$
 /** A cena do topo: a estufa em formato de capa (dia e noite) e a Gigi com o calendário. */
 export function CenaTopo({escuro,pose}:{escuro:boolean;pose:"marca"|"folga"|"feito"}){
   return <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" width={1800} height={600} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
-    <Retrato cena={pose==="feito"?"alegria":pose==="folga"?"descanso":"leitura"} className="cg-topo__gigi" src={gigis[`../../arte/turma/cronograma-gigi-${pose}.webp`]} alt="" width={400} height={400} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>;
+    <Brisa tipo="luz"/><Retrato cena={pose==="feito"?"alegria":pose==="folga"?"descanso":"leitura"} className="cg-topo__gigi" src={gigis[`../../arte/turma/cronograma-gigi-${pose}.webp`]} alt="" width={400} height={400} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>;
 }
 const ritmos=[{min:30,nome:"Leve",texto:"Para encaixar entre plantões e manter o hábito."},
   {min:60,nome:"Firme",texto:"Uma hora por dia, com espaço para rever o que errou."},

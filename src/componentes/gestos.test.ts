@@ -1,3 +1,4 @@
+import {brincar} from "../arte/animada/brincadeiras";
 import {expect,test} from "vitest";
 import {expressao,pulso} from "../arte/animada/gestos";
 
@@ -23,4 +24,14 @@ for(const quem of ["gigi","pepe","tata"] as const){
       expect(salto).toBeLessThan(1);
     });
   }
+}
+
+for(const ator of ["gigi","pepe","tata"] as const){
+  test("mantém o movimento de "+ator+" contínuo ao repetir a cena",()=>{
+    const fim=ator==="pepe"?24:20;
+    expect(Object.values(brincar(ator,fim-.01)).every(n=>n===0)).toBe(true);
+    const amostras=Array.from({length:fim*30},(_,i)=>brincar(ator,i/30));
+    expect(amostras.some(a=>Math.abs(a.cabeca)>2)).toBe(true);
+    expect(amostras.every(a=>Object.values(a).every(Number.isFinite))).toBe(true);
+  });
 }
