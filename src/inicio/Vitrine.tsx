@@ -29,7 +29,7 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
           <p>{p.texto}</p>
         </li>)}
       </ol>
-      <p className="ini-metodo__nota">O Ped Questões está em fase de teste. <a href="#/planos">Conheça os planos em estudo</a>.</p>
+      <p className="ini-metodo__nota">O Ped Questões está em fase de teste. <a href="#/planos">Conheça os planos</a>.</p>
     </section>
 
     <section className="ini-nivel" aria-labelledby="ini-dentro-titulo">
