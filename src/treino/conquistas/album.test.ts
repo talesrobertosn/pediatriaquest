@@ -11,9 +11,9 @@ const t=(id:string,certa=true,data=agora-1000):Tentativa=>({id,data,modo:"treino
 const dados=(historico:Tentativa[]):Dados=>({historico,notas:{},favoritas:[]});
 
 describe("Armário de emblemas",()=>{
-  it("cada um dos 36 emblemas ilustrados tem regra e pertence a uma só família",()=>{
+  it("cada um dos 48 emblemas ilustrados tem regra e pertence a uma só família",()=>{
     const ids=calcular(dados([]),[],[],agora).emblemas.map(e=>e.id).sort((a,b)=>a-b);
-    expect(ids).toEqual(Array.from({length:36},(_,i)=>i+1));
+    expect(ids).toEqual(Array.from({length:48},(_,i)=>i+1));
     expect(FAMILIAS.flatMap(f=>[...f.ids]).sort((a,b)=>a-b)).toEqual(ids);
   });
   it("série de acertos, erros corrigidos e cartões contam o que foi feito",()=>{
@@ -26,6 +26,22 @@ describe("Armário de emblemas",()=>{
     expect(v([...acertos.slice(0,9),t(id(30),false,agora-40000),t(id(1),true,agora-39000)],29)).toMatchObject({valor:9,ganhou:false});
     expect(v([...erros,...acertos],33)).toMatchObject({valor:55,ganhou:true});
     expect(v([],18,{cartoes:10}).ganhou).toBe(true);
+  });
+  it("volta, semana cheia, dúvida esclarecida, memória e variedade seguem o que foi respondido",()=>{
+    const DIA=86400000,temas=["A","B","C","D","E"],questoes=Array.from({length:120},(_,i)=>q(i+1,temas[i%5]));
+    const v=(h:Tentativa[],n:number)=>calcular(dados(h),questoes,[],agora).emblemas.find(e=>e.id===n)!;
+    const cinco=questoes.slice(0,5).map(x=>t(x.id));
+    expect(v(cinco,37).ganhou).toBe(true);expect(v(cinco.slice(0,4),37).valor).toBe(4);
+    expect(v([t("p:1",true,agora-15*DIA),t("p:2")],39).ganhou).toBe(true);
+    expect(v([t("p:1",true,agora-13*DIA),t("p:2")],39).ganhou).toBe(false);
+    const semana=questoes.slice(0,100).map((x,i)=>t(x.id,true,agora-(i%7)*DIA-1000));
+    expect(v(semana,41)).toMatchObject({valor:100,ganhou:true});
+    expect(v(questoes.slice(0,100).map((x,i)=>t(x.id,true,agora-(i%8)*DIA-1000)),41).ganhou).toBe(false);
+    const duvida={...t("p:1",false,agora-5000),confianca:"duvida" as const};
+    expect(v([duvida,t("p:1")],42).valor).toBe(1);expect(v([duvida,t("p:1",false)],42).valor).toBe(0);
+    expect(v([t("p:1",true,agora-31*DIA),t("p:1")],45).valor).toBe(1);
+    expect(v([t("p:1",true,agora-31*DIA),t("p:1",false,agora-DIA),t("p:1")],45).valor).toBe(0);
+    expect(v([t("p:1",true,agora-5000),t("p:1")],46).valor).toBe(1);
   });
   it("a nota do simulado pede 20 questões e ignora anulada e discursiva",()=>{
     const questoes=Array.from({length:22},(_,i)=>({...q(i+1,"Neonatologia"),gabarito:i<20?"A":i===20?"ANULADA":""}));
