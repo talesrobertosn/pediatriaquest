@@ -1,3 +1,5 @@
+import {IconeMenu} from "../../componentes/portal/IconeMenu"
+import {ArrowRight} from "lucide-react"
 import {Esqueleto} from "../../componentes/EsperaTurma";
 import {useEffect,useState} from "react"
 import {usarSituacao} from "../situacaoConta"
@@ -13,7 +15,15 @@ export function Chamada(){
   },[conta])
   if(!d)return null
   const dias=Math.ceil((Date.parse(d.abre_em)-Date.now())/86400000)
-  return <a className="botao" href={link(d.edicao)}>Simulado Nacional · {d.titulo} · {d.minha_situacao==="entregue"?"Ver resultado":d.minha_situacao?"Continuar":dias>0?(d.inscrito?"Inscrição confirmada · ":"")+"Abre em "+dias+(dias===1?" dia":" dias"):"Começar a prova"}</a>
+  const aguardando=!d.minha_situacao&&dias>0
+  const acao=d.minha_situacao==="entregue"?"Ver resultado":d.minha_situacao?"Continuar a prova":aguardando?"Ver simulado":"Começar a prova"
+  const detalhes=[d.titulo,d.total>0?d.total+(d.total===1?" questão":" questões"):"",d.duracao_min>0?d.duracao_min+" min":"",
+    aguardando&&d.inscrito?"Inscrição confirmada":"",aguardando?"Abre em "+dias+(dias===1?" dia":" dias"):""]
+  return <a className="ini-simulado" href={link(d.edicao)}>
+    <IconeMenu nome="menu-14"/>
+    <span className="ini-planos__texto"><strong>Simulado Nacional</strong><span>{detalhes.filter(Boolean).join(" · ")}</span></span>
+    <span className="botao principal">{acao}<ArrowRight size={18} aria-hidden="true"/></span>
+  </a>
 }
 
 /** O link de uma questão não deve antecipar a correção durante a prova. */

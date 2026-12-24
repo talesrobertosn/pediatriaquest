@@ -371,14 +371,18 @@
 .ini-sobre li a{display:inline-flex;align-items:center;min-height:32px}
 
 /* Os planos: a turma acena ao lado de uma frase e de um botão só. */
-.ini-planos{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:8px 20px;max-width:1160px;margin:26px auto 0;padding:14px 26px 14px 18px}
-.ini-planos__pet{display:block;width:104px;height:104px;margin:-22px 0 -14px}
+.ini-planos,.ini-simulado{display:grid;grid-template-columns:144px minmax(0,1fr) auto;align-items:center;gap:8px 20px;max-width:1160px;margin:48px auto 0;padding:14px 26px 14px 14px}
+.ini-simulado{margin-top:20px;text-decoration:none;border-radius:var(--ini-raio);background:var(--ped-marca-veu);border:1px solid var(--ped-traco);overflow-wrap:anywhere}
+.ini-simulado:is(:hover,:focus-visible){border-color:var(--ped-marca-forte)}
+.ini-simulado .pt-medalha{background:url("../arte/turma/objetos-menu.webp") 0 0/400% 400% no-repeat;width:66px;aspect-ratio:1;justify-self:center}
+.ini-simulado+.ini-podio{margin-top:26px}
+.ini-planos__pet{display:block;position:relative;width:144px;height:144px;margin:-56px 0 -14px;align-self:end;pointer-events:none}
 .ini-planos__texto{display:grid;gap:2px}
 .ini-planos__texto strong{font:700 1.4rem/1.2 var(--fonte-titulo);color:var(--ped-texto)}
 .ini-planos__texto span{font-size:.98rem;line-height:1.5;color:var(--ped-texto-2);text-wrap:pretty}
 .ini-planos__acoes{display:flex;align-items:center;gap:18px}
 .ini-planos__acoes :is(.botao,.link-casa){white-space:nowrap}
-.ini>a.botao{margin-top:16px}
+
 
 /* A folha do progresso: caminho, semana, hoje, foco e conquistas numa superfície só, separados por uma linha. */
 .ini-folha{overflow:hidden}
@@ -402,8 +406,10 @@
   .ini-experimente__lado :is(.personagem,ul){display:none}
   .ini-capas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(150px,38vw);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:16px;margin-inline:-16px;padding:4px 16px 12px;scrollbar-width:none}
   .ini-capas li{scroll-snap-align:start}
-  .ini-planos{grid-template-columns:84px minmax(0,1fr);gap:12px 14px;padding:14px 16px 16px}
-  .ini-planos__pet{width:84px;height:84px;margin:0}
+  .ini-planos,.ini-simulado{grid-template-columns:clamp(84px,24vw,116px) minmax(0,1fr);gap:12px 10px;padding:14px 14px 16px}
+  .ini-simulado .botao{grid-column:1/-1}
+  .ini-simulado .pt-medalha{width:56px}
+  .ini-planos__pet{width:120%;height:auto;aspect-ratio:1;margin:-46px -10% -6px;align-self:start}
   .ini-planos__texto strong{font-size:1.2rem}
   .ini-planos__texto span{font-size:.93rem}
   .ini-planos__acoes{grid-column:1/-1;flex-wrap:wrap;justify-content:center}

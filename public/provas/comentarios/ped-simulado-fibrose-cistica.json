@@ -1,0 +1,541 @@
+{
+ "1": {
+  "conceito": "Pulmão que tosse, intestino que não absorve e apetite de sobra. São três queixas de três consultórios diferentes. A **fibrose cística** é a doença que as coloca na mesma ficha.\n\n### Um canal que falta em muitos lugares\n\nO defeito está no gene CFTR, que fabrica um canal de cloreto e bicarbonato nas células que revestem brônquios, pâncreas, intestino, vias biliares e glândulas do suor [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889 e 890]]. Sem o canal, a secreção perde água e fica espessa. O que muda é o endereço do entupimento:\n\n| Órgão | O que entope | O que se vê |\n|---|---|---|\n| Brônquios | Muco | Tosse persistente, infecções, bronquiectasias |\n| Pâncreas | Ductos | Fezes gordurosas, desnutrição |\n| Intestino do recém-nascido | Mecônio | Íleo meconial |\n| Suor | Nada entope; o sal não é reabsorvido | Pele salgada, desidratação |\n\n### A pista mais forte deste caso\n\n==Criança que come muito e não ganha peso está perdendo o alimento em algum lugar.== As fezes contam onde: volumosas, brilhantes e fétidas indicam gordura. O Tratado lista apetite voraz, perda de gordura nas fezes e baixo ganho de peso como sinais de má digestão na fibrose cística [[cap. 1, p. 892]]. Essa insuficiência do pâncreas acomete cerca de 90% dos pacientes aos 12 meses.\n\nNo pulmão, a manifestação mais comum é a tosse persistente, que pode começar nas primeiras semanas de vida. Bronquiolite grave e chiado que não melhora com broncodilatador também fazem parte da lista [[cap. 1, p. 892]].\n\n### Por que o suor\n\nNa pele, o canal defeituoso impede a recuperação do sal. O suor sai concentrado, e isso pode ser medido. A pilocarpina estimula o suor do antebraço, coleta-se a amostra e dosa-se o cloreto [[Nelson, 22ª ed., cap. 454, p. 2668]]. O exame tem sensibilidade e especificidade acima de 95%, custa pouco e não é invasivo [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. ==O valor de 60 mEq/L ou mais é positivo e precisa ser confirmado.==\n\n### E se a triagem neonatal foi normal?\n\nA pergunta ainda deve ser feita. Pode haver resultado falso-negativo, e o Nelson recomenda manter a suspeita quando a clínica aponta para a doença [[Nelson, 22ª ed., cap. 454, p. 2668]].\n\n### Mude um dado\n\n- **Diarreia e parada do ganho depois da introdução de trigo, sem tosse:** pense em doença celíaca.\n- **Tosse às mamadas, com engasgos:** pense em aspiração.\n- **Chiado que vai e volta, com peso normal:** asma e sibilância viral são mais prováveis.\n\n> **Na prova:** tosse crônica com fezes gordurosas e desnutrição pede teste do suor.\n\n### Por que esta questão foi criada\n\nO TEP de 2010, na questão 16, trouxe um lactente com tosse, sibilância e desidratações com sódio baixo; o de 2015, na questão 47, partiu de fezes que boiam e pólipos. Esta questão reúne pulmão e intestino no primeiro ano, fase em que reconhecer o conjunto muda a nutrição e o pulmão.",
+  "correta": "**B: Dosagem de cloreto no suor.** O exame mede diretamente a consequência do defeito do canal e é a abordagem padrão para o diagnóstico [[Nelson, 22ª ed., cap. 454, p. 2668]]. O menino reúne doença respiratória crônica, sinais de má absorção de gordura e desnutrição, três motivos listados pelo Tratado para suspeitar [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]]. Um valor elevado deve ser confirmado em outro dia ou com o estudo do gene. Nenhum dos outros exames explicaria pulmão e intestino ao mesmo tempo.",
+  "incorretas": {
+   "A": "**Anticorpo antitransglutaminase.** Investiga doença celíaca, que também causa distensão, fezes alteradas e desnutrição. Por isso é o distrator mais razoável para o intestino. Só que ela não explica tosse diária desde o segundo mês, antes de qualquer contato com glúten. O exame seria uma boa escolha se os sintomas tivessem surgido meses depois da introdução do trigo, em criança sem doença respiratória.",
+   "C": "**Tomografia de tórax.** Mostraria aprisionamento de ar ou bronquiectasias, que podem aparecer já no primeiro ano [[Nelson, 22ª ed., cap. 454, p. 2670]]. Descreveria o estrago sem dizer a causa, e à custa de radiação. A opção atrai quem fixa a atenção na tosse. Ela entra depois do diagnóstico, para avaliar a doença pulmonar, ou diante de suspeita de malformação localizada.",
+   "D": "**pH do esôfago.** O refluxo pode acompanhar a fibrose cística e também provocar tosse e baixo ganho de peso. O que ele não faz é deixar gordura nas fezes. Parar nesse diagnóstico é uma forma conhecida de atraso, porque o refluxo é comum e parece bastar. O exame teria sentido em sintomas ligados às mamadas, com fezes normais."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "889 e 890, 892 e 896 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2668 e 2670"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "O número é alto e a criança combina com ele. Dá vontade de fechar o diagnóstico. Só que este diagnóstico acompanha a pessoa pela vida inteira, orienta os irmãos e muda tratamentos caros. Vale uma segunda prova.\n\n### Os números do suor\n\n| Cloreto no suor | Leitura |\n|---|---|\n| Menos de 30 mEq/L | Doença improvável |\n| 30 a 59 mEq/L | Duvidoso; repetir e investigar mais |\n| 60 mEq/L ou mais | Positivo; confirmar |\n| Acima de 160 mEq/L | Impossível no corpo humano; houve erro |\n\nAs faixas de 30 a 59, de 60 ou mais e o limite de 160 estão no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. A leitura de valores abaixo de 30 está no Nelson, para bebês com triagem positiva [[Nelson, 22ª ed., cap. 454, p. 2668]].\n\n### O que é preciso para dizer \"é fibrose cística\"\n\nSão duas metades [[cap. 454, p. 2668]]:\n\n1. **Motivo para suspeitar:** sinais clínicos, irmão com a doença ou triagem neonatal positiva.\n2. **Prova do defeito do canal:** dois testes do suor elevados em dias diferentes, ==ou== duas variantes causadoras no gene CFTR, ou alteração da diferença de potencial nasal.\n\n==Um teste positivo abre a porta; o segundo, ou o gene, fecha o diagnóstico.==\n\n### Por que não confiar em um só\n\nPorque outras doenças também salgam o suor. O Tratado cita insuficiência suprarrenal não tratada, hipotireoidismo, displasia ectodérmica e outras [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. O Nelson inclui desnutrição e até dermatite atópica [[Nelson, 22ª ed., cap. 454, p. 2668]]. Esta menina está desnutrida. Também existe erro de coleta e de identificação.\n\n### Confirmar não quer dizer esperar\n\nEla está perdendo gordura nas fezes hoje. O Tratado sugere começar a reposição de enzimas diante da evidência de insuficiência do pâncreas, antes mesmo da confirmação, porque isso não atrapalha o diagnóstico [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. Encaminhar ao centro de referência, cuidar da nutrição e orientar sobre o sal podem correr junto com o segundo exame.\n\n### Para que serve o gene\n\nO estudo das variantes confirma o diagnóstico e decide casos com suor duvidoso. Também informa quais medicamentos moduladores podem funcionar [[cap. 1, p. 896]]. Um painel que não acha duas variantes não afasta a doença, porque os painéis não cobrem todas [[Nelson, 22ª ed., cap. 454, p. 2669]].\n\n> **Na prova:** suor de 60 ou mais é positivo, e a confirmação vem com um segundo teste ou duas variantes.\n\n### Por que esta questão foi criada\n\nEm 2019, na questão 31, a banca parou no pedido do teste do suor; em 2015, na questão 47, também. Aqui o resultado já chegou. Saber ler o número e dizer o que falta é o passo seguinte, e é nele que se erra por pressa ou por demora.",
+  "correta": "**D: Confirmar em outro dia ou com estudo do gene CFTR, já iniciando os cuidados.** Cumpre as duas exigências: buscar a segunda prova do defeito do canal e não deixar a criança sem tratamento. O Tratado pede dois testes positivos em momentos diferentes [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]], e o Nelson aceita, como alternativa, a identificação de duas variantes causadoras [[Nelson, 22ª ed., cap. 454, p. 2668]]. As enzimas podem ser iniciadas diante de insuficiência pancreática evidente [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]].",
+  "incorretas": {
+   "A": "**Um resultado acima de 60 dispensa confirmação.** O valor é positivo e a história é típica, de modo que a chance de ser fibrose cística é alta. O deslize está em transformar chance alta em certeza. O Tratado pede dois exames em momentos diferentes [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. Quem escolhe decorou o corte, mas não a regra que o acompanha. Com duas variantes patogênicas já identificadas, a repetição perderia importância.",
+   "B": "**Repetir só aos 3 anos.** Parte de uma ideia ultrapassada, a de que criança pequena não produz suor confiável. O teste é preciso em qualquer idade após o nascimento. A dificuldade em obter volume aparece abaixo de 36 semanas ou de 2 kg [[Nelson, 22ª ed., cap. 454, p. 2668]]. Com 15 meses, não há motivo para adiar, e quase dois anos sem tratamento custariam peso e pulmão.",
+   "C": "**Dosar tripsina imunorreativa.** Usa um exame da triagem do recém-nascido fora do seu lugar. Ele é indicador indireto, ligado ao pâncreas, e pode ser negativo [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. Um valor normal não anularia um cloreto de 84. A confusão nasce de juntar todos os exames da doença em um só pacote. No recém-nascido, ele seleciona quem precisa do teste do suor."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "896 e 900 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2668 e 2669"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Entre o sim e o não existe uma faixa que os exames raramente admitem em voz alta. No teste do suor ela tem endereço: de 30 a 59 mEq/L. Quem a trata como normal perde pacientes; quem a trata como positiva rotula crianças sem a doença.\n\n### Por que existe uma faixa cinza\n\nO canal CFTR não está apenas presente ou ausente. Há mais de 2 mil variantes do gene, agrupadas em seis classes [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]]:\n\n- **Classes I, II e III:** quase nenhuma função. Doença mais grave e pâncreas insuficiente.\n- **Classes IV, V e VI:** sobra alguma função. Doença mais branda, pâncreas muitas vezes preservado.\n\nCom função residual, o suor pode sair apenas um pouco salgado. ==O valor intermediário pode ser a marca de uma forma menos típica da doença, e não a prova de que ela não existe.==\n\nO Nelson descreve valores de 30 a 59 mmol/L em pessoas de todas as idades que têm fibrose cística atípica [[Nelson, 22ª ed., cap. 454, p. 2668]]. Acrescenta que alguns genótipos cursam com suor relativamente normal [[cap. 454, p. 2667]].\n\n### O roteiro\n\n1. **Repita o teste.** O Tratado orienta repetir e manter o seguimento, principalmente quando há sintomas sugestivos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]].\n2. **Procure as variantes.** ==Duas variantes patogênicas confirmam a doença e são decisivas quando o suor não conclui.==\n3. **Se ainda houver dúvida,** centros especializados podem medir a diferença de potencial nasal [[Nelson, 22ª ed., cap. 454, p. 2669]].\n4. **Não pare de cuidar** e não abandone os outros diagnósticos.\n\n### Os outros diagnósticos deste menino\n\nTosse úmida por meses e duas pneumonias pedem uma lista: imunodeficiência, discinesia ciliar, aspiração, corpo estranho, malformação do pulmão. A pergunta que organiza a busca é se as pneumonias voltam ao mesmo lugar ou mudam de lugar. A mesma topografia sugere causa local; lugares diferentes sugerem doença do corpo inteiro.\n\n### O que dizer à família\n\n\"O exame não confirmou nem afastou. Isso acontece. Vamos repetir e olhar o gene, e enquanto isso cuidamos da tosse.\" Falar a palavra \"duvidoso\" com clareza evita que a família leia o papel sozinha e conclua que está tudo bem.\n\n### Quando o valor baixo também engana\n\nEdema, desnutrição, sódio baixo e pouca quantidade de suor podem causar falso-negativo [[cap. 454, p. 2668]]. Uma criança inchada ou com hiponatremia merece novo teste depois de recuperada.\n\n> **Na prova:** de 30 a 59 é zona de dúvida: repete e pesquisa o gene.\n\n### Por que esta questão foi criada\n\nA questão 47 de 2015 e a questão 31 de 2019 tratam o teste do suor como o destino da investigação. Falta o que fazer quando ele não responde. O valor intermediário aparece na vida real e pede conduta, porque um \"normal\" dito com pressa encerra a busca.",
+  "correta": "**A: Resultado duvidoso; repetir o teste e pesquisar variantes do gene CFTR.** O valor de 44 mEq/L cai na faixa que o Tratado considera duvidosa. A orientação é seguir o paciente e repetir o teste, sobretudo quando há sintomas, e usar o estudo do gene nos casos não conclusivos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. O Nelson confirma que essa faixa ocorre em formas atípicas e exige mais exames [[Nelson, 22ª ed., cap. 454, p. 2668]]. A resposta mantém a porta aberta sem afirmar o que ainda não se sabe.",
+  "incorretas": {
+   "B": "**Resultado normal, investigação encerrada.** O corte de 60 é tão repetido que 44 parece folgado. Falta lembrar que existe outro limite, o de 30. Abaixo dele a doença é improvável; entre os dois, não. Encerrar agora, em criança com duas pneumonias e tosse de meses, pode atrasar o diagnóstico por anos. Com 18 mEq/L e coleta adequada, a tranquilidade teria mais base.",
+   "C": "**Diagnóstico confirmado.** Os sintomas aumentam a suspeita, mas não transformam 44 em 60. Para confirmar, são necessários dois testes de 60 mEq/L ou mais ou duas variantes patogênicas [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. Um rótulo precoce traria tratamento longo e angústia. A opção costuma atrair quem pensa que qualquer valor fora do normal fecha a doença.",
+   "D": "**Falha técnica na coleta.** O enunciado informa coleta correta. O valor que denuncia erro é o que passa de 160 mEq/L, fisiologicamente impossível [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]], ou o de amostra com volume insuficiente. A faixa intermediária é um resultado verdadeiro de interpretação difícil. Repetir faz parte do plano por causa da dúvida diagnóstica, e não por defeito do exame."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "889 e 896 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2667 a 2669"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "O cirurgião descreve um mecônio que gruda na pinça como piche. A obstrução foi aliviada, e o bebê vai bem. É justamente nessa hora de alívio que a pergunta mais importante pode ser esquecida: por que o mecônio era assim?\n\n### Antes de nascer, o pâncreas já faltava\n\nO mecônio normal é amolecido por secreções do intestino e enzimas do pâncreas. Na fibrose cística, o canal CFTR não funciona, o muco intestinal fica seco e as enzimas não chegam. O mecônio vira uma massa viscosa que trava no íleo terminal, a parte mais estreita do intestino delgado. Isso é o **íleo meconial**, a manifestação clínica mais precoce da doença [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 894]].\n\n### Leia a relação nos dois sentidos\n\n| Pergunta | Resposta |\n|---|---|\n| Quem tem fibrose cística terá íleo meconial? | Uma minoria, de 15% a 20% |\n| Quem teve íleo meconial tem fibrose cística? | A grande maioria |\n\nO Tratado estima em cerca de 90% a segunda linha [[cap. 1, p. 892]]. O Nelson traz cerca de 80%, porque em torno de 20% dos casos não mostram evidência da doença [[Nelson, 22ª ed., cap. 135, p. 1101]]. Os números diferem, e a conduta é a mesma. ==Íleo meconial é fibrose cística até prova em contrário== [[Nelson, 22ª ed., cap. 454, p. 2677]].\n\n### \"Mas não há ninguém na família\"\n\nÉ o esperado. A herança é autossômica recessiva [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]]. Os pais carregam uma cópia alterada cada um e são saudáveis. O primeiro caso da família costuma ser a primeira notícia.\n\n### Quando fazer o teste\n\nO bebê precisa suar o suficiente. O Nelson orienta teste do suor com peso acima de 2 kg e pelo menos 36 semanas de idade gestacional corrigida [[Nelson, 22ª ed., cap. 135, p. 1100]]. Este recém-nascido cumpre as duas condições. O estudo do gene ajuda a confirmar.\n\n### O que muda se for confirmado cedo\n\nAs enzimas podem ser iniciadas ainda no período neonatal, com reposição de sal e vitaminas. Sem elas, o bebê mama e não cresce. Se parte do intestino foi retirada, o risco nutricional é maior [[Nelson, 22ª ed., cap. 454, p. 2667]].\n\n### Pista de imagem\n\nO enema mostra **microcólon**, um intestino grosso fino por falta de uso [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 894]]. Na radiografia, os livros não coincidem: o Tratado descreve alças sem níveis de líquido, por causa do mecônio espesso, e o Nelson mostra casos com níveis [[Nelson, 22ª ed., cap. 454, p. 2667]]. ==A ausência deles não afasta obstrução.==\n\n> **Na prova:** mecônio espesso preso no íleo terminal pede teste do suor, mesmo com família saudável.\n\n### Por que esta questão foi criada\n\nO TEP de 2011, na questão 1, mostrou um bebê operado por íleo meconial que não ganhava peso com um mês, e pediu o mecanismo. Aqui a questão volta ao berçário, antes de a desnutrição aparecer. É o momento em que a informação rende mais.",
+  "correta": "**C: Fibrose cística deve ser presumida até prova em contrário, e o teste do suor está indicado.** A obstrução do íleo por mecônio espesso é a apresentação mais precoce da fibrose cística, e o Nelson manda presumir a doença até prova em contrário [[Nelson, 22ª ed., cap. 454, p. 2677]]. O Tratado orienta investigar todos os casos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]]. O teste do suor já é viável, porque o bebê nasceu a termo e pesa mais de 2 kg [[Nelson, 22ª ed., cap. 135, p. 1100]]. Investigar agora permite tratar a insuficiência do pâncreas antes da desnutrição.",
+  "incorretas": {
+   "A": "**Improvável por não haver parentes.** Usa a regra das doenças dominantes em uma doença recessiva. Pais portadores não adoecem, e várias gerações podem passar sem nenhum caso. A história familiar positiva aumenta a suspeita, mas a negativa não a diminui neste cenário. É um argumento que a própria família costuma trazer, e vale responder com calma e um desenho simples de herança.",
+   "B": "**HIRSCHSPRUNG confirmado.** Também atrasa o mecônio e causa distensão, mas o problema é a falta de células nervosas no segmento final do intestino. O mecônio não precisa ser espesso, e a obstrução não fica no íleo por uma rolha viscosa. A biópsia retal seria a escolha se o enema mostrasse um reto estreito com cólon dilatado acima. A palavra \"confirma\" já seria excessiva.",
+   "D": "**Só investigar se houver sintoma respiratório.** Resolve o abdome e esquece a doença. Muitos bebês com fibrose cística não têm sintomas respiratórios no início, embora já possam ter infecção das vias aéreas [[Nelson, 22ª ed., cap. 454, p. 2666]]. Esperar a tosse é esperar o dano. A opção soa sensata porque o pós-operatório foi bom, mas a cirurgia retirou a rolha, e não a causa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "889, 892 e 894 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 135 (Meconium Ileus, Peritonitis, Intestinal Obstruction, and Gastroschisis)",
+    "pagina": "1100 e 1101"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2666 e 2667 e 2677"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "\"O raio já caiu uma vez aqui.\" Muitos pais acreditam que a cota de azar se esgotou. A genética não guarda memória, e é essa a parte mais difícil de explicar em uma consulta.\n\n### Duas cópias, uma de cada um\n\nTodos temos duas cópias do gene CFTR. Basta uma funcionando para não haver doença. Quem tem uma alterada é **portador** e vive bem. A fibrose cística surge quando a criança recebe duas cópias alteradas. É uma herança **autossômica recessiva** [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]].\n\nImagine duas moedas, uma do pai e uma da mãe. Em cada gravidez, as duas são lançadas de novo:\n\n| Cópia da mãe | Cópia do pai | Resultado |\n|---|---|---|\n| Normal | Normal | Sem a doença, não portador |\n| Alterada | Normal | Portador saudável |\n| Normal | Alterada | Portador saudável |\n| Alterada | Alterada | Fibrose cística |\n\nSão quatro combinações com a mesma chance. Uma em quatro leva à doença: ==25% em cada gravidez, sempre recomeçando do início.== O Tratado traz esse mesmo número para casais que já têm um filho com doença recessiva [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 4, p. 1830]].\n\n### Dois detalhes que caem em prova\n\n**\"Autossômica\" exclui o sexo.** O gene está no cromossomo 7 [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]], e não no X. Meninos e meninas têm o mesmo risco.\n\n**O irmão que já nasceu saudável.** Se ele não tem a doença, a quarta linha da tabela sai da conta. Sobram três, e duas são de portador. ==A chance de ele ser portador é de dois terços, e não de metade.==\n\n### Variantes diferentes também causam doença\n\nOs pais não precisam ter a mesma variante. Duas alterações distintas, uma em cada cópia, produzem a doença. É a chamada heterozigose composta, frequente porque existem mais de 2 mil variantes [[cap. 1, p. 889]].\n\n### O que oferecer ao casal\n\n- Encaminhar para aconselhamento genético, com o resultado das variantes em mãos.\n- Avaliar os irmãos vivos, mesmo sem sintomas. Ter um irmão com a doença já é um dos critérios de suspeita no Nelson [[Nelson, 22ª ed., cap. 454, p. 2668]].\n- Planejar o exame do próximo bebê logo no início da vida.\n- Falar de culpa. Nenhum dos dois fez algo para isso acontecer.\n\n### Uma diferença curiosa\n\nO íleo meconial foge um pouco da conta. Se o primeiro filho teve fibrose cística com íleo meconial, a chance de essa complicação se repetir em irmãos é maior do que a prevista pela herança simples, por influência de outros genes [[Nelson, 22ª ed., cap. 135, p. 1100]]. O risco da doença em si continua de 25%.\n\n> **Na prova:** pais portadores, risco de 25% por gravidez, igual para os dois sexos, sem descontar o filho anterior.\n\n### Por que esta questão foi criada\n\nO TEP de 2011, na questão 1, cobrou o defeito no transporte de cloro e suas consequências em outros órgãos. O diagnóstico de uma criança tem outra consequência, que atinge a família. A pergunta sobre o próximo filho costuma vir na mesma consulta, e a resposta precisa ser exata.",
+  "correta": "**B: 25% em cada gravidez, qualquer que seja o sexo do bebê.** Os dois pais são portadores, e a doença exige duas cópias alteradas. A probabilidade de o bebê receber as duas é de metade vezes metade, ou seja, um quarto. O Tratado confirma os 25% para casais com um filho afetado por doença autossômica recessiva [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 4, p. 1830]]. O gene está no cromossomo 7, de modo que o sexo não altera o resultado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]].",
+  "incorretas": {
+   "A": "**Praticamente zero.** Reflete a esperança da família e o fato de que a doença parece surgir do nada. O primeiro filho provou que ambos carregam uma variante, e isso não muda na gravidez seguinte. Um risco próximo de zero faria sentido em uma variante nova, ausente nos pais. O enunciado afasta essa hipótese, porque cada variante foi herdada de um deles.",
+   "C": "**50% por serem portadores.** Metade é a chance de o bebê ser portador saudável, e o número certo foi colocado na pergunta errada. A troca é muito comum. Também seria 50% o risco de doença se ela fosse dominante, com um dos pais afetado. Aqui os pais são saudáveis, e isso já aponta para herança recessiva.",
+   "D": "**Risco só para meninos.** Descreve uma doença recessiva ligada ao X, em que a mãe é portadora e os filhos homens adoecem. A fibrose cística atinge os dois sexos com a mesma probabilidade. A confusão pode vir da infertilidade, que é muito mais frequente nos homens com a doença [[Nelson, 22ª ed., cap. 454, p. 2666]]. Isso é consequência da doença, e não regra de transmissão."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "889 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19 (Genética clínica), cap. 4 (Abordagem molecular das doenças genéticas)",
+    "pagina": "1830 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2666 e 2668"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 135 (Meconium Ileus, Peritonitis, Intestinal Obstruction, and Gastroschisis)",
+    "pagina": "1100"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Reduzir o prolapso leva poucos minutos e traz alívio imediato. A pergunta que fica na sala é outra: por que o reto desta menina sai? Na maioria das crianças a causa é banal. Em algumas, é a primeira assinatura de uma doença genética.\n\n### Três forças empurram o reto para fora\n\nO Tratado explica o prolapso na fibrose cística por uma soma [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 895]]:\n\n- **fezes volumosas e gordurosas**, que exigem muitas evacuações;\n- **tônus muscular baixo e desnutrição**, que enfraquecem a sustentação;\n- **tosse intensa**, que aumenta a pressão no abdome.\n\nA menina tem as duas primeiras.\n\n### Quão frequente é\n\nO Tratado descreve prolapso em até 20% dos pacientes de 6 a 36 meses com insuficiência do pâncreas, sobretudo antes das enzimas ou com dose baixa. Depois dos 5 anos é raro [[cap. 1, p. 895]]. O Nelson observa que hoje se vê menos, porque o diagnóstico e o tratamento chegam antes [[Nelson, 22ª ed., cap. 454, p. 2667]].\n\n==O Tratado recomenda o teste do suor em todo lactente com prolapso retal.== O Nelson também pede que a avaliação inicial afaste fibrose cística e lesão de raízes sacrais [[Nelson, 22ª ed., cap. 392, p. 2410]].\n\n### As outras causas\n\n| Causa | O que a história mostra |\n|---|---|\n| Sem doença de base | Entre 1 e 5 anos, muitas vezes no desfralde |\n| Constipação | Esforço, fezes duras |\n| Diarreia e parasitoses | Fezes frequentes, área de risco, disenteria |\n| Lesão de raízes sacrais | Alteração neurológica ou da pele sacral |\n| Fibrose cística | Fezes gordurosas, desnutrição, tosse |\n\nA lista vem do capítulo do Nelson sobre prolapso [[cap. 392, p. 2410]]. Repare como o enunciado foi apagando as outras linhas: sem constipação, sem alteração sacral.\n\n### Como cuidar enquanto o exame não sai\n\nO prolapso costuma voltar ao lugar com pressão suave e contínua, com a criança de joelhos e tórax baixo [[Nelson, 22ª ed., cap. 454, p. 2677]]. Ensine a família. Se o diagnóstico for confirmado, enzimas em dose adequada e controle da tosse resolvem a maior parte dos casos. Cirurgia é exceção.\n\n### Não espere o quadro completo\n\nA menina ainda não tosse, e isso não afasta a doença. ==A insuficiência do pâncreas aparece cedo, e o pulmão pode demorar a dar sinais.== O diagnóstico feito pelo intestino chega a tempo de proteger o pulmão.\n\n> **Na prova:** lactente com prolapso retal faz teste do suor. Com fezes gordurosas, a indicação fica ainda mais clara.\n\n### Por que esta questão foi criada\n\nO TEP de 2015, na questão 47, levou ao teste do suor por fezes que boiam, pólipos e fígado alterado. O prolapso retal é outra porta para o mesmo exame, e ela costuma aparecer mais cedo. A redução fácil tranquiliza, e por isso a investigação corre o risco de ser esquecida.",
+  "correta": "**D: Teste do suor.** O Tratado recomenda o teste do suor para todo lactente com prolapso retal [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 895]]. Nesta menina há ainda fezes gordurosas e ganho de peso ruim, que indicam má digestão. O exame é simples, não invasivo e responde à hipótese que mais muda o futuro dela. Se vier alterado, deve ser confirmado, e as enzimas ajudam a evitar novos episódios.",
+  "incorretas": {
+   "A": "**Colonoscopia com biópsias.** Procura doença da mucosa, como colite. A retocolite está entre os fatores associados ao prolapso [[Nelson, 22ª ed., cap. 392, p. 2410]], mas causaria sangue, muco e dor. As fezes desta menina são gordurosas, o que aponta para digestão, e não para inflamação do cólon. Um exame invasivo com sedação não deve passar à frente de um teste feito no antebraço.",
+   "B": "**Manometria anorretal.** Estuda a pressão e o reflexo do esfíncter e serve para constipação grave com suspeita de HIRSCHSPRUNG ou para disfunção do esfíncter. A menina evacua fezes amolecidas. A opção atrai por olhar para o lugar onde o problema aparece. O defeito principal, porém, está mais acima, no pâncreas que não entrega enzimas.",
+   "C": "**Ressonância lombossacra.** A lembrança é correta, porque lesões de raízes sacrais causam prolapso, e o Nelson manda pensar nelas [[Nelson, 22ª ed., cap. 392, p. 2410]]. O exame neurológico e a pele da região sacral normais reduzem muito essa chance, e a lesão não explicaria gordura nas fezes. Com fosseta sacral atípica, pernas fracas ou gotejamento de urina, a ressonância seria prioridade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "895 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2667 e 2677"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 392 (Surgical Conditions of the Anus and Rectum)",
+    "pagina": "2410"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Olhe primeiro para os dedos e para o nariz. O baqueteamento diz que a doença do pulmão é antiga. O pólipo diz algo mais específico, porque nariz de criança raramente os fabrica sem motivo.\n\n### Pólipo nasal em criança é um sinal de alerta\n\nO Tratado afirma que a presença de pólipo nasal sugere fibrose cística, e que ele pode aparecer em até metade dos adolescentes com a doença [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 7, p. 852]]. Em outras séries, a frequência fica entre 15% e 20% [[Nelson, 22ª ed., cap. 454, p. 2677]]. Pode até ser a primeira manifestação [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]].\n\n==Criança com pólipo nasal precisa de teste do suor, mesmo que a queixa seja só o nariz entupido.==\n\n### O conjunto que fecha a conta\n\n| Achado | O que ele conta |\n|---|---|\n| Pneumonias em locais diferentes | Defesa das vias aéreas falha no pulmão todo |\n| Baqueteamento digital | Doença crônica, com supuração ou falta de oxigênio |\n| Tórax em barril | Ar preso por obstrução dos brônquios pequenos |\n| Pólipos e obstrução nasal | Doença também na via aérea superior |\n| Magreza e fezes gordurosas | Pâncreas insuficiente |\n\nA última linha decide. Asma, tuberculose e doença dos cílios podem explicar parte da lista, mas ==nenhuma delas deixa gordura nas fezes==.\n\n### Por que o pulmão chega a esse ponto\n\nO muco seco não é varrido, os brônquios entopem e as bactérias ficam. Staphylococcus aureus e Haemophilus chegam cedo; a Pseudomonas aeruginosa costuma vir depois [[Nelson, 22ª ed., cap. 454, p. 2670]]. Cada infecção inflama, e a inflamação enfraquece a parede do brônquio. O resultado são as **bronquiectasias**, brônquios dilatados que acumulam ainda mais secreção.\n\n### Um diagnóstico tardio ainda acontece\n\nA triagem neonatal antecipou muitos casos, mas não todos. O Nelson lembra que ela não é feita em todo lugar e que há falso-negativos. Nas crianças maiores, ele lista tosse produtiva crônica, sinusite crônica, pólipos e bronquiectasias sem causa como pistas [[cap. 454, p. 2668]].\n\n### O próximo passo\n\nTeste do suor e, conforme o resultado, estudo do gene. Ao mesmo tempo, cultura do escarro, espirometria e avaliação da nutrição. O tratamento do pólipo vem depois: ele pode voltar após a retirada, e operá-lo sem saber a causa não resolve o problema.\n\n> **Na prova:** pólipo nasal, baqueteamento e fezes gordurosas na mesma criança formam fibrose cística.\n\n### Por que esta questão foi criada\n\nO TEP de 2006, na questão 49, reconheceu a doença por pneumonias, tórax aumentado e unhas em vidro de relógio; o de 2015, na questão 47, usou o pólipo. Esta questão junta as duas pistas e coloca ao lado a discinesia ciliar, comparação que a banca ainda não cobrou nesses casos.",
+  "correta": "**A: Fibrose cística.** Reúne doença supurativa crônica do pulmão, pólipos nasais e má absorção de gordura. O Tratado cita infecções de repetição, bronquiectasias, polipose, baqueteamento e desnutrição entre as manifestações [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]]. O exame físico descreve anos de obstrução e infecção. O teste do suor confirma a suspeita e deve ser pedido já, junto com a avaliação do pâncreas e a cultura de escarro.",
+  "incorretas": {
+   "B": "**Asma com rinite.** É o rótulo que muitos desses pacientes carregam. Tosse, tórax insuflado e nariz obstruído combinam. O baqueteamento digital não combina: asma, mesmo grave, não costuma causá-lo, e quando aparece deve fazer procurar outra doença. Fezes gordurosas e quatro pneumonias em lugares diferentes reforçam isso. Crises que cedem com broncodilatador e intervalos sem sintomas favoreceriam a asma.",
+   "C": "**Discinesia ciliar primária.** É a concorrente mais próxima, pois também junta nariz e pulmão desde cedo. O Nelson lembra que a doença do ouvido médio ajuda a separá-las [[Nelson, 22ª ed., cap. 455, p. 2681]]. Ela não atinge o pâncreas, e por isso não explica as fezes. O coração à esquerda não a exclui, porque cerca de metade dos pacientes tem os órgãos no lugar habitual. Otites desde bebê e fezes normais mudariam a resposta.",
+   "D": "**Tuberculose.** Tosse longa e emagrecimento obrigam a pensar nela no Brasil. Ela não explica oito anos de sintomas, pólipos nos dois lados nem gordura nas fezes. O padrão habitual seria outro, com contato com adulto doente, febre prolongada e imagem que não melhora com antibiótico comum. Se houver contato, investigue também, sem trocar uma hipótese pela outra."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 7 (Rinossinusite)",
+    "pagina": "852 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2668, 2670 e 2677"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "892 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 455 (Primary Ciliary Dyskinesia)",
+    "pagina": "2681"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Um bebê desidratado sem vômito e sem diarreia obriga a perguntar: por onde saiu a água? E por onde saiu o sal? Neste menino a resposta estava na boca da mãe, literalmente.\n\n### A pele que não devolve o sal\n\nA glândula do suor produz um líquido salgado e, no caminho até a superfície, recupera boa parte do sal. Essa recuperação depende do canal CFTR. Na fibrose cística ela falha, e o suor sai concentrado. Os pais notam gosto salgado no beijo ou cristais na pele [[Nelson, 22ª ed., cap. 454, p. 2667]].\n\nNo calor, o lactente sua muito. A superfície do corpo é grande para o peso, e o Tratado alerta que a desidratação pode ocorrer ==mesmo sem perdas aparentes== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]].\n\n### Do suor à alcalose\n\n1. Perde-se sódio e cloreto, e o volume do sangue cai.\n2. O corpo ativa a aldosterona para segurar sódio, e paga com potássio e ácido, que saem pela urina.\n3. Falta cloreto para o rim eliminar bicarbonato, e o bicarbonato se acumula.\n\nO resultado é sódio, potássio e cloreto baixos com bicarbonato alto. O Nelson chama essa combinação, em criança com fibrose cística no calor, de **pseudossíndrome de BARTTER** [[Nelson, 22ª ed., cap. 73, p. 498]].\n\n### O cloreto da urina separa as causas\n\n| Doença | Ácido-base | Potássio | Cloreto na urina |\n|---|---|---|---|\n| Suor salgado | Alcalose | Baixo | Baixo |\n| Vômitos repetidos | Alcalose | Baixo | Baixo |\n| BARTTER | Alcalose | Baixo | Alto |\n| Perda de sal por falta de aldosterona | Acidose | Alto | Alto |\n\nNa síndrome de BARTTER, o rim é o culpado: joga cloreto fora mesmo com o corpo seco [[cap. 73, p. 500]]. ==No menino, o rim faz o que deve e economiza cloreto.== A perda veio de outro lugar. Como não houve vômito, resta a pele.\n\n### O que fazer\n\nPrimeiro, hidratar e repor sódio, cloreto e potássio, com controle dos eletrólitos. O Nelson orienta suspeitar dessa alcalose em qualquer paciente com a doença que passe mal no calor ou após gastroenterite, e tratar logo [[Nelson, 22ª ed., cap. 454, p. 2678]].\n\nDepois de estabilizar, teste do suor. Durante a hiponatremia e o edema, o exame pode dar falso-negativo [[cap. 454, p. 2668]]. Se vier normal nesse período e a suspeita continuar, repita.\n\n### Mude um dado\n\n- **Vômitos em jato em bebê de 4 semanas:** piloro.\n- **Potássio alto e acidose no primeiro mês:** suprarrenal.\n- **Cloreto urinário alto, sem uso de diurético:** BARTTER ou GITELMAN.\n\n> **Na prova:** alcalose com cloreto baixo, sem vômito, em lactente no calor: teste do suor.\n\n### Por que esta questão foi criada\n\nO TEP de 2009, na questão 44, descreveu desidratações repetidas com alcalose, durante diarreias, e pediu eletrólitos no suor. O de 2010, na questão 16, deu desidratações com sódio baixo como pista. Aqui não há diarreia para distrair, e o cloreto urinário permite explicar por que a causa não está no rim.",
+  "correta": "**C: Fibrose cística, com perda de sal pelo suor.** Há desidratação sem perda digestiva, no calor, com sódio, cloreto e potássio baixos, bicarbonato alto e gosto salgado na pele. O Tratado lista a alcalose metabólica com sódio e cloreto baixos entre as manifestações da fibrose cística na infância [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]], e o Nelson liga o quadro ao excesso de suor em ambiente quente [[Nelson, 22ª ed., cap. 73, p. 498]]. O cloreto urinário baixo mostra que o rim está poupando sal.",
+  "incorretas": {
+   "A": "**Estenose do piloro.** Produz a mesma alcalose com cloreto baixo, porque o bebê vomita ácido. Falta o essencial, que são os vômitos, e sobra idade: a doença se manifesta nas primeiras semanas de vida, e este menino tem 7 meses. É a associação mais treinada para \"alcalose hipoclorêmica\", e a questão conta com esse reflexo. Um bebê de 5 semanas com vômitos em jato mudaria a resposta.",
+   "B": "**Síndrome de BARTTER.** Os exames de sangue são quase iguais, e a pressão também é normal. A diferença está na urina. O defeito renal faz o cloreto urinário ficar alto apesar da desidratação [[Nelson, 22ª ed., cap. 73, p. 500]], e aqui ele está muito baixo. O gosto salgado da pele também não pertence a essa doença. A semelhança é tanta que a perda pelo suor recebeu o nome de pseudo-BARTTER.",
+   "D": "**Hiperplasia adrenal perdedora de sal.** Sódio baixo com desidratação em lactente traz essa hipótese à mente, e com razão, porque é grave. Sem aldosterona, porém, o rim retém potássio e ácido: o esperado é potássio alto com acidose. O menino tem o contrário nos dois. Um recém-nascido de duas semanas, com potássio de 7 e genitália atípica, levaria a este diagnóstico."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2667 e 2668 e 2678"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "892 e 900 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 73 (Electrolyte and Acid-Base Disorders)",
+    "pagina": "498 e 500"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Toda família ouve que bebê não deve receber sal. O conselho é bom para quase todos. Esta criança é a exceção, e a orientação precisa ser dada com clareza, porque vai contrariar a avó, a vizinha e a internet.\n\n### Uma torneira que não fecha\n\nO suor do bebê com fibrose cística leva embora mais sódio e cloreto do que o normal. O leite materno, ótimo em tudo o mais, tem pouco sódio. A conta não fecha, sobretudo no calor. O Tratado avisa que os lactentes têm risco de desidratação e distúrbio eletrolítico ==mesmo sem perdas aparentes== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]].\n\n### Quanto repor\n\nO Tratado recomenda suplementar cloreto e sódio na dose de 2,5 a 3 mEq/kg/dia para recém-nascidos e lactentes que recebem leite materno ou fórmula [[cap. 1, p. 900]].\n\nFaça a conta para um bebê de 5 kg: 2,5 × 5 = 12,5 e 3 × 5 = 15. São ==de 12,5 a 15 mEq por dia==, divididos ao longo das mamadas. Escreva o volume exato da solução prescrita e refaça o cálculo a cada consulta, porque o peso muda depressa.\n\nO Nelson concorda com o princípio: a suplementação de sal é necessária na infância e começa no momento do diagnóstico [[Nelson, 22ª ed., cap. 454, p. 2677]].\n\n### Eletrólitos normais não dispensam\n\nO exame normal mostra que o estoque ainda está de pé. Não mostra a velocidade com que está sendo gasto. Um dia muito quente ou uma gastroenterite pode desfazer o equilíbrio em horas. A suplementação existe para que o exame continue normal.\n\n### Sinais que a família deve conhecer\n\nApatia, irritabilidade, respiração rápida e prostração podem indicar desidratação com sódio, potássio e cloreto baixos, com risco à vida [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. Outros avisos práticos: mama menos do que o costume, fraldas mais secas, choro fraco. Nesses casos a família deve procurar o serviço no mesmo dia e informar o diagnóstico na chegada.\n\n### E a criança maior?\n\nA necessidade continua, com outra forma. O Nelson recomenda acesso livre ao sal, principalmente no calor e com sede, e reforço em quem vive em clima quente [[Nelson, 22ª ed., cap. 454, p. 2678]]. Na escola, levar lanche salgado e água para a aula de educação física é tratamento.\n\n### O peito continua\n\nNada disso é motivo para desmamar. A maioria das mães consegue amamentar com sucesso [[cap. 454, p. 2676]]. Sal, enzimas e vitaminas são acrescentados ao aleitamento, sem substituí-lo.\n\n> **Na prova:** lactente com fibrose cística recebe sal todo dia, desde o diagnóstico.\n\n### Por que esta questão foi criada\n\nEm 2009, na questão 44, e em 2010, na questão 16, a banca mostrou bebês que chegaram com sódio muito baixo e perguntou o que investigar. Esta questão se coloca antes da internação. Com o diagnóstico feito, a desidratação salina passa a ser um evento que se previne na receita.",
+  "correta": "**B: Suplementar sódio e cloreto todos os dias, com dose calculada pelo peso.** O Tratado indica suplementação de sódio e cloreto, de 2,5 a 3 mEq/kg/dia, para recém-nascidos e lactentes em leite materno ou fórmula [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. O Nelson manda começar no diagnóstico [[Nelson, 22ª ed., cap. 454, p. 2677]]. A dose pelo peso evita tanto a falta quanto o excesso. O calor da cidade aumenta a perda e torna a medida ainda mais importante, embora ela não dependa do clima.",
+  "incorretas": {
+   "A": "**Oferecer água.** Parece a resposta natural para o calor. A água repõe volume, mas não o sal, e dilui ainda mais o sódio de quem já o perde pelo suor. Também ocupa o lugar do leite em um bebê que precisa de calorias. Em amamentação exclusiva, um bebê saudável de 2 meses não precisa de água, e neste ela pode favorecer hiponatremia.",
+   "C": "**Só quando houver diarreia ou febre.** Nessas situações o risco aumenta e a dose pode precisar de ajuste, de modo que a frase tem um fundo correto. O problema é a palavra \"apenas\". O bebê perde sal todos os dias, e o Tratado descreve distúrbio grave sem perda visível [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. Esperar a doença transforma prevenção em resgate.",
+   "D": "**Evitar sal até os 12 meses.** É a orientação alimentar da criança saudável, aplicada a quem tem outra fisiologia. A família provavelmente a ouviu antes do diagnóstico e pode segui-la com a melhor das intenções. Por isso a mudança precisa ser explicada, com o motivo. Em um bebê sem a doença, não acrescentar sal à comida continuaria correto."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "900 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2676 a 2678"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "O pâncreas fica escondido atrás do estômago, e ninguém quer passar uma sonda em uma criança de 4 anos para interrogá-lo. A solução foi procurar uma testemunha que atravessa o intestino inteiro sem ser destruída.\n\n### A testemunha\n\nA **elastase-1** é uma enzima fabricada pelo pâncreas humano. Ela chega às fezes quase intacta. Pouca elastase nas fezes significa pouca enzima saindo do pâncreas.\n\nE as cápsulas que a menina toma? São enzimas de porco. O exame reconhece apenas a versão humana. ==Por isso não é preciso suspender o tratamento== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1678]].\n\n### Compare os quatro exames\n\n| Exame | Vantagem | Problema |\n|---|---|---|\n| Elastase-1 fecal | Uma amostra, sem dieta, sem parar enzimas | Pode dar falso resultado baixo em fezes líquidas |\n| Gordura fecal de 72 horas | Mede a gordura perdida | Três dias de coleta, dieta controlada |\n| Quimiotripsina fecal | Simples | Pouco sensível; não serve durante o uso de enzimas |\n| Secretina com suco duodenal | Padrão-ouro | Invasivo e caro |\n\nAs características estão no capítulo de fibrose cística do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 893 e 894]]. O texto aponta a elastase-1 como o teste mais eficaz para detectar insuficiência pancreática nessa doença, com sensibilidade de 96% e especificidade de 100%.\n\n### Como ler o resultado\n\nO Tratado traz, no capítulo de pâncreas, estes pontos [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1678]]:\n\n- abaixo de 100 mcg/g de fezes: insuficiência grave;\n- de 100 a 200: faixa limítrofe, interpretada com os sintomas e a nutrição;\n- acima de 500: insuficiência afastada.\n\nO corte de 200 é usado com frequência, embora o próprio capítulo diga que não há consenso. Entre 200 e 500, a clínica pesa.\n\n### O detalhe das fezes\n\n==Fezes líquidas diluem a enzima e podem simular doença.== O capítulo manda excluir amostras líquidas [[cap. 14, p. 1678]]. O enunciado fala em fezes pastosas, e a coleta é válida.\n\n### Quando o exame não pode atrasar\n\nEm um bebê com fezes gordurosas e desnutrição, a reposição começa antes do resultado, porque não interfere no diagnóstico [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. O exame documenta, ajuda a acompanhar e evita dar enzimas por toda a vida a quem não precisa. Uma parte dos pacientes conserva a função do pâncreas, em especial os que têm variantes das classes IV a VI [[Nelson, 22ª ed., cap. 454, p. 2667]].\n\n> **Na prova:** função do pâncreas na fibrose cística se avalia com elastase fecal, mesmo em uso de enzimas.\n\n### Por que esta questão foi criada\n\nNa questão 47 de 2015, as fezes que boiavam levaram ao diagnóstico da doença. Depois dele vem outra pergunta: o pâncreas falhou? A resposta define anos de tratamento. O uso de enzimas foi incluído no caso porque ele invalida um dos exames e não atrapalha o outro.",
+  "correta": "**A: Elastase-1 nas fezes.** Atende às três exigências do enunciado: não é invasiva, usa uma amostra de fezes e não sofre interferência das enzimas de origem suína [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1678]]. O Tratado a considera o teste mais eficaz para detectar insuficiência pancreática na fibrose cística [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 894]]. O Nelson também define o diagnóstico pela dosagem de elastase-1 em amostra fresca de fezes [[Nelson, 22ª ed., cap. 454, p. 2669]].",
+  "incorretas": {
+   "B": "**Gordura fecal de 72 horas.** Mede com precisão o que se perde e por muito tempo foi a referência. Exige guardar todas as evacuações por três dias, com conservação e dieta conhecida [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 894]]. Não cumpre a condição de amostra única. Além disso, com as enzimas em uso, mede o efeito do tratamento e não a função do pâncreas. Seria útil para avaliar se a dose está funcionando.",
+   "C": "**Quimiotripsina fecal.** O nome parecido e a coleta igual fazem desta a troca mais fácil. O Tratado a descreve como pouco sensível e inadequada durante o uso de enzimas [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 894]], porque a cápsula também contém essa enzima. A menina teria um resultado falsamente bom. Sem tratamento e sem acesso à elastase, poderia dar alguma informação.",
+   "D": "**Secretina com suco duodenal.** É o padrão-ouro, por medir diretamente o que o pâncreas secreta [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 893]]. A palavra atrai quem associa padrão-ouro a melhor escolha. O exame é invasivo e caro, exatamente o que o centro quer evitar. Fica para dúvidas que os testes de fezes não resolvem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1678 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "893 e 894 e 900 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2667 e 2669"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "A receita de enzimas tem três partes que se confundem no papel: por quilo, por refeição e por dia. Trocar uma palavra muda a dose em seis vezes. Vamos montar a conta com calma.\n\n### A conta\n\nO Tratado sugere, em média, 500 a 1.000 unidades de lipase por quilo ==em cada refeição== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]].\n\n- Dose mínima: 500 × 8 kg = 4.000 unidades por refeição.\n- Dose máxima inicial: 1.000 × 8 kg = 8.000 unidades por refeição.\n\nRecomenda-se começar pela menor e ajustar conforme as fezes e o peso.\n\n### Agora confira a segurança\n\n| Limite | De onde vem | Neste bebê, com 8.000 por refeição |\n|---|---|---|\n| 2.500 unidades/kg por refeição | Nelson [[Nelson, 22ª ed., cap. 454, p. 2677]] | 1.000 unidades/kg por refeição |\n| 10.000 unidades/kg por dia | Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]] | 8.000 × 6 ÷ 8 = 6.000 unidades/kg por dia |\n\nA dose está dentro dos dois. Passar deles pede atenção: doses excessivas foram associadas a **colonopatia fibrosante**, com estreitamento do cólon [[Nelson, 22ª ed., cap. 454, p. 2676]]. Se a criança precisa de cada vez mais enzima, ==procure o motivo antes de aumentar==. Verifique se a cápsula está vencida, se há doses esquecidas ou se alguém tritura os grânulos.\n\n### Por que no começo\n\nAs enzimas precisam encontrar a comida no intestino. Elas agem por cerca de 45 a 60 minutos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. Dadas no fim, chegam atrasadas. Pela mesma razão, o Tratado orienta refeições em bloco, sem beliscar o dia todo. Lanches com gordura também precisam de cobertura [[Nelson, 22ª ed., cap. 454, p. 2677]].\n\n### Como dar a quem não engole cápsula\n\nAbra a cápsula e ofereça os grânulos inteiros. No recém-nascido, o Tratado sugere colocá-los na parte de trás da boca e amamentar em seguida [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. No bebê que já come, o Nelson usa uma pequena porção de alimento ácido, como purê de maçã [[Nelson, 22ª ed., cap. 454, p. 2676]].\n\n**Nunca triture.** O revestimento protege a enzima do ácido do estômago. Sem ele, a enzima começa a agir na boca e depois é destruída no estômago.\n\n### Como saber se acertou\n\nFezes menos gordurosas, menos gases e curva de peso subindo. A dose acompanha o crescimento, e uma receita de seis meses atrás já está pequena.\n\n> **Na prova:** lipase é por quilo e por refeição, no começo, com grânulos inteiros.\n\n### Por que esta questão foi criada\n\nO TEP de 2015, na questão 47, reconheceu a doença pelas fezes gordurosas. O tratamento dessas fezes é a enzima, e o erro mais provável está na conta. O caso traz peso e número de refeições porque a confusão entre \"por refeição\" e \"por dia\" só aparece quando se calcula.",
+  "correta": "**D: 4.000 a 8.000 unidades em cada refeição, dadas no começo.** Multiplica a dose pelo peso e a mantém por refeição: 500 × 8 = 4.000 e 1.000 × 8 = 8.000 unidades. O momento também está correto, porque a enzima precisa acompanhar a comida e age por 45 a 60 minutos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. No total, seriam até 6.000 unidades/kg por dia, abaixo do limite de atenção de 10.000 citado no mesmo capítulo.",
+  "incorretas": {
+   "A": "**500 a 1.000 unidades, no final.** Esqueceu de multiplicar pelo peso, o erro mais comum quando a dose vem escrita \"por quilo\". O bebê receberia um oitavo do necessário e continuaria com fezes gordurosas. O horário também está trocado: no fim, boa parte da comida já passou. Esses números descrevem a dose para cada quilo, e não para a criança inteira.",
+   "B": "**4.000 a 8.000 por dia.** A multiplicação está certa, e o tropeço vem depois. Dividir o valor por seis refeições daria de 667 a 1.333 unidades por vez, uma dose muito baixa. Muitos remédios são prescritos por dia, e a mão repete o costume. A reposição de enzimas segue a refeição, porque cada uma traz gordura nova para digerir.",
+   "C": "**24.000 a 48.000 em cada refeição.** Esse é o total de um dia inteiro, dado de uma vez. Corresponde a 3.000 a 6.000 unidades/kg por refeição, acima do teto de 2.500 do Nelson [[Nelson, 22ª ed., cap. 454, p. 2677]]. Doses assim foram associadas a colonopatia fibrosante. O horário no começo está certo, o que ajuda a esconder a dose errada. Em uma pessoa de 48 kg, os mesmos números caberiam na faixa inicial."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "900 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2676 e 2677"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Ele esperou a mãe sair da sala para perguntar. A resposta precisa de duas frases separadas, porque o rapaz está misturando duas coisas, e muitos adultos também misturam.\n\n### Duas perguntas, duas respostas\n\n**Terei problemas sexuais?** Em geral, não. O Nelson informa que a função sexual costuma estar preservada [[Nelson, 22ª ed., cap. 454, p. 2667]].\n\n**Poderei ter filhos?** Pela via natural, é muito improvável. Praticamente todos os homens com a doença têm **azoospermia**, ausência de espermatozoides no sêmen.\n\n==Desejo, ereção e ejaculação funcionam; o que falta é o caminho dos espermatozoides.==\n\n### O caminho que não se formou\n\nO **ducto deferente** leva os espermatozoides do epidídimo até a uretra. Na fibrose cística, em mais de 95% dos homens, o deferente, a vesícula seminal e parte do epidídimo estão obstruídos ou atrofiados [[cap. 454, p. 2666]]. O Tratado registra a **agenesia congênita bilateral dos vasos deferentes** entre as manifestações da doença [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]].\n\nÉ uma obstrução, como no pâncreas e no intestino. O problema está no transporte. Isso explica a puberdade completa deste rapaz: ela depende de hormônio, e não do ducto.\n\n### E as moças?\n\nA fertilidade é reduzida, sobretudo com desnutrição ou doença pulmonar avançada, mas a gravidez é possível [[Nelson, 22ª ed., cap. 454, p. 2667]]. O muco do colo do útero é espesso. Supor que toda pessoa com a doença é infértil leva a gestações não planejadas.\n\n### O que dizer na mesma consulta\n\n- **Preservativo continua necessário.** ==Azoospermia não protege de infecção sexualmente transmissível.==\n- **Confirme antes de afirmar.** \"Quase todos\" não é \"todos\". O espermograma responde, quando ele quiser saber.\n- **Ter filhos pode ser discutido** com um serviço de reprodução assistida, porque a falha está no transporte.\n- **Genética da parceria.** Se houver filhos biológicos, todos receberão dele uma cópia alterada do gene. O risco de doença depende de a outra pessoa ser portadora.\n\n### Uma pista ao contrário\n\nA ausência dos deferentes pode ser o único sinal em homens que nunca souberam ter alteração do gene. O Nelson a inclui entre os achados que levam à investigação fora da triagem neonatal [[cap. 454, p. 2668]].\n\n### Como falar\n\nCom privacidade e sem rodeios. Pergunte o que ele já leu. Muitos descobrem na internet, sozinhos, e carregam a dúvida por meses. A conversa pode ser retomada em outras consultas.\n\n> **Na prova:** homem com fibrose cística tem azoospermia por falha dos deferentes, com função sexual preservada.\n\n### Por que esta questão foi criada\n\nNa questão 1 de 2011, o TEP mencionou alterações \"em outros sítios\" pelo defeito do cloro. O ducto deferente é um desses lugares, e outras bancas o cobram. No consultório, a pergunta vem do próprio adolescente e exige uma resposta que ele entenda.",
+  "correta": "**B: A função sexual costuma ser preservada, mas quase todos têm azoospermia.** Separa corretamente as duas dúvidas. O Nelson afirma que praticamente todos os homens com a doença são azoospérmicos por falha no desenvolvimento das estruturas do ducto de WOLFF, com função sexual em geral preservada [[Nelson, 22ª ed., cap. 454, p. 2667]]. O Tratado inclui a agenesia bilateral dos deferentes entre as manifestações [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]]. O uso de preservativo continua indicado contra infecções.",
+  "incorretas": {
+   "A": "**Fertilidade normal e função sexual reduzida.** Inverte os dois achados. Traz ao rapaz um medo que não se justifica e uma tranquilidade falsa sobre ter filhos. A troca é fácil para quem se lembra de \"algo no aparelho genital\" sem recordar o quê. Cansaço, depressão e doença avançada podem afetar a vida sexual, mas são consequências do estado geral, e ele está bem.",
+   "C": "**Normais enquanto o pulmão estiver bem.** Supõe que a infertilidade seja efeito tardio da doença respiratória. O ducto já está alterado muito antes, e uma espirometria ótima não o reconstrói. O raciocínio serve em parte para as mulheres, em quem nutrição e função pulmonar influenciam a fertilidade [[Nelson, 22ª ed., cap. 454, p. 2667]]. Para ele, a promessa seria enganosa.",
+   "D": "**Culpa das enzimas.** Atribui ao remédio um defeito da doença. O perigo é prático: o rapaz pode parar as cápsulas e perder peso. Nada nos textos consultados liga as enzimas à fertilidade. A complicação conhecida das doses excessivas é intestinal, a colonopatia fibrosante [[Nelson, 22ª ed., cap. 454, p. 2676]]. Medo de efeito do remédio deve ser perguntado, porque muitas vezes explica a falta de adesão."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2666 a 2668 e 2676"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "892 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "alerta": "A interpretação do coagulograma e os sinais de falta de cada vitamina são conhecimento geral de hematologia e nutrição; os capítulos citados tratam da má absorção e da suplementação.",
+  "conceito": "Um sangramento na pele e um problema no pâncreas parecem histórias separadas. A ligação entre elas é a gordura. Quatro vitaminas só entram no corpo de carona com ela.\n\n### As quatro que viajam na gordura\n\nSão as vitaminas **A, D, E e K**. ==Sem lipase, a gordura não é digerida e segue para as fezes, levando as quatro.== O Tratado recomenda suplementá-las na insuficiência pancreática, em apresentação hidrossolúvel [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]]. O Nelson faz a mesma recomendação, com uso diário [[Nelson, 22ª ed., cap. 454, p. 2677]].\n\n| Vitamina | O que a falta provoca |\n|---|---|\n| A | Alteração da visão noturna e dos olhos |\n| D | Osso mal mineralizado |\n| E | Anemia por destruição das hemácias, alterações neurológicas |\n| K | Sangramento |\n\n### Leia o coagulograma\n\nO **tempo de protrombina** depende do fator VII, que tem vida curta e precisa de vitamina K para funcionar. Quando ela falta, esse exame é o primeiro a se alterar. O **tempo de tromboplastina** muda depois, quando outros fatores também caem.\n\n==Tempo de protrombina prolongado sozinho, com plaquetas e fígado normais, sugere falta de vitamina K no início.== O fígado aparece no enunciado por um motivo: ele fabrica esses fatores, e a doença hepática grave também prolonga o exame.\n\n### \"Mas ele tomou vitamina K ao nascer\"\n\nTomou, e a dose protegeu nas primeiras semanas. O estoque é pequeno e precisa ser renovado pela alimentação. Com má absorção, ele se esgota.\n\n### O que fazer\n\n1. Repor vitamina K e observar a correção do tempo de protrombina. A resposta confirma a hipótese.\n2. Iniciar enzimas pancreáticas, que tratam a causa.\n3. Iniciar suplemento diário com as quatro vitaminas.\n4. Evitar injeção intramuscular e punções desnecessárias até a correção.\n\nSe houver sangramento ativo, o caso é de emergência, e o tratamento não espera o segundo exame.\n\n### A vitamina que continua baixa\n\nMesmo com suplemento, a falta de vitamina D é comum na doença. O Nelson recomenda, como dose inicial de vitamina D3 no primeiro ano de vida, 400 a 500 UI por dia, com aumento conforme a idade e a dosagem [[cap. 454, p. 2677]]. A meta é evitar a osteoporose, frequente nos pacientes mais velhos.\n\n> **Na prova:** fezes gordurosas e tempo de protrombina prolongado formam falta de vitamina K.\n\n### Por que esta questão foi criada\n\nA questão 47 de 2015 mostrou a gordura nas fezes como pista do diagnóstico. A gordura perdida leva consigo as vitaminas, e uma delas se manifesta na pele. A questão cobra a ligação entre digestão e coagulação, com um exame simples no meio do caminho.",
+  "correta": "**C: Falta de vitamina K, por má absorção de gordura.** O pâncreas insuficiente impede a digestão da gordura, e a vitamina K se perde nas fezes. O tempo de protrombina isolado, com plaquetas e fígado normais, combina com o começo dessa deficiência. O Tratado e o Nelson recomendam suplementar as vitaminas A, D, E e K quando há insuficiência pancreática [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 900]] [[Nelson, 22ª ed., cap. 454, p. 2677]]. A correção após a reposição confirma.",
+  "incorretas": {
+   "A": "**Falta de vitamina C.** O escorbuto também causa manchas roxas, por fragilidade dos vasos. Nele o coagulograma é normal, porque a vitamina C não participa da fabricação dos fatores. Ela é solúvel em água e não depende da lipase. O leite materno e as fórmulas a fornecem. Em criança maior, com dieta muito restrita, gengiva sangrante e dor nas pernas, seria uma boa hipótese.",
+   "B": "**Hemofilia A.** A idade combina, porque a doença se revela quando o bebê começa a se mover. O exame não combina: falta de fator VIII prolonga o tempo de tromboplastina e deixa o de protrombina normal, o inverso do que se vê aqui. Também não explica as fezes. Um menino com hematomas grandes, sangramento articular e tromboplastina prolongada pediria dosagem dos fatores.",
+   "D": "**Consumo de fatores.** A coagulação intravascular consome fatores e plaquetas ao mesmo tempo, e as plaquetas estão normais. Costuma ocorrer em criança grave, com sepse. A opção se apoia na verdade de que o pulmão desses pacientes se infecta, mas o enunciado não descreve toxemia. Com febre, choque, plaquetas baixas e os dois tempos prolongados, seria a resposta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "900 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2677"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Sem febre e com a mesma radiografia de sempre. Em outra criança, isso acalmaria. Na fibrose cística, a piora do pulmão costuma chegar em silêncio, e quem espera a febre chega tarde.\n\n### O nome é exacerbação pulmonar\n\nÉ a piora recente do estado habitual. O Tratado lista os sinais [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 898 e 899]]:\n\n- mais tosse, em frequência ou duração;\n- mais catarro, ou catarro de cor diferente;\n- menos apetite, perda de peso, cansaço e menor tolerância ao exercício;\n- febre, respiração mais rápida, ausculta pior, sangue no escarro;\n- ==queda de 10% ou mais no VEF1.==\n\nO **VEF1** é o volume de ar que sai no primeiro segundo de um sopro forçado. Quando o muco estreita os brônquios, ele cai. O Nelson considera a queda aguda desse valor provavelmente o sinal mais sensível de uma exacerbação que precisa de antibiótico [[Nelson, 22ª ed., cap. 454, p. 2670]].\n\n### Por que não há febre\n\nA infecção fica na superfície dos brônquios, e raramente invade o pulmão ou o sangue. O próprio Nelson avisa que febre, respiração rápida e dor no peito muitas vezes estão ausentes. Por isso peso, apetite e disposição contam tanto [[cap. 454, p. 2674]].\n\n### O que esta menina apresenta\n\n| Sinal | Presente? |\n|---|---|\n| Mais tosse e catarro | Sim |\n| Perda de peso | Sim |\n| Menor tolerância ao exercício | Sim |\n| Queda do VEF1 acima de 10% | Sim, 13% |\n| Febre | Não, e não é necessária |\n\n### O tratamento tem três pernas\n\n1. **Antibiótico** dirigido pelas culturas anteriores, com nova coleta de escarro. O curso oral habitual é de 2 semanas [[cap. 454, p. 2674]]. Quem não volta ao estado de base recebe tratamento venoso.\n2. **Mais fisioterapia respiratória** do que na rotina [[cap. 454, p. 2673]].\n3. **Nutrição**, porque a infecção gasta calorias e tira o apetite.\n\nAs doses de antibiótico costumam ser maiores do que nas infecções leves de outras crianças, porque a eliminação dos remédios é mais rápida [[cap. 454, p. 2674]]. Combine com o centro de referência.\n\n### Como saber que terminou\n\nA meta não é \"melhorou um pouco\". ==É voltar ao VEF1 e ao peso de antes.== Reavalie os dois ao final. Cada exacerbação mal tratada pode deixar uma perda definitiva.\n\n> **Na prova:** mais tosse, menos peso e VEF1 em queda formam exacerbação, com ou sem febre.\n\n### Por que esta questão foi criada\n\nEm 1998, na questão 37, o TEP cobrou tratar a bactéria do escarro guiado pelo antibiograma; em 2006, na questão 49, o diagnóstico da doença. Entre os dois está o acompanhamento, em que é preciso reconhecer a piora sem febre. É a decisão que o pediatra toma antes de falar com o centro.",
+  "correta": "**C: Tratar como exacerbação, com antibiótico e mais fisioterapia.** Há quatro sinais de exacerbação, incluindo queda do VEF1 acima de 10%, critério citado pelo Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 899]]. O mesmo texto afirma que as exacerbações são indicação formal de antimicrobiano [[cap. 1, p. 898]]. O antibiótico deve se apoiar nas culturas, e a fisioterapia é intensificada. O retorno serve para comprovar que o VEF1 e o peso voltaram ao que eram.",
+  "incorretas": {
+   "A": "**Aguardar por não haver febre.** Aplica a esta criança a regra das outras. Na fibrose cística, os sinais clássicos de infecção aguda faltam com frequência [[Nelson, 22ª ed., cap. 454, p. 2674]]. A radiografia crônica também muda pouco. A opção atrai porque evitar antibiótico sem febre é um bom hábito em pediatria geral. Em uma criança saudável, com resfriado e espirometria normal, esperar estaria correto.",
+   "B": "**Antitussígeno e corticoide.** Calar a tosse tira da menina a principal forma de limpar o catarro. O corticoide oral tem lugar quando há aspergilose broncopulmonar alérgica ou asma grave [[Nelson, 22ª ed., cap. 454, p. 2675]], e não na exacerbação infecciosa comum. A ideia vem do manejo da crise de asma. Chiado novo, IgE muito alta e falta de resposta ao antibiótico mudariam o raciocínio.",
+   "D": "**Trocar as enzimas e rever em três meses.** Atribui a perda de peso ao intestino e deixa de lado tosse, catarro e VEF1. A infecção aumenta o gasto e reduz o apetite [[Nelson, 22ª ed., cap. 454, p. 2676]]. Conferir a adesão às enzimas é correto. Adiar o pulmão por três meses, não. Se houvesse só perda de peso, com fezes gordurosas e espirometria estável, começar pelas enzimas faria sentido."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "898 e 899 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2670 e 2673 a 2676"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "O menino está ótimo, e o papel do laboratório traz uma má notícia. A tentação é olhar para a criança e guardar o papel. Neste caso, o papel tem prazo de validade.\n\n### Uma bactéria que muda de roupa\n\nNo começo, a Pseudomonas vem do ambiente, em pequena quantidade e sem capa. Depois de um período variável, passa a produzir uma substância viscosa, forma um **biofilme** e ganha o aspecto chamado mucoide. O biofilme a protege das defesas e do antibiótico. O Nelson descreve essa forma como extremamente difícil de erradicar e ligada à piora mais rápida do pulmão [[Nelson, 22ª ed., cap. 454, p. 2670]].\n\n==Existe uma janela para eliminar a Pseudomonas, e ela se abre na primeira cultura positiva.==\n\n### O que os livros recomendam\n\nO Tratado é explícito: a aquisição inicial deve ser tratada com antibiótico contra Pseudomonas e reforço da fisioterapia, ==independentemente de haver sintomas== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 899]]. O Nelson indica antibiótico inalatório para erradicar após a primeira detecção e relata que a infecção inicial pode ficar ausente por meses ou anos [[Nelson, 22ª ed., cap. 454, p. 2674]]. Entre os remédios inalatórios que ele traz estão a tobramicina e o aztreonam.\n\n### Três momentos, três objetivos\n\n| Momento | Objetivo |\n|---|---|\n| Primeira cultura positiva | Erradicar |\n| Infecção crônica | Conter, com antibiótico inalatório de manutenção |\n| Exacerbação | Tratar a piora, por via oral ou venosa |\n\nEssa divisão está no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 899]]. Quem entende o objetivo de cada linha não troca os remédios de lugar.\n\n### Por que inalar\n\nO remédio chega em alta concentração à superfície dos brônquios, onde a bactéria está, e pouco vai para o sangue. Uma criança que não expectora faz a coleta com swab da orofaringe, de preferência depois de tossir.\n\n### Depois do tratamento\n\nRepita a cultura para confirmar que a bactéria sumiu e mantenha a coleta em todas as consultas, se possível [[cap. 1, p. 898]]. A reinfecção é comum. Reveja também a limpeza do nebulizador e o contato com outros pacientes: a separação entre eles evita a troca de bactérias resistentes [[cap. 1, p. 902]].\n\n> **Na prova:** primeira Pseudomonas na fibrose cística se trata para erradicar, mesmo sem sintomas.\n\n### Por que esta questão foi criada\n\nO TEP de 1998, na questão 37, perguntou o que fazer com uma cultura de escarro positiva e colocou entre os erros esperar três culturas ou não tratar. Aqui a bactéria é a que mais muda a evolução da doença, e a criança está bem. A combinação testa se a conduta depende do sintoma ou do momento.",
+  "correta": "**A: Iniciar tratamento para erradicar, com antibiótico inalatório como a tobramicina.** É a primeira documentação da bactéria, situação em que o Tratado indica tratamento de erradicação, com ou sem sintomas [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 899]]. O Nelson aponta o antibiótico inalatório como opção para isso e inclui a tobramicina entre os disponíveis [[Nelson, 22ª ed., cap. 454, p. 2674]]. O bom estado da criança não é motivo para esperar. É o cenário em que o tratamento tem mais chance de funcionar.",
+  "incorretas": {
+   "B": "**Só depois de três culturas positivas.** Pede confirmação, atitude que costuma ser prudente em exames. Com consultas a cada um a três meses, três culturas podem levar muito tempo, suficiente para a bactéria formar biofilme. Essa mesma ideia já apareceu como opção errada em prova. Repetir a cultura é necessário depois do tratamento, para saber se funcionou.",
+   "C": "**Colonização esperada.** É verdade que a bactéria se torna comum com a idade. Comum não quer dizer inofensiva. A infecção crônica por ela está associada a mais exacerbações e internações prolongadas [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 890]]. A opção usa a ausência de sintomas como argumento, justamente o que o Tratado manda desconsiderar na aquisição inicial.",
+   "D": "**Azitromicina por tempo indeterminado.** O esquema de três vezes por semana existe e é útil, mas para outro paciente: o que já tem Pseudomonas crônica, em quem reduz exacerbações por efeito anti-inflamatório [[Nelson, 22ª ed., cap. 454, p. 2675]]. Ela não elimina a bactéria. Quem marca lembra do remédio certo para a doença e erra o momento. O antibiótico de agora precisa ter ação contra Pseudomonas."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2670, 2674 e 2675"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "890, 898 e 899 e 902 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Duas semanas de tratamento bem feito, e ele piorou. A escada do tratamento tem mais um degrau, e subir na hora certa evita que a perda de função pulmonar se torne permanente.\n\n### A escada\n\n1. **Rotina:** fisioterapia, inalações e, na infecção crônica, antibiótico inalatório de manutenção.\n2. **Exacerbação leve:** antibiótico oral por cerca de 2 semanas, mais fisioterapia.\n3. **Sem retorno ao estado de base:** antibiótico na veia.\n\nO Nelson define o terceiro degrau com clareza: quem não recuperou sinais, sintomas e VEF1 com o tratamento oral e as medidas intensivas em casa tem indicação de tratamento venoso, em geral iniciado no hospital [[Nelson, 22ª ed., cap. 454, p. 2675]].\n\n==O critério é voltar ao que era antes, e não apenas \"estar um pouco melhor\".==\n\n### Por que dois antibióticos\n\nO Nelson registra que o tratamento da Pseudomonas costuma usar **duas drogas** [[cap. 454, p. 2675]]. A combinação habitual junta um aminoglicosídeo, como a tobramicina, com um betalactâmico ativo contra ela. A tabela do capítulo traz ceftazidima, piperacilina com tazobactam, meropeném e outros [[cap. 454, p. 2674]].\n\nA escolha se apoia nas culturas anteriores, mas com humildade: ==o antibiograma nem sempre prevê a resposta==. O texto manda mudar o esquema pela falta de melhora mais do que pelo resultado da cultura.\n\n### Por quanto tempo\n\nMuitos melhoram em 7 dias, mas os especialistas costumam completar pelo menos 14 [[cap. 454, p. 2675]]. A função renal precisa de controle durante o aminoglicosídeo.\n\n### O que mais entra na internação\n\n| Frente | Ação |\n|---|---|\n| Muco | Fisioterapia várias vezes ao dia |\n| Nutrição | Mais calorias, enzimas em todas as refeições |\n| Oxigênio | Conforme a saturação |\n| Glicose | Medir, porque diabetes piora peso e pulmão |\n| Isolamento | Evitar troca de bactérias entre pacientes |\n\n### Se nem assim melhorar\n\nProcure outra explicação. O Nelson cita aspergilose broncopulmonar alérgica, micobactérias não tuberculosas, vírus, asma e insuficiência do coração direito [[cap. 454, p. 2675]]. Trocar antibiótico sem rever o diagnóstico só repete o passo anterior.\n\n> **Na prova:** exacerbação por Pseudomonas que falha por via oral vai para a veia, com duas drogas.\n\n### Por que esta questão foi criada\n\nEm 1998, na questão 37, bastava reconhecer que a bactéria do escarro devia ser tratada pelo antibiograma. Este caso cobra o degrau seguinte: o tratamento oral foi feito e não bastou. As opções erram na duração, na via e no alvo, que são os três pontos da decisão.",
+  "correta": "**D: Internar para dois antibióticos intravenosos ativos contra Pseudomonas.** Houve falha do tratamento oral e das medidas em casa, com VEF1 ainda 18% abaixo do habitual e nova perda de peso. É a indicação descrita pelo Nelson para antibiótico venoso, em geral no hospital, e com duas drogas quando a bactéria é a Pseudomonas [[Nelson, 22ª ed., cap. 454, p. 2675]]. A internação também permite intensificar fisioterapia e nutrição. O objetivo é recuperar a função de base.",
+  "incorretas": {
+   "A": "**Mais quatro semanas do mesmo.** O ciprofloxacino é a via oral com boa ação contra a bactéria, e a resistência pode surgir durante o uso [[Nelson, 22ª ed., cap. 454, p. 2674]]. Duas semanas bem feitas sem resposta já mostraram o limite do remédio. A opção agrada ao adolescente, que quer evitar o hospital. Prolongar seria razoável se ele estivesse melhorando de forma contínua, quase no seu normal.",
+   "B": "**Tobramicina inalatória isolada.** É excelente para manter a infecção crônica sob controle e para erradicar a primeira infecção. Na piora aguda, o Nelson considera limitada a evidência a favor do uso inalatório [[Nelson, 22ª ed., cap. 454, p. 2674]]. Com brônquios cheios de muco, o remédio também chega mal às áreas doentes. Volta a ser útil depois da alta, como manutenção.",
+   "C": "**Ceftriaxona isolada.** Acerta a via e o lugar, e erra o alvo. A ceftriaxona não está entre as opções do capítulo para Pseudomonas [[Nelson, 22ª ed., cap. 454, p. 2674]], porque não tem ação confiável contra ela. É o antibiótico venoso mais usado na enfermaria, e o hábito leva à escolha. Em pneumonia comum de criança saudável internada, ou em outra bactéria sensível, ela teria lugar."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2674 e 2675"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Pulmão estável, intestino controlado, remédios em dia. E o peso caindo. Quando os dois suspeitos habituais têm álibi, chega a vez do outro lado do pâncreas.\n\n### O pâncreas tem dois trabalhos\n\nA parte que fabrica enzimas falha cedo. A parte que fabrica insulina resiste por mais tempo, mas a fibrose vai cercando as ilhotas. O **diabetes relacionado à fibrose cística** surge em geral depois dos 10 anos e atinge cerca de 20% dos adolescentes [[Nelson, 22ª ed., cap. 454, p. 2669]].\n\nNão é o tipo 1, porque não há ataque imune como causa principal. Não é o tipo 2. Há insulina de menos e também resistência a ela, sobretudo durante infecções [[cap. 454, p. 2677]].\n\n### Por que o jejum engana\n\nO defeito começa na resposta à refeição. Em jejum, a pouca insulina que resta dá conta. Depois do almoço, não dá. Por isso o Nelson descreve primeiro a glicose alta ==após as refeições==; a glicemia de jejum e a hemoglobina glicada só se alteram mais tarde [[cap. 454, p. 2667]].\n\n| Exame | O que enxerga nesta doença |\n|---|---|\n| Glicemia de jejum | Fase tardia |\n| Hemoglobina glicada | Fase tardia; pouco sensível |\n| Teste oral de tolerância, 2 horas | A fase inicial |\n\nO Nelson recomenda esse teste ==todo ano a partir dos 10 anos==, mesmo sem sintomas [[cap. 454, p. 2669 e 2677]].\n\n### Por que não basta \"ficar de olho\"\n\nA insulina é um hormônio de construção. Sem ela, perde-se músculo e peso. A glicose alta também favorece a chegada de Pseudomonas e de Burkholderia cepacia às vias aéreas [[cap. 454, p. 2677]]. A perda de peso pode vir antes da piora do pulmão.\n\n### Se o teste confirmar\n\n- **Insulina** é o tratamento. O Nelson a descreve como a única terapia que comprovou melhora nutricional e metabólica nessa situação.\n- **A dieta continua rica em calorias, gordura e sal**, sem restringir carboidrato. Conta-se o carboidrato para ajustar a dose [[cap. 454, p. 2677]].\n\nEsse segundo ponto contraria o que a família ouve sobre diabetes. Cortar comida aqui agrava a doença.\n\nA cetoacidose é rara, porque a falta de insulina é parcial. As complicações dos olhos e dos rins existem e pedem controle a longo prazo.\n\n> **Na prova:** adolescente com fibrose cística que emagrece sem piora pulmonar: pense em diabetes e peça o teste oral de tolerância.\n\n### Por que esta questão foi criada\n\nO TEP de 1998, na questão 38, fez a associação entre perda de peso e diabetes no adolescente com a doença. Esta questão avança para o exame e coloca no caminho os dois resultados normais que costumam encerrar a investigação antes da hora.",
+  "correta": "**B: Teste oral de tolerância à glicose de 2 horas.** A perda de peso com pulmão e intestino estáveis, em adolescente, sugere diabetes relacionado à fibrose cística. O teste oral de tolerância é o exame que detecta a fase inicial, em que só a glicose após a refeição está alta. O Nelson o recomenda anualmente depois dos 10 anos e afirma que glicemias avulsas e hemoglobina glicada não têm sensibilidade suficiente [[Nelson, 22ª ed., cap. 454, p. 2669]].",
+  "incorretas": {
+   "A": "**Glicada normal afasta diabetes.** Funciona razoavelmente no tipo 2 e falha aqui. A hemoglobina glicada se altera tarde nessa forma de diabetes [[Nelson, 22ª ed., cap. 454, p. 2667]]. Ela ficaria sem explicação para os 3 kg e sem tratamento por mais meses. A opção é atraente porque a glicada é cômoda e muito usada. Se viesse alta, ajudaria; normal, não encerra a busca.",
+   "C": "**Anticorpos contra as células beta.** Investigam diabetes tipo 1, doença autoimune. O mecanismo aqui é outro, com dano por fibrose e resistência à insulina [[Nelson, 22ª ed., cap. 454, p. 2677]]. Além disso, o exame responde \"que tipo?\", e a pergunta de agora é \"existe?\". Seria útil em criança com sede, urina em excesso, perda de peso rápida e glicose já elevada.",
+   "D": "**Cetonas no sangue.** Procuram uma complicação que raramente ocorre nessa forma, porque a falta de insulina não é completa [[Nelson, 22ª ed., cap. 454, p. 2667]]. Um valor normal não diria nada sobre a glicose depois das refeições. O exame é essencial em adolescente com diabetes conhecido, vômitos, dor abdominal e respiração profunda. A perda lenta de peso, sem mal-estar, pede outro caminho."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2667, 2669 e 2677"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "alerta": "Idade mínima, registro e acesso aos moduladores pelo SUS mudam com frequência. O Tratado 2025 e o Nelson 2025 foram a base; confira a norma vigente antes de prescrever.",
+  "conceito": "Durante décadas, o tratamento cuidou das consequências: muco, infecção, desnutrição. Os **moduladores** são os primeiros remédios que mexem na proteína defeituosa. Para escolher, basta saber em que ponto da fabricação o canal falhou.\n\n### Uma fábrica com defeitos diferentes\n\n- **Classe I:** a proteína nem é fabricada.\n- **Classe II, como a F508del:** é fabricada torta, retida no caminho e destruída antes de chegar à superfície da célula.\n- **Classe III, como a G551D:** chega à superfície, mas o portão não abre.\n\nAs classes estão descritas no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889 e 890]].\n\n### Duas ferramentas\n\n| Tipo | O que faz | Nomes |\n|---|---|---|\n| Corretor | Ajuda a proteína a se dobrar e a chegar à superfície | Lumacaftor, tezacaftor, elexacaftor |\n| Potenciador | Mantém o portão aberto | Ivacaftor |\n\n==Na F508del é preciso primeiro levar o canal até a porta e depois abri-la.== Por isso a associação junta corretores e potenciador.\n\n### Quem pode usar o quê\n\nO Tratado resume [[cap. 1, p. 901]]:\n\n- **Ivacaftor sozinho:** variantes de portão (classe III) e com função residual.\n- **Lumacaftor com ivacaftor:** duas cópias de F508del.\n- **Tezacaftor com ivacaftor:** duas cópias, ou uma com outra variante de função residual.\n- **Elexacaftor, tezacaftor e ivacaftor:** uma ou duas cópias de F508del.\n\nEste adolescente tem uma F508del e, na outra cópia, uma variante que não produz nada. Não há função residual para aproveitar. ==Nos livros consultados, só a tripla associação está indicada para uma única cópia de F508del nessa situação.==\n\n### O tamanho do efeito\n\nEm pessoas com uma cópia, a tripla terapia aumentou o VEF1 em cerca de 14 pontos percentuais em 24 semanas e reduziu o cloreto do suor em cerca de 42 mmol/L [[Nelson, 22ª ed., cap. 454, p. 2673]]. O Nelson calcula que perto de 90% dos pacientes podem ser candidatos.\n\n### O que ainda não tem solução\n\nQuem tem duas variantes de classe I não produz proteína para corrigir. O Nelson estima em pelo menos 10% os pacientes sem resposta aos moduladores atuais. O tratamento de base continua indispensável para eles, e para os que usam modulador a equipe decide o que pode ser simplificado.\n\n### Antes de prescrever\n\nO remédio exige avaliação no centro de referência. Idade mínima, apresentação e acesso pelo sistema público mudam com frequência, e devem ser conferidos na norma vigente.\n\n> **Na prova:** uma cópia de F508del já basta para a tripla associação.\n\n### Por que esta questão foi criada\n\nO TEP de 2011, na questão 1, chegou até a falha no transporte de cloro. O tratamento dirigido a essa falha é recente, e saber o genótipo deixou de ser curiosidade. O caso usa uma cópia só, porque é nesse ponto que a informação antiga e a atual se separam.",
+  "correta": "**A: Elexacaftor, tezacaftor e ivacaftor, em associação.** O Tratado indica a tripla associação para homozigotos e heterozigotos de F508del [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 901]], e o Nelson a descreve para pacientes com pelo menos uma cópia [[Nelson, 22ª ed., cap. 454, p. 2672]]. Elexacaftor e tezacaftor levam a proteína à superfície, e o ivacaftor mantém o canal aberto. A variante de classe I da outra cópia não contribui, mas também não impede o uso.",
+  "incorretas": {
+   "B": "**Ivacaftor isolado.** Abre o canal que já está na superfície. Na F508del, quase nenhum chega lá, e na classe I ele nem existe. O remédio ficaria sem alvo. Foi o primeiro modulador e transformou a vida de quem tem variantes de classe III, como a G551D [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 901]]. Essa fama explica a escolha. Com uma variante de portão na segunda cópia, faria sentido.",
+   "C": "**Lumacaftor com ivacaftor.** A lógica de juntar corretor e potenciador é a mesma, porém o efeito é menor. Está indicada para quem tem duas cópias de F508del, e não mostrou efeito significativo na função pulmonar de quem tem uma só [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 901]]. A opção pega quem lembra que \"a F508del usa associação\" e não confere o número de cópias.",
+   "D": "**Só com duas cópias de F508del.** Foi verdade para a primeira associação e deixou de ser com a tripla terapia. Fechar essa porta negaria o tratamento a muitos pacientes. O Nelson traz que cerca de 87% dos registrados nos Estados Unidos têm pelo menos uma cópia, enquanto perto de 50% têm duas [[Nelson, 22ª ed., cap. 454, p. 2663]]. A frase caberia a quem tem duas variantes de classe I, sem nenhuma F508del."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "889 e 890 e 901 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2663, 2672 e 2673"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "O antibiótico era bom, a dose estava certa, e nada mudou. Antes de acrescentar mais um, vale perguntar se o que inflama este pulmão é mesmo uma bactéria.\n\n### Um fungo que irrita sem invadir\n\nO Aspergillus está no ar que todos respiramos. O muco espesso prende os esporos, que ficam nos brônquios sem invadir o tecido. Em algumas pessoas, o sistema imune reage de forma exagerada a essa presença. É a **aspergilose broncopulmonar alérgica**, vista principalmente em quem tem asma ou fibrose cística [[Nelson, 22ª ed., cap. 283, p. 1929]]. No Nelson, ocorre em 5% a 10% dos pacientes com fibrose cística [[Nelson, 22ª ed., cap. 454, p. 2675]].\n\n==O inimigo principal é a reação alérgica, e não a quantidade de fungo.== Essa frase explica o tratamento.\n\n### As pistas do caso\n\n| Achado | Significado |\n|---|---|\n| Queda do VEF1 sem resposta a antibiótico | A apresentação mais comum |\n| Chiado novo | Brônquios contraídos pela alergia |\n| Rolhas acastanhadas | Muco com fungo e células |\n| Infiltrado novo | Inflamação e muco preso |\n| IgE total acima de 1.000 | Costuma ser o primeiro indício |\n| IgE específica para o fungo | Mostra a sensibilização |\n\nA lista combina os achados descritos nos capítulos de fibrose cística [[cap. 454, p. 2675]] e de aspergilose [[Nelson, 22ª ed., cap. 283, p. 1929]].\n\n### O tratamento\n\n**Corticoide oral** controla a inflamação e é a primeira linha. O antifúngico, como o itraconazol, reduz a quantidade de fungo. O Nelson não é uniforme sobre a hora dele: o capítulo de fibrose cística o reserva para recaída após o corticoide, e o de aspergilose o descreve como acréscimo ao tratamento. Nos casos refratários, há relato de benefício com omalizumabe, um anticorpo contra a IgE [[Nelson, 22ª ed., cap. 454, p. 2675]].\n\nA IgE total acompanha a atividade da doença e ajuda a definir a duração [[Nelson, 22ª ed., cap. 283, p. 1929]].\n\n### Cuidados com o corticoide nesta doença\n\nA glicose pode subir, e este paciente já tem risco de diabetes. O osso também sofre. Use pelo tempo necessário, com controle da glicemia e do peso, e com a equipe do centro.\n\n### Colonizado não é doente\n\n==Encontrar o fungo no escarro é frequente e, isolado, não autoriza o tratamento.== O diagnóstico junta piora clínica, IgE alta e sensibilização.\n\n> **Na prova:** fibrose cística que piora apesar do antibiótico, com chiado e IgE muito alta: aspergilose alérgica, corticoide oral.\n\n### Por que esta questão foi criada\n\nEm 2006, na questão 49, a aspergilose broncopulmonar apareceu entre as opções erradas, quando a resposta era fibrose cística. As duas podem estar na mesma pessoa. Esta questão mostra quando o distrator daquele ano passa a ser o diagnóstico, e por que o tratamento muda.",
+  "correta": "**C: Corticoide por via oral.** O conjunto de piora sem resposta a antibiótico, chiado, infiltrado novo, rolhas acastanhadas, IgE acima de 1.000 e IgE específica define a suspeita de aspergilose broncopulmonar alérgica. O Nelson dirige o tratamento ao controle da reação inflamatória com corticoide oral [[Nelson, 22ª ed., cap. 454, p. 2675]]. O antifúngico pode ser associado, conforme a evolução e o parecer do centro de referência.",
+  "incorretas": {
+   "A": "**Três antibióticos venosos.** Insiste na hipótese que o tratamento já testou. O Nelson orienta que, sem melhora, se procurem outras explicações, e cita esta doença entre elas [[Nelson, 22ª ed., cap. 454, p. 2675]]. A IgE muito alta não pertence à infecção bacteriana. A opção atrai porque a maioria das pioras nesses pacientes é mesmo infecciosa. Sem chiado e com IgE normal, rever as culturas e o esquema seria razoável.",
+   "B": "**Retirada cirúrgica.** Trata um infiltrado como se fosse uma lesão localizada. O processo é difuso, muda de lugar e responde a remédio. Operar custaria pulmão a quem tem pouco para perder. A cirurgia é discutida no aspergiloma, bola de fungo dentro de uma cavidade, quando há complicação como hemoptise [[Nelson, 22ª ed., cap. 283, p. 1929]]. São duas doenças do mesmo fungo, com tratamentos opostos.",
+   "D": "**Imunoglobulina venosa.** Repõe anticorpos em quem não os produz. Este adolescente tem o problema contrário, com excesso de IgE. A confusão nasce da palavra \"imunoglobulina\", presente no exame e no remédio. Infecções repetidas com IgG baixa seriam a indicação. Aqui ela não reduziria a reação ao fungo."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 283 (Aspergillus)",
+    "pagina": "1929"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2675"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "alerta": "A dose de opioide deve ser calculada e ajustada pela equipe assistente. A questão cobra o princípio, e não traz esquema de prescrição.",
+  "conceito": "A saturação está em 94%, e o rapaz diz que não consegue respirar. Os dois dados são verdadeiros. O monitor mede oxigênio; a falta de ar é uma sensação, e só ele pode medi-la.\n\n### Dispneia é um sintoma, como a dor\n\nEla nasce no cérebro, da diferença entre o esforço que o corpo faz e o ar que entra. Pulmões rígidos e cheios de muco mantêm essa diferença mesmo com oxigênio normal. ==Trate o que o paciente sente, e não apenas o número da saturação.==\n\n### O que a morfina faz\n\nO Nelson explica que os opioides agem no tronco cerebral e diminuem a sensação de desconforto respiratório. ==O alívio não vem de sedar a criança.== A dose necessária é baixa, em torno de 25% da usada para dor [[Nelson, 22ª ed., cap. 8, p. 70]].\n\nComeça-se com pouco, reavalia-se em pouco tempo e ajusta-se. Esse cuidado é o que separa aliviar de deprimir a respiração. O laxante entra junto com o opioide programado, porque a constipação é esperada, e nesta doença o intestino já tende a obstruir.\n\n### Paliar não é desistir\n\nCuidado paliativo soma. O antibiótico trata a infecção que piorou a falta de ar. A ventilação não invasiva descansa os músculos e pode melhorar a qualidade de vida [[Nelson, 22ª ed., cap. 454, p. 2676]]. A fisioterapia tira o muco. Todos aliviam, e todos podem continuar enquanto fizerem sentido para ele.\n\n| Medida | O que alivia |\n|---|---|\n| Opioide em dose baixa | A sensação de falta de ar |\n| Ventilação não invasiva | O cansaço dos músculos |\n| Antibiótico e fisioterapia | A causa da piora |\n| Ar fresco no rosto, posição, técnicas de relaxamento | O desconforto e a ansiedade |\n\nA última linha também está no Nelson [[Nelson, 22ª ed., cap. 8, p. 70]]. São medidas simples, e a família pode participar.\n\n### A conversa com os pais\n\nO medo deles é comum e merece resposta direta: \"A dose é pequena, vamos acompanhar de perto, e o objetivo é que ele respire com menos sofrimento\". Pergunte o que já ouviram sobre morfina. Muitas vezes alguém da família a recebeu nos últimos dias de vida, e a lembrança ligou o remédio à morte.\n\nConverse também com o rapaz. Aos 16 anos, ele pode dizer o que mais o incomoda e o que deseja para os próximos dias.\n\n### E a ansiedade?\n\nFalta de ar gera medo, e o medo piora a falta de ar. Presença, explicação e ambiente calmo vêm primeiro. Um ansiolítico pode ser somado se a angústia continuar depois do alívio da dispneia, com vigilância.\n\n> **Na prova:** dispneia refratária em cuidado paliativo se trata com opioide em dose baixa, sem retirar o que ajuda.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, na questão 9, uniu antibiótico, ventilação não invasiva, fisioterapia e morfina em um adolescente com doença avançada. Aqui as três primeiras medidas já estão em curso, e a dúvida é a morfina. O medo da família foi incluído porque é ele, e não a farmacologia, que costuma atrasar o alívio.",
+  "correta": "**D: Iniciar morfina em dose baixa, ajustada ao alívio, e manter o restante do tratamento.** Ele mantém dispneia intensa apesar do tratamento da causa e da ventilação. O opioide reduz a sensação de falta de ar, com dose bem menor do que a da dor [[Nelson, 22ª ed., cap. 8, p. 70]]. O Nelson cita o uso criterioso de opioides na fase final da fibrose cística [[Nelson, 22ª ed., cap. 454, p. 2676]]. Manter antibiótico, fisioterapia e ventilação respeita o objetivo de aliviar e tratar o que ainda pode ser tratado.",
+  "incorretas": {
+   "A": "**Oxigênio até 100%.** Persegue o monitor. Com saturação de 94%, mais oxigênio pouco acrescenta. O Nelson informa que ele não é melhor do que ar ambiente soprado no rosto para reduzir a sensação de falta de ar [[Nelson, 22ª ed., cap. 8, p. 70]]. Em doença avançada com retenção de gás carbônico, o excesso também pede cautela [[Nelson, 22ª ed., cap. 454, p. 2676]]. Se a saturação estivesse em 82%, o oxigênio seria prioridade.",
+   "B": "**Evitar opioide.** Repete o medo dos pais com vocabulário médico. A depressão respiratória existe com doses altas ou aumento rápido, e se previne com dose baixa e reavaliação. Observar deixa o rapaz sofrendo, sem ganho. A opção já convenceu muitos profissionais, e por isso o sintoma continua pouco tratado. Sonolência importante e respiração muito lenta seriam motivos para rever a dose.",
+   "C": "**Suspender o tratamento antes da morfina.** Supõe que é preciso escolher entre tratar e aliviar. Não é. Retirar a ventilação de repente pioraria a falta de ar. Interromper uma medida pode ser correto quando ela não traz benefício ou o paciente não a deseja, depois de conversa com ele e a família. Isso não é condição para receber alívio."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 8 (Pediatric Palliative Care)",
+    "pagina": "70"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2676"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
