@@ -25,7 +25,7 @@ function identificador(x: unknown): string {
 function normalizar(id: string) {
   return /^[a-z0-9]+$/i.test(id) ? id.toLowerCase() : id
 }
-async function autentico(req: Request, id: string, segredo: string) {
+export async function autentico(req: Request, id: string, segredo: string) {
   const requestId = identificador(req.headers.get("x-request-id"))
   const campos = (req.headers.get("x-signature") || "").split(",").map(x => x.trim())
   const ts = campos.filter(c => c.startsWith("ts="))

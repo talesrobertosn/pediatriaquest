@@ -1,3 +1,4 @@
+import "./gestos.css";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Quem } from "./Personagem";
 

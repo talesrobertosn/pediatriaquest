@@ -23,7 +23,7 @@ it("entrega cartas pessoais equivalentes em HTML e texto para cada plano e event
       for (const parte of [carta.html, carta.texto]) {
         expect(parte).toContain("Oi, Érica!");
         expect(parte).toContain("plano " + plano);
-        expect(parte).toContain("Tales, do Ped Questões");
+        expect(parte).toContain("Equipe Ped Questoes");
         expect(parte).not.toMatch(/R\$|Oliveira|Orto|undefined|null/);
         expect(parte.includes("29 de fevereiro de 2028")).toBe("fimEm" in evento);
         expect(parte.match(/https:\/\/pedquestoes\.com\.br\/#\/cronograma/g) ?? []).toHaveLength("meio" in evento ? 1 : 0);

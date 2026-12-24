@@ -166,6 +166,12 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 [data-pausa="true"] .navegacao-mobile [aria-current="page"]::before { animation: none; }
 
 /* Acesso à conta no topo e no portal. */
+/* Convite dos planos, no lugar em que o Orto o põe: ao lado da conta, também no celular. */
+.cabecalho__planos { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.9rem; border-radius: 999px; background: #FFD24D; color: #3B2A3A;
+  font: 700 0.86rem var(--fonte-texto); text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px #3b2a3a26; position: relative; transition: background-color 0.2s; }
+.cabecalho__planos::after { content: ""; position: absolute; inset: -4px 0; }
+.cabecalho__planos:hover, .cabecalho__planos[aria-current=page] { background: #FFE08A; }
+.cabecalho__planos:focus-visible { outline: 2px solid var(--nav-verde); outline-offset: 2px; }
 .ped-link-conta {
   display:inline-flex; flex:none; justify-content:center; align-items:center; gap:.4rem;
   min-height:44px; min-width:44px; padding-inline:.7rem; border-radius:12px;
@@ -224,3 +230,21 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   -webkit-mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%;
   mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%; }
 .navegacao-mobile__menu .navegacao-mobile__arte { width:18px; height:18px; }
+
+/* Lugar para o botão Planos: as calculadoras, ainda em teste, saem antes; depois os nomes encurtam e o disco do Menu some. */
+@media(max-width:83rem){ .cabecalho__nav-principal .nav-link[href="#/calculadoras"]{display:none} }
+@media(max-width:63rem){
+  .cabecalho__nav-principal .nav-link__longo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .cabecalho__nav-principal .nav-link__curto{display:inline}
+}
+@media(min-width:40.0625rem) and (max-width:53rem){
+  .cabecalho .ped-link-conta{padding:0;width:44px;justify-content:center}
+  .cabecalho .ped-link-conta span{display:none}
+  .cabecalho__planos{padding-inline:.7rem}
+}
+@media(min-width:40.0625rem) and (max-width:50rem){
+  .cabecalho__nav-principal .nav-link--menu__disco{display:none}
+  .cabecalho__nav-principal .nav-link--menu{padding-inline:.8rem}
+  .cabecalho__nav-principal .nav-link{font-size:.84rem}
+}
+@media(max-width:23rem){ .cabecalho__planos{padding-inline:.65rem;font-size:.8rem} }
