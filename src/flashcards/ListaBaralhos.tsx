@@ -2,7 +2,7 @@ import {BotaoCartao} from "./Editor";
 import {useMemo,useState} from "react";
 import {ChevronDown,LayoutList,Search} from "lucide-react";
 import {normal} from "../biblioteca/dados";
-import {emblemaDaArea} from "../treino/temas/areas";
+import {ehUmaDas13} from "../treino/temas/areas";
 import {EmblemaArea} from "../treino/temas/EmblemaArea";
 import {contar,montarFila,noRecorte,porArea,saldoDoDia,type Contagem} from "./fila";
 import {LIMITE_MAXIMO,mudarLimites,useEstudoSemLogin,useProgresso,type Progresso} from "./progresso";
@@ -50,7 +50,7 @@ export function ListaBaralhos({ baralhos }: { baralhos: ItemIndice[] }) {
         {areas.map(a => <details key={a.caminho} open>
           <summary>
             <ChevronDown size={17} className="fl-seta" aria-hidden="true" />
-            {emblemaDaArea(a.nome) < 13 && <EmblemaArea area={a.nome} />}
+            {ehUmaDas13(a.nome) && <EmblemaArea area={a.nome} />}
             <a href={"#/flashcards/estudar/" + a.caminho} aria-label={"Estudar " + a.nome}>{a.nome}</a>
             <Numeros {...contagem(a.baralhos)} />
           </summary>
