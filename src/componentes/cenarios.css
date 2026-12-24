@@ -4,7 +4,8 @@
 .ped-moldura{display:block;position:relative;min-width:0;overflow:hidden}
 .ped-moldura>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:inherit}
 .ped-brisa{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict}
-.ep-cena>.ped-brisa{z-index:-1}
+/* Os detalhes do vento repetem a pintura: ficam debaixo do véu escuro, senão aparecem como manchas claras. */
+.ep-cena>.ped-brisa,.calc-inicio .calc-abertura .ped-brisa{z-index:-2}
 .ped-brisa i{position:absolute;top:var(--nivel);width:4px;height:4px;border-radius:50%;background:#fff4c0;box-shadow:0 0 6px 1px #ffcd6c99;opacity:0}
 .ped-brisa[data-efeito=luz]::before{content:"";position:absolute;inset:-15%;background:linear-gradient(115deg,transparent 22%,#ffe9a625 36%,transparent 37% 39%,#ffeabb21 42%,transparent 53%)}
 .ped-brisa[data-efeito=vaga] i{background:#fff8ad;box-shadow:0 0 5px 2px #ffe483ad,0 0 14px 5px #ffc55054}
