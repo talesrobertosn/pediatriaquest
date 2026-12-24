@@ -1,3 +1,4 @@
+import {EsperaDaRota} from "../componentes/EsperaTurma";
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ArrowRight, BookOpen, Check, ClipboardList, Columns2, ListChecks, X } from "lucide-react";
 import { BotoesConta } from "../componentes/ConviteConta";
@@ -69,7 +70,7 @@ export default function Pagina({ id }: { id?: string }) {
           </button>
         </p>
       ) : (
-        <p role="status">Abrindo manual…</p>
+        <EsperaDaRota rota={["exantemas"]} />
       )}
       <p className="ex-aviso">Material de estudo. Não substitui avaliação médica.</p>
     </div>

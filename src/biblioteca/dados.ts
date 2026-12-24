@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useState} from "react";
 import {gravar,ler,abrirRodada,vigiarConta} from "../treino/historico";
-import {acervo} from "../treino/acervo";
+import {indicadores} from "../treino/acervo";
 import {cores,type Marca} from "./leitor/texto";
 
 export * from "./modelo";
@@ -41,7 +41,7 @@ export function separarQuestoes(ids:string[]){
 /** Abre uma sessão de treino com as questões do tema, no mesmo formato de rodada que o Treinar grava. */
 export async function praticar(ids:string[],titulo:string){
   const vigente=vigiarConta();
-  const existentes=new Set((await acervo()).map(q=>q.id));
+  const existentes=new Set((await indicadores()).map(q=>q.id));
   const unicos=[...new Set(ids)].filter(i=>existentes.has(i));
   return vigente()&&abrirRodada(unicos,"treino",titulo);
 }

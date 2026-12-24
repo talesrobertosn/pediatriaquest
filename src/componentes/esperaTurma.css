@@ -1,7 +1,58 @@
-.et-espera{display:flex;flex-direction:column-reverse;justify-content:center;align-items:center;min-height:clamp(240px,52vh,520px);gap:16px;padding:18px;text-align:center}
-.et-espera--curta{min-height:190px;gap:8px;padding:0}
-.et-cena{position:relative;display:grid;width:clamp(124px,23vw,170px)}
-.et-espera--curta .et-cena{width:106px}
-.et-cena::before{content:"";position:absolute;inset:auto 9% 1% 9%;height:8%;border-radius:50%;background:color-mix(in srgb,var(--ped-marca-forte) 13%,transparent)}
-.et-rotulo{font:700 clamp(1.2rem,4vw,1.45rem)/1.3 var(--fonte-titulo);color:var(--ped-texto)}
-.et-rotulo:only-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* A espera do site. A altura reservada deixa o rodapé abaixo da dobra enquanto a página não chega. */
+.et-espera{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:calc(100svh - 80px);padding:18px 18px 18vh;text-align:center}
+.et-espera--curta{min-height:210px;padding:0}
+.et-cena{position:relative;display:grid;width:clamp(150px,24vw,190px);aspect-ratio:1;margin-bottom:6px}
+.et-espera--curta .et-cena{width:112px}
+/* Com a turma já na pintura do alto da página, a espera fica só com o texto e a barra, logo abaixo dela. */
+main:has(>.passeio) .et-espera{justify-content:flex-start;padding-top:clamp(20px,5vh,44px)}
+main:has(>.passeio) .et-cena{display:none}
+.et-cena[data-todos]{width:clamp(200px,30vw,250px);margin-block:-28px -12px}
+/* Sombra no chão, como nas outras figuras apoiadas. */
+.et-cena::before{content:"";position:absolute;inset:auto 14% 10%;height:9%;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--ped-texto) 24%,transparent),transparent 70%)}
+.et-cena:has(.animado)::before{bottom:1%}
+:root[data-tema=escuro] .et-cena::before{background:radial-gradient(ellipse,#0a0714b0,transparent 70%)}
+/* Lado a lado, 8 quadros: um gesto inteiro, uma pausa curta e de novo. */
+.et-tira{position:relative;width:100%;height:100%;background:0 0/800% 100% no-repeat;animation:et-gesto 1.5s steps(8,jump-none) infinite}
+:root[data-tema=escuro] .et-tira{filter:brightness(.92) saturate(.92)}
+@keyframes et-gesto{from{background-position-x:0}to{background-position-x:100%}}
+.et-rotulo{margin:0;font:700 clamp(1.3rem,4vw,1.6rem)/1.25 var(--fonte-titulo);color:var(--ped-texto);text-wrap:balance}
+.et-espera--curta .et-rotulo{font-size:1.15rem}
+.et-frase{margin:0;max-width:38ch;font-size:15px;line-height:1.5;color:var(--ped-texto-2);text-wrap:balance}
+.et-espera[data-visivel=false] .et-rotulo{opacity:0}
+.et-barra{position:relative;overflow:hidden;width:min(168px,48vw);height:4px;margin-top:14px;border-radius:4px;background:var(--ped-marca-veu)}
+.et-barra i{position:absolute;inset:0;border-radius:inherit;background:var(--ped-marca);transform:translateX(-100%) scaleX(.4);transform-origin:0 50%;animation:et-corre 1.7s cubic-bezier(.45,.05,.4,1) infinite}
+@keyframes et-corre{to{transform:translateX(100%) scaleX(.4)}}
+:is(.et-cena,.et-frase,.et-barra){animation:et-chega .28s ease-out both}
+.et-espera[data-visivel=true] .et-rotulo{animation:et-chega .28s ease-out both}
+@keyframes et-chega{from{opacity:0;transform:translateY(6px)}}
+.et-demora{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px;animation:et-chega .28s ease-out both}
+.et-demora p{margin:0;font-size:15px;color:var(--ped-texto-2)}
+.et-demora .botao{min-height:44px}
+
+.et-esqueleto{display:flex;flex-direction:column;gap:14px;width:100%;min-height:180px;padding:4px 0}
+.et-esqueleto--pagina{max-width:860px;min-height:calc(100svh - 80px);margin-inline:auto;padding-top:18px}
+.et-esqueleto i{display:block;flex:none;height:14px;border-radius:7px;background:color-mix(in srgb,var(--ped-texto) 9%,transparent);transition:opacity .2s}
+.et-esqueleto[data-visivel=false] i{opacity:0}
+.et-esqueleto .et-titulo{width:min(320px,62%);height:30px;border-radius:10px;margin-bottom:4px}
+.et-esqueleto .et-linha{width:100%}
+.et-esqueleto .et-meia{width:56%}
+.et-esqueleto .et-item{height:64px;border-radius:14px}
+.et-esqueleto .et-figura{height:200px;border-radius:18px}
+.et-esqueleto .et-faixa{height:44px;border-radius:14px;margin-bottom:14px}
+.et-esqueleto .et-opcao{height:58px;border-radius:14px;background:none;border:1.5px solid color-mix(in srgb,var(--ped-texto) 13%,transparent)}
+.et-esqueleto .et-meia+.et-opcao{margin-top:12px}
+.et-cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.et-esqueleto .et-cartoes i{height:132px;border-radius:18px}
+.et-esqueleto .et-demora{margin:0 0 6px}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-pausa=false] .et-esqueleto[data-visivel=true]:not([data-parado]) i{animation:et-luz 1.8s ease-in-out infinite alternate}
+}
+@keyframes et-luz{to{opacity:.55}}
+/* Parada: o primeiro quadro da tira e a barra a meio caminho. */
+:root[data-pausa=true] :is(.et-tira,.et-barra i,.et-cena,.et-frase,.et-barra,.et-rotulo,.et-demora){animation:none!important}
+:root[data-pausa=true] .et-barra i{transform:scaleX(.45)}
+@media(prefers-reduced-motion:reduce){.et-barra i{transform:scaleX(.45)}}
+@media(max-width:600px){.et-espera{padding-bottom:24vh}.et-esqueleto .et-figura{height:150px}}
+
+/* As esperas da inicial moram na página dela; aqui só a altura, para o rodapé não subir e descer. */
+.ini-reserva{min-height:max(70vh,calc(100svh - 80px))}

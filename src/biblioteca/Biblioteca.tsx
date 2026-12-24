@@ -1,3 +1,4 @@
+import {Esqueleto} from "../componentes/EsperaTurma";
 import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import altaDia from "../arte/casa/biblioteca-alta-dia.webp";
@@ -49,7 +50,7 @@ export function Biblioteca({id}:{id?:string}){
   const alvo=inteiros?.find(l=>l.id===sub);
   const ficha=opcoes.get("aprofundar")==="1"?alvo?.aprofundamento??alvo:alvo;
   const {valor:aberto,tentar}=usarLivro(acesso==="conferindo"?undefined:ficha,acesso==="fechado");
-  const espera=<p role="status" className={"bb-espera"+(sub?" bb-espera--leitor":"")}>{sub?"Abrindo a leitura…":"Abrindo a biblioteca…"}</p>;
+  const espera=<Esqueleto pagina forma="leitura">Abrindo a leitura…</Esqueleto>;
   if(livros===null)return <section className="bb-erro"><h1>Não foi possível abrir a biblioteca</h1><p>Confira a conexão e tente de novo, por gentileza.</p><button type="button" className="botao principal" onClick={reabrir}>Tentar de novo</button></section>;
   if(livros===undefined)return sub?espera:<div className="bb"><SalaVazia/></div>;
   if(sub==="caderno")return <ExigeConta sobre="caderno" caminho="/resumos/caderno"><Suspense fallback={espera}><Caderno livros={livros}/></Suspense></ExigeConta>;
@@ -67,7 +68,7 @@ function Arte(){
   const {escuro}=useTurma();
   return <picture><source media="(max-width: 860px)" srcSet={escuro?altaNoite:altaDia}/><img className="bb-palco__arte" src={escuro?salaNoite:salaDia} alt="" width={1254} height={410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></picture>;
 }
-const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div><div className="bb-entrada bb-entrada--espera"><p role="status" className="bb-espera">Abrindo a biblioteca…</p></div></header>;
+const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div><div className="bb-entrada bb-entrada--espera"><Esqueleto altura={220}>Abrindo a biblioteca…</Esqueleto></div></header>;
 
 function usarSessao(nome:string,padrao:string){
   const chave="ped:livros:sessao:"+nome;

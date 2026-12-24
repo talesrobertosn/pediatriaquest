@@ -1,3 +1,4 @@
+import {Esqueleto} from "../componentes/EsperaTurma";
 import {useEffect} from "react";
 import {ChevronRight,FileText,LifeBuoy,Medal} from "lucide-react";
 import {dia,type Assinatura} from "./cobranca";
@@ -48,7 +49,7 @@ export function DadosAssinatura({compra,livre}:{compra:Compra;livre:boolean}){
   return <div className="cad-pilha">
     <section className="cad-cartao cad-assinatura">
       <h2>Dados da assinatura</h2>
-      {compra.entrando||compra.lendo?<p role="status">Consultando seu plano…</p>:!conta?
+      {compra.entrando||compra.lendo?<Esqueleto>Consultando o seu plano…</Esqueleto>:!conta?
         <a href="#/conta" className="botao principal" onClick={()=>guardarVoltar({rota:"/minha-pagina/assinatura"})}>Entrar para ver minha assinatura</a>:
         !assinatura?<p role="alert">Não foi possível confirmar seu plano. <button className="botao" onClick={()=>void conferir()}>Tentar novamente</button></p>:
         <Resumo a={assinatura} livre={livre}/>}

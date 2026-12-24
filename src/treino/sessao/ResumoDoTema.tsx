@@ -1,3 +1,4 @@
+import {Esqueleto} from "../../componentes/EsperaTurma";
 import {useEffect,useMemo,useRef,useState,type CSSProperties,type MouseEvent} from "react";
 import {BookOpen} from "lucide-react";
 import {useIndice} from "../../flashcards/baralhos";
@@ -58,7 +59,7 @@ export function ResumoDoTema({q}:{q:Questao}){
     return ()=>olho.disconnect();
   },[no]);
   useEffect(()=>{abrir(false);return ()=>clearTimeout(relogio.current)},[q.id]);
-  if(livros===undefined)return <section className="ped-resumo" role="status" aria-busy="true">Abrindo o resumo…</section>;
+  if(livros===undefined)return <section className="ped-resumo" aria-busy="true"><Esqueleto parado>Abrindo o resumo…</Esqueleto></section>;
   if(livros===null)return <section className="ped-resumo" role="alert">Não foi possível abrir o resumo. <button className="ped-principal" onClick={reabrir}>Tentar de novo</button></section>;
   if(!ficha)return <Continuar q={q}/>;
   const destino=(livros.includes(ficha)?urlResumo:urlLongo)(ficha.id,alvo?.bloco);

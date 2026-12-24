@@ -1,9 +1,10 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import {CheckCircle2,Circle,CircleX,ChevronRight,X} from "lucide-react";
 import {tabularDialogo} from "../../componentes/usarFocoModal";
+import {Esqueleto} from "../../componentes/EsperaTurma";
 import {PortaoConta} from "../../componentes/ConviteConta";
 import {SaldoCota,usarCota} from "../../componentes/Cota";
-import {acervo} from "../../treino/acervo";
+import {comTexto,indicadores} from "../../treino/acervo";
 import {usarComentario} from "../../treino/comentarios";
 import {acrescentar,chaveDados,gravar,lerDados,vigiarConta} from "../../treino/historico";
 import {acessoCompleto} from "../../treino/cota";
@@ -21,16 +22,29 @@ export function usarQuestoes(){
   const [falha,avisar]=useState(false);
   const [pedido,repetir]=useState(0);
   const [fila,abrir]=useState<string[]>([]);
+  const [textos,guardar]=useState(new Map<string,Questao>());
+  const [semTexto,faltar]=useState(false);
   const [dados,atualizar]=useState(lerDados);
   const acesso=usarAcesso("responder");
   useEffect(()=>{
     let vivo=true;
     avisar(false);
-    acervo().then(lista=>{
+    // As ligações do resumo usam o índice leve. O texto desce quando a pessoa abre a questão.
+    indicadores().then(lista=>{
       if(vivo)definir(new Map(lista.map(q=>[q.id,q])));
     }).catch(()=>{if(vivo)avisar(true)});
     return ()=>{vivo=false};
   },[pedido]);
+  useEffect(()=>{
+    faltar(false);
+    if(!fila.length)return;
+    let vivo=true;
+    comTexto(fila).then(lista=>{
+      const pedidas=new Set(fila);
+      if(vivo)guardar(new Map(lista.filter(q=>pedidas.has(q.id)).map(q=>[q.id,q])));
+    }).catch(()=>{if(vivo)faltar(true)});
+    return ()=>{vivo=false};
+  },[fila,pedido]);
   useEffect(()=>{
     const ler=()=>atualizar(lerDados());
     window.addEventListener("storage",ler);
@@ -38,7 +52,7 @@ export function usarQuestoes(){
     return ()=>{window.removeEventListener("storage",ler);window.removeEventListener("ped:alteracao",ler)};
   },[]);
   const respostas=useMemo(()=>new Map((acesso==="livre"?dados.historico:[]).map(t=>[t.id,t])),[dados,acesso]);
-  return {banco,respostas,fila,abrir,falha,tentar:()=>repetir(n=>n+1)};
+  return {banco,textos,semTexto,respostas,fila,abrir,falha,tentar:()=>repetir(n=>n+1)};
 }
 
 type Estudo=ReturnType<typeof usarQuestoes>;
@@ -65,7 +79,7 @@ export function Lista({ids,estudo}:{ids:string[];estudo:Estudo}){
 }
 
 export function PainelQuestoes({estudo}:{estudo:Estudo}){
-  const {fila,banco,abrir,respostas}=estudo;
+  const {fila,banco,textos,semTexto,abrir,respostas}=estudo;
   const caixa=useRef<HTMLDialogElement>(null);
   const fechar=()=>abrir([]);
   useLayoutEffect(()=>{
@@ -81,15 +95,17 @@ export function PainelQuestoes({estudo}:{estudo:Estudo}){
     };
   },[]);
   const [pos,mudar]=useState(0);
-  const atual=banco.get(fila[pos])!;
+  const atual=banco.get(fila[pos])!, pronta=textos.get(fila[pos]);
   useLayoutEffect(()=>{caixa.current!.scrollTop=0;caixa.current!.querySelector("button")?.focus({preventScroll:true})},[pos]);
   return <dialog className="lr-prova ped-sessao" ref={caixa} aria-labelledby="lr-prova-titulo"
     onCancel={fechar} onKeyDown={e=>{if(e.target instanceof Element&&e.target.closest("dialog")===e.currentTarget)tabularDialogo(e)}}
     onClick={e=>{if(e.target===e.currentTarget)fechar()}}>
     <header><h2 id="lr-prova-titulo">{nome(atual)}{fila.length>1&&<small>{pos+1} de {fila.length}</small>}</h2>
       <button type="button" aria-label="Fechar questão" onClick={fechar}><X/></button></header>
-    <Item key={atual.id} q={atual} anterior={respostas.get(atual.id)}
-      avancar={pos+1<fila.length?()=>mudar(pos+1):undefined} fechar={fechar}/>
+    {pronta?<Item key={atual.id} q={pronta} anterior={respostas.get(atual.id)}
+      avancar={pos+1<fila.length?()=>mudar(pos+1):undefined} fechar={fechar}/>:
+      semTexto?<p role="alert">Não foi possível abrir a questão. <button type="button" onClick={estudo.tentar}>Tentar de novo</button></p>:
+      <Esqueleto forma="sessao" altura={420} tentar={estudo.tentar}>Abrindo a questão…</Esqueleto>}
   </dialog>;
 }
 

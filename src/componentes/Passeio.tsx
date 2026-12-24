@@ -1,3 +1,4 @@
+import { usePoseDaTurma } from "./PoseDaTurma";
 import { Ambiente } from "./Animado";
 import { Vinheta } from "./Vinheta";
 import { useEffect, useRef, useState } from "react";
@@ -32,7 +33,15 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
   const [esquerda, virar] = useState(false);
   const [visivel, mostrar] = useState(false);
   const favorito = guia === quem;
+  // Os quadros da caminhada só descem perto da primeira volta: não disputam a rede com a página.
+  const [calcada, calcar] = useState(false);
+  useEffect(() => {
+    if (!visivel || pausa || calcada) return;
+    const id = window.setTimeout(() => calcar(true), rodape ? 0 : 2500);
+    return () => clearTimeout(id);
+  }, [visivel, pausa, calcada, rodape]);
   const resposta = useGesto(ref);
+  const figura = usePoseDaTurma(ref, pausa);
   const falando = useFalando(ref);
   const soGesto = rodape && (rota === "inicio" || rota === "conta");
   useEffect(() => {
@@ -76,7 +85,7 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
       ultimaChamada.current = destino;
       partir(destino.x);
     }
-    else timer = window.setTimeout(() => partir(), gesto ? 3200 : rodape ? 220 : 6100 + faixa * 2200);
+    else timer = window.setTimeout(() => partir(), gesto ? 3200 : rodape ? 900 : 6100 + faixa * 2200);
     return () => {
       clearTimeout(timer);
       if (viagem) {
@@ -97,10 +106,10 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     aria-label={"Falar com " + nomes[quem]} aria-pressed={soGesto ? undefined : favorito}
     title={"Falar com " + nomes[quem]}
     onClick={e => { if (!soGesto) acompanhar(quem); if (!pausa) reagir(g => g + 1); void tocarNaTurma(quem, e.currentTarget); }}>
-    <span className="passada" />
+    {(calcada || andando) && <span className="passada" />}
     <span className="pouso">
-      {!rodape && rota!=="conquistas" ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :
-      <Personagem quem={quem} movimento={rota==="conquistas"?"festa":acao} tamanho={148} quieto={!visivel || andando} />}
+      {figura ?? (!rodape && rota!=="conquistas" ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :
+      <Personagem quem={quem} movimento={rota==="conquistas"?"festa":acao} tamanho={148} quieto={!visivel || andando} />)}
     </span>
   </button>;
 }

@@ -88,36 +88,44 @@ test("o índice de temas tem versão própria e só força nova leitura em caso 
     ["force-cache","reload"].map(cache=>["/provas/indicadores.json?v=12345678901234567890",cache]));
 });
 
-test("somente sessões inteiras do TEP ou simulados usam o banco menor",async()=>{
-  const {soTep}=await import("./acervo");
-  expect(soTep(["tep-2019:10","discursiva-2019:1","ped-simulado-asma:2"])).toBe(true);
-  expect(soTep(["tep-2019:10","ufsc-2015:75"])).toBe(false);
-  expect(soTep([])).toBe(false);
+const indiceDe=(...ids:string[])=>({provas:ids.map(id=>({id,texto:"v-"+id})),temas:{},
+  classes:[["Pneumologia","Asma","Crise"]],itens:ids.map(()=>[{numero:1,classe:0,temEnunciado:true},{numero:2}])});
+const caderno=[{numero:1,enunciado:"Texto",alternativas:["a","b"]},{numero:2}];
+
+test("a classificação repetida vai uma vez no índice e volta igual em cada questão",async()=>{
+  rede.mockResolvedValueOnce(Response.json(indiceDe("tep-2019")));
+  const {indicadores}=await import("./acervo");
+  const [a,b]=await indicadores();
+  expect(a).toMatchObject({id:"tep-2019:1",area:"Pneumologia",tema:"Asma",subtema:"Crise",temEnunciado:true});
+  expect(a).not.toHaveProperty("classe");
+  expect(b).toMatchObject({area:"Pediatria",tema:"Sem classificação"});
 });
 
-test("o banco leve não substitui o completo e reutiliza o completo se já disponível",async()=>{
-  vi.stubGlobal("__VERSAO_TEP__","abc");
-  rede.mockResolvedValueOnce(Response.json(banco)).mockResolvedValueOnce(Response.json(banco));
-  const {acervoTep,acervo}=await import("./acervo");
-  await Promise.all([acervoTep(),acervoTep()]);
-  await acervo();
-  await acervoTep();
-  expect(rede.mock.calls.map(c=>c[0])).toEqual(["/treino-tep-abc.json","/treino.json?v=abc123"]);
+test("a sessão baixa só os cadernos das próprias questões, uma vez, e conserva a ordem do acervo",async()=>{
+  rede.mockResolvedValueOnce(Response.json(indiceDe("tep-2018","tep-2019"))).mockResolvedValueOnce(Response.json(caderno));
+  const {comTexto}=await import("./acervo");
+  const lista=await comTexto(["tep-2019:2","tep-2019:1"]);
+  await comTexto(["tep-2019:1"]);
+  expect(lista.map(q=>q.id)).toEqual(["tep-2018:1","tep-2018:2","tep-2019:1","tep-2019:2"]);
+  expect(lista[2]).toMatchObject({enunciado:"Texto",alternativas:["a","b"],tema:"Asma"});
+  expect(lista[0].enunciado).toBeUndefined();
+  expect(rede.mock.calls.map(c=>c[0])).toEqual(["/provas/indicadores.json","/provas/textos/tep-2019.json?v=v-tep-2019"]);
 });
 
-test("sem rede abre diretamente o arquivo do pacote offline",async()=>{
-  vi.stubGlobal("__VERSAO_TEP__","abc");
-  vi.stubGlobal("navigator",{onLine:false});
+test("com o acervo completo já aberto, nenhum caderno é pedido",async()=>{
   rede.mockResolvedValueOnce(Response.json(banco));
-  const {acervoTep}=await import("./acervo");
-  await acervoTep();
-  expect(rede.mock.calls.map(c=>c[0])).toEqual(["/treino.json?v=abc123"]);
+  const {comTexto,acervo}=await import("./acervo");
+  await acervo();
+  expect((await comTexto(["tep-2019:1"]))[0].id).toBe("tep-2019:1");
+  expect(rede).toHaveBeenCalledTimes(1);
 });
 
-test("sem arquivo leve volta ao pacote completo",async()=>{
-  vi.stubGlobal("__VERSAO_TEP__","abc");
-  rede.mockResolvedValueOnce(new Response(null,{status:404})).mockResolvedValueOnce(Response.json(banco));
-  const {acervoTep}=await import("./acervo");
-  expect((await acervoTep())[0].id).toBe("tep-2019:1");
-  expect(rede.mock.calls[1][0]).toContain("treino.json");
+test("sem o caderno, ou com um caderno de outra versão, vale o acervo completo",async()=>{
+  for(const falha of [()=>new Response(null,{status:404}),()=>Response.json([{numero:1}])]){
+    vi.resetModules();
+    rede.mockReset().mockImplementation(async url=>String(url).includes("indicadores")?Response.json(indiceDe("tep-2019")):
+      String(url).includes("textos")?falha():Response.json({...banco,itens:[[{numero:1,enunciado:"Completo"}]]}));
+    const {comTexto}=await import("./acervo");
+    expect((await comTexto(["tep-2019:1"]))[0].enunciado).toBe("Completo");
+  }
 });

@@ -1,3 +1,4 @@
+import {EsperaDaRota} from "../componentes/EsperaTurma";
 import {AgendaCartoes} from "./AgendaCartoes";
 import {incluirPessoais,usePessoais} from "./pessoais";
 import {ListaBaralhos} from "./ListaBaralhos";
@@ -26,7 +27,7 @@ export default function Flashcards({ rota }: { rota: string[] }) {
   if(pagina==="meus")return comConta(pessoais
     ? <Navegador key={chaveDados+"/meus"} meus baralhos={incluirPessoais([],pessoais)}/>
     : <p role="alert">Não foi possível ler seus cartões neste navegador.</p>);
-  if (publicados === undefined) return <p role="status">Abrindo os baralhos…</p>;
+  if (publicados === undefined) return <EsperaDaRota rota={rota}/>;
   if (publicados === null && !pessoais?.length && pagina!=="agenda") return <section className="fl"><h1>Flashcards</h1><p role="alert">Não foi possível abrir os baralhos. Seu progresso continua guardado. <button type="button" className="fl-link" onClick={tentar}>Tentar de novo</button></p></section>;
   const baralhos=incluirPessoais(publicados??[],pessoais??[]);
   if (!pagina) return <>{!publicados&&<p role="alert">Só foi possível abrir os seus cartões. <button onClick={tentar}>Tentar de novo</button></p>}{!pessoais&&<p role="alert">Não foi possível ler seus cartões neste navegador.</p>}<ListaBaralhos baralhos={baralhos} /></>;

@@ -1,3 +1,4 @@
+import {EsperaDaRota} from "../../componentes/EsperaTurma";
 import {Retrato} from "../../componentes/Retrato";
 import {useEffect,useState} from "react"
 import {CalendarDays,ClipboardCheck,Clock3,ChartColumn} from "lucide-react"
@@ -88,7 +89,7 @@ function Pagina({edicao,dono}:{edicao:string|null;dono:string|null}){
     document.addEventListener("visibilitychange",atualizarHora)
     return ()=>{clearInterval(id);document.removeEventListener("visibilitychange",atualizarHora)}
   },[desvio])
-  if(ed===undefined)return <p role="status">Consultando a agenda…</p>
+  if(ed===undefined)return <EsperaDaRota rota={["simulado-nacional"]}/>
   if(!ed)return <div className="sn">
     <section className="sn-capa"><div><b>{tep}</b><h1>{titulo}</h1>
       <p>Na edição mensal, você tem duas horas para resolver 50 questões do TEP e dos Ped Simulados.</p>

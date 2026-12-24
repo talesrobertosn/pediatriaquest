@@ -18,7 +18,7 @@ import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {corDaArea} from "./temas/areas";
 import {temFigura} from "./imagens";
-import type {PainelProps, Questao} from "./tipos";
+import {semEnunciado,type PainelProps,type Questao} from "./tipos";
 import {arvoreAssuntos,atalhos,avancados,chaveLocal,contar,doTipo,estados,filtrar,indexar,lerSalvos,montarSessao,ordens,padrao,recorteValido,
   recuperar,semInexistentes,tipos,type Atalho,type Recorte,type Salvo} from "./filtros/motor";
 import {SeletorArvore} from "./filtros/SeletorArvore";
@@ -84,9 +84,11 @@ function fraseTreinar(respondidas:number,acerto:number|null,revisar:number,nome:
   return "Escolha o assunto e quantas questões cabem no seu tempo.";
 }
 
-type Props=PainelProps & {recentes?:Rodada[]; diaria?:Questao; destino?:(r:Rodada)=>string};
+type Props=PainelProps & {recentes?:Rodada[]; diaria?:Questao; destino?:(r:Rodada)=>string;
+  /** O texto das provas, que a busca por palavras precisa, desce só quando alguém busca. */
+  busca?:"parada"|"baixando"|"pronta"|"falhou"; pedirTextos?:()=>void};
 
-export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"#/treinar"}:Props){
+export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"#/treinar",busca="pronta",pedirTextos}:Props){
   const {guia}=useTurma();
   const turma=usarMaisErradas();
   const [atalhoReal,treinarDificeis]=useState(false);
@@ -134,9 +136,11 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     return ()=>clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[digitada]);
+  const buscando=!!f.busca.trim()||!!digitada.trim();
+  useEffect(()=>{if(buscando) pedirTextos?.()},[buscando,pedirTextos]);
   const adiado=useDeferredValue(f);
   const contagem=useMemo(()=>contar(base,adiado),[base,adiado]);
-  const pendente=(!!f.real&&banco===undefined)||(f.estado==="turmaErra"&&turma===undefined)||digitada!==f.busca||adiado!==f;
+  const pendente=(!!f.real&&banco===undefined)||(f.estado==="turmaErra"&&turma===undefined)||digitada!==f.busca||adiado!==f||(buscando&&(busca==="parada"||busca==="baixando"));
   // Questão não respondida não tem dificuldade: nesse caso as pílulas contam (e escolhem) entre todas as respondidas.
   const porDificuldade=useMemo(()=>adiado.estado==="novas"?contar(base,{...adiado,estado:"todas"}).porDificuldade:contagem.porDificuldade,[base,adiado,contagem]);
 
@@ -491,15 +495,17 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           {f.tipo==="todas"&&<p className="tn-nota">Misture questões objetivas, discursivas e simulados. Para excluir as questões sem correção, marque a opção em Mais filtros.</p>}
           {f.tipo==="objetiva" && temPed && <label className="tn-caixa"><input type="checkbox" checked={!!f.simulados} onChange={e=>atualizar({simulados:e.target.checked||undefined,...(e.target.checked?{}:{provas:f.provas.filter(p=>base.some(l=>l.q.prova.id===p&&l.q.prova.tipo==="objetiva"))})})}/>
             <span>Juntar os Ped Simulados<small>Questões autorais, com quatro alternativas, no meio das do TEP.</small></span></label>}
-          {(f.tipo==="externa"||f.tipo==="todas") && grupo.some(({q})=>(!f.provas.length||f.provas.includes(q.prova.id))&&!q.enunciado?.trim()) && <p className="tn-aviso">Para as questões sem enunciado, tenha a prova em mãos e marque a resposta aqui.</p>}
+          {(f.tipo==="externa"||f.tipo==="todas") && grupo.some(({q})=>(!f.provas.length||f.provas.includes(q.prova.id))&&semEnunciado(q)) && <p className="tn-aviso">Para as questões sem enunciado, tenha a prova em mãos e marque a resposta aqui.</p>}
           {livres && <p className="tn-aviso">Nas discursivas você escreve a resposta. Não há correção automática.</p>}
           <div className="tn-grupo tn-busca-texto">
             <label className="tn-grupo__rotulo" htmlFor="busca-acervo">{f.tipo==="externa"?"Buscar nos cadernos":"Buscar no texto das questões"} <small>filtra a sessão pelas palavras</small></label>
             <div className="tn-busca">
               <Search size={18} aria-hidden="true"/>
-              <input id="busca-acervo" className="tn-entrada" type="search" autoComplete="off" placeholder={f.tipo==="externa"?"Instituição, ano ou especialidade":"Ex.: bronquiolite, Kawasaki, 2019"} value={digitada} onChange={e=>digitar(e.target.value)}/>
+              <input id="busca-acervo" className="tn-entrada" type="search" autoComplete="off" placeholder={f.tipo==="externa"?"Instituição, ano ou especialidade":"Ex.: bronquiolite, Kawasaki, 2019"} value={digitada} onFocus={pedirTextos} onChange={e=>digitar(e.target.value)}/>
               {digitada && <button type="button" className="tn-busca__limpar" onClick={()=>digitar("")} aria-label="Limpar as palavras do texto"><X size={16}/></button>}
             </div>
+            {buscando&&(busca==="baixando"||busca==="falhou")&&<p className="tn-nota" role="status">{busca==="baixando"?"Buscando no texto das questões…":
+              <>O texto das questões não carregou. A busca vale para prova e assunto. <button type="button" className="tn-fantasma" onClick={pedirTextos}>Tentar de novo</button></>}</p>}
           </div>
 
         </>)}
@@ -610,7 +616,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           <h2 className="tn-rotulo" id="tn-dia-titulo"><Sparkles size={15} aria-hidden="true"/> Questão do dia</h2>
           <span className="tn-area" style={{"--cor":corDaArea(diaria.tema)} as React.CSSProperties}><i aria-hidden="true"/>{diaria.tema}</span>
         </header>
-        <p className="tn-dia__texto">{diaria.enunciado}</p>
+        {diaria.enunciado?<p className="tn-dia__texto">{diaria.enunciado}</p>:<div className="tn-dia__texto tn-dia__texto--espera" aria-hidden="true"><i/><i/><i/><i/></div>}
         {feitaHoje && <p className="tn-dia__feita" data-certa={feitaHoje.certa??undefined} role="status">{feitaHoje.certa?<><Check size={16} aria-hidden="true"/> Você acertou a de hoje.</>:feitaHoje.certa===false?<><X size={16} aria-hidden="true"/> Hoje não foi. Amanhã tem outra.</>:"Você já respondeu a de hoje."}</p>}
         <div className="tn-dia__pe">
           <small>{diaria.prova.nome} · nº {diaria.numero} · a mesma para todo mundo hoje</small>

@@ -13,8 +13,10 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 
 import {prepararRetorno} from "./treino/Conta";
+import {iniciarPrecarga} from "./util/precarga";
 
 prepararRetorno();
+iniciarPrecarga();
 createRoot(document.getElementById("raiz") as HTMLElement).render(
   <StrictMode>
     <RecuperarPagina><Turma><App /></Turma></RecuperarPagina>
