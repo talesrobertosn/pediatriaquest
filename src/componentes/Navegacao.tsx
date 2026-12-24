@@ -77,7 +77,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
       {LINKS.map((link) => {
         const aqui = atual(link.destino);
         return <a key={link.destino} className={"nav-link" + (link.secundario ? " nav-link--secundario" : "")} href={href(link.destino)} aria-current={aqui}>
-          {aqui && <span className="nav-link__guia" aria-hidden="true"><Personagem quem={guia} tamanho={27} quieto={pausa} movimento="retrato" /></span>}
+          {aqui && <span className="nav-link__guia" data-rosto={guia} aria-hidden="true"><Personagem quem={guia} tamanho={27} quieto={pausa} movimento="retrato" /></span>}
           {link.curto && !link.secundario ? <><span className="nav-link__longo">{link.rotulo}</span><span className="nav-link__curto" aria-hidden="true">{link.curto}</span></> : link.rotulo}
           {link.selo && <span className="selo-beta">{link.selo}</span>}
         </a>;

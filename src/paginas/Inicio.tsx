@@ -1,3 +1,4 @@
+import {Medal} from "lucide-react";
 import {Especialidades} from "../inicio/Especialidades";
 import {FaixaNovidades} from "../inicio/FaixaNovidades";
 import {FaixaAtalhos} from "../inicio/FaixaAtalhos";
@@ -27,6 +28,14 @@ import "../inicio/inicio.css";
  */
 const Vitrine=lazy(()=>import("../inicio/Vitrine"));
 const Painel=lazy(()=>import("../inicio/Painel"));
+
+function FaixaPlanos(){
+  return <aside className="ini-planos" aria-label="Planos e assinatura">
+    <Medal size={28} aria-hidden="true"/>
+    <a href="#/planos"><strong>Conheça os planos</strong><span>Compare o mensal, o semestral e o anual.</span><ArrowRight size={18} aria-hidden="true"/></a>
+    <a href="#/minha-pagina/assinatura">Dados da assinatura</a>
+  </aside>;
+}
 
 const INCENTIVOS=["Um pouco por dia leva longe.","Sessões curtas e frequentes fixam mais do que maratonas.","O que você errou volta primeiro: é ali que o estudo rende.",
   "Uma questão lida com calma vale mais do que dez no automático.","O intervalo entre as revisões também faz parte do estudo."];
@@ -63,7 +72,7 @@ export function Inicio(){
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
         {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
-      <Chamada/>
+      <FaixaPlanos/><Chamada/>
       <Acervo/>
       <ProvasPorObjetivo/>
 
@@ -157,7 +166,7 @@ export function Inicio(){
       {legenda}
     </section>
     <FaixaAtalhos resumo={resumo}/>
-    <Chamada/>
+    <FaixaPlanos/><Chamada/>
     <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>
     <ProvasPorObjetivo/>
     <Especialidades/>

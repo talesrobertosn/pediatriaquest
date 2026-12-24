@@ -145,6 +145,8 @@ function MinhaAssinatura({venda}:{venda:Venda}){
       a.meio==="cartao"?"A renovação está cancelada. O acesso termina nesta data, sem nova cobrança.":"Foi pago por Pix. O acesso termina nesta data e não há cobrança automática."}</p>
     {espera?<p className="vd-aviso" role="status"><span><strong>Você tem um Pix esperando.</strong> É do plano {espera.plano.nome.toLowerCase()}, de {reais(espera.plano.centavos)}.</span> <button type="button" className="botao" onClick={venda.verPix}>Ver o código</button></p>:<RenovacaoPix a={a}/>}
     <div><a className="botao vd-botao-destaque" href="#/cronograma">Abrir o cronograma</a><a className="botao vd-botao-contorno" href="#/contato?assunto=assinatura">Falar sobre a assinatura</a></div>
+    <p><a className="botao" href="#/minha-pagina/assinatura">Dados da assinatura</a></p>
+    {!a.renovar&&<details className="vd-consulta"><summary>Comparar planos e preços</summary><ul>{planos.map(p=><li key={p.id}><strong>{p.nome}</strong> · {reais(p.centavos)} por {p.tamanho}</li>)}</ul></details>}
     <Gerenciar compra={compra}/>
   </section>;
 }
