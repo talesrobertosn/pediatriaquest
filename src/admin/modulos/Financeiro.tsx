@@ -47,11 +47,11 @@ function ListaExtrato({lista}:{lista:Cobranca[]}){
         <label className="pn-campo">Período<select value={dias} onChange={e=>recortar(Number(e.target.value))}><option value={0}>Desde o começo</option><option value={7}>Últimos 7 dias</option><option value={30}>Últimos 30 dias</option><option value={90}>Últimos 3 meses</option></select></label></div>
       <Tabela key={[estado,busca,plano,meio,dias,tipo].join()} rotulo="Cobranças" linhas={vistas} chave={c=>c.id} vazio="Nenhuma cobrança nesta seleção." colunas={[
         {titulo:"Pessoa",celula:c=>{const q=<Quem nome={c.nome} email={c.email} selo={<SeloAcesso a={acesso.get(c.conta??"")}/>}/>;return c.conta?<a className="gx-quem" href={linkDaPessoa(c.conta)+"?parte=assinatura"}>{q}</a>:q}},
-        {titulo:"Data",celula:c=><>{data(c.paga??c.criada)}<small>{dataHora(c.paga??c.criada).split(" ").at(-1)}</small></>},
-        {titulo:"Plano",celula:c=><>{c.plano?nomesPlanos[c.plano]:"Não informado"}<small>{tiposDeCobranca[tipoDe(c)].toLowerCase()}</small></>},
-        {titulo:"Meio",celula:c=>c.meio?meios[c.meio]:"Não informado"},
+        {titulo:"Data",celula:c=><><span className="gx-junto">{data(c.paga??c.criada)}</span><small>{dataHora(c.paga??c.criada).split(" ").at(-1)}</small></>},
+        {titulo:"Plano",celula:c=><><span className="gx-junto">{c.plano?nomesPlanos[c.plano]:"Não informado"}</span><small>{tiposDeCobranca[tipoDe(c)].toLowerCase()}</small></>},
+        {titulo:"Meio",celula:c=><span className="gx-junto">{c.meio?meios[c.meio]:"Não informado"}</span>},
         {titulo:"Situação",celula:c=><><Selo tom={estados[c.situacao][1]}>{estados[c.situacao][0]}</Selo>{c.motivo&&<small>{c.motivo}</small>}</>},
-        {titulo:"Valor",numero:true,celula:c=><>{reais(c.centavos)}{c.devolvidos>0&&<small>devolvido: {reais(c.devolvidos)}</small>}</>},
+        {titulo:"Valor",numero:true,celula:c=><><span className="gx-junto">{reais(c.centavos)}</span>{c.devolvidos>0&&<small>devolvido: {reais(c.devolvidos)}</small>}</>},
         {titulo:"Ação",numero:true,celula:c=>c.situacao==="aprovada"&&c.conta&&!c.devolvidos?<button type="button" className="pn-botao contorno" onClick={()=>abrir({conta:c.conta!,nome:c.nome,pagamento:c.id,centavos:c.centavos,plano:c.plano,meio:c.meio,pago:c.paga})}>Reembolsar</button>:<span className="pn-mudo">{c.devolvidos?"Devolvida":"Nada a fazer"}</span>}]}/>
     </Quadro>
     {devolver&&<Reembolso p={devolver} fechar={()=>abrir(null)}/>}
