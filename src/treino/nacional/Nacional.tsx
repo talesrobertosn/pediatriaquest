@@ -1,3 +1,4 @@
+import {Retrato} from "../../componentes/Retrato";
 import {useEffect,useState} from "react"
 import {CalendarDays,ClipboardCheck,Clock3,ChartColumn} from "lucide-react"
 import {usarNome} from "../nome"
@@ -94,7 +95,7 @@ function Pagina({edicao,dono}:{edicao:string|null;dono:string|null}){
       <p role="status">{erro||"Ainda não há uma edição disponível aqui. Enquanto isso, você pode montar um treino no seu ritmo."}</p>
       <div className="sn-acoes"><a className="botao principal" href="#/treinar">Treinar agora</a>
       {edicao?<a href="#/simulado-nacional">Voltar à agenda</a>:!semServico&&<button onClick={recarregar}>Consultar agenda</button>}</div></div>
-      <img src={gigi} alt="" width={560} height={560} style={{height:"auto"}} decoding="async" {...{fetchpriority:"high"}}/></section><Orientacao/><Duvidas/></div>
+      <Retrato cena="leitura" src={gigi} alt="" width={560} height={560} style={{height:"auto"}} decoding="async" {...{fetchpriority:"high"}}/></section><Orientacao/><Duvidas/></div>
   const e=ed
   const estado=situacao(e,agora)
   const antes=estado==="em-breve",emCurso=estado==="andamento",venceu=estado==="tempo-esgotado"
