@@ -44,11 +44,11 @@ export const textos:Record<Id,(n:Numeros)=>Texto>={
 
   emergencia:n=>{const N=n.numeros,S=n.separacao;
     certo(S.questoesEmCompartilhadas>S.questoesEmExclusivas,"emergência vem mais de prova comum");minoria(n);
-    certo(n.assuntosDaArea.slice(0,4).map(a=>a.assunto).sort().join()===["Choque e sepse","Distúrbios hidroeletrolíticos e acidobásicos","Reanimação cardiopulmonar","Trauma e prevenção de acidentes"].join(),"os quatro assuntos de emergência");
+    certo(n.assuntosDaArea.slice(0,5).map(a=>a.assunto).sort().join()===["Analgesia e sedação","Choque e sepse","Distúrbios hidroeletrolíticos e acidobásicos","Reanimação cardiopulmonar","Trauma e prevenção de acidentes"].join(),"os cinco assuntos de emergência");
     return {
     abertura:`As provas para Emergência Pediátrica são mais recentes: a primeira daqui é de ${N.anoInicial} e a última, de ${N.anoFinal}. São ${P(N.provas)}, e a maior parte das questões vem de provas que selecionam para várias áreas ao mesmo tempo.`,
     quemOferece:`A Fuvest (${dos(n,"Fuvest")}) e o HCPA (${dos(n,"HCPA")}) selecionam para Emergência com a prova comum de pediatria. UFCSPA (${dos(n,"UFCSPA")}) e Enare (${dos(n,"Enare")}) têm prova da própria área.`,
-    comoCobram:`Os assuntos de emergência que mais caem são trauma e prevenção de acidentes, choque e sepse, distúrbios hidroeletrolíticos e acidobásicos e reanimação cardiopulmonar. Pneumonia, asma e convulsão também chegam ao pronto-socorro, mas você as encontra em Respiratório e em Neurologia.`,
+    comoCobram:`Os assuntos de emergência que mais caem são trauma e prevenção de acidentes, choque e sepse, distúrbios hidroeletrolíticos e acidobásicos, analgesia e sedação e reanimação cardiopulmonar. Pneumonia, asma e convulsão também chegam ao pronto-socorro, mas você as encontra em Respiratório e em Neurologia.`,
     observacao:`Estude também a pediatria geral: ela ocupa a maior parte dessas provas, porque a seleção costuma ser a mesma de outras especialidades.`}},
 
   endocrinologia:n=>{const N=n.numeros,S=n.separacao;
@@ -144,7 +144,7 @@ export const textos:Record<Id,(n:Numeros)=>Texto>={
     observacao:`Use estas provas para treinar pediatria geral no formato do R4 e complete a nutrologia pelo treino por assunto.`}},
 
   oncologia:n=>{const N=n.numeros,S=n.separacao,ex=n.vezes("Neoplasias pediátricas","exclusivas");
-    certo(S.foraEmExclusivas>ex,"fora da pediatria supera neoplasias nas próprias");certo(ex>2*n.vezes("Neoplasias pediátricas","compartilhadas"),"neoplasias concentradas nas exclusivas");certo(n.vezes("Cuidados paliativos","exclusivas")>0,"paliativos nas próprias");
+    certo(S.foraEmExclusivas>ex,"fora da pediatria supera neoplasias nas próprias");certo(ex/S.questoesEmExclusivas>4*n.vezes("Neoplasias pediátricas","compartilhadas")/S.questoesEmCompartilhadas,"neoplasias concentradas nas exclusivas");certo(n.vezes("Cuidados paliativos","exclusivas")>0,"paliativos nas próprias");
     return {
     abertura:`Aqui estão ${P(N.provas)} que selecionam para Oncologia Pediátrica, chamada de Cancerologia Pediátrica em algumas provas mais antigas. Vão de ${N.anoInicial} a ${N.anoFinal}, e ${N.exclusivas} delas são só da área.`,
     quemOferece:`Só para Oncologia: ${so(n)}. Junto com outras áreas: ${comuns(n)}.`,

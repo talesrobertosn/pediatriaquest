@@ -20,7 +20,56 @@ F23, F26 = "fuvest-2023-especialidades-pediatricas", "fuvest-2026-especialidades
 TORAX = [(31, (327, 291, 545, 522), "Tórax esquerdo"), (31, (325, 533, 546, 778), "Tórax esquerdo"), (32, (50, 54, 288, 251), "Tórax esquerdo"), (32, (50, 286, 283, 513), "Tórax direito"), (32, (50, 519, 284, 706), "Tórax direito"), (32, (319, 55, 555, 248), "Tórax direito")]
 ABDOME = [(33, (61, 71, 272, 222), ""), (33, (62, 227, 271, 375), ""), (33, (63, 381, 270, 544), ""), (33, (61, 550, 272, 700), "")]
 CARTEIRA = (9, [(45, 298, 548, 528)], "")
+F24, A24 = "fuvest-2024-especialidades-pediatricas", "fuvest-2024-acesso-direto"
 FIXAS = {
+    # A camada de texto destes cadernos é embaralhada: nada se acha por busca, então todas as figuras vão marcadas à mão.
+    (F24, 9): [(3, (327, 597, 546, 702), "")],
+    (F24, 10): [(4, (37, 131, 280, 275), "")],
+    (F24, 11): [(4, (59, 526, 259, 655), "")],
+    (F24, 12): [(4, (369, 131, 504, 224), ""), (4, (369, 237, 504, 297), ""), (4, (369, 410, 504, 563), "")],  # sem a foto da genitália da criança; as outras três bastam
+    (F24, 13): [(5, (90, 119, 228, 317), "")],
+    (F24, 16): [(5, (317, 145, 556, 279), "")],
+    (F24, 20): [(6, (65, 344, 253, 550), "")],
+    (F24, 22): [(6, (335, 131, 538, 309), "")],
+    (F24, 31): [(8, (66, 113, 251, 260), ""), (8, (36, 303, 254, 797), "")],
+    (F24, 32): [(8, (370, 144, 503, 277), ""), (8, (370, 289, 503, 423), ""), (8, (370, 435, 503, 584), "")],
+    (F24, 33): [(9, (48, 126, 268, 285), "")],
+    (F24, 34): [(9, (48, 126, 268, 285), "")],
+    (F24, 38): [(10, (48, 175, 269, 344), "")],
+    (F24, 39): [(10, (48, 175, 269, 344), "")],
+    (F24, 60): [(14, (333, 143, 540, 315), "")],
+    (F24, 63): [(15, (334, 316, 539, 521), "")],
+    (F24, 74): [(18, (64, 207, 531, 447), "")],
+    (F24, 80): (19, [(340, 108, 474, 270), (340, 274, 474, 422), (340, 428, 474, 593), (340, 601, 474, 761)], "ABCD"),
+    (F24, 83): [(20, (43, 506, 274, 653), "")],
+    (F24, 84): [(20, (43, 506, 274, 653), "")],
+    (F24, 89): [(21, (359, 260, 513, 362), "")],
+    (F24, 90): [(21, (366, 546, 507, 712), "")],
+    (F24, 91): [(22, (84, 128, 233, 272), "")],
+    (F24, 94): [(22, (353, 206, 521, 560), "")],
+    (F24, 95): [(22, (353, 206, 521, 560), "")],
+    (F24, 100): [(24, (56, 138, 262, 299), ""), (24, (56, 307, 262, 438), "")],
+    (F24, 101): [(24, (56, 138, 262, 299), ""), (24, (56, 307, 262, 438), "")],
+    (F24, 103): [(24, (360, 433, 513, 652), "")],
+    (F24, 104): [(24, (360, 433, 513, 652), "")],
+    (F24, 110): [(25, (327, 347, 546, 504), "")],
+    (F24, 112): [(26, (39, 119, 279, 263), "")],
+    (F24, 113): [(26, (42, 453, 275, 612), "")],
+    (F24, 114): [(26, (315, 41, 558, 131), "")],
+    (F24, 115): [(26, (335, 333, 537, 467), ""), (26, (317, 516, 556, 629), "")],
+    (F24, 116): [(27, (50, 119, 268, 299), "")],
+    (F24, 117): [(27, (91, 477, 226, 653), "")],
+    (F24, 118): [(27, (353, 107, 520, 318), "")],
+    (F24, 119): [(27, (353, 507, 520, 662), "")],
+    (F24, 120): [(28, (42, 107, 275, 239), "")],
+    (A24, 1): [(3, (68, 151, 528, 278), ""), (3, (181, 302, 414, 515), "")],
+    (A24, 2): [(3, (68, 151, 528, 278), ""), (3, (181, 302, 414, 515), ""), (4, (38, 118, 452, 518), "")],
+    (A24, 9): [(6, (75, 255, 234, 407), "")],
+    (A24, 10): [(6, (43, 677, 273, 787), ""), (6, (321, 41, 552, 211), "")],
+    (A24, 11): [(6, (363, 566, 510, 685), "")],
+    (A24, 12): (7, [(62, 296, 245, 409), (62, 418, 245, 531), (62, 540, 245, 653), (62, 662, 245, 775)], "ABCD"),
+    (A24, 15): [(8, (41, 334, 271, 452), ""), (8, (41, 456, 272, 568), ""), (8, (76, 571, 237, 780), "")],
+    (A24, 19): [(9, (42, 642, 277, 789), "")],
     ("hcpa-2022-acesso-direto", 2): (3, [(55, 466, 274, 666)], ""),
     ("enare-2026-hematologia-e-hemoterapia-pediatrica", 2): (3, [(43, 382, 284, 606)], ""),
     ("enare-2026-hematologia-e-hemoterapia-pediatrica", 10): (5, [(81, 154, 244, 319)], ""),
@@ -125,7 +174,7 @@ RODAPE = re.compile(r"\s*GRUPO \d+ [-–/] [A-ZÀ-Ú0-9 ]+[-–]?\s*$")
 TABELA_VAZIA = re.compile(r" Idade Ao nascer Meses Anos 2 3 4.*?Palivizumabe")
 TEMAS = json.loads(Path("scripts/bancas/temas.json").read_text(encoding="utf-8"))
 
-ALTERNATIVAS_EM_IMAGEM = {("fuvest-2023-acesso-direto", n) for n in (83, 97, 113, 114)} | {("fuvest-2025-acesso-direto", n) for n in (104, 114, 117, 119)} | {("fuvest-2026-acesso-direto", n) for n in (49, 54, 66, 69, 70, 72)} | {(FUV, 51), (FUV, 89), (F26, 59)}
+ALTERNATIVAS_EM_IMAGEM = {("fuvest-2023-acesso-direto", n) for n in (83, 97, 113, 114)} | {("fuvest-2025-acesso-direto", n) for n in (104, 114, 117, 119)} | {("fuvest-2026-acesso-direto", n) for n in (49, 54, 66, 69, 70, 72)} | {(FUV, 51), (FUV, 89), (F26, 59), (F24, 31), (F24, 80), (A24, 12)}
 CITA = re.compile(r"\b(figuras?|imagem|imagens|gráficos?|curvas?|tabelas?|quadro abaixo|quadro a seguir|traçado|fotografia|foto|heredograma)\b|radiografias?[^.]{0,40}(a seguir|abaixo)|(a seguir|abaixo)[^.]{0,20}radiografia|observe" + r"|esfregaço[^.:]{0,45}(?:abaixo|a seguir)|(?:raio x|radiografia|tomografia|HPLC|cromatografia|eletroforese|eletrocardiograma|genotipagem)[^:]{0,90}(?:reproduzid|mostrad)[ao]s? (?:abaixo|a seguir)", re.I)
 FIG = r"(?:figura|imag(?:em|ens)|gráfico|tabela|quadro|traçado|foto(?:grafia)?|radiografia|raio-?x|tomografia|ressonância|ultrassonografia|eletrocardiograma|ecg|eeg|heredograma|heredrograma|lâmina|curva|esquema|fluxograma|mapa)s?"
 # Só quando o texto manda olhar para algo que deveria estar na página.
@@ -310,7 +359,7 @@ for p in externas:
         letras = sorted(q["alternativas"])
         if not q["enunciado"] or ((pid, n) not in ALTERNATIVAS_EM_IMAGEM and not all(q["alternativas"].values())): fora["texto incompleto"] += 1; print("  incompleta", pid, n); continue
         final = {**q["alternativas"], **ALTERNATIVAS.get(f"{pid}:{n}", {})}  # já com a correção feita pelo original
-        if q["gabarito"] and [" ".join(str(a).split()) for a in final.values()].count(" ".join(str(final[q["gabarito"]]).split())) > 1: fora["resposta em duas alternativas iguais"] += 1; print("  alternativas iguais", pid, n); continue
+        if (pid, n) not in ALTERNATIVAS_EM_IMAGEM and [" ".join(str(a).split()) for a in final.values()].count(" ".join(str(final[q["gabarito"]]).split())) > 1: fora["resposta em duas alternativas iguais"] += 1; print("  alternativas iguais", pid, n); continue
         assert letras == list("ABCDEF"[:len(letras)]) and q["gabarito"] in letras, (pid, n)
         alts = [limpo(RODAPE.sub("", q["alternativas"][l] or "")) or "Imagem " + l for l in letras]
         alts = [re.sub(r"(?:\s+(?:quest[ãa]o|- PEDIATRIA -))+$", "", a) for a in alts]  # começo da questão seguinte
