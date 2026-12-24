@@ -45,7 +45,8 @@ function servicos({env,http}:Config){
   if(String(obj.id)!==id)throw Error("id")
   return obj
  }
- async function sincronizar(tipo:string,id:string){
+ /** `conhecida` é a assinatura já gravada no pedido, para quando o pagamento do cartão volta sem dizer a qual pertence. */
+ async function sincronizar(tipo:string,id:string,conhecida=""){
   let assinatura="",pid=id
   if(tipo==="subscription_authorized_payment"){
    const f=await consultar("authorized_payments",id)
@@ -57,14 +58,21 @@ function servicos({env,http}:Config){
   if(pg&&(pg.live_mode!==true||String(pg.collector_id)!==vendedor))throw Error("vendedor")
   const vinculo=pg?.preapproval_id??pg?.metadata?.preapproval_id??pg?.subscription_id??pg?.point_of_interaction?.transaction_data?.subscription_id
   if(assinatura&&vinculo&&assinatura!==String(vinculo))throw Error("fatura")
-  assinatura=pg?assinatura||String(vinculo??""):id
-  const sub=assinatura?await consultar("preapproval",assinatura):null
-  if(sub&&String(sub.collector_id)!==vendedor)throw Error("titular")
+  if(conhecida&&vinculo&&conhecida!==String(vinculo))throw Error("fatura")
+  assinatura=pg?assinatura||String(vinculo??conhecida):id
+  let sub=assinatura?await consultar("preapproval",assinatura):null
   const ref=String((sub??pg).external_reference??"")
   if(!ref.startsWith("ped:")||!uuid.test(ref.slice(4)))return false
   const p=await banco("ler",{id:ref.slice(4)})
   if(!p)return false
   if(!p.externo)throw Error("aguardar vinculo")
+  // Cobrança do cartão com a referência do pedido, mas sem a assinatura: vale a que está gravada no pedido.
+  if(pg&&!sub&&p.meio==="cartao"){
+   assinatura=p.externo
+   sub=await consultar("preapproval",assinatura)
+   if(sub.external_reference!==ref)throw Error("vinculo")
+  }
+  if(sub&&String(sub.collector_id)!==vendedor)throw Error("titular")
   if(p.externo!==(assinatura||pid)||p.meio!==(sub?"cartao":"pix"))return false
   if(sub&&(sub.auto_recurring?.frequency!==p.meses||sub.auto_recurring?.frequency_type!=="months"||
      sub.auto_recurring?.transaction_amount!==p.centavos/100||sub.auto_recurring?.currency_id!=="BRL"))return false
@@ -228,7 +236,7 @@ export async function gerenciar(req:Request,c:Config){
     sub=await s.consultar("preapproval",p.externo)
     if(sub.status!=="cancelled")throw Error("cancelamento")
    }
-   await s.sincronizar("subscription_preapproval",p.externo)
+   if(!await s.sincronizar("subscription_preapproval",p.externo))throw Error("estado")
   }
   if(acao==="desistir"){
    const id=p.pagamento!
@@ -239,7 +247,8 @@ export async function gerenciar(req:Request,c:Config){
     pg=await s.consultar("v1/payments",id)
    }
    if(pg.status!=="refunded")return erro("devolucao_pendente",502)
-   await s.sincronizar("payment",id)
+   // Devolvido sem registro deixaria o acesso ligado: sem confirmação, responde falha e a nova tentativa só registra.
+   if(!await s.sincronizar("payment",id,p.meio==="cartao"?p.externo:""))throw Error("estado")
   }
   return resp({ok:true,devolvido:acao==="desistir"})
  }catch{return erro("falha_ao_gerenciar",502)}
