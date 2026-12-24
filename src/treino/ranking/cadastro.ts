@@ -1,4 +1,5 @@
 import type {SupabaseClient,User} from "@supabase/supabase-js";
+import {limparRanking} from "./api";
 import {escolherNome} from "../nome";
 
 const chave="ped:ranking:google:inicio";
@@ -34,7 +35,7 @@ export async function iniciarRanking(c:SupabaseClient,u:User,ativa:()=>boolean){
     for(let n=0;n<4&&ativa();n++){
       const apelido=n?nome+" "+(100+Math.floor(Math.random()*900)):nome;
       const r=await c.rpc("ped_ranking_participar",{participa:true,apelido});
-      if(!r.error){window.dispatchEvent(new Event("ped:ranking"));return}
+      if(!r.error){limparRanking();window.dispatchEvent(new Event("ped:ranking"));return}
       if(r.error.code!=="23505")return;
     }
   }finally{tarefas.delete(u.id)}

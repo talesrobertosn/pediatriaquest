@@ -1,0 +1,10 @@
+/* Somente pinturas de fundo. Personagens e textos mantêm coordenadas próprias. */
+@media(prefers-reduced-motion:no-preference){
+  :root[data-pausa=false] :is(.rk-cena__fundo,.ini-podio__quadro>img:first-child,.ini-cena,.paisagem,.bb-palco__arte,.cd-topo__cena,.cg-topo__cena>img,.estacao-pintura,.vd-cena>img,.vd-flash__capa,.vd-engenharia__arte>img,.pn-cena,.ambiente>.plano-turma,.viagem-pintura>img,.obs-pintura>img):not([data-pausa=true] *,[data-sossego=true] *){
+    animation:ped-panoramica 22s ease-in-out infinite alternate;
+  }
+  :root[data-pausa=false] .ep-cena{animation:ped-janela 18s ease-in-out infinite alternate}
+  :root[data-pausa=false] :is(.rk-cena__fundo,.obs-pintura>img,.vd-cena>img){animation-direction:alternate-reverse}
+}
+@keyframes ped-panoramica{from{scale:1.025;translate:-.75% .45%}to{scale:1.065;translate:1.25% -.75%}}
+@keyframes ped-janela{from{background-position:45% 48%}to{background-position:55% 52%}}

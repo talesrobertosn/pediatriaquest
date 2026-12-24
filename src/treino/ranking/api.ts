@@ -65,7 +65,15 @@ async function cliente(){
 }
 const NINGUEM={apelido:null,posicao:null,geral:0,semana:0};
 /** Sem conta, a lista aberta traz só as iniciais (ped_ranking_visitante). */
-export async function buscarRanking(periodo:Periodo,visitante=false):Promise<Leitura>{
+import {consultaPeriodica} from "../consultaPeriodica";
+import {versaoConta} from "../historico";
+export const intervaloRanking=10*60_000;
+const cache=consultaPeriodica<Leitura>(intervaloRanking,l=>l.estado==="pronto");
+export const limparRanking=cache.limpar;
+export function buscarRanking(periodo:Periodo,visitante=false):Promise<Leitura>{
+  return cache.ler([versaoConta,periodo,visitante].join("/"),()=>consultar(periodo,visitante));
+}
+async function consultar(periodo:Periodo,visitante:boolean):Promise<Leitura>{
   try{
     const c=await cliente();
     if(!c) return {estado:"fechado"};
@@ -82,6 +90,7 @@ export async function enfeitar(emblemas:number[],mostraDias:boolean):Promise<str
     const c=await cliente();
     if(!c) return FALHA;
     const {data,error}=await c.rpc("ped_ranking_vitrine",{emblemas,mostra_dias:mostraDias});
+    if(!error&&data===true)limparRanking();
     return error||data!==true?FALHA:"";
   }catch{return FALHA}
 }
@@ -91,7 +100,7 @@ export async function participar(apelido:string|null):Promise<string>{
     const c=await cliente();
     if(!c) return FALHA;
     const {error}=await c.rpc("ped_ranking_participar",{participa:apelido!==null,apelido});
-    if(!error) return "";
+    if(!error){limparRanking();return ""}
     return error.code==="23505"?"Esse apelido já está em uso. Escolha outro.":error.code==="23514"?"Esse apelido não é aceito. Use só letras, números, espaço, ponto e hífen.":FALHA;
   }catch{return FALHA}
 }

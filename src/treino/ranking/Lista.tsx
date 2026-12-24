@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowDown,ArrowUp,ChevronDown,ChevronUp,Flame,LocateFixed,TrendingUp,Trophy} from "lucide-react";
-import {Medalha} from "../conquistas/Medalha";
+import {Insignia} from "./Insignia";
 import {cena,pintura,turma} from "./arte";
 import type {Linha,Periodo,Ranking} from "./api";
 import {TOPO,iniciais,mil,movimento,subidas} from "./regras";
@@ -15,12 +15,12 @@ export function Seta({l}:{l:Linha}){
 }
 export function Fogueira({dias}:{dias:number}){
   const arte=pintura("fogueira"),frase=dias+(dias===1?" dia seguido":" dias seguidos")+" de estudo";
-  return <span className="rk-fogo" title={frase}>{arte?<img src={arte} alt="" width={20} height={20} loading="lazy" decoding="async"/>:<Flame size={15} aria-hidden="true"/>}
+  return <span className="rk-fogo" title={frase}>{arte?<img src={arte} alt="" width={34} height={34} loading="lazy" decoding="async"/>:<Flame size={15} aria-hidden="true"/>}
     <span aria-hidden="true">{dias}</span><span className="so-leitor">{frase}</span></span>;
 }
 function Selos({l,tamanho}:{l:Linha;tamanho:number}){
   if(!l.emblemas?.length&&!l.dias) return null;
-  return <span className="rk-selos">{l.emblemas?.map(id=><Medalha key={id} id={id} tamanho={tamanho}/>)}{!!l.dias&&<Fogueira dias={l.dias}/>}</span>;
+  return <span className="rk-selos">{l.emblemas?.map(id=><Insignia key={id} id={id} tamanho={tamanho}/>)}{!!l.dias&&<Fogueira dias={l.dias}/>}</span>;
 }
 const Nome=({l}:{l:Linha})=><strong className="rk-nome">{l.apelido}{l.voce&&<small className="rk-eu">você</small>}</strong>;
 
@@ -31,13 +31,14 @@ export function Podio({lista,periodo,escuro,children}:{lista:Linha[];periodo:Per
     <div className="rk-cena" data-nova={nova||undefined}>
       <picture>{alta&&<source media="(max-width:640px)" srcSet={alta} width={900} height={1100}/>}
         <img className="rk-cena__fundo" src={larga} alt="" width={nova?1920:1620} height={nova?860:540} decoding="async" {...{fetchpriority:"high"}}/></picture>
+      <span className="rk-luzes" aria-hidden="true"><i/><i/><i/><i/><i/></span>
       {turma.map(([quem,arte])=><img key={quem} className={"rk-cena__amigo rk-cena__amigo--"+quem} src={arte} alt="" width={240} height={240} loading="lazy" decoding="async" draggable={false}/>)}
     </div>
     {lista.length>0?<ol className="rk-placas">{lista.slice(0,3).map(l=>{const medalha=pintura("medalha-"+l.posicao);
       return <li key={l.posicao} data-lugar={l.posicao} data-voce={l.voce||undefined}>
         <span className="rk-lugar">{medalha&&<img src={medalha} alt="" width={40} height={40} loading="lazy" decoding="async"/>}{l.posicao}º</span>
         <Nome l={l}/><span className="rk-placas__total"><b>{mil(l.total)}</b> {l.total===1?"questão":"questões"}</span>
-        <span className="rk-placas__pe"><Selos l={l} tamanho={30}/><Seta l={l}/></span></li>})}</ol>:children}
+        <span className="rk-placas__pe"><Selos l={l} tamanho={60}/><Seta l={l}/></span></li>})}</ol>:children}
   </section>;
 }
 
@@ -57,7 +58,7 @@ function Pessoa({l,maior}:{l:Linha;maior:number}){
   return <li id={l.voce?"rk-eu":undefined} tabIndex={l.voce?-1:undefined} data-voce={l.voce||undefined}>
     <span className="rk-linhas__lugar"><b>{l.posicao}º</b><Seta l={l}/></span>
     <span className="rk-iniciais" aria-hidden="true">{iniciais(l.apelido)}</span>
-    <span className="rk-linhas__quem"><Nome l={l}/><Selos l={l} tamanho={26}/></span>
+    <span className="rk-linhas__quem"><Nome l={l}/><Selos l={l} tamanho={48}/></span>
     <span className="rk-linhas__total"><b>{mil(l.total)}<span className="so-leitor">{l.total===1?" questão":" questões"}</span></b>
       <i aria-hidden="true"><i style={{width:Math.max(3,l.total/maior*100)+"%"}}/></i></span></li>;
 }

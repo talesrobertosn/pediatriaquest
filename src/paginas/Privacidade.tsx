@@ -3,14 +3,14 @@ import {Canal,Documento,I,Tabela} from "./Clausulas";
 
 /**
  * Privacidade, a partir da cláusula 17 dos Termos do Orto Questões. Descreve só o que o Ped trata de verdade: não há
- * registro de páginas visitadas, cookie de anúncio, data de nascimento, telefone nem cidade. Coleta nova muda este texto.
+ * histórico geral de navegação, cookie de anúncio, data de nascimento, telefone nem cidade. Coleta nova muda este texto.
  */
 export default function Privacidade(){
   return <Documento titulo="Privacidade" versao={<><p>Versão {versaoTermos}, de {dataDaVersao(versaoTermos)}.</p>{!condicoes.aprovadas&&<p className="faixa-teste">Texto em revisão</p>}</>}
     abertura={<p>Esta é a política de privacidade do Ped Questões. Ela segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, LGPD) e faz parte dos <a href="#/termos">Termos de uso</a>.</p>}
     resumo={<>
       <li><strong>Usamos o necessário</strong> para a conta, o estudo, o suporte e a assinatura. Não vendemos dados.</li>
-      <li><strong>Não usamos cookies de anúncio</strong> nem registramos as páginas que você visita.</li>
+      <li><strong>Não usamos cookies de anúncio</strong>. Ao abrir Planos com a conta conectada, a equipe vê o total de visitas e a data e hora da última abertura.</li>
       <li><strong>O pagamento é no Mercado Pago.</strong> Não guardamos CPF nem recebemos os dados do cartão.</li>
       <li><strong>Você pode</strong> corrigir, baixar e excluir seus dados em Minha página.</li>
       <li><strong>Nunca envie dados de pacientes</strong>, nem em anotações, relatos ou mensagens.</li></>}>
@@ -22,6 +22,7 @@ export default function Privacidade(){
       <Tabela nome="Dados tratados" colunas={["Categoria","Dados"]} linhas={[
         ["Cadastro e perfil","E-mail; senha, guardada só de forma protegida pelo serviço de acesso; nome e sobrenome; e, se você informar, etapa, objetivo, instituição e UF. Ao entrar pelo Google, recebemos o nome, o e-mail e os dados básicos do seu perfil."],
         ["Estudo","Respostas, tempo, revisões, favoritas, anotações, metas, sessões, cronograma, conquistas, simulados e flashcards, inclusive os que você cria."],
+        ["Interesse nos planos","Total de aberturas da página de planos e horário da última visita da conta. Aberturas em menos de 30 segundos contam uma vez."],
         ["Participação","Apelido, total de questões e posição por dia de quem entra no ranking, e os emblemas e dias seguidos de quem escolhe mostrar; relatos de erro; avaliações de comentários."],
         ["Acesso","Datas de cadastro e de acesso, a sessão em uso e registros técnicos do serviço de acesso, como endereço de rede e navegador."],
         ["Assinatura","Plano, valor, forma de pagamento, datas, situação e números das cobranças, e o aceite das Condições com versão e data."],
@@ -36,6 +37,7 @@ export default function Privacidade(){
         ["Segurança, uma sessão por vez, prevenção de fraude e suporte","Execução do contrato (inciso V) e legítimo interesse (inciso IX)"],
         ["Enviar cartas de estudo, que você pode desligar","Legítimo interesse (inciso IX)"],
         ["Enviar novidades e convites","Consentimento (inciso I), dado nas preferências de e-mail"],
+        ["Acompanhar o interesse nos planos no painel administrativo","Legítimo interesse (inciso IX)"],
         ["Mostrar seu primeiro nome ou apelido e seu total no ranking e, se você ligar, seus emblemas e dias seguidos","Consentimento (inciso I), dado ao entrar no ranking e ao escolher o que mostrar"],
         ["Estatísticas agregadas da turma e melhoria do conteúdo e do site","Legítimo interesse (inciso IX)"]]}/>
       <I n="3.1">Não usamos seus dados para decisões automatizadas sobre preço, acesso ou cobrança, e não montamos perfil para anúncios.</I></section>
