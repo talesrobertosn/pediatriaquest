@@ -160,7 +160,31 @@ Um objeto. Telas: E-mails, Hoje, Histórico e Modelos e regras. `{acao:"estado"}
 
 `estado`: `pendente`, `processando`, `enviado`, `adiado`, `falhou` ou `incerto`. Quem pode receber e o início do envio passam pela função `cartas`, que confere se a conta é de administrador e refaz a seleção. Ver [as cartas](../emails/PED.md).
 
-### 9. Crescimento, metas, conteúdo e ajustes (escritas)
+### 9. A ficha, Agora e a conferência dos pagamentos (escritas)
+
+Migrações `20261224064000_painel_ficha.sql` e `20261224065000_painel_agora.sql`. Os campos exatos são os tipos de `src/admin/dados/ficha.ts` e `src/admin/dados/fontes.ts`; os testes em `scripts/teste-painel-acoes.cjs` conferem a resposta do banco. Sem elas, o painel volta para os totais e esconde o que não consegue ler.
+
+| Função | Devolve | Tela |
+|---|---|---|
+| `ped_ficha_admin(conta)` | Estudo de 30 dias, horários, linha do tempo, assinatura, pagamentos, pedidos, avisos, cortesia, ranking e registros; null se a conta não existe | Ficha |
+| `ped_ficha_acao(conta, acao, d)` | `{ok}` ou `{erro}` com a frase pronta. Ações: `cortesia`, `retirar_cortesia`, `teste`, `retirar_teste`, `observacao`, `desconectar`, `ocultar_ranking`, `mostrar_ranking` | Ficha, Ações |
+| `ped_sinais_admin()` | Uma linha por conta: plano, cortesia ou teste, último sinal, limite, compra em aberto e ritmo | Selos, Agora, Pessoas, Assinantes |
+| `ped_agora_admin()` | Respostas por hora (hoje, ontem e 7 dias), ontem até a mesma hora e quem estudou hoje | Agora |
+| `ped_avisos_decisoes_admin()`, `ped_aviso_decidir_admin(aviso, decisao, nota)` | O histórico de decisões e o registro de uma nova. Ignorar exige nota | Avisos do Mercado Pago |
+| `ped_auditoria_pagamentos_admin()` | O que não fecha entre pagamento e acesso | Avisos do Mercado Pago |
+
+### 10. Função `painel-acoes` (escrita)
+
+O que fala com o Mercado Pago ou com o correio. Confere sessão e administrador no servidor e grava o registro antes de agir.
+
+| `acao` | Corpo | O que faz |
+|---|---|---|
+| `reembolsar` | `conta, pagamento, centavos, motivo, confirma:"REEMBOLSAR"` | Devolve o pagamento inteiro. O valor é conferido com o do banco e o do Mercado Pago, e a repetição não devolve duas vezes |
+| `encerrar` | `conta, motivo` | Desliga a renovação do cartão. O acesso vai até o fim do período |
+| `escrever` | `conta, assunto, corpo, envio` | Envia uma carta. `envio` impede que a mesma carta saia duas vezes |
+| `reprocessar` | `aviso` | Consulta o Mercado Pago de novo e aplica o estado atual |
+
+### 11. Crescimento, metas, conteúdo e ajustes (escritas)
 
 Migrações 20261224070000, 20261224071000 e 20261224072000, instaladas nessa ordem. Todas exigem administrador (42501). Sem elas, a tela esconde só o quadro que depende da função. As que gravam devolvem o mesmo formato da leitura.
 
@@ -180,4 +204,4 @@ A mesma migração refaz `ped_interno.crescimento_admin()` com uma linha a mais:
 
 ## O que o painel não faz
 
-Cobrar, devolver, dar cortesia, encerrar sessão e processar um aviso de novo aparecem travados, com o motivo. E-mail só sai pelas cartas do item 8: não há mensagem avulsa. Para ligar qualquer um é preciso função própria, com registro de quem fez, e mudança na tela.
+Cobrar alguém, devolver só uma parte, mudar preço e apagar conta. Não há bloqueio de conta: desconectar encerra os acessos, mas a pessoa pode entrar de novo.
