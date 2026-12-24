@@ -44,6 +44,7 @@ const comConsulta = () => { const c = lerConsulta().toString(); return c ? "?" +
 
 const Ranking=lazy(()=>import("./treino/ranking/Pagina"));
 const CondicoesAssinatura=lazy(()=>import("./paginas/CondicoesAssinatura"));
+const Emails=lazy(()=>import("./paginas/Emails"));
 const Institucional=lazy(()=>import("./paginas/Institucional"));
 function ContaAntiga(){
   useEffect(()=>{window.location.replace("#/minha-pagina")},[]);
@@ -60,6 +61,7 @@ const pagina = (rota: string[]) => {
   if(primeiro==="ranking"&&!segundo)return <Suspense fallback={<p role="status">Abrindo o ranking…</p>}><Ranking/></Suspense>;
   if(primeiro==="minha-conta")return <ContaAntiga/>;
   if(primeiro==="termos"||primeiro==="privacidade"||primeiro==="contato")return <Institucional pagina={primeiro}/>;
+  if(primeiro==="emails")return <Emails/>;
   if(primeiro==="condicoes-assinatura")return <CondicoesAssinatura/>;
   if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
   if(Animacoes && primeiro==="animacoes") return <Animacoes/>;
@@ -95,7 +97,7 @@ export const App = () => {
       {["calculadoras","emergencia"].includes(rota[0]) && <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>}
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","condicoes-assinatura","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","condicoes-assinatura","emails","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {rotaDePerfil(rota) && <Suspense fallback={null}><CompletarPerfil/></Suspense>}
         <div className="folha" key={rota.join("/")}>
           <RecuperarPagina>

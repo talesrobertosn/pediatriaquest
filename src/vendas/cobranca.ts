@@ -7,7 +7,8 @@ import {planos,type IdPlano} from "./planos";
  */
 export type Meio="pix"|"cartao";
 export type Pix={pedido:string;codigo:string;imagem:string;expira:string};
-export type Assinatura={ativa:boolean;plano:IdPlano|null;ate:string|null};
+export type Assinatura={ativa:boolean;plano:IdPlano|null;ate:string|null;renova?:boolean;desistirAte?:string|null;
+  meio?:Meio;desistirCentavos?:number;desistirResta?:string;renovar?:boolean;renovarDesde?:string};
 export type EstadoPix="pending"|"approved"|"rejected"|"cancelled"|"refunded"|"expired";
 
 /** A mesma conta dos dígitos do servidor: o aviso aparece embaixo do campo, antes de enviar. */
@@ -57,9 +58,12 @@ export function lerEndereco(v:unknown):string{
 export function lerAssinatura(v:unknown,agora=Date.now()):Assinatura{
   const o=objeto(v);
   if(typeof o.ativa!=="boolean") throw new FalhaCompra("resposta");
-  const ate=data(o.ate);
-  if(!o.ativa||!ate||Date.parse(ate)<=agora) return {ativa:false,plano:null,ate:null};
-  return {ativa:true,plano:planos.find(p=>p.id===o.plano)?.id??null,ate};
+  const ate=data(o.ate),renova=o.renova===true?{renova:true}:{};
+  if(!o.ativa||!ate||Date.parse(ate)<=agora) return {ativa:false,plano:null,ate:null,...renova};
+  const desistirAte=data(o.desistir_ate),resta=data(o.desistir_resta),desde=data(o.renovar_desde),valor=o.desistir_centavos;
+  return {ativa:true,plano:planos.find(p=>p.id===o.plano)?.id??null,ate,...renova,...(desistirAte?{desistirAte}:{}),
+    ...(o.meio==="pix"||o.meio==="cartao"?{meio:o.meio}:{}),...(Number.isSafeInteger(valor)?{desistirCentavos:valor as number}:{}),
+    ...(resta?{desistirResta:resta}:{}),...(desde?{renovarDesde:desde,renovar:o.renovar===true}:{})};
 }
 
 /** O que dizer em cada recusa. Nenhum texto afirma pagamento: isso só o servidor confirma. */
@@ -68,8 +72,14 @@ const FRASES:Record<string,string>={
   confirme_email:"Confirme o e-mail da sua conta antes de assinar. Nada foi cobrado.",
   cpf:"O CPF não foi aceito. Confira os números. Nada foi cobrado.",
   plano:"Este plano não está disponível agora. Escolha outro. Nada foi cobrado.",
-  plano_existente:"Sua conta já tem um plano ou uma assinatura no cartão. Nenhuma cobrança nova foi feita.",
+  plano_existente:"Sua conta já tem um plano em vigor ou uma assinatura no cartão. Nenhuma cobrança nova foi feita.",
   pedido_em_andamento:"Você já começou outra compra, e ela ainda está aberta. Volte ao mesmo plano e à mesma forma de pagamento ou tente de novo mais tarde.",
+  condicoes:"As Condições da Assinatura mudaram. Recarregue a página, leia a versão nova e aceite de novo. Nada foi cobrado.",
+  sem_plano:"Não encontramos uma assinatura nesta conta.",
+  sem_renovacao:"Este plano foi pago por Pix e já não renova sozinho.",
+  prazo:"O prazo de 7 dias desta cobrança já terminou. Você ainda pode cancelar a renovação.",
+  devolucao_pendente:"O Mercado Pago recebeu o pedido, mas ainda não confirmou a devolução. Confira de novo em alguns minutos.",
+  falha_ao_gerenciar:"Não conseguimos confirmar com o Mercado Pago agora. Tente de novo em alguns minutos ou fale pelo Contato.",
   limite:"Foram muitas tentativas em pouco tempo. Espere uma hora e tente de novo. Nada foi cobrado.",
   vendas_fechadas:"As assinaturas ainda não abriram. Nada foi cobrado.",
   indisponivel:"O pagamento está fora do ar agora. Tente de novo mais tarde. Nada foi cobrado.",
