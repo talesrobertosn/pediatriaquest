@@ -1,0 +1,731 @@
+{
+ "1": {
+  "conceito": "Pegue papel e faça a conta de cada paciente. A definição da SIM-P parece uma lista solta, mas funciona como uma sequência de portas: quem trava em uma delas não passa.\n\n### As cinco portas\n\nA definição da OMS, adotada pelo Ministério da Saúde em documento conjunto com a Sociedade Brasileira de Pediatria, vale de 0 a 19 anos [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]:\n\n1. **Febre por 3 dias ou mais.**\n2. **Pelo menos dois achados** dos cinco grupos abaixo.\n3. **Marcador inflamatório elevado**: VHS, proteína C reativa ou procalcitonina.\n4. **Nenhuma outra causa microbiana** que explique a inflamação.\n5. **Evidência de covid-19** (RT-PCR, antígeno ou sorologia) ou contato provável.\n\n### Os cinco grupos de achados\n\n| Grupo | O que entra nele |\n|---|---|\n| Pele e mucosas | exantema, conjuntivite bilateral sem pus, boca, mãos ou pés inflamados |\n| Circulação | hipotensão ou choque |\n| Coração | disfunção do miocárdio, pericardite, valvulite, coronárias alteradas, troponina ou pró-BNP altos |\n| Coagulação | TP, TTPA ou D-dímero alterados |\n| Digestivo | diarreia, vômito ou dor abdominal |\n\nA tabela resume a lista do Tratado [[cap. 24, p. 2063]]. O detalhe que derruba muita gente está na primeira linha: ==exantema e conjuntivite contam como um achado só, porque pertencem ao mesmo grupo==.\n\n### Aplicando nos quatro\n\nO paciente de 10 anos soma digestivo e coagulação, com quatro dias de febre e culturas negativas. Passa por todas as portas. Repare que ele não tem nada na pele. ==A SIM-P pode vir sem exantema==: no registro brasileiro, só 55% tinham lesões de pele, contra 83,5% com sintomas digestivos [[cap. 24, p. 2064]].\n\n### As definições não são iguais\n\nO centro de controle de doenças dos Estados Unidos (CDC) mudou a sua em 2023. Aceita febre sem duração mínima, exige proteína C reativa de 3 mg/dL ou mais e gravidade que leve à internação. No lugar da coagulação, conta plaquetas abaixo de 150.000 ou linfócitos abaixo de 1.000 [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 327]]. Por ela, o paciente de 10 anos precisaria de outro achado.\n\nIsso não é defeito do seu raciocínio. O Red Book lembra que a definição americana serve para vigilância, e não para decidir o cuidado à beira do leito [[Red Book 2024, Coronavirus Disease 2019, p. 325]]. Quem está doente é tratado mesmo faltando um item.\n\n> **Na prova:** conte grupos, e não sinais. Febre de 3 dias, dois grupos, inflamação, covid-19 e nenhuma outra causa.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, na questão 40, trouxe uma menina com febre, exantema, dor abdominal e D-dímero alto e pediu o diagnóstico. Outras bancas cobraram a definição em si. Aqui você aplica a regra a quatro pacientes e precisa achar onde cada um trava.",
+  "correta": "**C: 10 anos, febre há 4 dias, diarreia e D-dímero elevado, culturas negativas.** Febre há 4 dias, diarreia no grupo digestivo e D-dímero alto no grupo da coagulação. Somam-se a proteína C reativa elevada, a prova de covid-19 e as culturas negativas. Todos os itens da definição estão presentes [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. A ausência de lesões de pele incomoda, mas não é exigência. O passo seguinte é procurar o que decide a gravidade: troponina, pró-BNP, eletrocardiograma e ecocardiograma [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 762]].",
+  "incorretas": {
+   "A": "**6 anos, febre há 1 dia.** Tem dois grupos, pele e digestivo, e isso atrai. Falta o tempo: a OMS pede 3 dias de febre [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. Não significa mandar embora e esquecer. Exantema com vômitos e inflamação alta no primeiro dia pede busca ativa de sepse e reavaliação próxima. Se a febre persistir e nada mais explicar o quadro, ele passará a cumprir a definição.",
+   "B": "**8 anos, com exantema e conjuntivite.** É a armadilha da contagem. São dois sinais, mas um só grupo, o de pele e mucosas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. Falta um achado de circulação, coração, coagulação ou digestivo. O próximo passo é procurá-lo, com exames e ecocardiograma. Com cinco dias de febre, vale também contar os critérios da doença de KAWASAKI, que usa esses mesmos sinais.",
+   "D": "**12 anos, com hemocultura positiva.** Febre, vômitos e hipotensão dariam dois grupos. O germe no sangue fecha a quarta porta, porque a definição exige afastar sepse bacteriana e choque estafilocócico [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. O tratamento dele é antibiótico, foco e suporte. A Soperj faz uma ressalva útil: se a infecção não explicar todos os achados, ou se não houver resposta ao tratamento, reveja o diagnóstico [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 323]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2063 e 2064 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "323 e 327 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "325"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "762 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Onde está o vírus? Provavelmente foi embora há semanas. Quem continua trabalhando, e em excesso, é a defesa da menina.\n\n### Uma doença de depois\n\nA **síndrome inflamatória multissistêmica pediátrica (SIM-P)** é uma complicação pós-infecciosa. Aparece em geral de 2 a 6 semanas depois da infecção, que costuma ter sido leve ou sem sintomas [[Red Book 2024, Coronavirus Disease 2019, p. 325]]. O Tratado escreve de 2 a 4 semanas e fala em resposta inflamatória tardia e exacerbada [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. Os números variam um pouco, e a ideia é a mesma: ==primeiro a infecção, depois um intervalo, e então a inflamação==.\n\nO mecanismo não está esclarecido. Uma das hipóteses é a de uma resposta imune desregulada, com produção excessiva de citocinas, as moléculas que coordenam a inflamação [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 755]].\n\n### O que cada teste procura\n\n| Teste | O que encontra | Quando ajuda |\n|---|---|---|\n| RT-PCR e antígeno | o vírus na via aérea | infecção aguda |\n| Sorologia | anticorpos contra o vírus | infecção que já passou |\n\nA USP resume assim: métodos moleculares e de antígeno para a doença aguda, sorologia para a evidência de infecção prévia [[cap. 43, p. 750 e 751]]. A Soperj calcula cerca de 10 dias até haver anticorpos detectáveis, e por isso não indica sorologia para diagnosticar a fase aguda [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 438]].\n\nJunte as duas informações. ==Na SIM-P, RT-PCR negativo com sorologia positiva é um resultado esperado.== O RT-PCR também pode vir positivo, e isso não afasta a síndrome.\n\n### E se tudo viesse negativo?\n\nO contato já serviria. A definição aceita exposição provável a alguém com covid-19 [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. No registro brasileiro, 21% dos casos foram encerrados pelo critério clínico e epidemiológico [[cap. 24, p. 2064]].\n\n### Mude um dado\n\n- Mesma menina, vacinada: a sorologia precisa ser escolhida com cuidado, porque a vacina também gera anticorpos.\n- Mesma menina, já tendo recebido imunoglobulina: o frasco traz anticorpos de doadores, e o resultado perde valor. Colha antes [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 762]].\n- Febre e tosse há dois dias, com RT-PCR positivo e exame normal: covid-19 aguda.\n\n> **Na prova:** o intervalo de semanas é a assinatura da SIM-P. RT-PCR negativo não a exclui.\n\n### Por que esta questão foi criada\n\nNo TEP de 2021, questão 40, a menina tinha RT-PCR positivo há dez dias, o que facilita a ligação com o vírus. Na vida real, muitas vezes ninguém notou a infecção. Por isso o caso aqui chega com exame negativo e história familiar.",
+  "correta": "**A: São compatíveis com SIM-P, uma complicação tardia da infecção.** O contato há cinco semanas cabe no intervalo descrito, de 2 a 6 semanas [[Red Book 2024, Coronavirus Disease 2019, p. 325]]. A sorologia positiva, em criança nunca vacinada, registra a infecção que passou sem sintomas. Febre, dor abdominal, olhos e coração completam o quadro. O resultado negativo do RT-PCR apenas diz que a fase de multiplicação do vírus acabou.",
+  "incorretas": {
+   "B": "**Exige RT-PCR positivo.** A definição aceita RT-PCR, antígeno, sorologia ou contato provável [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. Esperar um exame positivo na via aérea atrasaria o tratamento de uma criança com troponina alta. O erro vem de tratar a SIM-P como se fosse a covid-19 da primeira semana. Um RT-PCR positivo seria indispensável em outra pergunta: há infecção aguda agora?",
+   "C": "**Sem sintomas na infecção inicial.** Parece lógico que uma infecção silenciosa não deixe consequência grave. O Red Book diz o contrário: as infecções que antecedem a síndrome são muitas vezes leves ou assintomáticas [[Red Book 2024, Coronavirus Disease 2019, p. 325]]. Por isso a pergunta à família deve incluir quem adoeceu em casa, e não só se a criança teve tosse.",
+   "D": "**Covid-19 aguda, com antiviral.** A sorologia não marca doença aguda, e o RT-PCR negativo fala contra ela [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 438]]. O antiviral age na multiplicação do vírus, e o problema atual é a inflamação. O tratamento desta menina se apoia em suporte, imunoglobulina e corticoide [[Red Book 2024, Coronavirus Disease 2019, p. 328]]."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "325 e 328"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2063 e 2064 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "750, 751, 755 e 762 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "438 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "A palavra \"covid-19\" na história puxa o raciocínio como um ímã. Tire essa frase do enunciado por um momento e leia de novo.\n\n### Sem o irmão, o que sobra\n\nUm menino de 2 anos com oito dias de febre, olhos, boca, pele e mãos. São quatro dos cinco critérios principais da **doença de KAWASAKI**, a vasculite que ameaça as coronárias. Falta só o gânglio cervical [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 328]]. O diagnóstico já estaria feito.\n\nA sorologia positiva não desfaz essa conta. Ela registra que ele encontrou o vírus alguma vez, sem dizer quando nem se isso importa agora. O Red Book registra que, em fevereiro de 2022, cerca de 75% das crianças americanas já tinham sinal sorológico de infecção prévia [[Red Book 2024, Coronavirus Disease 2019, p. 326]]. ==Um exame que quase todos têm positivo ajuda pouco a separar doenças.==\n\n### O que separa as duas\n\n| | SIM-P | KAWASAKI | Este menino |\n|---|---|---|---|\n| Idade média | 8 a 12 anos | menos de 5 anos | 2 anos |\n| Sintomas digestivos | comuns, com dor intensa | incomuns, cerca de 20% | ausentes |\n| Pressão | baixa | normal | normal |\n| Miocárdio | com disfunção | normal ou pouco reduzido | troponina normal |\n| Linfócitos | baixos | em geral normais | normais |\n| Plaquetas | baixas | altas | altas |\n| Ferritina | elevada | em geral normal | normal |\n\nA comparação é do Nelson [[Nelson, 22ª ed., cap. 208, p. 1546]]. As sete linhas apontam para o mesmo lado, o que raramente acontece no plantão. A idade merece uma ressalva: no registro brasileiro, a mediana da SIM-P foi de 5 anos [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2062]]. Idade sozinha não decide.\n\n### Quando a tabela não resolve\n\nAs duas doenças se misturam. A Soperj reconhece que, em alguns casos, é praticamente impossível distingui-las [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 323]]. Cerca de 5% dos pacientes com KAWASAKI chegam em choque [[Nelson, 22ª ed., cap. 208, p. 1546]], e as coronárias também podem se dilatar na SIM-P. Felizmente, a imunoglobulina faz parte do tratamento das duas.\n\n### Por que o nome importa\n\n==O alvo do cuidado muda: miocárdio e pressão na SIM-P, coronárias em KAWASAKI.== Nos dois casos se faz ecocardiograma, mas a pergunta feita ao exame é diferente.\n\n> **Na prova:** criança pequena, plaquetas altas, pressão boa e barriga quieta falam por KAWASAKI, mesmo com covid-19 na família.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, na questão 40, mostrou uma menina de 4 anos com plaquetas de 490.000 e resposta SIM-P. O número alto era a parte que menos combinava. Esta questão percorre o caminho inverso: covid-19 na história e um quadro que é de KAWASAKI.",
+  "correta": "**D: Doença de KAWASAKI.** Febre há oito dias com quatro critérios principais fecha a forma clássica [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 328]]. Idade, plaquetas, linfócitos, ferritina e pressão reforçam a escolha [[Nelson, 22ª ed., cap. 208, p. 1546]]. A conduta é internar, fazer ecocardiograma e iniciar imunoglobulina sem esperar que o exame mostre alteração. O contato com covid-19 entra no prontuário, mas não muda o nome da doença.",
+  "incorretas": {
+   "A": "**SIM-P.** É o que a frase sobre o irmão sugere, e o intervalo de cinco semanas até combina. Só que olhos, boca, pele e mãos pertencem a um único grupo da definição da OMS, que exige dois [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. Faltam abdome, coração, circulação e coagulação. Seria a primeira hipótese se ele tivesse 9 anos, dor abdominal forte, hipotensão e plaquetas baixas.",
+   "B": "**Covid-19 aguda com manifestação de pele.** Exantemas de vários tipos foram descritos na infecção [[Nelson, 22ª ed., cap. 311, p. 2045]]. Mas ela não explica, em conjunto, oito dias de febre, lábios fissurados e mãos inchadas. A sorologia também não marca doença atual [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 438]]. Chamar de virose e esperar deixaria passar o período em que a imunoglobulina mais protege as coronárias.",
+   "C": "**Choque tóxico.** Divide com KAWASAKI o exantema e a vermelhidão das mucosas. O nome, porém, inclui choque, e a pressão aqui é normal. O critério da doença estafilocócica pede hipotensão e três ou mais órgãos envolvidos [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 328 e 329]]. Um escolar que piora em horas, com eritrodermia e pressão baixa, mudaria a resposta."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "323, 328 e 329 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "326"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 208 (Kawasaki Disease)",
+    "pagina": "1546"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2062 e 2063 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 311 (Coronaviruses)",
+    "pagina": "2045"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "438 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "O cirurgião examinou a barriga e tem razão em se preocupar com ela. Agora coloque o estetoscópio no peito: 136 batimentos por minuto, sem febre naquele momento.\n\n### O número que ninguém comentou\n\nDos 9 aos 16 anos, a frequência em repouso vai de 60 a 110 bpm [[Urgências e emergências pediátricas 2023 Soperj, cap. 2, p. 35]]. Dor e desidratação aceleram o coração. Mas ==taquicardia que continua quando a febre baixou e a dor foi tratada obriga a pensar no miocárdio==.\n\n### A SIM-P que se veste de apendicite\n\nA síndrome inflamatória multissistêmica pediátrica (SIM-P) dá dor abdominal, vômitos e diarreia na maioria dos pacientes, e pode imitar apendicite aguda [[cap. 31, p. 322]]. O Nelson descreve um subtipo sem os sinais de KAWASAKI, em que o abdome domina e parece cirúrgico [[Nelson, 22ª ed., cap. 311, p. 2045]]. As imagens podem mostrar parede intestinal espessada, líquido livre e gânglios mesentéricos aumentados [[cap. 311, p. 2045]]. É o que o ultrassom encontrou.\n\n### As pistas no hemograma\n\nApendicite costuma ser lembrada por leucócitos altos. Aqui chamam atenção duas quedas: linfócitos abaixo de 1.000 e plaquetas abaixo de 150.000. São exatamente os cortes que a definição americana de 2023 usa como envolvimento do sangue [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 327]]. Somados à covid-19 de quatro semanas atrás, dão nome à suspeita.\n\n### O que pedir, e por quê\n\n- **Troponina e pró-BNP:** mostram lesão e sobrecarga do miocárdio.\n- **Ecocardiograma:** mede a força do ventrículo e olha coronárias, valvas e pericárdio [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 762]].\n- **Eletrocardiograma:** arritmias aparecem em cerca de 12% [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 322]].\n- **Coagulograma, D-dímero, ferritina, função renal e hepática, culturas.**\n- **Sorologia para SARS-CoV-2,** antes de qualquer imunoglobulina [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 762]].\n\nPense também na segurança. ==Levar à anestesia uma criança com miocardite não reconhecida é um risco que um exame de sangue pode evitar.== Essa frase é raciocínio clínico, e não uma estatística de livro.\n\n### Mude um dado\n\n- Apêndice de 11 mm, com dor localizada e defesa: a apendicite volta à frente, mesmo com covid-19 recente. As duas coisas podem acontecer.\n- Pressão de 78 x 40 mmHg: primeiro estabilizar, com exames colhidos ao mesmo tempo.\n\n> **Na prova:** dor abdominal com febre, linfócitos e plaquetas baixos após covid-19: olhe o coração antes de operar.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, questão 40, já trazia dor abdominal difusa na SIM-P. O Revalida de 2026 colocou apendicite entre as opções de um caso parecido. Aqui o ultrassom está pronto, e a decisão é sobre o próximo passo.",
+  "correta": "**B: Dosar troponina e pró-BNP e fazer ecocardiograma.** Febre de quatro dias, sintomas digestivos, inflamação alta, linfócitos e plaquetas baixos e covid-19 há quatro semanas levantam SIM-P [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 327]]. O coração é o órgão que decide a gravidade, com sinais de disfunção em 51% a 90% dos pacientes [[cap. 31, p. 322]]. Marcadores e ecocardiograma mostram se ele precisa de terapia intensiva e de tratamento combinado.",
+  "incorretas": {
+   "A": "**Laparotomia exploradora.** A dor é real e intensa, e o medo de perder uma apendicite é justo. O ultrassom, porém, viu um apêndice normal, e os achados têm outra explicação. Operar agora não trata a inflamação e expõe um miocárdio talvez doente à anestesia. Seria a escolha diante de perfuração ou de apêndice doente na imagem, com o coração já avaliado.",
+   "C": "**Colonoscopia com biópsias.** Pensa em doença inflamatória intestinal. Faltam os meses de diarreia, a perda de peso e o sangue nas fezes. Um quadro de quatro dias, com taquicardia e plaquetas baixas, tem outra urgência. O exame ainda exige preparo e sedação. Ganha espaço quando a história é crônica e as infecções foram afastadas.",
+   "D": "**Alta com sintomáticos.** O apêndice normal alivia a equipe, e esse alívio é perigoso. Linfócitos de 620, plaquetas de 112.000 e proteína C reativa de 24 mg/dL não combinam com virose simples. A SIM-P pode evoluir para choque [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. Alta com reavaliação cabe a quem está bem, com exames normais e retorno garantido [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 767]]."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 2 (Abordagem do paciente grave na emergência)",
+    "pagina": "35 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "322 e 327 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 311 (Coronaviruses)",
+    "pagina": "2045"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "762 e 767 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2063 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Há duas perguntas escondidas aqui. Quanto de imunoglobulina? E o corticoide entra hoje ou fica guardado?\n\n### A conta\n\nA dose da **imunoglobulina** na SIM-P é de 2 g/kg [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 763]] [[Red Book 2024, Coronavirus Disease 2019, p. 328]]. Para 30 kg:\n\n30 kg x 2 g/kg = 60 g no total.\n\nÉ um volume grande de líquido para um ventrículo que está bombeando pior. Por isso o Red Book permite dividir quando há disfunção cardíaca: 1 g/kg por dia, por 2 dias [[Coronavirus Disease 2019, p. 328]]. Para ela, 30 g hoje e 30 g amanhã. ==A dose total continua 2 g/kg; o que muda é a velocidade.== O mesmo livro calcula pelo peso ideal e limita a 100 g [[Coronavirus Disease 2019, p. 328]].\n\n### Por que o corticoide entra junto\n\nA disfunção do ventrículo já define comprometimento cardíaco. A Soperj orienta, nesses pacientes, ==terapia combinada de imunoglobulina e corticoide== [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]]. Estudos observacionais associaram a combinação a recuperação cardíaca mais rápida e a menos disfunção nova ou persistente [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 763]].\n\nO raciocínio é simples. Esperar a falha para acrescentar o corticoide significa dar mais um ou dois dias de inflamação ao miocárdio.\n\n### A dose do corticoide muda de livro para livro\n\n| Fonte | Metilprednisolona inicial |\n|---|---|\n| Red Book 2024 [[Red Book 2024, Coronavirus Disease 2019, p. 328]] | 1 a 2 mg/kg por dia |\n| Pronto-Socorro USP [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 763]] | 1 a 2 mg/kg por dose, a cada 12 horas |\n| Tratado, casos moderados [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]] | 2 mg/kg por dia |\n| Tratado, casos graves [[cap. 24, p. 2068]] | pulso de 30 mg/kg por dia, por 3 dias |\n\nPara 30 kg, 2 mg/kg por dia são 60 mg. Nenhuma alternativa cobra a dose do corticoide, justamente porque as fontes não coincidem. Siga o protocolo do seu serviço e discuta com a reumatologia e a cardiologia.\n\n### O resto da prescrição\n\n- Monitor contínuo durante a infusão.\n- Ácido acetilsalicílico em dose baixa, se não houver risco de sangramento [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 765 e 766]].\n- Antibiótico mantido até as culturas.\n- Novo ecocardiograma e marcadores inflamatórios em série.\n\n> **Na prova:** SIM-P com coração doente: imunoglobulina 2 g/kg e corticoide, juntos, no primeiro dia.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, questão 40, parou no diagnóstico. A UFG, em 2021 e 2022, foi adiante e pediu o tratamento, com imunoglobulina e metilprednisolona como resposta. Aqui o peso entra na conta, e a dúvida é sobre a hora do corticoide.",
+  "correta": "**B: Imunoglobulina, 60 g no total, associada à metilprednisolona desde o início.** A dose de 2 g/kg dá 60 g para 30 kg [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 763]]. A disfunção do ventrículo e a troponina alta indicam o tratamento combinado desde o início [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]]. Com o coração afetado, a infusão pode ser dividida em 30 g por dia, por 2 dias [[Red Book 2024, Coronavirus Disease 2019, p. 328]]. A pressão normal permite preparar tudo com calma, sem adiar.",
+  "incorretas": {
+   "A": "**Corticoide só na falha.** A dose está certa, e o Tratado ainda aceita imunoglobulina sozinha nos quadros de menor gravidade [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]]. É daí que vem a dúvida. Esta menina, porém, tem ventrículo e troponina alterados, o que a coloca em outro grupo. Nele, adiar o corticoide abre mão da recuperação cardíaca mais rápida descrita com a associação [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 763]].",
+   "C": "**Imunoglobulina, 12 g.** Corresponde a 0,4 g/kg, dose diária de outros esquemas de imunoglobulina. A associação com o corticoide é correta, e isso torna a opção sedutora. Só que a menina receberia um quinto do necessário. Refaça a conta sempre: 12 divididos por 30 dão 0,4 g/kg.",
+   "D": "**Sem imunoglobulina, com remdesivir.** O remdesivir impede a multiplicação do vírus [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 754]]. Na SIM-P, o problema é a resposta imune tardia, e o Red Book baseia o tratamento em suporte, imunoglobulina e corticoide [[Red Book 2024, Coronavirus Disease 2019, p. 328]]. Há registro de corticoide isolado em formas leves [[Nelson, 22ª ed., cap. 311, p. 2048]], o que não é o caso de quem tem disfunção do ventrículo."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "754, 763, 765 e 766 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "328"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "331 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2068 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 311 (Coronaviruses)",
+    "pagina": "2048"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Antes de chamar de falha, defina o que seria sucesso. Você marcou a hora em que a infusão terminou?\n\n### Como é uma boa resposta\n\nCrianças com SIM-P costumam melhorar já nas primeiras 24 horas: a febre some, os órgãos funcionam melhor e a proteína C reativa cai [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 763]]. A Soperj espera a criança sem febre de 24 a 36 horas após o término da imunoglobulina. Se isso não acontece, pede intensificar o tratamento e chamar o reumatologista [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 333]].\n\nEste menino está com 40 horas, com febre, proteína C reativa em alta e ventrículo pior. São os três sinais da **SIM-P refratária**: ==febre que persiste, órgão que piora e inflamação que sobe== [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 763 e 764]].\n\n### Antes de subir a imunossupressão\n\nA primeira hipótese diante de febre persistente é infecção. O caso já informa que ela foi procurada de novo. Na prática, essa busca inclui culturas repetidas, cateteres, pulmão e abdome. ==Febre que continua pede nova busca de infecção antes de subir a dose do corticoide.== Quem recebe vários imunomoduladores tem risco maior de infecção [[cap. 43, p. 764]].\n\n### O degrau seguinte\n\nA USP indica pulso de metilprednisolona, de 10 a 30 mg/kg por dia, por 3 a 7 dias [[cap. 43, p. 764]]. O Red Book usa a mesma faixa [[Red Book 2024, Coronavirus Disease 2019, p. 328]]. Para 26 kg:\n\n- 26 x 10 = 260 mg por dia;\n- 26 x 30 = 780 mg por dia.\n\nO teto citado no Tratado é de 1 g por dia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]], e ele não é atingido.\n\n### E se o pulso não bastar?\n\n| Medicamento | O que bloqueia | Fonte |\n|---|---|---|\n| Anacinra | interleucina 1 | [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 764]] [[Red Book 2024, Coronavirus Disease 2019, p. 328]] |\n| Infliximabe | fator de necrose tumoral | [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 764]] [[Red Book 2024, Coronavirus Disease 2019, p. 328]] |\n| Tocilizumabe | interleucina 6 | [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]] |\n\nSão escolhas de especialista, apoiadas em opinião de especialistas, sem estudos que as comparem [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 764]]. Em 2023, a USP registrava que a anacinra não estava disponível no Brasil [[cap. 43, p. 764]].\n\nO Tratado menciona ainda uma segunda dose de imunoglobulina, de 1 a 2 g/kg [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]]. A USP e o Red Book não a colocam nesse degrau. Ela não aparece entre as opções para que a pergunta tenha uma só resposta.\n\n> **Na prova:** passadas 36 horas da imunoglobulina, com febre e coração piorando, suba o degrau: pulso de corticoide.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, questão 40, cobrou o reconhecimento da SIM-P. A UEPA, no mesmo ano, chamou atenção para a piora rápida e a febre que persiste. Aqui você decide o que fazer quando o primeiro tratamento não funciona.",
+  "correta": "**D: Passar a pulsos de metilprednisolona, de 260 a 780 mg por dia.** A janela de 24 a 36 horas passou [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 333]], e tudo o que deveria melhorar piorou. O pulso de 10 a 30 mg/kg por dia corresponde a 260 a 780 mg para 26 kg [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 764]]. Ele deve ser feito com monitor, controle de pressão e de glicose, e com a cardiologia acompanhando a função do ventrículo.",
+  "incorretas": {
+   "A": "**Manter e reavaliar em 72 horas.** A paciência seria aceitável com 12 horas de infusão e um menino melhorando. Com a fração de ejeção em queda, três dias são muito tempo. A USP avisa que muitos casos refratários continuam a piorar sem intervenção adicional [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 764]]. Reavaliar aqui é tarefa de horas.",
+   "B": "**Suspender imunomoduladores e iniciar remdesivir.** A opção supõe que o vírus voltou. A SIM-P é uma complicação pós-infecciosa [[Red Book 2024, Coronavirus Disease 2019, p. 325]], e retirar o freio da inflamação deixaria o coração sem proteção. O remdesivir pertence à covid-19 aguda de quem tem risco ou precisa de oxigênio [[Coronavirus Disease 2019, p. 327]]. Suspender o corticoide seria assunto se surgisse uma infecção grave.",
+   "C": "**Trocar por ácido acetilsalicílico em dose alta.** O Tratado cita de 50 a 80 mg/kg por dia somente quando a imunoglobulina não está disponível [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]]. Neste caso ela já foi dada. O papel atual do ácido acetilsalicílico na SIM-P é o de antiagregante, em dose de 3 a 5 mg/kg por dia [[Red Book 2024, Coronavirus Disease 2019, p. 328]]. Ele não substitui o corticoide."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "763 e 764 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "333 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "325, 327 e 328"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2068 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "O soro entrou e a menina piorou. O corpo dela acabou de responder a uma pergunta que o exame físico já fazia: que tipo de choque é este?\n\n### Leia os sinais em ordem\n\n- **Pressão sistólica de 70.** O limite inferior aos 7 anos é 70 + 2 x 7 = 84 mmHg [[Urgências e emergências pediátricas 2023 Soperj, cap. 2, p. 35]]. Há choque com hipotensão.\n- **Pele fria e enchimento lento.** Os vasos estão fechados para tentar manter a pressão.\n- **Fígado grande e estertores após o volume.** São os sinais de sobrecarga que se procuram depois de cada expansão [[cap. 2, p. 35]].\n- **Fração de ejeção de 33%.** O ventrículo não dá conta.\n\nÉ um choque **cardiogênico**, em que falta bomba, e não líquido. Na SIM-P, o choque ocorre em 32% a 76% dos pacientes, com frequência ligado ao miocárdio [[cap. 31, p. 322]].\n\n### Por que a adrenalina\n\nA Soperj escolhe adrenalina ou noradrenalina no choque refratário da SIM-P e é específica: ==com disfunção ventricular, a primeira escolha é a adrenalina== [[cap. 31, p. 331]]. Ela aumenta a força de contração e sustenta a pressão ao mesmo tempo. A noradrenalina age principalmente fechando vasos, o que obriga um ventrículo fraco a empurrar contra mais resistência.\n\n| Droga | O que faz de principal | Lugar neste caso |\n|---|---|---|\n| Adrenalina | força e pressão | primeira escolha |\n| Noradrenalina | pressão, por fechar vasos | melhor quando a pele está quente e o coração é bom |\n| Milrinona | força e relaxamento de vasos | associada, com a disfunção grave e a pressão recuperada |\n\nA posição da adrenalina e da milrinona vem da Soperj [[cap. 31, p. 331]]. O resto da tabela é fisiologia geral das drogas.\n\n### E o volume?\n\nEm choque cardiogênico, a orientação é começar com alíquotas de 5 mL/kg e reavaliar a cada uma [[cap. 2, p. 35]]. ==Estertor novo e fígado crescendo são ordem de parar.==\n\n### Ao mesmo tempo\n\nOxigênio e avaliação da via aérea, terapia intensiva, culturas e antibiótico, porque a sepse imita este quadro [[cap. 31, p. 331]]. Imunoglobulina e corticoide tratam a causa. A infusão pode ser dividida em 2 dias quando há disfunção [[Red Book 2024, Coronavirus Disease 2019, p. 328]].\n\n> **Na prova:** SIM-P, pele fria, fígado grande e ejeção baixa: menos soro, adrenalina.\n\n### Por que esta questão foi criada\n\nNo TEP de 2021, questão 40, a menina ainda tinha pressão e perfusão preservadas. A SIM-P pode mudar em horas, e o Revalida de 2026 já trouxe pressão baixa e ritmo de galope. Esta questão testa a decisão que vem depois do diagnóstico.",
+  "correta": "**A: Iniciar adrenalina em infusão contínua.** Há hipotensão, pele fria, congestão após o soro e fração de ejeção de 33%. A adrenalina é a primeira escolha quando existe disfunção ventricular [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]]. Pode ser iniciada em acesso periférico ou intraósseo bom, enquanto se providencia o central, conforme o protocolo do serviço. A meta é ver pulso, pele, diurese e pressão melhorarem.",
+  "incorretas": {
+   "B": "**Repetir 20 mL/kg.** É o reflexo treinado para a criança desidratada ou séptica. Aqui o teste já foi feito, com resposta ruim: estertores e a mesma pressão. Mais volume encharca o pulmão e distende um ventrículo que não esvazia. No choque cardiogênico, as alíquotas são de 5 mL/kg [[Urgências e emergências pediátricas 2023 Soperj, cap. 2, p. 35]], e devem parar ao primeiro sinal de sobrecarga.",
+   "C": "**Noradrenalina como droga única.** A Soperj a cita entre as opções do choque na SIM-P [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]], e por isso a alternativa engana. Seu melhor cenário é o da vasodilatação, com pele quente e pulso amplo. Esta menina já tem os vasos fechados. Aumentar a resistência sem ajudar a contração pode reduzir ainda mais o débito.",
+   "D": "**Milrinona como droga única.** Ela melhora a contração e aparece na mesma página como droga que pode ser associada na disfunção grave [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]]. O problema é a palavra \"única\". Por relaxar os vasos, tende a baixar a pressão, que já é de 70. Entra em cena com a pressão sustentada por outra droga."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 2 (Abordagem do paciente grave na emergência)",
+    "pagina": "35 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "322 e 331 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "328"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Três semanas depois da covid-19, com febre, vômitos e choque. Dá vontade de escrever SIM-P e seguir em frente. Há um detalhe na história que muda tudo, e ele não está no exame de sangue.\n\n### O relógio está errado para SIM-P\n\nA paciente adoeceu há 18 horas. A definição da OMS pede febre de 3 dias ou mais [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]]. A **síndrome do choque tóxico** é o oposto: ==começa de repente, com febre alta, vômitos, dor muscular e pressão que cai rápido==. A causa é uma toxina do *Staphylococcus aureus*, e uma das situações clássicas é a menstruação com absorvente interno [[Red Book 2024, Staphylococcus aureus, p. 768]].\n\n### Os critérios, conferidos\n\n| Critério do choque tóxico estafilocócico | Nesta adolescente |\n|---|---|\n| Febre de 38,9 °C ou mais | 39,8 °C |\n| Hipotensão | 76 x 40 mmHg |\n| Eritrodermia difusa | presente |\n| Três ou mais órgãos | digestivo, músculo, rim e plaquetas |\n| Descamação | só aparece de 1 a 2 semanas depois |\n\nOs critérios estão na Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 328 e 329]]. Acima de 10 anos, pressão sistólica abaixo de 90 mmHg já é hipotensão [[cap. 2, p. 35]]. A descamação não pode ser esperada hoje. É um critério para confirmar depois, e não para decidir agora.\n\n### Tratar é tirar a fonte\n\nO Red Book organiza o tratamento em três frentes [[Red Book 2024, Staphylococcus aureus, p. 778]]:\n\n1. **Suporte agressivo**, com volume e droga vasoativa quando necessário.\n2. **Controle da fonte**, com retirada do absorvente ou drenagem do foco.\n3. **Antibiótico em duas camadas**: um betalactâmico contra estafilococo e um inibidor da produção de proteínas, como a clindamicina. A vancomicina se acrescenta onde o estafilococo resistente é comum.\n\nA clindamicina tem um motivo elegante: ==a toxina é uma proteína, e parar a fábrica importa tanto quanto matar a bactéria==.\n\n### A hemocultura negativa não absolve\n\nNo choque tóxico, a hemocultura é muitas vezes negativa [[Staphylococcus aureus, p. 768]]. Colha, mas não deixe o tratamento depender dela. Culture também o foco.\n\n> **Na prova:** choque em horas, pele de queimadura de sol e absorvente interno: tire a fonte e comece antibiótico, com ou sem covid-19 na história.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, questão 40, colocou choque séptico entre os distratores da SIM-P. Outras bancas usaram o choque tóxico no mesmo papel. Aqui o distrator virou o diagnóstico, para treinar a exclusão que a própria definição exige.",
+  "correta": "**C: Retirar o absorvente, colher culturas e iniciar antibiótico contra estafilococo.** O início em horas, a eritrodermia, a hipotensão, os órgãos envolvidos e o absorvente formam o choque tóxico [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 328 e 329]]. Retirar a fonte e iniciar antibiótico contra estafilococo, com clindamicina associada, são medidas do primeiro atendimento [[Red Book 2024, Staphylococcus aureus, p. 778]]. A imunoglobulina pode ser considerada nos casos graves que não respondem [[Staphylococcus aureus, p. 778]].",
+  "incorretas": {
+   "A": "**Tratar como SIM-P, sem antibiótico.** A covid-19 recente é a isca. Mesmo quando a SIM-P é provável, a Soperj manda colher culturas e cobrir infecção até o resultado [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]]. O erro grave está em \"sem antibiótico\". Num quadro de horas, com fonte visível, isso deixaria a toxina circulando.",
+   "B": "**Aguardar a hemocultura.** Parece prudente, mas a cultura demora e, nesta doença, costuma vir negativa [[Red Book 2024, Staphylococcus aureus, p. 768]]. Um resultado sem crescimento seria lido como tranquilizador, e estaria errado. O correto é colher antes, se isso não atrasar, e tratar na mesma hora. A cultura serve para ajustar o antibiótico depois.",
+   "D": "**Ácido acetilsalicílico para KAWASAKI.** Mucosas e pele vermelhas aproximam as duas doenças. KAWASAKI, porém, em geral não é tão rápida nem tão grave [[Nelson, 22ª ed., cap. 227, p. 1699]], exige dias de febre e é incomum aos 14 anos. O ácido acetilsalicílico não trata toxina nem bactéria e ainda pode agravar o sangramento com 78.000 plaquetas."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2063 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Staphylococcus aureus)",
+    "pagina": "768 e 778"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "328, 329 e 331 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 2 (Abordagem do paciente grave na emergência)",
+    "pagina": "35 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 227 (Staphylococcus)",
+    "pagina": "1699"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "O laboratório escreve \"sorologia para SARS-CoV-2 reagente\". Reagente a quê? A resposta depende da peça do vírus que o teste procura.\n\n### Duas peças do mesmo vírus\n\nO SARS-CoV-2 tem quatro proteínas estruturais. Duas interessam hoje [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2062]]:\n\n- **Espícula (S):** a proteína que o vírus usa para entrar na célula.\n- **Nucleocapsídeo (N):** a que envolve o material genético, por dentro.\n\nA infecção apresenta o vírus inteiro, e o corpo produz anticorpos contra as duas. A vacina de RNA mensageiro ensina a fabricar apenas a espícula. Então:\n\n| História | Anti-espícula | Anti-nucleocapsídeo |\n|---|---|---|\n| Só infecção | positivo | positivo |\n| Só vacina de RNA mensageiro | positivo | negativo |\n| Vacina e infecção | positivo | positivo |\n\nO Red Book descreve esse padrão [[Red Book 2024, Coronavirus Disease 2019, p. 327]], e o Nelson conclui: ==o anticorpo contra o nucleocapsídeo indica infecção natural== [[Nelson, 22ª ed., cap. 311, p. 2046]].\n\n### A segunda metade: a hora da coleta\n\nA imunoglobulina é feita com o plasma de muitos doadores, e boa parte deles já teve contato com o vírus ou com a vacina. ==Depois da infusão, os anticorpos do frasco circulam na paciente e podem positivar o exame.== Por isso a USP manda colher a sorologia antes [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 762]], e o Nelson repete a orientação [[Nelson, 22ª ed., cap. 311, p. 2048]].\n\nÉ uma coleta de dois minutos. Quem esquece perde a informação por semanas.\n\n### O cuidado com o tratamento\n\nColher antes não é esperar o resultado. A amostra vai para o laboratório, e a imunoglobulina corre. A definição de caso aceita também o contato provável com alguém infectado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2063]], o que evita que a paciente fique sem tratamento por causa de um exame.\n\n### Limites do teste\n\n- A resposta de anticorpos varia muito, e algumas pessoas respondem pouco [[Nelson, 22ª ed., cap. 311, p. 2046]]. Um resultado negativo não exclui infecção.\n- O raciocínio vale para vacinas que usam só a espícula. A CoronaVac é feita com vírus inativados [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 31]], e os trechos consultados não discutem como interpretar o anti-nucleocapsídeo depois dela.\n\n> **Na prova:** vacinada com RNA mensageiro e suspeita de SIM-P: anticorpo contra o nucleocapsídeo, antes da imunoglobulina.\n\n### Por que esta questão foi criada\n\nEm 2021, quando o TEP trouxe a SIM-P na questão 40, quase nenhuma criança estava vacinada, e qualquer sorologia positiva bastava. A vacinação mudou a leitura do exame. A questão atualiza esse ponto.",
+  "correta": "**D: Anticorpo contra o nucleocapsídeo, colhido agora.** A vacina de RNA mensageiro não gera anticorpo contra o nucleocapsídeo, então ele aponta para infecção [[Nelson, 22ª ed., cap. 311, p. 2046]]. A coleta antes da imunoglobulina evita que anticorpos de doadores confundam o resultado [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 762]]. O Nelson recomenda exatamente esse teste em crianças com história de vacinação [[Nelson, 22ª ed., cap. 311, p. 2048]].",
+  "incorretas": {
+   "A": "**Anti-espícula, colhido agora.** O momento está certo, e o alvo está errado. A vacina de cinco meses atrás explica sozinha um resultado positivo [[Red Book 2024, Coronavirus Disease 2019, p. 327]]. A pergunta sobre infecção continuaria aberta. Esse teste bastaria em quem nunca foi vacinado, porque ali só a infecção poderia ter produzido o anticorpo.",
+   "B": "**Anti-espícula após a imunoglobulina.** Soma os dois erros. Além da vacina, os anticorpos dos doadores entram na conta. Um resultado positivo teria três explicações possíveis, e nenhuma forma de escolher entre elas. É o exame que se pede no dia seguinte, quando alguém percebe que esqueceu a coleta.",
+   "C": "**Anti-nucleocapsídeo após a imunoglobulina.** O alvo é o correto, o que torna a opção tentadora. O frasco, porém, pode conter anticorpos de doadores que tiveram covid-19. O resultado deixa de falar só da paciente. A regra vale para qualquer sorologia: colha antes de imunoglobulina ou de outro produto com anticorpos [[Nelson, 22ª ed., cap. 311, p. 2048]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2062 e 2063 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "327"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 311 (Coronaviruses)",
+    "pagina": "2046 e 2048"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "762 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "31 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Um exame piorou e todos os outros melhoraram. Em quem você acredita: no número isolado ou no menino que pediu para ir para casa?\n\n### O que a VHS mede de verdade\n\nA **VHS**, velocidade de hemossedimentação, mede a rapidez com que as hemácias descem em um tubo. Elas descem mais depressa quando há muita proteína no plasma, porque se empilham com mais facilidade. Na inflamação, o fígado produz essas proteínas, e a VHS sobe.\n\nA imunoglobulina também é proteína, e em grande quantidade. ==Depois da infusão, a VHS pode subir mesmo com a inflamação em queda.== A Soperj é direta: ela não deve ser usada como parâmetro de alta, porque a imunoglobulina pode elevá-la [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 333]].\n\n### Então, o que acompanhar?\n\n| O que olhar | Depois da imunoglobulina |\n|---|---|\n| Febre e estado geral | continuam valendo |\n| Proteína C reativa, ferritina, D-dímero | continuam valendo |\n| Troponina, pró-BNP, eletrocardiograma, ecocardiograma | continuam valendo |\n| VHS | não use |\n\n### A lista da alta\n\nA Soperj propõe estes parâmetros [[cap. 31, p. 333]]:\n\n- sem febre por mais de 48 horas, com melhora do estado geral e sem terapia de suporte;\n- boa aceitação da dieta e dos remédios por boca;\n- proteína C reativa, ferritina e D-dímero em queda progressiva;\n- eletrocardiograma e troponina normais, e pró-BNP em queda.\n\n==Decida pelo conjunto: criança bem, sem febre, com os outros marcadores em queda.== O menino cumpre a lista inteira.\n\n### O que vai na receita e na agenda\n\n- **Ácido acetilsalicílico, 3 a 5 mg/kg por dia**, até a reavaliação entre a 6ª e a 8ª semana, com plaquetas e proteína C reativa normais e ecocardiograma sem alteração coronariana [[cap. 31, p. 333]].\n- **Corticoide em redução gradual.** O Tratado descreve 2 a 3 semanas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]].\n- **Consulta em uma semana**, com exames [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 333]].\n- **Ecocardiograma repetido:** toda semana se houver alteração, ou duas semanas depois do último, se ele era normal [[cap. 31, p. 333]].\n- **Vacinas de vírus vivos adiadas por 12 meses** após a imunoglobulina, segundo a Soperj [[cap. 31, p. 333]].\n\n> **Na prova:** depois da imunoglobulina, siga a proteína C reativa. A VHS perde o valor.\n\n### Por que esta questão foi criada\n\nA VHS de 80 mm fazia parte do caso do TEP de 2021, questão 40, como marcador de inflamação. O mesmo exame, dias depois do tratamento, passa a enganar. Vale conhecer os dois momentos.",
+  "correta": "**A: É efeito esperado da imunoglobulina e não impede a alta.** Febre, estado geral, proteína C reativa, ferritina, D-dímero e marcadores do coração apontam todos para melhora. A VHS subiu por causa da proteína infundida, e a Soperj orienta não usá-la como critério [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 333]]. A alta pode ser planejada, com ácido acetilsalicílico em dose baixa, corticoide em redução e retorno marcado.",
+  "incorretas": {
+   "B": "**SIM-P refratária.** Ela existe e tem um retrato claro: febre persistente, piora dos órgãos e marcadores em alta [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 763 e 764]]. O menino mostra o contrário em cada item. Dar um pulso por causa da VHS traria hipertensão, hiperglicemia e risco de infecção sem benefício. Se a proteína C reativa subisse junto com a febre, a conversa seria outra.",
+   "C": "**Infecção hospitalar.** A preocupação é razoável em quem usa corticoide e passou dias internado. Faltam os sinais: não há febre nem queda do estado geral, e a proteína C reativa cai. Antibiótico amplo exige um motivo melhor do que um exame sabidamente alterado pelo tratamento. Cateter doloroso, tosse nova ou febre reabririam a hipótese.",
+   "D": "**Dose insuficiente.** A resposta à imunoglobulina se avalia pela febre, de 24 a 36 horas após o fim da infusão [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 333]]. Ele está bem há 60 horas. Uma nova dose elevaria ainda mais a VHS e alimentaria o mesmo engano. Também traria volume e custo desnecessários."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "333 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2068 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "763 e 764 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "alerta": "Esquemas, idades e grupos prioritários da vacina contra a covid-19 mudam com frequência. As fontes desta questão foram escritas entre 2021 e 2024. Confira o calendário vigente antes de orientar uma família.",
+  "conceito": "\"Doutor, o coração dele já sofreu uma vez. Por que arriscar de novo?\" Uma pergunta dessas não se responde com \"é seguro\" e pronto. Ela merece números e uma comparação honesta.\n\n### O medo tem fundamento?\n\nTem. Casos raros de **miocardite e pericardite** foram descritos em adolescentes e adultos jovens depois de vacinas de RNA mensageiro, com mais frequência após a segunda dose [[Red Book 2024, Coronavirus Disease 2019, p. 330]]. O risco é maior no sexo masculino e aparece nos primeiros dias [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2070]]. Negar isso faz a família perder a confiança.\n\n### O que falta na conta da família\n\nA alternativa à vacina não é risco zero. É encontrar o vírus sem proteção atualizada.\n\n| | Depois da vacina de RNA mensageiro | Depois da infecção |\n|---|---|---|\n| Risco de miocardite | raro | até 6 vezes maior |\n| Gravidade | mais leve, internação de 1 a 2 dias | maior |\n\nOs dados são do Red Book [[Red Book 2024, Coronavirus Disease 2019, p. 330]]. O Tratado chega à mesma direção, com internação média de 3 dias nos casos ligados à vacina [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2070]]. ==A infecção machuca o coração mais vezes do que a vacina.==\n\n### E quem já teve SIM-P?\n\nO Red Book resume um estudo com 185 crianças vacinadas depois da síndrome: não houve eventos graves, miocardite nem retorno da SIM-P. Muitos especialistas consideram que o benefício supera o risco quando duas condições são atendidas [[Red Book 2024, Coronavirus Disease 2019, p. 331]]:\n\n1. recuperação clínica, com função cardíaca de volta ao normal;\n2. ==pelo menos 90 dias desde o diagnóstico==.\n\nA Soperj repete os dois pontos [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 334]]. Ele tem oito meses de intervalo e coração normal.\n\n### Oriente também o depois\n\nDor no peito, falta de ar ou palpitação nos dias seguintes à vacina pedem avaliação no mesmo dia [[Red Book 2024, Coronavirus Disease 2019, p. 330]]. Dizer isso não assusta. Mostra que existe um plano.\n\n### Não confunda com outra espera\n\nAs vacinas de vírus vivos, como a tríplice viral e a de varicela, têm outra regra depois da imunoglobulina. A Soperj orienta adiá-las por 12 meses [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 333]]. O motivo é a eficácia: os anticorpos recebidos neutralizam o vírus vacinal. A vacina contra a covid-19 não é de vírus vivo.\n\n> **Na prova:** SIM-P prévia não proíbe a vacina. Recuperado, com coração normal e 90 dias passados, pode vacinar.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, na questão 40, é anterior à vacinação de crianças. Hoje a dúvida da família aparece no consultório, meses depois da alta. A questão cobra os critérios de segurança, que mudam menos do que o calendário.",
+  "correta": "**B: Vacinar, porque ele se recuperou e já passaram mais de 90 dias.** A recuperação foi completa, o ecocardiograma é normal e o intervalo passou dos 90 dias citados pelo Red Book [[Red Book 2024, Coronavirus Disease 2019, p. 331]]. O risco de miocardite pela infecção é até 6 vezes maior do que pela vacina [[Coronavirus Disease 2019, p. 330]]. A conversa deve reconhecer o medo, explicar os sinais de alerta e deixar o registro no prontuário.",
+  "incorretas": {
+   "A": "**Contraindicação permanente.** Parece a escolha mais prudente, mas troca um risco pequeno por outro maior. A reinfecção pode trazer covid-19 grave e, em teoria, nova SIM-P, e a vacina reduz esse risco [[Red Book 2024, Coronavirus Disease 2019, p. 331]]. O adiamento faz sentido enquanto a função cardíaca não voltou ao normal ou nos primeiros 90 dias.",
+   "C": "**Anticorpo contra a espícula negativo.** A ideia é não vacinar quem já tem defesa. Nenhuma das fontes consultadas usa sorologia para decidir. Quem teve covid-19 também recebe a vacina, porque a proteção é melhor com a vacinação em dia [[Red Book 2024, Coronavirus Disease 2019, p. 329]]. Depois de uma SIM-P, o exame provavelmente viria positivo e só adiaria a proteção.",
+   "D": "**Cateterismo antes da vacina.** Quer garantir que as coronárias estejam perfeitas. O que se pede é recuperação clínica e função cardíaca normal [[Red Book 2024, Coronavirus Disease 2019, p. 331]], e o ecocardiograma já mostrou isso. O cateterismo é invasivo. Teria lugar na investigação de aneurismas importantes ou de isquemia, decidida pela cardiologia, e não como passaporte para vacinar."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "329, 330 e 331"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2070 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "333 e 334 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Classificar serve para uma coisa: decidir quem volta para casa. Por isso vale fazer a pergunta certa na ordem certa.\n\n### Três perguntas em fila\n\n1. **Há pneumonia?** Se não houver pneumonia nem falta de oxigênio, é leve.\n2. **Falta oxigênio ou há grande esforço?** Se sim, é grave.\n3. **Algum órgão está falhando?** Choque, síndrome do desconforto respiratório agudo ou falência de órgãos tornam o caso crítico.\n\nO menino responde sim, não e não. ==Pneumonia sem queda da saturação é a forma moderada== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2064]].\n\n### Confira a respiração com o relógio\n\nDe 1 a 5 anos, respiração rápida começa em 40 por minuto [[cap. 24, p. 2065]]. Ele tem 28. Conte por um minuto inteiro, com a criança calma e de preferência sem febre. Uma contagem com choro engana.\n\n### Onde os livros não batem\n\nA linha entre moderada e grave muda conforme a fonte. Vale conhecer, porque a banca pode seguir qualquer uma.\n\n| Fonte | Moderada | Grave, pela saturação |\n|---|---|---|\n| Tratado [[cap. 24, p. 2064]] | pneumonia sem hipoxemia | abaixo de 92% |\n| Soperj, com critérios da OMS [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 439]] | pneumonia sem taquipneia, dispneia nem hipoxemia | abaixo de 90% |\n| Nelson [[Nelson, 22ª ed., cap. 311, p. 2042]] | doença pulmonar com 94% ou mais | abaixo de 94%, ou mais de 30 irpm |\n\nPor esse motivo o caso foi montado com 97% e respiração normal: as três fontes concordam. ==Se a saturação fosse de 93%, a resposta dependeria do livro.== Com o número no limite, trate a criança, e não a etiqueta.\n\nRepare no corte de 30 irpm do Nelson: ele não separa idades. Um lactente normal pode respirar mais rápido do que isso. Na criança pequena, prefira o corte por idade.\n\n### Precisava da radiografia?\n\nO diagnóstico de pneumonia já nasce da ausculta. O Nelson alerta que a imagem não deve ser o único critério para graduar a doença [[cap. 311, p. 2042]]. O que mais pesa, sobretudo nos pequenos, é a oxigenação.\n\n### E a conduta?\n\nForma moderada, sem fator de risco e sem sinal de alarme, pode ser tratada em casa, com retorno orientado [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 439]]. Sem corticoide, e com antibiótico só se houver suspeita de infecção bacteriana [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2067]]. A internação entra se ele parar de beber, se a saturação cair, se houver doença de base ou se a família não conseguir voltar.\n\n### Mude um dado\n\n- Mesma ausculta, saturação de 88%: grave, por qualquer das fontes.\n- Pulmões limpos, 98%, só coriza e febre: leve.\n\n> **Na prova:** pneumonia com boa saturação é moderada. Quem decide o \"grave\" é o oxigênio e o esforço, e não a mancha na radiografia.\n\n### Por que esta questão foi criada\n\nNo TEP de 2021, a covid-19 apareceu pela complicação, na questão 40. Fuvest e SES-GO cobraram a classificação da fase aguda. A questão traz um pulmão alterado em uma criança bem, situação em que se erra para os dois lados.",
+  "correta": "**C: Moderada.** Estertores localizados e infiltrado indicam pneumonia. Saturação de 97%, 28 irpm e ausência de retrações afastam a forma grave [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2064 e 2065]]. O bom estado geral permite tratar em casa, com antitérmico, líquidos, sinais de alarme por escrito e reavaliação marcada.",
+  "incorretas": {
+   "A": "**Assintomática.** Só vale para quem tem teste positivo e nenhum sintoma. Ele tem febre e tosse. O engano aparece quando se confunde \"está ótimo\" com \"não tem sintomas\". Se a irmã sem queixas tivesse o exame positivo na mesma visita, a palavra caberia a ela.",
+   "B": "**Leve.** O menino brinca e bebe, e a impressão geral é de doença leve. A definição, porém, exige ausência de pneumonia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2064]]. O achado no pulmão muda a categoria e pede reavaliação mais próxima. Sem os estertores e o infiltrado, com a mesma saturação, a resposta seria esta.",
+   "D": "**Grave.** A palavra \"infiltrado\" assusta. Só que gravidade vem de hipoxemia, gemido, retração intensa, sonolência ou incapacidade de se alimentar [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2065]]. Nada disso está presente. Rotular como grave levaria a internação, corticoide e exames sem necessidade. Uma saturação de 88% faria a mesma radiografia ganhar outro peso."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2064, 2065 e 2067 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "439 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 311 (Coronaviruses)",
+    "pagina": "2042"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "O que essa família quer dizer com \"tratamento completo\"? Muitas vezes, quer sair com a certeza de que nada foi esquecido. Isso se resolve com um plano, e não com uma lista de remédios.\n\n### A forma é leve\n\nSem pneumonia e sem queda da saturação, a doença é leve [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2064]]. Mais de 90% das infecções pediátricas ficam entre sem sintomas, leves e moderadas [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 748]]. Nessa faixa, o corpo resolve sozinho, e o papel do médico é aliviar e vigiar.\n\n### O que faz parte da receita\n\n- **Dipirona ou paracetamol** para febre com desconforto ou dor [[cap. 43, p. 752]].\n- **Líquidos e alimentação** conforme a aceitação.\n- **Isolamento** pelo prazo da norma vigente.\n- **Sinais de alarme escritos,** com o caminho para voltar.\n\n### Os sinais que fazem voltar\n\nA Soperj lista [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 439]]: febre alta por mais de 3 dias, falta de ar ou saturação abaixo de 95%, cianose, prostração intensa, dor abdominal forte e persistente, vômitos persistentes e pouca urina. ==Uma família que sabe quando voltar está mais bem tratada do que uma que levou três caixas de remédio.==\n\nAcrescente um recado sobre o futuro. Febre que reaparece de 2 a 6 semanas depois, com dor abdominal, manchas ou olhos vermelhos, pede avaliação, porque pode ser a síndrome inflamatória multissistêmica [[Red Book 2024, Coronavirus Disease 2019, p. 325]].\n\n### O que ficou pelo caminho\n\n| Medicamento | O que se sabe |\n|---|---|\n| Azitromicina, nitazoxanida, hidroxicloroquina | contraindicadas para tratar covid-19, por falta de benefício em estudos [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 440]] |\n| Zinco e vitaminas | sem indicação, exceto na carência [[cap. 42, p. 440]] |\n| Corticoide | reservado para quem tem hipoxemia [[cap. 42, p. 440]] |\n\n==Na forma leve de uma criança saudável, não há tratamento específico recomendado== [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 754]].\n\n### Mude um dado\n\n- Mesma menina com asma e sibilos: entram broncodilatador e, se for crise de asma, corticoide. O alvo passa a ser a asma.\n- Imunossupressão grave: discuta antiviral com especialista, conforme o que estiver disponível.\n\n> **Na prova:** covid-19 leve em criança saudável é sintomático e sinal de alarme. Qualquer pacote de remédios é distrator.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, questão 40, tratou da forma mais grave e rara. O mais comum no consultório é este caso. O ENARE de 2024 também cobrou a orientação de sinais de alarme, e aqui ela disputa espaço com a pressão da família por remédios.",
+  "correta": "**C: Dipirona ou paracetamol, líquidos e orientação dos sinais de alarme.** Febre baixa, boa hidratação, pulmão limpo e 98% de saturação definem a forma leve [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2064]]. Antitérmico, líquidos, isolamento e sinais de alarme são o que a USP recomenda [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 752]]. Combine um contato de reavaliação, principalmente se a febre passar do terceiro dia. Isso responde à preocupação da família melhor do que outra caixa.",
+  "incorretas": {
+   "A": "**Azitromicina e zinco.** A dupla ficou famosa no começo da pandemia. Estudos randomizados não mostraram benefício, e a Soperj contraindica a azitromicina para esse fim. O zinco também não tem indicação sem carência [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 440]]. O antibiótico só entraria com suspeita de infecção bacteriana, que não aparece no exame.",
+   "B": "**Prednisolona e broncodilatador.** O corticoide ajudou quem precisava de oxigênio, e daí veio a ideia de antecipá-lo. Na forma leve não há indicação [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 753]]. O broncodilatador não age em tosse sem chiado, e a USP restringe os dois a quem tem asma [[cap. 43, p. 753]]. Se ela fosse asmática em crise, a conversa mudaria.",
+   "D": "**Nitazoxanida e vitamina D.** A nitazoxanida é antiparasitário e está na lista dos contraindicados para covid-19 [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 440]]. A vitamina D em dose alta também não trata a infecção e pode causar excesso de cálcio. A suplementação habitual, quando indicada pela idade ou por carência, segue em separado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2064 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "748, 752, 753 e 754 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "439 e 440 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "325"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Multiplique primeiro. Depois faça a pergunta que evita o erro: essa dose tem teto?\n\n### A conta em duas etapas\n\n1. 52 kg x 0,15 mg/kg = 7,8 mg.\n2. A dose máxima é de 6 mg por dia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 440]].\n\nComo 7,8 passa do teto, prescreve-se **6 mg, uma vez ao dia**. ==A dose por peso nunca ultrapassa a dose máxima.==\n\nQuando o teto entra em ação? Divida 6 por 0,15 e encontrará 40 kg. A partir desse peso, a resposta é sempre 6 mg. Um truque simples, que economiza calculadora no plantão.\n\n| Peso | 0,15 mg/kg | Dose a prescrever |\n|---|---|---|\n| 12 kg | 1,8 mg | 1,8 mg |\n| 24 kg | 3,6 mg | 3,6 mg |\n| 40 kg | 6 mg | 6 mg |\n| 52 kg | 7,8 mg | 6 mg |\n\n### Ele precisa mesmo do corticoide?\n\nSim. A dexametasona reduziu mortes em adultos hospitalizados que precisavam de oxigênio, e a pediatria aproveitou esse dado. A Soperj sugere considerar o corticoide em crianças com saturação de 92% ou menos [[cap. 42, p. 440]]. O Red Book o recomenda para quem está em alto fluxo, ventilação não invasiva ou invasiva [[Red Book 2024, Coronavirus Disease 2019, p. 328]]. Ele está em alto fluxo, e todas as fontes concordam.\n\nA duração também varia um pouco: até 10 dias ou até a alta, o que vier antes [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 440]]; de 3 a 10 dias no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]].\n\n### Por que não dar a todos?\n\nPorque o benefício aparece quando a inflamação do pulmão domina. ==Em quem não precisa de oxigênio, o corticoide traz efeitos adversos sem ganho demonstrado.== O Tratado diz para não prescrevê-lo na forma moderada [[cap. 24, p. 2067]].\n\n### Cuidado com o reflexo do crupe\n\nNo crupe, muitos usam 0,6 mg/kg em dose única. A droga é a mesma, com outra finalidade e outro esquema. Copiar a dose de uma doença para outra é um erro frequente com a dexametasona.\n\n### Mude um dado\n\n- Se só houver metilprednisolona, a Soperj aceita dose equivalente [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 440]]. O Tratado cita 1 mg/kg por dia, com máximo de 40 mg [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2068]]. Para ele, 52 mg pela conta e 40 mg pelo teto.\n\n> **Na prova:** dexametasona na covid-19 com oxigênio: 0,15 mg/kg, máximo de 6 mg.\n\n### Por que esta questão foi criada\n\nO corticoide aparece no TEP de 2021, questão 40, em volta da SIM-P. Na covid-19 pulmonar, a droga, a dose e o motivo são outros. A questão separa as duas situações e treina a dose máxima, erro fácil em adolescentes.",
+  "correta": "**A: 6 mg.** A conta por peso dá 7,8 mg e esbarra no máximo de 6 mg por dia [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 440]]. A indicação está presente, porque ele satura 88% e usa alto fluxo [[Red Book 2024, Coronavirus Disease 2019, p. 328]]. Acompanhe glicemia, pressão e sinais de infecção. Reavalie todos os dias e suspenda quando ele tiver alta ou completar 10 dias.",
+  "incorretas": {
+   "B": "**7,8 mg.** É o resultado correto da multiplicação e a resposta mais tentadora. Falta o último passo. O teto existe porque os estudos em adultos usaram 6 mg, e doses maiores não eram o que se testou. Em um menino de 30 kg, a dose por peso, de 4,5 mg, valeria sem correção.",
+   "C": "**15,6 mg.** Corresponde a 0,3 mg/kg, o dobro da dose. Costuma surgir quando alguém repete a dose a cada 12 horas sem perceber que ela já é diária. Nesta indicação a dexametasona é dada uma vez ao dia [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 440]]. Leia sempre se o número do livro é por dose ou por dia.",
+   "D": "**0,6 mg.** O número lembra o crupe, em que se fala em 0,6 mg por quilo. Aqui apareceu sem o quilo, e a dose ficaria dez vezes menor que a correta. É um bom exemplo de como a unidade se perde na conversa. Escreva a conta na prescrição: peso, dose por quilo e máximo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2067 e 2068 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "440 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "328"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "O teste disse não. A história diz sim, três vezes: mãe doente, sintomas compatíveis e perda do olfato. Quem merece mais crédito?\n\n### Comece pela chance antes do teste\n\nTodo exame precisa ser lido junto com a probabilidade que existia antes dele. Neste menino ela é alta. A perda do olfato sem congestão nasal é um dado de peso, mais lembrado em adolescentes [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 750]], e o Red Book a considera entre os sintomas mais específicos [[Red Book 2024, Coronavirus Disease 2019, p. 325]].\n\nO teste de antígeno tem sensibilidade em torno de 84% e especificidade acima de 98% [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 438]]. Traduzindo:\n\n- **positivo** quase sempre é verdade;\n- **negativo** deixa escapar parte dos infectados, cerca de 16 em cada 100 com esse valor.\n\n==Antígeno positivo confirma. Antígeno negativo, com história forte, não exclui.==\n\n### O dia também conta\n\nA Soperj sugere colher a partir de 24 horas de sintomas e de preferência antes do quinto dia [[cap. 42, p. 438]]. Ele está no primeiro. A carga viral pode ainda estar subindo, e o antígeno depende dela mais do que o teste molecular.\n\n### Então, o próximo passo\n\nO Tratado é direto: caso suspeito com antígeno negativo deve fazer teste molecular [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2065]]. O **RT-PCR** procura o material genético do vírus e é o exame de referência.\n\n| Exame | Pergunta que responde |\n|---|---|\n| Antígeno | há bastante vírus agora? |\n| RT-PCR | há material do vírus agora? |\n| Sorologia | já houve contato com o vírus? |\n\n### Enquanto o resultado não chega\n\nO avô em quimioterapia tem risco de doença grave. ==O isolamento começa na suspeita, e não na confirmação.== Quarto separado, máscara, janelas abertas e higiene das mãos. O avô, que também foi exposto, deve falar com a equipe de oncologia.\n\nPeça ainda pesquisa de influenza, se disponível. Os sintomas se parecem, e existe tratamento específico [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 438]].\n\n> **Na prova:** história forte e antígeno negativo: teste molecular, com isolamento mantido.\n\n### Por que esta questão foi criada\n\nNo TEP de 2021, questão 40, o RT-PCR já vinha pronto e positivo. A Verbena, em 2024, cobrou a escolha do teste. Aqui o primeiro exame discorda da história, e um familiar vulnerável torna o erro mais caro.",
+  "correta": "**D: Manter o isolamento e colher teste molecular.** O contato em casa e os sintomas mantêm a suspeita alta depois de um antígeno negativo, e o Tratado pede teste molecular nessa situação [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2065]]. O isolamento segue até o resultado, principalmente por causa do avô. Se o RT-PCR também for negativo e a suspeita continuar, repetir a coleta é razoável [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 438]].",
+  "incorretas": {
+   "A": "**Covid-19 excluída.** Seria confortável, e o menino voltaria a ver televisão com o avô. O antígeno perde uma parte dos infectados [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 438]], e o contato domiciliar pesa muito. A mesma leitura seria mais aceitável em uma criança sem sintomas, sem contato e em período de baixa circulação do vírus.",
+   "B": "**Sorologia para decidir hoje.** Anticorpos levam cerca de 10 dias para serem detectados [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 438]]. No primeiro dia, um resultado negativo não diz nada, e um positivo pode vir de infecção antiga ou de vacina. O exame é útil na suspeita de SIM-P, semanas depois da infecção.",
+   "C": "**Tomografia de tórax.** No início da pandemia, a imagem chegou a substituir testes que faltavam. Hoje ela não é exame de rotina e fica reservada aos casos graves [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 439]]. Um menino sem falta de ar receberia radiação sem resposta para a pergunta principal. O pulmão pode estar normal, e a infecção, presente."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "750 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "325"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "438 e 439 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2065 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Imagine a casa depois da festa. Há copos na mesa, mas os convidados já foram embora. O RT-PCR às vezes encontra só os copos.\n\n### O que o exame realmente detecta\n\nO **RT-PCR** procura pedaços do material genético do vírus. Não informa se o vírus está inteiro, nem se consegue infectar alguém. O Nelson explica que testes podem continuar positivos por muitos dias e que essa detecção tardia representa restos não viáveis, incapazes de se multiplicar [[Nelson, 22ª ed., cap. 311, p. 2046]].\n\n==RT-PCR positivo quer dizer material do vírus presente. Não quer dizer, sozinho, pessoa contagiosa.==\n\n### Quando a transmissão termina\n\nO mesmo capítulo dá uma referência prática [[cap. 311, p. 2046]]:\n\n| Pessoa | Em geral deixa de transmitir após |\n|---|---|\n| Imunidade normal | 10 dias |\n| Imunidade comprometida | 21 dias |\n\nO menino é saudável e está no 18º dia. O Red Book também descreve infecciosidade até cerca de 10 dias depois do início dos sintomas, na maioria das pessoas [[Red Book 2024, Coronavirus Disease 2019, p. 326]].\n\n### Então, com que critério se libera?\n\nPelo tempo e pelos sintomas. A Soperj, em 2023, usava 10 dias desde o início, com 24 horas sem febre e melhora. Para quadros graves ou imunossuprimidos, 20 dias [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 441]]. O Red Book de 2024 já registrava prazo menor nos casos leves nos Estados Unidos, de 5 dias, com máscara até o décimo [[Red Book 2024, Coronavirus Disease 2019, p. 329]].\n\nOs prazos mudam conforme o país e o ano. O raciocínio permanece: ==em criança saudável e recuperada, não se pede RT-PCR para liberar==.\n\n### O custo de um exame desnecessário\n\nDias de aula perdidos, pais sem trabalhar e um rótulo injusto. Antes de pedir um teste, pergunte o que fará com cada resultado. Se nenhum deles muda a conduta, não peça.\n\n### Quando o positivo tardio importa\n\n- **Imunossupressão grave:** a eliminação de vírus viável pode durar meses, e o teste ajuda a decidir [[Coronavirus Disease 2019, p. 329]].\n- **Sintomas novos, com contato recente:** pense em reinfecção ou em outro vírus.\n\n> **Na prova:** passou o prazo, está bem e tem imunidade normal: RT-PCR positivo é resto, e não transmissão.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, questão 40, usou RT-PCR positivo dez dias antes para ligar a doença ao vírus. A UFPR, em 2024, cobrou o que significa um RT-PCR que continua positivo. Esta questão leva a dúvida para o portão da escola.",
+  "correta": "**B: O exame provavelmente detecta restos do vírus, sem risco relevante de transmissão.** No 18º dia, saudável e recuperado, o achado mais provável é material viral sem capacidade de infectar [[Nelson, 22ª ed., cap. 311, p. 2046]]. Ele cumpriu até o prazo mais longo usado para quadros leves [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 441]]. A conduta é liberar, com um relatório que explique o motivo à escola, e não repetir o exame.",
+  "incorretas": {
+   "A": "**Isolar até negativar.** Foi prática comum no início da pandemia e ainda soa prudente. Pode manter uma criança saudável em casa por semanas sem proteger ninguém. O teste para encerrar isolamento tem lugar na imunossupressão grave, em que o vírus viável persiste por mais tempo [[Red Book 2024, Coronavirus Disease 2019, p. 329]].",
+   "C": "**Reinfecção.** Existe, mas costuma pedir uma história nova: sintomas que voltam ou um contato recente, passado algum tempo da primeira infecção. O Cloherty descreve reinfecções a partir de 3 meses [[Cloherty, 9ª ed., cap. 48, p. 706]]. No 18º dia, sem sintomas, a explicação simples é o mesmo episódio.",
+   "D": "**Covid longa com antiviral.** Covid longa se define por sintomas que persistem ou aparecem depois da infecção, e ele não tem nenhum. Um exame positivo não faz esse diagnóstico. O Nelson descreve cansaço, dor de cabeça, falta de ar e outros sintomas, com avaliação dirigida ao que mais atrapalha [[Nelson, 22ª ed., cap. 311, p. 2045 e 2046]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 311 (Coronaviruses)",
+    "pagina": "2045 e 2046"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "326 e 329"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "441 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 48 (Viral Infections)",
+    "pagina": "706"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Nas primeiras semanas de 2020, muitos bebês foram levados para longe da mãe logo depois do parto. Parecia o mais seguro. Os dados que vieram depois contaram outra história.\n\n### Por onde o bebê se infecta\n\nA transmissão durante a gravidez é possível, mas incomum [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2062]]. A maior parte das infecções neonatais vem do ambiente depois do nascimento, e o Cloherty estima cerca de 30% por via vertical [[Cloherty, 9ª ed., cap. 48, p. 706]]. A via que importa, portanto, é a respiratória, de qualquer pessoa da casa.\n\nE o leite? O material genético do vírus já foi encontrado nele, mas vírus capaz de infectar não foi isolado [[cap. 48, p. 708]]. ==O cuidado é com a respiração da mãe, e não com o leite.==\n\n### O que funciona\n\nO Cloherty compara duas situações [[cap. 48, p. 708]]:\n\n- sem separação e sem nenhuma medida de prevenção, a chance de infecção tardia foi 4 vezes maior;\n- com máscara, higiene das mãos e limpeza da pele, bebês em contato pele a pele com mães infectadas não adoeceram.\n\nOu seja, ==o que protege é a barreira, e não a distância permanente==.\n\n### A receita da maternidade\n\n| Momento | O que fazer |\n|---|---|\n| Sempre que pegar o bebê | máscara bem ajustada e mãos limpas |\n| Amamentação | ao seio, com os mesmos cuidados |\n| Entre as mamadas | berço afastado, cerca de 2 metros se houver espaço |\n| Visitas | evitar, sobretudo de quem tem sintomas |\n| Extração de leite | bomba limpa entre os usos |\n\nO Red Book confirma alojamento conjunto [[Red Book 2024, Coronavirus Disease 2019, p. 331]] e amamentação com máscara e mãos lavadas [[Coronavirus Disease 2019, p. 332]]. O bebê não usa máscara.\n\n### E a via de parto?\n\nA covid-19, sozinha, não indica cesárea [[Cloherty, 9ª ed., cap. 48, p. 708]]. A decisão segue as razões obstétricas de sempre.\n\n### Mude um dado\n\n- Mãe com falta de ar, sem condição de cuidar: outra pessoa saudável cuida do bebê e oferece o leite ordenhado.\n- Bebê prematuro com desconforto respiratório: UTI neonatal, com precauções, e leite materno ordenhado.\n\n> **Na prova:** mãe com covid-19 e bebê bem: alojamento conjunto, peito, máscara e mãos limpas.\n\n### Por que esta questão foi criada\n\nO TEP objetivo de 2021 cobrou a covid-19 pela criança com SIM-P, na questão 40. Outras bancas voltaram várias vezes ao recém-nascido de mãe infectada. O tema une prevenção, aleitamento e a coragem de rever uma regra antiga.",
+  "correta": "**C: Manter juntos, com amamentação ao seio, máscara e higiene das mãos.** Mãe e bebê estão bem, e o leite não transmite o vírus. O Red Book recomenda alojamento conjunto e amamentação, com máscara de boa qualidade e higiene das mãos [[Red Book 2024, Coronavirus Disease 2019, p. 331 e 332]]. Assim se reduz o risco sem abrir mão do vínculo e da proteção do leite materno. Ensine a família a observar febre, dificuldade para mamar e respiração rápida.",
+  "incorretas": {
+   "A": "**Separar até teste negativo.** Era a orientação de alguns serviços no início. O RT-PCR materno pode ficar positivo por semanas, e o bebê perderia as primeiras mamadas sem ganho claro. A separação temporária ainda pode ser uma escolha da mãe informada [[Cloherty, 9ª ed., cap. 48, p. 708]] ou uma necessidade, quando ela está grave.",
+   "B": "**Só fórmula.** Preserva a convivência e erra no motivo. Vírus infectante não foi isolado do leite [[Cloherty, 9ª ed., cap. 48, p. 708]], e o CDC recomenda amamentar [[Red Book 2024, Coronavirus Disease 2019, p. 332]]. A fórmula tiraria a proteção do leite materno sem reduzir a via que importa, a respiratória. Contraindicação ao leite existe em outras infecções, como a do HIV no Brasil.",
+   "D": "**UTI por 14 dias.** O número lembra o período de incubação, que vai de 2 a 14 dias [[Red Book 2024, Coronavirus Disease 2019, p. 327]]. Um bebê a termo, sem sintomas, não precisa de terapia intensiva para ser observado. A internação traria exposição a outras infecções e atrapalharia a amamentação. A UTI é para quem tem sinais de doença ou prematuridade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2062 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 48 (Viral Infections)",
+    "pagina": "706 e 708"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "327, 331 e 332"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Febre na quarta-feira. Conte para trás: terça, segunda. A resposta já apareceu no calendário.\n\n### O vírus sai de casa antes da febre\n\nO Tratado informa que a pessoa pode transmitir a partir de 2 dias antes dos sintomas. Quase metade das infecções secundárias acontece nesse período silencioso [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2062]]. ==É por isso que isolar só quem tem febre nunca bastou para conter a covid-19.==\n\nCompare com o sarampo, que também transmite antes do exantema, ou com a varicela, contagiosa antes das vesículas. A ideia é conhecida em pediatria. O que mudou foi o tamanho do problema.\n\n### Quem é contato?\n\nA Soperj define de modo prático: quem ficou junto por mais de 15 minutos, a partir de 2 dias antes do início dos sintomas [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 441]]. Duas tardes de estudo cumprem o critério com sobra. Entram na lista a amiga, o pai e quem mais estava em casa.\n\n### O que dizer ao pai\n\n1. **Observar sintomas.** A incubação vai de 2 a 14 dias, com média de 6 [[cap. 42, p. 436]].\n2. **Usar máscara** perto de outras pessoas e evitar visitar idosos e imunossuprimidos nesses dias.\n3. **Testar** se surgirem sintomas ou conforme a orientação local vigente.\n4. **Isolar-se logo** se adoecer, sem esperar o resultado.\n\nO tempo exato de cada medida depende da norma do momento. O Red Book de 2024, por exemplo, trazia máscara por 10 dias e teste no sexto dia para quem não tivesse sintomas [[Red Book 2024, Coronavirus Disease 2019, p. 329]].\n\n### E as crianças, transmitem?\n\nTransmitem. Muitas têm poucos sintomas, o que facilita passar despercebido. ==Criança com quadro leve pode infectar um adulto com quadro grave.==\n\n> **Na prova:** o rastreamento de contatos começa 48 horas antes do primeiro sintoma.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, questão 40, partiu de um RT-PCR positivo dias antes, sem perguntar sobre os contatos. A UFCSPA, em 2023, cobrou o período de transmissão. Aqui ele vira calendário, do jeito que a família pergunta.",
+  "correta": "**D: Sim, porque a transmissão pode começar dois dias antes dos sintomas.** A transmissão pode começar 2 dias antes dos sintomas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2062]]. Segunda e terça estão dentro dessa janela, e o contato foi longo e próximo. O pai deve observar sintomas, proteger pessoas vulneráveis e procurar teste conforme a orientação do momento. Não é motivo para pânico, e sim para atenção.",
+  "incorretas": {
+   "A": "**Só depois da febre.** É a intuição da maioria das famílias e o motivo de tanta transmissão silenciosa. Quase metade das infecções secundárias ocorre no período pré-sintomático [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2062]]. A frase serviria melhor para doenças em que o contágio acompanha de perto os sintomas, o que não é o caso aqui.",
+   "B": "**Crianças não transmitem.** A frase circulou bastante em 2020, quando as escolas fechadas escondiam a transmissão entre crianças. A fonte de infecção pode ter qualquer idade. O que a criança costuma ter é doença mais leve, e leveza de sintomas não é ausência de vírus.",
+   "C": "**Basta desinfetar os objetos.** O começo está certo, porque há motivo de atenção. A medida escolhida mira a via errada. A transmissão é sobretudo respiratória, e a que ocorre por objetos é rara [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2062]]. Limpar a mesa não substitui observar sintomas, arejar o ambiente e usar máscara."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2062 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "436 e 441 da edição digital"
+   },
+   {
+    "livro": "Red Book: Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (Coronavirus Disease 2019)",
+    "pagina": "329"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "\"Mas, doutor, e se tiver pegado o pulmão?\" Esse pai provavelmente conhece um adulto que fez tomografia. A pergunta dele é legítima. O exame é que não responde ao que interessa.\n\n### O que mudaria na conduta?\n\nSuponha que a tomografia mostrasse uma pequena mancha. A menina continuaria com 98% de saturação, sem esforço, brincando. O tratamento seria o mesmo: antitérmico, líquidos e observação. Suponha que viesse normal. Idem.\n\n==Exame que não muda a decisão em nenhum dos resultados não deve ser pedido.==\n\n### O que dizem os livros\n\nA Soperj orienta que a tomografia não seja feita de rotina e fique reservada aos pacientes mais graves [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 439]]. A USP também a guarda para crianças graves e hospitalizadas, e lembra o custo, a radiação e a sedação que às vezes é necessária [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 752]]. O Nelson completa: na criança pequena, a falta de oxigênio pesa mais do que a imagem para dizer quem está grave [[Nelson, 22ª ed., cap. 311, p. 2042]].\n\n### O exame que essa menina já fez\n\n| Dado | Valor | Leitura |\n|---|---|---|\n| Frequência respiratória | 24 irpm | abaixo de 40, corte até os 5 anos [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2065]] |\n| Saturação | 98% | normal |\n| Ausculta e esforço | normais | sem pneumonia clínica |\n\nO quadro do Tratado vai até os 5 anos. Aos 6, espera-se respirar um pouco mais devagar, e 24 continua tranquilo.\n\nConte isso ao pai. O oxímetro e o estetoscópio responderam à pergunta dele, sem radiação.\n\n### Ofereça algo no lugar\n\nNegar um exame sem oferecer nada deixa a família desamparada. Combine o que observar: falta de ar, lábios arroxeados, prostração, febre por mais de 3 dias, vômitos persistentes e dor abdominal intensa [[Urgências e emergências pediátricas 2023 Soperj, cap. 42, p. 439]]. Deixe um contato. ==O plano de retorno é a parte da consulta que mais protege.==\n\n### Quando a imagem ajuda\n\n- Saturação em queda ou esforço respiratório: radiografia, de início.\n- Internada, com piora sem explicação ou suspeita de embolia pulmonar: tomografia, com a técnica certa para a pergunta.\n\n> **Na prova:** covid-19 leve não precisa de tomografia. Quem guia é a saturação.\n\n### Por que esta questão foi criada\n\nO TEP de 2021, questão 40, concentrou os exames no coração e na inflamação. UFG e SES-PE, no mesmo ano, cobraram o papel da tomografia. A questão inclui a parte difícil, que é dizer não de um jeito que cuide.",
+  "correta": "**B: Não pedir imagem e combinar os sinais que indicam reavaliação.** Exame normal, 98% de saturação e respiração tranquila indicam forma leve [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2064]]. A imagem não acrescenta nada à conduta, e a tomografia é reservada aos casos graves [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 752]]. Explique o motivo ao pai, mostre o oxímetro e entregue por escrito os sinais de retorno.",
+  "incorretas": {
+   "A": "**A radiografia normal não exclui pneumonia.** A frase é verdadeira, e aí está o perigo. A tomografia vê mais, inclusive alterações sem importância clínica. O valor do achado depende do que ele muda, e aqui não muda nada. Em criança internada que piora sem explicação, a maior sensibilidade passa a justificar o exame.",
+   "C": "**Depois do décimo dia, para sequelas.** A maioria das crianças se recupera por completo, e nenhuma das fontes lidas indica tomografia de controle em quadro leve. O que a USP recomenda é uma consulta de 1 a 3 meses depois, para procurar sintomas persistentes [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 754 e 755]]. O exame entra se houver sintoma que o peça.",
+   "D": "**Radiografia hoje e tomografia se vier normal.** O raciocínio está invertido: um resultado bom levaria a um exame maior. É a escada que começa em um pedido sem indicação e termina em sedação. A radiografia sozinha seria razoável com retrações, estertores ou queda da saturação."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 42 (Covid-19)",
+    "pagina": "439 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "752, 754 e 755 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 311 (Coronaviruses)",
+    "pagina": "2042"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2064 e 2065 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "O ecocardiograma está normal, ela se sente ótima e o time precisa dela. Três bons argumentos. Nenhum responde se o músculo do coração terminou de cicatrizar.\n\n### O que o ecocardiograma não vê\n\nO exame mede a força de contração em repouso. Um músculo que esteve inflamado pode contrair bem e ainda guardar áreas de edema ou cicatriz, onde uma arritmia pode começar durante o esforço. Por isso, ==depois de disfunção cardíaca grave, o tempo de repouso não termina com o primeiro ecocardiograma normal==.\n\nO Nelson é claro: pacientes com disfunção grave na SIM-P devem ser acompanhados por cardiologista pediátrico e ficar sem esporte por 3 a 6 meses, ou até a liberação por esse especialista [[Nelson, 22ª ed., cap. 311, p. 2045]].\n\n### A boa notícia\n\nA recuperação costuma ser favorável. A Soperj menciona recuperação cardíaca em cerca de 6 meses [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 333]], e o Nelson relata bons resultados em curto prazo com imunomodulação [[Nelson, 22ª ed., cap. 311, p. 2045]]. É esse futuro que se protege ao segurar a menina agora.\n\n### O caminho de volta\n\n1. Repouso de esforço competitivo e intenso.\n2. Consultas e exames definidos pela cardiologia. É comum incluir eletrocardiograma, Holter e teste de esforço. A lista exata não aparece nos trechos consultados e fica com o especialista.\n3. Liberação por escrito.\n4. Retorno gradual, atenta a dor no peito, palpitação, falta de ar ou desmaio.\n\n### Não use a mesma régua para covid-19 leve\n\n| Situação | Retorno |\n|---|---|\n| Covid-19 leve, recuperada | gradual, em etapas de 3 dias, com volta ao time depois de cerca de 10 dias |\n| SIM-P com disfunção grave | 3 a 6 meses, com cardiologista |\n\nA primeira linha resume o fluxograma do Nelson para retorno ao exercício [[cap. 727, p. 4296]]. ==Dor no peito, desmaio ou palpitação em qualquer etapa interrompe o treino e pede avaliação urgente.==\n\n### A conversa com a atleta\n\nDê uma data para a próxima avaliação e uma função no time enquanto isso. \"Espere\" fica mais fácil de aceitar quando tem prazo.\n\n> **Na prova:** ecocardiograma normal não libera sozinho. SIM-P com disfunção grave: 3 a 6 meses e cardiologista.\n\n### Por que esta questão foi criada\n\nA prova discursiva do TEP de 2021, na questão 3, perguntou sobre o retorno à atividade física de um menino de 12 anos com covid-19 leve e, depois, com miocardite. A objetiva do mesmo ano trouxe a SIM-P. Esta questão junta as duas: a menina teve SIM-P, o coração foi afetado e o campeonato não espera.",
+  "correta": "**A: Manter afastada do esporte por 3 a 6 meses, com liberação pelo cardiologista.** A disfunção foi grave, e só se passaram cinco semanas desde a alta. O Nelson orienta afastamento de 3 a 6 meses ou até a liberação do cardiologista [[Nelson, 22ª ed., cap. 311, p. 2045]]. O ecocardiograma normal é ótima notícia e marca o início da volta, e não o fim. Entregue a orientação por escrito, para que a menina não precise discutir com o treinador.",
+  "incorretas": {
+   "B": "**Sem sintomas e ecocardiograma normal.** São dados reais e animadores. Falta o tempo de recuperação do músculo, que o exame em repouso não mostra. A arritmia pode aparecer justamente no pico do esforço. Em covid-19 leve, sem comprometimento cardíaco, estar sem sintomas pesaria muito mais na decisão.",
+   "C": "**Treinos intensos e jogos adiados.** Parece um meio-termo justo. Para o coração, um treino intenso exige tanto quanto o jogo. O uniforme não muda a frequência cardíaca. Atividades leves do dia a dia são outra coisa, e o cardiologista pode autorizá-las antes do retorno esportivo.",
+   "D": "**Proibição definitiva.** O medo da morte súbita é compreensível depois de uma internação grave. A maioria recupera a função do coração, e o afastamento descrito tem prazo [[Nelson, 22ª ed., cap. 311, p. 2045]]. Uma proibição para sempre tiraria saúde, amigos e identidade sem base. Restrições longas são discutidas quando ficam cicatriz, arritmia ou aneurisma coronariano."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 311 (Coronaviruses)",
+    "pagina": "2045"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "333 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 727 (Prevention of Injuries)",
+    "pagina": "4296"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
