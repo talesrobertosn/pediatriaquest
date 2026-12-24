@@ -24,12 +24,16 @@ export function refletirConta(ativa:boolean){
   avisar();
 }
 /** Nome e avisos já vistos (user_metadata). Muda também quando a própria conta é atualizada. */
-export function refletirMeta(nova?:Meta){meta=nova??{};avisar()}
+let entrada:string|undefined;
+export const ultimaEntrada=()=>entrada;
+export function refletirMeta(nova?:Meta,login?:string){entrada=login;meta=nova??{};avisar()}
 export const metaDaConta=()=>meta;
 export const contaAtiva=()=>situacao==="ativa";
 /** Só responde quem entrou na conta (Tales, 22/12/2026). A tabela do que cada um pode está em niveis.ts. */
 export const exigeConta=()=>contaPed()!==null&&situacao==="visitante";
 
+/** Entrou, saiu ou trocou de conta, ou mudou os dados dela. */
+export const aoMudarConta=(f:()=>void)=>acompanhar(f);
 function acompanhar(mudar:()=>void){
   mudancas.addEventListener("change",mudar);
   return ()=>mudancas.removeEventListener("change",mudar);

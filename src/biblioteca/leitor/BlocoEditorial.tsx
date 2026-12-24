@@ -18,7 +18,7 @@ export function BlocoEditorial({bloco:b,acoes}:{bloco:Bloco;acoes:AoQuestao}){
     return <section className="lr-questoes" aria-label="Questões desta seção">
       {e.linhas.map(([nome,s],i)=><p key={i}><b>{nomes[nome]}</b> <TextoEmLinha aoQuestao={acoes} texto={s}/></p>)}
       <div>{([["Questão central",central],["Relacionadas",relacionadas],["Ped Simulados",treino]] as const).map(([nome,ids])=>
-        ids.some(acoes.existe)&&<button key={nome} type="button" onClick={()=>acoes.abrir(ids.filter(acoes.existe))}>{nome} · {ids.filter(acoes.existe).length}</button>)}</div>
+        ids.some(acoes.existe)&&<button key={nome} type="button" onClick={()=>acoes.abrir(ids.filter(acoes.existe))}>{nome}</button>)}</div>
     </section>;
   }
   return <TextoEditorial texto={b.texto} aoQuestao={acoes}/>;

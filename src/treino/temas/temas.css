@@ -109,7 +109,7 @@
 /* Barras: cor da área, ponta de dados arredondada, valor na ponta em tinta de texto. O nome está sempre escrito. */
 .tq .tq-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .tq .tq-barra {
-  display: grid; grid-template-columns: 2.2rem 46px minmax(0, 1fr) 3.6rem; grid-template-areas: "lugar arte nome pct" "lugar arte trilho pct"; align-items: center; gap: 3px 10px;
+  display: grid; grid-template-columns: 2.2rem 46px minmax(0, 1fr); grid-template-areas: "lugar arte nome" "lugar arte trilho"; align-items: center; gap: 3px 10px;
   width: 100%; min-height: 56px; padding: 7px 10px; background: transparent; color: var(--ped-texto); border: 0; border-left: 4px solid transparent; border-radius: 0 14px 14px 0;
   text-align: left; cursor: pointer; transition: background .2s, border-color .2s; touch-action: manipulation;
 }
@@ -123,7 +123,6 @@
 .tq .tq-barra__nome .tq-meta { flex: none; }
 .tq .tq-barra__trilho { grid-area: trilho; display: block; height: 14px; }
 .tq .tq-barra__marca { display: block; height: 100%; min-width: 4px; background: var(--tq-cor); border: 1px solid var(--tq-tinta-cor); border-left: 0; border-radius: 0 5px 5px 0; }
-.tq .tq-barra__pct { grid-area: pct; justify-self: end; font-weight: 800; font-size: 1.02rem; white-space: nowrap; }
 
 .tq .tq-rolagem { max-height: 300px; overflow: auto; }
 .tq .tq-tabela { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -149,7 +148,6 @@
 .tq .tq-serie__cabeca p { font-size: .84rem; color: var(--ped-texto-2); }
 .tq .tq-serie .tq-alternar { margin: 0; }
 .tq .tq-colunas { position: relative; display: grid; align-items: end; height: 128px; padding-top: 18px; margin-top: 4px; border-bottom: 1px solid var(--ped-traco); background: linear-gradient(var(--ped-traco), var(--ped-traco)) 0 17px / 100% 1px no-repeat; }
-.tq .tq-colunas__teto { position: absolute; top: 1px; left: 0; font-size: .72rem; color: var(--ped-texto-2); pointer-events: none; }
 .tq .tq-coluna { height: 100%; min-width: 0; padding: 0 1px; display: flex; align-items: flex-end; background: none; border: 0; border-radius: 4px 4px 0 0; cursor: pointer; }
 .tq .tq-coluna span { display: block; width: 100%; min-height: 2px; background: var(--tq-cor); border: 1px solid var(--tq-tinta-cor); border-bottom: 0; border-radius: 4px 4px 0 0; }
 .tq .tq-coluna:is(:hover, [aria-pressed=true]) { background: var(--ped-cartao-2); }
@@ -249,7 +247,7 @@
   .tq .tq-periodo :is(button, select) { flex: none; white-space: nowrap; padding: 8px 13px; }
   .tq .tq-rotulo { display: none; }
   .tq .tq-legenda__lista { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .tq .tq-barra { grid-template-columns: 1.7rem 42px minmax(0, 1fr) 3.4rem; padding: 7px 4px; gap: 3px 6px; }
+  .tq .tq-barra { grid-template-columns: 1.7rem 42px minmax(0, 1fr); padding: 7px 4px; gap: 3px 6px; }
   .tq .tq-barra .tq-emblema { width: 42px; }
   .tq .tq-barra__nome strong { white-space: normal; }
   .tq .tq-barra__nome .tq-meta { display: none; }

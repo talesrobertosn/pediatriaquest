@@ -20,6 +20,8 @@ import {Guia,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import {previaDe} from "./porta";
 import {CorteConta,PortaoConta} from "../componentes/ConviteConta";
+import {LIMITES} from "../treino/cota";
+import {usarSituacao} from "../treino/situacaoConta";
 import "./leitor.css";
 
 /**
@@ -70,11 +72,11 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const longo=!livro.versao&&livros.some(l=>l.id===livro.id&&l.aprofundamento);
   const {escuro}=useTurma();
   const est=usarEstante();
-  // Sem conta, o livro já vem cortado (porta.ts): a leitura para no primeiro quarto e o convite fica no lugar do resto.
-  const previa=previaDe(livro),[portao,abrirPortao]=useState(false);
+  // Na prévia, o livro já vem cortado (porta.ts): a leitura para em até 35% e o convite fica no lugar do resto.
+  const previa=previaDe(livro),semConta=usarSituacao()!=="ativa",[portao,abrirPortao]=useState(false);
   const todas=usarLigacoes(),ligacoes=previa?null:todas;
   const [visual,definirVisual]=useState(()=>lerVisual(escuro));
-  const [marcas,definirMarcas]=useState(()=>previa?[]:lerMarcas(chave));
+  const [marcas,definirMarcas]=useState(()=>previa&&semConta?[]:lerMarcas(chave));
   const [falha,avisarFalha]=useState(false);
   const [mapa,definirMapa]=useState<Mapa|null>(null);
   const [painel,abrirPainel]=useState<Painel>("");
@@ -108,8 +110,8 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const [dispensado,dispensar]=useState(()=>ler(chaveConvite,false));
   const progresso=(id:string,lida:boolean)=>{
     const ids=secoes.indice.get(id)??[];
-    const n=ids.filter(i=>!estudo.respostas.has(i)).length;
-    return [lida?"Lida":"Não lida",ids.length?(n===0?"Todas respondidas":n===1?"Falta 1 questão":"Faltam "+n+" questões"):""].filter(Boolean).join(" · ");
+    const falta=ids.some(i=>!estudo.respostas.has(i));
+    return [lida?"Lida":"Não lida",ids.length?(falta?"Há questões por responder":"Todas respondidas"):""].filter(Boolean).join(" · ");
   };
   const partes=useMemo(()=>livro.secoes.filter(s=>s.nivel===2),[livro]);
 
@@ -127,10 +129,12 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   useEffect(()=>{if(!aviso)return;const t=window.setTimeout(()=>avisar(null),7000);return ()=>window.clearTimeout(t)},[aviso]);
 
   const ajustar=(m:Partial<Visual>)=>{const novo={...visual,...m};definirVisual(novo);avisarFalha(!gravar(CHAVE_VISUAL,novo))};
-  const salvarMarcas=useCallback((lista:Marca[])=>{if(previa){abrirPortao(true);return}definirMarcas(lista);avisarFalha(!gravar(chaveMarcas(chave),lista))},[livro.id]);
+  const salvarMarcas=useCallback((lista:Marca[])=>{if(previa&&semConta){abrirPortao(true);return}definirMarcas(lista);avisarFalha(!gravar(chaveMarcas(chave),lista))},[livro.id]);
 
   // ── Grifos: âncoras resolvidas e pintadas por cima do texto ──
-  const resolvidas=useMemo<Resolvida[]>(()=>mapa?marcas.map(m=>({...m,...resolverAncora(m.ancora,mapa.ordem,mapa.textos)})):[],[marcas,mapa]);
+  const resolvidas=useMemo<Resolvida[]>(()=>mapa?marcas.map(m=>({...m,...resolverAncora(m.ancora,mapa.ordem,mapa.textos)}))
+    // Na prévia, o destaque da parte fechada não aparece, mas continua guardado.
+    .filter(m=>!previa||m.estado!=="orfa"):[],[marcas,mapa]);
   const destaques=resolvidas.filter(m=>!m.marcador),marcadores=resolvidas.filter(m=>m.marcador);
   useEffect(()=>{
     if(!mapa)return;
@@ -316,7 +320,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
 
   const criar=(cor:string,comNota:boolean)=>{
     if(!selecao)return;
-    if(previa){window.getSelection()?.removeAllRanges();selecionar(null);abrirPortao(true);return}
+    if(previa&&semConta){window.getSelection()?.removeAllRanges();selecionar(null);abrirPortao(true);return}
     const nova:Marca={id:crypto.randomUUID(),ancora:selecao.ancora,cor,nota:"",criadaEm:Date.now()};
     const antes=marcas;
     salvarMarcas([...marcas,nova]);
@@ -333,7 +337,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     avisar({texto:era?.marcador?"Marcador removido.":"Destaque removido.",rotulo:"Desfazer",acao:()=>salvarMarcas(antes)});
   };
   const marcarPagina=()=>{
-    if(previa){abrirPortao(true);return}
+    if(previa&&semConta){abrirPortao(true);return}
     if(!mapa||!pos.bloco)return;
     const existente=marcadores.find(m=>m.estado!=="orfa"&&m.trechos[0].bloco===pos.bloco);
     if(existente){remover(existente.id);return}
@@ -462,7 +466,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
           <h1>{livro.titulo}</h1>
           {livro.id==="doencas-exantematicas" && <a className="botao" href="#/exantemas">Manual de exantemas</a>}
           <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>Com questões de prova</span>}{simulados.length>0&&<span>Ped Simulados</span>}</p>
-          {previa&&<p className="lr-dica">O começo deste resumo é aberto. Para ler até o fim, destacar e anotar, entre na sua conta.</p>}
+          {previa&&<p className="lr-dica">O começo deste resumo é aberto. {semConta&&!LIMITES?"Para ler até o fim, destacar e anotar, entre na sua conta.":"A leitura até o fim faz parte do plano."}</p>}
           {estudo.falha&&<p role="alert">Não foi possível abrir as questões. <button type="button" onClick={estudo.tentar}>Tentar de novo</button></p>}
           {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
         </header>
@@ -485,7 +489,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
             {longo&&<a className="lr-acao" href={urlResumo(livro.id)}><BookOpen size={18}/><span>Voltar ao compacto</span></a>}
             {([["Questões de prova",provas],["Ped Simulados",simulados]] as const).map(([nome,ids])=>ids.length>0&&
               <button key={nome} type="button" className="lr-acao lr-acao--forte" disabled={praticando} onClick={()=>praticarTema(ids,nome)}>
-                <Target size={18}/><span><b>{nome}</b><small>Praticar {ids.length} {ids.length===1?"questão":"questões"}</small></span>
+                <Target size={18}/><span><b>{nome}</b><small>Praticar este tema</small></span>
               </button>)}
             {proximo&&<a className="lr-acao" href={urlResumo(proximo.id)}><ArrowRight size={18}/><span><b>Próximo resumo</b><small>{proximo.titulo}</small></span></a>}
             {destaques.length>0&&<button type="button" className="lr-acao" onClick={()=>abrirPainel("notas")}><NotebookPen size={18}/><span><b>Revisar meus destaques</b><small>{destaques.length} neste resumo</small></span></button>}
@@ -524,7 +528,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
               </li>;
             })}
           </ol>
-          {!!previa?.fechadas&&<p className="lr-painel__apoio">As outras partes abrem com a sua conta.</p>}
+          {!!previa?.fechadas&&<p className="lr-painel__apoio">As outras partes abrem com {semConta&&!LIMITES?"a sua conta":"o plano"}.</p>}
         </>}
         {painel==="busca"&&<>
           <div className="lr-busca">

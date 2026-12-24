@@ -2,9 +2,11 @@ import {useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import {CheckCircle2,Circle,CircleX,ChevronRight,X} from "lucide-react";
 import {tabularDialogo} from "../../componentes/usarFocoModal";
 import {PortaoConta} from "../../componentes/ConviteConta";
+import {SaldoCota,usarCota} from "../../componentes/Cota";
 import {acervo} from "../../treino/acervo";
 import {usarComentario} from "../../treino/comentarios";
 import {acrescentar,chaveDados,gravar,lerDados,vigiarConta} from "../../treino/historico";
+import {acessoCompleto} from "../../treino/cota";
 import {fechado,usarAcesso} from "../../treino/niveis";
 import {Comentario} from "../../treino/sessao/Comentario";
 import {Figura,FigurasDaQuestao} from "../../treino/sessao/Leitura";
@@ -47,7 +49,7 @@ export function Lista({ids,estudo}:{ids:string[];estudo:Estudo}){
   const faltam=ids.filter(id=>!respostas.has(id));
   if(!ids.length)return null;
   return <details className="lr-links-secao">
-    <summary>Questões desta seção ({ids.length})</summary>
+    <summary>Questões desta seção</summary>
     {ids.map(id=>{
       const t=respostas.get(id);
       const Icone=!t?Circle:t.certa===false?CircleX:CheckCircle2;
@@ -97,7 +99,8 @@ function Item({q,anterior,avancar,fechar}:{q:Questao;anterior?:Tentativa;avancar
   const [falha,avisar]=useState(false);
   const [mostrar,revelar]=useState(false);
   const [vigente]=useState(()=>vigiarConta());
-  const inicio=useRef(Date.now());
+  const inicio=useRef(Date.now()),aberta=useRef(inicio.current);
+  const cota=usarCota("questao");
   useEffect(()=>{
     let oculto=0;
     function visibilidade(){
@@ -117,9 +120,13 @@ function Item({q,anterior,avancar,fechar}:{q:Questao;anterior?:Tentativa;avancar
     const el=mostrar?comentario.current:valor&&anterior?resultado.current:null;
     if(el){el.focus({preventScroll:true});el.scrollIntoView({block:"nearest"})}
   },[mostrar,anterior]);
-  function responder(){
+  async function responder(){
     if(!valor||anterior||!vigente())return;
     if(fechado("responder")){pedir(true);return}
+    if(acessoCompleto()!==true){
+      const pode=await cota.pedir([{id:q.id,semente:"leitor|"+aberta.current}]);
+      if(!pode?.has(q.id)||!vigente()) return;
+    }
     const agora=Date.now(),antes=lerDados();
     const dados=acrescentar(antes,[confirmar(q,{valor,tempo:agora-inicio.current},"treino",agora)]);
     if(!gravar(chaveDados,dados)){avisar(true);return}
@@ -139,7 +146,7 @@ function Item({q,anterior,avancar,fechar}:{q:Questao;anterior?:Tentativa;avancar
       })}
     </div>
     {falha&&<p role="alert">Não foi possível salvar a resposta. Tente novamente.</p>}
-    {!anterior?<button className="lr-confirmar" type="button" disabled={!valor} onClick={responder}>Responder</button>:<>
+    {!anterior?<button className="lr-confirmar" type="button" disabled={!valor} onClick={()=>void responder()}>Responder</button>:<>
       <div ref={resultado} tabIndex={-1} className="lr-resultado" role="status">
         <strong>{anterior.certa===null?"Resposta registrada":anterior.certa?"Você acertou":"Você errou"}</strong>
         {chave?<p>{rotulo} · {chave}. <TextoEmLinha texto={alternativas[letras.indexOf(chave)]??""}/></p>:<p>Sem gabarito confirmado.</p>}
@@ -153,6 +160,7 @@ function Item({q,anterior,avancar,fechar}:{q:Questao;anterior?:Tentativa;avancar
           escolhida={anterior.resposta} alternativas={alternativas} originais={letras} ordem={null}/>
       </div>}
     </>}
+    <SaldoCota tipo="questao"/>{cota.janela}
     {portao&&<PortaoConta fechar={()=>pedir(false)} destino={{rota:location.hash.slice(1),escolha:{id:q.id,valor}}}/>}
   </div>;
 }

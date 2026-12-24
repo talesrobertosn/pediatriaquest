@@ -8,6 +8,9 @@
 :where(.ini) :where(ol,ul){list-style:none;padding:0}
 .ini p{max-width:none}
 .ini-heroi .legenda{margin:15px auto 0}
+.ini-heroi .boas-vindas h1{text-wrap:balance}
+.ini-heroi .boas-vindas .botao--contorno{background:#1b1120a6;color:#fff8ee;box-shadow:inset 0 0 0 2px #ffda78}
+.ini-heroi .boas-vindas .botao--contorno:hover{background:#3b2a3ad9}
 .ini-nivel{max-width:1160px;margin:clamp(34px,5vw,60px) auto 0}
 .ini-nivel>*+*{margin-top:18px}
 .ini-so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -56,6 +59,7 @@
 /* ── Vitrine: a questão de amostra ── */
 .ini-experimente{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
 .ini-experimente>*+*{margin-top:0}
+.ini-experimente{align-items:start}
 .ini-experimente__lado{display:grid;gap:10px;justify-items:start}
 .ini-experimente__lado .personagem{width:clamp(96px,11vw,150px);height:auto}
 .ini-experimente__lado h2{font-size:clamp(24px,3vw,32px)}
@@ -95,16 +99,29 @@
 .ini-acervo__numeros dt{font-size:13.5px;line-height:1.35;color:var(--ped-texto-2)}
 
 /* ── As provas separadas por objetivo ── */
-.ini-objetivos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ini-objetivos a{display:flex;flex-direction:column;gap:8px;height:100%;padding:20px;border-radius:20px;border:1px solid var(--ped-traco);background:var(--ped-cartao);color:var(--ped-texto);text-decoration:none}
+/* Sete provas em quatro colunas: a do TEP ocupa duas e fecha a grade. */
+.ini-objetivos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ini-objetivos [data-prova=tep]{grid-column:span 2}
+.ini-objetivos a{display:flex;flex-direction:column;gap:7px;height:100%;padding:20px;border-radius:20px;overflow:hidden;border:1px solid var(--ped-traco);background:var(--ped-cartao);color:var(--ped-texto);text-decoration:none}
 .ini-objetivos a:hover{border-color:var(--ped-marca);background:var(--ped-marca-veu)}
-.ini-objetivos h3{font-size:21px;line-height:1.2}
+.ini-objetivos img{width:calc(100% + 40px);height:auto;aspect-ratio:3/2;object-fit:cover;margin:-20px -20px 8px}
+.ini-objetivos h3{font-size:20px;line-height:1.2;text-wrap:balance}
 .ini-objetivos p{font-size:15px;line-height:1.5;color:var(--ped-texto-2)}
-.ini-objetivos__anos{font-size:13.5px;font-weight:700;color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
+.ini-objetivos__anos{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13.5px;font-weight:700;color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
 .ini-objetivos__casas{font-size:13.5px;font-weight:600;line-height:1.5}
 .ini-objetivos b{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px;color:var(--ped-marca-forte)}
-@media(max-width:900px){.ini-objetivos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ini-objetivos{grid-template-columns:minmax(0,1fr)}}
+.ini-objetivos [data-prova=tep] a{background:var(--ped-marca-veu);border-color:color-mix(in srgb,var(--ped-marca) 45%,var(--ped-traco))}
+.ini-objetivos [data-prova=tep] h3{font-size:clamp(22px,2.4vw,29px)}
+.ini-objetivos [data-prova=tep] p{max-width:46ch}
+.ini-objetivos .ini-cena{position:static;z-index:auto;flex:1 1 150px;min-height:150px;height:0;aspect-ratio:auto}
+@media(max-width:1000px){.ini-objetivos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .ini-objetivos{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ini-objetivos [data-prova=tep]{grid-column:auto}
+  .ini-objetivos a{padding:15px 16px;gap:4px}
+  .ini-objetivos img{width:calc(100% + 32px);margin:-15px -16px 8px}
+  .ini-objetivos__casas{display:none}
+}
 
 /* ── Vitrine: o método em quatro passos ── */
 .ini-jornada{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px;position:relative}
