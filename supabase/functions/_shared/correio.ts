@@ -10,7 +10,7 @@
 export type Config={env:(k:string)=>string;http:typeof fetch}
 export type Carta={assunto:string;html:string;texto:string}
 export type Anexo={filename:string;content:string}
-export type Envio={chave:string;modelo:string;para:string;carta:Carta;usuario?:string|null;equipe?:boolean;responder?:string;anexos?:Anexo[]}
+export type Envio={chave:string;modelo:string;para:string;carta:Carta;usuario?:string|null;equipe?:boolean;responder?:string;anexos?:Anexo[];cabecalhos?:Record<string,string>}
 export const escapar=(t:string)=>t.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
 /** Só o e-mail pode ser tentado de novo: o que já foi gravado sobre o pagamento não muda. */
 export class Adiar extends Error{}
@@ -37,7 +37,7 @@ export function correio({env,http}:Config){
    r=await http("https://api.resend.com/emails",{method:"POST",redirect:"error",signal:AbortSignal.timeout(9000),
     headers:{Authorization:"Bearer "+api,"Content-Type":"application/json","Idempotency-Key":"ped/"+e.chave},
     body:JSON.stringify({from:remetente,to:[e.para],subject:e.carta.assunto,html:e.carta.html,text:e.carta.texto,
-     ...(responder?{reply_to:responder}:{}),...(e.anexos?.length?{attachments:e.anexos}:{})})})
+     ...(responder?{reply_to:responder}:{}),...(e.anexos?.length?{attachments:e.anexos}:{}),...(e.cabecalhos?{headers:e.cabecalhos}:{})})})
   }catch{
    await rpc("ped_correio",{acao:"falhou",d:{chave:e.chave,erro:"sem_resposta"}})
    throw new Adiar("sem_resposta")

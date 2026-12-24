@@ -37,10 +37,17 @@ export type Permanencia={
   origens:{origem:string;contas:number}[];
   horas:{dia:number;hora:number;respostas:number}[];
 };
+/** A central de cartas: a chave geral, o envio do dia e o que ainda pede atenção. */
+export type CartasPainel={
+  ligado:boolean;convites:boolean;visto:string|null;mudou:string|null;hoje:string;
+  envios:{dia:string;pausado:boolean;criado:string;contagem:Partial<Record<EstadoCarta,number>>}[];
+  itens:{id:string;conta:string;nome:string|null;tipo:string;assunto:string;estado:EstadoCarta;motivo:string|null;automatica:boolean;atualizado:string}[];
+};
+export type EstadoCarta="pendente"|"processando"|"enviado"|"adiado"|"falhou"|"incerto";
 export type Fontes={
   pessoas:Pessoa[];dias:Dia[];relatos:Relato[];notas:ResumoNota[];
   assinantes:Assinante[];cobrancas:Cobranca[];avisosPagamento:AvisoPagamento[];
-  emailsHoje:EmailEnviado[];emailsHistorico:EmailEnviado[];
+  emailsHoje:EmailEnviado[];emailsHistorico:EmailEnviado[];cartas:CartasPainel;
   configuracao:Configuracao;uso:UsoServidor;permanencia:Permanencia;
 };
 export type IdFonte=keyof Fontes;
@@ -60,6 +67,7 @@ const forma=(campos:Record<string,Teste>):Teste=>v=>!!v&&typeof v==="object"&&!A
   Object.entries(campos).every(([k,t])=>t((v as Record<string,unknown>)[k]));
 
 const meio=ou(um("cartao","pix"));
+const estadosCarta=["pendente","processando","enviado","adiado","falhou","incerto"];
 const email=lista(forma({id:cadeia,modelo:cadeia,assunto:cadeia,para:ou(cadeia),conta:ou(cadeia),criado:instante,
   situacao:um("fila","enviado","entregue","devolvido","falhou","reclamado"),erro:ou(cadeia)}));
 
@@ -80,6 +88,9 @@ export const definicoes:Record<IdFonte,{funcao:string;argumentos?:Record<string,
     processado:ou(instante),situacao:um("processado","ignorado","pendente","erro"),erro:ou(cadeia),conta:ou(cadeia),nome:ou(cadeia)}))},
   emailsHoje:{funcao:"ped_emails_admin",argumentos:{modo:"hoje"},valida:email},
   emailsHistorico:{funcao:"ped_emails_admin",argumentos:{modo:"historico"},valida:email},
+  cartas:{funcao:"ped_cartas_admin",argumentos:{acao:"estado"},valida:forma({ligado:logico,convites:logico,visto:ou(instante),mudou:ou(instante),hoje:dia,
+    envios:lista(forma({dia,pausado:logico,criado:instante,contagem:v=>!!v&&typeof v==="object"&&Object.entries(v).every(([k,n])=>estadosCarta.includes(k)&&contagem(n))})),
+    itens:lista(forma({id:cadeia,conta:cadeia,nome:ou(cadeia),tipo:cadeia,assunto:cadeia,estado:um(...estadosCarta),motivo:ou(cadeia),automatica:logico,atualizado:instante}))})},
   configuracao:{funcao:"ped_config_comercial_admin",valida:forma({pagamentos_ativos:logico,limite_ativo:logico,limite_diario:ou(contagem),atualizado:ou(instante)})},
   uso:{funcao:"ped_uso_supabase_admin",valida:forma({medido:instante,banco_bytes:contagem,arquivos_bytes:contagem,contas:contagem,ativas_30_dias:contagem,
     limites:forma({banco_bytes:ou(contagem),arquivos_bytes:ou(contagem),ativas:ou(contagem)}),

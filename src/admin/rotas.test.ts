@@ -24,7 +24,7 @@ test("Oito áreas em quatro grupos, com as partes combinadas",()=>{
   expect(grupos.map(g=>g.nome)).toEqual(["Hoje","Negócio","Conteúdo e contato","Sistema"]);
   expect(partesDe("financeiro").map(p=>p.nome)).toEqual(["Resumo","Metas","Extrato","Avisos do Mercado Pago"]);
   expect(partesDe("conteudo").map(p=>p.nome)).toEqual(["Relatos e avaliações","Editar questões","Simulados"]);
-  expect(partesDe("emails").map(p=>p.nome)).toEqual(["Hoje","Histórico","Modelos"]);
+  expect(partesDe("emails").map(p=>p.nome)).toEqual(["Hoje","Histórico","Modelos e regras"]);
   expect(partesDe("ajustes").map(p=>p.nome)).toEqual(["Acesso e pagamentos","Aviso no topo","Exportar dados","Uso do Supabase"]);
 });
 test("A busca ignora acento e procura pela área",()=>{
