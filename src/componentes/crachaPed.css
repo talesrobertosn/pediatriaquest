@@ -102,6 +102,7 @@
 .ped-cracha-corpo :is(input,select) {min-width:0;width:100%;padding:12px;border-radius:12px;border:1px solid var(--ped-traco);background:var(--ped-fundo);color:inherit;font:inherit}
 .ped-cracha-corpo p {font-size:.93rem;color:var(--ped-texto-2);margin-block:12px 18px}
 .ped-cracha-acoes {display:flex;gap:8px;flex-wrap:wrap}
+.ped-cracha-corpo .botao {min-height:44px;justify-content:center;text-align:center}
 .cracha__cartao {grid-template-columns:minmax(0,1fr)}
 .cracha__etapa {font-weight:700}
 .cracha__provas b {white-space:normal}
