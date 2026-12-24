@@ -1,3 +1,4 @@
+import {Retrato} from "../../componentes/Retrato";
 import {livros as resumos} from "../../inicio/livros";
 import {useMemo,useRef,useState,type CSSProperties} from "react";
 import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronDown,Info,Search,Signal,SignalHigh,SignalLow,SignalMedium,
@@ -123,7 +124,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const avisoRecentes=semTemas.length>0&&<>As edições de {listar(semTemas.map(e=>e.ano))} ainda não têm questões com tema e ficam fora de qualquer período.</>;
 
   if(!ranking.base) return <section className="tq"><div className="tq-vazio">
-    <img className="tq-vazio__arte" src={escuro?vazioNoite:vazioDia} alt="" width={200} height={150} decoding="async" draggable={false} loading="lazy"/>
+    <Retrato cena="descanso" className="tq-vazio__arte" src={escuro?vazioNoite:vazioDia} alt="" width={200} height={150} decoding="async" draggable={false} loading="lazy"/>
     <div><h2>Ainda não há questões com tema para contar</h2>
       <p>O ranking aparece aqui assim que as objetivas do TEP forem classificadas por área e por assunto. Enquanto isso, você pode treinar por edição.</p>
       <a className="botao principal" href="#/treinar">Treinar por prova <ArrowRight size={16}/></a></div>
@@ -218,7 +219,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
             :"Que tal começar pelo primeiro dos "+top.length+" assuntos que mais caíram?"}</p>}
       </div>
       <div className="tq-heroi__lado">
-        <img className="tq-heroi__gigi" src={escuro?gigiNoite:gigiDia} alt="" width={260} height={195} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
+        <Retrato cena="curiosidade" className="tq-heroi__gigi" src={escuro?gigiNoite:gigiDia} alt="" width={260} height={195} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
         <ol className="tq-passos" aria-label="Como usar esta página">
           <li><span className="tq-numero" aria-hidden="true">1</span><span><strong>Escolha a área</strong><span>A barra mais longa é a da área que mais caiu.</span></span></li>
           <li><span className="tq-numero" aria-hidden="true">2</span><span><strong>Compare os assuntos</strong><span>Escolha entre frequência e dificuldade.</span></span></li>
@@ -325,7 +326,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         <label className="tq-busca"><Search size={17} aria-hidden="true"/>
           <input type="search" aria-label="Buscar assunto ou área" placeholder="Buscar assunto ou área" value={busca} onChange={e=>digitar(e.target.value)}/></label>
       </header>
-      {!achados.length&&<div className="tq-top__nada"><img src={escuro?vazioNoite:vazioDia} alt="" width={160} height={120} loading="lazy" decoding="async" draggable={false}/>
+      {!achados.length&&<div className="tq-top__nada"><Retrato cena="descanso" src={escuro?vazioNoite:vazioDia} alt="" width={160} height={120} loading="lazy" decoding="async" draggable={false}/>
         <p>Nenhum assunto com esse nome nas questões contadas. <button type="button" className="tq-link" onClick={()=>digitar("")}>Limpar a busca</button></p></div>}
       <ol className="tq-top__lista">{achados.map(a=>{
         const m=marcas.get(a.chave)!;
