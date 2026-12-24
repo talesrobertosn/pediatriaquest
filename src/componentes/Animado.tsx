@@ -1,23 +1,24 @@
 import { useMemo, useRef, useState, useLayoutEffect, type CSSProperties } from "react";
 import mapas from "../arte/animada/pivos.json";
+import { expressao, pulso, type Gesto } from "../arte/animada/gestos";
 import { usePalco } from "../arte/animada/relogio";
 import { useTurma } from "./Turma";
 import type { Quem } from "./Personagem";
 import "./Animado.css";
 
 export type Acao = "parado" | "aceno" | "comemora" | "pensa" | "pagina" | "ambulancia" | "fareja"
-  | "lupa" | "aponta" | "vitoria";
+  | "lupa" | "aponta" | "vitoria" | Gesto;
 type Folha = { lado: number; altura: number; pecas: Record<string, number[]> };
 const compactas = import.meta.glob("../arte/resultado/*.webp", { eager: true, import: "default" }) as Record<string,string>;
 const arquivos = import.meta.glob("../arte/animada/*.webp", { eager: true, import: "default" }) as Record<string,string>;
 export const proprias = {gigi:"pagina",pepe:"ambulancia",tata:"fareja"} as const;
 const poses = {lupa:"investiga-lupa",aponta:"investiga-aponta",vitoria:"investiga-comemora"};
 const {sin, PI} = Math;
-const pulso = (t:number, inicio:number, fim:number) =>
-  t <= inicio || t >= fim ? 0 : sin(PI*(t-inicio)/(fim-inicio))**2;
+const articulado=(acao:Acao):acao is Gesto=>acao==="escuta"||acao==="concorda"||acao==="surpresa";
 
 function desenho(quem:Quem, acao:Acao) {
   if (quem==="gigi" && (acao==="lupa" || acao==="aponta" || acao==="vitoria")) return poses[acao];
+  if (articulado(acao)) return quem+"-pensa";
   return ["aceno","comemora","pensa"].includes(acao) ? quem+"-"+acao : quem;
 }
 
@@ -46,17 +47,21 @@ function montar(quem:Quem, acao:Acao, nome:string, compacto:boolean) {
   function desenhar(dt:number) {
     t+=dt;
     const ar=sin(t*ritmo);
+    const reacao=articulado(acao)?expressao(quem,acao,t):null;
     const u=t%3.9;
     const gesto=-.18*pulso(u,0,.35)+pulso(u,.24,1.58)-.1*pulso(u,1.5,1.95);
     const alegria=festa ? gesto+.58*pulso(u,1.55,2.34) : 0;
     const olhar=acao==="pensa" ? 5*pulso(t%5,.3,3.8) : 0;
     const vira=acao==="pagina" ? pulso(t%5,.6,2.45) : 0;
-    const empurra=acao==="ambulancia" ? pulso(t%4,.46,3.6)-.13*pulso(t%4,0,.52) : 0;
+    // Pepê recua o braço e dá mais um impulso curto. Tatá levanta a cauda depois do focinho.
+    const empurra=acao==="ambulancia" ? pulso(t%6,.46,3.6)-.13*pulso(t%6,0,.52)+.38*pulso(t%6,3.54,4.88) : 0;
     const cheira=acao==="fareja" ? pulso(t%5,.36,3.6)*(1+.18*sin(t*14)) : 0;
-    mover("tronco",`scaleY(${1+.012*ar+.035*alegria}) rotate(${.36*ar+olhar*.37}deg)`);
-    mover("rosto",deslocar(0,-.7*cheira)+` rotate(${ar*.65+olhar*.45-2*vira+1.6*cheira-empurra}deg)`);
-    girar("orelha",sin(t*15)*pulso(t%4.7,2,2.8)*4+ar);
-    girar("cauda",(quem==="tata" ? 1 : 7)*sin(ritmo*t-.8)+cheira*1.1);
+    const cauda=acao==="fareja" ? 2.2*pulso(t%5,.7,3.84)-.7*pulso(t%5,3.54,4.58) : 0;
+    const procura=acao==="pagina" ? -1.9*pulso(t%5,2.72,4.31)+.65*pulso(t%5,4.19,4.88) : 0;
+    mover("tronco",`scaleY(${1+.012*ar+.035*alegria}) rotate(${.36*ar+olhar*.37+(reacao?.corpo??0)}deg)`);
+    mover("rosto",deslocar(0,-.7*cheira+(reacao?.altura??0))+` rotate(${ar*.65+olhar*.45-2*vira+1.6*cheira-empurra+procura+(reacao?.cabeca??0)}deg)`);
+    girar("orelha",sin(t*15)*pulso(t%4.7,2,2.8)*4+ar-procura);
+    girar("cauda",(quem==="tata" ? 1 : 7)*sin(ritmo*t-.8)+cheira*1.1+cauda);
     if (t>piscar+.17) piscar=t+1.9+Math.random()*4;
     opacidade("olhos",t>=piscar && t<piscar+.13 ? 1 : 0);
     mover("boca",`scaleY(${1+.04*ar+.08*alegria})`);

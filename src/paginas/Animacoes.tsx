@@ -4,7 +4,7 @@ import {useTurma,nomes} from "../componentes/Turma";
 import {Quarto} from "../componentes/Quarto";
 import "./Animacoes.css";
 
-const gestos={propria:"Ação própria",parado:"Parado",aceno:"Aceno",comemora:"Comemora",pensa:"Pensa"};
+const gestos={propria:"Ação própria",parado:"Parado",aceno:"Aceno",comemora:"Comemora",pensa:"Pensa",escuta:"Escuta",concorda:"Concorda",surpresa:"Surpresa"};
 const legendas={gigi:"Vira a página",pepe:"Empurra a ambulância",tata:"Fareja"};
 
 export default function Animacoes(){
