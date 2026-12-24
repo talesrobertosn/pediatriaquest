@@ -2,7 +2,7 @@ import {ArrowRight} from "lucide-react";
 import {categoria,categorias,listaCategorias} from "../treino/categorias";
 import {linkTreinar} from "../treino/filtros/consulta";
 import type {Prova} from "../treino/tipos";
-import {Cabeca,Cena} from "./Comuns";
+import {Cabeca} from "./Comuns";
 import {usarCatalogo} from "./dados";
 
 /** Arte de cada prova, se houver: src/arte/objetivos/<id>.webp. Sem ela, o cartão fica só com o texto. */
@@ -37,14 +37,14 @@ export function ProvasPorObjetivo(){
   ];
   return <section className="ini-nivel" aria-labelledby="ini-objetivo-titulo">
     <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto="Questões oficiais de pediatria separadas por objetivo. Quando a banca não divulgou o gabarito, a resposta vem marcada como provável ou provisória."/>
-    <ul className="ini-objetivos" aria-busy={!provas}>
-      {cartoes.map(c=>{const arte=artes[`../arte/objetivos/${c.id}.webp`];return <li key={c.id} data-prova={c.id}><a href={c.destino}>
-        {arte?<img src={arte} alt="" width="900" height="600" loading="lazy" decoding="async"/>:c.id==="tep"&&<Cena lugar="treinar"/>}
+    <ul className="ini-cartoes ini-objetivos" aria-busy={!provas}>
+      {cartoes.map(c=>{const arte=artes[`../arte/objetivos/${c.id}.webp`];return <li key={c.id} data-prova={c.id}><a className="ini-cartao" href={c.destino}>
+        {arte&&<img src={arte} alt="" width="900" height="600" loading="lazy" decoding="async"/>}
         <h3>{c.nome}</h3>
         <span className="ini-objetivos__anos">{periodo(c.lista)||"\u00a0"}</span>
         <p>{c.publico}</p>
         <span className="ini-objetivos__casas">{c.nomes.join(" · ")||"\u00a0"}</span>
-        <b>Treinar <ArrowRight size={16} aria-hidden="true"/></b>
+        <b className="ini-ir">Treinar <ArrowRight size={16} aria-hidden="true"/></b>
       </a></li>})}
     </ul>
   </section>;

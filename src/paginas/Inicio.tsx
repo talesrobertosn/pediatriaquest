@@ -1,10 +1,7 @@
 import {Animado} from "../componentes/Animado";
 import {usarMeuAcesso} from "../treino/cota";
-import {Especialidades} from "../inicio/Especialidades";
-import {FaixaNovidades} from "../inicio/FaixaNovidades";
 import {FaixaAtalhos} from "../inicio/FaixaAtalhos";
 import {Acervo} from "../inicio/Acervo";
-import {Quadros} from "../inicio/Quadros";
 import {maisDeQuestoes} from "../totalQuestoes";
 import {ProvasPorObjetivo} from "../inicio/ProvasPorObjetivo";
 import {Chamada} from "../treino/nacional/Chamada";
@@ -22,12 +19,13 @@ import "../inicio/inicio.css";
 
 /*
  * Página inicial, no molde da inicial do Orto Questões: duas páginas numa só.
- * - Visitante sem sessão: vitrine. A proposta, o tamanho do acervo, qual prova fazer, uma questão para responder ali mesmo,
- *   o R4 por especialidade, as ferramentas, as novidades, o método, os resumos, o plano e o convite final.
- * - Quem entrou na conta: primeiro o estudo dele (próxima ação, atalhos, sequência e progresso), depois o acervo e as ferramentas.
- * O quarto da turma fica no topo nos dois casos. As seções abaixo da dobra chegam em pedaços separados.
+ * - Visitante: a proposta, o tamanho do acervo, a prova dele, o método, uma questão, os resumos, as ferramentas, o R4, o plano e o convite.
+ * - Quem entrou na conta: a próxima ação, os atalhos, a sequência, o progresso numa folha só e, depois, o acervo.
+ * Uma linguagem só, de livro ilustrado: a pintura inteira, sem véu por cima, e o texto no papel. São duas formas: o
+ * cartão (pintura em cima) e a página aberta (pintura ao lado). Escuro, só o quarto da turma no topo.
  */
 const Vitrine=lazy(()=>import("../inicio/Vitrine"));
+const CompletarPerfil=lazy(()=>import("../componentes/CompletarPerfil"));
 const Painel=lazy(()=>import("../inicio/Painel"));
 
 /** Planos na inicial. Visitante e conta gratuita veem o convite; assinante vê a própria assinatura, sem convite de compra. */
@@ -67,6 +65,20 @@ export function Inicio(){
   const reserva=<div className="ini-reserva" role="status">Abrindo a página…</div>;
 
   if(!aluno){
+    const quadroAmostra=<section className="ini-nivel ini-experimente" aria-labelledby="ini-experimente-titulo">
+      <Amostra aoMudar={aoMudar}/>
+      <div className="ini-experimente__lado">
+        <Personagem quem={guia} tamanho={130} quieto={amostra.acertou===null}
+          movimento={amostra.acertou===null?"pensando":amostra.acertou?"festa":"aceno"}/>
+        <h2 id="ini-experimente-titulo">Responda uma agora</h2>
+        <p>Junto com a resposta, você diz se tinha certeza. É isso que decide quando a questão volta.</p>
+        <ul>
+          <li><b>Errou?</b> A questão volta no mesmo dia.</li>
+          <li><b>Ficou em dúvida?</b> Volta em poucos dias.</li>
+          <li><b>Tinha certeza?</b> Só reaparece bem mais tarde.</li>
+        </ul>
+      </div>
+    </section>;
     return <div className="ini ini--vitrine">
       <section className="heroi ini-heroi" aria-labelledby="ini-titulo">
         <div className="boas-vindas">
@@ -86,27 +98,8 @@ export function Inicio(){
       <Acervo/>
       <ProvasPorObjetivo/>
 
-      <section className="ini-nivel ini-experimente" aria-labelledby="ini-experimente-titulo">
-        <Amostra aoMudar={aoMudar}/>
-        <div className="ini-experimente__lado">
-          <Personagem quem={guia} tamanho={150} quieto={amostra.acertou===null}
-            movimento={amostra.acertou===null?"pensando":amostra.acertou?"festa":"aceno"}/>
-          <h2 id="ini-experimente-titulo">Comece respondendo uma.</h2>
-          <p>Marque a sua resposta e entre na conta para ver o gabarito. No treino, cada resposta leva junto o quanto você tinha certeza, e é isso que decide quando a questão volta.</p>
-          <ul>
-            <li><b>Errou?</b> A questão volta no mesmo dia.</li>
-            <li><b>Chutou ou ficou em dúvida?</b> Volta em poucos dias.</li>
-            <li><b>Tinha certeza?</b> Só reaparece bem mais tarde.</li>
-          </ul>
-        </div>
-      </section>
-
-      <Especialidades/>
-      <Quadros/>
-      <FaixaNovidades/>
-
       <span ref={alvo} aria-hidden="true" style={{display:"block"}}/>
-      {perto&&<Suspense fallback={reserva}><Vitrine questoes={questoes}/></Suspense>}
+      {perto&&<Suspense fallback={reserva}><Vitrine amostra={quadroAmostra}/></Suspense>}
     </div>;
   }
 
@@ -176,11 +169,6 @@ export function Inicio(){
       {legenda}
     </section>
     <FaixaAtalhos resumo={resumo}/>
-    <FaixaPlanos aluno/><Chamada/>
-    <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>
-    <ProvasPorObjetivo/>
-    <Especialidades/>
-    <Quadros/>
-    <FaixaNovidades/>
+    <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro} avisos={<><FaixaPlanos aluno/><Chamada/><Suspense fallback={null}><CompletarPerfil/></Suspense></>}/></Suspense>
   </div>;
 }
