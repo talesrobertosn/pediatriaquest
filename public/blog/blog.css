@@ -1,5 +1,5 @@
-:root{color-scheme:light dark;--papel:#fff;--texto:#3b2a3a;--tinta:#106c62;--suave:#eff9f6;--linha:#e7e1d8;--detalhe:#fff3cc}
-@media(prefers-color-scheme:dark){:root{--papel:#1e1a2e;--texto:#f5efff;--tinta:#7fe3d6;--suave:#242e39;--linha:#4a4170;--detalhe:#42332b}}
+:root{color-scheme:light;--papel:#fff;--texto:#3b2a3a;--tinta:#106c62;--suave:#eff9f6;--linha:#e7e1d8;--detalhe:#fff3cc}
+:root[data-tema=escuro]{color-scheme:dark;--papel:#1e1a2e;--texto:#f5efff;--tinta:#7fe3d6;--suave:#242e39;--linha:#4a4170;--detalhe:#42332b}
 *{box-sizing:border-box}
 body{background:var(--papel);color:var(--texto);margin:0 auto;padding:0 1.25rem;max-width:1160px;font:1.08rem/1.65 system-ui,sans-serif}
 a{color:var(--tinta);font-weight:650;text-underline-offset:.22em}
@@ -46,11 +46,9 @@ footer{border-top:1px solid var(--linha);font-size:.9rem;margin-top:3.5rem;paddi
 .marca,.capa{position:relative}
 .marca img{height:auto}
 .letras{display:none}
-@media(prefers-color-scheme:dark){
- .letras{display:block;position:absolute;inset:0;pointer-events:none;
+:root[data-tema=escuro] .letras{display:block;position:absolute;inset:0;pointer-events:none;
  clip-path:polygon(25.8% 28%,94.2% 28%,94.2% 40%,96% 42%,94% 56%,95% 80%,57% 85%,28% 80%,28% 62%,25.8% 55%);
  filter:brightness(0) invert(96%) sepia(23%) saturate(420%) hue-rotate(320deg) brightness(108%)}
-}
 .capa aside{position:relative}
 .capa picture{position:absolute;inset:0}
 .gigi{position:absolute;bottom:4%;right:18%;width:34%;filter:drop-shadow(0 5px 3px #23102055)}

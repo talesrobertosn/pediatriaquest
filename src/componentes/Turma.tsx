@@ -8,8 +8,15 @@ export const amigos: Quem[] = ["gigi", "pepe", "tata"];
 function usePreferencias() {
   const [escuro, mudarLuz] = useState(() => {
     const tema = localStorage.getItem("ped-tema");
-    return tema ? tema === "escuro" : matchMedia("(prefers-color-scheme: dark)").matches;
+    return tema === "escuro";
   });
+  useEffect(() => {
+    const sincronizar = (evento: StorageEvent) => {
+      if (evento.key === "ped-tema" || evento.key === null) mudarLuz(evento.newValue === "escuro");
+    };
+    window.addEventListener("storage", sincronizar);
+    return () => window.removeEventListener("storage", sincronizar);
+  }, []);
   const [pausa, pausar] = useState(() => localStorage.getItem("ped-pausa") === "sim" ||
     matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [guia, escolher] = useState<Quem>(() =>

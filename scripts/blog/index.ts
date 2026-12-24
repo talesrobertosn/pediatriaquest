@@ -1,3 +1,4 @@
+import {temaSalvo} from "../tema.ts";
 import {dominio,paginasPublicas} from "../../src/sitePublico.ts";
 import {cabecalho,erro404} from "../sitePublico.ts";
 import {aberturasDosResumos,comTexto,paginasDeBusca,textoDaTela,textoInicial} from "../busca/index.ts";
@@ -44,12 +45,14 @@ export function gerar(base=dominio,publicas=paginasPublicas([]),busca:ReturnType
       {"@type":"ListItem",position:1,name:"Blog Ped Questões",item:blog},
       {"@type":"ListItem",position:2,name:titulo,item:url}
     ]}:null;
-    const capa=(nome:string)=>`<picture><source media="(prefers-color-scheme: dark)" srcset="${rel}${nome}-noite.webp"><img src="${rel}${nome}-dia.webp" alt="" ${nome===arte?'fetchpriority="high"':'loading="lazy"'}></picture>`;
+    const capa=(nome:string)=>`<picture><source data-noite media="not all" srcset="${rel}${nome}-noite.webp"><img src="${rel}${nome}-dia.webp" alt="" ${nome===arte?'fetchpriority="high"':'loading="lazy"'}></picture>`;
     const cards=guias.filter(g=>g!==guia).map(g=>`<a class="cartao" href="${rel}${g.slug}/">${capa(g.arte)}
       <div><b>${g.tema}</b><h3>${escapar(g.titulo)}</h3><p>${escapar(g.resumo)}</p><span>Ler guia</span></div></a>`).join("");
     const html=`<!doctype html>
 <html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+${temaSalvo}
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapar(titulo)} | Ped Questões</title>
 <meta name="description" content="${escapar(resumo)}">
 <link rel="canonical" href="${url}">
