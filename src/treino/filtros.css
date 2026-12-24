@@ -252,6 +252,8 @@
 .tn-cartao > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .tn-cartao > header a { font-size: var(--menor); font-weight: 650; }
 .tn-area { min-height: 28px; border-color: var(--ped-traco); background: var(--s2); color: var(--t1); }
+.tn-dia__texto--espera.tn-dia__texto { display: grid; gap: .55rem; padding-block: .3rem; }
+.tn-dia__texto--espera i { height: .95rem; border-radius: 7px; background: var(--ped-cartao-2); }
 .tn-dia__texto { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; font-size: 1rem; line-height: 1.55; white-space: pre-line; }
 .tn-dia__pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .tn-dia__feita { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--t2); }

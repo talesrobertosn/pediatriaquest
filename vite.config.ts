@@ -37,21 +37,41 @@ function acervo():Plugin {
     });
     return JSON.stringify({provas,temas,itens});
   }
-  // Os painéis usam a mesma classificação e o mesmo gabarito, sem baixar o texto das provas.
+  // Um arquivo por prova, com os mesmos itens do acervo completo. A sessão baixa só os cadernos dela.
+  function cadernos(fonte:string){
+    const {provas,itens}=JSON.parse(fonte);
+    return new Map<string,{versao:string;texto:string}>(provas.map(({id}:{id:string},i:number)=>{
+      const texto=JSON.stringify(itens[i]);
+      return [id,{versao:createHash("sha256").update(texto).digest("hex").slice(0,20),texto}];
+    }));
+  }
+  // As telas usam a mesma classificação e o mesmo gabarito, sem baixar o texto das provas.
   function indicadores(fonte:string){
     const {provas,temas,itens}=JSON.parse(fonte);
+    const textos=cadernos(fonte);
     const grupos=equivalencias(itens.flatMap((lista:Questao[],i:number)=>
       lista.map(q=>({...q,prova:provas[i],id:provas[i].id+":"+q.numero}))));
-    return JSON.stringify({provas,temas,itens:itens.map((lista:Questao[],i:number)=>
+    // A classificação se repete em muitas questões: cada combinação vai uma vez só, e a questão guarda a posição dela.
+    const classes:string[][]=[],posicoes=new Map<string,number>();
+    const classe=(id:string)=>{
+      const c=temas[id];
+      if(!c)return;
+      const chave=JSON.stringify([c.area,c.tema,c.subtema]);
+      if(!posicoes.has(chave)){posicoes.set(chave,classes.length);classes.push([c.area,c.tema,c.subtema])}
+      return posicoes.get(chave);
+    };
+    return JSON.stringify({provas:provas.map((p:{id:string})=>({...p,texto:textos.get(p.id)!.versao})),temas:{},classes,
+      itens:itens.map((lista:Questao[],i:number)=>
       lista.map(({numero,gabarito,provavel,comentada,letras,alternativas,enunciado,imagem,figuras})=>({
         numero,gabarito,provavel,comentada,imagem,figuras,equivalente:grupos.get(provas[i].id+":"+numero),
+        classe:classe(provas[i].id+":"+numero),
+        temEnunciado:enunciado?.trim()?true:undefined,
         caracteres:enunciado&&alternativas?[enunciado.length,alternativas.join("").length]:undefined,
         letras:letras??"ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0,alternativas?.length??0)
       })))});
   }
   let banco:string;
   let indice:string;
-  let leve:string,hashLeve="";
   return {
     name:"acervo-ped",
     config(_,ambiente){
@@ -59,19 +79,17 @@ function acervo():Plugin {
       if(ambiente.command==="build"){
         banco=montar();
         indice=indicadores(banco);
-        // O resultado da sessão ainda consulta o histórico e os temas de todas as bancas.
-        const parcial=JSON.parse(indice), completo=JSON.parse(banco);
-        parcial.provas.forEach((p:{tipo:string},i:number)=>{
-          if(p.tipo!=="externa") parcial.itens[i]=completo.itens[i];
-        });
-        leve=JSON.stringify(parcial);
-        hashLeve=createHash("sha256").update(leve).digest("hex").slice(0,20);
         versaoIndice=createHash("sha256").update(indice).digest("hex").slice(0,20);
         versao=createHash("sha256").update(banco).digest("hex").slice(0,20);
       }
-      return {define:{__VERSAO_TEP__:JSON.stringify(hashLeve),__VERSAO_ACERVO__:JSON.stringify(versao),__VERSAO_INDICADORES__:JSON.stringify(versaoIndice)}};
+      return {define:{__VERSAO_ACERVO__:JSON.stringify(versao),__VERSAO_INDICADORES__:JSON.stringify(versaoIndice)}};
     },
     configureServer(server){
+      server.middlewares.use("/provas/textos/",(req,res,next)=>{
+        const id=req.url?.match(/^\/([\w-]+)\.json/)?.[1],caderno=id&&cadernos(montar()).get(id);
+        if(!caderno)return next();
+        res.setHeader("Content-Type","application/json");res.end(caderno.texto);
+      });
       for(const [nome,gerar] of Object.entries({"treino.json":montar,"provas/indicadores.json":()=>indicadores(montar())})){
         server.middlewares.use("/"+nome,(_req,res,next)=>{
           try {res.setHeader("Content-Type","application/json");res.end(gerar())}
@@ -80,10 +98,62 @@ function acervo():Plugin {
       }
     },
     generateBundle(){
-      this.emitFile({type:"asset",fileName:"treino-tep-"+hashLeve+".json",source:leve});
+      for(const [id,{texto}] of cadernos(banco))this.emitFile({type:"asset",fileName:"provas/textos/"+id+".json",source:texto});
       this.emitFile({type:"asset",fileName:"treino.json",source:banco});
       this.emitFile({type:"asset",fileName:"provas/indicadores.json",source:indice});
     }
+  };
+}
+
+// Do Orto (preCargaPorRota): o navegador só descobria o código da página depois de baixar e rodar o principal.
+// Um script mínimo olha o endereço e pede, junto com o resto, os arquivos da página certa.
+const PAGINAS:Record<string,string[]>={
+  "":["paginas/Inicio.tsx"],planos:["paginas/Planos.tsx"],conta:["treino/Login.tsx"],
+  resumos:["biblioteca/Biblioteca.tsx"],flashcards:["flashcards/Pagina.tsx"],vacinas:["biblioteca/vacinas/Pagina.tsx"],
+  exantemas:["exantemas/Pagina.tsx"],investiga:["investiga/Pagina.tsx"],ranking:["treino/ranking/Pagina.tsx"],
+  calculadoras:["paginas/Calculadoras.tsx"],"calculadoras/":["paginas/Calculadora.tsx"],
+  treinar:["paginas/Treinar.tsx","treino/Filtros.tsx"],provas:["paginas/Treinar.tsx"],"treinar/":["paginas/Treinar.tsx","treino/Sessao.tsx"],
+  sessao:["paginas/Treinar.tsx","treino/Sessao.tsx"],questao:["paginas/Treinar.tsx","treino/Sessao.tsx"],
+  cronograma:["paginas/Treinar.tsx","treino/Cronograma.tsx"],"minha-pagina":["paginas/Treinar.tsx","treino/MinhaPagina.tsx"],
+  conquistas:["paginas/Treinar.tsx","treino/Conquistas.tsx"],
+  ...Object.fromEntries(["desempenho","temas","favoritas","erros","revisao"].map(r=>[r,["paginas/Treinar.tsx","treino/Desempenho.tsx"]])),
+};
+function precargaPorRota(base:string,servidor?:string):Plugin{
+  return {
+    name:"precarga-ped",apply:"build",
+    transformIndexHtml:{order:"post",handler(html,{bundle}){
+      if(!bundle)return html;
+      const pedacos=Object.values(bundle).filter(p=>p.type==="chunk");
+      const porNome=new Map(pedacos.map(p=>[p.fileName,p]));
+      const juntar=(nome:string,vistos:Set<string>)=>{
+        if(vistos.has(nome))return vistos;
+        vistos.add(nome);
+        porNome.get(nome)?.imports.forEach(n=>juntar(n,vistos));
+        return vistos;
+      };
+      const entrada=juntar(pedacos.find(p=>p.isEntry)!.fileName,new Set());
+      const css=(nomes:Iterable<string>)=>[...nomes].flatMap(n=>[...porNome.get(n)?.viteMetadata?.importedCss??[]]);
+      const cssDaEntrada=new Set(css(entrada));
+      const mapa=Object.fromEntries(Object.entries(PAGINAS).map(([rota,modulos])=>{
+        const nomes=new Set<string>();
+        for(const m of modulos){
+          const pedaco=pedacos.find(p=>p.facadeModuleId?.replace(/\\/g,"/").endsWith("/src/"+m));
+          if(!pedaco)throw Error("Precarga sem página: "+m);
+          juntar(pedaco.fileName,nomes);
+        }
+        const js=[...nomes].filter(n=>!entrada.has(n));
+        return [rota,[...js,...new Set(css(js).filter(n=>!cssDaEntrada.has(n)))]];
+      }));
+      // Cada arquivo aparece uma vez; as rotas guardam as posições.
+      const lista=[...new Set(Object.values(mapa).flat())];
+      const rotas=Object.fromEntries(Object.entries(mapa).map(([r,a])=>[r,a.map(n=>lista.indexOf(n))]));
+      const script=`<script>(function(){try{var b=${JSON.stringify(base)},l=${JSON.stringify(lista)},m=${JSON.stringify(rotas)};var h=location.hash?location.hash.replace(/^#\\/?/,""):location.pathname.slice(b.length).replace(/(index\\.html|\\/)$/,"");var s=h.split("?")[0].split("/"),r=s[0]||"";if(s[1]&&(r==="calculadoras"||r==="treinar"&&s[1]!=="provas"&&s[1]!=="historico"))r+="/";(m[r]||[]).forEach(function(i){var e=document.createElement("link"),c=/css$/.test(l[i]);e.rel=c?"preload":"modulepreload";if(c)e.as="style";e.crossOrigin="";e.href=b+l[i];document.head.appendChild(e)})}catch(e){}})()</script>`;
+      const fontes=Object.values(bundle).filter(p=>p.type==="asset"&&/(?:inter-latin-400|baloo-2-latin-700)-normal-.*\.woff2$/.test(p.fileName))
+        .map(p=>`<link rel="preload" as="font" type="font/woff2" crossorigin href="${base+p.fileName}">`);
+      // A conta é consultada logo na abertura: a conexão segura começa junto com o código.
+      const conexao=servidor?`<link rel="preconnect" href="${new URL(servidor).origin}" crossorigin>`:"";
+      return html.replace('<script type="module"',[script,...fontes,conexao,'<script type="module"'].filter(Boolean).join("\n    "));
+    }}
   };
 }
 
@@ -141,7 +211,12 @@ export default defineConfig(({mode}) => {
     __LIVROS_PED__: JSON.stringify(livros)
   },
   base: new URL(site).pathname,
-  plugins: [react(),leituras(),acervo(),blog(site,livros),aplicativo(),bibliotecaLocal()],
-  build: { outDir: "dist", sourcemap: false }
+  plugins: [react(),leituras(),acervo(),precargaPorRota(new URL(site).pathname,conta?.url),blog(site,livros),aplicativo(),bibliotecaLocal()],
+  build: { outDir: "dist", sourcemap: false,
+    // Do Orto: bibliotecas mudam pouco. Em arquivo próprio, continuam no cache a cada publicação do site.
+    rollupOptions:{output:{manualChunks(id:string){
+      if(/node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id))return "react";
+      if(/node_modules[\\/]@supabase[\\/]/.test(id))return "supabase";
+    }}} }
   };
 });

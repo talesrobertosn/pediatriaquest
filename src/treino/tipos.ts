@@ -1,6 +1,8 @@
 export type Prova = {id:string; nome:string; ano:number; tipo:"objetiva"|"discursiva"|"externa"|"simulado"; total:number; corrigidas:number; fonte:string;
   /** A banca só divulgou o gabarito preliminar. */
-  preliminar?:boolean};
+  preliminar?:boolean;
+  /** Versão do arquivo com o texto desta prova (só no índice leve). */
+  texto?:string};
 /** Figura posta pelo administrador na questão: arquivo de public/figuras ou endereço do bucket do projeto. */
 export type FiguraQuestao = {arquivo:string; legenda:string; tamanho?:[number,number]};
 export type Questao = {
@@ -8,6 +10,8 @@ export type Questao = {
   prova:Prova; numero:number; enunciado?:string; alternativas?:string[]; gabarito?:string|null; provavel?:string;
   /** No índice dos painéis, comprimentos do enunciado e das alternativas para a questão do dia. */
   caracteres?:[number,number];
+  /** No índice leve: a questão tem enunciado, que ainda não foi baixado. */
+  temEnunciado?:boolean;
   /** Identificador comum a itens externos idênticos no índice sem texto. */
   equivalente?:string;
   imagem?:string; tamanhoImagem?:[number,number]; figuras?:FiguraQuestao[]; letras?:string; pagina?:number; destaque?:string;
@@ -17,6 +21,10 @@ export type Questao = {
   baseadaEm?:string[];
   referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number;url?:string})[]; porAlternativa?:Record<string,string>;
 };
+/** Vale para a questão completa e para a do índice leve. */
+export const semEnunciado=(q:Pick<Questao,"enunciado"|"temEnunciado">)=>!q.enunciado?.trim()&&!q.temEnunciado;
+/** Veio do índice leve e o texto ainda não chegou. */
+export const faltaTexto=(q:Pick<Questao,"enunciado"|"temEnunciado">)=>!!q.temEnunciado&&!q.enunciado;
 export type Tentativa = {id:string; resposta:string; certa:boolean|null; data:number; segundos:number; confianca?:"chute"|"duvida"|"seguro"; modo:Modo};
 export type Modo = "treino"|"simulado";
 export type Dados = {historico:Tentativa[]; favoritas:string[]; notas:Record<string,string>};

@@ -1,3 +1,4 @@
+import {Esqueleto} from "../componentes/EsperaTurma";
 import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import altaDia from "../arte/casa/biblioteca-alta-dia.webp";
@@ -49,7 +50,7 @@ export function Biblioteca({id}:{id?:string}){
   const alvo=inteiros?.find(l=>l.id===sub);
   const ficha=opcoes.get("aprofundar")==="1"?alvo?.aprofundamento??alvo:alvo;
   const {valor:aberto,tentar}=usarLivro(acesso==="conferindo"?undefined:ficha,acesso==="fechado");
-  const espera=<p role="status" className={"bb-espera"+(sub?" bb-espera--leitor":"")}>{sub?"Abrindo a leitura…":"Abrindo a biblioteca…"}</p>;
+  const espera=<Esqueleto pagina forma="leitura">Abrindo a leitura…</Esqueleto>;
   if(livros===null)return <section className="bb-erro"><h1>Não foi possível abrir a biblioteca</h1><p>Confira a conexão e tente de novo, por gentileza.</p><button type="button" className="botao principal" onClick={reabrir}>Tentar de novo</button></section>;
   if(livros===undefined)return sub?espera:<div className="bb"><SalaVazia/></div>;
   if(sub==="caderno")return <ExigeConta sobre="caderno" caminho="/resumos/caderno"><Suspense fallback={espera}><Caderno livros={livros}/></Suspense></ExigeConta>;

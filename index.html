@@ -3,6 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <script>
+      // O tema escolhido vale já na primeira pintura, sem piscar claro no escuro (do Orto).
+      try {
+        const tema = localStorage.getItem("ped-tema");
+        document.documentElement.dataset.tema = (tema ? tema === "escuro" : matchMedia("(prefers-color-scheme: dark)").matches) ? "escuro" : "claro";
+        document.documentElement.dataset.pausa = String(localStorage.getItem("ped-pausa") === "sim" || matchMedia("(prefers-reduced-motion: reduce)").matches);
+      } catch {}
+    </script>
+    <script>
       // A entrada do Vite pode faltar durante a troca de versão. Só recuperar antes de montar o app.
       (() => {
         const chave = "ped:recuperacao-inicial";
@@ -40,12 +48,28 @@
   </head>
   <body>
     <div id="raiz">
-      <div style="margin:18vh auto;text-align:center;font:16px/1.6 system-ui,sans-serif">
-        <img src="%BASE_URL%gigi-q-48.png" width="48" height="48" alt=""/>
+      <style>
+        body { margin: 0; background: #fff; }
+        [data-tema="escuro"] body { background: #1E1A2E; }
+        .ped-entrada { box-sizing: border-box; min-height: 100vh; padding: 30vh 20px 0; text-align: center; font: 700 1.15rem/1.4 "Baloo 2", system-ui, sans-serif; color: #3B2A3A; }
+        [data-tema="escuro"] .ped-entrada { color: #F5EFFF; }
+        .ped-entrada img { display: block; margin: 0 auto 14px; }
+        .ped-entrada p { margin: 0 0 14px; }
+        .ped-entrada button { min-height: 44px; padding: 10px 20px; font: inherit; }
+        .ped-entrada span { position: relative; display: block; overflow: hidden; width: 168px; height: 4px; margin: auto; border-radius: 4px; background: #DDF5F1; }
+        [data-tema="escuro"] .ped-entrada span { background: #1F3B3E; }
+        .ped-entrada #ped-abrindo[hidden] + span { display: none; }
+        .ped-entrada i { position: absolute; inset: 0; border-radius: inherit; background: #2BB3A3; transform: translateX(-100%) scaleX(.4); transform-origin: 0 50%; animation: ped-corre 1.7s cubic-bezier(.45,.05,.4,1) infinite; }
+        [data-pausa="true"] .ped-entrada i { animation: none; transform: scaleX(.45); }
+        @keyframes ped-corre { to { transform: translateX(100%) scaleX(.4); } }
+      </style>
+      <div class="ped-entrada">
+        <img src="%BASE_URL%gigi-q-192.png" width="88" height="88" alt=""/>
         <p id="ped-abrindo" role="status">Abrindo o Ped Questões…</p>
+        <span aria-hidden="true"><i></i></span>
         <div id="ped-retomar" hidden role="alert">
           <p>Não foi possível abrir o site. Confira sua conexão.</p>
-          <button type="button" style="min-height:44px;padding:10px 20px" onclick="location.reload()">Tentar novamente</button>
+          <button type="button" onclick="location.reload()">Tentar novamente</button>
         </div>
       </div>
     </div>

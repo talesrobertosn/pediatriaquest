@@ -122,4 +122,4 @@
 
 .ped-modelo {border:1px solid var(--ped-traco);border-radius:12px;padding:4px 14px;margin:10px 0;overflow-wrap:anywhere}
 .ped-modelo summary {cursor:pointer;padding:12px 0;min-height:44px;color:var(--ped-marca-forte);font-weight:700}
-.ped-cm-espera[role="status"],.ped-resumo[aria-busy="true"]{min-height:10rem;display:grid;align-content:center}
+.ped-cm .et-esqueleto,.ped-resumo[aria-busy="true"]{min-height:10rem;display:grid;align-content:center}

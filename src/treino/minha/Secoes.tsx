@@ -1,3 +1,4 @@
+import {Esqueleto} from "../../componentes/EsperaTurma";
 import {lazy,Suspense,useEffect,useState} from "react";
 import {Download,BookOpen,ChevronRight,FileText,LifeBuoy,ShieldCheck} from "lucide-react";
 import {dataDaVersao,versaoTermos} from "../../vendas/termos";
@@ -21,10 +22,10 @@ export function MeuRanking(){
     return ()=>{ativo=false};
   },[vez]);
   const atualizar=()=>{definir(undefined);reler(v=>v+1)};
-  if(!leitura)return <p role="status">Consultando sua participação…</p>;
+  if(!leitura)return <Esqueleto forma="lista">Consultando sua participação…</Esqueleto>;
   if(leitura.estado==="fechado")return <p>O ranking ainda não está disponível.</p>;
   if(leitura.estado!=="pronto")return <p role="alert">Não foi possível consultar sua participação. <button type="button" className="botao" onClick={atualizar}>Tentar novamente</button></p>;
-  return <div className="cad-ranking"><Suspense fallback={<p role="status">Abrindo seu perfil…</p>}>
+  return <div className="cad-ranking"><Suspense fallback={<Esqueleto forma="lista">Abrindo o seu perfil…</Esqueleto>}>
     <PerfilRanking r={leitura.ranking} periodo="geral" aoMudar={atualizar}/>
   </Suspense></div>;
 }

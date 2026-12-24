@@ -1,3 +1,4 @@
+import {EsperaDaRota} from "../../componentes/EsperaTurma";
 import {tabularDialogo} from "../../componentes/usarFocoModal";
 import { memo, useLayoutEffect, useEffect, useRef, useState } from "react";
 import { validar, type Calendario, type Vacina } from "../../../scripts/vacinas/formato.mjs";
@@ -180,5 +181,5 @@ export default function Pagina() {
   if (dados === null) return <p role="alert">Não foi possível abrir o calendário. <button onClick={() => {
     definir(undefined); repetir(tentativa + 1);
   }}>Tentar novamente</button></p>;
-  return dados ? <Painel c={dados}/> : <p role="status">Carregando calendário…</p>;
+  return dados ? <Painel c={dados}/> : <EsperaDaRota rota={["vacinas"]}/>;
 }

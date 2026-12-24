@@ -1,3 +1,4 @@
+import {Esqueleto} from "../../componentes/EsperaTurma";
 import {chaveDeCorrecao} from "./motor";
 import {useLayoutEffect,useMemo,useRef} from "react";
 import {usarLivros} from "../../biblioteca/dados";
@@ -68,7 +69,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
   const apoio=<Apoio q={q} id={idParte("apoio")} referencias={c?.referencias}/>;
 
   if(!c) return <section ref={raiz} className="ped-comentario ped-cm cm" aria-label="Comentário">
-    {estado==="carregando" && <p className="ped-cm-espera" role="status">Carregando o comentário…</p>}
+    {estado==="carregando" && <Esqueleto parado altura={260}>Carregando o comentário…</Esqueleto>}
     {estado==="falhou" && <p className="ped-cm-espera" role="status">O comentário não pôde ser carregado. <button type="button" className="ped-cm-vinculo" onClick={tentar}>Tentar de novo</button></p>}
     {estado==="pronto" && <p className="ped-cm-preparo">
       <Hourglass aria-hidden="true"/>

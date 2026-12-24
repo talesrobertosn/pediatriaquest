@@ -1,7 +1,9 @@
 import type {Prova,Questao} from "./tipos";
 import {aplicarEdicao,carregarEdicoes,versaoDasEdicoes} from "./edicoes";
 type Classificacao = Pick<Questao,"area"|"tema"|"subtema">;
-type Banco = {provas:Prova[]; temas:Record<string,Classificacao>; itens:Questao[][]};
+/** No índice leve, `classes` traz cada combinação de área, tema e subtema uma vez, e a questão guarda a posição dela. */
+type Item = Questao & {classe?:number};
+type Banco = {provas:Prova[]; temas:Record<string,Classificacao>; classes?:[string,string,string][]; itens:Item[][]};
 declare const __VERSAO_ACERVO__:string;
 const versao=typeof __VERSAO_ACERVO__==="string"?__VERSAO_ACERVO__:"";
 const url=import.meta.env.BASE_URL+"treino.json"+(versao?"?v="+versao:"");
@@ -29,7 +31,7 @@ async function baixar(endereco:string):Promise<Banco>{
     let resposta:Response;
     try{
       // O índice e a prova têm versões independentes. Em desenvolvimento sempre revalidamos.
-      const versionado=(hashTep&&endereco.endsWith("treino-tep-"+hashTep+".json"))||(versao&&endereco===url)||(versaoIndice&&endereco===urlIndice);
+      const versionado=(versao&&endereco===url)||(versaoIndice&&endereco===urlIndice);
       resposta=await fetch(endereco,{cache:tentativa?"reload":versionado?"force-cache":"no-cache"});
       if(resposta.ok){
         const banco:Banco=await resposta.json();
@@ -49,13 +51,14 @@ async function baixar(endereco:string):Promise<Banco>{
 }
 
 function lerBanco(endereco:string){
-  return baixar(endereco).then(({provas,temas,itens})=>
-    provas.flatMap((prova,n)=>itens[n].map(item=>{
+  return baixar(endereco).then(({provas,temas,classes,itens})=>{
+    const categorias=classes?.map(([area,tema,subtema])=>({area,tema,subtema}));
+    return provas.flatMap((prova,n)=>itens[n].map(({classe,...item})=>{
       const id=prova.id+":"+item.numero;
-      const categoria=temas[id] ?? {area:"Pediatria",tema:"Sem classificação",subtema:"Sem subtema"};
+      const categoria=(classe===undefined?temas[id]:categorias?.[classe]) ?? {area:"Pediatria",tema:"Sem classificação",subtema:"Sem subtema"};
       return {...item,...categoria,id,prova};
-    }))
-  );
+    }));
+  });
 }
 
 /** As questões como estão nos arquivos, sem as edições do administrador. O editor compara com elas. */
@@ -79,32 +82,81 @@ export function acervo(){
   return comEdicoes.questoes;
 }
 
+let indiceLeve:Promise<Questao[]>|undefined;
+const lerIndice=()=>indiceLeve??=lerBanco(urlIndice).catch(e=>{indiceLeve=undefined;throw e});
 let indice:typeof comEdicoes;
-/** Apenas para painéis. A abertura de uma questão continua usando o acervo completo. */
+/** O índice leve: tudo da questão, menos o texto. Serve aos filtros, às provas, ao cronograma e aos painéis. */
 export function indicadores(){
   const versao=versaoDasEdicoes();
   if(indice?.versao!==versao){
-    const questoes=comAjustes(lerBanco(urlIndice))
+    const questoes=comAjustes(lerIndice())
       .catch(e=>{indice=undefined;throw e});
     indice={versao,questoes};
   }
   return indice.questoes;
 }
 
-declare const __VERSAO_TEP__:string;
-const hashTep=typeof __VERSAO_TEP__==="string"?__VERSAO_TEP__:"";
-let reduzido:Promise<Questao[]>|undefined;
-
-// Apenas sessões já definidas. Os filtros e as sessões mistas exigem o texto de todas as provas.
-export function soTep(ids:string[]){
-  return ids.length>0&&ids.every(id=>/^(?:tep-\d{4}|discursiva-\d{4}|ped-simulado-[a-z0-9-]+):\d+$/.test(id));
+const provaDe=(id:string)=>id.slice(0,id.lastIndexOf(":"));
+/** Acima disso, um pedido só com o acervo inteiro sai mais barato que dezenas de cadernos. */
+const MAXIMO_CADERNOS=110;
+const cadernos=new Map<string,Promise<Item[]>>();
+/** O texto de uma prova. A versão vai no endereço: enquanto a prova não mudar, o navegador não baixa de novo. */
+function lerCaderno(prova:Prova){
+  let pedido=cadernos.get(prova.id);
+  if(!pedido){
+    pedido=(async()=>{
+      const endereco=import.meta.env.BASE_URL+"provas/textos/"+prova.id+".json"+(prova.texto?"?v="+prova.texto:"");
+      for(let tentativa=0;;tentativa++) try{
+        const r=await fetch(endereco,{cache:tentativa?"reload":prova.texto?"force-cache":"no-cache"});
+        if(!r.ok)throw Error("Caderno indisponível");
+        const itens=await r.json();
+        if(!Array.isArray(itens))throw Error("Caderno incompleto");
+        return itens as Item[];
+      }catch(erro){if(tentativa||navigator.onLine===false)throw erro}
+    })().catch(e=>{cadernos.delete(prova.id);throw e});
+    cadernos.set(prova.id,pedido);
+  }
+  return pedido;
 }
 
-export function acervoTep(){
-  if(!hashTep||carregando||(!reduzido&&navigator.onLine===false))return acervo();
-  reduzido??=lerBanco(import.meta.env.BASE_URL+"treino-tep-"+hashTep+".json").catch(e=>{
-    reduzido=undefined;
-    throw e;
-  });
-  return comAjustes(reduzido).catch(()=>acervo());
+/**
+ * O índice inteiro com o texto das provas a que estas questões pertencem. É o que uma sessão, uma lista ou uma questão
+ * precisam: a ordem, os ids e os campos são os mesmos do acervo. Se um caderno faltar (sem rede, por exemplo), vale o
+ * acervo completo, que também está no pacote de estudo sem internet.
+ */
+export async function comTexto(ids:string[]):Promise<Questao[]>{
+  if(carregando)return acervo();
+  try{
+    const base=await lerIndice(), pedidas=new Set(ids.map(provaDe));
+    const provas=[...new Set(base.map(q=>q.prova))].filter(p=>pedidas.has(p.id));
+    if(provas.length>MAXIMO_CADERNOS)return acervo();
+    const cheias=new Map<string,Item>();
+    await Promise.all(provas.map(async p=>{for(const item of await lerCaderno(p))cheias.set(p.id+":"+item.numero,item)}));
+    const lista=base.map(q=>{
+      if(!pedidas.has(q.prova.id))return q;
+      const item=cheias.get(q.id);
+      if(!item)throw Error("Caderno de outra versão");
+      return {...item,area:q.area,tema:q.tema,subtema:q.subtema,id:q.id,prova:q.prova,...(q.equivalente?{equivalente:q.equivalente}:{})};
+    });
+    return await comAjustes(Promise.resolve(lista));
+  }catch{return acervo()}
+}
+
+const CHAVE_GUARDADO="ped:acervo-guardado";
+/**
+ * Deixa o acervo inteiro guardado para quem ficar sem internet, sem ler nem processar nada: só o serviço do aplicativo
+ * grava o arquivo. Uma vez por versão, com o aparelho parado, e nunca em rede móvel, lenta ou com economia de dados.
+ */
+export function guardarParaSemRede(){
+  type Rede={saveData?:boolean;effectiveType?:string;type?:string};
+  const rede=(navigator as Navigator&{connection?:Rede}).connection;
+  if(!versao||carregando||!navigator.serviceWorker?.controller||navigator.onLine===false||
+    rede?.saveData||rede?.type==="cellular"||(rede?.effectiveType&&rede.effectiveType!=="4g"))return ()=>{};
+  try{if(localStorage.getItem(CHAVE_GUARDADO)===versao)return ()=>{}}catch{return ()=>{}}
+  const parar=new AbortController();
+  const timer=window.setTimeout(()=>{
+    fetch(url,{cache:"force-cache",signal:parar.signal,priority:"low"} as RequestInit)
+      .then(async r=>{if(r.ok){await r.arrayBuffer();localStorage.setItem(CHAVE_GUARDADO,versao)}}).catch(()=>{});
+  },20000);
+  return ()=>{window.clearTimeout(timer);parar.abort()};
 }
