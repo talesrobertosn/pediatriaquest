@@ -6,7 +6,8 @@ import {FRACAO_ABERTA,cortarLivro,peso,previaDe} from "./porta";
 const livros=montar(JSON.parse(readFileSync("public/biblioteca-tep.json","utf8")) as Resumo[]);
 const soma=(b:Parameters<typeof peso>[0][])=>b.reduce((s,x)=>s+peso(x),0);
 
-test("todo resumo do visitante para em até 25% do texto, e nunca fica vazio",()=>{
+test("todo resumo do visitante para em até 35% do texto, e nunca fica vazio",()=>{
+  expect(FRACAO_ABERTA).toBe(.35);
   expect(livros.length).toBeGreaterThan(0);
   for(const l of livros){
     const c=cortarLivro(l);

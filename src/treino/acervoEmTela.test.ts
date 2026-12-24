@@ -2,7 +2,11 @@ import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {afterEach,expect,test,vi} from "vitest";
 import catalogo from "../../public/provas/catalogo.json";
+import resumos from "../../public/biblioteca-tep.json";
 import {Provas} from "../paginas/Provas";
+import {ProvasPorObjetivo} from "../inicio/ProvasPorObjetivo";
+import {Especialidades} from "../inicio/Especialidades";
+import {FaltaPorTema} from "./cronograma/Graficos";
 import {Filtros} from "./Filtros";
 import {TemasVisitante} from "./temas/TemasVisitante";
 import {PaginaDesempenho} from "./desempenho/Pagina";
@@ -11,6 +15,7 @@ import {montar} from "../biblioteca/dados";
 import type {Questao} from "./tipos";
 
 vi.mock("../inicio/livros",()=>({livros:[{id:"neo",area:"Neonatologia",titulo:"Icterícia",minutos:5}]}));
+vi.mock("../inicio/dados",()=>({usarCatalogo:()=>catalogo}));
 vi.mock("../componentes/Turma",()=>({useTurma:()=>({guia:"gigi"})}));
 vi.mock("../componentes/Passeio",()=>({Passeio:()=>null}));
 vi.mock("../rota",()=>({lerConsulta:()=>new URLSearchParams("edicao=tep-2019&n=todas&ordem=prova")}));
@@ -63,4 +68,24 @@ test("a prévia do visitante não inclui o sexto assunto nem a comparação pess
   expect(html).toContain("Assunto 4");
   expect(html).not.toContain("Assunto 5");
   expect(html).not.toContain("Comece por aqui");
+});
+
+test("os cartões da página inicial mostram a prova e o período, sem quantidade de questões",()=>{
+  for(const tela of [ProvasPorObjetivo,Especialidades]){
+    const texto=renderToStaticMarkup(createElement(tela)).replace(/<[^>]+>/g," ");
+    expect(texto).toMatch(/20\d\d/);
+    expect(texto).not.toMatch(/\d\s+quest/i);
+  }
+});
+
+test("o que falta no cronograma aparece como parte de cada tema",()=>{
+  const novas=questoes.map(q=>q.id),p={dias:[{novas}],porId:new Map(novas.map(id=>[id,"Neonatologia"])),minutosQuestao:2};
+  const html=renderToStaticMarkup(createElement(FaltaPorTema,{p:p as never}));
+  expect(html).toContain("100%");
+  expect(html).not.toContain(String(total));
+});
+
+test("os resumos não contam as questões do tema",()=>{
+  const achados=resumos.flatMap(r=>[...JSON.stringify(r).matchAll(/\b\d+\*{0,2} quest(?:ões|ão)(?!\p{L})/gu)].map(m=>r.id+": "+m[0]));
+  expect(achados).toEqual([]);
 });

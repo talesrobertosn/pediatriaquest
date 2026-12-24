@@ -12,7 +12,7 @@ import {Personalizar} from "./Personalizar";
 const fundos=import.meta.glob("../../arte/casa/cronograma-capa-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 const gigis=import.meta.glob("../../arte/turma/cronograma-gigi-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 export const cenario=(escuro:boolean)=>fundos[`../../arte/casa/cronograma-capa-${escuro?"noite":"dia"}.webp`];
-/** A cena do topo: a estufa em formato de capa (dia e noite) e a Gigi com o calendário, parada. */
+/** A cena do topo: a estufa em formato de capa (dia e noite) e a Gigi com o calendário. */
 export function CenaTopo({escuro,pose}:{escuro:boolean;pose:"marca"|"folga"|"feito"}){
   return <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" width={1800} height={600} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
     <img className="cg-topo__gigi" src={gigis[`../../arte/turma/cronograma-gigi-${pose}.webp`]} alt="" width={400} height={400} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>;
@@ -152,7 +152,7 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
       <aside className="cg-ao-vivo" aria-live="polite" aria-label="Seu cronograma">
         <p className="cg-rotulo">Seu cronograma</p>
         {pronto?<>
-          <p className="cg-ao-vivo__dias">{sim.ate!==null?<><strong>{sim.ate}</strong> {sim.ate===1?"dia":"dias"} até a prova</>:<><strong>{sim.pendentes}</strong> questões novas pela frente</>}</p>
+          <p className="cg-ao-vivo__dias">{sim.ate!==null?<><strong>{sim.ate}</strong> {sim.ate===1?"dia":"dias"} até a prova</>:"Sem data de prova, no seu ritmo"}</p>
           <dl className="cg-ao-vivo__lista">
             <div><dt>Num dia de estudo</dt><dd><b>{tempo(adiado.plano.minutos)}</b><small>até {sim.capacidade} questões, revisões primeiro</small></dd></div>
             <div><dt>Questões novas</dt><dd><b>{sim.novas}</b> por dia<small>{sim.ate!==null?"o que o prazo pede, dentro do seu limite de "+adiado.plano.novas:"o seu limite diário"}</small></dd></div>

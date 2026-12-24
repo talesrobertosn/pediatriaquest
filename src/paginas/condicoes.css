@@ -1,0 +1,12 @@
+.condicoes :is(section,.institucional-bloco)>:is(p,ul)+:is(p,div,ul){margin-top:10px}
+.condicoes section>div+p{margin-top:12px}
+.condicoes .institucional-bloco ul{display:grid;gap:8px;margin:10px 0 0;padding-left:1.2rem}
+.condicoes h2{scroll-margin-top:90px;text-wrap:balance}
+.condicoes mark{padding:1px 5px;border-radius:5px;background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
+.condicoes-tabela{overflow-x:auto}
+.condicoes table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.condicoes :is(th,td){padding:9px 10px 9px 0;border-bottom:1px solid var(--ped-traco);text-align:left}
+.condicoes-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.condicoes>.faixa-teste+p{margin-top:16px}
+.condicoes td{vertical-align:top}
+.condicoes tbody th{min-width:8.5rem;vertical-align:top}
