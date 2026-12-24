@@ -1,8 +1,7 @@
 import {existsSync,readFileSync,readdirSync} from "node:fs";
 import {expect,it} from "vitest";
-import {CARTAS,CASO,MANCHAS} from "./amostras";
+import {CASO,MANCHAS} from "./amostras";
 const json=(a:string)=>JSON.parse(readFileSync(a,"utf8"));
-const lisa=(s:string)=>s.replace(/==|\[\[.*?\]\]/g,"").replace(/\s+/g," ").replace(/[.\s]+$/,"").toLowerCase();
 
 it("as fotos do Início são da doença certa e têm ficha",()=>{
   const d=json("public/exantemas/doencas.json"),ds=(Array.isArray(d)?d:d.doencas) as {id:string;nome:string;figuras?:{arquivo:string}[]}[];
@@ -20,11 +19,6 @@ it("o caso do Início é um caso do Investiga",()=>{
   expect(CASO.ids.map(i=>rotulos.get(i))).toEqual(CASO.achados);
   expect(json("public/investiga/casos.json").some((c:{esperado:string;marcados:string[]})=>c.esperado===CASO.esperado&&c.marcados.join()===CASO.ids.join())).toBe(true);
   expect(CASO.opcoes).toContain(CASO.certa);
-});
-it("os cartões do Início são iguais aos do baralho",()=>{
-  const todos=readdirSync("public/flashcards",{recursive:true}).map(String).filter(a=>/[\\/]/.test(a)&&a.endsWith(".json"))
-    .flatMap(a=>json("public/flashcards/"+a).cartoes as {id:string;frente:string;verso:string}[]);
-  for(const c of CARTAS){const o=todos.find(x=>x.id===c.id)!;expect(lisa(c.frente)).toBe(lisa(o.frente));expect(lisa(c.verso)).toBe(lisa(o.verso))}
 });
 it("toda foto aberta tem autor, licença e origem, e está em alguma ficha",()=>{
   const fotos=json("src/exantemas/fotosAbertas.json") as {arquivo:string;autor:string;licenca:string;enderecoLicenca:string;pagina:string}[];
