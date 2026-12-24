@@ -77,7 +77,7 @@ export function Estante({semNumeros=false}:{semNumeros?:boolean}){
 export function QuadroTurma(){
   const {guia}=useTurma();
   return <a className="ini-turma" href="#/sobre">
-    <span className="ini-turma__retratos" aria-hidden="true">{amigos.map(q=><Personagem key={q} quem={q} tamanho={112} quieto/>)}</span>
+    <span className="ini-turma__retratos" aria-hidden="true">{amigos.map(q=><Personagem key={q} quem={q} tamanho={112}/>)}</span>
     <span className="ini-turma__texto">
       <span className="ini-selo">O projeto</span>
       <strong>Conheça a turma</strong>

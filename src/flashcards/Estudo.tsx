@@ -1,5 +1,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowLeft,EyeOff,Flag,Undo2} from "lucide-react";
+import {SaldoCota,usarCota} from "../componentes/Cota";
+import {acessoCompleto} from "../treino/cota";
 import {chaveDoDia,diasEntre} from "../util/dia";
 import {NOTAS,prazo,type Nota} from "./agenda";
 import {carregarBaralho,useCarga} from "./baralhos";
@@ -40,6 +42,10 @@ export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar
   const duracao = useRef(0);
   const mesa = useRef<HTMLElement>(null);
 
+  const { pedir, janela } = usarCota("flashcard");
+  const naTela = useRef(atual);
+  naTela.current = atual;
+
   const agora = Date.now();
   const fila = montar(progresso, agora);
   const conta = contar(fila);
@@ -61,9 +67,11 @@ export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar
   }, [escolher]);
   const mostrar = useCallback(() => {
     if (!cartao) return;
-    virar(true); avisar("");
-    mesa.current?.focus({ preventScroll: true });
-  }, [cartao]);
+    const abrir = () => { virar(true); avisar(""); mesa.current?.focus({ preventScroll: true }); };
+    // Os cartões da própria pessoa não contam. Virar de novo o mesmo cartão, antes de avaliar, também não.
+    if (dono?.pessoais || acessoCompleto() === true) { abrir(); return; }
+    void pedir([{ id: cartao.id, semente: JSON.stringify(ficha?.r ?? 0) }]).then(pode => { if (pode?.has(cartao.id) && naTela.current === cartao.id) abrir(); });
+  }, [cartao, dono, ficha, pedir]);
   const responder = useCallback((nota: Nota) => {
     if (!atual || !virado || !cartao) return;
     const antes = lerProgresso().cartoes[atual];
@@ -112,6 +120,7 @@ export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar
   const avisos = <>
     {erro && <p className="fl-erro" role="alert">Não foi possível guardar neste navegador. Libere espaço e tente de novo; o cartão continua aqui.</p>}
     <p className="fl-recado" role="status">{recado}</p>
+    <SaldoCota tipo="flashcard" />{janela}
   </>;
 
   if (!atual) return <section className="fl fl-estudo">{barra}{avisos}

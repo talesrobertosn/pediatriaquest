@@ -8,7 +8,7 @@ export type EventoEmailPed = { nome?: string | null; plano: IdPlano } & (
   | { tipo: "reembolso" }
 );
 
-function saudacao(nome?: string | null) {
+export function saudacao(nome?: string | null) {
   const primeiro = nome?.normalize("NFC").trim().split(/\s+/, 1)[0];
   if (!primeiro || !/^\p{L}[\p{L}’'-]{1,19}$/u.test(primeiro)) return "Oi!";
   const apelido = primeiro[0].toLocaleUpperCase("pt-BR") + primeiro.slice(1).toLocaleLowerCase("pt-BR");
@@ -78,25 +78,26 @@ function escapar(t: string) {
   return t.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
     .replaceAll('"',"&quot;").replaceAll("'","&#39;");
 }
-
-/** Carta pessoal como no Orto. Sem valores, identificadores, imagens externas ou rastreadores. */
-export function emailPed(e: EventoEmailPed) {
-  const { assunto, paragrafos, link } = mensagem(e);
-  const partes = [saudacao(e.nome), ...paragrafos];
-  const assinatura = "Um abraço,\nEquipe Ped Questoes";
-  const texto = [...partes, ...(link ? [link] : []), assinatura].join("\n\n");
-  const bloco = (conteudo: string) => '<p style="margin:0 0 14px">' + conteudo + '</p>';
-  const corpo = [
-    ...partes.map(t => bloco(escapar(t))),
-    ...(link ? [bloco('<a href="' + link + '" style="color:#17665d">Abrir meu cronograma</a>')] : []),
-    bloco(escapar(assinatura).replace("\n","<br>")),
-  ].join("\n");
-  const html = `<!doctype html>
+export const ASSINATURA = "Um abraço,\nEquipe Ped Questoes";
+export const bloco = (conteudo: string) => '<p style="margin:0 0 14px">' + conteudo + '</p>';
+/** A folha de toda carta do Ped. O corpo já chega em HTML escapado. */
+export const moldura = (assunto: string, corpo: string) => `<!doctype html>
 <html lang="pt-BR">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapar(assunto)}</title></head>
 <body style="margin:0;background:#fff">
 <div style="max-width:560px;padding:16px 14px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#3b2a3a">
 ${corpo}
 </div></body></html>`;
-  return { assunto, texto, html };
+
+/** Carta pessoal como no Orto. Sem valores, identificadores, imagens externas ou rastreadores. */
+export function emailPed(e: EventoEmailPed) {
+  const { assunto, paragrafos, link } = mensagem(e);
+  const partes = [saudacao(e.nome), ...paragrafos];
+  const texto = [...partes, ...(link ? [link] : []), ASSINATURA].join("\n\n");
+  const corpo = [
+    ...partes.map(t => bloco(escapar(t))),
+    ...(link ? [bloco('<a href="' + link + '" style="color:#17665d">Abrir meu cronograma</a>')] : []),
+    bloco(escapar(ASSINATURA).replace("\n","<br>")),
+  ].join("\n");
+  return { assunto, texto, html: moldura(assunto, corpo) };
 }

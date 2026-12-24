@@ -81,7 +81,7 @@ function Caminho({resumo}:{resumo:Resumo}){
     <div className="ini-caminho__linha" style={{"--andado":(andado*100).toFixed(1)+"%"} as CSSProperties} aria-hidden="true">
       <span className="ini-caminho__feito"/>
       <span className="ini-caminho__inicio"><i/><small>Início · {dataCurta(inicio)}</small></span>
-      <span className="ini-caminho__voce"><Personagem quem={guia} tamanho={56} quieto/><small>Hoje</small></span>
+      <span className="ini-caminho__voce"><Personagem quem={guia} tamanho={56}/><small>Hoje</small></span>
       <span className="ini-caminho__prova"><i/><small>TEP · {dataCurta(prova)}</small></span>
     </div>
     <dl className="ini-caminho__fatos">
@@ -170,7 +170,7 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
             <p className="ini-texto">Responda pelo menos duas questões de um tema e este quadro mostra onde uma sessão curta rende mais.</p>
             <a className="botao" href="#/treinar">Montar uma sessão <ArrowRight size={17} aria-hidden="true"/></a>
           </>}
-          <Personagem quem={guia} tamanho={88} quieto movimento={fragil?"pensando":"aceno"}/>
+          <Personagem quem={guia} tamanho={88} movimento={fragil?"pensando":"aceno"}/>
         </section>
 
         <section className="ini-celula" aria-labelledby="ini-conquistas-titulo">
@@ -182,7 +182,7 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
               <progress value={e.valor} max={e.meta} aria-label={e.nome}/>
             </li>)}
           </ul>:<p className="ini-texto">Cada questão respondida conta para os emblemas e para a sua sequência de dias.</p>}
-          <p className="ini-nota">Ranking entre alunos: em preparo. {respondidas>=MINIMO?respondidas.toLocaleString("pt-BR")+" questões diferentes respondidas neste navegador.":""}</p>
+          <p className="ini-nota"><a href="#/ranking">Ranking da turma</a>. {respondidas>=MINIMO?respondidas.toLocaleString("pt-BR")+" questões diferentes respondidas neste navegador.":""}</p>
         </section>
       </div>
     </section>

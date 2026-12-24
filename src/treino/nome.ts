@@ -27,11 +27,12 @@ export function nomePendente(usuario:string,meta=metaDaConta()){
   const pulados=meta.perfil_pulados;
   return !daConta(meta).some(v=>typeof v==="string"&&v.trim())&&!(Array.isArray(pulados)&&pulados.includes("nome"))&&!ler(pulou(usuario),false);
 }
-async function atualizarConta(data:Record<string,unknown>){
+export async function atualizarConta(data:Record<string,unknown>,usuario=contaDoEstudo()){
   const conta=contaPed();
   if(!conta) return false;
   try{
     const {auth}=(await import("./PainelConta")).iniciar(conta.url,conta.chave);
+    if(!usuario||usuario!==contaDoEstudo())return false;
     return !(await auth.updateUser({data})).error;
   }catch{return false}
 }
