@@ -19,7 +19,7 @@ import "../gestao.css";
 const partes=[["resumo","Resumo"],["atividade","Atividade"],["assinatura","Assinatura"],["carta","Carta"],["acoes","Ações"]] as const;
 type Parte=(typeof partes)[number][0];
 /** Tudo sobre a pessoa em uma página corrida, com o índice sempre à vista, como no Orto. */
-export function Ficha({p,abrir}:{p:Pessoa;abrir?:string}){
+export function Ficha({p,abrir,visita}:{p:Pessoa;abrir?:string;visita?:import("../dados/visitas").Visita}){
   const mesa=usarMesa(),{acesso,sinais}=usarAcessos();
   const corpo=useRef<HTMLElement>(null),[atual,marcar]=useState<Parte>("resumo");
   const {vista,reler}=usarFicha(p.id),f=vista.estado==="pronto"?vista.dados:null;
@@ -40,6 +40,7 @@ export function Ficha({p,abrir}:{p:Pessoa;abrir?:string}){
       <p>{online&&<Selo tom="ok">Online agora</Selo>} {[p.etapa,p.prova].filter(Boolean).join(" · ")||"Perfil de estudo não informado"}</p></div>
     {f&&<nav className="gx-indice pn-escolha" aria-label="Partes da ficha">{partes.map(([id,nome])=><button key={id} type="button" aria-pressed={id===atual} onClick={()=>ir(id)}>{nome}</button>)}</nav>}
     <Parte id="resumo" titulo="Resumo">
+      {visita&&<p>Viu planos em <strong>{dataHora(visita.ultima)}</strong> · {visita.aberturas===1?"1 visita":numero(visita.aberturas)+" visitas"}</p>}
       <Numeros itens={[{nome:"Hoje",valor:p.hoje},{nome:"7 dias",valor:p.semana},{nome:"Questões diferentes",valor:p.questoes},{nome:"Acerto na primeira",valor:taxa(p.acertos,p.corrigidas)},{nome:"Dias de estudo",valor:p.dias},{nome:"Respostas",valor:p.tentativas}]}/>
       {f&&<Leitura f={f} momento={s&&!p.equipe&&!s.plano?temperatura(p,s,online).rotulo:null}/>}
       <div className="gx-dupla"><div><h4>Como estuda</h4><Pares itens={[["Acerto na primeira tentativa",taxa(p.acertos,p.corrigidas)],["Acerto em todas as tentativas",taxa(p.certas,p.avaliadas)],["Primeiras respostas certas",numero(p.acertos)+" de "+numero(p.corrigidas)],

@@ -1,0 +1,749 @@
+{
+ "1": {
+  "conceito": "O tubo entrou na traqueia. O que muda nas mãos de quem comprime? A resposta é simples: ele deixa de parar.\n\n### Por que se para antes do tubo\n\nCom máscara, o ar só entra bem se o tórax estiver parado. Se alguém comprime no mesmo instante, a pressão empurra o ar para o lado mais fácil, que é o esôfago e o estômago. Por isso, sem via aérea avançada, a equipe alterna: 15 compressões e 2 ventilações quando há dois socorristas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 160]].\n\nEssa alternância custa caro. A cada pausa, a pressão na aorta cai, e é ela que leva sangue às coronárias.\n\n### O que o tubo permite\n\nCom o tubo na traqueia, o ar chega ao pulmão mesmo durante a compressão. A pausa perde a razão de existir. Os dois passam a trabalhar cada um no seu ritmo:\n\n| Quem | O que faz |\n|---|---|\n| Compressor | 100 a 120 por minuto, sem interrupção |\n| Ventilador | 1 ventilação a cada 2 a 3 segundos, ou 20 a 30 por minuto |\n\nOs números estão no Tratado [[cap. 2, p. 171 e 172]] e no Pronto-Socorro da USP [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 45]]. A cada 2 minutos, os dois trocam de função e o ritmo é checado rapidamente.\n\n### De onde veio o número\n\nAs diretrizes de 2010 recomendavam cerca de 10 ventilações por minuto na criança intubada. Dados em crianças intubadas mostraram mais retorno da circulação com frequências maiores, e a recomendação de 2020 subiu para 20 a 30 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1089]]. Faz sentido: a parada da criança costuma nascer da falta de oxigênio, e o pulmão precisa de mais ajuda.\n\n### E o excesso?\n\n==Mais de 30 por minuto deixa de ajudar.== Ventilar demais aumenta a pressão dentro do tórax, reduz o sangue que volta ao coração e derruba o débito [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 44]]. É um erro comum, porque quem segura a bolsa está nervoso e aperta depressa. Contar em voz alta ajuda.\n\n### Mude um dado\n\n- O mesmo bebê ainda com máscara: volta a relação de 15 para 2.\n- Um adolescente de 15 anos intubado: compressões contínuas e 1 ventilação a cada 6 segundos, como no adulto [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]].\n\n> **Na prova:** a pergunta que decide é \"tem via aérea avançada?\". Se tem, ninguém espera ninguém.\n\n### Por que esta questão foi criada\n\nO TEP de 2024, na questão 29, colocou um escolar já com via aérea avançada e perguntou como ventilar e comprimir. Aqui o paciente é um lactente, para mostrar que a regra é a mesma até a puberdade, e entra a frequência do adulto como armadilha.",
+  "correta": "**B: Compressões sem pausa e uma ventilação de 2 em 2 ou de 3 em 3 segundos.** Com o tubo em posição, a ventilação não depende mais da pausa. O compressor mantém 100 a 120 por minuto e o colega oferece de 20 a 30 ventilações por minuto, o que dá uma a cada 2 a 3 segundos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]. A regra vale para lactentes e crianças. O ganho está em não interromper o fluxo de sangue para as coronárias e o cérebro. Os dois se revezam a cada 2 minutos, porque o cansaço de quem comprime aparece antes que ele perceba.",
+  "incorretas": {
+   "A": "**Quinze para duas, com pausa.** Era a resposta certa um minuto antes, enquanto se usava a máscara. A alternância existe para que o ar entre no pulmão e não no estômago [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 160]]. Com o tubo confirmado, manter as pausas só interrompe a circulação sem dar nada em troca. O aluno cai aqui porque decorou \"dois socorristas, 15 para 2\" e não reparou na intubação.",
+   "C": "**Uma a cada 6 segundos.** São 10 ventilações por minuto, a frequência indicada para adolescentes e adultos com via aérea avançada [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]]. Para um lactente é pouco. A causa mais provável da parada dele é respiratória, por pneumonia, e a oferta de oxigênio precisa ser maior. Se o paciente tivesse 16 anos, esta seria a escolha.",
+   "D": "**Uma por segundo.** Daria 60 por minuto, o dobro do limite superior. A intenção parece boa em um bebê com pneumonia, mas o tórax fica sempre cheio, o retorno venoso cai e o sangue bombeado por cada compressão diminui. Há ainda risco de barotrauma, que é a lesão do pulmão pela pressão [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 44]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "160, 171 e 172 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "44 e 45"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1089 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "42"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Poucos números mudaram tanto em pediatria quanto este. Quem estuda por prova antiga encontra um valor que hoje está errado, e vale entender por que ele mudou.\n\n### O que cada parte da conta entrega\n\nA compressão leva sangue. A ventilação põe oxigênio nesse sangue. Uma criança em parada precisa das duas, porque na maioria das vezes parou por falta de oxigênio, depois de uma piora respiratória ou circulatória [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 157]]. No adulto que cai por fibrilação ventricular, o sangue ainda tem oxigênio nos primeiros minutos, e a compressão pesa mais.\n\nSó que ventilar com máscara exige parar de comprimir. A relação ideal é um acordo entre os dois lados.\n\n### Os números de hoje\n\n| Situação, sem via aérea avançada | Relação |\n|---|---|\n| Lactente ou criança, um socorrista | 30 para 2 |\n| Lactente ou criança, dois socorristas | 15 para 2 |\n| A partir da puberdade, um ou dois | 30 para 2 |\n\nA tabela reúne o Tratado [[cap. 2, p. 160]] e a Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]].\n\nPor que muda com o número de pessoas? Quem está sozinho perde tempo ao sair do tórax, abrir a via aérea, ajustar a máscara e voltar. Se fizesse isso a cada 15 compressões, passaria a maior parte do minuto fora do tórax. Com dois, a troca é quase imediata, e dá para ventilar mais vezes sem perder tanto fluxo.\n\n### Como fazer as duas ventilações\n\nCada uma dura cerca de 1 segundo e deve produzir ==apenas uma leve elevação do tórax== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 160]]. Se o tórax não subir, reposicione a cabeça e tente de novo. A pausa completa não deve passar de 10 segundos [[cap. 2, p. 161]].\n\n### E depois?\n\nA troca de funções acontece a cada 2 minutos. Se a menina for intubada, a relação deixa de valer: as compressões passam a ser contínuas, com 1 ventilação a cada 2 a 3 segundos.\n\n> **Na prova:** dois socorristas e criança antes da puberdade, 15 para 2. Todo o resto sem tubo, 30 para 2.\n\n### Por que esta questão foi criada\n\nO TEP de 1998, na questão 61, tratou da reanimação de uma criança de 1 ano, e a resposta oficial trazia uma relação que foi abandonada. A cena volta aqui com a regra dos livros atuais, para que o número antigo não fique na memória.",
+  "correta": "**D: 15 para 2.** São dois profissionais, a paciente tem 3 anos e não há tubo. Essas três informações levam a 15 para 2 [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 160]]. O Pronto-Socorro da USP e a Soperj dão o mesmo valor [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 40 e 41]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]]. A relação oferece à criança o dobro de ventilações por compressão em comparação com 30 para 2, o que combina com a causa mais comum da parada nessa idade. Um terceiro profissional já deve cuidar do monitor e do acesso.",
+  "incorretas": {
+   "A": "**3 para 1.** É a relação da sala de parto, com três movimentos de massagem para um de ventilação [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 831]]. Ali a prioridade absoluta é ventilar. As diretrizes de reanimação neonatal são outro documento, voltado ao nascimento e à internação relacionada a ele [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1083]]. Aos 3 anos, essa relação daria compressões de menos por minuto.",
+   "B": "**5 para 1.** Foi ensinada por muitos anos e ainda aparece em provas antigas. Tem mais interrupções, e cada uma derruba a pressão que alimenta as coronárias. Nenhum dos livros atuais consultados a recomenda para lactentes ou crianças. Reconhecer o número como histórico evita marcar a resposta que era certa em outra época.",
+   "C": "**30 para 2.** Seria correta se um dos dois profissionais não estivesse ali. Sozinho, o socorrista usa 30 para 2 em qualquer idade [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 160]]. Também serviria se a paciente já tivesse entrado na puberdade. É a distratora mais perigosa, porque o número é verdadeiro e só o contexto está trocado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "157, 160 e 161 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "42"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "40 e 41"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "831 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1083 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Ela está em um leito de pediatria. É criança ou adulta para a reanimação? Quem responde pela idade da carteira erra. A diretriz olha para o corpo.\n\n### A fronteira é a puberdade\n\nOs livros dividem os pacientes em três grupos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 158]]:\n\n- **Lactente:** menos de 1 ano.\n- **Criança:** de 1 ano até os sinais de puberdade.\n- **Adulto:** depois da puberdade.\n\nO sinal procurado é rápido de ver: ==broto mamário nas meninas e pelos axilares nos meninos.== Ninguém vai fazer estadiamento de TANNER em uma parada. Basta reconhecer que a puberdade começou.\n\nO motivo é duplo. O tamanho do tórax se aproxima do adulto, e a técnica precisa acompanhar. Além disso, o ritmo inicial e as causas passam a lembrar mais os do adulto.\n\n### O que muda na prática\n\n| | Criança, dois socorristas | Após a puberdade |\n|---|---|---|\n| Relação sem tubo | 15 para 2 | 30 para 2 |\n| Profundidade | cerca de 5 cm | 5 a 6 cm |\n| Mãos | uma ou duas | duas |\n| Com tubo | 1 ventilação a cada 2 a 3 s | 1 a cada 6 s |\n\nA Soperj reúne esses valores e inclui a maior parte dos adolescentes no grupo dos adultos [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 38 e 42]]. O Tratado repete a relação de 30 para 2 a partir da puberdade e o limite de 6 cm [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1084 e 1085]].\n\n### O que não muda\n\nFrequência de 100 a 120 por minuto, retorno completo do tórax, pausas menores que 10 segundos e troca do compressor a cada 2 minutos valem para todos [[cap. 2, p. 1084]].\n\n### Por que existe um limite de 6 cm\n\nAfundar pouco não gera fluxo. O limite de cima evita força além da necessária em um tórax que já tem tamanho de adulto. Em criança pequena, a medida mais segura é a proporção: um terço da distância entre o esterno e as costas.\n\n### Mude um dado\n\n- A mesma menina aos 9 anos, sem broto mamário, com dois socorristas: 15 para 2 e cerca de 5 cm.\n- Menino de 13 anos, sem pelos axilares: ainda é criança para a reanimação, apesar da idade.\n\n> **Na prova:** o enunciado que descreve mamas ou pelos axilares em uma parada está dando a resposta. Entrou na puberdade, segue a regra do adulto.\n\n### Por que esta questão foi criada\n\nEm 1998, a questão 61 do TEP incluiu uma alternativa que prendia a técnica do adulto a uma idade fixa. Esta questão mostra o critério usado hoje, que é o desenvolvimento do corpo.",
+  "correta": "**A: 30 compressões para 2 ventilações, com 5 a 6 cm de profundidade.** As mamas desenvolvidas mostram que a puberdade começou, e a partir daí se aplicam as regras do adulto. Sem via aérea avançada, a relação é de 30 para 2 com um ou dois socorristas [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]]. A profundidade é de pelo menos 5 cm e no máximo 6 cm [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1084]]. Os dois itens precisam estar certos ao mesmo tempo, e só esta combinação atende. As duas mãos ficam na metade inferior do esterno, com os braços estendidos.",
+  "incorretas": {
+   "B": "**15 para 2 com 5 a 6 cm.** A profundidade está certa, a relação não. Quinze para 2 é o valor para dois socorristas em lactente ou criança que ainda não entrou na puberdade [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 160]]. O erro nasce de ver \"13 anos\" e \"pediatria\" e parar de ler antes da descrição das mamas.",
+   "C": "**15 para 2 com 4 cm.** Aqui os dois dados pertencem a outro paciente: o bebê com menos de 1 ano atendido por dois socorristas. Quatro centímetros correspondem a um terço do tórax do lactente [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 161]]. Em uma adolescente, a compressão ficaria rasa, com pouco fluxo para o coração e o cérebro.",
+   "D": "**30 para 2 com 4 cm.** Acerta a relação e falha na força. Comprimir pouco é um dos erros mais frequentes em pacientes maiores, por receio de machucar. No tórax de tamanho adulto, 4 cm não chegam ao mínimo de 5 cm [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1084]]. A compressão rasa parece reanimação para quem olha de longe, mas entrega pouco sangue."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "158, 160 e 161 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "38 e 42"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1084 e 1085 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Deixar uma criança sem pulso no chão e sair andando parece errado. Nesta cena, é o que mais aumenta a chance dela. A diferença está em uma palavra do enunciado: **de repente**.\n\n### Dois caminhos até a parada\n\nA maior parte das crianças para aos poucos. Primeiro falta ar, depois o coração fica lento, por fim não há pulso. O problema é o oxigênio, e a solução imediata é comprimir e ventilar.\n\nOutras caem de um instante para o outro, muitas vezes durante o esporte ou com doença cardíaca conhecida. Nelas, ==a chance de fibrilação ventricular é maior== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 158]]. O coração treme sem bombear, e só o choque desfaz esse ritmo [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 42]]. No adulto, a chance de sobreviver cai de 7% a 10% a cada minuto sem suporte básico e desfibrilação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]].\n\n### O que fazer quando se está só e sem telefone\n\n| Como foi o colapso | Primeiro passo |\n|---|---|\n| Visto e súbito | acionar o socorro e pegar o DEA, se estiver perto |\n| Não presenciado | reanimar por 2 minutos, depois buscar ajuda |\n\nO Nelson descreve as duas condutas [[Nelson, 22ª ed., cap. 79, p. 564]]. O Tratado confirma a segunda para quem não tem acesso fácil ao telefone [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1083]].\n\n### O celular mudou a cena\n\nCom um telefone no viva-voz, o conflito quase desaparece: a pessoa chama o socorro enquanto comprime [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 158]]. Com outra pessoa por perto, uma vai buscar o aparelho e a outra começa. A questão retira as duas saídas de propósito, para obrigar a escolha.\n\n### E quando o DEA chegar\n\n1. Ligar e colar as pás no tórax seco.\n2. Afastar todos durante a análise.\n3. Se houver indicação, dar o choque.\n4. Voltar às compressões logo em seguida, sem parar para conferir o pulso.\n\nAos 9 anos, usam-se as pás comuns, de adulto. O atenuador de carga é recomendado antes dos 8 anos [[cap. 2, p. 162]].\n\n### Mude um dado\n\n- O menino foi encontrado caído, sem testemunha: 30 compressões e 2 ventilações por 2 minutos, e só então a busca.\n- O aparelho fica em outro prédio, a dez minutos: a vantagem some. O Nelson fala em aparelho disponível de imediato [[Nelson, 22ª ed., cap. 79, p. 564]].\n\n> **Na prova:** queda súbita e vista pede choque cedo. Parada sem testemunha pede oxigênio e compressão cedo.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, na questão 14, apresentou uma alternativa que restringia o DEA de locais públicos aos adultos. Aqui o aparelho serve a uma criança, e a dúvida passa a ser a ordem dos passos de quem está só.",
+  "correta": "**C: Acionar o socorro e pegar o DEA, depois iniciar as compressões.** Três dados sustentam a escolha: o colapso foi visto, foi súbito e o aparelho está a um minuto. O Nelson orienta que o socorrista sozinho que presencia um colapso súbito acione o socorro e pegue o DEA, se estiver logo disponível, antes de comprimir, porque muitas dessas crianças têm ritmo que responde ao choque [[Nelson, 22ª ed., cap. 79, p. 564]]. Ela volta com o aparelho e com a ajuda a caminho. A partir daí, usa a relação de 30 para 2 e segue as instruções do aparelho.",
+  "incorretas": {
+   "A": "**Cinco ventilações e reavaliar.** Essa abertura é ensinada para a vítima de afogamento, em que a causa é a falta de oxigênio [[Pronto-Socorro USP, 4ª ed., cap. 15, p. 277]]. O menino corria em uma quadra, não em uma piscina, e o quadro súbito aponta para o coração. Ventilar sem comprimir quem não tem pulso não faz o sangue circular.",
+   "B": "**Dois minutos e depois buscar ajuda.** É a conduta certa para a parada sem testemunha, a mais comum em pediatria [[Nelson, 22ª ed., cap. 79, p. 564]]. Por isso engana quem decorou uma regra só. No colapso súbito e visto, esses 2 minutos atrasam o choque, e a volta com o aparelho leva ainda mais tempo.",
+   "D": "**Comprimir até alguém chegar.** Manter o fluxo é bom, mas a reanimação básica não desfaz uma fibrilação ventricular. Sem DEA e sem equipe avançada, a pediatra cansa em poucos minutos e a compressão perde qualidade. Seria razoável se não houvesse aparelho por perto e alguém já tivesse saído para chamar o socorro."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "158, 162 e 171 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "42"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "564"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1083 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 15 (Acidentes por submersão/imersão)",
+    "pagina": "277"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Um aparelho feito para adultos, pás enormes e um bebê de 9 quilos. A mão hesita. Vale pesar o que se perde em cada decisão.\n\n### Dois riscos muito diferentes\n\nSe o bebê estiver em fibrilação ventricular e ninguém der o choque, a chance de voltar é mínima. Esse ritmo é uma tremulação elétrica do coração, sem contração útil, e só a desfibrilação o reverte [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 42]].\n\nSe o choque vier com mais energia do que o ideal, o risco é incerto: a dose mínima e a máxima para lactentes não são bem conhecidas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]. Entre uma incerteza e uma perda quase certa, os livros escolhem o choque.\n\n### A ordem de preferência antes de 1 ano\n\n1. Desfibrilador manual, que permite calcular a carga por quilo.\n2. DEA com atenuador de carga ou pás pediátricas.\n3. ==DEA comum, sem atenuador, quando não há outro.==\n\nA sequência está no Tratado [[cap. 2, p. 172]]. A exceção é o período neonatal, em que os livros brasileiros não recomendam o DEA [[cap. 2, p. 162]].\n\n### Por que o atenuador existe\n\nO DEA libera uma carga fixa, perto de 250 J. As pás pediátricas reduzem essa energia para algo entre 50 e 75 J [[cap. 2, p. 162]]. São indicadas antes dos 8 anos, sempre que estiverem à mão.\n\n### Onde colar pás grandes em um tórax pequeno\n\nA posição comum é uma pá abaixo da clavícula direita e a outra perto da axila esquerda. No bebê, elas se encostariam. A corrente passaria de uma para a outra pela pele, sem atravessar o coração. Quando as pás se tocam ou são grandes demais, usa-se a ==posição anteroposterior==: uma na frente do tórax, outra nas costas [[cap. 2, p. 162]].\n\n### Enquanto isso, o resto não para\n\nAs compressões seguem enquanto as pás são coladas. Só se interrompe para a análise e o choque. Depois dele, volta-se a comprimir de imediato, por 2 minutos, até a nova análise [[cap. 2, p. 163]].\n\n> **Na prova:** DEA em bebê depois do período neonatal pode. Faltou a pá pediátrica, usa-se a de adulto sem deixar que se toquem.\n\n### Por que esta questão foi criada\n\nA questão 14 do TEP de 2016 testou se o candidato achava que o DEA público era só para adultos. Este caso leva a ideia ao extremo: o menor paciente, o aparelho menos adaptado e nenhuma outra opção.",
+  "correta": "**D: Usar o aparelho, com uma pá no peito e outra nas costas.** O bebê já passou do período neonatal, está em parada e o único aparelho disponível é este. O Tratado aceita o DEA sem atenuador como última opção em menores de 1 ano [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 172]]. Como as pás de adulto ficariam encostadas no tórax pequeno, a colocação é na frente e nas costas [[cap. 2, p. 162]]. O aparelho analisa o ritmo e só libera o choque se ele for indicado, o que protege o bebê em assistolia de um choque inútil.",
+  "incorretas": {
+   "A": "**Proibido antes de 1 ano.** É uma ideia que ainda circula, mas o DEA pode ser usado em menores de 1 ano quando falta o manual [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 161]]. A restrição que permanece é a do período neonatal. O erro comum é estender ao lactente de 10 meses uma regra do recém-nascido.",
+   "B": "**Só para ver o ritmo.** O DEA comum não foi feito para o socorrista interpretar traçado. Ele analisa sozinho e avisa se há indicação de choque. Se o aviso vier, há um ritmo que não vai melhorar com compressão, e recusar o choque retira do bebê o único tratamento definitivo [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]].",
+   "C": "**Esperar o desfibrilador manual.** O manual é mesmo o preferido, porque ajusta a energia ao peso [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 162]]. Essa verdade é o que torna a opção atraente. Preferido, porém, não quer dizer obrigatório: ele não está ali, e cada minuto em fibrilação reduz a chance de reversão. Se os dois aparelhos estivessem no local, a escolha seria o manual."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "42 e 52"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "161, 162, 163, 171 e 172 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "alerta": "Para o socorrista sozinho, os livros ainda descrevem a compressão do lactente com dois dedos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 159]]. As diretrizes americanas de outubro de 2025 retiraram essa técnica e orientam usar uma mão ou os dois polegares, com as mãos envolvendo o tórax [[American Heart Association, comunicado de outubro de 2025]]. A resposta desta questão é a mesma nas duas versões.",
+  "conceito": "Feche os olhos e imagine a cena: o bebê pálido, a sua mão no braço dele, o seu próprio coração batendo na ponta dos dedos. Aquilo é o pulso dele ou o seu? Profissionais experientes erram essa resposta com frequência.\n\n### A palpação é um exame fraco\n\nO Pronto-Socorro da USP afirma que ela não é confiável e que, na dúvida, se deve comprimir [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]. O Nelson lembra a taxa alta de erro mesmo entre quem tem prática e orienta reanimar ==a menos que o pulso seja sentido com certeza== [[Nelson, 22ª ed., cap. 79, p. 564]].\n\nRepare na lógica. Não se pede certeza de que o pulso está ausente. Pede-se certeza de que está presente. A dúvida conta como ausência.\n\n### Por que o limite é de 10 segundos\n\nCompare os dois erros:\n\n| Erro | Consequência |\n|---|---|\n| Comprimir um coração que ainda bate | desconforto, risco pequeno de lesão |\n| Não comprimir um coração parado | cérebro sem fluxo a cada segundo |\n\nO segundo é muito pior. Por isso a busca tem hora para acabar.\n\n### Onde procurar\n\n- Lactente: artéria braquial, na face interna do braço.\n- Criança: carótida ou femoral [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 158]].\n\nO pescoço curto e cheio de dobras do bebê esconde a carótida, daí a escolha do braço. A respiração é observada ao mesmo tempo, para não gastar mais 10 segundos.\n\n### Gasping não é respirar\n\nSão movimentos esparsos, irregulares e sem efeito. O leigo costuma ver nisso um sinal de vida. Para a decisão, ==gasping vale o mesmo que apneia== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1083]].\n\n### Como começar\n\nBebê sobre superfície firme, compressões no terço inferior do esterno, afundando cerca de 4 cm, com 100 a 120 por minuto [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 159]]. Com ajuda presente, 15 compressões para 2 ventilações.\n\n### Mude um dado\n\n- Pulso claro, com 110 por minuto, e apneia: só ventilação, com nova checagem a cada 2 minutos.\n- Pulso claro, com 50 por minuto, pele moteada apesar de boa ventilação: compressões, mesmo com pulso.\n\n> **Na prova:** dez segundos de dúvida bastam. Não sentiu com certeza, comprima.\n\n### Por que esta questão foi criada\n\nO TEP de 1998, na questão 61, trouxe uma alternativa sobre quando conferir o pulso durante a reanimação. Hoje a cobrança mais útil é outra: o que fazer quando a mão não consegue responder.",
+  "correta": "**A: Iniciar as compressões torácicas imediatamente.** O bebê não responde, tem gasping e o tempo de busca acabou sem certeza. O Tratado manda iniciar as compressões tanto quando o pulso não é palpado em 10 segundos quanto quando há dúvida sobre ele [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 158]]. As ventilações entram logo depois, pela sequência que começa na circulação. Se surgir movimento, choro ou respiração, a equipe reavalia, e o custo de ter comprimido por alguns segundos terá sido pequeno.",
+  "incorretas": {
+   "B": "**Tentar outro pulso.** Parece cuidado, mas dobra o tempo sem fluxo. A pediatra já gastou os 10 segundos permitidos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 161]]. A artéria femoral é uma referência em crianças maiores, e o local não conserta a limitação do método. A nova checagem acontece durante a reanimação, nas pausas curtas a cada 2 minutos.",
+   "C": "**Só ventilar por 2 minutos.** É a conduta de quem tem pulso presente e não respira [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]. Exige certeza sobre o pulso, justamente o que falta aqui. Oxigênio no pulmão sem circulação não chega ao cérebro. Seria a resposta se o enunciado trouxesse um pulso nítido acima de 60 por minuto.",
+   "D": "**Confirmar no monitor.** O monitor mostra eletricidade, não fluxo. Na atividade elétrica sem pulso há traçado organizado e nenhum sangue circulando [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. Um ritmo na tela poderia dar falsa tranquilidade. O aparelho é importante e deve ser ligado cedo, por outra pessoa, enquanto as compressões já acontecem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "158, 159 e 161 da edição digital"
+   },
+   {
+    "livro": "American Heart Association",
+    "edicao": "2025",
+    "capitulo": "Comunicado sobre as diretrizes de reanimação pediátrica e neonatal",
+    "pagina": "página da web"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "39 e 52"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "564"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1083 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Esta menina ainda não está em parada cardíaca. Está em **parada respiratória**, e existe uma janela para impedir que uma vire a outra.\n\n### Dois problemas com nomes parecidos\n\nNa parada respiratória, o coração bate e o pulmão está sem comando. O sangue circula, mas perde oxigênio a cada volta. Em poucos minutos, o músculo cardíaco sente a falta, a frequência cai e o pulso some.\n\nA diferença de prognóstico é grande. O Tratado relata sobrevida sem sequela neurológica acima de 50% quando só a respiração parou. Quando o coração também para, a sobrevida média fica entre 3% e 17% [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 157]]. ==Tratar agora é prevenir a parada cardíaca.==\n\n### O que o pulso decide\n\n| Pulso e perfusão, sem respiração adequada | Conduta |\n|---|---|\n| Acima de 60, boa perfusão | ventilar |\n| Abaixo de 60, má perfusão apesar de boa ventilação | ventilar e comprimir |\n| Ausente ou duvidoso | reanimação completa |\n\n### Quantas vezes por minuto\n\nSão 20 a 30 ventilações por minuto, uma a cada 2 a 3 segundos, até a respiração voltar. O pulso é conferido de novo a cada 2 minutos [[cap. 2, p. 158]]. O Pronto-Socorro da USP dá os mesmos valores [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]].\n\nÉ a mesma frequência usada durante a reanimação da criança intubada. Isso facilita: ==um só número para as duas situações.==\n\n### Como saber se está funcionando\n\nO tórax sobe de leve, a saturação melhora, a cor se mantém. Se não sobe, refaça na ordem: posição da cabeça, vedação da máscara, obstrução. Apertar a bolsa com mais força é o último recurso, porque enche o estômago e favorece vômito.\n\n### E a causa?\n\nEnquanto alguém ventila, outra pessoa pergunta qual era o remédio, mede a glicemia e olha as pupilas. Pupilas muito pequenas com sonolência e pouca respiração lembram opioide [[cap. 18, p. 341]], e a naloxona é o antídoto. Ela, porém, vem depois do ar.\n\n### Mude um dado\n\n- A frequência cai para 48, com pele moteada, apesar de boa ventilação: começam as compressões.\n- O pulso some na checagem dos 2 minutos: reanimação completa, começando pelas compressões.\n\n> **Na prova:** pulso bom sem respiração, só ventilação, 20 a 30 por minuto, com nova checagem a cada 2 minutos.\n\n### Por que esta questão foi criada\n\nO TEP de 2024, na questão 29, perguntou sobre a frequência de ventilação em um escolar já sem pulso. O mesmo número reaparece aqui em uma criança que ainda tem pulso, para separar parada respiratória de parada cardíaca.",
+  "correta": "**C: Uma ventilação de 2 em 2 ou de 3 em 3 segundos, sem compressões.** O pulso de 104 com pele rosada mostra que a circulação está preservada. Falta apenas o ar. O Tratado indica 20 a 30 ventilações por minuto, uma a cada 2 a 3 segundos, até que a respiração espontânea volte [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 158]]. O pulso deve ser revisto a cada 2 minutos, porque a situação pode mudar depressa. Com a oxigenação mantida, boa parte dessas crianças não chega à parada cardíaca.",
+  "incorretas": {
+   "A": "**Uma a cada 6 segundos.** Resulta em 10 por minuto, frequência de adolescentes e adultos com via aérea avançada durante a reanimação [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]]. Uma criança de 2 anos gasta mais oxigênio por quilo e respira normalmente mais rápido. Com tão poucas ventilações, o gás carbônico sobe e a saturação pode cair.",
+   "B": "**15 para 2.** Essa relação é para quem precisa de compressões, com dois socorristas e sem tubo [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 160]]. Com pulso de 104 e boa perfusão, comprimir não acrescenta circulação e ainda interrompe a ventilação, que é o tratamento. Passaria a ser correta se o pulso sumisse.",
+   "D": "**Uma por segundo.** Sessenta por minuto é hiperventilação. O excesso eleva a pressão no tórax, reduz o retorno venoso e o débito cardíaco e aumenta o risco de barotrauma e aspiração [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 44]]. É o erro típico da pressa, já que a bolsa volta a encher sozinha e convida a apertar de novo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "157, 158 e 160 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "39 e 44"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18 (Intoxicações exógenas)",
+    "pagina": "341"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "42"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Há pulso. Mesmo assim, este bebê precisa de compressões. A frase soa estranha até lembrarmos como o coração pequeno trabalha.\n\n### Débito é frequência\n\nO débito cardíaco, volume de sangue bombeado por minuto, é o produto de duas coisas: quanto sai em cada batimento e quantos batimentos ocorrem. O adulto consegue aumentar as duas. O débito da criança ==depende diretamente da frequência cardíaca== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 159]]. A 46 batimentos por minuto, um lactente tem fluxo de quase parada, ainda que a mão perceba um pulso fino.\n\n### O número e a condição\n\nOs livros usam um limite fácil: menos de 60 por minuto **com** sinais de má perfusão, como palidez, cianose e pele moteada, apesar de oxigenação e ventilação adequadas [[cap. 2, p. 159]]. São duas exigências juntas. Um adolescente atleta dormindo a 50 por minuto, corado, não entra na regra.\n\n### A ordem dos passos\n\n1. **Abrir a via aérea e ventilar.** A causa mais comum da bradicardia é a hipóxia, e muitas crianças melhoram só com isso [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 49]].\n2. **Reavaliar logo.** Se a frequência subiu, ótimo.\n3. **Comprimir**, se continua abaixo de 60 com má perfusão.\n4. **Adrenalina**, 0,01 mg/kg na veia ou por via intraóssea, se a bradicardia persiste [[cap. 1, p. 50]].\n5. **Atropina**, 0,02 mg/kg, quando a suspeita é de tônus vagal aumentado ou bloqueio atrioventricular [[cap. 1, p. 50]].\n6. Procurar causas: hipoglicemia, hipotermia, intoxicação, hipertensão intracraniana.\n\nAqui a sequência começa pela ventilação, e não pelas compressões. Na bradicardia ainda há algum fluxo, e o que falta primeiro é oxigênio.\n\n### Por que não esperar o pulso acabar\n\nA bradicardia com má perfusão responde por cerca de metade dos eventos que precisam de reanimação [[cap. 1, p. 49]]. As crianças que recebem compressões nessa fase têm ==melhores resultados do que as que só são comprimidas depois de perder o pulso== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1086]].\n\n> **Na prova:** abaixo de 60, mal perfundido e já bem ventilado, comprima. Não espere a assistolia.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, na questão 14, cobrou a ordem do atendimento e as qualidades da compressão. Este caso usa a mesma base e pergunta em que momento se começa a comprimir quando ainda existe pulso.",
+  "correta": "**B: Iniciar compressões torácicas coordenadas com a ventilação.** O bebê cumpre as duas condições: menos de 60 por minuto e má perfusão, com ventilação que já se mostrou eficaz pela expansão do tórax e pela saturação. O Tratado manda iniciar a reanimação nesse ponto [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 159 e 171]]. Com dois profissionais e sem tubo, são 15 compressões para 2 ventilações. Ao mesmo tempo, busca-se um acesso para a adrenalina, que é a próxima medida se a frequência não subir.",
+  "incorretas": {
+   "A": "**Só ventilar por mais 2 minutos.** Ventilar era o primeiro passo certo e já foi dado. O oxigênio chegou ao pulmão, como mostra a saturação, mas o sangue circula pouco. Insistir na mesma medida deixa o cérebro e o coração sem fluxo. Seria adequado se a frequência estivesse subindo, por exemplo a 90 por minuto, com melhora da cor.",
+   "C": "**Cardioversão sincronizada.** O choque sincronizado trata ritmos rápidos com pulso e instabilidade, como a taquicardia supraventricular com má perfusão [[Nelson, 22ª ed., cap. 79, p. 563]]. Aqui o ritmo é lento. Descarregar energia em um coração que bate pouco por falta de oxigênio não corrige a causa.",
+   "D": "**Aguardar o pulso sumir.** É o raciocínio de quem associa compressão a \"ausência de pulso\" e a nada mais. A bradicardia mal perfundida é um ritmo que anuncia a parada [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 49]]. Esperar significa trocar um quadro com melhor resposta por outro com pior evolução."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "159 e 171 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "49 e 50"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1086 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "563"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Todo mundo olha para a descida da mão. Metade do trabalho acontece na subida.\n\n### Duas fases, duas funções\n\nAo apertar o tórax, o sangue é empurrado para a aorta. Ao soltar, a caixa torácica volta, a pressão lá dentro cai e o sangue das veias entra no coração. É também nessa fase que as coronárias se enchem [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 159]].\n\nQuem se apoia no tórax entre as compressões impede essa volta. O coração chega meio vazio à compressão seguinte. ==Sem retorno completo, até uma compressão funda empurra pouco sangue.==\n\n### A lista da compressão de alta qualidade\n\n| Item | Meta na criança | Neste caso |\n|---|---|---|\n| Frequência | 100 a 120 por minuto | 110, correto |\n| Profundidade | um terço do tórax, cerca de 5 cm | 5 cm, correto |\n| Retorno do tórax | completo | falha |\n| Pausas | menos de 10 segundos | 6 segundos, correto |\n| Ventilação | sem excesso | não descrita |\n\nAs metas são do Tratado [[cap. 2, p. 159 e 161]]. O exercício do líder é este: passar os olhos pelos cinco itens e corrigir só o que está errado, com uma ordem curta. \"Solte o peso no fim\" funciona melhor do que \"comprima direito\".\n\n### Por que alguém se apoia\n\nQuase sempre por cansaço. O corpo pesa, e o apoio descansa os braços. Por isso a troca é feita a cada 2 minutos, ou antes, se o compressor cansar [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]]. Degrau ao lado do leito, braços esticados e superfície rígida ajudam.\n\n### Como o monitor denuncia o problema\n\nAlguns desfibriladores medem profundidade, ritmo e retorno em tempo real [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 40]]. Com o paciente intubado, o gás carbônico exalado também serve de pista: valor baixo sugere fluxo pobre. O Nelson cita ainda a pressão diastólica, quando já existe cateter arterial [[Nelson, 22ª ed., cap. 79, p. 565]].\n\n> **Na prova:** rápido, forte, sem parar e soltando tudo. A última parte é a que mais se esquece.\n\n### Por que esta questão foi criada\n\nEm 2016, a questão 14 do TEP pediu a lista das características de uma boa compressão. Reconhecer a lista é uma coisa; achar o item que falta em uma cena é o passo seguinte.",
+  "correta": "**A: Retirar o apoio, para o tórax voltar por completo.** Os três números descritos estão dentro da meta. O defeito é o peso que permanece no tórax. O retorno completo permite a volta do sangue venoso e a perfusão das coronárias, e sem ele o fluxo sistêmico durante a reanimação diminui [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 159]]. O Nelson usa a mesma recomendação: evitar inclinar-se sobre o tórax [[Nelson, 22ª ed., cap. 79, p. 565]]. As mãos continuam em contato com a pele, para não perder o lugar, mas sem carregar peso.",
+  "incorretas": {
+   "B": "**Subir para 140.** Mais rápido parece melhor, e o limite superior costuma ser ignorado. Acima de 120 por minuto, falta tempo para o coração se encher entre uma compressão e outra, e a profundidade tende a cair. A meta vai de 100 a 120 [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 159]], e ele já está em 110.",
+   "C": "**Afundar até 7 cm.** Cerca de 5 cm, ou um terço do diâmetro do tórax, é a medida para esta idade [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 161]]. Mesmo depois da puberdade o limite é de 6 cm [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1084]]. Afundar mais não resolve a falta de enchimento, que é o defeito observado.",
+   "D": "**Trocar para 30 por ciclo.** Com dois socorristas, criança e sem tubo, a relação é de 15 para 2 [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 160]]. A pausa de 6 segundos já respeita o máximo de 10. Mudar a relação reduziria as ventilações em um paciente cuja causa mais provável de parada é respiratória."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "159, 160 e 161 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "42"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "40"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "565"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1084 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "As veias murcham quando não há pulso. O osso, não. Dentro da tíbia há uma rede de vasos presa a uma estrutura rígida, que permanece aberta mesmo sem pressão. É por isso que a **via intraóssea** funciona em uma parada.\n\n### O que passa por ali\n\nSoro, sangue e todos os medicamentos da reanimação [[Nelson, 22ª ed., cap. 79, p. 570]]. A dose é a mesma da veia. O material aspirado serve para glicemia, gasometria, eletrólitos, tipagem e cultura [[Urgências e emergências pediátricas 2023 Soperj, cap. 5, p. 60]].\n\n### Quando partir para o osso\n\nAs fontes dão a mesma mensagem com medidas diferentes. O Nelson recomenda a agulha intraóssea se a veia não estiver disponível em cerca de 1 minuto [[Nelson, 22ª ed., cap. 79, p. 570]]. O protocolo descrito no volume 2 do Tratado passa para ela depois de 2 tentativas sem sucesso [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1088]]. ==Nas duas versões, insistir na veia é o erro.== Neste caso, as tentativas já acabaram.\n\n### Onde puncionar\n\n- **Tíbia proximal:** 2 cm abaixo e 1 a 2 cm para dentro da tuberosidade, na face plana. É a preferida antes dos 6 anos.\n- **Tíbia distal:** 1 a 2 cm do maléolo medial.\n- **Fêmur distal:** 3 cm acima do côndilo, na linha média.\n- **Espinha ilíaca anterossuperior.**\n\nA lista é da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 5, p. 60]]. A agulha entra perpendicular ao osso, com movimento de rotação, até a queda súbita da resistência.\n\n### Onde não puncionar\n\n| Situação | Motivo |\n|---|---|\n| Fratura no osso | o líquido escapa pelo traço da fratura |\n| Punção anterior no mesmo osso | escapa pelo furo antigo |\n| Infecção no local | levar bactéria para dentro do osso |\n| Fragilidade óssea, como osteogênese imperfeita | risco de fratura |\n\nEssas contraindicações são do local, não da criança [[cap. 5, p. 60]]. ==Uma tíbia quebrada não impede o uso da outra.==\n\n### Como saber que deu certo\n\nA agulha fica firme sozinha, o soro corre e a panturrilha não incha. Pode não sair sangue na aspiração, e isso não prova erro. Inchaço atrás da perna sugere que a agulha atravessou o osso [[cap. 5, p. 60]]. A via é temporária: após a estabilização, busca-se um acesso venoso.\n\n> **Na prova:** parada sem veia, osso. Osso quebrado, o outro lado.\n\n### Por que esta questão foi criada\n\nA questão 14 do TEP de 2016 trazia uma alternativa que atrasava a via intraóssea para insistir nas veias. O caso atual parte de tentativas já esgotadas e acrescenta o detalhe que decide o lado da punção.",
+  "correta": "**D: Punção intraóssea na tíbia esquerda.** As tentativas de veia falharam, e a adrenalina precisa entrar. A tíbia proximal é o local de escolha antes dos 6 anos [[Urgências e emergências pediátricas 2023 Soperj, cap. 5, p. 60]], e a do lado esquerdo está íntegra. O procedimento é rápido e pode ser feito sem parar as compressões, porque fica longe do tórax. Por ali seguem adrenalina, volume e sangue, este último importante em um menino que pode ter parado por hemorragia.",
+  "incorretas": {
+   "A": "**Terceira tentativa de veia.** Em parada, a chance diminui a cada furo, e o relógio da adrenalina corre. O protocolo citado no Tratado abre a via intraóssea depois da segunda falha [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1088]]. Insistir faria sentido em uma criança estável, com tempo e sem ameaça à vida.",
+   "B": "**Veia subclávia.** O acesso central é útil depois, com o paciente estabilizado. Durante as compressões, a punção é difícil e feita justamente sobre o tórax que está sendo comprimido, o que obrigaria a pausas. O osso entrega o mesmo resultado em menos tempo.",
+   "C": "**Tíbia direita.** O método está certo e o lado está errado. A fratura exposta no osso escolhido é contraindicação, porque o que for infundido sai pela lesão [[Urgências e emergências pediátricas 2023 Soperj, cap. 5, p. 60]]. O Pronto-Socorro da USP repete o alerta de não puncionar osso fraturado no trauma [[Pronto-Socorro USP, 4ª ed., cap. 13, p. 250]]. Se a fratura fosse no fêmur esquerdo, a tíbia direita seria a escolha natural."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "570"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 5 (Procedimentos de emergência em pediatria)",
+    "pagina": "60"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1088 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 13 (Atendimento inicial da criança politraumatizada)",
+    "pagina": "250"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "O cálculo é curto. O perigo mora na seringa: a mesma quantidade de líquido pode conter a dose certa ou dez vezes mais.\n\n### Traduzindo os rótulos\n\n| Solução | Quanto há em 1 mL | Como se obtém |\n|---|---|---|\n| 1:1.000 | 1 mg | ampola pura |\n| 1:10.000 | 0,1 mg | 1 mL da ampola + 9 mL de soro fisiológico |\n\nO preparo é o descrito pelo Pronto-Socorro da USP [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 48]]. ==Na veia e no osso, a adrenalina da parada é sempre a diluída.==\n\n### A conta, passo a passo\n\n1. Dose: 0,01 mg/kg [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]].\n2. Em miligramas: 0,01 × 16 = 0,16 mg.\n3. Em volume: 0,16 ÷ 0,1 = 1,6 mL da solução diluída.\n\nO atalho é 0,1 mL/kg da solução 1:10.000. O máximo por dose é 1 mg [[cap. 2, p. 174]]. Repete-se a cada 3 a 5 minutos, enquanto a parada durar.\n\n### O que ela faz\n\nA adrenalina contrai os vasos periféricos. Com isso sobe a pressão diastólica na aorta, que é a força que empurra sangue para as coronárias [[cap. 2, p. 170]]. O coração parado não volta por ordem do remédio; ele volta porque recebeu oxigênio.\n\n### Por que tão cedo\n\n**Atividade elétrica sem pulso** é um traçado organizado no monitor, sem pulso palpável. Não responde a choque. Junto com a assistolia, forma o grupo dos ritmos não chocáveis, em que a adrenalina deve ser dada o mais cedo possível, idealmente nos primeiros 5 minutos [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47 e 52]].\n\n### E se não houver veia nem osso?\n\nA traqueia serve de último recurso, e a dose é outra: 0,1 mg/kg, ou ==0,1 mL/kg da solução pura== [[cap. 1, p. 47]]. Dez vezes mais, porque a absorção no pulmão é irregular. Conseguiu acesso, volta-se à dose habitual. É dessa regra que nasce a confusão entre as soluções.\n\n### Mude um dado\n\n- Mesma menina, só com o tubo: 1,6 mL da solução 1:1.000, pela traqueia.\n- Adolescente de 50 kg: 0,5 mg, ou 5 mL da solução diluída.\n\n> **Na prova:** veia ou osso, 0,1 mL/kg da diluída. Tubo, 0,1 mL/kg da pura.\n\n### Por que esta questão foi criada\n\nO TEP de 2013, na questão 37, pediu um cálculo por peso durante a parada, no caso de um ritmo que recebe choque. Neste ritmo o choque não serve, e o cálculo que importa passa a ser o da adrenalina.",
+  "correta": "**B: 1,6 mL da solução 1:10.000.** São 0,01 mg/kg para 16 kg, o que dá 0,16 mg. Como cada mililitro da solução 1:10.000 tem 0,1 mg, o volume é 1,6 mL [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]]. A via intraóssea usa a mesma dose da veia. Depois, um bolo de soro empurra o remédio, e as compressões o levam até o coração. Se o pulso não voltar, a dose é repetida em 3 a 5 minutos.",
+  "incorretas": {
+   "A": "**0,16 mL da diluída.** O número 0,16 está correto em miligramas e foi copiado como se fosse volume. Na seringa haveria apenas 0,016 mg, um décimo do necessário. É o deslize de quem para a conta no segundo passo. Escrever a unidade ao lado de cada resultado evita o erro.",
+   "C": "**1,6 mL da pura.** Contém 1,6 mg, dez vezes a dose para a via intraóssea. O volume é igual ao da resposta certa, e por isso o engano passa despercebido na emergência. Esta seria a dose pela traqueia, na falta de qualquer acesso [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47]]. Confira sempre se a ampola foi diluída.",
+   "D": "**16 mL da diluída.** Também soma 1,6 mg, agora pelo caminho da vírgula fora do lugar. Uma criança de 4 anos não recebe um volume desses de adrenalina em bolo. Serve de alerta: se o volume parece grande para a idade, refaça a conta antes de injetar."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "47, 48 e 52"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "170 e 174 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "O traçado é o mesmo em duas situações muito diferentes. Só o pulso separa uma da outra, e ele muda o tipo de choque e a carga.\n\n### Que ritmo é este\n\nQRS largo quer dizer que o impulso nasce no ventrículo ou caminha por ele devagar. Com 210 por minuto e regular, trata-se de **taquicardia ventricular**. Sem pulso, ela é um ritmo de parada, ao lado da fibrilação ventricular. Esses dois são os **ritmos chocáveis** [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 162]].\n\nA cirurgia cardíaca prévia ajuda no raciocínio: quem tem incisão no ventrículo por correção de cardiopatia está sob risco de taquicardia ventricular [[cap. 3, p. 177]].\n\n### Sincronizar ou não\n\nNo choque sincronizado, o aparelho espera a onda R para descarregar. Serve para quem ainda tem batimentos com pulso, porque evita que a energia caia no período vulnerável do ciclo, a onda T, e provoque fibrilação [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]]. Exige que o aparelho reconheça cada onda R.\n\nNa parada, o coração não está bombeando. ==Não há o que respeitar: o choque é imediato, sem sincronizar== [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]]. Chama-se **desfibrilação**.\n\n| | Com pulso e instável | Sem pulso |\n|---|---|---|\n| Nome | cardioversão | desfibrilação |\n| Sincronia | sim | não |\n| Primeira carga | 0,5 a 1 J/kg | 2 J/kg |\n\nAs cargas da coluna com pulso são do Nelson [[Nelson, 22ª ed., cap. 79, p. 563]], e as da parada, do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]].\n\n### A escada de energia\n\n- Primeiro choque: 2 J/kg.\n- Segundo: 4 J/kg.\n- Seguintes: de 4 a 10 J/kg, sem passar da dose do adulto.\n\nPara 22 kg: 44 J, depois 88 J.\n\n### Antes de apertar o botão\n\nGel ou pás adesivas, pás de adulto para quem tem mais de 10 kg, pelo menos 3 cm entre elas, oxigênio afastado e todos longe do leito [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42 e 43]]. As compressões seguem até o aparelho carregar, para a pausa ser mínima.\n\n> **Na prova:** antes de olhar o QRS, procure o pulso. Sem pulso, 2 J/kg sem sincronizar.\n\n### Por que esta questão foi criada\n\nEm 2018, na questão 29, o TEP mostrou um traçado durante a reanimação e perguntou a conduta imediata. Em 2013, na questão 37, pediu a carga pelo peso. Aqui as duas cobranças se juntam, com a dúvida da sincronia no meio.",
+  "correta": "**C: 44 J, não sincronizado.** Sem pulso, a taquicardia ventricular é tratada como a fibrilação: desfibrilação, com 2 J/kg no primeiro choque [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 162 e 171]]. Para 22 kg, 44 J. O choque não é sincronizado, porque esperar pela onda R só atrasa. Logo depois, as compressões recomeçam por 2 minutos, antes de qualquer checagem do ritmo.",
+  "incorretas": {
+   "A": "**22 J sincronizado.** Corresponde a 1 J/kg, carga da cardioversão em quem tem pulso e está instável [[Nelson, 22ª ed., cap. 79, p. 563]]. Bastaria que o menino tivesse pulso fino, hipotensão e consciência alterada para esta resposta ser adequada. Sem pulso, a energia é pequena e o modo está errado.",
+   "B": "**44 J sincronizado.** A energia está certa, e a tecla está errada. No modo sincronizado, o aparelho espera reconhecer a onda R para descarregar [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]], e em uma parada essa espera não traz benefício. Antes do choque, confira na tela se a sincronia está desligada.",
+   "D": "**88 J não sincronizado.** São 4 J/kg, a carga do segundo choque [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]. Quem escolhe aqui conhece a escada, mas pulou o primeiro degrau. O Tratado e a Soperj começam com 2 J/kg. Se o ritmo persistir após 2 minutos de compressões, 88 J será a próxima carga."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "162 e 171 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 3 (Síncope no paciente pediátrico)",
+    "pagina": "177 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Arritmias)",
+    "pagina": "79"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "42 e 43"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "563"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "O choque foi dado e todos olham para a tela. Esse instante de silêncio, tão natural, é uma pausa sem fluxo.\n\n### O que o choque faz de verdade\n\nA desfibrilação não liga o coração. Ela interrompe a atividade elétrica desorganizada, para que um ritmo organizado possa retomar o comando. Mesmo quando isso acontece, o músculo passou minutos sem oxigênio e, no começo, contrai mal. O ritmo pode aparecer na tela antes de haver pulso.\n\nSe nesse intervalo ninguém comprime, as coronárias ficam sem sangue. ==As compressões sustentam o coração até que ele consiga trabalhar sozinho.==\n\n### A sequência correta\n\n1. Choque.\n2. Compressões imediatas, por 2 minutos.\n3. Pausa curta para ver o ritmo, com troca do compressor.\n4. Ritmo ainda chocável: novo choque, com 4 J/kg, e adrenalina durante as compressões.\n5. Ritmo organizado: aí sim, checar o pulso.\n\nOs passos são do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171 e 172]]. Os 2 minutos servem também para obter o acesso venoso ou intraósseo.\n\n### Quando a pausa se justifica\n\nA checagem do ritmo e do pulso é feita a cada 2 minutos, por menos de 10 segundos [[Nelson, 22ª ed., cap. 79, p. 565]]. Antes disso, só se interrompe por sinais claros de retorno: movimento, respiração, ou uma subida súbita e mantida do gás carbônico exalado em quem está intubado.\n\n### O argumento de quem quer olhar\n\n\"E se ela já voltou?\" Se voltou, 2 minutos de compressões sobre um coração que bate fraco fazem pouco mal. Se não voltou, a pausa custa caro. O raciocínio é o mesmo da dúvida sobre o pulso no início do atendimento.\n\n### Um detalhe de organização\n\nO líder define os papéis antes do choque: quem carrega, quem avisa, quem já está com as mãos prontas para recomeçar. Equipes que combinam isso perdem menos segundos.\n\n> **Na prova:** depois do choque, a resposta é compressão. Pulso e ritmo, só no fim do ciclo.\n\n### Por que esta questão foi criada\n\nO TEP de 2018, na questão 29, parou no momento de indicar o choque em um pré-escolar. A cena seguinte costuma ser malfeita na vida real, e é ela que esta questão cobra.",
+  "correta": "**A: Retomar as compressões por 2 minutos.** Depois do primeiro choque, o Tratado manda iniciar logo as compressões de alta qualidade, com o mínimo de interrupção, e manter a reanimação por 2 minutos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 172]]. O DEA segue a mesma lógica e só volta a analisar após esse tempo [[cap. 2, p. 163]]. Enquanto um comprime, outro ventila e um terceiro busca o acesso. A adrenalina entra depois do segundo choque, se o ritmo persistir.",
+  "incorretas": {
+   "B": "**Procurar o pulso.** Parece a pergunta óbvia, mas é feita cedo demais. São até 10 segundos sem fluxo, e a palpação já é pouco confiável em condições normais [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]. O protocolo da Santa Casa também orienta recomeçar sem pausa para checar pulsos [[Santa Casa, 2ª ed., cap. 9, p. 164]]. O momento certo é o fim do ciclo, se houver ritmo organizado.",
+   "C": "**Observar o monitor.** O traçado logo após o choque engana: pode haver linha reta por alguns segundos ou complexos sem contração útil. Nada do que apareça ali mudaria a conduta imediata. O ritmo é avaliado 2 minutos depois [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 172]].",
+   "D": "**Outro choque em seguida.** Quatro joules por quilo é mesmo a segunda carga, o que torna a opção tentadora. Falta o intervalo. Entre um choque e outro há 2 minutos de compressões, que levam oxigênio ao músculo cardíaco e aumentam a chance de o próximo funcionar [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171 e 172]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "163, 171 e 172 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "565"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "39"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 9 (Reanimação cardiorrespiratória)",
+    "pagina": "164"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Três choques e a tremulação continua. A equipe tem uma gaveta cheia de ampolas. Cada uma responde a um problema diferente, e só uma família responde a este.\n\n### Refratária quer dizer o quê\n\nFibrilação que persiste ou volta apesar da desfibrilação. O choque sozinho não está bastando. Entra em cena o **antiarrítmico**, que tenta reduzir a volta da fibrilação depois do choque [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1089]].\n\nEle ajuda o choque, sem ocupar o lugar dele. ==Quem reverte a fibrilação é a desfibrilação== [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]].\n\n### Quando entra\n\n| Etapa | Choque | Medicamento |\n|---|---|---|\n| 1 | 2 J/kg | nenhum, buscar acesso |\n| 2 | 4 J/kg | adrenalina |\n| 3 | 4 a 10 J/kg | amiodarona ou lidocaína |\n\nA sequência é a do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171 e 172]] [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1089]]. A adrenalina se repete a cada 3 a 5 minutos.\n\n### As duas opções aceitas\n\n- **Amiodarona:** 5 mg/kg, máximo de 300 mg por dose, até 15 mg/kg [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 48]].\n- **Lidocaína:** 1 mg/kg [[cap. 1, p. 48]].\n\nAs diretrizes citadas pelos livros aceitam uma ou outra. O Nelson também não estabelece preferência [[Nelson, 22ª ed., cap. 79, p. 565]]. Na parada, a amiodarona é injetada rápido. Em quem tem pulso, precisa ser lenta, porque baixa a pressão.\n\nPara este menino: 5 × 25 = 125 mg.\n\n### As outras ampolas da gaveta\n\n- **Adenosina:** bloqueia por segundos o nó atrioventricular. Trata a taquicardia supraventricular.\n- **Atropina:** retira o freio vagal. Serve em bradicardia por estímulo vagal ou bloqueio.\n- **Bicarbonato:** tem lugar em situações escolhidas, como hipercalemia e intoxicação por antidepressivo tricíclico [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 49]].\n- **Magnésio:** 25 a 50 mg/kg, para torsades de pointes ou magnésio baixo [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]].\n\n### Enquanto isso, a pergunta de fundo\n\nPor que não reverte? Hora de percorrer as causas reversíveis: hipóxia, distúrbio do potássio, hipotermia, tóxicos, entre outras [[cap. 2, p. 171]]. E de conferir o básico: profundidade, retorno do tórax e pausas.\n\n> **Na prova:** ritmo chocável que resiste ao terceiro choque, amiodarona ou lidocaína.\n\n### Por que esta questão foi criada\n\nA questão 29 do TEP de 2018 oferecia a amiodarona como distratora, porque ainda não era a hora dela. Este caso avança até o ponto em que o remédio passa a ser a resposta.",
+  "correta": "**D: Amiodarona, 5 mg/kg em bolo.** A fibrilação persiste após três choques, e a adrenalina já foi feita. É a indicação do antiarrítmico. O Pronto-Socorro da USP lista a amiodarona, 5 mg/kg, para fibrilação e taquicardia ventricular sem pulso que não respondem à desfibrilação [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 48]], e a Soperj a coloca depois do terceiro choque [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 43]]. São 125 mg para 25 kg. As compressões continuam durante a injeção, e um novo choque é dado ao fim do ciclo, se preciso.",
+  "incorretas": {
+   "A": "**Adenosina.** A dose está correta para a doença errada. Ela interrompe circuitos que passam pelo nó atrioventricular, como na taquicardia supraventricular com pulso [[Nelson, 22ª ed., cap. 79, p. 563]]. Na fibrilação, a desordem está no ventrículo. Além disso, o efeito dura segundos e depende de uma circulação que o menino não tem.",
+   "B": "**Atropina.** Acelera o coração lento por excesso de estímulo vagal ou por bloqueio atrioventricular [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]]. A fibrilação não é um ritmo lento. O Tratado registra que não foram encontradas evidências que apoiem o seu uso na criança em parada [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1092]].",
+   "C": "**Bicarbonato de rotina.** A expressão \"de rotina\" já condena a frase. O uso habitual não está indicado, e o excesso prejudica a oxigenação dos tecidos e a função do coração [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 49]]. Mudaria de figura se a história trouxesse potássio alto ou ingestão de antidepressivo tricíclico."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1089 e 1092 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "48, 49 e 52"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "170, 171 e 172 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "563 e 565"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "43"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "A reanimação tem um observador que não pisca nem se cansa: a linha da **capnografia**, que mede o gás carbônico no ar que sai do pulmão. Saber lê-la evita pausas inúteis.\n\n### O caminho do gás\n\nO gás carbônico nasce nos tecidos, viaja no sangue das veias, passa pelo coração e chega ao pulmão. Só então sai pelo tubo. Se o sangue não circula, ele fica parado nos tecidos.\n\nPor isso o número exalado, com ventilação estável, fala menos do pulmão e mais da circulação. O Nelson diz que ele reflete o ==fluxo de sangue para o pulmão== [[Nelson, 22ª ed., cap. 79, p. 565]].\n\n### Três leituras durante a parada\n\n| O que aparece | O que sugere |\n|---|---|\n| Nenhum gás exalado após intubar | tubo talvez fora da traqueia |\n| Valor baixo e persistente | fluxo pobre, rever as compressões |\n| Subida súbita e mantida | retorno da circulação espontânea |\n\nA confirmação do tubo, a avaliação das compressões e o reconhecimento do retorno estão no Tratado, que descreve ==elevação abrupta e sustentada, com valores próximos ao normal== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 169]].\n\n### Por que sobe tanto de uma vez\n\nDurante a parada, as compressões geram só uma parte do débito normal. O gás carbônico se acumula nos tecidos. Quando o coração volta a bombear, uma grande quantidade chega ao pulmão de uma só vez.\n\n### O que fazer com a informação\n\nTerminar o ciclo, checar o ritmo e, se houver traçado organizado, procurar o pulso [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 53]]. Um coração que acabou de voltar ainda bate fraco, e as compressões até o fim do ciclo o ajudam. Se a menina abrir os olhos ou se mexer, a checagem é antecipada.\n\nConfirmado o pulso, começa outra fase: ajustar oxigênio, pressão, temperatura e glicemia, e procurar a causa.\n\n### Mude um dado\n\n- O valor cai de 25 para 9: olhar o compressor, que deve estar cansado.\n- O valor vai a zero de repente: conferir se o tubo saiu, entupiu ou desconectou.\n\n> **Na prova:** subiu de repente e ficou alto, pense que o pulso voltou.\n\n### Por que esta questão foi criada\n\nO TEP de 2024, na questão 29, apresentou um escolar com via aérea avançada em plena reanimação. O tubo permite mais do que ventilar sem pausa, e esta questão explora a informação que ele passa a oferecer.",
+  "correta": "**B: O coração provavelmente voltou a bater; checar ritmo e pulso ao fim do ciclo.** A subida foi súbita, grande e sustentada, e o valor final está perto do normal. O Pronto-Socorro da USP descreve esse padrão como sinal de retorno da circulação espontânea, isto é, da volta do pulso central [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 45]]. A checagem ao fim do ciclo, daqui a 20 segundos, respeita a regra de poucas pausas. Encontrado o pulso, a equipe suspende as compressões e passa aos cuidados após a parada.",
+  "incorretas": {
+   "A": "**Tubo fora da traqueia.** O movimento seria o contrário. No esôfago não há troca de gases, e o valor desabaria para perto de zero. A capnografia é justamente o método preferido para confirmar a posição do tubo [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 42]]. Retirar um tubo que está funcionando deixaria a menina sem via aérea no pior momento.",
+   "C": "**Compressões fracas.** Fluxo pobre leva pouco gás ao pulmão e mantém o número baixo, como os 13 mmHg de antes. Uma subida para 38 indica mais circulação. A troca do compressor continua marcada para o fim do ciclo, pela rotina de 2 minutos, e não por este achado.",
+   "D": "**Retenção de gás carbônico.** Em um paciente com pulso, um valor alto pode mesmo indicar ventilação insuficiente. Aqui, 38 mmHg é um valor normal, e o contexto é outro. Dobrar a frequência aumentaria a pressão no tórax e reduziria o retorno venoso [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 44]], o que prejudica um coração recém-recuperado."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "565"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "169 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "44, 45 e 53"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "42"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Compressões perfeitas não tiram potássio do sangue. Enquanto a causa estiver ali, o coração tem motivo para continuar parado. Esta é a hora em que a história clínica vale tanto quanto a técnica.\n\n### A pergunta obrigatória\n\nEm toda reanimação alguém precisa dizer em voz alta: \"por que ela parou?\". Os livros organizam a busca em duas letras [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]:\n\n- **H:** hipovolemia, hipóxia, hidrogênio (acidose), hipoglicemia, hipo ou hipercalemia, hipotermia.\n- **T:** tensão no tórax (pneumotórax), tamponamento, tóxicos, trombose pulmonar, trombose coronariana.\n\nA faltosa da diálise tem dois itens prováveis da lista: potássio e acidose. O rim é a principal saída do potássio, e a máquina fazia o trabalho dele.\n\n### O que o potássio alto faz\n\nA célula do coração depende da diferença de potássio entre o lado de dentro e o de fora. Com excesso fora, a membrana perde essa diferença, a condução fica lenta e o batimento pode cessar.\n\n### Três frentes, três velocidades\n\n| Objetivo | Com o quê |\n|---|---|\n| Estabilizar a membrana | cálcio |\n| Empurrar potássio para dentro da célula | bicarbonato, insulina com glicose, beta-agonista |\n| Retirar do corpo | resina, diurético se há urina, diálise |\n\nA divisão está no Pronto-Socorro da USP e no Nelson [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 958]] [[Nelson, 22ª ed., cap. 79, p. 567]]. ==O cálcio não baixa o potássio.== Ele protege o coração enquanto as outras medidas agem.\n\n### Dose\n\nO Tratado indica 5 a 7 mg/kg de cálcio elementar, o que corresponde a 0,2 mL/kg de cloreto de cálcio a 10% ou 0,6 mL/kg de gluconato a 10% [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 174]]. A via central é preferível, pelo risco de lesão se vazar. Não misture cálcio e bicarbonato na mesma linha, porque precipitam [[cap. 2, p. 171]].\n\n### Cálcio não é remédio de rotina\n\nDado sem indicação, pode fazer mal. O volume 2 do Tratado recomenda cautela mesmo nas indicações clássicas [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1092]]. Aqui o potássio está medido, é muito alto e é a provável causa da parada, o que justifica o uso.\n\n> **Na prova:** parada em paciente renal, pense em potássio e dê cálcio.\n\n### Por que esta questão foi criada\n\nNo TEP de 2018, a questão 29 pedia que a conduta fosse escolhida pelo ritmo. Este caso mostra o passo que falta quando o ritmo não é chocável: tratar a causa.",
+  "correta": "**C: Cálcio.** O cálcio estabiliza a membrana da célula cardíaca, primeiro passo na hipercalemia com repercussão no coração [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 958]]. O Tratado e o Pronto-Socorro da USP incluem a hipercalemia entre as poucas indicações de cálcio durante a parada [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]] [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47]]. Em seguida entram bicarbonato e as medidas que levam o potássio para dentro da célula, enquanto se organiza a diálise. As compressões não param.",
+  "incorretas": {
+   "A": "**Amiodarona.** Trata fibrilação ventricular e taquicardia ventricular sem pulso que não respondem ao choque [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 174]]. A menina está em assistolia, ritmo em que não há circuito a interromper. O potássio alto também pode provocar arritmia ventricular, e ainda assim corrigir a causa seria indispensável.",
+   "B": "**Atropina.** Reduz o estímulo vagal e serve em algumas bradicardias [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]]. Na assistolia por potássio alto, o problema está na membrana da célula, e o nervo vago não participa. O Tratado não encontrou evidência que apoie o uso na parada da criança [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1092]].",
+   "D": "**Sulfato de magnésio.** É indicado na torsades de pointes e no magnésio baixo [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]]. Nada no caso aponta para uma dessas duas situações, e o magnésio não age sobre o efeito do potássio alto na membrana. O excesso de magnésio, aliás, é uma das indicações de cálcio."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "170, 171 e 174 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "958"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "567"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1092 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "47"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "O pulso voltou, e a sala relaxa. Para o cérebro, porém, começa agora uma segunda chance de se machucar. Os cuidados das próximas horas não refazem o que se perdeu, mas evitam perder mais.\n\n### Duas lesões, um cérebro\n\nA **lesão primária** aconteceu durante a parada, por falta de fluxo. A **secundária** vem depois, com pressão baixa, falta ou excesso de oxigênio, febre e convulsão [[Nelson, 22ª ed., cap. 79, p. 568]]. Na primeira já não se mexe. Na segunda, sim.\n\nO conjunto se chama **síndrome pós-parada**: lesão cerebral, coração que contrai mal, resposta inflamatória parecida com a da sepse e a doença que causou tudo [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1093]].\n\n### As metas\n\n| Item | Meta |\n|---|---|\n| Saturação | 94% a 99% |\n| Gás carbônico | normal, evitar extremos |\n| Temperatura | tratar a febre de forma ativa |\n| Glicemia | normal |\n| Pressão | sem hipotensão para a idade |\n| Convulsão | eletroencefalograma no paciente em coma |\n\nAs metas são do Pronto-Socorro da USP [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 53, 55 e 56]] e do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 173]].\n\n### Por que oxigênio demais incomoda\n\nQuando o sangue volta a um tecido que ficou sem ele, o excesso de oxigênio alimenta reações que agridem a célula. E a saturação de 100% esconde o exagero: ela pode corresponder a uma pressão de oxigênio de 80 ou de 500 mmHg [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1093]]. ==Baixar até 94% a 99% é a forma de saber que não há sobra.==\n\n### Por que o gás carbônico precisa ficar normal\n\nEle regula o calibre das artérias do cérebro. Baixo demais, elas se fecham e o fluxo cai. A hiperventilação fica reservada, por pouco tempo, ao risco de herniação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 6, p. 214]].\n\n### Temperatura\n\nNo paciente que continua em coma, os livros aceitam duas estratégias: temperatura controlada de 36 a 37,5 °C, ou 32 a 34 °C seguida da faixa normal [[cap. 2, p. 173]]. Os resultados foram semelhantes. O ponto comum é ==não deixar a febre acontecer==, porque ela aumenta o gasto do cérebro.\n\n> **Na prova:** depois da parada, tudo no normal. Nem oxigênio de sobra, nem gás carbônico baixo, nem febre.\n\n### Por que esta questão foi criada\n\nEm 2017, a questão 48 do TEP partiu de uma criança que voltou após poucos minutos de reanimação e perguntou sobre a conversa com a família. O mesmo ponto de partida serve aqui para cobrar os cuidados clínicos dessas horas.",
+  "correta": "**A: Reduzir o oxigênio, manter o gás carbônico normal e tratar a febre.** Os três itens corrigem o que está fora da meta ou preservam o que está bom. O oxigênio desce até a saturação ficar entre 94% e 99%, o gás carbônico continua normal e a febre é tratada [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 53]]. Em um paciente em coma, o controle ativo da temperatura é recomendado [[Nelson, 22ª ed., cap. 79, p. 568]]. O eletroencefalograma deve ser pedido, porque as convulsões dessa fase muitas vezes não aparecem no corpo.",
+  "incorretas": {
+   "B": "**Oxigênio a 100% por 24 horas.** Durante as compressões, 100% é o certo. Depois que o pulso volta, a lógica muda. O Nelson orienta evitar pressão arterial de oxigênio acima de 300 mmHg, porque pode piorar a lesão secundária [[Nelson, 22ª ed., cap. 79, p. 568]]. O raciocínio de compensar o que faltou é intuitivo e errado: o cérebro não estoca oxigênio.",
+   "C": "**Hiperventilar de forma contínua.** O gás carbônico baixo contrai os vasos, reduz o fluxo cerebral e pode piorar a isquemia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 6, p. 214]]. A medida existe para minutos críticos, com sinais de herniação, como pupila dilatada de um lado. O enunciado não descreve nada disso.",
+   "D": "**Esperar passar de 39,5 °C.** A febre é mesmo comum depois da parada, e a palavra \"esperada\" soa tranquilizadora. Comum não quer dizer inofensiva: a hipertermia está associada a pior evolução neurológica [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 53]]. O tratamento começa logo, com monitorização contínua da temperatura central."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "568"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1093 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "53, 55 e 56"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "173 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 6 (Acidentes por submersão)",
+    "pagina": "214 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Tente lembrar a porta de uma sala de emergência vista do lado de fora. Vozes, passos, um alarme, e ninguém diz nada. Para muitos pais, essa espera é pior do que ver.\n\n### O que as famílias relatam\n\nO Pronto-Socorro da USP reuniu estudos sobre o tema. A maioria dos pais gostaria de receber a oferta de presenciar. Os que ficaram avaliaram bem a experiência, ==mesmo quando a criança morreu==, e disseram que isso ajudou a entender o que aconteceu e a viver o luto [[Pronto-Socorro USP, 4ª ed., cap. 11, p. 223]]. O Nelson recomenda todo o esforço possível para que a família esteja ao lado, se quiser [[Nelson, 22ª ed., cap. 79, p. 568]].\n\n### O que preocupa a equipe\n\n- Perda de controle emocional do familiar.\n- Interferência no atendimento.\n- Desconforto de quem está trabalhando.\n- Medo de processo.\n\nSão preocupações reais, listadas no mesmo capítulo [[Pronto-Socorro USP, 4ª ed., cap. 11, p. 224]]. O texto reconhece que as opiniões dos profissionais divergem. A saída proposta trata a causa de quase todas elas: ==uma pessoa da equipe dedicada ao familiar== [[cap. 11, p. 225]].\n\n### O que essa pessoa faz\n\n1. Apresenta-se e pergunta se a mãe quer ficar. É um convite, nunca uma obrigação.\n2. Escolhe um lugar de onde ela veja a criança sem bloquear a passagem.\n3. Explica em frases curtas o que está sendo feito.\n4. Observa se ela precisa sair, sentar ou beber água.\n5. Acompanha se ela decidir sair e não a deixa sozinha.\n\n### Quando limitar\n\nSe o familiar interfere fisicamente, está agressivo ou há risco no ambiente, a permanência deixa de ser segura. Também conta o espaço da sala [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 46]]. Mesmo então, alguém o acompanha e leva notícias durante o atendimento.\n\n### Depois\n\nCom o pulso de volta ou não, a conversa é feita em lugar reservado, com linguagem simples, pausas e espaço para a emoção. Quem presenciou costuma chegar a essa conversa já sabendo que tudo foi tentado.\n\n> **Na prova:** a família pode ficar, desde que alguém fique com ela.\n\n### Por que esta questão foi criada\n\nA questão 48 do TEP de 2017 tratou da conversa com a família depois de uma parada revertida. Esta recua alguns minutos e pergunta sobre o lugar da família enquanto a reanimação acontece.",
+  "correta": "**D: Permitir que fique, com um profissional ao lado para explicar e acolher.** A mãe pediu, está calma e há gente suficiente para que alguém se dedique a ela. A Soperj orienta que uma pessoa da equipe permaneça junto dos pais, explicando os procedimentos e respondendo às dúvidas [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 46]]. Assim, quem comprime e quem ventila trabalha sem se dividir, e a mãe não fica entregue à cena.",
+  "incorretas": {
+   "A": "**Retirar e falar só no fim.** Foi o costume durante muito tempo e ainda acontece. Os estudos citados pela USP mostram que os pais preferem estar presentes, inclusive durante a reanimação [[Pronto-Socorro USP, 4ª ed., cap. 11, p. 225]]. Sem motivo concreto, afastá-la não protege a criança nem a equipe. Se fosse necessário retirá-la, ainda assim ela deveria receber informações ao longo do atendimento.",
+   "B": "**Deixar entrar, sem explicações.** Metade da conduta está certa. Falta a parte que a torna boa. Sozinha, a mãe vê compressões, agulhas e fios sem saber o que significam, e ninguém responde às suas dúvidas. A pessoa de apoio também percebe cedo se ela passa mal.",
+   "C": "**Interromper as compressões.** Conversar é importante, mas não com esse preço. Cada pausa derruba o fluxo para o coração e o cérebro, e nenhuma deve passar de 10 segundos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 161]]. O líder segue no comando, e outro profissional fala com a mãe."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 11 (Presença de acompanhante na sala de emergência pediátrica)",
+    "pagina": "223, 224 e 225"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "568"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Seção I (Tópicos gerais em emergências), cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "46"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "161 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "A sequência que todos decoram hoje começa pela circulação: C, A, B. O afogado é a exceção famosa, e entender o motivo dispensa a decoreba.\n\n### A história de como ele parou\n\nPrimeiro a criança prende a respiração. Depois o gás carbônico sobe, ela inspira sem querer e aspira água. O pulmão deixa de trocar gases. Vem a taquicardia, depois a bradicardia, a atividade elétrica sem pulso e, por fim, a assistolia [[Urgências e emergências pediátricas 2023 Soperj, cap. 56, p. 570]].\n\nO coração foi o último a falhar. ==Falta oxigênio desde o começo, e o sangue que circularia com as compressões estaria vazio dele.== Por isso o atendimento volta à ordem antiga: via aérea, respiração, circulação [[Pronto-Socorro USP, 4ª ed., cap. 15, p. 277]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 56, p. 571]].\n\n### Passo a passo fora da água\n\n1. Deitar de costas em lugar seguro.\n2. Abrir a via aérea e ventilar. O Pronto-Socorro da USP orienta começar com cinco ventilações de resgate, porque o ar tem mais dificuldade de chegar ao pulmão [[Pronto-Socorro USP, 4ª ed., cap. 15, p. 277]].\n3. Checar o pulso central.\n4. Sem pulso: compressões, DEA e reanimação completa.\n5. Com pulso e sem respirar: continuar ventilando.\n\nSecar o tórax antes de colar as pás, para a corrente não correr pela pele molhada [[cap. 15, p. 277]].\n\n### E a água no pulmão?\n\nBastam 1 a 3 mL/kg aspirados para iniciar a lesão [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 6, p. 210]]. O estrago vem da perda do surfactante, substância que mantém os alvéolos abertos, e do edema que se forma depois. Não há um volume grande para drenar. O que melhora a troca de gases é pressão positiva.\n\n### Coluna cervical\n\nLesão é rara no afogamento. Só se protege a coluna quando a história sugere trauma, como mergulho em água rasa [[cap. 6, p. 213]]. Aqui o enunciado afasta essa hipótese, e a cabeça pode ser inclinada.\n\n### O que define o futuro\n\nO tempo debaixo da água é o fator de maior peso [[cap. 6, p. 214]]. Depois dele, a rapidez com que alguém ventila. É por isso que se ensina reanimação a pais, professores e guardiões de piscina.\n\n> **Na prova:** afogado que não respira recebe ar primeiro. A manobra de compressão abdominal está proibida.\n\n### Por que esta questão foi criada\n\nEm 2005, na questão 20, o TEP usou um pré-escolar em parada após afogamento para perguntar sobre o atestado de óbito. O mesmo cenário aparece aqui no início, quando ainda há o que fazer.",
+  "correta": "**C: Abrir a via aérea e ventilar imediatamente.** O Tratado é direto: vítima afogada em apneia deve ser ventilada imediatamente, por boca a boca ou com bolsa e máscara [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 6, p. 211]]. O pediatra tem o material na mão e é treinado, portanto não há motivo para demora. Depois das primeiras ventilações, ele procura o pulso e acrescenta as compressões se não o encontrar. A sequência trata a causa da parada, que é a hipóxia.",
+  "incorretas": {
+   "A": "**Comprimir o abdome.** A ideia de esvaziar o pulmão parece lógica, mas não há um volume grande de água para tirar dali. A manobra não é recomendada e aumenta o risco de broncoaspiração [[Urgências e emergências pediátricas 2023 Soperj, cap. 56, p. 572]]. Ela pertence a outro cenário, o engasgo com corpo estranho sólido em criança consciente.",
+   "B": "**Trinta compressões antes.** É a ordem habitual da parada na criança, e quem a marca sabe a regra geral. No afogamento, a regra geral cede, porque a causa é a hipóxia [[Pronto-Socorro USP, 4ª ed., cap. 15, p. 277]]. Se ninguém ali soubesse ventilar, compressões seriam melhores do que nada.",
+   "D": "**Esperar o desfibrilador.** O ritmo mais provável é não chocável, atividade elétrica sem pulso ou assistolia [[Urgências e emergências pediátricas 2023 Soperj, cap. 56, p. 570]]. O aparelho deve vir e ser usado, já que uma arritmia pode ter provocado o afogamento. O erro está em esperar parado por ele."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 56 (Afogamento)",
+    "pagina": "570, 571 e 572"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 15 (Acidentes por submersão/imersão)",
+    "pagina": "277"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 6 (Acidentes por submersão)",
+    "pagina": "210, 211, 213 e 214 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Dá para adivinhar o traçado antes de olhar para a tela. A noite deste bebê já contou o final.\n\n### Como a criança para\n\nNo adulto, muitas paradas são elétricas: o coração fibrila de um instante para o outro. Na criança, a parada costuma ser o último capítulo de uma piora respiratória ou circulatória [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 157]]. A sequência é previsível:\n\n1. Esforço respiratório, com taquicardia.\n2. Cansaço, com queda da saturação.\n3. ==Bradicardia, o último aviso.==\n4. Atividade elétrica sem pulso.\n5. Assistolia.\n\nOs ritmos ventriculares aparecem em menos de 15% das paradas de crianças fora do hospital [[cap. 2, p. 157]]. O Pronto-Socorro da USP fala em menos de 10% [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 36 e 37]]. Os números variam, a mensagem não.\n\n### O que separa os dois grupos\n\n| | Não chocáveis | Chocáveis |\n|---|---|---|\n| Ritmos | assistolia, atividade elétrica sem pulso | fibrilação ventricular, taquicardia ventricular sem pulso |\n| História típica | piora progressiva, hipóxia, choque | colapso súbito, cardiopatia |\n| Prioridade além das compressões | adrenalina cedo | choque |\n\n### Por que a pressa com a adrenalina\n\nEla contrai os vasos, sobe a pressão diastólica da aorta e melhora o fluxo das coronárias [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]]. Em ritmo não chocável é o único remédio de uso geral. O atraso se associa a menos retorno do pulso e pior evolução [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47]]. ==A meta dos livros é a primeira dose nos primeiros 5 minutos, e quanto antes, melhor== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 2, p. 1089]].\n\nA dose é de 0,01 mg/kg na veia ou por via intraóssea, repetida a cada 3 a 5 minutos.\n\n### O melhor tratamento era ontem à noite\n\nO primeiro elo da cadeia de sobrevivência é a prevenção [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 37]]. Um bebê que gasta horas respirando com esforço precisa de reavaliação frequente, suporte ventilatório a tempo e leito com monitor. Exaustão, sonolência e gemência não são sinais de que ele \"sossegou\".\n\n> **Na prova:** piora respiratória que termina em parada, ritmo não chocável. Compressão, ventilação e adrenalina cedo.\n\n### Por que esta questão foi criada\n\nO TEP de 2018, na questão 29, mostrou uma criança com ritmo de choque durante a reanimação, que é a situação menos comum. Este caso apresenta o caminho habitual, para que a exceção não vire regra na cabeça do aluno.",
+  "correta": "**B: Assistolia ou atividade elétrica sem pulso; adrenalina.** Horas de esforço, exaustão, queda da saturação e perda do pulso formam a história clássica da parada por hipóxia. Os ritmos esperados são assistolia e atividade elétrica sem pulso [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. A adrenalina deve entrar assim que houver acesso, com compressões e ventilação já em curso. Como a causa é respiratória, garantir uma ventilação eficaz faz parte do tratamento, e não é um detalhe.",
+  "incorretas": {
+   "A": "**Fibrilação e amiodarona.** A fibrilação é possível, mas é minoria e se anuncia de outra forma, com queda súbita. Há ainda um segundo erro na alternativa: o primeiro tratamento da fibrilação é o choque, e a amiodarona só aparece quando ela resiste [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 53]]. Um atleta que cai em campo mudaria a hipótese.",
+   "C": "**Taquicardia ventricular e lidocaína.** Vale o mesmo raciocínio. É um ritmo raro nesse contexto e mais ligado a cardiopatia, intoxicação ou distúrbio de eletrólitos. A lidocaína é opção aos antiarrítmicos depois de choques sem resposta [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 172]], nunca o primeiro passo.",
+   "D": "**Taquicardia supraventricular e adenosina.** É a arritmia sintomática mais lembrada em lactentes, daí a tentação. Ela costuma causar irritabilidade, palidez e insuficiência cardíaca, com pulso presente. O bebê deste caso perdeu o pulso depois de horas de falta de ar, e a adenosina não tem papel na parada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "157, 170 e 172 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "36, 37, 47, 52 e 53"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 2 (Suporte básico e avançado de vida em pediatria)",
+    "pagina": "1089 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}

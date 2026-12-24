@@ -345,3 +345,7 @@
   .pn .gx-indice{padding-inline:12px}
 }
 @media(max-width:460px){.pn .gx-vencem{grid-template-columns:minmax(0,1fr)}}
+
+.viu-planos{padding:3px 8px;border-radius:9px;background:#ffe18a;color:#50340c;font-weight:700;font-size:.8rem}
+.pn-quadro tr:has(.viu-planos) td{background-color:rgba(245,178,33,.13)}
+.pn-filtros .pn-botao[aria-pressed=true]{background:#ffe18a;color:#50340c}

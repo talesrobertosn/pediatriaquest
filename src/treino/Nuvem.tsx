@@ -1,3 +1,4 @@
+import {localDaConta,compararRetomada} from "./retomada";
 import {combinarNotas} from "./notasCopia";
 import {useState,useSyncExternalStore} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
@@ -50,7 +51,7 @@ export function compararPessoal(local:BackupPerfil,conta:BackupPerfil,prioridade
 
 function conferir(bruto:unknown,mapa:Props["mapa"]):Dados {
   try {
-    if(!bruto || typeof bruto!=="object" || Object.keys(bruto).some(k=>!Object.hasOwn(empacotar(vazio),k)))throw Error();
+    if(!bruto || typeof bruto!=="object" || Object.keys(bruto).some(k=>k!=="retomada"&&!Object.hasOwn(empacotar(vazio),k)))throw Error();
     const texto=JSON.stringify(bruto);
     if(new Blob([texto]).size>8*1024*1024)throw new Aviso("A cópia ultrapassa o limite de 8 MB.");
     const d=importar(texto,mapa);
@@ -92,6 +93,7 @@ export async function consultarCopia({cliente,usuario,mapa,dados}:Omit<Props,"sa
   if(data===null)return {ritmo,vigente,origem:dados,local,pessoal,remoto:null};
   if(typeof data.versao!=="string"||!uuid.test(data.versao))throw new Aviso(invalido);
   const remoto=conferir(data.dados,mapa);
+  if(vigente())compararRetomada(usuario,data.dados.retomada);
   try{
     return {ritmo,plano:prepararRitmo(data.dados.ritmo),vigente,origem:dados,local,pessoal,remoto:{versao:data.versao,dados:remoto,pessoal:validarPerfil(data.dados.pessoal),
       flashcards:data.dados.flashcards===undefined?undefined:validar(data.dados.flashcards)}};
@@ -105,7 +107,8 @@ export async function gravarCopia({cliente,usuario,mapa,dados}:Omit<Props,"salva
   const plano=validarRitmo(ritmo);
   // A cópia inteira substitui a anterior: os flashcards da conta entram unidos aos deste aparelho, para nada se perder.
   const flashcards=daConta?unir(daConta,lerProgresso()):typeof localStorage==="undefined"?undefined:exportarFlashcards();
-  const valores={dados:empacotar(conferir(empacotar(dados,validado,plano),mapa),validado,plano,flashcards),versao};
+  const retomada=localDaConta(usuario);
+  const valores={dados:{...(retomada?{retomada}:{}),...empacotar(conferir(empacotar(dados,validado,plano),mapa),validado,plano,flashcards)},versao};
   const consulta=anterior===null
     ?cliente.from(tabela).insert({usuario,...valores})
     :cliente.from(tabela).update(valores).eq("usuario",usuario).eq("versao",anterior);
@@ -191,12 +194,20 @@ export function acompanhar(props:Omit<Props,"salvar">,versao:string,pessoal:Back
   const {data}=props.cliente.auth.onAuthStateChange((_,s)=>{
     if(ativo&&s?.user.id!==props.usuario)parar();
   });
+  let atraso=0;
+  const mover=()=>{
+    clearTimeout(atraso);
+    atraso=window.setTimeout(()=>{if(ativo)enviar(ultimo,pessoal)},500);
+  };
+  window.addEventListener("ped:retomada",mover);
   window.addEventListener("ped:alteracao",alterar);
   if(comPerfil)window.addEventListener("ped:perfil-alterado",alterarPerfil);
   window.addEventListener("storage",outraAba);
   desligar=()=>{
     ativo=false;
     clearTimeout(esperando);
+    clearTimeout(atraso);
+    window.removeEventListener("ped:retomada",mover);
     pararFlashcards();
     window.removeEventListener("ped:alteracao",alterar);
     window.removeEventListener("ped:perfil-alterado",alterarPerfil);

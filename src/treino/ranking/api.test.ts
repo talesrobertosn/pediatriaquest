@@ -2,11 +2,11 @@ import {beforeEach,describe,expect,it,vi} from "vitest";
 const rpc=vi.fn();
 vi.mock("../imagens",()=>({contaPed:()=>({url:"https://x.supabase.co",chave:"k"})}));
 vi.mock("../PainelConta",()=>({iniciar:()=>({rpc})}));
-import {buscarRanking,conferirApelido,enfeitar,lerRanking,participar} from "./api";
+import {limparRanking,buscarRanking,conferirApelido,enfeitar,lerRanking,participar} from "./api";
 
 const linha=(posicao:number,total:number,voce=false)=>({posicao,apelido:"Pessoa "+posicao,total,voce});
 const bom=()=>({minimo:5,gente:3,participantes:3,atualizado:"2026-12-23",lista:[linha(1,40),linha(2,31,true),linha(3,9)],voce:{apelido:"Pessoa 2",posicao:2 as number|null,geral:31,semana:4}});
-beforeEach(()=>rpc.mockReset());
+beforeEach(()=>{rpc.mockReset();limparRanking()});
 
 describe("ranking entre alunos",()=>{
   it("lê a resposta do servidor e recusa a que veio torta",()=>{
@@ -55,6 +55,9 @@ describe("ranking entre alunos",()=>{
     const l=await buscarRanking("geral",true);
     expect(rpc).toHaveBeenLastCalledWith("ped_ranking_visitante",{periodo:"geral"});
     expect(l.estado==="pronto"&&l.ranking.voce.apelido).toBeNull();
+    expect(await buscarRanking("geral",true)).toEqual(l);
+    expect(rpc).toHaveBeenCalledTimes(1);
+    limparRanking();
     rpc.mockResolvedValueOnce({data:null,error:{code:"PGRST202"}});
     expect(await buscarRanking("geral",true)).toEqual({estado:"fechado"});
   });

@@ -1,0 +1,724 @@
+{
+ "1": {
+  "conceito": "Glicemia de 480. A mão vai para a insulina, porque é ela que falta. Só que, nesta primeira hora, a insulina é a segunda da fila. Por quê?\n\n### O sangue precisa circular antes\n\nCom muito açúcar no sangue, o rim deixa passar glicose para a urina, e a glicose arrasta água e sais. É a **diurese osmótica**. Some os vômitos e a falta de apetite, e a criança seca [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 216]].\n\nA desidratação piora o próprio diabetes. Com menos sangue no rim, menos glicose sai pela urina, e a glicemia sobe mais. O Tratado chama isso de círculo vicioso [[cap. 7, p. 216]]. O soro quebra o círculo: devolve sangue ao rim e já baixa a glicemia sem nenhuma insulina.\n\nHá mais um motivo. ==A insulina só age se chegar aos tecidos, e para chegar precisa de boa perfusão== [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 901]].\n\n### A conta desta criança\n\nSão 20 mL/kg de soro fisiológico em 30 a 60 minutos quando não há choque [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. Com 28 kg: 20 vezes 28 dá **560 mL**.\n\nUse o peso de hoje. Quem está em cetoacidose emagreceu depressa, e o peso da última consulta engana [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]].\n\n### E se houvesse choque?\n\nEste menino tem pulsos cheios e pressão normal. Se tivesse pulso fino, enchimento capilar lento e sonolência, o mesmo volume entraria em 20 minutos, com nova avaliação ao fim de cada etapa [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 901]].\n\n### Os livros não usam o mesmo número\n\n| Fonte | Primeira etapa, sem choque |\n|---|---|\n| Tratado, 2025 | 20 mL/kg em 30 a 60 minutos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]] |\n| USP, 2023 | 20 mL/kg por hora, no máximo 1.000 mL por hora [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 901]] |\n| Soperj, 2023 | 10 a 20 mL/kg em 30 a 60 minutos [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 483]] |\n| Nelson, 2025 | 10 a 20 mL/kg em 1 a 2 horas [[Nelson, 22ª ed., cap. 629, p. 3524]] |\n\nO que se repete em todos importa mais: soro isotônico, sem glicose, até 20 mL/kg, e insulina depois.\n\n### Por que a insulina espera uma hora\n\nAlém da perfusão, há o cérebro. ==Dar insulina na primeira hora, antes da expansão, está na lista de fatores de risco para edema cerebral== [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 487 e 488]]. A hora de espera também serve para receber o potássio do laboratório.\n\n### Troque uma peça do quadro\n\n- Glicemia de 190 já na chegada, com a mesma acidose: a expansão segue com soro isotônico, e a glicose pode ser dada à parte [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 901]].\n- Mesma glicemia, sem acidose e sem vômitos: não é cetoacidose. Basta iniciar ou ajustar a insulina [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 480]].\n\n> **Na prova:** primeira hora, água. Segunda hora, insulina, com o potássio na mão.\n\n### Por que esta questão foi criada\n\nO TEP de 2002, na questão 57, e o de 1999, na 38, cobraram a ordem do tratamento, com alternativas longas. Aqui a ordem continua no centro, e o candidato ainda precisa fazer a conta do volume e reconhecer que não há choque.",
+  "correta": "**C: 560 mL de soro fisiológico a 0,9%, com insulina venosa contínua a partir da segunda hora.** A conta fecha: 20 mL/kg em 28 kg são 560 mL, em até uma hora, com soro isotônico [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. A insulina venosa contínua entra na segunda hora, quando a perfusão melhorou [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]]. O volume também respeita o teto de 1.000 mL por hora que a USP adota [[cap. 52, p. 901]]. Ao fim da hora, examine de novo: se ainda houver sinais de pouco sangue circulando, o Tratado repete a etapa na hora seguinte [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]].",
+  "incorretas": {
+   "A": "**O mesmo soro, com insulina junto.** O volume e o tipo de soro estão certos, e por isso a opção seduz. O erro é a pressa. Sem expansão, a insulina chega mal aos tecidos, e seu uso na primeira hora aparece entre os fatores de risco para edema cerebral na Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 488]] e na USP [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]]. Também não há perda em esperar: só o soro já faz a glicemia cair, porque melhora o fluxo no rim [[Nelson, 22ª ed., cap. 629, p. 3526]].",
+   "B": "**Grande volume de soro a 0,45%.** São 50 mL/kg em uma hora, mais que o dobro do recomendado, e com um soro diluído. O isotônico fica mais tempo dentro do vaso, que é onde falta líquido [[Nelson, 22ª ed., cap. 629, p. 3524]]. Volume alto nas primeiras 4 horas é fator de risco para edema cerebral [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 488]]. O soro a 0,45% aparece em alguns esquemas, mas depois da expansão, na reposição lenta [[Nelson, 22ª ed., cap. 629, p. 3524]]. O tempo da insulina está certo e disfarça o resto.",
+   "D": "**Soro com glicose desde o início.** A mistura em partes iguais existe no tratamento, só que mais tarde. Ela entra quando a glicemia se aproxima de 250 mg/dL e a insulina ainda precisa correr para apagar a produção de cetonas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. Com 480 mg/dL, acrescentar glicose alimenta a diurese osmótica. Além disso, essa mistura tem metade do sódio do soro fisiológico, e expande pior o vaso. Quem marca esta opção costuma lembrar da regra e esquecer a hora."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "216 e 218 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "901, 906 e 913"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "480, 481, 483, 487 e 488"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3524 e 3526"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Aqui há duas perguntas escondidas numa só. Quantos mililitros por hora? E precisa de um empurrão no começo? Quem erra a primeira dá dez vezes menos insulina. Quem erra a segunda põe em risco o potássio.\n\n### Primeiro a dose, depois o volume\n\nA dose por hora é 0,1 U vezes 40 kg: **4 U por hora**.\n\nAgora a solução. Dez unidades em 100 mL dão **0,1 U em cada mL**. Para entregar 4 U, são necessários **40 mL por hora**.\n\nRepare no atalho: nessa diluição, ==0,1 U/kg/h é o mesmo que 1 mL/kg/h== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. O número do peso vira o número da bomba. A Soperj e a USP chegam à mesma concentração com 50 U em 500 mL [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 907]].\n\n### O detalhe do equipo\n\nA insulina gruda no plástico. Se a bomba começar com o equipo novo, os primeiros mililitros chegam quase sem remédio. Por isso se desprezam 50 mL da solução antes de ligar [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 907]].\n\n### Por que não dar um ataque\n\nParece lógico encher o tanque antes de manter. Mas a infusão nessa dose já se aproxima do máximo que um pâncreas normal solta depois de uma carga de glicose [[Nelson, 22ª ed., cap. 629, p. 3526]]. O ataque não acelera a recuperação.\n\nEle cobra um preço. A insulina empurra o potássio para dentro das células, e um pico de insulina pode derrubá-lo de repente. A injeção rápida no começo do tratamento também foi associada a edema cerebral [[cap. 629, p. 3527]]. A USP é direta: ==bolus venoso de insulina deve ser evitado na cetoacidose da criança== [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].\n\n### Quanto a glicemia deve cair\n\n| Fonte | Queda esperada por hora |\n|---|---|\n| Tratado, 2025 | 60 a 80 mg/dL [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]] |\n| Soperj, 2023 | 75 a 90 mg/dL [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]] |\n| USP, 2023 | 40 a 90 mg/dL [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]] |\n\nSe passar de 90 por hora, o Tratado baixa a infusão para 0,05 U/kg/h [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]].\n\n### A dose menor também existe\n\nA USP usa 0,05 U/kg/h em menores de 5 anos, em quem começa com glicemia abaixo de 250 e no transporte entre hospitais [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 907]]. Nesta diluição, seria meio mililitro por quilo. Para este adolescente com cetoacidose grave, a dose indicada é mesmo a de 0,1 [[cap. 52, p. 907]].\n\n> **Na prova:** 10 U em 100 mL, ou 50 U em 500 mL: mililitros por hora igual ao peso em quilos.\n\n### Por que esta questão foi criada\n\nO TEP de 2002, questão 57, perguntou quando começar a insulina. Este caso já passou desse ponto e cobra o passo seguinte, que é prescrever: transformar dose em velocidade de bomba e recusar o ataque.",
+  "correta": "**A: 40 mL/h, sem dose de ataque.** A solução tem 0,1 U por mL, e a dose pedida é de 4 U por hora. Dá 40 mL/h, ou 1 mL/kg/h, como está escrito no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. A infusão começa direto nessa velocidade. O ataque venoso não acelera a melhora e é desaconselhado em pediatria [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]]. O potássio de 4,6 com boa diurese permite ligar a insulina, já com potássio no soro [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. Daí em diante, glicemia capilar de hora em hora.",
+  "incorretas": {
+   "B": "**4 mL/h, sem ataque.** Quem marca esta opção calculou bem a dose e parou uma etapa antes. Quatro é o número de unidades por hora, e não de mililitros. Com 0,1 U em cada mL, a bomba a 4 mL/h entregaria 0,4 U por hora, um décimo do necessário [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. As cetonas continuariam a ser produzidas, e a acidose não cederia. A conta estaria certa se a solução tivesse 1 U por mL. Por isso leia sempre a diluição antes do número.",
+   "C": "**40 mL/h depois de um ataque de 4 U.** A velocidade está correta, e o ataque estraga a prescrição. Ele fazia parte de esquemas antigos e ainda parece um cuidado a mais. O que oferece é queda brusca do potássio e da glicemia, sem encurtar o tratamento. A injeção precoce de insulina também aparece entre os fatores ligados ao edema cerebral [[Nelson, 22ª ed., cap. 629, p. 3527]], e a USP manda evitá-la [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].",
+   "D": "**4 mL/h depois de um ataque de 4 U.** Junta os dois erros. O ataque dá um pico de insulina de curta duração, com risco para o potássio, e em seguida a bomba deixa o paciente com um décimo da dose. A glicemia cairia no começo e voltaria a subir, o que confunde quem acompanha. A cetoacidose se trata com pouca insulina, constante e sem interrupção [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]]. É o contrário deste desenho."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "218 e 219 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "486"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "906 e 907"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3526 e 3527"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "O açúcar está quase bom. O sangue continua ácido. Os dois números contam histórias diferentes, e a insulina está ali por causa do segundo.\n\n### Dois trabalhos da insulina\n\nNo músculo e na gordura, a insulina abre a porta para a glicose. No tecido gorduroso, ela faz outra coisa: tranca os ácidos graxos. Sem ela, esses ácidos saem, chegam ao fígado e viram cetonas, que acidificam o sangue [[Nelson, 22ª ed., cap. 629, p. 3524]].\n\nO primeiro efeito aparece depressa e ainda recebe a ajuda do soro. O segundo demora. ==A glicemia melhora bem antes da acidose== [[cap. 629, p. 3526]]. No intervalo entre as duas curvas moram os erros.\n\n### A pergunta certa à beira do leito\n\nNão é \"a glicemia já baixou?\". É \"a cetoacidose já acabou?\".\n\nO critério é pH acima de 7,3 e bicarbonato acima de 15 [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]. Esta menina tem 7,20 e 11. Ainda precisa de insulina.\n\n### Então a glicose vira remédio\n\nSe a insulina não pode parar e a glicemia está caindo, sobra uma saída: ==dar mais glicose para poder continuar com a insulina==.\n\n| Glicemia | Glicose no soro |\n|---|---|\n| Perto de 250 a 300 mg/dL | 5% [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 483]] |\n| Abaixo de 200 mg/dL | 10% [[Nelson, 22ª ed., cap. 629, p. 3526]] |\n| Queda que persiste | até 12,5% [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 483]] |\n\nEsta criança já passou da primeira linha e está na segunda. Com 140 mg/dL e queda de 90 em uma hora, esperar mais uma medida é arriscado. A Soperj procura manter a glicemia acima de 120 enquanto a insulina corre [[cap. 47, p. 483]].\n\n### O sistema de duas bolsas\n\nTrocar o frasco a cada hora atrasa o ajuste. Por isso alguns serviços deixam duas bolsas com os mesmos eletrólitos, uma sem glicose e outra a 10%, ligadas na mesma via. Mudando a velocidade de cada uma, obtém-se qualquer concentração entre as duas [[Nelson, 22ª ed., cap. 629, p. 3526]]. A USP também descreve essa opção, para manter a glicemia entre 150 e 250 [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]].\n\n### E reduzir a insulina, pode?\n\nPode, em certos serviços. A Soperj baixa para 0,05 U/kg/h ao chegar a 250 mg/dL [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]. A USP aceita a metade da velocidade como alternativa [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 907]]. O Nelson só reduz se a cetose estiver melhorando [[Nelson, 22ª ed., cap. 629, p. 3526]]. Reduzir é um ajuste. Desligar devolve a criança ao ponto de partida.\n\n> **Na prova:** glicemia baixou e o pH não subiu: mais glicose no soro, insulina ligada.\n\n### Por que esta questão foi criada\n\nO TEP de 2015, na questão 15, mostrou o momento de acrescentar glicose a 5%. Este caso começa depois dele. A glicose já está no soro e não basta, situação comum no plantão e que testa se o candidato entendeu a razão da regra.",
+  "correta": "**D: Manter a insulina e aumentar a concentração de glicose do soro.** O pH de 7,20 e o bicarbonato de 11 dizem que a produção de cetonas ainda não foi controlada. O Tratado manda manter a infusão nessa situação e ajustar a glicose do soro para evitar hipoglicemia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. O Nelson passa a glicose para 10% quando a glicemia fica abaixo de 200 [[Nelson, 22ª ed., cap. 629, p. 3526]], e a Soperj admite chegar a 12,5% [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 483]]. A glicemia deve ser repetida em uma hora, ou antes se houver sintomas.",
+  "incorretas": {
+   "A": "**Desligar a insulina por algumas horas.** O medo da hipoglicemia é legítimo, e a queda foi mesmo rápida. Só que a insulina venosa é a única coisa que segura a produção de cetonas. Sem ela, a acidose volta a piorar, e a glicemia sobe junto. A Soperj escreve em destaque que a insulina venosa não deve ser suspensa antes da correção completa [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]. Interromper por pouco tempo fica para situações raras, como potássio muito baixo durante a infusão [[Nelson, 22ª ed., cap. 629, p. 3526]].",
+   "B": "**Passar já para NPH na pele.** A troca para a via subcutânea vai chegar, mas em outra hora. Ela pede cetoacidose resolvida, com pH acima de 7,3, bicarbonato acima de 15 e criança que aceita comer [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]. A NPH ainda demora de 1 a 2 horas para começar a agir [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]]. Trocar agora deixaria um buraco sem insulina no meio da acidose. Com pH de 7,35 e fome, a ideia estaria no caminho certo.",
+   "C": "**Retirar a glicose do soro.** Nasce de um raciocínio comum: se a doença é açúcar alto, dar açúcar parece contradição. Com a insulina a 0,1 U/kg/h e a glicemia em 140, tirar a glicose levaria à hipoglicemia em pouco tempo. A glicose não está ali para nutrir. Ela permite que a insulina siga trabalhando contra as cetonas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. O soro sem glicose serve para o começo, quando a glicemia ainda está bem acima de 300."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3524 e 3526"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "483 e 486"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "218 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "904 e 907"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11 (Endocrinologia), cap. 4 (Diabete melito)",
+    "pagina": "655"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Um potássio de 2,8 seria preocupante em qualquer criança. Na cetoacidose, ele é pior do que parece. O pH está em 7,08, e a acidose costuma empurrar o potássio para fora das células, elevando o exame. Se mesmo assim ele está baixo, o estoque está muito pobre.\n\n### Para onde foi o potássio\n\nA diurese osmótica o leva pela urina. A desidratação ativa a aldosterona, que manda o rim guardar sódio e gastar potássio [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 216 e 219]]. Os vômitos tiram mais um pouco [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]]. O Nelson estima perdas de 5 a 6 mEq/kg nos casos graves e prolongados [[Nelson, 22ª ed., cap. 629, p. 3526]]. Dois dias de vômitos cabem bem nessa história.\n\n### O que acontece se a insulina entrar agora\n\nA insulina carrega potássio para dentro da célula. A correção da acidose faz o mesmo. O nível que está em 2,8 cairia mais, em minutos ou poucas horas. O coração sente: a condução se altera, a onda T achata, e o músculo perde força [[cap. 629, p. 3526]].\n\nÉ por isso que o Tratado chama a ==hipocalemia de complicação mais grave ligada ao tratamento da cetoacidose== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]].\n\n### A ordem se inverte neste caso\n\nNa rotina, a insulina entra na segunda hora. Aqui, não.\n\n1. Começar o potássio assim que o resultado chega, na concentração de 40 mEq/L.\n2. Manter monitor cardíaco e respeitar a velocidade máxima. A USP aceita até 1 mEq/kg/h na hipocalemia, só com monitor [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]]. O limite habitual é de 0,5 mEq/kg/h [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]].\n3. Repetir o exame e só então ligar a insulina.\n\nPara 35 kg, 0,5 mEq/kg/h são 17,5 mEq por hora. Com 40 mEq/L, isso corresponde a cerca de 440 mL por hora. Vale fazer essa conta antes de escolher a velocidade do soro.\n\n### E a acidose, enquanto isso?\n\nEla não fica parada. O soro melhora a circulação e o rim, reduz a parte da acidose que vem do ácido lático e baixa a glicemia [[cap. 7, p. 219]]. Uma hora a mais sem insulina custa pouco. Uma arritmia custa muito.\n\n### Um mapa pelo valor do exame\n\n- **Abaixo de 3,5:** potássio já, insulina depois [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].\n- **Normal:** potássio no soro a partir da segunda hora, junto com a insulina, se a criança urina [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]].\n- **Alto:** soro sem potássio e novo exame [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].\n\n> **Na prova:** potássio baixo é a exceção que atrasa a insulina.\n\n### Por que esta questão foi criada\n\nO TEP de 2002, na questão 57, citou o potássio em duas alternativas como detalhe da reposição. Aqui ele decide a conduta. A criança está na segunda hora, momento em que todos esperam ligar a insulina, e o exame manda esperar.",
+  "correta": "**B: Repor potássio no soro, com monitor cardíaco, e adiar o início da insulina.** Com potássio abaixo de 3,5 mEq/L na chegada, a USP orienta repor assim que o resultado sair, a 40 mEq/L, com a criança monitorizada, e aguardar para iniciar a insulina contínua [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]]. O Tratado também antecipa a reposição para a primeira hora quando já existe hipocalemia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. Ela urinou, o que dá segurança para infundir. A insulina entra quando o novo exame mostrar que o nível subiu.",
+  "incorretas": {
+   "A": "**Insulina plena com potássio no soro.** É a conduta certa para a maioria das crianças na segunda hora, e por isso engana. Ela supõe potássio normal ou alto na partida. Com 2,8, a insulina puxa o íon para dentro das células mais depressa do que o soro consegue repor, pois há um limite de velocidade para infundir [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. A USP separa este grupo e pede para aguardar [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]]. Se o exame tivesse vindo 4,5, esta seria a resposta.",
+   "C": "**Metade da dose de insulina.** Soa como um meio-termo prudente. A dose de 0,05 U/kg/h existe e é usada em menores de 5 anos ou quando a glicemia já começa abaixo de 250 [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 907]]. Não foi pensada para a hipocalemia. Mesmo em dose baixa, a insulina leva potássio para a célula, e a alternativa nem prevê reposição: apenas espera duas horas com um valor perigoso. O problema aqui é o que falta no sangue, não a velocidade da insulina.",
+   "D": "**Bicarbonato antes do potássio.** Duas ideias erradas em sequência. O bicarbonato corrige o pH do sangue e, ao fazer isso, empurra potássio para dentro das células. O nível de 2,8 cairia ainda mais. O Tratado lista a hipocalemia entre os efeitos dessa reposição e não a indica na cetoacidose, salvo na reanimação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. O pH de 7,08 também está acima do limite de 6,9 que a USP e a Soperj usam para sequer discutir o assunto [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 908]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 485]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "216 e 219 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "904, 906, 907 e 908"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3526"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "485"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "O exame diz 5,1. O corpo diz outra coisa. Este é um dos poucos momentos em que um potássio normal pede reposição de potássio.\n\n### Um copo cheio de um reservatório vazio\n\nQuase todo o potássio mora dentro das células. O exame mede só a pequena parte que está no sangue. Na cetoacidose acontecem dois movimentos ao mesmo tempo:\n\n- **Do sangue para a urina:** a diurese osmótica e a aldosterona gastam potássio durante dias.\n- **Da célula para o sangue:** a acidose empurra o potássio para fora, e o rim com pouco sangue elimina menos.\n\nO segundo esconde o primeiro. O sangue parece abastecido, e ==o potássio total do corpo está baixo mesmo com exame normal ou alto== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]].\n\n### O que muda quando a insulina liga\n\nTudo volta ao lugar, e depressa. A insulina carrega potássio para dentro da célula. O pH sobe, e a troca se inverte. O rim, agora com bom fluxo, elimina mais. O Nelson descreve o resultado como uma queda dramática do nível no sangue, sobretudo nos casos graves [[Nelson, 22ª ed., cap. 629, p. 3526]].\n\nRepor desde já é antecipar uma queda que tem hora marcada.\n\n### Três perguntas antes de abrir o soro com potássio\n\n1. **A criança urina?** Sem diurese, o potássio não tem por onde sair. Aqui, sim.\n2. **O nível está abaixo do limite?** O limite muda com o livro: 5,5 na USP [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]] e no Nelson [[Nelson, 22ª ed., cap. 629, p. 3526]], 6,0 na Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 485]] e 6,5 no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. Com 5,1, todos permitem.\n3. **É a segunda hora?** Sim, junto com a insulina.\n\n### Quanto colocar\n\nO Tratado usa 20 a 40 mEq em cada litro de soro, sem passar de 0,5 mEq/kg/h [[cap. 7, p. 219]]. A Soperj ajusta pelo exame: 20 mEq/L acima de 4,5 e 40 mEq/L abaixo disso [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 485]]. Para este menino, 20 mEq/L seria um bom começo.\n\nDepois, controle a cada 2 horas [[cap. 47, p. 482]]. O eletrocardiograma ajuda enquanto o resultado não chega.\n\n### Se um dado mudasse\n\n- Sem urina desde a chegada: soro sem potássio, até o rim responder.\n- Potássio de 7,0 com onda T pontiaguda: nada de repor, e tratar a hipercalemia.\n- Potássio de 2,9: repor antes da insulina, que deve esperar [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].\n\n> **Na prova:** potássio normal na cetoacidose é potássio baixo disfarçado.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, questão 58, trouxe uma criança que chegou à sexta hora com potássio de 3,5, já no limite. O de 2002, questão 57, pôs a reposição nas alternativas. Aqui se volta ao começo da história, quando o exame ainda é tranquilizador e a decisão depende de entender para onde o potássio vai.",
+  "correta": "**C: Repor já no soro, porque o corpo está depletado.** O menino urina, o nível está abaixo de todos os limites usados pelos livros e a insulina vai começar. São as condições do Tratado para repor a partir da segunda hora [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. A justificativa também está certa: a diurese osmótica e a aldosterona gastaram o potássio, enquanto a acidose mantinha o exame alto. Com insulina e correção do pH, ele volta para a célula, e o nível no sangue despenca [[Nelson, 22ª ed., cap. 629, p. 3526]].",
+  "incorretas": {
+   "A": "**Não repor, porque o nível está normal.** Trata o exame e esquece a criança. O valor de 5,1 depende da acidose, que está prestes a ser corrigida. Sem reposição, ele cairia nas horas seguintes, e a hipocalemia é a complicação mais grave ligada ao tratamento [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. A frase só faria sentido se o nível estivesse acima do limite ou se não houvesse urina. Nesses dois casos se adia, e mesmo assim por pouco tempo [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].",
+   "B": "**Esperar o exame cair abaixo de 3,5.** Parece prudência e é atraso. Quando o controle mostrar 3,4, a insulina já estará correndo, a queda continuará e a velocidade segura de reposição talvez não alcance o prejuízo. O corte de 3,5 tem outra função: separa quem deve receber potássio antes de ligar a insulina [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]]. Para os demais, a reposição começa na segunda hora, com o nível ainda normal [[cap. 52, p. 904]].",
+   "D": "**Dar diurético para eliminar o excesso.** Confunde lugar com quantidade. Não há potássio demais no corpo. Há potássio fora do lugar. Um diurético aumentaria a perda pela urina e agravaria a desidratação que se acabou de tratar. A saída do íon da célula é efeito da acidose e da falta de insulina [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 482]] e se resolve quando as duas são corrigidas. Valor perigoso, com alteração no eletrocardiograma, tem outro tratamento, e este exame é normal."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "219 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3526"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "904 e 906"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "482 e 485"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "pH de 7,02 assusta. O frasco de bicarbonato está na bancada, e parece simples: falta base, repõe-se base. Por que quase todos os livros mandam deixar o frasco onde está?\n\n### De onde vem a base que vai corrigir o sangue\n\nA acidose desta menina tem uma fonte: o fígado, que transforma gordura em cetonas por falta de insulina. Enquanto a fonte estiver aberta, o bicarbonato dado será consumido.\n\nA insulina fecha a fonte. O soro devolve a perfusão e reduz o ácido lático. E as próprias cetonas ajudam: ao serem queimadas, ==elas regeneram bicarbonato dentro do corpo== [[Nelson, 22ª ed., cap. 629, p. 3527]]. O tratamento correto já traz a base junto.\n\n### O preço do atalho\n\nO Tratado cita três problemas da reposição: ela facilita o **edema cerebral**, pode elevar demais o sódio e baixa o potássio [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. A USP acrescenta a **acidose paradoxal** do sistema nervoso, isto é, o sangue fica menos ácido e o líquor, mais [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 908]].\n\nDo outro lado da balança, há pouco. A Soperj resume que os estudos não mostram benefício clínico [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 485]].\n\n### Onde os livros traçam a linha\n\n| Fonte | Quando considerar |\n|---|---|\n| Tratado, 2025 | só na reanimação, para preservar a ação da adrenalina [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]] |\n| USP, 2023 | pH abaixo de 6,9 mesmo após a primeira hora de expansão [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 908]] |\n| Soperj, 2023 | pH abaixo de 6,9 após a expansão, com contração cardíaca comprometida, ou hipercalemia com risco de morte [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 485]] |\n| Nelson, 2025 | situação rara, com acidose grave que não responde ao tratamento [[Nelson, 22ª ed., cap. 629, p. 3527]] |\n\n==Nenhuma dessas linhas foi cruzada aqui.== O pH está acima de 6,9, está subindo, e a circulação vai bem.\n\n### A respiração é aliada\n\nProfunda, rápida e sem esforço: é a respiração de **KUSSMAUL**. Ao soprar gás carbônico, o corpo compensa parte da acidose [[cap. 629, p. 3523]]. Ela cessa sozinha quando as cetonas diminuem [[cap. 629, p. 3527]]. Não peça para a criança respirar devagar nem a sede por isso.\n\n### O que acompanhar\n\nA gasometria se repete a cada 2 horas [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 482]]. Espere uma subida gradual. Se o pH travar, procure o motivo antes de pensar em base: insulina que não está chegando, pouco volume, infecção ou, raramente, acidose lática [[Nelson, 22ª ed., cap. 629, p. 3527]].\n\n> **Na prova:** acidose da cetoacidose se corrige com soro e insulina. Bicarbonato é a isca de quase toda alternativa.\n\n### Por que esta questão foi criada\n\nEm 1999, na questão 38, o TEP ofereceu o bicarbonato antes da insulina com um pH de 7,24, fácil de recusar. Em 2002, na 57, o pH era de 7,1. Aqui ele começa em 6,98, abaixo de 7. O candidato precisa conhecer o limite, e não apenas a frase \"bicarbonato não\".",
+  "correta": "**D: Seguir com soro e insulina e repetir a gasometria.** O pH subiu com o soro, está acima de 6,9 e não há choque nem hipercalemia. Nada disso preenche as exceções dos livros [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 485]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 908]]. O que falta é insulina, que entra agora, na segunda hora, com potássio no soro. Expansão e insulina reduzem a acidose de forma progressiva [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. A gasometria de controle confirma se a subida continua.",
+  "incorretas": {
+   "A": "**Bicarbonato porque o pH está abaixo de 7,1.** Troca dois cortes. O valor de 7,1 separa a cetoacidose grave das demais [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]]. Serve para escolher o local de internação e a vigilância, e não para indicar base. O corte usado para considerar o bicarbonato é 6,9, medido depois da expansão [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 908]]. Nesta menina, ele traria risco de edema cerebral e de queda do potássio, sem ganho demonstrado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]].",
+   "B": "**Intubar pela respiração profunda.** Quem tem fadiga respira curto, com esforço, e fica sonolento. Ela responde ao chamado e respira fundo, como se espera na respiração de KUSSMAUL [[Nelson, 22ª ed., cap. 629, p. 3523]]. Sedar e intubar sem necessidade pode tirar dela essa compensação, e o pH cairia. A via aérea artificial fica para quem perde a consciência ou desenvolve edema cerebral [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 914]].",
+   "C": "**Bicarbonato antes da insulina.** Repete uma alternativa clássica e inverte a causa e o efeito. A acidose existe porque falta insulina. Adiar a insulina para dar base mantém o fígado produzindo cetonas. A única razão comum para atrasar a insulina, passada a primeira hora, é o potássio abaixo de 3,5 [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]], e o dela é de 4,2. O bicarbonato ainda baixaria esse valor [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3523 e 3527"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "219 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "906, 908 e 914"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "481, 482 e 485"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "O pH ainda não chegou a 7,3. Pela regra decorada, a cetoacidose continua. Mas a criança tem fome, conversa, e as cetonas sumiram. Quem está certo, a regra ou o menino? Uma subtração resolve.\n\n### A conta que separa as acidoses\n\nO **ânion gap** mede os ácidos que o exame de rotina não mostra, como cetonas e lactato. Calcula-se assim: sódio menos a soma de cloro e bicarbonato. O normal é 12, com 2 para mais ou para menos [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 901]].\n\nAqui: 142 menos 132 dá **10**. Normal.\n\nNa cetoacidose em atividade, o esperado fica entre 20 e 30 [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 482]]. Portanto, ==não há cetona suficiente para explicar esta acidose==. O beta-hidroxibutirato de 0,6 confirma: a USP considera resolvida a cetonemia abaixo de 1 mmol/L [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]].\n\n### De onde veio o cloro\n\nDuas fontes se somam [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]]:\n\n1. **O soro.** O fisiológico a 0,9% leva a mesma quantidade de sódio e de cloro, e o plasma tem bem menos cloro que sódio. Muito soro, cloro sobrando.\n2. **A urina.** As cetonas seriam transformadas em bicarbonato se ficassem no corpo. Boa parte foi eliminada pelo rim, e essa base se perdeu.\n\nO resultado é a **acidose hiperclorêmica**: bicarbonato baixo, cloro alto, ânion gap normal.\n\n### Por que isso importa no plantão\n\nO pH e o bicarbonato sozinhos não distinguem as duas acidoses. Se o médico olha só para eles, mantém a insulina venosa por horas e corre atrás da hipoglicemia. Pior, pode aumentar a dose.\n\nA conduta é outra. A criança acordada, sem vômitos e com cetose resolvida pode comer, e a USP libera a dieta mesmo com acidose leve [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]]. O rim elimina o cloro aos poucos.\n\n### Compare com o caso oposto\n\n| Dado na décima hora | Este menino | Cetoacidose que não cede |\n|---|---|---|\n| Ânion gap | 10 | acima de 14 |\n| Cloro | alto | normal ou pouco alto |\n| Cetonas no sangue | quase zero | altas |\n| O que fazer | deixar o rim trabalhar | rever insulina, volume e infecção |\n\nNa segunda coluna, confira primeiro a bomba e o acesso venoso. Insulina ou soro insuficientes e infecção são os motivos lembrados pelo Nelson [[Nelson, 22ª ed., cap. 629, p. 3527]].\n\n> **Na prova:** acidose que ficou pede ânion gap. Alto, procure cetona ou lactato. Normal, procure cloro.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, na questão 58, deu o ânion gap pronto, de 9, e perguntou a causa da acidose que persistia: excesso de cloro. Desta vez a conta fica com o candidato, e o caso acrescenta a cetonemia, exame que hoje ajuda a decidir.",
+  "correta": "**B: Há excesso de cloro; as cetonas já foram controladas.** O ânion gap é de 10, dentro do normal, e o cloro está em 118. É o desenho da acidose hiperclorêmica, que o Tratado explica pela perda de cetonas na urina e pela oferta de soro rico em cloro [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]]. A cetonemia de 0,6 mostra que a insulina cumpriu a tarefa [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]]. A criança está acordada e com fome. O passo seguinte é preparar a transição para a insulina na pele, sem perseguir o pH.",
+  "incorretas": {
+   "A": "**Cetoacidose que persiste.** Seria a leitura de quem olha apenas para o pH de 7,28. Se ainda houvesse cetonas em excesso, o ânion gap estaria acima de 14, e o beta-hidroxibutirato continuaria perto dos 7 iniciais. Aumentar a insulina com glicemia de 190 só aumentaria o risco de hipoglicemia e de queda do potássio. A opção estaria certa com ânion gap de 24 e cetonas altas, depois de conferir se a insulina está mesmo chegando à veia [[Nelson, 22ª ed., cap. 629, p. 3527]].",
+   "C": "**Ácido lático por má perfusão.** O lactato é um ânion que não aparece na conta, e por isso eleva o ânion gap. Com o valor em 10, não há espaço para ele. A clínica diz o mesmo: boa perfusão, criança acordada, com fome. Na cetoacidose, a suspeita de acidose lática cresce quando o ânion gap passa de 35 [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 482]]. Expandir de novo com soro fisiológico traria mais cloro e pioraria justamente o que restou.",
+   "D": "**Rim que perde bicarbonato.** A acidose tubular renal também cursa com ânion gap normal e entra no diagnóstico diferencial da cetoacidose [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]. É a alternativa mais bem escolhida das erradas. Aqui existe uma causa evidente, com começo e meio: horas de soro com cloro e cetonas perdidas na urina. Repor base não é necessário, já que o próprio rim corrige o distúrbio. A hipótese renal ganharia força se a acidose permanecesse dias depois, sem soro na veia."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "901 e 904"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "482"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "217 e 220 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3527"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Leia os sinais vitais outra vez. O pulso caiu à metade. A pressão subiu. A criança, que melhorava, está com sono. Se fosse choque, o pulso estaria rápido. Se fosse hipoglicemia, a glicemia não seria 215. O que faz o coração desacelerar enquanto a pressão sobe?\n\n### O crânio está apertado\n\nDor de cabeça, vômitos, pulso lento e pressão alta durante o tratamento da cetoacidose formam o alerta para **edema cerebral** [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]]. O cérebro inchado não tem para onde crescer.\n\nUma das explicações começa antes da chegada. Com o sangue muito concentrado, o cérebro fabrica pequenas moléculas, os **osmóis idiogênicos**, para segurar sua água [[cap. 7, p. 216]]. O tratamento dilui o sangue mais depressa do que o cérebro elimina essas moléculas, e a água entra. O Tratado avisa que essa teoria não explica todos os casos [[cap. 7, p. 219 e 220]]. O edema pode até já existir na admissão.\n\n### Raro, mas decisivo\n\nAcontece em 0,5 a 1% das cetoacidoses da infância. Dois terços dos casos surgem nas primeiras 6 a 7 horas. A mortalidade fica entre 20 e 25%, e parte dos sobreviventes tem sequela [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]]. A quinta hora deste menino é o horário típico.\n\n### Tratar primeiro, fotografar depois\n\n==O tratamento começa na suspeita== [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 488]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 914]]. A tomografia vem depois das primeiras medidas e serve para afastar outras causas, como hemorragia e isquemia [[cap. 52, p. 914]]. O Nelson lembra que a imagem muitas vezes não ajuda no diagnóstico [[Nelson, 22ª ed., cap. 629, p. 3527]].\n\n1. Cabeceira a 30 graus, oxigênio e jejum.\n2. Menos soro: a USP reduz a velocidade em um terço [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 914]].\n3. Agente osmótico na veia.\n4. Terapia intensiva e via aérea, se a consciência piorar.\n\n### A dose e a diferença entre os livros\n\n| Agente | USP e Soperj, 2023 | Tratado, 2025 |\n|---|---|---|\n| Manitol | 0,5 a 1 g/kg em 10 a 15 minutos | 0,2 a 1 g/kg em 30 minutos |\n| Salina a 3% | 2,5 a 5 mL/kg em 10 a 15 minutos | 5 a 10 mL/kg em 30 minutos |\n\nFontes: [[cap. 52, p. 914]]; [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 488]]; [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]].\n\nPara 20 kg, 0,5 a 1 g/kg dá de **10 a 20 g** de manitol. Essa faixa cabe nos três livros. Se não houver resposta em 15 a 30 minutos, a salina a 3% é a alternativa [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 914]].\n\n> **Na prova:** cetoacidose em tratamento, dor de cabeça e pulso lento: manitol ou salina a 3%, sem esperar a tomografia.\n\n### Por que esta questão foi criada\n\nO TEP de 2018, questão 30, perguntou em teoria o que se pode afirmar sobre o edema cerebral, e a resposta foi a indicação do manitol. Aqui ninguém diz o nome da complicação. O candidato a reconhece pelos sinais vitais, calcula a dose e decide o que vem antes da imagem.",
+  "correta": "**A: Dar 10 g de manitol na veia, reduzir o soro e elevar a cabeceira.** Dez gramas em 20 kg são 0,5 g/kg, dose aceita nos três livros [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 914]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 488]]. Menos soro e cabeceira elevada completam as medidas iniciais. A conduta se apoia na clínica: dor de cabeça, vômitos, sonolência, queda do pulso e alta da pressão em plena quinta hora. A insulina não precisa ser abandonada, e a glicemia segue vigiada.",
+  "incorretas": {
+   "B": "**Tomografia primeiro.** O raciocínio é o de quem quer certeza antes de dar um remédio forte. O Tratado até recomenda confirmar por imagem sempre que possível [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]]. A palavra que decide é \"antes\". O transporte e o exame tomam o tempo em que o cérebro pode herniar. A USP coloca a tomografia depois das medidas iniciais [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 914]], e a Soperj trata pela suspeita [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 488]]. O exame continua no plano, mas não manda no manitol.",
+   "C": "**Dexametasona e furosemida.** São as mesmas iscas da questão de 2018. A dexametasona tem lugar em outros tipos de edema cerebral, e a furosemida lembra \"tirar água\". O Tratado afirma que nenhuma das duas tem eficácia comprovada nesta situação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]]. O corticoide ainda atrapalharia o controle da glicemia. A opção também erra ao manter o soro na mesma velocidade, quando a orientação é reduzi-la [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 914]].",
+   "D": "**Expandir com 20 mL/kg.** Sonolência na cetoacidose pode ser má perfusão, e no choque esta seria a dose. Só que o choque traz pulso rápido e fino, extremidades frias e, no fim, pressão baixa. Aqui o pulso é lento e a pressão, alta. Mais volume agora iria contra a orientação de restringir líquidos [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 488]] e poderia aumentar o edema. Antes de abrir o soro em uma criança que piora no tratamento, olhe a frequência cardíaca."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "216, 219 e 220 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "913 e 914"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "488"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3527"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Só há uma vaga no leito ao lado do posto de enfermagem. Os quatro têm a mesma doença e todos conversam. Para quem você daria a vaga?\n\nA resposta não está na glicemia. Está em quanto tempo e com que profundidade o corpo adoeceu.\n\n### O que a chegada já revela\n\nA lista da Soperj e a da USP coincidem em quase tudo [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 487]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]]:\n\n- criança pequena;\n- diabetes descoberto naquele episódio;\n- sintomas há muito tempo;\n- acidose grave;\n- gás carbônico muito baixo;\n- ureia alta.\n\n### O fio que liga os seis itens\n\nA criança pequena depende de alguém para perceber a sede. O diabetes que ninguém conhecia ficou semanas sem tratamento. Nesse tempo, a desidratação avançou, e a ureia subiu porque o rim recebeu pouco sangue.\n\nO gás carbônico baixo merece atenção. Ele mostra quanto a criança está respirando para compensar a acidose. Quanto mais baixo, mais grave o distúrbio que tenta corrigir. A USP também inclui a pouca circulação no cérebro entre as causas possíveis do edema [[cap. 52, p. 913]].\n\nO Tratado traduz isso em conduta: ==quem chega mais descompensado provavelmente adoeceu ao longo de dias e deve ser corrigido mais devagar== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]].\n\n### O que o médico pode acrescentar\n\nAlguns fatores nascem do tratamento [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 487 e 488]]:\n\n- bicarbonato;\n- queda brusca da concentração do sangue;\n- volume alto nas primeiras 4 horas;\n- insulina na primeira hora, antes da expansão.\n\nOs primeiros não dependem de nós. Estes, sim.\n\n### O estudo que esfriou a discussão\n\nDurante anos, a culpa foi do soro rápido. O **PECARN** sorteou crianças para receber líquido mais depressa ou mais devagar, com soro a 0,45% ou a 0,9%. Não houve diferença na evolução neurológica [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]]. O Nelson considera possível que a lesão comece antes do tratamento [[Nelson, 22ª ed., cap. 629, p. 3524]]. Isso não libera exageros. Reforça a ideia de vigiar desde a porta quem já chega em risco.\n\n### Vigiar como\n\nExame neurológico de hora em hora, junto com sinais vitais [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 482]]. Pergunte por dor de cabeça e confira se o sono é igual ao da hora anterior.\n\n> **Na prova:** pequeno, primeira vez, há semanas, muito ácido, ureia alta. Glicemia alta sozinha não entra na lista.\n\n### Por que esta questão foi criada\n\nA questão 30 de 2018 do TEP tratou o edema cerebral pela frequência e pelo remédio. Faltava perguntar quem está em risco. Comparar quatro pacientes obriga a separar o dado que assusta do dado que pesa.",
+  "correta": "**C: 3 anos, diabetes descoberto hoje, com sintomas há três semanas; pH 6,98, pCO2 11 mmHg, ureia 78 mg/dL, glicemia 460 mg/dL.** Tem 3 anos, é a primeira descompensação, os sintomas duram três semanas, o pH está abaixo de 7, o gás carbônico é de 11 e a ureia está alta. São os seis fatores das listas em uma só criança [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 487]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]]. A cetoacidose é grave pelo pH abaixo de 7,1 [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]]. Merece leito com monitor, avaliação neurológica de hora em hora e manitol calculado e à mão.",
+  "incorretas": {
+   "A": "**Adolescente que esqueceu a insulina.** É o oposto do perfil de risco: mais velho, doença conhecida e falha recente, de um dia. A acidose é leve pelo corte brasileiro [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]], e a ureia está normal. O esquecimento da insulina é causa comum de cetoacidose em quem já tem diagnóstico [[cap. 47, p. 480]] e pede conversa sobre rotina e apoio. Não acrescenta, sozinho, risco para o cérebro. O tratamento e a vigilância são os habituais.",
+   "B": "**Adolescente com glicemia de 710.** É a isca do maior número. A glicemia alta impressiona, mas não mede a gravidade da cetoacidose, que se classifica pelo pH e pelo bicarbonato [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 897]]. Também não aparece nas listas de fatores de risco da chegada [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 487]]. O que se teme é a queda rápida dela durante o tratamento [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]]. Com um dia de sintomas, pH de 7,25 e ureia normal, este paciente tem risco menor.",
+   "D": "**Dor abdominal e leucócitos altos.** Os dois achados desviam o olhar para uma cirurgia ou infecção. Na cetoacidose, a dor pode ser intensa e costuma sumir com o tratamento [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]. Leucócitos de até 20.000 são frequentes sem infecção bacteriana [[cap. 7, p. 218]]. Nenhum dos dois está entre os fatores de risco para edema cerebral. A idade, a doença já conhecida e a acidose menos intensa colocam este paciente atrás do de 3 anos."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "480, 481, 482, 487 e 488"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "897, 904 e 913"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "217, 218 e 220 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3524"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Glicemia para baixo, sódio para baixo. Parece que tudo está caindo junto, como deveria. Não está. Esses dois números costumam andar em direções opostas, e quando descem juntos o médico precisa olhar para o soro que está correndo.\n\n### A gangorra do sódio\n\nA glicose alta fica presa no sangue e puxa água de dentro das células. Essa água dilui o sódio. O exame mostra um número baixo, embora o que tenha mudado seja a água. É a **hiponatremia dilucional** [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 899]].\n\nQuando a insulina e o soro baixam a glicose, a água volta para as células, e o sódio reaparece. ==Durante um bom tratamento, o sódio medido sobe enquanto a glicemia cai== [[Nelson, 22ª ed., cap. 629, p. 3526]].\n\n### Faça a conta\n\nO **sódio corrigido** estima qual seria o sódio com a glicemia normal. Soma-se 1,6 ao valor medido para cada 100 mg/dL de glicemia acima de 100 [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 482]].\n\n- **Chegada:** 5,2 vezes 1,6 dá 8,3. Sódio de 132 vira cerca de **140**.\n- **Quatro horas:** 2,2 vezes 1,6 dá 3,5. Sódio de 127 vira cerca de **130 a 131**.\n\nO sódio real caiu quase 10 em quatro horas. A USP usa o fator 2 em vez de 1,6 [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 901]]. Os valores mudam um pouco, para 142 e 131, e a conclusão é a mesma.\n\n### E quanto deveria estar agora?\n\nA glicemia caiu 300 mg/dL. Com 1,6 para cada 100, o sódio medido teria de subir perto de 5. O esperado seria algo como 137. Veio 127.\n\n### Por que o cérebro se importa\n\nA concentração do sangue depende sobretudo do sódio e da glicose: duas vezes o sódio, mais a glicemia dividida por 18 [[cap. 52, p. 901]].\n\n- Antes: 264 mais 34 dá 298.\n- Agora: 254 mais 18 dá 272.\n\nUma queda de 26 em quatro horas, para um valor abaixo do normal. O cérebro, ainda cheio de partículas, atrai essa água. O Nelson liga a queda do sódio ao ==excesso de água livre e a maior risco de edema cerebral== [[Nelson, 22ª ed., cap. 629, p. 3526]].\n\n### O que fazer\n\nRever o que está entrando: composição do soro, volume e água pela boca. Ajustar o sódio da infusão para que o valor medido volte a subir [[cap. 629, p. 3525]]. Não usar solução com menos de 70 mEq/L de sódio [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 483]]. Repetir o exame neurológico e o sódio em pouco tempo.\n\nA lista de fatores de risco da Soperj imprime \"aumento no sódio sérico\" [[cap. 47, p. 487]]. O Nelson e a conta da gangorra apontam para o contrário: preocupa o sódio que não sobe.\n\n> **Na prova:** glicemia caindo com sódio caindo é sinal de alerta, mesmo com a criança bem.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, questão 58, mostrou o que acontece com o excesso de cloro do soro, e o de 2018, na 30, tratou do edema cerebral. Este caso une os dois assuntos pelo exame que permite agir antes da dor de cabeça.",
+  "correta": "**D: Evolução preocupante, pois ele deveria subir; há água livre em excesso.** Com a glicemia 300 mg/dL menor, o sódio medido deveria ter subido cerca de 5 mEq/L, e caiu 5. O valor corrigido foi de 140 para perto de 130. O Nelson lê esse padrão como possível acúmulo de água livre, com risco maior de edema cerebral [[Nelson, 22ª ed., cap. 629, p. 3526]]. A criança ainda está bem, e esse é o melhor momento para rever o soro e aumentar o sódio da infusão [[cap. 629, p. 3525]].",
+  "incorretas": {
+   "A": "**Queda esperada.** A primeira metade da frase nega a segunda. Se a glicemia menor dilui menos o sangue, o sódio tem de subir, e não cair. Quem escolhe esta opção lembrou da diluição e errou o sentido da gangorra. O sódio de 132 na chegada era mesmo esperado, por causa da glicemia de 620 [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 899]]. O de 127, com 320, já não se explica por ela. Seria uma boa resposta se o sódio tivesse passado de 127 para 132.",
+   "B": "**Gordura no plasma.** Existe um fundo de verdade. Os ácidos graxos livres sobem na cetoacidose e podem reduzir o sódio medido em alguns métodos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 216]]. O efeito é mais forte no início, quando há muita gordura circulando, e diminui com a insulina. Não justificaria uma queda nova na quarta hora. Chamar de erro sem importância um exame que anuncia risco para o cérebro é o pior desfecho desta alternativa.",
+   "C": "**Perda pela urina e restrição de líquidos.** A diurese osmótica leva sódio, é verdade, mas leva ainda mais água [[Nelson, 22ª ed., cap. 629, p. 3526]]. Por si só, ela tende a concentrar o sangue. O que dilui é a água que entrou pelo soro ou pela boca. Restringir líquidos em uma criança que ainda se recupera da desidratação, sem corrigir o tipo de soro, erra o alvo. O caminho é rever a composição e a velocidade, com mais sódio na infusão [[cap. 629, p. 3525]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "899 e 901"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3525 e 3526"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "482, 483 e 487"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "216 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Três semanas de sede, noites interrompidas, 3 kg a menos. A glicemia é de 274, mas ele tinha almoçado. Falta algum exame?\n\nNão falta. E esperar por um pode transformar um menino que conversa no consultório em um caso de terapia intensiva.\n\n### Quando um exame só basta\n\nO Tratado aceita a glicemia de **200 mg/dL ou mais, a qualquer hora do dia**, quando há sintomas claros [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1456 e 1458]]. O almoço não atrapalha. Nenhuma refeição leva uma criança saudável a 274 com três semanas de sede.\n\nA repetição em outro dia vale para o caso oposto: ==criança sem sintomas clássicos com exame alterado precisa de confirmação== [[cap. 4, p. 1456]]. Aí pode ser estresse, infecção ou remédio.\n\n### Os outros números\n\n| Exame | Diabetes |\n|---|---|\n| Glicemia de jejum | 126 mg/dL ou mais |\n| Duas horas após 75 g de glicose | 200 mg/dL ou mais |\n| Hemoglobina glicada | 6,5% ou mais |\n| Glicemia ao acaso, com sintomas | 200 mg/dL ou mais |\n\nFonte: [[cap. 4, p. 1457 e 1458]]. São os mesmos cortes do adulto.\n\n### Por que os sintomas aparecem\n\nAcima de cerca de 180 mg/dL, o rim não consegue devolver toda a glicose ao sangue. Ela sai na urina e leva água [[Nelson, 22ª ed., cap. 629, p. 3522]]. Daí a sequência: urina muito, sente sede, perde calorias, emagrece. No menor, a pista pode ser voltar a molhar a cama [[cap. 629, p. 3523]].\n\n### A gasometria veio normal. Que bom, e daí?\n\nEla responde a outra pergunta: ele já está em cetoacidose? Ainda não. Por isso não precisa de soro venoso nem de bomba de insulina, e ==pode começar direto com insulina na pele== [[cap. 629, p. 3524]].\n\nAs cetonas na urina avisam que o corpo começou a queimar gordura. A deterioração pode ser rápida a partir daqui [[cap. 629, p. 3523]].\n\n### O que cabe na consulta de hoje\n\n1. Insulina na pele. Doses médias de início de 0,5 a 1 U/kg por dia, no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]].\n2. Ensinar a família a medir, aplicar e reconhecer a hipoglicemia.\n3. Colher hemoglobina glicada como ponto de partida [[Nelson, 22ª ed., cap. 629, p. 3523]].\n4. Encaminhar para a equipe de diabetes, com contato em um dia ou dois.\n\nMuitos serviços internam para os primeiros ensinamentos. O que não se faz é mandar embora sem insulina.\n\n> **Na prova:** sede, urina e emagrecimento com glicemia ao acaso de 200 ou mais: acabou a investigação, começou o tratamento.\n\n### Por que esta questão foi criada\n\nO TEP de 2018, questão 30, abriu com um escolar que tinha muita sede e já chegou em cetoacidose. O de 1999, na 38, também partiu do quadro instalado. Aqui o relógio volta alguns dias, para o momento em que o diagnóstico rápido evita tudo aquilo.",
+  "correta": "**A: Confirmar o diagnóstico de diabetes e iniciar a insulina hoje.** Sintomas inequívocos e glicemia ao acaso acima de 200 mg/dL confirmam diabetes sem outro exame [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1458]]. A idade, o emagrecimento e as cetonas apontam para falta de insulina. Sem acidose e sem vômitos, o tratamento começa na pele, sem protocolo de cetoacidose [[Nelson, 22ª ed., cap. 629, p. 3524]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 480]]. Atrasar o diagnóstico é justamente o que leva a situações agudas graves [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1456]].",
+  "incorretas": {
+   "B": "**Teste de tolerância à glicose.** O exame serve para a dúvida: glicemia de jejum limítrofe, adolescente com obesidade, poucos sintomas. O Tratado de 2017 diz que, no tipo 1, ele é exceção, porque os sintomas já aparecem com glicemias altas [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 654]]. Dar 75 g de glicose a quem está com 274 não acrescenta informação. A semana de espera, sim, acrescenta risco: há cetonas na urina, e a falta de insulina avança.",
+   "C": "**Repetir em jejum outro dia.** É a regra certa na criança errada. Ela vale quando não há sintomas clássicos, para afastar uma alta passageira por infecção, trauma ou remédio [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1456]]. Este menino tem os três sintomas principais. Quem marca esta opção costuma desconfiar da glicemia colhida depois do almoço. O critério ao acaso existe para isso: não depende da última refeição [[cap. 4, p. 1458]].",
+   "D": "**Autoanticorpos antes de tratar.** Eles ajudam a dizer qual é o tipo de diabetes, sobretudo quando há dúvida entre os tipos 1 e 2 [[Nelson, 22ª ed., cap. 629, p. 3523]]. Não fazem parte do critério de diagnóstico e podem demorar. Além disso, o resultado negativo não dispensaria a insulina: no tipo 1B, não há evidência de autoimunidade, e a célula beta está destruída do mesmo modo [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1457]]. O exame pode ser colhido hoje, desde que a insulina também comece hoje."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1456, 1457, 1458 e 1461 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3522, 3523 e 3524"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "480"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11 (Endocrinologia), cap. 4 (Diabete melito)",
+    "pagina": "654"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Um bebê seco deveria urinar pouco. Este molha a fralda sem parar. Quando dois sinais se contradizem, um deles está contando o diagnóstico.\n\n### A fralda pesada é a pista\n\nQuando falta água, o rim saudável economiza: pouca urina, escura. Se a urina segue abundante e clara, algo está arrastando a água. A glicose faz isso.\n\nO Tratado de 2017 descreve quase esta criança: ==lactente desidratado, com urina abundante e clara, sem perda de líquido que explique, deve ser investigado para diabetes== [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 654]]. A Soperj confirma que, na cetoacidose, a urina costuma se manter mesmo com desidratação e só diminui quando a circulação do rim cai muito [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 480]].\n\n### Por que o diagnóstico escapa nessa idade\n\nO escolar pede água e levanta à noite. O bebê usa fralda, chora, mama mais, e ninguém chama isso de sede. Quando a respiração acelera, a primeira ideia é pulmão [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 654]].\n\nRepare na respiração: rápida, sem tosse, com ausculta limpa e sem esforço. O problema não está no pulmão. ==O corpo está soprando gás carbônico para compensar um sangue ácido== [[Nelson, 22ª ed., cap. 629, p. 3523]].\n\n### O custo do atraso\n\nA cetoacidose na abertura do diabetes é mais comum nos pequenos, sobretudo abaixo de 2 anos [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 480]]. A doença também anda mais depressa neles [[Nelson, 22ª ed., cap. 629, p. 3523]]. Um dia tratado como \"virose\" pode terminar em choque.\n\nA Soperj lista os disfarces: pneumonia, gastroenterite, abdome agudo, sepse e intoxicação. E reconhece que a diferença é difícil justamente nas crianças menores [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]].\n\n### O exame de um minuto\n\nGlicemia capilar e cetonas, à beira do leito. Se a glicemia passar de 200 com cetonas, vêm gasometria e eletrólitos [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 654]]. Se vier normal, volta-se à lista, com pouco tempo perdido.\n\n### Troque uma peça\n\n- Fraldas secas e muitas evacuações: gastroenterite sobe para o primeiro lugar.\n- Tosse, coriza e chiado: volta a hipótese respiratória.\n- Mesmo quadro, com 3 meses de idade: ainda se trata como diabetes, mas o início antes dos 6 meses pede teste genético, porque metade desses casos vem de defeitos que podem responder a comprimido [[Nelson, 22ª ed., cap. 629, p. 3543]].\n\n> **Na prova:** bebê seco que urina muito é glicemia até prova em contrário.\n\n### Por que esta questão foi criada\n\nO TEP de 2018, questão 30, deu os sintomas clássicos em um escolar e entregou o diagnóstico pronto. No lactente, ninguém conta que há sede. O caso treina o reconhecimento quando a história não ajuda.",
+  "correta": "**B: Glicemia capilar e pesquisa de cetonas.** A combinação de desidratação, urina abundante e respiração rápida com pulmão limpo aponta para diabetes em cetoacidose [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 654]]. A glicemia capilar e as cetonas dão a resposta em minutos e mudam toda a conduta. Se confirmadas, seguem gasometria, sódio e potássio, e começa a expansão com soro fisiológico. O exame é barato, disponível e cabe em qualquer criança desidratada cuja história não fecha.",
+  "incorretas": {
+   "A": "**Radiografia de tórax.** A frequência respiratória alta puxa para o pulmão, e a Soperj inclui a pneumonia entre os diagnósticos confundidos com cetoacidose [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]]. Faltam os sinais que sustentariam a ideia: não há tosse, febre, esforço nem alteração na ausculta. A radiografia normal ainda poderia tranquilizar por engano. Ela entra depois, se a glicemia for normal ou se houver suspeita de infecção como gatilho da descompensação.",
+   "C": "**Pesquisa de vírus respiratórios.** Bronquiolite é comum aos 10 meses, e o nome vem fácil quando o bebê respira rápido. Mas ela começa com coriza e tosse e deixa sons na ausculta. Além disso, bebê com bronquiolite que mama pouco molha menos a fralda. O teste viral não muda a conduta imediata e pode atrapalhar: um resultado positivo por acaso encerraria a busca antes da glicemia.",
+   "D": "**Urocultura por sonda.** Vômitos em lactente lembram infecção urinária, e urina em grande volume parece reforçar a ideia. Só que a infecção não provoca urina abundante em uma criança desidratada, e esta não tem febre. Colher urina pode até ajudar, desde que alguém olhe a glicose e as cetonas na fita. A cultura leva dias. Se depois se confirmar a cetoacidose, a pesquisa de infecção entra como busca do fator desencadeante [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 482]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11 (Endocrinologia), cap. 4 (Diabete melito)",
+    "pagina": "654"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "480, 481 e 482"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3523 e 3543"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "Coloque os quatro em ordem de glicemia. Agora em ordem de pH. As listas saem invertidas. Qual das duas decide a vaga?\n\n### A gravidade mora no ácido\n\nA classificação da cetoacidose usa **pH e bicarbonato**. A glicemia não aparece [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 897]].\n\n| Grau | pH | Bicarbonato |\n|---|---|---|\n| Leve | abaixo de 7,3 | abaixo de 15 mEq/L |\n| Moderada | abaixo de 7,2 | abaixo de 10 mEq/L |\n| Grave | abaixo de 7,1 | abaixo de 5 mEq/L |\n\nFontes: [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]]; [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 897]].\n\nFica fácil guardar: o pH desce de 0,1 em 0,1, e o bicarbonato, de 5 em 5.\n\n### Por que a glicemia engana\n\nEla serve para reconhecer a doença, com valor acima de 200 mg/dL [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]. Depois disso, depende de coisas que nada têm a ver com a acidose: quanto a criança comeu, quanto refrigerante tomou, quanto o rim ainda filtra.\n\nO ácido vem de outro caminho. Ele depende da falta de insulina na gordura e da produção de cetonas no fígado. ==Uma criança com 290 pode estar muito mais doente do que outra com 690.== Existe até cetoacidose com glicemia abaixo de 200, em jejum prolongado ou com insulina usada pela metade [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 898]].\n\n### O que a acidose faz com o corpo\n\nAbaixo de 7,2, ela pode reduzir a força do coração, a pressão e o fluxo para fígado e rim, e facilita arritmias [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. A acidose grave na chegada também é fator de risco para edema cerebral [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 487]]. A vaga perto do monitor tem motivo.\n\n### Atenção ao livro americano\n\nO Nelson divide de outro jeito: moderada com pH entre 7,15 e 7,25, e grave abaixo de 7,15 ou com bicarbonato abaixo de 10 [[Nelson, 22ª ed., cap. 629, p. 3524]]. Pacientes perto dos limites podem mudar de grupo conforme a fonte. O de pH de 7,18 é moderado nas duas. O de 7,04 é grave nas duas. A banca costuma escolher valores que não deixam dúvida.\n\n### Do grau para a conduta\n\n- **Grave, ou com risco de complicação:** considerar terapia intensiva [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 899]] e insulina venosa contínua [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]].\n- **Leve ou moderada, sem complicação e com boa perfusão:** a Soperj aceita insulina na pele, fora da terapia intensiva [[cap. 47, p. 485 e 486]].\n\n> **Na prova:** para graduar a cetoacidose, tampe a glicemia com o dedo e leia o pH e o bicarbonato.\n\n### Por que esta questão foi criada\n\nO TEP de 1999, questão 38, trouxe glicemia de 405, pH de 7,24 e bicarbonato de 14, e discutiu a conduta sem perguntar o grau. Aqueles números seriam de um quadro leve pela tabela brasileira. Aqui o candidato compara pacientes e descobre qual exame manda.",
+  "correta": "**D: 6 anos: glicemia 290 mg/dL, pH 7,04, bicarbonato 4 mEq/L.** O pH está abaixo de 7,1 e o bicarbonato, abaixo de 5 mEq/L: cetoacidose grave pela Soperj, pela USP e também pelo corte do Nelson [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 897]] [[Nelson, 22ª ed., cap. 629, p. 3524]]. É a menor glicemia dos quatro, e isso não atenua nada. Some-se a idade mais baixa, que pede vigilância maior do cérebro [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 487]]. Deve receber insulina venosa contínua, monitor e exame neurológico de hora em hora.",
+  "incorretas": {
+   "A": "**Glicemia de 690 com pH de 7,28.** É a escolha de quem lê a primeira coluna e para. O número impressiona, mas a acidose mal cruzou o limite do diagnóstico. Pelo pH e pelo bicarbonato, a cetoacidose é leve [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]]. Uma glicemia tão alta merece outra conta, a da osmolalidade, para não deixar passar um estado hiperosmolar. Esse diagnóstico costuma exigir glicemia acima de 600, pH acima de 7,3 e quase nenhuma cetona [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 896]], o que não é o caso.",
+   "B": "**Glicemia de 540 com pH de 7,26.** Tudo fica no meio, e por isso a opção parece segura. O pH acima de 7,2 e o bicarbonato acima de 10 mantêm o quadro no grau leve [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 897]]. Com boa perfusão e sem vômitos, pode até ser tratado fora da terapia intensiva, em serviço que tenha protocolo e enfermagem para glicemias de hora em hora [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 485]]. Seria o mais grave apenas se os outros três não estivessem na lista.",
+   "C": "**pH de 7,18 com bicarbonato de 11.** Este é o concorrente sério. O pH abaixo de 7,2 basta para a cetoacidose moderada [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 897]], e o Nelson concorda [[Nelson, 22ª ed., cap. 629, p. 3524]]. Precisa de observação próxima e pode piorar nas primeiras horas. Perde a vaga porque há alguém um degrau abaixo, com pH de 7,04. Se o quarto paciente não existisse, seria dele o leito."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "896, 897, 898 e 899"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "481, 485, 486 e 487"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "217 e 219 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3524"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Glicemia de 980 e quase nenhuma cetona. Se falta tanta insulina a ponto de a glicose chegar a isso, por que o sangue não está ácido?\n\n### Um resto de insulina faz diferença\n\nFrear a queima de gordura exige pouca insulina. Pôr a glicose para dentro do músculo exige mais. Este adolescente tem a primeira quantidade e não tem a segunda. ==O pouco que resta evita as cetonas, mas não segura a glicemia== [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 893]].\n\nSem cetonas, faltam os vômitos e a respiração funda que levariam a família ao hospital cedo. A glicose sobe por dias, a urina leva água, e o refrigerante alimenta o processo [[Nelson, 22ª ed., cap. 629, p. 3527]]. Quando ele chega, o sangue está concentrado demais.\n\nO nome é **estado hiperglicêmico hiperosmolar**. Predomina no tipo 2 [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 891]].\n\n### Como separar da cetoacidose\n\n| | Cetoacidose | Estado hiperosmolar |\n|---|---|---|\n| Glicemia | acima de 200 | acima de 600 |\n| pH arterial | abaixo de 7,3 | acima de 7,3 |\n| Bicarbonato | abaixo de 15 | acima de 15 |\n| Cetonas | moderadas ou altas | ausentes ou baixas |\n| Osmolalidade | variável | acima de 320 |\n\nFonte: [[cap. 52, p. 896 e 897]]. Há quadros mistos, com um pouco de cada [[cap. 52, p. 892]].\n\n### A conta que confirma\n\nOsmolalidade efetiva: duas vezes o sódio, mais a glicemia dividida por 18 [[cap. 52, p. 901]]. São 284 mais 54, ou **338**. O normal vai de 275 a 295.\n\n### Por que a insulina espera mais aqui\n\nNa cetoacidose, a insulina entra na segunda hora para apagar as cetonas. Neste caso não há esse incêndio.\n\nHá outro perigo. A glicose presa no sangue está ajudando a manter líquido dentro do vaso. Se ela cair depressa sem reposição suficiente, a circulação pode desabar, e o sangue concentrado pode formar trombos [[cap. 52, p. 912]].\n\nEntão, a ordem é:\n\n1. Soro isotônico, 20 mL/kg ou mais, repetido até a perfusão voltar [[cap. 52, p. 910]].\n2. Deixar o soro baixar a glicemia. Espera-se queda de 75 a 100 mg/dL por hora só com ele [[cap. 52, p. 911]].\n3. ==Ligar a insulina quando a queda ficar em 50 mg/dL por hora ou menos==, com 0,025 a 0,05 U/kg/h, sem ataque [[cap. 52, p. 912]].\n4. Repor potássio, que costuma faltar ainda mais do que na cetoacidose [[cap. 52, p. 911]].\n\nCetose ou acidose mais intensa antecipam a insulina [[cap. 52, p. 912]].\n\n> **Na prova:** glicemia acima de 600, pH quase normal e cetonas em traços: muito soro primeiro, pouca insulina depois.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, questão 58, partiu de uma desidratação hiperosmolar com glicemia de 620 e perguntou sobre a acidose que veio depois. O quadro hiperosmolar em si ficou sem pergunta. Hoje, com mais adolescentes com diabetes tipo 2, vale saber reconhecê-lo e tratá-lo.",
+  "correta": "**C: Estado hiperosmolar; soro isotônico e pouca insulina, mais tarde.** Glicemia acima de 600, pH acima de 7,3, bicarbonato acima de 15, cetonas mínimas e osmolalidade calculada de 338 preenchem os critérios [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 896 e 897]]. O tratamento começa com soro isotônico em volume generoso [[cap. 52, p. 910]]. A insulina fica para quando a glicemia parar de cair bem só com a hidratação, em dose menor que a da cetoacidose [[cap. 52, p. 912]]. O Nelson segue a mesma ordem [[Nelson, 22ª ed., cap. 629, p. 3528]]. A sonolência pede monitor e terapia intensiva.",
+  "incorretas": {
+   "A": "**Cetoacidose grave.** O tratamento descrito é bom, mas para outra doença. Faltam aqui os dois elementos do nome: cetonas em quantidade e acidose. Com pH de 7,34 e bicarbonato de 20, nem o grau leve seria preenchido [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 897]]. A dose de 0,1 U/kg/h na segunda hora poderia derrubar depressa a glicemia e a osmolalidade em um paciente ainda seco, com risco de colapso e trombose [[cap. 52, p. 912]]. Glicemia muito alta não torna uma cetoacidose grave; o pH é que torna.",
+   "B": "**Soro diluído e insulina imediata.** O diagnóstico está certo, e o plano corre na direção perigosa. Soro a 0,45% expande mal o vaso e baixa depressa a concentração do sangue. A USP pede expansão com fluido isotônico [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 910]] e alerta contra soluções hipotônicas e doses altas de insulina no começo [[cap. 52, p. 909]]. A queda da osmolalidade não deve passar de 3 mOsm/kg por hora [[cap. 52, p. 910]]. Mais tarde, com a circulação refeita, o sódio do soro pode ser ajustado.",
+   "D": "**Tipo 2 sem complicação.** Obesidade e acantose apontam mesmo para o tipo 2, e a metformina é o remédio de quem está estável [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1466]]. Este adolescente está sonolento, muito desidratado e com osmolalidade de 338. Tratar em casa seria perder a janela, pois a mortalidade estimada desse estado na adolescência é de 10 a 20% [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 891]]. A metformina entra na conversa depois da correção."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "891, 892, 893, 896, 897, 901, 909, 910, 911 e 912"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3527 e 3528"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1466 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "A menina melhorou. A fita piorou. Um dos dois está enganado, e não é a menina.\n\n### Duas cetonas, uma fita\n\nO fígado produz principalmente **beta-hidroxibutirato**. Produz também **acetoacetato**, que em parte vira acetona, a do hálito.\n\nA fita reage com o nitroprussiato. Essa reação enxerga acetoacetato e acetona. ==Ela não enxerga o beta-hidroxibutirato== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]].\n\nNa chegada, quase toda a cetona estava na forma invisível. O Tratado fala em níveis até 15 vezes maiores que os das outras duas [[cap. 7, p. 218]]. O Nelson calcula uma proporção de até 8 para 1, contra 3 para 1 em situação normal [[Nelson, 22ª ed., cap. 629, p. 3527]]. A fita mostrava ++, e o sangue tinha muito mais do que isso.\n\n### O tratamento acende a fita\n\nCom insulina e soro, o beta-hidroxibutirato é convertido em acetoacetato. Este sai na urina, e a cor escurece [[cap. 629, p. 3527]]. A quantidade total de cetonas está caindo. O que aumentou foi a parte visível.\n\nÉ como contar o público de um teatro olhando só para quem está de pé: no fim do espetáculo, todos se levantam, e a sala parece mais cheia.\n\n### Então, em que confiar?\n\n| Pergunta | O que responde |\n|---|---|\n| A acidose acabou? | pH acima de 7,3 e bicarbonato acima de 15 [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]] |\n| As cetonas acabaram? | ânion gap fechado, ou beta-hidroxibutirato no sangue abaixo de 1 mmol/L [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]] |\n| Ela pode comer? | acordada e sem vômitos |\n\nA menina responde bem às três. O ânion gap de 12 é normal [[cap. 52, p. 901]].\n\nA ISPAD, sociedade internacional de diabetes na infância, já usa bicarbonato de 18 como corte, citado pela USP [[cap. 52, p. 904]]. Com 19, ela passa pelos dois.\n\n### Para que a fita ainda serve\n\nPara suspeitar. Em casa, na criança com diabetes e febre, cetonas na urina pedem mais atenção [[Nelson, 22ª ed., cap. 629, p. 3535]]. Na porta da emergência, uma fita fortemente positiva sustenta o diagnóstico [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]. Para acompanhar a melhora hora a hora, ela não serve. O exame à beira do leito que faz isso é a cetonemia capilar, quando disponível [[Nelson, 22ª ed., cap. 629, p. 3527]].\n\n> **Na prova:** cetonúria que persiste, com pH e ânion gap normais, não é falha do tratamento.\n\n### Por que esta questão foi criada\n\nNa questão 15 de 2015, o TEP manteve a insulina porque as cetonas seguiam altas, e o pH era de 7,32. Quem decora \"cetona alta, insulina na veia\" erra este caso. A diferença está em qual cetona se mede e no conjunto dos outros exames.",
+  "correta": "**B: A cetoacidose acabou; mudou o tipo de cetona que chega à urina.** pH, bicarbonato e ânion gap estão normais ou acima do corte, e a criança conversa e pede comida: a cetoacidose acabou [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]] [[Nelson, 22ª ed., cap. 629, p. 3527]]. A fita fica mais escura porque o beta-hidroxibutirato virou acetoacetato, a cetona que ela detecta. O Tratado avisa que isso dá a falsa impressão de piora [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. O próximo passo é planejar a passagem para a insulina na pele, junto de uma refeição.",
+  "incorretas": {
+   "A": "**Aumentar a insulina.** Trata a cor da fita. Se a cetose tivesse piorado, o bicarbonato cairia e o ânion gap subiria, porque as cetonas são ácidos que aparecem nessa conta. Aconteceu o inverso. Com glicemia de 185, mais insulina traria hipoglicemia e queda do potássio. O Nelson diz que a cetonúria persistente não deve ser usada como sinal de falha do tratamento [[Nelson, 22ª ed., cap. 629, p. 3527]]. A opção faria sentido com pH de 7,20 e ânion gap de 24.",
+   "C": "**Bicarbonato até a fita clarear.** Não há falta de base: o bicarbonato é de 19, e o pH, de 7,36. O remédio não age sobre as cetonas da urina e poderia baixar o potássio. O Tratado não indica essa reposição na cetoacidose, a não ser na reanimação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. A ideia de tratar até a fita ficar limpa é um erro à parte, que prolonga a internação sem ganho. A cetonúria some sozinha nos dias seguintes.",
+   "D": "**Infecção oculta e jejum.** Infecção é mesmo um gatilho frequente da cetoacidose [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]] e um dos motivos de acidose que não cede [[Nelson, 22ª ed., cap. 629, p. 3527]]. Só que esta acidose cedeu, e a criança está bem. A fita escura não indica infecção. Manter em jejum quem está acordada, sem vômitos e com fome atrasa a passagem para a insulina na pele, que se faz de preferência no horário de uma refeição [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "217, 218 e 219 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3527 e 3535"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "486"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "901 e 904"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Trocar a insulina da veia pela da pele é passar o bastão numa corrida. Quem recebe precisa já estar correndo. Se os dois soltam ao mesmo tempo, o bastão cai.\n\n### O que acontece no intervalo\n\nA insulina venosa age enquanto corre. Desligada a bomba, o efeito vai embora. A insulina na pele demora para chegar ao sangue. Se a segunda só começa quando a primeira já acabou, sobra um período sem insulina.\n\nQuem acabou de sair da cetoacidose não tem folga para isso. A glicemia sobe, e as cetonas voltam. Daí a regra: ==primeiro a insulina na pele, depois desligar a da veia== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]].\n\n### Quanto tempo de sobreposição\n\nDepende da velocidade da insulina escolhida.\n\n| Insulina na pele | Desligar a venosa, Soperj | Desligar a venosa, USP |\n|---|---|---|\n| Asparte, lispro | 20 minutos depois | 30 minutos a 1 hora depois |\n| Regular | cerca de 30 minutos depois | 1 a 2 horas depois |\n\nFontes: [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]; [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 907]]. O Nelson usa 30 minutos, com a insulina de ação longa já aplicada [[Nelson, 22ª ed., cap. 629, p. 3527]].\n\nOs números variam, e a ordem não. Faz sentido que a regular peça mais tempo: ela leva de 30 a 60 minutos para começar, contra 10 a 20 da asparte [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]].\n\n### Quem está pronto para trocar\n\n- pH acima de 7,3 e bicarbonato acima de 15;\n- glicemia abaixo de 250 mg/dL, no critério da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]];\n- sem vômitos e com vontade de comer [[Nelson, 22ª ed., cap. 629, p. 3527]].\n\nA refeição não é detalhe. ==A Soperj recomenda fazer a troca na hora de comer== [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]], porque a insulina rápida encontra o carboidrato que precisa cobrir.\n\n### Não esqueça a insulina de fundo\n\nA rápida cobre o almoço e acaba em poucas horas. Entre as refeições, alguém precisa frear a gordura e o fígado. É o papel da **basal**, de ação longa ou intermediária [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]]. A USP a introduz quando a cetoacidose se resolve [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 909]]. Sem ela, a criança faz uma boa troca às 12 horas e descompensa de madrugada.\n\n### Nos bastidores\n\nDepois da troca, glicemia antes das refeições, a cada 3 ou 4 horas, e na madrugada [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]. É também a hora de ensinar a aplicar e de descobrir por que a cetoacidose aconteceu.\n\n> **Na prova:** pele, comida, espera, desliga. Nessa ordem.\n\n### Por que esta questão foi criada\n\nO TEP de 2015, na questão 15, tinha duas alternativas que trocavam a insulina venosa pela de ação longa no músculo, cedo demais. Este paciente já pode trocar. O que se cobra é a técnica da passagem, ponto em que muitas recaídas começam.",
+  "correta": "**A: Aplicar a asparte, servir o almoço e desligar a bomba cerca de 30 minutos depois.** A sobreposição evita o intervalo sem insulina. Trinta minutos servem para a asparte pela USP [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 907]] e superam o mínimo de 20 da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]. O almoço entra logo após a aplicação e dá destino à dose. Ele cumpre todos os requisitos: acidose corrigida, glicemia abaixo de 250 e nenhum vômito. Falta conferir se a insulina basal foi prescrita para o mesmo dia.",
+  "incorretas": {
+   "B": "**Desligar, comer e aplicar depois.** A sequência está de trás para a frente. O rapaz comeria sem insulina na veia nem na pele, e a glicemia dispararia na primeira hora. Aplicar após a refeição é aceitável em crianças muito pequenas, quando não se sabe quanto vão comer [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]], e mesmo assim logo ao terminar. Isso vale para o dia a dia, com a basal funcionando, e não para quem acabou de sair da cetoacidose.",
+   "C": "**Desligar e observar por duas horas.** Parece um teste para ver se ele ainda precisa de insulina. No diabetes tipo 1, a resposta é conhecida: precisa. Duas horas sem reposição bastam para a glicemia subir e a produção de cetonas recomeçar. O Tratado manda começar a insulina seguinte antes de interromper a contínua, para prevenir essa elevação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]. Medir a glicemia é correto, desde que a insulina já esteja agindo.",
+   "D": "**Aplicar e desligar no mesmo instante.** É o erro mais comum, porque a ordem quase está certa. A asparte leva de 10 a 20 minutos para começar e tem pico entre 1 e 3 horas [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]]. Desligar junto deixa um vazio justamente quando a comida chega. Vinte minutos já resolvem para a Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 486]]. Com a insulina regular, o vazio seria ainda maior, já que ela demora mais para agir [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 907]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "219 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "486"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "907 e 909"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3527"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11 (Endocrinologia), cap. 4 (Diabete melito)",
+    "pagina": "655"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1461 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "A manhã está alta. A reação automática é dar mais insulina à noite. Fizeram isso três vezes, e a manhã continua alta. Quando um remédio não funciona em dose crescente, vale perguntar se ele é a causa.\n\n### O que se passa às 3 da manhã\n\nPesadelo, suor, sono agitado. São sinais de hipoglicemia, e o quadro do Tratado inclui os dois primeiros [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]]. O sensor confirma: 48 a 55 mg/dL.\n\nA **NPH** tem pico entre 6 e 12 horas depois da aplicação [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]]. Dada às 21 horas, ela age com mais força a partir das 3 da manhã, quando a criança está em jejum e dormindo. Hipoglicemia noturna é um efeito conhecido desse uso [[cap. 4, p. 656]].\n\n### E por que a glicemia sobe depois?\n\nO corpo se defende da queda com hormônios que mandam o fígado soltar glicose. Em quem não consegue responder com mais insulina, a subida passa do ponto. Esse rebote é o **fenômeno de SOMOGYI**.\n\n==A manhã alta, nesse caso, é consequência da madrugada baixa.== O tratamento é tirar insulina da noite, e não pôr.\n\n### O livro atual põe um freio nessa história\n\nO Nelson chama o rebote de teórico e raro. Afirma que a maioria das crianças que cai à noite continua baixa pela manhã. Para ele, a causa mais comum da manhã alta é a insulina que perde efeito antes do amanhecer [[Nelson, 22ª ed., cap. 629, p. 3534]].\n\nIsso muda a conduta aqui? Não. Com ou sem rebote, há hipoglicemia abaixo de 54 mg/dL, nível que o Tratado considera de risco e de atenção imediata [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]]. Ela sozinha já obriga a reduzir a dose.\n\n### O exame que decide\n\n| Glicemia às 3 horas | O que pensar | Insulina da noite |\n|---|---|---|\n| Baixa | excesso de insulina, com ou sem rebote | reduzir |\n| Normal, com subida no fim da noite | insulina que acabou ou alvorecer | rever tipo, dose ou horário |\n| Alta desde o jantar | falta de insulina ou ceia sem cobertura | aumentar ou corrigir a ceia |\n\nO sensor contínuo ajuda a esclarecer manhãs altas sem explicação [[Nelson, 22ª ed., cap. 629, p. 3534]]. Sem ele, o despertador e a ponta do dedo resolvem.\n\n### Depois do ajuste\n\nSe a hipoglicemia voltar, há outra saída: trocar a NPH por uma basal sem pico, como glargina ou detemir, que causam menos quedas à noite [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 656]].\n\n> **Na prova:** suor, pesadelo ou dor de cabeça de madrugada com manhã alta: reduza a insulina da noite.\n\n### Por que esta questão foi criada\n\nO TEP de 2005, questão 27, descreveu dor de cabeça e suor frio de madrugada e pediu o nome do fenômeno. Agora o nome não basta. O caso mostra como a dose chegou até ali e pede a decisão, com o sensor no lugar da suposição.",
+  "correta": "**C: Reduzir a NPH da noite.** O sensor documenta hipoglicemia no horário em que a NPH da noite mais age [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]]. A dose foi elevada em excesso. Reduzi-la trata o risco maior, que é a queda durante o sono, e tende a melhorar a manhã se houver rebote. O valor abaixo de 54 mg/dL já é hipoglicemia de nível 2 [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]]. O ajuste deve ser revisto com o sensor nas noites seguintes.",
+  "incorretas": {
+   "A": "**Aumentar de novo a NPH.** É a repetição do que criou o problema. A opção parte de uma regra que costuma funcionar: manhã alta pede mais basal. A regra só vale quando a madrugada não está baixa. Com 48 mg/dL às 3 horas, mais NPH pode levar a convulsão ou coma, a chamada hipoglicemia de nível 3 [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]]. Se o sensor mostrasse 180 às 3 horas e 270 às 7, aí sim se discutiria aumentar.",
+   "B": "**Insulina regular às 3 horas.** Quem escolhe mira a subida que vem depois. Só que aplicaria insulina no ponto mais baixo da noite. A regular começa a agir em 30 a 60 minutos e tem pico entre 2 e 4 horas [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]]: aprofundaria a queda e ainda poderia pegar a criança no café da manhã. Além disso, ninguém sustenta uma rotina com aplicação de madrugada. O caminho é corrigir a dose que causou a queda.",
+   "D": "**Suspender a insulina do café.** Mexe na refeição errada. A dose da manhã cobre o carboidrato do café e corrige a glicemia de 270. Sem ela, a menina passaria a manhã inteira com glicemia alta. E a causa, a NPH da noite, seguiria intacta, com novas quedas às 3 horas. Reduzir a insulina do café só entraria em discussão se houvesse hipoglicemia no meio da manhã, o que o caso não mostra."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1463 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11 (Endocrinologia), cap. 4 (Diabete melito)",
+    "pagina": "655 e 656"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3534"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Olhe o gráfico como quem lê uma maré. A noite fica plana até as 3 horas. Depois a água sobe, sempre na mesma hora, sem ter baixado antes. Que hormônio trabalha nesse horário?\n\n### O amanhecer pede mais insulina\n\nNo fim da noite, o corpo já recebeu a descarga de **hormônio do crescimento** e passa a eliminar a insulina mais depressa. A glicose tende a subir. Em quem não tem diabetes, o pâncreas responde sem que ninguém note. ==Quem tem diabetes tipo 1 não consegue compensar== [[Nelson, 22ª ed., cap. 629, p. 3534]].\n\nÉ o **fenômeno do alvorecer**. Não é doença nem erro da família. É fisiologia comum da adolescência.\n\nA idade reforça a ideia. Na puberdade, a necessidade de insulina sobe para 1 a 2 U/kg por dia, contra 0,7 a 1 antes dela [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1462]].\n\n### Três desenhos para a mesma manhã\n\n| Madrugada | Causa | Direção do ajuste |\n|---|---|---|\n| Baixa, com subida depois | excesso de insulina, com rebote possível | menos insulina à noite |\n| Plana, com subida a partir das 3 ou 4 horas | alvorecer | mais insulina no fim da noite |\n| Plana e depois subida, com basal aplicada há muitas horas | insulina que acabou | mudar horário, dose ou tipo |\n\nA segunda e a terceira se parecem. O Nelson considera a insulina que perde efeito a causa mais comum da manhã alta [[Nelson, 22ª ed., cap. 629, p. 3534]]. As duas podem coexistir, e a solução vai na mesma direção: ==mais ação da basal antes do amanhecer==.\n\n### Como dar mais insulina só no fim da noite\n\nAqui mora a dificuldade. Aumentar uma basal sem pico eleva a ação durante a noite toda e pode causar queda às 2 da manhã. Por isso o ajuste é pequeno e conferido no sensor.\n\nA bomba de insulina resolve com elegância, pois permite programar mais insulina para as últimas horas da noite. O Tratado inclui o ==alvorecer mal controlado com várias aplicações entre as indicações da bomba== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1462]].\n\n### Antes de ajustar\n\n- A basal está sendo aplicada todos os dias, no horário?\n- O local de aplicação está endurecido? A insulina ali é mal absorvida [[Nelson, 22ª ed., cap. 629, p. 3535]].\n- Há lanche escondido de madrugada? O sensor plano até as 3 horas torna isso menos provável.\n\n> **Na prova:** madrugada sem queda e subida perto do amanhecer é alvorecer. Madrugada com queda é excesso de insulina.\n\n### Por que esta questão foi criada\n\nEm 2005, a questão 27 do TEP pôs o SOMOGYI como resposta, com sintomas de queda durante a noite. O alvorecer é o vizinho com que ele mais se confunde, e a conduta é a oposta. O gráfico do sensor permite treinar a diferença.",
+  "correta": "**D: Fenômeno do alvorecer; ajustar a insulina basal.** A glicemia fica estável até as 3 horas e sobe em seguida, sem queda prévia, em noites repetidas. O Nelson descreve o alvorecer desse modo, recorrente e ligado ao hormônio do crescimento noturno [[Nelson, 22ª ed., cap. 629, p. 3534]]. O adolescente precisa de mais ação da basal no fim da madrugada. O ajuste é gradual, acompanhado pelo sensor. Se surgirem quedas no começo da noite, a bomba passa a ser boa opção [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1462]].",
+  "incorretas": {
+   "A": "**Rebote de hipoglicemia.** O SOMOGYI exige uma queda antes da subida. O sensor vigiou duas semanas e não achou nenhuma: o ponto mais baixo foi 125. Reduzir a basal com base nessa hipótese elevaria ainda mais a manhã. O rebote é raro, e o próprio Nelson duvida que seja causa comum [[Nelson, 22ª ed., cap. 629, p. 3534]]. A opção seria a certa com valores próximos de 50 às 3 horas, pesadelos ou suor frio.",
+   "B": "**Fim da lua de mel.** A remissão parcial acaba mesmo, e a dose sobe quando isso ocorre [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461 e 1462]]. Mas a perda da produção própria aparece no dia inteiro, em oscilações cada vez maiores [[Nelson, 22ª ed., cap. 629, p. 3528]], e não em um único horário. Aqui, a glicemia da noite está ótima até as 3 horas. Dobrar todos os bolos traria hipoglicemia após as refeições, sem tocar na subida do amanhecer.",
+   "C": "**Ceia sem cobertura.** Se a comida da noite tivesse ficado sem insulina, a glicemia estaria alta já às 23 horas e às 3. Está em 125 e 130. Aplicar bolo de correção com 125 mg/dL, na hora de dormir, é receita para hipoglicemia durante o sono. A correção serve para trazer à meta uma glicemia que está acima dela [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]]. A insulina rápida também já teria acabado às 5 horas, quando a subida acontece."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3528, 3534 e 3535"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1461 e 1462 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Os pais fizeram tudo certo, e a dose caiu para menos da metade. Eles perguntam o que qualquer pai perguntaria. A resposta precisa ser honesta sem tirar o mérito deles.\n\n### O que aconteceu com o pâncreas\n\nNo dia do diagnóstico, nem todas as células beta tinham morrido. Parte delas estava viva e exausta, trabalhando com glicemia muito alta. A insulina de fora aliviou a carga. Elas se recuperaram e voltaram a produzir. Os tecidos também passaram a responder melhor à insulina [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1460]].\n\nÉ a **fase de remissão parcial**, a lua de mel. Ocorre em cerca de 80% das crianças e adolescentes, começa dias a semanas depois do início do tratamento e dura meses, às vezes anos [[cap. 4, p. 1460]].\n\n### Por que não é cura\n\nO ataque autoimune continua, só que mais lento. As células restantes vão se perder. O Nelson conta que essa produção costuma sumir em poucos meses, e a dose volta a subir [[Nelson, 22ª ed., cap. 629, p. 3528]]. O Tratado define a fase em duas palavras: ==parcial e transitória== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]].\n\n### Reduzir, sim. Suspender, não\n\n| Fase | Dose total por dia |\n|---|---|\n| Ao diagnóstico | 0,5 a 1 U/kg |\n| Lua de mel | até 0,5 U/kg, às vezes menos de 0,3 |\n| Criança antes da puberdade, depois dessa fase | 0,7 a 1 U/kg |\n| Puberdade | 1 a 2 U/kg |\n\nFonte: [[cap. 4, p. 1461 e 1462]].\n\nA redução é obrigatória quando há hipoglicemia, como neste menino. A manutenção de alguma insulina também tem motivo. Preservar essa produção pelo maior tempo possível se associa a menos hipoglicemias graves e menos complicações nos vasos [[cap. 4, p. 1460]]. E uma febre pode aumentar a necessidade de um dia para o outro. Quem está sem insulina nessa hora pode chegar em cetoacidose.\n\n### Como contar à família\n\n1. Reconhecer o bom controle: a resposta mostra que o tratamento funcionou.\n2. Dar nome à fase e dizer que ela passa.\n3. Combinar o que observar: ==glicemias subindo sem mudança na rotina são o sinal de que a fase está acabando==.\n4. Explicar que o aumento da dose não será culpa deles.\n\nO quarto ponto evita muita culpa no terceiro ou sexto mês, quando a fase chega ao auge [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 656]] e depois cede.\n\n> **Na prova:** poucas semanas de tratamento, hipoglicemia e dose caindo: lua de mel. Ajuste a dose e mantenha a insulina.\n\n### Por que esta questão foi criada\n\nNa questão 27 de 2005, o TEP usou a \"lua de mel\" como alternativa errada em uma criança que recebia 3 U/kg por dia. Muita gente a afastou sem saber defini-la. Aqui ela é o diagnóstico, e a pergunta é a da família.",
+  "correta": "**B: Não; é uma melhora temporária, e a insulina segue em dose baixa.** Cinco semanas de tratamento, hipoglicemias sem motivo e dose de 0,3 U/kg por dia compõem a remissão parcial descrita no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1460 e 1461]]. A redução foi correta. A insulina continua porque a melhora é passageira e o processo autoimune não parou. A família deve seguir medindo a glicemia e saber que a dose voltará a subir nos próximos meses [[Nelson, 22ª ed., cap. 629, p. 3528]].",
+  "incorretas": {
+   "A": "**O pâncreas se recuperou.** Metade é verdade, e por isso convence. Houve recuperação de células que ainda existiam. Não houve formação de células novas nem interrupção do ataque. Os sintomas surgem quando 85 a 95% delas já se perderam, pelo modelo do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1459]]. Parar agora deixaria o menino dependente de um resto que está acabando. A primeira virose poderia trazer a cetoacidose que o diagnóstico evitou.",
+   "C": "**Trocar por metformina.** A dose baixa lembra o tipo 2, em que ainda há insulina própria. O caso não combina: 8 anos e autoanticorpos positivos, sem menção a obesidade ou acantose. A metformina é o remédio inicial do tipo 2 estável [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1466]]. Ela melhora a resposta à insulina, mas não substitui a insulina que falta. No tipo 1, a reposição ainda é a única forma de tratamento [[cap. 4, p. 1461]].",
+   "D": "**Voltar à dose inicial.** Reconhece que a insulina continua e erra a quantidade. Poupar o pâncreas é um bom objetivo, mas não com uma dose que provoca hipoglicemia. Com 0,8 U/kg por dia, ele já caiu a 55 mg/dL. A queda da glicemia é a complicação aguda mais comum do tratamento, e o risco é maior em crianças pequenas [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]]. A dose segue a glicemia medida, e não a receita escrita na alta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1459, 1460, 1461, 1462, 1463 e 1466 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3528"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11 (Endocrinologia), cap. 4 (Diabete melito)",
+    "pagina": "656"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "\"Não comeu, não precisa de insulina.\" A frase parece lógica, e a mãe a diz por cuidado. É também uma das portas mais comuns da cetoacidose.\n\n### A insulina de fundo não trabalha para a comida\n\nA **basal** tem duas tarefas: impedir que a gordura se desfaça e segurar a glicose que o fígado solta entre as refeições [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]]. Nenhuma depende do prato. Quem cuida do prato é a asparte.\n\nSem a basal, a gordura vira cetona, com ou sem almoço.\n\n### A febre joga contra\n\nA infecção libera adrenalina, cortisol, glucagon e hormônio do crescimento. Eles atrapalham a insulina e elevam a glicemia [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 479]]. Por isso ela está com 230 tendo comido metade. O Tratado prevê ==dose total maior nos dias de doença: 1,2 a 1,5 U/kg por dia== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1462]].\n\nA mãe teme a queda. Hoje, o risco maior é a subida.\n\n### O plano para casa\n\nO Nelson organiza a conduta pelas cetonas [[Nelson, 22ª ed., cap. 629, p. 3535]]:\n\n| Cetonas na urina | Glicemia | Cetonas | Atenção |\n|---|---|---|---|\n| Ausentes ou poucas | a cada 2 horas | em urinas alternadas | corrigir com rápida se passar de 250 mg/dL |\n| Moderadas ou muitas | a cada hora | em toda urina | ir ao hospital se vomitar |\n\nA menina está na primeira linha. Com 230, ainda não precisa da dose extra dessa tabela.\n\nSomam-se:\n\n1. ==Glargina na dose e no horário de sempre== [[cap. 629, p. 3535]].\n2. Asparte conforme o que ela comer, e não conforme o prato servido.\n3. Líquido com frequência: com açúcar se a glicemia estiver abaixo de 250 mg/dL, sem açúcar se estiver acima [[cap. 629, p. 3535]].\n\n### Quando não dá para ficar em casa\n\nVômitos que se repetem, cetonas que aumentam, sinais de desidratação, sonolência ou glicemia que não responde [[cap. 629, p. 3536]]. Respiração funda é sinal de urgência.\n\n### O detalhe da NPH\n\nA regra de manter a dose inteira foi escrita para glargina e detemir, que não têm pico. Se a criança usa **NPH**, come pouco e está com glicemia abaixo de 150, o Nelson reduz a dose à metade [[cap. 629, p. 3535]]. Reduzir, e não suspender.\n\n### E em quem usa bomba?\n\nCetonas podem significar cateter obstruído. Troca-se o conjunto [[cap. 629, p. 3535]]. A bomba só tem insulina rápida, e a cetoacidose vem depressa quando ela falha [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 479]].\n\n> **Na prova:** dia de doença: basal mantida, medidas mais frequentes, líquido, e hospital se vomitar com cetonas.\n\n### Por que esta questão foi criada\n\nNo TEP de 2002, questão 57, uma adolescente com otite já chega em cetoacidose. Em 2005, na 27, a infecção apareceu como alternativa para explicar o descontrole. Este telefonema acontece antes de tudo isso, quando a orientação certa evita a internação.",
+  "correta": "**A: Manter a glargina, oferecer líquidos e medir glicemia e cetonas várias vezes ao dia.** A glargina segura a produção de cetonas e não depende da refeição. O Nelson manda dá-la na dose e na hora habituais [[Nelson, 22ª ed., cap. 629, p. 3535]]. A menina bebe bem, não vomita e tem poucas cetonas, condições para ficar em casa com contato próximo [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 659]]. Glicemia a cada 2 horas e cetonas em urinas alternadas mostram cedo se o quadro virar [[Nelson, 22ª ed., cap. 629, p. 3535]]. A asparte acompanha o que ela de fato comer.",
+  "incorretas": {
+   "B": "**Suspender toda a insulina.** É o caminho mais curto para a cetoacidose. A omissão de insulina e as infecções são fatores de risco conhecidos, e aqui os dois se somariam [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 480]]. O medo da hipoglicemia é compreensível, mas a glicemia está em 230, com febre. A prevenção da queda se faz com medidas frequentes e líquido com açúcar, se preciso. Nem no jejum completo a criança com tipo 1 fica sem basal.",
+   "C": "**Só insulina rápida acima de 300.** Troca a prevenção pelo socorro. A asparte dura de 3 a 5 horas [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]]. Entre uma dose e outra, a menina ficaria sem nenhuma insulina, e as cetonas subiriam. O corte de 300 também chega tarde: o Nelson indica correção acima de 250 e manda olhar as cetonas junto [[Nelson, 22ª ed., cap. 629, p. 3535]]. A insulina rápida complementa a basal nos dias de doença. Não a substitui.",
+   "D": "**Manter a glargina e medir só amanhã.** A primeira parte está certa e pode levar o candidato a parar de ler. Uma noite inteira sem medir, com febre, é tempo demais. O efeito da doença é imprevisível: pode haver subida ou queda, e as crianças menores tendem à queda [[Nelson, 22ª ed., cap. 629, p. 3535]]. As cetonas podem passar de poucas a muitas em horas. O plano de casa só é seguro porque inclui medir com frequência e saber quando sair para o hospital."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1461 e 1462 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "479 e 480"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3535 e 3536"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11 (Endocrinologia), cap. 4 (Diabete melito)",
+    "pagina": "655 e 659"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}

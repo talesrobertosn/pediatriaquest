@@ -1,3 +1,4 @@
+import {Brisa} from "../componentes/Brisa";
 import {Retrato} from "../componentes/Retrato";
 import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from "react";
 import {ArrowRight,Check,LockKeyhole,Mail,ShieldCheck} from "lucide-react";
@@ -63,7 +64,9 @@ function irPara(id:string){
   alvo?.focus({preventScroll:true});
 }
 
+import {usarVisitaPlanos} from "../vendas/visitaPlanos";
 export default function Planos(){
+  usarVisitaPlanos();
   const nome=usarNome();
   const raiz=useRef<HTMLDivElement>(null),topo=useRef<HTMLElement>(null),fim=useRef<HTMLElement>(null);
   const [barra,mostrarBarra]=useState(false);
@@ -167,7 +170,7 @@ function Avisos({venda:{compra,verPix}}:{venda:Venda}){
 function Topo({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
   const cenario=usarCenario("casa/calculadoras");
   return <section className="vd-heroi" ref={alvo} aria-labelledby="vd-titulo">
-    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}} draggable={false}/></div>
+    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}} draggable={false}/><Brisa tipo="luz"/></div>
     <div className="vd-heroi__texto">
       <p className="tr-heroi__selo">Planos do Ped Questões</p>
       <h1 id="vd-titulo">{nome?nome+", o":"O"} plantão já ocupa o seu dia. <em>O que estudar, deixe com a gente.</em></h1>
@@ -212,6 +215,7 @@ function Tempo(){
         <img src={arte} alt="" width={68} height={68} loading="lazy" decoding="async" draggable={false}/><div><h3>{quando}</h3><p>{texto}</p></div></li>)}</ul>
       <div className="vd-promessa" data-revelar>
         <img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/>
+        <Brisa tipo="po"/>
         <p className="vd-promessa__texto"><strong>A promessa é simples:</strong> você abre o site e o dia de hoje já está pronto. Faz, fecha, segue a vida. O repertório vem do treino de todo dia, um pouco por vez.</p>
       </div>
     </div>
@@ -276,7 +280,7 @@ const engenharia=[
 function Simulados(){
   const cenario=usarCenario("investiga/capa");
   return <section className="vd-secao vd-engenharia" aria-labelledby="vd-simulados">
-    <div className="vd-engenharia__arte" aria-hidden="true" data-revelar><img src={cenario} alt="" width={900} height={506} loading="lazy" decoding="async" draggable={false}/></div>
+    <div className="vd-engenharia__arte" aria-hidden="true" data-revelar><img src={cenario} alt="" width={900} height={506} loading="lazy" decoding="async" draggable={false}/><Brisa tipo="po"/></div>
     <div>
       <Cabeca id="vd-simulados" sobre="Ped Questões Simulados" titulo={<>Engenharia reversa <em>da banca.</em></>}>As provas oficiais acabam. Para você treinar além delas, escrevemos questões do jeito que a prova costuma perguntar.</Cabeca>
       <ol className="vd-engenharia__passos">{engenharia.map(([titulo,texto],i)=><li key={titulo} data-revelar><span className="px-numero" aria-hidden="true">{i+1}</span><div><h3>{titulo}</h3><p>{texto}</p></div></li>)}</ol>
@@ -293,7 +297,7 @@ function Flashcards(){
       <ul className="vd-lista" data-revelar>{["Revisão marcada sem planilha nem anotação","Caderno de erros montado sozinho","Um flashcard leva segundos: cabe na fila do café"].map(x=><li key={x}><Check size={15} aria-hidden="true"/> {x}</li>)}</ul>
       <a className="vd-link" href="#/flashcards" data-revelar>Conhecer os flashcards <ArrowRight size={14} aria-hidden="true"/></a>
     </div>
-    <img className="vd-flash__capa" src={cenario} alt="" width={1600} height={640} loading="lazy" decoding="async" data-revelar/>
+    <img className="vd-flash__capa" src={cenario} alt="" width={1600} height={640} loading="lazy" decoding="async" data-revelar/><Brisa tipo="ceu"/>
   </section>;
 }
 
@@ -349,7 +353,7 @@ function Duvidas(){
 function Fim({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
   const cenario=usarCenario("casa/varanda");
   return <section className="vd-final" ref={alvo} aria-labelledby="vd-final">
-    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/></div>
+    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/><Brisa tipo="luz"/></div>
     <div className="vd-final__cabeca">
       <div><h2 id="vd-final">{nome?nome+", que tal":"Que tal"} deixar o próximo dia de estudo pronto?</h2>
         <p>Mensal, semestral ou anual: os três liberam os mesmos recursos.</p></div>

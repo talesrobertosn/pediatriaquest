@@ -1,3 +1,4 @@
+import {Brisa} from "../componentes/Brisa";
 import {useEffect,useState} from "react";
 import {useTurma} from "../componentes/Turma";
 import {usarContaAtiva} from "../componentes/AcessoConta";
@@ -34,7 +35,7 @@ export default function Login(){
   useEffect(()=>{if(ativa&&!confirmando&&(!mensagem||!jaEntrou)){if(jaEntrou)location.replace("#/minha-pagina");else seguirDepoisDeEntrar()}},[ativa,confirmando,mensagem,jaEntrou]);
   return <div className="entrada-ped">
     <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
-      <div className="ep-texto">
+      <Brisa tipo="luz"/><div className="ep-texto">
         <strong>PED QUESTÕES</strong>
         {mensagem&&<p role="alert">{mensagem}</p>}
         <h1>Um capítulo por vez, até o TEP.</h1>

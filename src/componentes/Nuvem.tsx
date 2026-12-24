@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from "react";
-import {Search,Star,Clock3,X} from "lucide-react";
+import {Search,Star,Clock3,X,LayoutGrid,List,ArrowUpRight} from "lucide-react";
 import {ferramentas} from "../../nucleo/catalogo";
 import {LIMITES} from "../treino/cota";
 import {fechado,usarAcesso} from "../treino/niveis";
@@ -36,6 +36,13 @@ export function lembrar(id:string){
 }
 export function Nuvem({atual}:{atual?:string}){
   const previa=usarAcesso("demaisCalculadoras")==="fechado"&&LIMITES;
+  const [compacta,compactar]=useState(()=>{
+    try{return localStorage.getItem("ped:calc:modo")==="atalhos"}catch{return false}
+  });
+  function modo(atalhos:boolean){
+    compactar(atalhos);
+    try{localStorage.setItem("ped:calc:modo",atalhos?"atalhos":"indicacoes")}catch{ /* Vale nesta tela. */ }
+  }
   const [grupo,filtrar]=useState("");
   const [busca,buscar]=useState("");
   const [favoritas,fixar]=useState(()=>ler("ped:calc:favoritas"));
@@ -68,17 +75,24 @@ export function Nuvem({atual}:{atual?:string}){
   return <div className="calc-nuvem">
     {portao&&<PortaoConta motivo="calculadora" fechar={()=>abrirPortao(false)}/>}
     {!atual&&<div className="calc-abertura">
-      <div><span className="etiqueta">Consultório</span><h1>Calculadoras</h1>
+      <div className="calc-chamada"><span>Consultório da turma</span><h1>Calculadoras</h1>
+        <p>Pesquise pelo nome, pela sigla ou pelo assunto. Confira a faixa etária antes de calcular.</p>
+        <div>
         <a className="botao" href="#/calculadoras/curvas">Curvas de crescimento</a>
-        <a className="botao" href="#/calculadoras/pressao">Pressão arterial</a>
+        <a className="botao" href="#/calculadoras/pressao">Pressão arterial</a></div>
       </div>
       <Passeio rota="calculadoras"/>
     </div>}
     {previa&&<p>A conta grátis libera as curvas de crescimento e a pressão arterial. Você pode consultar as demais calculadoras ou <a href="#/planos">ver os planos</a> para preenchê-las.</p>}
+    {!atual&&<div className="calc-orientacao">
+      <h2>Qual cálculo você procura?</h2>
+      <span>Somente para estudo. Confira se a ferramenta já passou por revisão médica.</span>
+    </div>}
     <div className="calc-busca">
       <Search size={20} aria-hidden/>
-      <input ref={campo} type="search" autoComplete="off" placeholder="Buscar por nome ou tema" aria-label="Buscar calculadora"
+      <input ref={campo} type="search" autoComplete="off" placeholder={atual?"Buscar por nome ou tema":"Busque por Apgar, TIG, asma…"} aria-label="Buscar calculadora"
        value={busca} onChange={e=>buscar(e.target.value)} onKeyDown={e=>{
+         if(e.key==="Escape"){buscar("");filtrar("")}
          if(e.key==="Enter" && lista.length===1) location.hash="#/calculadoras/"+lista[0].id;
        }}/>
       {!atual&&!busca&&<kbd>/</kbd>}
@@ -92,24 +106,36 @@ export function Nuvem({atual}:{atual?:string}){
           e.currentTarget.style.setProperty("--giro",((e.clientX-rect.left)/rect.width-.5)*24+"deg");
         }}><Objeto id={objetos[g]??"calculadoras"}/>{g||"Todas"}</button>)}
     </div>}
-    {!atual&&favoritas.length>0&&<div className="calc-favoritas">
+    {!atual&&!busca&&!grupo&&!compacta&&favoritas.length>0&&<div className="calc-favoritas">
       <strong>Favoritas</strong>{ferramentas.filter(f=>favoritas.includes(f.id)).map(f=>
         <a key={f.id} href={"#/calculadoras/"+f.id}>{curtos[f.id]??f.nome}</a>)}
     </div>}
-    <div className="calc-atalhos" aria-label="Acesso rápido" role="group">
+    {!atual&&<div className="calc-modos">
+      <h3 aria-live="polite">{grupo||"Todas as áreas"} <small>({lista.length})</small></h3>
+      {(grupo||busca)&&<button className="calc-limpar" onClick={()=>{buscar("");filtrar("");campo.current?.focus()}}>Limpar filtros</button>}
+      <div role="group" aria-label="Visualização">
+        <button aria-pressed={!compacta} onClick={()=>modo(false)}><LayoutGrid size={16}/>Com indicação</button>
+        <button aria-pressed={compacta} onClick={()=>modo(true)}><List size={16}/>Atalhos</button>
+      </div>
+    </div>}
+    <div className="calc-atalhos" data-detalhada={!atual&&!compacta} aria-label="Acesso rápido" role="group">
       {lista.map(f=>{
         const marcada=favoritas.includes(f.id);
         return <span className="calc-pilula" key={f.id} data-fixada={marcada}>
           <a href={"#/calculadoras/"+f.id} aria-current={f.id===atual?"page":undefined} title={f.nome}>
             {!marcada&&ultimas.includes(f.id)&&<Clock3 size={15} aria-label="Recente"/>}
-            {curtos[f.id]??f.nome}
+            {!atual&&!compacta?<><span className="calc-area"><Objeto id={objetos[f.grupo]??"calculadoras"}/>{f.grupo}</span>
+              <strong>{f.nome} <ArrowUpRight aria-hidden size={17}/></strong>
+              <span className="calc-explica">{f.descricao}</span>
+              <span className="calc-publico">{f.publico}</span></>:curtos[f.id]??f.nome}
           </a>
-          <button type="button" aria-pressed={marcada} aria-label={"Fixar "+f.nome} title={marcada?"Desafixar":"Fixar no início"} onClick={()=>alternar(f.id)}>
+          <button type="button" aria-pressed={marcada} aria-label={(marcada?"Desafixar ":"Fixar ")+f.nome} title={marcada?"Desafixar":"Fixar no início"} onClick={()=>alternar(f.id)}>
             <Star size={16} fill={marcada?"currentColor":"none"}/>
           </button>
         </span>
       })}
     </div>
+
     <p role="status" className="calc-legenda">{aviso?"Não foi possível salvar as favoritas neste navegador.":lista.length===0?"Nenhuma calculadora encontrada. Limpe a busca ou mude a área.":lista.length===1?"Pressione Enter na busca para abrir.":"Toque na estrela para fixar. As recentes aparecem com um relógio."}</p>
   </div>
 }

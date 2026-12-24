@@ -186,7 +186,7 @@ main:has(.vd){max-width:1200px}
 .vd-engenharia__passos{display:grid;gap:0.75rem;margin:0 0 1.25rem;padding:0;list-style:none}
 .vd-engenharia__passos li{display:grid;grid-template-columns:2.8rem minmax(0, 1fr);gap:1rem;align-items:start;padding:1.05rem 1.15rem;border-radius:var(--vd-raio);background:var(--superficie);border:1px solid var(--vd-borda);border-color:transparent}
 .vd-engenharia__passos p{margin:0.3rem 0 0;color:var(--texto-2);line-height:1.55}
-.vd-flash{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:3rem;align-items:center}
+.vd-flash{position:relative;display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:3rem;align-items:center}
 .vd-flash .vd-cabeca{margin-bottom:1.25rem}
 .vd-flash__capa{width:100%;height:auto;border-radius:var(--vd-raio);aspect-ratio:1.6;object-fit:cover;border:0;box-shadow:none}
 .vd-recursos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}

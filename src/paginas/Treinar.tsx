@@ -101,7 +101,13 @@ export function Treinar({rota}:{rota:string[]}) {
   const cronograma=usarAcesso("cronograma");
   const [portao,abrirPortao]=useState(false);
   const [pagina,id,numero] = rota;
-  const sessoes = useMemo(()=>rodadas(),[chaveSessoes]);
+  const [versaoSessoes,relerSessoes]=useState(0);
+  useEffect(()=>{
+    const mudou=(e:StorageEvent)=>{if(e.key===chaveSessoes)relerSessoes(v=>v+1)};
+    window.addEventListener("storage",mudou);
+    return ()=>window.removeEventListener("storage",mudou);
+  },[]);
+  const sessoes = useMemo(()=>rodadas(),[chaveSessoes,versaoSessoes]);
   const [dados,atualizar] = useState(lerDados);
   // Favoritas e erros mostram o enunciado. A lista cresce quando o estudo de outro aparelho chega: o texto vem junto.
   const listadas=useMemo(()=>{

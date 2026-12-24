@@ -1,3 +1,4 @@
+import {Brisa} from "../../componentes/Brisa";
 import {Retrato} from "../../componentes/Retrato";
 import {useId,useState,type ReactNode} from "react";
 import {CircleAlert,Info,Lock,Search,TriangleAlert} from "lucide-react";
@@ -10,7 +11,7 @@ import tata from "../../arte/turma/soneca-tata.webp";
 export function Cabeca({parte,titulo,pergunta,acoes,arte,cena}:{parte:Parte;titulo?:string;pergunta?:ReactNode;acoes?:ReactNode;arte?:string;cena?:string}){
   const area=areas.find(a=>a.id===parte.area)!.nome;
   return <header className={"pn-cabeca"+(cena?" com-cena":"")}>
-    {cena&&<img className="pn-cena" src={cena} alt="" width="1254" height="410" decoding="async" {...{fetchpriority:"high"}} draggable={false}/>}
+    {cena&&<><img className="pn-cena" src={cena} alt="" width="1254" height="410" decoding="async" {...{fetchpriority:"high"}} draggable={false}/><Brisa tipo="po"/></>}
     {arte&&<Retrato cena="leitura" src={arte} alt="" width="76" height="76" loading="lazy" decoding="async"/>}
     <div>{area!==(titulo??parte.nome)&&<small>{area}</small>}<h1>{titulo??parte.nome}</h1><p>{pergunta??parte.pergunta}</p></div>
     {acoes&&<div className="pn-acoes">{acoes}</div>}
