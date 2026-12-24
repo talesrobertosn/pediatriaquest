@@ -1,3 +1,4 @@
+import {Brisa} from "../componentes/Brisa";
 import {useState,type ReactNode} from "react";
 import {ArrowRight} from "lucide-react";
 import {useTurma} from "../componentes/Turma";
@@ -9,8 +10,8 @@ const fundos=import.meta.glob("../arte/inicio/*.webp",{eager:true,import:"defaul
 /** As duas cenas grandes da inicial: a estufa do plano e a mesa da varanda. De dia no tema claro, à noite no escuro. */
 export function Cena({lugar}:{lugar:"plano"|"convite"}){
   const {escuro}=useTurma();
-  return <img className="ini-cena" src={fundos[`../arte/inicio/${lugar}-${escuro?"noite":"dia"}.webp`]} alt=""
-    width={1000} height={640} loading="lazy" decoding="async" draggable={false}/>;
+  return <span className="ini-cena ped-moldura"><img src={fundos[`../arte/inicio/${lugar}-${escuro?"noite":"dia"}.webp`]} alt=""
+    width={1000} height={640} loading="lazy" decoding="async" draggable={false}/><Brisa tipo="folhas"/></span>;
 }
 
 export function Cabeca({id,titulo,texto,children,centro}:{id:string;titulo:string;texto?:string;children?:ReactNode;centro?:boolean}){

@@ -1,3 +1,4 @@
+import {Brisa} from "./Brisa";
 import { usePoseDaTurma } from "./PoseDaTurma";
 import { Viagem } from "./Viagem";
 import {Observatorio,useCenarioInicio} from "./Observatorio";
@@ -37,7 +38,7 @@ export function Quarto({vitrine=false,inicio=false}:{vitrine?:boolean;inicio?:bo
   return (
     <div className={vertical ? "quarto-turma vertical" : "quarto-turma"} role="group" aria-label={titulo[lugar]} data-lugar={lugar} data-noite={escuro} data-pausa={pausa} data-sossego={sossego}>
       {rio || mar ? <Viagem rio={rio} escuro={escuro}/> : lugar==="observatorio"?<Observatorio escuro={escuro}/>:<Ambiente/>}
-      {lugar==="quarto"&&<button type="button" title={luz} aria-label={luz} className="abajur" onClick={trocar} />}
+      {lugar==="rio"&&<Brisa tipo="folhas"/>}{lugar==="quarto"&&<button type="button" title={luz} aria-label={luz} className="abajur" onClick={trocar} />}
       {ordem.filter(quem => !(rio && quem==="pepe" || mar && quem==="tata")).map((quem) =>
         <Ator key={lugar+quem} pose={mar ? (quem==="gigi" ? "lupa" : "aceno") : proprias[quem]} quem={quem} pausa={pausa} vitrine={vitrine} />)}
       <div className="controle-quarto">

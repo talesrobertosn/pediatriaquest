@@ -1,3 +1,4 @@
+import {Brisa} from "../../componentes/Brisa";
 import {Ator} from "../../componentes/Quarto";
 import {proprias} from "../../componentes/Animado";
 import {useTurma} from "../../componentes/Turma";
@@ -18,7 +19,7 @@ export function SalaDaTurma({ganhos,vitrine,editar}:{ganhos:Item[];vitrine:numbe
   return <section className="estacao" aria-label="Sala da Turma">
     <div className="quarto-turma estacao-cena" data-noite={escuro} data-pausa={pausa}>
       <img className="estacao-pintura" src={escuro?noite:dia} alt="Sala de leitura na antiga estação de trem" width="1360" height="765" decoding="async" loading="lazy"/>
-      <span className="estacao-luz" aria-hidden="true"/>
+      <Brisa tipo="po"/><span className="estacao-luz" aria-hidden="true"/>
       <button type="button" className="estacao-mural" onClick={editar} aria-label="Escolher emblemas para o mural" aria-haspopup="dialog">
         {mural.length?mural.map(e=><Medalha key={e.id} id={e.id} tamanho={80}/>):<span aria-hidden="true">+</span>}
       </button>

@@ -1,3 +1,4 @@
+import {Brisa} from "../componentes/Brisa";
 import {Retrato} from "../componentes/Retrato";
 import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from "react";
 import {ArrowRight,Check,LockKeyhole,Mail,ShieldCheck} from "lucide-react";
@@ -169,7 +170,7 @@ function Avisos({venda:{compra,verPix}}:{venda:Venda}){
 function Topo({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
   const cenario=usarCenario("casa/calculadoras");
   return <section className="vd-heroi" ref={alvo} aria-labelledby="vd-titulo">
-    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}} draggable={false}/></div>
+    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}} draggable={false}/><Brisa tipo="luz"/></div>
     <div className="vd-heroi__texto">
       <p className="tr-heroi__selo">Planos do Ped Questões</p>
       <h1 id="vd-titulo">{nome?nome+", o":"O"} plantão já ocupa o seu dia. <em>O que estudar, deixe com a gente.</em></h1>
@@ -351,7 +352,7 @@ function Duvidas(){
 function Fim({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
   const cenario=usarCenario("casa/varanda");
   return <section className="vd-final" ref={alvo} aria-labelledby="vd-final">
-    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/></div>
+    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/><Brisa tipo="luz"/></div>
     <div className="vd-final__cabeca">
       <div><h2 id="vd-final">{nome?nome+", que tal":"Que tal"} deixar o próximo dia de estudo pronto?</h2>
         <p>Mensal, semestral ou anual: os três liberam os mesmos recursos.</p></div>

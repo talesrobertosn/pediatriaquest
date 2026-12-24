@@ -1,3 +1,4 @@
+import {Brisa} from "./Brisa";
 import { usePoseDaTurma } from "./PoseDaTurma";
 import { Ambiente } from "./Animado";
 import { Vinheta } from "./Vinheta";
@@ -56,7 +57,7 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     let timer: number;
     let viagem: Animation | undefined;
 
-    const centro = rota === "resumos" ? 54 : rota === "desempenho" ? 56 : 51;
+    const centro = rota === "calculadoras" && !rodape ? 66 : rota === "resumos" ? 54 : rota === "desempenho" ? 56 : 51;
     const inicio = rodape ? 12 : centro + (faixa - 1) * 20;
     if (!ator.style.left || pausa) ator.style.left = inicio + "%";
     andar(false);
@@ -90,7 +91,7 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
       clearTimeout(timer);
       if (viagem) {
         viagem.onfinish = null;
-        ator.style.left = (pista.clientWidth ? (ator.offsetLeft + (parseFloat(getComputedStyle(ator).translate)||0)) / pista.clientWidth * 100 : inicio) + "%";
+        ator.style.left = (pista.clientWidth ? (parseFloat(ator.style.left)*pista.clientWidth/100 + (parseFloat(getComputedStyle(ator).translate)||0)) / pista.clientWidth * 100 : inicio) + "%";
         viagem.cancel();
       }
     };
@@ -127,20 +128,22 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
   const destino = alvo?.quem === guia && alvo.pagina === rota ? alvo : undefined;
   // O convidado ocupa a faixa mais próxima ao toque. Os outros dois cedem passagem.
   const fila = amigos.filter(a => a !== guia);
-  const faixaGuia = destino ? Math.max(0, Math.min(2, Math.round((destino.x - 33) / 19))) : amigos.indexOf(guia);
+  const faixaGuia = destino ? Math.max(0, Math.min(2, Math.round((destino.x - (rota==="calculadoras"?46:33)) / 20))) : amigos.indexOf(guia);
   fila.splice(faixaGuia, 0, guia);
   return <div className={rodape ? "beirada" : "passeio"} data-lugar={lugar}
     role="group" aria-label={rodape ? "Passeio no rodapé" : lugares[lugar]}>
     {!rodape && <>
       {lugar==="quintal" ? <Ambiente quintal/> : <img key={fundo} className="paisagem" src={fundo}
         srcSet={lugar==="calculadoras" ? fundos[`../arte/casa/calculadoras-${escuro?"noite":"dia"}-680.webp`]+" 680w, "+fundo+" 1254w" : undefined}
-        sizes={lugar==="calculadoras"?"(max-width: 940px) 100vw, 520px":undefined} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}}/>}
-      {!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
+        sizes={lugar==="calculadoras"?"(max-width: 1160px) 100vw, 1160px":undefined} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}}/>}
+      <Brisa tipo={lugar==="ranking"?"festa":lugar==="varanda"||lugar==="quintal"?"folhas":lugar==="calculadoras"?"luz":"po"}/>{!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
         onClick={e => {
           const caixa = e.currentTarget.getBoundingClientRect();
           const x = e.detail ? (e.clientX - caixa.left) * 100 / caixa.width : 50;
-          const limite = 27;
-          chamar({ x: Math.max(limite, Math.min(100 - limite, x)), quem: guia, pagina: rota });
+          const consultorio=rota==="calculadoras";
+          const ajuste=consultorio&&matchMedia("(max-width:760px)").matches?15:0;
+          const limite = consultorio?12:27;
+          chamar({ x: Math.max(rota==="calculadoras"?46:limite, Math.min(100 - limite, x+ajuste)), quem: guia, pagina: rota });
         }} />}
     </>}
     {(rodape ? [guia] : fila).map((quem, i) =>
