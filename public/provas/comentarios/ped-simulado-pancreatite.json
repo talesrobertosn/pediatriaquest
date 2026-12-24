@@ -1,0 +1,664 @@
+{
+ "1": {
+  "conceito": "A menina chegou atrasada, e um dos exames já tinha ido embora. As enzimas do pâncreas contam uma história com data, e o dia da coleta muda a leitura.\n\n### Duas enzimas, dois calendários\n\n| | Amilase | Lipase |\n|---|---|---|\n| Começa a subir | 2 a 12 horas [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 816]] | 4 a 8 horas [[Nelson, 22ª ed., cap. 399, p. 2426]] |\n| Pico | por volta de 24 horas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]] | 24 a 48 horas [[Nelson, 22ª ed., cap. 399, p. 2426]] |\n| Continua alta | ==até 4 dias== [[cap. 399, p. 2426]] | ==8 a 14 dias a mais que a amilase== [[cap. 399, p. 2426]] |\n| De onde vem | pâncreas e glândula salivar | sobretudo pâncreas |\n\nNo quinto dia, a amilase já pode estar normal. A lipase ainda guarda o registro. Se o hospital dosa só amilase, este caso se perde.\n\nO Tratado observa que a amilase pode se normalizar até nas primeiras 24 horas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]]. E o Nelson lembra que ela já começa normal em ==10 a 15% dos pacientes== [[Nelson, 22ª ed., cap. 399, p. 2426]]. São dois motivos para não confiar nela sozinha.\n\n### Feche o diagnóstico pela regra\n\nA **pancreatite aguda** exige dois de três itens [[cap. 399, p. 2426]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1686]]:\n\n1. dor abdominal compatível;\n2. amilase **ou** lipase pelo menos 3 vezes acima do limite superior;\n3. imagem compatível.\n\nPreste atenção no \"ou\". Uma enzima basta. A menina tem dor típica e lipase seis vezes maior: dois itens.\n\n### Os livros não dão os mesmos números\n\nA sensibilidade da lipase vai de 87 a 100% no Tratado atual [[cap. 14, p. 1687]] e de 86 a 100% na 4ª edição [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 816]]. A especificidade varia bem mais: 95 a 100% no primeiro e 50 a 99% na segunda. O motivo é que outras doenças também a elevam, como insuficiência renal e doença inflamatória do intestino. Ela é o melhor exame, e não um exame perfeito.\n\n### O próximo passo\n\nUltrassonografia, para procurar cálculos e avaliar o pâncreas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1688]]. Depois, a história em busca da causa: trauma, remédio, infecção, família.\n\n> **Na prova:** dor há vários dias com amilase normal? Olhe a lipase, que demora mais a cair.\n\n### Por que esta questão foi criada\n\nO TEP de 2019, questão 50, perguntou qual enzima pedir em uma menina com cinco horas de dor, e a resposta foi lipase. Esta mudou o tempo: são cinco dias, e as duas enzimas já discordam.",
+  "correta": "**B: Sustentam pancreatite aguda, porque a amilase costuma normalizar antes da lipase.** A amilase cai em até 4 dias, e a lipase permanece alta por bem mais tempo [[Nelson, 22ª ed., cap. 399, p. 2426]]. Com dor epigástrica e lipase seis vezes acima do limite, a menina cumpre dois dos três critérios [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1686]]. A melhora da dor combina com a forma leve, que costuma se resolver em 4 a 7 dias [[Nelson, 22ª ed., cap. 399, p. 2426]]. Mesmo assim, investiga-se a causa, para evitar um novo episódio.",
+  "incorretas": {
+   "A": "**As duas sobem e caem juntas.** Sobem quase juntas, o que dá aparência de verdade. A queda é que separa as duas. Exigir ambas alteradas também contraria o critério, que pede amilase ou lipase [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1686]]. A frase levaria a mandar para casa uma criança com pancreatite, sem procurar cálculo nem remédio envolvido.",
+   "C": "**Doença da glândula salivar.** A lógica está invertida. A glândula salivar produz amilase, e uma parotidite elevaria a ==amilase com lipase normal== [[Nelson, 22ª ed., cap. 399, p. 2428]]. Aqui o que subiu foi a lipase, que vem sobretudo do pâncreas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]]. O quadro serviria a uma criança com inchaço na frente da orelha e dor ao mastigar.",
+   "D": "**Erro de laboratório.** Discordância entre exames convida a pensar em erro, e repetir um resultado estranho é prudente. Aqui ele tem explicação conhecida. Repetir justamente a amilase, daqui a uma semana, traria um valor normal e nenhuma informação. O tempo seria mais bem usado com a ultrassonografia."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "816"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426 e 2428"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1686, 1687 e 1688 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "A regra das três vezes foi feita para quem tem dor. Fora desse cenário, ela vira uma fábrica de diagnósticos errados.\n\n### Quem mais fabrica amilase\n\nA amilase não é exclusiva do pâncreas. ==Cerca de 60% da amilase do sangue, em condições normais, é salivar== [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 816]]. Quando a glândula salivar trabalha demais ou inflama, o exame sobe.\n\nO Nelson agrupa as causas de amilase alta sem pancreatite [[Nelson, 22ª ed., cap. 399, p. 2428]]:\n\n| Origem | Exemplos |\n|---|---|\n| Glândula salivar | caxumba, cálculo salivar, ==bulimia e anorexia== |\n| Outros órgãos do abdome | apendicite, obstrução, úlcera perfurada |\n| Corpo todo | cetoacidose, insuficiência renal, trauma de crânio |\n\nNa bulimia, os vômitos repetidos fazem as parótidas crescerem. É o inchaço sem dor que o enunciado descreveu.\n\n### O desempate\n\nDois recursos resolvem [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 816]] [[Nelson, 22ª ed., cap. 399, p. 2426]]:\n\n- **lipase**: normal, fala contra o pâncreas;\n- **isoamilase**: exame que separa a fração salivar da pancreática. Fica para os casos duvidosos.\n\n### Aplique o critério\n\nSão necessários dois de três itens: dor, enzima acima de 3 vezes e imagem [[cap. 399, p. 2426]]. A adolescente tem um só. ==Um critério não faz diagnóstico.==\n\n### Cetoacidose, a outra pegadinha\n\nO Tratado alerta que a **cetoacidose diabética** grave pode elevar a amilase sem indicar pancreatite [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]. E ela ainda provoca dor abdominal. É por isso que, nesses casos, o quadro é reavaliado depois de tratar a acidose. A dor costuma sumir com a hidratação e a insulina [[cap. 7, p. 217]].\n\n### O que esta adolescente precisa\n\nO achado mais importante da consulta é o transtorno alimentar. Ele pede avaliação de potássio, eletrocardiograma, peso, risco psíquico e equipe de saúde mental. Correr atrás do pâncreas desviaria a atenção do problema real.\n\n> **Na prova:** amilase alta, lipase normal e nenhuma dor: pense em saliva.\n\n### Por que esta questão foi criada\n\nNas questões do TEP sobre o tema, como a 50 de 2019, a amilase aparece entre as opções e perde para a lipase. Aqui se mostra o motivo, com um caso em que ela induz ao erro.",
+  "correta": "**D: Amilase de origem salivar, sem evidência de pancreatite.** O aumento indolor das parótidas e os vômitos provocados dão a origem da enzima. O Nelson lista os transtornos alimentares entre as causas salivares de amilase alta [[Nelson, 22ª ed., cap. 399, p. 2428]]. Com lipase normal e sem dor, falta base para pancreatite. A conduta é tratar o transtorno alimentar e conferir os eletrólitos, com atenção ao potássio, que cai com os vômitos.",
+  "incorretas": {
+   "A": "**Pancreatite, pois passou de três vezes.** Aplica corretamente o número e esquece o restante. O critério pede dois itens entre dor, enzima e imagem [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1686]]. Aqui há apenas um. A resposta estaria certa se ela tivesse dor epigástrica, ainda que a pancreatite de quem vomita muito seja uma possibilidade a considerar quando a dor surge.",
+   "B": "**Pancreatite crônica.** Aproveita a ausência de dor. A doença crônica se define por dano permanente do pâncreas, visto em imagem, com dor típica ou perda de função [[Nelson, 22ª ed., cap. 399, p. 2429]]. Não basta uma enzima. Aliás, na fase avançada as enzimas tendem a não subir, porque o tecido foi trocado por fibrose [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1698]].",
+   "C": "**Pseudocisto.** Há um fundo de verdade: amilase que permanece alta depois de uma pancreatite faz suspeitar de pseudocisto [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 816]]. Só que é preciso ter havido uma pancreatite, ou um trauma. A adolescente não tem essa história, nem dor, massa ou vômito por compressão. Os vômitos dela são provocados."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "816"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426, 2428 e 2429"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "217 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1686 e 1698 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "O que a ultrassonografia encontrou já tem nome. A dúvida real é se este menino pertence ao grupo que se observa ou ao grupo em que se intervém.\n\n### Que coleção é essa\n\n**Pseudocisto** é um acúmulo de líquido com parede inflamatória definida, sem material sólido. O nome \"pseudo\" vem do fato de a parede não ter revestimento próprio. ==Em geral ele só amadurece depois de 4 semanas== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1689]] [[Nelson, 22ª ed., cap. 399, p. 2429]].\n\nO trauma é a origem mais ligada a ele. A frequência varia de 8 a 41% das crianças com pancreatite, com taxas mais altas nas traumáticas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]]. A edição anterior do Tratado falava em 10 a 20% [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 819]].\n\n### Observar ou drenar\n\n| Observa | Intervém |\n|---|---|\n| sem sintomas | ==dor, vômitos, efeito de massa== |\n| estável ou diminuindo | crescendo, sem chance de regredir |\n| sem infecção | infecção ou sangramento |\n\nFontes: [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693 e 1699]] [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 819]].\n\nO tamanho sozinho não manda. Um cisto grande em criança que come e cresce pode esperar. Este menino vomita, emagrece, e a coleção aumentou.\n\n### Antes de drenar, o mapa\n\nO Nelson recomenda a **colangiorressonância** antes de drenar um pseudocisto [[Nelson, 22ª ed., cap. 399, p. 2431]]. É uma ressonância que desenha os ductos da bile e do pâncreas, sem radiação. O motivo é prático: o guidão pode ter rompido o ducto principal. Se ele continua vazando, a coleção volta depois da drenagem.\n\n### Os caminhos da drenagem\n\n- por endoscopia, através do estômago ou da papila;\n- por punção na pele, guiada por ultrassom;\n- por cirurgia aberta ou laparoscópica.\n\nA escolha depende de tamanho, local e anatomia [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]]. Os métodos menos invasivos são os preferidos.\n\n### Mude um dado\n\nMesma coleção, menino sem sintomas e exame mostrando redução: acompanhar com ultrassom. ==Pseudocisto que diminui não se fura.==\n\n> **Na prova:** pseudocisto se trata pelo que ele causa. Sintoma, crescimento ou infecção pedem drenagem.\n\n### Por que esta questão foi criada\n\nO TEP de 2004, questão 9, parou no diagnóstico: massa no abdome, ultrassonografia, pseudocisto. Esta segue adiante e pergunta o que fazer com ele. A FGV cobrou a indicação de intervir em prova de 2026.",
+  "correta": "**A: Planejar a drenagem, depois de estudar os ductos por colangiorressonância.** O menino tem três razões para intervir: sintomas, crescimento e perda de peso. A parede definida, com sete semanas, mostra uma coleção madura [[Nelson, 22ª ed., cap. 399, p. 2429]], o que torna a drenagem mais segura. A colangiorressonância antes do procedimento é recomendação do Nelson [[cap. 399, p. 2431]], porque pode revelar um defeito do ducto que precise de tratamento junto.",
+  "incorretas": {
+   "B": "**Todo pseudocisto regride sozinho.** Muitos são assintomáticos e podem ser acompanhados [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]], e daí vem a opção. A palavra \"todo\" a derruba. Este está crescendo e já atrapalha a alimentação. Mandar para casa expõe o menino à desnutrição e às complicações, como infecção, que atinge 10 a 15% dos casos [[cap. 14, p. 1693]], e sangramento.",
+   "C": "**Retirar o pâncreas.** Resolve a coleção à custa de diabetes e de má digestão pelo resto da vida. Nada no caso pede isso. A cirurgia raramente é necessária na criança com pancreatite, e as coleções são tratadas de preferência por endoscopia ou punção [[Nelson, 22ª ed., cap. 399, p. 2428]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]]. A urgência também não existe, pois não há choque nem sangramento.",
+   "D": "**Seis semanas de antibiótico.** Não há febre nem sinal de infecção, e o líquido do pseudocisto é, em princípio, estéril. O antibiótico tampouco reduz o volume ou alivia a compressão. Ele entraria como parceiro da drenagem se a coleção estivesse infectada, situação sugerida por febre, piora da dor ou gás na imagem [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1692]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1689, 1692, 1693 e 1699 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2428, 2429 e 2431"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "819"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Líquido ao lado do pâncreas assusta quando aparece no laudo. A maioria dessas imagens se resolve sem que ninguém encoste nela. Para saber qual é qual, faça duas perguntas.\n\n### Quanto tempo tem, e do que é feita\n\n| | Antes de 4 semanas, sem parede | Depois de 4 semanas, com parede |\n|---|---|---|\n| Só líquido (pancreatite edematosa) | ==coleção líquida aguda== | pseudocisto |\n| Líquido com tecido morto (pancreatite necrosante) | coleção necrótica aguda | necrose encapsulada |\n\nÉ a classificação de ATLANTA, revisada em 2012 [[Nelson, 22ª ed., cap. 399, p. 2429]]. Dois eixos, quatro nomes.\n\nO caso está no primeiro quadrado: dez dias, líquido homogêneo, sem parede, pancreatite leve.\n\n### Por que esperar\n\nAs coleções agudas de líquido ==tendem a se resolver espontaneamente== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]]. O corpo reabsorve o líquido quando a inflamação cede. Drenar cedo traz dois problemas: não há parede para segurar o dreno, e a agulha pode levar bactérias a um líquido estéril.\n\n### O que muda o plano\n\nVolte a investigar se houver [[cap. 14, p. 1689]]:\n\n- dor que retorna;\n- febre;\n- nova subida das enzimas.\n\nNesses casos, tomografia ou ressonância mostram melhor a complicação [[cap. 14, p. 1689]].\n\n### O acompanhamento\n\nEla está bem, então come e vai para casa. A ultrassonografia é repetida em algumas semanas. Se a coleção sumiu, assunto encerrado. ==Se ainda existe depois de 4 semanas e ganhou parede, passa a se chamar pseudocisto==, e mesmo assim só se intervém quando há sintoma, crescimento ou infecção [[cap. 14, p. 1693]].\n\n### A palavra \"abscesso\"\n\nProvas antigas usam muito esse termo. A classificação revisada prefere falar em **necrose infectada** ou em coleção infectada. O sentido prático é o mesmo: pus e bactéria, em criança doente. Uma menina que come sem dor e sem febre não tem isso.\n\n> **Na prova:** antes de 4 semanas e sem parede, não é pseudocisto. Bem clinicamente, observa.\n\n### Por que esta questão foi criada\n\nNo TEP de 1999, questão 49, as complicações esperadas da pancreatite eram pseudocisto e abscesso. Esta mostra a coleção que vem antes das duas e que costuma ser confundida com elas no laudo.",
+  "correta": "**C: Coleção líquida aguda; acompanhar, pois tende a desaparecer.** Tempo curto, líquido homogêneo e ausência de parede definem a coleção líquida aguda [[Nelson, 22ª ed., cap. 399, p. 2429]]. O Tratado informa que ela costuma se resolver sozinha [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]]. A menina está bem, o que dá segurança para apenas acompanhar com ultrassonografia. Oriente a família a voltar se houver dor, febre ou vômitos, que são os sinais de complicação.",
+  "incorretas": {
+   "A": "**Pseudocisto, drenar.** Erra no nome e na conduta. Faltam a parede e o tempo: ele costuma levar mais de 4 semanas para se formar [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1689]]. Mesmo que fosse um, a menina não tem sintomas, e a observação seria aceitável [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 819]]. A opção acerta apenas em lembrar que a via endoscópica é uma boa forma de drenar.",
+   "B": "**Abscesso, antibiótico e punção.** Seria uma criança com outro aspecto: febre, dor que volta, queda do estado geral, talvez gás dentro da coleção [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1692]]. Antibiótico preventivo não é recomendado na pancreatite [[Nelson, 22ª ed., cap. 399, p. 2428]]. E a punção de um líquido estéril cria o risco que se queria evitar.",
+   "D": "**Necrose encapsulada.** Exige pancreatite necrosante, conteúdo com restos sólidos e mais de 4 semanas [[Nelson, 22ª ed., cap. 399, p. 2429]]. Nenhum dos três está presente. A conduta também contraria a orientação atual, que é adiar a intervenção para depois de 4 semanas sempre que possível [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]]. Operar cedo tecido inflamado e mal delimitado sangra mais."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2428 e 2429"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1689, 1692 e 1693 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "819"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "O pâncreas mora no fundo do abdome, encostado na coluna. Para machucá-lo em uma criança pequena, é preciso uma força concentrada, como a de um soco ou um pontapé. Uma queda do sofá dificilmente faz isso.\n\n### Trauma é causa importante, e nem sempre é acidente\n\nO trauma fechado do abdome está entre as causas mais comuns de pancreatite na criança [[Nelson, 22ª ed., cap. 399, p. 2426]], e a 4ª edição do Tratado o coloca como a principal [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 814]]. Em geral é guidão de bicicleta ou acidente de carro. Mas os livros incluem ==maus-tratos== na mesma lista [[Nelson, 22ª ed., cap. 399, p. 2427]] [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 814]].\n\nA pergunta útil é: ==a história explica a lesão?==\n\n### Os três alertas deste caso\n\n1. **Versões que não combinam.** Sofá ou escada?\n2. **Manchas de cores diferentes.** Sugerem mais de um momento. A cor não permite dar data exata.\n3. **Local incomum.** Quem cai brincando machuca testa, joelho, canela. Abdome e dorso são regiões protegidas.\n\n### O que fazer hoje, em ordem\n\n| Frente | Medidas |\n|---|---|\n| Tratar | volume, analgesia, sinais vitais |\n| Procurar | outras lesões abdominais, fraturas, lesão de crânio |\n| Proteger | internar, sem alta com possível agressor |\n| Registrar | descrever as lesões e as falas, com as palavras usadas |\n| Notificar | suspeita já basta |\n\nO Tratado orienta que, na suspeita, a notificação aos órgãos de proteção, como o ==Conselho Tutelar==, seja feita, e lembra que é um dever legal dado pelo Estatuto da Criança e do Adolescente [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 5.2, p. 510]]. O médico não precisa provar quem fez.\n\n### O abdome merece respeito\n\nEntre as vítimas de agressão maiores e adolescentes, a lesão abdominal é a segunda causa de morte [[cap. 5.2, p. 510]]. Na criança pequena ela é menos frequente, e por isso mais fácil de passar despercebida. O mesmo golpe pode romper fígado ou baço e formar hematoma no duodeno. Queda da hemoglobina, dor crescente ou vômito bilioso exigem imagem e cirurgião.\n\n### Como falar com a família\n\nSem acusar e sem esconder. \"Estas lesões precisam ser mais bem entendidas. Ela vai ficar internada, e a equipe de proteção vai acompanhar.\" Discutir com o agressor pode pôr a criança em perigo.\n\n> **Na prova:** pancreatite em criança pequena, com história que não explica as marcas: suspeitar de violência, proteger e notificar.\n\n### Por que esta questão foi criada\n\nO TEP de 1999, questão 49, deu a queda de bicicleta como pista da causa. Lá a história explicava a lesão. Aqui o trauma também é a causa, só que a história não fecha, e isso muda a conduta.",
+  "correta": "**C: Internar, procurar outras lesões e notificar a suspeita de violência.** Internar trata a pancreatite e protege a menina ao mesmo tempo. A busca de outras lesões é necessária porque o trauma abdominal intencional costuma vir acompanhado, com risco para fígado, baço e duodeno [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 5.2, p. 510]]. A notificação se faz com a suspeita, por dever legal [[cap. 5.2, p. 510]]. As versões diferentes, as manchas e a pancreatite são motivo suficiente.",
+  "incorretas": {
+   "A": "**Alta com retorno.** Já seria inadequada pela pancreatite, em criança de 2 anos com vômitos e lipase dez vezes maior. O problema mais sério é devolver a menina ao ambiente onde se machucou. Melhora da dor não significa segurança. O retorno em uma semana só cabe quando a causa está clara e a casa é segura.",
+   "B": "**Teste genético primeiro.** As causas genéticas são importantes na pancreatite que se repete ou sem explicação [[Nelson, 22ª ed., cap. 399, p. 2430]]. Este é o primeiro episódio, e há uma explicação visível na pele. O resultado demora semanas. Adiar a proteção por causa dele deixaria o mais urgente para depois.",
+   "D": "**Registrar acidente doméstico.** Aceita a versão mais confortável. Prevenir quedas é parte da consulta de rotina, e por isso a frase parece pediátrica. Mas uma queda baixa não explica pancreatite com manchas no dorso e no abdome. Escrever \"acidente\" no prontuário, além de impreciso, pode atrapalhar a proteção futura."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426, 2427 e 2430"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "814"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 6 (Causas externas: acidentes e violências), cap. 5.2 (Violência física)",
+    "pagina": "510 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Formigamento em volta da boca, cãibra nas mãos e QT longo. Três sinais, um só íon. O que o pâncreas tem a ver com ele é uma pequena aula de química.\n\n### Sabão dentro do abdome\n\n1. O pâncreas inflamado deixa escapar **lipase**.\n2. A lipase cai sobre a gordura vizinha e quebra os triglicerídeos.\n3. Sobram **ácidos graxos livres**.\n4. ==Os ácidos graxos se juntam ao cálcio e formam um sal, em uma reação chamada saponificação== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]].\n5. O cálcio do sangue é puxado para lá e cai.\n\nÉ a mesma reação que transforma gordura em sabão. As áreas atingidas da gordura ficam esbranquiçadas [[cap. 14, p. 1687]].\n\n### Do cálcio baixo ao sintoma\n\nO cálcio estabiliza a membrana do nervo e do músculo. Quando falta, eles disparam à toa. Daí o formigamento, a cãibra, o espasmo e, nos casos graves, a convulsão. No coração, a fase de recuperação da célula se alonga, e o QT aumenta.\n\n### Um exame que também mede gravidade\n\nCálcio baixo não é só um sintoma a corrigir. O Tratado o põe em um conjunto que reflete ==doença mais progressiva== [[cap. 14, p. 1687]]:\n\n- hipocalcemia;\n- oxigênio baixo com albumina baixa;\n- ureia, glicose e desidrogenase lática altas.\n\nO escore pediátrico descrito na 4ª edição usa cálcio abaixo de 8,3 mg/dL nas primeiras 48 horas como um dos pontos [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 815]].\n\n### Confira antes de concluir\n\nParte do cálcio viaja preso à albumina, que também cai na pancreatite. O cálcio total pode parecer baixo sem que a fração ativa esteja. ==O cálcio iônico esclarece.== Dose junto o magnésio, porque sua falta impede a correção.\n\n### Conduta\n\nCriança com sintoma e QT longo recebe cálcio na veia, devagar, com monitor cardíaco. Sem sintomas, a correção é cautelosa, acompanhando o iônico e a doença de base.\n\n> **Na prova:** pancreatite com formigamento e QT longo é hipocalcemia por saponificação da gordura.\n\n### Por que esta questão foi criada\n\nNa questão 11 do TEP de 1998, o QT prolongado estava entre as opções e não era a resposta, que era a amilase. Aqui ele volta em um paciente com cálcio baixo e mostra quando faz sentido.",
+  "correta": "**A: Cálcio baixo, porque ele se liga aos ácidos graxos liberados da gordura.** A necrose de gordura liberou ácidos graxos, que se combinaram com o cálcio [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]]. Os lábios, as mãos e o eletrocardiograma mostram a repercussão. O Nelson inclui a hipocalcemia entre as alterações laboratoriais da pancreatite e entre os achados da forma grave [[Nelson, 22ª ed., cap. 399, p. 2426]]. Confirme com cálcio iônico, trate e reavalie a gravidade do quadro como um todo.",
+  "incorretas": {
+   "B": "**Cálcio alto.** A relação entre cálcio alto e pancreatite existe, e fica no sentido contrário: a ==hipercalcemia é causa rara== de pancreatite, por ativar enzimas dentro do pâncreas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1696]]. Ela encurta o QT, em vez de alongar, e provoca sede, constipação e fraqueza. Neste menino, os sinais são de excitabilidade aumentada, típicos da falta.",
+   "C": "**Potássio alto.** A alteração assusta e também aparece no eletrocardiograma, mas com onda T alta e pontuda e QRS largo, não com QT longo. A lipase age sobre a gordura, e não há destruição de hemácias nessa explicação. O potássio subiria se houvesse falência renal, que o enunciado não descreve.",
+   "D": "**Sódio baixo.** Pode acontecer em criança que recebe soro pobre em sódio. O quadro seria de dor de cabeça, vômito, sonolência e convulsão. O mecanismo oferecido é inventado, pois a amilase digere amido e não regula água no rim. Formigamento nos lábios e QT longo não fazem parte da hiponatremia."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1687 e 1696 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "815"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Ela esteve muito doente ontem e hoje respira sozinha. Que rótulo dar? A classificação responde com um relógio, e o ponteiro para em 48 horas.\n\n### Três formas\n\n| Forma | Disfunção de órgão | Complicação |\n|---|---|---|\n| Leve | não | não |\n| ==Moderadamente grave== | ==sim, por menos de 48 horas== | ou complicação local ou sistêmica |\n| Grave | sim, por ==mais de 48 horas== | pode haver |\n\nFonte: [[Nelson, 22ª ed., cap. 399, p. 2426]].\n\nA forma leve é a mais comum na criança e melhora na primeira semana. A grave é incomum, com mortalidade em torno de 20% [[cap. 399, p. 2426]].\n\n### O que conta como disfunção\n\nO Tratado traz uma tabela por sistemas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1690]]. Alguns itens:\n\n- **respiratório**: precisar de ventilação, invasiva ou não;\n- **renal**: creatinina com o dobro do valor basal ou do limite para a idade;\n- **cardiovascular**: hipotensão ou droga vasoativa, depois de 40 mL/kg de volume em 1 hora;\n- **neurológico**: queda do nível de consciência.\n\nA menina preencheu dois: o respiratório e o renal.\n\n### Por que 48 horas\n\nA falência que passa logo reflete uma inflamação forte que o suporte conseguiu vencer. A que persiste mostra que o corpo entrou em um ciclo próprio, com risco de infecção e morte. ==O tempo separa melhor os prognósticos do que o número de órgãos.==\n\nUma consequência prática: no primeiro dia ninguém sabe a classificação final. Escreve-se \"pancreatite com disfunção de órgão, em evolução\", e reavalia-se.\n\n### E se a disfunção não existisse?\n\nUma criança sem falência de órgão, com necrose estéril na tomografia, também seria moderadamente grave, agora pela complicação local [[Nelson, 22ª ed., cap. 399, p. 2426]].\n\n> **Na prova:** nenhuma disfunção, leve. Passou antes de 48 horas, moderada. Passou de 48 horas, grave.\n\n### Por que esta questão foi criada\n\nO TEP de 1998, questão 11, descreveu pancreatite com derrame pleural e pediu o exame que confirmava. A gravidade ficou sem pergunta. Este caso usa a classificação pediátrica atual, que ainda não existia naquela prova.",
+  "correta": "**B: Moderadamente grave, porque a disfunção de órgão durou menos de 48 horas.** Houve disfunção de dois sistemas, pela ventilação e pela creatinina [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1690]], e ela cedeu em 30 horas. Disfunção que dura menos de 48 horas define a forma moderadamente grave [[Nelson, 22ª ed., cap. 399, p. 2426]]. O Nelson descreve prognóstico excelente nesse grupo, com recuperação às vezes mais lenta. Ela ainda deve ser observada, porque complicações locais podem surgir nas semanas seguintes.",
+  "incorretas": {
+   "A": "**Leve, porque se recuperou.** O desfecho bom confunde. A classificação olha o que aconteceu no caminho. Na forma leve não há falência de órgão nem complicação [[Nelson, 22ª ed., cap. 399, p. 2426]], e esta menina precisou de ventilação. Seria leve se tivesse ficado só com dor e vômitos, com volume e analgesia, e melhorado na primeira semana.",
+   "C": "**Grave, por mais de um órgão.** É o erro mais compreensível, porque dois órgãos falhando impressionam. A definição da forma grave exige que a falência dure mais de 48 horas, em um ou em vários órgãos [[Nelson, 22ª ed., cap. 399, p. 2426]]. Se amanhã ela ainda precisasse de ventilação, a resposta passaria a ser esta.",
+   "D": "**Depende da lipase.** A lipase entra no diagnóstico, e não na definição de gravidade. O Tratado afirma que o nível das enzimas não se correlaciona com a gravidade [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]]. Valor muito alto no primeiro dia pode servir de alerta em alguns estudos [[Nelson, 22ª ed., cap. 399, p. 2426]], mas não muda a categoria de quem já teve a evolução observada."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1687 e 1690 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "O laudo de Ana vem em vermelho, com um número enorme. O de Bia parece modesto. Quem vai dar trabalho nesta noite é Bia, e a pista está nos sinais vitais.\n\n### O que a lipase diz e o que ela cala\n\nA lipase diz que há pancreatite. ==Não diz quanto o corpo está sofrendo.== O Tratado afirma que o nível das enzimas não se relaciona com a gravidade [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]], e que a lipase da admissão não previu doença grave nem tempo de internação [[cap. 14, p. 1688]].\n\n### Os livros divergem um pouco\n\nO Nelson registra que lipase ==acima de 7 vezes== o limite, nas primeiras 24 horas, ==pode== prever curso grave [[Nelson, 22ª ed., cap. 399, p. 2426]]. A 4ª edição do Tratado cita um estudo na mesma linha [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 816]]. A edição atual usa o corte de 7 vezes para triagem, por ser sensível, sem valor de definição [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1688]].\n\nConclusão honesta: lipase muito alta é motivo para observar, e não para rotular. Ana também fica internada e é reavaliada.\n\n### O sinal que pesa: SIRS\n\n**SIRS** é a síndrome da resposta inflamatória sistêmica. Na criança, exige ao menos dois critérios, e ==um deles tem de ser temperatura ou leucócitos== [[cap. 14, p. 1688]]:\n\n| Critério | Bia, 8 anos | Limite da tabela, 6 a 10 anos |\n|---|---|---|\n| Temperatura | 39,2 °C | acima de 38,5 °C |\n| Frequência cardíaca | 158 bpm | acima de 140 bpm |\n| Frequência respiratória | 38 irpm | acima de 30 irpm |\n| Leucócitos | 19.000/mm3 | acima de 11.000/mm3 |\n\nLimites: [[cap. 14, p. 1689]]. Bia tem os quatro. O Tratado considera a SIRS na admissão um achado simples para prever quem corre risco de forma grave [[cap. 14, p. 1688]].\n\n### O que muda no cuidado de Bia\n\nLeito monitorizado, volume com reavaliações, diurese medida, saturação contínua, creatinina, cálcio e gasometria. Sinais vitais pelo menos a cada 4 horas nas primeiras 48 horas [[cap. 14, p. 1691]], e bem mais vezes se ela piorar.\n\n> **Na prova:** a enzima confirma a doença; o paciente mostra a gravidade.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, questão 45, pediu o exame mais específico, e a lipase foi a resposta. Muita gente leva essa vitória longe demais e usa o número para medir gravidade. Este caso corrige o excesso.",
+  "correta": "**D: Bia, porque a resposta inflamatória na admissão indica maior risco de gravidade.** Bia preenche os quatro critérios de SIRS da tabela para 6 a 10 anos [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1689]], e a presença da síndrome na admissão ajuda a prever a forma grave [[cap. 14, p. 1688]]. Febre alta também obriga a procurar outra infecção. A vigilância precisa ser estreita nas primeiras 48 horas, período em que uma disfunção de órgão costuma se revelar e em que o volume faz mais diferença.",
+  "incorretas": {
+   "A": "**Lipase mede a destruição.** A ideia parece lógica: mais enzima no sangue, mais célula rompida. Os estudos com crianças não confirmaram essa relação [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]]. Pode haver lipase altíssima em pâncreas apenas inchado. E pâncreas já destruído pode liberar pouca enzima.",
+   "B": "**As duas igualmente.** Três vezes o limite serve para o diagnóstico, e nisso elas empatam. O risco é outra pergunta. Tratar as duas do mesmo modo faria Bia receber menos atenção do que precisa. A opção seria razoável se as duas tivessem sinais vitais normais e boa diurese.",
+   "C": "**Acima de sete vezes define grave.** Usa um dado real do Nelson, com um verbo trocado. O livro diz que esse valor pode prever um curso grave [[Nelson, 22ª ed., cap. 399, p. 2426]]. Quem define a forma grave é a falência de órgão por mais de 48 horas. Pela regra desta opção, Ana receberia um rótulo pesado sem ter nenhum órgão comprometido."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1687, 1688, 1689 e 1691 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "816"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "O pâncreas inflamado vaza. O líquido sai dos vasos, a criança vomita, e a circulação encolhe. Este menino já mostra isso no dedo: quatro segundos para a cor voltar.\n\n### Por que o volume trata o próprio pâncreas\n\nCom pouco sangue circulando, os vasos pequenos do pâncreas entopem com microtrombos, e o tecido pode morrer. Hidratar cedo ==corrige a circulação e tenta preservar a glândula== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]].\n\n### A conta, passo a passo\n\n**1. O bolo.** Com sinais de má perfusão, 10 a 20 mL/kg [[cap. 14, p. 1691]].\n\n- 10 mL × 20 kg = 200 mL\n- 20 mL × 20 kg = 400 mL\n\n**2. A manutenção de um dia**, pela regra de HOLLIDAY e SEGAR [[Harriet Lane, 24ª ed., cap. 11, p. 308]].\n\n- Primeiros 10 kg: 100 mL/kg = 1.000 mL\n- Do 11º ao 20º kg: 50 mL/kg = 500 mL\n- Total: 1.500 mL em 24 horas, ou cerca de 63 mL/h\n\n**3. O aumento.** De ==1,5 a 2 vezes a manutenção, por 24 a 48 horas== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]].\n\n- 62,5 × 1,5 = 94 mL/h\n- 62,5 × 2 = 125 mL/h\n\n### Que soro usar\n\n| Fonte | Preferência |\n|---|---|\n| Tratado, 6ª ed. | Ringer lactato ou soro fisiológico [[cap. 14, p. 1691]] |\n| Nelson | Ringer lactato [[Nelson, 22ª ed., cap. 399, p. 2428]] |\n| Harriet Lane | Ringer lactato, por possível menor risco de formas mais graves [[Harriet Lane, 24ª ed., cap. 12, p. 347]] |\n| Tratado, 4ª ed. | preferia o soro fisiológico e, depois do bolo, 80 a 100% da manutenção [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 817]] |\n\nA tendência atual é o Ringer. Na opção correta, \"cristaloide isotônico\" abrange os dois.\n\n### Mais não é sempre melhor\n\nO Nelson manda ==evitar excesso== e ajustar o volume pelos sinais vitais e pela função do rim [[Nelson, 22ª ed., cap. 399, p. 2428]]. Volume demais vai parar no pulmão e na barriga. Por isso, a velocidade alta só é segura com reavaliação: frequência cardíaca, enchimento capilar, diurese, saturação e ausculta. Melhorou, reduz.\n\n> **Na prova:** má perfusão pede bolo de 10 a 20 mL/kg; depois, 1,5 a 2 vezes a manutenção, com vigilância.\n\n### Por que esta questão foi criada\n\nO menino da questão 45 do TEP de 2016 chegou \"desidratado\", e o enunciado não perguntou o que fazer com isso. A hidratação é a primeira ordem da prescrição, e aqui vem com a conta.",
+  "correta": "**C: Cristaloide isotônico, 200 a 400 mL em bolo, e depois 94 a 125 mL/h, com reavaliações.** O bolo é indicado porque a frequência cardíaca e o enchimento capilar mostram má perfusão [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]]. Para 20 kg, 10 a 20 mL/kg dão 200 a 400 mL, e 1,5 a 2 vezes a manutenção dão 94 a 125 mL/h. A expressão \"com reavaliações\" é parte da resposta: sem ela, o plano se tornaria perigoso para o pulmão.",
+  "incorretas": {
+   "A": "**Soro glicosado em bolo.** Os volumes parecem familiares, mas o líquido está errado. A glicose é consumida, sobra água, e ela sai dos vasos. A expansão falha, o sódio pode cair e a glicemia sobe, em doença que já tende a elevá-la [[Nelson, 22ª ed., cap. 399, p. 2426]]. Bolo se faz com cristaloide isotônico, em qualquer causa de má perfusão.",
+   "B": "**Metade da manutenção.** Nasce do medo do edema pulmonar, que é real em pancreatite grave. Aplicada a um menino desidratado e mal perfundido, piora a circulação do pâncreas e dos rins. Restringir pode ser necessário depois, se houver sobrecarga. Na chegada, ele precisa do contrário.",
+   "D": "**Sem bolo, pois a pressão é normal.** Na criança, a pressão se mantém até tarde, à custa de coração acelerado e vasos contraídos. A frequência de 150 bpm e o enchimento de 4 segundos já dizem que falta volume. A taxa também ficou na manutenção simples, abaixo do recomendado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]]. Serviria a uma criança bem hidratada e já em melhora."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1691 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 11 (Fluids and Electrolytes)",
+    "pagina": "308"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426 e 2428"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 12 (Gastroenterology)",
+    "pagina": "347"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "817"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "A frase do colega circula há gerações, e já esteve em livro. Vale examiná-la com respeito e, em seguida, medicar a menina.\n\n### De onde vem o medo\n\nO **esfíncter de ODDI** é o anel de músculo por onde bile e suco pancreático chegam ao duodeno. Opioides podem aumentar seu tônus. O raciocínio foi: porta mais fechada, suco represado, pancreatite pior.\n\nFaltou a prova. O Tratado de 2025 diz que ==não há evidência de que a morfina cause eventos adversos nesse esfíncter== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]].\n\n### Como os livros mudaram\n\n| Livro | Posição |\n|---|---|\n| UTI pediátrica da Santa Casa (2015) | não usar derivados da morfina [[UTI pediátrica Santa Casa, 2015, cap. 68, p. 1047]] |\n| Tratado, 4ª ed. (2017) | morfina se necessária, evitando doses altas [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 818]] |\n| Tratado, 6ª ed. (2025) | morfina ou outro opioide, se não responder aos analgésicos comuns [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]] |\n| Nelson, 22ª ed. (2025) | analgesia em dose adequada, muitas vezes com opioide [[Nelson, 22ª ed., cap. 399, p. 2428]] |\n\nO enunciado cita as fontes recentes por isso. Uma prova antiga poderia dar outra resposta.\n\n### A escada\n\n1. Paracetamol ou anti-inflamatório. O anti-inflamatório exige rim funcionando e boa hidratação.\n2. ==Dor que não cede: opioide na veia== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]] [[Harriet Lane, 24ª ed., cap. 12, p. 346]].\n3. Escala de dor antes e depois de cada dose.\n4. Vigiar sedação, respiração, saturação, náusea e intestino preso.\n\n### Dor é tratamento e também informação\n\nCriança com dor respira curto e colapsa a base do pulmão. Não anda, não come. Tratar a dor facilita a dieta precoce, que melhora a evolução.\n\nE a dor que volta a crescer, apesar de analgesia que vinha funcionando, é sinal de alerta. Aí se procura complicação. ==Para notar essa mudança, a dor precisa ter sido controlada antes.==\n\n> **Na prova:** pancreatite com dor que não cede a analgésico comum recebe opioide. O esfíncter não é motivo para negar.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, questão 45, descreveu dor intensa e posição encolhida. Perguntou o exame e deixou o alívio de lado. Esta trata da dor e de um mito que ainda atrasa a analgesia.",
+  "correta": "**A: Prescrever opioide venoso em dose adequada e monitorar.** Os dois livros recentes apoiam o opioide quando a analgesia simples falha [[Nelson, 22ª ed., cap. 399, p. 2428]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]]. \"Dose adequada e monitorar\" resume a segurança: ajustar ao peso, reavaliar a dor em minutos, observar respiração e saturação. Conforme ela melhora, reduz-se a dose e volta-se à via oral. Náusea e constipação são efeitos comuns e devem ser previstos.",
+  "incorretas": {
+   "B": "**Sem opioide, com antiespasmódico.** Essa era a orientação do livro de UTI de 2015 [[UTI pediátrica Santa Casa, 2015, cap. 68, p. 1047]], o que explica a persistência da prática. O antiespasmódico age em cólica de órgão oco. A dor da pancreatite vem da inflamação e da pressão dentro da glândula [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]], e responde pouco a ele. A menina seguiria chorando.",
+   "C": "**Corticoide.** Ele tem lugar em uma forma rara, a pancreatite autoimune, que responde bem [[Nelson, 22ª ed., cap. 399, p. 2431]]. Na aguda comum, não deve ser usado de rotina [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 818]]. Há ainda uma ironia: o corticoide consta na lista de remédios ligados à pancreatite [[Nelson, 22ª ed., cap. 399, p. 2427]]. Não é analgésico para este caso.",
+   "D": "**Suspender para não mascarar.** O receio vem do abdome agudo sem diagnóstico, e mesmo lá já foi abandonado. Aqui o diagnóstico está feito. Deixar sentir dor não protege ninguém, e o acompanhamento se faz por sinais vitais, exame e laboratório. A dor controlada até facilita perceber uma piora verdadeira."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1691 da edição digital"
+   },
+   {
+    "livro": "UTI pediátrica, Santa Casa de São Paulo",
+    "edicao": "2015",
+    "capitulo": "Cap. 68 (Pancreatite)",
+    "pagina": "1047"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "818"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2427, 2428 e 2431"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 12 (Gastroenterology)",
+    "pagina": "346"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Um menino intubado não come pela boca, e isso costuma empurrar a decisão para a veia. O intestino dele, porém, está funcionando e pedindo serviço.\n\n### O que o jejum faz\n\nSem alimento na luz, a mucosa do intestino afina, as bactérias proliferam e a barreira deixa passar germes para o sangue [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 818]]. Na pancreatite grave, essa passagem é uma das rotas para infectar o tecido morto. ==A dieta enteral é usada, em parte, para evitar essa translocação== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]].\n\nEm estudos com adultos reunidos na 4ª edição do Tratado, a via enteral reduziu infecção e morte em comparação com a parenteral [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 818]].\n\n### O que recomendar\n\n| Situação | Conduta |\n|---|---|\n| Leve | dieta comum pela boca, cedo |\n| ==Moderada ou grave, já estável== | ==via enteral dentro de 72 horas== |\n| Não atinge as calorias em 1 semana | somar parenteral à enteral |\n| Íleo, fístula complexa, síndrome compartimental | parenteral, e voltar à enteral assim que possível |\n\nFonte: [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691 e 1692]].\n\nA palavra-chave é **estável**. Em choque, o intestino recebe pouco sangue, e a dieta espera. Este menino já saiu dessa fase.\n\n### Estômago ou jejuno?\n\nA teoria favorecia o jejuno: quanto mais longe do duodeno, menos estímulo ao pâncreas. Dois estudos pequenos compararam as vias e ==não acharam diferença de resultado== [[cap. 14, p. 1692]]. A sonda gástrica entra em minutos, à beira do leito. A jejunal costuma exigir endoscopia, com sedação [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 818]]. Ela fica para quem vomita ou não esvazia o estômago.\n\n### Que fórmula\n\nNão é preciso fórmula especial nem imunonutrição [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1692]]. Começa-se devagar, observando vômito, distensão e dor.\n\n> **Na prova:** pancreatite grave estabilizada: enteral em até 72 horas, pelo estômago ou pelo jejuno. Parenteral é o plano B.\n\n### Por que esta questão foi criada\n\nO TEP de 1998, questão 11, parou no exame que confirma a pancreatite. A dieta apareceu em provas de 2025, como a do ENARE e a da FGV, sempre na forma leve. Esta leva a pergunta para a UTI, onde o jejum ainda é mais comum.",
+  "correta": "**D: Dieta por sonda, gástrica ou jejunal, iniciada dentro de 72 horas.** Ele está estável, tem ruídos intestinais e está dentro do prazo de 72 horas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1692]]. A sonda resolve a falta da boca. A escolha entre estômago e jejuno depende da tolerância, já que os resultados foram parecidos [[cap. 14, p. 1692]]. O Nelson situa o início em 2 a 3 dias, com menos complicações e internação mais curta [[Nelson, 22ª ed., cap. 399, p. 2428]].",
+  "incorretas": {
+   "A": "**Jejum até normalizar a lipase.** A enzima pode continuar alta por mais de uma semana [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]]. Amarrar a comida a ela condenaria um menino em estado de alto consumo a perder massa muscular. A lipase serve para o diagnóstico. Para a dieta, valem estabilidade, vômitos, distensão e ruídos.",
+   "B": "**Parenteral para o pâncreas descansar.** O descanso do pâncreas foi a regra por décadas, inclusive em livros como o de UTI de 2015, que propunha jejum [[UTI pediátrica Santa Casa, 2015, cap. 68, p. 1046]]. O custo é o cateter, a infecção e o intestino atrofiado. A parenteral tem indicação quando a via enteral não é possível, o que não se aplica a este menino.",
+   "C": "**Só no jejuno.** Acerta na via enteral e exagera na exigência. Esperar a endoscopia atrasa a dieta e acrescenta um procedimento em paciente grave [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 818]]. A posição jejunal é útil quando a gástrica falha, por vômitos repetidos ou estômago que não esvazia. Transformar a alternativa em condição é o erro."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "818"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1687, 1691 e 1692 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2428"
+   },
+   {
+    "livro": "UTI pediátrica, Santa Casa de São Paulo",
+    "edicao": "2015",
+    "capitulo": "Cap. 68 (Pancreatite)",
+    "pagina": "1046"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Duas semanas, melhora, e então uma recaída com febre. Em pancreatite, essa curva em \"V\" tem um suspeito principal. O gás na imagem o denuncia.\n\n### Estéril ou infectada\n\nO tecido morto do pâncreas pode ficar quieto, sem bactéria, e ser reabsorvido ou encapsulado. Ou pode ser colonizado por germes, em geral vindos do intestino.\n\n| | Necrose estéril | Necrose infectada |\n|---|---|---|\n| Criança | estável ou melhorando | ==piora, com febre== |\n| Imagem | área sem realce | ==gás na coleção== |\n| Antibiótico | não | ==sim== |\n\nO Tratado aponta exatamente esses dois sinais para suspeitar de infecção: piora clínica com febre e gás nas coleções [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1692]]. A procalcitonina elevada reforça [[Nelson, 22ª ed., cap. 399, p. 2428]]. Se restar dúvida, aspira-se o líquido com agulha guiada.\n\n### A droga precisa chegar lá\n\nNecrose não tem circulação. São preferidos os antibióticos que ==penetram no tecido morto: carbapenêmicos, quinolonas e metronidazol== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1692]]. O uso deles nessa situação adiou cirurgias e reduziu complicações.\n\n### Por que não operar já\n\nA vontade é limpar logo. O tempo, porém, trabalha a favor. Nas primeiras semanas, o tecido vivo e o morto estão misturados, e retirar um arranca o outro. Depois de ==4 semanas==, forma-se uma parede, e a drenagem fica mais segura. O Tratado recomenda adiar, mesmo na necrose infectada [[cap. 14, p. 1693]].\n\nQuando a intervenção é necessária, prefere-se começar por endoscopia ou por punção na pele. A cirurgia aberta fica por último [[cap. 14, p. 1693]].\n\n### Quando não dá para esperar\n\nSe ela entrar em choque ou falência de órgão apesar do antibiótico, drena-se antes, por via menos invasiva. O \"se possível\" da resposta existe para isso.\n\n### Não confunda com profilaxia\n\nAntibiótico para evitar infecção ==não é recomendado==, nem quando há necrose estéril [[Nelson, 22ª ed., cap. 399, p. 2428]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1692]].\n\n> **Na prova:** febre nova e gás na necrose: antibiótico que penetre no tecido, e intervenção o mais tarde que o paciente permitir.\n\n### Por que esta questão foi criada\n\nO TEP de 1999, questão 49, citou pseudocisto e abscesso como complicações futuras. Esta coloca o candidato diante da complicação infectada e pede a primeira decisão.",
+  "correta": "**B: Iniciar carbapenêmico e, se possível, adiar a drenagem para depois de 4 semanas.** Febre, piora e gás apontam necrose infectada, e o carbapenêmico está entre as drogas que alcançam o tecido necrótico [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1692]]. Como ela está estável, ganha-se tempo para a coleção amadurecer, o que melhora o resultado da drenagem [[cap. 14, p. 1693]]. Ela deve ficar monitorizada, com cirurgião, endoscopista e radiologista avisados desde já.",
+  "incorretas": {
+   "A": "**Sem antibiótico.** É a regra certa para a necrose estéril, aplicada ao caso errado. A febre depois da melhora e o gás mudaram a categoria. Sem tratamento, a infecção chega ao sangue. A opção caberia na primeira semana, se a tomografia mostrasse necrose sem gás em menina que melhorava.",
+   "C": "**Cirurgia aberta hoje.** Atacar o foco é um bom princípio em infecções, e por isso convence. Aqui o foco está mal delimitado, e a operação precoce sangra e retira pâncreas viável. Os resultados são superiores com abordagem tardia [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]]. A menina está estável, o que permite esperar com antibiótico.",
+   "D": "**Amoxicilina com clavulanato oral e alta.** Subestima o quadro. Uma infecção profunda, em tecido sem circulação, não se trata com antibiótico oral e em casa. Ela tem febre, dor e risco de sepse nas próximas horas. A troca para via oral pode vir mais tarde, com foco drenado e criança bem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1692 e 1693 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2428"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "A crise passou, e a causa continua no mesmo lugar: a vesícula cheia de pedras. Dar alta agora é deixar a porta aberta para a próxima.\n\n### Como uma pedra da vesícula inflama o pâncreas\n\nO canal da bile e o do pâncreas terminam quase juntos, na papila do duodeno. Um cálculo pequeno desce, para na saída e bloqueia os dois. O suco pancreático fica represado, e as enzimas se ativam no lugar errado [[UTI pediátrica Santa Casa, 2015, cap. 68, p. 1048]]. Muitas vezes a pedra passa sozinha, e a dor some. ==O alívio não significa que o risco acabou.==\n\n### Por que ela tem cálculos\n\nNa anemia falciforme, as hemácias se rompem o tempo todo. Sobra bilirrubina, que forma cálculos de pigmento [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 12, p. 1623]]. A 4ª edição do Tratado lembra que a causa biliar na criança aparece sobretudo com ==doença da hemoglobina, intestino curto ou nutrição parenteral prolongada== [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 814]].\n\n### O momento da cirurgia\n\n| Situação | Quando operar a vesícula |\n|---|---|\n| ==Pancreatite biliar leve, sem complicação== | ==antes da alta== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]] |\n| Pancreatite grave, com coleções | depois, quando a inflamação ceder |\n\nO Tratado diz que a colecistectomia \"pode e deve\" ser feita antes da alta no caso leve [[cap. 14, p. 1693]].\n\n### E a colangiografia endoscópica?\n\nA **CPRE** entra pela boca, chega à papila e retira a pedra. É tratamento, com risco próprio: ela mesma pode causar pancreatite [[Nelson, 22ª ed., cap. 399, p. 2427]]. Por isso, primeiro se olha com a **colangiorressonância**, que não invade. Se houver cálculo no colédoco, a CPRE se justifica. ==Se não houver, não se faz.==\n\n### Cuidados que são só dela\n\nAntes da anestesia, a menina com doença falciforme precisa de hidratação, oxigenação, aquecimento e avaliação da hematologia sobre transfusão. Esses detalhes evitam crise de dor e síndrome torácica depois da cirurgia.\n\n> **Na prova:** pancreatite biliar leve resolvida: tirar a vesícula na mesma internação.\n\n### Por que esta questão foi criada\n\nNo TEP de 2002, questão 13, a resposta foi colelitíase, com pancreatite entre as opções. Este caso junta as duas e pergunta o que fazer quando a crise melhora.",
+  "correta": "**A: Fazer a colecistectomia antes da alta.** O quadro foi leve, já se resolveu, e o colédoco está livre. É a condição em que o Tratado indica a cirurgia com segurança antes da alta [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1693]]. A operação retira a fonte dos cálculos e evita outro episódio. A equipe de hematologia participa do preparo, por causa da anemia falciforme.",
+  "incorretas": {
+   "B": "**Operar só se repetir.** Parece poupar a menina de uma cirurgia talvez desnecessária. Os cálculos, porém, já mostraram do que são capazes, e a produção de pigmento não vai parar. A próxima crise pode ser grave, ou vir com infecção da via biliar. A espera se discute em quem tem cálculos sem nenhum sintoma.",
+   "C": "**CPRE de rotina.** O exame é o melhor recurso quando há pedra presa. A colangiorressonância mostrou que não há. Fazer mesmo assim traz sedação e risco de provocar nova pancreatite [[Nelson, 22ª ed., cap. 399, p. 2427]], sem nada a retirar. Ela estaria indicada se houvesse cálculo no colédoco ou icterícia em aumento.",
+   "D": "**Ácido ursodesoxicólico por um ano.** O remédio ajuda a dissolver cálculos de colesterol pequenos, em casos escolhidos. Os da anemia falciforme são de bilirrubina e não respondem. O tratamento manteria a vesícula com pedras por um ano, com risco diário. Ele pode ter espaço na colestase, que é outro problema."
+  },
+  "referencias": [
+   {
+    "livro": "UTI pediátrica, Santa Casa de São Paulo",
+    "edicao": "2015",
+    "capitulo": "Cap. 68 (Pancreatite)",
+    "pagina": "1048"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 12 (Lesão das vias biliares intra e extra-hepáticas)",
+    "pagina": "1623 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "814"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1693 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2427"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "O interno fez uma boa pergunta no dia errado. A tomografia responde se há necrose, só que a necrose ainda não teve tempo de aparecer.\n\n### O diagnóstico já está pronto\n\nDor compatível, lipase oito vezes maior e pâncreas aumentado na ultrassonografia: três de três critérios [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1686]]. Nenhum exame a mais mudaria o nome da doença.\n\n### Por que esperar\n\nA imagem inicial ==pode subestimar a extensão==, porque as complicações evoluem com os dias. O Tratado sugere fazer a tomografia pelo menos ==96 horas== depois do início dos sintomas [[cap. 14, p. 1688]]. Antes disso, um resultado \"sem necrose\" tranquiliza sem razão.\n\nHá ainda a radiação, que pesa mais na criança, e o contraste em paciente que pode estar desidratado.\n\n### Cada exame em seu lugar\n\n| Exame | Melhor uso |\n|---|---|\n| **Ultrassonografia** | primeiro exame; procura cálculos e coleções |\n| **Tomografia com contraste** | ==necrose, complicações, trauma== |\n| **Ressonância** | complicações tardias; mostra bem o tecido morto |\n| **Colangiorressonância** | ductos, cálculos pequenos, malformações |\n\nFonte: [[cap. 14, p. 1688]] [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 817]].\n\nO contraste é indispensável para falar em necrose. Pâncreas vivo tem sangue e brilha. ==Área que não realça é tecido sem circulação== [[Nelson, 22ª ed., cap. 399, p. 2429]].\n\n### \"Padrão-ouro\" não quer dizer \"pedir sempre\"\n\nO Tratado chama a tomografia de padrão-ouro para o diagnóstico e, na mesma seção, recomenda começar pela ultrassonografia e reservar o restante para casos complicados [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687 e 1688]]. O Harriet Lane segue a mesma ordem [[Harriet Lane, 24ª ed., cap. 12, p. 346]]. Padrão-ouro é o exame de comparação. Ele não precisa ser o primeiro.\n\n### Quando adiantar\n\n- trauma de abdome, para ver outras lesões;\n- dúvida real entre pancreatite e outra emergência;\n- piora clínica apesar do tratamento.\n\n> **Na prova:** ultrassom primeiro. Tomografia com contraste depois de 96 horas, ou antes se houver trauma, dúvida ou piora.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, questão 45, trouxe massa no epigástrio e perguntou o exame de sangue. A escolha da imagem, e principalmente a hora dela, é dúvida diária no pronto-socorro, e aqui vira o centro.",
+  "correta": "**D: Não pedir agora; reservar para piora ou dúvida, de preferência após 96 horas.** O diagnóstico está fechado, e o menino, estável. Uma tomografia com quatro horas de doença pode vir normal e enganar [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1688]]. Marca-se a reavaliação clínica, e o exame entra se houver febre, dor em aumento, disfunção de órgão ou dúvida. Se for feito, deve ter contraste, que distingue a área com necrose.",
+  "incorretas": {
+   "A": "**Sem tomografia não se confirma.** O critério pede dois de três itens, e a imagem é apenas um deles [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1686]]. Mesmo sem ultrassonografia, a dor e a lipase bastariam. A frase talvez venha da expressão \"padrão-ouro\", entendida ao pé da letra. Ela levaria a irradiar toda criança com pancreatite.",
+   "B": "**Necrose nas primeiras horas.** A lesão pode começar cedo, mas o limite entre tecido vivo e morto leva dias para se definir. O exame precoce perde parte dela [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1688]]. A pressa se justifica quando o que se procura é outra coisa, como ruptura de baço em um trauma.",
+   "C": "**Tomografia sem contraste.** Inverte o papel do contraste. Sem ele, pâncreas vivo e necrosado têm cinza parecido. É a falta de realce que identifica a necrose [[Nelson, 22ª ed., cap. 399, p. 2429]]. A imagem sem contraste enxerga bem calcificações, úteis na pancreatite crônica, que não é a suspeita deste menino."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1686, 1687 e 1688 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "817"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2429"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 12 (Gastroenterology)",
+    "pagina": "346"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "O telefonema do laboratório valeu mais que o resultado impresso. \"Soro leitoso\" é gordura demais no sangue, e ela explica duas coisas ao mesmo tempo: a doença e o exame estranho.\n\n### O número que importa\n\n| Triglicerídeos | Risco de pancreatite |\n|---|---|\n| Acima de 500 mg/dL | aumentado |\n| ==1.000 mg/dL ou mais== | ==aceito como fator de risco absoluto== |\n\nFonte: [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1696 e 1697]]. A menina tem 2.400.\n\nÉ uma causa rara, responsável por até 6% dos casos [[cap. 14, p. 1696]]. Rara e tratável, o que obriga a dosar triglicerídeos em pancreatite sem explicação.\n\n### Como a gordura agride\n\n1. Os quilomícrons, partículas grandes de gordura, engrossam o sangue e entopem vasos pequenos do pâncreas.\n2. A lipase quebra os triglicerídeos dentro da glândula, e os ácidos graxos lesam as células [[cap. 14, p. 1697]].\n\n### Por que a amilase veio normal\n\n==A lipemia pode interferir na medida da amilase== [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 816]]. O valor sai falsamente normal. O laboratório pode diluir a amostra ou retirar a gordura antes de repetir. Por sorte, a lipase já respondeu.\n\n### De onde veio tanta gordura\n\nFalta de insulina. Sem ela, a enzima que limpa os triglicerídeos do sangue trabalha pouco. O diabetes mal controlado pode ainda estar em cetoacidose, que também causa dor abdominal. ==Glicemia, cetonas e gasometria são urgentes aqui.==\n\n### O que muda no tratamento\n\n- Volume e analgesia, como em qualquer pancreatite.\n- **Insulina**, que trata o diabetes e baixa os triglicerídeos.\n- Dieta: a comida com gordura comum, liberada cedo nos outros casos, ==não vale quando os triglicerídeos passam de 1.000 mg/dL== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1697]]. A gordura fica restrita até a queda.\n- Depois: controle do diabetes, investigação familiar e revisão de remédios.\n\n> **Na prova:** soro leitoso com dor epigástrica: dose triglicerídeos e desconfie da amilase normal.\n\n### Por que esta questão foi criada\n\nO TEP de 2003, questão 53, mostrou um lactente com plasma lipêmico e triglicerídeos de 1.200 mg/dL e perguntou qual era o risco: pancreatite. Esta mostra o risco realizado, com a armadilha do exame.",
+  "correta": "**B: É pancreatite por triglicerídeos altos, e o soro leitoso pode falsear a amilase.** Dor típica e lipase cinco vezes maior fecham o diagnóstico [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1686]]. Os triglicerídeos passam com folga de 1.000 mg/dL, valor aceito como fator de risco absoluto [[cap. 14, p. 1696]]. E a 4ª edição do Tratado explica a peça que não encaixava: a lipemia atrapalha a dosagem da amilase [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 816]]. O tratamento inclui insulina, com vigilância de glicose e potássio.",
+  "incorretas": {
+   "A": "**Amilase normal afasta.** Já seria falso em qualquer pancreatite, porque ela começa normal em 10 a 15% dos pacientes [[Nelson, 22ª ed., cap. 399, p. 2426]]. Com soro leitoso, o resultado merece ainda menos crédito. A opção ignora a lipase cinco vezes acima do limite, que está no próprio enunciado e basta para o critério.",
+   "C": "**Colesterol alto e estatina.** Triglicerídeo e colesterol andam juntos no laudo, e a confusão é comum. O colesterol alto isolado leva a doença das artérias, e não a pancreatite. A estatina age sobretudo no LDL e não resolve uma emergência. A menina precisa de insulina, volume e analgesia agora.",
+   "D": "**Só acima de 5.000.** O corte do Tratado é 1.000 mg/dL, com risco já aumentado acima de 500 [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1696 e 1697]]. Um valor de 2.400 não se explica apenas pela última refeição. A dieta contribui, e será ajustada. Atribuir tudo a ela deixaria sem tratamento uma pancreatite com lipase alta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1686, 1696 e 1697 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "816"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Avô, pai e filho. Três gerações seguidas, com transmissão de homem para homem. Antes de lembrar qualquer sigla, o desenho da família já contou metade da resposta.\n\n### O que a árvore diz\n\nDoença em toda geração sugere herança **dominante**. Transmissão de pai para filho ==exclui herança ligada ao X==, pois o pai passa ao menino o cromossomo Y.\n\n### O gene que liga a tripsina na hora errada\n\nO **PRSS1** fabrica o tripsinogênio, a forma desligada da tripsina. Normalmente ele só é ligado no intestino. Com a mutação, a ==ativação acontece dentro do próprio pâncreas==, ou a tripsina ativa não é desligada [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1694]]. O órgão digere a si mesmo, em crises.\n\nÉ a causa mais comum da **pancreatite hereditária**, com 65 a 80% dos casos [[cap. 14, p. 1694]]. A herança é dominante, e nem todo portador adoece, o que se chama penetrância incompleta [[Nelson, 22ª ed., cap. 399, p. 2429]].\n\n### Os outros nomes da lista\n\n| Gene | Papel normal | Observação |\n|---|---|---|\n| ==PRSS1== | produz tripsinogênio | dominante, crises desde a infância |\n| SPINK1 | freia a tripsina | muitas vezes modifica o risco |\n| CTRC | destrói a tripsina | falta de proteção |\n| CFTR | fluidifica o suco pancreático | fibrose cística e formas leves |\n\nFonte: [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1694]] [[Nelson, 22ª ed., cap. 399, p. 2430]].\n\nUm jeito de guardar: um gene acelera, os outros são freios que falham.\n\n### Quando pedir teste genético\n\nPancreatite recorrente, crônica, com história familiar ou sem explicação [[cap. 399, p. 2430]]. Este menino cumpre três. **Recorrente** significa dois ou mais episódios, com normalização entre eles [[cap. 399, p. 2429]].\n\n### Por que o diagnóstico ajuda\n\nNão há remédio que corrija o gene, mas o acompanhamento muda. As crises podem levar a pancreatite crônica, com má digestão e diabetes. O risco de câncer de pâncreas aumenta com a doença crônica [[cap. 399, p. 2430]]. ==Nunca fumar e não beber== passam a ser orientação médica específica. A família recebe aconselhamento genético.\n\n> **Na prova:** pancreatite em várias gerações, com início na infância: PRSS1, dominante.\n\n### Por que esta questão foi criada\n\nO TEP de 1999, questão 49, trouxe um quadro com causa provável à vista, a queda de bicicleta. Esta trata do oposto: episódios que se repetem, sem gatilho, em que a causa está na família.",
+  "correta": "**C: Mutação no gene PRSS1, com padrão autossômico dominante.** Três gerações afetadas e início na infância formam o retrato da pancreatite hereditária, cuja causa mais frequente é o PRSS1 [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1694]]. A transmissão de pai para filho combina com herança autossômica dominante. O teste deve vir com aconselhamento. Uma colangiorressonância completa a avaliação, porque malformação do ducto pode coexistir [[Nelson, 22ª ed., cap. 399, p. 2431]].",
+  "incorretas": {
+   "A": "**Duas mutações graves no CFTR.** Produziriam fibrose cística clássica, com fezes gordurosas e doença pulmonar. Nela o pâncreas perde a função cedo [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1697]], e ==por isso a pancreatite é pouco comum==. O padrão recessivo também não costuma aparecer em três gerações seguidas. O CFTR entra na lista em formas leves, com pâncreas ainda funcionante.",
+   "B": "**UBR1.** É o gene da síndrome de JOHANSON-BLIZZARD, com asa do nariz ausente, defeito no couro cabeludo, deficiência intelectual e insuficiência do pâncreas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1700]]. O sintoma é a má digestão desde cedo, e não as crises de dor. O menino não tem nenhuma dessas características.",
+   "D": "**HFE, ligada ao X.** Contém dois erros. O HFE é o gene da hemocromatose hereditária do adulto, por acúmulo de ferro, e fica em um cromossomo autossômico. E a transmissão do pai para o filho exclui o X. A hemocromatose consta em listas de doenças associadas [[Nelson, 22ª ed., cap. 399, p. 2427]], sem explicar esta família."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1694, 1697 e 1700 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2427, 2429, 2430 e 2431"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "\"Fibrose cística? Mas ela não tem diarreia nem é desnutrida.\" É exatamente esse grupo, o de boa digestão, que tem pancreatite. Parece contradição até pensar no que é preciso para um pâncreas inflamar.\n\n### Só inflama quem ainda existe\n\nNa **fibrose cística** clássica, o canal de cloro quase não funciona. O suco pancreático vira uma pasta, entope os ductos e destrói a glândula, muitas vezes antes do nascimento. Sobra fibrose. Sem células produzindo enzima, não há o que se ativar.\n\nNas formas leves, o canal funciona em parte. O pâncreas sobrevive e produz enzimas, mas em um suco espesso, com pouco bicarbonato. ==Há enzima e há obstrução: a combinação que causa pancreatite== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1697]].\n\n| | Mutações graves | Mutações mais leves |\n|---|---|---|\n| Digestão | insuficiente, fezes com gordura | ==normal== |\n| Precisa de enzima em cápsula | sim | não |\n| Pancreatite recorrente | rara | ==risco maior== |\n\nFontes: [[cap. 14, p. 1697]] [[Nelson, 22ª ed., cap. 399, p. 2430]].\n\n### As pistas fora do abdome\n\nO mesmo canal existe no nariz e nos seios da face. O Nelson lista ==pólipo nasal, sinusite crônica e pancreatite recorrente== entre as apresentações que levam a investigar a doença [[cap. 454, p. 2668]]. Pólipo nasal em criança ou adolescente é, por si só, motivo para o teste do suor.\n\n### Como investigar\n\n1. **Teste do suor**, que mede o cloro. Continua sendo o exame inicial [[cap. 454, p. 2668]].\n2. **Pesquisa de mutações** do CFTR, útil se o suor vier duvidoso.\n\nO Nelson recomenda o teste do suor em ==toda criança com mais de um episódio de pancreatite==, ao lado de cálcio, lipídios e imagem [[cap. 399, p. 2431]].\n\n### O que muda com o diagnóstico\n\nAvaliação do pulmão, escarro, fígado e glicemia, em centro de referência. Ela não precisa de enzimas enquanto digerir bem, mas a função deve ser medida ao longo dos anos, porque as crises vão gastando o pâncreas.\n\n> **Na prova:** pancreatite de repetição com pólipo nasal ou sinusite: teste do suor, mesmo com fezes normais.\n\n### Por que esta questão foi criada\n\nAs questões do TEP sobre fibrose cística trazem, em geral, a criança desnutrida com pneumonias. Já as de pancreatite, como a 49 de 1999, costumam tratar de um episódio só. Esta mostra o ponto em que as duas doenças se encontram.",
+  "correta": "**D: Teste do suor, porque a pancreatite ocorre em quem ainda tem pâncreas funcionante.** Pancreatite recorrente, sinusite e pólipos apontam para alteração do CFTR, e o teste do suor é o exame inicial [[Nelson, 22ª ed., cap. 454, p. 2668]]. A digestão normal até reforça a ideia: os pacientes com pâncreas suficiente é que têm risco de pancreatite de repetição [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1697]]. Se o resultado for intermediário, segue-se com a pesquisa genética.",
+  "incorretas": {
+   "A": "**IgG4.** Faz parte da investigação de pancreatite recorrente [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1697]]. A forma autoimune costuma dar icterícia, perda de peso e pâncreas aumentado na imagem [[Nelson, 22ª ed., cap. 399, p. 2431]]. Ela não explica pólipos e sinusite. Além disso, na criança a IgG4 costuma ser normal, porque predomina o tipo 2. Seria a escolha com icterícia sem cálculo.",
+   "B": "**Endoscopia para doença celíaca.** A sorologia para celíaca está na lista de exames da pancreatite de repetição [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1697]], e a endoscopia seria um passo posterior. O motivo oferecido, porém, é falso, já que doença celíaca não causa pólipo nasal. A menina também cresce bem e tem fezes normais.",
+   "C": "**PRSS1, que explica a sinusite.** O gene é importante na pancreatite de repetição, e pedir o teste não seria absurdo. O erro está no \"porque\". O PRSS1 atua na tripsina, dentro do pâncreas, e não tem efeito no nariz. Um só diagnóstico que explique tudo tem preferência, e aqui ele é outro."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1697 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2430 e 2431"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2668"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Na pancreatite aguda, a lipase alta dá a notícia. Na crônica, é a lipase normal que pode ser a má notícia.\n\n### Por que a enzima parou de subir\n\nA cada crise, um pouco de pâncreas é trocado por cicatriz. Chega um momento em que sobram poucas células. ==Sem célula para romper, não há enzima para vazar== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1698]]. O exame volta ao normal porque a fábrica fechou.\n\nO Harriet Lane avisa que amilase e lipase normais não excluem pancreatite crônica [[Harriet Lane, 24ª ed., cap. 12, p. 348]].\n\n### Os dois lados do pâncreas\n\n| Função | Quando falta | Como se vê |\n|---|---|---|\n| **Exócrina**: enzimas para digerir | fezes com gordura, perda de peso, falta de vitaminas A, D, E e K | ==elastase fecal baixa== |\n| **Endócrina**: insulina | diabetes | glicemia de jejum e hemoglobina glicada |\n\nA gordura nas fezes só surge quando cerca de ==90% da função exócrina== se perdeu [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1680]]. É um sinal tardio. As fezes que boiam deste adolescente contam uma história longa.\n\n### A elastase fecal\n\nMede-se em uma amostra de fezes, sem dieta especial. O corte mais usado é abaixo de 200 mcg/g, e abaixo de 100 indica insuficiência grave [[cap. 14, p. 1678]]. Duas dicas:\n\n- fezes líquidas diluem a enzima e dão ==falso resultado baixo==;\n- o remédio com enzimas não atrapalha, porque o teste reconhece só a humana.\n\n### Tratar e acompanhar\n\n- **Enzimas** com as refeições, indicadas em quem tem fezes gordurosas, baixo crescimento ou deficiência nutricional [[cap. 14, p. 1699]].\n- **Dieta normal em gordura.** Cortar gordura emagrece mais e reduz a eficácia das enzimas [[cap. 14, p. 1682]].\n- **Vitaminas** A, D, E e K, dosadas a cada 12 a 18 meses.\n- **Diabetes**: rastreio ==uma vez por ano==, com glicemia de jejum e hemoglobina glicada [[cap. 14, p. 1699]].\n- Nada de cigarro nem de álcool.\n\n> **Na prova:** pancreatite crônica com fezes gordurosas e lipase normal: faltou pâncreas. Reponha enzimas.\n\n### Por que esta questão foi criada\n\nO TEP de 2004, questão 9, mostrou uma complicação de semanas, o pseudocisto. Esta mostra a de anos, e uma leitura do laboratório oposta à que se aprende na forma aguda.",
+  "correta": "**A: Insuficiência exócrina; medir elastase fecal, repor enzimas e rastrear diabetes.** Fezes gordurosas com perda de peso, em quem tem calcificações, indicam que o pâncreas não digere mais. A elastase confirma [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1678]], e a reposição está indicada pelos sintomas e pelo peso [[cap. 14, p. 1699]]. O rastreio anual do diabetes entra porque a mesma cicatriz atinge as ilhotas. Deve-se também dosar as vitaminas que dependem de gordura.",
+  "incorretas": {
+   "B": "**Curada, pois a lipase normalizou.** Aplica a lógica da forma aguda. Na crônica, as mudanças são irreversíveis [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1698]], e a queda da enzima acompanha a perda de tecido. A alta deixaria o adolescente emagrecendo, com risco de falta de vitamina D e de diabetes sem diagnóstico.",
+   "C": "**Nova crise, com jejum.** Uma crise traria dor e vômitos, que não foram relatados. O jejum em quem já perdeu 4 kg aumentaria o dano, e nem na forma aguda ele é regra [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1691]]. Pacientes com doença crônica podem ter crises sobrepostas. Nelas, o cuidado é volume, analgesia e dieta precoce.",
+   "D": "**Intolerância à lactose.** Dá gases, cólica e fezes líquidas e ácidas, horas depois do leite. Não dá fezes gordurosas nem perda importante de peso. Esperar seis meses custaria mais peso. A hipótese poderia ser lembrada em adolescente com pâncreas normal e sintomas ligados ao leite."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1678, 1680, 1682, 1691, 1698 e 1699 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 12 (Gastroenterology)",
+    "pagina": "348"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Sangue, suor e genes já foram ouvidos. Falta olhar o encanamento.\n\n### O pâncreas nasce em duas peças\n\nNo embrião, o pâncreas se forma de dois brotos, um na frente e outro atrás. Eles giram e se unem, e seus ductos também. Em ==5 a 10% das pessoas==, os ductos não se unem [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1694]]. É o **pâncreas divisum**, a anomalia mais comum do órgão.\n\nCada parte passa a escoar por conta própria:\n\n- a porção maior drena pelo ducto de SANTORINI, na ==papila menor==;\n- a porção menor drena pelo ducto de WIRSUNG, na papila maior.\n\nMuito suco por uma saída estreita pode ficar represado. Daí a pancreatite de repetição [[cap. 14, p. 1694]]. A maioria das pessoas com essa variação nunca terá sintoma, por isso ela é uma causa possível, e não uma certeza.\n\n### Por que a ressonância vem primeiro\n\n| | Colangiorressonância | CPRE |\n|---|---|---|\n| Como é feita | ressonância, sem tocar a papila | endoscópio e cateter na papila |\n| Risco de provocar pancreatite | não | ==sim== [[Nelson, 22ª ed., cap. 399, p. 2427]] |\n| Radiação | não | sim |\n| Trata | não | ==sim: corta, dilata, coloca prótese== |\n| No pâncreas divisum | mostra o ducto dorsal inteiro [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 817]] | enche com contraste só o ventral, se entrar pela papila maior [[cap. 19, p. 817]] |\n\nO Tratado aponta a colangiorressonância como ==exame de escolha para esse diagnóstico== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1694]]. O Nelson a recomenda em toda criança com pancreatite recorrente ou sem causa, quando não se planeja tratar por endoscopia no mesmo ato [[Nelson, 22ª ed., cap. 399, p. 2431]].\n\nA regra: **a ressonância procura, a endoscopia resolve.**\n\n### Outras coisas que ela pode achar\n\nCisto de colédoco, junção anormal entre os ductos, estreitamento, cálculo pequeno e pâncreas anular, que abraça o duodeno.\n\n### Se der divisum\n\nDiscute-se em equipe. Com crises repetidas e ducto dilatado, a endoscopia pode alargar a papila menor. Achado isolado, sem sintoma, não se trata.\n\n> **Na prova:** pancreatite de repetição sem causa: colangiorressonância. CPRE fica para quando há o que tratar.\n\n### Por que esta questão foi criada\n\nO TEP de 2002, questão 13, trouxe crises de dor com colelitíase como resposta. Aqui a ultrassonografia não mostra cálculo, e o candidato precisa saber qual é o exame seguinte.",
+  "correta": "**B: Colangiorressonância.** Ela mostra os ductos da bile e do pâncreas sem invadir e sem radiação, com visão do ducto dorsal inteiro [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 817]]. É o exame de escolha para o pâncreas divisum [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1694]] e faz parte da avaliação de toda pancreatite de repetição sem causa [[Nelson, 22ª ed., cap. 399, p. 2431]]. O resultado define se há algo a tratar por endoscopia ou cirurgia.",
+  "incorretas": {
+   "A": "**Radiografia contrastada.** O contraste desenha a luz do esôfago, do estômago e do duodeno. Pode sugerir pâncreas anular, pelo estreitamento do duodeno, e nisso há um fundo de razão. Não mostra ducto nenhum. A 4ª edição do Tratado diz que ela raramente ajuda e foi sendo abandonada na pancreatite [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 817]].",
+   "C": "**CPRE como primeiro exame.** Mostra os ductos muito bem e foi, por anos, a única forma de vê-los. O preço é um procedimento sob anestesia, capaz de provocar a própria pancreatite [[Nelson, 22ª ed., cap. 399, p. 2427]]. Hoje ela entra quando a ressonância achou uma lesão tratável, como cálculo no colédoco ou estreitamento.",
+   "D": "**Cintilografia para mucosa gástrica.** Procura o divertículo de MECKEL, causa de sangramento intestinal sem dor em crianças pequenas. A menina não sangra. O exame não enxerga ductos do pâncreas. Confundir as duas investigações vem do fato de ambas envolverem restos do desenvolvimento embrionário."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1694 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2427 e 2431"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "817"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Ele não vai dizer \"dói aqui e vai para as costas\". Vai chorar. Nessa idade, o diagnóstico depende de o pediatra ter pensado nele.\n\n### O quadro muda com a idade\n\n| | Escolar | Até 2 anos |\n|---|---|---|\n| Queixa | dor no epigástrio | ==irritabilidade== |\n| Dor ou irritabilidade | quase sempre | ==só 43% na série citada== |\n| Vômitos | muito comuns | ==só 29%== |\n| Enzima que mais ajuda | lipase | lipase, com folga |\n\nOs números dos menores vêm de um estudo descrito na 4ª edição do Tratado [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 815]]. O texto de 2025 repete o recado: em criança que não fala, ==a irritabilidade pode substituir a queixa de dor== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]].\n\nE um detalhe para todas as idades: a dor \"clássica\", que vai para as costas, aparece em menos de 10% das crianças [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 815]].\n\n### Por que ele, e por que agora\n\nNa criança pequena, a pancreatite costuma acompanhar uma **doença do corpo todo**. A síndrome hemolítico-urêmica é um dos exemplos principais [[Nelson, 22ª ed., cap. 399, p. 2426]]. Os trombos nos vasos pequenos, que ferem o rim, podem atingir o pâncreas também.\n\nA ==glicemia alta== é outra pista. O pâncreas inflamado pode produzir menos insulina. O livro da USP cita essa complicação e a eventual necessidade de insulina [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1121]].\n\n### Cuidado ao ler o resultado\n\nA falência do rim aumenta a lipase e a amilase no sangue, mesmo sem pancreatite [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]]. Portanto:\n\n- menos de 3 vezes o limite: pode ser só o rim;\n- mais de 3 vezes, com quadro compatível: ==critério cumprido==, ainda com cautela;\n- na dúvida: **ultrassonografia**, que não usa radiação nem contraste.\n\n### Se confirmar\n\nDieta por sonda se ele não aceitar, analgesia sem anti-inflamatório por causa do rim, e volume contado, porque o excesso de líquido pode causar edema pulmonar [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1121]]. A receita generosa de soro da pancreatite comum ==não serve para quem está em falência renal==.\n\n> **Na prova:** criança pequena, doença sistêmica e irritação sem explicação: dose lipase.\n\n### Por que esta questão foi criada\n\nO TEP de 2019, questão 50, usou uma menina de dez anos com dor e posição típicas. Esta retira a fala, os vômitos e a posição, e deixa o que o lactente de fato mostra.",
+  "correta": "**C: Dosar lipase, pois a irritabilidade pode ser a forma de mostrar dor nessa idade.** Irritabilidade e recusa alimentar equivalem à dor em quem não fala [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1687]]. A doença de base aumenta a chance de pancreatite [[Nelson, 22ª ed., cap. 399, p. 2426]], e a glicemia alta reforça. A lipase é a enzima indicada, porque nos menores ela sobe mais que a amilase [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 815]]. Com rim doente, o valor precisa ser lido junto da ultrassonografia.",
+  "incorretas": {
+   "A": "**Sem vômitos, improvável.** Vale para o escolar, em quem vômitos são frequentes. Até 2 anos, só 29% vomitaram na série citada [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 815]]. Usar a ausência deles para descartar deixaria passar a maioria dos casos. É o tipo de regra que funciona em uma idade e falha na outra.",
+   "B": "**Esperar que localize a dor.** Com 16 meses, isso não vai acontecer. A espera só atrasa a hidratação ajustada, a analgesia e a vigilância da glicemia. O exame de sangue é simples, e ele já tem coletas em curso pela doença de base. A frase serviria para um escolar, que sabe apontar onde dói.",
+   "D": "**Só amilase.** Inverte o dado. O estudo mostrou nível maior de lipase que de amilase nos pequenos [[Tratado SBP, 4ª ed., vol. 1, seção 12, cap. 19, p. 815]], e o livro de UTI da Santa Casa concorda [[UTI pediátrica Santa Casa, 2015, cap. 68, p. 1047]]. A amilase ainda depende da maturidade do pâncreas. Pedida sozinha, poderia vir normal e encerrar a investigação cedo demais."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 12 (Gastroenterologia), cap. 19 (Pancreatites)",
+    "pagina": "815"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14 (Doenças do pâncreas)",
+    "pagina": "1687 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 60 (Síndrome hemolítico-urêmica)",
+    "pagina": "1121"
+   },
+   {
+    "livro": "UTI pediátrica, Santa Casa de São Paulo",
+    "edicao": "2015",
+    "capitulo": "Cap. 68 (Pancreatite)",
+    "pagina": "1047"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
