@@ -144,7 +144,7 @@ export const textos:Record<Id,(n:Numeros)=>Texto>={
     observacao:`Use estas provas para treinar pediatria geral no formato do R4 e complete a nutrologia pelo treino por assunto.`}},
 
   oncologia:n=>{const N=n.numeros,S=n.separacao,ex=n.vezes("Neoplasias pediátricas","exclusivas");
-    certo(S.foraEmExclusivas>ex,"fora da pediatria supera neoplasias nas próprias");certo(ex>2*n.vezes("Neoplasias pediátricas","compartilhadas"),"neoplasias concentradas nas exclusivas");certo(n.vezes("Cuidados paliativos","exclusivas")>0,"paliativos nas próprias");
+    certo(S.foraEmExclusivas>ex,"fora da pediatria supera neoplasias nas próprias");certo(ex/S.questoesEmExclusivas>4*n.vezes("Neoplasias pediátricas","compartilhadas")/S.questoesEmCompartilhadas,"neoplasias concentradas nas exclusivas");certo(n.vezes("Cuidados paliativos","exclusivas")>0,"paliativos nas próprias");
     return {
     abertura:`Aqui estão ${P(N.provas)} que selecionam para Oncologia Pediátrica, chamada de Cancerologia Pediátrica em algumas provas mais antigas. Vão de ${N.anoInicial} a ${N.anoFinal}, e ${N.exclusivas} delas são só da área.`,
     quemOferece:`Só para Oncologia: ${so(n)}. Junto com outras áreas: ${comuns(n)}.`,
