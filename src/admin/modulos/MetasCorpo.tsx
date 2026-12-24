@@ -88,7 +88,7 @@ function Semanas({n,mes,meta,real,p,quais}:{n:Negocio;mes:string;meta?:MetaMes;r
           if(s.estado==="futura")return <span key={k+s.de} className="cm-sem futura">{rotulo}{alvo?<><b>{falta?f(falta*dias/restam):"Pronto"}</b><small>{falta?"precisa fazer":"meta alcançada"}</small></>:<small>sem meta</small>}</span>;
           // Na semana em andamento, a régua é só a parte que já passou.
           const v=entre(n,k,s.inicio,s.fim),regua=s.estado==="atual"?parte*Math.max(.05,(agora-s.inicio)/(s.fim-s.inicio)):parte;
-          return <span key={k+s.de} className={"cm-sem "+(alvo?situacao(v,regua):"")+(s.estado==="atual"?" atual":"")}>{rotulo}<b>{f(v)}</b>{!!alvo&&<><small>{Math.round(100*v/regua)}% de {f(regua)}{s.estado==="atual"?" até agora":""}</small>{s.estado==="atual"&&<small>{v<parte?"faltam "+f(parte-v)+" na semana":"semana alcançada"}</small>}</>}</span>;
+          return <span key={k+s.de} className={"cm-sem "+(alvo?situacao(v,regua):"")+(s.estado==="atual"?" atual":"")}>{rotulo}<b>{f(v)}</b>{!!alvo&&<><small>{Math.round(100*v/regua)}% de {f(regua)}{s.estado==="atual"?" esperados até hoje":""}</small>{s.estado==="atual"&&<small>{v<parte?"faltam "+f(parte-v)+" na semana":"semana alcançada"}</small>}</>}</span>;
         })]})}</div></Quadro></Secao>;
 }
 function Caminho({n,mes,meta,real,p,quais}:{n:Negocio;mes:string;meta?:MetaMes;real:Realizado;p:Projecao;quais:Alvo[]}){

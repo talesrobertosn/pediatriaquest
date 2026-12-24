@@ -60,7 +60,7 @@ export function Torres({titulo,pontos,series,formato=numero,altura=230,previsto=
           </g>;
         })}
       </svg>
-      {p&&<div className="cm-dica" role="status" style={{left:Math.min(84,Math.max(16,centro(ativo!)/largura*100))+"%"}}><b>{p.longo}{p.parcial?", em andamento":""}</b>
+      {p&&<div className="cm-dica" role="status" style={{left:`clamp(100px,${centro(ativo!)/largura*100}%,calc(100% - 100px))`}}><b>{p.longo}{p.parcial?", em andamento":""}</b>
         {series.map((s,k)=><span key={s.nome}><i className={"cm-"+s.cor}/>{s.nome}<strong>{formato(p.partes[k])}</strong></span>)}
         {!!p.previsto&&<span><i className="cm-previsto"/>{previsto}<strong>{formato(p.previsto)}</strong></span>}
         {series.length>1&&<span>Total<strong>{formato(feito(p))}</strong></span>}
