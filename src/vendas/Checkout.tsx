@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import {CalendarClock,Check,Copy,LockKeyhole,X} from "lucide-react";
-import gigi from "../arte/turma/caderno-gigi.webp";
-import festa from "../arte/turma/festa-gigi.webp";
+import {Animado,type Acao} from "../componentes/Animado";
+import {useTurma} from "../componentes/Turma";
 import {tabularDialogo} from "../componentes/usarFocoModal";
 import {guardarVoltar} from "../treino/passagem";
 import {cpfValido,dia,explicar,FalhaCompra,formatarCpf,hora,type Meio} from "./cobranca";
@@ -11,6 +11,35 @@ import {servico} from "./servico";
 import {condicoes} from "./termos";
 import type {Compra} from "./usarCompra";
 import "./checkout.css";
+
+const gestos={
+  escolher:["pagina","escuta","aceno"],
+  aguardar:["pensa","escuta","pagina"],
+  sucesso:["comemora","concorda","comemora","aceno"],
+  ajuda:["escuta","pensa"]
+} as const;
+function GigiPagamento({momento}:{momento:keyof typeof gestos}){
+  const {pausa}=useTurma();
+  const opcoes:readonly Acao[]=gestos[momento];
+  const [pose,mudar]=useState<Acao>(opcoes[0]);
+  useEffect(()=>{
+    if(pausa)return;
+    let id=0;
+    function agendar(){
+      id=window.setTimeout(()=>{
+        if(!document.hidden){
+          const proxima=opcoes.filter(p=>p!==pose);
+          mudar(proxima[Math.floor(Math.random()*proxima.length)]);
+        }else agendar();
+      },(momento==="sucesso"?4800:6500)+Math.random()*3400);
+    }
+    agendar();
+    return ()=>window.clearTimeout(id);
+  },[pausa,pose,opcoes,momento]);
+  return <span className="ck__gigi" data-momento={momento} aria-hidden="true">
+    <Animado personagem="gigi" acao={pose} tamanho="100%" compacto/>
+  </span>;
+}
 
 const periodo=(p:Plano)=>p.meses===1?"1 mês":p.meses+" meses";
 const FINAIS={
@@ -37,6 +66,7 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
   // Renovando nos dias finais do Pix, o período novo começa quando o atual termina.
   const comeca=compra.assinatura?.renovar?compra.assinatura.ate:null;
   const etapa=!pix?"dados":pix.estado;
+  const momento=etapa==="approved"?"sucesso":etapa==="pending"?"aguardar":etapa==="dados"&&!erro?"escolher":"ajuda";
 
   useLayoutEffect(()=>{const el=caixa.current!;el.showModal();return ()=>el.close()},[]);
   useEffect(()=>{
@@ -95,7 +125,7 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
           <p className="ck__preco"><strong>{reais(porMes(plano))}</strong><small>/mês</small></p>
           <p className="ck__total">{plano.meses===1?"Um mês de acesso":cobranca(plano)}{economia(plano)>0&&<> · economia de {reais(economia(plano))}</>}</p>
         </div>
-        <img src={etapa==="approved"?festa:gigi} alt="" width={96} height={96} decoding="async" loading="lazy" draggable={false}/>
+        <GigiPagamento key={momento} momento={momento}/>
       </header>
       {etapa==="dados"&&<form className="ck__form" onSubmit={e=>{e.preventDefault();void confirmar()}}>
         <h2 id="ck-titulo" ref={titulo} tabIndex={-1}>Como você prefere pagar?</h2>

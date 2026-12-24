@@ -1,3 +1,4 @@
+import {Retrato} from "../componentes/Retrato";
 import {useEffect,useRef,useState,type DragEvent,type FormEvent,type ReactNode} from "react";
 import {ArrowRight,BadgeCheck,Check,Copy,FileText,ImagePlus,KeyRound,Mail,Send,ShieldAlert,TriangleAlert,UserRound,X} from "lucide-react";
 import gigi from "../arte/turma/aceno-gigi.webp";
@@ -89,7 +90,7 @@ export default function Contato(){
         <h1>{nome?nome+", como podemos ajudar?":"Como podemos ajudar?"}</h1>
         <p>Escolha o motivo, escreva e envie. A mensagem chega direto na equipe, e a resposta vem no seu <span style={{whiteSpace:"nowrap"}}>e-mail</span>.</p>
       </div>
-      <img src={estado.fase==="enviado"?festa:gigi} alt="" width={180} height={180} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
+      <Retrato cena={estado.fase==="enviado"?"alegria":"boasVindas"} src={estado.fase==="enviado"?festa:gigi} alt="" width={180} height={180} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
     </header>
 
     {estado.fase==="enviado"?<section className="sp-cartao sp-sucesso" aria-labelledby="sp-enviada">

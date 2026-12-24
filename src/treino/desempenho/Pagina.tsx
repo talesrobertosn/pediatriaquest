@@ -1,3 +1,4 @@
+import {Retrato} from "../../componentes/Retrato";
 import { livros } from "../../inicio/livros";
 import { usarBancoReal } from "../Percentuais";
 import { mediasPorArea } from "../temas/dificuldade";
@@ -9,6 +10,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, ChartNoAxesColumn, ChartSpline, Compass, Flame, History, ListFilter, Map as Mapa, RotateCcw,
   Sparkles, Target, Timer, Trophy, type LucideIcon,
+  Award,
 } from "lucide-react";
 import type { PainelProps } from "../tipos";
 import {AVISO_PROVAVEL} from "../sessao/motor";
@@ -128,7 +130,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const hojeCartao = (
     <aside className="dp-hoje" aria-labelledby="dp-hoje-titulo">
       {vazio
-        ? <img className="dp-hoje__turma" src={telescopio} alt="" width={280} height={210} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
+        ? <Retrato cena="curiosidade" className="dp-hoje__turma" src={telescopio} alt="" width={280} height={210} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
         : <Personagem quem={streak.metaHojeAtingida ? "pepe" : fila.length ? "gigi" : "tata"} movimento={streak.metaHojeAtingida ? "festa" : fila.length ? "pensando" : "aceno"} tamanho={132} />}
       <p className="dp-rotulo"><Flame size={14} /> Hoje</p>
       <h2 id="dp-hoje-titulo">{vazio ? "Vamos começar?" : streak.metaHojeAtingida ? "Meta de hoje alcançada" : fila.length ? `${plural(fila.length, "revisão", "revisões")} para hoje` : "Seu treino de hoje"}</h2>
@@ -185,7 +187,8 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
                 <li><a href="#/erros"><span>Erros em aberto</span><b>{n(pendentes.length)}</b></a></li>
                 <li><a href="#/favoritas"><span>Favoritas</span><b>{n(dados.favoritas.length)}</b></a></li>
                 <li><a href="#/temas"><span>Temas que mais caem</span></a></li>
-                <li><a href="#/conquistas"><Trophy size={15} /><span>Conquistas</span></a></li>
+                <li><a href="#/conquistas"><Award size={15} /><span>Conquistas</span></a></li>
+                <li><a href="#/ranking"><Trophy size={15} /><span>Ranking da turma</span></a></li>
               </ul>
             </>}
             {vazio && <ul className="dp-atalhos">

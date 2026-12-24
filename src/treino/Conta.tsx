@@ -1,3 +1,4 @@
+import {EsperaTurma} from "../componentes/EsperaTurma";
 import {lerRetorno} from "./retorno";
 import {refletirConta} from "./situacaoConta";
 import {seguirDepoisDeEntrar} from "./depoisDeEntrar";
@@ -12,7 +13,7 @@ export type ContaProps = {dados:Dados; mapa:Map<string,Questao>; salvar:(acao:(d
 
 export function Conta(props: ContaProps) {
   if (!__CONTA_PED__) return <p>O acesso à conta está indisponível neste ambiente.</p>;
-  return <Suspense fallback={<p>Carregando conta…</p>}>
+  return <Suspense fallback={<EsperaTurma>Carregando conta…</EsperaTurma>}>
     <Painel {...__CONTA_PED__} {...props}/>
   </Suspense>;
 }

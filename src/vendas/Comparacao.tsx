@@ -14,7 +14,7 @@ const linhas:[string,...(string|boolean)[]][]=[
   ["Simulado Nacional, quando abrir",false,"Primeira edição","Todas as edições"],
   ["Atlas 3D","Ossos","Ossos e músculos","Todas as camadas"],
   ["Exantemas e vacinas",true,true,true],
-  ["Calculadoras em teste, para estudo","Só ver","Curvas e pressão","Todas"]
+  ["Calculadoras, só para estudo","Só ver","Curvas e pressão","Todas"]
 ];
 const colunas=["Sem conta","Conta grátis","Assinante"];
 const celula=(v:string|boolean)=>typeof v==="string"?v:v?<><Check size={17} aria-hidden="true"/><span className="vd-compara__lido">Sim</span></>:<><span aria-hidden="true">–</span><span className="vd-compara__lido">Não</span></>;

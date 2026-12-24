@@ -156,7 +156,7 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
       <section id="saida-calc" ref={painel} tabIndex={-1} className={"resultado" + (resultado.ok ? " pronto" : "")} aria-live="polite" aria-label="Resultado">
         {resultado.ok ? (
           <>
-            <div className="resultado-topo">{!trilha&&<Personagem quem="gigi" movimento="pensando" tamanho={60} quieto />}<div>
+            <div className="resultado-topo">{!trilha&&<Personagem quem="gigi" movimento="pensando" tamanho={60} />}<div>
             {resultado.linhas.map((l) => (
               <div className="linha" key={l.rotulo}>
                 <span>{l.rotulo}</span>

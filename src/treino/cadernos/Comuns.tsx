@@ -57,7 +57,7 @@ export function Passos({titulo,passos,resumido}:{titulo:string;passos:[string,Re
 }
 export function Vazio({titulo,texto,children}:{titulo:string;texto?:string;children?:ReactNode}){
   const {guia}=useTurma();
-  return <div className="cd-vazio" role="status"><Personagem quem={guia} movimento="pensando" tamanho={104} quieto/>
+  return <div className="cd-vazio" role="status"><Personagem quem={guia} movimento="pensando" tamanho={104}/>
     <div><h2>{titulo}</h2>{texto&&<p>{texto}</p>}{children}</div></div>;
 }
 /** Aviso que some sozinho depois de seis segundos. */
