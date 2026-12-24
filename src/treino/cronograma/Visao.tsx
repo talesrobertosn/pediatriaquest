@@ -110,7 +110,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
       <CenaTopo escuro={escuro} pose={pose}/>
       <div className="cg-topo__texto">
         <p className="cg-topo__selo">Cronograma · TEP</p>
-        <h1 id="cg-titulo">{encerrada?"Prova encerrada":diaDaProva?"É o dia da prova":p.ate===null?"Seu plano de estudo":<>Faltam <em>{p.ate}</em> {p.ate===1?"dia":"dias"}</>}</h1>
+        <h1 id="cg-titulo">{encerrada?"Prova encerrada":diaDaProva?"É o dia da prova":p.ate===null?"Seu plano de estudo":<>{p.ate===1?"Falta":"Faltam"} <em>{p.ate}</em> {p.ate===1?"dia":"dias"}</>}</h1>
         <p className="cg-topo__sub">{encerrada?"A data informada já passou. Informe a próxima data para montar um plano novo."
           :p.ate===null?`Sem data de prova: o plano segue pelos seus ${tempo(plano.minutos)} por dia. Informe a data para distribuir as questões até a véspera.`
           :<>Prova em {porExtenso(plano.dataProva)}{semanas && !diaDaProva?` · semana ${Math.min(semanas.atual,semanas.total)} de ${semanas.total}`:""} · {tempo(plano.minutos)} por dia</>}</p>

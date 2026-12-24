@@ -83,7 +83,7 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
                 aria-describedby="cg-data-ajuda" onChange={e=>definirData(e.target.value)}/></label>
             <p className="cg-nota" id="cg-data-ajuda">A data sugerida para o TEP é uma estimativa. Confira o edital e ajuste a data da sua prova.</p>
             {!!data && !dataValida && !semData && <p className="cg-nota cg-nota--erro" role="alert">Escolha uma data entre amanhã e os próximos dois anos.</p>}
-            {dataValida && !semData && <p className="cg-form__resumo"><Clock3 size={15}/> Faltam <b>{diasEntre(hoje,data)} dias</b> até a prova.</p>}
+            {dataValida && !semData && <p className="cg-form__resumo"><Clock3 size={15}/> {diasEntre(hoje,data)===1?<>Falta <b>1 dia</b></>:<>Faltam <b>{diasEntre(hoje,data)} dias</b></>} até a prova.</p>}
             <label className="cg-caixinha"><input type="checkbox" checked={semData} onChange={e=>definirSemData(e.target.checked)}/>
               <span><b>Ainda não sei a data</b><br/>O plano segue pelo tempo diário, sem contar os dias. Você informa a data quando souber.</span></label>
           </div>
