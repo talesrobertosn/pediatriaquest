@@ -141,3 +141,9 @@ Deno.test("desistir em 7 dias devolve tudo, com o cartão cancelado antes",async
  conferir((await gerir(tarde,"desistir")).status===409&&!tarde.feito.length)
  const sem=post({acao:"cancelar"});sem.headers.delete("authorization");conferir((await gerenciar(sem,{env,http:s.http})).status===401)
 })
+Deno.test("passar do Pix para o cartão marca a primeira cobrança no fim do Pix",async()=>{
+ const comeca="2030-01-31T12:00:00.000Z";let corpo:{auto_recurring?:{start_date?:string}}={}
+ const s=simulado({pedidos:[pedido({externo:null,comeca})]}),http:typeof fetch=(u,o)=>{if(String(u).endsWith("/preapproval"))corpo=JSON.parse(String(o?.body));return s.http(u,o)}
+ const r=await checkout(post({plano:"mensal",...aceite}),"cartao",{env,http})
+ conferir(r.status===200&&corpo.auto_recurring?.start_date===comeca)
+})

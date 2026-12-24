@@ -1,8 +1,9 @@
 import {PRECOS,type IdPlano} from "./precos.ts"
 import {autentico} from "./mercado-pago.ts"
+import {avisar} from "./avisos.ts"
 
 type Meio="pix"|"cartao"
-type Pedido={id:string;meio:Meio;plano:IdPlano;centavos:number;meses:number;externo:string|null;estado:string;expira:string;erro?:string;trocar?:boolean;pagamento?:string|null;aprovado?:string|null}
+type Pedido={id:string;meio:Meio;plano:IdPlano;centavos:number;meses:number;externo:string|null;estado:string;expira:string;erro?:string;trocar?:boolean;pagamento?:string|null;aprovado?:string|null;comeca?:string}
 type Config={env:(k:string)=>string;http:typeof fetch}
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 const seguro=(v:unknown)=>typeof v==="string"&&/^[a-z0-9_-]{1,100}$/i.test(v)
@@ -74,7 +75,7 @@ function servicos({env,http}:Config){
   const estado=pg?.transaction_amount_refunded>0?"refunded":obj.status
   if(pg&&estado==="approved"&&!Number.isFinite(Date.parse(pg.date_approved)))throw Error("data")
   await banco("evento",{id:p.id,externo:p.externo,pagamento:pg?pid:null,estado,atualizado,aprovado:pg?.date_approved??null})
-  return true
+  return {pedido:p.id,pagamento:pg?pid:null}
  }
  /** Fecha uma compra que ficou aberta. Nunca mexe no que já foi pago ou autorizado: aí devolve false. */
  async function encerrar(p:Pedido,usuario:string){
@@ -114,8 +115,10 @@ export async function notificar(req:Request,c:Config){
  if(!b||b.live_mode!==true||String(b.data?.id)!==id)return erro("evento",400)
  if(!["payment","subscription_authorized_payment","subscription_preapproval"].includes(b.type))return new Response(null,{status:204})
  try{
-  const ok=await s.sincronizar(b.type,id)
-  return new Response(null,{status:ok?200:204})
+  const feito=await s.sincronizar(b.type,id)
+  // O pagamento já está gravado. Se só o e-mail falhar, o Mercado Pago repete o aviso e nada é contado duas vezes.
+  if(feito)await avisar(c,feito.pedido,feito.pagamento)
+  return new Response(null,{status:feito?200:204})
  }catch{return erro("repetir",503)}
 }
 export async function checkout(req:Request,meio:Meio,c:Config){
@@ -170,7 +173,7 @@ export async function checkout(req:Request,meio:Meio,c:Config){
   const body=pix?{transaction_amount:valor,description,external_reference,payment_method_id:"pix",
     date_of_expiration:new Date(p.expira).toISOString(),payer:{email:u.email,identification:{type:"CPF",number:cpf}}}:
    {reason:description,external_reference,payer_email:u.email,back_url:origem+"/#/planos",status:"pending",
-    auto_recurring:{frequency:p.meses,frequency_type:"months",transaction_amount:valor,currency_id:"BRL"}}
+    auto_recurring:{frequency:p.meses,frequency_type:"months",...(p.comeca?{start_date:new Date(p.comeca).toISOString()}:{}),transaction_amount:valor,currency_id:"BRL"}}
   try{obj??=p.externo?await s.consultar(path,p.externo):await s.mp(path,body,p.id)}
   catch(e){
    if(!p.externo&&e instanceof Error&&e.message==="recusado"){await s.banco("recusado",{id:p.id});return erro("recusado",422)}

@@ -7,7 +7,7 @@ const id=n=>'00000000-0000-0000-0000-00000000000'+n
 await db.exec(`create role authenticated; create role anon; create role service_role; create schema auth; grant usage on schema auth to authenticated,anon;
 create function auth.uid() returns uuid language sql as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 create function auth.jwt() returns jsonb language sql as $$ select jsonb_build_object('session_id',auth.uid()) $$;
-create table auth.users(id uuid primary key,email text,deleted_at timestamptz,banned_until timestamptz,last_sign_in_at timestamptz,is_anonymous boolean,email_confirmed_at timestamptz default now(),created_at timestamptz default now());
+create table auth.users(id uuid primary key,email text,deleted_at timestamptz,banned_until timestamptz,last_sign_in_at timestamptz,is_anonymous boolean,email_confirmed_at timestamptz default now(),created_at timestamptz default now(),raw_user_meta_data jsonb);
 create table auth.sessions(id uuid,user_id uuid,created_at timestamptz default now(),not_after timestamptz);
 create schema storage; create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
 create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);
@@ -91,5 +91,43 @@ await a.rejects(q("excluir_minha_conta($1,'EXCLUIR')",[id(5)]),e=>e.code==='5500
 await evento(p.id,'sub5',null,'cancelled',new Date(Date.now()+9000).toISOString())
 await como(5);a.equal((await q("minha_assinatura()")).ativa,false);a.equal(await q("excluir_minha_conta($1,'EXCLUIR')",[id(5)]),true)
 await admin();a.equal((await db.query("select usuario from ped_interno.mp_pedidos where id=$1",[p.id])).rows[0].usuario,null) // o registro da cobrança fica, sem a pessoa
+
+// Renovação do Pix nos 7 dias finais: o período novo começa quando o atual termina.
+const meses=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x}
+await admin();await db.query("update auth.users set raw_user_meta_data=$1 where id=$2",[JSON.stringify({nome:'Ana',sobrenome:'Lima'}),id(3)])
+await db.exec("delete from ped_interno.acesso_especial")
+const pagar=async(u,ext,quando,plano='mensal',meio='pix')=>{const y=await pedir(u,meio,plano);a.equal(y.erro,undefined,JSON.stringify(y));await servico('vincular',{id:y.id,externo:ext});await evento(y.id,ext,ext,'approved',new Date().toISOString(),quando.toISOString());return y}
+await pagar(3,'P1',new Date(Date.now()-10*DIA));a.equal((await pedir(3,'pix','mensal')).erro,'plano_existente')
+await como(3);r=await q("minha_assinatura()");a.equal(r.renovar,false);a.ok(Date.parse(r.renovar_desde)>Date.now())
+const pagoEm=meses(new Date(Date.now()+3*DIA),-1);await admin();await db.query("update ped_interno.mp_pagamentos set aprovado=$1 where pagamento='P1'",[pagoEm.toISOString()])
+await como(3);r=await q("minha_assinatura()");a.equal(r.renovar,true);const fim1=Date.parse(r.ate)
+x=await pedir(3,'cartao','mensal');a.equal(Date.parse(x.comeca),fim1);await servico('encerrar',{id:x.id,usuario:id(3)})
+x=await pagar(3,'P2',new Date(Date.now()-1000),'anual')
+await como(3);r=await q("minha_assinatura()");a.equal(r.plano,'mensal');a.equal(r.renovar,false);a.equal(Date.parse(r.desistir_resta),fim1);a.equal(r.desistir_centavos,71760)
+a.ok(Math.abs(Date.parse(r.ate)-meses(new Date(fim1),12))<2*DIA)
+a.equal((await pedir(3,'pix','mensal')).erro,'plano_existente')
+await admin();r=(await db.query("select public.ped_mp_aviso($1,'P2') r",[x.id])).rows[0].r;a.equal(r.renovacao,true);a.equal(r.nome,'Ana Lima');a.equal(r.estado,'approved');a.ok(!JSON.stringify(r).includes('cpf'))
+await evento(x.id,'P2','P2','refunded',new Date(Date.now()+5000).toISOString())
+await como(3);r=await q("minha_assinatura()");a.equal(Date.parse(r.ate),fim1);a.equal(r.desistir_centavos,7980)
+// Pix que passa para o cartão: a folga cobre a virada, e cancelar acha o cartão.
+x=await pedir(3,'cartao','mensal');await servico('vincular',{id:x.id,externo:'sub3'});await evento(x.id,'sub3',null,'authorized')
+await como(3);r=await q("minha_assinatura()");a.equal(r.renova,true);a.equal(r.renovar,false);a.equal((await servico('gerir',{usuario:id(3)})).externo,'sub3')
+await admin();await db.query("update ped_interno.mp_pagamentos set aprovado=$1 where pagamento='P1'",[meses(new Date(Date.now()-DIA),-1).toISOString()])
+await como(3);a.equal((await q("minha_assinatura()")).ativa,true)
+// Registro de e-mails: uma vez só; falha tenta de novo.
+const correio=async(acao,d)=>{await db.exec("reset role;set role service_role");return (await db.query("select public.ped_correio($1,$2) r",[acao,d])).rows[0].r}
+const m1={chave:'compra:P1',modelo:'compra',assunto:'Teste',usuario:id(3)}
+a.equal(await correio('reservar',m1),true);a.equal(await correio('reservar',m1),false);await correio('falhou',{chave:m1.chave,erro:'http_500'})
+a.equal(await correio('reservar',m1),true);await correio('enviado',{chave:m1.chave,externo:'re_1'});a.equal(await correio('reservar',m1),false);await correio('falhou',{chave:m1.chave,erro:'x'})
+await correio('reservar',{chave:'venda:P1',modelo:'venda',assunto:'Venda',equipe:true})
+// Suporte e painel.
+await db.exec("reset role;set role service_role");r=(await db.query("select public.ped_suporte_conta($1) r",[id(3)])).rows[0].r;a.equal(r.nome,'Ana Lima');a.equal(r.assinatura.ativa,true)
+for(const quem of [0,2]){await como(quem);for(const f of ["assinantes_admin()","cobrancas_admin()","emails_admin('hoje')"])await a.rejects(q(f),negado,f)
+ for(const f of ["ped_correio('reservar','{}')","ped_mp_aviso('"+id(1)+"','1')","ped_suporte_conta('"+id(3)+"')"])await a.rejects(db.query('select public.'+f),negado,f)}
+await a.rejects(db.query('select * from ped_interno.emails'),negado)
+await como(1);const as=await q("assinantes_admin()"),co=await q("cobrancas_admin()"),em=await q("emails_admin('hoje')")
+a.ok(as.some(y=>y.conta===id(3)&&y.nome==='Ana Lima'&&y.renova));a.equal(co.find(y=>y.id==='P2').situacao,'estornada');a.equal(co.find(y=>y.id==='P2').primeira,false);a.equal(co.find(y=>y.id==='901').conta,null)
+a.equal(em.length,2);a.equal(em.find(y=>y.modelo==='compra').situacao,'enviado');a.equal(em.find(y=>y.modelo==='venda').para,'Equipe');a.equal((await q("emails_admin('historico')")).length,2)
+if(process.env.PED_FONTES)fs.writeFileSync(process.env.PED_FONTES,JSON.stringify({assinantes:as,cobrancas:co,emailsHoje:em})) // conferidas por src/admin/dados/fontes.ts
 console.log('acesso e compra: tudo certo')
 })().catch(e=>{console.error(e);process.exit(1)})
