@@ -1,26 +1,24 @@
-/* Retratos de guache, com os pés apoiados. O quarto e as vinhetas já têm relógios próprios. */
+/* Pés apoiados no chão. As poses articuladas e vinhetas têm relógios próprios. */
 @media screen and (prefers-reduced-motion:no-preference){
-  :root[data-pausa=false]:not(:has(.ped-sessao,.sn-tempo,.quarto-turma[data-pausa=true],.iv-jogo))
-  :is(img[data-amigo],.bb-palco__gigi,.bb-caderno__topo img,.bb-vazio>img,.convite-conta>img,
-      .cg-topo__gigi,.sn-capa>img,.sp-heroi>img,.ep-texto>img,.ck__resumo>img,
-      .vd-ator--gigi,.vd-ator--tata,.vd-final__pepe,.tq-heroi__gigi),
-  :root[data-pausa=false] .cota-topo>img{
+  :root[data-pausa=false]:not(:has(.ped-sessao,.sn-tempo,.quarto-turma[data-pausa=true],.iv-jogo)) img[data-retrato],
+  :root[data-pausa=false] .cota-topo>img[data-retrato]{
     transform-origin:50% 94%;
-    animation:var(--turma-gesto,turma-leitura) var(--turma-tempo,8.6s) ease-in-out var(--turma-repeticoes,infinite);
+    animation:var(--turma-gesto,none) var(--turma-tempo,8s) ease-in-out;
+    animation-play-state:var(--turma-estado,paused);
   }
-  :is([data-amigo=pepe],.vd-final__pepe){--turma-gesto:turma-risada;--turma-tempo:6.7s}
-  :is([data-amigo=tata],.vd-ator--tata,.bb-vazio>img){--turma-gesto:turma-descanso;--turma-tempo:7.9s}
-  :is(img[data-amigo][data-gesto=aceno],.sp-heroi>img){--turma-gesto:turma-aceno;--turma-tempo:7.5s}
-  img[data-amigo][data-gesto=festa]{--turma-gesto:turma-festa;--turma-tempo:8s}
-  img[data-amigo][data-gesto=soneca]{--turma-gesto:turma-descanso;--turma-tempo:6.8s}
-  img[data-amigo][data-gesto=esconde]{--turma-gesto:turma-espiar;--turma-tempo:6.4s}
-  img[data-amigo][data-gesto=pensando]{--turma-gesto:turma-leitura;--turma-tempo:9.2s}
-  /* Na navegação, apenas um cumprimento ao entrar. O aviso da cota fica acima da questão bloqueada. */
-  :root[data-pausa=false] :is(.nav-link__guia,.navegacao-mobile__icone) img[data-amigo],
-  :root[data-pausa=false] .cota-topo>img{--turma-repeticoes:1}
-  :root[data-pausa=false] .cota-topo>img{--turma-tempo:4.2s}
 }
 
+@keyframes turma-escuta{
+  0%,11%,56%,100%{rotate:0deg}
+  21%,28%{rotate:2deg}
+  38%{rotate:1.3deg}
+  49%{rotate:-.4deg}
+}
+@keyframes turma-respiro{
+  0%,42%,95%,100%{translate:0 0}
+  18%{translate:0 -.8%}
+  66%{translate:0 -1.1%}
+}
 @keyframes turma-leitura{
   0%,38%,92%,100%{rotate:0deg}
   15%{rotate:.85deg}

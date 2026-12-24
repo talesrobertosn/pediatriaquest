@@ -4,11 +4,35 @@ import { TrendingUp } from "lucide-react";
 import rostoPepe from "../arte/turma/retrato-pepe.webp";
 import {lazy,Suspense} from "react";
 import {registrarVisita} from "./portal/recentes";
-const MenuModal=lazy(()=>import("./portal/Portal").then(m=>({default:m.MenuModal})));
+import {RecuperarPagina} from "./RecuperarPagina";
 import { LINKS, LINKS_CELULAR, estaEm, href } from "./portal/rotas";
 import { Personagem } from "./Personagem";
 import { useTurma } from "./Turma";
 import "./navegacao.css";
+
+const carregarMenu=()=>import("./portal/Portal");
+const MenuModal=lazy(()=>carregarMenu().then(m=>({default:m.MenuModal})));
+// Como no Orto, adiantar o menu quando o navegador estiver livre.
+if(typeof window!=="undefined"){
+  const adiantar=()=>{void carregarMenu().catch(()=>undefined)};
+  if(window.requestIdleCallback) window.requestIdleCallback(adiantar,{timeout:6000});
+  else window.setTimeout(adiantar,4000);
+}
+
+function MenuIndisponivel({fechar}:{fechar:()=>void}){
+  const ref=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{
+    const caixa=ref.current!;
+    caixa.showModal();
+    return ()=>caixa.close();
+  },[]);
+  return <dialog ref={ref} aria-labelledby="menu-falhou" onCancel={fechar} style={{maxWidth:"min(90vw,26rem)",border:0,borderRadius:20,padding:24}}>
+    <h2 id="menu-falhou">O menu não carregou</h2>
+    <p>Você pode continuar nesta página. Para tentar de novo, salve o que estiver fazendo e recarregue o site.</p>
+    <button type="button" className="botao" onClick={fechar}>Continuar aqui</button>{" "}
+    <button type="button" className="botao principal" onClick={()=>window.location.reload()}>Recarregar</button>
+  </dialog>;
+}
 
 /**
  * Os destinos de cima (computador) e de baixo (celular, até 640 px), na ordem do Orto Questões: os principais ficam
@@ -49,7 +73,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
     return () => window.removeEventListener("keydown", atalho);
   }, []);
   const atual = (destino: string) => (estaEm(caminho, destino) ? "page" as const : undefined);
-  const janela = menu && <Suspense fallback={<span role="status">Abrindo menu…</span>}><MenuModal buscar={menu === "busca"} encerrar={() => abrir(null)} caminho={caminho} /></Suspense>;
+  const janela = menu && <RecuperarPagina alternativa={<MenuIndisponivel fechar={()=>abrir(null)}/>}><Suspense fallback={<span role="status">Abrindo menu…</span>}><MenuModal buscar={menu === "busca"} encerrar={() => abrir(null)} caminho={caminho} /></Suspense></RecuperarPagina>;
 
   if (celular) return <>
     <nav ref={nav} className="navegacao-mobile" aria-label="Navegação móvel">
@@ -61,7 +85,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
             {link.selo && !aqui && <i className="selo-beta selo-beta--ponto" />}
           </span>
           <span className="navegacao-mobile__rotulo">{link.curto ?? link.rotulo}</span>
-          {link.selo && <span className="so-leitor">, em teste</span>}
+          {link.selo && <span className="so-leitor">, {link.selo.toLowerCase()}</span>}
         </a>;
       })}
       <button type="button" className="navegacao-mobile__menu" onClick={() => abrir("menu")} aria-haspopup="dialog" aria-expanded={!!menu}>

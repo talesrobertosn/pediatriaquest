@@ -8,7 +8,7 @@ import {usarAcesso} from "../niveis";
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, ChartNoAxesColumn, ChartSpline, Compass, Download, History, ListFilter, Map as Mapa, RotateCcw,
-  Sparkles, Target, Timer, Trophy, type LucideIcon,
+  Award, Sparkles, Target, Timer, Trophy, type LucideIcon,
 } from "lucide-react";
 import type { PainelProps, Questao, Tentativa } from "../tipos";
 import {AVISO_PROVAVEL} from "../sessao/motor";
@@ -153,7 +153,8 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
                 <li><a href="#/erros"><BookOpen size={15} /><span>Caderno de erros</span><b>{n(pendentes.length)}</b></a></li>
                 <li><a href="#/favoritas"><span>Favoritas</span><b>{n(dados.favoritas.length)}</b></a></li>
                 <li><a href="#/temas"><span>Temas que mais caem</span></a></li>
-                <li><a href="#/conquistas"><Trophy size={15} /><span>Conquistas</span></a></li>
+                <li><a href="#/conquistas"><Award size={15} /><span>Conquistas</span></a></li>
+                <li><a href="#/ranking"><Trophy size={15} /><span>Ranking</span></a></li>
               </ul>
             </>}
           </div>

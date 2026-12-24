@@ -2,7 +2,7 @@ import {useEffect,useId,useRef,useState} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {X} from "lucide-react";
 import {caixaDeEntrada,retornoDoEmail} from "./confirmarEmail";
-import gigi from "../arte/turma/aceno-gigi.webp";
+import {Animado} from "../componentes/Animado";
 
 type Props={cliente:SupabaseClient;nome:string;email:string;fechar:(acao:"entrar"|"corrigir"|"fechar")=>void};
 
@@ -40,7 +40,7 @@ export function ConfirmacaoGigi({cliente,nome,email,fechar}:Props){
     onCancel={e=>{e.preventDefault();fechar("fechar")}}>
     <button type="button" className="pa-fechar" aria-label="Fechar" onClick={()=>fechar("fechar")}><X aria-hidden="true"/></button>
     <div className="pa-recado">
-      <img src={gigi} width="560" height="560" alt="" decoding="async" {...{fetchpriority:"high"}}/>
+      <Animado compacto personagem="gigi" acao="aceno"/>
       <div><strong>Recado da Gigi</strong><h2 id={id}>{nome?nome+", falta":"Falta"} confirmar seu e-mail!</h2></div>
     </div>
     <p id={id+"-passo"}>Procure a mensagem do <strong>Ped Questões</strong> em <strong className="pa-destino">{email}</strong> e abra o link neste mesmo navegador para liberar sua conta.</p>

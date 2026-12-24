@@ -1,3 +1,4 @@
+import {Retrato} from "./Retrato";
 import {RelogioCota} from "./RelogioCota";
 import {CalendarDays,Clock,LibraryBig,ListOrdered,Users} from "lucide-react";
 import {useCallback,useRef,useState,type ReactNode} from "react";
@@ -27,7 +28,7 @@ function JanelaCota({tipo,falha,fechar}:{tipo:Tipo;falha:boolean;fechar:()=>void
     <div className="convite-acoes"><button type="button" className="botao principal" onClick={fechar}>Voltar e tentar de novo</button></div>
   </Janela>;
   return <Janela titulo={`Você fez ${tipo==="questao"?"as":"os"} ${n} ${nome}`} fechar={fechar}>
-    <div className="cota-topo"><img src={gigi} alt="" width="92" height="92" loading="lazy" decoding="async"/>
+    <div className="cota-topo"><Retrato cena="leitura" src={gigi} alt="" width="92" height="92" loading="lazy" decoding="async"/>
       <p>Bom trabalho! Você ainda pode rever os comentários das questões respondidas, consultar o caderno de erros e acompanhar seu desempenho.</p></div>
     {saldo?.libera?<RelogioCota libera={saldo.libera}/>:<p>A cota volta em 24 horas.</p>}
     <h3 className="cota-titulo">Quem assina continua sem limite e tem também:</h3>

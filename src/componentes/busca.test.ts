@@ -27,11 +27,11 @@ test("as páginas entram no mapa do site e as ligações entre elas existem",()=
   const soltas=new Set(paginas.flatMap(p=>[...p.html.matchAll(/href="\/((?!blog\/|resumos\/|gigi)[^"#]*)"/g)].map(m=>m[1])).filter(c=>!conhecidas.has(c)));
   expect([...soltas]).toEqual([]);
 });
-test("calculadora sem conferência fica fora e as outras levam o aviso de teste",()=>{
+test("calculadora sem conferência fica fora e as outras levam o aviso de uso só para estudo",()=>{
   for(const f of ferramentasComConferencia){
     const p=por.get("calculadoras-pediatricas/"+f.id+"/");
     if(EM_CONFERENCIA.includes(f.id))expect(p).toBeUndefined();
-    else expect(p!.html).toContain("ainda não foram revisadas pela pediatra");
+    else expect(p!.html).toContain("Não use para decidir a conduta de um paciente");
   }
 });
 test("o botão de treinar por tema abre assuntos que existem",()=>{

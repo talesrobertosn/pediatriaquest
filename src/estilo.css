@@ -169,3 +169,17 @@ img[data-dimensoes="reserva"] { width: auto; height: auto; }
     scroll-behavior: auto !important;
   }
 }
+
+/* A página que não abriu: a Gigi vira as folhas enquanto o site se atualiza. */
+.pagina-caiu { display: grid; grid-template-columns: minmax(180px, 300px) minmax(0, 1fr); align-items: center; gap: clamp(16px, 5vw, 56px); max-width: 860px; min-height: 60vh; margin-inline: auto; }
+.pagina-caiu__gigi { width: 100%; }
+.pagina-caiu h1 { margin: 0 0 10px; text-wrap: balance; }
+.pagina-caiu p { margin: 0 0 10px; }
+.pagina-caiu__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.pagina-caiu__acoes .botao { min-height: 44px; }
+@media (max-width: 40rem) {
+  .pagina-caiu { grid-template-columns: 1fr; justify-items: center; align-content: center; text-align: center; }
+  .pagina-caiu__gigi { width: 210px; }
+  .pagina-caiu__acoes { justify-content: center; }
+}
+main:has(.pagina-caiu) > .passeio { display: none; }
