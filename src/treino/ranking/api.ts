@@ -29,7 +29,7 @@ export type Leitura={estado:"pronto";ranking:Ranking}|{estado:"fechado"|"falhou"
 const inteiro=(n:unknown,de=0):n is number=>Number.isSafeInteger(n)&&(n as number)>=de;
 const texto=(v:unknown):v is string=>typeof v==="string"&&v.length>0&&v.length<=24;
 const salto=(n:unknown)=>Number.isSafeInteger(n)?n as number:null;
-const emblemas=(v:unknown)=>Array.isArray(v)?v.filter((n):n is number=>inteiro(n,1)&&n<=24).slice(0,3):[];
+const emblemas=(v:unknown)=>Array.isArray(v)?v.filter((n):n is number=>inteiro(n,1)&&n<=48).slice(0,3):[];
 
 /** O que é novo no servidor e vier torto some da linha, sem derrubar a lista. */
 function lerLinha(v:unknown):Linha|null{
