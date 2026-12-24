@@ -193,6 +193,11 @@ a.pn-mais{font-weight:600;text-decoration:none}
 .pn-caixa>article{display:grid;align-content:start;gap:12px;min-width:0;padding:18px}
 .pn-caixa.modelos{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
 .pn-caixa iframe{width:100%;height:620px;border:1px solid var(--ped-traco);border-radius:12px;background:#fff}
+.pn-quadro .pn-caixa .pn-escolha{padding-inline:3px}
+.pn-carta{width:100%;height:440px;border:1px solid var(--ped-traco);border-radius:12px;background:#fff}
+.pn .pn-campo textarea{width:100%;padding:10px 12px;border:1px solid var(--ped-texto-2);border-radius:12px;background:var(--ped-cartao);color:inherit;font:400 16px/1.5 var(--fonte-texto);resize:vertical}
+.pn-acoes.pn-na-linha{flex-wrap:nowrap}
+.pn-quadro .pn-regras{display:grid;gap:8px;padding-left:18px;list-style:disc}
 
 /* Gráficos */
 .pn-grafico figcaption{display:flex;flex-wrap:wrap;gap:2px 14px;min-height:24px;margin-bottom:10px;font-size:13.5px}
