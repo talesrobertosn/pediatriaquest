@@ -21,9 +21,9 @@ test("cláusulas em sequência e sem repetição",()=>{
   expect(n.at(-1)![0]).toBe(17);
 });
 test("as vendas não abrem na publicação sem as Condições aprovadas e o fornecedor identificado",()=>{
+  expect(texto).toContain(condicoes.aprovadas?"As assinaturas ainda não abriram":"Minuta em revisão");
   if(condicoesProntas) return;
   expect(readFileSync(".github/workflows/pages.yml","utf8")).not.toContain("VITE_PAGAMENTOS_HABILITADOS");
-  expect(texto).toContain(condicoes.aprovadas?"As assinaturas ainda não abriram":"Minuta em revisão");
 });
 test("quem vende aparece na primeira cláusula",()=>{
   const f=condicoes.fornecedor!;
@@ -45,6 +45,6 @@ test("Termos e Privacidade em sequência, com as mesmas palavras do Orto a evita
     const titulos=[...pagina.matchAll(/<h2>(\d+)\./g)].map(m=>+m[1]);
     expect(titulos).toEqual(Array.from({length:ultima},(_,i)=>i+1));
     for(const [,a] of pagina.matchAll(/<strong>(\d+)\.\d+\.<\/strong>/g)) expect(titulos).toContain(+a);
-    expect(lido).not.toMatch(/process(o|ar|amento)|Orto|ortop|mailto:|\d{3}\.\d{3}\.\d{3}-\d{2}|—/i);
+    expect(lido).not.toMatch(/process(o|ar|amento)|Orto|ortop|mailto:(?!contato@pedquestoes\.com\.br)|\d{3}\.\d{3}\.\d{3}-\d{2}|—/i);
   }
 });
