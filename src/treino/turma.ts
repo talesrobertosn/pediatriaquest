@@ -1,6 +1,7 @@
 import {useEffect,useState} from "react";
 import {contaPed} from "./imagens";
 import {contaDoEstudo} from "./historico";
+import {usarAcesso} from "./niveis";
 import {usarSituacao} from "./situacaoConta";
 import type {Questao} from "./tipos";
 
@@ -50,7 +51,8 @@ async function consultar(id:string){
 /** `ativo` só depois da correção: antes disso a porcentagem entregaria a resposta. */
 export function usarTurma(q:Questao,letras:string,ativo:boolean):Turma|null{
   const [res,definir]=useState<{id:string;dados:unknown}|null>(null);
-  const pedir=usarSituacao()==="ativa"&&ativo&&!!q.gabarito&&q.prova.tipo!=="discursiva";
+  const livre=usarAcesso("turma")==="livre";
+  const pedir=usarSituacao()==="ativa"&&livre&&ativo&&!!q.gabarito&&q.prova.tipo!=="discursiva";
   useEffect(()=>{
     if(!pedir||!contaDoEstudo()) return;
     let vivo=true;
@@ -75,12 +77,12 @@ export function lerMaisErradas(dados:unknown){
 
 /** Indefinido enquanto confere a conta ou carrega um filtro aberto por link. */
 export function usarMaisErradas(){
-  const situacao=usarSituacao();
+  const situacao=usarSituacao(),acesso=usarAcesso("turma");
   const [mapa,definir]=useState<Map<string,number>>();
   useEffect(()=>{
     definir(undefined);
     const conta=contaPed();
-    if(!conta||situacao!=="ativa") return;
+    if(!conta||situacao!=="ativa"||acesso!=="livre") return;
     let vivo=true;
     const {url,chave}=conta;
     const controle=new AbortController();
@@ -92,6 +94,6 @@ export function usarMaisErradas(){
     }
     carregar().then(m=>{if(vivo) definir(m)},()=>{if(vivo) definir(new Map())}).finally(()=>clearTimeout(prazo));
     return ()=>{vivo=false;clearTimeout(prazo);controle.abort()};
-  },[situacao]);
-  return situacao==="visitante"?null:mapa;
+  },[situacao,acesso]);
+  return situacao==="visitante"||acesso==="fechado"?null:mapa;
 }

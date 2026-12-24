@@ -6,7 +6,7 @@ export type Pessoa={
   hoje:number;semana:number;dias:number;tentativas:number;questoes:number;
   corrigidas:number;acertos:number;avaliadas:number;certas:number;
 };
-export const filtros=["Todos","Hoje","Últimos 7 dias","Novos","Sem respostas","Sem nome","Equipe"];
+export const filtros=["Todos","Hoje","Últimos 7 dias","Novos","Sem respostas","E-mail pendente","Sem nome","Equipe"];
 export const ordens=["Última atividade","Cadastro","Nome","Questões","Acerto","Semana"];
 export const taxa=(a:number,n:number)=>n?Math.round(100*a/n)+"%":"Sem nota";
 export const sinal=(p:Pessoa)=>Math.max(Date.parse(p.login??"")||0,Date.parse(p.ultima??"")||0);
@@ -20,6 +20,7 @@ export function selecionarPessoas(lista:Pessoa[],busca:string,filtro:string,orde
       case "Últimos 7 dias":return p.semana>0;
       case "Novos":return Date.parse(p.cadastro)>=agora-7*86400000;
       case "Sem respostas":return !p.tentativas;
+      case "E-mail pendente":return !p.confirmado&&!p.equipe;
       case "Sem nome":return !p.nome;
       case "Equipe":return p.equipe;
       default:return true;
@@ -37,11 +38,6 @@ export function selecionarPessoas(lista:Pessoa[],busca:string,filtro:string,orde
 }
 
 export type Dia={dia:string;cadastros:number;acessos:number};
-export function periodo(dias:Dia[],quantidade:number){
-  const lista=dias.slice(-quantidade);
-  return {lista,maximo:Math.max(1,...lista.flatMap(d=>[d.cadastros,d.acessos]))};
-}
-
 export function csv(linhas:(string|number|null)[][]){
   return "\ufeff"+linhas.map(l=>l.map(v=>{
     const s=String(v??"").replace(/"/g,'""');
@@ -58,4 +54,11 @@ export function baixar(nome:string,linhas:Parameters<typeof csv>[0]){
 export function linhasPessoas(lista:Pessoa[]){
   return [["Nome","E-mail","Etapa","Prova","Cadastro","Último login","Última resposta","Hoje","7 dias","Questões","Tentativas","Acertos na primeira","Corrigidas na primeira"],
     ...lista.map(p=>[p.nome,p.email,p.etapa,p.prova,p.cadastro,p.login,p.ultima,p.hoje,p.semana,p.questoes,p.tentativas,p.acertos,p.corrigidas])];
+}
+/** Sem nome e e-mail, a pessoa vira um número pela ordem de cadastro. */
+export function linhasExportacao(lista:Pessoa[],anonimo:boolean){
+  if(!anonimo)return linhasPessoas(lista);
+  const emOrdem=[...lista].sort((a,b)=>Date.parse(a.cadastro)-Date.parse(b.cadastro));
+  const [cabeca,...linhas]=linhasPessoas(emOrdem);
+  return [["Pessoa",...cabeca.slice(2)],...linhas.map((l,i)=>["Pessoa "+String(i+1).padStart(3,"0"),...l.slice(2)])];
 }
