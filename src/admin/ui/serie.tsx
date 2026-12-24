@@ -76,11 +76,11 @@ export function Linhas({titulo,pontos,series,formato=numero,altura=240}:{titulo:
   const curto=(v:number)=>formato(v).replace(/,00$/,"").replace(/^R\$\s?/,"");
   const maior=Math.max(1,...pontos.flatMap(p=>p.valores.map(v=>v??0))),passo=degrau(maior,maior>4),max=Math.ceil(maior/passo)*passo;
   const esq=Math.max(34,curto(max).length*7+10),dir=14,topo=12,baixo=28,x=(i:number)=>esq+i/Math.max(1,n-1)*(largura-esq-dir),y=(v:number)=>altura-baixo-v/max*(altura-topo-baixo);
-  const salto=Math.max(1,Math.ceil(n/Math.max(1,Math.floor((largura-esq)/64)))),p=pontos[ativo??n-1],cores=["agua","castanho","azul"] as const;
+  const salto=Math.max(1,Math.ceil(n/Math.max(1,Math.floor((largura-esq)/64)))),ultimo=pontos.reduce((m,q,i)=>q.valores[0]===null?m:i,0),p=pontos[ativo??ultimo],cores=["agua","castanho","azul"] as const;
   const caminho=(k:number)=>{let solto=true;return pontos.map((q,i)=>{const v=q.valores[k];if(v===null){solto=true;return ""}const s=(solto?"M":"L")+x(i)+" "+y(v);solto=false;return s}).join("")};
   return <figure className="cm-grafico" ref={caixa}>
     <figcaption className="cm-leitura" aria-live="polite"><b>{p.rotulo}</b>{series.map((s,k)=><span key={s.nome}><i className={"risco cm-"+(s.cor??cores[k])+(s.tracejada?" tracejada":"")} aria-hidden="true"/>{s.nome}: <strong>{p.valores[k]===null?"sem valor":formato(p.valores[k])}</strong></span>)}{p.nota&&<small>{p.nota}</small>}</figcaption>
-    <svg viewBox={`0 0 ${largura} ${altura}`} height={altura} role="img" aria-labelledby={id} tabIndex={0} onKeyDown={e=>tecla(e,ativo,n,escolher)} onPointerLeave={()=>escolher(null)} onBlur={()=>escolher(null)}
+    <svg viewBox={`0 0 ${largura} ${altura}`} height={altura} role="img" aria-labelledby={id} tabIndex={0} onKeyDown={e=>tecla(e,ativo??ultimo,n,escolher)} onPointerLeave={()=>escolher(null)} onBlur={()=>escolher(null)}
       onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();escolher(Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left-esq)/(r.width-esq-dir)*(n-1)))))}}>
       <title id={id}>{titulo+". Use as setas para ver cada ponto. Os números também estão em Ver dados."}</title>
       {Array.from({length:Math.round(max/passo)+1},(_,k)=>k*passo).map(v=><g key={v}><path className={v?"grade":"base"} d={`M${esq} ${y(v)}H${largura-dir}`}/><text x={esq-8} y={y(v)+4} textAnchor="end">{curto(v)}</text></g>)}

@@ -91,7 +91,7 @@ export function usarPresentes(){
   return lista;
 }
 
-type Gravavel="metas"|"anotacoes"|"foraPublico"|"notasRelatos"|"acesso"|"planoServidor";
+type Gravavel="metas"|"anotacoes"|"foraPublico"|"relatos"|"notasRelatos"|"acesso"|"planoServidor";
 /** Grava e confere a resposta com o mesmo contrato da leitura. "funcao" só muda quando gravar e ler são funções separadas. */
 export function usarGravar<K extends Gravavel>(id:K){
   const mesa=usarMesa();

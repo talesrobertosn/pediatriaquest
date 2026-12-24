@@ -145,7 +145,7 @@ export type MetaMes=Fontes["metas"][number];
 export type Alvo="cadastros"|"assinaturas"|"recebido"|"ativos"|"mensal";
 export const alvos:Record<Alvo,{nome:string;curto:string;dinheiro:boolean;acumula:boolean;explica:string}>={
   cadastros:{nome:"Cadastros",curto:"Cadastros",dinheiro:false,acumula:true,explica:"Contas novas de estudantes, sem a equipe e sem as contas fora do público."},
-  assinaturas:{nome:"Primeiras assinaturas",curto:"Assinantes novos",dinheiro:false,acumula:true,explica:"Primeira compra paga de cada pessoa. Renovação não conta."},
+  assinaturas:{nome:"Assinantes novos",curto:"Assinantes novos",dinheiro:false,acumula:true,explica:"Primeira compra paga de cada pessoa. Renovação não conta."},
   recebido:{nome:"Recebido no mês",curto:"Recebido",dinheiro:true,acumula:true,explica:"Pagamentos confirmados no mês, menos o que foi devolvido."},
   ativos:{nome:"Assinantes ativos",curto:"Assinantes",dinheiro:false,acumula:false,explica:"Pessoas com acesso pago no fim do mês. No mês atual, agora."},
   mensal:{nome:"Receita mensal equivalente",curto:"Receita por mês",dinheiro:true,acumula:false,explica:"Cada assinatura com acesso, dividida pelos meses do plano. Não é o que entrou no mês."}

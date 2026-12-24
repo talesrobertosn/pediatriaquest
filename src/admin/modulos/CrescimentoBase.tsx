@@ -7,7 +7,7 @@ import {curto,diaDe} from "../dados/tempo";
 import {usarFonte,usarGravar} from "../dados/usarFonte";
 import type {Negocio} from "../dados/usarNegocio";
 import {usarConfirmacao} from "../ui/Confirmar";
-import {Busca,Faixa,Quadro,Vazio} from "../ui/kit";
+import {Busca,Quadro,Vazio} from "../ui/kit";
 
 /** O que alimenta o Crescimento: anotações de campanha, contas fora do público e contas repetidas. Do Orto: PulsoCrescimento e qualidade. */
 export function Anotacoes(){
@@ -47,8 +47,8 @@ export function ForaDoPublico({n}:{n:Negocio}){
   </Quadro>;
 }
 export function Repetidas({n}:{n:Negocio}){
-  const grupos=useMemo(()=>repetidas(n.todas),[n]);
+  const grupos=useMemo(()=>repetidas(n.todas),[n]),[limite,ver]=useState(4);
   return <Quadro titulo="Possíveis contas repetidas" descricao="Mesmo primeiro e último nome, ou o mesmo e-mail escrito de outro jeito. Nome comum pode ser de duas pessoas.">
-    {grupos.length?<><div className="pn-duas">{grupos.slice(0,20).map(g=><div key={g.motivo}><h3>{g.motivo}</h3><ul className="cm-contas">{g.contas.map(p=><li key={p.id}><Conta p={p}/></li>)}</ul></div>)}</div>{grupos.length>20&&<Faixa>Mostrando 20 de {numero(grupos.length)} grupos.</Faixa>}</>:<Vazio titulo="Nenhuma suspeita de conta repetida."/>}
+    {grupos.length?<><div className="pn-duas">{grupos.slice(0,limite).map(g=><div key={g.motivo}><h3>{g.motivo}</h3><ul className="cm-contas">{g.contas.map(p=><li key={p.id}><Conta p={p}/></li>)}</ul></div>)}</div>{grupos.length>limite&&<button type="button" className="pn-botao contorno" onClick={()=>ver(limite+20)}>Mostrar mais ({numero(grupos.length-limite)})</button>}</>:<Vazio titulo="Nenhuma suspeita de conta repetida."/>}
   </Quadro>;
 }

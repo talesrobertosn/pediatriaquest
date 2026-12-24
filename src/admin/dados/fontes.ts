@@ -1,6 +1,6 @@
 import type {Pessoa,Dia} from "../pessoas";
 import type {Relato} from "../triagem";
-import type {ResumoNota} from "../../treino/notasComentario";
+import type {NotaRecente,ResumoNota} from "../../treino/notasComentario";
 import {ehPlano,type IdPlano} from "./dinheiro";
 
 /**
@@ -58,6 +58,7 @@ type FontesGestao={
   anotacoes:{id:number;dia:string;texto:string}[];
   foraPublico:{conta:string;motivo:string|null;marcada:string}[];
   notasRelatos:{relato:number;nota:string;mudou:string}[];
+  avaliacoes:(NotaRecente&{usuario:string|null})[];
   acesso:Acesso&{atualizado:string;antigas_antes:string|null;antigas_ate:string|null;antigas:number;mudancas:{em:string;autor:string|null;antes:Acesso;depois:Acesso}[]};
   planoServidor:{plano:"free"|"pro"|null;mudou:string|null};
 };
@@ -121,6 +122,7 @@ export const definicoes:Record<IdFonte,{funcao:string;argumentos?:Record<string,
   anotacoes:{funcao:"ped_anotacoes_admin",valida:lista(forma({id:contagem,dia,texto:cadeia}))},
   foraPublico:{funcao:"ped_fora_publico_admin",valida:lista(forma({conta:cadeia,motivo:ou(cadeia),marcada:instante}))},
   notasRelatos:{funcao:"ped_relatos_notas_admin",valida:lista(forma({relato:contagem,nota:cadeia,mudou:instante}))},
+  avaliacoes:{funcao:"ped_avaliacoes_comentario_admin",valida:lista(forma({id_questao:cadeia,atualizado_em:instante}))},
   acesso:{funcao:"ped_acesso_admin",valida:v=>acesso(v)&&forma({atualizado:instante,antigas_antes:ou(instante),antigas_ate:ou(instante),antigas:contagem,
     mudancas:lista(forma({em:instante,autor:ou(cadeia),antes:acesso,depois:acesso}))})(v)},
   planoServidor:{funcao:"ped_servidor_plano_admin",valida:forma({plano:ou(um("free","pro")),mudou:ou(instante)})}

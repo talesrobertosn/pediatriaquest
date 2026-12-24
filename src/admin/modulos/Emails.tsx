@@ -1,5 +1,7 @@
-import {useEffect,useState} from "react";
+import {lazy,Suspense,useEffect,useState} from "react";
+import {Download} from "lucide-react";
 import {numero,texto} from "../indicadores";
+import {baixar} from "../pessoas";
 import {linkDaPessoa,type Parte} from "../rotas";
 import type {EmailEnviado} from "../dados/fontes";
 import {dataHora,hora} from "../dados/tempo";
@@ -7,8 +9,9 @@ import {Busca,Cabeca,Carregando,ComFonte,Escolha,Faixa,Numeros,Quadro,Selo,Tabel
 import {CartasDoDia,CatalogoDeCartas,EnviosDeCartas,RegrasDasCartas} from "./Cartas";
 import assuntos from "../../../supabase/templates/assuntos.json";
 
+const Resumo=lazy(()=>import("./ResumoEmails"));
 const situacoes:Record<EmailEnviado["situacao"],[string,Tom]>={fila:["Na fila","aviso"],enviado:["Enviado","neutro"],entregue:["Entregue","ok"],devolvido:["Devolvido","erro"],falhou:["Falhou","erro"],reclamado:["Marcado como spam","erro"]};
-const ruins=["devolvido","falhou","reclamado"];
+export const ruins=["devolvido","falhou","reclamado"];
 export function EmailsHoje({parte}:{parte:Parte}){
   return <><Cabeca parte={parte}/>
     <CartasDoDia/>
@@ -18,23 +21,26 @@ export function EmailsHoje({parte}:{parte:Parte}){
   </>;
 }
 export function EmailsHistorico({parte}:{parte:Parte}){
-  return <><Cabeca parte={parte}/><EnviosDeCartas/><ComFonte fonte="emailsHistorico" promessa={{oque:"Histórico de e-mails",itens:["Todos os envios, do mais recente ao mais antigo","Busca por pessoa, assunto ou modelo","O motivo, quando um e-mail volta ou falha"]}}>{lista=><Lista titulo="Registro de envios" lista={lista} quando={dataHora}/>}</ComFonte></>;
+  return <><Cabeca parte={parte}/><ComFonte fonte="emailsHistorico" promessa={{oque:"Histórico de e-mails",itens:["Todos os envios, do mais recente ao mais antigo","Busca por pessoa, assunto ou modelo","O motivo, quando um e-mail volta ou falha"]}}>{lista=><><Suspense fallback={<Carregando/>}><Resumo lista={lista}/></Suspense><Lista titulo="Registro de envios" lista={lista} quando={dataHora}/></>}</ComFonte><EnviosDeCartas/></>;
 }
+const chaveSituacao=[["todos","Todos"],["fila","Na fila"],["enviado","Enviados"],["entregue","Entregues"],["problema","Com problema"]] as const;
+type FiltroSituacao=typeof chaveSituacao[number][0];
+const nesta=(e:EmailEnviado,f:FiltroSituacao)=>f==="todos"||(f==="problema"?ruins.includes(e.situacao):e.situacao===f);
 function Lista({titulo,lista,quando}:{titulo:string;lista:EmailEnviado[];quando:(v:string)=>string}){
-  const [busca,buscar]=useState(""),[filtro,mudar]=useState<"todos"|"problema">("todos");
-  const achados=lista.filter(e=>texto([e.para,e.assunto,e.modelo].join(" ")).includes(texto(busca)));
-  const problemas=achados.filter(e=>ruins.includes(e.situacao)),vistos=[...(filtro==="todos"?achados:problemas)].sort((a,b)=>Date.parse(b.criado)-Date.parse(a.criado));
-  return <Quadro titulo={titulo} descricao={numero(vistos.length)+" na seleção. Enviado quer dizer que o provedor aceitou, não que chegou."} justo>
-    <div className="pn-filtros"><Busca rotulo="Buscar por destino, assunto ou modelo" valor={busca} mudar={buscar}/></div>
-    <Escolha rotulo="Situação" valor={filtro} mudar={mudar} opcoes={[["todos","Todos",achados.length],["problema","Com problema",problemas.length]]}/>
-    <Tabela key={filtro+busca} rotulo={titulo} linhas={vistos} chave={e=>e.id} href={e=>e.conta?linkDaPessoa(e.conta):undefined} vazio="Nenhum e-mail nesta seleção." colunas={[
+  const [busca,buscar]=useState(""),[filtro,mudar]=useState<FiltroSituacao>("todos"),[modelo,escolher]=useState("");
+  const achados=lista.filter(e=>(!modelo||e.modelo===modelo)&&texto([e.para,e.assunto,e.modelo].join(" ")).includes(texto(busca)));
+  const vistos=achados.filter(e=>nesta(e,filtro)).sort((a,b)=>Date.parse(b.criado)-Date.parse(a.criado)),modelos=[...new Set(lista.map(e=>e.modelo))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  return <Quadro titulo={titulo} descricao={numero(vistos.length)+" na seleção. Enviado quer dizer que o provedor aceitou, não que chegou."} justo
+    acoes={<button type="button" className="pn-botao contorno" disabled={!vistos.length} onClick={()=>baixar("emails",[["Quando","Modelo","Assunto","Para","Situação","Motivo"],...vistos.map(e=>[e.criado,e.modelo,e.assunto,e.para,situacoes[e.situacao][0],e.erro])])}><Download size={16} aria-hidden="true"/>Baixar CSV</button>}>
+    <div className="pn-filtros"><Busca rotulo="Buscar por destino, assunto ou modelo" valor={busca} mudar={buscar}/>{modelos.length>1&&<label className="pn-campo">Modelo<select value={modelo} onChange={e=>escolher(e.target.value)}><option value="">Todos</option>{modelos.map(m=><option key={m}>{m}</option>)}</select></label>}</div>
+    <Escolha rotulo="Situação" valor={filtro} mudar={mudar} opcoes={chaveSituacao.map(([k,nome])=>[k,nome,achados.filter(e=>nesta(e,k)).length] as const).filter(([k,,n])=>k==="todos"||n>0||k===filtro)}/>
+    <Tabela key={filtro+busca+modelo} rotulo={titulo} linhas={vistos} chave={e=>e.id} href={e=>e.conta?linkDaPessoa(e.conta):undefined} vazio="Nenhum e-mail nesta seleção." colunas={[
       {titulo:"Assunto",celula:e=><><strong>{e.assunto}</strong><small>{e.modelo}</small></>},
       {titulo:"Para",celula:e=>e.para??"Não informado"},
       {titulo:"Situação",celula:e=><><Selo tom={situacoes[e.situacao][1]}>{situacoes[e.situacao][0]}</Selo>{e.erro&&<small>{e.erro}</small>}</>},
       {titulo:"Quando",numero:true,celula:e=>quando(e.criado)}]}/>
   </Quadro>;
 }
-
 type IdModelo=keyof typeof assuntos;
 const nomes:Record<IdModelo,[string,string]>={
   "confirmar-cadastro":["Confirmar cadastro","Quando alguém cria a conta com e-mail e senha."],
