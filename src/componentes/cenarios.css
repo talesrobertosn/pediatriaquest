@@ -3,11 +3,14 @@
   :root[data-pausa=false] :is(.rk-cena__fundo,.ini-podio__quadro>img:first-child,.ped-moldura>img,.ini-cartao>img[alt=""],.paisagem,.bb-palco__arte,.cg-topo__cena>img:first-child,.estacao-pintura,.vd-cena>img,.vd-flash__capa,.vd-engenharia__arte>img,.pn-cena,.ambiente>.plano-turma,.viagem-pintura>img,.obs-pintura>img):not([data-pausa=true] *,[data-sossego=true] *){
     animation:ped-panoramica 22s ease-in-out infinite alternate;
   }
-  :root[data-pausa=false] .ep-cena{animation:ped-janela 18s ease-in-out infinite alternate}
+  :root[data-pausa=false] .ep-pintura{animation:ped-janela 18s ease-in-out infinite alternate}
+  /* Ninguém mexe há um tempo (arte/animada/descanso.ts): os enfeites param onde estão e voltam no primeiro toque. */
+  :root[data-descanso] :is(.rk-cena__fundo,.ini-podio__quadro>img,.ped-moldura>img,.ini-cartao>img,.paisagem,.bb-palco__arte,.cg-topo__cena>img,.estacao-pintura,.vd-cena>img,.vd-flash__capa,.vd-engenharia__arte>img,.pn-cena,.ambiente>.plano-turma,.viagem-pintura>*,.obs-pintura>*,.ep-pintura,.ped-brisa i,.vinheta),
+  :root[data-descanso] .ped-brisa[data-efeito]::before,:root[data-descanso] .ped-brisa[data-efeito] i::before{animation-play-state:paused!important}
   :root[data-pausa=false] :is(.rk-cena__fundo,.obs-pintura>img,.vd-cena>img){animation-direction:alternate-reverse}
 }
 @keyframes ped-panoramica{from{scale:1.025;translate:-.75% .45%}to{scale:1.065;translate:1.25% -.75%}}
-@keyframes ped-janela{from{background-position:45% 48%}to{background-position:55% 52%}}
+@keyframes ped-janela{from{transform:scale(1.03) translateX(-.9%)}to{transform:scale(1.03) translateX(.9%)}}
 
 .ped-moldura{display:block;position:relative;min-width:0;overflow:hidden}
 .ped-moldura>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:inherit}

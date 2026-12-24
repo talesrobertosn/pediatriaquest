@@ -3,6 +3,7 @@ import {useEffect,type ReactNode} from "react";
 import {CalendarCheck,ChartNoAxesColumn,Heart,Medal,Target,TrendingUp,Trophy,type LucideIcon} from "lucide-react";
 import {Personagem} from "../../componentes/Personagem";
 import {useTurma} from "../../componentes/Turma";
+import {cenaLarga} from "../../componentes/pinturas";
 import type {Questao} from "../tipos";
 import "./cadernos.css";
 
@@ -12,7 +13,7 @@ import "./cadernos.css";
  * cores são as do Ped.
  */
 
-const cenas=import.meta.glob("../../arte/casa/{treinar,biblioteca,revisao}-{dia,noite}.webp",{eager:true,import:"default"}) as Record<string,string>;
+const cenas=import.meta.glob("../../arte/casa/{treinar,biblioteca,revisao}-{dia,noite}{,-cel}.webp",{eager:true,import:"default"}) as Record<string,string>;
 export type CenaDoTopo="treinar"|"biblioteca"|"revisao";
 
 const SECOES:[string,string,LucideIcon][]=[["desempenho","Desempenho",ChartNoAxesColumn],["revisao","Revisão",CalendarCheck],["erros","Caderno de erros",Target],
@@ -32,7 +33,7 @@ export function Topo({id,selo,icone:Icone,cena,titulo,placas,children}:{id:strin
       <h1 id={id}>{titulo}</h1>
       {children}
     </div>
-    <span className="cd-topo__cena ped-moldura"><img src={cenas[`../../arte/casa/${cena}-${escuro?"noite":"dia"}.webp`]} alt="" width={cena==="revisao"?1620:1254} height={cena==="revisao"?540:410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/><Brisa tipo="po"/></span>
+    <span className="cd-topo__cena ped-moldura"><img {...cenaLarga(cenas,`../../arte/casa/${cena}-${escuro?"noite":"dia"}.webp`,cena==="revisao"?1620:1254)} alt="" width={cena==="revisao"?1620:1254} height={cena==="revisao"?540:410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/><Brisa tipo="po"/></span>
     {placas&&<dl className="cd-placas">{placas}</dl>}
   </section>;
 }

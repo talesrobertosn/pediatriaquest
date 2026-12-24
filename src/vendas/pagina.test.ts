@@ -44,7 +44,8 @@ test("como no Orto, os planos ficam no topo e voltam no fim, e a arte não se re
   expect(html.match(/<ul class="vd-planos /g)).toHaveLength(2);
   expect(html.indexOf("vd-planos--topo")).toBeLessThan(html.indexOf("vd-demo"));
   expect(html.indexOf("vd-planos--final")).toBeGreaterThan(html.indexOf("vd-faq"));
-  expect(html.match(/arte\/r4\//g)).toHaveLength(1);
+  // Cada imagem tem um src. O srcset repete o endereço para a versão de celular.
+  expect(html.match(/ src="[^"]*arte\/r4\//g)).toHaveLength(1);
   expect(html).not.toMatch(/arte\/objetivos\//);
   const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
   expect(new Set(ids).size).toBe(ids.length);

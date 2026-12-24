@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { movimentosDe, Personagem, type Quem } from "./Personagem";
 import { tocarNaTurma, useFalando, useGesto } from "./conversa";
 import { amigos, nomes, useTurma } from "./Turma";
+import { cenaLarga } from "./pinturas";
 
 const fundos = import.meta.glob("../arte/casa/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const lugares = {
@@ -124,7 +125,8 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
     ["revisao","erros","flashcards"].includes(rota) ? "revisao" :
     rota==="conquistas" ? "ranking" : ["sobre","minha-pagina"].includes(rota) ? "varanda" : "quintal";
   const { escuro } = useTurma();
-  const fundo = fundos[`../arte/casa/${lugar}-${escuro ? "noite" : "dia"}.webp`];
+  const larga = cenaLarga(fundos, `../arte/casa/${lugar}-${escuro ? "noite" : "dia"}.webp`, lugar==="revisao"||lugar==="ranking" ? 1620 : 1254);
+  const fundo = larga.src;
   const destino = alvo?.quem === guia && alvo.pagina === rota ? alvo : undefined;
   // O convidado ocupa a faixa mais próxima ao toque. Os outros dois cedem passagem.
   const fila = amigos.filter(a => a !== guia);
@@ -134,8 +136,8 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
     role="group" aria-label={rodape ? "Passeio no rodapé" : lugares[lugar]}>
     {!rodape && <>
       {lugar==="quintal" ? <Ambiente quintal/> : <img key={fundo} className="paisagem" src={fundo}
-        srcSet={lugar==="calculadoras" ? fundos[`../arte/casa/calculadoras-${escuro?"noite":"dia"}-680.webp`]+" 680w, "+fundo+" 1254w" : undefined}
-        sizes={lugar==="calculadoras"?"(max-width: 1160px) 100vw, 1160px":undefined} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}}/>}
+        srcSet={lugar==="calculadoras" ? fundos[`../arte/casa/calculadoras-${escuro?"noite":"dia"}-680.webp`]+" 680w, "+fundo+" 1254w" : larga.srcSet}
+        sizes={lugar==="calculadoras"?"(max-width: 1160px) 100vw, 1160px":larga.sizes} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}}/>}
       <Brisa tipo={lugar==="ranking"?"festa":lugar==="varanda"||lugar==="quintal"?"folhas":lugar==="calculadoras"?"luz":"po"}/>{!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
         onClick={e => {
           const caixa = e.currentTarget.getBoundingClientRect();

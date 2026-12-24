@@ -1,10 +1,9 @@
 import {EsperaDaRota} from "../componentes/EsperaTurma";
-import { Interativas } from "../calculadoras/Interativas";
+import { usarFerramenta } from "../calculadoras/sobDemanda";
 import {lembrar,Nuvem} from "../componentes/Nuvem";
-import { lazy, useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { fichas } from "../../nucleo/fontes";
 import { Objeto } from "../componentes/Objeto";
-import { ferramentaPorId } from "../../nucleo/registro";
 import { FormularioFerramenta } from "../componentes/FormularioFerramenta";
 import { NaoEncontrada } from "./NaoEncontrada";
 import { LIMITES } from "../treino/cota";
@@ -16,10 +15,12 @@ import { SoParaVer } from "../componentes/Exemplo";
 declare const __DOSES_LIBERADAS__: boolean;
 const Mesa = import.meta.env.DEV || __DOSES_LIBERADAS__ ? lazy(()=>import("../calculadoras/Mesa")) : null;
 
+const Interativas = lazy(()=>import("../calculadoras/Interativas").then(m=>({default:m.Interativas})));
+
 export const Calculadora = ({ id }: { id: string }) => {
   const curvas = curvasDeCrescimento(id);
   const interativa = curvas || id==="pressao";
-  const f = ferramentaPorId(id==="curvas"?"peso-para-idade":id);
+  const f = usarFerramenta(id);
   const conta=usarAcesso("calculadoras"), plano=usarAcesso("demaisCalculadoras");
   const acesso=calculadoraDeConta(id)?conta:plano;
   const fechada=acesso!=="livre";
@@ -36,9 +37,10 @@ export const Calculadora = ({ id }: { id: string }) => {
     const tela=<Mesa key={id} id={id}/>;
     return fechada ? <>{convite}<SoParaVer motivo={motivo}>{tela}</SoParaVer></> : aceito ? tela : <div className="pagina calc-detalhe"><div className="calc-voltar"><a href="#/calculadoras">← Calculadoras</a></div><AntesDeUsar aceitar={aceitar}/></div>;
   }
+  if (f===undefined) return <EsperaDaRota rota={["calculadoras",id]}/>;
   if (!f) return <NaoEncontrada />;
   const ficha=fichas[f.id];
-  const painel=interativa?<Interativas id={id} visitante={fechada} key={id+fechada}/>:<FormularioFerramenta key={f.id} ferramenta={f} />;
+  const painel=interativa?<Suspense fallback={<EsperaDaRota rota={["calculadoras",id]}/>}><Interativas id={id} visitante={fechada} key={id+fechada}/></Suspense>:<FormularioFerramenta key={f.id} ferramenta={f} />;
   return (
     <div className="pagina calc-detalhe">
       <div className="calc-voltar"><a href="#/calculadoras">← Calculadoras</a><span>{f.grupo}</span></div>

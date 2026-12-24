@@ -1,7 +1,7 @@
 import {expect,test} from "vitest";
 import {auditarArquivos,confereArquivo,tamanho,validarPacote} from "./pacote";
 const arquivo=(nome:string)=>({nome,integridade:"sha256-"+"A".repeat(43)+"=",bytes:10});
-const p={versao:"a1b2c3d4e5f6",arquivos:["index.html","treino.json","assets/arte.webp","provas/figuras/2019-1.png"].map(arquivo)};
+const p={versao:"a1b2c3d4e5f6",arquivos:["index.html","treino.json","assets/arte.webp","provas/figuras/2019-1.webp"].map(arquivo)};
 test("soma somente os arquivos públicos de estudo",()=>{
   expect(tamanho(validarPacote(p))).toBe(40);
 });
