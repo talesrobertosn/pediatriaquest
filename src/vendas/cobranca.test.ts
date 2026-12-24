@@ -33,18 +33,20 @@ test("assinatura: vencida ou sem data não libera",()=>{
   expect(lerAssinatura({ativa:true,plano:"anual",ate},agora)).toEqual({ativa:true,plano:"anual",ate});
   expect(lerAssinatura({ativa:true,plano:"outro",ate},agora).plano).toBeNull();
   for(const v of [{ativa:true,plano:"anual",ate:null},{ativa:true,plano:"anual",ate:"2026-12-31T00:00:00Z"},{ativa:false,plano:null,ate:null}]) expect(lerAssinatura(v,agora).ativa).toBe(false);
+  expect(lerAssinatura({ativa:true,plano:"anual",ate,renova:true,desistir_ate:ate},agora)).toEqual({ativa:true,plano:"anual",ate,renova:true,desistirAte:ate});
+  expect(lerAssinatura({ativa:false,plano:null,ate:null,renova:true},agora)).toEqual({ativa:false,plano:null,ate:null,renova:true});
   expect(()=>lerAssinatura("sim")).toThrow(FalhaCompra);
 });
 test("cada recusa do servidor tem uma explicação própria",()=>{
   const fonte=readFileSync("src/vendas/cobranca.ts","utf8"),geral=explicar(new Error("x"));
-  for(const c of ["sessao","confirme_email","cpf","plano","plano_existente","pedido_em_andamento","limite","vendas_fechadas","indisponivel","recusado"]) expect(explicar(new FalhaCompra(c)),c).not.toBe(geral);
+  for(const c of ["sessao","confirme_email","cpf","plano","plano_existente","pedido_em_andamento","limite","vendas_fechadas","indisponivel","recusado","condicoes","sem_plano","sem_renovacao","prazo","devolucao_pendente","falha_ao_gerenciar"]) expect(explicar(new FalhaCompra(c)),c).not.toBe(geral);
   expect(explicar(new FalhaCompra("falha_no_pagamento"))).toBe(geral);
   expect(fonte).not.toMatch(/pagamento (foi )?(aprovado|confirmado)/i);
 });
 test("a compra não guarda, não registra e não põe o CPF no endereço",()=>{
-  for(const f of ["cobranca.ts","servico.ts","usarCompra.ts","Checkout.tsx"]) expect(readFileSync("src/vendas/"+f,"utf8"),f).not.toMatch(/localStorage|sessionStorage|console\.|gravar\(|gtag|sendBeacon|history\./);
+  for(const f of ["cobranca.ts","servico.ts","usarCompra.ts","Checkout.tsx","Gerenciar.tsx"]) expect(readFileSync("src/vendas/"+f,"utf8"),f).not.toMatch(/localStorage|sessionStorage|console\.|gravar\(|gtag|sendBeacon|history\./);
   const chamadas=[...readFileSync("src/vendas/servico.ts","utf8").matchAll(/chamar\("([^"]+)",(\{[^}]*\})/g)].map(m=>m[1]+m[2]);
-  expect(chamadas).toEqual(['criar-pix{plano,cpf:cpf.replace(/\\D/g,""),...aceite}',"criar-pix{pedido_id:pedido}","criar-checkout{plano,...aceite}"]);
+  expect(chamadas).toEqual(['criar-pix{plano,cpf:cpf.replace(/\\D/g,""),...aceite}',"criar-pix{pedido_id:pedido}","criar-checkout{plano,...aceite}","gerenciar-assinatura{acao}"]);
 });
 
 const invocar=vi.fn(),rpc=vi.fn();let sessao:object|null={};
@@ -68,4 +70,11 @@ test("servidor: envia o contrato, lê o erro e não chama nada sem sessão",asyn
   invocar.mockClear();sessao=null;
   await expect(servico.criarPix("anual","52998224725")).rejects.toMatchObject({codigo:"sessao"});
   expect(invocar).not.toHaveBeenCalled();
+});
+test("renovação antecipada: só com a palavra do servidor, e a devolução diz o que sobra",()=>{
+  const agora=Date.parse("2027-01-28T00:00:00Z"),ate="2027-02-01T00:00:00Z",desde="2027-01-25T00:00:00Z";
+  const a=lerAssinatura({ativa:true,plano:"mensal",ate,meio:"pix",renovar:true,renovar_desde:desde,desistir_centavos:7980,desistir_resta:null},agora);
+  expect(a).toEqual({ativa:true,plano:"mensal",ate,meio:"pix",renovar:true,renovarDesde:desde,desistirCentavos:7980});
+  expect(lerAssinatura({ativa:true,plano:"mensal",ate,renovar:true},agora).renovar).toBeUndefined();
+  expect(lerAssinatura({ativa:true,plano:"mensal",ate,meio:"boleto",renovar_desde:desde,desistir_resta:ate},agora)).toEqual({ativa:true,plano:"mensal",ate,renovar:false,renovarDesde:desde,desistirResta:ate});
 });

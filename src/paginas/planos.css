@@ -471,6 +471,17 @@ main:has(.vd){max-width:1200px}
 .vd .vd-minha h2{font-size:clamp(1.4rem,3vw,1.9rem)}
 .vd-minha>p:not(.vd-sobre){max-width:62ch;color:var(--texto-2)}
 .vd-minha>div{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.3rem}
+.vd-renova{display:grid!important;gap:.8rem;width:100%;padding:1rem;border-radius:16px;background:var(--superficie-2)}
+.vd-renova p{color:var(--texto-2);line-height:1.5}
+.vd-renova p strong{color:var(--texto)}
+.vd-renova p svg{vertical-align:-3px;color:var(--verdete)}
+.vd-renova__linha{display:flex;gap:4px}
+.vd-renova__linha span{flex:1 1 0;min-width:4.4rem;padding-top:.5rem;border-top:8px solid var(--vd-borda);line-height:1.25}
+.vd-renova__linha .vd-renova__janela{border-color:var(--px-ouro)}
+.vd-renova__linha .vd-renova__novo{border-color:var(--verdete)}
+.vd-renova__linha :is(b,small){display:block}
+.vd-renova__linha small{color:var(--texto-2)}
+.vd-minha .vd-aviso{width:100%;margin:0;background:var(--superficie-2)}
 .vd-aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1rem;margin-bottom:1.1rem;padding:.8rem 1rem;border-radius:16px;background:var(--superficie);color:var(--texto);font-size:var(--corpo-menor);line-height:1.45}
 .vd-aviso>span{flex:1 1 16rem}
 

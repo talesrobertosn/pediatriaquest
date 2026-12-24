@@ -9,7 +9,9 @@ export type Servico={
   criarPix(plano:IdPlano,cpf:string):Promise<Pix>;
   consultarPix(pedido:string):Promise<EstadoPix>;
   criarCartao(plano:IdPlano):Promise<string>;
+  gerenciar(acao:AcaoAssinatura):Promise<void>;
 };
+export type AcaoAssinatura="cancelar"|"desistir";
 const ESPERA=25000;
 async function noPrazo<T>(p:Promise<T>):Promise<T>{
   let relogio:ReturnType<typeof setTimeout>|undefined;
@@ -23,7 +25,7 @@ async function cliente(){
   if(!(await c.auth.getSession()).data.session) throw new FalhaCompra("sessao");
   return c;
 }
-async function chamar(funcao:"criar-pix"|"criar-checkout",corpo:Record<string,string|boolean>){
+async function chamar(funcao:"criar-pix"|"criar-checkout"|"gerenciar-assinatura",corpo:Record<string,string|boolean>){
   return noPrazo((async()=>{
     const {data,error}=await (await cliente()).functions.invoke(funcao,{body:corpo});
     if(!error) return data as unknown;
@@ -42,5 +44,6 @@ export const servico:Servico={
   })()),
   criarPix:async(plano,cpf)=>lerPix(await chamar("criar-pix",{plano,cpf:cpf.replace(/\D/g,""),...aceite})),
   consultarPix:async pedido=>lerEstado(await chamar("criar-pix",{pedido_id:pedido})),
-  criarCartao:async plano=>lerEndereco(await chamar("criar-checkout",{plano,...aceite}))
+  criarCartao:async plano=>lerEndereco(await chamar("criar-checkout",{plano,...aceite})),
+  gerenciar:async acao=>{if((await chamar("gerenciar-assinatura",{acao}) as {ok?:unknown}|null)?.ok!==true) throw new FalhaCompra("falha_ao_gerenciar")}
 };

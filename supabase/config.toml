@@ -3,3 +3,7 @@ project_id = "pedquestoes-local"
 # Um provedor externo não possui JWT do Supabase. A função valida o HMAC antes de consultar o recurso.
 [functions.webhook-mercado-pago]
 verify_jwt = false
+
+# O suporte também atende quem não tem conta. A função confere a sessão quando ela vem.
+[functions.suporte]
+verify_jwt = false

@@ -8,3 +8,5 @@
 .condicoes :is(th,td){padding:9px 10px 9px 0;border-bottom:1px solid var(--ped-traco);text-align:left}
 .condicoes-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .condicoes>.faixa-teste+p{margin-top:16px}
+.condicoes td{vertical-align:top}
+.condicoes tbody th{min-width:8.5rem;vertical-align:top}
