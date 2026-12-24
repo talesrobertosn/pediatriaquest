@@ -53,7 +53,7 @@ export function Acoes({f,feito}:{f:FichaDaConta;feito:()=>void}){
     {f.ranking.oculto?<Simples {...comum} acao="mostrar_ranking" titulo="Devolver ao ranking" nota="Hoje esta conta não aparece na lista" botao="Devolver ao ranking" semMotivo/>
       :<Simples {...comum} acao="ocultar_ranking" titulo="Tirar do ranking" nota={f.ranking.apelido?"Aparece como "+f.ranking.apelido:"Para apelido impróprio ou pontos que não são de estudo"} botao="Tirar do ranking" perigo obrigatorio/>}
     {f.especial?.tipo==="teste"?<Simples {...comum} acao="retirar_teste" titulo="Deixar de ser conta de teste" nota="Volta a contar como uma pessoa comum" botao="Tirar a marca de teste" semMotivo/>
-      :!f.especial?.vale&&<Simples {...comum} acao="teste" titulo="Marcar como conta de teste" nota="Usa o site com os limites do gratuito e recebe o selo Teste" botao="Marcar como teste"/>}
+      :!f.especial?.vale&&<Simples {...comum} acao="teste" titulo="Marcar como conta de teste" nota="Sai dos números, da receita e do ranking. Continua usando o site com os limites do gratuito" botao="Marcar como teste"/>}
   </div>;
 }
 function Observar({f,feito}:{f:FichaDaConta;feito:()=>void}){

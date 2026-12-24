@@ -2,7 +2,7 @@ import {texto} from "./indicadores";
 
 export type Pessoa={
   id:string;nome:string|null;email:string|null;etapa:string|null;prova:string|null;
-  cadastro:string;login:string|null;ultima:string|null;equipe:boolean;copia:boolean;confirmado:boolean;
+  cadastro:string;login:string|null;ultima:string|null;equipe:boolean;/** Marcada na Ficha. Ausente enquanto o servidor não tiver a migração 20261224073000. */teste?:boolean;copia:boolean;confirmado:boolean;
   hoje:number;semana:number;dias:number;tentativas:number;questoes:number;
   corrigidas:number;acertos:number;avaliadas:number;certas:number;
 };

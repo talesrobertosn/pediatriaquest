@@ -1,4 +1,6 @@
 import {test,expect} from "vitest";
+import {estudantes} from "./dados/calculos";
+import {serve} from "./dados/sinais";
 import {selecionarPessoas,sinal,taxa,type Pessoa} from "./pessoas";
 const lista=[{nome:"Exémplo",hoje:1,semana:2,questoes:3,login:"2026-01-02",ultima:"2026-01-04",acertos:1,corrigidas:2},{nome:null,email:"outro@example.test",equipe:true}] as Pessoa[];
 test("Busca no perfil, ordenação e ausência de nome e nota",()=>{
@@ -68,4 +70,12 @@ test("Sem a migração, a triagem mantém as ações antigas e não oferece Vist
   expect(tela(false)).toContain("Resolver");
   expect(tela(false)).not.toContain("Marcar como visto");
   expect(tela(true)).toContain("Marcar como visto");
+});
+
+test("A conta de teste sai das somas e dos filtros, e continua em Todas e em Teste",()=>{
+  const p={id:"t",teste:true,equipe:false,hoje:3,semana:3,tentativas:3,questoes:3,confirmado:true,cadastro:new Date().toISOString()} as Pessoa,comum={...p,id:"c",teste:false};
+  const c={acesso:new Map([["t",{grupo:"teste"} as never]]),sinais:new Map(),online:new Set<string>()};
+  expect(estudantes([p,comum]).map(x=>x.id)).toEqual(["c"]);
+  expect((["todos","teste","hoje","ativos","novos"] as const).filter(f=>serve(p,f,c))).toEqual(["todos","teste"]);
+  expect(serve(comum,"hoje",c)).toBe(true);
 });
