@@ -9,7 +9,7 @@ export function falhaDeModulo(erro: unknown) {
 
 // A chave da página no App recria este limite quando o aluno muda de rota.
 // A recarga é sempre manual para não interromper a sessão nem criar um ciclo offline.
-export class RecuperarPagina extends Component<{children: ReactNode}> {
+export class RecuperarPagina extends Component<{children: ReactNode; alternativa?: ReactNode}> {
   state = { falhou: false };
 
   static getDerivedStateFromError(erro: unknown) {
@@ -19,6 +19,7 @@ export class RecuperarPagina extends Component<{children: ReactNode}> {
 
   render() {
     if (!this.state.falhou) return this.props.children;
+    if (this.props.alternativa) return this.props.alternativa;
     return <section role="alert">
       <h1>Não foi possível abrir esta página</h1>
       <p>A conexão pode ter falhado ou o site foi atualizado. Confira a internet e recarregue esta página.</p>
