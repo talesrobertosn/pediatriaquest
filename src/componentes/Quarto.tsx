@@ -13,7 +13,7 @@ import "./Quarto.css";
 const ordem: Quem[] = ["gigi", "pepe", "tata"];
 const acoes:Record<string,Acao>={aceno:"aceno",pensando:"pensa",festa:"comemora",escuta:"escuta",concorda:"concorda",surpresa:"surpresa"};
 const convites: Record<Quem,string> = {gigi:"ouvir uma dica",pepe:"ouvir uma brincadeira",tata:"ouvir um resmungo"};
-function Ator({ quem, pausa, vitrine, pose }: { pose: Acao; quem: Quem; pausa: boolean; vitrine: boolean }) {
+export function Ator({ quem, pausa, vitrine, pose }: { pose: Acao; quem: Quem; pausa: boolean; vitrine: boolean }) {
   const { acompanhar, sossego } = useTurma();
   const ref = useRef<HTMLButtonElement>(null);
   const gesto = useGesto(ref);
