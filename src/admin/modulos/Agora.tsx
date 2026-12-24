@@ -56,8 +56,10 @@ export function Online({lista}:{lista:Presente[]|null|undefined}){
 type IdLista="online"|"assinantes"|"compra"|"limite"|"estudaram"|"cadastros"|"ausentes";
 const vazias:Record<IdLista,string>={online:"Ninguém online agora",assinantes:"Nenhum assinante entrou hoje ainda",compra:"Ninguém abriu uma compra hoje",limite:"Ninguém bateu o limite grátis",estudaram:"Ninguém estudou hoje ainda",cadastros:"Nenhuma conta nova hoje",ausentes:"Todos os assinantes entraram hoje"};
 /** O topo do Orto: cada número abre a lista de quem está por trás dele. */
-function Quadros({lista,presentes,acessos:{acesso,sinais,ligado},agora}:{lista:Pessoa[];presentes:Presente[]|null|undefined;acessos:Acessos;agora:EstudoDoDia|null}){
+function Quadros({lista,presentes:todosPresentes,acessos:{acesso,sinais,ligado},agora}:{lista:Pessoa[];presentes:Presente[]|null|undefined;acessos:Acessos;agora:EstudoDoDia|null}){
   const [aba,abrir]=useState<IdLista>("online"),[busca,buscar]=useState(""),[todos,ver]=useState(false),cobrancas=usarFonte("cobrancas");
+  // Contas de teste não entram em nenhum número daqui.
+  const presentes=useMemo(()=>{const testes=new Set(lista.filter(p=>p.teste).map(p=>p.id));return todosPresentes&&todosPresentes.filter(p=>!testes.has(p.id))},[lista,todosPresentes]);
   const hoje=diaDe(Date.now()),online=useMemo(()=>new Set(presentes?.map(p=>p.id)),[presentes]),eu=presentes?.find(p=>p.eu)?.id;
   const visto=(p:Pessoa)=>Math.max(sinal(p),Date.parse(sinais.get(p.id)?.visto??"")||0),entrou=(p:Pessoa)=>online.has(p.id)||p.hoje>0||visto(p)>0&&diaDe(visto(p))===hoje;
   const gente=estudantes(lista),grupo=(p:Pessoa)=>acesso.get(p.id)?.grupo,pagantes=gente.filter(p=>grupo(p)==="assinante"),porHoje=(a:Pessoa,b:Pessoa)=>b.hoje-a.hoje||visto(b)-visto(a);
@@ -65,7 +67,7 @@ function Quadros({lista,presentes,acessos:{acesso,sinais,ligado},agora}:{lista:P
     online:lista.filter(p=>online.has(p.id)).sort((a,b)=>Number(grupo(b)==="assinante")-Number(grupo(a)==="assinante")||porHoje(a,b)),
     assinantes:pagantes.filter(entrou).sort(porHoje),compra:gente.filter(p=>{const c=sinais.get(p.id)?.compra;return !!c&&grupo(p)!=="assinante"&&diaDe(c)===hoje}),
     limite:gente.filter(p=>sinais.get(p.id)?.bateu).sort(porHoje),estudaram:gente.filter(p=>p.hoje>0).sort(porHoje),
-    cadastros:lista.filter(p=>diaDe(p.cadastro)===hoje).sort((a,b)=>Date.parse(b.cadastro)-Date.parse(a.cadastro)),ausentes:pagantes.filter(p=>!entrou(p)).sort((a,b)=>visto(b)-visto(a))};
+    cadastros:gente.filter(p=>diaDe(p.cadastro)===hoje).sort((a,b)=>Date.parse(b.cadastro)-Date.parse(a.cadastro)),ausentes:pagantes.filter(p=>!entrou(p)).sort((a,b)=>visto(b)-visto(a))};
   const respostas=listas.estudaram.reduce((t,p)=>t+p.hoje,0),dinheiro=lida(cobrancas),recebidoHoje=dinheiro&&recebido(dinheiro),onlinePagantes=listas.online.filter(p=>grupo(p)==="assinante").length,equipe=listas.online.filter(p=>p.equipe).length;
   const contra=(antes:number|undefined)=>antes===undefined?undefined:"ontem, até esta hora: "+numero(antes);
   const cartoes:{id?:IdLista;nome:string;valor:ReactNode;nota?:string;href?:string}[]=[

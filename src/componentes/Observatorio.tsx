@@ -1,11 +1,12 @@
 import {useEffect,useState,useRef} from "react";
 import dia from "../arte/cenarios/observatorio-dia.webp";
 import noite from "../arte/cenarios/observatorio-noite.webp";
-import {faixaInicio,larguras,tamanhos} from "./cenarioInicio";
+import {larguras,tamanhos} from "./cenarioInicio";
+import {viagem} from "./viagens";
 import "./observatorio.css";
 
-export function useObservatorio(inicio:boolean,pausa:boolean){
-  const ler=()=>faixaInicio(Date.now(),location.search);
+export function useCenarioInicio(inicio:boolean,pausa:boolean){
+  const ler=()=>viagem(Date.now(),location.search);
   const [faixa,definir]=useState(()=>inicio?ler():null);
   useEffect(()=>{
     if(!inicio||pausa)return;
@@ -26,7 +27,7 @@ export function useObservatorio(inicio:boolean,pausa:boolean){
       window.removeEventListener("pageshow",conferir);
     };
   },[inicio,pausa]);
-  return inicio&&faixa?.cenario==="observatorio";
+  return inicio && faixa ? faixa.cenario : "quarto";
 }
 
 const artes=import.meta.glob("../arte/cenarios/observatorio-*.webp",{eager:true,import:"default"}) as Record<string,string>;

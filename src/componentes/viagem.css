@@ -1,0 +1,32 @@
+.viagem{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none;background:#191426}
+.viagem-pintura{position:absolute;width:max(100%,177.778cqh);aspect-ratio:16/9;left:69%;top:34%;translate:-69% -34%}
+.viagem-pintura img{display:block;width:100%;height:100%}
+.viagem-pintura span{position:absolute;opacity:0}
+.cintilacao{width:1.7%;height:.35%;border-radius:50%;background:#fff6c8;box-shadow:0 0 4px #ffeaa9}
+.bolha{width:.42%;aspect-ratio:1;border-radius:50%;border:1px solid #bcfffa94;border-top-color:white}
+.viagem-luz{width:19%;height:34%;left:81.1%;top:38%;background:radial-gradient(ellipse,#ffbd52ab,transparent 67%)}
+[data-lugar=aquario] .viagem-luz{inset:10% auto auto 47%;width:40%;height:60%;background:radial-gradient(ellipse,#9bfaff5c,transparent 66%);transform:skew(-27deg)}
+.palco .quarto-turma[data-lugar=rio] .ator-gigi{left:58%;width:20%;bottom:9%}
+.palco .quarto-turma[data-lugar=rio] .ator-tata{left:79%;width:19%;bottom:8%}
+.palco .quarto-turma[data-lugar=aquario] .ator-gigi{left:54%;width:18%;bottom:8%}
+.palco .quarto-turma[data-lugar=aquario] .ator-pepe{left:80%;width:17%;bottom:6%}
+[data-lugar=aquario][data-noite=true] .ator>.animado{filter:brightness(.85) saturate(.78) drop-shadow(2px 3px 2px #07142d80)}
+[data-lugar=rio] .ator-tata:has(>.animado)::before{bottom:-1%}
+@media(max-width:600px){
+  .ini-heroi .palco:has(.viagem){min-height:clamp(586px,150vw,715px)}
+  .ini-heroi .palco:has(.viagem) .quarto-turma::after{background:linear-gradient(#17101de6,#21152794 30%,transparent 49%,transparent 79%,#150d19e6)}
+  .viagem-pintura{top:auto;bottom:0;width:126cqh;left:50%;translate:-70% 0;mask-image:linear-gradient(transparent,#000 14%)}
+  .ini-heroi .palco .quarto-turma:is([data-lugar=rio],[data-lugar=aquario]) .ator-gigi{left:27%;width:42%;bottom:20%}
+  .ini-heroi .palco .quarto-turma[data-lugar=rio] .ator-tata{left:70%;width:40%;bottom:19%}
+  .ini-heroi .palco .quarto-turma[data-lugar=aquario] .ator-pepe{left:74%;width:36%;bottom:19%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .quarto-turma[data-pausa=false] .viagem[data-ativa=true] .cintilacao{animation-name:rio-reflexo;animation-iteration-count:infinite}
+  .quarto-turma[data-pausa=false] .viagem[data-ativa=true] .bolha{animation-name:mar-bolha;animation-iteration-count:infinite;animation-timing-function:linear}
+  .quarto-turma[data-pausa=false] .viagem[data-ativa=true] .viagem-luz{animation:viagem-clara 4.7s ease-in-out infinite alternate}
+  [data-lugar=aquario][data-pausa=false]:has(.viagem[data-ativa=true]) .ator-gigi[data-gesto=""] [data-peca=braco]{animation:mirar-lupa 6.7s ease-in-out infinite}
+}
+@keyframes mirar-lupa{0%,65%,100%{rotate:0deg}69%{rotate:2deg}79%,87%{rotate:-7deg}96%{rotate:1deg}}
+@keyframes viagem-clara{from{opacity:.18;scale:.92}to{opacity:.85;scale:1.1}}
+@keyframes rio-reflexo{0%,100%{opacity:0;scale:.2 1}45%{opacity:.85;scale:1.3 1;translate:55% 0}}
+@keyframes mar-bolha{0%{opacity:0}16%,70%{opacity:.75}30%{translate:90% -8cqh}60%{translate:-85% -16cqh}100%{opacity:0;translate:50% -26cqh}}

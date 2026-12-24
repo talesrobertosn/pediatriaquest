@@ -1,4 +1,5 @@
 import {duracao,larguras,marco,tamanhos} from "./src/componentes/cenarioInicio";
+import {ciclo} from "./src/componentes/viagens";
 import {equivalencias} from "./src/treino/equivalencias.ts";
 import type {Questao} from "./src/treino/tipos.ts";
 import {leituras} from "./scripts/leituras.ts";
@@ -157,9 +158,9 @@ function precargaPorRota(base:string,servidor?:string):Plugin{
         return base+a.fileName;
       };
       const capas=Object.fromEntries(["dia","noite"].map(luz=>[luz==="dia"?"claro":"escuro",{
-        q:arte("quarto-"+luz),c:arte("celular-"+luz),o:larguras.map(l=>arte("observatorio-"+luz+(l===2172?"":"-"+l))+" "+l+"w").join(", ")
+        rio:arte("rio-"+luz),aquario:arte("aquario-"+luz),quarto:arte("quarto-"+luz),c:arte("celular-"+luz),o:larguras.map(l=>arte("observatorio-"+luz+(l===2172?"":"-"+l))+" "+l+"w").join(", ")
       }]));
-      const capa=`if(r===""){var t=${JSON.stringify(capas)}[document.documentElement.dataset.tema],v=/[?&]cenario=(quarto|observatorio)/.exec(location.search),o=v?v[1]==="observatorio":Math.floor((Date.now()-${marco})/${duracao})%2===0,p=document.createElement("link");p.rel="preload";p.as="image";p.fetchPriority="high";if(o){p.imageSizes=${JSON.stringify(tamanhos)};p.imageSrcset=t.o}else p.href=matchMedia("(max-width:600px)").matches?t.c:t.q;document.head.appendChild(p)}`;
+      const capa=`if(r===""){var t=${JSON.stringify(capas)}[document.documentElement.dataset.tema],v=/[?&]cenario=(${ciclo.join("|")})(?:&|$)/.exec(location.search),n=v?v[1]:${JSON.stringify(ciclo)}[Math.floor((Date.now()-${marco})/${duracao})%${ciclo.length}],p=document.createElement("link");p.rel="preload";p.as="image";p.fetchPriority="high";if(n==="observatorio"){p.imageSizes=${JSON.stringify(tamanhos)};p.imageSrcset=t.o}else p.href=n==="quarto"&&matchMedia("(max-width:600px)").matches?t.c:t[n];document.head.appendChild(p)}`;
       // O índice das questões desce junto com o código das telas de estudo, e não depois dele.
       const estudo=["treinar","provas","sessao","questao","cronograma","minha-pagina","conquistas","desempenho","temas","favoritas","erros","revisao"];
       const dados=`if(${JSON.stringify(estudo)}.indexOf(s[0])>=0){var d=document.createElement("link");d.rel="preload";d.as="fetch";d.crossOrigin="anonymous";d.href=b+"provas/indicadores.json?v=${versaoDoIndice}";document.head.appendChild(d)}`;

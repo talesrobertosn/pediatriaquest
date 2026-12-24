@@ -6,8 +6,8 @@ import {andar,andarMes,curto,diaDe,diasNoMes,mesDe,nomeMesCurto,segundaDe} from 
 export type Ponto={chave:string;rotulo:string;valor:number;parcial?:boolean};
 export type Escala="dia"|"semana"|"mes";
 
-/** As contas de estudantes. A equipe fica de fora de toda leitura de crescimento. */
-export const estudantes=(lista:Pessoa[])=>lista.filter(p=>!p.equipe);
+/** As contas de estudantes. A equipe e as contas de teste ficam de fora de toda soma. */
+export const estudantes=(lista:Pessoa[])=>lista.filter(p=>!p.equipe&&!p.teste);
 
 export function porPeriodo(datas:string[],escala:Escala,quantos:number,agora:number|Date=Date.now()):Ponto[]{
   const hoje=diaDe(agora);

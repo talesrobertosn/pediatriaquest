@@ -70,6 +70,8 @@ export const lerFiltro=(v:string|null):FiltroPessoa=>filtrosPessoas.find(f=>f[0]
 export type Contexto={acesso:Map<string,Acesso>;sinais:Map<string,Sinal>;online:Set<string>};
 export function serve(p:Pessoa,filtro:FiltroPessoa,c:Contexto,agora=Date.now()){
   const idade=(agora-Date.parse(p.cadastro))/DIA,grupo=c.acesso.get(p.id)?.grupo,s=c.sinais.get(p.id);
+  // A conta de teste só aparece em Todas, Online e Teste. Nos outros filtros ela mudaria a contagem.
+  if(p.teste&&!["todos","online","teste"].includes(filtro))return false;
   switch(filtro){
     case "online":return c.online.has(p.id);
     case "hoje":return p.hoje>0;
@@ -111,7 +113,8 @@ export function fila({pessoas,sinais,assinantes,avisos,decisoes,emails,relatos,c
     if(a.situacao==="recusada"&&agora-Date.parse(a.inicio)<14*DIA)itens.push({id:"recusa"+a.id,peso:3,titulo:(a.nome||a.email||"Pessoa sem nome")+": cartão recusado ao assinar",nota:haQuanto(a.inicio,agora),conta:a.conta});
   }
   for(const s of sinais??[]){
-    if(s.plano&&!s.renova&&s.ate&&s.especial!=="teste"){
+    if(s.especial==="teste")continue;
+    if(s.plano&&!s.renova&&s.ate){
       const faltam=(Date.parse(s.ate)-agora)/DIA;
       if(faltam>0&&faltam<=3)itens.push({id:"vence"+s.conta,peso:2,titulo:(nome.get(s.conta)??"Pessoa sem nome")+": acesso termina "+(faltam<=1?"em menos de um dia":"em "+Math.ceil(faltam)+" dias"),nota:"não renova sozinho",conta:s.conta});
     }

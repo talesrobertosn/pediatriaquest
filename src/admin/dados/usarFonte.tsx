@@ -93,7 +93,7 @@ export function usarAcoes(){
     }catch{return {certo:false,recado:recadoDe("rede")}}
   }
   return {
-    naConta:(conta:string,acao:string,d:Record<string,unknown>)=>gravar("ped_ficha_acao",{conta,acao,d},["sinais"]),
+    naConta:(conta:string,acao:string,d:Record<string,unknown>)=>gravar("ped_ficha_acao",{conta,acao,d},acao==="teste"||acao==="retirar_teste"?["sinais","pessoas","dias","agora","jornada","permanencia","desempenho","assinantes","cobrancas"]:["sinais"]),
     decidir:(aviso:string,decisao:string,nota:string)=>gravar("ped_aviso_decidir_admin",{aviso,decisao,nota},["decisoes","auditoria"]),
     /** Reembolso, renovação, carta e reprocessar passam pela função "painel-acoes", que confere tudo no servidor. */
     async servidor(corpo:Record<string,unknown>):Promise<Resposta>{
