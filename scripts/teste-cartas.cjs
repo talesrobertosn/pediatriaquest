@@ -60,7 +60,7 @@ a.equal((await serv('pessoas')).length,6);a.equal((await serv('pessoas',{apos:id
 // Nasce desligado: iniciar é recusado, o relógio não tira nada da fila.
 r=await admin();a.equal(r.ligado,false);a.equal(r.convites,false);a.equal(r.visto,null);a.deepEqual(r.envios,[]);a.deepEqual(r.itens,[])
 await a.rejects(serv('iniciar',{autor:id(1),itens:[carta(2)]}),invalido);a.equal(await serv('automaticas',{itens:[carta(2,'pix_3','2027-01-01')]}),null);a.equal(await serv('proximo'),null)
-r=await serv('visto');a.equal(r.ligado,false);a.ok((await admin()).visto)
+r=await serv('visto');a.equal(r.ligado,false);a.equal(r.vendas,false);a.ok((await admin()).visto)
 await como(2);await a.rejects(q("cartas_admin('ligar')"),negado);await como(1);await a.rejects(q("cartas_admin('apagar')"),invalido)
 a.equal((await admin('ligar')).ligado,true)
 await a.rejects(serv('iniciar',{autor:id(2),itens:[carta(2)]}),negado)

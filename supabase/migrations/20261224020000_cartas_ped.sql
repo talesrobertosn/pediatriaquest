@@ -1,5 +1,5 @@
 -- Cartas do Ped: preferências de e-mail, fatos de cada pessoa, envio do dia com fila e controles do painel.
--- Vem depois de 20261224010000. Nasce DESLIGADO: nada sai até um administrador ligar no painel, e o relógio só cuida do
+-- Vem depois de 20261224015000, que traz a chave das vendas. Nasce DESLIGADO: nada sai até um administrador ligar no painel, e o relógio só cuida do
 -- que alguém iniciou. A única exceção é o aviso de fim do Pix, que também depende da chave geral.
 -- Do Orto: 202610060200, 202610110200, 202610152100, 20261108215621, 20261108225340 e 20261109143037.
 -- As regras de quem recebe estão em supabase/functions/_shared/cartas.ts. A instalação está em docs/emails/PED.md.
@@ -169,7 +169,7 @@ begin
    order by u.id limit 200) x),'[]');
  elsif acao='config' then
   select * into c from ped_interno.cartas_config;
-  return jsonb_build_object('ligado',c.ligado,'convites',c.convites,'visto',c.visto);
+  return jsonb_build_object('ligado',c.ligado,'convites',c.convites,'visto',c.visto,'vendas',(select vendas_abertas from ped_interno.acesso_config));
  elsif acao='descadastrar' then
   if not exists(select 1 from auth.users where id=(d->>'usuario')::uuid) then return null; end if;
   return ped_interno.mudar_preferencias((d->>'usuario')::uuid,case when d->>'categoria'='tudo'
@@ -181,7 +181,7 @@ begin
  select * into c from ped_interno.cartas_config for update;
  if acao='visto' then
   update ped_interno.cartas_config set visto=now();
-  return jsonb_build_object('ligado',c.ligado,'convites',c.convites);
+  return jsonb_build_object('ligado',c.ligado,'convites',c.convites,'vendas',(select vendas_abertas from ped_interno.acesso_config));
  elsif acao='concluir' then
   update ped_interno.cartas_fila set estado=d->>'estado',motivo=left(d->>'motivo',200),atualizado=now(),
    corpo=case when d->>'estado'='enviado' then null else corpo end

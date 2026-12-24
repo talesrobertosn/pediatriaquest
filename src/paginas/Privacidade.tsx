@@ -25,7 +25,7 @@ export default function Privacidade(){
         ["Participação","Apelido e total de questões de quem entra no ranking; relatos de erro; avaliações de comentários."],
         ["Acesso","Datas de cadastro e de acesso, a sessão em uso e registros técnicos do serviço de acesso, como endereço de rede e navegador."],
         ["Assinatura","Plano, valor, forma de pagamento, datas, situação e números das cobranças, e o aceite das Condições com versão e data."],
-        ["Mensagens","Registro dos e-mails enviados, com tipo, assunto, data e situação. No suporte, a sua mensagem, o e-mail de resposta, as imagens, a página, o navegador e o tamanho da tela."]]}/>
+        ["Mensagens","Registro dos e-mails enviados, com tipo, assunto, data e situação. As suas escolhas de quais e-mails receber. No suporte, a sua mensagem, o e-mail de resposta, as imagens, a página, o navegador e o tamanho da tela."]]}/>
       <I n="2.1">Não pedimos data de nascimento, telefone, cidade nem localização. O CPF só é pedido no Pix, vai para o Mercado Pago gerar o código e não é guardado por nós.</I></section>
 
     <section><h2>3. Para quê e com que base legal</h2>
@@ -34,13 +34,16 @@ export default function Privacidade(){
         ["Vender, cobrar, renovar, cancelar e devolver assinaturas","Execução do contrato (inciso V)"],
         ["Guardar aceites, pagamentos, devoluções e avisos","Obrigação legal (inciso II) e exercício regular de direitos (inciso VI)"],
         ["Segurança, uma sessão por vez, prevenção de fraude e suporte","Execução do contrato (inciso V) e legítimo interesse (inciso IX)"],
+        ["Enviar cartas de estudo, que você pode desligar","Legítimo interesse (inciso IX)"],
+        ["Enviar novidades e convites","Consentimento (inciso I), dado nas preferências de e-mail"],
         ["Mostrar seu apelido e seu total no ranking","Consentimento (inciso I), dado ao entrar no ranking"],
         ["Estatísticas agregadas da turma e melhoria do conteúdo e do site","Legítimo interesse (inciso IX)"]]}/>
       <I n="3.1">Não usamos seus dados para decisões automatizadas sobre preço, acesso ou cobrança, e não montamos perfil para anúncios.</I></section>
 
     <section><h2>4. E-mails</h2>
       <I n="4.1">Os e-mails de serviço são necessários: confirmação de cadastro, link de acesso, pagamento, renovação, cancelamento, devolução, segurança, mudanças nos Termos e respostas aos seus pedidos.</I>
-      <I n="4.2">Os e-mails não levam rastreador nem trazem CPF ou dados de cartão. Mensagens do Mercado Pago seguem as regras dele.</I></section>
+      <I n="4.2">Podemos mandar também cartas de estudo: lembretes para retomar, marcos, resumo do mês, data da prova e fim do período pago no Pix. Elas usam o que está na sua conta, como respostas, cronograma e assinatura. Você desliga cada tipo em <a href="#/minha-pagina">Minha página</a> ou pelo link no fim do e-mail, sem precisar entrar na conta. Novidades e convites para assinar só vão para quem escolher receber.</I>
+      <I n="4.3">Os e-mails não levam rastreador nem trazem CPF ou dados de cartão. Mensagens do Mercado Pago seguem as regras dele.</I></section>
 
     <section><h2>5. Com quem compartilhamos</h2>
       <I n="5.1">Só com quem faz o site funcionar, na medida necessária: Supabase (acesso e banco de dados), GitHub (hospedagem das páginas), Mercado Pago (pagamentos), Resend (envio de e-mails) e Google (para quem entra com a conta Google e no recebimento das mensagens pela equipe). E com autoridades, quando houver obrigação legal ou ordem competente.</I>

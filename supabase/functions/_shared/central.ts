@@ -27,7 +27,7 @@ function igual(a:string,b:string){
  return d===0&&b.length>0
 }
 type Fila={id:string;usuario:string;chave:string;tipo:Tipo;versao:string;ref:string;assunto:string;corpo:string;pessoa:Pessoa|null}
-type Estado={ligado:boolean;convites:boolean;visto:string|null}
+type Estado={ligado:boolean;convites:boolean;vendas:boolean;visto:string|null}
 type Item={usuario:string;chave:string;tipo:Tipo;versao:string;ref:string;assunto:string;corpo:string}
 
 export async function central(req:Request,c:Config,{esperar=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms)),instante=()=>new Date()}={}){
@@ -37,7 +37,7 @@ export async function central(req:Request,c:Config,{esperar=(ms:number)=>new Pro
  if(req.method!=="POST")return erro("metodo",405)
  const post=correio(c),base=c.env("SUPABASE_URL"),segredo=c.env("EMAIL_SEGREDO"),agora=instante()
  const serv=<T>(acao:string,d:object={})=>post.rpc<T>("ped_cartas_servico",{acao,d})
- const condicoes=(e:{convites:boolean}):Condicoes=>({agora:instante(),vendas:c.env("PED_VENDAS_ABERTAS")==="true",convites:e.convites})
+ const condicoes=(e:{convites:boolean;vendas:boolean}):Condicoes=>({agora:instante(),vendas:e.vendas===true&&c.env("PED_VENDAS_ABERTAS")==="true",convites:e.convites})
  const pronto=post.pronto&&segredo.length>=32
  async function pessoas(d:{quem?:string[];pix?:boolean}={}){
   const todas:Pessoa[]=[]

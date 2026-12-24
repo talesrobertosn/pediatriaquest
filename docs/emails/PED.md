@@ -23,7 +23,7 @@ Todo envio passa por `correio()`, com chave única em `ped_interno.emails`.
 
 ## Como instalar
 
-Nesta ordem, com os servidores de venda e correio (`20261224000000` e `20261224010000`) já instalados:
+Nesta ordem, com os servidores de venda e correio (`20261224000000`, `20261224010000` e `20261224015000`) já instalados:
 
 1. Aplicar `20261224020000_cartas_ped.sql`. Nada muda para quem usa o site.
 2. Criar os segredos da função: `EMAIL_SEGREDO` (assina o link de saída, 32 letras ou mais, aleatório) e `CARTAS_SEGREDO` (o relógio se identifica com ele). Já devem existir: `RESEND_API_KEY`, `EMAIL_REMETENTE`, `EMAIL_RESPONDER_PARA` e `PED_VENDAS_ABERTAS`. Trocar o `EMAIL_SEGREDO` depois invalida os links das cartas já enviadas.

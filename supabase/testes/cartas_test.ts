@@ -19,7 +19,7 @@ function rede(pessoas:Pessoa[],x:{ligado?:boolean;visto?:string|null;admin?:bool
   if(u.endsWith("ped_sou_admin"))return Response.json(e.admin)
   if(u.endsWith("ped_correio"))return Response.json(true)
   const {acao,d}=b;e.pedidos.push(acao)
-  if(acao==="config"||acao==="visto")return Response.json({ligado:e.ligado,convites:false,visto:e.visto})
+  if(acao==="config"||acao==="visto")return Response.json({ligado:e.ligado,convites:false,vendas:true,visto:e.visto})
   if(acao==="pessoas")return Response.json(d.pix?e.pessoas.filter(p=>p.acesso):e.pessoas.filter(p=>!d.quem||d.quem.includes(p.id)))
   if(acao==="iniciar"||acao==="automaticas"){let n=0;for(const i of d.itens)if(!e.fila.some(f=>f.chave===i.chave)){n++;e.fila.push({...i,id:String(e.fila.length),estado:"pendente"})}return Response.json(n)}
   if(acao==="proximo"){const f=e.fila.find(f=>f.estado==="pendente");if(!f)return Response.json(null);f.estado="processando";return Response.json({...f,pessoa:e.pessoas.find(p=>p.id===f.usuario)??null})}
