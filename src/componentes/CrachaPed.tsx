@@ -20,7 +20,7 @@ export function CrachaPed({meta,campo,valor="",pronto}:Props){
     <span className="cracha__balanco"><span className="cracha__cartao">
       <span className="cracha__furo"/><span className="cracha__faixa">PED QUESTÕES</span>
       <span className="cracha__corpo">
-        <span className="cracha__foto">{iniciais||<img src="/gigi-q-48.png" width="44" height="44" alt="" decoding="async" loading="lazy"/>}</span>
+        <span className="cracha__foto">{iniciais||<img src="/gigi-q-48.png" width="44" height="44" alt="" loading="lazy" decoding="async"/>}</span>
         <span className="cracha__etapa" data-campo="etapa">{ler("etapa")||vazio}</span>
       </span>
       <span className="cracha__nome" data-campo="nome">{nome?[nome,sobrenome].join(" "):vazio}</span>
