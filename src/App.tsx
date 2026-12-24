@@ -5,6 +5,7 @@ import { lazy, Suspense, useEffect } from "react";
 const Exantemas=lazy(()=>import("./exantemas/Pagina"));
 const Investiga=lazy(()=>import("./investiga/Pagina"));
 const AvisoSite=lazy(()=>import("./admin/AvisoSite"));
+const AvisoLimite=lazy(()=>import("./componentes/AvisoLimite"));
 const Nacional=lazy(()=>import("./treino/nacional/Nacional"));
 const Admin=lazy(()=>import("./admin/Admin"));
 const Flashcards=lazy(()=>import("./flashcards/Pagina"));
@@ -97,6 +98,7 @@ export const App = () => {
       {["calculadoras","emergencia"].includes(rota[0]) && <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>}
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
+      {import.meta.env.VITE_LIMITES_HABILITADOS==="true"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoLimite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","condicoes-assinatura","emails","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {rotaDePerfil(rota) && <Suspense fallback={null}><CompletarPerfil/></Suspense>}
         <div className="folha" key={rota.join("/")}>
