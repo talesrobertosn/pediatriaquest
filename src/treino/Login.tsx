@@ -36,11 +36,11 @@ export default function Login(){
     <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
       <div className="ep-texto">
         <strong>PED QUESTÕES</strong>
-        <Animado personagem="gigi" acao="pagina" tamanho="100%"/>
         {mensagem&&<p role="alert">{mensagem}</p>}
         <h1>Um capítulo por vez, até o TEP.</h1>
         <p>Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.</p>
         <a href="#/temas">Ver os temas que mais caem</a>
+        <Animado personagem="gigi" acao="pagina" tamanho="100%"/>
       </div>
       {confirmando?<div className="ped-acesso"><EsperaTurma compacta>Confirmando o acesso…</EsperaTurma></div>:
         ativa&&mensagem?<section className="ped-acesso"><p>Já existe uma conta aberta neste navegador.</p>
