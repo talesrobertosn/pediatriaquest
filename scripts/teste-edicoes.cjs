@@ -4,7 +4,7 @@ const dir=require('node:path').join(__dirname,'../supabase/migrations/')
 ;(async()=>{
 const db=new PGlite()
 const admin='00000000-0000-0000-0000-000000000001',aluno='00000000-0000-0000-0000-000000000002'
-await db.exec(`create role authenticated; create role anon; create schema auth; grant usage on schema auth to authenticated,anon;
+await db.exec(`create role authenticated; create role anon; create role service_role; create schema auth; grant usage on schema auth to authenticated,anon;
 create function auth.uid() returns uuid language sql as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 create function auth.jwt() returns jsonb language sql as $$ select jsonb_build_object('session_id',auth.uid()) $$;
 create table auth.users(id uuid primary key,created_at timestamptz default now(),raw_user_meta_data jsonb,email text,deleted_at timestamptz,banned_until timestamptz,last_sign_in_at timestamptz,is_anonymous boolean,email_confirmed_at timestamptz default now());
