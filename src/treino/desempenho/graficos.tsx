@@ -12,10 +12,10 @@ export function usarLargura<T extends HTMLElement>(inicial: number) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const medir = () => definir(Math.max(240, Math.round(el.getBoundingClientRect().width)));
-    medir();
-    if (typeof ResizeObserver === "undefined") return;
-    const obs = new ResizeObserver(medir);
+    const medir = (largura: number) => definir(Math.max(240, Math.round(largura)));
+    if (typeof ResizeObserver === "undefined") return medir(el.getBoundingClientRect().width);
+    // O observador avisa antes da primeira pintura. Ler a largura aqui obrigaria o navegador a montar a página inteira na hora.
+    const obs = new ResizeObserver(([e]) => { if (e.contentRect.width) medir(e.contentRect.width); });
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
