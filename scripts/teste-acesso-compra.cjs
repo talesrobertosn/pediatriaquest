@@ -27,6 +27,10 @@ const itens=q=>Array.from({length:q},()=>({chave:chave(),id:'tep-2019:1'}))
 const autorizar=(tipo,l)=>q("autorizar($1,$2)",[tipo,JSON.stringify(l)])
 const config=s=>db.exec("reset role;update ped_interno.acesso_config set "+s)
 
+// As vendas nascem fechadas e só a compra nova depende da chave.
+a.deepEqual(await servico('reservar',{usuario:id(5),meio:'pix',plano:'mensal',centavos:7980,meses:1,versao:'v'}),{erro:'vendas_fechadas'});a.equal(await servico('ler',{id:id(9)}),null)
+await db.exec("reset role;update ped_interno.acesso_config set vendas_abertas=true")
+
 // Só com sessão, e nada aberto por dentro.
 await como();await a.rejects(q("meu_acesso()"),negado);await a.rejects(autorizar('questao',itens(1)),negado)
 await como(2)
@@ -122,12 +126,18 @@ a.equal(await correio('reservar',m1),true);await correio('enviado',{chave:m1.cha
 await correio('reservar',{chave:'venda:P1',modelo:'venda',assunto:'Venda',equipe:true})
 // Suporte e painel.
 await db.exec("reset role;set role service_role");r=(await db.query("select public.ped_suporte_conta($1) r",[id(3)])).rows[0].r;a.equal(r.nome,'Ana Lima');a.equal(r.assinatura.ativa,true)
-for(const quem of [0,2]){await como(quem);for(const f of ["assinantes_admin()","cobrancas_admin()","emails_admin('hoje')"])await a.rejects(q(f),negado,f)
- for(const f of ["ped_correio('reservar','{}')","ped_mp_aviso('"+id(1)+"','1')","ped_suporte_conta('"+id(3)+"')"])await a.rejects(db.query('select public.'+f),negado,f)}
+for(const quem of [0,2]){await como(quem);for(const f of ["assinantes_admin()","cobrancas_admin()","emails_admin('hoje')","avisos_pagamento_admin()","config_comercial_admin()"])await a.rejects(q(f),negado,f)
+ for(const f of ["ped_mp_registro('{}')","ped_correio('reservar','{}')","ped_mp_aviso('"+id(1)+"','1')","ped_suporte_conta('"+id(3)+"')"])await a.rejects(db.query('select public.'+f),negado,f)}
 await a.rejects(db.query('select * from ped_interno.emails'),negado)
-await como(1);const as=await q("assinantes_admin()"),co=await q("cobrancas_admin()"),em=await q("emails_admin('hoje')")
+const nota=d=>db.query("select public.ped_mp_registro($1)",[d]),comprado=(await (async()=>{await db.exec("reset role");return db.query("select id from ped_interno.mp_pedidos where usuario=$1 limit 1",[id(3)])})()).rows[0].id
+await db.exec("reset role;set role service_role");await a.rejects(db.query("select ped_interno.ped_mp_pedido('ler','{}')"),negado)
+const n1={id:'payment:1',tipo:'payment',recurso:'1'};await nota({...n1,situacao:'pendente'});await nota({...n1,situacao:'processado',pedido:comprado});await nota({...n1,situacao:'pendente'});await nota({id:'payment:2',tipo:'payment',recurso:'2',situacao:'erro',erro:'provedor'})
+await como(1);const av=await q("avisos_pagamento_admin()"),cf=await q("config_comercial_admin()")
+a.equal(av.length,2);const a1=av.find(y=>y.id==='payment:1');a.equal(a1.situacao,'processado');a.equal(a1.conta,id(3));a.equal(a1.nome,'Ana Lima');a.ok(a1.processado);a.equal(av.find(y=>y.id==='payment:2').erro,'provedor')
+a.equal(cf.pagamentos_ativos,true);a.ok(cf.atualizado);a.equal(cf.limite_diario===null,!cf.limite_ativo)
+const as=await q("assinantes_admin()"),co=await q("cobrancas_admin()"),em=await q("emails_admin('hoje')")
 a.ok(as.some(y=>y.conta===id(3)&&y.nome==='Ana Lima'&&y.renova));a.equal(co.find(y=>y.id==='P2').situacao,'estornada');a.equal(co.find(y=>y.id==='P2').primeira,false);a.equal(co.find(y=>y.id==='901').conta,null)
 a.equal(em.length,2);a.equal(em.find(y=>y.modelo==='compra').situacao,'enviado');a.equal(em.find(y=>y.modelo==='venda').para,'Equipe');a.equal((await q("emails_admin('historico')")).length,2)
-if(process.env.PED_FONTES)fs.writeFileSync(process.env.PED_FONTES,JSON.stringify({assinantes:as,cobrancas:co,emailsHoje:em})) // conferidas por src/admin/dados/fontes.ts
+if(process.env.PED_FONTES)fs.writeFileSync(process.env.PED_FONTES,JSON.stringify({assinantes:as,cobrancas:co,emailsHoje:em,avisosPagamento:av,configuracao:cf})) // conferidas por src/admin/dados/fontes.ts
 console.log('acesso e compra: tudo certo')
 })().catch(e=>{console.error(e);process.exit(1)})

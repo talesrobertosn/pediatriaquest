@@ -51,9 +51,10 @@ Deno.test("webhook exige assinatura, vínculo, vendedor, moeda e valor, sem conf
   body:JSON.stringify({type:"payment",data:{id:"123"},live_mode:true,status:"approved"})})
  const pg={id:123,live_mode:true,external_reference:"ped:"+id,collector_id:700,currency_id:"BRL",transaction_amount:79.8,
   payment_method_id:"pix",status:"refunded",date_last_updated:new Date().toISOString()}
- const eventos:string[]=[]
+ const eventos:string[]=[],notas:string[]=[]
  const http:typeof fetch=async(_,o)=>{
   if(!o?.body)return Response.json(pg)
+  if(String(_).endsWith("ped_mp_registro")){notas.push(JSON.parse(String(o.body)).d.situacao);throw Error("registro fora do ar")}
   const {acao,d}=JSON.parse(String(o.body))
   if(acao==="evento")eventos.push(d.estado)
   return Response.json({id,meio:"pix",externo:"123",centavos:7980})
@@ -65,6 +66,7 @@ Deno.test("webhook exige assinatura, vínculo, vendedor, moeda e valor, sem conf
  pg.collector_id=999
  conferir((await notificar(req(),{env,http})).status===503)
  conferir(eventos.join()==="refunded")
+ conferir(notas.join()==="pendente,processado,pendente,ignorado,pendente,erro")
  // Cartão devolvido ou contestado no Mercado Pago, sem dizer a assinatura: vale a gravada no pedido, se for do mesmo pedido.
  let ref="ped:"+id
  const cartao:typeof fetch=async(u,o)=>{

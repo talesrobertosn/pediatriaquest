@@ -12,7 +12,7 @@ export default function CondicoesAssinatura(){
   const {fornecedor}=condicoes,anual=plano("anual"),gestao=<a href="#/planos">Planos</a>;
   return <Documento titulo="Condições da Assinatura"
     versao={<><p>Versão {condicoes.versao}, de {dataDaVersao(condicoes.versao)}.</p>
-      {!condicoesProntas&&<p className="faixa-teste">Minuta em revisão. As assinaturas ainda não abriram, e este texto ainda não vale como contrato.</p>}</>}
+      {!condicoesProntas&&<p className="faixa-teste">{condicoes.aprovadas?"As assinaturas ainda não abriram. Este é o texto que valerá quando abrirem.":"Minuta em revisão. As assinaturas ainda não abriram, e este texto ainda não vale como contrato."}</p>}</>}
     abertura={<p>Estas Condições regem a compra dos planos pagos do Ped Questões e completam os <a href="#/termos">Termos de uso</a> e a <a href="#/privacidade">Privacidade</a>. Elas são apresentadas para aceite separado antes de cada pagamento, e a versão aceita fica registrada. Nada aqui afasta os direitos garantidos pelo Código de Defesa do Consumidor.</p>}
     resumo={<>
       <li><strong>O valor é cobrado de uma vez</strong>, no início de cada período. Não é parcelamento.</li>

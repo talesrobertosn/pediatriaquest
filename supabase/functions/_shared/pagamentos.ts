@@ -28,6 +28,10 @@ function servicos({env,http}:Config){
   if(!r.ok)throw Error("banco")
   return r.json()
  }
+ /** Deixa o aviso no painel. O registro nunca atrapalha o pagamento: se falhar, segue. */
+ async function registrar(d:object){
+  await http(base+"/rest/v1/rpc/ped_mp_registro",{method:"POST",headers:{apikey:chave,Authorization:"Bearer "+chave,"Content-Type":"application/json"},body:JSON.stringify({d}),signal:AbortSignal.timeout(3000),redirect:"error"}).catch(()=>null)
+ }
  async function mp(path:string,body?:object,key?:string,metodo=body?"POST":"GET"){
   const r=await http("https://api.mercadopago.com/"+path,{method:metodo,
    headers:{Authorization:"Bearer "+token,"Content-Type":"application/json",...(key?{"X-Idempotency-Key":key}:{})},
@@ -111,7 +115,7 @@ function servicos({env,http}:Config){
   const u=await r.json()
   return uuid.test(u?.id)?u as {id:string;email?:string;email_confirmed_at?:string}:null
  }
- return {pronto,banco,mp,consultar,sincronizar,encerrar,titular,base,chave}
+ return {pronto,banco,registrar,mp,consultar,sincronizar,encerrar,titular,base,chave}
 }
 export async function notificar(req:Request,c:Config){
  const s=servicos(c),secret=c.env("MERCADO_PAGO_WEBHOOK_SECRET")
@@ -122,12 +126,18 @@ export async function notificar(req:Request,c:Config){
  const b=await req.json().catch(()=>null)
  if(!b||b.live_mode!==true||String(b.data?.id)!==id)return erro("evento",400)
  if(!["payment","subscription_authorized_payment","subscription_preapproval"].includes(b.type))return new Response(null,{status:204})
+ const nota={id:b.type+":"+(seguro(String(b.id??""))?b.id:id),tipo:b.type,recurso:id}
+ await s.registrar({...nota,situacao:"pendente"})
  try{
   const feito=await s.sincronizar(b.type,id)
   // O pagamento já está gravado. Se só o e-mail falhar, o Mercado Pago repete o aviso e nada é contado duas vezes.
   if(feito)await avisar(c,feito.pedido,feito.pagamento)
+  await s.registrar({...nota,situacao:feito?"processado":"ignorado",pedido:feito?feito.pedido:null})
   return new Response(null,{status:feito?200:204})
- }catch{return erro("repetir",503)}
+ }catch(e){
+  await s.registrar({...nota,situacao:"erro",erro:e instanceof Error&&e.name==="Error"?e.message:"sem resposta"})
+  return erro("repetir",503)
+ }
 }
 export async function checkout(req:Request,meio:Meio,c:Config){
  if(req.method==="OPTIONS")return new Response(null,{headers})

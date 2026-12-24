@@ -23,7 +23,7 @@ test("cláusulas em sequência e sem repetição",()=>{
 test("as vendas não abrem na publicação sem as Condições aprovadas e o fornecedor identificado",()=>{
   if(condicoesProntas) return;
   expect(readFileSync(".github/workflows/pages.yml","utf8")).not.toContain("VITE_PAGAMENTOS_HABILITADOS");
-  expect(texto).toContain("Minuta em revisão");
+  expect(texto).toContain(condicoes.aprovadas?"As assinaturas ainda não abriram":"Minuta em revisão");
 });
 test("quem vende aparece na primeira cláusula",()=>{
   const f=condicoes.fornecedor!;
