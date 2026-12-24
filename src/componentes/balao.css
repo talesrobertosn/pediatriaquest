@@ -1,0 +1,42 @@
+/* O balão da turma: um pedaço de papel creme, com a borda castanha do traço. Um só na página (Balao.tsx). */
+.balao-turma{position:fixed;inset:0 auto auto 0;width:0;height:0;z-index:50}
+.balao{
+  --papel:#fff8ee;--traco:#6a4536;--tinta:#3b2a3a;--nome:#12766c;
+  position:absolute;left:0;top:0;width:max-content;max-width:min(300px,calc(100vw - 16px));padding:11px 16px 13px;
+  display:flex;flex-direction:column;gap:3px;cursor:pointer;
+  background:var(--papel);color:var(--tinta);border:1.5px solid var(--traco);
+  border-radius:20px 26px 19px 24px/22px 18px 25px 19px;box-shadow:0 3px 10px #35160e2e;
+  font:500 15.5px/1.42 var(--fonte-texto);text-align:left;text-wrap:pretty
+}
+.balao[data-quem=gigi]{max-width:min(340px,calc(100vw - 16px))}
+.balao[data-quem=pepe]{--nome:#a8452a}
+.balao[data-quem=tata]{--nome:#6f5061}
+[data-tema=escuro] .balao{--papel:#f3e7d5;box-shadow:0 4px 16px #0d081873}
+.balao::after{
+  content:"";position:absolute;width:13px;height:13px;background:var(--papel);
+  border:solid var(--traco);border-width:0 1.5px 1.5px 0;border-bottom-right-radius:4px;rotate:45deg
+}
+.balao[data-lado=cima]::after{left:calc(var(--rabo) - 7px);bottom:-7.5px}
+.balao[data-lado=baixo]::after{left:calc(var(--rabo) - 7px);top:-7.5px;rotate:225deg}
+.balao[data-lado=direita]::after{top:calc(var(--rabo) - 7px);left:-7.5px;rotate:135deg}
+.balao[data-lado=esquerda]::after{top:calc(var(--rabo) - 7px);right:-7.5px;rotate:-45deg}
+.balao__nome{font:700 14px/1.2 var(--fonte-titulo);color:var(--nome)}
+.balao__abertura{color:#6c5560}
+.balao__pe{display:flex;flex-direction:column;align-items:flex-start;margin-top:6px;padding-top:7px;border-top:1px solid #6a453638}
+.balao__pe small{font-size:12px;line-height:1.35;color:#6c5560;overflow-wrap:anywhere}
+.balao__pe a{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-bottom:-7px;font-size:14px;font-weight:650;color:#12766c}
+.balao a:focus-visible{outline-color:#12766c}
+@media(max-width:600px){.balao{font-size:15px}.balao[data-quem=gigi]{max-width:min(320px,calc(100vw - 16px))}}
+@media(max-width:340px),(max-height:600px){.balao{font-size:14px;padding:9px 14px 11px}.balao__pe{margin-top:4px;padding-top:5px}}
+
+/* As figuras soltas também respondem. Durante uma questão, não. */
+main :is(img[data-turma],.animado[data-ator]){cursor:pointer}
+.ped-sessao:not(.rs) :is(img[data-turma],.animado[data-ator]){cursor:auto}
+
+@media(prefers-reduced-motion:no-preference){
+  .balao:not([data-quieto]){animation:balao-abre .22s cubic-bezier(.2,.9,.3,1.15)}
+  :root[data-pausa=false] :is(img,.animado)[data-falando]{transform-origin:50% 94%;animation:turma-aceno 1.6s ease-in-out!important}
+  :root[data-pausa=false] :is(img,.animado)[data-falando=pepe]{animation:turma-festa 1.9s ease-in-out!important}
+  :root[data-pausa=false] :is(img,.animado)[data-falando=tata]{animation:turma-descanso 3s ease-in-out!important}
+}
+@keyframes balao-abre{from{opacity:0;scale:.94}}

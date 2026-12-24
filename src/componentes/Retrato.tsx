@@ -11,6 +11,8 @@ type Props = ComponentPropsWithoutRef<"img"> & {
   fetchpriority?: string;
 };
 
+const daTurma=(src="")=>/(?:^|[-_/])(gigi|pepe|tata)(?=[-_.])/.exec(src.slice(src.lastIndexOf("/")+1))?.[1];
+
 /** Só os recortes da turma passam por aqui. Sem relógio nem renderizações por quadro. */
 export function Retrato({cena, quieto, ...imagem}: Props) {
   const ref = useRef<HTMLImageElement>(null);
@@ -49,7 +51,7 @@ export function Retrato({cena, quieto, ...imagem}: Props) {
       for (const chave of ["tempo","gesto","estado"]) foto.style.removeProperty("--turma-" + chave);
     };
   }, [cena, pausa, imagem.src]);
-  return <img {...imagem} ref={ref} data-retrato={pausa ? undefined : cena}
+  return <img {...imagem} ref={ref} data-turma={daTurma(imagem.src)} data-retrato={pausa ? undefined : cena}
     alt={imagem.alt} width={imagem.width} height={imagem.height} decoding="async"
     loading={imagem.fetchpriority === "high" ? "eager" : "lazy"}/>;
 }
