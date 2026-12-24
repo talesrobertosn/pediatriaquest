@@ -1,3 +1,4 @@
+import { usePoseDaTurma } from "./PoseDaTurma";
 import { Viagem } from "./Viagem";
 import {Observatorio,useCenarioInicio} from "./Observatorio";
 import { Ambiente, Animado, proprias, type Acao } from "./Animado";
@@ -16,11 +17,12 @@ function Ator({ quem, pausa, vitrine, pose }: { pose: Acao; quem: Quem; pausa: b
   const { acompanhar, sossego } = useTurma();
   const ref = useRef<HTMLButtonElement>(null);
   const gesto = useGesto(ref);
+  const figura = usePoseDaTurma(ref, pausa);
   return <button type="button" ref={ref} data-gesto={gesto} className={"ator ator-" + quem} aria-label={nomes[quem] + ", " + convites[quem]}
     disabled={sossego} onClick={e => { if (!vitrine) acompanhar(quem); void tocarNaTurma(quem, e.currentTarget); }}>
-    {!pausa && gesto && !acoes[gesto] ?
+    {figura ?? (!pausa && gesto && !acoes[gesto] ?
       <span className="resposta-turma" key={gesto}><Personagem quem={quem} movimento={gesto} quieto/></span> :
-      <Animado personagem={quem} tamanho="100%" acao={pausa ? pose : acoes[gesto] || pose}/>}
+      <Animado personagem={quem} tamanho="100%" acao={pausa ? pose : acoes[gesto] || pose}/>)}
   </button>;
 }
 
