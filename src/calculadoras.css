@@ -242,7 +242,6 @@
 .calc-inicio .calc-abertura .passeio .passada{top:2%}
 .calc-inicio .calc-abertura .passeio:after{z-index:-1}
 .calc-inicio .calc-abertura .passeio .paisagem{z-index:-2}
-:root[data-pausa=false] .calc-inicio .calc-abertura .paisagem{animation-name:none}
 @media(min-width:761px){.calc-inicio .calc-abertura .passeio [data-quem=gigi]{width:17%}}
 
 /* Antes de abrir, aviso e explicação dividem a largura. */

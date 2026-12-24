@@ -31,7 +31,7 @@ export function Podio({lista,periodo,escuro,children}:{lista:Linha[];periodo:Per
   return <section className="rk-palco" id="rk-podio" tabIndex={-1} aria-label={"Três primeiros, "+(periodo==="semana"?"últimos 7 dias":"geral")}>
     <div className="rk-cena" data-nova={nova||undefined}>
       <picture>{alta&&<source media="(max-width:640px)" srcSet={alta} width={900} height={1100}/>}
-        <img className="rk-cena__fundo" src={larga} alt="" width={nova?1920:1620} height={nova?860:540} decoding="async" {...{fetchpriority:"high"}}/></picture><Brisa tipo="festa"/>
+        <img className="rk-cena__fundo" src={larga} alt="" width={nova?1920:1620} height={nova?860:540} decoding="async" {...{fetchpriority:"high"}}/></picture><Brisa tipo="ceu"/>
       <span className="rk-luzes" aria-hidden="true"><i/><i/><i/><i/><i/></span>
       {turma.map(([quem,arte])=><img key={quem} className={"rk-cena__amigo rk-cena__amigo--"+quem} src={arte} alt="" width={240} height={240} loading="lazy" decoding="async" draggable={false}/>)}
     </div>
