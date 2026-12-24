@@ -342,3 +342,11 @@ dialog.pn-paleta{width:min(560px,calc(100vw - 24px));max-height:min(520px,80dvh)
 .pn-online .pn-quem>b{position:relative}
 .pn-online .pn-quem>b:after{content:"";position:absolute;right:-1px;bottom:0;width:10px;height:10px;background:#16a875;border:2px solid var(--ped-fundo);border-radius:50%}
 .pn-online a>strong{font-size:13px;color:var(--ped-marca-forte)}
+
+/* Pergunta antes de mudar o site */
+dialog.pn-pergunta{width:min(480px,calc(100vw - 24px));padding:20px;border-radius:18px}
+.pn-pergunta[open]{display:grid;gap:12px}
+.pn-pergunta h2{font-size:20px}
+.pn-pergunta .pn-acoes{justify-content:flex-end}
+.pn-pergunta .pn-botao{min-height:44px}
+.pn-certo{color:var(--ped-marca-forte);font-weight:600}
