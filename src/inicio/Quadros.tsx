@@ -1,3 +1,4 @@
+import {Brisa} from "../componentes/Brisa";
 import {useState,type ReactNode} from "react";
 import {ArrowRight,Check,X} from "lucide-react";
 import {investigacao} from "../componentes/portal/rotas";
@@ -26,6 +27,7 @@ function Quadro({arte,noite,destino,titulo,texto,chamada,children}:{arte:string;
   const {escuro}=useTurma();
   return <article className="ini-cartao" data-vivo={!!children}>
     <img src={escuro&&noite?noite:arte} alt="" width="612" height="304" loading="lazy" decoding="async" draggable={false}/>
+    <Brisa tipo="ceu"/>
     <h3><a href={"#"+destino}>{titulo}</a></h3>
     <p>{texto}</p>
     {children}
