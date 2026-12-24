@@ -62,17 +62,17 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     const consultorio=rota==="calculadoras"&&!rodape;
     const inicio = rodape ? 12 : centro + (faixa - 1) * (consultorio?20:23);
     // A largura da faixa inclui a sombra e a troca entre o passo e a pose sentada.
-    const limite=consultorio?1.25:2.3;
+    const limite=consultorio?1.25:2;
     if (!ator.style.left || pausa || !rodape&&Math.abs(parseFloat(ator.style.left)-inicio)>limite+.01) ator.style.left = inicio + "%";
     andar(false);
     if (!visivel || pausa || falando) return;
     function partir(alvo?: number) {
       const x = parseFloat(ator.style.left);
       const lado = x > inicio ? -1 : 1;
-      const margem = limite*(.65+Math.random()*.35);
-      const fim = alvo!==undefined ? Math.max(inicio-limite,Math.min(inicio+limite,alvo)) : (rodape ? (x < 50 ? 60 + Math.random() * 32 : 8 + Math.random() * 32) : inicio + lado * margem);
+      const margem = limite*(.45+Math.random()*.3);
+      const fim = alvo!==undefined ? Math.max(inicio-limite,Math.min(inicio+limite,alvo)) : (rodape ? (x < 35 ? x+14+Math.random()*8 : x-14-Math.random()*8) : inicio + lado * margem);
       const distancia = (fim - x) * pista.clientWidth / 100;
-      if (Math.abs(distancia)<2){timer=window.setTimeout(()=>partir(),3000);return}
+      if (Math.abs(distancia)<2){timer=window.setTimeout(()=>partir(),24000);return}
       const duracao = Math.max(640, Math.abs(distancia) * 1000 / velocidades[quem] + 290);
       virar(fim < x);
       andar(true);
@@ -85,14 +85,14 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
         ator.style.left = fim + "%";
         viagem=undefined;
         andar(false);
-        timer = window.setTimeout(() => partir(), 2800 + Math.random() * 5600);
+        timer = window.setTimeout(() => partir(), 32000 + Math.random() * 22000);
       };
     }
     if (destino && favorito && destino !== ultimaChamada.current) {
       ultimaChamada.current = destino;
       partir(destino.x);
     }
-    else timer = window.setTimeout(() => partir(), gesto ? 3200 : rodape ? 900 : 6100 + faixa * 2200);
+    else timer = window.setTimeout(() => partir(), gesto ? 32000 : rodape ? 24000 : 19000 + faixa * 12500);
     return () => {
       clearTimeout(timer);
       if (viagem) {
@@ -141,7 +141,7 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
       {lugar==="quintal" ? <Ambiente quintal/> : <img key={fundo} className="paisagem" src={fundo}
         srcSet={lugar==="calculadoras" ? fundos[`../arte/casa/calculadoras-${escuro?"noite":"dia"}-680.webp`]+" 680w, "+fundo+" 1254w" : undefined}
         sizes={lugar==="calculadoras"?"(max-width: 1160px) 100vw, 1160px":undefined} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}}/>}
-      <Brisa tipo={lugar==="ranking"?"festa":lugar==="varanda"||lugar==="quintal"?"folhas":lugar==="calculadoras"?"luz":"po"}/>{!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
+      <Brisa tipo={lugar==="ranking"?"ceu":lugar==="varanda"||lugar==="quintal"?"folhas":lugar==="calculadoras"?"luz":"po"}/>{!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
         onClick={e => {
           const caixa = e.currentTarget.getBoundingClientRect();
           const x = e.detail ? (e.clientX - caixa.left) * 100 / caixa.width : 50;
