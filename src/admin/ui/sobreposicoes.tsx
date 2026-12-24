@@ -4,6 +4,7 @@ import {tabularDialogo} from "../../componentes/usarFocoModal";
 import {selecionarPessoas,type Pessoa} from "../pessoas";
 import {areas,buscarPartes,enderecoDe,linkDaPessoa} from "../rotas";
 import {usarMesa} from "../dados/usarFonte";
+import {SeloAcesso,usarAcessos} from "./acesso";
 
 /** A ficha que abre pela direita, por cima da lista. Esc, o fundo e o botão fecham. */
 export function Gaveta({titulo,fechar,children}:{titulo:string;fechar:()=>void;children:ReactNode}){
@@ -25,7 +26,7 @@ type Achado={chave:string;nome:string;nota:string;href:string;pessoa?:boolean};
 export function Paleta({fechar}:{fechar:()=>void}){
   const caixa=useRef<HTMLDialogElement>(null),lista=useRef<HTMLUListElement>(null);
   const [busca,buscar]=useState(""),[ativo,escolher]=useState(0),[pessoas,definir]=useState<Pessoa[]>([]);
-  const mesa=usarMesa();
+  const mesa=usarMesa(),{acesso}=usarAcessos();
   useEffect(()=>{
     let vivo=true;
     const el=caixa.current!;
@@ -58,7 +59,7 @@ export function Paleta({fechar}:{fechar:()=>void}){
       <button type="button" className="pn-icone" onClick={fechar} aria-label="Fechar"><X size={20}/></button>
       <ul id="pn-achados" ref={lista} role="listbox" aria-label="Resultados">{achados.map((a,i)=><li key={a.chave} role="presentation">
         <a id={"pn-achado-"+i} role="option" aria-selected={i===atual} tabIndex={-1} href={a.href} onClick={e=>{if(!e.defaultPrevented)fechar()}} onPointerMove={()=>escolher(i)}>
-          {a.pessoa?<UserRound size={17} aria-hidden="true"/>:<ArrowRight size={17} aria-hidden="true"/>}<span>{a.nome}</span><small>{a.nota}</small></a></li>)}</ul>
+          {a.pessoa?<UserRound size={17} aria-hidden="true"/>:<ArrowRight size={17} aria-hidden="true"/>}<span>{a.nome} {a.pessoa&&<SeloAcesso a={acesso.get(a.chave)}/>}</span><small>{a.nota}</small></a></li>)}</ul>
       {!achados.length&&<p role="status">Nada encontrado com essa busca.</p>}
     </div>
   </dialog>;

@@ -95,7 +95,7 @@ export function Tabela<T>({rotulo,linhas,colunas,chave,href,vazio="Nada nesta se
     {linhas.length>limite&&<div className="pn-mais"><button type="button" className="pn-botao contorno" onClick={()=>ver(limite+porVez)}>Ver mais</button><span className="pn-mudo">{numero(limite)} de {numero(linhas.length)}</span></div>}
   </>;
 }
-export function Quem({nome,email,equipe}:{nome:string|null;email?:string|null;equipe?:boolean}){
+export function Quem({nome,email,equipe,selo}:{nome:string|null;email?:string|null;equipe?:boolean;selo?:ReactNode}){
   const iniciais=(nome||email||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
-  return <span className="pn-quem"><b aria-hidden="true">{iniciais}</b><span><strong>{nome||"Nome não informado"}</strong>{equipe&&<Selo>Equipe</Selo>}{email!==undefined&&<small>{email||"Sem e-mail"}</small>}</span></span>;
+  return <span className="pn-quem"><b aria-hidden="true">{iniciais}</b><span><strong>{nome||"Nome não informado"}</strong>{equipe&&<Selo>Equipe</Selo>}{selo}{email!==undefined&&<small>{email||"Sem e-mail"}</small>}</span></span>;
 }
