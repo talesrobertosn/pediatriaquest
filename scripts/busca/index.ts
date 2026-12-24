@@ -5,6 +5,7 @@ import {cortarLivro} from "../../src/biblioteca/porta.ts";
 import {maisDeQuestoes} from "../../src/totalQuestoes.ts";
 import {categoria,type Categoria} from "../../src/treino/categorias.ts";
 import {listaProgramas,programas,programasDe,type Programa} from "../../src/treino/programasR4.ts";
+import {cursos} from "./cursos.ts";
 import {objetivos} from "./objetivos.ts";
 import {numerosDe} from "./r4/numeros.ts";
 import {textos} from "./r4/textos.ts";
@@ -53,6 +54,7 @@ function textoR4(id:Programa){
   try{return textos[id](numerosDe(id))}
   catch(erro){console.warn("Texto de R4 fora da página,",id+":",(erro as Error).message);return null}
 }
+const CURSOS_DE:Partial<Record<Categoria|"tep",string[]>>={tep:["curso-preparatorio-tep/","tep-seriado/"],r1:["curso-residencia-pediatria/","aulas-de-pediatria/"]};
 const SEM_PAGINA=/^(Outros|Fora da pediatria|Sem subtema)$/;
 const PEDE_FIGURA=/figura|imagem|imagens|gráfico|abaixo|acima|a seguir|ao lado|tabela|traçado|foto|caso anterior/i;
 
@@ -99,7 +101,7 @@ export function paginasDeBusca(base:string):PaginaDeBusca[]{
   const emOrdem=(l:Item[])=>[...Map.groupBy(l.filter(i=>i.tema&&!SEM_PAGINA.test(i.tema.subtema)),i=>i.tema!.subtema)].sort((x,y)=>y[1].length-x[1].length).map(([s])=>s);
 
   const NAV:[string,string][]=[["banco-de-questoes-de-pediatria/","Banco de questões"],["tep/","TEP"],["residencia-r4-pediatria/","R4"],["residencia-r1-pediatria/","R1"],["provas-anteriores/","Provas anteriores"],["resumos/","Resumos"],["calculadoras-pediatricas/","Calculadoras"]];
-  const RODAPE:[string,string][]=[...NAV,["questoes/","Questões por tema"],["revalida-pediatria/","Revalida e Enamed"],["concurso-pediatra/","Concursos para pediatra"],["titulo-em-neonatologia/","Título em Neonatologia"],["simulado-tep/","Simulados"],["flashcards-de-pediatria/","Flashcards"],["exantemas-na-infancia/","Exantemas"],["temas/","Temas que mais caem"],["vacinas/","Calendário vacinal"],["blog/","Guias de estudo"]];
+  const RODAPE:[string,string][]=[...NAV,["questoes/","Questões por tema"],["revalida-pediatria/","Revalida e Enamed"],["concurso-pediatra/","Concursos para pediatra"],["titulo-em-neonatologia/","Título em Neonatologia"],["simulado-tep/","Simulados"],["flashcards-de-pediatria/","Flashcards"],["exantemas-na-infancia/","Exantemas"],["temas/","Temas que mais caem"],["vacinas/","Calendário vacinal"],["blog/","Guias de estudo"],...cursos.map(c=>[c.caminho,c.nome] as [string,string])];
   const saida:PaginaDeBusca[]=[];
   function pagina(caminho:string,titulo:string,descricao:string,trilha:[string,string][],h1:string,corpo:string,tipo="WebPage"){
     const url=base+caminho,imagem=base+"blog/biblioteca-dia.webp",completo=titulo.length>50?titulo:titulo+" | Ped Questões",resumo=encurtar(descricao,158);
@@ -153,7 +155,7 @@ ${corpo}
       +"<h2>Os assuntos que mais aparecem</h2>"+ordem(emOrdem(meus).slice(0,20))
       +(o.grupo==="tep"?`<p>${a("temas/","Ver os temas que mais caem no TEP por área e período")}</p>`:"")
       +`<h2>Provas anteriores com gabarito</h2>`+lista(l.map(linkProva),"lista-busca colunas")
-      +"<h2>Para estudar junto</h2>"+lista([a("resumos/",conta(resumos.length,"resumo","resumos")+" de pediatria"),a("flashcards-de-pediatria/","Flashcards com revisão no dia certo"),a("calculadoras-pediatricas/","Calculadoras e curvas de crescimento"),a("blog/cronograma-de-estudos-para-o-tep/","Como montar o cronograma de estudos")])
+      +"<h2>Para estudar junto</h2>"+lista([a("resumos/",conta(resumos.length,"resumo","resumos")+" de pediatria"),a("flashcards-de-pediatria/","Flashcards com revisão no dia certo"),a("calculadoras-pediatricas/","Calculadoras e curvas de crescimento"),a("blog/cronograma-de-estudos-para-o-tep/","Como montar o cronograma de estudos"),...(CURSOS_DE[o.grupo]??["curso-de-pediatria/"]).map(c=>a(c,cursos.find(x=>x.caminho===c)!.nome))])
       +"<h2>Perguntas comuns</h2>"+o.perguntas.map(([p,r])=>`<h3>${escapar(p)}</h3><p>${escapar(r)}</p>`).join("")
       +"<h2>Outros objetivos</h2>"+lista(objetivos.filter(x=>x!==o).map(x=>a(x.caminho,x.nome))));
   }
@@ -172,6 +174,14 @@ ${corpo}
       `<strong>Cronograma e desempenho.</strong> Metas do dia, revisão dos erros e acertos por área.`])
     +"<h2>Assuntos com mais questões</h2>"+lista([...porTema].slice(0,24).map(([s])=>linkTema(s)),"lista-busca colunas")+`<p>${a("questoes/","Ver todos os temas")}</p>`
     +"<h2>De onde vêm as questões</h2><p>As questões são transcritas dos cadernos publicados e o gabarito é o da banca. Quando só há gabarito preliminar, a prova avisa. Os simulados do Ped Questões são autorais e aparecem identificados.</p>","CollectionPage");
+
+  // Quem busca "curso" ou "aula".
+  const maisCairam=(g:string,n:number)=>ordem(emOrdem(provasDe(g).flatMap(p=>daProva.get(p.id)??[])).slice(0,n));
+  const porArea=()=>[...Map.groupBy(resumos,r=>r.area)].sort((x,y)=>x[0].localeCompare(y[0],"pt-BR")).map(([g,l])=>`<h3>${escapar(g)}</h3>`+lista(l.map(r=>a("resumos/"+r.id+"/",r.titulo)),"lista-busca colunas")).join("");
+  for(const c of cursos)pagina(c.caminho,c.titulo,c.descricao,[],c.h1,
+    c.corpo({a,app,lista,tabela,tema:linkTema,caiu:maisCairam,resumos:porArea})
+    +"<h2>Perguntas comuns</h2>"+c.perguntas.map(([p,x])=>`<h3>${escapar(p)}</h3><p>${escapar(x)}</p>`).join("")
+    +"<h2>Outras páginas para o seu momento</h2>"+lista(cursos.filter(x=>x!==c).map(x=>a(x.caminho,x.nome))));
 
   // Quem busca "prova de R4 de neonatologia" ou "Enare pediatria" cai direto na lista certa.
   const R4=objetivos.find(o=>o.grupo==="r4")!;
@@ -314,5 +324,5 @@ export function textoDaTela(caminho:string|undefined,base:string){
 export const comTexto=(html:string,conteudo:string)=>html.replace(/(<div id="ped-retomar"[\s\S]*?<\/div>\s*<\/div>)/,(_,m)=>m+`
       <div style="max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem;font:16px/1.7 system-ui,sans-serif">${conteudo}</div>`);
 export const textoInicial=(base:string)=>`<h1>Ped Questões: banco de questões de pediatria</h1>
-<p>${maisDeQuestoes[0].toUpperCase()+maisDeQuestoes.slice(1)} do TEP, da residência R4 e R1, do Revalida e de concursos para pediatra, com resumos, flashcards, simulados e cronograma.</p>
-<ul>${[["banco-de-questoes-de-pediatria/","Banco de questões de pediatria"],["tep/","TEP, título de especialista em Pediatria"],["residencia-r4-pediatria/","Residência R4 em pediatria"],["residencia-r1-pediatria/","Pediatria para a residência R1"],["revalida-pediatria/","Revalida e Enamed"],["concurso-pediatra/","Concursos para pediatra"],["titulo-em-neonatologia/","Título em Neonatologia"],["provas-anteriores/","Provas anteriores com gabarito"],["questoes/","Questões por tema"],["resumos/","Resumos de pediatria"],["flashcards-de-pediatria/","Flashcards"],["simulado-tep/","Simulados"],["calculadoras-pediatricas/","Calculadoras pediátricas"],["exantemas-na-infancia/","Exantemas na infância"],["blog/","Guias de estudo"]].map(([c,r])=>`<li><a href="${new URL(base).pathname}${c}">${r}</a></li>`).join("")}</ul>`;
+<p>O Ped Questões (PedQuestões) reúne ${maisDeQuestoes} do TEP, da residência R4 e R1, do Revalida e de concursos para pediatra, com resumos, flashcards, simulados e cronograma.</p>
+<ul>${[["banco-de-questoes-de-pediatria/","Banco de questões de pediatria"],["tep/","TEP, título de especialista em Pediatria"],["residencia-r4-pediatria/","Residência R4 em pediatria"],["residencia-r1-pediatria/","Pediatria para a residência R1"],["revalida-pediatria/","Revalida e Enamed"],["concurso-pediatra/","Concursos para pediatra"],["titulo-em-neonatologia/","Título em Neonatologia"],["provas-anteriores/","Provas anteriores com gabarito"],["questoes/","Questões por tema"],["resumos/","Resumos de pediatria"],["flashcards-de-pediatria/","Flashcards"],["simulado-tep/","Simulados"],["calculadoras-pediatricas/","Calculadoras pediátricas"],["exantemas-na-infancia/","Exantemas na infância"],["blog/","Guias de estudo"],...cursos.map(c=>[c.caminho,c.nome])].map(([c,r])=>`<li><a href="${new URL(base).pathname}${c}">${r}</a></li>`).join("")}</ul>`;

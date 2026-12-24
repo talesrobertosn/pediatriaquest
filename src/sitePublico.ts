@@ -54,7 +54,8 @@ export function paginaAtual(rota:string[],livros:Livro[],ferramentas:typeof __FE
 
 export function dados(p:Pagina,base:string){
   return {"@context":"https://schema.org","@type":p.caminho?"WebPage":"WebSite",
-    name:p.titulo,description:p.descricao,url:base+p.caminho,inLanguage:"pt-BR",image:base+"blog/biblioteca-dia.webp"};
+    // O nome do site na busca do Google sai daqui: o oficial e as outras formas de escrever (como no Orto).
+    name:p.caminho?p.titulo:"Ped Questões",...(p.caminho?{}:{alternateName:["PedQuestões","Ped Questoes","PedQuestoes","pedquestoes","pedquestoes.com.br"]}),description:p.descricao,url:base+p.caminho,inLanguage:"pt-BR",image:base+"blog/biblioteca-dia.webp"};
 }
 
 let ultima=0;
