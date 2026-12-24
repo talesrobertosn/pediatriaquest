@@ -162,7 +162,7 @@ Um objeto. Telas: E-mails, Hoje, Histórico e Modelos e regras. `{acao:"estado"}
 
 ### 9. A ficha, Agora e a conferência dos pagamentos (escritas)
 
-Migrações `20261224060000_painel_ficha.sql` e `20261224061000_painel_agora.sql`. Os campos exatos são os tipos de `src/admin/dados/ficha.ts` e `src/admin/dados/fontes.ts`; os testes em `scripts/teste-painel-acoes.cjs` conferem a resposta do banco. Sem elas, o painel volta para os totais e esconde o que não consegue ler.
+Migrações `20261224064000_painel_ficha.sql` e `20261224065000_painel_agora.sql`. Os campos exatos são os tipos de `src/admin/dados/ficha.ts` e `src/admin/dados/fontes.ts`; os testes em `scripts/teste-painel-acoes.cjs` conferem a resposta do banco. Sem elas, o painel volta para os totais e esconde o que não consegue ler.
 
 | Função | Devolve | Tela |
 |---|---|---|

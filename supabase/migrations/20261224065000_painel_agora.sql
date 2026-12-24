@@ -1,5 +1,5 @@
 -- O dia de hoje, os sinais de cada conta e a conferência dos avisos do Mercado Pago. Do Orto: painel_agora_admin,
--- listar_decisoes_eventos_admin, registrar_decisao_evento_admin e auditoria_pagamentos_admin. Vem depois de 20261224060000.
+-- listar_decisoes_eventos_admin, registrar_decisao_evento_admin e auditoria_pagamentos_admin. Vem depois de 20261224064000.
 begin;
 
 -- Hoje contra ontem até a mesma hora, a curva por hora e quem estudou. A equipe fica de fora.
