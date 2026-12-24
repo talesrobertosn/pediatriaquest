@@ -1,3 +1,4 @@
+import { usePoseDaTurma } from "./PoseDaTurma";
 import { Ambiente } from "./Animado";
 import { Vinheta } from "./Vinheta";
 import { useEffect, useRef, useState } from "react";
@@ -33,6 +34,7 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
   const [visivel, mostrar] = useState(false);
   const favorito = guia === quem;
   const resposta = useGesto(ref);
+  const figura = usePoseDaTurma(ref, pausa);
   const falando = useFalando(ref);
   const soGesto = rodape && (rota === "inicio" || rota === "conta");
   useEffect(() => {
@@ -99,8 +101,8 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     onClick={e => { if (!soGesto) acompanhar(quem); if (!pausa) reagir(g => g + 1); void tocarNaTurma(quem, e.currentTarget); }}>
     <span className="passada" />
     <span className="pouso">
-      {!rodape && rota!=="conquistas" ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :
-      <Personagem quem={quem} movimento={rota==="conquistas"?"festa":acao} tamanho={148} quieto={!visivel || andando} />}
+      {figura ?? (!rodape && rota!=="conquistas" ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :
+      <Personagem quem={quem} movimento={rota==="conquistas"?"festa":acao} tamanho={148} quieto={!visivel || andando} />)}
     </span>
   </button>;
 }

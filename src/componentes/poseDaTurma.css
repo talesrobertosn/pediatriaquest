@@ -1,0 +1,15 @@
+.pose-fala{
+  position:absolute;inset:0;pointer-events:none;background-size:300% 200%;background-repeat:no-repeat;
+  filter:drop-shadow(1px 3px 2px #301b194d);transform-origin:50% 96%;
+}
+[data-noite=true] .pose-fala{filter:brightness(.91) saturate(.85) drop-shadow(0 3px 2px #1b122979)}
+@media(prefers-reduced-motion:no-preference){
+  [data-pausa=false] .pose-fala{animation:pose-chegar .55s ease-in-out both}
+  [data-pausa=false] .pose-fala[data-pose=bola]{animation:pose-recolher .65s ease-out both}
+  [data-pausa=false] .pose-fala[data-pose=bocejo]{animation:pose-espreguicar 2.2s ease-in-out both}
+  [data-pausa=false] .pose-fala[data-pose=ambulancia]{animation:pose-impulso 2.3s ease-in-out both}
+}
+@keyframes pose-chegar{0%{rotate:0deg}20%{rotate:-1deg}62%{rotate:2deg}100%{rotate:0deg}}
+@keyframes pose-recolher{0%{rotate:0deg}18%{rotate:2deg}66%{rotate:-3deg}100%{rotate:0deg}}
+@keyframes pose-espreguicar{0%,100%{rotate:0deg}15%{rotate:-1deg}52%,66%{rotate:4deg}92%{rotate:-.5deg}}
+@keyframes pose-impulso{0%,100%{translate:0}18%{translate:2%}52%{translate:-4%}74%{translate:-3%}94%{translate:.5%}}
