@@ -7,8 +7,8 @@ import { nomes } from "./Turma";
 import "./Quarto.css";
 
 const ordem: Quem[] = ["gigi", "pepe", "tata"];
-const acoes:Record<string,Acao>={aceno:"aceno",pensando:"pensa",festa:"comemora"};
-const gestos = ["aceno","esconde","pensando","festa","soneca"];
+const acoes:Record<string,Acao>={aceno:"aceno",pensando:"pensa",festa:"comemora",escuta:"escuta",concorda:"concorda",surpresa:"surpresa"};
+const gestos = ["aceno","escuta","esconde","concorda","pensando","surpresa","festa","soneca"];
 function Ator({ quem, pausa, vitrine }: { quem: Quem; pausa: boolean; vitrine: boolean }) {
   const { acompanhar } = useTurma();
   const [toque, tocar] = useState(0);
