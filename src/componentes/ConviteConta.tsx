@@ -1,3 +1,4 @@
+import {EsperaTurma} from "./EsperaTurma";
 import {CalendarCheck,ChartNoAxesColumn,Lock,MessageSquareText} from "lucide-react";
 import type {ReactNode} from "react";
 import {Janela} from "../treino/sessao/Leitura";
@@ -56,7 +57,7 @@ export function BotoesConta({destino}:{destino?:Volta}){
 
 /** Enquanto a sessão guardada é conferida, nem a tela do visitante nem a de quem entrou: nada pisca. */
 export function AguardaConta({children}:{children:ReactNode}){
-  return usarSituacao()==="conferindo"?<p role="status">Conferindo sua conta…</p>:<>{children}</>;
+  return usarSituacao()==="conferindo"?<EsperaTurma>Conferindo sua conta…</EsperaTurma>:<>{children}</>;
 }
 
 /**

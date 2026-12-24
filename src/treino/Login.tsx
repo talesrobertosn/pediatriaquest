@@ -10,7 +10,8 @@ import {iniciar} from "./PainelConta";
 import type {configurarConta} from "./configConta";
 import dia from "../arte/casa/biblioteca-alta-dia.webp";
 import noite from "../arte/casa/biblioteca-alta-noite.webp";
-import gigi from "../arte/turma/caderno-gigi.webp";
+import {Animado} from "../componentes/Animado";
+import {EsperaTurma} from "../componentes/EsperaTurma";
 import "../inicio/inicio.css";
 
 declare const __CONTA_PED__: ReturnType<typeof configurarConta>;
@@ -35,16 +36,16 @@ export default function Login(){
     <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
       <div className="ep-texto">
         <strong>PED QUESTÕES</strong>
-        <img src={gigi} alt="" width="560" height="560" decoding="async" {...{fetchpriority:"high"}}/>
         {mensagem&&<p role="alert">{mensagem}</p>}
         <h1>Um capítulo por vez, até o TEP.</h1>
         <p>Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.</p>
         <a href="#/temas">Ver os temas que mais caem</a>
+        <Animado personagem="gigi" acao="pagina" tamanho="100%"/>
       </div>
-      {confirmando?<p role="status" className="ped-acesso">Confirmando o acesso…</p>:
+      {confirmando?<div className="ped-acesso"><EsperaTurma compacta>Confirmando o acesso…</EsperaTurma></div>:
         ativa&&mensagem?<section className="ped-acesso"><p>Já existe uma conta aberta neste navegador.</p>
           <a href="#/minha-pagina">Abrir Minha página</a>{" · "}<a href="#/minha-pagina/dados">Conferir conta e sair</a></section>:
-        cliente?<Acesso cliente={cliente} google={google.estado==="ativo"} tentarGoogle={google.estado==="falha"?google.tentar:undefined} inicial={location.hash==="#/conta/criar"?"criar":"entrar"}/>:<p role="status">{conf?"Abrindo sua conta…":"Acesso à conta indisponível neste ambiente."}</p>}
+        cliente?<Acesso cliente={cliente} google={google.estado==="ativo"} tentarGoogle={google.estado==="falha"?google.tentar:undefined} inicial={location.hash==="#/conta/criar"?"criar":"entrar"}/>:<div className="ped-acesso">{conf?<EsperaTurma compacta>Abrindo sua conta…</EsperaTurma>:<p role="status">Acesso à conta indisponível neste ambiente.</p>}</div>}
     </section>
   </div>;
 }

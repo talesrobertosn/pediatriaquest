@@ -1,3 +1,4 @@
+import {EsperaTurma} from "./componentes/EsperaTurma";
 import { RecuperarPagina } from "./componentes/RecuperarPagina";
 import { Aplicativo } from "./componentes/Aplicativo";
 import {atualizarPagina} from "./sitePublico";
@@ -37,7 +38,7 @@ const Inicio=lazy(()=>import("./paginas/Inicio").then(m=>({default:m.Inicio})));
 const Menu=lazy(()=>import("./paginas/Menu").then(m=>({default:m.Menu})));
 const NaoEncontrada=lazy(()=>import("./paginas/NaoEncontrada").then(m=>({default:m.NaoEncontrada})));
 const Sobre=lazy(()=>import("./paginas/Sobre").then(m=>({default:m.Sobre})));
-import { lerConsulta, useRota } from "./rota";
+import { chaveDaPagina, lerConsulta, useRota } from "./rota";
 import { secaoPorId } from "./secoes";
 
 /** O filtro do link sobrevive a entrar na conta. */
@@ -64,14 +65,14 @@ const pagina = (rota: string[]) => {
   if(primeiro==="termos"||primeiro==="privacidade"||primeiro==="contato")return <Institucional pagina={primeiro}/>;
   if(primeiro==="emails")return <Emails/>;
   if(primeiro==="condicoes-assinatura")return <CondicoesAssinatura/>;
-  if(primeiro==="conta")return <Suspense fallback={<p role="status">Abrindo acesso…</p>}><Login/></Suspense>;
+  if(primeiro==="conta")return <Suspense fallback={<EsperaTurma>Abrindo acesso…</EsperaTurma>}><Login/></Suspense>;
   if(Animacoes && primeiro==="animacoes") return <Animacoes/>;
   if(BibliotecaLocal&&primeiro==="biblioteca-local")return <Suspense fallback={<p role="status">Abrindo a biblioteca local…</p>}><BibliotecaLocal/></Suspense>;
   if (primeiro === "vacinas") return <Suspense fallback={<p role="status">Abrindo calendário…</p>}><Vacinas /></Suspense>;
   if(primeiro==="resumos") return <Suspense fallback={<p role="status">Abrindo biblioteca…</p>}><Biblioteca id={segundo&&segundo+comConsulta()}/></Suspense>;
   if (primeiro==="atlas" || primeiro?.startsWith("atlas?")) return <Suspense fallback={<p role="status">Abrindo o atlas…</p>}><Atlas3D/></Suspense>;
   if (estudo.includes(primeiro)) {
-    const area = <Suspense fallback={<p role="status">Abrindo área de estudo…</p>}><Treinar rota={rota}/></Suspense>;
+    const area = <Suspense fallback={<EsperaTurma>Abrindo área de estudo…</EsperaTurma>}><Treinar rota={rota}/></Suspense>;
     const sobre = primeiro==="minha-pagina" && segundo ? "pagina" : soComConta[primeiro as keyof typeof soComConta];
     return sobre ? <ExigeConta sobre={sobre} caminho={"/"+rota.join("/")+comConsulta()}>{area}</ExigeConta> : <AguardaConta>{area}</AguardaConta>;
   }
@@ -101,9 +102,9 @@ export const App = () => {
       {import.meta.env.VITE_LIMITES_HABILITADOS==="true"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoLimite/></Suspense>}
       <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","condicoes-assinatura","emails","conta","calculadoras","treinar","provas","menu","cronograma","resumos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         {rotaDePerfil(rota) && <Suspense fallback={null}><CompletarPerfil/></Suspense>}
-        <div className="folha" key={rota.join("/")}>
+        <div className="folha" key={chaveDaPagina(rota)}>
           <RecuperarPagina>
-            <Suspense fallback={<p role="status">Abrindo página…</p>}>{pagina(rota)}</Suspense>
+            <Suspense fallback={<EsperaTurma>Abrindo página…</EsperaTurma>}>{pagina(rota)}</Suspense>
           </RecuperarPagina>
         </div>
       </main>
