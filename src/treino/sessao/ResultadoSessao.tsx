@@ -198,7 +198,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
       <div className="rs-cartao"><strong>{streak.metaHojeAtingida?"Meta de hoje cumprida · "+plural(streak.atual,"dia seguido","dias seguidos"):(META_STREAK_DIARIA-streak.hojeContagem===1?"Falta 1":"Faltam "+(META_STREAK_DIARIA-streak.hojeContagem))+" para a meta de hoje"}</strong>
         <Trilho p={Math.min(100,Math.round(100*streak.hojeContagem/META_STREAK_DIARIA))}/>
         <small>{plural(streak.hojeContagem,"questão respondida hoje","questões respondidas hoje")} · recorde de {plural(streak.recorde,"dia","dias")}</small></div>
-      <div className="ped-linha rs-tela"><a href="#/revisao">Revisão</a><a href="#/desempenho">Desempenho geral</a><a href="#/conquistas">Conquistas</a>
+      <div className="ped-linha rs-tela"><a href="#/revisao">Revisão</a><a href="#/desempenho">Desempenho geral</a><a href="#/conquistas">Conquistas</a><a href="#/ranking">Ranking</a>
         <button onClick={exportar}><Download aria-hidden="true"/>Exportar CSV</button><button onClick={()=>window.print()}><Printer aria-hidden="true"/>Imprimir</button></div>
     </Secao>
   </article>;

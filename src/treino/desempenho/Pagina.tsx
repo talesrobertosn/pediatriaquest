@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, ChartNoAxesColumn, ChartSpline, Compass, Flame, History, ListFilter, Map as Mapa, RotateCcw,
   Sparkles, Target, Timer, Trophy, type LucideIcon,
+  Award,
 } from "lucide-react";
 import type { PainelProps } from "../tipos";
 import {AVISO_PROVAVEL} from "../sessao/motor";
@@ -185,7 +186,8 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
                 <li><a href="#/erros"><span>Erros em aberto</span><b>{n(pendentes.length)}</b></a></li>
                 <li><a href="#/favoritas"><span>Favoritas</span><b>{n(dados.favoritas.length)}</b></a></li>
                 <li><a href="#/temas"><span>Temas que mais caem</span></a></li>
-                <li><a href="#/conquistas"><Trophy size={15} /><span>Conquistas</span></a></li>
+                <li><a href="#/conquistas"><Award size={15} /><span>Conquistas</span></a></li>
+                <li><a href="#/ranking"><Trophy size={15} /><span>Ranking da turma</span></a></li>
               </ul>
             </>}
             {vazio && <ul className="dp-atalhos">
