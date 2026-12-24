@@ -22,11 +22,14 @@ function desenho(quem:Quem, acao:Acao) {
   return ["aceno","comemora","pensa"].includes(acao) ? quem+"-"+acao : quem;
 }
 
+const imagemDe=(nome:string,compacto:boolean)=>
+  (compacto && compactas["../arte/resultado/"+nome+".webp"]) || arquivos["../arte/animada/"+nome+".webp"];
+
 function estilo(nome:string, {lado,altura}:Folha, [l,t,w,h,px,py,x,y]:number[], compacto=false):CSSProperties {
   return {
     left:100*l/lado+"%", top:100*t/lado+"%", width:100*w/lado+"%", height:100*h/lado+"%",
     transformOrigin:100*(px-l)/w+"% "+100*(py-t)/h+"%",
-    backgroundImage:"url("+((compacto && compactas["../arte/resultado/"+nome+".webp"]) || arquivos["../arte/animada/"+nome+".webp"])+")",
+    backgroundImage:"url("+imagemDe(nome,compacto)+")",
     backgroundSize:200*lado/w+"% "+100*altura/h+"%",
     backgroundPosition:100*x/(2*lado-w)+"% "+100*y/(altura-h)+"%"
   };
@@ -112,13 +115,24 @@ function montar(quem:Quem, acao:Acao, nome:string, compacto:boolean) {
   return {desenhar, camadas};
 }
 
-export function Animado({personagem,acao="parado",tamanho=160,quieto=false,compacto=false}:{
+export function Animado({personagem,acao:pedido="parado",tamanho=160,quieto=false,compacto=false}:{
   personagem:Quem; acao?:Acao; tamanho?:number|string; quieto?:boolean; compacto?:boolean
 }) {
   const pausa=useTurma().pausa || quieto;
+  // Na troca por toque, conserva a pose atual até a nova pintura estar pronta.
+  const [pronta,exibir]=useState(pedido);
+  const acao=desenho(personagem,pronta)===desenho(personagem,pedido)?pedido:pronta;
   const nome=desenho(personagem,acao);
   const {desenhar,camadas}=useMemo(()=>montar(personagem,acao,nome,compacto),[personagem,acao,nome,compacto]);
   const {ref,visivel}=usePalco(pausa,desenhar);
+  useLayoutEffect(()=>{
+    if(!visivel||acao===pedido)return;
+    let ativo=true;
+    const imagem=new Image();
+    imagem.src=imagemDe(desenho(personagem,pedido),compacto);
+    imagem.decode().then(()=>{if(ativo)exibir(pedido)}).catch(()=>{ /* Mantém a pose anterior. */ });
+    return ()=>{ativo=false};
+  },[visivel,personagem,pedido,acao,compacto]);
   return <span ref={ref} className="personagem animado" aria-hidden="true"
     data-ator={personagem} data-acao={acao} style={{aspectRatio:nome==="investiga-aponta" || nome==="investiga-comemora" ? "823/900" : undefined,"--largura":typeof tamanho==="number"?tamanho+"px":tamanho} as CSSProperties}>
     {visivel && <span key={nome+acao+pausa} className="plano-turma" style={{bottom:"auto",aspectRatio:1}}>{camadas}</span>}
