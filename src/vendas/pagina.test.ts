@@ -17,11 +17,11 @@ test("com a conta aberta, o nome aparece em três momentos; sem ela, em nenhum",
   nome="Ana";
   const com=texto();
   expect(com.match(/Ana\b/g)).toHaveLength(3);
-  for(const frase of ["Ana, para qual prova","Ana, responda esta","primeiro treino, Ana?"]) expect(com).toContain(frase);
+  for(const frase of ["Ana, o plantão já ocupa","Ana, responda esta","Ana, que tal deixar"]) expect(com).toContain(frase);
   nome="";
   const sem=texto();
   expect(sem).not.toMatch(/Ana\b|undefined|null/);
-  for(const frase of ["Para qual prova","Responda esta","primeiro treino?"]) expect(sem).toContain(frase);
+  for(const frase of ["O plantão já ocupa","Responda esta","Que tal deixar"]) expect(sem).toContain(frase);
 });
 test("ao sair ou trocar de conta, o nome anterior some",()=>{
   refletirMeta({nome:"Ana"});refletirConta(true);
@@ -36,6 +36,16 @@ test("fechada, a página avisa, não vende e mostra só o total geral",()=>{
   expect(t).toContain("As assinaturas ainda não abriram");
   expect(t).not.toMatch(/Assinar o |últimas vagas|só hoje|depoimento/i);
   const contagens=t.match(/[\d.]+( mil)? (questões|provas|resumos|edições|comentários|especialidades)/g)??[];
-  // Fora o total, só o ritmo que a própria pessoa escolhe no cronograma.
-  expect(contagens.filter(c=>!maisDeQuestoes.includes(c)&&!t.includes(c+" em "))).toEqual([]);
+  expect(contagens.filter(c=>!maisDeQuestoes.includes(c))).toEqual([]);
+  expect(t.toLowerCase().split(maisDeQuestoes)).toHaveLength(2);
+});
+test("como no Orto, os planos ficam no topo e voltam no fim, e a arte não se repete em mosaico",()=>{
+  const html=renderToStaticMarkup(createElement(Turma,null,createElement(Planos)));
+  expect(html.match(/<ul class="vd-planos /g)).toHaveLength(2);
+  expect(html.indexOf("vd-planos--topo")).toBeLessThan(html.indexOf("vd-demo"));
+  expect(html.indexOf("vd-planos--final")).toBeGreaterThan(html.indexOf("vd-faq"));
+  expect(html.match(/arte\/r4\//g)).toHaveLength(1);
+  expect(html).not.toMatch(/arte\/objetivos\//);
+  const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+  expect(new Set(ids).size).toBe(ids.length);
 });

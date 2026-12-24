@@ -454,7 +454,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
       <div className="tn-montagem" role="region" aria-labelledby="tn-montagem-titulo">
         <h2 className="so-leitor" id="tn-montagem-titulo">Personalizar sessão</h2>
         {total===0&&!pendente && <div className="tn-estado" role="status">
-          <Personagem quem={guia} movimento="pensando" tamanho={96} quieto/>
+          <Personagem quem={guia} movimento="pensando" tamanho={96}/>
           <div>
             <h3>Nenhuma questão atende a esse recorte.</h3>
             <p>{f.busca.trim()?"Nenhuma questão contém “"+f.busca.trim()+"”. A busca procura no enunciado, nas alternativas, no tema e na prova, e exige todas as palavras."

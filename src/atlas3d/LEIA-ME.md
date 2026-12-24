@@ -11,7 +11,7 @@ no aparelho) e `PaginaAtlas.tsx` é a entrada da rota.
 
 O que mudou em relação ao Orto:
 
-- Tudo aberto: não há conta, plano, cadeado nem convite. Todas as camadas ligam para qualquer pessoa.
+- Acesso por camada como no Orto. Visitantes veem ossos, a conta grátis também vê músculos e assinantes podem ligar todas as camadas.
 - Saíram as partes que dependiam do acervo do Orto: questões ligadas a cada osso, classificações de fratura da
   Biblioteca, "o que cai", o atalho do ultrassom e o "ver no atlas" dentro da questão.
 - O modo de abertura se chama Locomotor (no Orto, Ortopedia). O Corpo inteiro é igual.

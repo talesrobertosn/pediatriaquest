@@ -1,7 +1,9 @@
+import {notificar} from "../_shared/pagamentos.ts"
 import { receber } from "../_shared/mercado-pago.ts"
 
 const env = (nome: string) => Deno.env.get(nome)?.trim() ?? ""
 Deno.serve(async (req: Request) => {
+  if(env("PED_MP_AMBIENTE")==="producao")return notificar(req,{env,http:fetch})
   const base = env("SUPABASE_URL")
   const chave = env("SUPABASE_SERVICE_ROLE_KEY")
   if (env("PED_MP_AMBIENTE") !== "teste" || !base || !chave) return new Response(null,{status:503})

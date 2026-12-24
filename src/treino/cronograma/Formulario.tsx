@@ -12,7 +12,7 @@ import {Personalizar} from "./Personalizar";
 const fundos=import.meta.glob("../../arte/casa/cronograma-capa-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 const gigis=import.meta.glob("../../arte/turma/cronograma-gigi-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 export const cenario=(escuro:boolean)=>fundos[`../../arte/casa/cronograma-capa-${escuro?"noite":"dia"}.webp`];
-/** A cena do topo: a estufa em formato de capa (dia e noite) e a Gigi com o calendário, parada. */
+/** A cena do topo: a estufa em formato de capa (dia e noite) e a Gigi com o calendário. */
 export function CenaTopo({escuro,pose}:{escuro:boolean;pose:"marca"|"folga"|"feito"}){
   return <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" width={1800} height={600} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
     <img className="cg-topo__gigi" src={gigis[`../../arte/turma/cronograma-gigi-${pose}.webp`]} alt="" width={400} height={400} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>;
