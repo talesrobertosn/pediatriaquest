@@ -18,6 +18,7 @@ export function paginasPublicas(livros:Livro[]):Pagina[]{
 
 const outras=new Map<string,string[]>([
   ["calculadoras/curvas",["Curvas de crescimento","Peso, estatura, IMC e perímetro cefálico nas curvas da OMS."]],
+  ["investiga",["Investiga","Raciocínio diagnóstico em pediatria: marque os achados, compare as hipóteses e resolva casos."]],
   ["menu",["Menu","Encontre as páginas do Ped Questões."]],
   ["termos",["Termos de uso","Conheça as regras de uso do site."]],
   ["condicoes-assinatura",["Condições da Assinatura","Veja as regras de compra, renovação, cancelamento e devolução."]],

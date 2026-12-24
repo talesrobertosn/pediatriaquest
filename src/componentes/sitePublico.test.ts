@@ -5,6 +5,7 @@ import {gerar} from "../../scripts/blog";
 import {cabecalho,erro404} from "../../scripts/sitePublico";
 import {dominio,paginaAtual,paginasPublicas,atualizarPagina} from "../sitePublico";
 import {rotaDoEndereco} from "../rota";
+import {ROTAS_DO_SITE} from "./portal/rotas";
 
 const livros=[{id:"anemias",titulo:'Anemias & "revisão" <teste>',area:"Hemato-onco"}];
 afterEach(()=>vi.unstubAllGlobals());
@@ -66,4 +67,9 @@ test("os ícones do manifesto e do cabeçalho têm as dimensões declaradas",()=
     const png=readFileSync("public/"+src);
     expect(png.readUInt32BE(16)+"x"+png.readUInt32BE(20)).toBe(sizes);
   }
+});
+
+test("toda rota do site tem título próprio",()=>{
+  const sem=["investiga",...ROTAS_DO_SITE].filter(r=>paginaAtual(r?r.split("/"):[],livros).titulo.startsWith("Página não encontrada"));
+  expect(sem).toEqual([]);
 });
