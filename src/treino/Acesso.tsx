@@ -112,7 +112,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
   return <section className="ped-acesso" aria-labelledby={id+"-titulo"}>
     <div className="pa-boas-vindas">
       <h2 id={id+"-titulo"}>{criar?"Crie sua conta":link?"Receba um link de acesso":"Entre na sua conta"}</h2>
-      <Animado compacto personagem={criar?"pepe":"tata"} acao={ocupado?"comemora":digitando?"pensa":"aceno"} quieto={pendente} tamanho="clamp(60px,9vw,82px)"/>
+      <Animado compacto personagem={criar?"pepe":"tata"} acao={ocupado?"escuta":digitando?"pensa":"aceno"} quieto={pendente} tamanho="clamp(60px,9vw,82px)"/>
     </div>
     {visitante&&<p className="pa-visitante"><strong>Treino sem login neste navegador</strong><br/>
       {contagemVisitante(visitante)}<br/>Ao entrar, você decide se quer copiar esse treino em Minha página, na seção Dados e backup.</p>}
