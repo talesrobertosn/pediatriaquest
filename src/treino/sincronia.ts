@@ -123,7 +123,7 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
 export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, completa:()=>boolean,
   status:(texto:string)=>void, expirar:()=>void){
   let ativo=true, ocupado=false, pendente=true, registrar=true;
-  let temporizador=0, alterouDurante=false;
+  let temporizador=0, alterouDurante=false, proximoSinal=0;
   let pedido:AbortController|undefined;
   const ativa=()=>ativo && !completa();
   const aviso="Sincronização pendente. Mantenha o histórico neste aparelho até reconectar.";
@@ -148,6 +148,11 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
       if(controle.signal.aborted||error || typeof data!=="boolean")throw Error();
       if(!data){expirar();return}
       registrar=false;
+      // Falhas de presença não devem interromper o salvamento do treino.
+      if(!document.hidden&&Date.now()>=proximoSinal){
+        proximoSinal=Date.now()+60000;
+        void Promise.resolve().then(()=>cliente.rpc("ped_presenca",{listar:false})).catch(()=>{});
+      }
       if(pendente && ativa()){
         pendente=false;
         await sincronizar(cliente,usuario,ativa,controle.signal);

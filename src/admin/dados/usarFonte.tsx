@@ -51,3 +51,31 @@ export async function chamarCartas<T>(corpo:Record<string,unknown>):Promise<{dad
     return {erro:typeof dito?.erro==="string"?dito.erro:r.status===404?"ausente":"falha"};
   }catch{return {erro:"rede"}}
 }
+
+export type Presente={id:string;nome:string;eu:boolean;equipe:boolean};
+export function usarPresentes(){
+  const mesa=usarMesa();
+  const [lista,mostrar]=useState<Presente[]|null|undefined>();
+  useEffect(()=>{
+    let ativo=true,vez=0;
+    const consultar=async()=>{
+      const atual=++vez;
+      if(document.hidden||!navigator.onLine){mostrar(null);return}
+      const limite=AbortSignal.timeout(15000);
+      try{
+        const {data,error}=await (await cliente()).rpc("ped_presenca",{listar:true}).abortSignal(limite);
+        if(!ativo||atual!==vez)return;
+        mostrar(!error&&Array.isArray(data)&&data.every(p=>p&&typeof p.id==="string"&&typeof p.nome==="string"&&
+          typeof p.eu==="boolean"&&typeof p.equipe==="boolean")?data:null);
+      }catch{if(ativo&&atual===vez)mostrar(null)}
+    };
+    void consultar();
+    const t=window.setInterval(consultar,30000);
+    document.addEventListener("visibilitychange",consultar);
+    window.addEventListener("online",consultar);
+    window.addEventListener("offline",consultar);
+    return ()=>{ativo=false;window.clearInterval(t);document.removeEventListener("visibilitychange",consultar);
+      window.removeEventListener("online",consultar);window.removeEventListener("offline",consultar)};
+  },[mesa]);
+  return lista;
+}

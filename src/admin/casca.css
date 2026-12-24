@@ -334,3 +334,11 @@ dialog.pn-paleta{width:min(560px,calc(100vw - 24px));max-height:min(520px,80dvh)
 .pn .ped-admin .botao.principal{border-color:var(--pn-acao);background:var(--pn-acao);color:var(--pn-sobre)}
 .pn .ped-admin .botao:disabled{opacity:.6}
 .pn .ped-admin .pa-linha{margin-bottom:12px}
+
+.pn-online{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.pn-online li{max-width:100%;min-width:0}
+.pn-online a{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:14px;background:var(--pn-recuo);color:inherit;text-decoration:none}
+.pn-online a:is(:hover,:focus-visible){outline:2px solid var(--ped-marca-forte)}
+.pn-online .pn-quem>b{position:relative}
+.pn-online .pn-quem>b:after{content:"";position:absolute;right:-1px;bottom:0;width:10px;height:10px;background:#16a875;border:2px solid var(--ped-fundo);border-radius:50%}
+.pn-online a>strong{font-size:13px;color:var(--ped-marca-forte)}
