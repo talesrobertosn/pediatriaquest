@@ -1,13 +1,13 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Pause,Play,RotateCcw,Send,Shuffle} from "lucide-react";
 import {CATEGORIAS,CENARIOS,MOTIVOS,cenario,conferirTexto,ehTipo,escrever,montar,type Condicoes,type Pessoa,type Tipo} from "../../../supabase/functions/_shared/cartas";
-import {numero} from "../indicadores";
+import {numero,texto} from "../indicadores";
 import {linkDaPessoa} from "../rotas";
 import type {CartasPainel,EstadoCarta} from "../dados/fontes";
 import {previaExemplo,SAIR,versoes} from "../dados/cartasExemplo";
 import {curto,dataHora,diaDe,haQuanto,hora} from "../dados/tempo";
 import {chamarCartas,comandarCartas,usarFonte,usarMesa,type ComandoCartas} from "../dados/usarFonte";
-import {Carregando,Escolha,Faixa,Mostrar,Numeros,Quadro,Quem,Selo,Tabela,Vazio,type Tom} from "../ui/kit";
+import {Busca,Carregando,Escolha,Faixa,Mostrar,Numeros,Quadro,Quem,Selo,Tabela,Vazio,type Tom} from "../ui/kit";
 import {Gaveta} from "../ui/sobreposicoes";
 
 type Pronta={pessoa:Pessoa;tipo:Tipo;ref:string;versao:string};
@@ -175,10 +175,10 @@ function Chaves({inicial}:{inicial:CartasPainel}){
 }
 export function CatalogoDeCartas(){
   const [aberto,abrir]=useState<Tipo>("boas_vindas"),[versao,trocar]=useState("v1"),agora=useMemo(()=>new Date(),[]);
-  const c=cenario(aberto),carta=previaExemplo(aberto,versao,agora);
+  const [busca,buscar]=useState(""),c=cenario(aberto),carta=previaExemplo(aberto,versao,agora),achados=CENARIOS.filter(x=>texto([x.titulo,x.descricao,CATEGORIAS[x.categoria][0]].join(" ")).includes(texto(busca)));
   return <>
-    <Quadro titulo="Cartas aos estudantes" descricao="Os textos, com uma pessoa inventada. No envio, cada pessoa recebe uma versão que ainda não recebeu." justo><div className="pn-caixa modelos">
-      <ul>{CENARIOS.map(x=><li key={x.id}><button type="button" aria-pressed={x.id===aberto} onClick={()=>{abrir(x.id);trocar("v1")}}><span><b>{x.titulo}</b><small>{x.descricao}</small></span></button></li>)}</ul>
+    <Quadro titulo="Cartas aos estudantes" descricao="Os textos, com uma pessoa inventada. No envio, cada pessoa recebe uma versão que ainda não recebeu." justo><div className="pn-filtros"><Busca rotulo="Buscar carta" valor={busca} mudar={buscar}/></div><div className="pn-caixa modelos">
+      <ul>{!achados.length&&<li className="pn-folga pn-mudo">Nenhuma carta com esse texto.</li>}{achados.map(x=><li key={x.id}><button type="button" aria-pressed={x.id===aberto} onClick={()=>{abrir(x.id);trocar("v1")}}><span><b>{x.titulo}</b><small>{x.descricao}</small></span></button></li>)}</ul>
       <article><Escolha rotulo="Versão" valor={versao} mudar={trocar} opcoes={versoes(aberto).map((v,i)=>[v,"Versão "+(i+1)] as const)}/>
         <small className="pn-mudo">Assunto. Tipo: {CATEGORIAS[c.categoria][0]}</small><h3>{carta.assunto}</h3><iframe title={"Prévia: "+c.titulo} sandbox="" srcDoc={carta.html}/></article>
     </div></Quadro>
