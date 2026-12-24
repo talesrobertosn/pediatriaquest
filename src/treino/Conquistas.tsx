@@ -1,3 +1,4 @@
+import {SalaDaTurma} from "./conquistas/SalaDaTurma";
 import {tabularDialogo} from "../componentes/usarFocoModal";
 import {useEffect,useRef,useState} from "react";
 import {ArrowRight,Flame,Star,X} from "lucide-react";
@@ -109,6 +110,8 @@ export function Conquistas({dados,questoes,iniciar}:PainelProps){
     </header>
 
     <div className="arm-corpo">
+      <div className="sala-conquistas">
+      <SalaDaTurma ganhos={ganhos} vitrine={vitrine} editar={()=>escolher(true)}/>
       <button type="button" className="arm-jogador" onClick={()=>escolher(true)} aria-label={nome+": escolher emblemas da vitrine"}>
         <span className="arm-jogador__nome">{nome}</span>
         <span className="arm-slots">
@@ -119,6 +122,7 @@ export function Conquistas({dados,questoes,iniciar}:PainelProps){
         <span className="arm-jogador__cta"><Star size={16}/>{vitrine.length?"Trocar os emblemas da vitrine":`Escolher meus ${VITRINE_MAXIMO} emblemas`}</span>
         <small>Recorde de {s.recorde} {s.recorde===1?"dia":"dias"}{marco?" · próximo marco em "+marco+" dias":""} · {s.metaHojeAtingida?"meta de hoje cumprida":s.emRisco?"responda hoje para manter a sequência":META_STREAK_DIARIA+" respostas por dia mantêm a sequência"}</small>
       </button>
+      </div>
       {falha&&<p role="alert">A vitrine só foi alterada nesta tela. O navegador não permitiu salvar.</p>}
 
       {destaque&&<div id="conquista-selecionada" tabIndex={-1} aria-label={"Conquista selecionada: "+destaque.nome}>
