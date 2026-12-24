@@ -1,6 +1,7 @@
 import {CalendarCheck,ChartNoAxesColumn,Lock,MessageSquareText} from "lucide-react";
 import type {ReactNode} from "react";
 import {Janela} from "../treino/sessao/Leitura";
+import {GRATIS,LIMITES} from "../treino/cota";
 import {guardarVoltar,rotaAtual,type Destino} from "../treino/passagem";
 import {usarExigeConta,usarSituacao} from "../treino/situacaoConta";
 import gigi from "../arte/turma/leitura-gigi-1.webp";
@@ -8,9 +9,9 @@ import "../treino/sessao.css";
 import "./convite.css";
 
 /** O que a pessoa queria fazer. Cada convite diz isso, e o que acontece depois de entrar. */
-export type Motivo="responder"|"guardar"|"favoritas"|"erros"|"caderno"|"grifo"|"revisao"|"pagina"|"painel"|"temas"|"resumo"|"flashcards"|"calculadora";
+export type Motivo="responder"|"guardar"|"favoritas"|"erros"|"caderno"|"grifo"|"revisao"|"pagina"|"painel"|"temas"|"resumo"|"flashcards"|"calculadora"|"calculadoraPlano"|"cronograma";
 const CONVITES:Record<Motivo,{titulo:string;texto:string;volta:string}>={
-  responder:{titulo:"Crie sua conta para responder",texto:"Para responder e ver o gabarito com o comentário, é preciso ter uma conta. Criar não pede cartão.",
+  responder:{titulo:"Crie sua conta para responder",texto:"Para responder e ver o gabarito com o comentário, é preciso ter uma conta."+(LIMITES?` A conta grátis responde ${GRATIS.questao} questões a cada 24 horas.`:"")+" Criar não pede cartão.",
     volta:"Depois de entrar, você volta para esta mesma questão, com a alternativa que marcou."},
   guardar:{titulo:"Entre para guardar isto",texto:"Favoritas, anotações e o quanto você tem de certeza ficam guardados na sua conta. Criar não pede cartão.",
     volta:"Depois de entrar, você volta para esta mesma questão."},
@@ -23,9 +24,25 @@ const CONVITES:Record<Motivo,{titulo:string;texto:string;volta:string}>={
   painel:{titulo:"Entre para ver o seu",texto:"Esta página é um exemplo. Com a sua conta, ela mostra as suas respostas, no celular e no computador. Criar não pede cartão.",volta:"Depois de entrar, você volta para esta mesma página, já com os seus dados."},
   temas:{titulo:"Entre para ver a lista inteira",texto:"Com a conta, você vê todas as áreas e todos os assuntos, na ordem do que mais caiu, e treina a partir deles. Criar não pede cartão.",volta:"Depois de entrar, você volta para esta mesma página."},
   resumo:{titulo:"Entre para continuar a leitura",texto:"O começo de cada resumo é aberto. Com a conta, você lê até o fim, em todos eles. Criar não pede cartão.",volta:"Depois de entrar, você volta para este resumo, na parte em que parou."},
-  flashcards:{titulo:"Crie sua conta para treinar flashcards",texto:"Cada cartão volta no dia certo para você, e esse calendário fica na sua conta. Criar não pede cartão.",volta:"Depois de entrar, você volta para este baralho."},
-  calculadora:{titulo:"Entre para usar a calculadora",texto:"Você pode abrir e ver todas as calculadoras. Para preencher os campos, é preciso ter uma conta. Criar não pede cartão.",volta:"Depois de entrar, você volta para esta mesma calculadora."},
+  flashcards:{titulo:"Crie sua conta para treinar flashcards",texto:"Cada cartão volta no dia certo para você, e esse calendário fica na sua conta."+(LIMITES?` A conta grátis estuda ${GRATIS.flashcard} cartões a cada 24 horas.`:"")+" Criar não pede cartão.",volta:"Depois de entrar, você volta para este baralho."},
+  cronograma:{titulo:"Entre para montar o seu cronograma",texto:"Com a data da prova e o tempo que você tem, ele monta a lista de cada dia. Criar a conta não pede cartão.",volta:"Depois de entrar, você volta para esta página."},
+  calculadoraPlano:{titulo:"Entre para usar a calculadora",texto:"Entre para preencher os campos.",volta:"Depois de entrar, você volta para esta mesma calculadora."},
+  calculadora:{titulo:"Entre para usar a calculadora",texto:LIMITES?"Com a conta grátis, você usa as curvas de crescimento e a pressão arterial e pode escolher suas favoritas. As demais calculadoras são de quem assina.":"Você pode abrir e ver todas as calculadoras. Para preencher os campos, é preciso ter uma conta. Criar não pede cartão.",volta:"Depois de entrar, você volta para esta mesma calculadora."},
 };
+/** O que pede assinatura quando o limite está ligado (niveis.ts). */
+const DO_ASSINANTE:Partial<Record<Motivo,{titulo:string;texto:string}>>={
+  calculadoraPlano:{titulo:"Esta calculadora faz parte do plano",texto:"Com a conta grátis você pode preencher as curvas de crescimento e a pressão arterial. As outras calculadoras ficam abertas para consulta."},
+  temas:{titulo:"A lista inteira é de quem assina",texto:"O plano mostra todas as áreas e todos os assuntos, na ordem do que mais caiu, para você treinar a partir deles."},
+  resumo:{titulo:"O resumo continua para quem assina",texto:"O começo de cada resumo é aberto. Com o plano, você lê até o fim, em todos eles."},
+  cronograma:{titulo:"O seu cronograma faz parte do plano",texto:"Você informa a data da prova e o tempo que tem. Ele monta a lista de cada dia e se ajusta quando você se atrasa."}
+};
+/** Criar a conta não abre o que é de quem assina: com o limite ligado, o convite leva aos planos. */
+function usarConvite(motivo:Motivo,destino?:Volta){
+  const ativa=usarSituacao()==="ativa",plano=LIMITES?DO_ASSINANTE[motivo]:undefined;
+  return plano?{...plano,volta:"",botoes:<BotoesPlano ativa={ativa} destino={destino}/>}:{...CONVITES[motivo],botoes:<BotoesConta destino={destino}/>};
+}
+const BotoesPlano=({ativa,destino}:{ativa:boolean;destino?:Volta})=><div className="convite-acoes"><a className="botao principal" href="#/planos">Ver os planos</a>
+  {!ativa&&<a className="botao" href="#/conta" onClick={()=>guardarVoltar({rota:rotaAtual(),...destino})}>Já assino, entrar</a>}</div>;
 type Volta=Omit<Destino,"rota">&{rota?:string};
 
 /** Os dois botões do convite, com o destino guardado para depois de entrar. */
@@ -69,11 +86,11 @@ export function ExigeConta({caminho,sobre,children}:{caminho:string;sobre:Motivo
  * nada: a alternativa continua marcada, só não é registrada nem revela o gabarito.
  */
 export function PortaoConta({fechar,destino,motivo="responder"}:{fechar:()=>void;destino?:Volta;motivo?:Motivo}){
-  const {titulo,texto,volta}=CONVITES[motivo];
+  const {titulo,texto,volta,botoes}=usarConvite(motivo,destino);
   return <Janela titulo={titulo} fechar={fechar}>
     <p>{texto}</p>
-    <p>{volta}</p>
-    <BotoesConta destino={destino}/>
+    {volta&&<p>{volta}</p>}
+    {botoes}
   </Janela>;
 }
 
@@ -82,7 +99,7 @@ export function PortaoConta({fechar,destino,motivo="responder"}:{fechar:()=>void
  * falta, sem o conteúdo de verdade na página, e o convite por cima.
  */
 export function CorteConta({motivo,destino,children}:{motivo:Motivo;destino?:Volta;children?:ReactNode}){
-  const {titulo,texto,volta}=CONVITES[motivo];
+  const {titulo,texto,volta,botoes}=usarConvite(motivo,destino);
   return <section className="corte-conta" aria-label={titulo}>
     <div className="corte-conta__linhas" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i}/>)}</div>
     <div className="corte-conta__cartao">
@@ -90,7 +107,7 @@ export function CorteConta({motivo,destino,children}:{motivo:Motivo;destino?:Vol
       <h2>{titulo}</h2>
       <p>{texto} {volta}</p>
       {children}
-      <BotoesConta destino={destino}/>
+      {botoes}
     </div>
   </section>;
 }

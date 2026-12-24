@@ -1,7 +1,8 @@
 import {useEffect,useRef,useState} from "react";
 import {Search,Star,Clock3,X} from "lucide-react";
 import {ferramentas} from "../../nucleo/catalogo";
-import {fechado} from "../treino/niveis";
+import {LIMITES} from "../treino/cota";
+import {fechado,usarAcesso} from "../treino/niveis";
 import {PortaoConta} from "./ConviteConta";
 import "../calculadoras.css";
 
@@ -34,6 +35,7 @@ export function lembrar(id:string){
   try{sessionStorage.setItem("ped-recentes",[id,...recentes().filter(x=>x!==id)].slice(0,4).join(","));sessionStorage.setItem("ped-ultima",id)}catch{/* somente navegação */}
 }
 export function Nuvem({atual}:{atual?:string}){
+  const previa=usarAcesso("demaisCalculadoras")==="fechado"&&LIMITES;
   const [grupo,filtrar]=useState("");
   const [busca,buscar]=useState("");
   const [favoritas,fixar]=useState(()=>ler("ped:calc:favoritas"));
@@ -72,6 +74,7 @@ export function Nuvem({atual}:{atual?:string}){
       </div>
       <Passeio rota="calculadoras"/>
     </div>}
+    {previa&&<p>A conta grátis libera as curvas de crescimento e a pressão arterial. Você pode consultar as demais calculadoras ou <a href="#/planos">ver os planos</a> para preenchê-las.</p>}
     <div className="calc-busca">
       <Search size={20} aria-hidden/>
       <input ref={campo} type="search" autoComplete="off" placeholder="Buscar por nome ou tema" aria-label="Buscar calculadora"

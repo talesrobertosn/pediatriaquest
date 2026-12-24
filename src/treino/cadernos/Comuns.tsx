@@ -1,5 +1,5 @@
 import {useEffect,type ReactNode} from "react";
-import {CalendarCheck,ChartNoAxesColumn,Heart,Target,TrendingUp,Trophy,type LucideIcon} from "lucide-react";
+import {CalendarCheck,ChartNoAxesColumn,Heart,Medal,Target,TrendingUp,Trophy,type LucideIcon} from "lucide-react";
 import {Personagem} from "../../componentes/Personagem";
 import {useTurma} from "../../componentes/Turma";
 import type {Questao} from "../tipos";
@@ -15,7 +15,7 @@ const cenas=import.meta.glob("../../arte/casa/{treinar,biblioteca,revisao}-{dia,
 export type CenaDoTopo="treinar"|"biblioteca"|"revisao";
 
 const SECOES:[string,string,LucideIcon][]=[["desempenho","Desempenho",ChartNoAxesColumn],["revisao","Revisão",CalendarCheck],["erros","Caderno de erros",Target],
-  ["favoritas","Favoritas",Heart],["temas","Temas que mais caem",TrendingUp],["conquistas","Conquistas",Trophy]];
+  ["favoritas","Favoritas",Heart],["temas","Temas que mais caem",TrendingUp],["conquistas","Conquistas",Trophy],["ranking","Ranking",Medal]];
 /** `fila` é quantas questões estão na revisão de hoje. */
 export function SecoesDoEstudo({atual,fila}:{atual:string;fila:number}){
   return <nav className="cd-secoes cd-nao-imprime" aria-label="Seu estudo">{SECOES.map(([id,nome,Icone])=>

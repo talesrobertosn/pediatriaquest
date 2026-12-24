@@ -11,13 +11,13 @@ test("Busca no perfil, ordenação e ausência de nome e nota",()=>{
 
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {Ficha} from "./Estudo";
-import {csv,linhasPessoas,periodo} from "./pessoas";
+import {Ficha} from "./modulos/Pessoas";
+import {csv,linhasExportacao,linhasPessoas} from "./pessoas";
 import {mudancas,selecionarRelatos,type Relato} from "./triagem";
 
 test("Ficha separa revisões, acerto inicial e total",()=>{
   const html=renderToStaticMarkup(createElement(Ficha,{p:{...lista[0],tentativas:5,avaliadas:4,certas:3,dias:2}}));
-  for(const trecho of ["Exémplo","Revisões</dt><dd>2","50%","75%","Respostas sem nota: 1"])expect(html).toContain(trecho);
+  for(const trecho of ["Exémplo","Revisões</dt><dd>2","50%","75%","1 de 2","Respostas sem nota</dt><dd>1"])expect(html).toContain(trecho);
 });
 test("CSV segue o filtro, protege fórmulas e preserva aspas e linhas",()=>{
   const arquivo=csv(linhasPessoas(selecionarPessoas(lista,"","Sem nome","Nome")));
@@ -25,10 +25,13 @@ test("CSV segue o filtro, protege fórmulas e preserva aspas e linhas",()=>{
   expect(arquivo).not.toContain("Exémplo");
   expect(csv([[' =2+3','a;"b"\nc']])).toBe('\ufeff"\' =2+3";"a;""b""\nc"');
 });
-test("Período recente e escala comum mesmo sem movimento",()=>{
-  const dias=[{dia:"2026-12-01",acessos:8,cadastros:2},{dia:"2026-12-02",acessos:0,cadastros:0}];
-  expect(periodo(dias,1)).toEqual({lista:[dias[1]],maximo:1});
-  expect(periodo(dias,7).maximo).toBe(8);
+test("Exportação sem nome nem e-mail numera pela ordem de cadastro",()=>{
+  const duas=[{...lista[0],email:"b@example.test",cadastro:"2026-02-01",etapa:"=1+1"},{...lista[1],cadastro:"2026-01-01"}];
+  const arquivo=csv(linhasExportacao(duas,true));
+  expect(arquivo).not.toMatch(/example\.test|Exémplo|E-mail/);
+  expect(arquivo.split("\r\n")[1]).toContain('"2026-01-01"');
+  expect(arquivo).toContain('"Pessoa 002";"\'=1+1"');
+  expect(csv(linhasExportacao(duas,false))).toContain("b@example.test");
 });
 test("Triagem inclui vistos entre pendentes e combina tipo, estado e texto",()=>{
   const relatos=["aberto","visto","resolvido","descartado"].map((situacao,i)=>({situacao,questao:"tep:1",tipo:i?"imagem":"outro",texto:"revisão"})) as Relato[];
@@ -43,13 +46,18 @@ test("Histórico destaca alterações e campos que voltaram ao original",()=>{
   expect(mudancas({...versao,acao:"desfazer",dados:null},versao)).toHaveLength(2);
 });
 
-import {Grafico} from "./Estudo";
+import {Movimento} from "./modulos/Agora";
+import {teto} from "./ui/graficos";
 import {Relatos} from "./NotasComentarios";
-test("Gráfico traz data, valores e barras na mesma escala",()=>{
-  const html=renderToStaticMarkup(createElement(Grafico,{...periodo([{dia:"2026-12-22",cadastros:2,acessos:7}],7),n:7,escolher:()=>{}}));
-  expect(html).toContain("22/12");
-  expect(html.match(/max="7"/g)).toHaveLength(2);
-  expect(html).toContain('value="2"');
+test("Gráfico traz data, valores e a tabela dos mesmos números",()=>{
+  const html=renderToStaticMarkup(createElement(Movimento,{dias:[{dia:"2026-12-21",cadastros:0,acessos:0},{dia:"2026-12-22",cadastros:2,acessos:7}]}));
+  expect(html).toContain('<th scope="row">22/12</th><td>2</td>');
+  expect(html).toContain('<th scope="row">22/12</th><td>7</td>');
+  expect(html).toContain("height:50%");
+  expect(html).toContain("height:87.5%");
+});
+test("O alto do eixo nunca corta uma coluna",()=>{
+  for(const n of [0,1,4,5,9,10,11,99,101,4321,71760])expect(teto(n)).toBeGreaterThanOrEqual(n);
 });
 test("Sem a migração, a triagem mantém as ações antigas e não oferece Visto",()=>{
   const tela=(aceita_visto:boolean)=>renderToStaticMarkup(createElement(Relatos,{
