@@ -175,10 +175,6 @@
 .ini-item--destaque{background:var(--ped-marca-veu);border-color:var(--ped-marca)}
 .ini-alvo__tema{font:700 clamp(24px,2.6vw,30px)/1.1 var(--fonte-titulo);color:var(--ped-marca-forte)}
 .ini-alvo__medida{display:grid;gap:4px;font-size:13.5px;color:var(--ped-texto-2)}
-.ini-ranking{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--ped-traco)}
-.ini-ranking p{margin:0;font-size:15px;line-height:1.45}
-.ini-ranking .botao{align-self:center;margin:0}
-@media(max-width:480px){.ini-ranking{grid-template-columns:56px minmax(0,1fr)}.ini-ranking img{width:56px;height:56px}.ini-ranking .botao{grid-column:1/-1;justify-self:start}}
 .ini-quase{display:grid;gap:10px}
 .ini-quase li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
 .ini-quase strong{display:block;font:700 16px/1.2 var(--fonte-titulo)}
@@ -429,3 +425,19 @@
   .r4-controles label{padding:0 11px}
 }
 @media(max-width:400px){.ini-conta__ritmos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* A faixa do ranking: o pódio da turma ao lado do convite, com os três primeiros quando a lista estiver aberta. */
+.ini-podio__cena{position:relative;overflow:hidden;min-height:270px}
+.ini-podio__quadro{position:absolute;left:50%;top:50%;height:100%;min-width:100%;aspect-ratio:1920/860;transform:translate(-50%,-50%)}
+.ini-podio__quadro>img{position:absolute;height:auto}
+.ini-podio__quadro>img:first-child{inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.ini-podio__quadro [data-quem=gigi]{left:43.5%;bottom:39%;width:14%}
+.ini-podio__quadro [data-quem=pepe]{left:28%;bottom:33%;width:13%}
+.ini-podio__quadro [data-quem=tata]{left:60.5%;bottom:28%;width:12.5%}
+:root[data-tema=escuro] .ini-podio__quadro>img:not(:first-child){filter:brightness(.82) saturate(.92)}
+.ini-podio ol{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.ini-podio li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px}
+.ini-podio li img{display:block;width:32px;height:32px}
+.ini-podio li strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ini-podio li span{color:var(--ped-texto-2)}
+@media(max-width:900px){.ini-podio__cena{min-height:0;aspect-ratio:1920/860}}
