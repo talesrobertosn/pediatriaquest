@@ -69,7 +69,7 @@ export function Inicio(){
             <a className="link-casa" href="#/conta">Entrar na minha conta</a>
           </div>
         </div>
-        <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
+        <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto inicio vitrine/></Sossego></div>
         {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
       <FaixaPlanos/><Chamada/>
@@ -162,7 +162,7 @@ export function Inicio(){
           </>:<p className="ini-missao__detalhe">Preparando o seu dia…</p>}
         </div>
       </div>
-      <div className="palco"><Quarto/></div>
+      <div className="palco"><Quarto inicio/></div>
       {legenda}
     </section>
     <FaixaAtalhos resumo={resumo}/>
