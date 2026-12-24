@@ -1,4 +1,4 @@
-import {EsperaTurma} from "../componentes/EsperaTurma";
+import {EsperaDaRota} from "../componentes/EsperaTurma";
 import {ConferirAvulsa} from "../treino/nacional/Chamada";
 const Conquistas=lazy(()=>import("../treino/Conquistas").then(m=>({default:m.Conquistas})));
 import {AvisosConquistas} from "../treino/conquistas/AvisosConquistas";
@@ -7,20 +7,21 @@ const Cronograma=lazy(()=>import("../treino/Cronograma").then(m=>({default:m.Cro
 const CronogramaFechado=lazy(()=>import("../treino/cronograma/SoAssinante"));
 const Backup=lazy(()=>import("../treino/Backup").then(m=>({default:m.Backup})));
 import {SaldoCota} from "../componentes/Cota";
-import {lazy,useEffect,useMemo,useState} from "react";
+import {lazy,useCallback,useEffect,useMemo,useRef,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {carregarBanco} from "../treino/Percentuais";
-import {acervo,acervoTep,soTep,indicadores} from "../treino/acervo";
+import {acervo,comTexto,guardarParaSemRede,indicadores} from "../treino/acervo";
+import {emSessao} from "../componentes/espera";
 import {LIMITES} from "../treino/cota";
 import {usarAcesso} from "../treino/niveis";
 import {Exemplo} from "../componentes/Exemplo";
 import {PortaoConta} from "../componentes/ConviteConta";
 import {dadosDeExemplo,gavetaDeExemplo,questoesDeExemplo} from "../treino/modelo/exemplo";
 import {aoMudarEdicoes} from "../treino/edicoes";
-import {acrescentar,versaoConta,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRevisao,vigiarConta,gravar,lerDados,progresso,rodadas,type Rodada} from "../treino/historico";
+import {acrescentar,versaoConta,chaveDados,chaveSessoes,chaveSessao,abrirRodada,montarRevisao,vigiarConta,gravar,lerDados,progresso,registros,rodadas,type Rodada} from "../treino/historico";
 import {usarDiaAtual} from "../util/usarDiaAtual";
 import {escolherQuestaoDoDia} from "../estado/questaoDoDia";
-import type {Dados,Modo,Questao} from "../treino/tipos";
+import {faltaTexto,type Dados,type Modo,type Questao} from "../treino/tipos";
 import {compartilharModulo,moduloTreino} from "../treino/moduloTreino";
 const modulos={
   filtros:compartilharModulo(()=>import("../treino/Filtros").then(m=>({default:m.Filtros}))),
@@ -101,16 +102,28 @@ export function Treinar({rota}:{rota:string[]}) {
   const [portao,abrirPortao]=useState(false);
   const [pagina,id,numero] = rota;
   const sessoes = useMemo(()=>rodadas(),[chaveSessoes]);
-  const leve=pagina==="questao"&&id?soTep([id]):
-    pagina==="sessao"?soTep(sessoes.find(r=>r.chave===id)?.ids??[]):false;
-  const carregar=pagina==="temas"||pagina==="desempenho"?indicadores:leve?acervoTep:acervo;
-  const [questoes,listar] = useState<Questao[]>([]);
   const [dados,atualizar] = useState(lerDados);
+  // Favoritas e erros mostram o enunciado. A lista cresce quando o estudo de outro aparelho chega: o texto vem junto.
+  const listadas=useMemo(()=>{
+    const ids=pagina==="favoritas"?dados.favoritas:
+      pagina==="erros"?Object.entries(registros(dados)).filter(([,r])=>r.erros||r.c===false).map(([i])=>i):[];
+    return [...new Set(ids.map(i=>i.slice(0,i.lastIndexOf(":"))))].sort().join(" ");
+  },[pagina,dados]);
+  // As telas usam o índice leve. O texto só desce das provas que esta página mostra por extenso.
+  const textos=useMemo(()=>{
+    if(pagina==="questao"&&id) return [id];
+    if(pagina==="sessao") return sessoes.find(r=>r.chave===id)?.ids??[];
+    if(emSessao(rota)) return [id+":"+(numero??"")];
+    return listadas?listadas.split(" ").map(p=>p+":"):[];
+  },[pagina,id,numero,sessoes,listadas]);
+  const inteiro=useRef(false);
+  const carregar=useCallback(()=>inteiro.current?acervo():textos.length?comTexto(textos):indicadores().catch(acervo),[textos]);
+  const [questoes,listar] = useState<Questao[]>([]);
   const [erro,falhar] = useState(false);
   const [falhaLocal,avisar] = useState(false);
   useEffect(()=>{
     let ativo=true;
-    if(carregar===indicadores){
+    if(pagina==="temas"||pagina==="desempenho"){
       void carregarBanco();
       void import("../treino/Desempenho").catch(()=>{});
     }
@@ -121,6 +134,16 @@ export function Treinar({rota}:{rota:string[]}) {
     const parar=aoMudarEdicoes(()=>{carregar().then(q=>{if(ativo) listar(q)}).catch(()=>{})});
     return ()=>{ativo=false;parar();window.removeEventListener("storage",sincronizar)};
   },[carregar]);
+  useEffect(()=>emSessao(rota)?undefined:guardarParaSemRede(),[]);
+  // A busca por palavras é a única que precisa do texto de todas as provas: ele desce quando alguém vai buscar.
+  const [busca,aoBuscar]=useState<"parada"|"baixando"|"pronta"|"falhou">("parada");
+  const pedirTextos=useCallback(()=>aoBuscar(antes=>antes==="pronta"?antes:"baixando"),[]);
+  useEffect(()=>{
+    if(busca!=="baixando")return;
+    let ativo=true;
+    acervo().then(q=>{if(ativo){inteiro.current=true;listar(q);aoBuscar("pronta")}},()=>{if(ativo)aoBuscar("falhou")});
+    return ()=>{ativo=false};
+  },[busca]);
   // Baixar só a interface escolhida enquanto o acervo chega.
   useEffect(()=>{
     const alvo=moduloTreino(pagina,id);
@@ -129,7 +152,15 @@ export function Treinar({rota}:{rota:string[]}) {
   const mapa = useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
   const vigente=vigiarConta();
   const hoje = usarDiaAtual();
-  const diaria = useMemo(()=>escolherQuestaoDoDia(questoes,hoje),[questoes,hoje]);
+  const doDia = useMemo(()=>pagina==="treinar"&&!id?escolherQuestaoDoDia(questoes,hoje):undefined,[questoes,hoje,pagina,id]);
+  const [completa,completar]=useState<Questao>();
+  useEffect(()=>{
+    if(!doDia||doDia.enunciado)return;
+    let ativo=true;
+    comTexto([doDia.id]).then(lista=>{if(ativo)completar(lista.find(q=>q.id===doDia.id))}).catch(()=>{});
+    return ()=>{ativo=false};
+  },[doDia]);
+  const diaria=doDia&&completa?.id===doDia.id?completa:doDia;
   const atual = useMemo(():Rodada|undefined=>{
     if(pagina==="sessao") return sessoes.find(r=>r.chave===id);
     if(pagina==="questao" && mapa.has(id)) return {chave:"questao-"+id,ids:[id],modo:"treino",inicio:0,titulo:mapa.get(id)!.prova.nome};
@@ -152,9 +183,7 @@ export function Treinar({rota}:{rota:string[]}) {
       <p>Pode ter sido a conexão. Suas respostas continuam guardadas neste navegador: é só tentar de novo em instantes.</p>
       <div><button className="mesa-botao" onClick={()=>location.reload()}><RefreshCcw size={16} aria-hidden="true"/> Tentar de novo</button></div>
     </section> : <section><h1>Não foi possível abrir as provas</h1><button className="botao" onClick={()=>location.reload()}>Tentar novamente</button></section>;
-  if(!questoes.length) return montagem ? <div className="mesa-espera">
-      <div className="mesa-espera__palco"><EsperaTurma compacta>Carregando os filtros…</EsperaTurma></div><span/><span/><span/><span/>
-    </div> : <EsperaTurma>Abrindo cadernos…</EsperaTurma>;
+  if(!questoes.length) return <EsperaDaRota rota={rota}/>;
   // Com o limite ligado, criar a conta não abre o cronograma: a página modelo prometeria o que não vem.
   if(visitante && Object.hasOwn(MODELOS,pagina) && !(LIMITES&&pagina==="cronograma")) return <PaginaModelo pagina={pagina as keyof typeof MODELOS} questoes={questoes}/>;
   function salvar(acao:(d:Dados)=>Dados){
@@ -179,6 +208,7 @@ export function Treinar({rota}:{rota:string[]}) {
   }
   const aviso=<>{portao && <PortaoConta motivo="guardar" fechar={()=>abrirPortao(false)}/>}{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}{!visitante && <AvisosConquistas dados={dados} questoes={questoes}/>}</>;
   if(atual && selecao.length && selecao.length===atual.ids.length) {
+    if(selecao.some(faltaTexto)) return <EsperaDaRota rota={rota}/>;
     const tela=<>{aviso}
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
       registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
@@ -191,7 +221,7 @@ export function Treinar({rota}:{rota:string[]}) {
   if(pagina==="provas"||(pagina==="treinar"&&id==="provas")) return <>{aviso}<Abas atual="provas"/><Provas key={versaoConta} {...{questoes,dados,iniciar}}/></>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
-  if(pagina==="cronograma"&&cronograma!=="livre") return cronograma==="fechado"?<CronogramaFechado/>:<EsperaTurma>Conferindo sua conta…</EsperaTurma>;
+  if(pagina==="cronograma"&&cronograma!=="livre") return cronograma==="fechado"?<CronogramaFechado/>:<EsperaDaRota rota={rota}/>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;
   const recentes=[...sessoes];
@@ -209,7 +239,7 @@ export function Treinar({rota}:{rota:string[]}) {
        <div><a className="mesa-botao" href="#/treinar">Montar uma sessão <ArrowRight size={16} aria-hidden="true"/></a><a className="mesa-link" href="#/treinar/historico">Ver as sessões guardadas</a></div>
      </div> :
      id==="historico" ? <Historico recentes={recentes}/> :
-     <Filtros questoes={questoes} dados={dados} iniciar={iniciar} recentes={recentes} diaria={diaria} destino={destino}/>}
+     <Filtros questoes={questoes} dados={dados} iniciar={iniciar} recentes={recentes} diaria={diaria} destino={destino} busca={busca} pedirTextos={pedirTextos}/>}
      <p className="mesa-nota">Provas históricas para estudo. As recomendações podem ter mudado.</p>
   </>;
 }

@@ -1,3 +1,4 @@
+import {Esqueleto} from "../../componentes/EsperaTurma";
 import {useEffect,useState} from "react"
 import {usarSituacao} from "../situacaoConta"
 import {chamar,link,type DestaqueInicioSN} from "./api"
@@ -26,6 +27,6 @@ export function ConferirAvulsa({id,children}:{id:string;children:React.ReactNode
     chamar<string|null>("questao_em_prova",{p_id:id}).then(r=>{if(ativa)definir(r)}).catch(()=>{if(ativa)definir(null)}).finally(()=>clearTimeout(timer))
     return ()=>{ativa=false;clearTimeout(timer)}
   },[id,conta])
-  if(edicao===undefined)return <p role="status">Conferindo a questão…</p>
+  if(edicao===undefined)return <Esqueleto pagina forma="sessao">Conferindo a questão…</Esqueleto>
   return edicao?<section><h1>Esta questão está em uma prova em andamento.</h1><p>A correção fica disponível depois da entrega.</p><a className="botao" href={link(edicao)}>Voltar ao Simulado Nacional</a></section>:children
 }

@@ -1,3 +1,4 @@
+import {EsperaDaRota} from "../componentes/EsperaTurma";
 import { useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { usarAcesso } from '../treino/niveis'
@@ -29,7 +30,7 @@ export function PaginaAtlas() {
   }, [])
   const completo = usarAcesso('atlasCompleto')
   const conta = usarAcesso('painel')
-  if (completo === 'conferindo' || conta === 'conferindo') return <p role="status">Conferindo acesso ao atlas…</p>
+  if (completo === 'conferindo' || conta === 'conferindo') return <EsperaDaRota rota={['atlas']} />
   const nivel = completo === 'livre' ? 'assinante' : conta === 'livre' ? 'conta' : 'visitante'
   // Trocar de conta descarta a cena anterior, inclusive as camadas já baixadas.
   return createPortal(<Atlas nivel={nivel} key={nivel} segmentos={segmentos} consulta={consulta} aoFechar={fechar} />, document.body)

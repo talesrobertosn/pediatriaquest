@@ -1,6 +1,7 @@
+import {EsperaTurma,Esqueleto} from "../../componentes/EsperaTurma";
 import {Barras,Comparacao,ResumoReal,usarProvaReal} from "../Percentuais"
 import {useEffect,useState} from "react"
-import {acervo} from "../acervo"
+import {comTexto} from "../acervo"
 import {abrirRodada,acrescentar,chaveDados,gravar,lerDados,vigiarConta} from "../historico"
 import {usarComentario} from "../comentarios"
 import {Comentario} from "../sessao/Comentario"
@@ -48,12 +49,12 @@ export function Resultado({edicao}:{edicao:string}){
       if(!ativo||!vigente())return
       definir({r,lista})
       registrar(r,lista)
+      return comTexto(lista.map(g=>g.id_questao)).then(b=>{if(ativo)listar(new Map(b.map(q=>[q.id,q])))})
     }).catch(()=>{if(ativo)avisar(true)})
-    acervo().then(b=>{if(ativo)listar(new Map(b.map(q=>[q.id,q])))}).catch(()=>{if(ativo)avisar(true)})
     return ()=>{ativo=false}
   },[edicao])
   const aviso= falha&&<p role="alert">Parte do resultado não carregou. <button onClick={()=>location.reload()}>Tentar de novo</button></p>
-  if(!res)return aviso||<p role="status">Conferindo sua nota…</p>
+  if(!res)return aviso||<EsperaTurma frase="A correção abre questão por questão, com o comentário.">Conferindo a sua nota</EsperaTurma>
   const {r,lista}=res
   const resumo=resumirCorrecao(lista,id=>mapa?.get(id)?.tema)
   const areas=prontidaoPorArea(r.por_area)
@@ -78,7 +79,7 @@ export function Resultado({edicao}:{edicao:string}){
         return <div key={g.ordem}>
           <button className="sn-alternativa" aria-expanded={aberta===g.ordem} onClick={()=>abrir(aberta===g.ordem?0:g.ordem)}>
             <b>{g.ordem}</b> {q?.tema} · {certa?"Acertou "+g.marcada:(g.marcada?"Marcou "+g.marcada:"Em branco")+" · Certa "+g.gabarito}</button>
-          {aberta===g.ordem&&(q?<Correcao q={q} g={g}/>:<p>{mapa?"Questão indisponível.":"Abrindo questão…"}</p>)}
+          {aberta===g.ordem&&(q?<Correcao q={q} g={g}/>:mapa?<p>Questão indisponível.</p>:<Esqueleto forma="sessao">Abrindo a questão…</Esqueleto>)}
         </div>
       })}
     </section>

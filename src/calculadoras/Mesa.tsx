@@ -1,3 +1,4 @@
+import {Esqueleto} from "../componentes/EsperaTurma";
 import { useState, useEffect } from "react";
 import { BarraPaciente } from "./Base";
 import { idade, ler, vazio } from "./modelo";
@@ -73,7 +74,7 @@ export default function Mesa({ id }: { id: "doses" | "eletrolitos" }) {
         {erro ? (
           <button onClick={() => reiniciar(ciclo + 1)}>Conteúdo indisponível. Tentar novamente</button>
         ) : !dados ? (
-          <p role="status">Carregando…</p>
+          <Esqueleto forma="lista">Abrindo a calculadora…</Esqueleto>
         ) : Array.isArray(dados) ? (
           <Doses key={versao} {...{ meses, peso }} lista={dados} />
         ) : (

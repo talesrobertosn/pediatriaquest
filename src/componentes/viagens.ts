@@ -1,6 +1,7 @@
 import { faixaInicio } from "./cenarioInicio";
 
-const ciclo = ["observatorio", "rio", "quarto", "aquario"] as const;
+/** A abertura em vite.config.ts lê esta mesma lista para adiantar a pintura certa. */
+export const ciclo = ["observatorio", "rio", "quarto", "aquario"] as const;
 export type LugarInicio = typeof ciclo[number];
 
 export function viagem(agora: number, busca = "") {

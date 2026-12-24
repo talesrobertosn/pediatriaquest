@@ -1,3 +1,4 @@
+import {Esqueleto} from "../componentes/EsperaTurma";
 import {useEffect,useState,type FormEvent} from "react";
 import type {SupabaseClient,User} from "@supabase/supabase-js";
 import {iniciar} from "./PainelConta";
@@ -24,7 +25,7 @@ export default function MinhaConta({parte}:Parte){
   },[cliente]);
   return <section className="institucional cad-pilha">
     {fim?<p role="status">{fim}</p>:!cliente?<p>Acesso à conta indisponível neste ambiente.</p>:
-      usuario===undefined?<p role="status">Verificando acesso…</p>:usuario?
+      usuario===undefined?<Esqueleto>Verificando o acesso…</Esqueleto>:usuario?
         <Ajustes parte={parte} key={usuario.id} usuario={usuario} cliente={cliente} concluir={concluir}/>:
         <section><p>Entre para alterar seu nome e sua senha, baixar seus dados ou excluir sua conta.</p>
           <a className="botao principal" href="#/conta" onClick={()=>guardarVoltar({rota:"/minha-pagina/"+parte})}>Entrar</a></section>}

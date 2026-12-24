@@ -2,7 +2,7 @@ import {lerConsulta} from "../rota";
 import {programasDe,programas,ehPrograma,documentoPrograma,paginaPrograma,urlR4,listaProgramas} from "../treino/programasR4";
 import {useEffect,useMemo,useState,useRef} from "react";
 import {registros,ler,gravar,chaveSessao,versaoConta} from "../treino/historico";
-import type {PainelProps,Prova,Questao} from "../treino/tipos";
+import {semEnunciado,type PainelProps,type Prova,type Questao} from "../treino/tipos";
 import {categoria,categorias,especialidades,listaCategorias} from "../treino/categorias";
 import {usePalco} from "../arte/animada/relogio";
 import {useTurma} from "../componentes/Turma";
@@ -49,7 +49,7 @@ export function catalogar(questoes:Questao[],dados:PainelProps["dados"]){
       lista.some(q=>q.gabarito)?p.preliminar?"Gabarito preliminar da banca":"Com gabarito":"Sem gabarito oficial",
       lista.some(q=>!q.gabarito&&q.provavel)&&"Resposta provável",
       comentarios===lista.length?"Comentada":comentarios?"Parcialmente comentada":"Sem comentários",
-      p.tipo==="externa"&&lista.some(q=>!q.enunciado?.trim())&&"Tenha a prova em mãos"
+      p.tipo==="externa"&&lista.some(semEnunciado)&&"Tenha a prova em mãos"
     ].filter(Boolean);
     const ids=lista.map(q=>q.id);
     return {p,banca:banca(p),grupo:grupoDe(p),areas:categoria(p)==="r4"?programasDe(p.id).map(id=>programas[id]):p.tipo==="externa"?especialidades(p):[],estados,ids,erros:ids.filter(id=>historico[id]?.c===false)};

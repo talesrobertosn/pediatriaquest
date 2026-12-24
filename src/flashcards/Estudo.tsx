@@ -1,3 +1,4 @@
+import {Esqueleto} from "../componentes/EsperaTurma";
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowLeft,EyeOff,Flag,Undo2} from "lucide-react";
 import {SaldoCota,usarCota} from "../componentes/Cota";
@@ -146,7 +147,7 @@ export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar
       {cartao ? <>
         <Frente cartao={cartao} virado={virado} />
         {virado && <><hr /><Verso key={cartao.id} cartao={cartao} subtema={dono!.subtema} /></>}
-      </> : baralho.valor === undefined ? <p role="status">Abrindo o cartão…</p>
+      </> : baralho.valor === undefined ? <Esqueleto parado>Abrindo o cartão…</Esqueleto>
         : <p role="alert">Não foi possível abrir este cartão. {baralho.valor === null
           ? <button type="button" className="fl-link" onClick={baralho.tentar}>Tentar de novo</button>
           : <button type="button" className="fl-link" onClick={() => location.reload()}>Recarregar a página</button>}</p>}

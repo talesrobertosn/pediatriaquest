@@ -1,3 +1,4 @@
+import {EsperaDaRota} from "../componentes/EsperaTurma";
 import { Interativas } from "../calculadoras/Interativas";
 import {lembrar,Nuvem} from "../componentes/Nuvem";
 import { lazy, useEffect } from "react";
@@ -30,7 +31,7 @@ export const Calculadora = ({ id }: { id: string }) => {
   useEffect(() => {
     if (f) lembrar(f.id);
   }, [f]);
-  if(acesso==="conferindo") return <p role="status">Conferindo acesso…</p>;
+  if(acesso==="conferindo") return <EsperaDaRota rota={["calculadoras",id]}/>;
   if (Mesa && (id==="doses"||id==="eletrolitos")) {
     const tela=<Mesa key={id} id={id}/>;
     return fechada ? <>{convite}<SoParaVer motivo={motivo}>{tela}</SoParaVer></> : aceito ? tela : <div className="pagina calc-detalhe"><div className="calc-voltar"><a href="#/calculadoras">← Calculadoras</a></div><AntesDeUsar aceitar={aceitar}/></div>;

@@ -1,3 +1,4 @@
+import {Esqueleto} from "../componentes/EsperaTurma";
 import {BotaoCartao} from "./Editor";
 import {useMemo,useState} from "react";
 import {ArrowLeft,Eye,EyeOff,Flag,Search} from "lucide-react";
@@ -63,7 +64,7 @@ export function Navegador({ baralhos, meus=false }: { meus?:boolean; baralhos: I
       </select>
     </div>
     {erro && <p className="fl-erro" role="alert">Não foi possível guardar neste navegador.</p>}
-    {valor === undefined ? <p role="status">Abrindo os cartões…</p>
+    {valor === undefined ? <Esqueleto forma="lista">Abrindo os cartões…</Esqueleto>
       : valor === null ? <p role="alert">Não foi possível abrir os cartões. <button type="button" className="fl-link" onClick={tentar}>Tentar de novo</button></p>
       : <>
         {(meus||onde)&&<p className="fl-total" role="status">{lista.length === 1 ? "1 cartão" : lista.length.toLocaleString("pt-BR") + " cartões"}</p>}
@@ -106,7 +107,7 @@ export function CartaoDaBusca({baralhos,id}:{baralhos:ItemIndice[];id:string}){
   return <section className="fl">
     <header className="fl-barra"><a className="fl-link" href="#/flashcards/cartoes">Todos os cartões</a><h1>{dono?.subtema??"Cartão"}</h1></header>
     {erro&&<p role="alert">Não foi possível guardar neste navegador.</p>}
-    {valor===undefined?<p role="status">Abrindo o cartão…</p>
+    {valor===undefined?<Esqueleto parado>Abrindo o cartão…</Esqueleto>
       :dono&&cartao?<ul className="fl-lista"><Linha inicial cartao={cartao} dono={dono} ficha={progresso.cartoes[id]} falhar={falhar}/></ul>
       :dono&&valor===null?<p role="alert">Não foi possível abrir o cartão. <button className="fl-link" onClick={tentar}>Tentar de novo</button></p>
       :<p>Cartão não encontrado.</p>}

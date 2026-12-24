@@ -46,16 +46,7 @@
 .mesa-botao:active { transform: translateY(2px); box-shadow: none; }
 .mesa-link { font-size: 15px; font-weight: 650; }
 
-/* Espera: a silhueta da página, sem salto quando os filtros chegam. */
-.mesa-espera { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22.5rem); gap: 22px; }
-.mesa-espera > span { min-height: 120px; border-radius: 20px; background: linear-gradient(100deg, var(--ped-cartao-2) 40%, var(--ped-cartao) 50%, var(--ped-cartao-2) 60%) 0 0 / 300% 100%; animation: mesa-brilho 1.4s linear infinite; }
-.mesa-espera__palco { grid-column: 1 / -1; min-height: 330px; display:grid; align-items:center; }
-.mesa-espera > span:nth-child(2) { min-height: 420px; }
-.mesa-espera > span:nth-child(3) { min-height: 420px; }
-.mesa-espera > span:nth-child(n+4) { display: none; }
-@keyframes mesa-brilho { to { background-position: -300% 0; } }
 
-@media (max-width: 64rem) { .mesa-espera { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 40rem) {
   .mesa-ped { margin-bottom: 12px; justify-content: center; }
   .mesa-ped__abas { width: 100%; flex-wrap: wrap; }
@@ -63,10 +54,8 @@
   .mesa-segmentos { justify-self: stretch; }
   .mesa-segmentos:has(button:nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .mesa-segmentos button { padding: 0 6px; font-size: 14px; }
-  .mesa-espera__palco { min-height: 380px; }
 }
-@media (prefers-reduced-motion: reduce) { .mesa-espera > span { animation: none; } .mesa-caderno { transition: none; } .mesa-caderno:hover { transform: none; } }
-[data-pausa="true"] .mesa-espera > span { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mesa-caderno { transition: none; } .mesa-caderno:hover { transform: none; } }
 
 .provas-grupos {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .provas-grupos button {min-height:44px;padding:0 16px;border:1px solid var(--ped-traco);border-radius:999px;background:var(--ped-cartao);color:var(--ped-texto);font:inherit;font-weight:700;cursor:pointer}
