@@ -1,0 +1,28 @@
+.observatorio{position:absolute;inset:0;container-type:size;overflow:hidden;pointer-events:none}
+.obs-pintura{position:absolute;width:max(100%,300cqh);height:100%;left:69%;transform:translateX(-69%)}
+.obs-pintura img{display:block;width:100%;height:100%}
+.obs-pintura span{position:absolute;opacity:0}
+.obs-ponto{width:clamp(2px,.19cqw,4px);aspect-ratio:1;border-radius:50%;background:#fff8dc;box-shadow:0 0 5px #ffdb8e}
+.obs-luz{inset:54% 37% 0 33%;background:radial-gradient(ellipse,#ffdd87aa,transparent 68%);transform:skewX(-36deg)}
+[data-luar=true] .obs-luz{inset:63% 6% 1% 42%;transform:none}
+.obs-lampada{width:5%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(#fff4abda,#ffae4444 32%,transparent 68%)}
+.obs-meteoro{height:2px;top:14%;left:67%;width:4%;rotate:-24deg;background:linear-gradient(90deg,#fffcea,transparent);border-radius:50%;transform-origin:left}
+@media(max-width:600px){
+ .obs-pintura{left:50%;transform:translateX(-68%);width:238cqh;height:81%;bottom:0}
+ .observatorio{background:#241929}
+ .obs-pintura img{mask-image:linear-gradient(transparent,#000 9%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .quarto-turma[data-pausa=false] .observatorio[data-ativo=true]{--rodar:running}
+ .obs-lampada{animation:obs-brilho 5s ease-in-out infinite}
+ .obs-luz{animation:obs-sol 9s ease-in-out infinite alternate}
+ .obs-meteoro{animation:obs-risco 19s linear infinite}
+ .obs-ponto{animation:obs-poeira 8s ease-in-out infinite}
+ [data-luar=true] .obs-ponto{animation-name:obs-brilho}
+ .obs-pintura span{animation-play-state:var(--rodar,paused)}
+}
+.quarto-turma[data-pausa=true] .obs-pintura span{display:none}
+@keyframes obs-sol{from{translate:-8% 0;opacity:.05}to{translate:12% 0;opacity:.66}}
+@keyframes obs-brilho{0%,100%{opacity:.09;scale:.65}45%{opacity:.87;scale:1.15}70%{opacity:.34;scale:.9}}
+@keyframes obs-poeira{0%{opacity:0}35%{opacity:.78}76%{opacity:.35}100%{opacity:0;translate:-2.8cqh -15cqh}}
+@keyframes obs-risco{0%,15%{opacity:0;transform:translateX(0) scaleX(.15)}16%{opacity:1;transform:translateX(-65%) scaleX(1)}19%,100%{opacity:0;transform:translateX(-235%) scaleX(.3)}}
