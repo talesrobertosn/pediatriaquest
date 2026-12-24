@@ -1,0 +1,732 @@
+{
+ "1": {
+  "conceito": "Antes de ler a explicação, tente uma coisa: diga em voz alta o número e o prazo que faltam em cada criança. É assim que esta lista é cobrada. As doenças são sempre as mesmas; o que muda é a quantidade e a janela de tempo.\n\n### Para que serve uma lista de alerta\n\nToda criança pequena adoece. O Nelson lembra que um pré-escolar típico pode ter de 6 a 10 infecções virais respiratórias por ano [[Nelson, 22ª ed., cap. 164, p. 1252]]. No meio delas está, de vez em quando, uma criança com **erro inato da imunidade**, nome atual das imunodeficiências primárias: doenças genéticas que alteram uma peça do sistema de defesa [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1182]].\n\nA lista não faz diagnóstico. ==Ela separa quem merece exames de quem merece só acompanhamento.== Foi publicada pela Fundação Jeffrey Modell com a Cruz Vermelha Americana e adaptada ao Brasil pelo Bragid [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]].\n\n### Os dez sinais, com o que costuma ser trocado\n\n| Sinal | Limite |\n|---|---|\n| Pneumonias | duas ou mais no último ano |\n| Otites novas | quatro ou mais no último ano |\n| Estomatites de repetição ou monilíase | por mais de 2 meses |\n| Infecção sistêmica grave (meningite, osteoartrite, septicemia) | um episódio basta |\n| Abscessos de repetição ou ectima | sem número |\n| Infecção intestinal de repetição ou diarreia crônica | sem número |\n| Asma grave, doença do colágeno ou autoimune | sem número |\n| Efeito adverso à BCG ou infecção por micobactéria | sem número |\n| Aparência sugestiva de síndrome | sem número |\n| História familiar de imunodeficiência | sem número |\n\nA tabela resume a lista do Tratado [[cap. 2, p. 401]]. **Monilíase** é a candidíase, o sapinho. **Ectima** é uma infecção de pele profunda, com crosta.\n\n### Os livros não usam o mesmo número para otite\n\nO protocolo da Santa Casa trabalha com 8 ou mais otites no último ano [[Emergências Santa Casa, 2ª ed., cap. 89, p. 1055]]. O Tratado usa 4. Por isso o enunciado diz qual lista vale. Repare que a criança com três otites fica abaixo dos dois limites, e a dúvida não muda a resposta.\n\n### E quando a lista é preenchida?\n\nComeça-se pelo simples: hemograma completo, imunoglobulinas (IgG, IgA, IgM e IgE), radiografia de tórax para ver o timo, complemento total e sorologia para HIV [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]. A Santa Casa também manda afastar o HIV e lembra que as causas adquiridas são mais frequentes que as genéticas [[Emergências Santa Casa, 2ª ed., cap. 89, p. 1053 e 1056]].\n\n### Mude um dado do caso\n\n- Se o menino de 3 anos tivesse tido uma meningite, um único episódio já bastaria.\n- Se o sapinho da menina durasse dez semanas, ela entraria na lista.\n- Se as duas pneumonias do menino de 6 anos tivessem ocorrido em oito meses, ele também entraria.\n\n> **Na prova:** leia primeiro o prazo. Pneumonia e otite se contam no último ano; monilíase se conta em meses.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, na questão 10, pediu qual criança deveria ser investigada e montou os distratores com números abaixo do limite. A resposta de lá foi a reação à BCG. Aqui a resposta é justamente um item com número, para que você treine a contagem e não apenas o sinal mais chamativo.",
+  "correta": "**B: Menina de 5 anos com duas pneumonias confirmadas nos últimos dez meses.** São duas pneumonias dentro de um ano, e esse é o primeiro item da lista [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]]. O crescimento normal não a exclui: a lista não exige perda de peso. Vale olhar as radiografias antigas. A Santa Casa chama a atenção para pneumonias de repetição em lobos diferentes [[Emergências Santa Casa, 2ª ed., cap. 89, p. 1055]], porque o mesmo lugar sempre doente faz pensar em causa local, e lugares variados fazem pensar em defesa.",
+  "incorretas": {
+   "A": "**Três otites em doze meses.** Falta uma. O limite do Tratado é de quatro ou mais otites novas no último ano [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]], e o da Santa Casa é ainda mais alto [[Emergências Santa Casa, 2ª ed., cap. 89, p. 1055]]. A alternativa atrai porque três otites cansam qualquer família, e o médico sente que precisa fazer alguma coisa. O que se faz é acompanhar, contar os próximos episódios e procurar outros sinais. Se surgir a quarta otite dentro do prazo, ou uma infecção grave, a conversa muda.",
+   "C": "**Candidíase oral por três semanas depois de antibiótico.** O item existe, mas pede estomatites de repetição ou monilíase por mais de 2 meses [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]]. Aqui há um episódio só, com três semanas e com uma explicação à vista, que é o antibiótico recente. O sapinho que preocupa é o que não vai embora. Candidíase oral grave é vista em lactentes com número muito baixo de linfócitos T, por doença genética ou pelo HIV [[Nelson, 22ª ed., cap. 164, p. 1255]].",
+   "D": "**Duas pneumonias separadas por quatro anos.** O total é dois, e é aí que se erra. A lista conta duas ou mais no último ano [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]], e entre os 2 e os 6 anos houve um intervalo longo sem doença. As infecções da imunodeficiência costumam ser mais graves, mais demoradas e repetidas, o que combina pouco com quatro anos de folga. Se as duas tivessem ocorrido neste ano, este menino e a menina de 5 anos estariam na mesma situação."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 164 (Orientation to the Consideration of Inborn Errors of Immunity)",
+    "pagina": "1252 e 1255"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1182 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "401 e 403"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 89 (Quando suspeitar de imunodeficiência)",
+    "pagina": "1053, 1055 e 1056"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Há uma contradição neste bebê, e ela é o diagnóstico. O sangue está cheio de neutrófilos. A ferida está infectada. E não há pus. Se o pus é feito de neutrófilos, onde eles estão?\n\n### O caminho que o neutrófilo precisa fazer\n\nO neutrófilo circula depressa dentro do vaso. Para chegar a uma infecção, ele rola na parede, gruda com firmeza e atravessa. Quem faz a parte de grudar são as **integrinas**, proteínas da superfície da célula. No tipo 1 do defeito, falta a parte CD18 das integrinas, e o neutrófilo não consegue aderir ao vaso inflamado nem atravessá-lo [[Nelson, 22ª ed., cap. 170, p. 1299]].\n\nO resultado é fácil de imaginar: ==muita célula no sangue, quase nenhuma na ferida==. É a **deficiência de adesão leucocitária**, conhecida pela sigla inglesa LAD.\n\n### O umbigo como pista\n\nO Tratado coloca a queda do coto depois de 30 dias entre os sinais de alerta de imunodeficiência do primeiro ano de vida [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]].\n\nAtenção, porém: 10% dos bebês saudáveis perdem o coto com 3 semanas ou mais. O que separa o doente do normal é a **onfalite**, a infecção do coto [[Nelson, 22ª ed., cap. 170, p. 1299]]. Um coto lento e limpo, em bebê bem, não é doença por si só.\n\n### Os quatro achados, lado a lado\n\n| Achado | O que significa |\n|---|---|\n| Queda tardia do coto com onfalite | as células não chegam ao tecido |\n| Ferida que não cicatriza | a limpeza do local não acontece |\n| Ausência de pus | faltam neutrófilos na lesão |\n| Neutrofilia mesmo fora da infecção | eles ficam presos no sangue |\n\nEntre as infecções, a contagem de neutrófilos pode ficar acima de 12.000/µL; durante elas, costuma passar de 30.000/µL [[cap. 170, p. 1300]].\n\n### Como confirmar e o que fazer\n\nO exame é a **citometria de fluxo** para CD11b/CD18 nos neutrófilos. Ela mede quanto dessas proteínas existe na superfície da célula. Na forma grave, o tratamento de escolha é o transplante de células-tronco hematopoiéticas feito cedo [[cap. 170, p. 1300]]. Até lá, vigilância rigorosa e antibiótico de amplo espectro ao primeiro sinal de infecção.\n\n### Troque uma peça\n\n- Mesmo umbigo, mas com neutrófilos quase ausentes no hemograma: pense em neutropenia congênita.\n- Abscessos com muito pus, em fígado e gânglios: o neutrófilo chega, mas não mata. É a doença granulomatosa crônica.\n\n> **Na prova:** coto que cai tarde, infecção sem pus e neutrofilia enorme. O neutrófilo existe e não sai do vaso.\n\n### Por que esta questão foi criada\n\nO TEP de 2023, na questão 45, pediu ao candidato que reconhecesse sinais de alerta de imunodeficiência na história de um lactente. O atraso na queda do coto umbilical faz parte da lista do primeiro ano e não apareceu lá. Aqui ele vem acompanhado da pergunta seguinte, a que mostra entendimento: por que isso acontece?",
+  "correta": "**D: Os neutrófilos não aderem ao vaso e por isso não saem do sangue para o tecido.** Uma única falha explica as quatro pistas. A célula é fabricada, então o hemograma está alto. Ela não atravessa a parede do vaso, então a lesão não tem pus. O tecido fica sem limpeza, então a ferida e o coto não resolvem. O Nelson descreve essa combinação de queda tardia do coto com infecção, neutrofilia acentuada e ausência de pus na deficiência de adesão leucocitária [[Nelson, 22ª ed., cap. 170, p. 1299 e 1300]].",
+  "incorretas": {
+   "A": "**Chegam à ferida, mas não produzem peróxido.** Essa é a doença granulomatosa crônica. O defeito está na etapa final, a de matar a bactéria já engolida [[Nelson, 22ª ed., cap. 170, p. 1302]]. Nela o neutrófilo sai do vaso normalmente, a inflamação é exuberante e se formam abscessos e granulomas. Este bebê mostra o contrário: lesão seca, sem células. A alternativa seria a melhor se o caso trouxesse abscesso no fígado ou gânglio supurado por germe incomum.",
+   "B": "**A medula não produz neutrófilos.** É o que ocorre na neutropenia congênita grave, como a doença de KOSTMANN [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]]. Com poucos neutrófilos, a lesão também pode ter pouco pus, e por isso a opção confunde. O hemograma resolve: aqui há 46.000 leucócitos com 82% de neutrófilos, mais de 37.000 por mm³. A fábrica trabalha até demais. O defeito está na entrega.",
+   "C": "**Falta o complexo final do complemento.** O complemento é um conjunto de proteínas do sangue, e as últimas delas, de C5 a C9, abrem poros na bactéria. Quando faltam, o risco que aumenta é o de infecção por Neisseria, como a doença meningocócica [[Nelson, 22ª ed., cap. 173, p. 1319]]. Isso não atrasa a queda do coto, não impede a formação de pus e não explica a neutrofilia mantida. A idade típica de início também é outra, na adolescência."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 170 (Disorders of Phagocyte Function)",
+    "pagina": "1299, 1300 e 1302"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "401"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1186 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 173 (Complement System)",
+    "pagina": "1319"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "O exame físico deste menino traz uma pista que passa despercebida, porque é uma ausência. Criança de quase um ano, com infecções seguidas, costuma ter tonsilas visíveis e gânglios no pescoço. Ele não tem nem uma coisa nem outra.\n\n### Do que são feitas as tonsilas\n\nTonsila, adenoide e gânglio dependem dos linfócitos B maduros para se desenvolver. O **linfócito B** é a célula que amadurece e fabrica anticorpos. Se ele não existe, o tecido não cresce. O Tratado aponta esse achado no exame físico e lembra que a radiografia de cavum também não mostra a adenoide [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1185]].\n\n==Infecção bacteriana de repetição sem tonsilas nem gânglios: procure o linfócito B.==\n\n### A doença de BRUTON\n\nO nome completo é **agamaglobulinemia ligada ao X**. Um gene do cromossomo X, o BTK, é necessário para que o precursor amadureça na medula e se torne linfócito B. Sem ele, o amadurecimento para, e menos de 1% dos linfócitos do sangue são B [[Nelson, 22ª ed., cap. 166, p. 1277]]. Os linfócitos T ficam normais em número e função [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1185]].\n\nComo o gene está no X, a mulher portadora transmite e o menino adoece. O tio materno morto por infecção é a assinatura dessa herança.\n\n### Por que ele foi saudável até os 7 meses\n\nA mãe passa IgG ao filho pela placenta. Esses anticorpos emprestados protegem durante os primeiros 6 a 9 meses, e depois acabam [[Nelson, 22ª ed., cap. 166, p. 1277]]. A partir daí aparecem as bactérias com cápsula, como pneumococo e Haemophilus influenzae, que precisam ser marcadas pelo anticorpo para serem engolidas.\n\nEsse intervalo saudável ajuda a separar da imunodeficiência combinada grave, em que faltam linfócitos T e a doença costuma aparecer mais cedo e por qualquer tipo de germe.\n\n### O exame que decide\n\n| Doença | Linfócitos B | Imunoglobulinas |\n|---|---|---|\n| Agamaglobulinemia ligada ao X | ausentes ou quase | todas muito baixas |\n| Hiper-IgM | normais | IgM normal ou alta, IgG e IgA baixas |\n| Hipogamaglobulinemia transitória | normais | IgG baixa |\n| Deficiência seletiva de IgA | normais | só a IgA baixa |\n\nO quadro reúne o Tratado e o Nelson [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1183, 1185 e 1186]] [[Nelson, 22ª ed., cap. 166, p. 1282]]. Dosar anticorpos mostra que falta produto; contar linfócitos B por citometria mostra que falta a fábrica. Abaixo de 6 meses, a IgG pode parecer normal por ser da mãe, e a contagem de células é essencial [[cap. 166, p. 1277]].\n\n### Tratamento em uma linha\n\nReposição regular de imunoglobulina G, em geral de 400 a 600 mg/kg por mês [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1193]]. O Nelson a descreve como base do tratamento por toda a vida [[Nelson, 22ª ed., cap. 176, p. 1345]]. As vacinas de germes vivos ficam contraindicadas nesse defeito grave [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1196 e 1197]].\n\n> **Na prova:** menino, bactérias com cápsula depois dos 6 meses, sem tonsilas. Peça imunoglobulinas e contagem de linfócitos B.\n\n### Por que esta questão foi criada\n\nEm 2019, na questão 1, o TEP mostrou um lactente com otites supuradas desde os 6 meses e quis saber se o defeito era celular ou humoral. Este caso parte dessa resposta e vai um passo adiante: dentro do grupo humoral, qual resultado identifica a doença?",
+  "correta": "**A: Linfócitos B quase ausentes, linfócitos T normais e todas as imunoglobulinas muito baixas.** É a definição laboratorial da agamaglobulinemia: imunoglobulinas baixas, células B com CD19 abaixo de 2% e células T preservadas em número e função [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1185]]. O CD19 é a etiqueta usada para reconhecer o linfócito B no aparelho. O caso já apontava para lá, com sexo masculino, tio materno morto, início após os 6 meses, germe com cápsula e ausência de tecido linfoide.",
+  "incorretas": {
+   "B": "**Linfócitos T quase ausentes, com linfócitos B normais.** Descreve uma forma de imunodeficiência combinada grave, justamente a ligada ao X, e por isso o tio materno também caberia. O que não combina é a história. Sem linfócito T, esperam-se infecções por fungos, vírus e germes oportunistas, com diarreia e falha de crescimento já nos primeiros meses [[Nelson, 22ª ed., cap. 165, p. 1263 e 1264]]. Este menino passou 7 meses bem e só teve bactérias com cápsula.",
+   "C": "**IgM alta, com IgG e IgA muito baixas.** É o perfil da síndrome de hiper-IgM, em que a célula B existe e não consegue trocar o tipo de anticorpo que fabrica [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1183]]. Também dá infecção bacteriana em menino pequeno, e é a distratora mais séria. Dois pontos afastam: na forma ligada ao X há grande suscetibilidade à pneumonia por Pneumocystis [[Nelson, 22ª ed., cap. 166, p. 1284]], que não apareceu aqui, e a escassez de tonsilas e gânglios aponta para falta de linfócitos B.",
+   "D": "**Só a IgA ausente.** A deficiência seletiva de IgA é o erro inato mais comum, e a maioria das pessoas nem tem sintomas [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]]. Quando há infecção, ela é mais frequente nas vias respiratórias superiores. Não explica bem uma meningite por pneumococo com IgG normal, nem a falta de tonsilas. E aos 11 meses esse diagnóstico nem poderia ser fechado: exige mais de 4 anos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1183, 1185 e 1186 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 166 (B-Cell and Antibody Deficiencies)",
+    "pagina": "1277, 1282 e 1284"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1193, 1196 e 1197 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 176 (Approaches to Treatment of Primary Immune Deficiency Diseases)",
+    "pagina": "1345"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1263 e 1264"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "IgG baixa assusta. A pergunta útil, porém, não é \"quanto anticorpo ela tem?\", e sim \"ela sabe fabricar anticorpo?\". A vacina do tétano já respondeu.\n\n### O vale fisiológico\n\nTodo bebê nasce com IgG da mãe. Entre 3 e 6 meses, esse estoque cai, e a produção própria ainda está começando. Em algumas crianças a fábrica demora mais para engrenar, e o vale se prolonga. É a **hipogamaglobulinemia transitória da infância** [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1185]].\n\nO Tratado a define por IgG inferior a dois desvios-padrão abaixo da média para a idade, com ou sem queda das outras classes [[cap. 1, p. 1186]]. Repare que a definição sozinha não distingue atraso de doença. O que distingue é o resto do exame.\n\n### As três perguntas que separam atraso de defeito\n\n1. **Os linfócitos B existem?** Na forma transitória, sim, em número normal. Na agamaglobulinemia, não.\n2. **Ela responde às vacinas?** ==Na forma transitória, a resposta costuma estar preservada==; nas outras deficiências de anticorpo, é baixa ou ausente [[Nelson, 22ª ed., cap. 166, p. 1285]].\n3. **Quão baixo está?** IgG perto de 200 mg/dL ainda cabe na forma transitória. Abaixo de 100 mg/dL, ou com IgA e IgM também muito baixas, procure outro diagnóstico [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]].\n\nEsta menina passa nas duas primeiras, e IgA e IgM normais respondem boa parte da terceira.\n\n### O que esperar\n\nA maioria recupera os níveis até os 2 anos. Em algumas, a IgG baixa dura até os 5, e raramente mais [[cap. 1, p. 1186]]. Por isso a certeza só vem depois, quando os exames normalizam. Enquanto isso, trata-se como hipótese em observação.\n\nAcompanhar não é esquecer. Repetem-se as imunoglobulinas, conta-se cada infecção e deixa-se a família avisada do que muda o plano.\n\n### Quando a reposição entra\n\nA imunoglobulina pode ser considerada nas formas leves quando há **pneumonias recorrentes**, com risco de bronquiectasia, ou sinusites bacterianas que não respondem bem ao antibiótico. Mesmo aí, a dosagem é repetida periodicamente para decidir se já é hora de parar [[cap. 2, p. 1193]]. ==Trata-se a criança que adoece, não o número do exame.==\n\n### Troque um dado\n\n- Se os anticorpos vacinais estivessem ausentes, a hipótese de simples atraso perderia força.\n- Se não houvesse linfócitos B, o diagnóstico seria agamaglobulinemia, com reposição permanente.\n- Se ela tivesse tido três pneumonias, reposição temporária e reavaliação seriam defensáveis.\n\n> **Na prova:** IgG baixa, linfócitos B normais e boa resposta à vacina em lactente que cresce bem. Observe e repita.\n\n### Por que esta questão foi criada\n\nNa prova de 2019, questão 1, uma alternativa dizia que não era preciso encaminhar o lactente, porque IgG baixa é comum até os 2 anos. Lá a frase era uma armadilha, já que havia otites supuradas de repetição. Aqui o quadro é outro, os exames estão na mesa, e você decide quando a imaturidade é mesmo a explicação.",
+  "correta": "**C: Acompanhar as infecções e repetir as dosagens, sem reposição por enquanto.** A menina tem as duas marcas do atraso de maturação: linfócitos B normais e anticorpo vacinal em nível protetor [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]]. Teve infecções leves, tratadas em casa, e cresce bem. Nada disso pede reposição. O Nelson descreve a condição como algo que se resolve sem intervenção, mas que gera confusão no diagnóstico [[Nelson, 22ª ed., cap. 166, p. 1285]]. O acompanhamento serve para confirmar a recuperação ou perceber cedo que a hipótese estava errada.",
+  "incorretas": {
+   "A": "**Imunoglobulina mensal pela vida toda.** É o tratamento certo para outra doença, a agamaglobulinemia, em que não existem linfócitos B. Aqui a reposição exporia a criança a infusões, custo e reações sem benefício claro. Há ainda um efeito que confunde: a IgG do frasco aparece no exame, e fica difícil saber quando a própria criança começou a produzir. Se surgissem pneumonias de repetição, a reposição poderia ser usada por um tempo, com reavaliação periódica [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1193]].",
+   "B": "**Transplante antes do primeiro ano.** A pressa é verdadeira na imunodeficiência combinada grave, em que o transplante tem indicação absoluta [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197 e 1198]]. Nela faltam linfócitos T. Esta menina tem linfócitos T e B normais. Defeitos que são só de anticorpo em geral não são indicação de transplante, como mostra a mesma tabela do Tratado. Levar uma criança com atraso benigno a um transplante seria trocar um exame alterado por um risco grande.",
+   "D": "**Imunodeficiência comum variável.** Parece caber, porque a doença também cursa com IgG baixa. Faltam três coisas. A idade: o diagnóstico só deve ser feito depois dos 4 anos, para dar tempo de a imaturidade se resolver. O laboratório: além da IgG, é preciso queda de IgA ou de IgM [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1185]]. E a função: nas demais deficiências de anticorpo a resposta à vacina costuma falhar, e aqui está presente. O rótulo errado levaria a tratamento prolongado sem necessidade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1185 e 1186 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 166 (B-Cell and Antibody Deficiencies)",
+    "pagina": "1285"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1193, 1197 e 1198 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "O laboratório marcou o resultado em vermelho, e a mãe já pesquisou o nome da doença. Antes de confirmar, olhe a data de nascimento.\n\n### A IgA demora a amadurecer\n\nA IgA, que protege as mucosas do nariz, do pulmão e do intestino, leva anos para chegar ao nível do adulto. O Nelson situa esse ponto por volta dos 4 anos e conclui que o diagnóstico não pode ser feito antes [[Nelson, 22ª ed., cap. 166, p. 1285]].\n\nPor isso os critérios trazem uma idade embutida:\n\n- IgA **menor que 7 mg/dL**;\n- criança com **mais de 4 anos**;\n- IgG e IgM normais;\n- resposta normal às vacinas;\n- outras causas de IgA baixa afastadas [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]].\n\n==Sem a idade, o critério não está completo.== O Nelson usa um corte um pouco menor, 5 mg/dL, mas concorda com a idade.\n\n### O que mais baixa a IgA\n\nAlgumas causas precisam ser lembradas antes do rótulo. Remédios como a fenitoína podem reduzir a IgA [[Nelson, 22ª ed., cap. 166, p. 1285]]. A ataxia-telangiectasia, doença genética com marcha instável e vasinhos dilatados nos olhos, também cursa com IgA baixa [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]]. Pergunte por remédio de uso contínuo e veja a criança andar.\n\n### Se um dia for confirmada, é grave?\n\nQuase sempre, não. É o erro inato mais comum, e de 85% a 90% das pessoas não têm sintomas [[cap. 1, p. 1186]]. Uma parte tem infecções respiratórias, giardíase, alergia ou doença autoimune, com destaque para a doença celíaca. Pode evoluir, com os anos, para a imunodeficiência comum variável, e por isso faz sentido acompanhar.\n\n### O que fazer hoje\n\n1. Explicar que a produção ainda está amadurecendo.\n2. Lembrar que resfriados frequentes são esperados na idade. O pré-escolar típico pode ter de 6 a 10 infecções virais por ano [[Nelson, 22ª ed., cap. 164, p. 1252]].\n3. Manter o acompanhamento e as vacinas.\n4. Combinar nova dosagem depois dos 4 anos.\n5. Antecipar a investigação se surgirem infecções graves, diarreia prolongada ou parada do crescimento.\n\n### Inverta o caso\n\nCom 6 anos, a mesma IgA e todo o resto normal, o diagnóstico poderia ser feito, mesmo sem nenhum sintoma. O exame seria igual ao de hoje. ==O que muda é a idade de quem fez.==\n\n> **Na prova:** IgA muito baixa antes dos 4 anos é um dado a repetir, não um diagnóstico.\n\n### Por que esta questão foi criada\n\nEm 2019, na questão 1, a banca explorou a imaturidade normal da imunidade no lactente, falando da queda dos anticorpos. O mesmo raciocínio vale para a IgA, com outra idade de corte. Este caso cobra esse número, que costuma ser esquecido, e a forma de comunicar um resultado incerto.",
+  "correta": "**C: Ainda não se pode firmar a deficiência; a IgA será repetida após os 4 anos.** A menina preenche quase todos os critérios, menos o da idade [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]]. Como a IgA só atinge níveis de adulto por volta dos 4 anos [[Nelson, 22ª ed., cap. 166, p. 1285]], o valor de hoje pode ser apenas atraso. A resposta honesta é dizer que o exame merece ser repetido, que ela está bem e que nada precisa mudar agora. Também evita que um rótulo provisório acompanhe a criança para sempre.",
+  "incorretas": {
+   "A": "**Deficiência firmada e vacinas proibidas.** São dois erros. O primeiro é o diagnóstico antes dos 4 anos. O segundo é generalizar uma restrição. Mesmo na deficiência confirmada, a tabela do Tratado contraindica a pólio oral, a BCG e a vacina da febre amarela, e pede precaução com as demais de vírus vivos [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. O Nelson nem inclui a BCG nessa lista [[Nelson, 22ª ed., cap. 176, p. 1345]]. As inativadas seguem o calendário. Suspender tudo deixaria a criança sem proteção.",
+   "B": "**Deficiência firmada e reposição de imunoglobulina.** Além da idade, erra o tratamento. O produto comercial é quase todo IgG, e a IgG desta menina é normal. Repor o que não falta não aumenta a IgA. O Tratado afirma que a deficiência seletiva de IgA, por si só, não é indicação de reposição, com raras exceções [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1193]]. A opção seduz pela lógica de que o que está baixo se completa, que aqui não funciona.",
+   "D": "**O exame não tem valor e não precisa ser repetido.** Está certa na primeira metade: o resultado não permite concluir. Mas dispensar a repetição fecha a porta para um diagnóstico que pode ser verdadeiro. Se a IgA continuar tão baixa depois dos 4 anos, a família precisa saber, porque há associação com doença celíaca, giardíase e autoimunidade, e risco de reação a hemoderivados em parte dos pacientes [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 166 (B-Cell and Antibody Deficiencies)",
+    "pagina": "1285"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1186 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 164 (Orientation to the Consideration of Inborn Errors of Immunity)",
+    "pagina": "1252"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1193 e 1197 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 176 (Approaches to Treatment of Primary Immune Deficiency Diseases)",
+    "pagina": "1345"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "O pedido do pai é lógico: falta um anticorpo, existe um frasco de anticorpos, basta juntar os dois. O problema está no conteúdo do frasco.\n\n### O que há dentro do produto\n\nA imunoglobulina humana é preparada com o plasma de milhares de doadores. O processo separa a **IgG**. O Nelson registra que ela representa mais de 99% do conteúdo e que não há indicação de usá-la na deficiência seletiva de IgA, porque a maioria desses pacientes fabrica IgG normalmente [[Nelson, 22ª ed., cap. 166, p. 1285]].\n\nDar IgG a quem tem IgG não resolve a falta de IgA. ==Reposição serve para quem não produz IgG ou produz IgG que não funciona.==\n\n### O traço de IgA que sobra\n\nSobra um pouco de IgA no preparado, e esse pouco pode ser um problema. Quem não tem IgA pode reconhecê-la como estranha e criar anticorpos contra ela. O Nelson cita esses anticorpos em até 44% dos pacientes [[cap. 166, p. 1285]]. Ao receberem sangue ou derivados com IgA, alguns têm reação, e o Tratado alerta para risco aumentado de anafilaxia com hemoderivados [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]].\n\nIsso tem consequência prática para a vida deste menino: o diagnóstico deve constar da caderneta e do prontuário. Se precisar de transfusão, usam-se hemácias lavadas ou sangue de doador também deficiente em IgA [[Nelson, 22ª ed., cap. 166, p. 1285]].\n\n### O que se oferece, então\n\n| Problema | O que fazer |\n|---|---|\n| Sinusite bacteriana | tratar cada episódio |\n| Infecções muito frequentes | considerar antibiótico preventivo em épocas de maior risco |\n| Diarreia que não passa | procurar Giardia lamblia |\n| Doença celíaca | manter o tratamento e o seguimento |\n| Piora com os anos | dosar de novo IgG e IgM |\n\nO Tratado descreve o uso preventivo de antibiótico na prática para essas deficiências mais leves, e avisa que a evidência ainda é limitada [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1191]]. As associações com giardíase, doença celíaca e evolução para imunodeficiência comum variável estão no capítulo de diagnóstico [[cap. 1, p. 1186]].\n\n### Quando a resposta seria sim\n\nSe, em uma nova avaliação, a IgG estivesse baixa e a resposta às vacinas falhasse, a hipótese passaria a ser imunodeficiência comum variável. Aí a reposição seria a base do tratamento. ==É a capacidade de produzir IgG que funciona, e não a IgA isolada, que decide a reposição.==\n\n> **Na prova:** deficiência seletiva de IgA isolada não se trata com imunoglobulina.\n\n### Por que esta questão foi criada\n\nA questão 1 do TEP de 2019 girou em torno do reconhecimento da deficiência de anticorpos. O passo seguinte, no consultório, é saber quais delas recebem imunoglobulina. A deficiência de IgA é a mais comum do grupo e a que mais se presta a um pedido sem indicação.",
+  "correta": "**A: Não está indicada: o produto é quase só IgG, que ele já produz bem, e pode provocar reação.** A alternativa traz os dois motivos. O frasco não fornece o que falta, e carrega traços de IgA capazes de causar reação em quem tem anticorpos contra ela [[Nelson, 22ª ed., cap. 166, p. 1285]]. O Tratado chega ao mesmo ponto: a deficiência seletiva de IgA, por si, não é indicação de reposição, salvo raras exceções [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1193]]. Duas sinusites em um ano se tratam como sinusites.",
+  "incorretas": {
+   "B": "**Dose mensal até a IgA normalizar.** A meta nunca seria atingida, porque o produto não contém IgA em quantidade útil. O esquema mensal existe e é usado nas deficiências graves de anticorpo, com alvo medido em IgG [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1193]]. A opção copia um tratamento verdadeiro e troca o anticorpo. Quem lembra apenas que \"imunodeficiência humoral recebe imunoglobulina\" cai aqui.",
+   "C": "**Via subcutânea, que levaria IgA às mucosas.** A via subcutânea é real, tem menos efeitos sistêmicos e permite aplicação em casa [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1194]]. O que não existe é a ideia de que ela entregue IgA na mucosa. O produto injetado sob a pele continua sendo IgG e vai para o sangue. Mudar a via não muda o conteúdo.",
+   "D": "**Não, porque a falta de IgA nunca aumenta infecção.** A conduta está certa e o motivo está errado. A maioria não tem sintomas, de 85% a 90%, mas alguns têm mais infecções respiratórias e intestinais [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]]. Dizer \"nunca\" levaria a desprezar uma diarreia por Giardia ou sinusites repetidas. Em prova, uma justificativa falsa derruba a alternativa mesmo quando a primeira palavra está correta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 166 (B-Cell and Antibody Deficiencies)",
+    "pagina": "1285"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1186 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1191, 1193 e 1194 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "O laboratório liberou este hemograma sem nenhum aviso. Total de 9.000 leucócitos, tudo parece no lugar. O diagnóstico está em uma conta que o papel não faz por você.\n\n### Faça a conta\n\nPercentual engana. O que importa é o número absoluto:\n\n9.000 × 14% = **1.260 linfócitos por mm³**.\n\nO Tratado lista entre os sinais de alerta do primeiro ano a contagem abaixo de **2.500 por mm³** [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]]. Este lactente tem metade disso.\n\n==Em lactente com infecção grave, calcule sempre os linfócitos absolutos.==\n\n### Por que os linfócitos somem\n\nNa **imunodeficiência combinada grave**, conhecida pela sigla SCID, os linfócitos T não se formam. Como eles comandam a resposta contra vírus e fungos e ajudam o linfócito B a fazer anticorpos, a defesa inteira cai. Quase todos os pacientes têm linfócitos baixos [[Nelson, 22ª ed., cap. 165, p. 1264]].\n\nO timo é a escola do linfócito T. Sem alunos, ele fica muito pequeno [[cap. 165, p. 1262]]. É por isso que a radiografia do tórax não mostra a sombra que se espera no lactente.\n\n### As três pistas clínicas\n\n| Pista | O que sugere |\n|---|---|\n| Candidíase que volta | falta de linfócito T |\n| Diarreia prolongada com perda de peso | infecção intestinal que não se resolve |\n| Infiltrado pulmonar difuso | germe oportunista, como Pneumocystis jirovecii |\n\nDiarreia, pneumonia, otite, sepse e infecção de pele são as apresentações habituais, e a lista de germes inclui Candida, Pneumocystis e vírus respiratórios comuns [[cap. 165, p. 1263]].\n\n### O que o hemograma normal não garante\n\nAlguns bebês com a doença têm linfócitos em número normal, porque os linfócitos B ou as células NK se multiplicam e escondem a falta dos T [[cap. 165, p. 1264]]. Portanto, linfopenia obriga a investigar, mas a contagem normal não encerra o caso quando a história é forte.\n\n### A sequência hoje\n\n1. **Imunofenotipagem**: citometria que conta linfócitos T, B e células NK [[cap. 165, p. 1264]].\n2. Imunoglobulinas e investigação do HIV, que também derruba os linfócitos T.\n3. Isolamento, busca do germe e tratamento da infecção.\n4. Nenhuma vacina de germe vivo.\n5. Contato com o centro de transplante. A SCID é uma emergência: sem reconstituição da imunidade, a morte costuma ocorrer no primeiro ano [[cap. 165, p. 1264]].\n\n> **Na prova:** 14% de 9.000 são 1.260. Abaixo de 2.500 no lactente, com infecção grave, pense em SCID.\n\n### Por que esta questão foi criada\n\nO TEP de 2023 usou o mesmo lactente em duas questões, a 28 e a 45: uma pedia o diagnóstico e a outra, os sinais de alerta. O hemograma de lá trazia linfócitos em percentual baixo, com total de leucócitos sem nada que chamasse a atenção. Este caso transforma essa conta na pergunta principal.",
+  "correta": "**D: Mostra linfopenia importante, que pede imunofenotipagem de linfócitos já.** São 1.260 linfócitos por mm³, bem abaixo do limite de 2.500 usado como alerta no primeiro ano [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]]. O Nelson é direto: infecção com linfócitos persistentemente baixos é indicação de testar para SCID, e o primeiro passo é contar T, B e NK por citometria [[Nelson, 22ª ed., cap. 165, p. 1264]]. O \"já\" faz diferença, porque cada semana pode trazer nova infecção, e o transplante tem melhor resultado antes delas.",
+  "incorretas": {
+   "A": "**Normal, porque o total está na faixa.** O total soma células com funções diferentes. Aqui os neutrófilos cobriram a falta dos linfócitos. A soma dá certo e o bebê segue doente. É um erro fácil diante deste exame, porque o olho vai direto para o primeiro número. O hábito que protege é multiplicar o percentual pelo total sempre que o lactente tiver infecção grave ou repetida.",
+   "B": "**Linfopenia de virose, repetir em três meses.** Em uma criança que está bem, um valor alterado isolado pode mesmo ser repetido. Este bebê não está bem: há candidíase que volta, diarreia de três semanas, perda de peso e timo ausente. São vários sinais de alerta juntos [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]]. Três meses de espera, em uma doença que costuma matar no primeiro ano, podem ser o tempo que faltava para o transplante.",
+   "C": "**O predomínio de neutrófilos afasta defeito de linfócitos.** Uma linhagem não diz nada sobre a outra. Os neutrófilos podem aumentar na infecção, inclusive em quem não tem linfócitos T. Na SCID, eles costumam estar preservados; a exceção clássica é a disgenesia reticular, em que também faltam [[Nelson, 22ª ed., cap. 165, p. 1264]]. O percentual alto de neutrófilos é, em parte, consequência da falta dos linfócitos na conta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "401"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1262, 1263 e 1264"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Uma bolsa de hemácias nunca tem só hemácias. Alguns linfócitos vivos do doador vão junto. Em quase todo mundo isso não importa. Neste bebê, pode matar.\n\n### Quem ataca quem\n\nQuando uma pessoa recebe células estranhas, o sistema imune dela as destrói. A criança com **imunodeficiência combinada grave** (SCID) não tem linfócitos T que funcionem e não consegue rejeitar nada. Os linfócitos do doador sobrevivem, multiplicam-se e reconhecem o corpo do bebê como estranho.\n\nÉ a **doença do enxerto contra o hospedeiro**: o enxerto é a célula que entrou, e o hospedeiro é o paciente. O Nelson descreve risco de quadro grave ou fatal a partir de sangue não irradiado [[Nelson, 22ª ed., cap. 165, p. 1263]]. O Tratado repete o aviso para qualquer paciente com defeito de linfócito T [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1190]].\n\n### O que a irradiação faz\n\nA radiação danifica o material genético do linfócito, e ele deixa de se dividir. A hemácia não tem núcleo, não se divide e continua transportando oxigênio. ==Irradiar tira do linfócito a capacidade de se multiplicar, sem inutilizar a transfusão.==\n\nO Tratado da 4ª edição completa a receita: hemoderivados irradiados, lavados e deleucotizados, isto é, com os leucócitos retirados por filtro, **inclusive nos casos apenas suspeitos** [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]. Os outros cuidados somam, mas não substituem a irradiação.\n\n### Por que a suspeita basta\n\nCompare os dois erros possíveis. Se você irradia e a criança não tinha a doença, quase nada se perdeu. Se você não irradia e ela tinha, o dano pode não ter volta. Quando um lado do engano é leve e o outro pode ser fatal, decide-se pela suspeita.\n\n### O bebê pode já ter células de outra pessoa\n\nLinfócitos da mãe às vezes atravessam a placenta. No bebê com SCID eles permanecem e podem causar manchas na pele, fígado e baço aumentados e diarreia. Em geral esse quadro não é fatal, mas pode ser grave [[Nelson, 22ª ed., cap. 165, p. 1263 e 1264]]. É a mesma lógica da transfusão, com outra porta de entrada.\n\n### O que mais não pode entrar neste bebê\n\n- Vacinas de germes vivos: BCG, rotavírus, tríplice viral, varicela, febre amarela e pólio oral [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]].\n- Leite da mãe, se ela tiver sorologia positiva para citomegalovírus ou Epstein-Barr, porque o vírus pode passar pelo leite [[Nelson, 22ª ed., cap. 165, p. 1265]].\n\n### Mude o paciente\n\n- Lactente com síndrome de DIGEORGE e timo ausente: mesma regra, porque também faltam linfócitos T [[cap. 165, p. 1275]].\n- Escolar com deficiência seletiva de IgA: o cuidado passa a ser hemácia lavada.\n\n> **Na prova:** suspeita de defeito de linfócito T e transfusão na mesma frase. A palavra é \"irradiado\".\n\n### Por que esta questão foi criada\n\nEm 2023, na questão 28, a prova trouxe um lactente grave de UTI e perguntou qual era o diagnóstico mais provável. Reconhecer é o começo. Logo depois vêm decisões comuns, como pedir sangue, em que a rotina pode causar um dano que não se corrige. Esta questão trata de uma delas.",
+  "correta": "**B: Hemácias irradiadas, porque linfócitos do doador podem atacar o lactente.** A frase une a conduta certa ao motivo certo. Sem linfócitos T, o bebê não elimina as células do doador, e elas podem causar doença do enxerto contra o hospedeiro [[Nelson, 22ª ed., cap. 165, p. 1263]]. O Tratado orienta usar derivados irradiados no defeito de célula T [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1190]], e a edição anterior estende o cuidado aos casos suspeitos [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]. Não é preciso esperar o exame de amanhã.",
+  "incorretas": {
+   "A": "**Hemácias comuns com corticoide.** O corticoide antes da transfusão não impede que o linfócito do doador se instale. A justificativa também inverte o raciocínio: como a suspeita é forte e o cuidado é simples, a dúvida pede mais proteção, e não menos. O Tratado inclui expressamente os casos suspeitos [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]. A opção engana quem pensa na reação alérgica do dia a dia e esquece a que nasce das células vivas da bolsa.",
+   "C": "**Apenas lavadas, por causa da IgA.** Lavar remove o plasma, onde está a IgA. É o cuidado para quem tem deficiência seletiva de IgA e anticorpos contra ela [[Nelson, 22ª ed., cap. 166, p. 1285]]. Neste lactente o perigo está na célula viva, e não na proteína do plasma. A lavagem pode acompanhar a irradiação, como orienta o Tratado [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]; sozinha, deixa o problema principal sem solução.",
+   "D": "**Hemácias frescas da mãe.** A ideia de que parente é sempre mais seguro falha neste caso. O bebê sem linfócitos T não tem defesa contra as células de ninguém, nem contra as dela. Aliás, os linfócitos maternos que passam pela placenta já são capazes de adoecer esses lactentes [[Nelson, 22ª ed., cap. 165, p. 1264]]. Venha de quem vier, o sangue precisa ser irradiado."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1263, 1264, 1265 e 1275"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1190 e 1197 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "403"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 166 (B-Cell and Antibody Deficiencies)",
+    "pagina": "1285"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "A cicatriz está bonita, e isso tranquiliza. Pense, porém, em quem segura o bacilo da vacina em uma criança comum: os linfócitos T e as células que eles ativam. Este bebê não tem essa defesa. O que está segurando o bacilo?\n\n### Uma vacina viva em quem não se defende\n\nA **BCG** é feita com uma cepa enfraquecida do Mycobacterium bovis. Na criança saudável, o bacilo ensina a defesa e fica contido. Na **imunodeficiência combinada grave** (SCID), nada o contém. Ele pode causar uma lesão no local, a **BCGite**, ou se espalhar pelo corpo, a **BCGose** [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1191]].\n\nNos países que vacinam ao nascer, a doença disseminada pela BCG pode ser a primeira manifestação da SCID [[Nelson, 22ª ed., cap. 165, p. 1263]]. O Brasil é um deles. Daí a reação à vacina estar entre os sinais de alerta [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]].\n\n### A regra do Tratado\n\nO texto separa duas situações [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1191]]:\n\n| Situação | Conduta |\n|---|---|\n| Vacinado, com SCID e **sem sintomas** | quimioprofilaxia específica obrigatória, sem pirazinamida |\n| BCGite ou BCGose | tratamento com rifampicina, etambutol, isoniazida e claritromicina |\n\n> **No livro:** \"devem receber, obrigatoriamente, quimioprofilaxia específica (com exceção da pirazinamida), mesmo que assintomáticos\" [[cap. 2, p. 1191]]\n\n==Na SCID, a BCG já aplicada é tratada antes de dar sinais.==\n\n### Por que a pirazinamida fica de fora\n\nEla é uma das drogas usadas contra a tuberculose humana. Só que o Mycobacterium bovis costuma ser resistente a ela, e essa resistência isolada é até uma pista de laboratório para suspeitar dele [[Red Book 2024, seção 3, Tuberculose, p. 897]]. Como a vacina vem desse bacilo, a droga acrescentaria pouco além de efeito adverso.\n\n### O tempo conta\n\nO transplante tem resultado melhor antes dos 3 meses e meio e antes das infecções [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. O Nelson lembra outra razão para não deixar o bacilo avançar: a infecção disseminada pela BCG costuma complicar o transplante [[Nelson, 22ª ed., cap. 164, p. 1256]].\n\n### E se o diagnóstico viesse antes da vacina?\n\nA BCG não seria aplicada. É uma das vantagens da triagem neonatal ampliada, quando o resultado chega a tempo. Na mesma lógica, história de irmão morto cedo por infecção ou com reação grave à BCG pede avaliação antes de vacinar.\n\n> **Na prova:** SCID vacinada e sem sintomas recebe profilaxia. SCID com BCGite recebe tratamento. Pirazinamida, em nenhuma das duas.\n\n### Por que esta questão foi criada\n\nA resposta da questão 10 do TEP de 2016 foi a criança com abscesso no local da BCG. A vacina denunciava a imunodeficiência. Aqui o caminho é o inverso: a imunodeficiência já é conhecida, a vacina já foi dada e ainda não houve reação. A pergunta é se dá para esperar por ela.",
+  "correta": "**A: Iniciar já a quimioprofilaxia contra o bacilo da vacina, sem pirazinamida.** É o que o Tratado determina para o paciente com SCID já vacinado, mesmo sem sintomas [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1191]]. A ausência de lesão hoje não mostra controle, porque quem faria o controle seria a defesa que ele não tem. A escolha das drogas e a duração cabem ao centro especializado, que também coordena o transplante. O que não pode é esperar a lesão surgir.",
+  "incorretas": {
+   "B": "**Observar a cicatriz.** É a conduta certa para a criança saudável, e por isso é a mais tentadora. O pediatra aprende a não interferir na evolução habitual da BCG. Na SCID a regra se inverte. Quando a úlcera ou o gânglio aparecem, o bacilo já está se multiplicando sem freio, e o Tratado passa a falar em tratamento com quatro drogas, e não mais em profilaxia [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1191]].",
+   "C": "**Decidir pela prova tuberculínica.** O teste injeta uma proteína do bacilo na pele e depende dos linfócitos T para formar o endurecimento. O próprio Tratado lista os testes cutâneos de leitura tardia como forma de avaliar a resposta celular [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]. Sem essa resposta, o resultado tende a ser negativo, haja ou não infecção. Seria pedir ao sistema que falta que avise sobre a própria falta. Uma prova não reatora aqui daria falsa segurança.",
+   "D": "**Quatro drogas da doença disseminada.** A combinação existe e está no Tratado: rifampicina, etambutol, isoniazida e claritromicina. Ela é destinada a quem já tem BCGite ou BCGose [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1191]]. Este lactente não tem nenhuma das duas. Usá-la agora aumentaria os efeitos adversos e as interações às vésperas de um transplante. É a alternativa de quem percebeu a gravidade e errou a etapa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1191 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1263"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "401 e 403"
+   },
+   {
+    "livro": "Red Book 2024, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Seção 3 (doenças infecciosas), Tuberculosis",
+    "pagina": "897"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1188 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 164 (Orientation to the Consideration of Inborn Errors of Immunity)",
+    "pagina": "1256"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "alerta": "A oferta da triagem com TREC e KREC pode ter mudado. O Tratado de Pediatria da SBP, de 2025, cita São Paulo, Minas Gerais e Distrito Federal [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. Confira a cobertura atual do seu estado.",
+  "conceito": "O bebê está ótimo. É exatamente esse o ponto da triagem: encontrar a doença enquanto a criança ainda está ótima.\n\n### O que é TREC\n\nPara reconhecer milhões de germes, cada linfócito T rearranja pedaços do seu DNA dentro do timo. No corte sobra um pequeno círculo de DNA, o **TREC**. Ele não se copia quando a célula se divide. Por isso, a quantidade de TREC no sangue indica quantos linfócitos T novos estão saindo do timo [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]].\n\nO exame usa sangue seco em papel-filtro, como o do teste do pezinho. Existe um equivalente para os linfócitos B, chamado **KREC** [[cap. 1, p. 1188]].\n\n==TREC muito baixo quer dizer poucos linfócitos T novos. Ainda não diz por quê.==\n\n### As causas possíveis\n\n| Causa | Observação |\n|---|---|\n| Imunodeficiência combinada grave (SCID) | a que não se pode perder |\n| Deleção 22q11.2 | timo pequeno, cardiopatia, cálcio baixo |\n| Trissomia do 21 | outras características ao exame |\n| Linfopenia sem causa definida | pouco reconhecida antes da triagem |\n\nO Nelson traz essa lista e repete que o teste levanta a suspeita, sem fechar o diagnóstico [[Nelson, 22ª ed., cap. 165, p. 1264]].\n\n### Por que ela está bem\n\nCom 12 dias, a bebê tem a IgG da mãe e quase não encontrou germes. A janela sem sintomas é curta e valiosa: o transplante feito antes dos 3 meses e meio, sem infecção prévia, tem sobrevida acima de 90% [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. O Nelson cita 95% quando é realizado nos primeiros 100 dias ou antes de qualquer infecção [[Nelson, 22ª ed., cap. 165, p. 1264]].\n\n### O que se faz nesta semana\n\n1. **Imunofenotipagem**: contar linfócitos T, B e NK.\n2. Se os T estiverem muito baixos, testar a função e procurar o gene.\n3. Dosar cálcio e examinar o coração, pensando na deleção 22q11.2 [[cap. 165, p. 1275]].\n4. Suspender BCG, rotavírus e qualquer outra vacina viva.\n5. Reduzir contatos, orientar higiene das mãos e irradiar o sangue, se houver transfusão.\n6. Checar a sorologia da mãe para citomegalovírus e Epstein-Barr, porque o resultado pode mudar a orientação sobre o peito [[cap. 165, p. 1265]].\n\n### Onde o exame existe no Brasil\n\nO Tratado, de 2025, informa a triagem com TREC e KREC em curso em São Paulo, Minas Gerais e Distrito Federal, e explica que a Lei 14.154, de 2021, prevê incluir as imunodeficiências no programa nacional na etapa IV [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]. Isso muda com o tempo.\n\n> **Na prova:** TREC baixo em bebê saudável é urgência para confirmar, e não motivo para esperar.\n\n### Por que esta questão foi criada\n\nNo caso da questão 28 de 2023, o teste do pezinho simples era normal, e o lactente chegou intubado com cinco meses. O teste simples não procura imunodeficiência. Esta questão mostra o outro lado, quando a triagem ampliada funciona e o médico precisa agir diante de um bebê que parece saudável.",
+  "correta": "**D: Contar os linfócitos T, B e NK com urgência e suspender vacinas de germes vivos.** São os dois passos que não podem esperar. A contagem confirma ou afasta a falta de linfócitos T [[Nelson, 22ª ed., cap. 165, p. 1264]]. A suspensão evita que uma vacina viva cause doença em quem não tem defesa, já que todas elas, de vírus ou de bactéria, são contraindicadas na SCID [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. Se a contagem vier normal, as vacinas voltam ao calendário com atraso pequeno.",
+  "incorretas": {
+   "A": "**Repetir aos 6 meses.** O teste funciona no recém-nascido porque o timo já libera linfócitos T nessa idade. Um valor indetectável em duas amostras precisa de explicação agora. Aos 6 meses, sem tratamento, uma criança com SCID provavelmente já teria tido infecção grave, e teria passado o período de melhor resultado do transplante [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]].",
+   "B": "**Diagnóstico certo, marcar o transplante.** Reconhece a gravidade e pula a confirmação. TREC baixo aparece também na deleção 22q11.2, na trissomia do 21 e em linfopenias sem causa definida [[Nelson, 22ª ed., cap. 165, p. 1264]]. É preciso contar os linfócitos, avaliar a função e buscar o gene. O contato com o centro de transplante pode começar em paralelo, sem dar a doença como certa.",
+   "C": "**Sem infecção até agora, imunidade normal.** O argumento usa o tempo como prova, e o tempo ainda não passou. A IgG materna e o pouco contato com germes explicam o bem-estar. Na SCID não detectada pela triagem, as infecções aparecem ao longo da lactância [[Nelson, 22ª ed., cap. 165, p. 1263]]. É a resposta que a família quer ouvir, e por isso exige cuidado na conversa: explique que ela está bem hoje e que os exames servem para que continue assim."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1188 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1263, 1264, 1265 e 1275"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1197 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "O nome \"imunodeficiência\" sugere uma criança com menos: menos linfócitos, menos gânglio, menos reação. Este bebê tem mais de tudo, e mesmo assim não se defende. Como as duas coisas cabem no mesmo corpo?\n\n### Um defeito que deixa passar alguns\n\nNa forma típica da **imunodeficiência combinada grave** (SCID), o gene defeituoso impede a formação dos linfócitos T. Em alguns bebês, o defeito é incompleto: uns poucos linfócitos conseguem nascer. Sem regulação, eles se multiplicam e atacam o próprio corpo. É a **síndrome de OMENN** [[Nelson, 22ª ed., cap. 165, p. 1264]].\n\nImagine uma escola com dois alunos copiados mil vezes. A sala está cheia, mas só existem duas respostas possíveis. ==O número de linfócitos pode ser normal; a variedade, não.== Por isso o bebê tem inflamação e sepse ao mesmo tempo.\n\n### O quadro que se deve reconhecer\n\n- **Eritrodermia**: pele vermelha e descamativa no corpo inteiro.\n- Queda de cabelo e edema.\n- Gânglios grandes e diarreia.\n- Infecções graves.\n\nA figura do Nelson mostra exatamente um bebê com eritrodermia, alopecia e edema [[cap. 165, p. 1264]]. Os eosinófilos altos são comuns nas imunodeficiências combinadas [[cap. 165, p. 1265]] e reforçam a impressão errada de alergia.\n\n### Três doenças parecidas\n\n| Situação | De quem são as células que atacam |\n|---|---|\n| Síndrome de OMENN | do próprio bebê, poucas e copiadas |\n| Enxerto materno | da mãe, vindas pela placenta |\n| Transfusão não irradiada | do doador de sangue |\n\nAs três são parecidas porque em todas há linfócitos T agindo contra o corpo [[cap. 165, p. 1263 e 1264]]. Para separá-las, procuram-se células de outra pessoa no sangue. Neste caso a busca foi negativa.\n\n### Como se confirma\n\nA citometria mostra predomínio de linfócitos T de memória (marca CD45RO), com poucos recém-saídos do timo (CD45RA). O estudo do repertório revela pouca variedade de receptores [[cap. 165, p. 1264]]. ==Aqui a contagem total de linfócitos engana, e quem depende só do hemograma perde o diagnóstico.==\n\n### O que não fazer enquanto se confirma\n\nNão aplicar vacina viva, não transfundir sangue sem irradiação e não adiar a avaliação para trocar mais uma fórmula ou mais um creme. O tratamento definitivo é o transplante, como nas outras formas de SCID.\n\n> **Na prova:** eritrodermia nas primeiras semanas, gânglios, eosinofilia e infecção grave. Não trate como simples dermatite atópica.\n\n### Por que esta questão foi criada\n\nO TEP de 2024, na questão 24, descreveu um lactente com pele avermelhada desde os 15 dias, diarreia, gânglio e eosinófilos altos, filho de parentes, e pediu a principal hipótese. Esta questão mantém a família de quadros e pergunta o que está por trás dela: de quem são as células que inflamam a pele?",
+  "correta": "**B: Expansão descontrolada de poucos linfócitos T do próprio lactente.** O Nelson atribui a síndrome de OMENN a variantes que reduzem, sem abolir, a função dos genes da SCID. Nascem poucos linfócitos T, que se expandem sem regulação e produzem dermatite grave, gânglios e diarreia [[Nelson, 22ª ed., cap. 165, p. 1264]]. O enunciado dá as duas provas: quase todos os linfócitos são T de memória, e não há células da mãe. A consanguinidade combina com herança recessiva.",
+  "incorretas": {
+   "A": "**Alergia ao leite mediada por IgE.** É a hipótese que costuma atrasar o diagnóstico, porque pele, intestino e eosinófilos parecem apontar para ela. Alergia não explica linfócitos quase todos de memória, gânglios grandes, perda de cabelo e sepse. O Nelson orienta suspeitar de SCID quando a dermatite é de difícil tratamento e vem com falha de crescimento e infecção nos primeiros 6 meses [[Nelson, 22ª ed., cap. 165, p. 1264]]. Em um bebê que cresce bem e só tem eczema leve, a conversa seria outra.",
+   "C": "**Linfócitos da mãe que atravessaram a placenta.** É a melhor das erradas, porque o quadro clínico é quase igual. No bebê sem linfócitos T, células maternas podem sobreviver e causar pele inflamada, fígado e baço grandes e diarreia [[Nelson, 22ª ed., cap. 165, p. 1264]]. O que a afasta é o exame: a pesquisa de células da mãe foi negativa. Sem esse dado, as duas hipóteses ficariam em aberto, e é por isso que o teste faz parte da investigação.",
+   "D": "**Linfócitos B infectados pelo Epstein-Barr.** Em algumas imunodeficiências, esse vírus provoca doença muito grave, com febre, fígado e baço aumentados e queda de todas as células do sangue [[Nelson, 22ª ed., cap. 164, p. 1255]]. Aqui as células expandidas são T, não há citopenia descrita, e a pele começou na segunda semana de vida. A alternativa serve de lembrete: gânglio e fígado grandes não bastam para nomear o vírus."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1263, 1264 e 1265"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 164 (Orientation to the Consideration of Inborn Errors of Immunity)",
+    "pagina": "1255"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Coração, rosto, timo e agora uma convulsão. São quatro problemas em lugares distantes. A embriologia mostra que esses lugares já foram vizinhos.\n\n### Tudo começa no pescoço do embrião\n\nAs **bolsas faríngeas** são pequenas dobras do embrião. Da terceira e da quarta nascem o timo e as paratireoides. Na mesma época se formam os grandes vasos do coração e parte da face. A perda de um pedaço do cromossomo 22, a **deleção 22q11.2**, atrapalha essa etapa [[Nelson, 22ª ed., cap. 165, p. 1275]].\n\n| Estrutura | O que aparece |\n|---|---|\n| Paratireoides | cálcio baixo e convulsão |\n| Timo | poucos linfócitos T |\n| Saída dos grandes vasos | cardiopatia conotruncal |\n| Face | olhos afastados, queixo pequeno, orelhas baixas |\n\n**Conotruncal** é a cardiopatia que envolve a via de saída do coração, como o tronco arterioso comum. O Tratado reúne o conjunto sob o nome de síndrome de DIGEORGE, ou velocardiofacial [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1184]].\n\n### Por que ele convulsiona agora\n\nO **paratormônio**, produzido pelas paratireoides, mantém o cálcio do sangue. Se as glândulas são pequenas ou ausentes, o cálcio cai, e o neurônio fica mais excitável.\n\nA convulsão por hipocalcemia no período neonatal é uma das formas de chegar ao diagnóstico [[Nelson, 22ª ed., cap. 165, p. 1275]]. ==Cardiopatia conotruncal com convulsão: dose o cálcio.== A hipocalcemia, com ou sem convulsão, é também um dos sinais de alerta de imunodeficiência no primeiro ano [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401]].\n\n### As três urgências\n\nO Nelson destaca o que mais ameaça no início da vida: a imunodeficiência profunda, a cardiopatia grave e a convulsão por cálcio baixo, e orienta cuidar delas antes mesmo da confirmação do diagnóstico [[Nelson, 22ª ed., cap. 165, p. 1275]].\n\nNa prática:\n1. Dosar cálcio e magnésio, e corrigir.\n2. Definir a cardiopatia com ecocardiograma.\n3. Contar os linfócitos T.\n4. Irradiar o sangue antes de uma cirurgia cardíaca, enquanto a contagem não sai.\n5. Pesquisar a deleção.\n\n### O timo ausente na radiografia significa ausência total?\n\nRaramente. A maioria tem timo pequeno e linfócitos T só um pouco baixos. A ausência completa ocorre em menos de 1% [[cap. 165, p. 1275]]. Nesses poucos, a gravidade se compara à da imunodeficiência combinada grave. Só a contagem diz em que grupo o bebê está, e as vacinas virais vivas esperam essa resposta [[cap. 165, p. 1276]].\n\n### Qual exame encontra a deleção\n\nUsam-se o FISH, que procura aquele ponto do cromossomo com uma sonda, ou o microarray, mais sensível [[cap. 165, p. 1276]]. O microarray também enxerga perdas menores do que o cariótipo comum [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]].\n\n> **Na prova:** coração, cálcio, face e timo. Pense em 22q11.2 e cuide do cálcio primeiro.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, na questão 43, mostrou um lactente com cardiopatia, face sindrômica, infecção e timo ausente, e quis o nome da síndrome. Faltou ali o quarto elemento clássico, o cálcio. Esta questão começa por ele, porque a convulsão pode ser a primeira pista no plantão.",
+  "correta": "**C: Hipocalcemia por hipoparatireoidismo; pesquisa da deleção 22q11.2.** O par une a emergência e a doença de base. O Tratado descreve cardiopatia conotruncal, hipoparatireoidismo e dismorfismo facial na mesma síndrome [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1184]], e o Nelson acrescenta que a convulsão por cálcio baixo pode levar ao diagnóstico [[Nelson, 22ª ed., cap. 165, p. 1275]]. A glicemia normal já afastou outra causa metabólica. Falta coletar o cálcio e tratar, sem esperar a genética.",
+  "incorretas": {
+   "A": "**Hipomagnesemia por perda renal.** O magnésio merece ser dosado: o próprio Tratado cita hipocalcemia e hipomagnesemia nessa síndrome [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]. O erro está em fazer dele a causa principal e atribuí-lo ao rim, sem ligação com o coração, a face e o timo. O exame proposto também não chega à doença de base.",
+   "B": "**Falta de vitamina D da mãe.** O cálcio baixo está certo; a causa, não. A falta de vitamina D não explica tronco arterioso, face característica e timo ausente. Quando vários achados aparecem juntos, procure a causa que reúne todos. Dosar a 25-hidroxivitamina D pode completar a investigação do cálcio, sem substituir a pesquisa genética. Em um recém-nascido sem malformações, essa hipótese subiria na lista.",
+   "D": "**Meningite por imunodeficiência.** Convulsão em recém-nascido obriga a pensar em infecção, e a investigação pode ser necessária conforme o exame. Mas não há febre, queda do estado geral ou outro sinal descrito. O enunciado oferece uma causa mais direta e ligada às malformações. A contagem de linfócitos T é indispensável aqui [[Nelson, 22ª ed., cap. 165, p. 1275]]; ela mede a gravidade do defeito imune e não identifica a deleção."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1275 e 1276"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1184 e 1188 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "401 e 403"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "\"Doutor, o exame dele deu normal.\" O pai tem razão sobre o papel. A IgG está na faixa. O que o exame não conta é contra o quê aqueles anticorpos servem.\n\n### Quantidade não é qualidade\n\nDosar IgG é como contar quantas chaves há em um molho. Saber se alguma abre a porta do pneumococo é outra pergunta.\n\nA cápsula do pneumococo é feita de **polissacarídeo**, um açúcar de cadeia longa. A resposta a esse tipo de molécula falha na síndrome de WISKOTT-ALDRICH. O Nelson descreve resposta fraca ou ausente às vacinas de polissacarídeo e anticorpos muito baixos contra os antígenos dos grupos sanguíneos A e B, que também são polissacarídeos [[Nelson, 22ª ed., cap. 165, p. 1273]].\n\n==Ele tem anticorpos em número normal e não tem os que precisa.== Daí três infecções pela mesma bactéria.\n\n### A síndrome em um parágrafo\n\nÉ recessiva ligada ao X e por isso atinge meninos. O gene defeituoso produz a proteína WASP, que organiza o esqueleto interno das células do sangue. O conjunto clássico tem três partes [[cap. 165, p. 1273]] [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1184]]:\n\n- **eczema** do tipo atópico;\n- **plaquetas poucas e pequenas**, com sangramento desde cedo;\n- **infecções**, primeiro por bactérias com cápsula e depois por germes oportunistas e herpes-vírus.\n\nO padrão de anticorpos ajuda: IgM baixa, IgA e IgE altas, IgG normal ou um pouco baixa [[Nelson, 22ª ed., cap. 165, p. 1273]].\n\n### O que o livro manda fazer\n\nO Nelson é claro: pela deficiência profunda de anticorpos, esses pacientes devem receber imunoglobulina ==independentemente do valor das imunoglobulinas no sangue== [[cap. 165, p. 1273]]. O frasco traz IgG de milhares de doadores, com um conjunto amplo de anticorpos já prontos.\n\nOutros cuidados caminham juntos:\n\n| Cuidado | Motivo |\n|---|---|\n| Vacinas inativadas | proteger no que for possível |\n| Evitar vacinas de vírus vivos, salvo exceção nos casos leves | risco de doença pela vacina |\n| Tratar o eczema com rigor | reduzir a infecção de pele |\n| Transplante, se houver bom doador | costuma curar |\n\nAs contraindicações de vacina estão na tabela do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]], e os demais pontos, no Nelson [[Nelson, 22ª ed., cap. 165, p. 1273]].\n\n### Onde mais essa ideia se aplica\n\nExiste uma deficiência em que as imunoglobulinas são normais e só falta a resposta a polissacarídeos. Chama-se deficiência de anticorpo específico, e só se define a partir dos 2 anos, idade em que essa resposta amadurece [[cap. 166, p. 1281]]. Nos dois casos, a pergunta certa é a mesma: ele responde à vacina?\n\n> **Na prova:** eczema, plaquetas pequenas e infecção em menino. A IgG normal não dispensa a reposição.\n\n### Por que esta questão foi criada\n\nNo TEP de 2024, questão 24, a pele inflamada de um lactente abria o caso, e a dúvida era entre alergia, dermatite e imunodeficiência. A síndrome de WISKOTT-ALDRICH é outra doença que se esconde atrás do eczema. Como o diagnóstico dela já é bem conhecido, a questão explora o ponto que mais confunde no acompanhamento: tratar com exame aparentemente normal.",
+  "correta": "**D: Sim, porque ele não responde bem a polissacarídeos, apesar da IgG normal.** A alternativa explica as três infecções por pneumococo em uma criança com IgG normal. A resposta a antígenos polissacarídeos é prejudicada em todos os pacientes com a síndrome, e a reposição é recomendada sem depender dos níveis no sangue [[Nelson, 22ª ed., cap. 165, p. 1273]]. Ao pai, pode-se dizer assim: ele fabrica defesa em quantidade, mas não o tipo que segura essa bactéria, e o remédio traz esse tipo pronto.",
+  "incorretas": {
+   "A": "**IgG normal, anticorpos suficientes.** É o raciocínio do pai e costuma valer para a criança com infecções comuns. Aqui a própria história desmente: três infecções pelo mesmo germe com cápsula mostram que os anticorpos não funcionam. O Nelson lembra que respostas ruins a polissacarídeos podem ocorrer mesmo com imunoglobulinas totais normais, e inclui esta síndrome entre os exemplos [[Nelson, 22ª ed., cap. 166, p. 1281]].",
+   "B": "**O defeito se limita às plaquetas.** Existe uma forma mais branda, a trombocitopenia ligada ao X, causada por variantes do mesmo gene, em que há plaquetas baixas sem imunodeficiência [[Nelson, 22ª ed., cap. 165, p. 1273]]. O menino do caso tem eczema e infecções repetidas, o que o coloca na síndrome completa. A alternativa pega quem guardou a doença só pelo capítulo de sangramento e esqueceu que ela é classificada entre as imunodeficiências combinadas [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1183]].",
+   "C": "**Só para elevar as plaquetas.** A imunoglobulina tem uso aprovado na púrpura trombocitopênica idiopática [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1193]], e daí vem a confusão. Na síndrome de WISKOTT-ALDRICH, a queda inicial não é causada por anticorpos contra as plaquetas, embora a autoimunidade possa surgir depois [[Nelson, 22ª ed., cap. 165, p. 1273]]. O objetivo aqui é prevenir infecção, com uso regular, e não socorrer um sangramento. A primeira palavra da alternativa está certa e o motivo, errado."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1273"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1183 e 1184 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1193 e 1197 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 166 (B-Cell and Antibody Deficiencies)",
+    "pagina": "1281"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Neurologista, oftalmologista, pneumologista. Esta menina poderia passar anos em três consultórios, com três diagnósticos. A doença é uma só, e o nome dela é a soma dos dois primeiros sinais.\n\n### Ataxia e telangiectasia\n\n**Ataxia** é a falta de coordenação do movimento, aqui por doença do cerebelo. **Telangiectasia** é um vaso pequeno e dilatado, visível nos olhos e na pele.\n\nO detalhe que atrasa o diagnóstico é o calendário. A ataxia aparece logo que a criança começa a andar. As telangiectasias só surgem entre 3 e 6 anos [[Nelson, 22ª ed., cap. 165, p. 1273]]. Durante esse intervalo, a menina é uma criança \"desajeitada\", e ninguém olha para a imunidade. ==Ataxia que piora em criança com infecção respiratória de repetição pede investigação, mesmo sem os vasinhos.==\n\n### Por que cerebelo, imunidade e câncer andam juntos\n\nO gene **ATM** produz uma proteína essencial na resposta ao dano do DNA. Sem ela, o reparo falha [[cap. 165, p. 1273]].\n\nO linfócito corta e emenda o próprio DNA de propósito, para criar receptores e anticorpos. Sem bom reparo, esse processo sofre, e surgem infecções. Há também mais **linfoma** e outros cânceres.\n\nA consequência prática é importante: as células são muito sensíveis à radiação ionizante [[cap. 165, p. 1273]]. Em uma criança com sinusite e pneumonia repetidas, essa sensibilidade precisa ser lembrada a cada radiografia ou tomografia: só quando o resultado for mudar a conduta.\n\n### O exame de triagem\n\nA **alfafetoproteína** no sangue é elevada nesta doença [[cap. 165, p. 1273]]. É um exame simples, e o Tratado a inclui na investigação do grupo [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1184]]. A confirmação vem com o estudo do gene ATM.\n\n| Exame | O que se espera |\n|---|---|\n| Alfafetoproteína | elevada |\n| IgA | ausente em 50% a 80% |\n| IgG2 ou IgG total | pode estar baixa |\n| Linfócitos T | moderadamente reduzidos |\n\nOs dados da tabela são do Nelson [[Nelson, 22ª ed., cap. 165, p. 1273]].\n\n### O que dizer à família\n\nA ataxia progride, e a maioria precisa de cadeira de rodas por volta dos 10 a 12 anos [[cap. 165, p. 1273]]. O que se trata são as complicações: infecções, nutrição, reabilitação. Azitromicina preventiva é usada com frequência, embora com pouca evidência [[cap. 176, p. 1345]]. O aconselhamento genético faz parte. As células de quem tem uma só cópia alterada do gene, como os pais, também são mais sensíveis à radiação ionizante [[cap. 165, p. 1273]].\n\n> **Na prova:** ataxia desde os primeiros passos, vasinhos nos olhos e sinusites. Alfafetoproteína alta e IgA baixa.\n\n### Por que esta questão foi criada\n\nEm 2016, na questão 43, a ataxia-telangiectasia apareceu entre as opções erradas, ao lado da síndrome de DIGEORGE. Distratora de um ano pode virar resposta em outro. Este caso a coloca no centro e pede o exame simples que ajuda a sair da dúvida.",
+  "correta": "**A: Alfafetoproteína.** Níveis elevados são característicos da ataxia-telangiectasia [[Nelson, 22ª ed., cap. 165, p. 1273]], e o Tratado cita a dosagem justamente para essa síndrome [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1184]]. O quadro é completo: ataxia que começou com a marcha, vasos dilatados que surgiram dentro da faixa esperada, infecções dos seios da face e do pulmão e pais aparentados. O resultado alto reforça a hipótese; quem a confirma é o estudo do gene ATM.",
+  "incorretas": {
+   "B": "**Ceruloplasmina.** Pertence à investigação da doença de WILSON, um distúrbio do cobre que pode afetar o movimento. Dois pontos afastam. O que chama a atenção naquela doença é a ceruloplasmina baixa, e o enunciado pede um exame elevado. E ela não explicaria vasos dilatados nos olhos com infecções de repetição. A opção está aqui para quem viu alteração do movimento e parou de ler.",
+   "C": "**Creatinofosfoquinase.** É uma enzima do músculo, útil na suspeita de distrofia muscular. Uma criança com distrofia também cai e anda diferente, mas por fraqueza. Aqui o problema é de coordenação. O exame faria sentido se o texto descrevesse perda de força e dificuldade para se levantar do chão, e ainda assim não explicaria os vasos dos olhos nem as três pneumonias.",
+   "D": "**Complemento total.** O CH50 avalia a via clássica do complemento e faz parte da triagem de imunodeficiências [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]. Os defeitos do complemento se ligam a infecções por Neisseria, a bactérias com cápsula e a lúpus, e não a ataxia [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1187]]. Além disso, o que preocupa nele é o valor baixo. É a alternativa de quem percebeu a imunodeficiência e deixou de lado a marcha e os olhos."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies)",
+    "pagina": "1273"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1184 e 1187 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 176 (Approaches to Treatment of Primary Immune Deficiency Diseases)",
+    "pagina": "1345"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "403"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "O neutrófilo deste menino foi até o fígado, cercou a bactéria e a engoliu. Há pus, há inflamação, há célula de sobra. A bactéria continuou viva lá dentro. O que faltou?\n\n### A arma química do neutrófilo\n\nDepois de engolir o germe, o neutrófilo o prende em uma bolsa e despeja ali substâncias derivadas do oxigênio, como o peróxido de hidrogênio, a água oxigenada. Quem inicia essa reação é uma enzima chamada **NADPH oxidase**. Na **doença granulomatosa crônica**, uma das peças dessa enzima é defeituosa [[Nelson, 22ª ed., cap. 170, p. 1302]].\n\n==O neutrófilo chega e engole, mas não mata.== A inflamação persiste e forma granulomas, que dão nome à doença.\n\n### Como suspeitar\n\nO Nelson recomenda investigar qualquer paciente com [[cap. 170, p. 1302]]:\n\n- pneumonia ou gânglios infectados de repetição;\n- abscesso no fígado, sob a pele ou em outro local;\n- osteomielite em vários locais;\n- história familiar de infecções repetidas;\n- infecção por germe catalase-positivo incomum.\n\nAlguns germes, sozinhos, já acendem a luz. Serratia marcescens, Burkholderia cepacia e Nocardia são chamados de **infecções sentinela**, muito suspeitas dessa doença [[cap. 164, p. 1256]]. Aqui a cultura já é meia resposta.\n\nCerca de 65% dos pacientes são meninos com a forma ligada ao X [[cap. 170, p. 1302]]. O tio materno completa o desenho.\n\n### O exame\n\nO **DHR** usa um corante que brilha quando encontra peróxido. Coloca-se o corante no neutrófilo, estimula-se a célula e lê-se o brilho na citometria. Célula normal brilha; a do paciente fica apagada ou brilha pouco [[cap. 170, p. 1303]].\n\nO teste antigo, o do **NBT**, também avalia a função oxidativa. Aparece no Tratado da 4ª edição [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]], mas o Nelson diz que hoje raramente é usado na clínica [[Nelson, 22ª ed., cap. 170, p. 1303]]. A mãe também deve ser testada, porque a portadora mostra duas populações de células.\n\n### Depois do diagnóstico\n\n| Medida | Para quê |\n|---|---|\n| Sulfametoxazol-trimetoprima diário | reduzir infecções bacterianas |\n| Itraconazol | reduzir infecções por fungos |\n| Evitar BCG | há risco com a micobactéria viva |\n| Transplante | única cura conhecida |\n\nA profilaxia e o transplante estão no Nelson [[cap. 170, p. 1303]]; a restrição à BCG, na tabela do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. A maioria dos abscessos precisa de drenagem, e o antibiótico é prolongado.\n\n> **Na prova:** abscesso profundo de repetição, germe estranho e neutrófilos em número normal. Peça DHR.\n\n### Por que esta questão foi criada\n\nA doença granulomatosa crônica foi alternativa errada tanto em 2015, na questão 24, quanto em 2016, na questão 43. Quem estuda por provas antigas já leu o nome duas vezes sem precisar saber o que é. Esta questão cobra o que faltava: reconhecer o quadro e escolher o teste.",
+  "correta": "**C: Teste da di-hidrorrodamina (DHR) em neutrófilos.** O teste mede a função que falta, a produção de oxidantes. O Tratado o indica na investigação dos defeitos de fagócitos [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1186]], e o Nelson o descreve como a forma mais usada de fazer o diagnóstico [[Nelson, 22ª ed., cap. 170, p. 1303]]. O número normal de neutrófilos não atrapalha a hipótese: nesta doença o defeito é de função, e não de quantidade. É preciso ver a célula trabalhando.",
+  "incorretas": {
+   "A": "**Pesquisa de CD18.** Confirma a deficiência de adesão leucocitária, em que o neutrófilo não sai do vaso [[Nelson, 22ª ed., cap. 170, p. 1300]]. A diferença está no pus. Naquela doença as lesões quase não têm pus, e o sangue tem neutrófilos em grande excesso. Este menino drenou um gânglio com pus e formou um abscesso, prova de que as células chegam ao local. As duas são defeitos de fagócito, o que torna a opção tentadora.",
+   "B": "**Subclasses de IgG.** Investigam uma parte da imunidade por anticorpos, ligada a infecções bacterianas do aparelho respiratório. O Nelson ainda pondera que a dosagem não compensa na avaliação da criança com infecções de repetição, porque importa mais a capacidade de responder a antígenos específicos [[Nelson, 22ª ed., cap. 166, p. 1285]]. Abscesso no fígado por Serratia não é o padrão desse grupo, e as imunoglobulinas já vieram normais ou altas.",
+   "D": "**CH50.** Avalia a via clássica do complemento [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]]. O perfil do defeito é outro: doença meningocócica, bactérias com cápsula ou lúpus [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1187]]. O exame seria a escolha certa em um adolescente com a segunda meningite por meningococo. O caminho para acertar é perguntar qual germe adoece a criança e qual parte da defesa costuma cuidar dele."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 170 (Disorders of Phagocyte Function)",
+    "pagina": "1300, 1302 e 1303"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 164 (Orientation to the Consideration of Inborn Errors of Immunity)",
+    "pagina": "1256"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "403"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1197 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1186 e 1187 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 166 (B-Cell and Antibody Deficiencies)",
+    "pagina": "1285"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "A pergunta do rapaz é melhor do que muita pergunta de prova. Se a arma dele não funciona, por que não adoece por tudo? Porque algumas bactérias emprestam a arma.\n\n### O empréstimo\n\nCertas bactérias produzem, elas mesmas, peróxido de hidrogênio. O **estreptococo** é uma delas, e não tem catalase, a enzima que quebra o peróxido. Dentro do neutrófilo do paciente, o peróxido do estreptococo se acumula, e a bactéria morre com a própria produção [[Nelson, 22ª ed., cap. 170, p. 1302]].\n\nJá o Staphylococcus aureus, a maioria das bactérias gram-negativas intestinais, a Candida e o Aspergillus têm **catalase**. Eles destroem o peróxido que fabricam. Não sobra nada para o neutrófilo usar [[cap. 170, p. 1302]].\n\n==Germe com catalase não empresta peróxido, e por isso sobrevive.==\n\n### A lista que vem dessa regra\n\nO germe mais comum é o Staphylococcus aureus. Seguem-se Serratia marcescens, Burkholderia cepacia, Aspergillus, Candida albicans, Nocardia e Salmonella [[cap. 170, p. 1302]]. O Aspergillus é uma das principais causas de infecção, e o contato com adubo de folhas ou feno pode causar pneumonite fulminante [[cap. 164, p. 1255]]. Vale perguntar por jardinagem e avisar a família.\n\n### Um mapa para qualquer imunodeficiência\n\nCada parte da defesa tem seus germes. Quem guarda esta tabela resolve boa parte das questões do tema:\n\n| Defesa que falta | Germes típicos | Onde adoece |\n|---|---|---|\n| Anticorpo | pneumococo, Haemophilus influenzae, Giardia, enterovírus | ouvido, seios da face, pulmão, intestino |\n| Linfócito T | Pneumocystis, citomegalovírus, Candida, micobactérias | pulmão, mucosas, intestino |\n| Fagócito | Staphylococcus aureus, gram-negativos, Aspergillus | pele, gânglio, fígado, pulmão |\n| Complemento final | Neisseria | sangue e meninges |\n\nO quadro combina o Tratado da 4ª edição [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 402]] com o Nelson [[Nelson, 22ª ed., cap. 164, p. 1252]].\n\n### Da explicação à prescrição\n\nA lista de germes também explica a prevenção. O **sulfametoxazol-trimetoprima** cobre as bactérias, e o **itraconazol**, os fungos. É essa a dupla recomendada na doença [[cap. 176, p. 1346]]. Não se trata de tomar qualquer antibiótico, e sim de cobrir os germes que o neutrófilo não consegue matar.\n\nOutra consequência: febre nesse adolescente exige procurar foco profundo. A velocidade de hemossedimentação ajuda: se ela não normaliza em alguns dias com o tratamento habitual, procura-se infecção em tecido profundo [[cap. 170, p. 1303]].\n\n> **Na prova:** doença granulomatosa crônica, germes com catalase. Pense em estafilococo e Aspergillus.\n\n### Por que esta questão foi criada\n\nO TEP de 2015, na questão 24, usou o germe para apontar o defeito: meningococo levava ao complemento, e a doença granulomatosa crônica estava entre as erradas. Este caso faz o percurso de volta. O defeito já é conhecido, e você precisa prever os germes e explicar a razão.",
+  "correta": "**B: Staphylococcus aureus e Aspergillus, pois a catalase deles destrói o próprio peróxido.** O primeiro é o agente mais comum da doença, e o segundo, o fungo que mais preocupa [[Nelson, 22ª ed., cap. 170, p. 1302]] [[cap. 164, p. 1255]]. A explicação está certa: o neutrófilo sem peróxido poderia usar o do germe, mas a catalase o elimina antes. As quatro alternativas associam corretamente um par de germes a um mecanismo. Só esta combina com o defeito descrito no enunciado.",
+  "incorretas": {
+   "A": "**Pneumococo e Haemophilus influenzae.** A associação é verdadeira para quem não tem anticorpos. A cápsula ajuda a bactéria a escapar, e o anticorpo a marca para ser engolida [[Nelson, 22ª ed., cap. 164, p. 1254]]. O rapaz engole bem, e nada no caso indica falta de anticorpos. O pneumococo, além disso, é um estreptococo, grupo sem catalase, que fornece o peróxido que falta ao neutrófilo [[cap. 170, p. 1302]]. Seria a melhor resposta em um menino com agamaglobulinemia.",
+   "C": "**Meningococo e gonococo.** Descreve a deficiência dos componentes finais do complemento, de C5 a C9, que formam o poro na bactéria. Nesse grupo o risco de infecção por Neisseria é muito aumentado [[Nelson, 22ª ed., cap. 173, p. 1319]]. É o caso da questão que deu origem a esta. Aqui, porém, a falha está dentro do neutrófilo, e o complemento não foi citado.",
+   "D": "**Pneumocystis e citomegalovírus.** São germes de quem não tem linfócitos T funcionando [[Nelson, 22ª ed., cap. 164, p. 1252]]. A opção atrai pela ideia de que toda imunodeficiência grave traz os mesmos germes oportunistas. O Aspergillus também é oportunista, e ele está na resposta certa. O que muda é qual defesa falhou: contra Pneumocystis e citomegalovírus, o linfócito T; contra Aspergillus, o neutrófilo."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 170 (Disorders of Phagocyte Function)",
+    "pagina": "1302 e 1303"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 164 (Orientation to the Consideration of Inborn Errors of Immunity)",
+    "pagina": "1252, 1254 e 1255"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "402"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 176 (Approaches to Treatment of Primary Immune Deficiency Diseases)",
+    "pagina": "1346"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 173 (Complement System)",
+    "pagina": "1319"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "C3 normal, C4 normal. É fácil o laudo terminar aí, com a frase \"complemento sem alterações\". São duas proteínas de uma cascata com muito mais do que duas.\n\n### Uma fila de dominós\n\nO **complemento** é um grupo de proteínas do sangue que se ativam em sequência. As últimas, de **C5 a C9**, montam o complexo de ataque à membrana, um poro que perfura a bactéria.\n\nA Neisseria é o germe que mais depende desse poro. Faltando uma peça do final, o risco de sepse ou meningite por meningococo aumenta muito [[Nelson, 22ª ed., cap. 173, p. 1319]]. ==Com C3 e C4 normais, a fila ainda pode estar quebrada lá na frente.==\n\n### O exame que testa a fila inteira\n\nO **CH50** coloca o soro do paciente em contato com hemácias preparadas e mede se elas se rompem. Para que se rompam, as peças da via clássica precisam funcionar, até o poro final [[cap. 173, p. 1317]].\n\n| Resultado | O que sugere |\n|---|---|\n| CH50 alterado, via alternativa normal | falta de C1, C2 ou C4 |\n| CH50 e via alternativa alterados | falta de C3 ou de C5 a C8 |\n| CH50 normal, via alternativa alterada | falta de fator B ou fator D |\n\nA tabela resume a figura de triagem do Nelson [[cap. 173, p. 1318]]. O exame da via alternativa se chama AP50 ou AH50, e pedir os dois juntos poupa tempo.\n\nUm CH50 quase normal não encerra o caso: a triagem pode falhar na deficiência de C9 e na de **properdina** [[cap. 173, p. 1317]]. A properdina é a única dessas deficiências ligada ao X, costuma se manifestar na adolescência e tem letalidade alta [[cap. 173, p. 1320]].\n\n### Quando pensar nisso\n\n- Infecções repetidas por Neisseria.\n- História familiar de doença meningocócica.\n- Sorogrupo menos comum: **W-135, X, Y ou Z**, que adoecem com menos frequência pessoas saudáveis [[cap. 173, p. 1319]].\n- Primeiro episódio tarde. A idade mediana é de 3 anos na população geral e de 17 anos nos deficientes [[cap. 173, p. 1319]].\n\nEste rapaz preenche três dos quatro. Curiosamente, as infecções nesses pacientes tendem a ser menos letais.\n\n### Um cuidado com a coleta\n\nO complemento é frágil. O soro precisa ser separado logo e congelado se não for analisado no dia [[cap. 173, p. 1317]]. O consumo durante uma doença ativa também baixa o resultado. Se vier alterado na fase aguda, repita depois da recuperação.\n\n> **Na prova:** meningococo pela segunda vez. Peça CH50, mesmo com C3 e C4 normais.\n\n### Por que esta questão foi criada\n\nO TEP de 2015, na questão 24, narrou um adolescente morto por doença meningocócica e pediu a imunodeficiência provável, dando a consanguinidade e um tio com artrite gonocócica. Aqui o paciente sobreviveu e volta ao ambulatório. A pergunta passa do nome da deficiência ao exame que a encontra.",
+  "correta": "**A: Atividade hemolítica total do complemento (CH50).** É o teste de função que percorre a cascata até o poro final, e o Tratado o inclui na avaliação inicial das deficiências de complemento, junto de C3 e C4 [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1187]]. Como esses dois já vieram normais, resta testar o conjunto. Com CH50 alterado, dosam-se as proteínas de C5 a C8. Com resultado pouco alterado, a suspeita ainda justifica investigar C9 e properdina [[Nelson, 22ª ed., cap. 173, p. 1317]].",
+  "incorretas": {
+   "B": "**DHR.** Avalia se o neutrófilo produz oxidantes e confirma a doença granulomatosa crônica [[Nelson, 22ª ed., cap. 170, p. 1303]]. Os germes de lá são outros: Staphylococcus aureus, Serratia e Aspergillus, com abscessos em pele, gânglios e fígado. O meningococo não aparece nessa lista, e o rapaz passou três anos sem nenhuma infecção. O padrão não é o de um defeito do neutrófilo.",
+   "C": "**Contagem de linfócitos.** É um dos primeiros exames quando se pensa em defeito de célula T ou de célula B. Este paciente chegou aos 13 anos sem infecções graves, tem imunoglobulinas normais e não teve germe oportunista. O exame pode entrar em uma triagem ampla. Mas a questão pergunta por onde começar, e o germe responde: Neisseria repetida aponta para o complemento [[Nelson, 22ª ed., cap. 164, p. 1256]].",
+   "D": "**Inibidor de C1 esterase.** Também pertence ao complemento, e por isso pega o leitor apressado. Sua falta causa **angioedema hereditário**: crises de inchaço sem urticária [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1187]], às vezes com dor abdominal ou edema de laringe. O quadro não é de infecção por meningococo. E há uma pista no enunciado: nessa doença o C4 costuma ser consumido [[Nelson, 22ª ed., cap. 173, p. 1321]], e o deste rapaz é normal."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 173 (Complement System)",
+    "pagina": "1317, 1318, 1319, 1320 e 1321"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1187 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 170 (Disorders of Phagocyte Function)",
+    "pagina": "1303"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 164 (Orientation to the Consideration of Inborn Errors of Immunity)",
+    "pagina": "1256"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "alerta": "O número de doses e os reforços das vacinas nas deficiências de complemento seguem o manual dos Centros de Referência para Imunobiológicos Especiais. O Tratado de 2025 remete à 6ª edição, de 2023 [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. Confira a versão vigente antes de prescrever.",
+  "conceito": "A peça que falta a esta menina não está à venda. Não há comprimido de C7. A boa notícia é que o corpo tem outro jeito de lidar com o meningococo, e ele pode ser treinado.\n\n### Dois modos de matar um meningococo\n\nO primeiro é furar a bactéria com o complexo formado por C5 a C9. Sem C7, o poro não se monta.\n\nO segundo é engolir. O anticorpo gruda na cápsula, o começo do complemento ajuda a marcá-la, e o neutrófilo faz o resto. Essa parte não depende do C7.\n\n==A vacina aumenta os anticorpos e reforça o caminho que sobrou.== O Nelson diz isso em outras palavras: níveis altos de anticorpo após a vacinação podem compensar em parte a deficiência dos componentes finais [[Nelson, 22ª ed., cap. 173, p. 1323]].\n\n### O plano de prevenção\n\n1. **Meningocócicas**: a tabela do Tratado indica MenC ou MenACWY e também a MenB [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. Uma não substitui a outra, porque os sorogrupos são diferentes.\n2. **Pneumocócicas**, da mesma tabela, e a proteção contra Haemophilus influenzae, recomendada com força no Nelson [[Nelson, 22ª ed., cap. 176, p. 1346]].\n3. **Reforços**: a resposta pode ser mais fraca ou durar menos nesses pacientes, e por isso a revacinação é aconselhável [[cap. 173, p. 1323]].\n4. **Vacinas da casa em dia**: imunizar quem mora com ela pode reduzir a chance de exposição [[cap. 173, p. 1323]].\n5. **Penicilina preventiva**: pode ser considerada, em decisão individual [[cap. 176, p. 1346]].\n\n### Febre muda de significado\n\nPara esta menina, febre sem causa clara é motivo de ir ao serviço de saúde no mesmo momento. O Nelson orienta colher culturas e iniciar antibiótico com menos exigência do que em uma criança comum, e entregar à família um **plano de ação por escrito** para a escola e para o pronto-socorro [[cap. 173, p. 1323]].\n\nO papel dobrado na mochila pode valer muito: quem estiver de plantão talvez nunca tenha ouvido falar de C7.\n\n### E a família?\n\nA deficiência de C7 é autossômica recessiva [[cap. 173, p. 1319]]. Os irmãos podem também ser afetados, mesmo sem nenhuma infecção até hoje. Um CH50 ajuda a identificá-los antes do primeiro episódio.\n\n### Compare com as outras deficiências\n\n| Defeito | Base da prevenção |\n|---|---|\n| Final do complemento | vacinas e febre levada a sério |\n| Falta de anticorpos | imunoglobulina regular |\n| Falta de linfócitos T (SCID) | transplante |\n\n> **Na prova:** a deficiência de complemento se previne com vacina, e nenhuma está contraindicada.\n\n### Por que esta questão foi criada\n\nNa questão 24 do TEP de 2015, os irmãos do paciente foram avaliados, e um deles também tinha imunodeficiência. A banca parou no diagnóstico. A pergunta que a família faz em seguida é esta: agora que sabemos, o que se faz para não acontecer de novo?",
+  "correta": "**D: Vacinas meningocócicas ACWY e B com reforços e atendimento rápido na febre.** São as duas medidas que mudam o risco. As vacinas elevam os anticorpos, que compensam parte da falha [[Nelson, 22ª ed., cap. 173, p. 1323]], e a tabela do Tratado as recomenda de modo especial nesse grupo [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. O segundo item existe porque a proteção não é total: diante de febre inexplicada, colhe-se cultura e trata-se cedo. Vacinar e relaxar com a febre deixaria metade do plano de fora.",
+  "incorretas": {
+   "A": "**Transplante de células-tronco.** É tratamento de defeitos que estão nas células do sangue, como a imunodeficiência combinada grave. No complemento, a exceção é a deficiência de **C1q**, proteína produzida em grande parte por células mieloides, em que o transplante já foi curativo [[Nelson, 22ª ed., cap. 173, p. 1323]]. É também a única do grupo citada na tabela de transplante do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. Para C7, o risco do procedimento não se justifica.",
+   "B": "**Imunoglobulina mensal.** O frasco contém IgG, e não complemento. Serve a quem não fabrica anticorpos ou fabrica anticorpos que não funcionam [[Nelson, 22ª ed., cap. 176, p. 1346]]. Esta menina os fabrica, e por isso a vacina ajuda. A palavra \"repor\" soa bem, porque o problema é mesmo a falta de uma proteína. Antes de aceitar uma reposição, pergunte se o produto contém o que falta.",
+   "C": "**Suspender as vacinas.** É o oposto do recomendado. Na linha do complemento, a tabela do Tratado traz a palavra \"nenhuma\" para vacinas contraindicadas e considera eficazes todas as da rotina [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]. O receio nasce da regra sobre vacinas vivas nas doenças do linfócito T, aplicada fora do lugar. Aqui a suspensão retiraria justamente a melhor proteção disponível."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1197 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 173 (Complement System)",
+    "pagina": "1319 e 1323"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 176 (Approaches to Treatment of Primary Immune Deficiency Diseases)",
+    "pagina": "1346"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Gordura nas fezes e criança que não cresce: o primeiro pensamento é fibrose cística. O suor veio normal, e o hemograma mostra uma coisa que ela não costuma fazer. Os neutrófilos estão baixos, e continuam baixos.\n\n### Três sistemas, um diagnóstico\n\nA **síndrome de SHWACHMAN-DIAMOND** reúne insuficiência do pâncreas exócrino, citopenias e alterações ósseas [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 786]]. **Citopenia** é a redução de um ou mais tipos de célula do sangue. **Pâncreas exócrino** é a parte que fabrica enzimas para a digestão.\n\n| Pista do caso | O que mostra |\n|---|---|\n| Fezes gordurosas e elastase fecal baixa | o pâncreas não produz enzimas |\n| Neutrófilos baixos em vários exames | a medula falha |\n| Metáfises irregulares | o osso cresce mal |\n| Cloreto no suor normal | fala contra fibrose cística |\n\nO Nelson pede dois de três para o diagnóstico clínico: medula comprometida, pâncreas insuficiente e displasia metafisária [[Nelson, 22ª ed., cap. 517, p. 3005]]. Este menino tem os três.\n\n### A causa comum\n\nO gene mais afetado, o SBDS, participa da montagem dos **ribossomos**, as máquinas que fabricam proteínas. Ele responde por 80% a 90% dos casos [[cap. 517, p. 3004]]. Com a máquina defeituosa, medula, pâncreas e osso sofrem juntos.\n\n### Por que o hemograma nunca sai da agenda\n\nA mesma medula que hoje faz poucos neutrófilos pode piorar de duas maneiras:\n\n- **parar de funcionar**, com queda das três linhagens. A pancitopenia aparece em 21% a 44% dos pacientes [[cap. 517, p. 3005]];\n- **transformar-se**. Há risco de síndrome mielodisplásica e de leucemia aguda, na maioria das vezes **mieloide** [[cap. 517, p. 3005]]. O Tratado repete o alerta [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 786]].\n\n==O pâncreas pode melhorar com a idade; a medula precisa de vigilância contínua.== O Tratado informa que a insuficiência pancreática melhora com o tempo [[cap. 11, p. 786]]. É uma armadilha: a criança para de ter diarreia, a família relaxa, e o seguimento se perde.\n\n### O cuidado de hoje\n\n1. Enzimas pancreáticas e vitaminas [[cap. 11, p. 786]]. As que dependem da gordura para serem absorvidas são A, D, E e K.\n2. Febre com neutrófilos baixos levada ao hospital sem demora.\n3. Estimulante de neutrófilos em dose baixa, quando necessário [[cap. 11, p. 786]].\n4. Hemogramas seriados, com avaliação da medula a critério do hematologista.\n5. Cuidado com os dentes, que costumam ter problemas [[Nelson, 22ª ed., cap. 517, p. 3005]].\n\n### Mude um exame\n\n- Cloreto no suor elevado e neutrófilos normais: a fibrose cística voltaria ao topo da lista.\n- Pâncreas normal, com malformações e falência da medula: pense em anemia de FANCONI.\n\n> **Na prova:** esteatorreia com neutropenia e osso alterado. Não é fibrose cística, e a medula precisa de vigilância.\n\n### Por que esta questão foi criada\n\nO TEP de 2007, na questão 7, juntou infecções graves, fezes gordurosas, citopenias e alteração metafisária e pediu o nome da síndrome. Este menino tem a mesma doença, em fase menos dramática. A pergunta agora é o que você precisa vigiar depois de dar o nome.",
+  "correta": "**B: Falência da medula óssea e leucemia mieloide.** As duas complicações saem do mesmo lugar, a medula defeituosa. O Nelson aponta a síndrome mielodisplásica e a leucemia aguda, sobretudo a mieloide, como preocupação maior da doença [[Nelson, 22ª ed., cap. 517, p. 3005]], e o Tratado a descreve entre as falências medulares, com risco aumentado dessas neoplasias [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 786]]. O hemograma é o exame simples que pode mostrar a mudança cedo: uma nova anemia, plaquetas em queda ou células imaturas.",
+  "incorretas": {
+   "A": "**Linfoma intestinal por glúten.** Leva o raciocínio para a doença celíaca, que também dá fezes alteradas e baixo crescimento. A elastase baixa aponta para o pâncreas, e não para a mucosa do intestino. Neutropenia persistente e metáfise irregular também não entram nesse quadro. A alternativa foi construída com o sintoma mais visível, a diarreia gordurosa, e ignora os outros dois terços do caso.",
+   "C": "**Hemólise por medicamentos.** Descreve a deficiência de G6PD, uma enzima que protege a hemácia. É uma doença do sangue, e a palavra \"hemograma\" pode puxar para cá. Mas não há relato de anemia aguda ou icterícia, e o que falta neste menino é o neutrófilo. Nada nessa hipótese explicaria pâncreas e osso.",
+   "D": "**Plaquetas baixas pelo baço, na cirrose.** Leva de volta à fibrose cística com doença do fígado, que o suor normal torna improvável. Na síndrome de SHWACHMAN-DIAMOND pode haver fígado aumentado e enzimas elevadas [[Nelson, 22ª ed., cap. 517, p. 3005]], mas a queda de células nasce na medula. Procurar a causa no baço atrasaria o exame que importa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 11 (Falências medulares hereditárias)",
+    "pagina": "786 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 517 (Inherited Bone Marrow Failure Syndromes with Pancytopenia)",
+    "pagina": "3004 e 3005"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Seis infecções em dez meses. A mãe está cansada, o menino faltou à creche metade do inverno, e a frase vem pronta: \"doutor, isso não é normal\". Aqui, é. O desafio é ter certeza disso e conseguir explicar.\n\n### Quantas infecções são normais\n\nO Nelson estima de 6 a 10 infecções virais respiratórias por ano no pré-escolar típico [[Nelson, 22ª ed., cap. 164, p. 1252]]. A Santa Casa lembra a situação mais comum de infecção repetida sem imunodeficiência: a criança que **começou a frequentar creche** e passou a encontrar mais germes [[Emergências Santa Casa, 2ª ed., cap. 89, p. 1054]].\n\nSe cada resfriado dura uma ou duas semanas, a criança passa boa parte do inverno com o nariz escorrendo e com a defesa funcionando.\n\n### As perguntas que tranquilizam\n\n==O número de infecções importa menos do que o tipo, a gravidade e o que acontece entre elas.==\n\n| Pergunta | Criança saudável | Preocupa |\n|---|---|---|\n| Que infecção é? | viral, de nariz e garganta | bacteriana grave ou por germe raro |\n| Como responde? | melhora no tempo esperado | tratamento longo, sem resposta |\n| Como fica entre elas? | bem, brincando | sempre doente |\n| Cresce? | sim | perde peso ou para |\n| Precisou de hospital? | não | internações, antibiótico na veia |\n| Há casos na família? | não | mortes precoces, pais parentes |\n\nA coluna da direita segue a descrição do Tratado: infecções mais graves, longas, com baixo ganho de peso, germes oportunistas e má resposta ao tratamento [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 401 e 402]].\n\nO menino fica inteiro na coluna do meio. E não alcança nenhum dos Dez Sinais de Alerta: uma otite está longe de quatro, e não houve pneumonia [[cap. 2, p. 401]].\n\n### Por que não pedir \"só para garantir\"\n\nExame pedido sem suspeita encontra variações da idade. Uma IgA baixa aos 2 anos não permite diagnóstico [[Nelson, 22ª ed., cap. 166, p. 1285]], mas leva a novas coletas, consultas e a um rótulo. A mãe sairia mais preocupada do que entrou.\n\n### O que oferecer\n\n1. Mostrar a curva de crescimento. Uma criança que cresce assim está se defendendo bem.\n2. Reforçar a lavagem das mãos e a vacinação em dia.\n3. Combinar **o que muda o plano**: duas pneumonias em um ano, quarta otite, internação por infecção grave, sapinho que não passa, abscessos ou parada do crescimento.\n4. Marcar o retorno. Quem tem data marcada espera melhor.\n\n### Vire a chave\n\nTroque a otite por uma meningite, ou acrescente um irmão com imunodeficiência. As infecções comuns continuam as mesmas, e a conduta muda por completo.\n\n> **Na prova:** creche, vírus, crescimento normal e intervalos sadios. Explique, oriente e acompanhe.\n\n### Por que esta questão foi criada\n\nEm 2016, na questão 10, e em 2019, na questão 1, a banca perguntou quem precisa de investigação. Nas duas vezes havia alguém a encaminhar. No consultório, a situação mais frequente é a oposta, e saber não investigar também exige critério. É esse lado que esta questão treina.",
+  "correta": "**C: Explicar que o padrão é esperado, orientar prevenção e acompanhar.** A frequência cabe no que o Nelson descreve para a idade [[Nelson, 22ª ed., cap. 164, p. 1252]], e a entrada recente na creche explica o momento [[Emergências Santa Casa, 2ª ed., cap. 89, p. 1054]]. Não há infecção grave, falha de crescimento, internação ou história familiar. Acompanhar é parte ativa da conduta: a família sai sabendo o que esperar e quais sinais trazem o menino de volta antes da data.",
+  "incorretas": {
+   "A": "**Dosar imunoglobulinas e contar linfócitos.** São exames certos para quem tem suspeita de imunodeficiência [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1184]]. Este menino não tem sinal de alerta. Pedi-los para acalmar a família parece gentil, mas cria a chance de um resultado limítrofe difícil de interpretar. Se ele tivesse duas pneumonias no ano, a mesma alternativa seria a correta. O que decide é a história clínica, e não a insistência.",
+   "B": "**Azitromicina preventiva.** Antibiótico não previne resfriado, que é viral, e cinco dos seis episódios foram resfriados. A profilaxia tem lugar em crianças com imunodeficiência conhecida, e mesmo ali a evidência é limitada para a maior parte das doenças [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1191]]. Usá-la em uma criança saudável traz efeito adverso, favorece a resistência das bactérias e reforça na família a ideia de que ele é doente.",
+   "D": "**Contraindicar a creche até os 4 anos.** Reduziria a exposição, é verdade. O Tratado orienta evitar creche para a criança com imunodeficiência grave [[Tratado SBP, 4ª ed., vol. 1, seção 8, cap. 2, p. 403]], e a regra foi levada para quem não precisa dela. Para este menino, a medida custaria caro à família e apenas adiaria o encontro com os mesmos vírus. Afastar por alguns dias durante a febre é razoável. Afastar por dois anos, não."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 164 (Orientation to the Consideration of Inborn Errors of Immunity)",
+    "pagina": "1252"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 89 (Quando suspeitar de imunodeficiência)",
+    "pagina": "1054"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 8 (Alergia e imunologia), cap. 2 (Infecções de repetição em pacientes imunodeficientes)",
+    "pagina": "401, 402 e 403"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 166 (B-Cell and Antibody Deficiencies)",
+    "pagina": "1285"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1 (Erros inatos da imunidade: conceito, classificação e diagnóstico)",
+    "pagina": "1184 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2 (Erros inatos da imunidade: tratamento)",
+    "pagina": "1191 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
