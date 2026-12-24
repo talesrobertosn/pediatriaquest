@@ -3,6 +3,7 @@ import {chaveDados,gravar,ler,lerDados} from "./historico";
 import type {Dados,Tentativa} from "./tipos";
 import {aoMudarFlashcards,compararComConta,gravarProgresso} from "../flashcards/progresso";
 
+import {compararRetomada} from "./retomada";
 const tabela="ped_progresso";
 type Recibo={em:number;ids:string[]};
 export const reciboDe=(usuario:string)=>"ped:confirmacao:v1:"+usuario;
@@ -101,11 +102,12 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
     // Os flashcards vão junto, na mesma cópia. Uma versão que este site não entende fica como está na conta.
     const cartoes=compararComConta(remoto.flashcards);
     if(cartoes?.mudaLocal&&!gravarProgresso(cartoes.unido,"conta"))throw Error("Sem espaço");
-    if(mesmaSequencia(remoto.historico,historico)&&!cartoes?.mudaConta){
+    const retomada=compararRetomada(usuario,remoto.retomada);
+    if(!retomada&&mesmaSequencia(remoto.historico,historico)&&!cartoes?.mudaConta){
       if(data)confirmarHistorico(usuario,historico);
       return;
     }
-    const valores={versao:crypto.randomUUID(),dados:{...remoto,historico,...(cartoes?.mudaConta?{flashcards:cartoes.unido}:{}),exportadoEm:new Date().toISOString()}};
+    const valores={versao:crypto.randomUUID(),dados:{...remoto,historico,...(retomada?{retomada}:{}),...(cartoes?.mudaConta?{flashcards:cartoes.unido}:{}),exportadoEm:new Date().toISOString()}};
     const operacao=data
       ?cliente.from(tabela).update(valores).eq("usuario",usuario).eq("versao",data.versao)
       :cliente.from(tabela).insert({usuario,...valores});
@@ -201,6 +203,18 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
       void verificar();
     }
   }
+  let atraso=0;
+  function mudouSessao(){
+    pendente=true;
+    alterouDurante=ocupado;
+    window.clearTimeout(atraso);
+    atraso=window.setTimeout(()=>{if(ativa()&&pendente)void verificar()},350);
+  }
+  function aoOcultar(){
+    if(document.hidden&&pendente&&ativa())void verificar();
+  }
+  document.addEventListener("visibilitychange",aoOcultar);
+  window.addEventListener("ped:retomada",mudouSessao);
   window.addEventListener("ped:alteracao",alteracao);
   window.addEventListener("ped:conferir-conta",retomar);
   window.addEventListener("offline",desconectar);
@@ -211,6 +225,9 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
   return ()=>{
     ativo=false;
     pararFlashcards();
+    window.clearTimeout(atraso);
+    window.removeEventListener("ped:retomada",mudouSessao);
+    document.removeEventListener("visibilitychange",aoOcultar);
     pedido?.abort();
     window.clearTimeout(temporizador);
     window.removeEventListener("ped:alteracao",alteracao);

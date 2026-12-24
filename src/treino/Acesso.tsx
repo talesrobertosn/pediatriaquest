@@ -1,3 +1,4 @@
+import {prepararGoogle} from "./ranking/cadastro";
 import {Animado} from "../componentes/Animado";
 import {useEffect,useId,useRef,useState,type FormEvent} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
@@ -54,6 +55,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
     }
   }
   const confirmacao=useRef<HTMLInputElement>(null);
+  const [ranking,escolherRanking]=useState(true);
   const criar=modo==="criar";
   const link=modo==="link";
   function limpar(){
@@ -80,12 +82,13 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
     const endereco=email.trim();
     try{
       const {auth}=cliente;
+      if(peloGoogle)prepararGoogle(ranking);
       const resultado=peloGoogle
         ?await auth.signInWithOAuth({provider:"google",options:{redirectTo}})
         :link
           ?await auth.signInWithOtp({email:endereco,options:{emailRedirectTo:redirectTo,shouldCreateUser:false}})
           :criar
-            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{termos_versao:versaoTermos,...(campos?{ped_formacao:dadosFormacao(campos)}:{}),nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
+            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{ped_ranking_inicio:ranking?"pendente":"fora",termos_versao:versaoTermos,...(campos?{ped_formacao:dadosFormacao(campos)}:{}),nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
             :await auth.signInWithPassword({email:endereco,password:senha});
       if(resultado.error){
         const {code,status}=resultado.error;
@@ -124,6 +127,10 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
       <p role="status">Não foi possível verificar o acesso pelo Google. Você ainda pode entrar com e-mail e senha.</p>
       <button type="button" className="botao" disabled={ocupado} onClick={tentarGoogle}>Verificar Google novamente</button>
     </div>}
+    {(criar||google)&&<div className="pa-ranking">
+      <label><input type="checkbox" checked={ranking} disabled={ocupado} onChange={e=>escolherRanking(e.target.checked)}/> Incluir minha nova conta no ranking</label>
+      <p>Após 5 questões diferentes, a turma vê seu primeiro nome e o total. Se o nome já existir, acrescentamos um número. Visitantes veem iniciais e total. Você pode sair em Minha página.</p>
+    </div>}
     {google&&<button className="botao pa-google" type="button" disabled={ocupado} onClick={()=>void enviar(true)}>Continuar com Google</button>}
     {google&&!link&&<p className="pa-ou">ou use seu e-mail</p>}
     {link&&<p>Entre sem senha com o e-mail da sua conta. Abra o link neste mesmo navegador.</p>}
@@ -158,7 +165,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
           <button type="button" className="pa-ajuda" disabled={ocupado} onClick={()=>trocar("link")}>Entrar sem senha</button>}
       </>}
       <button className="botao principal" type="submit" disabled={ocupado}>
-        {ocupado?"Aguarde…":link?"Enviar link mágico":modos[modo]}{link?<Mail size={17}/>:<ArrowRight size={17}/>}
+        {ocupado?"Aguarde…":link?"Enviar link mágico":criar&&ranking?"Criar conta e participar do ranking":modos[modo]}{link?<Mail size={17}/>:<ArrowRight size={17}/>}
       </button>
     </form>
     {modo!=="entrar"&&<p>O envio de e-mails ainda está em teste com a equipe. {google&&"Para criar sua conta agora, use o Google."}</p>}
