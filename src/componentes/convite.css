@@ -90,3 +90,14 @@
 .cota-relogio .rp-areia--baixo{fill:#f9bd56}
 @media(prefers-reduced-motion:no-preference){.cota-relogio .rp-grao{animation:cota-cai .7s steps(3,end) infinite}}
 @keyframes cota-cai{to{transform:translateY(3px)}}
+
+/* O compromisso de uso, antes da primeira conta. */
+.calc-uso { max-width: 46rem; margin: 18px 0; padding: 22px clamp(16px, 4vw, 28px); background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: 20px; }
+.calc-uso h2 { margin: 0 0 12px; }
+.calc-uso ul { display: grid; gap: 10px; margin: 0 0 18px; padding-left: 1.2rem; line-height: 1.5; }
+.calc-uso__aceite { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; margin-bottom: 16px; line-height: 1.45; cursor: pointer; }
+.calc-uso__aceite input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ped-marca); }
+.calc-uso .botao { min-height: 44px; }
+.calc-uso .botao:disabled { opacity: .55; cursor: not-allowed; }
+.calc-nota { max-width: 46rem; margin: 28px auto 8px; padding: 0 16px; text-align: center; font-size: 12px; line-height: 1.5; color: var(--ped-texto-2); }
+.calc-nota a { color: inherit; }

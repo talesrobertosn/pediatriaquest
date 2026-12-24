@@ -1,12 +1,12 @@
-import { expect, it } from "vitest";
-import { RecuperarPagina } from "./RecuperarPagina";
+import { afterEach, expect, it, vi } from "vitest";
+import { podeRecarregar, RecuperarPagina } from "./RecuperarPagina";
 
 it.each([
   "Unable to preload CSS for /assets/Filtros-antigo.css",
   "Failed to fetch dynamically imported module: /assets/Treinar.js",
   "error loading dynamically imported module: /assets/Treinar.js",
   "Importing a module script failed.",
-])("oferece recuperação manual para %s", mensagem => {
+])("oferece recuperação para %s", mensagem => {
   expect(RecuperarPagina.getDerivedStateFromError(new Error(mensagem))).toEqual({ falhou: true });
 });
 
@@ -14,4 +14,16 @@ it("propaga falhas de API e de renderização sem sugerir atualização", () => 
   for (const erro of [new TypeError("Failed to fetch"), new Error("Acervo incompleto"), new Error("render")]) {
     expect(() => RecuperarPagina.getDerivedStateFromError(erro)).toThrow(erro);
   }
+});
+
+afterEach(() => { vi.unstubAllGlobals(); });
+it("atualiza sozinha uma vez, sem laço e sem internet não tenta", () => {
+  const guardado = new Map<string, string>();
+  vi.stubGlobal("sessionStorage", { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => { guardado.set(k, v); } });
+  expect(podeRecarregar(1e12, false)).toBe(false);
+  expect(podeRecarregar(1e12, true)).toBe(true);
+  expect(podeRecarregar(1e12 + 5_000, true)).toBe(false);
+  expect(podeRecarregar(1e12 + 61_000, true)).toBe(true);
+  vi.stubGlobal("sessionStorage", { getItem() { throw Error(); } });
+  expect(podeRecarregar(2e12, true)).toBe(false);
 });

@@ -257,8 +257,8 @@ ${corpo}
       +"<h2>Continue</h2>"+lista([...(antes?[a(rotaQuestao(antes),`Questão ${antes.q.numero} do TEP ${antes.prova.ano}`)]:[]),...(depois?[a(rotaQuestao(depois),`Questão ${depois.q.numero} do TEP ${depois.prova.ano}`)]:[]),...(s&&porTema.has(s)?[a(rotaTema(s),"Mais questões de "+s)]:[])]));
   }
 
-  // Calculadoras: o aviso de teste acompanha cada uma, como no aplicativo.
-  const AVISO="<p class=\"aviso\"><strong>Versão de teste.</strong> As calculadoras ainda não foram revisadas pela pediatra. Não use com paciente.</p>";
+  // Calculadoras: o aviso de uso só para estudo acompanha cada uma, como no aplicativo.
+  const AVISO="<p class=\"aviso\"><strong>Apenas para estudo.</strong> Não use para decidir a conduta de um paciente. Analise caso a caso e confira na fonte: a decisão clínica é de quem atende.</p>";
   const CALC:[string,string]=["calculadoras-pediatricas/","Calculadoras pediátricas"];
   pagina(CALC[0],"Calculadoras pediátricas: escores e curvas de crescimento",`${ferramentas.length} calculadoras de pediatria para estudo: Apgar, PECARN, Holliday-Segar, TIG, Phoenix, pressão arterial e curvas de crescimento.`,[],CALC[1],
     AVISO+"<p>Escores, contas e curvas que aparecem na prova e no plantão, com a fonte de cada um.</p>"+app("calculadoras","Abrir as calculadoras")

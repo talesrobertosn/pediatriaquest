@@ -29,7 +29,7 @@ const catalogo: Novidade[] = [
   {data:"2026-12-22", titulo:"Prova real", frase:"Veja o acerto e a distribuição por alternativa no TEP 2019.", destino:"/treinar?edicao=tep-2019&situacao=todas", capa:prova, categoria:"Provas"},
   {data:"2026-12-22", titulo:"As que mais derrubaram", frase:"Treine com o filtro de menor acerto no TEP.", destino:"/treinar?real=dificil&situacao=todas", capa:dificeis, categoria:"Provas"},
   {data:"2026-12-22", titulo:"Investiga", frase:"Explore os achados e compare hipóteses.", destino:"/investiga", capa:investiga, categoria:"Ferramenta"},
-  {data:"2026-12-22", titulo:"Calculadoras", frase:"Conheça as ferramentas de cálculo em teste.", destino:"/calculadoras", capa:calculadoras, categoria:"Ferramenta"},
+  {data:"2026-12-22", titulo:"Calculadoras", frase:"Escores, regras e contas de pediatria para estudo.", destino:"/calculadoras", capa:calculadoras, categoria:"Ferramenta"},
   {data:"2026-12-22", titulo:"Simulado Nacional", frase:"Acompanhe a prova do mês e o ranking.", destino:"/simulado-nacional", capa:simulado, categoria:"Provas"},
   {data:"2026-12-22", titulo:"Resumos", frase:"Experimente a nova leitura por assunto.", destino:"/resumos", capa:resumos, categoria:"Resumo"},
   {data:"2026-12-22", titulo:"Atlas 3D", frase:"Explore a anatomia do adulto em três dimensões.", destino:"/atlas", capa:atlas, categoria:"Ferramenta"},

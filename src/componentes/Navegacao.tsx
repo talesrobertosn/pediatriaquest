@@ -61,7 +61,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
             {link.selo && !aqui && <i className="selo-beta selo-beta--ponto" />}
           </span>
           <span className="navegacao-mobile__rotulo">{link.curto ?? link.rotulo}</span>
-          {link.selo && <span className="so-leitor">, em teste</span>}
+          {link.selo && <span className="so-leitor">, {link.selo.toLowerCase()}</span>}
         </a>;
       })}
       <button type="button" className="navegacao-mobile__menu" onClick={() => abrir("menu")} aria-haspopup="dialog" aria-expanded={!!menu}>

@@ -9,7 +9,7 @@ import {registros} from "../historico";
 import {usarNome} from "../nome";
 import type {SessaoProps} from "../tipos";
 import {estimada} from "../chaves";
-import {motivos,AVISO_PROVAVEL,type Estado} from "./motor";
+import {AVISO_PROVAVEL,type Estado} from "./motor";
 import {resumoDaQuestao} from "./ResumoDoTema";
 import {ErrosAposSessao,ResultadoRevisao} from "./RevisaoDepois";
 import {SaldoTreino} from "./SaldoTreino";
@@ -140,14 +140,6 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
       </div>
     </Secao></div>
 
-    {r.erradas.some(l=>l.item.motivo)&&<Secao titulo="Por que errei?" texto="Abra uma questão para rever a pista que passou despercebida.">
-      {Object.entries(motivos).map(([id,[nome,dica]])=>{
-        const grupo=r.erradas.filter(l=>l.item.motivo===id);
-        return grupo.length?<div key={id} className="ped-reflexao"><strong>{nome} ({grupo.length})</strong><p>{dica}</p>
-          {grupo.map(l=>{const i=l.numero-1;return <button type="button" className="botao" key={l.q.id} onClick={()=>abrir(i)}>Rever questão {i+1}</button>})}
-        </div>:null;
-      })}
-    </Secao>}
     <Secao titulo="Como foi cada questão?" texto="Toque em um número para abrir a questão com o comentário. As barras mostram o tempo de cada uma.">
       <div className="rs-cartao">
         <ul className="rs-legenda" aria-label="Legenda"><li data-situacao="certa">Certa</li><li data-situacao="errada">Errada</li>

@@ -4,21 +4,22 @@ import {chaveSessao,chaveSessoes,ler,gravar,rodadas,type Rodada} from "../histor
 import {roteiro} from "../plano/roteiro";
 import {chaveRitmo,lerPlano,planoMontado} from "../ritmo";
 import type {Estado} from "../sessao/motor";
+import {chaveFlashcards,lerProgresso} from "../../flashcards/progresso";
 import type {Dados,Questao} from "../tipos";
 import {calcular,type Emblema,type SessaoLocal} from "./motor";
 
 /** Famílias do armário, na ordem em que aparecem. Cada emblema ilustrado pertence a uma só. */
 export const FAMILIAS=[
   {id:"passos",titulo:"Primeiros passos",ids:[1,3,13,21,23]},
-  {id:"constancia",titulo:"Constância",ids:[2,14,15,16]},
-  {id:"sessoes",titulo:"Questões e sessões",ids:[4,11,9,12,22]},
-  {id:"revisao",titulo:"Revisão",ids:[6,10,17]},
-  {id:"areas",titulo:"Áreas do TEP",ids:[19,24,8,20]},
-  {id:"biblioteca",titulo:"Biblioteca",ids:[5,7,18]}
+  {id:"constancia",titulo:"Constância",ids:[27,2,28,14,36,15,16]},
+  {id:"sessoes",titulo:"Questões e sessões",ids:[4,25,26,33,29,11,9,12,34,22]},
+  {id:"revisao",titulo:"Revisão",ids:[6,30,10,17,32]},
+  {id:"areas",titulo:"Áreas do TEP",ids:[19,24,35,8,20]},
+  {id:"biblioteca",titulo:"Biblioteca",ids:[5,7,31,18]}
 ] as const;
 export type Nivel="comum"|"raro"|"lendario";
 export const NIVEIS:Record<Nivel,string>={comum:"Comum",raro:"Raro",lendario:"Lendário"};
-const RAROS=new Set([2,4,8,12,14,24]),LENDARIOS=new Set([20]);
+const RAROS=new Set([2,4,8,12,14,24,25,29,30,31,33,34]),LENDARIOS=new Set([20,26,28,35,36]);
 /** Secretos: só mostram a arte e a regra depois de conquistados. */
 const SECRETOS=new Set([15,16,17]);
 export const VITRINE_MAXIMO=3;
@@ -74,7 +75,7 @@ function montar(dados:Dados,questoes:Questao[],agora:number){
   const plano=roteiro(questoes,dados,lerPlano(),agora);
   const lidos=ler<string[]>("ped:livros:lidos",[]);
   const bruto=calcular(dados,questoes,historico,agora,planoMontado(),
-    {lidos:Array.isArray(lidos)?new Set(lidos).size:0,banco:{vistos:plano.total-plano.pendentes,total:plano.total}});
+    {lidos:Array.isArray(lidos)?new Set(lidos).size:0,cartoes:Object.values(lerProgresso().cartoes).filter(f=>f.r).length,banco:{vistos:plano.total-plano.pendentes,total:plano.total}});
   return {...bruto,plano,pendente,historico};
 }
 type Base=ReturnType<typeof montar> & {agora:number};
@@ -94,7 +95,7 @@ export function usarAlbum(dados:Dados,questoes:Questao[]){
     // A página e o aviso de conquista pedem a mesma conta: uma vez por mudança de dados.
     // Respostas dadas depois que a tela abriu também contam: o relógio é o de agora, não o da abertura.
     const instante=Math.max(agora,Date.now());
-    const dia=chaveDoDia(instante),marca=localStorage.getItem(chaveRitmo)+"|"+localStorage.getItem("ped:livros:lidos")+"|"+localStorage.getItem(chaveSessoes);
+    const dia=chaveDoDia(instante),marca=localStorage.getItem(chaveRitmo)+"|"+localStorage.getItem("ped:livros:lidos")+"|"+localStorage.getItem(chaveSessoes)+"|"+localStorage.getItem(chaveFlashcards());
     if(ultimo&&ultimo.dados===dados&&ultimo.questoes===questoes&&ultimo.dia===dia&&ultimo.marca===marca&&instante-ultimo.valor.agora<60000)return ultimo.valor;
     const valor={...montar(dados,questoes,instante),agora:instante};
     ultimo={dados,questoes,dia,marca,valor};
