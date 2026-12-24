@@ -1,7 +1,7 @@
 import {Check} from "lucide-react";
 import {GRATIS} from "../treino/cota";
 
-/** Sem conta, conta grátis e assinante: a divisão aprovada por Tales em 23/12/2026. As travas estão em treino/niveis.ts. */
+/** Sem conta, conta grátis e assinante: a divisão por recurso. As travas estão em treino/niveis.ts. */
 const linhas:[string,...(string|boolean)[]][]=[
   ["Ler as questões",true,true,true],
   ["Responder, com gabarito e comentário",false,GRATIS.questao+" a cada 24\u00a0horas","Sem limite"],
@@ -12,8 +12,9 @@ const linhas:[string,...(string|boolean)[]][]=[
   ["Cronograma até a prova","Exemplo","Exemplo",true],
   ["Como a turma respondeu",false,false,true],
   ["Simulado Nacional, quando abrir",false,"Primeira edição","Todas as edições"],
-  ["Atlas, exantemas e vacinas",true,true,true],
-  ["Calculadoras em teste, para estudo","Só ver",true,true]
+  ["Atlas 3D","Ossos","Ossos e músculos","Todas as camadas"],
+  ["Exantemas e vacinas",true,true,true],
+  ["Calculadoras em teste, para estudo","Só ver","Curvas e pressão","Todas"]
 ];
 const colunas=["Sem conta","Conta grátis","Assinante"];
 const celula=(v:string|boolean)=>typeof v==="string"?v:v?<><Check size={17} aria-hidden="true"/><span className="vd-compara__lido">Sim</span></>:<><span aria-hidden="true">–</span><span className="vd-compara__lido">Não</span></>;

@@ -19,7 +19,7 @@ export const PEDE={
   painel:"conta",
   /** Temas que mais caem, a lista inteira. */
   temas:"assinante",
-  /** O resumo depois do primeiro quarto. */
+  /** O resumo depois do trecho inicial. */
   resumoInteiro:"assinante",
   /** O cronograma da própria pessoa. A montagem de exemplo fica aberta. */
   cronograma:"assinante",
@@ -29,8 +29,14 @@ export const PEDE={
   flashcards:"conta",
   /** Preencher as calculadoras. Abrir e ver fica aberto. */
   calculadoras:"conta",
+  demaisCalculadoras:"assinante",
+  atlasCompleto:"assinante",
 } as const satisfies Record<string,Nivel>;
 export type Recurso=keyof typeof PEDE;
+
+/** As duas ferramentas interativas da capa e todos os endereços das curvas. */
+export const curvasDeCrescimento=(id:string)=>["curvas","peso-para-idade","imc-para-idade","estatura-para-idade"].includes(id);
+export const calculadoraDeConta=(id:string)=>curvasDeCrescimento(id)||id==="pressao";
 
 /**
  * null: a sessão guardada ainda está sendo conferida. Sem servidor de contas (desenvolvimento local), tudo aberto.

@@ -72,7 +72,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const longo=!livro.versao&&livros.some(l=>l.id===livro.id&&l.aprofundamento);
   const {escuro}=useTurma();
   const est=usarEstante();
-  // Sem conta, o livro já vem cortado (porta.ts): a leitura para no primeiro quarto e o convite fica no lugar do resto.
+  // Na prévia, o livro já vem cortado (porta.ts): a leitura para em até 35% e o convite fica no lugar do resto.
   const previa=previaDe(livro),semConta=usarSituacao()!=="ativa",[portao,abrirPortao]=useState(false);
   const todas=usarLigacoes(),ligacoes=previa?null:todas;
   const [visual,definirVisual]=useState(()=>lerVisual(escuro));

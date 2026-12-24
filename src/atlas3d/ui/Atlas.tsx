@@ -1,3 +1,7 @@
+import { Lock } from 'lucide-react'
+import type { Nivel } from '../../treino/niveis'
+import { camadasIniciais, permiteCamada } from '../acesso'
+import { ConviteAtlas } from './ConviteAtlas'
 import {usarFocoModal} from "../../componentes/usarFocoModal";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Motor, type Corte, type EixoCorte, type Passagem, type Vista } from '../motor/Motor'
@@ -39,15 +43,22 @@ interface Aberto { nos: number[]; titulo: string; cor?: string; sistema?: string
  * #/atlas/<região>?e=<estrutura>&f=<faixa>&lado=d|e&m=corpo. Dois modos: Locomotor (abertura) e Corpo inteiro.
  * No Ped todas as camadas são abertas: não há conta nem plano no caminho.
  */
-export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; consulta: URLSearchParams; aoFechar: () => void }) {
+export function Atlas({ nivel, segmentos, consulta, aoFechar }: { nivel: Nivel; segmentos: string[]; consulta: URLSearchParams; aoFechar: () => void }) {
   const modal=usarFocoModal();
+  const inicio = useMemo(() => camadasIniciais(nivel, lerCamadas(consulta)), [nivel, consulta])
+  const [convite, definirConvite] = useState<Grupo | undefined>(inicio.fechada)
+  const barrar = useCallback((grupos: Grupo[]) => {
+    const bloqueado = grupos.find(g => !permiteCamada(nivel, g))
+    if (bloqueado) definirConvite(bloqueado)
+    return !!bloqueado
+  }, [nivel])
   const palco = useRef<HTMLDivElement>(null)
   const motorRef = useRef<Motor | null>(null)
   const larga = usarTelaLarga('56rem')
   const [catalogo, definirCatalogo] = useState<Catalogo | null>(null)
   const [erro, definirErro] = useState<string | null>(null)
   const [progresso, definirProgresso] = useState<Record<string, number>>({})
-  const [ligados, definirLigados] = useState<Set<Grupo>>(() => new Set(lerCamadas(consulta)))
+  const [ligados, definirLigados] = useState<Set<Grupo>>(() => new Set(inicio.livres))
   const [selecao, definirSelecao] = useState<Selecao | null>(null)
   // o nome sob o cursor vive num componente à parte: passar o mouse não redesenha o atlas inteiro
   const avisarPassagem = useRef<((p: Passagem | null) => void) | null>(null)
@@ -108,7 +119,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
       if (!vivo) return
       m.registrar(cat.estruturas)
       definirCatalogo(cat)
-      const iniciais = lerCamadas(consulta)
+      const iniciais = inicio.livres
       await Promise.all(iniciais.map((g) => m.ligarGrupo(g, true)))
       if (!vivo) return
       const r = regiaoPorId(segmentos[1])
@@ -119,6 +130,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
       const alvo = e ? cat.estruturas.find((x) => x.id === e) : undefined
       if (alvo) {
         const g = grupoDe(alvo)
+        if (barrar([g])) return
         // link de um órgão (ou outra camada do corpo inteiro): o atlas já abre no Corpo inteiro
         if (SO_CORPO.has(g)) definirModo('corpo')
         if (!iniciais.includes(g)) { definirLigados((atual) => new Set([...atual, g])); await m.ligarGrupo(g, true) }
@@ -146,7 +158,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
   // aberto já no Corpo inteiro (por link): chega vendo os órgãos
   const orgaosIniciais = useRef(false)
   useEffect(() => {
-    if (orgaosIniciais.current || !catalogo || modo !== 'corpo') return
+    if (nivel !== 'assinante' || orgaosIniciais.current || !catalogo || modo !== 'corpo') return
     orgaosIniciais.current = true
     if (!ligados.has('orgao')) mudarGrupoRef.current?.('orgao', true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -209,10 +221,11 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
   const mudarGrupo = useCallback(async (g: Grupo, ligar: boolean, depois?: () => void) => {
     const m = motorRef.current
     if (!m) return
+    if (ligar && barrar([g])) return
     definirLigados((atual) => { const novo = new Set(atual); if (ligar) novo.add(g); else novo.delete(g); return novo })
     await m.ligarGrupo(g, ligar)
     depois?.()
-  }, [])
+  }, [barrar])
   mudarGrupoRef.current = mudarGrupo
   const alternarGrupo = useCallback((g: Grupo) => mudarGrupo(g, !ligados.has(g)), [ligados, mudarGrupo])
 
@@ -248,6 +261,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
     if (!m || !idxArvore) return
     const ids = [...new Set(a.nos.flatMap((n) => idxArvore.ids.get(n) ?? []))]
     const grupos = [...new Set(ids.map((id) => m.grupoDe(id)).filter(Boolean) as Grupo[])]
+    if (barrar(grupos)) return
     definirPreset(null); definirContexto(false)
     m.selecionar(null)
     // região de membro escondia o tronco: o sistema mostra onde ele estiver
@@ -261,7 +275,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
     // o navegador do sistema assume o lugar do Explorar (o nome do sistema fica no botão do topo)
     definirExplorar(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idxArvore, ligados, mudarGrupo, regiaoId, larga])
+  }, [idxArvore, ligados, mudarGrupo, regiaoId, larga, barrar])
   const abrirSistema = (s: Sistema) => { if (!idxArvore) return; abrir({ nos: nosDoSistema(idxArvore, s), titulo: s.nome, cor: s.cor, sistema: s.id }) }
   const abrirNo = (no: number) => {
     if (!idxArvore) return
@@ -287,13 +301,13 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
       if (regiaoId && REGIOES.some((r) => r.id === regiaoId)) { definirRegiaoId(null); m.definirRegiao(null) }
       m.enquadrarTudo()
       // já entra vendo os órgãos no lugar
-      if (!ligados.has('orgao')) mudarGrupo('orgao', true)
+      if (nivel === 'assinante' && !ligados.has('orgao')) mudarGrupo('orgao', true)
     }
     if (larga) definirExplorar(true)
     const q = new URLSearchParams()
     if (novo === 'corpo') q.set('m', 'corpo')
     navegar(`/atlas${q.toString() ? `?${q}` : ''}`, true)
-  }, [modo, ligados, regiaoId, larga, mudarGrupo, soltarIsolamento])
+  }, [modo, ligados, regiaoId, larga, mudarGrupo, soltarIsolamento, nivel])
 
   // ---------- ações da seleção ----------
   const focarSelecao = () => { if (selecao) motorRef.current?.focar([selecao.id], selecao.faixa) }
@@ -331,6 +345,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
     const m = motorRef.current
     if (!m) return
     const g = grupoDe(e)
+    if (barrar([g])) return
     const continuar = () => { m.selecionar({ id: e.id }); m.focar([e.id]) }
     // a estrutura pode estar fora da região atual ou numa camada desligada; ir para um órgão leva ao Corpo inteiro
     if (regiao && !caixasDaRegiao(regiao, lado).some((c) => c.intersectsBox(m.caixaDe([e.id])))) { definirRegiaoId(null); m.definirRegiao(null) }
@@ -400,6 +415,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
   // ---------- teclado ----------
   useEffect(() => {
     const tecla = (ev: KeyboardEvent) => {
+      if (convite) { if (ev.key === 'Escape') definirConvite(undefined); return }
       if ((ev.target as HTMLElement)?.closest('input, textarea, [contenteditable]')) return
       const m = motorRef.current
       if (!m) return
@@ -479,13 +495,14 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
   const alternarRelacao = (x: Relacao) => {
     const novo = new Set(ativas)
     if (novo.has(x)) novo.delete(x); else novo.add(x)
+    if (novo.has(x) && registro && indice && pontos && mundo && estrutura) {
+      const precisa = montarRelacoes(registro, indice, estrutura.s, new Set([x]), pontos, mundo).precisa
+      if (barrar([...precisa])) return
+      for (const g of precisa) if (!ligados.has(g)) mudarGrupo(g, true)
+    }
     definirAtivas(novo)
     // áreas do modelo ficam no osso: a camada de ossos precisa estar ligada
     if (novo.has(x) && !registro && areasMusculo.length && !ligados.has('osso')) mudarGrupo('osso', true)
-    if (!novo.has(x) || !registro || !indice || !pontos || !mundo || !estrutura) return
-    // liga a camada que a relação precisa (nervos, por exemplo)
-    const precisa = montarRelacoes(registro, indice, estrutura.s, new Set([x]), pontos, mundo).precisa
-    for (const g of precisa) if (!ligados.has(g)) mudarGrupo(g, true)
   }
   const alternarContexto = () => {
     const m = motorRef.current
@@ -512,14 +529,15 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
   const aplicarPreset = (p: Preset) => {
     const m = motorRef.current
     if (!m || !indice) return
-    if (modo !== 'ortopedia') trocarModo('ortopedia')
-    escolherRegiao(p.regiao, lado === 'ambos' ? 'd' : lado)
-    definirAberto(null); definirContexto(false)
-    definirPreset(p)
     const existe = (id: string) => m.existe(id)
     const lado1: Estrutura['s'] = lado === 'e' ? 'e' : 'd'
     const ids = p.chaves.flatMap((c) => indice.porChave.get(c)?.ids ?? []).map((b) => idNoLado(b, lado1, existe)).filter(Boolean) as string[]
     const grupos = new Set(ids.map((id) => m.grupoDe(id)).filter(Boolean) as Grupo[])
+    if (barrar([...grupos])) return
+    if (modo !== 'ortopedia') trocarModo('ortopedia')
+    escolherRegiao(p.regiao, lado === 'ambos' ? 'd' : lado)
+    definirAberto(null); definirContexto(false)
+    definirPreset(p)
     for (const g of grupos) if (!ligados.has(g)) mudarGrupo(g, true)
     m.isolar(ids)
     definirIsolado(true)
@@ -545,6 +563,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
     const m = motorRef.current
     if (!m) return false
     const gs = gruposDoTema(t, lista)
+    if (barrar([...gs, ...lista.map(grupoDe)])) return false
     // um recorte de região esconderia o grupo: o teste usa o corpo todo
     if (regiaoId) { definirRegiaoId(null); m.definirRegiao(null) }
     await Promise.all(gs.filter((g) => !ligados.has(g)).map((g) => mudarGrupo(g, true)))
@@ -707,6 +726,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
           <button key={g} type="button" aria-pressed={ligados.has(g)} onClick={() => alternarGrupo(g)} title={GRUPOS[g].rotulo}
             className={corpo && SO_CORPO.has(g) && !SO_CORPO.has(gruposBarra[i - 1]) ? 'at-camada--inicio-corpo' : undefined}>
             <span className="at-ponto" style={{ background: hex(GRUPOS[g].cor) }} />
+            {!permiteCamada(nivel, g) && <span className="at-cadeado" aria-label={nivel === 'visitante' && g === 'musculo' ? 'requer conta' : 'para assinantes'}><Lock size={12} /></span>}
             <span className="at-camada-rotulo">{GRUPOS[g].rotulo.split(' ')[0]}</span>
             {ligados.has(g) && (progresso[g] ?? 0) < 1 && <span className="at-mini-progresso" style={{ ['--p' as string]: `${Math.round((progresso[g] ?? 0) * 100)}%` }} />}
           </button>
@@ -757,6 +777,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
       {/* estados */}
       {!catalogo && !erro && <div className="atlas__carregando" role="status"><span className="at-espera" aria-hidden="true" /><p>Montando o esqueleto…</p></div>}
       {catalogo && carregando.length > 0 && <div className="atlas__aviso-carga">Carregando {carregando.map((g) => GRUPOS[g].rotulo.toLowerCase()).join(', ')}… {Math.round(Math.min(...carregando.map((g) => progresso[g] ?? 0)) * 100)}%</div>}
+      {convite && <ConviteAtlas visitante={nivel === 'visitante'} grupo={convite} fechar={() => definirConvite(undefined)} />}
       {aviso && <div className="atlas__aviso" role="status">{aviso}</div>}
       {erro && <div className="atlas__carregando"><p>{erro}</p><button type="button" className="at-ouro at-ouro--curto" onClick={() => location.reload()}>Tentar de novo</button></div>}
       {catalogo && !guia && !pref.dicasVistas && !personalizar && !estudo && !estrutura && (larga || !explorar) && (
@@ -773,7 +794,7 @@ export function Atlas({ segmentos, consulta, aoFechar }: { segmentos: string[]; 
 }
 
 function lerCamadas(consulta: URLSearchParams): Grupo[] {
-  const c = consulta.get('c')?.split(',').filter((g): g is Grupo => g in GRUPOS)
+  const c = consulta.get('c')?.split(',').filter((g): g is Grupo => Object.hasOwn(GRUPOS, g))
   return c?.length ? c : ['osso']
 }
 export { hex }
