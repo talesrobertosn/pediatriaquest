@@ -1,10 +1,9 @@
 import {useEffect,useState} from "react";
-import {RotateCw} from "lucide-react";
 import {BotoesConta} from "../../componentes/ConviteConta";
 import {useTurma} from "../../componentes/Turma";
 import {contaDoEstudo} from "../historico";
 import {usarSituacao} from "../situacaoConta";
-import {buscarRanking,type Leitura,type Periodo} from "./api";
+import {buscarRanking,intervaloRanking,type Leitura,type Periodo} from "./api";
 import {Lista,Podio,QuemSubiu} from "./Lista";
 import {PerfilRanking} from "./Perfil";
 import {questoes} from "./regras";
@@ -28,14 +27,12 @@ export default function PaginaRanking(){
   },[ativa,visitante,periodo,vez]);
   useEffect(()=>{
     const atualizar=()=>{if(!document.hidden)refazer(n=>n+1)};
-    const intervalo=window.setInterval(atualizar,60000);
-    window.addEventListener("ped:confirmacao",atualizar);
+    const intervalo=window.setInterval(atualizar,intervaloRanking);
     window.addEventListener("ped:ranking",atualizar);
     window.addEventListener("online",atualizar);
     document.addEventListener("visibilitychange",atualizar);
     return ()=>{
       window.clearInterval(intervalo);
-      window.removeEventListener("ped:confirmacao",atualizar);
       window.removeEventListener("ped:ranking",atualizar);
       window.removeEventListener("online",atualizar);
       document.removeEventListener("visibilitychange",atualizar);
@@ -51,11 +48,8 @@ export default function PaginaRanking(){
   return <div className="rk">
     <header className="rk-topo">
       <h1>Ranking</h1>
-      <p>Quem mais respondeu questões na turma. Conta o volume, não o acerto: cada questão diferente vale um ponto.</p>
       {!semLista&&leitura?.estado!=="fechado"&&<div className="rk-periodo" role="group" aria-label="Período do ranking">
         {PERIODOS.map(([id,nome])=><button key={id} type="button" aria-pressed={periodo===id} onClick={()=>trocar(id)}>{nome}</button>)}
-        <button type="button" className="rk-atualizar" onClick={recarregar} aria-label="Atualizar o ranking" title="Atualizar"><RotateCw size={17} aria-hidden="true"/></button>
-        {r?.atualizado&&<small>Atualizado às {new Date(r.atualizado).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</small>}
       </div>}
     </header>
 
@@ -68,8 +62,7 @@ export default function PaginaRanking(){
         visitante?null:leitura.estado==="fechado"?<div className="rk-aviso"><h2>O ranking ainda não abriu</h2>
           <p>Estamos terminando de ligar a contagem da turma. As questões que você responde com a conta aberta já ficam guardadas e vão contar.</p>
           <a className="botao principal" href="#/treinar">Responder questões</a></div>:
-        <div className="rk-aviso" role="alert"><h2>Não conseguimos carregar o ranking</h2><p>Confira a conexão e tente de novo.</p>
-          <button type="button" className="botao" onClick={recarregar}>Tentar de novo</button></div>}
+        <div className="rk-aviso" role="alert"><h2>Não conseguimos carregar o ranking</h2><p>Confira a conexão. A lista será consultada novamente.</p></div>}
       </Podio>
       {visitante?<aside className="rk-voce" aria-labelledby="rk-convite"><h2 id="rk-convite">{semLista?"Entre para ver o ranking":"Entre para participar"}</h2>
           <p>{semLista?"Com a conta, você acompanha a turma e escolhe se quer aparecer, com um apelido.":"Sem conta, você vê só as iniciais. Com ela, você vê os apelidos, a sua posição e quanto falta para subir. Aparecer na lista é opcional."} Criar não pede cartão.</p><BotoesConta/></aside>:
@@ -84,7 +77,7 @@ export default function PaginaRanking(){
       <dl>
         <div><dt>O que conta</dt><dd>Questões diferentes, com resposta corrigida e a conta aberta. Refazer a mesma não soma. No empate, fica à frente quem entrou antes.</dd></div>
         <div><dt>Quando muda</dt><dd>A lista é refeita a cada 10 minutos. O período de 7 dias dá chance a quem começou agora.</dd></div>
-        <div><dt>Quem aparece</dt><dd>Quem participa pelo cadastro ou por Minha página{r?", a partir de "+questoes(r.minimo)+" respondidas":""}. A turma vê o apelido e o total{r?.movimento?", e os emblemas e os dias seguidos de quem quiser mostrar":""}. E-mail e acertos não aparecem. <a href="#/minha-pagina/ranking">Alterar nome ou sair do ranking</a>.</dd></div>
+        <div><dt>Quem aparece</dt><dd>Participantes, incluindo contas de teste{r?", a partir de "+questoes(r.minimo)+" respondidas":""}. A turma vê o apelido e o total{r?.movimento?", e os emblemas e os dias seguidos de quem quiser mostrar":""}. E-mail e acertos não aparecem. <a href="#/minha-pagina/ranking">Alterar nome ou sair do ranking</a>.</dd></div>
       </dl>
     </section>
   </div>;
