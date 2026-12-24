@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from "react";
 import {BookOpen,Check,RotateCcw,Search,Target,X} from "lucide-react";
-import {Personagem} from "../componentes/Personagem";
+import folha from "../arte/novidades/prova.webp";
 import {exemplo} from "./exemplo";
 
 /** Responder e ver o comentário. Vive só na tela: não grava tentativa, conta nem endereço. */
@@ -21,12 +21,12 @@ export function Demonstracao({nome}:{nome:string}){
   const outras=exemplo.opcoes.filter(o=>o.letra!==exemplo.certa).sort((a,b)=>Number(b.letra===marcada)-Number(a.letra===marcada));
   const [antes,pista,depois]=exemplo.enunciado;
   return <section className="vd-secao vd-demo" id="experimentar" tabIndex={-1} aria-labelledby="vd-demo">
-    <header className="vd-cabeca"><p className="ini-selo">O valor está no comentário</p>
-      <h2 id="vd-demo">Ficou entre duas alternativas? <em>É aí que o comentário faz diferença.</em></h2>
+    <header className="vd-cabeca" data-revelar><p className="vd-sobre">O valor está no comentário</p>
+      <h2 id="vd-demo">Ficou entre duas alternativas? <em>É aí que o comentário faz diferença.</em></h2>
       <p>Saber que errou é pouco. O comentário mostra o que decidia a questão e por que a sua alternativa parecia certa. {nome?nome+", responda":"Responda"} esta e veja.</p></header>
-    <div className="vd-demo__quadro" data-respondida={!!marcada}>
+    <div className="vd-demo__quadro" data-revelar data-respondida={!!marcada}>
       <div className="vd-demo__questao">
-        <p className="vd-demo__selo">Exemplo sem conteúdo médico, só para mostrar como funciona</p>
+        <p className="vd-previa__presente">Exemplo sem conteúdo médico, só para mostrar como funciona</p>
         <p className="vd-demo__enunciado">{antes}{marcada?<mark>{pista}</mark>:pista}{depois}</p>
         <ul className="vd-demo__opcoes">{exemplo.opcoes.map((o,i)=>{
           const estado=!marcada?"":o.letra===exemplo.certa?"certa":o.letra===marcada?"errada":"";
@@ -35,7 +35,7 @@ export function Demonstracao({nome}:{nome:string}){
             <b>{o.letra}</b><span>{o.texto}</span>
             {estado&&<span className="vd-demo__marca">{estado==="certa"?<Check size={18} aria-hidden="true"/>:<X size={18} aria-hidden="true"/>}{estado==="certa"?"Correta":"Você marcou"}</span>}
           </button></li>})}</ul>
-        {marcada&&<button type="button" className="botao" onClick={()=>escolher("")}><RotateCcw size={16} aria-hidden="true"/> Responder de novo</button>}
+        {marcada&&<button type="button" className="botao vd-botao-contorno" onClick={()=>escolher("")}><RotateCcw size={16} aria-hidden="true"/> Responder de novo</button>}
       </div>
       {minha?<div className="vd-demo__comentario">
         <h3 ref={resultado} tabIndex={-1}>{acertou?"Você acertou. Confira se foi pelo motivo certo.":`Você marcou a ${marcada}. Veja o que aconteceu.`}</h3>
@@ -47,10 +47,10 @@ export function Demonstracao({nome}:{nome:string}){
           <div><dt><BookOpen size={18} aria-hidden="true"/> Onde revisar</dt><dd>Numa questão de pediatria, aqui ficam os livros usados e o resumo do tema, quando existem.</dd></div>
         </dl>
       </div>:<div className="vd-demo__espera">
-        <Personagem quem="tata" movimento="aceno" tamanho={120} quieto/>
+        <img src={folha} alt="" width="612" height="304" loading="lazy" decoding="async"/>
         <p><strong>Marque uma alternativa.</strong> O comentário aparece aqui e começa pela que você escolher.</p>
       </div>}
     </div>
-    <p className="vd-nota vd-nota--esquerda">Nem toda questão tem comentário. Eles começaram pelo TEP, citam os livros usados e ainda passarão pela revisão da pediatra.</p>
+    <p className="vd-nota">Nem toda questão tem comentário. Eles começaram pelo TEP, citam os livros usados e ainda passarão pela revisão da pediatra.</p>
   </section>;
 }

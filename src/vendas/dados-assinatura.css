@@ -1,0 +1,9 @@
+.cad .cad-ouro{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;background:#ffe4a1;color:#58390c;font-size:.83rem;font-weight:750;border:1px solid #dbb457;line-height:1.4}
+.cad-pessoa .cad-ouro{margin:5px 0}
+.cad .cad-assinatura{display:grid;gap:14px;justify-items:start}
+.cad-assinatura :is(p,h2,h3){margin:0}
+.cad-assinatura .ck__link{color:var(--ped-marca-forte);font-family:inherit}
+.cad-financas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));width:100%;margin:0;gap:10px}
+.cad-financas div{border:1px solid var(--ped-traco);border-radius:14px;padding:14px}
+.cad-financas dt{font-size:.85rem;color:var(--ped-texto-2)}
+.cad-financas dd{font-weight:750;margin:4px 0 0}

@@ -1,18 +1,14 @@
-import {useEffect,useMemo,useState,type CSSProperties,type ReactNode} from "react";
-import {ArrowRight,BookOpen,CalendarDays,Clock3,Star} from "lucide-react";
-import {Personagem} from "../componentes/Personagem";
-import {amigos,nomes,useTurma} from "../componentes/Turma";
-import {ler} from "../treino/historico";
+import {useState,type ReactNode} from "react";
+import {ArrowRight} from "lucide-react";
+import {useTurma} from "../componentes/Turma";
 import {DATA_PROVAVEL_TEP,duracao,lerPlano} from "../treino/ritmo";
 import {chaveDoDia,somarDias} from "../util/dia";
-import {usarProximidade} from "./usarProximidade";
-import {biblioteca,type ResumoBiblioteca} from "./dados";
 
 const fundos=import.meta.glob("../arte/casa/*.webp",{eager:true,import:"default"}) as Record<string,string>;
 const tamanhos:Record<string,[number,number]>={ranking:[1620,540],revisao:[1620,540],quintal:[2172,724]};
-export type Lugar="biblioteca"|"calculadoras"|"cronograma"|"desempenho"|"quintal"|"ranking"|"resumos"|"revisao"|"treinar"|"varanda";
+export type Lugar="biblioteca"|"calculadoras"|"cronograma"|"cronograma-capa"|"desempenho"|"quintal"|"ranking"|"resumos"|"revisao"|"treinar"|"varanda";
 
-/** Um cenário pintado da casa como fundo de um quadro: de dia no tema claro, à noite no escuro. */
+/** Um cenário pintado da casa: de dia no tema claro, à noite no escuro. */
 export function Cena({lugar}:{lugar:Lugar}){
   const {escuro}=useTurma();
   const [largura,altura]=tamanhos[lugar]??[1254,410];
@@ -27,87 +23,6 @@ export function Cabeca({id,titulo,texto,children,centro}:{id:string;titulo:strin
   </header>;
 }
 
-const lombadas=["Neonatologia","Infectologia","Respiratório","Crescimento e nutrição","Imunizações","Emergência",
-  "Adolescência","Cardio","Gastro","Neuro","Hemato-onco","Endócrino","Nefro"];
-/** A estante de resumos: cada lombada é um resumo publicado, na cor da área. */
-export function Estante({semNumeros=false}:{semNumeros?:boolean}){
-  const {alvo,perto}=usarProximidade();
-  const [resumos,definir]=useState<ResumoBiblioteca[]|null>(null);
-  const [falhou,falhar]=useState(false);
-  const [foco,focar]=useState<ResumoBiblioteca|null>(null);
-  useEffect(()=>{if(!perto)return;let ativo=true;biblioteca().then(l=>{if(ativo)definir(l)},()=>{if(ativo)falhar(true)});return ()=>{ativo=false}},[perto]);
-  const areas=useMemo(()=>[...new Set((resumos??[]).map(r=>r.area))].sort((a,b)=>a.localeCompare(b,"pt-BR")),[resumos]);
-  const salvo=ler<{id:string;titulo:string}|null>("ped:livros:ultimo",null);
-  const lidosSalvos=ler<string[]>("ped:livros:lidos",[]);
-  const lidos=new Set(Array.isArray(lidosSalvos)?lidosSalvos:[]);
-  const lendo=resumos?.find(r=>r.id===salvo?.id)??null;
-  const sugestao=lendo??resumos?.find(r=>!lidos.has(r.id))??resumos?.[0]??null;
-  const feitos=resumos?.filter(r=>lidos.has(r.id)).length??0;
-  return <section ref={alvo} className="ini-estante" aria-labelledby="ini-estante-titulo">
-    <div className="ini-estante__texto">
-      <p className="ini-selo"><BookOpen size={15} aria-hidden="true"/> Biblioteca de resumos</p>
-      <h3 id="ini-estante-titulo"><a href="#/resumos">Resumos do TEP, área por área.</a></h3>
-      <p>{resumos&&!semNumeros?<><b>{resumos.length} resumos</b> em {areas.length} áreas{feitos>0?<>, {feitos} {feitos===1?"lido":"lidos"}</>:null}. </>:null}
-        Material de estudo para o TEP. Não use para orientar atendimento.</p>
-      {sugestao&&<a className="ini-ficha" href={"#/resumos/"+encodeURIComponent(sugestao.id)}>
-        <span className="ini-ficha__selo">{lendo?<><Clock3 size={14} aria-hidden="true"/> Continue de onde parou</>:<><Star size={14} aria-hidden="true"/> Um resumo para começar</>}</span>
-        <strong>{sugestao.titulo}</strong>
-        <span>{sugestao.area} · cerca de {sugestao.minutos} min de leitura <ArrowRight size={15} aria-hidden="true"/></span>
-      </a>}
-      <a className="botao" href="#/resumos"><BookOpen size={17} aria-hidden="true"/> Abrir a biblioteca</a>
-    </div>
-    <div className="ini-estante__movel" onMouseLeave={()=>focar(null)}>
-      {falhou?<p className="ini-nota">Não foi possível abrir a estante agora. <a href="#/resumos">Ir para a biblioteca</a></p>:
-      <ul className="ini-lombadas" aria-label="Resumos publicados" aria-busy={!resumos}>
-        {resumos?areas.flatMap(area=>resumos.filter(r=>r.area===area).map(r=>
-          <li key={r.id}><a className="ini-lombada" href={"#/resumos/"+encodeURIComponent(r.id)} data-lido={lidos.has(r.id)}
-            style={{"--alt":Math.min(1,.58+r.minutos/24),backgroundPosition:Math.max(0,lombadas.indexOf(area))*100/12+"% center"} as CSSProperties}
-            onMouseEnter={()=>focar(r)} onFocus={()=>focar(r)} onBlur={()=>focar(null)}>
-            <span className="ini-so-leitor">{r.titulo}, {r.area}, cerca de {r.minutos} minutos{lidos.has(r.id)?", lido":""}</span>
-          </a></li>)):
-          Array.from({length:24},(_,i)=><li key={i}><span className="ini-lombada ini-lombada--vazia" data-tom={i%6} style={{"--alt":.7+(i%4)*.08} as CSSProperties}/></li>)}
-      </ul>}
-      <p className="ini-placa" aria-hidden="true">{foco?<><b>{foco.titulo}</b><span>{foco.area} · cerca de {foco.minutos} min</span></>:
-        <><b>Cada lombada é um resumo</b><span>A cor acompanha a área. Toque para abrir.</span></>}</p>
-    </div>
-  </section>;
-}
-
-/** A turma parada, num retrato: o convite para conhecer os três. */
-export function QuadroTurma(){
-  const {guia}=useTurma();
-  return <a className="ini-turma" href="#/sobre">
-    <span className="ini-turma__retratos" aria-hidden="true">{amigos.map(q=><Personagem key={q} quem={q} tamanho={112} quieto/>)}</span>
-    <span className="ini-turma__texto">
-      <span className="ini-selo">O projeto</span>
-      <strong>Conheça a turma</strong>
-      <span>Gigi, Pepê e Tatá moram aqui. Hoje a sua companhia é {nomes[guia]}: descubra os gestos de cada um e em que pé está o Ped Questões.</span>
-      <b>Ver o projeto <ArrowRight size={16} aria-hidden="true"/></b>
-    </span>
-  </a>;
-}
-
-/** O convite do cronograma, com a estufa ao fundo. */
-export function CartaoCronograma(){
-  const passos=[
-    ["Você diz a data e o seu tempo","A data do TEP, os minutos de cada dia e os dias de folga."],
-    ["Ele monta o caminho","Questões novas distribuídas por tema, com as revisões no dia em que vencem."],
-    ["E se ajusta sozinho","Respondeu a mais ou a menos, o plano refaz a conta. Você pode reservar a reta final só para rever."],
-  ];
-  return <section className="ini-crono" aria-labelledby="ini-crono-titulo">
-    <Cena lugar="cronograma"/>
-    <div className="ini-crono__texto">
-      <p className="ini-selo ini-selo--claro"><CalendarDays size={15} aria-hidden="true"/> Cronograma</p>
-      <h3 id="ini-crono-titulo">Um plano que cabe no seu dia</h3>
-      <p>Você não precisa decidir o que estudar a cada manhã. O cronograma mostra a lista de hoje e a semana inteira, um pouco por dia.</p>
-      <a className="ini-botao-cena" href="#/cronograma">Montar meu cronograma <ArrowRight size={17} aria-hidden="true"/></a>
-    </div>
-    <ol className="ini-crono__passos">
-      {passos.map(([titulo,texto],i)=><li key={titulo}><b aria-hidden="true">{i+1}</b><span><strong>{titulo}</strong>{texto}</span></li>)}
-    </ol>
-  </section>;
-}
-
 const RITMOS=[5,10,20,30];
 /** A conta até a prova: ritmo por dia vezes os dias até a data que a pessoa informar. Nenhuma data é presumida. */
 export function AteAProva(){
@@ -116,13 +31,11 @@ export function AteAProva(){
   const [data,definir]=useState(()=>{const salva=lerPlano().dataProva;return salva>hoje?salva:DATA_PROVAVEL_TEP>hoje?DATA_PROVAVEL_TEP:""});
   const dias=data?Math.round((Date.parse(data)-Date.parse(hoje))/86400000):null;
   const total=dias!==null&&dias>0?dias*ritmo:null;
-  return <section className="ini-conta" aria-labelledby="ini-conta-titulo">
-    <div className="ini-conta__texto">
-      <p className="ini-selo">Seu tempo rende mais aqui</p>
-      <h3 id="ini-conta-titulo">Um pouco por dia, <em>até o dia da prova.</em></h3>
-      <p>No celular, no intervalo do plantão. No computador, em casa. O histórico fica neste navegador, e você pode guardar uma cópia na página de desempenho.</p>
-    </div>
-    <div className="ini-conta__quadro">
+  return <section className="ini-nivel ini-aberta" aria-labelledby="ini-conta-titulo">
+    <Cena lugar="cronograma-capa"/>
+    <div className="ini-aberta__papel ini-conta">
+      <h2 id="ini-conta-titulo">Um pouco por dia, até a prova</h2>
+      <p>Diga a data e o seu tempo. O cronograma distribui questões novas e revisões, e refaz a conta quando o dia não sai como planejado.</p>
       <fieldset>
         <legend>Quantas questões por dia?</legend>
         <div className="ini-conta__ritmos">{RITMOS.map(n=>

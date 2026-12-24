@@ -1,10 +1,12 @@
+import type {ReactNode} from "react";
 import {ArrowRight} from "lucide-react";
 import {ferramentas} from "../../nucleo/catalogo";
 import {Objeto} from "../componentes/Objeto";
-import {Personagem} from "../componentes/Personagem";
-import {useTurma} from "../componentes/Turma";
-import type {Questao} from "../treino/tipos";
-import {AteAProva,Cabeca,Estante,QuadroTurma} from "./Comuns";
+import {AteAProva,Cabeca,Cena} from "./Comuns";
+import {Estante} from "./Estante";
+import {Quadros} from "./Quadros";
+import {Especialidades} from "./Especialidades";
+import {FaixaNovidades} from "./FaixaNovidades";
 import {usarCatalogo,numerosDoAcervo} from "./dados";
 
 const passos=[
@@ -15,9 +17,8 @@ const passos=[
 ];
 
 /** As seções da vitrine do visitante, abaixo das ferramentas. */
-export default function Vitrine({questoes}:{questoes:Questao[]|null}){
+export default function Vitrine({amostra}:{amostra:ReactNode}){
   const provas=usarCatalogo();
-  const {guia}=useTurma();
   const n=provas?numerosDoAcervo(provas):null;
   return <>
     <section className="ini-nivel ini-metodo" aria-labelledby="ini-metodo-titulo">
@@ -29,29 +30,23 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
           <p>{p.texto}</p>
         </li>)}
       </ol>
-      <p className="ini-metodo__nota">O Ped Questões está em fase de teste. <a href="#/planos">Conheça os planos</a>.</p>
     </section>
 
-    <section className="ini-nivel" aria-labelledby="ini-dentro-titulo">
-      <Cabeca id="ini-dentro-titulo" titulo="Resumos para ler e revisar"/>
-      <div className="ini-galeria">
-        <Estante/>
-        <QuadroTurma/>
-      </div>
-    </section>
+    {amostra}
+    <Estante/>
+    <Quadros/>
+    <Especialidades/>
+    <AteAProva/>
+    <FaixaNovidades/>
 
-    <section className="ini-nivel" aria-labelledby="ini-plano-titulo">
-      <Cabeca id="ini-plano-titulo" titulo="Um plano até a prova"/>
-      <AteAProva/>
-    </section>
-
-    <section className="ini-nivel ini-convite" aria-labelledby="ini-convite-titulo">
-      <Personagem quem={guia} movimento="aceno" tamanho={120} quieto/>
-      <div>
-        <h2 id="ini-convite-titulo">Comece pela primeira questão.</h2>
+    <section className="ini-nivel ini-aberta ini-aberta--virada" aria-labelledby="ini-convite-titulo">
+      <Cena lugar="varanda"/>
+      <div className="ini-aberta__papel">
+        <h2 id="ini-convite-titulo">Comece pela primeira questão</h2>
         <p>Escolha uma prova ou um tema e responda. A revisão e o cronograma se organizam a partir das suas respostas.</p>
+        <div className="ini-aberta__acoes"><a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={18} aria-hidden="true"/></a>
+          <a className="link-casa" href="#/planos">Conhecer os planos</a></div>
       </div>
-      <a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={18} aria-hidden="true"/></a>
     </section>
 
     <section className="ini-nivel ini-sobre" aria-labelledby="ini-sobre-titulo">

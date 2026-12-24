@@ -1,3 +1,4 @@
+import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import altaDia from "../arte/casa/biblioteca-alta-dia.webp";
 import altaNoite from "../arte/casa/biblioteca-alta-noite.webp";
@@ -13,6 +14,7 @@ import {
 } from "./dados";
 import {usarIndiceLivros,usarLivro,usarTextos,fichaAberta} from "./arquivos";
 import {previaDe} from "./porta";
+import {LIMITES} from "../treino/cota";
 import {usarAcesso} from "../treino/niveis";
 import {ExigeConta,PortaoConta} from "../componentes/ConviteConta";
 import {areasNaEstante,Capa,Catalogo} from "./Estante";
@@ -80,7 +82,7 @@ function Salao({livros}:{livros:Livro[]}){
   const est=usarEstante();
   // Quantas questões cada tema tem é o ranking dos temas: sem conta, essas contas não aparecem.
   const temas=usarAcesso("temas"),todas=usarLigacoes(),ligacoes=temas==="livre"?todas:null;
-  const semConta=usarAcesso("resumoInteiro")==="fechado",[portao,abrirPortao]=useState(false);
+  const previas=usarAcesso("resumoInteiro")==="fechado",semConta=usarAcesso("painel")==="fechado",[portao,abrirPortao]=useState(false);
   const [busca,buscar]=usarSessao("busca","");
   const [area,escolher]=usarSessao("area","");
   const [grupo,filtrar]=usarSessao("grupo","Todos");
@@ -91,7 +93,7 @@ function Salao({livros}:{livros:Livro[]}){
 
   const leitura=useCallback((l:Livro)=>leituraDe(l,est.leituras,est.lidos),[est.leituras,est.lidos]);
   const nQuestoes=useCallback((l:Livro)=>separarQuestoes(questoesDoResumo(ligacoes,l)).provas.length,[ligacoes]);
-  const {valor:textos,tentar}=usarTextos(busca,semConta);
+  const {valor:textos,tentar}=usarTextos(busca,previas);
   const pesquisaveis=useMemo(()=>livros.map(l=>({...l,texto:"",blocos:[],...textos?.get(l.id)})),[livros,textos]);
   const indexados=useMemo(()=>pesquisaveis.map(l=>{
     const grifos=lerMarcas(idDeLeitura(l));
@@ -142,7 +144,7 @@ function Salao({livros}:{livros:Livro[]}){
 
   return <div className={"bb bb--"+vista}>
     <header className="bb-salao">
-      <div className="bb-palco"><Arte/><span className="bb-palco__veu" aria-hidden="true"/><img className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
+      <div className="bb-palco"><Arte/><span className="bb-palco__veu" aria-hidden="true"/><Retrato cena="leitura" className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
       <div className="bb-entrada">
         <div className="bb-placa">
           <p className="bb-placa__selo">Biblioteca do TEP</p>
@@ -191,7 +193,7 @@ function Salao({livros}:{livros:Livro[]}){
     </div>}
 
     {!filtrados.length&&(!busca.trim()||textos)&&<div className="bb-vazio" role="status">
-      <img src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
+      <Retrato cena="descanso" src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       {soBusca>0?<>
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
         <p>A busca acha, mas a área ou o progresso escolhidos tiram {soBusca===1?"ele":"eles"} da tela.</p>
@@ -425,7 +427,7 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
           <h3>Partes do resumo</h3>
           <ol className="bb-insp__partes">{(todas?partes:partes.slice(0,6)).map(s=><li key={s.id}><a href={urlResumo(livro.id,s.id)}>{s.titulo}<ChevronRight size={14}/></a></li>)}</ol>
           {partes.length>6&&<button type="button" className="bb-botao-texto" onClick={()=>verTodas(!todas)} aria-expanded={todas}>{todas?"Mostrar menos":`Ver as ${partes.length} partes`}</button>}
-          {!!previa?.fechadas&&<p className="bb-insp__nota">As outras partes abrem com a sua conta.</p>}
+          {!!previa?.fechadas&&<p className="bb-insp__nota">As outras partes abrem com {LIMITES?"o plano":"a sua conta"}.</p>}
         </section>}
         <p className="bb-insp__nota">{AVISO_CLINICO}</p>
       </div>

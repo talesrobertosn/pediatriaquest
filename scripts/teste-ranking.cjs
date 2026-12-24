@@ -4,11 +4,11 @@ const dir=require('node:path').join(__dirname,'../supabase/migrations/')
 ;(async()=>{
 const db=new PGlite()
 const owner='00000000-0000-0000-0000-000000000001',student='00000000-0000-0000-0000-000000000002'
-await db.exec(`create role authenticated; create role anon; create schema auth;
+await db.exec(`create role authenticated; create role anon; create role service_role; create schema auth;
 create function auth.uid() returns uuid language sql as $$ select current_setting('request.jwt.claim.sub',true)::uuid $$;
 create function auth.jwt() returns jsonb language sql as $$ select jsonb_build_object('session_id',auth.uid()) $$;
 create table auth.users(id uuid primary key,deleted_at timestamptz,banned_until timestamptz,last_sign_in_at timestamptz,is_anonymous boolean,email_confirmed_at timestamptz default now());
-create table auth.sessions(id uuid,user_id uuid,created_at timestamptz default now(),not_after timestamptz);
+create table auth.sessions(id uuid primary key,user_id uuid,created_at timestamptz default now(),not_after timestamptz);
 create schema storage; create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
 create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);`)
 for(const f of fs.readdirSync(dir).filter(f=>f.endsWith(".sql")).sort())await db.exec(fs.readFileSync(dir+f,"utf8"))

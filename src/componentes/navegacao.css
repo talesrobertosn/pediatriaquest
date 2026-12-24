@@ -29,8 +29,11 @@
 .cabecalho__nav-principal .nav-link[aria-current="page"]::after { background: var(--ped-marca); opacity: 1; transform: scaleX(1); }
 .cabecalho__nav-principal .nav-link:focus-visible { outline: 2px solid var(--nav-verde); outline-offset: -6px; border-radius: 10px; }
 /* Quem acompanha o estudo espia por cima do link da página atual. */
-.nav-link__guia { position: absolute; left: 50%; top: 0; width: 27px; height: 19px; overflow: hidden; transform: translateX(-50%); line-height: 0; pointer-events: none; }
-.nav-link__guia .personagem { width: 27px; height: 27px; }
+.nav-link__guia { position:absolute; left:50%; top:1px; width:32px; height:23px; transform:translateX(-50%); line-height:0; pointer-events:none; }
+.nav-link__guia .personagem { position:absolute; max-width:none; width:36px; height:36px; left:-2px; top:-1px; clip-path:ellipse(35% 29% at 50% 32%); transform-origin:50% 36%; }
+.nav-link__guia[data-rosto="gigi"] .personagem { clip-path:polygon(16% 12%,34% 12%,34% 3%,67% 3%,67% 13%,84% 13%,84% 37%,78% 45%,75% 53%,64% 59%,55% 61%,45% 61%,35% 59%,24% 52%,20% 41%,16% 35%); }
+.nav-link__guia[data-rosto="pepe"] .personagem { width:40px; height:40px; left:-4px; top:-3px; clip-path:ellipse(30% 27% at 50% 34%); }
+.nav-link__guia[data-rosto="tata"] .personagem { width:40px; height:40px; left:0; top:-4px; transform-origin:40% 38%; clip-path:polygon(12% 11%,72% 11%,72% 28%,65% 37%,66% 44%,61% 55%,53% 62%,42% 65%,31% 64%,21% 58%,12% 47%); }
 
 /* Menu: separado dos destinos por um traço fino; pílula clara com o ícone num disco verde. */
 .nav-link--menu { isolation: isolate; gap: 0.45rem; margin-left: 0.5rem; padding-inline: 0.3rem 1.05rem; border: 0; background: none; font-weight: 700; color: var(--nav-verde); cursor: pointer; }
@@ -166,6 +169,12 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 [data-pausa="true"] .navegacao-mobile [aria-current="page"]::before { animation: none; }
 
 /* Acesso à conta no topo e no portal. */
+/* Convite dos planos, no lugar em que o Orto o põe: ao lado da conta, também no celular. */
+.cabecalho__planos { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.9rem; border-radius: 999px; background: #FFD24D; color: #3B2A3A;
+  font: 700 0.86rem var(--fonte-texto); text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px #3b2a3a26; position: relative; transition: background-color 0.2s; }
+.cabecalho__planos::after { content: ""; position: absolute; inset: -4px 0; }
+.cabecalho__planos:hover, .cabecalho__planos[aria-current=page] { background: #FFE08A; }
+.cabecalho__planos:focus-visible { outline: 2px solid var(--nav-verde); outline-offset: 2px; }
 .ped-link-conta {
   display:inline-flex; flex:none; justify-content:center; align-items:center; gap:.4rem;
   min-height:44px; min-width:44px; padding-inline:.7rem; border-radius:12px;
@@ -224,3 +233,21 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   -webkit-mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%;
   mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%; }
 .navegacao-mobile__menu .navegacao-mobile__arte { width:18px; height:18px; }
+
+/* Lugar para o botão Planos: as calculadoras saem antes; depois os nomes encurtam e o disco do Menu some. */
+@media(max-width:83rem){ .cabecalho__nav-principal .nav-link[href="#/calculadoras"]{display:none} }
+@media(max-width:63rem){
+  .cabecalho__nav-principal .nav-link__longo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .cabecalho__nav-principal .nav-link__curto{display:inline}
+}
+@media(min-width:40.0625rem) and (max-width:53rem){
+  .cabecalho .ped-link-conta{padding:0;width:44px;justify-content:center}
+  .cabecalho .ped-link-conta span{display:none}
+  .cabecalho__planos{padding-inline:.7rem}
+}
+@media(min-width:40.0625rem) and (max-width:50rem){
+  .cabecalho__nav-principal .nav-link--menu__disco{display:none}
+  .cabecalho__nav-principal .nav-link--menu{padding-inline:.8rem}
+  .cabecalho__nav-principal .nav-link{font-size:.84rem}
+}
+@media(max-width:23rem){ .cabecalho__planos{padding-inline:.65rem;font-size:.8rem} }

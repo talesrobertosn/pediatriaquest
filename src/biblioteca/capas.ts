@@ -7,7 +7,7 @@ const pinturas:Record<string,Record<string,string[]>>={
   "Cardio":{estetoscopio:[],pressao:["hipertensao-arterial"],ausculta:["febre-reumatica"]},
   "Crescimento e nutrição":{
     frutas:[],regua:["desenvolvimento-neuropsicomotor"],legumes:["obesidade-e-sobrepeso"],
-    leite:["aleitamento-materno","desnutricao"],
+    leite:["aleitamento-materno","desnutricao","terapia-nutricional"],
   },
   "Emergência":{maleta:[],pressao:["choque-e-sepse"],jarra:["disturbios-hidroeletroliticos"]},
   "Endócrino":{medidor:[],caneta:["diabetes-e-cetoacidose"]},

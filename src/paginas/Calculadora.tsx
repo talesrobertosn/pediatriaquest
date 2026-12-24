@@ -6,24 +6,34 @@ import { Objeto } from "../componentes/Objeto";
 import { ferramentaPorId } from "../../nucleo/registro";
 import { FormularioFerramenta } from "../componentes/FormularioFerramenta";
 import { NaoEncontrada } from "./NaoEncontrada";
-import { usarAcesso } from "../treino/niveis";
+import { LIMITES } from "../treino/cota";
+import { calculadoraDeConta, curvasDeCrescimento, usarAcesso } from "../treino/niveis";
 import { BotoesConta } from "../componentes/ConviteConta";
+import { AntesDeUsar, usarAceite } from "../calculadoras/Responsabilidade";
 import { SoParaVer } from "../componentes/Exemplo";
 
 declare const __DOSES_LIBERADAS__: boolean;
 const Mesa = import.meta.env.DEV || __DOSES_LIBERADAS__ ? lazy(()=>import("../calculadoras/Mesa")) : null;
 
 export const Calculadora = ({ id }: { id: string }) => {
-  const curvas = ["curvas","peso-para-idade","imc-para-idade","estatura-para-idade"].includes(id);
+  const curvas = curvasDeCrescimento(id);
   const interativa = curvas || id==="pressao";
   const f = ferramentaPorId(id==="curvas"?"peso-para-idade":id);
-  const fechada = usarAcesso("calculadoras") === "fechado";
+  const conta=usarAcesso("calculadoras"), plano=usarAcesso("demaisCalculadoras");
+  const acesso=calculadoraDeConta(id)?conta:plano;
+  const fechada=acesso!=="livre";
+  const {aceito,aceitar}=usarAceite();
+  const precisaPlano=!calculadoraDeConta(id)&&plano==="fechado"&&conta==="livre";
+  const motivo=precisaPlano?"calculadoraPlano":"calculadora";
+  const convite=precisaPlano?<div className="calc-trava"><p><strong>Esta calculadora faz parte do plano.</strong> Com a conta grátis, use as <a href="#/calculadoras/curvas">curvas de crescimento</a> e a <a href="#/calculadoras/pressao">pressão arterial</a>.</p><a className="botao principal" href="#/planos">Ver os planos</a></div>
+    :<div className="calc-trava"><p><strong>Entre para preencher.</strong> Você pode consultar os campos, a explicação e a fonte. {!LIMITES||calculadoraDeConta(id)?"A conta grátis libera esta ferramenta.":"Esta ferramenta abre para assinantes."}</p><BotoesConta /></div>;
   useEffect(() => {
     if (f) lembrar(f.id);
   }, [f]);
+  if(acesso==="conferindo") return <p role="status">Conferindo acesso…</p>;
   if (Mesa && (id==="doses"||id==="eletrolitos")) {
     const tela=<Mesa key={id} id={id}/>;
-    return fechada ? <><BotoesConta/><SoParaVer motivo="calculadora">{tela}</SoParaVer></> : tela;
+    return fechada ? <>{convite}<SoParaVer motivo={motivo}>{tela}</SoParaVer></> : aceito ? tela : <div className="pagina calc-detalhe"><div className="calc-voltar"><a href="#/calculadoras">← Calculadoras</a></div><AntesDeUsar aceitar={aceitar}/></div>;
   }
   if (!f) return <NaoEncontrada />;
   const ficha=fichas[f.id];
@@ -43,9 +53,9 @@ export const Calculadora = ({ id }: { id: string }) => {
       }}>Consultar fonte</button>
       </div>
       {fechada ? <>
-        <div className="calc-trava"><p><strong>Entre para preencher.</strong> Você pode ver os campos, a explicação e a fonte. Para fazer a conta, é preciso ter uma conta no site.</p><BotoesConta /></div>
-        <SoParaVer motivo="calculadora">{painel}</SoParaVer>
-      </> : painel}
+        {convite}
+        <SoParaVer motivo={motivo}>{painel}</SoParaVer>
+      </> : aceito ? painel : <AntesDeUsar aceitar={aceitar}/>}
       <section className="bloco detalhes">
         <h2>Entenda a conta</h2>
         <h3>O que é</h3>
@@ -59,12 +69,13 @@ export const Calculadora = ({ id }: { id: string }) => {
         {ficha ? <ul>{ficha.fontes.map(ref=><li key={ref.texto}>
           {ref.url ? <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.texto} <span>(abre em nova aba)</span></a> : ref.texto}
         </li>)}</ul> : <p>Fonte a confirmar.</p>}
-        {f.revisao!=="aprovada" && <p><strong>Aguardando revisão da pediatra.</strong> {ficha && <><br/>Fonte a confirmar<br/>{ficha.pendencia}</>}</p>}
+        {f.revisao!=="aprovada" && <p><strong>Confira estes pontos na fonte.</strong> {ficha?.pendencia}</p>}
+        <p>Uso exclusivo para estudo. Analise caso a caso: o resultado não substitui a avaliação de quem atende.</p>
         <p className="origem">
           {f.origem.pasta.startsWith("terceiros/")
             ? <>Motor de cálculo: {f.origem.projeto}, licença {f.origem.licenca} (<a href="#/creditos">créditos</a>).</>
             : <>Motor de cálculo: próprio do Ped Questões, com testes automáticos.</>}{" "}
-          Revisão clínica: {f.revisao === "aprovada" ? "aprovada" : "pendente"}.
+          {f.revisao === "aprovada" ? "Revisão médica individual feita." : "Sem revisão médica individual."}
         </p>
       </section>
     </div>

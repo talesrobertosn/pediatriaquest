@@ -1,4 +1,4 @@
-import type {CSSProperties} from "react";
+import type {CSSProperties,ReactNode} from "react";
 import {ArrowRight,CalendarDays,Check,ChevronRight} from "lucide-react";
 import {Objeto} from "../componentes/Objeto";
 import {Personagem} from "../componentes/Personagem";
@@ -7,8 +7,14 @@ import {META_STREAK_DIARIA} from "../estado/streak";
 import {inicioDaChave} from "../util/dia";
 import {duracao} from "../treino/ritmo";
 import type {Questao} from "../treino/tipos";
-import {AteAProva,Cabeca,CartaoCronograma,Estante,QuadroTurma} from "./Comuns";
+import {AteAProva,Cabeca} from "./Comuns";
+import {Estante} from "./Estante";
+import {ProvasPorObjetivo} from "./ProvasPorObjetivo";
+import {Especialidades} from "./Especialidades";
+import {Quadros} from "./Quadros";
+import {FaixaNovidades} from "./FaixaNovidades";
 import {LEGENDA_DIA,destinoDaRodada,iniciarSessao,type Resumo} from "./dados";
+import podio from "../arte/turma/festa-pepe.webp";
 
 /** Abaixo de 10 questões o número não aparece: no começo, a contagem pequena desanima mais do que informa. */
 const MINIMO=10;
@@ -81,7 +87,7 @@ function Caminho({resumo}:{resumo:Resumo}){
     <div className="ini-caminho__linha" style={{"--andado":(andado*100).toFixed(1)+"%"} as CSSProperties} aria-hidden="true">
       <span className="ini-caminho__feito"/>
       <span className="ini-caminho__inicio"><i/><small>Início · {dataCurta(inicio)}</small></span>
-      <span className="ini-caminho__voce"><Personagem quem={guia} tamanho={56} quieto/><small>Hoje</small></span>
+      <span className="ini-caminho__voce"><Personagem quem={guia} tamanho={56}/><small>Hoje</small></span>
       <span className="ini-caminho__prova"><i/><small>TEP · {dataCurta(prova)}</small></span>
     </div>
     <dl className="ini-caminho__fatos">
@@ -93,11 +99,14 @@ function Caminho({resumo}:{resumo:Resumo}){
 }
 
 /** As seções do painel de quem já estuda, abaixo do quarto e da missão do dia. */
-export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questoes:Questao[]|null;erro:boolean}){
-  const {guia}=useTurma();
-  if(!resumo||!questoes) return <div className="ini-reserva" role="status">
+export default function Painel({resumo,questoes,erro,avisos}:{resumo:Resumo|null;questoes:Questao[]|null;erro:boolean;avisos:ReactNode}){
+  // Os avisos ficam sempre na mesma posição: o crachá aparece uma vez por visita e não pode ser montado de novo.
+  return <>{resumo&&<Trilha resumo={resumo}/>}{avisos}{resumo&&questoes?<Corpo resumo={resumo} questoes={questoes}/>:<div className="ini-reserva" role="status">
     {erro?<>Não foi possível abrir as provas. <button type="button" className="botao" onClick={()=>location.reload()}>Tentar novamente</button></>:"Abrindo o seu painel…"}
-  </div>;
+  </div>}</>;
+}
+
+function Corpo({resumo,questoes}:{resumo:Resumo;questoes:Questao[]}){
   const comecar=(ids:string[])=>()=>{iniciarSessao(questoes,ids)};
   const {sequencia,revisarHoje,novas,rot,emblemas,quaseLa,fragil,diaria,diariaFeita,semana,totalSemana,acertoSemana,diasAtivos,maximo,listaTemas,sessoes,dominadas,respondidas,plano}=resumo;
   const conquistadas=emblemas.filter(e=>e.ganhou).length;
@@ -105,10 +114,10 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
   const acertoFragil=fragil?Math.round(fragil.acertos/fragil.tentativas*100):0;
   const loteDoTema=(t:{fila:string[];todas:string[]})=>(t.fila.length?t.fila:t.todas).slice(0,10);
   return <>
-    <Trilha resumo={resumo}/>
 
     <section className="ini-nivel ini-progresso" aria-labelledby="ini-progresso-titulo">
       <Cabeca id="ini-progresso-titulo" titulo="Seu progresso"><a className="link-casa" href="#/desempenho">Ver desempenho <ArrowRight size={16} aria-hidden="true"/></a></Cabeca>
+      <div className="ini-folha">
       <Caminho resumo={resumo}/>
       <div className="ini-painel">
         <section className="ini-celula ini-celula--semana" aria-labelledby="ini-semana-titulo">
@@ -156,7 +165,7 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
           </ul>
         </section>
 
-        <section className="ini-celula ini-celula--alvo" aria-labelledby="ini-foco-titulo">
+        <section className="ini-celula" aria-labelledby="ini-foco-titulo">
           <h3 id="ini-foco-titulo">Onde uma sessão rende mais</h3>
           {fragil?<>
             <p className="ini-alvo__tema">{fragil.nome}</p>
@@ -170,7 +179,6 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
             <p className="ini-texto">Responda pelo menos duas questões de um tema e este quadro mostra onde uma sessão curta rende mais.</p>
             <a className="botao" href="#/treinar">Montar uma sessão <ArrowRight size={17} aria-hidden="true"/></a>
           </>}
-          <Personagem quem={guia} tamanho={88} quieto movimento={fragil?"pensando":"aceno"}/>
         </section>
 
         <section className="ini-celula" aria-labelledby="ini-conquistas-titulo">
@@ -182,20 +190,18 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
               <progress value={e.valor} max={e.meta} aria-label={e.nome}/>
             </li>)}
           </ul>:<p className="ini-texto">Cada questão respondida conta para os emblemas e para a sua sequência de dias.</p>}
-          <p className="ini-nota">Ranking entre alunos: em preparo. {respondidas>=MINIMO?respondidas.toLocaleString("pt-BR")+" questões diferentes respondidas neste navegador.":""}</p>
+          <div className="ini-ranking"><img src={podio} alt="" width={64} height={64} loading="lazy" decoding="async"/>
+            <p>Veja quem mais respondeu questões na turma. Participar é opcional.</p><a className="botao" href="#/ranking">Ver o ranking</a></div>
+          {respondidas>=MINIMO&&<p className="ini-nota">{respondidas.toLocaleString("pt-BR")} questões diferentes respondidas neste navegador.</p>}
         </section>
+      </div>
       </div>
     </section>
 
-    <section className="ini-nivel" aria-labelledby="ini-explorar-titulo">
-      <Cabeca id="ini-explorar-titulo" titulo="Explorar"/>
-      {!comData&&<CartaoCronograma/>}
-      <div className="ini-galeria">
-        <Estante/>
-        <QuadroTurma/>
-      </div>
-      <section className="ini-temas" aria-labelledby="ini-temas-titulo">
-        <header><h3 id="ini-temas-titulo">Treinar por tema</h3><p>Um toque monta uma sessão de até 10 questões do tema, começando pelas que você ainda não viu.</p></header>
+    {!comData&&respondidas<30&&<AteAProva/>}
+    <section className="ini-nivel" aria-labelledby="ini-temas-titulo">
+      <Cabeca id="ini-temas-titulo" titulo="Treinar por tema" texto="Um toque monta uma sessão curta do tema, começando pelo que você ainda não viu."/>
+      <div className="ini-temas">
         <ul>{listaTemas.map(t=>{
           const pct=t.total?Math.round(t.vistas/t.total*100):0;
           return <li key={t.nome}><button type="button" className="ini-tema" data-novo={t.vistas===0} onClick={comecar(loteDoTema(t))}>
@@ -204,8 +210,12 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
             <span className="ini-barra" aria-hidden="true"><span style={{width:Math.max(t.vistas>0?2:0,pct)+"%"}}/></span>
           </button></li>;
         })}</ul>
-      </section>
-      {!comData&&respondidas<30&&<AteAProva/>}
+      </div>
     </section>
+    <Estante/>
+    <ProvasPorObjetivo/>
+    <Especialidades/>
+    <Quadros/>
+    <FaixaNovidades/>
   </>;
 }

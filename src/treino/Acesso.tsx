@@ -1,10 +1,14 @@
-import {useId,useRef,useState,type FormEvent} from "react";
+import {Animado} from "../componentes/Animado";
+import {useEffect,useId,useRef,useState,type FormEvent} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {Eye,EyeOff,Mail,ArrowRight} from "lucide-react";
 import {FormacaoConta} from "./FormacaoConta";
 import {dadosFormacao} from "./formacao";
-import {arrumarNome} from "./nome";
+import {arrumarNome,primeiroNome} from "./nome";
+import {ConfirmacaoGigi} from "./ConfirmacaoGigi";
+import {aguardaConfirmacao,retornoDoEmail} from "./confirmarEmail";
 import {contagemVisitante,treinoVisitante} from "./historico";
+import {versaoTermos} from "../vendas/termos";
 import "./acesso.css";
 
 const modos={entrar:"Entrar",criar:"Criar conta",link:"Link mágico"};
@@ -35,12 +39,30 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
   const [ocupado,aguardar]=useState(false);
   const [erro,falhar]=useState("");
   const [aviso,avisar]=useState("");
+  const [digitando,focar]=useState(false);
+  const [pendente,confirmar]=useState(false);
+  const campoEmail=useRef<HTMLInputElement>(null);
+  const campoSenha=useRef<HTMLInputElement>(null);
+  function fechar(acao:"corrigir"|"entrar"|"fechar"){
+    confirmar(false);
+    if(acao==="corrigir"){
+      trocar("criar");location.replace("#/conta/criar");
+      requestAnimationFrame(()=>campoEmail.current?.select());
+    }else{
+      avisar(acao==="entrar"?"":"Confira sua caixa de entrada e confirme o e-mail antes de entrar.");
+      requestAnimationFrame(()=>campoSenha.current?.focus());
+    }
+  }
   const confirmacao=useRef<HTMLInputElement>(null);
   const criar=modo==="criar";
   const link=modo==="link";
   function limpar(){
     definir("");repetir("");mostrar(false);
   }
+  useEffect(()=>{
+    mudar(inicial);limpar();falhar("");avisar("");
+    if(inicial==="criar")confirmar(false);
+  },[inicial]);
   function trocar(proximo:Modo){
     if(ocupado||modo===proximo)return;
     mudar(proximo);limpar();falhar("");avisar("");
@@ -54,7 +76,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
       return;
     }
     aguardar(true);
-    const redirectTo=location.origin+location.pathname+"?ped_login=1";
+    const redirectTo=retornoDoEmail();
     const endereco=email.trim();
     try{
       const {auth}=cliente;
@@ -63,7 +85,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
         :link
           ?await auth.signInWithOtp({email:endereco,options:{emailRedirectTo:redirectTo,shouldCreateUser:false}})
           :criar
-            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{...(campos?{ped_formacao:dadosFormacao(campos)}:{}),nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
+            ?await auth.signUp({email:endereco,password:senha,options:{emailRedirectTo:redirectTo,data:{termos_versao:versaoTermos,...(campos?{ped_formacao:dadosFormacao(campos)}:{}),nome:arrumarNome(nome),...(arrumarNome(sobrenome)?{sobrenome:arrumarNome(sobrenome)}:{})}}})
             :await auth.signInWithPassword({email:endereco,password:senha});
       if(resultado.error){
         const {code,status}=resultado.error;
@@ -77,7 +99,10 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
       limpar();
       if(peloGoogle)avisar("Abrindo o Google…");
       else if(link)avisar("Se esse e-mail estiver cadastrado, abra o link recebido neste mesmo navegador. Confira também o spam.");
-      else if(criar&&!("session" in resultado.data&&resultado.data.session))avisar("Confira seu e-mail e abra a confirmação neste mesmo navegador. Se já tiver cadastro, escolha Entrar.");
+      else if(aguardaConfirmacao(criar,peloGoogle,resultado.data)){
+        editar(endereco);mudar("entrar");confirmar(true);
+        location.replace("#/conta");
+      }
       else avisar("Acesso confirmado.");
     }catch{
       falhar("Não foi possível conectar. Confira sua conexão e tente novamente.");
@@ -85,7 +110,10 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
   }
   function submeter(e:FormEvent<HTMLFormElement>){e.preventDefault();void enviar(false,criar?new FormData(e.currentTarget):undefined)}
   return <section className="ped-acesso" aria-labelledby={id+"-titulo"}>
-    <h2 id={id+"-titulo"}>{criar?"Crie sua conta":link?"Receba um link de acesso":"Entre na sua conta"}</h2>
+    <div className="pa-boas-vindas">
+      <h2 id={id+"-titulo"}>{criar?"Crie sua conta":link?"Receba um link de acesso":"Entre na sua conta"}</h2>
+      <Animado compacto personagem={criar?"pepe":"tata"} acao={ocupado?"escuta":digitando?"pensa":"aceno"} quieto={pendente} tamanho="clamp(60px,9vw,82px)"/>
+    </div>
     {visitante&&<p className="pa-visitante"><strong>Treino sem login neste navegador</strong><br/>
       {contagemVisitante(visitante)}<br/>Ao entrar, você decide se quer copiar esse treino em Minha página, na seção Dados e backup.</p>}
     <div className="pa-modos" role="group" aria-label="Como acessar">
@@ -100,7 +128,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
     {google&&!link&&<p className="pa-ou">ou use seu e-mail</p>}
     {link&&<p>Entre sem senha com o e-mail da sua conta. Abra o link neste mesmo navegador.</p>}
     {criar&&<p>Para confirmar seu cadastro, abra o e-mail neste mesmo navegador.</p>}
-    <form onSubmit={submeter} aria-busy={ocupado}>
+    <form onFocus={e=>focar(e.target instanceof HTMLInputElement)} onBlur={()=>focar(false)} onSubmit={submeter} aria-busy={ocupado}>
       {criar&&<><label htmlFor={id+"-nome"}>Nome</label>
         <input id={id+"-nome"} name="given-name" type="text" required minLength={2} maxLength={40} pattern=".*\S.*\S.*" title="Escreva pelo menos duas letras"
           placeholder="Como podemos chamar você?" autoComplete="given-name" disabled={ocupado} value={nome} onChange={e=>chamar(e.target.value)}/>
@@ -112,12 +140,12 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
         <FormacaoConta ocupado={!criar||ocupado}/>
       </details>
       <label htmlFor={id+"-email"}>E-mail</label>
-      <input id={id+"-email"} name="email" type="email" required autoComplete="username" autoCapitalize="none"
+      <input ref={campoEmail} id={id+"-email"} name="email" type="email" required autoComplete="username" autoCapitalize="none"
         spellCheck={false} disabled={ocupado} value={email} onChange={e=>editar(e.target.value)}/>
       {!link&&<>
         <label htmlFor={id+"-senha"}>Senha{criar?" · mínimo de 8 caracteres":""}</label>
         <div className="pa-senha">
-          <input key={modo} id={id+"-senha"} name="password" type={visivel?"text":"password"} required
+          <input ref={campoSenha} key={modo} id={id+"-senha"} name="password" type={visivel?"text":"password"} required
             minLength={criar?8:undefined} autoComplete={criar?"new-password":"current-password"}
             disabled={ocupado} value={senha} onChange={e=>definir(e.target.value)}/>
           <button type="button" aria-label={visivel?"Ocultar senha":"Mostrar senha"} disabled={ocupado} onClick={()=>mostrar(!visivel)}>
@@ -134,6 +162,8 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
       </button>
     </form>
     {modo!=="entrar"&&<p>O envio de e-mails ainda está em teste com a equipe. {google&&"Para criar sua conta agora, use o Google."}</p>}
+    {(criar||google)&&<p className="pa-termos">Ao criar a conta{google?", também pelo Google":""}, você concorda com os <a href="#/termos">Termos de uso</a> e a <a href="#/privacidade">Privacidade</a>.</p>}
     <p role="alert">{erro}</p><p role="status">{aviso}</p>
+    {pendente&&<ConfirmacaoGigi cliente={cliente} nome={primeiroNome(nome)} email={email} fechar={fechar}/>}
   </section>;
 }

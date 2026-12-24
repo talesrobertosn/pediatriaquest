@@ -12,7 +12,7 @@ export type IconeMenu =
   | "sobre" | "creditos" | "hidratacao" | "apgar" | "pecarn" | "taxa" | "crescimento" | "plantao" | "livro"
   | `menu-${number}`;
 
-export type Selo = "Novo" | "Prévia" | "Em teste" | "Em preparo";
+export type Selo = "Novo" | "Prévia" | "Em preparo";
 
 export interface Pagina {
   destino: string;
@@ -43,7 +43,7 @@ export const PRINCIPAIS: Pagina[] = [
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "menu-12", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
-  { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
+  { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", chaves: "calculo escore conta dose regra plantao calculos" },
   { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "minha conta senha backup excluir painel inicio pessoal meta hoje retomar continuar" },
 ];
 
@@ -72,7 +72,9 @@ export const GRUPOS: Grupo[] = [
       { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "menu-5", chaves: "errei erradas erros" },
       { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "menu-6", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
+      { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
       { destino: "/minha-pagina/perfil", rotulo: "Meus dados", texto: "Cadastre seu nome, formação e objetivo em Minha página.", icone: "menu-8", chaves: "perfil cadastro" },
+      { destino: "/minha-pagina/assinatura", rotulo: "Dados da assinatura", texto: "Consulte sua assinatura, renovação e reembolso.", icone: "menu-8", chaves: "reembolso cancelamento pix cartao" },
       { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
     ],
   },
@@ -81,8 +83,9 @@ export const GRUPOS: Grupo[] = [
     itens: [
       { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "sobre", chaves: "inicio home pagina inicial quintal casa" },
       { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "menu-9", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
-      { destino: "/planos", rotulo: "Planos", texto: "Compare os três planos.", icone: "cronograma", selo: "Prévia", chaves: "assinatura preco mensal pagamento valores acesso tep" },
+      { destino: "/planos", rotulo: "Planos", texto: "Compare os três planos e veja os valores.", icone: "cronograma", chaves: "assinatura preco mensal pagamento valores acesso tep" },
       { destino: "/termos", rotulo: "Termos de uso", texto: "Conheça as regras de uso do site.", icone: "livro", chaves: "regras" },
+      { destino: "/condicoes-assinatura", rotulo: "Condições da Assinatura", texto: "Compra, renovação, cancelamento e devolução.", icone: "menu-8", chaves: "plano reembolso cancelar pagamento" },
       { destino: "/privacidade", rotulo: "Privacidade", texto: "Veja como cuidamos dos seus dados.", icone: "menu-8", chaves: "lgpd dados" },
       { destino: "/contato", rotulo: "Contato", texto: "Prepare uma mensagem para a equipe.", icone: "menu-9", chaves: "email ajuda suporte" },
       { destino: "/creditos", rotulo: "Direitos autorais e fontes", texto: "Projetos abertos que servem de base.", icone: "creditos", chaves: "tep livros creditos licencas codigo aberto terceiros" },
@@ -102,13 +105,13 @@ export const LINKS: Destino[] = [
   { destino: "/treinar", rotulo: "Treinar" },
   { destino: "/temas", rotulo: "Temas que mais caem", curto: "Temas" },
   { destino: "/resumos", rotulo: "Resumos" },
-  { destino: "/calculadoras", rotulo: "Calculadoras", curto: "Cálculos", secundario: true, selo: "Teste" },
+  { destino: "/calculadoras", rotulo: "Calculadoras", curto: "Cálculos", secundario: true },
   { destino: "/cronograma", rotulo: "Cronograma", secundario: true },
   { destino: "/desempenho", rotulo: "Desempenho" },
 ];
 /**
  * Barra de baixo (celular): Início, os destinos principais e o Menu (o botão entra no fim, no componente). Sete casas é
- * o que cabe em 375 px: as calculadoras, ainda em teste, ficam no Menu.
+ * o que cabe em 375 px: as calculadoras ficam no Menu.
  */
 export const LINKS_CELULAR: Destino[] = [
   { destino: "/", rotulo: "Início" },
@@ -117,9 +120,9 @@ export const LINKS_CELULAR: Destino[] = [
 
 /** Rodapé: três colunas curtas, como no Orto. */
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
-  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/treinar/provas", "Questões por prova"]] },
+  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/ranking", "Ranking"], ["/treinar/provas", "Questões por prova"]] },
   { titulo: "Ferramentas", links: [["/atlas", "Atlas 3D"], ["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/exantemas", "Manual de exantemas"], ["/vacinas", "Vacinas"], ["/calculadoras", "Calculadoras"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
-  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Direitos autorais e fontes"], ["/minha-pagina", "Minha conta"], ["/termos", "Termos de uso"], ["/privacidade", "Privacidade"], ["/contato", "Contato"], ["/menu", "Todas as páginas"]] },
+  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Direitos autorais e fontes"], ["/minha-pagina", "Minha conta"], ["/termos", "Termos de uso"], ["/condicoes-assinatura", "Condições da Assinatura"], ["/privacidade", "Privacidade"], ["/contato", "Contato"], ["/menu", "Todas as páginas"]] },
 ];
 
 /**
@@ -127,14 +130,14 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = [...(investigacao ? ["investiga"] : []), "", "treinar", "provas", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "flashcards", "conquistas", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "termos", "privacidade", "contato", "creditos", "menu"];
+  "minha-pagina", "conta", "flashcards", "conquistas", "ranking", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {
   if (destino === "/") return caminho === "/";
   return caminho === destino || caminho.startsWith(destino + "/")
     || (destino === "/treinar" && /^\/(sessao|questao)\//.test(caminho))
-    || (destino === "/desempenho" && caminho === "/conquistas");
+    || (destino === "/desempenho" && (caminho === "/conquistas" || caminho === "/ranking"));
 }
 
 /** Item atual do menu: igual ou "filha", e só um acende (o mais específico ganha; trechos nunca). */

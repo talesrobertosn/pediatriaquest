@@ -2,10 +2,10 @@ import type {Livro,FichaLivro} from "./modelo";
 import type {Bloco} from "./leitor/texto";
 
 /**
- * A prévia dos resumos para quem não entrou (do Orto, biblioteca/porta.ts): o primeiro quarto do texto. O corte é feito
+ * A prévia dos resumos segue os 35% de scripts/biblioteca/gerar.mjs do Orto. O corte é feito
  * no próprio livro, antes de qualquer tela receber: leitor, busca e índice só conhecem a parte aberta.
  */
-export const FRACAO_ABERTA=.25;
+export const FRACAO_ABERTA=.35;
 export type Previa={
   /** Quantas partes ficaram fechadas. Os títulos delas não vão para a página. */
   fechadas:number;

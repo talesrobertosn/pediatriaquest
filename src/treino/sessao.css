@@ -301,12 +301,6 @@ main:has(.ped-sessao[data-espaco=compacto]){padding-top:8px}
  }
 }
 
-.ped-reflexao { margin-block: 1rem; border-inline-start: 3px solid #2bb3a3; padding-inline: 1rem; }
-.ped-reflexao label { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font-weight: 600; }
-.ped-reflexao select { max-width: 100%; min-height: 44px; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .65rem; padding: .5rem; }
-.ped-reflexao p { margin-block: .5rem; }
-.ped-reflexao p:empty { margin: 0; }
-.ped-reflexao button { margin: .25rem; }
 
 .ped-sessao .ped-resposta-guardada summary {color:var(--ped-marca-forte); min-height:44px; display:list-item}
 .ped-sessao .ped-resposta-guardada p {white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.5; margin:0 0 1rem; padding:0.75rem; border-left:3px solid var(--ped-marca); background:var(--ped-marca-veu)}
