@@ -152,7 +152,7 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
       <aside className="cg-ao-vivo" aria-live="polite" aria-label="Seu cronograma">
         <p className="cg-rotulo">Seu cronograma</p>
         {pronto?<>
-          <p className="cg-ao-vivo__dias">{sim.ate!==null?<><strong>{sim.ate}</strong> {sim.ate===1?"dia":"dias"} até a prova</>:<><strong>{sim.pendentes}</strong> questões novas pela frente</>}</p>
+          <p className="cg-ao-vivo__dias">{sim.ate!==null?<><strong>{sim.ate}</strong> {sim.ate===1?"dia":"dias"} até a prova</>:"Sem data de prova, no seu ritmo"}</p>
           <dl className="cg-ao-vivo__lista">
             <div><dt>Num dia de estudo</dt><dd><b>{tempo(adiado.plano.minutos)}</b><small>até {sim.capacidade} questões, revisões primeiro</small></dd></div>
             <div><dt>Questões novas</dt><dd><b>{sim.novas}</b> por dia<small>{sim.ate!==null?"o que o prazo pede, dentro do seu limite de "+adiado.plano.novas:"o seu limite diário"}</small></dd></div>

@@ -5,6 +5,8 @@ import {normal} from "../biblioteca/dados";
 import {situacao} from "./agenda";
 import {carregarBaralho,useCarga} from "./baralhos";
 import {Frente,Verso} from "./Conteudo";
+import {usarCota} from "../componentes/Cota";
+import {acessoCompleto} from "../treino/cota";
 import {quando} from "./Estudo";
 import {porArea} from "./fila";
 import {marcarCartao,useProgresso,type Ficha} from "./progresso";
@@ -74,13 +76,18 @@ export function Navegador({ baralhos, meus=false }: { meus?:boolean; baralhos: I
 }
 
 function Linha({ cartao, dono, ficha, falhar, inicial=false }: { inicial?:boolean; cartao: Cartao; dono: ItemIndice; ficha?: Ficha; falhar: (v: boolean) => void }) {
-  const [aberto, abrir] = useState(inicial);
+  const [aberto, abrir] = useState(inicial && (!cartao.fonte || acessoCompleto() === true));
+  const { pedir, janela } = usarCota("flashcard");
   const { suspenso = false, marcado = false } = ficha ?? {};
   return <li data-suspenso={suspenso}>
     <details open={aberto} onToggle={e => abrir(e.currentTarget.open)}>
-      <summary><span className="fl-lista__frente">{simples(cartao.frente)}</span><small>{!cartao.fonte&&"Meu · "}{dono.subtema} · {estado(ficha)}</small></summary>
+      <summary onClick={e => {
+        if (aberto || !cartao.fonte || acessoCompleto() === true) return;
+        e.preventDefault();
+        void pedir([{ id: cartao.id, semente: JSON.stringify(ficha?.r ?? 0) }]).then(pode => { if (pode?.has(cartao.id)) abrir(true); });
+      }}><span className="fl-lista__frente">{simples(cartao.frente)}</span><small>{!cartao.fonte&&"Meu · "}{dono.subtema} · {estado(ficha)}</small></summary>
       {aberto && <div className="fl-lista__cartao"><Frente cartao={cartao} virado /><hr /><Verso cartao={cartao} subtema={dono.subtema} /></div>}
-    </details>
+    </details>{janela}
     <span className="fl-lista__acoes">
       {!cartao.fonte&&<BotaoCartao cartao={cartao}/>}
       <button type="button" className="fl-acao" title="Marcar" aria-pressed={marcado} onClick={() => falhar(!marcarCartao(cartao.id, { marcado: !marcado }))}><Flag size={16} fill={marcado ? "currentColor" : "none"} aria-hidden="true" /><span>{marcado ? "Marcado" : "Marcar"}</span></button>

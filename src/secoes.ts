@@ -13,6 +13,7 @@ export interface Secao {
 export const secoes: Secao[] = [
   { id: "minha-pagina", nome: "Minha página", grupo: "Acompanhar", resumo: "Retome seus treinos e acompanhe a meta do dia.", pronto: true },
   { id: "conquistas", nome: "Conquistas", grupo: "Acompanhar", resumo: "Sua sequência e os emblemas conquistados.", pronto: true },
+  { id: "ranking", nome: "Ranking", grupo: "Acompanhar", resumo: "Quem mais respondeu questões na turma, no geral e na semana.", pronto: true },
   { id: "treinar", nome: "Treinar", grupo: "Estudar", resumo: "Questões do TEP, de residência, do Revalida e de concursos.", pronto: true },
   { id: "simulado-nacional", nome: "Simulado Nacional", grupo: "Estudar", resumo: "Prova com tempo marcado e comparação com a turma do TEP.", pronto: true },
   { id: "resumos", nome: "Resumos", grupo: "Estudar", resumo: "Biblioteca do TEP por área.", pronto: true },
