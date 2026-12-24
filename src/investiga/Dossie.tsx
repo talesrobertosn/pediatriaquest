@@ -5,18 +5,27 @@ import { Forca } from "../componentes/Forca";
 import { diferencaEntre } from "./casos";
 
 export type Rotulos = Record<string, string>;
-export function Selo({ f }: { f: Fonte }) {
-  const texto = [
+/** Seção e capítulo vêm escritos de vários jeitos nos dados ("26", "10 Neonatologia", "Seção 20 (Infectologia)"): aqui saem iguais. */
+const parte = (nome: string, valor?: string) => {
+  if (!valor) return "";
+  const m = /^(?:se[çc][ãa]o |cap(?:\.|ítulo) )?([\dIVXL][\dIVXL.]*)(?:\s+(.+))?$/i.exec(valor.trim());
+  if (!m) return valor;
+  return nome + " " + m[1] + (m[2] ? (m[2].startsWith("(") ? " " + m[2] : " (" + m[2] + ")") : "");
+};
+export const textoDaFonte = (f: Fonte) =>
+  [
     f.obra,
     f.edicao && "ed. " + f.edicao,
     f.volume && "vol. " + f.volume,
+    [parte("seção", f.secao), parte("cap.", f.capitulo)].filter(Boolean).join(", "),
     f.parte,
-    f.capitulo,
-    f.secao,
     f.pagina && "p. " + f.pagina,
   ]
     .filter(Boolean)
     .join(" · ");
+
+export function Selo({ f }: { f: Fonte }) {
+  const texto = textoDaFonte(f);
   return (
     <small className="iv-selo">
       {f.url ? (
