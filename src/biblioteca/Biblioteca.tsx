@@ -68,7 +68,7 @@ function Arte(){
   const {escuro}=useTurma();
   return <picture><source media="(max-width: 860px)" srcSet={escuro?altaNoite:altaDia}/><img className="bb-palco__arte" src={escuro?salaNoite:salaDia} alt="" width={1254} height={410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></picture>;
 }
-const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div><div className="bb-entrada bb-entrada--espera"><p role="status" className="bb-espera">Abrindo a biblioteca…</p></div></header>;
+const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div><div className="bb-entrada bb-entrada--espera"><Esqueleto altura={220}>Abrindo a biblioteca…</Esqueleto></div></header>;
 
 function usarSessao(nome:string,padrao:string){
   const chave="ped:livros:sessao:"+nome;

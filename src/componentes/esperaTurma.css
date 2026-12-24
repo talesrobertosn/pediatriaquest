@@ -3,6 +3,10 @@
 .et-espera--curta{min-height:210px;padding:0}
 .et-cena{position:relative;display:grid;width:clamp(150px,24vw,190px);aspect-ratio:1;margin-bottom:6px}
 .et-espera--curta .et-cena{width:112px}
+/* Com a turma já na pintura do alto da página, a espera fica só com o texto e a barra, logo abaixo dela. */
+main:has(>.passeio) .et-espera{justify-content:flex-start;padding-top:clamp(20px,5vh,44px)}
+main:has(>.passeio) .et-cena{display:none}
+.et-cena[data-todos]{width:clamp(200px,30vw,250px);margin-block:-28px -12px}
 /* Sombra no chão, como nas outras figuras apoiadas. */
 .et-cena::before{content:"";position:absolute;inset:auto 14% 10%;height:9%;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--ped-texto) 24%,transparent),transparent 70%)}
 .et-cena:has(.animado)::before{bottom:1%}
@@ -27,7 +31,7 @@
 
 .et-esqueleto{display:flex;flex-direction:column;gap:14px;width:100%;min-height:180px;padding:4px 0}
 .et-esqueleto--pagina{max-width:860px;min-height:calc(100svh - 80px);margin-inline:auto;padding-top:18px}
-.et-esqueleto i{display:block;flex:none;height:14px;border-radius:7px;background:var(--ped-cartao-2);transition:opacity .2s}
+.et-esqueleto i{display:block;flex:none;height:14px;border-radius:7px;background:color-mix(in srgb,var(--ped-texto) 9%,transparent);transition:opacity .2s}
 .et-esqueleto[data-visivel=false] i{opacity:0}
 .et-esqueleto .et-titulo{width:min(320px,62%);height:30px;border-radius:10px;margin-bottom:4px}
 .et-esqueleto .et-linha{width:100%}
@@ -35,7 +39,7 @@
 .et-esqueleto .et-item{height:64px;border-radius:14px}
 .et-esqueleto .et-figura{height:200px;border-radius:18px}
 .et-esqueleto .et-faixa{height:44px;border-radius:14px;margin-bottom:14px}
-.et-esqueleto .et-opcao{height:58px;border-radius:14px;background:none;border:1px solid var(--ped-traco)}
+.et-esqueleto .et-opcao{height:58px;border-radius:14px;background:none;border:1.5px solid color-mix(in srgb,var(--ped-texto) 13%,transparent)}
 .et-esqueleto .et-meia+.et-opcao{margin-top:12px}
 .et-cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
 .et-esqueleto .et-cartoes i{height:132px;border-radius:18px}

@@ -303,4 +303,5 @@
 .bb-convite button:first-child{padding-inline:14px 8px}
 .bb-convite button:hover{text-decoration:underline}
 .bb-entrada--espera{min-height:520px;align-items:center}
+.bb-entrada--espera .et-esqueleto{max-width:380px}
 @media(max-width:860px){.bb-entrada--espera{min-height:390px}}

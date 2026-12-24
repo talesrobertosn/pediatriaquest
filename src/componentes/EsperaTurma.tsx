@@ -42,7 +42,7 @@ function Demora({tentar}:{tentar?:()=>void}){
 function Cena({todos}:{todos?:boolean}){
   const {guia}=useTurma();
   const arquivo=(todos?tira("turma-lapis"):undefined)??tira(daTurma[guia]);
-  return <div className="et-cena" aria-hidden="true">
+  return <div className="et-cena" data-todos={todos||undefined} aria-hidden="true">
     {arquivo?<span className="et-tira" style={{backgroundImage:"url("+arquivo+")"}}/>:
       <Animado compacto personagem={guia} acao={guia==="gigi"?"aceno":"pensa"} tamanho="100%"/>}
   </div>;
