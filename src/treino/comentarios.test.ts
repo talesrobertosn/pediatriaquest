@@ -54,6 +54,8 @@ test("Os comentários publicados batem com as provas e não levam campo interno"
   for(const id of arquivos){
     const bruto=readFileSync(pasta+id+".json","utf8");
     for(const interno of CAMPOS_INTERNOS) expect(bruto).not.toContain('"'+interno+'"');
+    // Negrito dentro de destaque sai na tela com os asteriscos à mostra.
+    expect(bruto.match(/==(?:(?!==|\\n)[^\n])*?\*\*(?:(?!==|\\n)[^\n])*?==(?!=)/g)?.filter(t=>!/^==[\s.,;:)|]/.test(t))??[],id).toEqual([]);
     const publicado=JSON.parse(bruto);
     expect(Object.keys(publicado)).toHaveLength(indice[id]);
     expect(conferirPublicado(id,publicado,ler("public/provas/"+id+".json"))).toEqual([]);
