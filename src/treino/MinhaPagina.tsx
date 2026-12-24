@@ -1,3 +1,7 @@
+import {Medal} from "lucide-react";
+import {usarCompra} from "../vendas/usarCompra";
+import {DadosAssinatura,SeloPlano} from "../vendas/DadosAssinatura";
+import {usarMeuAcesso,semLimite} from "./cota";
 import {useEffect,useId,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,Award,BookOpen,CalendarDays,ChartNoAxesColumn,Check,ChevronDown,ChevronLeft,ChevronRight,Download,Flame,History,Moon,
   SlidersHorizontal,Sun,Target,UserRound} from "lucide-react";
@@ -25,6 +29,7 @@ import "./minha-pagina.css";
 type Props=PainelProps & {salvar?:(acao:(d:Dados)=>Dados)=>boolean};
 const SECOES=[
   ["perfil",UserRound,"Perfil","Nome, formação e objetivo de estudo."],
+  ["assinatura",Medal,"Assinatura e pagamentos","Plano, renovação e reembolso."],
   ["preferencias",SlidersHorizontal,"Preferências","Tema, movimento, tamanho do texto e avisos."],
   ["historico",History,"Histórico","Sessões e dias de estudo neste aparelho."],
   ["dados",Download,"Dados e backup","Senha, segurança e cópia do histórico."]
@@ -262,6 +267,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
     <a className="botao principal" href={dataProva?"#/treinar":"#/minha-pagina/perfil"}>{dataProva?"Montar um treino":"Definir a data da prova"} <ArrowRight size={18}/></a>;
   // Como no Orto: só aparece para quem o servidor confirma. O painel e os dados dele têm a própria trava no servidor.
   const admin=usarAdministrador();
+  const compra=usarCompra(),acesso=usarMeuAcesso();
   const titulo=SECOES.find(s=>s[0]===secao)?.[2];
 
   return <article className="cad">
@@ -299,12 +305,14 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
               <a className="cad-retrato" href="#/minha-pagina/perfil" aria-label={"Sua companhia é "+nomes[guia]+". Abrir o perfil"}><Pose pose="retrato" tamanho={104}/></a>
               <div>
                 <h2 id="cad-nome">{perfil.nome||"Seu perfil"}</h2>
+                <SeloPlano assinatura={compra.assinatura}/>
                 <p>{perfil.etapa||"Com "+nomes[guia]+" na companhia"}</p>
                 {vitrine.length>0&&<span className="cad-vitrine" aria-label="Sua vitrine">{vitrine.map(id=><Medalha key={id} id={id} tamanho={34} rotulo={emblemas.find(e=>e.id===id)?.nome}/>)}</span>}
                 <a className="cad-ver" href="#/minha-pagina/perfil">{perfil.nome&&perfil.etapa?"Editar meus dados":"Cadastrar meus dados"} <ChevronRight size={14}/></a>
               </div>
             </div>
             <dl className="cad-registros">
+              <div><dt>Plano</dt><dd><a href="#/minha-pagina/assinatura">Dados da assinatura <ChevronRight size={14}/></a></dd></div>
               <div><dt>Etapa</dt><dd>{perfil.etapa||<a href="#/minha-pagina/perfil">Definir minha etapa</a>}</dd></div>
               <div><dt>Prova alvo</dt><dd>{perfil.prova||<a href="#/minha-pagina/perfil">Escolher a prova</a>}</dd></div>
               <div><dt>Data</dt><dd>{dataProva?<>{dataLonga(dataProva)}{plano.ate!==null&&plano.ate>=0&&<small> · {plano.ate===0?"hoje":plano.ate===1?"amanhã":"em "+n(plano.ate)+" dias"}</small>}</>:<a href="#/minha-pagina/perfil">Definir a data da prova</a>}</dd></div>
@@ -386,6 +394,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
           <a className="cad-ver" href="#/minha-pagina"><ArrowLeft size={16}/> Voltar à caderneta</a>
           <span>{SECOES.findIndex(s=>s[0]===secao)+1} de {SECOES.length}</span>
         </div>
+        {secao==="assinatura"&&<DadosAssinatura compra={compra} livre={!!acesso&&semLimite(acesso)}/>}
         {secao==="perfil"&&<div className="cad-pilha">
           {ativa&&<MinhaConta parte="perfil"/>}
           <FormPerfil conta={ativa} perfil={perfil} salvar={salvarPerfil} album={album}/>
