@@ -1,5 +1,6 @@
 import {expect,test} from "vitest";
-import {paginasDeBusca} from "../../scripts/busca/index";
+import {maisDeQuestoes} from "../totalQuestoes";
+import {paginasDeBusca,textoDaTela} from "../../scripts/busca/index";
 import {gerar} from "../../scripts/blog/index";
 import {ferramentasComConferencia,EM_CONFERENCIA} from "../../nucleo/registro";
 import {daConsulta} from "../treino/filtros/consulta";
@@ -41,27 +42,50 @@ test("o botão de treinar por tema abre assuntos que existem",()=>{
     for(const t of f.temas)expect(validos.has(t),t).toBe(true);
   }
 });
-test("as páginas de R4 contam pelo programa documentado e mantêm os endereços publicados",()=>{
+test("as páginas de R4 seguem o programa documentado e mantêm os endereços publicados",()=>{
   const enderecos=["alergia-e-imunologia","cardiologia","emergencia","endocrinologia","gastroenterologia","hematologia","infectologia","medicina-do-adolescente","medicina-intensiva","nefrologia","neonatologia","neurologia","nutrologia","oncologia","pneumologia","reumatologia","pediatria-geral"];
   const r4=(catalogo as any[]).filter(p=>categoria(p)==="r4");
   listaProgramas.forEach((id,i)=>{
-    const l=r4.filter(p=>programasDe(p.id).includes(id)),n=l.reduce((s,p)=>s+p.total,0),p=por.get(`residencia-r4-pediatria/${enderecos[i]}/`);
+    const l=r4.filter(p=>programasDe(p.id).includes(id)),p=por.get(`residencia-r4-pediatria/${enderecos[i]}/`);
     if(!l.length)return;
     expect(p,id).toBeDefined();
-    expect(p!.html,id).toContain(`<strong>${String(n).replace(/\B(?=(\d{3})+$)/g,".")} quest`);
+    expect(p!.html,id).toContain(`<strong>${l.length} prova`);
     expect(p!.html).toContain(`categoria=r4&amp;programa=${id}"`);
   });
 });
 
-test("cada página R4 abre o mesmo recorte e conta os mesmos itens do catálogo",()=>{
+test("cada página R4 abre o mesmo recorte e conta as mesmas provas do catálogo",()=>{
   for(const id of listaProgramas){
     const provas=(catalogo as Prova[]).filter(p=>categoria(p)==="r4"&&programasDe(p.id).includes(id));
     const rota=urlR4(id).replaceAll("&","&amp;");
     const destino=paginas.filter(p=>p.caminho.startsWith("residencia-r4-pediatria/")&&p.html.includes(rota+'"'));
     expect(destino,id).toHaveLength(1);
-    const total=provas.reduce((n,p)=>n+p.total,0).toLocaleString("pt-BR");
-    expect(destino[0].descricao).toContain(total+" questões de "+provas.length+" provas");
+    expect(destino[0].descricao).toContain(provas.length+(provas.length===1?" prova ":" provas "));
   }
   expect(por.get("residencia-r4-pediatria/endocrinologia/")?.html).toContain("programa=endocrinologia");
   expect(por.has("residencia-r4-pediatria/pediatria-geral/")).toBe(true);
+});
+test("cada especialidade de R4 tem o texto próprio, com as afirmações ainda válidas para o acervo",()=>{
+  const vistos=new Set<string>();
+  for(const id of listaProgramas.filter(id=>id!=="geral")){
+    const p=paginas.find(p=>p.caminho.startsWith("residencia-r4-pediatria/")&&p.html.includes(`programa=${id}"`))!;
+    expect(p.html,id).toContain("<h2>Como cobram</h2>");
+    vistos.add(p.html.split("<h2>Como cobram</h2>")[1].slice(0,120));
+    expect(p.html,id).not.toMatch(/undefined|NaN|—/);
+  }
+  expect(vistos.size).toBe(16);
+});
+
+// Só o total geral do acervo pode aparecer (Tales, 23/12/2026). O enunciado das provas fica de fora da conferência.
+test("nenhuma página diz quantas questões há em uma área, tema ou prova",()=>{
+  const quantia=/\d+(?:\.\d{3})*\s+(?:questões|questão|casos?)(?!\p{L})/giu;
+  const achados=paginas.flatMap(p=>{
+    const corpo=p.html.replace(/<section class="questao">[\s\S]*?<\/section>/g," ").replace(/<h2>Comentário<\/h2>[\s\S]*?<h2>Continue<\/h2>/g," ");
+    const texto=(p.caminho.startsWith("questoes/tep-")?p.titulo:p.titulo+" "+p.descricao+" "+corpo.replace(/<[^>]+>/g," | "));
+    return [...texto.matchAll(quantia)].map(m=>p.caminho+": "+m[0]);
+  });
+  expect(achados).toEqual([]);
+  expect(paginas.filter(p=>/<th scope="col">Questões<\/th>/.test(p.html)).map(p=>p.caminho)).toEqual([]);
+  expect(textoDaTela("temas/",base).replace(/<[^>]+>/g," ")).not.toMatch(/\d/);
+  expect(por.get("banco-de-questoes-de-pediatria/")!.html).toContain(maisDeQuestoes);
 });
