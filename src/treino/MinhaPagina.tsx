@@ -7,6 +7,8 @@ import {useRota} from "../rota";
 import {chaveDoDia,diaDaSemana,somarDias} from "../util/dia";
 import {Backup} from "./Backup";
 import MinhaConta from "./MinhaConta";
+import {usarAdministrador} from "../admin/questoes/administrador";
+import {PreferenciasEmail} from "./PreferenciasEmail";
 import {usarMeta,usarSituacao} from "./situacaoConta";
 import {escolherNome} from "./nome";
 import {formacao} from "./formacao";
@@ -40,14 +42,14 @@ function prazo(ate:number|null){
   return ate===null?"":ate<0?"A data da prova já passou":ate===0?"A prova é hoje":ate===1?"A prova é amanhã":"Faltam "+n(ate)+" dias para a prova";
 }
 
-function Interruptor({ligado,aoMudar,children,detalhe}:{ligado:boolean;aoMudar:(v:boolean)=>void;children:ReactNode;detalhe?:ReactNode}){
+export function Interruptor({ligado,aoMudar,children,detalhe}:{ligado:boolean;aoMudar:(v:boolean)=>void;children:ReactNode;detalhe?:ReactNode}){
   const id=useId();
   return <div className="cad-pref">
     <label className="cad-pref__texto" htmlFor={id}><span>{children}</span>{detalhe&&<small>{detalhe}</small>}</label>
     <label className="cad-interruptor"><input id={id} type="checkbox" role="switch" checked={ligado} onChange={e=>aoMudar(e.target.checked)}/><span aria-hidden="true"/></label>
   </div>;
 }
-const Cabeca=({icone:Icone,titulo,texto}:{icone:typeof UserRound;titulo:string;texto:string})=>
+export const Cabeca=({icone:Icone,titulo,texto}:{icone:typeof UserRound;titulo:string;texto:string})=>
   <header className="cad-cartao__cabeca"><span className="cad-icone"><Icone size={18}/></span><div><h2>{titulo}</h2><p>{texto}</p></div></header>;
 
 /** Os selos da caderneta: seis por folha, com o que falta para o escolhido. */
@@ -258,13 +260,16 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
   const acao=rodada?<a className="botao principal" href={destino}>Retomar {rodada.modo} <ArrowRight size={18}/></a>:
     lote.length?<button className="botao principal" type="button" onClick={()=>iniciar(lote,"treino")}>Começar treino de hoje <ArrowRight size={18}/></button>:
     <a className="botao principal" href={dataProva?"#/treinar":"#/minha-pagina/perfil"}>{dataProva?"Montar um treino":"Definir a data da prova"} <ArrowRight size={18}/></a>;
+  // Como no Orto: só aparece para quem o servidor confirma. O painel e os dados dele têm a própria trava no servidor.
+  const admin=usarAdministrador();
   const titulo=SECOES.find(s=>s[0]===secao)?.[2];
 
   return <article className="cad">
     {!secao?<header className="cad-topo">
       <div><p className="cad-selo">Minha página</p><h1>Caderneta de estudos</h1>
         <p>{[perfil.nome,objetivo].filter(Boolean).join(" · ")}</p></div>
-      <div className="cad-acoes">{acao}</div>
+      <div className="cad-acoes">{acao}
+        {admin&&<a className="botao" href="#/admin"><ChartNoAxesColumn size={18} aria-hidden="true"/> Painel do admin</a>}</div>
     </header>:<header className="cad-cabeca">
       <Pose pose="retrato" tamanho={52}/>
       <div><span>Minha página</span><h1>{titulo}</h1></div>
@@ -386,6 +391,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
           <FormPerfil conta={ativa} perfil={perfil} salvar={salvarPerfil} album={album}/>
         </div>}
         {secao==="preferencias"&&<Preferencias album={album}/>}
+        {secao==="preferencias"&&ativa&&<PreferenciasEmail/>}
         {secao==="historico"&&<Historico album={album}/>}
         {secao==="dados"&&<section className="cad-cartao">
           <Cabeca icone={Download} titulo="Dados e backup" texto="Faça uma cópia do histórico deste navegador."/>

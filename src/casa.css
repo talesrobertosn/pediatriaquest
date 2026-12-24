@@ -80,6 +80,7 @@ a:is(:hover,:focus-visible){color:var(--ped-marca-forte)}
 [data-quem=tata] .passada{--linha:100%;animation-duration:.48s}
 @keyframes passo{to{background-position-x:133.33333%}}
 .beirada .caminhante{width:75px}
+.beirada .passada{background-image:url(./arte/turma/passos-rodape.webp)}
 .folha{animation:abrir .35s ease-out}
 @keyframes abrir{from{opacity:.45;transform:translateY(5px)}}
 @media(max-width:1080px){.nav-topo a{padding:8px 6px;font-size:13px}.marca img{width:166px}.cabecalho-dentro{gap:8px}}

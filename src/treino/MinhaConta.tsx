@@ -5,6 +5,7 @@ import {contaPed} from "./imagens";
 import {guardarVoltar} from "./passagem";
 import {FormacaoConta} from "./FormacaoConta";
 import {dadosFormacao,formacao} from "./formacao";
+import {CrachaPed} from "../componentes/CrachaPed";
 import {arrumarNome} from "./nome";
 import {vigiarConta} from "./historico";
 import {excluirConta,meusDados} from "./dadosConta";
@@ -72,6 +73,7 @@ function Ajustes({parte,usuario,cliente,concluir}:Parte & {usuario:User;cliente:
         avisar({acao,texto:"Arquivo preparado. Guarde a cópia em um local seguro."});
       }else{
         const resultado=await excluirConta(cliente,usuario.id,confirmacao);
+        if(resultado==="cartao")return falha("Sua assinatura no cartão ainda renova. Cancele a renovação na página de Planos e depois exclua a conta.");
         if(resultado==="indisponivel")return falha("A exclusão automática ainda não está disponível. Peça a exclusão pelo canal de contato.");
         if(!vigente())return;
         const saiu=await cliente.auth.signOut({scope:"local"}).then(r=>!r.error,()=>false);
@@ -83,6 +85,7 @@ function Ajustes({parte,usuario,cliente,concluir}:Parte & {usuario:User;cliente:
   };
   const meta=usuario.user_metadata;
   if(parte==="perfil")return <form className="institucional-bloco" onSubmit={enviar("perfil")}>
+      <div className="ped-cracha-palco"><CrachaPed meta={usuario.user_metadata}/></div>
       <h2>Meus dados</h2>
       <p>{usuario.email}</p>
       <div className="institucional-par">

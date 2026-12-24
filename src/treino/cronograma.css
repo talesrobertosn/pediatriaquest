@@ -388,7 +388,6 @@
 .cg-falta li + li { border-top: 1px solid var(--cg-traco); }
 .cg-falta strong { font-size: 13px; font-weight: 700; line-height: 1.2; }
 .cg-falta b { font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
-.cg-falta small { grid-column: 1 / -1; color: var(--cg-texto-2); font-size: 11px; }
 .cg-trilho--area i { background: var(--cg-area); }
 @media (max-width: 40rem) { .cg-falta li { grid-template-columns: minmax(0, 1fr) 3rem; } .cg-falta strong { grid-column: 1 / -1; } }
 
