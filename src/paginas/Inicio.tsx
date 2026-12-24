@@ -92,7 +92,7 @@ export function Inicio(){
           </div>
         </div>
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto inicio vitrine/></Sossego></div>
-        {!amostra.emJogo && <p className="legenda">Toque na turma: a Gigi dá uma dica, o Pepê apronta e o Tatá reclama.</p>}
+        {!amostra.emJogo && <p className="legenda">Toque na turma para conversar.</p>}
       </section>
       <FaixaPlanos/><Chamada/>
       <Acervo/>

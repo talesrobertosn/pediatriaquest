@@ -104,7 +104,7 @@ main:has(.cg) { max-width: 1440px; }
     background: linear-gradient(90deg, rgba(var(--cg-veu), .96), rgba(var(--cg-veu), .9) 30%, rgba(var(--cg-veu), .55) 46%, rgba(var(--cg-veu), 0) 62%); }
   .cg-topo__gigi { z-index: 1; left: auto; right: 27%; bottom: 4%; height: 62%; }
   .cg-topo__texto { margin: 0; padding: 26px 26px 18px; min-height: 19rem; align-content: center; max-width: 35rem; }
-  .cg-topo--form .cg-topo__cena { height: 100%; } .cg-topo--form .cg-topo__texto { min-height: 13rem; }
+  .cg-topo--form .cg-topo__cena { height: 100%; } .cg-topo--form .cg-topo__texto { min-height: 13rem; } .cg-topo__sub { max-width: 40ch; } .cg-topo--form .cg-topo__texto { max-width: min(35rem, 52%); }
 }
 @media (min-width: 80rem) { .cg-topo__cena { height: 20rem; } .cg-topo__texto { min-height: 20rem; } }
 
