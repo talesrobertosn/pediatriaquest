@@ -1,0 +1,446 @@
+{
+ "1": {
+  "conceito": "Cinco números na mesa e só três entram na conta. A questão inteira está em saber quais ficam de fora.\n\n### O que a taxa mede\n\nA mortalidade infantil reúne as mortes que acontecem ==do nascimento até a véspera do primeiro aniversário==, para cada mil nascidos vivos [[Nelson, 22ª ed., cap. 114, p. 992]]. Duas consequências práticas:\n\n- quem morreu antes de nascer não entra, porque óbito fetal não é morte infantil;\n- quem já fez 1 ano também não entra, embora conte em outra taxa, a de menores de 5 anos.\n\n### A conta, passo a passo\n\n1. Some as mortes antes de 1 ano: 48 + 20 + 28 = 96.\n2. Divida pelos nascidos vivos: 96 ÷ 8.000 = 0,012.\n3. Multiplique por mil: ==12,0 por mil nascidos vivos==.\n\n### O mesmo município em quatro taxas\n\n| Taxa | Mortes que entram | Resultado por mil |\n|---|---|---|\n| Neonatal | 48 + 20 = 68 | 8,5 |\n| Infantil | 48 + 20 + 28 = 96 | 12,0 |\n| Menores de 5 anos | 96 + 16 = 112 | 14,0 |\n\nO denominador é o mesmo nas três: nascidos vivos. O que muda é a janela de idade do numerador. A mortalidade perinatal foge do padrão, pois junta mortes fetais tardias, a partir da 28ª semana, com as da primeira semana de vida [[Nelson, 22ª ed., cap. 114, p. 992]].\n\n### Um detalhe que muda o mapa\n\nA morte é contada no município onde os pais moram, e não na cidade do hospital [[Nelson, 22ª ed., cap. 114, p. 992]]. Uma cidade com maternidade de referência não paga, na estatística, pelos bebês que recebe dos vizinhos.\n\n> **Na prova:** mortalidade infantil é morte antes de 1 ano sobre nascidos vivos, vezes mil. Óbito fetal e morte de 1 a 4 anos aparecem no enunciado para serem descartados.\n\n### Por que esta questão foi criada\n\nEm 1999, questão 59, o TEP deu a taxa pronta e perguntou o que ela queria dizer. Aqui o caminho é o inverso: você recebe os óbitos por idade, separa os que contam e calcula a taxa.",
+  "correta": "**B: 12,0.** Entram as mortes ocorridas do nascimento até antes de 1 ano: 48 + 20 + 28 = 96. Sobre 8.000 nascidos vivos, 96 ÷ 8.000 × 1.000 = 12,0. O Nelson define a taxa exatamente nesses termos, com mortes até o primeiro aniversário por mil nascidos vivos [[Nelson, 22ª ed., cap. 114, p. 992]]. Os 40 óbitos fetais e as 16 mortes de 1 a 4 anos ficam fora do numerador.",
+  "incorretas": {
+   "A": "**8,5.** É a mortalidade neonatal: 48 + 20 = 68 mortes nos primeiros 28 dias, sobre 8.000. A conta está certa para outra pergunta. Ela deixa de fora os 28 óbitos entre o fim do primeiro mês e o primeiro aniversário, que também são mortes infantis [[Nelson, 22ª ed., cap. 114, p. 992]]. Seria a resposta se o enunciado pedisse só o período neonatal. O engano é comum porque a maior parte das mortes infantis cai mesmo no primeiro mês, e a pessoa para de somar ali.",
+   "C": "**14,0.** Soma as 16 mortes de 1 a 4 anos: 112 ÷ 8.000 × 1.000. Isso é a mortalidade em menores de 5 anos, indicador diferente, muito usado em metas internacionais. A palavra \"infantil\" engana, porque no uso comum abrange qualquer criança. Na epidemiologia ela tem limite estreito: termina no primeiro aniversário [[Nelson, 22ª ed., cap. 114, p. 992]].",
+   "D": "**17,0.** Coloca no numerador tudo o que foi registrado, inclusive os 40 óbitos fetais: 48 + 20 + 28 + 40 = 136. Quem morreu antes do nascimento não foi nascido vivo e não pode ser morte infantil [[Nelson, 22ª ed., cap. 114, p. 992]]. Os óbitos fetais tardios têm lugar na mortalidade perinatal, que olha o fim da gestação e a primeira semana de vida em conjunto."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 114 (Overview of Morbidity and Mortality)",
+    "pagina": "992"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Trinta mortes viram uma taxa só: 15 por mil. Esse número avisa que há um problema e cala sobre onde ele está. A idade em que cada criança morreu é que aponta o endereço.\n\n### Três janelas\n\n| Janela | Idade | Neste município |\n|---|---|---|\n| Neonatal precoce | primeiros 7 dias | 6 mortes, 3,0 por mil |\n| Neonatal tardia | do 8º ao 28º dia | 3 mortes, 1,5 por mil |\n| Pós-neonatal | depois do 28º dia até o primeiro aniversário | 21 mortes, 10,5 por mil |\n\nAs definições são as do Nelson [[Nelson, 22ª ed., cap. 114, p. 992]]. A soma das três janelas dá a mortalidade infantil: 3,0 + 1,5 + 10,5 = 15,0.\n\n### O que cada janela conta\n\nA morte perto do nascimento fala da gestação, do parto e da primeira assistência: prematuridade e malformações lideram [[Nelson, 22ª ed., cap. 114, p. 992]]. ==Depois do primeiro mês, pesam as mortes ligadas ao sono em ambiente inseguro, as infecções, os problemas que a prematuridade deixou e as malformações== [[Nelson, 22ª ed., cap. 114, p. 992]].\n\nSão perguntas diferentes para a equipe. Na primeira semana, investiga-se pré-natal, partograma, reanimação e transporte. Depois do 28º dia, pergunta-se onde o bebê dormia, se tinha vacina, quanto tempo levou até o atendimento e se houve consulta depois da alta.\n\n### Por que este município chama atenção\n\nO padrão esperado no Brasil é outro. A maior parte dos óbitos dos primeiros 5 anos se concentra no primeiro ano e, dentro dele, no primeiro mês [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. Aqui, 21 das 30 mortes, ou 70%, vieram depois. ==O perfil invertido sugere falha em causas evitáveis fora da maternidade.==\n\n### Mude um dado do caso\n\nSe fossem 21 mortes na primeira semana e seis depois do 28º dia, a taxa total seria a mesma, 15 por mil, e a prioridade passaria para pré-natal, parto e recepção do recém-nascido.\n\n> **Na prova:** primeira semana aponta gestação e parto; depois do 28º dia, ambiente, infecção e acesso ao cuidado.\n\n### Por que esta questão foi criada\n\nEm 1999, questão 59, o TEP cobrou a definição da mortalidade infantil. Outras bancas já pediram a divisão por idade. Esta questão liga as duas coisas e pede o uso prático: o que fazer com a taxa depois de calculada.",
+  "correta": "**D: Predomina a morte pós-neonatal; começar pelo cuidado após a alta.** São 21 mortes em 30, ou 10,5 por mil nascidos vivos, na janela que começa depois do 28º dia [[Nelson, 22ª ed., cap. 114, p. 992]]. Nessa fase ganham peso as mortes relacionadas ao sono em ambiente inseguro, as infecções e as consequências tardias da prematuridade, ao lado das malformações [[Nelson, 22ª ed., cap. 114, p. 992]]. A investigação começa, então, pela casa, pela vacinação, pelo acompanhamento após a alta e pela demora em chegar ao serviço.",
+  "incorretas": {
+   "A": "**Morte neonatal precoce.** A primeira semana teve seis das 30 mortes, um quinto do total. A opção atrai porque esse é o padrão mais frequente no país, com a maioria das mortes no primeiro mês [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. Só que a pergunta traz os dados locais, e eles mostram outra coisa. Aplicar a regra geral sem olhar a tabela levaria a verba para o lugar errado.",
+   "B": "**Morte neonatal tardia.** É a menor das três fatias: três mortes, 1,5 por mil. Do 8º ao 28º dia estão bebês que sobreviveram ao parto e ainda dependem muito do cuidado neonatal [[Nelson, 22ª ed., cap. 114, p. 992]]. Se essa janela concentrasse os óbitos, infecção hospitalar e complicações do prematuro internado viriam primeiro na investigação. Não é o que os números deste município mostram.",
+   "C": "**Taxa pós-neonatal de 15 por mil.** Quinze é a taxa infantil total, com as 30 mortes: 30 ÷ 2.000 × 1.000. A pós-neonatal usa apenas as 21 mortes tardias e dá 10,5. O segundo erro está na conduta: óbitos fetais nem aparecem no enunciado e pertencem à análise perinatal, não à morte do lactente que já estava em casa [[Nelson, 22ª ed., cap. 114, p. 992]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 114 (Overview of Morbidity and Mortality)",
+    "pagina": "992"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 1 (Integração do cuidado perinatal)",
+    "pagina": "770 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "alerta": "A definição de nascido vivo é a do Nelson. O enunciado não trata dos critérios brasileiros de emissão de documentos para óbito fetal, que têm norma própria.",
+  "conceito": "Quarenta minutos de vida são vida, também para a estatística. O que decide é o que o bebê fez ao nascer, e não quanto pesava ou quanto se esperava que vivesse.\n\n### O critério é o sinal de vida\n\nPelo Nelson, nascido vivo é o bebê que, depois de sair por completo do corpo da mãe, mostra ==qualquer um destes sinais: atividade cardíaca, movimento voluntário definido ou esforço respiratório==. Não há idade gestacional mínima [[Nelson, 22ª ed., cap. 114, p. 992]].\n\nEste menino tinha dois sinais. Bastava um.\n\n### Dois registros, duas contas\n\n- Como nasceu vivo, ele entra no **denominador**, entre os nascidos vivos.\n- Como morreu nos primeiros 7 dias, entra no **numerador**, como morte neonatal precoce e, portanto, como morte infantil.\n\nA mortalidade infantil vai do nascimento ao primeiro aniversário, com nascimento em qualquer idade gestacional e ==sem correção para prematuridade== [[Nelson, 22ª ed., cap. 114, p. 992]].\n\n### Por que isso pesa tanto\n\nSe cada hospital chamasse de óbito fetal o prematuro extremo que respirou, a mortalidade infantil do município pareceria menor sem que nenhuma criança tivesse sido salva. A comparação entre cidades, ou da mesma cidade em anos diferentes, perderia o sentido. Uma parte da diferença entre lugares nasce assim, no modo de registrar.\n\n### Cuidado de conforto não muda o registro\n\nA decisão de não reanimar trata do que é melhor para o bebê e a família. O registro trata do que aconteceu. Um bebê que recebeu apenas colo, calor e alívio nasceu vivo do mesmo jeito.\n\n### Mude um dado do caso\n\n- **Nenhum sinal de vida ao nascer:** é morte fetal, fora da mortalidade infantil.\n- **Mesmo bebê, morte no 10º dia:** óbito neonatal tardio, que vai do 8º ao 28º dia [[Nelson, 22ª ed., cap. 114, p. 992]].\n\n> **Na prova:** respirou, mexeu ou teve coração batendo depois de sair, nasceu vivo. Peso e semanas não derrubam esse critério.\n\n### Por que esta questão foi criada\n\nEm 1999, questão 59, a resposta dependia de entender \"nascidas vivas\" no denominador da mortalidade infantil. Outras bancas cobraram o registro do prematuro extremo. Esta questão leva a definição para a sala de parto, onde a dúvida aparece de verdade.",
+  "correta": "**A: nascido vivo e óbito neonatal precoce.** Ele saiu vivo: tinha batimentos e esforço respiratório, e qualquer um dos dois define nascido vivo, sem idade gestacional mínima [[Nelson, 22ª ed., cap. 114, p. 992]]. Morreu com 40 minutos, dentro dos primeiros 7 dias, o que caracteriza a morte neonatal precoce [[Nelson, 22ª ed., cap. 114, p. 992]]. Conta, portanto, entre os nascidos vivos e entre as mortes infantis.",
+  "incorretas": {
+   "B": "**Óbito fetal pelo peso.** Morte fetal supõe ausência de sinais de vida ao nascer, e este menino teve batimentos e respirou. O corte de 500 g aparece em discussões de viabilidade e de registro de perdas fetais, daí a aparência de regra. A definição de nascido vivo não usa peso [[Nelson, 22ª ed., cap. 114, p. 992]]. Registrar assim apagaria uma criança que viveu e melhoraria a taxa no papel.",
+   "C": "**Aborto pela idade gestacional.** As 28 semanas têm um papel, só que em outro indicador: marcam o início do período perinatal na definição usada pelo Nelson [[Nelson, 22ª ed., cap. 114, p. 992]]. Para dizer se alguém nasceu vivo, não há semana mínima. Com sinal de vida presente após a saída completa, a palavra aborto deixa de servir.",
+   "D": "**Nascido vivo, fora da mortalidade infantil.** A primeira metade está certa; a segunda a contradiz. Todo nascido vivo que morre antes de 1 ano entra na mortalidade infantil, sem desconto pela prematuridade [[Nelson, 22ª ed., cap. 114, p. 992]]. A opção seduz quem acha injusto contar uma morte tida como inevitável. A taxa não julga se a morte era evitável; essa análise vem depois, na investigação do óbito."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 114 (Overview of Morbidity and Mortality)",
+    "pagina": "992"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Pense numa caixa-d'água. A incidência é a torneira: quanto entra. A prevalência é o nível: quanto há lá dentro.\n\n### Separar antes de dividir\n\n- Casos **novos** no ano: 50.\n- Casos que **já existiam** em janeiro: 30.\n- Todos os que tiveram a doença no ano: 30 + 50 = 80.\n\n==A incidência usa só os casos novos== surgidos na população durante um período. ==A prevalência usa todos os casos existentes==, novos e antigos [[Harriet Lane, 24ª ed., cap. 30, p. 1051]].\n\n### As duas contas\n\n| Medida | Casos | Conta | Por 100 mil |\n|---|---|---|---|\n| Incidência | 50 novos | 50 ÷ 40.000 × 100.000 | 125 |\n| Prevalência no período | 80 no total | 80 ÷ 40.000 × 100.000 | 200 |\n\nUm rigor a mais: as 30 crianças já doentes não podiam adoecer de novo, e a incidência exata usaria 39.970 no denominador. O resultado seria 125,1. Em doença rara, a diferença some no arredondamento.\n\n### Ponto ou período\n\nO Harriet Lane descreve a prevalência como uma foto, tirada em um momento [[Harriet Lane, 24ª ed., cap. 30, p. 1051]]. Em 1º de janeiro, a foto mostraria 30 crianças: 75 por 100 mil. O enunciado pede o período, o ano todo, e por isso soma quem estava em tratamento com quem adoeceu depois. Leia sempre qual das duas foi pedida.\n\n### Para que serve cada uma\n\n- **Incidência** mostra a velocidade com que a doença aparece. Responde se a transmissão está caindo.\n- **Prevalência** mostra a carga. Responde quantos tratamentos, consultas e profissionais serão necessários.\n\n### Que estudo mede o quê\n\nUm inquérito feito em um único momento, o estudo transversal, dá prevalência. Para medir incidência é preciso acompanhar pessoas no tempo [[Harriet Lane, 24ª ed., cap. 30, p. 1051]].\n\n> **Na prova:** novo é incidência; novo mais antigo é prevalência. Se o enunciado separa quem já estava em tratamento, ele está testando essa soma.\n\n### Por que esta questão foi criada\n\nEm 2001, questão 41, o TEP deu casos novos e casos em tratamento e pediu as duas medidas em número absoluto. Esta questão acrescenta a população e exige a taxa, forma em que municípios de tamanhos diferentes podem ser comparados.",
+  "correta": "**C: 125 e 200.** A incidência conta os 50 casos novos: 50 ÷ 40.000 × 100.000 = 125. A prevalência no período soma os 30 que já estavam em tratamento: 80 ÷ 40.000 × 100.000 = 200. A distinção entre casos novos e total de casos está no Harriet Lane [[Harriet Lane, 24ª ed., cap. 30, p. 1051]]. Como a prevalência no período inclui os casos novos, ela não pode ser menor que a incidência na mesma população.",
+  "incorretas": {
+   "A": "**75 e 125.** Usa os 30 casos antigos como incidência e os 50 novos como prevalência, exatamente o contrário das definições [[Harriet Lane, 24ª ed., cap. 30, p. 1051]]. O 75 por 100 mil existe no problema, como prevalência em 1º de janeiro. O 125 também existe, como incidência. Os números estão certos e os nomes, trocados.",
+   "B": "**75 e 200.** A prevalência no período está correta. O erro fica na incidência, calculada com quem já estava doente em janeiro. Essas 30 crianças adoeceram no ano anterior e pertencem à incidência daquele ano. A opção pega quem confere só o segundo número e segue adiante.",
+   "D": "**200 e 125.** São os valores certos em ordem trocada. O enunciado pede primeiro a incidência. Há uma verificação rápida: a prevalência no período contém os casos novos, então precisa ser igual ou maior que a incidência. Se o seu resultado saiu ao contrário, releia a ordem da pergunta antes de marcar."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1051 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Um tratamento melhor pode aumentar o número de doentes. A frase parece um contrassenso até você lembrar quem sai da conta quando não há cura.\n\n### Entrada e saída\n\nA prevalência é o total de casos existentes. Ela cresce com os casos novos e diminui quando alguém se cura ou morre. Se ninguém se cura e menos gente morre, a saída encolhe.\n\n- **Entrada:** o mesmo número de crianças afetadas a cada ano. A incidência, que conta casos novos [[Harriet Lane, 24ª ed., cap. 30, p. 1051]], fica parada.\n- **Saída:** menos mortes. As crianças de ontem continuam vivas e se somam às de hoje.\n\n==Mais tempo vivendo com a doença, com a mesma entrada, eleva a prevalência.==\n\n### Um exemplo com números\n\nImagine dez casos novos por ano. Se cada paciente vive cerca de 5 anos, há em torno de 50 pessoas com a doença. Se passa a viver 20 anos, serão cerca de 200. A incidência não saiu de dez por ano. Em situação estável, prevalência é mais ou menos incidência vezes duração.\n\n### Quatro mudanças, quatro efeitos\n\n| O que muda | Incidência | Prevalência |\n|---|---|---|\n| Tratamento prolonga a vida sem curar | igual | sobe |\n| Tratamento cura rapidamente | igual | cai |\n| Prevenção evita casos novos | cai | cai com o tempo |\n| Doença fica mais letal | igual | cai |\n\nA última linha merece uma pausa. ==Prevalência em queda pode ser má notícia.== Por isso ela nunca deve ser lida sem a mortalidade ao lado.\n\n### E o diagnóstico?\n\nO enunciado avisa que ele não mudou. A informação tem função: uma triagem nova encontraria mais casos e faria a incidência registrada subir, mesmo sem aumento real da doença.\n\n### O que o serviço faz com isso\n\nPrevalência maior significa mais consultas, mais remédio e a necessidade de preparar a passagem para o atendimento de adultos.\n\n> **Na prova:** terapia que prolonga a vida sem curar aumenta a prevalência e não mexe na incidência.\n\n### Por que esta questão foi criada\n\nEm 2001, questão 41, o TEP pediu para separar prevalência de incidência em uma lista de casos. Esta questão cobra o passo seguinte, que é prever para onde cada medida vai quando o tratamento muda.",
+  "correta": "**B: Incidência igual e prevalência maior.** Os casos novos continuam os mesmos, então a incidência não muda. A prevalência reúne todos os casos existentes [[Harriet Lane, 24ª ed., cap. 30, p. 1051]], e as crianças que antes morriam cedo agora permanecem na contagem. O resultado é uma população maior vivendo com a doença. O aumento, aqui, é sinal de que o tratamento funciona.",
+  "incorretas": {
+   "A": "**Incidência maior, prevalência igual.** Para a incidência subir, seria preciso surgir mais casos novos ou diagnosticar melhor. O enunciado fecha as duas portas: nasce o mesmo número de afetados, e o diagnóstico é o mesmo. A opção atrai quem vê o ambulatório mais cheio e conclui que a doença ficou mais comum. O ambulatório está cheio de crianças que sobreviveram.",
+   "C": "**Incidência menor, prevalência igual.** Reduzir incidência é papel da prevenção, que impede o caso de surgir. Este tratamento age depois que a doença já existe. Uma vacina ou outra medida que evitasse casos novos teria esse efeito sobre a incidência. A confusão vem de associar qualquer avanço médico a \"menos doença\".",
+   "D": "**Incidência igual, prevalência menor.** A primeira parte está certa. A prevalência só cairia se os pacientes saíssem mais depressa da conta, por cura ou por morte. O tratamento não cura e evita mortes, e o efeito é o oposto. Troque \"evita mortes\" por \"cura em poucas semanas\" e esta passaria a ser a resposta."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1051 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Uma hora a menos de febre depois de três dias. Se a mãe perguntasse \"vale a pena?\", nenhum valor de p responderia por você.\n\n### O que o p diz\n\nO valor de p é ==a probabilidade de encontrar resultados como os observados se, na verdade, não houvesse diferença entre os grupos== [[Harriet Lane, 24ª ed., cap. 30, p. 1048]]. Com p < 0,001, o acaso sozinho é uma explicação ruim. Por costume, aceita-se como significativo o que fica abaixo de 0,05 [[Harriet Lane, 24ª ed., cap. 30, p. 1048]].\n\n### O que o p não diz\n\n- Não diz o tamanho do efeito.\n- Não diz se o efeito importa para o paciente.\n- Não diz qual a chance de o remédio falhar em uma criança.\n\nPara o tamanho, olhe a diferença: 72 menos 71, uma hora.\n\n### Por que o p ficou tão baixo\n\nO tamanho da amostra pesa. Com milhares de participantes, o estudo passa a enxergar diferenças minúsculas. O Harriet Lane avisa que estudos com poder excessivo podem achar ==diferenças estatisticamente significativas e clinicamente irrelevantes== [[Harriet Lane, 24ª ed., cap. 30, p. 1046]]. O exemplo do próprio livro é parecido: um antiviral que encurta o resfriado em uma hora pode ser significativo e continuar sem importância [[Harriet Lane, 24ª ed., cap. 30, p. 1048]].\n\n### Duas perguntas, nessa ordem\n\n| Pergunta | Onde olhar |\n|---|---|\n| A diferença é real? | valor de p e intervalo de confiança |\n| A diferença importa? | tamanho do efeito, custo, efeitos adversos e o que a família valoriza |\n\nSó a resposta \"sim\" às duas muda a prescrição.\n\n### Mude um dado do caso\n\nSe o xarope reduzisse a febre em 30 horas, com o mesmo p, a conversa seria outra: efeito real e relevante. E se um estudo com 40 crianças mostrasse 30 horas de diferença com p = 0,09? Não provaria benefício, mas pediria um estudo maior.\n\n> **Na prova:** significância estatística fala de acaso. Relevância clínica fala de tamanho. O enunciado que dá p mínimo e efeito mínimo quer que você separe as duas.\n\n### Por que esta questão foi criada\n\nEm 1998, questão 100, o TEP comparou um broncodilatador novo com a aminofilina e perguntou o que queria dizer p < 0,05. Esta questão mantém a pergunta e acrescenta o tamanho do efeito, que falta em muita propaganda de remédio.",
+  "correta": "**D: A diferença deve ser real, mas é pequena demais para mudar a conduta.** O p muito baixo mostra que uma diferença assim seria improvável se os tratamentos fossem iguais [[Harriet Lane, 24ª ed., cap. 30, p. 1048]]. O ganho, porém, é de uma hora em 72. Uma amostra de 9.000 crianças detecta diferenças que não têm peso clínico [[Harriet Lane, 24ª ed., cap. 30, p. 1046]]. O resultado é provavelmente real e, na prática, não justifica prescrever.",
+  "incorretas": {
+   "A": "**Efeito grande pelo p baixo.** É o erro que a propaganda espera. O valor de p mistura tamanho do efeito, variação e número de participantes; um efeito minúsculo em amostra enorme produz p minúsculo. Para saber se o efeito é grande, compare as médias: 71 e 72 horas. O Harriet Lane lembra que o resultado significativo pode não ser clinicamente importante [[Harriet Lane, 24ª ed., cap. 30, p. 1048]].",
+   "B": "**Chance de falha menor que 0,1%.** Transforma um dado sobre o estudo em promessa para cada criança. O p é calculado supondo que não haja diferença entre os grupos [[Harriet Lane, 24ª ed., cap. 30, p. 1048]]; ele não mede quantos pacientes respondem. Para isso seria preciso comparar proporções de resposta. O número 0,001 parece uma taxa de falha, e essa aparência é toda a força da opção.",
+   "C": "**Amostra grande invalida.** Amostra grande dá precisão, o que é qualidade. O cuidado que ela exige é outro: não confundir detecção com importância [[Harriet Lane, 24ª ed., cap. 30, p. 1046]]. Um estudo se invalida por falhas como sorteio malfeito, perdas demais ou medida enviesada, e o enunciado informa que foi bem conduzido. A opção pega quem ouviu falar em excesso de poder e leu como defeito."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1046 e 1048 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Um número sozinho parece uma resposta. O intervalo ao lado dele mostra quanto se sabe de verdade.\n\n### Ler o risco relativo\n\nO risco relativo compara o risco de quem recebeu a medida com o de quem não recebeu [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]:\n\n- **1:** riscos iguais, nenhum efeito;\n- **menor que 1:** menos eventos com a medida;\n- **maior que 1:** mais eventos com a medida.\n\nO valor de 0,70 aponta 30% menos internações. Essa é a melhor estimativa do estudo.\n\n### Ler o intervalo\n\nO intervalo de confiança de 95% é ==a faixa em que se espera encontrar o valor verdadeiro com 95% de confiança== [[Harriet Lane, 24ª ed., cap. 30, p. 1051]]. Aqui ela vai de 0,45, que seria uma redução de 55%, até 1,10, um aumento de 10%.\n\n==O 1 está dentro da faixa.== Benefício grande, efeito nenhum e até pequeno prejuízo continuam possíveis. Pelo costume estatístico, o resultado não é significativo.\n\n### Não provar é diferente de provar que não\n\nUm estudo pequeno tem pouco poder e pode deixar passar um benefício que existe [[Harriet Lane, 24ª ed., cap. 30, p. 1046]]. Com 120 lactentes, o intervalo largo é esperado. O nome disso é erro tipo II: não encontrar uma diferença real [[Harriet Lane, 24ª ed., cap. 30, p. 1051]].\n\n| Intervalo do risco relativo | Leitura |\n|---|---|\n| 0,55 a 0,88 | benefício demonstrado |\n| 0,45 a 1,10 | inconclusivo |\n| 0,97 a 1,03 | efeito relevante improvável |\n| 1,20 a 1,90 | prejuízo demonstrado |\n\nCompare a segunda linha com a terceira. As duas incluem o 1. Só a terceira, estreita, permite dizer que a medida quase não muda nada.\n\n### E o que fazer com o lactente de hoje?\n\nUm resultado inconclusivo não autoriza adotar a medida como rotina nem enterrar a hipótese. Pede estudo maior ou a reunião de vários estudos.\n\n> **Na prova:** para risco relativo, procure o 1 no intervalo. Se ele está dentro, não há prova de efeito; se o intervalo é largo, também não há prova de ausência.\n\n### Por que esta questão foi criada\n\nEm 1998, questão 100, a interpretação do resultado vinha pelo valor de p. Hoje os artigos mostram o intervalo de confiança, que traz mais informação. Esta questão transfere a mesma ideia para esse formato.",
+  "correta": "**A: O resultado é compatível com benefício e também com ausência de efeito.** O intervalo contém o 1, valor em que os riscos são iguais [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. Os dados combinam com uma redução importante das internações e também com efeito nenhum. Com 120 lactentes, a precisão é baixa, e estudos pequenos podem não detectar um benefício real [[Harriet Lane, 24ª ed., cap. 30, p. 1046]]. A conclusão honesta é que o estudo não resolveu a questão.",
+  "incorretas": {
+   "B": "**Redução de 30% demonstrada.** O 0,70 é a estimativa central, e ler só ele é tentador. Demonstrar pede que a faixa inteira fique do lado do benefício, e esta chega a 1,10. Se o intervalo fosse de 0,55 a 0,88, com o mesmo risco relativo, a frase estaria certa. O intervalo de confiança existe para mostrar essa incerteza [[Harriet Lane, 24ª ed., cap. 30, p. 1051]].",
+   "C": "**Provado que não funciona.** Troca falta de prova por prova de falta. O mesmo intervalo admite redução de até 55% das internações, um efeito enorme. Para afirmar que a medida não funciona, seria preciso um intervalo estreito em volta do 1. Um estudo com pouco poder falha em detectar benefícios que existem [[Harriet Lane, 24ª ed., cap. 30, p. 1046]].",
+   "D": "**Aumento de 10% no risco.** Pega o limite superior do intervalo, 1,10, e o trata como resultado. Ele é apenas o extremo menos favorável ainda compatível com os dados. Pela mesma lógica, alguém poderia anunciar 55% de redução usando o outro extremo. Nenhum dos limites é a estimativa do estudo, que é 0,70."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1046, 1051 e 1052 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "\"Reduz as internações em 25%.\" \"Evita cinco internações a cada cem crianças.\" As duas frases descrevem este mesmo estudo. A primeira vende melhor; a segunda ajuda mais a decidir.\n\n### Do dado bruto ao NNT\n\n1. Risco no grupo habitual: 40 ÷ 200 = 20%.\n2. Risco com o novo medicamento: 30 ÷ 200 = 15%.\n3. Redução absoluta do risco: 20% menos 15% = 5%, ou 0,05.\n4. ==Número necessário para tratar: 1 ÷ 0,05 = 20.==\n\nO número necessário para tratar é o inverso da redução absoluta [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. Tratando 20 crianças, evita-se uma internação a mais do que se evitaria com o tratamento habitual. As outras 19 teriam o mesmo desfecho sem o remédio.\n\n### Relativo e absoluto\n\n| Medida | Conta | Resultado |\n|---|---|---|\n| Risco relativo | 15% ÷ 20% | 0,75 |\n| Redução relativa | 1 menos 0,75 | 25% |\n| Redução absoluta | 20% menos 15% | 5% |\n| NNT | 1 ÷ 0,05 | 20 |\n\nA redução relativa é 1 menos o risco relativo [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. Ela não muda com a gravidade da população. A absoluta muda, e o NNT vai junto.\n\n### O mesmo remédio em outra população\n\nSuponha crises leves, em que só 2% das crianças internam. Com a mesma redução relativa de 25%, o risco cai para 1,5%. A redução absoluta vira 0,5% e o NNT sobe para 200. ==O remédio é igual; o benefício por criança tratada ficou dez vezes menor.==\n\n### O outro lado da balança\n\nTodo tratamento tem também o número necessário para causar dano. Um NNT de 20 para evitar internação pode valer muito se o efeito adverso é tremor passageiro. Vale pouco se uma em cada 15 crianças tem reação grave.\n\n> **Na prova:** ache os dois riscos, subtraia e inverta. Se apareceu 25% no caminho, cuidado: essa é a redução relativa e não entra na conta do NNT.\n\n### Por que esta questão foi criada\n\nEm 1998, questão 100, o TEP mostrou um remédio novo que ganhou do antigo e perguntou o sentido do p. Faltava saber quanto ele ganhou. Outras bancas já cobram essa medida, e esta questão pede o cálculo.",
+  "correta": "**C: 20.** O risco caiu de 20% para 15%. A diferença absoluta é de 5 pontos percentuais, 0,05, e seu inverso é 20 [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. É preciso tratar 20 crianças com o novo medicamento, somado ao habitual, para evitar uma internação.",
+  "incorretas": {
+   "A": "**4.** Vem de 1 ÷ 0,25, com a redução relativa no lugar da absoluta. A fórmula pede a diferença entre os riscos, e não a proporção em que o risco caiu [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. O erro faz o tratamento parecer cinco vezes mais eficiente do que é. Aparece muito porque o material de divulgação costuma trazer só o número relativo.",
+   "B": "**5.** Inverte o risco do grupo habitual: 1 ÷ 0,20. Isso diz apenas que, sem o novo medicamento, uma em cada cinco crianças internou. Falta comparar com o grupo tratado. O valor também confunde por coincidir com os 5% da redução absoluta, que precisam ser invertidos, e não copiados.",
+   "D": "**25.** É a redução relativa em porcentagem, 25%, lida como se fosse número de crianças. Risco relativo de 0,75 e redução relativa de 25% estão corretos para este estudo e respondem a outra pergunta [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. O NNT só seria 25 se a redução absoluta fosse de 4%."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1052 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Aqui o pesquisador escolheu quantos doentes teria. Decidiu por 60. Quem escolhe o número de doentes já não pode calcular o risco de adoecer.\n\n### De onde partiu o estudo\n\nOs bebês foram separados pelo desfecho, com e sem malformação, e só depois se olhou para trás, para a exposição. Isso é um ==estudo de caso-controle==. Ele serve bem a doenças raras, precisa de poucas pessoas e examina várias exposições [[Harriet Lane, 24ª ed., cap. 30, p. 1050]].\n\nO preço: não fornece incidência nem prevalência [[Harriet Lane, 24ª ed., cap. 30, p. 1050]]. Sem incidência, ==não há risco relativo== [[Harriet Lane, 24ª ed., cap. 30, p. 1051]].\n\n### A tabela\n\n| | Com malformação | Sem malformação |\n|---|---|---|\n| Usou o remédio | 20 (A) | 20 (B) |\n| Não usou | 40 (C) | 160 (D) |\n\nA odds ratio multiplica em cruz: A × D ÷ B × C [[Harriet Lane, 24ª ed., cap. 30, p. 1052]].\n\n(20 × 160) ÷ (20 × 40) = 3.200 ÷ 800 = ==4,0==\n\nA chance de ter sido exposto foi quatro vezes maior entre os casos.\n\n### Por que o risco relativo sai errado\n\nAlguém poderia dividir 20 por 40 e dizer que metade das mulheres expostas teve bebê malformado. Esse 50% é fabricado: se os pesquisadores tivessem chamado 600 controles em vez de 180, a \"incidência\" despencaria sem nada ter mudado na natureza. A odds ratio resiste a essa escolha.\n\nQuando a doença é rara, com incidência abaixo de 10%, a odds ratio se aproxima do risco relativo [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. Por isso é aceitável dizer que o remédio esteve associado a um risco da ordem de quatro vezes maior.\n\n### Quatro vezes é prova?\n\nAinda não. A mãe de um bebê com malformação vasculha a memória da gestação; a outra, nem tanto. ==Saber do problema altera a lembrança: é o viés de memória== [[Harriet Lane, 24ª ed., cap. 30, p. 1047]]. Conferir receitas e prontuários de pré-natal ajuda a reduzi-lo.\n\n> **Na prova:** partiu do doente e olhou para trás, é caso-controle e a medida é odds ratio. Partiu do exposto e acompanhou, é coorte e cabe risco relativo.\n\n### Por que esta questão foi criada\n\nEm 1998, questão 100, a base era um ensaio com dois remédios. Outras bancas cobram a escolha da medida conforme o desenho do estudo, e o caso-controle é o que mais confunde. Esta questão pede o desenho, a medida e a conta de uma vez.",
+  "correta": "**A: Odds ratio de 4,0.** Os participantes foram escolhidos pela presença do defeito, o que define o caso-controle, e a medida adequada é a odds ratio. A conta é (20 × 160) ÷ (20 × 40) = 4,0, pela fórmula do produto cruzado [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. O número de bebês com e sem malformação foi decidido pelos pesquisadores, e por isso o estudo não informa incidência [[Harriet Lane, 24ª ed., cap. 30, p. 1050]].",
+  "incorretas": {
+   "B": "**Risco relativo de 2,5.** A aritmética fecha: 20 ÷ 40 dividido por 40 ÷ 200 dá 2,5. A medida é que não cabe. O risco relativo depende da incidência em expostos e não expostos, e ela não pode ser obtida em estudo de caso-controle [[Harriet Lane, 24ª ed., cap. 30, p. 1051]]. Seria correto em uma coorte que acompanhasse gestantes com e sem o remédio até o parto.",
+   "C": "**Odds ratio de 0,25.** A medida está certa, e a conta, invertida: (20 × 40) ÷ (20 × 160). Um valor abaixo de 1 diria que o remédio protege. Confira pelo bom senso: um terço das mães dos casos usou o medicamento, contra um nono das mães dos controles. Se a exposição é mais comum entre os doentes, a odds ratio tem de passar de 1.",
+   "D": "**Incidência de 50% entre expostas.** Entre as 40 mães que usaram o remédio, 20 tiveram bebê com malformação, e o cálculo seduz. A proporção existe só dentro da amostra, porque os pesquisadores chamaram 180 controles, e não a população inteira de nascidos. O caso-controle não fornece incidência [[Harriet Lane, 24ª ed., cap. 30, p. 1050]]. Levar esse 50% para o consultório seria assustar gestantes sem base."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1047, 1050, 1051 e 1052 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Bombeiros aparecem em quase todo incêndio grande. Ninguém conclui que eles põem fogo.\n\n### Quem recebe o remédio\n\nCorticoide inalatório é prescrito a quem tem asma persistente ou mal controlada. Essa mesma criança tem mais chance de internar. A gravidade empurra as duas coisas ao mesmo tempo:\n\n- mais grave, mais prescrição;\n- mais grave, mais internação.\n\nO resultado é uma associação verdadeira nos números e falsa na causa. ==Fator de confusão é a variável ligada à exposição e também ao desfecho== [[Harriet Lane, 24ª ed., cap. 30, p. 1047]]. O Harriet Lane usa um exemplo de verão: sorvete e violência crescem juntos porque o calor aumenta os dois [[Harriet Lane, 24ª ed., cap. 30, p. 1047]].\n\n### Como desfazer a mistura\n\nAs saídas são ajustar a análise, emparelhar os participantes ou, melhor que tudo, sortear quem recebe o tratamento [[Harriet Lane, 24ª ed., cap. 30, p. 1047]]. Neste estudo, o caminho é comparar iguais: leves com leves, graves com graves.\n\nVeja o que pode acontecer, com números inventados para ilustrar:\n\n| Grupo | Internação com corticoide | Internação sem corticoide |\n|---|---|---|\n| Asma leve | 2% | 3% |\n| Asma grave | 12% | 20% |\n\nDentro de cada linha, o corticoide protege. No total, se quase todos os que usam são graves e quase todos os que não usam são leves, a conta bruta mostra o contrário.\n\n### Por que o intervalo estreito não ajuda\n\nPrecisão mede acaso. ==Confusão é erro sistemático: com mais crianças, você erra com mais certeza.==\n\n### Por que o ensaio com sorteio é melhor\n\nO sorteio distribui a gravidade entre os grupos, inclusive fatores que ninguém mediu. É por isso que ele é o melhor desenho para avaliar tratamento [[Harriet Lane, 24ª ed., cap. 30, p. 1045]].\n\n> **Na prova:** quando o tratamento \"piora\" os doentes em estudo sem sorteio, pergunte quem recebeu o tratamento. Em geral, foram os mais graves.\n\n### Por que esta questão foi criada\n\nEm 1998, questão 100, a comparação entre dois remédios vinha de um estudo, e o acaso era a única dúvida. Esta questão mostra o que o valor de p não resolve: grupos diferentes desde o início.",
+  "correta": "**B: Confusão pela gravidade da asma; comparar crianças com a mesma gravidade.** A gravidade aumenta a chance de receber corticoide e também a de internar, o que a torna fator de confusão [[Harriet Lane, 24ª ed., cap. 30, p. 1047]]. Comparar crianças de mesma gravidade, por ajuste ou emparelhamento, é a forma de verificar se a associação persiste [[Harriet Lane, 24ª ed., cap. 30, p. 1047]]. Os próprios autores reconhecem a falta desse dado.",
+  "incorretas": {
+   "A": "**Viés de memória.** Ele ocorre quando saber da doença muda o que a pessoa lembra e relata [[Harriet Lane, 24ª ed., cap. 30, p. 1047]]. Aqui ninguém precisou lembrar de nada: os dados vieram de registros de farmácia e de internação. Seria uma preocupação real se o uso do corticoide tivesse sido perguntado às mães depois da internação do filho.",
+   "C": "**Acaso.** O intervalo estreito e as 5.000 crianças tornam o acaso uma explicação fraca. Mais participantes deixariam o intervalo ainda menor em volta do mesmo valor distorcido. Aumentar a amostra corrige falta de precisão e não corrige grupos que já começaram diferentes. É a resposta automática de quem trata toda dúvida estatística como problema de tamanho.",
+   "D": "**Efeito nocivo do corticoide.** Toma a associação por causa. Para falar em causalidade, pesam critérios como a ordem no tempo, a força, a relação com a dose e a repetição em outros estudos [[Harriet Lane, 24ª ed., cap. 30, p. 1046]], e antes de tudo é preciso afastar a confusão. A conduta sugerida também é perigosa: suspender corticoide inalatório de criança com asma grave, por causa de um estudo sem ajuste, pode provocar a internação que se queria evitar."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1045, 1046 e 1047 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "O sorteio é a parte mais valiosa do ensaio, e dá para jogá-lo fora na última página, na hora de contar.\n\n### O que o sorteio construiu\n\nAo sortear, os pesquisadores formaram dois grupos parecidos em tudo: gravidade, renda, escolaridade, ambiente da casa e até no que ninguém mediu. É essa semelhança que permite atribuir a diferença final ao programa [[Harriet Lane, 24ª ed., cap. 30, p. 1045]].\n\n### Quem não atende o telefone é diferente\n\nAs 45 famílias que nunca atenderam provavelmente não são uma amostra qualquer. Podem trabalhar mais horas, trocar de número com frequência, ter menos apoio. Seus filhos talvez internem mais, com ou sem programa.\n\n- Se você **exclui** essas crianças, o grupo do programa fica só com as famílias mais organizadas.\n- Se você as **passa** para o outro grupo, melhora um lado e piora o outro.\n\n==Nos dois casos, o programa parece melhor do que é.==\n\n### A regra\n\nIntenção de tratar significa ==analisar cada participante no grupo em que foi sorteado, tenha ou não recebido a intervenção== [[Harriet Lane, 24ª ed., cap. 30, p. 1045]]. O Harriet Lane considera essa a análise adequada em quase todos os casos. Analisar pelo que cada um recebeu desfaz o sorteio, porque quem muda de grupo não muda ao acaso [[Harriet Lane, 24ª ed., cap. 30, p. 1046]].\n\n### O resultado responde a outra pergunta, mais útil\n\n| Análise | Pergunta que responde |\n|---|---|\n| Por intenção de tratar | Oferecer o programa funciona? |\n| Só com quem aderiu | O programa funciona em quem adere? |\n\nO gestor que vai pagar pelo programa precisa da primeira resposta. Na vida real, parte das famílias também não vai atender.\n\n### Um efeito colateral conhecido\n\nCom muita falta de adesão, os grupos ficam parecidos no que receberam, e a diferença encolhe. O erro, quando existe, costuma ser para menos. Em estudo que busca superioridade, esse é o lado prudente.\n\n> **Na prova:** sorteou, ficou. Não aderir, abandonar ou trocar de tratamento não muda o grupo da análise por intenção de tratar.\n\n### Por que esta questão foi criada\n\nEm 1998, questão 100, o TEP apresentou o resultado de uma comparação entre remédios já pronta. Outras bancas cobram como essa comparação deve ser feita, e a análise por intenção de tratar é o ponto preferido.",
+  "correta": "**C: mantidas no grupo do programa, para o qual foram sorteadas.** A análise por intenção de tratar mantém cada participante no grupo do sorteio, mesmo que não tenha recebido a intervenção [[Harriet Lane, 24ª ed., cap. 30, p. 1045]]. As 45 crianças contam no programa, com os desfechos que tiverem. Isso preserva a comparabilidade dos grupos e mostra o efeito de oferecer o programa a famílias reais.",
+  "incorretas": {
+   "A": "**Excluir quem não recebeu.** Parece razoável: como avaliar o programa em quem não o usou? O problema é que a exclusão não é ao acaso. Saem as famílias com mais dificuldade de um lado só, e o grupo que resta deixa de ser comparável ao outro. Essa análise pode aparecer como complemento, identificada como tal, e nunca no lugar da principal.",
+   "B": "**Somar ao outro grupo.** É a análise pelo tratamento recebido. O Harriet Lane a considera quase sempre incorreta, porque a troca de grupo não acontece ao acaso [[Harriet Lane, 24ª ed., cap. 30, p. 1046]]. O acompanhamento habitual receberia 45 crianças possivelmente mais vulneráveis e teria seu resultado piorado de modo artificial.",
+   "D": "**Substituir por famílias com boa adesão.** Escolher novos participantes pela adesão é montar o grupo a dedo. O sorteio deixa de existir, e o estudo passa a comparar famílias engajadas com famílias comuns. Repor perdas antes do sorteio, na fase de recrutamento, é aceitável. Depois dele, a lista está fechada."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1045 e 1046 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "O teste não mudou de um lugar para o outro. Mudou a multidão em que ele procura.\n\n### Monte uma escola imaginária\n\nPegue 10.000 crianças, com 1% de doentes.\n\n| | Doentes (100) | Saudáveis (9.900) | Total |\n|---|---|---|---|\n| Teste positivo | 90 | 495 | 585 |\n| Teste negativo | 10 | 9.405 | 9.415 |\n\n- Sensibilidade de 90%: acha 90 dos 100 doentes.\n- Especificidade de 95%: acerta 95% dos saudáveis e ==erra em 5% deles, ou 495 crianças==.\n\nO valor preditivo positivo é 90 ÷ 585 = ==15,4%==. De cada sete crianças com teste positivo, cerca de seis não têm a doença.\n\n### Agora o ambulatório\n\nEntre 10.000 crianças, 5.000 são doentes. O teste encontra 4.500 e dá 250 falsos positivos. O valor preditivo positivo é 4.500 ÷ 4.750, perto de 95%.\n\n### O que muda e o que fica\n\nSensibilidade e especificidade são características do teste e ==não dependem da prevalência== [[Harriet Lane, 24ª ed., cap. 30, p. 1053]]. Os valores preditivos dependem. Quando a doença é mais comum, o resultado positivo ganha força; quando é rara, quem ganha é o negativo [[Harriet Lane, 24ª ed., cap. 30, p. 1053]].\n\nNa escola, um resultado negativo é quase uma garantia: 9.405 em 9.415 são realmente saudáveis, 99,9%.\n\n### O que fazer com isso\n\nA triagem ainda pode valer a pena, se houver um segundo exame, mais específico, para quem deu positivo. Sem essa etapa, 495 famílias receberiam um susto e, talvez, um tratamento sem necessidade. Antes de propor o programa, pergunte quem fará a confirmação, em quanto tempo e se há tratamento disponível.\n\n> **Na prova:** doença rara derruba o valor preditivo positivo, mesmo com teste bom. Monte a tabela com 10.000 pessoas e a resposta aparece.\n\n### Por que esta questão foi criada\n\nEm 2001, questão 41, o TEP cobrou o cálculo da prevalência. Esta questão mostra uma razão para conhecê-la antes de pedir um teste: ela muda o significado do resultado positivo. Outras bancas exploram bastante esse cálculo.",
+  "correta": "**A: Cerca de 15%.** Em 10.000 escolares há 100 doentes, dos quais 90 terão teste positivo. Dos 9.900 saudáveis, 5% também terão: 495. A proporção de doentes entre os positivos é 90 ÷ 585, cerca de 15%. O valor preditivo positivo cai com a prevalência, embora o teste continue com a mesma sensibilidade e a mesma especificidade [[Harriet Lane, 24ª ed., cap. 30, p. 1053]].",
+  "incorretas": {
+   "B": "**Cerca de 50%.** Copia a proporção de doentes do ambulatório especializado. Ela é o ponto de partida daquele serviço, e não o resultado do teste em lugar nenhum. Para o valor preditivo positivo chegar a 50% com este teste, a prevalência teria de ficar em torno de 5%. A opção atrai quem estima no olho, sem montar a tabela.",
+   "C": "**Cerca de 90%.** É a sensibilidade: entre os doentes, 90% têm teste positivo. A pergunta corre no sentido contrário, dos positivos para a doença. A troca entre \"positivo dado que é doente\" e \"doente dado que é positivo\" é o erro mais comum do assunto. As duas proporções usam os mesmos 90 acertos e dividem por totais diferentes: 100 doentes ou 585 positivos.",
+   "D": "**Cerca de 95%.** Coincide com a especificidade e também com o valor preditivo positivo do ambulatório, 4.500 ÷ 4.750. Lá a resposta estaria certa. Levar esse desempenho para a escola ignora que o valor preditivo depende da prevalência [[Harriet Lane, 24ª ed., cap. 30, p. 1053]]. Foi exatamente esse o raciocínio apressado da secretaria."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1053 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "alerta": "O mesmo capítulo do Tratado inclui os cuidados paliativos no conceito de prevenção quaternária em oncologia. Aqui o conceito é usado no sentido geral, de evitar dano por excesso de intervenção.",
+  "conceito": "Três níveis protegem a criança da doença. O quarto a protege de nós.\n\n### Os quatro níveis\n\n| Nível | Pergunta | Exemplo |\n|---|---|---|\n| Primária | Dá para evitar que a doença surja? | vacina, orientação sobre sono seguro |\n| Secundária | Dá para achar cedo e tratar logo? | rastreamento, diagnóstico precoce |\n| Terciária | Dá para reduzir sequelas e devolver função? | reabilitação |\n| Quaternária | Dá para evitar o dano do excesso médico? | não pedir exame inútil |\n\nO Tratado descreve a quaternária como a que busca ==evitar as consequências do intervencionismo médico excessivo== e lembra que ela atravessa todas as outras [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, p. 572]].\n\n### Como um exame inofensivo faz mal\n\nPense em uma criança de 5 anos, bem, com crescimento normal. Alguém pede vinte exames \"para ver se está tudo certo\". Quanto mais testes em gente saudável, maior a chance de um deles vir pouco alterado por acaso. Começa a cascata: repetir a coleta, ultrassom, encaminhamento, um rótulo, meses de preocupação.\n\nO Harriet Lane chama de cuidado sem valor aquilo que ==se faz sem motivo que beneficie o paciente== [[Harriet Lane, 24ª ed., cap. 30, p. 1048]]. Deixar de fazer, nesse caso, é um ato médico que se explica à família.\n\n### Uma ação pode mudar de nível\n\nO mesmo gesto muda de categoria conforme a intenção e o momento. Rastrear visão é secundário porque o problema já existe e ainda não foi percebido. Dar óculos e acompanhar o aprendizado é tratar. Decidir não repetir o teste a cada mês em quem enxerga bem já é quaternária.\n\n### Como dizer não sem parecer descaso\n\n\"Examinei seu filho com calma. Ele está bem. Se eu pedir esse exame agora, a chance de ajudar é muito pequena, e a de achar algo que assuste sem significar nada é maior.\" Uma frase assim costuma valer mais que o pedido.\n\n> **Na prova:** excesso de exame, de diagnóstico e de remédio aponta para prevenção quaternária.\n\n### Por que esta questão foi criada\n\nEm 2013, questão 33, o TEP cobrou as linhas de cuidado da atenção integral à criança. Outras bancas têm perguntado os níveis de prevenção, com destaque recente para a quaternária. Esta questão junta os quatro em ações de uma mesma unidade.",
+  "correta": "**D: Deixar de pedir exames de rotina sem indicação para criança saudável.** A prevenção quaternária protege a pessoa das consequências do excesso de intervenção [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, p. 572]]. Exame sem indicação em criança saudável não traz benefício e abre caminho para falsos positivos, novas coletas e ansiedade. Não pedir, com explicação à família, é a própria ação preventiva.",
+  "incorretas": {
+   "A": "**Vacina contra o HPV.** É prevenção primária: age antes da doença e impede que ela surja. O Tratado cita as vacinas contra hepatite B e HPV como as formas de prevenção primária do câncer que cabem à infância [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, p. 577]]. Pode confundir quem associa \"quaternária\" a algo mais moderno ou mais completo. A ordem dos nomes não indica importância.",
+   "B": "**Triagem visual na escola.** É prevenção secundária: procura quem já enxerga mal e ainda não sabe, para corrigir cedo. O rastreamento é uma forma de prevenção secundária [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, p. 577]]. Só faz sentido se houver acesso à correção para quem falhar no teste [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 417]]. Triar sem ter para onde encaminhar aproximaria a ação do excesso inútil.",
+   "C": "**Fisioterapia após meningite.** É prevenção terciária: a doença já aconteceu, e o objetivo é reduzir a sequela e devolver função. O Tratado põe a reabilitação nesse nível [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, p. 572]]. A confusão vem de tomar a quaternária como a etapa seguinte da reabilitação. Ela não é um passo depois; acompanha todos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 1 (Epidemiologia e diagnóstico precoce do câncer infantojuvenil)",
+    "pagina": "572 e 577 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 5 (Saúde escolar), cap. 3 (Rotinas de saúde escolar)",
+    "pagina": "417 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1048 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Quem atende sabe algo que a planilha de compras não sabe: do que as crianças dali adoecem.\n\n### Dois dados para uma lista\n\nUma lista útil responde a duas perguntas.\n\n1. **Quais remédios?** Os que tratam os problemas frequentes e graves do lugar, com eficácia comprovada, registro legal e custo que o serviço sustenta.\n2. **Quanto de cada um?** O que os atendimentos locais mostram, corrigido pela sazonalidade e pelo que faltou.\n\nA segunda tem uma armadilha. ==Consumo registrado não é necessidade: se o remédio acabou em março, o registro de abril a dezembro é zero.==\n\n### O que a lei e o livro dizem\n\nA Lei 8.080/1990, art. 7º, inclui entre as diretrizes do SUS o uso da epidemiologia para definir prioridades e destinar recursos. É a versão legal de \"olhe do que as crianças adoecem\".\n\nO Tratado recomenda prescrever considerando a ==eficácia comprovada, a situação legal, o custo e a fonte de financiamento== do tratamento. Também defende que as instituições construam padronizações e protocolos, com a participação responsável de quem prescreve [[Tratado SBP, 6ª ed., vol. 1, seção 1, cap. 9, p. 63]].\n\n### Um exemplo\n\nA unidade atende muitas crises de sibilância entre março e julho. O dado local muda a compra: mais broncodilatador e espaçadores antes do outono, em quantidade estimada pelas crises atendidas, e não pela sobra do ano anterior.\n\n### E quando a criança precisa do que não está na lista?\n\nPadronizar não proíbe. O Tratado sugere levar as alternativas não padronizadas aos espaços da própria instituição [[Tratado SBP, 6ª ed., vol. 1, seção 1, cap. 9, p. 63]]. O pediatra justifica o caso, registra e pede a análise. Se vários pedidos iguais aparecem, a lista está pedindo revisão.\n\n> **Na prova:** diante da falta de medicamento, a resposta inclui participar, usar dados locais e escolher com base em evidência.\n\n### Por que esta questão foi criada\n\nEm 2000, questão 14, o TEP perguntou a responsabilidade do pediatra diante da falta de remédios no ambulatório público, e a resposta foi participar da padronização e da programação com dados locais. Esta questão coloca você na reunião e pede o critério.",
+  "correta": "**B: Propor lista e quantidades com base nas doenças locais e na eficácia comprovada.** A lista deve partir do perfil de adoecimento das crianças atendidas e de tratamentos com eficácia comprovada, com atenção a custo e situação legal [[Tratado SBP, 6ª ed., vol. 1, seção 1, cap. 9, p. 63]]. O uso da epidemiologia para definir prioridades e recursos é diretriz do SUS (Lei 8.080/1990, art. 7º). As quantidades saem dos atendimentos locais, com correção para os meses em que o remédio faltou.",
+  "incorretas": {
+   "A": "**Deixar para a gerência.** A compra tem etapas administrativas, e a gerência responde por elas. A escolha do que comprar é também decisão clínica. O Código de Ética, citado no Tratado, pede que o médico se empenhe em melhorar os padrões dos serviços e assuma responsabilidade pela saúde pública [[Tratado SBP, 6ª ed., vol. 1, seção 1, cap. 9, p. 63]]. Quem se omite na reunião costuma descobrir a falta diante do paciente.",
+   "C": "**Pedir tudo, sem olhar custo ou consumo.** Apoiar-se em diretrizes é bom começo, e daí vem o apelo da opção. Sem priorizar, o orçamento se espalha: sobra remédio raro vencendo na prateleira e falta o comum. O gestor tem o dever de distribuir os recursos de forma justa, e a prescrição responsável considera custo e financiamento [[Tratado SBP, 6ª ed., vol. 1, seção 1, cap. 9, p. 63]].",
+   "D": "**Repetir o ano anterior.** Só funciona se o ano anterior tiver funcionado, e o enunciado diz que falta remédio. A compra antiga repete a falha antiga. Os dados do ano passado servem de base, desde que revistos: em que mês cada item acabou, que doenças aumentaram, quantas receitas não foram atendidas."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 9 (Relação médico-paciente, autonomias e termo de consentimento livre e esclarecido)",
+    "pagina": "63 da edição digital"
+   },
+   {
+    "livro": "Lei nº 8.080, de 19 de setembro de 1990",
+    "edicao": "texto do Planalto lido em 24/12/2026",
+    "capitulo": "Cap. II, art. 7º (princípios e diretrizes do SUS)",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8080.htm"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "alerta": "A lista nacional de notificação compulsória e os prazos de cada doença são atualizados por portaria. Confira a versão vigente antes de usar um prazo de memória.",
+  "conceito": "O antibiótico não esperou a cultura. A notificação também não espera, e pelo mesmo motivo.\n\n### Para que serve notificar\n\nO Tratado resume a vigilância epidemiológica em três palavras: ==informação para a ação== [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 418]]. Quem notifica põe outras pessoas para trabalhar enquanto cuida do doente: alguém vai procurar os contatos, orientar a escola e decidir sobre profilaxia.\n\nCada hora conta para esses contatos. A notificação deve ser feita ==na suspeita, para que as medidas de controle cheguem a tempo de evitar casos secundários== [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 419]].\n\n### Suspeito ou confirmado\n\nA Lei 6.259/1975 trata de casos suspeitos ou confirmados (art. 7º). São momentos de um mesmo registro:\n\n1. **Suspeita:** notifique, com os dados que tem.\n2. **Investigação:** a vigilância acompanha, busca contatos e reúne exames.\n3. **Encerramento:** o caso é confirmado ou descartado.\n\n==Um caso descartado depois não foi um erro.== Foi o sistema funcionando.\n\n### Quem notifica\n\nA obrigação alcança médicos, outros profissionais de saúde e os responsáveis por estabelecimentos de saúde e de ensino, públicos ou particulares (Lei 6.259/1975, art. 8º) [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 418]]. Supor que \"o laboratório avisa\" ou \"o outro hospital já avisou\" é a origem de muito caso perdido.\n\n### O prazo\n\nA lista nacional muda com o tempo [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 418]], e com ela o prazo de cada doença. Guarde o princípio, que não envelhece, e consulte a lista vigente para saber quais agravos pedem comunicação imediata e por qual canal.\n\n### E a família?\n\nDiga o que está fazendo: \"Vou avisar a vigilância para proteger quem conviveu com ela.\" A notificação não depende de autorização dos pais, e os dados da paciente são sigilosos.\n\n> **Na prova:** suspeitou de doença da lista, notifique. Esperar cultura, sorologia ou alta é a alternativa errada.\n\n### Por que esta questão foi criada\n\nEm 2001, questão 38, o TEP partiu de um caso de meningite meningocócica já notificado e perguntou o que fazer na escola. Esta questão volta um passo e pergunta quando notificar, porque sem isso ninguém chega à escola a tempo.",
+  "correta": "**C: Agora, com base na suspeita clínica.** A notificação é feita diante da suspeita, para que o controle comece cedo e evite casos secundários [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 419]]. O quadro já justificou antibiótico e justifica, do mesmo modo, a comunicação. A lei inclui os casos suspeitos ao lado dos confirmados (Lei 6.259/1975, art. 7º). O resultado da cultura será acrescentado à investigação.",
+  "incorretas": {
+   "A": "**Esperar a cultura.** O receio do alarme falso é compreensível, e o custo dele é pequeno: um caso descartado. O custo da espera são 48 horas de contatos sem orientação. A cultura ainda pode vir negativa em criança que realmente tem a doença, sobretudo após antibiótico. Se a regra fosse esperar, esse caso nunca seria notificado.",
+   "B": "**Notificar na alta.** O diagnóstico definitivo serve para encerrar a investigação, que começa muito antes. Dias depois, os contatos já terão passado pelo período de maior preocupação, e a vigilância ficará só com um número para a estatística. A opção trata a notificação como formalidade de fim de internação, quando ela é parte do atendimento inicial.",
+   "D": "**Esperar o segundo caso.** O segundo caso é o que se quer evitar [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 419]]. Alguns eventos chamam atenção pelo agrupamento, como um surto de diarreia em creche, e daí vem a confusão. Doença grave e transmissível com medida de controle disponível exige aviso desde o primeiro doente suspeito."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 5 (Saúde escolar), cap. 3 (Rotinas de saúde escolar)",
+    "pagina": "418 e 419 da edição digital"
+   },
+   {
+    "livro": "Lei nº 6.259, de 30 de outubro de 1975",
+    "edicao": "texto do Planalto lido em 24/12/2026",
+    "capitulo": "Arts. 7º, 8º, 10 e 11",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6259.htm"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Zero é um número que exige explicação. Ele pode querer dizer \"não aconteceu\" ou \"ninguém contou\".\n\n### Como escolher entre as duas leituras\n\nCompare o zero com outras fontes. Aqui há duas, e ambas o desmentem:\n\n- os vizinhos têm casos todos os anos, e a bactéria não respeita divisa;\n- o laboratório tem cinco resultados positivos de crianças que moram ali.\n\n==Exame positivo sem notificação é a prova da falha.== Cinco casos existiram, foram atendidos e não chegaram ao sistema.\n\n### Por que a subnotificação faz mal\n\nO Tratado é direto: a subnotificação gera indicadores que não traduzem a situação real e leva a ==assumir, de modo falso, que não existem problemas== [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 419]]. O efeito é em cadeia. Sem casos no papel, não há busca de contatos, não há reforço de vacina nem compra de exame. A equipe deixa de pensar na doença, e o próximo lactente com tosse demora mais a ser reconhecido.\n\n### Onde o caso se perde\n\n1. O médico não suspeita.\n2. Suspeita e não notifica, por achar que outro fará isso ou que precisa confirmar antes.\n3. Notifica de forma incompleta, e a ficha não avança.\n4. O laboratório confirma, e o resultado não é cruzado com o sistema.\n\n### O que fazer\n\nComece pelos cinco nomes: investigar cada um, registrar e verificar os contatos. Depois, vá à causa, com conversa nas unidades, ficha acessível e rotina de cruzar laboratório, internações e notificações. A Lei 6.259/1975, art. 7º, permite até exigir a ==notificação negativa==, em que o serviço informa que não teve casos. Ela distingue o zero verdadeiro do silêncio.\n\n### Mude um dado do caso\n\nSe o laboratório não tivesse nenhum positivo, as unidades mandassem notificação negativa regular e a cobertura vacinal fosse alta, o zero passaria a merecer confiança.\n\n> **Na prova:** ausência de registro em região com circulação da doença sugere subnotificação até que se prove o contrário.\n\n### Por que esta questão foi criada\n\nEm 2001, questão 38, o TEP deu um caso notificado e pediu a conduta. Esta questão trata do caso que ninguém notificou. O tema importa ao pediatra porque a falha costuma começar no consultório.",
+  "correta": "**D: Há provável subnotificação; investigar os casos e orientar as equipes.** Cinco exames positivos provam que a doença ocorreu e não foi registrada. A subnotificação cria a falsa impressão de que não há problema [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 419]]. A resposta tem duas partes: recuperar os casos conhecidos, com investigação e contatos, e corrigir o caminho para que a próxima suspeita seja notificada.",
+  "incorretas": {
+   "A": "**Doença eliminada.** Eliminar exige ausência de casos com vigilância capaz de encontrá-los. Aqui falta a segunda condição, e os exames positivos derrubam a primeira. É a conclusão mais agradável para a gestão, o que a torna perigosa: os indicadores ficam bonitos enquanto lactentes adoecem [[Tratado SBP, 6ª ed., vol. 1, seção 5, cap. 3, p. 419]].",
+   "B": "**Falsos positivos.** Nenhum exame é perfeito, e a dúvida é legítima para um resultado isolado. Cinco positivos em três anos, em região com casos anuais ao redor, combinam muito mais com circulação real. Além disso, repetir o exame em amostra antiga ou em criança já curada pouco esclareceria. Investigar os casos é que responde à dúvida.",
+   "C": "**Cobertura vacinal alta.** O enunciado não informa a cobertura; a opção preenche a lacuna com uma suposição. Mesmo com boa cobertura, lactentes muito novos ainda não completaram o esquema e podem adoecer. Reduzir a vigilância com base em registros vazios tornaria o silêncio permanente."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 5 (Saúde escolar), cap. 3 (Rotinas de saúde escolar)",
+    "pagina": "419 da edição digital"
+   },
+   {
+    "livro": "Lei nº 6.259, de 30 de outubro de 1975",
+    "edicao": "texto do Planalto lido em 24/12/2026",
+    "capitulo": "Arts. 7º, 8º, 10 e 11",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6259.htm"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Uma cozinha pode ter bom fogão e servir comida ruim. Também pode servir um prato excelente num dia de sorte. Para saber se o cozinheiro trabalha bem, você precisa olhar enquanto ele cozinha.\n\n### Três lugares para olhar\n\nO Nelson apresenta o modelo de DONABEDIAN, que divide a avaliação do cuidado em três partes [[Nelson, 22ª ed., cap. 5, p. 42]]:\n\n| Parte | O que mostra | Exemplo na unidade |\n|---|---|---|\n| Estrutura | o que existe | profissionais, geladeira, balança |\n| Processo | o que se faz | medir, pesar, orientar, vacinar |\n| Resultado | o que acontece com a saúde | internação, morte, desnutrição |\n\n### Por que o processo é tão útil\n\nA estrutura é fácil de contar e diz pouco: ==ter balança não garante que alguém use a balança==.\n\nO resultado é o que mais importa e demora a responder. Sofre influência da renda, da moradia, da epidemia do ano. A unidade pode trabalhar bem e ver a internação por pneumonia subir em um inverno ruim.\n\n==O processo está nas mãos da equipe e muda de um mês para o outro.== Se só 40% das consultas têm a curva preenchida, todos sabem o que corrigir na segunda-feira.\n\n### Oportunidade perdida\n\nA criança veio por causa de uma tosse e saiu sem ser pesada. Ninguém percebeu que ela cruzou dois canais da curva. Esse contato foi uma oportunidade perdida de vigilância do crescimento. Contar essas ocasiões é medir processo.\n\n### Um cuidado\n\nIndicador de processo só vale se o ato medido melhora a saúde. Registrar por registrar enche planilha. E preencher a curva sem olhar para ela também não protege ninguém.\n\n> **Na prova:** \"quantos existem\" é estrutura; \"quantas vezes foi feito\" é processo; \"o que aconteceu com as crianças\" é resultado.\n\n### Por que esta questão foi criada\n\nEm 2000, questão 13, o TEP pediu o melhor indicador da qualidade da atenção ambulatorial a menores de 5 anos, e a resposta foi a taxa de oportunidades perdidas na avaliação do crescimento e desenvolvimento. Esta questão cobra a razão dessa escolha: ela mede o que a equipe faz.",
+  "correta": "**A: Proporção de consultas em que peso e estatura foram anotados na curva.** Anotar peso e estatura na curva é uma ação de cuidado, e a proporção de consultas em que isso ocorreu mostra se ela foi feita. É a parte de processo no modelo de DONABEDIAN, ao lado de estrutura e resultado [[Nelson, 22ª ed., cap. 5, p. 42]]. O indicador depende da própria equipe e aponta o que precisa mudar.",
+  "incorretas": {
+   "B": "**Pediatras por mil crianças.** É estrutura: mostra com que recursos o serviço conta. Faltar profissional prejudica o cuidado, e por isso o número importa ao planejamento. Ele não revela, porém, o que acontece dentro da consulta. Dois serviços com o mesmo número de pediatras podem ter qualidades muito diferentes.",
+   "C": "**Internação por pneumonia.** É resultado: fala da saúde das crianças depois de tudo. Atrai por ser o indicador que mais interessa às famílias. Só que ele não mostra se o cuidado foi feito como deveria, que é o que o enunciado pede. Clima, poluição, moradia e vírus do ano também movem esse número.",
+   "D": "**Geladeira funcionando.** Também é estrutura, embora pareça processo por envolver algo em funcionamento. A geladeira é condição para vacinar bem. O processo seria a proporção de crianças que receberam a dose devida no dia em que estiveram na unidade. Pergunte sempre se o indicador conta uma coisa ou um ato."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 5 (Safety in Healthcare for Children)",
+    "pagina": "42"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "A mesma escada para todos parece justa, até você notar que alguns começam dentro de um buraco.\n\n### Igual ou justo\n\nO Tratado define equidade como ==dar a cada pessoa o que lhe é devido segundo suas necessidades== [[Tratado SBP, 6ª ed., vol. 1, seção 1, cap. 2, p. 28]]. As pessoas são diferentes, e as necessidades também.\n\nO calendário único tratava todos do mesmo modo. Para quem mora ao lado, bastava. Para a família sem transporte e com um prematuro em casa, a consulta marcada era uma porta fechada. A visita extra não é privilégio: é o que falta para que ela chegue ao mesmo cuidado.\n\n### Os princípios lado a lado\n\n| Princípio | Ideia | Frase que o identifica |\n|---|---|---|\n| Universalidade | acesso para todos | \"ninguém fica de fora\" |\n| Integralidade | cuidado completo, da prevenção ao tratamento, em todos os níveis | \"a criança inteira\" |\n| Equidade | mais para quem precisa de mais | \"conforme a necessidade\" |\n| Descentralização | decisão e gestão divididas entre União, estados e municípios | \"quem administra\" |\n\nUniversalidade, integralidade e descentralização estão no art. 7º da Lei 8.080/1990.\n\n### Um detalhe para não cair\n\nO art. 7º fala em ==igualdade da assistência, sem preconceitos ou privilégios==. A palavra equidade não aparece ali com esse nome. Ela está, por exemplo, entre os princípios da Política Nacional de Atenção Integral à Saúde da Criança (Portaria 1.130/2015, art. 4º). As duas ideias convivem: a igualdade proíbe discriminar, e a equidade manda reconhecer a diferença de necessidade.\n\n### Mude um dado do caso\n\n- A equipe passa a atender uma família sem documentos que era recusada: **universalidade**.\n- Na mesma visita, pesa, vacina, trata a anemia e encaminha para o oftalmologista: **integralidade**.\n- O município assume a gestão das unidades antes estaduais: **descentralização**.\n\n> **Na prova:** oferta diferente para corrigir necessidade diferente é equidade. Se o texto destaca \"só para elas\" e explica o motivo, a resposta está ali.\n\n### Por que esta questão foi criada\n\nEm 2000, questão 14, e em 2013, questão 33, o TEP cobrou o papel do pediatra na rede pública e as linhas de cuidado. Outras bancas perguntam os princípios do SUS pelo nome. Esta questão parte de uma decisão real de equipe e pede que você reconheça o princípio.",
+  "correta": "**C: Equidade.** A equipe deu mais cuidado a quem tinha mais necessidade e mais obstáculo. Isso é equidade: a cada um conforme o que precisa [[Tratado SBP, 6ª ed., vol. 1, seção 1, cap. 2, p. 28]]. Ela figura entre os princípios da política nacional de saúde da criança (Portaria 1.130/2015, art. 4º). Manter tudo igual conservaria a diferença nas internações.",
+  "incorretas": {
+   "A": "**Universalidade.** Garante acesso aos serviços para todas as pessoas, em todos os níveis (Lei 8.080/1990, art. 7º). As famílias rurais já tinham direito ao calendário; ninguém as recusou. O que mudou foi a quantidade e a forma da oferta. Seria a resposta se a unidade negasse consulta a quem não tem comprovante de endereço e passasse a aceitá-la.",
+   "B": "**Integralidade.** Trata do conjunto articulado de ações preventivas e curativas, individuais e coletivas, em todos os níveis de complexidade (Lei 8.080/1990, art. 7º). A visita domiciliar pode ser integral no conteúdo, e essa é a origem da dúvida. O enunciado, porém, destaca para quem ela foi criada e por quê. O critério foi a necessidade maior.",
+   "D": "**Descentralização.** Diz respeito à organização da gestão, com direção única em cada esfera de governo (Lei 8.080/1990, art. 7º). Levar a equipe até a casa das famílias parece \"descentralizar\" no sentido comum da palavra. No SUS, o termo fala de quem decide e administra, e aqui a gestão continuou a mesma."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1 (Bioética), cap. 2 (Bioética principialista e o Código de Ética Médica)",
+    "pagina": "28 da edição digital"
+   },
+   {
+    "livro": "Lei nº 8.080, de 19 de setembro de 1990",
+    "edicao": "texto do Planalto lido em 24/12/2026",
+    "capitulo": "Cap. II, art. 7º (princípios e diretrizes do SUS)",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8080.htm"
+   },
+   {
+    "livro": "Portaria GM/MS nº 1.130, de 5 de agosto de 2015 (PNAISC)",
+    "edicao": "2015, texto da BVS lido em 24/12/2026",
+    "capitulo": "Arts. 2º, 3º, 4º e 6º",
+    "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2015/prt1130_05_08_2015.html"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "alerta": "Os limites de idade e os eixos são os da Portaria 1.130/2015, lida em 24/12/2026. Confira se houve atualização antes da prova.",
+  "conceito": "A criança da política nacional começa antes de nascer e não termina na idade pré-escolar.\n\n### De quando até quando\n\nA Portaria 1.130/2015 criou a Política Nacional de Atenção Integral à Saúde da Criança, a PNAISC. Ela propõe cuidado ==da gestação aos 9 anos de vida==, com atenção especial à primeira infância e às populações mais vulneráveis (art. 2º). Para a política (art. 3º):\n\n- **criança:** de 0 a 9 anos;\n- **primeira infância:** de 0 a 5 anos.\n\nO rascunho tomou a primeira infância como se fosse a infância toda. O escolar de 7 anos ficou sem plano.\n\n### Os sete eixos\n\nO art. 6º organiza as ações assim:\n\n1. atenção humanizada à gestação, ao parto, ao nascimento e ao recém-nascido;\n2. aleitamento materno e alimentação complementar saudável;\n3. crescimento e desenvolvimento integral;\n4. agravos prevalentes na infância e doenças crônicas;\n5. violências, prevenção de acidentes e cultura de paz;\n6. crianças com deficiência ou em situações específicas e de vulnerabilidade;\n7. vigilância e prevenção do óbito infantil, fetal e materno.\n\n==Os três últimos são os mais esquecidos==, e nenhum deles está no rascunho.\n\n### Por que começar na gestação\n\nOs óbitos na infância concentram-se no primeiro ano, sobretudo no primeiro mês, com grande peso da prematuridade [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. Um plano que só começa no nascimento chega tarde para boa parte do que poderia evitar.\n\n### Limites de idade que se misturam\n\n| Documento | Faixa |\n|---|---|\n| PNAISC, criança | 0 a 9 anos |\n| Estatuto da Criança e do Adolescente, criança | até 12 anos incompletos [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 1, p. 1763]] |\n\nA diferença não é erro: cada texto definiu a faixa para o seu objetivo.\n\n> **Na prova:** PNAISC é da gestação aos 9 anos, com sete eixos. Desconfie da alternativa que corta uma ponta ou deixa a vulnerabilidade para outro setor.\n\n### Por que esta questão foi criada\n\nEm 2013, questão 33, o TEP cobrou as linhas de cuidado do Ministério da Saúde, na versão anterior à política de 2015. Outras bancas já perguntam a PNAISC, com idade e eixos. Esta questão atualiza o conteúdo e pede a aplicação em um plano municipal.",
+  "correta": "**B: Começar na gestação, ir até os 9 anos e incluir violência, deficiência e óbito infantil.** A PNAISC abrange da gestação aos 9 anos (Portaria 1.130/2015, art. 2º), e o rascunho deixava de fora as duas pontas. Violências, crianças com deficiência ou vulnerabilidade e vigilância do óbito são três dos sete eixos do art. 6º. Com a correção, o plano cobre o período certo e os temas que faltavam.",
+  "incorretas": {
+   "A": "**Limite de 5 anos, sem aleitamento.** Os 5 anos definem a primeira infância na própria política, daí a confusão. A criança, no texto, vai até os 9 anos (art. 3º). E o aleitamento, com a alimentação complementar, é um eixo inteiro da PNAISC (art. 6º). Retirá-lo afastaria ainda mais o plano da norma. A mãe amamenta; o cuidado é dos dois.",
+   "C": "**Começar aos 28 dias.** O primeiro eixo da política trata da gestação, do parto, do nascimento e do recém-nascido (art. 6º). Excluir o primeiro mês deixaria de fora o período em que mais crianças morrem [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. O recém-nascido passa pelo hospital, e a política existe também para ligar a maternidade à unidade básica.",
+   "D": "**Até os 19 anos, sem vulnerabilidade.** O adolescente tem políticas próprias, e a PNAISC define criança até os 9 anos (art. 3º). O erro maior está em tirar as situações de vulnerabilidade. Elas são o sexto eixo (art. 6º). A assistência social é parceira, e isso não dispensa a saúde da sua parte."
+  },
+  "referencias": [
+   {
+    "livro": "Portaria GM/MS nº 1.130, de 5 de agosto de 2015 (PNAISC)",
+    "edicao": "2015, texto da BVS lido em 24/12/2026",
+    "capitulo": "Arts. 2º, 3º, 4º e 6º",
+    "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2015/prt1130_05_08_2015.html"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 1 (Integração do cuidado perinatal)",
+    "pagina": "770 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 36 (Ginecologia), cap. 1 (Características da consulta ginecológica na recém-nascida, na infância e na adolescência)",
+    "pagina": "1763 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Antes de comprar o respirador, vale perguntar por que tantos bebês precisam dele.\n\n### Quem morre, quando e de quê\n\nO Tratado descreve um padrão que se mantém no Brasil desde a década de 1990: a maior parte das mortes até os 5 anos cai no primeiro ano, sobretudo no primeiro mês. ==A prematuridade vem em primeiro lugar, seguida de malformações congênitas, asfixia e infecções, e mais de dois terços dessas mortes são evitáveis== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]].\n\nDuas dessas causas, prematuridade e asfixia, começam antes ou durante o parto.\n\n### A lição de outros países\n\nReino Unido e Estados Unidos reduziram a mortalidade neonatal de 40 para menos de 15 por mil ==antes== da expansão da terapia intensiva, na década de 1980 [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. O que mudou primeiro foi o básico:\n\n- parto assistido em serviço de saúde;\n- prevenção da hipotermia;\n- suporte nutricional por via enteral;\n- prevenção de infecções.\n\nA terapia intensiva ganhou papel decisivo depois, sobre essa base [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 771]].\n\n### Quantos bebês precisam de quê\n\nCerca de 80% dos recém-nascidos demandam cuidados essenciais. Os outros 20% precisam também de tecnologia mais complexa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 771]]. Os dois números importam: sem leito de UTI, parte dos bebês morre; só com leito, a fila não diminui.\n\n### O que é regionalizar\n\nCada maternidade atende o risco para o qual está preparada, e a gestante de alto risco chega ao serviço certo ==com o bebê ainda na barriga==. Os países com menores taxas investiram nessa organização, do pré-natal ao hospital [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 771]].\n\n### Mude um dado do caso\n\nSe o estado já tivesse pré-natal de qualidade, parto seguro e transporte organizado, e os prematuros extremos morressem por falta de vaga, ampliar leitos passaria a ser a prioridade.\n\n> **Na prova:** morte neonatal se reduz primeiro com cuidado essencial e rede organizada. A UTI faz parte da rede e não a substitui.\n\n### Por que esta questão foi criada\n\nEm 2013, questão 33, o TEP cobrou as linhas de cuidado da criança e, em 1999, questão 59, a mortalidade infantil. Esta questão une o indicador à decisão: sabendo quando e de que se morre, onde investir.",
+  "correta": "**D: Fortalecer pré-natal, parto e cuidado essencial, em rede com leitos de UTI.** A maior parte das causas é evitável e se liga à gestação, ao parto e aos primeiros cuidados [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. Houve grande queda da mortalidade neonatal com esses cuidados antes da expansão da terapia intensiva [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. A regionalização completa a resposta, porque leva cada gestante e cada bebê ao serviço adequado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 771]], com UTI para os que precisam.",
+  "incorretas": {
+   "A": "**Tudo em UTI.** O leito salva o prematuro grave, e ninguém que trabalhou em maternidade sem vaga duvida disso. O erro está no \"só\". A queda de 40 para menos de 15 mortes por mil, no Reino Unido e nos Estados Unidos, veio antes da ampliação da terapia intensiva [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. Sem pré-natal e parto seguros, os leitos novos enchem na semana da inauguração.",
+   "B": "**Priorizar o escolar.** Parte de uma premissa falsa. Mais de dois terços das mortes na infância têm causas evitáveis, com a prematuridade em primeiro lugar [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. Cuidar do escolar é necessário por outras razões. Como resposta à mortalidade deste estado, a verba iria para a faixa em que menos crianças morrem.",
+   "C": "**UTI em todas as maternidades.** Soa como igualdade de acesso. O Tratado aponta outro caminho, com unidades organizadas conforme sua capacidade de resposta e o risco da gestante e do bebê [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 771]]. Equipamento complexo espalhado em serviço de poucos partos fica com equipe sem prática e sem retaguarda. Levar a gestante de risco ao centro certo protege mais."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 1 (Integração do cuidado perinatal)",
+    "pagina": "770 e 771 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
