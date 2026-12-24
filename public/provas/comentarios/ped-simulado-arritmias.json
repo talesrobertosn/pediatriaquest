@@ -1,0 +1,658 @@
+{
+ "1": {
+  "conceito": "Existem duas perguntas nesta sala, e a equipe costuma responder só a uma. A primeira é \"qual é o ritmo?\". A segunda é \"quanto tempo ele tem?\".\n\n### O nome do ritmo\n\nQRS estreito quer dizer que o impulso desceu pelo caminho normal até o ventrículo. Com 270 bpm, intervalo fixo entre os batimentos e nenhuma onda P, o diagnóstico é **taquicardia supraventricular**. No lactente, ela costuma vir com 220 bpm ou mais [[Soperj 2023, cap. 12, p. 131]].\n\n### O tempo que ele tem\n\nO coração enche quando relaxa. A 270 bpm quase não há relaxamento, e sai pouco sangue a cada batida. O corpo mostra isso com sonolência, pulso fino e enchimento lento. São os sinais de **comprometimento cardiopulmonar** [[cap. 12, p. 126]].\n\nNão espere a pressão cair. Perfusão ruim já basta para chamar de instável.\n\n### O que fazer com cada resposta\n\n| Situação | Primeira conduta |\n|---|---|\n| Boa perfusão | manobra vagal e, se falhar, adenosina |\n| Má perfusão, com acesso pronto | adenosina imediata ou choque sincronizado, conforme o livro |\n| ==Má perfusão, sem acesso== | ==cardioversão sincronizada, sem esperar a veia== |\n\nFonte da tabela: [[cap. 12, p. 132 e 133]] e [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79 e 82]].\n\nA linha do meio merece uma palavra. A Soperj manda dar adenosina na hora quando a veia já existe [[Soperj 2023, cap. 12, p. 132]]. A USP chama o choque de tratamento de escolha e aceita a adenosina enquanto ele é preparado [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 82]]. Na última linha, ninguém discorda.\n\n### Como dar o choque\n\n1. Alguém ventila e oferece oxigênio. Outra pessoa carrega o aparelho.\n2. Aperte o botão de sincronizar. O monitor passa a marcar cada onda R [[cap. 2, p. 79]].\n3. Comece com 0,5 a 1 J/kg.\n4. Segure o botão de descarga até o choque sair, porque o aparelho espera a onda R [[cap. 2, p. 80]].\n5. Se não reverter, dobre para 1 a 2 J/kg [[cap. 2, p. 79]].\n\nSedação e analgesia são devidas, porque o choque dói. Sem veia, a Soperj lembra a via intramuscular e a intranasal [[Soperj 2023, cap. 12, p. 132]]. Elas não podem atrasar o tratamento.\n\n> **Na prova:** o enunciado que conta a falha da punção está dando a resposta. Sem veia e com má perfusão, choque sincronizado.\n\n### Por que esta questão foi criada\n\nO TEP repete a cena do lactente rápido e mal perfundido. Foi assim em 2007, na questão 13, e em 2021, na questão 4, com a cardioversão como resposta. Acrescentamos a falta de acesso para que a conduta fique igual em todos os livros.",
+  "correta": "**C: Cardioversão sincronizada com 0,5 a 1 J/kg.** A criança tem taquicardia supraventricular com perfusão ruim. Sem acesso venoso ou intraósseo, a Soperj indica a cardioversão sincronizada imediata, com 0,5 a 1 J/kg [[Soperj 2023, cap. 12, p. 132]]. A USP diz o mesmo de outro modo: na instabilidade, a obtenção do acesso não deve atrasar o choque [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]]. A sincronização faz a descarga cair junto da onda R e longe da onda T, momento em que o choque poderia provocar fibrilação ventricular [[cap. 2, p. 79]]. Se possível, faça analgesia por via intranasal ou intramuscular.",
+  "incorretas": {
+   "A": "**Insistir na punção.** A adenosina é um ótimo remédio para este ritmo, e é por isso que a opção seduz. Falta a ela o caminho para chegar ao coração. Cada nova tentativa custa minutos a um lactente que já perfunde mal. Se a veia estivesse pronta, a Soperj daria adenosina na hora [[Soperj 2023, cap. 12, p. 132]], e esta seria uma boa conversa. Alguém pode seguir tentando o acesso, desde que o choque não espere por ele.",
+   "B": "**Desfibrilar com 2 J/kg.** O aparelho é o mesmo, e o modo é outro. Na desfibrilação, o choque sai na hora em que o botão é apertado. Se cair sobre a onda T, pode induzir fibrilação ventricular [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]]. Ela serve à criança sem pulso, em fibrilação ou taquicardia ventricular [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. Este lactente tem pulso, ainda que fino. Se o pulso sumisse com aquele ritmo no monitor, a equipe passaria à reanimação.",
+   "D": "**Repetir gelo na face.** É a manobra vagal mais eficaz nesta idade [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 77]], e seria o primeiro passo se ele estivesse corado e ativo. No instável, a USP só a admite enquanto o choque é preparado [[cap. 2, p. 82]]. \"Até que reverta\" transforma uma ponte em tratamento e deixa a criança sem débito. O gelo é uma tentativa de segundos, feita com a boca e o nariz livres, e nunca o motivo do atraso."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "126, 131, 132 e 133"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "77, 79, 80 e 82"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "52"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "O número 240 assusta. A cor da criança acalma. Quando os dois discordam, siga a criança: ela está bem perfundida, e isso dá tempo de escolher o tratamento mais gentil.\n\n### Um circuito com um ponto fraco\n\nNa maioria das supraventriculares, o impulso não nasce repetidas vezes. Ele gira. Desce por um caminho, sobe por outro e recomeça. É a **reentrada**. Quase sempre uma das pernas dessa volta é o **nó atrioventricular**, a passagem natural entre átrio e ventrículo.\n\nInterrompa a passagem por um segundo e o giro acaba. ==Manobra vagal e adenosina fazem a mesma coisa: fecham o nó por um instante.== O nó sinusal então retoma o comando.\n\n### A escada do paciente estável\n\n1. **Manobra vagal.** No lactente, gelo na testa, nos olhos e na ponte do nariz por 5 a 20 segundos, com a respiração livre [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 77]]. O Nelson usa 15 a 30 segundos e cobre a face inteira [[Nelson, 22ª ed., cap. 484, p. 2850]]. Pode ser repetida uma vez.\n2. **Adenosina.** É a droga de escolha [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. Primeira dose de 0,1 mg/kg, até 6 mg.\n3. **Adenosina de novo.** Dobre para 0,2 mg/kg, até 12 mg.\n4. **Especialista.** Se nada mudou, reveja o diagnóstico antes de trocar de remédio.\n\nPara este menino, a primeira dose é de 0,8 mg.\n\n### O ritual da injeção\n\nA adenosina some do sangue depressa. A meia-vida é de cerca de 15 segundos [[cap. 2, p. 78]]. Por isso ela vai em bolo, na veia mais próxima do coração, com 3 a 5 mL de soro empurrados logo atrás.\n\nDeixe o desfibrilador ao lado. A droga pode iniciar uma fibrilação atrial, perigosa em quem tem via acessória [[cap. 2, p. 78]]. Registre o traçado durante a injeção: se o ritmo não depender do nó, o eletro mostra o que estava escondido.\n\n### Quando a resposta mudaria\n\n==Pulso fino, sonolência ou enchimento lento mudariam a pressa.== Febre alta, onda P visível e frequência que varia com o choro mudariam o diagnóstico, para taquicardia sinusal.\n\n> **Na prova:** corado e com pulso cheio, a escada é gelo e adenosina. Se o gelo já falhou no enunciado, a resposta é adenosina.\n\n### Por que esta questão foi criada\n\nO TEP de 2013, na questão 5, trouxe um lactente com 250 bpm e pulsos palpáveis e pediu a droga de escolha. Colocamos o gelo já feito e trocamos as alternativas, para você reconhecer em que degrau da escada a criança está.",
+  "correta": "**B: Adenosina, 0,1 mg/kg, em bolo rápido.** O menino está estável e tem supraventricular. A manobra vagal foi tentada e repetida, e a Soperj orienta não insistir nela e administrar logo a adenosina [[Soperj 2023, cap. 12, p. 133]]. A dose inicial é de 0,1 mg/kg, no máximo 6 mg, em bolo de segundos seguido de soro [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. O Nelson também a chama de tratamento de escolha no paciente estável, pelo início rápido e pelo efeito mínimo na força do coração [[Nelson, 22ª ed., cap. 484, p. 2850]]. O acesso na prega do cotovelo é proximal e ajuda.",
+  "incorretas": {
+   "A": "**Amiodarona em 30 minutos.** É uma droga útil, reservada para quando a adenosina falha e o especialista participa da decisão [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. Usá-la antes pula o remédio mais rápido e de efeito mais curto. A amiodarona pode baixar a pressão [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]] e permanece no corpo por muito mais tempo. A opção atrai quem a decorou como \"antiarrítmico para tudo\". Se duas doses bem aplicadas de adenosina não resolvessem, ela entraria na conversa.",
+   "C": "**Cardioversão com 1 J/kg.** A energia está certa, e o paciente está errado. O choque é a escolha quando há comprometimento hemodinâmico [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 82]]. Este lactente está corado, com pulso cheio e enchimento normal. A criança estável pode até receber cardioversão eletiva, com sedação, se os remédios falharem [[cap. 2, p. 79]]. Quem marca aqui reagiu ao 240. O TEP costuma oferecer as duas condutas na mesma lista, e o que as separa é a perfusão.",
+   "D": "**Digoxina em dose de ataque.** Já foi muito usada no lactente, e o Nelson ainda reconhece que pode funcionar na prevenção de novas crises nessa idade [[Nelson, 22ª ed., cap. 484, p. 2850]]. Para interromper a crise agora, a escolha é a adenosina. Há outro motivo de cautela: se ele tiver síndrome de WOLFF-PARKINSON-WHITE, a digoxina pode acelerar a passagem pela via extra e levar à fibrilação ventricular [[cap. 484, p. 2850]]. Durante a crise, ninguém sabe se essa via existe."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "77, 78, 79 e 82"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2850"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "133"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Conteúdo complementar do cap. 2 (Principais arritmias)",
+    "pagina": "1607 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Repare no que aconteceu quando o bebê dormiu: o coração desacelerou. Um circuito elétrico não sabe se a criança está dormindo. O nó sinusal sabe.\n\n### Quem está no comando\n\nNa **taquicardia sinusal**, o marca-passo natural acelera porque o corpo pediu. Febre, dor, choro, anemia, falta de volume, falta de oxigênio e infecção fazem esse pedido [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 62]]. Remédio que estimula receptor beta, como o broncodilatador, também.\n\nNa **taquicardia supraventricular**, um curto-circuito gira por conta própria. Começa de repente e mantém a mesma velocidade.\n\n| | Sinusal | Supraventricular |\n|---|---|---|\n| Início | acompanha a doença | abrupto |\n| Onda P | positiva em D1, D2 e aVF | ausente ou anormal |\n| Ritmo | varia com choro e sono | fixo |\n| Lactente | em geral abaixo de 220 bpm | em geral 220 ou mais |\n| Conduta | tratar a causa | interromper o circuito |\n\nFonte da tabela: [[Soperj 2023, cap. 12, p. 130 e 131]] e [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1609]].\n\n### O número é a pista mais fraca\n\nDuzentos e quatro fica perto da fronteira. Por isso não decida só pela frequência. O Nelson usa outro corte, 230, junto com o eixo da onda P [[Nelson, 22ª ed., cap. 484, p. 2849]]. Livros diferentes, limites um pouco diferentes. ==A onda P normal e a frequência que varia pesam mais que dez batimentos.==\n\n### Por que não \"só tentar\" a adenosina\n\nA taquicardia sinusal é uma compensação. Um lactente aumenta o débito principalmente batendo mais depressa. Frear esse coração não trata a febre e retira a defesa. A Soperj é direta: ==ela não deve ser tratada com remédio que atue no coração== [[Soperj 2023, cap. 12, p. 130]].\n\n### O que fazer de fato\n\nBaixe a febre, ofereça líquido e examine. Procure otite, pneumonia, infecção urinária, desidratação. Depois conte de novo a frequência. Se a criança está sem febre, calma, e o coração continua acelerado, a investigação precisa continuar: anemia, miocardite e outras causas entram na lista.\n\n> **Na prova:** P normal antes de cada QRS e frequência que varia. Trate a criança, e não o monitor.\n\n### Por que esta questão foi criada\n\nEm 2012, na questão 36, o TEP deu um lactente febril e resfriado, com o coração rápido, e pôs adenosina e choques entre as alternativas. A resposta era procurar a causa fora do coração. Mantivemos a armadilha e demos por escrito os achados do eletro.",
+  "correta": "**D: Tratar a febre e procurar a causa da taquicardia.** Todos os dados apontam para o nó sinusal. Há onda P de eixo normal antes de cada QRS, a frequência muda entre o choro e o sono e fica abaixo de 220 bpm [[Soperj 2023, cap. 12, p. 130]]. Existe causa evidente, a febre com infecção respiratória. O tratamento é corrigir o fator que acelerou o coração [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 63]]. Isso inclui antitérmico, hidratação e exame completo em busca do foco. Reavalie depois: a queda da frequência com a melhora da febre confirma o raciocínio.",
+  "incorretas": {
+   "A": "**Adenosina em bolo.** Ela interrompe circuitos que passam pelo nó atrioventricular. Aqui não há circuito. O coração desaceleraria por segundos e voltaria à frequência anterior, com o desconforto da injeção no caminho. A opção pega quem olha 204 bpm e responde por reflexo. Se a frequência fosse fixa em 240, sem onda P, com início súbito, a adenosina seria a escolha, depois da manobra vagal.",
+   "B": "**Gelo na face.** Parece inofensivo, e por isso muita gente o faz \"para ver o que acontece\". A manobra vagal trata a supraventricular do lactente estável [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 77]]. Na sinusal, causa choro e alívio nenhum. Há um risco menos óbvio: perder tempo com o ritmo e deixar de examinar o ouvido, o pulmão e a urina. Com ritmo fixo e P ausente, seria o primeiro passo correto.",
+   "C": "**Cardioversão após sedação.** O choque reorganiza um ritmo anormal. O deste menino é normal, só está rápido. Depois da descarga, o nó sinusal continuaria acelerado, porque a febre continua ali. Sedar um lactente com infecção respiratória ainda soma risco para a respiração. A cardioversão seria indicada na supraventricular ou na ventricular com má perfusão [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 82]], e a perfusão dele é boa."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "62, 63, 77 e 82"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "130 e 131"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Conteúdo complementar do cap. 2 (Principais arritmias)",
+    "pagina": "1609 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2849"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Um adolescente diria: \"meu coração disparou na terça-feira\". O lactente só mama menos. Quando alguém percebe, já se passaram dois dias.\n\n### O coração que não descansa\n\nToda batida tem duas fases, encher e esvaziar. Quanto mais rápido o coração, menor o tempo de encher. A 265 bpm, o ventrículo quase não recebe sangue. O débito cai, o sangue represa para trás, e o fígado cresce.\n\nO Nelson dá o relógio: ==depois de 6 a 24 horas de taquicardia, o lactente pode mostrar insuficiência cardíaca==, com recusa alimentar, cor acinzentada, irritação, respiração rápida, pulsos ruins e fígado aumentado [[Nelson, 22ª ed., cap. 484, p. 2848]]. É a descrição deste menino.\n\n### Causa ou consequência?\n\nToda insuficiência cardíaca acelera o coração. Então como saber se a taquicardia é a causa? Três perguntas ajudam.\n\n- **Quanto?** Acima de 220 bpm no lactente, pense em supraventricular [[Soperj 2023, cap. 12, p. 131]].\n- **Varia?** O ritmo sinusal muda com choro e sono. ==O do circuito fica parado no mesmo número== [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1609]].\n- **Existe outra explicação?** Aqui não há febre, sopro nem doença anterior.\n\n### As arritmias que descompensam o lactente\n\nO Tratado cita duas como principais: a **taquicardia supraventricular** e o **bloqueio atrioventricular total** [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1268]]. Uma rápida demais, outra lenta demais. Ambas são mais comuns como causa de insuficiência cardíaca no recém-nascido e no lactente.\n\nÉ por isso que o eletro faz parte da avaliação de toda insuficiência cardíaca da criança. Seu objetivo principal é definir o ritmo [[seção 14, cap. 5, p. 1271]].\n\n### A boa notícia\n\nSe o coração é normal e a taquicardia foi a culpada, a função costuma voltar depois que o ritmo se corrige, em dias a semanas [[Nelson, 22ª ed., cap. 484, p. 2850]]. Vale ensinar os pais a contar a frequência em casa. Assim a próxima crise é vista antes de o fígado crescer.\n\n> **Na prova:** lactente com insuficiência cardíaca, frequência muito alta e fixa, sem febre nem sopro: a arritmia é a causa.\n\n### Por que esta questão foi criada\n\nO TEP de 2003, questão 50, perguntou o que estava por trás da insuficiência cardíaca de um lactente de cinco meses, com 200 bpm e fígado grande. A resposta era a supraventricular. Usamos uma frequência mais típica e fixa, para que o caminho do raciocínio fique claro.",
+  "correta": "**A: Taquicardia supraventricular.** A frequência de 265 bpm, sem variação com choro ou sono, é típica do circuito de reentrada [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1609]]. Ela explica sozinha os outros achados: enchimento curto, débito baixo, pulsos finos e fígado grande. O Nelson descreve exatamente esse quadro no lactente que passa muitas horas em taquicardia [[Nelson, 22ª ed., cap. 484, p. 2848]], e o Tratado a inclui entre as principais arritmias que levam à insuficiência cardíaca [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1268]]. Com má perfusão, o tratamento é urgente, com cardioversão sincronizada ou adenosina se já houver acesso.",
+  "incorretas": {
+   "B": "**Comunicação interventricular.** É raciocínio de quem conhece pediatria: defeitos septais com grande desvio de sangue estão entre as principais causas de insuficiência cardíaca no primeiro ano [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1268]]. O quadro, porém, se instala ao longo de semanas, com cansaço às mamadas e pouco ganho de peso, e o sopro costuma aparecer no exame. Este menino era saudável até dois dias atrás e não tem sopro. Uma taquicardia de compensação também variaria com o choro.",
+   "C": "**Sepse com taquicardia sinusal.** Merece respeito em todo lactente pálido e com pulso fino, e até ser afastada deve ficar na cabeça. A frequência é o que a enfraquece. A sinusal em geral fica abaixo de 220 bpm no lactente e oscila de batimento a batimento [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1609]]. Aqui são 265, fixos, sem febre nem foco. Com 190 bpm variáveis, 39 °C e a mesma perfusão, a sepse passaria à frente.",
+   "D": "**Bronquiolite viral aguda.** A respiração de 60 irpm leva muita gente direto ao pulmão. Faltam coriza, tosse e sibilos, e o fígado grande com pulso fino não é explicado só por uma doença das vias aéreas pequenas. Na insuficiência cardíaca, o lactente respira rápido por congestão. A dica prática é contar o pulso antes de prescrever nebulização. Um beta-agonista daria mais um motivo para o coração acelerar [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 62]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2848 e 2850"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "131"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Conteúdo complementar do cap. 2 (Principais arritmias)",
+    "pagina": "1609 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 5 (Insuficiência cardíaca na criança)",
+    "pagina": "1268 e 1271 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "62"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Vinte joules aparecem em duas alternativas. A energia é a mesma. O que muda é o instante em que ela chega ao coração, e esse instante pode ser a diferença entre tratar e provocar uma parada.\n\n### O batimento tem uma janela perigosa\n\nO **QRS**, com sua onda R, é a contração elétrica do ventrículo. A **onda T** é a recarga. Durante a onda T, parte das células já está pronta e parte ainda não. Um choque nessa hora pode desorganizar tudo e levar à fibrilação ventricular.\n\n==Sincronizar é mandar o aparelho esperar a onda R, longe da onda T== [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]].\n\n### Dois choques, duas situações\n\n| | Cardioversão sincronizada | Desfibrilação |\n|---|---|---|\n| Pulso | presente | ausente |\n| Primeiro choque | 0,5 a 1 J/kg | 2 J/kg |\n| Seguinte | 1 a 2 J/kg | 4 J/kg |\n| Quando a descarga sai | junto da onda R | na hora |\n\nFonte da tabela: [[cap. 2, p. 79 e 82]] e [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]].\n\nNa fibrilação ventricular não há onda R organizada para esperar. Por isso ninguém sincroniza ali.\n\n### A conta desta menina\n\nEla pesa 10 kg e recebeu 10 J, que são 1 J/kg. A regra é dobrar: 2 J/kg, ou **20 J** [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]]. Continua com pulso, e então continua sincronizado.\n\n### O botão que se esquece\n\nA USP manda colocar o aparelho no modo sincronizado ==antes de cada tentativa== [[cap. 2, p. 79]]. Não confie em que ele tenha ficado ligado. Procure no monitor a marca sobre cada onda R. Depois mantenha o botão de descarga apertado até o choque sair, porque o aparelho pode levar dois ou três batimentos para disparar [[cap. 2, p. 80]]. Quem solta cedo pensa que o aparelho falhou.\n\n### Se o segundo também falhar\n\nPare e pergunte se o diagnóstico está certo. A USP manda rever supraventricular contra ventricular [[cap. 2, p. 82]]. Confira também eletrólitos, oxigênio e a posição das pás. Chame o cardiologista.\n\n> **Na prova:** tem pulso, sincroniza sempre. Falhou, dobra a energia e aperta o botão de novo.\n\n### Por que esta questão foi criada\n\nO TEP já pediu a cardioversão em 2010, na questão 11, para uma criança torporosa, e voltou à cena em 2024, na questão 43. A dúvida real vem logo depois, quando o primeiro choque não funciona. É esse segundo passo que quisemos treinar.",
+  "correta": "**C: 20 J, sincronizado outra vez.** A primeira energia foi de 1 J/kg. Como o ritmo persistiu, a USP orienta duplicar, dentro da faixa de 1 a 2 J/kg [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79 e 82]]. Para 10 kg, são 20 J. O choque segue sincronizado porque a menina tem pulso, e o modo deve ser acionado de novo antes desta tentativa [[cap. 2, p. 79]]. Enquanto o aparelho carrega, mantenha oxigênio e analgesia. Se também este falhar, reveja o diagnóstico do ritmo com o especialista.",
+  "incorretas": {
+   "A": "**20 J sem sincronizar.** A conta está certa, e por isso este é o distrator mais perigoso. Sem sincronização, a descarga pode cair na onda T e induzir fibrilação ventricular [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]]. Costuma acontecer por esquecimento, quando a equipe supõe que o modo continuou ligado. Vinte joules sem sincronizar seriam a dose certa para esta mesma menina se ela estivesse sem pulso, em fibrilação ventricular: 2 J/kg [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]].",
+   "B": "**10 J de novo.** Acerta o modo e repete a energia que acabou de falhar. A orientação é aumentar para 1 a 2 J/kg [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 82]]. Repetir consome tempo de uma criança em torpor. A opção faria algum sentido se o choque não tivesse saído, por exemplo porque alguém soltou o botão antes da onda R. O enunciado diz que ele foi dado e que o ritmo não mudou.",
+   "D": "**40 J sem sincronizar.** São 4 J/kg, a energia do segundo choque da desfibrilação [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. A pessoa lembrou que o segundo é maior e trocou a tabela. A menina tem pulso, portanto está na coluna da cardioversão. Seria a resposta para uma criança de 10 kg em fibrilação ventricular que não reverteu com 20 J, já com compressões em curso."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "79, 80 e 82"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "52"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Na reanimação, a equipe que se sai bem parece até entediada. Cada um sabe o próximo passo, porque a sequência é sempre a mesma. Vamos decorá-la com sentido.\n\n### O que é fibrilar\n\nNa **fibrilação ventricular**, milhares de fibras se contraem cada uma por si. O coração treme e não bombeia. Não há pulso. O choque apaga toda essa atividade de uma vez, para que um ritmo organizado possa recomeçar.\n\nSó dois ritmos sem pulso se chocam: a fibrilação e a taquicardia ventricular. Eles respondem por cerca de 10% das paradas na criança [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]. São minoria, e são os que têm melhor chance.\n\n### A sequência\n\n| Momento | Choque | Remédio |\n|---|---|---|\n| Primeiro | 2 J/kg | nenhum; busque o acesso |\n| ==Segundo== | ==4 J/kg== | ==adrenalina, 0,01 mg/kg== |\n| Terceiro | 4 a 10 J/kg | amiodarona, 5 mg/kg, ou lidocaína, 1 mg/kg |\n\nFonte da tabela: [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 48, 52 e 53]].\n\nEntre um choque e outro há sempre 2 minutos de compressões. Elas recomeçam logo após a descarga, sem parar para procurar pulso [[cap. 1, p. 52]]. O coração recém-chocado ainda bate fraco e precisa da sua mão.\n\n### A conta deste menino\n\n- Primeiro choque: 2 × 15 = 30 J. Já foi.\n- Agora: 4 × 15 = **60 J**.\n- Adrenalina: 0,01 × 15 = 0,15 mg, ou seja, 1,5 mL da solução de 1 para 10.000. Repita a cada 3 a 5 minutos [[cap. 1, p. 48]].\n\n### O que ajuda enquanto isso\n\nReveze quem comprime a cada 2 minutos. Alguém deve pensar em voz alta nas causas que têm conserto, os \"Hs e Ts\": falta de volume, de oxigênio, potássio alterado, tóxicos, tamponamento, pneumotórax hipertensivo [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]].\n\n> **Na prova:** dois, quatro, quatro a dez. Adrenalina depois do segundo choque, antiarrítmico depois do terceiro.\n\n### Por que esta questão foi criada\n\nO TEP cobrou a primeira carga em 2013, na questão 37, com uma criança de 20 kg, e o traçado da fibrilação em 2018, na questão 29. Quem decorou só \"2 J/kg\" trava no choque seguinte. Por isso começamos a cena depois dele.",
+  "correta": "**D: Choque de 60 J e adrenalina.** A fibrilação persistiu após o choque de 2 J/kg. O próximo é de 4 J/kg, ou 60 J para 15 kg, seguido de adrenalina durante as compressões [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52 e 53]]. O Tratado traz as mesmas energias [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]. A adrenalina aumenta a pressão que irriga as coronárias e melhora a chance de o choque funcionar [[seção 3, cap. 2, p. 170]]. As compressões voltam imediatamente e seguem por 2 minutos, até a nova checagem do ritmo.",
+  "incorretas": {
+   "A": "**Cardioversão com 15 J.** É 1 J/kg, dose de criança que tem pulso. No modo sincronizado, o aparelho procura uma onda R para disparar. Na fibrilação ela não existe, e o choque pode simplesmente não sair. O TEP já ofereceu essa troca em 2018. A energia caberia a este mesmo menino em uma taquicardia supraventricular com má perfusão, com pulso palpável.",
+   "B": "**Adrenalina primeiro, choque depois.** Inverte a prioridade. O Tratado define a desfibrilação precoce como o tratamento definitivo da fibrilação ventricular [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]], e o remédio é apoio. O engano nasce da assistolia, situação em que a adrenalina vem o quanto antes e o choque não tem lugar [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. Se o monitor mostrasse uma linha reta, esta linha de pensamento estaria no rumo certo, sem o choque depois.",
+   "C": "**Repetir 30 J com amiodarona.** Traz dois deslocamentos. A energia deveria subir para 4 J/kg, e a amiodarona entra depois do terceiro choque [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 53]]. O remédio da vez é a adrenalina. A amiodarona atrai porque é lembrada como a droga da fibrilação, e de fato é usada quando os choques não resolvem, na dose de 5 mg/kg [[cap. 1, p. 48]]. Dois minutos adiante, se o ritmo persistir, ela será assunto."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "170 e 171 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "48, 52 e 53"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "O cinema ensinou errado. Linha reta no monitor, alguém grita \"afasta\", e o choque traz o paciente de volta. Na vida real, a linha reta é justamente o ritmo em que o choque não ajuda.\n\n### O que o choque faz\n\nA desfibrilação interrompe uma atividade elétrica caótica. É como apertar o botão de reiniciar em um aparelho travado. Na **assistolia** não há atividade a interromper. O aparelho está sem energia.\n\nO que falta ao coração é oxigênio e sangue nas coronárias. ==Compressão, ventilação e adrenalina entregam os dois.==\n\n### Por que a criança para assim\n\nO adulto muitas vezes para por um infarto, com um ritmo que se choca. A criança para porque deixou de respirar ou de perfundir. Afogamento, pneumonia, choque. O coração vai ficando lento, depois para. Por isso a **assistolia** e a **atividade elétrica sem pulso** são os ritmos mais comuns da parada pediátrica [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]].\n\nA segunda engana mais. O monitor mostra complexos organizados, e o dedo não encontra pulso. Quem trata o monitor perde a criança.\n\n### A adrenalina tem hora\n\n| Ritmo sem pulso | Choque | Adrenalina |\n|---|---|---|\n| Assistolia ou atividade elétrica sem pulso | não | ==o quanto antes, idealmente em até 5 minutos== |\n| Fibrilação ou taquicardia ventricular | sim | depois do segundo choque |\n\nFonte da tabela: [[cap. 1, p. 52 e 53]].\n\nA dose é de 0,01 mg/kg, ou 0,1 mL/kg da solução de 1 para 10.000, repetida a cada 3 a 5 minutos [[cap. 1, p. 48]].\n\n### Quem trata a causa\n\nEsta menina se afogou. A hipóxia é a causa provável, e a ventilação é tratamento, e não detalhe. Lembre também da hipotermia. As duas estão na lista das causas que podem ser revertidas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]].\n\nA cada 2 minutos, olhe o ritmo e troque quem comprime. Se aparecer fibrilação, aí sim carregue o desfibrilador.\n\n> **Na prova:** assistolia não leva choque. Comprima, ventile e dê adrenalina cedo.\n\n### Por que esta questão foi criada\n\nO TEP de 2018, questão 29, mostrou o traçado que se choca durante uma reanimação. A outra metade do assunto é reconhecer o que não se choca. Como ela é mais frequente na criança, preparamos este caso.",
+  "correta": "**B: Adrenalina, 0,01 mg/kg.** A assistolia é um ritmo não chocável. A prioridade é a reanimação de boa qualidade com adrenalina o mais cedo possível, de preferência nos primeiros 5 minutos [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. O atraso se associa a menor retorno da circulação e a pior sobrevida [[cap. 1, p. 47]]. O acesso intraósseo serve tão bem quanto a veia para isso. A dose é de 0,01 mg/kg, a cada 3 a 5 minutos, e as compressões não param para a injeção.",
+  "incorretas": {
+   "A": "**Desfibrilação com 2 J/kg.** A dose está certa para outro ritmo. Ela trata a fibrilação e a taquicardia ventricular sem pulso [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. Na assistolia, a descarga não tem o que reorganizar, e a pausa para chocar deixa cérebro e coração sem fluxo. A opção parece a mais heroica da lista, e é por isso que atrai. Se em 2 minutos o monitor passasse a mostrar fibrilação, ela seria o próximo passo.",
+   "C": "**Atropina.** Ela bloqueia o nervo vago e acelera um coração lento. Tem lugar na bradicardia por reflexo vagal, como na intubação, e no bloqueio atrioventricular primário [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 50]]. O algoritmo da assistolia não a inclui, porque o problema ali não é excesso de freio. Se a menina tivesse pulso e a frequência caísse durante a passagem do tubo, a atropina seria uma escolha razoável.",
+   "D": "**Amiodarona.** É antiarrítmico, e serve quando há uma arritmia ventricular que resiste aos choques [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 48]]. Sem atividade elétrica, não há o que ela possa estabilizar, e a droga ainda pode baixar a pressão. Quem marca juntou todos os remédios de parada em uma só gaveta. Vale separá-la em duas: a dos ritmos que se chocam, com amiodarona ou lidocaína, e a dos que não se chocam, com adrenalina."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "47, 48, 50, 52 e 53"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "171 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "O eletro da crise não mostrou a causa. O de agora, com a menina rindo na maca, mostrou. É por isso que ninguém deve dar alta sem repetir o traçado.\n\n### Uma porta dos fundos\n\nEntre átrio e ventrículo só deveria existir uma passagem elétrica, o **nó atrioventricular**. Ele atrasa o impulso de propósito, para o ventrículo ter tempo de encher.\n\nNa síndrome de **WOLFF-PARKINSON-WHITE** existe uma segunda passagem, um feixe de músculo que liga as duas câmaras [[Nelson, 22ª ed., cap. 484, p. 2850]]. O feixe não atrasa nada.\n\n### Com calma: as duas portas abertas\n\nEm ritmo sinusal, o impulso desce pelas duas ao mesmo tempo. Pela via extra ele chega antes e começa a ativar um pedaço do ventrículo. O eletro registra:\n\n- **PR curto**, porque não houve atraso;\n- **onda delta**, o engrossamento na subida do QRS;\n- **QRS mais largo**, porque duas frentes se somam [[cap. 484, p. 2849 e 2850]].\n\n### Na crise: uma desce, a outra sobe\n\nO impulso desce pelo nó, ativa o ventrículo pelo caminho normal e volta ao átrio pela via extra. Gira sem parar. Como a descida foi normal, ==o QRS sai estreito e a onda delta some== [[cap. 484, p. 2850]].\n\n| | Em ritmo sinusal | Na crise comum |\n|---|---|---|\n| Descida | nó e via extra | só pelo nó |\n| QRS | largo, com delta | estreito |\n| PR | curto | não se aplica |\n\nTabela montada por nós a partir de [[cap. 484, p. 2849 e 2850]].\n\nExiste a volta ao contrário, com descida pela via extra. Nela o QRS é largo durante a crise. É menos frequente e mais perigosa.\n\n### O que muda depois do diagnóstico\n\n==Digoxina e verapamil saem da lista.== Eles freiam o nó e podem favorecer a passagem pela via extra. Se o átrio fibrilar, o ventrículo pode fibrilar junto [[cap. 484, p. 2850]].\n\n**Desmaio** em quem tem essa síndrome é sinal grave e pede estudo eletrofisiológico [[cap. 484, p. 2849]]. A **ablação** por cateter trata a causa, com sucesso inicial de 90% a 98% em centros experientes [[cap. 484, p. 2850]].\n\n> **Na prova:** crise de QRS estreito e, depois dela, PR curto com onda delta. É WOLFF-PARKINSON-WHITE.\n\n### Por que esta questão foi criada\n\nEm 2017, na questão 11, o TEP deu um paciente de 12 anos com crises repetidas de \"coração saindo pela boca\", e a resposta era esta síndrome. Quem decora \"onda delta\" se confunde quando ela não aparece na crise. Perguntamos o motivo.",
+  "correta": "**A: Na crise, o impulso desceu pelo nó e subiu pela via extra.** É a volta mais comum da síndrome. O impulso usa o nó para descer, e por isso o ventrículo se ativa pela via normal e o QRS é estreito. A via extra serve de retorno ao átrio [[Nelson, 22ª ed., cap. 484, p. 2850]]. Terminada a crise, o impulso sinusal volta a descer pelas duas passagens, e surgem o PR curto e a onda delta [[cap. 484, p. 2849]]. A adenosina funcionou porque fechou por segundos o nó, uma das pernas do circuito. A menina precisa de avaliação do cardiologista antes de qualquer remédio de manutenção.",
+  "incorretas": {
+   "B": "**Ritmo sinusal por ansiedade.** A frequência de 230 bpm é alta demais para o nó sinusal de uma criança de 10 anos, em geral abaixo de 180 [[Soperj 2023, cap. 12, p. 130]]. E a taquicardia sinusal não se interrompe com adenosina, só desacelera por instantes. O TEP colocou a taquicardia sinusal como isca em 2017, em um paciente com olhar ansioso. A ansiedade era efeito da crise. A onda delta de agora desfaz a dúvida.",
+   "C": "**Bloqueio de ramo pela adenosina.** Um QRS que alarga depois de um remédio faz pensar em efeito do remédio. A adenosina, porém, desaparece em segundos, com meia-vida de cerca de 15 [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]], e não deixa lesão. O bloqueio de ramo também não encurta o PR. O que alarga este QRS é o começo lento, a onda delta, com PR curto. Esse par aponta para a via extra.",
+   "D": "**Descida pela via extra.** A anatomia está certa, e o sentido está invertido. Se o impulso descesse pela via extra, o ventrículo seria ativado fora do caminho normal, e o QRS seria largo durante a crise [[Nelson, 22ª ed., cap. 484, p. 2850]]. O enunciado informa que era estreito. Essa forma existe, imita taquicardia ventricular e tem maior risco de fibrilação. Com QRS largo na crise e a mesma onda delta depois, esta alternativa seria a melhor."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2849 e 2850"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "130"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "78"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Tampe a ponta de um canudo e peça ao rapaz que sopre com força. Parece brincadeira de aniversário. É tratamento de primeira linha.\n\n### O que ele tem\n\nInício súbito, 205 bpm, QRS estreito, sem onda P: **taquicardia supraventricular**. Depois da fase de lactente, o corte fica em torno de 180 bpm [[Soperj 2023, cap. 12, p. 131]]. O adolescente ajuda no diagnóstico porque sabe contar. Fala em tontura, aperto no peito ou apenas no coração rápido [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 63]].\n\n### Por que soprar funciona\n\nSoprar contra uma resistência aumenta a pressão dentro do tórax. O corpo responde ativando o **nervo vago**, o freio natural do coração. O vago lentifica o nó atrioventricular. Como o nó faz parte do circuito, a volta se interrompe.\n\nÉ a manobra de **VALSALVA**. Se funcionar, a crise acaba em segundos.\n\n### Uma manobra para cada idade\n\n| Manobra | Quando |\n|---|---|\n| Gelo na face | lactente e também criança maior |\n| Soprar canudo obstruído ou contra a mão fechada | criança que colabora |\n| Massagem do seio carotídeo | os livros discordam |\n| ==Compressão dos olhos== | ==nunca== |\n\nFonte da tabela: [[cap. 2, p. 77, 78 e 81]], [[Soperj 2023, cap. 12, p. 132 e 133]] e [[Nelson, 22ª ed., cap. 484, p. 2850]].\n\nSobre a carótida: a Soperj a aceita na criança maior e a contraindica no lactente [[Soperj 2023, cap. 12, p. 132 e 133]]. A USP recomenda evitá-la [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 81]]. O Nelson diz que raramente funciona [[Nelson, 22ª ed., cap. 484, p. 2850]]. Na dúvida, use o canudo.\n\n### Enquanto ele sopra\n\nA equipe pega a veia e prepara a adenosina. ==A tentativa não pode atrasar o remédio== [[Soperj 2023, cap. 12, p. 132]]. Se o ritmo não mudar, siga para 0,1 mg/kg em bolo, até 6 mg [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. Mantenha o eletro ligado durante tudo.\n\n### Antes da alta\n\nRepita o eletro em ritmo sinusal e procure PR curto com onda delta. Ensine a manobra ao rapaz: ele pode precisar dela em casa. Pergunte sobre cafeína, descongestionante e broncodilatador, que podem piorar as crises [[Nelson, 22ª ed., cap. 484, p. 2848]]. Encaminhe ao cardiologista.\n\n> **Na prova:** criança maior, estável, QRS estreito: Valsalva, depois adenosina.\n\n### Por que esta questão foi criada\n\nEm 2005, na questão 46, o TEP descreveu um adolescente com \"coração na boca\" e pediu o diagnóstico. Aqui o diagnóstico já está quase pronto no eletro, e a pergunta avança para o primeiro gesto.",
+  "correta": "**D: Manobra de Valsalva com um canudo.** O paciente está estável e colabora. A manobra vagal é a primeira tentativa na supraventricular de QRS estreito sem comprometimento [[Soperj 2023, cap. 12, p. 132]], e a USP descreve justamente o sopro através de um canudo obstruído como forma de Valsalva para a criança [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. É rápida, não dói e não precisa de veia. Se falhar, a adenosina deve estar pronta. O monitor fica ligado para registrar o momento da reversão, que ajuda a definir o tipo de circuito.",
+  "incorretas": {
+   "A": "**Compressão dos olhos.** Também estimula o vago, e já foi ensinada. O Nelson é categórico: a pressão ocular nunca deve ser feita [[Nelson, 22ª ed., cap. 484, p. 2850]]. A USP a coloca entre as manobras que podem causar complicações e que não se recomendam [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78 e 81]]. A alternativa explora uma lembrança verdadeira, a de que ela funciona. Com o canudo e o gelo disponíveis, não existe idade em que ela seja a melhor escolha.",
+   "B": "**Cardioversão com 1 J/kg.** É a conduta certa para o mesmo ritmo com má perfusão [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 82]]. Este rapaz conversa, está corado e tem pressão normal. Aplicar um choque doloroso antes de pedir que ele sopre um canudo seria pular dois degraus. Se durante o atendimento ele ficasse confuso ou com pulso fino, o plano mudaria na hora, e por isso o desfibrilador fica por perto.",
+   "C": "**Verapamil oral e alta.** O verapamil tem lugar em crianças maiores com supraventricular [[Nelson, 22ª ed., cap. 484, p. 2850]], o que dá aparência de sensatez à opção. A via oral demora, e ninguém libera um paciente ainda em crise. Existe outro problema: não sabemos se ele tem via acessória. Se tiver a síndrome de WOLFF-PARKINSON-WHITE, o verapamil é contraindicado, pelo risco de fibrilação ventricular [[cap. 484, p. 2850]]."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "131, 132 e 133"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "63, 77, 78, 81 e 82"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2848 e 2850"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Peça para a criança respirar fundo enquanto você escuta o coração dela. Tum-tum-tum rápido. Agora solte o ar: tum... tum... tum. Você acabou de fazer o diagnóstico.\n\n### Um coração que acompanha o pulmão\n\nA **arritmia sinusal respiratória** é uma variação normal do nó sinusal. Ele acelera na inspiração e desacelera na expiração, por ação do sistema parassimpático [[Nelson, 22ª ed., cap. 484, p. 2844]]. É comum e pode ser bem evidente na criança sadia.\n\nO nome atrapalha. \"Arritmia\" soa como doença, e a família chega assustada com o laudo na mão. ==Ela é sinal de um nó sinusal que funciona.==\n\n### Os quatro sinais de que é normal\n\n1. O ritmo muda junto com a respiração.\n2. A onda P é igual e vem antes de cada QRS.\n3. ==A irregularidade some com o exercício== [[cap. 484, p. 2844]].\n4. A criança está bem, sem desmaio, dor ou cansaço ao esforço.\n\nNo atleta jovem, o Tratado descreve ainda frequência abaixo de 60 bpm em repouso e essa mesma variação, sem significar doença [[Tratado SBP, 6ª ed., vol. 2, seção 38, cap. 3, p. 1871]].\n\n### E o exame antes do esporte?\n\nO Tratado traz duas situações [[seção 38, cap. 3, p. 1872]]:\n\n| Situação | O que pedir |\n|---|---|\n| Atividade não profissional, sem sintomas e sem história sugestiva | nenhum exame obrigatório |\n| Início de treino organizado e competitivo, dos 5 aos 18 anos | eletrocardiograma |\n\nO ecocardiograma de rotina não é recomendado para quem não tem queixa e tem exame normal.\n\nO que não pode faltar é a conversa: dor no peito, desmaio, cansaço fora do esperado, sopro, e morte súbita ou cardiopatia na família [[seção 38, cap. 3, p. 1871]].\n\n### Quando a irregularidade preocupa\n\nBatimentos adiantados com QRS largo, pausas longas, ritmo que fica mais irregular no esforço ou qualquer desmaio mudam a conduta.\n\n> **Na prova:** laudo de \"arritmia sinusal\" em criança assintomática é laudo normal. Libere.\n\n### Por que esta questão foi criada\n\nEm 2019, na questão 23, o TEP levou ao consultório um menino assintomático que tinha esse laudo e queria nadar. A resposta era liberar. Trocamos o laudo pelo exame físico, para que você reconheça o achado com as próprias mãos.",
+  "correta": "**B: Explicar que é normal e liberar.** A variação segue a respiração, desaparece com o exercício e a onda P é normal em todos os batimentos. É a arritmia sinusal respiratória, descrita pelo Nelson como variação fisiológica [[Nelson, 22ª ed., cap. 484, p. 2844]]. A menina não tem queixas nem história familiar, e o Tratado libera a criança nessas condições para atividade não profissional sem exames obrigatórios [[Tratado SBP, 6ª ed., vol. 2, seção 38, cap. 3, p. 1872]]. O eletro que ela já fez confirma o que o estetoscópio mostrou. Vale explicar à família, com palavras simples, que o coração dela é saudável.",
+  "incorretas": {
+   "A": "**Holter antes de liberar.** O exame registra o ritmo por 24 horas e serve para arritmias que vão e vêm. A desta menina foi vista, entendida e documentada. O Holter mostraria a mesma variação. Pedir \"só para garantir\" adia o futebol e reforça a ideia de doença. Se ela relatasse palpitações de início súbito, com exame normal na consulta, ele seria uma boa escolha.",
+   "C": "**Ecocardiograma e afastamento.** O ultrassom avalia a estrutura do coração, e não há nada que a ponha em dúvida: sem sopro, sem sintomas, sem história familiar. O Tratado informa que a diretriz brasileira não recomenda esse exame como rotina [[Tratado SBP, 6ª ed., vol. 2, seção 38, cap. 3, p. 1872]]. O afastamento ainda tira a criança do movimento sem motivo. Um sopro que muda com a posição ou um primo com cardiomiopatia hipertrófica justificariam pedi-lo.",
+   "D": "**Propranolol.** O betabloqueador reduz a estimulação simpática e trata várias arritmias. Aqui a oscilação vem do parassimpático e não é doença. Remédios que aumentam o tônus vagal, como a digoxina, até a acentuam [[Nelson, 22ª ed., cap. 484, p. 2844]]. O propranolol traria cansaço e coração mais lento a uma menina que quer jogar bola. Seu lugar está em quadros como a síndrome do QT longo ou a prevenção de crises supraventriculares."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2844"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 38 (Medicina do esporte), cap. 3 (Avaliação cardiovascular do adolescente atleta)",
+    "pagina": "1871 e 1872 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "O eletro foi feito depois do desmaio. É a foto da rua depois que o carro já passou. Ela mostra uma pista, e não o acidente.\n\n### O que o PR conta\n\nO **intervalo PR** é o tempo que o impulso leva do átrio ao ventrículo. Quando está longo, mas toda onda P é seguida de QRS, chama-se **bloqueio atrioventricular de primeiro grau** [[Soperj 2023, cap. 12, p. 131]]. O impulso atrasa e chega.\n\nEsse bloqueio, sozinho, em geral não dá sintoma [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 73]]. Então ele não explica três desmaios. ==Se o achado não explica o quadro, falta alguma coisa.==\n\n### O que pode estar faltando\n\nNa hora do desmaio, o bloqueio pode ter sido maior, com impulsos que não passaram. O pulso muito lento que o médico sentiu apoia a ideia.\n\n| Grau | O que se vê | Risco de desmaio |\n|---|---|---|\n| Primeiro | PR longo, toda P conduz | baixo |\n| Segundo, MOBITZ 1 | PR aumenta até uma P falhar | baixo |\n| Segundo, MOBITZ 2 | P falha sem aviso | maior, pode progredir |\n| Terceiro | P e QRS independentes | alto |\n\nFonte da tabela: [[cap. 2, p. 73, 74 e 76]] e [[Nelson, 22ª ed., cap. 484, p. 2858]]. A coluna do risco é uma síntese nossa.\n\n==O padrão-ouro é registrar o ritmo no momento do sintoma== [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 450]]. Como ele já desmaiou três vezes em uma semana, a chance de flagrar o próximo é boa. O lugar para isso é um leito com monitor e desfibrilador com marca-passo.\n\n### Os sinais que assustam nesta história\n\n- Sem aviso. O desmaio comum avisa, com náusea, suor e visão escura [[cap. 25, p. 447]].\n- Sentado. O desmaio comum prefere quem está em pé, parado, no calor.\n- Repetido, com eletro alterado.\n\n### O que investigar internado\n\nEletrólitos, remédios em uso, miocardite, febre reumática e doença de Chagas estão entre as causas de bloqueio [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 73]]. O ecocardiograma vem junto, sem atrasar o monitor. Se o bloqueio total aparecer com sintomas, discute-se marca-passo [[Nelson, 22ª ed., cap. 484, p. 2859]].\n\n> **Na prova:** desmaio mais eletro alterado é igual a internação com monitor.\n\n### Por que esta questão foi criada\n\nO TEP de 2004, questão 53, apresentou uma adolescente com desmaios repetidos, 50 bpm e PR prolongado, e pediu internação com monitorização. Muita gente reconhece o bloqueio de primeiro grau, lembra que ele é benigno e manda para casa. Colocamos esse erro entre as opções.",
+  "correta": "**A: Internar com monitorização cardíaca contínua.** Síncope repetida, sem aviso, com bradicardia e eletro alterado sugere causa cardíaca. O bloqueio visto agora é leve demais para explicar os episódios, o que obriga a procurar um grau maior nos momentos de sintoma. O registro do ritmo durante a síncope é o padrão-ouro [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 450]], e a monitorização contínua permite obtê-lo com segurança. Se houver bradicardia com má perfusão, a equipe estará ao lado, com atropina e marca-passo transcutâneo disponíveis [[Soperj 2023, cap. 12, p. 133 e 134]].",
+  "incorretas": {
+   "B": "**Liberar porque é benigno.** A frase sobre o primeiro grau está correta para quem não sente nada [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 73]]. O engano é aplicá-la a um menino que perdeu a consciência três vezes. Benigno é o achado isolado. O mesmo traçado em um atleta sem queixas, com exame normal, permitiria observar no ambulatório. Aqui a história manda mais que o eletro, e ela é de risco.",
+   "C": "**Tomografia de crânio ambulatorial.** Quando alguém perde a consciência, a família pensa no cérebro. As causas neurológicas de síncope são pouco comuns na criança [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 178]], e o quadro não traz convulsão, confusão prolongada nem sinal focal. A recuperação foi rápida. O exame gastaria dias enquanto o ritmo continua sem vigilância. Um desmaio com déficit de um lado do corpo ou sonolência longa mudaria a prioridade.",
+   "D": "**Água, sal e postura.** É o tratamento da síncope vasovagal [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 454]], a causa de até 80% dos desmaios na criança [[cap. 25, p. 444]]. A estatística favorece esta opção, e os detalhes a derrubam: ele estava sentado, não teve aviso e o eletro não é normal. A orientação serviria para a menina que desmaia em pé na fila, depois de náusea e suor, com exame e eletro normais."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "131, 133 e 134"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "73, 74 e 76"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2858 e 2859"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 25 (Síncope)",
+    "pagina": "444, 447, 450 e 454"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 3 (Síncope no paciente pediátrico)",
+    "pagina": "178 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Uma cicatriz no ventrículo é como uma ilha no meio do rio. A corrente contorna, e às vezes começa a girar em torno dela.\n\n### Ler a largura\n\nQuando o impulso desce pela via normal, os dois ventrículos se ativam quase juntos e o QRS é fino, até 0,09 segundo. Quando nasce no próprio ventrículo, passa de célula em célula, devagar. O QRS alarga. Com 0,14 segundo, este é largo com folga.\n\nExiste a supraventricular que alarga por condução anormal, em menos de 10% das crianças com supraventricular [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1610]]. Na urgência, não tente adivinhar. ==QRS largo na criança se trata como taquicardia ventricular até prova em contrário== [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 80]].\n\n### O coração operado\n\nA taquicardia ventricular é rara no coração normal. Quem a tem costuma ter doença de base [[cap. 2, p. 80]]. Na **tetralogia de FALLOT** operada, a incisão e a dilatação do ventrículo direito criam o terreno. O risco de arritmia grave aumenta quando o QRS de repouso passa de 180 milissegundos [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]].\n\nPergunte sempre por cirurgia cardíaca. Uma cicatriz no meio do peito já responde.\n\n### O que o estado da criança decide\n\n| Taquicardia de QRS largo | Conduta |\n|---|---|\n| Sem pulso | reanimação e desfibrilação, 2 J/kg |\n| ==Com pulso e má perfusão== | ==cardioversão sincronizada, 0,5 a 1 J/kg== |\n| Estável, regular, sempre com o mesmo desenho | pode-se tentar adenosina; chamar o especialista |\n\nFonte da tabela: [[Soperj 2023, cap. 12, p. 132 e 133]] e [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]].\n\nNa supraventricular instável, a veia pronta abre a discussão sobre a adenosina. Aqui, não. A Soperj manda dar o choque sem demora, ==com ou sem acesso== [[Soperj 2023, cap. 12, p. 132]], porque este ritmo pode virar parada a qualquer minuto.\n\n### Em paralelo\n\nOxigênio, analgesia, monitor. Colha eletrólitos e corrija o que houver: falta de oxigênio, potássio alterado, remédio que provoca arritmia [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 81]]. Chame o cardiologista cedo. Se o pulso sumir, troque para desfibrilação e comprima.\n\n> **Na prova:** Fallot operado com QRS largo é taquicardia ventricular. Com pulso e mal perfundido, choque sincronizado.\n\n### Por que esta questão foi criada\n\nNa questão 11 de 2010, o TEP mostrou uma criança em torpor, com pulsos finos, e a resposta foi a cardioversão. A lista tinha amiodarona e procainamida como iscas. Mudamos o ritmo para o de QRS largo e demos a história da cirurgia, para treinar o reconhecimento da ventricular.",
+  "correta": "**C: Cardioversão sincronizada com 1 J/kg.** O QRS de 0,14 segundo em um menino operado do coração deve ser tratado como taquicardia ventricular [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 80]]. Ele tem pulso e sinais claros de má perfusão: confusão, pulso fino e pressão baixa. A Soperj indica cardioversão sincronizada sem demora, mesmo quando há acesso [[Soperj 2023, cap. 12, p. 132]], e a USP a define como tratamento de escolha na taquiarritmia ventricular com comprometimento [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 82]]. Como há veia, faça sedação e analgesia, com cuidado para não baixar ainda mais a pressão.",
+  "incorretas": {
+   "A": "**Manobra vagal e verapamil.** É raciocínio de supraventricular aplicado a um QRS largo. A Soperj orienta não tentar manobra vagal na taquicardia de QRS largo, mesmo estável [[Soperj 2023, cap. 12, p. 133]]. O verapamil dilata vasos, reduz a força do coração e pode derrubar uma pressão que já é de 70 x 40. A manobra vagal caberia se o QRS fosse estreito e a perfusão, boa. Nenhuma das duas condições existe aqui.",
+   "B": "**Desfibrilação com 2 J/kg.** O ritmo está bem reconhecido, e isso torna a opção tentadora. A desfibrilação é para a taquicardia ventricular sem pulso [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. Este menino tem pulso, e o choque sem sincronia pode cair na onda T e provocar fibrilação [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]]. A diferença se decide com dois dedos na carótida ou na femoral. Se o pulso desaparecesse, esta seria a resposta.",
+   "D": "**Amiodarona com procainamida.** Cada uma, sozinha, é opção na taquicardia ventricular estável, enquanto o especialista chega. Juntas, somam risco. A USP recomenda usar um só antiarrítmico e, se falhar, voltar ao choque, porque a associação pode induzir novas arritmias [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 83]]. Ambas também podem baixar a pressão [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]]. Com o menino bem perfundido, a discussão seria qual das duas usar."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Conteúdo complementar do cap. 2 (Principais arritmias)",
+    "pagina": "1607 e 1610 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "79, 80, 81, 82 e 83"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "132 e 133"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "52"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "O remédio estava certo, e a dose também. Mesmo assim ele nunca chegou ao coração. Foi perdido no caminho.\n\n### Um remédio que dura quinze segundos\n\nA **adenosina** tem meia-vida de cerca de 15 segundos [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. A cada 15 segundos, sobra metade. Em um minuto, quase nada. Se ela corre em 10 minutos, o que entra agora já foi destruído quando a próxima gota entra. A concentração no coração nunca sobe.\n\n==Adenosina devagar é o mesmo que adenosina nenhuma.==\n\nEssa fugacidade também é sua qualidade. O efeito acaba logo, e o desconforto também.\n\n### Como fazer direito\n\n1. Escolha a veia **mais próxima do coração** que houver [[Soperj 2023, cap. 12, p. 132]]. A prega do cotovelo ganha do dorso da mão.\n2. Aspire a dose sem grande diluição.\n3. Deixe pronta outra seringa com 3 a 5 mL de soro.\n4. ==Injete a dose em segundos e empurre o soro logo atrás== [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]].\n5. Registre o eletro durante tudo, com o desfibrilador ao lado.\n\nSe o acesso for central, a USP reduz a dose para cerca de metade, porque a droga chega concentrada [[cap. 2, p. 78]].\n\n### As doses\n\n| Dose | Por quilo | Máximo | Para 8 kg |\n|---|---|---|---|\n| Primeira | 0,1 mg/kg | 6 mg | 0,8 mg |\n| Segunda | 0,2 mg/kg | 12 mg | 1,6 mg |\n\nFonte da tabela: [[cap. 2, p. 78]] e [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]]. A última coluna é cálculo nosso.\n\n### Antes de dizer que falhou\n\nCheque na ordem: a injeção foi rápida? A veia era boa? A dose estava certa? O ritmo passa mesmo pelo nó?\n\nA última pergunta importa porque o **flutter**, a **fibrilação atrial** e a **taquicardia atrial** não dependem do nó. A adenosina não os interrompe, mas ajuda a enxergá-los no traçado [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]].\n\nAvise a família e a equipe: pode haver uma pausa no monitor antes de o ritmo normal voltar.\n\n> **Na prova:** alternativa com adenosina \"lenta\" ou \"em infusão\" está errada, por melhor que seja a dose.\n\n### Por que esta questão foi criada\n\nEm 2013, na questão 5, bastava escolher a adenosina para um lactente com 250 bpm. No plantão, escolher é a parte fácil. O erro acontece na seringa, e quisemos mostrá-lo.",
+  "correta": "**B: Dar 1,6 mg em segundos, com bolo de soro atrás.** A falha foi de técnica. A adenosina precisa ser dada em bolo de segundos, seguida de 3 a 5 mL de soro também em bolo [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]], em veia próxima do coração [[Soperj 2023, cap. 12, p. 132]]. Como a primeira dose não reverteu o ritmo, passa-se a 0,2 mg/kg, que são 1,6 mg para 8 kg, abaixo do máximo de 12 mg [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. O lactente segue estável, o que dá tempo de fazer bem feito. Se a perfusão piorar, a escolha passa a ser a cardioversão sincronizada.",
+  "incorretas": {
+   "A": "**Repetir em 10 minutos.** Corrige a dose e mantém o erro. Com meia-vida de cerca de 15 segundos [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]], 1,6 mg em infusão lenta se perde tanto quanto 0,8 mg. A opção engana porque a maioria dos remédios do coração deve mesmo correr devagar, como a amiodarona. A adenosina é a exceção. A mesma dose em segundos, com soro atrás, seria a resposta certa.",
+   "C": "**Concluir que é sinusal.** Falta de resposta à adenosina pode, sim, levantar dúvida sobre o diagnóstico. Só que a prova feita não valeu, porque a droga não chegou. O diagnóstico de sinusal se apoia em onda P normal, frequência que varia e uma causa [[Soperj 2023, cap. 12, p. 130]]. Se, após um bolo bem dado, o traçado mostrasse ondas P normais voltando a acelerar aos poucos, a hipótese ganharia força.",
+   "D": "**Associar amiodarona e verapamil.** Troca um problema simples por outro grave. O verapamil é contraindicado antes de 1 ano, pelo risco de hipotensão e parada [[Nelson, 22ª ed., cap. 484, p. 2850]]. E a USP recomenda evitar a soma de antiarrítmicos, que pode induzir novas arritmias [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 83]]. A amiodarona sozinha, com o especialista, seria uma opção se duas doses bem aplicadas falhassem. Ainda não houve nenhuma bem aplicada."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "78 e 83"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "130 e 132"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Conteúdo complementar do cap. 2 (Principais arritmias)",
+    "pagina": "1607 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2850"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "\"Funcionou no avô\" é uma frase honesta. O verapamil funciona mesmo. O problema é que o coração do bebê não é um coração de adulto em tamanho menor.\n\n### O que o verapamil faz\n\nEle bloqueia a entrada de **cálcio** nas células do coração. No nó atrioventricular, isso freia o impulso e pode encerrar a crise. No músculo, o mesmo cálcio é necessário para contrair. O remédio age nos dois lugares ao mesmo tempo.\n\nNo adulto sobra força, e o efeito passa sem dano. No lactente, o Nelson descreve ==queda do débito, hipotensão e parada cardíaca, e contraindica o verapamil antes de 1 ano== [[Nelson, 22ª ed., cap. 484, p. 2850]].\n\n### Os livros e o limite de idade\n\n| Livro | Limite |\n|---|---|\n| Nelson | contraindicado em menores de 1 ano |\n| USP, tabela de doses | não utilizar em menores de 2 anos |\n| USP, texto do capítulo | cautela em menores de 2 anos, contraindicado antes de 1 |\n\nFonte da tabela: [[cap. 484, p. 2850]], [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]] e [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 69]].\n\nPara um menino de 5 meses, todos dizem não. Entre 1 e 2 anos, a prudência manda evitar.\n\n### Os outros pacientes que não podem recebê-lo\n\nQuem tem **WOLFF-PARKINSON-WHITE** também fica fora, em qualquer idade. Ao frear o nó, o verapamil pode favorecer a passagem pela via extra e levar à fibrilação ventricular [[Nelson, 22ª ed., cap. 484, p. 2850]]. O mesmo vale para a digoxina.\n\n### Então, o que fazer?\n\nO lactente está estável, e há tempo para pensar.\n\n1. Confira o diagnóstico com um eletro de 12 derivações, de preferência gravado durante a adenosina.\n2. Chame o cardiologista. A USP recomenda discutir o caso antes de passar a outra droga [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]].\n3. ==Use uma droga por vez== [[cap. 2, p. 83]].\n4. Deixe o desfibrilador pronto. A cardioversão sincronizada também pode ser feita no estável, com sedação [[cap. 2, p. 79]].\n\nSe a perfusão piorar, acabou a conversa: choque sincronizado.\n\n> **Na prova:** verapamil em lactente é alternativa errada, mesmo com a dose certa.\n\n### Por que esta questão foi criada\n\nO verapamil estava entre as opções da questão 5 do TEP de 2013, ao lado da adenosina, para um lactente de seis meses. Quem acertou talvez não soubesse dizer por que ele estava errado. A pergunta agora é essa.",
+  "correta": "**D: O verapamil pode causar hipotensão e parada.** O Nelson contraindica o verapamil em menores de 1 ano porque ele pode reduzir o débito cardíaco e causar hipotensão e parada [[Nelson, 22ª ed., cap. 484, p. 2850]]. A USP é ainda mais restritiva na tabela de fármacos e não o usa antes dos 2 anos [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]]. Como o menino tem boa perfusão, a equipe pode rever o traçado e discutir com o especialista a próxima droga [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. A experiência com o avô não se transfere, porque a segurança do remédio depende da idade.",
+  "incorretas": {
+   "A": "**Só existe em comprimidos.** Não é verdade. A USP traz a dose venosa, de 0,1 a 0,3 mg/kg [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]]. Quem marca pode ter visto o remédio apenas na caixa do avô, usado para pressão. O detalhe é útil por outro motivo: justamente por existir na ampola e estar no carro de parada, ele pode ser usado por engano. A barreira é a idade, e não a falta da apresentação.",
+   "B": "**Não age no nó.** Age, e é por isso que interrompe a crise em crianças maiores e adultos [[Nelson, 22ª ed., cap. 484, p. 2850]]. O verapamil reduz a condução pelo nó atrioventricular. Se a afirmação fosse verdadeira, o remédio seria inútil, e não perigoso. A distinção importa na conversa com o colega: ele tem razão quanto à eficácia, e a recusa se apoia na segurança.",
+   "C": "**Acelera o nó sinusal.** O bloqueio do cálcio faz o contrário e tende a deixar o coração mais lento. Entre as causas de bradicardia, a USP lista a intoxicação por bloqueadores de canal de cálcio [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 85]]. A opção pode atrair quem lembra que o lactente reage de modo diferente do adulto, o que é correto. A diferença está na força de contração e na pressão, e não em uma inversão do efeito."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2850"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Conteúdo complementar do cap. 2 (Principais arritmias)",
+    "pagina": "1607 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "69, 78, 79, 83 e 85"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "Olhe para o traçado como quem olha uma fita sendo torcida. As pontas apontam para cima, encolhem, passam para baixo e crescem de novo. O nome francês descreve isso: **torsades de pointes**, torção das pontas.\n\n### Uma recarga que demora demais\n\nDepois de cada batida, o ventrículo se recarrega. No eletro, o **intervalo QT** mede o tempo de contrair e recarregar. Se ele se alonga, sobra uma janela em que um batimento precoce encontra parte do músculo pronta e parte ainda não. Começa a taquicardia.\n\nCorrige-se o QT pela frequência, porque ele encurta quando o coração acelera. A USP divide o QT pela raiz quadrada do intervalo RR e chama de longo o QTc ==acima de 450 ms== [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 450]]. Esta menina tem 520.\n\n### Dois remédios comuns, um efeito somado\n\nO Nelson lista **claritromicina** e **ondansetrona** entre as causas adquiridas de QT longo [[Nelson, 22ª ed., cap. 484, p. 2858]]. A lista tem ainda:\n\n- azitromicina, eritromicina, fluoroquinolonas;\n- fluconazol e outros antifúngicos;\n- domperidona, haloperidol, antidepressivos tricíclicos;\n- falta de potássio, de cálcio ou de magnésio.\n\nOs vômitos podem ter baixado o potássio e o magnésio. São três empurrões na mesma direção.\n\n### O tratamento\n\nO **sulfato de magnésio** é a droga específica. A dose é de 25 a 50 mg/kg, até 2 g, em 10 a 20 minutos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]].\n\n| Situação | Conduta |\n|---|---|\n| Com pulso | magnésio, com o desfibrilador pronto |\n| Sem pulso | desfibrilação e reanimação |\n\nFonte da tabela: [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 80]] e [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170 e 171]].\n\nAo mesmo tempo, suspenda os dois remédios e corrija os eletrólitos.\n\n### Por que os antiarrítmicos comuns pioram\n\n==Amiodarona e procainamida também alongam o QT== [[Nelson, 22ª ed., cap. 484, p. 2858]]. Dar uma delas é pôr mais lenha no mesmo fogo. É uma das poucas taquicardias ventriculares em que a amiodarona está errada.\n\n### Depois da crise\n\nRepita o eletro sem os remédios. Se o QT continuar longo, investigue a forma congênita, e peça eletro dos parentes próximos. Antes de receitar macrolídeo ou ondansetrona, pergunte por desmaios e por morte súbita na família.\n\n> **Na prova:** QT longo e QRS que gira pedem magnésio. Amiodarona é a armadilha.\n\n### Por que esta questão foi criada\n\nO sulfato de magnésio apareceu como alternativa errada na questão 5 do TEP de 2013, para uma supraventricular. Criamos o caso em que ele é a resposta, para que o aluno saiba a quem ele pertence.",
+  "correta": "**C: Sulfato de magnésio, 25 a 50 mg/kg.** O traçado que gira em torno da linha de base, com QT longo antes, é **torsades de pointes** [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 71]]. A USP separa este ritmo das outras taquicardias ventriculares porque ele pede tratamento próprio, o magnésio [[cap. 2, p. 80]]. A dose é de 25 a 50 mg/kg, no máximo 2 g, em infusão de 10 a 20 minutos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]]. A menina tem pulso, o que permite infundir. Mantenha o desfibrilador carregável ao lado, porque o ritmo pode degenerar. Suspender a claritromicina e a ondansetrona faz parte do tratamento.",
+  "incorretas": {
+   "A": "**Amiodarona.** Na maioria das taquicardias ventriculares ela estaria entre as escolhas. Nesta, prolonga a recarga do ventrículo, que já está longa, e consta da lista de remédios que alongam o QT [[Nelson, 22ª ed., cap. 484, p. 2858]]. O reflexo \"QRS largo, amiodarona\" é o que a questão explora. Se o QRS fosse largo e sempre igual, com QT normal e boa perfusão, ela seria uma opção, com o especialista.",
+   "B": "**Procainamida.** É alternativa à amiodarona na taquicardia ventricular estável de desenho único. Também aparece entre as drogas que alongam o QT [[Nelson, 22ª ed., cap. 484, p. 2858]], e o risco aqui é o mesmo. Quem hesita entre esta e a amiodarona pode usar o empate como pista: quando duas opções têm o mesmo defeito, a resposta costuma ser outra. Os 15 mg/kg são a dose correta [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]], em outro paciente.",
+   "D": "**Adenosina.** Fecha por segundos o nó atrioventricular e interrompe circuitos que passam por ele. Esta arritmia nasce e gira dentro do ventrículo, longe do nó [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. A Soperj até permite tentá-la na taquicardia de QRS largo estável, desde que o ritmo seja regular e o desenho não mude [[Soperj 2023, cap. 12, p. 133]]. Aqui o desenho muda a cada batida, o que exclui essa indicação."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 25 (Síncope)",
+    "pagina": "450"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2858"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "170 e 171 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "71, 78 e 80"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Conteúdo complementar do cap. 2 (Principais arritmias)",
+    "pagina": "1607 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "133"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "O alarme que toca é o do coração. O órgão que falhou é o pulmão. Quem corre para o alarme erra o alvo.\n\n### Coração lento é coração sem oxigênio\n\nNa criança, a **bradicardia** raramente começa no coração. Quase sempre é consequência de hipoxemia, pressão baixa ou acidose, e é a alteração de ritmo que mais precede a parada [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 60]].\n\nO lactente cansou, parou de respirar bem, a saturação caiu, e só então o coração desacelerou. ==Devolva o oxigênio, e o ritmo costuma voltar.==\n\n### A sequência, com relógio\n\n1. Abra a via aérea e **ventile com pressão positiva**, com oxigênio.\n2. Olhe o tórax subir. Sem isso, nada do que vem depois funciona.\n3. Reavalie logo. A frequência continua abaixo de 60, com má perfusão, ==apesar de ventilação adequada? Comece as compressões==, mesmo com pulso [[Soperj 2023, cap. 12, p. 133]].\n4. Persistiu? **Adrenalina**, 0,01 mg/kg, a cada 3 a 5 minutos [[cap. 12, p. 133]].\n5. Procure a causa: hipotermia, hipoglicemia, tóxicos, pressão alta dentro do crânio [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 50]] e [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]].\n\nO passo 3 espanta quem aprendeu no adulto. Na criança, um coração a 46 com pele moteada não sustenta a circulação, e esperar o pulso sumir é tarde.\n\n### Quando a atropina é a resposta\n\n| Causa da bradicardia | O que fazer primeiro |\n|---|---|\n| Falta de oxigênio | ventilar |\n| Reflexo vagal, como na passagem do tubo | atropina |\n| Bloqueio atrioventricular primário | atropina e marca-passo como ponte |\n\nFonte da tabela: [[Soperj 2023, cap. 12, p. 131, 133 e 134]] e [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 85]].\n\nSe for usada, a dose é de 0,02 mg/kg, com mínimo de 0,1 mg [[Soperj 2023, cap. 12, p. 134]].\n\n### O que a equipe pode antecipar\n\nBronquiolite com pausas respiratórias já era aviso. Um lactente que cansa precisa de suporte antes de a frequência cair. Deixe a bolsa e a máscara do tamanho certo ao lado do leito.\n\n> **Na prova:** bradicardia em criança cianótica. Ventile, comprima se seguir abaixo de 60 com má perfusão, depois adrenalina.\n\n### Por que esta questão foi criada\n\nA atropina era uma das iscas da questão 5 de 2013, e a reanimação foi tema da questão 29 de 2018. O caminho que liga as duas é a bradicardia por hipóxia, que o TEP ainda não descreveu nas questões de arritmia do nosso acervo.",
+  "correta": "**A: Ventilar com pressão positiva e oxigênio.** A queda da saturação veio antes da queda da frequência, e a doença de base é respiratória. A Soperj orienta garantir a via aérea e ventilar com pressão positiva e oxigênio como primeiro passo da bradicardia com comprometimento [[Soperj 2023, cap. 12, p. 133]]. A USP lembra que a hipoxemia é a principal causa e que ventilar bem é essencial [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 85]]. Se a frequência permanecer abaixo de 60 bpm com má perfusão, inicie compressões e, depois, adrenalina.",
+  "incorretas": {
+   "B": "**Atropina.** Ela tira o freio do nervo vago. O freio aqui é a falta de oxigênio, e a atropina não leva oxigênio a ninguém. A dose está certa, e a hora, errada. A Soperj a reserva para o aumento do tônus vagal e o bloqueio atrioventricular primário [[Soperj 2023, cap. 12, p. 133]]. Se a frequência tivesse caído no momento da laringoscopia, com saturação boa, ela seria uma ótima escolha.",
+   "C": "**Marca-passo transcutâneo.** Parece lógico acelerar por fora um coração lento. O aparelho manda o estímulo, e um músculo sem oxigênio responde mal. Além disso, colocar as pás leva tempo. O marca-passo é ponte para o bloqueio completo ou para a doença do nó sinusal [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 85]]. Um escolar operado do coração, com bloqueio total e boa ventilação, seria o paciente certo.",
+   "D": "**Adenosina.** Ela existe para frear o nó em uma taquicardia. Em um coração a 46 bpm, somaria freio a freio. A opção entra porque o nome é familiar em toda prova de arritmia. Vale fixar o par: adenosina para a supraventricular rápida, adrenalina para a bradicardia que não melhorou com ventilação. Os dois nomes se parecem, e a troca no carro de parada já é motivo para conferir a ampola em voz alta."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "60 e 85"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "131, 133 e 134"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "50"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "171 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Às vezes o recém-nascido faz o diagnóstico da mãe. Ela se sente bem, nunca foi ao reumatologista, e a resposta está no sangue dela.\n\n### Dois ritmos na mesma casa\n\nO eletro mostra ondas P em um compasso e QRS em outro. Nenhum impulso do átrio chega ao ventrículo, que bate sozinho, devagar. É o **bloqueio atrioventricular total**, ou de terceiro grau [[Nelson, 22ª ed., cap. 484, p. 2858]].\n\nA asfixia também deixa o coração lento, mas o bebê asfixiado está mole e respira mal. Este está corado e ativo.\n\n### Como o anticorpo faz isso\n\nA mãe com **anti-Ro** ou **anti-La** passa esses anticorpos pela placenta. Eles inflamam o tecido que conduz o impulso no coração do feto, e a lesão cicatriza. O caminho some.\n\nA doença autoimune responde por 60 a 70% dos casos de bloqueio congênito total e por 80% quando o coração tem estrutura normal [[cap. 484, p. 2858]], como neste bebê.\n\nE a mãe que se diz saudável? ==Cerca de metade das mães de crianças com lúpus neonatal não tinha doença conhecida== [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 3, p. 1002]]. A resposta dela não afasta nada.\n\n### O que passa e o que fica\n\n| Manifestação do lúpus neonatal | Evolução |\n|---|---|\n| Lesões de pele | somem em 6 a 12 meses |\n| Alterações do sangue e do fígado | em geral transitórias |\n| ==Bloqueio total== | ==permanente== |\n\nFonte da tabela: [[seção 30, cap. 3, p. 1002, 1003 e 1005]].\n\n### Quem precisa de marca-passo\n\nNo recém-nascido, o Nelson o recomenda com frequência ventricular de 55 bpm ou menos, insuficiência cardíaca, QRS largo ou cardiopatia com frequência abaixo de 70 [[Nelson, 22ª ed., cap. 484, p. 2859]]. Com 58 bpm e boa perfusão, este fica internado, monitorizado e avaliado pelo cardiologista. Está perto do limite.\n\n### A próxima gravidez\n\nNa primeira gestação de mãe com anti-Ro, o risco é de 1 a 2%. Depois de um filho afetado, chega a 18% [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 3, p. 1002]]. Ela precisa de acompanhamento e de ecocardiogramas fetais seriados. A hidroxicloroquina na gestação reduz o risco [[seção 30, cap. 3, p. 1005]].\n\n> **Na prova:** recém-nascido com frequência baixa, fixa, e boa vitalidade é bloqueio total. Investigue a mãe, mesmo sem sintomas.\n\n### Por que esta questão foi criada\n\nO TEP tratou do atraso na condução em 2004, na questão 53, com uma adolescente de PR longo que desmaiava. Levamos o mesmo sistema ao outro extremo da infância e ao grau máximo de bloqueio.",
+  "correta": "**B: Anticorpos anti-Ro e anti-La da mãe.** As ondas P e os QRS regulares e independentes definem o bloqueio atrioventricular total [[Nelson, 22ª ed., cap. 484, p. 2859]]. Com coração de estrutura normal, a causa é autoimune em cerca de 80% dos casos [[cap. 484, p. 2858]]. Os anticorpos anti-Ro/SSA e anti-La/SSB devem ser pesquisados na mãe e também na criança [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 3, p. 1003]]. O fato de a mãe não ter sintomas é comum e não reduz a suspeita. O resultado orienta ainda o cuidado com ela e com as próximas gestações.",
+  "incorretas": {
+   "A": "**Gasometria do cordão.** Procura asfixia, que é a causa mais lembrada de bradicardia na sala de parto. Um recém-nascido que sofreu falta de oxigênio não estaria corado e ativo com 58 bpm. E o eletro mostraria bradicardia sinusal, com uma onda P antes de cada QRS. A dissociação entre as ondas não se explica pelo pH. Se o bebê estivesse hipotônico e em apneia, a ventilação viria antes de qualquer exame.",
+   "C": "**TSH do recém-nascido.** O hipotireoidismo pode deixar o coração lento [[Nelson, 22ª ed., cap. 484, p. 2844]], por bradicardia sinusal, e por isso a opção é plausível. O traçado mostraria P e QRS ligados. O teste do pezinho já fará essa dosagem, e deve ser feito. Ele não explica um átrio e um ventrículo que batem cada um por si. Em um bebê sonolento, com icterícia prolongada e ritmo sinusal lento, subiria na lista.",
+   "D": "**Sorologia para toxoplasmose.** Infecções congênitas entram na investigação de recém-nascidos com microcefalia, calcificações, fígado grande ou alteração do olho. Nada disso foi descrito. Os livros consultados não listam a toxoplasmose entre as causas de bloqueio total congênito, e sim a doença autoimune da mãe e as cardiopatias [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 76]] e [[Nelson, 22ª ed., cap. 484, p. 2858 e 2859]]. A sorologia do pré-natal deve ser conferida de rotina, sem esperar dela esta resposta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2844, 2858 e 2859"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 3 (Lúpus eritematoso sistêmico juvenil, lúpus induzido por drogas e lúpus neonatal)",
+    "pagina": "1002, 1003 e 1005 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "76"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "\"Ele caiu *durante* ou *depois* da corrida?\" Faça essa pergunta sempre. Uma palavra separa o desmaio que tranquiliza do que assusta.\n\n### O desmaio comum\n\nAté 80% das síncopes na criança são **vasovagais** [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 444]]. O roteiro é conhecido: em pé, parado, no calor, com dor ou medo. Vêm náusea, suor, palidez, visão escura. Depois a queda, e a recuperação rápida. Pode ocorrer também depois do exercício, quando o corpo para e o sangue fica nas pernas.\n\n### O desmaio que pode matar\n\nNo meio da corrida, o coração precisa bombear mais. Se cai nesse momento, algo impediu: uma obstrução na saída, como na cardiomiopatia hipertrófica, uma coronária em trajeto anormal ou uma arritmia.\n\nAs causas cardíacas são de 2 a 6% dos casos [[cap. 25, p. 444]]. Pouco, até lembrar que ==cerca de 16% das crianças e adolescentes com morte súbita tinham contado, antes, um desmaio associado ao exercício== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 177]].\n\n### Sinais de alarme\n\n| Tranquiliza | Preocupa |\n|---|---|\n| Em pé, parado, calor, emoção | durante o esforço ou deitado |\n| Aviso de vários segundos | nenhum aviso, ou menos de 5 segundos |\n| Náusea, suor, visão turva | palpitação ou dor no peito |\n| Família sem eventos | morte súbita antes dos 30 anos, marca-passo, afogamento |\n\nFonte da tabela: [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 447 e 448]].\n\nEste rapaz tem dois da direita: durante o esforço e sem aviso.\n\n### E o eletro normal?\n\nEle é obrigatório em toda síncope [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 178]] e detecta muita coisa: QT longo, via extra, bloqueio, sobrecarga. A USP cita sensibilidade de até 96% para causa cardíaca, ==quando somado à história e ao exame== [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 449]]. A história deste menino está alterada. O conjunto não é normal.\n\nAlgumas doenças só aparecem com ecocardiograma, Holter ou teste de esforço, que o cardiologista vai escolher [[cap. 25, p. 453]].\n\n### A conversa com o time\n\nO treino para até a resposta. É uma recomendação difícil de aceitar para quem se sente bem. Explique que ele não está proibido para sempre: está esperando um exame.\n\n> **Na prova:** desmaio durante o exercício pede cardiologista, mesmo com eletro normal.\n\n### Por que esta questão foi criada\n\nEm 2005, na questão 46, um adolescente passou mal na educação física, foi liberado e voltou com taquicardia. Entre as opções estavam hipoglicemia e síncope vasogênica. Partimos daquela primeira visita e perguntamos o que deveria ter sido feito nela, em um caso mais claro.",
+  "correta": "**D: Avaliação cardiológica completa, sem treinar.** A síncope ocorreu durante o esforço e sem aviso, dois sinais de alarme para causa cardíaca [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 447 e 448]]. O Tratado determina avaliação cardiológica completa em toda síncope durante exercício, para procurar doença estrutural e arritmia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 177]]. O eletro normal ajuda e não encerra a investigação. Suspender o treino até o fim dela é a medida prudente, porque o próximo episódio ocorreria no mesmo cenário. Pergunte ainda por morte súbita, marca-passo e afogamento na família.",
+  "incorretas": {
+   "A": "**Água e alta.** Hidratação, sal e cuidado com a postura tratam a síncope vasovagal [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 454]]. A opção acompanha a estatística, já que ela é a causa mais comum. Só que este rapaz caiu correndo e sem pródromo. Liberar porque o eletro está normal é a armadilha. Se ele tivesse caído parado na fila do vestiário, com náusea e visão escura, sem história familiar, a orientação bastaria.",
+   "B": "**Eletroencefalograma e treino.** Uma queda súbita com perda da consciência levanta a dúvida de crise epiléptica. Esta costuma deixar confusão e sonolência prolongadas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 178]], e ele acordou lúcido em menos de um minuto. O maior problema da alternativa está na segunda metade: devolve ao campo alguém com possível doença do coração. Movimentos rítmicos desde o início e mordida na língua fariam o exame valer a pena.",
+   "C": "**Curva glicêmica e lanche.** Culpar a falta de comida é o palpite mais comum da beira do campo. O Tratado considera a hipoglicemia causa rara de síncope, com início gradual, fome, suor e agitação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 178]]. O episódio dele foi repentino, e a recuperação, espontânea, sem açúcar. Em um adolescente com diabetes que usa insulina, a glicemia na hora do evento seria a primeira coisa a medir."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 25 (Síncope)",
+    "pagina": "444, 447, 448, 449, 453 e 454"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 3 (Síncope no paciente pediátrico)",
+    "pagina": "177 e 178 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Um despertador que toca não deveria derrubar ninguém. Quando a família conta uma história estranha assim, anote as palavras exatas. O gatilho é parte do diagnóstico.\n\n### Coração bonito, canal doente\n\nO ecocardiograma desta menina provavelmente é normal. O defeito está nos **canais iônicos**, poros por onde passam potássio e sódio. Eles não se veem no ultrassom. Quando falham, o ventrículo demora a se recarregar, e o **intervalo QT** se alonga.\n\nUm susto libera adrenalina, um batimento precoce cai na recarga incompleta e começa a **torsades de pointes**. A menina desmaia. Se o ritmo volta sozinho, ela acorda. ==Se não volta, é morte súbita.==\n\n### O gatilho sugere o tipo\n\n| Tipo | Quando ocorre |\n|---|---|\n| 1 | esforço ou estresse |\n| 2 | ==susto e som repentino== |\n| 3 | repouso e sono |\n\nFonte da tabela: [[Nelson, 22ª ed., cap. 484, p. 2855]].\n\nExiste ainda a forma com surdez congênita, de **JERVELL e LANGE-NIELSEN** [[cap. 484, p. 2854]]. Criança surda que desmaia precisa de eletro.\n\n### Os números\n\nO Nelson considera sugestivo um QTc acima de 0,44 segundo e muito indicativo acima de 0,47 [[cap. 484, p. 2855]]. A USP usa 450 ms como limite [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 450]]. Ela tem 510. Antes de fechar, afaste as causas adquiridas: remédios e eletrólitos. O enunciado já fez isso.\n\nAtenção: alguns portadores têm QT normal em repouso [[Nelson, 22ª ed., cap. 484, p. 2855]]. Um eletro normal, com história forte, não encerra a busca.\n\n### O tratamento\n\n- **Betabloqueador** é a base. Propranolol e nadolol parecem melhores que os seletivos em alguns tipos [[cap. 484, p. 2855]].\n- **Desfibrilador implantável** para quem já teve parada ou continua a desmaiar com o remédio [[cap. 484, p. 2855]].\n- **Evitar os remédios que alongam o QT**, como macrolídeos, ondansetrona e domperidona [[cap. 484, p. 2858]].\n- **Eletro e avaliação da família.** O tio que morreu dormindo pode ter tido a mesma doença.\n\n> **Na prova:** desmaio com susto, esforço ou sono, mais história de morte súbita: meça o QT.\n\n### Por que esta questão foi criada\n\nEm 2004, na questão 53, o eletro de uma adolescente que desmaiava trazia o PR alterado. O recado da banca era ler o traçado de quem desmaia. Aplicamos a mesma leitura a outro intervalo, que o TEP ainda não cobrou nas questões de arritmia do nosso acervo.",
+  "correta": "**C: Síndrome do QT longo congênito.** O QTc de 510 ms supera o limite de 0,47 segundo que o Nelson chama de muito indicativo [[Nelson, 22ª ed., cap. 484, p. 2855]]. Não há remédio nem distúrbio de eletrólitos que o explique, o que aponta para a forma congênita. O desmaio provocado por som repentino combina com o tipo 2 [[cap. 484, p. 2855]], e a morte de um parente jovem durante o sono reforça a herança. A menina deve ser encaminhada com urgência ao cardiologista, iniciar betabloqueador sob sua orientação e ter a família examinada.",
+  "incorretas": {
+   "A": "**Síndrome de BRUGADA.** Também é doença de canal, hereditária, com morte súbita, inclusive na família. O tio que morreu dormindo é uma boa pista falsa. O eletro as separa: na de BRUGADA há elevação do segmento ST de V1 a V3 [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 452]], com padrão de bloqueio de ramo direito [[cap. 25, p. 451]]. O desta menina tem QRS estreito e QT longo. Se o desmaio tivesse ocorrido com febre e aquele ST, ela passaria à frente.",
+   "B": "**Síncope vasovagal.** É a causa mais comum de desmaio, e um susto pode desencadeá-la [[Pronto-Socorro USP, 4ª ed., cap. 25, p. 448]]. A menina acaba de acordar, e levantar rápido também derruba. O argumento é bom até olharmos o eletro, que na vasovagal é normal. Um QTc de 510 ms e a morte precoce do tio não permitem esse conforto. Com traçado normal, náusea antes e família sem eventos, seria o diagnóstico.",
+   "D": "**Síndrome de WOLFF-PARKINSON-WHITE.** Pode causar síncope e, raramente, morte súbita, e por isso merece estar na lista. Ela aparece em ritmo sinusal com PR curto e onda delta, que alarga o QRS [[Nelson, 22ª ed., cap. 484, p. 2849]]. O enunciado traz PR normal e QRS estreito. O gatilho típico também difere, porque a crise começa como palpitação de início súbito, com ou sem esforço. Aqui, o intervalo alterado é outro."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2849, 2854, 2855 e 2858"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 25 (Síncope)",
+    "pagina": "448, 450, 451 e 452"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Um músico que entra um tempo antes, de vez em quando, sem estragar a música. A extrassístole é isso. Incomoda quem escuta com atenção e quase nunca faz diferença para a orquestra.\n\n### O que é\n\nUm ponto do ventrículo dispara antes da hora. No eletro surge um QRS largo, adiantado, ==sem onda P adiantada antes dele== [[Nelson, 22ª ed., cap. 484, p. 2844]]. Depois costuma vir uma pausa. É essa pausa, seguida de uma batida forte, que algumas crianças sentem como um soco leve no peito.\n\nExtrassístoles isoladas são comuns e, na criança sem cardiopatia, em geral não trazem risco [[cap. 484, p. 2844]].\n\n### Separar a inocente da suspeita\n\n| Pergunta | Tranquiliza | Pede investigação |\n|---|---|---|\n| Forma | todas iguais | várias formas |\n| Exercício | somem | aumentam |\n| Sequência | isoladas | duas ou mais seguidas |\n| Quantidade no Holter | pequena | mais de 20% dos batimentos |\n| Coração | normal | cardiopatia ou cirurgia |\n\nFonte da tabela: [[cap. 484, p. 2848]]. O livro acrescenta a extrassístole que cai sobre a onda T do batimento anterior.\n\nO menino passa em todas as linhas da coluna do meio. A última linha é a que o Nelson considera mais importante.\n\n### Por que o exercício é um bom teste\n\nQuando o nó sinusal acelera, ele chega primeiro e cala o foco inocente. O foco doente aproveita a adrenalina e dispara mais. ==Sumir no esforço tranquiliza; aumentar preocupa.==\n\n### O que procurar na conversa\n\nFebre recente, estimulantes, falta de potássio e hipertireoidismo podem aumentar as extrassístoles [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 71 e 72]]. Vale perguntar por energético e por descongestionante.\n\n### O tratamento\n\nO melhor é explicar que a arritmia não ameaça a vida [[Nelson, 22ª ed., cap. 484, p. 2848]]. Remédio fica para quem sente muito. Explique em voz clara, com a criança ouvindo, porque ela também escutou a palavra \"arritmia\" e pode estar com medo de correr.\n\n> **Na prova:** iguais, isoladas, poucas, somem no esforço e coração normal: libere.\n\n### Por que esta questão foi criada\n\nO TEP de 2019, questão 23, premiou quem soube não pedir exames diante de uma irregularidade normal do ritmo. A extrassístole inocente exige a mesma coragem, com um pouco mais de critério. Reunimos os critérios em um só caso.",
+  "correta": "**A: Tranquilizar a família, sem remédio.** Todos os critérios de benignidade estão presentes: forma única, batimentos isolados, desaparecimento no esforço, 2% no Holter e coração normal [[Nelson, 22ª ed., cap. 484, p. 2848]]. O Nelson define a explicação tranquilizadora como a melhor terapia nesses casos. Não há motivo para restringir a atividade física de um menino cujo foco se cala justamente com o exercício. Oriente a voltar se surgirem desmaio, palpitação prolongada ou dor no peito ao esforço, que mudariam a avaliação.",
+  "incorretas": {
+   "B": "**Amiodarona e novo Holter.** Trata um traçado, e não uma criança. A amiodarona pode afetar pulmão e tireoide [[Pronto-Socorro USP, 4ª ed., conteúdo complementar do cap. 2, p. 1607]], preço alto para quem não sente nada. O Nelson reserva remédio para o paciente muito sintomático ou para a extrassístole ligada a outra doença [[Nelson, 22ª ed., cap. 484, p. 2848]]. Quem escolhe esta opção costuma ter o reflexo de que toda arritmia se medica. A meta de \"zerar\" o Holter não melhora a vida deste menino.",
+   "C": "**Ablação do foco.** Queimar o ponto que dispara parece definitivo e elegante. O procedimento é invasivo e tem lugar em taquicardias por foco ou via extra que se repetem, sobretudo quando os remédios falham [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 69]] e [[Nelson, 22ª ed., cap. 484, p. 2850]]. Um foco isolado, sem sintomas, com 2% dos batimentos, não justifica o risco. Se fossem mais de 20% dos batimentos, com queda da função do coração, o cardiologista discutiria o assunto.",
+   "D": "**Proibir exercício.** Nasce de um cuidado sincero e pune sem necessidade. O teste de esforço mostrou que as extrassístoles somem quando ele corre, o que o Nelson descreve como sinal de benignidade [[Nelson, 22ª ed., cap. 484, p. 2848]]. Esperar o desaparecimento completo poderia deixá-lo parado por anos. A restrição seria sensata se elas aumentassem no esforço ou viessem em sequência, até a avaliação do cardiologista."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 484 (Disturbances of Rate and Rhythm of the Heart)",
+    "pagina": "2844, 2848 e 2850"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "69, 71 e 72"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Conteúdo complementar do cap. 2 (Principais arritmias)",
+    "pagina": "1607 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
