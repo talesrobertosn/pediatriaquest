@@ -2,9 +2,9 @@ import { useState } from "react";
 import { movimentosDe, Personagem, type Quem } from "./Personagem";
 
 const turma: { quem: Quem; nome: string; papel: string }[] = [
-  { quem: "pepe", nome: "Pepê", papel: "O bebê. Comemora cada acerto com você." },
-  { quem: "gigi", nome: "Gigi", papel: "A girafa de óculos. Gosta de estudar e de explicar." },
-  { quem: "tata", nome: "Tatá", papel: "O tatu-bola socorrista. Fica de plantão nas calculadoras." }
+  { quem: "pepe", nome: "Pepê", papel: "O caçula. Dirige uma ambulância de brinquedo e procura uma meia. Toque nele por sua conta e risco." },
+  { quem: "gigi", nome: "Gigi", papel: "A girafa de óculos. Toque nela e ganhe uma dica de pediatria, sempre com a fonte." },
+  { quem: "tata", nome: "Tatá", papel: "O tatu-bola socorrista. Fica de plantão nas calculadoras e só pensa em dormir. Toque de leve." }
 ];
 
 const Cartao = ({ quem, nome, papel }: { quem: Quem; nome: string; papel: string }) => {

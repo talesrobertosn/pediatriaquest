@@ -237,7 +237,7 @@
 .ini>:not(.heroi) :where(h2){margin:0}
 .ini-nivel h2,.ini-planos h2{margin-bottom:0}
 :is(.ini-cartao,.ini-aberta,.ini-folha,.ini-trilha,.ini-planos,.ini-amostra,.r4-painel){border:1px solid var(--ped-traco);border-radius:var(--ini-raio);background:var(--ped-cartao);box-shadow:0 2px 10px #3b2a3a0d}
-:root[data-tema=escuro] .ini :is(.ini-cartao>img,.ini-cena,.r4-chamada img){filter:brightness(.88) saturate(.92)}
+:root[data-tema=escuro] .ini :is(.ini-cartao>img,.r4-chamada img){filter:brightness(.88) saturate(.92)}
 
 .ini-cartoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .ini-cartoes--vivos{grid-template-columns:repeat(2,minmax(0,1fr))}

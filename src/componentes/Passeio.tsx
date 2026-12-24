@@ -1,7 +1,8 @@
 import { Ambiente } from "./Animado";
 import { Vinheta } from "./Vinheta";
 import { useEffect, useRef, useState } from "react";
-import { Personagem, type Quem } from "./Personagem";
+import { movimentosDe, Personagem, type Quem } from "./Personagem";
+import { tocarNaTurma, useFalando, useGesto } from "./conversa";
 import { amigos, nomes, useTurma } from "./Turma";
 
 const fundos = import.meta.glob("../arte/casa/*.webp", { eager: true, import: "default" }) as Record<string, string>;
@@ -31,6 +32,8 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
   const [esquerda, virar] = useState(false);
   const [visivel, mostrar] = useState(false);
   const favorito = guia === quem;
+  const resposta = useGesto(ref);
+  const falando = useFalando(ref);
   const soGesto = rodape && (rota === "inicio" || rota === "conta");
   useEffect(() => {
     const observador = new IntersectionObserver(([item]) => mostrar(item.isIntersecting));
@@ -48,7 +51,7 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     const inicio = rodape ? 12 : centro + (faixa - 1) * 20;
     if (!ator.style.left || pausa) ator.style.left = inicio + "%";
     andar(false);
-    if (!visivel || pausa) return;
+    if (!visivel || pausa || falando) return;
     function partir(alvo?: number) {
       const x = parseFloat(ator.style.left);
       const lado = x > inicio ? -1 : 1;
@@ -82,18 +85,18 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
         viagem.cancel();
       }
     };
-  }, [quem, pausa, visivel, rota, gesto, destino, favorito, faixa, rodape]);
+  }, [quem, pausa, falando, visivel, rota, gesto, destino, favorito, faixa, rodape]);
 
   const cena = ["calculadoras", "emergencia", "vacinas"].includes(rota) ? "consulta" :
     ["cronograma", "menu", "sobre", "minha-pagina"].includes(rota) ? "jardim" : "leitura";
   const lista = movimentos[quem];
-  const acao = gesto ? lista[(gesto - 1) % lista.length] :
+  const acao = resposta ? (movimentosDe(quem).some(m => m.id === resposta) ? resposta : lista[0]) : gesto ? lista[(gesto - 1) % lista.length] :
     rota === "treinar" || rota === "resumos" ? "pensando" : lista[0];
   return <button className="caminhante" type="button" ref={ref}
     data-esquerda={esquerda} data-andando={andando} data-quem={quem}
-    aria-label={nomes[quem] + (soGesto ? ", próximo gesto" : " como companhia")} aria-pressed={soGesto ? undefined : favorito}
-    title={"Passear com " + nomes[quem]}
-    onClick={() => { if (!soGesto) acompanhar(quem); reagir(g => g + 1); }}>
+    aria-label={"Falar com " + nomes[quem]} aria-pressed={soGesto ? undefined : favorito}
+    title={"Falar com " + nomes[quem]}
+    onClick={e => { if (!soGesto) acompanhar(quem); if (!pausa) reagir(g => g + 1); void tocarNaTurma(quem, e.currentTarget); }}>
     <span className="passada" />
     <span className="pouso">
       {!rodape && rota!=="conquistas" ? <Vinheta quem={quem} cena={cena} pausa={pausa || !visivel || andando} reacao={gesto}/> :

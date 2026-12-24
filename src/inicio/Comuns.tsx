@@ -4,16 +4,13 @@ import {useTurma} from "../componentes/Turma";
 import {DATA_PROVAVEL_TEP,duracao,lerPlano} from "../treino/ritmo";
 import {chaveDoDia,somarDias} from "../util/dia";
 
-const fundos=import.meta.glob("../arte/casa/*.webp",{eager:true,import:"default"}) as Record<string,string>;
-const tamanhos:Record<string,[number,number]>={ranking:[1620,540],revisao:[1620,540],quintal:[2172,724]};
-export type Lugar="biblioteca"|"calculadoras"|"cronograma"|"cronograma-capa"|"desempenho"|"quintal"|"ranking"|"resumos"|"revisao"|"treinar"|"varanda";
+const fundos=import.meta.glob("../arte/inicio/*.webp",{eager:true,import:"default"}) as Record<string,string>;
 
-/** Um cenário pintado da casa: de dia no tema claro, à noite no escuro. */
-export function Cena({lugar}:{lugar:Lugar}){
+/** As duas cenas grandes da inicial: a estufa do plano e a mesa da varanda. De dia no tema claro, à noite no escuro. */
+export function Cena({lugar}:{lugar:"plano"|"convite"}){
   const {escuro}=useTurma();
-  const [largura,altura]=tamanhos[lugar]??[1254,410];
-  return <img className="ini-cena" src={fundos[`../arte/casa/${lugar}-${escuro?"noite":"dia"}.webp`]} alt=""
-    width={largura} height={altura} loading="lazy" decoding="async" draggable={false}/>;
+  return <img className="ini-cena" src={fundos[`../arte/inicio/${lugar}-${escuro?"noite":"dia"}.webp`]} alt=""
+    width={1000} height={640} loading="lazy" decoding="async" draggable={false}/>;
 }
 
 export function Cabeca({id,titulo,texto,children,centro}:{id:string;titulo:string;texto?:string;children?:ReactNode;centro?:boolean}){
@@ -32,7 +29,7 @@ export function AteAProva(){
   const dias=data?Math.round((Date.parse(data)-Date.parse(hoje))/86400000):null;
   const total=dias!==null&&dias>0?dias*ritmo:null;
   return <section className="ini-nivel ini-aberta" aria-labelledby="ini-conta-titulo">
-    <Cena lugar="cronograma-capa"/>
+    <Cena lugar="plano"/>
     <div className="ini-aberta__papel ini-conta">
       <h2 id="ini-conta-titulo">Um pouco por dia, até a prova</h2>
       <p>Diga a data e o seu tempo. O cronograma distribui questões novas e revisões, e refaz a conta quando o dia não sai como planejado.</p>
