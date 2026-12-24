@@ -44,11 +44,11 @@ export const textos:Record<Id,(n:Numeros)=>Texto>={
 
   emergencia:n=>{const N=n.numeros,S=n.separacao;
     certo(S.questoesEmCompartilhadas>S.questoesEmExclusivas,"emergência vem mais de prova comum");minoria(n);
-    certo(n.assuntosDaArea.slice(0,4).map(a=>a.assunto).sort().join()===["Choque e sepse","Distúrbios hidroeletrolíticos e acidobásicos","Reanimação cardiopulmonar","Trauma e prevenção de acidentes"].join(),"os quatro assuntos de emergência");
+    certo(n.assuntosDaArea.slice(0,5).map(a=>a.assunto).sort().join()===["Analgesia e sedação","Choque e sepse","Distúrbios hidroeletrolíticos e acidobásicos","Reanimação cardiopulmonar","Trauma e prevenção de acidentes"].join(),"os cinco assuntos de emergência");
     return {
     abertura:`As provas para Emergência Pediátrica são mais recentes: a primeira daqui é de ${N.anoInicial} e a última, de ${N.anoFinal}. São ${P(N.provas)}, e a maior parte das questões vem de provas que selecionam para várias áreas ao mesmo tempo.`,
     quemOferece:`A Fuvest (${dos(n,"Fuvest")}) e o HCPA (${dos(n,"HCPA")}) selecionam para Emergência com a prova comum de pediatria. UFCSPA (${dos(n,"UFCSPA")}) e Enare (${dos(n,"Enare")}) têm prova da própria área.`,
-    comoCobram:`Os assuntos de emergência que mais caem são trauma e prevenção de acidentes, choque e sepse, distúrbios hidroeletrolíticos e acidobásicos e reanimação cardiopulmonar. Pneumonia, asma e convulsão também chegam ao pronto-socorro, mas você as encontra em Respiratório e em Neurologia.`,
+    comoCobram:`Os assuntos de emergência que mais caem são trauma e prevenção de acidentes, choque e sepse, distúrbios hidroeletrolíticos e acidobásicos, analgesia e sedação e reanimação cardiopulmonar. Pneumonia, asma e convulsão também chegam ao pronto-socorro, mas você as encontra em Respiratório e em Neurologia.`,
     observacao:`Estude também a pediatria geral: ela ocupa a maior parte dessas provas, porque a seleção costuma ser a mesma de outras especialidades.`}},
 
   endocrinologia:n=>{const N=n.numeros,S=n.separacao;
