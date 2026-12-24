@@ -27,3 +27,5 @@
   .ini-heroi:not(.ini-heroi--painel) .palco .quarto-turma .ator-pepe{bottom:max(20%,104px)}
   .ini-heroi:not(.ini-heroi--painel) .palco .quarto-turma :is(.ator-gigi,.ator-tata){bottom:max(22%,108px)}
 }
+/* Só o botão de ampliar mora aqui, e ele só existe no celular. */
+@media(min-width:601px){.palco .quarto-turma .controle-quarto{display:none}}

@@ -33,7 +33,7 @@ export function iniciar(url:string, chave:string) {
     try{legado=Boolean(localStorage.getItem("ped-auth-"+new URL(url).hostname))}catch{ /* sem histórico persistente */ }
     let primeira=true;
     atual.auth.onAuthStateChange((evento,sessao)=>{
-      if(sessao)refletirMeta(sessao.user.user_metadata);
+      if(sessao)refletirMeta(sessao.user.user_metadata,sessao.user.last_sign_in_at);
       if(evento==="TOKEN_REFRESHED" && encerrar){token=sessao?.access_token;return}
       if(encerrar && token===sessao?.access_token)return;
       encerrar?.();

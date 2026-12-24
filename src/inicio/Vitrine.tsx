@@ -29,7 +29,7 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
           <p>{p.texto}</p>
         </li>)}
       </ol>
-      <p className="ini-metodo__nota">O Ped Questões está em fase de teste. <a href="#/planos">Conheça os planos em estudo</a>.</p>
+      <p className="ini-metodo__nota">O Ped Questões está em fase de teste. <a href="#/planos">Conheça os planos</a>.</p>
     </section>
 
     <section className="ini-nivel" aria-labelledby="ini-dentro-titulo">
@@ -46,7 +46,7 @@ export default function Vitrine({questoes}:{questoes:Questao[]|null}){
     </section>
 
     <section className="ini-nivel ini-convite" aria-labelledby="ini-convite-titulo">
-      <Personagem quem={guia} movimento="aceno" tamanho={120} quieto/>
+      <Personagem quem={guia} movimento="aceno" tamanho={120}/>
       <div>
         <h2 id="ini-convite-titulo">Comece pela primeira questão.</h2>
         <p>Escolha uma prova ou um tema e responda. A revisão e o cronograma se organizam a partir das suas respostas.</p>
