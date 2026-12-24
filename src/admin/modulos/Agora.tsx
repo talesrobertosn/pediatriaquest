@@ -10,16 +10,18 @@ import {enderecoDe,linkDaPessoa,type Parte} from "../rotas";
 import {pendente} from "../triagem";
 import {faixaDaNota} from "../../treino/notasComentario";
 import {estudantes} from "../dados/calculos";
-import {usarFonte} from "../dados/usarFonte";
+import {usarFonte,usarPresentes,type Presente} from "../dados/usarFonte";
 import {curto,diaDe,haQuanto} from "../dados/tempo";
 import {Colunas} from "../ui/graficos";
 import {Cabeca,ComFonte,Escolha,Mostrar,Numeros,Quadro,Quem,Tabela} from "../ui/kit";
 
 export function Agora({parte,dados}:{parte:Parte;dados:Indicadores}){
+  const presentes=usarPresentes();
   const pessoas=usarFonte("pessoas"),{escuro}=useTurma();
   const fracao=(n:number)=>dados.cadastros?(n/dados.cadastros).toLocaleString("pt-BR",{style:"percent",maximumFractionDigits:1})+" das contas":undefined;
   return <>
     <Cabeca parte={parte} arte={gigi} cena={escuro?noite:dia}/>
+    <Online lista={presentes}/>
     <Mostrar vista={pessoas}>{lista=><Hoje lista={estudantes(lista)}/>}</Mostrar>
     <div className="pn-duas larga">
       <Quadro titulo="Quem passou por aqui" descricao="Estudantes, sem a equipe. Abra uma pessoa para ver a ficha." justo><Mostrar vista={pessoas}>{lista=><Passaram lista={estudantes(lista)}/>}</Mostrar></Quadro>
@@ -36,6 +38,15 @@ export function Agora({parte,dados}:{parte:Parte;dados:Indicadores}){
     </div>
     <ComFonte fonte="dias">{dias=><Movimento dias={dias}/>}</ComFonte>
   </>;
+}
+export function Online({lista}:{lista:Presente[]|null|undefined}){
+  return <Quadro titulo={lista?"Online agora · "+numero(lista.length):"Online agora"}
+    descricao="Estudantes e equipe com o site aberto nos últimos 3 minutos.">
+    {lista===undefined?<span>Conferindo presença…</span>:!lista?<span>Sem conexão com a lista de presença.</span>:
+    <ul className="pn-online">{lista.map(p=><li key={p.id}><a href={linkDaPessoa(p.id)}>
+      <Quem nome={p.nome} equipe={p.equipe}/>{p.eu&&<strong>Você</strong>}
+    </a></li>)}</ul>}
+  </Quadro>;
 }
 function Hoje({lista}:{lista:Pessoa[]}){
   const hoje=diaDe(Date.now());
