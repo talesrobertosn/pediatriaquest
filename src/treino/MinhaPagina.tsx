@@ -7,6 +7,7 @@ import {useRota} from "../rota";
 import {chaveDoDia,diaDaSemana,somarDias} from "../util/dia";
 import {Backup} from "./Backup";
 import MinhaConta from "./MinhaConta";
+import {usarAdministrador} from "../admin/questoes/administrador";
 import {PreferenciasEmail} from "./PreferenciasEmail";
 import {usarMeta,usarSituacao} from "./situacaoConta";
 import {escolherNome} from "./nome";
@@ -259,13 +260,16 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
   const acao=rodada?<a className="botao principal" href={destino}>Retomar {rodada.modo} <ArrowRight size={18}/></a>:
     lote.length?<button className="botao principal" type="button" onClick={()=>iniciar(lote,"treino")}>Começar treino de hoje <ArrowRight size={18}/></button>:
     <a className="botao principal" href={dataProva?"#/treinar":"#/minha-pagina/perfil"}>{dataProva?"Montar um treino":"Definir a data da prova"} <ArrowRight size={18}/></a>;
+  // Como no Orto: só aparece para quem o servidor confirma. O painel e os dados dele têm a própria trava no servidor.
+  const admin=usarAdministrador();
   const titulo=SECOES.find(s=>s[0]===secao)?.[2];
 
   return <article className="cad">
     {!secao?<header className="cad-topo">
       <div><p className="cad-selo">Minha página</p><h1>Caderneta de estudos</h1>
         <p>{[perfil.nome,objetivo].filter(Boolean).join(" · ")}</p></div>
-      <div className="cad-acoes">{acao}</div>
+      <div className="cad-acoes">{acao}
+        {admin&&<a className="botao" href="#/admin"><ChartNoAxesColumn size={18} aria-hidden="true"/> Painel do admin</a>}</div>
     </header>:<header className="cad-cabeca">
       <Pose pose="retrato" tamanho={52}/>
       <div><span>Minha página</span><h1>{titulo}</h1></div>
