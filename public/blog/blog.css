@@ -79,5 +79,5 @@ th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(
 .questao img{max-width:100%;height:auto;background:#fff}
 .alternativas li{margin:.3rem 0;padding-left:.3rem}
 .aviso{background:var(--detalhe);border-radius:.8rem;padding:.9rem 1.1rem}
-.busca footer nav{justify-content:flex-start;gap:.5rem 1.2rem}
+.busca footer nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.5rem 1.2rem}
 @media(max-width:760px){.colunas{columns:1}.busca header nav{gap:.35rem 1rem}}

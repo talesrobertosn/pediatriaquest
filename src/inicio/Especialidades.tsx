@@ -19,7 +19,6 @@ export function Especialidades(){
   const ir=(passo:number)=>mudar(areas[(indice+passo+areas.length)%areas.length]);
   const arte=ilustracoes[`../arte/r4/${area}.webp`]??gigi;
   const lista=r4.filter(p=>programasDe(p.id).includes(area));
-  const total=lista.reduce((s,p)=>s+p.total,0);
   const anos=lista.map(p=>p.ano);
   const comuns=lista.filter(p=>programasDe(p.id).length>1).length;
   const bancas=[...new Set(lista.map(p=>p.nome.split(" · ")[0]))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
@@ -50,7 +49,7 @@ export function Especialidades(){
         <div aria-live="polite" aria-atomic="true">
           <h3>{programas[area]}</h3>
           {!!lista.length&&<>
-            <strong>{total.toLocaleString("pt-BR")} {total===1?"questão":"questões"} de {lista.length} {lista.length===1?"prova":"provas"} · {Math.min(...anos)}{Math.min(...anos)!==Math.max(...anos)&&" a "+Math.max(...anos)}</strong>
+            <strong>{lista.length} {lista.length===1?"prova":"provas"} · {Math.min(...anos)}{Math.min(...anos)!==Math.max(...anos)&&" a "+Math.max(...anos)}</strong>
             <p>{bancas.join(" · ")}</p>
             {!!comuns&&<small>Inclui {comuns} {comuns===1?"prova compartilhada":"provas compartilhadas"} com outras áreas.</small>}
           </>}

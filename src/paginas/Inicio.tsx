@@ -1,6 +1,8 @@
 import {Especialidades} from "../inicio/Especialidades";
 import {FaixaNovidades} from "../inicio/FaixaNovidades";
-import {Hub} from "../inicio/Hub";
+import {FaixaAtalhos} from "../inicio/FaixaAtalhos";
+import {Acervo} from "../inicio/Acervo";
+import {Quadros} from "../inicio/Quadros";
 import {maisDeQuestoes} from "../totalQuestoes";
 import {ProvasPorObjetivo} from "../inicio/ProvasPorObjetivo";
 import {Chamada} from "../treino/nacional/Chamada";
@@ -18,9 +20,9 @@ import "../inicio/inicio.css";
 
 /*
  * Página inicial, no molde da inicial do Orto Questões: duas páginas numa só.
- * - Visitante sem sessão: vitrine. A proposta, uma questão do TEP para responder ali mesmo,
- *   o que há no acervo, o que o site faz, por dentro do site, o plano até a prova e o convite final.
- * - Quem entrou na conta: o painel do dia. Uma próxima ação no topo, a sequência, os atalhos, o progresso e o resto.
+ * - Visitante sem sessão: vitrine. A proposta, o tamanho do acervo, qual prova fazer, uma questão para responder ali mesmo,
+ *   o R4 por especialidade, as ferramentas, as novidades, o método, os resumos, o plano e o convite final.
+ * - Quem entrou na conta: primeiro o estudo dele (próxima ação, atalhos, sequência e progresso), depois o acervo e as ferramentas.
  * O quarto da turma fica no topo nos dois casos. As seções abaixo da dobra chegam em pedaços separados.
  */
 const Vitrine=lazy(()=>import("../inicio/Vitrine"));
@@ -54,18 +56,16 @@ export function Inicio(){
           <p className="lide"><strong>{maisDeQuestoes[0].toUpperCase()+maisDeQuestoes.slice(1)}</strong> do TEP, das residências R4 e R1, do Revalida, de concursos para pediatra e de simulados, com revisão no dia certo e um cronograma até a prova.</p>
           <div className="acoes">
             <a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={19} aria-hidden="true"/></a>
-            <a className="botao" href="#/temas">Temas que mais caem</a>
+            <a className="botao botao--contorno" href="#/temas">Temas que mais caem</a>
             <a className="link-casa" href="#/conta">Entrar na minha conta</a>
           </div>
         </div>
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto vitrine/></Sossego></div>
         {!pausa && !amostra.emJogo && <p className="legenda">Toque na Gigi, no Pepê ou no Tatá para ver um gesto.</p>}
       </section>
-    <Especialidades/>
-    <ProvasPorObjetivo/>
-    <Hub/>
-    <FaixaNovidades/>
-    <Chamada/>
+      <Chamada/>
+      <Acervo/>
+      <ProvasPorObjetivo/>
 
       <section className="ini-nivel ini-experimente" aria-labelledby="ini-experimente-titulo">
         <Amostra aoMudar={aoMudar}/>
@@ -81,6 +81,10 @@ export function Inicio(){
           </ul>
         </div>
       </section>
+
+      <Especialidades/>
+      <Quadros/>
+      <FaixaNovidades/>
 
       <span ref={alvo} aria-hidden="true" style={{display:"block"}}/>
       {perto&&<Suspense fallback={reserva}><Vitrine questoes={questoes}/></Suspense>}
@@ -152,11 +156,12 @@ export function Inicio(){
       <div className="palco"><Quarto/></div>
       {legenda}
     </section>
-    <Hub resumo={resumo}/>
-    <Especialidades/>
-    <ProvasPorObjetivo/>
-    <FaixaNovidades/>
+    <FaixaAtalhos resumo={resumo}/>
     <Chamada/>
     <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>
+    <ProvasPorObjetivo/>
+    <Especialidades/>
+    <Quadros/>
+    <FaixaNovidades/>
   </div>;
 }
