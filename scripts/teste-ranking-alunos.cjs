@@ -77,7 +77,7 @@ await estudo(6,[...provas(30),...dia(1,1),...dia(6,2),...dia(11,3),...dia(16,4,4
 await como(6);r=await ver();a.equal(r.voce.dias,3);a.equal(r.voce.linha.dias,0)
 const vitrine=(e,d)=>q('ranking_vitrine($1,$2)',[e,d])
 a.equal(await vitrine([4,2,1],true),true);r=await ver();a.deepEqual([r.voce.emblemas,r.voce.mostra_dias,r.voce.linha.emblemas,r.voce.linha.dias],[[4,2,1],true,[4,2,1],3])
-for(const ruim of [[1,2,3,4],[1,1],[0],[25],[null]])await a.rejects(vitrine(ruim,true),e=>e.code==='23514',JSON.stringify(ruim))
+for(const ruim of [[1,2,3,4],[1,1],[0],[49],[null]])await a.rejects(vitrine(ruim,true),e=>e.code==='23514',JSON.stringify(ruim))
 await refazer();await como(7);r=await ver();a.deepEqual([r.lista[1].dias,r.lista[1].emblemas],[3,[4,2,1]])
 await estudo(6,[...provas(30),...dia(1,3),...dia(6,4)]);await refazer();await como(6);r=await ver();a.equal(r.voce.dias,0);a.equal(r.voce.linha.dias,0)
 await vitrine([],false);r=await ver();a.deepEqual([r.voce.emblemas,r.voce.mostra_dias],[[],false])

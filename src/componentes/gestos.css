@@ -1,0 +1,63 @@
+/* Pés apoiados no chão. As poses articuladas e vinhetas têm relógios próprios. */
+@media screen and (prefers-reduced-motion:no-preference){
+  :root[data-pausa=false]:not(:has(.ped-sessao,.sn-tempo,.quarto-turma[data-pausa=true],.iv-jogo)) img[data-retrato],
+  :root[data-pausa=false] .cota-topo>img[data-retrato]{
+    transform-origin:50% 94%;
+    animation:var(--turma-gesto,none) var(--turma-tempo,8s) ease-in-out;
+    animation-play-state:var(--turma-estado,paused);
+  }
+}
+
+@keyframes turma-escuta{
+  0%,11%,56%,100%{rotate:0deg}
+  21%,28%{rotate:2deg}
+  38%{rotate:1.3deg}
+  49%{rotate:-.4deg}
+}
+@keyframes turma-respiro{
+  0%,42%,95%,100%{translate:0 0}
+  18%{translate:0 -.8%}
+  66%{translate:0 -1.1%}
+}
+@keyframes turma-leitura{
+  0%,38%,92%,100%{rotate:0deg}
+  15%{rotate:.85deg}
+  46%{rotate:-.55deg}
+  61%{rotate:1.85deg}
+  70%{rotate:1.55deg}
+  83%{rotate:-.35deg}
+}
+@keyframes turma-risada{
+  0%,7%,17%,27%,68%,100%{translate:0 0;rotate:0deg}
+  4%{rotate:-1deg}
+  12%{translate:0 -2.3%;rotate:1.3deg}
+  22%{translate:0 -1.25%;rotate:.65deg}
+  52%{rotate:-.7deg}
+}
+@keyframes turma-descanso{
+  0%,100%{rotate:0deg}
+  26%{rotate:-1.3deg}
+  49%{rotate:.42deg}
+  68%{rotate:-.8deg}
+}
+@keyframes turma-aceno{
+  0%,32%,100%{rotate:0deg}
+  4%{rotate:-1.4deg}
+  11%{rotate:2.8deg}
+  17%{rotate:-1.9deg}
+  23%{rotate:1.3deg}
+  74%{rotate:.65deg}
+}
+@keyframes turma-festa{
+  0%,14%,25%,100%{translate:0 0;rotate:0deg}
+  4%{rotate:-1.7deg}
+  9%{translate:0 -4%;rotate:2deg}
+  19%{translate:0 -1.8%;rotate:-.8deg}
+  64%{rotate:1.1deg}
+}
+@keyframes turma-espiar{
+  0%,47%,100%{rotate:0deg}
+  8%{rotate:1.2deg}
+  21%,27%{rotate:-3deg}
+  40%{rotate:.7deg}
+}

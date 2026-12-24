@@ -1,3 +1,4 @@
+import {Retrato} from "../../componentes/Retrato";
 import {useMemo} from "react";
 import {ArrowRight} from "lucide-react";
 import gigiDia from "../../arte/turma/temas-gigi-dia.webp";
@@ -29,7 +30,7 @@ export function TemasVisitante({itens,comecar}:{itens:Estado[];comecar:(lista:Es
         <p className="tq-heroi__lead">Contamos uma por uma as questões objetivas de <b>{edicoesTexto(edicoes.length)}</b> do TEP, de {edicoes[0].ano} a {edicoes[edicoes.length-1].ano}.</p>
         <p>Aqui está o começo da lista. É uma ordem de estudo pelo que já caiu; não garante a próxima prova.</p>
       </div>
-      <div className="tq-heroi__lado"><img className="tq-heroi__gigi" src={escuro?gigiNoite:gigiDia} alt="" width={260} height={195} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
+      <div className="tq-heroi__lado"><Retrato cena="curiosidade" className="tq-heroi__gigi" src={escuro?gigiNoite:gigiDia} alt="" width={260} height={195} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
     </section>
     <section className="tq-top" aria-labelledby="tq-top-titulo">
       <header className="tq-cabeca"><div>

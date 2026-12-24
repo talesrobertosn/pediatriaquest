@@ -1,9 +1,11 @@
+import {EsperaTurma} from "./EsperaTurma";
 import {CalendarCheck,ChartNoAxesColumn,Lock,MessageSquareText} from "lucide-react";
 import type {ReactNode} from "react";
 import {Janela} from "../treino/sessao/Leitura";
 import {GRATIS,LIMITES} from "../treino/cota";
 import {guardarVoltar,rotaAtual,type Destino} from "../treino/passagem";
 import {usarExigeConta,usarSituacao} from "../treino/situacaoConta";
+import {Retrato} from "./Retrato";
 import gigi from "../arte/turma/leitura-gigi-1.webp";
 import "../treino/sessao.css";
 import "./convite.css";
@@ -56,7 +58,7 @@ export function BotoesConta({destino}:{destino?:Volta}){
 
 /** Enquanto a sessão guardada é conferida, nem a tela do visitante nem a de quem entrou: nada pisca. */
 export function AguardaConta({children}:{children:ReactNode}){
-  return usarSituacao()==="conferindo"?<p role="status">Conferindo sua conta…</p>:<>{children}</>;
+  return usarSituacao()==="conferindo"?<EsperaTurma>Conferindo sua conta…</EsperaTurma>:<>{children}</>;
 }
 
 /**
@@ -68,7 +70,7 @@ export function ExigeConta({caminho,sobre,children}:{caminho:string;sobre:Motivo
   if(!exige) return <AguardaConta>{children}</AguardaConta>;
   const {titulo,texto}=CONVITES[sobre];
   return <section className="convite-conta" aria-labelledby="convite-titulo">
-    <img src={gigi} alt="" width="150" height="150" decoding="async" loading="lazy"/>
+    <Retrato cena="leitura" src={gigi} alt="" width="150" height="150" decoding="async" loading="lazy"/>
     <h1 id="convite-titulo">{titulo}</h1>
     <p>{texto}</p>
     <ul>

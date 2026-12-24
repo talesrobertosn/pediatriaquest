@@ -12,7 +12,7 @@ export type IconeMenu =
   | "sobre" | "creditos" | "hidratacao" | "apgar" | "pecarn" | "taxa" | "crescimento" | "plantao" | "livro"
   | `menu-${number}`;
 
-export type Selo = "Novo" | "Prévia" | "Em teste" | "Em preparo";
+export type Selo = "Novo" | "Prévia" | "Em preparo";
 
 export interface Pagina {
   destino: string;
@@ -43,7 +43,7 @@ export const PRINCIPAIS: Pagina[] = [
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "menu-12", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
-  { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", selo: "Em teste", chaves: "calculo escore conta dose regra plantao calculos" },
+  { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", chaves: "calculo escore conta dose regra plantao calculos" },
   { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "minha conta senha backup excluir painel inicio pessoal meta hoje retomar continuar" },
 ];
 
@@ -74,6 +74,7 @@ export const GRUPOS: Grupo[] = [
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
       { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
       { destino: "/minha-pagina/perfil", rotulo: "Meus dados", texto: "Cadastre seu nome, formação e objetivo em Minha página.", icone: "menu-8", chaves: "perfil cadastro" },
+      { destino: "/minha-pagina/assinatura", rotulo: "Dados da assinatura", texto: "Consulte sua assinatura, renovação e reembolso.", icone: "menu-8", chaves: "reembolso cancelamento pix cartao" },
       { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
     ],
   },
@@ -82,7 +83,7 @@ export const GRUPOS: Grupo[] = [
     itens: [
       { destino: "/", rotulo: "Início", texto: "Volte ao quintal da Turma.", icone: "sobre", chaves: "inicio home pagina inicial quintal casa" },
       { destino: "/sobre", rotulo: "O projeto", texto: "O que é o Ped Questões e em que pé está.", icone: "menu-9", chaves: "sobre historia quem faz turma pepe gigi tata aviso" },
-      { destino: "/planos", rotulo: "Planos", texto: "Compare os três planos.", icone: "cronograma", selo: "Prévia", chaves: "assinatura preco mensal pagamento valores acesso tep" },
+      { destino: "/planos", rotulo: "Planos", texto: "Compare os três planos e veja os valores.", icone: "cronograma", chaves: "assinatura preco mensal pagamento valores acesso tep" },
       { destino: "/termos", rotulo: "Termos de uso", texto: "Conheça as regras de uso do site.", icone: "livro", chaves: "regras" },
       { destino: "/condicoes-assinatura", rotulo: "Condições da Assinatura", texto: "Compra, renovação, cancelamento e devolução.", icone: "menu-8", chaves: "plano reembolso cancelar pagamento" },
       { destino: "/privacidade", rotulo: "Privacidade", texto: "Veja como cuidamos dos seus dados.", icone: "menu-8", chaves: "lgpd dados" },
@@ -104,13 +105,13 @@ export const LINKS: Destino[] = [
   { destino: "/treinar", rotulo: "Treinar" },
   { destino: "/temas", rotulo: "Temas que mais caem", curto: "Temas" },
   { destino: "/resumos", rotulo: "Resumos" },
-  { destino: "/calculadoras", rotulo: "Calculadoras", curto: "Cálculos", secundario: true, selo: "Teste" },
+  { destino: "/calculadoras", rotulo: "Calculadoras", curto: "Cálculos", secundario: true },
   { destino: "/cronograma", rotulo: "Cronograma", secundario: true },
   { destino: "/desempenho", rotulo: "Desempenho" },
 ];
 /**
  * Barra de baixo (celular): Início, os destinos principais e o Menu (o botão entra no fim, no componente). Sete casas é
- * o que cabe em 375 px: as calculadoras, ainda em teste, ficam no Menu.
+ * o que cabe em 375 px: as calculadoras ficam no Menu.
  */
 export const LINKS_CELULAR: Destino[] = [
   { destino: "/", rotulo: "Início" },

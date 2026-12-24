@@ -62,7 +62,7 @@
   .ci :is(td,th){font-size:13px}
 }
 @media print{
-  #raiz:has(.ci)>:not(main,.faixa-teste),.calc-detalhe:has(.ci)>:not(.ci,.calc-titulo),.ci :is(button,details,.ci-barra,.ci-campo,.ci-grafico>.ci-linha),.ci-abas{display:none!important}
+  #raiz:has(.ci)>:not(main),.calc-detalhe:has(.ci)>:not(.ci,.calc-titulo),.ci :is(button,details,.ci-barra,.ci-campo,.ci-grafico>.ci-linha),.ci-abas{display:none!important}
   .ci,.ci .ci-grade{display:block}
   .ci,.ci *{color:#111!important;background:white!important}
   .ci-grafico svg{max-height:360px}

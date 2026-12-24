@@ -1,3 +1,4 @@
+import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import altaDia from "../arte/casa/biblioteca-alta-dia.webp";
 import altaNoite from "../arte/casa/biblioteca-alta-noite.webp";
@@ -143,7 +144,7 @@ function Salao({livros}:{livros:Livro[]}){
 
   return <div className={"bb bb--"+vista}>
     <header className="bb-salao">
-      <div className="bb-palco"><Arte/><span className="bb-palco__veu" aria-hidden="true"/><img className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
+      <div className="bb-palco"><Arte/><span className="bb-palco__veu" aria-hidden="true"/><Retrato cena="leitura" className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
       <div className="bb-entrada">
         <div className="bb-placa">
           <p className="bb-placa__selo">Biblioteca do TEP</p>
@@ -192,7 +193,7 @@ function Salao({livros}:{livros:Livro[]}){
     </div>}
 
     {!filtrados.length&&(!busca.trim()||textos)&&<div className="bb-vazio" role="status">
-      <img src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
+      <Retrato cena="descanso" src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       {soBusca>0?<>
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
         <p>A busca acha, mas a área ou o progresso escolhidos tiram {soBusca===1?"ele":"eles"} da tela.</p>

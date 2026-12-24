@@ -139,14 +139,15 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
           <button type="button" className="botao" disabled={ocupado||autorizada!==conta.id}
             onClick={()=>void sair(true)}>Conferir, sair e remover</button>
         </details>}
-      {!copiaCompletaAtiva() && <p role="status">{sincronizacao}</p>}
+      {!copiaCompletaAtiva() && <>
+        <p role="status">{sincronizacao}</p>
+        <button type="button" className="botao" disabled={ocupado} onClick={()=>window.dispatchEvent(new Event("ped:conferir-conta"))}>Sincronizar agora</button>
+      </>}
       {saldo && <div className="ped-saldo">
         <strong>{saldo.pendentes===0?"Nenhuma resposta aguardando confirmação":
           saldo.pendentes===1?"1 resposta aguardando confirmação":saldo.pendentes+" respostas aguardando confirmação"}</strong>
         <p>{saldo.em ? "Última confirmação da conta neste aparelho em "+new Date(saldo.em).toLocaleString("pt-BR")+"."
           : "Ainda sem confirmação do histórico neste aparelho."}</p>
-        {saldo.pendentes>0 && !copiaCompletaAtiva() && <button type="button" className="botao"
-          onClick={()=>window.dispatchEvent(new Event("ped:conferir-conta"))}>Tentar sincronizar agora</button>}
       </div>}
       <TreinoVisitante key={conta.id+"-visitante"} usuario={conta.id} email={conta.email} {...props}/>
       <Nuvem key={conta.id} cliente={cliente} usuario={conta.id} email={conta.email} {...props}/>
