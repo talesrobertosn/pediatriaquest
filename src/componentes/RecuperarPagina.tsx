@@ -13,8 +13,10 @@ const CHAVE = "ped:recarregou-versao";
  * Do Orto (ErroDePagina.tsx): cada publicação troca o nome dos arquivos, e a aba aberta pede o nome velho.
  * O site se atualiza sozinho uma vez. Sem internet, sem poder anotar a tentativa ou se tentou há menos de um minuto, mostra a página.
  */
-export function podeRecarregar(agora = Date.now(), online = navigator.onLine) {
-  if (!online) return false;
+// Treino, pagamento e formulário podem ter algo por salvar: ali quem recarrega é a pessoa.
+const emUso = /^#\/(sessao|questao|simulado-nacional|planos|conta|minha-pagina|contato|admin|cronograma)\b/;
+export function podeRecarregar(agora = Date.now(), online = navigator.onLine, rota = location.hash) {
+  if (!online || emUso.test(rota)) return false;
   try {
     if (agora - Number(sessionStorage.getItem(CHAVE) ?? 0) < 60_000) return false;
     sessionStorage.setItem(CHAVE, String(agora));

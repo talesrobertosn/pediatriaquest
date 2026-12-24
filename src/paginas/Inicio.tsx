@@ -30,19 +30,19 @@ import "../inicio/inicio.css";
 const Vitrine=lazy(()=>import("../inicio/Vitrine"));
 const Painel=lazy(()=>import("../inicio/Painel"));
 
-/** Convite para assinar. Quem já é assinante não vê: os dados da assinatura ficam na Minha Página. */
+/** Planos na inicial. Visitante e conta gratuita veem o convite; assinante vê a própria assinatura, sem convite de compra. */
 function FaixaPlanos({aluno=false}:{aluno?:boolean}){
   const {guia}=useTurma(),acesso=usarMeuAcesso();
-  if(aluno&&acesso?.assinante) return null;
+  const assinante=aluno&&!!acesso?.assinante,ate=assinante&&acesso?.ate?new Date(acesso.ate):null;
   return <aside className="ini-planos" aria-label="Planos">
     <span className="ini-planos__pet" aria-hidden="true"><Animado compacto personagem={guia} acao="aceno" tamanho="100%"/></span>
     <div className="ini-planos__texto">
-      <strong>{aluno?"Quer estudar sem limite?":"Estude sem limite com a gente"}</strong>
-      <span>Questões comentadas, resumos e flashcards à vontade. Escolha o plano que cabe no seu tempo até a prova.</span>
+      <strong>{assinante?"Seu acesso completo está ativo":aluno?"Quer estudar sem limite?":"Estude sem limite com a gente"}</strong>
+      <span>{assinante?(ate?"Vale até "+ate.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric",timeZone:"America/Sao_Paulo"})+". ":"")+"Bom estudo.":"Questões comentadas, resumos e flashcards à vontade. Escolha o plano que cabe no seu tempo até a prova."}</span>
     </div>
     <div className="ini-planos__acoes">
-      <a className="botao principal" href="#/planos">Ver os planos <ArrowRight size={18} aria-hidden="true"/></a>
-      {aluno&&<a className="link-casa" href="#/minha-pagina/assinatura">Já assinei</a>}
+      {assinante?<><a className="botao" href="#/minha-pagina/assinatura">Dados da assinatura</a><a className="link-casa" href="#/planos">Comparar planos</a></>:
+        <><a className="botao principal" href="#/planos">Ver os planos <ArrowRight size={18} aria-hidden="true"/></a>{aluno&&<a className="link-casa" href="#/minha-pagina/assinatura">Já assinei</a>}</>}
     </div>
   </aside>;
 }

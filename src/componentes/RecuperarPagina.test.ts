@@ -20,12 +20,13 @@ afterEach(() => { vi.unstubAllGlobals(); });
 it("atualiza sozinha uma vez, sem laço e sem internet não tenta", () => {
   const guardado = new Map<string, string>();
   vi.stubGlobal("sessionStorage", { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => { guardado.set(k, v); } });
-  expect(podeRecarregar(1e12, false)).toBe(false);
-  expect(podeRecarregar(1e12, true)).toBe(true);
-  expect(podeRecarregar(1e12 + 5_000, true)).toBe(false);
-  expect(podeRecarregar(1e12 + 61_000, true)).toBe(true);
+  expect(podeRecarregar(1e12, false, "#/temas")).toBe(false);
+  expect(podeRecarregar(1e12, true, "#/temas")).toBe(true);
+  expect(podeRecarregar(1e12 + 5_000, true, "#/temas")).toBe(false);
+  expect(podeRecarregar(1e12 + 61_000, true, "#/temas")).toBe(true);
+  for (const rota of ["#/sessao/x", "#/questao/tep-2023:1", "#/planos", "#/conta?modo=criar"]) expect(podeRecarregar(3e12, true, rota)).toBe(false);
   vi.stubGlobal("sessionStorage", { getItem() { throw Error(); } });
-  expect(podeRecarregar(2e12, true)).toBe(false);
+  expect(podeRecarregar(2e12, true, "#/temas")).toBe(false);
 });
 it("preserva o conteúdo fora do menu e mostra a alternativa local quando o módulo falha",()=>{
   const limite=new RecuperarPagina({children:"menu",alternativa:"continuar aqui"});
