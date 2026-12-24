@@ -19,7 +19,8 @@ function cpfValido(cpf:string){
  }
  return true
 }
-function servicos({env,http}:Config){
+/** A ligação com o banco e o Mercado Pago. O painel (painel-acoes.ts) usa a mesma. */
+export function servicos({env,http}:Config){
  const base=env("SUPABASE_URL"), chave=env("SUPABASE_SERVICE_ROLE_KEY"),token=env("MERCADO_PAGO_ACCESS_TOKEN")
  const vendedor=env("PED_MP_VENDEDOR"),app=env("PED_MP_APLICACAO")
  const pronto=env("PED_MP_AMBIENTE")==="producao"&&!!base&&!!chave&&token.startsWith("APP_USR-")&&/^\d+$/.test(vendedor)&&/^\d+$/.test(app)
@@ -109,13 +110,37 @@ function servicos({env,http}:Config){
   const r=await banco("encerrar",{id:p.id,usuario})
   return !!r&&!r.erro
  }
+ /** Para a renovação do cartão. Só termina quando o Mercado Pago confirma. */
+ async function desligar(p:Pick<Pedido,"id"|"externo">){
+  let sub=await consultar("preapproval",p.externo!)
+  if(sub.external_reference!=="ped:"+p.id)throw Error("vinculo")
+  if(sub.status!=="cancelled"){
+   await mp("preapproval/"+p.externo,{status:"cancelled"},undefined,"PUT")
+   sub=await consultar("preapproval",p.externo!)
+   if(sub.status!=="cancelled")throw Error("cancelamento")
+  }
+  if(!await sincronizar("subscription_preapproval",p.externo!))throw Error("estado")
+ }
+ /** Devolve o pagamento inteiro. A chave é a do pagamento: pedir de novo nunca devolve duas vezes. False: ainda sem confirmação. */
+ async function devolver(p:Pick<Pedido,"meio"|"externo"|"centavos">,id:string){
+  let pg=await consultar("v1/payments",id)
+  if(pg.transaction_amount!==p.centavos/100||pg.currency_id!=="BRL")throw Error("valor")
+  if(pg.status==="approved"){
+   await mp("v1/payments/"+id+"/refunds",{},"desistir-"+id)
+   pg=await consultar("v1/payments",id)
+  }
+  if(pg.status!=="refunded")return false
+  // Devolvido sem registro deixaria o acesso ligado: sem confirmação, responde falha e a nova tentativa só registra.
+  if(!await sincronizar("payment",id,p.meio==="cartao"?p.externo!:""))throw Error("estado")
+  return true
+ }
  async function titular(auth:string){
   const r=await http(base+"/auth/v1/user",{headers:{apikey:chave,Authorization:auth},redirect:"error",signal:AbortSignal.timeout(4500)})
   if(!r.ok)return null
   const u=await r.json()
   return uuid.test(u?.id)?u as {id:string;email?:string;email_confirmed_at?:string}:null
  }
- return {pronto,banco,registrar,mp,consultar,sincronizar,encerrar,titular,base,chave}
+ return {pronto,banco,registrar,mp,consultar,sincronizar,encerrar,desligar,devolver,titular,base,chave}
 }
 export async function notificar(req:Request,c:Config){
  const s=servicos(c),secret=c.env("MERCADO_PAGO_WEBHOOK_SECRET")
@@ -238,28 +263,8 @@ export async function gerenciar(req:Request,c:Config){
    if(!p.pagamento||!(idade>=0&&idade<=7*DIA))return erro("prazo",409)
   }
   // A renovação para antes da devolução: uma falha no meio nunca deixa a cobrança seguir.
-  if(p.meio==="cartao"){
-   let sub=await s.consultar("preapproval",p.externo)
-   if(sub.external_reference!=="ped:"+p.id)throw Error("vinculo")
-   if(sub.status!=="cancelled"){
-    await s.mp("preapproval/"+p.externo,{status:"cancelled"},undefined,"PUT")
-    sub=await s.consultar("preapproval",p.externo)
-    if(sub.status!=="cancelled")throw Error("cancelamento")
-   }
-   if(!await s.sincronizar("subscription_preapproval",p.externo))throw Error("estado")
-  }
-  if(acao==="desistir"){
-   const id=p.pagamento!
-   let pg=await s.consultar("v1/payments",id)
-   if(pg.transaction_amount!==p.centavos/100||pg.currency_id!=="BRL")throw Error("valor")
-   if(pg.status==="approved"){
-    await s.mp("v1/payments/"+id+"/refunds",{},"desistir-"+id)
-    pg=await s.consultar("v1/payments",id)
-   }
-   if(pg.status!=="refunded")return erro("devolucao_pendente",502)
-   // Devolvido sem registro deixaria o acesso ligado: sem confirmação, responde falha e a nova tentativa só registra.
-   if(!await s.sincronizar("payment",id,p.meio==="cartao"?p.externo:""))throw Error("estado")
-  }
+  if(p.meio==="cartao")await s.desligar(p)
+  if(acao==="desistir"&&!await s.devolver(p,p.pagamento!))return erro("devolucao_pendente",502)
   return resp({ok:true,devolvido:acao==="desistir"})
  }catch{return erro("falha_ao_gerenciar",502)}
 }
