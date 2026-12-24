@@ -1,4 +1,4 @@
-import marca from "../arte/marca.webp";
+import marca from "../arte/marca-504.webp";
 import { CalendarDays } from "lucide-react";
 import { RODAPE, href } from "./portal/rotas";
 

@@ -39,7 +39,7 @@ export function TemasVisitante({itens,comecar}:{itens:Estado[];comecar:(lista:Es
       <ol className="tq-top__lista">{assuntos.map((a,i)=><li key={a.chave} className="tq-top__item" style={corDe(a.area)}>
         <span className="tq-top__posicao">{i+1}</span>
         <span className="tq-top__nome"><strong>{a.nome}<SeloTendencia t={a.tendencia}/></strong>
-          <span className="tq-meta"><span className="tq-ponto" aria-hidden="true"/>{a.area} · {a.pct.toLocaleString("pt-BR")}% das questões</span>
+          <span className="tq-meta"><span className="tq-ponto" aria-hidden="true"/>{a.area}</span>
           <Detalhes leitura={leituras.get(a.chave)}/></span>
         <span className="tq-acoes"><button type="button" className="tq-acao" onClick={()=>comecar(paraTreinar(a.itens,false))} aria-label={"Ver questões deste tema: "+a.nome}>
           <span>Ver questões</span><ArrowRight size={14} aria-hidden="true"/></button></span>

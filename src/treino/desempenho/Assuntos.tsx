@@ -7,7 +7,7 @@ import { intervalo, MINIMO_LEITURA, SEM_TEMA, type LinhaAssunto } from "./calcul
 
 /*
  * Áreas e assuntos (portado do Orto): a mesma informação de dois jeitos. Tabela: área e, ao abrir, os assuntos dela,
- * com acerto de primeira (com a margem e "poucos dados" abaixo de 10 respostas), quanto do acervo já viu, tendência
+ * com acerto de primeira (com a margem e "poucos dados" abaixo de 10 respostas), quantas questões já respondeu, tendência
  * dos últimos 30 dias, erros a refazer e os atalhos para treinar e ler um resumo. Mapa: quanto a área aparece nas
  * objetivas do TEP do acervo contra o seu acerto, com o canto "cai muito e você erra" marcado.
  */
@@ -15,10 +15,6 @@ import { intervalo, MINIMO_LEITURA, SEM_TEMA, type LinhaAssunto } from "./calcul
 type Ordem = "prioridade" | "piora" | "acerto" | "respondidas" | "incidencia";
 const ORDENS: Array<[Ordem, string]> = [["prioridade", "Prioridade para o TEP"], ["piora", "Piora recente"], ["acerto", "Menor acerto"], ["respondidas", "Mais respondidas"], ["incidencia", "Mais aparece no TEP"]];
 export type Resumo = { id: string; titulo: string };
-
-function cobertura(l: LinhaAssunto) {
-  return <>{l.respondidas} <small>· {Math.round(100 * l.respondidas / Math.max(1, l.noAcervo))}%</small></>;
-}
 
 function ordenar(lista: LinhaAssunto[], ordem: Ordem) {
   const acerto = (l: LinhaAssunto) => (l.n ? l.certas / l.n : 2);
@@ -89,7 +85,7 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
         </label>
         <div className="as-tabela" role="table" aria-label="Desempenho por área e assunto">
           <div className="as-linha as-linha--cabeca" role="row">
-            <span role="columnheader">Área</span><span role="columnheader">Acerto</span><span role="columnheader">Visto do acervo</span>
+            <span role="columnheader">Área</span><span role="columnheader">Acerto</span><span role="columnheader">Respondidas</span>
             <span role="columnheader" title="Últimos 30 dias contra antes">30 dias</span><span role="columnheader">Erros a refazer</span>
             <span role="columnheader"><span className="so-leitor">Ações</span></span>
           </div>
@@ -107,7 +103,7 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
                   {medias.has(l.tema)&&<Acerto media={medias.get(l.tema)??null} pessoal={l.n>=MINIMO?Math.round(100*l.certas/l.n):null}/>}
                 </span>
                 <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={l.certas} n={l.n} /></span>
-                <span role="cell" data-rotulo="Visto do acervo" className="ds-num">{cobertura(l)}</span>
+                <span role="cell" data-rotulo="Respondidas" className="ds-num">{l.respondidas}</span>
                 <span role="cell" data-rotulo="30 dias"><Tendencia v={l.tendencia} /></span>
                 <span role="cell" data-rotulo="Erros a refazer" className="ds-num">{l.pendentes.length ? <button type="button" className="as-erros" onClick={() => refazer(l.pendentes)} aria-label={`Refazer ${Math.min(20, l.pendentes.length)} de ${l.pendentes.length} erros de ${l.nome}`}>{l.pendentes.length}</button> : "0"}</span>
                 <span role="cell" className="as-acoes">
@@ -118,7 +114,7 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
               {estaAberto && sub.map((a) => <div key={a.chave} className="as-linha as-linha--assunto" role="row">
                 <span role="cell" className="as-nome"><span>{a.nome}</span>{a.incidencia > 0 && <small className="as-inc">Caiu no TEP</small>}</span>
                 <span role="cell" data-rotulo="Acerto"><BarraAcerto certas={a.certas} n={a.n} /></span>
-                <span role="cell" data-rotulo="Visto do acervo" className="ds-num">{cobertura(a)}</span>
+                <span role="cell" data-rotulo="Respondidas" className="ds-num">{a.respondidas}</span>
                 <span role="cell" data-rotulo="30 dias"><Tendencia v={a.tendencia} /></span>
                 <span role="cell" data-rotulo="Erros a refazer" className="ds-num">{a.pendentes.length}</span>
                 <span role="cell" className="as-acoes">
@@ -139,9 +135,10 @@ function MapaPrioridades({ temas, assuntos, treinar }: { temas: LinhaAssunto[]; 
   const [nivel, definirNivel] = useState<"temas" | "assuntos">("temas");
   const [foco, definirFoco] = useState<LinhaAssunto | null>(null);
   const [ref, L] = usarLargura<HTMLDivElement>(640);
-  const classificadas = temas.reduce((s, l) => s + l.incidencia, 0);
-  const peso = (l: LinhaAssunto) => (l.incidencia / Math.max(1, classificadas)).toLocaleString("pt-BR", { style: "percent", maximumFractionDigits: 1 });
   const pontos = (nivel === "temas" ? temas : assuntos).filter((l) => l.n >= 3 && l.incidencia > 0);
+  // Só a ordem: o peso em números diria quantas questões cada área tem.
+  const ordemTep = [...(nivel === "temas" ? temas : assuntos)].filter((l) => l.incidencia > 0).sort((a, b) => b.incidencia - a.incidencia);
+  const peso = (l: LinhaAssunto) => `${ordemTep.indexOf(l) + 1}º`;
   const A = L < 520 ? 280 : 320, m = { e: 44, d: 16, t: 14, b: 40 };
   const maxX = Math.max(1, ...pontos.map((p) => p.incidencia));
   const x = (v: number) => m.e + (Math.sqrt(v) / Math.sqrt(maxX)) * (L - m.e - m.d);
@@ -185,7 +182,7 @@ function MapaPrioridades({ temas, assuntos, treinar }: { temas: LinhaAssunto[]; 
           {[...pontos].sort((a, b) => b.n - a.n).map((p) => {
             const ac = p.certas / p.n;
             return <g key={p.chave} tabIndex={0} role="button" className={"mp__marca" + (foco?.chave === p.chave ? " mp__marca--foco" : "")}
-              aria-label={`${p.nome}: ${Math.round(ac * 100)}% de acerto em ${p.n} respostas, ${peso(p)} das objetivas classificadas do TEP. Treinar.`}
+              aria-label={`${p.nome}: ${Math.round(ac * 100)}% de acerto em ${p.n} respostas, ${peso(p)} que mais aparece no TEP. Treinar.`}
               onMouseEnter={() => definirFoco(p)} onFocus={() => definirFoco(p)}
               onClick={() => treinar(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); treinar(p); } }}>
               <circle cx={x(p.incidencia)} cy={y(ac)} r={Math.max(14, r(p.n))} fill="transparent" />
@@ -195,11 +192,11 @@ function MapaPrioridades({ temas, assuntos, treinar }: { temas: LinhaAssunto[]; 
           {rotulos.filter((t) => t.chave !== foco?.chave).map((t) => <text key={`t${t.chave}`} x={t.x} y={t.y} textAnchor="middle" className="mp__nome">{t.texto}</text>)}
           {foco && <text x={Math.min(L - m.d - 60, Math.max(m.e + 60, x(foco.incidencia)))} y={Math.max(12, y(foco.certas / foco.n) - r(foco.n) - 6)} textAnchor="middle" className="mp__rotulo">{foco.nome}</text>}
         </svg>
-        <p className="ds-grafico__leitura" aria-live="polite">{foco ? `${foco.nome}: ${Math.round((foco.certas / foco.n) * 100)}% de acerto em ${foco.n} respostas · ${peso(foco)} das objetivas classificadas do TEP. Clique para treinar.` : "Passe o mouse ou o foco num círculo para ver os números."}</p>
+        <p className="ds-grafico__leitura" aria-live="polite">{foco ? `${foco.nome}: ${Math.round((foco.certas / foco.n) * 100)}% de acerto em ${foco.n} respostas · ${peso(foco)} que mais aparece no TEP. Clique para treinar.` : "Passe o mouse ou o foco num círculo para ver os números."}</p>
         <details className="ds-tabela">
           <summary>Ver em tabela</summary>
           <div className="ds-rolagem"><table>
-            <thead><tr><th scope="col">{nivel === "temas" ? "Área" : "Assunto"}</th><th scope="col">Peso nas objetivas classificadas do TEP</th><th scope="col">Acerto de primeira</th><th scope="col">Respostas</th></tr></thead>
+            <thead><tr><th scope="col">{nivel === "temas" ? "Área" : "Assunto"}</th><th scope="col">Lugar no TEP</th><th scope="col">Acerto de primeira</th><th scope="col">Respostas</th></tr></thead>
             <tbody>{tabela.map((p) => <tr key={p.chave}><th scope="row">{p.nome}</th><td>{peso(p)}</td><td>{Math.round((p.certas / p.n) * 100)}%</td><td>{p.n}</td></tr>)}</tbody>
           </table></div>
         </details>
