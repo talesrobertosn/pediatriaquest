@@ -140,10 +140,14 @@ export function Animado({personagem,acao:pedido="parado",tamanho=160,quieto=fals
 }
 
 const fundos = import.meta.glob("../arte/cenarios/*.webp", { eager:true, import:"default" }) as Record<string,string>;
+const minis = import.meta.glob("../arte/cenarios/mini/*.webp", { eager:true, import:"default" }) as Record<string,string>;
 const proporcoes = { quarto:16/9, celular:9/16, quintal:3, patio:3 };
 type Lugar = keyof typeof proporcoes;
 type Cena = `${Lugar}-${"dia"|"noite"}`;
 const fundo = (nome:Cena) => fundos["../arte/cenarios/"+nome+".webp"];
+
+/** A pintura e, por baixo, a miniatura que já vem no código, para a cena não abrir vazia. */
+const camadasDoFundo = (nome:Cena) => [fundo(nome),minis["../arte/cenarios/mini/"+nome+".webp"]].filter(Boolean).map(u=>`url("${u}")`).join(", ");
 
 function montarAmbiente(nome:Cena) {
   const mapa:Folha = mapas[nome];
@@ -259,7 +263,7 @@ export function Ambiente({quintal=false}:{quintal?:boolean}) {
 
   function plano(cena:ReturnType<typeof montarAmbiente>,sobrepor=false) {
     return <span className="plano-turma" key={cena.nome} ref={sobrepor?frente:undefined}
-      style={{backgroundImage:`url(${fundo(cena.nome)})`,backgroundSize:"100% 100%",opacity:sobrepor?0:1}}>
+      style={{backgroundImage:camadasDoFundo(cena.nome),backgroundSize:"100% 100%",opacity:sobrepor?0:1}}>
       {visivel && !pausa && <span className="plano-turma" style={{bottom:"auto",aspectRatio:1}}>{cena.partes}</span>}
     </span>;
   }

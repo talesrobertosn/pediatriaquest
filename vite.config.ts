@@ -1,3 +1,4 @@
+import {duracao,larguras,marco,tamanhos} from "./src/componentes/cenarioInicio";
 import {equivalencias} from "./src/treino/equivalencias.ts";
 import type {Questao} from "./src/treino/tipos.ts";
 import {leituras} from "./scripts/leituras.ts";
@@ -80,6 +81,7 @@ function acervo():Plugin {
         banco=montar();
         indice=indicadores(banco);
         versaoIndice=createHash("sha256").update(indice).digest("hex").slice(0,20);
+        versaoDoIndice=versaoIndice;
         versao=createHash("sha256").update(banco).digest("hex").slice(0,20);
       }
       return {define:{__VERSAO_ACERVO__:JSON.stringify(versao),__VERSAO_INDICADORES__:JSON.stringify(versaoIndice)}};
@@ -118,6 +120,7 @@ const PAGINAS:Record<string,string[]>={
   conquistas:["paginas/Treinar.tsx","treino/Conquistas.tsx"],
   ...Object.fromEntries(["desempenho","temas","favoritas","erros","revisao"].map(r=>[r,["paginas/Treinar.tsx","treino/Desempenho.tsx"]])),
 };
+let versaoDoIndice="";
 function precargaPorRota(base:string,servidor?:string):Plugin{
   return {
     name:"precarga-ped",apply:"build",
@@ -147,7 +150,20 @@ function precargaPorRota(base:string,servidor?:string):Plugin{
       // Cada arquivo aparece uma vez; as rotas guardam as posições.
       const lista=[...new Set(Object.values(mapa).flat())];
       const rotas=Object.fromEntries(Object.entries(mapa).map(([r,a])=>[r,a.map(n=>lista.indexOf(n))]));
-      const script=`<script>(function(){try{var b=${JSON.stringify(base)},l=${JSON.stringify(lista)},m=${JSON.stringify(rotas)};var h=location.hash?location.hash.replace(/^#\\/?/,""):location.pathname.slice(b.length).replace(/(index\\.html|\\/)$/,"");var s=h.split("?")[0].split("/"),r=s[0]||"";if(s[1]&&(r==="calculadoras"||r==="treinar"&&s[1]!=="provas"&&s[1]!=="historico"))r+="/";(m[r]||[]).forEach(function(i){var e=document.createElement("link"),c=/css$/.test(l[i]);e.rel=c?"preload":"modulepreload";if(c)e.as="style";e.crossOrigin="";e.href=b+l[i];document.head.appendChild(e)})}catch(e){}})()</script>`;
+      // A capa da inicial é a maior imagem da página: só a cena desta hora, deste tema e deste tamanho desce na frente.
+      const arte=(nome:string)=>{
+        const a=Object.values(bundle).find(p=>p.type==="asset"&&p.originalFileNames.some(o=>o.replace(/\\/g,"/").endsWith("arte/cenarios/"+nome+".webp")));
+        if(!a)throw Error("Precarga sem arte: "+nome);
+        return base+a.fileName;
+      };
+      const capas=Object.fromEntries(["dia","noite"].map(luz=>[luz==="dia"?"claro":"escuro",{
+        q:arte("quarto-"+luz),c:arte("celular-"+luz),o:larguras.map(l=>arte("observatorio-"+luz+(l===2172?"":"-"+l))+" "+l+"w").join(", ")
+      }]));
+      const capa=`if(r===""){var t=${JSON.stringify(capas)}[document.documentElement.dataset.tema],v=/[?&]cenario=(quarto|observatorio)/.exec(location.search),o=v?v[1]==="observatorio":Math.floor((Date.now()-${marco})/${duracao})%2===0,p=document.createElement("link");p.rel="preload";p.as="image";p.fetchPriority="high";if(o){p.imageSizes=${JSON.stringify(tamanhos)};p.imageSrcset=t.o}else p.href=matchMedia("(max-width:600px)").matches?t.c:t.q;document.head.appendChild(p)}`;
+      // O índice das questões desce junto com o código das telas de estudo, e não depois dele.
+      const estudo=["treinar","provas","sessao","questao","cronograma","minha-pagina","conquistas","desempenho","temas","favoritas","erros","revisao"];
+      const dados=`if(${JSON.stringify(estudo)}.indexOf(s[0])>=0){var d=document.createElement("link");d.rel="preload";d.as="fetch";d.crossOrigin="anonymous";d.href=b+"provas/indicadores.json?v=${versaoDoIndice}";document.head.appendChild(d)}`;
+      const script=`<script>(function(){try{var b=${JSON.stringify(base)},l=${JSON.stringify(lista)},m=${JSON.stringify(rotas)};var h=location.hash?location.hash.replace(/^#\\/?/,""):location.pathname.slice(b.length).replace(/(index\\.html|\\/)$/,"");var s=h.split("?")[0].split("/"),r=s[0]||"";if(s[1]&&(r==="calculadoras"||r==="treinar"&&s[1]!=="provas"&&s[1]!=="historico"))r+="/";(m[r]||[]).forEach(function(i){var e=document.createElement("link"),c=/css$/.test(l[i]);e.rel=c?"preload":"modulepreload";if(c)e.as="style";e.crossOrigin="";e.href=b+l[i];document.head.appendChild(e)});${capa}${dados}}catch(e){}})()</script>`;
       const fontes=Object.values(bundle).filter(p=>p.type==="asset"&&/(?:inter-latin-400|baloo-2-latin-700)-normal-.*\.woff2$/.test(p.fileName))
         .map(p=>`<link rel="preload" as="font" type="font/woff2" crossorigin href="${base+p.fileName}">`);
       // A conta é consultada logo na abertura: a conexão segura começa junto com o código.

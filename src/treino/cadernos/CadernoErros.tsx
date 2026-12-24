@@ -1,3 +1,4 @@
+import {Esqueleto} from "../../componentes/EsperaTurma";
 import {chaveDeCorrecao,AVISO_PROVAVEL} from "../sessao/motor";
 import {flushSync} from "react-dom";
 import {useEffect,useMemo,useState} from "react";
@@ -151,7 +152,7 @@ function Item({erro,nota}:{erro:Erro;nota?:string}){
       </div>}
       {nota?.trim()&&<blockquote><small>Sua anotação</small>{nota}</blockquote>}
       {aberto&&<div className="cd-porque">
-        {estado==="carregando"&&<p role="status">Abrindo o comentário…</p>}
+        {estado==="carregando"&&<Esqueleto parado altura={160}>Abrindo o comentário…</Esqueleto>}
         {estado==="falhou"&&<p>O comentário não pôde ser carregado. <button type="button" className="cd-vinculo" onClick={tentar}>Tentar de novo</button></p>}
         {nada&&<p>Esta questão ainda não tem comentário.</p>}
         {comentario?.conceito&&<><h4>Conceito-chave</h4><TextoEditorial texto={comentario.conceito}/></>}

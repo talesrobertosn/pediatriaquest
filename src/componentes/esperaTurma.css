@@ -49,3 +49,6 @@
 :root[data-pausa=true] .et-barra i{transform:scaleX(.45)}
 @media(prefers-reduced-motion:reduce){.et-barra i{transform:scaleX(.45)}}
 @media(max-width:600px){.et-espera{padding-bottom:24vh}.et-esqueleto .et-figura{height:150px}}
+
+/* As esperas da inicial moram na página dela; aqui só a altura, para o rodapé não subir e descer. */
+.ini-reserva{min-height:max(70vh,calc(100svh - 80px))}

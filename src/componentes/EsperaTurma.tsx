@@ -39,9 +39,9 @@ function Demora({tentar}:{tentar?:()=>void}){
   </div>;
 }
 
-function Cena(){
+function Cena({todos}:{todos?:boolean}){
   const {guia}=useTurma();
-  const arquivo=tira(daTurma[guia]);
+  const arquivo=(todos?tira("turma-lapis"):undefined)??tira(daTurma[guia]);
   return <div className="et-cena" aria-hidden="true">
     {arquivo?<span className="et-tira" style={{backgroundImage:"url("+arquivo+")"}}/>:
       <Animado compacto personagem={guia} acao={guia==="gigi"?"aceno":"pensa"} tamanho="100%"/>}
@@ -52,10 +52,10 @@ function Cena(){
  * A espera de uma página inteira: uma cena pequena da turma, o que está abrindo, uma frase útil e uma barra discreta.
  * Como em EsperaPixel do Orto, nunca segura a próxima página. A altura fica reservada para o rodapé não subir e descer.
  */
-export function EsperaTurma({children,compacta=false,frase,tentar}:{children:string;compacta?:boolean;frase?:string;tentar?:()=>void}){
+export function EsperaTurma({children,compacta=false,todos,frase,tentar}:{children:string;compacta?:boolean;todos?:boolean;frase?:string;tentar?:()=>void}){
   const {visivel,demorou}=usarEspera();
   return <div className={"et-espera"+(compacta?" et-espera--curta":"")} role="status" data-visivel={visivel}>
-    {visivel&&<Cena/>}
+    {visivel&&<Cena todos={todos}/>}
     <p className="et-rotulo">{children}</p>
     {visivel&&!compacta&&frase&&!demorou&&<p className="et-frase">{frase}</p>}
     {visivel&&<span className="et-barra" aria-hidden="true"><i/></span>}
@@ -96,5 +96,5 @@ export function Esqueleto({children,forma="texto",pagina=false,parado=forma==="s
 export function EsperaDaRota({rota}:{rota:string[]}){
   if(emSessao(rota)) return <Esqueleto pagina forma="sessao">Abrindo a questão…</Esqueleto>;
   const {titulo,frase}=fraseDaRota(rota);
-  return <EsperaTurma frase={frase}>{titulo}</EsperaTurma>;
+  return <EsperaTurma frase={frase} todos={["treinar","provas","simulado-nacional"].includes(rota[0])}>{titulo}</EsperaTurma>;
 }

@@ -6,6 +6,7 @@
 .bb button,.bb-caderno button,.bb-inspecao button,.bb-revisao button{font:inherit;color:inherit;cursor:pointer}
 .bb p,.bb-caderno p,.bb-inspecao p{max-width:none}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bb:has(.bb-entrada--espera){min-height:100svh}
 .bb-espera{padding:40px 0;text-align:center;color:var(--ped-texto-2)}
 .bb-erro{max-width:520px;margin:48px auto;text-align:center;display:grid;gap:14px;justify-items:center}
 
