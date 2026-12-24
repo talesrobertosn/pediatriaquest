@@ -1,3 +1,4 @@
+import {NotaCalculadoras} from "./calculadoras/Responsabilidade";
 import {EsperaTurma} from "./componentes/EsperaTurma";
 import { RecuperarPagina } from "./componentes/RecuperarPagina";
 import { Aplicativo } from "./componentes/Aplicativo";
@@ -96,7 +97,6 @@ export const App = () => {
     <>
       {pular}
       <Cabecalho atual={["sessao","questao"].includes(rota[0])?"treinar":rota[0] ?? ""} />
-      {["calculadoras","emergencia"].includes(rota[0]) && <p className="faixa-teste">Versão de teste. As calculadoras ainda não foram revisadas pela pediatra: não usar com paciente.</p>}
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_PED==="1"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       {import.meta.env.VITE_LIMITES_HABILITADOS==="true"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoLimite/></Suspense>}
@@ -107,6 +107,7 @@ export const App = () => {
             <Suspense fallback={<EsperaTurma>Abrindo página…</EsperaTurma>}>{pagina(rota)}</Suspense>
           </RecuperarPagina>
         </div>
+        {["calculadoras","emergencia"].includes(rota[0]) && <NotaCalculadoras/>}
       </main>
       {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
       <Rodape />

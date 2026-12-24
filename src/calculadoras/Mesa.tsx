@@ -47,7 +47,7 @@ export default function Mesa({ id }: { id: "doses" | "eletrolitos" }) {
         </a>
       </div>
       <h1>{doses ? "Doses pediátricas" : "Mesa de eletrólitos"}</h1>
-      <p>Ferramenta de estudo. Não substitui avaliação médica. Conteúdo ainda não revisado pela pediatra.</p>
+      <p>Ferramenta de estudo. Não substitui a avaliação médica nem a prescrição. Analise caso a caso.</p>
       <div className="ci">
         <BarraPaciente
           clinica

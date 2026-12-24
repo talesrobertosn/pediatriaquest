@@ -105,8 +105,8 @@ export function Quadros(){
         texto="O cartão volta no dia em que você começaria a esquecer."><Cartas/></Quadro>
       <Quadro nome="temas" cena="temas" destino="/temas" titulo="O que o TEP mais cobra" chamada="Ver todos os temas"
         texto="Contado prova a prova. Comece pelo que mais cai."><Lousa/></Quadro>
-      <Quadro nome="calculadoras" cena="calculadoras" destino="/calculadoras" titulo="A conta do plantão, passo a passo" chamada="Abrir calculadoras" selo="Em teste"
-        texto="Ainda sem revisão da pediatra: não usar com paciente.">
+      <Quadro nome="calculadoras" cena="calculadoras" destino="/calculadoras" titulo="A conta do plantão, passo a passo" chamada="Abrir calculadoras"
+        texto="Para estudo: entenda cada passo e confira na fonte.">
         <ul className="qd-contas">{contas.map(id=>ferramentas.find(f=>f.id===id)).map(f=>f&&<li key={f.id}><a href={"#/calculadoras/"+f.id}>{curtos[f.id]??f.nome}</a></li>)}</ul></Quadro>
       <Quadro nome="conquistas" cena="ranking" destino="/conquistas" titulo="Cada dia de estudo vira emblema" chamada="Ver conquistas"
         texto="Da primeira questão aos sete dias seguidos."/>

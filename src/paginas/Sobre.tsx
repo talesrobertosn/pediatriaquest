@@ -38,7 +38,7 @@ export function Sobre() {
       <section className="bloco">
         <h2>Aviso de uso clínico</h2>
         <p>
-          Nenhuma calculadora deste site foi revisada pela pediatra responsável. Enquanto essa revisão não acontecer, o site é só para teste e não deve ser usado com paciente.
+          O site é material de estudo. As calculadoras, doses, curvas e resumos podem conter erros e não passaram, um a um, por revisão médica. Não use nenhum deles para decidir a conduta de um paciente. Analise caso a caso e confira na fonte, na bula e no protocolo do serviço. A decisão clínica é sempre do médico que atende.
         </p>
       </section>
       <VoltarAoTopo />

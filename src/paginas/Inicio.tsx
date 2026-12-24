@@ -1,4 +1,5 @@
-import {Medal} from "lucide-react";
+import {Animado} from "../componentes/Animado";
+import {usarMeuAcesso} from "../treino/cota";
 import {Especialidades} from "../inicio/Especialidades";
 import {FaixaNovidades} from "../inicio/FaixaNovidades";
 import {FaixaAtalhos} from "../inicio/FaixaAtalhos";
@@ -29,11 +30,20 @@ import "../inicio/inicio.css";
 const Vitrine=lazy(()=>import("../inicio/Vitrine"));
 const Painel=lazy(()=>import("../inicio/Painel"));
 
-function FaixaPlanos(){
-  return <aside className="ini-planos" aria-label="Planos e assinatura">
-    <Medal size={28} aria-hidden="true"/>
-    <a href="#/planos"><strong>Conheça os planos</strong><span>Compare o mensal, o semestral e o anual.</span><ArrowRight size={18} aria-hidden="true"/></a>
-    <a href="#/minha-pagina/assinatura">Dados da assinatura</a>
+/** Planos na inicial. Visitante e conta gratuita veem o convite; assinante vê a própria assinatura, sem convite de compra. */
+function FaixaPlanos({aluno=false}:{aluno?:boolean}){
+  const {guia}=useTurma(),acesso=usarMeuAcesso();
+  const assinante=aluno&&!!acesso?.assinante,ate=assinante&&acesso?.ate?new Date(acesso.ate):null;
+  return <aside className="ini-planos" aria-label="Planos">
+    <span className="ini-planos__pet" aria-hidden="true"><Animado compacto personagem={guia} acao="aceno" tamanho="100%"/></span>
+    <div className="ini-planos__texto">
+      <strong>{assinante?"Seu acesso completo está ativo":aluno?"Quer estudar sem limite?":"Estude sem limite com a gente"}</strong>
+      <span>{assinante?(ate?"Vale até "+ate.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric",timeZone:"America/Sao_Paulo"})+". ":"")+"Bom estudo.":"Questões comentadas, resumos e flashcards à vontade. Escolha o plano que cabe no seu tempo até a prova."}</span>
+    </div>
+    <div className="ini-planos__acoes">
+      {assinante?<><a className="botao" href="#/minha-pagina/assinatura">Dados da assinatura</a><a className="link-casa" href="#/planos">Comparar planos</a></>:
+        <><a className="botao principal" href="#/planos">Ver os planos <ArrowRight size={18} aria-hidden="true"/></a>{aluno&&<a className="link-casa" href="#/minha-pagina/assinatura">Já assinei</a>}</>}
+    </div>
   </aside>;
 }
 
@@ -166,7 +176,7 @@ export function Inicio(){
       {legenda}
     </section>
     <FaixaAtalhos resumo={resumo}/>
-    <FaixaPlanos/><Chamada/>
+    <FaixaPlanos aluno/><Chamada/>
     <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro}/></Suspense>
     <ProvasPorObjetivo/>
     <Especialidades/>

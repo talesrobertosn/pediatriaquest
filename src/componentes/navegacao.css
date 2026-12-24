@@ -234,7 +234,7 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   mask: url(../arte/turma/icones-barra.webp) no-repeat 0 0 / 700% 100%; }
 .navegacao-mobile__menu .navegacao-mobile__arte { width:18px; height:18px; }
 
-/* Lugar para o botão Planos: as calculadoras, ainda em teste, saem antes; depois os nomes encurtam e o disco do Menu some. */
+/* Lugar para o botão Planos: as calculadoras saem antes; depois os nomes encurtam e o disco do Menu some. */
 @media(max-width:83rem){ .cabecalho__nav-principal .nav-link[href="#/calculadoras"]{display:none} }
 @media(max-width:63rem){
   .cabecalho__nav-principal .nav-link__longo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

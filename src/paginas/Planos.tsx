@@ -303,7 +303,7 @@ const recursos=[
   [exantemas,"Manual de exantemas","Monte o quadro da criança e compare as doenças lado a lado.","/exantemas",""],
   [vacinas,"Vacinas","O calendário vacinal por idade.","/vacinas","Prévia"],
   [dificeis,"Caderno de erros","As questões que você errou, juntas, para refazer até acertar.","/erros",""],
-  [calculadoras,"Calculadoras","Para estudo. Ainda não foram revisadas pela pediatra: não use com paciente.","/calculadoras","Em teste"]
+  [calculadoras,"Calculadoras","Escores, curvas e contas, passo a passo. Apenas para estudo.","/calculadoras"]
 ] as const;
 function Recursos(){
   return <section className="vd-secao" aria-labelledby="vd-recursos">
@@ -338,7 +338,7 @@ function Duvidas(){
     ["O que são os Ped Questões Simulados?",<>Provas montadas com questões escritas pelo Ped Questões, no formato do TEP. Não são questões oficiais, e isso está indicado na tela.</>],
     ["Posso usar junto com um curso?",<>Pode. O Ped Questões não é um curso: é onde você treina com as provas e organiza o que estudar a cada dia.</>],
     ["Funciona no celular?",<>Sim, no celular, no tablet e no computador, sem instalar nada.</>],
-    ["Posso usar as calculadoras no atendimento?",<>Não. As calculadoras são uma versão de teste e ainda não foram revisadas pela pediatra. Servem só para estudo.</>]
+    ["Posso usar as calculadoras no atendimento?",<>Não. Elas servem só para estudo e não passaram por revisão médica individual. O resultado não substitui a avaliação de cada paciente, a bula nem o protocolo do serviço, e a decisão clínica é sempre de quem atende.</>]
   ];
   return <section className="vd-secao vd-faq" aria-labelledby="vd-duvidas">
     <Cabeca id="vd-duvidas" sobre="Dúvidas" titulo="Perguntas frequentes">As respostas que decidem a compra, sem letra miúda.</Cabeca>

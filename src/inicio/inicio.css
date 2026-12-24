@@ -466,10 +466,21 @@ a.ini-lombada:is(:hover,:focus-visible){transform:translateY(-6px)}
 }
 .r4-mais{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 32px;text-align:center}
 
-.ini-planos{display:flex;align-items:center;gap:14px;padding:12px 20px;border-radius:18px;background:var(--ped-marca-veu);color:var(--ped-marca-forte);margin:16px 0}
-.ini-planos a{display:flex;align-items:center;gap:12px;color:inherit;font-weight:700;min-height:42px;text-underline-offset:.22em}
-.ini-planos a:first-of-type{text-decoration:none;flex:1}
-.ini-planos a:first-of-type:hover strong{text-decoration:underline}
-.ini-planos a span{font-size:.93rem;font-weight:450;color:var(--ped-texto)}
-@media(max-width:880px){.ini-planos a span{display:none}}
-@media(max-width:560px){.ini-planos{display:grid;grid-template-columns:auto 1fr;gap:0 12px;padding:8px 16px}.ini-planos a:last-child{grid-column:2;font-size:.92rem}}
+/* Convite dos planos: a turma acena ao lado de uma frase e de um botão só. */
+.ini-planos{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:8px 20px;max-width:1160px;margin:26px auto;padding:14px 26px 14px 18px;border:1px solid var(--ped-traco);border-radius:22px;
+  background:radial-gradient(120% 160% at 0 100%,color-mix(in srgb,var(--ped-sol) 26%,transparent),transparent 46%),var(--ped-marca-veu);box-shadow:0 6px 18px #3b2a3a0f}
+.ini-planos__pet{display:block;width:104px;height:104px;margin:-22px 0 -14px}
+.ini-planos__texto{display:grid;gap:2px}
+.ini-planos__texto strong{font:700 1.4rem/1.2 var(--fonte-titulo);color:var(--ped-texto)}
+.ini-planos__texto span{font-size:.98rem;line-height:1.5;color:var(--ped-texto-2);text-wrap:pretty}
+.ini-planos__acoes{display:flex;align-items:center;gap:18px}
+.ini-planos__acoes .botao{display:inline-flex;align-items:center;gap:8px;min-height:46px;white-space:nowrap}
+.ini-planos__acoes .link-casa{white-space:nowrap}
+@media(max-width:820px){
+  .ini-planos{grid-template-columns:84px minmax(0,1fr);gap:12px 14px;padding:14px 16px 16px}
+  .ini-planos__pet{width:84px;height:84px;margin:0}
+  .ini-planos__texto strong{font-size:1.2rem}
+  .ini-planos__texto span{font-size:.93rem}
+  .ini-planos__acoes{grid-column:1/-1;flex-wrap:wrap;justify-content:center}
+  .ini-planos__acoes .botao{flex:1 1 220px;justify-content:center}
+}
