@@ -3,7 +3,9 @@ import type {SupabaseClient} from "@supabase/supabase-js";
 import {Eye,EyeOff,Mail,ArrowRight} from "lucide-react";
 import {FormacaoConta} from "./FormacaoConta";
 import {dadosFormacao} from "./formacao";
-import {arrumarNome} from "./nome";
+import {arrumarNome,primeiroNome} from "./nome";
+import {ConfirmacaoGigi} from "./ConfirmacaoGigi";
+import {aguardaConfirmacao,retornoDoEmail} from "./confirmarEmail";
 import {contagemVisitante,treinoVisitante} from "./historico";
 import {versaoTermos} from "../vendas/termos";
 import "./acesso.css";
@@ -36,6 +38,19 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
   const [ocupado,aguardar]=useState(false);
   const [erro,falhar]=useState("");
   const [aviso,avisar]=useState("");
+  const [pendente,confirmar]=useState(false);
+  const campoEmail=useRef<HTMLInputElement>(null);
+  const campoSenha=useRef<HTMLInputElement>(null);
+  function fechar(acao:"corrigir"|"entrar"|"fechar"){
+    confirmar(false);
+    if(acao==="corrigir"){
+      trocar("criar");location.replace("#/conta/criar");
+      requestAnimationFrame(()=>campoEmail.current?.select());
+    }else{
+      avisar(acao==="entrar"?"":"Confira sua caixa de entrada e confirme o e-mail antes de entrar.");
+      requestAnimationFrame(()=>campoSenha.current?.focus());
+    }
+  }
   const confirmacao=useRef<HTMLInputElement>(null);
   const criar=modo==="criar";
   const link=modo==="link";
@@ -55,7 +70,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
       return;
     }
     aguardar(true);
-    const redirectTo=location.origin+location.pathname+"?ped_login=1";
+    const redirectTo=retornoDoEmail();
     const endereco=email.trim();
     try{
       const {auth}=cliente;
@@ -78,7 +93,10 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
       limpar();
       if(peloGoogle)avisar("Abrindo o Google…");
       else if(link)avisar("Se esse e-mail estiver cadastrado, abra o link recebido neste mesmo navegador. Confira também o spam.");
-      else if(criar&&!("session" in resultado.data&&resultado.data.session))avisar("Confira seu e-mail e abra a confirmação neste mesmo navegador. Se já tiver cadastro, escolha Entrar.");
+      else if(aguardaConfirmacao(criar,peloGoogle,resultado.data)){
+        editar(endereco);mudar("entrar");confirmar(true);
+        location.replace("#/conta");
+      }
       else avisar("Acesso confirmado.");
     }catch{
       falhar("Não foi possível conectar. Confira sua conexão e tente novamente.");
@@ -113,12 +131,12 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
         <FormacaoConta ocupado={!criar||ocupado}/>
       </details>
       <label htmlFor={id+"-email"}>E-mail</label>
-      <input id={id+"-email"} name="email" type="email" required autoComplete="username" autoCapitalize="none"
+      <input ref={campoEmail} id={id+"-email"} name="email" type="email" required autoComplete="username" autoCapitalize="none"
         spellCheck={false} disabled={ocupado} value={email} onChange={e=>editar(e.target.value)}/>
       {!link&&<>
         <label htmlFor={id+"-senha"}>Senha{criar?" · mínimo de 8 caracteres":""}</label>
         <div className="pa-senha">
-          <input key={modo} id={id+"-senha"} name="password" type={visivel?"text":"password"} required
+          <input ref={campoSenha} key={modo} id={id+"-senha"} name="password" type={visivel?"text":"password"} required
             minLength={criar?8:undefined} autoComplete={criar?"new-password":"current-password"}
             disabled={ocupado} value={senha} onChange={e=>definir(e.target.value)}/>
           <button type="button" aria-label={visivel?"Ocultar senha":"Mostrar senha"} disabled={ocupado} onClick={()=>mostrar(!visivel)}>
@@ -137,5 +155,6 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
     {modo!=="entrar"&&<p>O envio de e-mails ainda está em teste com a equipe. {google&&"Para criar sua conta agora, use o Google."}</p>}
     {(criar||google)&&<p className="pa-termos">Ao criar a conta{google?", também pelo Google":""}, você concorda com os <a href="#/termos">Termos de uso</a> e a <a href="#/privacidade">Privacidade</a>.</p>}
     <p role="alert">{erro}</p><p role="status">{aviso}</p>
+    {pendente&&<ConfirmacaoGigi cliente={cliente} nome={primeiroNome(nome)} email={email} fechar={fechar}/>}
   </section>;
 }
