@@ -1,5 +1,5 @@
 import {condicoes,dataDaVersao,versaoTermos} from "../vendas/termos";
-import {GRATIS,LIMITES} from "../treino/cota";
+import {GRATIS,LIMITES,LIVRE_ATE} from "../treino/cota";
 import {Canal,Documento,I} from "./Clausulas";
 
 /**
@@ -62,7 +62,7 @@ export default function Termos(){
       <I n="6.4">Para proteger a conta, ela fica aberta em um aparelho por vez. Ao entrar em outro aparelho ou navegador, a sessão anterior é encerrada, sem perda do progresso já sincronizado.</I></section>
 
     <section><h2>7. Acesso grátis e assinatura</h2>
-      <I n="7.1">A conta grátis não exige cartão nem pagamento.{LIMITES?" Ela responde até "+GRATIS.questao+" questões e estuda até "+GRATIS.flashcard+" flashcards a cada 24 horas.":" Hoje ela não tem limite de questões. Quando as assinaturas abrirem, terá um limite a cada 24 horas, avisado antes a quem já tem conta."} A página de <a href="#/planos">Planos</a> mostra o que cada tipo de conta abre. Nenhuma mudança no acesso grátis reduz um período já pago.</I>
+      <I n="7.1">A conta grátis não exige cartão nem pagamento.{LIMITES?" Ela responde até "+GRATIS.questao+" questões e estuda até "+GRATIS.flashcard+" flashcards a cada 24 horas. As contas criadas antes da abertura das assinaturas seguem sem esse limite até "+LIVRE_ATE.texto+".":" Hoje ela não tem limite de questões. Quando as assinaturas abrirem, terá um limite a cada 24 horas, avisado antes a quem já tem conta."} A página de <a href="#/planos">Planos</a> mostra o que cada tipo de conta abre. Nenhuma mudança no acesso grátis reduz um período já pago.</I>
       <I n="7.2">A assinatura é opcional. Planos, preços, renovação, garantia de 7 dias, cancelamento e devolução estão nas <a href="#/condicoes-assinatura">Condições da Assinatura</a>, aceitas à parte antes de cada compra.</I>
       <I n="7.3">O site pode liberar recursos do plano a todos por um tempo, fazer promoções e dar cortesias. Isso não cria direito permanente para quem não assina e não reduz o que foi contratado por quem assina.</I></section>
 
