@@ -5,6 +5,7 @@ import {contaPed} from "./imagens";
 import {guardarVoltar} from "./passagem";
 import {FormacaoConta} from "./FormacaoConta";
 import {dadosFormacao,formacao} from "./formacao";
+import {CrachaPed} from "../componentes/CrachaPed";
 import {arrumarNome} from "./nome";
 import {vigiarConta} from "./historico";
 import {excluirConta,meusDados} from "./dadosConta";
@@ -84,6 +85,7 @@ function Ajustes({parte,usuario,cliente,concluir}:Parte & {usuario:User;cliente:
   };
   const meta=usuario.user_metadata;
   if(parte==="perfil")return <form className="institucional-bloco" onSubmit={enviar("perfil")}>
+      <div className="ped-cracha-palco"><CrachaPed meta={usuario.user_metadata}/></div>
       <h2>Meus dados</h2>
       <p>{usuario.email}</p>
       <div className="institucional-par">
