@@ -105,6 +105,7 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
       abrir={abrir} aoAjustar={()=>{editar(true);window.scrollTo(0,0)}}
       aoMudar={parte=>salvar(normalizar({...plano,...parte}),estado.opcoes,false)}
       aoMarcar={parte=>guardar({...estado,marcas:{...estado.marcas,[hoje]:{...estado.marcas[hoje],...parte}}})}
+      simular={opcoes=>roteiro(questoes,dados,plano,agora,{...ajustes,opcoes})} aoOpcoes={opcoes=>salvar(plano,opcoes,false)}
       aoPreferir={parte=>guardar({...estado,...parte})}
       aoAbandonar={abandonar}/>
   </>;

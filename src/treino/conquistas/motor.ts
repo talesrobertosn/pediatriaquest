@@ -6,7 +6,7 @@ import type {Estado} from "../sessao/motor";
 
 export type SessaoLocal={rodada:Rodada; estado:Estado|null};
 /** O que não vem do histórico de respostas: leituras marcadas na biblioteca e o banco do cronograma. */
-export type Extras={lidos?:number; banco?:{vistos:number;total:number}};
+export type Extras={lidos?:number; cartoes?:number; banco?:{vistos:number;total:number}};
 export type Emblema={id:number;nome:string;descricao:string;valor:number;meta:number;ganhou:boolean;emBreve?:boolean};
 export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[], agora:number,cronograma=false,extras:Extras={}){
   const indice=new Map(questoes.map(q=>[q.id,q]));
@@ -19,6 +19,8 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
   const temaValido=(nome:string)=>nome&&nome!=="Sem classificação";
   let erros=0,duvidas=0,emergencia=0,acertos=0,matinal=0,noite=0,certas=0,avaliadas=0,segundos=0;
   const porTema=new Map<string,{total:number;feitas:number}>();
+  const erradas=new Set<string>(),corrigidas=new Set<string>(),notas=new Map<string,{n:number;certas:number}>();
+  let seguidos=0,melhorSerie=0;
   for(const q of questoes)if(temaValido(q.tema)){
     areas.add(q.tema);
     const t=porTema.get(q.tema)??{total:0,feitas:0};
@@ -30,7 +32,11 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     if(h>=5&&h<12)matinal++;
     if(h>=18)noite++;
     const tema=indice.get(t.id)?.tema;
-    if(t.certa!==null){avaliadas++;if(t.certa)certas++}
+    if(t.certa!==null){
+      avaliadas++;if(t.certa)certas++;
+      seguidos=t.certa?seguidos+1:0;melhorSerie=Math.max(melhorSerie,seguidos);
+      if(tema&&temaValido(tema)){const n=notas.get(tema)??{n:0,certas:0};n.n++;if(t.certa)n.certas++;notas.set(tema,n)}
+    }
     segundos+=Number.isFinite(t.segundos)?t.segundos:0;
     if(tema&&temaValido(tema)){
       if(!anteriores.has(t.id))porTema.get(tema)!.feitas++;
@@ -39,6 +45,7 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     }
     const anterior=anteriores.get(t.id);
     if(anterior?.certa===false)erros++;
+    if(t.certa===false)erradas.add(t.id);else if(t.certa&&erradas.has(t.id))corrigidas.add(t.id);
     if(anterior?.confianca==="duvida")duvidas++;
     if(anterior&&tema==="Emergências")emergencia++;
     if(t.certa===true)acertos++;
@@ -47,6 +54,14 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
   const completos=sessoes.filter(({rodada:r,estado:e})=>e?.fim && r.ids.length &&
     e.assinatura===r.modo+":"+r.ids.join("|") && r.ids.every(id=>e.itens[id]?.valor?.trim()));
   const mistas=completos.filter(({rodada:r})=>new Set(r.ids.map(id=>indice.get(id)?.tema??"").filter(temaValido)).size>1);
+  // Só conta a questão com uma letra no gabarito: anulada e discursiva ficam fora da nota.
+  const nota=({rodada:r,estado:e}:SessaoLocal)=>{
+    const comGabarito=r.ids.filter(id=>/^[A-E]$/.test(indice.get(id)?.gabarito??""));
+    return comGabarito.length>=20?Math.floor(100*comGabarito.filter(id=>e!.itens[id].valor===indice.get(id)!.gabarito).length/comGabarito.length):0;
+  };
+  const melhorSimulado=Math.max(0,...completos.filter(s=>s.rodada.modo==="simulado").map(nota));
+  const maiorDia=Math.max(0,...porDia.values());
+  const firmes=[...notas.values()].filter(n=>n.n>=20&&n.certas/n.n>=.7).length;
   const dia=chaveDoDia(agora);
   const semana=Array.from({length:7},(_,i)=>{
     const data=somarDias(dia,i-6);
@@ -83,9 +98,21 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     emblema(7,"10 resumos lidos","Marque dez resumos como lidos na biblioteca.",extras.lidos??0,10),
     emblema(8,"Primeira área concluída","Responda todas as questões de um grande tema.",parte(frente.feitas,frente.total),100),
     emblema(20,"Plano concluído","Responda todas as objetivas do banco do cronograma.",parte(banco.vistos,banco.total),100),
-    {...emblema(18,"Primeiro lote de cartões","Os cartões de revisão ainda estão em preparo.",0),emBreve:true}
+    emblema(18,"Primeiro lote de cartões","Responda dez flashcards diferentes.",extras.cartoes??0,10),
+    emblema(27,"Fogueira acesa","Faça cinco questões por dia por três dias seguidos.",sequencia.recorde,3),
+    emblema(28,"Um mês sem falhar","Faça cinco questões por dia por 30 dias seguidos.",sequencia.recorde,30),
+    emblema(36,"100 dias de estudo","Responda em 100 dias diferentes.",porDia.size,100),
+    emblema(33,"Plantão de 50","Responda 50 questões em um só dia.",maiorDia,50),
+    emblema(25,"500 questões","Responda 500 questões diferentes.",anteriores.size,500),
+    emblema(26,"Mil questões","Responda 1.000 questões diferentes.",anteriores.size,1000),
+    emblema(29,"Dez na mosca","Acerte dez questões seguidas.",melhorSerie,10),
+    emblema(34,"Simulado acima de 70%","Entregue um simulado de 20 questões ou mais com 70% de acerto.",melhorSimulado,70),
+    emblema(30,"25 erros corrigidos","Volte a 25 questões que errou e acerte.",corrigidas.size,25),
+    emblema(35,"Cinco temas firmes","Mantenha 70% de acerto, com 20 respostas ou mais, em cinco grandes temas.",firmes,5),
+    emblema(31,"Estante cheia","Marque 25 resumos como lidos na biblioteca.",extras.lidos??0,25),
+    emblema(32,"Caderno de anotações","Escreva em dez questões.",Object.values(dados.notas).filter(n=>n.trim()).length,10)
   ];
   const numeros={respondidas:anteriores.size,respostas:eventos.length,acerto:avaliadas?Math.round(100*certas/avaliadas):null,
-    dias:porDia.size,segundos,maiorDia:Math.max(0,...porDia.values()),temas:praticadas.size,totalTemas:areas.size};
+    dias:porDia.size,segundos,maiorDia,temas:praticadas.size,totalTemas:areas.size};
   return {emblemas,numeros,porDia,sequencia,semana,marco:proximoMarco(sequencia.atual),faltam:Math.max(0,META_STREAK_DIARIA-sequencia.hojeContagem)};
 }

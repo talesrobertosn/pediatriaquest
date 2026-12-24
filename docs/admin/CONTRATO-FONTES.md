@@ -184,6 +184,24 @@ O que fala com o Mercado Pago ou com o correio. Confere sessão e administrador 
 | `escrever` | `conta, assunto, corpo, envio` | Envia uma carta. `envio` impede que a mesma carta saia duas vezes |
 | `reprocessar` | `aviso` | Consulta o Mercado Pago de novo e aplica o estado atual |
 
+### 11. Crescimento, metas, conteúdo e ajustes (escritas)
+
+Migrações 20261224070000, 20261224071000 e 20261224072000, instaladas nessa ordem. Todas exigem administrador (42501). Sem elas, a tela esconde só o quadro que depende da função. As que gravam devolvem o mesmo formato da leitura.
+
+| Função | Devolve | Grava |
+|---|---|---|
+| `ped_metas_admin(acao, mes, meta)` | lista de `{mes, cadastros, assinaturas, recebido, ativos, mensal, editado}`, dinheiro em centavos | `salvar` e `remover`, do mês atual até 23 meses à frente |
+| `ped_anotacoes_admin(acao, anotacao, dia, texto)` | lista de `{id, dia, texto}` | `salvar` e `remover` |
+| `ped_fora_publico_admin(acao, contas, motivo)` | lista de `{conta, motivo, marcada}` | `marcar` e `desmarcar`. Não muda o acesso da pessoa |
+| `ped_jornada_admin()` | `{dias, contas}`: 90 dias de `{dia, pessoas, respostas}`; por conta, `{conta, primeira, decima, ultima, cartoes}` | nada |
+| `ped_desempenho_questoes_admin()` | lista de `{questao, pessoas, acertos, agora}`; `acertos` é da primeira resposta, `agora` é da última | nada |
+| `ped_relatos_notas_admin(relato, nota)` | lista de `{relato, nota, mudou}` | nota vazia apaga |
+| `ped_acesso_admin()` | `{vendas, limite, questoes, flashcards, atualizado, antigas_antes, antigas_ate, antigas, mudancas}` | nada |
+| `ped_acesso_mudar_admin(vendas, limite, questoes, flashcards, esperado)` | o mesmo de `ped_acesso_admin` | a configuração e o registro de quem mudou. 40001 quando outra pessoa mudou antes. Nunca toca `antigas_antes` nem `antigas_ate` |
+| `ped_servidor_plano_admin(novo)` | `{plano, mudou}` | `free` ou `pro`, só para comparar o uso com o limite |
+
+A mesma migração refaz `ped_interno.crescimento_admin()` com uma linha a mais: quem está fora do público não entra.
+
 ## O que o painel não faz
 
 Cobrar alguém, devolver só uma parte, mudar preço e apagar conta. Não há bloqueio de conta: desconectar encerra os acessos, mas a pessoa pode entrar de novo.

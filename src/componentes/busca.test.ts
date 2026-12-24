@@ -27,11 +27,11 @@ test("as páginas entram no mapa do site e as ligações entre elas existem",()=
   const soltas=new Set(paginas.flatMap(p=>[...p.html.matchAll(/href="\/((?!blog\/|resumos\/|gigi)[^"#]*)"/g)].map(m=>m[1])).filter(c=>!conhecidas.has(c)));
   expect([...soltas]).toEqual([]);
 });
-test("calculadora sem conferência fica fora e as outras levam o aviso de teste",()=>{
+test("calculadora sem conferência fica fora e as outras levam o aviso de uso só para estudo",()=>{
   for(const f of ferramentasComConferencia){
     const p=por.get("calculadoras-pediatricas/"+f.id+"/");
     if(EM_CONFERENCIA.includes(f.id))expect(p).toBeUndefined();
-    else expect(p!.html).toContain("ainda não foram revisadas pela pediatra");
+    else expect(p!.html).toContain("Não use para decidir a conduta de um paciente");
   }
 });
 test("o botão de treinar por tema abre assuntos que existem",()=>{
@@ -64,6 +64,16 @@ test("cada página R4 abre o mesmo recorte e conta as mesmas provas do catálogo
   }
   expect(por.get("residencia-r4-pediatria/endocrinologia/")?.html).toContain("programa=endocrinologia");
   expect(por.has("residencia-r4-pediatria/pediatria-geral/")).toBe(true);
+});
+test("cada especialidade de R4 tem o texto próprio, com as afirmações ainda válidas para o acervo",()=>{
+  const vistos=new Set<string>();
+  for(const id of listaProgramas.filter(id=>id!=="geral")){
+    const p=paginas.find(p=>p.caminho.startsWith("residencia-r4-pediatria/")&&p.html.includes(`programa=${id}"`))!;
+    expect(p.html,id).toContain("<h2>Como cobram</h2>");
+    vistos.add(p.html.split("<h2>Como cobram</h2>")[1].slice(0,120));
+    expect(p.html,id).not.toMatch(/undefined|NaN|—/);
+  }
+  expect(vistos.size).toBe(16);
 });
 
 // Só o total geral do acervo pode aparecer (Tales, 23/12/2026). O enunciado das provas fica de fora da conferência.

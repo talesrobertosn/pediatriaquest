@@ -93,7 +93,7 @@
 
 /* Material de apoio */
 .ped-apoio{margin-block:1.75em .5em;border:1px solid var(--ped-traco);border-radius:18px;overflow:hidden;background:var(--ped-cartao);scroll-margin-top:var(--ped-rolagem,12px)}
-.ped-apoio:not(:has(>.ped-resumo,>details,>.ped-continuar)){display:none}
+.ped-apoio:not(:has(>.ped-resumo,>.ped-convite,>details,>.ped-continuar)){display:none}
 .ped-cm>.ped-apoio:first-child,.ped-cm-preparo+.ped-apoio,.ped-cm-espera+.ped-apoio{margin-top:1em}
 .ped-apoio>header{padding:1.1em 1.3em .85em;background:linear-gradient(105deg,var(--ped-marca-veu),transparent)}
 .ped-apoio>header span{font:750 .72em/1.2 var(--fonte-texto);letter-spacing:.09em;text-transform:uppercase;color:var(--ped-marca-forte)}
@@ -104,46 +104,13 @@
 
 /* Resumo do tema */
 .ped-resumo{display:grid;grid-template-columns:minmax(0,1fr);gap:.9em;padding:1.2em 1.3em 1.3em;border-top:1px solid var(--ped-traco)}
-.ped-resumo__topo{display:flex;align-items:center;gap:1em;min-width:0}
-.ped-resumo__capa{position:relative;flex:none;display:grid;place-items:center;width:54px;aspect-ratio:3/4;border-radius:4px 9px 9px 4px;
-  background:linear-gradient(90deg,#0000003d 0 7px,transparent 7px),var(--capa);box-shadow:0 3px 0 color-mix(in srgb,var(--capa) 45%,#1b0f22)}
-.ped-resumo__capa::after{content:"";position:absolute;inset:4px 4px 4px 11px;border:1px solid #ffe9a880;border-radius:2px 6px 6px 2px}
-.ped-resumo__capa i{font:700 22px/1 var(--fonte-titulo);font-style:normal;color:#FFD24D;padding-left:7px}
-.ped-resumo__texto{display:grid;gap:.15em;min-width:0}
-.ped-resumo__selo{font:700 .72em/1.3 var(--fonte-texto);letter-spacing:.07em;text-transform:uppercase;color:var(--ped-marca-forte)}
-.ped-sessao .ped-cm .ped-resumo h4{font:700 1.2em/1.2 var(--fonte-titulo)}
-.ped-sessao .ped-cm .ped-resumo__meta{margin:0;font-size:.86em;color:var(--ped-texto-2);white-space:normal}
-.ped-sessao .ped-cm .ped-resumo__trecho{margin:0;padding:.75em .95em;border-radius:14px;background:var(--ped-cartao-2);font-size:.93em;line-height:1.55;white-space:normal;max-width:none;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.ped-resumo__trecho strong{font-weight:700}
-.ped-resumo__trecho span{color:var(--ped-texto-2)}
-.ped-resumo__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.1em}
-.ped-resumo__acoes a,.ped-resumo__ir{display:inline-flex;align-items:center;gap:.4em;min-height:42px;font-size:.92em;font-weight:650}
-.ped-resumo [data-virado=true]{transform:rotate(180deg)}
-.ped-resumo__painel{display:grid;grid-template-columns:minmax(0,1fr);gap:.6em}
-.ped-resumo__painel details{border:1px solid var(--ped-traco);border-radius:14px;background:var(--ped-cartao)}
-.ped-resumo__painel details[open]{border-color:color-mix(in srgb,var(--ped-marca-forte) 35%,var(--ped-traco))}
-.ped-resumo__painel summary{display:flex;align-items:center;gap:.6em;min-height:48px;padding:.5em .95em;cursor:pointer;list-style:none;font:700 1.02em/1.3 var(--fonte-titulo)}
-.ped-resumo__painel summary::-webkit-details-marker{display:none}
-.ped-resumo__painel summary>span{flex:1;min-width:0}
-.ped-resumo__painel summary em{font:650 .72em/1.3 var(--fonte-texto);font-style:normal;padding:.2em .6em;border-radius:99px;background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
-.ped-resumo__painel details[open] summary svg{transform:rotate(180deg)}
-.ped-resumo__parte{padding:.2em .95em .8em}
-.ped-resumo__parte--solta{padding:0 .1em;color:var(--ped-texto-2);font-size:.92em}
-.ped-sessao .ped-cm .ped-resumo__parte h5{font:700 1em/1.3 var(--fonte-titulo);margin:1em 0 .4em}
-.ped-sessao .ped-cm .ped-resumo__aviso{max-width:none;margin:.2em 0 0;font-size:.82em;line-height:1.45;color:var(--ped-texto-2);white-space:normal}
-@media(prefers-reduced-motion:no-preference){.ped-resumo svg{transition:transform .18s}}
 
 @media(max-width:640px){
   .ped-cm-alt{padding:.8em .85em}
   .ped-cm-selos{margin-left:0}
   .ped-apoio>header,.ped-resumo{padding-inline:.95em}
   .ped-apoio__referencias{padding-inline:.95em}
-  .ped-resumo__acoes .ped-principal{flex:1 1 100%}
-  .ped-resumo__painel summary em{display:none}
-  .ped-resumo__capa{width:46px}
 }
-.ped-resumo__parte .texto-editorial+.texto-editorial,.ped-resumo__parte .texto-editorial+.ped-resumo__ir{margin-top:.85em}
 
 /* Os quadros do comentário ("No livro", "Na prova") são <aside>: não herdam a lateral presa da sessão. */
 .ped-sessao .texto-editorial aside.te-nota,.ped-sessao .ped-cm aside.te-nota{position:relative;top:auto;display:block;padding:2.5rem 1rem .9rem}

@@ -31,7 +31,7 @@ export default function Termos(){
       <I n="2.3">“Provas”: exames citados no acervo, como o Título de Especialista em Pediatria (TEP), o Título de Especialista em Neonatologia, a residência com pré-requisito em Pediatria (R4), o acesso direto (R1), o Revalida e concursos para pediatra.</I>
       <I n="2.4">“Conteúdo com apoio de IA”: comentários, resumos, flashcards e questões autorais escritos no todo ou em parte com apoio de inteligência artificial generativa.</I>
       <I n="2.5">“Conteúdo do usuário”: o que você registra ou envia, como respostas, anotações, flashcards próprios, relatos de erro, avaliações de comentários, apelido e mensagens ao suporte.</I>
-      <I n="2.6">“Recurso em teste”: o que aparece no site como prévia ou em teste, como as calculadoras.</I></section>
+      <I n="2.6">“Recurso em teste”: o que aparece no site como prévia ou em teste.</I></section>
 
     <section><h2>3. O que é o Ped Questões</h2>
       <I n="3.1">É uma ferramenta de apoio ao estudo teórico, com questões, comentários, resumos, revisão, flashcards, simulados, cronograma e estatísticas de desempenho, destinada a médicos residentes, pediatras, outros profissionais de saúde e estudantes da área.</I>
@@ -44,7 +44,7 @@ export default function Termos(){
       <I n="4.2"><strong>Apoio, não substituto.</strong> O conteúdo não substitui a bibliografia da prova, os editais, a formação médica, a residência, os protocolos do seu serviço nem o julgamento clínico. Para inscrição, programa, datas e critérios de correção, valem as informações oficiais das bancas.</I>
       <I n="4.3"><strong>Inteligência artificial e possibilidade de erro.</strong> O conteúdo com apoio de IA parte das obras indicadas em cada comentário ou resumo. Mesmo assim, pode trazer afirmações incorretas, desatualizadas ou incompletas. A citação de uma obra indica a base consultada, e não que cada frase esteja literalmente nela. Há também divergências legítimas entre autores, edições e serviços.</I>
       <I n="4.4"><strong>Revisão e relato.</strong> O acervo é corrigido aos poucos. A indicação de que um texto passou por revisão médica individual só aparece quando essa revisão existiu. Erros podem ser relatados na própria questão, na avaliação do comentário ou pelo <Canal/>.</I>
-      <I n="4.5"><strong>Doses, calculadoras e vacinas.</strong> Doses, escores, curvas, calendários e resultados de calculadoras aparecem para estudo. As calculadoras estão em teste. Não use nenhum deles para prescrever, vacinar ou decidir a conduta de uma criança.</I>
+      <I n="4.5"><strong>Doses, calculadoras e vacinas.</strong> Doses, escores, curvas, calendários e resultados de calculadoras existem só para estudo. As calculadoras não são produto para saúde nem sistema de apoio à decisão clínica, podem conter erros e não passaram, uma a uma, por revisão médica. Não use nenhum desses recursos para diagnosticar, prescrever, vacinar ou decidir a conduta de uma criança. Quem calcula deve refazer a conta, conferir na fonte, na bula e no protocolo do serviço e analisar cada caso. A decisão clínica e a responsabilidade profissional por ela são do médico que atende. O aceite pedido antes do uso confirma que você leu este aviso.</I>
       <I n="4.6"><strong>Sem relação médico-paciente.</strong> O site não presta assistência, teleconsulta, diagnóstico ou prescrição. Quem tiver dúvida sobre a própria saúde ou a de uma criança deve procurar atendimento médico.</I></section>
 
     <section><h2>5. Origem do acervo e citação de fontes</h2>
@@ -78,7 +78,7 @@ export default function Termos(){
       <I n="9.4">O descumprimento pode levar às medidas da cláusula 15, sem prejuízo da reparação dos danos, na forma da lei.</I></section>
 
     <section><h2>10. Ranking e áreas compartilhadas</h2>
-      <I n="10.1"><strong>Ranking.</strong> A participação é opcional. Só entra quem escolhe participar na página do <a href="#/ranking">Ranking</a>, e dá para sair quando quiser. A turma vê o apelido escolhido, o total de questões diferentes respondidas e a posição. Nunca aparecem e-mail, respostas dadas ou percentual de acerto.</I>
+      <I n="10.1"><strong>Ranking.</strong> A participação é opcional. Só entra quem escolhe participar na página do <a href="#/ranking">Ranking</a>, e dá para sair quando quiser. A turma vê o apelido escolhido, o total de questões diferentes respondidas e a posição, além dos emblemas e dos dias seguidos de estudo se você escolher mostrar. Quem não tem conta vê só as iniciais do apelido, o total e a posição. Nunca aparecem e-mail, respostas dadas ou percentual de acerto.</I>
       <I n="10.2"><strong>Apelidos.</strong> O apelido não pode ser ofensivo, discriminatório, enganoso, trazer dados de outra pessoa ou se passar por alguém. O Ped Questões pode recusar ou retirar apelidos que violem esta regra e tirar do ranking contas que o manipulem.</I>
       <I n="10.3"><strong>Como a turma respondeu.</strong> Essas estatísticas são exibidas só de forma agregada, a partir de 3 pessoas, sem identificar ninguém.</I></section>
 

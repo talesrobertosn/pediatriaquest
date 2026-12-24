@@ -131,3 +131,24 @@ export function usarPresentes(){
   },[mesa]);
   return lista;
 }
+
+type Gravavel="metas"|"anotacoes"|"foraPublico"|"relatos"|"notasRelatos"|"acesso"|"planoServidor";
+/** Grava e confere a resposta com o mesmo contrato da leitura. "funcao" só muda quando gravar e ler são funções separadas. */
+export function usarGravar<K extends Gravavel>(id:K){
+  const mesa=usarMesa();
+  return async(argumentos:Record<string,unknown>,funcao?:string):Promise<{certo:boolean;codigo?:string}>=>{
+    let codigo:string|undefined;
+    const r=await lerFonte(id,async f=>{
+      const {data,error}=await (await cliente()).rpc(funcao??f,argumentos);
+      codigo=error?.code;
+      return {data,error};
+    });
+    if(r.estado==="pronto")mesa.trocar(id,r);
+    return {certo:r.estado==="pronto",codigo:codigo??(r.estado==="pronto"?undefined:r.estado)};
+  };
+}
+/** Consulta uma fonte de novo sem mexer nas outras. */
+export function usarReler(id:IdFonte){
+  const mesa=usarMesa();
+  return async()=>{const r=await lerFonte(id,async(f,a)=>(await cliente()).rpc(f,a));mesa.trocar(id,r);return r.estado==="pronto"};
+}

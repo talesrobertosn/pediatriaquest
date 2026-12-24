@@ -44,7 +44,7 @@ function EscolherVitrine({aoFechar,ganhos,atuais,salvar}:{aoFechar:()=>void;ganh
     <div className="arm-janela__corpo">
       <button type="button" className="arm-janela__fechar" aria-label="Fechar" onClick={()=>ref.current?.close()}><X size={20}/></button>
       <div><p className="cad-olho">Vitrine</p><h2>Escolha até {VITRINE_MAXIMO} emblemas</h2>
-        <p>Eles aparecem na sua ficha, em Minha página. Ficam guardados só neste aparelho.</p></div>
+        <p>Eles aparecem na sua ficha, em Minha página. Ficam guardados só neste aparelho. Para o ranking, a escolha é feita na página do Ranking.</p></div>
       <div className="arm-slots arm-slots--janela" aria-label="Escolhidos">
         {Array.from({length:VITRINE_MAXIMO},(_,i)=>{const e=ganhos.find(g=>g.id===escolhidos[i]);
           return <span key={i} className={"arm-slot"+(e?" arm-slot--cheio":"")}>{e?<Medalha id={e.id} tamanho={48} rotulo={e.nome}/>:<span aria-hidden="true">{i+1}</span>}</span>})}
@@ -150,7 +150,7 @@ export function Conquistas({dados,questoes,iniciar}:PainelProps){
         <img className="arm-misterio" src={bau} alt="" width={84} height={84} decoding="async" loading="lazy"/>
         <span><strong>{secretas} {secretas===1?"conquista secreta":"conquistas secretas"}</strong><small>Elas se revelam quando você as desbloqueia. Continue estudando.</small></span>
       </div>}
-      <p className="arm-nota">Dados deste navegador, no horário de Brasília. <a href="#/minha-pagina/preferencias">Avisos de conquista</a> · <a href="#/minha-pagina">Minha página</a></p>
+      <p className="arm-nota">Dados deste navegador, no horário de Brasília. <a href="#/minha-pagina/preferencias">Avisos de conquista</a> · <a href="#/ranking">Ranking da turma</a> · <a href="#/minha-pagina">Minha página</a></p>
     </div>
     {escolhendo&&<EscolherVitrine aoFechar={()=>escolher(false)} ganhos={ganhos} atuais={vitrine} salvar={salvar}/>}
   </section>;

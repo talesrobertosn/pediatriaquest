@@ -6,6 +6,8 @@ import {maisDeQuestoes} from "../../src/totalQuestoes.ts";
 import {categoria,type Categoria} from "../../src/treino/categorias.ts";
 import {listaProgramas,programas,programasDe,type Programa} from "../../src/treino/programasR4.ts";
 import {objetivos} from "./objetivos.ts";
+import {numerosDe} from "./r4/numeros.ts";
+import {textos} from "./r4/textos.ts";
 
 /**
  * Páginas para quem chega pela busca, no modelo do Orto Questões: uma por objetivo, prova, tema, questão comentada do
@@ -45,6 +47,12 @@ const ENDERECO:Record<Programa,string>={alergia:"alergia-e-imunologia",cardiolog
   hemato:"hematologia",infectologia:"infectologia",adolescente:"medicina-do-adolescente",intensiva:"medicina-intensiva",nefrologia:"nefrologia",neonatologia:"neonatologia",
   neurologia:"neurologia",nutrologia:"nutrologia",oncologia:"oncologia",pneumo:"pneumologia",reumatologia:"reumatologia",geral:"pediatria-geral"};
 const nomePrograma=(id:Programa)=>id==="geral"?"Pré-requisito em Pediatria, provas gerais":programas[id];
+/** Texto da especialidade, com os números do acervo de hoje. Se uma afirmação deixou de valer, a página sai sem ele e o teste acusa. */
+function textoR4(id:Programa){
+  if(id==="geral")return null;
+  try{return textos[id](numerosDe(id))}
+  catch(erro){console.warn("Texto de R4 fora da página,",id+":",(erro as Error).message);return null}
+}
 const SEM_PAGINA=/^(Outros|Fora da pediatria|Sem subtema)$/;
 const PEDE_FIGURA=/figura|imagem|imagens|gráfico|abaixo|acima|a seguir|ao lado|tabela|traçado|foto|caso anterior/i;
 
@@ -168,15 +176,16 @@ ${corpo}
   // Quem busca "prova de R4 de neonatologia" ou "Enare pediatria" cai direto na lista certa.
   const R4=objetivos.find(o=>o.grupo==="r4")!;
   for(const [e,l] of porEspecialidade){
-    const q=l.flatMap(p=>daProva.get(p.id)??[]),nome=nomePrograma(e),geral=e==="geral",juntas=geral?0:l.filter(p=>programasDe(p.id).length>1).length;
+    const q=l.flatMap(p=>daProva.get(p.id)??[]),nome=nomePrograma(e),geral=e==="geral",escrito=textoR4(e),juntas=geral?0:l.filter(p=>programasDe(p.id).length>1).length;
     pagina(rotaEspecialidade(e),geral?"R4 de pediatria: provas gerais com gabarito":`R4 de ${nome}: provas e gabarito`,
       geral?`${conta(l.length,"prova","provas")} de R4 com pré-requisito em Pediatria, de ${anos(l)}, com gabarito.`
         :`${conta(l.length,"prova","provas")} de residência que ${l.length===1?"seleciona":"selecionam"} para ${nome}, de ${anos(l)}, com gabarito.`,[[R4.caminho,R4.nome]],geral?nome:"R4: "+nome,
       `<p class="numeros"><strong>${conta(l.length,"prova","provas")}</strong>, de ${anos(l)}.</p>`
       +(geral?"<p>São provas de R4 com pré-requisito em Pediatria em que o programa da vaga ainda não foi identificado no caderno.</p>"
-        :`<p>Estas provas selecionam para ${escapar(nome)}. Elas cobram pediatria geral e, em parte, a especialidade. Algumas podem estar incompletas no acervo.</p>`)
-      +(juntas?`<p>${conta(juntas,"dessas provas também seleciona","dessas provas também selecionam")} para outras áreas.</p>`:"")
+        :escrito?`<p>${escapar(escrito.abertura)}</p>`:`<p>Estas provas selecionam para ${escapar(nome)}. Elas cobram pediatria geral e, em parte, a especialidade. Algumas podem estar incompletas no acervo.</p>`)
+      +(juntas&&!escrito?`<p>${conta(juntas,"dessas provas também seleciona","dessas provas também selecionam")} para outras áreas.</p>`:"")
       +app("treinar?prova=externa&categoria=r4&programa="+e,"Treinar com estas provas")
+      +(escrito?`<h2>Quem seleciona para ${escapar(nome)}</h2><p>${escapar(escrito.quemOferece)}</p><h2>Como cobram</h2><p>${escapar(escrito.comoCobram)}</p><p>${escapar(escrito.observacao)}</p>`:"")
       +"<h2>Provas com gabarito</h2>"+lista(l.map(linkProva),"lista-busca colunas")
       +"<h2>O que mais caiu</h2>"+ordem(emOrdem(q).slice(0,15))
       +(q.some(serve)?"<h2>Questões com gabarito</h2>"+q.filter(serve).slice(0,4).map(amostra).join(""):"")
@@ -248,8 +257,8 @@ ${corpo}
       +"<h2>Continue</h2>"+lista([...(antes?[a(rotaQuestao(antes),`Questão ${antes.q.numero} do TEP ${antes.prova.ano}`)]:[]),...(depois?[a(rotaQuestao(depois),`Questão ${depois.q.numero} do TEP ${depois.prova.ano}`)]:[]),...(s&&porTema.has(s)?[a(rotaTema(s),"Mais questões de "+s)]:[])]));
   }
 
-  // Calculadoras: o aviso de teste acompanha cada uma, como no aplicativo.
-  const AVISO="<p class=\"aviso\"><strong>Versão de teste.</strong> As calculadoras ainda não foram revisadas pela pediatra. Não use com paciente.</p>";
+  // Calculadoras: o aviso de uso só para estudo acompanha cada uma, como no aplicativo.
+  const AVISO="<p class=\"aviso\"><strong>Apenas para estudo.</strong> Não use para decidir a conduta de um paciente. Analise caso a caso e confira na fonte: a decisão clínica é de quem atende.</p>";
   const CALC:[string,string]=["calculadoras-pediatricas/","Calculadoras pediátricas"];
   pagina(CALC[0],"Calculadoras pediátricas: escores e curvas de crescimento",`${ferramentas.length} calculadoras de pediatria para estudo: Apgar, PECARN, Holliday-Segar, TIG, Phoenix, pressão arterial e curvas de crescimento.`,[],CALC[1],
     AVISO+"<p>Escores, contas e curvas que aparecem na prova e no plantão, com a fonte de cada um.</p>"+app("calculadoras","Abrir as calculadoras")

@@ -1,3 +1,4 @@
+import {Retrato} from "../../componentes/Retrato";
 import {useId,useState,type ReactNode} from "react";
 import {CircleAlert,Info,Lock,Search,TriangleAlert} from "lucide-react";
 import {numero} from "../indicadores";
@@ -10,7 +11,7 @@ export function Cabeca({parte,titulo,pergunta,acoes,arte,cena}:{parte:Parte;titu
   const area=areas.find(a=>a.id===parte.area)!.nome;
   return <header className={"pn-cabeca"+(cena?" com-cena":"")}>
     {cena&&<img className="pn-cena" src={cena} alt="" width="1254" height="410" decoding="async" {...{fetchpriority:"high"}} draggable={false}/>}
-    {arte&&<img src={arte} alt="" width="76" height="76" loading="lazy" decoding="async"/>}
+    {arte&&<Retrato cena="leitura" src={arte} alt="" width="76" height="76" loading="lazy" decoding="async"/>}
     <div>{area!==(titulo??parte.nome)&&<small>{area}</small>}<h1>{titulo??parte.nome}</h1><p>{pergunta??parte.pergunta}</p></div>
     {acoes&&<div className="pn-acoes">{acoes}</div>}
   </header>;
@@ -58,7 +59,7 @@ export type Promessa={oque:string;itens:string[]};
 /** Sem a função no servidor: diz o que vai aparecer, sem número nenhum. */
 export function NaoLigado({oque,itens,curto}:Promessa&{curto?:boolean}){
   return <section className={"pn-desligado"+(curto?" curto":"")} role="status">
-    {!curto&&<img src={tata} alt="" width="104" height="104" loading="lazy" decoding="async"/>}
+    {!curto&&<Retrato cena="descanso" src={tata} alt="" width="104" height="104" loading="lazy" decoding="async"/>}
     <div><Selo tom="aviso">Ainda não ligado</Selo><h2>{oque}</h2>
       <p>O servidor ainda não entrega estes dados. Quando entregar, aparecem aqui:</p>
       <ul>{itens.map(i=><li key={i}>{i}</li>)}</ul></div>

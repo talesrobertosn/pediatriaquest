@@ -1,3 +1,4 @@
+import {Retrato} from "../../componentes/Retrato";
 import {useDeferredValue,useMemo,useState} from "react";
 import {Clock3} from "lucide-react";
 import {useTurma} from "../../componentes/Turma";
@@ -12,10 +13,10 @@ import {Personalizar} from "./Personalizar";
 const fundos=import.meta.glob("../../arte/casa/cronograma-capa-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 const gigis=import.meta.glob("../../arte/turma/cronograma-gigi-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 export const cenario=(escuro:boolean)=>fundos[`../../arte/casa/cronograma-capa-${escuro?"noite":"dia"}.webp`];
-/** A cena do topo: a estufa em formato de capa (dia e noite) e a Gigi com o calendário, parada. */
+/** A cena do topo: a estufa em formato de capa (dia e noite) e a Gigi com o calendário. */
 export function CenaTopo({escuro,pose}:{escuro:boolean;pose:"marca"|"folga"|"feito"}){
   return <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" width={1800} height={600} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
-    <img className="cg-topo__gigi" src={gigis[`../../arte/turma/cronograma-gigi-${pose}.webp`]} alt="" width={400} height={400} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>;
+    <Retrato cena={pose==="feito"?"alegria":pose==="folga"?"descanso":"leitura"} className="cg-topo__gigi" src={gigis[`../../arte/turma/cronograma-gigi-${pose}.webp`]} alt="" width={400} height={400} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>;
 }
 const ritmos=[{min:30,nome:"Leve",texto:"Para encaixar entre plantões e manter o hábito."},
   {min:60,nome:"Firme",texto:"Uma hora por dia, com espaço para rever o que errou."},
@@ -82,7 +83,7 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
                 aria-describedby="cg-data-ajuda" onChange={e=>definirData(e.target.value)}/></label>
             <p className="cg-nota" id="cg-data-ajuda">A data sugerida para o TEP é uma estimativa. Confira o edital e ajuste a data da sua prova.</p>
             {!!data && !dataValida && !semData && <p className="cg-nota cg-nota--erro" role="alert">Escolha uma data entre amanhã e os próximos dois anos.</p>}
-            {dataValida && !semData && <p className="cg-form__resumo"><Clock3 size={15}/> Faltam <b>{diasEntre(hoje,data)} dias</b> até a prova.</p>}
+            {dataValida && !semData && <p className="cg-form__resumo"><Clock3 size={15}/> {diasEntre(hoje,data)===1?<>Falta <b>1 dia</b></>:<>Faltam <b>{diasEntre(hoje,data)} dias</b></>} até a prova.</p>}
             <label className="cg-caixinha"><input type="checkbox" checked={semData} onChange={e=>definirSemData(e.target.checked)}/>
               <span><b>Ainda não sei a data</b><br/>O plano segue pelo tempo diário, sem contar os dias. Você informa a data quando souber.</span></label>
           </div>

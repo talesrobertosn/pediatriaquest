@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { Clock3 } from "lucide-react";
 import { niveisCalendario, type DiaCalendario, type Evento } from "./calculos";
 import type { Rodada } from "../historico";
-import { FUSO_DIA, diaDaSemana } from "../../util/dia";
+import { diaDaSemana } from "../../util/dia";
 import { tempo } from "./metricas";
 
 /*
@@ -12,8 +12,10 @@ import { tempo } from "./metricas";
 
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const SEMANA = ["seg", "", "qua", "", "sex", "", ""];
-const formato = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: FUSO_DIA });
-const dataLonga = (em: number) => formato.format(em);
+const LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+/** "quarta-feira, 23 de dezembro", à mão: são 364 quadrados, e o formatador do navegador pesa no celular. */
+const dataLonga = (chave: string) => `${DIAS[diaDaSemana(chave)]}, ${Number(chave.slice(8))} de ${LONGOS[Number(chave.slice(5, 7)) - 1]}`;
 
 export function Calendario({ dias, eventos, sessoes, treinarTema }: { dias: DiaCalendario[]; eventos: Evento[]; sessoes: Rodada[]; treinarTema: (tema: string) => void }) {
   const nivel = useMemo(() => niveisCalendario(dias), [dias]);
@@ -62,7 +64,7 @@ export function Calendario({ dias, eventos, sessoes, treinarTema }: { dias: DiaC
     <section className="ds-cartao cal" aria-labelledby="cal-titulo">
       <div className="ds-cartao__cabeca">
         <h3 id="cal-titulo">Seu ano de estudo</h3>
-        <p>{total.toLocaleString("pt-BR")} {total === 1 ? "resposta" : "respostas"} em {ativos.length} {ativos.length === 1 ? "dia" : "dias"} de estudo nas últimas 52 semanas{melhor && ativos.length > 1 ? `. O dia mais forte foi ${dataLonga(melhor.inicio)}, com ${melhor.n}` : ""}.</p>
+        <p>{total.toLocaleString("pt-BR")} {total === 1 ? "resposta" : "respostas"} em {ativos.length} {ativos.length === 1 ? "dia" : "dias"} de estudo em 52 semanas{melhor && ativos.length > 1 ? `. O mais forte foi ${dataLonga(melhor.chave)}, com ${melhor.n}` : ""}.</p>
       </div>
       <div className="cal__rolagem" ref={rolagem} tabIndex={-1}>
         <div className="cal__grade" style={{ gridTemplateColumns: `2rem repeat(${colunas}, var(--cal-q))` }}>
@@ -76,8 +78,8 @@ export function Calendario({ dias, eventos, sessoes, treinarTema }: { dias: DiaC
               if (!d) return <span key={i} />;
               const pct = d.corrigidas ? Math.round((d.certas / d.corrigidas) * 100) : null;
               return <button key={i} type="button" data-dia={d.chave} className={`cal__dia cal__dia--${nivel(d.n)}` + (d.chave === escolhido ? " cal__dia--escolhido" : "") + (d.chave === hoje.chave ? " cal__dia--hoje" : "")}
-                aria-label={`${dataLonga(d.inicio)}: ${d.n} ${d.n === 1 ? "resposta" : "respostas"}${pct !== null ? `, ${pct}% de acerto` : ""}`}
-                title={`${dataLonga(d.inicio)}: ${d.n} ${d.n === 1 ? "resposta" : "respostas"}`}
+                aria-label={`${dataLonga(d.chave)}: ${d.n} ${d.n === 1 ? "resposta" : "respostas"}${pct !== null ? `, ${pct}% de acerto` : ""}`}
+                title={`${dataLonga(d.chave)}: ${d.n} ${d.n === 1 ? "resposta" : "respostas"}`}
                 aria-pressed={d.chave === escolhido} tabIndex={d.chave === escolhido ? 0 : -1}
                 onClick={() => definirEscolhido(d.chave)} onKeyDown={(e) => mover(e, i)} />;
             })}
@@ -87,7 +89,7 @@ export function Calendario({ dias, eventos, sessoes, treinarTema }: { dias: DiaC
       <div className="cal__legenda" aria-hidden="true">menos {[0, 1, 2, 3, 4].map((q) => <i key={q} className={`cal__dia cal__dia--${q}`} />)} mais</div>
 
       <div className="cal__detalhe" aria-live="polite">
-        <h4>{dataLonga(dia.inicio)}</h4>
+        <h4>{dataLonga(dia.chave)}</h4>
         {dia.n === 0 ? <p className="ds-vazio">Nenhuma resposta neste dia.</p> : <>
           <dl className="cal__numeros">
             <div><dt>Respostas</dt><dd>{dia.n}</dd></div>

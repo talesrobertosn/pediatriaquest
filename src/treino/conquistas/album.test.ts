@@ -11,15 +11,31 @@ const t=(id:string,certa=true,data=agora-1000):Tentativa=>({id,data,modo:"treino
 const dados=(historico:Tentativa[]):Dados=>({historico,notas:{},favoritas:[]});
 
 describe("Armário de emblemas",()=>{
-  it("cada um dos 24 emblemas ilustrados tem regra e pertence a uma só família",()=>{
+  it("cada um dos 36 emblemas ilustrados tem regra e pertence a uma só família",()=>{
     const ids=calcular(dados([]),[],[],agora).emblemas.map(e=>e.id).sort((a,b)=>a-b);
-    expect(ids).toEqual(Array.from({length:24},(_,i)=>i+1));
+    expect(ids).toEqual(Array.from({length:36},(_,i)=>i+1));
     expect(FAMILIAS.flatMap(f=>[...f.ids]).sort((a,b)=>a-b)).toEqual(ids);
   });
-  it("o que não tem regra implementável fica em breve, sem ser conquistado",()=>{
-    const e=calcular(dados([]),[],[],agora,false,{lidos:99}).emblemas.find(x=>x.id===18)!;
-    expect(e.emBreve).toBe(true);
-    expect(e.ganhou).toBe(false);
+  it("série de acertos, erros corrigidos e cartões contam o que foi feito",()=>{
+    const id=(n:number)=>"p:"+n,questoes=Array.from({length:30},(_,i)=>q(i+1,"Neonatologia"));
+    const erros=questoes.map((x,i)=>t(x.id,false,agora-90000+i)),acertos=questoes.slice(0,25).map((x,i)=>t(x.id,true,agora-50000+i));
+    const v=(h:Tentativa[],n:number,extra={})=>calcular(dados(h),questoes,[],agora,false,extra).emblemas.find(e=>e.id===n)!;
+    expect(v(acertos,30).valor).toBe(0);
+    expect(v([...erros,...acertos],30)).toMatchObject({valor:25,ganhou:true});
+    expect(v([...erros,t(id(1)),t(id(1))],30).valor).toBe(1);
+    expect(v([...acertos.slice(0,9),t(id(30),false,agora-40000),t(id(1),true,agora-39000)],29)).toMatchObject({valor:9,ganhou:false});
+    expect(v([...erros,...acertos],33)).toMatchObject({valor:55,ganhou:true});
+    expect(v([],18,{cartoes:10}).ganhou).toBe(true);
+  });
+  it("a nota do simulado pede 20 questões e ignora anulada e discursiva",()=>{
+    const questoes=Array.from({length:22},(_,i)=>({...q(i+1,"Neonatologia"),gabarito:i<20?"A":i===20?"ANULADA":""}));
+    const sessao=(certas:number,n=22)=>{const ids=questoes.slice(0,n).map(x=>x.id);
+      return {rodada:{chave:"a",inicio:agora,ids,modo:"simulado" as const,titulo:"S"},estado:{pos:0,fim:true,limite:0,decorrido:1,inicio:agora,pausada:false,assinatura:"simulado:"+ids.join("|"),
+        itens:Object.fromEntries(ids.map((x,i)=>[x,{valor:i<certas?"A":"B"}]))}}};
+    const v=(...a:Parameters<typeof sessao>)=>calcular(dados([]),questoes,[sessao(...a)],agora).emblemas.find(e=>e.id===34)!;
+    expect(v(14)).toMatchObject({valor:70,ganhou:true});
+    expect(v(13).ganhou).toBe(false);
+    expect(v(19,19).valor).toBe(0);
   });
   it("leituras, área concluída e banco do cronograma vêm de dados reais",()=>{
     const questoes=[q(1,"Neonatologia"),q(2,"Neonatologia"),q(3,"Imunizações")];

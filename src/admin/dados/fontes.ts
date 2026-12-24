@@ -1,6 +1,6 @@
 import type {Pessoa,Dia} from "../pessoas";
 import type {Relato} from "../triagem";
-import type {ResumoNota} from "../../treino/notasComentario";
+import type {NotaRecente,ResumoNota} from "../../treino/notasComentario";
 import {ehPlano,type IdPlano} from "./dinheiro";
 
 /**
@@ -64,7 +64,20 @@ export type Fontes={
   sinais:Sinal[];agora:EstudoDoDia;decisoes:Decisao[];auditoria:Divergencia[];
   emailsHoje:EmailEnviado[];emailsHistorico:EmailEnviado[];cartas:CartasPainel;
   configuracao:Configuracao;uso:UsoServidor;permanencia:Permanencia;
+}&FontesGestao;
+/** Crescimento, metas, conteúdo e ajustes (migrações 20261224070000 a 20261224072000). */
+type FontesGestao={
+  jornada:{dias:{dia:string;pessoas:number;respostas:number}[];contas:{conta:string;primeira:string|null;decima:string|null;ultima:string|null;cartoes:number}[]};
+  desempenho:{questao:string;pessoas:number;acertos:number;agora:number}[];
+  metas:{mes:string;cadastros:number|null;assinaturas:number|null;recebido:number|null;ativos:number|null;mensal:number|null;editado:string}[];
+  anotacoes:{id:number;dia:string;texto:string}[];
+  foraPublico:{conta:string;motivo:string|null;marcada:string}[];
+  notasRelatos:{relato:number;nota:string;mudou:string}[];
+  avaliacoes:(NotaRecente&{usuario:string|null})[];
+  acesso:Acesso&{atualizado:string;antigas_antes:string|null;antigas_ate:string|null;antigas:number;mudancas:{em:string;autor:string|null;antes:Acesso;depois:Acesso}[]};
+  planoServidor:{plano:"free"|"pro"|null;mudou:string|null};
 };
+export type Acesso={vendas:boolean;limite:boolean;questoes:number;flashcards:number};
 export type IdFonte=keyof Fontes;
 export type Leitura<T>={estado:"pronto";dados:T}|{estado:"ausente"|"restrito"|"falha"};
 
@@ -88,6 +101,7 @@ const email=lista(forma({id:cadeia,modelo:cadeia,assunto:cadeia,para:ou(cadeia),
 
 /** As mesmas conferências servem para a ficha, que lê uma conta por vez (ficha.ts). */
 export const confere={cadeia,logico,contagem,instante,dia,plano,meio,ou,um,lista,forma};
+const acesso=forma({vendas:logico,limite:logico,questoes:contagem,flashcards:contagem});
 
 export const definicoes:Record<IdFonte,{funcao:string;argumentos?:Record<string,unknown>;valida:Teste}>={
   pessoas:{funcao:"ped_estudo_admin",argumentos:{modo:"pessoas"},valida:lista(forma({id:cadeia,nome:ou(cadeia),email:ou(cadeia),cadastro:instante,
@@ -123,7 +137,20 @@ export const definicoes:Record<IdFonte,{funcao:string;argumentos?:Record<string,
     tabelas:lista(forma({nome:cadeia,bytes:contagem,linhas:contagem})),baldes:lista(forma({nome:cadeia,arquivos:contagem,bytes:contagem}))})},
   permanencia:{funcao:"ped_crescimento_admin",valida:forma({semanas:lista(forma({inicio:dia,contas:contagem,voltaram:lista(ou(contagem))})),
     origens:lista(forma({origem:cadeia,contas:contagem})),
-    horas:lista(forma({dia:v=>contagem(v)&&(v as number)<7,hora:v=>contagem(v)&&(v as number)<24,respostas:contagem}))})}
+    horas:lista(forma({dia:v=>contagem(v)&&(v as number)<7,hora:v=>contagem(v)&&(v as number)<24,respostas:contagem}))})},
+  jornada:{funcao:"ped_jornada_admin",valida:forma({dias:lista(forma({dia,pessoas:contagem,respostas:contagem})),
+    contas:lista(forma({conta:cadeia,primeira:ou(instante),decima:ou(instante),ultima:ou(instante),cartoes:contagem}))})},
+  desempenho:{funcao:"ped_desempenho_questoes_admin",valida:lista(v=>forma({questao:cadeia,pessoas:contagem,acertos:contagem,agora:contagem})(v)&&
+    (v as {acertos:number;pessoas:number}).acertos<=(v as {pessoas:number}).pessoas)},
+  metas:{funcao:"ped_metas_admin",valida:lista(forma({mes:v=>typeof v==="string"&&/^\d{4}-\d{2}$/.test(v),cadastros:ou(contagem),assinaturas:ou(contagem),
+    recebido:ou(contagem),ativos:ou(contagem),mensal:ou(contagem),editado:instante}))},
+  anotacoes:{funcao:"ped_anotacoes_admin",valida:lista(forma({id:contagem,dia,texto:cadeia}))},
+  foraPublico:{funcao:"ped_fora_publico_admin",valida:lista(forma({conta:cadeia,motivo:ou(cadeia),marcada:instante}))},
+  notasRelatos:{funcao:"ped_relatos_notas_admin",valida:lista(forma({relato:contagem,nota:cadeia,mudou:instante}))},
+  avaliacoes:{funcao:"ped_avaliacoes_comentario_admin",valida:lista(forma({id_questao:cadeia,atualizado_em:instante}))},
+  acesso:{funcao:"ped_acesso_admin",valida:v=>acesso(v)&&forma({atualizado:instante,antigas_antes:ou(instante),antigas_ate:ou(instante),antigas:contagem,
+    mudancas:lista(forma({em:instante,autor:ou(cadeia),antes:acesso,depois:acesso}))})(v)},
+  planoServidor:{funcao:"ped_servidor_plano_admin",valida:forma({plano:ou(um("free","pro")),mudou:ou(instante)})}
 };
 
 export type Consulta=(funcao:string,argumentos?:Record<string,unknown>)=>PromiseLike<{data:unknown;error:{code?:string}|null}>;

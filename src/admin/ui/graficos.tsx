@@ -44,10 +44,10 @@ export function Barras({itens,total,formato=numero}:{itens:{nome:string;valor:nu
     <strong>{formato(valor)}{total?<small>{Math.round(100*valor/total)}%</small>:null}</strong></li>)}</ol>;
 }
 const semana=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
-export function Horarios({horas}:{horas:{dia:number;hora:number;respostas:number}[]}){
+export function Horarios({horas,titulo="Respostas por dia da semana e hora"}:{horas:{dia:number;hora:number;respostas:number}[];titulo?:string}){
   const maior=Math.max(1,...horas.map(h=>h.respostas));
   const valor=(d:number,h:number)=>horas.find(x=>x.dia===d&&x.hora===h)?.respostas??0;
-  return <div className="pn-horarios"><table><caption className="pn-leitor">Respostas por dia da semana e hora</caption>
+  return <div className="pn-horarios"><table><caption className="pn-leitor">{titulo}</caption>
     <thead><tr><td/>{Array.from({length:24},(_,h)=><th key={h} scope="col">{h%3?<span className="pn-leitor">{h}h</span>:h+"h"}</th>)}</tr></thead>
     <tbody>{semana.map((n,d)=><tr key={n}><th scope="row">{n}</th>{Array.from({length:24},(_,h)=>{const v=valor(d,h);return <td key={h} title={n+", "+h+"h: "+numero(v)} style={{"--f":Math.round(100*v/maior)+"%"} as CSSProperties}><span className="pn-leitor">{numero(v)}</span></td>})}</tr>)}</tbody></table></div>;
 }
