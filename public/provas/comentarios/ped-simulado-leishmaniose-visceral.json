@@ -1,0 +1,569 @@
+{
+ "1": {
+  "conceito": "Um detalhe deste caso foi posto para fazer você desistir da resposta: a família nunca saiu da cidade. Quem aprendeu que calazar é doença de sítio risca a hipótese na primeira linha.\n\n### O mapa mudou\n\nCalazar é o outro nome da leishmaniose visceral, infecção causada no Brasil pela Leishmania infantum. Até a década de 1980 ela era quase só rural. Depois chegou às cidades médias e grandes e hoje aparece nas cinco regiões do país [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986]]. ==Morar na capital não afasta leishmaniose visceral.== O cão é a principal fonte de infecção na área urbana, e o caso faz questão de citar os cães [[cap. 17, p. 1986]].\n\nA idade também combina: 58% dos doentes têm menos de 10 anos [[cap. 17, p. 1986]].\n\n### Como montar a hipótese à beira do leito\n\nO ponto de partida é curto: ==febre com baço grande, com ou sem fígado grande, obriga a pensar em leishmaniose visceral== [[cap. 17, p. 1987]]. Em volta desse núcleo aparecem:\n\n- febre irregular que se arrasta por semanas;\n- palidez e emagrecimento progressivos;\n- sangramentos, como epistaxe, gengivorragia e petéquias;\n- queda das três linhagens do sangue, a **pancitopenia**.\n\nPor que tudo isso junto? O parasita vive dentro dos macrófagos. Onde há muito macrófago, há doença: baço, fígado e medula óssea [[cap. 17, p. 1986]]. O baço cresce, e a medula ocupada produz menos.\n\n### O tempo é a melhor pista\n\nSete semanas de febre separam este menino de quase toda virose. O Nelson descreve baço muito grande, febre alta e caquexia que se instalam de 3 a 6 meses após o início, embora até 20% dos doentes tenham curso rápido, de 1 mês [[Nelson, 22ª ed., cap. 331, p. 2159]]. Um quadro no meio do caminho, como este, já pede investigação.\n\n### Mude um dado\n\n- Mesmo menino, com viagem recente à Amazônia: malária sobe na lista e a gota espessa entra na primeira coleta.\n- Mesmo menino, com dor óssea que o impede de andar e gânglios em várias cadeias: leucemia passa à frente, e o mielograma responde às duas perguntas.\n\n> **Na prova:** semanas de febre, baço enorme e três linhagens baixas são calazar até o exame dizer outra coisa, na roça ou na capital.\n\n### Por que esta questão foi criada\n\nO TEP de 2010, na questão 45, trouxe um pré-escolar do interior do Ceará com febre arrastada, baço grande e as três séries baixas, e pediu o diagnóstico. Aqui o menino mora na capital, para testar se você conhece a doença ou só o cenário antigo dela.",
+  "correta": "**B: Leishmaniose visceral, que hoje também se transmite na cidade.** O caso reúne febre prolongada, emagrecimento, baço muito aumentado, sangramento na pele e pancitopenia, o retrato descrito no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987]]. A urbanização explica o endereço [[cap. 17, p. 1986]]. Falta confirmar, com pesquisa do parasita ou teste sorológico, mas a hipótese já é forte o bastante para internar e investigar no mesmo dia.",
+  "incorretas": {
+   "A": "**Malária.** Dá febre, anemia e baço grande, por isso seduz. O hemograma ajuda a separar: na malária, os leucócitos costumam estar normais ou altos [[Nelson, 22ª ed., cap. 334, p. 2171]], e aqui estão em 2.600. A história também não traz exposição a área com transmissão. Se houvesse viagem à região amazônica, a pesquisa de Plasmodium seria obrigatória já na primeira coleta, porque o tratamento da malária não pode esperar.",
+   "C": "**Esquistossomose aguda.** Surge de 4 a 8 semanas após o contato com a água e se parece com uma reação alérgica: febre de início súbito, calafrios, tosse e ==eosinofilia== [[Nelson, 22ª ed., cap. 346, p. 2212 e 2213]]. Não explica leucócitos tão baixos. A forma crônica pode aumentar muito o baço, por hipertensão portal, mas sem esta febre diária. Seria a escolha se o enunciado falasse de banho de rio, urticária e eosinófilos altos.",
+   "D": "**Dengue grave.** Leucopenia, plaquetas baixas e petéquias lembram mesmo a dengue. O relógio desmente: dengue se resolve em dias, e este menino tem febre há sete semanas. O baço 9 cm abaixo do rebordo também pertence a uma doença que teve tempo para fazê-lo crescer. A opção funcionaria com quatro ou cinco dias de febre e fígado pouco aumentado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1986 e 1987 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2159"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 334 (Malaria)",
+    "pagina": "2171"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 346 (Schistosomiasis)",
+    "pagina": "2212 e 2213"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "Quatro combinações possíveis e só uma tem a assinatura do calazar. Dá para chegar a ela sem decorar, seguindo o que o parasita faz com o sistema imune e com a nutrição.\n\n### Muito anticorpo, pouca defesa\n\nA Leishmania vive dentro do macrófago. Para matá-la ali dentro, o corpo precisa da **imunidade celular**: linfócitos T que liberam interferon-gama e ativam o macrófago [[Nelson, 22ª ed., cap. 331, p. 2157]]. No doente com calazar essa resposta está reduzida ou desviada, com muita interleucina 10, que freia o macrófago [[cap. 331, p. 2157]].\n\nO outro braço da imunidade, o dos anticorpos, continua trabalhando. E trabalha demais. O Nelson descreve globulinas acima de 5 g/dL, sobretudo imunoglobulina G [[cap. 331, p. 2159]]. Só que o anticorpo não alcança quem está escondido na célula. ==É uma fábrica de anticorpos que não protegem.==\n\n### Por que a albumina cai\n\nEla é produzida no fígado, que aqui está doente, em uma criança que come pouco e perde peso há meses. O resultado é a hipoalbuminemia, que o Red Book inclui entre os achados da doença, ao lado da hipergamaglobulinemia [[Red Book 2024, p. 536]].\n\n### A relação que se inverte\n\nEm uma pessoa saudável há mais albumina do que globulina. No calazar, a albumina desce e a globulina sobe até as curvas se cruzarem. É a **inversão da relação albumina/globulina**, que o Tratado chama de muito característica [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]].\n\n| Dado | Criança saudável | Leishmaniose visceral |\n|---|---|---|\n| Albumina | Maior fração | ==Baixa== |\n| Gamaglobulinas | Fração menor | ==Altas, à custa de IgG== |\n| Relação albumina/globulina | Acima de 1 | Abaixo de 1 |\n\n### Para que serve na prática\n\nPrimeiro, para somar pontos à suspeita. A eletroforese é um exame inespecífico: apoia, não confirma [[cap. 17, p. 1990]]. Segundo, para entender o edema. Os pés inchados deste menino são de desnutrição e albumina baixa, sinal de quadro mais avançado [[cap. 17, p. 1987]].\n\nTerceiro, para não se assustar no seguimento. ==A eletroforese demora meses para normalizar, mesmo na criança curada== [[cap. 17, p. 1993]].\n\n> **Na prova:** globulina alta com albumina baixa, em criança febril de baço grande, aponta para calazar.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, na questão 29, deu os números, com albumina de 2 e globulina de 4 g/dL, e pediu a doença. Aqui o caminho é o inverso: você tem a doença e precisa prever o exame, o que obriga a entender de onde vem cada fração.",
+  "correta": "**D: Albumina baixa e gamaglobulinas altas.** Os dois movimentos estão descritos no Tratado, no Nelson e no Red Book: a albumina cai e as globulinas sobem, sobretudo a IgG [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]] [[Nelson, 22ª ed., cap. 331, p. 2159]] [[Red Book 2024, p. 536]]. O edema dos pés já sugeria a albumina baixa. As gamaglobulinas altas refletem a produção intensa e inútil de anticorpos.",
+  "incorretas": {
+   "A": "**Albumina normal e gamaglobulinas baixas.** É o desenho de quem não fabrica anticorpo, como em algumas imunodeficiências de linfócitos B. Confunde quem pensa \"criança com infecções repetidas, logo falta imunoglobulina\". No calazar as infecções bacterianas vêm da neutropenia e da desnutrição, com imunoglobulina de sobra. Além disso, o edema não combina com albumina normal.",
+   "B": "**As duas baixas.** Metade certa. Acontece quando a proteína se perde inteira, como em doenças do intestino que deixam vazar albumina e globulina juntas. O aluno marca porque pensa em desnutrição e estende a queda a tudo. A desnutrição existe aqui, mas o estímulo do parasita sobre os linfócitos B fala mais alto e empurra as globulinas para cima.",
+   "C": "**Albumina alta.** Albumina alta costuma ser só sangue concentrado, por desidratação, e nenhuma doença arrastada com fígado comprometido e desnutrição a eleva. Serve de alerta para ler as opções com a fisiologia na cabeça: criança com edema e dois meses de febre não tem albumina alta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2157 e 2159"
+   },
+   {
+    "livro": "Red Book, Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Leishmaniasis",
+    "pagina": "536"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1987, 1990 e 1993 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "A pergunta da mãe é ótima, e a resposta curta seria: porque o parasita mora justamente onde o sangue é feito e onde ele é filtrado.\n\n### Um inquilino de macrófago\n\nQuando o flebotomíneo pica, deposita na pele a forma com flagelo, a **promastigota**. Macrófagos e células dendríticas a engolem. Lá dentro ela perde o flagelo, vira **amastigota**, multiplica-se e passa para outros macrófagos, levada pelo sangue e pela linfa [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986]]. ==A Leishmania não vive dentro da hemácia. Vive dentro do macrófago.==\n\nAgora pense em onde há mais macrófagos: medula óssea, baço e fígado. É ali que a doença acontece.\n\n### Três golpes no hemograma\n\n1. **Produção.** Nas fases avançadas, os elementos normais da medula são substituídos por histiócitos cheios de parasitas [[Nelson, 22ª ed., cap. 331, p. 2157]]. Histiócito é o nome do macrófago no tecido.\n2. **Retenção.** Um baço muito grande guarda células que deveriam circular. É o **hiperesplenismo**, causa reconhecida de queda das três linhagens [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 693]]. Quanto maior o baço, menor a sobrevida do neutrófilo [[Nelson, 22ª ed., cap. 171, p. 1308]].\n3. **Destruição e perda.** Os macrófagos chegam a engolir hemácias, o que o Nelson chama de eritrofagocitose [[cap. 331, p. 2157]]. E os sangramentos de nariz e gengiva, favorecidos pelas plaquetas baixas, levam mais hemoglobina embora [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987]].\n\nRepare que os golpes se somam. Por isso a pancitopenia é achado constante na doença, e não detalhe [[cap. 17, p. 1990]].\n\n### Cada linhagem cobra o seu preço\n\n| Linhagem baixa | O que a criança mostra | O que pode matar |\n|---|---|---|\n| Hemácias | Palidez, cansaço | Insuficiência cardíaca, se a anemia for muito grave |\n| Neutrófilos | Pneumonia, otite, infecção de pele | ==Infecção bacteriana== |\n| Plaquetas | Epistaxe, gengivorragia, petéquias | ==Sangramento== |\n\nAs duas últimas linhas são as causas habituais de óbito no calazar [[cap. 17, p. 1987]].\n\n### O que responder à mãe\n\nQue o sangue ficou fraco porque a fábrica está invadida e o filtro ficou grande demais. E que o remédio que vai consertar isso é o que mata o parasita. A hemoglobina e os leucócitos começam a subir a partir da segunda semana de tratamento [[cap. 17, p. 1993]].\n\n> **Na prova:** pancitopenia do calazar tem mais de uma causa ao mesmo tempo. Desconfie da opção que oferece uma só.\n\n### Por que esta questão foi criada\n\nO TEP de 2010, na questão 45, usou anemia, leucopenia e plaquetopenia como pistas do diagnóstico. Esta parte do ponto em que aquela terminou: dado o diagnóstico, por que as três linhagens caem? Quem sabe o motivo não precisa decorar o hemograma.",
+  "correta": "**A: A medula está ocupada por macrófagos com parasitas, o baço retém células e os sangramentos pioram a anemia.** Reúne os três mecanismos que os livros descrevem: medula com histiócitos parasitados [[Nelson, 22ª ed., cap. 331, p. 2157]], sequestro no baço aumentado [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 693]] [[Nelson, 22ª ed., cap. 171, p. 1308]] e hemorragias por plaquetas baixas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987]]. Explica também por que as três linhagens caem juntas, coisa que nenhuma das outras opções consegue.",
+  "incorretas": {
+   "B": "**O parasita invade as hemácias.** Isso é malária. O Plasmodium entra na hemácia, multiplica-se e a rompe. A confusão é comum, porque os dois são protozoários, transmitidos por inseto, e dão febre, anemia e baço grande. O endereço dentro do corpo é outro: a Leishmania procura o macrófago [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986]]. Por isso se pesquisa malária no sangue da ponta do dedo e calazar na medula.",
+   "C": "**Falta de ferro.** A carência de ferro pode até existir em uma criança que come mal e sangra, e deixaria as hemácias pequenas. O que ela não faz é derrubar neutrófilos e plaquetas neste grau. Marcar esta opção levaria a dar sulfato ferroso a quem precisa de antiparasitário. Seria razoável se só a hemoglobina estivesse baixa, com as outras linhagens preservadas.",
+   "D": "**Anticorpos e efeito do tratamento.** O caso informa que a doença acaba de ser confirmada, e a pancitopenia já está lá: não pode ser culpa do remédio. A anemia hemolítica autoimune derruba a hemoglobina de repente, com icterícia, e não explica sozinha as outras linhagens. O aluno chega aqui porque sabe que há muito anticorpo no calazar. É verdade, mas o centro do problema está na medula e no baço."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1986, 1987, 1990 e 1993 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2157"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 1 (Interpretação do hemograma e dos exames de coagulação)",
+    "pagina": "693 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 171 (Leukopenia)",
+    "pagina": "1308"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Duas doenças disputam esta menina. Uma se trata com antiparasitário, a outra com quimioterapia. E alguém está prestes a dar um remédio que atrapalha o diagnóstico de uma delas.\n\n### Onde os quadros se sobrepõem\n\nFebre, palidez, manchas roxas, baço grande e pancitopenia cabem nas duas. O Tratado coloca a leucemia no diagnóstico diferencial do calazar [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]]. Do outro lado, a leucemia linfoide aguda, a mais comum da infância, também se apresenta com astenia, febre, sangramentos, fígado e baço aumentados [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, p. 580]].\n\nAlgumas pistas inclinam a balança, sem decidir:\n\n| Pista | Pesa para calazar | Pesa para leucemia |\n|---|---|---|\n| Lugar onde vive | Área com transmissão | Indiferente |\n| Baço | Muito grande, desproporcional | Aumento variável |\n| Globulinas | Altas | Sem padrão próprio |\n| Dor óssea forte | Incomum | ==Frequente, sobretudo nas pernas== [[cap. 2, p. 581]] |\n| Gânglios | Pequenos | Aumento generalizado [[cap. 2, p. 581]] |\n\nEsta menina tem peças dos dois lados. Quando a clínica empata, o tecido desempata.\n\n### O exame que responde às duas perguntas\n\nO **mielograma** é a análise do aspirado da medula óssea. No mesmo material se procuram:\n\n- linfoblastos: a leucemia linfoide exige no mínimo 25% deles na medula [[cap. 2, p. 581]];\n- amastigotas dentro de macrófagos, que fecham o diagnóstico de leishmaniose [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]].\n\n==Sangue sem blastos não afasta leucemia.== Os blastos circulam em proporção variável [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, p. 580]], e a doença mora na medula.\n\n### Por que o corticoide não pode vir antes\n\nCorticoide também é remédio de leucemia. Uma dose dada \"para a dor\" pode mascarar o quadro, selecionar células resistentes e piorar o prognóstico [[cap. 1, p. 574]]. Pode ainda desencadear a síndrome de lise tumoral, em que as células morrem de uma vez e despejam potássio e ácido úrico no sangue [[cap. 10, p. 656]]. E, se for calazar, suprime a pouca imunidade que resta contra o parasita.\n\n> **No livro:** \"evitar o uso de corticosteroides antes da definição diagnóstica\" [[cap. 1, p. 574]]\n\nA dor pode ser tratada com analgésico simples enquanto o exame é feito.\n\n### Mude um dado\n\n- Sem dor óssea, sem gânglios, com globulina alta e rK39 positivo: calazar fica muito provável, e muitos serviços tratam. O mielograma continua sendo o que confirma.\n- Com 30% de blastos no sangue: o caminho é o centro de oncologia, com urgência.\n\n> **Na prova:** pancitopenia com baço grande pede medula antes de corticoide.\n\n### Por que esta questão foi criada\n\nNo TEP de 2001, questão 29, a leucemia linfoblástica apareceu como alternativa errada em um caso de calazar. Aqui ela ganha argumentos de verdade, e o que se cobra é o passo que separa as duas doenças sem prejudicar nenhuma.",
+  "correta": "**A: Suspender a ideia do corticoide e fazer mielograma, com pesquisa de blastos e de amastigotas.** Um só procedimento procura as duas causas: blastos e amastigotas [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, p. 581]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]]. Segurar o corticoide protege o resultado e a paciente [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, p. 574]]. Enquanto isso, a menina fica internada, com hemoculturas se a febre vier com neutropenia grave, e com analgésico para a dor.",
+  "incorretas": {
+   "B": "**Prednisolona agora, mielograma depois.** A mais perigosa do grupo. A menina provavelmente melhoraria por alguns dias nas duas doenças, e essa melhora adiaria o diagnóstico. Na leucemia, o corticoide solto mascara e seleciona células resistentes [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, p. 574]]. Nasce de um hábito, o de aliviar dor articular com anti-inflamatório potente. Só faria sentido com uma doença reumática já definida e medula examinada.",
+   "C": "**Sem blastos no sangue, não é leucemia.** A conclusão não se sustenta. O diagnóstico de leucemia se faz na medula [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, p. 581]], e a porcentagem de blastos no sangue varia muito de um caso a outro [[cap. 2, p. 580]]. A dor nas pernas deveria acender a luz. Tratar calazar às cegas atrasaria a quimioterapia e exporia a menina a um remédio tóxico para o coração.",
+   "D": "**rK39 positivo afasta leucemia.** O teste rápido é muito útil, mas responde a outra pergunta: se há anticorpo contra a Leishmania. Em área endêmica, de 10% a 30% das pessoas têm anticorpos por infecção sem sintomas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Uma criança com leucemia pode estar nesse grupo. O teste soma à investigação, e não substitui a medula em um caso que empata."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1989, 1990 e 1991 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 2 (Leucemias)",
+    "pagina": "580 e 581 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 1 (Epidemiologia e diagnóstico precoce do câncer infantojuvenil)",
+    "pagina": "574 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "656 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "O teste deu positivo. O menino está ótimo. Quem tem razão?\n\nOs dois. O teste diz que o corpo dele encontrou a Leishmania. O exame diz que ele não está doente.\n\n### Infectado não é sinônimo de doente\n\nA maioria das pessoas picadas controla o parasita. O Tratado explica que a infecção nem sempre vira doença e que a imunidade celular decide o desfecho [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986]]. O Nelson lembra que a criança com infecção assintomática fica positiva por um tempo, sem sinal clínico algum [[Nelson, 22ª ed., cap. 331, p. 2159]].\n\nNas áreas endêmicas, ==de 10% a 30% das pessoas têm anticorpos sem ter doença== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Se todo teste positivo fosse tratado, um bairro inteiro receberia um remédio que pode lesar coração, pâncreas, fígado e rim.\n\n### O que o rK39 mede\n\nÉ uma fita que procura **anticorpos** contra uma proteína do parasita. Barata, rápida e boa: sensibilidade de 93,9% e especificidade de 95,3% no Tratado [[cap. 17, p. 1991]]. O Nelson é mais contido e dá 80% a 90% de sensibilidade [[Nelson, 22ª ed., cap. 331, p. 2159]]. Os dois números valem para quem tem quadro clínico. Fora dele, o teste perde sentido.\n\n> **No livro:** \"um resultado positivo por si só não autoriza a indicação de tratamento\" [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]\n\n### Três armadilhas da sorologia\n\n1. **Positivo sem doença:** infecção assintomática, como a deste irmão.\n2. **Positivo depois da cura:** o anticorpo persiste por tempo variável. Por isso não serve para provar cura nem recidiva [[cap. 17, p. 1991]].\n3. **Negativo com doença:** o imunodeprimido pode não fabricar anticorpo. Entre pacientes com HIV e calazar, só cerca de metade tem sorologia positiva [[Nelson, 22ª ed., cap. 331, p. 2159]].\n\n### E o irmão, fica solto?\n\nNão. A família precisa saber o que procurar: febre que não passa, palidez, emagrecimento, barriga crescendo. Entre as crianças com sintomas leves, cerca de 25% evoluem para a doença plena em 2 a 8 meses [[cap. 331, p. 2159]]. Este nem sintomas tem, mas mora no mesmo lugar e segue exposto. Vale olhar também para os cães e para o quintal.\n\n### Se um dado mudasse\n\n- Febre há três semanas e baço palpável, com o mesmo teste: agora há suspeita clínica bem fundada, e o resultado ganha peso para confirmar e tratar.\n- Título de 1:40 na imunofluorescência em criança com quadro sugestivo: nova amostra em 30 dias [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]].\n\n> **Na prova:** trata-se a criança doente, nunca a fita positiva.\n\n### Por que esta questão foi criada\n\nNa questão 16 do TEP de 2016, sorologia e mielograma confirmavam o calazar em um escolar muito doente, e o passo seguinte era tratar. Aqui a sorologia é a mesma, e o menino é outro. A diferença mostra o que o teste sozinho não consegue dizer.",
+  "correta": "**C: Não tratar agora e orientar retorno se houver febre, palidez ou aumento do abdome.** O irmão tem infecção sem doença, situação comum em área endêmica [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Não há febre, baço grande nem citopenia que sustentem a suspeita. Orientar os sinais de alarme é parte do plano, porque uma parcela dos infectados adoece meses depois. Tratar agora traria só o risco do medicamento.",
+  "incorretas": {
+   "A": "**Teste positivo confirma a doença.** Troca infecção por doença. O raciocínio parece prudente, já que o irmão está doente e o calazar mata. O Tratado veta o tratamento baseado só no teste [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. O antimoniato pode alterar o eletrocardiograma e inflamar o pâncreas [[cap. 17, p. 1992]], preço alto para quem não ganharia nada. Estaria certo se o menino tivesse febre e esplenomegalia.",
+   "B": "**Repetir a fita todo mês.** O rK39 é um teste de sim ou não. A intensidade da linha não mede a quantidade de parasita, e o anticorpo pode persistir por muito tempo sem significar nada [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. O que se acompanha é a criança: temperatura, peso, cor e baço. A ideia vem de outras doenças em que se seguem títulos, como a sífilis.",
+   "D": "**Meia dose preventiva.** Não existe esse esquema nos capítulos lidos. O Red Book afirma que não há remédio nem vacina disponíveis para prevenir a infecção [[Red Book 2024, p. 538]]. Dose baixa ainda somaria toxicidade a um tratamento incompleto. A prevenção que funciona é evitar a picada e controlar o vetor e o reservatório."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1986, 1991 e 1992 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2159"
+   },
+   {
+    "livro": "Red Book, Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Leishmaniasis",
+    "pagina": "538"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "O exame que confirma veio negativo. Antes de jogar a hipótese fora, faça a pergunta certa: de cada 100 crianças com calazar, em quantas a medula mostra o parasita?\n\n### A resposta está longe de 100\n\n| Onde se procura | Sensibilidade do exame ao microscópio | Limitação |\n|---|---|---|\n| Baço | ==93% a 99%== | Sangramento, às vezes grave |\n| Medula óssea | ==53% a 86%== | Pode não mostrar o parasita |\n| Linfonodo | 53% a 65% | Nem sempre há gânglio para puncionar |\n\nOs números são do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]]. Na pior hipótese, quase metade das medulas de crianças doentes sai negativa. ==Achar a amastigota confirma. Não achar não afasta.==\n\nIsso tem nome. Exame muito específico serve para confirmar. Para afastar, é preciso um exame muito sensível.\n\n### Por que não ir logo ao baço\n\nPorque a agulha entra em um órgão cheio de sangue, em uma criança com plaquetas baixas. O Red Book fala em hemorragia com risco de morte e prefere a medula, mais segura [[Red Book 2024, p. 537]]. O Tratado lembra que a punção esplênica exige mais habilidade [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]].\n\n### O que fazer com este lactente\n\n1. Reavaliar a lâmina com alguém experiente. Procurar poucas amastigotas é trabalho demorado.\n2. Usar o mesmo material para cultura e **PCR**, que procura o DNA do parasita e é mais sensível do que o microscópio [[cap. 17, p. 1990]].\n3. Dar o devido valor ao conjunto. Seis semanas de febre, baço enorme, pancitopenia, área endêmica e rK39 positivo formam uma suspeita clínica bem fundada, exatamente a situação em que o Tratado aceita a sorologia [[cap. 17, p. 1991]].\n4. Repetir a punção se a dúvida persistir.\n\nA ausência de blastos também é informação: enfraquece a leucemia.\n\n### Qual forma aparece na lâmina\n\nSão duas. A **promastigota** tem flagelo e vive no intestino do inseto. A **amastigota** não tem flagelo e vive dentro das células do hospedeiro [[cap. 17, p. 1986]]. No aspirado de uma criança só se espera a segunda. O truque de memória: o \"a\" de amastigota é de ausência do flagelo.\n\n### Se a história fosse outra\n\n- Baço de 1 cm, febre há cinco dias, rK39 negativo e medula negativa: procure outra causa.\n- Criança com HIV: o parasita pode aparecer até no sangue [[Red Book 2024, p. 537]], e a sorologia falha mais.\n\n> **Na prova:** amastigota vista fecha o diagnóstico. Amastigota não vista mantém a dúvida.\n\n### Por que esta questão foi criada\n\nO escolar da questão 16 do TEP de 2016 tinha sorologia e mielograma concordantes. Na enfermaria os dois podem brigar. Esta questão nasce dessa briga e cobra a sensibilidade de cada exame.",
+  "correta": "**B: A medula pode falhar em parte dos casos, e a leishmaniose continua a principal hipótese.** Com sensibilidade de 53% a 86% [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]], um aspirado negativo é compatível com a doença. O quadro clínico é típico, e a sorologia positiva foi pedida no contexto certo [[cap. 17, p. 1991]]. O caminho é insistir no parasita com cultura, PCR ou nova punção, sem perder tempo quando a criança está grave.",
+  "incorretas": {
+   "A": "**Medula negativa afasta a doença.** Trata um exame específico como se fosse sensível. Também erra ao culpar o rK39: a especificidade dele passa de 95% [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]], e aqui há clínica que o sustenta. Seguir essa leitura daria alta a um lactente com alto risco de sangramento e infecção. A frase só se aproximaria da verdade em uma criança sem sinais da doença.",
+   "C": "**Punção do baço, mais sensível e mais segura.** A primeira metade é verdadeira, e é ela que convence. A segunda é o oposto do que dizem os livros: o risco é de hemorragia grave [[Red Book 2024, p. 537]] e de complicações maiores [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]]. Com plaquetas baixas, o perigo cresce. O procedimento fica para mãos experientes e casos em que as alternativas falharam.",
+   "D": "**Procurar promastigotas.** Inverte as formas do parasita. A promastigota, com flagelo, está no intestino do flebotomíneo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986]] e aparece no laboratório quando se faz cultura. Na medula da criança, dentro do macrófago, a forma é a amastigota. É troca clássica de prova, porque as palavras se parecem e uma letra muda tudo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1986, 1990 e 1991 da edição digital"
+   },
+   {
+    "livro": "Red Book, Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Leishmaniasis",
+    "pagina": "537"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "alerta": "A recomendação é a do Tratado de 2025, baseada em documentos do Ministério da Saúde de anos anteriores. Uma prova recente de outra banca (ENARE 2025) considerou correta a anfotericina B lipossomal como tratamento inicial em um pré-escolar internado. Confira a versão atual do Guia de Vigilância em Saúde antes de prescrever.",
+  "conceito": "O enunciado gastou duas linhas dizendo o que o menino **não** tem. Em questão de tratamento do calazar, essa lista de ausências é a pista principal.\n\n### Dois remédios e uma triagem\n\nNo Brasil, o Tratado trabalha com dois medicamentos: o **antimoniato de N-metil glucamina** e a **anfotericina B lipossomal**, que é a anfotericina embrulhada em gotas de gordura para poupar o rim [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. O primeiro continua como opção inicial. O segundo assume quando existe ao menos um destes motivos [[cap. 17, p. 1991]]:\n\n- idade abaixo de 1 ano ou acima de 50;\n- escore de gravidade alto;\n- insuficiência renal, hepática ou cardíaca;\n- intervalo QT corrigido acima de 450 ms, ou uso de remédio que o prolonga;\n- HIV, outra imunodeficiência ou remédio imunossupressor;\n- transplante de coração, rim ou fígado;\n- gestação;\n- alergia ou falha com o tratamento anterior.\n\nPasse o menino pela lista. Ele não marca nenhum item. ==Sem critério para a lipossomal, a primeira opção é o antimoniato.==\n\n### Como se usa\n\nA dose é de 20 mg/kg por dia, calculada em antimônio pentavalente, durante 20 dias, de preferência na veia, até 3 ampolas por dia [[cap. 17, p. 1991]]. O preço do remédio é a toxicidade para o coração, que depende da dose e do tempo. Por isso há ausculta diária e eletrocardiograma semanal [[cap. 17, p. 1992]]. Função renal, enzimas do fígado e amilase também são acompanhadas.\n\n### Por que não dar logo o \"melhor\"?\n\nÉ a discussão honesta deste tema. A lipossomal é menos tóxica e muito eficaz, com cura de 90% a 100% em crianças sem imunodeficiência [[Nelson, 22ª ed., cap. 331, p. 2160]]. O próprio Nelson a considera primeira linha nos Estados Unidos. O custo sempre pesou contra ela [[cap. 331, p. 2160]]. A escolha brasileira reserva o remédio mais caro para quem corre mais risco.\n\n### Mude um dado do caso\n\n- 10 meses de idade: lipossomal, só pela idade.\n- QT corrigido de 470 ms: lipossomal.\n- Icterícia, edema e pneumonia com dispneia: são 4 pontos no escore clínico, e a escolha passa a ser a lipossomal [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]].\n\n> **Na prova:** leia a lista de ausências. Nenhum critério de risco, antimoniato. Um só, anfotericina lipossomal.\n\n### Por que esta questão foi criada\n\nEm 2016, a questão 16 do TEP deu um menino com ascite, edema e albumina baixa, e a resposta foi anfotericina. Muita gente guardou \"calazar, anfotericina\". Este menino está bem, e o que muda a escolha é justamente isso.",
+  "correta": "**D: Antimoniato de N-metil glucamina por 20 dias.** O menino não preenche nenhum critério para anfotericina lipossomal, e o Tratado mantém o antimoniato como primeira opção no país [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. O eletrocardiograma e a função renal normais, citados no caso, são o que se confere antes de começar. O acompanhamento segue até o fim dos 20 dias.",
+  "incorretas": {
+   "A": "**Desoxicolato de anfotericina B.** Foi muito usado, e o Nelson registra cura perto de 100%, com toxicidade renal frequente [[Nelson, 22ª ed., cap. 331, p. 2160]]. Por causa dessa toxicidade, o Ministério da Saúde deixou de indicá-lo para o calazar [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Ele ainda aparece como alternativa na coinfecção com HIV [[cap. 17, p. 1993]]. O nome parecido com o da forma lipossomal é a armadilha.",
+   "B": "**Lipossomal em dose única.** A dose única de 10 mg/kg funcionou bem na Índia e mal no leste da África, com 58% de eficácia [[Nelson, 22ª ed., cap. 331, p. 2160]]. No esquema brasileiro, são 3 mg/kg por 7 dias ou 4 mg/kg por 5 dias [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. Há dois erros aqui: o menino não tem critério para o remédio, e o esquema não é o nosso.",
+   "C": "**Miltefosina oral.** Seria cômodo, um remédio pela boca. Ela existe, com cura de 80% a 90% em estudos na Índia, e recaída de até 20% em crianças [[Nelson, 22ª ed., cap. 331, p. 2160]]. No Tratado, os medicamentos indicados para a forma visceral no Brasil são só dois, e ela não está entre eles [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1989, 1991, 1992 e 1993 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2160"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Este bebê está ativo, com exames normais. Mesmo assim, ele não recebe o mesmo remédio de uma criança de 5 anos nas mesmas condições. O que há de especial nos 8 meses?\n\n### A idade como fator de risco\n\nMenores de 1 ano morrem mais de calazar. O Tratado abre a lista de fatores ligados ao óbito justamente com essa faixa [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]]. O Nelson concorda: quanto mais nova a criança, maior a chance de adoecer, de piorar depressa e de ter doença grave [[Nelson, 22ª ed., cap. 331, p. 2159]].\n\nFaz sentido. O controle do parasita depende de linfócitos T capazes de ativar o macrófago [[cap. 331, p. 2157]], e essa defesa ainda amadurece no lactente. Soma-se a pouca reserva nutricional.\n\n### Um critério basta\n\nA anfotericina B lipossomal passa a ser primeira escolha quando o paciente cumpre **pelo menos um** dos critérios da lista [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Não é preciso juntar dois. ==Abaixo de 1 ano, a escolha está feita antes mesmo de olhar os exames.==\n\n> **Atenção à conta:** neste bebê, o escore clínico vale 1 ponto, só pela idade [[cap. 17, p. 1990]]. Ele não atinge o corte de 4. O remédio muda por causa da idade como critério direto, e não pelo escore.\n\n### Como dar\n\nSão 3 mg/kg por dia durante 7 dias, ou 4 mg/kg por dia durante 5 dias, na veia, uma vez ao dia [[cap. 17, p. 1992]]. Para 7,5 kg, no primeiro esquema: 7,5 vezes 3, ou 22,5 mg por dia. O frasco tem 50 mg, diluído em soro glicosado a 5% e infundido em 30 a 60 minutos [[cap. 17, p. 1992]].\n\nDurante o tratamento, creatinina, potássio e magnésio são vigiados, porque o rim é o alvo da toxicidade [[cap. 17, p. 1992]].\n\n### O que ficaria diferente\n\n| Idade | Quadro igual a este | Primeira escolha |\n|---|---|---|\n| 8 meses | Sem gravidade | ==Lipossomal== |\n| 18 meses | Sem gravidade | Antimoniato |\n| 18 meses | Escore clínico de 4 ou mais | Lipossomal |\n\nCuidado com um detalhe do escore: a tabela usada até os 2 anos dá ponto extra a quem tem menos de 12 meses. A lista de critérios usa o mesmo corte.\n\n> **Na prova:** leia a idade primeiro. Menor de 1 ano com calazar recebe anfotericina lipossomal.\n\n### Por que esta questão foi criada\n\nO caso da questão 16 do TEP de 2016 pedia anfotericina em uma criança visivelmente grave. Aqui o paciente parece bem, e o motivo está escondido na primeira linha. É o critério que mais passa despercebido.",
+  "correta": "**C: Anfotericina B lipossomal, porque a idade abaixo de 1 ano já é critério.** Idade inferior a 1 ano aparece como critério isolado para a anfotericina B lipossomal no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Ter exames normais não o anula. O fundamento é o risco maior de morte nessa faixa [[cap. 17, p. 1989]]. O bebê deve ficar internado, porque o remédio é venoso e a piora pode ser rápida.",
+  "incorretas": {
+   "A": "**Antimoniato, por falta de gravidade.** É o raciocínio certo para uma criança maior. Aqui ele pula a idade, que já é critério para a outra droga [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Quem marca costuma ter decorado \"grave usa lipossomal\" e esquecido o resto da lista. Aos 18 meses, com o mesmo quadro, esta seria a resposta.",
+   "B": "**Meia dose por causa do rim.** Duas ideias erradas em uma frase. A dose do antimoniato é de 20 mg/kg por dia, sem redução por idade no capítulo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]], e subdose favorece a falha. Se o rim fosse o problema, o antimoniato estaria contraindicado [[cap. 17, p. 1992]], e não reduzido. A frase atrai porque ajustar dose em lactente é cuidado comum com outros remédios.",
+   "D": "**Lipossomal pelo escore.** O remédio está certo, o motivo não. O modelo clínico até 2 anos soma idade abaixo de 12 meses, sangramento, edema, icterícia e dispneia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]]. Este lactente só marca o primeiro item: 1 ponto. Parece detalhe, mas a conta errada leva ao remédio errado no próximo paciente, quando a idade não ajudar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1989, 1990, 1991 e 1992 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2157 e 2159"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Pegue papel. Esta questão se resolve com uma soma, desde que você saiba o que entra nela.\n\n### Para que serve o escore\n\nO calazar mata principalmente por infecção e sangramento. O escore junta sinais fáceis de ver e estima quem corre mais risco de morrer, para que esse grupo receba a anfotericina B lipossomal [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]].\n\nExistem duas tabelas, uma até 2 anos e outra acima dessa idade. Cada uma tem duas versões: só com dados clínicos, ou com dados clínicos e de laboratório. ==Os cortes são diferentes: 4 no modelo clínico, 6 no clínico-laboratorial== [[cap. 17, p. 1989]].\n\n### A tabela acima de 2 anos\n\n| Variável | Modelo clínico | Clínico e laboratorial |\n|---|---|---|\n| Idade de 2 a 20 anos | 0 | 0 |\n| Sangramento em 1 ou 2 locais | ==1== | 1 |\n| Sangramento em 3 ou 4 locais | 2 | 2 |\n| Sangramento em 5 ou 6 locais | 3 | 3 |\n| Aids | 2 | 3 |\n| Edema | ==1== | 1 |\n| Icterícia | ==1== | 1 |\n| Dispneia | ==1== | 1 |\n| Infecção bacteriana | ==1== | 1 |\n| Leucócitos abaixo de 1.500 | não entra | 2 |\n| Plaquetas abaixo de 50.000 | não entra | 3 |\n| Insuficiência renal | não entra | 3 |\n\nTabela do Tratado, adaptada do Ministério da Saúde [[cap. 17, p. 1989]].\n\n### A conta deste menino\n\nEpistaxe, 1 local de sangramento: 1. Edema: 1. Icterícia: 1. Dispneia: 1. Pneumonia: 1. **Total: 5.** O corte é 4, então o risco é alto e a escolha é a lipossomal [[cap. 17, p. 1991]].\n\nE no modelo com laboratório? Leucócitos de 2.400 não chegam a menos de 1.500, e plaquetas de 68.000 não chegam a menos de 50.000. O rim ainda não foi avaliado. Com o que se tem, a soma continua 5, abaixo do corte de 6. Contradição? Não. ==Basta atingir um dos dois cortes para indicar a lipossomal== [[cap. 17, p. 1991]].\n\n### O valor de um modelo sem exame\n\nEle funciona na unidade pequena, na madrugada, antes de qualquer resultado. Você examina, soma e já sabe para onde encaminhar e que remédio pedir.\n\nO escore não substitui o olho. Hemorragia digestiva e icterícia já indicam maior gravidade [[cap. 17, p. 1987]], e criança em choque não espera soma.\n\n> **Na prova:** some sangramento, edema, icterícia, dispneia e infecção. Deu 4, anfotericina lipossomal.\n\n### Por que esta questão foi criada\n\nA questão 16 do TEP de 2016 pedia o tratamento de um escolar com edema, e a resposta era anfotericina. O escore de gravidade é a regra que organiza essa decisão. Aqui você refaz o caminho com os números na mão.",
+  "correta": "**B: 5 pontos; anfotericina B lipossomal.** Cinco sinais, 1 ponto cada: sangramento em um local, edema, icterícia, dispneia e infecção bacteriana [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]]. O total passa do corte de 4 do modelo clínico, e isso basta para a anfotericina B lipossomal como primeira escolha [[cap. 17, p. 1991]]. A pneumonia pede também antibiótico desde o primeiro dia.",
+  "incorretas": {
+   "A": "**Três pontos.** Quem chega a 3 deixou itens de fora. O esquecimento mais comum é contar \"pneumonia com dispneia\" como uma coisa só. Na tabela são duas linhas, infecção bacteriana e dispneia, e cada uma vale 1 [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]]. O eletrocardiograma semanal é cuidado correto do antimoniato [[cap. 17, p. 1992]], mas em um paciente de menor risco.",
+   "C": "**Cinco pontos, com corte de 6.** Soma certa, régua trocada. O corte de 6 é do modelo clínico-laboratorial. No clínico, é 4 [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]]. O erro faria um menino de alto risco receber 20 dias de um remédio mais tóxico para o coração e o fígado. Guarde o par: sem exame, 4; com exame, 6.",
+   "D": "**Oito pontos pelo hemograma.** Remédio certo por caminho errado. Leucócitos só pontuam abaixo de 1.500, e plaquetas, abaixo de 50.000 [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]]. Os valores do menino ficam acima dos dois limites. Além disso, a pergunta pede o modelo clínico, em que o hemograma nem entra. Com plaquetas de 40.000, o modelo com laboratório daria 8."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1987, 1989, 1991 e 1992 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "A menina está melhor, sem queixas, e o único sinal de perigo está em um pedaço de papel. É exatamente para isso que o papel é pedido toda semana.\n\n### O que o antimônio faz com o coração\n\nO **intervalo QT** é o tempo que o ventrículo leva para se contrair e se recuperar elétrico para o próximo batimento. O antimoniato atrapalha a recuperação, chamada de repolarização. No traçado aparecem onda T achatada ou invertida e QT mais longo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]].\n\nCom o QT longo, um batimento fora de hora pode cair na fase vulnerável e disparar uma arritmia grave. O Nelson registra morte súbita rara, com doses muito altas [[Nelson, 22ª ed., cap. 331, p. 2160]]. O QT é corrigido pela frequência cardíaca, e por isso se escreve **QTc**.\n\n==O efeito depende da dose acumulada e do tempo de uso== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. A menina está na metade do tratamento. O problema tende a crescer nos próximos dez dias, não a sumir.\n\n### O número que decide\n\nO Tratado indica a anfotericina B lipossomal como primeira escolha quando o QTc passa de ==450 ms== [[cap. 17, p. 1991]]. O dela está em 490. O antimoniato tem restrição nesse cenário, e existe alternativa eficaz que não prolonga o QT da mesma forma. A troca é simples de justificar.\n\n### O que vigiar no antimoniato\n\n| Órgão | O que pode acontecer | Como se acompanha |\n|---|---|---|\n| Coração | QT longo, onda T achatada ou invertida | ==Eletrocardiograma semanal e ausculta antes de cada dose== |\n| Pâncreas | Amilase alta, pancreatite | Amilase, dor abdominal |\n| Rim | Creatinina em alta | Ureia e creatinina |\n| Fígado | Enzimas altas, icterícia | Transaminases e bilirrubinas |\n\nTodos esses efeitos estão no capítulo [[cap. 17, p. 1990 e 1992]]. A amilase sobe em quase todos os tratados [[Nelson, 22ª ed., cap. 331, p. 2160]]. Sozinha, sem dor nem vômitos, ela pede atenção, não pânico.\n\n### Antes de culpar só um remédio\n\nReveja o que mais a menina toma. Outras drogas que prolongam o QT somam efeito, e o uso delas já é critério para preferir a lipossomal [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Potássio e magnésio baixos pioram o risco. Os dela estão normais.\n\nDepois da troca, o cuidado muda de lugar: sai o coração e entra o rim, com creatinina, potássio e magnésio [[cap. 17, p. 1992]].\n\n> **Na prova:** antimoniato pede eletrocardiograma. QTc acima de 450 ms pede outro remédio.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, na questão 16, quis saber qual droga trata o calazar. Prescrever é o começo. Esta questão vai para o décimo dia, quando a droga escolhida mostra o seu efeito mais perigoso.",
+  "correta": "**A: Suspender o antimoniato e continuar com anfotericina B lipossomal.** O QTc passou do limite de 450 ms que orienta a escolha da lipossomal [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]], e a repolarização está alterada, efeito conhecido do antimoniato que aumenta com o tempo [[cap. 17, p. 1992]]. Suspender retira a causa. Continuar com a anfotericina mantém o ataque ao parasita, sem deixar a doença pela metade. O traçado é repetido até normalizar.",
+  "incorretas": {
+   "B": "**Meia dose até o fim.** Parece um meio-termo sensato e junta dois males. A dose menor trata mal o parasita, e o coração continua exposto. O capítulo não prevê redução. Pior ainda é adiar o próximo traçado para o vigésimo dia, quando a recomendação é repeti-lo toda semana [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]].",
+   "C": "**Sem sintomas, sem importância.** O QT longo não dói e não cansa. Muitas vezes o primeiro sintoma é a síncope ou a parada. O exame existe para achar o problema antes disso. A opção engana porque, em pediatria, tratamos a criança e não o exame. Aqui o exame é o aviso.",
+   "D": "**Trocar a veia pelo músculo.** A toxicidade vem do antimônio que circula, por qualquer via que entre. O que conta é a dose e o tempo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. A via intramuscular é uma opção de administração, na musculatura glútea [[cap. 17, p. 1991]], útil quando falta acesso venoso, e bem dolorosa em volumes grandes. Não protege o coração."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1990, 1991 e 1992 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2160"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Na mesma ampola estão escritos dois números, 1,5 g e 405 mg. Usar o errado muda a dose em quase quatro vezes. É um erro que acontece de verdade.\n\n### Sal e princípio ativo\n\nO remédio é um sal: o antimônio vem ligado a outra molécula, a glucamina. Os 1,5 g pesam o conjunto todo. Os 405 mg pesam só o antimônio pentavalente, a parte que age sobre o parasita [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. ==A dose é sempre calculada em Sb+5.==\n\nÉ parecido com o sulfato ferroso, em que o rótulo traz o peso do sal, e a conta é feita pelo ferro elementar.\n\n### A conta, em três passos\n\n1. Dose do dia: 16 kg vezes 20 mg, igual a **320 mg de Sb+5**.\n2. Concentração: 405 mg em 5 mL, igual a **81 mg por mL** [[cap. 17, p. 1991]].\n3. Volume: 320 dividido por 81, igual a 3,95 mL, ou cerca de **4 mL**.\n\nAtalho para conferir no plantão: 20 dividido por 81 dá quase 0,25 mL por quilo. ==Um quarto de mL por quilo.== Um menino de 16 kg recebe 4 mL. Uma menina de 24 kg recebe 6 mL.\n\n### O teto\n\nO limite é de 3 ampolas por dia, ou 15 mL [[cap. 17, p. 1991]]. Pelo atalho, a dose cheia chega a esse volume por volta de 60 kg. Em pré-escolar o teto não é atingido. No adolescente grande, sim.\n\n### Outros números que acompanham a receita\n\n- **Duração:** 20 dias. Pode chegar a 30 e, no máximo, a 40 [[cap. 17, p. 1991]].\n- **Via:** a venosa é preferida. A intramuscular, quando usada, vai no glúteo [[cap. 17, p. 1991]].\n- **Vigilância:** eletrocardiograma semanal e ausculta antes de cada infusão [[cap. 17, p. 1992]].\n\n### Teste a conta com o outro remédio\n\nSe o mesmo menino recebesse anfotericina B lipossomal a 3 mg/kg, seriam 48 mg por dia, praticamente um frasco de 50 mg [[cap. 17, p. 1992]]. Ordem de grandeza bem diferente: ==20 mg/kg no antimoniato, 3 mg/kg na lipossomal.== Trocar uma pela outra seria desastroso.\n\n> **Na prova:** dose do antimoniato se calcula em Sb+5, 81 mg em cada mL.\n\n### Por que esta questão foi criada\n\nA questão 16 do TEP de 2016 ficou no nome do medicamento. A vida real cobra o volume na seringa. O caso traz os dois números da ampola porque é na escolha entre eles que mora o erro.",
+  "correta": "**D: 4 mL.** São 320 mg de Sb+5 por dia. Com 81 mg em cada mL, o volume é de 3,95 mL, arredondado para 4 mL [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Confira pelo atalho de 0,25 mL por quilo: 16 vezes 0,25 dá 4. O resultado também passa no teste do bom senso, por ficar abaixo de uma ampola inteira.",
+  "incorretas": {
+   "A": "**1,1 mL.** É o que se obtém dividindo 320 mg por 300 mg/mL, a concentração do sal bruto. O menino receberia pouco mais de um quarto da dose, por 20 dias. O quadro melhoraria pouco, e alguém poderia concluir que o parasita é resistente. Sempre que o rótulo trouxer dois pesos, procure qual deles a dose menciona.",
+   "B": "**5 mL, uma ampola.** Arredonda para a ampola inteira, por comodidade. Seriam 405 mg, ou cerca de 25 mg/kg por dia, um quarto acima da dose. O efeito tóxico sobre o coração cresce com a dose e com o tempo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]], e o excesso se repetiria por 20 dias. A ampola inteira serviria para uma criança de cerca de 20 kg.",
+   "C": "**15 mL, três ampolas.** Confunde o limite máximo diário com a dose. O teto existe para o paciente pesado, em quem a conta por quilo passaria de 3 ampolas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Neste menino, 15 mL levariam a cerca de 76 mg/kg por dia, quase quatro vezes o indicado. Máximo é barreira, e não alvo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1991 e 1992 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "O remédio está funcionando: a febre foi embora. E está machucando o rim. O que fazer com um tratamento que acerta e fere ao mesmo tempo?\n\n### Por que o rim sofre\n\nA anfotericina se liga à membrana do parasita e abre poros nela. Parte do efeito respinga nas células do rim. A embalagem em lipossomas reduz esse dano, porque leva o remédio para os macrófagos do fígado, do baço e da medula, justamente onde a Leishmania está [[Nelson, 22ª ed., cap. 331, p. 2160]]. Reduz, mas não zera: ==a toxicidade renal continua sendo o efeito grave mais frequente== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]].\n\nO rim lesado deixa escapar potássio e magnésio. É por isso que o potássio deste bebê está baixo enquanto a creatinina sobe, combinação que surpreende quem espera potássio alto em toda lesão renal.\n\n### A regra do capítulo\n\nO Tratado dá um limite objetivo [[cap. 17, p. 1992]]:\n\n1. **Quando parar:** creatinina acima de duas vezes o maior valor de referência.\n2. **Por quanto tempo:** 2 a 5 dias.\n3. **Como voltar:** em dias alternados, quando a creatinina baixar.\n4. **O que repor:** potássio, quando indicado, com atenção ao magnésio.\n\n==Suspender por alguns dias não é abandonar.== O remédio fica guardado nos tecidos, e o esquema é completado depois.\n\n### Por que não trocar por outra droga\n\nFaça o teste mentalmente. O bebê tem 10 meses, já um critério para a lipossomal. Agora tem lesão renal, segundo critério [[cap. 17, p. 1991]]. As alternativas são piores para o rim dele. Quem está com a melhor opção disponível ajusta o ritmo, em vez de abandoná-la.\n\n### O que mais olhar no mesmo dia\n\n- Volume de urina, pressão e hidratação. Diarreia ou vômitos podem estar somando desidratação.\n- Outros remédios tóxicos para o rim, como anti-inflamatórios e aminoglicosídeos.\n- Eletrocardiograma, porque potássio de 2,9 mEq/L pode alterar o ritmo.\n- Febre, calafrios e dor lombar durante a infusão. São reações comuns e de outro tipo, ligadas ao gotejamento [[cap. 17, p. 1992]].\n\n### E se fosse só um pouco alta?\n\nCom creatinina de uma vez e meia o limite, a regra de suspensão não se aplica. Hidrata-se bem, corrigem-se os eletrólitos e repete-se o exame de perto.\n\n> **Na prova:** na anfotericina, vigie creatinina, potássio e magnésio. Creatinina acima do dobro, pausa de 2 a 5 dias.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, na questão 16, premiou quem escolheu a anfotericina. A sequência natural é saber conduzi-la. Este caso cobra o limite numérico em que se para e o modo como se recomeça.",
+  "correta": "**C: Suspender por 2 a 5 dias, repor potássio e voltar em dias alternados quando a creatinina cair.** A creatinina passou do dobro do limite, ponto em que o Tratado manda suspender por 2 a 5 dias e retomar em dias alternados depois da queda [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. O potássio de 2,9 mEq/L é consequência do mesmo dano e precisa de reposição. O bebê segue internado, com exames diários até a recuperação.",
+  "incorretas": {
+   "A": "**Trocar por antimoniato.** A justificativa está invertida. O antimoniato é contraindicado na insuficiência renal e pode causá-la [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. O bebê ainda tem 10 meses, idade em que a lipossomal é a primeira escolha [[cap. 17, p. 1991]]. Com potássio baixo, um remédio que altera a repolarização do coração seria ainda mais arriscado.",
+   "B": "**Trocar por desoxicolato.** É a mesma anfotericina sem a proteção dos lipossomas, portanto mais tóxica para o rim. O Ministério da Saúde deixou de indicá-la no calazar por causa disso [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. A opção confunde porque os nomes são quase iguais e \"dose menor\" soa cuidadoso. A troca só andou no sentido contrário: do desoxicolato para a lipossomal.",
+   "D": "**Manter e hidratar.** Hidratar faz parte do cuidado, e completar o tratamento é um bom objetivo. O erro está em ignorar o limite do dobro da creatinina [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. Mais três doses seguidas em um rim que já falha podem levar à diálise. Com elevação pequena e potássio normal, manter com vigilância seria aceitável."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2160"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1991 e 1992 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "No calazar há uma explicação fácil demais para qualquer febre. \"É da doença.\" A frase costuma estar certa, até o dia em que os neutrófilos caem abaixo de 500.\n\n### O número que troca o diagnóstico\n\nO **neutrófilo** é a célula que chega primeiro à bactéria. Com menos de 500 por mm³, a barreira praticamente some. O Tratado é direto: ==abaixo de 500 neutrófilos, a criança com calazar deve ser conduzida como neutropênica febril== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]]. Esta menina tem 380.\n\nO capítulo inclui ainda, entre as situações que pedem antibiótico, o foco infeccioso definido, a toxemia e a idade abaixo de 2 meses [[cap. 17, p. 1992]].\n\n### Por que o exame físico engana\n\nPus, vermelhidão e condensação na radiografia são obra do neutrófilo. Sem ele, a pneumonia não mostra catarro, e a pele infectada quase não avermelha. ==A febre pode ser o único sinal== [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 376]]. \"Sem foco\" não tranquiliza ninguém aqui.\n\nE as infecções bacterianas são a complicação mais comum do calazar e uma das principais causas de morte [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987]].\n\n### O que fazer na primeira hora\n\n1. Hemocultura e urocultura, radiografia de tórax, exame cuidadoso de pele, boca e região perianal.\n2. Primeira dose do antibiótico em até 60 minutos, sem esperar resultado [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 379]].\n3. Antiparasitário mantido. A neutropenia só se resolve quando a medula se livra do parasita.\n\n### Qual antibiótico?\n\nOs livros não dizem a mesma coisa, e vale conhecer os dois lados:\n\n- O capítulo de leishmaniose propõe **ceftriaxona**, sozinha ou com **oxacilina** nas infecções de pele e nos neutropênicos graves [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]].\n- Na neutropenia febril da criança com câncer, a Soperj recomenda um só antibiótico que também cubra Pseudomonas: **cefepima**, meropeném ou piperacilina com tazobactam [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 379]].\n\nAs duas fontes concordam no essencial: começar logo. Por isso nenhuma opção aqui obriga a escolher o nome.\n\n### Mude um dado\n\n- Neutrófilos em 1.400, criança bem, segundo dia de tratamento: a febre provavelmente é da doença. Ela costuma sumir por volta do quinto dia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. Culturas e observação de perto.\n- Furúnculo na coxa: oxacilina entra no esquema.\n- Choque: volume e antibiótico correm juntos, em terapia intensiva.\n\n> **Na prova:** calazar com febre e menos de 500 neutrófilos é urgência bacteriana.\n\n### Por que esta questão foi criada\n\nNa questão 18 do TEP de 2016, a neutropenia grave já vinha escrita, e restava escolher o antibiótico. Aqui você precisa perceber a neutropenia no hemograma e resistir à tentação de culpar a leishmaniose.",
+  "correta": "**A: Colher culturas, iniciar logo antibiótico de amplo espectro e manter o antiparasitário.** Com 380 neutrófilos, a menina entra na conduta de neutropenia febril [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1990]]. Culturas primeiro, antibiótico na mesma hora, sem esperar o foco [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 379]]. O antiparasitário continua, por ser o tratamento da causa. O abatimento reforça a pressa.",
+  "incorretas": {
+   "B": "**Trocar o antiparasitário.** Três dias é cedo para falar em falha. A febre costuma ceder por volta do quinto dia, e o sangue melhora a partir da segunda semana [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. Além disso, a febre tinha ido embora e voltou, desenho que sugere um problema novo. Falha entraria em discussão com febre e baço inalterados ao fim do esquema.",
+   "C": "**Observar por 48 horas.** Usa um fato verdadeiro, já que o calazar dá febre por semanas, para justificar uma espera perigosa. Infecção é a complicação mais frequente e uma das que matam [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987]]. Em quem tem menos de 500 neutrófilos, o atraso do antibiótico aumenta o risco de morte [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 377]]. Com neutrófilos normais e criança bem, observar seria defensável.",
+   "D": "**Filgrastim primeiro.** É o fator que estimula a medula a fabricar neutrófilos. O Tratado o reserva para neutropênicos graves com infecção que não respondem às medidas iniciais [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. Vem depois e somado ao antibiótico. A segunda parte da frase é a mais grave: esperar o foco em quem não consegue formar foco."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1987, 1990, 1992 e 1993 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 36 (Neutropenia febril)",
+    "pagina": "376, 377 e 379"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Dois números assustam neste hemograma. Só um deles pede bolsa hoje.\n\n### Hemácias: a conta e o motivo\n\nNo calazar, o Tratado indica concentrado de hemácias quando a hemoglobina está abaixo de ==7 g/dL==, o hematócrito abaixo de 21%, ou quando há repercussão hemodinâmica [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. A menina cumpre os dois primeiros critérios e ainda está cansada e taquicárdica. O coração bate mais depressa para compensar o pouco oxigênio que cada volta entrega.\n\nO volume até 30 kg é de 10 mL/kg [[cap. 17, p. 1992]]. Para 18 kg, **180 mL**. Acima de 30 kg, usa-se uma quantidade fixa de 300 mL.\n\nInfunde-se devagar e com vigilância. É uma anemia que se instalou ao longo de semanas, com o volume de sangue já ajustado, e a anemia grave do calazar pode levar à insuficiência cardíaca [[Nelson, 22ª ed., cap. 331, p. 2159]]. Volume rápido demais empurra nessa direção.\n\n### Plaquetas: por que 24.000 não bastam\n\nO critério do capítulo tem duas partes, unidas por \"associada\": plaquetas ==abaixo de 10.000 e com sangramento== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. A menina não cumpre nenhuma.\n\nHá uma razão fisiológica. Parte das plaquetas está presa no baço enorme. As transfundidas seguem o mesmo destino, e a contagem quase não sobe. A USP desaconselha a transfusão profilática no hiperesplenismo [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1282]].\n\nO capítulo de medicina transfusional do Tratado usa números parecidos fora do calazar: profilaxia abaixo de 10.000 e, com sangramento, limite de 20.000 [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 745]]. A menina, sem sangrar, fica acima dos dois.\n\n### Quando as outras bolsas entram\n\n| Produto | Quando | Quanto |\n|---|---|---|\n| Hemácias | Hb abaixo de 7, Ht abaixo de 21% ou repercussão | 10 mL/kg até 30 kg |\n| Plaquetas | Abaixo de 10.000 com sangramento | 1 unidade para cada 7 a 10 kg |\n| Plasma fresco | Sangramento grave com protrombina baixa | 10 a 20 mL/kg |\n| Vitamina K | Icterícia com atividade de protrombina abaixo de 70% | 1 a 5 mg por dia, por 3 dias |\n\nTudo do mesmo trecho do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]].\n\n### O que cuida das plaquetas, então\n\nO antiparasitário. Enquanto ele age, evite injeção intramuscular, anti-inflamatório e ácido acetilsalicílico, e procure sangramento todos os dias: gengiva, nariz, fezes e urina.\n\n> **Na prova:** transfusão no calazar segue o paciente. Hemácias abaixo de 7. Plaquetas só com sangramento.\n\n### Por que esta questão foi criada\n\nA questão 17 do TEP de 2016 levou o calazar para o suporte, ao perguntar pela albumina. Este caso fica no mesmo terreno e troca o frasco: dois valores baixos, uma indicação só.",
+  "correta": "**D: Só concentrado de hemácias, cerca de 180 mL.** Hemoglobina de 6,3 g/dL e hematócrito de 19% estão abaixo dos dois cortes, e há taquicardia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. Com 18 kg, 10 mL/kg dão 180 mL. As plaquetas de 24.000, sem sangramento, não alcançam o critério do capítulo. A menina deve ser reavaliada ao fim da bolsa, com ausculta e frequência cardíaca.",
+  "incorretas": {
+   "A": "**Hemácias e plaquetas.** Metade certa. A outra metade nasce do medo do número. No calazar, a plaqueta é indicada abaixo de 10.000 com sangramento [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. Transfundir sem precisar expõe a menina a reação e à formação de anticorpos, com pouco ganho, porque o baço retém o que chega. Com 8.000 plaquetas e epistaxe, esta seria a resposta.",
+   "B": "**Só plaquetas.** Trata o problema menos urgente e deixa o mais urgente. A taquicardia vem da anemia. E a prevenção com plaquetas não é recomendada quando a queda vem do baço aumentado [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1282]]. A ideia vem da leucemia, em que a medula parou e a profilaxia faz sentido em contagens muito baixas.",
+   "C": "**Plasma e vitamina K.** São tratamentos para falta de fatores da coagulação. A protrombina dela é normal, sem icterícia nem hemorragia. O plasma é para sangramento grave com protrombina baixa, e a vitamina K, para a criança ictérica com atividade abaixo de 70% [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. Volume de plasma sem indicação ainda sobrecarrega um coração que já trabalha dobrado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1992 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2159"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 67 (Recursos hemoterápicos)",
+    "pagina": "1282"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 6 (Medicina transfusional em pediatria)",
+    "pagina": "745 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "A decisão de usar albumina já foi tomada pela equipe. Sobram duas perguntas: qual frasco e quantos mL. As duas se respondem com a mesma ideia.\n\n### Este corpo tem água demais\n\nA albumina é a proteína que segura a água dentro do vaso [[Emergências Santa Casa, 2ª ed., cap. 55, p. 659]]. Quando ela falta, a água vaza para o abdome e para as pernas. O menino está inchado, mas a pressão e os pulsos são bons. Ele não precisa de líquido. Precisa de proteína com o mínimo de líquido possível.\n\n### A conta\n\nDose: 21 kg vezes 1 g, igual a **21 g**.\n\n| Solução | O que significa | Volume para 21 g |\n|---|---|---|\n| A 5% | 5 g em 100 mL | 420 mL |\n| ==A 20%== | ==20 g em 100 mL== | ==105 mL== |\n\n==A mesma proteína, em um quarto do volume.== As duas apresentações existem, e a dose usual é de 0,5 a 1 g/kg [[cap. 55, p. 659]]. Se preferir pensar em frascos: 50 mL a 20% têm 10 g [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1289]], então são pouco mais de dois frascos.\n\n### Por que devagar\n\nCada grama infundida puxa cerca de 18 mL para dentro do vaso [[cap. 67, p. 1289]]. Com 21 g, entram quase 380 mL na circulação, vindos do edema. Se isso acontecer em minutos, o coração de um menino anêmico pode não aguentar, e o pulmão se enche de água. A USP pede infusão lenta até em quem está com pouco volume [[cap. 67, p. 1289]]. Pressão, respiração e diurese são vigiadas durante e depois.\n\n### O efeito tem prazo\n\nEm 24 horas a albumina já se espalhou para fora do vaso [[cap. 67, p. 1289]]. Se a doença segue ativa, tudo volta. Quem corrige a albumina de verdade é o tratamento do parasita somado à comida: o Tratado põe no suporte do calazar a nutrição adequada, o controle das infecções e a correção da anemia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]].\n\n### Vale a pena usar?\n\nOs livros são reticentes. A Santa Casa não justifica albumina na hipoalbuminemia por desnutrição e admite uso ocasional em ascite, com nível abaixo de 2,5 g/dL [[Emergências Santa Casa, 2ª ed., cap. 55, p. 659]]. A USP lembra que, nas perdas crônicas, ela não muda sobrevida nem qualidade de vida [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1289]]. O capítulo de calazar do Tratado nem a menciona. ==Albumina baixa, sozinha, não é indicação.== Aqui há ascite que atrapalha a respiração, um motivo mais defensável.\n\n> **Na prova:** corpo encharcado, solução a 20% e devagar. Vaso vazio, solução a 5%.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, na questão 17, deu este cenário e pediu a concentração e a dose. Aqui a dose já está decidida, e a prova é transformar gramas em mL sem trocar o frasco.",
+  "correta": "**B: Solução a 20%, 105 mL, em infusão lenta.** São 21 g, que na solução a 20% cabem em 105 mL. O menino recebe a proteína com pouca água e pouco sódio, o que combina com ascite e edema. A infusão lenta evita que o líquido puxado do tecido sobrecarregue o coração [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1289]]. Repete-se a dosagem em 24 horas.",
+  "incorretas": {
+   "A": "**A 5%, 420 mL.** A conta está certa, e por isso convence. O objetivo é que está errado: expandir o volume de sangue é tarefa para o paciente com choque ou perda de plasma. Este tem pressão e pulsos normais. Seriam 420 mL a mais em um corpo que já não sabe onde guardar água. Com pulsos finos e pressão baixa, a solução a 5% ganharia sentido.",
+   "C": "**A 20%, 21 mL, rápido.** Confundiu gramas com mL. Em 21 mL da solução a 20% há só 4,2 g, um quinto da dose. E a infusão rápida é o que se deve evitar, porque a albumina concentrada puxa líquido depressa para o vaso [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1289]]. Dois erros de sentidos opostos, pouca dose e pressa demais.",
+   "D": "**A 5%, 105 mL.** Volume da solução concentrada aplicado ao frasco diluído. Daria 5,25 g, um quarto do pretendido. É o engano típico de quem faz a conta com calma e pega o frasco sem ler o rótulo. Na enfermaria, confira sempre a porcentagem em voz alta com quem vai preparar."
+  },
+  "referencias": [
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed. (2013)",
+    "capitulo": "Cap. 55 (Uso racional de sangue e componentes em pediatria)",
+    "pagina": "659"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 67 (Recursos hemoterápicos)",
+    "pagina": "1289"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1991 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Baço ainda palpável. Teste ainda positivo. Hemoglobina ainda abaixo do normal. Você daria alta?\n\nDaria, e com tranquilidade. No calazar, a cura se mede pelo rumo, não pela chegada.\n\n### O que melhora, e quando\n\n| O que se observa | Quando costuma mudar |\n|---|---|\n| Febre | ==Por volta do 5º dia== |\n| Fígado e baço | Primeiras semanas |\n| Hemoglobina e leucócitos | A partir da 2ª semana |\n| Baço ao fim do tratamento | ==Redução de 40% ou mais== |\n| Eosinófilos | Reaparecem, sinal de bom prognóstico |\n| Eletroforese de proteínas | Meses |\n\nA tabela vem dos critérios de cura do Tratado, que os define como essencialmente **clínicos** [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]].\n\nFaça a conta do baço: de 10 para 5 cm, a redução foi de 50%. Passou do esperado. O resto diminui depois da última dose. O Nelson diz o mesmo: a regressão completa do baço e a normalização do sangue podem levar semanas a poucos meses após o término [[Nelson, 22ª ed., cap. 331, p. 2160]].\n\n### Por que o teste continua positivo\n\nO rK39 procura anticorpos, e anticorpo é memória. Ele permanece no sangue por tempo variável depois que o parasita foi controlado. ==A sorologia não serve para provar cura nem recidiva== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Pedi-la agora só cria uma dúvida que não existia.\n\nHá um teste que faz o caminho inverso. A reação de MONTENEGRO, que mede a imunidade celular na pele, é negativa na doença ativa e costuma ficar positiva depois da cura [[cap. 17, p. 1993]]. A defesa que faltava voltou.\n\n### O acompanhamento\n\nConsultas aos 3, 6 e 12 meses. Estável na última, o paciente é considerado curado [[cap. 17, p. 1993]]. Em cada uma: peso, temperatura, baço medido com régua e hemograma.\n\nO retorno importa porque a recaída existe. Febre que reaparece, baço que volta a crescer ou nova queda das três linhagens pedem outra pesquisa do parasita. Aí, sim, com mielograma.\n\n### Quando desconfiar que não curou\n\n- Febre além da primeira semana de tratamento.\n- Baço do mesmo tamanho ao fim dos 20 dias.\n- Hemograma sem reação depois da segunda semana.\n\nO antimoniato pode ser prolongado para 30 dias e, no máximo, 40 [[cap. 17, p. 1991]]. Esse recurso é para quem responde devagar, e não para este menino.\n\n> **Na prova:** cura do calazar é febre que some, baço que encolhe, sangue que sobe e criança que engorda. Sorologia não entra.\n\n### Por que esta questão foi criada\n\nNa questão 16 do TEP de 2016, a sorologia entrou como apoio do diagnóstico. Muita gente leva o mesmo exame para o fim do tratamento, onde ele engana. Esta questão testa se você sabe quando parar de olhar para ele.",
+  "correta": "**C: Encerrar o tratamento e rever aos 3, 6 e 12 meses.** Todos os critérios clínicos estão presentes: sem febre desde o quinto dia, apetite e peso de volta, hemoglobina em alta e baço 50% menor, acima da redução de 40% esperada [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. O esquema de 20 dias foi completo. As três consultas do primeiro ano servem para flagrar uma recaída.",
+  "incorretas": {
+   "A": "**Continuar até o baço sumir.** O baço passa dos 5 cm a zero sozinho, em semanas ou meses após o fim do remédio [[Nelson, 22ª ed., cap. 331, p. 2160]]. Seguir com o antimoniato só aumentaria a dose acumulada, justamente o que lesa o coração [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. A opção atrai porque parece rigorosa. Prolongar se discute quando a resposta é lenta, o que não ocorreu.",
+   "B": "**Teste positivo, logo falha.** Falha se reconhece por febre que persiste ou volta, baço que não reduz e sangue que não melhora. Nada disso está no caso. O anticorpo persistente é esperado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. Trocar de remédio aqui trataria uma fita, e ainda exporia o rim do menino sem necessidade.",
+   "D": "**Mielograma de controle.** Parece o padrão mais seguro, por buscar o próprio parasita. O capítulo define a cura pela clínica [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]] e não pede nova punção de quem respondeu. É um procedimento doloroso, que não mudaria a conduta. Volta a ter lugar se houver suspeita de recaída ou se a resposta tiver sido ruim."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1991, 1992 e 1993 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2160"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Duas contas resolvem este caso. Quantos dias ele ficou sem remédio? Quantas doses já tinha tomado?\n\n### Por que a pausa faz diferença\n\nO tratamento derruba a população de parasitas aos poucos. Enquanto o remédio está presente todos os dias, os que sobram não conseguem se recuperar. Em uma pausa curta, o prejuízo é pequeno. Em uma pausa longa, no começo do esquema, os sobreviventes voltam a se multiplicar dentro dos macrófagos, e o que foi feito se perde.\n\n### A regra em três linhas\n\nO Tratado traz a orientação do Ministério da Saúde [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]:\n\n| Tempo sem o remédio | Doses já recebidas | O que fazer |\n|---|---|---|\n| ==Menos de 7 dias== | Qualquer número | Completar o que falta |\n| ==Mais de 7 dias== | ==Menos de 10== | ==Reiniciar do zero== |\n| Mais de 7 dias | Mais de 10 | Sem sintomas, observar. Com sintomas, reiniciar |\n\nEste menino ficou 12 dias parado e tinha 8 doses. Cai na segunda linha. A febre e o baço só reforçam, mas ele reiniciaria mesmo sem sintomas.\n\nA terceira linha é a que mais confunde, porque a redação do capítulo é curta demais nesse ponto. A leitura que faz sentido clínico é a da tabela: com mais da metade do esquema feito, quem está bem pode ser acompanhado.\n\n### Abandono tem definição\n\nÉ considerado abandono não completar as 20 doses de antimonial no tempo previsto, ou faltar por mais de 30 dias à consulta marcada quando ainda não houve alta [[cap. 17, p. 1993]]. Dar esse nome ao caso não é culpar a família. Serve para acionar a busca do paciente e perguntar o que atrapalhou: distância, dinheiro, trabalho, dor da injeção.\n\n### Antes de recomeçar\n\nReveja os critérios de escolha do remédio. Uma pausa é boa ocasião para conferir se nada mudou:\n\n- eletrocardiograma, creatinina e enzimas do fígado;\n- escore de gravidade refeito com o exame de hoje;\n- teste de HIV, se ainda não foi feito.\n\nSe um critério para anfotericina B lipossomal tivesse surgido, a droga mudaria. Aqui tudo segue normal, e o antimoniato continua sendo a escolha.\n\nVale também combinar com a família um lugar perto de casa para as doses. Vinte dias seguidos de remédio injetável é pedir muito a quem mora longe.\n\n> **Na prova:** pausa de até 7 dias, completa. Mais de 7 dias com menos de 10 doses, reinicia.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, questão 16, tratou do início da terapia. Outras bancas já perguntaram pelo tratamento interrompido, com 12 doses feitas e sintomas de volta. Aqui são 8 doses, para fixar o primeiro ponto de corte.",
+  "correta": "**B: Reiniciar o tratamento desde a primeira dose.** São mais de 7 dias de interrupção e menos de 10 doses, combinação em que a orientação é reiniciar [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. A febre e o baço mostram que o parasita segue ativo. Como os exames não trazem critério para outra droga, recomeça-se o antimoniato, com eletrocardiograma semanal [[cap. 17, p. 1992]].",
+  "incorretas": {
+   "A": "**Só as 12 que faltam.** É a conduta para quem volta antes de sete dias [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. Aqui a pausa foi de 12. Somar doses separadas por quase duas semanas dá 20 no papel e bem menos no efeito. Quem marca pensa no tratamento como uma quantidade a cumprir. O que conta é a sequência sem buracos.",
+   "C": "**Observar sem remédio.** A observação existe na regra, para quem já fez mais de 10 dias de tratamento e está sem sintomas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. Faltam as duas condições: ele fez 8 doses e tem febre com baço palpável. O calazar sem tratamento mata em mais de 90% dos casos [[Nelson, 22ª ed., cap. 331, p. 2159]]. Esperar não é opção.",
+   "D": "**Falha e miltefosina.** Falha é o remédio não funcionar apesar de tomado corretamente. Aqui ele não foi tomado. Chamar abandono de falha queima uma droga boa. Se houvesse falha de verdade, a escolha no Tratado seria a anfotericina B lipossomal [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. A miltefosina não é um dos dois medicamentos que o capítulo indica no Brasil."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1991, 1992 e 1993 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2159"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Um exame pedido por rotina mudou o tratamento inteiro. Por isso ele é obrigatório.\n\n### Por que testar todo mundo\n\nO Tratado manda oferecer o teste de HIV a todos os pacientes com calazar, sem exceção por idade ou aparência [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1988]]. No Brasil, cerca de 6% dos casos têm as duas infecções [[cap. 17, p. 1988]]. Sem o teste, a criança recebe um esquema curto demais e volta doente meses depois, sem que ninguém entenda por quê.\n\n### Dois inimigos na mesma célula\n\nO HIV destrói linfócitos T CD4, que são quem manda o macrófago matar a Leishmania. A Leishmania, por sua vez, vive no macrófago, célula em que o HIV também se instala. ==Cada um acelera o outro== [[cap. 17, p. 1988]].\n\nO quadro clínico também muda. A doença pode aparecer no intestino, no pulmão e no fígado [[cap. 17, p. 1988]], às vezes sem o fígado e o baço grandes de costume [[Nelson, 22ª ed., cap. 331, p. 2159]]. E a sorologia falha: só cerca de metade dos coinfectados tem anticorpo detectável [[cap. 331, p. 2159]]. ==Em quem tem HIV, rK39 negativo não afasta calazar.==\n\n### Tratamento mais longo\n\n| Situação | Anfotericina B lipossomal |\n|---|---|\n| Sem HIV, com critério para usá-la | 3 mg/kg por 7 dias ou 4 mg/kg por 5 dias |\n| ==Com HIV== | ==4 mg/kg por 5 dias, mais 1 dose por semana, por até 5 semanas== |\n| Total com HIV | ==25 a 40 mg/kg== |\n\nOs esquemas estão no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992 e 1993]]. Refaça a conta: 5 dias de 4 mg/kg somam 20 mg/kg. Com 5 doses semanais de 4 mg/kg, mais 20. Total de 40, o teto da faixa. O Nelson aponta o mesmo alvo de 40 mg/kg para o imunodeprimido [[Nelson, 22ª ed., cap. 331, p. 2160]].\n\nPor que tão mais? Porque o remédio reduz o parasita, e a imunidade termina o serviço. Quando a imunidade falta, o remédio precisa trabalhar por mais tempo. Mesmo assim, as recaídas são comuns nesse grupo [[cap. 331, p. 2160]].\n\n### O que mais entra no plano\n\n- Encaminhar para o serviço de HIV e iniciar os antirretrovirais.\n- Testar a mãe e os irmãos.\n- Vigiar o rim com mais atenção, porque o tratamento é longo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]].\n- Seguir a criança de perto, com o hemograma e o baço.\n\n> **Na prova:** calazar obriga ao teste de HIV. Positivo, anfotericina lipossomal com doses semanais.\n\n### Por que esta questão foi criada\n\nO TEP de 2016, questão 16, falava de um escolar previamente saudável. Esta questão retira essa garantia. Mostra que a escolha da droga e a duração dependem de uma imunidade que o enunciado precisa informar.",
+  "correta": "**D: Anfotericina B lipossomal por 5 dias seguidos, mais doses semanais, até 25 a 40 mg/kg no total.** É o esquema de escolha para a coinfecção na tabela do Tratado: 4 mg/kg por dia, por 5 dias, seguidos de dose única semanal por até 5 semanas, com total de 25 a 40 mg/kg [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992 e 1993]]. A infecção pelo HIV é, sozinha, critério para a forma lipossomal [[cap. 17, p. 1991]].",
+  "incorretas": {
+   "A": "**Antimoniato, sem sinal de gravidade.** O raciocínio vale para a criança sem HIV. A infecção já é critério para a lipossomal, com ou sem gravidade [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1991]]. O antimoniato aparece na coinfecção só como alternativa, e por 30 dias, não 20 [[cap. 17, p. 1993]]. Há dois erros na mesma frase, o da droga e o da duração.",
+   "B": "**Lipossomal por 5 dias e fim.** Droga certa, tempo curto. Vinte mg/kg bastam para quem tem linfócitos T funcionando. Nesta menina ficam abaixo do mínimo de 25 [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]], com maior risco de recaída. É a opção mais tentadora, porque quem decorou o esquema comum o aplica sem reler a linha do HIV.",
+   "C": "**Primeiro os antirretrovirais.** Eles são indispensáveis e ajudam a evitar novas crises. Só que a imunidade leva semanas a meses para se refazer, e o calazar sem tratamento é fatal em mais de 90% dos casos [[Nelson, 22ª ed., cap. 331, p. 2159]]. As duas infecções são tratadas. Deixar o parasita para depois seria perder a menina para a doença mais rápida."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1988, 1991, 1992 e 1993 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2159 e 2160"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Este menino deveria estar melhorando. No sexto dia, a febre já deveria estar cedendo. Em vez disso, tudo piora, e três exames pouco lembrados fecham o raciocínio: ferritina, triglicerídeos e fibrinogênio.\n\n### Quando a defesa perde o freio\n\nA **linfo-histiocitose hemofagocítica** (LHH) é uma inflamação descontrolada. Linfócitos e macrófagos se ativam, liberam citocinas em excesso e não recebem a ordem de parar [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 13, p. 672]]. Macrófagos acelerados passam a engolir hemácias, leucócitos e plaquetas do próprio paciente. É a **hemofagocitose**, que dá nome à doença.\n\nPode nascer de um defeito genético ou ser disparada por infecção. ==A Leishmania é um gatilho frequente e deve sempre ser procurada em quem tem LHH== [[Pronto-Socorro USP, 4ª ed., cap. 69, p. 1308]].\n\n### O disfarce perfeito\n\nFebre, baço grande, pancitopenia e enzimas do fígado altas estão nas duas doenças. O Tratado reconhece que essa sobreposição torna o diagnóstico difícil [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]]. O que faz pensar na segunda:\n\n- a criança não melhora no tempo esperado, ou piora sob tratamento;\n- ferritina muito alta;\n- triglicerídeos altos;\n- **fibrinogênio baixo**, quando a inflamação costuma elevá-lo.\n\n### Confira os critérios\n\nSão necessários 5 de 8, na ausência de defeito genético comprovado [[Pronto-Socorro USP, 4ª ed., cap. 69, p. 1309]]. Os cortes vêm do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 13, p. 674]]:\n\n| Critério | Corte | Neste menino |\n|---|---|---|\n| Febre | 38,5 °C ou mais | ==Sim== |\n| Baço aumentado | Presente | ==Sim, pelo calazar== |\n| Citopenias | Duas linhagens ou mais | ==Sim== |\n| Triglicerídeos ou fibrinogênio | Acima de 265 ou abaixo de 150 mg/dL | ==Sim, os dois== |\n| Ferritina | Acima de 500 ng/mL | ==Sim== |\n| Hemofagocitose, célula NK baixa, CD25 solúvel alto | | Ainda não pesquisados |\n\nCinco presentes. Ferritina acima de 10.000 ng/mL já é, sozinha, fortemente sugestiva [[cap. 13, p. 674]]. E não ver hemofagocitose na medula não afasta nada.\n\n### O tratamento tem ordem\n\n1. Manter o antiparasitário. Tratar o gatilho pode bastar [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]].\n2. Se a inflamação não ceder, associar corticoide ou imunoglobulina venosa [[cap. 17, p. 1992]].\n3. Avisar a hematologia cedo e repetir ferritina, fibrinogênio e hemograma.\n\nCorticoide em calazar soa como erro, e fora daqui seria. Nesta situação, ele freia a resposta que está destruindo a criança, sempre com o antiparasitário por baixo.\n\n> **Na prova:** calazar tratado que piora, com ferritina altíssima e fibrinogênio baixo, é LHH até prova em contrário.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, na questão 29, trazia \"síndrome hemofagocítica\" entre as opções erradas de um caso de calazar. Hoje se sabe que as duas podem estar na mesma criança. Aqui a alternativa rejeitada vira resposta.",
+  "correta": "**A: Linfo-histiocitose hemofagocítica desencadeada pela leishmaniose; manter o tratamento e discutir corticoide.** Febre persistente, citopenias que pioram, ferritina de 14.000, triglicerídeos altos e fibrinogênio baixo compõem a LHH [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1989]] [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 13, p. 674]]. O gatilho é conhecido. O Tratado orienta tratar a leishmaniose, o que pode ser suficiente, e associar corticoide ou imunoglobulina quando não há controle [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]].",
+  "incorretas": {
+   "B": "**Evolução habitual.** Os prazos não batem. A febre costuma sumir por volta do quinto dia, e o sangue melhora a partir da segunda semana [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. No sexto dia, o menino não está parado: está pior. E ferritina de 14.000 com fibrinogênio baixo não faz parte da recuperação. Esperar com esse quadro custa caro, porque a LHH sem tratamento é muito letal.",
+   "C": "**Resistência, trocar a droga sem outros exames.** Falha do antiparasitário entra no diferencial de quem não melhora. Só que ela não explica sozinha o fibrinogênio de 95 nem a ferritina nesse nível. Trocar às cegas por um remédio que agride fígado e coração, em uma criança com enzimas em alta, somaria risco. A palavra que condena a opção é \"sem\".",
+   "D": "**Toxicidade da anfotericina.** O alvo principal dela é o rim, com perda de potássio e magnésio [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1992]]. Queda das três linhagens com ferritina altíssima e fibrinogênio baixo não é o seu padrão. Suspender deixaria o gatilho livre para alimentar a inflamação. Se fosse a creatinina que dobrasse, a pausa curta estaria indicada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 13 (Linfo-histiocitose hemofagocítica)",
+    "pagina": "672 e 674 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 69 (Linfo-histiocitose hemofagocítica e síndrome de ativação macrofágica)",
+    "pagina": "1308 e 1309"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1989, 1992 e 1993 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "A família quer saber de quem ter medo. Do irmão doente? Do cachorro? Da água parada? A resposta é um inseto de 2 a 3 milímetros que quase ninguém repara.\n\n### O caminho do parasita\n\n1. A fêmea do **flebotomíneo**, chamado de mosquito-palha, tatuquira ou birigui, pica um cão infectado.\n2. O parasita se multiplica no intestino dela, na forma com flagelo.\n3. Ela pica a criança e deposita o parasita na pele [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986 e 1987]].\n\nSem o passo do meio, não há transmissão na vida comum. ==O cão é reservatório. O flebotomíneo é vetor. São papéis diferentes==, e a prova adora trocá-los. No Brasil, as espécies ligadas à doença são Lutzomyia longipalpis e Lutzomyia cruzi [[cap. 17, p. 1987]]. No mato, raposas e marsupiais fazem o papel do cão [[cap. 17, p. 1986]].\n\nO Red Book registra também transmissão por transfusão, agulha compartilhada e da mãe para o feto [[Red Book 2024, p. 536]]. São exceções, úteis de lembrar em casos sem exposição ao inseto.\n\n### Um inseto com horário\n\nSó a fêmea transmite, e ela age no ==crepúsculo e à noite== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987]]. Daí saem as orientações práticas, que o Red Book detalha [[Red Book 2024, p. 538]]:\n\n- recolher as crianças ao entardecer;\n- roupas de manga comprida, calça e meias;\n- repelente na pele descoberta, conforme o rótulo;\n- mosquiteiro de malha fina ou com inseticida, porque o inseto é bem menor que um pernilongo e passa pela malha comum [[Red Book 2024, p. 539]].\n\n### E o cão?\n\nO Tratado cita a coleira com deltametrina a 4%, que protege o animal da picada, e registra a recomendação de eutanásia para cães com diagnóstico confirmado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. Esse é um ponto delicado para a família. Não cabe ao pediatra decidir sozinho: encaminhe à vigilância do município, que confirma o exame do animal e explica as opções. O próprio Nelson admite que eliminar cães infectados teve sucesso limitado [[Nelson, 22ª ed., cap. 331, p. 2160]].\n\n### O que a comunidade faz\n\nInseticida residual nas casas, diagnóstico rápido das pessoas e educação em saúde [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. A notificação do caso é o que põe essa engrenagem em movimento.\n\n### Os irmãos precisam de exame?\n\nPrecisam de olhar atento. Dividem a mesma casa e o mesmo quintal. Febre arrastada, palidez ou barriga crescendo pedem consulta logo, já que a incubação média vai de 2 a 6 meses e pode chegar a 24 [[cap. 17, p. 1987]].\n\n> **Na prova:** cão é reservatório, flebotomíneo é vetor, e a picada acontece do entardecer à noite.\n\n### Por que esta questão foi criada\n\nO caso da questão 45 do TEP de 2010 começava pelo lugar, o interior do Ceará, como pista do diagnóstico. A pergunta que falta é por que o lugar importa. Ela está aqui, na forma em que a família a faz.",
+  "correta": "**C: Evitar a picada do mosquito-palha do entardecer à noite; na cidade, o cão é a principal fonte.** Reúne o vetor, o horário e a fonte urbana descritos no Tratado: flebotomíneo fêmea, atividade crepuscular e noturna, e cão como principal fonte na cidade [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986 e 1987]]. É também a orientação que a família pode pôr em prática hoje, com roupa, repelente e mosquiteiro [[Red Book 2024, p. 538]].",
+  "incorretas": {
+   "A": "**Isolar o menino.** O calazar não passa por conversa, abraço, talher ou cama dividida. Separar os irmãos só traria culpa e medo. O Red Book pede apenas precauções padrão até dentro do hospital [[Red Book 2024, p. 538]]. A ideia nasce da tuberculose, que também dá febre longa e emagrecimento, e na qual o contato importa mesmo.",
+   "B": "**Saliva e fezes do cão.** Acerta o animal e erra o caminho. O parasita circula no sangue e na pele do cão e precisa do inseto para sair dali [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986]]. Brincar com o cachorro não transmite calazar. Essa via lembra outras zoonoses, como a raiva, pela saliva, e a toxocaríase, pelas fezes. Se a família entender errado, pode abandonar o animal e continuar exposta.",
+   "D": "**Água parada.** É o criadouro do Aedes, da dengue, zika e chikungunya. O flebotomíneo é outro inseto. Contra ele, o Tratado recomenda inseticida de ação residual, coleira no cão e diagnóstico precoce dos doentes [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1993]]. O conselho é bom para a casa, só não previne esta doença. A confusão vem do nome popular, já que os dois são chamados de mosquito."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 17 (Leishmaniose visceral)",
+    "pagina": "1986, 1987 e 1993 da edição digital"
+   },
+   {
+    "livro": "Red Book, Report of the Committee on Infectious Diseases, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Leishmaniasis",
+    "pagina": "536, 538 e 539"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 331 (Leishmaniasis)",
+    "pagina": "2160"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
