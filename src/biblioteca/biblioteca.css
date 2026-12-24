@@ -16,8 +16,8 @@
 .bb-palco__arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 70%;display:block}
 .bb-palco__veu{position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(to top,var(--ped-cartao),transparent)}
 .bb-palco__gigi{position:absolute;left:8%;bottom:2%;width:23%;max-width:150px;height:auto;filter:drop-shadow(2px 5px 2px #35160e40)}
-.bb-entrada{position:relative;padding:4px 18px 20px;display:grid;gap:14px}
-.bb-placa{display:grid;gap:8px}
+.bb-entrada{grid-template-columns:minmax(0,1fr);min-width:0;position:relative;padding:4px 18px 20px;display:grid;gap:14px}
+.bb-placa{grid-template-columns:minmax(0,1fr);display:grid;gap:8px}
 .bb-placa__selo{font:700 12px/1.2 var(--fonte-texto);letter-spacing:.12em;text-transform:uppercase;color:var(--ped-marca-forte)}
 .bb-placa h1{font:700 clamp(30px,8vw,46px)/1.05 var(--fonte-titulo);letter-spacing:-.01em}
 .bb-placa h1 em{font-style:normal;color:var(--ped-marca-forte)}
@@ -31,7 +31,7 @@
 .bb-trofeu__mais b{color:var(--ped-texto)}
 .bb-trofeu__seus{font:600 14px var(--fonte-texto);color:var(--ped-marca-forte)}
 
-.bb-busca{position:relative;display:grid;gap:7px}
+.bb-busca{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
 .bb-busca__rotulo{font:700 17px var(--fonte-titulo)}
 .bb-busca__caixa{display:flex;align-items:center;gap:10px;padding:0 12px 0 14px;min-height:56px;border-radius:18px;background:var(--ped-fundo);border:2px solid var(--ped-texto);box-shadow:0 4px 0 var(--ped-traco);color:var(--ped-texto-2)}
 .bb-busca__caixa:focus-within{border-color:var(--ped-marca-forte);box-shadow:0 0 0 4px var(--ped-marca-veu),0 4px 0 var(--ped-traco)}

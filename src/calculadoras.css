@@ -218,7 +218,9 @@
   .calc-inicio .calc-abertura{margin-bottom:22px;border-radius:20px}
   .calc-inicio .calc-abertura .passeio[data-lugar]{min-height:0;aspect-ratio:2.2/1;height:auto;grid-area:1/1}
   .calc-inicio .calc-abertura .passeio:after{background:linear-gradient(transparent 85%,#382233)}
-  .calc-abertura .passeio .caminhante{margin-left:-15%}
+  .calc-abertura .passeio .caminhante{margin-left:-16%}
+  .calc-abertura .passeio .caminhante[data-quem=gigi]{margin-left:-22%}
+  .calc-abertura .passeio .caminhante[data-quem=tata]{margin-left:-10%}
   .calc-abertura .passeio[data-lugar] .caminhante{width:21%}
   .calc-chamada{grid-area:2/1;width:100%;padding:6px 16px 17px}
   .calc-chamada>span{display:none}
@@ -231,3 +233,46 @@
   .calc-inicio .calc-bancada .objeto{width:30px;flex:none}
 }
 @media(max-width:600px){.calc-atalhos[data-detalhada=true]{grid-template-columns:1fr}}
+
+/* O piso do consultório começa depois do rodapé da parede. */
+.calc-inicio .calc-abertura .passeio .caminhante{bottom:4%}
+.calc-inicio .calc-abertura .passeio [data-quem=pepe]{bottom:2.5%}
+.calc-inicio .calc-abertura .passeio [data-quem=tata]{bottom:2%}
+.calc-inicio .calc-abertura .passeio .caminhante::before{bottom:-2%;height:12%;width:94%;left:3%}
+.calc-inicio .calc-abertura .passeio .passada{top:2%}
+.calc-inicio .calc-abertura .passeio:after{z-index:-1}
+.calc-inicio .calc-abertura .passeio .paisagem{z-index:-2}
+:root[data-pausa=false] .calc-inicio .calc-abertura .paisagem{animation-name:none}
+@media(min-width:761px){.calc-inicio .calc-abertura .passeio [data-quem=gigi]{width:17%}}
+
+/* Antes de abrir, aviso e explicação dividem a largura. */
+.calc-detalhe .calc-titulo h1,.calc-detalhe .detalhes{min-width:0;overflow-wrap:anywhere}
+.calc-detalhe .calc-titulo .objeto{flex:none}
+.calc-detalhe>.calc-uso{max-width:none}
+.calc-detalhe>.detalhes{background:var(--ped-cartao);padding:clamp(16px,2.2vw,28px);border-radius:20px;border:1px solid var(--ped-traco);margin-top:20px}
+.calc-detalhe>.detalhes h2{margin:0 0 16px}
+.calc-detalhe>.detalhes h3{margin:16px 0 6px;color:var(--ped-marca-forte)}
+.calc-detalhe>.detalhes :is(p,li){line-height:1.55}
+.calc-detalhe>.detalhes ul{padding-left:20px}
+.calc-detalhe>.detalhes .origem{padding-top:14px;border-top:1px solid var(--ped-traco)}
+@media(min-width:940px){
+  .calc-detalhe:has(>.calc-uso+.detalhes){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  .calc-detalhe:has(>.calc-uso+.detalhes)>*{grid-column:1/-1;min-width:0}
+  .calc-detalhe:has(>.calc-uso+.detalhes)>.calc-uso{grid-column:1;margin:22px 0 0}
+  .calc-detalhe:has(>.calc-uso+.detalhes)>.detalhes{grid-column:2;margin:22px 0 0}
+  .calc-detalhe>.calc-uso:only-of-type ul{grid-template-columns:1fr 1fr;gap:18px 38px}
+}
+
+.calc-apresentacao{position:relative;padding:18px clamp(156px,20vw,228px) 18px 0;min-height:184px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.calc-apresentacao .calc-doutora{position:absolute;bottom:10px;right:3%;width:clamp(136px,14vw,180px);height:auto;filter:drop-shadow(0 5px 3px #43281c24)}
+.calc-apresentacao .calc-titulo{min-width:0;max-width:100%}
+.calc-apresentacao .calc-desc{max-width:74ch;line-height:1.55}
+.calc-apresentacao .calc-titulo h1{margin-block:0}
+@media(max-width:700px){
+  .calc-apresentacao{padding:4px 0;display:block}
+  .calc-apresentacao .calc-titulo{min-height:84px;padding-right:86px}
+  .calc-apresentacao .calc-titulo .objeto{display:none}
+  .calc-apresentacao .calc-doutora{top:4px;right:0;width:80px}
+  .calc-detalhe .calc-uso__aceite{font-size:16px}
+}
+@media print{.calc-doutora{display:none}.calc-apresentacao{padding:0;min-height:0}}

@@ -181,3 +181,13 @@
 @keyframes rk-balanco{0%,65%,100%{transform:rotate(0)}75%{transform:rotate(7deg) translateY(-3px)}87%{transform:rotate(-5deg)}}
 @keyframes rk-chama{0%,63%{transform:rotate(-4deg) scale(.98,1.06)}35%,100%{transform:rotate(5deg) scale(1.05,.91)}80%{transform:rotate(-2deg) scale(.95,1.12)}}
 @keyframes rk-centelha{0%{opacity:0;transform:translate(0,0)}36%{opacity:.95}100%{opacity:0;transform:translate(9px,-26px)}}
+
+/* Mesma pintura do início. Cada base tem uma altura distinta na versão vertical. */
+.rk-cena[data-nova] .rk-cena__amigo--gigi{left:43.5%;bottom:39%;width:14%}
+.rk-cena[data-nova] .rk-cena__amigo--pepe{left:28%;right:auto;bottom:33%;width:13%}
+.rk-cena[data-nova] .rk-cena__amigo--tata{left:60.5%;right:auto;bottom:28%;width:12.5%}
+@media(max-width:640px){
+  .rk-cena[data-nova] .rk-cena__amigo--gigi{left:36%;width:28%;bottom:33%}
+  .rk-cena[data-nova] .rk-cena__amigo--pepe{left:8%;width:25%;bottom:26%}
+  .rk-cena[data-nova] .rk-cena__amigo--tata{left:67%;width:26%;bottom:22%}
+}
