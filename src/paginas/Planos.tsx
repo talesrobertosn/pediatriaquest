@@ -63,7 +63,9 @@ function irPara(id:string){
   alvo?.focus({preventScroll:true});
 }
 
+import {usarVisitaPlanos} from "../vendas/visitaPlanos";
 export default function Planos(){
+  usarVisitaPlanos();
   const nome=usarNome();
   const raiz=useRef<HTMLDivElement>(null),topo=useRef<HTMLElement>(null),fim=useRef<HTMLElement>(null);
   const [barra,mostrarBarra]=useState(false);

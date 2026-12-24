@@ -1,3 +1,4 @@
+import type {Visita} from "./visitas";
 import {createContext,useContext,useEffect,useState,type ReactNode} from "react";
 import {cliente} from "../questoes/administrador";
 import {lerFicha,recadoDe,type FichaDaConta} from "./ficha";
@@ -104,6 +105,10 @@ export function usarAcoes(){
   };
 }
 
+import {consultaPeriodica} from "../../treino/consultaPeriodica";
+import {versaoConta} from "../../treino/historico";
+const intervalo=180_000;
+const presencas=consultaPeriodica<Presente[]|null>(intervalo,d=>d!==null);
 export type Presente={id:string;nome:string;eu:boolean;equipe:boolean};
 export function usarPresentes(){
   const mesa=usarMesa();
@@ -113,16 +118,17 @@ export function usarPresentes(){
     const consultar=async()=>{
       const atual=++vez;
       if(document.hidden||!navigator.onLine){mostrar(null);return}
-      const limite=AbortSignal.timeout(15000);
       try{
-        const {data,error}=await (await cliente()).rpc("ped_presenca",{listar:true}).abortSignal(limite);
-        if(!ativo||atual!==vez)return;
-        mostrar(!error&&Array.isArray(data)&&data.every(p=>p&&typeof p.id==="string"&&typeof p.nome==="string"&&
-          typeof p.eu==="boolean"&&typeof p.equipe==="boolean")?data:null);
+        const lista=await presencas.ler(String(versaoConta),async()=>{
+          const {data,error}=await (await cliente()).rpc("ped_presenca",{listar:true}).abortSignal(AbortSignal.timeout(15000));
+          return !error&&Array.isArray(data)&&data.every(p=>p&&typeof p.id==="string"&&typeof p.nome==="string"&&
+            typeof p.eu==="boolean"&&typeof p.equipe==="boolean")?data:null;
+        });
+        if(ativo&&atual===vez)mostrar(lista);
       }catch{if(ativo&&atual===vez)mostrar(null)}
     };
     void consultar();
-    const t=window.setInterval(consultar,30000);
+    const t=window.setInterval(consultar,intervalo);
     document.addEventListener("visibilitychange",consultar);
     window.addEventListener("online",consultar);
     window.addEventListener("offline",consultar);
@@ -151,4 +157,31 @@ export function usarGravar<K extends Gravavel>(id:K){
 export function usarReler(id:IdFonte){
   const mesa=usarMesa();
   return async()=>{const r=await lerFonte(id,async(f,a)=>(await cliente()).rpc(f,a));mesa.trocar(id,r);return r.estado==="pronto"};
+}
+
+const intervaloVisitas=300_000;
+const visitas=consultaPeriodica<Visita[]>(intervaloVisitas,Array.isArray);
+export function usarVisitas(){
+  const [mapa,definir]=useState<Map<string,Visita>|null>(null);
+  useEffect(()=>{
+    let ativo=true,ocupado=false;
+    async function ler(){
+      if(document.hidden||ocupado)return;
+      ocupado=true;
+      try{
+        const data=await visitas.ler(String(versaoConta),async()=>{
+          const {data,error}=await (await cliente()).rpc("ped_visitas_planos_admin");
+          if(error||!Array.isArray(data))throw Error();
+          return data;
+        });
+        if(ativo)definir(new Map(data.map((v:Visita)=>[v.conta,v])));
+      }catch{ /* A tabela de pessoas continua disponível. */ }
+      finally{ocupado=false}
+    }
+    void ler();
+    const timer=window.setInterval(ler,intervaloVisitas);
+    document.addEventListener("visibilitychange",ler);
+    return ()=>{ativo=false;window.clearInterval(timer);document.removeEventListener("visibilitychange",ler)};
+  },[]);
+  return mapa;
 }
