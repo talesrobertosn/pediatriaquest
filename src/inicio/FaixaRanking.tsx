@@ -1,3 +1,4 @@
+import {Brisa} from "../componentes/Brisa";
 import {useEffect,useState} from "react";
 import {ArrowRight} from "lucide-react";
 import {useTurma} from "../componentes/Turma";
@@ -25,7 +26,7 @@ export function FaixaRanking(){
   return <section ref={alvo} className="ini-nivel ini-aberta ini-podio" aria-labelledby="ini-podio-titulo">
     <div className="ini-podio__cena" aria-hidden="true"><div className="ini-podio__quadro">
       <img src={cena(escuro).larga} alt="" width={1920} height={860} loading="lazy" decoding="async" draggable={false}/>
-      {turma.map(([quem,arte])=><img key={quem} data-quem={quem} src={arte} alt="" width={240} height={240} loading="lazy" decoding="async" draggable={false}/>)}
+      <Brisa tipo="festa"/>{turma.map(([quem,arte])=><img key={quem} data-quem={quem} src={arte} alt="" width={240} height={240} loading="lazy" decoding="async" draggable={false}/>)}
     </div></div>
     <div className="ini-aberta__papel">
       <h2 id="ini-podio-titulo">Quem mais estuda sobe no pódio</h2>

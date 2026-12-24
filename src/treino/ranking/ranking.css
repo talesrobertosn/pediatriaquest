@@ -11,7 +11,7 @@
 .rk-periodo button,.rk-botao{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid var(--ped-traco);border-radius:999px;background:var(--ped-cartao);color:var(--ped-texto);font:600 .92rem var(--fonte-texto);cursor:pointer}
 .rk-periodo button:hover,.rk-botao:hover{border-color:var(--ped-marca)}
 .rk-periodo button[aria-pressed=true]{background:var(--ped-marca-veu);border-color:var(--ped-marca);color:var(--ped-marca-forte)}
-.rk-periodo .rk-atualizar{width:44px;padding:0}
+
 .rk-corpo{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
 
 .rk-palco{border:1px solid var(--ped-traco);border-radius:22px;overflow:hidden;background:var(--ped-cartao);outline-offset:3px}
@@ -139,7 +139,7 @@
   .rk-placas .rk-nome{font-size:.94rem}
   .rk-placas__total{font-size:.82rem}
   .rk-placas__total b{display:block;font-size:1.05rem}
-  .rk-placas .rk-selos .medalha{width:25px;height:25px}
+
   .rk-linhas li{grid-template-columns:52px minmax(0,1fr) 72px;gap:10px;padding:9px 12px}
   .rk-linhas__lugar{display:grid;justify-items:start;gap:4px}
   .rk-iniciais{display:none}
@@ -147,3 +147,47 @@
 }
 @media(prefers-reduced-motion:reduce){.rk-cena__amigo{animation:none}}
 .rk .botao{min-height:44px}
+
+.rk{max-width:1320px;gap:16px}
+.rk-topo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rk-corpo{grid-template-columns:minmax(0,1fr)}
+.rk-corpo>.rk-voce{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:center}
+.rk-corpo>.rk-voce form{grid-column:1/-1}
+.rk-insignia{display:grid;place-items:center;min-width:44px;min-height:44px;border:none;padding:0;background:transparent;cursor:help;border-radius:50%}
+.rk-insignia:focus-visible{outline:3px solid var(--ped-marca);outline-offset:2px}
+.rk-detalhe{position:fixed;z-index:1000;box-sizing:border-box;width:min(268px,calc(100vw - 24px));display:grid;justify-items:center;gap:5px;padding:12px;border-radius:18px;border:1px solid var(--ped-traco);background:var(--ped-cartao);color:var(--ped-texto);box-shadow:0 12px 35px #23162c38;font:500 .9rem/1.4 var(--fonte-texto);text-align:center;pointer-events:none}
+.rk-detalhe strong{font:700 1.12rem/1.2 var(--fonte-titulo)}
+.rk-insignia:hover,.rk-insignia:focus-visible{background:var(--ped-marca-veu)}
+.rk-fogo{position:relative;font-size:1rem}
+.rk-luzes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rk-luzes i{position:absolute;left:12%;top:28%;width:5px;height:5px;background:#fff5b9;box-shadow:0 0 8px 3px #ffd45c;border-radius:50%;opacity:0}
+.rk-luzes i:nth-child(2){left:37%;top:46%;animation-delay:-2s!important}
+.rk-luzes i:nth-child(3){left:60%;top:24%;animation-delay:-4s!important}
+.rk-luzes i:nth-child(4){left:80%;top:39%;animation-delay:-1s!important}
+.rk-luzes i:nth-child(5){left:94%;top:58%;animation-delay:-3s!important}
+@media(max-width:640px){
+  .rk-placas .rk-insignia .medalha{width:clamp(42px,12vw,54px);height:auto}
+  .rk-placas .rk-selos{gap:0}
+  .rk-periodo button{padding:0 10px;font-size:.84rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-pausa=false] .rk-insignia img,:root[data-pausa=false] .rk-vitrine .medalha{animation:rk-balanco 4.6s ease-in-out infinite;transform-origin:50% 15%}
+  .rk-insignia:nth-child(2) img{animation-delay:-1.4s!important}
+  .rk-insignia:nth-child(3) img{animation-delay:-2.9s!important}
+  :root[data-pausa=false] .rk-fogo img{animation:rk-chama 1.1s ease-in-out infinite alternate;transform-origin:50% 90%}
+  :root[data-pausa=false] .rk-fogo:before{content:"";position:absolute;left:14px;bottom:75%;width:4px;height:4px;background:#ff9c27;border-radius:50%;animation:rk-centelha 1.6s ease-out infinite}
+  :root[data-pausa=false] .rk-luzes i{animation:rk-centelha 5.5s ease-in-out infinite}
+}
+@keyframes rk-balanco{0%,65%,100%{transform:rotate(0)}75%{transform:rotate(7deg) translateY(-3px)}87%{transform:rotate(-5deg)}}
+@keyframes rk-chama{0%,63%{transform:rotate(-4deg) scale(.98,1.06)}35%,100%{transform:rotate(5deg) scale(1.05,.91)}80%{transform:rotate(-2deg) scale(.95,1.12)}}
+@keyframes rk-centelha{0%{opacity:0;transform:translate(0,0)}36%{opacity:.95}100%{opacity:0;transform:translate(9px,-26px)}}
+
+/* Mesma pintura do início. Cada base tem uma altura distinta na versão vertical. */
+.rk-cena[data-nova] .rk-cena__amigo--gigi{left:43.5%;bottom:39%;width:14%}
+.rk-cena[data-nova] .rk-cena__amigo--pepe{left:28%;right:auto;bottom:33%;width:13%}
+.rk-cena[data-nova] .rk-cena__amigo--tata{left:60.5%;right:auto;bottom:28%;width:12.5%}
+@media(max-width:640px){
+  .rk-cena[data-nova] .rk-cena__amigo--gigi{left:36%;width:28%;bottom:33%}
+  .rk-cena[data-nova] .rk-cena__amigo--pepe{left:8%;width:25%;bottom:26%}
+  .rk-cena[data-nova] .rk-cena__amigo--tata{left:67%;width:26%;bottom:22%}
+}

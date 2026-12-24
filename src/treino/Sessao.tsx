@@ -25,6 +25,7 @@ import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
 import {entregaMaisRecente,entregarUmaVez} from "./sessao/entrega";
+import {marcarRetomada} from "./retomada";
 import {chaveSessao,ler,registros,vigiarConta} from "./historico";
 import "./sessao.css";
 
@@ -159,9 +160,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   function gravar(novo:Estado) {
     if(estado!==atual.current||conferirOutraAba())return false;
+    const mudou=atual.current!==novo;
     atual.current=novo;
     salvar(novo);
-    try { localStorage.setItem(armazenamento,JSON.stringify(novo)); falhou(false); }
+    try { localStorage.setItem(armazenamento,JSON.stringify(novo)); falhou(false);
+      if(mudou&&!soLer&&!avulsa)marcarRetomada(chave,novo,titulo||questoes[0].prova.nome); }
     catch { falhou(true); }
     return true;
   }

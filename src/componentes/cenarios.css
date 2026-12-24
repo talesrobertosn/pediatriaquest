@@ -1,0 +1,43 @@
+/* Somente pinturas de fundo. Personagens e textos mantêm coordenadas próprias. */
+@media(prefers-reduced-motion:no-preference){
+  :root[data-pausa=false] :is(.ped-moldura>img,.ini-cartao>img[alt=""],.paisagem,.bb-palco__arte,.cg-topo__cena>img:first-child,.estacao-pintura,.vd-cena>img,.vd-flash__capa,.vd-engenharia__arte>img,.pn-cena,.ambiente>.plano-turma,.viagem-pintura>img,.obs-pintura>img):not([data-pausa=true] *,[data-sossego=true] *){
+    animation:ped-panoramica 22s ease-in-out infinite alternate;
+  }
+  /* O pódio e os pés se deslocam juntos. */
+  :root[data-pausa=false] :is(.rk-cena,.ini-podio__quadro){animation:ped-podio 24s ease-in-out infinite alternate}
+  :root[data-pausa=false] .ep-cena{animation:ped-janela 18s ease-in-out infinite alternate}
+  :root[data-pausa=false] :is(.obs-pintura>img,.vd-cena>img){animation-direction:alternate-reverse}
+}
+@keyframes ped-panoramica{from{scale:1.025;translate:-.75% .45%}to{scale:1.065;translate:1.25% -.75%}}
+@keyframes ped-podio{from{scale:1}to{scale:1.027}}
+@keyframes ped-janela{from{background-position:45% 48%}to{background-position:55% 52%}}
+
+.ped-moldura{display:block;position:relative;min-width:0;overflow:hidden}
+.ped-moldura>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:inherit}
+.ped-brisa{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict}
+.ep-cena>.ped-brisa{z-index:-1}
+.ped-brisa i{position:absolute;top:var(--nivel);width:4px;height:4px;border-radius:50%;background:#fff4c0;box-shadow:0 0 6px 1px #ffcd6c99;opacity:0}
+.ped-brisa[data-efeito=luz]::before{content:"";position:absolute;inset:-15%;background:linear-gradient(115deg,transparent 22%,#ffe9a625 36%,transparent 37% 39%,#ffeabb21 42%,transparent 53%)}
+.ped-brisa[data-efeito=vaga] i{background:#fff8ad;box-shadow:0 0 5px 2px #ffe483ad,0 0 14px 5px #ffc55054}
+.ped-brisa:is([data-efeito=folhas],[data-efeito=festa]) i{top:0;width:16px;height:100%;background:none;box-shadow:none}
+.ped-brisa:is([data-efeito=folhas],[data-efeito=festa]) i::before{content:"";position:absolute;left:0;top:0;width:14px;height:8px;border-radius:100% 0;background:linear-gradient(145deg,#99ac56 45%,#788749 50%,#c8ca68 55%);animation:ped-folhear 3.2s ease-in-out infinite alternate;animation-delay:inherit}
+.ped-brisa[data-efeito=festa] i::before{width:6px;height:11px;border-radius:1px;background:#ffd363}
+.ped-brisa[data-efeito=festa] i:nth-child(3n)::before{background:#64ddcd}
+.ped-brisa[data-efeito=festa] i:nth-child(3n+1)::before{background:#ff9275}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-pausa=false] .ped-brisa i{animation-name:ped-po;animation-iteration-count:infinite}
+  :root[data-pausa=false] .ped-brisa[data-efeito=vaga] i{animation-name:ped-vagalume}
+  :root[data-pausa=false] .ped-brisa:is([data-efeito=folhas],[data-efeito=festa]) i{animation-name:ped-cair;animation-timing-function:linear}
+  :root[data-pausa=false] .ped-brisa[data-efeito=luz]:has(i)::before{animation:ped-raio 9s ease-in-out infinite alternate}
+}
+@keyframes ped-raio{from{transform:translateX(-9%);opacity:.35}to{transform:translateX(11%);opacity:1}}
+@keyframes ped-po{0%{transform:translateY(26px)}40%{opacity:.8}100%{transform:translate(var(--deriva),-70px)}}
+@keyframes ped-vagalume{0%{transform:translateY(30px)}17%,49%,77%{opacity:1}30%,60%{opacity:.16}52%{transform:translate(var(--deriva),-24px)}100%{transform:translate(6px,-65px)}}
+@keyframes ped-cair{0%{transform:translateY(-5%)}18%,60%{opacity:.87}38%{transform:translate(var(--deriva),38%)}90%,100%{transform:translate(0,96%);opacity:0}}
+@keyframes ped-folhear{0%{transform:rotate(-50deg)}55%{transform:rotate(66deg) scaleX(.32)}100%{transform:rotate(215deg)}}
+@media print,(prefers-reduced-motion:reduce){.ped-brisa{display:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  .passeio[data-lugar=calculadoras] .momento[data-parado=false][data-reacao=true] .pulso{animation:ped-ausculta 1.4s ease both}
+}
+@keyframes ped-ausculta{0%,100%{opacity:0;transform:scale(.5)}16%,45%{opacity:1;transform:scale(1.25)}30%,60%{opacity:1;transform:scale(.9)}90%{opacity:.55;transform:translateY(-75%) scale(.8)}}

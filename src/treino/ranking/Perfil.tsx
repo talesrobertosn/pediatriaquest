@@ -1,3 +1,4 @@
+import {usarNome} from "../nome";
 import {useMemo,useState,type FormEvent} from "react";
 import {LocateFixed} from "lucide-react";
 import {VITRINE_MAXIMO,chaveConquistas,chaveVitrine,lerGuardado} from "../conquistas/album";
@@ -20,7 +21,8 @@ function espera(r:Ranking,periodo:Periodo){
 export function PerfilRanking({r,periodo,aoMudar,aoEncontrar}:{r:Ranking;periodo:Periodo;aoMudar:()=>void;aoEncontrar?:()=>void}){
   const {voce}=r,total=voce[periodo],meta=proximaMeta(r,periodo),linha=r.lista.find(l=>l.voce)??voce.linha;
   const [parte,abrir]=useState<""|"apelido"|"selos">("");
-  const [nome,escrever]=useState(voce.apelido??"");
+  const sugestao=usarNome();
+  const [nome,escrever]=useState(voce.apelido??sugestao);
   const [erro,falhar]=useState("");
   const [salvando,salvar]=useState(false);
   async function enviar(apelido:string|null){
@@ -46,7 +48,7 @@ export function PerfilRanking({r,periodo,aoMudar,aoEncontrar}:{r:Ranking;periodo
     <h2 id="rk-voce-t">{voce.apelido??"Você"}</h2>
     {voce.posicao&&<p className="rk-voce__lugar"><b>{voce.posicao}º</b><span>lugar{periodo==="semana"?" na semana":""}</span>{linha&&<Seta l={linha}/>}</p>}
     <p className="rk-voce__total"><b>{mil(total)}</b> {total===1?"questão diferente":"questões diferentes"}{periodo==="semana"?" em 7 dias":""}</p>
-    {!voce.apelido?<><p>Você ainda não aparece no ranking. Participar é opcional.{voce.geral<r.minimo&&" A lista começa em "+questoes(r.minimo)+"."}</p>{formulario}</>:<>
+    {!voce.apelido?<><p>Você ainda não aparece no ranking. Confirme seu nome ou escolha um apelido para participar. Participar é opcional.{voce.geral<r.minimo&&" A lista começa em "+questoes(r.minimo)+"."}</p>{formulario}</>:<>
       {!voce.posicao?<p>{espera(r,periodo)}</p>:meta?.tipo==="lider"?
         <p>{meta.vantagem===null?"O primeiro lugar é seu.":meta.vantagem?<>Você lidera com <strong>{questoes(meta.vantagem)}</strong> de vantagem.</>:"Você lidera pelo desempate."}</p>:
         meta&&<div className="rk-meta"><p>{meta.faltam===1?"Falta ":"Faltam "}<strong>{questoes(meta.faltam)}</strong>{meta.tipo==="passar"?" para o "+meta.posicao+"º lugar.":" para entrar entre os "+meta.posicao+" primeiros."}</p>

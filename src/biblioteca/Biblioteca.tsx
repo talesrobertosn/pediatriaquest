@@ -1,3 +1,4 @@
+import {Brisa} from "../componentes/Brisa";
 import {Esqueleto} from "../componentes/EsperaTurma";
 import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
@@ -68,7 +69,7 @@ function Arte(){
   const {escuro}=useTurma();
   return <picture><source media="(max-width: 860px)" srcSet={escuro?altaNoite:altaDia}/><img className="bb-palco__arte" src={escuro?salaNoite:salaDia} alt="" width={1254} height={410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></picture>;
 }
-const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><span className="bb-palco__veu"/></div><div className="bb-entrada bb-entrada--espera"><Esqueleto altura={220}>Abrindo a biblioteca…</Esqueleto></div></header>;
+const SalaVazia=()=><header className="bb-salao"><div className="bb-palco"><Arte/><Brisa tipo="po"/><span className="bb-palco__veu"/></div><div className="bb-entrada bb-entrada--espera"><Esqueleto altura={220}>Abrindo a biblioteca…</Esqueleto></div></header>;
 
 function usarSessao(nome:string,padrao:string){
   const chave="ped:livros:sessao:"+nome;
@@ -145,7 +146,7 @@ function Salao({livros}:{livros:Livro[]}){
 
   return <div className={"bb bb--"+vista}>
     <header className="bb-salao">
-      <div className="bb-palco"><Arte/><span className="bb-palco__veu" aria-hidden="true"/><Retrato cena="leitura" className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
+      <div className="bb-palco"><Arte/><Brisa tipo="po"/><span className="bb-palco__veu" aria-hidden="true"/><Retrato cena="leitura" className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
       <div className="bb-entrada">
         <div className="bb-placa">
           <p className="bb-placa__selo">Biblioteca do TEP</p>

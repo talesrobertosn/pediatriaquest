@@ -1,3 +1,4 @@
+import {iniciarRanking} from "./ranking/cadastro";
 import {refletirConta,refletirMeta} from "./situacaoConta";
 import {guardarVoltar,rotaAtual} from "./passagem";
 import {conferirSaida} from "./saidaLocal";
@@ -45,6 +46,10 @@ export function iniciar(url:string, chave:string) {
       selecionarEstudo(usuario??null,migrar);
       refletirConta(Boolean(usuario));
       if(!usuario){avisarSync("");return}
+      if(sessao){
+        const entrada=token;
+        window.setTimeout(()=>void iniciarRanking(atual,sessao.user,()=>entrada===token).catch(()=>{}),0);
+      }
       avisarSync("Conferindo desempenho na conta…");
       encerrar=acompanharDesempenho(atual,usuario,copiaCompletaAtiva,avisarSync,()=>{
         encerrar?.();
