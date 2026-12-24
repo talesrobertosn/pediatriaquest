@@ -1,0 +1,61 @@
+/* A janela de pagamento. Estrutura do Orto Questões (Assinatura.css, classes ck); cores, letras e botões do Ped. Fica dentro de .vd e herda as cores dela. */
+.ck{width:min(30rem,calc(100% - 1.5rem));max-width:none;max-height:calc(100dvh - 1.5rem);margin:auto;padding:0;border:1px solid var(--vd-borda);border-radius:22px;background:var(--superficie);color:var(--texto);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;font-size:1rem}
+.ck::backdrop{background:#191329b8}
+.ck__corpo{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:0 1.4rem 1.3rem}
+.vd .ck :is(h2){font-size:1.3rem;line-height:1.2;text-wrap:balance}
+:root .vd .ck h2[tabindex]:is(:focus,:focus-visible){outline:none!important;box-shadow:none}
+.ck__fechar{position:absolute;z-index:1;top:.6rem;right:.6rem;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,248,238,.14);color:#fff8ee;cursor:pointer}
+.ck__fechar:hover:not(:disabled){background:rgba(255,248,238,.26)}
+.ck__fechar:disabled{opacity:.5;cursor:default}
+.ck__resumo{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;margin:0 -1.4rem;padding:1.2rem 3.6rem 0 1.4rem;background:var(--vd-escuro);color:var(--sobre-heroi)}
+.ck__resumo>div{display:grid;gap:.2rem;min-width:0;padding-bottom:1.15rem}
+.ck__resumo>img{flex:none;width:96px;height:96px;object-fit:contain;object-position:bottom}
+.ck__selo{width:fit-content;padding:.2rem .7rem;border-radius:99px;background:rgba(255,218,120,.16);color:#ffe3a3;font-size:var(--meta);font-weight:700}
+.ck__preco{display:flex;align-items:baseline;gap:.25rem;margin-top:.2rem}
+.ck__preco strong{font-family:var(--fonte-marca);font-size:2.2rem;font-weight:700;line-height:1.1}
+.ck__preco small,.ck__total{color:var(--sobre-heroi-2)}
+.ck__total{font-size:var(--corpo-menor);line-height:1.4}
+.ck__form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.ck__meios{display:grid;gap:.6rem;min-width:0;margin:0;padding:0;border:0}
+.ck__meios legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ck__meio{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8rem;padding:.8rem .9rem;border:2px solid var(--vd-borda);border-radius:16px;background:var(--superficie);cursor:pointer}
+.ck__meio:hover{border-color:var(--verdete)}
+.ck__meio input{position:absolute;opacity:0;pointer-events:none}
+.ck__meio:has(input:checked){border-color:var(--verdete);background:var(--verdete-veu)}
+.ck__meio:has(input:focus-visible){outline:3px solid var(--verdete);outline-offset:2px}
+.ck__icone{display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:12px;background:var(--superficie-2)}
+.ck__icone--pix{background:var(--vd-pix-veu);color:var(--vd-pix)}
+.ck__meio strong,.ck__meio small{display:block}
+.ck__meio small{margin-top:.1rem;color:var(--texto-2);font-size:var(--meta);line-height:1.4}
+.ck__marca{display:grid;place-items:center;width:1.5rem;height:1.5rem;border:2px solid var(--traco-forte);border-radius:50%;color:transparent}
+.ck__meio:has(input:checked) .ck__marca{border-color:var(--verdete);background:var(--verdete);color:var(--superficie)}
+.ck__cpf,.ck__copia{display:grid;gap:.35rem;text-align:left}
+.ck__cpf>span,.ck__copia>span{font-size:var(--corpo-menor);font-weight:700}
+.ck__cpf input,.ck__copia input{width:100%;min-height:48px;padding:0 .9rem;border:1px solid var(--traco-forte);border-radius:12px;background:var(--superficie);color:var(--texto);font:500 1.05rem var(--fonte-texto)}
+.ck__copia input{background:var(--superficie-2);font-size:1rem;text-overflow:ellipsis}
+.ck :is(.ck__cpf,.ck__copia) input:focus-visible{outline:3px solid var(--verdete);outline-offset:1px}
+.ck__cpf input[aria-invalid="true"]{border-color:var(--ped-erro)}
+.ck__cpf small{color:var(--texto-2);font-size:var(--meta);line-height:1.4}
+.ck__cpf small.ck__erro{color:var(--ped-erro);font-weight:700}
+.ck__aceite{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem;align-items:start;padding:.8rem .9rem;border-radius:14px;background:var(--superficie-2);font-size:var(--corpo-menor);line-height:1.45;cursor:pointer}
+.ck__aceite input{width:1.35rem;height:1.35rem;margin:0;accent-color:var(--verdete)}
+.ck a:not(.botao){color:var(--verdete);font-weight:700;text-underline-offset:3px}
+.vd .ck .ck__cta{min-height:54px;font-size:1.05rem}
+.ck__estado{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:.8rem;text-align:center}
+.ck__estado>p{color:var(--texto-2);font-size:var(--corpo-menor);line-height:1.5}
+.ck__estado>p strong{color:var(--texto)}
+.ck__copia{width:100%}
+/* O QR Code precisa de fundo branco também no tema escuro para a câmera ler. */
+.ck__qr{width:200px;height:200px;padding:8px;border:1px solid var(--vd-borda);border-radius:14px;background:#fff;image-rendering:pixelated}
+.ck__espera{display:flex;align-items:flex-start;justify-content:center;gap:.4rem}
+.ck__espera svg{flex:none;margin-top:.2rem;color:var(--verdete)}
+.ck__link{min-height:44px;padding:0 .8rem;border:0;background:none;color:var(--verdete);font:700 var(--corpo-menor) var(--fonte-texto);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ck__link:disabled{opacity:.6;cursor:default}
+.ck__mensagem{padding:.75rem .9rem;border-radius:12px;background:var(--aviso-veu);color:var(--ped-aviso-texto);font-size:var(--corpo-menor);line-height:1.45}
+.vd .ck .ck__mensagem a{color:inherit}
+.ck__ajuda{font-size:var(--corpo-menor);color:var(--texto-2)}
+.ck__seguro{display:flex;gap:.45rem;align-items:flex-start;color:var(--texto-2);font-size:var(--meta);line-height:1.45}
+.ck__seguro svg{flex:none;margin-top:.15rem}
+@media (max-width:420px){.ck__corpo{padding-inline:1rem}.ck__resumo{margin-inline:-1rem;padding-left:1rem}.ck__resumo>img{width:72px;height:72px}.ck__preco strong{font-size:1.9rem}}
+.ck__gerir{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center}
+.ped-janela .ck__gerir{margin-top:1rem}

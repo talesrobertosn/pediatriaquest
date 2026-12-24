@@ -182,7 +182,7 @@ export default function Painel({resumo,questoes,erro}:{resumo:Resumo|null;questo
               <progress value={e.valor} max={e.meta} aria-label={e.nome}/>
             </li>)}
           </ul>:<p className="ini-texto">Cada questão respondida conta para os emblemas e para a sua sequência de dias.</p>}
-          <p className="ini-nota">Ranking entre alunos: em preparo. {respondidas>=MINIMO?respondidas.toLocaleString("pt-BR")+" questões diferentes respondidas neste navegador.":""}</p>
+          <p className="ini-nota"><a href="#/ranking">Ranking da turma</a>. {respondidas>=MINIMO?respondidas.toLocaleString("pt-BR")+" questões diferentes respondidas neste navegador.":""}</p>
         </section>
       </div>
     </section>
