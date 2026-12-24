@@ -5,6 +5,7 @@ import {chamar,link,type EdicaoAdminSN,type EstatisticasSN,type ItemAdminSN,type
 import {candidatas,item} from "../treino/nacional/montagem"
 import {agendaPadrao,proximoMes,CONFIG_PADRAO,cotasPorArea,sortearEdicao,trocarItem,letraNova,type ItemSorteado} from "../treino/nacional/regras"
 import {enderecoDaFigura} from "../treino/imagens"
+import {andarMes,mesDe,nomeMes} from "./dados/tempo"
 import "../treino/nacional/nacional.css"
 
 const local=(iso:string)=>new Date(Date.parse(iso)-10800000).toISOString().slice(0,16)
@@ -16,7 +17,7 @@ export function Nacional(){
   const [banco,receber]=useState<Questao[]>([])
   const [erro,avisar]=useState("")
   const [aberta,abrir]=useState<EdicaoAdminSN|null>()
-  const [vez,atualizar]=useState(0)
+  const [vez,atualizar]=useState(0),[novoMes,criarEm]=useState<string>()
   useEffect(()=>{
     let ativa=true
     avisar("");consultar(true)
@@ -25,13 +26,14 @@ export function Nacional(){
     return ()=>{ativa=false}
   },[vez])
   function voltar(){abrir(undefined);atualizar(v=>v+1)}
-  if(aberta!==undefined)return <Editor base={aberta} lista={lista} banco={banco} voltar={voltar} indisponivel={!!erro}/>
+  if(aberta!==undefined)return <Editor base={aberta} lista={lista} banco={banco} voltar={voltar} indisponivel={!!erro} novoMes={novoMes}/>
   return <div className="sn"><section>
     <h2>Simulado Nacional</h2>
     <p>Provas mensais e de véspera. Data provável do TEP em 20/11/2027.</p>
     {erro&&<p role="status">{erro}</p>}
-    <div className="sn-acoes"><button className="sn-principal" disabled={consultando||!banco.length} onClick={()=>abrir(null)}>Nova edição</button>
+    <div className="sn-acoes"><button className="sn-principal" disabled={consultando||!banco.length} onClick={()=>{criarEm(undefined);abrir(null)}}>Nova edição</button>
       <a href="#/simulado-nacional">Ver como aluno</a></div>
+    <CalendarioDeEdicoes lista={lista} travado={consultando||!!erro||!banco.length} abrir={abrir} criar={mes=>{criarEm(mes);abrir(null)}}/>
     {lista.map(e=><div className="sn-linha" key={e.edicao}><div><b>{e.titulo} · {e.publicado?"Publicada":"Rascunho"}</b>
       <p>{e.edicao} · {e.total} questões · {e.duracao_min} min</p>
       <small>{e.inscritos} inscrições · {e.participantes} inícios · {e.entregas} entregas · Média {e.media===null?"indisponível":e.media+"%"}</small></div>
@@ -39,9 +41,21 @@ export function Nacional(){
   </section></div>
 }
 
-type Props={base:EdicaoAdminSN|null;lista:EdicaoAdminSN[];banco:Questao[];voltar:()=>void;indisponivel:boolean}
-function Editor({base,lista,banco,voltar,indisponivel}:Props){
-  const sugerido=proximoMes(lista.map(e=>e.edicao))
+/** Os próximos doze meses de uma vez, como no Orto: o que já está pronto e o que falta montar. */
+function CalendarioDeEdicoes({lista,travado,abrir,criar}:{lista:EdicaoAdminSN[];travado:boolean;abrir:(e:EdicaoAdminSN)=>void;criar:(mes:string)=>void}){
+  const atual=mesDe(Date.now()),agora=Date.now()
+  const estado=(e:EdicaoAdminSN)=>!e.publicado?"Rascunho":Date.parse(e.fecha_em)<agora?"Encerrada":Date.parse(e.abre_em)<=agora?"Aberta agora":"Publicada"
+  return <><h3>Os próximos 12 meses</h3><ol className="pa-meses">{Array.from({length:12},(_,i)=>andarMes(atual,i)).map(mes=>{
+    const do_mes=lista.filter(e=>e.edicao.startsWith(mes)),mensal=do_mes.some(e=>e.tipo==="mensal")
+    return <li key={mes} className={do_mes.some(e=>e.publicado)?"pronta":undefined}><b>{nomeMes(mes)}</b>
+      {do_mes.map(e=><button key={e.edicao} className="botao" disabled={travado} onClick={()=>abrir(e)}>{e.tipo==="vespera"?"Véspera do TEP: ":""}{estado(e)}</button>)}
+      {!mensal&&<button className="botao" disabled={travado} onClick={()=>criar(mes)} aria-label={"Montar a edição de "+nomeMes(mes)}>Montar</button>}</li>
+  })}</ol></>
+}
+
+type Props={base:EdicaoAdminSN|null;lista:EdicaoAdminSN[];banco:Questao[];voltar:()=>void;indisponivel:boolean;novoMes?:string}
+function Editor({base,lista,banco,voltar,indisponivel,novoMes}:Props){
+  const sugerido=novoMes??proximoMes(lista.map(e=>e.edicao))
   const [mes,mudarMes]=useState(base?.edicao.slice(0,7)??sugerido)
   const [dia,prova]=useState("2027-11-20")
   const [tipo,mudarTipo]=useState<TipoEdicaoSN>(base?.tipo??"mensal")

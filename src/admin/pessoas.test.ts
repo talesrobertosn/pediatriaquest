@@ -48,7 +48,8 @@ test("Histórico destaca alterações e campos que voltaram ao original",()=>{
 
 import {Movimento} from "./modulos/Agora";
 import {teto} from "./ui/graficos";
-import {Relatos} from "./NotasComentarios";
+import {Relatos} from "./modulos/Triagem";
+import {criarMesa,Fontes} from "./dados/usarFonte";
 test("Gráfico traz data, valores e a tabela dos mesmos números",()=>{
   const html=renderToStaticMarkup(createElement(Movimento,{dias:[{dia:"2026-12-21",cadastros:0,acessos:0},{dia:"2026-12-22",cadastros:2,acessos:7}]}));
   expect(html).toContain('<th scope="row">22/12</th><td>2</td>');
@@ -60,10 +61,10 @@ test("O alto do eixo nunca corta uma coluna",()=>{
   for(const n of [0,1,4,5,9,10,11,99,101,4321,71760])expect(teto(n)).toBeGreaterThanOrEqual(n);
 });
 test("Sem a migração, a triagem mantém as ações antigas e não oferece Visto",()=>{
-  const tela=(aceita_visto:boolean)=>renderToStaticMarkup(createElement(Relatos,{
+  const tela=(aceita_visto:boolean)=>renderToStaticMarkup(createElement(Fontes,{mesa:criarMesa(0,()=>{}),children:createElement(Relatos,{
     lista:[{id:1,tipo:"outro",texto:"Teste",questao:"tep:1",situacao:"aberto",criado:"2026-12-01",quem:null,aceita_visto}],
-    titulo:id=>id,mudar:async()=>true
-  }));
+    info:id=>({titulo:id,trecho:""}),mudar:async()=>true
+  })}));
   expect(tela(false)).toContain("Resolver");
   expect(tela(false)).not.toContain("Marcar como visto");
   expect(tela(true)).toContain("Marcar como visto");

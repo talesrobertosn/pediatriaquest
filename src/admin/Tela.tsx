@@ -5,7 +5,7 @@ import {enderecoDe,type Parte} from "./rotas";
 import {Cabeca} from "./ui/kit";
 import {Acervo} from "./Acervo";
 import {Avisos} from "./EditorAviso";
-import {NotasComentarios} from "./NotasComentarios";
+import {Triagem} from "./modulos/Triagem";
 import {Simulados} from "./Simulados";
 import {EditorQuestao} from "./questoes/EditorQuestao";
 import {Agora} from "./modulos/Agora";
@@ -32,7 +32,7 @@ export function Tela({parte,detalhe,dados,versao}:{parte:Parte;detalhe:string;da
     case "extrato":return <Extrato parte={parte}/>;
     case "pagamentos":return <AvisosMercadoPago parte={parte}/>;
     // Só as listas recomeçam com o Atualizar. O editor, o aviso e os simulados guardam o que está sendo escrito.
-    case "notas":return <Mantida parte={parte}><NotasComentarios key={versao}/></Mantida>;
+    case "notas":return <Triagem parte={parte}/>;
     case "questoes":return detalhe
       ?<Mantida parte={parte} titulo="Editar questão" acoes={<a className="pn-botao contorno" href={enderecoDe("questoes")}><ArrowLeft size={16} aria-hidden="true"/>Voltar às provas</a>}><EditorQuestao key={detalhe} id={detalhe}/></Mantida>
       :<Mantida parte={parte}><Acervo key={versao}/></Mantida>;

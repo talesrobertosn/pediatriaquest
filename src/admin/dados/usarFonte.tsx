@@ -2,13 +2,23 @@ import {createContext,useContext,useEffect,useState,type ReactNode} from "react"
 import {cliente} from "../questoes/administrador";
 import {lerFonte,type CartasPainel,type Fontes as Dados,type IdFonte,type Leitura} from "./fontes";
 
-type Mesa={versao:number;ler:<K extends IdFonte>(id:K)=>Promise<Leitura<Dados[K]>>};
+type Mesa={versao:number;ler:<K extends IdFonte>(id:K)=>Promise<Leitura<Dados[K]>>;
+  /** Uma gravação devolve o estado novo: ele troca o guardado e chega às telas que estão lendo. */
+  trocar:(id:IdFonte,leitura:Leitura<unknown>)=>void;ouvir:(id:IdFonte,avisar:(r:Leitura<unknown>)=>void)=>()=>void};
 const Contexto=createContext<Mesa|null>(null);
 
 /** Guarda cada leitura até o próximo Atualizar: trocar de tela não consulta o servidor de novo. */
 export function criarMesa(versao:number,aoRestringir:()=>void):Mesa{
   const guardadas=new Map<IdFonte,Promise<Leitura<unknown>>>();
-  return {versao,ler<K extends IdFonte>(id:K){
+  const ouvintes=new Set<{id:IdFonte;avisar:(r:Leitura<unknown>)=>void}>();
+  return {versao,trocar(id,leitura){
+    guardadas.set(id,Promise.resolve(leitura));
+    ouvintes.forEach(o=>{if(o.id===id)o.avisar(leitura)});
+  },ouvir(id,avisar){
+    const o={id,avisar};
+    ouvintes.add(o);
+    return ()=>{ouvintes.delete(o)};
+  },ler<K extends IdFonte>(id:K){
     let leitura=guardadas.get(id) as Promise<Leitura<Dados[K]>>|undefined;
     if(!leitura){
       leitura=lerFonte(id,async(funcao,argumentos)=>(await cliente()).rpc(funcao,argumentos));
@@ -32,7 +42,8 @@ export function usarFonte<K extends IdFonte>(id:K):Vista<Dados[K]>{
   useEffect(()=>{
     let ativo=true;
     void mesa.ler(id).then(r=>{if(ativo)mostrar(r)});
-    return ()=>{ativo=false};
+    const largar=mesa.ouvir(id,r=>mostrar(r as Leitura<Dados[K]>));
+    return ()=>{ativo=false;largar()};
   },[mesa,id]);
   return vista;
 }
@@ -78,4 +89,25 @@ export function usarPresentes(){
       window.removeEventListener("online",consultar);window.removeEventListener("offline",consultar)};
   },[mesa]);
   return lista;
+}
+
+type Gravavel="metas"|"anotacoes"|"foraPublico"|"relatos"|"notasRelatos"|"acesso"|"planoServidor";
+/** Grava e confere a resposta com o mesmo contrato da leitura. "funcao" só muda quando gravar e ler são funções separadas. */
+export function usarGravar<K extends Gravavel>(id:K){
+  const mesa=usarMesa();
+  return async(argumentos:Record<string,unknown>,funcao?:string):Promise<{certo:boolean;codigo?:string}>=>{
+    let codigo:string|undefined;
+    const r=await lerFonte(id,async f=>{
+      const {data,error}=await (await cliente()).rpc(funcao??f,argumentos);
+      codigo=error?.code;
+      return {data,error};
+    });
+    if(r.estado==="pronto")mesa.trocar(id,r);
+    return {certo:r.estado==="pronto",codigo:codigo??(r.estado==="pronto"?undefined:r.estado)};
+  };
+}
+/** Consulta uma fonte de novo sem mexer nas outras. */
+export function usarReler(id:IdFonte){
+  const mesa=usarMesa();
+  return async()=>{const r=await lerFonte(id,async(f,a)=>(await cliente()).rpc(f,a));mesa.trocar(id,r);return r.estado==="pronto"};
 }

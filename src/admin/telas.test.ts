@@ -29,7 +29,7 @@ test("Texto do painel sem travessão e sem emoji",()=>{
   for(const n of [...arquivos,"rotas.ts"])expect(fonte(n),n).not.toMatch(/—|\p{Extended_Pictographic}/u);
 });
 test("O CSS da moldura fica preso ao painel",()=>{
-  const css=fonte("casca.css").replace(/\/\*[\s\S]*?\*\//g,"");
+  const css=(fonte("casca.css")+fonte("crescer.css")).replace(/\/\*[\s\S]*?\*\//g,"");
   for(const [,seletor] of css.matchAll(/(?:^|[{}])\s*([^{}@]+)\{/g))
     if(!/^(to|\d+%)$/.test(seletor.trim()))expect(seletor).toMatch(/\.pn/);
 });

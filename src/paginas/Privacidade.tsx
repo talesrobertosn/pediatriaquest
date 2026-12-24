@@ -22,7 +22,7 @@ export default function Privacidade(){
       <Tabela nome="Dados tratados" colunas={["Categoria","Dados"]} linhas={[
         ["Cadastro e perfil","E-mail; senha, guardada só de forma protegida pelo serviço de acesso; nome e sobrenome; e, se você informar, etapa, objetivo, instituição e UF. Ao entrar pelo Google, recebemos o nome, o e-mail e os dados básicos do seu perfil."],
         ["Estudo","Respostas, tempo, revisões, favoritas, anotações, metas, sessões, cronograma, conquistas, simulados e flashcards, inclusive os que você cria."],
-        ["Participação","Apelido e total de questões de quem entra no ranking; relatos de erro; avaliações de comentários."],
+        ["Participação","Apelido, total de questões e posição por dia de quem entra no ranking, e os emblemas e dias seguidos de quem escolhe mostrar; relatos de erro; avaliações de comentários."],
         ["Acesso","Datas de cadastro e de acesso, a sessão em uso e registros técnicos do serviço de acesso, como endereço de rede e navegador."],
         ["Assinatura","Plano, valor, forma de pagamento, datas, situação e números das cobranças, e o aceite das Condições com versão e data."],
         ["Mensagens","Registro dos e-mails enviados, com tipo, assunto, data e situação. As suas escolhas de quais e-mails receber. No suporte, a sua mensagem, o e-mail de resposta, as imagens, a página, o navegador e o tamanho da tela."]]}/>
@@ -36,7 +36,7 @@ export default function Privacidade(){
         ["Segurança, uma sessão por vez, prevenção de fraude e suporte","Execução do contrato (inciso V) e legítimo interesse (inciso IX)"],
         ["Enviar cartas de estudo, que você pode desligar","Legítimo interesse (inciso IX)"],
         ["Enviar novidades e convites","Consentimento (inciso I), dado nas preferências de e-mail"],
-        ["Mostrar seu apelido e seu total no ranking","Consentimento (inciso I), dado ao entrar no ranking"],
+        ["Mostrar seu apelido e seu total no ranking e, se você ligar, seus emblemas e dias seguidos","Consentimento (inciso I), dado ao entrar no ranking e ao escolher o que mostrar"],
         ["Estatísticas agregadas da turma e melhoria do conteúdo e do site","Legítimo interesse (inciso IX)"]]}/>
       <I n="3.1">Não usamos seus dados para decisões automatizadas sobre preço, acesso ou cobrança, e não montamos perfil para anúncios.</I></section>
 

@@ -342,3 +342,24 @@ dialog.pn-paleta{width:min(560px,calc(100vw - 24px));max-height:min(520px,80dvh)
 .pn-online .pn-quem>b{position:relative}
 .pn-online .pn-quem>b:after{content:"";position:absolute;right:-1px;bottom:0;width:10px;height:10px;background:#16a875;border:2px solid var(--ped-fundo);border-radius:50%}
 .pn-online a>strong{font-size:13px;color:var(--ped-marca-forte)}
+
+/* Pergunta antes de mudar o site */
+dialog.pn-pergunta{width:min(480px,calc(100vw - 24px));padding:20px;border-radius:18px}
+.pn-pergunta[open]{display:grid;gap:12px}
+.pn-pergunta h2{font-size:20px}
+.pn-pergunta .pn-acoes{justify-content:flex-end}
+.pn-pergunta .pn-botao{min-height:44px}
+.pn-certo{margin-bottom:10px;color:var(--ped-marca-forte);font-weight:600}
+
+/* Triagem: o texto de quem escreveu e o resumo de uma linha */
+.pn-citacao{margin:0;padding:12px 16px;border-radius:14px;background:var(--pn-recuo);white-space:pre-line;overflow-wrap:anywhere}
+.pn-corta{overflow:hidden;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.pn-caixa .pn-pilha{gap:8px}
+.pn-mudancas{display:grid;gap:10px}
+.pn-mudancas li{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--ped-traco)}
+.pn-mudancas small{color:var(--ped-texto-2);font-size:13px}
+.pn .pn-juntas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.pn .pa-meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 18px;padding:0;list-style:none}
+.pn .pa-meses li{display:grid;align-content:start;gap:8px;padding:12px;border:1px dashed var(--ped-texto-2);border-radius:14px}
+.pn .pa-meses li.pronta{border:1px solid var(--ped-marca-forte);background:var(--ped-marca-veu)}
+.pn .pa-meses b::first-letter{text-transform:uppercase}

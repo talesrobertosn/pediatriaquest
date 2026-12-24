@@ -1,6 +1,7 @@
 import {useEffect,useState} from "react";
 import type {Prova} from "../treino/tipos";
 import {Edicoes} from "./questoes/Edicoes";
+import {BuscarQuestoes} from "./questoes/BuscarQuestoes";
 import {contar,selecionar,tipos} from "./indicadores";
 
 export function Acervo(){
@@ -9,7 +10,7 @@ export function Acervo(){
   const [vez,repetir]=useState(0);
   const [busca,buscar]=useState("");
   const [tipo,filtrar]=useState("");
-  const [pendentes,limitar]=useState(false);
+  const [pendentes,limitar]=useState(false),[limite,ver]=useState(40);
   useEffect(()=>{
     const pedido=new AbortController();
     fetch(import.meta.env.BASE_URL+"provas/catalogo.json",{signal:pedido.signal})
@@ -29,6 +30,7 @@ export function Acervo(){
   const objetivas=soma.automaticas+soma.pendentes;
   return <>
     <Edicoes provas={provas}/>
+    <BuscarQuestoes/>
     <div className="pa-filtros">
       <label>Prova ou ano<input type="search" placeholder="Ex. TEP 2024" value={busca} onChange={e=>buscar(e.target.value)}/></label>
       <label>Tipo<select value={tipo} onChange={e=>{filtrar(e.target.value);if(e.target.value==="discursiva"||e.target.value==="simulado")limitar(false)}}>
@@ -40,12 +42,13 @@ export function Acervo(){
     </div>
     <p role="status">{lista.length} {lista.length===1?"caderno":"cadernos"}{objetivas>0&&" · "+(soma.automaticas/objetivas).toLocaleString("pt-BR",{style:"percent",maximumFractionDigits:1})+" das objetivas com correção automática"}</p>
     {lista.length===0?<p>Nenhum caderno encontrado. Tente outro ano ou limpe os filtros.</p>:
-    <ul className="pa-lista">{lista.map(p=><li key={p.id}>
+    <ul className="pa-lista">{lista.slice(0,limite).map(p=><li key={p.id}>
       <div><b>{p.nome}</b><small>{tipos[p.tipo]}</small></div>
       <span className={p.tipo!=="discursiva"&&p.total!==p.corrigidas?"pa-alerta":""}>
         {p.tipo==="discursiva"?"Discursiva":p.total===p.corrigidas?"Correção completa":p.corrigidas?"Correção parcial":"Sem correção"}
       </span>
       {/^https:\/\//i.test(p.fonte)&&<a href={p.fonte} target="_blank" rel="noopener noreferrer" aria-label={"Fonte de "+p.nome+" em nova aba"}>Fonte</a>}
     </li>)}</ul>}
+    {lista.length>limite&&<button className="botao" onClick={()=>ver(limite+100)}>Ver mais ({lista.length-limite})</button>}
   </>;
 }
