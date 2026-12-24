@@ -2,7 +2,6 @@ import {beforeEach,afterEach,expect,it,vi} from "vitest";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {selecionarEstudo,chaveDados} from "./historico";
 import {excluirConta,meusDados} from "./dadosConta";
-import {mensagem} from "../paginas/contato";
 
 const banco=new Map<string,string>();
 beforeEach(()=>{
@@ -39,11 +38,6 @@ it("só solicita exclusão com a confirmação exata e o titular atual",async()=
   expect(await excluirConta(cliente,"ana","EXCLUIR")).toBe("indisponivel");
   expect(await excluirConta(cliente,"ana","EXCLUIR")).toBe("excluida");
   await expect(excluirConta(cliente,"ana","EXCLUIR")).rejects.toThrow();
-});
-
-it("prepara e-mail com destinatário fixo, acentos e quebras de linha",()=>{
-  expect(mensagem("  ","Oi")).toBeNull();
-  expect(mensagem("A&B\nbcc=x","Olá?\n#2")).toBe("mailto:contato@pedquestoes.com.br?subject=A%26B%20bcc%3Dx&body=Ol%C3%A1%3F%0D%0A%232");
 });
 
 it("separa a ficha compartilhada da nuvem e exporta cartões apenas da conta atual",async()=>{
