@@ -1,17 +1,6 @@
-/* Somente pinturas de fundo. Personagens e textos mantêm coordenadas próprias. */
-@media(prefers-reduced-motion:no-preference){
-  :root[data-pausa=false] :is(.rk-cena__fundo,.ini-podio__quadro>img:first-child,.ped-moldura>img,.ini-cartao>img[alt=""],.paisagem,.bb-palco__arte,.cg-topo__cena>img:first-child,.estacao-pintura,.vd-cena>img,.vd-flash__capa,.vd-engenharia__arte>img,.pn-cena,.ambiente>.plano-turma,.viagem-pintura>img,.obs-pintura>img):not([data-pausa=true] *,[data-sossego=true] *){
-    animation:ped-panoramica 22s ease-in-out infinite alternate;
-  }
-  :root[data-pausa=false] .ep-pintura{animation:ped-janela 18s ease-in-out infinite alternate}
-  /* Ninguém mexe há um tempo (arte/animada/descanso.ts): os enfeites param onde estão e voltam no primeiro toque. */
-  :root[data-descanso] :is(.rk-cena__fundo,.ini-podio__quadro>img,.ped-moldura>img,.ini-cartao>img,.paisagem,.bb-palco__arte,.cg-topo__cena>img,.estacao-pintura,.vd-cena>img,.vd-flash__capa,.vd-engenharia__arte>img,.pn-cena,.ambiente>.plano-turma,.viagem-pintura>*,.obs-pintura>*,.ep-pintura,.ped-brisa i,.vinheta),
-  :root[data-descanso] .ped-brisa[data-efeito]::before,:root[data-descanso] .ped-brisa[data-efeito] i::before{animation-play-state:paused!important}
-  :root[data-pausa=false] :is(.rk-cena__fundo,.obs-pintura>img,.vd-cena>img){animation-direction:alternate-reverse}
-}
-@keyframes ped-panoramica{from{scale:1.025;translate:-.75% .45%}to{scale:1.065;translate:1.25% -.75%}}
-@keyframes ped-janela{from{transform:scale(1.03) translateX(-.9%)}to{transform:scale(1.03) translateX(.9%)}}
-
+/* Ninguém mexe há um tempo (arte/animada/descanso.ts): os enfeites param onde estão e voltam no primeiro toque. */
+:root[data-descanso] :is(.ped-brisa i,.vento-plano>span,.viagem-pintura>*,.obs-pintura>*,.vinheta),
+:root[data-descanso] .ped-brisa[data-efeito]::before,:root[data-descanso] .ped-brisa[data-efeito] i::before{animation-play-state:paused!important}
 .ped-moldura{display:block;position:relative;min-width:0;overflow:hidden}
 .ped-moldura>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:inherit}
 .ped-brisa{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict}
@@ -19,15 +8,12 @@
 .ped-brisa i{position:absolute;top:var(--nivel);width:4px;height:4px;border-radius:50%;background:#fff4c0;box-shadow:0 0 6px 1px #ffcd6c99;opacity:0}
 .ped-brisa[data-efeito=luz]::before{content:"";position:absolute;inset:-15%;background:linear-gradient(115deg,transparent 22%,#ffe9a625 36%,transparent 37% 39%,#ffeabb21 42%,transparent 53%)}
 .ped-brisa[data-efeito=vaga] i{background:#fff8ad;box-shadow:0 0 5px 2px #ffe483ad,0 0 14px 5px #ffc55054}
-.ped-brisa:is([data-efeito=folhas],[data-efeito=festa]) i{top:0;width:16px;height:100%;background:none;box-shadow:none}
-.ped-brisa:is([data-efeito=folhas],[data-efeito=festa]) i::before{content:"";position:absolute;left:0;top:0;width:14px;height:8px;border-radius:100% 0;background:linear-gradient(145deg,#99ac56 45%,#788749 50%,#c8ca68 55%);animation:ped-folhear 3.2s ease-in-out infinite alternate;animation-delay:inherit}
-.ped-brisa[data-efeito=festa] i::before{width:6px;height:11px;border-radius:1px;background:#ffd363}
-.ped-brisa[data-efeito=festa] i:nth-child(3n)::before{background:#64ddcd}
-.ped-brisa[data-efeito=festa] i:nth-child(3n+1)::before{background:#ff9275}
+.ped-brisa[data-efeito=folhas] i{top:0;width:16px;height:100%;background:none;box-shadow:none}
+.ped-brisa[data-efeito=folhas] i::before{content:"";position:absolute;left:0;top:0;width:14px;height:8px;border-radius:100% 0;background:linear-gradient(145deg,#99ac56 45%,#788749 50%,#c8ca68 55%);animation:ped-folhear 3.2s ease-in-out infinite alternate;animation-delay:inherit}
 @media(prefers-reduced-motion:no-preference){
   :root[data-pausa=false] .ped-brisa i{animation-name:ped-po;animation-iteration-count:infinite}
   :root[data-pausa=false] .ped-brisa[data-efeito=vaga] i{animation-name:ped-vagalume}
-  :root[data-pausa=false] .ped-brisa:is([data-efeito=folhas],[data-efeito=festa]) i{animation-name:ped-cair;animation-timing-function:linear}
+  :root[data-pausa=false] .ped-brisa[data-efeito=folhas] i{animation-name:ped-cair;animation-timing-function:linear}
   :root[data-pausa=false] .ped-brisa[data-efeito=luz]:has(i)::before{animation:ped-raio 9s ease-in-out infinite alternate}
 }
 @keyframes ped-raio{from{transform:translateX(-9%);opacity:.35}to{transform:translateX(11%);opacity:1}}
@@ -41,3 +27,30 @@
   .passeio[data-lugar=calculadoras] .momento[data-parado=false][data-reacao=true] .pulso{animation:ped-ausculta 1.4s ease both}
 }
 @keyframes ped-ausculta{0%,100%{opacity:0;transform:scale(.5)}16%,45%{opacity:1;transform:scale(1.25)}30%,60%{opacity:1;transform:scale(.9)}90%{opacity:.55;transform:translateY(-75%) scale(.8)}}
+
+/* O enquadramento é fixo. As máscaras se dissolvem ainda dentro da cor do céu. */
+.vento-plano,.vento-plano>span{position:absolute;pointer-events:none}
+.vento-plano>span{background-repeat:no-repeat;mask-image:radial-gradient(ellipse closest-side,#000 63%,transparent 100%)}
+@media(prefers-reduced-motion:no-preference){
+  .vento-pipa{animation:vento-pipa 6.4s ease-in-out infinite;transform-origin:23% 77%}
+  .vento-pipa:nth-child(even){animation-duration:8.3s;animation-direction:reverse}
+  .vento-nuvem{animation:vento-nuvem 14s ease-in-out infinite alternate}
+  .vento-folha{animation:vento-folha 5.7s ease-in-out infinite;transform-origin:50% 15%}
+  .vento-pendulo{animation:vento-pendulo 4.6s ease-in-out infinite alternate;transform-origin:50% 10%}
+  .vento-lampiao{animation:vento-lampiao 4.2s ease-in-out infinite alternate}
+}
+@keyframes vento-pipa{
+  0%,100%{transform:rotate(-4deg) translate(-2%,4%)}
+  28%{transform:rotate(5deg) translate(3%,-8%)}
+  46%{transform:rotate(2deg) translate(2%,-3%)}
+  68%{transform:rotate(7deg) translate(5%,-6%)}
+  87%{transform:rotate(-1deg) translate(1%,2%)}
+}
+@keyframes vento-nuvem{from{transform:translateX(-6%)}to{transform:translateX(7%)}}
+@keyframes vento-folha{0%,100%{transform:rotate(-1deg)}32%{transform:rotate(2deg)}57%{transform:rotate(.2deg)}71%{transform:rotate(1deg)}}
+@keyframes vento-pendulo{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes vento-lampiao{0%,55%{filter:brightness(1)}35%,100%{filter:brightness(1.25)}}
+
+.vd-promessa>.ped-brisa,.pn-cabeca>.ped-brisa{z-index:-1}
+.pn-cabeca>.ped-brisa{transform:scaleX(-1)}
+.vd-engenharia__arte:has(.ped-brisa){position:relative;top:auto}

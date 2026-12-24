@@ -34,8 +34,8 @@ export default function Login(){
   },[conf]);
   useEffect(()=>{if(ativa&&!confirmando&&(!mensagem||!jaEntrou)){if(jaEntrou)location.replace("#/minha-pagina");else seguirDepoisDeEntrar()}},[ativa,confirmando,mensagem,jaEntrou]);
   return <div className="entrada-ped">
-    <section className="ep-cena">
-      <span className="ep-pintura" aria-hidden="true" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}/><Brisa tipo="luz"/><div className="ep-texto">
+    <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
+      <Brisa tipo="luz"/><div className="ep-texto">
         <strong>PED QUESTÕES</strong>
         {mensagem&&<p role="alert">{mensagem}</p>}
         <h1>Um capítulo por vez, até o TEP.</h1>

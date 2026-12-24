@@ -1,3 +1,5 @@
+import {Retrato} from "../componentes/Retrato";
+import gigi from "../arte/turma/consulta-gigi-0.webp";
 import {EsperaDaRota} from "../componentes/EsperaTurma";
 import { usarFerramenta } from "../calculadoras/sobDemanda";
 import {lembrar,Nuvem} from "../componentes/Nuvem";
@@ -45,6 +47,7 @@ export const Calculadora = ({ id }: { id: string }) => {
     <div className="pagina calc-detalhe">
       <div className="calc-voltar"><a href="#/calculadoras">← Calculadoras</a><span>{f.grupo}</span></div>
       <details className="calc-trocar"><summary>Trocar calculadora</summary><Nuvem atual={id}/></details>
+      <header className="calc-apresentacao">
       <div className="calc-titulo"><Objeto id={f.id}/><h1>{curvas?"Curvas de crescimento":interativa?"Pressão arterial":f.nome}</h1></div>
       {!interativa&&<p className="publico">{f.publico}</p>}
       <p className="calc-desc">{f.descricao}</p>
@@ -55,6 +58,8 @@ export const Calculadora = ({ id }: { id: string }) => {
         document.getElementById("fonte-calculo")?.focus();
       }}>Consultar fonte</button>
       </div>
+      <Retrato cena="curiosidade" className="calc-doutora" width={156} height={156} src={gigi} alt=""/>
+      </header>
       {fechada ? <>
         {convite}
         <SoParaVer motivo={motivo}>{painel}</SoParaVer>

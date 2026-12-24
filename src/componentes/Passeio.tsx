@@ -57,42 +57,49 @@ function Caminhante({ quem, rota, faixa, destino, rodape }: {
     const pista = ator.parentElement!;
     let timer: number;
     let viagem: Animation | undefined;
+    let percurso=0;
 
     const centro = rota === "calculadoras" && !rodape ? 66 : rota === "resumos" ? 54 : rota === "desempenho" ? 56 : 51;
-    const inicio = rodape ? 12 : centro + (faixa - 1) * 20;
-    if (!ator.style.left || pausa) ator.style.left = inicio + "%";
+    const consultorio=rota==="calculadoras"&&!rodape;
+    const inicio = rodape ? 12 : centro + (faixa - 1) * (consultorio?20:23);
+    // A largura da faixa inclui a sombra e a troca entre o passo e a pose sentada.
+    const limite=consultorio?1.25:2;
+    if (!ator.style.left || pausa || !rodape&&Math.abs(parseFloat(ator.style.left)-inicio)>limite+.01) ator.style.left = inicio + "%";
     andar(false);
     if (!visivel || pausa || falando) return;
     function partir(alvo?: number) {
       const x = parseFloat(ator.style.left);
       const lado = x > inicio ? -1 : 1;
-      const margem = 1 + Math.random() * 2;
-      const fim = alvo ?? (rodape ? (x < 50 ? 60 + Math.random() * 32 : 8 + Math.random() * 32) : inicio + lado * margem);
+      const margem = limite*(.45+Math.random()*.3);
+      const fim = alvo!==undefined ? Math.max(inicio-limite,Math.min(inicio+limite,alvo)) : (rodape ? (x < 35 ? x+14+Math.random()*8 : x-14-Math.random()*8) : inicio + lado * margem);
       const distancia = (fim - x) * pista.clientWidth / 100;
-      if (Math.abs(distancia)<2) return;
+      if (Math.abs(distancia)<2){timer=window.setTimeout(()=>partir(),24000);return}
       const duracao = Math.max(640, Math.abs(distancia) * 1000 / velocidades[quem] + 290);
       virar(fim < x);
       andar(true);
-      // Acelera ao sair e desacelera nos últimos passos. O compositor move a turma sem recalcular o layout.
-      viagem = ator.animate([{translate:"0px"}, {translate:distancia+"px"}], {
+      // O destino acompanha a largura da cena até durante a rotação do celular.
+      percurso=fim-x;
+      viagem = ator.animate([{translate:"0px"}, {translate:rodape?distancia+"px":percurso+"cqw"}], {
         duration: duracao, easing: "cubic-bezier(.32,.02,.68,.98)"
       });
       viagem.onfinish = () => {
         ator.style.left = fim + "%";
+        viagem=undefined;
         andar(false);
-        timer = window.setTimeout(() => partir(), 2800 + Math.random() * 5600);
+        timer = window.setTimeout(() => partir(), 32000 + Math.random() * 22000);
       };
     }
     if (destino && favorito && destino !== ultimaChamada.current) {
       ultimaChamada.current = destino;
       partir(destino.x);
     }
-    else timer = window.setTimeout(() => partir(), gesto ? 3200 : rodape ? 900 : 6100 + faixa * 2200);
+    else timer = window.setTimeout(() => partir(), gesto ? 32000 : rodape ? 24000 : 19000 + faixa * 12500);
     return () => {
       clearTimeout(timer);
       if (viagem) {
         viagem.onfinish = null;
-        ator.style.left = (pista.clientWidth ? (parseFloat(ator.style.left)*pista.clientWidth/100 + (parseFloat(getComputedStyle(ator).translate)||0)) / pista.clientWidth * 100 : inicio) + "%";
+        const progresso=Number(viagem.effect?.getComputedTiming().progress??0);
+        ator.style.left=(parseFloat(ator.style.left)+percurso*progresso)+"%";
         viagem.cancel();
       }
     };
@@ -128,17 +135,15 @@ export function Passeio({ rota, rodape = false }: { rota: string; rodape?: boole
   const larga = cenaLarga(fundos, `../arte/casa/${lugar}-${escuro ? "noite" : "dia"}.webp`, lugar==="revisao"||lugar==="ranking" ? 1620 : 1254);
   const fundo = larga.src;
   const destino = alvo?.quem === guia && alvo.pagina === rota ? alvo : undefined;
-  // O convidado ocupa a faixa mais próxima ao toque. Os outros dois cedem passagem.
-  const fila = amigos.filter(a => a !== guia);
-  const faixaGuia = destino ? Math.max(0, Math.min(2, Math.round((destino.x - (rota==="calculadoras"?46:33)) / 20))) : amigos.indexOf(guia);
-  fila.splice(faixaGuia, 0, guia);
+  // O toque chama o guia sem trocar sua posição com a de um vizinho.
+  const fila=amigos;
   return <div className={rodape ? "beirada" : "passeio"} data-lugar={lugar}
     role="group" aria-label={rodape ? "Passeio no rodapé" : lugares[lugar]}>
     {!rodape && <>
       {lugar==="quintal" ? <Ambiente quintal/> : <img key={fundo} className="paisagem" src={fundo}
         srcSet={lugar==="calculadoras" ? fundos[`../arte/casa/calculadoras-${escuro?"noite":"dia"}-680.webp`]+" 680w, "+fundo+" 1254w" : larga.srcSet}
         sizes={lugar==="calculadoras"?"(max-width: 1160px) 100vw, 1160px":larga.sizes} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}}/>}
-      <Brisa tipo={lugar==="ranking"?"festa":lugar==="varanda"||lugar==="quintal"?"folhas":lugar==="calculadoras"?"luz":"po"}/>{!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
+      <Brisa tipo={lugar==="ranking"?"ceu":lugar==="varanda"||lugar==="quintal"?"folhas":lugar==="calculadoras"?"luz":"po"}/>{!pausa && <button className="chamar" type="button" aria-label={"Chamar " + nomes[guia] + " para perto"}
         onClick={e => {
           const caixa = e.currentTarget.getBoundingClientRect();
           const x = e.detail ? (e.clientX - caixa.left) * 100 / caixa.width : 50;

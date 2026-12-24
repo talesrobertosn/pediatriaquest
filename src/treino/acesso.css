@@ -23,8 +23,7 @@
 .cad-backup .mp-conta .botao{white-space:normal;max-width:100%}
 .cad-backup .mp-conta fieldset{min-width:0}
 .entrada-ped{padding-block:18px 44px}
-.ep-pintura{position:absolute;inset:0;z-index:-2;background:center bottom/cover no-repeat;transform-origin:50% 0}
-.ep-cena{isolation:isolate;position:relative;display:grid;grid-template-columns:1fr minmax(365px,43%);align-items:start;gap:24px;padding:clamp(22px,4vw,54px);border-radius:28px;overflow:hidden;background-color:#352331}
+.ep-cena{isolation:isolate;position:relative;background-size:cover;background-position:center bottom;display:grid;grid-template-columns:1fr minmax(365px,43%);align-items:start;gap:24px;padding:clamp(22px,4vw,54px);border-radius:28px;overflow:hidden;background-color:#352331}
 .ep-cena:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#241926f5 1%,#221629bd 31%,transparent 70%)}
 .ep-texto{color:#fff8ee;max-width:480px;overflow-wrap:anywhere}
 .ep-texto h1{font:700 clamp(38px,4.5vw,66px)/1.05 var(--fonte-titulo);color:inherit;margin:18px 0;text-wrap:balance}
@@ -39,8 +38,7 @@
  .ep-cena .pa-modos,.ep-cena .ped-acesso h2{margin-bottom:6px}
  .ep-cena .ped-acesso .pa-ou{margin:4px 0}
  .ep-cena .ped-acesso form .botao{margin-top:0}
- .ep-cena{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 12px}
- .ep-pintura{background-size:auto 420px;background-position:top center}
+ .ep-cena{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 12px;background-size:auto 420px;background-position:top center;background-repeat:no-repeat}
  .ep-cena:before{background:linear-gradient(#231621ed,#241b28cf 240px,#241b2855 390px)}
  .ep-texto{padding:0 6px;display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:6px;max-width:none}
  .ep-texto p,.ep-texto a{grid-column:1/-1;max-width:none}

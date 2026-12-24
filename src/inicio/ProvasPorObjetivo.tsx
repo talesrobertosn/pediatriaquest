@@ -1,3 +1,4 @@
+import {Brisa} from "../componentes/Brisa";
 import {ArrowRight} from "lucide-react";
 import {categoria,categorias,listaCategorias} from "../treino/categorias";
 import {linkTreinar} from "../treino/filtros/consulta";
@@ -40,7 +41,7 @@ export function ProvasPorObjetivo(){
     <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto="Questões oficiais de pediatria separadas por objetivo. Quando a banca não divulgou o gabarito, a resposta vem marcada como provável ou provisória."/>
     <ul className="ini-cartoes ini-objetivos" aria-busy={!provas}>
       {cartoes.map(c=>{const arte=cartao(artes,`../arte/objetivos/${c.id}.webp`,900);return <li key={c.id} data-prova={c.id}><a className="ini-cartao" href={c.destino}>
-        {arte.src&&<img {...arte} alt="" width="900" height="600" loading="lazy" decoding="async"/>}
+        {arte.src&&<img {...arte} alt="" width="900" height="600" loading="lazy" decoding="async"/>}{arte.src&&<Brisa tipo="ceu"/>}
         <h3>{c.nome}</h3>
         <span className="ini-objetivos__anos">{periodo(c.lista)||"\u00a0"}</span>
         <p>{c.publico}</p>

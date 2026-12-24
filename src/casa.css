@@ -253,6 +253,9 @@ main:has(.heroi){max-width:1440px;padding-top:20px}
 @keyframes espiar{0%,100%{rotate:0deg}26%,62%{rotate:-6deg}45%,82%{rotate:5deg}}
 [data-pausa=true] :is(.momento,.vinheta,.resposta-turma,.passada,.pouso){animation:none;transition:none}
 
-main>.passeio:is([data-lugar=revisao],[data-lugar=ranking],[data-lugar=cronograma],[data-lugar=desempenho],[data-lugar=resumos],[data-lugar=biblioteca],[data-lugar=varanda]){max-height:240px}
+main>.passeio:is([data-lugar=revisao],[data-lugar=ranking],[data-lugar=cronograma],[data-lugar=desempenho],[data-lugar=resumos],[data-lugar=biblioteca],[data-lugar=varanda]){max-height:clamp(260px,25vw,320px)}
 main>.passeio[data-lugar] .caminhante{max-width:174px}
+main>.passeio[data-lugar=calculadoras] .caminhante{bottom:4%}
+main>.passeio[data-lugar=calculadoras] .caminhante[data-quem=tata]{bottom:2%}
+.passeio[data-lugar] .caminhante{max-height:84cqh}
 main>.passeio[data-lugar] [data-quem=gigi]{max-width:198px}
