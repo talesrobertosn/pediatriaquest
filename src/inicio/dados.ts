@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from "react";
-import {acervo} from "../treino/acervo";
+import {indicadores} from "../treino/acervo";
 import {aplicarEdicao,carregarEdicoes} from "../treino/edicoes";
 import {temFigura} from "../treino/imagens";
 import {chaveDados,chaveSessoes,chaveSessao,abrirRodada,ler,lerDados,registros,rodadas,type Rodada} from "../treino/historico";
@@ -30,13 +30,13 @@ export function temHistorico():boolean{
   return Array.isArray(salvas)&&salvas.length>0;
 }
 
-/** O acervo inteiro (o mesmo pedido da área de estudo). O visitante recebe somente as contagens. */
+/** O índice leve, o mesmo da área de estudo: tudo da questão, menos o texto. O visitante recebe somente as contagens. */
 export function usarAcervo(agora:boolean){
   const [questoes,definir]=useState<Questao[]|null>(null);
   const [erro,falhar]=useState(false);
   useEffect(()=>{
     let ativo=true;
-    const buscar=()=>acervo().then(q=>{if(ativo)definir(q)},()=>{if(ativo)falhar(true)});
+    const buscar=()=>indicadores().then(q=>{if(ativo)definir(q)},()=>{if(ativo)falhar(true)});
     if(agora){buscar();return ()=>{ativo=false}}
     return ()=>{ativo=false};
   },[agora]);
