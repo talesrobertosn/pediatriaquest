@@ -6,6 +6,7 @@ import {ferramentasComConferencia,EM_CONFERENCIA} from "../../nucleo/registro";
 import {daConsulta} from "../treino/filtros/consulta";
 import {listaProgramas,programasDe,urlR4} from "../treino/programasR4";
 import {categoria} from "../treino/categorias";
+import {dados,paginasPublicas} from "../sitePublico";
 import catalogo from "../../public/provas/catalogo.json";
 import temas from "../../public/provas/temas.json";
 
@@ -88,4 +89,17 @@ test("nenhuma página diz quantas questões há em uma área, tema ou prova",()=
   expect(paginas.filter(p=>/<th scope="col">Questões<\/th>/.test(p.html)).map(p=>p.caminho)).toEqual([]);
   expect(textoDaTela("temas/",base).replace(/<[^>]+>/g," ")).not.toMatch(/\d/);
   expect(por.get("banco-de-questoes-de-pediatria/")!.html).toContain(maisDeQuestoes);
+});
+test("quem busca curso, aula ou o nome junto encontra a página certa, sem promessa de videoaula",()=>{
+  const inicial=dados(paginasPublicas([])[0],base);
+  expect(inicial.name).toBe("Ped Questões");
+  expect(inicial).toHaveProperty("alternateName",expect.arrayContaining(["PedQuestões","pedquestoes"]));
+  for(const [c,busca] of [["curso-de-pediatria/",/curso de pediatria online/i],["curso-pediatria-r1/",/curso de pediatria R1/i],["curso-residencia-pediatria/",/curso para residência em pediatria/i],["curso-preparatorio-tep/",/prova de título \(TEP\)/i],["tep-seriado/",/TEP seriado/i],["aulas-de-pediatria/",/aulas de pediatria/i],["o-que-e-o-ped-questoes/",/PedQuestões/]] as [string,RegExp][]){
+    const p=por.get(c)!;
+    expect(p.titulo,c).toMatch(busca);
+    expect(p.descricao,c).not.toMatch(/…$/);
+    expect(p.html,c).not.toMatch(/undefined|NaN|—/);
+    expect(por.get("tep/")!.html,c).toContain(`href="/${c}"`);
+    if(c.startsWith("curso")||c.startsWith("aulas"))expect(p.html,c).toContain("Não tem videoaula");
+  }
 });
