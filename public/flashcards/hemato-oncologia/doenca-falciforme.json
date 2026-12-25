@@ -1,0 +1,654 @@
+{
+ "area": "Hemato-oncologia",
+ "subtema": "Doença falciforme",
+ "cartoes": [
+  {
+   "id": "falc-01",
+   "frente": "O que a hemoglobina S faz quando falta oxigênio?",
+   "verso": "==Polimeriza==, e a hemácia toma a forma de foice [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 723]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 723
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#uma-hemacia-que-endurece-quando-falta-oxigenio"
+  },
+  {
+   "id": "falc-02",
+   "frente": "Quais são os dois mecanismos de dano da doença falciforme?",
+   "verso": "==Vasoclusão== e ==hemólise== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 723]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 723
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#dois-estragos-muitas-doencas"
+  },
+  {
+   "id": "falc-03",
+   "frente": "Que condições pioram a falcização?",
+   "verso": "==Acidose, frio, altitude e falta de oxigênio== [[Pronto-Socorro USP, cap. 63, p. 1166]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1166
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#dois-estragos-muitas-doencas"
+  },
+  {
+   "id": "falc-04",
+   "frente": "Anemia falciforme e doença falciforme são sinônimos?",
+   "verso": "==Não==. Anemia falciforme é ==só a forma SS==. Doença falciforme é todo o grupo em que a HbS predomina [[Pronto-Socorro USP, cap. 63, p. 1165]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1165
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#quem-entra-no-nome-doenca-falciforme"
+  },
+  {
+   "id": "falc-05",
+   "frente": "Criança sem nenhum sintoma até os 4 anos morre em hipoxemia grave, com hemácias em foice nos vasos. O que explica?",
+   "verso": "==Vasoclusão em portador de traço falciforme (Hb AS)== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 724
+   },
+   "questoes": [
+    "tep-2003-55"
+   ],
+   "resumo": "doenca-falciforme#o-traco-falciforme-nao-e-a-doenca"
+  },
+  {
+   "id": "falc-06",
+   "frente": "Bebê com FAS no teste do pezinho: o que tem e qual é a conduta?",
+   "verso": "==Traço falciforme==. ==Orientação genética==, sem penicilina [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725 e 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": "725 e 726"
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-que-dizer-a-familia-do-bebe-fas"
+  },
+  {
+   "id": "falc-07",
+   "frente": "Pai e mãe com traço falciforme: qual é a chance de filho SS em cada gestação?",
+   "verso": "==Uma em quatro== [[Pronto-Socorro USP, cap. 63, p. 1165]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1165
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-que-dizer-a-familia-do-bebe-fas"
+  },
+  {
+   "id": "falc-08",
+   "frente": "FAS ou FSA no pezinho: como diferenciar traço de doença?",
+   "verso": "==A antes do S é traço. S antes do A é doença== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 726
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#como-ler-o-resultado"
+  },
+  {
+   "id": "falc-09",
+   "frente": "Qual é o objetivo principal da triagem neonatal da anemia falciforme?",
+   "verso": "==Reduzir a mortalidade por infecção== no primeiro ano, com penicilina precoce [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 726
+   },
+   "questoes": [
+    "tep-2003-38"
+   ],
+   "resumo": "doenca-falciforme#as-letras-do-pezinho-e-a-crianca-que-ninguem-testou"
+  },
+  {
+   "id": "falc-10",
+   "frente": "Com que idade a eletroforese confirma a triagem da doença falciforme?",
+   "verso": "==Depois dos 6 meses== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 725
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#como-ler-o-resultado"
+  },
+  {
+   "id": "falc-11",
+   "frente": "Por que o recém-nascido com doença falciforme parece saudável?",
+   "verso": "Pela ==hemoglobina fetal alta== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 725
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#por-que-o-bebe-fs-parece-saudavel"
+  },
+  {
+   "id": "falc-12",
+   "frente": "Anemia falciforme com VCM baixo: o que pensar?",
+   "verso": "==Talassemia associada ou falta de ferro==. A forma pura é normocítica [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 725
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#quando-nao-ha-resultado-do-pezinho"
+  },
+  {
+   "id": "falc-13",
+   "frente": "O que o corpúsculo de Howell-Jolly mostra?",
+   "verso": "Que o ==baço está falhando== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 725
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#quando-nao-ha-resultado-do-pezinho"
+  },
+  {
+   "id": "falc-14",
+   "frente": "Por que o risco de sepse é tão alto na doença falciforme?",
+   "verso": "Por ==asplenia funcional==: o baço não opsoniza a ==bactéria com cápsula== [[Pronto-Socorro USP, cap. 63, p. 1168]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1168
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-baco-some-cedo"
+  },
+  {
+   "id": "falc-15",
+   "frente": "Qual é a principal causa de morte na infância na doença falciforme? E a segunda?",
+   "verso": "==Infecção==. Depois, ==sequestro esplênico== [[Urgências e emergências pediátricas 2023 Soperj, cap. 34, p. 359]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 34",
+    "pagina": 359
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-baco-some-cedo"
+  },
+  {
+   "id": "falc-16",
+   "frente": "Que germe causa a maioria das infecções na doença falciforme?",
+   "verso": "==Pneumococo== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 724
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-baco-some-cedo"
+  },
+  {
+   "id": "falc-17",
+   "frente": "Criança de 2 anos com anemia falciforme, dor nas pernas e febre de 38,5 °C, eupneica. Conduta?",
+   "verso": "==Internar, analgesia e antibiótico na veia== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 726
+   },
+   "questoes": [
+    "tep-2015-8"
+   ],
+   "resumo": "doenca-falciforme#febre-no-falciforme-e-sepse-ate-prova-em-contrario"
+  },
+  {
+   "id": "falc-18",
+   "frente": "Febre na doença falciforme: esperar os exames para dar antibiótico?",
+   "verso": "==Não==. Colher ==hemocultura== e dar o ==antibiótico parenteral== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 727]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 727
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-que-fazer-em-ordem"
+  },
+  {
+   "id": "falc-19",
+   "frente": "Vacina em dia e penicilina em casa permitem liberar a criança falciforme com febre?",
+   "verso": "==Não== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725 e 727]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": "725 e 727"
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-que-fazer-em-ordem"
+  },
+  {
+   "id": "falc-20",
+   "frente": "Que antibiótico é usado na profilaxia da doença falciforme, e em que idade?",
+   "verso": "==Penicilina benzatina ou penicilina V oral==, dos ==3 meses aos 5 anos== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 726
+   },
+   "questoes": [
+    "tep-1998-90"
+   ],
+   "resumo": "doenca-falciforme#dos-3-meses-aos-5-anos"
+  },
+  {
+   "id": "falc-21",
+   "frente": "Dose e intervalo da penicilina benzatina na profilaxia da doença falciforme?",
+   "verso": "==50.000 U/kg== a cada ==21 a 28 dias== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726 e 727]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": "726 e 727"
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#dos-3-meses-aos-5-anos"
+  },
+  {
+   "id": "falc-22",
+   "frente": "Profilaxia na doença falciforme em alérgico à penicilina: qual é a opção?",
+   "verso": "==Eritromicina== oral [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726 e 727]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": "726 e 727"
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#dos-3-meses-aos-5-anos"
+  },
+  {
+   "id": "falc-23",
+   "frente": "Qual é a melhor forma de evitar infecção na anemia falciforme?",
+   "verso": "==Vacina antipneumocócica com penicilina profilática== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 726
+   },
+   "questoes": [
+    "tep-1999-34"
+   ],
+   "resumo": "doenca-falciforme#penicilina-e-vacina-a-dupla-que-muda-a-sobrevida"
+  },
+  {
+   "id": "falc-24",
+   "frente": "Criança falciforme: a partir de que idade usar a vacina pneumocócica 23-valente?",
+   "verso": "==2 anos== [[Pronto-Socorro USP, cap. 63, p. 1168 e 1169]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": "1168 e 1169"
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#as-vacinas"
+  },
+  {
+   "id": "falc-25",
+   "frente": "Mãos e pés inchados e dolorosos em criança pequena com anemia. O que é?",
+   "verso": "==Dactilite, ou síndrome mão-pé==: vasoclusão nos ossos pequenos [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 724
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#dactilite-a-primeira-crise-da-vida"
+  },
+  {
+   "id": "falc-26",
+   "frente": "Dactilite com febre, Hb 6,5 g/dL e reticulócitos de 12%. Conduta?",
+   "verso": "==Antibiótico parenteral, hidratação venosa e analgesia==. Sem transfusão [[Pronto-Socorro USP, cap. 63, p. 1173 e 1174]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": "1173 e 1174"
+   },
+   "questoes": [
+    "tep-2006-36",
+    "tep-2019-39"
+   ],
+   "resumo": "doenca-falciforme#maos-e-pes-inchados-a-dor-que-nao-espera"
+  },
+  {
+   "id": "falc-27",
+   "frente": "Radiografia normal no primeiro dia afasta dactilite?",
+   "verso": "==Não==. A alteração óssea aparece ==semanas depois== [[Nelson, 22ª ed., cap. 511, p. 2969]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 511",
+    "pagina": 2969
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#dactilite-a-primeira-crise-da-vida"
+  },
+  {
+   "id": "falc-28",
+   "frente": "Dor moderada ou grave na crise falciforme: qual é o remédio inicial?",
+   "verso": "==Morfina== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 729 e 730]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": "729 e 730"
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#dor-se-trata-pela-intensidade-e-pelo-relogio"
+  },
+  {
+   "id": "falc-29",
+   "frente": "Por que evitar meperidina na crise falciforme?",
+   "verso": "O metabólito é tóxico para o cérebro e pode causar ==convulsão== [[Pronto-Socorro USP, cap. 63, p. 1173]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1173
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#dor-se-trata-pela-intensidade-e-pelo-relogio"
+  },
+  {
+   "id": "falc-30",
+   "frente": "Hiperidratar ajuda na crise de dor falciforme?",
+   "verso": "==Não==. Há risco de ==edema agudo de pulmão== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 727]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 727
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#hidratar-sem-afogar"
+  },
+  {
+   "id": "falc-31",
+   "frente": "Pré-escolar internado em crise de dor falciforme. Como avaliar a dor?",
+   "verso": "==Observar a criança e sua relação com a família e a equipe==. Grito não mede intensidade [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1915]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1915
+   },
+   "questoes": [
+    "tep-2000-43"
+   ],
+   "resumo": "doenca-falciforme#escutar-a-dor-inclui-olhar-a-crianca"
+  },
+  {
+   "id": "falc-32",
+   "frente": "Osteomielite na doença falciforme: que germes cobrir?",
+   "verso": "==Salmonela== e ==estafilococo== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 727]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 727
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#infarto-ou-infeccao-do-osso"
+  },
+  {
+   "id": "falc-33",
+   "frente": "Criança falciforme fica pálida em horas, com choque e baço que cresceu. Diagnóstico?",
+   "verso": "==Sequestro esplênico== [[Pronto-Socorro USP, cap. 63, p. 1176]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1176
+   },
+   "questoes": [
+    "tep-2008-13",
+    "tep-2012-33",
+    "tep-2017-37",
+    "tep-2023-50"
+   ],
+   "resumo": "doenca-falciforme#o-que-acontece"
+  },
+  {
+   "id": "falc-34",
+   "frente": "Sequestro esplênico: que queda de hemoglobina entra na definição?",
+   "verso": "Pelo menos ==2 g/dL== em relação à basal [[Pronto-Socorro USP, cap. 63, p. 1176]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1176
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-que-acontece"
+  },
+  {
+   "id": "falc-35",
+   "frente": "Sequestro esplênico: quanto concentrado de hemácias, e por que pouco?",
+   "verso": "==5 mL/kg==. O baço devolve o sangue preso, e ele pode ficar ==viscoso== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 730]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 730
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#pouco-sangue-de-proposito"
+  },
+  {
+   "id": "falc-36",
+   "frente": "Reticulócitos no sequestro esplênico e na crise aplástica: como ficam?",
+   "verso": "Sequestro: ==altos==. Crise aplástica: ==muito baixos== [[Pronto-Socorro USP, cap. 63, p. 1177 e 1180]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": "1177 e 1180"
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#tres-formas-de-ficar-palido-de-repente"
+  },
+  {
+   "id": "falc-37",
+   "frente": "Que vírus causa a crise aplástica na doença falciforme?",
+   "verso": "==Parvovírus B19== [[Pronto-Socorro USP, cap. 63, p. 1180]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1180
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#a-fabrica-parou"
+  },
+  {
+   "id": "falc-38",
+   "frente": "Crise aplástica: qual é a conduta?",
+   "verso": "Internar com ==precaução de gotículas== e ==transfundir se a anemia dá sintomas== [[Pronto-Socorro USP, cap. 63, p. 1180]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63",
+    "pagina": 1180
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#conduta"
+  },
+  {
+   "id": "falc-39",
+   "frente": "Como se define a síndrome torácica aguda?",
+   "verso": "==Infiltrado pulmonar novo== mais ==febre ou sintoma respiratório== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 724
+   },
+   "questoes": [
+    "tep-2017-19"
+   ],
+   "resumo": "doenca-falciforme#definicao-curta"
+  },
+  {
+   "id": "falc-40",
+   "frente": "Falciforme com gripe, dor torácica e saturação de 90%. Diagnóstico e conduta?",
+   "verso": "==Síndrome torácica aguda==. Internar, ==analgesia, antibiótico e transfusão== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 730]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 730
+   },
+   "questoes": [
+    "tep-2019-35"
+   ],
+   "resumo": "doenca-falciforme#tratamento-em-cinco-frentes"
+  },
+  {
+   "id": "falc-41",
+   "frente": "Radiografia normal na internação afasta síndrome torácica aguda no segundo dia?",
+   "verso": "==Não==. Se piora, ==repetir a radiografia== [[Nelson, 22ª ed., cap. 511, p. 2973]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 511",
+    "pagina": 2973
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#uma-sindrome-varias-causas"
+  },
+  {
+   "id": "falc-42",
+   "frente": "Depois de transfundir na síndrome torácica aguda, que hemoglobina não ultrapassar?",
+   "verso": "==10 g/dL==. Se já está nesse valor, fazer ==transfusão de troca== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 730]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 730
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#tratamento-em-cinco-frentes"
+  },
+  {
+   "id": "falc-43",
+   "frente": "Doppler transcraniano na anemia falciforme: que velocidade indica transfusão crônica, e com qual alvo?",
+   "verso": "==200 cm/s ou mais==. ==HbS abaixo de 30%== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 731]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 731
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#prevenir-o-primeiro-e-o-segundo"
+  },
+  {
+   "id": "falc-44",
+   "frente": "Em que idades fazer o doppler transcraniano na forma SS?",
+   "verso": "Dos ==2 aos 16 anos== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 731]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 731
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#prevenir-o-primeiro-e-o-segundo"
+  },
+  {
+   "id": "falc-45",
+   "frente": "Priapismo no falciforme que não cede em 4 horas. O que fazer?",
+   "verso": "==Urologista: punção e lavagem do corpo cavernoso== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 731]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 731
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#priapismo-contar-as-horas"
+  },
+  {
+   "id": "falc-46",
+   "frente": "Febre, icterícia e Hb mais baixa que antes de transfundir o falciforme. O que é e o que evitar?",
+   "verso": "==Síndrome hiper-hemolítica==. ==Não dar mais sangue== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 725
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#piorou-depois-de-transfundir"
+  },
+  {
+   "id": "falc-47",
+   "frente": "Como a hidroxiureia ajuda na doença falciforme?",
+   "verso": "==Aumenta a hemoglobina fetal== e reduz as crises de dor [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 732]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 732
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#hidroxiureia-mais-hemoglobina-fetal"
+  },
+  {
+   "id": "falc-48",
+   "frente": "O que cura a doença falciforme?",
+   "verso": "==Transplante de células-tronco== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 731]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 731
+   },
+   "questoes": [],
+   "resumo": "doenca-falciforme#o-que-cura"
+  }
+ ]
+}

@@ -1,0 +1,633 @@
+{
+ "area": "Gastroenterologia",
+ "subtema": "Abdome agudo",
+ "cartoes": [
+  {
+   "id": "abdo-01",
+   "frente": "Criança com dor de barriga: que três perguntas orientam o diagnóstico?",
+   "verso": "==Que idade tem, de que cor é o vômito e se há sangue nas fezes ou peritônio irritado== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 226]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 226
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#tres-perguntas-antes-do-nome-da-doenca"
+  },
+  {
+   "id": "abdo-02",
+   "frente": "Vômito sem bile e vômito bilioso que se repete: onde está o obstáculo em cada um?",
+   "verso": "Sem bile: ==antes da papila==, como no piloro. Bilioso: ==depois dela== [[Pronto-Socorro USP, cap. 33, p. 572]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33",
+    "pagina": 572
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#a-cor-do-vomito-diz-de-que-lado-esta-o-obstaculo"
+  },
+  {
+   "id": "abdo-03",
+   "frente": "Obstrução intestinal alta e baixa: o que aparece primeiro em cada uma?",
+   "verso": "Alta: ==vômito cedo==. Baixa: ==distensão primeiro==, vômito mais tarde [[Emergências em Pediatria, Santa Casa, 2ª ed., cap. 29, p. 379]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Santa Casa",
+    "edicao": "2ª ed. (2013)",
+    "capitulo": "Cap. 29",
+    "pagina": 379
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#a-cor-do-vomito-diz-de-que-lado-esta-o-obstaculo"
+  },
+  {
+   "id": "abdo-04",
+   "frente": "Dar morfina à criança com dor abdominal antes do diagnóstico atrapalha?",
+   "verso": "==Não==. Usada com critério, não piora o diagnóstico nem a decisão de operar [[Nelson, 22ª ed., cap. 391, p. 2398]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 391",
+    "pagina": 2398
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-que-se-faz-enquanto-se-pensa"
+  },
+  {
+   "id": "abdo-05",
+   "frente": "Criança com suspeita de abdome agudo: o que fazer enquanto se investiga?",
+   "verso": "==Jejum, hidratação na veia, analgesia e reexame==. Na obstrução, sonda gástrica aberta [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 226]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 226
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-que-se-faz-enquanto-se-pensa"
+  },
+  {
+   "id": "abdo-06",
+   "frente": "Radiografia em pé com ar entre o fígado e o diafragma. O que indica?",
+   "verso": "==Perfuração== de víscera [[Pronto-Socorro USP, cap. 33, p. 574]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33",
+    "pagina": 574
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-que-cada-exame-responde"
+  },
+  {
+   "id": "abdo-07",
+   "frente": "Lactente letárgico, com vômito bilioso e barriga alterada. Que causa abdominal suspeitar?",
+   "verso": "==Invaginação intestinal==, mesmo sem a geleia de morango [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 227
+   },
+   "questoes": [
+    "tep-2015-29"
+   ],
+   "resumo": "abdome-agudo#o-lactente-que-grita-melhora-e-fica-mole"
+  },
+  {
+   "id": "abdo-08",
+   "frente": "Lactente com letargia e fezes com muco e sangue. Que exame confirma a hipótese principal?",
+   "verso": "==Ultrassom==, que mostra o ==alvo== da invaginação intestinal [[Emergências em Pediatria, Santa Casa, 2ª ed., cap. 29, p. 383]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Santa Casa",
+    "edicao": "2ª ed. (2013)",
+    "capitulo": "Cap. 29",
+    "pagina": 383
+   },
+   "questoes": [
+    "tep-2003-8"
+   ],
+   "resumo": "abdome-agudo#o-ultrassom-mostra-o-alvo"
+  },
+  {
+   "id": "abdo-09",
+   "frente": "Qual é a forma mais comum de invaginação intestinal, e em que idade é o pico?",
+   "verso": "==Ileocólica==. Pico de ==5 a 9 meses== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 227
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#um-pedaco-do-intestino-engole-o-outro"
+  },
+  {
+   "id": "abdo-10",
+   "frente": "Por que a dor da invaginação vem em crises, com a criança bem nos intervalos?",
+   "verso": "A ==alça contrai contra o obstáculo== e depois relaxa [[Nelson, 22ª ed., cap. 379, p. 2300]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 379",
+    "pagina": 2300
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#um-pedaco-do-intestino-engole-o-outro"
+  },
+  {
+   "id": "abdo-11",
+   "frente": "O que costuma vir antes da invaginação no lactente, e por que ela ocorre?",
+   "verso": "==Infecção viral==. As ==placas de Peyer incham== e servem de cabeça para a alça entrar [[Nelson, 22ª ed., cap. 379, p. 2300]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 379",
+    "pagina": 2300
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#por-que-aconteceu"
+  },
+  {
+   "id": "abdo-12",
+   "frente": "Invaginação em criança maior: que lesões procurar?",
+   "verso": "==Divertículo de Meckel, pólipo, linfoma, duplicação intestinal e vasculite por IgA== [[Nelson, 22ª ed., cap. 379, p. 2300]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 379",
+    "pagina": 2300
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#por-que-aconteceu"
+  },
+  {
+   "id": "abdo-13",
+   "frente": "Invaginação em criança estável, sem peritonite. Qual é o tratamento?",
+   "verso": "==Hidratar e reduzir com enema de ar ou líquido, guiado por imagem== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 227
+   },
+   "questoes": [
+    "tep-2001-23",
+    "tep-2005-41",
+    "tep-2010-21"
+   ],
+   "resumo": "abdome-agudo#reduzir-sem-cortar-e-o-primeiro-passo-na-crianca-estavel"
+  },
+  {
+   "id": "abdo-14",
+   "frente": "Invaginação: que achados tiram o enema da jogada e levam à cirurgia?",
+   "verso": "==Perfuração, peritonite ou choque==. A falha do enema também leva à cirurgia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 227
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#quando-o-enema-nao-se-faz"
+  },
+  {
+   "id": "abdo-15",
+   "frente": "Lactente com vômito em jato, sem bile, que quer mamar de novo. Diagnóstico?",
+   "verso": "==Estenose hipertrófica do piloro== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 24, p. 1720]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 24",
+    "pagina": 1720
+   },
+   "questoes": [
+    "tep-2015-30"
+   ],
+   "resumo": "abdome-agudo#a-historia-e-progressiva"
+  },
+  {
+   "id": "abdo-16",
+   "frente": "Estenose do piloro: em que idade começam os vômitos, e em quem é mais comum?",
+   "verso": "Na ==segunda ou terceira semana==. Mais em ==meninos==, sobretudo o primogênito [[Pronto-Socorro USP, cap. 33, p. 575]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33",
+    "pagina": 575
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#a-historia-e-progressiva"
+  },
+  {
+   "id": "abdo-17",
+   "frente": "Que antibiótico, usado no início da vida, se associa à estenose do piloro?",
+   "verso": "==Eritromicina== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 226]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 226
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#a-historia-e-progressiva"
+  },
+  {
+   "id": "abdo-18",
+   "frente": "Qual é o distúrbio metabólico típico da estenose do piloro?",
+   "verso": "==Alcalose metabólica com cloro e potássio baixos== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 227
+   },
+   "questoes": [
+    "tep-2003-24"
+   ],
+   "resumo": "abdome-agudo#o-sangue-conta-o-que-o-vomito-levou"
+  },
+  {
+   "id": "abdo-19",
+   "frente": "Bebê com vômitos: como o potássio e o pH separam estenose do piloro de hiperplasia adrenal?",
+   "verso": "Piloro: ==potássio baixo ou normal e alcalose==. Adrenal: ==potássio alto e acidose== [[Nelson, 22ª ed., cap. 375, p. 2278 e 2279]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 375",
+    "pagina": "2278 e 2279"
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-sangue-conta-o-que-o-vomito-levou"
+  },
+  {
+   "id": "abdo-20",
+   "frente": "Estenose do piloro confirmada em bebê desidratado. Operar já?",
+   "verso": "==Não. Corrigir água e eletrólitos primeiro==. A alcalose não corrigida favorece ==apneia no pós-operatório== [[Nelson, 22ª ed., cap. 375, p. 2279]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 375",
+    "pagina": 2279
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#corrigir-primeiro-operar-depois"
+  },
+  {
+   "id": "abdo-21",
+   "frente": "Qual é a cirurgia da estenose do piloro?",
+   "verso": "==Piloromiotomia==, que abre o músculo e preserva a mucosa [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 24, p. 1723]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 24",
+    "pagina": 1723
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#corrigir-primeiro-operar-depois"
+  },
+  {
+   "id": "abdo-22",
+   "frente": "Recém-nascido com vômito verde. Que doença afastar primeiro, e por quê?",
+   "verso": "==Volvo por má rotação==. A isquemia se instala em ==poucas horas== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 227
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-volvo-nao-espera-exame"
+  },
+  {
+   "id": "abdo-23",
+   "frente": "Suspeita de volvo: o que fazer no bebê estável e no que tem sinais de isquemia?",
+   "verso": "Estável: ==contraste digestivo alto==. Com isquemia: ==reanimar e operar, sem esperar imagem== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 227
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-volvo-nao-espera-exame"
+  },
+  {
+   "id": "abdo-24",
+   "frente": "Contraste digestivo alto com imagem em saca-rolhas. Diagnóstico e conduta?",
+   "verso": "==Volvo==. ==Cirurgia de urgência== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 3, p. 1526]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 3",
+    "pagina": 1526
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-volvo-nao-espera-exame"
+  },
+  {
+   "id": "abdo-25",
+   "frente": "Recém-nascido com vômito precoce, pouca distensão e dupla bolha sem gás distal. Diagnóstico?",
+   "verso": "==Atresia de duodeno== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 3, p. 1521 a 1527]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 3",
+    "pagina": "1521 a 1527"
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#as-obstrucoes-do-recem-nascido-se-separam-pela-radiografia"
+  },
+  {
+   "id": "abdo-26",
+   "frente": "Recém-nascido que eliminou um pouco de mecônio pode ter atresia jejunoileal?",
+   "verso": "==Pode==. Eliminar mecônio não exclui [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 4, p. 1532]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 4",
+    "pagina": 1532
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#as-obstrucoes-do-recem-nascido-se-separam-pela-radiografia"
+  },
+  {
+   "id": "abdo-27",
+   "frente": "Por que a dor da apendicite começa no umbigo e depois se fixa à direita?",
+   "verso": "Primeiro é ==visceral, pela distensão==. Fixa-se quando a ==inflamação alcança o peritônio== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 19, p. 1679]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 19",
+    "pagina": 1679
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#por-que-a-dor-migra"
+  },
+  {
+   "id": "abdo-28",
+   "frente": "O que é o sinal de Rovsing?",
+   "verso": "==Apertar à esquerda e doer à direita==. Sugere apendicite [[Pronto-Socorro USP, cap. 33, p. 583]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33",
+    "pagina": 583
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#cada-sinal-tem-a-sua-manobra"
+  },
+  {
+   "id": "abdo-29",
+   "frente": "Sinal do psoas e sinal do obturador: que posição do apêndice cada um sugere?",
+   "verso": "Psoas: ==retrocecal==. Obturador: ==pélvico== [[Pronto-Socorro USP, cap. 33, p. 583]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33",
+    "pagina": 583
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#cada-sinal-tem-a-sua-manobra"
+  },
+  {
+   "id": "abdo-30",
+   "frente": "Sem sinal de Blumberg, a apendicite está afastada?",
+   "verso": "==Não==. Nenhum sinal isolado confirma ou afasta [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 19, p. 1680]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 19",
+    "pagina": 1680
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#cada-sinal-tem-a-sua-manobra"
+  },
+  {
+   "id": "abdo-31",
+   "frente": "Por que a apendicite costuma ser reconhecida tarde na criança pequena?",
+   "verso": "A ==dor é difusa==, com vômito, febre e muitas vezes diarreia. O omento bloqueia mal, e a ==perfuração é precoce== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 19, p. 1680]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 19",
+    "pagina": 1680
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-pequeno-chega-tarde-e-o-pelvico-engana"
+  },
+  {
+   "id": "abdo-32",
+   "frente": "Adolescente com dor que saiu do umbigo, disúria e descompressão dolorosa. Diagnóstico?",
+   "verso": "==Apendicite com apêndice pélvico==, encostado na bexiga. Infecção urinária não irrita o peritônio [[Pronto-Socorro USP, cap. 33, p. 583]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33",
+    "pagina": 583
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-pequeno-chega-tarde-e-o-pelvico-engana"
+  },
+  {
+   "id": "abdo-33",
+   "frente": "Que itens valem 2 pontos no escore pediátrico de apendicite?",
+   "verso": "==Dor na fossa ilíaca direita== e ==dor ao tossir, pular ou percutir== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 228 e 229]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": "228 e 229"
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-escore-organiza-a-suspeita"
+  },
+  {
+   "id": "abdo-34",
+   "frente": "Qual é o primeiro exame de imagem na dúvida de apendicite, e que achado confirma?",
+   "verso": "==Ultrassom==. ==Tubo de fundo cego, com mais de 6 mm, que não se comprime== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 19, p. 1680 e 1681]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 19",
+    "pagina": "1680 e 1681"
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#ultrassom-primeiro-e-negativo-nao-encerra-o-caso"
+  },
+  {
+   "id": "abdo-35",
+   "frente": "Clínica de apendicite e ultrassom que não viu o apêndice. Pode dar alta?",
+   "verso": "==Não==. Chamar o cirurgião, manter jejum e soro e ==reexaminar== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 19, p. 1682]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 19",
+    "pagina": 1682
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#ultrassom-primeiro-e-negativo-nao-encerra-o-caso"
+  },
+  {
+   "id": "abdo-36",
+   "frente": "Apendicite: que preparo fazer antes da cirurgia?",
+   "verso": "==Jejum, hidratação, analgesia e antibiótico venoso== contra Gram-negativos e anaeróbios [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 19, p. 1683]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 19",
+    "pagina": 1683
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#jejum-soro-analgesico-e-antibiotico-venoso"
+  },
+  {
+   "id": "abdo-37",
+   "frente": "Apendicite com abscesso ou massa bloqueada: que alternativa há à cirurgia imediata?",
+   "verso": "==Antibiótico e drenagem==, com retirada do apêndice semanas depois [[Nelson, 22ª ed., cap. 391, p. 2403]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 391",
+    "pagina": 2403
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#operar-e-quando-se-pode-esperar"
+  },
+  {
+   "id": "abdo-38",
+   "frente": "Criança pequena com sangramento intestinal súbito, sem dor. Diagnóstico, e que exame pedir se estável?",
+   "verso": "==Divertículo de Meckel==. ==Cintilografia== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 18, p. 1674]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 18",
+    "pagina": 1674
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-diverticulo-que-sangra-sem-doer"
+  },
+  {
+   "id": "abdo-39",
+   "frente": "Por que o divertículo de Meckel sangra?",
+   "verso": "Por ==úlcera da mucosa gástrica fora do lugar== [[Pronto-Socorro USP, cap. 33, p. 578 e 579]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33",
+    "pagina": "578 e 579"
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#o-diverticulo-que-sangra-sem-doer"
+  },
+  {
+   "id": "abdo-40",
+   "frente": "Bebê com vômito e caroço duro e doloroso na virilha. O que é, e o que fazer sem sinal de sofrimento de alça?",
+   "verso": "==Hérnia encarcerada==. ==Analgesia e redução manual==. Se falhar, operar na hora [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 231]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 231
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#tire-a-fralda-de-todo-bebe-que-vomita"
+  },
+  {
+   "id": "abdo-41",
+   "frente": "Criança já operada do abdome, com vômitos, alças distendidas e níveis na radiografia. Diagnóstico?",
+   "verso": "==Obstrução por aderências== [[Urgências e emergências pediátricas 2023 Soperj, cap. 24, p. 259]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 24",
+    "pagina": 259
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#cicatriz-na-barriga-e-novelo-de-vermes"
+  },
+  {
+   "id": "abdo-42",
+   "frente": "Bolo de áscaris obstruindo o intestino: como tratar, e quando dar albendazol?",
+   "verso": "==Jejum, sonda e óleo mineral==. Albendazol ==só depois da desobstrução== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2019]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 20",
+    "pagina": 2019
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#cicatriz-na-barriga-e-novelo-de-vermes"
+  },
+  {
+   "id": "abdo-43",
+   "frente": "Menina de 12 anos com dor baixa que vai e volta, sem febre nem peritonite. Diagnóstico e exame?",
+   "verso": "==Torção de ovário==. ==Ultrassom com Doppler== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 231]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 9",
+    "pagina": 231
+   },
+   "questoes": [
+    "tep-2001-47"
+   ],
+   "resumo": "abdome-agudo#ovario-dor-subita-sem-peritonite"
+  },
+  {
+   "id": "abdo-44",
+   "frente": "Menino com dor abdominal e vômito: o que não pode faltar no exame físico?",
+   "verso": "O ==escroto==. Testículo alto, duro e sem reflexo cremastérico é ==torção== [[Urgências e emergências pediátricas 2023 Soperj, cap. 24, p. 263]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 24",
+    "pagina": 263
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#testiculo-quem-so-examina-a-barriga-perde"
+  },
+  {
+   "id": "abdo-45",
+   "frente": "Menina em dieta para emagrecer, com dor que vai ao dorso e bem-estar entre as crises. Diagnóstico?",
+   "verso": "==Colelitíase== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 12, p. 1623]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 12",
+    "pagina": 1623
+   },
+   "questoes": [
+    "tep-2002-13"
+   ],
+   "resumo": "abdome-agudo#vesicula-e-pancreas-moram-perto-e-doem-parecido"
+  },
+  {
+   "id": "abdo-46",
+   "frente": "Quantos critérios fecham pancreatite aguda, e quais são eles?",
+   "verso": "==2 de 3==: dor compatível, ==amilase ou lipase acima de 3 vezes o limite== e imagem compatível [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1686 e 1687]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 14",
+    "pagina": "1686 e 1687"
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#vesicula-e-pancreas-moram-perto-e-doem-parecido"
+  },
+  {
+   "id": "abdo-47",
+   "frente": "Criança com síndrome nefrótica, ascite, febre e dor abdominal. Que exame fazer, e que valor fecha o diagnóstico?",
+   "verso": "==Paracentese==. ==Mais de 250 polimorfonucleares== indicam peritonite bacteriana espontânea [[Pronto-Socorro USP, cap. 35, p. 608 a 610]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 35",
+    "pagina": "608 a 610"
+   },
+   "questoes": [],
+   "resumo": "abdome-agudo#peritonite-sem-furo"
+  }
+ ]
+}

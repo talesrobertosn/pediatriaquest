@@ -1,0 +1,646 @@
+{
+ "area": "Neonatologia",
+ "subtema": "Triagem neonatal",
+ "cartoes": [
+  {
+   "id": "tria-01",
+   "frente": "Quais são as quatro triagens universais do recém-nascido?",
+   "verso": "==Reflexo vermelho, oximetria de pulso, audição e teste do pezinho== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": 814
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#quatro-testes-quatro-relogios"
+  },
+  {
+   "id": "tria-02",
+   "frente": "Pelo Estatuto da Criança e do Adolescente, quem responde pelo teste do pezinho?",
+   "verso": "Os ==hospitais e as maternidades==, públicos e particulares [[Lei 14.154/2021, art. 1º]]",
+   "fonte": {
+    "livro": "Lei 14.154/2021",
+    "edicao": "2021",
+    "capitulo": "Art. 1º",
+    "pagina": "página não informada"
+   },
+   "questoes": [
+    "tep-2003-40"
+   ],
+   "resumo": "triagem-neonatal#quem-responde-pelo-teste"
+  },
+  {
+   "id": "tria-03",
+   "frente": "Teste do coraçãozinho: onde medir a saturação?",
+   "verso": "==Mão direita== e ==um pé== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3",
+    "pagina": 1240
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#o-que-levar-para-a-prova"
+  },
+  {
+   "id": "tria-04",
+   "frente": "Teste do coraçãozinho: em que horas de vida fazer, e em que bebê?",
+   "verso": "De ==24 a 48 horas==, no bebê bem, com ==35 semanas ou mais== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3",
+    "pagina": 1240
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#quem-faz-e-quando"
+  },
+  {
+   "id": "tria-05",
+   "frente": "Por que não fazer o teste do coraçãozinho antes de 24 horas?",
+   "verso": "O ==falso-positivo== é dez vezes maior [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3",
+    "pagina": 1240
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#quem-faz-e-quando"
+  },
+  {
+   "id": "tria-06",
+   "frente": "Teste do coraçãozinho normal: quais são os números hoje?",
+   "verso": "As duas medidas com ==95% ou mais== e diferença de até ==3 pontos== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240 e 1241]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3",
+    "pagina": "1240 e 1241"
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#como-ler-o-resultado-hoje"
+  },
+  {
+   "id": "tria-07",
+   "frente": "Saturação de 89% ou menos no teste do coraçãozinho: repetir?",
+   "verso": "==Não==. ==Avaliação cardiológica e ecocardiograma==, sem alta [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240 e 1241]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3",
+    "pagina": "1240 e 1241"
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#como-ler-o-resultado-hoje"
+  },
+  {
+   "id": "tria-08",
+   "frente": "Coraçãozinho duvidoso, de 90% a 94%. O que fazer hoje?",
+   "verso": "==Repetir em 1 hora==. Se continuar, repetir ==mais uma vez== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240 e 1241]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3",
+    "pagina": "1240 e 1241"
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#como-ler-o-resultado-hoje"
+  },
+  {
+   "id": "tria-09",
+   "frente": "Recém-nascido com 40 horas, 97% na mão direita e 95% na perna. Conduta?",
+   "verso": "==Teste normal==. Rotina, com alta às 48 horas [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240 e 1241]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3",
+    "pagina": "1240 e 1241"
+   },
+   "questoes": [
+    "tep-2024-50"
+   ],
+   "resumo": "triagem-neonatal#a-regra-antiga-ainda-cai"
+  },
+  {
+   "id": "tria-10",
+   "frente": "Coraçãozinho com 98% e 93%, repetido com o mesmo resultado. O que a prova de 2014 indicou?",
+   "verso": "==Ecocardiograma==. Pela regra atual, ainda cabe um ==terceiro teste== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": 814
+   },
+   "questoes": [
+    "tep-2014-29"
+   ],
+   "resumo": "triagem-neonatal#a-regra-antiga-ainda-cai"
+  },
+  {
+   "id": "tria-11",
+   "frente": "Teste do coraçãozinho normal exclui cardiopatia?",
+   "verso": "==Não==. Pode perder ==coarctação== e comunicação interventricular [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1239 e 1240]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3",
+    "pagina": "1239 e 1240"
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#teste-normal-nao-libera-bebe-doente"
+  },
+  {
+   "id": "tria-12",
+   "frente": "O que o teste do olhinho procura?",
+   "verso": "==Catarata, glaucoma, retinoblastoma== e outras opacidades [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": 814
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#olhinho-o-reflexo-que-tem-de-ser-igual-dos-dois-lados"
+  },
+  {
+   "id": "tria-13",
+   "frente": "Reflexo vermelho normal: o que pesa mais, a cor ou a diferença entre os olhos?",
+   "verso": "A ==diferença entre os olhos== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": 814
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#olhinho-o-reflexo-que-tem-de-ser-igual-dos-dois-lados"
+  },
+  {
+   "id": "tria-14",
+   "frente": "Reflexo branco, ausente ou desigual. Conduta e prazo?",
+   "verso": "==Oftalmologista com urgência==, no máximo em ==1 mês== [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 2, p. 1238]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 32 (Oftalmologia), cap. 2",
+    "pagina": 1238
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#um-teste-que-se-repete"
+  },
+  {
+   "id": "tria-15",
+   "frente": "Quem deve fazer a triagem auditiva neonatal?",
+   "verso": "==Todos os recém-nascidos==, com ou sem risco [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 811]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 2",
+    "pagina": 811
+   },
+   "questoes": [
+    "tep-2013-47"
+   ],
+   "resumo": "triagem-neonatal#orelhinha-eco-da-coclea-ou-resposta-do-nervo"
+  },
+  {
+   "id": "tria-16",
+   "frente": "Triagem auditiva: que exame usar sem e com fator de risco?",
+   "verso": "Sem risco: ==emissões otoacústicas==. Com risco: ==potencial evocado== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": 814
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#por-que-existem-dois-exames"
+  },
+  {
+   "id": "tria-17",
+   "frente": "Por que o bebê de UTI não deve ser triado só com emissões otoacústicas?",
+   "verso": "Pode haver ==neuropatia auditiva==, com cóclea boa e nervo doente [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 812]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 2",
+    "pagina": 812
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#por-que-existem-dois-exames"
+  },
+  {
+   "id": "tria-18",
+   "frente": "Falhou na triagem auditiva: que infecção pesquisar, e até quando?",
+   "verso": "==Citomegalovírus==, na urina ou saliva, nas primeiras ==2 semanas== [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 812]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 2",
+    "pagina": 812
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#falhou-e-agora"
+  },
+  {
+   "id": "tria-19",
+   "frente": "O que é o plano 1-3-6 da triagem auditiva?",
+   "verso": "==Triar até 1 mês, diagnosticar até 3, intervir até 6== [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 2, p. 806]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 2",
+    "pagina": 806
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#falhou-e-agora"
+  },
+  {
+   "id": "tria-20",
+   "frente": "Quando colher o teste do pezinho?",
+   "verso": "Do ==3º ao 5º dia== de vida [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed., vol. 2",
+    "capitulo": "Seção 16, cap. 13",
+    "pagina": 1302
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#pezinho-por-que-do-3-ao-5-dia"
+  },
+  {
+   "id": "tria-21",
+   "frente": "Pezinho antes de 48 horas: que erro ocorre no TSH e na fenilalanina?",
+   "verso": "TSH: ==falso-positivo==. Fenilalanina: ==falso-negativo== [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed., vol. 2",
+    "capitulo": "Seção 16, cap. 13",
+    "pagina": 1302
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#pezinho-por-que-do-3-ao-5-dia"
+  },
+  {
+   "id": "tria-22",
+   "frente": "O bebê precisa de jejum para o teste do pezinho?",
+   "verso": "==Não==. Ele ==precisa ter mamado== [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 13, p. 1302]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed., vol. 2",
+    "capitulo": "Seção 16, cap. 13",
+    "pagina": 1302
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#pezinho-por-que-do-3-ao-5-dia"
+  },
+  {
+   "id": "tria-23",
+   "frente": "Bebê vai receber transfusão. Quando colher o pezinho?",
+   "verso": "==Antes de transfundir== [[Triagem neonatal biológica: manual técnico, 2016, p. 42 a 45]]",
+   "fonte": {
+    "livro": "Triagem neonatal biológica: manual técnico, Ministério da Saúde",
+    "edicao": "2016",
+    "capitulo": "Manual técnico",
+    "pagina": "42 a 45"
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#bebes-que-precisam-de-mais-de-uma-amostra"
+  },
+  {
+   "id": "tria-24",
+   "frente": "Quais são as seis doenças do painel clássico do pezinho?",
+   "verso": "==Fenilcetonúria, hipotireoidismo, doença falciforme, fibrose cística, hiperplasia adrenal e deficiência de biotinidase== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 815]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": 815
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#as-doencas-do-painel-e-as-que-a-lei-acrescentou"
+  },
+  {
+   "id": "tria-25",
+   "frente": "Que infecção a Lei 14.154/2021 colocou na primeira etapa do pezinho?",
+   "verso": "==Toxoplasmose congênita== [[Lei 14.154/2021, art. 1º]]",
+   "fonte": {
+    "livro": "Lei 14.154/2021",
+    "edicao": "2021",
+    "capitulo": "Art. 1º",
+    "pagina": "página não informada"
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#as-doencas-do-painel-e-as-que-a-lei-acrescentou"
+  },
+  {
+   "id": "tria-26",
+   "frente": "TSH do pezinho entre 10 e 20 mU/L, pelo Programa Nacional. Conduta?",
+   "verso": "==Nova amostra em papel== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485 e 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1485 e 1486"
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#hipotireoidismo-o-alterado-que-nao-espera"
+  },
+  {
+   "id": "tria-27",
+   "frente": "TSH do pezinho acima de 40 mU/L. Conduta?",
+   "verso": "==Colher sangue e já iniciar levotiroxina== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485 e 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1485 e 1486"
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#hipotireoidismo-o-alterado-que-nao-espera"
+  },
+  {
+   "id": "tria-28",
+   "frente": "Recém-nascido de 10 dias com TSH de 28 e T4 baixo no pezinho. O que fazer?",
+   "verso": "==Dosar TSH e T4 no sangue== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485 e 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1485 e 1486"
+   },
+   "questoes": [
+    "tep-1998-96"
+   ],
+   "resumo": "triagem-neonatal#hipotireoidismo-o-alterado-que-nao-espera"
+  },
+  {
+   "id": "tria-29",
+   "frente": "Dose inicial da levotiroxina no hipotireoidismo congênito, e até quando começar?",
+   "verso": "==10 a 15 mcg/kg/dia==, nos primeiros ==10 dias== de vida [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1486
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#hipotireoidismo-o-alterado-que-nao-espera"
+  },
+  {
+   "id": "tria-30",
+   "frente": "Pezinho normal, micropênis, hipoglicemia e icterícia prolongada. O que o TSH não viu?",
+   "verso": "==Hipotireoidismo central== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1485
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#o-que-o-tsh-nao-ve"
+  },
+  {
+   "id": "tria-31",
+   "frente": "Hemoglobina FS no pezinho: o que indica, e qual é a conduta?",
+   "verso": "==Anemia falciforme== ou outra forma sem hemoglobina A. ==Encaminhar já== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 726
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#hemoglobinas-leia-as-letras-em-ordem"
+  },
+  {
+   "id": "tria-32",
+   "frente": "Para que triar doença falciforme no recém-nascido?",
+   "verso": "Para ==reduzir morte por infecção== no começo da vida [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 726
+   },
+   "questoes": [
+    "tep-2003-38"
+   ],
+   "resumo": "triagem-neonatal#hemoglobinas-leia-as-letras-em-ordem"
+  },
+  {
+   "id": "tria-33",
+   "frente": "Tripsina imunorreativa alta na primeira amostra. Próximo passo?",
+   "verso": "==Repetir até 30 dias de vida==. Se continuar alta, ==teste do suor== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1",
+    "pagina": 896
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#fibrose-cistica-tripsina-duas-vezes-depois-o-suor"
+  },
+  {
+   "id": "tria-34",
+   "frente": "Que cloreto no suor confirma fibrose cística?",
+   "verso": "==60 mEq/L ou mais==, em dois testes [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1",
+    "pagina": 896
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#fibrose-cistica-tripsina-duas-vezes-depois-o-suor"
+  },
+  {
+   "id": "tria-35",
+   "frente": "Lactente de 20 dias com tripsina imunorreativa alta. Que achado do exame físico combina?",
+   "verso": "==Icterícia==. A bile também fica espessa [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 895]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1",
+    "pagina": 895
+   },
+   "questoes": [
+    "tep-2017-35"
+   ],
+   "resumo": "triagem-neonatal#fibrose-cistica-tripsina-duas-vezes-depois-o-suor"
+  },
+  {
+   "id": "tria-36",
+   "frente": "Pezinho normal, com pneumonias, fezes gordurosas e baixo peso. O que pedir?",
+   "verso": "==Teste do suor== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1",
+    "pagina": 896
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#fibrose-cistica-tripsina-duas-vezes-depois-o-suor"
+  },
+  {
+   "id": "tria-37",
+   "frente": "Que substância o pezinho mede na hiperplasia adrenal congênita?",
+   "verso": "==17-hidroxiprogesterona== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1502]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 9",
+    "pagina": 1502
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#hiperplasia-adrenal-o-menino-que-ninguem-desconfiou"
+  },
+  {
+   "id": "tria-38",
+   "frente": "Menino em choque na segunda semana, com sódio baixo e potássio alto. Diagnóstico?",
+   "verso": "==Hiperplasia adrenal congênita perdedora de sal== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1502]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 9",
+    "pagina": 1502
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#hiperplasia-adrenal-o-menino-que-ninguem-desconfiou"
+  },
+  {
+   "id": "tria-39",
+   "frente": "Hiperplasia adrenal no pezinho: o que causa falso-positivo e falso-negativo?",
+   "verso": "Falso-positivo: ==prematuro ou bebê doente==. Falso-negativo: ==corticoide materno== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 9",
+    "pagina": 1505
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#hiperplasia-adrenal-o-menino-que-ninguem-desconfiou"
+  },
+  {
+   "id": "tria-40",
+   "frente": "Qual é o tratamento da fenilcetonúria, e por quanto tempo?",
+   "verso": "==Dieta com pouca fenilalanina, a vida toda== [[Triagem neonatal biológica: manual técnico, 2016, p. 53]]",
+   "fonte": {
+    "livro": "Triagem neonatal biológica: manual técnico, Ministério da Saúde",
+    "edicao": "2016",
+    "capitulo": "Manual técnico",
+    "pagina": 53
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#fenilcetonuria-biotinidase-e-galactosemia"
+  },
+  {
+   "id": "tria-41",
+   "frente": "Convulsão, hipotonia, queda de cabelo e dermatite. Que doença do pezinho, e qual é o tratamento?",
+   "verso": "==Deficiência de biotinidase==. ==Biotina== por boca [[Triagem neonatal biológica: manual técnico, 2016, p. 64]]",
+   "fonte": {
+    "livro": "Triagem neonatal biológica: manual técnico, Ministério da Saúde",
+    "edicao": "2016",
+    "capitulo": "Manual técnico",
+    "pagina": 64
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#deficiencia-de-biotinidase"
+  },
+  {
+   "id": "tria-42",
+   "frente": "Que erro inato contraindica totalmente o leite materno?",
+   "verso": "==Galactosemia== [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 3, p. 734]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 9 (Aleitamento materno), cap. 3",
+    "pagina": 734
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#galactosemia"
+  },
+  {
+   "id": "tria-43",
+   "frente": "IgM para toxoplasmose positiva no pezinho: por que vale para o bebê?",
+   "verso": "A ==IgM não atravessa a placenta== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 952]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 12",
+    "pagina": 952
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#igm-positiva-no-papel"
+  },
+  {
+   "id": "tria-44",
+   "frente": "Toxoplasmose congênita sem sintomas: tratar? Por quanto tempo?",
+   "verso": "==Sim, por 12 meses== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 952]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 12",
+    "pagina": 952
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#igm-positiva-no-papel"
+  },
+  {
+   "id": "tria-45",
+   "frente": "TREC e KREC: que linfócito cada um avalia?",
+   "verso": "TREC: ==linfócito T==. KREC: ==linfócito B== [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1",
+    "pagina": 1188
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#trec-e-krec-a-triagem-da-imunidade"
+  },
+  {
+   "id": "tria-46",
+   "frente": "TREC normal e KREC zero na triagem. Que linfócito investigar?",
+   "verso": "==Linfócito B== [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1188]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 1",
+    "pagina": 1188
+   },
+   "questoes": [
+    "tep-2024-33"
+   ],
+   "resumo": "triagem-neonatal#trec-e-krec-a-triagem-da-imunidade"
+  },
+  {
+   "id": "tria-47",
+   "frente": "TREC baixo: que vacinas segurar?",
+   "verso": "==BCG e rotavírus== [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, p. 1197]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13 (Imunologia clínica), cap. 2",
+    "pagina": 1197
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#trec-e-krec-a-triagem-da-imunidade"
+  },
+  {
+   "id": "tria-48",
+   "frente": "Teste da linguinha: o que indica o procedimento?",
+   "verso": "A ==função na mamada==, e não a aparência do freio [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 2, p. 723]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 9 (Aleitamento materno), cap. 2",
+    "pagina": 723
+   },
+   "questoes": [],
+   "resumo": "triagem-neonatal#linguinha-olhar-a-mamada-junto-com-o-freio"
+  }
+ ]
+}
