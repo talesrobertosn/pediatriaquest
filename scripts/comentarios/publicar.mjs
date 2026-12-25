@@ -47,15 +47,22 @@ for (const arquivo of readdirSync(origem).filter((n) => /^(?:tep|discursiva)-\d{
   try { dados = ler(join(origem, arquivo)); } catch (e) { erros.push(arquivo + ": não é um JSON válido agora (" + e.message + ")"); continue; }
   const { saida, erros: ruins } = publicarProva(id, dados, ler(join(PROVAS, arquivo)));
   erros.push(...ruins);
+  // Trava: a origem pode estar parcial. Nunca apaga comentário que já está no site.
+  const noSite = existsSync(join(DESTINO, arquivo)) ? ler(join(DESTINO, arquivo)) : {};
+  const sumiriam = Object.keys(noSite).filter((n) => !(n in saida));
+  if (sumiriam.length) { erros.push(id + ": a origem não tem " + sumiriam.length + " comentário(s) que já estão no site; nada foi trocado"); continue; }
   if (Object.keys(saida).length) gravar(arquivo, serializar(saida));
   console.log(id + ": " + Object.keys(saida).length + " comentários" + (ruins.length ? ", " + ruins.length + " recusados" : ""));
 }
 
 // O índice sai do que está publicado, para nunca apontar para arquivo que não existe.
 if (!conferir || existsSync(DESTINO)) {
+  // Vale para qualquer prova do catálogo, inclusive as de outras bancas. A ordem que o índice já tinha é mantida.
+  const caminho = join(DESTINO, "indice.json");
+  const antes = existsSync(caminho) ? Object.keys(ler(caminho)) : [];
+  const publicados = readdirSync(DESTINO).filter((n) => n.endsWith(".json") && n !== "indice.json").map((n) => n.slice(0, -5)).filter((id) => catalogo.has(id)).sort();
   const indice = {};
-  for (const arquivo of readdirSync(DESTINO).filter((n) => /^(?:(?:tep|discursiva)-\d{4}|ped-simulado-[a-z0-9-]+)\.json$/.test(n)).sort())
-    indice[arquivo.replace(".json", "")] = Object.keys(ler(join(DESTINO, arquivo))).length;
+  for (const id of [...antes.filter((id) => publicados.includes(id)), ...publicados]) indice[id] ??= Object.keys(ler(join(DESTINO, id + ".json"))).length;
   gravar("indice.json", serializar(indice));
 }
 
