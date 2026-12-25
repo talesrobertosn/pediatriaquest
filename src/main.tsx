@@ -15,9 +15,11 @@ import { App } from "./App";
 
 import {prepararRetorno} from "./treino/Conta";
 import {iniciarPrecarga} from "./util/precarga";
+import {navegarSemRecarregar} from "./rota";
 
 prepararRetorno();
 iniciarPrecarga();
+navegarSemRecarregar();
 createRoot(document.getElementById("raiz") as HTMLElement).render(
   <StrictMode>
     <RecuperarPagina><Turma><App /></Turma></RecuperarPagina>

@@ -105,7 +105,7 @@ export function paginasDeBusca(base:string):PaginaDeBusca[]{
   const RODAPE:[string,string][]=[...NAV,["questoes/","Questões por tema"],["revalida-pediatria/","Revalida e Enamed"],["concurso-pediatra/","Concursos para pediatra"],["titulo-em-neonatologia/","Título em Neonatologia"],["simulado-tep/","Simulados"],["flashcards-de-pediatria/","Flashcards"],["exantemas-na-infancia/","Exantemas"],["temas/","Temas que mais caem"],["vacinas/","Calendário vacinal"],["blog/","Guias de estudo"],...cursos.map(c=>[c.caminho,c.nome] as [string,string])];
   const saida:PaginaDeBusca[]=[];
   function pagina(caminho:string,titulo:string,descricao:string,trilha:[string,string][],h1:string,corpo:string,tipo="WebPage"){
-    const url=base+caminho,imagem=base+"blog/biblioteca-dia.webp",completo=titulo.length>50?titulo:titulo+" | Ped Questões",resumo=encurtar(descricao,158);
+    const url=base+caminho,imagem=base+"blog/biblioteca-dia.webp",completo=titulo.length>65?titulo.replace(/(:| com) gabarito$/,""):titulo.length>50?titulo:titulo+" | Ped Questões",resumo=encurtar(descricao,158);
     const passos:[string,string][]=[["","Ped Questões"],...trilha,[caminho,h1]];
     const dados=[{"@context":"https://schema.org","@type":tipo,name:titulo,description:resumo,url,inLanguage:"pt-BR",isPartOf:{"@type":"WebSite",name:"Ped Questões",url:base},
       publisher:{"@type":"Organization",name:"Ped Questões",url:base,logo:base+"gigi-q-512.png"},audience:{"@type":"EducationalAudience",educationalRole:"student"}},
@@ -223,7 +223,7 @@ ${corpo}
     const titulo=discursiva?"Prova discursiva do TEP "+p.ano:p.tipo==="objetiva"?"Prova do TEP "+p.ano+" com gabarito":nome+(/pedi|infan|neonat/i.test(nome)?"":", pediatria")+": gabarito";
     const parte=["r1","revalida"].includes(o.grupo)?" Entram só as questões de pediatria do caderno.":"";
     const rota=`treinar?${p.tipo==="objetiva"?"":"prova="+p.tipo+"&"}edicao=${encodeURIComponent(p.id)}&n=todas`;
-    pagina("provas-anteriores/"+p.id+"/",titulo,discursiva?`Casos da prova discursiva do TEP ${p.ano} para responder e revisar.`
+    pagina("provas-anteriores/"+p.id+"/",titulo,discursiva?`Prova discursiva do TEP ${p.ano}: leia os casos de pediatria, escreva a sua resposta e confira o que revisar em cada assunto.`
       :`${nome}: questões e gabarito${caiu.length?". O que mais caiu: "+caiu.slice(0,3).join(", "):""}.`,[PROVAS,[o.caminho,o.nome]],titulo,
       `<p>${discursiva?"Casos discursivos":"Questões objetivas"} de ${p.ano}.${parte}${discursiva?"":" Questões anuladas ou repetidas em outro caderno podem ficar fora da lista."}</p>`
       +(p.preliminar?"<p><strong>O gabarito disponível desta prova é o preliminar.</strong> Pode ter mudado depois dos recursos.</p>":"")+app(rota,"Responder esta prova")

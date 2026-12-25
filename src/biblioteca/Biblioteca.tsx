@@ -1,3 +1,4 @@
+import {linkPublico} from "../rota";
 import {Brisa} from "../componentes/Brisa";
 import {Esqueleto} from "../componentes/EsperaTurma";
 import {Retrato} from "../componentes/Retrato";
@@ -11,7 +12,7 @@ import {BookOpen,ChevronRight,CircleHelp,LayoutGrid,List,NotebookPen,Search,Star
 import {useTurma} from "../componentes/Turma";
 import {lerDados} from "../treino/historico";
 import {
-  idDeLeitura,AREAS,corDaArea,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarGuardado,usarLigacoes,
+  idDeLeitura,AREAS,corDaArea,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,linkResumo,urlResumo,usarEstante,usarGuardado,usarLigacoes,
   type Estado,type Leitura,type FichaLivro as Livro,
 } from "./dados";
 import {usarIndiceLivros,usarLivro,usarTextos,fichaAberta} from "./arquivos";
@@ -57,9 +58,9 @@ export function Biblioteca({id}:{id?:string}){
   if(sub==="caderno")return <ExigeConta sobre="caderno" caminho="/resumos/caderno"><Suspense fallback={espera}><Caderno livros={livros}/></Suspense></ExigeConta>;
   if(sub){
     const livro=livros.find(l=>l.id===sub);
-    if(!livro)return <section className="bb-erro"><h1>Resumo não encontrado</h1><p>Este resumo ainda não foi escrito, ou o endereço mudou.</p><a className="botao principal" href="#/resumos">Ver a biblioteca</a></section>;
+    if(!livro)return <section className="bb-erro"><h1>Resumo não encontrado</h1><p>Este resumo ainda não foi escrito, ou o endereço mudou.</p><a className="botao principal" href={linkPublico("resumos")}>Ver a biblioteca</a></section>;
     if(aberto===undefined)return espera;
-    if(!aberto)return <section className="bb-erro" role="alert"><h1>Não foi possível abrir o resumo</h1><button className="botao principal" onClick={tentar}>Tentar de novo</button><a href="#/resumos">Voltar à biblioteca</a></section>;
+    if(!aberto)return <section className="bb-erro" role="alert"><h1>Não foi possível abrir o resumo</h1><button className="botao principal" onClick={tentar}>Tentar de novo</button><a href={linkPublico("resumos")}>Voltar à biblioteca</a></section>;
     return <Suspense fallback={espera}><Leitor key={sub+acesso+consulta} livro={aberto} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
   }
   return <Salao livros={livros}/>;
@@ -371,9 +372,9 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
     <ul className="bb-lista">{g.itens.map(l=>{
       const r=leitura(l),e:Estado=estadoDe(r),pct=pctDe(r),parou=e==="andamento"?parouEm(l,r):null,nq=questoes(l),ng=grifos.get(l.id)??0;
       return <li key={l.id} className="bb-linha" data-cap={l.id}>
-        <a className="bb-linha__capa" href={urlResumo(l.id)} tabIndex={-1} aria-hidden="true"><Capa livro={l} leitura={r} mini/></a>
+        <a className="bb-linha__capa" href={linkResumo(l.id)} tabIndex={-1} aria-hidden="true"><Capa livro={l} leitura={r} mini/></a>
         <div className="bb-linha__corpo">
-          <h3 className="bb-linha__titulo"><a href={urlResumo(l.id)}>{l.titulo}</a>{favoritos.includes(l.id)&&<Star size={15} fill="currentColor" aria-label="Favorito"/>}</h3>
+          <h3 className="bb-linha__titulo"><a href={linkResumo(l.id)}>{l.titulo}</a>{favoritos.includes(l.id)&&<Star size={15} fill="currentColor" aria-label="Favorito"/>}</h3>
           <p className="bb-linha__meta"><span className="bb-linha__area"><i style={{background:l.cor}}/> {l.area}</span><span>{l.minutos} min</span><span>{l.secoes.filter(s=>s.nivel===2).length} partes</span>{nq>0&&<span>Com questões de prova</span>}{ng>0&&<span>{ng} {ng===1?"grifo":"grifos"}</span>}{l.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
           {parou&&<p className="bb-linha__parou">Parou em: {parou}</p>}
         </div>
@@ -381,7 +382,7 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
           <p className={"bb-estado bb-estado--"+e}><span className="bb-anel" style={{"--pct":pct} as CSSProperties} aria-hidden="true"/>{e==="andamento"?pct+"% lido":NOME_ESTADO[e]}</p>
           <span className="bb-linha__acoes">
             <button type="button" className="bb-linha__acao" onClick={()=>aoAbrir(l)}>Ficha</button>
-            <a className={"bb-linha__acao"+(e==="andamento"?" bb-linha__acao--forte":"")} href={urlResumo(l.id)}>{e==="novo"?"Ler":e==="andamento"?"Continuar":"Reler"}</a>
+            <a className={"bb-linha__acao"+(e==="andamento"?" bb-linha__acao--forte":"")} href={linkResumo(l.id)}>{e==="novo"?"Ler":e==="andamento"?"Continuar":"Reler"}</a>
           </span>
         </div>
       </li>;
@@ -422,7 +423,7 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
           <p><b>{estado==="andamento"?pct+"% lido":NOME_ESTADO[estado]}</b>{estado==="andamento"&&parou?<> · parou em “{parou}”</>:null}{grifos>0?<> · <a href="#/resumos/caderno">{grifos} {grifos===1?"grifo":"grifos"} no caderno</a></>:null}</p>
         </div>
         <div className="bb-insp__acoes">
-          <a className="bb-botao-ler" href={urlResumo(livro.id)}><BookOpen size={18}/> {acaoDe(leitura)}</a>
+          <a className="bb-botao-ler" href={linkResumo(livro.id)}><BookOpen size={18}/> {acaoDe(leitura)}</a>
           <button type="button" className="bb-botao-linha" aria-pressed={favorito} onClick={aoFavoritar}><Star size={16} fill={favorito?"currentColor":"none"}/> {favorito?"Favorito":"Favoritar"}</button>
         </div>
         {partes.length>0&&<section className="bb-insp__bloco" aria-label="Partes do resumo">

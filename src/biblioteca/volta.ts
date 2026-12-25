@@ -1,4 +1,5 @@
 import type {MouseEvent} from "react";
+import {rotaDoLink} from "../rota";
 
 // Cada entrada da aba guarda apenas a posição da tela. A sessão continua sendo
 // a do motor de treino, na gaveta da conta, sem respostas no endereço.
@@ -10,8 +11,8 @@ export function pontoDeVolta(id:string):Ponto|undefined{
 }
 export function abrirComVolta(e:MouseEvent<HTMLElement>,id:string,leitor?:HTMLElement,vista?:Vista){
   const link=(e.target as Element).closest("a");
-  const destino=link?.getAttribute("href");
-  if(!destino?.startsWith("#/")||e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+  const destino=rotaDoLink(link?.getAttribute("href"));
+  if(!destino||e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
   const raiz=leitor??e.currentTarget.querySelector(".ped-comentario")??e.currentTarget;
   const ponto:Ponto={id,vista,topo:leitor?.scrollTop??window.scrollY,esquerda:leitor?.scrollLeft??0,
     abertos:[...raiz.querySelectorAll("details")].flatMap((d,i)=>d.open?[i]:[])};

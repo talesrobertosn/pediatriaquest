@@ -1,3 +1,4 @@
+import {linkPublico} from "../rota";
 import {useCallback,useEffect,useState} from "react";
 import {gravar,ler,abrirRodada,vigiarConta} from "../treino/historico";
 import {indicadores} from "../treino/acervo";
@@ -112,6 +113,8 @@ export function usarGuardado<T>(nome:string,padrao:T){
 }
 
 export const semMovimento=()=>typeof matchMedia!=="undefined"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Para links na página: endereço que o Google segue. Para mudar de tela por código, use urlResumo. */
+export const linkResumo=(id:string)=>linkPublico("resumos/"+id);
 export const urlResumo=(id:string,bloco?:string)=>"#/resumos/"+encodeURIComponent(id)+(bloco?"?bloco="+encodeURIComponent(bloco):"");
 
 export function aprofundar(livro:Livro){

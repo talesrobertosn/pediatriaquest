@@ -137,6 +137,11 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 .rodape-coluna a { width: fit-content; padding: 0.2rem 0; color: var(--ped-texto-2); text-decoration: none; transition: color 0.22s; }
 .rodape-coluna a:hover { color: var(--nav-verde); text-decoration: underline; text-underline-offset: 3px; }
 .rodape-coluna a.rodape-coluna__destaque { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--nav-verde); font-weight: 700; }
+/* Páginas por prova: uma faixa de links abaixo das colunas. */
+.rodape-guias { display: grid; gap: 0.5rem; margin-top: 2rem; }
+.rodape-guias__links { display: flex; flex-wrap: wrap; gap: 0.15rem 1.5rem; }
+.rodape-guias a { padding: 0.2rem 0; color: var(--ped-texto-2); text-decoration: none; transition: color 0.22s; }
+.rodape-guias a:hover { color: var(--nav-verde); text-decoration: underline; text-underline-offset: 3px; }
 /* Linha de baixo: o aviso de uso, a frase e o nome. */
 .rodape-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--ped-traco); font-size: 0.8125rem; }
 .rodape-base p { margin: 0; max-width: none; }
@@ -156,6 +161,9 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   .rodape-coluna { gap: 0.25rem; }
   .rodape-coluna__links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
   .rodape-coluna a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+  .rodape-guias { gap: 0.25rem; margin-top: 1.5rem; }
+  .rodape-guias__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+  .rodape-guias a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
   .rodape-base { display: grid; justify-content: stretch; margin-top: 1.5rem; }
   .rodape-base .rodape-base__frase { margin: 0; }
 }

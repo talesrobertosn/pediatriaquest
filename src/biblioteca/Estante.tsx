@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
 import {Check,ChevronLeft,ChevronRight,List,Star} from "lucide-react";
-import {AREAS,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,urlResumo,type Leitura,type FichaLivro as Livro} from "./dados";
+import {AREAS,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,linkResumo,type Leitura,type FichaLivro as Livro} from "./dados";
 
 import {Capa} from "./Capa";
 export {Capa};
@@ -86,7 +86,7 @@ function Fileira({titulo,apoio,aoVerTudo,guia,largo=false,children}:{titulo:stri
 /** Toque na capa abre a ficha do resumo (como no Orto); com Ctrl ou botão do meio, o link abre o leitor em outra aba. */
 function CartaoResumo({livro,leitura,favorito,questoes,extra,aoAbrir}:{livro:Livro;leitura?:Leitura;favorito:boolean;questoes:number;extra?:string;aoAbrir:(l:Livro)=>void}){
   const estado=estadoDe(leitura),pct=pctDe(leitura);
-  return <a className={"bbc-cartao bbc-cartao--"+estado} href={urlResumo(livro.id)} data-cap={livro.id}
+  return <a className={"bbc-cartao bbc-cartao--"+estado} href={linkResumo(livro.id)} data-cap={livro.id}
     onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();aoAbrir(livro)}}
     aria-label={`${livro.titulo}, ${livro.area}, ${livro.minutos} minutos de leitura${questoes?", com questões de prova":""}, ${estado==="andamento"?pct+"% lido":NOME_ESTADO[estado].toLowerCase()}${favorito?", favorito":""}${livro.antigo?", "+SELO_ANTIGO:""}`}>
     <Capa livro={livro} leitura={leitura} favorito={favorito}/>
@@ -100,7 +100,7 @@ function CartaoResumo({livro,leitura,favorito,questoes,extra,aoAbrir}:{livro:Liv
 
 function CartaoContinuar({livro,leitura}:{livro:Livro;leitura?:Leitura}){
   const pct=pctDe(leitura),parou=parouEm(livro,leitura);
-  return <a className="bbc-continuar" href={urlResumo(livro.id)} aria-label={`Continuar ${livro.titulo}, ${pct}% lido${parou?`, parou em ${parou}`:""}`}>
+  return <a className="bbc-continuar" href={linkResumo(livro.id)} aria-label={`Continuar ${livro.titulo}, ${pct}% lido${parou?`, parou em ${parou}`:""}`}>
     <Capa livro={livro} leitura={leitura} mini/>
     <span className="bbc-continuar__texto">
       <small>{livro.area}</small>
