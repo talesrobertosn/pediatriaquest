@@ -13,6 +13,7 @@ import {useRota} from "../rota";
 import {chaveDoDia,diaDaSemana,somarDias} from "../util/dia";
 import {Backup} from "./Backup";
 import MinhaConta from "./MinhaConta";
+import {SairDaConta} from "./SairDaConta";
 import {usarAdministrador} from "../admin/questoes/administrador";
 import {PreferenciasEmail} from "./PreferenciasEmail";
 import {usarMeta,usarSituacao} from "./situacaoConta";
@@ -288,10 +289,12 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
       <div><p className="cad-selo">Minha página</p><h1>Caderneta de estudos</h1>
         <p>{[perfil.nome,objetivo].filter(Boolean).join(" · ")}</p></div>
       <div className="cad-acoes">{acao}
-        {admin&&<a className="botao" href="#/admin"><ChartNoAxesColumn size={18} aria-hidden="true"/> Painel do admin</a>}</div>
+        {admin&&<a className="botao" href="#/admin"><ChartNoAxesColumn size={18} aria-hidden="true"/> Painel do admin</a>}
+        {ativa&&<SairDaConta historico={dados.historico}/>}</div>
     </header>:<header className="cad-cabeca">
       <Pose pose="retrato" tamanho={52}/>
       <div><span>Minha página</span><h1>{titulo}</h1></div>
+      {ativa&&<SairDaConta historico={dados.historico}/>}
     </header>}
 
     <div ref={mesa} className="cad-mesa">
