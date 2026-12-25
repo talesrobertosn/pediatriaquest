@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Entrada, Ferramenta, Valores } from "../../nucleo/registro";
 import type { Secao } from "../../nucleo/tipos";
-import { visiveis } from "../../nucleo/validar";
+import { semEscondidos, visiveis } from "../../nucleo/validar";
 import { Personagem } from "./Personagem";
 import { Etapas, Selo, Seringa } from "../calculadoras/Instrumentos";
 
@@ -148,7 +148,7 @@ export const FormularioFerramenta = ({ ferramenta }: { ferramenta: Ferramenta })
             entrada={e}
             valor={valores[e.id]}
             erro={valores[e.id] === undefined ? undefined : resultado.erros[e.id]}
-            mudar={(v) => setValores((antes) => ({ ...antes, [e.id]: v }))}
+            mudar={(v) => setValores((antes) => semEscondidos(ferramenta.entradas, { ...antes, [e.id]: v }))}
           />
         ))}
         {ferramenta.id==="tubo-traqueal"&&<div className="calc-consulta" aria-hidden="true"/>}

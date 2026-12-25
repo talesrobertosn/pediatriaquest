@@ -39,6 +39,17 @@ describe("Curvas interativas",()=>{
     expect(avaliar({...m,anos:"6"},"pc","feminino").erro).toBeTruthy();
     expect(avaliar({...m,anos:"2",estatura:"60"},"proporcional","feminino").erro).toBeTruthy();
   });
+  it("confere peso e estatura na conta do IMC, como nas abas de peso e de estatura",()=>{
+    const recusa=/Confira a medida/;
+    expect(avaliar({...m,estatura:"1,10"},"imc","feminino").erro).toMatch(recusa);
+    expect(avaliar({...m,estatura:"999"},"imc","feminino").erro).toMatch(recusa);
+    expect(avaliar({...m,peso:"99999"},"imc","feminino").erro).toMatch(recusa);
+    expect(avaliar({...m,peso:"99999"},"proporcional","feminino").erro).toMatch(recusa);
+    expect(avaliar({...m,estatura:"1,10"},"imc","feminino").erro).toBe(avaliar({...m,estatura:"1,10"},"estatura","feminino").erro);
+    expect(avaliar(m,"imc","feminino").erro).toBeUndefined();
+    // O IMC digitado direto não depende dos outros campos.
+    expect(avaliar({...m,estatura:"1,10",imc:"16"},"imc","feminino").erro).toBeUndefined();
+  });
   it("confere cada par antes da média e preserva as casas decimais",()=>{
     const p={sistolica:"105",diastolica:"64"};
     expect(mediaPa("masculino",m,[p,{...p,sistolica:"60"}]).erro).toBeTruthy();

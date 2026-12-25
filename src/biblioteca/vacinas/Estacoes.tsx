@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Check, BookOpen } from "lucide-react";
 import { CriancaQueCresce } from "../../componentes/CriancaQueCresce";
 import { faseDaCrianca, fases } from "../../arte/criancas/vacinas";
@@ -29,7 +29,7 @@ export function Regua({c, idade, fonte, mudar}: Omit<Props,"abrir"> & {mudar: (i
         return n >= 0 && f.meses !== fase && <img key={f.meses} src={f.imagem} alt="" width="360" height="660" loading="lazy" decoding="async"
           style={{left:n/Math.max(1,idades.length-1)*100+"%"}}/>;
       })}</div>
-      <div className="vac-figura" aria-hidden="true" style={{transform:'translateX('+fracao*100+'%)'}}>
+      <div className="vac-figura" aria-hidden="true" style={{"--fracao":fracao} as CSSProperties}>
         <div><CriancaQueCresce idadeMeses={meses[pos] ?? 0}/></div>
       </div>
       <input type="range" aria-label="Linha da idade" aria-valuetext={idade+" · "+quantidades[pos]+" registros"}
