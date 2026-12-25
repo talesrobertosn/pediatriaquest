@@ -6,7 +6,7 @@ import {pontoDeVolta,restaurar} from "../../biblioteca/volta";
 import {indiceMencoes} from "./mencoes";
 import {BookOpen,Check,Hourglass,Target,TriangleAlert,X} from "lucide-react";
 import type {Questao} from "../tipos";
-import type {Comentario as Dados,EstadoComentario} from "../comentarios";
+import {respostaOficial,type Comentario as Dados,type EstadoComentario} from "../comentarios";
 import {TextoEditorial,TextoEmLinha,Mencoes} from "./TextoEditorial";
 import {semEco} from "./ecoAlternativa";
 import {ResumoDoTema} from "./ResumoDoTema";
@@ -83,7 +83,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
       <span className="ped-cm-cabeca__icone" aria-hidden="true"><BookOpen/></span>
       <div>
         <h2>Comentário</h2>
-        <p>{livro?"O que a banca espera na resposta e o conceito por trás dela.":"O conceito, por que a correta está certa e por que as outras não servem."}</p>
+        <p>{livro?(respostaOficial(c)?"O que a banca espera na resposta e o conceito por trás dela.":"Uma resposta possível, montada com os livros citados, e o conceito por trás dela."):"O conceito, por que a correta está certa e por que as outras não servem."}</p>
       </div>
     </header>
 

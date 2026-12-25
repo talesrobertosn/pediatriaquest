@@ -53,3 +53,6 @@ export function usarComentario(q:Questao,ativo:boolean){
   const atual=res.id===q.id&&ativo?res:{estado:(ativo?"carregando":"parado") as EstadoComentario,comentario:null};
   return {comentario:atual.comentario,estado:atual.estado,tentar};
 }
+
+/** Discursiva com resposta publicada pela SBP: só nela a tela fala no que a banca espera. */
+export const respostaOficial = (c:Pick<Comentario,"referencias">) => JSON.stringify(c.referencias??[]).includes("TEP comentado");

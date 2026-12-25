@@ -2,7 +2,7 @@ import {test,expect} from "vitest";
 import {existsSync,readdirSync,readFileSync} from "node:fs";
 // @ts-ignore: módulo .mjs sem tipos, usado também pelo script de linha de comando
 import {CAMPOS_INTERNOS,conferirPublicado,publicarProva,serializar} from "../../scripts/comentarios/publicacao.mjs";
-import {comentarioDoAcervo} from "./comentarios";
+import {comentarioDoAcervo,respostaOficial} from "./comentarios";
 import type {Questao} from "./tipos";
 
 const ler=(caminho:string)=>JSON.parse(readFileSync(caminho,"utf8"));
@@ -91,4 +91,10 @@ test("Discursiva publica só os campos de leitura e valida todos os itens",()=>{
   for(const campos of [{itens:[]},{itens:[{}]},{respostaModelo:" "},{provavel:"A"},{discursiva:false}])
     expect(publicar({...modelo,...campos}).erros).toHaveLength(1);
   expect(publicarProva("tep-2023",{"2023-1":modelo},banco).erros).toHaveLength(1);
+});
+
+test("A tela só fala em resposta da banca quando há resposta publicada pela SBP",()=>{
+  expect(respostaOficial({referencias:[{livro:"Sociedade Brasileira de Pediatria, TEP comentado"} as never]})).toBe(true);
+  expect(respostaOficial({referencias:[{livro:"Tratado de Pediatria"} as never]})).toBe(false);
+  expect(respostaOficial({referencias:[]})).toBe(false);
 });
