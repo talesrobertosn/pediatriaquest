@@ -1,0 +1,740 @@
+{
+ "1": {
+  "alerta": "Os livros que usamos trazem uma norma de morte encefálica que já foi substituída no Brasil. Por isso, este comentário explica a lógica dos pré-requisitos e não reproduz a regra vigente. Tempos de observação e valores mínimos devem ser conferidos na resolução atual do Conselho Federal de Medicina.",
+  "conceito": "Declarar morte encefálica é irreversível. Antes de abrir o protocolo, a equipe precisa ter certeza de que nada passageiro está imitando a ausência de função do encéfalo. Os pré-requisitos existem para isso.\n\n### As quatro perguntas\n\n| Pergunta | Por que importa |\n|---|---|\n| Sei a causa do coma? | Sem causa não se pode falar em irreversível |\n| Já passou tempo suficiente? | O encéfalo pode se recuperar parcialmente |\n| Algo está ==confundindo o exame==? | Sedação e distúrbio metabólico imitam a morte encefálica |\n| O corpo está estável? | Frio, choque e hipóxia apagam reflexos |\n\n### Os grandes imitadores\n\nHipóxia, hipoglicemia, sedativos e sódio muito baixo ou muito alto causam coma por sofrimento difuso do encéfalo [[Pronto-Socorro USP, 4ª ed., cap. 37, p. 636 a 638]]. Algumas intoxicações deixam até as ==pupilas dilatadas e paradas== [[cap. 37, p. 641 e 642]]. Hipotermia também entra na lista de causas metabólicas de coma [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 12, p. 255]]. Todas podem melhorar com tratamento.\n\n### O caso especial do sódio alto\n\nAqui mora a pegadinha. O sódio alto pode ser ==causa ou consequência==:\n\n- **Causa:** uma criança desidratada entra em coma pela hipernatremia. Corrigido o sódio, pode acordar. Não se abre protocolo.\n- **Consequência:** a lesão grave destrói o controle do hormônio antidiurético, surge diabetes insípido e o sódio sobe. Isso é frequente no trauma craniano grave [[cap. 11, p. 251]].\n\nNo segundo cenário, a causa do coma já é conhecida, por exemplo o trauma. O sódio alto acompanha a destruição do encéfalo. Exigir que ele se normalize atrasaria o diagnóstico sem trazer segurança.\n\n### O que tratar antes\n\nPressão, oxigenação e temperatura devem estar adequadas, porque o encéfalo mal perfundido ==não responde ao exame==. Corrija o que for possível e registre tudo no prontuário. Durante essa fase, converse com a família sobre a gravidade do quadro, sem antecipar o resultado.\n\n> **Na prova:** hipernatremia só impede o protocolo quando ela é a única explicação para o coma.",
+  "correta": "**D: Ausência de hipernatremia grave, mesmo que a causa coma seja outra já identificada.** Esta é a exceção. Com outra causa já definida, o sódio alto não precisa estar ausente, porque pode ser efeito da própria lesão. Diabetes insípido é frequente no trauma craniano grave [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 11, p. 251]].\n\nO trecho \"mesmo que a causa seja outra\" transforma um cuidado válido em exigência exagerada.",
+  "incorretas": {
+   "A": "**Lesão encefálica conhecida, irreversível e capaz de causar a morte encefálica.** É pré-requisito, e o primeiro deles. Coma sem causa definida pode ser intoxicação ou distúrbio metabólico, situações reversíveis [[Pronto-Socorro USP, 4ª ed., cap. 37, p. 636]].\n\nNa prática, isso significa ter história clara e imagem compatível: trauma grave, hemorragia extensa, edema difuso após parada cardíaca. Se a imagem não combina com o exame, pare e investigue.",
+   "B": "**Observação hospitalar mínima de 6 horas, ou 24 horas na encefalopatia hipóxico-isquêmica.** A prova considera pré-requisito. A lógica do prazo maior é que, logo após uma parada cardíaca, o exame pode parecer pior do que a lesão definitiva.\n\nEsses números vieram do enunciado, e os livros usados não os confirmam. Em neonatos e lactentes pequenos os cuidados são diferentes. Confira na resolução vigente.",
+   "C": "**Ausência de fatores que confundam o quadro.** É pré-requisito. Intoxicações, hipoglicemia e desequilíbrio de sódio causam coma sem destruir o encéfalo [[Pronto-Socorro USP, 4ª ed., cap. 37, p. 637]].\n\nCriança em terapia intensiva quase sempre recebeu sedação. Revise a prescrição, o horário da última dose e a função do rim e do fígado antes de examinar.",
+   "E": "**Temperatura, saturação e pressão adequadas.** É pré-requisito. Hipotermia deprime o sistema nervoso e figura entre as causas de coma [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 12, p. 255]]. Choque e hipóxia reduzem ainda mais a função do encéfalo.\n\nHá também um motivo de segurança: o teste de apneia exige um paciente estável. Aqueça, oxigene e ajuste as drogas vasoativas primeiro."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 37 (Coma na infância)",
+    "pagina": "636 a 638, 641 e 642"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 11 (Traumatismo cranioencefálico) e cap. 12 (Coma e alteração do estado mental)",
+    "pagina": "251 e 255 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "2": {
+  "alerta": "Os livros usados confirmam quatro dos cinco itens. O primeiro, que atribui ao neurônio motor superior o acometimento de grupos musculares e nunca de um músculo isolado, é regra da semiologia adotada pela banca, e não aparece escrito neles. Como as demais associações são claras, só uma sequência serve.",
+  "conceito": "Duas crianças não mexem a perna. Numa, o joelho chuta alto quando você bate no tendão. Na outra, nada acontece. ==O martelo de reflexo já separou os dois diagnósticos== antes de qualquer exame.\n\n### Onde fica cada neurônio\n\nO superior sai do córtex e desce pelos tratos até a medula. O inferior começa no ==corno anterior da medula== e segue por raiz, nervo, junção e fibra muscular, o conjunto chamado de unidade motora [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 653]].\n\n### Frente a frente\n\n| Achado | Superior | Inferior (corno anterior) |\n|---|---|---|\n| Tônus | Espástico | Flácido |\n| Reflexos | Normais ou aumentados | ==Diminuídos ou ausentes== |\n| BABINSKI | Presente | Ausente |\n| Atrofia | Leve a moderada | Presente e mais precoce |\n| Fasciculações | Ausentes | ==Presentes== |\n| Força | Queda leve a moderada | Queda acentuada |\n\nA tabela junta o Nelson [[Nelson, 22ª ed., cap. 647, p. 3792]] e o livro da USP, que descreve a atrofia do neurônio inferior como ==mais precoce== [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 653]].\n\n### Por que é assim\n\n- **Sem o superior,** o reflexo perde o freio. Sobra espasticidade, que cede de repente, como um canivete, e pesa mais nos flexores dos braços e extensores das pernas [[Nelson, 22ª ed., cap. 630, p. 3555]].\n- **Sem o inferior,** o arco reflexo não tem saída, e o músculo perde a inervação. Ele amolece, atrofia e pode tremular sob a pele.\n\n### A armadilha da fase aguda\n\nLesão central recente pode ==parecer periférica==. No choque medular, a fraqueza é flácida e sem sinais de liberação [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 652]]. A espasticidade e os reflexos exaltados aparecem com o passar do tempo. Diante de paralisia flácida súbita com perda de sensibilidade abaixo de um nível, pense em medula e peça ressonância logo: a prioridade é ==afastar compressão==, que é emergência neurocirúrgica [[p. 652]].\n\n> **Na prova:** fasciculação é do neurônio inferior e reflexo vivo é do superior. Só esses dois itens já eliminam quase todas as sequências.",
+  "correta": "**B: 1 - 2 - 2 -2 - 1.** Leia pelos itens fáceis. Fasciculações e arreflexia com hipotonia são do neurônio inferior, então o terceiro e o quarto itens recebem 2. Espasticidade, hiperreflexia e reflexos patológicos são do superior, e o último recebe 1 [[Nelson, 22ª ed., cap. 647, p. 3792]].\n\nA atrofia precoce e importante completa o quadro do inferior [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 653]]. Resta o primeiro item, dado ao superior, porque a via central comanda movimentos, e não músculos soltos.",
+  "incorretas": {
+   "A": "**1 - 2 - 1 - 1 - 2.** Acerta os dois primeiros itens e inverte os três últimos. Dá hipotonia com arreflexia ao neurônio superior e espasticidade ao inferior, o contrário do que se vê [[Nelson, 22ª ed., cap. 647, p. 3792]].\n\nHipotonia pode aparecer na lesão central, mas só no começo do quadro. A questão descreve a síndrome estabelecida, em que o tônus sobe e os reflexos ficam vivos.",
+   "C": "**2 - 1 - 1 - 2 - 1.** Erra os três primeiros. O segundo é o mais fácil de corrigir: atrofia precoce e importante é marca da unidade motora [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 653]].\n\nNa lesão do neurônio superior também há perda de massa, porém por desuso, leve a moderada [[Nelson, 22ª ed., cap. 647, p. 3792]]. O músculo continua inervado, e por isso não derrete em poucas semanas.",
+   "D": "**1 - 2 - 1 - 2 - 1.** É a que mais engana, pois erra um único item. Ela atribui hipotonia com arreflexia ao neurônio superior.\n\nA confusão nasce da fase aguda, quando a lesão central ainda não mostra liberação piramidal [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 653]]. Repare que a mesma sequência dá espasticidade e hiperreflexia ao superior no último item, e os dois quadros não convivem na síndrome já instalada.",
+   "E": "**2 - 1 - 2 - 1 - 1.** Acerta a hipotonia e a espasticidade, mas dá as fasciculações ao neurônio superior. Elas vêm da descarga espontânea de uma unidade motora, ou seja, do neurônio inferior [[Nelson, 22ª ed., cap. 630, p. 3555]].\n\nNo bebê, procure-as na língua, porque a gordura esconde o tremor nos membros. Língua que fascicula em lactente hipotônico faz pensar em atrofia muscular espinhal."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 38 (Déficit motor de instalação aguda)",
+    "pagina": "652 e 653"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 630 (Neurologic Evaluation) e cap. 647 (Evaluation and Investigation of Neuromuscular Disorders)",
+    "pagina": "3555 e 3792"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "3": {
+  "alerta": "A resposta é segura, mas há um descuido em outra opção. Ela liga a otite à \"trombose venosa profunda\", nome que usamos para a trombose das pernas. A complicação da otite é a trombose venosa cerebral. A prova considerou a frase correta.",
+  "conceito": "Uma criança que estava bem chega em coma, e ninguém sabe o que houve. Nessa hora, o exame físico faz o papel da história: cada achado aponta para um grupo de causas.\n\n### O exame que dá pistas\n\n| Achado | Pense em |\n|---|---|\n| Miose, salivação, ==suor intenso== | Organofosforado |\n| Pele seca, midríase, rubor | Anticolinérgico |\n| Otite ou sinusite | Meningite, abscesso, trombose venosa cerebral |\n| Pressão alta | Hipertensão intracraniana, pós-crise, encefalopatia hipertensiva |\n| Fígado e baço grandes | Doença metabólica ou infiltrativa |\n\n### Organofosforado molha tudo\n\nO veneno bloqueia a colinesterase, e a acetilcolina sobra. O resultado é secreção por todos os lados: ==suor, lágrima, saliva==, com pupila pequena, pulso lento e fasciculações [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 630]]. O livro da Soperj e o da USP descrevem o mesmo conjunto [[Urgências e emergências pediátricas 2023 Soperj, cap. 59, p. 596]].\n\n### Anticolinérgico seca tudo\n\nÉ o quadro espelhado: boca e pele secas, rubor, pupila grande, febre e coração acelerado [[cap. 59, p. 596]]. Para lembrar no plantão, ==toque a axila== do paciente. Molhada, colinérgico. Seca, anticolinérgico.\n\n### Coma que vai e volta\n\nEpisódios repetidos sugerem erro inato do metabolismo, sobretudo com acidose e odor diferente. A intoxicação também se repete, e a família muitas vezes nega [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 12, p. 256]]. O estado de mal não convulsivo só aparece no ==eletroencefalograma==, que vale pedir quando nada explica o quadro [[cap. 12, p. 261]].\n\n### Enquanto a causa não aparece\n\nVia aérea, respiração, circulação e glicemia capilar vêm antes de qualquer hipótese refinada. Hipoglicemia se trata em minutos.\n\nDepois olhe as pupilas. Pequenas e reativas combinam com causa ==metabólica ou tóxica== [[cap. 12, p. 258]]. Uma pupila grande e parada de um lado só faz pensar em lesão com efeito de massa e pede tomografia. Por fim, refaça a história com calma: remédios da casa, viagens, jejum, quedas e episódios parecidos na família.\n\n> **Na prova:** organofosforado com pele seca está errado; ele faz suar.",
+  "correta": "**A: Sialorréia e ausência de sudorese e ocorrem na intoxicação por organofosforados.** Esta é a frase incorreta. A salivação está certa, a falta de suor não. O excesso de acetilcolina provoca ==sudorese== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 630]].\n\nPele seca é da síndrome anticolinérgica [[Pronto-Socorro USP, 4ª ed., cap. 18, p. 340]]. A frase misturou as duas síndromes.",
+  "incorretas": {
+   "B": "**Coma recorrente sugere erro inato, mal não convulsivo ou intoxicação.** Frase verdadeira. São três causas que melhoram e voltam. No erro inato, um jejum ou uma infecção desencadeia nova crise [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 12, p. 256]].\n\nNa intoxicação repetida, pense também em maus-tratos. Guarde sangue e urina do momento da crise, porque depois o exame pode vir normal.",
+   "C": "**Otite associada a meningite, abscesso e trombose.** Frase tida como verdadeira. A infecção do ouvido pode avançar para dentro do crânio, e otite e sinusite são fatores de risco para trombose venosa cerebral [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 666]].\n\nO termo \"profunda\" foi mal empregado. Se você ficou em dúvida por causa dele, seu raciocínio estava bom, mas o erro da opção sobre o suor é bem maior.",
+   "D": "**Hipertensão arterial como consequência ou causa.** Frase verdadeira. Na hipertensão intracraniana, a pressão sobe para manter o fluxo cerebral, com pulso lento e respiração irregular: a tríade de CUSHING [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 11, p. 244]].\n\nEm outros casos a pressão é a origem do problema, na encefalopatia hipertensiva e na síndrome da encefalopatia posterior reversível [[Urgências e emergências pediátricas 2023 Soperj, cap. 21, p. 225]].",
+   "E": "**Hepatoesplenomegalia sugere erro inato ou doença linfoproliferativa.** Frase verdadeira. Fígado e baço aumentam nas doenças metabólicas e de depósito [[Urgências e emergências pediátricas 2023 Soperj, cap. 20, p. 212]] e também quando células malignas os infiltram.\n\nNa leucemia e no linfoma, o coma pode vir de sangramento, infiltração ou infecção. Hemograma, amônia, lactato e gasometria ajudam a separar os caminhos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 11 (Traumatismo cranioencefálico) e cap. 12 (Coma e alteração do estado mental); Seção 7 (Toxicologia e saúde ambiental), cap. 1 (Intoxicações exógenas agudas)",
+    "pagina": "244, 256, 261 e 630 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 20 (Crise epiléptica), cap. 21 (Cefaleia) e cap. 59 (Intoxicações exógenas)",
+    "pagina": "212, 225 e 596"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18 (Intoxicações exógenas) e cap. 38 (Déficit motor de instalação aguda)",
+    "pagina": "340 e 666"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Deite um recém-nascido a termo de costas e observe: braços e pernas dobrados, mãos fechadas. Puxe-o pelos braços e a cabeça cai para trás. Essa combinação de ==membros firmes e eixo mole== é normal, e o primeiro ano de vida serve para invertê-la.\n\n### O ponto de partida\n\nAo nascer, predomina o ==tônus flexor dos membros== junto com hipotonia axial [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 344]]. A 4ª edição do mesmo tratado descreve igual: flexão nos membros e intensa hipotonia da musculatura ao longo da coluna [[Tratado SBP, 4ª ed., vol. 1, seção 2, cap. 3, p. 60]].\n\n### Como o tônus evolui\n\n| Fase | O que acontece com o tônus | O que o bebê faz |\n|---|---|---|\n| Nascimento | Flexor nos membros, eixo hipotônico | Mãos fechadas, movimentos reflexos |\n| Primeiros meses | O tônus flexor cai e dá lugar ao padrão extensor | Mãos abrem por volta do 3º mês |\n| 2º semestre | Nem flexor nem extensor predomina | Rola e depois passa de deitado para sentado |\n\nEssa mudança acontece ==da cabeça para os pés==. Quadril e pernas são os últimos a amadurecer [[Tratado SBP, 4ª ed., vol. 1, seção 2, cap. 3, p. 60]].\n\n### Do controle da cabeça à marcha\n\n1. **4 meses:** cabeça alinhada com o tronco ao ser puxado [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 344]].\n2. **Depois dos 6 meses:** senta sozinho ou com apoio mínimo.\n3. **9 meses:** alguns já engatinham ou ficam de pé com apoio [[p. 345]].\n4. **12 meses:** fica ereto sobre os próprios pés.\n5. **18 meses:** ==anda com segurança== e dá pequenas corridas [[p. 346]].\n\n### Quando se preocupar\n\n- Mãos cerradas de forma persistente e exagero da hipertonia flexora no primeiro trimestre [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 1004]].\n- Não sentar aos 8 meses ou ==não andar aos 18 meses== [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 331]].\n- Preferência por uma das mãos antes dos 12 meses [[p. 331]].\n\n> **Na prova:** bebê novo é flexor nos membros e mole no eixo. Se a frase trouxer hipertonia extensora no primeiro trimestre, desconfie.",
+  "correta": "**B: No primeiro trimestre de vida observa-se uma hipertonia extensora dos membros associada a hipotonia axial.** O enunciado quer a frase incorreta. A metade final está certa, pois o eixo é mesmo hipotônico. O erro está em uma palavra: o tônus que predomina nos membros é o flexor [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 344]].\n\nO padrão extensor só vai substituindo o flexor ao longo dos primeiros meses [[Tratado SBP, 4ª ed., vol. 1, seção 2, cap. 3, p. 60]]. A banca trocou o adjetivo e deixou o resto da frase intacto.",
+  "incorretas": {
+   "A": "**Sequência céfalo-caudal e próximo-distal.** É verdadeira, por isso não responde à pergunta. O desenvolvimento motor segue um padrão craniocaudal e outro de proximal para distal [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 344]].\n\nNa prática, o bebê firma a cabeça antes do tronco e o tronco antes das pernas. No braço, controla o ombro antes de fazer a pinça com os dedos.",
+   "C": "**Queda da hipertonia apendicular até o segundo semestre.** A direção da mudança está correta: o tônus flexor diminui aos poucos e, no 2º semestre, deixa de predominar [[Tratado SBP, 4ª ed., vol. 1, seção 2, cap. 3, p. 60]].\n\nO livro não usa a expressão hipotonia fisiológica dos membros. Descreve o equilíbrio entre flexão e extensão, que permite rolar e sentar. A frase segue a mesma ideia, e a banca a aceitou como verdadeira.",
+   "D": "**Posição de quatro no quarto trimestre.** Também é verdadeira. Aos 9 meses os bebês começam a se arrastar e a engatinhar, e aos 10 meses caminham apoiados por um adulto [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 345]].\n\nHá variação normal nessa ordem. Algumas crianças andam sem nunca ter engatinhado, e isso não indica doença [[Tratado SBP, 4ª ed., vol. 1, seção 2, cap. 3, p. 60]].",
+   "E": "**Marcha por volta de 1 ano, até os 18 meses.** O limite está certo: não deambular com 18 meses é sinal de alerta para paralisia cerebral [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 331]].\n\nA palavra invariavelmente assusta, porque termos absolutos costumam marcar a opção errada. Aqui ela quer dizer que passar dessa idade exige investigação. O erro da opção B é conceitual e muito mais claro."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4 (Pediatria do desenvolvimento e comportamento), cap. 1 (Etapas do desenvolvimento neuropsicomotor)",
+    "pagina": "344 a 346 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 2 (Fundamentos da atenção à saúde da criança e do adolescente), cap. 3 (Desenvolvimento normal)",
+    "pagina": "60"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 15 (Integração do cuidado hospitalar ao ambulatorial)",
+    "pagina": "1004 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 7 (Paralisia cerebral)",
+    "pagina": "331 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Criança caiu da cama e bateu a cabeça. Pedir tomografia por segurança ou observar? Quase todo o capítulo de trauma craniano gira em torno dessa decisão, porque o exame que salva também irradia.\n\n### Primeiro a gravidade, depois o exame\n\n| Escala de Coma de GLASGOW | Classe | Imagem |\n|---|---|---|\n| 14 ou 15 | Leve | Só com fator de risco |\n| 9 a 13 | Moderado | ==Tomografia== |\n| 8 ou menos | Grave | Tomografia, após estabilizar |\n\nA classificação é a do tratado brasileiro [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 11, p. 250]]. No moderado e no grave a tomografia deve sair o mais rápido possível [[Pronto-Socorro USP, 4ª ed., cap. 16, p. 295]].\n\n### Por que a tomografia vence\n\nEla detecta com rapidez as lesões que precisam de cirurgia [[Urgências e emergências pediátricas 2023 Soperj, cap. 53, p. 543]]. Hematoma extradural, por exemplo, não espera. O preço é a ==radiação==, que pesa mais na criança pequena [[Pronto-Socorro USP, 4ª ed., cap. 16, p. 292]].\n\n### Onde entra a ressonância\n\nEla é útil quando a tomografia não explica os sintomas ou quando se quer evitar mais radiação em um segundo exame [[cap. 16, p. 291]]. O limite é prático: qualquer movimento estraga a imagem, e muitas crianças com menos de 8 anos precisam de ==sedação== [[Nelson, 22ª ed., cap. 630, p. 3558]].\n\n### Como escolher no trauma leve\n\nA regra PECARN separa três grupos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 11, p. 249 e 250]]:\n\n- **Alto risco:** GLASGOW 14, alteração da consciência, fratura palpável (menor de 2 anos) ou sinais de fratura de base (2 anos ou mais). Fazer tomografia.\n- **Risco intermediário:** observar ou fazer tomografia, conforme a evolução e a experiência do médico.\n- **Baixo risco:** alta com orientação, sem exame.\n\nNo grupo de baixo risco, a chance de deixar passar lesão importante é ==quase nula==, com valor preditivo negativo próximo de 100% [[cap. 11, p. 250]].\n\n### E a radiografia de crânio?\n\nMostra fratura, mas não mostra o cérebro. Uma radiografia normal não exclui sangramento, e por isso ela não é pedida de rotina [[Urgências e emergências pediátricas 2023 Soperj, cap. 53, p. 546]].\n\n> **Na prova:** trauma craniano agudo é tomografia; ressonância rápida e fácil é a pegadinha.",
+  "correta": "**D: A ressonância magnética é o método de escolha.** Esta é a frase incorreta. No trauma agudo, o exame decisivo é a tomografia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 11, p. 244]], que detecta rápido as complicações graves [[Urgências e emergências pediátricas 2023 Soperj, cap. 53, p. 543]].\n\n\"Rápida e fácil\" descreve a tomografia. A ressonância não usa radiação, uma vantagem real, mas costuma exigir sedação na criança pequena [[Nelson, 22ª ed., cap. 630, p. 3558]].",
+  "incorretas": {
+   "A": "**Neuroimagem após estratificar o risco.** Frase verdadeira. O exame físico, a escala de GLASGOW e o mecanismo do trauma vêm antes do pedido. É assim que funciona a regra PECARN [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 11, p. 249]].\n\nEstratificar evita os dois erros: irradiar quem não precisa e mandar para casa quem tem sinal de alerta.",
+   "B": "**Imagem sempre nos moderados e graves.** Frase verdadeira, e aqui o \"sempre\" está certo. No trauma moderado e no grave, o risco de lesão intracraniana justifica o exame em todos [[Pronto-Socorro USP, 4ª ed., cap. 16, p. 295]].\n\nA ordem importa: via aérea, respiração e circulação primeiro, tomógrafo depois. E a criança segue para terapia intensiva [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 11, p. 251]].",
+   "C": "**Radiografia mostra fratura, mas prevê mal a lesão intracraniana.** Frase verdadeira. O exame não avalia o conteúdo do crânio e ainda está sujeito a erro de leitura [[Urgências e emergências pediátricas 2023 Soperj, cap. 53, p. 546]].\n\nExiste sangramento sem fratura e fratura sem sangramento. Se a suspeita é de lesão no cérebro, o pedido correto é a tomografia.",
+   "E": "**No trauma leve, imagem só para os de maior risco.** Frase verdadeira. O trauma leve representa cerca de 80% dos casos [[Pronto-Socorro USP, 4ª ed., cap. 16, p. 286]], e a grande maioria evolui bem sem exame.\n\nA proporção de complicações graves fica em torno de 10% [[Urgências e emergências pediátricas 2023 Soperj, cap. 53, p. 543]], compatível com a ideia de poucos exames alterados neste grupo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 11 (Traumatismo cranioencefálico)",
+    "pagina": "244 e 249 a 251 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 16 (Traumatismo cranioencefálico)",
+    "pagina": "286, 291, 292 e 295"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 630 (Neurologic Evaluation)",
+    "pagina": "3558"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 53 (Traumatismo cranioencefálico)",
+    "pagina": "543 e 546"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "7": {
+  "alerta": "O gabarito está certo, mas a opção D também merece ressalva. Ela dá como normal o índice cefálico de 0,85 a 1,0, e o Nelson já classifica valores de 0,82 a 0,9 como braquicefalia posicional leve, e de 0,9 a 1,0 como moderada [[Nelson, 22ª ed., cap. 632, p. 3586]]. Guarde a fórmula do índice e desconfie da faixa citada pela banca.",
+  "conceito": "Toda cabeça torta no consultório levanta a mesma dúvida: é o bebê que dorme sempre do mesmo lado ou é uma sutura que fechou cedo demais? A primeira situação se resolve sem cirurgia. A segunda é cirúrgica.\n\n### Por que a forma muda\n\nA sutura fechada impede o crânio de crescer naquela direção, e ele compensa nas outras. Por isso ==cada sutura desenha uma cabeça diferente==.\n\n| Sutura fechada | Forma do crânio |\n|---|---|\n| Sagital, a mais comum | Longo e estreito (escafocefalia) |\n| Metópica | Testa em triângulo (trigonocefalia) |\n| Coronal de um lado | Fronte achatada e face assimétrica |\n| Coronal dos dois lados | Curto e largo (braquicefalia) |\n| Lambdoide, a mais rara | Achatamento de um lado atrás |\n\nAs formas estão nos dois tratados [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 4, p. 315 e 316]] [[Nelson, 22ª ed., cap. 631, p. 3583]].\n\n### Sutura fechada ou só posição?\n\nNa plagiocefalia posicional as ==suturas estão abertas== e não há indicação de cirurgia [[Tratado SBP, 6ª ed., vol. 2, seção 41, cap. 7, p. 2042]]. No exame, a fusão da sagital ou da metópica deixa uma crista óssea palpável [[Nelson, 22ª ed., cap. 631, p. 3582]].\n\n### Qual exame pedir\n\nO diagnóstico começa pelo exame físico e pelas medidas do crânio. A imagem confirma:\n\n1. **Ultrassonografia das suturas:** primeira etapa recomendada no lactente, sem radiação.\n2. **Tomografia com reconstrução 3D:** indicada se houver fusão total ou parcial. Tem ==precisão de 90 a 100%== e orienta a cirurgia.\n3. **Ressonância:** casos selecionados, sobretudo os sindrômicos.\n4. **Radiografia simples:** rápida e específica, porém de ==baixa sensibilidade== e pouco confiável até os 3 meses [[Tratado SBP, 6ª ed., vol. 2, seção 41, cap. 7, p. 2051]].\n\n### O que está em jogo\n\nA hipertensão intracraniana aparece em 15 a 20% dos casos, e pode haver atraso do desenvolvimento [[p. 2042]]. O tratamento da cranioestenose é cirúrgico, e a tomografia é o ==padrão-ouro antes da operação== [[p. 2052]].\n\n> **Na prova:** radiografia inicia a investigação em muitos casos. O exame que confirma e planeja é a tomografia com reconstrução 3D.",
+  "correta": "**C: RX de crânio é o exame diagnóstico de escolha.** O enunciado pede a frase incorreta, e é esta. A radiografia tem especificidade alta, apontada como 95%, mas deixa passar estenoses discretas, fusão parcial e pontes fibrosas. Até os 3 meses, a baixa mineralização do crânio atrapalha ainda mais [[Tratado SBP, 6ª ed., vol. 2, seção 41, cap. 7, p. 2051]].\n\nO posto de padrão-ouro é da tomografia com reconstrução 3D [[p. 2052]]. A radiografia normal não descarta a doença quando a forma da cabeça é sugestiva.",
+  "incorretas": {
+   "A": "**Cavalgamento nos primeiros dias.** Afirmação aceitável, por isso não é a resposta. No parto vaginal os ossos do crânio podem se sobrepor, o que se resolve sozinho nos primeiros dias e pode falsear o perímetro cefálico [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 806]].\n\nO livro não fixa a data de 30 dias. Ela é um retorno prático: se a deformidade persiste ou piora depois que o cavalgamento deveria ter sumido, a suspeita de sutura fechada cresce.",
+   "B": "**Perímetro cefálico normal, aumentado ou diminuído.** É verdade. Na estenose da sagital, o perímetro costuma estar aumentado, porque o crânio se alonga [[Nelson, 22ª ed., cap. 631, p. 3583]]. Já na forma secundária, a sutura fecha porque o cérebro não cresceu, como na microcefalia [[p. 3582]].\n\nA lição é prática: um perímetro dentro da curva não afasta craniossinostose. Olhe a cabeça de cima, de frente e de perfil.",
+   "D": "**Índice cefálico e seus valores.** A definição está certa: largura dividida pelo comprimento do crânio [[Nelson, 22ª ed., cap. 632, p. 3586]]. O índice cai na cabeça longa e sobe na cabeça curta.\n\nO problema é a faixa de normalidade, que inclui valores tratados pelo Nelson como braquicefalia leve e moderada. Mesmo assim, a banca considerou a frase verdadeira, e o erro da opção C é mais evidente e central.",
+   "E": "**Objetivos da cirurgia.** Está correta. A deformidade é progressiva e resulta direto da fusão precoce [[Nelson, 22ª ed., cap. 631, p. 3582]], e a expansão da calota é obrigatória quando há aumento da pressão intracraniana [[p. 3583]].\n\nEm crianças sem síndrome, o resultado costuma ser bom, com morbidade e mortalidade relativamente baixas. Ainda assim é cirurgia de grande porte, com sangramento importante [[Tratado SBP, 6ª ed., vol. 2, seção 41, cap. 7, p. 2051]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 41 (Radiologia pediátrica), cap. 7 (Cranioestenose)",
+    "pagina": "2042, 2051 e 2052 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 4 (Macrocefalia, microcefalia e alterações no formato craniano)",
+    "pagina": "315 e 316 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 631 (Congenital Anomalies of the Central Nervous System) e cap. 632 (Deformational Plagiocephaly)",
+    "pagina": "3582, 3583 e 3586"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal)",
+    "pagina": "806 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Dois adolescentes têm paralisia cerebral espástica. Um corre no pátio, o outro depende de cadeira de rodas empurrada por alguém. O nome do diagnóstico é o mesmo, e é justamente para mostrar essa diferença que existe o GMFCS.\n\n### O que ele mede\n\nO sistema organiza a paralisia cerebral pelas ==capacidades e limitações motoras== da criança. Antes dele, usavam-se leve, moderada e grave, sem critério definido. A ênfase está no que ela ==faz habitualmente, e não no melhor desempenho==, em casa, na escola e na comunidade [[Nelson, 22ª ed., cap. 638, p. 3690]].\n\n### Os cinco níveis\n\n| Nível | Como se locomove |\n|---|---|\n| I | Anda em todo lugar, sobe escada sem corrimão, corre e pula |\n| II | Anda na maioria dos ambientes, usa corrimão, sofre em longas distâncias |\n| III | Anda com ==apoio de mão==: bengala, muleta ou andador |\n| IV | Em geral depende de rodas, pode usar cadeira motorizada |\n| V | ==Transportado em cadeira de rodas== em todos os ambientes |\n\nA descrição está no tratado brasileiro [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 331]] e, com figuras, no Nelson [[Nelson, 22ª ed., cap. 752, p. 4396]].\n\n### Para que serve no consultório\n\n- **Prever necessidades:** os níveis III, IV e V costumam ter mais comorbidades e pior prognóstico de independência [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 331]].\n- **Vigiar o quadril e a coluna:** quanto maior o nível, ==maior o risco de deslocamento do quadril== e de escoliose [[Nelson, 22ª ed., cap. 638, p. 3695]].\n- **Escolher tratamento:** a rizotomia dorsal busca melhorar a marcha nos níveis I a III. Nos níveis IV e V, o alvo passa a ser dor e facilidade de cuidado [[p. 3694]].\n- **Conversar em equipe:** todos entendem a mesma coisa quando se diz nível III.\n\n### Não confunda as escalas\n\nO GMFCS fala de mobilidade. A escala de ASHWORTH gradua ==espasticidade== [[Nelson, 22ª ed., cap. 714, p. 4198]]. O goniômetro mede amplitude da articulação. Inteligência pede teste próprio.\n\n> **Na prova:** GMFCS combina com cinco níveis, mobilidade habitual e apoio. Desconfie de opções com a palavra exclusivamente.",
+  "correta": "**C: Classificar a função motora grossa habitual em cinco níveis, considerando a mobilidade e a necessidade de recursos de apoio.** A frase reúne os três elementos do sistema: função motora grossa, desempenho habitual e apoio necessário. O Nelson destaca que vale o usual, e não o melhor que a criança consegue em um dia bom [[Nelson, 22ª ed., cap. 638, p. 3690]].\n\nO recurso de apoio separa os níveis. O III anda com dispositivo de mão, e o IV já depende de rodas na maior parte do tempo [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 331]].",
+  "incorretas": {
+   "A": "**Medir só a espasticidade das pernas.** Quem faz esse papel é a escala de ASHWORTH, que vai do tônus normal ao membro rígido [[Nelson, 22ª ed., cap. 714, p. 4198]].\n\nAs duas informações nem sempre andam juntas. Além disso, o GMFCS serve para qualquer forma de paralisia cerebral, inclusive a discinética e a atáxica, nas quais a espasticidade não é o problema principal.",
+   "B": "**Graduar a deficiência intelectual.** O sistema não avalia cognição. A deficiência intelectual acompanha cerca de 50% dos casos de paralisia cerebral [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 332]] e precisa de avaliação própria.\n\nO tratado faz um alerta valioso: ela não é obrigatória, mesmo em pacientes com limitação física grave [[p. 330]]. Supor o contrário leva a subestimar crianças que entendem tudo.",
+   "D": "**Medir só a amplitude do movimento articular.** Amplitude passiva é dado do exame ortopédico, útil para flagrar contraturas. Ela não diz se a criança anda, sobe escadas ou precisa de cadeira.\n\nO GMFCS descreve o resultado final, isto é, a mobilidade em casa, na escola e na rua [[Nelson, 22ª ed., cap. 638, p. 3690]]. Uma contratura pode piorar a marcha, mas não define o nível.",
+   "E": "**Prever a cognição de cada criança.** O prognóstico que ele ajuda a estimar é o motor, como a necessidade futura de apoio para andar [[Nelson, 22ª ed., cap. 638, p. 3690]].\n\nÉ verdade que os níveis mais altos têm mais comorbidades como grupo [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 331]]. Tendência de grupo, porém, não serve para prever a inteligência de um paciente específico."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 7 (Paralisia cerebral)",
+    "pagina": "330 a 332 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 638 (Encephalopathies), cap. 714 (Orthopedic Evaluation of the Child) e cap. 752 (Spasticity)",
+    "pagina": "3690, 3694, 3695, 4198 e 4396"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "TDAH isolado é a exceção. Quando a criança também lê mal e vive preocupada, tratar só a desatenção deixa dois problemas de pé, e a família conclui que o tratamento falhou.\n\n### O tamanho da sobreposição\n\nDe 70 a 80% das pessoas com TDAH têm outro transtorno associado. A chance de ansiedade é ==3 vezes maior== que a dos colegas sem TDAH [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 2, p. 354]]. Transtornos de leitura, matemática e escrita também coexistem com frequência [[Nelson, 22ª ed., cap. 50, p. 313]].\n\n### Um sintoma, três explicações\n\n| A criança não termina a tarefa porque | Pense em | Como confirmar |\n|---|---|---|\n| Perde o foco em casa e na escola | TDAH | Critérios clínicos e escalas de dois ambientes |\n| Não consegue ler o enunciado | Transtorno de aprendizagem | Avaliação da leitura e da escrita |\n| Está tomada por preocupações | Ansiedade | Entrevista e escala com esse domínio |\n\nO Tratado lembra que ==pensamentos intrusivos da ansiedade também tiram a atenção== [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 2, p. 355]]. As três respostas podem ser verdadeiras na mesma criança.\n\n### Montando o plano\n\n1. **TDAH:** entre 6 e 12 anos, o metilfenidato é a escolha, em geral com terapia cognitivo-comportamental e apoio na escola [[cap. 2, p. 355]].\n2. **Ansiedade:** a ==terapia cognitivo-comportamental== ajuda quando ela acompanha o TDAH [[Nelson, 22ª ed., cap. 50, p. 314]].\n3. **Aprendizagem:** intervenção pedagógica e adaptações. Remédio não ensina a ler; ele entra para tratar comorbidades [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1360]].\n4. **Família e escola:** o plano é feito com elas e com a equipe multiprofissional [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 2, p. 355]].\n\n### O que muda no prognóstico\n\nO remédio sozinho pode não bastar quando há outros transtornos, e a falta de resposta é motivo para encaminhar ao especialista [[Nelson, 22ª ed., cap. 50, p. 315]]. Mais da metade das crianças com TDAH terá alguma condição de saúde mental na vida adulta [[cap. 50, p. 315]]. Reavalie se os sintomas piorarem ou se surgirem outros, porque uma comorbidade pode aparecer depois do diagnóstico [[cap. 50, p. 311]].\n\n> **Na prova:** comorbidade no TDAH se procura, se trata e muda o seguimento.",
+  "correta": "**A: Devem ser avaliadas e tratadas de forma individualizada, pois podem aumentar o prejuízo funcional e modificar as necessidades de acompanhamento.** O Tratado diz que o tratamento é individualizado conforme a idade e a presença ou não de comorbidades [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 2, p. 355]].\n\nO Nelson concorda: condições associadas pedem outros componentes de apoio além da medicação [[Nelson, 22ª ed., cap. 50, p. 315]].",
+  "incorretas": {
+   "B": "**São irrelevantes para o prognóstico do TDAH.** Ansiedade e fracasso escolar somam prejuízo ao que a desatenção já causa. O TDAH por si só se associa a baixo rendimento, conflitos e baixa autoestima [[Nelson, 22ª ed., cap. 50, p. 309]].\n\nIgnorar as comorbidades também confunde o médico: a dose do remédio sobe, e a nota não melhora, porque o problema era a leitura.",
+   "C": "**O tratamento do TDAH elimina automaticamente todas essas comorbidades.** O estimulante pode melhorar a atenção na aula, o que facilita o reforço escolar. Ele não corrige a decodificação das palavras nem ensina a lidar com a preocupação.\n\nTranstorno de aprendizagem precisa de intervenção pedagógica e fonoaudiológica, e o resultado é melhor quanto mais cedo ela começa [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1360]].",
+   "D": "**A presença de ansiedade contraindica qualquer tratamento para TDAH.** A palavra \"qualquer\" já denuncia a frase. A terapia cognitivo-comportamental, por exemplo, serve às duas condições [[Nelson, 22ª ed., cap. 50, p. 314]].\n\nO que muda é o cuidado: acompanhar humor, sono e ansiedade depois de iniciar a medicação e ajustar o plano se houver piora.",
+   "E": "**O transtorno de aprendizagem exclui o diagnóstico de TDAH.** Os dois coexistem com frequência [[Nelson, 22ª ed., cap. 50, p. 313]], e o Tratado os lista entre as comorbidades mais prevalentes [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 2, p. 354]].\n\nA frase confunde diagnóstico diferencial com exclusão. Se a desatenção só aparece nas tarefas de leitura, talvez não haja TDAH. Se ela existe em vários ambientes, os dois diagnósticos cabem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4 (Pediatria do desenvolvimento e comportamento), cap. 2 (Transtorno de déficit de atenção e hiperatividade)",
+    "pagina": "354 e 355 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 33 (Saúde mental), cap. 2 (Deficiência intelectual, transtornos de aprendizagem e de linguagem)",
+    "pagina": "1360 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 50 (Attention-Deficit/Hyperactivity Disorder)",
+    "pagina": "309 a 315"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "A criança entende a história que o professor conta e responde bem às perguntas. Quando precisa ler o mesmo texto sozinha, trava em cada palavra. Esse contraste resume a dislexia.\n\n### O problema está no som, não na inteligência nem no olho\n\nLer exige ligar letras a sons. Para isso, a criança precisa perceber que a palavra falada se divide em pedaços menores, os fonemas. Na dislexia, ==essa consciência fonológica é fraca== [[Nelson, 22ª ed., cap. 51, p. 316]]. O déficit é circunscrito: não invade outras áreas da linguagem nem da cognição [[cap. 51, p. 317]].\n\n| Habilidade | Na dislexia |\n|---|---|\n| Decodificar palavras | Lenta, com esforço e erros |\n| Fluência | Baixa, mesmo quando a precisão melhora |\n| Ortografia | Costuma estar alterada |\n| Compreensão do que ouve | Costuma ser boa |\n\nO quadro resume os sinais do capítulo [[cap. 51, p. 316]].\n\n### O que se vê em cada idade\n\nNa pré-escola, a criança tem dificuldade com rimas e com o nome das letras e dos números. Na escola, evita ler em voz alta. No adolescente e no adulto jovem, o sinal mais constante é a ==leitura lenta e trabalhosa==. Por isso, um teste sem tempo pode parecer normal em quem já se adaptou [[cap. 51, p. 316, 317]].\n\n### É comum\n\nEla responde por 80 a 90% dos transtornos de aprendizagem. Nas amostras em que todas as crianças são avaliadas, meninos e meninas são afetados igualmente. A escola encaminha mais meninos porque eles perturbam mais a aula [[cap. 51, p. 316]].\n\n### Como diagnosticar\n\n1. O diagnóstico é clínico, com história, observação e testes de linguagem, leitura e fluência [[cap. 51, p. 317]].\n2. No consultório, peça que a criança leia em voz alta um texto da sua série.\n3. Verifique visão e audição, mas saiba que exame complementar não confirma dislexia [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1360]].\n4. Procure TDAH, companheiro frequente [[cap. 2, p. 1360]].\n\n### O que fazer\n\nIntervenção cedo muda o prognóstico, com fonoaudiologia, psicopedagogia e adaptações na escola. Remédio só entra para tratar comorbidade [[cap. 2, p. 1360]].\n\n> **Na prova:** boa compreensão ao ouvir com leitura lenta e difícil é dislexia até prova em contrário.",
+  "correta": "**B: Dificuldade persistente no reconhecimento de palavras, na decodificação e na fluência da leitura.** São os sinais centrais descritos no Nelson: leitura com esforço, que envolve decodificar, reconhecer palavras e ler textos [[Nelson, 22ª ed., cap. 51, p. 316]].\n\nO Tratado usa os mesmos eixos, precisão, fluência e compreensão [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1359]]. A palavra \"persistente\" também conta, porque separa o transtorno de um atraso passageiro na alfabetização.",
+  "incorretas": {
+   "A": "**Dificuldade primária de compreensão oral, com leitura e escrita preservadas.** É quase o retrato invertido. Na dislexia, a compreensão do que se ouve costuma ser boa, e a leitura é que falha [[Nelson, 22ª ed., cap. 51, p. 316]].\n\nDificuldade primária para compreender a fala faz pensar em transtorno da linguagem receptiva ou perda auditiva. A audição deve ser avaliada em toda criança com transtorno de linguagem [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1361]].",
+   "C": "**Perda progressiva da capacidade de ler após desenvolvimento normal.** A dislexia é do desenvolvimento: a habilidade nunca se instala bem. Perder o que já se sabia é regressão, um sinal de alerta neurológico.\n\nO Tratado reserva o nome afasia para a perda de linguagem adquirida por lesão do sistema nervoso [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1361]]. Esse quadro exige investigação, e não apenas reforço escolar.",
+   "D": "**Dificuldade exclusiva em compreender conceitos matemáticos.** Isso descreve a discalculia, com falhas em cálculo, sequência de números e raciocínio matemático [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1359]].\n\nOs transtornos de aprendizagem podem coexistir na mesma criança. A palavra \"exclusiva\", porém, retira a leitura do problema e afasta a dislexia.",
+   "E": "**Déficit visual que impede a identificação de letras.** Mito frequente. A origem está no processamento dos sons da fala, com funcionamento menos eficiente de áreas posteriores do hemisfério esquerdo [[Nelson, 22ª ed., cap. 51, p. 316]].\n\nTestar a visão é correto para não perder um erro de refração. Se os óculos resolvem a leitura, o problema não era dislexia."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 51 (Dyslexia)",
+    "pagina": "316 e 317"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 33 (Saúde mental), cap. 2 (Deficiência intelectual, transtornos de aprendizagem e de linguagem)",
+    "pagina": "1359 a 1361 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "A professora explica uma tarefa de quatro etapas em uma frase longa e, no meio dela, avisa que o recreio acabou. Para esta criança, são duas barreiras seguidas: ==linguagem demais e mudança sem aviso==. A estratégia precisa mexer nas duas.\n\n### O que o nível 3 quer dizer\n\nO nível indica quanto apoio a pessoa precisa, em comunicação social e em comportamentos restritos [[Nelson, 22ª ed., cap. 58, p. 375]]. No nível 3, o apoio é ==muito substancial==: pouca fala inteligível, extrema dificuldade com mudanças e grande sofrimento para trocar de foco ou de ação [[cap. 58, p. 376]].\n\nA dificuldade com transições faz parte dos critérios diagnósticos [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 3, p. 359]]. Ler esse comportamento como birra leva à resposta errada.\n\n### Por que a imagem ajuda\n\nA fala some assim que é dita. A figura continua ali, e a criança pode voltar a ela. O Nelson afirma que o apoio visual ajuda a ==compreender, saber o que se espera e comunicar o que precisa== [[Nelson, 22ª ed., cap. 58, p. 380]].\n\n| Barreira | Adaptação |\n|---|---|\n| Instrução longa | Uma etapa por vez, frase curta, figura ao lado |\n| Troca de atividade | Quadro de rotina e aviso antes da mudança |\n| Tarefa aberta demais | Atividade com começo, meio e fim visíveis |\n| Pouca fala | Fotos ou símbolos para pedir e responder |\n\nA tabela aplica à sala de aula os princípios do ensino estruturado, como o método TEACCH: estrutura, apoio visual e ajuste do ambiente às necessidades de cada aluno [[cap. 58, p. 380]].\n\n### Um receio comum da família\n\nMuitos pais temem que figuras e pranchas atrasem a fala. ==A comunicação alternativa não inibe a linguagem verbal== [[cap. 58, p. 380]].\n\n### Quem executa\n\nA SBNI recomenda que escola, equipe terapêutica e família trabalhem em parceria, e que o acompanhante da criança receba orientação dessa equipe [[SBNI, Recomendações para o TEA, 2025, p. 24]]. As necessidades variam muito: alguns alunos precisam de auxiliar, outros só de pequenas adaptações [[p. 24]].\n\n> **Na prova:** no autismo, prefira a resposta que torna o dia previsível, visível e feito sob medida.",
+  "correta": "**E: Organizar a rotina com apoio visual, instruções curtas, atividades estruturadas e adaptações individualizadas.** Cada parte responde a uma dificuldade do caso: a instrução curta alivia a compreensão, e a rotina visual prepara a transição.\n\nSão os elementos do ensino estruturado, associado à melhora de habilidades cognitivas e adaptativas [[Nelson, 22ª ed., cap. 58, p. 380]]. Agendas visuais também podem reduzir a ansiedade [[cap. 58, p. 382]].",
+  "incorretas": {
+   "A": "**Apresentar várias instruções verbais simultaneamente para estimular a atenção.** Aumenta justamente a carga que ela não consegue processar. Quem não entende uma frase longa não entende três ao mesmo tempo.\n\nO efeito provável é frustração. O Nelson associa autoagressão a frustração em quem se comunica pouco e à sobrecarga sensorial [[Nelson, 22ª ed., cap. 58, p. 378]].",
+   "B": "**Retirar todos os recursos visuais para favorecer a compreensão auditiva.** Tira a ferramenta que mais ajuda. Crianças com autismo se beneficiam do apoio visual para compreender e para se comunicar [[Nelson, 22ª ed., cap. 58, p. 380]].\n\nA ideia por trás da opção é a de \"forçar\" a via auditiva. Se houver dúvida sobre a audição, o caminho é avaliá-la com exame, e não por privação.",
+   "C": "**Exigir que a criança complete todas as tarefas sem adaptações.** Igualdade de exigência não é inclusão. No nível 3, o suporte necessário é muito substancial [[Nelson, 22ª ed., cap. 58, p. 376]], e retirar a adaptação equivale a retirar o acesso à aula.\n\nA meta continua existindo. O que muda é o caminho: menos etapas, mais tempo e ajuda que diminui conforme ela avança.",
+   "D": "**Utilizar a mesma estratégia de ensino para todas as crianças da turma.** O autismo é um espectro, com grande variabilidade clínica, e a SBNI descreve necessidades escolares bem diferentes entre os alunos [[SBNI, Recomendações para o TEA, 2025, p. 24]].\n\nRecursos visuais podem servir à turma inteira, e isso é bom. Mesmo assim, o aluno com nível 3 precisará de um plano próprio."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 58 (Autism Spectrum Disorder)",
+    "pagina": "375 a 382"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4 (Pediatria do desenvolvimento e comportamento), cap. 3 (Transtorno do espectro do autismo)",
+    "pagina": "359 da edição digital"
+   },
+   {
+    "livro": "Sociedade Brasileira de Neurologia Infantil (SBNI)",
+    "edicao": "Recomendações para o TEA, 2025",
+    "capitulo": "Abordagem escolar",
+    "pagina": "24"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Leia a criança por partes: pele, cérebro e olho. Cada órgão traz um achado que, sozinho, levantaria suspeita. Somados, eles já fecham o diagnóstico pelos critérios clínicos, sem depender do teste genético.\n\n### A conta dos critérios\n\nO diagnóstico definitivo do complexo esclerose tuberosa exige ==dois critérios maiores, ou um maior e dois menores== [[Nelson, 22ª ed., cap. 636, p. 3657]].\n\n| Achado do caso | Peso |\n|---|---|\n| Túberes corticais | Maior |\n| Nódulos subependimários | Maior |\n| Hamartomas múltiplos da retina | Maior |\n| Máculas hipomelanóticas, 3 ou mais, com ao menos 5 mm | Maior |\n| Lesões cutâneas em confete | Menor |\n\nA lista é das tabelas do capítulo [[cap. 636, p. 3658]]. Só a neuroimagem já traria os dois maiores.\n\n### Por que aparecem hamartomas em tantos órgãos\n\nOs genes TSC1 e TSC2 codificam a hamartina e a tuberina. Juntas, elas ==freiam a via mTOR==, que comanda a síntese de proteínas e o tamanho da célula. Sem o freio, surgem tumores benignos em vários órgãos [[cap. 636, p. 3657]]. A herança é autossômica dominante, mas 65% dos casos vêm de variante nova [[cap. 636, p. 3657]].\n\n### A pele muda com a idade\n\nAs manchas claras estão em mais de 90% dos pacientes e ficam mais visíveis com a ==lâmpada de WOOD==. Os angiofibromas da face aparecem entre 4 e 6 anos e podem ser confundidos com acne [[cap. 636, p. 3658]]. Os fibromas das unhas surgem da adolescência em diante.\n\n### O que precisa de vigilância\n\n1. **Cérebro:** ressonância a cada 1 a 3 anos, pelo risco de astrocitoma subependimário de células gigantes, que pode obstruir o forame de MONRO [[cap. 636, p. 3657, 3659]].\n2. **Rim:** ressonância de abdome a cada 1 a 3 anos, à procura de angiomiolipoma [[cap. 636, p. 3659]].\n3. **Comportamento e aprendizado:** triagem em toda consulta. Cerca de 45% têm deficiência intelectual, e 25 a 50% têm autismo [[cap. 636, p. 3658, 3659]].\n\n### E a epilepsia\n\nPode começar no lactente, como espasmos infantis, e a vigabatrina é a primeira escolha nesse caso. Mais tarde vêm crises focais, por vezes difíceis de controlar [[cap. 636, p. 3657]].\n\n> **Na prova:** mancha clara na pele com epilepsia pede WOOD, ressonância e fundo de olho.",
+  "correta": "**D: Esclerose tuberosa.** É a única que reúne máculas hipomelanóticas, confete, túberes, nódulos subependimários e hamartomas de retina [[Nelson, 22ª ed., cap. 636, p. 3658]].\n\nO Tratado descreve a combinação de déficit intelectual, epilepsia e nódulos faciais como a tríade da doença [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 8, p. 398]]. Aqui os nódulos da face não são citados, e o diagnóstico se sustenta mesmo assim.",
+  "incorretas": {
+   "A": "**Neurofibromatose tipo 1.** Também é neurocutânea e dominante, mas as manchas são escuras, café com leite, e não claras. No olho, o achado são os nódulos de LISCH, hamartomas da íris [[Nelson, 22ª ed., cap. 636, p. 3654, 3655]].\n\nNa ressonância, ela mostra glioma óptico e focos de hipersinal que tendem a sumir com a idade [[cap. 636, p. 3654]]. Túberes não fazem parte do quadro.",
+   "B": "**Síndrome de STURGE-WEBER.** Epilepsia e deficiência intelectual combinam, e o exame diferencia. A pele traz mancha vinho do Porto na fronte e na pálpebra superior, e o olho pode ter glaucoma [[Nelson, 22ª ed., cap. 636, p. 3659]].\n\nA imagem mostra realce da leptomeninge, atrofia e calcificação do mesmo lado [[cap. 636, p. 3660]], sem nódulos junto aos ventrículos.",
+   "C": "**Doença de VON HIPPEL-LINDAU.** Atinge retina e sistema nervoso, o que pode confundir. As lesões, porém, são hemangioblastomas, sobretudo no cerebelo [[Nelson, 22ª ed., cap. 636, p. 3661]].\n\nEla não explica manchas claras nem malformação do córtex. O quadro típico é de sintomas de fossa posterior ou perda visual no adulto jovem, com feocromocitoma ou tumor renal.",
+   "E": "**Hipomelanose de Ito.** É o melhor distrator, porque une pele clara, deficiência intelectual e crises. A diferença está no desenho: faixas e redemoinhos que seguem as linhas de BLASCHKO [[Nelson, 22ª ed., cap. 694, p. 4073]].\n\nO padrão em confete, os túberes e os nódulos subependimários não aparecem na descrição dela. São achados do complexo esclerose tuberosa."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 636 (Neurocutaneous Syndromes) e cap. 694 (Hypopigmented Lesions)",
+    "pagina": "3654 a 3661 e 4073"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4 (Pediatria do desenvolvimento e comportamento), cap. 8 (Deficiência intelectual, transtorno da comunicação e linguagem)",
+    "pagina": "398 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "Atraso é não chegar ao marco. Regressão é chegar e depois perder. Esta menina ou menino já falava frases e corria, e agora está perdendo fala, contato e movimento ao mesmo tempo. ==Perder o que já tinha nunca é variação normal== e muda a pressa da consulta.\n\n### Atraso ou regressão?\n\n| | Atraso | Regressão |\n|---|---|---|\n| O que se vê | Ganha marcos, mais devagar | ==Perda real de habilidades== |\n| O que sugere | Atraso global, deficiência intelectual | Doença progressiva, epilepsia, autismo |\n| Investigação | Conforme a clínica | Mais ampla e sem demora |\n\nO Nelson insiste nessa separação, porque a regressão pode ser o primeiro sinal de erro inato do metabolismo ou de doença neurodegenerativa. Alguns desses quadros são tratáveis, e a família pode precisar de aconselhamento genético [[Nelson, 22ª ed., cap. 56, p. 346]].\n\n### E se for autismo?\n\nPode ser. De 20 a 25% das famílias de crianças com autismo relatam regressão de linguagem e socialização, em geral entre 12 e 36 meses [[Nelson, 22ª ed., cap. 53, p. 329]]. A idade combina, mas ==a perda motora não faz parte desse retrato== e pede busca de outra causa.\n\n### O que investigar\n\n1. **História e exame físico:** consanguinidade, crises, perímetro cefálico, fígado e baço, pele, força e reflexos.\n2. **Audição:** toda criança com transtorno de linguagem deve fazer ==avaliação auditiva== [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1361]].\n3. **Ressonância do crânio:** indicada na regressão significativa. A perda de poucas palavras no segundo ano, isolada, não basta para pedir.\n4. **Eletroencefalograma:** indicado se há crises, episódios suspeitos ou regressão.\n5. **Triagem metabólica:** indicada na regressão, sobretudo com fraqueza, letargia ou hipotonia [[Nelson, 22ª ed., cap. 58, p. 380]].\n\nA avaliação genética entra conforme os achados. Em meninas, lembre da síndrome de RETT: regressão após período normal, ==movimentos repetitivos das mãos== e microcefalia adquirida [[Nelson, 22ª ed., cap. 637, p. 3683]].\n\n> **Na prova:** a palavra-chave é perdeu. Diante dela, elimine toda opção que manda esperar, só estimular ou dispensar exames.",
+  "correta": "**C: É necessário a investigação com anamnese , exame físico e exames complementares, incluindo audiometria e neuroimagem.** A criança perdeu linguagem, contato social e habilidades motoras, três áreas de uma vez. A regressão exige investigação adicional e, muitas vezes, mais extensa que a do atraso simples [[Nelson, 22ª ed., cap. 56, p. 346]].\n\nA audiometria afasta surdez, principal diagnóstico diferencial da perda de fala [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 2, p. 1361]]. A ressonância é indicada quando a regressão é significativa [[Nelson, 22ª ed., cap. 58, p. 380]].",
+  "incorretas": {
+   "A": "**Reavaliar em 6 meses.** É a conduta mais arriscada da lista. Variação normal existe na velocidade de aquisição, e não na perda do que já estava consolidado.\n\nEntre as causas possíveis há doenças tratáveis ou modificáveis, cuja identificação rápida é essencial [[Nelson, 22ª ed., cap. 56, p. 346]]. Seis meses de espera podem custar habilidades que não voltam, além de atrasar o aconselhamento da família.",
+   "B": "**Transtorno específico de linguagem.** Esse diagnóstico supõe linguagem alterada sem disfunção cognitiva, sensorial ou motora importante [[Nelson, 22ª ed., cap. 53, p. 328]]. Aqui há perda motora e social, o que já o descarta.\n\nO fonoaudiólogo vai ajudar, mas como parte do plano. Encaminhar com um rótulo benigno passa à família a ideia de que não há mais nada a procurar.",
+   "D": "**Eletroencefalograma dispensado por não haver crises.** A regressão, por si só, é indicação do exame [[Nelson, 22ª ed., cap. 58, p. 380]]. A síndrome de LANDAU-KLEFFNER é o exemplo clássico: a linguagem se perde e as descargas aparecem no traçado, em geral entre 3 e 7 anos [[cap. 53, p. 329]].\n\nO tratado brasileiro pede o mesmo diagnóstico diferencial quando há regressão da linguagem [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 3, p. 1364]].",
+   "E": "**Estimular sem investigar.** A primeira metade é boa: a intervenção pode começar já, sem esperar o diagnóstico. O erro está em dispensar os exames.\n\nRegressão pode significar encefalopatia progressiva [[Nelson, 22ª ed., cap. 56, p. 346]], e a estimulação não trata a causa. O correto é fazer as duas coisas em paralelo, com reavaliações curtas para ver se a perda continua."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 53 (Language Development and Communication Disorders), cap. 56 (Developmental Delay and Intellectual Disability), cap. 58 (Autism Spectrum Disorder) e cap. 637 (Movement Disorders)",
+    "pagina": "328, 329, 346, 380 e 3683"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 33 (Saúde mental), cap. 2 (Deficiência intelectual, transtornos de aprendizagem e de linguagem) e cap. 3 (Transtorno do espectro autista e psicoses)",
+    "pagina": "1361 e 1364 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "14": {
+  "alerta": "Os livros usados não trazem a idade de surgimento de 35 semanas para o apoio plantar. Eles confirmam só o prazo final, e para a marcha reflexa, que some entre 2 e 3 meses [[Harriet Lane, 24ª ed., cap. 9, p. 345]]. A opção C é discutível: no Nelson, o tônico-cervical está completo com 1 mês e dura até 6 a 7 meses, o que fica perto do que ela afirma [[Nelson, 22ª ed., cap. 630, p. 3556]]. Nas opções A, D e E o erro é claro.",
+  "conceito": "Reflexo primitivo tem hora para chegar e hora para ir embora. O examinador usa os dois relógios: ==a ausência no início e a persistência tardia== são sinais de alerta para o sistema nervoso [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 344]].\n\n### O calendário dos livros\n\n| Reflexo | Surge | Completo | Desaparece |\n|---|---|---|---|\n| Preensão palmar | 28 semanas | 32 semanas | 2 a 3 meses |\n| Procura | 32 semanas | 36 semanas | 4 a 6 meses |\n| Moro | 28 a 32 semanas | 37 semanas | 5 a 6 meses |\n| Tônico-cervical | 35 semanas | 1 mês de vida | 6 a 7 meses |\n| Paraquedas | 7 a 8 meses | 10 a 11 meses | Fica para sempre |\n\nEsta é a tabela do Nelson [[Nelson, 22ª ed., cap. 630, p. 3556]].\n\nOs livros variam um pouco. O Harriet Lane dá 3 a 6 meses para o Moro, 4 a 9 meses para o tônico-cervical e 2 a 3 meses para a ==marcha reflexa== [[Harriet Lane, 24ª ed., cap. 9, p. 345]]. Grave a ordem: a marcha some cedo, o Moro no meio, o tônico-cervical por último.\n\n### Como provocar e o que esperar\n\n- **Moro:** deixe a cabeça cair para trás, amparada pela sua mão. Os braços abrem e estendem, depois fletem, e o bebê chora. Resposta de um lado só sugere fratura de clavícula, lesão do plexo braquial ou hemiparesia. No recém-nascido a termo, a ==falta do Moro é sinal grave== [[Nelson, 22ª ed., cap. 630, p. 3556]].\n- **Tônico-cervical assimétrico:** gire a cabeça para um lado. Os membros ==do lado do queixo estendem== e os do lado da nuca fletem [[Harriet Lane, 24ª ed., cap. 9, p. 345]]. É a posição do esgrimista, também chamada de reação de MAGNUS-KLEIJN [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 344]].\n- **Marcha reflexa:** segure o bebê em pé e encoste os pés na mesa. Ele troca passos, embora ainda não sustente o próprio corpo.\n\n### O limite para se preocupar\n\nNo desenvolvimento normal, Moro e tônico-cervical ==não persistem no 2º semestre== [[Tratado SBP, 4ª ed., vol. 1, seção 2, cap. 3, p. 60]].\n\n> **Na prova:** esgrimista estica o braço para onde olha. Se a opção inverter os lados, está errada.",
+  "correta": "**B: O reflexo de apoio plantar surge por volta das 35 semanas de idade pós-concepcional e desaparece fisiologicamente entre 2 e 3 meses de vida.** É a frase que a banca considera exata. O bebê apoia os pés, estende as pernas e pode dar passos. O prazo de 2 a 3 meses é o mesmo que o Harriet Lane dá à marcha reflexa [[Harriet Lane, 24ª ed., cap. 9, p. 345]].\n\nSome cedo por um bom motivo: depois dos 2 meses, os reflexos cedem lugar ao movimento intencional [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 344]].",
+  "incorretas": {
+   "A": "**Moro que some antes do terceiro mês.** O começo da frase está certo: surge entre 28 e 32 semanas e está completo com 37. O erro está no fim, pois ele dura até 5 a 6 meses [[Nelson, 22ª ed., cap. 630, p. 3556]].\n\nO Harriet Lane aceita desaparecimento a partir dos 3 meses, mas não antes [[Harriet Lane, 24ª ed., cap. 9, p. 345]]. Um bebê de 2 meses sem Moro precisa ser reexaminado, e não liberado.",
+   "C": "**Tônico assimétrico entre o primeiro e o sexto mês.** É a opção que mais confunde, porque o fim está próximo do correto. O início é que não bate: o reflexo aparece com 35 semanas de gestação, e só fica completo com 1 mês [[Nelson, 22ª ed., cap. 630, p. 3556]].\n\nEle já pode ser visto no recém-nascido e dá ao bebê a postura assimétrica típica dessa fase [[Tratado SBP, 4ª ed., vol. 1, seção 2, cap. 3, p. 60]].",
+   "D": "**Sucção ausente sem preocupação.** Erro perigoso. A sucção está presente em todo recém-nascido a termo, e a ausência inicial de um reflexo desses sugere alteração que merece investigação [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 344]].\n\nA justificativa também não se sustenta. O recém-nascido não mastiga: ele depende de sugar e engolir para se alimentar. Sucção fraca ou que desaparece pede avaliação no mesmo dia.",
+   "E": "**MAGNUS-KLEIJN com os lados trocados.** A descrição está invertida. Com a cabeça virada para a esquerda, o queixo aponta para a esquerda, e são os membros esquerdos que estendem. Os direitos, do lado da nuca, fletem [[Harriet Lane, 24ª ed., cap. 9, p. 345]].\n\nPense no esgrimista: ele olha para o adversário e estica o braço da espada na mesma direção. O outro braço fica dobrado atrás."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 630 (Neurologic Evaluation)",
+    "pagina": "3556"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 9 (Developmental and Behavioral Disorders)",
+    "pagina": "345"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4 (Pediatria do desenvolvimento e comportamento), cap. 1 (Etapas do desenvolvimento neuropsicomotor)",
+    "pagina": "344 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 2 (Fundamentos da atenção à saúde da criança e do adolescente), cap. 3 (Desenvolvimento normal)",
+    "pagina": "60"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "15": {
+  "alerta": "O gabarito é a melhor opção, mas o corte de 18 meses não aparece nos livros que usamos. Eles colocam o maior risco de recorrência antes de 1 ano. Já a crise na primeira hora da febre aparece como fator de risco para epilepsia. Guarde essa diferença, porque outra prova pode cobrar o corte de 12 meses.",
+  "conceito": "Criança de 3 anos, desenvolvimento normal, e mais uma crise curta durante a febre. A família costuma pedir um remédio para acabar com isso. A resposta depende de separar duas perguntas: a crise vai voltar? E a criança terá epilepsia?\n\n### O que define a crise simples\n\nEla é generalizada, dura menos de 15 minutos e não se repete em 24 horas. Ocorre dos 3 meses aos 5 anos, com febre e sem infecção intracraniana [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290]]. O tipo simples ==não deixa sequela neurológica== [[cap. 1, p. 291]].\n\n### Dois riscos, duas listas\n\n| Pergunta | Fatores que aumentam o risco |\n|---|---|\n| Vai repetir com febre? | Idade menor que 1 ano, febre há menos de 24 horas, febre entre 38 e 39 °C |\n| Terá epilepsia? | Alteração do neurodesenvolvimento, crise focal, crise com menos de 1 hora de febre |\n\nAs duas listas vêm do mesmo capítulo [[Nelson, 22ª ed., cap. 633, p. 3596]]. História familiar de crise febril e crise complexa entram como fatores menores de recorrência [[cap. 633, p. 3596]].\n\n### Os números para a conversa\n\nA recorrência gira em torno de 30%. Depois de dois episódios ou mais, ou se a primeira crise veio antes de 1 ano, sobe para 50% [[cap. 633, p. 3595]]. Já a epilepsia após crise febril simples fica ==perto de 1%== e chega a 4% quando os episódios se repetem [[cap. 633, p. 3596]].\n\n### Por que não medicar todo dia\n\nO remédio contínuo não reduz o risco de epilepsia, e seus efeitos adversos pesam mais que o ganho. Por isso ==nem o uso contínuo nem o intermitente== é recomendado de rotina [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]]. O antitérmico dá conforto, mas também não previne a próxima crise [[Nelson, 22ª ed., cap. 633, p. 3597]].\n\n### O que a família leva para casa\n\nOrientação sobre o que fazer durante a crise: deitar de lado, marcar o tempo e procurar ajuda se ela se prolongar. Passados ==5 minutos==, a crise deve ser tratada [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]].\n\n> **Na prova:** crise febril simples, mesmo repetida, pede orientação; anticrise contínuo fica fora.",
+  "correta": "**C: Crianças com primeira crise convulsiva febril abaixo de 18 meses ou crise febril na primeira hora da febre têm risco aumentado para o recorrência.** A ideia central está certa: quanto mais nova a criança e quanto mais curta a febre antes da crise, maior a chance de repetir. O Nelson usa os cortes de 1 ano e de 24 horas de febre [[Nelson, 22ª ed., cap. 633, p. 3596]].\n\nÉ a única opção que fala de risco sem propor remédio desnecessário nem confundir crise simples com complexa.",
+  "incorretas": {
+   "A": "**Valproato em todas com duas ou mais crises.** Repetir a crise não muda a conduta quando ela é simples. O tratamento de manutenção só é cogitado em situações selecionadas, com episódios múltiplos ou prolongados [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]].\n\nO valproato ainda traz risco de lesão hepática, maior antes dos 2 anos [[Nelson, 22ª ed., cap. 633, p. 3608]], justamente a idade em que essas crises são mais comuns.",
+   "B": "**Profilaxia anticonvulsivante de rotina.** A palavra que derruba a frase é \"rotina\". Na crise simples, nem a terapia contínua nem a intermitente é recomendada [[Nelson, 22ª ed., cap. 633, p. 3597]].\n\nO raciocínio é de custo e benefício: um evento assustador, porém benigno, contra sonolência, irritabilidade e outros efeitos diários. Orientar a família resolve mais do que prescrever.",
+   "D": "**Tratar toda criança até os 6 anos.** Parece lógico cobrir a idade de risco, já que as crises febris desaparecem com o crescimento. Só que o remédio não diminui a chance de epilepsia futura [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]].\n\nSeriam anos de medicação para evitar crises curtas e benignas. No conjunto das crianças, só cerca de 30% repetem o episódio [[Nelson, 22ª ed., cap. 633, p. 3595]].",
+   "E": "**Paresia de TODD frequente após crises simples.** A fraqueza passageira de um lado do corpo sugere crise focal. Quando aparece, a crise passa a ser classificada como complexa [[Pronto-Socorro USP, 4ª ed., cap. 9, p. 203]].\n\nNa crise simples, a criança recupera a consciência e se movimenta igual dos dois lados. Encontrar assimetria obriga a rever o diagnóstico e a procurar outra causa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 1 (Crise febril)",
+    "pagina": "290 a 292 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3595 a 3597 e 3608"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 9 (Crise epiléptica)",
+    "pagina": "203"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "16": {
+  "alerta": "A história familiar do enunciado não combina bem com a herança. O X do paciente do sexo masculino vem da mãe, e a expansão que causa a doença ocorre na passagem materna [[Nelson, 22ª ed., cap. 59, p. 383, 384]]. O parente mais sugestivo seria do lado materno, como tio materno ou primo filho de tia materna. O tio paterno não deve ser lido como pista clássica. O quadro clínico, porém, sustenta o exame pedido.",
+  "conceito": "Atraso de linguagem, olhar que foge, orelhas grandes e articulações frouxas. Cada item é inespecífico, mas juntos eles apontam para a causa herdada mais comum de deficiência intelectual.\n\n### O que acontece no gene\n\nNa síndrome do X frágil, uma sequência CGG do gene FMR1 se repete demais. ==Acima de 200 repetições, o gene silencia== e falta a proteína FMRP, importante para as sinapses em quase todo o encéfalo [[Nelson, 22ª ed., cap. 59, p. 383]].\n\n| Repetições CGG | Nome | O que esperar |\n|---|---|---|\n| Cerca de 5 a 44 | Normal | Transmissão estável |\n| 45 a 54 | Zona cinzenta | Pequena instabilidade possível |\n| 55 a 200 | Pré-mutação | Em geral inteligência normal |\n| Mais de 200 | Mutação completa | Síndrome do X frágil |\n\nOs intervalos são da tabela do capítulo [[cap. 59, p. 384]].\n\n### A fase da vida muda o exame\n\n- **Lactente:** hipotonia, refluxo e sucção fraca.\n- **Pré-escolar e escolar:** atraso, ansiedade, hiperatividade, articulações hiperextensíveis, ==orelhas grandes e face alongada==.\n- **Adolescente:** testículos aumentados [[cap. 59, p. 385]].\n\nNão espere a macro-orquidia aos 6 anos. Os traços físicos ficam mais evidentes na puberdade [[cap. 59, p. 383]].\n\n### Como a família ajuda\n\nA mulher com pré-mutação pode ter um filho com a mutação completa, e ==o risco cresce com o número de repetições dela== [[cap. 59, p. 384]]. Quando é o homem quem transmite a pré-mutação às filhas, ela costuma continuar como pré-mutação [[cap. 59, p. 383]].\n\nPergunte por menopausa precoce, dificuldade para engravidar e tremor com ataxia em homens acima dos 50 anos. São sinais de pré-mutação nos parentes [[cap. 59, p. 384]].\n\n### O exame\n\nFaz-se PCR e SOUTHERN BLOT no sangue. O laudo ideal informa também a metilação. O teste é recomendado em qualquer criança com atraso global, deficiência intelectual ou autismo [[cap. 59, p. 384]]. O Tratado o considera obrigatório na deficiência intelectual isolada [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1823]]. Resultado positivo pede aconselhamento genético da família.\n\n> **Na prova:** face alongada, orelhas grandes e frouxidão articular em criança com atraso: conte as repetições CGG.",
+  "correta": "**E: Pesquisa direcionada da expansão de repetições CGG no gene FMR1.** É o exame que mede exatamente o defeito da síndrome do X frágil. O Tratado explica que ele quantifica as repetições por PCR e que substituiu a antiga pesquisa do sítio frágil [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1824]].\n\nHipotonia, hipermobilidade e orelhas grandes estão na descrição do fenótipo [[seção 4, cap. 8, p. 396]].",
+  "incorretas": {
+   "A": "**Microarranjo cromossômico isolado.** É exame de primeira linha na deficiência intelectual sem causa evidente, e por isso atrai. Ele detecta perdas e ganhos de material genético, mas não enxerga expansões de trinucleotídeos [[Nelson, 22ª ed., cap. 56, p. 348]].\n\nA palavra \"isolado\" é o erro. Um resultado normal deixaria o X frágil sem ser investigado. Na prática, os dois exames se completam.",
+   "B": "**Sequenciamento de exoma isolado, independente da metodologia utilizada.** A tabela do Nelson inclui as expansões, como a do FMR1, entre o que o exoma pode não detectar [[Nelson, 22ª ed., cap. 56, p. 348]].\n\nO exoma cresce em utilidade quando não há síndrome suspeita e os primeiros exames são normais. Dizer que a metodologia não importa ignora justamente essa limitação.",
+   "C": "**Cariótipo convencional como exame confirmatório de primeira escolha.** Já se procurou o sítio frágil no cariótipo. O Tratado afirma que esse método não é mais usado para confirmar a síndrome [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1824]].\n\nO cariótipo continua útil diante de suspeita de trissomia ou de rearranjo cromossômico, como na síndrome de DOWN.",
+   "D": "**Eletroencefalograma com privação de sono.** Crises ocorrem em 18% dos meninos com mutação completa [[Nelson, 22ª ed., cap. 59, p. 385]], de modo que o exame pode entrar no seguimento.\n\nEle avalia atividade elétrica e não revela a causa da deficiência intelectual. Seria indicado com relato de crises ou regressão da linguagem, dados que o caso não traz."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 56 (Developmental Delay and Intellectual Disability) e cap. 59 (Fragile X Syndromes)",
+    "pagina": "348 e 383 a 385"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4 (Pediatria do desenvolvimento e comportamento), cap. 8 (Deficiência intelectual) e seção 19 (Genética clínica), cap. 3 (Deficiência intelectual)",
+    "pagina": "396, 1823 e 1824 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "17": {
+  "alerta": "Há mais de um ponto discutível. O gabarito aponta a frase dos dois terços, e os livros usados não trazem esse número. Mas a primeira opção também merece ressalva: ela chama o hipotireoidismo congênito de causa genética, enquanto o Nelson lista o hipotireoidismo entre as causas pós-natais [[Nelson, 22ª ed., cap. 56, p. 349]] e o Tratado o coloca no grupo de causas tratáveis, junto dos erros do metabolismo [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 8, p. 396, 397]]. Se você marcou a primeira opção, seu raciocínio tinha base.",
+  "conceito": "Muita gente procura a deficiência intelectual no rosto da criança. Na maioria das vezes ela não está lá. O que aparece é o atraso da linguagem, a dificuldade na escola ou a dependência maior que a dos colegas.\n\n### O diagnóstico tem duas pernas\n\nÉ preciso haver prejuízo ==da inteligência e do comportamento adaptativo==, com início antes da vida adulta. O teste de QI mede a primeira perna, em geral com corte dois desvios-padrão abaixo da média [[Nelson, 22ª ed., cap. 56, p. 346]].\n\nA segunda perna tem três domínios: conceitual, social e prático. É ela que ==define a gravidade==, pelo apoio de que a pessoa precisa [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1817, 1823]].\n\n### De onde vem\n\n| Perfil | Causas e fatores mais ligados |\n|---|---|\n| Quadro leve | Pobreza, pouca escolaridade materna, desnutrição, prematuridade, restrição de crescimento |\n| Quadro grave | Causa biológica em cerca de três quartos, quase sempre pré-natal |\n\nOs dois perfis se misturam, e o capítulo avisa que há sobreposição [[Nelson, 22ª ed., cap. 56, p. 347, 349]]. Os quadros leves são 85% dos casos [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1818]].\n\n### O peso das dismorfias\n\nElas ajudam quando formam um conjunto que lembra uma síndrome. Fora disso, são achados inespecíficos [[Nelson, 22ª ed., cap. 56, p. 350]]. O Nelson escreve que ==a maioria das pessoas com deficiência intelectual não terá diagnóstico evidente== pela história perinatal ou pelas dismorfias [[cap. 56, p. 347]]. O caso clássico é a criança com quadro leve, sem dismorfias e com exames normais [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1820]].\n\n### Quando pedir ressonância\n\n- Microcefalia, macrocefalia ou mudança na curva do perímetro cefálico.\n- Crânio assimétrico.\n- Achado neurológico novo ou focal.\n- Crises epilépticas.\n\nCom indicação, o exame mostra alteração em 30 a 40% das vezes; sem ela, em 10 a 14% [[Nelson, 22ª ed., cap. 56, p. 353, 354]]. O ganho precisa compensar o risco da sedação.\n\n> **Na prova:** a gravidade vem da função, e rosto comum não afasta deficiência intelectual.",
+  "correta": "**D: Os dismorfismos faciais estão presentes em dois terços dos pacientes com deficiência intelectual.** É a frase falsa pelo gabarito. Os livros usados não trazem essa proporção. O que eles sustentam vai no sentido oposto: a maioria não tem um diagnóstico sugerido pela aparência [[Nelson, 22ª ed., cap. 56, p. 347]].\n\nOs casos leves predominam, e muitos não têm nenhuma dismorfia [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1818, 1820]].",
+  "incorretas": {
+   "A": "**Hipotireoidismo congênito, síndrome de DOWN e síndrome de RETT como causas genéticas.** Foi aceita como correta. DOWN é a principal causa genética [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1820]], e RETT também aparece entre as síndromes genéticas [[Nelson, 22ª ed., cap. 56, p. 349]].\n\nO ponto fraco é o hipotireoidismo congênito, que os livros não listam entre as causas genéticas. O que importa na prática é que ele tem tratamento: feito cedo, evita a deficiência.",
+   "B": "**Gravidade definida pelo comprometimento adaptativo e pelo suporte.** Verdadeira. O Tratado diz que os níveis se baseiam no funcionamento adaptativo, e não no escore de QI [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1823]].\n\nA confusão vem da classificação antiga, que usava faixas de QI. O teste continua necessário para documentar o prejuízo intelectual, mas não define o grau.",
+   "C": "**Convulsões, sintomas progressivos, perímetro cefálico anormal e déficit focal pedem neuroimagem.** Verdadeira. A lista coincide com as situações em que a ressonância ajuda a conduzir o caso [[Nelson, 22ª ed., cap. 56, p. 353]].\n\nSintoma progressivo merece atenção extra: a deficiência intelectual não piora com o tempo, e a perda de marcos sugere outra doença [[cap. 56, p. 346]].",
+   "E": "**Baixa escolaridade materna, pobreza e prematuridade como fatores de risco.** Verdadeira. O Nelson associa os três sobretudo aos quadros leves [[Nelson, 22ª ed., cap. 56, p. 347]].\n\nO Tratado também cita escolaridade materna mais baixa, origem social e baixo peso ao nascer [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 3, p. 1818]]. São fatores que o pediatra reconhece já na primeira consulta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 56 (Developmental Delay and Intellectual Disability)",
+    "pagina": "346 a 354"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4 (Pediatria do desenvolvimento e comportamento), cap. 8 (Deficiência intelectual) e seção 19 (Genética clínica), cap. 3 (Deficiência intelectual)",
+    "pagina": "396, 397 e 1817 a 1823 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Onde está o cálcio? Em neurologia neonatal, a posição das calcificações separa três infecções congênitas que, no berçário, se parecem muito. A quarta doença desta lista não calcifica: ela convulsiona cedo.\n\n### O mapa das calcificações\n\n| Doença | Calcificação | O que acompanha |\n|---|---|---|\n| Citomegalovírus | ==Periventricular== | Petéquias, fígado e baço grandes, surdez, polimicrogiria |\n| Toxoplasmose | ==Difusa, espalhada== | Hidrocefalia e coriorretinite |\n| Zika | ==Subcortical== | Microcefalia intensa, giros malformados, contraturas |\n\nO Tratado descreve a toxoplasmose como um \"céu estrelado\" e o citomegalovírus com cálcio em volta dos ventrículos [[Tratado SBP, 6ª ed., vol. 2, seção 41, cap. 6, p. 2020]].\n\n### Citomegalovírus: a criança inteira adoece\n\nEntre os sintomáticos, aparecem petéquias, icterícia, microcefalia, restrição de crescimento e hepatoesplenomegalia. A tomografia mostra o cálcio periventricular, às vezes com polimicrogiria ao lado [[Nelson, 22ª ed., cap. 302, p. 2013]]. A perda auditiva pode surgir ou piorar depois da alta, e por isso a audição é seguida mesmo quando a triagem foi normal.\n\n### Zika: o cérebro que não se formou\n\nO vírus interrompe o ciclo celular e mata ==células neuronais progenitoras== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1925]]. Faltam neurônios, o córtex fica fino, os giros não se desenham e o crânio colapsa parcialmente. Lisencefalia, paquigiria e ventriculomegalia fazem parte da definição de caso [[Nelson, 22ª ed., cap. 314, p. 2065]].\n\n### Toxoplasmose: o líquor que não circula\n\nA inflamação leva à hidrocefalia, e as calcificações aparecem por todo o cérebro, com alguma preferência por núcleos da base, plexo coroide e subepêndima [[cap. 336, p. 2192]]. Cuidado, portanto: núcleo da base calcificado, sozinho, não fecha Zika. O tratamento no primeiro ano pode reduzir as calcificações.\n\n### Encefalopatia hipóxico-isquêmica: o relógio decide\n\nÉ a principal causa de crise convulsiva no recém-nascido a termo, com 40 a 60% dos casos [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 6, p. 861]]. As crises costumam começar nas ==primeiras 24 horas== [[Cloherty, 9ª ed., cap. 56, p. 876]]. Se a primeira crise vem depois de 48 horas, em bebê que estava bem, procure infecção e distúrbio metabólico.\n\n> **Na prova:** periventricular é CMV, espalhada com ventrículo grande é toxoplasmose, subcortical com microcefalia intensa é Zika.",
+  "correta": "**A: 4A, 3B, 2C, 1D.** Cada par tem uma palavra que decide. Crise nas primeiras 24 horas em recém-nascido a termo é encefalopatia hipóxico-isquêmica [[Cloherty, 9ª ed., cap. 56, p. 876]].\n\nCálcio aleatório com ventrículo dilatado é toxoplasmose. Lisencefalia com lesão de progenitoras neurais é Zika. Petéquias, surdez e cálcio periventricular é citomegalovírus [[Nelson, 22ª ed., cap. 149, p. 1155]].",
+  "incorretas": {
+   "B": "**2A, 4B, 1C, 3D.** Erra os quatro pares. Zika causa epilepsia, mas não é a causa mais comum de crise no recém-nascido a termo. A encefalopatia hipóxico-isquêmica é uma lesão por falta de oxigênio e fluxo, e não uma infecção que deixa calcificações espalhadas.\n\nO tropismo por progenitoras neurais, com microcefalia intensa, é do Zika [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1925]].",
+   "C": "**4A, 3B, 1C, 2D.** É a armadilha principal: acerta os dois primeiros pares e troca citomegalovírus com Zika. Os dois causam microcefalia e malformação cortical.\n\nO desempate está no resto do corpo e no cálcio. Petéquias, hepatoesplenomegalia e calcificação periventricular são do citomegalovírus [[Nelson, 22ª ed., cap. 302, p. 2013]]. Lesão subcortical com crânio colapsado é do Zika [[cap. 314, p. 2065]].",
+   "D": "**2A, 3B, 1C, 4D.** Só a toxoplasmose está no lugar certo. Petéquias, aumento de fígado e baço, surdez e coriorretinite formam um quadro de infecção congênita, e não de asfixia.\n\nNa encefalopatia hipóxico-isquêmica, espera-se alteração de consciência, tônus e reflexos nos primeiros dias, com piora até o terceiro [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 6, p. 861]].",
+   "E": "**4A, 2B, 3C, 1D.** Troca toxoplasmose e Zika. A pista contra é a expressão \"distribuídas aleatoriamente\", que descreve o padrão multifocal da toxoplasmose [[Tratado SBP, 6ª ed., vol. 2, seção 41, cap. 6, p. 2020]].\n\nJá lisencefalia, paquigiria e perda acentuada de volume combinam com Zika. A toxoplasmose pode cursar com cabeça pequena, mas o achado de valor diagnóstico dela é a hidrocefalia [[Nelson, 22ª ed., cap. 149, p. 1155]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 6 (Asfixia perinatal e encefalopatia hipóxico-isquêmica) e seção 20 (Infectologia), cap. 10 (Febre Zika)",
+    "pagina": "861 e 1925 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 41 (Radiologia Pediátrica), cap. 6 (Neurorradiologia)",
+    "pagina": "2020 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 149 (Congenital and Perinatal Infections), cap. 302 (Cytomegalovirus), cap. 314 (Arboviral Infections) e cap. 336 (Toxoplasmosis)",
+    "pagina": "1155, 2013, 2065 e 2192"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 56 (Neonatal Seizures)",
+    "pagina": "876 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "19": {
+  "alerta": "O comentário usa a classificação neonatal de 2021 da ILAE do jeito que o Nelson a reproduz. O texto original da ILAE e posições mais novas não serviram de base. O último item, sobre as síndromes, foi julgado por dedução a partir dessa classificação.",
+  "conceito": "Um recém-nascido faz movimentos de pedalar e o monitor de eletroencefalograma segue sem descarga. Outro está imóvel e o traçado mostra uma crise. No período neonatal, quem define a crise é o eletroencefalograma, e a classificação foi montada em cima disso.\n\n### Por que o olho engana\n\nAté 80% das crises eletrográficas do recém-nascido não têm sinal clínico [[Cloherty, 9ª ed., cap. 56, p. 873]]. O cérebro imaturo conduz mal a descarga até os músculos. Por isso o monitoramento contínuo com eletroencefalograma é o ==padrão-ouro==, de preferência com vídeo [[cap. 56, p. 872 e 873]].\n\n### Como a classificação separa\n\n| Situação | Nome |\n|---|---|\n| Sinal clínico com descarga no traçado | Crise eletroclínica |\n| Descarga sem sinal clínico | Crise só eletrográfica |\n| Movimento sem descarga | ==Episódio não epiléptico== |\n\nAs eletroclínicas são divididas em motoras, não motoras e sequenciais [[Nelson, 22ª ed., cap. 633, p. 3617 e 3618]]. A divisão entre focal e generalizada perde sentido, porque as conexões cerebrais ainda são incompletas e as crises neonatais têm ==início focal== na prática [[cap. 633, p. 3619]].\n\n### O papel do traçado de amplitude\n\nO eletroencefalograma de amplitude integrada é simples e fica à beira do leito. Seu acerto varia com a experiência de quem lê [[Cloherty, 9ª ed., cap. 56, p. 876]]. Ele ajuda na triagem, e o achado suspeito pede confirmação no traçado convencional [[Nelson, 22ª ed., cap. 633, p. 3621]].\n\n### Crise neonatal quase nunca é epilepsia\n\nA maior parte é ==crise sintomática aguda==: asfixia, acidente vascular, infecção, distúrbio metabólico [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 294]]. A asfixia responde por cerca de 60% [[Pronto-Socorro USP, 4ª ed., cap. 9, p. 204]]. Tratada a causa, a tendência a convulsionar passa. A minoria tem síndrome epiléptica de início neonatal, com evolução própria [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 296]].\n\n> **Na prova:** no recém-nascido, sem descarga no eletroencefalograma não se chama de crise epiléptica.",
+  "correta": "**E: F, V, F, V, F.** A sequência fecha com o que os livros trazem. A classificação de 2021 não parte de focal contra generalizada: falso. O vídeo com eletroencefalograma é a referência e o de amplitude varia: verdadeiro. Movimento sem descarga fica fora das crises: falso [[Nelson, 22ª ed., cap. 633, p. 3617 a 3619]].\n\nA maioria tem causa aguda e dispensa tratamento longo: verdadeiro. O \"nunca\" do último item o derruba, porque ==crise só eletrográfica== pode ocorrer em qualquer contexto neonatal.",
+  "incorretas": {
+   "A": "**F, V, F, V, V.** Acerta os quatro primeiros itens e tropeça no último. Ele afirma que as síndromes epilépticas neonatais têm só crises eletroclínicas e nunca eletrográficas isoladas.\n\nDesconfie de \"sempre\" e \"nunca\". Crises sem sinal clínico são muito frequentes nessa idade [[Cloherty, 9ª ed., cap. 56, p. 873]], e não há razão para excluir delas o bebê que tem uma síndrome.",
+   "B": "**V, V, F, F, V.** Começa errando ao aceitar a divisão em focais e generalizadas, que pertence à classificação de crianças maiores e adultos. No recém-nascido, a separação é entre eletroclínica e só eletrográfica [[Nelson, 22ª ed., cap. 633, p. 3617]].\n\nTambém nega que a maioria seja provocada por causa aguda, quando esse é o dado mais repetido sobre crise neonatal [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 294]].",
+   "C": "**F, F, V, V, F.** Inverte os itens 2 e 3. Nega o vídeo com eletroencefalograma como referência e aceita como crise o evento clínico sem descarga.\n\nSeria voltar ao diagnóstico feito só pela observação. O esquema atual coloca o episódio sem padrão ictal no traçado como ==evento não epiléptico== [[Nelson, 22ª ed., cap. 633, p. 3618]].",
+   "D": "**V, F, V, F, V.** É o oposto exato do gabarito: erra os cinco itens. Quem marca esta costuma transportar para o berçário as regras da epilepsia da criança maior.\n\nNa prática, o erro teria custo: tratar com anticrise um movimento que não é epiléptico e manter por meses um remédio desnecessário depois de uma causa aguda já resolvida."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3617 a 3619 e 3621"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 56 (Neonatal Seizures)",
+    "pagina": "872, 873 e 876"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 2 (Epilepsia na infância)",
+    "pagina": "294 e 296 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 9 (Crise epiléptica)",
+    "pagina": "204"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Um bebê que se desenvolvia bem começa a convulsionar com febre aos 3 meses. Aos 3 anos, tem vários tipos de crise, quase não fala e anda com apoio. Febre comum não explica essa trajetória.\n\n### As pistas que afastam a crise febril\n\nA crise febril simples é generalizada, dura menos de 15 minutos e não se repete em 24 horas [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290]]. Este menino teve 20 minutos de clonias em um só lado do corpo. E já convulsiona sem febre.\n\n### O roteiro da síndrome de DRAVET\n\n| Fase | O que acontece | No caso |\n|---|---|---|\n| Primeiro ano | Crises longas, de um lado só, com febre, vacina ou banho quente | Início após vacinação |\n| Segundo ano | Crises refratárias e perda de habilidades | Parou de progredir após 1 ano |\n| De 1 a 5 anos | Entram as mioclonias | Já presentes |\n| Evolução | Fala pobre e marcha instável | Palavras soltas, anda com apoio |\n\nEssa sequência é a descrita no capítulo de epilepsia [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]]. As crises mais comuns são as ==clonias unilaterais que trocam de lado== entre um episódio e outro [[cap. 2, p. 299]].\n\n### De onde vem\n\nCerca de 80% dos casos têm variante no gene SCN1A, que faz parte do canal de sódio do neurônio. Em geral ela é nova na família [[Nelson, 22ª ed., cap. 633, p. 3596]]. O defeito é de ==perda de função==, e essa informação orienta o tratamento: remédio que bloqueia canal de sódio costuma piorar as crises [[cap. 633, p. 3607]].\n\n### A culpa não é da vacina\n\nA vacina, como a febre, pode ser o gatilho da primeira crise. A causa é genética. Muitas crianças que receberam o rótulo de encefalopatia vacinal tinham, na verdade, ==variante genética de DRAVET== [[cap. 633, p. 3596]]. Vale explicar isso à família com calma.\n\n### O que está em jogo\n\nDe 10 a 20% morrem antes dos 10 anos, sobretudo por morte súbita e estado de mal [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]]. Evitar crises longas protege a cognição e a vida.\n\n> **Na prova:** crise febril longa e de um lado só no primeiro ano, depois mioclonia e regressão: pense em DRAVET.",
+  "correta": "**C: Síndrome de dravet.** Primeira crise no primeiro ano com febre e vacina, crises hemiclônicas prolongadas, depois mioclônicas e tônico-clônicas, com desenvolvimento normal que se perde [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]].\n\nUm detalhe foge do habitual: a primeira crise costuma vir entre 5 e 8 meses [[cap. 2, p. 299]], e aqui veio aos 3. O conjunto continua típico. O passo seguinte é a pesquisa do SCN1A.",
+  "incorretas": {
+   "A": "**Crise convulsiva febril.** Foi provavelmente o nome dado aos primeiros episódios. Ele serve para criança neurologicamente normal e sem convulsão afebril [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290]].\n\nCarmo tem crises de outros tipos e regressão. Seria a resposta se fosse um evento curto, generalizado, em criança com desenvolvimento preservado.",
+   "B": "**Síndrome de doose.** É a epilepsia mioclônico-astática: um abalo mioclônico seguido de perda do tônus, com queda súbita [[Nelson, 22ª ed., cap. 633, p. 3602]].\n\nA mioclonia existe nas duas síndromes. O que falta aqui é a crise de queda, e o que sobra é a história de crises hemiclônicas longas com febre desde o começo da vida.",
+   "D": "**Síndrome de lennox gastaut.** O marco são as crises tônicas durante o sono, somadas a ausências atípicas e atônicas, com espícula-onda lenta abaixo de 3 Hz [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 300]].\n\nTambém há declínio cognitivo e vários tipos de crise, e por isso confunde. A maioria tem lesão estrutural de base, e a febre como gatilho não faz parte do quadro.",
+   "E": "**Síndrome de west.** Combina espasmos em flexão ou extensão, hipsarritmia no eletroencefalograma e parada ou regressão do desenvolvimento [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 295]].\n\nA idade de início no primeiro ano coincide. O tipo de crise não: espasmos duram segundos e vêm em salvas, ao adormecer ou ao acordar. Clonia de um lado por 20 minutos é outra coisa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 1 (Crise febril) e cap. 2 (Epilepsia na infância)",
+    "pagina": "290, 295, 299 e 300 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3596, 3602 e 3607"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "21": {
+  "conceito": "O diagnóstico de Carmo já está feito, síndrome de DRAVET. Agora a pergunta é de segurança: qual remédio, pensado para ajudar, aumentaria as crises?\n\n### O canal que falta\n\nO gene SCN1A codifica uma parte do canal de sódio dos neurônios. Na síndrome de DRAVET a variante causa ==perda de função== desse canal [[Nelson, 22ª ed., cap. 633, p. 3596]]. Vários anticrise clássicos funcionam justamente bloqueando canais de sódio [[cap. 633, p. 3606]]. Usá-los aqui soma um bloqueio a um canal que já trabalha mal.\n\n### Quem ajuda e quem atrapalha\n\n| Grupo | Fármacos |\n|---|---|\n| Base do tratamento | Valproato e clobazam |\n| Mais específicos da síndrome | Estiripentol e fenfluramina |\n| Outras opções | Canabidiol, topiramato, zonisamida, dieta cetogênica |\n| Pioram as crises | ==Carbamazepina, oxcarbazepina, fenitoína e lamotrigina== |\n\nA lista dos que pioram é explícita no Nelson [[cap. 633, p. 3607]]. O tratado brasileiro confirma valproato, clobazam, canabidiol, fenfluramina e estiripentol como parte do esquema, quase sempre em associação [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]].\n\n### Bloquear sódio não é a regra inteira\n\nValproato e topiramato também têm ação sobre canais de sódio, só que atuam por outras vias ao mesmo tempo, como o reforço da inibição pelo GABA [[Nelson, 22ª ed., cap. 633, p. 3606]]. Por isso, ==decore a lista dos que pioram== em vez de deduzir tudo pelo mecanismo.\n\n### No pronto-socorro\n\nEssas crianças chegam em estado de mal, e o protocolo habitual oferece fenitoína depois do benzodiazepínico. Quem conhece o diagnóstico escolhe outra opção da mesma etapa, como ácido valproico ou levetiracetam [[Pronto-Socorro USP, 4ª ed., cap. 9, p. 202]]. Os barbitúricos também pedem cautela, porque há suspeita de piores desfechos com eles no estado de mal da síndrome [[Nelson, 22ª ed., cap. 633, p. 3607]].\n\n### Cuidado com as interações\n\nO estiripentol pode elevar o nível do clobazam, e o valproato pode elevar o do estiripentol [[cap. 633, p. 3607]]. Sonolência nova após ajuste de esquema pode ser ==excesso de remédio==, e a dose precisa ser revista.\n\n> **Na prova:** DRAVET não combina com carbamazepina, oxcarbazepina, fenitoína nem lamotrigina.",
+  "correta": "**D: Oxcarbazepina.** É a opção que não deve ser usada. Ela bloqueia canais de sódio [[Nelson, 22ª ed., cap. 633, p. 3606]] e está entre os fármacos que exacerbam as crises na síndrome de DRAVET [[cap. 633, p. 3607]].\n\nO erro acontece com facilidade: a crise de Carmo foi focal, e a oxcarbazepina é uma das primeiras escolhas em crise focal. Antes de tratar pelo tipo de crise, veja se há uma síndrome por trás.",
+  "incorretas": {
+   "A": "**Valproato de sódio.** Pode ser usado, e é um dos pilares do tratamento, com o clobazam [[Nelson, 22ª ed., cap. 633, p. 3607]].\n\nA cautela maior é antes dos 2 anos, com politerapia ou suspeita de doença metabólica, pelo risco de lesão hepática grave [[cap. 633, p. 3608]]. Carmo tem 3 anos e um quadro que aponta para causa genética do canal.",
+   "B": "**Clobazam.** Pode ser usado. É o benzodiazepínico de manutenção habitual nessa síndrome [[Nelson, 22ª ed., cap. 633, p. 3607]] e aparece no esquema brasileiro [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]].\n\nOs efeitos a vigiar são sonolência e salivação excessiva, que atrapalham mais em quem já tem fala e marcha comprometidas.",
+   "C": "**Canabidiol.** Pode ser usado. Figura entre os fármacos do esquema da síndrome no tratado brasileiro [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]].\n\nEntra como associação, quando as crises resistem ao tratamento de base [[Nelson, 22ª ed., cap. 633, p. 3614]]. Não é a primeira escolha, mas também não é proibido, e era isso que a questão pedia.",
+   "E": "**Topiramato.** Pode ser usado. O Nelson o cita, com a zonisamida, entre as outras medicações da síndrome [[Nelson, 22ª ed., cap. 633, p. 3607]].\n\nQuem lembra que ele também age em canal de sódio tende a marcá-lo. O que pesa contra ele é outro ponto: lentidão cognitiva e perda de peso [[cap. 633, p. 3611]], efeitos a acompanhar nesta criança."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3596, 3606, 3607, 3608, 3611 e 3614"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 2 (Epilepsia na infância)",
+    "pagina": "299 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 9 (Crise epiléptica)",
+    "pagina": "202"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "22": {
+  "alerta": "Só parte desta questão está nos livros usados. Eles confirmam a ação da fenfluramina na serotonina e o uso de estiripentol e fenfluramina na síndrome de DRAVET. Não trazem o bloqueio da corrente persistente de sódio pelo cenobamato, a inibição da lactato desidrogenase e da gaba transaminase pelo estiripentol, nem a ação sigma-1 da fenfluramina. Os registros de 2026 na Anvisa também não foram conferidos.",
+  "conceito": "Três remédios novos e cinco mecanismos para ligar. Você não precisa saber todos. Basta uma ligação segura para eliminar quase tudo.\n\n### Comece pelo que é conhecido\n\nA ==fenfluramina aumenta a serotonina== fora das células e age como agonista em receptores do tipo 5HT-2 [[Nelson, 22ª ed., cap. 633, p. 3606]]. O primeiro parêntese pede \"agonista serotoninérgico\", então ele recebe o número 3. Ficam só duas opções.\n\n### Ficha dos três fármacos\n\n| Fármaco | Mecanismo na questão | Para que serve |\n|---|---|---|\n| Cenobamato | Canal de sódio, corrente persistente | Crise focal em adultos |\n| Estiripentol | ==Reforço do GABA== e lactato desidrogenase | Síndrome de DRAVET |\n| Fenfluramina | Serotonina e receptor sigma-1 | Síndrome de DRAVET |\n\nAs indicações vêm do Nelson e do tratado brasileiro [[cap. 633, p. 3607 e 3609]] [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]]. A coluna de mecanismos segue o gabarito, com a ressalva do aviso acima.\n\n### Lógica para ligar sem decorar\n\n- Fármaco para crise ==focal== costuma mexer em canal de sódio, como carbamazepina, oxcarbazepina e lacosamida [[Nelson, 22ª ed., cap. 633, p. 3606]]. Isso combina com o cenobamato, indicado para crise focal a partir dos 18 anos [[cap. 633, p. 3609]].\n- Em DRAVET, o bloqueio de canal de sódio costuma piorar as crises [[cap. 633, p. 3607]]. Logo, estiripentol e fenfluramina devem agir por outros caminhos.\n- Inibir a gaba transaminase deixa mais GABA disponível. É o mecanismo clássico da ==vigabatrina== [[cap. 633, p. 3606]]. Se a prova trouxer os quatro remédios juntos, lembre primeiro dela.\n\n### Segurança de cada um\n\nA fenfluramina pede vigilância do coração, pelo risco de ==doença das valvas e hipertensão pulmonar== [[cap. 633, p. 3607]]. O cenobamato pode encurtar o QT e causar reação grave com eosinofilia [[cap. 633, p. 3611]]. O estiripentol interage com o clobazam e pode elevar seu nível [[cap. 633, p. 3607]].\n\n> **Na prova:** fenfluramina é serotonina; achado esse par, confira só as sequências que começam com 3.",
+  "correta": "**B: 3,1,2,3,2.** Fenfluramina na serotonina e no sigma-1, cenobamato no canal de sódio, estiripentol na lactato desidrogenase e na gaba transaminase. O primeiro par tem apoio direto [[Nelson, 22ª ed., cap. 633, p. 3606]].\n\nO segundo se deduz: o cenobamato é usado em ==crise focal== [[cap. 633, p. 3609]], terreno dos bloqueadores de sódio, e os outros dois são remédios de DRAVET, em que esse bloqueio faz mal.",
+  "incorretas": {
+   "A": "**1,2 3,1, 2.** Coloca o cenobamato como agonista serotoninérgico. A ligação com a serotonina pertence à fenfluramina, que aumenta essa substância fora das células e estimula seus receptores [[Nelson, 22ª ed., cap. 633, p. 3606]].\n\nA sequência também dá ao estiripentol o bloqueio do sódio. Seria estranho em um fármaco dirigido à síndrome de DRAVET, em que bloqueadores de sódio pioram as crises [[cap. 633, p. 3607]].",
+   "C": "**3,2,1,1,2.** Acerta a fenfluramina no primeiro parêntese e o estiripentol no último. É a única concorrente séria do gabarito, e a decisão está no segundo parêntese.\n\nEla atribui o canal de sódio ao estiripentol. Como ele faz parte do tratamento da síndrome de DRAVET [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]], esse mecanismo não combina. O bloqueio fica com o cenobamato.",
+   "D": "**2,1,2,3,1.** Acerta os três pares do meio e erra as pontas. Começa ligando o estiripentol à serotonina, quando o agonista é a fenfluramina [[Nelson, 22ª ed., cap. 633, p. 3606]].\n\nNo fim, dá ao cenobamato o bloqueio da gaba transaminase, que a questão reserva ao estiripentol. Quem conferisse só o primeiro número já descartaria esta opção.",
+   "E": "**2,3,1,1,2.** Troca o estiripentol pela fenfluramina logo no início e, em seguida, dá à fenfluramina o bloqueio do sódio. Dois erros nos dois primeiros parênteses.\n\nA fenfluramina é útil justamente em uma doença do canal de sódio, a síndrome de DRAVET [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299]]. Bloquear mais esse canal iria contra o objetivo."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3606, 3607, 3609 e 3611"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 2 (Epilepsia na infância)",
+    "pagina": "299 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "23": {
+  "alerta": "A correspondência geral está nos livros, mas três detalhes do enunciado não. O \"sinal do ponto brilhante\" não aparece neles. A mielite do MOGAD costuma ser extensa, e aqui foi descrita como curta. E o próprio Nelson traz trechos diferentes sobre qual das duas doenças atinge mais o quiasma. Use as pistas mais firmes para acertar.",
+  "conceito": "Três doenças que inflamam o sistema nervoso central, três jeitos de aparecer na ressonância. O segredo é olhar em três lugares: cérebro, nervo óptico e medula.\n\n### Mapa rápido\n\n| Lugar | Esclerose múltipla | Neuromielite óptica | MOGAD |\n|---|---|---|---|\n| Cérebro | Lesões ovaladas em volta dos ventrículos | Área postrema, diencéfalo | Lesões mal definidas, tipo ADEM |\n| Nervo óptico | Em geral um lado, trecho curto | ==Dois lados, longo, até o quiasma== | Parte anterior, com papila inchada |\n| Medula | Curta e na periferia | ==Longa e central== | ==Sinal do H== e cone medular |\n\n### Esclerose múltipla\n\nAs lesões ficam em torno dos ventrículos, perpendiculares ao corpo caloso [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 8, p. 337]]. Em T1 algumas aparecem escuras, os chamados ==buracos negros== [[Nelson, 22ª ed., cap. 640, p. 3726]]. Na medula, são curtas e assimétricas [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 677]].\n\n### Neuromielite óptica\n\nO alvo é a aquaporina 4, um canal de água. A medula inflama por mais de três segmentos vertebrais, na região central [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 8, p. 341]]. O nervo óptico é atingido em grande extensão e, quando os dois lados participam, a lesão chega ao ==quiasma== [[cap. 8, p. 338]].\n\n### MOGAD\n\nO anticorpo ataca a glicoproteína da mielina do oligodendrócito, a MOG. Na medula, a inflamação da substância cinzenta desenha um H no corte transversal [[cap. 8, p. 342]]. O ==cone medular== é outro local típico [[Nelson, 22ª ed., cap. 640, p. 3737]].\n\n### Como usar isso em questão de relacionar\n\nComece pelas pistas exclusivas. Buraco negro no T1 e lesão perpendicular ao corpo caloso fecham esclerose múltipla. O H fecha MOGAD. Com esses dois achados, quase todas as sequências caem antes de você pensar no nervo óptico.\n\nDepois confira o tamanho da lesão na medula. Mais de três segmentos afastam esclerose múltipla e deixam a disputa entre as outras duas. Nesse ponto, ==o exame de sangue decide==: anticorpo antiaquaporina 4 ou anti-MOG [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 678]].\n\n> **Na prova:** H e cone é MOG; quiasma e medula longa central é aquaporina 4; lesão perpendicular ao caloso é esclerose múltipla.",
+  "correta": "**D: 2A, 3B, 1C, 2D, 3E.** Neuromielite óptica fica com a mielite longa e central e com o nervo óptico até o quiasma [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 8, p. 338 e 341]]. MOGAD fica com o sinal do H e o cone medular [[Nelson, 22ª ed., cap. 640, p. 3737]].\n\nEsclerose múltipla fica com as lesões periventriculares ovaladas e os buracos negros. O realce das leptomeninges também foi descrito no MOGAD [[cap. 640, p. 3739]].",
+  "incorretas": {
+   "A": "**1A, 2B, 3C, 1D, 2E.** Troca as três doenças de lugar. Dá à esclerose múltipla a mielite longa e central, quando a dela é curta e assimétrica [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 677]].\n\nTambém entrega os buracos negros ao MOGAD. Lesão perpendicular ao corpo caloso é o achado mais característico da esclerose múltipla, e bastava ele para descartar esta sequência.",
+   "B": "**2A, 1B, 1C, 3D, 2E.** Começa bem, com a mielite longa na neuromielite óptica e os buracos negros na esclerose múltipla. Erra ao dar o sinal do H para a esclerose múltipla.\n\nO H vem da inflamação da substância cinzenta central da medula, típica do MOGAD [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 8, p. 342]]. Na esclerose múltipla, a lesão medular prefere a periferia.",
+   "C": "**1A, 3B, 2C, 2D, 1E.** Acerta o sinal do H no MOGAD e o nervo óptico extenso na neuromielite óptica. O resto sai trocado.\n\nLesão ovalada perpendicular ao corpo caloso não é da neuromielite óptica [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 8, p. 337]]. E mielite com mais de três segmentos, em paciente jovem, deve fazer você duvidar de esclerose múltipla.",
+   "E": "**2A, 2B, 1C, 1D, 3E.** Três pares estão certos: mielite longa, buracos negros e cone medular. O erro aparece no sinal do H, dado à neuromielite óptica, e no nervo óptico.\n\nA neurite da esclerose múltipla tende a ser de um lado e curta. Comprometimento dos dois nervos com extensão ao quiasma aponta para a neuromielite óptica [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 678]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 8 (Doenças autoimunes)",
+    "pagina": "337, 338, 341 e 342 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 640 (Demyelinating Disorders of the Central Nervous System)",
+    "pagina": "3726, 3737 e 3739"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 38 (Déficit motor de instalação aguda)",
+    "pagina": "677 e 678"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "24": {
+  "conceito": "A maioria das crianças com dor de cabeça tem enxaqueca ou cefaleia tensional. O trabalho do médico é achar a minoria que tem algo por trás. Os sinais de alarme existem para isso.\n\n### Primária ou secundária\n\nNa cefaleia primária, a dor é a própria doença. Na ==secundária==, ela é sintoma de outra coisa, como tumor, sangramento ou infecção [[Urgências e emergências pediátricas 2023 Soperj, cap. 21, p. 219]]. História e exame neurológico com fundo de olho separam a maior parte dos casos.\n\n### Os sinais que pedem investigação\n\n| Sinal | O que preocupa |\n|---|---|\n| Início explosivo, pico em cerca de 1 minuto | ==Hemorragia subaracnóidea== |\n| Piora com tosse, esforço ou manobra de VALSALVA | Hipertensão intracraniana |\n| Papila inchada | Hipertensão intracraniana |\n| Piora progressiva | Lesão que cresce |\n| Dor que acorda do sono | Hipertensão intracraniana |\n\nOs sinais estão reunidos nas tabelas do Nelson [[Nelson, 22ª ed., cap. 635, p. 3651]]. A associação de dor progressiva com piora ao esforço e a urgência da cefaleia em trovoada estão no livro da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 21, p. 225]].\n\n### E a aura?\n\nAura é um sintoma neurológico que vem, se espalha devagar e vai embora. A mais comum é visual. Cada sintoma dura ==de 5 a 60 minutos==, e a dor chega junto ou até uma hora depois [[cap. 21, p. 223]]. Com pelo menos duas crises assim, fecha-se enxaqueca com aura [[cap. 21, p. 223]].\n\nPontos brilhantes são um fenômeno positivo, isto é, a criança vê algo a mais. Isso combina com aura. Além disso, o fenômeno cresce aos poucos, em 5 minutos ou mais, e costuma vir de um lado só [[cap. 21, p. 223]].\n\n### Quando a aura deixa de tranquilizar\n\nO alarme no Nelson é a alteração neurológica que ==foge da aura típica== [[Nelson, 22ª ed., cap. 635, p. 3651]]. Sintoma que dura horas, fraqueza, perda de sensibilidade ou confusão durante a dor mudam a conduta. Nesses casos, a criança merece imagem, mesmo que a família conte várias enxaquecas anteriores.\n\n> **Na prova:** escotoma brilhante antes da dor é aura de enxaqueca; papiledema, tosse, progressão e trovoada são alarme.",
+  "correta": "**A: Cefaleia precedida por escotomas visuais brilhantes.** Descreve a aura visual, a mais frequente das auras da enxaqueca [[Urgências e emergências pediátricas 2023 Soperj, cap. 21, p. 223]]. Com exame normal e padrão típico, não aumenta a suspeita de cefaleia secundária.\n\nO diagnóstico é clínico. Pergunte quanto tempo o fenômeno dura, se vai crescendo e se some antes ou durante a dor.",
+  "incorretas": {
+   "B": "**Papiledema ao exame de fundo de olho.** É sinal de alarme, e dos mais fortes. O inchaço da papila indica pressão alta dentro do crânio e está na lista de indicações de imagem [[Nelson, 22ª ed., cap. 635, p. 3651]].\n\nTumor, hidrocefalia e trombose venosa entram na investigação. Por isso o fundo de olho deve fazer parte da consulta de toda criança com cefaleia.",
+   "C": "**Cefaleia desencadeada por tosse ou esforço físico.** É sinal de alarme. Tossir e fazer força aumentam por instantes a pressão intracraniana. Se ela já está elevada, a dor aparece ou piora [[Urgências e emergências pediátricas 2023 Soperj, cap. 21, p. 225]].\n\nAtenção à diferença: a enxaqueca pode piorar com atividade física. O alarme é a dor que ==nasce== com a tosse ou com o esforço.",
+   "D": "**Piora progressiva do padrão da cefaleia ao longo do tempo.** É sinal de alarme. A enxaqueca vai e volta, com dias bons no meio. A dor que cresce semana a semana sugere algo que também está crescendo [[Nelson, 22ª ed., cap. 635, p. 3651]].\n\nO diário de cefaleia ajuda a mostrar essa curva: anote frequência, intensidade e quantos analgésicos foram usados.",
+   "E": "**Cefaleia de início súbito, intensidade máxima em minutos.** É sinal de alarme e pede atendimento imediato. A cefaleia em trovoada atinge o pico em cerca de 1 minuto e obriga a pensar em hemorragia subaracnóidea [[Urgências e emergências pediátricas 2023 Soperj, cap. 21, p. 225]].\n\nA enxaqueca costuma crescer aos poucos. Relato de \"pior dor da vida, de repente\" não espera consulta marcada."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 21 (Cefaleia)",
+    "pagina": "219, 223 e 225"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 635 (Headaches)",
+    "pagina": "3651"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "25": {
+  "alerta": "O gabarito oficial é E, mas dois pares não combinam bem com o Nelson (22ª ed.). A descrição D (estrabismo, mamilos invertidos e gordura mal distribuída) é a do defeito congênito da glicosilação PMM2-CDG (p. 925), que não está na lista de doenças. A descrição B (dismorfismo característico, hipotonia grave, convulsões e ácidos graxos de cadeia muito longa elevados) é a da síndrome de Zellweger clássica (p. 866), e o gabarito a deu à adrenoleucodistrofia neonatal, forma mais branda do mesmo espectro. Nenhuma opção traz Zellweger com B. Na prova, a saída era fixar os pares 3A e 2C.",
+  "conceito": "Um defeito de organela deixa assinatura. Lisossomo que não degrada acumula material e engrossa o corpo. Mielina que se perde irrita e endurece. Peroxissomo ausente malforma antes do nascimento.\n\n### Três grupos, três pistas\n\n| Doença | Defeito | Pista clínica |\n|---|---|---|\n| Mucopolissacaridose | Enzima lisossômica | Face grosseira, vísceras grandes, córnea opaca |\n| Krabbe | ==Galactocerebrosidase== | Irritabilidade, hipertonia, convulsões |\n| Zellweger e adrenoleucodistrofia neonatal | Formação do peroxissomo | Hipotonia, crises, ==cadeia muito longa alta== |\n\n### Mucopolissacaridoses\n\nO bebê com HURLER parece normal ao nascer. Entre 6 e 24 meses surgem hepatoesplenomegalia, face grosseira, ==córnea opaca==, rigidez articular e baixa estatura [[Nelson, 22ª ed., cap. 109, p. 938]]. Exceção que cai muito: na de HUNTER, a córnea é limpa [[cap. 109, p. 939]].\n\n### Doença de KRABBE\n\nFalta a enzima que degrada o galactosilceramídeo da mielina. A forma infantil começa cedo, com irritabilidade, convulsões e hipertonia, evolui com atrofia óptica e costuma levar à morte antes dos 3 anos [[cap. 106, p. 896]]. Os reflexos podem estar normais ou ausentes, porque o nervo periférico também perde mielina.\n\n### Espectro de ZELLWEGER\n\nÉ uma doença só, com gravidade variável, causada por genes PEX:\n\n- **Grave, a síndrome de ZELLWEGER:** fontanela ampla, testa alta, face plana, hipotonia intensa e crises neonatais. Raramente passa de alguns meses.\n- **Intermediária, a adrenoleucodistrofia neonatal:** dismorfismo mais discreto, crises, fígado grande, retina e audição afetadas, e suprarrenal insuficiente. ==Sem cistos renais==.\n- **Leve, a doença de REFSUM infantil:** sobrevida até a vida adulta.\n\nA descrição é do Nelson [[cap. 106, p. 866]]. A dosagem de ácidos graxos de cadeia muito longa é o exame mais usado na suspeita [[cap. 106, p. 868]].\n\n### E os mamilos invertidos?\n\nMamilo invertido, coxins de gordura anormais e estrabismo desde os primeiros meses apontam para ==defeito congênito da glicosilação==. A triagem é feita pelo perfil das isoformas da transferrina [[cap. 107, p. 925]]. Guarde esse trio, porque ele é quase uma fotografia da PMM2-CDG.\n\n> **Na prova:** comece pelos pares com assinatura única, córnea opaca com face grosseira e galactocerebrosidase, e use as opções para chegar ao resto.",
+  "correta": "**E: 3A, 4B, 2C, 1D.** É o gabarito oficial e a única opção que acerta os dois pares seguros: mucopolissacaridose com face grosseira e córnea opaca [[Nelson, 22ª ed., cap. 109, p. 938]], e KRABBE com galactocerebrosidase [[cap. 106, p. 896]].\n\nOs pares 4B e 1D ficam por exclusão. O 4B se sustenta em parte, já que a adrenoleucodistrofia neonatal também é peroxissômica e tem crises [[cap. 106, p. 866]].",
+  "incorretas": {
+   "A": "**4A, 2B, 3C, 1D.** Erra a galactocerebrosidase, que é a enzima da doença de KRABBE, e a entrega às mucopolissacaridoses [[Nelson, 22ª ed., cap. 106, p. 896]].\n\nTambém dá face grosseira e córnea opaca à adrenoleucodistrofia neonatal, em que a marca é a disfunção do peroxissomo, com fígado, retina, audição e suprarrenal afetados.",
+   "B": "**2A, 4B, 1C, 3D.** Coloca KRABBE com organomegalia e face grosseira. A doença ataca a mielina central e periférica, e o rosto não muda [[Nelson, 22ª ed., cap. 106, p. 896]].\n\nZELLWEGER com C também falha em dois pontos: o bebê é gravemente hipotônico, e não hipertônico, e o defeito está nos genes PEX [[cap. 106, p. 866]].",
+   "C": "**2A, 3B, 1C, 4D.** Nenhum par seguro é respeitado. Ácido graxo de cadeia muito longa elevado indica peroxissomo, enquanto na mucopolissacaridose o que se acumula são glicosaminoglicanos dentro do lisossomo [[Nelson, 22ª ed., cap. 109, p. 938]].\n\nA galactocerebrosidase, mais uma vez, foi parar longe de KRABBE.",
+   "D": "**3A, 2B, 4C, 1D.** Começa bem, com 3A, e tropeça ao trocar B e C. A adrenoleucodistrofia neonatal fica com a galactocerebrosidase, e KRABBE com os ácidos graxos de cadeia muito longa.\n\nOs dois causam doença da substância branca, o que explica a confusão. A enzima citada no enunciado resolve: deficiência de galactocerebrosidase define KRABBE [[Nelson, 22ª ed., cap. 106, p. 896]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 106 (Defects in Metabolism of Lipids), cap. 107 (Defects in Metabolism of Carbohydrates) e cap. 109 (Mucopolysaccharidoses)",
+    "pagina": "866, 868, 896, 925, 938 e 939"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ }
+}
