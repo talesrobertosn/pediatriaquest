@@ -1,0 +1,631 @@
+{
+ "area": "Endocrinologia",
+ "subtema": "Tireoide",
+ "cartoes": [
+  {
+   "id": "tireo-01",
+   "frente": "TSH alto com T4 livre baixo, e T4 livre baixo sem TSH alto: onde está o problema em cada um?",
+   "verso": "TSH alto: na ==tireoide== (primário). Sem TSH alto: na ==hipófise== (central) [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487, 1488 e 1490]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1487, 1488 e 1490"
+   },
+   "questoes": [],
+   "resumo": "tireoide#como-ler-o-par-tsh-e-t4-livre"
+  },
+  {
+   "id": "tireo-02",
+   "frente": "TSH alto com T4 livre normal. Qual é o nome?",
+   "verso": "==Hipotireoidismo subclínico== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487, 1488 e 1490]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1487, 1488 e 1490"
+   },
+   "questoes": [],
+   "resumo": "tireoide#como-ler-o-par-tsh-e-t4-livre"
+  },
+  {
+   "id": "tireo-03",
+   "frente": "Por que o recém-nascido com hipotireoidismo congênito costuma parecer saudável?",
+   "verso": "O ==T4 da mãe atravessa a placenta== e garante cerca de um terço do nível normal ao nascer [[Nelson, 22ª ed., cap. 603, p. 3404 e 3405]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 603",
+    "pagina": "3404 e 3405"
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-teste-do-pezinho-veio-alterado-e-o-bebe-esta-otimo"
+  },
+  {
+   "id": "tireo-04",
+   "frente": "Por que não colher o teste do pezinho para TSH antes de 48 horas de vida?",
+   "verso": "Há um ==pico fisiológico de TSH== após o parto, que dá ==falso-positivo== [[Portaria Conjunta SAES/SCTIE nº 5/2021, p. 4]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas do Hipotireoidismo Congênito, Ministério da Saúde",
+    "edicao": "Portaria Conjunta SAES/SCTIE nº 5/2021",
+    "capitulo": "Documento completo",
+    "pagina": 4
+   },
+   "questoes": [],
+   "resumo": "tireoide#por-que-esperar-48-horas-para-colher"
+  },
+  {
+   "id": "tireo-05",
+   "frente": "Qual é a janela de coleta do teste do pezinho para hipotireoidismo?",
+   "verso": "==Do terceiro dia, já com 48 horas completas, ao quinto dia de vida== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1485
+   },
+   "questoes": [],
+   "resumo": "tireoide#por-que-esperar-48-horas-para-colher"
+  },
+  {
+   "id": "tireo-06",
+   "frente": "Recém-nascido bem, com TSH acima de 40 no papel-filtro. Qual é a conduta?",
+   "verso": "==Colher o sangue e começar a levotiroxina na hora==, sem aguardar o resultado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1486
+   },
+   "questoes": [],
+   "resumo": "tireoide#do-papel-ao-sangue-sem-perder-dias"
+  },
+  {
+   "id": "tireo-07",
+   "frente": "Hipotireoidismo congênito: ultrassom e cintilografia vêm antes do tratamento?",
+   "verso": "==Não==. Servem para descobrir a causa e ==não podem atrasar a levotiroxina== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1486
+   },
+   "questoes": [],
+   "resumo": "tireoide#do-papel-ao-sangue-sem-perder-dias"
+  },
+  {
+   "id": "tireo-08",
+   "frente": "Por que o prematuro pode ter teste do pezinho normal e ainda assim hipotireoidismo?",
+   "verso": "O ==eixo é imaturo==, e o TSH pode subir só ==semanas depois==. Por isso ele repete a coleta [[Nelson, 22ª ed., cap. 603, p. 3404]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 603",
+    "pagina": 3404
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-prematuro-tem-tsh-preguicoso"
+  },
+  {
+   "id": "tireo-09",
+   "frente": "Dopamina e corticoide na UTI neonatal: que erro causam na triagem de TSH?",
+   "verso": "==Falso-negativo==, porque diminuem a secreção de TSH [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1487
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-prematuro-tem-tsh-preguicoso"
+  },
+  {
+   "id": "tireo-10",
+   "frente": "Por que repetir a triagem de tireoide nos gêmeos do mesmo sexo?",
+   "verso": "Quando dividem a placenta, o ==irmão sadio empresta hormônio ao doente==, e o primeiro teste sai normal [[Nelson, 22ª ed., cap. 603, p. 3406]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 603",
+    "pagina": 3406
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-prematuro-tem-tsh-preguicoso"
+  },
+  {
+   "id": "tireo-11",
+   "frente": "Menino com micropênis, criptorquidia, hipoglicemia e icterícia prolongada, e pezinho normal. Onde está o problema?",
+   "verso": "Na ==hipófise==. O hipotireoidismo é ==central==, e o TSH não sobe [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1485
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-central-a-hipofise-nao-pede-socorro"
+  },
+  {
+   "id": "tireo-12",
+   "frente": "No hipotireoidismo central, o que avaliar antes de dar levotiroxina, e por quê?",
+   "verso": "O ==cortisol==. Tratar a tireoide sem cortisol pode precipitar ==crise adrenal== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1486
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-central-a-hipofise-nao-pede-socorro"
+  },
+  {
+   "id": "tireo-13",
+   "frente": "Lactente bem, com T4 total baixo e TSH normal. Qual é a hipótese, e que exame separa do central?",
+   "verso": "==Deficiência de TBG==. O ==T4 livre==, que vem normal [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1488]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1488
+   },
+   "questoes": [
+    "tep-2004-38"
+   ],
+   "resumo": "tireoide#t4-total-baixo-que-nao-e-doenca"
+  },
+  {
+   "id": "tireo-14",
+   "frente": "Adolescente em uso de anticoncepcional combinado, sem sintomas, com T4 total alto. Qual é a explicação?",
+   "verso": "O ==estrogênio aumenta a TBG==. O hormônio que age, o T4 livre, não está em excesso [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487 e 1488]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1487 e 1488"
+   },
+   "questoes": [],
+   "resumo": "tireoide#t4-total-baixo-que-nao-e-doenca"
+  },
+  {
+   "id": "tireo-15",
+   "frente": "Lactente de 6 meses com icterícia prolongada, constipação, hérnia umbilical, língua grande e hipotonia. Diagnóstico?",
+   "verso": "==Hipotireoidismo congênito== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1485
+   },
+   "questoes": [
+    "tep-2015-48"
+   ],
+   "resumo": "tireoide#seis-meses-sem-diagnostico-o-que-o-corpo-mostra"
+  },
+  {
+   "id": "tireo-16",
+   "frente": "Suspeita clínica de hipotireoidismo congênito com triagem neonatal normal. O que pedir?",
+   "verso": "==TSH e T4 livre no sangue==, já. A triagem normal não exclui [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1485
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-que-pedir"
+  },
+  {
+   "id": "tireo-17",
+   "frente": "Qual é a principal causa evitável de deficiência intelectual?",
+   "verso": "==Hipotireoidismo congênito== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1484
+   },
+   "questoes": [],
+   "resumo": "tireoide#um-hormonio-que-falta-em-todo-lugar"
+  },
+  {
+   "id": "tireo-18",
+   "frente": "Disgenesia e disormonogênese: o que cada uma quer dizer, e qual é a mais comum?",
+   "verso": "Disgenesia, a ==mais comum==: ==glândula malformada==. Disormonogênese: ==glândula presente que não fabrica== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1484
+   },
+   "questoes": [],
+   "resumo": "tireoide#por-que-a-tireoide-do-bebe-nao-funciona"
+  },
+  {
+   "id": "tireo-19",
+   "frente": "Hipotireoidismo congênito transitório precisa de levotiroxina?",
+   "verso": "==Sim==, se o exame preenche critério. O cérebro sofre mesmo com a falta passageira [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1484
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-transitorio-tambem-se-trata"
+  },
+  {
+   "id": "tireo-20",
+   "frente": "Hipotireoidismo congênito: que síndrome genética aumenta muito o risco?",
+   "verso": "==Síndrome de Down==, com risco 14 a 21 vezes maior [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1484
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-transitorio-tambem-se-trata"
+  },
+  {
+   "id": "tireo-21",
+   "frente": "Qual é a dose de levotiroxina no recém-nascido com hipotireoidismo congênito?",
+   "verso": "==10 a 15 mcg/kg por dia==, por via oral, uma vez ao dia [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1486
+   },
+   "questoes": [],
+   "resumo": "tireoide#quanto"
+  },
+  {
+   "id": "tireo-22",
+   "frente": "Como dar a levotiroxina ao bebê?",
+   "verso": "==Comprimido macerado em um pouco de água ou leite materno, na colher==. Não vai na mamadeira [[Portaria Conjunta SAES/SCTIE nº 5/2021, p. 7]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas do Hipotireoidismo Congênito, Ministério da Saúde",
+    "edicao": "Portaria Conjunta SAES/SCTIE nº 5/2021",
+    "capitulo": "Documento completo",
+    "pagina": 7
+   },
+   "questoes": [],
+   "resumo": "tireoide#como-dar"
+  },
+  {
+   "id": "tireo-23",
+   "frente": "Criança controlada com levotiroxina começa sulfato ferroso, e o TSH sobe. Por quê?",
+   "verso": "O ==ferro diminui a absorção== do remédio. ==Cálcio e soja== também [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487 e 1488]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1487 e 1488"
+   },
+   "questoes": [],
+   "resumo": "tireoide#como-dar"
+  },
+  {
+   "id": "tireo-24",
+   "frente": "Levotiroxina: qual é o alvo do TSH, e que exame guia a dose no hipotireoidismo central?",
+   "verso": "TSH ==normal, não suprimido==. No central, o ==T4 livre na metade superior da faixa== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1486
+   },
+   "questoes": [],
+   "resumo": "tireoide#como-acompanhar"
+  },
+  {
+   "id": "tireo-25",
+   "frente": "Quem com hipotireoidismo congênito trata para a vida toda, sem teste de retirada?",
+   "verso": "Quem ==não tem tireoide ou a tem fora do lugar== [[Nelson, 22ª ed., cap. 603, p. 3406]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 603",
+    "pagina": 3406
+   },
+   "questoes": [],
+   "resumo": "tireoide#e-para-sempre"
+  },
+  {
+   "id": "tireo-26",
+   "frente": "Tireoide normal na imagem e causa incerta: em que idade testar a retirada da levotiroxina?",
+   "verso": "==Aos 3 anos==, com suspensão por 4 a 6 semanas e nova dosagem de TSH e T4 livre [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486 e 1487]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1486 e 1487"
+   },
+   "questoes": [],
+   "resumo": "tireoide#e-para-sempre"
+  },
+  {
+   "id": "tireo-27",
+   "frente": "Escolar que cresceu 3 cm em um ano, ganhou peso, dorme muito e está desatento. Diagnóstico provável?",
+   "verso": "==Hipotireoidismo adquirido== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1478]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 6",
+    "pagina": 1478
+   },
+   "questoes": [
+    "tep-2016-8"
+   ],
+   "resumo": "tireoide#o-escolar-que-parou-de-crescer"
+  },
+  {
+   "id": "tireo-28",
+   "frente": "Menina pequena com mama, sangramento, pele seca e idade óssea atrasada. Diagnóstico?",
+   "verso": "==Síndrome de Van Wyk-Grumbach==: hipotireoidismo grave e antigo com puberdade adiantada [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1487
+   },
+   "questoes": [],
+   "resumo": "tireoide#a-excecao-que-virou-questao"
+  },
+  {
+   "id": "tireo-29",
+   "frente": "Menina com bócio firme e indolor, TSH pouco elevado, T4 normal e anti-TPO positivo. Diagnóstico?",
+   "verso": "==Tireoidite de Hashimoto==, também chamada de linfocítica [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1487
+   },
+   "questoes": [
+    "tep-2009-38"
+   ],
+   "resumo": "tireoide#hashimoto-o-bocio-firme-que-ainda-funciona"
+  },
+  {
+   "id": "tireo-30",
+   "frente": "Anti-TPO positivo com TSH e T4 livre normais. Tratar com levotiroxina?",
+   "verso": "==Não, acompanhar==. Quem decide o tratamento é a ==função==, não o anticorpo [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1488]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1488
+   },
+   "questoes": [],
+   "resumo": "tireoide#bocio-nao-quer-dizer-glandula-fraca"
+  },
+  {
+   "id": "tireo-31",
+   "frente": "O que é a hashitoxicose, e quanto dura?",
+   "verso": "Fase de tireotoxicose porque a ==glândula inflamada derrama o hormônio guardado==. É ==transitória== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1488]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1488
+   },
+   "questoes": [],
+   "resumo": "tireoide#bocio-nao-quer-dizer-glandula-fraca"
+  },
+  {
+   "id": "tireo-32",
+   "frente": "Que doenças e síndromes pedem avaliação periódica da tireoide?",
+   "verso": "==Diabetes tipo 1, doença celíaca, vitiligo, Down, Turner e Noonan== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1487
+   },
+   "questoes": [],
+   "resumo": "tireoide#quem-deve-ser-rastreado"
+  },
+  {
+   "id": "tireo-33",
+   "frente": "Hipotireoidismo subclínico: a partir de que TSH confirmado se trata, e o que falta abaixo disso?",
+   "verso": "==A partir de 10==. Abaixo, é preciso ==um motivo==, como o bócio [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1489]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1489
+   },
+   "questoes": [],
+   "resumo": "tireoide#tsh-de-8-com-t4-normal-tratar-ou-nao"
+  },
+  {
+   "id": "tireo-34",
+   "frente": "Criança com obesidade, TSH de 8,2 e anticorpo negativo. O que explica o TSH?",
+   "verso": "A ==própria obesidade==. Ele volta com a perda de peso, sem hormônio [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1487
+   },
+   "questoes": [],
+   "resumo": "tireoide#a-obesidade-empurra-o-tsh"
+  },
+  {
+   "id": "tireo-35",
+   "frente": "Adolescente com muita fome, perda de peso, choro fácil, suor, taquicardia e olhos saltados. Diagnóstico?",
+   "verso": "==Hipertireoidismo== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1489]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1489
+   },
+   "questoes": [
+    "tep-2003-28"
+   ],
+   "resumo": "tireoide#a-menina-que-come-muito-e-emagrece"
+  },
+  {
+   "id": "tireo-36",
+   "frente": "Qual é a diferença entre tireotoxicose e hipertireoidismo?",
+   "verso": "Tireotoxicose: ==hormônio demais no sangue, de qualquer origem==. Hipertireoidismo: ==a tireoide fabrica demais== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1489]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1489
+   },
+   "questoes": [],
+   "resumo": "tireoide#todo-hipertireoidismo-e-tireotoxicose-o-contrario-nao"
+  },
+  {
+   "id": "tireo-37",
+   "frente": "Tireoide dolorosa após virose, com T4 alto. Como está a captação de iodo, e o metimazol funciona?",
+   "verso": "Captação ==baixa==. Metimazol ==não funciona==: o hormônio vazou de uma tireoidite [[Nelson, 22ª ed., cap. 604, p. 3411]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 604",
+    "pagina": 3411
+   },
+   "questoes": [],
+   "resumo": "tireoide#todo-hipertireoidismo-e-tireotoxicose-o-contrario-nao"
+  },
+  {
+   "id": "tireo-38",
+   "frente": "Qual é a principal causa de hipertireoidismo na criança, e que anticorpo a produz?",
+   "verso": "==Doença de Graves==. O ==TRAb==, que liga o receptor do TSH sem parar [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1489]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1489
+   },
+   "questoes": [],
+   "resumo": "tireoide#graves-a-causa-que-quase-sempre-e-a-certa"
+  },
+  {
+   "id": "tireo-39",
+   "frente": "Doença de Graves na criança: qual é o remédio de escolha, e qual é contraindicado?",
+   "verso": "Escolha: ==metimazol==. Contraindicado: ==propiltiouracil==, pelo risco de lesão grave do fígado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1490]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1490
+   },
+   "questoes": [],
+   "resumo": "tireoide#tratar-graves-e-nao-perder-a-febre-de-vista"
+  },
+  {
+   "id": "tireo-40",
+   "frente": "Adolescente em uso de metimazol com febre e dor de garganta. Em que pensar, e que exame pedir?",
+   "verso": "==Agranulocitose==. ==Hemograma com urgência== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1490 e 1491]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1490 e 1491"
+   },
+   "questoes": [],
+   "resumo": "tireoide#febre-e-dor-de-garganta-em-quem-toma-metimazol"
+  },
+  {
+   "id": "tireo-41",
+   "frente": "Mãe com doença de Graves sem tratamento. O que esperar no recém-nascido?",
+   "verso": "==Tireotoxicose==: o ==TRAb atravessa a placenta== e acelera a tireoide do bebê [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1489]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1489
+   },
+   "questoes": [
+    "tep-2010-24"
+   ],
+   "resumo": "tireoide#o-bebe-da-mae-com-graves"
+  },
+  {
+   "id": "tireo-42",
+   "frente": "Mãe com Graves que usa antitireoidiano: por que o hipertireoidismo do bebê pode surgir só depois?",
+   "verso": "O ==remédio da mãe freia a tireoide do bebê== e acaba em ==3 a 7 dias==. O anticorpo fica [[Nelson, 22ª ed., cap. 606, p. 3421]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 606",
+    "pagina": 3421
+   },
+   "questoes": [],
+   "resumo": "tireoide#duas-coisas-atravessam-a-placenta"
+  },
+  {
+   "id": "tireo-43",
+   "frente": "Mãe com Graves já operada da tireoide: o recém-nascido ainda corre risco?",
+   "verso": "==Sim==. A glândula saiu, mas o ==anticorpo pode persistir== [[Nelson, 22ª ed., cap. 606, p. 3421]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 606",
+    "pagina": 3421
+   },
+   "questoes": [],
+   "resumo": "tireoide#duas-coisas-atravessam-a-placenta"
+  },
+  {
+   "id": "tireo-44",
+   "frente": "Adolescente com nódulo de 2 cm na tireoide, sem sintomas. Que exame define a conduta?",
+   "verso": "==Punção com agulha guiada por ultrassom==. Ela cabe no nódulo sólido de 1 cm ou mais [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1493]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1493
+   },
+   "questoes": [
+    "tep-2006-15"
+   ],
+   "resumo": "tireoide#a-ordem-de-hoje"
+  },
+  {
+   "id": "tireo-45",
+   "frente": "Nódulo de tireoide com TSH suprimido. Que exame fazer, e o que a captação alta indica?",
+   "verso": "==Cintilografia==. Captação alta: nódulo autônomo, com ==risco baixo de câncer== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1492]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1492
+   },
+   "questoes": [],
+   "resumo": "tireoide#a-ordem-de-hoje"
+  },
+  {
+   "id": "tireo-46",
+   "frente": "Qual é o câncer de tireoide mais comum na criança, e como é o prognóstico?",
+   "verso": "==Papilífero==. Ele se espalha cedo para linfonodos, mas o ==prognóstico é ótimo== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1491]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": 1491
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-cancer-que-se-espalha-e-tem-bom-prognostico"
+  },
+  {
+   "id": "tireo-47",
+   "frente": "Carcinoma medular de tireoide: que gene está mutado e qual é o marcador no sangue?",
+   "verso": "Gene ==RET==. Marcador: ==calcitonina== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1491 e 1492]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7",
+    "pagina": "1491 e 1492"
+   },
+   "questoes": [],
+   "resumo": "tireoide#o-medular-e-o-gene-ret"
+  }
+ ]
+}

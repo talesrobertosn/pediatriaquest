@@ -1,0 +1,629 @@
+{
+ "area": "Endocrinologia",
+ "subtema": "Diabetes e cetoacidose",
+ "cartoes": [
+  {
+   "id": "diabe-01",
+   "frente": "Quais são as três partes do quadro clássico do diabetes tipo 1?",
+   "verso": "==Poliúria, sede e perda de peso== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1456]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1456
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#sede-xixi-e-perda-de-peso-como-confirmar"
+  },
+  {
+   "id": "diabe-02",
+   "frente": "Jovem sem obesidade, com avó e mãe diabéticas desde cedo. Que tipo de diabetes, e qual é a herança?",
+   "verso": "==MODY==, de herança ==dominante== [[Nelson, 22ª ed., cap. 629, p. 3543]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3543
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#os-diabetes-de-um-gene-so"
+  },
+  {
+   "id": "diabe-03",
+   "frente": "Diabetes que começa antes dos 6 meses de vida. Que exame pedir, e por que isso muda o tratamento?",
+   "verso": "==Teste genético==. Muitos têm defeito no canal de potássio da célula beta e ==respondem à sulfonilureia== [[Nelson, 22ª ed., cap. 629, p. 3543]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3543
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#os-diabetes-de-um-gene-so"
+  },
+  {
+   "id": "diabe-04",
+   "frente": "Diabetes neonatal com atraso do desenvolvimento e epilepsia. Qual é o nome?",
+   "verso": "==Síndrome DEND== [[Nelson, 22ª ed., cap. 629, p. 3543]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3543
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#os-diabetes-de-um-gene-so"
+  },
+  {
+   "id": "diabe-05",
+   "frente": "Obesidade exclui diabetes tipo 1, e cetoacidose exclui tipo 2?",
+   "verso": "==Não, nenhuma das duas==. A cetoacidose pode abrir o quadro do tipo 2 no adolescente [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1466]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1466
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#quando-o-peso-engana"
+  },
+  {
+   "id": "diabe-06",
+   "frente": "Glicemia de jejum e hemoglobina glicada: que valores definem diabetes?",
+   "verso": "Jejum: ==126 mg/dL ou mais==. Glicada: ==6,5% ou mais== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1457]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1457
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#os-numeros-do-diagnostico"
+  },
+  {
+   "id": "diabe-07",
+   "frente": "Criança com sede, emagrecimento e glicemia ao acaso de 260. Precisa de teste de tolerância?",
+   "verso": "==Não==. Com sintomas clássicos, ==200 mg/dL ou mais a qualquer hora== fecha o diagnóstico [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1456]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1456
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#os-numeros-do-diagnostico"
+  },
+  {
+   "id": "diabe-08",
+   "frente": "Em que situações não usar a hemoglobina glicada para diagnosticar diabetes?",
+   "verso": "Na ==hemólise e na falta de ferro==. Nelas, usar só a glicemia [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1457]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1457
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#quando-nao-confiar-na-hemoglobina-glicada"
+  },
+  {
+   "id": "diabe-09",
+   "frente": "O que define os estágios 1, 2 e 3 do diabetes tipo 1?",
+   "verso": "1: ==dois ou mais autoanticorpos com glicemia normal==. 2: ==glicemia de pré-diabetes==. 3: ==glicemia de diabetes com sintomas== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1459]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1459
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#a-doenca-comeca-muito-antes-da-sede"
+  },
+  {
+   "id": "diabe-10",
+   "frente": "Quais são os quatro autoanticorpos do diabetes tipo 1, e qual aparece primeiro?",
+   "verso": "==Anti-insulina==, o primeiro, ==anti-GAD, anti-IA2 e anti-ZnT8== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1459]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1459
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#os-autoanticorpos"
+  },
+  {
+   "id": "diabe-11",
+   "frente": "Que células destroem a célula beta no diabetes tipo 1?",
+   "verso": "Os ==linfócitos T==. Os autoanticorpos só marcam o ataque [[Nelson, 22ª ed., cap. 629, p. 3522]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3522
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#os-autoanticorpos"
+  },
+  {
+   "id": "diabe-12",
+   "frente": "Diabetes tipo 1: que duas doenças autoimunes procurar mesmo sem sintomas?",
+   "verso": "==Tireoidite de Hashimoto e doença celíaca== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1465]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1465
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#as-doencas-que-vem-junto"
+  },
+  {
+   "id": "diabe-13",
+   "frente": "Criança com diabetes, insulina bem usada e hipoglicemias sem explicação. Que doença pesquisar?",
+   "verso": "==Doença celíaca== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1465]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1465
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#as-doencas-que-vem-junto"
+  },
+  {
+   "id": "diabe-14",
+   "frente": "No esquema basal-bolo, o que faz a insulina basal e o que fazem os bolos?",
+   "verso": "Basal: ==freia a produção de glicose do fígado==. Bolos: ==cobrem o carboidrato e corrigem a glicemia alta== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1461
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#imitar-o-pancreas-a-insulina-de-todo-dia"
+  },
+  {
+   "id": "diabe-15",
+   "frente": "Insulinas lispro, NPH e glargina: qual não tem pico, e qual serve para bolo?",
+   "verso": "Sem pico: ==glargina==. Bolo: ==lispro==. A NPH é basal com pico [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11, cap. 4",
+    "pagina": 655
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#qual-insulina-faz-o-que"
+  },
+  {
+   "id": "diabe-16",
+   "frente": "Quanto tempo antes de comer se aplica a insulina regular?",
+   "verso": "==30 minutos== [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 655]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11, cap. 4",
+    "pagina": 655
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#qual-insulina-faz-o-que"
+  },
+  {
+   "id": "diabe-17",
+   "frente": "Por que a dose de insulina sobe na puberdade, e para quanto vai?",
+   "verso": "Os ==hormônios do crescimento brigam com a insulina==. Vai para ==1 a 2 U/kg/dia== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1462]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1462
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#quanto-dar-por-dia"
+  },
+  {
+   "id": "diabe-18",
+   "frente": "Diabetes tipo 1 recente e hipoglicemia com a mesma dose de insulina. O que é, e o que fazer?",
+   "verso": "==Lua de mel==. ==Reduzir a dose==, sem abandonar o tratamento [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1460]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1460
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#a-lua-de-mel-nao-e-cura"
+  },
+  {
+   "id": "diabe-19",
+   "frente": "Contagem de carboidrato: o que são a razão insulina e carboidrato e o fator de sensibilidade?",
+   "verso": "Razão: ==gramas que 1 unidade cobre==. Fator: ==quanto 1 unidade abaixa a glicemia== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1462]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1462
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#contar-carboidrato-e-corrigir"
+  },
+  {
+   "id": "diabe-20",
+   "frente": "Qual é a meta de hemoglobina glicada na criança com diabetes tipo 1?",
+   "verso": "==Abaixo de 7%==, se isso não custar hipoglicemia [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1461
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#aonde-se-quer-chegar"
+  },
+  {
+   "id": "diabe-21",
+   "frente": "Criança em uso de insulina com suor frio e dor de cabeça de madrugada e glicemia alta de manhã. O que é?",
+   "verso": "==Efeito Somogyi==: rebote depois da ==hipoglicemia da madrugada== [[Nelson, 22ª ed., cap. 629, p. 3534]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3534
+   },
+   "questoes": [
+    "tep-2005-27"
+   ],
+   "resumo": "diabetes-e-cetoacidose#tres-motivos-para-acordar-com-a-glicemia-alta"
+  },
+  {
+   "id": "diabe-22",
+   "frente": "Glicemia alta ao acordar: que exame separa efeito Somogyi, alvorecer e insulina que acabou?",
+   "verso": "A ==glicemia da madrugada==. ==Baixa só no Somogyi== [[Nelson, 22ª ed., cap. 629, p. 3534]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3534
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#tres-motivos-para-acordar-com-a-glicemia-alta"
+  },
+  {
+   "id": "diabe-23",
+   "frente": "Na criança com diabetes, a partir de que glicemia há alerta de hipoglicemia, e o que define a grave?",
+   "verso": "Alerta: ==70 mg/dL==. Grave: ==precisa que outra pessoa a socorra== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1463
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#hipoglicemia-em-quem-usa-insulina"
+  },
+  {
+   "id": "diabe-24",
+   "frente": "Diabético inconsciente em casa por hipoglicemia. Qual é o remédio, e em que dose?",
+   "verso": "==Glucagon== no músculo ou sob a pele: ==0,5 mg abaixo de 25 kg e 1 mg acima== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1464]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1464
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#hipoglicemia-em-quem-usa-insulina"
+  },
+  {
+   "id": "diabe-25",
+   "frente": "Criança com diabetes tipo 1, febre e pouca comida. Pode suspender a insulina basal?",
+   "verso": "==Nunca==. A doença ==costuma aumentar a necessidade== de insulina [[Tratado SBP, 4ª ed. (2017), vol. 1, seção 11, cap. 4, p. 659]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11, cap. 4",
+    "pagina": 659
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#febre-vomito-e-insulina"
+  },
+  {
+   "id": "diabe-26",
+   "frente": "Por que a falha da bomba de insulina leva depressa à cetoacidose?",
+   "verso": "Ela ==só usa insulina rápida==, sem reserva sob a pele [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 479]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47",
+    "pagina": 479
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#febre-vomito-e-insulina"
+  },
+  {
+   "id": "diabe-27",
+   "frente": "Quando começar a procurar complicações crônicas no diabetes tipo 2?",
+   "verso": "==No diagnóstico==, porque ninguém sabe há quanto tempo a glicemia está alta [[Nelson, 22ª ed., cap. 629, p. 3537]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3537
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#o-que-procurar-em-quem-ja-tem-diabetes"
+  },
+  {
+   "id": "diabe-28",
+   "frente": "Qual é o primeiro sinal de lesão renal no diabetes, e como confirmar?",
+   "verso": "==Albumina em pequena quantidade na urina==. Confirmar com ==duas amostras alteradas em três==, em 3 a 6 meses [[Nelson, 22ª ed., cap. 629, p. 3537]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3537
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#o-que-procurar-em-quem-ja-tem-diabetes"
+  },
+  {
+   "id": "diabe-29",
+   "frente": "Diabetes tipo 2 estável, sem sintomas e com glicada abaixo de 8,5%. Com que remédio começar?",
+   "verso": "==Metformina==, junto da mudança de hábitos. Não esperar só pelos hábitos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1466]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1466
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#tipo-2-como-comecar"
+  },
+  {
+   "id": "diabe-30",
+   "frente": "Adolescente com obesidade, acantose e cetose. Com que remédio começar?",
+   "verso": "==Insulina==. A metformina entra depois de corrigida a acidose [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1466]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4",
+    "pagina": 1466
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#tipo-2-como-comecar"
+  },
+  {
+   "id": "diabe-31",
+   "frente": "Quais são os três critérios de cetoacidose diabética?",
+   "verso": "==Glicemia acima de 200 mg/dL, pH abaixo de 7,3 ou bicarbonato abaixo de 15, e cetonas== no sangue ou na urina [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7",
+    "pagina": 217
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#os-tres-criterios"
+  },
+  {
+   "id": "diabe-32",
+   "frente": "Criança com vômitos, desidratada, que respira fundo e urina muito. Que exame fazer?",
+   "verso": "==Glicemia capilar==. Pensar em ==cetoacidose== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7",
+    "pagina": 217
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#cetoacidose-reconhecer-graduar-e-fazer-as-contas"
+  },
+  {
+   "id": "diabe-33",
+   "frente": "O que gradua a gravidade da cetoacidose: a glicemia ou a acidose?",
+   "verso": "A ==acidose==, por pH e bicarbonato. Glicemia mais alta não quer dizer caso mais grave [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47",
+    "pagina": 481
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#quem-da-a-gravidade-e-a-acidose"
+  },
+  {
+   "id": "diabe-34",
+   "frente": "Como se calcula o ânion gap, e qual é o normal?",
+   "verso": "==Sódio menos a soma de cloro e bicarbonato==. Normal: ==12, com 2 para mais ou para menos== [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 482]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47",
+    "pagina": 482
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#tres-contas-de-beira-de-leito"
+  },
+  {
+   "id": "diabe-35",
+   "frente": "Cetoacidose tratada com muito soro fisiológico: a acidose persiste e o ânion gap está normal. O que é?",
+   "verso": "==Acidose hiperclorêmica== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 220]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7",
+    "pagina": 220
+   },
+   "questoes": [
+    "tep-2001-58"
+   ],
+   "resumo": "diabetes-e-cetoacidose#quando-a-acidose-fica-e-o-anion-gap-fecha"
+  },
+  {
+   "id": "diabe-36",
+   "frente": "Cetoacidose sem choque: qual é a primeira conduta, e quanto o Tratado indica?",
+   "verso": "==Soro fisiológico a 0,9%, 20 mL/kg== em 30 a 60 minutos. A insulina vem depois [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7",
+    "pagina": 218
+   },
+   "questoes": [
+    "tep-2002-57"
+   ],
+   "resumo": "diabetes-e-cetoacidose#quanto-soro-em-cada-livro"
+  },
+  {
+   "id": "diabe-37",
+   "frente": "Por que hidratar é tão importante quanto dar insulina na cetoacidose?",
+   "verso": "A ==insulina só chega às células se o sangue circular bem== [[Pronto-Socorro USP, cap. 52, p. 901]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52",
+    "pagina": 901
+   },
+   "questoes": [
+    "tep-1999-38"
+   ],
+   "resumo": "diabetes-e-cetoacidose#primeira-hora-agua"
+  },
+  {
+   "id": "diabe-38",
+   "frente": "No tratamento da cetoacidose, o que deve acontecer com o sódio medido enquanto a glicose cai?",
+   "verso": "==Deve subir==. Se não sobe, há ==água livre demais== e risco para o cérebro [[Nelson, 22ª ed., cap. 629, p. 3526]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3526
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#o-que-vigiar"
+  },
+  {
+   "id": "diabe-39",
+   "frente": "Por que o potássio pode vir normal na cetoacidose se o corpo está pobre dele?",
+   "verso": "==Acidose e falta de insulina o empurram para fora das células==. Com a insulina, ele despenca no sangue [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7",
+    "pagina": 219
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#o-potassio-engana"
+  },
+  {
+   "id": "diabe-40",
+   "frente": "Cetoacidose com potássio de 2,8. Ligar a insulina já?",
+   "verso": "==Não. Repor potássio primeiro==. Abaixo de 3,5, a insulina espera [[Pronto-Socorro USP, cap. 52, p. 906]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52",
+    "pagina": 906
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#o-potassio-engana"
+  },
+  {
+   "id": "diabe-41",
+   "frente": "Cetoacidose: que insulina usar, por que via e quando começar?",
+   "verso": "==Regular, na veia, em infusão contínua, 1 hora depois do início do soro== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7",
+    "pagina": 218
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#insulina-quando-quanto-e-por-que-sem-dose-de-ataque"
+  },
+  {
+   "id": "diabe-42",
+   "frente": "Por que não dar dose de ataque de insulina na cetoacidose?",
+   "verso": "==Não apressa a melhora== e aumenta o risco de ==hipocalemia e hipoglicemia== [[Nelson, 22ª ed., cap. 629, p. 3524]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 629",
+    "pagina": 3524
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#insulina-quando-quanto-e-por-que-sem-dose-de-ataque"
+  },
+  {
+   "id": "diabe-43",
+   "frente": "Cetoacidose em tratamento: glicemia caiu para 215, mas as cetonas seguem altas. O que fazer?",
+   "verso": "==Manter a insulina e acrescentar glicose ao soro== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7",
+    "pagina": 218
+   },
+   "questoes": [
+    "tep-2015-15"
+   ],
+   "resumo": "diabetes-e-cetoacidose#a-glicose-caiu-mas-a-acidose-ficou"
+  },
+  {
+   "id": "diabe-44",
+   "frente": "Por que a fita de urina pode parecer piorar enquanto a cetoacidose melhora?",
+   "verso": "O ==beta-hidroxibutirato==, que ela não enxerga, ==vira acetoacetato==, que ela enxerga [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7",
+    "pagina": 218
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#quando-acabou-e-como-passar-para-a-pele"
+  },
+  {
+   "id": "diabe-45",
+   "frente": "Cetoacidose em tratamento com dor de cabeça, sonolência, pulso lento e pressão alta. Diagnóstico e conduta?",
+   "verso": "==Edema cerebral==. ==Manitol ou salina a 3%==, sem esperar a tomografia [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 488]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47",
+    "pagina": 488
+   },
+   "questoes": [
+    "tep-2018-30"
+   ],
+   "resumo": "diabetes-e-cetoacidose#edema-cerebral-raro-e-muito-grave"
+  },
+  {
+   "id": "diabe-46",
+   "frente": "Qual é a principal causa de morte na cetoacidose da criança?",
+   "verso": "==Edema cerebral== [[Pronto-Socorro USP, cap. 52, p. 891]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52",
+    "pagina": 891
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#edema-cerebral-raro-e-muito-grave"
+  },
+  {
+   "id": "diabe-47",
+   "frente": "Estado hiperosmolar: como ficam glicemia, pH, cetonas e osmolalidade?",
+   "verso": "Glicemia ==acima de 600==, pH ==acima de 7,3==, cetonas ==ausentes ou baixas== e osmolalidade ==acima de 320== [[Pronto-Socorro USP, cap. 52, p. 896 e 897]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52",
+    "pagina": "896 e 897"
+   },
+   "questoes": [],
+   "resumo": "diabetes-e-cetoacidose#estado-hiperosmolar-muito-acucar-quase-nenhuma-cetona"
+  }
+ ]
+}
