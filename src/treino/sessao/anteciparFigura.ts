@@ -1,6 +1,6 @@
 type Conexao={saveData?:boolean;effectiveType?:string};
 export function podeAntecipar(caminho:string,conexao?:Conexao){
-  return /^figuras\/[a-z0-9-]+\.png$/i.test(caminho)&&!conexao?.saveData&&
+  return /^figuras\/[a-z0-9-]+\.(?:png|webp)$/i.test(caminho)&&!conexao?.saveData&&
     !["2g","slow-2g"].includes(conexao?.effectiveType??"");
 }
 

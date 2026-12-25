@@ -40,10 +40,24 @@ function montar(quem:Quem, acao:Acao, nome:string, compacto:boolean) {
   const mapa:Folha = mapas[nome as keyof typeof mapas];
   const partes:Record<string,HTMLElement|null> = {};
   const ligar = (id:string) => (el:HTMLElement|null) => { partes[id]=el; };
-  const mover = (id:string, valor:string) => { if(partes[id]) partes[id].style.transform=valor; };
-  const opacidade = (id:string, valor:number) => { if(partes[id]) partes[id].style.opacity=String(valor); };
-  const girar = (id:string, angulo:number) => mover(id,`rotate(${angulo}deg)`);
-  const deslocar = (x:number,y:number) => `translate(${x}%,${y}%)`;
+  // Escrever um estilo refaz a camada. Diferença menor que um vigésimo de grau não se vê e não é escrita.
+  const feito=new WeakMap<HTMLElement,string>();
+  const mover = (id:string, valor:string) => {
+    const el=partes[id];
+    if(!el || feito.get(el)===valor) return;
+    feito.set(el,valor);
+    el.style.transform=valor;
+  };
+  const visiveis=new WeakMap<HTMLElement,number>();
+  const opacidade = (id:string, valor:number) => {
+    const el=partes[id];
+    if(!el || visiveis.get(el)===valor) return;
+    visiveis.set(el,valor);
+    el.style.opacity=String(valor);
+  };
+  const grau=(n:number)=>Math.round(n*20)/20, parte1000=(n:number)=>Math.round(n*1000)/1000;
+  const girar = (id:string, angulo:number) => mover(id,`rotate(${grau(angulo)}deg)`);
+  const deslocar = (x:number,y:number) => `translate(${grau(x)}%,${grau(y)}%)`;
   let t=0, piscar=1.6+Math.random()*2, anterior=-1;
   const festa=acao==="comemora" || acao==="vitoria";
   const ritmo={gigi:1.65,pepe:2.4,tata:1.42}[quem];
@@ -64,23 +78,23 @@ function montar(quem:Quem, acao:Acao, nome:string, compacto:boolean) {
     const cheira=acao==="fareja" ? pulso(t%5,.36,3.6)*(1+.18*sin(t*14)) : 0;
     const cauda=acao==="fareja" ? 2.2*pulso(t%5,.7,3.84)-.7*pulso(t%5,3.54,4.58) : 0;
     const procura=acao==="pagina" ? -1.9*pulso(t%5,2.72,4.31)+.65*pulso(t%5,4.19,4.88) : 0;
-    mover("tronco",`scaleY(${1+.012*ar+.035*alegria}) rotate(${.36*ar+olhar*.37+(jogo?.corpo??0)+(reacao?.corpo??0)}deg)`);
-    mover("rosto",deslocar(0,-.7*cheira+(jogo?.altura??0)+(reacao?.altura??0))+` rotate(${ar*.65+olhar*.45-2*vira+1.6*cheira-empurra+procura+(jogo?.cabeca??0)+(reacao?.cabeca??0)}deg)`);
+    mover("tronco",`scaleY(${parte1000(1+.012*ar+.035*alegria)}) rotate(${grau(.36*ar+olhar*.37+(jogo?.corpo??0)+(reacao?.corpo??0))}deg)`);
+    mover("rosto",deslocar(0,-.7*cheira+(jogo?.altura??0)+(reacao?.altura??0))+` rotate(${grau(ar*.65+olhar*.45-2*vira+1.6*cheira-empurra+procura+(jogo?.cabeca??0)+(reacao?.cabeca??0))}deg)`);
     girar("orelha",sin(t*15)*pulso(t%4.7,2,2.8)*4+ar-procura+(jogo?.orelha??0));
     girar("cauda",(quem==="tata" ? 1 : 7)*sin(ritmo*t-.8)+cheira*1.1+cauda+(jogo?.cauda??0));
     if (t>piscar+.17) piscar=t+1.9+Math.random()*4;
     opacidade("olhos",t>=piscar && t<piscar+.13 ? 1 : 0);
-    mover("boca",`scaleY(${1+.04*ar+.08*alegria+(jogo?.boca??0)})`);
-    mover("nariz",`scale(${1+.09*cheira+(jogo?.nariz??0)})`);
+    mover("boca",`scaleY(${parte1000(1+.04*ar+.08*alegria+(jogo?.boca??0))})`);
+    mover("nariz",`scale(${parte1000(1+.09*cheira+(jogo?.nariz??0))})`);
     if (acao==="aceno") {
       girar("braco",(quem==="gigi"?1:-1)*gesto*(4+sin(t*14)*4));
     } else if (acao==="vitoria") {
       girar("braco",4*alegria);
       girar("outro",-4*alegria);
     } else if (nome.startsWith("investiga")) girar("braco",(acao==="lupa"?-2:4)*gesto);
-    else if (quem==="pepe" && nome==="pepe") mover("braco",`rotate(${10*empurra}deg)`);
+    else if (quem==="pepe" && nome==="pepe") mover("braco",`rotate(${grau(10*empurra)}deg)`);
     if (quem==="pepe") mover("objeto",deslocar(-8*empurra,0));
-    mover("trofeu",`scaleY(${1+.017*alegria})`);
+    mover("trofeu",`scaleY(${parte1000(1+.017*alegria)})`);
     if (acao==="pagina") {
       const f=(t%5-.86)*12;
       const atual=f>=0 && f<10 ? Math.floor(f) : -1;

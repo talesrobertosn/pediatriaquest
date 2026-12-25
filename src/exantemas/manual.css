@@ -10,6 +10,7 @@
 main:has(.ex) {
   max-width: 1400px;
   padding-top: 14px;
+  min-height: calc(100svh - 64px); /* o rodapé não sobe e desce enquanto os casos carregam */
 }
 .ex * {
   min-width: 0;

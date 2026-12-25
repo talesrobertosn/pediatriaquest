@@ -9,7 +9,7 @@ export function validarPacote(p:Pacote){
   if(!p||!/^([a-f0-9]{12})$/.test(p.versao)||!Array.isArray(p.arquivos))throw Error();
   const nomes=new Set<string>();
   for(const a of p.arquivos){
-    if(typeof a.nome!=="string"||!/^(?:index\.html|leituras\/(?:indice|comentarios|(?:indice|resumo|busca|previas|comentarios)-[a-f0-9]{20})\.json|flashcards\/(?:indice|[\w-]+\/[\w-]+)\.json|(?:investiga|exantemas)\/(?:achados|doencas|casos)\.json|vacinas\/calendario\.json|treino\.json|biblioteca-tep\.json|gigi[\w-]*\.png|assets\/[\w.-]+\.(?:js|css|webp|woff2)|figuras\/[\w-]+\/[\w-][\w.-]*\.jpeg|provas\/(?:catalogo|temas|indicadores|acertos)\.json|provas\/figuras\/[\w-]+\.png|provas\/comentarios\/[\w-]+\.json)$/.test(a.nome)||
+    if(typeof a.nome!=="string"||!/^(?:index\.html|leituras\/(?:indice|comentarios|(?:indice|resumo|busca|previas|comentarios)-[a-f0-9]{20})\.json|flashcards\/(?:indice|[\w-]+\/[\w-]+)\.json|(?:investiga|exantemas)\/(?:achados|doencas|casos)\.json|vacinas\/calendario\.json|treino\.json|biblioteca-tep\.json|gigi[\w-]*\.png|assets\/[\w.-]+\.(?:js|css|webp|woff2)|figuras\/[\w-]+\/[\w-][\w.-]*\.jpeg|provas\/(?:catalogo|temas|indicadores|acertos)\.json|provas\/figuras\/[\w-]+\.(?:png|webp)|provas\/comentarios\/[\w-]+\.json)$/.test(a.nome)||
       !Number.isSafeInteger(a.bytes)||a.bytes<1||!/^sha256-[A-Za-z0-9+/]{43}=$/.test(a.integridade)||nomes.has(a.nome))throw Error();
     nomes.add(a.nome);
   }

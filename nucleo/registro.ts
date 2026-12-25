@@ -1,25 +1,15 @@
 // Lista única das ferramentas do Ped Questões.
 
-import { contas } from "./contas.js";
-import { crescimento } from "./crescimento.js";
-import { escores } from "./escores.js";
-import { phoenixFerramenta } from "./phoenixFerramenta.js";
-import { pressao } from "./pressao.js";
-import { alvarado, capurroSomatico, pram } from "./escoresArtigos.js";
-import { asmaNih, asmaWood, pas } from "./escoresLivros.js";
-import { anestesicoLocal, sedacaoAnalgesia } from "./sedacao.js";
-import { sequenciaRapida } from "./sequencia.js";
-import { tuboTraqueal } from "./tubo.js";
+import { curvas } from "./registroCurvas.js";
+import { iniciais, seguintes } from "./registroDemais.js";
+import { EM_CONFERENCIA } from "./conferencia.js";
 import type { Ferramenta } from "./tipos.js";
 
 const todas: Ferramenta[] = [
-  ...escores, ...contas, ...crescimento, pressao, phoenixFerramenta,
-  tuboTraqueal, sequenciaRapida, sedacaoAnalgesia, anestesicoLocal, pas, asmaNih, asmaWood, capurroSomatico, alvarado, pram
+  ...iniciais, ...curvas, ...seguintes
 ];
 
-// Fora do site até a pediatra conferir (22/12/2026). As três de dose não tiveram segunda leitura independente
-// concluída, e a tabela do PRAM não pôde ser conferida na fonte. Para liberar, tirar o id daqui.
-export const EM_CONFERENCIA = ["sequencia-rapida", "sedacao-analgesia", "anestesico-local", "pram"];
+export { EM_CONFERENCIA };
 
 export const ferramentas = todas.filter((f) => !EM_CONFERENCIA.includes(f.id));
 
