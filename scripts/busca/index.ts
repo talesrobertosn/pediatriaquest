@@ -1,3 +1,4 @@
+import {outrosNomes} from "../../src/sitePublico.ts";
 import {temaSalvo} from "../tema.ts";
 import {existsSync,readFileSync} from "node:fs";
 import {ferramentas} from "../../nucleo/registro.ts";
@@ -108,7 +109,7 @@ export function paginasDeBusca(base:string):PaginaDeBusca[]{
     const url=base+caminho,imagem=base+"blog/biblioteca-dia.webp",completo=titulo.length>65?titulo.replace(/(:| com) gabarito$/,""):titulo.length>50?titulo:titulo+" | Ped Questões",resumo=encurtar(descricao,158);
     const passos:[string,string][]=[["","Ped Questões"],...trilha,[caminho,h1]];
     const dados=[{"@context":"https://schema.org","@type":tipo,name:titulo,description:resumo,url,inLanguage:"pt-BR",isPartOf:{"@type":"WebSite",name:"Ped Questões",url:base},
-      publisher:{"@type":"Organization",name:"Ped Questões",url:base,logo:base+"gigi-q-512.png"},audience:{"@type":"EducationalAudience",educationalRole:"student"}},
+      publisher:{"@type":"Organization","@id":base+"#organizacao",name:"Ped Questões",alternateName:outrosNomes,url:base,logo:base+"gigi-q-512.png"},audience:{"@type":"EducationalAudience",educationalRole:"student"}},
       {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:passos.map(([item,name],i)=>({"@type":"ListItem",position:i+1,name,item:base+item}))}];
     saida.push({caminho,titulo:completo,descricao:resumo,html:`<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
@@ -132,7 +133,7 @@ ${dados.map(d=>`<script type="application/ld+json">${json(d)}</script>`).join("\
 <article><h1>${escapar(h1)}</h1>
 ${corpo}
 </article></main>
-<footer><nav aria-label="Todas as áreas">${RODAPE.map(([c,r])=>a(c,r)).join("")}</nav><p>Ped Questões. Material de estudo para médicos e estudantes de medicina. Não substitui o julgamento clínico.</p></footer>
+<footer><nav aria-label="Todas as áreas">${RODAPE.map(([c,r])=>a(c,r)).join("")}</nav><p>Ped Questões, também escrito PedQuestões. Material de estudo para médicos e estudantes de medicina. Não substitui o julgamento clínico.</p></footer>
 </body></html>`});
   }
 

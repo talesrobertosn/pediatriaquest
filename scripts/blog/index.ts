@@ -82,7 +82,7 @@ ${guia.passos.map(([t,...ps],i)=>`<h2 id="passo-${i+1}">${escapar(t)}</h2>${ps.m
 </article>`:""}
 <section class="guias"><h2>${guia?"Continue a leitura":"Por onde começar?"}</h2><div class="grade">${cards}</div></section>
 <section><h2>Estude por prova</h2><p>${[["tep/","TEP"],["residencia-r4-pediatria/","Residência R4"],["residencia-r1-pediatria/","Residência R1"],["provas-anteriores/","Provas anteriores com gabarito"],["questoes/","Questões por tema"],["resumos/","Resumos de pediatria"],["curso-preparatorio-tep/","Curso preparatório para o TEP"]].map(([c,r])=>`<a href="${site}${c}">${r}</a>`).join(" · ")}</p></section>
-</main><footer>Ped Questões · Guia de estudo para o TEP <a href="${site}o-que-e-o-ped-questoes/">O que é o Ped Questões</a></footer>
+</main><footer>Ped Questões, também escrito PedQuestões · Guia de estudo para o TEP <a href="${site}o-que-e-o-ped-questoes/">O que é o Ped Questões</a></footer>
 </body></html>`;
     arquivos.set("blog/"+pasta+"index.html",html);
     urls.push(`<url><loc>${url}</loc><image:image><image:loc>${imagem}</image:loc></image:image></url>`);

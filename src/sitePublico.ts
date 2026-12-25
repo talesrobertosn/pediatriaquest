@@ -5,12 +5,14 @@ export const dominio="https://pedquestoes.com.br/";
 type Livro={id:string;titulo:string;area:string};
 type Pagina={titulo:string;descricao:string;caminho?:string;nome?:string};
 const marca=" | Ped Questões";
+/** As outras formas de escrever o nome, com e sem espaço e acento, para o Google juntar todas ao mesmo site. */
+export const outrosNomes=["PedQuestões","Ped Questoes","PedQuestoes","pedquestoes","pedquestoes.com.br"];
 /** O Google corta o título perto de 60 letras: o assunto vem primeiro e a marca só entra se couber. */
 const tituloDoResumo=(t:string)=>[t+": resumo de pediatria"+marca,t+": resumo de pediatria",t+": resumo"].find(x=>x.length<=62)??t+": resumo";
 
 export function paginasPublicas(livros:Livro[]):Pagina[]{
   return [
-    {caminho:"",titulo:"Ped Questões | Pediatria para TEP, R4, Revalida e concursos",descricao:"Mais de "+milQuestoes+" mil questões de pediatria: TEP, residência R4 e R1, Revalida, concursos e simulados, com resumos e cronograma de revisão."},
+    {caminho:"",titulo:"Ped Questões | Pediatria para TEP, R4, Revalida e concursos",descricao:"Ped Questões (PedQuestões): mais de "+milQuestoes+" mil questões de pediatria do TEP, residência R4 e R1, Revalida, concursos e simulados, com resumos e cronograma."},
     {caminho:"temas/",titulo:"Temas que mais caem no TEP | Ped Questões",descricao:"Veja quais assuntos apareceram com mais frequência nas provas de Pediatria e escolha o que revisar por área e período."},
     {caminho:"vacinas/",titulo:"Calendário vacinal infantil por idade | Ped Questões",descricao:"Calendário de vacinação da criança por idade para estudo, com PNI, SBP e SBIm lado a lado e a fonte de cada informação."},
     {caminho:"resumos/",titulo:"Resumos de Pediatria para o TEP | Ped Questões",descricao:"Explore a biblioteca por área, encontre um assunto e retome a leitura dos resumos para a prova de título em Pediatria."},
@@ -56,10 +58,10 @@ export function paginaAtual(rota:string[],livros:Livro[],ferramentas:typeof __FE
 }
 
 export function dados(p:Pagina,base:string){
-  const organizacao={"@type":"Organization","@id":base+"#organizacao",name:"Ped Questões",url:base,logo:{"@type":"ImageObject",url:base+"gigi-q-512.png",width:512,height:512}};
+  const organizacao={"@type":"Organization","@id":base+"#organizacao",name:"Ped Questões",alternateName:outrosNomes,url:base,logo:{"@type":"ImageObject",url:base+"gigi-q-512.png",width:512,height:512}};
   return {"@context":"https://schema.org","@type":p.caminho?"WebPage":"WebSite",
     // O nome do site na busca do Google sai daqui: o oficial e as outras formas de escrever (como no Orto).
-    name:p.caminho?p.titulo:"Ped Questões",...(p.caminho?{}:{alternateName:["PedQuestões","Ped Questoes","PedQuestoes","pedquestoes","pedquestoes.com.br"]}),description:p.descricao,url:base+p.caminho,inLanguage:"pt-BR",image:base+"blog/biblioteca-dia.webp",publisher:organizacao,
+    name:p.caminho?p.titulo:"Ped Questões",...(p.caminho?{}:{alternateName:outrosNomes}),description:p.descricao,url:base+p.caminho,inLanguage:"pt-BR",image:base+"blog/biblioteca-dia.webp",publisher:organizacao,
     ...(p.nome?{breadcrumb:{"@type":"BreadcrumbList",itemListElement:[["Ped Questões",""],["Resumos de Pediatria","resumos/"],[p.nome,p.caminho]].map(([name,c],i)=>({"@type":"ListItem",position:i+1,name,item:base+c}))}}:{})};
 }
 
