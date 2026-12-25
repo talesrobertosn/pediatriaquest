@@ -3,6 +3,7 @@ import { ArrowLeft, X } from "lucide-react";
 import { investigar, type Grupo, type Doenca, type Caso } from "../../nucleo/investiga";
 import { usarSituacao } from "../treino/situacaoConta";
 import { lerConsulta } from "../rota";
+import { janelaDoEndereco, type Janela as JanelaAberta } from "./janela";
 import { CasoClinico } from "./Caso";
 import { casoDoDia, sortearCaso } from "./casos";
 import { Dossie, type Abertura } from "./Dossie";
@@ -120,7 +121,9 @@ function Painel({ grupos, doencas, casos, visitante }: Banco & { visitante: bool
   const sistemaDe = Object.fromEntries(itens.map((i) => [i.id, i.sistema]));
   const idades = grupos.find((g) => g.id === "idade")!.itens;
   const [passos, registrar] = useState<Escolhas[]>(() => [lerQuadro(nomes)]);
-  const [modal, abrir] = useState<Abertura | null>(null);
+  const [janela, guardarJanela] = useState<JanelaAberta<Abertura> | null>(null);
+  const abrir = (ficha: Abertura | null) => guardarJanela(ficha && { conteudo: ficha, endereco: location.hash });
+  const modal = janelaDoEndereco(janela, location.hash);
   const [rodada, repetir] = useState(0);
   const estado = passos[passos.length - 1];
   useEffect(() => {

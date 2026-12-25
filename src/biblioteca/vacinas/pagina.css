@@ -33,6 +33,7 @@
 .vac dialog::backdrop { background: #15102799 }
 body:has(.vac dialog[open]) { overflow: hidden }
 .vac dialog header { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; background: var(--ped-cartao); padding: 14px 0 }
+.vac dialog header button { flex: none }
 .vac dialog h3 { margin: 20px 0 8px }
 .vac dialog a { display: inline-block; padding-block: 10px }
 .vac :is(button,input,summary,a) { scroll-margin-block: 155px 85px }
@@ -62,6 +63,7 @@ body:has(.vac dialog[open]) { overflow: hidden }
 .vac-fontes { margin:14px 0 }
 .vac-fontes button { border-color:var(--ped-traco) }
 .vac-regua, .vac-desafio { border-radius:16px; padding:16px 22px; background:var(--ped-marca-veu) }
+.vac-regua { overflow:clip; overflow-clip-margin:14px }
 .vac-regua .vac-linha { justify-content:center }
 .vac-regua button { font-size:24px; line-height:1; width:44px }
 .vac-regua button:disabled { opacity:.45; cursor:default }
@@ -103,7 +105,7 @@ body:has(.vac dialog[open]) { overflow: hidden }
 .vac-menu summary::-webkit-details-marker { display:none }
 .vac-menu button { position:absolute; z-index:3; top:100%; right:0 }
 .vac-trilho { position:relative; margin:0 13px; --alto:220px; padding-top:var(--alto) }
-.vac-figura { position:absolute; inset:0 8px auto; pointer-events:none }
+.vac-figura { position:absolute; top:0; left:calc(8px + (100% - 16px)*var(--fracao)); width:0; pointer-events:none }
 .vac-figura > div { width:calc(var(--alto)*360/660); transform:translate(-50%,14px) }
 .vac-sombras { position:absolute; inset:0 8px auto; pointer-events:none }
 .vac-sombras img { position:absolute; top:0; width:calc(var(--alto)*360/660); height:auto; transform:translate(-50%,14px); opacity:.2; filter:grayscale(.7) }
@@ -140,7 +142,7 @@ body:has(.vac dialog[open]) { overflow: hidden }
 .vac-idade button { position:relative }
 .vac-idade button::before { content:""; position:absolute; top:-21px; left:50%; width:10px; height:10px; border-radius:50%; background:var(--ped-marca-forte); transform:translateX(-50%) }
 @media (prefers-reduced-motion:no-preference) {
-  :root[data-pausa=false] .vac-figura { transition:transform 140ms ease-out }
+  :root[data-pausa=false] .vac-figura { transition:left 140ms ease-out }
 }
 @media screen and (max-width:740px) {
   .vac-imprimir { display:none }

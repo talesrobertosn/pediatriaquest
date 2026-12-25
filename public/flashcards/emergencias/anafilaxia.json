@@ -1,0 +1,531 @@
+{
+ "area": "Emergências",
+ "subtema": "Anafilaxia",
+ "cartoes": [
+  {
+   "id": "anaf-01",
+   "frente": "Quais são os quatro sistemas que se contam no diagnóstico de anafilaxia?",
+   "verso": "==Pele e mucosa, respiratório, circulatório e digestivo== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 6, p. 1129]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 6 (Alergia alimentar IgE mediada)",
+    "pagina": 1129
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-diagnostico-se-faz-contando-sistemas"
+  },
+  {
+   "id": "anaf-02",
+   "frente": "Critérios clássicos: sem saber nada do alérgeno, o que fecha anafilaxia?",
+   "verso": "==Pele ou mucosa, mais respiração comprometida ou queda da pressão== [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 528]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": 528
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#os-criterios-classicos-tres-portas"
+  },
+  {
+   "id": "anaf-03",
+   "frente": "Critérios clássicos: contato com alérgeno provável. Quantos sistemas precisam aparecer?",
+   "verso": "==Dois ou mais dos quatro==, em minutos a horas [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 528]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": 528
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#os-criterios-classicos-tres-portas"
+  },
+  {
+   "id": "anaf-04",
+   "frente": "Critérios clássicos: contato com alérgeno já conhecido do paciente. Que achado basta sozinho?",
+   "verso": "==Queda da pressão== [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 528]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": 528
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#os-criterios-classicos-tres-portas"
+  },
+  {
+   "id": "anaf-05",
+   "frente": "Critérios de 2020: exposto a alérgeno conhecido e sem nada na pele. O que fecha anafilaxia?",
+   "verso": "==Hipotensão, broncoespasmo ou envolvimento da laringe==. Um deles basta [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1153]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1153
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#os-criterios-de-2020-duas-portas"
+  },
+  {
+   "id": "anaf-06",
+   "frente": "Critérios de 2020: placas na pele de início agudo. O que mais precisa aparecer?",
+   "verso": "==Um entre==: respiração comprometida, queda da pressão ou má perfusão de órgão, ou sintoma digestivo grave [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1153]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1153
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#os-criterios-de-2020-duas-portas"
+  },
+  {
+   "id": "anaf-07",
+   "frente": "Na anafilaxia, que sistólica define hipotensão de 1 mês a 1 ano?",
+   "verso": "==Abaixo de 70 mmHg== [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 528]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": 528
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#que-pressao-e-baixa"
+  },
+  {
+   "id": "anaf-08",
+   "frente": "Na anafilaxia, como calcular o limite da sistólica de 1 a 10 anos?",
+   "verso": "==70 + 2 x idade em anos==. Aos 7 anos, o limite é 84 mmHg [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 528]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": 528
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#que-pressao-e-baixa"
+  },
+  {
+   "id": "anaf-09",
+   "frente": "Conhecendo a pressão habitual da criança, que queda já conta como hipotensão?",
+   "verso": "==Acima de 30%== em relação à habitual [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 528]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": 528
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#que-pressao-e-baixa"
+  },
+  {
+   "id": "anaf-10",
+   "frente": "Lactente com placas, lábios inchados e sibilos 10 minutos após tomar leite, com boa perfusão. É anafilaxia?",
+   "verso": "==Sim.== Pode haver anafilaxia grave sem choque [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1153]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1153
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#sem-choque-sem-pele-sem-fala"
+  },
+  {
+   "id": "anaf-11",
+   "frente": "Que sinais vagos podem ser anafilaxia no bebê?",
+   "verso": "==Choro que não consola, choro rouco, baba, regurgitação e sonolência== [[Pronto-Socorro USP, cap. 6, p. 149 a 151]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6",
+    "pagina": "149 a 151"
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-lactente-nao-conta-que-a-garganta-fechou",
+   "figura": {
+    "arquivo": "figuras/dermatologia/usp-urticaria-placas-fig3.jpeg",
+    "legenda": "Fonte: Pronto-Socorro USP, 4ª ed. (2023), cap. 6, Fig. 3, p. 149 e 1591. Placas vermelhas que se juntam, com o centro mais claro e a borda marcada. Isso é um sistema. Procure o segundo antes de decidir.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "anaf-12",
+   "frente": "Por que perguntar que remédio a família deu antes de chegar?",
+   "verso": "==O anti-histamínico pode apagar as lesões de pele== e esconder a pista [[Pronto-Socorro USP, cap. 6, p. 146]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6",
+    "pagina": 146
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-lactente-nao-conta-que-a-garganta-fechou"
+  },
+  {
+   "id": "anaf-13",
+   "frente": "Que tipo de choque ocorre na anafilaxia?",
+   "verso": "==Distributivo e hipovolêmico==, porque o plasma sai do vaso [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1153]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1153
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#que-choque-e-esse"
+  },
+  {
+   "id": "anaf-14",
+   "frente": "Contraste radiológico pode causar anafilaxia na primeira exposição?",
+   "verso": "==Sim.== Pode esvaziar o mastócito diretamente, sem IgE, e o tratamento é o mesmo [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 7, p. 1135]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 7 (Alergia a medicamentos)",
+    "pagina": 1135
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#nem-toda-anafilaxia-tem-ige"
+  },
+  {
+   "id": "anaf-15",
+   "frente": "Qual é o primeiro medicamento na anafilaxia e onde aplicar?",
+   "verso": "==Adrenalina intramuscular no vasto lateral da coxa== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-que-levar-para-a-prova"
+  },
+  {
+   "id": "anaf-16",
+   "frente": "Existe contraindicação absoluta à adrenalina na anafilaxia?",
+   "verso": "==Não==, segundo o Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#so-ela-age-em-tudo"
+  },
+  {
+   "id": "anaf-17",
+   "frente": "Por que a via intramuscular na coxa, e não a subcutânea ou o deltoide?",
+   "verso": "O nível no sangue ==sobe mais e mais cedo== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#por-que-no-musculo-e-por-que-na-coxa"
+  },
+  {
+   "id": "anaf-18",
+   "frente": "Dose da adrenalina intramuscular na anafilaxia?",
+   "verso": "==0,01 mg/kg==, ou 0,01 mL/kg da ampola pura (1:1.000) [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 6, p. 1130]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 6 (Alergia alimentar IgE mediada)",
+    "pagina": 1130
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#a-dose-sem-errar-a-virgula"
+  },
+  {
+   "id": "anaf-19",
+   "frente": "Qual é o máximo por dose da adrenalina intramuscular, segundo o capítulo de alergia alimentar do Tratado?",
+   "verso": "==0,3 mg antes da puberdade e 0,5 mg no adolescente== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 6, p. 1130]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 6 (Alergia alimentar IgE mediada)",
+    "pagina": 1130
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-teto-os-livros-nao-dizem-o-mesmo"
+  },
+  {
+   "id": "anaf-20",
+   "frente": "De quanto em quanto tempo se pode repetir a adrenalina intramuscular?",
+   "verso": "==5 a 15 minutos==, se a resposta não foi plena [[Pronto-Socorro USP, cap. 6, p. 156]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6",
+    "pagina": 156
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#a-dose-sem-errar-a-virgula"
+  },
+  {
+   "id": "anaf-21",
+   "frente": "Adolescente de 14 anos e 70 kg em anafilaxia: quanto de adrenalina 1:1.000 no músculo?",
+   "verso": "==0,5 mL (0,5 mg)==, o máximo por dose, e não 0,7 mL [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 6, p. 1130]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 6 (Alergia alimentar IgE mediada)",
+    "pagina": 1130
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-teto-os-livros-nao-dizem-o-mesmo"
+  },
+  {
+   "id": "anaf-22",
+   "frente": "Sem balança: dose fixa intramuscular de adrenalina de 6 meses a 6 anos e de 6 a 12 anos, segundo a USP?",
+   "verso": "==0,15 mg== de 6 meses a 6 anos; ==0,3 mg== de 6 a 12 anos [[Pronto-Socorro USP, cap. 6, p. 156]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6",
+    "pagina": 156
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#sem-balanca-use-a-idade"
+  },
+  {
+   "id": "anaf-23",
+   "frente": "Em que posição colocar a criança em anafilaxia?",
+   "verso": "==Deitada de costas, com as pernas elevadas==. Com falta de ar importante ou vômitos, pode ficar sentada ou recostada [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#a-posicao-tambem-trata"
+  },
+  {
+   "id": "anaf-24",
+   "frente": "Por que não levantar de repente a criança em anafilaxia?",
+   "verso": "==O ventrículo recebe ainda menos sangue e pode ocorrer parada== (síndrome do ventrículo vazio) [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#a-posicao-tambem-trata"
+  },
+  {
+   "id": "anaf-25",
+   "frente": "Hipotensão na anafilaxia: que volume de cristaloide a USP indica por bolus?",
+   "verso": "==10 a 20 mL/kg==, repetindo se preciso, sem atrasar a adrenalina [[Pronto-Socorro USP, cap. 6, p. 158]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6",
+    "pagina": 158
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#deitar-oxigenar-encher-o-vaso"
+  },
+  {
+   "id": "anaf-26",
+   "frente": "Criança em uso de propranolol não responde a três doses corretas de adrenalina. Em que droga pensar?",
+   "verso": "==Glucagon==, que age no coração sem depender dos receptores beta [[Nelson, 22ª ed., cap. 190, p. 1437]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 190",
+    "pagina": 1437
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#tres-doses-e-a-pressao-nao-sobe"
+  },
+  {
+   "id": "anaf-27",
+   "frente": "Dose do glucagon na anafilaxia de quem usa betabloqueador?",
+   "verso": "==20 a 30 mcg/kg na veia, em 5 minutos, máximo de 1 mg==, seguida de infusão de 5 a 15 mcg por minuto [[Pronto-Socorro USP, cap. 6, p. 160]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6",
+    "pagina": 160
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-glucagon-entra-por-outra-porta"
+  },
+  {
+   "id": "anaf-28",
+   "frente": "Quando a anafilaxia é chamada de refratária?",
+   "verso": "Quando persiste após conduta adequada e ==mais de duas doses de adrenalina== [[Pronto-Socorro USP, cap. 6, p. 140]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6",
+    "pagina": 140
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#e-se-nao-houver-betabloqueador"
+  },
+  {
+   "id": "anaf-29",
+   "frente": "Dose inicial da adrenalina contínua na veia na anafilaxia refratária?",
+   "verso": "==0,1 mcg/kg/min==, ajustada pela resposta, com paciente monitorizado em terapia intensiva [[Pronto-Socorro USP, cap. 6, p. 160]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6",
+    "pagina": 160
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#e-se-nao-houver-betabloqueador"
+  },
+  {
+   "id": "anaf-30",
+   "frente": "O que o anti-histamínico não faz na anafilaxia?",
+   "verso": "==Não abre o brônquio nem sobe a pressão==. Sozinho, nunca trata anafilaxia [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-que-nao-substitui-a-adrenalina"
+  },
+  {
+   "id": "anaf-31",
+   "frente": "A partir de que idade a prometazina pode ser usada, e por quê?",
+   "verso": "==A partir dos 2 anos==, pelo risco de depressão respiratória [[Urgências e emergências pediátricas 2023 Soperj, cap. 50, p. 520]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 50",
+    "pagina": 520
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#se-for-usar-use-depois-e-na-dose-certa"
+  },
+  {
+   "id": "anaf-32",
+   "frente": "Qual é o gatilho que lidera a anafilaxia na criança?",
+   "verso": "==Alimento==, seguido por veneno de inseto e medicamento [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1152]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1152
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-gatilho-muda-com-a-idade-e-com-o-lugar"
+  },
+  {
+   "id": "anaf-33",
+   "frente": "Alergia ao ovo contraindica a tríplice viral? E a febre amarela?",
+   "verso": "==Tríplice viral: não.== Anafilaxia ao ovo ou à gelatina ==contraindica a da febre amarela== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 29 e 30]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "29 e 30"
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#vacina"
+  },
+  {
+   "id": "anaf-34",
+   "frente": "Desmaio logo após a vacina: que achado do pulso separa síncope vasovagal de anafilaxia?",
+   "verso": "==Pulso lento na síncope==; na anafilaxia o esperado é o pulso rápido, com placas, tosse ou vômito [[Pronto-Socorro USP, cap. 25, p. 444]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 25",
+    "pagina": 444
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#desmaio-depois-da-agulha"
+  },
+  {
+   "id": "anaf-35",
+   "frente": "Lábio e laringe inchados, em crises repetidas, sem placas nem coceira. Que doença e que exame de triagem?",
+   "verso": "==Angioedema hereditário; C4==, que vem baixo [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 3, p. 1106]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 3",
+    "pagina": 1106
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#parece-anafilaxia-e-nao-e"
+  },
+  {
+   "id": "anaf-36",
+   "frente": "Triptase normal afasta anafilaxia?",
+   "verso": "==Não==, sobretudo por alimento e sem hipotensão. O diagnóstico é clínico [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#o-exame-nao-decide"
+  },
+  {
+   "id": "anaf-37",
+   "frente": "O que é a reação bifásica?",
+   "verso": "==Volta dos sintomas já resolvidos, sem novo contato==. O Tratado situa entre 1 e 78 horas [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1154
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#a-segunda-onda-e-a-hora-de-ir-embora"
+  },
+  {
+   "id": "anaf-38",
+   "frente": "Por quanto tempo observar depois da anafilaxia, segundo o capítulo do Tratado?",
+   "verso": "==4 a 8 horas== no caso comum; ==12 a 48 horas== no caso de risco [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1155]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1155
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#quanto-tempo-observar"
+  },
+  {
+   "id": "anaf-39",
+   "frente": "Quais são as quatro partes da alta depois de uma anafilaxia?",
+   "verso": "==Alergista, evitar o gatilho, plano de ação por escrito e prescrição de adrenalina== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1155]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1155
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#ninguem-sai-sem-plano"
+  },
+  {
+   "id": "anaf-40",
+   "frente": "Sem autoinjetor à venda no Brasil, que alternativa o Tratado descreve, e de quanto em quanto tempo trocar?",
+   "verso": "==Seringa com a dose já aspirada, em estojo opaco e rígido==, trocada a cada 2 a 3 meses (a cada 2 em lugar quente) [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1155]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": 1155
+   },
+   "questoes": [],
+   "resumo": "anafilaxia#ninguem-sai-sem-plano"
+  }
+ ]
+}

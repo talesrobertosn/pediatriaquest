@@ -1,0 +1,515 @@
+{
+ "area": "Cardiologia",
+ "subtema": "Arritmias",
+ "cartoes": [
+  {
+   "id": "arrit-01",
+   "frente": "Até que duração o QRS da criança é considerado estreito?",
+   "verso": "==Até 0,09 segundo== (90 milissegundos). Acima disso, é largo [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 131]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 131
+   },
+   "questoes": [],
+   "resumo": "arritmias#o-caminho-do-estimulo-explica-a-largura-do-qrs"
+  },
+  {
+   "id": "arrit-02",
+   "frente": "Que sinais indicam comprometimento hemodinâmico na criança com arritmia?",
+   "verso": "==Mudança aguda do estado mental, pulsos finos ou má perfusão, hipotensão e congestão==. Não espere a pressão cair [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 126]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 126
+   },
+   "questoes": [],
+   "resumo": "arritmias#perfusao-ruim-muda-a-pressa-nao-o-nome-do-ritmo"
+  },
+  {
+   "id": "arrit-03",
+   "frente": "A partir de que frequência se pensa em taquicardia supraventricular no lactente e na criança maior?",
+   "verso": "Lactente: ==220 bpm ou mais==. Criança maior: ==180 bpm ou mais==. A frequência é pista, não sentença [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 131]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 131
+   },
+   "questoes": [],
+   "resumo": "arritmias#sinusal-ou-supraventricular-a-historia-pesa-tanto-quanto-a-frequencia"
+  },
+  {
+   "id": "arrit-04",
+   "frente": "Taquicardia de QRS estreito: que achados do traçado apontam supraventricular, e não sinusal?",
+   "verso": "==Onda P ausente ou anormal e intervalo RR fixo==. Na sinusal, a P está presente e o RR varia com choro, sono e movimento [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 131]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 131
+   },
+   "questoes": [],
+   "resumo": "arritmias#sinusal-ou-supraventricular-a-historia-pesa-tanto-quanto-a-frequencia",
+   "figura": {
+    "arquivo": "figuras/cardiologia/usp-tsv-fig1.jpeg",
+    "legenda": "Fonte: Pronto-Socorro USP, 4ª ed. (2023), cap. 25, Fig. 1, p. 452. Os complexos são finos, colados e separados por intervalos iguais. Entre um e outro há uma ondulação só, sem onda P que se possa separar.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "arrit-05",
+   "frente": "Lactente de 6 meses com febre, coriza, 190 bpm e onda P visível. Qual é a conduta?",
+   "verso": "É taquicardia sinusal: ==procurar e tratar a causa==, sem adenosina [[Pronto-Socorro USP, cap. 2, p. 62 e 63]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": "62 e 63"
+   },
+   "questoes": [],
+   "resumo": "arritmias#febre-coriza-e-onda-p-pedem-termometro-e-causa"
+  },
+  {
+   "id": "arrit-06",
+   "frente": "O que a adenosina faz no flutter atrial?",
+   "verso": "==Não trata==. Espaça os QRS e ==revela as ondas do átrio==, por isso convém gravar o traçado durante a injeção [[Pronto-Socorro USP, cap. 2, p. 78]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": 78
+   },
+   "questoes": [],
+   "resumo": "arritmias#nem-toda-taquicardia-de-qrs-estreito-passa-pelo-no"
+  },
+  {
+   "id": "arrit-07",
+   "frente": "Qual é a manobra vagal mais eficaz no lactente, e como se faz?",
+   "verso": "==Gelo no rosto por 5 a 20 segundos==, cobrindo testa, olhos e ponte do nariz, sem tampar a respiração [[Pronto-Socorro USP, cap. 2, p. 77 e 78]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": "77 e 78"
+   },
+   "questoes": [],
+   "resumo": "arritmias#como-fazer-a-manobra-vagal"
+  },
+  {
+   "id": "arrit-08",
+   "frente": "Que manobras vagais não se fazem no lactente?",
+   "verso": "==Apertar os olhos e massagear o seio carotídeo==. Em crianças maiores, a Soperj admite a massagem e a USP manda evitar [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132 e 133]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": "132 e 133"
+   },
+   "questoes": [],
+   "resumo": "arritmias#como-fazer-a-manobra-vagal"
+  },
+  {
+   "id": "arrit-09",
+   "frente": "Qual é a primeira dose de adenosina na taquicardia supraventricular?",
+   "verso": "==0,1 mg/kg, no máximo 6 mg==, em bolo de segundos, seguida na mesma hora de 3 a 5 mL de soro [[Pronto-Socorro USP, cap. 2, p. 78]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": 78
+   },
+   "questoes": [],
+   "resumo": "arritmias#como-a-adenosina-precisa-ser-injetada"
+  },
+  {
+   "id": "arrit-10",
+   "frente": "A primeira adenosina não reverteu a supraventricular. Qual é a segunda dose?",
+   "verso": "==0,2 mg/kg, no máximo 12 mg==, também em bolo rápido [[Pronto-Socorro USP, cap. 2, p. 78]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": 78
+   },
+   "questoes": [],
+   "resumo": "arritmias#como-a-adenosina-precisa-ser-injetada"
+  },
+  {
+   "id": "arrit-11",
+   "frente": "Como muda a dose de adenosina quando o acesso é central?",
+   "verso": "==Reduzir para cerca da metade== [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 132
+   },
+   "questoes": [],
+   "resumo": "arritmias#como-a-adenosina-precisa-ser-injetada"
+  },
+  {
+   "id": "arrit-12",
+   "frente": "Por que não usar verapamil na supraventricular do lactente?",
+   "verso": "==É contraindicado abaixo de 1 ano== pela Santa Casa, também na insuficiência cardíaca e junto com betabloqueador. ==A USP não usa abaixo de 2 anos== [[Emergências em Pediatria, Santa Casa, 2ª ed., cap. Arritmias cardíacas, p. 213]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. Arritmias cardíacas",
+    "pagina": 213
+   },
+   "questoes": [],
+   "resumo": "arritmias#o-que-nao-fazer-quando-a-adenosina-falha"
+  },
+  {
+   "id": "arrit-13",
+   "frente": "Supraventricular com má perfusão e sem acesso venoso. Qual é a conduta?",
+   "verso": "==Cardioversão sincronizada, sem insistir na punção== [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 132
+   },
+   "questoes": [],
+   "resumo": "arritmias#quando-a-adenosina-ainda-cabe-no-instavel"
+  },
+  {
+   "id": "arrit-14",
+   "frente": "Supraventricular com má perfusão e acesso venoso já pronto. O que dizem a Soperj e a USP?",
+   "verso": "Soperj: ==adenosina imediata==. USP: ==cardioversão==, com adenosina aceita enquanto se prepara o choque [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 132
+   },
+   "questoes": [],
+   "resumo": "arritmias#quando-a-adenosina-ainda-cabe-no-instavel"
+  },
+  {
+   "id": "arrit-15",
+   "frente": "Qual é a energia da cardioversão sincronizada na criança?",
+   "verso": "==0,5 a 1 J/kg==. Se não reverter, dobrar para ==1 a 2 J/kg== [[Pronto-Socorro USP, cap. 2, p. 79]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": 79
+   },
+   "questoes": [],
+   "resumo": "arritmias#energia-sedacao-e-o-botao-que-se-esquece"
+  },
+  {
+   "id": "arrit-16",
+   "frente": "Na cardioversão, o que é preciso repetir no aparelho a cada nova tentativa?",
+   "verso": "==Acionar o modo sincronizado antes de cada choque==. Mantenha o botão apertado, porque o aparelho espera a onda R [[Pronto-Socorro USP, cap. 2, p. 79 e 80]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": "79 e 80"
+   },
+   "questoes": [],
+   "resumo": "arritmias#energia-sedacao-e-o-botao-que-se-esquece"
+  },
+  {
+   "id": "arrit-17",
+   "frente": "Quais são as cargas da desfibrilação na fibrilação ventricular e na taquicardia ventricular sem pulso?",
+   "verso": "==Primeiro choque 2 J/kg, segundo 4 J/kg, depois 4 a 10 J/kg== [[Pronto-Socorro USP, cap. 1, p. 52 e 53]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1",
+    "pagina": "52 e 53"
+   },
+   "questoes": [],
+   "resumo": "arritmias#cardioversao-ou-desfibrilacao-o-pulso-decide"
+  },
+  {
+   "id": "arrit-18",
+   "frente": "Criança em parada com assistolia no monitor. Deve receber choque?",
+   "verso": "==Não. Assistolia e atividade elétrica sem pulso não se chocam==: compressão, ventilação e epinefrina o quanto antes [[Pronto-Socorro USP, cap. 1, p. 52 e 53]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1",
+    "pagina": "52 e 53"
+   },
+   "questoes": [],
+   "resumo": "arritmias#ritmos-chocaveis-e-nao-chocaveis-na-parada"
+  },
+  {
+   "id": "arrit-19",
+   "frente": "Qual é a dose de epinefrina na parada com ritmo não chocável, e quando dar?",
+   "verso": "==0,01 mg/kg a cada 3 a 5 minutos==, com a primeira dose de preferência nos primeiros 5 minutos [[Pronto-Socorro USP, cap. 1, p. 50]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1",
+    "pagina": 50
+   },
+   "questoes": [],
+   "resumo": "arritmias#ritmos-chocaveis-e-nao-chocaveis-na-parada"
+  },
+  {
+   "id": "arrit-20",
+   "frente": "Na parada com ritmo chocável, depois de qual choque entra cada droga?",
+   "verso": "==Epinefrina depois do segundo==. ==Amiodarona 5 mg/kg ou lidocaína 1 mg/kg depois do terceiro== [[Pronto-Socorro USP, cap. 1, p. 53]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1",
+    "pagina": 53
+   },
+   "questoes": [],
+   "resumo": "arritmias#ritmos-chocaveis-e-nao-chocaveis-na-parada"
+  },
+  {
+   "id": "arrit-21",
+   "frente": "Taquicardia de QRS largo na criança: como tratar até prova em contrário?",
+   "verso": "==Como taquicardia ventricular==. A supraventricular só alarga o QRS por condução aberrante em menos de 10% das crianças que a têm [[Pronto-Socorro USP, cap. 2, p. 80]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": 80
+   },
+   "questoes": [],
+   "resumo": "arritmias#qrs-largo-e-taquicardia-ventricular-ate-prova-em-contrario"
+  },
+  {
+   "id": "arrit-22",
+   "frente": "Taquicardia ventricular com pulso e má perfusão. Qual é a conduta?",
+   "verso": "==Cardioversão sincronizada, 0,5 a 1 J/kg==, com ou sem acesso venoso, sem demora [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132 e 133]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": "132 e 133"
+   },
+   "questoes": [],
+   "resumo": "arritmias#a-conduta-segue-o-pulso-e-a-perfusao"
+  },
+  {
+   "id": "arrit-23",
+   "frente": "Taquicardia ventricular confirmada, com pulso e estável. Que drogas usar e em que dose?",
+   "verso": "==Amiodarona 5 mg/kg em 20 a 60 minutos ou procainamida 15 mg/kg em 30 a 60 minutos==. Nunca as duas: ambas prolongam o QT [[Emergências em Pediatria, Santa Casa, 2ª ed., cap. Arritmias cardíacas, p. 215]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. Arritmias cardíacas",
+    "pagina": 215
+   },
+   "questoes": [],
+   "resumo": "arritmias#a-conduta-segue-o-pulso-e-a-perfusao"
+  },
+  {
+   "id": "arrit-24",
+   "frente": "Que dois sinais no eletro fora da crise indicam WOLFF-PARKINSON-WHITE?",
+   "verso": "==PR curto e onda delta==, o engrossamento no pé do QRS [[Pronto-Socorro USP, cap. 25, p. 452 e 453]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 25",
+    "pagina": "452 e 453"
+   },
+   "questoes": [],
+   "resumo": "arritmias#por-que-a-onda-delta-some-na-crise",
+   "figura": {
+    "arquivo": "figuras/cardiologia/usp-wpw-fig4.jpeg",
+    "legenda": "Fonte: Pronto-Socorro USP, 4ª ed. (2023), cap. 25, Fig. 4, p. 453. As setas mostram a onda delta, a rampa no começo do QRS. Os colchetes marcam o PR curto.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "arrit-25",
+   "frente": "Com pré-excitação no eletro de base, que drogas evitar e por quê?",
+   "verso": "==Digoxina, verapamil e outros bloqueadores do nó==. Na fibrilação atrial, tudo desce pelo feixe extra e o ventrículo pode fibrilar [[Pronto-Socorro USP, cap. 2, p. 81]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": 81
+   },
+   "questoes": [],
+   "resumo": "arritmias#drogas-que-freiam-o-no-podem-matar"
+  },
+  {
+   "id": "arrit-26",
+   "frente": "Como se corrige o QT, e a partir de quanto a USP o chama de longo?",
+   "verso": "QT dividido pela raiz quadrada do RR, em segundos. ==Longo: QTc acima de 450 milissegundos== [[Pronto-Socorro USP, cap. 25, p. 450]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 25",
+    "pagina": 450
+   },
+   "questoes": [],
+   "resumo": "arritmias#medir-o-qt-antes-de-dizer-que-esta-longo"
+  },
+  {
+   "id": "arrit-27",
+   "frente": "Torsades de pointes com pulso: qual é a droga e a dose?",
+   "verso": "==Sulfato de magnésio, 25 a 50 mg/kg, no máximo 2 g==, em 10 a 20 minutos. Sem pulso, desfibrilar [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 170]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2",
+    "pagina": 170
+   },
+   "questoes": [],
+   "resumo": "arritmias#torsades-o-tracado-que-gira-e-o-magnesio",
+   "figura": {
+    "arquivo": "figuras/cardiologia/usp-tv-polimorfica-fig10.jpeg",
+    "legenda": "Fonte: Pronto-Socorro USP, 4ª ed. (2023), cap. 2, Fig. 10, p. 72. Todos os complexos são largos, mas nenhum repete o anterior. A amplitude cresce, encolhe no meio do traçado e volta a crescer.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "arrit-28",
+   "frente": "Que antiarrítmicos são erro na torsades de pointes?",
+   "verso": "==Amiodarona e procainamida==, porque alongam ainda mais o QT [[UTI Pediátrica, 1ª ed. (2015), cap. Reanimação cardiopulmonar, p. 103]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. Reanimação cardiopulmonar",
+    "pagina": 103
+   },
+   "questoes": [],
+   "resumo": "arritmias#torsades-o-tracado-que-gira-e-o-magnesio"
+  },
+  {
+   "id": "arrit-29",
+   "frente": "Como é o eletro da síndrome de BRUGADA, e que sintoma comum deve ser tratado sem demora?",
+   "verso": "==Padrão de bloqueio de ramo direito com ST elevado de V1 a V3==. ==Febre==, que pode precipitar a arritmia [[Pronto-Socorro USP, cap. 25, p. 452]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 25",
+    "pagina": 452
+   },
+   "questoes": [],
+   "resumo": "arritmias#brugada-st-elevado-a-direita-e-febre"
+  },
+  {
+   "id": "arrit-30",
+   "frente": "Criança cianótica com bradicardia. O que vem antes de qualquer droga?",
+   "verso": "==Oxigenar e ventilar==. A bradicardia costuma vir de hipoxemia, hipotensão ou acidose [[Pronto-Socorro USP, cap. 2, p. 60]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": 60
+   },
+   "questoes": [],
+   "resumo": "arritmias#bradicardia-ventilar-antes-de-qualquer-droga"
+  },
+  {
+   "id": "arrit-31",
+   "frente": "Quando iniciar compressões torácicas numa criança que ainda tem pulso?",
+   "verso": "==Frequência abaixo de 60 com má perfusão, apesar de oxigênio e ventilação== [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 133]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 133
+   },
+   "questoes": [],
+   "resumo": "arritmias#a-sequencia-com-frequencia-abaixo-de-60"
+  },
+  {
+   "id": "arrit-32",
+   "frente": "Bradicardia com má perfusão que persiste após ventilação e compressões. Qual é a dose de epinefrina?",
+   "verso": "==0,01 mg/kg a cada 3 a 5 minutos==, ou seja, 0,1 mL/kg da solução de 0,1 mg/mL [[Pronto-Socorro USP, cap. 2, p. 84 e 85]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2",
+    "pagina": "84 e 85"
+   },
+   "questoes": [],
+   "resumo": "arritmias#a-sequencia-com-frequencia-abaixo-de-60"
+  },
+  {
+   "id": "arrit-33",
+   "frente": "Quando usar atropina na bradicardia, e em que dose?",
+   "verso": "==Tônus vagal aumentado ou bloqueio atrioventricular primário: 0,02 mg/kg==. Mínimo 0,1 mg; máximo por dose 0,5 mg na criança e 1 mg no adolescente [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 134]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12",
+    "pagina": 134
+   },
+   "questoes": [],
+   "resumo": "arritmias#a-sequencia-com-frequencia-abaixo-de-60"
+  },
+  {
+   "id": "arrit-34",
+   "frente": "Recém-nascido com 60 bpm fixos, sem asfixia e com boa vitalidade. Qual é a hipótese e o que investigar?",
+   "verso": "==Bloqueio atrioventricular total congênito==. Pesquisar ==anti-Ro/SSA e anti-La/SSB na mãe==, mesmo sem sintomas [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 3, p. 1002]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 3",
+    "pagina": 1002
+   },
+   "questoes": [],
+   "resumo": "arritmias#recem-nascido-com-60-batimentos-e-boa-cor"
+  },
+  {
+   "id": "arrit-35",
+   "frente": "Bloqueio total congênito: quando indicar marca-passo no recém-nascido?",
+   "verso": "==Sintoma, disfunção ventricular ou frequência ventricular abaixo de 55== com coração normal ==(abaixo de 70 com cardiopatia)== [[UTI Pediátrica, 1ª ed. (2015), cap. Arritmias cardíacas em crianças, p. 621]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. Arritmias cardíacas em crianças",
+    "pagina": 621
+   },
+   "questoes": [],
+   "resumo": "arritmias#o-que-passa-e-o-que-fica-no-lupus-neonatal"
+  },
+  {
+   "id": "arrit-36",
+   "frente": "Adolescente desmaia durante o exercício. O que essa síncope exige?",
+   "verso": "==Avaliação cardiológica completa==. Síncope no esforço sugere causa cardíaca [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 177]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 3",
+    "pagina": 177
+   },
+   "questoes": [],
+   "resumo": "arritmias#sinais-que-tiram-a-sincope-do-ambulatorio"
+  },
+  {
+   "id": "arrit-37",
+   "frente": "Menino de 12 anos, sadio, vai nadar e traz eletro com laudo de arritmia sinusal. Qual é a conduta?",
+   "verso": "==Liberar==, sem ecocardiograma nem novo eletro. A frequência sobe na inspiração e cai na expiração [[Tratado SBP, 6ª ed., vol. 2, seção 38, cap. 3, p. 1871]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 38 (Medicina do esporte), cap. 3",
+    "pagina": 1871
+   },
+   "questoes": [],
+   "resumo": "arritmias#ritmo-irregular-na-crianca-sadia-quando-liberar"
+  },
+  {
+   "id": "arrit-38",
+   "frente": "Que características tranquilizam diante de uma extrassístole ventricular?",
+   "verso": "==Forma única, isolada, pouca no Holter, some no exercício e coração normal== [[Nelson, 22ª ed., cap. 484, p. 2848]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 484",
+    "pagina": 2848
+   },
+   "questoes": [],
+   "resumo": "arritmias#extrassistole-o-que-torna-benigna"
+  }
+ ]
+}

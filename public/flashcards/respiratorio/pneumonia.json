@@ -1,0 +1,550 @@
+{
+ "area": "Respiratório",
+ "subtema": "Pneumonia",
+ "cartoes": [
+  {
+   "id": "pneumo-01",
+   "frente": "Dos 2 meses aos 5 anos, qual é a bactéria mais provável na pneumonia com derrame pleural?",
+   "verso": "==Streptococcus pneumoniae (pneumococo)==, o mesmo da pneumonia sem derrame [[Tratado SBP, 4ª ed., vol. 2, seção 21, cap. 6, p. 1737]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 21, cap. 6",
+    "pagina": 1737
+   },
+   "questoes": [
+    "tep-2012-50"
+   ],
+   "resumo": "pneumonia#o-pneumococo-continua-sendo-o-agente-quando-ha-derrame"
+  },
+  {
+   "id": "pneumo-02",
+   "frente": "Que bactérias causam pneumonia até os 2 meses de idade?",
+   "verso": "==Estreptococo do grupo B, enterobactérias e Listeria==, além de Chlamydia trachomatis e Staphylococcus aureus [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, quadro 1]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "página não informada, quadro 1"
+   },
+   "questoes": [],
+   "resumo": "pneumonia#por-que-a-idade-e-a-primeira-pista"
+  },
+  {
+   "id": "pneumo-03",
+   "frente": "Quais são os principais agentes de pneumonia comunitária até os 5 anos, e qual é o mais encontrado?",
+   "verso": "==Os vírus==, com o ==vírus sincicial respiratório== à frente [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Etiologia\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Etiologia\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#por-que-a-idade-e-a-primeira-pista"
+  },
+  {
+   "id": "pneumo-04",
+   "frente": "A partir de que frequência respiratória há taquipneia em cada idade?",
+   "verso": "Menor de 2 meses: ==60 irpm==. De 2 a 11 meses: ==50==. De 1 a 4 anos: ==40== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Quadro clínico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Quadro clínico\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#por-que-a-taquipneia-e-o-melhor-sinal"
+  },
+  {
+   "id": "pneumo-05",
+   "frente": "Criança com tosse, taquipneia e sibilância: o que fazer antes de classificar como pneumonia?",
+   "verso": "==Tratar primeiro com broncodilatador== e só depois classificar [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Quadro clínico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Quadro clínico\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#por-que-a-taquipneia-e-o-melhor-sinal"
+  },
+  {
+   "id": "pneumo-06",
+   "frente": "Quais são os sinais de perigo da pneumonia no menor de 2 meses?",
+   "verso": "60 irpm ou mais, tiragem subcostal, febre alta, ==recusa do seio por mais de 3 mamadas==, sibilância, estridor em repouso e sensório alterado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Quadro clínico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Quadro clínico\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#tiragem-subcostal-e-sinais-de-perigo-quem-interna"
+  },
+  {
+   "id": "pneumo-07",
+   "frente": "Quais são os sinais de perigo da pneumonia no maior de 2 meses?",
+   "verso": "==Tiragem subcostal, estridor em repouso, recusa de líquidos, convulsão, alteração do sensório e vômito de tudo== o que é oferecido [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Quadro clínico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Quadro clínico\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#tiragem-subcostal-e-sinais-de-perigo-quem-interna"
+  },
+  {
+   "id": "pneumo-08",
+   "frente": "Segundo o Tratado, abaixo de que saturação a criança com pneumonia deve ser internada?",
+   "verso": "==Menor que 92%== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Quadro clínico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Quadro clínico\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#tiragem-subcostal-e-sinais-de-perigo-quem-interna"
+  },
+  {
+   "id": "pneumo-09",
+   "frente": "Dos 2 meses aos 5 anos, a tiragem subcostal ainda indica internação?",
+   "verso": "==Pelo Tratado, sim==: segue na lista de indicações de hospital. A classificação revista da OMS, citada no mesmo capítulo, aceita antibiótico oral em casa [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#tiragem-subcostal-e-sinais-de-perigo-quem-interna"
+  },
+  {
+   "id": "pneumo-10",
+   "frente": "Lactente de 45 dias, tosse, sem febre, 75 irpm e sem tiragem. Qual é a conduta?",
+   "verso": "==Internar.== Todo menor de 2 meses com pneumonia vai para o hospital [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [
+    "tep-2004-14"
+   ],
+   "resumo": "pneumonia#o-menor-de-2-meses-nunca-vai-para-casa"
+  },
+  {
+   "id": "pneumo-11",
+   "frente": "Qual é o antibiótico inicial da pneumonia no menor de 2 meses, sempre internado?",
+   "verso": "==Ampicilina ou penicilina, com aminoglicosídeo== ou com cefalosporina de 3ª geração. Somar oxacilina se houver evidência de estafilococo [[Tratado SBP, 4ª ed., vol. 2, seção 21, cap. 6, p. 1737]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 21, cap. 6",
+    "pagina": 1737
+   },
+   "questoes": [],
+   "resumo": "pneumonia#o-menor-de-2-meses-nunca-vai-para-casa"
+  },
+  {
+   "id": "pneumo-12",
+   "frente": "Na criança com pneumonia, quando a radiografia de tórax deve ser feita?",
+   "verso": "==Hipoxemia ou esforço respiratório, suspeita de derrame, falta de resposta ou internação.== Se vai tratar em casa, não é necessária [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Exames complementares\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Exames complementares\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#radiografia-e-exames-para-quem"
+  },
+  {
+   "id": "pneumo-13",
+   "frente": "Qual é a dose de amoxicilina na pneumonia tratada em casa?",
+   "verso": "==50 mg/kg/dia, via oral, de 8 em 8 ou de 12 em 12 horas, por 7 dias== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [
+    "tep-1999-16",
+    "tep-2014-19"
+   ],
+   "resumo": "pneumonia#por-que-amoxicilina"
+  },
+  {
+   "id": "pneumo-14",
+   "frente": "Iniciada a amoxicilina em casa, quando reavaliar a criança com pneumonia?",
+   "verso": "==Em 48 a 72 horas==, ou antes se houver piora [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#por-que-amoxicilina"
+  },
+  {
+   "id": "pneumo-15",
+   "frente": "Pneumonia tratada em casa que não melhora no retorno: qual é o primeiro exame?",
+   "verso": "==Radiografia de tórax==, pensando primeiro em derrame ou empiema [[Nelson, 22ª ed., cap. 449, p. 2647]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 449",
+    "pagina": 2647
+   },
+   "questoes": [],
+   "resumo": "pneumonia#a-consulta-de-retorno-e-a-falha-terapeutica"
+  },
+  {
+   "id": "pneumo-16",
+   "frente": "Pneumonia tratada em casa e a criança não tolera a via oral: qual antibiótico e que dose, pelo quadro do Tratado?",
+   "verso": "==Penicilina procaína, 50.000 UI/kg/dia, intramuscular==, de 12 em 12 horas. O Ministério da Saúde usa 400.000 UI: a cada 24 horas abaixo de 20 kg e a cada 12 horas acima de 20 kg [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, quadro 2]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "página não informada, quadro 2"
+   },
+   "questoes": [],
+   "resumo": "pneumonia#o-esquema-por-idade-e-por-suspeita"
+  },
+  {
+   "id": "pneumo-17",
+   "frente": "Fora do período neonatal, qual é a dose de penicilina cristalina na pneumonia, pelo quadro do Tratado?",
+   "verso": "==200.000 UI/kg/dia, endovenosa, de 6 em 6 horas== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, quadro 2]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "página não informada, quadro 2"
+   },
+   "questoes": [],
+   "resumo": "pneumonia#o-esquema-por-idade-e-por-suspeita"
+  },
+  {
+   "id": "pneumo-18",
+   "frente": "Fora do período neonatal, qual é a dose de ampicilina na pneumonia sem derrame, pelo quadro do Tratado?",
+   "verso": "==150 mg/kg/dia, endovenosa, de 6 em 6 horas.== No derrame, o Tratado usa 200 mg/kg/dia [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, quadro 2]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "página não informada, quadro 2"
+   },
+   "questoes": [],
+   "resumo": "pneumonia#o-esquema-por-idade-e-por-suspeita"
+  },
+  {
+   "id": "pneumo-19",
+   "frente": "Fora do período neonatal, qual é a dose de ceftriaxona na pneumonia?",
+   "verso": "==75 mg/kg/dia, intramuscular ou endovenosa, a cada 24 horas== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, quadro 2]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "página não informada, quadro 2"
+   },
+   "questoes": [],
+   "resumo": "pneumonia#o-esquema-por-idade-e-por-suspeita"
+  },
+  {
+   "id": "pneumo-20",
+   "frente": "Fora das meninges, a partir de que CIM o pneumococo é resistente à penicilina?",
+   "verso": "==8 microgramas por mL ou mais.== Até 2, é sensível [[Nelson, 22ª ed., cap. 228, p. 1703]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 228",
+    "pagina": 1703
+   },
+   "questoes": [],
+   "resumo": "pneumonia#resistencia-no-laboratorio-nao-e-falha-no-leito"
+  },
+  {
+   "id": "pneumo-21",
+   "frente": "Pneumonia que melhora com penicilina cristalina, mas o disco de oxacilina indica pneumococo resistente. O que fazer?",
+   "verso": "==Manter a penicilina.== Sem meningite, as doses habituais tratam bem a infecção pneumocócica [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [
+    "tep-2005-8"
+   ],
+   "resumo": "pneumonia#resistencia-no-laboratorio-nao-e-falha-no-leito"
+  },
+  {
+   "id": "pneumo-22",
+   "frente": "Pneumonia em tratamento e a febre persiste por 48 a 72 horas: o que é obrigatório procurar?",
+   "verso": "==Derrame pleural== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, parte \"Quadro clínico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "parte \"Quadro clínico\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#quando-suspeitar-e-como-confirmar"
+  },
+  {
+   "id": "pneumo-23",
+   "frente": "Na toracocentese, em que borda da costela a agulha deve passar?",
+   "verso": "==Rente à borda superior da costela de baixo==, para não lesar o feixe vasculonervoso [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#a-toracocentese-e-a-leitura-do-liquido"
+  },
+  {
+   "id": "pneumo-24",
+   "frente": "Quais critérios definem exsudato pleural, e quantos bastam?",
+   "verso": "Basta ==um==: proteína líquido/plasma ==maior que 0,5==; DHL líquido/plasma ==maior que 0,6==; ou DHL do líquido acima de dois terços do limite superior normal do plasma [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, parte \"Diagnóstico laboratorial e por imagem\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "parte \"Diagnóstico laboratorial e por imagem\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#a-toracocentese-e-a-leitura-do-liquido"
+  },
+  {
+   "id": "pneumo-25",
+   "frente": "Derrame parapneumônico: a punção mostra líquido purulento. Precisa de bioquímica para drenar?",
+   "verso": "==Não. Líquido purulento é empiema e se drena sempre==; envie para bacterioscopia e cultura [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#a-toracocentese-e-a-leitura-do-liquido"
+  },
+  {
+   "id": "pneumo-26",
+   "frente": "Líquido pleural não purulento: que pH e que glicose sugerem empiema, segundo o Tratado?",
+   "verso": "==pH menor que 7,2 e glicose menor que 40 mg/dL.== O Pronto-Socorro da USP usa pH menor que 7,1 [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#a-toracocentese-e-a-leitura-do-liquido"
+  },
+  {
+   "id": "pneumo-27",
+   "frente": "Qual é a dose de penicilina cristalina no derrame parapneumônico, segundo o Tratado?",
+   "verso": "==100.000 a 200.000 UI/kg/dia, endovenosa, de 6 em 6 horas== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#o-esquema-por-idade-e-por-suspeita"
+  },
+  {
+   "id": "pneumo-28",
+   "frente": "Empiema por pneumococo já drenado, criança melhorando com penicilina cristalina, mas ainda com picos de febre. O que fazer?",
+   "verso": "==Manter a penicilina.== Reavalie o antibiótico se a evolução for desfavorável mesmo com drenagem adequada [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [
+    "tep-2019-5"
+   ],
+   "resumo": "pneumonia#drenou-por-que-a-febre-continua-e-por-que-nao-se-troca-o-antibiotico"
+  },
+  {
+   "id": "pneumo-29",
+   "frente": "Derrame parapneumônico com septos no ultrassom: o que se instila pelo dreno?",
+   "verso": "==Fibrinolítico.== Se drenagem, antibiótico e fibrinolítico falham, indica-se toracoscopia videoassistida [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, parte \"Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "parte \"Tratamento\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#quando-a-drenagem-nao-resolve"
+  },
+  {
+   "id": "pneumo-30",
+   "frente": "Lactente de 4 meses, toxemiado, com impetigo bolhoso e nível hidroaéreo no pulmão. Qual antibiótico, e em que dose?",
+   "verso": "==Oxacilina, 200 mg/kg/dia, endovenosa, de 6 em 6 horas==, pela suspeita de estafilococo [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, quadro 2]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "página não informada, quadro 2"
+   },
+   "questoes": [
+    "tep-2007-9"
+   ],
+   "resumo": "pneumonia#quando-o-estafilococo-e-o-suspeito"
+  },
+  {
+   "id": "pneumo-31",
+   "frente": "Por quanto tempo tratar o derrame parapneumônico com antibiótico, segundo o Pronto-Socorro da USP?",
+   "verso": "==10 a 14 dias== para pneumococo, hemófilo e outros estreptococos; no mínimo ==3 a 4 semanas== para estafilococo [[Pronto-Socorro USP, cap. 30, parte \"Derrames pleurais parapneumônicos\"]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 30",
+    "pagina": "parte \"Derrames pleurais parapneumônicos\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#drenou-por-que-a-febre-continua-e-por-que-nao-se-troca-o-antibiotico"
+  },
+  {
+   "id": "pneumo-32",
+   "frente": "Na suspeita de abscesso pulmonar, que exame é o mais sensível e específico, e o que o separa da necrose?",
+   "verso": "==Tomografia com contraste==: o abscesso tem ==parede espessa que realça== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 7, parte \"Diagnóstico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 7 (Abscesso pulmonar)",
+    "pagina": "parte \"Diagnóstico\""
+   },
+   "questoes": [],
+   "resumo": "pneumonia#pneumatocele-abscesso-e-necrose-tres-imagens-diferentes"
+  },
+  {
+   "id": "pneumo-33",
+   "frente": "Lactente de 1 a 3 meses, afebril, com tosse arrastada, taquipneia, conjuntivite prévia e eosinofilia. Qual é o agente?",
+   "verso": "==Chlamydia trachomatis== [[Nelson, 22ª ed., cap. 272.3, p. 1896]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 272.3",
+    "pagina": 1896
+   },
+   "questoes": [
+    "tep-1998-35",
+    "tep-1999-39",
+    "tep-2011-4"
+   ],
+   "resumo": "pneumonia#como-o-lactente-se-infecta-e-por-que-o-quadro-e-tao-caracteristico"
+  },
+  {
+   "id": "pneumo-34",
+   "frente": "No lactente pequeno que tosse, que alteração do hemograma separa clamídia de coqueluche?",
+   "verso": "Clamídia: ==eosinofilia==. Coqueluche: ==linfocitose absoluta== [[Nelson, 22ª ed., cap. 243, p. 1762]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 243",
+    "pagina": 1762
+   },
+   "questoes": [],
+   "resumo": "pneumonia#clamidia-coqueluche-ou-bronquiolite"
+  },
+  {
+   "id": "pneumo-35",
+   "frente": "Qual é a dose de eritromicina na pneumonia por Chlamydia trachomatis, segundo o Nelson?",
+   "verso": "==50 mg/kg/dia, via oral, em 4 tomadas, por 14 dias.== Antes de 6 semanas de vida, há risco de estenose hipertrófica do piloro [[Nelson, 22ª ed., cap. 272.3, p. 1896 e 1897]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 272.3",
+    "pagina": "1896 e 1897"
+   },
+   "questoes": [
+    "tep-2008-19"
+   ],
+   "resumo": "pneumonia#tratamento-macrolideo-por-via-oral-e-internar-pelo-que-a-crianca-mostra"
+  },
+  {
+   "id": "pneumo-36",
+   "frente": "Por que a amoxicilina não trata a pneumonia por Mycoplasma pneumoniae?",
+   "verso": "==O micoplasma não tem parede celular==, que é o alvo dos betalactâmicos [[Nelson, 22ª ed., cap. 269, p. 1889]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 269",
+    "pagina": 1889
+   },
+   "questoes": [],
+   "resumo": "pneumonia#um-germe-sem-parede-e-uma-doenca-em-que-o-doente-anda"
+  },
+  {
+   "id": "pneumo-37",
+   "frente": "Escolar com tosse há 3 semanas, bom estado geral, falha da amoxicilina e pai com o mesmo quadro. Que classe de antibiótico usar?",
+   "verso": "==Macrolídeo==, pela suspeita de Mycoplasma pneumoniae. O Nelson costuma preferir a azitromicina [[Nelson, 22ª ed., cap. 449, p. 2647]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 449",
+    "pagina": 2647
+   },
+   "questoes": [
+    "tep-2008-20"
+   ],
+   "resumo": "pneumonia#tratamento-macrolideo-o-que-fazer-com-as-respostas-antigas"
+  },
+  {
+   "id": "pneumo-38",
+   "frente": "Qual é o esquema de azitromicina na pneumonia por micoplasma, segundo o Nelson?",
+   "verso": "==10 mg/kg no primeiro dia e 5 mg/kg do 2º ao 5º dia== [[Nelson, 22ª ed., cap. 269, p. 1889 e 1890]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 269",
+    "pagina": "1889 e 1890"
+   },
+   "questoes": [],
+   "resumo": "pneumonia#tratamento-macrolideo-o-que-fazer-com-as-respostas-antigas"
+  },
+  {
+   "id": "pneumo-39",
+   "frente": "Como se define pneumonia recorrente?",
+   "verso": "==2 ou mais episódios no mesmo ano, ou 3 ou mais na vida, com radiografia normal entre eles== [[Nelson, 22ª ed., cap. 449, p. 2644]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 449",
+    "pagina": 2644
+   },
+   "questoes": [],
+   "resumo": "pneumonia#a-pergunta-que-resolve-sempre-no-mesmo-lugar-ou-em-lugares-diferentes"
+  },
+  {
+   "id": "pneumo-40",
+   "frente": "Pneumonias de repetição sempre na base do pulmão esquerdo, criança bem entre as crises. Que malformação lembrar?",
+   "verso": "==Sequestro broncopulmonar==: tecido sem conexão com a árvore traqueobrônquica e com irrigação arterial sistêmica [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 1, parte \"Sequestro broncopulmonar\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35, cap. 1",
+    "pagina": "parte \"Sequestro broncopulmonar\""
+   },
+   "questoes": [
+    "tep-2004-46",
+    "tep-2008-17"
+   ],
+   "resumo": "pneumonia#malformacoes-congenitas-que-se-apresentam-como-pneumonia"
+  }
+ ]
+}

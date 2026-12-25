@@ -1,0 +1,510 @@
+{
+ "area": "Hemato-oncologia",
+ "subtema": "Anemias",
+ "cartoes": [
+  {
+   "id": "anemia-01",
+   "frente": "Na anemia, o que o reticulócito baixo e o alto indicam?",
+   "verso": "Baixo: ==falha de produção==. Alto: ==hemólise ou perda de sangue recente== [[Pronto-Socorro USP, cap. 62, p. 1150 a 1153]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 62",
+    "pagina": "1150 a 1153"
+   },
+   "questoes": [],
+   "resumo": "anemias#a-pergunta-que-organiza-tudo-a-medula-respondeu"
+  },
+  {
+   "id": "anemia-02",
+   "frente": "Como se define anemia em relação à idade?",
+   "verso": "Hemoglobina ==abaixo de dois desvios-padrão da média para a idade== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 2, p. 704]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 2",
+    "pagina": 704
+   },
+   "questoes": [],
+   "resumo": "anemias#a-regua-por-faixa"
+  },
+  {
+   "id": "anemia-03",
+   "frente": "Quais são os cortes de anemia da Organização Mundial da Saúde dos 6 aos 59 meses e dos 5 aos 11 anos?",
+   "verso": "Hemoglobina ==abaixo de 11 g/dL== dos 6 aos 59 meses e ==abaixo de 11,5 g/dL== dos 5 aos 11 anos [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 682]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 1",
+    "pagina": 682
+   },
+   "questoes": [],
+   "resumo": "anemias#a-regua-por-faixa"
+  },
+  {
+   "id": "anemia-04",
+   "frente": "Até os 10 anos, como estimar o VCM mínimo esperado?",
+   "verso": "Cerca de ==70 mais a idade em anos== [[UTI Pediátrica, 1ª ed. (2015), cap. 83, p. 1267]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. 83",
+    "pagina": 1267
+   },
+   "questoes": [],
+   "resumo": "anemias#a-regua-por-faixa"
+  },
+  {
+   "id": "anemia-05",
+   "frente": "Lactente de 2 meses, a termo, bem, hemoglobina de 9 g/dL, sem sinal de hemólise ou perda. O que fazer?",
+   "verso": "==Nada: é a anemia fisiológica do lactente==. Não precisa de tratamento se nada estiver agravando a queda [[Nelson, 22ª ed., cap. 502, p. 2939]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 502",
+    "pagina": 2939
+   },
+   "questoes": [],
+   "resumo": "anemias#o-lactente-de-2-meses-com-hemoglobina-9"
+  },
+  {
+   "id": "anemia-06",
+   "frente": "Que achados tiram o rótulo de fisiológica da anemia do lactente?",
+   "verso": "==Icterícia, baço grande, sangramento, sintomas== ou queda fora do período [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 2, p. 706]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 2",
+    "pagina": 706
+   },
+   "questoes": [],
+   "resumo": "anemias#o-que-tira-o-rotulo-de-fisiologica"
+  },
+  {
+   "id": "anemia-07",
+   "frente": "Anemia que surge entre o 3º e o 6º mês em lactente a termo e com bom peso sugere o quê?",
+   "verso": "==Doença da hemoglobina==. Falta de ferro antes dos 6 meses é improvável nesse lactente [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 2, p. 706]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 2",
+    "pagina": 706
+   },
+   "questoes": [],
+   "resumo": "anemias#o-que-tira-o-rotulo-de-fisiologica"
+  },
+  {
+   "id": "anemia-08",
+   "frente": "Prematuro com anemia hemolítica, edema e plaquetas altas. Que deficiência procurar?",
+   "verso": "==Deficiência de vitamina E==. O ferro em excesso piora a oxidação [[Nelson, 22ª ed., cap. 70, p. 480]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 70",
+    "pagina": 480
+   },
+   "questoes": [],
+   "resumo": "anemias#anemia-edema-e-plaquetas-altas"
+  },
+  {
+   "id": "anemia-09",
+   "frente": "Na microcitose, como a contagem de hemácias separa traço talassêmico de falta de ferro?",
+   "verso": "==Número alto sugere traço talassêmico==; número baixo, falta de ferro [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 683]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 1",
+    "pagina": 683
+   },
+   "questoes": [],
+   "resumo": "anemias#quatro-numeros-alem-da-hemoglobina"
+  },
+  {
+   "id": "anemia-10",
+   "frente": "Como se comporta o RDW na falta de ferro e no traço talassêmico?",
+   "verso": "==Sobe na falta de ferro== e fica ==normal no traço alfa ou beta== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 683]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 1",
+    "pagina": 683
+   },
+   "questoes": [],
+   "resumo": "anemias#quatro-numeros-alem-da-hemoglobina"
+  },
+  {
+   "id": "anemia-11",
+   "frente": "O que sugerem o corpúsculo de HEINZ e o de HOWELL-JOLLY?",
+   "verso": "HEINZ: ==deficiência de G6PD==. HOWELL-JOLLY: ==baço ausente ou que não funciona== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684 e 685]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 1",
+    "pagina": "684 e 685"
+   },
+   "questoes": [],
+   "resumo": "anemias#a-lamina-forma-por-forma"
+  },
+  {
+   "id": "anemia-12",
+   "frente": "Ferritina normal em criança com febre afasta falta de ferro?",
+   "verso": "==Não==. A ferritina sobe na inflamação, e o valor normal não garante estoque cheio [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 2, p. 709]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 2",
+    "pagina": 709
+   },
+   "questoes": [],
+   "resumo": "anemias#ferropriva-talassemia-ou-doenca-cronica"
+  },
+  {
+   "id": "anemia-13",
+   "frente": "Ferro sérico baixo. Como ferritina e capacidade de ligação do ferro separam ferropriva de doença crônica?",
+   "verso": "Ferropriva: ==ferritina baixa e capacidade alta==. Doença crônica: ==ferritina alta e capacidade normal ou baixa== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 777]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 10",
+    "pagina": 777
+   },
+   "questoes": [],
+   "resumo": "anemias#ferropriva-talassemia-ou-doenca-cronica"
+  },
+  {
+   "id": "anemia-14",
+   "frente": "Com ferro oral bem tomado, que subida da hemoglobina se espera?",
+   "verso": "==1 g/dL em 4 a 6 semanas==. Se não subir, confira as tomadas e procure outra causa [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 778]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 10",
+    "pagina": 778
+   },
+   "questoes": [],
+   "resumo": "anemias#seis-meses-de-ferro-e-nada-mudou"
+  },
+  {
+   "id": "anemia-15",
+   "frente": "Que alteração da eletroforese aparece no traço beta?",
+   "verso": "==HbA2 acima de 3,6% a 4%==, com HbF de 0,1% a 5% [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 722]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 722
+   },
+   "questoes": [],
+   "resumo": "anemias#betatalassemia-de-quase-nada-a-transfusao-para-sempre"
+  },
+  {
+   "id": "anemia-16",
+   "frente": "Na betatalassemia maior, em que faixa manter a hemoglobina antes de cada transfusão?",
+   "verso": "==9,5 a 10,5 g/dL==. O capítulo de transfusão da mesma obra aceita 9 a 10,5 [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 722 e 723]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": "722 e 723"
+   },
+   "questoes": [],
+   "resumo": "anemias#por-que-a-forma-maior-espera-alguns-meses"
+  },
+  {
+   "id": "anemia-17",
+   "frente": "Microcitose, ferro normal e eletroforese normal depois do período neonatal. O que ainda é possível?",
+   "verso": "==Traço de alfatalassemia==. A hemoglobina BART aparece no teste do pezinho e some depois [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 721]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 721
+   },
+   "questoes": [],
+   "resumo": "anemias#alfatalassemia-conte-os-genes"
+  },
+  {
+   "id": "anemia-18",
+   "frente": "No teste do pezinho, o que significam FAS e FSA?",
+   "verso": "FAS: ==traço falciforme==. FSA: ==S/beta-mais talassemia, que é doença== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 720 e 726]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": "720 e 726"
+   },
+   "questoes": [],
+   "resumo": "anemias#teste-do-pezinho-leia-as-letras-em-ordem"
+  },
+  {
+   "id": "anemia-19",
+   "frente": "Bebê transfundido, inclusive no útero: quando repetir a coleta do teste do pezinho para hemoglobinas?",
+   "verso": "==3 meses após a última transfusão ou no 6º mês== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 725]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": 725
+   },
+   "questoes": [],
+   "resumo": "anemias#teste-do-pezinho-leia-as-letras-em-ordem"
+  },
+  {
+   "id": "anemia-20",
+   "frente": "Lactente que perdeu o fim do íleo por enterocolite pode ter, meses depois, falta de que vitamina?",
+   "verso": "==Vitamina B12==. O ácido metilmalônico sobe [[Nelson, 22ª ed., cap. 503, p. 2942]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 503",
+    "pagina": 2942
+   },
+   "questoes": [],
+   "resumo": "anemias#megaloblastica-ou-nao"
+  },
+  {
+   "id": "anemia-21",
+   "frente": "Que exames de sangue mostram que há hemólise?",
+   "verso": "==Sobem bilirrubina indireta e DHL; cai a haptoglobina==. O reticulócito sobe se a medula estiver boa [[Nelson, 22ª ed., cap. 506, p. 2953 a 2955]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 506",
+    "pagina": "2953 a 2955"
+   },
+   "questoes": [],
+   "resumo": "anemias#hemolise-e-o-bebe-amarelo-de-baco-grande"
+  },
+  {
+   "id": "anemia-22",
+   "frente": "Anemia, icterícia, baço grande, reticulócitos altos e esferócitos. Que valor de CHCM reforça a esferocitose hereditária?",
+   "verso": "==CHCM acima de 35== [[Nelson, 22ª ed., cap. 507, p. 2956]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 507",
+    "pagina": 2956
+   },
+   "questoes": [],
+   "resumo": "anemias#esferocitose-hereditaria",
+   "figura": {
+    "arquivo": "figuras/hematologia/raras-1114-fig49-2.jpeg",
+    "legenda": "Fonte: Nelson Pediatric Textbook of Rare Diseases, 1ª ed., cap. 49, Fig. 49.2, p. 1093. Em cima, as setas mostram esferócitos: pequenos, densos e sem o centro claro. Embaixo, a seta mostra uma hemácia com aspecto de pinça. Compare sempre com as células ao redor.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "anemia-23",
+   "frente": "Esferócitos na lâmina: que exame vem antes de concluir por esferocitose hereditária?",
+   "verso": "==COOMBS direto==, porque a hemólise por anticorpo também faz esferócitos [[Nelson, 22ª ed., cap. 507, p. 2956 e 2957]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 507",
+    "pagina": "2956 e 2957"
+   },
+   "questoes": [],
+   "resumo": "anemias#qual-exame-pedir"
+  },
+  {
+   "id": "anemia-24",
+   "frente": "Na esferocitose moderada a grave, com que idade se faz a esplenectomia e o que vem antes?",
+   "verso": "==6 a 9 anos==. Antes, ==vacine contra pneumococo, meningococo e Haemophilus tipo b== [[Nelson, 22ª ed., cap. 507, p. 2958 e 2959]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 507",
+    "pagina": "2958 e 2959"
+   },
+   "questoes": [],
+   "resumo": "anemias#tratar-e-quando-tirar-o-baco"
+  },
+  {
+   "id": "anemia-25",
+   "frente": "Na deficiência de G6PD, quais fármacos têm risco bem definido de hemólise?",
+   "verso": "==Primaquina, dapsona, nitrofurantoína, ácido nalidíxico, azul de metileno e rasburicase== [[Nelson, 22ª ed., cap. 512, p. 2991]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 512",
+    "pagina": 2991
+   },
+   "questoes": [],
+   "resumo": "anemias#o-que-desencadeia"
+  },
+  {
+   "id": "anemia-26",
+   "frente": "Na deficiência de G6PD, quanto tempo após o contato com o oxidante começa a crise?",
+   "verso": "==Entre 24 e 96 horas== [[Nelson, 22ª ed., cap. 512, p. 2991]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 512",
+    "pagina": 2991
+   },
+   "questoes": [],
+   "resumo": "anemias#o-que-desencadeia",
+   "figura": {
+    "arquivo": "figuras/hematologia/nelson-g6pd-hemacias-mordidas-fig4.jpeg",
+    "legenda": "Fonte: Nelson Textbook of Pediatrics, 22ª ed. (2025), cap. 512, Fig. 512.4, p. 2992. Crise hemolítica na deficiência de G6PD. As setas mostram hemácias a que falta um pedaço da borda, como se alguém as tivesse mordido. Note também a variação de tamanho e forma.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "anemia-27",
+   "frente": "Dosagem de G6PD normal durante a crise hemolítica afasta a deficiência?",
+   "verso": "==Não==. As hemácias velhas, sem enzima, já morreram. ==Repita semanas depois== [[Nelson, 22ª ed., cap. 512, p. 2992]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 512",
+    "pagina": 2992
+   },
+   "questoes": [],
+   "resumo": "anemias#a-dosagem-que-engana"
+  },
+  {
+   "id": "anemia-28",
+   "frente": "Qual é o esquema de corticoide na anemia hemolítica autoimune grave, segundo o UTI Pediátrica?",
+   "verso": "==Metilprednisolona 30 mg/kg/dia, máximo de 1 g, por 3 dias==; depois prednisona 2 mg/kg/dia por 1 a 2 semanas, com redução ao longo de meses [[UTI Pediátrica, 1ª ed. (2015), cap. 83, p. 1273]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. 83",
+    "pagina": 1273
+   },
+   "questoes": [],
+   "resumo": "anemias#anemia-hemolitica-autoimune"
+  },
+  {
+   "id": "anemia-29",
+   "frente": "Anemia, plaquetas baixas, rim lesado e esquizócitos. Como vem o COOMBS direto na síndrome hemolítico-urêmica?",
+   "verso": "==Negativo==. A exceção é a do pneumococo, com COOMBS positivo em 90% [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 103 e 104]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 3",
+    "pagina": "103 e 104"
+   },
+   "questoes": [],
+   "resumo": "anemias#shu-anemia-plaqueta-baixa-e-rim"
+  },
+  {
+   "id": "anemia-30",
+   "frente": "Na síndrome hemolítico-urêmica, quando transfundir hemácias e com que alvo?",
+   "verso": "==Só com Hb abaixo de 6 g/dL ou hematócrito abaixo de 18%==, mirando 8 a 9 g/dL [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 3",
+    "pagina": 107
+   },
+   "questoes": [],
+   "resumo": "anemias#shu-anemia-plaqueta-baixa-e-rim"
+  },
+  {
+   "id": "anemia-31",
+   "frente": "Lactente no 1º ano, anemia só da linha vermelha, reticulócito baixo, VCM alto e polegar de três falanges. Qual é o diagnóstico?",
+   "verso": "==Anemia de BLACKFAN-DIAMOND==. Cerca de 80% respondem ao corticoide [[Nelson, 22ª ed., cap. 497, p. 2931 e 2932]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 497",
+    "pagina": "2931 e 2932"
+   },
+   "questoes": [],
+   "resumo": "anemias#so-a-linha-vermelha"
+  },
+  {
+   "id": "anemia-32",
+   "frente": "Criança saudável de 6 meses a 3 anos, após virose: anemia com reticulócito baixo e VCM normal. Qual é a conduta na eritroblastopenia transitória?",
+   "verso": "==Esperar==: corticoide não ajuda, e a cura vem em 1 a 2 meses [[Nelson, 22ª ed., cap. 499, p. 2934]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 499",
+    "pagina": 2934
+   },
+   "questoes": [],
+   "resumo": "anemias#so-a-linha-vermelha"
+  },
+  {
+   "id": "anemia-33",
+   "frente": "Criança com hemólise crônica, palidez súbita e reticulócito baixo. Qual é o diagnóstico?",
+   "verso": "==Crise aplástica por parvovírus B19==. Passa em 7 a 10 dias [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724 e 730]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4",
+    "pagina": "724 e 730"
+   },
+   "questoes": [],
+   "resumo": "anemias#so-a-linha-vermelha"
+  },
+  {
+   "id": "anemia-34",
+   "frente": "Baixa estatura, manchas de pele e polegar malformado, com pancitopenia. Que exame confirma a suspeita?",
+   "verso": "==Teste de quebra cromossômica com DEB==, para anemia de FANCONI [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 785]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 11",
+    "pagina": 785
+   },
+   "questoes": [],
+   "resumo": "anemias#fanconi"
+  },
+  {
+   "id": "anemia-35",
+   "frente": "Na aplasia adquirida com medula pobre, que valores definem a forma grave?",
+   "verso": "==Pelo menos dois==: neutrófilos abaixo de 500, plaquetas abaixo de 20 mil, reticulócitos corrigidos abaixo de 1% [[Nelson, 22ª ed., cap. 518, p. 3012]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 518",
+    "pagina": 3012
+   },
+   "questoes": [],
+   "resumo": "anemias#aplasia-adquirida"
+  },
+  {
+   "id": "anemia-36",
+   "frente": "Qual é o volume de concentrado de hemácias, e quanto a hemoglobina sobe?",
+   "verso": "==10 a 15 mL/kg, máximo de 20 mL/kg==. Sobe 2 a 3 g/dL. No sequestro do baço, o volume é menor [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 743]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 6",
+    "pagina": 743
+   },
+   "questoes": [],
+   "resumo": "anemias#quanto-e-em-quanto-tempo"
+  },
+  {
+   "id": "anemia-37",
+   "frente": "Criança grave, porém estável, com mais de 4 meses: com que hemoglobina não se transfunde?",
+   "verso": "==7 g/dL ou mais==. A clínica é soberana [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 743 e 744]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 6",
+    "pagina": "743 e 744"
+   },
+   "questoes": [],
+   "resumo": "anemias#quando-transfundir"
+  },
+  {
+   "id": "anemia-38",
+   "frente": "Febre, dor lombar e urina vermelha durante a transfusão. Qual é o primeiro gesto?",
+   "verso": "==Parar a transfusão e manter o acesso==. O quadro sugere hemólise aguda, em geral por troca ABO; hidrate [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 747 e 748]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 6",
+    "pagina": "747 e 748"
+   },
+   "questoes": [],
+   "resumo": "anemias#passou-mal-durante-a-bolsa"
+  }
+ ]
+}

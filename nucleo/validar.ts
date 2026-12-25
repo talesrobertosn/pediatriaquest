@@ -6,6 +6,16 @@ import type { Entrada, Valores } from "./tipos.js";
 export const visiveis = (entradas: Entrada[], valores: Valores): Entrada[] =>
   entradas.filter((e) => !e.visivel || e.visivel(valores));
 
+/**
+ * Valores só dos campos que estão na tela. O campo que sai dela volta vazio; se o valor antigo ficasse guardado,
+ * entraria na conta sem o aluno ver. Repete porque um campo pode depender de outro que acabou de sair.
+ */
+export const semEscondidos = (entradas: Entrada[], valores: Valores): Valores => {
+  const naTela = new Set(visiveis(entradas, valores).map((e) => e.id));
+  const ficam = Object.fromEntries(Object.entries(valores).filter(([id]) => naTela.has(id)));
+  return Object.keys(ficam).length === Object.keys(valores).length ? valores : semEscondidos(entradas, ficam);
+};
+
 /** Erros por campo. Campo escondido não é cobrado nem conferido. */
 export const validar = (entradas: Entrada[], valores: Valores): Record<string, string> => {
   const erros: Record<string, string> = {};

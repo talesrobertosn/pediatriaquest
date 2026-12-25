@@ -1,0 +1,510 @@
+{
+ "area": "Crescimento e nutrição",
+ "subtema": "Desnutrição",
+ "cartoes": [
+  {
+   "id": "desnut-01",
+   "frente": "Que tempo de evolução separa desnutrição aguda de crônica?",
+   "verso": "Aguda: ==menos de 3 meses==. Crônica: ==3 meses ou mais== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 438]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 438
+   },
+   "questoes": [],
+   "resumo": "desnutricao#classificar-magro-baixo-ou-os-dois"
+  },
+  {
+   "id": "desnut-02",
+   "frente": "Criança com estatura baixa e peso adequado para a estatura: que desnutrição é essa?",
+   "verso": "==Pregressa==, a cicatriz de uma falta antiga [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 439]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 439
+   },
+   "questoes": [],
+   "resumo": "desnutricao#classificar-magro-baixo-ou-os-dois"
+  },
+  {
+   "id": "desnut-03",
+   "frente": "Que faixas de escore Z de IMC ou de peso para a estatura definem magreza e magreza acentuada?",
+   "verso": "Magreza: ==de -3 a menos de -2==. Acentuada: ==abaixo de -3== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 1, p. 395]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 1",
+    "pagina": 395
+   },
+   "questoes": [],
+   "resumo": "desnutricao#quao-grave-os-cortes"
+  },
+  {
+   "id": "desnut-04",
+   "frente": "Dos 6 aos 60 meses, quais critérios fecham desnutrição aguda grave?",
+   "verso": "Basta um: ==peso para a estatura abaixo de -3, braço abaixo de 11,5 cm ou edema nos dois pés ou pernas==, de causa nutricional [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 439]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 439
+   },
+   "questoes": [],
+   "resumo": "desnutricao#desnutricao-aguda-grave-basta-um-criterio",
+   "figura": {
+    "arquivo": "figuras/nutricao/sbp2-desnutricao-braco-fig4.jpeg",
+    "legenda": "Fonte: Tratado SBP, 6ª ed. (2025), vol. 2, seção 24, cap. 5, Figura 4, p. 443. A faixa clara da fita é a grave, que pede internação; a intermediária é a moderada; a escura é a criança nutrida.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "desnut-05",
+   "frente": "Menino de 2 anos com escore Z de IMC em -1,39 e circunferência do braço de 11,4 cm. Como classificar?",
+   "verso": "==Desnutrição aguda grave==. O braço abaixo de 11,5 cm basta, mesmo com o IMC preservado [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 439]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 439
+   },
+   "questoes": [],
+   "resumo": "desnutricao#desnutricao-aguda-grave-basta-um-criterio"
+  },
+  {
+   "id": "desnut-06",
+   "frente": "A partir de que idade vale a circunferência do braço, e o que ela prediz quando baixa?",
+   "verso": "Só vale ==a partir dos 6 meses== e, quando baixa, ==prediz morte== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 441]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 441
+   },
+   "questoes": [],
+   "resumo": "desnutricao#desnutricao-aguda-grave-basta-um-criterio"
+  },
+  {
+   "id": "desnut-07",
+   "frente": "Que achado separa KWASHIORKOR de marasmo?",
+   "verso": "==O edema==, que no KWASHIORKOR começa nos pés, dos dois lados [[Nelson, 22ª ed., cap. 62, p. 426]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 62",
+    "pagina": 426
+   },
+   "questoes": [],
+   "resumo": "desnutricao#marasmo-e-kwashiorkor-quem-decide-e-o-edema"
+  },
+  {
+   "id": "desnut-08",
+   "frente": "Lactente com rosto envelhecido, sem a bola de BICHAT, costelas à mostra e sem edema: qual é o quadro?",
+   "verso": "==Marasmo== [[Nelson, 22ª ed., cap. 62, p. 426]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 62",
+    "pagina": 426
+   },
+   "questoes": [],
+   "resumo": "desnutricao#marasmo-e-kwashiorkor-quem-decide-e-o-edema"
+  },
+  {
+   "id": "desnut-09",
+   "frente": "Lactente de 11 meses com pele descamando, edema de tornozelos e fígado a 5 cm. O que explica o fígado grande?",
+   "verso": "==Esteatose hepática==, achado do KWASHIORKOR. Não é fibrose [[Nelson, 22ª ed., cap. 62, p. 426]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 62",
+    "pagina": 426
+   },
+   "questoes": [],
+   "resumo": "desnutricao#o-figado-grande-e-gordura"
+  },
+  {
+   "id": "desnut-10",
+   "frente": "Como pesquisar o edema da desnutrição no exame físico?",
+   "verso": "==Apertar o dorso dos dois pés com os polegares por 10 segundos==. É positivo se ficar marca nos dois [[Nelson, 22ª ed., cap. 62, p. 426]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 62",
+    "pagina": 426
+   },
+   "questoes": [],
+   "resumo": "desnutricao#procurar-edema-da-trabalho-de-dez-segundos",
+   "figura": {
+    "arquivo": "figuras/nutricao/sbp2-desnutricao-edema-fig4.jpeg",
+    "legenda": "Fonte: Tratado SBP, 6ª ed. (2025), vol. 2, seção 24, cap. 5, Figura 4, p. 443. Olhe a marca que o polegar deixa no dorso dos dois pés: é ela que torna o edema positivo.",
+    "lado": "verso"
+   }
+  },
+  {
+   "id": "desnut-11",
+   "frente": "Na desnutrição grave, como ficam o hormônio de crescimento e o IGF-1?",
+   "verso": "==Hormônio de crescimento alto e IGF-1 baixo==: o fígado não responde e a criança não cresce [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 441]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 441
+   },
+   "questoes": [],
+   "resumo": "desnutricao#hormonios-poucos-sobem"
+  },
+  {
+   "id": "desnut-12",
+   "frente": "Acima de 6 meses, quais achados levam a internar a criança com desnutrição grave?",
+   "verso": "==Falta de apetite, vômito que impede comer, convulsão ou queda da consciência, choque, hipoglicemia, hipotermia, infecção== ou edema de três cruzes, entre outros [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 442]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 442
+   },
+   "questoes": [],
+   "resumo": "desnutricao#quem-interna-e-que-exames-pedir"
+  },
+  {
+   "id": "desnut-13",
+   "frente": "Por que a albumina não serve para diagnosticar desnutrição?",
+   "verso": "Ela ==cai com a inflamação e muda com a hidratação== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 439]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 439
+   },
+   "questoes": [],
+   "resumo": "desnutricao#exame-nao-faz-o-diagnostico"
+  },
+  {
+   "id": "desnut-14",
+   "frente": "Quais são as metas das três fases do tratamento da desnutrição grave?",
+   "verso": "Estabilização, dias 1 a 7: ==não morrer==. Reabilitação, semanas 2 a 6: ==ganhar peso==. Acompanhamento, semanas 7 a 26: ==não recair== [[SBP, Nota de Alerta nº 41, 2023, p. 4]]",
+   "fonte": {
+    "livro": "Nota de Alerta nº 41",
+    "edicao": "2023",
+    "capitulo": "Sociedade Brasileira de Pediatria",
+    "pagina": 4
+   },
+   "questoes": [],
+   "resumo": "desnutricao#os-dez-passos-em-tres-fases"
+  },
+  {
+   "id": "desnut-15",
+   "frente": "Que glicemia define hipoglicemia na criança com desnutrição grave, e o que fazer sem aparelho?",
+   "verso": "==Abaixo de 54 mg/dL, ou 3 mmol/L==. Sem como medir, ==tratar como hipoglicêmica== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 444]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 444
+   },
+   "questoes": [],
+   "resumo": "desnutricao#glicose-abaixo-de-54"
+  },
+  {
+   "id": "desnut-16",
+   "frente": "Desnutrido grave com hipoglicemia, acordado e capaz de beber: o que dar?",
+   "verso": "==50 mL de glicose a 10% pela boca== e, em seguida, o preparado inicial [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 39 e 40]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": "39 e 40"
+   },
+   "questoes": [],
+   "resumo": "desnutricao#glicose-abaixo-de-54"
+  },
+  {
+   "id": "desnut-17",
+   "frente": "Desnutrido grave com hipoglicemia, letárgico ou convulsionando: o que dar?",
+   "verso": "==5 mL/kg de glicose a 10% na veia==. Sem veia, 50 mL pela sonda nasogástrica [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 39 e 40]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": "39 e 40"
+   },
+   "questoes": [],
+   "resumo": "desnutricao#glicose-abaixo-de-54"
+  },
+  {
+   "id": "desnut-18",
+   "frente": "Que temperaturas definem hipotermia na criança com desnutrição grave?",
+   "verso": "==Axilar abaixo de 35 °C ou retal abaixo de 35,5 °C== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 444]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 444
+   },
+   "questoes": [],
+   "resumo": "desnutricao#frio-abaixo-de-35-na-axila"
+  },
+  {
+   "id": "desnut-19",
+   "frente": "Como aquecer a criança com desnutrição grave e hipotermia?",
+   "verso": "==Pele a pele no colo, com cabeça e pés cobertos==, em ambiente de 25 a 30 °C. Alimentar logo e não usar bolsa de água quente [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 42 e 43]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": "42 e 43"
+   },
+   "questoes": [],
+   "resumo": "desnutricao#frio-abaixo-de-35-na-axila"
+  },
+  {
+   "id": "desnut-20",
+   "frente": "Por que o soro de reidratação oral comum não é o ideal na desnutrição grave?",
+   "verso": "Tem ==sódio demais e potássio de menos==. Usa-se o ReSoMal, com 45 mmol/L de sódio e 40 de potássio [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 45]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 45
+   },
+   "questoes": [],
+   "resumo": "desnutricao#a-via-e-a-boca-o-soro-e-outro"
+  },
+  {
+   "id": "desnut-21",
+   "frente": "Como dar o ReSoMal ao desnutrido grave desidratado?",
+   "verso": "==5 mL/kg a cada 30 minutos nas primeiras 2 horas==; depois, 6 a 10 mL/kg por hora, por 4 a 10 horas. Total de 70 a 100 mL/kg em 12 horas, pela boca [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 46]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 46
+   },
+   "questoes": [],
+   "resumo": "desnutricao#a-via-e-a-boca-o-soro-e-outro"
+  },
+  {
+   "id": "desnut-22",
+   "frente": "No manual do Ministério da Saúde, quando e como hidratar na veia o desnutrido grave?",
+   "verso": "==Só no colapso circulatório: soro fisiológico e glicose a 10% em partes iguais, 15 mL/kg em 1 hora==. Repetir por mais 1 hora se não houver melhora [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 47]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 47
+   },
+   "questoes": [],
+   "resumo": "desnutricao#quando-usar-a-veia"
+  },
+  {
+   "id": "desnut-23",
+   "frente": "Ao hidratar o desnutrido grave, pulso e respiração sobem e a pálpebra incha. O que fazer?",
+   "verso": "É ==excesso de líquido: parar== e reavaliar em 1 hora [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 47 e 49]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": "47 e 49"
+   },
+   "questoes": [],
+   "resumo": "desnutricao#quando-usar-a-veia"
+  },
+  {
+   "id": "desnut-24",
+   "frente": "Desnutrido grave com sódio baixo no sangue: como está o sódio do corpo?",
+   "verso": "==Em excesso==. Por isso não se corrige o número com pressa [[Tratado SBP, 4ª ed., vol. 2, seção 18, cap. 5, p. 1437]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 18, cap. 5",
+    "pagina": 1437
+   },
+   "questoes": [],
+   "resumo": "desnutricao#o-sodio-baixo-mente"
+  },
+  {
+   "id": "desnut-25",
+   "frente": "Qual é o limite de aumento do sódio em 24 horas no desnutrido, e qual é o risco de passar dele?",
+   "verso": "==6 a 8 mEq/L em 24 horas==, pelo alto risco de lesão da mielina [[Pronto-Socorro USP, cap. 54, p. 937 e 938]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 54",
+    "pagina": "937 e 938"
+   },
+   "questoes": [],
+   "resumo": "desnutricao#o-sodio-baixo-mente"
+  },
+  {
+   "id": "desnut-26",
+   "frente": "Que doses de potássio e magnésio o manual do Ministério indica na desnutrição grave?",
+   "verso": "==Potássio, 3 a 4 mmol/kg/dia; magnésio, 0,4 a 0,6 mmol/kg/dia==, em geral já misturados à dieta [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 51]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 51
+   },
+   "questoes": [],
+   "resumo": "desnutricao#potassio-e-magnesio-faltam-em-todos"
+  },
+  {
+   "id": "desnut-27",
+   "frente": "O edema da desnutrição grave se trata com diurético?",
+   "verso": "==Não==. O potássio e o magnésio faltam mesmo com exame normal e precisam de reposição [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 51]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 51
+   },
+   "questoes": [],
+   "resumo": "desnutricao#potassio-e-magnesio-faltam-em-todos"
+  },
+  {
+   "id": "desnut-28",
+   "frente": "Que eletrólito é o marcador da síndrome de realimentação, e a partir de que valor há risco grave?",
+   "verso": "==Fosfato==. Abaixo de ==1 a 1,5 mg/dL== traz convulsão, fraqueza e falha do coração [[Pronto-Socorro USP, cap. 54, p. 968]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 54",
+    "pagina": 968
+   },
+   "questoes": [],
+   "resumo": "desnutricao#fosforo-o-perigo-de-quando-a-comida-volta"
+  },
+  {
+   "id": "desnut-29",
+   "frente": "Desnutrido grave letárgico ou hipotérmico: qual é o esquema antibiótico do manual de 2005?",
+   "verso": "==Gentamicina 7,5 mg/kg 1 vez ao dia, 7 dias, com ampicilina 50 mg/kg de 6/6 h, 2 dias==; depois amoxicilina 15 mg/kg de 8/8 h, 5 dias. Confira o protocolo local [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 54]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 54
+   },
+   "questoes": [],
+   "resumo": "desnutricao#antibiotico-para-todas-ou-so-na-suspeita"
+  },
+  {
+   "id": "desnut-30",
+   "frente": "Quando transfundir a criança com desnutrição grave?",
+   "verso": "==Hemoglobina abaixo de 4 g/dL, ou entre 4 e 6 com dificuldade respiratória ou insuficiência cardíaca==. Papa de hemácias, 10 mL/kg em 3 horas, sem repetir em seguida [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 59 e 60]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": "59 e 60"
+   },
+   "questoes": [],
+   "resumo": "desnutricao#transfusao-tem-corte-proprio"
+  },
+  {
+   "id": "desnut-31",
+   "frente": "Quando começar o ferro na desnutrição grave, e em que dose?",
+   "verso": "==Só com apetite e ganho de peso, em geral na 2ª semana: 3 mg/kg/dia==. O manual também cita 3 a 4 mg/kg/dia [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 59]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 59
+   },
+   "questoes": [],
+   "resumo": "desnutricao#micronutrientes-tudo-no-comeco-menos-o-ferro"
+  },
+  {
+   "id": "desnut-32",
+   "frente": "Que doses de ácido fólico, zinco e cobre se usam desde o início na desnutrição grave?",
+   "verso": "Ácido fólico: ==5 mg no 1º dia, depois 1 mg por dia==. Zinco: ==2 mg/kg/dia==. Cobre: ==0,2 mg/kg/dia== [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 58 e 59]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": "58 e 59"
+   },
+   "questoes": [],
+   "resumo": "desnutricao#micronutrientes-tudo-no-comeco-menos-o-ferro"
+  },
+  {
+   "id": "desnut-33",
+   "frente": "Qual é a dose de vitamina A no 1º dia da desnutrição grave, segundo o manual do Ministério?",
+   "verso": "Menor de 6 meses: ==50.000 UI==. De 6 a 12 meses: ==100.000 UI==. De 1 a 5 anos: ==200.000 UI==. Não dar a quem recebeu nos últimos 30 dias [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 56]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 56
+   },
+   "questoes": [],
+   "resumo": "desnutricao#vitamina-a-no-primeiro-dia"
+  },
+  {
+   "id": "desnut-34",
+   "frente": "Quais são as metas diárias de energia e proteína na estabilização do desnutrido grave?",
+   "verso": "==80 a 100 kcal/kg e 1 a 1,5 g/kg de proteína==. Nunca passar de 100 kcal/kg/dia nessa fase [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 61 e 62]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": "61 e 62"
+   },
+   "questoes": [],
+   "resumo": "desnutricao#alimentar-pouco-e-sempre-depois-muito"
+  },
+  {
+   "id": "desnut-35",
+   "frente": "Nos dias 1 e 2 da desnutrição grave, com que volume e intervalo oferecer o F-75?",
+   "verso": "==11 mL/kg por refeição, de 2 em 2 horas== [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 62]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 62
+   },
+   "questoes": [],
+   "resumo": "desnutricao#volume-e-intervalo-do-f-75"
+  },
+  {
+   "id": "desnut-36",
+   "frente": "Como trocar o F-75 pelo F-100 na desnutrição grave?",
+   "verso": "==Mesmo volume por 48 horas==; depois, aumentar 10 mL a cada refeição até sobrar [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 66]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 66
+   },
+   "questoes": [],
+   "resumo": "desnutricao#a-passagem-e-gradual"
+  },
+  {
+   "id": "desnut-37",
+   "frente": "Que ganho de peso diário é insuficiente na recuperação da desnutrição grave, e o que fazer?",
+   "verso": "==Abaixo de 5 g/kg por dia==: reavaliar por completo. Acima de 10 g/kg é bom [[Ministério da Saúde, Manual de atendimento da criança com desnutrição grave, 2005, p. 69]]",
+   "fonte": {
+    "livro": "Manual de atendimento da criança com desnutrição grave",
+    "edicao": "2005",
+    "capitulo": "Ministério da Saúde",
+    "pagina": 69
+   },
+   "questoes": [],
+   "resumo": "desnutricao#ganhou-peso-como-devia"
+  },
+  {
+   "id": "desnut-38",
+   "frente": "Acima de 6 meses, quais são os critérios do Tratado para alta da desnutrição grave?",
+   "verso": "==Peso para a estatura com escore Z de -2 ou mais, braço de 12,5 cm ou mais e ausência de edema há pelo menos 2 semanas== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 445]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 445
+   },
+   "questoes": [],
+   "resumo": "desnutricao#alta-prevencao-e-desnutricao-secundaria"
+  }
+ ]
+}
