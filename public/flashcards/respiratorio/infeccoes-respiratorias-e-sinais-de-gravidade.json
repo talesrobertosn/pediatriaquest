@@ -1,0 +1,526 @@
+{
+ "area": "Respiratório",
+ "subtema": "Infecções respiratórias e sinais de gravidade",
+ "cartoes": [
+  {
+   "id": "infresp-01",
+   "frente": "Catarro amarelo no quinto dia de resfriado, criança bem e sem febre. É bactéria?",
+   "verso": "==Não.== A mudança de cor faz parte do resfriado [[Nelson, 22ª ed., cap. 428, p. 2552]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 428",
+    "pagina": 2552
+   },
+   "questoes": [
+    "tep-2016-42"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#a-cor-conta-o-dia-da-doenca"
+  },
+  {
+   "id": "infresp-02",
+   "frente": "Qual é o agente mais comum do resfriado?",
+   "verso": "==Rinovírus== [[Urgências e emergências pediátricas 2023 Soperj, cap. 15, p. 160]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 15",
+    "pagina": 160
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#a-cor-conta-o-dia-da-doenca"
+  },
+  {
+   "id": "infresp-03",
+   "frente": "Quanto tempo dura um resfriado, e quando é o pico?",
+   "verso": "De ==7 a 14 dias==, com pico no ==2º e 3º dia== [[Urgências e emergências pediátricas 2023 Soperj, cap. 15, p. 161]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 15",
+    "pagina": 161
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#o-calendario-normal"
+  },
+  {
+   "id": "infresp-04",
+   "frente": "Quantos resfriados por ano uma criança pequena costuma ter?",
+   "verso": "==6 a 8==, em média [[Nelson, 22ª ed., cap. 428, p. 2551]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 428",
+    "pagina": 2551
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#o-calendario-normal"
+  },
+  {
+   "id": "infresp-05",
+   "frente": "O que é a dupla piora no resfriado?",
+   "verso": "A criança ==melhorava e volta a piorar== a partir do quinto dia. Sugere complicação [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 7, p. 848]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28, cap. 7",
+    "pagina": 848
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#quando-deixa-de-ser-so-resfriado"
+  },
+  {
+   "id": "infresp-06",
+   "frente": "Radiografia de seios da face ajuda no diagnóstico da rinossinusite aguda?",
+   "verso": "==Não deve ser pedida.== O diagnóstico é clínico [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 7, p. 849]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28, cap. 7",
+    "pagina": 849
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#quando-deixa-de-ser-so-resfriado"
+  },
+  {
+   "id": "infresp-07",
+   "frente": "Qual é a complicação mais comum do resfriado na criança?",
+   "verso": "==Otite média aguda== [[Urgências e emergências pediátricas 2023 Soperj, cap. 15, p. 161]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 15",
+    "pagina": 161
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#quando-deixa-de-ser-so-resfriado"
+  },
+  {
+   "id": "infresp-08",
+   "frente": "O que se receita para o lactente com resfriado?",
+   "verso": "==Soro fisiológico no nariz, líquidos e antitérmico== se houver desconforto [[Urgências e emergências pediátricas 2023 Soperj, cap. 15, p. 161]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 15",
+    "pagina": 161
+   },
+   "questoes": [
+    "tep-2016-42",
+    "tep-1999-11"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#o-que-receitar-e-o-que-riscar-da-receita"
+  },
+  {
+   "id": "infresp-09",
+   "frente": "Descongestionante, anti-histamínico e xarope para tosse no lactente resfriado: usar?",
+   "verso": "==Não.== Eficácia não comprovada e risco de efeitos adversos [[Urgências e emergências pediátricas 2023 Soperj, cap. 15, p. 161]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 15",
+    "pagina": 161
+   },
+   "questoes": [
+    "tep-1999-11"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#o-que-receitar-e-o-que-riscar-da-receita"
+  },
+  {
+   "id": "infresp-10",
+   "frente": "A partir de que idade o mel pode aliviar a tosse, e por que não antes?",
+   "verso": "==Depois de 1 ano.== Antes há risco de ==botulismo== [[Nelson, 22ª ed., cap. 428, p. 2553]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 428",
+    "pagina": 2553
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#o-que-receitar-e-o-que-riscar-da-receita"
+  },
+  {
+   "id": "infresp-11",
+   "frente": "Quais são os cortes de respiração rápida por idade?",
+   "verso": "Menos de 2 meses: ==60==. De 2 a 11 meses: ==50==. De 1 a 4 anos: ==40== por minuto [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3",
+    "pagina": 917
+   },
+   "questoes": [
+    "tep-1998-22",
+    "tep-1999-11"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#contar-a-respiracao-60-50-40"
+  },
+  {
+   "id": "infresp-12",
+   "frente": "Criança de 18 meses com tosse reavaliada em 48 horas. Que dado tem mais valor prognóstico?",
+   "verso": "O ==aumento da frequência respiratória== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3",
+    "pagina": 917
+   },
+   "questoes": [
+    "tep-1998-22"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#contar-a-respiracao-60-50-40"
+  },
+  {
+   "id": "infresp-13",
+   "frente": "Criança com tosse, respiração rápida e chiado. O que fazer antes de dizer que é pneumonia?",
+   "verso": "==Dar broncodilatador e contar de novo== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3",
+    "pagina": 918
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#por-que-ela-vale-tanto"
+  },
+  {
+   "id": "infresp-14",
+   "frente": "Sombra triangular ao lado da traqueia, em vela de barco, em lactente bem. O que é?",
+   "verso": "==Timo normal.== Não precisa de conduta [[Emergências Santa Casa, 2ª ed., cap. 74, p. 915]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 74",
+    "pagina": 915
+   },
+   "questoes": [
+    "tep-2007-10"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#a-radiografia-que-mostra-uma-vela"
+  },
+  {
+   "id": "infresp-15",
+   "frente": "Lactente de 45 dias com pneumonia. Pode tratar em casa?",
+   "verso": "==Não.== Menor de 2 meses com pneumonia ==sempre interna== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3",
+    "pagina": 921
+   },
+   "questoes": [
+    "tep-2000-28"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#antes-e-depois-dos-2-meses"
+  },
+  {
+   "id": "infresp-16",
+   "frente": "Quais sinais mandam para o hospital a criança com mais de 2 meses e infecção respiratória?",
+   "verso": "==Tiragem subcostal, estridor em repouso, recusa de líquidos, convulsão, alteração da consciência e vômito de tudo== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3",
+    "pagina": 917
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#antes-e-depois-dos-2-meses"
+  },
+  {
+   "id": "infresp-17",
+   "frente": "Bebê grave no posto, com hospital longe. O que fazer antes do transporte?",
+   "verso": "==Primeira dose do antibiótico==, manter ==aquecido== e ==amamentar== no caminho [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3",
+    "pagina": 921
+   },
+   "questoes": [
+    "tep-2000-28"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#quem-nao-pode-voltar-para-casa"
+  },
+  {
+   "id": "infresp-18",
+   "frente": "Respiração lenta em criança exausta e sonolenta: melhora ou piora?",
+   "verso": "==Piora.== É sinal de falência respiratória [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 95]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 3",
+    "pagina": 95
+   },
+   "questoes": [
+    "tep-2001-28"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#dois-grupos-de-sinais"
+  },
+  {
+   "id": "infresp-19",
+   "frente": "Que sinal de respiração indica fadiga do lactente, e não só esforço?",
+   "verso": "A ==respiração paradoxal==: a barriga sobe e o tórax afunda [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 94 e 95]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 3",
+    "pagina": "94 e 95"
+   },
+   "questoes": [
+    "tep-2001-28"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#dois-grupos-de-sinais"
+  },
+  {
+   "id": "infresp-20",
+   "frente": "Estridor, sibilo e gemido: que lugar da via respiratória cada um aponta?",
+   "verso": "Estridor: ==via alta==. Sibilo: ==via baixa==. Gemido: ==pulmão== [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 95 e 96]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 3",
+    "pagina": "95 e 96"
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#o-gemido-e-o-lugar-do-problema"
+  },
+  {
+   "id": "infresp-21",
+   "frente": "Que valores definem insuficiência respiratória na gasometria?",
+   "verso": "Oxigênio ==abaixo de 60 mmHg== ou gás carbônico ==acima de 50 mmHg== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 7, p. 1144]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 7",
+    "pagina": 1144
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#os-numeros"
+  },
+  {
+   "id": "infresp-22",
+   "frente": "Criança intubada piora de repente. O que significa DOPE?",
+   "verso": "==Deslocamento, Obstrução, Pneumotórax, Equipamento== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 4, p. 1115]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 4",
+    "pagina": 1115
+   },
+   "questoes": [
+    "tep-2014-4"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#dope"
+  },
+  {
+   "id": "infresp-23",
+   "frente": "Criança no ventilador com queda súbita da saturação e pulso fraco. Radiografia ou punção?",
+   "verso": "==Punção de alívio já==: pneumotórax hipertensivo é diagnóstico clínico [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 4, p. 1115]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 4",
+    "pagina": 1115
+   },
+   "questoes": [
+    "tep-2014-4"
+   ],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#dope"
+  },
+  {
+   "id": "infresp-24",
+   "frente": "Que bactéria causa a coqueluche, e o que ela lesa?",
+   "verso": "==Bordetella pertussis==. Paralisa e destrói os ==cílios da via aérea== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1958]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1958
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#por-que-a-tosse-vem-em-salvas"
+  },
+  {
+   "id": "infresp-25",
+   "frente": "Quais são as três fases da coqueluche, em ordem?",
+   "verso": "==Catarral, paroxística e convalescença== [[Nelson, 22ª ed., cap. 243, p. 1762]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 243",
+    "pagina": 1762
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#as-tres-fases"
+  },
+  {
+   "id": "infresp-26",
+   "frente": "Como a coqueluche se mostra antes dos 3 meses?",
+   "verso": "Guincho é incomum. Pode haver ==apneia==, até ==sem tosse== [[Nelson, 22ª ed., cap. 243, p. 1762]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 243",
+    "pagina": 1762
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#as-tres-fases"
+  },
+  {
+   "id": "infresp-27",
+   "frente": "Quantos dias de tosse definem caso suspeito de coqueluche antes e depois dos 6 meses?",
+   "verso": "Antes: ==10 dias==. Depois: ==14 dias==. Mais salva de tosse, guincho, vômito, cianose, apneia ou engasgo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1959]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1959
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#caso-suspeito-10-ou-14-dias"
+  },
+  {
+   "id": "infresp-28",
+   "frente": "Vacinação em dia afasta a suspeita de coqueluche?",
+   "verso": "==Não.== O critério vale com qualquer estado vacinal [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1959]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1959
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#caso-suspeito-10-ou-14-dias"
+  },
+  {
+   "id": "infresp-29",
+   "frente": "Que alteração do hemograma sugere coqueluche?",
+   "verso": "==Leucocitose com linfocitose== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1960]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1960
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#os-exames"
+  },
+  {
+   "id": "infresp-30",
+   "frente": "De onde se colhe o material para confirmar coqueluche?",
+   "verso": "Da ==nasofaringe==, para cultura ou reação em cadeia da polimerase [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1960]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1960
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#os-exames"
+  },
+  {
+   "id": "infresp-31",
+   "frente": "Lactente sem febre, com tosse, conjuntivite e eosinofilia. Coqueluche ou Chlamydia?",
+   "verso": "==Chlamydia trachomatis== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918 e 920]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3",
+    "pagina": "918 e 920"
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#o-sosia-chlamydia-trachomatis"
+  },
+  {
+   "id": "infresp-32",
+   "frente": "Qual o antibiótico e a dose na coqueluche antes dos 6 meses?",
+   "verso": "==Azitromicina, 10 mg/kg uma vez ao dia, por 5 dias== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1961]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1961
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#azitromicina-e-o-que-esperar-dela"
+  },
+  {
+   "id": "infresp-33",
+   "frente": "Criança com coqueluche continua tossindo após 5 dias de azitromicina. Trocar ou repetir?",
+   "verso": "==Nenhum dos dois.== A tosse persiste porque os cílios demoram a se refazer [[Nelson, 22ª ed., cap. 243, p. 1763]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 243",
+    "pagina": 1763
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#azitromicina-e-o-que-esperar-dela"
+  },
+  {
+   "id": "infresp-34",
+   "frente": "Por quanto tempo se isola a criança com coqueluche tratada?",
+   "verso": "Até ==5 dias de azitromicina== [[Nelson, 22ª ed., cap. 243, p. 1763]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 243",
+    "pagina": 1763
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#azitromicina-e-o-que-esperar-dela"
+  },
+  {
+   "id": "infresp-35",
+   "frente": "Que contagem de leucócitos é sinal de alarme na coqueluche?",
+   "verso": "==Acima de 48.000== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1961]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1961
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#quem-interna"
+  },
+  {
+   "id": "infresp-36",
+   "frente": "Qual é a complicação neurológica mais frequente da coqueluche?",
+   "verso": "==Convulsão.== A respiratória mais comum é a broncopneumonia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1959]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1959
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#por-que-se-morre"
+  },
+  {
+   "id": "infresp-37",
+   "frente": "Lactente com coqueluche e pais sem sintomas. Os pais recebem remédio?",
+   "verso": "==Sim==: a mesma droga, dose e duração do tratamento, porque moram com alguém vulnerável [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1961]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1961
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#os-contatos"
+  },
+  {
+   "id": "infresp-38",
+   "frente": "Que vacina na gestação protege o recém-nascido contra coqueluche, e desde quando?",
+   "verso": "==dTpa, a partir da 20ª semana== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 14, p. 1961]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 14",
+    "pagina": 1961
+   },
+   "questoes": [],
+   "resumo": "infeccoes-respiratorias-e-sinais-de-gravidade#a-vacina-que-chega-antes-do-bebe"
+  }
+ ]
+}

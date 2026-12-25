@@ -1,0 +1,535 @@
+{
+ "area": "Endocrinologia",
+ "subtema": "Adrenais",
+ "cartoes": [
+  {
+   "id": "adre-01",
+   "frente": "Que hormônio cada camada do córtex adrenal fabrica, de fora para dentro?",
+   "verso": "Glomerulosa: ==aldosterona==. Fasciculada: ==cortisol==. Reticular: ==andrógenos== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1501]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1501
+   },
+   "questoes": [],
+   "resumo": "adrenais#tres-hormonios-na-casca-um-no-miolo"
+  },
+  {
+   "id": "adre-02",
+   "frente": "Por que a doença da hipófise não faz perder sal, e a da adrenal faz?",
+   "verso": "A ==aldosterona obedece à renina e ao potássio==, não ao ACTH. Na doença da hipófise ela fica preservada [[Nelson, 22ª ed., cap. 614, p. 3447]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 614",
+    "pagina": 3447
+   },
+   "questoes": [],
+   "resumo": "adrenais#por-que-o-chefe-importa-tanto"
+  },
+  {
+   "id": "adre-03",
+   "frente": "Qual enzima falta em 90 a 95% das hiperplasias adrenais congênitas, e qual é o marcador?",
+   "verso": "==21-hidroxilase==. O marcador é a ==17-hidroxiprogesterona== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1502]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1502
+   },
+   "questoes": [
+    "tep-2006-24"
+   ],
+   "resumo": "adrenais#a-21-hidroxilase-uma-peca-falta-e-a-esteira-desvia"
+  },
+  {
+   "id": "adre-04",
+   "frente": "Que parte das formas clássicas de hiperplasia adrenal congênita perde sal?",
+   "verso": "Cerca de ==75%==. As outras só virilizam [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1502]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1502
+   },
+   "questoes": [],
+   "resumo": "adrenais#o-tamanho-do-defeito-decide-a-forma"
+  },
+  {
+   "id": "adre-05",
+   "frente": "Na hiperplasia adrenal perdedora de sal, quais hormônios caem e o que acontece com a renina?",
+   "verso": "Caem ==cortisol e aldosterona==. A renina ==sobe==, junto com ACTH, 17-OHP e andrógenos [[Nelson, 22ª ed., cap. 616, p. 3466]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 616",
+    "pagina": 3466
+   },
+   "questoes": [],
+   "resumo": "adrenais#o-que-sobe-e-o-que-desce"
+  },
+  {
+   "id": "adre-06",
+   "frente": "Bebê com genitália atípica e 17-OHP alta. Que complicação mata em dias?",
+   "verso": "==Desidratação por perda de sal== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1503]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1503
+   },
+   "questoes": [
+    "tep-2006-24"
+   ],
+   "resumo": "adrenais#o-que-sobe-e-o-que-desce"
+  },
+  {
+   "id": "adre-07",
+   "frente": "Recém-nascido de aspecto masculino sem nenhuma gônada palpável. Como classificar?",
+   "verso": "==Genitália indiferenciada==. Pode ser menina virilizada, com risco de perder sal [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1438]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 2",
+    "pagina": 1438
+   },
+   "questoes": [
+    "tep-2000-26"
+   ],
+   "resumo": "adrenais#genitalia-atipica-antes-de-dizer-menino-ou-menina"
+  },
+  {
+   "id": "adre-08",
+   "frente": "Na menina com hiperplasia adrenal congênita, como são útero e ovários?",
+   "verso": "==Normais.== Ela não tem testículo, logo não tem hormônio antimülleriano para apagar o útero [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1431 e 1433]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 2",
+    "pagina": "1431 e 1433"
+   },
+   "questoes": [
+    "tep-2011-43"
+   ],
+   "resumo": "adrenais#por-que-o-ultrassom-vem-cedo"
+  },
+  {
+   "id": "adre-09",
+   "frente": "Que exames pedir ao recém-nascido com duas gônadas impalpáveis?",
+   "verso": "==17-OHP, sódio, potássio, cariótipo e ultrassonografia pélvica== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1505
+   },
+   "questoes": [
+    "tep-2011-43"
+   ],
+   "resumo": "adrenais#por-que-o-ultrassom-vem-cedo"
+  },
+  {
+   "id": "adre-10",
+   "frente": "Vômitos e perda de peso na segunda semana, com sódio baixo e potássio alto. Qual o diagnóstico?",
+   "verso": "==Hiperplasia adrenal congênita perdedora de sal== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1502]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1502
+   },
+   "questoes": [
+    "tep-2003-18"
+   ],
+   "resumo": "adrenais#o-bebe-que-vomita-na-segunda-semana"
+  },
+  {
+   "id": "adre-11",
+   "frente": "Por que o menino com hiperplasia adrenal perdedora de sal morre mais?",
+   "verso": "A genitália ==parece normal==, ninguém investiga, e ele volta em choque [[Nelson, 22ª ed., cap. 616, p. 3466]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 616",
+    "pagina": 3466
+   },
+   "questoes": [],
+   "resumo": "adrenais#por-que-o-menino-corre-mais-risco"
+  },
+  {
+   "id": "adre-12",
+   "frente": "Como o laboratório separa estenose de piloro de crise de perda de sal?",
+   "verso": "Piloro: ==alcalose com cloro baixo==. Adrenal: ==acidose com potássio alto== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 227]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 9",
+    "pagina": 227
+   },
+   "questoes": [
+    "tep-2003-18"
+   ],
+   "resumo": "adrenais#separe-das-iscas-pelo-laboratorio"
+  },
+  {
+   "id": "adre-13",
+   "frente": "O que dá falso-positivo e falso-negativo na 17-OHP do teste do pezinho?",
+   "verso": "Falso-positivo: ==prematuro e bebê grave==. Falso-negativo: ==corticoide no fim da gestação== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1505
+   },
+   "questoes": [],
+   "resumo": "adrenais#o-teste-do-pezinho-ajuda-e-engana"
+  },
+  {
+   "id": "adre-14",
+   "frente": "Hiperplasia adrenal com hipertensão: como o andrógeno separa as duas enzimas?",
+   "verso": "Com ==virilização: 11-beta-hidroxilase==. ==Sem puberdade: 17-alfa-hidroxilase== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1503]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1503
+   },
+   "questoes": [],
+   "resumo": "adrenais#quando-a-hiperplasia-da-pressao-alta"
+  },
+  {
+   "id": "adre-15",
+   "frente": "Por que a falta de 11-beta-hidroxilase causa hipertensão?",
+   "verso": "Acumula ==desoxicorticosterona==, que retém sal como a aldosterona [[Nelson, 22ª ed., cap. 616, p. 3468]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 616",
+    "pagina": 3468
+   },
+   "questoes": [],
+   "resumo": "adrenais#a-11-beta-hidroxilase"
+  },
+  {
+   "id": "adre-16",
+   "frente": "Que valor de 17-OHP, 60 minutos após o estímulo com ACTH, confirma a forma não clássica?",
+   "verso": "==Acima de 1.500 ng/dL== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1504]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1504
+   },
+   "questoes": [],
+   "resumo": "adrenais#a-forma-que-chega-atrasada-e-como-se-trata-cada-uma"
+  },
+  {
+   "id": "adre-17",
+   "frente": "Qual corticoide se usa na criança com hiperplasia adrenal clássica, e em que dose oral?",
+   "verso": "==Hidrocortisona, 10 a 15 mg/m² por dia== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1505
+   },
+   "questoes": [],
+   "resumo": "adrenais#dois-objetivos-que-brigam-entre-si"
+  },
+  {
+   "id": "adre-18",
+   "frente": "Bebê com forma perdedora de sal, já estável: o que se soma à hidrocortisona?",
+   "verso": "==Fludrocortisona, 0,1 a 0,2 mg por dia==, e sal de cozinha, 1 a 2 g por dia, no primeiro ano [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1505
+   },
+   "questoes": [],
+   "resumo": "adrenais#dois-objetivos-que-brigam-entre-si"
+  },
+  {
+   "id": "adre-19",
+   "frente": "17-OHP normal ou suprimida durante o tratamento da hiperplasia adrenal significa o quê?",
+   "verso": "==Corticoide demais==, e não ótimo controle [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1505]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1505
+   },
+   "questoes": [],
+   "resumo": "adrenais#como-se-sabe-que-a-dose-esta-boa"
+  },
+  {
+   "id": "adre-20",
+   "frente": "Que dois achados só existem na insuficiência adrenal primária?",
+   "verso": "==Pele escura e potássio alto== [[Pronto-Socorro USP, 4ª ed., cap. 53, p. 920 e 921]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 53",
+    "pagina": "920 e 921"
+   },
+   "questoes": [],
+   "resumo": "adrenais#um-quadro-dois-enderecos"
+  },
+  {
+   "id": "adre-21",
+   "frente": "Qual é a principal causa de insuficiência adrenal primária na criança?",
+   "verso": "==Hiperplasia adrenal congênita.== No adulto, é a autoimune [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1506]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1506
+   },
+   "questoes": [],
+   "resumo": "adrenais#a-causa-muda-com-a-idade"
+  },
+  {
+   "id": "adre-22",
+   "frente": "Menino com piora escolar e insuficiência adrenal: que doença pesquisar e com que exame?",
+   "verso": "==Adrenoleucodistrofia==, com ==ácidos graxos de cadeia muito longa== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1508]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1508
+   },
+   "questoes": [],
+   "resumo": "adrenais#a-causa-muda-com-a-idade"
+  },
+  {
+   "id": "adre-23",
+   "frente": "Como interpretar o cortisol das 8 horas na suspeita de insuficiência adrenal, pelo Tratado?",
+   "verso": "Abaixo de ==3 mcg/dL== confirma. Acima de ==15== sugere normal. No meio, teste de estímulo [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1508]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1508
+   },
+   "questoes": [
+    "tep-2014-40"
+   ],
+   "resumo": "adrenais#confirmar-com-o-cortisol-da-manha"
+  },
+  {
+   "id": "adre-24",
+   "frente": "Insuficiência adrenal por suspensão de corticoide: como ficam cortisol, ACTH e S-DHEA?",
+   "verso": "==Os três baixos== [[Nelson, 22ª ed., cap. 614, p. 3447]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 614",
+    "pagina": 3447
+   },
+   "questoes": [],
+   "resumo": "adrenais#o-que-os-hormonios-mostram"
+  },
+  {
+   "id": "adre-25",
+   "frente": "Corticoide por menos de 1 semana precisa de desmame?",
+   "verso": "Em geral ==não==, mesmo em dose alta [[Nelson, 22ª ed., cap. 615, p. 3458]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 615",
+    "pagina": 3458
+   },
+   "questoes": [],
+   "resumo": "adrenais#quem-precisa-de-retirada-gradual"
+  },
+  {
+   "id": "adre-26",
+   "frente": "Suspeita de crise adrenal. Esperar o cortisol para tratar?",
+   "verso": "==Não.== Colha o sangue e comece o tratamento já na suspeita [[Pronto-Socorro USP, 4ª ed., cap. 53, p. 922]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 53",
+    "pagina": 922
+   },
+   "questoes": [],
+   "resumo": "adrenais#crise-adrenal-trate-antes-do-resultado"
+  },
+  {
+   "id": "adre-27",
+   "frente": "Qual a dose de ataque de hidrocortisona na crise adrenal, segundo o Tratado?",
+   "verso": "==100 mg/m² na veia==, seguidos de 50 a 100 mg/m² por dia [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1509]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1509
+   },
+   "questoes": [],
+   "resumo": "adrenais#quatro-acoes-ao-mesmo-tempo"
+  },
+  {
+   "id": "adre-28",
+   "frente": "Além de hidrocortisona, o que se faz de imediato na crise adrenal?",
+   "verso": "==Soro fisiológico, 20 mL/kg==, e ==glicose== se houver hipoglicemia [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1509]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1509
+   },
+   "questoes": [],
+   "resumo": "adrenais#quatro-acoes-ao-mesmo-tempo"
+  },
+  {
+   "id": "adre-29",
+   "frente": "No estresse, que remédio se multiplica: o glicocorticoide ou a fludrocortisona?",
+   "verso": "Só o ==glicocorticoide== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1509]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1509
+   },
+   "questoes": [],
+   "resumo": "adrenais#por-que-a-fludrocortisona-pode-esperar"
+  },
+  {
+   "id": "adre-30",
+   "frente": "O que separa a obesidade comum da síndrome de CUSHING na criança?",
+   "verso": "A ==altura==. Na obesidade ela cresce bem; no excesso de cortisol, ==desacelera== [[Nelson, 22ª ed., cap. 619, p. 3477]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 619",
+    "pagina": 3477
+   },
+   "questoes": [
+    "tep-2003-34"
+   ],
+   "resumo": "adrenais#cushing-engordou-e-parou-de-crescer"
+  },
+  {
+   "id": "adre-31",
+   "frente": "Qual é a causa mais comum da síndrome de CUSHING?",
+   "verso": "==Corticoide receitado==, inclusive creme, inalação e colírio [[Nelson, 22ª ed., cap. 619, p. 3475]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 619",
+    "pagina": 3475
+   },
+   "questoes": [],
+   "resumo": "adrenais#sindrome-doenca-e-remedio"
+  },
+  {
+   "id": "adre-32",
+   "frente": "Qual a diferença entre síndrome e doença de CUSHING?",
+   "verso": "Síndrome: excesso de cortisol de ==qualquer origem==. Doença: ==adenoma da hipófise== que fabrica ACTH [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1509]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1509
+   },
+   "questoes": [
+    "tep-2003-34"
+   ],
+   "resumo": "adrenais#sindrome-doenca-e-remedio"
+  },
+  {
+   "id": "adre-33",
+   "frente": "Quais testes confirmam que o corpo fabrica cortisol demais?",
+   "verso": "==Supressão com 1 mg de dexametasona, cortisol salivar às 23 horas ou cortisol livre na urina==. Só depois se pede ACTH [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1513 a 1515]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": "1513 a 1515"
+   },
+   "questoes": [],
+   "resumo": "adrenais#a-investigacao-tem-ordem-e-a-banca-cobra-a-ordem"
+  },
+  {
+   "id": "adre-34",
+   "frente": "Lactente com pelos, acne, clitóris aumentado e massa na loja renal. Qual tumor?",
+   "verso": "==Tumor do córtex adrenal.== Neuroblastoma e WILMS não fabricam andrógeno [[Nelson, 22ª ed., cap. 621, p. 3480]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 621",
+    "pagina": 3480
+   },
+   "questoes": [
+    "tep-2019-15"
+   ],
+   "resumo": "adrenais#pelos-acne-e-clitoris-grande-em-crianca-pequena"
+  },
+  {
+   "id": "adre-35",
+   "frente": "Virilização rápida em criança pequena: que exame de sangue marca o tumor do córtex adrenal?",
+   "verso": "==S-DHEA muito alto==, que a dexametasona não suprime [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1446]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 3",
+    "pagina": 1446
+   },
+   "questoes": [],
+   "resumo": "adrenais#tumor-hiperplasia-ou-adrenarca"
+  },
+  {
+   "id": "adre-36",
+   "frente": "Que mutação explica a frequência do tumor do córtex adrenal no Paraná?",
+   "verso": "==R337H, no gene TP53== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26, cap. 6",
+    "pagina": 625
+   },
+   "questoes": [],
+   "resumo": "adrenais#por-que-o-sul-e-o-sudeste-aparecem-tanto"
+  },
+  {
+   "id": "adre-37",
+   "frente": "Qual tratamento cura o tumor do córtex adrenal?",
+   "verso": "==Cirurgia aberta, com o tumor inteiro e sem romper a cápsula== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1516]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 9",
+    "pagina": 1516
+   },
+   "questoes": [],
+   "resumo": "adrenais#investigar-e-tratar"
+  },
+  {
+   "id": "adre-38",
+   "frente": "Que exame faz o diagnóstico de feocromocitoma?",
+   "verso": "==Metanefrinas== livres no plasma ou fracionadas na urina [[Nelson, 22ª ed., cap. 621, p. 3480]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 621",
+    "pagina": 3480
+   },
+   "questoes": [],
+   "resumo": "adrenais#o-exame-e-a-metanefrina"
+  },
+  {
+   "id": "adre-39",
+   "frente": "No preparo do feocromocitoma, que bloqueador vem primeiro e por quê?",
+   "verso": "O ==alfabloqueador==. O betabloqueador sozinho pode ==subir muito a pressão== [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 156]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 14",
+    "pagina": 156
+   },
+   "questoes": [],
+   "resumo": "adrenais#alfa-antes-de-beta"
+  }
+ ]
+}
