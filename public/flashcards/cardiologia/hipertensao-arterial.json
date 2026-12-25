@@ -1,0 +1,620 @@
+{
+ "area": "Cardiologia",
+ "subtema": "Hipertensão arterial",
+ "cartoes": [
+  {
+   "id": "hiper-01",
+   "frente": "Até os 12 anos, o que define hipertensão arterial na criança?",
+   "verso": "==Média da sistólica ou da diastólica no percentil 95 ou acima, em três ocasiões diferentes== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 233
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-numero-so-vale-depois-de-comparado"
+  },
+  {
+   "id": "hiper-02",
+   "frente": "A partir de que idade medir a pressão da criança saudável, e com que intervalo?",
+   "verso": "==A partir dos 3 anos, uma vez por ano== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 232]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 232
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#em-quem-medir-e-a-partir-de-quando"
+  },
+  {
+   "id": "hiper-03",
+   "frente": "Que crianças têm a pressão medida em toda consulta?",
+   "verso": "As com ==obesidade, diabetes, doença renal, coarctação da aorta ou remédio que sobe a pressão== [[SBP, manual de hipertensão arterial, 2019, p. 3]]",
+   "fonte": {
+    "livro": "Manual de hipertensão arterial, Sociedade Brasileira de Pediatria",
+    "edicao": "2019",
+    "capitulo": "Documento completo",
+    "pagina": 3
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#em-quem-medir-e-a-partir-de-quando"
+  },
+  {
+   "id": "hiper-04",
+   "frente": "Antes dos 3 anos, que grupos precisam de medida da pressão?",
+   "verso": "==Prematuro ou cateter umbilical, cardiopatia, doença renal ou urológica, transplante e tumor== [[SBP, manual de hipertensão arterial, 2019, p. 3]]",
+   "fonte": {
+    "livro": "Manual de hipertensão arterial, Sociedade Brasileira de Pediatria",
+    "edicao": "2019",
+    "capitulo": "Documento completo",
+    "pagina": 3
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#antes-dos-3-anos-so-quem-tem-motivo"
+  },
+  {
+   "id": "hiper-05",
+   "frente": "Um primeiro episódio de infecção urinária obriga a medir a pressão antes dos 3 anos?",
+   "verso": "==Não==. O que entra na lista é a infecção urinária ==de repetição== [[SBP, manual de hipertensão arterial, 2019, p. 3]]",
+   "fonte": {
+    "livro": "Manual de hipertensão arterial, Sociedade Brasileira de Pediatria",
+    "edicao": "2019",
+    "capitulo": "Documento completo",
+    "pagina": 3
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#antes-dos-3-anos-so-quem-tem-motivo"
+  },
+  {
+   "id": "hiper-06",
+   "frente": "Manguito pequeno e manguito grande demais: que erro cada um causa?",
+   "verso": "Pequeno: pressão ==falsamente alta==. Grande: ==falsamente baixa== [[Pronto-Socorro USP, cap. 26, p. 458]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 26",
+    "pagina": 458
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-manguito-errado-inventa-hipertensos"
+  },
+  {
+   "id": "hiper-07",
+   "frente": "O que define o tamanho do manguito na criança?",
+   "verso": "A ==circunferência do braço==, medida no meio entre acrômio e olécrano. A idade não define [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 232]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 232
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-manguito-errado-inventa-hipertensos"
+  },
+  {
+   "id": "hiper-08",
+   "frente": "Quanto da circunferência do braço o comprimento da parte inflável do manguito deve cobrir?",
+   "verso": "==80 a 100%== [[Pronto-Socorro USP, cap. 26, p. 458]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 26",
+    "pagina": 458
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-manguito-errado-inventa-hipertensos"
+  },
+  {
+   "id": "hiper-09",
+   "frente": "Por que medir a pressão no braço direito?",
+   "verso": "A ==coarctação pode reduzir a pressão no esquerdo== e esconder o problema [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 232 e 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "232 e 233"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-ritual-da-medida"
+  },
+  {
+   "id": "hiper-10",
+   "frente": "Que sons marcam a sistólica e a diastólica na criança?",
+   "verso": "Sistólica: ==primeiro som==. Diastólica: ==desaparecimento==. Se o som vai até zero, usar o ==abafamento== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 232 e 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "232 e 233"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-ritual-da-medida"
+  },
+  {
+   "id": "hiper-11",
+   "frente": "Pressão alta no aparelho automático. O que fazer antes de aceitar o valor?",
+   "verso": "==Confirmar com estetoscópio==. O método de referência é o auscultatório [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 232]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 232
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-ritual-da-medida"
+  },
+  {
+   "id": "hiper-12",
+   "frente": "Primeira medida no percentil 90 ou acima. O que fazer na mesma visita?",
+   "verso": "==Medir mais duas vezes e usar a média== [[Pronto-Socorro USP, cap. 26, p. 458]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 26",
+    "pagina": 458
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-ritual-da-medida"
+  },
+  {
+   "id": "hiper-13",
+   "frente": "Tabela de pressão até os 12 anos: que três dados são necessários?",
+   "verso": "==Sexo, idade e estatura==. O peso não entra [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 233
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#uma-regua-ate-os-12-anos-outra-a-partir-dos-13"
+  },
+  {
+   "id": "hiper-14",
+   "frente": "Até os 12 anos, em que pontos começam os estágios 1 e 2 pelos percentis?",
+   "verso": "Estágio 1: ==percentil 95==. Estágio 2: ==percentil 95 mais 12 mmHg== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 233
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#uma-regua-ate-os-12-anos-outra-a-partir-dos-13"
+  },
+  {
+   "id": "hiper-15",
+   "frente": "A partir dos 13 anos, que valores abrem os estágios 1 e 2 de hipertensão?",
+   "verso": "Estágio 1: ==130/80==. Estágio 2: ==140/90== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 233
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#uma-regua-ate-os-12-anos-outra-a-partir-dos-13"
+  },
+  {
+   "id": "hiper-16",
+   "frente": "Adolescente de 15 anos com 118/84 repetido. Em que faixa está, e por quê?",
+   "verso": "==Estágio 1==, pela ==diastólica==. Vale o componente mais alto [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 233
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#uma-regua-ate-os-12-anos-outra-a-partir-dos-13"
+  },
+  {
+   "id": "hiper-17",
+   "frente": "Adolescente de 13 anos com média de 130/85 em três ocasiões. Classificação?",
+   "verso": "==Hipertensão estágio 1== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 233
+   },
+   "questoes": [
+    "tep-2023-1"
+   ],
+   "resumo": "hipertensao-arterial#quando-o-enunciado-entrega-os-percentis"
+  },
+  {
+   "id": "hiper-18",
+   "frente": "Menino de 12 anos com 125/85, pais hipertensos e exame normal. Que hipótese é a mais provável?",
+   "verso": "==Hipertensão primária==. Falta confirmar em três ocasiões [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233 e 244]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "233 e 244"
+   },
+   "questoes": [
+    "tep-2024-15"
+   ],
+   "resumo": "hipertensao-arterial#quando-o-enunciado-entrega-os-percentis"
+  },
+  {
+   "id": "hiper-19",
+   "frente": "Jovem sem queixas, em uso de anticoncepcional, com uma medida de 140/100. Qual é a conduta?",
+   "verso": "==Repetir a medida em outras ocasiões==. Um valor isolado não fecha hipertensão no ambulatório [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 233
+   },
+   "questoes": [
+    "tep-1999-42"
+   ],
+   "resumo": "hipertensao-arterial#uma-medida-e-suspeita-tres-visitas-sao-diagnostico"
+  },
+  {
+   "id": "hiper-20",
+   "frente": "Criança de 3 anos com pressão entre os percentis 90 e 95. Qual é o próximo passo?",
+   "verso": "==Medir em mais duas visitas== e usar a ==média== [[Pronto-Socorro USP, cap. 26, p. 458]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 26",
+    "pagina": 458
+   },
+   "questoes": [
+    "tep-2000-53"
+   ],
+   "resumo": "hipertensao-arterial#uma-medida-e-suspeita-tres-visitas-sao-diagnostico"
+  },
+  {
+   "id": "hiper-21",
+   "frente": "Três medidas altas na mesma consulta valem como três ocasiões?",
+   "verso": "==Não==. São ==uma só ocasião== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 233]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 233
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#uma-medida-e-suspeita-tres-visitas-sao-diagnostico"
+  },
+  {
+   "id": "hiper-22",
+   "frente": "Hipertensão do avental branco e mascarada: como estão o consultório e a MAPA em cada uma?",
+   "verso": "Avental branco: ==consultório alto e MAPA normal==. Mascarada: ==consultório normal e MAPA alta== [[Diretriz Brasileira de Hipertensão Arterial 2025, seção 9.2, p. 88]]",
+   "fonte": {
+    "livro": "Diretriz Brasileira de Hipertensão Arterial",
+    "edicao": "2025",
+    "capitulo": "Seção 9.2",
+    "pagina": 88
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#a-mapa-mostra-o-que-o-consultorio-nao-ve"
+  },
+  {
+   "id": "hiper-23",
+   "frente": "Em quem suspeitar de hipertensão mascarada?",
+   "verso": "==Obesos, renais crônicos e quem operou coarctação== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 244]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 244
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#a-mapa-mostra-o-que-o-consultorio-nao-ve"
+  },
+  {
+   "id": "hiper-24",
+   "frente": "Que dados falam a favor de hipertensão secundária?",
+   "verso": "==Menos de 6 anos, pressão muito alta, diastólica alta== e achado como pulso fraco, sopro ou massa [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 244]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 244
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#primaria-ou-secundaria-comece-pela-idade"
+  },
+  {
+   "id": "hiper-25",
+   "frente": "Que órgão mais causa hipertensão secundária na criança?",
+   "verso": "O ==rim==, sobretudo por doença do parênquima [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 244]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 244
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#cada-idade-tem-seus-suspeitos"
+  },
+  {
+   "id": "hiper-26",
+   "frente": "Hipertensão com pulsos femorais fracos e pressão menor nas pernas. Diagnóstico, e que diferença pesa?",
+   "verso": "==Coarctação da aorta==. Diferença de ==20 mmHg ou mais== entre braço e perna [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 244]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 244
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#coarctacao-o-braco-conta-uma-historia-e-a-perna-outra"
+  },
+  {
+   "id": "hiper-27",
+   "frente": "Hipertensão com sopro abdominal, potássio baixo e rins de tamanhos diferentes. Que causa suspeitar?",
+   "verso": "==Estenose de artéria renal== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 244 e 245]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "244 e 245"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#renovascular-o-rim-que-se-sente-com-sede"
+  },
+  {
+   "id": "hiper-28",
+   "frente": "Escolar com cefaleia, palpitações, perda de peso com bom apetite e 192/124. Diagnóstico?",
+   "verso": "==Feocromocitoma== [[Nelson, 22ª ed., cap. 621, p. 3480]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 621",
+    "pagina": 3480
+   },
+   "questoes": [
+    "tep-2009-37"
+   ],
+   "resumo": "hipertensao-arterial#feocromocitoma-descarga-de-catecolaminas"
+  },
+  {
+   "id": "hiper-29",
+   "frente": "Suspeita de feocromocitoma: que exames pedir?",
+   "verso": "==Metanefrinas no sangue e catecolaminas na urina== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 245]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 245
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#feocromocitoma-descarga-de-catecolaminas"
+  },
+  {
+   "id": "hiper-30",
+   "frente": "Hipertensão com manchas café com leite. Que doença, e que causas de hipertensão ela traz?",
+   "verso": "==Neurofibromatose==, com ==estenose de artéria renal ou feocromocitoma== [[Nelson, 22ª ed., cap. 494, p. 2915]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 494",
+    "pagina": 2915
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#o-exame-fisico-entrega-a-causa"
+  },
+  {
+   "id": "hiper-31",
+   "frente": "Que remédios de uso comum sobem a pressão?",
+   "verso": "==Corticoide, anti-inflamatório, descongestionante nasal, estimulante para déficit de atenção e anticoncepcional== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 245, 249 e 250]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "245, 249 e 250"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#revise-a-bolsa-de-remedios"
+  },
+  {
+   "id": "hiper-32",
+   "frente": "Que exames todo hipertenso confirmado faz, segundo o Tratado, além do ultrassom de rins?",
+   "verso": "==Urina, ureia, creatinina, eletrólitos e perfil lipídico== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 245]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 245
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#exames-poucos-para-todos-muitos-so-com-pista"
+  },
+  {
+   "id": "hiper-33",
+   "frente": "Adolescente com hipertensão estágio 1, sobrepeso e pai hipertenso. O que investigar a seguir?",
+   "verso": "==Órgãos-alvo==: fundo de olho e ==ecocardiograma==. Renina e Doppler não são para todos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 244, 245 e 246]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "244, 245 e 246"
+   },
+   "questoes": [
+    "tep-2014-31"
+   ],
+   "resumo": "hipertensao-arterial#a-pressao-ja-deixou-marca"
+  },
+  {
+   "id": "hiper-34",
+   "frente": "Eletrocardiograma normal afasta hipertrofia do ventrículo esquerdo na criança hipertensa?",
+   "verso": "==Não==. O exame central é o ==ecocardiograma== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 246]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 246
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#a-pressao-ja-deixou-marca"
+  },
+  {
+   "id": "hiper-35",
+   "frente": "Jovem hipertenso, fumante, que bebe às vezes e tem pai hipertenso. Por onde começar?",
+   "verso": "==Atividade física, dieta e parar álcool e tabaco== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 246 e 247]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "246 e 247"
+   },
+   "questoes": [
+    "tep-2003-45"
+   ],
+   "resumo": "hipertensao-arterial#habito-primeiro-remedio-com-motivo"
+  },
+  {
+   "id": "hiper-36",
+   "frente": "Que situações pedem remédio para hipertensão desde o início?",
+   "verso": "==Sintomas, lesão de órgão-alvo, doença renal crônica, diabetes e estágio 2 sem fator modificável== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 232 e 247]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "232 e 247"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#os-motivos-para-dar-remedio"
+  },
+  {
+   "id": "hiper-37",
+   "frente": "Que classe de anti-hipertensivo não é primeira escolha na criança?",
+   "verso": "==Betabloqueador== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 247]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 247
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#qual-remedio-qual-meta"
+  },
+  {
+   "id": "hiper-38",
+   "frente": "Hipertensão com obesidade, diabetes ou doença renal crônica: que classe preferir?",
+   "verso": "==IECA ou BRA== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 254]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 254
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#a-doenca-de-base-escolhe-por-voce"
+  },
+  {
+   "id": "hiper-39",
+   "frente": "Por que não usar IECA na estenose bilateral de artéria renal?",
+   "verso": "O rim ==depende da angiotensina para manter a filtração==. Sem ela, a filtração despenca [[Nelson, 22ª ed., cap. 494, p. 2920]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 494",
+    "pagina": 2920
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#a-doenca-de-base-escolhe-por-voce"
+  },
+  {
+   "id": "hiper-40",
+   "frente": "Adolescente hipertensa que pode engravidar: que remédios evitar?",
+   "verso": "==IECA e BRA==, tóxicos ao feto [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 247]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": 247
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#a-doenca-de-base-escolhe-por-voce"
+  },
+  {
+   "id": "hiper-41",
+   "frente": "Feocromocitoma: em que ordem entram alfabloqueador e betabloqueador, e por quê?",
+   "verso": "==Alfabloqueador primeiro==. O beta sozinho deixa os vasos contraírem, e a ==pressão sobe== [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 153, 156 e 157]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 14",
+    "pagina": "153, 156 e 157"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#quando-a-causa-manda-na-droga"
+  },
+  {
+   "id": "hiper-42",
+   "frente": "Criança em uso de enalapril: que efeitos colaterais vigiar?",
+   "verso": "==Tosse seca, potássio alto e angioedema== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251 e 252]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "251 e 252"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#efeito-colateral-que-vira-questao"
+  },
+  {
+   "id": "hiper-43",
+   "frente": "Crise hipertensiva: o que separa urgência de emergência?",
+   "verso": "==Lesão aguda de órgão-alvo==. Com ela, emergência. Sem ela, urgência [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 249 e 251]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "249 e 251"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#crise-hipertensiva-quem-decide-e-o-orgao"
+  },
+  {
+   "id": "hiper-44",
+   "frente": "Adolescente com obesidade grave, cefaleia occipital intensa, vômitos e sudorese. Que hipótese vem primeiro?",
+   "verso": "==Hipertensão arterial==. Medir a pressão, e também a glicemia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 241 e 250]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13",
+    "pagina": "241 e 250"
+   },
+   "questoes": [
+    "tep-2008-31"
+   ],
+   "resumo": "hipertensao-arterial#crise-hipertensiva-quem-decide-e-o-orgao"
+  },
+  {
+   "id": "hiper-45",
+   "frente": "Por que não normalizar a pressão de uma vez na emergência hipertensiva?",
+   "verso": "Os vasos do cérebro se acostumaram à pressão alta. A ==queda brusca causa isquemia== [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 150 e 151]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 14",
+    "pagina": "150 e 151"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#baixar-depressa-tambem-lesa"
+  },
+  {
+   "id": "hiper-46",
+   "frente": "Glomerulonefrite com hipertensão grave: que remédio faz parte do tratamento, e qual evitar?",
+   "verso": "==Furosemida==, porque o problema é sal e água. Evitar ==IECA== [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 153, 156 e 157]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 14",
+    "pagina": "153, 156 e 157"
+   },
+   "questoes": [],
+   "resumo": "hipertensao-arterial#quando-a-causa-manda-na-droga"
+  }
+ ]
+}
