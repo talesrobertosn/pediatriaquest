@@ -69,8 +69,3 @@
 
 .pa-boas-vindas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-8px 0 8px}
 .ped-acesso .pa-boas-vindas h2{margin:0;line-height:1.12;text-wrap:balance}
-
-.ped-acesso .pa-ranking{margin:12px 0;text-align:left}
-.ped-acesso .pa-ranking label{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:44px}
-.ped-acesso .pa-ranking input{width:20px;height:20px;min-height:0;flex:none;margin:0;accent-color:var(--ped-verde)}
-.ped-acesso .pa-ranking p{margin:0;font-size:.875rem;line-height:1.45}
