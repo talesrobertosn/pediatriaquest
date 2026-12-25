@@ -1,3 +1,4 @@
+import {cartao} from "../componentes/pinturas";
 import {useState} from "react";
 import {ArrowRight,ChevronLeft,ChevronRight} from "lucide-react";
 import {ehPrograma,listaProgramas,programas,urlR4,type Programa} from "../treino/programasR4";
@@ -10,7 +11,7 @@ export function SeletorR4(){
   const [area,mudar]=useState<Programa>("neonatologia");
   const ir=(passo:number)=>mudar(areas[(areas.indexOf(area)+passo+areas.length)%areas.length]);
   return <div className="vd-r4" role="group" aria-label="Residência R4 por especialidade" data-revelar>
-    <img key={area} src={artes[`../arte/r4/${area}.webp`]} alt="" width="900" height="600" loading="lazy" decoding="async"/>
+    <img key={area} {...cartao(artes,`../arte/r4/${area}.webp`,1050)} alt="" width="900" height="600" loading="lazy" decoding="async"/>
     <div className="vd-r4__escolha">
       <label>Especialidade do R4<select value={area} onChange={e=>{if(ehPrograma(e.target.value))mudar(e.target.value)}}>
         {areas.map(id=><option key={id} value={id}>{programas[id]}</option>)}</select></label>

@@ -1,4 +1,5 @@
-import {duracao,larguras,marco,tamanhos} from "./src/componentes/cenarioInicio";
+import {aliviarFiguras} from "./scripts/figuras-leves.mjs";
+import {duracao,larguras,larguraViagem,marco,tamanhos,tamanhosViagem} from "./src/componentes/cenarioInicio";
 import {ciclo} from "./src/componentes/viagens";
 import {equivalencias} from "./src/treino/equivalencias.ts";
 import type {Questao} from "./src/treino/tipos.ts";
@@ -19,7 +20,9 @@ import { unlinkSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 function acervo():Plugin {
   const arquivo = (nome:string) => "public/provas/"+nome+".json";
   const ler = (nome:string) => JSON.parse(readFileSync(arquivo(nome),"utf8"));
-  function montar() {
+  // Na publicação a questão aponta para a cópia em WebP (scripts/figuras-leves.mjs). No desenvolvimento, para o PNG.
+  const figuras=new Set<string>();
+  function montar(publicar=false) {
     const provas = ler("catalogo");
     const temas = existsSync(arquivo("temas")) ? ler("temas") : {};
     const itens=provas.map(({id}:{id:string})=>{
@@ -34,7 +37,9 @@ function acervo():Plugin {
         throw Error("Figura PNG inválida em "+id);
       const largura=png.readUInt32BE(16),altura=png.readUInt32BE(20);
       if(!largura||!altura)throw Error("Figura sem dimensões em "+id);
-      return {...q,tamanhoImagem:[largura,altura]};
+      if(!publicar)return {...q,tamanhoImagem:[largura,altura]};
+      figuras.add(q.imagem);
+      return {...q,imagem:q.imagem.replace(/png$/,"webp"),tamanhoImagem:[largura,altura]};
       });
     });
     return JSON.stringify({provas,temas,itens});
@@ -79,7 +84,7 @@ function acervo():Plugin {
     config(_,ambiente){
       let versao="",versaoIndice="";
       if(ambiente.command==="build"){
-        banco=montar();
+        banco=montar(true);
         indice=indicadores(banco);
         versaoIndice=createHash("sha256").update(indice).digest("hex").slice(0,20);
         versaoDoIndice=versaoIndice;
@@ -100,7 +105,9 @@ function acervo():Plugin {
         });
       }
     },
-    generateBundle(){
+    async generateBundle(){
+      const leves=await aliviarFiguras([...figuras].map(f=>"public/provas/"+f));
+      for(const [caminho,source] of leves)this.emitFile({type:"asset",fileName:caminho.replace("public/","").replace(/png$/,"webp"),source});
       for(const [id,{texto}] of cadernos(banco))this.emitFile({type:"asset",fileName:"provas/textos/"+id+".json",source:texto});
       this.emitFile({type:"asset",fileName:"treino.json",source:banco});
       this.emitFile({type:"asset",fileName:"provas/indicadores.json",source:indice});
@@ -157,10 +164,11 @@ function precargaPorRota(base:string,servidor?:string):Plugin{
         if(!a)throw Error("Precarga sem arte: "+nome);
         return base+a.fileName;
       };
+      const viagem=(nome:string)=>arte(nome+"-cel")+" "+larguraViagem+"w, "+arte(nome)+" 1664w";
       const capas=Object.fromEntries(["dia","noite"].map(luz=>[luz==="dia"?"claro":"escuro",{
-        rio:arte("rio-"+luz),aquario:arte("aquario-"+luz),quarto:arte("quarto-"+luz),c:arte("celular-"+luz),o:larguras.map(l=>arte("observatorio-"+luz+(l===2172?"":"-"+l))+" "+l+"w").join(", ")
+        rio:viagem("rio-"+luz),aquario:viagem("aquario-"+luz),quarto:arte("quarto-"+luz),c:arte("celular-"+luz),o:larguras.map(l=>arte("observatorio-"+luz+(l===2172?"":"-"+l))+" "+l+"w").join(", ")
       }]));
-      const capa=`if(r===""){var t=${JSON.stringify(capas)}[document.documentElement.dataset.tema],v=/[?&]cenario=(${ciclo.join("|")})(?:&|$)/.exec(location.search),n=v?v[1]:${JSON.stringify(ciclo)}[Math.floor((Date.now()-${marco})/${duracao})%${ciclo.length}],p=document.createElement("link");p.rel="preload";p.as="image";p.fetchPriority="high";if(n==="observatorio"){p.imageSizes=${JSON.stringify(tamanhos)};p.imageSrcset=t.o}else p.href=n==="quarto"&&matchMedia("(max-width:600px)").matches?t.c:t[n];document.head.appendChild(p)}`;
+      const capa=`if(r===""){var t=${JSON.stringify(capas)}[document.documentElement.dataset.tema],v=/[?&]cenario=(${ciclo.join("|")})(?:&|$)/.exec(location.search),n=v?v[1]:${JSON.stringify(ciclo)}[Math.floor((Date.now()-${marco})/${duracao})%${ciclo.length}],p=document.createElement("link");p.rel="preload";p.as="image";p.fetchPriority="high";if(n==="observatorio"){p.imageSizes=${JSON.stringify(tamanhos)};p.imageSrcset=t.o}else if(n!=="quarto"){p.imageSizes=${JSON.stringify(tamanhosViagem)};p.imageSrcset=t[n]}else p.href=matchMedia("(max-width:600px)").matches?t.c:t.quarto;document.head.appendChild(p)}`;
       // O índice das questões desce junto com o código das telas de estudo, e não depois dele.
       const estudo=["treinar","provas","sessao","questao","cronograma","minha-pagina","conquistas","desempenho","temas","favoritas","erros","revisao"];
       const dados=`if(${JSON.stringify(estudo)}.indexOf(s[0])>=0){var d=document.createElement("link");d.rel="preload";d.as="fetch";d.crossOrigin="anonymous";d.href=b+"provas/indicadores.json?v=${versaoDoIndice}";document.head.appendChild(d)}`;

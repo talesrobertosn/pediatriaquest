@@ -6,7 +6,8 @@ const folha=(x:number,y:number,w:number,h:number):Recorte=>["folha",x,y,w,h];
 const luz=(x:number,y:number,w:number,h:number):Recorte=>["lampiao",x,y,w,h];
 export function recortes(url:string):Recorte[]{
   const arquivo=url.split("/").pop()?.split(".")[0]??"";
-  const base=/-(dia|noite)(-680)?$/.test(arquivo)?arquivo:arquivo.replace(/-[a-zA-Z0-9_-]{8}$/,"");
+  // O sufixo -cel é a mesma pintura, em tamanho de celular.
+  const base=(/-(dia|noite)(-680|-cel)?$|-cel$/.test(arquivo)?arquivo:arquivo.replace(/-[a-zA-Z0-9_-]{8}$/,"")).replace(/-cel$/,"");
   const nome=base==="calculadoras"?"calculadoras-novidade":base.replace(/-(dia|noite)(-680)?$/,"");
   const noite=arquivo.includes("-noite");
   switch(nome){

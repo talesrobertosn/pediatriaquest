@@ -9,6 +9,10 @@ test("as pipas usam a pintura correta no celular e no computador",()=>{
     expect(recortes("/assets/podio-"+tema+"-12345-78.webp")[0][1]).toBe(70.3);
     expect(recortes("calculadoras-"+tema+"-680-xJF_rf01.webp")[1][0]).toBe("pendulo");
   }
+  for(const nome of ["varanda-dia","varanda-noite","tep","concurso"]){
+    expect(recortes("/assets/"+nome+"-cel-AB-f_102.webp")).toEqual(recortes(nome+".webp"));
+    expect(recortes(nome+"-cel.webp")).toEqual(recortes(nome+".webp"));
+  }
   expect(recortes("foto-clinica.webp")).toEqual([]);
 });
 

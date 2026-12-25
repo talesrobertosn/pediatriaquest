@@ -2,6 +2,7 @@
 main:has(.iv) {
   max-width: 1240px;
   padding-block: 18px 28px;
+  min-height: calc(100svh - 64px); /* o rodapé não sobe e desce enquanto os casos carregam */
 }
 .iv {
   --linha: 1px solid var(--ped-traco);

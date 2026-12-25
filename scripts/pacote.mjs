@@ -32,7 +32,7 @@ const nomes=[
   "gigi.png","gigi-q-16.png","gigi-q-32.png","gigi-q-48.png",
   ...listar("assets",/\.(js|css|webp|woff2)$/),
   ...listar("leituras",/\.json$/),...[...figuras].sort(),
-  ...listar("provas/figuras",/\.png$/)
+  ...listar("provas/figuras",/\.webp$/)
 ];
 const arquivos=nomes.map(nome=>{
   const bytes=readFileSync("dist/"+nome);
