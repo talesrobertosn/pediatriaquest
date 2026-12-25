@@ -27,6 +27,9 @@ type Props={
 
 const suave=()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// "A) Qual...", "1.2) Qual...", "ITEM I) Qual..." e "CASO 1: ..." já trazem o número do caderno.
+export const jaNumerado=(pergunta:string)=>/^(?:(?:item|caso) )?[A-Z0-9][\w.]{0,3}(?:, [^)]{1,20})?\)|^(?:item|caso) /i.test(pergunta);
+
 export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,alternativas,originais,ordem}:Props){
   const raiz=useRef<HTMLElement>(null);
   const livros=usarLivros();
@@ -98,7 +101,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
     {livro&&c.discursiva&&c.itens&&<>
       <h3 className="ped-cm-secao">Confira cada item</h3>
       {c.itens.map((item,i,lista)=><details className="ped-modelo" key={i}>
-        <summary>Item {i+1} · <TextoEmLinha texto={item.pergunta}/></summary>
+        <summary>{jaNumerado(item.pergunta)?null:<>Item {i+1} · </>}<TextoEmLinha texto={item.pergunta}/></summary>
         <TextoEditorial texto={item.resposta} realce/>
         {avaliarItem?.(i,lista.length)}
       </details>)}
