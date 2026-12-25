@@ -5,6 +5,11 @@ import { expect, it } from "vitest";
 const pasta = "public/atlas3d/v1/";
 const ler = (nome: string) => readFileSync(pasta + nome);
 
+it("mantém as respostas do Teste-se dentro do cartão no celular", () => {
+  const css = readFileSync("src/atlas3d/atlas.css", "utf8");
+  expect(css).toMatch(/\.atlas--estreita \.at-estudo \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
+});
+
 it("entrega todas as camadas do Atlas, as inserções e o decodificador local", () => {
   const catalogo: Catalogo = JSON.parse(ler("estruturas.json").toString());
   const camadas = Object.entries(catalogo.camadas);

@@ -9,6 +9,7 @@ import {carregarBaralho,useCarga} from "./baralhos";
 import {Frente,Verso} from "./Conteudo";
 import {deAmanha,contar,montarFila,noRecorte,proximaData,proximo} from "./fila";
 import {desfazerResposta,lerProgresso,marcarCartao,responderCartao,useProgresso,type Ficha} from "./progresso";
+import {focoDaMesa} from "./foco";
 import type {ItemIndice} from "./tipos";
 
 type Passo = { id: string; antes: Ficha | undefined; nota: Nota | null };
@@ -41,7 +42,7 @@ export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar
   const [recado, avisar] = useState("");
   const inicio = useRef(Date.now());
   const duracao = useRef(0);
-  const mesa = useRef<HTMLElement>(null);
+  const [mesa] = useState(focoDaMesa);
 
   const { pedir, janela } = usarCota("flashcard");
   const naTela = useRef(atual);
@@ -63,16 +64,16 @@ export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar
 
   const seguir = useCallback((passo: Passo) => {
     falhar(false); anotar(l => [...l, passo]); virar(false); fixar(escolher());
-    mesa.current?.focus({ preventScroll: true });
+    mesa.focar();
     window.scrollTo({ top: 0 });
-  }, [escolher]);
+  }, [escolher, mesa]);
   const mostrar = useCallback(() => {
     if (!cartao) return;
-    const abrir = () => { virar(true); avisar(""); mesa.current?.focus({ preventScroll: true }); };
+    const abrir = () => { virar(true); avisar(""); mesa.focar(); };
     // Os cartões da própria pessoa não contam. Virar de novo o mesmo cartão, antes de avaliar, também não.
     if (dono?.pessoais || acessoCompleto() === true) { abrir(); return; }
     void pedir([{ id: cartao.id, semente: JSON.stringify(ficha?.r ?? 0) }]).then(pode => { if (pode?.has(cartao.id) && naTela.current === cartao.id) abrir(); });
-  }, [cartao, dono, ficha, pedir]);
+  }, [cartao, dono, ficha, pedir, mesa]);
   const responder = useCallback((nota: Nota) => {
     if (!atual || !virado || !cartao) return;
     const antes = lerProgresso().cartoes[atual];
@@ -95,8 +96,8 @@ export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar
     if (!ok) { falhar(true); return; }
     falhar(false); anotar(l => l.slice(0, -1)); fixar(passo.id); virar(false);
     avisar(passo.nota ? "Resposta desfeita." : "O cartão voltou para a fila.");
-    mesa.current?.focus({ preventScroll: true });
-  }, [passos]);
+    mesa.focar();
+  }, [passos, mesa]);
 
   useEffect(() => {
     function tecla(e: KeyboardEvent) {
@@ -136,7 +137,7 @@ export function Estudo({ baralhos, caminho, titulo, adiantar=false }: { adiantar
       <li data-tipo="revisar" data-atual={tipo === "revisar"}><b>{conta.revisar}</b> a revisar</li>
     </ul>
     {avisos}
-    <article className="fl-cartao" ref={mesa} tabIndex={-1} aria-label={virado ? "Cartão com a resposta" : "Cartão, só a pergunta"} aria-busy={!cartao}>
+    <article className="fl-cartao" ref={mesa.ref} tabIndex={-1} aria-label={virado ? "Cartão com a resposta" : "Cartão, só a pergunta"} aria-busy={!cartao}>
       <div className="fl-cartao__topo">
         <span>{dono?.pessoais&&"Meu · "}{dono?.subtema}</span>
         <span className="fl-cartao__acoes">
