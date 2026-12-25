@@ -24,6 +24,14 @@
 .cad-cabeca span{font:700 .74rem/1.4 var(--fonte-texto);letter-spacing:.13em;text-transform:uppercase;color:var(--ped-texto-2)}
 .cad-cabeca h1{font-size:clamp(1.6rem,3vw,2.3rem)}
 
+.cad-sair{display:grid;justify-items:end;align-content:center}
+.cad-cabeca .cad-sair{margin-left:auto;flex:none}
+.cad-sair button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--ped-traco);background:var(--ped-cartao);color:var(--ped-texto);font:650 .93rem var(--fonte-texto);cursor:pointer}
+.cad-sair button:hover{border-color:var(--ped-marca-forte);background:var(--ped-marca-veu)}
+.cad-sair button:disabled{cursor:wait;opacity:.7}
+.cad-sair button :is(b,span){color:inherit;font:inherit;letter-spacing:normal;text-transform:none}
+.cad .cad-sair p{max-width:22rem;margin-top:6px;font-size:.88rem;color:var(--ped-texto)}
+
 /* Mesa: índice ao lado, livro no centro */
 .cad-mesa{display:grid;grid-template-columns:13.2rem minmax(0,1fr);align-items:start}
 .cad-abrir,.cad-ir-selos{display:none}
@@ -257,6 +265,8 @@
   .cad-ir-selos svg{color:var(--ped-marca-forte)}
   .cad-topo p:last-child{font-size:.95rem}
   .cad-acoes,.cad-acoes .botao{width:100%;justify-content:center}
+  .cad-acoes .cad-sair{justify-items:center}
+  .cad-cabeca .cad-sair button span{display:none}
   .cad-livro{grid-template-columns:minmax(0,1fr);gap:10px;border-width:7px;border-radius:18px}
   .cad-livro::before{inset:-4px;border-radius:14px}
   .cad-folha,.cad-selos{background:var(--cad-papel);border-radius:10px;padding:18px 16px 8px}
@@ -284,6 +294,7 @@
   .cad-sessoes a svg{display:none}
 }
 @media (max-width:370px){
+  .cad-cabeca>.pose{display:none}
   .cad-links::before,.cad-indice>a svg,.cad-ir-selos svg{display:none}
   .cad-metricas{font-size:.7rem}
   .cad-colecao{gap:2px}
