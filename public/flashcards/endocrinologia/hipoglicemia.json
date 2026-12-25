@@ -1,0 +1,597 @@
+{
+ "area": "Endocrinologia",
+ "subtema": "Hipoglicemia",
+ "cartoes": [
+  {
+   "id": "hipog-01",
+   "frente": "Que combustível reserva o cérebro usa quando falta glicose?",
+   "verso": "O ==corpo cetônico==, sobretudo o ==beta-hidroxibutirato==. O ácido graxo não serve ao cérebro [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 501]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 49 (Hipoglicemia)",
+    "pagina": 501
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#as-tres-reservas-entram-em-fila"
+  },
+  {
+   "id": "hipog-02",
+   "frente": "Que hormônio abaixa a glicose e quais a levantam?",
+   "verso": "Abaixa: ==só a insulina==. Levantam: ==glucagon, catecolaminas, cortisol e hormônio do crescimento== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1495]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8",
+    "pagina": 1495
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#um-hormonio-abaixa-quatro-levantam"
+  },
+  {
+   "id": "hipog-03",
+   "frente": "Por que o excesso de insulina é a hipoglicemia mais perigosa?",
+   "verso": "Porque ==tira do cérebro a glicose e também a cetona==, seu combustível reserva [[Nelson, 22ª ed., cap. 113, p. 981]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 113 (Hypoglycemia)",
+    "pagina": 981
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#um-hormonio-abaixa-quatro-levantam"
+  },
+  {
+   "id": "hipog-04",
+   "frente": "O que acontece com a glicemia do recém-nascido saudável nas primeiras horas de vida?",
+   "verso": "==Cai até 1 a 2 horas de vida==, perto de 30 mg/dL, e depois ==sobe sozinha== para mais de 45 [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": 817
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#que-numero-e-baixo-e-quando-o-sintoma-fala"
+  },
+  {
+   "id": "hipog-05",
+   "frente": "Fita de glicemia baixa no recém-nascido: por que confirmar no laboratório, e dá para esperar o resultado?",
+   "verso": "A fita ==marca cerca de 15% menos que o plasma==. Confirmar, mas ==sem esperar o resultado para tratar== [[Ministério da Saúde, vol. 3, 2014, cap. 25, p. 101]]",
+   "fonte": {
+    "livro": "Atenção à Saúde do Recém-Nascido, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2014), vol. 3",
+    "capitulo": "Cap. 25 (Distúrbios da glicose)",
+    "pagina": 101
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#fita-plasma-e-tubo-parado"
+  },
+  {
+   "id": "hipog-06",
+   "frente": "Tubo de glicemia parado antes da análise: o que acontece com o valor?",
+   "verso": "==Cai cerca de 18 mg/dL por hora==, porque as células consomem a glicose [[Ministério da Saúde, vol. 3, 2014, cap. 25, p. 101]]",
+   "fonte": {
+    "livro": "Atenção à Saúde do Recém-Nascido, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2014), vol. 3",
+    "capitulo": "Cap. 25 (Distúrbios da glicose)",
+    "pagina": 101
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#fita-plasma-e-tubo-parado"
+  },
+  {
+   "id": "hipog-07",
+   "frente": "Que sinais podem ser hipoglicemia no recém-nascido?",
+   "verso": "==Tremor, irritabilidade ou letargia, hipotonia, apneia, cianose, sucção débil, hipotermia e convulsão==. Muitos não têm sinal nenhum [[Ministério da Saúde, vol. 3, 2014, cap. 25, p. 101]]",
+   "fonte": {
+    "livro": "Atenção à Saúde do Recém-Nascido, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2014), vol. 3",
+    "capitulo": "Cap. 25 (Distúrbios da glicose)",
+    "pagina": 101
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#o-recem-nascido-nao-sabe-reclamar"
+  },
+  {
+   "id": "hipog-08",
+   "frente": "Recém-nascido com tremores finos e desconforto leve. Além da glicemia capilar, que exame pedir, e por quê?",
+   "verso": "==Hematócrito==. Hipoglicemia e ==policitemia== aparecem juntas entre as causas de desconforto respiratório [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 900]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 9",
+    "pagina": 900
+   },
+   "questoes": [
+    "tep-2003-10"
+   ],
+   "resumo": "hipoglicemia#o-recem-nascido-nao-sabe-reclamar"
+  },
+  {
+   "id": "hipog-09",
+   "frente": "Quais são as três partes da tríade de Whipple?",
+   "verso": "==Sintomas, glicemia baixa confirmada no laboratório e melhora quando a glicose sobe== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1495]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8",
+    "pagina": 1495
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#na-crianca-maior-a-triade-de-whipple"
+  },
+  {
+   "id": "hipog-10",
+   "frente": "Na hipoglicemia, que sinais vêm da adrenalina e quais vêm do cérebro sem combustível?",
+   "verso": "Adrenalina: ==palpitação, tremor, suor frio e fome==. Cérebro: ==sonolência, confusão, fala arrastada, convulsão e coma== [[Pronto-Socorro USP, cap. 51, p. 884]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 51 (Hipoglicemia)",
+    "pagina": 884
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#na-crianca-maior-a-triade-de-whipple"
+  },
+  {
+   "id": "hipog-11",
+   "frente": "Recém-nascido de termo, saudável e sem fator de risco precisa de glicemia de rotina?",
+   "verso": "==Não== [[SBP, Documento Científico nº 16, 2022, p. 3]]",
+   "fonte": {
+    "livro": "Hipoglicemia neonatal, Documento Científico nº 16, Departamento Científico de Endocrinologia da Sociedade Brasileira de Pediatria",
+    "edicao": "2022",
+    "capitulo": "Documento completo",
+    "pagina": 3
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#quem-merece-fita-no-bercario-e-a-que-horas"
+  },
+  {
+   "id": "hipog-12",
+   "frente": "Por que prematuro e pequeno para a idade gestacional fazem hipoglicemia?",
+   "verso": "Porque nascem ==com pouca reserva de glicogênio== [[Ministério da Saúde, vol. 3, 2014, cap. 25, p. 100 e 101]]",
+   "fonte": {
+    "livro": "Atenção à Saúde do Recém-Nascido, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2014), vol. 3",
+    "capitulo": "Cap. 25 (Distúrbios da glicose)",
+    "pagina": "100 e 101"
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#tres-caminhos-ate-a-glicose-baixa"
+  },
+  {
+   "id": "hipog-13",
+   "frente": "Filho de diabética, grande para a idade gestacional e eritroblastose fetal: por qual mecanismo a glicose cai?",
+   "verso": "==Insulina alta==: há reserva, mas a insulina a consome [[Ministério da Saúde, vol. 3, 2014, cap. 25, p. 100 e 101]]",
+   "fonte": {
+    "livro": "Atenção à Saúde do Recém-Nascido, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2014), vol. 3",
+    "capitulo": "Cap. 25 (Distúrbios da glicose)",
+    "pagina": "100 e 101"
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#tres-caminhos-ate-a-glicose-baixa"
+  },
+  {
+   "id": "hipog-14",
+   "frente": "Por que rastrear o filho de diabética desde a primeira hora, e o prematuro por mais tempo?",
+   "verso": "A ==insulina alta derruba a glicose cedo==. A ==reserva pequena se esgota aos poucos== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2",
+    "pagina": 817
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#o-calendario-depende-do-caminho"
+  },
+  {
+   "id": "hipog-15",
+   "frente": "Recém-nascido com apneia, tremor ou convulsão e glicemia abaixo de 40 mg/dL: leite ou veia?",
+   "verso": "==Glicose na veia==. O sintomático não mama primeiro [[SBP, Documento Científico nº 16, 2022, p. 10]]",
+   "fonte": {
+    "livro": "Hipoglicemia neonatal, Documento Científico nº 16, Departamento Científico de Endocrinologia da Sociedade Brasileira de Pediatria",
+    "edicao": "2022",
+    "capitulo": "Documento completo",
+    "pagina": 10
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#com-sintoma-a-via-e-a-veia"
+  },
+  {
+   "id": "hipog-16",
+   "frente": "Recém-nascido com glicemia baixa, sem sintoma e sugando bem: qual é o primeiro passo no fluxo da SBP?",
+   "verso": "==Alimentar== e ==medir de novo uma hora depois== [[SBP, Documento Científico nº 16, 2022, p. 10]]",
+   "fonte": {
+    "livro": "Hipoglicemia neonatal, Documento Científico nº 16, Departamento Científico de Endocrinologia da Sociedade Brasileira de Pediatria",
+    "edicao": "2022",
+    "capitulo": "Documento completo",
+    "pagina": 10
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#sem-sintoma-o-leite-vem-primeiro"
+  },
+  {
+   "id": "hipog-17",
+   "frente": "Por que soro glicosado pela boca não substitui a mamada no recém-nascido?",
+   "verso": "Porque pode causar ==hipoglicemia de rebote em 1 a 2 horas== [[Ministério da Saúde, vol. 3, 2014, cap. 25, p. 105]]",
+   "fonte": {
+    "livro": "Atenção à Saúde do Recém-Nascido, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2014), vol. 3",
+    "capitulo": "Cap. 25 (Distúrbios da glicose)",
+    "pagina": 105
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#leite-de-quem-e-o-gel-de-glicose"
+  },
+  {
+   "id": "hipog-18",
+   "frente": "Gel de dextrose a 40%: qual é a dose, e para quem serve?",
+   "verso": "==200 mg/kg na mucosa da bochecha==, antes da mamada. Só para termo e prematuro tardio ==sem sintoma==, nas primeiras 48 horas [[SBP, Documento Científico nº 16, 2022, p. 9]]",
+   "fonte": {
+    "livro": "Hipoglicemia neonatal, Documento Científico nº 16, Departamento Científico de Endocrinologia da Sociedade Brasileira de Pediatria",
+    "edicao": "2022",
+    "capitulo": "Documento completo",
+    "pagina": 9
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#leite-de-quem-e-o-gel-de-glicose"
+  },
+  {
+   "id": "hipog-19",
+   "frente": "Como calcular a velocidade do soro, em mL por hora, a partir da taxa de infusão de glicose?",
+   "verso": "==Taxa x 6 x peso em kg ÷ concentração do soro em %== [[Pronto-Socorro USP, cap. 51, p. 887]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 51 (Hipoglicemia)",
+    "pagina": 887
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#a-conta-da-taxa-de-infusao-de-glicose"
+  },
+  {
+   "id": "hipog-20",
+   "frente": "Recém-nascido hipoglicêmico sem acesso venoso: em quem o glucagon falha?",
+   "verso": "No ==prematuro e no pequeno para a idade gestacional==, que não têm glicogênio guardado [[Ministério da Saúde, vol. 3, 2014, cap. 25, p. 103]]",
+   "fonte": {
+    "livro": "Atenção à Saúde do Recém-Nascido, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2014), vol. 3",
+    "capitulo": "Cap. 25 (Distúrbios da glicose)",
+    "pagina": 103
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#subir-descer-e-escolher-a-veia"
+  },
+  {
+   "id": "hipog-21",
+   "frente": "Por que o filho de mãe diabética faz hipoglicemia ao nascer?",
+   "verso": "A glicose da mãe atravessa a placenta e o feto ==produz insulina demais==. No parto o açúcar some, e ==a insulina continua== [[Nelson, 22ª ed., cap. 147, p. 1140]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 147",
+    "pagina": 1140
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#filho-de-mae-diabetica-o-pancreas-que-nao-soube-parar"
+  },
+  {
+   "id": "hipog-22",
+   "frente": "Filho de diabética com tremor: como o relógio ajuda a separar falta de glicose de falta de cálcio?",
+   "verso": "Glicose: ==primeiras horas==, com ponto mais baixo entre 1 e 3 horas. Cálcio e magnésio: ==primeiras 24 a 72 horas== [[Nelson, 22ª ed., cap. 147, p. 1140 e 1141]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 147",
+    "pagina": "1140 e 1141"
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#tremor-nesse-bebe-glicose-ou-calcio"
+  },
+  {
+   "id": "hipog-23",
+   "frente": "Além da hipoglicemia, o que procurar no filho de mãe diabética?",
+   "verso": "==Policitemia, icterícia, desconforto respiratório, malformações congênitas== e ==cardiomiopatia com septo espesso== [[Nelson, 22ª ed., cap. 147, p. 1140 e 1141]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 147",
+    "pagina": "1140 e 1141"
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#tremor-nesse-bebe-glicose-ou-calcio"
+  },
+  {
+   "id": "hipog-24",
+   "frente": "Qual é a principal causa de hipoglicemia que não vai embora no recém-nascido?",
+   "verso": "==Hiperinsulinismo congênito== [[SBP, Documento Científico nº 16, 2022, p. 5]]",
+   "fonte": {
+    "livro": "Hipoglicemia neonatal, Documento Científico nº 16, Departamento Científico de Endocrinologia da Sociedade Brasileira de Pediatria",
+    "edicao": "2022",
+    "capitulo": "Documento completo",
+    "pagina": 5
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#a-hipoglicemia-que-nao-vai-embora"
+  },
+  {
+   "id": "hipog-25",
+   "frente": "Lactente com hipoglicemia grave e corpos cetônicos ausentes. Qual é a hipótese, e por qual pista?",
+   "verso": "==Excesso de insulina==. Com glicose tão baixa, ==deveria haver muita cetona== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1497]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8",
+    "pagina": 1497
+   },
+   "questoes": [
+    "tep-2004-6"
+   ],
+   "resumo": "hipoglicemia#o-lactente-do-tep-de-2004-e-um-nome-que-mudou"
+  },
+  {
+   "id": "hipog-26",
+   "frente": "Macrossomia, língua grande, onfalocele e hipoglicemia neonatal. Qual é a síndrome?",
+   "verso": "==Beckwith-Wiedemann== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 626]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26, cap. 6",
+    "pagina": 626
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#beckwith-wiedemann-a-lingua-entrega"
+  },
+  {
+   "id": "hipog-27",
+   "frente": "Qual é o remédio oral do hiperinsulinismo congênito, em que dose, e o que associar?",
+   "verso": "==Diazóxido, 5 a 15 mg/kg/dia==. Associar um ==tiazídico==, porque ele retém líquido [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1497]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8",
+    "pagina": 1497
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#o-tratamento-sobe-degraus"
+  },
+  {
+   "id": "hipog-28",
+   "frente": "Diazóxido falhou no hiperinsulinismo congênito. Qual é o próximo remédio, e que risco ele traz ao recém-nascido?",
+   "verso": "==Octreotida==. Risco de ==enterocolite necrosante== [[SBP, Documento Científico nº 16, 2022, p. 11]]",
+   "fonte": {
+    "livro": "Hipoglicemia neonatal, Documento Científico nº 16, Departamento Científico de Endocrinologia da Sociedade Brasileira de Pediatria",
+    "edicao": "2022",
+    "capitulo": "Documento completo",
+    "pagina": 11
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#o-tratamento-sobe-degraus"
+  },
+  {
+   "id": "hipog-29",
+   "frente": "O que é a amostra crítica na hipoglicemia?",
+   "verso": "Sangue colhido ==durante a hipoglicemia e antes de dar glicose==. Não pode atrasar o socorro [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 505]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 49 (Hipoglicemia)",
+    "pagina": 505
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#a-amostra-critica-o-sangue-que-so-existe-agora"
+  },
+  {
+   "id": "hipog-30",
+   "frente": "Que exames vão na amostra crítica?",
+   "verso": "==Glicose, insulina, peptídeo C, beta-hidroxibutirato, ácidos graxos livres, cortisol, GH==, lactato, gasometria e amônia [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1499]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8",
+    "pagina": 1499
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#o-que-vai-no-tubo"
+  },
+  {
+   "id": "hipog-31",
+   "frente": "Hipoglicemia com cetona baixa: o que os ácidos graxos livres separam?",
+   "verso": "Baixos: ==insulina demais==. Altos: ==defeito da oxidação de ácidos graxos== [[Nelson, 22ª ed., cap. 113, p. 986]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 113 (Hypoglycemia)",
+    "pagina": 986
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#a-leitura-acidose-cetona-gordura"
+  },
+  {
+   "id": "hipog-32",
+   "frente": "Hipoglicemia com lactato alto: em que pensar?",
+   "verso": "==Glicogenose tipo I ou defeito da gliconeogênese== [[Nelson, 22ª ed., cap. 113, p. 986]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 113 (Hypoglycemia)",
+    "pagina": 986
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#a-leitura-acidose-cetona-gordura"
+  },
+  {
+   "id": "hipog-33",
+   "frente": "Glicemia sobe mais de 30 mg/dL com glucagon durante a hipoglicemia. O que isso indica?",
+   "verso": "==Excesso de insulina==: havia glicogênio guardado que ela não deixava usar [[Nelson, 22ª ed., cap. 113, p. 987]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 113 (Hypoglycemia)",
+    "pagina": 987
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#os-numeros-do-hiperinsulinismo"
+  },
+  {
+   "id": "hipog-34",
+   "frente": "Pré-escolar magro, dorme sem jantar e amanhece sonolento, com cetona alta e insulina baixa. Diagnóstico?",
+   "verso": "==Hipoglicemia cetótica==, a causa mais comum entre 1 e 5 anos. É diagnóstico de exclusão [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 501]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 49 (Hipoglicemia)",
+    "pagina": 501
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#a-crianca-magrinha-que-acorda-mole"
+  },
+  {
+   "id": "hipog-35",
+   "frente": "Qual é o tratamento da hipoglicemia cetótica, e quando ela some?",
+   "verso": "==Evitar jejum longo==, com refeições frequentes. ==Some por volta dos 8 anos== [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 502]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 49 (Hipoglicemia)",
+    "pagina": 502
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#a-crianca-magrinha-que-acorda-mole"
+  },
+  {
+   "id": "hipog-36",
+   "frente": "Que glicemia define hipoglicemia no desnutrido grave, e o que fazer se não há como medir?",
+   "verso": "==Menor que 54 mg/dL==, com ou sem sintoma. Sem como medir, ==tratar como se estivesse baixa== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 5, p. 444]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 5",
+    "pagina": 444
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#o-desnutrido-grave"
+  },
+  {
+   "id": "hipog-37",
+   "frente": "Hipoglicemia após jejum curto, fígado grande, acidose lática e sem resposta ao glucagon. Diagnóstico e defeito?",
+   "verso": "==Glicogenose tipo I (von Gierke)==. Falta a ==glicose-6-fosfatase== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1498]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8",
+    "pagina": 1498
+   },
+   "questoes": [
+    "tep-1998-8"
+   ],
+   "resumo": "hipoglicemia#von-gierke-a-glicogenose-que-mais-cai"
+  },
+  {
+   "id": "hipog-38",
+   "frente": "Como prevenir a hipoglicemia na glicogenose tipo I?",
+   "verso": "==Comida a cada 3 ou 4 horas, sonda durante o sono e amido de milho cru== a cada 4 horas [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1498]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8",
+    "pagina": 1498
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#von-gierke-a-glicogenose-que-mais-cai"
+  },
+  {
+   "id": "hipog-39",
+   "frente": "Recém-nascido em aleitamento com vômitos, icterícia, catarata e hipoglicemia. Diagnóstico e o que retirar?",
+   "verso": "==Galactosemia==. Retirar ==lactose e galactose== [[Nelson, 22ª ed., cap. 107, p. 903]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 107",
+    "pagina": 903
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#um-quadro-para-separar-os-erros-inatos"
+  },
+  {
+   "id": "hipog-40",
+   "frente": "Lactente com vômitos, palidez e hipoglicemia depois de começar frutas e doces. Diagnóstico?",
+   "verso": "==Intolerância hereditária à frutose== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1498 e 1499]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8",
+    "pagina": "1498 e 1499"
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#um-quadro-para-separar-os-erros-inatos"
+  },
+  {
+   "id": "hipog-41",
+   "frente": "Recém-nascido com hipoglicemia, micropênis e icterícia que não passa. Onde está o problema?",
+   "verso": "Na ==hipófise== (hipopituitarismo). No recém-nascido, ele vem com cetona baixa e imita o hiperinsulinismo [[Nelson, 22ª ed., cap. 113, p. 989 e 990]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 113 (Hypoglycemia)",
+    "pagina": "989 e 990"
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#pistas-no-exame-fisico"
+  },
+  {
+   "id": "hipog-42",
+   "frente": "Criança com hipoglicemia por comprimido de sulfonilureia. Além da glicose, qual é o antídoto?",
+   "verso": "==Octreotida== [[Pronto-Socorro USP, cap. 18, p. 345]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": 345
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#remedio-e-alcool"
+  },
+  {
+   "id": "hipog-43",
+   "frente": "Insulina alta com peptídeo C baixo na hipoglicemia. O que aconteceu?",
+   "verso": "==Insulina aplicada==, pela própria pessoa ou por outra. O pâncreas solta insulina e peptídeo C juntos [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 504]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 49 (Hipoglicemia)",
+    "pagina": 504
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#insulina-escondida-olhe-o-peptideo-c"
+  },
+  {
+   "id": "hipog-44",
+   "frente": "Insulina e peptídeo C altos na hipoglicemia: em que pensar, e o que ainda dosar?",
+   "verso": "==Insulinoma ou hiperinsulinismo congênito==. ==Dosar sulfonilureia== [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 504]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 49 (Hipoglicemia)",
+    "pagina": 504
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#insulina-escondida-olhe-o-peptideo-c"
+  },
+  {
+   "id": "hipog-45",
+   "frente": "Criança com hipoglicemia, acordada e engolindo bem: quanto carboidrato dar, e quando medir de novo?",
+   "verso": "==0,3 g/kg de carboidrato rápido==, em geral de 10 a 20 g. Repetir a glicemia ==em 15 minutos== [[Pronto-Socorro USP, cap. 51, p. 886]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 51 (Hipoglicemia)",
+    "pagina": 886
+   },
+   "questoes": [],
+   "resumo": "hipoglicemia#acordada-pela-boca"
+  }
+ ]
+}
