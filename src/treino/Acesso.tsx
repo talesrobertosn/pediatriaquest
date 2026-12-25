@@ -27,7 +27,7 @@ const mensagens:Record<string,string>={
   over_request_rate_limit:"Muitas tentativas. Aguarde alguns minutos e tente de novo."
 };
 
-export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:SupabaseClient;google:boolean;tentarGoogle?:()=>void;inicial?:"entrar"|"criar"}){
+export function Acesso({cliente,google,tentarGoogle,inicial="entrar",aoMudarModo}:{cliente:SupabaseClient;google:boolean;tentarGoogle?:()=>void;inicial?:"entrar"|"criar";aoMudarModo?:(criando:boolean)=>void}){
   const id=useId();
   const [visitante]=useState(treinoVisitante);
   const [modo,mudar]=useState<Modo>(inicial);
@@ -57,6 +57,7 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar"}:{cliente:S
   const confirmacao=useRef<HTMLInputElement>(null);
   const criar=modo==="criar";
   const link=modo==="link";
+  useEffect(()=>aoMudarModo?.(criar),[aoMudarModo,criar]);
   function limpar(){
     definir("");repetir("");mostrar(false);
   }

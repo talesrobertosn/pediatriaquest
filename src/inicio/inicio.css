@@ -446,3 +446,11 @@
 .ini-podio li strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ini-podio li span{color:var(--ped-texto-2)}
 @media(max-width:900px){.ini-podio__cena{min-height:0;aspect-ratio:1920/860}}
+/* O que a conta grátis dá: embaixo dos botões no computador, embaixo da pintura no celular. */
+.ini-heroi .ini-gratis{margin:16px 0 0;color:#fff9f0;font-size:15px;font-weight:600}
+.ini-heroi .ini-gratis--celular{display:none}
+@media(max-width:600px){
+  .ini-heroi .boas-vindas .ini-gratis{display:none}
+  .ini-heroi .ini-gratis--celular{display:block;margin:14px auto 0;color:var(--ped-tinta);text-align:center;text-wrap:balance}
+  .ini-heroi .ini-gratis--celular~.ini-toque{grid-area:3/1;margin-top:6px}
+}
