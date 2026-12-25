@@ -32,7 +32,6 @@ export function Sobre() {
           {secoes.filter((s) => !s.pronto).map((s) => (
             <li key={s.id}><strong>{s.nome}:</strong> {s.falta}</li>
           ))}
-          <li><strong>Conta e assinatura:</strong> ainda não existem.</li>
         </ul>
       </section>
       <section className="bloco">

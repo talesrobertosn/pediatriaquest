@@ -4,8 +4,9 @@ import {afterEach,expect,test,vi} from "vitest";
 import {gerar} from "../../scripts/blog";
 import {cabecalho,erro404} from "../../scripts/sitePublico";
 import {dominio,paginaAtual,paginasPublicas,atualizarPagina} from "../sitePublico";
-import {rotaDoEndereco} from "../rota";
-import {ROTAS_DO_SITE} from "./portal/rotas";
+import {linkPublico,rotaDoEndereco,rotaDoLink} from "../rota";
+import {GUIAS_PUBLICOS,ROTAS_DO_SITE} from "./portal/rotas";
+import {paginasDeBusca} from "../../scripts/busca";
 
 const livros=[{id:"anemias",titulo:'Anemias & "revisão" <teste>',area:"Hemato-onco"}];
 afterEach(()=>vi.unstubAllGlobals());
@@ -72,4 +73,33 @@ test("os ícones do manifesto e do cabeçalho têm as dimensões declaradas",()=
 test("toda rota do site tem título próprio",()=>{
   const sem=["investiga",...ROTAS_DO_SITE].filter(r=>paginaAtual(r?r.split("/"):[],livros).titulo.startsWith("Página não encontrada"));
   expect(sem).toEqual([]);
+});
+
+test("telas com página própria usam endereço que o Google segue e abrem sem recarregar",()=>{
+  for(const c of ["resumos","resumos/asma","temas","vacinas"]){
+    expect(linkPublico(c)).toBe("/"+c+"/");
+    expect(rotaDoLink(linkPublico(c))).toBe("#/"+c);
+  }
+  expect(linkPublico("resumos/caderno")).toBe("#/resumos/caderno");
+  expect(linkPublico("treinar")).toBe("#/treinar");
+  expect(rotaDoLink("#/treinar")).toBe("#/treinar");
+  for(const c of ["/tep/","/questoes/asma/","https://exemplo.com/resumos/","#conteudo",null])expect(rotaDoLink(c)).toBeUndefined();
+});
+
+test("os links do rodapé abrem páginas que existem",()=>{
+  const existem=new Set(paginasDeBusca(dominio).map(p=>p.caminho));
+  for(const [caminho] of GUIAS_PUBLICOS)expect(existem.has(caminho),caminho).toBe(true);
+});
+
+test("cada resumo tem título e descrição próprios, no tamanho da busca, e data verdadeira no mapa",()=>{
+  const reais=JSON.parse(readFileSync("public/biblioteca-tep.json","utf8")) as typeof livros;
+  const paginas=paginasPublicas(reais).filter(p=>p.nome);
+  expect(new Set(paginas.map(p=>p.titulo)).size).toBe(reais.length);
+  for(const p of paginas){
+    expect(p.titulo).toContain(p.nome+": resumo");
+    expect(p.titulo.length,p.titulo).toBeLessThanOrEqual(65);
+    expect(p.descricao.length,p.descricao).toBeGreaterThan(100);
+    expect(p.descricao.length,p.descricao).toBeLessThanOrEqual(200);
+  }
+  expect(String(gerar(dominio,paginasPublicas(reais)).get("sitemap.xml")).match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)).toHaveLength(reais.length);
 });

@@ -1,3 +1,4 @@
+import {linkPublico} from "../rota";
 import {useEffect,useState} from "react";
 import {ArrowRight} from "lucide-react";
 import {ler} from "../treino/historico";
@@ -27,10 +28,10 @@ export function Estante(){
   const fila=resumos?escolher(resumos,salvo,lidos):null;
   return <section ref={alvo} className="ini-nivel" aria-labelledby="ini-estante-titulo">
     <Cabeca id="ini-estante-titulo" titulo="Resumos para ler e revisar" texto="Um assunto por vez, com as questões da prova dentro da leitura.">
-      <a className="link-casa" href="#/resumos">Abrir a biblioteca <ArrowRight size={16} aria-hidden="true"/></a></Cabeca>
-    {falhou?<p className="ini-nota">Não foi possível abrir a estante agora. <a href="#/resumos">Ir para a biblioteca</a></p>:
+      <a className="link-casa" href={linkPublico("resumos")}>Abrir a biblioteca <ArrowRight size={16} aria-hidden="true"/></a></Cabeca>
+    {falhou?<p className="ini-nota">Não foi possível abrir a estante agora. <a href={linkPublico("resumos")}>Ir para a biblioteca</a></p>:
     <ul className="ini-capas" aria-busy={!fila}>
-      {fila?fila.map(r=><li key={r.id}><a href={"#/resumos/"+encodeURIComponent(r.id)} aria-label={r.titulo+", "+r.area+", cerca de "+r.minutos+" minutos"}>
+      {fila?fila.map(r=><li key={r.id}><a href={linkPublico("resumos/"+r.id)} aria-label={r.titulo+", "+r.area+", cerca de "+r.minutos+" minutos"}>
         <Capa livro={{...r,cor:corDaArea(r.area),volume:1} as FichaLivro}/>
         <span aria-hidden="true">{r.id===salvo&&!lidos.has(r.id)?"Continuar lendo":"cerca de "+r.minutos+" min"}</span>
       </a></li>):Array.from({length:QUANTOS},(_,i)=><li key={i}><span className="ini-capas__vaga"/></li>)}

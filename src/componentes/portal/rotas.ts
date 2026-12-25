@@ -120,6 +120,13 @@ export const LINKS_CELULAR: Destino[] = [
   LINKS[0], LINKS[1], LINKS[2], LINKS[3], LINKS[6],
 ];
 
+/** Páginas públicas (scripts/busca) que o rodapé liga em todas as telas: é por elas que o Google e quem chega de fora entram. */
+export const GUIAS_PUBLICOS: [string, string][] = [
+  ["tep/", "TEP: título de especialista"], ["residencia-r4-pediatria/", "Residência R4"], ["residencia-r1-pediatria/", "Residência R1"],
+  ["revalida-pediatria/", "Revalida"], ["concurso-pediatra/", "Concurso para pediatra"], ["titulo-em-neonatologia/", "Título em Neonatologia"],
+  ["simulado-tep/", "Simulado para o TEP"], ["flashcards-de-pediatria/", "Flashcards de pediatria"], ["curso-de-pediatria/", "Curso de pediatria"], ["o-que-e-o-ped-questoes/", "O que é o Ped Questões"],
+];
+
 /** Rodapé: três colunas curtas, como no Orto. */
 export const RODAPE: { titulo: string; links: [string, string][] }[] = [
   { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/ranking", "Ranking"], ["/treinar/provas", "Questões por prova"]] },

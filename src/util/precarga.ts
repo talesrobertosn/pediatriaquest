@@ -1,3 +1,4 @@
+import {rotaDoLink} from "../rota";
 /**
  * Do Orto (src/util/preCarga.ts): o código de cada página desce sob demanda. Dedo, ponteiro ou foco chegando num link
  * interno já começa a baixar a página, e o clique encontra tudo pronto. Com o aparelho parado, adianta só o próximo
@@ -74,8 +75,8 @@ function provaveis(hash:string){
 
 export function iniciarPrecarga(){
   const chegou=(e:Event)=>{
-    const link=e.target instanceof Element?e.target.closest('a[href^="#/"]'):null;
-    const destino=link?.getAttribute("href");
+    const link=e.target instanceof Element?e.target.closest("a[href]"):null;
+    const destino=rotaDoLink(link?.getAttribute("href"));
     if(destino&&destino!==location.hash)precarregar(destino);
   };
   for(const tipo of ["pointerover","touchstart","focusin"])document.addEventListener(tipo,chegou,{capture:true,passive:true});

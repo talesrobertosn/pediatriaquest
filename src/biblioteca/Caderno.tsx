@@ -1,3 +1,4 @@
+import {linkPublico} from "../rota";
 import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import gigiCaderno from "../arte/turma/caderno-gigi.webp";
@@ -6,7 +7,7 @@ import {useMemo,useState,type CSSProperties} from "react";
 import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
 import {gravar} from "../treino/historico";
 import {cores,type Marca} from "./leitor/texto";
-import {idDeLeitura,urlLongo,AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,urlResumo,usarEstante,type FichaLivro as Livro} from "./dados";
+import {idDeLeitura,urlLongo,AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,linkResumo,urlResumo,usarEstante,type FichaLivro as Livro} from "./dados";
 import {Capa} from "./Estante";
 import "./biblioteca.css";
 
@@ -75,7 +76,7 @@ export function Caderno({livros}:{livros:Livro[]}){
   const modal=usarFocoModal(!!atual);
 
   return <section className="bb-caderno">
-    <p className="bb-caderno__trilha"><a href="#/resumos"><ChevronLeft size={16}/> Biblioteca</a></p>
+    <p className="bb-caderno__trilha"><a href={linkPublico("resumos")}><ChevronLeft size={16}/> Biblioteca</a></p>
     <header className="bb-caderno__topo">
       <div style={{flex:"1 1 0",minWidth:0}}>
         <Retrato cena="leitura" src={gigiCaderno} alt="" width={150} height={150} style={{float:"right",width:"clamp(96px,14vw,150px)",height:"auto"}} decoding="async" loading="lazy"/>
@@ -91,7 +92,7 @@ export function Caderno({livros}:{livros:Livro[]}){
 
     {andamento.length>0&&<section className="bb-caderno__andamento" aria-label="Resumos em andamento">
       <h2>Resumos em andamento</h2>
-      <div className="bb-caderno__trilho">{andamento.map(({l,r})=><a key={l.id} className="bbc-continuar" href={urlResumo(l.id)}>
+      <div className="bb-caderno__trilho">{andamento.map(({l,r})=><a key={l.id} className="bbc-continuar" href={linkResumo(l.id)}>
         <Capa livro={l} leitura={r} mini/>
         <span className="bbc-continuar__texto"><small>{l.area}</small><b>{l.titulo}</b><span>{parouEm(l,r)?`Parou em: ${parouEm(l,r)}`:"Continue de onde parou"}</span>
           <span className="bbc-continuar__pe"><span className="bbc-barra"><i style={{width:pctDe(r)+"%"}}/></span><b>{pctDe(r)}%</b></span></span>
@@ -102,7 +103,7 @@ export function Caderno({livros}:{livros:Livro[]}){
       <Retrato cena="descanso" src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       <strong>Seu caderno ainda está em branco.</strong>
       <p>Abra um resumo, selecione um trecho e escolha uma cor. Para anotar, toque em Nota.</p>
-      <a className="bb-botao-ler" href="#/resumos">Escolher um resumo</a>
+      <a className="bb-botao-ler" href={linkPublico("resumos")}>Escolher um resumo</a>
     </div>:<>
       <div className="bb-caderno__filtros">
         <label className="bb-caderno__busca"><Search size={18}/><input type="search" aria-label="Buscar nos destaques e notas" placeholder="Buscar nos destaques e notas" value={busca} onChange={e=>buscar(e.target.value)}/></label>

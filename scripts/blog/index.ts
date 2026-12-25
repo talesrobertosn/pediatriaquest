@@ -14,7 +14,9 @@ export function gerar(base=dominio,publicas=paginasPublicas([]),busca:ReturnType
   if(![pages,"https://pedquestoes.com.br/","https://www.pedquestoes.com.br/"].includes(base))throw Error("Origem do blog inválida");
   const blog=base+"blog/";
   const arquivos=new Map<string,string|Buffer>();
-  const urls=publicas.map(p=>`<url><loc>${base}${p.caminho}</loc></url>`);
+  // Só os resumos têm data de verdade no acervo. Data inventada faz o Google ignorar todas.
+  const datas=new Map((JSON.parse(readFileSync("public/biblioteca-tep.json","utf8")) as {id:string;geradoEm?:string}[]).map(r=>["resumos/"+r.id+"/",/^\d{4}-\d\d-\d\d/.exec(r.geradoEm??"")?.[0]]));
+  const urls=publicas.map(p=>{const data=datas.get(p.caminho??"");return `<url><loc>${base}${p.caminho}</loc>${data?`<lastmod>${data}</lastmod>`:""}</url>`});
   for(const p of busca){
     if(arquivos.has(p.caminho+"index.html")||publicas.some(x=>x.caminho===p.caminho))throw Error("Endereço repetido: "+p.caminho);
     arquivos.set(p.caminho+"index.html",p.html);
@@ -79,7 +81,8 @@ ${guia.passos.map(([t,...ps],i)=>`<h2 id="passo-${i+1}">${escapar(t)}</h2>${ps.m
 <a class="acao" href="${site}#/${guia.rota}">${guia.acao}</a>
 </article>`:""}
 <section class="guias"><h2>${guia?"Continue a leitura":"Por onde começar?"}</h2><div class="grade">${cards}</div></section>
-</main><footer>Ped Questões · Guia de estudo para o TEP <a href="${site}#/sobre">O projeto</a></footer>
+<section><h2>Estude por prova</h2><p>${[["tep/","TEP"],["residencia-r4-pediatria/","Residência R4"],["residencia-r1-pediatria/","Residência R1"],["provas-anteriores/","Provas anteriores com gabarito"],["questoes/","Questões por tema"],["resumos/","Resumos de pediatria"],["curso-preparatorio-tep/","Curso preparatório para o TEP"]].map(([c,r])=>`<a href="${site}${c}">${r}</a>`).join(" · ")}</p></section>
+</main><footer>Ped Questões · Guia de estudo para o TEP <a href="${site}o-que-e-o-ped-questoes/">O que é o Ped Questões</a></footer>
 </body></html>`;
     arquivos.set("blog/"+pasta+"index.html",html);
     urls.push(`<url><loc>${url}</loc><image:image><image:loc>${imagem}</image:loc></image:image></url>`);

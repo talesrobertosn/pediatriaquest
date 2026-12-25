@@ -1,6 +1,7 @@
 import marca from "../arte/marca-504.webp";
 import { CalendarDays } from "lucide-react";
-import { RODAPE, href } from "./portal/rotas";
+import { GUIAS_PUBLICOS, RODAPE } from "./portal/rotas";
+import { linkPublico } from "../rota";
 
 /** O rodapé, na estrutura do Orto Questões: a marca à esquerda, três colunas curtas e a linha de baixo. */
 export const Rodape = () => (
@@ -21,12 +22,16 @@ export const Rodape = () => (
               {coluna.titulo==="Projeto"&&<a href={import.meta.env.BASE_URL+"blog/"}>Blog do Ped Questões</a>}
               {coluna.links.map(([destino, rotulo]) => {
                 const destaque = destino === "/cronograma";
-                return <a key={destino} href={href(destino)} className={destaque ? "rodape-coluna__destaque" : undefined}>{destaque && <CalendarDays size={15} aria-hidden="true"/>}{rotulo}</a>;
+                return <a key={destino} href={linkPublico(destino.slice(1))} className={destaque ? "rodape-coluna__destaque" : undefined}>{destaque && <CalendarDays size={15} aria-hidden="true"/>}{rotulo}</a>;
               })}
             </div>
           </nav>
         ))}
       </div>
+      <nav className="rodape-guias" aria-label="Pediatria por prova">
+        <p className="rodape-coluna__titulo">Pediatria por prova</p>
+        <div className="rodape-guias__links">{GUIAS_PUBLICOS.map(([destino, rotulo]) => <a key={destino} href={import.meta.env.BASE_URL+destino}>{rotulo}</a>)}</div>
+      </nav>
       <div className="rodape-base">
         <p className="rodape-base__aviso">Ferramentas de apoio ao estudo e ao plantão; não substituem o julgamento clínico.</p>
         <p className="rodape-base__frase">Estude com constância. A prova agradece.</p>

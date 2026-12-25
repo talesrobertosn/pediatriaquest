@@ -1,3 +1,4 @@
+import {linkPublico} from "../rota";
 import {pontoDeVolta,restaurar,voltar} from "./volta";
 import {Editor as EditorCartao} from "../flashcards/Editor";
 import {usarFocoModal} from "../componentes/usarFocoModal";
@@ -15,7 +16,7 @@ import {Lista,PainelQuestoes,usarQuestoes} from "./leitor/Questoes";
 import {BlocoEditorial} from "./leitor/BlocoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
-import {AREAS,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,urlResumo,usarEstante,usarLigacoes,type Livro,type FichaLivro} from "./dados";
+import {AREAS,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,linkResumo,urlResumo,usarEstante,usarLigacoes,type Livro,type FichaLivro} from "./dados";
 import {Guia,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import {previaDe} from "./porta";
@@ -432,7 +433,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const origem=history.state?.pedOrigem;
   return createPortal(<div className="lr" ref={raiz} tabIndex={-1} data-tema={visual.tema as Tema} data-modo={visual.modo} data-familia={visual.familia} data-foco={foco||undefined} data-justo={visual.justificar||undefined} style={estilo} role="region" aria-label={"Leitor: "+livro.titulo}>
     <header className="lr-barra">
-      <a className="lr-voltar" href={origem||"#/resumos"} onClick={origem?voltar:undefined} aria-label={origem?"Voltar à questão":"Voltar à Biblioteca"}><ChevronLeft size={20}/><span>{origem?"Questão":"Biblioteca"}</span></a>
+      <a className="lr-voltar" href={origem||linkPublico("resumos")} onClick={origem?voltar:undefined} aria-label={origem?"Voltar à questão":"Voltar à Biblioteca"}><ChevronLeft size={20}/><span>{origem?"Questão":"Biblioteca"}</span></a>
       <div className="lr-ident">
         <small>{livro.area} · Resumo do TEP</small>
         <b>{livro.titulo}</b>
@@ -461,7 +462,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
       }}>
       <article className="lr-pagina" ref={artigo}>
         <header className="lr-capa">
-          <p className="lr-trilha"><a href="#/resumos">Biblioteca</a><ChevronRight size={13}/><span>{livro.area}</span></p>
+          <p className="lr-trilha"><a href={linkPublico("resumos")}>Biblioteca</a><ChevronRight size={13}/><span>{livro.area}</span></p>
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>
           <h1>{livro.titulo}</h1>
           {livro.id==="doencas-exantematicas" && <a className="botao" href="#/exantemas">Manual de exantemas</a>}
@@ -486,15 +487,15 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
           <p className="lr-fim__texto">{provas.length||simulados.length?"Pratique o que você leu neste resumo.":"Seus grifos e notas deste resumo estão em Meu caderno."}</p>
           <div className="lr-fim__acoes">
             {!longo&&livros.some(l=>l.id===livro.id&&l.aprofundamento)&&<a className="lr-acao lr-acao--forte" href={urlLongo(livro.id)}><BookOpen size={18}/><span><b>Aprofundar</b><small>Ler o resumo completo</small></span></a>}
-            {longo&&<a className="lr-acao" href={urlResumo(livro.id)}><BookOpen size={18}/><span>Voltar ao compacto</span></a>}
+            {longo&&<a className="lr-acao" href={linkResumo(livro.id)}><BookOpen size={18}/><span>Voltar ao compacto</span></a>}
             {([["Questões de prova",provas],["Ped Simulados",simulados]] as const).map(([nome,ids])=>ids.length>0&&
               <button key={nome} type="button" className="lr-acao lr-acao--forte" disabled={praticando} onClick={()=>praticarTema(ids,nome)}>
                 <Target size={18}/><span><b>{nome}</b><small>Praticar este tema</small></span>
               </button>)}
-            {proximo&&<a className="lr-acao" href={urlResumo(proximo.id)}><ArrowRight size={18}/><span><b>Próximo resumo</b><small>{proximo.titulo}</small></span></a>}
+            {proximo&&<a className="lr-acao" href={linkResumo(proximo.id)}><ArrowRight size={18}/><span><b>Próximo resumo</b><small>{proximo.titulo}</small></span></a>}
             {destaques.length>0&&<button type="button" className="lr-acao" onClick={()=>abrirPainel("notas")}><NotebookPen size={18}/><span><b>Revisar meus destaques</b><small>{destaques.length} neste resumo</small></span></button>}
             <button type="button" className="lr-acao" aria-pressed={favorito} onClick={()=>est.alternar("favoritos",livro.id)}><Star size={18} fill={favorito?"currentColor":"none"}/><span><b>{favorito?"Nos favoritos":"Favoritar"}</b><small>{favorito?"Toque para tirar":"Para achar depressa na estante"}</small></span></button>
-            <a className="lr-acao" href="#/resumos"><BookOpen size={18}/><span><b>Voltar à Biblioteca</b><small>Escolher outro resumo</small></span></a>
+            <a className="lr-acao" href={linkPublico("resumos")}><BookOpen size={18}/><span><b>Voltar à Biblioteca</b><small>Escolher outro resumo</small></span></a>
           </div>
           <button type="button" className="lr-fim__lido" aria-pressed={lido} onClick={alternarLido}>{lido?"Desmarcar como lido":"Marcar como lido"}</button>
         </section>

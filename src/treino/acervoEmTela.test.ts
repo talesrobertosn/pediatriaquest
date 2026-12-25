@@ -18,7 +18,7 @@ vi.mock("../inicio/livros",()=>({livros:[{id:"neo",area:"Neonatologia",titulo:"I
 vi.mock("../inicio/dados",()=>({usarCatalogo:()=>catalogo}));
 vi.mock("../componentes/Turma",()=>({useTurma:()=>({guia:"gigi"})}));
 vi.mock("../componentes/Passeio",()=>({Passeio:()=>null}));
-vi.mock("../rota",()=>({lerConsulta:()=>new URLSearchParams("edicao=tep-2019&n=todas&ordem=prova")}));
+vi.mock("../rota",async()=>({...await vi.importActual<object>("../rota"),lerConsulta:()=>new URLSearchParams("edicao=tep-2019&n=todas&ordem=prova")}));
 
 // O catálogo muda a cada publicação. Inclui números sem separador e com separador de milhar.
 test("textos públicos, metadados e telas não anunciam o tamanho do acervo",()=>{
