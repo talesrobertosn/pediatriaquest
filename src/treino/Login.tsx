@@ -8,6 +8,7 @@ import {mensagemRetorno} from "./retorno";
 import {usarOpcaoGoogle} from "./opcaoGoogle";
 import {Acesso} from "./Acesso";
 import {iniciar} from "./PainelConta";
+import {fraseGratis} from "./cota";
 import type {configurarConta} from "./configConta";
 import dia from "../arte/casa/biblioteca-alta-dia.webp";
 import noite from "../arte/casa/biblioteca-alta-noite.webp";
@@ -27,6 +28,7 @@ export default function Login(){
   const [jaEntrou]=useState(ativa);
   const confirmando=location.hash==="#/conta/confirmando"&&!!retorno;
   const mensagem=mensagemRetorno(location.hash);
+  const [criando,mudarModo]=useState(location.hash==="#/conta/criar");
   const [cliente,usar]=useState<ReturnType<typeof iniciar>>();
   const google=usarOpcaoGoogle(conf);
   useEffect(()=>{
@@ -38,15 +40,17 @@ export default function Login(){
       <Brisa tipo="luz"/><div className="ep-texto">
         <strong>PED QUESTÕES</strong>
         {mensagem&&<p role="alert">{mensagem}</p>}
-        <h1>Um capítulo por vez, até o TEP.</h1>
-        <p>Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.</p>
+        {criando?<><h1>Comece grátis hoje.</h1>
+          <p>Crie a conta, responda e veja o gabarito na hora. {fraseGratis}</p></>:
+        <><h1>Um capítulo por vez, até o TEP.</h1>
+          <p>Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.</p></>}
         <a href="#/temas">Ver os temas que mais caem</a>
         <Animado personagem="gigi" acao="pagina" tamanho="100%"/>
       </div>
       {confirmando?<div className="ped-acesso"><EsperaTurma compacta>Confirmando o acesso…</EsperaTurma></div>:
         ativa&&mensagem?<section className="ped-acesso"><p>Já existe uma conta aberta neste navegador.</p>
           <a href="#/minha-pagina">Abrir Minha página</a>{" · "}<a href="#/minha-pagina/dados">Conferir conta e sair</a></section>:
-        cliente?<Acesso cliente={cliente} google={google.estado==="ativo"} tentarGoogle={google.estado==="falha"?google.tentar:undefined} inicial={location.hash==="#/conta/criar"?"criar":"entrar"}/>:<div className="ped-acesso">{conf?<EsperaTurma compacta>Abrindo sua conta…</EsperaTurma>:<p role="status">Acesso à conta indisponível neste ambiente.</p>}</div>}
+        cliente?<Acesso cliente={cliente} google={google.estado==="ativo"} tentarGoogle={google.estado==="falha"?google.tentar:undefined} inicial={location.hash==="#/conta/criar"?"criar":"entrar"} aoMudarModo={mudarModo}/>:<div className="ped-acesso">{conf?<EsperaTurma compacta>Abrindo sua conta…</EsperaTurma>:<p role="status">Acesso à conta indisponível neste ambiente.</p>}</div>}
     </section>
   </div>;
 }
