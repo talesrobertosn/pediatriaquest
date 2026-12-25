@@ -39,7 +39,7 @@ main{padding-top:36px;padding-bottom:28px}
 .atalhos {display:grid;grid-template-columns:repeat(6,1fr);background:var(--papel);border-block:1px solid var(--ped-traco);margin:32px 0 0;padding:20px 0 14px}
 .atalhos a{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 19px var(--fonte-titulo);text-decoration:none;color:var(--ped-texto)}
 .atalhos a+a{border-left:1px dashed var(--ped-traco)}
-.objeto{display:block;flex:none;width:64px;aspect-ratio:1;background:url(./arte/turma/objetos.webp) no-repeat;background-size:400% 400%;transition:transform .26s}
+.objeto{display:block;flex:none;width:64px;aspect-ratio:1;background:url(./arte/turma/objetos-800.webp) no-repeat;background-size:400% 400%;transition:transform .26s}
 a:is(:hover,:focus-visible) .objeto{transform:translateY(-4px) rotate(-7deg)}
 a:is(:hover,:focus-visible){color:var(--ped-marca-forte)}
 .cartao{background:var(--papel);border-width:1px;border-radius:20px;padding:20px;gap:9px;transition:transform .25s}
@@ -75,12 +75,15 @@ a:is(:hover,:focus-visible){color:var(--ped-marca-forte)}
 .caminhante img,.passada{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 1px #47261059)}
 .caminhante[data-quem=tata]{bottom:1%}
 .caminhante[data-esquerda=true] .passada{transform:scaleX(-1)}
-.passada{background:url(./arte/turma/passos.webp) 0 var(--linha,0%) / 400% 300% no-repeat;animation:passo .58s steps(4) infinite;top:6%}
-[data-quem=pepe] .passada{--linha:50%;animation-duration:.72s}
-[data-quem=tata] .passada{--linha:100%;animation-duration:.48s}
-@keyframes passo{to{background-position-x:133.33333%}}
+/* A tira dos passos anda por transform: mover o fundo obrigava a página inteira a ser refeita a cada quadro. */
+.passada{overflow:hidden;top:6%}
+.passada::before{content:"";position:absolute;inset:0 auto 0 0;width:400%;background:url(./arte/turma/passos.webp) 0 var(--linha,0%) / 100% 300% no-repeat;animation:passo .4s steps(4) infinite}
+[data-quem=pepe] .passada{--linha:50%}
+[data-quem=tata] .passada{--linha:100%}
+@keyframes passo{to{transform:translateX(-100%)}}
 .beirada .caminhante{width:75px}
-.beirada .passada{background-image:url(./arte/turma/passos-rodape.webp)}
+@media(max-width:600px){.passada::before{background-image:url(./arte/turma/passos-rodape.webp)}}
+.beirada .passada::before{background-image:url(./arte/turma/passos-rodape.webp)}
 .folha{animation:abrir .35s ease-out}
 @keyframes abrir{from{opacity:.45;transform:translateY(5px)}}
 @media(max-width:1080px){.nav-topo a{padding:8px 6px;font-size:13px}.marca img{width:166px}.cabecalho-dentro{gap:8px}}
@@ -112,7 +115,7 @@ main{padding:20px 16px}
 .conheca .personagem{max-width:100%;height:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-[data-pausa=true] :is(.guia-nav,.folha,.passada,.objeto,.cartao,.paisagem){animation:none;transition:none}
+[data-pausa=true] :is(.guia-nav,.folha,.passada,.objeto,.cartao,.paisagem),[data-pausa=true] .passada::before{animation:none;transition:none}
 
 @media(max-width:350px){.marca img{width:45vw}.preferencias button{width:36px;height:36px}.preferencias{gap:2px}.cabecalho-dentro{gap:4px}}
 @media(max-width:500px){.resultado-topo .personagem{width:50px;height:50px}.resultado .linha{flex-wrap:wrap;gap:4px}.resultado .linha strong{white-space:normal}}
@@ -220,10 +223,11 @@ main:has(.heroi){max-width:1440px;padding-top:20px}
 .momento img.vinheta{transition:opacity .13s ease;transform-origin:50% 94%}
 .momento[data-reacao=false] img:nth-child(2),.momento[data-reacao=true] img:first-child{opacity:0}
 .caminhante .passada{top:6%;animation-duration:.4s}
-.caminhante[data-quem=pepe] .passada{animation-duration:.52s}
-.caminhante[data-quem=tata] .passada{animation-duration:.36s}
-.caminhante[data-andando=false] .passada{animation-play-state:paused}
+.caminhante[data-quem=pepe] .passada,.caminhante[data-quem=pepe] .passada::before{animation-duration:.52s}
+.caminhante[data-quem=tata] .passada,.caminhante[data-quem=tata] .passada::before{animation-duration:.36s}
+.caminhante[data-andando=false] .passada::before{animation:none}
 .detalhe-cena{position:absolute;left:76%;top:26%;width:14%;opacity:0;filter:drop-shadow(0 1px 2px #94521d99)}
+.detalhe-cena svg{display:block;width:100%}
 .detalhe-cena.sonho{left:14%;top:40%}
 .detalhe-cena.brilho{left:65%;top:56%}
 .detalhe-cena.pulso{left:70%;top:36%}
@@ -236,7 +240,7 @@ main:has(.heroi){max-width:1440px;padding-top:20px}
  [data-pausa=false] .ator:not([data-gesto=""]) .resposta-turma{animation:saudar .68s ease-out both}
  [data-pausa=false] .ator[data-gesto=festa] .resposta-turma{animation:alegria .61s ease-out 3}
  [data-pausa=false] .ator[data-gesto=esconde] .resposta-turma{animation:espiar 2.25s ease-in-out}
- [data-pausa=false] .caminhante[data-andando=true] .passada{animation-name:passo,pisada;animation-timing-function:steps(4),ease-in-out}
+ [data-pausa=false] .caminhante[data-andando=true] .passada{animation-name:pisada;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 }
 @keyframes ler-gigi{0%,100%{rotate:-.6deg}34%{rotate:1.6deg}60%{rotate:.8deg}78%{rotate:-1deg}}
 @keyframes rir-pepe{0%,60%,100%{translate:0 0;rotate:0deg}22%{rotate:-1.5deg}69%,84%{translate:0 -2.2%;rotate:1deg}77%,94%{translate:0 0}}

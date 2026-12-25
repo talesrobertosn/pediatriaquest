@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {ArrowRight,ChevronDown,ChevronLeft,ChevronRight,Shuffle} from "lucide-react";
 import {usarCatalogo} from "./dados";
+import {cartao} from "../componentes/pinturas";
 import {programas,programasDe,listaProgramas,ehPrograma,urlR4,catalogoR4,type Programa} from "../treino/programasR4";
 import {categoria} from "../treino/categorias";
 import gigi from "../arte/turma/leitura-gigi-1.webp";
@@ -17,7 +18,7 @@ export function Especialidades(){
   const area=areas.includes(escolhida)?escolhida:areas[0];
   const indice=areas.indexOf(area);
   const ir=(passo:number)=>mudar(areas[(indice+passo+areas.length)%areas.length]);
-  const arte=ilustracoes[`../arte/r4/${area}.webp`]??gigi;
+  const arte=cartao(ilustracoes,`../arte/r4/${area}.webp`,1050);
   const lista=r4.filter(p=>programasDe(p.id).includes(area));
   const anos=lista.map(p=>p.ano);
   const comuns=lista.filter(p=>programasDe(p.id).length>1).length;
@@ -31,8 +32,8 @@ export function Especialidades(){
     </header>
     <div className="r4-painel">
       <div className="r4-chamada">
-        <img key={area} src={arte} alt="" loading="lazy" decoding="async" width="900" height="600"
-          onError={e=>{if(e.currentTarget.getAttribute("src")!==gigi) e.currentTarget.src=gigi}}/>
+        <img key={area} {...arte} src={arte.src??gigi} alt="" loading="lazy" decoding="async" width="900" height="600"
+          onError={e=>{const img=e.currentTarget;if(img.getAttribute("src")!==gigi){img.removeAttribute("srcset");img.src=gigi}}}/>
       </div>
       <div className="r4-escolha">
         <div className="r4-controles">
