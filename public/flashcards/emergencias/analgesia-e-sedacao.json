@@ -1,0 +1,542 @@
+{
+ "area": "Emergências",
+ "subtema": "Analgesia e sedação",
+ "cartoes": [
+  {
+   "id": "analg-01",
+   "frente": "Midazolam tira a dor?",
+   "verso": "==Não.== Seda e dá amnésia; no procedimento doloroso precisa de um analgésico junto [[Pronto-Socorro USP, 4ª ed., cap. 78, p. 1483]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 78",
+    "pagina": 1483
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#tirar-a-dor-nao-e-fazer-dormir"
+  },
+  {
+   "id": "analg-02",
+   "frente": "O que o bloqueador neuromuscular não faz?",
+   "verso": "==Não seda, não tira a dor e não dá amnésia.== Só paralisa [[Urgências e emergências pediátricas 2023 Soperj, cap. 4, p. 53]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 4",
+    "pagina": 53
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#tirar-a-dor-nao-e-fazer-dormir"
+  },
+  {
+   "id": "analg-03",
+   "frente": "O que denuncia dor ou sedação insuficiente na criança curarizada?",
+   "verso": "==Pulso rápido e pressão alta== [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 117]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 4",
+    "pagina": 117
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#tirar-a-dor-nao-e-fazer-dormir"
+  },
+  {
+   "id": "analg-04",
+   "frente": "Qual é o padrão-ouro para avaliar a dor?",
+   "verso": "O ==autorrelato== [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1915]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1915
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#medir-a-dor-primeiro-olhe-depois-pergunte"
+  },
+  {
+   "id": "analg-05",
+   "frente": "A intensidade do choro mede a dor?",
+   "verso": "==Não.== Medo, cansaço, experiências anteriores e o significado da dor mudam a reação [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1914]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1914
+   },
+   "questoes": [
+    "tep-2000-43"
+   ],
+   "resumo": "analgesia-e-sedacao#medir-a-dor-primeiro-olhe-depois-pergunte"
+  },
+  {
+   "id": "analg-06",
+   "frente": "Para que idades a escala FLACC é validada?",
+   "verso": "De ==2 meses a 7 anos== [[Urgências e emergências pediátricas 2023 Soperj, cap. 6, p. 68]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 6",
+    "pagina": 68
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#medir-a-dor-primeiro-olhe-depois-pergunte"
+  },
+  {
+   "id": "analg-07",
+   "frente": "Quais são os cortes da FLACC?",
+   "verso": "==1 a 3 leve, 4 a 6 moderada, 7 ou mais intensa== [[Urgências e emergências pediátricas 2023 Soperj, cap. 6, p. 68]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 6",
+    "pagina": 68
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#os-cortes-que-viram-conduta"
+  },
+  {
+   "id": "analg-08",
+   "frente": "Por que o recém-nascido responde mais à dor?",
+   "verso": "As vias que descem do cérebro para ==frear o estímulo ainda são imaturas== [[Cloherty, 9ª ed., cap. 70, p. 1102]]",
+   "fonte": {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 70",
+    "pagina": 1102
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#a-dor-do-recem-nascido"
+  },
+  {
+   "id": "analg-09",
+   "frente": "No recém-nascido, choro é parâmetro fisiológico ou comportamental de dor?",
+   "verso": "==Comportamental==, como a mímica facial e a língua tensa [[Cloherty, 9ª ed., cap. 70, p. 1104 e 1106]]",
+   "fonte": {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 70",
+    "pagina": "1104 e 1106"
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#comportamento-de-um-lado-fisiologia-do-outro"
+  },
+  {
+   "id": "analg-10",
+   "frente": "A partir de que valor a NIPS pede analgesia?",
+   "verso": "==Acima de 3== [[Emergências Santa Casa, 2ª ed., cap. 8, p. 146]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 8",
+    "pagina": 146
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#comportamento-de-um-lado-fisiologia-do-outro"
+  },
+  {
+   "id": "analg-11",
+   "frente": "Quanto tempo antes da punção se dá a solução doce ao recém-nascido?",
+   "verso": "Cerca de ==2 minutos antes==, na língua, e outra vez logo antes [[Cloherty, 9ª ed., cap. 70, p. 1111]]",
+   "fonte": {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 70",
+    "pagina": 1111
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#o-que-fazer-na-puncao"
+  },
+  {
+   "id": "analg-12",
+   "frente": "Dor em queimação, choque e formigamento: que tipo é e como tratar?",
+   "verso": "==Neuropática.== Gabapentina ou tricíclico; opioide tem pouca eficácia [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1917]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1917
+   },
+   "questoes": [
+    "tep-2018-47"
+   ],
+   "resumo": "analgesia-e-sedacao#queima-formiga-da-choque-e-o-nervo"
+  },
+  {
+   "id": "analg-13",
+   "frente": "O que contraindica a amitriptilina?",
+   "verso": "==Bloqueio de ramo e glaucoma de ângulo fechado== [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1918]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1918
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#queima-formiga-da-choque-e-o-nervo"
+  },
+  {
+   "id": "analg-14",
+   "frente": "Quais são os degraus da escada analgésica da criança?",
+   "verso": "==Dois.== Dor leve: analgésico comum e anti-inflamatório. Moderada ou intensa: opioide forte [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1916]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1916
+   },
+   "questoes": [
+    "tep-2016-39"
+   ],
+   "resumo": "analgesia-e-sedacao#a-escada-que-perdeu-um-degrau"
+  },
+  {
+   "id": "analg-15",
+   "frente": "Dor intensa que não cede a analgésico e anti-inflamatório: qual a primeira opção?",
+   "verso": "==Morfina== [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1916]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1916
+   },
+   "questoes": [
+    "tep-2017-42"
+   ],
+   "resumo": "analgesia-e-sedacao#a-escada-que-perdeu-um-degrau"
+  },
+  {
+   "id": "analg-16",
+   "frente": "Por que a codeína falha em até 30% das pessoas?",
+   "verso": "Falta a enzima ==CYP2D6==, que a transforma em morfina [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1916]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1916
+   },
+   "questoes": [
+    "tep-2017-42"
+   ],
+   "resumo": "analgesia-e-sedacao#por-que-sairam-a-codeina-e-o-tramadol"
+  },
+  {
+   "id": "analg-17",
+   "frente": "Abaixo de que idade codeína e tramadol são contraindicados pela agência americana?",
+   "verso": "==12 anos== [[Pronto-Socorro USP, 4ª ed., cap. 63, p. 1173]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 63",
+    "pagina": 1173
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#por-que-sairam-a-codeina-e-o-tramadol"
+  },
+  {
+   "id": "analg-18",
+   "frente": "Dose e intervalo do ibuprofeno como analgésico?",
+   "verso": "==5 a 10 mg/kg por vez, a cada 6 a 8 horas==, até 40 mg/kg por dia [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1919]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1919
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#as-doses-do-primeiro-degrau"
+  },
+  {
+   "id": "analg-19",
+   "frente": "Dose do paracetamol por vez?",
+   "verso": "==10 a 15 mg/kg==, a cada 6 horas [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1919]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1919
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#as-doses-do-primeiro-degrau"
+  },
+  {
+   "id": "analg-20",
+   "frente": "Dor oncológica diária com morfina só quando a nota passa de 8. O que mudar?",
+   "verso": "Prescrever o opioide em ==intervalos regulares== [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1916]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1916
+   },
+   "questoes": [
+    "tep-2024-21"
+   ],
+   "resumo": "analgesia-e-sedacao#morfina-de-horario-com-laxante-e-sem-medo"
+  },
+  {
+   "id": "analg-21",
+   "frente": "Qual é o tamanho da dose de resgate do opioide?",
+   "verso": "==10 a 20%== da dose, entre os horários [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1917]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1917
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#morfina-de-horario-com-laxante-e-sem-medo"
+  },
+  {
+   "id": "analg-22",
+   "frente": "A morfina tem dose máxima fixa na dor persistente?",
+   "verso": "==Não.== Vai até aliviar ou até o efeito indesejado incomodar [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1917]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1917
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#morfina-de-horario-com-laxante-e-sem-medo"
+  },
+  {
+   "id": "analg-23",
+   "frente": "Dose inicial de morfina EV no Tratado?",
+   "verso": "==0,05 a 0,1 mg/kg==, de 4 em 4 horas [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1919]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1919
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#a-dose-inicial-e-onde-os-livros-discordam"
+  },
+  {
+   "id": "analg-24",
+   "frente": "Por que evitar morfina no choque hemorrágico?",
+   "verso": "Libera histamina, dilata vasos e piora a ==hipotensão== [[Urgências e emergências pediátricas 2023 Soperj, cap. 6, p. 72]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 6",
+    "pagina": 72
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#o-que-avisar-a-familia-e-o-que-vigiar"
+  },
+  {
+   "id": "analg-25",
+   "frente": "Que remédio começa junto com o opioide de horário?",
+   "verso": "O ==laxante== [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1917]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40, cap. 3",
+    "pagina": 1917
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#o-que-avisar-a-familia-e-o-que-vigiar"
+  },
+  {
+   "id": "analg-26",
+   "frente": "Sedado no respirador, pressão subindo, radiografia normal, gás carbônico alto. Que droga suspeitar?",
+   "verso": "==Fentanil==, por rigidez da parede torácica [[Pronto-Socorro USP, 4ª ed., cap. 78, p. 1484]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 78",
+    "pagina": 1484
+   },
+   "questoes": [
+    "tep-2000-58"
+   ],
+   "resumo": "analgesia-e-sedacao#fentanil-potente-curto-e-capaz-de-endurecer-o-torax"
+  },
+  {
+   "id": "analg-27",
+   "frente": "Como tratar a rigidez torácica do fentanil?",
+   "verso": "==Pressão positiva, bloqueio muscular se preciso e naloxona== [[Pronto-Socorro USP, 4ª ed., cap. 78, p. 1484]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 78",
+    "pagina": 1484
+   },
+   "questoes": [
+    "tep-2000-58"
+   ],
+   "resumo": "analgesia-e-sedacao#se-o-torax-travou"
+  },
+  {
+   "id": "analg-28",
+   "frente": "Em choque, com que dose de fentanil começar a intubação?",
+   "verso": "==1 mcg/kg==, titulando. Micrograma, não miligrama [[Urgências e emergências pediátricas 2023 Soperj, cap. 4, p. 52]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 4",
+    "pagina": 52
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#a-dose-muda-com-o-objetivo"
+  },
+  {
+   "id": "analg-29",
+   "frente": "Depois do midazolam, a criança ronca e satura 89%, respirando bem. O que fazer?",
+   "verso": "==Reposicionar a via aérea e oferecer oxigênio== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 10, p. 1175]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 10",
+    "pagina": 1175
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#sedar-para-um-procedimento"
+  },
+  {
+   "id": "analg-30",
+   "frente": "Jejum antes da sedação?",
+   "verso": "==2 horas== líquido claro, ==4== leite materno, ==6== fórmula, ==8== gordura e carne [[Pronto-Socorro USP, 4ª ed., cap. 78, p. 1481]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 78",
+    "pagina": 1481
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#antes-durante-e-depois"
+  },
+  {
+   "id": "analg-31",
+   "frente": "Dose máxima de lidocaína na infiltração?",
+   "verso": "==5 mg/kg sem adrenalina; 7 mg/kg com adrenalina== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 10, p. 1172]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 10",
+    "pagina": 1172
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#o-anestesico-local-economiza-sedativo"
+  },
+  {
+   "id": "analg-32",
+   "frente": "Dose de cetamina EV para sedar?",
+   "verso": "==1 a 1,5 mg/kg==, em 1 a 2 minutos [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 10, p. 1173]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 10",
+    "pagina": 1173
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#cetamina"
+  },
+  {
+   "id": "analg-33",
+   "frente": "Lactente em dexmedetomidina fica pouco reativo e bradicárdico, bem perfundido. Conduta?",
+   "verso": "==Reduzir a infusão== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 10, p. 1173]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 10",
+    "pagina": 1173
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#dexmedetomidina"
+  },
+  {
+   "id": "analg-34",
+   "frente": "Dupla para intubar na asma grave?",
+   "verso": "==Cetamina e rocurônio== [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 113]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 4",
+    "pagina": 113
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#sequencia-rapida-escolha-pela-pressao-e-pela-doenca"
+  },
+  {
+   "id": "analg-35",
+   "frente": "Que sedativo evitar na intubação do choque séptico, e por quê?",
+   "verso": "==Etomidato==: bloqueia o cortisol [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1191]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 12",
+    "pagina": 1191
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#sequencia-rapida-escolha-pela-pressao-e-pela-doenca"
+  },
+  {
+   "id": "analg-36",
+   "frente": "Hipertermia maligna na família: que bloqueador é proibido?",
+   "verso": "==Succinilcolina.== Use rocurônio [[Urgências e emergências pediátricas 2023 Soperj, cap. 4, p. 54]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 4",
+    "pagina": 54
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#succinilcolina-ou-rocuronio"
+  },
+  {
+   "id": "analg-37",
+   "frente": "Na escala COMFORT, que faixa indica sedação adequada?",
+   "verso": "==17 a 26.== Abaixo há excesso, acima falta [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 10, p. 1167]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 10",
+    "pagina": 1167
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#na-uti-sedar-na-medida-e-retirar-devagar"
+  },
+  {
+   "id": "analg-38",
+   "frente": "Quantos pontos na WAT-1 indicam abstinência?",
+   "verso": "==3 ou mais== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 10, p. 1174]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 10",
+    "pagina": 1174
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#febre-diarreia-e-tremor-horas-depois-da-extubacao"
+  },
+  {
+   "id": "analg-39",
+   "frente": "Dose de naloxona até 5 anos ou 20 kg?",
+   "verso": "==0,1 mg/kg==, máximo de 2 mg, a cada 2 a 3 minutos [[Pronto-Socorro USP, 4ª ed., cap. 18, p. 347]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 18",
+    "pagina": 347
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#quando-passa-do-ponto-ventile-reverta-e-confira-a-unidade"
+  },
+  {
+   "id": "analg-40",
+   "frente": "Dose de flumazenil e quando não usar?",
+   "verso": "==0,01 mg/kg em 15 segundos, máximo de 0,2 mg.== Não usar se o benzodiazepínico tratava estado de mal [[Pronto-Socorro USP, 4ª ed., cap. 18, p. 346]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 18",
+    "pagina": 346
+   },
+   "questoes": [],
+   "resumo": "analgesia-e-sedacao#quando-passa-do-ponto-ventile-reverta-e-confira-a-unidade"
+  }
+ ]
+}
