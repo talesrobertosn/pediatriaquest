@@ -1,0 +1,675 @@
+{
+ "area": "Emergências",
+ "subtema": "Intoxicações exógenas",
+ "cartoes": [
+  {
+   "id": "intox-01",
+   "frente": "Criança intoxicada: o que vem antes de procurar o antídoto?",
+   "verso": "==Estabilizar==: via aérea, respiração, circulação e ==glicemia== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 631]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 631
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#o-que-fazer-nos-primeiros-minutos"
+  },
+  {
+   "id": "intox-02",
+   "frente": "Qual é a pista mais forte de intoxicação que ninguém viu?",
+   "verso": "==Criança hígida que adoece de repente==, com quadro sem explicação [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 629]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 629
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#quando-suspeitar-se-ninguem-viu"
+  },
+  {
+   "id": "intox-03",
+   "frente": "Criança com fenobarbital ingerido, frequência respiratória de 8 e saturação de 80%. Primeira conduta?",
+   "verso": "==Abrir a via aérea e ventilar com bolsa-válvula-máscara== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 630 e 631]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": "630 e 631"
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#o-que-fazer-nos-primeiros-minutos"
+  },
+  {
+   "id": "intox-04",
+   "frente": "Criança pequena com vômito, convulsão e torpor após contato com líquido de cigarro eletrônico. Que droga pesquisar?",
+   "verso": "==Canabis (THC)==. A nicotina também é possível [[Nelson, 22ª ed., cap. 94, p. 701]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 701
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#o-frasco-do-irmao-mais-velho"
+  },
+  {
+   "id": "intox-05",
+   "frente": "Criança agitada, com midríase e taquicardia. O que separa anticolinérgico de simpatomimético?",
+   "verso": "A ==pele==: ==seca== no anticolinérgico, ==suada== no simpatomimético [[Pronto-Socorro USP, cap. 18, p. 340]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": 340
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#seca-ou-molhada-anticolinergica-contra-simpatomimetica"
+  },
+  {
+   "id": "intox-06",
+   "frente": "Criança com agitação, midríase, boca seca e rubor. Que remédio comum em casa causa isso?",
+   "verso": "==Anti-histamínico de primeira geração==, como a dexclorfeniramina [[Pronto-Socorro USP, cap. 18, p. 340]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": 340
+   },
+   "questoes": [
+    "tep-2006-11"
+   ],
+   "resumo": "intoxicacoes-exogenas#seca-ou-molhada-anticolinergica-contra-simpatomimetica"
+  },
+  {
+   "id": "intox-07",
+   "frente": "Miose com saliva, lágrima, diarreia e fasciculação: síndrome e antídoto?",
+   "verso": "==Colinérgica==. ==Atropina== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 630]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 630
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#pupila-pequena-tambem-tem-duas-familias"
+  },
+  {
+   "id": "intox-08",
+   "frente": "Coma, miose e respiração lenta, sem secreção: síndrome e antídoto?",
+   "verso": "==Opioide==. ==Naloxona== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 630]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 630
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#pupila-pequena-tambem-tem-duas-familias"
+  },
+  {
+   "id": "intox-09",
+   "frente": "Até quanto tempo após a ingestão o carvão ativado funciona melhor?",
+   "verso": "==1 hora== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 631]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 631
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#carvao-ativado-a-janela-e-curta-e-a-lista-de-exclusao-e-longa"
+  },
+  {
+   "id": "intox-10",
+   "frente": "O que o carvão ativado não adsorve?",
+   "verso": "==Metais, eletrólitos, lítio, ácidos e álcalis== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 632]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 632
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#carvao-ativado-a-janela-e-curta-e-a-lista-de-exclusao-e-longa"
+  },
+  {
+   "id": "intox-11",
+   "frente": "Em que ingestões o carvão ativado é contraindicado?",
+   "verso": "==Corrosivo, hidrocarboneto e álcool==, ou paciente ==rebaixado sem tubo== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 632]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 632
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#carvao-ativado-a-janela-e-curta-e-a-lista-de-exclusao-e-longa"
+  },
+  {
+   "id": "intox-12",
+   "frente": "Pré-escolar com dor abdominal 2 horas após tomar cerca de 2 g de ibuprofeno. O que a prova indicou?",
+   "verso": "==Carvão ativado==. Hoje a indicação é mais fraca, e não há antídoto [[Pronto-Socorro USP, cap. 18, p. 343]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": 343
+   },
+   "questoes": [
+    "tep-2007-20"
+   ],
+   "resumo": "intoxicacoes-exogenas#carvao-ativado-a-janela-e-curta-e-a-lista-de-exclusao-e-longa"
+  },
+  {
+   "id": "intox-13",
+   "frente": "Lavagem gástrica é rotina na intoxicação?",
+   "verso": "==Não== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 632]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 632
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#carvao-ativado-a-janela-e-curta-e-a-lista-de-exclusao-e-longa"
+  },
+  {
+   "id": "intox-14",
+   "frente": "Antídoto do bloqueador de cálcio e do betabloqueador?",
+   "verso": "Bloqueador de cálcio: ==gluconato de cálcio==. Betabloqueador: ==glucagon== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 634]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 634
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#a-tabela-de-antidotos-que-a-prova-usa"
+  },
+  {
+   "id": "intox-15",
+   "frente": "Antídoto da sulfonilureia, além da glicose?",
+   "verso": "==Octreotida== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 634]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 634
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#a-tabela-de-antidotos-que-a-prova-usa"
+  },
+  {
+   "id": "intox-16",
+   "frente": "Por que o paracetamol engana no primeiro dia?",
+   "verso": "Há só ==náusea ou nada==, e os exames são ==normais== [[Nelson, 22ª ed., cap. 94, p. 710]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 710
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#por-que-o-antidoto-funciona"
+  },
+  {
+   "id": "intox-17",
+   "frente": "Como a N-acetilcisteína age na intoxicação por paracetamol?",
+   "verso": "==Repõe a glutationa==, que neutraliza o metabólito tóxico [[Santa Casa, 2ª ed., p. 84]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Santa Casa",
+    "edicao": "2ª ed. (2013)",
+    "capitulo": "Intoxicações",
+    "pagina": 84
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#por-que-o-antidoto-funciona"
+  },
+  {
+   "id": "intox-18",
+   "frente": "Adolescente tomou 15 g de paracetamol há 6 horas. Conduta?",
+   "verso": "==Iniciar N-acetilcisteína e colher nível sérico, função hepática e tempo de protrombina== [[Pronto-Socorro USP, cap. 18, p. 343]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": 343
+   },
+   "questoes": [
+    "tep-2017-36"
+   ],
+   "resumo": "intoxicacoes-exogenas#quanto-e-demais-e-quando-comecar"
+  },
+  {
+   "id": "intox-19",
+   "frente": "Até quantas horas após a ingestão de paracetamol a N-acetilcisteína protege melhor?",
+   "verso": "==8 horas== [[Pronto-Socorro USP, p. 1567]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Apêndice de medicamentos",
+    "pagina": 1567
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#quanto-e-demais-e-quando-comecar"
+  },
+  {
+   "id": "intox-20",
+   "frente": "Quando o nomograma do paracetamol pode ser usado?",
+   "verso": "==Dose única, hora conhecida e nível colhido a partir de 4 horas== [[Nelson, 22ª ed., cap. 94, p. 710 e 711]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": "710 e 711"
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#quanto-e-demais-e-quando-comecar"
+  },
+  {
+   "id": "intox-21",
+   "frente": "Que distúrbio ácido-básico duplo sugere intoxicação por salicilato?",
+   "verso": "==Alcalose respiratória== com ==acidose metabólica== de ânion gap alto [[Nelson, 22ª ed., cap. 94, p. 711]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 711
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#aspirina-respira-fundo-e-tem-acidose"
+  },
+  {
+   "id": "intox-22",
+   "frente": "Atropina no organofosforado: qual é o alvo?",
+   "verso": "==Secar o pulmão==, e não normalizar a pupila [[Nelson, 22ª ed., cap. 94, p. 719]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 719
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#a-atropina-se-mede-pelo-pulmao"
+  },
+  {
+   "id": "intox-23",
+   "frente": "Quando repetir ou dobrar a atropina no organofosforado?",
+   "verso": "Enquanto houver ==secreção e broncoespasmo== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 635]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 635
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#a-atropina-se-mede-pelo-pulmao"
+  },
+  {
+   "id": "intox-24",
+   "frente": "Pralidoxima é usada na intoxicação por carbamato?",
+   "verso": "==Não==. A ligação com a enzima se desfaz sozinha [[Pronto-Socorro USP, cap. 18, p. 347 e 348]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": "347 e 348"
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#a-atropina-se-mede-pelo-pulmao"
+  },
+  {
+   "id": "intox-25",
+   "frente": "Taquicardia afasta intoxicação por organofosforado?",
+   "verso": "==Não==. O receptor ==nicotínico== pode causar taquicardia e hipertensão [[Nelson, 22ª ed., cap. 94, p. 719]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 719
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#taquicardia-nao-exclui"
+  },
+  {
+   "id": "intox-26",
+   "frente": "Que bloqueador neuromuscular evitar ao intubar no organofosforado?",
+   "verso": "==Succinilcolina==. A paralisia se prolonga [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 635]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 635
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#a-atropina-se-mede-pelo-pulmao"
+  },
+  {
+   "id": "intox-27",
+   "frente": "Por que observar após resposta à naloxona?",
+   "verso": "O efeito ==dura menos que o do opioide==, e a criança pode voltar a parar [[Nelson, 22ª ed., cap. 94, p. 713]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 713
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#naloxona-rapida-segura-e-curta"
+  },
+  {
+   "id": "intox-28",
+   "frente": "Quando o flumazenil é contraindicado?",
+   "verso": "Quando o benzodiazepínico foi dado para algo grave, como ==estado de mal epiléptico== [[Pronto-Socorro USP, cap. 18, p. 346]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": 346
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#flumazenil-certo-no-papel-perigoso-na-pressa"
+  },
+  {
+   "id": "intox-29",
+   "frente": "Pescoço para trás e trismo após metoclopramida, com criança acordada. Diagnóstico e tratamento?",
+   "verso": "==Distonia (síndrome extrapiramidal)==. ==Biperideno== [[Urgências e emergências pediátricas 2023 Soperj, cap. 59, p. 598]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 59",
+    "pagina": 598
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#entortou-depois-do-remedio-para-vomito"
+  },
+  {
+   "id": "intox-30",
+   "frente": "Febre e alteração muscular por remédio: o que separa síndrome serotoninérgica de neuroléptica maligna?",
+   "verso": "Serotoninérgica: ==clônus==. Neuroléptica: ==rigidez em cano de chumbo== [[Pronto-Socorro USP, cap. 42, p. 742 e 743]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 42",
+    "pagina": "742 e 743"
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#febre-com-musculo-duro-neuroleptica-ou-serotoninergica"
+  },
+  {
+   "id": "intox-31",
+   "frente": "Criança letárgica, com bradicardia e glicemia normal na casa dos avós. Que remédio?",
+   "verso": "==Bloqueador de canal de cálcio== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 633]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 633
+   },
+   "questoes": [
+    "tep-2021-19"
+   ],
+   "resumo": "intoxicacoes-exogenas#bradicardia-com-glicemia-normal"
+  },
+  {
+   "id": "intox-32",
+   "frente": "Suspeita de sulfonilureia: por que não liberar cedo?",
+   "verso": "A ==hipoglicemia== pode demorar ==16 a 18 horas== [[Nelson, 22ª ed., cap. 94, p. 715]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 715
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#bradicardia-com-glicemia-normal"
+  },
+  {
+   "id": "intox-33",
+   "frente": "Tricíclico: que alteração procurar no eletrocardiograma, e qual é o tratamento?",
+   "verso": "==QRS largo==. ==Bicarbonato de sódio== em bolus [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 633 e 634]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": "633 e 634"
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#triciclico-olhe-o-qrs"
+  },
+  {
+   "id": "intox-34",
+   "frente": "Lactente letárgico, com miose e bradicardia, após gota nasal. Que remédio causou?",
+   "verso": "==Nafazolina==. Não há antídoto: ==monitorizar coração e respiração== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 633]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 633
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#gota-de-nariz-tambem-e-veneno"
+  },
+  {
+   "id": "intox-35",
+   "frente": "Dois primos com cianose intensa, sem esforço respiratório, após dia na casa da avó. Diagnóstico?",
+   "verso": "==Meta-hemoglobinemia por intoxicação==, como a da dapsona [[Pronto-Socorro USP, cap. 18, p. 341]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": 341
+   },
+   "questoes": [
+    "tep-2010-19"
+   ],
+   "resumo": "intoxicacoes-exogenas#dois-primos-azuis-na-casa-da-avo"
+  },
+  {
+   "id": "intox-36",
+   "frente": "Cianose que não melhora com oxigênio, com PaO2 normal. Qual é o tratamento?",
+   "verso": "==Azul de metileno==, exceto na ==deficiência de G6PD== [[Urgências e emergências pediátricas 2023 Soperj, cap. 59, p. 598]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 59",
+    "pagina": 598
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#dois-primos-azuis-na-casa-da-avo"
+  },
+  {
+   "id": "intox-37",
+   "frente": "Vítima de fumaça com oximetria normal. Que exame confirma monóxido de carbono, e como tratar?",
+   "verso": "==Carboxi-hemoglobina==. ==Oxigênio a 100%== [[Urgências e emergências pediátricas 2023 Soperj, cap. 55, p. 563]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 55",
+    "pagina": 563
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#fumaca-monoxido-de-carbono-e-cianeto-juntos"
+  },
+  {
+   "id": "intox-38",
+   "frente": "Incêndio com plástico queimado e lactato muito alto. Que veneno e que antídoto?",
+   "verso": "==Cianeto==. ==Hidroxicobalamina== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 635]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 635
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#fumaca-monoxido-de-carbono-e-cianeto-juntos"
+  },
+  {
+   "id": "intox-39",
+   "frente": "Por que a melhora após ingestão de ferro engana?",
+   "verso": "Entre ==6 e 24 horas== há uma calmaria, antes do ==choque e da acidose== [[Nelson, 22ª ed., cap. 94, p. 715]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 715
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#ferro-melhora-antes-de-piorar"
+  },
+  {
+   "id": "intox-40",
+   "frente": "Criança engoliu 20 comprimidos de sulfato ferroso há 30 minutos. O que a prova marcou, e o que não adianta?",
+   "verso": "Prova: ==retirada endoscópica==. ==Carvão== não adsorve ferro [[Nelson, 22ª ed., cap. 94, p. 714 e 715]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": "714 e 715"
+   },
+   "questoes": [
+    "tep-2005-2"
+   ],
+   "resumo": "intoxicacoes-exogenas#ferro-melhora-antes-de-piorar"
+  },
+  {
+   "id": "intox-41",
+   "frente": "Potássio de 8 mEq/L após ingestão de cloreto de potássio. Que medida não baixa o potássio?",
+   "verso": "==Gluconato de cálcio==. Mas ele protege o coração e ==vem primeiro== [[Pronto-Socorro USP, cap. 54, p. 957]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 54",
+    "pagina": 957
+   },
+   "questoes": [
+    "tep-1999-51"
+   ],
+   "resumo": "intoxicacoes-exogenas#potassio-o-calcio-protege-mas-nao-abaixa"
+  },
+  {
+   "id": "intox-42",
+   "frente": "Ingestão de cáustico: o que não fazer?",
+   "verso": "==Provocar vômito, lavar ou neutralizar== [[Urgências e emergências pediátricas 2023 Soperj, cap. 59, p. 597]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 59",
+    "pagina": 597
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#causticos-derivados-de-petroleo-e-alcoois"
+  },
+  {
+   "id": "intox-43",
+   "frente": "Cáustico com baba, dor ou lesão na boca. Que exame, e em que prazo?",
+   "verso": "==Endoscopia nas primeiras 24 horas== [[Tratado SBP, 6ª ed., vol. 1, seção 7, cap. 1, p. 636]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 7 (Toxicologia e saúde ambiental), cap. 1",
+    "pagina": 636
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#caustico-nao-mexa-olhe"
+  },
+  {
+   "id": "intox-44",
+   "frente": "Boca sem lesão afasta queimadura do esôfago por cáustico?",
+   "verso": "==Não== [[Nelson, 22ª ed., cap. 94, p. 719]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 719
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#caustico-nao-mexa-olhe"
+  },
+  {
+   "id": "intox-45",
+   "frente": "Criança bebeu querosene: qual é o maior risco e a conduta?",
+   "verso": "==Aspiração pulmonar==. ==Suporte==, sem vômito nem lavagem [[Nelson, 22ª ed., cap. 94, p. 720]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 94",
+    "pagina": 720
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#querosene-e-gasolina-o-perigo-e-o-pulmao"
+  },
+  {
+   "id": "intox-46",
+   "frente": "Visão turva e acidose com ânion gap alto horas após bebida. Que veneno e que antídoto?",
+   "verso": "==Metanol==. ==Etanol==, com hemodiálise [[Pronto-Socorro USP, cap. 18, p. 346]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18",
+    "pagina": 346
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#alcool-o-comum-e-os-que-cegam"
+  },
+  {
+   "id": "intox-47",
+   "frente": "Cólica, constipação e anemia que não responde a ferro. Que metal pesquisar?",
+   "verso": "==Chumbo== [[Nelson, 22ª ed., cap. 761, p. 4438]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 761",
+    "pagina": 4438
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#chumbo-barriga-sangue-e-cerebro"
+  },
+  {
+   "id": "intox-48",
+   "frente": "Ataxia, tremor e fala enrolada em criança que come peixe de rio com garimpo. Que metal?",
+   "verso": "==Mercúrio== [[Nelson, 22ª ed., cap. 760, p. 4434]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 760",
+    "pagina": 4434
+   },
+   "questoes": [],
+   "resumo": "intoxicacoes-exogenas#mercurio-o-rio-com-garimpo"
+  },
+  {
+   "id": "intox-49",
+   "frente": "Qual é a medida mais eficaz para reduzir intoxicação por remédio ou produto de limpeza?",
+   "verso": "==Tampa de segurança==, que protege de forma passiva [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 3.1, p. 474]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 6 (Causas externas), cap. 3.1",
+    "pagina": 474
+   },
+   "questoes": [
+    "tep-2002-14",
+    "tep-2004-20"
+   ],
+   "resumo": "intoxicacoes-exogenas#passiva-funciona-sozinha-ativa-depende-de-alguem"
+  },
+  {
+   "id": "intox-50",
+   "frente": "E qual é a medida ativa mais eficaz contra intoxicação por remédio em casa?",
+   "verso": "==Guardar fora do alcance== [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 3.1, p. 474 e 475]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 6 (Causas externas), cap. 3.1",
+    "pagina": "474 e 475"
+   },
+   "questoes": [
+    "tep-2000-60"
+   ],
+   "resumo": "intoxicacoes-exogenas#passiva-funciona-sozinha-ativa-depende-de-alguem"
+  }
+ ]
+}

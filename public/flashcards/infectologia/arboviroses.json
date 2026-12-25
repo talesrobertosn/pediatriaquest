@@ -1,0 +1,619 @@
+{
+ "area": "Infectologia",
+ "subtema": "Arboviroses",
+ "cartoes": [
+  {
+   "id": "arbo-01",
+   "frente": "Na dúvida entre dengue, zika e chikungunya nos primeiros dias, como conduzir?",
+   "verso": "==Como dengue==, porque é ela que pode piorar em horas [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 22]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 22
+   },
+   "questoes": [],
+   "resumo": "arboviroses#primeiro-o-doente-depois-o-nome-do-virus"
+  },
+  {
+   "id": "arbo-02",
+   "frente": "O que leva a dengue ao choque?",
+   "verso": "O ==extravasamento de plasma==, e não a plaqueta baixa [[Pronto-Socorro USP, cap. 44, p. 777]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 44",
+    "pagina": 777
+   },
+   "questoes": [],
+   "resumo": "arboviroses#primeiro-o-doente-depois-o-nome-do-virus"
+  },
+  {
+   "id": "arbo-03",
+   "frente": "Quando começa a fase crítica da dengue?",
+   "verso": "==Quando a febre cede==, do ==3º ao 7º dia== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 11, 12 e 18]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "11, 12 e 18"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#dengue-o-relogio-de-tres-fases"
+  },
+  {
+   "id": "arbo-04",
+   "frente": "Quanto tempo dura o vazamento de plasma na dengue?",
+   "verso": "==24 a 48 horas== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 14]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 14
+   },
+   "questoes": [],
+   "resumo": "arboviroses#dengue-o-relogio-de-tres-fases"
+  },
+  {
+   "id": "arbo-05",
+   "frente": "Febre, dor atrás dos olhos e dois exantemas, o segundo depois que a febre passou. Diagnóstico?",
+   "verso": "==Dengue== [[Nelson, 22ª ed., cap. 315, p. 2068]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 315",
+    "pagina": 2068
+   },
+   "questoes": [
+    "tep-1998-41",
+    "tep-2012-12"
+   ],
+   "resumo": "arboviroses#dois-exantemas-com-a-febre-no-meio"
+  },
+  {
+   "id": "arbo-06",
+   "frente": "Como a dengue começa na criança menor de 2 anos?",
+   "verso": "==Choro, irritação ou prostração, recusa de líquidos e vômitos==. A piora costuma ser súbita [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 18]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 18
+   },
+   "questoes": [],
+   "resumo": "arboviroses#na-crianca-pequena-o-comeco-passa-despercebido"
+  },
+  {
+   "id": "arbo-07",
+   "frente": "Criança com febre de 2 a 7 dias, sem foco, em área de dengue. É caso suspeito?",
+   "verso": "==Sim==, mesmo sem outros achados [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 55]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 55
+   },
+   "questoes": [],
+   "resumo": "arboviroses#caso-suspeito-e-prova-do-laco"
+  },
+  {
+   "id": "arbo-08",
+   "frente": "Prova do laço na criança: por quanto tempo insuflar, e quantas petéquias a tornam positiva?",
+   "verso": "==3 minutos==. ==10 ou mais== no quadrado de 2,5 cm [[Pronto-Socorro USP, cap. 44, p. 780]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 44",
+    "pagina": 780
+   },
+   "questoes": [],
+   "resumo": "arboviroses#caso-suspeito-e-prova-do-laco"
+  },
+  {
+   "id": "arbo-09",
+   "frente": "Até que pressão insuflar o manguito na prova do laço?",
+   "verso": "Até a ==média entre a sistólica e a diastólica== [[Pronto-Socorro USP, cap. 44, p. 780]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 44",
+    "pagina": 780
+   },
+   "questoes": [],
+   "resumo": "arboviroses#caso-suspeito-e-prova-do-laco"
+  },
+  {
+   "id": "arbo-10",
+   "frente": "Laço positivo na dengue, sem mais nada: muda o quê?",
+   "verso": "Passa do ==grupo A para o B==. Não indica dengue grave [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 24]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 24
+   },
+   "questoes": [],
+   "resumo": "arboviroses#caso-suspeito-e-prova-do-laco"
+  },
+  {
+   "id": "arbo-11",
+   "frente": "Que sintomas são sinais de alarme na dengue?",
+   "verso": "==Dor abdominal intensa e contínua, vômitos persistentes, letargia ou irritabilidade, sangramento de mucosa== e lipotimia [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 32 e 36]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "32 e 36"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#sinais-de-alarme-e-sinais-de-choque"
+  },
+  {
+   "id": "arbo-12",
+   "frente": "Dengue: fígado a quantos centímetros do rebordo é sinal de alarme?",
+   "verso": "==Mais de 2 cm== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 32 e 36]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "32 e 36"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#sinais-de-alarme-e-sinais-de-choque"
+  },
+  {
+   "id": "arbo-13",
+   "frente": "Dengue: que achados do exame mostram choque antes da hipotensão?",
+   "verso": "==Extremidades frias, pulso fino, enchimento acima de 2 segundos== e pressão convergente [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 32 e 36]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "32 e 36"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#sinais-de-alarme-e-sinais-de-choque"
+  },
+  {
+   "id": "arbo-14",
+   "frente": "O que é pressão convergente?",
+   "verso": "Diferença entre sistólica e diastólica ==abaixo de 20 mmHg== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 32 e 36]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "32 e 36"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#sinais-de-alarme-e-sinais-de-choque"
+  },
+  {
+   "id": "arbo-15",
+   "frente": "Por que a hipotensão engana no choque da dengue?",
+   "verso": "Ela é ==tardia==. No começo a sistólica é normal, e a ==diastólica sobe== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 15 e 16]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "15 e 16"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#a-pressao-cai-por-ultimo"
+  },
+  {
+   "id": "arbo-16",
+   "frente": "Escolar com dengue, já sem febre, com vômitos e dor abdominal. Que sintoma manda internar?",
+   "verso": "A ==dor abdominal==, que é sinal de alarme [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 32 e 36]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "32 e 36"
+   },
+   "questoes": [
+    "tep-2008-44"
+   ],
+   "resumo": "arboviroses#sinais-de-alarme-e-sinais-de-choque"
+  },
+  {
+   "id": "arbo-17",
+   "frente": "Dengue: o que define os grupos A, B, C e D?",
+   "verso": "A: ==nada a mais==. B: ==sangramento de pele ou condição especial==. C: ==alarme==. D: ==choque ou forma grave== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 27]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 27
+   },
+   "questoes": [],
+   "resumo": "arboviroses#grupos-a-e-b-quem-toma-liquido-pela-boca"
+  },
+  {
+   "id": "arbo-18",
+   "frente": "Lactente de 18 meses com dengue, bem e com laço negativo. Que grupo é, e o que pedir?",
+   "verso": "==Grupo B==, pela idade abaixo de 24 meses. ==Hemograma== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 27]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 27
+   },
+   "questoes": [],
+   "resumo": "arboviroses#grupos-a-e-b-quem-toma-liquido-pela-boca"
+  },
+  {
+   "id": "arbo-19",
+   "frente": "Dengue: qual é o volume oral por dia até 10 kg, de 10 a 20 kg e acima de 20 kg?",
+   "verso": "==130, 100 e 80 mL/kg==, nessa ordem. Um terço é soro de reidratação [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 30]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 30
+   },
+   "questoes": [],
+   "resumo": "arboviroses#o-volume-oral-com-a-conta-pronta"
+  },
+  {
+   "id": "arbo-20",
+   "frente": "Dengue do grupo A em casa: quando voltar?",
+   "verso": "==No dia em que a febre melhora==, ou no 5º dia se ela não ceder [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 28]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 28
+   },
+   "questoes": [],
+   "resumo": "arboviroses#quando-volta-e-quando-muda-de-grupo"
+  },
+  {
+   "id": "arbo-21",
+   "frente": "Dengue do grupo D: qual é a expansão?",
+   "verso": "==20 mL/kg em até 20 minutos==, até três vezes [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 33 e 36]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "33 e 36"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#grupos-c-e-d-o-soro-na-veia"
+  },
+  {
+   "id": "arbo-22",
+   "frente": "Adolescente com dengue, pressão normal, dor abdominal intensa e fígado a 5 cm. Conduta?",
+   "verso": "==Grupo C: internar e começar cristaloide na veia já==, sem esperar exames [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 33 e 36]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "33 e 36"
+   },
+   "questoes": [
+    "tep-2024-48"
+   ],
+   "resumo": "arboviroses#grupos-c-e-d-o-soro-na-veia"
+  },
+  {
+   "id": "arbo-23",
+   "frente": "Escolar com dengue, letargia e sangramento de mucosa. Conduta?",
+   "verso": "==Internar com soro na veia==. São sinais de alarme [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 33 e 36]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "33 e 36"
+   },
+   "questoes": [
+    "tep-2019-8"
+   ],
+   "resumo": "arboviroses#grupos-c-e-d-o-soro-na-veia"
+  },
+  {
+   "id": "arbo-24",
+   "frente": "Choque da dengue que persiste com hematócrito em subida. O que significa, e o que dar?",
+   "verso": "==O plasma continua vazando==. ==Albumina== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 38 e 39]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "38 e 39"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#o-choque-nao-cedeu-olhe-o-hematocrito"
+  },
+  {
+   "id": "arbo-25",
+   "frente": "Choque da dengue com hematócrito em queda. O que procurar?",
+   "verso": "==Hemorragia== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 38 e 39]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": "38 e 39"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#o-choque-nao-cedeu-olhe-o-hematocrito"
+  },
+  {
+   "id": "arbo-26",
+   "frente": "Precisa confirmar a dengue antes de tratar?",
+   "verso": "==Não==. Nenhum exame específico é necessário para começar [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 34]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 34
+   },
+   "questoes": [],
+   "resumo": "arboviroses#exames-um-acompanha-o-outro-confirma"
+  },
+  {
+   "id": "arbo-27",
+   "frente": "Que conjunto clínico e laboratorial sugere a forma grave da dengue?",
+   "verso": "==Dor abdominal, leucopenia, plaquetopenia e hemoconcentração== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 7, p. 1904]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 7",
+    "pagina": 1904
+   },
+   "questoes": [
+    "tep-2002-6"
+   ],
+   "resumo": "arboviroses#hematocrito-leucocitos-e-plaquetas"
+  },
+  {
+   "id": "arbo-28",
+   "frente": "Plaqueta baixa isolada define gravidade na dengue?",
+   "verso": "==Não==. A queda brusca, porém, aumenta o risco [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 7, p. 1904]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 7",
+    "pagina": 1904
+   },
+   "questoes": [],
+   "resumo": "arboviroses#hematocrito-leucocitos-e-plaquetas"
+  },
+  {
+   "id": "arbo-29",
+   "frente": "Que exame específico de dengue pedir até o 5º dia e a partir do 6º?",
+   "verso": "Até o 5º: ==NS1 ou RT-PCR==. A partir do 6º: ==sorologia== [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024, p. 34]]",
+   "fonte": {
+    "livro": "Dengue: diagnóstico e manejo clínico, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Manual completo",
+    "pagina": 34
+   },
+   "questoes": [],
+   "resumo": "arboviroses#qual-teste-em-que-dia"
+  },
+  {
+   "id": "arbo-30",
+   "frente": "Febre e dor na dengue: o que usar e o que evitar?",
+   "verso": "Usar ==dipirona ou paracetamol==. Evitar ==ácido acetilsalicílico e anti-inflamatórios== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 7, p. 1905]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 7",
+    "pagina": 1905
+   },
+   "questoes": [],
+   "resumo": "arboviroses#o-que-nao-usar-a-volta-do-liquido-e-a-alta"
+  },
+  {
+   "id": "arbo-31",
+   "frente": "Dengue em recuperação: hematócrito cai e surge falta de ar. O que pensar e fazer?",
+   "verso": "==Excesso de volume==. ==Suspender o soro e considerar diurético== [[Pronto-Socorro USP, cap. 44, p. 787]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 44",
+    "pagina": 787
+   },
+   "questoes": [],
+   "resumo": "arboviroses#quando-o-soro-vira-o-problema"
+  },
+  {
+   "id": "arbo-32",
+   "frente": "Por que a segunda dengue pode ser mais grave?",
+   "verso": "O ==anticorpo antigo não neutraliza== o novo sorotipo e ==ajuda o vírus a entrar na célula== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 7, p. 1901 e 1902]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 7",
+    "pagina": "1901 e 1902"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#quatro-sorotipos-e-o-risco-da-segunda-infeccao"
+  },
+  {
+   "id": "arbo-33",
+   "frente": "Adolescente com febre alta, dor que impede de andar, mãos e pés inchados e plaquetas normais. Diagnóstico?",
+   "verso": "==Chikungunya== [[Urgências e emergências pediátricas 2023 Soperj, cap. 41, p. 419]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 41",
+    "pagina": 419
+   },
+   "questoes": [
+    "tep-2016-50"
+   ],
+   "resumo": "arboviroses#chikungunya-a-doenca-que-dobra-o-corpo"
+  },
+  {
+   "id": "arbo-34",
+   "frente": "Quando a chikungunya é considerada crônica?",
+   "verso": "Quando a dor articular passa de ==3 meses== [[Ministério da Saúde, Chikungunya: manejo clínico, 2ª ed., 2025, p. 11, 15 e 55]]",
+   "fonte": {
+    "livro": "Chikungunya: manejo clínico, Ministério da Saúde",
+    "edicao": "2ª ed. (2025)",
+    "capitulo": "Manual completo",
+    "pagina": "11, 15 e 55"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#chikungunya-a-doenca-que-dobra-o-corpo"
+  },
+  {
+   "id": "arbo-35",
+   "frente": "Chikungunya na fase aguda: que remédios ficam fora?",
+   "verso": "==Anti-inflamatório, ácido acetilsalicílico e corticoide== [[Urgências e emergências pediátricas 2023 Soperj, cap. 41, p. 424 e 425]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 41",
+    "pagina": "424 e 425"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#exames-tratamento-e-quem-interna"
+  },
+  {
+   "id": "arbo-36",
+   "frente": "Adolescente com chikungunya e epistaxe leve. Precisa internar?",
+   "verso": "==Sim==. Fenômeno hemorrágico é sinal de ==gravidade== [[Ministério da Saúde, Chikungunya: manejo clínico, 2ª ed., 2025, p. 25]]",
+   "fonte": {
+    "livro": "Chikungunya: manejo clínico, Ministério da Saúde",
+    "edicao": "2ª ed. (2025)",
+    "capitulo": "Manual completo",
+    "pagina": 25
+   },
+   "questoes": [
+    "tep-2019-40"
+   ],
+   "resumo": "arboviroses#exames-tratamento-e-quem-interna"
+  },
+  {
+   "id": "arbo-37",
+   "frente": "Neonato de 4 dias com febre, bolhas e irritação, filho de mãe com febre e dor articular no parto. Diagnóstico?",
+   "verso": "==Chikungunya neonatal== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 9, p. 1920]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 9",
+    "pagina": 1920
+   },
+   "questoes": [],
+   "resumo": "arboviroses#o-recem-nascido-que-adoece-no-quarto-dia"
+  },
+  {
+   "id": "arbo-38",
+   "frente": "Mãe com chikungunya no parto: a cesárea protege o bebê? Pode amamentar?",
+   "verso": "Cesárea ==não reduz o risco==. ==Pode amamentar== [[Ministério da Saúde, Chikungunya: manejo clínico, 2ª ed., 2025, p. 45]]",
+   "fonte": {
+    "livro": "Chikungunya: manejo clínico, Ministério da Saúde",
+    "edicao": "2ª ed. (2025)",
+    "capitulo": "Manual completo",
+    "pagina": 45
+   },
+   "questoes": [],
+   "resumo": "arboviroses#o-recem-nascido-que-adoece-no-quarto-dia"
+  },
+  {
+   "id": "arbo-39",
+   "frente": "Exantema precoce que coça muito, olho vermelho sem secreção e febre baixa ou ausente. Diagnóstico?",
+   "verso": "==Zika== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1924]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 10",
+    "pagina": 1924
+   },
+   "questoes": [],
+   "resumo": "arboviroses#zika-coceira-olho-vermelho-e-gestacao"
+  },
+  {
+   "id": "arbo-40",
+   "frente": "Quais são as duas complicações neurológicas da zika?",
+   "verso": "==Síndrome de Guillain-Barré== e ==síndrome congênita com microcefalia== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1924]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 10",
+    "pagina": 1924
+   },
+   "questoes": [],
+   "resumo": "arboviroses#o-que-preocupa-e-o-sistema-nervoso"
+  },
+  {
+   "id": "arbo-41",
+   "frente": "Por que preferir o RT-PCR à sorologia na zika?",
+   "verso": "O anticorpo ==cruza com o da dengue== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1925]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 10",
+    "pagina": 1925
+   },
+   "questoes": [],
+   "resumo": "arboviroses#por-que-a-sorologia-confunde"
+  },
+  {
+   "id": "arbo-42",
+   "frente": "Que dor marca a dengue e que dor marca a chikungunya?",
+   "verso": "Dengue: ==no músculo==. Chikungunya: ==na articulação, com edema== [[Pronto-Socorro USP, cap. 44, p. 791]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 44",
+    "pagina": 791
+   },
+   "questoes": [],
+   "resumo": "arboviroses#dengue-zika-e-chikungunya-lado-a-lado"
+  },
+  {
+   "id": "arbo-43",
+   "frente": "Não vacinado que esteve na mata, com febre alta e pulso lento. Que doença lembrar, e qual é o nome do sinal?",
+   "verso": "==Febre amarela==. ==Sinal de Faget== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 8, p. 1912]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 8",
+    "pagina": 1912
+   },
+   "questoes": [],
+   "resumo": "arboviroses#febre-amarela-febre-melhora-e-volta-com-ictericia"
+  },
+  {
+   "id": "arbo-44",
+   "frente": "Febre amarela: o que caracteriza o período toxêmico?",
+   "verso": "A febre ==volta após a melhora==, com ==icterícia, vômitos, sangramento e pouca urina== [[Urgências e emergências pediátricas 2023 Soperj, cap. 41, p. 429]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 41",
+    "pagina": 429
+   },
+   "questoes": [],
+   "resumo": "arboviroses#febre-amarela-febre-melhora-e-volta-com-ictericia"
+  },
+  {
+   "id": "arbo-45",
+   "frente": "Qual é o vetor da febre do Oropouche?",
+   "verso": "O ==maruim==, Culicoides paraensis [[Ministério da Saúde, Nota Técnica 117/2024, Oropouche, p. 1 e 2]]",
+   "fonte": {
+    "livro": "Nota Técnica 117/2024, Oropouche, Ministério da Saúde",
+    "edicao": "2024",
+    "capitulo": "Documento completo",
+    "pagina": "1 e 2"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#mayaro-e-oropouche"
+  },
+  {
+   "id": "arbo-46",
+   "frente": "Arbovirose suspeita: esperar o exame para notificar?",
+   "verso": "==Não==. Notifica-se a ==suspeita== [[Ministério da Saúde, Portaria GM/MS 11.211, de 13 de maio de 2026]]",
+   "fonte": {
+    "livro": "Portaria GM/MS 11.211, Ministério da Saúde",
+    "edicao": "2026",
+    "capitulo": "Notificação compulsória",
+    "pagina": "página não informada"
+   },
+   "questoes": [],
+   "resumo": "arboviroses#notificar-e-prevenir"
+  }
+ ]
+}

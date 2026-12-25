@@ -1,0 +1,620 @@
+{
+ "area": "Neonatologia",
+ "subtema": "Sepse neonatal",
+ "cartoes": [
+  {
+   "id": "sepneo-01",
+   "frente": "Sepse neonatal precoce e tardia no hospital: de onde vem o germe em cada uma?",
+   "verso": "Precoce: ==flora da mãe==. Tardia: ==mãos, cateteres e ventilação== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 927]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 927
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#a-mesma-palavra-para-duas-doencas"
+  },
+  {
+   "id": "sepneo-02",
+   "frente": "Em quanto tempo aparece a maior parte dos casos de sepse precoce?",
+   "verso": "Nas ==primeiras 24 horas== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 927]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 927
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#onde-fica-a-linha-entre-precoce-e-tardia"
+  },
+  {
+   "id": "sepneo-03",
+   "frente": "Quais são os dois agentes principais da sepse neonatal precoce?",
+   "verso": "==Estreptococo do grupo B e E. coli== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 928]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 928
+   },
+   "questoes": [
+    "tep-2023-31"
+   ],
+   "resumo": "sepse-neonatal#os-dois-nomes-que-a-prova-quer"
+  },
+  {
+   "id": "sepneo-04",
+   "frente": "Sepse precoce: que agente lembrar primeiro no termo e no muito prematuro?",
+   "verso": "Termo: ==estreptococo do grupo B==. Muito prematuro: ==E. coli== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 928]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 928
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#os-dois-nomes-que-a-prova-quer"
+  },
+  {
+   "id": "sepneo-05",
+   "frente": "Qual é o fator que mais pesa no risco de sepse precoce?",
+   "verso": "==Idade gestacional==. Quanto menos semanas, mais sepse [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 928]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 928
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#quem-adoece-e-quem-morre"
+  },
+  {
+   "id": "sepneo-06",
+   "frente": "Que gestantes recebem profilaxia para estreptococo do grupo B sem depender da cultura?",
+   "verso": "Com ==filho anterior com doença invasiva== por ele ou ==bacteriúria por ele nesta gestação== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 937 e 938]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "937 e 938"
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#quem-recebe-antibiotico-no-parto"
+  },
+  {
+   "id": "sepneo-07",
+   "frente": "Cultura para estreptococo do grupo B desconhecida: que riscos indicam antibiótico no parto?",
+   "verso": "==Menos de 37 semanas, bolsa rota acima de 18 h ou temperatura acima de 38 °C== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 937 e 938]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "937 e 938"
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#quem-recebe-antibiotico-no-parto"
+  },
+  {
+   "id": "sepneo-08",
+   "frente": "Cultura negativa nesta gestação e bolsa rota longa, sem febre. Faz profilaxia para estreptococo do grupo B?",
+   "verso": "==Não==. A cultura atual manda [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 7, p. 80]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed., vol. 2",
+    "capitulo": "Seção 16, cap. 7",
+    "pagina": 80
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#quem-recebe-antibiotico-no-parto"
+  },
+  {
+   "id": "sepneo-09",
+   "frente": "O que conta como profilaxia adequada para estreptococo do grupo B no parto?",
+   "verso": "==Penicilina, ampicilina ou cefazolina na veia, 4 horas ou mais antes de nascer== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 938]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 938
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#o-que-conta-como-profilaxia-adequada"
+  },
+  {
+   "id": "sepneo-10",
+   "frente": "A profilaxia no parto previne a doença tardia por estreptococo do grupo B?",
+   "verso": "==Não==. Reduz só a precoce [[Cloherty, 2023, cap. 49, p. 758]]",
+   "fonte": {
+    "livro": "Cloherty, Manual de Neonatologia",
+    "edicao": "2023",
+    "capitulo": "Cap. 49",
+    "pagina": 758
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#o-que-conta-como-profilaxia-adequada"
+  },
+  {
+   "id": "sepneo-11",
+   "frente": "Qual é a alteração mais comum no recém-nascido com sepse precoce?",
+   "verso": "A ==respiratória==, em 90% dos casos [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 931]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 931
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-os-sinais-sao-tao-vagos"
+  },
+  {
+   "id": "sepneo-12",
+   "frente": "Temperatura na sepse neonatal: o que é mais comum no prematuro e no termo?",
+   "verso": "Prematuro: ==hipotermia==. Termo: ==hipertermia==. Temperatura normal não exclui [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 931]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 931
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-os-sinais-sao-tao-vagos"
+  },
+  {
+   "id": "sepneo-13",
+   "frente": "Bolsa rota há quantas horas é fator de risco para sepse precoce?",
+   "verso": "==18 horas ou mais== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 929]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 929
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#quando-suspeitar-basta-para-tratar"
+  },
+  {
+   "id": "sepneo-14",
+   "frente": "Bebê de 35 semanas, bolsa rota de 20 h, piora com 12 h de vida: desconforto, hipotonia e temperatura instável. Conduta?",
+   "verso": "==Hemograma, hemocultura, líquor e antibiótico já== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 934]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 934
+   },
+   "questoes": [
+    "tep-2013-15"
+   ],
+   "resumo": "sepse-neonatal#quando-suspeitar-basta-para-tratar"
+  },
+  {
+   "id": "sepneo-15",
+   "frente": "Desconforto respiratório leve e isolado logo após nascer: até quando dá para só observar?",
+   "verso": "==Até 6 horas==, se não piorar [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 931]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 931
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#quando-da-para-esperar-um-pouco"
+  },
+  {
+   "id": "sepneo-16",
+   "frente": "Termo com bolsa rota de 20 h, mãe sem febre, cultura negativa e exame normal. O que fazer?",
+   "verso": "==Observação clínica seriada==, sem triagem e sem antibiótico [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 927]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 927
+   },
+   "questoes": [
+    "tep-2023-15"
+   ],
+   "resumo": "sepse-neonatal#sem-sintomas-com-35-semanas-ou-mais-examinar-de-novo"
+  },
+  {
+   "id": "sepneo-17",
+   "frente": "Por que não colher hemograma do recém-nascido bem, só pela bolsa rota?",
+   "verso": "O parto, a pré-eclâmpsia e a bolsa rota ==alteram o hemograma sem infecção== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 931 e 932]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "931 e 932"
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-o-exame-fisico-ganha-do-laboratorio"
+  },
+  {
+   "id": "sepneo-18",
+   "frente": "Que danos o antibiótico desnecessário na primeira semana de vida pode trazer?",
+   "verso": "Associa-se a mais ==sepse tardia, enterocolite necrosante e morte== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 935]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 935
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-o-exame-fisico-ganha-do-laboratorio"
+  },
+  {
+   "id": "sepneo-19",
+   "frente": "Prematuro de até 34 semanas e 6 dias, bem ao nascer: que pergunta decide o antibiótico?",
+   "verso": "==Por que ele nasceu antes da hora?== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 935 e 937]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "935 e 937"
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-o-corte-fica-em-34-semanas-e-6-dias"
+  },
+  {
+   "id": "sepneo-20",
+   "frente": "Prematuro de 32 semanas, bem, de cesárea por pré-eclâmpsia, com bolsa íntegra. Dar antibiótico?",
+   "verso": "==Não==. O risco é baixo: ==monitorar== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 935 e 937]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "935 e 937"
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-o-corte-fica-em-34-semanas-e-6-dias"
+  },
+  {
+   "id": "sepneo-21",
+   "frente": "Bebê de 34 semanas bem, de parto prematuro, mãe com febre e penicilina há 3 h. Conduta hoje?",
+   "verso": "==Hemoculturas e antibiótico==, reavaliando em 36 a 48 h. O gabarito de 2009 era só colher e observar [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 935 e 937]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "935 e 937"
+   },
+   "questoes": [
+    "tep-2009-16"
+   ],
+   "resumo": "sepse-neonatal#o-caso-de-2009-na-epoca-e-hoje"
+  },
+  {
+   "id": "sepneo-22",
+   "frente": "Qual é o único exame que confirma sepse neonatal?",
+   "verso": "==Hemocultura== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 931]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 931
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#hemocultura-a-unica-que-confirma"
+  },
+  {
+   "id": "sepneo-23",
+   "frente": "Como colher hemocultura no recém-nascido?",
+   "verso": "==Duas amostras de dois sítios, 1 mL cada==, antes do antibiótico [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 931]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 931
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#hemocultura-a-unica-que-confirma"
+  },
+  {
+   "id": "sepneo-24",
+   "frente": "Estafilococo coagulase-negativo em um só de dois frascos. Como interpretar?",
+   "verso": "Costuma ser ==contaminação da pele==. Nos dois frascos, é ==infecção== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 944]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 944
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#hemocultura-a-unica-que-confirma"
+  },
+  {
+   "id": "sepneo-25",
+   "frente": "Escore de Rodwell: o que dizem 2 pontos ou menos e 3 ou mais?",
+   "verso": "2 ou menos: ==sepse muito improvável==. 3 ou mais: ==suspeita, mas não prova== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 932]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 932
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#hemograma-e-o-escore-de-rodwell"
+  },
+  {
+   "id": "sepneo-26",
+   "frente": "Proteína C reativa normal ao nascer afasta sepse?",
+   "verso": "==Não==. Ela sobe tarde. Vale mais ==repetida e sempre normal== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 932]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 932
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#proteina-c-reativa-e-procalcitonina"
+  },
+  {
+   "id": "sepneo-27",
+   "frente": "Por que a procalcitonina ajuda pouco na sepse precoce?",
+   "verso": "Ela ==sobe sozinha nas primeiras 24 a 36 horas== de vida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 933]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 933
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#proteina-c-reativa-e-procalcitonina"
+  },
+  {
+   "id": "sepneo-28",
+   "frente": "Urocultura: pedir na sepse precoce e na tardia?",
+   "verso": "Precoce: ==não==. Tardia: ==sempre==, por punção suprapúbica ou sondagem [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 944]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 944
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#urina-e-radiografia"
+  },
+  {
+   "id": "sepneo-29",
+   "frente": "Hemocultura negativa afasta meningite no recém-nascido?",
+   "verso": "==Não==. Até 38% das meningites correm com hemocultura negativa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 932]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 932
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-nao-confiar-na-hemocultura-para-excluir-meningite"
+  },
+  {
+   "id": "sepneo-30",
+   "frente": "Recém-nascido com sepse e em choque: o que fazer com a punção lombar?",
+   "verso": "==Adiar a punção==. O ==antibiótico não espera==, em dose que cubra o sistema nervoso [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 932, 935 e 938]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "932, 935 e 938"
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-nao-confiar-na-hemocultura-para-excluir-meningite"
+  },
+  {
+   "id": "sepneo-31",
+   "frente": "Qual é o esquema inicial da sepse neonatal precoce?",
+   "verso": "==Ampicilina ou penicilina cristalina, com gentamicina ou amicacina== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 934]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 934
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#o-esquema-da-sepse-precoce"
+  },
+  {
+   "id": "sepneo-32",
+   "frente": "Por que evitar ceftriaxona no recém-nascido?",
+   "verso": "==Desloca a bilirrubina da albumina==, com risco de kernicterus, e ==precipita com cálcio== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2056]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23",
+    "pagina": 2056
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#o-esquema-da-sepse-precoce"
+  },
+  {
+   "id": "sepneo-33",
+   "frente": "Suspeita de sepse precoce, culturas negativas, bebê bem e sem foco. Quando parar o antibiótico?",
+   "verso": "==Em 36 a 48 horas== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 934 e 939]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "934 e 939"
+   },
+   "questoes": [
+    "tep-2023-40"
+   ],
+   "resumo": "sepse-neonatal#reavaliar-em-36-a-48-horas"
+  },
+  {
+   "id": "sepneo-34",
+   "frente": "Meningite neonatal: quantos dias de antibiótico no Gram-positivo e no Gram-negativo?",
+   "verso": "Gram-positivo: ==14 dias==. Gram-negativo: ==21 dias== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 935]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": 935
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#quantos-dias"
+  },
+  {
+   "id": "sepneo-35",
+   "frente": "Qual é o agente mais frequente da sepse tardia no hospital, e onde ele mora?",
+   "verso": "==Estafilococo coagulase-negativo==. Mora na ==pele== e gruda no cateter [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 942]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 942
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#os-numeros-que-explicam-o-cateter"
+  },
+  {
+   "id": "sepneo-36",
+   "frente": "Prematuro de 15 dias com cateter e apneias novas. Qual é o esquema inicial de antibiótico?",
+   "verso": "==Oxacilina com amicacina== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 945]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 945
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#por-que-oxacilina-se-o-germe-resiste-a-ela"
+  },
+  {
+   "id": "sepneo-37",
+   "frente": "Qual é a medida mais importante para prevenir a sepse tardia?",
+   "verso": "==Higiene das mãos==. A luva não a substitui [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 946]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 946
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#o-que-previne-e-o-que-nao-previne"
+  },
+  {
+   "id": "sepneo-38",
+   "frente": "Hipotensão no choque do recém-nascido é sinal precoce ou tardio?",
+   "verso": "==Tardio==. Antes vêm enchimento lento, taquicardia e pouca urina [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 944]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 944
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#reconhecer-antes-da-pressao-cair"
+  },
+  {
+   "id": "sepneo-39",
+   "frente": "Choque séptico no recém-nascido: qual é o volume, e quantas vezes no máximo?",
+   "verso": "==10 mL/kg de cristaloide==, ==até duas vezes==, salvo perda de volume [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 945]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 945
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#a-sequencia"
+  },
+  {
+   "id": "sepneo-40",
+   "frente": "Choque séptico neonatal que não cede ao volume: qual é a primeira droga, e a seguinte?",
+   "verso": "==Dopamina==. Depois, ==adrenalina== em dose baixa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 946]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 946
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#a-sequencia"
+  },
+  {
+   "id": "sepneo-41",
+   "frente": "Por que limitar o volume no prematuro hipotenso?",
+   "verso": "O excesso se associa a ==hemorragia no cérebro, canal arterial aberto e doença pulmonar crônica== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 945]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.2 (Sepse tardia)",
+    "pagina": 945
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#a-sequencia"
+  },
+  {
+   "id": "sepneo-42",
+   "frente": "Recém-nascido de 26 dias com febre alta e leucocitúria. Conduta?",
+   "verso": "==Internar, investigar e dar antibiótico na veia==. A urina alterada não encerra o caso [[Urgências e emergências pediátricas 2023 Soperj, cap. 38, p. 396]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 38",
+    "pagina": 396
+   },
+   "questoes": [
+    "tep-1999-41"
+   ],
+   "resumo": "sepse-neonatal#febre-em-casa-antes-dos-28-dias"
+  },
+  {
+   "id": "sepneo-43",
+   "frente": "Recém-nascido com convulsão, vesículas ou febre que persiste com culturas negativas. O que acrescentar?",
+   "verso": "==Aciclovir==, pelo risco de herpes [[Pronto-Socorro USP, cap. 45, p. 814]]",
+   "fonte": {
+    "livro": "Pronto-Socorro de Pediatria da USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 45",
+    "pagina": 814
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#qual-esquema"
+  },
+  {
+   "id": "sepneo-44",
+   "frente": "Recém-nascido de 7 dias com umbigo purulento e vermelhidão na parede abdominal. Diagnóstico e conduta?",
+   "verso": "==Onfalite==. ==Internar, com oxacilina e gentamicina na veia== [[Nelson, 22ª ed., cap. 144, p. 1131]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 144",
+    "pagina": 1131
+   },
+   "questoes": [
+    "tep-2007-14"
+   ],
+   "resumo": "sepse-neonatal#sete-dias-umbigo-vermelho-e-com-mau-cheiro"
+  },
+  {
+   "id": "sepneo-45",
+   "frente": "Prematuro de 8 dias com joelho inchado e dor ao mexer. Diagnóstico e antibiótico?",
+   "verso": "==Artrite séptica==. ==Oxacilina com gentamicina== [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 3, p. 1453 a 1456]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 34 (Ortopedia), cap. 3",
+    "pagina": "1453 a 1456"
+   },
+   "questoes": [
+    "tep-2008-18"
+   ],
+   "resumo": "sepse-neonatal#oito-dias-joelho-inchado-e-choro-ao-mexer"
+  },
+  {
+   "id": "sepneo-46",
+   "frente": "Artrite séptica no recém-nascido: antibiótico sozinho basta?",
+   "verso": "==Não==. É preciso ==puncionar e drenar== [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 3, p. 1455]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 34 (Ortopedia), cap. 3",
+    "pagina": 1455
+   },
+   "questoes": [],
+   "resumo": "sepse-neonatal#oito-dias-joelho-inchado-e-choro-ao-mexer"
+  }
+ ]
+}
