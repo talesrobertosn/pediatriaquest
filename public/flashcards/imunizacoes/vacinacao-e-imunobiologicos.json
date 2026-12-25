@@ -1,0 +1,556 @@
+{
+ "area": "Imunizações",
+ "subtema": "Vacinação e imunobiológicos",
+ "cartoes": [
+  {
+   "id": "vac-01",
+   "frente": "Quais vacinas são contraindicadas na imunodeficiência combinada grave?",
+   "verso": "==Todas as vivas==: BCG, rotavírus, pólio oral, febre amarela, varicela, tríplice e tetra viral e dengue [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, tabela 3]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13, cap. 2",
+    "pagina": "página não informada, tabela 3"
+   },
+   "questoes": [
+    "tep-2021-25"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#imunodeficiencia-primaria-nenhuma-vacina-viva"
+  },
+  {
+   "id": "vac-02",
+   "frente": "Em que situações a BCG ao nascer deve ser adiada ou contraindicada por risco de imunodeficiência?",
+   "verso": "==História familiar ou suspeita de imunodeficiência==, ou mãe que usou ==imunobiológicos na gestação== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina BCG\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina BCG\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#imunodeficiencia-primaria-nenhuma-vacina-viva"
+  },
+  {
+   "id": "vac-03",
+   "frente": "Que dose e que tempo de prednisona contraindicam vacina viva atenuada?",
+   "verso": "==2 mg/kg/dia ou mais, ou 20 mg/dia ou mais, por mais de 14 dias== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 5, parte \"Uso de drogas imunossupressoras\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5",
+    "pagina": "parte \"Uso de drogas imunossupressoras\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#corticoide-dose-tempo-e-via"
+  },
+  {
+   "id": "vac-04",
+   "frente": "Suspenso o corticoide em dose imunossupressora, quanto esperar para dar vacina viva?",
+   "verso": "==1 mês==. O calendário da SBIm fala em 1 a 3 meses [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 5, tabela 3]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5",
+    "pagina": "página não informada, tabela 3"
+   },
+   "questoes": [
+    "tep-2018-3"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#corticoide-dose-tempo-e-via"
+  },
+  {
+   "id": "vac-05",
+   "frente": "Câncer recém-diagnosticado: até quando vacinar antes da quimioterapia?",
+   "verso": "Vacinas vivas até ==4 semanas antes==; inativadas até ==2 semanas antes== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 5, parte \"Vacinação de crianças e adolescentes com câncer\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5",
+    "pagina": "parte \"Vacinação de crianças e adolescentes com câncer\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#cancer-transplante-e-a-regra-do-antes-e-depois"
+  },
+  {
+   "id": "vac-06",
+   "frente": "Recém-nascido exposto ao HIV e assintomático: o que recebe na maternidade?",
+   "verso": "==BCG e hepatite B== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 5, parte \"Pessoas vivendo com HIV\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 5",
+    "pagina": "parte \"Pessoas vivendo com HIV\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#a-crianca-que-vive-com-hiv"
+  },
+  {
+   "id": "vac-07",
+   "frente": "Criança com vacinas atrasadas e resfriado leve. Vacinar hoje ou esperar?",
+   "verso": "==Vacinar hoje==. Só se adia na doença aguda moderada ou grave, com ou sem febre [[Nelson, 22ª ed., cap. 215, p. 1609]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 215 (Immunization Practices)",
+    "pagina": 1609
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#o-que-realmente-contraindica"
+  },
+  {
+   "id": "vac-08",
+   "frente": "Lactente de 12 meses com alergia a ovo. Pode receber a tríplice viral?",
+   "verso": "==Pode==. Contraindicam: anafilaxia a dose prévia, alergia grave à ==gelatina ou neomicina==, gestação e imunocomprometimento [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina tríplice viral\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina tríplice viral\""
+   },
+   "questoes": [
+    "tep-2019-49"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#alergia-a-ovo-nao-impede-a-triplice-viral"
+  },
+  {
+   "id": "vac-09",
+   "frente": "Qual vacina é contraindicada em quem teve anafilaxia a ovo?",
+   "verso": "==Febre amarela==, cultivada em embrião de galinha [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina febre amarela\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina febre amarela\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#alergia-a-ovo-nao-impede-a-triplice-viral"
+  },
+  {
+   "id": "vac-10",
+   "frente": "Esquema vacinal interrompido há muito tempo: reiniciar ou continuar?",
+   "verso": "==Continuar de onde parou==. Dose registrada não se repete, mesmo com intervalo muito maior que o recomendado [[Tratado SBP, 4ª ed., vol. 1, seção 14, cap. 25, p. 1078]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 14, cap. 25 (Imunizações)",
+    "pagina": 1078
+   },
+   "questoes": [
+    "tep-1999-23"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#as-regras-que-resolvem-o-esquema-atrasado"
+  },
+  {
+   "id": "vac-11",
+   "frente": "Até que idade se pode dar a primeira dose da vacina de rotavírus?",
+   "verso": "==Até 3 meses e 15 dias==. Passou da idade, não se inicia o esquema [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, página não informada]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "página não informada"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#as-regras-que-resolvem-o-esquema-atrasado"
+  },
+  {
+   "id": "vac-12",
+   "frente": "Qual é a idade máxima para a última dose da vacina de rotavírus?",
+   "verso": "Monovalente, segunda dose: ==7 meses e 29 dias==. Pentavalente, terceira dose: ==8 meses e 0 dia== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, página não informada]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "página não informada"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#as-regras-que-resolvem-o-esquema-atrasado"
+  },
+  {
+   "id": "vac-13",
+   "frente": "Até que idade se dá a BCG a quem não foi vacinado, e é preciso teste tuberculínico antes?",
+   "verso": "==Menos de 5 anos, sem teste tuberculínico prévio== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina BCG\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina BCG\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#lactente-nunca-vacinado-bcg-polio-inativada-e-hemofilo-b"
+  },
+  {
+   "id": "vac-14",
+   "frente": "Criança de 7 anos ou mais nunca vacinada: qual é o esquema contra o tétano?",
+   "verso": "==Três doses, em 0, 2 e 4 meses== (intervalo mínimo de 4 semanas), uma delas de preferência ==dTpa== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacinas tríplices bacterianas\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacinas tríplices bacterianas\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#o-escolar-e-a-troca-das-vacinas-infantis-pelas-do-adulto"
+  },
+  {
+   "id": "vac-15",
+   "frente": "Quem começa a vacina de hemófilo b depois dos 12 meses recebe quantas doses?",
+   "verso": "==Dose única== [[Tratado SBP, 4ª ed., vol. 1, seção 14, cap. 25, p. 1084]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 14, cap. 25 (Imunizações)",
+    "pagina": 1084
+   },
+   "questoes": [
+    "tep-2000-37"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#lactente-nunca-vacinado-bcg-polio-inativada-e-hemofilo-b"
+  },
+  {
+   "id": "vac-16",
+   "frente": "Por que as três primeiras doses de pólio são sempre da vacina inativada?",
+   "verso": "Pelo ==risco de paralisia pelo vírus vacinal==, estimado justamente para a primeira dose da vacina oral [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacinas poliomielite\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacinas poliomielite\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#lactente-nunca-vacinado-bcg-polio-inativada-e-hemofilo-b"
+  },
+  {
+   "id": "vac-17",
+   "frente": "Que intervalo respeitar entre duas vacinas vivas injetáveis?",
+   "verso": "==No mesmo dia ou com 4 semanas de intervalo==. Viva oral ou inativada não exigem intervalo [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, tabela 1]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "página não informada, tabela 1"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#intervalo-entre-vacinas-diferentes"
+  },
+  {
+   "id": "vac-18",
+   "frente": "Menor de 2 anos precisa de febre amarela e de tríplice ou tetra viral. Como espaçar?",
+   "verso": "==Não aplicar no mesmo dia; intervalo mínimo de 30 dias==. Exceção: em risco epidemiológico, no mesmo dia ou com qualquer intervalo [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina febre amarela\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina febre amarela\""
+   },
+   "questoes": [
+    "tep-2018-15"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#intervalo-entre-vacinas-diferentes"
+  },
+  {
+   "id": "vac-19",
+   "frente": "Depois de terapia com imunoglobulina, quanto adiar as vacinas de sarampo e varicela?",
+   "verso": "==8 a 11 meses==, segundo o Tratado. O Nelson fala em 3 a 11 meses, conforme o produto e a dose [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 2, parte \"Vacinas\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13, cap. 2",
+    "pagina": "parte \"Vacinas\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#imunoglobulina-sangue-e-vacinas-vivas"
+  },
+  {
+   "id": "vac-20",
+   "frente": "Com que idade se dá a primeira dose de rotina contra o sarampo, e a dose de surto vale para o esquema?",
+   "verso": "==12 meses==, na tríplice viral. A dose zero, a partir dos 6 meses em surtos, ==não substitui as duas de rotina== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina tríplice viral\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina tríplice viral\""
+   },
+   "questoes": [
+    "tep-2018-34"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#sarampo-por-que-aos-12-meses"
+  },
+  {
+   "id": "vac-21",
+   "frente": "A partir de que idade a SBP recomenda a vacina de dengue, e em que esquema?",
+   "verso": "==A partir de 4 anos, duas doses com 3 meses de intervalo==. Contraindicada em gestantes, lactantes e imunocomprometidos [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina dengue\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina dengue\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#meningococicas-e-dengue-onde-a-sbp-vai-alem-do-pni"
+  },
+  {
+   "id": "vac-22",
+   "frente": "Em quem a vacina de HPV é dada em três doses?",
+   "verso": "==A partir dos 15 anos e no imunocomprometido de qualquer idade==: 0, 1 a 2 e 6 meses. Antes dos 15 anos bastam duas, com 6 meses de intervalo mínimo [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 2, página não informada]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 2 (Vacinação do adolescente)",
+    "pagina": "página não informada"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#hpv-e-o-calendario-do-adolescente"
+  },
+  {
+   "id": "vac-23",
+   "frente": "Adolescente com três doses contra o tétano, a última há 6 anos, e ferimento de alto risco. Conduta?",
+   "verso": "==Uma dose de vacina, sem soro==. Vale para a última dose entre 5 e 10 anos [[Tratado SBP, 6ª ed., vol. 1, seção 8, cap. 3, parte \"Anexo 3\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8, cap. 3",
+    "pagina": "parte \"Anexo 3\""
+   },
+   "questoes": [
+    "tep-2019-38"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#tetano-no-ferimento"
+  },
+  {
+   "id": "vac-24",
+   "frente": "Quando o ferimento exige soro ou imunoglobulina antitetânica?",
+   "verso": "==Ferimento de alto risco com menos de 3 doses== de vacina, junto com a vacina para completar o esquema [[Tratado SBP, 6ª ed., vol. 1, seção 8, cap. 3, parte \"Anexo 3\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8, cap. 3",
+    "pagina": "parte \"Anexo 3\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#tetano-no-ferimento"
+  },
+  {
+   "id": "vac-25",
+   "frente": "Quais são as doses do soro antitetânico e da imunoglobulina humana antitetânica?",
+   "verso": "Soro: ==5.000 UI, via intramuscular==, após teste de sensibilidade. Nos alérgicos, imunoglobulina: ==250 UI, dose única== [[Tratado SBP, 6ª ed., vol. 1, seção 8, cap. 3, parte \"Anexo 3\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8, cap. 3",
+    "pagina": "parte \"Anexo 3\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#tetano-no-ferimento"
+  },
+  {
+   "id": "vac-26",
+   "frente": "Mordedura por cão sadio que pode ser observado. Qual é a conduta para raiva?",
+   "verso": "Lavar com água e sabão e ==observar o animal por 10 dias==. Profilaxia só se ele mostrar sinais de raiva [[Red Book 2024, profilaxia da raiva, p. 704 a 707]]",
+   "fonte": {
+    "livro": "Red Book",
+    "edicao": "2024",
+    "capitulo": "Profilaxia da raiva",
+    "pagina": "704 a 707"
+   },
+   "questoes": [
+    "tep-2018-23"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#mordedura-de-cao"
+  },
+  {
+   "id": "vac-27",
+   "frente": "Recém-nascido de mãe HBsAg positiva: qual é a profilaxia?",
+   "verso": "==Vacina nas primeiras 12 horas e imunoglobulina específica ao nascer==, em músculos diferentes, qualquer que seja o peso [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 4, parte \"Vacina hepatite B\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 4",
+    "pagina": "parte \"Vacina hepatite B\""
+   },
+   "questoes": [
+    "tep-2021-7"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#filho-de-mae-com-hepatite-b"
+  },
+  {
+   "id": "vac-28",
+   "frente": "Qual é a dose da imunoglobulina específica contra hepatite B no recém-nascido, e até quando dar?",
+   "verso": "==0,5 mL intramuscular==, de preferência nas primeiras 12 horas e ==no máximo até 48 horas==. A amamentação não é contraindicada [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, parte \"Hepatite B\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 12",
+    "pagina": "parte \"Hepatite B\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#filho-de-mae-com-hepatite-b"
+  },
+  {
+   "id": "vac-29",
+   "frente": "Contatos íntimos assintomáticos de difteria, já vacinados. O que fazer?",
+   "verso": "==Antibiótico para todos==, cultura e vigilância por 7 dias. Reforço do toxoide ==só sem reforço nos últimos 5 anos== [[Red Book 2024, contatos de difteria, p. 360]]",
+   "fonte": {
+    "livro": "Red Book",
+    "edicao": "2024",
+    "capitulo": "Contatos de difteria",
+    "pagina": 360
+   },
+   "questoes": [
+    "tep-2004-45"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#contato-de-difteria"
+  },
+  {
+   "id": "vac-30",
+   "frente": "Até quando a vacina funciona depois do contato com varicela, no imunocompetente suscetível?",
+   "verso": "==Até 5 dias==, de preferência nos 3 primeiros [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 4, quadro 1]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 4",
+    "pagina": "página não informada, quadro 1"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#varicela-e-sarampo"
+  },
+  {
+   "id": "vac-31",
+   "frente": "Contato com sarampo: até quando a vacina pode evitar a doença?",
+   "verso": "==Até 72 horas depois do contato== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina tríplice viral\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina tríplice viral\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#varicela-e-sarampo"
+  },
+  {
+   "id": "vac-32",
+   "frente": "Prematuro: vacinar pela idade cronológica ou corrigida, e qual vacina espera o peso?",
+   "verso": "==Idade cronológica==, com doses habituais. Só a ==BCG aguarda 2.000 g== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 3, página não informada]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 3 (Vacinação do prematuro)",
+    "pagina": "página não informada"
+   },
+   "questoes": [
+    "tep-1998-25"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#prematuro-idade-cronologica"
+  },
+  {
+   "id": "vac-33",
+   "frente": "Mãe de lactente com menos de 6 meses precisa da vacina de febre amarela. E o aleitamento?",
+   "verso": "==Suspender por 10 dias==. Há casos raros de transmissão do vírus vacinal pelo leite [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 4, parte \"Vacinação no puerpério e na lactação\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 4",
+    "pagina": "parte \"Vacinação no puerpério e na lactação\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#a-mae-que-amamenta-e-a-febre-amarela"
+  },
+  {
+   "id": "vac-34",
+   "frente": "Quando se aplica a dTpa na gestante, e em quais gestações?",
+   "verso": "==A partir da 20ª semana, em toda gestação==, porque a coqueluche mata sobretudo nos primeiros 3 meses de vida [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 4, parte \"Vacinas combinadas com o componente coqueluche\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 4",
+    "pagina": "parte \"Vacinas combinadas com o componente coqueluche\""
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#gestante"
+  },
+  {
+   "id": "vac-35",
+   "frente": "Criança com menos de 9 anos recebe a vacina de influenza pela primeira vez. Quantas doses?",
+   "verso": "==Duas doses, com 30 dias de intervalo==. Nos anos seguintes, dose única. A idade mínima é 6 meses [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina influenza\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina influenza\""
+   },
+   "questoes": [
+    "tep-2009-50"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#influenza"
+  },
+  {
+   "id": "vac-36",
+   "frente": "Episódio hipotônico-hiporresponsivo ou convulsão após a tríplice bacteriana de células inteiras. Como seguir o esquema?",
+   "verso": "==Notificar e continuar com a acelular (DTPa)== [[Tratado SBP, 4ª ed., vol. 1, seção 14, cap. 25, p. 1083]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 14, cap. 25 (Imunizações)",
+    "pagina": 1083
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#triplice-bacteriana-tres-degraus-de-conduta"
+  },
+  {
+   "id": "vac-37",
+   "frente": "Encefalopatia após vacina com pertussis. Como completar o esquema?",
+   "verso": "==Dupla infantil (DT)==. Nenhuma dose de pertussis, nem acelular [[Tratado SBP, 4ª ed., vol. 1, seção 14, cap. 25, p. 1080 a 1083]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 14, cap. 25 (Imunizações)",
+    "pagina": "1080 a 1083"
+   },
+   "questoes": [
+    "tep-2008-22"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#triplice-bacteriana-tres-degraus-de-conduta"
+  },
+  {
+   "id": "vac-38",
+   "frente": "Após a BCG, linfonodo axilar do mesmo lado, móvel, indolor, de até 3 cm. O que fazer?",
+   "verso": "==Observar==: regride sem tratamento [[Tratado SBP, 4ª ed., vol. 1, seção 14, cap. 25, p. 1080]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 14, cap. 25 (Imunizações)",
+    "pagina": 1080
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#bcg-evolucao-normal-e-cicatriz"
+  },
+  {
+   "id": "vac-39",
+   "frente": "Criança vacinada com BCG não formou cicatriz. Repetir a dose?",
+   "verso": "==Não==. A repetição não é mais recomendada [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacina BCG\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "parte \"Vacina BCG\""
+   },
+   "questoes": [
+    "tep-2015-21"
+   ],
+   "resumo": "vacinacao-e-imunobiologicos#bcg-evolucao-normal-e-cicatriz"
+  },
+  {
+   "id": "vac-40",
+   "frente": "Por que a vacina de polissacarídeo puro não serve para o menor de 2 anos?",
+   "verso": "==A resposta não depende do linfócito T==: ele responde mal, não forma memória e não há efeito de reforço [[Nelson, 22ª ed., cap. 215, p. 1587 a 1589]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 215 (Immunization Practices)",
+    "pagina": "1587 a 1589"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#polissacarideo-puro-e-vacina-conjugada"
+  }
+ ]
+}

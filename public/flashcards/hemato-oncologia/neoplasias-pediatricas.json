@@ -1,0 +1,568 @@
+{
+ "area": "Hemato-oncologia",
+ "subtema": "Neoplasias pediátricas",
+ "cartoes": [
+  {
+   "id": "onco-01",
+   "frente": "Dor nos membros com mais de um parâmetro alterado no hemograma, sem blastos no sangue. No que pensar?",
+   "verso": "Em ==neoplasia maligna==, e não em doença reumatoide; a ausência de blastos no sangue não afasta [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, parte \"Diagnóstico e quadro clínico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 1",
+    "pagina": "parte \"Diagnóstico e quadro clínico\""
+   },
+   "questoes": [
+    "tep-2018-2"
+   ],
+   "resumo": "neoplasias-pediatricas#o-hemograma-que-a-banca-descreve"
+  },
+  {
+   "id": "onco-02",
+   "frente": "Qual exame confirma a leucemia linfoide aguda, e com que porcentagem de linfoblastos?",
+   "verso": "O ==mielograma==, com pelo menos ==25% de linfoblastos== na medula [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, parte \"Exames complementares\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 2 (Leucemias)",
+    "pagina": "parte \"Exames complementares\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#do-hemograma-ao-mielograma"
+  },
+  {
+   "id": "onco-03",
+   "frente": "Criança com suspeita de leucemia e sintoma respiratório. Que exame não pode faltar?",
+   "verso": "==Radiografia de tórax==: a leucemia de células T pode abrir o quadro com massa de mediastino [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, parte \"Leucemia linfoide aguda, Manifestações clínicas\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 2 (Leucemias)",
+    "pagina": "parte \"Leucemia linfoide aguda, Manifestações clínicas\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#por-que-a-leucemia-doi-sangra-e-empalidece"
+  },
+  {
+   "id": "onco-04",
+   "frente": "Por que evitar corticoide na criança com dor óssea ainda sem diagnóstico?",
+   "verso": "Porque ==mascara a leucemia==, seleciona células resistentes e piora o prognóstico [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, parte \"Epidemiologia e diagnóstico precoce\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 1",
+    "pagina": "parte \"Epidemiologia e diagnóstico precoce\""
+   },
+   "questoes": [
+    "tep-2017-13"
+   ],
+   "resumo": "neoplasias-pediatricas#o-corticoide-que-atrapalha"
+  },
+  {
+   "id": "onco-05",
+   "frente": "Que idade e que leucometria inicial põem a leucemia linfoide aguda no alto risco?",
+   "verso": "Idade ==menor que 1 ano ou maior que 10 anos==, ou leucócitos ==acima de 50.000/mm³== [[Nelson, 22ª ed., cap. 544, p. 3100]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 544",
+    "pagina": 3100
+   },
+   "questoes": [
+    "tep-2004-28"
+   ],
+   "resumo": "neoplasias-pediatricas#quem-tem-pior-prognostico"
+  },
+  {
+   "id": "onco-06",
+   "frente": "Adolescente pouco sintomático, baço muito grande e leucocitose acentuada com desvio não escalonado. Qual leucemia?",
+   "verso": "==Leucemia mieloide crônica== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, parte \"Leucemia mieloide crônica\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 2 (Leucemias)",
+    "pagina": "parte \"Leucemia mieloide crônica\""
+   },
+   "questoes": [
+    "tep-2021-46"
+   ],
+   "resumo": "neoplasias-pediatricas#leucemia-mieloide-cronica-o-adolescente-com-baco-grande-e-leucocitos-altissimos"
+  },
+  {
+   "id": "onco-07",
+   "frente": "Recém-nascido de 4 dias com síndrome de DOWN, assintomático, com leucocitose e 19% de blastos. Qual é o diagnóstico provável?",
+   "verso": "==Mielopoiese anormal transitória==, que na maioria regride sozinha em poucas semanas [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, parte \"Biologia e patologia da LMA\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 2 (Leucemias)",
+    "pagina": "parte \"Biologia e patologia da LMA\""
+   },
+   "questoes": [
+    "tep-2024-18"
+   ],
+   "resumo": "neoplasias-pediatricas#o-recem-nascido-com-sindrome-de-down-e-blastos-no-sangue"
+  },
+  {
+   "id": "onco-08",
+   "frente": "Depois da mielopoiese anormal transitória da síndrome de DOWN, que doença vigiar?",
+   "verso": "==Leucemia mieloide aguda megacariocítica (M7)==, que surge até os 4 ou 5 anos; seguimento hematológico pelo menos até os 2 anos [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 8, parte \"Leucemias\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 8 (Neoplasias no lactente)",
+    "pagina": "parte \"Leucemias\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#o-recem-nascido-com-sindrome-de-down-e-blastos-no-sangue"
+  },
+  {
+   "id": "onco-09",
+   "frente": "Lactente doente, com massa abdominal que cruza a linha média, proptose e equimose periorbitária. Qual tumor?",
+   "verso": "==Neuroblastoma==, com metástase para a órbita [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, parte \"Neuroblastoma, Características clínicas\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 6 (Tumores sólidos)",
+    "pagina": "parte \"Neuroblastoma, Características clínicas\""
+   },
+   "questoes": [
+    "tep-2018-49"
+   ],
+   "resumo": "neoplasias-pediatricas#onde-nasce-e-como-se-apresenta"
+  },
+  {
+   "id": "onco-10",
+   "frente": "Movimentos oculares caóticos, mioclonias, ataxia e irritabilidade: que tumor procurar?",
+   "verso": "==Neuroblastoma==; anticorpos contra o tumor reagem com as células de PURKINJE do cerebelo [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 8, parte \"Neuroblastoma\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 8 (Neoplasias no lactente)",
+    "pagina": "parte \"Neuroblastoma\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#os-dois-quadros-paraneoplasicos"
+  },
+  {
+   "id": "onco-11",
+   "frente": "Que dosagem pedir em toda criança com suspeita de neuroblastoma?",
+   "verso": "Produtos das catecolaminas, na urina ou no sangue: ==ácidos vanilmandélico (VMA) e homovanílico (HVA)== e dopamina [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, parte \"Neuroblastoma, Diagnóstico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 6 (Tumores sólidos)",
+    "pagina": "parte \"Neuroblastoma, Diagnóstico\""
+   },
+   "questoes": [
+    "tep-2002-52"
+   ],
+   "resumo": "neoplasias-pediatricas#como-confirmar"
+  },
+  {
+   "id": "onco-12",
+   "frente": "Que tumores malignos sugere uma massa de mediastino posterior, e quais sugere a de mediastino anterior?",
+   "verso": "Posterior: ==neuroblastoma== ou sarcoma de EWING. Anterior: ==linfoma== ou tumor germinativo [[Nelson, 22ª ed., cap. 542, p. 3082]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 542",
+    "pagina": 3082
+   },
+   "questoes": [
+    "tep-2008-26"
+   ],
+   "resumo": "neoplasias-pediatricas#a-massa-calcificada-no-mediastino-posterior"
+  },
+  {
+   "id": "onco-13",
+   "frente": "No lactente com neuroblastoma, o que caracteriza o estádio IVS?",
+   "verso": "Primário pequeno, que não cruza a linha média, com metástases só em pele, fígado e medula óssea (menos de 10% das células); ==grande chance de remissão espontânea== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 8, parte \"Neuroblastoma\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 8 (Neoplasias no lactente)",
+    "pagina": "parte \"Neuroblastoma\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#idade-estadio-ivs-e-prognostico"
+  },
+  {
+   "id": "onco-14",
+   "frente": "Deve-se rastrear neuroblastoma em todos os lactentes com catecolaminas urinárias?",
+   "verso": "==Não==: o rastreamento só aumentou o diagnóstico de tumores que regrediriam sozinhos. Dose em quem tem suspeita [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 8, parte \"Neuroblastoma\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 8 (Neoplasias no lactente)",
+    "pagina": "parte \"Neuroblastoma\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#como-confirmar"
+  },
+  {
+   "id": "onco-15",
+   "frente": "O que acontece com ácido úrico, potássio, fósforo e cálcio na lise tumoral?",
+   "verso": "==Sobem ácido úrico, potássio e fósforo; cai o cálcio== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Síndrome de lise tumoral\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Síndrome de lise tumoral\""
+   },
+   "questoes": [
+    "tep-2013-46"
+   ],
+   "resumo": "neoplasias-pediatricas#lise-tumoral-o-conteudo-da-celula-cai-no-sangue"
+  },
+  {
+   "id": "onco-16",
+   "frente": "Como hidratar para prevenir a lise tumoral?",
+   "verso": "==3 L/m² por dia, intravenosa, sem potássio, cálcio ou fósforo== na solução (salvo deficiência sintomática), evitando hipervolemia [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Síndrome de lise tumoral\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Síndrome de lise tumoral\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#prevenir-e-o-tratamento"
+  },
+  {
+   "id": "onco-17",
+   "frente": "Qual é a dose do alopurinol na prevenção da lise tumoral?",
+   "verso": "==250 a 500 mg/m²/dia por via oral, a cada 8 horas==, máximo de 800 mg/dia [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Síndrome de lise tumoral\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Síndrome de lise tumoral\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#prevenir-e-o-tratamento"
+  },
+  {
+   "id": "onco-18",
+   "frente": "Qual é a dose da rasburicase na lise tumoral, e em que doença ela é contraindicada?",
+   "verso": "==0,1 a 0,2 mg/kg/dia por via intravenosa==; contraindicada na ==deficiência de G6PD== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Síndrome de lise tumoral\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Síndrome de lise tumoral\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#prevenir-e-o-tratamento"
+  },
+  {
+   "id": "onco-19",
+   "frente": "Deve-se alcalinizar a urina de rotina na lise tumoral?",
+   "verso": "==Não==: não há benefício demonstrado, e a urina muito alcalina precipita xantina e fosfato de cálcio [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Síndrome de lise tumoral\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Síndrome de lise tumoral\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#o-que-mudou-e-o-que-os-textos-antigos-ainda-dizem"
+  },
+  {
+   "id": "onco-20",
+   "frente": "Na hiperleucocitose com paciente estável, o que fazer com plaquetas e com concentrado de hemácias?",
+   "verso": "Dar ==plaquetas profiláticas abaixo de 20.000== e ==evitar concentrado de hemácias==, que aumenta a viscosidade [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Hiperleucocitose\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Hiperleucocitose\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#hiperleucocitose-sangue-espesso"
+  },
+  {
+   "id": "onco-21",
+   "frente": "Criança com massa de mediastino anterior, ortopneia e edema de face. O que não fazer?",
+   "verso": "==Não sedar e não dar anestesia geral==: a respiração espontânea pode não voltar. Ela ==escolhe a posição==, em geral sentada [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Diagnóstico e Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Diagnóstico e Tratamento\""
+   },
+   "questoes": [
+    "tep-2017-12"
+   ],
+   "resumo": "neoplasias-pediatricas#o-que-fazer-e-principalmente-o-que-nao-fazer"
+  },
+  {
+   "id": "onco-22",
+   "frente": "Na síndrome da veia cava superior por massa, como obter tecido para o diagnóstico?",
+   "verso": "Pelo caminho mais simples: ==linfonodo periférico ou punção por agulha, com anestesia local==, em mãos experientes [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Diagnóstico e Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Diagnóstico e Tratamento\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#o-que-fazer-e-principalmente-o-que-nao-fazer"
+  },
+  {
+   "id": "onco-23",
+   "frente": "Síndrome da veia cava superior grave, sem histologia ainda. Qual é a primeira opção de tratamento e que risco ela traz?",
+   "verso": "==Corticoide==, antes mesmo da histologia; pode ==desencadear lise tumoral== e, no linfoma não HODGKIN, acabar com o tecido para classificar [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Diagnóstico e Tratamento\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Diagnóstico e Tratamento\""
+   },
+   "questoes": [
+    "tep-2018-46"
+   ],
+   "resumo": "neoplasias-pediatricas#o-que-fazer-e-principalmente-o-que-nao-fazer"
+  },
+  {
+   "id": "onco-24",
+   "frente": "Criança com câncer, dor nas costas e recusa em andar. Qual é a conduta na suspeita de compressão medular?",
+   "verso": "==Corticoide imediato== (dexametasona intravenosa, ataque de 1 a 2 mg/kg) e imagem rápida, de preferência ressonância; cuidado com lise se for leucemia ou linfoma [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Compressão medular\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Compressão medular\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#compressao-medular-e-neutropenia-febril-ainda-nao-cairam-neste-subtema"
+  },
+  {
+   "id": "onco-25",
+   "frente": "Febre após quimioterapia: a partir de que contagem de neutrófilos agir como neutropenia febril, e como?",
+   "verso": "==Abaixo de 500/mm³==, ou abaixo de 1.000 com queda prevista em 48 horas: colher hemocultura e iniciar ==antibiótico empírico imediato== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, parte \"Neutropenia febril\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "parte \"Neutropenia febril\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#compressao-medular-e-neutropenia-febril-ainda-nao-cairam-neste-subtema"
+  },
+  {
+   "id": "onco-26",
+   "frente": "Pré-escolar em bom estado, com massa abdominal lisa achada no banho, que não cruza a linha média, hipertensão e hematúria. Qual tumor?",
+   "verso": "==Tumor de WILMS== (nefroblastoma) [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, parte \"Tumor de Wilms, Diagnóstico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 6 (Tumores sólidos)",
+    "pagina": "parte \"Tumor de Wilms, Diagnóstico\""
+   },
+   "questoes": [
+    "tep-2018-1"
+   ],
+   "resumo": "neoplasias-pediatricas#o-retrato-crianca-bem-massa-grande"
+  },
+  {
+   "id": "onco-27",
+   "frente": "Qual é o primeiro exame de imagem na suspeita de tumor de WILMS, segundo o Nelson?",
+   "verso": "==Ultrassonografia==, com Doppler das veias renais e da cava [[Nelson, 22ª ed., cap. 548, p. 3133]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 548",
+    "pagina": 3133
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#imagem-e-tratamento-em-poucas-linhas"
+  },
+  {
+   "id": "onco-28",
+   "frente": "Que achados do exame físico, fora do abdome, falam a favor do tumor de WILMS?",
+   "verso": "==Hemi-hipertrofia, aniridia, hipospádia e criptorquidia== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, parte \"Tumor de Wilms, Epidemiologia\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 6 (Tumores sólidos)",
+    "pagina": "parte \"Tumor de Wilms, Epidemiologia\""
+   },
+   "questoes": [
+    "tep-2021-6"
+   ],
+   "resumo": "neoplasias-pediatricas#as-associacoes-olhe-a-genitalia-a-iris-e-a-simetria-do-corpo"
+  },
+  {
+   "id": "onco-29",
+   "frente": "Como rastrear tumores na síndrome de BECKWITH-WIEDEMANN, segundo o Nelson?",
+   "verso": "A cada ==3 meses==: ultrassonografia abdominal completa e alfafetoproteína ==até o 4º aniversário==; ultrassonografia renal ==até o 7º== [[Nelson, 22ª ed., cap. 598, p. 3382]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 598",
+    "pagina": 3382
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#rastrear-quem-tem-a-sindrome"
+  },
+  {
+   "id": "onco-30",
+   "frente": "Qual é o sinal mais frequente do retinoblastoma, e qual é o segundo?",
+   "verso": "==Leucocoria==, em 60 a 80% dos casos, vista em foto com flash; o segundo é o ==estrabismo== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 8, parte \"Retinoblastoma\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 8 (Neoplasias no lactente)",
+    "pagina": "parte \"Retinoblastoma\""
+   },
+   "questoes": [
+    "tep-2019-36"
+   ],
+   "resumo": "neoplasias-pediatricas#como-aparece"
+  },
+  {
+   "id": "onco-31",
+   "frente": "Deve-se biopsiar o tumor na suspeita de retinoblastoma?",
+   "verso": "==Não: a biópsia é contraindicada==, pelo risco de espalhar o tumor para fora do olho; o diagnóstico é clínico [[Nelson, 22ª ed., cap. 551, p. 3149]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 551",
+    "pagina": 3149
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#como-aparece"
+  },
+  {
+   "id": "onco-32",
+   "frente": "Leucocoria em criança nascida com 35 semanas e 2.730 g. Por que a retinopatia da prematuridade é improvável?",
+   "verso": "Porque ela ocorre em nascidos com ==menos de 32 semanas ou menos de 1.500 g==, e a leucocoria só aparece em estágio avançado [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 6, parte \"Leucocorias\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 32 (Oftalmologia), cap. 6",
+    "pagina": "parte \"Leucocorias\""
+   },
+   "questoes": [
+    "tep-2007-1"
+   ],
+   "resumo": "neoplasias-pediatricas#leucocoria-nao-e-so-retinoblastoma-mas-e-sempre-urgencia"
+  },
+  {
+   "id": "onco-33",
+   "frente": "Qual é o tumor sólido mais frequente da criança?",
+   "verso": "O ==tumor do sistema nervoso central==; entre todos os cânceres, fica atrás das leucemias [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 4, parte \"Epidemiologia\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 4 (Tumores do sistema nervoso central)",
+    "pagina": "parte \"Epidemiologia\""
+   },
+   "questoes": [
+    "tep-2014-34"
+   ],
+   "resumo": "neoplasias-pediatricas#tumores-do-sistema-nervoso-central-cefaleia-que-acorda-vomito-que-nao-tem-nausea"
+  },
+  {
+   "id": "onco-34",
+   "frente": "Criança com cefaleia e vômitos, bradicardia, hipertensão arterial e respiração alterada. O que isso indica?",
+   "verso": "==Tríade de CUSHING==: hipertensão intracraniana com risco de vida [[Nelson, 22ª ed., cap. 78, p. 548]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 78",
+    "pagina": 548
+   },
+   "questoes": [
+    "tep-2007-19"
+   ],
+   "resumo": "neoplasias-pediatricas#o-quadro-e-de-hipertensao-intracraniana"
+  },
+  {
+   "id": "onco-35",
+   "frente": "Escolar com cefaleia há dois meses, estrabismo recente e cabeça inclinada. Qual é a explicação?",
+   "verso": "==Paralisia do VI par por hipertensão intracraniana==: ele inclina a cabeça para compensar a visão dupla; pense em tumor de fossa posterior [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 4, parte \"Quadro clínico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 4 (Tumores do sistema nervoso central)",
+    "pagina": "parte \"Quadro clínico\""
+   },
+   "questoes": [
+    "tep-2019-16"
+   ],
+   "resumo": "neoplasias-pediatricas#o-quadro-e-de-hipertensao-intracraniana"
+  },
+  {
+   "id": "onco-36",
+   "frente": "Na suspeita de tumor do sistema nervoso central, o que afastar antes da punção lombar?",
+   "verso": "==Hipertensão intracraniana==, pelo risco de herniação [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 4, parte \"Diagnóstico\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 4 (Tumores do sistema nervoso central)",
+    "pagina": "parte \"Diagnóstico\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#investigar-sem-piorar"
+  },
+  {
+   "id": "onco-37",
+   "frente": "Que características do linfonodo sugerem neoplasia, e que localização é sempre anormal?",
+   "verso": "==Duro, pouco doloroso, aderido e coalescente==; o linfonodo ==supraclavicular== é sempre anormal [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 5, parte \"Linfonodomegalias\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 5",
+    "pagina": "parte \"Linfonodomegalias\""
+   },
+   "questoes": [
+    "tep-2015-18"
+   ],
+   "resumo": "neoplasias-pediatricas#quando-o-linfonodo-preocupa"
+  },
+  {
+   "id": "onco-38",
+   "frente": "Quanto tempo de história distingue o linfoma de HODGKIN do não HODGKIN?",
+   "verso": "HODGKIN: ==semanas a meses==. Não HODGKIN: ==dias a poucas semanas==, já generalizado [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 3, parte \"Linfomas\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 3 (Linfomas)",
+    "pagina": "parte \"Linfomas\""
+   },
+   "questoes": [
+    "tep-2023-12"
+   ],
+   "resumo": "neoplasias-pediatricas#linfomas-nao-hodgkin"
+  },
+  {
+   "id": "onco-39",
+   "frente": "Que alterações do sangue somam pontos para linfo-histiocitose hemofagocítica na criança com febre e baço grande?",
+   "verso": "==Citopenias em 2 ou mais linhagens==, triglicérides acima de 265 mg/dL em jejum, fibrinogênio abaixo de 150 mg/dL e ==ferritina acima de 500 ng/mL== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 13, parte \"Linfo-histiocitose hemofagocítica\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 13",
+    "pagina": "parte \"Linfo-histiocitose hemofagocítica\""
+   },
+   "questoes": [
+    "tep-2015-26"
+   ],
+   "resumo": "neoplasias-pediatricas#linfo-histiocitose-hemofagocitica-febre-que-nao-cede-baco-grande-e-ferritina-nas-alturas"
+  },
+  {
+   "id": "onco-40",
+   "frente": "Como a radiografia separa o osteossarcoma do sarcoma de EWING?",
+   "verso": "Osteossarcoma: ==raios de sol e triângulo de CODMAN==. EWING: destruição óssea mal definida e periósteo em ==casca de cebola== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 5, parte \"Tumores ósseos\"]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 5",
+    "pagina": "parte \"Tumores ósseos\""
+   },
+   "questoes": [],
+   "resumo": "neoplasias-pediatricas#tumores-osseos"
+  }
+ ]
+}
