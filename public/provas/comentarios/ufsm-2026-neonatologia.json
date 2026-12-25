@@ -1,0 +1,537 @@
+{
+ "1": {
+  "conceito": "Prematuro de 32 semanas com desconforto desde o nascimento e piora progressiva até a intubação. A idade gestacional e a curva da doença respondem quase tudo, antes mesmo da radiografia.\n\n### O diagnóstico principal\n\nCom 32 semanas, o pulmão ainda produz pouco surfactante. A síntese cresce ao longo da gestação e atinge o pico ==por volta da 35ª semana== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 903]]. Sem ele, o alvéolo colaba a cada expiração, a complacência cai e surge o shunt dentro do pulmão.\n\nA clínica típica começa ao nascer ou logo depois, com gemência, retrações e necessidade crescente de oxigênio [[cap. 9, p. 903]]. Essa é a síndrome do desconforto respiratório, também chamada de doença da membrana hialina. A asfixia e o frio pioram o quadro, porque reduzem a síntese do surfactante [[Nelson, 22ª ed., cap. 126, p. 1077]].\n\n### Compare as hipóteses\n\n| Doença | Bebê típico | Evolução |\n|---|---|---|\n| Membrana hialina | Prematuro | Piora progressiva sem tratamento |\n| Taquipneia transitória | Termo precoce ou prematuro tardio, cesárea sem trabalho de parto | Melhora em poucos dias |\n| Aspiração de mecônio | Termo ou pós-termo, impregnado de mecônio | Grave desde o início |\n\nOs perfis estão no capítulo de distúrbios respiratórios [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 903, 905, 906]]. Na taquipneia transitória, ==precisar de ventilação mecânica é raro== e obriga a procurar outra causa [[cap. 9, p. 907]].\n\n### O pneumotórax como intercorrência\n\nO pulmão doente tem áreas fechadas ao lado de áreas distendidas demais [[Nelson, 22ª ed., cap. 126, p. 1077]]. Some a isso a pressão positiva, e o ar pode escapar. O escape de ar está entre as ==complicações da membrana hialina== [[cap. 126, p. 1077]]. Piora súbita em bebê ventilado pede que se pense nele.\n\nO enunciado pergunta se ele \"poderia\" justificar o quadro. Poderia, tanto depois da reanimação quanto somado à doença de base.\n\n> **Na prova:** prematuro que só piora tem membrana hialina até prova em contrário; taquipneia transitória melhora.",
+  "correta": "**A: F - V - F - V.** Mecônio falso, membrana hialina verdadeira, taquipneia transitória falsa e pneumotórax verdadeiro. A idade gestacional e a piora até a ventilação mecânica sustentam a membrana hialina [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 903]].\n\nO pneumotórax entra como intercorrência possível num pulmão pouco complacente submetido a pressão positiva.",
+  "incorretas": {
+   "B": "**F - F - V - F.** Troca a doença grave pela benigna. A taquipneia transitória até ocorre nessa idade, e por isso confunde no começo. Mas ela costuma se resolver em 48 a 72 horas, com bom prognóstico [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 907]].\n\nO bebê do caso fez o caminho oposto e terminou intubado.",
+   "C": "**V - F - V - F.** Erra as quatro. Não há relato de líquido meconial nem de impregnação do cordão, da pele ou das unhas, que são as pistas da síndrome [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 905]].\n\nA passagem de mecônio é mais frequente depois do termo, e este bebê tem 32 semanas.",
+   "D": "**V - V - F - V.** Só o primeiro item está errado. Quem marcou aqui reconheceu a doença e a complicação, mas aceitou a aspiração de mecônio porque o bebê nasceu deprimido.\n\nNascer sem chorar não basta. A síndrome exige ==mecônio no líquido== e aspiração, dado que o enunciado não fornece.",
+   "E": "**F - V - F - F.** Acerta o diagnóstico e nega a intercorrência. O escape de ar é uma complicação reconhecida da doença [[Nelson, 22ª ed., cap. 126, p. 1077]].\n\nO item não afirma que o pneumotórax ocorreu, só que poderia explicar o quadro. Diante de piora respiratória em prematuro que recebeu ventilação com pressão, a hipótese tem de ser lembrada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 9 (Distúrbios respiratórios do recém-nascido)",
+    "pagina": "903, 905, 906 e 907 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 126 (Respiratory Distress Syndrome)",
+    "pagina": "1077"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "2": {
+  "alerta": "O enunciado fala \"deste recém-nascido\" porque a questão continua a anterior. O caso é: prematuro de 32 semanas e 1,8 kg, com frequência de 80 bpm ao nascer, que respondeu a 30 segundos de ventilação com pressão positiva, ficou com desconforto respiratório, recebeu oxigênio inalatório e acabou intubado na UTI.",
+  "conceito": "O bebê saiu da bradicardia, respira e está com desconforto. Nesse momento, o problema deixou de ser a falta de respiração e passou a ser um ==alvéolo que não fica aberto==. Oxigênio solto perto do nariz não corrige isso.\n\n### O que falta ao pulmão de 32 semanas\n\nCom pouco surfactante, o alvéolo fecha no fim de cada expiração. O bebê gasta força para reabri-lo e cansa. É assim que um desconforto leve na sala de parto vira intubação horas depois. O CPAP mantém uma pressão contínua que:\n\n- aumenta a capacidade residual funcional;\n- evita o colapso do alvéolo;\n- preserva o surfactante que existe;\n- estabiliza a caixa torácica, muito maleável no prematuro.\n\nEsses efeitos estão descritos no capítulo de suporte respiratório [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 914]].\n\n### Quando indicar na sala de parto\n\nSão ==três condições juntas== [[cap. 3, p. 831]]:\n\n1. Idade gestacional de até 34 semanas, já feitos os passos iniciais.\n2. Respiração espontânea e frequência acima de 100 bpm.\n3. Desconforto respiratório ou saturação abaixo da esperada.\n\nO bebê do caso preenche todas depois dos 30 segundos de VPP. Se ainda estivesse em apneia ou abaixo de 100 bpm, o CPAP não serviria: ele mantém pressão, mas não respira pelo bebê.\n\n### Como aplicar\n\n| Item | Valor |\n|---|---|\n| Interface | Máscara bem ajustada, ligada ao ventilador em T |\n| Pressão | 4 a 6 cmH2O |\n| Fluxo | 5 a 15 L/min |\n| Oxigênio | O menor que mantenha a saturação do minuto |\n\nOs números são do mesmo capítulo, que faz um aviso útil: ==com o balão autoinflável não se consegue CPAP== [[cap. 3, p. 831]].\n\n### O que muda no desfecho\n\nIniciado cedo, já na sala de parto, em bebês que respiram, o CPAP reduz a necessidade de ventilação mecânica e de surfactante [[Cloherty, 9ª ed., cap. 29, p. 444]]. Não garante sucesso, e por isso o bebê segue monitorizado, com radiografia e gasometria, para definir se vai precisar de surfactante [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 914]].\n\n> **Na prova:** prematuro que respira, tem mais de 100 bpm e faz força recebe CPAP.",
+  "correta": "**B: aplicar pressão positiva contínua nas vias aéreas (CPAP).** Era a peça que faltou entre a VPP bem-sucedida e o transporte. A indicação é respiração espontânea, frequência acima de 100 bpm e desconforto em prematuro de até 34 semanas [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 831]].\n\nO Cloherty registra que o uso precoce previne o colapso dos alvéolos e reduz a necessidade de ventilação mecânica [[Cloherty, 9ª ed., cap. 29, p. 444]], justamente o desfecho ruim deste caso.",
+  "incorretas": {
+   "A": "**Continuar com balão e máscara.** A VPP cumpriu seu papel. Quando a frequência passa de 100 bpm e a respiração fica espontânea e regular, ela é suspensa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 829]].\n\nMantê-la em quem já respira expõe o pulmão imaturo a pressão desnecessária. Seria correta se, após os 30 segundos, ele seguisse em apneia ou abaixo de 100 bpm.",
+   "C": "**Entubar.** O tubo é para máscara ineficaz mesmo com a técnica corrigida, ventilação prolongada ou massagem cardíaca [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 830]]. Nada disso aconteceu, já que a frequência respondeu em 30 segundos.\n\nEvitar a intubação sempre que possível faz parte da proteção do pulmão do prematuro [[cap. 9, p. 904]].",
+   "D": "**Só oxigênio inalatório.** Foi o que se fez, e o bebê piorou. O oxigênio melhora a saturação por um tempo, mas não abre alvéolo colabado nem reduz o esforço.\n\nEle poderia bastar a um bebê maior, sem desconforto e com saturação pouco abaixo da esperada para o minuto de vida. Em prematuro com esforço respiratório, atrasa a medida que trata a causa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto), cap. 9 (Distúrbios respiratórios) e cap. 10 (Suporte respiratório e hemodinâmico)",
+    "pagina": "829 a 831, 904 e 914 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 29 (Mechanical Ventilation)",
+    "pagina": "444"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Durante a reanimação, só há tempo para olhar uma coisa de cada vez. Entre todos os sinais, um responde primeiro quando o ar chega ao pulmão: ==a frequência cardíaca==.\n\n### Por que o coração avisa antes\n\nA bradicardia do recém-nascido costuma ser consequência de pulmão mal insuflado ou de hipoxemia profunda [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 831]]. Quando o pulmão se abre, o oxigênio volta às coronárias, e o coração acelera. O choro, o tônus e a cor vêm depois. Por isso, a ventilação é tratada como o procedimento mais importante da sala de parto [[cap. 3, p. 828]].\n\nO Tratado descreve essa sequência: a ventilação efetiva eleva a frequência e, ==em seguida==, aparece a respiração espontânea [[cap. 3, p. 829]].\n\n### O número que decide cada passo\n\n| Frequência | O que fazer |\n|---|---|\n| Abaixo de 100 bpm após os passos iniciais | Iniciar VPP |\n| Ainda abaixo de 100 bpm após 30 segundos de VPP | Corrigir a técnica |\n| Abaixo de 60 bpm após 30 segundos de VPP adequada | Massagem cardíaca com VPP |\n| Abaixo de 60 bpm mesmo com massagem e ventilação efetivas | Adrenalina |\n| Acima de 100 bpm e respirando regularmente | Suspender a VPP |\n\nA lista resume o fluxo de sala de parto [[cap. 3, p. 828, 829, 831]].\n\n### Como medir direito\n\nA primeira avaliação é com o estetoscópio no precórdio. Se o bebê precisar de reanimação, passe ao monitor com três eletrodos. Ausculta, palpação do cordão e pulso do oxímetro ==podem subestimar a frequência== [[cap. 3, p. 825]], e uma leitura falsamente baixa leva a manobra desnecessária.\n\n### E o Apgar?\n\nEle não serve para decidir se a reanimação começa nem qual manobra usar. Serve para registrar a resposta ao longo dos minutos [[cap. 3, p. 825]]. Usa os cinco sinais, inclusive a frequência, mas é calculado tarde demais para orientar o primeiro minuto. Quando fica abaixo de 7 no quinto minuto, repete-se a cada 5 minutos, até os 20 [[cap. 3, p. 825]].\n\n> **Na prova:** ventilou bem, a frequência sobe. Não subiu, reveja a ventilação antes de qualquer outra coisa.",
+  "correta": "**B: elevação da frequência cardíaca.** É o principal norteador das manobras no programa brasileiro [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 825]]. O Nelson também a coloca como o sinal mais importante de ventilação eficaz, à frente da expansão do tórax, da saturação e do tônus [[Nelson, 22ª ed., cap. 123, p. 1070]].\n\nAlém de precoce, é um número objetivo, com limites que definem o passo seguinte.",
+  "incorretas": {
+   "A": "**Melhora da coloração.** É a armadilha clássica, por ser o que mais chama a atenção de quem olha. Só que a saturação normal demora cerca de 10 minutos para se completar, e a avaliação visual da cianose é pouco confiável [[Cloherty, 9ª ed., cap. 4, p. 68]].\n\nUm bebê com boa ventilação pode continuar arroxeado por alguns minutos. Quem informa sobre oxigênio é o oxímetro.",
+   "C": "**Recuperação do tônus.** O tônus pesa na avaliação inicial, ao lado da respiração, para definir se o bebê tem boa vitalidade [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 825]].\n\nDepois que a reanimação começa, ele melhora mais tarde e varia com a idade gestacional: o prematuro já é menos tônico. Por isso, não guia o passo seguinte.",
+   "D": "**Início dos movimentos respiratórios.** É a dúvida mais razoável, porque a respiração regular é necessária para parar a VPP [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 829]].\n\nMas ela costuma surgir depois da subida da frequência. Além disso, movimento não garante ventilação eficaz: um bebê pode ter respiração irregular ou gasping e continuar bradicárdico."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "825, 828, 829 e 831 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 123 (Neonatal Resuscitation and Delivery Room Emergencies)",
+    "pagina": "1070"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 4 (Resuscitation in the Delivery Room)",
+    "pagina": "68"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Ao nascer, o bebê troca de órgão de respiração em poucos minutos. Para acertar a questão, siga uma variável por vez: a resistência do pulmão, a resistência do resto do corpo e o destino dos atalhos.\n\n### Antes do parto\n\nO pulmão fetal vive com pouco oxigênio, e isso mantém seus vasos contraídos: ==resistência alta e fluxo baixo==. A placenta é o contrário, um leito enorme de baixa resistência [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 5, p. 842]]. O sangue segue o caminho mais fácil e passa ao largo do pulmão pelo forame oval e pelo canal arterial.\n\n### Três acontecimentos que se somam\n\n1. **O pulmão troca líquido por ar.** A pressão da inspiração empurra o líquido para fora do espaço aéreo e cria a capacidade residual [[Nelson, 22ª ed., cap. 124, p. 1074]].\n2. **O oxigênio sobe.** Ele relaxa o músculo dos vasos pulmonares, junto com a liberação de óxido nítrico [[cap. 124, p. 1074]].\n3. **A placenta sai de cena.** O clampeamento eleva a resistência sistêmica [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 5, p. 844]].\n\n### O resultado\n\n| Variável | No útero | Depois do nascimento |\n|---|---|---|\n| Resistência pulmonar | Alta | Cai |\n| Fluxo pulmonar | Baixo | Aumenta de 8 a 10 vezes |\n| Resistência sistêmica | Baixa | Sobe |\n| Forame oval | Aberto | Fecha funcionalmente |\n| Canal arterial | Aberto | Contrai com o oxigênio |\n\nOs dados de fluxo e de fechamento vêm do Tratado [[cap. 5, p. 844]]. A resistência pulmonar cai pela metade nas primeiras 24 horas e ==continua caindo por semanas== [[Nelson, 22ª ed., cap. 124, p. 1074]].\n\n### Quando a transição falha\n\n- O líquido demora a sair: taquipneia transitória.\n- O pulmão não mantém volume: síndrome do desconforto respiratório.\n- A ==resistência pulmonar não cai==: hipertensão pulmonar persistente [[cap. 124, p. 1074]].\n\nHipóxia e acidose contraem de novo esses vasos, e por isso a ventilação eficaz é a primeira medida de qualquer reanimação.\n\n> **Na prova:** o ar e o oxigênio derrubam a resistência do pulmão; cortar o cordão sobe a do corpo.",
+  "correta": "**D: aumento do conteúdo sanguíneo de oxigênio o que reduz a resistência vascular pulmonar.** O oxigênio é um dos motores da queda da resistência, ao lado da saída do líquido pulmonar e do óxido nítrico [[Nelson, 22ª ed., cap. 124, p. 1074]].\n\nO Tratado descreve o mesmo: à medida que o oxigênio entra no pulmão, o leito vascular se dilata e o fluxo aumenta [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 5, p. 844]].",
+  "incorretas": {
+   "A": "**Expansão com aumento da resistência pulmonar.** A frase se contradiz: não haveria mais fluxo com resistência maior. A expansão ==reduz a resistência== e é isso que deixa o fluxo subir [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 5, p. 844]].\n\nTrocar \"aumento\" por \"redução\" tornaria a opção correta. É o tipo de erro que passa em leitura rápida.",
+   "B": "**Perda da placenta com redução da resistência.** A placenta é a região de menor resistência da circulação fetal. Quando ela sai, a resistência sistêmica aumenta e a pressão arterial sobe [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 5, p. 844]].\n\nA opção nem diz de qual resistência fala. A que cai é a pulmonar, e por outros motivos.",
+   "C": "**Abertura do forame oval e do canal arterial.** Eles já estavam abertos no útero e começam a se fechar. O forame se fecha quando a pressão do átrio esquerdo supera a do direito; o canal contrai com o aumento do oxigênio [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 5, p. 844]].\n\nContinuar abertos, com sangue indo da direita para a esquerda, é sinal de transição que falhou.",
+   "E": "**Nenhuma das alternativas.** Cai porque há uma afirmação correta, a do oxigênio. Essa opção costuma atrair quem estranha a redação do enunciado, que está mesmo truncada.\n\nDiante de um texto confuso, julgue cada frase isoladamente pela fisiologia. Aqui, três invertem o sentido do fenômeno e uma o descreve bem."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 124 (Transition to Newborn Pulmonary Respiration)",
+    "pagina": "1074"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 5 (Interação cardiorrespiratória)",
+    "pagina": "842 e 844 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "5": {
+  "alerta": "Os livros usados aqui sustentam bem o gabarito: a insulina atrapalha a maturação do pulmão fetal. Também confirmam o efeito favorável dos glicocorticoides. Já o papel positivo do estrogênio, da prolactina e dos hormônios da tireoide não foi confirmado neles, e por isso aparece aqui apenas como o que a questão afirma. O caminho seguro é reconhecer a insulina como inibidora.",
+  "conceito": "O filho de mãe com diabetes mal controlado pode nascer grande e ter um pulmão atrasado. Essa contradição aparente guarda a resposta.\n\n### O que é um pulmão maduro\n\nMaduro é o pulmão que tem pneumócitos tipo II em número suficiente e ==surfactante bastante para reduzir a tensão superficial==. Com 24 semanas já existe área para troca de gases, mas poucas dessas células; por volta de 36 semanas, a reserva costuma bastar [[Cloherty, 9ª ed., cap. 33, p. 484]].\n\n### O caminho da insulina\n\n1. A glicose da mãe atravessa a placenta; a insulina dela, não [[Nelson, 22ª ed., cap. 147, p. 1140]].\n2. O pâncreas do feto responde com ==hiperinsulinismo== próprio [[cap. 147, p. 1140]].\n3. A insulina inibe a produção de proteínas importantes para o surfactante [[Cloherty, 9ª ed., cap. 33, p. 484]].\n4. Ela também atrapalha a indução do surfactante pelo glicocorticoide [[cap. 62, p. 981]].\n\nO resultado é mais síndrome do desconforto respiratório do que em bebês da mesma idade gestacional sem esse problema [[Nelson, 22ª ed., cap. 147, p. 1141]].\n\n### Quem acelera e quem atrasa\n\n| Fator | Efeito no surfactante ou no pulmão |\n|---|---|\n| Glicocorticoide materno ou dado à gestante | Acelera |\n| Estresse do trabalho de parto, via glicocorticoide | Pode acelerar |\n| Insulina fetal em excesso | Atrasa |\n| Andrógenos do feto masculino | Atrasam |\n| Inflamação ligada ao parto prematuro | Reduz a produção |\n\nA tabela reúne os fatores descritos no Cloherty [[Cloherty, 9ª ed., cap. 33, p. 484]]. O sexo masculino, portanto, também é fator de risco para a doença respiratória do prematuro.\n\n### A aplicação prática\n\nO corticoide antenatal aumenta o surfactante, afina a parede do alvéolo e ajuda a ==reabsorver o líquido pulmonar== [[cap. 33, p. 487]]. No Brasil, o Tratado o recomenda entre 24 e 34 semanas, quando há risco de parto prematuro, de preferência pelo menos 24 horas antes do nascimento [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 904]].\n\n> **Na prova:** corticoide amadurece o pulmão; insulina e andrógeno atrasam.",
+  "correta": "**A: Insulina.** O enunciado pede o hormônio a excluir da lista dos que ajudam. A insulina fetal inibe proteínas essenciais ao funcionamento do surfactante [[Cloherty, 9ª ed., cap. 33, p. 484]].\n\nO Nelson dá a mesma explicação para a maior frequência de desconforto respiratório nos filhos de mães diabéticas [[Nelson, 22ª ed., cap. 147, p. 1141]].",
+  "incorretas": {
+   "B": "**Estrogênio.** A questão o coloca entre os favoráveis. Os livros usados não detalham esse efeito, mas trazem o contraponto: são os ==andrógenos== que inibem os fosfolipídios do surfactante, o que ajuda a explicar o maior risco nos meninos [[Cloherty, 9ª ed., cap. 33, p. 484]].\n\nSe a opção dissesse \"andrógenos\", ela disputaria com a insulina o lugar de resposta.",
+   "C": "**Hormônios da tireoide.** A questão os considera estimuladores da maturação. Os livros consultados não descrevem esse uso nem o recomendam para prevenir o desconforto respiratório.\n\nNa prática, o hormônio com efeito comprovado e indicação antes do parto é o corticoide [[Cloherty, 9ª ed., cap. 33, p. 487]]. Lembrar disso evita transformar uma associação em tratamento.",
+   "D": "**Prolactina.** É a opção que mais gera dúvida, porque quase não se estuda fora da lactação. Os livros usados não confirmam nem negam a ação dela no pulmão fetal.\n\nMesmo sem esse dado, dá para acertar: a insulina tem efeito inibidor bem documentado, e só cabe uma exclusão.",
+   "E": "**Glicocorticoides.** São o melhor exemplo de hormônio que amadurece o pulmão, e excluí-los seria o erro mais grave. O corticoide antenatal reduz a síndrome do desconforto respiratório e aumenta a sobrevida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 904]].\n\nO próprio estresse do parto parece agir por essa via [[Cloherty, 9ª ed., cap. 33, p. 484]]."
+  },
+  "referencias": [
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 33 (Respiratory Distress Syndrome) e cap. 62 (Neonatal Effects of Maternal Diabetes)",
+    "pagina": "484, 487 e 981"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 147 (Infants of Diabetic Mothers)",
+    "pagina": "1140 e 1141"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 9 (Distúrbios respiratórios do recém-nascido)",
+    "pagina": "904 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "7": {
+  "alerta": "O Tratado indica corticoide na toxoplasmose congênita só quando há retinocoroidite ativa ou proteína muito alta no líquor. O \"muitas vezes\" do enunciado é mais amplo que isso, mas a toxoplasmose é a única da lista a que a frase se aplica.",
+  "conceito": "Em infecção congênita, metade dos achados é comum a todas: baixo peso, fígado e baço grandes, icterícia, plaquetas baixas. O que separa uma da outra são ==poucos sinais de assinatura==, e é deles que a questão trata.\n\n### A assinatura de cada uma\n\n| Infecção | O que marca |\n|---|---|\n| Parvovirose B19 | Anemia grave e hidropisia fetal |\n| Citomegalovírus | Microcefalia e calcificação em volta dos ventrículos |\n| Toxoplasmose | Hidrocefalia, calcificação cerebral e retinocoroidite |\n| Sífilis | Pênfigo palmoplantar, rinite com sangue, lesão óssea |\n| Rubéola | Catarata, surdez e microftalmia |\n\nOs sinais de parvovírus, citomegalovírus, sífilis e rubéola estão no quadro do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 950]], e a tríade da toxoplasmose, no texto [[cap. 12, p. 952]].\n\n### Por que o parvovírus causa hidropisia\n\nO vírus infecta as células que formam as hemácias e também o coração. O feto fica gravemente anêmico, o coração inflamado não dá conta, e o líquido se acumula [[cap. 12, p. 958]]. Não há antiviral nem vacina. O que se pode oferecer ao feto anêmico é ==transfusão dentro do útero== [[cap. 12, p. 949]].\n\n### Onde ficam as calcificações\n\nNo citomegalovírus, elas podem aparecer em qualquer parte do cérebro, mas o lugar clássico é ==ao redor dos ventrículos== [[Cloherty, 9ª ed., cap. 48, p. 689]]. A dica para lembrar está no próprio prefixo: citomegalovírus **circunda** o ventrículo.\n\n### Pseudoparalisia de PARROT\n\nA sífilis inflama o osso e a cartilagem de crescimento. Dói, e o bebê para de mexer o membro. Parece paralisia, mas ==o nervo está íntegro== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 953]].\n\n### O que dá para prevenir com vacina\n\nDas cinco, só a rubéola. A vacina deve ser aplicada antes da concepção, com intervalo [[cap. 12, p. 949]]. Desde 2015, o Brasil é considerado sem circulação do vírus [[cap. 12, p. 957]].\n\n> **Na prova:** hidropisia lembra parvovírus; calcificação periventricular, citomegalovírus; criança que não mexe o braço por dor, sífilis.",
+  "correta": "**A: E-A--B-C-D.** Lendo de cima para baixo: parvovirose na anemia com hidropisia, citomegalovírus nas calcificações periventriculares, toxoplasmose no corticoide, sífilis na pseudoparalisia de PARROT e rubéola na vacina.\n\nO item do corticoide é o menos óbvio. Na toxoplasmose, prednisona ou prednisolona entra quando há retinocoroidite ou proteína do líquor muito elevada [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 952]].",
+  "incorretas": {
+   "B": "**C-B-D-E-A.** Começa com sífilis na anemia com hidropisia. Ela pode mesmo causar hidropisia, mas a doença definida por anemia intensa é a parvovirose.\n\nO fim derruba a sequência: coloca citomegalovírus como prevenível por vacina. Contra ele, o que se orienta à gestante é higiene, como lavar as mãos após trocar fraldas e não dividir talheres [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 955]].",
+   "C": "**D-E-C-A-E.** Repete a letra E e deixa a toxoplasmose de fora. Numa relação de um para um, isso já basta para eliminar.\n\nNo conteúdo, a rubéola aparece como causa de hidropisia, e o citomegalovírus, da pseudoparalisia. O tratamento da sífilis é penicilina [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 954]], e não corticoide.",
+   "D": "**B-C-E-D-C.** A sífilis aparece duas vezes e o citomegalovírus não aparece nenhuma. Também coloca a sífilis como doença evitável por vacina, que não existe.\n\nA letra C no corticoide também não serve. A sífilis congênita se previne com teste no pré-natal e penicilina para a gestante, que pode tratar também o feto [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 953]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 12 (Infecções congênitas perinatais)",
+    "pagina": "949, 950, 952 a 955, 957 e 958 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 48 (Viral Infections)",
+    "pagina": "689"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Nas primeiras duas horas de vida, a glicose cai em todo recém-nascido. A dúvida é quem não consegue subir de novo, e a resposta depende de saber ==por que cada grupo de risco falha==.\n\n### Três caminhos para a glicose baixa\n\n| Mecanismo | Quem |\n|---|---|\n| Insulina demais | Filho de mãe diabética e grande para a idade gestacional |\n| Reserva de menos | Prematuro e pequeno para a idade gestacional |\n| Consumo aumentado | Sepse, asfixia, frio, desconforto respiratório, policitemia |\n\nOs três grupos são descritos no Cloherty [[Cloherty, 9ª ed., cap. 24, p. 345, 346]].\n\nO filho de mãe diabética recebeu glicose em excesso durante a gestação e fabricou muita insulina. O cordão é cortado, a oferta cessa e a insulina continua alta. O prematuro e o pequeno têm outro problema: nasceram antes de guardar glicogênio, ou não tiveram com que guardar.\n\nO bebê grande merece cuidado mesmo sem diabetes conhecido na mãe. Algumas gestantes têm intolerância leve à glicose, abaixo do corte do exame, ou que surge depois dele [[cap. 24, p. 345]].\n\n### Como aparece\n\nMuitas vezes, não aparece: ==muitos bebês não têm sintoma algum== [[cap. 24, p. 347]]. Quando há sinais, são inespecíficos:\n\n- tremores, irritabilidade e choro agudo;\n- letargia, hipotonia e dificuldade para mamar;\n- cianose, apneia e convulsão.\n\nOs mesmos sinais servem para sepse e para hipocalcemia, por exemplo. Todo recém-nascido que não vai bem precisa de uma glicemia.\n\n### Quando medir\n\nO horário acompanha o mecanismo [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]]:\n\n1. **Insulina demais:** 1, 2, 4, 8 e 12 horas, porque a queda é precoce.\n2. **Reserva de menos:** 3, 6, 12, 24 e 48 horas, porque o estoque se esgota aos poucos.\n\nO alvo é manter ==acima de 45 mg/dL== no glicosímetro [[cap. 2, p. 817]]. O valor baixo na fita pede confirmação no laboratório, mas o tratamento não espera o resultado [[Cloherty, 9ª ed., cap. 24, p. 347]].\n\n> **Na prova:** grande, pequeno, prematuro e filho de diabética entram na triagem sem sintoma. Bebê sintomático mede na hora.",
+  "correta": "**C: manifestação como desconforto respiratório e prostração pode ser manifestação de hipoglicemia.** Cianose, apneia, letargia e hipotonia estão entre os sinais descritos [[Cloherty, 9ª ed., cap. 24, p. 347]].\n\nA relação corre nos dois sentidos. O desconforto respiratório também gasta glicose e pode provocar a queda [[cap. 24, p. 346]]. Seja causa ou consequência, a glicemia faz parte da avaliação desse bebê.",
+  "incorretas": {
+   "A": "**Grandes sem mãe diabética não precisam de controle.** Precisam, e já na primeira hora. O Tratado inclui o grande para a idade gestacional entre os grupos a monitorar desde o nascimento [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]].\n\nQuem se encaixa na dispensa é o bebê de termo, com peso adequado, bem e mamando cedo.",
+   "B": "**Pequenos e prematuros só com sintomas.** Esperar o sintoma é perder o melhor momento. Num estudo com bebês de risco, cerca de metade dos pequenos e dos prematuros tardios teve glicose baixa [[Cloherty, 9ª ed., cap. 24, p. 346]].\n\nComo muitos não mostram nada, a triagem tem hora marcada. A forma sintomática e prolongada é a que mais ameaça o desenvolvimento neurológico.",
+   "D": "**Policitemia não é fator de risco.** É. A massa maior de glóbulos vermelhos consome mais glicose [[Cloherty, 9ª ed., cap. 24, p. 346]].\n\nExiste ainda um efeito de medida. Com menos soro em cada gota, o sangue total pode marcar valor baixo e o soro vir normal no laboratório. Por isso, nesse bebê, a confirmação é ainda mais útil.",
+   "E": "**Todas estão erradas.** A frase sobre desconforto respiratório e prostração está certa, então esta cai.\n\nO engano pode vir de associar hipoglicemia só a tremor e convulsão. No recém-nascido, o quadro costuma ser mais apagado: ele dorme demais, mama mal, fica mole ou para de respirar."
+  },
+  "referencias": [
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 24 (Hypoglycemia and Hyperglycemia)",
+    "pagina": "345 a 347"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal)",
+    "pagina": "817 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "A mãe Rh negativa com Coombs indireto positivo já fabricou anticorpos contra a hemácia do filho. Quando o bebê nasce Rh positivo, os exames precisam responder a três perguntas: ==há anticorpo na hemácia? há anemia? a bilirrubina está subindo?==\n\n### Do anticorpo ao exame\n\nO anti-D da mãe atravessa a placenta e destrói as hemácias do feto. A medula responde aumentando os reticulócitos, e o feto pode chegar à hidropsia nos casos mais graves [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 962]].\n\nDentro do útero, a placenta retira a bilirrubina. Depois do clampe, o fígado imaturo assume a tarefa [[cap. 13, p. 961]]. Por isso ==o bebê pode nascer sem icterícia== e ficar ictérico em poucas horas, quando a produção supera a capacidade do fígado.\n\n### Cada exame, uma pergunta\n\n| Exame | O que responde |\n|---|---|\n| Coombs direto | A hemácia está coberta por anticorpo materno? |\n| Hemoglobina e hematócrito | Quanto já foi destruído? |\n| Reticulócitos | A medula está compensando? |\n| Bilirrubinas | Qual o risco para o cérebro e qual o tratamento? |\n\nA tipagem ABO e Rh do bebê e o Coombs direto devem ser feitos logo após o nascimento [[cap. 13, p. 963]]. Os demais estão na lista de investigação da hiperbilirrubinemia indireta [[cap. 13, p. 966]].\n\n### Indireto e direto\n\nO **Coombs indireto** procura anticorpos livres no soro da mãe. O **direto** procura anticorpos já presos à hemácia do bebê [[cap. 13, p. 963]]. Na doença Rh, o direto vem positivo e os reticulócitos, elevados [[Nelson, 22ª ed., cap. 140, p. 1123]].\n\n### Depois da coleta\n\n- Repetir a bilirrubina para conhecer a ==velocidade de subida==.\n- Usar limites mais baixos para a fototerapia, porque há hemólise [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 973]].\n- Manter controle após a alta: a anemia tardia pode aparecer depois de 4 a 6 semanas [[Nelson, 22ª ed., cap. 140, p. 1124]].\n\n> **Na prova:** mãe sensibilizada e bebê Rh positivo: Coombs direto, hemoglobina, reticulócitos e bilirrubina ao nascer, sem esperar a icterícia.",
+  "correta": "**A: Bilirrubinas, hematócrito e hemoglobina, reticulócitos, Coombs direto.** O conjunto cobre anticorpo, anemia, resposta da medula e bilirrubina, sem exame supérfluo. Todos constam da tabela de investigação do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 966]].\n\nA tipagem do bebê também faz parte da rotina. Ela não está na opção porque o enunciado já informa que ele é Rh positivo.",
+  "incorretas": {
+   "B": "**Acrescentar TGO, TGP, fosfatase alcalina e gama GT.** Essas dosagens avaliam fígado e vias biliares. O problema aqui é ==produção excessiva de bilirrubina indireta==, por hemólise.\n\nA função hepática entra na investigação da colestase, com fração direta aumentada, icterícia além de 14 dias ou fezes claras [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 962]]. Pedir tudo desde o início só aumenta a perda de sangue do bebê.",
+   "C": "**Só coletar se houver icterícia.** É a opção perigosa. A anemia e a hiperbilirrubinemia surgem já nas primeiras horas nos casos em que a hemólise é intensa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 962]], e esperar a pele amarelar faz perder tempo de tratamento.\n\nA observação sem coleta serviria para o filho de mãe Rh negativa que também é Rh negativo, sem outra causa de hemólise.",
+   "D": "**Apenas bilirrubinas, hematócrito e hemoglobina.** Mostra a consequência e deixa de fora o mecanismo. Sem Coombs direto não se confirma que o anticorpo materno está na hemácia do bebê [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963]].\n\nSem reticulócitos, uma hemoglobina ainda normal pode parecer tranquilizadora, quando na verdade a medula está trabalhando muito para mantê-la."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 13 (Icterícia neonatal)",
+    "pagina": "961 a 963, 966 e 973 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 140 (Hemolytic Disease of the Fetus and Newborn)",
+    "pagina": "1123 e 1124"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "10": {
+  "alerta": "O enunciado pede a recomendação do Ministério da Saúde, e o documento dele sobre suplementação não serviu de base a este comentário. As doses foram conferidas no Tratado da SBP, que coincide com o gabarito: 2 mg/kg/dia de ferro para este peso e 400 UI de vitamina D [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 778]].",
+  "conceito": "O prematuro nasce antes de terminar de receber ferro da mãe e depois cresce depressa. Estoque pequeno com consumo alto esvazia cedo, e por isso a prevenção começa muito antes do que no bebê a termo.\n\n### Ferro: a dose segue o peso de nascimento\n\n| Situação ao nascer | Dose de ferro elementar | Início |\n|---|---|---|\n| Abaixo de 1 kg | 4 mg/kg/dia | 30 dias |\n| De 1 a 1,5 kg | 3 mg/kg/dia | 30 dias |\n| ==Prematuro acima de 1,5 kg==, ou peso abaixo de 2,5 kg | ==2 mg/kg/dia== | 30 dias |\n| A termo, peso adequado, em aleitamento, com fator de risco | 1 mg/kg/dia | 90 dias |\n| A termo, em aleitamento exclusivo, sem fator de risco | 1 mg/kg/dia | 180 dias |\n\nA tabela resume o capítulo de anemias carenciais do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 778]]. Nos prematuros, a dose maior vai até os 12 meses. Depois, todos passam a ==1 mg/kg/dia até os 2 anos==.\n\n### Vitamina D: a dose segue a idade\n\nO leite materno tem pouca vitamina D, e a pele do bebê fica pouco exposta ao sol. A recomendação é de ==400 UI por dia no primeiro ano== e 600 UI por dia de 12 a 24 meses. No prematuro, espera-se o peso passar de 1.500 g para iniciar por via oral [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1.2, p. 125]].\n\n### Aplicando ao bebê da questão\n\n- Nasceu com 34 semanas: prematuro.\n- Pesou 2.200 g: acima de 1,5 kg, portanto 2 mg/kg.\n- Tem 2 meses: já passou dos 30 dias, e o ferro deveria estar em uso.\n- Pesa 4.400 g: a dose atual é de 2 × 4,4, ou ==8,8 mg de ferro elementar por dia==.\n\nA faixa se escolhe pelo peso de nascimento, e a conta se faz com o peso de hoje. Recalcule em cada consulta, porque um bebê que dobra de peso precisa do dobro de miligramas.\n\n### Cuidado com as gotas\n\nA concentração varia entre os produtos. Prescreva em miligramas de ferro elementar e converta pelo rótulo. O sulfato ferroso deve ficar longe das mamadas, detalhe que a família costuma ignorar e que atrapalha o resultado. Se o bebê tiver recebido transfusão na unidade neonatal, o esquema deixa de ser automático e passa a ser individual.\n\n> **Na prova:** prematuro com mais de 1,5 kg ao nascer recebe 2 mg/kg de ferro a partir de 30 dias, junto com 400 UI de vitamina D.",
+  "correta": "**B: 400 Ui de vitamina D e 2 mg/kg de ferro.** Os dois números conferem com o Tratado: ferro de 2 mg/kg/dia para o prematuro com mais de 1,5 kg [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 778]] e vitamina D de 400 UI até os 12 meses [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1.2, p. 125]].\n\nO aleitamento exclusivo não adia o ferro neste caso, pois quem manda é a prematuridade.",
+  "incorretas": {
+   "A": "**200 UI de vitamina D e 4 mg/kg de ferro.** A dose de vitamina D é metade da recomendada para o primeiro ano.\n\nOs 4 mg/kg de ferro existem, mas para quem nasceu com menos de 1 kg [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 778]]. Este bebê nasceu com mais que o dobro disso. A opção estaria certa quanto ao ferro num prematuro extremo de 900 g.",
+   "C": "**600 UI de vitamina D e 2 gotas de sulfato ferroso.** Os 600 UI pertencem ao segundo ano de vida, de 12 a 24 meses [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1.2, p. 125]].\n\nReceitar \"2 gotas\" sem dizer a concentração nem o peso não é dose. O número fixo também não acompanha o crescimento, e o bebê ficaria subtratado em poucas semanas.",
+   "D": "**Somente vitamina D.** Seria a conduta aos 2 meses num bebê a termo, com bom peso, em leite materno e sem fator de risco, porque nele o ferro começa aos 180 dias.\n\nA prematuridade antecipa esse início para 30 dias. Sem ferro, este lactente caminha para a anemia justamente no período de crescimento cerebral mais rápido."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 10 (Anemias carenciais)",
+    "pagina": "778 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 2 (Fundamentos da atenção à saúde), cap. 1.2 (Os primeiros mil dias de vida)",
+    "pagina": "125 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "11": {
+  "alerta": "Gabarito discutível. A anemia reduz o conteúdo de oxigênio do sangue, mas não baixa a saturação: um anêmico com pulmão normal pode marcar 98% no oxímetro. Nesta criança, com pneumonia e 85%, os livros apontam para a troca gasosa prejudicada, com PaO2 baixa e, por isso, saturação baixa [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 93, 94]]. A resposta oficial só se sustenta se a pergunta for lida como \"qual fator mais pesa no conteúdo arterial de oxigênio\", já que a hemoglobina carrega quase todo ele. Estude a diferença entre os três conceitos e trate este item como exceção.",
+  "conceito": "Três medidas parecidas descrevem o oxigênio do sangue, e a questão mistura as três. Vale separá-las.\n\n### O que cada uma mede\n\n| Medida | O que responde | A anemia altera? |\n|---|---|---|\n| PaO2 | Quanto oxigênio está dissolvido no plasma | Não |\n| Saturação | Que porcentagem da hemoglobina está ocupada | ==Não== |\n| Conteúdo arterial | Quanto oxigênio há ao todo | ==Sim== |\n\n### A conta do conteúdo\n\nConteúdo = (hemoglobina × saturação × 1,34) + (0,0031 × PaO2) [[Santa Casa, 2ª ed., parte 14, cap. 3, p. 1128]].\n\nO segundo pedaço é minúsculo. Quase todo o oxigênio viaja preso à hemoglobina. Veja três crianças:\n\n- Hemoglobina 12, saturação 98%: cerca de 16 mL por 100 mL de sangue.\n- Hemoglobina 12, saturação 85%: cerca de 14.\n- Hemoglobina 6, saturação 98%: cerca de 8.\n\nA terceira tem ==oxímetro normal e metade do oxigênio==. É por isso que a anemia pesa tanto no conteúdo e pode passar despercebida no monitor.\n\n### De onde vem uma saturação de 85%\n\nO oxímetro estima a saturação, que depende da PaO2 pela curva de dissociação [[Nelson, 22ª ed., cap. 86, p. 616]]. Na pneumonia, alvéolos cheios de secreção continuam recebendo sangue e não recebem ar. Essa ==desigualdade entre ventilação e perfusão== é o mecanismo mais clássico da falha de oxigenação [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 93]].\n\n### Por que a palavra confunde\n\nUm dos livros define hipoxemia de modo amplo, como queda do conteúdo arterial, causada por PaO2 baixa, hemoglobina baixa ou saturação baixa [[UTI Pediátrica, 1ª ed., cap. 97, p. 1492]]. O mesmo trecho usa como corte PaO2 abaixo de 60 mmHg ou saturação abaixo de 90%.\n\n### Na prática\n\nOfereça oxigênio e trate a pneumonia. Dose também a hemoglobina, porque ==anemia somada à dessaturação== reduz a entrega aos tecidos por dois caminhos. O corpo tenta compensar acelerando o coração, e um lactente já cansado de respirar tolera mal esse esforço extra. Oxímetro normal, portanto, não garante oxigênio suficiente numa criança muito pálida.\n\n> **Na prova:** anemia baixa o conteúdo de oxigênio, sem baixar a PaO2 nem a saturação.",
+  "correta": "**A: Anemia.** O gabarito oficial é esta opção. O argumento a favor é que a hemoglobina transporta quase todo o oxigênio, de modo que sua queda reduz muito o conteúdo arterial [[Pronto-Socorro USP, 4ª ed., cap. 62, p. 1153]].\n\nO argumento contra é forte: o enunciado não informa anemia, e ela não explica uma oximetria de 85%. Pelos livros, a PaO2 baixa por doença pulmonar responderia melhor.",
+  "incorretas": {
+   "B": "**Saturação baixa.** É o achado do caso, medido pelo oxímetro, e entra diretamente na fórmula do conteúdo arterial. Pode ter sido descartada por ser a própria hipoxemia, e não a causa dela.\n\nO raciocínio de quem marcou esta opção é defensável: na conta, a queda de 98% para 85% reduz o conteúdo em cerca de 13%. Se a pergunta fosse \"qual achado confirma a hipoxemia\", ela seria a resposta, pois o corte de um dos livros é justamente saturação abaixo de 90%.",
+   "C": "**Baixa pressão arterial de oxigênio.** É o que a pneumonia de fato provoca, ao deixar alvéolos perfundidos sem ventilação [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 93]]. Fisiologicamente, seria a melhor explicação para os 85%.\n\nA banca pode tê-la afastado porque o oxigênio dissolvido contribui pouco para o conteúdo total. O argumento esquece que a PaO2 é quem determina a saturação.",
+   "D": "**Resistência vascular sistêmica aumentada.** É a única opção claramente fora do assunto. Resistência é uma força contra a ejeção do coração e não aparece na fórmula do conteúdo.\n\nEla pode interferir na oferta aos tecidos, que é o conteúdo multiplicado pelo débito cardíaco. Também atrapalha a leitura do oxímetro quando a extremidade está fria, sem mudar o oxigênio do sangue."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 3 (Insuficiência respiratória aguda) e cap. 62 (Anemia aguda)",
+    "pagina": "93, 94 e 1153"
+   },
+   {
+    "livro": "UTI Pediátrica, Santa Casa de São Paulo",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. 97 (Oxigenoterapia)",
+    "pagina": "1492"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Parte 14, cap. 3 (Fórmulas)",
+    "pagina": "1128"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 86 (Acute Care of Respiratory Distress and Failure)",
+    "pagina": "616"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "A resposta está na palavra \"coma\". Quem está em coma tem pontuação baixa na escala, e só uma das alternativas oferece um valor compatível.\n\n### Como a escala funciona\n\nSomam-se três respostas [[Pronto-Socorro USP, 4ª ed., cap. 37, p. 644, 645]]:\n\n| Resposta | Máximo | Mínimo |\n|---|---|---|\n| Abertura dos olhos | 4 | 1 |\n| Verbal | 5 | 1 |\n| Motora | 6 | 1 |\n\nO total vai de ==3 a 15==. Não existe zero. O livro da Soperj trata como coma a pontuação ==menor ou igual a 8== [[Urgências e emergências pediátricas 2023 Soperj, cap. 52, p. 534]].\n\n### Montando um 6\n\nUm exemplo possível nesta criança: não abre os olhos (1), não emite som (1) e retira o membro ao estímulo doloroso (4). Soma 6. Outras combinações chegam ao mesmo número, e por isso convém ==anotar as três parcelas==, e não só o total.\n\n### E as pupilas?\n\nElas não entram na soma clássica. Um estudo de 2018 propôs um escore de resposta pupilar para acrescentar informação de prognóstico na lesão encefálica aguda [[Pronto-Socorro USP, 4ª ed., cap. 37, p. 646]]. É um complemento.\n\nAqui a pupila serve para outra coisa: apontar a causa. ==Miose com depressão neurológica e respiratória== forma a síndrome dos opioides [[cap. 18, p. 341]], grupo do tramadol. Nos comas tóxicos, as pupilas costumam ser pequenas e ainda reativas. Quando estão muito fechadas, a reação à luz é difícil de enxergar. Miose acentuada também ocorre na lesão da ponte, que entra no diagnóstico diferencial [[cap. 37, p. 641]].\n\n### O que fazer\n\n1. Via aérea e ventilação: abaixo de 8 pontos, considerar intubar, se a causa não puder ser revertida logo.\n2. Glicemia capilar.\n3. Naloxona, o antídoto. Acima de 5 anos ou de 20 kg, a dose é de 2 mg, de preferência intravenosa [[cap. 18, p. 347]].\n\nA resposta ao antídoto trata e ajuda a confirmar a suspeita. Codeína e tramadol são contraindicados abaixo de 12 anos justamente pela metabolização imprevisível [[cap. 63, p. 1173]].\n\n> **Na prova:** coma significa 8 pontos ou menos, e a pupila informa a causa sem somar pontos.",
+  "correta": "**C: em 6.** É o único valor da lista dentro da faixa do coma, que vai de 3 a 8 [[Urgências e emergências pediátricas 2023 Soperj, cap. 52, p. 534]].\n\nO verbo do enunciado é \"pode estar\". Não se pede calcular a pontuação exata, para a qual faltam dados de olhos, fala e movimento.",
+  "incorretas": {
+   "A": "**Inalterada.** Pontuação inalterada seria 15, de uma criança acordada, orientada e que obedece a ordens. Isso é incompatível com coma.\n\nTalvez a opção tente quem raciocina que intoxicação não é trauma. A escala nasceu para o traumatismo craniano, mas é aplicada em crianças com depressão da consciência de outras causas [[Pronto-Socorro USP, 4ª ed., cap. 37, p. 644]].",
+   "B": "**Em 10.** Corresponde a rebaixamento importante, ainda acima da faixa do coma. Uma criança que abre os olhos ao chamado (3), diz palavras impróprias (3) e retira à dor (4) soma 10.\n\nSeria um valor plausível no começo da intoxicação, com sonolência. Merece vigilância de perto, porque a queda pode ser rápida. O engano comum é achar que qualquer sonolência profunda já é coma: na escala, a fronteira usada para proteger a via aérea fica em 8.",
+   "D": "**Em 14.** Descreve alteração leve, como a criança que perde um ponto por estar confusa ou por só abrir os olhos quando chamada.\n\nEntre 14 e o coma há uma distância grande. O número caberia num paciente sonolento após dose terapêutica, que desperta e conversa. Se a criança do enunciado chegasse a 14 depois da naloxona, seria um bom sinal, mas ela ainda precisaria de observação, pois o efeito do opioide pode voltar."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 18 (Intoxicações exógenas), cap. 37 (Coma na infância) e cap. 63 (Doença falciforme)",
+    "pagina": "341, 347, 641, 644 a 646 e 1173"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 52 (Atendimento ao paciente politraumatizado)",
+    "pagina": "534"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "13": {
+  "alerta": "O gabarito é defensável pela segunda metade da pergunta, que descreve a contraindicação da succinilcolina. A primeira metade exige ressalva: ela não é \"a medicação necessária\" na hipertensão intracraniana. O livro da Soperj lista o aumento da pressão intracraniana entre as contraindicações relativas dela [[Urgências e emergências pediátricas 2023 Soperj, cap. 4, p. 54]], e o rocurônio cumpre o mesmo papel com mais segurança.",
+  "conceito": "Na sequência rápida, uma droga faz dormir e outra paralisa. Separar esses dois grupos elimina metade das alternativas.\n\n### Quem faz o quê\n\n| Grupo | Exemplos | Função |\n|---|---|---|\n| Sedativos | Midazolam, etomidato, cetamina, propofol | Tiram a consciência |\n| Bloqueador ==despolarizante== | Succinilcolina | Paralisa |\n| Bloqueadores não despolarizantes | Rocurônio, vecurônio | Paralisam |\n\n### Como a succinilcolina age\n\nEla imita a acetilcolina e mantém o receptor do músculo estimulado. Primeiro surgem fasciculações, depois a paralisia. O início se dá em 30 a 60 segundos, com duração de 4 a 6 minutos [[Urgências e emergências pediátricas 2023 Soperj, cap. 4, p. 53]].\n\nEssa estimulação cobra seu preço: potássio alto, bradicardia, aumento da pressão ocular e intracraniana e ==hipertermia maligna== [[Santa Casa, 2ª ed., cap. 12, p. 201]].\n\n### Quando não usar\n\nO livro da Soperj lista como contraindicação absoluta a história de hipertermia maligna ==no paciente ou em parentes== [[Urgências e emergências pediátricas 2023 Soperj, cap. 4, p. 54]]. Também entram:\n\n- distrofias musculares;\n- hiperpotassemia grave;\n- esmagamento extenso com rabdomiólise;\n- queimadura ou trauma múltiplo há mais de 48 horas.\n\nPergunte sobre anestesias na família antes de prescrever. Leva segundos e muda a escolha. Um parente que teve febre muito alta, rigidez ou morte inexplicada durante uma cirurgia já basta para trocar a droga.\n\n### E na hipertensão intracraniana?\n\nA prioridade é intubar rápido, sem tosse, sem hipóxia e sem queda de pressão. Para sedar, o etomidato é uma das escolhas no traumatismo craniano, porque reduz a pressão intracraniana [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 112]].\n\nPara paralisar, o ==rocurônio== na dose de 0,9 a 1,2 mg/kg age em 30 a 60 segundos [[cap. 4, p. 110]]. O mesmo livro conta que muitos serviços retiraram a succinilcolina da sequência por causa dos efeitos adversos [[cap. 4, p. 113]].\n\n> **Na prova:** bloqueador neuromuscular contraindicado por hipertermia maligna na família é a succinilcolina.",
+  "correta": "**B: Succinilcolina.** O gabarito oficial é esta opção, e o dado decisivo é a hipertermia maligna em familiar, contraindicação absoluta [[Urgências e emergências pediátricas 2023 Soperj, cap. 4, p. 54]].\n\nEntre as quatro opções, só ela reúne bloqueio neuromuscular e essa contraindicação. A menção à hipertensão intracraniana não a favorece, já que ali a droga pede cautela.",
+  "incorretas": {
+   "A": "**Midazolam.** É um benzodiazepínico: seda e dá amnésia, sem paralisar o músculo. Não responde a um pedido de bloqueio neuromuscular.\n\nTem lugar como sedativo da sequência, com atenção à queda da pressão arterial, que na hipertensão intracraniana prejudica a perfusão do cérebro. Se a pergunta fosse sobre sedação reversível por antagonista, seria uma boa resposta [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 112]].",
+   "C": "**Etomidato.** Sedativo de curta duração, sem analgesia, que pouco mexe na pressão arterial e reduz a pressão intracraniana. Por isso, é uma das escolhas no traumatismo craniano [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 112]].\n\nCombina com a primeira parte do enunciado e engana quem para de ler ali. Não bloqueia a placa motora. Seu efeito adverso lembrado é a supressão do cortisol.",
+   "D": "**Rocurônio.** É o bloqueador que muitos escolheriam para este paciente. A pergunta, porém, pede a droga contraindicada quando há hipertermia maligna na família, e ele ==não traz esse risco== [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 114]].\n\nEm outras palavras, é a alternativa segura quando a succinilcolina está proibida. Dura mais tempo, mas pode ser revertido com sugamadex."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 4 (Sequência rápida de intubação)",
+    "pagina": "53 e 54"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 4 (Sequência rápida de intubação)",
+    "pagina": "110, 112 a 114"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 12 (Sequência rápida de intubação)",
+    "pagina": "201"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "14": {
+  "alerta": "Os livros divergem sobre a posição prona. O capítulo de choque séptico do Tratado manda usá-la na síndrome grave (p. 1192), e o capítulo da própria síndrome diz que não há recomendação a favor nem contra (p. 1139). O gabarito segue a primeira posição.",
+  "conceito": "A criança com influenza grave está intubada, com pressão expiratória alta e muito oxigênio, e continua sem saturar. Isso é ==hipoxemia refratária==. O próximo passo é um degrau de resgate. As opções não competem entre si, porque cada uma age em um ponto diferente do problema.\n\n### O que está errado no pulmão\n\nO vírus lesa a barreira entre o alvéolo e o capilar. O líquido extravasa, os alvéolos de trás colapsam e o sangue continua passando por eles sem receber oxigênio. A falta de oxigênio ainda fecha os vasos do pulmão e pode causar hipertensão pulmonar [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1138]].\n\n### Três resgates, três alvos\n\n| Medida | Onde age | Quando |\n|---|---|---|\n| Prona | Reabre a parte de trás do pulmão | Quadro grave |\n| Óxido nítrico inalado | Dilata os vasos das áreas ventiladas | Hipoxemia refratária, em casos escolhidos |\n| ECMO venovenosa | Troca os gases fora do corpo | Falha das anteriores |\n\n### Prona\n\nDe barriga para cima, o peso do pulmão esmaga a região dorsal, justamente a que recebe mais sangue. Ao virar, ==essa área volta a ventilar==, e o ar encontra a circulação. A ventilação fica mais homogênea, as secreções drenam melhor e a parte da frente deixa de ser distendida em excesso [[cap. 6, p. 1140]].\n\n### Óxido nítrico\n\nNão é rotina. Fica para populações selecionadas [[cap. 6, p. 1140]], e a ==hipertensão pulmonar comprovada== é o melhor exemplo. Como é inalado, chega só aos alvéolos abertos e dilata os vasos ao lado deles, sem derrubar a pressão do corpo.\n\n### ECMO\n\nNa venovenosa, o sangue sai de uma veia, recebe oxigênio e volta a uma veia. Ela substitui o pulmão, e ==o coração do paciente continua bombeando==. Se houver choque ou falência cardíaca, a modalidade é a venoarterial [[Nelson, 22ª ed., cap. 79, p. 567]].\n\n### Antes do resgate\n\nConfira o básico: ventilação protetora, pressão expiratória ajustada, sedação e tratamento da causa. Nenhum resgate corrige um ventilador mal regulado, e todos funcionam melhor quando começam cedo.\n\n> **Na prova:** hipoxemia refratária admite prona, óxido nítrico e ECMO. Coração bom, venovenosa; coração falhando, venoarterial.",
+  "correta": "**D: I, II e III.** As três medidas aparecem juntas no Tratado, para a criança com hipoxemia que não cede: prona nos casos graves, óxido nítrico como resgate e ECMO venosa se houver disponibilidade [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1192]].\n\nO texto trata do choque séptico com lesão pulmonar, mas o raciocínio serve à influenza: o que se resgata é a troca de gases, qualquer que seja o agente. O antiviral trata o vírus e segue junto, mas não reabre o pulmão.",
+  "incorretas": {
+   "A": "**I e II.** Deixa de fora a prona, a mais simples e barata das três. Ela não exige equipamento especial, só equipe treinada para virar a criança sem perder tubo e cateteres.\n\nPular essa etapa e ir direto à ECMO inverte a ordem natural, que vai do menos ao mais invasivo. É verdade que nem todo consenso pediátrico a recomenda com firmeza, mas ela faz parte do manejo do caso refratário.",
+   "B": "**I e III.** Exclui a ECMO, recomendada na hipoxemia refratária quando o serviço dispõe dela [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1192]].\n\nA dúvida pode ser o tipo de circuito. O venovenoso é o habitual na falência respiratória isolada [[Nelson, 22ª ed., cap. 79, p. 567]]. Estaria errado se o problema principal fosse o coração, porque esse circuito não ajuda a bombear. No enunciado, a falência é do pulmão.",
+   "C": "**II e III.** Retira o óxido nítrico, talvez porque ele não seja de uso rotineiro. A frase do enunciado, porém, traz a condição certa: ==evidência de hipertensão pulmonar==.\n\nSem essa restrição, a afirmativa seria discutível. Com ela, o gás é dado a quem tem mais chance de responder. O próprio Tratado o sugere como resgate, depois de otimizadas as outras estratégias [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1192]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 6 (Síndrome do desconforto respiratório agudo) e cap. 12 (Choque séptico)",
+    "pagina": "1138 a 1140 e 1192 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "567"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "Na asma grave, o ar entra com dificuldade e sai com mais dificuldade ainda. O ventilador precisa respeitar isso, e o ajuste mais importante é dar tempo para o pulmão esvaziar.\n\n### O que acontece se faltar tempo\n\nSe a próxima inspiração começa antes do fim da expiração, sobra ar preso. A cada ciclo sobra mais. O tórax fica distendido, com pressão positiva no fim da expiração que ninguém programou, a ==auto-PEEP==.\n\nAs consequências aparecem em dois lugares:\n\n- no pulmão, barotrauma e pneumotórax;\n- na circulação, menor retorno de sangue ao coração e hipotensão.\n\n### Os ajustes que protegem\n\n| Parâmetro | Direção | Motivo |\n|---|---|---|\n| Relação inspiração e expiração | ==1:3 a 1:5== | Mais tempo para esvaziar |\n| Frequência | Baixa | Alonga cada ciclo |\n| Volume corrente | 6 a 10 mL/kg | Evita distensão |\n| PaCO2 | Tolerar alta | Permite ventilar com menos pressão |\n\nO Tratado indica a faixa de 1:3 a 1:5 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 5, p. 1129]]. O livro da USP recomenda 1:3 ou 1:4, com frequência de 15 a 20 por minuto [[Pronto-Socorro USP, 4ª ed., cap. 8, p. 191]]. Os dois aceitam o valor de 1:4.\n\n### Um cálculo para enxergar\n\nCom 15 respirações por minuto, cada ciclo dura 4 segundos. Na relação 1:1, sobram 2 segundos para expirar. Na relação 1:4, sobram ==3,2 segundos==. Baixar a frequência aumenta ainda mais esse tempo, e por isso os dois ajustes andam juntos.\n\n### Hipercapnia permissiva\n\nCorrigir o gás carbônico à força exige mais volume e mais frequência, exatamente o que prende ar. Aceita-se PaCO2 elevada enquanto o pH ficar acima de 7,1 [[cap. 8, p. 191]].\n\n### Intubar é o último recurso\n\nAntes disso vêm broncodilatador contínuo, corticoide, sulfato de magnésio e ventilação não invasiva. Se for inevitável, a cetamina ajuda por sedar e dilatar os brônquios [[cap. 8, p. 191]]. Piora súbita depois do tubo pede pensar em pneumotórax e em ar aprisionado.\n\n> **Na prova:** asma no ventilador pede expiração longa, frequência baixa e tolerância ao gás carbônico alto.",
+  "correta": "**C: 1:4.** É a única opção dentro das faixas dos livros: 1:3 ou 1:4 no da USP [[Pronto-Socorro USP, 4ª ed., cap. 8, p. 191]] e 1:3 a 1:5 no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 5, p. 1129]].\n\nVale também para o pré-escolar. Nas crianças menores usam-se frequências um pouco maiores e tempos mais curtos, mantendo a mesma proporção [[cap. 5, p. 1132]].",
+  "incorretas": {
+   "A": "**1:2.** É a proporção habitual da respiração normal e costuma ser o ponto de partida em pulmões sem obstrução. Por isso é a errada mais escolhida.\n\nNa asma quase fatal, ela deixa a expiração curta demais. Com ciclo de 4 segundos, sobrariam cerca de 2,7 para esvaziar, contra 3,2 na relação de 1:4. Serviria para uma criança intubada por causa neurológica, com pulmão saudável.",
+   "B": "**2:1.** Aqui a inspiração dura o dobro da expiração. É a relação invertida, que aumenta a pressão média nas vias aéreas e o tempo de alvéolo aberto.\n\nEsse recurso pertence a discussões sobre hipoxemia grave por doença do parênquima. Num asmático, causaria ==aprisionamento de ar rápido==, com risco de pneumotórax e colapso circulatório.",
+   "D": "**1:1.** Tempos iguais ainda são insuficientes para esvaziar brônquios estreitados. Com frequência de 15 por minuto, a expiração teria apenas 2 segundos.\n\nO erro costuma aparecer sem intenção: alguém aumenta a frequência para baixar o gás carbônico, mantém o tempo inspiratório, e a relação encurta sozinha. Olhe sempre a curva de fluxo, que deve voltar a zero antes do próximo ciclo. Se não voltar, ainda há ar preso."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 8 (Crise asmática)",
+    "pagina": "191"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 5 (Asma aguda grave)",
+    "pagina": "1129 e 1132 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "A pergunta tem dois filtros. O primeiro é o tipo de droga: inotrópica, que fortalece a contração, e não vasopressora, que não aperta os vasos. O segundo é o efeito colateral: maior gasto de oxigênio pelo coração.\n\n### Quem é quem\n\n| Droga | Força do coração | Vasos |\n|---|---|---|\n| ==Dobutamina== | Aumenta | Dilata levemente |\n| Milrinona | Aumenta | Dilata, inclusive no pulmão |\n| Adrenalina | Aumenta | Dilata em dose baixa, ==contrai em dose alta== |\n| Noradrenalina | Efeito menor | ==Contrai muito== |\n\nAs ações estão descritas no livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 404]].\n\n### Por que o coração gasta mais\n\nA dobutamina estimula os receptores beta-1. O músculo contrai com mais força e a ==frequência cardíaca sobe==. Cada batimento custa oxigênio, e bater mais depressa encurta a diástole, que é quando as coronárias se enchem.\n\nO livro da Soperj diz isso diretamente: dobutamina e dopamina melhoram o débito cardíaco, porém aumentam a frequência e o ==consumo de oxigênio no miocárdio==, o que pode ser prejudicial [[Urgências e emergências pediátricas 2023 Soperj, cap. 13, p. 143]].\n\n### E a milrinona, que também dilata e fortalece?\n\nO caminho dela é outro. Bloqueia a fosfodiesterase 3, sem usar o receptor beta. Segundo o Nelson, melhora a contração e reduz a resistência dos vasos ==sem elevar muito a frequência== [[Nelson, 22ª ed., cap. 85, p. 610]]. Essa diferença resolve a questão.\n\n### No choque séptico de hoje\n\nAs drogas preferidas para começar são adrenalina e noradrenalina. A primeira serve melhor quando o coração está fraco, e a segunda quando os vasos estão dilatados [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 135]]. A dobutamina fica para situações escolhidas, com disfunção do miocárdio e pressão preservada, já que pode causar hipotensão.\n\n### O que vigiar\n\nFrequência, ritmo, pressão, perfusão e lactato. Taquicardia que aparece com a infusão pede reduzir a dose ou trocar a droga, depois de conferir se falta volume.\n\n> **Na prova:** inotrópico beta-1 que acelera o coração e gasta oxigênio é a dobutamina.",
+  "correta": "**D: Dobutamina.** Age sobretudo no receptor beta-1, com dilatação leve dos vasos [[UTI Pediátrica, 1ª ed., cap. 5, p. 95, 96]]. Cumpre, portanto, a parte de \"inotrópica e não vasopressora\".\n\nO aumento do consumo de oxigênio pelo miocárdio é citado de forma expressa no livro da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 13, p. 143]].",
+  "incorretas": {
+   "A": "**Milrinona.** É a distratora mais difícil, pois também é inotrópica e não vasopressora. O que a afasta é o efeito colateral: ela age sem o receptor beta e não acelera tanto o coração [[Nelson, 22ª ed., cap. 85, p. 610]].\n\nSeus cuidados são outros: hipotensão, meia-vida longa e ajuste na insuficiência renal [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 404]].",
+   "B": "**Adrenalina.** Aumenta a força e a frequência, e também o gasto de oxigênio do coração. Falha no outro critério: em doses mais altas, estimula receptores alfa e ==contrai os vasos==.\n\nPor isso é chamada de inotrópica e vasopressora. Se a pergunta fosse qual droga iniciar no choque séptico com disfunção do miocárdio, seria a resposta [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 135]].",
+   "C": "**Noradrenalina.** É o oposto do que se pede. Seu efeito principal é a vasoconstrição, com aumento importante da resistência vascular já em doses baixas [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 404]].\n\nEla é útil quando predomina a dilatação dos vasos e é preciso elevar a resistência [[cap. 5, p. 135]]. O coração trabalha mais contra a resistência, mas isso não a torna uma droga essencialmente inotrópica."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 13 (Insuficiência cardíaca)",
+    "pagina": "143"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque) e cap. 22 (Insuficiência cardíaca)",
+    "pagina": "135 e 404"
+   },
+   {
+    "livro": "UTI Pediátrica, Santa Casa de São Paulo",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": "95 e 96"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 85 (Shock)",
+    "pagina": "610"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Coração a 300 batimentos, QRS estreito, sem onda P e criança desacordada. O ritmo é taquicardia supraventricular, e a perfusão ruim diz que não há tempo para tentar uma coisa de cada vez.\n\n### Por que não é taquicardia sinusal\n\n| Dado | Supraventricular | Sinusal |\n|---|---|---|\n| Frequência | Acima de 180 na criança e de 220 no lactente | Costuma ficar abaixo disso |\n| Onda P | ==Ausente== | Presente |\n| Intervalo entre batimentos | Fixo | Varia |\n| Causa | Circuito elétrico | Febre, dor, choque |\n\nOs cortes são do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 63]]. A distinção muda tudo: a sinusal se trata pela causa, e choque elétrico não ajuda.\n\n### Estável ou instável\n\n- **Estável:** manobra vagal e, com acesso venoso, adenosina 0,1 mg/kg em bolo rápido, até 6 mg [[cap. 2, p. 78]].\n- **Instável:** adenosina apenas se o acesso já estiver pronto. Sem ele, ==cardioversão sincronizada imediata==.\n\nO livro da Soperj repete essa orientação para quem não tem veia nem acesso intraósseo [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132]].\n\n### A dose e a conta\n\nA primeira carga é de ==0,5 a 1 J/kg==. Se o ritmo persistir, dobra-se para 1 a 2 J/kg [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]].\n\nPara 40 kg:\n\n- primeiro choque: 20 a 40 J;\n- segundo choque: 40 a 80 J.\n\n### Sincronizar é obrigatório\n\nO aparelho precisa reconhecer a onda R e descarregar junto dela. Um choque solto pode cair sobre a onda T e provocar ==fibrilação ventricular==. Em muitos desfibriladores é preciso apertar \"sync\" antes de cada tentativa.\n\n### Sedação\n\nO procedimento dói. Faça analgesia e sedação se isso não atrasar o choque, inclusive por via intranasal ou intramuscular. Se dois choques falharem, reveja o diagnóstico e chame o cardiologista. Depois da reversão, registre um eletrocardiograma completo: uma onda delta mostra a via acessória, causa comum dessas crises, e orienta o seguimento.\n\n> **Na prova:** supraventricular instável e sem veia recebe choque sincronizado, começando por 0,5 a 1 J/kg.",
+  "correta": "**A: 20J.** Corresponde a 0,5 J/kg em 40 kg, o limite inferior da faixa inicial de 0,5 a 1 J/kg [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]].\n\nÉ a única opção que cabe na primeira tentativa, que poderia ir até 40 J. A falta de acesso venoso reforça a escolha pela cardioversão, sem espera [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132]].",
+  "incorretas": {
+   "B": "**80 J.** Equivale a 2 J/kg. Essa energia existe no tratamento da supraventricular, mas como ==teto da segunda tentativa==.\n\nTambém é a dose inicial de desfibrilação que muitos memorizam para a parada com ritmo chocável, e daí vem a confusão. Se o primeiro choque de 20 J falhasse, subir a carga até esse valor estaria correto. Como ponto de partida, é o dobro do limite superior recomendado.",
+   "C": "**100 J.** São 2,5 J/kg, acima até da faixa de repetição, que vai de 1 a 2 J/kg [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 79]].\n\nO número é familiar por causa dos protocolos de adultos, em que as cargas são fixas. Na criança, a energia se calcula pelo peso, e o excesso agride o miocárdio sem ganho comprovado na chance de reversão.",
+   "D": "**120 J.** Representa 3 J/kg, seis vezes o mínimo recomendado para o começo. Nenhuma das etapas da cardioversão pediátrica descritas usa essa carga.\n\nLembra energias de aparelhos bifásicos em adultos. Diante de um escolar grande, a tentação é tratá-lo como adulto. O peso de 40 kg foi dado no enunciado justamente para que se faça a conta. Um atalho ajuda a conferir: na primeira tentativa, a energia em joules nunca deve passar do peso em quilos."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 2 (Principais arritmias)",
+    "pagina": "63, 78 e 79"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "132"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Urticária, inchaço nos lábios e via aérea fechando: é anafilaxia. O remédio está certo no enunciado, e a armadilha fica na conta.\n\n### Reconhecer\n\nO livro da USP descreve a anafilaxia como reação aguda e grave, com alteração de pelo menos dois órgãos ou sistemas [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 139]]. Este adolescente tem pele e via respiratória acometidas. Não é preciso esperar a pressão cair.\n\n### A dose, passo a passo\n\n1. Dose por peso: 0,01 mg/kg.\n2. Para 70 kg: 0,7 mg.\n3. Dose máxima: ==0,5 mg==.\n4. Ampola pura, de 1:1.000: 1 mg em cada 1 mL.\n5. Volume: ==0,5 mL==.\n\nO teto vale para qualquer paciente acima de 50 kg. O mesmo livro oferece doses fixas por idade, com 0,5 mg a partir dos 12 anos [[cap. 6, p. 156]]. Os dois caminhos chegam ao mesmo lugar.\n\n### Onde e quando repetir\n\nNa ==face anterolateral da coxa, por via intramuscular==. Pode ser repetida a cada 5 a 15 minutos, conforme a resposta [[cap. 6, p. 156]].\n\n### Por que não pela veia\n\n| Concentração | Via | Situação |\n|---|---|---|\n| 1:1.000 (pura) | Intramuscular | Primeira escolha |\n| 1:10.000 (diluída) | Intravenosa | Parada ou hipotensão profunda que não respondeu |\n\nA diluída fica reservada aos casos extremos [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 529]]. Trocar uma pela outra gera erro de dez vezes, com risco de arritmia.\n\n### Este paciente está em apneia\n\nA adrenalina reduz o edema e abre os brônquios, mas ele precisa de ar agora. Ofereça ventilação com oxigênio a 100% e chame o profissional mais experiente para intubar. Se o edema impedir, a saída é a ==cricotireoidostomia== [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 157]].\n\nAnti-histamínico e corticoide são complementos. Aliviam a pele ou são usados como reforço, e nenhum deles salva a via aérea. Se houver hipotensão, deite o paciente com as pernas elevadas e infunda soro fisiológico. Depois da melhora, observe por algumas horas, porque os sintomas podem voltar, e só dê alta com orientação sobre o que evitar.\n\n> **Na prova:** adrenalina pura na coxa, 0,01 mL/kg, com teto de 0,5 mL.",
+  "correta": "**A: 0,5mL.** É a dose máxima, 0,5 mg da solução de 1 mg/mL. Os dois livros trazem o mesmo teto [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 156]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 529]].\n\nSe não houver melhora, repete-se a mesma dose em minutos, em vez de aumentar o volume da primeira.",
+  "incorretas": {
+   "B": "**0,7 mL.** É o resultado de 0,01 mg/kg × 70 kg sem aplicar o limite. A conta está certa e a prescrição está errada.\n\nFoi a opção criada para quem para no terceiro passo. Passar do limite soma efeitos como taquicardia e hipertensão. Abaixo de 50 kg, o cálculo por peso não esbarra no teto: um menino de 30 kg receberia 0,3 mL, e o raciocínio desta opção estaria certo.",
+   "C": "**0,1 mL.** Entrega 0,1 mg, um quinto do necessário. Essa é a dose fixa citada para menores de 6 meses, de 0,1 a 0,15 mg [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 156]].\n\nTambém confunde quem lembra de 0,1 mL/kg, que é o volume da solução diluída a 1:10.000 usada na veia. Num adolescente em apneia, subdosar custa minutos preciosos, porque o edema continua crescendo enquanto se espera o efeito de uma dose insuficiente.",
+   "D": "**1 mL.** Seria a ampola inteira, 1 mg, o dobro do máximo recomendado por via intramuscular.\n\nO número é conhecido da parada cardíaca do adulto, em que se usa 1 mg por via intravenosa. Aqui há pulso, a via é outra e o risco de arritmia e isquemia aumenta. Se o rapaz evoluísse para parada, mudariam o protocolo, a via e a dose. Deixar a seringa já preparada com apenas 0,5 mL evita o engano de injetar tudo."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6 (Emergências alérgicas: anafilaxia)",
+    "pagina": "139, 156 e 157"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": "529"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "19": {
+  "alerta": "O gabarito segue a ordem do ABCDE: a traqueia pertence à via aérea, que vem antes da ventilação. Vale a ressalva de que o livro da Soperj coloca o pneumotórax hipertensivo entre as lesões do atendimento primário e a ruptura traqueobrônquica entre as da avaliação secundária [[Urgências e emergências pediátricas 2023 Soperj, cap. 52, p. 535, 538]]. A resposta oficial pressupõe lesão de traqueia que ameaça a passagem de ar.",
+  "conceito": "No trauma, a ordem de atendimento não segue a lesão mais chamativa. Segue o que mata mais depressa, letra por letra.\n\n### Encaixe cada lesão na letra\n\n| Letra | Pergunta | Opção da questão |\n|---|---|---|\n| A | O ar passa? | ==Lesão traqueal== |\n| B | O pulmão enche? | Pneumotórax hipertensivo |\n| C | Há sangue circulando? | Fratura do baço |\n| D | O cérebro responde? | Crise convulsiva |\n\nFeita a tabela, a resposta aparece. Antes de todas as letras, o livro da Soperj acrescenta o X, para a hemorragia externa que esvazia o paciente em minutos [[Urgências e emergências pediátricas 2023 Soperj, cap. 52, p. 534]].\n\n### Por que a via aérea abre a fila\n\nNa criança, a obstrução com hipóxia é a ==principal causa de parada depois do trauma== [[cap. 52, p. 534]]. A língua é grande, a laringe é alta e a traqueia é curta. Pouco edema ou pouco sangue já fecham a passagem.\n\nO livro da Santa Casa manda procurar, nessa primeira etapa, corpo estranho, sangue e ==lesões de face, laringe ou traqueia== [[Santa Casa, 2ª ed., cap. 3, p. 62]].\n\n### Como agir no A\n\n1. Estabilizar a coluna cervical com as mãos.\n2. Abrir a via aérea tracionando a mandíbula, sem estender o pescoço.\n3. Aspirar e dar oxigênio.\n4. Garantir via aérea definitiva se houver obstrução, coma ou insuficiência respiratória.\n\nSe a intubação não for possível, a alternativa é o acesso cirúrgico à via aérea, como a cricotireoidostomia ou a traqueostomia de emergência, feita por quem tem experiência. Por isso, o cirurgião deve ser chamado cedo quando há ferimento no pescoço.\n\n### Na vida real, a equipe trabalha junta\n\nVárias pessoas atuam ao mesmo tempo. Se o tórax estiver hipertensivo e a via aérea estiver livre, a ==descompressão é imediata==. A ordem das letras decide quando as mãos não bastam ou quando há duas ameaças simultâneas. A cada piora, volte ao começo: uma via aérea que estava livre pode fechar minutos depois, com o edema. Só quando a avaliação primária termina é que se examina o corpo inteiro e se pedem exames mais demorados.\n\n> **Na prova:** coloque cada lesão na sua letra do ABCDE e trate a que vier primeiro.",
+  "correta": "**A: Lesão traqueal.** Compromete a permeabilidade da via aérea, que é a primeira prioridade do atendimento [[Santa Casa, 2ª ed., cap. 3, p. 62]].\n\nSem ar passando, drenar tórax ou repor sangue não oxigena ninguém. Esse é o raciocínio que sustenta o gabarito.",
+  "incorretas": {
+   "B": "**Pneumotórax hipertensivo.** É a melhor concorrente, por matar em minutos. O livro da USP o aponta como a lesão ameaçadora mais comum do trauma torácico infantil [[Pronto-Socorro USP, 4ª ed., cap. 13, p. 255]].\n\nPertence à letra B, logo depois da via aérea. Não espera radiografia: agulha e, em seguida, dreno [[Urgências e emergências pediátricas 2023 Soperj, cap. 52, p. 535]]. Os sinais são dispneia, hipotensão, murmúrio ausente e timpanismo de um lado, com a traqueia desviada para o outro. Se a opção da traqueia ferida não existisse, seria a resposta.",
+   "C": "**Fratura esplênica.** Sangra para dentro do abdome e entra na letra C. O perigo é o choque hemorrágico, que na criança se esconde: a pressão se mantém enquanto a frequência cardíaca sobe.\n\nO tratamento começa com acesso, volume e sangue, e a decisão de operar depende da estabilidade. Vem depois de garantir ar e ventilação. Num paciente que respira bem e tem o abdome tenso, passaria a ser o problema principal.",
+   "D": "**Crise convulsiva tônico-clônica.** Impressiona quem assiste, mas pertence à letra D. Pode decorrer do trauma de crânio ou da ==falta de oxigênio==, e nesse caso abrir a via aérea já trata a causa.\n\nUma crise que não cessa recebe benzodiazepínico e dosagem de glicemia. Também pode exigir proteção da via aérea, o que devolve o atendimento à letra A."
+  },
+  "referencias": [
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 3 (Politraumatismo no paciente pediátrico)",
+    "pagina": "62"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 52 (Atendimento ao paciente politraumatizado)",
+    "pagina": "534, 535 e 538"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 13 (Atendimento inicial da criança politraumatizada)",
+    "pagina": "255"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Sem aldosterona, o rim perde sódio e segura potássio. O sódio baixo adoece o cérebro, e o potássio alto ameaça o coração. A pergunta quer a causa da parada.\n\n### De onde vêm os dois distúrbios\n\nA aldosterona troca sódio por potássio no rim. Quando ela falta, sai sal com água pela urina, o volume circulante cai e o potássio se acumula. A crise adrenal se apresenta como ==hipotensão e taquicardia que podem chegar ao choque== [[Pronto-Socorro USP, 4ª ed., cap. 53, p. 918]].\n\nA principal causa primária na criança é a hiperplasia adrenal congênita, e a infecção é um gatilho clássico, porque exige mais cortisol do que a glândula consegue produzir [[cap. 53, p. 919, 920]].\n\n### O que cada íon provoca\n\n| Distúrbio | Órgão que sofre | Complicação grave |\n|---|---|---|\n| Hiponatremia | Cérebro | Edema, convulsão, coma |\n| ==Hiperpotassemia== | ==Coração== | ==Fibrilação ventricular e assistolia== |\n\n### O aviso no eletrocardiograma\n\nAs alterações costumam seguir uma sequência [[cap. 54, p. 955]]:\n\n1. Onda T alta e pontiaguda.\n2. Onda P achatada e intervalo PR longo.\n3. QRS largo.\n4. Traçado em forma de onda, até a fibrilação ventricular.\n\nA ordem nem sempre é respeitada. Arritmias fatais podem surgir com elevação moderada, sobretudo quando ela é aguda. Com frequência, ==a arritmia é a primeira manifestação==, já que o potássio alto dá poucos sintomas.\n\n### O tratamento, por etapas\n\n- **Proteger o coração:** gluconato de cálcio a 10%, se houver alteração no eletrocardiograma. Age por 30 a 60 minutos e não baixa o potássio.\n- **Empurrar o potássio para dentro da célula:** insulina com glicose, beta-agonista ou bicarbonato [[cap. 54, p. 957]].\n- **Tratar a causa:** hidrocortisona e soro fisiológico, sem esperar exames. A reposição do hormônio corrige também o sódio e o potássio [[cap. 53, p. 922]].\n\nNa crise adrenal, a glicemia merece atenção dobrada. Esses lactentes já tendem à ==hipoglicemia==, e a insulina pode agravá-la.\n\n> **Na prova:** sódio baixo ameaça o cérebro, potássio alto para o coração.",
+  "correta": "**C: A fibrilação ventricular da hiperpotassemia gerando ausência de pulso.** O potássio elevado altera a eletricidade do miocárdio e pode terminar em taquicardia ou fibrilação ventricular [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 955]].\n\nO livro da Soperj descreve a mesma progressão, do alargamento do QRS à assistolia [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 465]]. No choque, a acidose soma-se ao problema, porque retira potássio das células.",
+  "incorretas": {
+   "A": "**Desidratação neuronal da hiponatremia.** O sentido está trocado. Com o sódio baixo no sangue, a água ==entra== no neurônio, que incha.\n\nDesidratação da célula nervosa é o que ocorre na hipernatremia ou quando se corrige o sódio depressa demais. A hiponatremia grave pode levar a convulsão, coma e herniação [[Urgências e emergências pediátricas 2023 Soperj, cap. 45, p. 461]], por edema.",
+   "B": "**Edema cerebral da hiperpotassemia.** O edema com risco de herniação existe neste cenário, mas o responsável é o sódio baixo. O potássio não muda de forma relevante a água do cérebro.\n\nA frase troca o íon e mantém o restante, o que a torna traiçoeira. Reescrita como \"edema cerebral da hiponatremia\", descreveria uma complicação real, embora menos imediata do que a arritmia como causa de parada.",
+   "D": "**Desvio da curva da hemoglobina para a direita pela hiponatremia.** O sódio não está entre os fatores que deslocam essa curva. Entre eles estão a ==febre e a acidose==, como lembra o livro da USP ao tratar de oximetria [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 517]].\n\nAlém disso, o desvio para a direita facilita a liberação de oxigênio nos tecidos. Seria uma adaptação útil, e não uma causa de falta de oxigênio na célula."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 29 (Bronquiolite), cap. 53 (Insuficiência adrenal) e cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "517, 918 a 920, 922, 955 e 957"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 45 (Distúrbios hidroeletrolíticos)",
+    "pagina": "461 e 465"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ }
+}
