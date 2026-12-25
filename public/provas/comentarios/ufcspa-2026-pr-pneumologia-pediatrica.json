@@ -1,0 +1,348 @@
+{
+ "1": {
+  "conceito": "### O que está em jogo\n\nOs bloqueadores do TNF aumentam o risco de a tuberculose latente virar doença [[Red Book 2024, p. 891]]. Por isso, a pesquisa da infecção vem ==antes de começar o imunobiológico==. O Tratado lista a tuberculose ativa como contraindicação ao etanercepte, ao adalimumabe e ao infliximabe [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 2, p. 993]].\n\n### Por que o teste cutâneo pode enganar\n\nO teste tuberculínico depende de linfócitos sensibilizados. Imunossupressão, desnutrição, vírus e tuberculose disseminada reduzem a reação. ==Não reagir não exclui infecção== [[Red Book 2024, p. 892]].\n\nO corticoide também pode diminuir a resposta, com efeito variável. O teste feito logo no início do corticoide costuma ser confiável [[Nelson, 22ª ed., cap. 261, p. 1846]]. Quem já usa prednisona 20 mg por dia está em outra situação.\n\n### Os dois testes, lado a lado\n\n| Ponto | Teste tuberculínico | IGRA |\n|---|---|---|\n| Onde é feito | Na pele | No sangue, em laboratório |\n| Visitas | Duas | Uma |\n| BCG prévia | Pode dar falso-positivo | Não interfere |\n| Controle interno | Não tem | Tem, e acusa ==resposta indeterminada== |\n\nAs vantagens do IGRA estão no Nelson [[cap. 261, p. 1847]]. O controle positivo interno é o detalhe que importa aqui: ele mostra quando o paciente não consegue responder a nada. Um resultado indeterminado não é negativo nem positivo e não guia tratamento.\n\n### Quando somar os dois\n\nSe o primeiro teste é negativo e o risco é alto, faz-se o outro, para ==aumentar a sensibilidade do conjunto== [[cap. 261, p. 1848]]. O Tratado também descreve os dois como exames complementares [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2044]].\n\n### O que muda se der positivo\n\nEm quem usa ou vai usar imunossupressor, ==qualquer um dos dois positivo vale como infecção== [[Red Book 2024, p. 891]]. Aí se afasta doença ativa e se trata a forma latente. Nesse grupo, o corte do teste cutâneo cai para 5 mm [[Red Book 2024, p. 890]].\n\n> **Na prova:** imunobiológico à vista, corticoide em uso e teste cutâneo não reator: complemente com IGRA.",
+  "correta": "**C: Solicita um teste de IGRA.** O teste cutâneo não reator perde força em quem toma prednisona 20 mg e está prestes a receber outro imunossupressor. O segundo exame, por um método diferente, aumenta a chance de achar a infecção latente [[Nelson, 22ª ed., cap. 261, p. 1848]].\n\nO IGRA também pode falhar na imunossupressão intensa. Por isso, a história de contato e a radiografia continuam na avaliação [[cap. 261, p. 1847]].",
+  "incorretas": {
+   "A": "**Descartar a tuberculose latente.** Seria confiar em um exame que o próprio tratamento do paciente pode ter apagado. A radiografia normal afasta sinais de doença no pulmão, mas é justamente o que se espera na infecção latente.\n\nO Red Book é direto: falta de reação ao teste cutâneo não exclui infecção nem doença [[Red Book 2024, p. 892]]. Liberar o imunobiológico nessas condições expõe o paciente à reativação.",
+   "B": "**Repetir o teste em três meses.** Se o corticoide continua, o segundo teste cutâneo herda o mesmo defeito do primeiro. E a artrite ficaria três meses sem o tratamento indicado.\n\nNova testagem depois de um intervalo tem lugar em outra cena, a do contato recente. Entre a infecção e a positividade do teste passam de 2 a 10 semanas [[Red Book 2024, p. 892]]. O enunciado não relata exposição.",
+   "D": "**Tratar já a tuberculose latente.** Falta a prova da infecção. O paciente tem teste não reator, radiografia normal e nenhum contato descrito.\n\nO tratamento preventivo dura meses: a isoniazida, por exemplo, é usada por 6 a 9 meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2049]]. Ele passa a fazer sentido se o IGRA vier positivo e a doença ativa for afastada."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 261 (Tuberculosis)",
+    "pagina": "1846 a 1848"
+   },
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024",
+    "capitulo": "Tuberculosis",
+    "pagina": "890 a 892"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose)",
+    "pagina": "2044 e 2049 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 2 (Artrite idiopática juvenil)",
+    "pagina": "993 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "### A pergunta por trás da pergunta\n\nQuase toda embolia tem um fator de risco. Pelo menos 80% das crianças com o quadro têm um ou mais [[Nelson, 22ª ed., cap. 458, p. 2692]]. Para saber quem vai repetir, a pergunta é outra: ==o fator foi embora ou continua ali?==\n\n| Tipo de fator | Exemplos | Depois do episódio |\n|---|---|---|\n| Passageiro | Cirurgia, trauma, imobilização, cateter retirado | O estímulo termina |\n| Persistente | ==Câncer ativo==, anticorpos antifosfolípides | O estímulo continua |\n\n### Por que o câncer pesa tanto\n\nEm crianças, a neoplasia foi a doença crônica ==mais ligada à recorrência== do tromboembolismo venoso. Vários caminhos se somam [[cap. 458, p. 2692]]:\n\n- sangue mais coagulável pela própria doença;\n- cateter venoso central por longo tempo;\n- infecções;\n- quimioterapia com asparaginase e corticoide.\n\nO tromboembolismo aparece em 7 a 16% dos sarcomas de partes moles e em cerca de 5% das leucemias linfoides agudas.\n\n### Como isso entra nos escores\n\nOs escores de probabilidade dão pontos para ==câncer ativo== e para episódio prévio de trombose. Eles aparecem nas tabelas do mesmo capítulo [[cap. 458, p. 2694]]. Um deles soma pontos também para idade acima de 65 anos, sinal de que nasceram na medicina de adultos. Em crianças, servem de apoio ao raciocínio.\n\n### O que muda no tratamento\n\nA embolia pulmonar costuma ser anticoagulada por ==no mínimo três meses==. Quando o fator de risco persiste, a proteção segue mesmo depois de o trombo se resolver [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1211]]. É a consequência prática desta questão: o tempo de remédio depende da causa.\n\n### Uma ressalva\n\nA síndrome antifosfolípide também tem alto risco de repetição e pode pedir anticoagulação longa [[Nelson, 22ª ed., cap. 528, p. 3040]]. Ela é uma doença autoimune específica, e não o grupo inteiro.\n\n### Na hora de investigar\n\nDepois de um episódio, vale repassar a lista com o paciente: houve cirurgia, trauma ou cateter? Usa anticoncepcional? Está grávida? Existe história familiar de trombose? O Nelson traz todos esses pontos entre os fatores de risco [[Nelson, 22ª ed., cap. 458, p. 2692]]. ==Trombose sem gatilho aparente==, com parentes afetados, levanta a suspeita de trombofilia hereditária.\n\n> **Na prova:** risco de nova embolia: procure o fator que continua ativo, e o câncer vem na frente.",
+  "correta": "**D: Neoplasia ativa.** O estímulo para coagular permanece enquanto houver tumor, cateter e quimioterapia. O Nelson aponta o câncer como a condição crônica mais associada à recorrência em crianças [[Nelson, 22ª ed., cap. 458, p. 2692]].\n\nA palavra \"ativa\" ajuda na escolha. O risco acompanha a doença em curso, e por isso a anticoagulação é mantida enquanto ela persiste.",
+  "incorretas": {
+   "A": "**Grandes cirurgias e trauma.** São causas fortes do primeiro episódio, e o Nelson cita as duas entre os fatores de risco [[Nelson, 22ª ed., cap. 458, p. 2692]]. O que as diferencia é o prazo.\n\nPassada a recuperação, o gatilho some e o paciente volta a andar. A repetição fica menos provável do que em quem carrega um fator permanente. A alternativa confunde risco de ter com risco de repetir.",
+   "B": "**Doença inflamatória intestinal.** Está na lista de condições que favorecem a trombose, ao lado da síndrome nefrótica e da anemia falciforme [[Nelson, 22ª ed., cap. 458, p. 2692]].\n\nÉ um fator crônico, e por isso atrai quem pensou na persistência. Só que os livros não a colocam no topo da recorrência. Esse lugar, entre as doenças crônicas da infância, é da neoplasia.",
+   "C": "**Doenças autoimunes.** O lúpus aumenta o risco de trombose, e os anticorpos antifosfolípides aumentam ainda mais. Nesse subgrupo a recorrência é alta de verdade [[Nelson, 22ª ed., cap. 528, p. 3040]].\n\nO item, porém, fala do conjunto das doenças autoimunes, e a maioria delas não tem esse peso. Se a alternativa trouxesse \"síndrome antifosfolípide\", a disputa com o câncer seria bem mais apertada."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 458 (Pulmonary Embolism, Infarction, and Hemorrhage)",
+    "pagina": "2692 e 2694"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 528 (Thrombotic Disorders)",
+    "pagina": "3040"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 65 (Tromboembolismo)",
+    "pagina": "1211"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "3": {
+  "alerta": "O gabarito é D, mas a alternativa B também descreve bem a embolia maciça: o Nelson lista dispneia, síncope e cianose e diz que o quadro maciço pode se apresentar como falência cardiopulmonar com hipotensão (22ª ed., cap. 458, p. 2693). Pelos livros usados aqui, a questão tem duas afirmativas defensáveis. As proporções de 70% e 75% das alternativas A e C não aparecem neles.",
+  "conceito": "### Primeiro a pressão, depois o ventrículo\n\nA gravidade da embolia pulmonar se define pela repercussão no coração direito, e não só pelo tamanho do trombo. O Harriet Lane separa os dois degraus mais graves [[Harriet Lane, 24ª ed., cap. 1, p. 46]]:\n\n| Classe | Pressão arterial | Coração direito |\n|---|---|---|\n| Maciça | ==Instabilidade hemodinâmica ou parada== | Em falência |\n| Submaciça | Mantida | ==Disfunção do ventrículo direito== ou troponina elevada |\n\nQuem não tem nenhum desses sinais fica no grupo de menor risco. A pressão é o primeiro dado a olhar, porque ela muda o tratamento na hora.\n\n### Como confirmar\n\nA angiotomografia é o exame de escolha. O eletrocardiograma, o ecocardiograma e os marcadores não fecham o diagnóstico: eles ==medem a repercussão==. Eletrocardiograma normal também não afasta embolia [[Harriet Lane, 24ª ed., cap. 1, p. 46]].\n\n### Como o trombo derruba o coração\n\nCom menos de metade da circulação pulmonar obstruída, a embolia costuma ser silenciosa em quem não tem cardiopatia. Acima de 50%, ==sobe a pós-carga do ventrículo direito==. Ele dilata, a pressão pulmonar aumenta e, nos casos graves, caem o débito e a pressão arterial [[Nelson, 22ª ed., cap. 458, p. 2693]].\n\n### O que cada marcador mostra\n\n- **BNP:** ventrículo direito em disfunção.\n- **Troponina:** ==necrose do músculo cardíaco==.\n- **Eletrocardiograma:** o mais comum é a taquicardia sinusal; pode haver sobrecarga direita.\n- **D-dímero:** ==normal não afasta== embolia. Em crianças, vem normal em até 40% dos casos [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1210]].\n\n### Quadro clínico\n\nTosse, dispneia, dor torácica e queda da saturação são os achados usuais. ==Síncope, hipotensão e choque== marcam os casos graves, que podem abrir com morte súbita [[cap. 65, p. 1209]].\n\n### Conduta por gravidade\n\nA anticoagulação com heparina é a base. A trombólise fica para a embolia maciça, e a retirada cirúrgica para quem não pode receber trombolítico [[Harriet Lane, 24ª ed., cap. 1, p. 46]].\n\n> **Na prova:** pressão normal com ventrículo direito ruim ou troponina alta é submaciça, e exige vigilância de perto.",
+  "correta": "**D: Em pacientes com TEP, a combinação de insuficiência cardíaca direita e troponina elevada indica alto risco de deterioração clínica.** O ventrículo direito trabalha contra uma pressão para a qual não foi feito. A troponina mostra que o músculo já sofre.\n\nEsses são os dois critérios que tiram o paciente do grupo de baixo risco, mesmo com pressão normal [[Harriet Lane, 24ª ed., cap. 1, p. 46]]. O passo seguinte da mesma cascata é a queda do débito e a hipotensão [[Nelson, 22ª ed., cap. 458, p. 2693]].",
+  "incorretas": {
+   "A": "**Maciça responsável por 70% dos casos.** A descrição clínica combina com a forma grave: hipotensão e obstrução extensa. O erro está na frequência, porque a forma maciça não é a maioria.\n\nNa série citada pelo Nelson, os trombos ficavam nas artérias segmentares em 52% das crianças e nas centrais em apenas 6% [[Nelson, 22ª ed., cap. 458, p. 2693]]. Isso combina mais com quadros menores do que com colapso circulatório.",
+   "B": "**Sintomas da embolia maciça.** Lida com calma, a frase está de acordo com os livros. Dispneia, síncope, hipotensão e cianose fazem parte do quadro, e o choque é de origem cardíaca, por falência do ventrículo direito.\n\nO Pronto-Socorro da USP inclui síncope, hipotensão, choque e morte súbita entre as apresentações [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1209]]. A banca não aceitou este item, e o enunciado não deixa claro o motivo.",
+   "C": "**Submaciça responsável por 75% dos casos.** A definição está certa: disfunção do ventrículo direito com pressão arterial normal. É a mesma ideia do Harriet Lane [[Harriet Lane, 24ª ed., cap. 1, p. 46]].\n\nO número é que não se sustenta. Obstruções pequenas, abaixo de metade do leito, em geral são silenciosas em quem não tem cardiopatia [[Nelson, 22ª ed., cap. 458, p. 2693]]. Desconfie de conceito correto colado a uma porcentagem alta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 458 (Pulmonary Embolism, Infarction, and Hemorrhage)",
+    "pagina": "2693"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 1 (Emergency and Critical Care Management)",
+    "pagina": "46 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 65 (Tromboembolismo)",
+    "pagina": "1209 e 1210"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "4": {
+  "alerta": "O enunciado diz que a ida à emergência foi \"há cerca de 60 dias\", mas a cena parece ser de alta logo depois do atendimento. Com 60 dias a crise já acabou e o gabarito C é tranquilo. Se fossem 60 minutos, a prednisona por poucos dias entraria na discussão (Nelson, 22ª ed., cap. 185, p. 1405). Além disso, a tabela do Nelson ainda traz só o salbutamol de resgate no degrau mais leve (p. 1399), enquanto o Tratado da SBP segue a GINA e indica corticoide inalatório com formoterol (6ª ed., vol. 1, p. 1172).",
+  "conceito": "### O que mudou no resgate\n\nPor décadas, a asma leve foi tratada só com salbutamol quando apertava. O problema é que ==asma leve também tem crise grave==. O broncodilatador abre o brônquio e deixa a inflamação sem tratamento.\n\nO Tratado resume a orientação da GINA: acima de 7 anos, o broncodilatador curto isolado não é mais indicado. Para o alívio, usa-se ==corticoide inalatório com formoterol== [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1172]].\n\n### Por que formoterol, e não outro\n\n| Droga | Início | Duração | Serve de resgate? |\n|---|---|---|---|\n| Salbutamol | Rápido | Curta | Sim, mas não trata a inflamação |\n| ==Formoterol== | Rápido | Longa | Sim, junto do corticoide |\n| Salmeterol | Lento, 60 minutos | Longa | Não |\n\nO formoterol tem início rápido e o salmeterol não [[Nelson, 22ª ed., cap. 185, p. 1402]]. Por isso, só ele entra como alívio. Broncodilatador de longa ação ==nunca vai sozinho==: sem corticoide, ele mascara a piora e aumenta o risco de crise grave.\n\n### Como avaliar este paciente\n\nA avaliação do controle olha ==as últimas 4 semanas== e soma os riscos futuros, como exacerbação recente [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1172, 1173]]. Uma crise com corticoide na veia é sinal de que o plano antigo falhou e precisa ser revisto. Qualquer exacerbação pede revisão do tratamento, mesmo que o paciente esteja bem na consulta.\n\n### Onde entra o corticoide oral\n\nO curso curto serve para a ==exacerbação em andamento== que não cedeu ao resgate inicial. O Nelson recomenda alguns dias, com reavaliação [[Nelson, 22ª ed., cap. 185, p. 1408]]. Paciente sem sibilos e sem sintomas não tem crise para tratar.\n\n### Antes de liberar\n\n1. Conferir a técnica do inalador.\n2. Entregar plano de ação por escrito.\n3. Marcar retorno para rever o controle.\n\nA Soperj pede plano escrito e encaminhamento em toda alta por crise [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 186]].\n\n> **Na prova:** asma leve, bem no momento e com uso só de salbutamol: troque o resgate por formoterol com budesonida.",
+  "correta": "**C: Formoterol+budesonida se necessário.** O paciente tem asma leve, está sem sibilos e já possui o inalador. A cada uso para alívio, ele recebe também o anti-inflamatório.\n\nÉ a conduta que o Tratado descreve ao apresentar a recomendação da GINA para o alívio dos sintomas [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1172]]. Ela corrige a falha do esquema anterior, que era broncodilatador sem corticoide inalatório.",
+  "incorretas": {
+   "A": "**Prednisona por 5 dias.** O corticoide oral trata a crise em curso, e este paciente está bem, com ausculta limpa. Usá-lo agora seria tratar um broncoespasmo que não existe.\n\nFaltaria ainda o principal: um plano para os próximos sintomas. Terminados os comprimidos, ele voltaria ao salbutamol isolado, que já não evitou a ida à emergência [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1172]].",
+   "B": "**Salbutamol fixo a cada 4 horas e prednisona.** Esse é um esquema de saída de crise, para quem ainda tem broncoespasmo. Sem sibilos, o horário fixo não tem função.\n\nA combinação também mantém o defeito de base: nenhum corticoide inalatório no plano. O uso elevado de broncodilatador curto aparece no Tratado como fator de risco para exacerbação e morte [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 20, p. 319]].",
+   "D": "**Formoterol+budesonida fixo a cada 8 horas e prednisona.** O inalador está certo e o esquema, errado. O uso fixo dessa combinação é para asma moderada em diante, duas vezes ao dia, e não três [[Nelson, 22ª ed., cap. 185, p. 1398]].\n\nPara asma leve e controlada no momento, a dose diária seria excesso. E a prednisona, de novo, não encontra crise para tratar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 11 (Asma: abordagem ambulatorial)",
+    "pagina": "1172 e 1173 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 20 (Asma aguda)",
+    "pagina": "319 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 185 (Childhood Asthma)",
+    "pagina": "1398, 1399, 1402, 1405 e 1408"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 17 (Crise asmática)",
+    "pagina": "186"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "5": {
+  "alerta": "A alternativa B é a melhor, mas está escrita como regra. O Nelson avisa que mais da metade das crianças com asma leve a moderada tem VEF1 normal (22ª ed., cap. 185, p. 1391). Leia o item como \"é o achado que mostra a obstrução\", e não como \"está presente em todo asmático\".",
+  "conceito": "### Diagnóstico em duas pernas\n\nA asma se define por sintomas que variam no tempo e por ==limitação variável do fluxo expiratório== [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 181]]. Uma perna é a história. A outra é a função pulmonar, quando a idade permite.\n\n### A história\n\nOs sintomas são chiado, falta de ar, aperto no peito e ==tosse==. A tosse seca e repetida pode até ser a queixa principal na criança, e piora à noite [[Nelson, 22ª ed., cap. 185, p. 1387, 1388]].\n\nNo consultório, ==o exame costuma ser normal==. A expiração forçada às vezes revela um sibilo escondido, mas só às vezes [[cap. 185, p. 1389]].\n\n### A espirometria\n\n| Medida | O que se espera na asma |\n|---|---|\n| VEF1 | Baixo em relação ao previsto, ou normal |\n| VEF1/CVF | ==Abaixo do limite inferior da normalidade== |\n| CVF | Em geral preservada |\n| Após broncodilatador | ==Aumento do VEF1 acima de 12%== |\n\nOs valores da espirometria estão no Nelson [[cap. 185, p. 1391]], e o corte de resposta ao broncodilatador, no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1168]]. A relação VEF1/CVF cai porque o ar sai devagar, embora o volume total seja quase o mesmo.\n\nExame normal fora da crise ==não exclui asma==. A falta de resposta ao broncodilatador também não.\n\n### Quando a criança é pequena\n\nMenores de 5 anos, em sua maioria, não conseguem fazer a espirometria. Neles pesam a história de sibilância repetida, a atopia pessoal e a asma nos pais [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1170]]. Melhora clara em até 10 minutos depois do broncodilatador inalado ==reforça a suspeita== no próprio consultório [[Nelson, 22ª ed., cap. 185, p. 1389]].\n\n### O óxido nítrico exalado\n\nO FeNO é uma medida não invasiva da inflamação alérgica, eosinofílica. Ajuda a apoiar o diagnóstico em quem ainda não foi tratado e a prever a resposta ao corticoide inalatório. Sozinho, não fecha asma, porque ==também sobe na rinite alérgica== [[Nelson, 22ª ed., cap. 185, p. 1392]].\n\n> **Na prova:** VEF1/CVF baixa com melhora após broncodilatador é a assinatura da asma na espirometria.",
+  "correta": "**B: O VEF1 e a relação VEF1/CVF encontram-se reduzidos abaixo do limite inferior da normalidade.** São os dois números que mostram limitação ao fluxo de ar. A tabela do Nelson traz exatamente esses critérios para a espirometria na asma [[Nelson, 22ª ed., cap. 185, p. 1391]].\n\nO passo que completa o raciocínio é a reversão com broncodilatador, porque a asma é uma obstrução que varia.",
+  "incorretas": {
+   "A": "**A tosse não faz parte dos sintomas.** A primeira metade da frase está certa e a segunda a derruba. A definição da Soperj inclui sibilos, falta de ar, aperto no peito e tosse [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 181]].\n\nNa criança, ela merece ainda mais atenção. O Nelson descreve a asma por episódios repetidos de tosse seca e sibilos expiratórios [[Nelson, 22ª ed., cap. 185, p. 1387]].",
+   "C": "**Sibilo persistente à expiração forçada.** O exame normal entre as crises está correto. O adjetivo \"persistente\" é que estraga o item.\n\nA manobra pode trazer à tona um sibilo que a respiração calma não mostrava, e o Nelson usa a expressão \"às vezes\" [[Nelson, 22ª ed., cap. 185, p. 1389]]. Sibilo fixo, sempre presente, faz pensar em outra causa, como corpo estranho ou compressão da via aérea.",
+   "D": "**FeNO não indica inflamação eosinofílica.** É o contrário. O exame existe para isso: estimar, pelo ar exalado, a inflamação alérgica das vias aéreas [[Nelson, 22ª ed., cap. 185, p. 1392]].\n\nO Tratado o coloca no eixo funcional do diagnóstico, junto da espirometria e da medida da hiper-responsividade [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1168]]. A limitação verdadeira é outra: valor alto isolado não confirma asma."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 185 (Childhood Asthma)",
+    "pagina": "1387 a 1389, 1391 e 1392"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 11 (Asma: abordagem ambulatorial)",
+    "pagina": "1168 e 1170 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 17 (Crise asmática)",
+    "pagina": "181"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "8": {
+  "alerta": "A questão trata de DPOC, doença de adulto, e os livros de pediatria só sustentam a parte da ventilação. Eles confirmam que a alternativa A é falsa e que a B é verdadeira (Tratado da SBP, 6ª ed., vol. 2, p. 1079 e 1121). As taxas de mortalidade das alternativas C e D não aparecem neles e ficam sem confirmação aqui.",
+  "conceito": "### O problema está na saída do ar\n\nNa obstrução grave, o ar entra com dificuldade e ==sai com mais dificuldade ainda==. Se a próxima inspiração começa antes do fim da expiração, sobra ar no alvéolo. Essa sobra gera uma pressão residual, a ==auto-PEEP== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076]].\n\nO raciocínio vale para asma, bronquiolite e doença pulmonar obstrutiva crônica: muda a causa, e a mecânica é a mesma.\n\n### O que a auto-PEEP provoca\n\n- **Esforço maior para disparar o aparelho:** o paciente precisa vencer a pressão presa antes de puxar o ar [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 5, p. 1121]].\n- **Queda do retorno venoso:** a pressão no tórax sobe e pode haver ==hipotensão==.\n- **Risco de barotrauma:** áreas sadias ficam distendidas demais.\n\n### Como ventilar o obstrutivo\n\n| Ajuste | Direção | Motivo |\n|---|---|---|\n| Frequência | ==Baixa== | Sobra tempo para esvaziar |\n| Tempo inspiratório | Curto | Deixa mais tempo para expirar |\n| Relação I:E | ==1:3 ou mais== | Expiração longa |\n| Gás carbônico | Tolerar elevação | Normalizar custa hiperinsuflação |\n\nSão os parâmetros do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1079]]. O livro da Santa Casa chega ao mesmo lugar, com relação de 1:3 a 1:5 e pelo menos três constantes de tempo na expiração [[UTI Pediátrica, 1ª ed., cap. 94, p. 1453]].\n\n### Como medir e corrigir\n\nA auto-PEEP aparece na ==pausa expiratória==: o fluxo para, as pressões se igualam e o excesso sobre a PEEP ajustada é lido no aparelho. Reduzir a frequência ou o tempo inspiratório ajuda a esvaziar [[Nelson, 22ª ed., cap. 86, p. 629]].\n\nUma PEEP externa bem escolhida também pode ajudar, por manter a via aérea aberta na expiração. O livro da Santa Casa sugere começar com 5 cmH2O e ir até 50 a 80% da auto-PEEP medida [[UTI Pediátrica, 1ª ed., cap. 94, p. 1453]].\n\n### O que não perseguir\n\nGasometria normal não é a meta. O objetivo é ==oxigenar, descansar o músculo e evitar a hiperinsuflação== enquanto o remédio abre o brônquio. O Tratado aceita pH a partir de 7,15 nessa fase [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1079]].\n\n> **Na prova:** pulmão obstruído no ventilador pede frequência baixa e expiração longa.",
+  "correta": "**A: Fornecer um tempo expiratório prolongado não faz parte da estratégia de ventilação.** Esta é a frase falsa, e por isso responde ao pedido da incorreta. Prolongar a expiração é o centro do ajuste no paciente obstrutivo.\n\nO Tratado manda aumentar o tempo expiratório, com relação de 1:3 ou mais, e aceitar gás carbônico mais alto [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1079]]. Sem esse tempo, o ar se acumula a cada ciclo.",
+  "incorretas": {
+   "B": "**Auto-PEEP e esforço para disparar.** A frase é verdadeira. Para o ventilador perceber a respiração, o paciente precisa baixar a pressão da via aérea. Com ar preso, ele parte de um ponto mais alto.\n\nO Tratado descreve essa carga extra: a pressão residual tem de ser superada antes de o fluxo começar, e o esforço cresce [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 5, p. 1121]]. Na beira do leito, isso aparece como tentativas que o aparelho não acompanha.",
+   "C": "**Mortalidade de 17 a 30% em ventilação mecânica.** A banca considera a frase verdadeira. O número vem da literatura de adultos, e os livros de pediatria não o trazem.\n\nO sentido geral combina com o que se vê na criança obstrutiva: a mortalidade sobe quando a ventilação invasiva se torna necessária, mas adiá-la pode terminar em parada [[UTI Pediátrica, 1ª ed., cap. 94, p. 1451]]. Diante de porcentagens assim, procure antes um erro de conceito em outra alternativa.",
+   "D": "**Mortalidade de 60% no ano seguinte em maiores de 65 anos.** Também é dada como verdadeira pela banca, e também é dado de geriatria, fora do alcance dos livros de pediatria.\n\nPara resolver a questão, não era preciso conhecer a porcentagem. A alternativa sobre tempo expiratório contraria a fisiologia da obstrução, e essa contradição já decide a resposta sem depender de estatística."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 1 (Princípios de ventilação mecânica invasiva)",
+    "pagina": "1076 e 1079 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 5 (Asma aguda grave)",
+    "pagina": "1121 da edição digital"
+   },
+   {
+    "livro": "UTI Pediátrica, Santa Casa de São Paulo",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. 94 (Ventilação mecânica em pacientes com patologias pulmonares obstrutivas)",
+    "pagina": "1451 e 1453"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 86 (Mechanical Ventilation)",
+    "pagina": "629"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "### O que é bronquiectasia\n\nÉ a ==dilatação anormal do brônquio com distorção da sua arquitetura==. Costuma ser o fim de um ciclo: secreção parada, infecção, inflamação e parede destruída [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 6, p. 942, 943]].\n\n### Dois mecanismos diferentes\n\n| Tipo | O que dilata o brônquio |\n|---|---|\n| Inflamatória | Parede enfraquecida por infecção e obstrução |\n| ==De tração== | Pulmão em volta fibrosado, que puxa a parede para fora |\n\nNa segunda, a doença principal está no parênquima. O Nelson a lista entre os sinais de ==fibrose pulmonar== na pneumonite de hipersensibilidade, ao lado do faveolamento [[Nelson, 22ª ed., cap. 448, p. 2614]].\n\n### As três formas na tomografia\n\n- **Cilíndrica:** contorno regular, sem afinar em direção à periferia. Dá as imagens em ==trilho de trem== e em anel de sinete. É a mais leve.\n- **Varicosa:** contorno irregular, em contas.\n- **Sacular ou cística:** cistos agrupados, por vezes com líquido. É a mais grave.\n\nA classificação e as imagens estão no Nelson [[cap. 452, p. 2658, 2659]]. A forma cilíndrica leve ==pode regredir na criança==, e por isso o diagnóstico cedo compensa [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 6, p. 942]].\n\n### Clínica e exames\n\nTosse produtiva por mais de 8 semanas é o sinal que levanta a suspeita. A radiografia pode ser normal, e a ==tomografia de alta resolução é o exame de escolha==. O teste do suor entra na primeira linha, porque a fibrose cística é causa importante [[cap. 6, p. 946]].\n\n### Exacerbação\n\nO que define a piora é a tosse úmida mais frequente, com escarro em maior quantidade ou de outra cor. ==A febre pode ou não aparecer== [[cap. 6, p. 945]].\n\n### Tratamento em uma linha\n\nLimpar a via aérea com fisioterapia, tratar a infecção com antibiótico guiado por cultura e ==corrigir a causa==. Nas crianças, hemófilo não tipo b, pneumococo e moraxela estão entre os germes mais comuns [[Nelson, 22ª ed., cap. 452, p. 2659]].\n\n> **Na prova:** trilho de trem é cilíndrica, contas é varicosa, cacho de cistos é sacular, e fibrose em volta é tração.",
+  "correta": "**A: As bronquiectasias de tração referem-se à dilatação das vias aéreas decorrente da distorção do parênquima devido à fibrose pulmonar.** O nome explica o mecanismo: o tecido cicatricial encolhe e puxa o brônquio, que se abre.\n\nO Nelson coloca a bronquiectasia de tração na mesma lista das opacidades reticulares e do faveolamento, os marcadores tomográficos de fibrose [[Nelson, 22ª ed., cap. 448, p. 2614]]. Ela aponta para doença intersticial, e não para infecção repetida.",
+  "incorretas": {
+   "B": "**Restrição leve a moderada como padrão frequente.** Bronquiectasia é doença de via aérea, cheia de secreção. O muco e a parede doente atrapalham a passagem do ar, o que leva à obstrução. O Tratado a cita em primeiro lugar entre os padrões possíveis [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 6, p. 942]].\n\nO Nelson admite padrão obstrutivo, restritivo ou misto [[Nelson, 22ª ed., cap. 452, p. 2658]]. A restrição existe, sobretudo quando há perda de volume, mas apresentá-la como o achado típico inverte a ordem.",
+   "C": "**Exacerbação com febre alta na maioria dos casos.** O começo está certo: muda o escarro, aumenta a tosse. A febre alta como regra é que não procede.\n\nO Tratado diz que a piora pode estar associada a febre, dor torácica e dispneia [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 6, p. 945]]. Nos critérios do Nelson, a febre nem aparece entre os itens maiores ou menores [[Nelson, 22ª ed., cap. 452, p. 2659]]. Esperar por ela atrasa o antibiótico.",
+   "D": "**Trilho de trem nas varicosas.** O sinal é da forma cilíndrica. Duas paredes paralelas, sem afinar, desenham os trilhos.\n\nNa varicosa, há pontos de constrição que deixam o contorno irregular, como uma veia varicosa ou um cordão de contas [[Nelson, 22ª ed., cap. 452, p. 2658, 2659]]. A troca entre as duas formas é uma pegadinha comum em questão de imagem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 6 (Bronquiectasias)",
+    "pagina": "942, 943, 945 e 946 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 452 (Bronchiectasis)",
+    "pagina": "2658 e 2659"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 448 (Immune and Inflammatory Lung Disease)",
+    "pagina": "2614"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "10": {
+  "alerta": "O gabarito é D e tem apoio firme. A alternativa C fica em zona cinzenta: o Nelson recomenda oseltamivir, e não zanamivir, para o paciente hospitalizado (22ª ed., cap. 305, p. 2023), mas nenhum dos livros usados aqui traz comparação direta de eficácia entre os dois nesse grupo.",
+  "conceito": "### Quem são os antivirais\n\nTrês deles bloqueiam a neuraminidase, a enzima que libera o vírus da célula. O quarto, o baloxavir, age em outra enzima.\n\n| Droga | Via | Age em | Idade para tratar |\n|---|---|---|---|\n| ==Oseltamivir== | Oral | A e B | Desde o nascimento |\n| Zanamivir | Inalatória | A e B | 7 anos ou mais |\n| Peramivir | Venosa, dose única | A e B | 6 meses ou mais |\n| Baloxavir | Oral, dose única | A e B | 5 anos ou mais |\n\nA tabela é do Red Book [[Red Book 2024, p. 516]], que aponta o ==oseltamivir como preferido== para influenza A e B [[Red Book 2024, p. 515]]. Para o peramivir, há menos pacientes estudados com o tipo B.\n\n### Quem tratar\n\nNo Brasil, o antiviral é indicado na ==síndrome respiratória aguda grave== e nos grupos de risco. Entram aí os menores de 5 anos, as gestantes, as puérperas, os cardiopatas e os pneumopatas crônicos [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 547, 551]].\n\n### Quando começar\n\nO maior benefício está nas ==primeiras 48 horas==. Não se espera o exame para iniciar. Passado esse prazo, o tratamento ainda pode ajudar, e segue recomendado em três situações: internados, casos graves ou complicados e pessoas de alto risco [[Nelson, 22ª ed., cap. 305, p. 2023]].\n\nO Red Book tem a mesma regra: toda criança internada com suspeita recebe antiviral, ==não importa há quantos dias está doente== [[Red Book 2024, p. 515]].\n\n### Cuidados com o zanamivir\n\nEle pode causar ==broncoespasmo==. Por isso, não se recomenda na asma e em outras doenças respiratórias crônicas [[Red Book 2024, p. 517]]. É opção para quem não tolera o oseltamivir pelo estômago.\n\n### Como se usa o oseltamivir\n\nSão duas tomadas ao dia por 5 dias, com dose pelo peso na criança e ==75 mg por tomada no adulto== e acima de 40 kg. O efeito adverso mais comum é o vômito, em cerca de 5% das crianças tratadas [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]. Nos internados graves, o curso pode passar de 5 dias.\n\n> **Na prova:** internado com influenza recebe oseltamivir, mesmo depois das 48 horas.",
+  "correta": "**D: Em pacientes internados com pneumonia por influenza, o oseltamivir é recomendado, mesmo tardiamente.** A janela de 48 horas serve para o caso leve, fora do hospital. Na doença grave, o vírus ainda pode estar se multiplicando, e vale tratar.\n\nO Nelson recomenda oseltamivir por via oral ou por sonda aos hospitalizados e admite tratamento mais longo nos quadros graves [[Nelson, 22ª ed., cap. 305, p. 2023]]. A pneumonia já coloca o paciente nesse grupo, e a internação, sozinha, também.",
+  "incorretas": {
+   "A": "**Eficazes para A, mas não para B.** Os três inibidores da neuraminidase agem nos dois tipos, porque ambos dependem dessa enzima. O Red Book registra \"A e B\" para todos [[Red Book 2024, p. 516]].\n\nA diferença que existe é de grau, e não de sim ou não. O baloxavir, por exemplo, mostrou atividade maior contra o tipo B do que o oseltamivir. Nada disso deixa o paciente com influenza B sem tratamento.",
+   "B": "**Gestante e oseltamivir.** A gravidez aumenta o risco de doença grave, e por isso ela está entre os grupos que devem receber o antiviral [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 547]]. O principal medicamento, nesse mesmo capítulo, é o oseltamivir.\n\nQuem fica de lado na gestação é o baloxavir, por falta de dados [[Red Book 2024, p. 516]]. O Nelson também coloca a adolescente grávida ou no pós-parto na lista de quem tem tratamento recomendado [[Nelson, 22ª ed., cap. 305, p. 2023]].",
+   "C": "**Zanamivir inferior no hospitalizado.** A frase afirma uma comparação de eficácia, e a banca a considerou errada. Os livros não mostram essa disputa direta.\n\nO que eles sustentam é uma preferência prática: o oseltamivir pode ir por sonda, enquanto o zanamivir depende de inalação e pode fechar o brônquio [[Red Book 2024, p. 517]]. Preferir um remédio por via e segurança não prova que o outro seja menos eficaz."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024",
+    "capitulo": "Influenza",
+    "pagina": "515 a 517"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 305 (Influenza Viruses)",
+    "pagina": "2023"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "547, 551 e 552"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "12": {
+  "alerta": "O tumor de Pancoast é doença de adulto e não é descrito nos livros de pediatria usados aqui. Eles permitem provar que a afirmativa III é falsa, porque Horner tem miose, e não midríase (Tratado da SBP, 6ª ed., vol. 2, p. 634). As afirmativas I e II foram conferidas só pela anatomia do plexo braquial, e a lista de costelas e estruturas invadidas fica sem confirmação.",
+  "conceito": "### Um endereço que explica tudo\n\nO tumor do sulco superior cresce no ápice do pulmão. O quadro clínico vem ==dos vizinhos que ele invade==, e não do pulmão. Conhecer a anatomia do ápice basta para prever os sintomas, mesmo sem decorar a síndrome. É assim que se julga cada afirmativa.\n\n| Vizinho atingido | O que aparece |\n|---|---|\n| Raízes baixas do plexo braquial, C8 e T1 | ==Dor e perda sensitiva no lado ulnar== do antebraço e da mão, fraqueza da mão |\n| Cadeia simpática cervical | ==Síndrome de Horner== |\n| Costelas e vértebras | Dor no ombro e na parede do tórax |\n\n### Horner em três palavras\n\nQuando o simpático falha, o olho perde o que o mantinha aberto e a pupila perde quem a dilatava. O resultado é ==ptose, miose e anidrose== do mesmo lado [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 8, p. 634]].\n\nO olho também parece mais fundo, com ==enoftalmia aparente==, porque a pálpebra cai e a inferior sobe um pouco [[Nelson, 22ª ed., cap. 662, p. 3923]]. Pupila grande com ptose é outro problema: sugere lesão do terceiro nervo craniano. O Nelson separa bem as duas situações, com ==midríase no terceiro nervo e miose no Horner== [[cap. 79, p. 556]].\n\n### O modelo pediátrico da mesma anatomia\n\nO recém-nascido com lesão baixa do plexo mostra a mesma ligação. Na paralisia de Klumpke, a mão fica fraca, há ==perda de sensibilidade no lado ulnar== e, se T1 é atingida, surge Horner do mesmo lado [[Cloherty, 9ª ed., cap. 6, p. 98]].\n\n### E na criança com Horner sem parto difícil?\n\nPense em massa cervical ou torácica. O ==neuroblastoma== nasce na cadeia simpática e é a causa a afastar: em alguns lactentes, o olho é o primeiro sinal do tumor. A investigação inclui imagem de cabeça, pescoço e tórax e catecolaminas na urina [[Nelson, 22ª ed., cap. 662, p. 3923]]. Carcinoma brônquico existe na infância, mas é raro: representa de 10 a 15% dos tumores malignos do pulmão nessa idade [[cap. 460, p. 2702]].\n\n> **Na prova:** Horner é olho caído, pupila pequena e pele seca. Se a frase trouxer midríase ou exoftalmia, está errada.",
+  "correta": "**C: Apenas as afirmativas I e II estão corretas.** A I localiza o tumor no ápice e cita os vizinhos dessa região. A II descreve a dor que nasce no ombro e desce para a borda ulnar da mão, território das raízes C8 e T1.\n\nA III cai por duas trocas: exoftalmia no lugar de enoftalmia e midríase no lugar de miose. O Tratado define Horner por ptose, miose e anidrose do mesmo lado [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 8, p. 634]].",
+  "incorretas": {
+   "A": "**Só a I.** Quem marcou esta alternativa desconfiou da dor na mão. A ligação faz sentido: o ápice do pulmão encosta nas raízes baixas do plexo braquial, e elas levam a sensibilidade do lado ulnar.\n\nA lesão baixa do plexo no recém-nascido mostra o mesmo território, com perda sensitiva ulnar no antebraço e na mão [[Cloherty, 9ª ed., cap. 6, p. 98]]. A afirmativa II, portanto, também é verdadeira.",
+   "B": "**Só a II.** Aceita a síndrome dolorosa e recusa a anatomia que a explica. A dor existe porque o tumor alcança o plexo, as costelas e as vértebras vizinhas, que são o conteúdo da afirmativa I.\n\nAs duas frases andam juntas: uma traz o lugar e a outra, a consequência. Rejeitar a primeira deixaria a segunda sem causa.\n\nO Nelson lembra que tumor em qualquer ponto do trajeto simpático, do tronco cerebral ao pescoço, pode causar Horner [[Nelson, 22ª ed., cap. 662, p. 3923]]. No ápice do pulmão vale a mesma lógica de vizinhança.",
+   "D": "**I e III.** A primeira está certa. A terceira usa o nome certo com sinais errados, um truque que pega quem lê depressa.\n\nA lesão do simpático pode mesmo causar Horner, e essa parte da frase é boa. Mas a pupila fica pequena, porque faltou o estímulo que a dilata [[Nelson, 22ª ed., cap. 79, p. 556]]. Pupila dilatada com ptose levaria a investigar o terceiro nervo craniano."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 8 (Neoplasias no lactente)",
+    "pagina": "634 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "556"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 460 (Pulmonary Tumors)",
+    "pagina": "2702"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 662 (Abnormalities of Pupil and Iris)",
+    "pagina": "3923"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 6 (Birth Trauma)",
+    "pagina": "98 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "### Um canal, vários órgãos\n\nA fibrose cística é uma doença ==autossômica recessiva==. O defeito está na proteína CFTR, que regula a passagem de cloreto e bicarbonato nas células epiteliais [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]]. Sem ela, as secreções ficam espessas e entopem os ductos.\n\n| Órgão | O que acontece |\n|---|---|\n| Pulmão | Muco parado, infecção crônica, ==bronquiectasias== |\n| Pâncreas | Ductos obstruídos, má absorção, diabetes |\n| Intestino | Íleo meconial, obstrução distal |\n| Fígado | Bile espessa, cirrose |\n| Glândula do suor | Perda de sal, alcalose metabólica |\n\n### Quem manda no prognóstico\n\nO pâncreas costuma dar os primeiros sinais, mas a velocidade da ==doença pulmonar é o principal determinante== de morbidade e mortalidade [[Nelson, 22ª ed., cap. 454, p. 2667]]. Bronquite, bronquiectasia e, no fim, insuficiência respiratória formam essa sequência.\n\n### As bactérias seguem a idade\n\n- **Criança pequena:** ==S. aureus e H. influenzae== são os mais encontrados.\n- **Com o passar dos anos:** cresce a ==Pseudomonas aeruginosa==, que forma biofilme e, na forma mucoide, é muito difícil de erradicar.\n\nOs dados são do Nelson [[cap. 454, p. 2670]]. No Brasil, a colonização por essa bactéria é mais precoce que nos países desenvolvidos, onde costuma ocorrer entre 5 e 6 anos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 890]].\n\n### O diabetes da fibrose cística\n\nAtinge cerca de 20% dos adolescentes e ==40 a 50% dos adultos==. A triagem é anual, com teste de tolerância à glicose, a partir dos 10 anos [[Nelson, 22ª ed., cap. 454, p. 2669]]. A hemoglobina glicada não é sensível o bastante. O tratamento é insulina, sem cortar as calorias da dieta [[cap. 454, p. 2677]].\n\n### Quando desconfiar\n\nTriagem neonatal alterada, íleo meconial, esteatorreia com ganho de peso ruim, prolapso retal e doença pulmonar crônica sem outra explicação [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]]. O ==teste do suor== confirma a suspeita, e todo lactente com prolapso retal deve fazê-lo [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 895]].\n\n> **Na prova:** recessiva, quem mata é o pulmão, e o escarro cresce estafilococo, hemófilo e pseudomonas.",
+  "correta": "**D: S. aureus, H. influenzae e P. aeruginosa são frequentemente cultivados no escarro de pacientes com fibrose cística.** São os três nomes clássicos, e o Tratado os lista entre os que colonizam a via aérea depois que o muco para de circular [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 890]].\n\nA cultura periódica guia o antibiótico. Achar a P. aeruginosa cedo importa, porque a infecção crônica por ela traz mais exacerbações e internações mais longas.",
+  "incorretas": {
+   "A": "**Autossômica dominante.** O restante da frase é bom, pois a doença atinge vários epitélios. O erro está na herança, que é recessiva [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]].\n\nNa prática, isso muda o aconselhamento. Os pais costumam ser portadores sem sintomas, e o risco de repetição na herança recessiva é de um em quatro a cada gestação [[Nelson, 22ª ed., cap. 97, p. 740]]. História familiar negativa não afasta o diagnóstico.",
+   "B": "**Maior morbimortalidade pelo pâncreas.** O pâncreas pesa na nutrição, e a desnutrição piora o pulmão. Ainda assim, o desfecho é ditado pela via aérea.\n\nO Nelson afirma que a progressão da doença pulmonar é o principal determinante de morbidade e mortalidade [[Nelson, 22ª ed., cap. 454, p. 2667]]. A insuficiência pancreática tem reposição de enzimas, enquanto a destruição do brônquio avança.",
+   "C": "**Diabetes em menos de 30% dos adultos.** O número subestima o problema. O Nelson fala em 40 a 50% dos adultos com fibrose cística [[Nelson, 22ª ed., cap. 454, p. 2669]].\n\nE esse é o conjunto de todos os adultos. Entre os que têm comprometimento pancreático, não há razão para esperar menos. A taxa perto de 20% descreve os adolescentes, e pode ser a origem da confusão."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "889, 890, 892 e 895 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2667, 2669, 2670 e 2677"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 97 (Patterns of Genetic Transmission)",
+    "pagina": "740"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ }
+}

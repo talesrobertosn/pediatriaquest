@@ -1,0 +1,195 @@
+{
+ "15": {
+  "alerta": "O paciente é idoso com DPOC, e os livros usados são de pediatria. Eles sustentam a falta de antiviral de rotina, o uso restrito de antibiótico e a transmissão por contato. A meta de saturação de 88 a 92% na DPOC e o broncodilatador nesse adulto não foram confirmados por eles. O boletim citado no enunciado não serviu de base.",
+  "conceito": "O VSR ficou famoso pelo bebê que chia. No outro extremo da vida, ele também descompensa pulmões que já trabalhavam no limite.\n\n### Por que o idoso adoece mais\n\nA imunidade contra o VSR não dura, e a pessoa se reinfecta a vida inteira. No adulto saudável, isso vira um resfriado. A doença grave da via respiratória inferior aparece em ==idosos, sobretudo com doença cardíaca ou pulmonar==, e em imunodeprimidos [[Red Book 2024, p. 714]].\n\n### O que oferecer\n\n| Medida | Vale a pena? | Motivo |\n|---|---|---|\n| Oxigênio e suporte | Sim | Sustentam o paciente enquanto o vírus passa |\n| Broncodilatador | Sim, pela DPOC | Trata a obstrução da doença de base |\n| Oseltamivir | Não | Age contra influenza |\n| Ribavirina de rotina | Não | Pouco benefício, custo e toxicidade |\n| Antibiótico | Só com sinal de infecção bacteriana | Não age no vírus |\n\nO oseltamivir ==não tem atividade relevante contra outros vírus respiratórios== [[Nelson, 22ª ed., cap. 292, p. 1956]]. O uso rotineiro de ribavirina em aerossol não é recomendado, e antibiótico só entra quando há evidência de infecção bacteriana junto [[Red Book 2024, p. 716]]. Essas duas orientações foram escritas para crianças.\n\n### Um cuidado com o broncodilatador\n\nNa bronquiolite do lactente, beta-agonista não é recomendado [[Red Book 2024, p. 716]]. Não leve essa regra para o idoso com DPOC. Neste caso, trata-se a exacerbação da doença crônica, que tem broncoespasmo.\n\n### Oxigênio com teto\n\nQuem retém gás carbônico pode piorar com oxigênio em excesso. Por isso o alvo da DPOC é mais baixo que o habitual. O Nelson aceita ==saturação de 88 a 92% na doença pulmonar grave== em ventilação [[Nelson, 22ª ed., cap. 86, p. 627]]. É um apoio indireto para a faixa pedida na questão.\n\n### Como o vírus se espalha\n\nEle passa por gotículas grandes, de perto, e pelas mãos que tocam superfícies. Sobrevive horas em objetos e cerca de meia hora nas mãos [[Red Book 2024, p. 714]]. ==Higiene das mãos e precaução de contato e gotículas== são o centro do controle [[Red Book 2024, p. 716]].\n\n> **Na prova:** VSR confirmado e sem sinal de bactéria pede suporte. Vacina é para antes, não para a hora da falta de ar.",
+  "correta": "**A: o quadro clínico é compatível com exacerbação de DPOC secundária à infecção por VSR; o manejo prioritário na emergência baseia-se em suporte de oxigenoterapia para manter a saturação entre 88-92%, broncodilatação inalatória e suporte clínico, não havendo indicação de antiviral específico para o VSR nem de antibioticoterapia empírica sem evidência de infecção bacteriana secundária.** A opção junta suporte e contenção de remédios inúteis.\n\nO Red Book confirma os dois \"nãos\": nem ribavirina de rotina, nem antibiótico sem evidência de bactéria [[Red Book 2024, p. 716]].",
+  "incorretas": {
+   "B": "**Oseltamivir com ribavirina.** O oseltamivir bloqueia a neuraminidase da influenza, e o VSR não responde a ele [[Nelson, 22ª ed., cap. 292, p. 1956]]. Ele seria iniciado se o painel mostrasse influenza, ou antes do resultado, em um quadro gripal grave.\n\nA ribavirina inalada não reduziu o tempo de internação nem a necessidade de ventilação nos estudos em crianças [[Red Book 2024, p. 716]]. Falar em \"redução da mortalidade\" não tem apoio.",
+   "C": "**Ceftriaxona e azitromicina obrigatórias.** A justificativa é falsa: o VSR sozinho pode, sim, atingir a via respiratória inferior e causar doença grave em idosos com doença cardiopulmonar [[Red Book 2024, p. 714]].\n\nO antibiótico entraria com sinais de bactéria, como escarro que se torna purulento, consolidação nova ou piora depois de uma melhora. Aqui a secreção é mucoide e o painel aponta só o vírus.",
+   "D": "**Vacina na admissão.** Existem vacinas contra o VSR licenciadas para adultos mais velhos [[Nelson, 22ª ed., cap. 307, p. 2031]]. Elas previnem, porque precisam de tempo para gerar anticorpos.\n\nAplicada com o vírus já instalado, a vacina não freia a multiplicação. O paciente deve ser orientado a se vacinar depois de recuperado, conforme a indicação para a idade e a doença de base.",
+   "E": "**Só aerossóis de longa distância.** A transmissão descrita é por contato direto ou próximo com secreções, gotículas grandes e autoinoculação pelas mãos [[Red Book 2024, p. 714]]. O Tratado da SBP considera pouco importante a via de pequenas partículas [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 2, p. 907]].\n\nDispensar a higiene das mãos é a parte mais perigosa da frase. Quarto com pressão negativa é medida para doenças de transmissão aérea, como tuberculose e sarampo."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024 a 2027",
+    "capitulo": "Respiratory Syncytial Virus",
+    "pagina": "714 e 716"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 86 (Mechanical Ventilation), cap. 292 (Principles of Antiviral Therapy) e cap. 307 (Respiratory Syncytial Virus)",
+    "pagina": "627, 1956 e 2031"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 2 (Bronquiolite viral aguda)",
+    "pagina": "907 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "22": {
+  "conceito": "A picada quase não dói e a criança não consegue abrir os olhos. Somada à urina escura, essa cena aponta para a cascavel antes de qualquer exame.\n\n### O que o veneno crotálico faz\n\n| Ação | O que acontece | O que se vê |\n|---|---|---|\n| Neurotóxica | Impede a liberação de acetilcolina | Ptose, visão turva, oftalmoplegia, fraqueza |\n| Miotóxica | Destrói fibra muscular | Mialgia, ==urina escura por mioglobina== |\n| Coagulante | Consome fatores da coagulação | Sangue que demora a coagular |\n\nAs ações neurotóxica e miotóxica estão descritas no livro da Santa Casa [[Santa Casa, 2ª ed., cap. 7, p. 127]]. A alteração da coagulação aparece em cerca de metade dos pacientes [[cap. 7, p. 130]].\n\n### Por que não é outra serpente\n\n- Botrópico (jararaca): é o mais comum no país. Dor, inchaço, sangramento e bolhas no local dominam.\n- Elapídico (coral): dá ptose e fraqueza, mas ==sem urina escura por destruição muscular== como marca.\n- Crotálico (cascavel): local quase limpo, face de miastenia e músculo destruído.\n\n### O que pedir, e por quê\n\nO rim é o órgão em perigo. A mioglobina o agride e, quando ele falha, o potássio liberado pelo músculo não sai. Por isso o painel inicial acompanha a cadeia inteira [[cap. 7, p. 130]]:\n\n- ==CK==, junto com DHL e transaminases: tamanho da lesão muscular.\n- Ureia e creatinina: função do rim.\n- Potássio, fósforo, cálcio e ácido úrico: efeito da destruição celular.\n- Testes de coagulação: ação coagulante do veneno.\n\n### O tratamento não espera o exame\n\nO diagnóstico é clínico. O soro anticrotálico é a medida principal: ==5 ampolas no caso leve, 10 no moderado e 20 no grave== [[cap. 7, p. 130]]. A Soperj usa os mesmos números [[Urgências e emergências pediátricas 2023 Soperj, cap. 58, p. 585]].\n\nHidratação generosa mantém a urina correndo e protege o túbulo. Os exames se repetem para mostrar se o músculo parou de sofrer e se o rim aguentou.\n\n> **Na prova:** ptose, mialgia e urina cor de coca-cola depois de picada pedem CK, rim, potássio e coagulação.",
+  "correta": "**B: creatinoquinase (CK), ureia, creatinina, potássio e testes de coagulação.** Cada exame vigia uma complicação do acidente crotálico: rabdomiólise, lesão renal, potássio alto e distúrbio da coagulação [[Santa Casa, 2ª ed., cap. 7, p. 130]].\n\nA criança já mostra as duas primeiras etapas, com mialgia difusa e urina escura. Saturação normal no começo não exclui piora, porque a fraqueza pode alcançar os músculos da respiração.",
+  "incorretas": {
+   "A": "**Amilase, lipase, transaminases e bilirrubinas.** Esse conjunto investiga pâncreas e fígado. As transaminases até sobem no acidente crotálico, mas porque existem dentro do músculo [[Santa Casa, 2ª ed., cap. 7, p. 130]].\n\nQuem as interpretasse sozinhas poderia pensar em hepatite. O painel deixa de fora o principal: função renal, potássio e coagulação. Amilase e lipase caberiam em uma dor abdominal forte com suspeita de pancreatite.",
+   "C": "**FAN, complemento, fator reumatoide e eletroforese.** São exames de doença autoimune, que levam dias e não mudam nenhuma decisão das próximas horas.\n\nA ptose que piora ao longo de semanas faria pensar em miastenia gravis. Aqui ela surgiu duas horas depois de uma picada. A cascavel produz uma fácies parecida porque o veneno age na mesma junção entre nervo e músculo [[Santa Casa, 2ª ed., cap. 7, p. 127, 130]].",
+   "D": "**Troponina, CK-MB, BNP e ecocardiograma.** É a investigação de lesão do coração. Ela tem lugar no escorpionismo grave, em que a descarga de catecolaminas pode levar a insuficiência cardíaca e edema pulmonar.\n\nEste menino tem pressão, frequência e saturação estáveis. O músculo atingido é o esquelético, e a CK total responde à pergunta [[Santa Casa, 2ª ed., cap. 7, p. 130]]. O eletrocardiograma ganharia valor se o potássio subisse.",
+   "E": "**Hemograma, PCR, VHS e hemoculturas.** Esse painel procura infecção. A criança não tem febre, e o quadro começou em horas, com sinais neurológicos.\n\nInfecção secundária preocupa mais no acidente botrópico, que destrói tecido no local. Na picada da cascavel, a lesão local é discreta [[Urgências e emergências pediátricas 2023 Soperj, cap. 58, p. 584]]. O hemograma pode acompanhar a avaliação, mas não vigia o rim nem o músculo."
+  },
+  "referencias": [
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 7 (Acidentes por animais peçonhentos na infância)",
+    "pagina": "127 e 130 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 58 (Mordeduras e acidentes com animais peçonhentos)",
+    "pagina": "584 e 585"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "30": {
+  "conceito": "Duas crostas na perna, coceira e colegas com o mesmo problema. O impetigo parece simples, mas o estreptococo segue nele um caminho diferente do que faz na garganta.\n\n### Primeiro a pele, depois a ferida\n\nNo impetigo estreptocócico, a bactéria passa de uma pessoa a outra por contato direto e ==coloniza a pele sadia antes da lesão== [[Red Book 2024, p. 787]]. Em média, isso acontece 10 dias antes. Depois basta uma picada, um arranhão ou a escabiose para abrir a porta. Já o estafilococo costuma sair do nariz, passar à pele normal e então infectar [[Nelson, 22ª ed., cap. 706, p. 4150]].\n\n### Crosta ou bolha?\n\n| Ponto | Não bolhoso | Bolhoso |\n|---|---|---|\n| Frequência | Mais de 70% dos casos | Menos comum |\n| Agente | S. aureus, S. pyogenes ou ambos | ==Sempre S. aureus== |\n| Lesão | Vesícula que vira crosta cor de mel | Bolha flácida e transparente |\n| Mecanismo | Infecção em pele machucada | Toxina esfoliativa em pele íntegra |\n\nOs dados são do Nelson [[cap. 706, p. 4150]]. Nas duas formas a infecção é superficial e ==não deixa cicatriz== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 3, p. 1303]].\n\n### O que a sorologia mostra\n\nA antiestreptolisina O se eleva cerca de 2 semanas depois da faringite, e em geral ==não sobe depois das infecções de pele== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]]. Para comprovar infecção cutânea prévia, o melhor anticorpo isolado é o anti-DNase B [[Nelson, 22ª ed., cap. 559, p. 3191]].\n\nIsso muda a consulta da criança com edema e urina escura. Antiestreptolisina O normal não afasta nefrite depois de impetigo.\n\n### Tratar\n\n- Poucas lesões: limpeza, remoção das crostas e ==mupirocina, 3 vezes ao dia por 7 dias== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 3, p. 1304]].\n- Muitas lesões ou vários casos no grupo: antibiótico oral que cubra as duas bactérias, como cefalexina ou amoxicilina com clavulanato [[cap. 3, p. 1304]].\n- Afastar a criança por pelo menos 24 horas após o início do tratamento.\n\n> **Na prova:** garganta eleva a antiestreptolisina O. Pele pede anti-DNase B.",
+  "correta": "**E: anti-estreptolisina O não costuma atingir níveis séricos elevados após infecções cutâneas por S. pyogenes.** O Tratado diz que os títulos, em geral, não se elevam depois das infecções de pele [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 155]].\n\nO Nelson concorda e indica o anti-DNase B como o melhor anticorpo isolado para documentar a infecção cutânea [[Nelson, 22ª ed., cap. 559, p. 3191]]. A informação é útil quando surge glomerulonefrite semanas depois.",
+  "incorretas": {
+   "A": "**Orofaringe colonizada antes da pele.** A ordem está errada. No impetigo por estreptococo, a colonização da pele saudável é que costuma vir antes da lesão, por contato direto com outra pessoa [[Red Book 2024, p. 787]].\n\nO Nelson observa que o impetigo raramente acompanha infecção estreptocócica evidente da via aérea superior [[Nelson, 22ª ed., cap. 229, p. 1707]]. O caminho que começa nas vias aéreas lembra o estafilococo, que sai do nariz.",
+   "B": "**Lesão da derme com cicatriz.** O impetigo fica na camada superficial da pele e cura sem cicatriz [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 3, p. 1303]]. Pode restar uma mancha por algum tempo, que é alteração de cor, e não cicatriz.\n\nA descrição da opção combina com o ectima, uma piodermite ulcerada, vista em pernas e nádegas e causada principalmente pelo estreptococo [[cap. 3, p. 1306]]. Ele pode começar em um impetigo, e daí nasce a confusão.",
+   "C": "**Forma bolhosa como a mais clássica.** A bolha é assinatura do outro agente. O impetigo bolhoso é causado por S. aureus produtor de toxina esfoliativa, que descola a camada superficial da epiderme [[Nelson, 22ª ed., cap. 706, p. 4150]].\n\nO estreptococo aparece na forma não bolhosa, com crosta cor de mel. Mesmo nela, o S. aureus é hoje o agente mais encontrado, então a crosta não identifica a bactéria.",
+   "D": "**Sulfametoxazol-trimetoprim melhor que amoxicilina.** O S. pyogenes é muito sensível à penicilina, e nunca foram encontradas cepas resistentes [[Nelson, 22ª ed., cap. 229, p. 1709]]. Falta, então, a \"cepa resistente\" que daria vantagem à outra droga.\n\nO sulfametoxazol-trimetoprim ganha espaço quando se suspeita de S. aureus resistente à meticilina [[cap. 706, p. 4150]]. A pergunta, porém, trata do estreptococo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 3 (Piodermites)",
+    "pagina": "1303, 1304 e 1306 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica)",
+    "pagina": "155 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 229 (Group A Streptococcus), cap. 559 (Isolated Glomerular Diseases Associated with Recurrent Gross Hematuria) e cap. 706 (Cutaneous Bacterial Infections)",
+    "pagina": "1707, 1709, 3191 e 4150"
+   },
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024 a 2027",
+    "capitulo": "Group A Streptococcal Infections",
+    "pagina": "787"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "31": {
+  "conceito": "Três alunos com a bochecha inchada na mesma escola. A caxumba é a causa conhecida de parotidite em epidemia, e o controle depende de duas datas: quando se contagia e quando se adoece.\n\n### Como passa e por quanto tempo\n\nO vírus vai de pessoa a pessoa por ==secreções respiratórias e saliva== [[Red Book 2024, p. 611]]. O período de maior contágio começa 1 a 2 dias antes do inchaço e vai até 5 dias depois [[Nelson, 22ª ed., cap. 295, p. 1969]].\n\nEsse detalhe explica por que isolar o doente ajuda, mas não encerra o surto. Quando a bochecha incha, os colegas já foram expostos.\n\n### Os números que a prova cobra\n\n| Pergunta | Resposta |\n|---|---|\n| Incubação habitual | ==16 a 18 dias==, com variação de 12 a 25 |\n| Afastamento da escola | ==5 dias a partir do início do inchaço== |\n| Precaução no hospital | Padrão e gotículas |\n| Teste preferido | PCR em material da boca |\n\nIncubação e isolamento estão no Red Book [[Red Book 2024, p. 612]]. O afastamento escolar segue o mesmo prazo [[Red Book 2024, p. 613]].\n\n### O que oferecer aos contatos\n\n- ==Atualizar a vacina de todos== conforme a idade. Dada depois do contato, ela não garante proteção contra aquela exposição, mas protege nas próximas [[Red Book 2024, p. 613, 614]].\n- Imunoglobulina não funciona como prevenção na caxumba [[Red Book 2024, p. 614]].\n- Não é preciso dosar anticorpos antes. Vacinar quem já é imune não faz mal.\n\nNo Brasil, quem tem de 12 meses a 29 anos precisa de duas doses da tríplice viral, com 30 dias de intervalo, e completa o que faltar [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 38]]. A vacina deve ser adiada em quem está com suspeita da doença.\n\n### Por que ocorre em vacinados\n\nA proteção diminui com os anos, e o contato próximo e longo vence parte dela. Ainda assim, o vacinado adoece de forma mais leve e com menos complicações [[Red Book 2024, p. 611]].\n\n### O que vigiar no doente\n\nDepois da puberdade, orquite é a complicação mais relatada. Dor de cabeça forte e vômitos fazem pensar em meningite.\n\n> **Na prova:** caxumba demora mais de duas semanas para incubar, afasta por 5 dias e não tem imunoglobulina. O surto se responde com vacina.",
+  "correta": "**D: a transmissão ocorre por contato com secreções respiratórias, o período médio de incubação é de 16 a 18 dias e, em situações de surto, recomenda-se atualizar a vacinação dos contatos suscetíveis.** Os três pontos estão no Red Book: via, tempo e vacina [[Red Book 2024, p. 611, 612, 614]].\n\nNa escola, o próximo passo é conferir as cadernetas e completar as duas doses de tríplice viral de quem está em atraso [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 38]].",
+  "incorretas": {
+   "A": "**Aerossóis, 4 a 6 semanas e afastamento só com laboratório.** A caxumba é de gotículas e contato com saliva, e por isso a precaução hospitalar é para gotículas [[Red Book 2024, p. 613]]. A incubação não passa de 25 dias.\n\nEsperar o exame também atrapalha. O afastamento por 5 dias começa pela suspeita clínica, porque é nesse período que o aluno mais transmite. Um teste negativo não exclui a doença, sobretudo em vacinados.",
+   "B": "**Via fecal-oral, 6 a 8 dias e imunoglobulina para todos.** Nenhuma das três partes serve. O vírus sai pela saliva e pelas secreções respiratórias [[Red Book 2024, p. 611]], e a incubação passa do dobro do que a opção informa.\n\nA imunoglobulina não previne a caxumba depois da exposição [[Red Book 2024, p. 614]]. O engano pode vir do sarampo, em que ela tem uso após contato no suscetível que passou do prazo da vacina.",
+   "C": "**Contágio só depois da parotidite e vacina sem efeito.** O vírus já está na saliva até 7 dias antes do inchaço [[Nelson, 22ª ed., cap. 295, p. 1969]]. O intervalo de 10 a 14 dias fica curto para a média.\n\nA frase sobre a vacina é meia verdade. Ela não protege com segurança contra o contato que já aconteceu, mas corta as exposições seguintes. Em uma escola com casos em sequência, isso interfere na chegada de novos doentes.",
+   "E": "**Menos de 10 dias e IgG antes de vacinar.** A via de transmissão está certa, e a pressa em ler o resto faz cair no erro. A incubação mínima descrita é de 12 dias [[Red Book 2024, p. 612]].\n\nPedir IgG de todos atrasa a resposta ao surto e custa caro. A presença de IgG nem sempre prevê proteção [[Red Book 2024, p. 613]], e uma dose em quem já é imune não causa dano. A caderneta basta para decidir."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024 a 2027",
+    "capitulo": "Mumps",
+    "pagina": "611 a 614"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 295 (Mumps)",
+    "pagina": "1969"
+   },
+   {
+    "livro": "Ministério da Saúde, Calendário Nacional de Vacinação",
+    "edicao": "2026",
+    "capitulo": "Vacina sarampo, caxumba, rubéola",
+    "pagina": "38"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "34": {
+  "conceito": "A criança teve um resfriado há um mês, ou nem isso. Agora está com febre, dor abdominal, olhos vermelhos e pressão baixa. O vírus já saiu de cena, e quem adoece a criança é a resposta do próprio corpo.\n\n### Uma doença que chega atrasada\n\nA SIM-P é uma complicação pós-infecciosa e surge em geral ==2 a 6 semanas depois da infecção==. A infecção inicial costuma ter sido leve ou sem sintomas [[Red Book 2024, p. 325]]. O Nelson dá o mesmo intervalo [[Nelson, 22ª ed., cap. 208, p. 1545]].\n\nPor isso o RT-PCR pode vir negativo e a sorologia positiva. A ausência de história de covid-19 não afasta o diagnóstico: pergunte por contato em casa e na escola.\n\n### Quando pensar nela\n\nA definição de 2023 pede febre, gravidade que leve à internação, ==PCR de 3 mg/dL ou mais== e pelo menos dois destes grupos [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 327]]:\n\n| Grupo | Exemplos |\n|---|---|\n| Coração | Fração de ejeção abaixo de 55%, coronária dilatada, troponina alta |\n| Pele e mucosas | Exantema, conjuntivite, lábios e extremidades alterados |\n| Choque | Hipotensão documentada pela equipe |\n| Digestivo | Dor abdominal, vômitos, diarreia |\n| Sangue | Plaquetas ou linfócitos baixos |\n\nFalta ainda a prova de infecção recente ou de contato, e não pode haver outro diagnóstico mais provável.\n\n### Não é igual a KAWASAKI\n\nNa SIM-P, os pacientes costumam ser mais velhos e têm ==mais disfunção do músculo cardíaco==. A ferritina e o dímero D são mais altos, e as citopenias são mais intensas [[Nelson, 22ª ed., cap. 208, p. 1545]].\n\n### Tratar a inflamação\n\nCom acometimento cardíaco, o livro da Soperj indica ==imunoglobulina com corticoide== [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]]. Se há suspeita de infecção bacteriana, colhem-se culturas e inicia-se antibiótico amplo até o resultado.\n\n### Prevenir\n\nA vacina contra covid-19 se associa a menor risco de SIM-P [[cap. 31, p. 334]].\n\n> **Na prova:** SIM-P é a conta que chega 2 a 6 semanas depois. Trata-se a inflamação, e não o vírus.",
+  "correta": "**B: a maioria dos casos ocorre de duas a seis semanas da infecção ou contato com caso confirmado.** O Red Book define a SIM-P como complicação pós-infecciosa e usa esse mesmo intervalo [[Red Book 2024, p. 325]].\n\nA definição de caso aceita infecção documentada ou contato próximo nos últimos 60 dias [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 327]]. O prazo é mais largo de propósito, para não perder casos em que a data da infecção é incerta.",
+  "incorretas": {
+   "A": "**Remdesivir melhora a síndrome.** O remdesivir é antiviral e tem indicação na covid-19 aguda em pacientes selecionados [[Red Book 2024, p. 327]]. Na SIM-P a fase de multiplicação do vírus costuma ter passado.\n\nO dano vem da inflamação, e o tratamento descrito é feito com imunoglobulina e corticoide [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]]. Afirmar melhora com antiviral específico não encontra apoio nesses livros.",
+   "C": "**Isolamento até a resolução, sem olhar o RT-PCR.** O teste é justamente o que decide. O paciente internado com suspeita faz antígeno ou RT-PCR e, ==se o resultado for positivo==, fica em isolamento [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 331]].\n\nComo a doença aparece semanas depois, muitos já não transmitem. Manter todos isolados até a cura dificultaria a presença da família e o acesso a ecocardiograma e a terapia intensiva.",
+   "D": "**Vacina de mRNA aumentou os casos.** Os dados vão na direção contrária. Duas doses da vacina da Pfizer se associaram a menor probabilidade de SIM-P dos 5 aos 18 anos, e a maioria dos internados não era vacinada [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 334]].\n\nO Red Book resume que a vacina protege contra a síndrome [[Red Book 2024, p. 329]]. A opção pode confundir por causa da miocardite rara após a vacina, que é outro evento.",
+   "E": "**Diferencial restrito a bactérias e vírus.** Dengue e escarlatina entram na lista, mas ela é maior. O livro da Soperj inclui farmacodermias e doenças autoimunes, como artrite idiopática juvenil sistêmica, lúpus e poliarterite nodosa [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 330]].\n\nA própria doença de KAWASAKI, que é uma vasculite, está entre as mais parecidas. A palavra \"restringem-se\" torna a frase falsa."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024 a 2027",
+    "capitulo": "Coronavirus Disease 2019 (COVID-19)",
+    "pagina": "325, 327 e 329"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "327, 330, 331 e 334"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 208 (Kawasaki Disease)",
+    "pagina": "1545"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "39": {
+  "conceito": "Febre há seis semanas, linfonodos que se juntam e abrem para a pele, fígado e baço grandes. Em uma menina de Goiás, o microscópio mostrou o que faltava: uma levedura cercada de brotos.\n\n### A imagem que dá o diagnóstico\n\nLeveduras redondas com ==vários brotamentos, em roda de leme==, são a marca do Paracoccidioides [[Red Book 2024, p. 627]]. O preparo com KOH já permite vê-las em secreção, raspado ou linfonodo. A cultura confirma, mas pode precisar de 8 semanas de observação. Ninguém espera esse tempo para tratar uma criança grave.\n\n### Duas doenças com o mesmo fungo\n\n| Ponto | Aguda ou subaguda, juvenil | Crônica, do adulto |\n|---|---|---|\n| Evolução | Semanas a poucos meses | Lenta, anos após a infecção |\n| Alvo | ==Linfonodos, fígado, baço e medula óssea== | Pulmão, mucosa da boca, pele |\n| Pulmão | Infecção inicial em geral sem sintoma | Tosse e falta de ar |\n\nO quadro juvenil do Red Book coincide com o caso, inclusive nos linfonodos que se unem e formam fístulas [[Red Book 2024, p. 627]].\n\nO Nelson acrescenta emagrecimento e aumento do abdome por linfonodos internos, e cita ==mortalidade de 25% na forma aguda== [[Nelson, 22ª ed., cap. 287, p. 1940]].\n\n### Qual antifúngico?\n\n- Forma leve ou localizada: itraconazol por via oral [[Red Book 2024, p. 627]].\n- Forma grave ou disseminada: ==anfotericina B por via intravenosa== no começo, em geral por 2 a 4 semanas [[Red Book 2024, p. 628]].\n- Depois da melhora: troca para remédio oral, em um tratamento longo, de 9 a 18 meses, para evitar recaída [[Red Book 2024, p. 628]].\n\n### Usar a anfotericina com segurança\n\nO Tratado da SBP confirma a ação dela contra o Paracoccidioides. Para a anfotericina B desoxicolato em pediatria, traz 0,5 a 1 mg/kg/dia, a cada 24 horas, sem uma dose própria para esta micose [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1860]].\n\nEla pode agredir o rim e baixar o potássio. Hidratar antes, infundir devagar e dosar creatinina, potássio e magnésio fazem parte da receita. Nesta menina desidratada, isso pesa ainda mais.\n\n> **Na prova:** criança com múltiplos brotamentos e doença disseminada interna e começa por anfotericina B. O itraconazol fica para depois da melhora.",
+  "correta": "**D: internação hospitalar e início de anfotericina B por via intravenosa.** Mau estado geral, desidratação, perda de peso e acometimento de linfonodos, fígado e baço definem forma grave e disseminada. Nessa situação, a anfotericina B é a escolha inicial [[Red Book 2024, p. 628]].\n\nO Nelson também a recomenda na doença disseminada [[Nelson, 22ª ed., cap. 287, p. 1941]]. O exame direto já basta para começar, sem esperar a cultura.",
+  "incorretas": {
+   "A": "**Ambulatório com fluconazol oral.** O local de cuidado está errado para uma criança desidratada e em mau estado geral. O remédio também não ajuda: o fluconazol exige dose alta e tempo maior de tratamento na paracoccidioidomicose [[Nelson, 22ª ed., cap. 287, p. 1941]].\n\nEle é uma alternativa pouco usada, e não a primeira escolha nem mesmo na forma leve. Além disso, dor abdominal e distensão levantam dúvida sobre a absorção.",
+   "B": "**Ambulatório com itraconazol oral.** É a opção que mais seduz, porque traz o remédio certo para outro paciente. O itraconazol é a escolha na doença menos grave ou localizada [[Red Book 2024, p. 627]].\n\nAqui há disseminação e queda importante do estado geral. Ele entrará mais tarde, quando a melhora permitir a troca pela via oral, geralmente depois de 3 a 6 semanas [[Red Book 2024, p. 628]].",
+   "C": "**Internação com fluconazol intravenoso.** Internar é correto, e a via intravenosa também. O que falha é a droga. Na forma grave, o tratamento inicial é anfotericina B [[Red Book 2024, p. 628]].\n\nO fluconazol intravenoso é mais lembrado em infecções por Candida. Se a anfotericina não pudesse ser usada, a alternativa intravenosa citada pelo Red Book seria sulfametoxazol-trimetoprim.",
+   "E": "**Esperar a cultura no ambulatório.** O fungo cresce devagar, e a cultura deve ser observada por pelo menos 8 semanas [[Red Book 2024, p. 627]]. A forma aguda tem mortalidade de 25% [[Nelson, 22ª ed., cap. 287, p. 1940]], e o atraso custaria caro.\n\nA visualização das leveduras com múltiplos brotos confirma o diagnóstico. A cultura segue em paralelo, sem segurar o tratamento."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024 a 2027",
+    "capitulo": "Paracoccidioidomycosis",
+    "pagina": "627 e 628"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 287 (Paracoccidioides brasiliensis)",
+    "pagina": "1940 e 1941"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 2 (Antimicrobianos nas infecções relacionadas à assistência à saúde)",
+    "pagina": "1860 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ }
+}

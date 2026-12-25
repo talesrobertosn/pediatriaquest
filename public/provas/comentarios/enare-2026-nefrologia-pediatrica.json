@@ -1,0 +1,66 @@
+{
+ "24": {
+  "conceito": "Criança pequena, diarreia, palidez e pouca urina. Antes de pensar em desidratação, olhe o hemograma. Se há ==hemólise e plaquetas baixas== junto com a creatinina alta, o rim está sendo entupido por microtrombos.\n\n### A tríade\n\nA síndrome hemolítico-urêmica reúne [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 103]]:\n\n1. anemia hemolítica microangiopática;\n2. trombocitopenia;\n3. ==lesão renal aguda==.\n\nO caso traz as três, claramente descritas.\n\n### Do intestino ao rim\n\nA causa mais comum na infância é a ==Escherichia coli produtora de toxina Shiga== [[cap. 3, p. 103]]. A toxina lesa o endotélio dos pequenos vasos, inclusive no glomérulo. A hemácia se parte ao passar pelos trombos, e a plaqueta é consumida.\n\nA diarreia começa sem sangue e fica sanguinolenta em ==70% dos casos==, em geral em 1 a 2 dias. A lesão renal costuma ser reconhecida entre 6 e 10 dias após o início [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1107]]. Ou seja, diarreia líquida não afasta a doença.\n\n### Exames que confirmam\n\n| Exame | Achado esperado |\n|---|---|\n| Esfregaço | ==Esquizócitos==, mais de 10% das hemácias |\n| COOMBS direto | Negativo |\n| Desidrogenase láctica | Alta |\n| Haptoglobina | Baixa |\n| Fezes | Cultura ou pesquisa da toxina, colhida cedo |\n\nOs dados são do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 106]]. A pesquisa nas fezes perde força depois do quinto dia de diarreia.\n\n### Tratamento\n\nÉ de ==suporte==. Plasmaférese, corticoide e eculizumabe não superaram o suporte na forma ligada à toxina [[cap. 3, p. 107]]. Se falta volume, repõe-se até normalizar; se sobra e a criança não urina, restringe-se [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1118]]. Diálise segue as indicações usuais de lesão renal aguda [[cap. 60, p. 1119]].\n\nNa suspeita de Escherichia coli entero-hemorrágica, o livro da USP orienta ==não dar antibiótico nem remédio que prenda o intestino== [[cap. 60, p. 1122]].\n\n### O que dizer à família\n\nO sangue se recupera em 1 a 2 semanas, e o rim costuma melhorar em seguida. A mortalidade é menor que 5%, e outros 5% ficam com sequela importante [[cap. 60, p. 1122]]. Por isso pressão, urina e creatinina continuam sendo acompanhadas depois da alta.\n\n> **Na prova:** diarreia, anemia hemolítica, plaqueta baixa e creatinina alta fecham o diagnóstico.",
+  "correta": "**C: síndrome hemolítico-urêmica.** Nenhuma outra opção junta hemólise, plaquetopenia e lesão renal depois de diarreia. O diagnóstico se apoia na clínica e nessa tríade [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1114]].\n\nA discreta hipovolemia é consequência das perdas e precisa ser corrigida com cuidado, porque a criança está quase sem urinar.",
+  "incorretas": {
+   "A": "**Glomerulonefrite difusa aguda pós-estreptocócica.** Também causa oligúria e escórias altas em idade escolar. O retrato típico, no entanto, é de hematúria, edema e hipertensão por retenção de sal e água [[Pronto-Socorro USP, 4ª ed., cap. 58, p. 1064]], depois de infecção de garganta ou pele.\n\nHemólise com plaquetas baixas não pertence ao quadro. Se a dúvida persistir, o complemento ajuda: o C3 cai em 90 a 100% dos casos de nefrite [[cap. 58, p. 1066]].",
+   "B": "**Glomerulonefrite por lesão mínima.** É a causa clássica de síndrome nefrótica na criança. Espera-se muita proteína na urina, albumina baixa no sangue e edema [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 159]].\n\nO relato não menciona nada disso. Também não explicaria a destruição de hemácias nem a queda de plaquetas, que são a chave do caso.",
+   "D": "**Injúria renal aguda pré-renal.** É o primeiro pensamento diante de vômito e diarreia, e a leve hipovolemia pode contribuir. Uma perda de volume pequena, porém, não leva sozinha a síndrome urêmica com oligoanúria.\n\nO que decide é o sangue. Desidratação não rompe hemácia nem consome plaqueta. Tratar só com soro, sem reconhecer a doença, pode terminar em ==sobrecarga de volume==.",
+   "E": "**Fração de excreção de sódio.** O índice ajuda a separar rim mal perfundido de necrose tubular, ao mostrar se o túbulo ainda retém sódio [[Nelson, 22ª ed., cap. 572, p. 3244]]. Aqui a etiologia já está dada pela anemia hemolítica com trombocitopenia.\n\nMesmo um resultado claro não apontaria microangiopatia. Esfregaço, provas de hemólise e pesquisa da toxina respondem melhor e mais cedo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 3 (Síndrome hemolítico-urêmica) e cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "103, 106, 107 e 159 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 58 (Síndrome nefrítica) e cap. 60 (Síndrome hemolítico-urêmica)",
+    "pagina": "1064, 1066, 1107, 1114, 1118, 1119 e 1122"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 572 (Renal Failure)",
+    "pagina": "3244"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "34": {
+  "conceito": "Rim, ouvido e olho doentes no mesmo adolescente. Em vez de três problemas, procure o que esses órgãos têm em comum: a ==membrana basal feita de colágeno tipo IV==.\n\n### O defeito\n\nNa síndrome de ALPORT, o gene do colágeno IV está alterado [[Nelson, 22ª ed., cap. 559, p. 3188]].\n\n| Herança | Gene | Frequência aproximada |\n|---|---|---|\n| Ligada ao X | COL4A5 | ==70 a 80%== |\n| Autossômica dominante | COL4A3 ou COL4A4 | 19 a 31% |\n| Autossômica recessiva | COL4A3 e COL4A4 | 5% |\n\nAs faixas vêm do Nelson, de estudos diferentes, e por isso a soma passa de 100%.\n\n### Como cada órgão conta a história\n\n- **Rim:** hematúria microscópica em todos. A proteinúria cresce na segunda década e pode chegar a nível nefrótico.\n- **Ouvido:** perda neurossensorial dos dois lados, que ==nunca é congênita==. Começa nos sons agudos e avança junto com a perda renal.\n- **Olho:** lenticone anterior, manchas na mácula e erosões da córnea [[cap. 559, p. 3188]].\n\n### O achado que fecha\n\nNo lenticone anterior, a cápsula do cristalino fica fina e o centro da lente se projeta para a frente [[cap. 668, p. 3952]]. Para o Nelson, ele é ==patognomônico== da síndrome [[cap. 559, p. 3188]]. O adolescente do caso tem ainda hematúria e surdez.\n\n### E a família?\n\nO diagnóstico inclui história familiar, ==exame de urina dos parentes de primeiro grau==, audiometria e avaliação oftalmológica [[cap. 559, p. 3188]]. Quando a variante é encontrada, dá para testar familiares e fazer aconselhamento genético.\n\n### O que está em jogo\n\nNa forma ligada ao X, os homens têm ==90% de chance de falência renal até os 40 anos== [[Rare Diseases, cap. 10, p. 161]]. Saber cedo permite acompanhar pressão e proteinúria e planejar o futuro. Na doença renal crônica pediátrica com proteinúria, inibidor da ECA e bloqueador da angiotensina são os remédios de escolha [[Nelson, 22ª ed., cap. 572, p. 3252]].\n\nHematúria visível na infância, síndrome nefrótica e membrana muito espessada indicam ==evolução mais rápida== [[cap. 559, p. 3189]].\n\n> **Na prova:** hematúria com surdez e lenticone anterior é ALPORT; confirme pelo gene.",
+  "correta": "**B: realizar teste genético.** O diagnóstico clínico já é muito forte, com um sinal patognomônico e dois achados típicos. O teste confirma sem agulha no rim, define a herança e orienta a família. O Nelson informa que ele está disponível para a forma ligada ao X [[Nelson, 22ª ed., cap. 559, p. 3188]].\n\nPeça também audiometria formal e avaliação oftalmológica, se ainda não foram feitas.",
+  "incorretas": {
+   "A": "**Realizar biópsia renal.** Era o caminho tradicional e ainda pode ajudar quando a genética não esclarece. A microscopia eletrônica mostra membrana espessada, afinada e dividida em camadas.\n\nMas é invasiva e pode falhar: o Nelson avisa que a membrana pode parecer ==normal ou apenas afinada== [[Nelson, 22ª ed., cap. 559, p. 3188]]. Diante de um quadro tão típico, não precisa ser o próximo passo.",
+   "C": "**Investigar glomerulopatia secundária.** Lúpus, hepatites e outras infecções entram na busca quando a hematúria com proteinúria não tem explicação. A escolha dos exames depende da probabilidade de cada doença [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 1, p. 86]].\n\nNeste paciente, nenhuma delas uniria surdez e lenticone. Pedir a bateria inteira atrasaria um diagnóstico que o exame físico entregou.",
+   "D": "**Imunoeletroforese de proteínas séricas.** Serve para procurar uma imunoglobulina monoclonal, produzida em excesso por um único clone de células. O mieloma múltiplo está na lista de causas de lesão renal do Nelson, por entupimento dos túbulos com a proteína anormal [[Nelson, 22ª ed., cap. 572, p. 3243]].\n\nAos 17 anos, com três órgãos ligados pelo mesmo colágeno, essa hipótese é remota. O exame não explicaria a alteração do cristalino.",
+   "E": "**Atividade da alfa-galactosidase A.** Testa a doença de FABRY, que também é ligada ao X e atinge o rim e o olho. É a distração mais bem construída da questão.\n\nO quadro dela, porém, tem ==angioqueratomas, dor nas extremidades e pouco suor==, com opacidades na córnea e no cristalino [[Nelson, 22ª ed., cap. 106, p. 894]]. Lenticone anterior aponta para ALPORT."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 106 (Defects in Metabolism of Lipids), cap. 559 (Isolated Glomerular Diseases Associated with Recurrent Gross Hematuria), cap. 572 (Renal Failure) e cap. 668 (Abnormalities of the Lens)",
+    "pagina": "894, 3188, 3189, 3243, 3252 e 3952"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed.",
+    "capitulo": "Cap. 10 (Heritable disorders of connective tissue)",
+    "pagina": "161"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 1 (Interpretação do EAS, proteinúria e hematúria)",
+    "pagina": "86 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ }
+}
