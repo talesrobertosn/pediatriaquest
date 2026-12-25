@@ -1,0 +1,550 @@
+{
+ "1": {
+  "conceito": "O sangue está ácido e a urina, alcalina. Essa contradição já aponta o rim como culpado e ainda diz em que ponto do túbulo procurar.\n\n### Passo 1: que acidose é esta?\n\nO ânion-gap é o sódio menos a soma de cloro e bicarbonato: 137 - (115 + 13) = 9 mEq/L. O normal é 12, com variação de 4 para cada lado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 197]]. Portanto, há perda de bicarbonato ou falha em eliminar ácido, sem ácido novo no sangue. Diarreia e acidose tubular renal são as duas causas a comparar [[cap. 12, p. 201]]. Aqui não há diarreia.\n\n### Passo 2: o que a urina faz diante da acidose?\n\nUm rim normal responde baixando o pH da urina para menos de 5,5 [[cap. 12, p. 198]]. No **tipo distal**, o túbulo final não consegue secretar hidrogênio. ==A urina continua alcalina mesmo com o sangue ácido== [[cap. 12, p. 201]].\n\n| | Distal (tipo 1) | Proximal (tipo 2) | Tipo 4 |\n|---|---|---|---|\n| Potássio | Baixo | Baixo | Alto |\n| pH urinário na acidose | Acima de 5,5 | Abaixo de 5,5 | Em geral abaixo de 5,5 |\n| Pista | Nefrocalcinose | Glicosúria, fósforo baixo | Uropatia, falta de efeito da aldosterona |\n\nOs dados da tabela estão em [[cap. 12, p. 201 e 202]] e [[Nelson, 22ª ed., cap. 569, p. 3238]].\n\n### Por que aparece cálcio no rim\n\nA acidose crônica retira cálcio do osso, e ele sai na urina. Ao mesmo tempo, o citrato urinário cai. Citrato é o que impede o cálcio de cristalizar. Some a urina alcalina e o depósito se forma [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 224]].\n\n### O que fazer depois do diagnóstico\n\nO tratamento é repor álcali, de preferência com citrato de potássio, de 2 a 5 mEq/kg por dia. A meta é bicarbonato acima de 22 mEq/L e cálcio urinário abaixo de 4 mg/kg por dia. A correção deve ser lenta, porque potássio e cálcio podem cair de forma grave [[cap. 12, p. 225]]. O Nelson usa 2 a 4 mEq/kg por dia de base na forma distal [[Nelson, 22ª ed., cap. 569, p. 3237]].\n\n> **Na prova:** acidose com ânion-gap normal, potássio baixo, pH urinário alto e nefrocalcinose formam a acidose tubular distal.\n\n### Por que esta questão foi criada\n\nO TEP de 2007, questão 43, trouxe um lactente com crescimento parado, poliúria, constipação e cloro alto, e pediu a acidose tubular renal. Aqui você precisa dar o passo seguinte e dizer qual é o tipo.",
+  "correta": "**C: Acidose tubular renal distal.** O ânion-gap é 9, o potássio está baixo e a urina tem pH 7,3 com o sangue em 7,26. O túbulo distal não acidifica a urina. A nefrocalcinose fecha o conjunto, pois resulta de muito cálcio, pouco citrato e urina alcalina [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201 e 224]].",
+  "incorretas": {
+   "A": "**Acidose tubular proximal.** Também dá acidose com cloro alto e potássio baixo. Mas o túbulo distal funciona e, na acidose estabelecida, a urina fica abaixo de 5,5 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 203]]. Glicosúria com glicemia normal e fósforo baixo fariam pensar nela, dentro da síndrome de FANCONI.",
+   "B": "**Acidose tubular tipo 4.** Tem o mesmo ânion-gap normal, porém o potássio sobe, porque falta aldosterona ou falta resposta a ela [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 225]]. O potássio de 2,8 mEq/L afasta. A nefrocalcinose também não costuma aparecer nesse tipo. Potássio de 6,5 mEq/L mudaria a resposta.",
+   "D": "**Síndrome de BARTTER.** Poliúria, potássio baixo e nefrocalcinose coincidem. O que separa é o equilíbrio ácido-base: nela há alcalose, com cloro baixo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 213]]. Este lactente tem acidose e cloro alto."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "197, 198, 201, 202, 203, 213, 224 e 225 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 569 (Renal Tubular Acidosis)",
+    "pagina": "3237 e 3238"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "As fezes amolecidas são uma isca honesta: na vida real, elas confundem mesmo. Três eletrólitos na urina ajudam a decidir se a culpa é do intestino ou do rim.\n\n### O que se quer medir\n\nDiante de acidose, o rim saudável elimina ácido na forma de **amônio**. Poucos laboratórios dosam amônio na rotina. Então usamos um atalho. O amônio sai acompanhado de cloro. Se há muito cloro sobrando na urina, há amônio escondido junto dele.\n\n### A conta\n\nÂnion-gap urinário = sódio + potássio - cloro [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]].\n\n48 + 32 - 42 = **+38 mEq/L**\n\n| Resultado | O que significa | Causa típica |\n|---|---|---|\n| Negativo (cloro maior que a soma) | O rim elimina amônio | Diarreia |\n| Positivo (soma maior que o cloro) | Falta amônio na urina | Acidose tubular distal |\n\nPara fixar: ==positivo na acidose é problema no rim== de acidificação distal. O Nelson mostra o mesmo quadro: carga positiva na forma distal e na forma com potássio alto [[Nelson, 22ª ed., cap. 569, p. 3238]].\n\n### Onde o atalho falha\n\nO Tratado manda não valorizar o resultado em quatro situações [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]]:\n\n- quando não há acidemia;\n- na hipovolemia ou com sódio urinário menor que 25 mEq/L;\n- quando há outros ânions na urina, como cetonas;\n- no recém-nascido.\n\nA precisão também cai com pH urinário maior que 6,5. O enunciado cuidou disso: a criança está hidratada, o sódio urinário é 48 e o pH é 6,2.\n\nExiste ainda uma exceção útil. Na acidose tubular **proximal**, o ânion-gap urinário pode ser negativo, como na diarreia [[Nelson, 22ª ed., cap. 569, p. 3237 e 3238]]. Resultado negativo, portanto, não absolve o rim por inteiro.\n\n> **Na prova:** some sódio e potássio, subtraia o cloro e olhe o sinal. Negativo lembra intestino. Positivo lembra túbulo distal.\n\n### Por que esta questão foi criada\n\nO TEP de 2007, questão 43, cobrou acidose tubular renal com cloro sérico alto. Falta um passo entre ver o cloro alto e acusar o rim: afastar a perda pelas fezes. Esta questão treina esse passo com uma conta.",
+  "correta": "**B: +38 mEq/L; pouco amônio, defeito renal.** A conta é 48 + 32 - 42 = +38 mEq/L. O sinal positivo mostra que há pouco cloro em relação a sódio e potássio, ou seja, pouco amônio na urina. Com o sangue ácido, o rim deveria eliminar bastante. A falha é da acidificação renal, e não das fezes [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]].",
+  "incorretas": {
+   "A": "**-38 mEq/L.** O raciocínio que liga valor negativo a amônio alto e diarreia está certo. O erro é o sinal: esse resultado aparece quando se faz cloro menos sódio e potássio. Se o cloro urinário fosse 118 mEq/L, a conta daria -38 e a perda intestinal seria a hipótese.",
+   "C": "**+38 com muito amônio.** A conta está correta e a leitura, invertida. O amônio carrega cloro para a urina. Com muito amônio, o cloro passaria da soma de sódio e potássio e o resultado ficaria negativo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]].",
+   "D": "**-38 com pouco amônio.** Junta os dois tropeços: sinal trocado e interpretação oposta à do próprio sinal. Quem chega aqui acerta \"defeito renal\" pelo caminho errado, e erraria o próximo paciente."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "201 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 569 (Renal Tubular Acidosis)",
+    "pagina": "3237 e 3238"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "\"A pedra é de cálcio, então tirei o leite.\" A lógica da mãe parece perfeita. O rim, porém, reage de outro jeito.\n\n### O que acontece quando o cálcio some do prato\n\nNo intestino, o cálcio dos alimentos se liga ao oxalato, e os dois saem nas fezes. Sem cálcio na refeição, sobra oxalato livre, que é absorvido e vai para a urina. ==Menos cálcio no prato significa mais oxalato na urina== e mais cristais de oxalato de cálcio [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 142]]. A restrição ainda tira osso de uma criança em crescimento [[cap. 6, p. 135]].\n\n### O verdadeiro vilão da mesa\n\nO **sódio** leva cálcio junto quando sai pelo rim. Sal em excesso aumenta o cálcio e pode reduzir o citrato na urina, que é um protetor [[Nelson, 22ª ed., cap. 584, p. 3315]]. Carne em excesso também aumenta a perda de cálcio, por causa da carga ácida [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 142]].\n\n| Item | Orientação |\n|---|---|\n| Laticínios | Quantidade normal para a idade |\n| Sal | Reduzir; dos 9 aos 18 anos, o ideal é 1,5 g de sódio por dia [[cap. 6, p. 142]] |\n| Proteína animal | Sem exagero, mas sem proibir |\n| Água | O bastante para urina clara, de 2 a 3 mL/kg por hora |\n\nO Nelson chega à mesma conclusão: dieta com cálcio normal e pouco sódio funciona melhor que dieta pobre em cálcio [[Nelson, 22ª ed., cap. 584, p. 3315]].\n\n### E se a dieta não resolver?\n\nO Tratado propõe uma escada. Primeiro, dieta e água por 4 meses. Depois, citrato de potássio por mais 2 meses. Se o cálcio urinário continuar alto, entra o tiazídico, junto com o citrato [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 142 e 143]].\n\n> **Na prova:** cálculo de cálcio não é motivo para cortar leite. Corte o excesso de sal.\n\n### Por que esta questão foi criada\n\nO TEP de 2002, questão 56, colocou a dosagem de cálcio na urina de 24 horas entre as opções para uma criança com hematúria. Aqui o cálcio urinário já veio alto. O treino é o que dizer à família, porque a restrição de leite é um erro muito comum.",
+  "correta": "**D: Voltar aos laticínios, reduzir o sal e beber mais água.** Os laticínios voltam na quantidade normal, porque o cálcio da refeição segura o oxalato no intestino. O sal diminui, porque o sódio arrasta cálcio para a urina. E a água dilui tudo. Os dois livros coincidem nesse trio [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 142]] e [[Nelson, 22ª ed., cap. 584, p. 3315]].",
+  "incorretas": {
+   "A": "**Sem laticínios, com cálcio em comprimidos.** Tenta proteger o osso, mas o cálcio tomado longe das refeições não encontra o oxalato da comida. O problema do oxalato livre continua. A comida normal resolve as duas coisas. Suplemento só faria sentido em quem não alcança a necessidade pela dieta.",
+   "B": "**Cortar também carne e feijão.** Reduzir o exagero de carne vermelha está certo. Proibir vários grupos ao mesmo tempo não está: o Tratado contraindica restrições graves, pelo risco de falta de nutrientes e de abandono do tratamento [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 142]].",
+   "C": "**Liberar o sal para dar sede.** Beber mais é bom, mas o preço seria alto. O sódio extra aumenta o cálcio na urina [[Nelson, 22ª ed., cap. 584, p. 3315]]. A água deve ser oferecida ao longo do dia, inclusive na escola, sem esse empurrão."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 6 (Urolitíase na infância)",
+    "pagina": "135, 142 e 143 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 584 (Urinary Lithiasis)",
+    "pagina": "3315"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Junte duas pistas que parecem não conversar: uma urina que perde de tudo e um olho que foge da luz. Uma doença só explica as duas.\n\n### Primeiro, o nome do defeito renal\n\nO túbulo proximal recupera quase tudo o que o glomérulo filtra de valioso. Quando ele falha por inteiro, a urina leva glicose, fósforo, aminoácidos e bicarbonato. É a **síndrome de FANCONI** [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 203]]. A pista mais fácil é ==glicose na urina com glicemia normal==.\n\nO fósforo perdido e a acidose explicam o raquitismo. A água acompanha os solutos e explica a poliúria.\n\n### Depois, a causa\n\nFANCONI é um pacote de achados, não um diagnóstico final. Na criança pequena, procure doenças hereditárias:\n\n| Causa | Pista além do rim |\n|---|---|\n| Cistinose | Cabelo e pele claros, fotofobia, cristais na córnea |\n| Tirosinemia tipo 1 | Fígado grande, coagulação alterada |\n| Síndrome de LOWE | Catarata congênita, hipotonia, menino |\n\nAs três estão em [[cap. 12, p. 208]].\n\n### O que é a cistinose\n\nA cistina entra no lisossomo e não consegue sair, porque falta o transportador. Ela cristaliza dentro das células. A forma infantil costuma aparecer dos 3 aos 6 meses. Os cristais na córnea ficam visíveis na lâmpada de fenda depois dos 12 meses [[cap. 12, p. 208]]. Este menino tem 15.\n\nO diagnóstico se faz pela **cistina aumentada dentro dos leucócitos**, pelos cristais na córnea ou na medula óssea, ou por teste genético [[cap. 12, p. 208]].\n\n### Um detalhe do tratamento\n\nA cisteamina por boca retira cistina das células, mas não chega à córnea. Por isso é preciso associar o colírio [[cap. 12, p. 208]].\n\n### Não confunda os nomes\n\nCistin**ose** guarda cistina nas células e destrói o túbulo. Cistin**úria** é outra doença: o túbulo só não reabsorve alguns aminoácidos, e o resultado é cálculo [[cap. 12, p. 209]].\n\n> **Na prova:** FANCONI mais fotofobia em criança clara é cistinose. Peça cistina nos leucócitos e exame da córnea.\n\n### Por que esta questão foi criada\n\nO TEP de 2007, questão 43, mostrou um lactente com crescimento parado, poliúria e fósforo de 2,4 mg/dL. Fósforo baixo na acidose tubular abre a porta para o túbulo proximal. Esta questão entra por ela e busca a causa.",
+  "correta": "**A: Cistina nos leucócitos.** A urina com glicose, fósforo e aminoácidos define a síndrome de FANCONI. Pele e cabelo claros e aversão à luz apontam para cistinose. A cistina fica presa dentro das células, e é lá que ela deve ser medida: nos leucócitos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 208]].",
+  "incorretas": {
+   "B": "**Cristais de cistina na urina.** O nome engana. Esse achado serve à cistinúria, doença que forma cálculos e não causa raquitismo nem fotofobia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 209]]. Na síndrome de FANCONI saem aminoácidos em geral, sem apontar a causa. Cálculos repetidos em um escolar tornariam a opção correta.",
+   "C": "**Cloro no suor.** Fibrose cística também traz baixo peso e distúrbio de sal, mas a alteração típica é alcalose, com cloro baixo na urina [[Nelson, 22ª ed., cap. 571, p. 3241]]. Ela não causa glicosúria nem perda de fósforo. O teste caberia com alcalose, desidratação e doença respiratória.",
+   "D": "**FGF-23 no sangue.** Esse hormônio alto causa o raquitismo hipofosfatêmico ligado ao X. Nele, o rim perde fósforo de forma isolada. Glicose, aminoácidos e bicarbonato não se perdem junto. Raquitismo com fósforo baixo e urina sem glicose levaria a esse caminho [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 213]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "203, 208, 209 e 213 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 571 (Inherited Tubular Transport Abnormalities)",
+    "pagina": "3241"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "O melhor exame e o primeiro exame nem sempre são o mesmo. Na criança com suspeita de cálculo, essa diferença vale uma questão.\n\n### A suspeita está bem montada\n\nDor no flanco em crises, hematúria e dois parentes com cálculo. Esta menina tem a apresentação mais frequente, dor com hematúria, vista em 42% das crianças com cálculo. A cólica clássica do adulto aparece em só 14% [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 137]]. Por isso, dor abdominal vaga com sangue na urina já merece a pergunta.\n\n### Dois exames, dois papéis\n\n| | Ultrassonografia | Tomografia sem contraste |\n|---|---|---|\n| Papel | Primeira escolha | Padrão ouro |\n| Radiação | Nenhuma | Sim |\n| Mostra bem | Dilatação e cálculo no rim | Cálculo pequeno e no meio do ureter |\n| Quando pedir | Sempre no início | Se o ultrassom não resolver a dúvida |\n\nO Tratado e o Nelson concordam: ==ultrassom primeiro, tomografia só se ele não bastar== [[cap. 6, p. 139]] e [[Nelson, 22ª ed., cap. 584, p. 3312]]. O motivo é a radiação em uma criança que pode ter outras crises. A recorrência chega a 35 a 40% em cinco anos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 134]].\n\n### Quanto confiar em um ultrassom normal?\n\nAqui os livros divergem. O Nelson dá 67% de sensibilidade [[Nelson, 22ª ed., cap. 584, p. 3312]]. O Harriet Lane fala em 75% [[Harriet Lane, 24ª ed., cap. 19, p. 598]]. O livro da Soperj traz valor acima de 90% [[Urgências e emergências pediátricas 2023 Soperj, cap. 30, p. 314]]. A conclusão prática serve para os três: ultrassom negativo com suspeita forte não encerra o caso. É aí que entra a tomografia, em baixa dose.\n\n### E os cristais no exame de urina?\n\nCristais ajudam na suspeita, mas não provam cálculo. O Tratado afirma que não há associação direta entre os dois [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 138]].\n\n> **Na prova:** criança com suspeita de cálculo começa pelo ultrassom, mesmo que \"padrão ouro\" apareça ao lado da tomografia.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, questão 47, ofereceu nefrolitíase como alternativa em uma menina com dor abdominal baixa e irradiada. Naquele caso a resposta era outra. Aqui a nefrolitíase é a hipótese principal, e a decisão é como confirmá-la.",
+  "correta": "**B: Ultrassonografia de rins e vias urinárias.** Ela está estável, sem febre e sem sinal de urgência. O ultrassom não usa radiação, vê dilatação e localiza boa parte dos cálculos. É a primeira linha nos dois livros principais [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 139]] e [[Nelson, 22ª ed., cap. 584, p. 3312]]. Se vier normal e a suspeita continuar, segue-se para a tomografia.",
+  "incorretas": {
+   "A": "**Tomografia sem contraste.** Atrai porque é mesmo o exame mais preciso, com sensibilidade e especificidade acima de 96% [[Nelson, 22ª ed., cap. 584, p. 3312]]. Mas o título de padrão ouro não faz dela o começo. Ela seria a resposta se o ultrassom já tivesse sido feito e não explicasse a dor.",
+   "C": "**Urografia excretora.** Foi o exame clássico por décadas. Exige contraste na veia e radiação, e não é mais de rotina [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 138]]. Hoje a tomografia ocupa esse lugar quando falta detalhe.",
+   "D": "**Cintilografia com DMSA.** Mostra cicatriz e a parte de cada rim na função. Não enxerga cálculo nem dilatação. Seria útil meses depois de uma pielonefrite, para procurar cicatriz."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 6 (Urolitíase na infância)",
+    "pagina": "134, 137, 138 e 139 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 584 (Urinary Lithiasis)",
+    "pagina": "3312"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 19 (Nephrology)",
+    "pagina": "598"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 30 (Urolitíase)",
+    "pagina": "314"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Pus sob pressão não espera antibiótico. Vale para o abscesso, vale para a articulação e vale para o rim entupido.\n\n### O que está acontecendo\n\nO cálculo fechou o ureter. A urina acima dele parou e infectou. O rim dilatado virou uma cavidade fechada com bactérias. O antibiótico chega mal a esse lugar, e a pressão empurra germes para o sangue.\n\nÉ a **pielonefrite obstrutiva**. O Tratado a trata como emergência, com mortalidade acima de 50%, e avisa que ==só antibiótico não impede a sepse== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 139]].\n\n### Como reconhecer\n\n- dor no flanco, com ou sem cólica típica;\n- febre e queda do estado geral;\n- pouca urina;\n- dilatação do lado doloroso no ultrassom [[cap. 6, p. 139]].\n\nA cólica pode faltar. Por isso, criança com pielonefrite grave e rim dilatado precisa da pergunta: há algo obstruindo?\n\n### O que muda a conduta diante de um cálculo\n\n| Situação | Conduta |\n|---|---|\n| Sem febre, dor controlada, cálculo pequeno | Esperar com vigilância |\n| Febre ou infecção com obstrução | Desobstruir com urgência |\n| Rim único ou obstrução dos dois lados | Intervir cedo |\n| Dor que não cede com analgesia | Intervir |\n\nAs três últimas linhas estão entre as indicações do livro da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 30, p. 315 e 316]]. Desobstruir é abrir caminho para a urina, por via endoscópica ou cirúrgica [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 139]]. Retirar a pedra pode ficar para depois.\n\n### Tamanho também conta\n\nCálculo maior que 5 mm no ureter proximal, ou maior que 7 mm no distal, tem baixa chance de sair sozinho [[Urgências e emergências pediátricas 2023 Soperj, cap. 30, p. 315]]. O dele tem 8 mm e está no alto. Mesmo sem febre, a espera já seria pouco promissora.\n\n> **Na prova:** cálculo com obstrução e febre pede desobstrução de urgência, junto com o antibiótico.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, questão 47, listou nefrolitíase entre as causas de dor abdominal em uma menina sem febre. Esta questão acrescenta a febre e a obstrução. São os dois dados que transformam uma dor em emergência.",
+  "correta": "**D: Chamar a urologia para desobstruir agora.** Febre, prostração, pouca urina e rim dilatado por um cálculo formam a pielonefrite obstrutiva. O antibiótico já começou e deve continuar, mas não basta. A drenagem deve ocorrer o quanto antes [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 139]].",
+  "incorretas": {
+   "A": "**Esperar 72 horas de antibiótico.** Na pielonefrite comum, observar a resposta nos primeiros dias é razoável. Aqui há uma obstrução conhecida, e cada hora aumenta o risco de sepse. A opção caberia em uma criança com infecção urinária e ultrassom sem dilatação.",
+   "B": "**Tansulosina e casa.** O remédio relaxa o ureter e ajuda cálculos distais e pequenos. Não serve para um cálculo de 8 mm no alto, com infecção. Seria razoável com um cálculo de 4 mm perto da bexiga, sem febre e com dor controlada.",
+   "C": "**Mais soro para empurrar.** Com a via fechada, mais urina significa mais pressão e mais dor. A hidratação só aumenta depois de confirmar que o cálculo pode migrar [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 139]]. Corrigir desidratação é correto, e isso já foi feito."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 6 (Urolitíase na infância)",
+    "pagina": "139 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 30 (Urolitíase)",
+    "pagina": "315 e 316"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Este lactente já fez, sozinho e em casa, o teste de privação de água. E foi reprovado. Falta perceber isso antes de repetir a prova.\n\n### O que os números dizem\n\nCom o sangue concentrado, um rim normal guarda água e produz urina escura. A dele tem 105 mOsm/kg, três vezes mais diluída que o plasma. ==Sangue concentrado com urina diluída é diabetes insípido== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 200]]. O nome novo do quadro usa a arginina-vasopressina: deficiência, quando falta o hormônio, ou resistência, quando o rim não responde [[Harriet Lane, 24ª ed., cap. 19, p. 598]].\n\n### Por que não tirar a água\n\nO Nelson dispensa a privação quando a osmolalidade do sangue é de 290 ou mais e a da urina está abaixo de 290 [[Nelson, 22ª ed., cap. 570, p. 3239]]. O Tratado vai além: o teste é perigoso no lactente e **contraindicado** se houver hipernatremia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 200]].\n\n### A pergunta que resta: falta hormônio ou falta resposta?\n\nA desmopressina imita o hormônio antidiurético. Depois da dose, mede-se a urina de novo:\n\n| Osmolalidade da urina após a dose | Leitura |\n|---|---|\n| Acima de 600 no lactente, ou de 800 na criança maior | Central |\n| Entre 300 e 600 | Nefrogênico parcial |\n| Sem mudança | Nefrogênico |\n\nOs valores são do Tratado, que avisa: os protocolos variam [[cap. 12, p. 200]].\n\n### Qual é a aposta?\n\nMenino, início nos primeiros meses, febre e irritabilidade. A forma nefrogênica hereditária é ligada ao X em cerca de 90% dos casos [[Nelson, 22ª ed., cap. 570, p. 3238]]. Antes de fechar, procure causas adquiridas: potássio baixo, cálcio alto, lítio e obstrução urinária [[cap. 570, p. 3238 e 3239]]. Os dois primeiros já vieram normais. O ultrassom dos rins avalia a última.\n\n> **Na prova:** sódio alto e urina diluída dispensam a privação de água. O teste seguinte é a desmopressina.\n\n### Por que esta questão foi criada\n\nNo TEP de 2010, questão 38, um lactente com sódio de 150 mEq/L e urina de 175 mOsm/kg foi submetido a quatro horas sem água no dia seguinte, já estabilizado. A resposta era diabetes insípido nefrogênico. Aqui a pergunta é se o teste precisava ser feito, e os livros atuais respondem que não.",
+  "correta": "**A: Dar desmopressina e medir a osmolalidade da urina.** O diagnóstico de diabetes insípido já está feito: 328 no sangue e 105 na urina. Resta separar a forma central da nefrogênica, e quem separa é a resposta à desmopressina [[Nelson, 22ª ed., cap. 570, p. 3239]]. A reposição de água continua durante o teste, com sódio vigiado.",
+  "incorretas": {
+   "B": "**Suspender os líquidos por 4 horas.** É o teste clássico, e por isso atrai. Neste lactente, só aumentaria o sódio de 158 mEq/L. O Tratado o contraindica na hipernatremia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 200]]. Ele teria lugar em uma criança maior, com poliúria, sódio normal e dúvida real.",
+   "C": "**Furosemida.** A prova com furosemida existe, mas serve para avaliar se o túbulo distal acidifica a urina [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 225]]. Em quem perde água, ainda agravaria a desidratação. Cloro e potássio na urina ajudam na alcalose, que não é o caso.",
+   "D": "**Cloreto de amônio.** É a sobrecarga ácida usada em casos raros de acidose tubular distal incompleta [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 224 e 225]]. Aqui o problema é de água, sem acidose descrita. A opção pertence a uma criança com nefrocalcinose e bicarbonato quase normal."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "200, 224 e 225 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 19 (Nephrology)",
+    "pagina": "598"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 570 (Nephrogenic Diabetes Insipidus)",
+    "pagina": "3238 e 3239"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "A história começa antes do parto. O líquido amniótico é, em boa parte, urina fetal. Um feto que urina demais enche o útero, e o parto chega cedo.\n\n### O defeito, em uma imagem\n\nImagine um recém-nascido que recebe furosemida sem parar, desde a vida fetal. O defeito da síndrome de BARTTER fica na alça de HENLE, no mesmo sistema de transporte em que a furosemida age. Sal, potássio e cloro escapam na urina [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 213]] e [[Nelson, 22ª ed., cap. 571, p. 3240]].\n\nA perda de volume liga a aldosterona. A aldosterona troca sódio por potássio e hidrogênio. Resultado: ==alcalose, potássio baixo e cloro baixo no sangue, com cloro alto na urina==.\n\n### Três perguntas que levam ao diagnóstico\n\n| Pergunta | Neste prematuro |\n|---|---|\n| Acidose ou alcalose? | Alcalose |\n| O cloro urinário está baixo ou alto? | Alto: a perda é pelo rim |\n| A pressão está alta? | Não: afasta excesso de mineralocorticoide |\n\nVômito e fibrose cística podem dar o mesmo sangue, mas a urina deles tem pouco cloro [[cap. 571, p. 3241]].\n\n### Os tipos que mais importam\n\n- **Neonatais (1, 2, 4 e 5):** polidrâmnio e prematuridade. O tipo 2 pode começar com potássio **alto**, por pouco tempo. O tipo 4 vem com surdez. O tipo 5 é grave e regride nos primeiros meses.\n- **Clássico (3):** aparece em geral entre 1 e 5 anos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 213]].\n\nO cálcio urinário costuma estar alto. Por isso vale procurar nefrocalcinose no ultrassom [[Nelson, 22ª ed., cap. 571, p. 3241]].\n\n### Tratamento em uma linha\n\nRepor água, sal e cloreto de potássio. Conforme o caso, usa-se poupador de potássio e indometacina, com cautela no recém-nascido pelo risco de lesão renal e de enterocolite [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 213]].\n\n> **Na prova:** polidrâmnio, prematuridade, poliúria e alcalose com potássio baixo formam a síndrome de BARTTER.\n\n### Por que esta questão foi criada\n\nO TEP de 2008, questão 47, descreveu uma adolescente que abusava de diuréticos e pediu o sinal de gravidade: a hipopotassemia. A síndrome de BARTTER reproduz o efeito do diurético de alça sem que ninguém o tenha dado.",
+  "correta": "**C: Síndrome de BARTTER.** Polidrâmnio, parto prematuro e 8 mL/kg por hora mostram poliúria desde o útero. A alcalose com potássio de 2,3 e cloro de 82 mEq/L, somada a cloro urinário de 90, prova que o rim perde sal. Com pressão normal, o conjunto é da síndrome de BARTTER [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201 e 213]].",
+  "incorretas": {
+   "A": "**Pseudo-hipoaldosteronismo tipo I.** Também é um recém-nascido que perde sal e desidrata. Mas, sem resposta à aldosterona, o potássio **sobe** e aparece acidose [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 226]]. Potássio de 7,5 mEq/L com bicarbonato baixo levaria a ele.",
+   "B": "**Diabetes insípido nefrogênico.** Há muita urina, porém a perda é de água. O sódio do sangue ficaria alto, e a urina, muito diluída [[Nelson, 22ª ed., cap. 570, p. 3239]]. Este prematuro tem sódio de 130 mEq/L e muito cloro na urina.",
+   "D": "**Estenose do piloro.** O sangue seria parecido: alcalose com cloro e potássio baixos. Só que a criança vomitaria em jato, em geral semanas após o nascimento, e o rim guardaria cloro. Cloro urinário abaixo de 15 a 20 mEq/L apontaria para o estômago [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "201, 213 e 226 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 571 (Inherited Tubular Transport Abnormalities)",
+    "pagina": "3240 e 3241"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 570 (Nephrogenic Diabetes Insipidus)",
+    "pagina": "3239"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "O asterisco do laboratório assustou a família. O número está certo, e a régua usada é a de uma criança bem maior.\n\n### A conta\n\nCálcio dividido por creatinina, os dois em mg/dL: 21 / 30 = **0,70**.\n\nA divisão existe porque uma amostra isolada pode estar concentrada ou diluída. A creatinina corrige essa diferença e evita a coleta de 24 horas em quem ainda usa fralda.\n\n### A régua certa\n\n| Idade | Limite de cálcio/creatinina (mg/mg) |\n|---|---|\n| 0 a 6 meses | 0,80 |\n| 6 a 12 meses | 0,60 |\n| 1 a 2 anos | 0,40 |\n| 2 a 18 anos | 0,21 |\n\nSão os valores do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 141]]. O Nelson usa os mesmos nas faixas em que informa valor [[Nelson, 22ª ed., cap. 584, p. 3314]].\n\nO limite ==cai com a idade==: 0,70 é normal aos 4 meses e mais de três vezes o limite aos 8 anos. O leite materno também costuma dar relação mais alta que a fórmula de soja [[Emergências em Pediatria Santa Casa, 2ª ed., cap. 68, p. 822]].\n\n### Quando o resultado vem mesmo alto\n\n1. Repita a amostra. O valor varia com a refeição e com o sódio [[Nelson, 22ª ed., cap. 584, p. 3314]].\n2. Se possível, confirme em urina de 24 horas. O limite é 4 mg/kg por dia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 141]].\n3. Dose o cálcio no sangue. Cálcio normal com urina alta e sem outra causa é hipercalciúria idiopática, a alteração mais encontrada em crianças com cálculo [[Nelson, 22ª ed., cap. 584, p. 3313]].\n\n### E a história do irmão?\n\nEla conta. História familiar aumenta o risco de cálculo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 135]]. Mas risco não muda o valor de referência. A orientação é acompanhar, manter o leite materno e investigar se surgir hematúria, dor ou infecção urinária.\n\n> **Na prova:** antes de chamar de hipercalciúria, confira a idade. Até 6 meses, o limite é 0,8.\n\n### Por que esta questão foi criada\n\nO TEP de 2002, questão 56, ofereceu a dosagem de cálcio urinário como opção em uma hematúria prolongada. Pedir o exame é a parte fácil. Esta questão treina a leitura, em que muita gente aplica o limite do escolar ao lactente.",
+  "correta": "**A: 0,70, normal para a idade.** A relação é 21 / 30 = 0,70, abaixo do limite de 0,80 até os 6 meses [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 141]]. O laudo usou a referência de crianças maiores de 2 anos. O lactente cresce bem e pode seguir no peito.",
+  "incorretas": {
+   "B": "**0,70, hipercalciúria leve.** A conta está certa e a referência, errada. É o engano que o próprio laudo sugere. Com os mesmos 0,70 aos 9 meses, quando o limite cai para 0,60, a opção passaria a valer e o exame seria repetido.",
+   "C": "**1,43, hipercalciúria grave.** Esse número vem da divisão ao contrário: 30 / 21. O cálcio fica em cima e a creatinina, embaixo. Se o resultado fosse mesmo 1,43, estaria alto em qualquer idade.",
+   "D": "**0,07, hipocalciúria.** Aqui houve erro de vírgula. Cálcio urinário muito baixo é pista de outra doença, a síndrome de GITELMAN, vista em escolares e adolescentes com potássio e magnésio baixos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 217]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 6 (Urolitíase na infância)",
+    "pagina": "135 e 141 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 584 (Urinary Lithiasis)",
+    "pagina": "3313 e 3314"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed. (2013)",
+    "capitulo": "Cap. 68 (Litíase renal)",
+    "pagina": "822"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "217 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "A paciente nega, e a urina conta outra história. Um exame barato, o cloro urinário, resolve boa parte das alcaloses com potássio baixo.\n\n### A lógica do cloro\n\nQuem vomita perde ácido clorídrico. O corpo fica sem cloro e o rim segura o pouco que resta. ==Cloro urinário baixo quer dizer que a perda está fora do rim.== Quando o defeito é do túbulo, ou há um diurético agindo, o rim joga cloro fora mesmo com o sangue pobre em cloro.\n\n| Cloro urinário | Causa provável | Responde a soro fisiológico? |\n|---|---|---|\n| Abaixo de 15 a 20 mEq/L | Vômitos | Sim |\n| Acima de 20 a 25, em geral acima de 40 | BARTTER, GITELMAN e outras perdas renais | Não de forma duradoura |\n\nOs limites são do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 199 e 201]]. A fibrose cística também dá cloro urinário baixo, porque o sal sai pelo suor [[Nelson, 22ª ed., cap. 571, p. 3241]].\n\n### Depois do cloro, a pressão\n\nSe o cloro urinário estiver alto, meça a pressão. Normal ou baixa sugere BARTTER ou GITELMAN. Alta sugere excesso de aldosterona ou canal de sódio aberto demais, como na síndrome de LIDDLE [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]].\n\n### Como conduzir a conversa\n\nO Tratado lembra de excluir vômitos provocados e diuréticos escondidos antes de rotular uma tubulopatia [[cap. 12, p. 213]]. Converse a sós com a adolescente, sem acusar. Pergunte sobre peso, compulsão e medo de engordar. Examine dentes e dorso das mãos.\n\nEnquanto isso, trate: potássio de 2,7 mEq/L pede reposição e eletrocardiograma.\n\n> **Na prova:** alcalose com potássio baixo, cloro urinário baixo é vômito até prova em contrário. Cloro urinário alto com pressão normal é túbulo ou diurético.\n\n### Por que esta questão foi criada\n\nO TEP de 2008, questão 47, mostrou uma adolescente muito magra que abusava de diuréticos e cobrou a hipopotassemia como sinal de gravidade. Lá a causa estava escrita. Aqui a paciente a esconde, e o exame de urina a revela.",
+  "correta": "**D: Vômitos escondidos.** O cloro urinário de 7 e 9 mEq/L está bem abaixo de 15 a 20. O rim funciona e poupa cloro, porque a perda acontece em outro lugar [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]]. Em adolescente com alcalose e potássio baixo, vômito escondido é a primeira explicação. A negativa não a afasta.",
+  "incorretas": {
+   "A": "**Síndrome de GITELMAN.** É a distração mais forte: idade, cãibras, pressão baixa e alcalose combinam. Mas o túbulo perde cloro o tempo todo, e o valor urinário ficaria alto, em geral acima de 40 mEq/L [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]]. Cloro de 70 com magnésio baixo mudaria a resposta.",
+   "B": "**Uso diário de furosemida.** O diurético ativo faz o rim eliminar cloro. Duas amostras em dias diferentes, ambas com menos de 10, não combinam com uso diário. Com cloro alto, o caminho seria pesquisar diuréticos na urina.",
+   "C": "**Síndrome de LIDDLE.** Também tem potássio baixo e alcalose, mas a marca é a hipertensão, com renina e aldosterona baixas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 226]]. A pressão de 98 x 60 mmHg a afasta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "199, 201, 213 e 226 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 571 (Inherited Tubular Transport Abnormalities)",
+    "pagina": "3241"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "BARTTER e GITELMAN parecem irmãos gêmeos no sangue: alcalose, potássio baixo e cloro baixo. A urina e o magnésio separam os dois.\n\n### Cada síndrome imita um diurético\n\n- **BARTTER** imita a **furosemida**, na alça de HENLE. Furosemida aumenta o cálcio na urina.\n- **GITELMAN** imita o **tiazídico**, no túbulo distal. Tiazídico diminui o cálcio na urina.\n\nQuem lembra o efeito do remédio lembra a síndrome [[Nelson, 22ª ed., cap. 571, p. 3240 e 3241]].\n\n### Lado a lado\n\n| | BARTTER | GITELMAN |\n|---|---|---|\n| Idade | Recém-nascido ou criança pequena | Escolar, adolescente |\n| Crescimento | Prejudicado | Em geral normal |\n| Magnésio no sangue | Normal ou baixo | ==Baixo== |\n| Cálcio na urina | Alto | ==Baixo== |\n| Nefrocalcinose | Pode haver | Não |\n\nOs dados estão em [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 213 e 217]] e [[Nelson, 22ª ed., cap. 571, p. 3241]].\n\n### O que o paciente sente\n\nMuitos descobrem por acaso, em um exame de rotina. Outros têm fraqueza, cãibras, tetania e vontade de comer sal [[cap. 571, p. 3241]]. Este adolescente é o retrato típico.\n\n### Por que o magnésio importa no tratamento\n\nO tratamento repõe os dois, magnésio **e** potássio. O Tratado inclui também espironolactona e amilorida, e considera duvidoso o benefício da indometacina [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 217]].\n\n### Um ponto em que os livros não coincidem\n\nO texto do Nelson diz que renina e aldosterona costumam ser normais na GITELMAN, mas a tabela da mesma página as mostra altas [[Nelson, 22ª ed., cap. 571, p. 3241]]. O Tratado descreve ativação desse sistema [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 217]]. Por isso, não use a renina como critério de desempate. Use magnésio e cálcio urinário.\n\n> **Na prova:** adolescente com alcalose, potássio baixo, magnésio baixo e cálcio urinário baixo tem GITELMAN.\n\n### Por que esta questão foi criada\n\nO TEP de 2012, questão 42, mostrou uma criança com potássio e cálcio baixos que não subiam com a reposição, e a resposta era magnésio baixo. A causa era intestinal. Aqui o magnésio se perde pelo rim e ajuda a dar nome à doença.",
+  "correta": "**B: Magnésio baixo no sangue e cálcio baixo na urina.** O defeito fica no transportador bloqueado pelos tiazídicos. O resultado é perda de magnésio e retenção de cálcio pelo rim [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 217]]. Cloro urinário alto, pressão normal e pesquisa negativa de diuréticos já tinham deixado só as tubulopatias.",
+  "incorretas": {
+   "A": "**Magnésio baixo e cálcio urinário alto.** Metade certa. O magnésio pode cair também em alguns tipos de BARTTER, mas o cálcio alto na urina aponta para a alça de HENLE, com risco de nefrocalcinose [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 213]]. Um lactente com crescimento parado combinaria mais com esse par.",
+   "C": "**Magnésio alto e cálcio urinário baixo.** O cálcio está certo e o magnésio, invertido. Quem perde magnésio na urina não o acumula no sangue. Magnésio alto lembra insuficiência renal ou excesso de oferta.",
+   "D": "**Magnésio normal e cálcio urinário alto.** É o perfil dos tipos 1 e 2 de BARTTER, que aparecem no período neonatal, com polidrâmnio [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 213]]. Um adolescente que cresceu bem, com rins normais no ultrassom, não se encaixa."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 571 (Inherited Tubular Transport Abnormalities)",
+    "pagina": "3240 e 3241"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "213 e 217 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Sódio baixo, potássio alto e acidose em um lactente de 2 meses fazem pensar em suprarrenal. Está certo pensar. O erro seria parar aí.\n\n### O que a aldosterona faz\n\nNo fim do néfron, ela reabsorve sódio e elimina potássio e hidrogênio. Sem esse efeito, a criança perde sal, retém potássio e fica com acidose. O nome do conjunto é **acidose tubular tipo 4** [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 225]]. O ânion-gap é normal: 126 - (102 + 13) = 11 mEq/L.\n\n### Falta hormônio ou falta resposta?\n\n| | Aldosterona | Exemplo |\n|---|---|---|\n| Falta o hormônio | Baixa | Hiperplasia congênita da suprarrenal, doença de ADDISON |\n| Falta a resposta | ==Alta== | Pseudo-hipoaldosteronismo |\n\nEste lactente fabrica muita aldosterona. O túbulo é que não obedece.\n\n### A causa que tem conserto\n\nO pseudo-hipoaldosteronismo pode ser hereditário. Mas há uma forma **passageira**, ligada a obstrução urinária, refluxo e pielonefrite [[cap. 12, p. 226]]. O Nelson também cita a pielonefrite aguda e a obstrução como causas de resistência temporária à aldosterona [[Nelson, 22ª ed., cap. 569, p. 3236]]. Este menino tem as duas.\n\n### Conduta\n\n1. Trate o potássio de 7,1 mEq/L como emergência: monitor, eletrocardiograma e cálcio venoso se houver alteração.\n2. Reponha volume e sódio.\n3. Trate a infecção e garanta a saída da urina.\n\nO Tratado resume: suplemento de sal ou bicarbonato, junto com a solução do bloqueio, corrige a acidose [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 226]].\n\nE se a 17-hidroxiprogesterona ainda não estivesse pronta? Com um lactente grave, sódio baixo e potássio alto, a crise da suprarrenal precisa ser tratada como possível até o exame chegar.\n\n> **Na prova:** lactente com uropatia ou pielonefrite, sódio baixo e potássio alto: meça a aldosterona. Alta, o túbulo está resistente.\n\n### Por que esta questão foi criada\n\nO TEP de 2007, questão 17, pediu o diagnóstico de válvula de uretra posterior em um recém-nascido com massa no hipogástrio. Esta questão mostra uma consequência da mesma doença no sangue, que pode ser confundida com hiperplasia da suprarrenal.",
+  "correta": "**C: Falta de resposta do túbulo distal à aldosterona.** A aldosterona está muito alta e, mesmo assim, o rim perde sódio e retém potássio. Isso é resistência. Obstrução urinária e pielonefrite são causas conhecidas da forma passageira [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 226]]. A creatinina pouco elevada não explica sozinha um potássio de 7,1 mEq/L.",
+  "incorretas": {
+   "A": "**Defeito da suprarrenal.** É o diagnóstico mais parecido e o mais perigoso de perder. Na deficiência de 21-hidroxilase, a 17-hidroxiprogesterona sobe e a aldosterona é baixa [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 224]]. Os dois exames deste menino mostram o contrário.",
+   "B": "**Defeito do túbulo proximal.** Também dá acidose com ânion-gap normal. Mas nele o potássio fica baixo [[Nelson, 22ª ed., cap. 569, p. 3238]]. Um potássio de 2,8 mEq/L, com glicose na urina, levaria a essa opção.",
+   "D": "**Reabsorção exagerada de sal.** É o mecanismo da síndrome de GORDON. O potássio sobe e há acidose, porém a pressão sobe e a aldosterona não fica muito alta, porque há volume sobrando [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 218]]. Um lactente que perde sódio faz o oposto."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "218, 224, 225 e 226 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 569 (Renal Tubular Acidosis)",
+    "pagina": "3236 e 3238"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "A pergunta do pai é excelente. Dar diurético a quem urina demais parece um contrassenso, e a resposta mostra como o rim distribui o trabalho.\n\n### Onde está o defeito\n\nNo diabetes insípido nefrogênico, o hormônio antidiurético existe, mas o ducto coletor não responde. A água que chega ali vai embora. A saída é ==fazer chegar menos água ao ducto coletor==.\n\n### O caminho do tiazídico\n\n1. O remédio provoca uma perda pequena de sódio.\n2. O volume de sangue diminui um pouco.\n3. O túbulo proximal percebe e reabsorve mais sódio e mais água.\n4. Sobra menos líquido para o ducto coletor. A urina diminui.\n\nO Nelson descreve esse efeito e usa 2 a 3 mg/kg por dia [[Nelson, 22ª ed., cap. 570, p. 3239]].\n\n### Por que o sal precisa ser baixo\n\nO rim gasta água para eliminar soluto. Se a criança come muito sal, precisa urinar mais para eliminá-lo, e o tiazídico perde o efeito. Por isso o tratamento é um conjunto:\n\n| Medida | Para quê |\n|---|---|\n| Água livre, inclusive à noite | Evitar sódio alto |\n| Leite humano ou fórmula com pouco soluto | Menos carga para o rim |\n| Pouco sódio na dieta | Menos urina obrigatória |\n| Tiazídico | Menos líquido no ducto coletor |\n| Amilorida | Soma efeito e poupa potássio |\n| Indometacina | Reserva, com função renal vigiada |\n\nAs medidas são de [[cap. 570, p. 3239]], e o Tratado traz as mesmas drogas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 227]].\n\n### O cuidado que não pode faltar\n\nO remédio não cura. Uma gastroenterite ou um jejum para cirurgia pode subir o sódio em poucas horas. A família deve saber disso, e o prontuário também. Muitos lactentes precisam de sonda ou gastrostomia para receber água suficiente [[Nelson, 22ª ed., cap. 570, p. 3239]].\n\n> **Na prova:** no diabetes insípido nefrogênico, o tiazídico reduz a urina porque aumenta a reabsorção no túbulo proximal.\n\n### Por que esta questão foi criada\n\nO TEP de 2010, questão 38, parou no diagnóstico de diabetes insípido nefrogênico. Esta questão continua a consulta: o tratamento que parece errado e a explicação que a família merece.",
+  "correta": "**C: A leve perda de sal faz o túbulo proximal reabsorver mais água.** A pequena perda de sódio reduz o volume. O túbulo proximal, que funciona bem nesta doença, compensa e recupera mais água. Chega menos líquido ao trecho defeituoso [[Nelson, 22ª ed., cap. 570, p. 3239]]. O sal baixo na dieta sustenta o efeito.",
+  "incorretas": {
+   "A": "**Estimular a hipófise.** Na forma nefrogênica, o hormônio já está presente, e o rim não responde. Mais hormônio não mudaria nada. A ideia só teria sentido em uma forma central parcial.",
+   "B": "**Abrir os canais de água.** Seria o tratamento ideal, porque atingiria o defeito. O tiazídico não faz isso. Quem abre esses canais é o hormônio antidiurético, por um receptor que, na maioria dessas crianças, está alterado [[Nelson, 22ª ed., cap. 570, p. 3239]].",
+   "D": "**Reduzir a sede.** Seria perigoso. A sede é o que protege esta criança do sódio alto. Tirar a sede sem tirar a perda de água levaria à desidratação. O objetivo é diminuir a urina, e a sede cai depois, como consequência."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 570 (Nephrogenic Diabetes Insipidus)",
+    "pagina": "3239"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "227 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Alguns cálculos o corpo fabrica por excesso de um sal. Este foi construído por uma bactéria.\n\n### A química do Proteus\n\nO Proteus tem uma enzima, a **urease**, que quebra a ureia da urina e libera amônia. O pH sobe. Em urina muito alcalina, magnésio, amônio e fosfato se juntam e viram **estruvita** [[Nelson, 22ª ed., cap. 584, p. 3314]].\n\nO cálculo cresce depressa e toma a forma da pelve e dos cálices. É o **coraliforme**, com aspecto de chifre ou de coral.\n\n### O círculo que se alimenta\n\nA bactéria faz o cálculo. O cálculo abriga a bactéria e atrapalha a saída da urina. ==Enquanto o cálculo estiver lá, a infecção volta== [[cap. 584, p. 3314]]. Por isso o antibiótico sozinho não resolve, e o tratamento inclui retirar a pedra.\n\n### Quem corre mais risco\n\nCrianças com bexiga neurogênica, sobretudo após cirurgia de reconstrução urinária [[cap. 584, p. 3314]]. Além do Proteus, a Klebsiella e a Pseudomonas podem ter urease [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 136]].\n\n### O pH como pista\n\n| pH da urina | Cristais favorecidos |\n|---|---|\n| Ácido | Ácido úrico, cistina |\n| Alcalino | Fosfato de cálcio, estruvita |\n\nA regra geral está em [[cap. 12, p. 198]], e a estruvita, em [[Nelson, 22ª ed., cap. 584, p. 3314]]. O pH de 8,5 já elimina duas alternativas.\n\n### E o resto da investigação?\n\nInfecção não exclui doença metabólica. O Nelson lembra que crianças com estruvita também podem ter alteração metabólica associada [[cap. 584, p. 3314]]. Vale analisar o cálculo retirado e fazer o estudo metabólico depois.\n\n> **Na prova:** Proteus, urina alcalina e cálculo coraliforme formam a estruvita.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, questão 47, tratou a nefrolitíase como diagnóstico possível, sem perguntar o tipo. Esta questão mostra como germe, pH e forma do cálculo revelam a composição antes da análise.",
+  "correta": "**A: Estruvita.** O Proteus quebra a ureia, alcaliniza a urina e faz precipitar fosfato de amônio e magnésio. O pH de 8,5, as infecções repetidas e a forma coraliforme são típicos [[Nelson, 22ª ed., cap. 584, p. 3314]]. A bexiga neurogênica explica por que tudo começou.",
+  "incorretas": {
+   "B": "**Ácido úrico.** Precisa de urina persistentemente **ácida** e não aparece na radiografia simples [[Nelson, 22ª ed., cap. 584, p. 3314]]. Seria a escolha em uma criança com leucemia no início da quimioterapia, com ácido úrico alto.",
+   "C": "**Cistina.** Também pode formar cálculos grandes e repetidos, mas a cistina precipita em urina ácida, e o cálculo é pouco denso na radiografia [[Nelson, 22ª ed., cap. 584, p. 3314]]. Irmãos com cálculos na infância e urina sem infecção apontariam para ela.",
+   "D": "**Oxalato de cálcio.** É o cálculo mais comum na infância [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 134]], e por isso atrai. Mas costuma ser menor, sem relação com Proteus. Uma escolar sem infecções, com hipercalciúria, seria o caso certo."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 584 (Urinary Lithiasis)",
+    "pagina": "3314"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 6 (Urolitíase na infância)",
+    "pagina": "134 e 136 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "198 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "Ele já tem o que mais importa para ir para casa: dor controlada, rim funcionando e nenhuma infecção. O cálculo pequeno costuma fazer o resto.\n\n### Qual é a chance de sair sozinho?\n\nO Tratado estima que 60 a 70% dos cálculos saem sem intervenção [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 138]]. Para os menores que 5 mm, o Nelson dá 80 a 90% [[Nelson, 22ª ed., cap. 584, p. 3315]]. O dele tem 4 mm e já desceu quase tudo.\n\n### O plano para casa\n\n- **Dor:** anti-inflamatório é a primeira escolha se a função renal é normal e a criança está hidratada [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 138]].\n- **Água:** oferta normal ou um pouco maior, pela boca.\n- **Coar a urina:** um filtro de café de papel serve, inclusive na escola [[cap. 6, p. 139]]. O cálculo pode sair sem dor, e a análise dele orienta a prevenção.\n- **Controle:** urina e ultrassom toda semana até a saída [[cap. 6, p. 139]].\n- **Tansulosina:** opção para cálculo ureteral menor que 10 mm, acima de 5 anos [[cap. 6, p. 140]].\n\n### Até quando esperar?\n\n==No máximo 6 semanas.== A partir da segunda, o rim já pode sofrer alguma repercussão [[cap. 6, p. 139]]. Por isso o controle semanal não é enfeite.\n\n### O que muda o plano\n\n| Sinal | Significado |\n|---|---|\n| Febre | Infecção acima do cálculo: emergência |\n| Dor que não cede | Intervenção |\n| Vômitos que impedem beber | Internação |\n| Rim único ou creatinina subindo | Intervenção precoce |\n\nOs sinais estão em [[Urgências e emergências pediátricas 2023 Soperj, cap. 30, p. 315 e 316]]. A família deve sair com essa lista escrita.\n\n### E a investigação?\n\nO estudo metabólico fica para pelo menos 30 dias depois da saída do cálculo [[cap. 30, p. 316]]. Durante a crise, dieta e hidratação mudam e distorcem o resultado.\n\n> **Na prova:** cálculo menor que 5 mm, sem febre e com dor controlada: analgesia, água, coar a urina e reavaliar.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, questão 47, mencionou nefrolitíase em uma adolescente estável, com dor em um lado. Esta questão responde ao que viria depois do diagnóstico, quando o caso é simples e a tentação é fazer demais.",
+  "correta": "**B: Ibuprofeno se doer, líquidos, coar a urina e controle por ultrassom.** Cálculo de 4 mm no ureter distal tem grande chance de sair sozinho [[Nelson, 22ª ed., cap. 584, p. 3315]]. A dor cedeu com anti-inflamatório, não há infecção e os dois rins funcionam. O plano é aliviar, hidratar, recolher o cálculo e vigiar a descida [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 138 e 139]].",
+  "incorretas": {
+   "A": "**Litotripsia nesta semana.** É um bom método, muito usado em cálculos do rim e do ureter proximal [[Urgências e emergências pediátricas 2023 Soperj, cap. 30, p. 316]]. Falta indicação agora. Ela entraria com um cálculo grande, dor que não cede ou falta de progresso.",
+   "C": "**Internar para forçar a diurese.** Forçar líquido na veia é medida controversa e pode não ajudar a passagem [[Nelson, 22ª ed., cap. 584, p. 3315]]. A veia serve a quem está desidratado ou vomitando. Ele bebe bem.",
+   "D": "**Ureteroscopia após 48 horas.** O método combina com o ureter distal, mas o prazo é curto demais. A espera segura chega a 6 semanas, com controle [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 139]]. Febre ou dor intratável antecipariam a decisão."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 6 (Urolitíase na infância)",
+    "pagina": "138, 139 e 140 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 584 (Urinary Lithiasis)",
+    "pagina": "3315"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 30 (Urolitíase)",
+    "pagina": "315 e 316"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "A cistina quase não se dissolve em urina ácida e concentrada. A prevenção sai inteira dessa frase: mais água e menos acidez.\n\n### O defeito\n\nNa **cistinúria**, o túbulo não reabsorve quatro aminoácidos: cistina, ornitina, arginina e lisina. Os três últimos se dissolvem bem e não causam doença. A cistina cristaliza [[Nelson, 22ª ed., cap. 584, p. 3314]]. A herança é autossômica recessiva, o que combina com o irmão afetado.\n\n### Duas metas\n\n| Meta | Valor |\n|---|---|\n| Volume de urina | 1,5 L por metro quadrado de superfície por dia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 144]] |\n| pH da urina | 7 a 7,5 [[cap. 6, p. 144]] |\n\n==Água de dia e também à noite.== A urina da madrugada é a mais concentrada, e o Nelson aconselha acordar pelo menos uma vez para urinar e beber [[Nelson, 22ª ed., cap. 584, p. 3315]].\n\nO citrato de potássio sobe o pH. O sal deve ser reduzido. A proteína é ajustada, sem cortar o que o crescimento exige.\n\n### Se não bastar\n\nEntram os remédios que se ligam à cistina e a tornam mais solúvel, os tióis, como tiopronina e penicilamina [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 209]]. Têm efeitos adversos e ficam com o especialista.\n\n### Divergências entre os livros\n\n- **Frequência:** o Tratado atribui à cistinúria 5% dos cálculos pediátricos [[cap. 12, p. 209]]. O Nelson fala em 1% [[Nelson, 22ª ed., cap. 584, p. 3314]]. Nos dois, é rara.\n- **pH:** o Tratado mira de 7 a 7,5 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 144]]. O Nelson pede acima de 7,5 [[Nelson, 22ª ed., cap. 584, p. 3316]]. Na prova, \"alcalinizar\" é a ideia comum.\n\n### Quando suspeitar\n\nCálculo antes da adolescência, recorrente, nos dois lados ou com irmão afetado. A triagem é o teste do nitroprussiato, seguida da dosagem em urina de 24 horas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 144]].\n\n> **Na prova:** cistina e ácido úrico precipitam em urina ácida. Os dois pedem água e álcali.\n\n### Por que esta questão foi criada\n\nO TEP de 2001, questão 47, colocou nefrolitíase entre as hipóteses em uma menina de 12 anos. Esta questão usa a mesma idade para treinar o que fazer quando os cálculos voltam e a análise dá o nome da doença.",
+  "correta": "**D: Beber muita água e alcalinizar com citrato de potássio.** Volume alto dilui a cistina, e pH acima de 7 a mantém dissolvida. A urina dela está em 5,5, a pior faixa. O citrato de potássio corrige isso, e a água age o dia todo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 144]] e [[cap. 12, p. 209]].",
+  "incorretas": {
+   "A": "**Acidificar a urina.** Faria mais cristais. A cistina já precipita com pH de 5,5. A ideia de acidificar vem de outros cálculos: o de indinavir se dissolve em pH abaixo de 5,5 [[Nelson, 22ª ed., cap. 584, p. 3315]].",
+   "B": "**Hidroclorotiazida.** Reduz o cálcio na urina e serve à hipercalciúria que não melhora com dieta e citrato [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 143]]. O cálcio dela é normal, e a pedra não tem cálcio. Não há alvo para o remédio.",
+   "C": "**Cisteamina.** O nome parecido arma a confusão. Ela trata a **cistinose**, em que a cistina fica presa dentro das células e causa síndrome de FANCONI [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 208]]. Na cistinúria, a cistina está solta na urina."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 584 (Urinary Lithiasis)",
+    "pagina": "3314, 3315 e 3316"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 6 (Urolitíase na infância)",
+    "pagina": "143 e 144 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "208 e 209 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Pressão alta com potássio **alto** e rim normal é uma combinação estranha. Justamente por isso, ela reduz muito a lista de causas.\n\n### Por que é estranha\n\nNas hipertensões por excesso de mineralocorticoide, o potássio cai, porque é trocado por sódio. Aqui ele subiu. A creatinina normal afasta a insuficiência renal, a explicação mais comum. E a mãe tem o mesmo quadro.\n\nÉ a **síndrome de GORDON**, também chamada de pseudo-hipoaldosteronismo tipo II [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 218]].\n\n### O defeito\n\nO transportador de sódio e cloro do túbulo distal trabalha demais. O sal volta para o sangue, o volume aumenta, a pressão sobe e a renina cai. Pouco sódio chega ao trecho final, e o potássio e o hidrogênio ficam retidos [[cap. 12, p. 218]]. Daí a acidose com ânion-gap normal: 140 - (113 + 17) = 10 mEq/L.\n\n### Três síndromes, um só túbulo\n\n| | GITELMAN | GORDON | LIDDLE |\n|---|---|---|---|\n| Pressão | Normal ou baixa | Alta | Alta |\n| Potássio | Baixo | **Alto** | Baixo |\n| Ácido-base | Alcalose | Acidose | Alcalose |\n| Remédio que atinge o defeito | Repor magnésio e potássio | Tiazídico | Amilorida |\n\nO Tratado chama GORDON de \"imagem em espelho\" de GITELMAN [[cap. 12, p. 218]]. Se GITELMAN equivale a tomar tiazídico, ==GORDON se trata com tiazídico==.\n\n### Antes do remédio\n\nPotássio de 6,4 mEq/L pede eletrocardiograma no mesmo dia. Alteração no traçado é emergência. O enunciado já avisou que não houve hemólise, a causa mais comum de potássio falsamente alto.\n\nA restrição de sal completa o tratamento [[cap. 12, p. 218]].\n\n> **Na prova:** hipertensão, potássio alto, acidose e creatinina normal formam GORDON. Tiazídico com pouco sal corrige os três primeiros.\n\n### Por que esta questão foi criada\n\nO TEP de 2003, questão 45, tratou da hipertensão comum do adolescente, com mudança de hábitos como primeira conduta. Esta questão treina o olhar para a exceção: a hipertensão que traz um potássio fora do lugar.",
+  "correta": "**D: Hidroclorotiazida.** O tiazídico bloqueia o transportador que está ativo demais. O sal sai, a pressão cai, e o potássio e o hidrogênio voltam a ser eliminados. É o tratamento descrito no Tratado, junto com restrição de sal [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 218]].",
+  "incorretas": {
+   "A": "**Espironolactona.** Baixa a pressão em quem tem aldosterona demais. Mas segura potássio, e o dele já está em 6,4 mEq/L. Seria útil em hipertensão com potássio baixo e aldosterona alta.",
+   "B": "**Amilorida.** Bloqueia o canal de sódio e é a escolha na síndrome de LIDDLE, que tem hipertensão com potássio **baixo** [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 226]]. Neste adolescente, subiria ainda mais o potássio.",
+   "C": "**Fludrocortisona.** Ajuda a eliminar potássio quando falta aldosterona, como na doença da suprarrenal. Também retém sal, e este paciente já é hipertenso por sal demais. Pressão baixa com sódio baixo e potássio alto seria o cenário dela."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "218 e 226 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "O remédio que alivia o pulmão pode deixar marca no rim. Na UTI neonatal, essa é a causa clássica de cálcio nas pirâmides.\n\n### Nefrocalcinose não é cálculo\n\n**Nefrocalcinose** é depósito de cálcio dentro do tecido renal. **Cálculo** é pedra na via urinária. Os dois podem andar juntos [[Nelson, 22ª ed., cap. 584, p. 3315]]. A nefrocalcinose não costuma doer e muitas vezes surge em um ultrassom de rotina.\n\n### O mecanismo\n\nA furosemida bloqueia a reabsorção de sal na alça de HENLE. É ali que o cálcio também seria recuperado. Sem essa recuperação, ==o cálcio sai na urina e se deposita na medula renal==. O Nelson aponta o prematuro em uso de furosemida como uma das situações em que mais se vê nefrocalcinose [[cap. 584, p. 3312]].\n\n### Outras causas, para comparar\n\n| Causa | O que apareceria |\n|---|---|\n| Acidose tubular distal | Bicarbonato baixo e urina alcalina |\n| Hiperparatireoidismo ou excesso de vitamina D | Cálcio sérico alto |\n| Síndrome de BARTTER | Alcalose, potássio baixo e polidrâmnio na gestação |\n| Hiperoxalúria | Oxalato urinário alto, história familiar |\n\nO diagnóstico é de contexto. Peso muito baixo, meses de UTI e um diurético de alça já explicam o achado.\n\n### O que fazer\n\n1. Pergunte se a furosemida ainda é necessária. Reduza ou suspenda se o pulmão permitir.\n2. Dose cálcio e creatinina na urina. Nesta idade, o limite da relação é 0,8 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 6, p. 141]].\n3. Repita o ultrassom e acompanhe a função renal.\n\nDecida com a equipe do pulmão. Não se retira o remédio de um lactente em falta de ar só pela imagem.\n\n> **Na prova:** prematuro, furosemida por semanas e pirâmides brilhantes: hipercalciúria causada pelo remédio.\n\n### Por que esta questão foi criada\n\nO TEP de 2012, questão 19, trouxe um prematuro de 29 semanas com uma complicação intestinal da UTI. Esta questão segue o mesmo tipo de paciente e mostra uma complicação silenciosa, provocada pelo tratamento.",
+  "correta": "**C: Excesso de cálcio na urina pela furosemida.** Há exposição diária e longa a um diurético que faz o rim perder cálcio. O cálcio e o bicarbonato do sangue são normais, e não há infecção. O Nelson coloca essa associação entre as causas mais comuns de nefrocalcinose [[Nelson, 22ª ed., cap. 584, p. 3312 e 3315]].",
+  "incorretas": {
+   "A": "**Bactéria que quebra a ureia.** O Proteus forma cálculo de estruvita, em geral na pelve, com urina muito alcalina [[Nelson, 22ª ed., cap. 584, p. 3314]]. A urocultura é negativa, e o depósito está nas pirâmides dos dois rins. Infecções repetidas e cálculo coraliforme mudariam a leitura.",
+   "B": "**Acidose tubular distal hereditária.** Causa nefrocalcinose de verdade [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 224]]. Falta a acidose: o bicarbonato é normal. Com bicarbonato de 13 mEq/L e pH urinário de 7, ela passaria à frente do remédio.",
+   "D": "**Excesso de vitamina D.** Também aumenta o cálcio na urina, mas uma intoxicação capaz de lesar o rim elevaria o cálcio do sangue, que está normal. As gotas na dose habitual não explicam. Erro de dose com cálcio de 13 mg/dL daria razão a esta opção."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 584 (Urinary Lithiasis)",
+    "pagina": "3312, 3314 e 3315"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 6 (Urolitíase na infância)",
+    "pagina": "141 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "224 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Glicose na urina costuma levar o olhar para o pâncreas. Com glicemia de 86 mg/dL, olhe para o rim.\n\n### Por que a glicose aparece\n\nO túbulo proximal reabsorve toda a glicose filtrada enquanto a glicemia está normal. ==Glicosúria sem hiperglicemia significa túbulo proximal com defeito.== Falta saber se o defeito é só da glicose ou de tudo.\n\n### Faça a lista do que está sumindo do sangue\n\n| O túbulo proximal reabsorve | Se falhar, o que se vê |\n|---|---|\n| Glicose | Glicosúria com glicemia normal |\n| Bicarbonato | Acidose com ânion-gap normal |\n| Fósforo | Fósforo baixo, dor óssea, raquitismo |\n| Aminoácidos e proteínas pequenas | Aminoacidúria, proteinúria leve |\n\nO potássio também cai. Quando tudo falha junto, o nome é **síndrome de FANCONI** [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 203]].\n\n### Remédios que lesam esse túbulo\n\nO Tratado lista ifosfamida, ácido valproico, aminoglicosídeos, cisplatina e tenofovir, entre outros [[cap. 12, p. 206]]. A lesão pode ser notada durante o uso ou depois dele. Por isso, a criança que recebeu ifosfamida precisa de bicarbonato, potássio, fósforo e exame de urina nas consultas de seguimento.\n\n### Tratar\n\n1. Retire a causa, se ainda estiver em uso. Nem sempre o túbulo se recupera [[cap. 12, p. 207]].\n2. Reponha álcali. A necessidade é alta, de 10 a 40 mEq/kg por dia, porque o rim perde o que se dá [[cap. 12, p. 207]].\n3. Reponha potássio e fósforo. Calcitriol entra se houver doença óssea [[cap. 12, p. 207 e 208]].\n\nComece pelo potássio com atenção: ele já está em 2,9 mEq/L e pode cair mais quando se corrige a acidose.\n\n> **Na prova:** glicosúria com glicemia normal, fósforo baixo e acidose com ânion-gap normal formam FANCONI. Pergunte pelos remédios.\n\n### Por que esta questão foi criada\n\nO TEP de 2007, questão 43, cobrou acidose tubular renal em um lactente com poliúria e fósforo de 2,4 mg/dL. Esta questão usa os mesmos fios em uma causa adquirida, que o pediatra encontra no seguimento da criança tratada de câncer.",
+  "correta": "**A: Síndrome de FANCONI.** Glicose, bicarbonato, fósforo, potássio e proteína se perdem ao mesmo tempo. Só uma falha global do túbulo proximal explica tudo. A ifosfamida está na lista de causas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 206]]. A dor nas pernas vem do osso com pouco fósforo.",
+  "incorretas": {
+   "B": "**Diabetes mellitus tipo 1.** Poliúria, cansaço e glicosúria atraem. Mas o diabetes só derrama glicose na urina quando a glicemia sobe. E a acidose dele tem ânion-gap alto, pelas cetonas. Glicemia de 380 mg/dL mudaria tudo.",
+   "C": "**Glicosúria renal hereditária.** É o defeito isolado do transporte de glicose, sem sintomas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 205]]. A criança teria só a glicosúria, com fósforo, potássio e bicarbonato normais. Seria a resposta em um exame de rotina com esse único achado.",
+   "D": "**Acidose tubular distal.** Explicaria a acidose e o potássio baixo. Não explica glicose nem fósforo perdidos, que são tarefa do túbulo proximal. Urina de pH 7 com nefrocalcinose e sem glicose apontaria para ela [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 201]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "201, 203, 205, 206, 207 e 208 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "O rim e o ouvido interno usam a mesma bomba. Quando ela falha nos dois lugares, a criança tem acidose e não escuta.\n\n### A bomba compartilhada\n\nAs células do túbulo distal eliminam hidrogênio por uma bomba de prótons. O ouvido interno precisa de uma bomba do mesmo tipo. Alterações hereditárias nessa bomba causam **acidose tubular distal com surdez neurossensorial** [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 222]].\n\n| Gene | Audição |\n|---|---|\n| ATP6V1B1 | Surdez com nefrocalcinose precoce |\n| ATP6V0A4 | Audição normal ou perda mais tardia |\n\nA herança é autossômica recessiva [[cap. 12, p. 222]]. O casamento entre primos aumenta essa chance.\n\n### O que isso muda no consultório\n\n==Toda criança com acidose tubular distal hereditária precisa testar a audição==, mesmo que fale bem. No segundo gene, a perda pode chegar mais tarde. Um exame normal hoje pede repetição.\n\nTer passado na triagem auditiva da maternidade também não encerra a dúvida. Este caso mostra os sinais: poucas palavras aos 2 anos e nenhuma reação ao chamado pelas costas.\n\n### O tratamento do rim não cura o ouvido\n\nO álcali corrige a acidose e recupera o crescimento [[cap. 12, p. 225]]. A audição segue outro caminho e precisa do próprio cuidado, com aparelho e fonoaudiologia, enquanto a linguagem está se formando.\n\n### Outros pares de rim e órgão\n\n| Achado fora do rim | Pense em |\n|---|---|\n| Fotofobia, cristais na córnea | Cistinose [[cap. 12, p. 208]] |\n| Catarata congênita | Síndrome de LOWE [[cap. 12, p. 208]] |\n| Osso denso, calcificação cerebral | Acidose tubular tipo 3 [[cap. 12, p. 224]] |\n| Surdez com alcalose | BARTTER tipo 4 [[Nelson, 22ª ed., cap. 571, p. 3240]] |\n\n> **Na prova:** acidose tubular distal mais atraso de fala pede avaliação da audição.\n\n### Por que esta questão foi criada\n\nO TEP de 2007, questão 43, terminou no diagnóstico de acidose tubular renal. Esta questão pergunta o que vem depois dele: procurar o achado fora do rim que muda o futuro da criança.",
+  "correta": "**B: Avaliação da audição.** Atraso de fala, falta de resposta ao chamado e boa interação social sugerem que ela não ouve. A acidose tubular distal com pais primos aumenta muito essa suspeita [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 222]]. O exame decide quando começar aparelho e fonoaudiologia.",
+  "incorretas": {
+   "A": "**Lâmpada de fenda.** Procura cristais de cistina na córnea, sinal de cistinose [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 12, p. 208]]. Essa doença lesa o túbulo **proximal**, com glicose e fósforo na urina. Fotofobia e síndrome de FANCONI tornariam este o exame certo.",
+   "C": "**Cloro no suor.** A fibrose cística pode causar perda de sal e crescimento ruim, mas com alcalose [[Nelson, 22ª ed., cap. 571, p. 3241]]. Não produz acidose tubular nem atraso de fala. Desidratação com bicarbonato alto justificaria o pedido.",
+   "D": "**Eletroencefalograma.** Seria útil com crises, regressão ou perda súbita da linguagem. Ela não teve nada disso. Diante de atraso de fala, a primeira pergunta é se a criança escuta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 12 (Tubulopatias)",
+    "pagina": "208, 222, 224 e 225 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 571 (Inherited Tubular Transport Abnormalities)",
+    "pagina": "3240 e 3241"
+   }
+  ],
+  "geradoEm": "2026-12-24",
+  "conferido": false
+ }
+}
