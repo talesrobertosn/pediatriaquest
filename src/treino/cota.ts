@@ -12,6 +12,8 @@ export const LIMITES=import.meta.env.VITE_LIMITES_HABILITADOS==="true";
 export type Tipo="questao"|"flashcard";
 /** Só para os textos. O número que vale é o do servidor. */
 export const GRATIS:Record<Tipo,number>={questao:20,flashcard:10};
+/** O que a conta grátis dá, para os convites (do Orto, fraseGratis em src/config.ts). */
+export const fraseGratis=LIMITES?GRATIS.questao+" questões a cada 24 horas, sem cartão.":"Sem cartão.";
 /** Contas criadas antes da abertura das vendas: o mesmo prazo está em acesso_config.antigas_ate, no servidor. */
 export const LIVRE_ATE={fim:"2027-01-08T03:00:00Z",texto:"7 de janeiro de 2027"};
 export type Saldo={limite:number;usadas:number;libera:string|null};

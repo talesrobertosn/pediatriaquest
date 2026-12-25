@@ -1,0 +1,517 @@
+{
+ "area": "Nefrologia",
+ "subtema": "Lesão renal",
+ "cartoes": [
+  {
+   "id": "renal-01",
+   "frente": "Qual é a tríade da síndrome hemolítico-urêmica?",
+   "verso": "==Anemia hemolítica microangiopática, plaquetas baixas e lesão renal aguda== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 103]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 103
+   },
+   "questoes": [
+    "tep-2016-21",
+    "tep-1998-67"
+   ],
+   "resumo": "lesao-renal#a-sindrome-hemolitico-uremica-em-um-so-acidente"
+  },
+  {
+   "id": "renal-02",
+   "frente": "Que bactéria causa mais de 90% das síndromes hemolítico-urêmicas na infância?",
+   "verso": "==Escherichia coli produtora de toxina Shiga==, em geral O157:H7 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 106]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 106
+   },
+   "questoes": [
+    "tep-2002-60"
+   ],
+   "resumo": "lesao-renal#do-hamburguer-ao-glomerulo"
+  },
+  {
+   "id": "renal-03",
+   "frente": "Como a criança adquire a bactéria da síndrome hemolítico-urêmica?",
+   "verso": "Por ==carne malcozida, leite sem pasteurização, água ou verdura contaminada== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 106]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 106
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#do-hamburguer-ao-glomerulo"
+  },
+  {
+   "id": "renal-04",
+   "frente": "Na síndrome hemolítico-urêmica, por que as plaquetas caem e as hemácias se partem?",
+   "verso": "A toxina lesa o ==endotélio==. As plaquetas são gastas em ==microtrombos==, e as hemácias se cortam ao passar [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 106]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 106
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#do-hamburguer-ao-glomerulo"
+  },
+  {
+   "id": "renal-05",
+   "frente": "Como ficam VCM, reticulócitos e COOMBS direto na síndrome hemolítico-urêmica por E. coli?",
+   "verso": "Anemia ==normocítica==, reticulócitos ==aumentados== e COOMBS ==negativo== [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1114 e 1115]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 60",
+    "pagina": "1114 e 1115"
+   },
+   "questoes": [
+    "tep-2012-46"
+   ],
+   "resumo": "lesao-renal#o-sangue-que-fecha-o-diagnostico"
+  },
+  {
+   "id": "renal-06",
+   "frente": "Que achado do esfregaço marca a síndrome hemolítico-urêmica?",
+   "verso": "==Esquizócitos==, hemácias fragmentadas [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 103]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 103
+   },
+   "questoes": [
+    "tep-1999-46"
+   ],
+   "resumo": "lesao-renal#o-sangue-que-fecha-o-diagnostico"
+  },
+  {
+   "id": "renal-07",
+   "frente": "Como fica o coagulograma na síndrome hemolítico-urêmica, e em que doença ele se altera?",
+   "verso": "==Normal ou quase.== Alterado, sugere ==coagulação intravascular disseminada== [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1115 e 1116]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 60",
+    "pagina": "1115 e 1116"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#o-sangue-que-fecha-o-diagnostico"
+  },
+  {
+   "id": "renal-08",
+   "frente": "Coprocultura negativa afasta a síndrome hemolítico-urêmica?",
+   "verso": "==Não.== A positividade cai depois do quinto dia de diarreia [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 106]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 106
+   },
+   "questoes": [
+    "tep-2002-60"
+   ],
+   "resumo": "lesao-renal#o-sangue-que-fecha-o-diagnostico"
+  },
+  {
+   "id": "renal-09",
+   "frente": "Quando transfundir hemácias na síndrome hemolítico-urêmica?",
+   "verso": "Hemoglobina ==abaixo de 6 g/dL== ou hematócrito ==abaixo de 18%==. Alvo de 8 a 9 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 107
+   },
+   "questoes": [
+    "tep-2005-30"
+   ],
+   "resumo": "lesao-renal#o-que-transfundir"
+  },
+  {
+   "id": "renal-10",
+   "frente": "Quando transfundir plaquetas na síndrome hemolítico-urêmica?",
+   "verso": "Só com ==sangramento ativo== ou ==procedimento invasivo== com menos de 30.000 [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 107
+   },
+   "questoes": [
+    "tep-2005-30"
+   ],
+   "resumo": "lesao-renal#o-que-transfundir"
+  },
+  {
+   "id": "renal-11",
+   "frente": "Qual anti-hipertensivo iniciar na síndrome hemolítico-urêmica, e qual evitar na fase aguda?",
+   "verso": "Iniciar ==bloqueador do canal de cálcio==. Evitar ==inibidor da enzima conversora== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 108]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 108
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#agua-pressao-e-remedios"
+  },
+  {
+   "id": "renal-12",
+   "frente": "Diarreia com sangue suspeita de E. coli entero-hemorrágica, sem sepse. Dar antibiótico?",
+   "verso": "==Não.== Foi associado a maior risco de síndrome hemolítico-urêmica [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1122]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 60",
+    "pagina": 1122
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#antibiotico-na-diarreia-com-sangue-a-duvida-real"
+  },
+  {
+   "id": "renal-13",
+   "frente": "Em que síndrome hemolítico-urêmica o COOMBS direto é positivo?",
+   "verso": "Na causada por ==pneumococo==, em cerca de 90% dos casos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 110]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 110
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#a-excecao-do-coombs"
+  },
+  {
+   "id": "renal-14",
+   "frente": "Qual o defeito e o tratamento da síndrome hemolítico-urêmica atípica?",
+   "verso": "Falha do freio da ==via alternativa do complemento==. Trata-se com ==eculizumabe== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 108 e 109]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": "108 e 109"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#a-forma-atipica"
+  },
+  {
+   "id": "renal-15",
+   "frente": "Que vacina é obrigatória para quem vai usar eculizumabe?",
+   "verso": "==Antimeningocócica== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 110]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 110
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#a-forma-atipica"
+  },
+  {
+   "id": "renal-16",
+   "frente": "Atividade de ADAMTS13 abaixo de 10% aponta para que doença?",
+   "verso": "==Púrpura trombocitopênica trombótica== [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1116]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 60",
+    "pagina": 1116
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#para-que-serve-o-adamts13"
+  },
+  {
+   "id": "renal-17",
+   "frente": "Que aumento da creatinina já define lesão renal aguda pelo KDIGO?",
+   "verso": "==0,3 mg/dL em 48 horas== ou ==1,5 vez o basal== em 7 dias [[Nelson, 22ª ed., cap. 572, p. 3243]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 572",
+    "pagina": 3243
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#dois-criterios-e-cada-um-vale-sozinho"
+  },
+  {
+   "id": "renal-18",
+   "frente": "Que valores colocam a lesão renal aguda no estágio 3?",
+   "verso": "Creatinina de ==3 vezes o basal ou 4 mg/dL==, ou ==início de diálise== [[Nelson, 22ª ed., cap. 572, p. 3243]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 572",
+    "pagina": 3243
+   },
+   "questoes": [
+    "tep-2013-6"
+   ],
+   "resumo": "lesao-renal#dois-criterios-e-cada-um-vale-sozinho"
+  },
+  {
+   "id": "renal-19",
+   "frente": "Por que não esperar só a creatinina para reconhecer a lesão renal aguda?",
+   "verso": "Ela ==sobe tarde==. A diurese é critério próprio e detecta casos que a creatinina perde [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 9, p. 172 e 174]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 9",
+    "pagina": "172 e 174"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#dois-criterios-e-cada-um-vale-sozinho"
+  },
+  {
+   "id": "renal-20",
+   "frente": "Como a fração de excreção de sódio separa rim com pouco sangue de necrose tubular aguda?",
+   "verso": "Pouco sangue: ==abaixo de 1%==. Necrose tubular: ==acima de 2%== [[Pronto-Socorro USP, 4ª ed., cap. 56, p. 1018 e 1019]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 56",
+    "pagina": "1018 e 1019"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#por-que-a-urina-responde"
+  },
+  {
+   "id": "renal-21",
+   "frente": "Paciente em uso de diurético: que fração de excreção usar?",
+   "verso": "A de ==ureia==. Abaixo de 35% fala por pouco sangue chegando ao rim; acima de 50%, por lesão do rim [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 9, p. 176]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 9",
+    "pagina": 176
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#por-que-a-urina-responde"
+  },
+  {
+   "id": "renal-22",
+   "frente": "Que cilindro aparece na necrose tubular aguda, e qual aponta para o glomérulo?",
+   "verso": "Necrose tubular: ==células epiteliais e granulosos==. Glomérulo: ==hemático== [[Pronto-Socorro USP, 4ª ed., cap. 56, p. 1018 e 1019]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 56",
+    "pagina": "1018 e 1019"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#por-que-a-urina-responde"
+  },
+  {
+   "id": "renal-23",
+   "frente": "Qual é a causa mais comum de lesão renal aguda no paciente grave?",
+   "verso": "==Sepse== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 9, p. 170]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 9",
+    "pagina": 170
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#as-causas-pela-porta-de-entrada"
+  },
+  {
+   "id": "renal-24",
+   "frente": "Na lise tumoral, o que sobe, o que cai e o que entope o túbulo?",
+   "verso": "Sobem ==potássio, fósforo e ácido úrico==. Cai o cálcio. O ==ácido úrico== cristaliza no túbulo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 9, p. 174]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 9",
+    "pagina": 174
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#lise-tumoral-o-rim-entupido-por-cristal"
+  },
+  {
+   "id": "renal-25",
+   "frente": "Rasburicase ou alopurinol para o ácido úrico que já subiu?",
+   "verso": "==Rasburicase.== O alopurinol só impede a formação de ácido úrico novo [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 9, p. 175]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 9",
+    "pagina": 175
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#lise-tumoral-o-rim-entupido-por-cristal"
+  },
+  {
+   "id": "renal-26",
+   "frente": "Criança com pouca urina: o que verificar antes de dar volume?",
+   "verso": "==Bexiga cheia==. Depois, a volemia [[Pronto-Socorro USP, 4ª ed., cap. 56, p. 1026 e 1027]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 56",
+    "pagina": "1026 e 1027"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#o-que-fazer-na-primeira-hora-e-o-que-nao-fazer"
+  },
+  {
+   "id": "renal-27",
+   "frente": "Para que serve a furosemida na lesão renal aguda?",
+   "verso": "Para ==controlar o volume== em quem responde. Não reduz morte nem diálise [[Pronto-Socorro USP, 4ª ed., cap. 56, p. 1026]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 56",
+    "pagina": 1026
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#furosemida-para-a-agua-nao-para-o-rim"
+  },
+  {
+   "id": "renal-28",
+   "frente": "Potássio acima de 7 ou eletrocardiograma alterado: qual o primeiro remédio e a dose?",
+   "verso": "==Gluconato de cálcio a 10%, 50 a 100 mg/kg na veia==, em 2 a 5 minutos [[Pronto-Socorro USP, 4ª ed., cap. 56, p. 1021]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 56",
+    "pagina": 1021
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#potassio-alto-proteger-esconder-eliminar"
+  },
+  {
+   "id": "renal-29",
+   "frente": "Qual a diferença entre azotemia e uremia?",
+   "verso": "Azotemia é ==ureia e creatinina altas no exame==. Uremia é a ==criança com sintomas== por isso [[Pronto-Socorro USP, 4ª ed., cap. 56, p. 1017]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 56",
+    "pagina": 1017
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#sodio-baixo-e-uremia"
+  },
+  {
+   "id": "renal-30",
+   "frente": "Quais são as indicações de diálise de emergência?",
+   "verso": "==Excesso de volume, potássio ou acidose que não cedem== ao tratamento, e ==sinais de uremia== [[Pronto-Socorro USP, 4ª ed., cap. 56, p. 1028]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 56",
+    "pagina": 1028
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#quando-dialisar"
+  },
+  {
+   "id": "renal-31",
+   "frente": "Febre e tremores durante a hemodiálise por cateter. Como colher as culturas?",
+   "verso": "==Duas hemoculturas pareadas==, do cateter e de veia periférica, ==antes do antibiótico== [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 9, p. 1161]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30, cap. 9",
+    "pagina": 1161
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#febre-durante-a-hemodialise"
+  },
+  {
+   "id": "renal-32",
+   "frente": "Quanto tempo define doença renal crônica, e a partir de que idade os estágios valem?",
+   "verso": "==Mais de 3 meses.== Os estágios não valem antes dos ==2 anos== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 10, p. 180 e 181]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 10",
+    "pagina": "180 e 181"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#definicao-e-estagio"
+  },
+  {
+   "id": "renal-33",
+   "frente": "Como se calcula a filtração pela fórmula de SCHWARTZ?",
+   "verso": "==k vezes a altura em cm, dividido pela creatinina==. O k é 0,413 no método moderno [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 10, p. 180 e 181]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 10",
+    "pagina": "180 e 181"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#a-conta-que-a-prova-pede"
+  },
+  {
+   "id": "renal-34",
+   "frente": "Qual cintilografia mostra cicatriz no rim?",
+   "verso": "A com ==DMSA== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 100 e 102]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 2",
+    "pagina": "100 e 102"
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#a-conta-que-a-prova-pede"
+  },
+  {
+   "id": "renal-35",
+   "frente": "Qual é a causa mais comum de doença renal crônica na criança pequena?",
+   "verso": "==Malformação do trato urinário==, como displasia e válvula de uretra posterior [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 10, p. 182]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 10",
+    "pagina": 182
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#de-onde-vem"
+  },
+  {
+   "id": "renal-36",
+   "frente": "Que classe de remédio reduz a proteinúria e protege o rim na doença renal crônica?",
+   "verso": "==Inibidor da enzima conversora== ou bloqueador do receptor da angiotensina, sem associar os dois [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 10, p. 186]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 10",
+    "pagina": 186
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#renoprotecao"
+  },
+  {
+   "id": "renal-37",
+   "frente": "Qual a causa principal da anemia na doença renal crônica avançada?",
+   "verso": "==Falta de eritropoietina.== A anemia é normocítica [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 10, p. 183]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 10",
+    "pagina": 183
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#o-que-falta-quando-o-rim-falha"
+  },
+  {
+   "id": "renal-38",
+   "frente": "Qual é o principal problema da criança com doença renal crônica, no dia a dia da consulta?",
+   "verso": "O ==crescimento lento==. Restringir caloria e proteína piora [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 10, p. 184]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 10",
+    "pagina": 184
+   },
+   "questoes": [],
+   "resumo": "lesao-renal#o-que-falta-quando-o-rim-falha"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import {Animado} from "../componentes/Animado";
-import {usarMeuAcesso} from "../treino/cota";
+import {fraseGratis,usarMeuAcesso} from "../treino/cota";
+import {guardarVoltar} from "../treino/passagem";
 import {FaixaAtalhos} from "../inicio/FaixaAtalhos";
 import {FaixaRanking} from "../inicio/FaixaRanking";
 import {Acervo} from "../inicio/Acervo";
@@ -87,13 +88,15 @@ export function Inicio(){
           <h1 id="ini-titulo">Pediatria para a prova <em>e o plantão.</em></h1>
           <p className="lide"><strong>{maisDeQuestoes[0].toUpperCase()+maisDeQuestoes.slice(1)}</strong> do TEP, das residências R4 e R1, do Revalida, de concursos para pediatra e de simulados, com revisão no dia certo e um cronograma até a prova.</p>
           <div className="acoes">
-            <a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={19} aria-hidden="true"/></a>
-            <a className="botao botao--contorno" href="#/temas">Temas que mais caem</a>
-            <a className="link-casa" href="#/conta">Entrar na minha conta</a>
+            <a className="botao principal" href="#/conta/criar" onClick={()=>guardarVoltar({rota:"/treinar"})}>Criar conta grátis <ArrowRight size={19} aria-hidden="true"/></a>
+            <a className="botao botao--contorno" href="#/treinar">Ver as questões</a>
+            <a className="link-casa" href="#/conta">Já tenho conta, entrar</a>
           </div>
+          <p className="ini-gratis">Conta grátis: {fraseGratis}</p>
         </div>
         <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto inicio vitrine/></Sossego></div>
-        {!amostra.emJogo && <p className="legenda">Toque na turma para conversar.</p>}
+        <p className="legenda ini-gratis ini-gratis--celular">Conta grátis: {fraseGratis}</p>
+        {!amostra.emJogo && <p className="legenda ini-toque">Toque na turma para conversar.</p>}
       </section>
       <FaixaPlanos/><Chamada/>
       <Acervo/>

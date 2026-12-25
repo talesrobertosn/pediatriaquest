@@ -21,7 +21,7 @@ const pinturas:Record<string,Record<string,string[]>>={
   "Nefro":{jarra:[],fita:["infeccao-urinaria"]},
   "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal"]},
   "Neuro":{martelo:[],livros:["transtornos-do-neurodesenvolvimento"],regua:["tdah-e-dificuldade-escolar"]},
-  "Respiratório":{ausculta:[],espacador:["asma"],otoscopio:["otite-media"]},
+  "Respiratório":{ausculta:[],espacador:["asma","fibrose-cistica"],otoscopio:["otite-media"]},
   "Ética e proteção da criança":{casa:[],livros:["etica-e-bioetica"]},
   "Outros temas":{lupa:[],livros:["reumatologia"],martelo:["ortopedia"],tesoura:["cirurgia-pediatrica"]},
 };

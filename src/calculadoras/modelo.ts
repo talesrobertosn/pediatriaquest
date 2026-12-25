@@ -52,6 +52,9 @@ export function avaliar(m:Medida, t:Tipo, sexo:Sexo) {
   if ((t==="pc"||t==="proporcional") ? dias(meses)>1856 : meses>maximo(t)) return {erro:"Referência disponível até "+numero(maximo(t),2)+" meses."};
   if (!(y>0 && Number.isFinite(y) && Number.isFinite(x))) return {erro:
     t==="imc"?"Informe peso e estatura ou o IMC.":t==="proporcional"?"Informe peso e estatura.":"Informe "+nomes[t].toLowerCase()+" em "+unidade(t)+"."};
+  // Quando a conta junta peso e estatura, cada um passa pela mesma faixa da sua aba: 1,10 m digitado como cm não vira IMC.
+  if (t==="proporcional" || (t==="imc" && !m.imc)) for (const [valor,min,max,u] of [[peso,.3,150,"kg"],[altura,25,210,"cm"]] as const)
+    if (valor<min || valor>max) return {erro:`Confira a medida. A faixa aceita é de ${numero(min)} a ${max} ${u}.`};
   const lms=referencia(t,sexo,x,deitado);
   if (!lms) return {erro:t==="proporcional"?(deitado?"Comprimento de 45 a 110 cm.":"Estatura de 65 a 120 cm."):"Sem referência para a idade."};
   const z=computeZScore(y,lms), p=normalCdf(z)*100;
