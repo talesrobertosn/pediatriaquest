@@ -1,0 +1,705 @@
+{
+ "1": {
+  "conceito": "As três modalidades evitam o tubo, mas entregam coisas diferentes ao pulmão. Pergunte de cada uma: que pressão ela gera, quem controla essa pressão e o que ela faz com o nariz do bebê.\n\n### O que cada aparelho entrega\n\n| Modalidade | O que você ajusta | Pressão na via aérea |\n|---|---|---|\n| CPAP | Pressão contínua, fluxo e oxigênio | Um único nível, conhecido |\n| NIPPV | Pico, PEEP, frequência e tempo inspiratório | Dois níveis, com picos por cima da PEEP |\n| CNAF | Fluxo e oxigênio | Varia e não é medida |\n\nNo CPAP a pressão mantém o alvéolo aberto, aumenta a capacidade residual funcional e poupa o surfactante [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 914]]. A NIPPV faz isso e ainda soma uma pressão inspiratória em frequência programada, com maior volume-corrente e menor esforço [[cap. 10, p. 914]]. Como ==há picos somados à PEEP==, a pressão média fica acima da que se teria só com a PEEP.\n\n### Quem falha menos\n\n- **Suporte inicial:** a NIPPV reduziu a necessidade de intubação em relação ao CPAP [[cap. 10, p. 915]].\n- **Depois da extubação:** também reduziu falha e reintubação [[cap. 10, p. 915]].\n- **CNAF como primeiro suporte:** perde para o CPAP. Após a extubação, mostrou-se não inferior, desde que haja CPAP para resgate [[cap. 10, p. 915]].\n\nA ordem de eficácia inicial sugerida pelos estudos é ==NIPPV, depois CPAP, depois CNAF== [[cap. 10, p. 916]].\n\n### O nariz também conta\n\nA pronga do CPAP precisa preencher toda a narina, e por isso machuca o septo quando mal escolhida ou mal fixada [[cap. 10, p. 914]]. A cânula de alto fluxo ocupa só ==metade do diâmetro da narina==, é mais bem tolerada e parece lesar menos [[cap. 10, p. 915]]. Quem já tem lesão nasal e está estável pode se beneficiar dela.\n\n### O limite de todas\n\nMenos intubação não significou menos displasia. A ventilação não invasiva ainda não reduziu de forma efetiva a displasia broncopulmonar quando se comparam as modalidades [[cap. 10, p. 915]]. Um grande ensaio com NIPPV também não mostrou vantagem sobre o CPAP nesse desfecho [[Cloherty, 9ª ed., cap. 34, p. 500]].\n\n> **Na prova:** NIPPV falha menos, CNAF machuca menos, e nenhuma dispensa o surfactante quando ele é indicado.",
+  "correta": "**A: A NIPPV gera maior pressão média de vias aéreas e reduz taxas de falha em relação ao CPAP, enquanto a CNAF reduz significativamente o trauma nasal por usar cânulas não oclusivas.** As duas metades se sustentam. O pico inspiratório somado à PEEP explica a primeira, e a revisão citada no Tratado mostra menos intubação e menos falha de extubação com a NIPPV [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 915]].\n\nA segunda aparece também no Cloherty, que lista a menor lesão nasal entre as vantagens da CNAF frente ao CPAP [[Cloherty, 9ª ed., cap. 29, p. 445]]. O Tratado é mais cauteloso no tom, mas aponta na mesma direção.",
+  "incorretas": {
+   "B": "**CPAP com menos falha e superior à NIPPV.** A frase inverte a comparação. A NIPPV foi superior tanto como suporte inicial quanto para evitar reintubação [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 915]].\n\nSeria correta se a comparação fosse com a CNAF: aí o CPAP leva vantagem como primeira escolha nos prematuros. Ele continua sendo o suporte mais usado, o que faz muita gente confundir \"mais usado\" com \"mais eficaz\".",
+   "C": "**CNAF com pressão fixa e mensurável.** Essa é a descrição do CPAP. Na cânula ajusta-se o fluxo, e a pressão muda conforme o vazamento; os dispositivos disponíveis não permitem medi-la nem regulá-la [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 915]].\n\nO erro de mecanismo já elimina a opção. O trecho sobre pneumotórax não precisa ser julgado para descartá-la.",
+   "D": "**Substitui o surfactante e elimina a displasia.** Duas palavras absolutas, \"completamente\" e \"elimina\", derrubam a frase. Quem está em CPAP deve ser reavaliado justamente quanto à indicação de surfactante e de cafeína [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 914]].\n\nO CPAP precoce diminui o risco de morte ou displasia nos prematuros, e a redução é pequena [[Cloherty, 9ª ed., cap. 34, p. 500]]. Diminuir está longe de eliminar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 10 (Suporte respiratório e hemodinâmico no recém-nascido termo e pré-termo)",
+    "pagina": "914 a 916 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 29 (Mechanical Ventilation) e cap. 34 (Bronchopulmonary Dysplasia)",
+    "pagina": "445 e 500"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "2": {
+  "alerta": "A diretriz de 2026 da SBP citada no enunciado não serviu de base a este comentário. O Tratado de Pediatria usado aqui segue o programa de reanimação de 2016, atualizado em 2020. Ele apoia o clampeamento tardio no prematuro vigoroso e cita 1 minuto; o Nelson aceita de 30 a 60 segundos. O gabarito, com no mínimo 60 segundos, está de acordo com essa linha.",
+  "conceito": "Quem decide a hora do clampe é a vitalidade do bebê. O prematuro que respira ou chora e tem o tônus em flexão ganha com a espera.\n\n### O que acontece nesses segundos\n\nEnquanto o cordão está aberto, o sangue da placenta segue para o bebê. Quando ele é cortado, a placenta sai da circulação, a resistência sistêmica sobe e ==chega menos sangue ao átrio direito== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 5, p. 844]]. Se o pulmão já se abriu, o retorno venoso pulmonar ocupa esse lugar. Por isso o ideal é clampear depois do início da respiração [[cap. 5, p. 854]].\n\nNo prematuro, o corte precoce reduz a volemia, a capacidade de transportar oxigênio e o débito cardíaco [[cap. 5, p. 852]].\n\n### O ganho medido\n\n- Mais estabilidade hemodinâmica, menos inotrópico e menos transfusão [[Nelson, 22ª ed., cap. 123, p. 1070]].\n- Em menores de 32 semanas com boa vitalidade, 1 minuto de espera se associou a ==menos morte e menos hemorragia peri-intraventricular== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 7, p. 869]].\n\n### Decidindo na sala\n\n| Situação ao nascer | Cordão |\n|---|---|\n| Respira ou chora, tônus em flexão | Esperar |\n| Não respira ou está flácido, e precisa ser ventilado | Clampear logo e levar à mesa |\n| Líquido meconial, com boa vitalidade | Esperar do mesmo jeito |\n\nA segunda linha acompanha o Cloherty: quem precisa de reanimação além dos passos iniciais tem o cordão cortado pouco depois do nascimento [[Cloherty, 9ª ed., cap. 4, p. 66]].\n\n### E o frio?\n\nO medo da hipotermia é legítimo, porque o prematuro perde calor depressa: tem pele mais permeável, pouca gordura e grande superfície em relação ao peso [[Cloherty, 9ª ed., cap. 15, p. 214]]. A resposta é proteger durante a espera, sem abrir mão dela. ==O clampeamento tardio não contribuiu para hipotermia== nos estudos [[cap. 15, p. 216]]. Depois do corte, o menor de 34 semanas entra no saco plástico antes de ser seco e recebe touca dupla [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]].\n\n> **Na prova:** olhe respiração e tônus. A cor do líquido e a via de parto não decidem o clampe.",
+  "correta": "**C: Se, ao nascimento, o RN <34 semanas está respirando ou chorando e o tônus muscular está em flexão, independentemente do aspecto do líquido amniótico, ele apresenta boa vitalidade e recomenda-se clampear o cordão umbilical no mínimo 60 segundos após o nascimento.** A frase traz os dois critérios de vitalidade usados pelo programa brasileiro e o tempo de espera.\n\nO Tratado aplica os mesmos critérios de 34 a 36 semanas, também com mais de 60 segundos [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]], e menciona 1 minuto nos menores de 32 semanas vigorosos [[cap. 7, p. 869]].",
+  "incorretas": {
+   "A": "**Clampeamento imediato para todos, por causa da temperatura.** Ignora o estado do bebê, que é justamente o que define a conduta. O frio se previne com sala aquecida, saco plástico e touca [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]].\n\nO corte sem demora fica para quem nasce sem respirar ou flácido e precisa de ventilação na mesa.",
+   "B": "**Esperar parar de pulsar, só com líquido claro.** Dois critérios errados. O tempo é contado no relógio, a partir da saída do bebê, e o fim da pulsação não aparece como referência nos livros usados.\n\nA cor do líquido também não entra na conta. No bebê de termo, o Tratado já diz que a boa vitalidade se define por respiração e tônus, qualquer que seja o aspecto do líquido [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 825]]. A diretriz do enunciado estende o raciocínio ao prematuro.",
+   "D": "**Líquido meconial obriga a clampear já.** O mecônio aumenta a chance de reanimação e pede um profissional apto a intubar por perto [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]]. Isso é preparo da equipe, e não ordem de cortar o cordão.\n\nSe o bebê nasce vigoroso, segue como os demais. Se nasce deprimido, o cordão é cortado cedo porque ele precisa ser ventilado, com ou sem mecônio."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto), cap. 5 (Interação cardiorrespiratória) e cap. 7 (Complicações da prematuridade)",
+    "pagina": "825, 827, 844, 852, 854 e 869 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 123 (Neonatal Resuscitation and Delivery Room Emergencies)",
+    "pagina": "1070"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 4 (Resuscitation in the Delivery Room) e cap. 15 (Temperature Control)",
+    "pagina": "66 e 216"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "O recém-nascido sai de um ambiente aquecido, molhado, para uma sala mais fria. Ele não treme de modo eficaz e depende da ==gordura marrom para produzir calor== [[Cloherty, 9ª ed., cap. 15, p. 213]]. Essa produção gasta oxigênio e glicose, e daí nasce quase toda a lista de complicações.\n\n### O ciclo do frio\n\n1. A noradrenalina liberada contrai os vasos e acelera o metabolismo [[cap. 15, p. 213]].\n2. Com menos sangue nos tecidos, a célula passa ao metabolismo anaeróbio, e surge a acidose metabólica [[cap. 15, p. 214]].\n3. Os vasos do pulmão também se contraem, e a oxigenação piora [[cap. 15, p. 214]].\n4. A hipoxemia atrapalha a própria resposta ao frio, e o ciclo recomeça.\n\nEm paralelo, o consumo aumentado de glicose esgota a reserva. A ==hipoglicemia== acompanha a acidose entre as sequelas mais comuns no prematuro [[cap. 15, p. 214]]. Nos quadros extremos aparecem bradicardia, hipotensão e respiração lenta e superficial [[cap. 15, p. 214]].\n\n### Por que o prematuro sofre mais\n\nEle tem muita superfície para pouco peso, pele permeável, pouca gordura e menos flexão do corpo [[cap. 15, p. 214]]. Perde mais e fabrica menos. Logo após o parto, a maior perda é por evaporação da pele molhada [[cap. 15, p. 215]], o que explica o saco plástico nos menores.\n\n### Os números que a prova cobra\n\n| Alvo | Valor |\n|---|---|\n| Temperatura do bebê | 36,5 a 37,5 °C |\n| Temperatura da sala | 23 a 26 °C |\n| Hipotermia | Abaixo de 36,5 °C |\n\nOs três valores estão no capítulo de sala de parto [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 826, 827]].\n\n### Como se protege\n\nSala aquecida, campos aquecidos e fonte de calor radiante valem para todos os que vão à mesa. Abaixo de 34 semanas, acrescente o saco de polietileno, colocado ==antes de secar==, e a touca dupla [[cap. 3, p. 827]]. O bebê vigoroso de termo se aquece na pele da mãe, coberto.\n\nCuidado com o outro lado: a hipertermia pode agravar a lesão cerebral de quem sofreu asfixia [[cap. 3, p. 827]].\n\n> **Na prova:** bebê entre 36,5 e 37,5 °C, sala entre 23 e 26 °C, e mesa sempre aquecida.",
+  "correta": "**A: A hipotermia pode comprometer a função respiratória, levar à hipóxia tecidual, causar aumento da resistência vascular pulmonar e aumentar o risco de acidose metabólica, hipoglicemia e bradicardia.** Cada item tem lugar no ciclo do frio: a contração dos vasos explica a hipóxia tecidual e a resistência pulmonar alta; o metabolismo acelerado explica a acidose e a queda da glicose [[Cloherty, 9ª ed., cap. 15, p. 214]].\n\nA bradicardia e a respiração irregular aparecem nas formas mais graves [[cap. 15, p. 214]].",
+  "incorretas": {
+   "B": "**Temperatura axilar entre 35 e 37 °C.** A faixa aceita hipotermia como se fosse normal. O alvo é 36,5 a 37,5 °C [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]], e 35 °C já exige correção.\n\nO restante da frase está certo: o cuidado vai do nascimento até a chegada à unidade neonatal, com atenção especial ao transporte.",
+   "C": "**Sala entre 22,5 e 25,5 °C.** A diferença é pequena e feita para confundir. O recomendado é 23 a 26 °C [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]], e as normas do Ministério da Saúde repetem a mesma faixa [[Ministério da Saúde, Atenção Humanizada ao Recém-Nascido, 2019, p. 15]].\n\nMeio grau a menos na sala pesa pouco para o adulto e muito para um bebê molhado.",
+   "D": "**Berço que pode ficar frio.** O colchão gelado rouba calor por contato direto, mesmo que o ar esteja na temperatura certa. A mesa pré-aquecida é uma das medidas contra essa perda [[Cloherty, 9ª ed., cap. 15, p. 215, 216]].\n\nSala e berço se somam: uma medida não dispensa a outra. A fonte de calor radiante faz parte do material obrigatório [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 823]]."
+  },
+  "referencias": [
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 15 (Temperature Control)",
+    "pagina": "213 a 216"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "823, 826 e 827 da edição digital"
+   },
+   {
+    "livro": "Ministério da Saúde, Atenção Humanizada ao Recém-Nascido: Método Canguru",
+    "edicao": "1ª ed. revisada (2019)",
+    "capitulo": "Cuidados individualizados ao RN na sala de parto",
+    "pagina": "15"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "4": {
+  "alerta": "A diretriz da SBP de 2026, citada no enunciado, não serviu de base a este comentário. O gabarito oficial é a B, com oxigênio inicial de 60%. Os livros usados aqui são anteriores e trazem outro número: 30% abaixo de 34 semanas no Tratado da SBP [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 830]] e de 21% a 30% abaixo de 35 semanas no Nelson [[Nelson, 22ª ed., cap. 123, p. 1071]]. Eles não confirmam os 60%. O restante da sequência coincide. Se a sua prova citar a diretriz de 2026, confira nela a concentração inicial.",
+  "conceito": "Prematuro de 28 semanas, hipotônico e cianótico, já na mesa. A pergunta que organiza tudo é uma só: depois dos passos iniciais, ele respira bem e a frequência passa de 100 bpm?\n\n### Primeiros 30 segundos\n\n1. Colocar sob calor radiante.\n2. Ensacar o corpo, menos a face, ==sem secar antes==.\n3. Touca dupla.\n4. Cabeça em leve extensão.\n5. Aspirar boca e narinas apenas se houver excesso de secreção.\n\nA sequência do saco plástico vale para menores de 34 semanas, e os passos cabem em no máximo 30 segundos [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]].\n\n### A decisão\n\n| Achado após os passos iniciais | Conduta |\n|---|---|\n| Apneia, respiração irregular ou FC abaixo de 100 bpm | VPP |\n| FC acima de 100 bpm, respira, mas com desconforto ou saturação baixa | CPAP |\n| FC acima de 100 bpm e respiração regular | Cuidados e observação |\n\nA VPP começa ainda no ==primeiro minuto de vida== [[cap. 3, p. 828]]. O CPAP depende de o bebê já respirar [[cap. 3, p. 831]], porque apenas mantém uma pressão e não faz o trabalho por ele.\n\n### A parte que mudou de número\n\nO oxigênio do prematuro é um equilíbrio. Com ar ambiente, muitos não alcançam a saturação desejada. Com 100%, há risco de lesão inflamatória no pulmão e no cérebro [[cap. 3, p. 828]]. O Tratado parte de 30% e ajusta pelo oxímetro. O Nelson lembra que a maioria dos muito pequenos acaba precisando de mais de 30% [[Nelson, 22ª ed., cap. 123, p. 1071]].\n\nSeja qual for a concentração de partida, ==quem manda depois é a oximetria==, com o sensor no braço direito. A saturação esperada sobe aos poucos: de 60% a 65% no primeiro minuto e de 80% a 85% no quinto [[Cloherty, 9ª ed., cap. 4, p. 67]].\n\n### Se não melhorar\n\nReveja a técnica antes de mexer no oxigênio: ajuste da máscara, posição da cabeça, secreção e pressão [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 829]]. O melhor sinal de que o ar está entrando é a frequência subir.\n\n> **Na prova:** FC abaixo de 100 bpm pede VPP; CPAP é para quem já respira e tem mais de 100 bpm.",
+  "correta": "**B: Envolver recém nascido em saco plástico, avaliar frequência cardíaca, respiração e saturação. Em caso de RN com FC <100, iniciar com ventilação com pressão positiva (VPP) com FiO2 de 60%.** O gabarito oficial é esta opção. A ordem está certa: proteger do frio, avaliar e ventilar se a frequência ficar abaixo de 100 bpm [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827, 828]].\n\nOs 60% são atribuídos à diretriz de 2026 e não aparecem como valor inicial nos livros usados, que recomendam 30% ou menos nessa idade gestacional.",
+  "incorretas": {
+   "A": "**Aspirar vias aéreas e VPP com 30%.** O problema central é a aspiração colocada como passo de rotina. Ela só se faz com excesso de secreção [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 827]], e a frase também deixa de fora a avaliação da respiração.\n\nPelos livros usados aqui, a concentração de 30% está correta. Por isso, quem estudou pela recomendação anterior tem motivo para hesitar entre esta e o gabarito.",
+   "C": "**CPAP com frequência abaixo de 100 bpm.** Bebê bradicárdico não está ventilando de forma eficaz, e pressão contínua sozinha não resolve isso.\n\nO CPAP seria a escolha se ele respirasse por conta própria, tivesse mais de 100 bpm e mostrasse desconforto ou saturação baixa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 831]].",
+   "D": "**VPP com frequência acima de 100 bpm.** Trocou o sinal, e o critério ficou ao contrário. Com mais de 100 bpm e respiração regular, a VPP nem começa; se estava em curso, é suspensa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 829]].\n\nA exceção que justificaria ventilar com frequência boa é a apneia ou a respiração irregular, e a opção não a menciona."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "827 a 831 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 123 (Neonatal Resuscitation and Delivery Room Emergencies)",
+    "pagina": "1071"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 4 (Resuscitation in the Delivery Room)",
+    "pagina": "67"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Duas ferramentas protegem o bebê do VSR por caminhos diferentes: a vacina na gestante, que manda anticorpos pela placenta, e o nirsevimabe, que entrega o anticorpo pronto na coxa do bebê. A questão cobra quem recebe a segunda.\n\n### Por que o prematuro não conta só com a vacina da mãe\n\nA passagem de anticorpos pela placenta é menor em quem nasce antes da hora, e o bebê chega à temporada do vírus com pouca defesa. Por isso, o prematuro com menos de 37 semanas recebe nirsevimabe ==mesmo que a mãe tenha sido vacinada== [[Ministério da Saúde, Protocolo de Uso do Nirsevimabe, 2026, p. 5]].\n\n### Quem recebe no SUS\n\n| Grupo | Quando |\n|---|---|\n| Menos de 37 semanas ao nascer | O ano todo, de preferência ainda na maternidade |\n| Até 24 meses com comorbidade elegível | Período sazonal, de fevereiro a agosto |\n\nOs períodos estão no protocolo [[p. 8]]. As comorbidades são cardiopatia congênita com repercussão, doença pulmonar crônica da prematuridade, imunocomprometimento grave, fibrose cística, doença neuromuscular, anomalia congênita das vias aéreas e síndrome de Down [[p. 4]].\n\n### A segunda temporada\n\nSó volta a receber quem tem uma dessas comorbidades. ==Prematuridade isolada não dá direito à segunda dose== no protocolo do SUS [[p. 5]].\n\n### As doses\n\n1. Menos de 5 kg: 50 mg, dose única.\n2. A partir de 5 kg: 100 mg, dose única.\n3. Segunda temporada, com comorbidade: 200 mg, em duas injeções de 100 mg em locais distintos, seja qual for o peso.\n\nSempre por via intramuscular [[p. 9]].\n\n### SUS e sociedades não dizem o mesmo\n\nA SBP e a SBIm ampliam a lista. Incluem o bebê de mãe não vacinada, o de mãe imunossuprimida e o nascido menos de 14 dias depois da vacina materna [[SBIm, SBP e Febrasgo, Guia rápido VSR, 2026, p. 8]]. A gestante, por sua vez, é vacinada a partir de 28 semanas, a cada gestação [[p. 3]]. Quando a prova não disser de quem é a recomendação, use a regra do Ministério.\n\n> **Na prova:** nirsevimabe é para todos os menores de 37 semanas, com ou sem vacina materna; a segunda temporada depende de comorbidade.",
+  "correta": "**D: Apenas recém-nascidos prematuros com 34 semanas ou menos deverão receber a imunização, os demais devem contar com a imunização na gestante.** É a frase falsa, e por isso é o gabarito. O corte do protocolo é menos de 37 semanas, qualquer que seja o peso e a vacinação da mãe [[Ministério da Saúde, Protocolo de Uso do Nirsevimabe, 2026, p. 4]].\n\nHá um segundo erro no \"apenas\": crianças nascidas a termo com comorbidade elegível também recebem.",
+  "incorretas": {
+   "A": "**Prematuros de até 36 semanas e 6 dias recebem.** Verdadeira. É outra maneira de escrever \"menos de 37 semanas\", critério de inclusão do protocolo [[Ministério da Saúde, Protocolo de Uso do Nirsevimabe, 2026, p. 4]].\n\nA dose é dada logo após o nascimento ou assim que o bebê estiver clinicamente estável, em qualquer mês do ano [[p. 8, 9]].",
+   "B": "**Alto risco até 24 meses recebe na segunda temporada.** Verdadeira. Os exemplos da frase estão entre as comorbidades do protocolo, e é só para elas que a segunda dose existe [[Ministério da Saúde, Protocolo de Uso do Nirsevimabe, 2026, p. 5]].\n\nLeia \"prematuros crônicos\" como doença pulmonar crônica da prematuridade. Nela ainda se exige tratamento de suporte recente, como oxigênio, nos seis meses antes da temporada [[p. 6]].",
+   "C": "**50 mg intramuscular abaixo de 5 kg.** Verdadeira, e corresponde à seringa de 0,5 mL [[Ministério da Saúde, Protocolo de Uso do Nirsevimabe, 2026, p. 9]].\n\nO engano comum é calcular a dose por quilo, como se fazia com o palivizumabe, que ainda exigia cinco aplicações mensais [[p. 4]]. Aqui basta a faixa de peso."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Protocolo de Uso do Nirsevimabe",
+    "edicao": "2026",
+    "capitulo": "Critérios de inclusão, períodos de administração e doses",
+    "pagina": "4 a 9"
+   },
+   {
+    "livro": "SBIm, SBP e Febrasgo, Guia rápido para uso de imunizantes contra o VSR",
+    "edicao": "2026",
+    "capitulo": "Recomendações para a vacina materna e para o nirsevimabe",
+    "pagina": "3 e 8"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "Dez horas de vida e já amarelo. O relógio, sozinho, muda a categoria do problema: a icterícia fisiológica ==aparece depois de 24 horas== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 961]]. Antes disso, o primeiro pensamento deve ser hemólise.\n\n### O que os dados do caso somam\n\n- Icterícia nas primeiras horas.\n- Mãe O e bebê A, combinação que permite hemólise por ABO.\n- Coombs direto positivo, sinal de anticorpo materno preso à hemácia do bebê.\n\nA incompatibilidade ABO é hoje a causa mais frequente de doença hemolítica do recém-nascido [[cap. 13, p. 963]]. Ela depende da mãe O, porque os anticorpos das mães A ou B são quase todos IgM e não atravessam a placenta [[cap. 13, p. 964]].\n\n### Quanto vale o Coombs aqui\n\nEle é positivo em só 20% a 40% dos casos de doença ABO, e a positividade ==não mede a gravidade== [[cap. 13, p. 964]]. Coombs negativo não exclui, e positivo não autoriza prever quanto a bilirrubina vai subir. Por isso é preciso dosar.\n\n### O que pedir\n\n| Exame | Para quê |\n|---|---|\n| Bilirrubina transcutânea ou sérica, com frações | Saber o nível atual e comparar com a curva para a hora de vida |\n| Hemoglobina, hematócrito e esfregaço | Procurar anemia e esferócitos |\n| Reticulócitos | Mostrar destruição com produção aumentada |\n| Tipagem da mãe e do bebê, Coombs direto | Confirmar o mecanismo |\n\nA lista está na tabela de investigação do Tratado [[cap. 13, p. 966]].\n\n### Como decidir o tratamento\n\nA medida pela pele serve de triagem, e a dosagem no sangue é o padrão-ouro [[cap. 13, p. 965]]. O valor só tem sentido ao lado da ==idade em horas, da idade gestacional e dos fatores de risco==. A doença hemolítica reduz em 2 mg/dL o nível de indicação da fototerapia [[cap. 13, p. 973]].\n\nRepetir a dosagem mostra a velocidade. Alta de 0,3 mg/dL por hora ou mais nas primeiras 24 horas sugere hemólise [[Cloherty, 9ª ed., cap. 26, p. 377]].\n\n> **Na prova:** icterícia antes de 24 horas é patológica até prova em contrário: dose, investigue e interprete pela hora de vida.",
+  "correta": "**C: Investigar prontamente a hiperbilirrubinemia, incluindo avaliação de bilirrubinas transcutâneas ou dosagem de bilirrubina sérica total e frações e avaliação de hemólise e interpretação do resultado conforme idade pós-natal em horas e fatores de risco.** Reúne medir, procurar a causa e interpretar pela idade em horas.\n\nO Tratado pede abordagem clínica e laboratorial detalhada da icterícia nas primeiras 24 horas e coloca a doença hemolítica como principal causa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 962]].",
+  "incorretas": {
+   "A": "**Fisiológica, porque é frequente na primeira semana.** O dado é verdadeiro e a conclusão é falsa. Cerca de 60% dos bebês de termo ficam ictéricos na primeira semana [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 960]], mas não com 10 horas de vida.\n\nNum bebê com 60 horas, bem, sem incompatibilidade e com bilirrubina baixa para a idade, a hipótese seria razoável. Aqui há três dados contra: a hora, a incompatibilidade ABO e o Coombs positivo.",
+   "B": "**Aleitamento e consulta de puericultura.** Manter o peito está certo, e a boa amamentação protege. O erro é adiar a dosagem.\n\nNa doença ABO, a bilirrubina indireta pode chegar a 20 mg/dL, com risco de encefalopatia muitas vezes percebida só depois da alta [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 964]]. Este bebê não vai para casa sem exame e plano de seguimento.",
+   "D": "**Fototerapia para todos, sem olhar o valor.** O exagero está no \"independentemente\". A indicação sai de tabelas que cruzam bilirrubina, horas de vida e idade gestacional [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 973]].\n\nÉ provável que ele venha a precisar, e com hemólise o limite é mais baixo. Mas tratar sem dosar esconde a velocidade de subida, que indicaria a gravidade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 13 (Icterícia neonatal)",
+    "pagina": "960 a 966 e 973 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 26 (Neonatal Hyperbilirubinemia)",
+    "pagina": "377"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Cada triagem tem um dia certo, e a data vem da fisiologia. Decorar fica mais fácil quando você sabe por que não se colhe antes.\n\n### O calendário das triagens\n\n| Teste | Quando | O que procura |\n|---|---|---|\n| Pezinho | 3º ao 5º dia | Doenças metabólicas, endócrinas, hematológicas e outras |\n| Coraçãozinho | Entre 24 e 48 horas | Cardiopatia congênita crítica |\n| Olhinho | Antes da alta e nas consultas | Opacidade dos meios oculares |\n| Orelhinha | Antes da alta, no máximo no primeiro mês | Perda auditiva |\n\nAs orientações estão no capítulo de semiologia neonatal [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814, 815]], e a janela de 24 a 48 horas, no de cardiopatias [[seção 14, cap. 3, p. 1240]].\n\n### Por que esperar 24 horas para o coração\n\nNas primeiras horas, a circulação ainda está em transição, e a saturação de um bebê normal pode ser baixa. Testar cedo gera alarme falso: a taxa é de ==0,5% antes de 24 horas e 0,05% depois== [[seção 14, cap. 3, p. 1240]]. O exame, feito em bebês de 35 semanas ou mais e assintomáticos, usa a mão direita e um dos pés.\n\n### Lendo o resultado\n\n1. **Negativo:** 95% ou mais nos dois locais, com diferença de até 3%.\n2. **Positivo:** 89% ou menos em qualquer local. Pede avaliação cardiológica e ecocardiograma.\n3. **Duvidoso:** de 90% a 94%, ou diferença de 4% ou mais. ==Repete-se após 1 hora==, até um terceiro teste.\n\nEssa leitura é do capítulo de cardiopatias [[seção 14, cap. 3, p. 1240, 1241]]. O capítulo de semiologia usa um corte um pouco diferente, com diferença de 3% já alterada [[seção 10, cap. 2, p. 814]].\n\n### Limite de todas elas\n\nTriagem aponta risco e não fecha diagnóstico. Quem altera precisa de exame confirmatório: ecocardiograma no coraçãozinho, reteste e avaliação audiológica na orelhinha, oftalmologista no olhinho. Um coraçãozinho normal ==não exclui cardiopatia==: a coarctação da aorta, por exemplo, pode escapar [[Cloherty, 9ª ed., cap. 9, p. 138]].\n\n> **Na prova:** coraçãozinho entre 24 e 48 horas; se duvidoso, repetir em 1 hora.",
+  "correta": "**C: O teste do coraçãozinho deverá ser feito nas primeiras 12 horas de vida, caso alterado, repetir com mais de 24 horas de vida.** É a afirmação errada, e por isso o gabarito. O teste se faz a partir de 24 horas de vida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]].\n\nO segundo pedaço também falha. Quando o resultado é duvidoso, a repetição vem em 1 hora, e não no dia seguinte. Esperar tanto poderia coincidir com o fechamento do canal arterial em um bebê que depende dele.",
+  "incorretas": {
+   "A": "**Pezinho entre o 3º e o 5º dia.** Verdadeira. O Tratado traz a mesma janela, com coleta em papel filtro [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 815]].\n\nA frase também acerta ao permitir a coleta fora do hospital, pois a triagem biológica pode ser feita após a alta [[cap. 2, p. 814]]. Bebês internados em UTI podem precisar repetir.",
+   "B": "**Orelhinha e linguinha antes da alta.** Verdadeira. A triagem auditiva deve ser feita na maternidade, e no máximo no primeiro mês [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]].\n\nA avaliação do frênulo lingual entra nos cuidados do alojamento conjunto, com protocolo próprio [[cap. 2, p. 818]]. O interesse é a amamentação: língua presa pode atrapalhar a pega. Por isso o exame vem acompanhado da observação da mamada.",
+   "D": "**Olhinho como triagem de catarata, retinoblastoma e glaucoma.** Verdadeira. São as principais causas de reflexo alterado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 814]], e quem altera vai ao oftalmologista.\n\nA ressalva da frase é importante: o teste não confirma doença. Ele também se repete nas consultas, porque um reflexo normal ao nascer não garante o futuro."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal); seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "814, 815, 818, 1240 e 1241 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 9 (Care of the Well Newborn)",
+    "pagina": "138"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "8": {
+  "alerta": "A opção A é a frase errada, e o prazo de dois meses já basta para reconhecê-la. O número de 80% de hérnia umbilical nos pré-termos não aparece nos livros usados aqui, que só dizem que ela é frequente. Não decore essa porcentagem.",
+  "conceito": "O prematuro de muito baixo peso chega à alta com achados que não se veem no bebê de termo. Três ficam na parede abdominal e na região inguinal, e cada um tem destino diferente: ==um se observa, um se opera, um se acompanha==.\n\n### Hérnia umbilical\n\nO anel muscular do umbigo ainda não se fechou. Baixo peso ao nascer é um dos fatores que predispõem [[Nelson, 22ª ed., cap. 144, p. 1131]]. Ela aumenta com o choro, volta com facilidade e quase nunca estrangula.\n\nO conteúdo é coberto por pele, o que a separa da onfalocele. Com o choro ela assusta a família, mas raramente causa problema.\n\nO tempo de fechamento é de meses a anos. A maioria das que surgem antes dos 6 meses some ==até 1 ano== [[cap. 144, p. 1131]], e o Tratado fala em resolução nos dois primeiros anos [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 808]].\n\n### Hérnia inguinal\n\nAqui a história é outra. O conduto peritoneovaginal termina de se fechar no fim da gestação, junto com a descida do testículo, e o prematuro nasce antes disso [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1609]]. ==Ela não se fecha sozinha e pode encarcerar==, o que acontece mais no prematuro: cerca de 11%, contra 7% no termo [[cap. 11, p. 1611]].\n\n### Testículo fora da bolsa\n\nA distopia atinge 3% dos meninos de termo e chega a 33% nos prematuros [[cap. 22, p. 1701]]. A explicação é a mesma da hérnia: a descida se completa no fim da gestação. Muitos ainda vão descer depois da alta, e por isso a primeira conduta é acompanhar. Confirme a posição dos dois lados e registre, para ter com o que comparar nas consultas.\n\n### Resumo para a alta\n\n| Achado | Frequência no prematuro | Conduta |\n|---|---|---|\n| Hérnia umbilical | Comum | Esperar |\n| Hérnia inguinal | 5% abaixo de 1.500 g, até 30% abaixo de 1.000 g | Correção cirúrgica |\n| Distopia testicular | Até 33% | Acompanhar a descida |\n\nOs números da hérnia inguinal são do Cloherty [[Cloherty, 9ª ed., cap. 64, p. 1031]].\n\n> **Na prova:** umbilical espera, inguinal opera. Dois meses é pouco tempo para fechar um umbigo.",
+  "correta": "**A: Cerca de 80% dos pré-termos apresentam hérnia umbilical, que em geral fecha espontaneamente até os dois meses de idade.** É a frase incorreta. O fechamento espontâneo é mesmo a regra, mas o prazo está errado: costuma levar até 1 ano [[Nelson, 22ª ed., cap. 144, p. 1131]] ou até 2 anos [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 808]].\n\nNa prática, uma família avisada de que o umbigo fecha em dois meses voltaria preocupada, e talvez pedindo cirurgia, sem necessidade. A operação só entra em conta se a hérnia persistir até 4 ou 5 anos, crescer ou der sintomas [[Nelson, 22ª ed., cap. 144, p. 1131]].",
+  "incorretas": {
+   "B": "**Hérnia inguinal em 5% e 30%.** Verdadeira. O Cloherty traz os mesmos valores: 5% abaixo de 1.500 g e até 30% abaixo de 1.000 g [[Cloherty, 9ª ed., cap. 64, p. 1031]].\n\nQuanto mais imaturo, maior a chance. Por isso, a família deve sair da maternidade sabendo reconhecer o abaulamento, sobretudo se ficar duro e doloroso.",
+   "C": "**Distopia testicular em 33% dos pré-termos.** Verdadeira, com o mesmo número do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 22, p. 1701]].\n\nAbaixo de 1.500 g, a proporção sobe para 60% a 70% [[cap. 22, p. 1701]]. Se o exame não for registrado na alta, a consulta seguinte começa sem ponto de comparação.",
+   "D": "**Padrão respiratório nos portadores de displasia.** Verdadeira. A função cardiorrespiratória estável por 5 a 7 dias, sem xantina, está entre os critérios de alta do prematuro [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 993]].\n\nNa displasia broncopulmonar, frequência e retrações da alta servem de base para comparar depois. A doença é causa de reinternação [[cap. 15, p. 995]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 144 (The Umbilicus)",
+    "pagina": "1131"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal) e cap. 15 (Integração do cuidado hospitalar ao ambulatorial)",
+    "pagina": "808, 993 e 995 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 11 (Hérnia, hidrocele e cisto de cordão na infância) e cap. 22 (Distopia testicular)",
+    "pagina": "1609, 1611 e 1701 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 64 (Surgical Conditions in the Newborn)",
+    "pagina": "1031"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "O Método Canguru tem três etapas, e cada uma acontece em um lugar. Quando a questão pede um critério, descubra primeiro para onde o bebê está indo.\n\n### As três etapas\n\n| Etapa | Onde | O que marca |\n|---|---|---|\n| Primeira | Do pré-natal de risco à UTI ou unidade convencional | Aproximar a família e iniciar o pele a pele cedo |\n| Segunda | Unidade canguru (UCINCa) | A mãe assume a maior parte dos cuidados |\n| Terceira | Casa, com maternidade e unidade básica | Acompanhar até 2.500 g |\n\nO desenho vem das diretrizes do Ministério da Saúde [[Ministério da Saúde, Atenção Humanizada ao Recém-Nascido, 2019, p. 5]], e a alta do método aos 2.500 g também [[p. 11]].\n\n### Entrar na segunda etapa\n\nTrês condições do bebê, todas simples de verificar [[p. 9]]:\n\n1. ==Estabilidade clínica==.\n2. Nutrição enteral plena.\n3. Peso mínimo de ==1.250 g==.\n\nA lógica é de segurança. Na unidade canguru a mãe fica com o filho o tempo todo, e o cuidado intensivo não está ao lado. Quem ainda precisa de soro contínuo ou de suporte respiratório não cabe ali.\n\nDa mãe pede-se disponibilidade para permanecer, capacidade de reconhecer sinais de alerta e vontade de fazer a posição pelo maior tempo possível, com apoio da equipe e da família [[p. 9]]. Medicação oral, intramuscular ou venosa intermitente não impede a ida, nem o fato de a mãe não poder amamentar [[p. 9]].\n\n### Sair da segunda etapa\n\nAqui os números mudam: peso mínimo de ==1.600 g==, sucção exclusiva ao peito, ou excepcionalmente com complemento, e ganho de peso adequado nos três dias anteriores [[p. 10]]. A primeira consulta ocorre em até 48 horas [[p. 11]].\n\n### O que o contato oferece\n\nA posição canguru fortalece o vínculo, aumenta a produção de leite e favorece o aleitamento exclusivo [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 8, p. 885]]. Ela não precisa esperar a segunda etapa: na UTI começa assim que bebê e pais estiverem em condições.\n\n> **Na prova:** 1.250 g para entrar na unidade canguru, 1.600 g para ir para casa, 2.500 g para receber alta do método.",
+  "correta": "**B: Estabilidade clínica, nutrição enteral plena e peso mínimo de 1250g.** São exatamente os três critérios de elegibilidade da criança para a segunda etapa [[Ministério da Saúde, Atenção Humanizada ao Recém-Nascido, 2019, p. 9]].\n\nRepare que nutrição enteral plena não quer dizer sugar ao peito. O bebê pode receber todo o volume por sonda e ainda assim entrar na unidade canguru.",
+  "incorretas": {
+   "A": "**Venóclise contínua e peso em ascensão.** O soro contínuo mostra que a dieta ainda não é plena, e isso contraria o critério. O que a norma tolera é medicação venosa intermitente [[Ministério da Saúde, Atenção Humanizada ao Recém-Nascido, 2019, p. 9]].\n\nO ganho de peso é avaliado na saída da etapa, nos três dias que antecedem a alta, e não na entrada.",
+   "C": "**Sucção exclusiva, 48 horas sem apneia e 1.500 g.** Mistura exigência de alta com números que não constam da norma. A sucção exclusiva ao peito é critério para sair da segunda etapa [[Ministério da Saúde, Atenção Humanizada ao Recém-Nascido, 2019, p. 10]].\n\nSe ela fosse exigida para entrar, muitos perderiam o ambiente que justamente ajuda a aprender a mamar, já que a orientação da amamentação faz parte do trabalho dessa unidade [[p. 9]].",
+   "D": "**CPAP com oxigênio abaixo de 30% e 1.600 g.** Bebê em CPAP continua na UTI ou na unidade convencional, onde já pode fazer posição canguru, como parte da primeira etapa.\n\nO peso de 1.600 g existe na norma, mas é o mínimo para a alta da segunda etapa [[Ministério da Saúde, Atenção Humanizada ao Recém-Nascido, 2019, p. 10]]. A opção usa um número conhecido no lugar errado."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Atenção Humanizada ao Recém-Nascido: Método Canguru",
+    "edicao": "1ª ed. revisada (2019)",
+    "capitulo": "Introdução e critérios da segunda e da terceira etapas",
+    "pagina": "5, 9, 10 e 11"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 8 (Nutrição e crescimento do recém-nascido pré-termo)",
+    "pagina": "885 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Há fatores de risco no parto, mas o bebê está ótimo. Durante anos, essa combinação levava direto a hemograma, hemocultura e antibiótico. Hoje, no recém-nascido de 35 semanas ou mais, ==quem decide é o exame físico repetido==.\n\n### Por que a conduta mudou\n\nA sepse precoce ficou rara no bebê de termo, com cerca de 0,5 caso por 1.000 nascidos vivos [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 928]]. Tratar todos os expostos significa dar antibiótico a muitos bebês sadios. E o uso prolongado, sem infecção provada, se associa a mais sepse tardia, enterocolite necrosante e morte [[cap. 11.1, p. 934]].\n\nA maioria dos infectados mostra sinais nas ==primeiras 12 a 24 horas== [[cap. 11.1, p. 931]]. Entre os doentes, mais de 90% têm sintomas até 24 a 48 horas [[Cloherty, 9ª ed., cap. 49, p. 741]]. Observar de perto nesse período, portanto, encontra quem precisa de tratamento.\n\n### O que pesa na história\n\n- Bolsa rota por 18 horas ou mais.\n- Febre materna.\n- Colonização por estreptococo do grupo B sem profilaxia adequada.\n- Corioamnionite e trabalho de parto antes de 37 semanas.\n\nTodos estão na lista de fatores de risco do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 929]]. Profilaxia adequada é penicilina, ampicilina ou cefazolina na veia, pelo menos 4 horas antes do parto [[cap. 11.1, p. 938]].\n\n### Três situações, três condutas\n\n| Bebê | Conduta |\n|---|---|\n| 35 semanas ou mais, sem sintomas | Exame seriado por 48 horas |\n| Com sinais de sepse, em qualquer idade | Culturas e antibiótico |\n| Até 34 semanas e 6 dias, com suspeita de corioamnionite | Hemocultura e antibiótico, com revisão em 36 a 48 horas |\n\nA tabela resume a orientação do capítulo de sepse precoce [[cap. 11.1, p. 935, 939]].\n\n### Observar é uma conduta ativa\n\nExige horário marcado e registro de frequência respiratória, cor, perfusão, temperatura, tônus e mamada. ==Qualquer sinal novo muda o plano na hora==: culturas primeiro, antibiótico em seguida. Com culturas negativas e boa evolução, suspende-se em 36 a 48 horas [[cap. 11.1, p. 934]].\n\n> **Na prova:** termo, assintomático e com fator de risco: exame seriado por 48 horas, junto da mãe e sem antibiótico.",
+  "correta": "**B: Adotar estratégia de observação clínica, realizando exames físicos seriados a cada 4 a 6 horas durante as primeiras 48 horas de vida, sem indicação imediata de antibióticos empíricos enquanto o RN mantiver-se assintomático.** O bebê tem 39 semanas e nenhum sinal clínico.\n\nPara os assintomáticos, o Tratado orienta não iniciar antibiótico e observar com critério, sobretudo até 48 horas de vida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 939]]. O intervalo exato entre os exames depende da rotina de cada serviço.",
+  "incorretas": {
+   "A": "**UTI, ampicilina, gentamicina e punção lombar.** É o pacote do recém-nascido doente. Os dois antibióticos são mesmo a primeira escolha empírica [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 934]], mas falta o doente.\n\nInternar separa mãe e filho, atrapalha a amamentação e submete um bebê saudável a procedimentos. Se ele começasse a gemer ou ficasse hipoativo, esse seria o caminho.",
+   "C": "**Antibiótico por 10 dias, sem olhar evolução ou cultura.** Dois erros na mesma frase: começar sem sinal clínico e fixar o prazo antes de saber se há infecção. O tempo de 10 a 14 dias pertence à hemocultura positiva [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 935]].\n\nQuando se inicia tratamento empírico, a regra é reavaliar em 36 a 48 horas e suspender se as culturas forem negativas.",
+   "D": "**Proteína C reativa na primeira hora.** O exame é colhido cedo demais. A proteína C reativa sobe cerca de 24 horas depois do início da infecção, e também se eleva por bolsa rota e asfixia [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.1, p. 932]].\n\nAssim, um valor normal não tranquiliza e um valor alto não confirma. Decidir antibiótico só por ela não é recomendado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 11.1 (Sepse precoce)",
+    "pagina": "928, 929, 931, 932, 934, 935, 938 e 939 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 49 (Bacterial and Fungal Infections)",
+    "pagina": "741"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Um escolar que corre, cresce bem e só tem um sopro discreto pode passar anos sem diagnóstico. Quem denuncia a doença, neste caso, é a segunda bulha.\n\n### O que a segunda bulha faz normalmente\n\nEla soma dois sons: o fechamento da valva aórtica (A2) e, logo depois, o da pulmonar (P2). Na inspiração chega mais sangue ao ventrículo direito, ele demora mais para se esvaziar e o P2 se afasta. Na expiração, os dois sons se aproximam [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1206]].\n\nQuando a distância fica ampla e ==não muda com a respiração==, a sístole do ventrículo direito está sempre prolongada. Isso acontece na comunicação interatrial (CIA) e no bloqueio de ramo direito [[cap. 1, p. 1206]].\n\n### Por que a CIA fixa o desdobramento\n\nO sangue passa do átrio esquerdo para o direito, porque o lado direito é mais complacente. O ventrículo direito recebe volume extra em todas as fases da respiração, e seu esvaziamento é longo tanto na inspiração quanto na expiração [[Nelson, 22ª ed., cap. 475, p. 2777]].\n\n### De onde vem o sopro\n\nO furo entre os átrios é silencioso, pois a pressão ali é baixa [[cap. 475, p. 2777]]. O que se ouve é o excesso de sangue cruzando uma ==valva pulmonar normal==, uma estenose apenas relativa [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1221]]. Se o defeito é amplo, pode surgir também um sopro diastólico na área tricúspide.\n\n### Comparando as auscultas\n\n| Lesão | Sopro típico | Outra pista |\n|---|---|---|\n| CIA | Ejetivo, em foco pulmonar | B2 com desdobramento fixo |\n| CIV | Holossistólico, borda esternal baixa | Frêmito possível |\n| Canal arterial | Contínuo, em maquinaria | Pulsos amplos |\n| Estenose aórtica | Sistólico, irradia para fúrcula e pescoço | Dor, tontura ou síncope |\n\n### Depois da suspeita\n\nO ecocardiograma mostra o defeito e mede a repercussão. O fechamento é indicado quando o fluxo pulmonar passa de 1,5 vez o sistêmico [[cap. 2, p. 1221]]. Sem correção, a sobrecarga das câmaras direitas pode levar a arritmia e insuficiência cardíaca no adulto, mesmo em quem nunca teve queixa na infância.\n\n> **Na prova:** criança assintomática com sopro ejetivo pulmonar e B2 que não varia com a respiração tem CIA até prova em contrário.",
+  "correta": "**D: Comunicação interatrial.** O caso reúne as três marcas da lesão: ausência de sintomas, que é a regra na maioria dos pacientes [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1220]], sopro de ejeção no foco pulmonar e desdobramento fixo da segunda bulha [[cap. 2, p. 1221]].\n\nO eletrocardiograma costuma acompanhar, com padrão rsR' nas precordiais direitas. Um exame normal, porém, não afasta uma CIA pequena.",
+  "incorretas": {
+   "A": "**Comunicação interventricular pequena.** Também aparece em criança assintomática e bem nutrida, e por isso confunde. O sopro, porém, é holossistólico, mais audível no bordo esternal esquerdo baixo, às vezes com frêmito [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]].\n\nEle nasce do próprio defeito, pela grande diferença de pressão entre os ventrículos. A segunda bulha não fica com desdobramento fixo.",
+   "B": "**Estenose aórtica.** A forma leve pode ser assintomática nessa idade. O sopro sistólico irradia para a fúrcula e para as faces laterais do pescoço, e crianças maiores podem ter dor precordial, tontura e síncope [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1230]].\n\nO foco pulmonar e a segunda bulha descritos não combinam com uma obstrução do lado esquerdo.",
+   "C": "**Persistência do canal arterial.** O som clássico é contínuo, em maquinaria, na borda esternal esquerda alta ou abaixo da clavícula, com pulsos periféricos amplos [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1225]].\n\nA localização é vizinha do foco pulmonar, o que explica a dúvida. O tempo do sopro resolve: aqui ele é só sistólico, e na persistência do canal invade a diástole."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 1 (Avaliação clínica do sistema cardiovascular na criança) e cap. 2 (Principais cardiopatias congênitas)",
+    "pagina": "1206, 1220, 1221, 1223, 1225 e 1230 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 475 (Acyanotic Congenital Heart Disease: Left-to-Right Shunt Lesions)",
+    "pagina": "2777"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Pele, boca, articulações e rim adoecendo juntos aos 14 anos: a primeira hipótese é ==lúpus eritematoso sistêmico juvenil==. A pergunta seguinte é laboratorial, e exige separar dois tipos de teste.\n\n### O caso já soma vários critérios\n\nO Tratado lista entre os critérios clássicos o eritema malar, a fotossensibilidade, as úlceras de mucosa, a artrite não erosiva e a nefrite com proteinúria. Quatro dos onze itens bastam para classificar [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 3, p. 997]]. O edema periorbitário reforça a suspeita de que o rim perde proteína.\n\n### Um teste para procurar, outro para afirmar\n\n**Procurar** pede sensibilidade: o exame quase nunca é negativo em quem tem a doença. É o papel do fator antinuclear (FAN), positivo em 95 a 99% dos pacientes [[Nelson, 22ª ed., cap. 199, p. 1494]].\n\n**Afirmar** pede especificidade: o exame quase nunca é positivo em quem não tem a doença. É o papel do anti-DNA de dupla hélice (anti-dsDNA) e do anti-Sm, com cerca de 98% [[cap. 199, p. 1494]].\n\n| Exame | Força | Limite |\n|---|---|---|\n| FAN | Um resultado negativo torna o lúpus muito improvável | Até 20% das pessoas saudáveis têm FAN positivo |\n| Anti-dsDNA | Específico; em muitos acompanha a atividade, sobretudo a nefrite | Negativo não exclui |\n| Anti-Sm | Específico | Não acompanha a atividade |\n| C3 e C4 | Costumam cair na doença ativa | Não fecham o diagnóstico sozinhos |\n\nOs dados da tabela vêm do mesmo capítulo [[cap. 199, p. 1495]].\n\n### O erro mais comum\n\nPedir FAN para toda criança com dor no corpo. Como a especificidade é baixa, ==o FAN isolado não faz diagnóstico==. Ele vale quando a clínica já aponta para lá, como neste caso. Repeti-lo depois também não ajuda, porque o título não mede atividade [[cap. 199, p. 1495]].\n\n### E o rim\n\nProteinúria em suspeita de lúpus não pode esperar. Sedimento urinário, função renal, pressão arterial e complemento entram na mesma coleta, porque a ==nefrite muda o tratamento e o prognóstico==.\n\n> **Na prova:** FAN é a porta de entrada; anti-dsDNA e anti-Sm dão nome à doença.",
+  "correta": "**B: FAN para triagem (sensibilidade >99%) e anti-dsDNA e anti-Sm para confirmação.** A lógica é a dos livros: FAN positivo em quase 100% dos casos, e anti-DNA de dupla hélice e anti-Sm entre os autoanticorpos específicos do lúpus juvenil [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 3, p. 1001]].\n\nO número da opção é um pouco generoso, já que o Nelson dá 95 a 99% [[Nelson, 22ª ed., cap. 199, p. 1494]]. Isso não altera a escolha.",
+  "incorretas": {
+   "A": "**Fator reumatoide e anti-CCP.** Essa dupla se dirige à artrite idiopática juvenil, outra causa de artrite no adolescente. Ela não explicaria úlceras orais, eritema malar fotossensível e proteinúria ao mesmo tempo.\n\nNo lúpus, o comprometimento articular costuma ser discreto e sem deformidade [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 3, p. 996]]. Quem olha apenas para a articulação cai aqui.",
+   "C": "**ASLO e anti-DNase B.** Esses anticorpos documentam infecção estreptocócica recente. Eles entrariam se o quadro fosse de edema, hematúria e hipertensão semanas depois de uma faringite ou de um impetigo.\n\nA glomerulonefrite pós-estreptocócica está mesmo no diagnóstico diferencial inicial do lúpus [[Nelson, 22ª ed., cap. 199, p. 1495]], mas não produz eritema malar nem úlceras orais.",
+   "D": "**Creatinoquinase e biópsia muscular.** São exames voltados à dermatomiosite, em que haveria fraqueza muscular. Ela também causa edema ao redor dos olhos, com coloração violácea das pálpebras.\n\nO eritema facial da dermatomiosite atravessa os sulcos nasolabiais, e o do lúpus os poupa [[Nelson, 22ª ed., cap. 200, p. 1500]]. Aqui não há fraqueza, e há proteinúria."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 3 (Lúpus eritematoso sistêmico juvenil, lúpus induzido por drogas e lúpus neonatal)",
+    "pagina": "996, 997 e 1001 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 199 (Systemic Lupus Erythematosus) e cap. 200 (Juvenile Dermatomyositis)",
+    "pagina": "1494, 1495 e 1500"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "13": {
+  "conceito": "Dor testicular que começa de repente, com vômitos, numa bolsa escrotal com o testículo alto e deitado: o diagnóstico está feito no exame físico. O que falta decidir é quão rápido se opera.\n\n### O que está acontecendo\n\nO cordão espermático gira sobre si. Primeiro o sangue venoso não sai e o testículo incha; depois a artéria deixa de levar sangue [[Nelson, 22ª ed., cap. 582, p. 3306]]. A base costuma ser anatômica: a túnica vaginal se insere alto e o testículo fica solto, na deformidade em badalo de sino [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 21, p. 1695]].\n\n### O escore TWIST neste menino\n\n| Achado | Pontos | No caso |\n|---|---|---|\n| Edema testicular | 2 | Não informado |\n| Testículo endurecido | 2 | Não informado |\n| Reflexo cremastérico ausente | 1 | Sim |\n| Testículo elevado | 1 | Sim |\n| Náuseas ou vômitos | 1 | Sim |\n\nOs pontos são os do Tratado, que considera de ==alto risco 5 a 7 pontos== [[cap. 21, p. 1694, 1695]]. Mesmo sem dois dados, ele já soma 3. O testículo horizontalizado não conta no escore, mas compõe a forma clássica da torção.\n\n### O relógio\n\nA referência clássica é explorar e desfazer a torção em ==até 6 horas do início da dor== [[cap. 21, p. 1695]]. Nesse prazo, até 90% dos testículos sobrevivem, e depois a chance cai depressa [[Nelson, 22ª ed., cap. 582, p. 3306]].\n\nAs 6 horas são meta, e não prazo de validade. Quem chega mais tarde também deve ser operado, porque uma torção parcial pode ainda permitir algum fluxo.\n\n### E o Doppler?\n\nEle é útil quando a clínica deixa dúvida e o exame está à mão. Tem especificidade alta, mas a sensibilidade citada pelo livro da USP é de 66% [[Pronto-Socorro USP, 4ª ed., cap. 61, p. 1145]]. Portanto, fluxo presente não apaga um quadro típico, e ==a cirurgia não espera por imagem==.\n\n### Na sala de cirurgia\n\nDesfaz-se a torção, avalia-se a viabilidade e fixa-se o testículo. A fixação do lado oposto é mandatória e feita no mesmo ato, porque a torção ocorre em 15 a 20% dos testículos contralaterais [[cap. 61, p. 1146]].\n\n> **Na prova:** dor súbita, vômito, testículo alto e reflexo cremastérico ausente vão para o centro cirúrgico.",
+  "correta": "**B: Exploração cirúrgica imediata, idealmente em até 6 horas.** O quadro é a descrição clássica da torção: testículo doloroso, elevado, horizontalizado e sem reflexo cremastérico [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 21, p. 1694]].\n\nA cirurgia confirma e trata ao mesmo tempo. O livro da USP aceita que alguns meninos com orquiepididimite sejam explorados, porque operar cedo salva mais testículos [[Pronto-Socorro USP, 4ª ed., cap. 61, p. 1146]].",
+  "incorretas": {
+   "A": "**Antibiótico e anti-inflamatório.** É o raciocínio da orquiepididimite, que tem início mais lento, dor difusa e febre ou disúria [[Pronto-Socorro USP, 4ª ed., cap. 61, p. 1144]].\n\nNeste menino o início foi súbito e há vômitos. Tratar como infecção e reavaliar depois é a forma mais conhecida de perder o testículo.",
+   "C": "**Ultrassonografia ambulatorial na próxima semana.** O exame tem lugar na urgência, quando o risco é intermediário, e deve ser imediato [[Nelson, 22ª ed., cap. 582, p. 3306]].\n\nMarcado para dias depois, só serviria para documentar a atrofia. A opção mistura um exame válido com um tempo inaceitável.",
+   "D": "**Suspensório e repouso.** Medidas de conforto cabem na torção do apêndice testicular, em que a dor é moderada, o quadro é mais lento e pode haver o \"ponto azul\" no polo superior [[Pronto-Socorro USP, 4ª ed., cap. 61, p. 1144, 1145]].\n\nMesmo ali, se a torção do testículo não puder ser afastada, a exploração é indicada. Aqui ela é a hipótese principal."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 61 (Principais afecções urológicas)",
+    "pagina": "1144 a 1146"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 21 (Escroto agudo)",
+    "pagina": "1694 e 1695 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 582 (Disorders and Anomalies of the Scrotal Contents)",
+    "pagina": "3306"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "O amendoim não aparece na radiografia. Por isso a história de engasgo, seguida de tosse e chiado de um lado só, pesa mais do que um filme normal.\n\n### Por que o exame normal não tranquiliza\n\nA maioria dos corpos estranhos aspirados é radiotransparente, entre 80 e 96% deles [[Nelson, 22ª ed., cap. 435, p. 2579]]. O que se procura são sinais indiretos: hiperinsuflação, atelectasia ou consolidação. Nenhum deles é obrigatório, e a sensibilidade do exame é baixa [[Pronto-Socorro USP, 4ª ed., cap. 20, p. 369]].\n\nO livro da Soperj é direto: diante de alta suspeita, faz-se broncoscopia ==mesmo sem alteração radiográfica== [[Urgências e emergências pediátricas 2023 Soperj, cap. 57, p. 576]].\n\n### As três fases que enganam\n\n1. **Engasgo:** tosse intensa, às vezes cianose.\n2. **Silêncio:** o objeto se aloja, os reflexos cansam e a criança parece bem.\n3. **Complicação:** obstrução, erosão ou infecção.\n\nA segunda fase explica boa parte dos ==diagnósticos tardios== [[Nelson, 22ª ed., cap. 435, p. 2579]]. Melhorar depois do engasgo, portanto, não encerra o assunto.\n\n### Rígido ou flexível\n\n| Aparelho | O que oferece | Papel |\n|---|---|---|\n| Rígido | Ventilação durante o exame, boa visão e passagem de pinças | Remoção |\n| Flexível | Alcança brônquios mais distais | Diagnóstico e casos específicos |\n\nO Tratado chama o rígido de padrão-ouro para retirar corpo estranho da via aérea da criança e sugere combinar os dois: ==flexível para olhar, rígido para tirar== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 192]].\n\n### Enquanto a broncoscopia não chega\n\nCriança estável não recebe manobra de desobstrução. Mexer num objeto parcialmente encaixado pode transformar obstrução parcial em total. Ela fica monitorizada, em jejum, e é encaminhada a um centro que faça o procedimento [[Pronto-Socorro USP, 4ª ed., cap. 20, p. 372]]. As manobras de golpes nas costas ou de HEIMLICH são para quem não consegue tossir nem falar.\n\nDepois da retirada, vale revisar toda a árvore brônquica, pois em 5% dos casos há um segundo fragmento.\n\n> **Na prova:** engasgo com chiado unilateral indica broncoscopia, e radiografia normal não muda a conduta.",
+  "correta": "**B: Broncoscopia rígida.** É o procedimento de escolha para a remoção, por ser diagnóstico e terapêutico [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 192]]. A vantagem decisiva é a segurança: ele permite ventilar a criança durante todo o procedimento, enquanto a pinça trabalha [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 2, p. 452]].\n\nA história de engasgo presenciado, com amendoim, aos 2 anos, já basta para indicar o exame.",
+  "incorretas": {
+   "A": "**Broncoscopia flexível.** É a errada mais tentadora, porque também enxerga o objeto, e até mais longe. Pode ser usada para diagnóstico quando a dúvida é real, e há relatos de remoção em casos selecionados [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 2, p. 452]].\n\nPara retirar, falta a ela o canal amplo e o controle da ventilação que o aparelho rígido dá. A pergunta fala em remoção.",
+   "C": "**Broncodilatador e observação.** Seria o caminho se o chiado fosse difuso, numa criança com asma ou infecção viral. Sibilância de um lado só, que surgiu durante a refeição, é obstrução mecânica.\n\nObservar leva justamente ao atraso, com risco de pneumonia, atelectasia e sequela permanente [[Pronto-Socorro USP, 4ª ed., cap. 20, p. 369]].",
+   "D": "**Antibiótico oral.** Ele trataria uma pneumonia secundária, que é complicação e ainda não existe aqui: não há febre e a radiografia é normal.\n\nUm erro frequente é o ciclo de antibióticos para pneumonias que voltam no mesmo lugar. Nessa situação, pense em corpo estranho esquecido e peça a broncoscopia."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 4 (Acidentes com corpo estranho), e seção 6 (Causas externas), cap. 2.3 (Asfixia e aspiração)",
+    "pagina": "192 e 452 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 20 (Corpo estranho em vias aéreas)",
+    "pagina": "369 e 372"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 57 (Corpo estranho: aspirou ou ingeriu?)",
+    "pagina": "576"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 435 (Foreign Bodies in the Airway)",
+    "pagina": "2579"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "A dor de garganta estreptocócica passaria sozinha em poucos dias. Mesmo assim ela é tratada, e o motivo está longe da garganta: ==está no coração==.\n\n### O diagnóstico já está firmado\n\nIdade entre 5 e 15 anos, febre, exsudato e ausência de tosse apontam para o estreptococo do grupo A. Tosse, coriza, conjuntivite e rouquidão sugeririam vírus [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 489]]. O teste rápido positivo, num paciente com sintomas, autoriza o tratamento.\n\n### O que o antibiótico faz\n\n| Objetivo | O antibiótico consegue? |\n|---|---|\n| Prevenir febre reumática | Sim, e este é o objetivo principal |\n| Encurtar sintomas e transmissão | Sim |\n| Reduzir abscesso e outras complicações locais | Sim |\n| Prevenir glomerulonefrite | Não |\n\nAs três primeiras linhas estão no livro da USP [[cap. 28, p. 489]]. A última é a que mais cai em prova: segundo o Nelson, tratar a faringite ==não previne a glomerulonefrite pós-estreptocócica== [[Nelson, 22ª ed., cap. 430, p. 2560]].\n\n### Há tempo para acertar\n\nO antibiótico correto, iniciado até 9 dias depois do começo do quadro, ainda impede a febre reumática [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 8, p. 857]]. Essa janela permite confirmar o diagnóstico antes de prescrever quando a clínica é duvidosa. Ela não justifica adiar o remédio de quem tem sintomas e teste positivo.\n\n### Qual antibiótico\n\nPenicilina ou amoxicilina. Por via oral, são ==10 dias completos==, mesmo que a criança melhore no terceiro. Se a família não conseguir manter o tratamento, a penicilina benzatina intramuscular resolve em dose única [[cap. 8, p. 857]].\n\nNão há relato de resistência do estreptococo do grupo A a essas drogas. Uma falha faz pensar em abscesso, reinfecção ou portador crônico com virose [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 490]].\n\n### Quem é alérgico\n\nCefalosporina de primeira geração serve se a reação não foi imediata. Macrolídeos ficam para a hipersensibilidade à penicilina, por causa da resistência crescente [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 8, p. 857]].\n\n> **Na prova:** trata-se a faringite estreptocócica para evitar febre reumática, com penicilina ou amoxicilina.",
+  "correta": "**D: Prevenir febre reumática aguda; penicilina ou amoxicilina.** As duas metades estão certas. O livro da USP diz que o objetivo principal do tratamento é a prevenção da febre reumática [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 489]], e indica penicilina ou amoxicilina como escolha [[cap. 28, p. 490]].\n\nÉ a chamada profilaxia primária: trata-se todo mundo, porque não se sabe de antemão quem tem predisposição [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 985]].",
+  "incorretas": {
+   "A": "**Prevenir glomerulonefrite; azitromicina.** Erra duas vezes. O antibiótico não previne a glomerulonefrite aguda [[Nelson, 22ª ed., cap. 430, p. 2560]].\n\nA azitromicina funciona contra o estreptococo, mas fica reservada a quem tem hipersensibilidade à penicilina, o que o caso não informa.",
+   "B": "**Apenas reduzir sintomas; gentamicina intramuscular.** Aliviar mais cedo é um ganho real, porém secundário. A palavra \"apenas\" apaga o motivo principal.\n\nA gentamicina não é opção para faringite estreptocócica. A injeção que tem lugar aqui é outra, a penicilina benzatina, indicada quando não há adesão à via oral [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 8, p. 857]].",
+   "C": "**Prevenir otite média; clindamicina.** Complicações supurativas próximas à garganta existem, e o tratamento as torna menos prováveis. Não são, contudo, a razão central.\n\nA clindamicina aparece entre as alternativas para casos especiais, com 10 dias de uso [[Urgências e emergências pediátricas 2023 Soperj, cap. 15, p. 168]]. Não é a primeira linha numa criança sem alergia."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 28 (Afecções das vias aéreas superiores)",
+    "pagina": "489 e 490"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 28 (Otorrinolaringologia), cap. 8 (Tonsilites e faringites), e seção 30 (Reumatologia), cap. 1 (Febre reumática)",
+    "pagina": "857 e 985 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 430 (Acute Pharyngitis)",
+    "pagina": "2560"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 15 (Infecções de vias aéreas superiores)",
+    "pagina": "168"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Linha reta no monitor, acesso intraósseo pronto e compressões em andamento. Sem ritmo para chocar, sobra uma droga, e o tempo até ela conta.\n\n### Dois ramos do algoritmo\n\n| | Não chocável | Chocável |\n|---|---|---|\n| Ritmos | Assistolia e atividade elétrica sem pulso | Fibrilação ventricular e taquicardia ventricular sem pulso |\n| Prioridade além da RCP | ==Epinefrina o quanto antes== | Desfibrilação |\n\nNo ramo não chocável, o livro da USP recomenda a primeira dose o mais cedo possível, idealmente em até 5 minutos da parada. O atraso se associa a menor retorno da circulação e a pior sobrevida com bom resultado neurológico [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47]].\n\n### Por que ela ajuda\n\nO efeito que interessa é o alfa-adrenérgico. A vasoconstrição ==eleva a pressão diastólica da aorta==, e é essa pressão que empurra sangue para as coronárias durante a RCP [[cap. 1, p. 47]]. O coração parado precisa ser irrigado para voltar a bater. Por isso a droga só funciona somada a compressões de boa qualidade.\n\n### A dose, sem confundir as concentrações\n\n- Intravenosa ou intraóssea: 0,01 mg/kg, que equivale a 0,1 mL/kg da solução 1:10.000.\n- A ampola vem a 1 mg/mL. Para chegar a 1:10.000, dilui-se 1 mL em 9 mL de soro fisiológico ou água destilada [[cap. 1, p. 48]].\n- Repetição a cada 3 a 5 minutos.\n- Pela via traqueal, só se não houver acesso: 0,1 mg/kg, dez vezes mais, porque a absorção é irregular [[cap. 1, p. 47]].\n\nNum lactente de 6 kg com acesso intraósseo, a conta dá 0,06 mg, ou 0,6 mL da solução diluída. Repare que ==o volume é sempre 0,1 mL/kg==: muda apenas a concentração.\n\n### O que não pode parar\n\nA cada 2 minutos trocam-se os socorristas e checa-se o ritmo. Enquanto isso, procura-se a causa. No lactente ela costuma ser respiratória, e ventilar bem faz parte do tratamento tanto quanto a droga. Hipoglicemia também precisa ser pesquisada e corrigida, porque a reserva de glicose da criança é pequena. O bicarbonato não entra de rotina: fica para situações como parada prolongada, acidose metabólica grave documentada ou hiperpotassemia [[cap. 1, p. 49]].\n\n> **Na prova:** ritmo não chocável pede epinefrina já; no ritmo chocável, o choque vem primeiro.",
+  "correta": "**B: Administrar o mais precocemente possível 0,01 mg/kg (0,1 mL/kg da solução 1:10.000), repetindo a cada 3 a 5 minutos.** Momento, dose, diluição e intervalo coincidem com a recomendação do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47]]. O da Soperj traz a mesma dose e o mesmo intervalo [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 43]].\n\nA via intraóssea recebe a mesma dose da intravenosa, sem ajuste.",
+  "incorretas": {
+   "A": "**Aguardar o segundo ciclo e administrar 0,1 mg/kg.** São dois erros. Esperar gasta justamente os minutos em que a droga mais ajuda.\n\nA dose de 0,1 mg/kg pertence à via traqueal [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47]]. Com o acesso intraósseo já pronto, ela representaria dez vezes a dose correta.",
+   "C": "**Administrar 0,01 mg/kg apenas após o segundo choque.** A dose está certa e o cenário está errado. Esperar pelos choques é raciocínio de fibrilação ventricular ou de taquicardia ventricular sem pulso.\n\nAssistolia não se desfibrila. Quem aguardasse o segundo choque nunca daria a medicação. É a opção que pega quem decorou a dose e não olhou o monitor.",
+   "D": "**0,1 mg/kg a cada 10 minutos, com dose máxima de 5 mg.** Dose alta demais para a via intraóssea e intervalo longo demais.\n\nAs doses seguintes são dadas a cada 3 a 5 minutos [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47]]. Uma dose excessiva aumenta o trabalho do miocárdio, e o intervalo de 10 minutos deixaria longos períodos sem o efeito que mantém a perfusão coronariana."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "47 a 49"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "43"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Dois números resolvem a questão: ==quantos socorristas== e ==qual idade==. O resto da reanimação de qualidade é igual para todos.\n\n### Lactente, dois profissionais, sem tubo\n\n| Item | Um socorrista | Dois socorristas |\n|---|---|---|\n| Técnica no lactente | Dois dedos ou dois polegares | Dois polegares, mãos envolvendo o tórax |\n| Compressão e ventilação | 30:2 | 15:2 |\n| Local | Terço inferior do esterno, abaixo da linha entre os mamilos | O mesmo |\n\nOs valores são da tabela de suporte básico do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 46]].\n\n### Por que 15:2 na criança\n\nA parada pediátrica costuma vir de falta de oxigênio. O sangue que circula nas compressões já está dessaturado, e ventilar mais vezes faz diferença. Com duas pessoas, isso é possível sem grandes pausas. Sozinho, o socorrista perderia tempo demais alternando entre tórax e máscara, e por isso usa 30:2.\n\n### Por que os polegares\n\nAs mãos abraçam o tórax e apoiam o dorso enquanto os polegares comprimem o esterno. Quem está na cabeça cuida da máscara, e quem comprime não precisa sair do lugar. A técnica é a ==preferível com dois socorristas==, e os polegares ficam longe do apêndice xifoide [[cap. 1, p. 40]].\n\n### O que define uma boa compressão\n\n- Frequência de 100 a 120 por minuto.\n- Profundidade de um terço do diâmetro do tórax, cerca de 4 cm no lactente.\n- Retorno completo do tórax, porque é nesse intervalo que o coração se enche e as coronárias recebem sangue.\n- Interrupções de menos de 10 segundos, com troca de função a cada 2 minutos.\n\n### Quando o tubo entra\n\nCom via aérea avançada, acaba a contagem. As compressões seguem sem pausa e o outro profissional ventila a cada 2 a 3 segundos [[cap. 1, p. 45]]. ==Hiperventilar atrapalha==, pois aumenta a pressão no tórax e reduz o retorno venoso.\n\nO pulso, aqui, foi procurado no braço: no lactente, a artéria de referência é a braquial. A palpação falha com frequência, até em mãos experientes. Se em 10 segundos houver dúvida, comece a comprimir [[cap. 1, p. 39]].\n\n> **Na prova:** lactente com dois socorristas combina dois polegares com 15:2.",
+  "correta": "**B: Compressões com a técnica dos dois polegares com as mãos envolvendo o tórax, relação 15:2.** É a combinação recomendada para dois socorristas no lactente [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 46]]. O livro da Santa Casa também usa 15 compressões para 2 ventilações quando há dois reanimadores e o paciente não está intubado [[Santa Casa, 2ª ed., cap. 9, p. 160]].\n\n\"Ainda sem via aérea avançada\" é o trecho do enunciado que mantém a contagem em vigor.",
+  "incorretas": {
+   "A": "**Dois dedos, relação 30:2.** Descreve bem a reanimação do lactente por uma pessoa só [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 40]]. Seria a resposta se o profissional estivesse sozinho.\n\nCom dois, mantê-la significa ventilar menos do que o possível uma criança que provavelmente parou por hipóxia.",
+   "C": "**Dois polegares, relação 30:2.** Acerta a técnica e erra a proporção. A relação 30:2 é a do socorrista único, em qualquer idade; com dois ou mais, em crianças e lactentes, passa a 15:2 [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 40, 41]].\n\nÉ a armadilha para quem vem do atendimento de adultos, em que 30:2 vale também com dois socorristas.",
+   "D": "**Dois dedos, relação 15:2, profundidade de 1/4.** A proporção está certa, mas a profundidade é insuficiente: o mínimo é um terço do diâmetro anteroposterior, cerca de 4 cm [[Santa Casa, 2ª ed., cap. 9, p. 160]].\n\nCompressão rasa não gera pressão para as coronárias. Além disso, com dois profissionais a técnica dos dois polegares é a preferível."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "39 a 41, 45 e 46"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 9 (Reanimação cardiorrespiratória)",
+    "pagina": "160"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "18": {
+  "alerta": "O gabarito é a A, e os sinais clínicos dela têm apoio nos livros. Os pontos de corte exatos (pCO2 venoso acima de 60 mmHg, pH abaixo de 7,30, saturação abaixo de 92% com oxigênio) não aparecem neles como critério de UTI na bronquiolite. O livro da USP usa, para insuficiência respiratória em geral, PaCO2 acima de 50 mmHg ou 20 mmHg acima da basal [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 94]]. Marque pelo conjunto, e não pelos números.",
+  "conceito": "Quase todo lactente com bronquiolite assusta pelo barulho. O que leva à terapia intensiva é outra coisa: sinal de que ele ==está deixando de dar conta== do trabalho de respirar.\n\n### De chiado a falência\n\nPrimeiro o lactente compensa: respira rápido, retrai, bate asa de nariz. O gás carbônico fica normal ou baixo. Se a obstrução persiste, os músculos cansam. A respiração fica superficial ou irregular, surgem pausas e o CO2 sobe.\n\nA criança que \"acalmou\" e ficou mole pode estar pior. ==Letargia== entra entre os indicadores de gravidade [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 515]]. Bradipneia ou apneia, queda da entrada de ar e torpor já caracterizam falência respiratória franca [[cap. 3, p. 95]].\n\n### A classificação do Tratado\n\n| | Leve | Moderada | Grave |\n|---|---|---|---|\n| Alimentação | Adequada | Reduzida | Não aceita |\n| Tiragem | Leve | Moderada | Grave |\n| Saturação | Acima de 92% | 90 a 92% | Abaixo de 90% |\n| Comportamento | Normal | Irritado | Letárgico |\n\nNa forma grave, a frequência passa de 70 por minuto [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 2, p. 906]].\n\n### Quem merece vigilância maior\n\nMenores de 3 meses, prematuros e portadores de doença pulmonar crônica, cardiopatia com repercussão, doença neurológica ou imunodeficiência. A ==apneia pode abrir o quadro==, antes do chiado, sobretudo no recém-nascido a termo com menos de 1 mês e no prematuro com menos de 48 semanas de idade corrigida [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 514]].\n\n### O papel da gasometria\n\nNão é exame de rotina. Reserva-se aos casos mais graves, quando se suspeita de falência [[cap. 29, p. 516]]. Um CO2 alto num lactente cansado confirma que a ventilação falhou, e o suporte precisa subir de nível: alto fluxo, ventilação não invasiva ou intubação.\n\nEntre os internados, 5 a 15% chegam a precisar de ventilação mecânica [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 2, p. 910]]. O pico de gravidade costuma cair no terceiro ou quarto dia, dado que ajuda a decidir quem não deve voltar para casa ainda no segundo.\n\n> **Na prova:** apneia, rebaixamento, retenção de CO2 e hipoxemia apesar do oxigênio pedem UTI; vírus identificado e febre, não.",
+  "correta": "**A: Apneia, alteração do nível de consciência/hipotonia, pCO2 venoso >60 mmHg e/ou pH <7,30 e SpO2 <92% sob oxigênio em cateter nasal de baixo fluxo.** A opção reúne falha do comando respiratório, falha da ventilação e falha da oxigenação apesar do tratamento.\n\nApneia, letargia e hipoxemia constam entre os sinais de gravidade e de internação [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 515, 516, 517]]. No Tratado, saturação abaixo de 90% com letargia já classifica como grave [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 2, p. 906]].",
+  "incorretas": {
+   "B": "**VSR identificado em lactente de 10 meses sem desconforto.** O exame nomeia o vírus e ajuda no isolamento. Quem define a gravidade é o exame físico.\n\nAos 10 meses e sem esforço respiratório, essa criança pode ser tratada em casa, com orientação de retorno. A maioria evolui para a cura sem intervenção [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 2, p. 906]].",
+   "C": "**Febre e infiltrado perihilar.** A febre está presente em cerca de metade dos casos [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 514]], e alterações radiológicas são comuns e variáveis na bronquiolite.\n\nA radiografia nem é indicada de rotina. Vista isoladamente, costuma induzir antibiótico sem necessidade. O achado pede interpretação clínica e não leva, por si, à terapia intensiva.",
+   "D": "**Frequência isolada acima de 50 irpm com SpO2 de 94%.** Mostra taquipneia com boa oxigenação em ar ambiente. No Tratado, saturação acima de 92% fica na coluna leve, e a frequência da forma grave é maior que 70 [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 2, p. 906]].\n\nMerece reavaliação e atenção às mamadas. Se viesse com recusa alimentar e tiragem intensa, a decisão mudaria."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 3 (Insuficiência respiratória aguda) e cap. 29 (Bronquiolite)",
+    "pagina": "94, 95 e 514 a 517"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 2 (Bronquiolite viral aguda)",
+    "pagina": "906 e 910 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Na cetoacidose, a ordem dos passos protege tanto quanto os remédios. Primeiro volume, depois insulina, e o potássio entra conforme o exame e a urina.\n\n### A armadilha do potássio\n\nO exame mostra 5,8 mmol/L, mas o corpo está ==pobre em potássio==. A diurese osmótica e os vômitos o eliminaram, enquanto a acidose e a falta de insulina deslocaram para o sangue o que restava nas células. Por isso o valor sérico pode vir alto, normal ou baixo [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]].\n\nQuando a insulina começa, o íon volta para dentro da célula e o nível despenca. A hipopotassemia do tratamento é mais previsível do que a hiperpotassemia da chegada, e é ela que se quer evitar nas horas seguintes.\n\n### Quando repor\n\n| Potássio na admissão | Conduta |\n|---|---|\n| Abaixo de 3,5 | Repor logo e segurar a insulina |\n| Até 5,5, com diurese | Iniciar a partir da segunda hora de hidratação |\n| Acima de 5,5 | Colher de novo e manter só soro isotônico na segunda hora |\n\nSão as faixas do livro da USP [[cap. 52, p. 906]]. Este menino está na última linha: ==com 5,8, ainda não se repõe==. Falta provar que ele urina e que o nível está caindo.\n\n### Quando começar a insulina\n\nA hidratação antecede a insulina porque ela precisa de tecido perfundido para agir [[cap. 52, p. 901]]. O início é na ==segunda hora==, em infusão contínua de 0,05 a 0,1 U/kg/h, sem dose de ataque [[cap. 52, p. 906]]. Para cetoacidose grave, o livro indica 0,1 U/kg/h [[cap. 52, p. 907]].\n\n### O que acompanhar\n\n- Glicemia capilar de hora em hora, com queda desejada de 40 a 90 mg/dL por hora.\n- Eletrólitos e gasometria a cada 2 horas.\n- Consciência, cefaleia e pulso, pelo risco de edema cerebral.\n\nQuando a glicemia fica abaixo de 250 mg/dL e ainda há acidose, acrescenta-se glicose ao soro. A insulina continua, pois é ela que interrompe a produção de cetonas.\n\nO bicarbonato não corrige o problema de fundo. Só é considerado em situações extremas, com pH abaixo de 6,9 [[cap. 52, p. 908]]. O pH de 7,02 deste paciente não chega lá.\n\n> **Na prova:** volume na primeira hora, insulina na segunda, potássio quando há diurese e o nível permite.",
+  "correta": "**B: Postergar a reposição de potássio até a comprovação da diurese e iniciar a infusão contínua de insulina regular (0,05 a 0,1 U/kg/h) pelo menos 1 hora após o início da reposição fluida.** Dose, via e momento da insulina são os do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].\n\nCom 5,8 mmol/L, esperar pelo potássio é prudente. O livro da Soperj também repõe após o início da diurese [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 485]]. Colhe-se nova amostra e inicia-se a reposição assim que o valor permitir.",
+  "incorretas": {
+   "A": "**Adiar a insulina até o potássio cair abaixo de 3,5 e repor já 40 mmol/L.** Inverte a regra. Potássio abaixo de 3,5 é o motivo para segurar a insulina, e não o sinal para começá-la [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].\n\nRepor 40 mmol/L com nível de 5,8 e diurese ainda desconhecida expõe o menino a hiperpotassemia grave e arritmia.",
+   "C": "**Bolus de insulina e potássio imediato.** O bolus deve ser evitado na cetoacidose da criança [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]], pois pode fazer glicose e potássio caírem depressa.\n\nO raciocínio sobre a depleção intracelular está correto, mas a reposição depende do nível sérico e da diurese. O livro da Santa Casa, mais antigo, ainda cita dose de ataque [[Santa Casa, 2ª ed., cap. 19, p. 293]].",
+   "D": "**Insulina junto com o bolus de volume e potássio imediato.** Antecipa os dois passos. A insulina começa depois de melhorar a perfusão, na segunda hora [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 906]].\n\nOs 40 mmol/L na solução seriam adequados se o potássio estivesse baixo. Aqui ele está acima do limite para iniciar a reposição."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "901 e 904 a 908"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "485"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 19 (Cetoacidose diabética)",
+    "pagina": "293"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Febre, pulso fino e enchimento capilar de 5 segundos: é choque séptico, embora a pressão ainda esteja no limite. Na criança, a hipotensão é tardia e não é necessária para o diagnóstico [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 127]].\n\n### Quanto volume, e em que passo\n\nA conduta clássica soma 40 a 60 mL/kg na primeira hora. Mais importante que o total é o modo: ==bolus de 10 a 20 mL/kg==, um de cada vez, com exame da criança entre eles [[cap. 5, p. 133]].\n\nA cada alíquota, faça duas perguntas:\n\n| Está melhorando? | Está encharcando? |\n|---|---|\n| Enchimento abaixo de 2 segundos | Crepitações pulmonares |\n| Pulsos cheios e extremidades quentes | Fígado que cresceu |\n| Consciência normal, diurese acima de 1 mL/kg/h | Ritmo de galope, mais esforço para respirar |\n\nSe a perfusão normalizou, pare. Se surgiu congestão, pare também e inicie droga vasoativa. O teto existe para ser ==alcançado só por quem precisa==.\n\n### Por que o enunciado fala em UTI\n\nPorque o hospital muda a resposta. Um estudo em regiões com poucos recursos encontrou mais mortes entre crianças que receberam bolus. Muitas tinham malária e anemia, e faltavam ventilação e droga vasoativa. A partir dele, onde não há esse suporte, o bolus fica restrito aos ==hipotensos, até 40 mL/kg==, e os normotensos recebem apenas manutenção [[cap. 5, p. 133]].\n\nEste menino está num hospital terciário com terapia intensiva. Se o volume pesar, há como tratar.\n\n### Que fluido\n\nCristaloide. O livro da USP dá preferência às soluções balanceadas, como Ringer lactato, porque o soro fisiológico leva mais cloro e se associa a acidose hiperclorêmica e lesão renal [[cap. 5, p. 133, 134]].\n\n### Enquanto o soro corre\n\nGlicemia capilar, culturas e ==antibiótico na primeira hora==. Se a veia periférica não sair em 5 minutos, use a via intraóssea [[cap. 5, p. 129]].\n\nQuando a perfusão continua ruim depois do volume, a próxima etapa é epinefrina ou noradrenalina, que podem começar em veia periférica, sem esperar acesso central [[cap. 5, p. 135]].\n\n> **Na prova:** onde há UTI, bolus de 10 a 20 mL/kg com reavaliação, até 40 a 60 mL/kg na primeira hora.",
+  "correta": "**A: Administrar até 40 a 60 mL/kg em alíquotas (bolus) de 10 a 20 mL/kg durante a primeira hora, titulando de acordo com os sinais clínicos de débito cardíaco.** Traz o fracionamento, o limite e a reavaliação, como no livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 133]].\n\nO da Soperj é mais cauteloso: reserva o volume de até 60 mL/kg aos casos com hipotensão documentada [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 388]]. A palavra \"até\" na opção acomoda as duas leituras.",
+  "incorretas": {
+   "B": "**Preferir albumina a 5%.** A albumina está entre as opções de fluido, mas a preferência é pelos cristaloides balanceados [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 133]].\n\nO argumento de que ela expande mais o vaso é antigo e soa lógico. Para a ressuscitação inicial, cristaloide está à mão, custa menos e basta.",
+   "C": "**Só manutenção, sem nenhum bolus.** É a orientação para normotensos em locais sem ventilação nem droga vasoativa [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 133]].\n\nO enunciado descarta esse cenário ao informar que há UTI pediátrica. Aqui, negar volume a uma criança com enchimento de 5 segundos prolonga o choque.",
+   "D": "**60 mL/kg contínuos em 15 minutos, sem reavaliar.** O número lembra o teto correto, e o modo de usar é perigoso. O volume total depende de avaliação clínica minuciosa, com atenção à congestão [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 133]].\n\n\"Obrigatoriamente\" e \"antes da primeira reavaliação\" são as palavras que denunciam o erro. Se houver miocardite por trás do quadro, essa velocidade pode ser fatal."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": "127, 129, 133, 134 e 135"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 37 (Sepse e choque séptico)",
+    "pagina": "388"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "21": {
+  "alerta": "O enunciado cita diretrizes de 2026, e essa edição não serviu de base a este comentário. A resposta foi conferida nos livros, que sustentam a mesma meta: antibiótico em até 1 hora no choque séptico [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 134]].",
+  "conceito": "Hipotensão e má perfusão num escolar com suspeita de infecção formam um diagnóstico, e não uma dúvida. O livro da USP afirma que a hipotensão nesse contexto é ==confirmatória de choque séptico== [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 127]]. A partir daí, o relógio está correndo.\n\n### Um prazo para cada situação\n\n| Situação | Antibiótico |\n|---|---|\n| Choque séptico | Em até 1 hora do reconhecimento |\n| Suspeita de sepse, sem choque e com diagnóstico incerto | Pode esperar a investigação, no máximo 3 horas |\n\nA distinção é do mesmo livro [[cap. 5, p. 134]], e é nela que a questão se apoia. As 3 horas existem para ==quem não está em choque==: dão tempo de descobrir que era uma virose e de poupar antibiótico. Com pressão baixa, essa folga acabou.\n\n### Por que o atraso custa caro\n\nO livro da Soperj cita aumento de 8% no risco de morte a cada hora de demora [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 389]]. O volume e as aminas sustentam a circulação, mas a causa continua ativa enquanto o germe não é tratado.\n\n### O que cabe na primeira hora\n\n1. Acesso periférico ou intraósseo em 5 minutos.\n2. Glicemia, cálcio, culturas.\n3. Volume em bolus, com reavaliação entre um e outro.\n4. ==Antibiótico em até 60 minutos==.\n5. Inotrópico em até 60 minutos, se o volume não bastar.\n\nSão as metas do protocolo de ressuscitação [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 129]].\n\n### Cultura antes, sem virar obstáculo\n\nO ideal é colher a hemocultura antes da primeira dose, e aqui isso já foi feito. Se a coleta for difícil, o remédio não espera por ela. Os outros exames, como lactato, coagulograma e função renal, medem a gravidade e guiam o suporte, mas o gatilho para tratar continua sendo o exame clínico.\n\n### Qual esquema\n\nSem foco definido, amplo espectro. Para a criança da comunidade, a cefalosporina de terceira geração, como a ceftriaxona, é a mais recomendada. Cateter central, internação recente ou uso recente de antibiótico pedem ampliar a cobertura [[cap. 5, p. 134]]. Depois, com o germe identificado, estreita-se o esquema.\n\n> **Na prova:** choque séptico, 1 hora; suspeita sem choque, até 3 horas.",
+  "correta": "**B: Iniciar antimicrobianos de amplo espectro o mais rápido possível, idealmente dentro de 1 hora do reconhecimento do quadro.** É a meta dos dois livros de emergência consultados: em até 1 hora no da USP [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 134]] e ainda na primeira hora no da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 389]].\n\nAs hemoculturas já colhidas retiram o último motivo para esperar.",
+  "incorretas": {
+   "A": "**Investigar por até 3 horas, mesmo com hipotensão.** O prazo de 3 horas é real e por isso convence. Ele vale para suspeita de sepse sem sinais de choque, com diagnóstico incerto [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 134]].\n\nA própria opção se contradiz ao acrescentar \"mesmo na presença de hipotensão\". Se o menino estivesse bem perfundido e com pressão normal, investigar antes seria aceitável.",
+   "C": "**Esperar um acesso venoso central.** A primeira dose corre em veia periférica ou por via intraóssea. Nem a droga vasoativa precisa aguardar o cateter central [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 135]].\n\nFlebite é complicação pequena e tratável diante do risco do choque. O acesso central vem depois, com a criança mais estável.",
+   "D": "**Aguardar o painel molecular por até 6 horas.** O teste rápido pode ajudar a ajustar o esquema mais tarde. Tratamento empírico é justamente o que se inicia sem o nome do germe.\n\nAs 6 horas da opção lembram outro prazo: o controle cirúrgico do foco, idealmente em 6 a 12 horas [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 134]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": "127, 129, 134 e 135"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 37 (Sepse e choque séptico)",
+    "pagina": "389"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "22": {
+  "conceito": "Febre e tosse estão em quase toda criança do pronto-socorro. Para dizer \"isto é pneumonia\", procuram-se achados que as outras infecções raramente produzem.\n\n### Sensível não é o mesmo que específico\n\nUm sinal **sensível** aparece em quase todos os doentes e serve para não deixar ninguém passar. A taquipneia tem esse papel nos programas da Organização Mundial da Saúde: ajuda quem só dispõe do exame clínico a triar. O preço é incluir muita bronquiolite e asma [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]].\n\nUm sinal **específico** quase não aparece em quem não tem a doença. Ele ==reforça o diagnóstico== quando está presente.\n\n### O que uma revisão mostrou\n\nO Tratado resume uma revisão de 23 estudos em menores de 5 anos, com pneumonia confirmada por radiografia [[cap. 3, p. 918]]:\n\n| Associação com pneumonia | Achados |\n|---|---|\n| Mais forte | Hipoxemia moderada (saturação até 96%) e esforço respiratório: gemido, batimento de asa de nariz, retrações |\n| Fraca | Febre acima de 37,5 °C e frequência acima de 40 por minuto |\n\nO raciocínio fisiológico acompanha. O alvéolo cheio atrapalha a troca de oxigênio e endurece o pulmão, e daí vêm a ==queda da saturação e as retrações==. A febre só diz que há infecção em algum lugar.\n\n### E a dor no peito?\n\nA criança maior pode relatar dor do tipo pleural, que indica inflamação chegando à pleura. O lactente não a descreve. Por isso ela ajuda quando existe e nada significa quando falta. No livro da USP, a dor torácica está entre os sintomas da forma bacteriana [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 529]].\n\n### O que fazer com isso\n\nMeça a saturação em toda criança com suspeita. O resultado também define o local de tratamento, já que abaixo de 92% há indicação de internar. Se houver sibilos, trate a obstrução e reexamine antes de falar em pneumonia: ==chiado aponta para outro lado==, e muito antibiótico é prescrito por essa confusão.\n\nNenhum achado isolado fecha o diagnóstico. Eles se somam.\n\n> **Na prova:** entre os sinais clínicos, hipoxemia com aumento do esforço respiratório pesa mais do que febre com taquipneia.",
+  "correta": "**A: Dor no peito, retrações e hipoxemia.** Junta os dois achados mais associados à pneumonia confirmada, hipoxemia e aumento do trabalho respiratório [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]].\n\nA dor torácica completa o trio como sinal de acometimento pleural na criança que já sabe se queixar. O livro não testa a combinação exata da opção, mas sustenta seus componentes.",
+  "incorretas": {
+   "B": "**Tosse, estridor expiratório e febre.** Tosse e febre são inespecíficas [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 529]]. O estridor aponta para a via aérea grande.\n\nFebre, estridor e tosse ladrante fariam pensar em crupe. Pneumonia compromete o alvéolo e não costuma produzir esse ruído.",
+   "C": "**Tosse, taquicardia e chiado no peito.** É o retrato da asma ou da bronquiolite. A taquicardia acompanha febre, ansiedade e broncodilatador.\n\nO Tratado alerta que critérios clínicos frouxos levam a chamar de pneumonia a sibilância viral e a asma, com ==excesso de antibiótico== e pouco broncodilatador [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]].",
+   "D": "**Crepitações, febre e taquipneia.** É a errada mais tentadora, porque descreve o quadro que todos aprendem. Funciona bem para suspeitar.\n\nA pergunta, porém, é sobre especificidade. Febre e taquipneia não tiveram associação forte com a pneumonia confirmada [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]], e crepitações também aparecem na bronquiolite. Se o enunciado pedisse a combinação mais sensível, o raciocínio mudaria."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "918 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "529"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "23": {
+  "conceito": "Uma gasometria se lê em ordem. Aqui, quatro contas simples levam ao diagnóstico, e a sonolência do menino já diz que ele está no limite.\n\n### Passo 1: o pH\n\n7,08 é acidemia grave, já que o limite inferior normal fica perto de 7,35. Falta saber de quem é a culpa.\n\n### Passo 2: quem empurra o pH para baixo\n\nA PaCO2 de 60 está alta, o que é acidose respiratória. O bicarbonato de 16 está baixo, o que é acidose metabólica. ==Os dois apontam para o mesmo lado==, e um distúrbio isolado não faz isso.\n\n### Passo 3: a compensação confere?\n\n| Pergunta | Conta | Esperado | Encontrado |\n|---|---|---|---|\n| Se fosse só respiratória aguda | O bicarbonato sobe 0,1 por mmHg de CO2 | Perto de 26 | 16 |\n| Se fosse só metabólica | (1,5 × 16) + 8 ± 2 | PaCO2 de 30 a 34 | 60 |\n\nAs fórmulas são as do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 55, p. 985, 986]]. Nenhuma das duas hipóteses isoladas explica os números. Logo, ==o distúrbio é misto==.\n\n### Passo 4: o intervalo aniônico\n\nSódio menos cloro e bicarbonato: 139 - (102 + 16) = 21. O normal fica em torno de 8 a 16 mEq/L, conforme o aparelho [[cap. 55, p. 987]]. Está aumentado, portanto há um ácido a mais no sangue.\n\nO candidato é o ==lactato==, marcador de má perfusão e de hipoxemia nos tecidos [[cap. 55, p. 989]]. Não há história de diabetes nem de intoxicação que sugira outro ácido, mas a dosagem de lactato confirma a suspeita.\n\n### Como a asma chega aí\n\nNo começo da crise a criança hiperventila, e o CO2 fica baixo. Com o avanço da obstrução, os músculos trabalham muito com pouco oxigênio e produzem ácido. O livro da Santa Casa descreve essa sequência e chama o resultado de ==acidose mista, de pior prognóstico== [[Santa Casa, 2ª ed., cap. 70, p. 867]].\n\nCansados, os músculos deixam de ventilar. Por isso, PaCO2 normal numa crise forte já preocupa, e PaCO2 aumentada indica parada respiratória iminente [[cap. 70, p. 871]].\n\nQuem trata isso é a ventilação, com a broncodilatação e a oxigenação em paralelo. Bicarbonato não resolve: a causa da acidemia está no pulmão que não esvazia e no músculo sem oxigênio.\n\n> **Na prova:** CO2 alto com bicarbonato baixo é acidose mista, sem necessidade de fórmula.",
+  "correta": "**B: Distúrbio misto (acidose respiratória e acidose metabólica), decorrente do acúmulo de CO2 por hipoventilação e da hiperlactatemia por fadiga/hipoperfusão.** O murmúrio muito reduzido e a sonolência explicam o CO2; o intervalo aniônico de 21 sustenta a parte metabólica.\n\nA crise grave tem PaCO2 a partir de 45 mmHg na tabela do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 8, p. 180]]. A queda da consciência é indicação absoluta de ventilação mecânica [[cap. 8, p. 191]].",
+  "incorretas": {
+   "A": "**Acidose respiratória aguda com compensação renal completa.** O rim compensa retendo bicarbonato, que deveria estar alto. Ele está em 16.\n\nAlém disso, a compensação renal da acidemia leva de 6 a 12 horas para começar [[Pronto-Socorro USP, 4ª ed., cap. 55, p. 985]]. Compensação completa numa crise aguda, com pH de 7,08, é contradição nos próprios termos.",
+   "C": "**Acidose metabólica pura com hiperventilação ineficaz.** Se a acidose fosse só metabólica, o pulmão baixaria a PaCO2 para cerca de 32 mmHg. Com 60, não há hiperventilação alguma, nem ineficaz: há retenção.\n\nSeria o caso de uma cetoacidose, em que a criança respira fundo e o CO2 cai.",
+   "D": "**Alcalose respiratória crônica com acidose dilucional.** Alcalose respiratória exige PaCO2 baixa. Ela pode existir no início da crise, quando a criança ainda hiperventila, e não neste estágio.\n\nA acidose por diluição, causada por excesso de soro, cursa com intervalo aniônico normal [[Pronto-Socorro USP, 4ª ed., cap. 55, p. 988]]. Aqui ele é de 21."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 8 (Crise asmática) e cap. 55 (Distúrbios acidobásicos)",
+    "pagina": "180, 191 e 985 a 989"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 70 (Asma aguda grave)",
+    "pagina": "867 e 871"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "24": {
+  "alerta": "O gabarito é a A, e repetir a adrenalina está nos livros. O intervalo mínimo de 30 minutos e o limite de 3 doses não aparecem neles: o livro da USP diz que a repetição varia conforme a necessidade e o risco de falência respiratória [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 502]]. Atenção também ao quadro: com cianose e rebaixamento, preparar a via aérea em ambiente de terapia intensiva faz parte da conduta imediata.",
+  "conceito": "O crupe estreita o ponto mais apertado da via aérea da criança, logo abaixo das cordas vocais. A adrenalina reduz o edema em minutos e o corticoide em horas. Este menino está no intervalo entre os dois.\n\n### Quão grave é\n\n| Sinal | Grave | Falência iminente |\n|---|---|---|\n| Estridor | Evidente ao repouso | Pode ficar fraco |\n| Tiragem | Acentuada | Pode desaparecer |\n| Consciência | Letargia | Letargia ou rebaixamento |\n| Cianose | Ausente | ==Presente== |\n\nA tabela é do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 501]]. O paciente tem sinais das duas colunas. Repare na armadilha: ==estridor que diminui sem a criança melhorar== indica que passa menos ar.\n\n### O tempo de cada remédio\n\n- **Adrenalina inalatória:** contrai os vasos da mucosa e dura cerca de 2 horas. Por isso se observa a criança por 3 a 4 horas depois da dose [[cap. 28, p. 502]].\n- **Dexametasona:** melhora entre 2 e 3 horas, com efeito por 24 a 48 horas [[cap. 28, p. 500]].\n\nAos 20 minutos, o corticoide ainda não agiu. Falta de melhora agora não é falha dele.\n\n### O próximo passo\n\nRepete-se a nebulização, com monitor ligado. Há relato de arritmia e infarto após uso repetido, o que pede atenção à frequência e à pressão [[cap. 28, p. 502]]. Crupe grave ==sem resposta à terapêutica inicial vai para a UTI== [[cap. 28, p. 500]].\n\nMantenha a criança no colo, sem choro, com oxigênio. Se a obstrução parecer iminente, a intubação deve ocorrer em ambiente controlado, pelo profissional mais experiente.\n\n### Quando desconfiar de outra coisa\n\nO diagnóstico do crupe é clínico, e radiografia não é necessária. Ainda assim, uma criança que não responde merece que se repasse a lista de causas [[cap. 28, p. 498, 499]]:\n\n- Febre alta, toxemia e baixa resposta à adrenalina: traqueíte bacteriana.\n- Episódio de engasgo e estridor nos dois tempos: corpo estranho.\n- Salivação, dificuldade para engolir e posição de cheirar, sem tosse ladrante: epiglotite.\n\n> **Na prova:** crupe grave que persiste após a primeira dose recebe nova adrenalina e leito de maior vigilância.",
+  "correta": "**A: Administrar uma nova dose de adrenalina nebulizada (respeitando intervalo mínimo de 30 minutos, até o limite de 3 doses) e avaliar internação hospitalar ou UTIP.** Une o que alivia já e o lugar seguro para esperar o corticoide.\n\nO livro da Soperj admite repetir a dose conforme a gravidade e a evolução [[Urgências e emergências pediátricas 2023 Soperj, cap. 15, p. 169]]. O da USP encaminha à terapia intensiva o crupe grave sem resposta inicial [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 500]].",
+  "incorretas": {
+   "B": "**Alta com corticoide inalatório por 5 dias.** Budesonida inalatória tem lugar no crupe leve ou moderado, sobretudo em quem vomita ou não aceita via oral [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 501]].\n\nAlta exige ausência de estridor em repouso, boa entrada de ar e consciência preservada [[Urgências e emergências pediátricas 2023 Soperj, cap. 15, p. 169]]. Ele não cumpre nenhum dos três.",
+   "C": "**Trocar por prednisolona e suspender o oxigênio.** A dexametasona é o corticoide mais estudado, e a prednisolona em dose única se associou a mais retornos ao hospital [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 500, 501]].\n\nTrocar não acelera o efeito, e oferecer remédio oral a uma criança sonolenta traz risco de aspiração. Retirar o oxigênio de quem fica cianótico é inaceitável.",
+   "D": "**Broncoscopia imediata como primeira medida.** O exame ajuda quando se suspeita de corpo estranho ou de traqueíte bacteriana, em que confirma o diagnóstico [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 508]].\n\nManipular uma laringe quase fechada, antes de otimizar o tratamento, pode completar a obstrução. Se for necessária, será em ambiente controlado e depois das medidas iniciais."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 28 (Afecções das vias aéreas superiores)",
+    "pagina": "498 a 502 e 508"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 15 (Infecções de vias aéreas superiores)",
+    "pagina": "169"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "25": {
+  "conceito": "A pergunta pede a frase falsa. Para achá-la, compare o que a definição pediátrica exige com o que muitos trazem da definição de adultos.\n\n### A definição pediátrica, item por item\n\n| Critério | O que a PALICC-2 pede |\n|---|---|\n| Idade | Exclui doença pulmonar do período perinatal |\n| Tempo | Até 7 dias de um insulto clínico conhecido |\n| Origem do edema | Não explicado por completo por falência cardíaca ou excesso de líquido |\n| Imagem | Opacidades novas, ==de um lado ou dos dois== |\n| Oxigenação | Medida conforme o suporte, com gasometria ou oximetria |\n\nO quadro vem do Nelson, que reproduz a segunda conferência internacional, publicada em 2023 [[Nelson, 22ª ed., cap. 86, p. 616]].\n\n### Por que aceitar opacidade unilateral\n\nNa criança, ver os dois pulmões doentes na radiografia depende do momento e da qualidade do filme. Exigir bilateralidade atrasaria o diagnóstico de quem já está com hipoxemia importante. Livros mais antigos ainda pedem infiltrado difuso e bilateral [[Santa Casa, 2ª ed., cap. 75, p. 924]], herança dos critérios de adultos.\n\nO que a imagem precisa mostrar é ==doença do parênquima==. Opacidade causada principalmente por atelectasia ou derrame pleural não conta.\n\n### Medir a oxigenação sem artéria\n\nNem toda criança tem gasometria arterial, e a definição aceita a saturação. Em suporte não invasivo com máscara facial total, vale PaO2/FiO2 até 300 ou SpO2/FiO2 até 250. Na ventilação invasiva usam-se os índices de oxigenação (IO de 4 ou mais, ou ISO de 5 ou mais). Para usar o oxímetro, a ==saturação deve estar em até 97%== [[Nelson, 22ª ed., cap. 86, p. 616]]. Acima disso a curva fica plana e o número deixa de refletir a PaO2.\n\n### Cardiopatas também podem ter\n\nDoença cardíaca prévia não exclui a síndrome. Exige-se que a piora aguda da oxigenação não seja explicada pela cardiopatia. O mesmo vale para quem tem doença pulmonar crônica: compara-se com a oxigenação habitual daquela criança, e não com a de uma criança saudável.\n\n> **Na prova:** na definição pediátrica a opacidade pode ser unilateral, e atelectasia ou sobrecarga hídrica não servem como explicação.",
+  "correta": "**A: A presença de opacidades bilaterais em radiografia ou tomografia de tórax é necessária, podendo ser atribuídas a atelectasia ou sobrecarga hídrica.** Esta é a frase incorreta que a questão pede, e ela erra duas vezes.\n\nAs opacidades podem ser unilaterais ou bilaterais, e não podem se dever principalmente a atelectasia. O edema também não pode ser explicado por completo por excesso de líquido [[Nelson, 22ª ed., cap. 86, p. 616]].",
+  "incorretas": {
+   "B": "**Início agudo, dentro de 7 dias do insulto.** Afirmação verdadeira. O prazo de 7 dias após um insulto conhecido consta no Nelson e no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1135]].\n\nO tempo separa a síndrome aguda de doenças pulmonares que evoluem em semanas. Pneumonia, sepse e afogamento são exemplos de insulto.",
+   "C": "**PaO2/FiO2 ou SpO2/FiO2, conforme a gasometria disponível.** Afirmação verdadeira para o suporte não invasivo, em que as duas relações são aceitas [[Nelson, 22ª ed., cap. 86, p. 616]].\n\nUm detalhe que a frase omite: na criança intubada, o critério passa a usar os índices IO e ISO, que incluem a pressão média das vias aéreas.",
+   "D": "**Possível em cardiopatas, se a piora aguda não vier da comorbidade.** Afirmação verdadeira. O Tratado lista a cardiopatia congênita entre as populações específicas, com a condição de que a deterioração da oxigenação não seja explicada pela doença do coração [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1135]].\n\nNesses pacientes, a divisão em leve, moderada e grave não se aplica."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 86 (Acute Care of Respiratory Distress and Failure)",
+    "pagina": "616"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 6 (Síndrome do desconforto respiratório agudo)",
+    "pagina": "1135 da edição digital"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 75 (Síndrome do desconforto respiratório agudo)",
+    "pagina": "924"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ }
+}

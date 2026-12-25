@@ -15,13 +15,13 @@ const pinturas:Record<string,Record<string,string[]>>={
   "Hemato-onco":{tubos:[],amostras:["anemias","anemia-ferropriva"],microscopio:["purpuras-e-hemostasia"]},
   "Imunizações":{vacina:[]},
   "Infectologia":{
-    microscopio:[],placas:["parasitoses","infeccoes-cutaneas","arboviroses"],
-    termometro:["faringoamigdalite","mononucleose"],
+    microscopio:[],placas:["parasitoses","infeccoes-cutaneas","arboviroses","bacteriologia-e-antimicrobianos"],
+    termometro:["faringoamigdalite","mononucleose","adenites-e-linfonodomegalias"],
   },
   "Nefro":{jarra:[],fita:["infeccao-urinaria"]},
   "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal"]},
   "Neuro":{martelo:[],livros:["transtornos-do-neurodesenvolvimento"],regua:["tdah-e-dificuldade-escolar"]},
-  "Respiratório":{ausculta:[],espacador:["asma","fibrose-cistica"],otoscopio:["otite-media"]},
+  "Respiratório":{ausculta:[],espacador:["asma","fibrose-cistica"],otoscopio:["otite-media","rinossinusite"]},
   "Ética e proteção da criança":{casa:[],livros:["etica-e-bioetica"]},
   "Outros temas":{lupa:[],livros:["reumatologia"],martelo:["ortopedia"],tesoura:["cirurgia-pediatrica"]},
 };
