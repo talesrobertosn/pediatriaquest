@@ -1,0 +1,490 @@
+{
+ "1": {
+  "alerta": "Os livros usados confirmam que o estudo transversal mede prevalência e prova pouco sobre causa. O nome \"causalidade reversa\" não aparece neles: aqui ele foi explicado a partir do critério de ordem no tempo.",
+  "conceito": "Colesterol e eletrocardiograma colhidos no mesmo dia, em cada participante. É uma fotografia: mostra quem está na cena, mas não conta quem chegou primeiro.\n\n### O que a fotografia mede\n\nNo estudo transversal, desfecho e fator de risco são avaliados ao mesmo tempo. Ele serve para ==definir prevalência== [[Harriet Lane, 24ª ed., cap. 30, p. 1050]]. Prevalência é a proporção da população que tem a doença naquele momento, somando casos novos e antigos [[cap. 30, p. 1051]].\n\nA incidência conta outra coisa: só os casos novos que surgem em um período. Para isso é preciso partir de pessoas sem a doença e acompanhá-las. Por essa razão ela vem da coorte e do ensaio clínico [[cap. 30, p. 1051]].\n\n### Quatro desenhos, quatro pontos de partida\n\n| Desenho | Por onde começa | O que mede bem | Ponto fraco |\n|---|---|---|---|\n| Transversal | Todos avaliados de uma vez | Prevalência | Pouca força para falar de causa |\n| Caso-controle | Doentes e não doentes | Razão de chances, doença rara | Não dá prevalência nem incidência |\n| Coorte | Expostos e não expostos | Incidência e risco relativo | Caro e demorado |\n| Ensaio randomizado | Sorteio da intervenção | Efeito do tratamento | Custo e questões éticas |\n\nA tabela resume a comparação do Harriet Lane [[cap. 30, p. 1050]].\n\n### Quem veio antes?\n\nUma associação fica mais convincente como causa quando há ==relação temporal==, ou seja, a exposição vem antes da doença. Força da associação e efeito proporcional à dose também contam [[cap. 30, p. 1046]].\n\nNa fotografia, esse critério falta. Imagine uma pessoa que já tinha doença coronária, recebeu o diagnóstico, mudou a dieta e baixou o colesterol. No dia do exame ela aparece doente e com colesterol normal. Foi a doença que mexeu na exposição. Esse caminho ao contrário recebe o nome de ==causalidade reversa==.\n\n### Não confunda com os vieses\n\nNo viés de seleção, o problema está em como as pessoas entraram no estudo [[cap. 30, p. 1046]]. No viés de informação, está em como os dados foram medidos. No confundimento, uma terceira variável se liga à exposição e à doença e cria uma associação enganosa [[cap. 30, p. 1047]].\n\n> **Na prova:** exposição e desfecho medidos juntos pedem três palavras em sequência: transversal, prevalência e dúvida sobre quem veio primeiro.",
+  "correta": "**B: prevalência | estudo transversal | causalidade reversa.** O enunciado entrega as pistas uma a uma. \"Simultaneamente\" e \"instantâneo da população\" descrevem o estudo transversal, que define prevalência [[Harriet Lane, 24ª ed., cap. 30, p. 1050]].\n\nA terceira lacuna vem definida na própria frase: não dá para saber a sequência entre exposição e doença. Falta a relação temporal, um dos critérios que sustentam causa [[cap. 30, p. 1046]]. Se a doença pode ter alterado a exposição, o risco é de causalidade reversa.",
+  "incorretas": {
+   "A": "**incidência | estudo transversal | viés de aferição.** O desenho está certo, mas as pontas não. Incidência exige contar casos novos ao longo do tempo, e aqui houve uma única avaliação [[Harriet Lane, 24ª ed., cap. 30, p. 1051]].\n\nO viés de aferição nasce de erro na medida, como um aparelho descalibrado ou uma pergunta feita de modo diferente aos doentes. O enunciado não fala de medida ruim. Fala de ordem dos fatos, e isso um aparelho perfeito não resolve.",
+   "C": "**incidência | estudo de coorte | confundimento.** Para ser coorte, o grupo seria separado em expostos e não expostos e seguido para ver quem adoece [[Harriet Lane, 24ª ed., cap. 30, p. 1050]]. Nesse caso a incidência entraria bem.\n\nConfundimento é a ação de uma variável ligada tanto à exposição quanto à doença [[cap. 30, p. 1047]]. Ele pode existir em estudos observacionais, inclusive neste. Só não é o nome da falta de sequência temporal, que a coorte justamente ajuda a corrigir.",
+   "D": "**prevalência | estudo de caso controle | viés de seleção.** Acerta a medida e erra o desenho. O caso-controle começa por quem tem e quem não tem a doença, procura a exposição e não permite calcular prevalência [[Harriet Lane, 24ª ed., cap. 30, p. 1050]].\n\nAqui ninguém foi escolhido pelo diagnóstico: a doença só foi conhecida no eletrocardiograma. O viés de seleção é uma preocupação real do desenho transversal, mas a lacuna descreve a dúvida sobre quem veio antes."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1046, 1047, 1050 e 1051 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "2": {
+  "alerta": "Os livros usados definem sensibilidade, especificidade e valores preditivos, mas não têm um trecho que compare testes em paralelo e em série. As três afirmativas foram julgadas aplicando essas definições.",
+  "conceito": "Dois testes valem mais que um, mas o ganho depende da regra usada para somar os resultados. A regra decide se você vai errar deixando doente escapar ou acusando quem está bem.\n\n### Relembrar as quatro medidas\n\n| Medida | Pergunta que responde | Quando está alta |\n|---|---|---|\n| Sensibilidade | Dos doentes, quantos o teste acusa? | Poucos falso-negativos |\n| Especificidade | Dos sadios, quantos o teste libera? | Poucos falso-positivos |\n| Valor preditivo positivo | Se deu positivo, qual a chance de doença? | O positivo merece confiança |\n| Valor preditivo negativo | Se deu negativo, qual a chance de estar bem? | O negativo tranquiliza |\n\nUm teste bem sensível ajuda a ==excluir a doença quando vem negativo==. Um teste bem específico ajuda a ==confirmar quando vem positivo== [[Harriet Lane, 24ª ed., cap. 30, p. 1053]].\n\n### Em paralelo: basta um positivo\n\nOs exames são feitos ao mesmo tempo, e qualquer resultado positivo faz a pessoa ser tratada como suspeita. O doente que escapou do primeiro ainda pode ser pego pelo segundo. A sensibilidade sobe e os falso-negativos caem.\n\nO preço aparece nos sadios. Cada exame a mais é uma nova chance de alarme falso. A especificidade do conjunto diminui.\n\n### Em série: todos precisam dar positivo\n\nO segundo exame só é pedido se o primeiro for positivo, e o rótulo de doente exige os dois. Para um sadio ser acusado, os dois testes teriam de errar. ==A especificidade sobe==, e com ela a confiança no positivo. Em troca, basta um teste falhar para o doente ser liberado.\n\n### Um exemplo com números\n\nSuponha dois testes independentes, cada um com sensibilidade de 80% e especificidade de 90%.\n\n| Regra | Sensibilidade do conjunto | Especificidade do conjunto |\n|---|---|---|\n| Paralelo | 96% | 81% |\n| Série | 64% | 99% |\n\nSão contas de exemplo, feitas só para mostrar o sentido da mudança.\n\n### O peso da população\n\nO valor preditivo positivo cresce quando a doença é mais comum no grupo testado, enquanto sensibilidade e especificidade não dependem da prevalência [[cap. 30, p. 1053]]. No teste em série, o segundo exame é feito em um grupo já filtrado, no qual a doença é mais provável.\n\n> **Na prova:** paralelo é rede larga, para não perder doente. Série é porta estreita, para não acusar sadio.",
+  "correta": "**C: Apenas a afirmativa III está correta.** Em série, só é considerado doente quem dá positivo em todos os testes. Os falso-positivos caem, e a especificidade depende justamente de acertar os sadios [[Harriet Lane, 24ª ed., cap. 30, p. 1053]]. Com menos falso-positivos, o valor preditivo positivo aumenta.\n\nA I e a II trocam o efeito do paralelo. Ele ganha sensibilidade, perde especificidade e deixa escapar menos doentes, não mais.",
+  "incorretas": {
+   "A": "**Apenas a afirmativa I está correta.** A I diz que vários testes em paralelo aumentam a especificidade. Acontece o oposto: se qualquer positivo já conta, cada exame extra soma falso-positivos, e são eles que reduzem a especificidade [[Harriet Lane, 24ª ed., cap. 30, p. 1053]].\n\nO que o paralelo aumenta é a sensibilidade. A frase ficaria certa se trocasse essa palavra ou se falasse de testes em série.",
+   "B": "**Apenas a afirmativa II está correta.** A II atribui ao paralelo mais falso-negativos. Para um doente escapar dessa estratégia, todos os exames precisam falhar juntos, o que é menos provável do que falhar um só.\n\nFalso-negativo a mais é o ponto fraco da série: um único resultado negativo encerra a investigação. Por isso o paralelo é usado quando perder o caso custa caro, e a sensibilidade alta ajuda a excluir [[Harriet Lane, 24ª ed., cap. 30, p. 1053]].",
+   "D": "**Apenas as afirmativas I e II estão corretas.** As duas descrevem o paralelo pelo avesso. Juntas, elas formariam uma estratégia que perde doentes e poupa sadios, e esse é o perfil dos testes em série.\n\nVale testar a lógica com um doente e um sadio imaginários. No paralelo, o doente tem duas chances de ser achado, e o sadio, duas chances de ser acusado por engano. Sensibilidade olha para o primeiro, especificidade para o segundo [[Harriet Lane, 24ª ed., cap. 30, p. 1053]]."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1053 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Antes de julgar um estudo, vale montar a pergunta que ele tentou responder. O PICO faz isso em quatro peças, e a forma como os grupos foram criados revela o desenho.\n\n### As quatro peças\n\nO PICO organiza a pergunta clínica em população, intervenção, comparação e desfecho [[Harriet Lane, 24ª ed., cap. 30, p. 1044]]. No estudo do enunciado:\n\n| Peça | Pergunta que ajuda | No Look AHEAD |\n|---|---|---|\n| P | Quem foi estudado? | Pessoas com excesso de peso e diabetes tipo 2 |\n| I | O que foi oferecido de novo? | Intervenção intensiva no estilo de vida |\n| C | Comparado com o quê? | Educação e apoio para o autocontrole |\n| O | O que se queria mudar? | Morbidade e mortalidade cardiovascular |\n\nO truque é achar primeiro o desfecho. Ele costuma vir depois de \"avaliar se havia diferença em\". ==Desfecho é o que se mede no fim==, e nunca a característica que fez a pessoa entrar no estudo.\n\n### O sorteio define o desenho\n\n\"Alocada ao acaso\" quer dizer que o investigador distribuiu a intervenção por sorteio. Isso é ==ensaio clínico randomizado==. É o melhor desenho para perguntas sobre intervenção, porque o sorteio elimina o confundimento residual [[cap. 30, p. 1045]].\n\nNa coorte ninguém sorteia. O pesquisador observa pessoas que já são expostas ou não expostas e as acompanha para ver quem desenvolve a doença [[cap. 30, p. 1050]]. Os dois desenhos seguem gente por anos. Por isso ==tempo longo de acompanhamento não diferencia== um do outro.\n\n### Como conferir se o ensaio é bom\n\nDepois de reconhecer o desenho, a leitura crítica passa por algumas perguntas [[cap. 30, p. 1045]]:\n\n- Os participantes foram mesmo randomizados?\n- O grupo de comparação era adequado?\n- Houve cegamento quando possível?\n- Cada pessoa foi analisada no grupo em que caiu no sorteio, a chamada intenção de tratar?\n\nEm um programa de atividade física, o participante sabe o que está fazendo. O cegamento dele é difícil, e isso pede atenção ao modo como os desfechos foram avaliados.\n\n### Por que isso importa no consultório\n\nSe o paciente à sua frente difere muito do P, ou se o C era pior que o cuidado usual, o resultado pode não valer para ele. Montar o PICO é o primeiro passo dessa conversa.\n\n> **Na prova:** ache o verbo do pesquisador. Se ele sorteou, é ensaio clínico. Se apenas acompanhou, é coorte.",
+  "correta": "**B: P: Pessoas com excesso de peso e diabetes tipo 2; I: Intervenções intensivas no estilo de vida; C: Educação e apoio para o autocontrole do diabetes; O: Morbidade e mortalidade cardiovascular. Delineamento: Ensaio Clínico Randomizado.** Cada peça está no lugar: quem entrou, o que recebeu, com o que foi comparado e o que se mediu [[Harriet Lane, 24ª ed., cap. 30, p. 1044]].\n\nA alocação ao acaso fecha o desenho. Para avaliar uma intervenção, o ensaio randomizado é a melhor escolha [[cap. 30, p. 1045]].",
+  "incorretas": {
+   "A": "**Desfecho no lugar da população.** O desenho está correto, mas P e O foram trocados. Morbidade e mortalidade cardiovascular não são um grupo de pessoas: são o que se contou ao fim do acompanhamento.\n\nTer diabetes tipo 2 e excesso de peso era condição de entrada, e quem define a entrada é a população do PICO [[Harriet Lane, 24ª ed., cap. 30, p. 1044]]. Uma leitura rápida, que confirma só a palavra \"randomizado\", cai aqui.",
+   "C": "**Peças certas, com o nome de coorte.** O PICO está perfeito, e é isso que torna a opção sedutora. O erro aparece só na última linha.\n\nNa coorte, a exposição já existe ou é escolhida pela própria pessoa, e o pesquisador observa [[Harriet Lane, 24ª ed., cap. 30, p. 1050]]. Aqui a intervenção foi distribuída por sorteio. Os 9,6 anos de seguimento lembram coorte, mas ensaios clínicos também podem ser longos.",
+   "D": "**Intervenção como população e coorte como desenho.** Quase tudo está fora do lugar. O programa intensivo virou população, o desfecho virou intervenção e as pessoas viraram desfecho. Só a comparação ficou correta.\n\nO desenho repete o engano de chamar de coorte um estudo com sorteio. Seria coorte se os autores tivessem apenas acompanhado pessoas que já se exercitavam e pessoas que não se exercitavam [[Harriet Lane, 24ª ed., cap. 30, p. 1050]]."
+  },
+  "referencias": [
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1044, 1045 e 1050 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "4": {
+  "alerta": "Os livros usados descrevem o que está por trás da afirmativa II, ou seja, evitar a persuasão direta, mas não usam o nome \"reflexo de consertar\". O gabarito não muda.",
+  "conceito": "Um conselho certo, dado na hora errada, costuma produzir um \"sim, mas\". A entrevista motivacional nasceu para essa situação: a pessoa sabe o que deveria fazer e ainda está dividida.\n\n### O que ela é\n\nÉ um estilo de aconselhamento acolhedor e com meta definida, usado com quem está ==ambivalente quanto à mudança==. Busca aumentar a motivação que já existe no paciente, em uma relação de parceria [[Nelson, 22ª ed., cap. 18, p. 133]].\n\nO espírito do método tem quatro marcas: colaboração, aceitação, compaixão e evocação. O paciente é tratado como o especialista na própria vida, e o clínico atua como guia [[cap. 18, p. 133]].\n\n### Por que corrigir não funciona\n\nPersuadir de frente tende a gerar resistência. Quando o profissional defende a mudança, sobra ao paciente defender o lado contrário. O método prefere ==acompanhar a resistência em vez de enfrentá-la== e mostrar a distância entre o hábito atual e aquilo que a pessoa valoriza [[cap. 18, p. 133]].\n\nO impulso de consertar logo o problema é conhecido como reflexo de consertar. Ele é bem-intencionado e deve ser contido, porque troca a escuta pela correção.\n\n### Como se conduz\n\n| Etapa | O que acontece | Exemplo de fala |\n|---|---|---|\n| Engajar | Perguntas abertas, afirmações, escuta reflexiva, resumos | \"Como tem sido sua rotina com o cigarro?\" |\n| Focar | Escolher o tema junto e pedir permissão para informar | \"Posso contar o que sabemos sobre isso?\" |\n| Evocar | Fazer surgir os motivos do paciente | \"De 1 a 10, quanto isso é importante para você?\" |\n| Planejar | Definir passos quando há disposição | \"O que caberia na sua semana?\" |\n\nEssas quatro partes estão descritas no Nelson [[cap. 18, p. 134]].\n\n### O momento da pessoa\n\nQuem ainda não pensa em mudar precisa de uma conversa diferente de quem já marcou data. Os estágios vão da pré-contemplação à contemplação, preparação, ação e manutenção [[cap. 18, p. 131]].\n\nO Tratado da SBP usa a mesma lógica no uso de drogas: pesar ==prós e contras com o adolescente== e fortalecer a confiança dele na própria capacidade [[Tratado SBP, 6ª ed., vol. 1, seção 8, cap. 1, p. 659]].\n\n> **Na prova:** frase em que o profissional corrige, alerta ou conserta está fora da entrevista motivacional. Frase em que o paciente encontra os próprios motivos está dentro.",
+  "correta": "**C: Apenas as afirmativas III e IV estão corretas.** A III é a definição do método: trabalhar a ambivalência e fortalecer a motivação do próprio paciente [[Nelson, 22ª ed., cap. 18, p. 133]]. A IV descreve a postura, sem julgamento e com o paciente pensando nas suas saídas.\n\nEvitar conselho direto não significa esconder informação. O profissional pode informar, desde que peça permissão e devolva a palavra ao paciente [[cap. 18, p. 134]].",
+  "incorretas": {
+   "A": "**Apenas as afirmativas I e II.** São as duas falsas. A I propõe corrigir diretamente o comportamento, que é a persuasão que o método evita por provocar resistência [[Nelson, 22ª ed., cap. 18, p. 133]].\n\nA II transforma um tropeço em princípio. O impulso de consertar coloca o profissional no comando e enfraquece a parceria. Assustar com riscos também não resolve, porque muitas vezes o paciente já os conhece.",
+   "B": "**Apenas as afirmativas II e IV.** A IV está certa: sem julgamento, com reflexão do paciente. A II derruba o par, porque o reflexo de consertar é o que se tenta conter.\n\nNo lugar dele entram ==empatia, colaboração e evocação== [[Nelson, 22ª ed., cap. 18, p. 133]]. A pegada da II está no verbo \"favorecendo\", que dá aparência positiva a uma atitude contrária ao método.",
+   "D": "**Apenas as afirmativas I e III.** Elas se contradizem. Se o objetivo é resolver a ambivalência a partir das razões do paciente, como diz a III, não cabe corrigir de forma direta, como diz a I.\n\nO método tem direção, já que há uma meta combinada. Ter meta é diferente de mandar: o clínico guia, e quem formula os motivos é o paciente [[Nelson, 22ª ed., cap. 18, p. 133]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 18 (Strategies for Health Behavior Change)",
+    "pagina": "131, 133 e 134"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 8 (Drogas e violência), cap. 1 (O que o pediatra precisa saber sobre drogas)",
+    "pagina": "659 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "6": {
+  "alerta": "A questão trata de adultos e cita porcentagens de estudos que os livros usados não trazem: os 30% das estatinas e da dieta mediterrânea e os 66%, 60% e 69% do estilo de vida. O gabarito foi mantido, e o comentário ensina a lógica de risco que os livros sustentam.",
+  "conceito": "Duas pessoas tomam o mesmo remédio e ambas reduzem o risco em um terço. Uma ganhou muito, a outra ganhou pouco. A diferença está no risco que cada uma tinha antes.\n\n### Risco global é uma probabilidade com prazo\n\nFalar em risco cardiovascular global é estimar a chance de infarto, acidente vascular cerebral ou morte cardiovascular dentro de um período. O número junta vários fatores na mesma conta.\n\nO Tratado da SBP lista os que pesam desde cedo: história familiar precoce, HDL baixo, obesidade, síndrome metabólica, diabetes, hipertensão e ==tabagismo, inclusive o passivo== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 455]].\n\n### Redução relativa não é benefício absoluto\n\n| Medida | Conta | O que mostra |\n|---|---|---|\n| Redução relativa | 1 menos o risco relativo | A força do efeito |\n| Redução absoluta | Risco sem tratamento menos risco com tratamento | Quanto o risco caiu de fato |\n| NNT | 1 dividido pela redução absoluta | Quantos tratar para evitar um evento |\n\nAs definições são do Harriet Lane [[Harriet Lane, 24ª ed., cap. 30, p. 1052]].\n\nUm exemplo inventado ajuda. Em quem tem risco de 30%, cortar um terço poupa 10 eventos em cada 100 pessoas, com NNT de 10. Em quem tem risco de 3%, o mesmo corte poupa 1 evento em 100, com NNT de 100. ==A redução relativa foi igual, e o benefício não.==\n\n### O que a estatina faz\n\nEla bloqueia a HMG-CoA redutase, e o fígado passa a retirar mais LDL do sangue. A queda descrita do LDL é de 25 a 39% [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 455]]. Esse valor fala do exame de laboratório, e não do número de infartos.\n\n### Estilo de vida é a base para todos\n\nExcesso de produtos industrializados, com sal, açúcar e gorduras saturadas e trans, se associa a ==pior perfil lipídico e maior risco cardiovascular== [[cap. 6, p. 451]]. O Nelson recomenda vida saudável para toda a população, com abordagem individual para quem tem risco alto [[Nelson, 22ª ed., cap. 106, p. 882]].\n\nA dieta mediterrânea reúne azeite, legumes, cereais integrais, frutas e peixe, com pouca carne e poucos processados [[Tratado SBP, 4ª ed., vol. 2, seção 18, cap. 8.4, p. 294]].\n\n> **Na prova:** quando a frase salta de \"mesma redução relativa\" para \"mesmo benefício\", procure o risco de base antes de concordar.",
+  "correta": "**B: Apenas as afirmativas I e III estão corretas.** A I define bem o risco global: probabilidade, evento e prazo. A III soma hábitos saudáveis e aponta menos doença cardiovascular. A direção é coerente com o Tratado, que lista como fatores modificáveis a dieta inadequada, a inatividade física, o tabagismo e o excesso de álcool [[Tratado SBP, 4ª ed., vol. 2, seção 18, cap. 8.1, p. 281]].\n\nAs porcentagens exatas da III não foram encontradas nos livros usados. O gabarito oficial aceita os valores do estudo que a questão resumiu.",
+  "incorretas": {
+   "A": "**Apenas as afirmativas II e III.** A III está certa. A II tropeça na conclusão: uma redução parecida de cerca de 30% não torna o benefício semelhante. Quem já tem cardiopatia isquêmica parte de um risco maior e ganha mais em números absolutos.\n\nO NNT existe para mostrar essa diferença, porque é calculado a partir da redução absoluta [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]. Sem o \"ou seja\", a frase seria bem mais defensável.",
+   "C": "**Apenas as afirmativas I e IV.** A I está correta. A IV limita o benefício da dieta mediterrânea à prevenção primária e o nega a quem já teve evento. Pelo gabarito oficial, essa restrição é o erro.\n\nOs livros usados descrevem o padrão alimentar [[Tratado SBP, 4ª ed., vol. 2, seção 18, cap. 8.4, p. 294]], mas não trazem estudo que separe prevenção primária e secundária. Desconfie do \"mas não\": tirar a orientação alimentar de quem já infartou não combina com o cuidado habitual.",
+   "D": "**Todas as afirmativas.** Para aceitar todas, seria preciso engolir dois excessos: o benefício igual da estatina em riscos diferentes e a dieta que deixa de servir depois do primeiro evento.\n\nAs frases I e III descrevem. A II e a IV descrevem e depois concluem, e o erro mora na conclusão. A força relativa de um tratamento e o ganho absoluto são medidas distintas [[Harriet Lane, 24ª ed., cap. 30, p. 1052]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 6 (Dislipidemia)",
+    "pagina": "451 e 455 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 30 (Biostatistics and Evidence-Based Medicine)",
+    "pagina": "1052 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 106 (Defects in Metabolism of Lipids)",
+    "pagina": "882"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 18 (Nutrologia), cap. 8.1 (A nutrologia na prevenção das doenças do adulto: doença cardiovascular) e cap. 8.4 (diabete melito tipo 2)",
+    "pagina": "281 e 294 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "7": {
+  "alerta": "A pergunta é sobre adultos, e os livros usados são de pediatria. Eles apoiam em parte o gabarito: mandam evitar IECA com BRA no transplantado renal, por acidose e hiperpotassemia, mas não trazem a contraindicação geral no adulto nem comparações de eventos cardiovasculares.",
+  "conceito": "IECA e BRA mexem no mesmo sistema, em pontos diferentes. Usar os dois juntos parece reforço, mas o que se soma com mais certeza é o efeito adverso.\n\n### Dois freios no mesmo eixo\n\nA enzima conversora transforma angiotensina I em angiotensina II. O IECA impede essa produção. O BRA deixa a angiotensina II ser produzida e bloqueia o receptor em que ela age. O resultado é parecido: menos vasoconstrição e menos aldosterona. Com menos aldosterona, o rim retém potássio.\n\nPor isso as reações graves das duas classes se repetem: ==hiperpotassemia e lesão renal aguda== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251, 252]]. Na associação, o Tratado manda evitar o par no transplantado renal, pelo risco de acidose e hiperpotassemia [[cap. 13, p. 248]].\n\n### Com que classe começar\n\nNa criança e no adolescente, quatro grupos servem para iniciar: IECA, BRA, bloqueador de canal de cálcio de longa ação ou tiazídico. Começa-se com ==um só remédio, em dose baixa==. Betabloqueador não é indicado como tratamento inicial [[cap. 13, p. 247]].\n\n| Classe | Situação que favorece | Cuidado principal |\n|---|---|---|\n| IECA ou BRA | Diabetes, proteinúria, doença renal crônica | Gravidez, potássio, função renal |\n| Bloqueador de canal de cálcio | Adolescente que pode engravidar | Edema e rubor |\n| Tiazídico | Opção inicial, sozinho ou em segundo passo | Hipopotassemia |\n| Betabloqueador | Situações específicas | Asma, frequência cardíaca |\n\n### Três cuidados que valem em qualquer idade\n\n- ==IECA e BRA são contraindicados na gravidez==, por dano e morte fetal [[cap. 13, p. 247]].\n- Potássio e creatinina precisam de controle durante o uso, para achar cedo a hiperpotassemia e a piora do rim [[Harriet Lane, 24ª ed., cap. 19, p. 748]].\n- Todo anti-hipertensivo tem dose máxima. \"Qualquer dose\" nunca é boa resposta.\n- Mudança de estilo de vida continua junto com o remédio.\n\n### E a troca de um pelo outro?\n\nA tosse é efeito comum do IECA [[cap. 13, p. 251]]. Quando ela incomoda, o passo lógico é substituir pelo BRA, e não somar os dois.\n\n> **Na prova:** IECA e BRA são opções uma à outra. Juntos, somam potássio alto e risco para o rim.",
+  "correta": "**B: A associação de inibidores da ECA (IECAs) com bloqueadores de receptores da angiotensina (BRAs) é contraindicada, pois não demonstrou benefício e pode ser deletéria.** O mecanismo sustenta o \"deletéria\": as duas classes têm hiperpotassemia e lesão renal aguda entre as reações graves [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251, 252]].\n\nNo transplantado renal, o Tratado orienta evitar o par [[cap. 13, p. 248]]. A proibição para todo adulto é o que o gabarito oficial afirma, e os livros de pediatria usados não a discutem.",
+  "incorretas": {
+   "A": "**Betabloqueador como primeira escolha para todos.** \"Todos\" e \"independentemente de comorbidades\" já denunciam a frase. Na pediatria, a classe não é recomendada como tratamento inicial [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 247]].\n\nAsma é um bom exemplo de comorbidade que muda a escolha. O atenolol pede cautela em quem tem asma ou diabetes [[Harriet Lane, 24ª ed., cap. 31, p. 1120]]. Betabloqueador ganha lugar quando há um motivo próprio para usá-lo.",
+   "C": "**BRA superior ao tiazídico.** As duas classes estão na mesma lista de opções para iniciar o tratamento [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 247]]. Os poucos estudos pediátricos que compararam anti-hipertensivos não mostraram diferença relevante na queda da pressão.\n\nFaltam também ensaios pediátricos com eventos cardiovasculares como desfecho. Portanto, \"evidência robusta de superioridade\" não encontra apoio aqui. O BRA é preferido por motivo clínico, como proteinúria ou diabetes.",
+   "D": "**Clortalidona preterida por hidroclorotiazida em qualquer dose.** Hipopotassemia é efeito dos tiazídicos em geral, e não um defeito só da clortalidona [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 252]]. Trocar uma pela outra não elimina o problema.\n\nO trecho \"em qualquer dose\" encerra a dúvida. As duas têm dose máxima definida na tabela do Tratado, e aumentar sem limite traz mais distúrbio de eletrólitos. O cuidado certo é dosar o potássio durante o uso."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13 (Atualização no diagnóstico e tratamento da hipertensão arterial)",
+    "pagina": "247, 248, 251 e 252 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 19 (Nephrology) e cap. 31 (Drug Dosages)",
+    "pagina": "748 e 1120 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "O canal arterial se fecha em quase todo recém-nascido sem que ninguém perceba. Em alguns, ele era a única ponte que mantinha o sangue circulando. O sinal que aparece no fechamento depende do lado que ficou sem ponte.\n\n### O relógio do canal\n\nDepois do nascimento, o oxigênio sobe e as prostaglandinas caem. O canal se contrai e o fechamento funcional ocorre nos primeiros 3 a 4 dias. O anatômico se completa entre a segunda e a terceira semanas [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1237]].\n\n### Para que o canal servia\n\n| Situação | Papel do canal | Quando ele fecha |\n|---|---|---|\n| Atresia pulmonar, estenose pulmonar crítica | Única fonte de sangue para o pulmão | Cianose |\n| Transposição das grandes artérias | Mistura entre duas circulações paralelas | Cianose |\n| Atresia aórtica, estenose aórtica crítica | Maior parte do fluxo para o corpo | Baixo débito, com cianose |\n| Coarctação crítica | Fluxo para a parte inferior do corpo | Insuficiência cardíaca e choque |\n\nAs três primeiras linhas seguem o texto do Tratado, que cita ==cianose no fechamento do canal== nesses três grupos [[cap. 3, p. 1238]].\n\n### Coarctação fala por pulso e perfusão\n\nO estreitamento fica na aorta, em geral perto do canal. O pulmão continua recebendo e oxigenando sangue. Quando o canal se fecha, o ventrículo esquerdo precisa vencer o obstáculo de repente. Surgem ==falência cardíaca, choque e congestão pulmonar== [[cap. 3, p. 1253]].\n\nA pista está nos membros: pulsos cheios nos braços e fracos ou ausentes nas pernas [[cap. 1, p. 1209]].\n\n### Um detalhe que confunde\n\nNa coarctação grave pode haver cianose, mas ela aparece com o canal aberto. O sangue pobre em oxigênio passa da artéria pulmonar para a aorta descendente e deixa as pernas mais escuras que os braços [[Nelson, 22ª ed., cap. 476, p. 2793]]. Fechado o canal, essa passagem acaba.\n\n### O que fazer\n\nRecém-nascido que piora na primeira semana, com cianose ou choque, deve levantar a suspeita de cardiopatia dependente do canal. A ==prostaglandina E1 é iniciada de imediato==, sem esperar o diagnóstico completo [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]].\n\n> **Na prova:** se o canal levava sangue ao pulmão ou misturava circulações, o fechamento deixa a criança azul. Se sustentava só a aorta descendente, deixa em choque.",
+  "correta": "**D: Coarctação da aorta.** A pergunta pede a exceção, e é ela. O fechamento do canal na coarctação crítica traz insuficiência cardíaca, choque e congestão pulmonar [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1253]].\n\nO sangue continua passando pelo pulmão, então a cianose não é o achado que marca esse momento. O que muda é a perfusão, com pulsos fracos nas pernas. As outras três estão na lista de cardiopatias em que o fechamento provoca cianose [[cap. 3, p. 1238]].",
+  "incorretas": {
+   "A": "**Atresia pulmonar.** Aqui a frase do enunciado é verdadeira, por isso ela não é a exceção. A via do ventrículo direito para o pulmão não existe, e o canal é a única fonte de sangue pulmonar [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]].\n\nQuando ele se contrai, pouco sangue chega aos alvéolos e a saturação despenca. É o exemplo mais direto de cianose pelo fechamento.",
+   "B": "**Transposição das grandes artérias.** A cianose do enunciado acontece nela, então não serve como exceção. As duas circulações correm em paralelo: o sangue oxigenado volta ao pulmão, e o não oxigenado volta ao corpo.\n\nO canal é um dos pontos em que elas se misturam [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]]. Sem ele, e com pouca passagem entre os átrios, a mistura fica insuficiente e o recém-nascido escurece.",
+   "C": "**Atresia aórtica.** É a opção que mais engana, porque a lesão está do lado esquerdo, como a coarctação. Mas não há saída pela valva aórtica, e o canal fornece a maior parte do fluxo do corpo inteiro.\n\nO Tratado descreve queda da perfusão ==e também cianose== quando ele se fecha [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]]. Portanto, a frase do enunciado vale para ela, e a exceção continua sendo a coarctação."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 1 (Avaliação clínica do sistema cardiovascular na criança) e cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1209, 1237, 1238 e 1253 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 476 (Acyanotic Congenital Heart Disease: Obstructive Lesions)",
+    "pagina": "2793"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "9": {
+  "alerta": "Os livros usados são de pediatria. Eles confirmam isquemia sem placa aterosclerótica, mas não descrevem a angina microvascular nem a angina de Prinzmetal pelo nome. Nesses dois pontos o comentário usa a definição dos termos e o que os livros dizem sobre vasoespasmo.",
+  "conceito": "O músculo cardíaco vive de uma conta simples: o oxigênio que chega precisa cobrir o que ele gasta. Quando a conta não fecha, há isquemia, e a placa na coronária é só um dos motivos.\n\n### Os dois lados da conta\n\n| Lado | O que piora | Exemplo |\n|---|---|---|\n| Oferta cai | Coronária estreita, em espasmo ou com origem errada | Sequela de KAWASAKI, cocaína |\n| Oferta cai | Frequência alta, que encurta a diástole | Taquicardia prolongada |\n| Consumo sobe | Músculo espesso, esforço, pressão alta | Miocardiopatia hipertrófica |\n| Os dois | Obstrução na saída do ventrículo | Estenose aórtica |\n\nA coronária esquerda se enche principalmente na diástole. Com o coração acelerado, ==sobra menos tempo para a coronária encher== [[Urgências e emergências pediátricas 2023 Soperj, cap. 11, p. 115]].\n\n### A pediatria mostra a regra com clareza\n\nCrianças quase nunca têm aterosclerose e, mesmo assim, podem ter isquemia. O livro da Soperj reúne bons exemplos [[cap. 11, p. 115]]:\n\n- Estenose aórtica: cai o fluxo coronário.\n- Miocardiopatia hipertrófica: mais massa gasta mais oxigênio, e no esforço o fluxo ainda diminui.\n- Origem anômala de coronária e sequela de KAWASAKI: o defeito está no próprio vaso.\n- Cocaína e anfetamina: ==vasoespasmo em coronária sem placa==.\n\nNa origem anômala da coronária esquerda a partir da artéria pulmonar, a isquemia nasce de uma coronária mal perfundida, sem ateroma algum [[Nelson, 22ª ed., cap. 481, p. 2828]].\n\n### Os nomes que confundem\n\n- Angina estável: dor que o esforço provoca e o repouso alivia.\n- Angina microvascular: o defeito está nos vasos pequenos, que a angiografia não mostra. Por definição, ==não há obstrução proximal que explique a dor==.\n- Angina variante, ou de PRINZMETAL: espasmo de coronária, em geral em repouso.\n\n### Quando suspeitar no pronto-socorro\n\nA maioria das dores torácicas em crianças não vem do coração. Dor que se irradia para pescoço, queixo ou braços faz pensar em isquemia [[Urgências e emergências pediátricas 2023 Soperj, cap. 11, p. 116]]. Dor no esforço merece o mesmo respeito.\n\n> **Na prova:** desconfie de \"sempre\" e \"único mecanismo\". Isquemia é desequilíbrio, e a placa é apenas uma das causas.",
+  "correta": "**C: O desequilíbrio entre oferta e demanda de oxigênio no miocárdio é o principal fator fisiopatológico da isquemia, podendo ocorrer mesmo na ausência de estenoses coronarianas significativas.** A frase dá o mecanismo e deixa espaço para várias causas.\n\nA miocardiopatia hipertrófica mostra os dois lados: consumo maior e fluxo menor durante o esforço. A cocaína leva a espasmo e isquemia sem placa [[Urgências e emergências pediátricas 2023 Soperj, cap. 11, p. 115]].",
+  "incorretas": {
+   "A": "**Placa acima de 90% como único mecanismo.** A opção soma três exageros: \"sempre\", um corte rígido e \"único\". A placa obstrutiva é uma causa muito importante no adulto, e o erro está em excluir todas as outras.\n\nEstenose aórtica, músculo espesso e vasoespasmo provocam isquemia por caminhos próprios [[Urgências e emergências pediátricas 2023 Soperj, cap. 11, p. 115]]. Bastaria um desses exemplos para derrubar a frase.",
+   "B": "**Angina microvascular com obstrução proximal visível.** Dor e alteração no eletrocardiograma cabem no quadro. A contradição está no fim: se há obstrução proximal que a angiografia mostra, a causa está em vaso grande.\n\n\"Microvascular\" aponta para vasos pequenos demais para aparecer nesse exame. Os livros usados não detalham essa forma. Eles sustentam o princípio de que há isquemia sem doença obstrutiva de coronária, como no vasoespasmo por droga [[Urgências e emergências pediátricas 2023 Soperj, cap. 11, p. 117]].",
+   "D": "**Prinzmetal por esforço prolongado, sempre com aterosclerose.** A dor noturna é a parte que combina com a angina variante. O restante descreve outra doença, porque ela nasce de espasmo da coronária, em geral em repouso.\n\nO vaso pode ter pouca ou nenhuma placa. O espasmo por cocaína é um modelo parecido: estreita a artéria de repente e pode responder a nitrato [[Tratado SBP, 4ª ed., vol. 1, seção 3, cap. 8, p. 114]]. Dor de esforço com placa fixa é angina estável."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 11 (Dor torácica)",
+    "pagina": "115 a 117"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 481 (Other Congenital Heart and Vascular Malformations)",
+    "pagina": "2828"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 3 (Segurança da criança e do adolescente), cap. 8 (Abuso de substâncias)",
+    "pagina": "114"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Ninguém precisa decorar cinco listas de efeitos. Cada remédio desta questão tem um ou dois sinais que o entregam, e todos nascem do lugar em que ele age.\n\n### Um retrato de cada classe\n\n| Remédio | Onde age | O que denuncia |\n|---|---|---|\n| Enalapril | Bloqueia a produção de angiotensina II | Tosse, potássio alto, piora renal na estenose bilateral |\n| Hidroclorotiazida | Perda de sódio no túbulo distal | Potássio baixo, ácido úrico alto, glicemia alta |\n| Espironolactona | Bloqueia a aldosterona | Potássio alto e ginecomastia |\n| Anlodipino | Relaxa a parede da arteríola | Edema, rubor, palpitação, cefaleia |\n| Atenolol | Bloqueia receptores beta | Bradicardia, sibilância, hipoglicemia |\n\n### Enalapril: tosse e rim\n\nA tosse é o efeito comum que mais identifica o IECA. Entre os graves estão ==hiperpotassemia, lesão renal aguda e angioedema== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251]]. Na estenose bilateral da artéria renal, o rim depende da angiotensina II para manter a filtração. Tirá-la derruba a função. Por isso o captopril, da mesma classe, é contraindicado nessa situação [[cap. 13, p. 253]].\n\n### Dois diuréticos, potássio em sentidos opostos\n\nA hidroclorotiazida ==faz perder potássio==. Também aumenta o ácido úrico, o cálcio e os lipídios [[Harriet Lane, 24ª ed., cap. 19, p. 748]]. Entre os efeitos graves dos tiazídicos está o surgimento de diabetes [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 252]].\n\nA espironolactona ==retém potássio== e, por agir em receptores hormonais, pode causar ginecomastia [[Harriet Lane, 24ª ed., cap. 31, p. 1472]].\n\n### Vasodilatar tem seu preço\n\nO anlodipino abre as arteríolas. O líquido se acumula nos tornozelos e o coração acelera em resposta. Edema, tontura, rubor, fadiga e palpitação dependem da dose, e a cefaleia pode ocorrer [[cap. 31, p. 1106]].\n\n### Atenolol: três alvos\n\nÉ seletivo para o receptor beta 1, mas a seletividade tem limite. Foram descritas sibilância com doses diárias acima de 100 mg, bradicardia e hipoglicemia. Pede ==cautela em asma e diabetes== [[cap. 31, p. 1120]]. O bloqueio também apaga a taquicardia que avisa o diabético de que a glicose caiu.\n\n> **Na prova:** tosse é IECA, ginecomastia é espironolactona, tornozelo inchado é anlodipino. Com esses três no lugar, a sequência se resolve.",
+  "correta": "**C: 5 - 1 - 2 - 4 - 3.** A primeira linha junta tosse, potássio alto e estenose bilateral, o trio do enalapril. A segunda, com potássio baixo e ácido úrico alto, é da hidroclorotiazida [[Harriet Lane, 24ª ed., cap. 19, p. 748]]. Ginecomastia leva à espironolactona [[cap. 31, p. 1472]].\n\nEdema e palpitação ficam com o anlodipino [[cap. 31, p. 1106]]. Broncoespasmo e bradiarritmia fecham com o atenolol [[cap. 31, p. 1120]].",
+  "incorretas": {
+   "A": "**2 - 3 - 1 - 4 - 5.** Só o anlodipino ficou no lugar. Começar pela espironolactona é compreensível, porque ela sobe o potássio. O que falta nela é a tosse, marca do IECA [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 13, p. 251]].\n\nA sequência ainda entrega hipopotassemia ao atenolol e ginecomastia à hidroclorotiazida. E termina dando broncoespasmo ao enalapril. Tosse seca de IECA não é broncoespasmo: na ausculta não há sibilos.",
+   "B": "**5 - 2 - 3 - 1 - 4.** Acerta o enalapril e erra a partir da segunda linha. A espironolactona poupa potássio, então não pode ser a causa da hipopotassemia. É a troca clássica entre os dois diuréticos da lista [[Harriet Lane, 24ª ed., cap. 31, p. 1472]].\n\nDepois, o anlodipino recebe broncoespasmo e bradiarritmia. Ele relaxa músculo liso de vaso e provoca palpitação, não bradicardia com sibilos.",
+   "D": "**3 - 5 - 4 - 2 - 1.** Nenhuma linha está certa. O atenolol recebe a tosse, talvez pela ideia de \"efeito no pulmão\". O que ele pode provocar é sibilância, sobretudo em quem tem asma [[Harriet Lane, 24ª ed., cap. 31, p. 1120]].\n\nO enalapril aparece com hipopotassemia, o contrário do esperado para um IECA. O anlodipino leva a ginecomastia, que é da espironolactona. Um único erro de potássio já bastaria para eliminar a sequência."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 13 (Atualização no diagnóstico e tratamento da hipertensão arterial)",
+    "pagina": "251 a 253 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 19 (Nephrology) e cap. 31 (Drug Dosages)",
+    "pagina": "748, 1106, 1120 e 1472 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "11": {
+  "alerta": "O caso é de um adulto, e os livros usados são de pediatria. Eles apoiam a estatina quando o LDL é de 190 mg/dL ou mais, mas em crianças pedem antes meses de mudança de estilo de vida. O início imediato e a \"alta intensidade\" são recomendação de adulto que esses livros não confirmam.",
+  "conceito": "Um LDL de 210 mg/dL em alguém magro de fatores de risco não é \"culpa do churrasco\" até prova em contrário. Com pai infartado aos 49 anos, a pergunta passa a ser se existe doença genética na família.\n\n### Pensar em hipercolesterolemia familiar\n\nA forma heterozigota atinge cerca de ==1 em cada 250 pessoas== e segue herança dominante. Metade dos parentes de primeiro grau pode ter o problema. No homem, os sintomas coronários aparecem em média entre 45 e 48 anos [[Nelson, 22ª ed., cap. 106, p. 876]].\n\nSem tratamento, o risco de aterosclerose precoce pode ser até 100 vezes maior do que em quem não tem a doença [[Tratado SBP, 4ª ed., vol. 2, seção 18, cap. 8.1, p. 279]].\n\n### Três informações do caso que pesam\n\n| Dado | Por que importa |\n|---|---|\n| LDL de 210 mg/dL | Passa do corte de 190 mg/dL, em que a estatina entra mesmo sem outro fator |\n| Pai com infarto aos 49 anos | História precoce em homem, antes dos 55 anos |\n| Pressão e glicemia normais | Não anulam o risco dado pelo LDL |\n\nO corte de 190 mg/dL e o de 55 anos estão no Harriet Lane [[Harriet Lane, 24ª ed., cap. 7, p. 258, 262]].\n\n### Adulto e criança seguem tempos diferentes\n\nNa criança, o caminho começa por ==3 a 6 meses de dieta e atividade física== e nova dosagem. Se o LDL continua em 190 mg/dL ou mais, inicia-se a estatina [[cap. 7, p. 262]]. O Nelson também descreve seis meses de estilo de vida como primeira etapa pediátrica [[Nelson, 22ª ed., cap. 106, p. 882]].\n\nPara o homem de 52 anos, a banca seguiu a conduta de adulto: com LDL tão alto, há décadas de exposição acumulada, e a estatina começa junto com a dieta.\n\n### Junto com a receita\n\n- Procurar causas secundárias: hipotireoidismo, diabetes, síndrome nefrótica, doença hepática e remédios [[Harriet Lane, 24ª ed., cap. 7, p. 261]].\n- Dosar enzimas hepáticas e creatinoquinase, porque a estatina pode ==agredir fígado e músculo== [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 455]].\n- Avaliar os filhos e os irmãos.\n\n> **Na prova:** LDL de 190 mg/dL ou mais em adulto já justifica estatina. Não espere calculadora de risco nem teste de esforço.",
+  "correta": "**D: Iniciar estatina de alta intensidade imediatamente.** O LDL de 210 mg/dL e o infarto precoce do pai apontam para risco alto por si sós. A estatina é a primeira opção de remédio na hipercolesterolemia familiar [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 455]].\n\nDieta e atividade física entram no mesmo dia. O gabarito oficial aplica a recomendação para adultos. Em uma criança com o mesmo LDL, os livros usados fariam antes a etapa de estilo de vida [[Harriet Lane, 24ª ed., cap. 7, p. 262]].",
+  "incorretas": {
+   "A": "**Dieta e novo exame em 3 meses.** É a melhor opção errada, porque descreve o que se faz na infância: de 3 a 6 meses de mudança de hábitos antes do remédio [[Harriet Lane, 24ª ed., cap. 7, p. 262]].\n\nAqui o paciente tem 52 anos, LDL muito alto e pai com infarto precoce. Reduzir gordura saturada ajuda, mas dificilmente corrige sozinho um valor desses. Adiar o remédio, segundo o gabarito, é o erro.",
+   "B": "**Teste ergométrico antes de tratar.** O homem não tem sintomas. O exame procura isquemia ao esforço e não muda a indicação, que já está dada pelo LDL.\n\nUm teste normal ainda poderia passar falsa segurança, pois placa que não obstrui não altera o esforço. A estratificação útil aqui é feita com a história familiar e com os demais fatores, como pressão, diabetes e tabagismo [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 455]].",
+   "C": "**Lipoproteína(a) como único passo inicial.** O exame tem lugar. O Harriet Lane sugere considerá-lo na hipercolesterolemia familiar ou quando um dos pais tem valor elevado [[Harriet Lane, 24ª ed., cap. 7, p. 261]].\n\nO problema está em \"único passo\". A lipoproteína(a) refina o risco, mas nenhum resultado dela tornaria aceitável deixar um LDL de 210 mg/dL sem tratamento. Ela pode ser colhida em paralelo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 6 (Dislipidemia)",
+    "pagina": "455 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 7 (Cardiology)",
+    "pagina": "258, 261 e 262 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 106 (Defects in Metabolism of Lipids)",
+    "pagina": "876 e 882"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 18 (Nutrologia), cap. 8.1 (A nutrologia na prevenção das doenças do adulto: doença cardiovascular)",
+    "pagina": "279 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Pressão de 140 por 40. Antes de ouvir o sopro, esse número já conta a história: o sangue sai com força e some da aorta depressa demais.\n\n### Por que o pulso fica amplo\n\nNa insuficiência aórtica, a valva não fecha direito. Na diástole, parte do sangue volta da aorta para o ventrículo esquerdo. A pressão diastólica cai. O ventrículo recebe volume a mais, dilata e ejeta mais sangue na batida seguinte, o que sustenta a sistólica.\n\nO resultado é ==pulso amplo em todas as extremidades==, achado também do canal arterial pérvio [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1209]]. Neste paciente a diferença entre as pressões é de 100 mmHg.\n\n### O sopro da valva que vaza\n\nO sopro da regurgitação aórtica ==começa junto com a segunda bulha e vai diminuindo==. É de alta frequência e se ouve melhor na borda esternal esquerda média [[cap. 1, p. 1208]]. Sentar, inclinar para a frente e expirar aproxima a raiz da aorta da parede do tórax e ajuda a escutar.\n\n### Comparar pelo pulso e pelo sopro\n\n| Lesão | Sopro | Pulso |\n|---|---|---|\n| Insuficiência aórtica | Diastólico em decrescendo | Amplo |\n| Estenose aórtica grave | Sistólico de ejeção | Fraco |\n| Insuficiência mitral | Holossistólico no ápice, para a axila | Sem amplitude aumentada típica |\n| Canal arterial pérvio | Contínuo | Amplo |\n\nA tabela junta dados do Tratado da SBP [[cap. 1, p. 1208, 1209]] e do Nelson [[Nelson, 22ª ed., cap. 229, p. 1713]].\n\n### Crônica ou aguda?\n\nO ventrículo dilatado com fração de ejeção preservada fala de ==adaptação ao longo do tempo==. Na forma aguda, o ventrículo não teve tempo de crescer, e a congestão se instala de repente.\n\nDispneia e ortopneia mostram que a compensação está acabando. Mesmo com fração de ejeção normal, o sintoma já marca doença grave.\n\n### E a causa?\n\nEm jovens, vale procurar valva bicúspide, doença da raiz da aorta e febre reumática. A cardite reumática pode lesar a valva aórtica, em geral junto com a mitral, e deixa o mesmo sopro diastólico na borda esternal esquerda [[cap. 229, p. 1713]].\n\n> **Na prova:** pressão de pulso muito larga com sopro diastólico em decrescendo é insuficiência aórtica. Com pulso fino e sopro sistólico, vire para estenose.",
+  "correta": "**B: Insuficiência aórtica crônica grave.** Tudo aponta para a mesma valva: pressão de 140x40mmHg, pulso visível nas carótidas e sopro diastólico em decrescendo. O refluxo em toda a diástole, no ecocardiograma, confirma a lesão e a gravidade.\n\nO sopro que nasce com a segunda bulha é descrito pelo Tratado na regurgitação aórtica [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1208]]. A dilatação do ventrículo esquerdo com ejeção preservada indica um processo crônico.",
+  "incorretas": {
+   "A": "**Estenose aórtica severa com baixo débito.** O exame seria quase o oposto. A valva estreita dificulta a saída, o sopro é sistólico de ejeção e os pulsos ficam fracos nos casos graves [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1209]].\n\nA pressão de pulso tende a ser estreita, longe dos 100 mmHg deste paciente. Também não combinam com ela o sopro diastólico nem o refluxo importante no ecocardiograma.",
+   "C": "**Insuficiência mitral por febre reumática.** A mitral é a valva mais lembrada na febre reumática, e a idade do paciente torna a hipótese tentadora. O sopro dela, porém, é holossistólico, no ápice, com irradiação para a axila [[Nelson, 22ª ed., cap. 229, p. 1713]].\n\nAqui o sopro é diastólico e aórtico. Se houver origem reumática, a valva atingida que explica o quadro é a aórtica. E faltam no caso dados de surto anterior.",
+   "D": "**Dissecção de aorta com tamponamento.** A dissecção costuma se anunciar com dor súbita e rasgante, que pode ir para as costas. Ela pode causar insuficiência aórtica aguda e tamponamento [[Nelson, 22ª ed., cap. 743, p. 4365]].\n\nEste homem piora há três semanas e não relata dor. No tamponamento, os pulsos ficam fracos [[cap. 471, p. 2738]], e o ecocardiograma mostraria derrame. O pulso dele é amplo, e o exame descreve apenas refluxo e ventrículo dilatado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 1 (Avaliação clínica do sistema cardiovascular na criança)",
+    "pagina": "1208 e 1209 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 229 (Group A Streptococcus), cap. 471 (History and Physical Examination in Cardiac Evaluation) e cap. 743 (Marfan Syndrome)",
+    "pagina": "1713, 2738 e 4365"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "13": {
+  "alerta": "O enunciado troca \"pelo menos 5 dias\" por \"superior a 5 dias\" e diz que os achados são obrigatórios. Pelos livros, bastam 5 dias de febre com 4 dos 5 critérios. O aneurisma surge da segunda para a terceira semana, então pode começar ainda no fim da fase aguda. O gabarito se apoia no momento típico de cada achado.",
+  "conceito": "A doença de KAWASAKI tem um calendário. A febre e as mucosas abrem o quadro. As plaquetas e os aneurismas costumam chegar quando a família já acha que passou.\n\n### As três fases\n\n| Fase | Quando | O que marca |\n|---|---|---|\n| Aguda | Primeira e segunda semanas | Febre, conjuntivite, lábios, extremidades, exantema, linfonodo |\n| Subaguda | Cerca de 3 semanas seguintes | Descamação, plaquetas altas, ==aneurismas de coronária== |\n| Convalescença | Até normalizar o VHS | Melhora clínica, controle dos exames |\n\nA divisão está no Nelson, que coloca na fase subaguda o aparecimento dos aneurismas e o maior risco de morte súbita [[Nelson, 22ª ed., cap. 208, p. 1543]].\n\n### Os critérios da fase aguda\n\nO diagnóstico clássico pede febre por pelo menos 5 dias e ==quatro de cinco achados== [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1321]]:\n\n- Conjuntivite bilateral, sem pus.\n- Lábios vermelhos e rachados, língua em framboesa, orofaringe vermelha sem exsudato.\n- Palmas e plantas vermelhas, com edema de mãos e pés.\n- Exantema polimorfo.\n- Linfonodo cervical maior que 1,5 cm, em geral de um lado só.\n\nO linfonodo é o menos frequente: aparece em 50 a 60% dos casos [[cap. 70, p. 1322]].\n\n### O laboratório muda de cara\n\nVHS e PCR estão sempre elevados, e há leucocitose com neutrófilos. As plaquetas ficam ==normais ou até baixas na primeira semana== e sobem a partir do sétimo ao décimo dia [[cap. 70, p. 1323]].\n\nPor isso, plaqueta normal no quinto dia de febre não afasta a doença. Quem espera o número subir perde tempo de tratar.\n\n### Por que correr\n\nSem tratamento, cerca de 20% das crianças têm aneurisma. Com gamaglobulina até o décimo dia, a taxa cai para 4% [[cap. 70, p. 1319]]. O Nelson situa o aparecimento dos aneurismas entre a segunda e a terceira semanas, quase sempre sem sintoma, com achado só no ecocardiograma [[Nelson, 22ª ed., cap. 208, p. 1543]].\n\n### O que faz desconfiar de outra doença\n\nConjuntivite com pus, faringite com exsudato, úlceras na boca, linfonodos aumentados por todo o corpo, baço grande e lesões com bolhas ou petéquias não combinam com KAWASAKI [[cap. 208, p. 1543]].\n\n> **Na prova:** olho, boca, mão, pele e linfonodo são da fase aguda. Plaqueta alta, dedo descamando e aneurisma são da fase seguinte.",
+  "correta": "**B: Alterações coronarianas (ectasias ou aneurismas) e trombocitose.** É a exceção pedida. O Nelson descreve a trombocitose e o surgimento dos aneurismas na fase subaguda [[Nelson, 22ª ed., cap. 208, p. 1543]].\n\nNa primeira semana, as plaquetas estão normais ou baixas [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1323]]. Além disso, a maioria dos pacientes não terá lesão de coronária, principalmente se for tratada a tempo. Ela é a complicação temida, e não um achado obrigatório.",
+  "incorretas": {
+   "A": "**Alterações de cavidade oral.** Pertencem à fase aguda, e a descrição da frase está correta. A boca fica vermelha, com lábios rachados e língua em framboesa, alteração de orofaringe presente em 80 a 90% das crianças [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1322]].\n\nO detalhe \"sem aftas, úlceras ou exsudato\" também ajuda. Quando há exsudato na amígdala ou úlceras, o raciocínio vai para faringite estreptocócica ou outras viroses.",
+   "C": "**Alterações nas extremidades.** São da fase aguda, com vermelhidão de palmas e plantas e edema no dorso de mãos e pés em cerca de 80% dos casos [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1322]].\n\nO engano possível é com a descamação ao redor das unhas, que surge depois, na fase subaguda. A frase não fala dela. Fala do edema e da hiperemia, que vêm cedo e às vezes fazem a criança recusar o apoio.",
+   "D": "**Hiperemia conjuntival bilateral não purulenta.** É um dos critérios clássicos e aparece em 80 a 90% dos pacientes durante a febre [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1322]].\n\nOs dois adjetivos importam. Olho vermelho de um lado só ou com secreção purulenta sugere outra causa. Como o achado acompanha a fase aguda, a frase do enunciado é verdadeira para ele e não serve como exceção."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 70 (Doença de Kawasaki)",
+    "pagina": "1319 e 1321 a 1323"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 208 (Kawasaki Disease)",
+    "pagina": "1543"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Colesterol alto na infância não dói e não aparece no exame físico. Se o pediatra só dosar em quem tem pai infartado, vai perder parte das crianças com doença genética. Daí a ideia de testar todas em uma idade certa.\n\n### A idade escolhida\n\nA triagem universal é feita ==entre 9 e 11 anos== e repetida entre 17 e 21 anos [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 450]]. As janelas têm explicação: na puberdade, o colesterol total e o LDL caem de 10 a 20%. Um exame feito nessa fase pode parecer normal em quem tem a doença [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 5, p. 1470]].\n\n### O que fazer em cada faixa\n\n| Idade | Conduta |\n|---|---|\n| Até 2 anos | Não há triagem universal |\n| 2 a 8 anos | Perfil lipídico só com risco cardiovascular |\n| 9 a 11 anos | ==Todas as crianças== |\n| 12 a 16 anos | Perfil lipídico só com risco cardiovascular |\n| 17 a 21 anos | Todos, de novo |\n\nA tabela é a do Tratado da SBP [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 450]].\n\n### Qual exame pedir\n\nO primeiro passo é o ==colesterol não HDL, sem jejum==. Ele é o colesterol total menos o HDL e reúne as frações que formam placa. Se vier em 145 mg/dL ou mais, pede-se o perfil completo, com 8 a 12 horas de jejum [[cap. 6, p. 450]].\n\nUm exame alterado não fecha diagnóstico. O Harriet Lane usa a média de dois perfis em jejum, colhidos com pelo menos 2 semanas e no máximo 3 meses de intervalo [[Harriet Lane, 24ª ed., cap. 7, p. 261]].\n\n### Quem não espera os 9 anos\n\nA partir dos 2 anos, a dosagem é dirigida para quem tem risco [[cap. 7, p. 258]]:\n\n- Pai, mãe, avós, tios ou irmãos com infarto, angina ou acidente vascular cerebral antes dos 55 anos no homem ou dos 65 na mulher.\n- Pai ou mãe com colesterol total de 240 mg/dL ou mais.\n- Criança com diabetes, hipertensão ou índice de massa corporal no percentil 95 ou acima.\n- Doença que aumenta o risco, como doença renal crônica, transplante cardíaco e aneurisma por KAWASAKI [[cap. 7, p. 261]].\n\nNesses grupos o resultado alterado também leva a procurar hipotireoidismo, síndrome nefrótica e uso de remédios que mexem nos lipídios [[cap. 7, p. 261]].\n\n> **Na prova:** \"universal\" pede 9 a 11 anos, antes da puberdade. Se a questão trouxer fator de risco, a conta começa aos 2 anos.",
+  "correta": "**C: Entre 9-11 anos.** É a primeira janela em que todas as crianças são testadas, com ou sem história familiar [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 450]]. O Harriet Lane traz a mesma faixa e completa com 17 a 21 anos [[Harriet Lane, 24ª ed., cap. 7, p. 258]].\n\nA idade fica logo antes da puberdade, quando os valores ainda não caíram. O teste inicial é simples: colesterol não HDL, sem jejum.",
+  "incorretas": {
+   "A": "**Entre 3-5 anos.** Nessa faixa a dosagem existe, mas é seletiva. O Tratado pede perfil lipídico dos 2 aos 8 anos apenas quando há condição de risco cardiovascular [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 450]].\n\nUma criança de 4 anos com pai infartado aos 40, por exemplo, deve ser testada já. Isso se chama triagem por risco. O enunciado pergunta pela que vale para todas.",
+   "B": "**Entre 6-8 anos.** Ainda está dentro do período de 2 a 8 anos, em que só se investiga quem tem risco [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 6, p. 450]]. Fica perto da idade certa, e por isso confunde.\n\nObesidade, diabetes, hipertensão ou história familiar precoce justificam o exame aos 7 anos. Sem nada disso, a criança espera a triagem universal, que começa aos 9.",
+   "D": "**Entre 12-15 anos.** É o período em que a puberdade abaixa o colesterol total e o LDL em 10 a 20% [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 5, p. 1470]]. Testar todos aqui aumentaria os resultados falsamente tranquilizadores.\n\nDos 12 aos 16 anos, o perfil volta a ser pedido só para quem tem risco. A triagem de todos reaparece aos 17 anos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 6 (Dislipidemia)",
+    "pagina": "450 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 5 (Dislipidemias primárias)",
+    "pagina": "1470 da edição digital"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 7 (Cardiology)",
+    "pagina": "258 e 261 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "Durante anos, uma menina de 12 anos muito emagrecida e com pavor de engordar podia ficar sem o diagnóstico de anorexia porque ainda não tinha menstruado. A mudança do DSM-5 corrigiu isso.\n\n### Os três critérios que ficaram\n\nO diagnóstico de anorexia nervosa reúne três pontos [[Tratado SBP, 6ª ed., vol. 1, seção 11, cap. 7, p. 1066]]:\n\n| Critério | Em palavras simples |\n|---|---|\n| Restrição de energia com peso muito baixo | Come menos do que precisa e pesa menos que o esperado |\n| Medo intenso de engordar, ou atitude que impede o ganho | Teme o peso ou age contra ele, mesmo magra |\n| Distorção de peso e forma | Vê o corpo de outro jeito ou não reconhece a gravidade |\n\nO Nelson traz a mesma lista [[Nelson, 22ª ed., cap. 41, p. 269]].\n\n### O critério que saiu\n\nO DSM-IV exigia ausência de menstruação por mais de três ciclos. ==A amenorreia foi retirada no DSM-5== [[Tratado SBP, 6ª ed., vol. 1, seção 11, cap. 7, p. 1066]]. A regra antiga deixava de fora as adolescentes antes da menarca e não fazia sentido para os meninos.\n\nEla continua importante como sinal. Falta de menstruação, bradicardia e hipotermia mostram que o corpo está economizando energia.\n\n### Na infância, \"peso baixo\" tem outra medida\n\nPara crianças e adolescentes, conta o peso ==menor que o minimamente esperado== para idade, sexo e desenvolvimento [[cap. 7, p. 1066]]. Uma menina em pleno estirão pode não ter perdido um quilo e estar doente, porque deixou de ganhar. A curva de crescimento mostra isso melhor que a balança de um dia.\n\n### Restritivo ou com purgação\n\nA anorexia tem dois subtipos. No restritivo, a perda vem de dieta, jejum ou exercício. No outro, houve compulsão ou purgação nos últimos três meses [[Nelson, 22ª ed., cap. 41, p. 269]].\n\nVomitar, portanto, não transforma o quadro em bulimia. ==O que separa as duas é o peso==: na anorexia ele está muito baixo. Na bulimia, os episódios de compulsão e compensação ocorrem em média uma vez por semana, por três meses [[Tratado SBP, 6ª ed., vol. 1, seção 11, cap. 7, p. 1067]].\n\n> **Na prova:** restringe, teme e distorce. Se aparecer amenorreia como critério, a frase está presa ao manual antigo.",
+  "correta": "**A: Apenas as afirmativas I, II e III estão corretas.** As três reproduzem os critérios do DSM-5: restrição com peso baixo, medo de engordar e alteração na percepção do corpo [[Tratado SBP, 6ª ed., vol. 1, seção 11, cap. 7, p. 1066]].\n\nA IV cita a amenorreia acima de três ciclos, que pertencia ao DSM-IV e foi removida. A mudança permitiu diagnosticar meninas que adoecem antes da primeira menstruação.",
+  "incorretas": {
+   "B": "**Apenas as afirmativas I, II e IV.** Inclui a amenorreia, que já não é exigida, e deixa de fora a III. Sem ela, sobraria um quadro de restrição e medo, sem o traço mais próprio da doença: a relação alterada com o corpo.\n\nA III também cobre a falta de reconhecimento da gravidade, comum na consulta. A paciente emagrecida diz que está bem, e a família é quem se assusta [[Nelson, 22ª ed., cap. 41, p. 270]].",
+   "C": "**Apenas as afirmativas I, III e IV.** Troca o medo de engordar pela amenorreia. O DSM-5 manteve o medo e ainda aceitou o comportamento persistente que impede o ganho de peso [[Tratado SBP, 6ª ed., vol. 1, seção 11, cap. 7, p. 1066]].\n\nEssa segunda parte ajuda com crianças menores, que muitas vezes não dizem \"tenho medo\". Elas escondem comida, recusam refeições ou se exercitam demais, e isso já preenche o critério.",
+   "D": "**Apenas as afirmativas II, III e IV.** Exclui a restrição que leva ao peso muito baixo, justamente o critério que dá nome ao quadro e o separa da bulimia [[Nelson, 22ª ed., cap. 41, p. 269]].\n\nMedo e distorção sem peso baixo podem existir em outros transtornos alimentares. A amenorreia, por sua vez, pode vir de muitas causas, como gravidez, estresse e doença endócrina. Ela é uma consequência possível, e não critério."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 11 (Adolescência), cap. 7 (Transtornos alimentares e distorção da imagem corporal)",
+    "pagina": "1066 e 1067 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 41 (Eating Disorders)",
+    "pagina": "269 e 270"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Quando o vírus do sarampo encontra alguém com um pouco de anticorpo, a doença perde força. Também demora mais para aparecer, e é essa demora que a questão cobra.\n\n### Três formas de sarampo\n\n| Forma | Quem tem | Como se apresenta |\n|---|---|---|\n| Clássico | Pessoa sem imunidade contra o vírus | Febre, tosse, coriza, conjuntivite, KOPLIK, exantema intenso |\n| Modificado | Pessoa com imunidade parcial | Pródromo e exantema leves, KOPLIK raro |\n| Atípico | Quem recebeu a antiga vacina de vírus morto | Febre alta, pneumonite grave, exantema variável |\n\nO Tratado da SBP descreve assim as formas modificada e atípica [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]].\n\n### De onde vem a imunidade parcial\n\nSão duas fontes de ==anticorpo recebido pronto==. A primeira é a mãe, que o transfere pela placenta. Por isso essa forma aparece em crianças pequenas. A segunda é a gamaglobulina [[cap. 13, p. 1948]]. O Nelson acrescenta os receptores de derivados do sangue [[Nelson, 22ª ed., cap. 293, p. 1959]].\n\n### Por que a incubação se alonga\n\nO anticorpo não impede a entrada do vírus, mas freia a multiplicação. O vírus leva mais tempo para atingir a quantidade que causa sintoma. Na forma modificada, a incubação é ==maior, de mais de três semanas== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]].\n\nNa forma clássica ela é de 8 a 12 dias [[Nelson, 22ª ed., cap. 293, p. 1958]]. A comparação entre esses dois números resolve a questão.\n\n### Uma consequência prática\n\nQuem recebeu imunoglobulina depois de um contato precisa ser observado por mais tempo. O Red Book descreve a extensão da ==vigilância para 28 dias==, já que a imunoglobulina pode prolongar a incubação [[Red Book 2024, p. 575]].\n\n### Depois do contato\n\n- Até 72 horas: vacina no suscetível que pode recebê-la.\n- Passado esse prazo e até seis dias: imunoglobulina [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]].\n\nA pessoa com a forma modificada não é considerada muito contagiosa [[Nelson, 22ª ed., cap. 293, p. 1959]]. Mesmo assim, a suspeita pede investigação, porque o quadro leve pode ser a ponta visível de um surto.\n\n> **Na prova:** no sarampo modificado tudo é menor, menos a incubação. Ela aumenta.",
+  "correta": "**D: Nesses casos, o tempo de incubação é menor.** A questão quer a frase falsa, e é esta. O anticorpo parcial atrasa o vírus, e a incubação passa de três semanas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]].\n\nNo sarampo clássico o intervalo é de 8 a 12 dias [[Nelson, 22ª ed., cap. 293, p. 1958]]. O Red Book confirma o atraso na prática ao estender a observação para 28 dias em quem recebeu imunoglobulina [[Red Book 2024, p. 575]].",
+  "incorretas": {
+   "A": "**Pessoas com imunidade relativa ao vírus.** A frase é verdadeira e serve como definição da forma modificada [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]]. \"Relativa\" quer dizer que existe anticorpo, mas não o bastante para impedir a infecção.\n\nAlguns vacinados também podem ter exantema com poucos sintomas depois de um contato [[Nelson, 22ª ed., cap. 293, p. 1959]]. O quadro discreto dificulta a suspeita clínica.",
+   "B": "**Lactentes menores de 6 meses, por anticorpos maternos.** É verdadeira. O anticorpo atravessa a placenta e protege em parte nos primeiros meses. Por isso o Tratado diz que essa via só ocorre em crianças pequenas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]].\n\nO limite exato de 6 meses não está nesse trecho, mas a ideia é a mesma. Com o passar dos meses, o anticorpo da mãe desaparece e o bebê volta a ficar exposto.",
+   "C": "**Uso recente de gamaglobulina.** Outra frase verdadeira. A gamaglobulina entrega anticorpos prontos, inclusive contra o sarampo, e pode deixar a doença mais branda [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]].\n\nA história importa: pergunte por imunoglobulina e por transfusão nos meses anteriores. O Nelson cita quem recebeu derivados do sangue entre os que fazem a forma subclínica [[Nelson, 22ª ed., cap. 293, p. 1959]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 13 (Viroses exantemáticas)",
+    "pagina": "1948 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 293 (Measles)",
+    "pagina": "1958 e 1959"
+   },
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024 a 2027",
+    "capitulo": "Measles",
+    "pagina": "575"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "\"Paliativo\" ainda soa como despedida para muitas famílias. Na pediatria, a palavra descreve outra coisa: aliviar sofrimento desde o começo de uma doença grave, enquanto se trata.\n\n### Somar, e não substituir\n\nOs cuidados paliativos pediátricos ==não excluem tratamentos curativos ou de suporte==. Podem começar no início da doença, junto com terapias que prolongam a vida, e não aceleram nem adiam a morte [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 1, p. 1902]]. O cuidado alcança a família e segue depois da morte, no luto.\n\n### Quem se beneficia\n\n| Grupo | Situação | Exemplos |\n|---|---|---|\n| 1 | Cura possível, mas pode falhar | Câncer, sepse, falência de órgãos |\n| 2 | Tratamento longo, com risco de morte precoce | Fibrose cística, distrofia muscular |\n| 3 | Doença progressiva, sem opção de cura | Doenças metabólicas e degenerativas |\n| 4 | ==Irreversível, mas não progressiva==, com incapacidade grave | Paralisia cerebral grave |\n\nOs quatro grupos estão no Tratado da SBP. A lista da OMS de 2018 passou a seis, com recém-nascidos e famílias enlutadas [[cap. 1, p. 1903]].\n\n### Onde acontecem\n\nO lugar segue a necessidade: ambulatório, hospital ou casa. Crianças com condições crônicas complexas podem fazer a transição do hospital para o domicílio com uma rede de apoio organizada [[cap. 5, p. 1926]].\n\n### Dor: dois braços juntos\n\nA dor pede ==medidas farmacológicas e não farmacológicas== [[cap. 1, p. 1904]]. O tratamento segue a escada de dois degraus da OMS na criança: dor leve com analgésico simples, dor moderada a forte com opioide, e a morfina é a referência [[cap. 3, p. 1916]].\n\nColo, distração, presença dos pais e ambiente calmo ajudam em todas as etapas. Sozinhos, não bastam para a dor intensa.\n\n### Conversar sobre metas\n\nO Nelson sugere iniciar a conversa pelos objetivos da família: o que esperam, o que temem e o que mais importa. A partir daí a equipe recomenda ==o que pode ser oferecido==, no lugar de listar o que não será feito [[Nelson, 22ª ed., cap. 8, p. 59]].\n\n> **Na prova:** a frase certa sobre cuidado paliativo usa verbos de soma: integra, acompanha, alivia. Quando ela diz \"somente\", \"sempre\" ou \"não tem indicação\", desconfie.",
+  "correta": "**D: Não excluem tratamentos curativos ou de suporte.** O Tratado afirma isso de forma direta: os cuidados se integram ao diagnóstico precoce e ao tratamento, desde o início da doença [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 1, p. 1902]].\n\nUma criança com leucemia pode receber quimioterapia com intenção de cura e, ao mesmo tempo, controle de dor, apoio psicológico e atenção à família. O câncer, aliás, está no Grupo 1, em que a cura é possível [[cap. 1, p. 1903]].",
+  "incorretas": {
+   "A": "**Início sempre durante a internação.** O momento certo é definido pela doença, e não pelo leito. A indicação pode surgir no ambulatório, no dia do diagnóstico, ou até antes do nascimento.\n\nO Tratado fala em aplicação ==desde o início da doença== [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 1, p. 1902]]. Esperar uma internação costuma atrasar o alívio e reforça a ideia de que paliativo é sinônimo de fim de vida.",
+   "B": "**Encefalopatia estática sem indicação.** \"Estática\" quer dizer que a lesão não progride, e a opção usa isso como se fosse sinal de menor gravidade. O Grupo 4 existe para esses casos: condição irreversível, não progressiva, com incapacidade grave e risco de complicações [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 1, p. 1903]].\n\nPneumonias de repetição, dor, espasticidade e cansaço da família são motivos concretos para oferecer esse cuidado.",
+   "C": "**Dor melhor manejada com medidas não farmacológicas.** Elas são parte do tratamento e devem ser oferecidas. O erro está em \"melhor\", que as coloca acima dos remédios.\n\nA dor leve costuma receber analgésico simples, e a dor moderada a forte, opioide, conforme a escada da OMS [[Tratado SBP, 6ª ed., vol. 2, seção 40, cap. 3, p. 1916]]. Negar analgésico por receio do remédio deixa a criança sofrendo sem necessidade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 40 (Medicina da dor e cuidados paliativos), cap. 1 (Cuidados paliativos pediátricos), cap. 3 (Dor na faixa etária pediátrica) e cap. 5 (Desospitalização de crianças com condições crônicas complexas)",
+    "pagina": "1902 a 1904, 1916 e 1926 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 8 (Pediatric Palliative Care)",
+    "pagina": "59"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "21": {
+  "conceito": "Massa no flanco de um bebê de 8 meses. O nome do órgão ajuda, mas a pista mais forte do caso é a idade.\n\n### Cada tumor tem sua faixa\n\n| Tumor | Idade típica | O que costuma acompanhar |\n|---|---|---|\n| Neuroblastoma | ==Lactente, pico nos 2 primeiros anos== | Massa abdominal, febre, dor óssea, equimose nos olhos |\n| Wilms | 1 a 5 anos, média de 3 anos e 6 meses | Massa, hipertensão, hematúria |\n| Hepatoblastoma | Do nascimento aos 3 anos | Massa no quadrante superior direito, alfafetoproteína alta |\n| Burkitt esporádico | 5 a 10 anos | Doença abdominal de crescimento rápido |\n\nAs idades do neuroblastoma e do Wilms vêm do capítulo de tumores sólidos da SBP [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 619, 620]]. As do hepatoblastoma estão no Nelson [[Nelson, 22ª ed., cap. 548, p. 3133]].\n\n### De onde nasce o neuroblastoma\n\nEle se origina da crista neural, a mesma que forma a medula da adrenal e os gânglios simpáticos. Cerca de ==40% ficam na adrenal== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 620]]. Por isso pode aparecer como massa de flanco, vizinha ao rim. É a neoplasia ==mais frequente no primeiro ano de vida== [[cap. 8, p. 634]].\n\n### O que a palpação sugere\n\nTumor retroperitoneal é fixo, ocupa a fossa lombar e não se move com a respiração. O intra-abdominal costuma ser móvel [[cap. 6, p. 619]]. Fígado aumentado faz pensar em hepatoblastoma, mas o neuroblastoma também pode aumentá-lo quando se espalha [[cap. 8, p. 634]].\n\n### Confirmar\n\nA ultrassonografia mostra de onde a massa sai. Calcificação na radiografia é mais comum no neuroblastoma que no Wilms [[cap. 6, p. 620]]. Depois vêm os testes que buscam a origem neural:\n\n- ==Catecolaminas na urina==.\n- Cintilografia com MIBG, que se liga às células do tumor.\n- Estudo da medula óssea, porque a invasão é comum [[cap. 6, p. 621]].\n\nA DHL alta fala de células se renovando e não aponta para um tumor específico.\n\n> **Na prova:** massa retroperitoneal antes de 1 ano é neuroblastoma. Em pré-escolar bem, com hematúria ou hipertensão, pense em Wilms.",
+  "correta": "**A: Neuroblastoma: tumor comum em lactentes, origem suprarrenal, pode cursar com massa abdominal.** A idade de 8 meses e a massa em flanco se encaixam. É o tumor mais comum entre os lactentes, e a adrenal é o local mais frequente [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 620]].\n\nO bom estado geral e o hemograma normal não o afastam. O caso real ainda precisaria de imagem e de biópsia, já que o tumor de Wilms também pode aparecer como massa silenciosa. A questão pede a hipótese mais compatível.",
+  "incorretas": {
+   "B": "**Tumor de Wilms.** É o principal concorrente, por também ser retroperitoneal. O erro está na idade: 78% dos casos ocorrem entre 1 e 5 anos, com média de 3 anos e 6 meses [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 619]]. Ele não é \"típico\" de menores de 2 anos.\n\nHipertensão aparece em 25% e hematúria em 15% [[cap. 6, p. 620]]. A frase as trata como marca do tumor, e o caso não menciona nenhuma das duas.",
+   "C": "**Hepatoblastoma.** A faixa etária serve, e a alfafetoproteína alta é mesmo o seu marcador. O que não serve é o local. Ele cresce no fígado e forma massa no quadrante superior direito, às vezes com icterícia [[Nelson, 22ª ed., cap. 548, p. 3133]].\n\nNeste bebê a massa está no flanco, não há aumento do fígado e a função hepática é normal. Se a ultrassonografia mostrasse uma massa hepática, ele subiria para o primeiro lugar.",
+   "D": "**Linfoma de Burkitt.** O erro começa na idade. O linfoma não Hodgkin é incomum antes dos 5 anos, e o Burkitt esporádico predomina em meninos de 5 a 10 anos [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 3, p. 589]].\n\nO crescimento muito rápido da segunda parte é verdadeiro. Um escolar com dor abdominal, intussuscepção e massa que aumenta em dias seria o cenário dele."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 3 (Linfomas), cap. 6 (Tumores sólidos) e cap. 8 (Neoplasias no lactente)",
+    "pagina": "589, 619 a 621 e 634 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 548 (Neoplasms of the Kidney)",
+    "pagina": "3133"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ },
+ "28": {
+  "conceito": "Febre, tosse, respiração rápida e um pulmão que crepita de um lado só. Nesse ponto o diagnóstico de pneumonia já está feito, e a dúvida é onde tratar.\n\n### O diagnóstico é do exame físico\n\nNa criança com tosse e sem sibilos, a frequência respiratória elevada define pneumonia comunitária. A radiografia é ==reservada aos casos graves, com internação== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]]. O livro da Soperj acrescenta a dúvida diagnóstica como motivo para pedi-la [[Urgências e emergências pediátricas 2023 Soperj, cap. 18, p. 190]].\n\nDe 1 a 5 anos, taquipneia é frequência de 40 por minuto ou mais [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]].\n\n### Casa ou hospital?\n\n| Pode ir para casa | Precisa internar |\n|---|---|\n| Aceita líquidos e remédio pela boca | Não consegue ingerir líquidos |\n| Sem tiragem subcostal | Tiragem subcostal |\n| Acordado, interagindo | Sonolência excessiva ou convulsão |\n| Boa oxigenação | Hipoxemia |\n| Sem doença de base | Cardiopatia, doença pulmonar crônica, desnutrição grave |\n| Família consegue voltar | Problema social ou menos de 2 meses de vida |\n\nBasta ==um item da segunda coluna== para mudar o plano [[cap. 3, p. 921]].\n\n### O antibiótico\n\nA bactéria que mais importa é o pneumococo. A escolha ambulatorial é a ==amoxicilina, 50 mg/kg/dia, de 8/8 ou 12/12 horas, por 7 dias== [[cap. 3, p. 921]]. O livro da USP usa a mesma dose diária, dividida de 12/12 horas, dos 2 meses aos 5 anos [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 535]].\n\nNos maiores de 5 anos, um macrolídeo pode ser opção, porque o micoplasma ganha importância.\n\n### A consulta de volta faz parte da receita\n\nA criança deve ser ==reavaliada em 48 a 72 horas==, ou antes se piorar [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]]. Se a febre persiste, se surge tiragem ou se o estado geral cai, há falha do tratamento. Aí entram a radiografia, a busca de derrame pleural e a internação.\n\n> **Na prova:** pneumonia sem sinal de gravidade se resolve com estetoscópio, amoxicilina e retorno marcado.",
+  "correta": "**D: Iniciar amoxicilina oral e revisar entre 48-72h.** O menino tem febre, tosse, taquipneia leve e crepitantes localizados. Nada no caso indica gravidade. O tratamento é ambulatorial, com amoxicilina e nova consulta nesse prazo [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]].\n\nO enunciado não dá a frequência respiratória nem a saturação. Na vida real, as duas seriam medidas antes da alta.",
+  "incorretas": {
+   "A": "**Hemograma e radiografia de tórax.** São os exames que muita gente pede por reflexo. O diagnóstico é clínico, e a radiografia fica para quadros graves [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]].\n\nO hemograma é pouco específico e ajuda mais em quem está internado [[Urgências e emergências pediátricas 2023 Soperj, cap. 18, p. 191]]. O maior defeito da opção é parar nos exames: a criança sai sem antibiótico e sem data de retorno.",
+   "B": "**Hidratação e antibiótico endovenoso.** É o plano de quem interna. Caberia com tiragem subcostal, hipoxemia, sonolência ou recusa de líquidos [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]].\n\nA falta de ar aqui aparece durante atividades, e a taquipneia é leve. Puncionar uma veia e internar traria dor e risco sem ganho, já que a amoxicilina oral alcança bem o pneumococo.",
+   "C": "**Só hidratação oral e revisão após 72h.** Faria sentido em um resfriado, com pulmão limpo e respiração normal. Crepitantes em uma base com taquipneia e febre pedem antibiótico.\n\nO prazo também é longo. A reavaliação deve ocorrer em 48 a 72 horas, ==com o tratamento já em curso==, para flagrar a falha cedo [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]]. Esperar três dias sem remédio deixa a infecção bacteriana avançar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "917, 918 e 921 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 18 (Pneumonia aguda e suas complicações)",
+    "pagina": "190 e 191"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "535"
+   }
+  ],
+  "geradoEm": "2026-12-25",
+  "conferido": false
+ }
+}
