@@ -103,3 +103,11 @@ test("cada resumo tem título e descrição próprios, no tamanho da busca, e da
   }
   expect(String(gerar(dominio,paginasPublicas(reais)).get("sitemap.xml")).match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)).toHaveLength(reais.length);
 });
+
+test("o nome junto e separado aparece na inicial e no rodapé de todas as páginas públicas",()=>{
+  const inicial=paginasPublicas([])[0];
+  expect(inicial.descricao).toContain("Ped Questões (PedQuestões)");
+  expect(inicial.descricao.length).toBeLessThanOrEqual(160);
+  expect(readFileSync("src/componentes/Rodape.tsx","utf8")).toContain("também escrito PedQuestões");
+  for(const p of paginasDeBusca(dominio))expect(p.html.includes("também escrito PedQuestões"),p.caminho).toBe(true);
+});

@@ -35,7 +35,7 @@ export const Rodape = () => (
       <div className="rodape-base">
         <p className="rodape-base__aviso">Ferramentas de apoio ao estudo e ao plantão; não substituem o julgamento clínico.</p>
         <p className="rodape-base__frase">Estude com constância. A prova agradece.</p>
-        <p className="rodape-base__nome">© {new Date().getFullYear()} Ped Questões · pedquestoes.com.br</p>
+        <p className="rodape-base__nome">© {new Date().getFullYear()} Ped Questões, também escrito PedQuestões · pedquestoes.com.br</p>
       </div>
     </div>
   </footer>
