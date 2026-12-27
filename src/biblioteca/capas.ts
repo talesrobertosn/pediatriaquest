@@ -19,7 +19,7 @@ const pinturas:Record<string,Record<string,string[]>>={
     termometro:["faringoamigdalite","mononucleose","adenites-e-linfonodomegalias"],
   },
   "Nefro":{jarra:[],fita:["infeccao-urinaria"]},
-  "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal"]},
+  "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal","enterocolite-necrosante"]},
   "Neuro":{martelo:[],livros:["transtornos-do-neurodesenvolvimento","disturbios-do-sono"],regua:["tdah-e-dificuldade-escolar"]},
   "Respiratório":{ausculta:[],espacador:["asma","fibrose-cistica"],otoscopio:["otite-media","rinossinusite"]},
   "Ética e proteção da criança":{casa:[],livros:["etica-e-bioetica"]},
