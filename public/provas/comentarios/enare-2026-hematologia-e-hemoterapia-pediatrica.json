@@ -1,0 +1,264 @@
+{
+ "2": {
+  "conceito": "O exame se lê como uma lista de presença. Procure quem está e, principalmente, quem falta. Aqui, a ausência diz tanto quanto a presença.\n\n### Lendo o gráfico\n\nO maior pico está marcado como hemoglobina fetal, a ==F==. Mais à direita há dois picos pequenos, um marcado como ==S== e outro como ==C==. Nenhum pico está identificado como hemoglobina A.\n\nPadrão, portanto: ==FSC==. No recém-nascido, esse resultado apoia o diagnóstico de hemoglobinopatia SC [[Nelson, 22ª ed., cap. 511, p. 2967]].\n\n### Por que a F domina\n\nCom 1 mês, a hemoglobina fetal ainda é a principal. As letras do laudo são escritas ==em ordem de quantidade== [[cap. 511, p. 2967]], e por isso a F vem na frente. S e C já aparecem, embora em pequena porção.\n\n### O dicionário do teste do pezinho\n\n| Laudo | Interpretação mais provável |\n|---|---|\n| FAS | Traço falciforme |\n| FS | SS ou S com beta-zero talassemia |\n| ==FSC== | Doença SC |\n| FSA | S com beta-mais talassemia |\n| Só F | Betatalassemia maior |\n\nAs quatro primeiras linhas são do Nelson [[cap. 511, p. 2967]], e a última, do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 720]].\n\n### O que é a doença SC\n\nA criança herdou o gene S de um dos pais e o C do outro. ==É doença falciforme==, e não traço. A dor é menos frequente do que na forma SS [[cap. 4, p. 724]], mas existe um detalhe importante: o baço pode continuar grande por mais tempo, e o ==sequestro esplênico pode ocorrer depois dos 6 anos== [[cap. 4, p. 724]].\n\n### Próximos passos\n\nA confirmação já na primeira consulta evita erro de troca de amostra. O exame deve ser repetido após os 6 meses, e o estudo dos pais ajuda a definir o genótipo e a orientar futuras gestações [[Nelson, 22ª ed., cap. 511, p. 2967]].\n\nA triagem existe para ganhar tempo. Ela permite começar a ==penicilina antes dos 4 meses== [[cap. 511, p. 2967]], ensinar a família a reconhecer sinais de gravidade, como palidez súbita, e deixar claro que febre exige atendimento imediato.\n\n> **Na prova:** três letras sem A, F com S e C, é doença SC.",
+  "correta": "**E: hemoglobinopatia S-C.** O traçado mostra picos marcados como F, S e C, sem hemoglobina A identificada. O Nelson associa o padrão FSC à doença falciforme do tipo SC [[Nelson, 22ª ed., cap. 511, p. 2967]]. É uma dupla heterozigose, com um gene de cada tipo [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 723]].",
+  "incorretas": {
+   "A": "**S-talassemia.** Teria S sem C. Na forma beta-zero, o laudo é FS. Na beta-mais, aparece também um pouco de A, com padrão FSA [[Nelson, 22ª ed., cap. 511, p. 2967]]. O pico marcado como C resolve a dúvida, porque a talassemia reduz a produção de cadeia normal e não cria essa variante.",
+   "B": "**persistência patológica de hemoglobina fetal.** Muita F num bebê de 1 mês é o esperado, e não sinal de doença. A persistência se discute quando a F continua alta depois da idade em que deveria cair. Mesmo a associação com S daria apenas F e S no traçado, motivo pelo qual o estudo dos pais ajuda [[Nelson, 22ª ed., cap. 511, p. 2967]].",
+   "C": "**doença de Cooley.** É a betatalassemia maior. Sem cadeia beta, o bebê não fabrica A, e a triagem mostra só hemoglobina F [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 720]]. S e C são variantes da cadeia beta, então a presença das duas prova que essas cadeias estão sendo produzidas. A anemia grave surgiria nos meses seguintes.",
+   "D": "**doença falciforme homozigota para SS.** Com dois genes S, não há de onde sair hemoglobina C. O laudo seria FS [[Nelson, 22ª ed., cap. 511, p. 2967]]. É o engano mais comum, pois quem encontra o pico S tende a parar de ler. A diferença importa no acompanhamento, já que dor e síndrome torácica são mais frequentes na forma SS [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 511 (Hemoglobinopathies)",
+    "pagina": "2967"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4 (Hemoglobinopatias)",
+    "pagina": "720, 723 e 724 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "A resposta está em três pistas que se somam: o que ficou preso na hemácia, contra quem o soro reage e qual infecção veio antes.\n\n### Pista 1: o Coombs da imagem\n\nSão três tubos de gel. No tubo de IgG, as hemácias desceram até o fundo: ==negativo==. No tubo de C3d, formaram uma faixa no topo: ==positivo==. O controle está no fundo, como deve ser.\n\nO C3d é um fragmento do complemento. Só ele ficou na hemácia. O anticorpo frio é uma IgM. Ele se liga, ativa o complemento e sai na lavagem do teste, por isso ==apenas o complemento é detectado== [[Nelson, 22ª ed., cap. 513, p. 2995]].\n\n### Pista 2: adulto sim, cordão não\n\n| Hemácia | Antígeno que predomina |\n|---|---|\n| De adulto | ==I== |\n| De cordão | ==i== |\n\nO soro aglutinou só as de adulto. O alvo é o antígeno I, ou seja, trata-se de um ==anti-I== [[cap. 513, p. 2995]].\n\n### Pista 3: a pneumonia atípica\n\nDepois do Mycoplasma, o anti-I pode subir a títulos altíssimos [[cap. 513, p. 2995]]. A bactéria é conhecida por induzir IgM contra o antígeno I [[cap. 269, p. 1888]]. As três pistas contam a mesma história.\n\nE o VCM de 104? Reticulócitos são células grandes, e hemácias grudadas podem ser lidas pela máquina como uma só. O valor sobe ==de forma falsa== [[cap. 513, p. 2995]].\n\nNo esfregaço, as hemácias aparecem aglutinadas, em grupos [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]]. Os 450.000 reticulócitos mostram que a medula está respondendo e que o problema é destruição.\n\n### Conduta que muda\n\n- ==Manter a criança aquecida== e aquecer o sangue antes de transfundir;\n- Transfundir pela gravidade e pelos sintomas, e não só pelo número;\n- Tratar a infecção;\n- Não contar com o corticoide, que funciona muito menos aqui do que na forma quente;\n- Não indicar retirada do baço.\n\nNa criança, o quadro costuma ser agudo e se resolve sozinho [[Nelson, 22ª ed., cap. 513, p. 2995]]. O frio importa porque a IgM se liga melhor em baixa temperatura: quanto mais perto do calor do corpo ela consegue agir, mais grave é a hemólise.\n\n> **Na prova:** Coombs só com C3d e soro que poupa o cordão é anti-I, e anti-I lembra Mycoplasma.",
+  "correta": "**B: Mycoplasma pneumoniae.** Une a pneumonia atípica, o Coombs positivo apenas para complemento e o anticorpo com especificidade I, que reage mal com hemácias de cordão [[Nelson, 22ª ed., cap. 513, p. 2995]].",
+  "incorretas": {
+   "A": "**idiopática (sem causa primária).** Só se aceita esse rótulo quando nenhuma causa é encontrada, e aqui ela veio três dias antes. A doença por crioaglutininas tem forma primária e formas secundárias, ligadas a infecções e a doenças linfoproliferativas [[Nelson, 22ª ed., cap. 513, p. 2993]]. Com pneumonia atípica recente, a classificação correta é secundária.",
+   "C": "**mononlucleose.** Seria a segunda hipótese, já que o vírus EPSTEIN-BARR também gera crioaglutininas. O anticorpo costuma ser ==anti-i== [[Nelson, 22ª ed., cap. 513, p. 2995]]. Nesse caso o resultado se inverteria, com aglutinação forte das hemácias de cordão. O teste com os dois tipos de hemácia foi incluído no caso justamente para separar uma da outra.",
+   "D": "**sífilis congênita não diagnosticada ao nascimento.** A sífilis entra na história da hemoglobinúria paroxística ao frio. Nela, o anticorpo é uma IgG de especificidade anti-P, a hemolisina de DONATH-LANDSTEINER [[Nelson, 22ª ed., cap. 513, p. 2995]]. O antígeno P não explicaria a diferença entre adulto e cordão. Aos 8 anos, sem outros sinais, a hipótese fica distante.",
+   "E": "**doença de Hodgkin.** Doenças linfoproliferativas podem causar tanto anticorpos quentes quanto frios [[Nelson, 22ª ed., cap. 513, p. 2993]], e por isso a opção é plausível em tese. Faltam gânglios aumentados, febre prolongada ou perda de peso. A pneumonia atípica seguida de anti-I explica tudo com uma só causa. O exame de gânglios e baço continua obrigatório, como em toda anemia hemolítica autoimune."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 269 (Mycoplasma pneumoniae) e cap. 513 (Immune Hemolytic Anemias)",
+    "pagina": "1888, 2993 e 2995"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 1 (Interpretação do hemograma)",
+    "pagina": "684 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Criança que estava ótima, teve um resfriado e, dias depois, sangra pelo nariz com plaquetas de 4.000. O restante do hemograma está intacto. Esse contraste é a assinatura da trombocitopenia imune.\n\n### Por que a plaqueta some\n\nAutoanticorpos IgG grudam nas glicoproteínas da plaqueta, e o baço a destrói [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759]]. A medula responde produzindo mais. As plaquetas jovens e grandes são o sinal desse esforço.\n\nMetade ou mais das crianças conta uma ==virose recente== [[Nelson, 22ª ed., cap. 533, p. 3049]].\n\n### O que se vê na lâmina\n\nNo centro do campo há uma célula muito grande, de núcleo volumoso e lobulado e citoplasma amplo: um ==megacariócito==. Em volta, células nucleadas de tamanhos variados.\n\nA fábrica está presente, portanto a falta de plaquetas vem da destruição no sangue. Na doença, os megacariócitos aparecem em número ==normal ou aumentado==, com as outras séries normais [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 763]].\n\n### Quando a medula é necessária\n\n| Situação | Mielograma |\n|---|---|\n| Quadro típico | ==Dispensável== |\n| Anemia sem explicação, neutropenia ou célula atípica | Indicado |\n| Gânglios, fígado ou baço aumentados | Indicado |\n| Falha do tratamento inicial | Indicado |\n| Antes de corticoide | Prática comum, com controvérsia |\n\nO quadro segue o Tratado [[cap. 8, p. 763]]. A USP concorda que o exame não é necessário no quadro típico [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1199]].\n\n### E o tratamento\n\nA conduta olha para o ==sangramento==, mais do que para o número. Epistaxe moderada com 4.000 plaquetas pesa a favor de tratar. Hemorragia no cérebro é rara, de 0,1% a 0,5%, com risco maior abaixo de 10.000 e após trauma na cabeça [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 763]]. Suspenda anti-inflamatórios e esportes de contato. Na maioria das crianças a doença é autolimitada, e só depois de 12 meses recebe o nome de crônica [[cap. 8, p. 759]].\n\n> **Na prova:** plaqueta baixa isolada, criança bem e exame típico: o diagnóstico é clínico.",
+  "correta": "**B: suficientes para estabelecer o diagnóstico de P.T.I., não sendo necessários outros exames confirmatórios.** Com quadro clínico e laboratorial típicos, nenhum exame adicional é necessário de rotina [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 763]]. Este caso ainda tem um mielograma com megacariócito presente, o que afasta falta de produção.",
+  "incorretas": {
+   "A": "**insuficientes, por falta da citometria para anticorpos antiplaquetários.** O raciocínio é sedutor porque a doença é mesmo causada por anticorpos. O diagnóstico, porém, se apoia em história, exame físico, hemograma e lâmina de sangue [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 763]]. O alvo exato do anticorpo nem é definido na maioria dos casos da infância [[Nelson, 22ª ed., cap. 533, p. 3049]]. O resultado não mudaria a conduta.",
+   "C": "**insuficientes, por falta da biópsia de medula óssea.** Preocupar-se com leucemia é saudável. Ela raramente se mostra só com plaquetas baixas, e viria com dor óssea, gânglios, fígado ou baço aumentados [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 763]]. Nada disso existe aqui, e as séries vermelha e branca estão normais. A aspiração já foi feita, sem achado que justifique a biópsia.",
+   "D": "**insuficientes, até o teste terapêutico com imunoglobulina.** A imunoglobulina interessa ao tratamento, e não é condição para o diagnóstico. A USP destaca a falta de consenso sobre quem deve ser tratado [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1199]]. Se o remédio fosse necessário para diagnosticar, muitas crianças apenas observadas ficariam sem diagnóstico.",
+   "E": "**Insuficientes, sem antes excluir lúpus.** O lúpus pode causar trombocitopenia secundária e está na lista de diferenciais [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 760]]. A busca faz sentido na adolescente, com início arrastado, artrite, lesão de pele ou alteração na urina. Aos 7 anos, com início súbito após virose, não é etapa obrigatória."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 8 (Trombocitopenia imune)",
+    "pagina": "759, 760 e 763 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 64 (Síndromes hemorrágicas)",
+    "pagina": "1199"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 533 (Platelet and Blood Vessel Disorders)",
+    "pagina": "3049"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "19": {
+  "alerta": "Outra opção também acerta a causa, com outro nome: anticorpo contra o fator VIII é o próprio inibidor. O complexo protrombínico ativado também pode ser usado em profilaxia. O que decide é a estratégia mais adequada, e o Nelson informa que a maioria desses pacientes usa hoje emicizumabe, pela eficácia e facilidade de uso [[Nelson, 22ª ed., cap. 525, p. 3032]].",
+  "conceito": "A profilaxia funcionou por cinco anos e, em um mês, vieram três hemartroses. A família não falhou nas doses. Quando o fator é aplicado e deixa de proteger, algo o está neutralizando.\n\n### O que é um inibidor\n\nÉ um ==anticorpo que neutraliza o fator infundido==. Surge em cerca de 25% dos pacientes com hemofilia A e em 3% a 5% daqueles com hemofilia B [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 753]]. A pista clínica é a ==resposta diminuída ao concentrado==.\n\nCostuma aparecer nas primeiras 20 exposições [[Nelson, 22ª ed., cap. 525, p. 3032]]. Neste menino foi mais tarde, o que pede confirmação. O tipo de mutação do gene é o fator de risco mais importante, e grandes deleções concentram a maior parte dos casos [[cap. 525, p. 3032]].\n\n### Confirmar\n\nNo teste da mistura, o plasma normal corrige o TTPA da hemofilia. ==Se não corrige, há inibidor== [[cap. 525, p. 3030]]. O título sai em unidades BETHESDA:\n\n| Título | Sangramento agudo |\n|---|---|\n| Até 5 | Pode responder a doses maiores do fator |\n| ==Acima de 5== | Exige agente de bypass |\n\n### Duas tarefas diferentes\n\n**Tratar o sangramento** é uma. Usa-se complexo protrombínico parcialmente ativado ou fator VII ativado, que contornam o fator VIII [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1192]].\n\n**Prevenir o próximo** é outra. O emicizumabe é um anticorpo que ==aproxima o fator IX ativado do fator X== e faz o papel do VIII. É subcutâneo, aplicado de 1 a 4 vezes por mês após a fase inicial, e ==não trata sangramento agudo== [[Nelson, 22ª ed., cap. 525, p. 3032]].\n\nContinua recomendado tentar eliminar o inibidor pela indução de tolerância, com sucesso em cerca de dois terços dos casos graves [[cap. 525, p. 3032]].\n\n### Um cuidado de laboratório\n\nO emicizumabe encurta muito o TTPA. Um exame normal, nessa situação, não significa hemofilia curada. A família deve avisar o laboratório e qualquer serviço que atenda a criança.\n\n> **Na prova:** profilaxia bem feita que para de funcionar é inibidor; para prevenir, emicizumabe.",
+  "correta": "**D: Inibidores/ emicizumabe.** O inibidor se torna evidente quando os sangramentos deixam de responder à reposição adequada. Para a profilaxia, a maioria dos pacientes com hemofilia A e inibidor usa emicizumabe [[Nelson, 22ª ed., cap. 525, p. 3032]].",
+  "incorretas": {
+   "A": "**Dose insuficiente/ aumento da dose para 40 UI/kg/3 vezes por semana.** A criança cresce, e revisar a dose pelo peso é sempre correto. Só que a dose está expressa por quilo e o esquema controlou bem a doença por anos. Uma piora súbita, sem falha de aplicação, sugere neutralização [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 753]]. Aumentar às cegas atrasa a dosagem do inibidor.",
+   "B": "**Excesso de esporte de contato/ proibição de praticar atividades físicas.** O futebol explicou a hemartrose de três anos atrás, não os episódios de agora. Evitar esporte violento é orientação válida, mas a família precisa de equilíbrio entre proteção e liberdade [[Nelson, 22ª ed., cap. 525, p. 3032]]. Além disso, a história atual não traz trauma, e a proibição deixaria o inibidor sem diagnóstico.",
+   "C": "**Anticorpos anti-fator VIII/ complexo protrombínico parcialmente ativado.** Primeira metade correta. A segunda descreve um agente de bypass, cujo papel principal é tratar o sangramento [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1192]]. Há esquemas preventivos com ele, porém exigem infusão na veia [[Nelson, 22ª ed., cap. 525, p. 3032]]. Para uso contínuo numa criança, perde em praticidade.",
+   "E": "**Taquifilaxia/ trocar o fator VIII recombinante para fator VIII plasmático.** Taquifilaxia é a perda rápida de efeito por doses seguidas de um remédio, e não explica falha de um fator reposto por anos. A troca vem de um dado real: o produto plasmático se associa a menor risco de formar inibidor [[Nelson, 22ª ed., cap. 525, p. 3032]]. Depois de formado, o anticorpo ataca o fator VIII de qualquer origem."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 525 (Hereditary Clotting Factor Deficiencies)",
+    "pagina": "3030 e 3032"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 7 (Distúrbios hemorrágicos e trombóticos)",
+    "pagina": "753 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 64 (Síndromes hemorrágicas)",
+    "pagina": "1192"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "23": {
+  "alerta": "O gabarito é a B, e o preparo descrito está certo. Um ponto de conduta mudou: na suspeita de trombocitopenia aloimune, a primeira medida hoje é transfundir logo plaquetas de doador comum, com ou sem imunoglobulina, porque muitos respondem. A plaqueta sem o antígeno, da mãe ou de doador tipado, é buscada em paralelo para quem não responder ou quando o diagnóstico já é conhecido [[Cloherty, 9ª ed., cap. 47, p. 679, 680]]. Num recém-nascido que sangra, não se espera a aférese da mãe.",
+  "conceito": "A mãe é a doadora mais compatível e, ao mesmo tempo, a fonte do problema. Suas plaquetas servem. O plasma em que elas nadam é que não pode ir para o bebê.\n\n### Como a doença se forma\n\nO filho herda do pai um antígeno plaquetário que a mãe não tem, em geral o HPA-1a. Ela produz anticorpos, e eles ==atravessam a placenta== e destroem as plaquetas do feto [[Cloherty, 9ª ed., cap. 47, p. 678]]. A contagem da mãe é normal, porque o anticorpo não reconhece as plaquetas dela [[Nelson, 22ª ed., cap. 533, p. 3057]].\n\nDiferente da doença Rh, a primeira gestação já pode ser grave [[cap. 533, p. 3057]]. Até 30% dos casos graves têm hemorragia intracraniana [[cap. 533, p. 3057]]. Por isso, ultrassom de crânio cedo, mesmo sem sinal neurológico [[Cloherty, 9ª ed., cap. 47, p. 679]].\n\n### O que há na bolsa da mãe\n\n| Componente | Efeito no bebê | O que fazer |\n|---|---|---|\n| Plaquetas sem HPA-1a | Sobrevivem ao anticorpo | Aproveitar |\n| Plasma com anti-HPA-1a | Aumenta a destruição | ==Retirar o plasma== |\n| Linfócitos da mãe | Podem atacar o receptor | ==Irradiar== |\n\nConcentrar as plaquetas diminui a quantidade de anticorpo. Lavar elimina o plasma, mas danifica mais as plaquetas [[cap. 47, p. 680]].\n\n### Por que irradiar\n\nMãe e filho dividem metade do HLA. Os linfócitos maternos podem passar despercebidos pela defesa do bebê, instalar-se e causar doença do enxerto. Sangue doado por parente consanguíneo deve ==ser sempre irradiado== [[Nelson, 22ª ed., cap. 523, p. 3021]]. O Tratado traz a mesma indicação [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 742]].\n\n### A mesma pista, outra doença\n\nOlhe sempre a contagem da mãe. Se ela é baixa ou há história de púrpura trombocitopênica imune ou lúpus, a causa provável é o autoanticorpo materno, que atinge as plaquetas dela e as do filho. Nesse caso, a imunoglobulina venosa é a primeira linha quando a contagem cai abaixo de 25 mil, e a plaqueta da mãe não oferece vantagem [[Cloherty, 9ª ed., cap. 47, p. 681]].\n\n> **Na prova:** plaqueta de mãe com anti-HPA-1a vai sem plasma e irradiada.",
+  "correta": "**B: o concentrado de plaquetas precisa ser desplasmatizado e irradiado, antes da transfusão.** Tirar o plasma reduz o anticorpo que causa a doença [[Cloherty, 9ª ed., cap. 47, p. 680]].\n\nA irradiação é obrigatória pelo parentesco entre doadora e receptor [[Nelson, 22ª ed., cap. 523, p. 3021]]. Com 7.500 plaquetas e sangramento, a transfusão é urgente, e o preparo deve ser rápido.",
+  "incorretas": {
+   "A": "**As plaquetas precisam ser HLA-compatíveis.** O alvo do anticorpo é o HPA-1a, e não o HLA. A mãe serve por não ter esse antígeno.\n\nPlaqueta compatível para HLA é recurso para outra situação: o paciente que já recebeu muitas transfusões, formou anticorpos contra o HLA e deixou de responder [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 748]].",
+   "C": "**Coletar nas primeiras 24 horas do parto é totalmente ilegal.** Os livros citam a mãe como fonte de plaquetas, sem estabelecer essa proibição [[Cloherty, 9ª ed., cap. 47, p. 680]].\n\nA preocupação com a puérpera é legítima. Ela perdeu sangue e precisa ser avaliada antes da aférese. Isso é critério clínico, bem diferente do \"totalmente ilegal\" da frase.",
+   "D": "**É preciso inativar patógenos.** A técnica reduz o risco de infecção e pode até substituir a irradiação, por impedir a multiplicação dos linfócitos [[Nelson, 22ª ed., cap. 523, p. 3021]]. Ela é uma alternativa, e não uma exigência.\n\nSozinha, não resolveria o essencial: o anti-HPA-1a continuaria no plasma.",
+   "E": "**O pai seria melhor doador.** É o pior doador possível. O antígeno que a mãe rejeitou veio dele [[Cloherty, 9ª ed., cap. 47, p. 678]]. As plaquetas paternas têm HPA-1a e seriam destruídas pelo anticorpo que circula no bebê.\n\nO raciocínio de \"igual ao filho\" engana porque aqui a igualdade é justamente o defeito. O que se procura é a ausência do antígeno."
+  },
+  "referencias": [
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 47 (Neonatal Thrombocytopenia)",
+    "pagina": "678 a 681"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 523 (Risks of Blood Transfusions) e cap. 533 (Platelet and Blood Vessel Disorders)",
+    "pagina": "3021 e 3057"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 6 (Medicina transfusional em pediatria)",
+    "pagina": "742 e 748 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "25": {
+  "alerta": "O gabarito é a C, e quelar é mesmo a conduta. O aluno só não deve concluir que a deferiprona é a primeira escolha obrigatória. O protocolo do Ministério da Saúde aceita os três quelantes como primeira opção [[Ministério da Saúde, PCDT da Sobrecarga de Ferro, p. 9]]. Para o paciente que depende de transfusão, com ferritina acima de 1.000 e função renal normal, ele chama o deferasirox de medicamento de escolha. A deferiprona fica, sobretudo, para quem não pode usar desferroxamina, não tolera deferasirox, tem comprometimento renal ou precisa de terapia combinada [[p. 11]].",
+  "conceito": "A mesma transfusão que mantém este adolescente vivo deposita ferro nele. O organismo não tem como eliminar o excesso, e a ferritina de 3.200 ng/mL mostra que a conta não fecha.\n\n### De onde vem o ferro\n\nCada bolsa de hemácias traz de 200 a 250 mg de ferro. A excreção natural é de 1 a 2 mg por dia [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 748]]. Quem transfunde a cada 2 a 5 semanas acumula, inevitavelmente. O ferro que sobra se deposita em fígado, coração e glândulas, com fibrose, arritmia, insuficiência cardíaca, diabetes e hipogonadismo [[cap. 4, p. 721]].\n\n### Quando quelar\n\nO protocolo brasileiro inclui quem recebe transfusão regular e tem ==ferritina acima de 1.000 μg/L==, ferro hepático elevado na biópsia ou sobrecarga na ressonância [[Ministério da Saúde, PCDT da Sobrecarga de Ferro, p. 7]]. Com 3.200, ele já passou do limite há tempo.\n\nA meta é manter a ferritina ==abaixo de 1.000 μg/L== [[p. 9]]. Como ela também sobe em inflamação e doença do fígado, a tendência em medidas seriadas vale mais que um número só. A elevação contínua do caso afasta a ideia de pico passageiro.\n\n### Os três quelantes\n\n| Droga | Via | O que vigiar |\n|---|---|---|\n| Desferroxamina | Infusão subcutânea ou venosa | Visão, audição e crescimento |\n| Deferiprona | Oral | Neutropenia e agranulocitose |\n| Deferasirox | Oral, em dose única diária | Rim, fígado e trato gastrointestinal |\n\nOs efeitos estão descritos droga a droga no protocolo [[p. 10, 11, 12]]. A deferiprona exige ==contagem semanal de neutrófilos== [[p. 15]] e se destaca na retirada do ferro do coração [[p. 11]].\n\nAntes de trocar ou somar remédio, pergunte se ele já toma algum quelante e como toma. Adesão ruim é causa frequente de ferritina que não para de subir, sobretudo na adolescência.\n\n### A transfusão continua\n\nNa talassemia maior, ela mantém a hemoglobina pré-transfusional entre 9,5 e 10,5 g/dL e segura a produção ineficaz da medula [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 722]]. Reduzi-la para economizar ferro traria de volta a doença.\n\n> **Na prova:** ferritina alta em talassêmico pede quelante, com a transfusão mantida.",
+  "correta": "**C: quelação de Ferro com deferiprona.** É a única opção que retira ferro e preserva o suporte transfusional. A deferiprona faz parte do protocolo, e a idade de 14 anos permite o uso [[Ministério da Saúde, PCDT da Sobrecarga de Ferro, p. 11]].\n\nSem dados sobre rim, coração ou uso anterior de quelante, o caso não obriga a escolher esta droga. A banca não ofereceu outro quelante, e isso fecha a resposta.",
+  "incorretas": {
+   "A": "**Aumentar o intervalo para 8 a 10 semanas.** Entraria menos ferro, com preço alto. As transfusões são feitas a cada 2 a 5 semanas para manter a hemoglobina pré-transfusional [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 722]].\n\nCom intervalos tão longos, a anemia volta a estimular a medula. E a absorção intestinal de ferro aumenta quando a eritropoese acelera [[cap. 4, p. 722]].",
+   "B": "**Transplante imediato para tratar a sobrecarga.** O transplante trata a talassemia, e não o ferro. Pelo contrário: a sobrecarga piora o prognóstico e precisa ser avaliada antes dele [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 722]].\n\nOs melhores resultados aparecem antes dos 14 anos e com irmão compatível [[cap. 4, p. 722]]. É conversa a ter com a família, sem substituir a quelação.",
+   "D": "**Interromper a hipertransfusão.** A betatalassemia maior não produz hemoglobina suficiente. Parar deixaria o adolescente com anemia grave, expansão da medula e sobrecarga do coração, já ameaçado pelo ferro.\n\nOs livros tratam as duas coisas como par: transfusão crônica combinada com quelante [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 722]].",
+   "E": "**Troca parcial automatizada.** Funciona na doença falciforme, em que retirar hemácias com hemoglobina S traz ganho próprio e poupa ferro.\n\nNa talassemia, o protocolo afirma que não há recomendação para esse procedimento [[Ministério da Saúde, PCDT da Sobrecarga de Ferro, p. 9]]. O que falta ao talassêmico é hemoglobina, e não há hemácia nociva a remover."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Protocolo Clínico e Diretrizes Terapêuticas da Sobrecarga de Ferro",
+    "edicao": "Portaria Conjunta 38, de 21/01/2026",
+    "capitulo": "Critérios de inclusão, tratamento e monitoramento",
+    "pagina": "7 a 15"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4 (Hemoglobinopatias) e cap. 6 (Medicina transfusional em pediatria)",
+    "pagina": "721, 722 e 748 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "27": {
+  "conceito": "Metade da hemoglobina sumiu, e a medula não reagiu. Numa criança com anemia falciforme, que vive com reticulócitos altos, encontrar 22.000/µL é o achado que decide o caso.\n\n### Uma pergunta só: a medula está respondendo?\n\nQuando a queda vem de destruição ou de sangue preso no baço, a medula acelera e os reticulócitos sobem. Quando vem de parada de produção, eles caem. Aqui caíram, e os sinais de hemólise aguda não aparecem: bilirrubina indireta de 1,1 mg/dL e LDH sem elevação.\n\n| Quadro | Hemoglobina | Reticulócitos | Pista |\n|---|---|---|---|\n| Crise aplástica | Queda abrupta | Baixos | Palidez sem icterícia nova |\n| Hiper-hemólise | Queda | Altos | Icterícia que aumenta |\n| Sequestro esplênico | Queda intensa | Em geral altos | Baço que cresce de repente |\n\nA crise aplástica e a hiper-hemólise estão descritas lado a lado no livro da Santa Casa [[Santa Casa, 2ª ed., cap. 51, p. 667]]; o baço que aumenta de súbito é a marca do sequestro no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]].\n\n### Por que o parvovírus faz isso\n\nO parvovírus B19 tem ==tropismo pelos precursores das hemácias== [[cap. 4, p. 724]]. Quem tem hemácia de vida normal mal percebe alguns dias sem produção. Na anemia falciforme, a hemácia dura pouco e a mesma pausa derruba a hemoglobina.\n\nEle responde por 70 a 100% das crises aplásticas, e o exantema típico pode faltar [[Pronto-Socorro USP, 4ª ed., cap. 63, p. 1180]]. A idade mais afetada, de 4 a 10 anos, inclui esta criança [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]].\n\n### Conduta\n\nA crise ==se resolve em 7 a 10 dias== e raramente se repete [[cap. 4, p. 730]]. Até lá, é preciso sustentar a oxigenação:\n\n- ==Transfusão simples== de hemácias, fenotipadas e filtradas, quando há sintomas [[cap. 4, p. 730]].\n- Hemograma diário, até os reticulócitos subirem.\n- Precaução de gotículas, pelo risco para gestantes e outros pacientes vulneráveis [[Pronto-Socorro USP, 4ª ed., cap. 63, p. 1180]].\n\n> **Na prova:** falciforme com queda brusca da hemoglobina e reticulócitos baixos tem crise aplástica até prova em contrário.",
+  "correta": "**E: Crise aplástica eritrocitária transitória + infecção por Parvovírus B19/transfusão simples de concentrado de hemácias.** Hemoglobina de 4,2 g/dL com reticulócitos baixos é o quadro descrito, e há dispneia e astenia, que justificam transfundir [[Pronto-Socorro USP, 4ª ed., cap. 63, p. 1180]].\n\nA sorologia ou a pesquisa do vírus confirma a causa, mas a transfusão não espera por ela. A hidroxiureia também pode baixar leucócitos e reticulócitos, o que pede revisão da dose enquanto a medula se recupera.",
+  "incorretas": {
+   "A": "**Sequestro esplênico com síndrome torácica aguda, transfusão maciça.** O sequestro traz baço que cresce de repente e risco de choque. A síndrome torácica exige infiltrado pulmonar novo com sintoma respiratório ou febre [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]]. Nada disso está no caso.\n\nO tratamento também erra. No sequestro se transfunde pouco volume, porque o sangue preso volta à circulação e aumenta a viscosidade [[cap. 4, p. 730]].",
+   "B": "**Necrose de medula óssea.** Seria uma causa de medula parada, mas costuma vir com dor óssea intensa e queda de mais de uma linhagem. As plaquetas de 280.000/µL falam contra.\n\nA transfusão simples proposta coincide com a da resposta certa. O que muda é o diagnóstico: o vírus explica quase todas as crises aplásticas [[Pronto-Socorro USP, 4ª ed., cap. 63, p. 1180]].",
+   "C": "**Síndrome de hiper-hemólise.** Ela traz queda da hemoglobina com icterícia crescente e reticulócitos altos [[Santa Casa, 2ª ed., cap. 51, p. 667]]. A forma ligada à transfusão aparece após uma transfusão recente, e a última foi há 9 meses.\n\nImunossupressão nesta criança prolongaria uma infecção viral que a própria imunidade resolve.",
+   "D": "**Crise vaso-oclusiva com troca automatizada.** A crise vaso-oclusiva se manifesta por dor [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]], ausente aqui.\n\nA troca serve para baixar a hemoglobina S sem aumentar a viscosidade, como no acidente vascular cerebral e na síndrome torácica [[cap. 4, p. 731]]. Com hemoglobina de 4,2 g/dL, falta sangue, e a transfusão simples resolve."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4 (Hemoglobinopatias)",
+    "pagina": "724, 730 e 731 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63 (Doença falciforme)",
+    "pagina": "1180"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 51 (Abordagem da anemia falciforme nas urgências)",
+    "pagina": "667"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "28": {
+  "conceito": "Três séries baixas, medula quase só de gordura, nenhuma célula estranha. O diagnóstico é anemia aplástica. O que a questão testa vem depois: medir a gravidade e olhar para o irmão.\n\n### Medir a gravidade\n\nA forma grave exige ==medula com menos de 30% de celularidade== e pelo menos dois componentes do sangue muito comprometidos [[Nelson, 22ª ed., cap. 518, p. 3012]].\n\n| Critério | Corte da forma grave | Paciente |\n|---|---|---|\n| Neutrófilos | Menos de 500/mm³ | 380 |\n| Plaquetas | Menos de 20.000/mm³ | 16.000 |\n| Reticulócitos corrigidos | Menos de 1% | 14.000/µL, baixos para a anemia |\n| Celularidade da medula | Menos de 30% | Cerca de 10% |\n\nEle preenche com folga. Já o corte de ==200 neutrófilos== identifica a forma muito grave [[cap. 518, p. 3013]]. Estar acima dele não transforma o quadro em leve.\n\n### O que precisava ser afastado\n\nSem blastos, sem displasia, sem fibrose e com cariótipo normal, leucemia e mielodisplasia ficam improváveis. As sorologias negativas afastam as infecções que imitam o quadro. Ainda faltam pesquisa de hemoglobinúria paroxística noturna e teste de quebras cromossômicas para anemia de Fanconi [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 784]].\n\nO teste de Fanconi muda o transplante: quem tem a doença precisa de doses menores no condicionamento [[Nelson, 22ª ed., cap. 177, p. 1353]]. O irmão também deve ser investigado, por ser possível portador da mesma doença.\n\n### Escolher o tratamento\n\nA escolha depende de idade, gravidade e irmão HLA-idêntico [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 788]]. Quando ele existe, o ==transplante imediato== oferece cerca de 90% de sobrevida a longo prazo. Sem tratamento, a forma grave deixa vivos em torno de 10% após um ano [[cap. 11, p. 788]].\n\nA pressa tem outra razão: quanto mais transfusões antes do transplante, pior o resultado [[seção 26, cap. 12, p. 664]].\n\n> **Na prova:** jovem com anemia aplástica grave e irmão compatível vai direto ao transplante; imunossupressão é para quem não tem esse doador.",
+  "correta": "**B: Encaminhar para Transplante de Medula Óssea Alogênico aparentado com doador HLA-idêntico.** Doença grave, 16 anos e irmão 10/10 somam os três elementos da indicação de primeira linha [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 788]].\n\nO Nelson concorda e usa o termo tratamento de escolha para crianças e adultos jovens com doador irmão compatível [[Nelson, 22ª ed., cap. 177, p. 1353]].",
+  "incorretas": {
+   "A": "**Imunossupressão com ATG, ciclosporina e eltrombopague.** É o caminho de quem não tem irmão compatível. A resposta fica em torno de 60 a 70%, leva meses e muitos recaem [[Nelson, 22ª ed., cap. 518, p. 3012]].\n\nEm adultos, somar o eltrombopague desde o início melhora a resposta; em crianças isso não está bem estabelecido [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 789]]. Com o irmão disponível, começar por aqui adia a melhor chance de cura.",
+   "C": "**Suporte com hemocomponentes não irradiados até recuperação espontânea.** Contém dois erros. A forma grave não costuma se recuperar sozinha: sem tratamento, só cerca de 10% sobrevivem um ano [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 788]].\n\nE candidato a transplante deve receber hemocomponente irradiado e leucorreduzido [[cap. 6, p. 742]]. A transfusão entra como ponte, pelo menor número de vezes possível.",
+   "D": "**Classificar como não grave por ter mais de 200 neutrófilos.** Confunde os cortes. O limite da forma grave é 500, e ele tem 380. O de 200 separa a muito grave [[Nelson, 22ª ed., cap. 518, p. 3012, 3013]].\n\nAcompanhar sem tratar caberia, com cautela, na forma moderada. Mesmo assim, cerca de 65% dela evoluem para a grave [[cap. 518, p. 3012]].",
+   "E": "**Esplenectomia com pulsoterapia.** O raciocínio serviria a uma destruição periférica, com medula cheia e baço trabalhando demais. Neste caso, a medula tem 10% de células e o baço não é palpável.\n\nO problema é falta de produção, ligada ao ataque de linfócitos T às células-tronco [[Nelson, 22ª ed., cap. 518, p. 3012]]. Retirar o baço acrescentaria risco cirúrgico e infeccioso sem repor nada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 12 (Transplante de célula-tronco hematopoiética) e seção 27 (Hematologia e hemoterapia), cap. 6 (Medicina transfusional em pediatria) e cap. 11 (Síndrome de falência medular)",
+    "pagina": "664, 742, 784, 788 e 789 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 177 (Principles and Clinical Indications of Hematopoietic Stem Cell Transplantation) e cap. 518 (Acquired Pancytopenias)",
+    "pagina": "1353, 3012 e 3013"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "40": {
+  "alerta": "O gabarito é a D. Os livros consultados não descrevem as variantes do gene RHCE nem o anti-e em quem é \"e\" positivo. Eles confirmam a base do raciocínio: o risco alto de aloimunização na doença falciforme e o valor de fenotipar ou genotipar as hemácias antes de transfundir [[Nelson, 22ª ed., cap. 511, p. 2975]]. A explicação da variante segue a lógica imunológica do caso.",
+  "conceito": "A bolsa era compatível no papel, e o anticorpo apareceu mesmo assim. O paciente tem \"e\" na superfície das hemácias. Como fabricou um anti-e? Porque o \"e\" dele não é igual ao do doador.\n\n### O nome é o mesmo, a molécula não\n\nUm gene, o RHD, produz o antígeno D. Outro, o RHCE, produz C ou c e E ou e. A fenotipagem comum usa um soro e responde ==presente ou ausente==. Ela não percebe pequenas mudanças na proteína.\n\nSe o gene tem uma variante, falta um pedaço do antígeno habitual. O exame diz \"e positivo\". O sistema imune, ao receber hemácias com o \"e\" completo, encontra ==um pedaço que nunca viu== e produz anticorpo contra ele.\n\n### As explicações, uma a uma\n\n| Possibilidade | O que se esperaria |\n|---|---|\n| ==Antígeno \"e\" modificado== | Fenótipo positivo e aloanticorpo anti-e |\n| Autoanticorpo | Reação também com as próprias hemácias |\n| Erro de tipagem | Resultado diferente ao repetir |\n| Prova cruzada falha | Reação após a bolsa errada, sem explicar a origem |\n\n### Por que é tão comum na doença falciforme\n\nQuem tem a doença corre risco maior de formar anticorpos contra antígenos menos comuns, ==até depois de uma única transfusão== [[Nelson, 22ª ed., cap. 511, p. 2975]]. Pesam as muitas transfusões e as diferenças genéticas entre doadores e receptores.\n\nO Nelson pede compatibilidade para C, E e Kell, além de ABO e RhD, e fenótipo ou ==genótipo completo== antes de transfundir [[cap. 511, p. 2975]]. O Tratado cita a genotipagem para o grupo Rh nas hemoglobinopatias [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 723]]. É ela que revela variantes como esta.\n\n### O que muda para o adolescente\n\nA troca parcial para prevenir AVC não pode simplesmente parar. O serviço precisa genotipar o paciente, procurar doadores compatíveis e vigiar reação hemolítica tardia, ligada sobretudo a anticorpos Rh e Kell [[cap. 6, p. 748]]. O achado deve constar no cartão que ele leva a outros hospitais.\n\n> **Na prova:** anticorpo contra um antígeno Rh que o paciente parece ter, com fenótipo respeitado, sugere variante do gene.",
+  "correta": "**D: mutação no gene RHCE do paciente, levando à produção de um antígeno Rh5 modificado.** Explica os três dados ao mesmo tempo: o fenótipo \"e\" positivo, as bolsas compatíveis e o anticorpo mesmo assim.\n\nA genotipagem confirma a hipótese. O Nelson a inclui na avaliação de quem tem doença falciforme, para escolher as unidades com menor chance de aloimunizar [[Nelson, 22ª ed., cap. 511, p. 2975]].",
+  "incorretas": {
+   "A": "**Autoanticorpo induzido pelas transfusões.** Pode acontecer em quem transfunde muito, e por isso precisa ser excluído. O autoanticorpo ataca as próprias hemácias, com teste da antiglobulina direta positivo e hemólise.\n\nO caso não descreve nada disso. E há uma explicação mais direta para um anti-e específico em paciente exposto por anos ao \"e\" dos doadores.",
+   "B": "**Erro na fenotipagem do paciente.** Se o paciente fosse na verdade \"e\" negativo, o anticorpo estaria explicado. O caso, porém, afirma o fenótipo e a compatibilidade como fatos, em um programa que repete testes a cada bolsa.\n\nExiste um limite do método, que não vê a variante. Isso é diferente de erro: o exame respondeu certo a uma pergunta simples demais.",
+   "C": "**Problema em uma das provas cruzadas.** A prova cruzada procura anticorpos que já existem no soro do paciente e reagem com aquela bolsa. Ela não prevê nem impede que um anticorpo novo se forme depois.\n\nUma falha nela poderia causar hemólise em seguida à transfusão. Não explicaria por que o sistema imune estranhou um antígeno que o paciente parecia ter.",
+   "E": "**Anticorpo contra um antígeno oculto que imita o Rh5.** Propõe um mecanismo raro quando existe um conhecido. O anticorpo foi identificado como anti-e, e a exposição ao \"e\" habitual foi repetida em cada transfusão.\n\nOs livros consultados não descrevem esse mimetismo. Entre uma variante do próprio gene do paciente e um antígeno desconhecido, fique com a primeira."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 511 (Hemoglobinopathies)",
+    "pagina": "2975"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 4 (Hemoglobinopatias) e cap. 6 (Medicina transfusional em pediatria)",
+    "pagina": "723 e 748 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ }
+}
