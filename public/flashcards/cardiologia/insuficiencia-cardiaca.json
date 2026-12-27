@@ -1,0 +1,556 @@
+{
+ "area": "Cardiologia",
+ "subtema": "Insuficiência cardíaca",
+ "cartoes": [
+  {
+   "id": "icard-01",
+   "frente": "O que define insuficiência cardíaca?",
+   "verso": "Débito cardíaco que ==não basta para o que o corpo gasta==. O músculo pode até estar bom. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1268]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1268
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#o-bebe-nao-se-queixa-ele-para-de-mamar"
+  },
+  {
+   "id": "icard-02",
+   "frente": "Por que falta ar quando o ventrículo esquerdo falha?",
+   "verso": "==Congestão das veias do pulmão==, com líquido no interstício e no alvéolo. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1269]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1269
+   },
+   "questoes": [
+    "ufcspa-2025-pr-cardiologia-pediatrica-4"
+   ],
+   "resumo": "insuficiencia-cardiaca#o-bebe-nao-se-queixa-ele-para-de-mamar"
+  },
+  {
+   "id": "icard-03",
+   "frente": "Qual é a causa mais comum de insuficiência cardíaca na criança?",
+   "verso": "==Cardiopatia congênita==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1268]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1268
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#a-idade-aponta-a-causa"
+  },
+  {
+   "id": "icard-04",
+   "frente": "Por que a comunicação interventricular grande só dá sintoma semanas depois do parto?",
+   "verso": "Porque a ==resistência do pulmão cai aos poucos==, e só então o sangue o inunda. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 2",
+    "pagina": 1223
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#por-que-o-hiperfluxo-espera-semanas"
+  },
+  {
+   "id": "icard-05",
+   "frente": "Comunicação interatrial costuma causar insuficiência cardíaca no lactente?",
+   "verso": "==É raro==. O átrio esquerdo se esvazia no direito. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1220]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 2",
+    "pagina": 1220
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#por-que-o-hiperfluxo-espera-semanas"
+  },
+  {
+   "id": "icard-06",
+   "frente": "Quando a coarctação crítica descompensa, e por quê?",
+   "verso": "Na ==primeira semana==, quando o canal arterial fecha. [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 393]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 22",
+    "pagina": 393
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#por-que-a-obstrucao-nao-espera"
+  },
+  {
+   "id": "icard-07",
+   "frente": "Estenose aórtica e coarctação: sobrecarga de volume ou de pressão?",
+   "verso": "De ==pressão==. [[Urgências e emergências pediátricas 2023 Soperj, cap. 13, p. 139]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 13",
+    "pagina": 139
+   },
+   "questoes": [
+    "ufpr-2022-pediatria-22"
+   ],
+   "resumo": "insuficiencia-cardiaca#por-que-a-obstrucao-nao-espera"
+  },
+  {
+   "id": "icard-08",
+   "frente": "Qual é o esforço que revela o coração fraco no lactente?",
+   "verso": "A ==mamada==: demora, cansa, sua, vomita e para de ganhar peso. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1271]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1271
+   },
+   "questoes": [
+    "ufpr-2022-pediatria-22"
+   ],
+   "resumo": "insuficiencia-cardiaca#o-que-o-exame-mostra-em-cada-idade"
+  },
+  {
+   "id": "icard-09",
+   "frente": "Qual é o sinal mais confiável de congestão das veias do corpo no lactente?",
+   "verso": "==Fígado aumentado==. A jugular é difícil de ver nessa idade. [[Nelson, 22ª ed., cap. 491, p. 2895]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 491",
+    "pagina": 2895
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#o-figado-e-o-pescoco-do-bebe"
+  },
+  {
+   "id": "icard-10",
+   "frente": "O edema não aparece no lactente. O que o denuncia?",
+   "verso": "==Ganho rápido de peso==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1271]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1271
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#o-figado-e-o-pescoco-do-bebe"
+  },
+  {
+   "id": "icard-11",
+   "frente": "Cinco meses, 68 respirações por minuto, FC de 200, fígado grande. Quais sinais o TEP usou para caracterizar a insuficiência cardíaca?",
+   "verso": "==Taquipneia e hepatomegalia==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1271]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1271
+   },
+   "questoes": [
+    "tep-2003-51"
+   ],
+   "resumo": "insuficiencia-cardiaca#o-lactente-de-2003"
+  },
+  {
+   "id": "icard-12",
+   "frente": "Ortopneia é queixa frequente no lactente?",
+   "verso": "==Não==. É queixa da criança maior. [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 388]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 22",
+    "pagina": 388
+   },
+   "questoes": [
+    "ses-df-2014-pediatria-84"
+   ],
+   "resumo": "insuficiencia-cardiaca#o-lactente-de-2003"
+  },
+  {
+   "id": "icard-13",
+   "frente": "O que separa a classe II da III de ROSS no lactente?",
+   "verso": "O ==crescimento==: na II ele ainda ganha peso, na III não. [[Urgências e emergências pediátricas 2023 Soperj, cap. 13, p. 140]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 13",
+    "pagina": 140
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#o-degrau-que-a-banca-cobra"
+  },
+  {
+   "id": "icard-14",
+   "frente": "Lactente chiando sem coriza, que já cansava antes. Qual exame ajuda a separar coração de broncoespasmo?",
+   "verso": "==BNP==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1273]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1273
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#a-frase-que-muda-o-diagnostico"
+  },
+  {
+   "id": "icard-15",
+   "frente": "Linhas B no ultrassom de tórax de um lactente com fígado grande: o que indicam?",
+   "verso": "==Congestão do pulmão==. Apoiam o diurético. [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 400]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 22",
+    "pagina": 400
+   },
+   "questoes": [
+    "unicamp-2023-8"
+   ],
+   "resumo": "insuficiencia-cardiaca#se-o-volume-piorou-volte-ao-comeco"
+  },
+  {
+   "id": "icard-16",
+   "frente": "A partir de quanto o índice cardiotorácico sugere cardiomegalia?",
+   "verso": "Acima de ==0,6 no recém-nascido== e de ==0,55 na criança==. [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 397]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 22",
+    "pagina": 397
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#quando-o-coracao-e-grande-na-radiografia"
+  },
+  {
+   "id": "icard-17",
+   "frente": "Qual cardiopatia congestiona o pulmão com coração de tamanho normal?",
+   "verso": "==Drenagem anômala total das veias pulmonares obstrutiva==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1271]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1271
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#quando-o-coracao-e-grande-na-radiografia"
+  },
+  {
+   "id": "icard-18",
+   "frente": "PR curto com QRS enorme no lactente lembra qual doença?",
+   "verso": "==POMPE==. [[Nelson, 22ª ed., cap. 488, p. 2884]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 488",
+    "pagina": 2884
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#o-eletro-procura-a-causa-que-tem-tratamento"
+  },
+  {
+   "id": "icard-19",
+   "frente": "Quais valores do eco indicam disfunção sistólica na criança?",
+   "verso": "Encurtamento abaixo de ==25%== ou ejeção abaixo de ==55%==. [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 398]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 22",
+    "pagina": 398
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#o-eco-mede-e-da-o-nome"
+  },
+  {
+   "id": "icard-20",
+   "frente": "Infecção respiratória há duas semanas, ritmo em três tempos, fígado grande, coração grande, sem sopro. Diagnóstico?",
+   "verso": "==Miocardite==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1264]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 4",
+    "pagina": 1264
+   },
+   "questoes": [
+    "tep-2002-38"
+   ],
+   "resumo": "insuficiencia-cardiaca#miocardite-o-resfriado-que-nao-passou"
+  },
+  {
+   "id": "icard-21",
+   "frente": "Cinco meses, 190 batimentos em repouso, 37,2 °C, estertores, fígado grande, cardiomegalia. Bronquiolite ou miocardite?",
+   "verso": "==Miocardite==. Bronquiolite não aumenta o coração. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1264]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 4",
+    "pagina": 1264
+   },
+   "questoes": [
+    "tep-2012-30"
+   ],
+   "resumo": "insuficiencia-cardiaca#miocardite-o-resfriado-que-nao-passou"
+  },
+  {
+   "id": "icard-22",
+   "frente": "Vômito sem diarreia, dor na barriga e taquicardia sem explicação. Em que pensar?",
+   "verso": "==Miocardite==. [[Urgências e emergências pediátricas 2023 Soperj, cap. 24, p. 260]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 24",
+    "pagina": 260
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#por-que-ela-engana"
+  },
+  {
+   "id": "icard-23",
+   "frente": "Frequência cardíaca normal exclui miocardite?",
+   "verso": "==Não==. Em um estudo, 66% tinham frequência normal. [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 416]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 23",
+    "pagina": 416
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#por-que-ela-engana"
+  },
+  {
+   "id": "icard-24",
+   "frente": "Qual é o achado mais comum no eletrocardiograma da miocardite?",
+   "verso": "==Taquicardia sinusal com alteração de ST-T==. [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 418]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 23",
+    "pagina": 418
+   },
+   "questoes": [
+    "ses-df-2014-pediatria-83"
+   ],
+   "resumo": "insuficiencia-cardiaca#o-que-confirma"
+  },
+  {
+   "id": "icard-25",
+   "frente": "No eco, o que diferencia a miocardite aguda da cardiomiopatia dilatada?",
+   "verso": "Na aguda, o ventrículo contrai mal e ==ainda não dilatou muito==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1265]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 4",
+    "pagina": 1265
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#o-que-confirma"
+  },
+  {
+   "id": "icard-26",
+   "frente": "Átrios enormes sobre ventrículos de tamanho normal: qual cardiomiopatia?",
+   "verso": "==Restritiva==. [[Nelson, 22ª ed., cap. 488, p. 2886]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 488",
+    "pagina": 2886
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#cardiomiopatias-o-musculo-largo-o-grosso-e-o-duro"
+  },
+  {
+   "id": "icard-27",
+   "frente": "Qual diferencial da cardiomiopatia restritiva se resolve com cirurgia?",
+   "verso": "==Pericardite constritiva==. [[Nelson, 22ª ed., cap. 488, p. 2886]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 488",
+    "pagina": 2886
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#restritiva-ventriculo-normal-atrios-gigantes"
+  },
+  {
+   "id": "icard-28",
+   "frente": "Quente e úmido: qual é a droga?",
+   "verso": "==Furosemida==. [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 423]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 23",
+    "pagina": 423
+   },
+   "questoes": [
+    "ses-pe-2012-grupo-04-pediatria-40"
+   ],
+   "resumo": "insuficiencia-cardiaca#quente-ou-frio-seco-ou-umido-o-perfil-escolhe-a-droga"
+  },
+  {
+   "id": "icard-29",
+   "frente": "Frio e úmido: qual é a droga preferida?",
+   "verso": "==Milrinona==, com ajuste da volemia. [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 424]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 23",
+    "pagina": 424
+   },
+   "questoes": [
+    "ufpr-2021-pediatria-31"
+   ],
+   "resumo": "insuficiencia-cardiaca#quente-ou-frio-seco-ou-umido-o-perfil-escolhe-a-droga"
+  },
+  {
+   "id": "icard-30",
+   "frente": "Qual é a dose inicial de furosemida na veia pelo Tratado?",
+   "verso": "==0,5 a 1 mg/kg/dose==, a cada 4 a 12 h. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1274]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1274
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#umido-tire-agua"
+  },
+  {
+   "id": "icard-31",
+   "frente": "Qual inotrópico inibe a fosfodiesterase III e reduz a pós-carga?",
+   "verso": "==Milrinona==. [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 404]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 22",
+    "pagina": 404
+   },
+   "questoes": [
+    "ses-pe-2025-grupo-04-pediatria-9"
+   ],
+   "resumo": "insuficiencia-cardiaca#frio-ajude-a-bomba-e-abra-a-saida"
+  },
+  {
+   "id": "icard-32",
+   "frente": "Baixo débito com hipotensão importante: qual droga?",
+   "verso": "==Adrenalina==. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1274]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1274
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#frio-ajude-a-bomba-e-abra-a-saida"
+  },
+  {
+   "id": "icard-33",
+   "frente": "Qual é o alvo de saturação no recém-nascido com fluxo do corpo dependente do canal?",
+   "verso": "==85 a 90%==. Acima de 95% é desequilíbrio. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 982]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 14",
+    "pagina": 982
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#oxigenio-nao-e-inofensivo"
+  },
+  {
+   "id": "icard-34",
+   "frente": "O que vale tanto quanto os fármacos no tratamento, segundo a prova de Pernambuco?",
+   "verso": "==Oferta hídrica cuidadosa e temperatura controlada==. [[Urgências e emergências pediátricas 2023 Soperj, cap. 13, p. 143]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 13",
+    "pagina": 143
+   },
+   "questoes": [
+    "ses-pe-2021-grupo-04-pediatria-5"
+   ],
+   "resumo": "insuficiencia-cardiaca#oxigenio-volume-e-o-que-se-faz-antes-da-droga"
+  },
+  {
+   "id": "icard-35",
+   "frente": "Como o captopril ajuda no shunt da esquerda para a direita?",
+   "verso": "==Reduz a pós-carga==: o sangue sai mais fácil pela aorta. [[Urgências e emergências pediátricas 2023 Soperj, cap. 13, p. 144]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 13",
+    "pagina": 144
+   },
+   "questoes": [
+    "uepa-2023-pediatria-46"
+   ],
+   "resumo": "insuficiencia-cardiaca#captopril-por-que-ajuda-ate-no-hiperfluxo"
+  },
+  {
+   "id": "icard-36",
+   "frente": "Em quais duas lesões não se usa captopril?",
+   "verso": "==Coarctação da aorta== e ==estenose de artéria renal==. [[Emergências Santa Casa, 2ª ed., cap. 16, p. 251]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 16",
+    "pagina": 251
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#captopril-por-que-ajuda-ate-no-hiperfluxo"
+  },
+  {
+   "id": "icard-37",
+   "frente": "Em quais situações não se inicia betabloqueador?",
+   "verso": "==Fase aguda, bradicardia e bloqueio atrioventricular==. [[Pronto-Socorro USP, 4ª ed., cap. 22, p. 407]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 22",
+    "pagina": 407
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#betabloqueador-e-droga-de-quem-esta-estavel"
+  },
+  {
+   "id": "icard-38",
+   "frente": "A digoxina é rotina na insuficiência cardíaca da criança?",
+   "verso": "==Não==. O Tratado não a recomenda para isso. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1276]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 5",
+    "pagina": 1276
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#digoxina-ainda-cai-quase-nao-se-usa"
+  },
+  {
+   "id": "icard-39",
+   "frente": "Quais alterações do sangue favorecem a intoxicação digitálica?",
+   "verso": "==Potássio baixo, magnésio baixo e cálcio alto==. [[Nelson, 22ª ed., cap. 491, p. 2900]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 491",
+    "pagina": 2900
+   },
+   "questoes": [],
+   "resumo": "insuficiencia-cardiaca#vomito-em-quem-toma-digoxina"
+  },
+  {
+   "id": "icard-40",
+   "frente": "Lactente cardiopata e muito desnutrido: como alimentar?",
+   "verso": "==Restrição hídrica com dieta de alta densidade calórica==. [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 10, p. 505]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24, cap. 10",
+    "pagina": 505
+   },
+   "questoes": [
+    "tep-2013-38"
+   ],
+   "resumo": "insuficiencia-cardiaca#as-duas-respostas-do-tep"
+  }
+ ]
+}
