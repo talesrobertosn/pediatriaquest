@@ -1,0 +1,1027 @@
+{
+ "16": {
+  "conceito": "Diarreia aguda em criança pequena é, na maior parte das vezes, infecção por vírus. Entre os vírus, um nome lidera há décadas, e saber disso orienta a hidratação, a vacina e a decisão de não dar antibiótico.\n\n### Quem são os agentes\n\nAs causas infecciosas se dividem em vírus, bactérias e protozoários. Os mais prevalentes são os vírus, e o rotavírus é o ==principal responsável por episódios de diarreia aguda==, tanto em países desenvolvidos quanto naqueles em desenvolvimento [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1569]]. Essa ocorrência universal tem explicação: basta uma pequena carga viral para adoecer.\n\nBactérias e parasitas ganham espaço nos países em desenvolvimento, com pico nas estações quentes e chuvosas [[cap. 4, p. 1569]]. Um estudo com crianças menores de 5 anos de 16 países, feito com PCR nas fezes, encontrou o rotavírus no topo, seguido da E. coli enteroagregativa e do norovírus [[Pronto-Socorro USP, 4ª ed., cap. 32, p. 560]].\n\n### Pistas do agente\n\n| Quadro | O que sugere |\n|---|---|\n| Fezes aquosas e abundantes, sem sangue, com vômitos | Vírus |\n| Dor abdominal forte, sangue ou muco, tenesmo | Bactéria |\n| Surto por água ou alimento, em qualquer idade | Norovírus |\n\nAs duas primeiras linhas vêm do livro da USP [[cap. 32, p. 561]], e a terceira, do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1569]]. No rotavírus, os ==vômitos aparecem em cerca de 90% dos casos== e costumam vir antes da diarreia [[Santa Casa, 2ª ed., cap. 24, p. 335]].\n\n### O que a vacina mudou\n\nA vacinação reduziu hospitalizações e mortes por diarreia aguda [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1574]]. Nos Estados Unidos, depois dela, o norovírus passou a liderar entre as crianças que procuram atendimento [[Nelson, 22ª ed., cap. 387, p. 2355]]. Guarde essa mudança como tendência, e não como regra para o Brasil: em escala mundial o ==rotavírus continua como a causa mais comum== [[cap. 387, p. 2355]].\n\n### E na prática?\n\nDescobrir o vírus raramente muda a conduta. O que salva é avaliar a hidratação e oferecer soro oral. Como a maioria dos quadros se resolve sozinha, o uso criterioso de antibiótico evita resistência e complicações [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]].\n\n> **Na prova:** menor de 5 anos, diarreia aguda, causa mais comum: rotavírus.",
+  "correta": "**A: Rotavírus.** É o agente que o Tratado aponta como principal responsável pelos episódios de diarreia aguda, em países ricos e pobres [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1569]]. O protocolo da Santa Casa atribui a ele cerca de 20 a 40% dos casos [[Santa Casa, 2ª ed., cap. 24, p. 335]].\n\nA criança típica vomita primeiro, evacua muito líquido em seguida e desidrata depressa.",
+  "incorretas": {
+   "B": "**Ameba.** A Entamoeba histolytica está na lista dos parasitas que causam diarreia aguda [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1570]], porém fica atrás dos vírus em frequência.\n\nO aluno a escolhe por associar diarreia no Brasil a falta de saneamento. Quando a amebíase é o diagnóstico, o tratamento é específico, com metronidazol [[cap. 4, p. 1573]], e por isso ela não deve ser presumida em toda diarreia.",
+   "C": "**Salmonella.** Causa diarreia, sim, e aparece entre as principais bactérias do quadro de agentes [[Pronto-Socorro USP, 4ª ed., cap. 32, p. 560]]. Como grupo, as bactérias perdem para os vírus.\n\nUm detalhe útil: o antibiótico pode prolongar a diarreia por Salmonella [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]]. Isso é mais um motivo para não tratar toda diarreia com antimicrobiano.",
+   "D": "**Escherichia coli.** É a errada mais tentadora. Somados os vários tipos, ela tem peso grande nos países em desenvolvimento, e a forma enteroagregativa veio logo depois do rotavírus no estudo de 16 países [[Pronto-Socorro USP, 4ª ed., cap. 32, p. 560]].\n\nSe a pergunta fosse sobre a principal causa bacteriana, ela seria uma boa resposta. Como o enunciado fala da causa principal entre todas, vence o vírus."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1569 a 1574 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 32 (Diarreia aguda)",
+    "pagina": "560 e 561"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 24 (Doença diarreica na infância)",
+    "pagina": "335"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 387 (Acute Gastroenteritis in Children)",
+    "pagina": "2355"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Duas vacinas cabem na maternidade: BCG e hepatite B. O que separa uma da outra, nesta pergunta, é um número: o peso.\n\n### O limite de 2 kg\n\nA BCG é aplicada em dose única, por via intradérmica, no braço direito, de preferência ainda na maternidade, ==desde que o recém-nascido tenha pelo menos 2.000 gramas== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]]. O calendário 2025/2026 da SBP mantém a exigência de peso e pede que ela seja feita o mais cedo possível [[SBP, Calendário de Vacinação da SBP 2025/2026, p. 2]].\n\nPara o prematuro isso cria uma exceção. As outras vacinas seguem a idade cronológica, e ==a BCG espera o peso== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 3, p. 44]].\n\n### Para que serve\n\nA proteção mais consistente é contra as formas que se espalham pelo sangue, a tuberculose miliar e a meningoencefalite. Contra a forma pulmonar os estudos variam muito, de 0 a 80% [[cap. 1, p. 25]]. Vacina-se cedo porque o bebê é quem mais corre risco dessas formas graves.\n\n### As duas vacinas lado a lado\n\n| | BCG | Hepatite B |\n|---|---|---|\n| Via do raciocínio | Peso | Relógio |\n| Momento | Ao nascer, com 2 kg ou mais | Nas primeiras horas de vida |\n| Objetivo | Evitar tuberculose grave | Evitar a transmissão da mãe para o filho |\n| Doses | Uma | Esquema com várias doses |\n\nO Ministério da Saúde indica a BCG ao nascer e, se isso não ocorrer, na primeira visita ao serviço, ==até 30 dias após o nascimento== [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 10]]. É daí que sai o \"antes de um mês de vida\" do enunciado.\n\n### Perdeu o prazo?\n\nAinda dá tempo. A criança não vacinada pode receber a dose até 4 anos, 11 meses e 29 dias, se estiver assintomática e sem sinais de imunodepressão [[p. 10]]. Quem não formou cicatriz não precisa repetir [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]].\n\nPor ser vacina viva, ela é adiada ou contraindicada diante de suspeita de imunodeficiência, ou quando a mãe usou imunobiológicos na gestação [[cap. 1, p. 25]].\n\n> **Na prova:** peso mínimo de 2 kg na maternidade é a marca da BCG.",
+  "correta": "**B: BCG.** É a única da lista cuja aplicação depende de o bebê ter pelo menos 2.000 g [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]]. O prazo de até 30 dias também combina com ela [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 10]].\n\nJunte as três pistas do enunciado, que são recém-nascido, 2 kg e primeiro mês, e a resposta aparece.",
+  "incorretas": {
+   "A": "**Hepatite B.** É a pegadinha da questão, pois também se aplica ao nascer. A pressa dela é outra: nas primeiras 24 horas, para impedir a transmissão da mãe para o filho [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]].\n\nEla não aguarda os 2 kg. O peso baixo muda só o número de doses: quem nasce com 2 kg ou menos recebe uma a mais [[SBP, Calendário de Vacinação da SBP 2025/2026, p. 2]]. Seria a resposta se o enunciado falasse em primeiras horas de vida, sem mencionar peso mínimo.",
+   "C": "**DTPa.** Protege contra difteria, tétano e coqueluche, e começa mais tarde. No calendário da SBP a primeira marcação da tríplice bacteriana aparece aos 2 meses, e não ao nascer [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 33]].\n\nNo prematuro, a forma acelular é a preferida, porque a combinação com a versão de células inteiras preocupa pelo risco de apneia e bradicardia [[cap. 3, p. 44]]. Mesmo assim, o começo segue a idade cronológica.",
+   "D": "**Hib.** A vacina contra o Haemophilus influenzae tipo b também começa aos 2 meses, na mesma visita da tríplice bacteriana [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 33]].\n\nNa rede pública ela vem dentro da pentavalente, junto com a hepatite B. Esse parentesco confunde, mas a dose de hepatite B da maternidade é isolada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança) e cap. 3 (Imunização do prematuro)",
+    "pagina": "25, 33 e 44 da edição digital"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Calendário de Vacinação",
+    "edicao": "2025/2026",
+    "capitulo": "Notas explicativas, BCG",
+    "pagina": "2"
+   },
+   {
+    "livro": "Ministério da Saúde, Calendário Nacional de Vacinação",
+    "edicao": "2026",
+    "capitulo": "Vacina BCG",
+    "pagina": "10"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "18": {
+  "alerta": "O gabarito oficial é 4 meses, e ele só se sustenta como idade corrigida e como limite mais precoce. O Tratado da SBP recomenda, no prematuro, começar depois dos 6 meses de idade cronológica e entre 4 e 6 meses de idade corrigida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 1002]]. Para \"comorbidades\" em geral, os livros usados não trazem uma idade diferente. Não leve o número 4 para o bebê a termo saudável: para ele valem 6 meses.",
+  "conceito": "O bebê que nasceu antes da hora tem duas idades. Qual delas usar para oferecer a primeira papa é a dúvida que esta questão explora.\n\n### Idade cronológica e idade corrigida\n\nA cronológica conta desde o parto. A corrigida desconta as semanas que faltaram para o termo. Um bebê de 32 semanas nasceu 8 semanas antes das 40: aos 6 meses de vida, ele tem cerca de 4 meses corrigidos.\n\nO Tratado usa as duas ao mesmo tempo. No prematuro, a alimentação complementar começa ==após 6 meses de idade cronológica e entre 4 e 6 meses de idade corrigida== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 1002]]. A regra vale para quem mama no peito e para quem usa fórmula.\n\n### O corpo dá o sinal\n\nO número é só o começo da conversa. A decisão é individual e depende do neurodesenvolvimento. O bebê está pronto quando [[cap. 15, p. 1002]]:\n\n- tem tônus e postura para ficar sentado;\n- leva para trás a papa colocada na frente da língua;\n- faz movimentos de mastigação;\n- controla a abertura da boca para receber a colher.\n\nSem essas habilidades, a colher vira luta. Por isso dois bebês com a mesma idade corrigida podem começar em semanas diferentes, e isso está certo. Vale examinar o bebê sentado no colo e perguntar como ele reage quando vê a família comer. Nos nascidos com menos de 34 semanas, a maturidade digestiva, imunológica e neurológica também entra na conta [[cap. 15, p. 997]].\n\n### Comparando os bebês\n\n| Situação | Quando começar |\n|---|---|\n| A termo, saudável | Por volta de 6 meses |\n| Prematuro | Depois de 6 meses cronológicos, com 4 a 6 meses corrigidos |\n\nA primeira linha está no capítulo de alimentação [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 2, p. 401]]. O leite continua nas duas situações.\n\n### Como começar\n\nPapa amassada, na colher, com aumento gradual da consistência. No esquema do Tratado, o 6º mês corrigido traz a papa de frutas e a primeira papa principal; o 7º e o 8º trazem a segunda; aos 12 meses a criança chega à comida da família [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 1002]]. ==Deixe o bebê tocar a comida==: explorar texturas com as mãos faz parte do aprendizado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 1002]].\n\n> **Na prova:** prematuro e comida sólida pedem idade corrigida, de 4 a 6 meses, com sinais de prontidão.",
+  "correta": "**C: 4 meses.** O gabarito oficial é esta opção. Ela corresponde ao limite inferior da faixa de 4 a 6 meses de idade corrigida citada no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 1002]].\n\nA palavra \"aceitável\" ajuda a entender a banca: ela procura o mínimo tolerado, e não a idade ideal. Entre as opções, é a única dentro da faixa.",
+  "incorretas": {
+   "A": "**2 meses.** Nessa idade o bebê ainda está começando a sustentar a cabeça quando fica de bruços [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 138]]. Falta o controle de tronco e de boca que a colher exige.\n\nNo prematuro a situação é pior, porque 2 meses de vida podem equivaler a uma idade corrigida próxima de zero. Leite materno ou fórmula é tudo de que ele precisa.",
+   "B": "**3 meses.** Continua abaixo do limite inferior, seja qual for a forma de contar a idade. O Tratado alerta que a introdução antecipada de alimentos está entre as práticas que aumentam o risco de carências e de excessos [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 2, p. 400]].\n\nHá quem marque esta opção pensando que o bebê pequeno precisa de comida para ganhar peso. Nesse caso, o caminho é ajustar o leite.",
+   "D": "**9 meses.** Aqui o erro é o atraso. A partir dos 6 meses o leite sozinho deixa de cobrir as necessidades [[Santa Casa, 2ª ed., cap. 78, p. 957]].\n\nNo esquema do prematuro, com 7 a 8 meses corrigidos a criança já recebe a segunda papa principal [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 1002]]. Quem começa aos 9 meses perde etapas de sabor, textura e mastigação que a criança deveria estar vencendo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 15 (Integração do cuidado hospitalar ao ambulatorial); seção 2, cap. 2 (Vigilância do desenvolvimento)",
+    "pagina": "138, 997 e 1002 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 2 (Alimentação em diferentes fases da vida)",
+    "pagina": "400 e 401 da edição digital"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 78 (Alimentação no primeiro ano de vida)",
+    "pagina": "957"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "19": {
+  "conceito": "Febre assusta mais do que faz mal. A SBP chama esse medo de febrefobia, e boa parte da consulta consiste em trocar o susto por observação [[SBP, Abordagem da Febre Aguda em Pediatria, 2025, p. 1]].\n\n### O que é febre\n\nO hipotálamo funciona como um termostato. Na infecção, a prostaglandina E2 eleva o ponto de ajuste, e o corpo passa a produzir e guardar calor [[p. 3]]. Pela axila, considera-se febre a partir de ==37,5 °C== [[p. 4]].\n\nÉ diferente da hipertermia, em que o termostato está normal e o corpo não consegue perder calor, como no excesso de roupa. Essa distinção explica a conduta. O antitérmico reduz a prostaglandina e devolve o termostato ao lugar [[p. 9]]. O resfriamento por fora não mexe no ajuste, e o corpo responde com calafrio para recuperar o calor.\n\n### Quando dar o antitérmico\n\nNão há um número que obrigue a medicar. A indicação é o ==desconforto evidente==: choro intenso, irritabilidade, menos atividade, menos apetite ou sono ruim [[p. 5]]. Uma criança com 38,3 °C que brinca e bebe água pode ser só observada.\n\n| Dúvida da família | Resposta da SBP |\n|---|---|\n| Qual remédio? | Paracetamol, dipirona ou ibuprofeno |\n| Posso alternar dois? | Não, aumenta o risco de superdose |\n| E o ácido acetilsalicílico? | Não, pelo risco de síndrome de Reye |\n| Compressa ajuda? | Não é recomendada na febre comum |\n| Previne convulsão? | Não |\n\nAs respostas são do documento da própria sociedade [[p. 5, 6]]. A última surpreende: o antitérmico dado para prevenir crise febril ==não funcionou melhor que placebo== nos estudos reunidos [[p. 6]].\n\n### O que vigiar\n\nA altura da febre não mede a gravidade, com uma ressalva para os menores de 3 meses com exames alterados [[p. 5]]. Olhe a criança: atividade, resposta aos estímulos, respiração, hidratação e ==enchimento capilar acima de 3 segundos==, que é sinal de alerta [[p. 6]].\n\nNo menor de 1 mês, o único antitérmico recomendado é o paracetamol [[p. 5]], e a avaliação médica não pode esperar, já que o protocolo indica internação para investigar [[p. 7]].\n\n> **Na prova:** trate a criança desconfortável, e não o termômetro.",
+  "correta": "**B: Vigiar a temperatura e dar antipirético, se necessário.** O \"se necessário\" é o que torna a frase correta. A SBP condiciona o remédio ao desconforto, sem um valor fixo de temperatura [[SBP, Abordagem da Febre Aguda em Pediatria, 2025, p. 8]].\n\nVigiar inclui o estado geral, e não só o termômetro.",
+  "incorretas": {
+   "A": "**Dar anticonvulsivante como profilaxia.** A maioria das crises febris é breve e se resolve sozinha. Remédio de uso contínuo em geral não é prescrito, porque não reduz o risco de epilepsia e os efeitos adversos superam o benefício [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]].\n\nO anticrise tem lugar durante a crise que passa de 5 minutos [[cap. 1, p. 292]].",
+   "C": "**Levar a criança ao pediatra antes de dar qualquer remédio.** Parece a opção mais prudente, mas atrasa o alívio de uma criança desconfortável. O antitérmico na dose certa pode ser dado em casa.\n\nA procura imediata é obrigatória no bebê muito novo ou na presença de sinais de gravidade, como prostração e má perfusão. Nos menores de 30 dias, o protocolo prevê internação e exames [[SBP, Abordagem da Febre Aguda em Pediatria, 2025, p. 7]].",
+   "D": "**Administrar compressas frias com álcool, inicialmente.** Tem dois erros. O resfriamento físico baixa pouco a temperatura, por pouco tempo, e provoca calafrios e irritação [[SBP, Abordagem da Febre Aguda em Pediatria, 2025, p. 8]].\n\nO álcool piora a escolha: a orientação da Soperj, até na crise febril, é não usar compressa gelada nem com álcool [[Urgências e emergências pediátricas 2023 Soperj, cap. 20, p. 217]]. Métodos físicos ficam para a hipertermia de 40 °C ou mais com alteração neurológica [[SBP, Abordagem da Febre Aguda em Pediatria, 2025, p. 5]]."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Abordagem da Febre Aguda em Pediatria e reflexões sobre a febre nas arboviroses",
+    "edicao": "Documento científico nº 206, maio de 2025",
+    "capitulo": "Fisiopatologia, avaliação e tratamento da febre",
+    "pagina": "1 a 8"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 1 (Crise febril)",
+    "pagina": "292 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 20 (Crise epiléptica)",
+    "pagina": "217"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Peso, altura e perímetro cefálico são medidos em toda consulta por um motivo simples: a criança muda depressa, e o desvio precisa ser visto enquanto ainda dá para corrigir.\n\n### Para que se acompanha\n\nO Tratado lista cinco objetivos na avaliação do crescimento: acompanhar a normalidade, diagnosticar os desvios, promover estímulo e intervenção precoces, impedir que o problema avance e garantir o pleno desenvolvimento [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 132]]. Todos giram em torno de uma ideia, a de ==perceber cedo o que saiu do trilho==.\n\nNo desenvolvimento é igual. Cabe ao pediatra validar o que está adequado e identificar atrasos ou alterações para encaminhar. Essa avaliação entra em ==todas as consultas de puericultura== [[cap. 2, p. 137]].\n\n### Vigiar, triar e avaliar\n\nSão três degraus, e a prova gosta de misturá-los.\n\n| Etapa | O que é | Para quem |\n|---|---|---|\n| Vigilância | Observação e perguntas na consulta de rotina | Todas |\n| Triagem | Escala validada, aplicada periodicamente | Todas, com mais frequência nas de alto risco |\n| Avaliação | Exame aprofundado do desenvolvimento | Quem teve alteração |\n\nAs duas primeiras são oferecidas a todas as crianças, com ou sem fator de risco [[seção 4, cap. 5, p. 374]]. Na lista de marcos do CDC, ==a falta de um único marco== já pede uma ferramenta de triagem validada [[seção 2, cap. 2, p. 137]].\n\n### O que olhar\n\nO desenvolvimento reúne domínios que se influenciam: sensorial, motor, linguagem, social, adaptativo, emocional e cognitivo [[cap. 2, p. 137]]. A criança que não fala pode ter perda auditiva, e a que não anda pode ter um problema neurológico. Por isso ninguém é avaliado por um domínio só.\n\nNo crescimento, uma medida isolada diz pouco. O que informa é a sequência colocada na curva, comparada com o alvo genético [[cap. 2, p. 132]]. No prematuro, use a idade corrigida até os 2 anos [[seção 4, cap. 1, p. 344]].\n\n### Por que a pressa\n\nProblemas de linguagem atingem pelo menos 10% das crianças, e a identificação precoce permite tratar antes [[Nelson, 22ª ed., cap. 28, p. 178]].\n\n> **Na prova:** acompanhar serve para detectar o desvio cedo, em qualquer área.",
+  "correta": "**D: Detectar alterações no desenvolvimento.** É a mais abrangente das quatro. Cobre o que o Tratado pede do pediatra em cada consulta: reconhecer o normal, diagnosticar atrasos ou alterações e encaminhar [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 137]].\n\nAs outras opções descrevem ganhos reais do acompanhamento, mas cada uma cuida de um pedaço. Quando a banca pede o \"principal objetivo\", procure a resposta que contém as demais.",
+  "incorretas": {
+   "A": "**Identificar doenças crônicas.** Acontece com frequência: a curva que cai pode ser a primeira pista de doença celíaca, renal ou hormonal.\n\nSó que a doença crônica é uma das causas do desvio, e não a razão de acompanhar toda criança. A maioria não tem doença alguma, e nela o acompanhamento serve para confirmar que o crescimento está normal, o primeiro objetivo da lista do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 132]].",
+   "B": "**Prevenir a obesidade.** O índice de massa corporal faz parte da avaliação obrigatória nas consultas [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 133]], e a curva mostra o ganho excessivo cedo.\n\nÉ um benefício parcial. Olhar só para a obesidade deixaria de fora a baixa estatura, a desnutrição, a alteração do perímetro cefálico e todos os marcos do desenvolvimento. Seria a resposta se a pergunta fosse sobre o papel do IMC.",
+   "C": "**Diagnosticar variações comportamentais.** O comportamento é observado, e transtornos como o do espectro autista podem ser reconhecidos nessa vigilância [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1, p. 126]].\n\nA frase falha em dois pontos: restringe o olhar a um único domínio e fala em \"variações\", palavra que inclui o que é normal. O alvo é a alteração que precisa de ajuda."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 2, cap. 1 (Puericultura contemporânea) e cap. 2 (Vigilância do crescimento e do desenvolvimento); seção 4, cap. 1 (Etapas do desenvolvimento) e cap. 5 (Escalas de triagem)",
+    "pagina": "126, 132, 133, 137, 344 e 374 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 28 (Developmental and Behavioral Surveillance and Screening)",
+    "pagina": "178"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "21": {
+  "conceito": "Aqui a banca cobra uma contagem. Quem decora o número esquece; quem entende a sequência de idades reconstrói a resposta na hora.\n\n### Contando as consultas\n\nO Tratado da SBP traz os intervalos recomendados. No primeiro ano, as idades são: ==1ª semana, 1, 2, 3 e 4 meses== [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1, p. 126]], depois 5, 6, 9 e 12 meses [[cap. 1, p. 127]].\n\nSome: uma na primeira semana, seis mensais do 1º ao 6º mês, uma aos 9 e uma aos 12. Dá nove.\n\n### SBP e Ministério são diferentes\n\n| Idade | SBP | Ministério da Saúde |\n|---|---|---|\n| 1ª semana | Sim | Sim |\n| 1 mês | Sim | Sim |\n| 2 meses | Sim | Sim |\n| 3 meses | Sim | Não |\n| 4 meses | Sim | Sim |\n| 5 meses | Sim | Não |\n| 6, 9 e 12 meses | Sim | Sim |\n| Total no 1º ano | 9 | 7 |\n\nA coluna do Ministério vem da Caderneta da Criança [[Ministério da Saúde, Caderneta da Criança, Menina, 2020, p. 17]]. A diferença está ==no 3º e no 5º mês==. Leia sempre de quem é a recomendação pedida no enunciado.\n\n### Por que tantas no começo\n\nO primeiro semestre concentra as mudanças mais rápidas. O bebê ganha cerca de 30 g por dia até os 3 meses e 20 g por dia dos 3 aos 6 [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 133]]. Um mês sem avaliação é bastante tempo nessa fase. A cabeça também cresce depressa, 2 cm por mês no primeiro trimestre [[cap. 2, p. 133]], e uma curva de perímetro cefálico só faz sentido com medidas próximas.\n\nA primeira consulta vem cedo porque nela se vê a mamada, a perda de peso esperada, a icterícia e a segurança da família. As mensais acompanham o aleitamento exclusivo, e a do 6º mês prepara a chegada dos alimentos.\n\n### Depois do primeiro ano\n\nO ritmo diminui: 15, 18 e 24 meses, a cada seis meses até os 4 anos e ==uma vez por ano a partir dos 5== [[cap. 1, p. 126, 127]]. O calendário começa antes do parto, com uma consulta no terceiro trimestre da gestação, de preferência entre 32 e 36 semanas [[cap. 1, p. 126]].\n\nÉ o mínimo para a criança saudável. Prematuridade, ganho de peso ruim ou família insegura pedem retornos extras.\n\n> **Na prova:** primeira semana, todo mês até o 6º, depois 9 e 12: nove consultas.",
+  "correta": "**C: 9.** É a soma das idades da tabela da SBP para o primeiro ano: 1ª semana, 1, 2, 3, 4, 5, 6, 9 e 12 meses [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1, p. 126, 127]].\n\nA consulta do pré-natal não entra na conta, porque o enunciado fala do primeiro ano de vida do bebê.",
+  "incorretas": {
+   "A": "**3.** Deixaria intervalos de meses justamente quando o bebê muda mais rápido. Um problema de mamada, uma cabeça que cresce rápido demais ou um atraso motor passariam sem ser vistos.\n\nO número lembra o ritmo de uma fase posterior: entre 12 e 24 meses, as idades previstas são 15, 18 e 24 meses [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1, p. 126, 127]].",
+   "B": "**6.** Pode vir de quem conta apenas as mensais do primeiro semestre e esquece a da 1ª semana, a dos 9 e a dos 12 meses.\n\nQuem marca seis costuma perceber o erro ao escrever as idades em fila, exercício que leva dez segundos na prova. O número também não corresponde ao Ministério da Saúde, que prevê sete no primeiro ano [[Ministério da Saúde, Caderneta da Criança, Menina, 2020, p. 17]]. Se houvesse um 7 entre as opções, ele seria a armadilha mais forte.",
+   "D": "**12.** É a resposta de quem imagina uma consulta por mês até o aniversário. A regra mensal vale só até o 6º mês. Dali em diante a tabela pula para 9 e 12 [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1, p. 127]].\n\nA pausa é possível porque o ganho de peso e o crescimento já desaceleraram. Um bebê com alguma intercorrência pode somar doze consultas ou mais, mas isso é seguimento individual, e não a recomendação geral."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 2, cap. 1 (Puericultura contemporânea: do pré-natal à adolescência) e cap. 2 (Vigilância do crescimento)",
+    "pagina": "126, 127 e 133 da edição digital"
+   },
+   {
+    "livro": "Ministério da Saúde, Caderneta da Criança, Menina",
+    "edicao": "2ª ed. (2020)",
+    "capitulo": "Cuidando da saúde da criança, consultas de rotina",
+    "pagina": "17"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "22": {
+  "conceito": "Poucas orientações em pediatria salvaram tantos bebês com tão pouco: colocar de barriga para cima. A campanha americana fez a incidência cair de 1,2 para cerca de 0,57 por mil nascidos vivos [[Pronto-Socorro USP, 4ª ed., cap. 10, p. 208]].\n\n### O fator que mais pesa\n\nO mais importante é a ==posição não supina, de bruços ou de lado==, ligada a 70% dos casos [[cap. 10, p. 210]]. Em geral há soma: dois ou mais fatores aparecem em cerca de 80% das mortes.\n\nO risco dispara em quem costuma dormir de costas e um dia é colocado de bruços, situação comum quando muda o cuidador [[Nelson, 22ª ed., cap. 423, p. 2534]]. Avós e creche precisam receber a mesma orientação.\n\n### Como a posição mata\n\nO modelo do risco triplo junta um bebê vulnerável, uma idade crítica, até os 4 meses, e um gatilho do ambiente [[Pronto-Socorro USP, 4ª ed., cap. 10, p. 209]]. De bruços, com o rosto no colchão, ele respira de novo o próprio gás carbônico. O normal seria acordar e virar a cabeça. No bebê vulnerável, ==o despertar falha== e a hipóxia avança [[cap. 10, p. 209, 210]].\n\n### Sono seguro\n\n| Orientação | Detalhe |\n|---|---|\n| Posição | De costas até 1 ano; de lado não é seguro |\n| Local | Mesmo quarto dos pais, em superfície separada |\n| Berço | Sem travesseiro, brinquedo ou coberta solta |\n| Temperatura | Evitar excesso de roupa |\n| Fumo, álcool e drogas | Evitar na gestação e depois |\n| Chupeta | Pode ser oferecida na hora de dormir |\n\nSão as recomendações da Academia Americana de Pediatria resumidas no livro da USP [[cap. 10, p. 216, 217]].\n\n### \"Mas ele não engasga?\"\n\nÉ a pergunta que toda família faz. O risco de regurgitar e engasgar é ==maior em quem dorme de bruços== [[Nelson, 22ª ed., cap. 423, p. 2534]]. A anatomia explica: de bruços, o esôfago fica acima da traqueia, e o conteúdo que volta tende a cair perto da entrada da via aérea [[Pronto-Socorro USP, 4ª ed., cap. 10, p. 211]].\n\nE quando o bebê já rola sozinho? Continue colocando de costas no início do sono e mantenha o berço livre. No prematuro internado, a posição supina começa assim que o quadro clínico permitir, para a família já sair treinada [[cap. 10, p. 216]].\n\n> **Na prova:** morte súbita do lactente, fator principal, dormir de bruços.",
+  "correta": "**B: A posição ventral para o bebê dormir.** Ventral é o mesmo que prona, de barriga para baixo. O livro da USP chama a posição não supina de fator de risco mais importante [[Pronto-Socorro USP, 4ª ed., cap. 10, p. 210]].\n\nO Nelson atribui em grande parte à posição de costas a queda inicial das mortes nos Estados Unidos e em outros países [[Nelson, 22ª ed., cap. 423, p. 2532]]. É também o fator mais fácil de mudar, o que explica por que a prova insiste nele.",
+  "incorretas": {
+   "A": "**A administração de fórmulas hidrolisadas.** O tipo de fórmula não aparece entre os fatores de risco. O que o Nelson lista é a falta de aleitamento materno [[Nelson, 22ª ed., cap. 423, p. 2533]].\n\nMamar por 2 meses ou mais se associou a cerca de metade do risco [[cap. 423, p. 2535]]. Portanto, a relação é com a ausência do leite materno, e não com a proteína hidrolisada.",
+   "C": "**O ar-condicionado no quarto do bebê.** O problema descrito é o contrário, o calor em excesso: quarto quente, muita roupa e muita coberta [[Nelson, 22ª ed., cap. 423, p. 2534]].\n\nUm ambiente fresco, com o bebê vestido na medida e sem manta solta, combina com o sono seguro. Dormir em quarto separado dos pais, isso sim, está na lista de riscos [[Pronto-Socorro USP, 4ª ed., cap. 10, p. 213]].",
+   "D": "**O uso de chupetas precocemente.** Está invertido. O quadro de fatores de risco cita ==não usar== chupeta para dormir [[Pronto-Socorro USP, 4ª ed., cap. 10, p. 213]].\n\nA dúvida vem da amamentação. Por ela, no bebê em aleitamento exclusivo, a chupeta fica para depois do primeiro mês [[cap. 10, p. 217]]. Ela não deve ser forçada nem recolocada quando cai."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 10 (Síndrome da morte súbita do lactente)",
+    "pagina": "208 a 217"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 423 (Sudden Infant Death Syndrome)",
+    "pagina": "2532 a 2535"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "23": {
+  "conceito": "A pergunta entrega a resposta no nome: Hib é a sigla de Haemophilus influenzae tipo b. O que vale estudar é por que essa vacina existe e o que ela deixa de cobrir.\n\n### A doença que quase sumiu\n\nAntes da vacina, o Hib era o ==principal agente das meningites bacterianas== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 28]]. Mais de 90% dos casos graves ocorriam antes dos 5 anos, a maioria antes dos 2 [[Nelson, 22ª ed., cap. 240, p. 1755]]. O motivo está na imunidade: sem vacina, o lactente quase não tem anticorpo contra a cápsula da bactéria [[cap. 240, p. 1756]].\n\n### Por que a vacina é conjugada\n\nA cápsula é feita de açúcar, e o sistema imune do bebê responde mal a açúcar puro. Ligada a uma proteína, ela passa a gerar anticorpos no lactente e prepara a memória para um novo encontro [[cap. 240, p. 1756]]. O ganho vai além de quem recebeu a dose: a vacina ==elimina o portador assintomático==, e a bactéria circula menos na comunidade [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 28]].\n\n### Quando aplicar\n\n| Situação | Doses |\n|---|---|\n| Rede pública, dentro da pentavalente | 2, 4 e 6 meses |\n| Se usou alguma combinação com coqueluche acelular | As três, mais uma quarta aos 15 meses |\n\nÉ o que orienta o calendário da SBP [[SBP, Calendário de Vacinação da SBP 2025/2026, p. 3]]. Essa quarta dose ajuda a evitar que a doença volte em longo prazo.\n\nA penta reúne difteria, tétano, coqueluche, hepatite B e Hib. Por isso, na caderneta, a sigla ==pode não aparecer sozinha==.\n\n### O que ela não cobre\n\nA proteção é só contra o tipo b. As cepas sem cápsula, chamadas não tipáveis, continuam causando otite média e sinusite [[Nelson, 22ª ed., cap. 240, p. 1755]]. Um vacinado com otite por Haemophilus não é falha da vacina, e a família precisa ouvir isso para não perder a confiança no calendário.\n\n### Contato com um caso\n\nAlém de vacinar, avalia-se a profilaxia com rifampicina para contatos íntimos menores de 12 meses, para os de 12 a 48 meses com esquema incompleto e para imunossuprimidos [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 715]].\n\n> **Na prova:** Hib vem na penta, aos 2, 4 e 6 meses, e protege contra o tipo b.",
+  "correta": "**D: Hib.** É a vacina conjugada contra o Haemophilus influenzae tipo b, dada em três doses no primeiro semestre [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 28]].\n\nDepois que ela entrou no calendário, a doença invasiva por essa bactéria se tornou rara. Repare que o enunciado escreve \"tipo B\" com todas as letras: quando a pergunta parece fácil demais, confira se a sigla corresponde mesmo ao agente e siga em frente.",
+  "incorretas": {
+   "A": "**Tríplice viral.** Protege contra três vírus: sarampo, caxumba e rubéola [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 1]]. O Haemophilus é bactéria.\n\nO nome \"influenzae\" confunde e faz pensar em vírus. A gripe é causada pelo vírus influenza, que tem vacina própria. Outra diferença é o tipo: a tríplice é feita de vírus vivos atenuados, e a Hib, de um pedaço da cápsula da bactéria. Se o enunciado trouxesse sarampo, esta seria a escolha.",
+   "B": "**BCG.** Também age contra bactéria, mas outra: o bacilo da tuberculose. Sua função é prevenir as formas miliar e meníngea [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]].\n\nO ponto em comum com a Hib é a meningite, só que de causas diferentes. A BCG é dose única ao nascer, enquanto a Hib exige uma série de doses a partir dos 2 meses.",
+   "C": "**Hepatite B.** Previne a infecção por um vírus que atinge o fígado, e a primeira dose é dada na maternidade para impedir a transmissão da mãe para o filho [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]].\n\nA confusão é compreensível, já que as duas viajam na mesma seringa da pentavalente e têm a letra B no nome. São componentes distintos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "25 e 28 da edição digital"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Calendário de Vacinação",
+    "edicao": "2025/2026",
+    "capitulo": "Notas explicativas, Hib",
+    "pagina": "3"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 240 (Haemophilus influenzae)",
+    "pagina": "1755 e 1756"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 40 (Meningites e meningoencefalites)",
+    "pagina": "715"
+   },
+   {
+    "livro": "Ministério da Saúde, Calendário Nacional de Vacinação",
+    "edicao": "2026",
+    "capitulo": "Lista de vacinas",
+    "pagina": "1"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "24": {
+  "alerta": "O gabarito oficial é estresse parental, mas a palavra \"determinante\" é forte demais. O que causa a lesão é a sacudida, um ato de violência. O estresse da família entra como fator de risco, ao lado de vários outros [[Urgências e emergências pediátricas 2023 Soperj, cap. 60, p. 603]], e o Nelson descreve os maus-tratos como resultado de uma soma de riscos e proteções [[Nelson, 22ª ed., cap. 17, p. 115]]. Entre as opções, é a única ligada a quem cuida.",
+  "conceito": "Um lactente sonolento, sem febre, com história que não fecha. O exame de fundo de olho mostra sangue na retina. Este é o quadro que ninguém quer imaginar e que o pediatra precisa lembrar.\n\n### O que acontece na cabeça\n\nO bebê tem cabeça grande para o corpo e pescoço fraco. Ao ser sacudido, o encéfalo se move em velocidades diferentes, ==rompe vasos e fibras nervosas== e bate contra o crânio [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 5, p. 509]]. Não é preciso queda nem pancada.\n\nO nome mais atual é traumatismo encefálico por abuso, porque inclui sacudida, impacto ou os dois [[Pronto-Socorro USP, 4ª ed., cap. 17, p. 315]].\n\n### Como reconhecer\n\n| Achado | O que lembrar |\n|---|---|\n| Hemorragia subdural | Ruptura das veias-ponte |\n| Hemorragia retiniana | 78% no trauma por abuso, 5% no acidental |\n| Fratura posterior de costela | Reforça a suspeita |\n| Pele | Muitas vezes sem marca externa |\n\nOs três primeiros itens estão no livro da USP [[cap. 17, p. 316, 317]]; a falta de marcas, no da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 60, p. 606]]. Os sintomas são pouco específicos: irritabilidade, vômitos, sonolência, convulsão, apneia [[Pronto-Socorro USP, 4ª ed., cap. 17, p. 316]]. A vítima típica tem ==menos de 6 meses a 1 ano==.\n\n### Quem está em risco\n\nA violência nasce de várias camadas. A Soperj cita estresse por questões socioeconômicas, número elevado de filhos, uso de álcool e violência entre o casal [[Urgências e emergências pediátricas 2023 Soperj, cap. 60, p. 603]]. O exemplo do Nelson é bem concreto: alguém que cria sozinho um bebê com cólica e acaba de perder o emprego [[Nelson, 22ª ed., cap. 17, p. 115]].\n\nReconhecer o estresse não desculpa o ato. Serve para agir antes dele.\n\n### Prevenir\n\nEnsinar a família, ainda na maternidade, a ==lidar com o choro e os riscos de sacudir== pode evitar casos [[cap. 17, p. 121]]. Perguntar sobre cansaço, depressão e rede de apoio faz parte da consulta.\n\n> **Na prova:** subdural com hemorragia de retina, sem trauma que explique, é abuso até prova em contrário.",
+  "correta": "**A: Estresse parental.** O gabarito oficial é esta opção. Os livros apoiam o estresse como fator de risco para a violência [[Urgências e emergências pediátricas 2023 Soperj, cap. 60, p. 603]], e não como causa única.\n\nA lógica da banca é separar o que está em quem cuida do que está no bebê. As demais opções falam da criança, e nenhuma delas faz um adulto sacudi-la.",
+  "incorretas": {
+   "B": "**Prematuridade.** Um bebê que exige mais cuidado pode sobrecarregar a família, e daí vem a dúvida. Mas ela não produz a síndrome sozinha: sem alguém que sacuda, não há lesão.\n\nO prematuro pode ter sangramento intracraniano por outras causas no período neonatal. Isso entra no diagnóstico diferencial, e a história do parto ajuda a separar.",
+   "C": "**Macrossomia fetal.** O peso alto ao nascer não aparece entre os fatores de risco para violência nos livros usados aqui. A opção só ocupa espaço na lista, sem ligação com o mecanismo.\n\nO tamanho da cabeça que importa aqui é o proporcional: em todo lactente ela é grande em relação ao corpo e mal sustentada pelo pescoço [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 5, p. 509]].",
+   "D": "**Mal epiléptico.** É consequência possível, e não origem. As convulsões estão entre as manifestações do trauma [[Pronto-Socorro USP, 4ª ed., cap. 17, p. 316]], às vezes de difícil controle [[Urgências e emergências pediátricas 2023 Soperj, cap. 60, p. 606]].\n\nO erro perigoso é tratar a crise e parar ali. Lactente com convulsão sem explicação merece imagem do crânio e fundo de olho."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 60 (Violência contra crianças e adolescentes)",
+    "pagina": "603 e 606"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 17 (Abordagem da violência na criança e no adolescente)",
+    "pagina": "315 a 317"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 6 (Causas externas), cap. 5 (Violência física)",
+    "pagina": "509 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 17 (Abused and Neglected Children)",
+    "pagina": "115 e 121"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "25": {
+  "conceito": "\"Meu leite está fraco, já posso dar uma frutinha?\" A pergunta costuma chegar no quarto mês. A resposta da SBP cabe em uma frase: só leite materno até os 6 meses.\n\n### O que significa exclusivo\n\nAleitamento exclusivo é receber ==somente leite humano==, direto da mama ou ordenhado, sem água, chá, suco ou outro alimento. Vitaminas, minerais, medicamentos e soro de reidratação oral não desfazem a exclusividade [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 712]].\n\nA OMS, o Ministério da Saúde e a SBP dizem o mesmo: exclusivo nos primeiros 6 meses e, com outros alimentos, por 2 anos ou mais [[cap. 1, p. 712]].\n\n### Por que esperar\n\nComeçar antes não traz vantagem e pode prejudicar [[cap. 1, p. 712]]:\n\n- aumenta a chance de infecção intestinal e de internação por doença respiratória;\n- encurta a duração total da amamentação;\n- atrapalha a absorção do ferro e do zinco do leite materno;\n- reduz o efeito contraceptivo da lactação.\n\n### Por que não passar disso\n\nDepois dos 6 meses, ==o leite sozinho não cobre mais as necessidades== do bebê [[Santa Casa, 2ª ed., cap. 78, p. 957]]. O aleitamento exclusivo prolongado aparece entre os fatores de risco para deficiência de ferro [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 776]].\n\n| Idade | O que oferecer |\n|---|---|\n| Até 6 meses | Só leite materno |\n| Por volta de 6 meses | Leite, uma refeição principal e fruta |\n| Por volta de 7 meses | Leite, duas refeições principais e fruta |\n\nO esquema é do capítulo de alimentação do Tratado [[seção 24, cap. 2, p. 402]]. A água entra junto com os alimentos.\n\n### Onde o Brasil está\n\nEm 2020, 45,7% dos menores de 6 meses estavam em aleitamento exclusivo [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 712]]. A meta para 2030 é ==70%== [[cap. 1, p. 713]]. Volta ao trabalho, uso de chupeta e experiência ruim anterior são motivos comuns de interrupção [[cap. 1, p. 714]]. Pergunte por eles antes que o desmame aconteça.\n\nPara a mãe que acha o leite fraco, a melhor resposta é mostrar a curva de peso do próprio filho. Bebê que cresce bem, urina bastante e fica satisfeito depois da mamada está recebendo o suficiente.\n\n> **Na prova:** exclusivo até 6 meses, complementado até 2 anos ou mais.",
+  "correta": "**C: 6 meses.** É a recomendação da SBP, igual à do Ministério da Saúde e à da OMS [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 712]].\n\nA palavra-chave do enunciado é \"exclusivo\". Sem ela, a pergunta seria sobre a duração total da amamentação, e a resposta mudaria para 2 anos ou mais.",
+  "incorretas": {
+   "A": "**2 meses.** Nesse período o bebê ainda está estabelecendo a amamentação, e o choro ou o sono irregular são lidos como fome. Não há motivo nutricional para acrescentar nada.\n\nTrocar parte das mamadas por outro alimento diminui a produção de leite e aproxima o desmame. A conduta é observar a mamada, conferir o ganho de peso e apoiar a mãe. Esta idade só seria marcada por quem pensa no calendário de vacinas, em que os 2 meses aparecem várias vezes.",
+   "B": "**4 meses.** É a errada que mais atrai, porque muitas licenças-maternidade terminam nessa época. O retorno ao trabalho dificulta, e o Tratado o inclui entre os fatores ligados à menor duração do aleitamento [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 714]].\n\nA saída é ordenhar e guardar o leite, que mantém a exclusividade. No prematuro, o número 4 aparece como idade corrigida, em outro contexto. Para o bebê a termo, os 4 meses não são meta nem limite aceitável de aleitamento exclusivo.",
+   "D": "**12 meses.** Confunde aleitamento exclusivo com aleitamento continuado. Aos 12 meses a criança deve seguir mamando, já com a comida da família no prato.\n\nSe recebesse só leite até essa idade, faltariam energia e ferro. Vale lembrar que o segundo semestre é o período em que a alimentação complementar oferece textura, mastigação e variedade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 9 (Aleitamento materno), cap. 1 (Tópicos básicos em aleitamento materno)",
+    "pagina": "712 a 714 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 2 (Alimentação em diferentes fases da vida); seção 27, cap. 10 (Anemias carenciais)",
+    "pagina": "402 e 776 da edição digital"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 78 (Alimentação no primeiro ano de vida)",
+    "pagina": "957"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "26": {
+  "alerta": "O gabarito é espirometria, e ela é a melhor entre as opções. Só não leia \"padrão ouro\" ao pé da letra. A maioria dos menores de 5 anos não consegue fazer o exame [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1170]], e cerca de metade das crianças com asma persistente leve a moderada tem espirometria normal quando está bem [[Nelson, 22ª ed., cap. 185, p. 1391]]. Exame normal não afasta asma.",
+  "conceito": "A asma é uma obstrução que vai e volta. O exame útil é o que consegue mostrar as duas coisas: que o ar sai com dificuldade e que isso melhora com broncodilatador.\n\n### O que a espirometria mede\n\nA criança enche o pulmão e sopra com força. O aparelho registra o volume expirado no primeiro segundo (VEF1) e o total soprado (CVF). Na obstrução, o ==VEF1 cai mais que a CVF==, e a relação entre eles diminui [[Nelson, 22ª ed., cap. 185, p. 1391]].\n\nDepois repete-se com broncodilatador. Aumento de ==mais de 12% no VEF1== indica reversibilidade e apoia o diagnóstico [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1168]]. O Tratado recomenda o exame de rotina na criança com suspeita de asma, antes e após a medicação.\n\n### O diagnóstico tem três eixos\n\n| Eixo | Exemplos |\n|---|---|\n| Clínico | Sibilância repetida que responde a broncodilatador |\n| Imunológico | IgE, teste cutâneo, eosinófilos |\n| Funcional | Espirometria, oscilometria, óxido nítrico exalado |\n\nO eixo clínico está em todas as combinações aceitas: ==clínico com imunológico, clínico com funcional, ou os três== [[cap. 11, p. 1168]]. Número sem história não faz diagnóstico, e outras doenças também obstruem as vias aéreas.\n\n### E o menor de 5 anos?\n\nAqui a história manda. Ele não sopra direito, e não há marcador capaz de confirmar a doença nessa idade [[cap. 11, p. 1170]]. Usam-se o padrão dos episódios, a resposta ao tratamento e instrumentos como o índice preditivo de asma. Ele junta sibilância repetida com critérios como história familiar e alergia e estima o risco de asma a partir dos 6 anos. Quanto menor a criança, mais se deve pensar em fibrose cística, aspiração, cardiopatia ou bronquiolite.\n\n### E o medidor de pico de fluxo?\n\nO aparelho portátil não é recomendado para o diagnóstico [[cap. 11, p. 1168]]. Serve, em alguns pacientes, para acompanhar em casa, sobretudo em quem percebe mal a própria falta de ar. Mesmo aí, ele é menos sensível que a espirometria e pode só cair quando a obstrução já é intensa [[Nelson, 22ª ed., cap. 185, p. 1392]].\n\n> **Na prova:** exame para confirmar asma em quem consegue soprar: espirometria com broncodilatador.",
+  "correta": "**A: Espirometria.** É o exame que demonstra a obstrução e a reversibilidade, as duas marcas funcionais da asma [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1168]]. Muitas diretrizes a adotam como referência na avaliação da doença [[Nelson, 22ª ed., cap. 185, p. 1391]].\n\nNa vida real, o resultado sempre é lido junto com a história. Curva normal em dia bom não encerra a investigação: repete-se o exame quando a criança estiver com sintomas.",
+  "incorretas": {
+   "B": "**Raio X do tórax.** Tem lugar na avaliação inicial da criança que chia, para procurar infiltrado, massa, corpo estranho radiopaco ou assimetria [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1169]].\n\nPortanto, ele ajuda a afastar outras causas. Na asma pode vir normal ou mostrar apenas sinais inespecíficos, e não mede fluxo de ar. Seria a escolha diante de um primeiro episódio de chiado com assimetria na ausculta.",
+   "C": "**Teste de alergia.** O teste cutâneo positivo mostra sensibilização a um alérgeno, e só isso [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1168]]. Há crianças sensibilizadas sem asma e crianças com asma sem alergia.\n\nEle entra depois, para orientar o que evitar no ambiente, e compõe o eixo imunológico do diagnóstico.",
+   "D": "**TC (tomografia computadorizada) do pulmão.** Enxerga estrutura: bronquiectasia, massa, linfonodo, malformação [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1169]]. Na asma pode mostrar parede brônquica espessa e ar aprisionado, achados indiretos.\n\nCom a radiação envolvida, fica reservada para o caso grave, de evolução estranha ou com suspeita de outra doença. Pedir tomografia para confirmar asma comum é excesso."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 11 (Asma: abordagem ambulatorial)",
+    "pagina": "1168 a 1170 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 185 (Childhood Asthma)",
+    "pagina": "1391"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "27": {
+  "conceito": "Menina baixa, sem outra queixa, com exame quase normal. Vale lembrar de Turner nessa hora, porque metade do diagnóstico está em pedir o cariótipo.\n\n### O defeito\n\nA síndrome de TURNER é a ==perda total ou parcial de um cromossomo X== em pessoa do sexo feminino. Metade das pacientes tem cariótipo 45,X. A outra metade tem mosaico ou alteração na estrutura do X ou, às vezes, material do Y [[Nelson, 22ª ed., cap. 99, p. 770]]. A idade da mãe não aumenta o risco.\n\nOcorre em cerca de 1 a cada 2 mil nascidos vivos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1426]].\n\n### Como aparece\n\n| Fase | Pistas |\n|---|---|\n| Recém-nascida | Linfedema, pele sobrando na nuca, coarctação da aorta |\n| Criança | Baixa estatura, às vezes isolada |\n| Adolescente | Puberdade que não começa, amenorreia |\n\nPescoço alado, implantação baixa do cabelo, cúbito valgo, mamilos afastados e quarto metacarpo curto completam o quadro clássico [[cap. 1, p. 1426]]. Muitas meninas têm poucos sinais. Por isso o Tratado pede ==cariótipo em toda menina com baixa estatura== [[cap. 1, p. 1426]].\n\n### O que investigar depois\n\nO diagnóstico abre uma lista de cuidados: coração, rins, audição, tireoide, pressão, metabolismo e doença celíaca. O hipotireoidismo adquirido surge em 15 a 30% [[Nelson, 22ª ed., cap. 99, p. 771]].\n\nSe houver material do cromossomo Y, o risco de gonadoblastoma aumenta, e a retirada da gônada é recomendada [[cap. 99, p. 771]]. É por isso que o laudo do cariótipo precisa ser lido até o fim.\n\n### Tratamento em uma linha\n\nA estatura ==responde ao hormônio do crescimento== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1426]], daí a pressa em diagnosticar. A maioria terá insuficiência ovariana e vai precisar de acompanhamento da puberdade.\n\n### Turner ou Noonan?\n\nAs duas compartilham vários sinais, como a baixa estatura. NOONAN atinge os dois sexos, vem de mutação em gene, com herança autossômica dominante, e costuma ter lesão cardíaca do lado direito. Em Turner as lesões são ==do lado esquerdo== [[Nelson, 22ª ed., cap. 99, p. 771]].\n\n> **Na prova:** menina baixa, com ou sem estigmas: cariótipo.",
+  "correta": "**A: Uma anomalia cromossômica.** Falta todo o segundo cromossomo X ou parte dele [[Nelson, 22ª ed., cap. 99, p. 770]]. O exame que confirma é o cariótipo, com análise de pelo menos 30 células [[Ministério da Saúde, PCDT da Síndrome de Turner, 2025, p. 3]].\n\nEsse número de células importa porque um mosaico pequeno pode escapar em uma contagem curta. Quando a suspeita clínica é forte e o resultado vem normal, vale conversar com o laboratório ou com a genética antes de abandonar a hipótese.",
+  "incorretas": {
+   "B": "**Uma doença autoimune.** A confusão nasce das doenças associadas: tireoidite e doença celíaca são mais frequentes nessas meninas [[Nelson, 22ª ed., cap. 99, p. 771]].\n\nElas são companhia, e não causa. A alteração cromossômica já está presente antes do nascimento, muito antes de qualquer autoanticorpo. O correto é rastrear essas doenças durante o acompanhamento.",
+   "C": "**Um distúrbio metabólico.** Resistência à insulina e colesterol alto podem aparecer ao longo da vida, e o Tratado inclui alterações metabólicas na lista do que avaliar [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1426]].\n\nDistúrbio metabólico como origem seria, por exemplo, um defeito de enzima. Aqui a origem é a falta de material genético do X, e as alterações do metabolismo chegam depois, como parte do acompanhamento.",
+   "D": "**Uma doença viral.** Não há vírus envolvido. O linfedema e a pele sobrando na nuca da recém-nascida vêm da formação do sistema linfático no feto, e não de infecção.\n\nA infecção congênita entra na lista quando há baixo peso, microcefalia, catarata ou aumento do fígado e do baço. Nessa situação a investigação é outra."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 99 (Cytogenetics)",
+    "pagina": "770 e 771"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 1 (Baixa estatura)",
+    "pagina": "1426 da edição digital"
+   },
+   {
+    "livro": "Ministério da Saúde, Protocolo Clínico da Síndrome de Turner",
+    "edicao": "2025",
+    "capitulo": "Diagnóstico",
+    "pagina": "3"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "28": {
+  "alerta": "O gabarito oficial é pneumococo, e ele está certo quando se fala em bactéria. Somando todos os agentes, os livros colocam os vírus na frente: até 90% das pneumonias no primeiro ano de vida [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]], com o vírus sincicial respiratório como o mais encontrado em menores de 5 anos [[Urgências e emergências pediátricas 2023 Soperj, cap. 18, p. 190]]. Como nenhuma opção traz vírus, a banca quis o agente bacteriano.",
+  "conceito": "Febre, tosse e respiração rápida em uma criança de 2 anos. Quase nunca saberemos o nome do germe. O tratamento depende de conhecer quem é provável em cada idade.\n\n### Vírus ou bactéria\n\nOs vírus causam a maior parte dos casos no início da vida. As bactérias são minoria, mas respondem pela ==maior gravidade e mortalidade== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]]. Entre elas, o pneumococo lidera, seguido do Haemophilus influenzae e do Staphylococcus aureus. Em cerca de um quarto dos casos há vírus e bactéria juntos.\n\n### O agente muda com a idade\n\n| Idade | Lembre de |\n|---|---|\n| Até 2 meses | Estreptococo do grupo B, enterobactérias, Chlamydia trachomatis |\n| 2 a 6 meses | Vírus, Chlamydia trachomatis, pneumococo |\n| 7 meses a 5 anos | Vírus, pneumococo, Haemophilus, estafilococo |\n| Mais de 5 anos | Mycoplasma, Chlamydia pneumoniae, pneumococo |\n\nA tabela resume o quadro do Tratado [[cap. 3, p. 917]]. Repare que ==o pneumococo aparece a partir dos 2 meses e não sai mais==. Por isso o tratamento inicial sempre o cobre.\n\n### O que a vacina mudou\n\nAs vacinas conjugadas reduziram de forma significativa a doença invasiva pelo pneumococo, e a vacina contra o Hib derrubou as pneumonias por essa bactéria [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 525]]. O pneumococo, ainda assim, continua importante em todas as idades. Vacinado também pode ter pneumonia bacteriana.\n\n### Quem corre mais risco\n\nDesconfie de pneumococo em criança com anemia falciforme, asplenia, HIV, cardiopatia, doença renal ou imunodeficiência [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]].\n\n### Pistas na beira do leito\n\nFebre baixa, chiado e hiperinsuflação falam a favor de vírus. ==Febre alta, toxemia e consolidação== falam a favor de bactéria [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 527]]. Nenhum sinal isolado resolve, e a decisão considera o conjunto. No menor de 5 anos com frequência respiratória alta e tiragem, a orientação da OMS citada no Tratado é tratar com antibiótico oral, em casa, se não houver sinal de perigo [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]].\n\n> **Na prova:** principal bactéria da pneumonia comunitária, pneumococo; acima de 5 anos, lembre também dos atípicos.",
+  "correta": "**A: Pneumococo.** É o principal agente bacteriano da pneumonia adquirida na comunidade [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]]. A SBP repete a afirmação para os menores de 5 anos [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 2]].\n\nSe \"vírus\" estivesse entre as opções, a leitura do enunciado teria de ser mais cuidadosa, porque a pergunta não diz \"principal bactéria\".",
+  "incorretas": {
+   "B": "**Estreptococo.** A palavra é vaga: o pneumococo também é um estreptococo. A banca deve se referir aos outros, como o do grupo B e o do grupo A.\n\nO do grupo B domina no recém-nascido, com cerca de 70% dos casos [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 526]]. O do grupo A causa quadros graves, porém menos frequentes. Quando houver \"pneumococo\" na lista, prefira o nome específico.",
+   "C": "**Mycoplasma.** Cresce de importância na idade escolar. Entre 2 e 5 anos, responde por cerca de 5% das pneumonias [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 526]].\n\nSeria uma boa resposta para um escolar com tosse seca há mais de uma semana, dor de garganta e estado geral preservado [[Urgências e emergências pediátricas 2023 Soperj, cap. 18, p. 190]]. O corte de idade do enunciado afasta essa opção.",
+   "D": "**Fungos.** Não constam no quadro de agentes da pneumonia comunitária de nenhuma faixa etária do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]].\n\nSão hipótese para a criança com defesa muito baixa, como na neutropenia prolongada ou em imunodeficiência. Em um pré-escolar saudável, pensar neles primeiro atrasa o tratamento certo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "917 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "525 a 527"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 18 (Pneumonia aguda e suas complicações)",
+    "pagina": "190"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Pneumonias Adquiridas na Comunidade Complicadas",
+    "edicao": "2024",
+    "capitulo": "Etiologia",
+    "pagina": "2"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "29": {
+  "conceito": "Somatotropina é o outro nome do hormônio do crescimento, o GH. Quem só conhece a sigla pode errar uma questão que já sabia responder.\n\n### Do cérebro ao osso\n\nA hipófise anterior produz o GH e o libera ==em pulsos== [[Nelson, 22ª ed., cap. 594, p. 3360]]. Dois hormônios do hipotálamo mandam nele: o GHRH estimula, a somatostatina inibe. O pico maior vem no sono profundo, na fase de ondas lentas [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1424]].\n\nNo fígado e na placa de crescimento, o GH faz aumentar o IGF-1. É esse mediador que ==multiplica as células da cartilagem== [[Nelson, 22ª ed., cap. 594, p. 3360]].\n\n### O que sobe e o que desce o GH\n\n| Estimula | Inibe |\n|---|---|\n| Sono, exercício, jejum | Hiperglicemia |\n| Hipoglicemia, estresse físico | Hipotireoidismo |\n| Puberdade | Glicocorticoide |\n\nA lista é do Nelson [[cap. 594, p. 3360]] e tem uso prático. Como o hormônio sai em pulsos, uma dosagem solta de GH informa pouco. Por isso se dosam IGF-1 e IGFBP-3, e se confirma com ==dois testes de estímulo== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1427]].\n\n### Quando falta\n\nA deficiência atinge 1 em cada 4 mil crianças. Na forma congênita grave, o recém-nascido pode ter hipoglicemia, icterícia prolongada e micropênis, com tamanho normal ao nascer [[cap. 1, p. 1427]]. Esse último dado ensina algo: ==no útero, o crescimento depende de outros sinais==, como insulina, IGF e nutrição pela placenta [[cap. 1, p. 1422]].\n\nMais tarde, o que chama atenção é a velocidade de crescimento baixa.\n\n### Não é só o GH\n\nNutrição, tireoide, hormônios da puberdade e herança familiar também determinam a altura. Antes de pensar em falta de GH, confira a curva, a alimentação e a existência de doença crônica, pois estas são causas a excluir na investigação [[cap. 1, p. 1423]].\n\nO sono curto merece uma pergunta na consulta, já que a privação crônica pode afetar o crescimento. Já sobre natação ou basquete, tão recomendados pelas famílias, não há dados que mostrem ganho de altura [[cap. 1, p. 1424]].\n\n> **Na prova:** somatotropina, GH e hormônio do crescimento são a mesma coisa; o IGF-1 executa o efeito.",
+  "correta": "**C: A somatotropina.** É o GH, produzido na hipófise anterior, cuja função principal é promover o crescimento e o desenvolvimento corporal [[Ministério da Saúde, PCDT da Deficiência do Hormônio de Crescimento, 2018, p. 3]].\n\nEle também age no metabolismo de proteínas, gorduras e açúcares. Isso explica a hipoglicemia do bebê com deficiência grave.",
+  "incorretas": {
+   "A": "**O cortisol.** Faz o oposto quando está em excesso. Na síndrome de CUSHING, a criança ganha peso e para de crescer, e a causa mais comum é o corticoide usado como remédio [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1427]].\n\nEsse contraste é uma pista de prova: obesidade comum costuma vir com estatura normal ou alta; ganho de peso com parada do crescimento pede investigação hormonal.",
+   "B": "**A insulina.** Tem papel importante antes do nascimento, na regulação do crescimento do feto [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1422]]. Depois do parto, sua função central é o metabolismo da glicose.\n\nA semelhança de nome com o IGF-1, fator de crescimento parecido com a insulina, alimenta a confusão. São moléculas diferentes, com funções diferentes. A pergunta fala em crianças, e não em fetos.",
+   "D": "**A tiroxina.** É a errada mais defensável, porque sem hormônio da tireoide a criança não cresce. No hipotireoidismo há retardo do crescimento e atraso da idade óssea [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1426]].\n\nEla permite que o crescimento aconteça, mas o hormônio que o comanda diretamente, e que leva isso no nome, é o GH. Na investigação da baixa estatura, dosar TSH e T4 livre é obrigatório."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 594 (Hormones of the Hypothalamus and Pituitary)",
+    "pagina": "3360"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 1 (Baixa estatura)",
+    "pagina": "1422 a 1427 da edição digital"
+   },
+   {
+    "livro": "Ministério da Saúde, Protocolo Clínico da Deficiência do Hormônio de Crescimento",
+    "edicao": "2018",
+    "capitulo": "Introdução",
+    "pagina": "3"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "30": {
+  "conceito": "O lactente de 14 meses toma quatro mamadeiras de leite de vaca por dia e quase não aceita carne. Está pálido. A história já deu o diagnóstico provável.\n\n### Por que falta ferro\n\nO corpo não tem como eliminar o excesso nem fabricar o que falta. O equilíbrio ==depende quase só da absorção no intestino== [[SBP, Prevenção da Deficiência de Ferro e anemia ferropriva, 2026, p. 7]]. Na criança pequena, o crescimento rápido aumenta a necessidade justamente quando os estoques do nascimento acabam, entre 4 e 6 meses [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 778]]. Se a comida não traz ferro, a conta não fecha.\n\n### Nem todo ferro é igual\n\n| Alimento | Absorção estimada |\n|---|---|\n| Carnes e peixe | 20% |\n| Ovo e leite de vaca | 10% |\n| Feijão, verduras, cereais | 5% |\n\nOs números são do documento da SBP [[SBP, Prevenção da Deficiência de Ferro e anemia ferropriva, 2026, p. 7]]. O leite de vaca engana: além da absorção baixa, ele quase não contém ferro, ==0,03 mg em 100 g==. Fruta cítrica na refeição ajuda a absorver o ferro dos vegetais; chá atrapalha [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 775]].\n\n### Os outros motivos\n\nA dieta explica a maioria, mas há mais gente na lista: prematuridade, clampeamento precoce do cordão, perda de sangue e má absorção, como na doença celíaca [[SBP, Prevenção da Deficiência de Ferro e anemia ferropriva, 2026, p. 5]]. Na adolescente, pergunte pela menstruação.\n\n### Confirmar e tratar\n\nO perfil é ==ferritina baixa, transferrina pouco saturada, hemácia pequena== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 777]]. Trata-se com ferro oral, 3 a 6 mg/kg/dia de ferro elementar, e se corrige a alimentação. Sem mudar o prato, a anemia volta. O sulfato ferroso é dado longe das refeições e das mamadas [[cap. 10, p. 777]].\n\nA resposta esperada é ganhar 1 g/dL de hemoglobina em 4 a 6 semanas. Se não acontecer, a primeira suspeita é que o remédio não está sendo dado ou que a causa continua ali [[cap. 10, p. 778]].\n\n> **Na prova:** criança com anemia ferropriva, pense primeiro no que ela come.",
+  "correta": "**C: Dieta pobre em ferro.** O Tratado inclui dietas pobres em ferro ou de baixa biodisponibilidade entre os fatores de risco, junto do leite de vaca no primeiro ano e do excesso de laticínios [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 776]].\n\nNo lactente, some o crescimento acelerado, que aumenta a demanda. A combinação dos dois explica por que essa é uma idade tão atingida. Na consulta, vale pedir à família que descreva um dia inteiro de alimentação: a resposta aparece ali com mais frequência do que no exame.",
+  "incorretas": {
+   "A": "**Hemorragias.** Cada mililitro de sangue perdido leva ferro embora, e a perda crônica está entre as causas [[SBP, Prevenção da Deficiência de Ferro e anemia ferropriva, 2026, p. 5]]. Em criança pequena, é menos comum que a falta na dieta.\n\nPassa a ser a hipótese principal em adolescente com fluxo menstrual intenso, em quem tem sangue nas fezes e em quem não melhora com ferro bem tomado.",
+   "B": "**Doenças crônicas.** A inflamação prolongada causa outro tipo de anemia. O ferro existe, mas fica preso nos estoques. O exame separa as duas: na doença crônica a ferritina está elevada; na ferropriva, reduzida [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 777]].\n\nAs duas podem coexistir, e nesse caso a ferritina normal não tranquiliza.",
+   "D": "**Deficiência de vitamina B12.** Produz anemia megaloblástica, com hemácias grandes [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 774]]. A ferropriva tem hemácias pequenas.\n\nÉ também carencial, e por isso confunde. O aumento da desidrogenase láctica e os neutrófilos hipersegmentados apontam para ela [[cap. 10, p. 778]]. A frase do enunciado já exclui a opção: anemia ferropriva é, por definição, falta de ferro."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Recomendações para o Tratamento e Prevenção da Deficiência de Ferro e Anemia Ferropriva em Lactentes",
+    "edicao": "2026",
+    "capitulo": "Fatores de risco e metabolismo do ferro",
+    "pagina": "5 e 7"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 10 (Anemias carenciais)",
+    "pagina": "774 a 778 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "31": {
+  "alerta": "O calendário nacional de 2026 tem duas doses de varicela: aos 15 meses e aos 4 anos [[Calendário Nacional de Vacinação 2026, p. 42]]. O gabarito, 1 a 2 anos, corresponde à primeira dose. A opção de 4 a 6 anos contém a idade do reforço, por isso o enunciado deveria perguntar pela dose inicial.",
+  "conceito": "Varicela costuma ser leve, até encontrar um recém-nascido, uma gestante ou uma criança em quimioterapia. Vacinar na hora certa protege também quem não pode receber a vacina.\n\n### As duas doses\n\n| Dose | Calendário nacional | SBP |\n|---|---|---|\n| Primeira | 15 meses | 12 meses |\n| Segunda | 4 anos | 15 meses |\n\nOs dados são do Ministério da Saúde [[Calendário Nacional de Vacinação 2026, p. 42]] e da SBP [[SBP, Calendário de Vacinação da SBP, 2025, p. 4]]. A SBP encurta o intervalo para ==evitar que a criança fique anos com uma dose só==, já que parte delas não responde bem à primeira.\n\nSe a prova disser \"calendário nacional\", responda pelo Ministério. Se disser SBP, use a outra coluna.\n\n### O que esperar da vacina\n\nEla tem vírus vivo atenuado e é aplicada por via subcutânea. Protege cerca de 70% contra a infecção e ==mais de 95% contra as formas graves== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 30]]. Vacinado pode ter varicela, em geral com poucas lesões. Isso não é falha do posto nem motivo para recusar o reforço: a segunda dose existe justamente para cobrir quem respondeu pouco.\n\n### Quem atrasou\n\nFora da população indígena, a criança não vacinada pode atualizar o esquema na rede pública até 6 anos, 11 meses e 29 dias. Entre 1 e 12 anos, o intervalo entre as doses é de 3 meses [[Calendário Nacional de Vacinação 2026, p. 43]].\n\nA vacina pode ser dada no mesmo dia que as outras do calendário. Se não for junto com a tríplice viral ou a febre amarela, espere 30 dias entre elas [[Calendário Nacional de Vacinação 2026, p. 45]].\n\n### Quem não pode\n\nPor ser vacina viva, está contraindicada na ==gestante e na pessoa imunodeprimida==, salvo situações previstas em manual próprio [[Calendário Nacional de Vacinação 2026, p. 44]]. Depois da dose, evite ácido acetilsalicílico por 45 dias.\n\n### Houve contato com um caso?\n\nO suscetível pode ser vacinado em até 5 dias. No surto, a dose pode ser antecipada para os 9 meses e não conta para o esquema de rotina. Menores de 9 meses, gestantes e imunodeprimidos recebem ==imunoglobulina em até 4 dias== [[Calendário Nacional de Vacinação 2026, p. 45]].\n\n> **Na prova:** varicela no calendário nacional, 15 meses e 4 anos.",
+  "correta": "**B: 1 a 2 anos.** O gabarito oficial é esta opção, porque a primeira dose é aplicada aos 15 meses [[Calendário Nacional de Vacinação 2026, p. 42]].\n\nA resposta também serve para o esquema da SBP, em que as duas doses cabem no segundo ano de vida. Por isso ela é a melhor das quatro, mesmo com a ressalva do reforço. A tetraviral pode substituir a monovalente quando esta falta no posto.",
+  "incorretas": {
+   "A": "**6 a 9 meses.** Cedo demais para a rotina. A vacina é contraindicada antes dos 9 meses [[Calendário Nacional de Vacinação 2026, p. 44]].\n\nAos 9 meses ela só entra em situação de surto, como dose extra. Para o bebê menor exposto a um caso, a proteção vem da imunoglobulina. Quem marca esta opção pode estar pensando na febre amarela, aplicada aos 9 meses, ou na dose extra de sarampo dos surtos.",
+   "C": "**4 a 6 anos.** Contém uma idade verdadeira, a da segunda dose, aos 4 anos [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 30]].\n\nO problema é que, nessa altura, a criança já deveria ter recebido a primeira. Se a vacinação começasse aqui, ela passaria desprotegida pela creche, onde a varicela circula com facilidade.",
+   "D": "**10 a 12 anos.** Essa é a faixa que lembra a vacina contra HPV, e não a varicela. O adolescente sem vacina e sem história da doença pode receber duas doses, segundo a SBP [[SBP, Calendário de Vacinação da SBP, 2025, p. 4]].\n\nTrata-se de resgate, e não da idade indicada. Vale conferir a caderneta nessa consulta, porque o adolescente suscetível ainda pode adoecer e transmitir."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Instrução Normativa do Calendário Nacional de Vacinação",
+    "edicao": "2026",
+    "capitulo": "Vacina varicela",
+    "pagina": "42 a 45"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Calendário de Vacinação",
+    "edicao": "2025/2026",
+    "capitulo": "Nota 12 (sarampo, caxumba, rubéola e varicela)",
+    "pagina": "4"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Calendário de vacinação)",
+    "pagina": "30 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "32": {
+  "alerta": "O gabarito é exposição a alérgenos. Os livros são mais precisos: o que mais pesa é a predisposição alérgica, da criança e da família [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1167]]. O alérgeno faz mal a quem já é sensibilizado. Além disso, baixo peso ao nascer também é fator de risco reconhecido [[Nelson, 22ª ed., cap. 185, p. 1387]], só que de menor peso.",
+  "conceito": "Dois irmãos dormem no mesmo quarto empoeirado. Um chia toda semana, o outro nunca chiou. O ambiente é o mesmo; o que muda é quem o respira.\n\n### Predisposição mais exposição\n\nA asma nasce do encontro entre ==herança genética e ambiente== [[Nelson, 22ª ed., cap. 185, p. 1386]]. A criança com tendência alérgica passa a reagir a substâncias comuns da casa. A partir daí, cada contato inflama os brônquios e os deixa mais irritáveis a outros estímulos, como fumaça e ar frio.\n\n### O que aumenta o risco de asma persistente\n\n| Peso maior | Peso menor |\n|---|---|\n| Pai ou mãe com asma | Rinite alérgica |\n| Dermatite atópica | Chiado fora de resfriados |\n| Sensibilização a alérgeno inalado | Eosinófilos altos, alergia alimentar |\n\nA sensibilização alérgica, no pequeno que tosse e chia repetidamente, é o ==fator identificável mais forte para a asma continuar== [[Nelson, 22ª ed., cap. 185, p. 1387]]. É ela que sustenta o gabarito.\n\nA mesma página lista outros fatores: sexo masculino, baixo peso ao nascer, fumaça de cigarro, pneumonia ou bronquiolite com internação e função pulmonar reduzida ao nascimento.\n\n### Causa ou gatilho?\n\nSão perguntas diferentes. O vírus respiratório é gatilho frequente da crise, mas nem toda criança que chia no resfriado tem asma. Muitos pré-escolares chiam só com vírus e param de chiar ao chegar à idade escolar [[Nelson, 22ª ed., cap. 185, p. 1387]]. Os que têm alergia são os que mais seguem com sintomas. O alérgeno faz as duas coisas no sensibilizado: ==provoca sintomas e ajuda a manter a doença== [[Nelson, 22ª ed., cap. 185, p. 1387]].\n\n### O que fazer na consulta\n\nPergunte por ácaro, mofo, barata, animais e cigarro. O teste alérgico ajuda a saber o que importa para aquela criança. Em quem é alérgico, reduzir a exposição dentro de casa diminui sintomas e necessidade de remédio [[Nelson, 22ª ed., cap. 185, p. 1396]]. Medidas isoladas costumam falhar; funciona melhor ==combinar várias==. E o cigarro deve sair de casa em qualquer caso, com ou sem alergia, porque a fumaça piora a inflamação e a gravidade.\n\n> **Na prova:** se houver atopia ou história familiar entre as opções, é ela; se não houver, vá de alérgenos.",
+  "correta": "**B: Exposição a alérgenos.** O gabarito oficial é esta opção. No sensibilizado, a exposição em casa tem relação causal com a gravidade, as crises e a persistência da asma [[Nelson, 22ª ed., cap. 185, p. 1387]].\n\nDas quatro, é a que mais se aproxima da alergia, o eixo da doença na infância. A palavra \"atopia\" deixaria a alternativa mais correta, e é ela que você deve procurar em questões mais bem escritas sobre o mesmo tema.",
+  "incorretas": {
+   "A": "**Baixo peso ao nascer.** Está de fato na lista de fatores de risco [[Nelson, 22ª ed., cap. 185, p. 1387]], por isso não é absurda. Na consulta do ex-prematuro que chia, esse dado da história conta e deve ser anotado.\n\nSó que a associação é mais fraca que a da sensibilização alérgica, e a lista não o marca como fator maior. Em pergunta de \"principal\", fica atrás.",
+   "C": "**Uso indiscriminado de antibióticos.** Existe interesse em saber como o antibiótico altera os micróbios do intestino do bebê e o que isso causa depois. É área de pesquisa, e não um fator principal estabelecido [[Nelson, 22ª ed., cap. 226, p. 1690]].\n\nO dano bem conhecido do mau uso é outro: resistência bacteriana e efeitos adversos. Na criança com asma, o antibiótico também não trata a crise comum.",
+   "D": "**Consumo de alimentos processados.** Não aparece entre os fatores de risco listados pelo Tratado, que cita a obesidade [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 11, p. 1167]].\n\nA ligação possível seria indireta, pelo ganho de peso. A orientação de não oferecer ultraprocessados à criança pequena continua valendo, por motivos nutricionais, mas ela não responde a esta pergunta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 185 (Childhood Asthma); cap. 226 (Antimicrobial Stewardship)",
+    "pagina": "1386, 1387, 1396 e 1690"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 11 (Asma: abordagem ambulatorial)",
+    "pagina": "1167 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "33": {
+  "alerta": "O gabarito é andar sozinho, e a idade média citada pelo Nelson é mesmo 12 meses [[Nelson, 22ª ed., cap. 23, p. 153]]. A lista de marcos do Tratado é mais folgada: aos 12 meses, anda com apoio [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 138]]; aos 15, dá alguns passos sozinha; aos 18, anda sem segurar [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 139]]. Falar palavras simples também é esperado perto de 1 ano. A questão tem mais de uma opção defensável, e criança de 12 meses que ainda não anda sozinha não está atrasada só por isso.",
+  "conceito": "Na festa de 1 ano, alguém sempre pergunta: \"já anda?\" Muitas ainda não andam, e está tudo bem. O pediatra precisa separar a idade média da idade de alerta.\n\n### Média não é limite\n\nA ==idade média== diz quando metade das crianças, mais ou menos, já faz aquilo. Para vigiar atraso, usam-se listas com idades em que ==a maioria já alcançou o marco==. É por isso que fontes sérias trazem números diferentes para a marcha. Os 12 meses do Nelson são a média; os 18 meses da lista do Tratado são a idade em que se espera ver quase todas caminhando.\n\n### O caminho até andar\n\n| Idade | O que se espera |\n|---|---|\n| 9 meses | Senta sem apoio |\n| 12 meses | Puxa para ficar em pé, anda com apoio |\n| 15 meses | Dá alguns passos sozinha |\n| 18 meses | Anda sem segurar em nada |\n\nA sequência vem dos marcos adotados no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 138]] [[cap. 2, p. 139]]. Outro capítulo do mesmo livro diz que, dos 12 aos 18 meses, ==a principal aquisição motora é a marcha== [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 346]]. É o raciocínio da banca.\n\n### O que mais olhar com 1 ano\n\n- **Linguagem:** chama mãe ou pai por um nome, entende \"não\", fala duas ou três palavras.\n- **Mãos:** pega objetos pequenos entre o polegar e o indicador.\n- **Social:** dá tchau, brinca de bater palmas.\n- **Cognitivo:** procura o brinquedo que viu você esconder.\n\nUma área atrasada chama atenção. ==Várias áreas atrasadas, ou a perda de algo que já fazia==, pedem investigação sem esperar.\n\n### Como orientar a família\n\nChão livre, brinquedos ao alcance e tempo para explorar. O andador não ensina a andar, e a Caderneta da Criança orienta a não usá-lo [[Ministério da Saúde, Caderneta da Criança, Menina, 2020, p. 45]]. No prematuro, faça a conta pela idade corrigida.\n\nSe a criança de 1 ano fica em pé com apoio, tem tônus normal e usa os dois lados do corpo igualmente, combine nova avaliação em vez de pedir exames. Se não fica em pé nem com ajuda, ou arrasta sempre a mesma perna, investigue já.\n\n> **Na prova:** pergunta de marco motor de 1 ano aponta para a marcha; na consulta, aos 18 meses sem andar, investigue.",
+  "correta": "**D: Andar sozinho.** O gabarito oficial é esta opção. A idade média em que a criança caminha sem ajuda é de 12 meses [[Nelson, 22ª ed., cap. 23, p. 153]], e a marcha é a grande conquista motora dessa fase.\n\nO verbo \"andar\" vale ponto; o advérbio \"sozinho\" é o que gera discussão, porque nessa idade muitas ainda precisam de uma mão. Entre as quatro opções, a banca escolheu a que mais aparece nos quadros de marcos motores.",
+  "incorretas": {
+   "A": "**Falar palavras simples.** É a concorrente mais forte. Com 1 ano, a criança fala duas ou três palavras com significado, além de \"papá\" e \"mamá\" [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 346]].\n\nA banca tratou a marcha como a conquista principal da idade. Quem marcou esta opção não errou o desenvolvimento, errou a preferência do examinador.",
+   "B": "**Imitar ações.** A imitação começa antes, em jogos como bater palmas e dar tchau, e fica mais rica depois. Imitar outras crianças durante a brincadeira aparece na lista dos 15 meses [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 139]].\n\nComo se espalha por vários meses, não marca o primeiro aniversário. Sua ausência, porém, merece atenção na avaliação social, junto com o contato visual e a resposta ao nome.",
+   "C": "**Soltar objetos.** Com 1 ano, a criança já entrega um objeto quando alguém pede ou faz o gesto [[Nelson, 22ª ed., cap. 23, p. 154]]. É uma habilidade verdadeira da idade, na área motora fina.\n\nEla é menos lembrada como marco principal. Observe na consulta: ofereça um bloco, estenda a mão e veja se ela solta por vontade própria. Aos 12 meses também se espera que coloque um bloco dentro de um copo [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2, p. 138]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 2 (Fundamentos da atenção à saúde), cap. 2 (Vigilância do desenvolvimento); seção 4, cap. 1 (Etapas do desenvolvimento)",
+    "pagina": "138, 139 e 346 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 23 (The First Year)",
+    "pagina": "153 e 154"
+   },
+   {
+    "livro": "Ministério da Saúde, Caderneta da Criança",
+    "edicao": "2020",
+    "capitulo": "Estimulando o desenvolvimento",
+    "pagina": "45"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "34": {
+  "conceito": "Uma escolar tem anemia por falta de ferro que não melhora com ferro. Não tem diarreia. Ainda assim, doença celíaca precisa entrar na lista.\n\n### O que é\n\nÉ uma doença ==autoimune e de vários órgãos==, desencadeada pelo glúten em quem tem predisposição genética [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 6, p. 1583]]. O glúten está no trigo, no centeio, na cevada e no malte.\n\nA transglutaminase do intestino modifica a gliadina, que passa a se ligar com força às moléculas HLA DQ2 e DQ8. Os linfócitos reagem, a mucosa inflama e ==as vilosidades atrofiam== [[cap. 6, p. 1584]]. Sem vilosidade, falta superfície para absorver.\n\n### Duas apresentações\n\n| Clássica | Não clássica |\n|---|---|\n| Criança pequena | Qualquer idade |\n| Diarreia, distensão, desnutrição | Poucos sinais, às vezes fora do intestino |\n| Hoje menos comum | Baixa estatura, anemia, aftas, constipação |\n\nParentes de primeiro grau, crianças com diabetes tipo 1, tireoidite, síndrome de Down ou de Turner e deficiência de IgA têm risco maior [[cap. 6, p. 1585]].\n\n### Como confirmar\n\n1. Dose o anticorpo ==antitransglutaminase IgA junto com a IgA total==. Quem tem deficiência de IgA pode ter resultado falso-negativo [[cap. 6, p. 1586]].\n2. Com sorologia alterada, ou suspeita clínica muito forte, encaminhe para biópsia do intestino delgado.\n3. O HLA serve mais para afastar. Metade da população tem o gene de risco, e a maioria nunca adoece. Quando DQ2 e DQ8 estão ausentes, a doença fica muito pouco provável [[cap. 6, p. 1586]].\n\nO erro mais comum é ==tirar o glúten antes dos exames==. Com pouco glúten no prato, a sorologia pode vir negativa mesmo em quem tem a doença [[cap. 6, p. 1586]]. Peça que a família mantenha a alimentação habitual até terminar a investigação, por mais que a dúvida incomode.\n\n### Tratamento\n\nRetirar todo o glúten por toda a vida [[cap. 6, p. 1583]]. Por ser uma dieta difícil e definitiva, o diagnóstico precisa estar bem feito. No seguimento, acompanhe peso, altura e correção da anemia.\n\n> **Na prova:** glúten, autoimunidade e atrofia de vilosidades; sempre peça a IgA total junto.",
+  "correta": "**A: Autoimunidade ao glúten.** Resume a definição do Tratado: resposta imunológica à ingestão de glúten em pessoa geneticamente suscetível [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 6, p. 1583]].\n\nA expressão correta seria \"autoimunidade desencadeada pelo glúten\", porque os anticorpos atacam o próprio tecido, como a transglutaminase. É o que a separa da alergia ao trigo, que é outra reação, dirigida às proteínas do cereal e sem ataque ao intestino da própria pessoa.",
+  "incorretas": {
+   "B": "**Aganglionose intestinal.** Descreve a doença de HIRSCHSPRUNG: faltam gânglios nervosos no intestino, e a criança tem distensão e enorme dificuldade para evacuar [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 5, p. 1577]].\n\nA pista costuma vir cedo, com atraso na eliminação do mecônio. A confirmação é por biópsia do reto [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1615]], e não do intestino delgado.",
+   "C": "**Polipose difusa.** Lembra a polipose adenomatosa familiar, doença hereditária com numerosos pólipos espalhados pelo intestino grosso [[Nelson, 22ª ed., cap. 393, p. 2413]]. Na doença celíaca a mucosa fica achatada, sem formar pólipos.\n\nSangramento nas fezes e história de câncer de intestino em parentes jovens levam a pensar em polipose. Má absorção e anticorpo positivo levam à celíaca.",
+   "D": "**Intolerância à lactose.** Aqui falta a enzima que digere o açúcar do leite, sem mecanismo autoimune. O açúcar que sobra fermenta e causa gases e fezes ácidas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 5, p. 1577]].\n\nAs duas podem andar juntas: a lesão das vilosidades reduz a lactase. Por isso, um paciente que melhora só em parte sem leite ainda pode ser celíaco."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 5 (Diarreia crônica), cap. 6 (Doença celíaca) e cap. 8 (Distúrbios funcionais)",
+    "pagina": "1577, 1583 a 1586 e 1615 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 393 (Tumors of the Digestive Tract)",
+    "pagina": "2413"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "35": {
+  "conceito": "Recém-nascido de 18 horas, já amarelo. Essa informação sozinha muda a conduta, porque icterícia no primeiro dia não é fisiológica.\n\n### De onde vem a bilirrubina indireta\n\nEla é o resto da hemoglobina quebrada. O fígado a transforma na forma direta, que sai pela bile. No recém-nascido, a indireta sobe por dois caminhos: ==produção demais ou conjugação de menos== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 962]].\n\n| Mecanismo | Exemplos |\n|---|---|\n| Hemólise | Rh, ABO, G6PD, esferocitose |\n| Sangue acumulado ou em excesso | Céfalo-hematoma, policitemia |\n| Mais reabsorção no intestino | Baixa ingestão de leite, obstrução |\n| Menos conjugação | Hipotireoidismo, Gilbert, Crigler-Najjar |\n\nA tabela resume a do Tratado [[cap. 13, p. 963]].\n\n### O relógio ajuda\n\nA icterícia ==nas primeiras 24 horas== deve ser atribuída à hemólise até prova em contrário [[cap. 13, p. 962]]. A fisiológica aparece depois e tem pico perto do terceiro dia no bebê a termo. Se passar de 14 dias, lembre da colestase e dose a fração direta. No prematuro, o pico é mais alto, chega entre o quinto e o sexto dia e demora mais a sumir [[cap. 13, p. 962]].\n\n### Rh ou ABO?\n\nCom a imunoglobulina anti-D dada à mãe, a doença por Rh caiu muito. Hoje a causa mais comum de doença hemolítica é a ==incompatibilidade ABO== [[cap. 13, p. 963]]. O quadro típico é mãe O com filho A ou B. O Coombs direto é positivo em só 20 a 40% desses casos, então o negativo não a afasta [[cap. 13, p. 964]].\n\n### O que pedir\n\nBilirrubina total e frações, tipagem da mãe e do bebê, Coombs direto, hemoglobina e reticulócitos. O olho engana: a cor da pele e a luz do quarto atrapalham, por isso a icterícia vista precisa ser medida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 965]]. Interprete o valor pela idade em horas, e não em dias. O motivo da pressa é o cérebro: a ==bilirrubina indireta em excesso é tóxica para o sistema nervoso== [[Nelson, 22ª ed., cap. 137, p. 1106]].\n\n> **Na prova:** amarelo antes de 24 horas, com bilirrubina indireta alta: pense em hemólise e peça tipagem e Coombs.",
+  "correta": "**C: Doença hemolítica.** A destruição das hemácias produz mais bilirrubina do que o fígado imaturo consegue conjugar, e a fração que sobe é a indireta [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963]].\n\nO enunciado não informa a idade em horas nem os tipos sanguíneos. Mesmo assim, é a única opção que corresponde diretamente ao mecanismo. Se a hemoglobina estiver caindo ou os reticulócitos estiverem altos, a hipótese ganha força.",
+  "incorretas": {
+   "A": "**Hepatite.** O dano à célula do fígado e à excreção da bile faz subir a bilirrubina ==direta==. O Tratado coloca as hepatites da infecção congênita nesse grupo [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963]].\n\nA clínica ajuda: urina escura e fezes claras indicam colestase. Nesse caso a investigação da atresia de vias biliares não pode esperar, porque a cirurgia funciona melhor quando feita cedo, de preferência antes dos 30 dias [[cap. 13, p. 962]].",
+   "B": "**Desidratação.** É a errada com um fundo de verdade. O bebê que mama pouco perde peso, evacua menos e reabsorve mais bilirrubina no intestino [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963]].\n\nO mecanismo, porém, é a baixa oferta de leite. A desidratação é outra consequência dela, e não a origem da icterícia. O tratamento passa por ajustar a pega e a frequência das mamadas, sem oferecer água.",
+   "D": "**Alergia alimentar.** Não consta entre as causas de aumento da bilirrubina indireta no recém-nascido [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963]]. A alergia à proteína do leite se mostra com sangue nas fezes, vômitos ou lesões de pele.\n\nA confusão pode vir da icterícia do leite materno, que apesar do nome não é alergia. Nela, a bilirrubina também é indireta, o bebê está bem e não se suspende a amamentação [[cap. 13, p. 965]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 13 (Icterícia neonatal)",
+    "pagina": "962 a 965 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 137 (Jaundice and Hyperbilirubinemia in the Newborn)",
+    "pagina": "1106"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "36": {
+  "conceito": "Criança de 7 anos chega chiando, conversa em frases completas e satura 97%. Está em crise, mas é uma crise leve. O primeiro remédio é o que abre o brônquio.\n\n### Primeiro, classifique\n\n| Sinal | Leve | Grave |\n|---|---|---|\n| Fala | Frases completas | Palavras soltas |\n| Retrações | Leves ou ausentes | Acentuadas |\n| Saturação | Acima de 95% | Abaixo de 90% |\n| Consciência | Normal ou agitado | Agitado, confuso |\n\nOs sinais seguem o quadro do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 20, p. 320]] [[cap. 20, p. 321]]. ==Um único sinal de gravidade já basta para mudar a categoria== [[cap. 20, p. 319]]. O tórax silencioso em criança cansada é pior que o chiado alto.\n\n### Broncodilatador para todos\n\nO salbutamol inalado relaxa a musculatura do brônquio em minutos. É a ==forma mais eficaz de reverter a obstrução e está indicado a todos os pacientes== [[Pronto-Socorro USP, 4ª ed., cap. 8, p. 185]].\n\nA dose do Pronto-Socorro da USP é de 4 a 10 jatos de 100 microgramas, com espaçador, a cada 20 minutos na primeira hora [[cap. 8, p. 188]]. A Soperj começa com 2 jatos fora da crise grave [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 184]]. Siga o protocolo do seu serviço e reavalie depois de cada dose.\n\nO ==espaçador é preferido ao nebulizador==: causa menos taquicardia e espalha menos vírus no ambiente.\n\n### O corticoide na crise leve\n\nAqui há um detalhe de idade. A partir dos 6 anos, a USP recomenda corticoide oral ==mesmo na crise leve==, salvo sintomas muito discretos. Nos menores, reserva para a crise grave ou para quem não respondeu ao início [[Pronto-Socorro USP, 4ª ed., cap. 8, p. 187]]. Ele demora de 3 a 12 horas para agir; por isso acompanha o broncodilatador e não o substitui.\n\n### Antes da alta\n\nConfira a técnica do espaçador, entregue um plano por escrito e reveja o tratamento de manutenção. Crise é sinal de que a asma não está controlada. Radiografia não é exame de rotina: serve para suspeita de pneumonia, pneumotórax ou outra doença [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 20, p. 321]].\n\n> **Na prova:** crise de asma, de qualquer intensidade, começa com beta-2 de curta ação inalado.",
+  "correta": "**B: Broncodilatadores de ação rápida.** Os beta-2 agonistas de curta ação são o tratamento padrão da exacerbação [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 184]]. Agem rápido, por via inalatória, com poucos efeitos no resto do corpo.\n\nTremor e taquicardia podem aparecer e costumam ser passageiros. A falta de resposta na primeira hora obriga a reclassificar a crise e a acrescentar outras medidas, como ipratrópio e corticoide.",
+  "incorretas": {
+   "A": "**Corticoides sistêmicos.** Tratam a inflamação e podem fazer parte da conduta, inclusive na crise leve do maior de 6 anos. O início de ação leva horas [[Pronto-Socorro USP, 4ª ed., cap. 8, p. 187]].\n\nA pergunta quer a medida inicial, a que alivia agora. Por isso, o broncodilatador vem primeiro e o corticoide entra logo em seguida, quando indicado.",
+   "C": "**Oxigenioterapia.** O oxigênio corrige hipoxemia, situação das crises moderadas e graves [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 183]]. Na crise leve, a saturação está acima de 95% e ele não acrescenta nada.\n\nO alvo, quando se usa, é manter a saturação entre 94 e 98%. Seria a prioridade se o enunciado trouxesse cianose, sonolência ou saturação baixa.",
+   "D": "**Antibioticoterapia.** A maioria das crises é desencadeada por vírus ou alérgenos. O uso de rotina não tem apoio nas evidências, a menos que haja forte sinal de pneumonia [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 185]].\n\nSecreção amarelada, febre baixa e leucócitos elevados não bastam: o próprio tratamento da asma aumenta os leucócitos."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 8 (Crise asmática)",
+    "pagina": "185 a 188"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 17 (Asma aguda)",
+    "pagina": "183 a 185"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 20 (Asma aguda no serviço de urgência)",
+    "pagina": "319 a 321 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "37": {
+  "conceito": "\"Doutor, essa tosse não passa há dois meses.\" Antes de pedir exames, pergunte quando ela aparece. Noite, exercício e risada apontam para um lado; durante a refeição, para outro.\n\n### A causa mais comum\n\nNa criança, a tosse que se repete ou persiste vem, na maioria das vezes, da ==reatividade das vias aéreas, ou seja, da asma== [[Nelson, 22ª ed., cap. 422, p. 2526]]. O chiado pode faltar no exame. Às vezes só aparece quando se pede à criança para soprar o ar com força.\n\n### Pistas de cada diagnóstico\n\n| Pista | Pense em |\n|---|---|\n| Piora à noite e com exercício, atopia | Asma |\n| Tosse noturna com secreção na garganta | Rinite, sinusite |\n| Começou após resfriado e vai melhorando | Tosse pós-infecciosa |\n| Engasgo ou tosse ao comer | Aspiração, refluxo |\n| Some no sono, som de buzina | Tosse de tique |\n\nO receptor da tosse não existe só no pulmão. Há também na faringe, nos seios da face, no estômago e no ouvido externo. Por isso, ==a origem pode estar fora do tórax== [[cap. 422, p. 2526]].\n\n### Quando não é uma tosse simples\n\nAlguns sinais indicam doença pulmonar séria [[cap. 422, p. 2527]]:\n\n- dificuldade para ganhar peso ou crescer;\n- baqueteamento dos dedos;\n- secreção purulenta constante ou sangue no escarro;\n- febre que persiste, falta de ar ou saturação baixa.\n\nCom qualquer um deles, pense em ==fibrose cística, bronquiectasia, imunodeficiência, corpo estranho e tuberculose==. Tosse que começou de repente, após um engasgo, é corpo estranho até prova em contrário.\n\n### Primeiros passos\n\nHistória, exame, radiografia de tórax e espirometria, se a idade permitir. Tosse isolada, sem chiado nem variação, não deve receber remédio de asma por meses sem reavaliação. Se o teste de tratamento não funcionou, ==suspenda e reveja o diagnóstico==.\n\nA tosse de tique merece cuidado especial. Ela é alta, repetida, desaparece durante o sono e rende muitos exames e remédios sem necessidade. Costuma melhorar quando a família entende que o pulmão está bem e a criança volta à rotina, inclusive à escola [[Nelson, 22ª ed., cap. 422, p. 2527]].\n\n> **Na prova:** causa mais comum de tosse crônica na criança: asma; com baqueteamento ou desnutrição, procure outra.",
+  "correta": "**A: Asma.** O Nelson é direto: a reatividade das vias aéreas é a causa mais comum da tosse recorrente ou persistente na criança [[Nelson, 22ª ed., cap. 422, p. 2526]].\n\nHistória de rinite, eczema ou asma na família reforça a hipótese. A melhora com broncodilatador, vista na espirometria ou na consulta, ajuda a confirmar. Sem esse apoio, mantenha a hipótese em aberto e marque retorno.",
+  "incorretas": {
+   "B": "**Alergia.** O termo é amplo. A rinite alérgica causa tosse, principalmente à noite, e está na lista de causas de tosse persistente [[Nelson, 22ª ed., cap. 422, p. 2527]].\n\nA alergia é o terreno em que a asma muitas vezes aparece. Como a banca oferece a doença específica, ela é a melhor resposta. As duas podem coexistir, e por isso vale examinar o nariz de toda criança que tosse e tratar a rinite quando presente.",
+   "C": "**Doença do refluxo.** Pode cursar com tosse, sobretudo ligada à alimentação, junto com azia e regurgitação [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1542]]. É causa possível, menos frequente que a asma na criança.\n\nTosse isolada, sem sintoma digestivo, não justifica iniciar antiácido. No adulto o refluxo tem mais destaque, e vem daí parte da confusão.",
+   "D": "**Infecções respiratórias.** São a grande causa da tosse aguda, aquela que dura poucas semanas. Depois da infecção, o receptor da tosse pode ficar sensível e prolongar o sintoma [[Nelson, 22ª ed., cap. 422, p. 2527]].\n\nA criança de creche emenda um resfriado no outro e parece tossir sem parar. O intervalo sem tosse, mesmo curto, revela que são episódios separados. Pergunte por ele de forma direta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 422 (Chronic or Recurrent Respiratory Symptoms)",
+    "pagina": "2526 e 2527"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 1 (Doença do refluxo gastroesofágico)",
+    "pagina": "1542 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "38": {
+  "conceito": "Criança com coriza, tosse e febre há dois dias. O exame é de resfriado, e a família pede antibiótico \"para não virar pneumonia\". A receita parece inofensiva, mas tem custo.\n\n### O problema em números\n\nNos Estados Unidos, estima-se que ==de 25 a 50% das prescrições de antibiótico sejam inadequadas==: droga errada, dose errada, tempo errado ou desnecessárias [[Nelson, 22ª ed., cap. 226, p. 1690]].\n\n### Como surge a resistência\n\nO antibiótico mata as bactérias sensíveis e deixa as resistentes, que passam a ter espaço para crescer. Isso ocorre também com as bactérias normais do corpo, e não só com a causadora da doença. A cada uso sem necessidade, ==a seleção acontece sem nenhum benefício em troca==.\n\nA Organização Mundial da Saúde coloca a resistência entre as ==dez maiores ameaças à saúde humana== [[cap. 226, p. 1690]].\n\n### Os danos para a própria criança\n\n| Dano | Quem sofre |\n|---|---|\n| Efeito adverso, como diarreia e reação de pele | O paciente |\n| Infecção por Clostridioides difficile | O paciente e o hospital |\n| Resistência bacteriana | O paciente e a comunidade |\n\nEntre crianças internadas, 21% dos cursos de antibiótico tiveram algum evento adverso, e cada dia a mais aumenta essa chance [[cap. 226, p. 1690]].\n\n### O que é usar bem\n\n- Confirme se há infecção bacteriana provável.\n- Colha culturas antes, quando o caso pedir.\n- Prefira o ==espectro mais estreito que resolva==.\n- Use a dose correta e o menor tempo comprovado.\n- Reavalie nos primeiros dias e suspenda se não era bactéria.\n\nO objetivo não é prescrever menos a qualquer custo, e sim acertar a droga, a dose, a via e o tempo [[cap. 226, p. 1690]].\n\n### Exemplo do dia a dia\n\nNa diarreia aguda, que costuma melhorar sozinha, o uso racional evita resistência e outras complicações, como síndrome hemolítico-urêmica e eliminação prolongada de Salmonella [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]].\n\n> **Na prova:** mau uso de antibiótico, resposta que vale para toda a população: resistência bacteriana.",
+  "correta": "**D: Resistência bacteriana.** É a consequência mais importante do uso excessivo e a que motivou os programas de controle nos hospitais [[Nelson, 22ª ed., cap. 226, p. 1690]].\n\nAs outras opções podem ocorrer até quando o antibiótico foi bem indicado. A resistência é a que se liga de forma direta ao uso inadequado, e atinge também quem nunca tomou o remédio. Explicar isso à família, junto com os sinais de retorno, costuma render mais do que apenas negar a receita.",
+  "incorretas": {
+   "A": "**Alergias.** A reação alérgica depende da pessoa e pode acontecer na primeira receita correta. Usar sem necessidade aumenta a exposição ao risco, mas a alergia não define o mau uso.\n\nNa prática, muita criança recebe o rótulo de alérgica por um exantema viral que coincidiu com a amoxicilina. Esclarecer essa história evita trocar por droga de espectro maior.",
+   "B": "**Vômitos.** São um efeito colateral comum, em geral leve, e aparecem com o uso certo ou errado. O que muda a conduta é o vômito que impede a criança de receber a dose: aí se troca a via ou o remédio.\n\nContam como evento adverso, categoria mais frequente nos esquemas de amplo espectro [[Nelson, 22ª ed., cap. 226, p. 1690]]. Não representam, porém, a principal preocupação de saúde pública.",
+   "C": "**Infecção intestinal.** Tem base real: o uso prévio de antibiótico é o contexto típico da colite por Clostridium difficile [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1570]].\n\nÉ a segunda melhor opção. Perde porque é um evento bem menos comum e mais ligado ao ambiente hospitalar. A resistência tem alcance maior e é o efeito clássico cobrado em prova. Ainda assim, diarreia em quem tomou antibiótico há pouco, principalmente no hospital, merece essa suspeita."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 226 (Antimicrobial Stewardship)",
+    "pagina": "1690"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1570 e 1573 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "39": {
+  "alerta": "O gabarito é infecções, e isso não corresponde aos dados atuais do Brasil. O Tratado da SBP coloca a prematuridade em primeiro lugar, seguida de malformações congênitas, asfixia e, só então, infecções [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. As causas perinatais não aparecem entre as opções. A resposta da banca faz sentido para países muito pobres, onde infecções ainda pesam mais.",
+  "conceito": "Mortalidade infantil tem definição precisa: são as mortes ==antes de completar 1 ano== para cada mil nascidos vivos. Quem lê \"infantil\" como \"de qualquer criança\" muda a pergunta e a resposta.\n\n### Quando a criança morre\n\nA maior parte das mortes antes dos 5 anos acontece no primeiro ano, ==sobretudo no primeiro mês== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. Por isso as causas ligadas à gestação e ao parto dominam a lista.\n\n### As causas mudam com a idade\n\n| Faixa | Causa que mais pesa |\n|---|---|\n| Primeiro ano | Prematuridade, malformações, asfixia, infecções |\n| 1 a 14 anos | Acidentes |\n\nA primeira linha é a ordem do capítulo de neonatologia [[cap. 1, p. 770]]. A segunda vem dos dados brasileiros de 2019 [[seção 6, cap. 1, p. 428]]. No bebê, o acidente que mais mata é a sufocação, e não o trânsito.\n\n### Por que a banca pensou em infecção\n\nDurante boa parte do século passado, diarreia, pneumonia e doenças hoje evitáveis por vacina levavam muitas crianças. ==Saneamento, vacina, soro oral e amamentação== mudaram esse quadro. No mundo, pneumonia e diarreia continuam entre as principais causas de morte antes dos 5 anos, logo após prematuridade e asfixia [[Nelson, 22ª ed., cap. 1, p. 1]].\n\nA pneumonia sozinha responde por 15% das mortes nessa idade, principalmente em países em desenvolvimento [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 916]].\n\n### O que ainda dá para evitar\n\n==Mais de dois terços dessas mortes são evitáveis== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 1, p. 770]]. O caminho passa por pré-natal de qualidade, parto no lugar certo, reanimação bem feita, contato pele a pele, leite materno e vacina em dia.\n\nMesmo dentro do primeiro mês, a causa muda. Em levantamento de 194 países, a prematuridade respondeu por 41% das mortes na primeira semana. Da segunda à quarta semana, a sepse passou à frente, com 37% [[Nelson, 22ª ed., cap. 114, p. 993]]. Quanto mais cedo a morte, mais ela fala da gestação e do parto; depois, a infecção ganha espaço.\n\n> **Na prova:** se houver prematuridade ou causa perinatal na lista, marque-a; sem ela, a banca costuma aceitar infecções.",
+  "correta": "**B: Infecções.** O gabarito oficial é esta opção. Entre as quatro, a escolha se apoia no peso da pneumonia e da diarreia nos países mais pobres [[Nelson, 22ª ed., cap. 1, p. 1]].\n\nPara o Brasil de hoje, guarde a ordem certa: prematuridade, malformações, asfixia e infecções. Uma questão bem feita traria a primeira delas entre as alternativas, e nesse caso marcar infecções seria erro.",
+  "incorretas": {
+   "A": "**Acidentes automobilísticos.** Ganham importância depois do primeiro aniversário. Dos 1 aos 19 anos, trânsito e afogamento lideram as mortes por acidente [[Tratado SBP, 6ª ed., vol. 1, seção 6, cap. 1, p. 428]].\n\nSeria a opção a considerar se o enunciado falasse em escolares ou adolescentes. No bebê, a prevenção que mais conta é o sono seguro, além da cadeirinha no carro desde a saída da maternidade.",
+   "C": "**Neoplasias.** São raras no primeiro ano. Nos Estados Unidos, sobem para o segundo lugar entre as causas de morte dos 5 aos 9 anos, atrás dos acidentes [[Nelson, 22ª ed., cap. 1, p. 2]].\n\nEsse dado é útil para não esquecer o câncer no escolar com dor óssea, palidez ou massa abdominal. Ele não responde a uma pergunta sobre menores de 1 ano.",
+   "D": "**Doenças genéticas.** Merece respeito. As malformações congênitas, parte delas genética, são a segunda causa de mortalidade na infância na maioria das regiões do Brasil [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 976]].\n\nPelos números nacionais, elas ficam à frente das infecções. A alternativa fala em doença genética, grupo diferente e mais restrito que o das malformações, e isso a enfraquece."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 1 (Integração do cuidado perinatal) e cap. 14 (Malformações congênitas); seção 6, cap. 1 (Traumas não intencionais)",
+    "pagina": "770, 976 e 428 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "916 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 1 (Overview of Pediatrics); cap. 114 (Overview of Morbidity and Mortality)",
+    "pagina": "1, 2 e 993"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "40": {
+  "conceito": "O menino de 4 anos acorda com os olhos inchados, e a família trata como alergia. Dias depois, o sapato não entra. Uma fita de urina teria resolvido a dúvida na primeira consulta.\n\n### O defeito está no filtro\n\nO glomérulo deixa de segurar as proteínas, que passam para a urina. Daí nasce o quadro inteiro: ==proteinúria, albumina baixa, edema e gordura alta no sangue== [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 158]].\n\n### Os números do diagnóstico\n\n- Proteína na urina de 24 horas a partir de 50 mg/kg/dia, ou 40 mg/m²/hora.\n- Em amostra isolada, ==relação proteína/creatinina acima de 2==.\n- Albumina de até 2,5 g/dL, ou edema.\n\nA amostra isolada evita a coleta de 24 horas, difícil na criança pequena. Na fita, o resultado costuma ser de três cruzes ou mais [[cap. 8, p. 162]].\n\n### Nefrótica ou nefrítica?\n\n| | Nefrótica | Nefrítica |\n|---|---|---|\n| Marca | Proteinúria maciça | Hematúria |\n| Pressão | Em geral normal | Alta |\n| Edema | Intenso e mole | Com sobrecarga de volume |\n| Exemplo | Lesão mínima | Pós-estreptocócica |\n\nA coluna da nefrítica vem do capítulo próprio [[cap. 7, p. 146]]. Existem quadros mistos, e eles pedem avaliação do nefrologista.\n\n### Quem é o paciente típico\n\nTem de 2 a 7 anos, é mais vezes menino, e a causa é idiopática em 80 a 90% dos casos [[cap. 8, p. 158]]. A maioria tem lesão mínima e ==responde ao corticoide em 4 semanas==. Por isso, em geral não se faz biópsia no início. As recaídas são comuns, em cerca de 80% [[cap. 8, p. 159]].\n\n### Não esqueça as complicações\n\nA criança perde anticorpos na urina e fica exposta a infecção, como a peritonite. O volume dentro dos vasos pode estar baixo apesar do inchaço. Dor abdominal em nefrótico merece ==exame no mesmo dia== [[cap. 8, p. 162]].\n\nO complemento ajuda a separar os casos. Na lesão mínima ele é normal; se vier baixo, a biópsia está indicada, pois a causa pode ser lúpus ou outra glomerulonefrite [[cap. 8, p. 162]]. Edema na criança com urina sem proteína leva a procurar outra origem, como fígado, coração ou intestino.\n\n> **Na prova:** edema com proteinúria maciça e pressão normal, nefrótica; edema com urina escura e pressão alta, nefrítica.",
+  "correta": "**C: Proteinúria significativa.** É o defeito que dá origem aos demais e o critério obrigatório do diagnóstico [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 158]].\n\nA rigor, é um achado de laboratório, e não um sinal clínico. A queixa que traz a família é o edema. A urina com espuma pode ser a pista visível, relatada em crianças maiores [[cap. 8, p. 161]]. Proteína isolada em uma fita, sem edema, não fecha o diagnóstico: repita na primeira urina da manhã.",
+  "incorretas": {
+   "A": "**Hipertensão arterial.** Na lesão mínima, a pressão geralmente é normal, com aumento passageiro em alguns casos [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 161]].\n\nHipertensão mantida faz pensar em glomeruloesclerose segmentar e focal ou em síndrome nefrítica. É um dado que muda a investigação, portanto meça sempre a pressão da criança inchada, com manguito do tamanho certo.",
+   "B": "**Hematúria importante.** Cerca de 25% das crianças com lesão mínima têm hematúria, quase sempre vista só no microscópio [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 162]].\n\nUrina cor de coca-cola é outra história: sugere síndrome nefrítica. Nesse caso, peça complemento e pergunte por infecção de garganta ou de pele nas semanas anteriores.",
+   "D": "**Edema pulmonar.** É complicação da sobrecarga de volume, descrita na síndrome nefrítica junto com insuficiência cardíaca e crise hipertensiva [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 147]].\n\nO nefrótico pode ter falta de ar por líquido na pleura ou por ascite volumosa que comprime o tórax. O edema dele é mole, obedece à gravidade e aparece no rosto, nas pernas e nos genitais."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 7 (Síndrome nefrítica) e cap. 8 (Síndrome nefrótica primária)",
+    "pagina": "146, 147 e 158 a 162 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "41": {
+  "conceito": "Na fibrose cística, o suor sai salgado demais. O exame que confirma a doença mede exatamente esse excesso de cloreto, colhido na pele do antebraço, sem agulha e a baixo custo.\n\n### O defeito que o exame enxerga\n\nA doença é autossômica recessiva e vem de falha na proteína CFTR, que regula a passagem de cloreto e bicarbonato nas células epiteliais [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]]. No pulmão e no pâncreas, o resultado é secreção espessa. Na glândula sudorípara, é sal perdido no suor.\n\nA coleta usa ==iontoforese com pilocarpina==: uma corrente elétrica leva o remédio para dentro da pele e estimula a glândula [[Nelson, 22ª ed., cap. 454, p. 2668]].\n\n### Como ler o resultado\n\n| Cloreto no suor | Interpretação |\n|---|---|\n| Menor que 30 mEq/L | Doença improvável |\n| 30 a 59 mEq/L | Duvidoso: repetir e seguir |\n| ==60 mEq/L ou mais== | Compatível com fibrose cística |\n\nOs cortes de 30 a 59 e de 60 estão no Tratado, que exige dois testes positivos, em momentos diferentes [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. Acima de 160 mEq/L, pense em erro de coleta ou de dosagem.\n\nA condutividade do suor ainda é método de triagem. Quem fecha o diagnóstico é a dosagem quantitativa do cloreto [[cap. 1, p. 896]].\n\n### Onde entram o teste do pezinho e a genética\n\nO teste do pezinho dosa o tripsinogênio imunorreativo. Ele seleciona quem tem risco; ==não confirma a doença==. Se o valor continuar alto na repetição, feita em até 30 dias de vida, o bebê segue para o teste do suor [[cap. 1, p. 896]].\n\nA identificação de duas variantes patogênicas no gene CFTR também confirma o diagnóstico. Ela decide os casos com suor inconclusivo e orienta o uso dos moduladores da proteína [[cap. 1, p. 896]].\n\n### Quando pedir\n\n- Tosse persistente, bronquiolite grave ou sibilância que não responde a broncodilatador.\n- Íleo meconial, esteatorreia, desnutrição.\n- Hiponatremia com alcalose metabólica.\n- Pseudomonas aeruginosa em secreção respiratória.\n\nA lista é do Tratado [[cap. 1, p. 892]]. Todo lactente com prolapso retal também deve fazer o teste [[cap. 1, p. 895]].\n\n> **Na prova:** pezinho alterado levanta a suspeita, suor confirma, genética resolve a dúvida.",
+  "correta": "**D: Teste do suor.** É a abordagem padrão para o diagnóstico [[Nelson, 22ª ed., cap. 454, p. 2668]], com sensibilidade e especificidade acima de 95% [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]].\n\nUm resultado negativo com quadro muito sugestivo deve ser repetido. Edema, desnutrição e pouca quantidade de suor podem dar falso-negativo [[Nelson, 22ª ed., cap. 454, p. 2668]].",
+  "incorretas": {
+   "A": "**Eletroforese de hemoglobinas.** Separa os tipos de hemoglobina e serve para outra família de doenças. É pedida, por exemplo, na suspeita de betatalassemia, em que mostra aumento da HbA2 [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 721]].\n\nA confusão nasce do teste do pezinho, que rastreia doenças diferentes com o mesmo papel-filtro. Cada uma tem seu próprio exame de confirmação.",
+   "B": "**Ressonância magnética de crânio.** O encéfalo não é alvo da doença. As manifestações se concentram nas vias aéreas, no tubo digestivo, no pâncreas, no fígado e nas glândulas sudoríparas [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 892]].\n\nMesmo a sinusopatia, frequente nesses pacientes, não define a causa pela imagem.",
+   "C": "**Tomografia computadorizada de pulmão.** É a opção mais tentadora, porque mostra bem as bronquiectasias. Ela detecta alterações iniciais melhor que a radiografia e a espirometria, com o custo de mais radiação [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 898]].\n\nIsso avalia o dano pulmonar de quem já tem o diagnóstico. Bronquiectasia tem várias causas, e um lactente doente pode ter tomografia ainda pouco alterada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística); seção 27 (Hematologia), cap. 4 (Hemoglobinopatias)",
+    "pagina": "889 a 898 e 721 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 454 (Cystic Fibrosis)",
+    "pagina": "2668"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "42": {
+  "alerta": "O gabarito oficial é a torre de três blocos, e o Tratado apoia essa resposta. A questão, porém, admite outras leituras: o mesmo quadro do Tratado já espera que a criança de 18 meses aponte pelo menos 3 partes do corpo [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 348]], e a AIDPI coloca andar para trás entre 15 e 18 meses [[Ministério da Saúde, AIDPI Criança, 2017, p. 50]]. Estude os três marcos como próprios dessa idade.",
+  "conceito": "Aos 18 meses a criança já saiu do chão e agora trabalha com as mãos e com as palavras. A consulta dessa idade testa quatro áreas em poucos minutos: andar, empilhar, falar e entender.\n\n### O retrato dos 18 meses\n\n| Área | O que o Tratado espera |\n|---|---|\n| Motor amplo | Corre bem, agacha-se, joga bola de pé |\n| Motor fino | ==Torre de 3 a 4 cubos==, pinça |\n| Compreensão | Aponta ao menos 3 partes do corpo |\n| Fala | No mínimo 10 a 25 palavras |\n| Social | Faz de conta |\n\nO quadro é o de marcos de 0 a 6 anos [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 348]].\n\n### A torre como régua\n\nEmpilhar pede pinça, mira e a capacidade de soltar o cubo na hora certa. Por isso a altura da torre cresce de forma previsível:\n\n- 15 a 18 meses: ==dois cubos==;\n- 18 a 24 meses: ==três cubos==;\n- 2 anos a 2 anos e meio: ==seis cubos==.\n\nEssa escada é a da AIDPI [[Ministério da Saúde, AIDPI Criança, 2017, p. 50]]. A Caderneta da Criança a acompanha: a torre de dois cubos está no quadro dos 6 meses a 1 ano e meio [[Ministério da Saúde, Caderneta da Criança, Menina, 2020, p. 81]], e a de três abre o quadro seguinte [[p. 82]].\n\n### Por que as listas não batem\n\nUma tabela descreve o que a criança média já faz. Outra marca o ponto em que a falta do marco preocupa. O Nelson, por exemplo, pede só 3 palavras além de \"mama\" e \"dada\" aos 18 meses, e deixa apontar 2 partes do corpo para os 2 anos [[Nelson, 22ª ed., cap. 13, p. 88]].\n\nO Tratado espera mais e antes. Na dúvida entre duas opções, procure a que muda de degrau justamente na idade perguntada: a torre de três cubos começa aos 18 meses.\n\n### O que não pode passar\n\nA lei brasileira manda aplicar um protocolo de detecção de risco ao desenvolvimento em todas as crianças nos primeiros 18 meses [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 343]]. Os atrasos de linguagem ficam mais visíveis a partir daí [[cap. 1, p. 346]]. A falta de um marco isolado pede estímulo e retorno curto; a perda de algo já conquistado pede investigação.\n\n> **Na prova:** dois cubos até 18 meses, três a partir deles, seis depois dos 2 anos.",
+  "correta": "**C: faça torre com três blocos.** O gabarito oficial é esta opção. O Tratado espera torre de 3 a 4 cubos aos 18 meses [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 348]], e a AIDPI lista três cubos na faixa que começa nessa idade [[Ministério da Saúde, AIDPI Criança, 2017, p. 50]].\n\nNa consulta, demonstre e ofereça os cubos. O teste vale se a torre ficar de pé depois que a criança retira a mão [[Ministério da Saúde, Caderneta da Criança, Menina, 2020, p. 82]].",
+  "incorretas": {
+   "A": "**Ande para trás.** Também cabe na idade, como avisa o alerta. A AIDPI põe esse marco entre 15 e 18 meses, ao lado de falar três palavras e usar colher [[Ministério da Saúde, AIDPI Criança, 2017, p. 50]].\n\nA banca parece ter entendido que ele já deveria estar pronto antes. Uma criança de 18 meses que não anda para trás merece observação; a que ainda não anda sem apoio merece investigação.",
+   "B": "**Use palavras de duas sílabas.** O marco descrito nas listas é mais precoce e de outro tipo: duplicar sílabas, como \"papá\" e \"dadá\", aparece de 6 a 9 meses [[Ministério da Saúde, AIDPI Criança, 2017, p. 50]].\n\nAos 18 meses conta o número de palavras com significado, e não quantas sílabas elas têm. Se a opção falasse em pelo menos 10 palavras, estaria de acordo com o Tratado.",
+   "D": "**Identifique partes do corpo.** É a opção que mais disputa com o gabarito. O Tratado espera isso aos 18 meses, em pelo menos 3 partes [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 1, p. 348]].\n\nJá o Nelson deixa a tarefa para os 2 anos, com 2 ou mais partes [[Nelson, 22ª ed., cap. 13, p. 88]]. A banca deve ter usado uma lista como essa. Se a pergunta fosse sobre 24 meses, nenhuma fonte discordaria."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 4 (Pediatria do desenvolvimento e comportamento), cap. 1 (Etapas do desenvolvimento neuropsicomotor)",
+    "pagina": "343, 346 e 348 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 13 (Maximizing Children's Health)",
+    "pagina": "88"
+   },
+   {
+    "livro": "Ministério da Saúde, Manual AIDPI Criança",
+    "edicao": "2017",
+    "capitulo": "Vigilância do desenvolvimento",
+    "pagina": "50"
+   },
+   {
+    "livro": "Ministério da Saúde, Caderneta da Criança, Menina",
+    "edicao": "2ª ed. (2020)",
+    "capitulo": "Acompanhando o desenvolvimento",
+    "pagina": "81 e 82"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "43": {
+  "alerta": "O gabarito oficial é o antipirético, e isso só se sustenta se a crise já tiver parado. O enunciado não diz se a criança ainda convulsiona. Com crise em curso há mais de 5 minutos, a primeira droga é o benzodiazepínico [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]]. O antitérmico alivia o desconforto: ele não interrompe a crise nem evita outra [[SBP, Abordagem da Febre Aguda em Pediatria, 2025, p. 6]].",
+  "conceito": "A pergunta decisiva diante de febre com convulsão é feita com o relógio na mão: a crise ainda está acontecendo? A resposta divide o atendimento em dois caminhos.\n\n### Dois cenários\n\n| Situação | O que fazer primeiro |\n|---|---|\n| Crise já terminou (o mais comum) | Examinar, achar o foco da febre, dar conforto |\n| Crise passa de 5 minutos, repete ou vira estado de mal | ==Benzodiazepínico== |\n\nO corte de 5 minutos é o do atendimento no pronto-socorro [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]].\n\n### Simples ou complexa\n\nA crise febril típica ocorre entre 3 meses e 5 anos, sem infecção do sistema nervoso nem crise afebril anterior [[cap. 1, p. 290]].\n\n- **Simples:** generalizada, menos de 15 minutos, sem repetir em 24 horas.\n- **Complexa:** focal, prolongada ou repetida em 24 horas.\n\nA simples responde por mais de 80% dos casos e ==não exige exames de rotina== [[Pronto-Socorro USP, 4ª ed., cap. 9, p. 203]].\n\n### Com a crise em curso\n\nPosicione a cabeça, garanta via aérea, ofereça oxigênio e meça a glicemia capilar. Se quem recebe a criança não sabe há quanto tempo ela convulsiona, considera-se crise prolongada e medica-se [[cap. 9, p. 202]].\n\n### Quando colher liquor\n\nPuncione se houver sinais de meningite, se a criança tiver menos de 6 meses ou se o lactente não estiver vacinado contra pneumococo, meningococo e Haemophilus [[cap. 9, p. 203]]. Uso prévio de antibiótico também pesa, porque pode mascarar o quadro [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 291]].\n\n### O lugar real do antitérmico\n\nEle trata o mal-estar. Uma metanálise com 540 crianças que já haviam convulsionado não achou diferença entre antitérmico preventivo e placebo, e a SBP ==não recomenda esse uso para prevenir crises== [[SBP, Abordagem da Febre Aguda em Pediatria, 2025, p. 6]]. Diga isso à família, que costuma se culpar por ter demorado a dar o remédio.\n\n### O que contar aos pais\n\nA chance de repetir fica em torno de 30%, e a de epilepsia, entre 2 e 4% [[Pronto-Socorro USP, 4ª ed., cap. 9, p. 203]]. Anticonvulsivante contínuo não é indicado como regra.\n\n> **Na prova:** crise que parou pede causa da febre e conforto; crise que passa de 5 minutos pede benzodiazepínico.",
+  "correta": "**B: Antipirético.** O gabarito oficial é esta opção. Ela combina com a criança que chega depois da crise, a situação mais comum: o tratamento se volta para a causa da febre e para o alívio dos sintomas [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]].\n\nO remédio baixa a temperatura e melhora o conforto. Não espere dele efeito sobre a convulsão.",
+  "incorretas": {
+   "A": "**Benzodiazepínico.** Seria a resposta certa se o enunciado dissesse que a criança chegou convulsionando. A indicação vale para crise acima de 5 minutos, crises repetidas e estado de mal [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]].\n\nNa crise que já cessou, não há o que interromper. Resta o risco de depressão respiratória, conhecido da classe [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 13, p. 269]], e uma sonolência que atrapalha a avaliação da consciência.",
+   "C": "**Antibiótico.** Depende do foco. Otite, amigdalite bacteriana e pneumonia são tratadas com ele [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]], mas muitas crises febris acompanham viroses.\n\nA exceção que não pode esperar é a suspeita de meningite: rigidez de nuca, consciência que não volta ou toxemia mudam toda a sequência.",
+   "D": "**Corticoesteroide.** Não aparece no tratamento da crise febril em nenhum dos capítulos citados aqui.\n\nA lembrança vem da meningite bacteriana, em que a dexametasona, dada antes ou junto da primeira dose do antibiótico, reduz sequelas neurológicas e perda auditiva na infecção por Haemophilus [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2056]]. É outra doença, com outros sinais."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 1 (Crise febril)",
+    "pagina": "290 a 292 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 13 (Crise convulsiva em sala de emergência); seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": "269 e 2056 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 9 (Crise epiléptica)",
+    "pagina": "202 e 203"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Abordagem da Febre Aguda em Pediatria",
+    "edicao": "2025",
+    "capitulo": "Uso de antitérmicos para prevenção da convulsão febril",
+    "pagina": "6"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "44": {
+  "conceito": "Metade dos bebês com síndrome de Down nasce com um defeito no coração. Nenhuma das outras condições listadas chega perto disso, e é essa proporção que transforma o ecocardiograma em exame obrigatório.\n\n### O coração primeiro\n\nA cardiopatia congênita atinge ==cerca de metade== das crianças com a síndrome [[Nelson, 22ª ed., cap. 57, p. 369]]. Entram na lista o defeito do septo atrioventricular, as comunicações interatrial e interventricular, a tetralogia de Fallot e o canal arterial.\n\nO defeito mais lembrado é o do septo atrioventricular, que representa ==30% das cardiopatias== nesse grupo [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1226]]. Nele, a hipertensão pulmonar pode surgir mais cedo do que em outras crianças, e por isso a correção não deve demorar [[cap. 2, p. 1227]].\n\n### Exame normal não basta\n\nTodo lactente com Down faz ecocardiograma, ==mesmo sem sopro== [[Nelson, 22ª ed., cap. 57, p. 369]]. Taquipneia, suor às mamadas, cansaço e ganho de peso ruim pedem retorno rápido ao cardiologista.\n\n### O resto da vigilância\n\n| Sistema | O que procurar |\n|---|---|\n| Tireoide | TSH na triagem neonatal, até 6 meses, com 1 ano e depois todo ano |\n| Sono | Apneia obstrutiva, estimada em 31 a 79% |\n| Sangue | Hemograma no recém-nascido; mais risco de leucemia |\n| Intestino | Atresia duodenal, HIRSCHSPRUNG, doença celíaca |\n| Pescoço | Instabilidade atlantoaxial: orientar e examinar |\n\nTireoide e sono estão descritos na mesma página do Nelson [[cap. 57, p. 369]]; sangue e coluna, na seguinte à do desenvolvimento [[cap. 57, p. 371]]. A radiografia cervical de rotina não é recomendada, porque não prevê lesão neurológica.\n\n### Por que a tireoide confunde\n\nA disfunção tireoidiana é frequente, muitas vezes sem sintomas, e aparece ao longo de toda a vida. O bebê com Down merece até uma ==segunda amostra de triagem== no fim do período neonatal [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Ela é importante, mas perde em frequência para o coração. Mudança de humor, queda no ritmo de crescimento ou taquicardia também devem lembrar a tireoide, para mais ou para menos [[Nelson, 22ª ed., cap. 57, p. 369]].\n\n> **Na prova:** Down pede ecocardiograma sempre e TSH todo ano.",
+  "correta": "**A: a cardiopatia congênita.** Está presente em cerca de metade das crianças com a síndrome [[Nelson, 22ª ed., cap. 57, p. 369]]. Nenhuma outra opção tem frequência parecida.\n\nEla também decide prognóstico e calendário: infecções respiratórias são causa comum de morte em quem tem Down e cardiopatia [[cap. 57, p. 369]].",
+  "incorretas": {
+   "B": "**O diabetes tipo 1.** É mais comum do que na população geral e faz parte do grupo de doenças autoimunes associadas, com tireoidite, doença celíaca, alopecia e vitiligo [[Nelson, 22ª ed., cap. 57, p. 371]].\n\nSer mais comum que o habitual não significa ser frequente. Risco relativo e frequência são perguntas diferentes, e a questão pede a segunda. Poliúria e perda de peso exigem glicemia, mas não há comparação com a taxa de cardiopatia.",
+   "C": "**O hipotireoidismo.** É a melhor concorrente. Pode ser congênito ou adquirido, e a maioria dos casos não dá sintoma, daí o TSH de rotina [[Nelson, 22ª ed., cap. 57, p. 369]].\n\nSeria a resposta se a pergunta fosse sobre a alteração endócrina a rastrear todos os anos. No conjunto das condições, o coração vem antes.",
+   "D": "**A fibrose cística.** Não faz parte das associações descritas no capítulo da síndrome. É doença de um único gene, autossômica recessiva [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 889]], enquanto a síndrome de Down vem de um cromossomo a mais.\n\nSe uma criança com Down tem pneumonias repetidas, pense antes em aspiração, refluxo, alteração anatômica das vias aéreas e imunidade."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 57 (Down Syndrome and Other Abnormalities of Chromosome Number)",
+    "pagina": "369 e 371"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 2 (Principais cardiopatias congênitas); seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "1226, 1227 e 1485 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 1 (Fibrose cística)",
+    "pagina": "889 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "45": {
+  "conceito": "O olho pode estar inflamado sem doer e sem ficar vermelho. Na artrite idiopática juvenil, essa é a armadilha: o joelho inchado traz a família à consulta, e a visão se perde em silêncio.\n\n### A doença em uma frase\n\nÉ artrite que começa antes dos 16 anos, dura mais de 6 semanas e não tem outra causa conhecida [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 2, p. 987]]. A classificação considera o quadro dos primeiros 6 meses.\n\n### A uveíte\n\nÉ a ==principal manifestação extra-articular==, com frequência próxima de 10% na população brasileira [[cap. 2, p. 987]]. Existem duas apresentações, e a diferença entre elas cai em prova:\n\n| | Uveíte crônica | Uveíte aguda |\n|---|---|---|\n| Quem tem | Criança pequena, forma oligoarticular, FAN positivo | Adolescente, artrite relacionada à entesite, HLA-B27 |\n| Sintomas | ==Em geral nenhum== | Dor, vermelhidão, fotofobia |\n| Como se descobre | Exame de rotina na lâmpada de fenda | O paciente procura ajuda |\n\nO perfil da oligoarticular e o da forma ligada à entesite estão no Tratado [[cap. 2, p. 988]]. A forma silenciosa, que só a vigilância encontra, é descrita no capítulo de uveítes [[seção 32, cap. 11, p. 1324]].\n\n### Vigiar o olho mesmo sem queixa\n\nTodo paciente com o diagnóstico precisa de ==avaliação oftalmológica periódica==, a cada 3 a 6 meses conforme o consenso citado no Tratado [[seção 32, cap. 11, p. 1325]]. Sem tratamento a tempo, surgem ceratopatia em faixa, catarata, glaucoma e edema macular [[seção 32, cap. 11, p. 1324]].\n\nO risco não é igual para todos. No quadro do Nelson, a uveíte aparece em 30% da forma oligoarticular e em 10% da poliarticular com fator reumatoide negativo [[Nelson, 22ª ed., cap. 196, p. 1473]]. Na forma sistêmica e na poliarticular com fator reumatoide positivo, o risco é ==muito baixo== [[cap. 196, p. 1476]].\n\n### As outras manifestações têm dono\n\nFebre, exantema, serosite e aumento de linfonodos e baço pertencem à forma sistêmica [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 2, p. 989]]. Nódulos reumatoides aparecem na poliarticular [[cap. 2, p. 987]].\n\n> **Na prova:** menina pequena, poucas articulações, FAN positivo: marque a consulta com o oftalmologista já.",
+  "correta": "**D: Uveíte.** Os dois capítulos do Tratado que tratam do assunto dizem o mesmo: é a manifestação extra-articular mais frequente da doença [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 2, p. 987]] [[seção 32, cap. 11, p. 1324]].\n\nA gravidade vem do silêncio. Quando a criança pequena percebe que enxerga mal, a complicação já pode estar instalada.",
+  "incorretas": {
+   "A": "**Hepatomegalia.** Existe na forma sistêmica, com menor frequência que o aumento de linfonodos e do baço, e costuma ser moderada [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 2, p. 989]].\n\nFígado muito grande muda o raciocínio: pode sugerir amiloidose secundária. Se vier com febre persistente e sangramento, pense em síndrome de ativação macrofágica.",
+   "B": "**Lesão cutânea.** O exantema que acompanha a febre é típico da forma sistêmica, e a psoríase, da forma psoriásica [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 2, p. 988, 989]].\n\nSão achados valiosos para classificar o paciente. Como cada um fica restrito a uma categoria menos comum, não lideram a lista geral.",
+   "C": "**Nefropatia.** O rim não está entre os alvos habituais. O que o Tratado descreve é a proteinúria da amiloidose secundária, complicação grave de inflamação prolongada e sem controle, relatada sobretudo no passado [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 2, p. 989]].\n\nArtrite com hematúria, proteinúria e hipertensão deve levar o raciocínio para o lúpus."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 2 (Artrite idiopática juvenil); seção 32 (Oftalmologia), cap. 11 (Uveítes na infância)",
+    "pagina": "987 a 989, 1324 e 1325 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 196 (Juvenile Idiopathic Arthritis)",
+    "pagina": "1473 e 1476"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "46": {
+  "alerta": "O gabarito oficial é o diabetes tipo 2, mas os livros usados aqui não elegem uma complicação principal. O Tratado cita dislipidemia, diabetes tipo 2, hipertensão e apneia do sono lado a lado [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 463]], e a SBP estima diabetes tipo 2 em só 0,5 a 4% das crianças e adolescentes com obesidade [[SBP, Manual de Orientação: Obesidade, 2019, p. 48]]. A resposta se apoia na expressão \"a longo prazo\".",
+  "conceito": "Todas as quatro opções são complicações verdadeiras da obesidade. O que a questão quer é saber qual delas representa melhor o ponto de chegada de anos de excesso de gordura.\n\n### A linha que leva ao diabetes\n\nA gordura abdominal libera ácidos graxos, que chegam ao fígado e competem com a glicose no músculo [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 464]]. A sequência é esta:\n\n- a insulina passa a agir mal: ==resistência insulínica==;\n- o pâncreas compensa e produz mais insulina;\n- a glicose sobe depois das refeições: intolerância à glicose;\n- a compensação falha: ==diabetes tipo 2==.\n\nA resistência antecede a doença por muitos anos. Por isso a SBP aponta a obesidade como o ==principal fator de risco== do diabetes tipo 2, já com início na adolescência [[SBP, Manual de Orientação: Obesidade, 2019, p. 58]].\n\n### O que aparece antes e o que aparece depois\n\n| Alteração | Quando costuma surgir |\n|---|---|\n| Triglicerídio alto e HDL baixo | Já na infância |\n| Pressão alta | Já na infância, sobe com o IMC |\n| Apneia do sono | Já na infância, por gordura na faringe |\n| Diabetes tipo 2 | Fim de um processo longo |\n\nAs alterações dos lipídios, da pressão e da glicose estão reunidas no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 464]], e a apneia, na página seguinte [[cap. 7, p. 465]]. A ordem no tempo é uma leitura didática do texto.\n\n### O sinal na pele\n\nA ==acantose nigricans==, escurecimento aveludado no pescoço e nas axilas, denuncia o excesso de insulina [[cap. 7, p. 464]]. Achou acantose, peça glicemia. Segundo a SBP, jejum de 100 a 125 mg/dL ou hemoglobina glicada de 5,7 a 6,4% já é pré-diabetes [[SBP, Manual de Orientação: Obesidade, 2019, p. 48]].\n\n### O que pedir\n\nGlicemia de jejum, perfil lipídico e ALT compõem a avaliação inicial [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 463]]. Meça a pressão com manguito do tamanho certo em toda consulta. Pergunte por ronco, sono agitado e cansaço durante o dia.\n\n> **Na prova:** obesidade com acantose é resistência à insulina, e o destino temido é o diabetes tipo 2.",
+  "correta": "**D: Diabetes tipo 2.** O gabarito oficial é esta opção. Ela se sustenta pela cadeia que começa na resistência insulínica e pode terminar em diabetes [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 464]], e pelo peso da obesidade como fator de risco [[SBP, Manual de Orientação: Obesidade, 2019, p. 58]].\n\n\"Principal\", aqui, quer dizer a de maior impacto no futuro. Em número de crianças afetadas hoje, ela não é a primeira.",
+  "incorretas": {
+   "A": "**Dislipidemias.** São comuns e aparecem cedo: triglicerídios altos, HDL baixo e partículas de LDL pequenas e densas, mais aterogênicas [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 464]].\n\nSe a pergunta fosse sobre a alteração metabólica a rastrear já na primeira consulta, estaria entre as melhores respostas. A banca a tratou como etapa do caminho. Por serem silenciosas, só aparecem para quem pede o exame.",
+   "B": "**Apneia do sono.** Resulta do depósito de gordura na faringe e da menor expansão do tórax. Traz sonolência, dificuldade para aprender e mais risco cardiovascular, com confirmação pela polissonografia [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 465]].\n\nÉ problema do presente. Ronco e cansaço diurno numa criança com obesidade merecem investigação agora.",
+   "C": "**Hipertensão arterial.** É a opção que mais incomoda, porque a obesidade é uma das principais causas de pressão alta nessa idade, com reflexo cerebral e cardíaco no futuro [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 464]].\n\nDefender essa resposta seria razoável. O gabarito ficou com o diabetes, e o texto do livro não desempata."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 7 (Obesidade exógena)",
+    "pagina": "463 a 465 da edição digital"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Manual de Orientação: Obesidade na Infância e Adolescência",
+    "edicao": "3ª ed. (2019)",
+    "capitulo": "Diagnóstico das principais comorbidades",
+    "pagina": "48 e 58"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "47": {
+  "conceito": "Na diarreia aguda, o vírus quase sempre vai embora sozinho. O que põe a criança em risco é a água que ela perde. Acompanhar o doente é, portanto, reavaliar a hidratação várias vezes.\n\n### Por que esse é o parâmetro\n\nDesidratação e desnutrição são as ==principais complicações== da diarreia aguda [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1570]]. E a conduta inteira sai do estado de hidratação: ele define se a criança vai para casa, fica em observação bebendo soro ou recebe soro na veia.\n\n### Como examinar\n\n| Sinal | Hidratado | Desidratado | Grave |\n|---|---|---|---|\n| Consciência | Alerta | Irritado | ==Letárgico ou inconsciente== |\n| Olhos | Normais | Fundos | Muito fundos |\n| Sede | Bebe normal | Bebe com avidez | ==Não consegue beber== |\n| Prega da pele | Some logo | Some devagar | Mais de 2 segundos |\n| Pulso | Cheio | Cheio | ==Fraco ou ausente== |\n\nDois ou mais sinais já indicam desidratação. Para chamar de grave, um deles precisa ser de perfusão ou de consciência, os destacados na coluna da direita [[cap. 4, p. 1571]].\n\n### O que fazer com o achado\n\n- **Plano A**, sem desidratação: casa, mais líquidos e soro após cada evacuação.\n- **Plano B**, com desidratação: ==soro oral no serviço de saúde==, com reavaliação.\n- **Plano C**, grave: hidratação pela veia.\n\nA divisão é a do Ministério da Saúde, reproduzida pela Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 268]].\n\n### Orientar quem vai para casa\n\nA família leva uma lista curta de sinais de alarme: vômitos repetidos, sangue nas fezes, menos urina, muita sede, recusa de alimentos ou falta de melhora em 2 dias [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]]. Quase todos falam de água que falta.\n\nO aleitamento continua, inclusive durante a reidratação [[cap. 4, p. 1571]]. Exames de laboratório não são rotina; ficam para quadros graves, arrastados, com sangue, em menores de 4 meses ou em imunodeprimidos [[cap. 4, p. 1570]].\n\n> **Na prova:** diarreia aguda se conduz pelo estado de hidratação, reavaliado a cada etapa.",
+  "correta": "**B: a hidratação.** É dela que depende a escolha entre os planos A, B e C [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 268]]. Também é ela que avisa quando mudar de plano: a criança que não melhora com o soro oral, ou que para de beber, sobe um degrau.\n\nA opção engloba as demais. Peso, pulso e frequência cardíaca são maneiras de medir a hidratação.",
+  "incorretas": {
+   "A": "**O peso.** É a concorrente mais forte. A Soperj considera a perda percentual de peso o melhor indicador da desidratação: 5% é leve, de 5 a 10% é moderada e acima de 10% é grave [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 267]].\n\nNa prática, o peso anterior costuma ser desconhecido. Ele serve de instrumento para acompanhar a hidratação, que é o alvo. Pese sempre na chegada, para comparar depois.",
+   "C": "**A temperatura corporal.** Febre pode acompanhar o quadro e, junto com sangue nas fezes, sugere agente invasor. A curva térmica não define a necessidade de soro nem a gravidade da perda.\n\nEla ganha importância no lactente, em quem a diarreia pode acompanhar infecção em outro lugar, como otite, pneumonia ou infecção urinária [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1570]].",
+   "D": "**A frequência cardíaca.** Sobe quando falta volume, mas também com febre, dor, medo e choro. Sozinha, engana.\n\nOs quadros de avaliação usam o pulso pela amplitude, cheio, fraco ou ausente, ao lado do enchimento capilar [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 267]]. A taquicardia sem outra explicação reforça a suspeita, e só o conjunto decide."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1570 e 1571 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 25 (Gastroenterite aguda)",
+    "pagina": "267 e 268"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "48": {
+  "conceito": "Pouco ferro, pouca hemoglobina. E hemácia com pouca hemoglobina fica pálida e pequena. Todo o hemograma da anemia ferropriva parte dessa conta.\n\n### O que acontece por dentro\n\nO ferro acaba em etapas. Primeiro caem os estoques, com ferritina baixa e hemograma ainda normal. Depois cai o ferro que circula. Só no fim aparecem a ==microcitose== e a ==hipocromia==, com RDW alto [[SBP, Tratamento e Prevenção da Deficiência de Ferro, 2026, p. 11]].\n\nIsso explica duas coisas práticas: o hemograma normal não exclui falta de ferro, e a criança anêmica já está no fim da linha.\n\n### Como ler o hemograma\n\n| Dado | Anemia ferropriva | Traço talassêmico |\n|---|---|---|\n| VCM | Baixo | Baixo |\n| Cor da hemácia | Hipocrômica | Hipocrômica |\n| Número de hemácias | ==Baixo== | Alto |\n| RDW | ==Alto== | Normal |\n\nO número de hemácias e o RDW são a pista rápida para separar as duas causas mais lembradas de hemácia pequena e pálida [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 683]].\n\n### Confirmar\n\nFerro sérico, saturação da transferrina e ferritina caem, e a capacidade de ligação do ferro sobe [[cap. 10, p. 777]]. A ferritina também é proteína de fase aguda: numa criança com infecção, pode vir falsamente normal [[cap. 10, p. 776]]. Por isso a PCR costuma ser pedida junto.\n\n### Quem tem mais risco\n\nA deficiência de ferro responde por mais de 60% das anemias no mundo [[cap. 10, p. 774]]. Prematuridade, baixo peso ao nascer, falha na suplementação e dieta pobre em ferro disponível pedem atenção especial [[SBP, Tratamento e Prevenção da Deficiência de Ferro, 2026, p. 11]].\n\n### Tratar e conferir\n\nA dose é de 3 a 6 mg/kg/dia de ferro elementar, até 200 mg por dia [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 777]]. A resposta esperada é aumento de 1 g/dL de hemoglobina em 4 a 6 semanas [[cap. 10, p. 778]]. Sem resposta, reveja a adesão, a perda de sangue e o diagnóstico. Oriente a família sobre a alimentação e avise que o tratamento continua mesmo depois que a palidez some.\n\n> **Na prova:** hemácia pequena, pálida, em número baixo e com RDW alto é falta de ferro.",
+  "correta": "**B: Hipocromia.** É a tradução visual da falta de hemoglobina dentro da hemácia. No hemograma, aparece como HCM e CHCM reduzidos, ao lado do VCM baixo [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 777]].\n\nO achado sustenta a suspeita, mas não a fecha: o traço talassêmico também é hipocrômico.",
+  "incorretas": {
+   "A": "**Leucocitose.** A série branca não depende do ferro para se expandir. Leucócitos altos numa criança anêmica pedem outra explicação, em geral infecção associada, e o exame merece ser repetido depois que ela passar.\n\nO cuidado aqui é com a interpretação do restante: na vigência de inflamação, a ferritina sobe e pode esconder o estoque vazio [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 776]].",
+   "C": "**Policitemia.** É o contrário do esperado. Na anemia ferropriva, hemoglobina, número de hemácias e reticulócitos estão reduzidos [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 777]].\n\nHemácias em número alto com VCM baixo levam a pensar em traço talassêmico, que se investiga com eletroforese de hemoglobina. Sem esse exame, a criança pode receber ferro por meses sem necessidade.",
+   "D": "**Trombocitopenia.** O desvio costuma ser para o outro lado: a falta de ferro predispõe a plaquetas altas [[Nelson, 22ª ed., cap. 139, p. 1119]].\n\nAnemia com plaquetas e leucócitos baixos muda a investigação. Pode ser megaloblástica, por falta de vitamina B12 ou folato [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 778]], ou doença da medula."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 1 (Interpretação do hemograma) e cap. 10 (Anemia ferropriva)",
+    "pagina": "683, 774, 776 a 778 da edição digital"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Recomendações para o Tratamento e Prevenção da Deficiência de Ferro e Anemia ferropriva em lactentes",
+    "edicao": "Atualização 2026",
+    "capitulo": "Diagnóstico laboratorial",
+    "pagina": "11"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 139 (Anemia in the Newborn Infant)",
+    "pagina": "1119"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "49": {
+  "alerta": "O gabarito oficial é o anti-histamínico, e ele é tratamento de primeira linha. O enunciado, porém, não informa a gravidade. Nos quadros persistentes ou com obstrução nasal importante, o corticoide nasal controla todos os sintomas, inclusive a obstrução [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 5, p. 1123]]. Ele não está entre as opções: a que aparece é o corticoide oral.",
+  "conceito": "Coçar o nariz para cima com a palma da mão, espirrar em série e acordar com o nariz entupido: a criança com rinite alérgica conta o diagnóstico com gestos.\n\n### Reconhecer\n\nOs quatro sintomas centrais são ==espirros em salva, prurido nasal, coriza clara e obstrução==. O diagnóstico é clínico, e o teste cutâneo ou a IgE específica identifica o alérgeno [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 5, p. 1116]]. No primeiro ano de vida ela é rara, e as rinites infecciosas predominam [[cap. 5, p. 1116]].\n\n### Classificar\n\n| | Leve | Moderada a grave |\n|---|---|---|\n| Sono | Normal | Prejudicado |\n| Escola, esporte e lazer | Normais | Prejudicados |\n| Sintomas | Não incomodam | Incomodam |\n\nPelo tempo, é persistente quando ocorre em mais de 4 dias por semana ou por mais de 4 semanas ao ano, na forma como o Tratado resume a classificação ARIA [[cap. 5, p. 1116]].\n\n### Tratar em camadas\n\n1. **Ambiente.** Reduzir o contato com o alérgeno e com irritantes vale para todos [[cap. 5, p. 1121]].\n2. **Anti-histamínico.** Bloqueia o receptor H1. Controla bem ==espirro, coceira e coriza==, e só em parte a obstrução [[cap. 5, p. 1120]]. Os de segunda geração são preferidos, porque sedam menos [[cap. 5, p. 1121]].\n3. **Corticoide nasal.** Age em todos os sintomas, com início em 7 a 12 horas [[cap. 5, p. 1123]]. Depois de começar, a reavaliação ocorre em até 8 semanas, buscando a menor dose que controla [[cap. 5, p. 1124]].\n\n### Escolher pelo sintoma\n\nCriança que espirra e coça em alguns dias da semana melhora com o anti-histamínico, que começa a agir em 30 a 60 minutos [[cap. 5, p. 1122]]. Criança que respira pela boca, ronca e dorme mal precisa do ==corticoide nasal==.\n\nO início é mais lento que o do comprimido, e a família precisa saber disso para não desistir no segundo dia. Ensine a técnica do jato: a maior parte dos efeitos locais, como irritação e sangramento, depende dela [[cap. 5, p. 1124]].\n\nPergunte sempre por asma. Quando as duas doenças convivem, as doses de corticoide nasal e inalado são somadas no cálculo do total diário [[cap. 5, p. 1124]].\n\n> **Na prova:** anti-histamínico para espirro e coceira, corticoide nasal para nariz entupido, corticoide oral só como exceção.",
+  "correta": "**C: Anti-histamínicos.** O gabarito oficial é esta opção. O Tratado os coloca como medicamentos de primeira linha na rinite alérgica [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 5, p. 1120]].\n\nEntre as quatro alternativas, é a única de uso habitual. Prefira os de segunda geração, que sedam menos [[cap. 5, p. 1121]]. Na criança em idade escolar, isso pesa: o sono causado pelo remédio se soma ao sono ruim causado pelo nariz entupido.",
+  "incorretas": {
+   "A": "**Corticoide oral.** É medida excepcional, reservada a quadros graves e por período curto [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 5, p. 1123]]. O uso repetido expõe a criança a efeitos no crescimento e no eixo hormonal.\n\nLeia com calma: a palavra \"oral\" é o que torna a opção errada. Se estivesse escrito \"nasal\", seria uma ótima resposta.",
+   "B": "**Descongestionante tópico.** Alivia rápido e cobra caro. O uso além de 7 dias pode causar rinite medicamentosa, e o produto é contraindicado antes dos 6 anos [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 5, p. 1123]].\n\nMesmo no escolar, não trata a inflamação alérgica. O adolescente que usa o frasco todos os dias, e só respira com ele, já pode estar com o efeito rebote e precisa de ajuda para parar.",
+   "D": "**Antibióticos.** A rinite alérgica é reação mediada por IgE, sem bactéria envolvida [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 5, p. 1115]].\n\nA secreção clara e a coceira ajudam a separar da infecção. Antibiótico só entra se houver complicação bacteriana, como a rinossinusite, que tem critérios próprios de diagnóstico."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 5 (Rinite alérgica)",
+    "pagina": "1115, 1116, 1120 a 1124 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "50": {
+  "conceito": "No bebê, o bronquíolo é tão estreito que um pouco de edema e muco já basta para entupir. Uma virose que no irmão mais velho é resfriado, nele pode virar falta de ar.\n\n### Por que o lactente descompensa\n\nA insuficiência respiratória aguda é a emergência mais comum da pediatria, e a maior parte dos casos ocorre no primeiro ano de vida. Nessa idade, as ==vias aéreas periféricas== respondem por cerca de metade da resistência à passagem do ar [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 7, p. 1143]]. A doença que atinge justamente esse ponto pesa mais.\n\n### A bronquiolite\n\nÉ a afecção mais comum das vias aéreas inferiores em lactentes [[Urgências e emergências pediátricas 2023 Soperj, cap. 16, p. 172]] e a maior causa de doença e morte entre os hospitalizados com menos de 6 meses [[cap. 16, p. 173]]. O ==vírus sincicial respiratório== causa de 50 a 80% dos casos, com pico entre 2 e 3 meses de vida [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 2, p. 903]].\n\nO diagnóstico é clínico: coriza e tosse que descem para o peito, com taquipneia e sibilos. A radiografia é dispensável nos quadros leves [[cap. 2, p. 905]].\n\n### Medir a gravidade\n\n| | Leve | Moderada | Grave |\n|---|---|---|---|\n| Alimentação | Adequada | Reduzida | ==Não aceita== |\n| Saturação | Acima de 92% | 90 a 92% | ==Abaixo de 90%== |\n| Comportamento | Normal | Irritado | ==Letárgico== |\n\nO quadro completo inclui ainda frequência respiratória, tiragem e batimento de asa de nariz [[cap. 2, p. 906]]. Nos menores, a ==apneia== pode ser o primeiro sinal.\n\n### Tratar é sustentar\n\nOxigênio, hidratação e nariz limpo formam a base. Corticoide, adrenalina e broncodilatador de rotina não têm lugar na infecção pelo vírus sincicial [[Urgências e emergências pediátricas 2023 Soperj, cap. 16, p. 175]]. Nos casos que pioram, o cateter nasal de alto fluxo costuma vir antes da intubação [[cap. 16, p. 175]]. Antibiótico não tem papel, porque a doença é viral, e a tosse pode durar até 3 semanas sem que isso signifique infecção nova [[cap. 16, p. 177]].\n\n> **Na prova:** lactente pequeno, coriza, sibilos e esforço respiratório têm a bronquiolite como primeira hipótese.",
+  "correta": "**A: Bronquiolite.** Reúne tudo o que a pergunta pede: idade certa, doença muito frequente e obstrução no ponto em que o lactente tem menos reserva [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 7, p. 1143]].\n\nTambém é uma das principais causas de internação no primeiro ano de vida [[seção 29, cap. 2, p. 903]]. Só uma pequena parte dos doentes interna, mas a doença é tão comum que esse grupo enche as enfermarias todo ano.",
+  "incorretas": {
+   "B": "**Pneumonia viral.** É a que mais se aproxima, porque os mesmos vírus causam as duas doenças. A diferença está no alvo: a pneumonia compromete o alvéolo e dá um padrão restritivo, enquanto a bronquiolite obstrui a via aérea [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 7, p. 1144]].\n\nEm lactentes, a obstrução do bronquíolo é a apresentação mais frequente. Sibilo difuso e hiperinsuflação falam a favor dela.",
+   "C": "**Asma.** Também obstrui a via aérea inferior [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 7, p. 1144]], mas pesa mais em crianças maiores. No lactente, o primeiro episódio de sibilos com coriza é bronquiolite até prova em contrário.\n\nPense nela quando as crises se repetem, há história familiar de alergia e o broncodilatador faz efeito.",
+   "D": "**Intoxicação exógena.** Pode parar a respiração por depressão do comando central, sem doença no pulmão. É causa possível, porém bem menos comum que a infecção respiratória nessa idade.\n\nA pista é o bebê sonolento, que respira pouco e devagar, sem esforço. Na bronquiolite, ele respira rápido e com tiragem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 2 (Bronquiolite viral aguda); seção 31 (Terapia intensiva), cap. 7 (Insuficiência respiratória aguda)",
+    "pagina": "903, 905, 906, 1143 e 1144 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 16 (Bronquiolite viral aguda)",
+    "pagina": "172, 173 e 175"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ }
+}
