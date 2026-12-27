@@ -3,7 +3,7 @@ import {areaDaCapa,slug} from "./dados";
 // A primeira pintura também atende resumos novos. As demais ficam ligadas
 // ao id, mesmo quando a ordem muda por busca, leitura ou número de questões.
 const pinturas:Record<string,Record<string,string[]>>={
-  "Adolescência":{fones:[],mochila:["sigilo-e-autonomia"],livros:["saude-sexual-e-reprodutiva"]},
+  "Adolescência":{fones:[],mochila:["sigilo-e-autonomia","uso-de-substancias"],livros:["saude-sexual-e-reprodutiva"]},
   "Cardio":{estetoscopio:[],pressao:["hipertensao-arterial"],ausculta:["febre-reumatica"]},
   "Crescimento e nutrição":{
     frutas:[],regua:["desenvolvimento-neuropsicomotor"],legumes:["obesidade-e-sobrepeso"],
@@ -11,7 +11,7 @@ const pinturas:Record<string,Record<string,string[]>>={
   },
   "Emergência":{maleta:[],pressao:["choque-e-sepse"],jarra:["disturbios-hidroeletroliticos"]},
   "Endócrino":{medidor:[],caneta:["diabetes-e-cetoacidose"]},
-  "Gastro":{mingau:[],amostras:["hepatites-e-colestase"],legumes:["abdome-agudo"]},
+  "Gastro":{mingau:[],amostras:["hepatites-e-colestase","diarreia-persistente-e-cronica"],legumes:["abdome-agudo"]},
   "Hemato-onco":{tubos:[],amostras:["anemias","anemia-ferropriva"],microscopio:["purpuras-e-hemostasia"]},
   "Imunizações":{vacina:[]},
   "Infectologia":{
@@ -20,10 +20,10 @@ const pinturas:Record<string,Record<string,string[]>>={
   },
   "Nefro":{jarra:[],fita:["infeccao-urinaria"]},
   "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal"]},
-  "Neuro":{martelo:[],livros:["transtornos-do-neurodesenvolvimento"],regua:["tdah-e-dificuldade-escolar"]},
+  "Neuro":{martelo:[],livros:["transtornos-do-neurodesenvolvimento","disturbios-do-sono"],regua:["tdah-e-dificuldade-escolar"]},
   "Respiratório":{ausculta:[],espacador:["asma","fibrose-cistica"],otoscopio:["otite-media","rinossinusite"]},
   "Ética e proteção da criança":{casa:[],livros:["etica-e-bioetica"]},
-  "Outros temas":{lupa:[],livros:["reumatologia"],martelo:["ortopedia"],tesoura:["cirurgia-pediatrica"]},
+  "Outros temas":{lupa:[],livros:["reumatologia","saude-publica-e-epidemiologia"],martelo:["ortopedia"],tesoura:["cirurgia-pediatrica"]},
 };
 
 export function pinturaDaCapa(area:string,id:string,noite=false){

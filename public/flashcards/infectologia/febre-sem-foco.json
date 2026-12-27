@@ -1,0 +1,554 @@
+{
+ "area": "Infectologia",
+ "subtema": "Febre sem foco",
+ "cartoes": [
+  {
+   "id": "febsf-01",
+   "frente": "O que é febre sem sinais localizatórios?",
+   "verso": "Febre com ==menos de 7 dias==, sem causa mostrada pela história completa e pelo exame físico [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1837]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1837
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#o-que-o-nome-quer-dizer"
+  },
+  {
+   "id": "febsf-02",
+   "frente": "O que é bacteremia oculta?",
+   "verso": "==Hemocultura positiva== em criança febril, em bom estado e sem infecção localizada [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1837]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1837
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#o-que-o-nome-quer-dizer"
+  },
+  {
+   "id": "febsf-03",
+   "frente": "Quais são as três infecções bacterianas graves mais frequentes por trás da febre sem foco?",
+   "verso": "==Bacteremia, infecção urinária e pneumonia== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1837]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1837
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#o-que-se-procura"
+  },
+  {
+   "id": "febsf-04",
+   "frente": "Febre sem foco: qual é a chance de doença bacteriana grave de 0 a 29 dias e de 3 a 36 meses?",
+   "verso": "==13 a 20%== no recém-nascido e ==cerca de 2%== de 3 a 36 meses [[Urgências e emergências pediátricas 2023 Soperj, cap. 38, p. 395]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 38",
+    "pagina": 395
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#o-que-se-procura"
+  },
+  {
+   "id": "febsf-05",
+   "frente": "Qual temperatura axilar define febre no Tratado da SBP?",
+   "verso": "==Acima de 37,8 °C==. O documento da SBP de 2025 usa outro corte, 37,5 °C ou mais [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1837]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1837
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#que-numero-e-febre"
+  },
+  {
+   "id": "febsf-06",
+   "frente": "Em que criança a medida retal da temperatura é contraindicada?",
+   "verso": "Na criança com ==neutropenia== [[Urgências e emergências pediátricas 2023 Soperj, cap. 38, p. 395]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 38",
+    "pagina": 395
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#que-numero-e-febre"
+  },
+  {
+   "id": "febsf-07",
+   "frente": "Febre sem foco em criança com toxemia: qual é a conduta?",
+   "verso": "==Internar, investigar sepse e começar antibiótico==, em qualquer idade e com qualquer vacina [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1840]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1840
+   },
+   "questoes": [
+    "tep-1998-50"
+   ],
+   "resumo": "febre-sem-foco#crianca-com-cara-de-doente-sai-do-protocolo"
+  },
+  {
+   "id": "febsf-08",
+   "frente": "Quais são os sinais de toxemia na criança febril?",
+   "verso": "==Letargia, má perfusão, respiração lenta ou rápida demais e cianose== [[Emergências Santa Casa, 2ª ed., cap. 36, p. 449]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": 449
+   },
+   "questoes": [
+    "tep-1998-50"
+   ],
+   "resumo": "febre-sem-foco#crianca-com-cara-de-doente-sai-do-protocolo"
+  },
+  {
+   "id": "febsf-09",
+   "frente": "O bom estado geral exclui infecção bacteriana grave no lactente febril?",
+   "verso": "==Não.== Ele só muda o caminho da investigação [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1838]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1838
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#baixe-a-febre-e-examine-de-novo"
+  },
+  {
+   "id": "febsf-10",
+   "frente": "Antes das vacinas, qual era o principal agente da bacteremia oculta de 3 a 36 meses?",
+   "verso": "==Streptococcus pneumoniae== [[Nelson, 22ª ed., cap. 228, p. 1702]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 228",
+    "pagina": 1702
+   },
+   "questoes": [
+    "tep-1998-50"
+   ],
+   "resumo": "febre-sem-foco#por-que-o-pneumococo-em-1998"
+  },
+  {
+   "id": "febsf-11",
+   "frente": "Quais agentes aparecem na bacteremia oculta da criança vacinada?",
+   "verso": "==Escherichia coli, Staphylococcus aureus e Salmonella== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1838]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1838
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#por-que-o-pneumococo-em-1998"
+  },
+  {
+   "id": "febsf-12",
+   "frente": "Recém-nascido com febre sem foco e bom aspecto: qual é a conduta?",
+   "verso": "==Internar, colher tudo com líquor e dar antibiótico na veia== até as culturas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1840]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1840
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#ate-28-dias-interna-colhe-tudo-trata"
+  },
+  {
+   "id": "febsf-13",
+   "frente": "Que achados no recém-nascido febril pedem aciclovir?",
+   "verso": "==Vesícula na pele, convulsão, células aumentadas no líquor ou história materna de herpes== [[Pronto-Socorro USP, 4ª ed., cap. 45, p. 814]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 45",
+    "pagina": 814
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#quando-pensar-em-herpes"
+  },
+  {
+   "id": "febsf-14",
+   "frente": "Quais são os critérios laboratoriais de ROCHESTER no sangue?",
+   "verso": "Leucócitos ==entre 5.000 e 15.000/mm³== e bastonetes ==abaixo de 1.500/mm³== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [
+    "tep-2012-37"
+   ],
+   "resumo": "febre-sem-foco#os-criterios-um-por-um"
+  },
+  {
+   "id": "febsf-15",
+   "frente": "Qual é o critério de ROCHESTER para a urina?",
+   "verso": "==Até 10 leucócitos por campo== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [
+    "tep-2012-37"
+   ],
+   "resumo": "febre-sem-foco#os-criterios-um-por-um"
+  },
+  {
+   "id": "febsf-16",
+   "frente": "Quantos critérios de ROCHESTER precisam falhar para o lactente ser de alto risco?",
+   "verso": "==Um só== [[Urgências e emergências pediátricas 2023 Soperj, cap. 38, p. 396]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 38",
+    "pagina": 396
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#os-criterios-um-por-um"
+  },
+  {
+   "id": "febsf-17",
+   "frente": "Vacina em dia faz parte dos critérios de ROCHESTER?",
+   "verso": "==Não.== Temperatura e proteína C reativa também não [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#os-criterios-um-por-um"
+  },
+  {
+   "id": "febsf-18",
+   "frente": "Lactente de 1 a 3 meses com todos os critérios de baixo risco: qual é a conduta?",
+   "verso": "==Casa sem antibiótico, sinais de alerta e reavaliação todo dia== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1841]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1841
+   },
+   "questoes": [
+    "tep-2012-37"
+   ],
+   "resumo": "febre-sem-foco#o-que-fazer-com-o-resultado"
+  },
+  {
+   "id": "febsf-19",
+   "frente": "Lactente de 1 a 3 meses, febril, de alto risco por ROCHESTER: qual é a conduta?",
+   "verso": "==Internar, colher culturas, líquor e radiografia, e dar cefalosporina de terceira geração== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1841]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1841
+   },
+   "questoes": [
+    "tep-2010-8"
+   ],
+   "resumo": "febre-sem-foco#o-que-fazer-com-o-resultado"
+  },
+  {
+   "id": "febsf-20",
+   "frente": "Que exame vem antes do antibiótico no lactente jovem com febre sem foco?",
+   "verso": "O ==líquor==. Sem ele, a febre do dia seguinte pode ser meningite tratada pela metade [[Emergências Santa Casa, 2ª ed., cap. 36, p. 448]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": 448
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#o-que-colher-a-prova-antiga-e-o-livro-de-hoje"
+  },
+  {
+   "id": "febsf-21",
+   "frente": "Tímpano vermelho em bebê febril que chora fecha otite?",
+   "verso": "==Não.== Febre e choro avermelham o tímpano; procure abaulamento ou secreção recente [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 485]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 28",
+    "pagina": 485
+   },
+   "questoes": [
+    "tep-2010-8"
+   ],
+   "resumo": "febre-sem-foco#o-timpano-vermelho-de-2010"
+  },
+  {
+   "id": "febsf-22",
+   "frente": "Na febre sem foco, o que conta como vacinação completa no Tratado?",
+   "verso": "==Pelo menos duas doses== contra pneumococo e contra Haemophilus influenzae tipo b [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1841]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1841
+   },
+   "questoes": [
+    "tep-2017-43"
+   ],
+   "resumo": "febre-sem-foco#o-tamanho-do-efeito"
+  },
+  {
+   "id": "febsf-23",
+   "frente": "Quanto a vacina reduz a bacteremia oculta de 3 a 36 meses?",
+   "verso": "De cerca de 5% para ==menos de 1%== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1838]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1838
+   },
+   "questoes": [
+    "tep-2017-43"
+   ],
+   "resumo": "febre-sem-foco#o-tamanho-do-efeito"
+  },
+  {
+   "id": "febsf-24",
+   "frente": "De 3 a 36 meses, vacina incompleta e mais de 39 °C: qual é o primeiro exame?",
+   "verso": "==Urina tipo I e urocultura para todos== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [
+    "tep-2017-43"
+   ],
+   "resumo": "febre-sem-foco#o-caminho-do-tratado"
+  },
+  {
+   "id": "febsf-25",
+   "frente": "Vacina incompleta, mais de 39 °C e urina normal: que hemograma pede radiografia de tórax no Tratado?",
+   "verso": "==20.000 leucócitos ou 10.000 neutrófilos por mm³, ou mais== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#o-caminho-do-tratado"
+  },
+  {
+   "id": "febsf-26",
+   "frente": "Vacina incompleta, hemograma alterado e radiografia normal: o que o Tratado manda fazer?",
+   "verso": "==Hemocultura e ceftriaxona== 50 mg/kg/dia, no músculo, com reavaliação diária [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#o-caminho-do-tratado"
+  },
+  {
+   "id": "febsf-27",
+   "frente": "Qual é a infecção bacteriana mais comum na febre sem foco?",
+   "verso": "==Infecção urinária==, com 8 a 10% dos casos [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1838]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1838
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#a-urina-que-vacina-nenhuma-protege"
+  },
+  {
+   "id": "febsf-28",
+   "frente": "De quais crianças vacinadas, de 3 a 36 meses, o Tratado manda colher urina?",
+   "verso": "==Meninas com menos de 24 meses, meninos não circuncidados com menos de 12 e circuncidados com menos de 6== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#de-quem-colher"
+  },
+  {
+   "id": "febsf-29",
+   "frente": "Quando a urina de saco coletor serve?",
+   "verso": "==Só quando o resultado é negativo== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1839]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1839
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#como-colher"
+  },
+  {
+   "id": "febsf-30",
+   "frente": "Quando a procalcitonina leva vantagem sobre a proteína C reativa?",
+   "verso": "Na febre com ==menos de 12 horas== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1839]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1839
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#proteina-c-reativa-e-procalcitonina"
+  },
+  {
+   "id": "febsf-31",
+   "frente": "Teste viral positivo exclui infecção bacteriana grave no lactente?",
+   "verso": "==Não, só reduz a chance.== Até 3 meses, ela caiu de 12,3% para 4,2% [[Pronto-Socorro USP, 4ª ed., cap. 45, p. 809]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 45",
+    "pagina": 809
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#virus-positivo"
+  },
+  {
+   "id": "febsf-32",
+   "frente": "Que dupla sugere pneumonia oculta, mesmo sem tosse?",
+   "verso": "==Febre acima de 39 °C e mais de 20.000 leucócitos== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1838]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1838
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#radiografia-de-torax"
+  },
+  {
+   "id": "febsf-33",
+   "frente": "Hemocultura com pneumococo, criança bem e sem febre: qual é a conduta?",
+   "verso": "==Completar 7 a 10 dias de antibiótico pela boca== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#a-hemocultura-voltou-positiva"
+  },
+  {
+   "id": "febsf-34",
+   "frente": "Exames normais na febre sem foco: a alta dispensa retorno?",
+   "verso": "==Não.== Reavaliação diária até o quadro se resolver [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1842]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1",
+    "pagina": 1842
+   },
+   "questoes": [
+    "tep-2017-43"
+   ],
+   "resumo": "febre-sem-foco#alta-com-hora-marcada"
+  },
+  {
+   "id": "febsf-35",
+   "frente": "Quais sinais mandam a criança febril voltar antes da hora?",
+   "verso": "==Prostração, recusa alimentar, irritabilidade, pouca urina, vômitos, dificuldade para respirar ou manchas== [[Urgências e emergências pediátricas 2023 Soperj, cap. 38, p. 398]]",
+   "fonte": {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "cap. 38",
+    "pagina": 398
+   },
+   "questoes": [
+    "tep-2024-13"
+   ],
+   "resumo": "febre-sem-foco#alta-com-hora-marcada"
+  },
+  {
+   "id": "febsf-36",
+   "frente": "Tratar a febre encurta a doença?",
+   "verso": "==Não.== Só alivia o desconforto [[Nelson, 22ª ed., cap. 219, p. 1642]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 219",
+    "pagina": 1642
+   },
+   "questoes": [
+    "tep-2021-35"
+   ],
+   "resumo": "febre-sem-foco#antitermico-trata-desconforto-nao-numero"
+  },
+  {
+   "id": "febsf-37",
+   "frente": "Antitérmico previne convulsão febril?",
+   "verso": "==Não== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 13, p. 268]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 13",
+    "pagina": 268
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#quatro-ideias-que-a-banca-vende-como-certas"
+  },
+  {
+   "id": "febsf-38",
+   "frente": "O que separa a febre sem foco da febre de origem indeterminada?",
+   "verso": "A ==duração==. No Nelson, a segunda exige pelo menos 8 dias de avaliação sem causa [[Nelson, 22ª ed., cap. 222, p. 1651]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 222",
+    "pagina": 1651
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#a-definicao-que-ninguem-fechou"
+  },
+  {
+   "id": "febsf-39",
+   "frente": "Febre prolongada sem causa em criança bem: cabe antibiótico de prova?",
+   "verso": "==Não.== Ele pode esconder endocardite, meningite ou osteomielite [[Nelson, 22ª ed., cap. 222, p. 1657]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 222",
+    "pagina": 1657
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#bem-e-sem-achados-investigue-de-casa"
+  },
+  {
+   "id": "febsf-40",
+   "frente": "Na suspeita de febre tifoide, qual cultura tem a maior sensibilidade?",
+   "verso": "A da ==medula óssea==, perto de 90%. Segue positiva em mais da metade dos casos mesmo após dias de antibiótico [[Nelson, 22ª ed., cap. 244, p. 1774]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 244",
+    "pagina": 1774
+   },
+   "questoes": [],
+   "resumo": "febre-sem-foco#palida-emagrecida-com-figado-e-baco-grandes"
+  }
+ ]
+}
