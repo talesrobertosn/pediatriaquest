@@ -1,0 +1,545 @@
+{
+ "area": "Infectologia",
+ "subtema": "Influenza",
+ "cartoes": [
+  {
+   "id": "influ-01",
+   "frente": "Que duas condições, sozinhas, bastam para indicar oseltamivir na suspeita de gripe?",
+   "verso": "==Gravidade ou fator de risco==. Não se espera exame [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 551
+   },
+   "questoes": [
+    "tep-2016-36",
+    "tep-2013-50"
+   ],
+   "resumo": "influenza#a-gripe-derruba-o-resfriado-escorre"
+  },
+  {
+   "id": "influ-02",
+   "frente": "Lactente de 18 meses, febre súbita de 39 graus, tosse, exames normais: conduta?",
+   "verso": "==Oseltamivir==: a idade já é fator de risco [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 551
+   },
+   "questoes": [
+    "tep-2016-36"
+   ],
+   "resumo": "influenza#a-gripe-derruba-o-resfriado-escorre"
+  },
+  {
+   "id": "influ-03",
+   "frente": "Qual proteína do influenza se prende à célula e é o principal alvo dos anticorpos?",
+   "verso": "A ==hemaglutinina== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1928]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1928
+   },
+   "questoes": [],
+   "resumo": "influenza#a-chave-e-a-tesoura"
+  },
+  {
+   "id": "influ-04",
+   "frente": "O que faz a neuraminidase do influenza?",
+   "verso": "==Solta os vírus novos da célula==. É ela que o oseltamivir trava [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1929]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1929
+   },
+   "questoes": [],
+   "resumo": "influenza#a-chave-e-a-tesoura"
+  },
+  {
+   "id": "influ-05",
+   "frente": "Que mudança do influenza explica a epidemia de todo ano?",
+   "verso": "A ==deriva (drift)==: mutações pequenas, mesmo subtipo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1928]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1928
+   },
+   "questoes": [],
+   "resumo": "influenza#deriva-e-salto"
+  },
+  {
+   "id": "influ-06",
+   "frente": "Que tipo de influenza faz salto antigênico e o que isso pode causar?",
+   "verso": "==Só o tipo A==. Surge um subtipo novo, com risco de pandemia [[Nelson, 22ª ed., cap. 305, p. 2020]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 305",
+    "pagina": 2020
+   },
+   "questoes": [],
+   "resumo": "influenza#deriva-e-salto"
+  },
+  {
+   "id": "influ-07",
+   "frente": "Quais subtipos do influenza A circulam entre humanos?",
+   "verso": "==H1N1 e H3N2== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 548]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 548
+   },
+   "questoes": [],
+   "resumo": "influenza#os-tipos"
+  },
+  {
+   "id": "influ-08",
+   "frente": "Como se divide o influenza B?",
+   "verso": "Em ==linhagens Victoria e Yamagata==, sem subtipo [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 548]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 548
+   },
+   "questoes": [],
+   "resumo": "influenza#os-tipos"
+  },
+  {
+   "id": "influ-09",
+   "frente": "Qual é a incubação da influenza?",
+   "verso": "==1 a 4 dias==, em média 2 [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 548]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 548
+   },
+   "questoes": [],
+   "resumo": "influenza#pegar-incubar-transmitir"
+  },
+  {
+   "id": "influ-10",
+   "frente": "Quando começa a transmissão da influenza?",
+   "verso": "Cerca de ==24 horas antes== do primeiro sintoma [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1928]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1928
+   },
+   "questoes": [],
+   "resumo": "influenza#pegar-incubar-transmitir"
+  },
+  {
+   "id": "influ-11",
+   "frente": "Por quanto tempo a criança pode eliminar o vírus influenza?",
+   "verso": "Até ==14 dias== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 548]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 548
+   },
+   "questoes": [],
+   "resumo": "influenza#pegar-incubar-transmitir"
+  },
+  {
+   "id": "influ-12",
+   "frente": "Que início separa a gripe do resfriado?",
+   "verso": "Gripe: ==súbito==. Resfriado: gradual [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1933]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1933
+   },
+   "questoes": [],
+   "resumo": "influenza#gripe-resfriado-covid-19-ou-bronquiolite"
+  },
+  {
+   "id": "influ-13",
+   "frente": "Como a influenza pode aparecer nos primeiros meses de vida?",
+   "verso": "Bronquiolite, laringite ou ==quadro parecido com sepse== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1932
+   },
+   "questoes": [],
+   "resumo": "influenza#o-rosto-da-gripe-muda-com-a-idade"
+  },
+  {
+   "id": "influ-14",
+   "frente": "Em que proporção das crianças a gripe atinge o tubo digestivo?",
+   "verso": "==10 a 30%== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 549]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 549
+   },
+   "questoes": [],
+   "resumo": "influenza#barriga-e-pele-tambem"
+  },
+  {
+   "id": "influ-15",
+   "frente": "Febre de gripe que passa de quantos dias pede reavaliação?",
+   "verso": "Mais de ==3 a 5 dias== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 550]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 550
+   },
+   "questoes": [],
+   "resumo": "influenza#quanto-dura"
+  },
+  {
+   "id": "influ-16",
+   "frente": "Qual é a definição clássica de síndrome gripal a partir de 2 anos?",
+   "verso": "==Febre súbita== + tosse ou dor de garganta + cefaleia, mialgia ou artralgia [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 548]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 548
+   },
+   "questoes": [],
+   "resumo": "influenza#para-tratar-a-definicao-do-guia-de-influenza"
+  },
+  {
+   "id": "influ-17",
+   "frente": "O que basta para síndrome gripal no menor de 2 anos, na definição clássica?",
+   "verso": "==Febre súbita== + tosse, coriza ou nariz entupido [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 549]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 549
+   },
+   "questoes": [
+    "tep-2016-36"
+   ],
+   "resumo": "influenza#para-tratar-a-definicao-do-guia-de-influenza"
+  },
+  {
+   "id": "influ-18",
+   "frente": "Que achados transformam síndrome gripal em SRAG?",
+   "verso": "==Dispneia==, saturação abaixo de 95%, desconforto respiratório, hipotensão ou piora da doença de base [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 550]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 550
+   },
+   "questoes": [
+    "tep-2013-50"
+   ],
+   "resumo": "influenza#para-tratar-a-definicao-do-guia-de-influenza"
+  },
+  {
+   "id": "influ-19",
+   "frente": "Abaixo de que idade toda criança é de risco para gripe grave?",
+   "verso": "==5 anos==, sobretudo menos de 2 [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 547]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 547
+   },
+   "questoes": [
+    "tep-2016-36"
+   ],
+   "resumo": "influenza#quem-e-de-risco"
+  },
+  {
+   "id": "influ-20",
+   "frente": "Teste rápido de antígeno negativo afasta influenza?",
+   "verso": "==Não.== A sensibilidade vai de 59 a 93% [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 551
+   },
+   "questoes": [],
+   "resumo": "influenza#o-teste-rapido-negativo-nao-encerra-o-caso"
+  },
+  {
+   "id": "influ-21",
+   "frente": "Quando pedir radiografia de tórax na gripe?",
+   "verso": "Na ==SRAG ou na suspeita de pneumonia== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 551
+   },
+   "questoes": [],
+   "resumo": "influenza#radiografia-e-sangue"
+  },
+  {
+   "id": "influ-22",
+   "frente": "Criança internada com influenza há mais de 48 horas ainda recebe oseltamivir?",
+   "verso": "==Sim==, qualquer que seja o tempo de doença [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1935
+   },
+   "questoes": [],
+   "resumo": "influenza#passou-de-48-horas-ainda-vale"
+  },
+  {
+   "id": "influ-23",
+   "frente": "Por que o escolar com febre alta e taquidispneia há 24 horas recebe oseltamivir?",
+   "verso": "Tem ==gravidade== e está dentro das primeiras 48 horas [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 551
+   },
+   "questoes": [
+    "tep-2013-50"
+   ],
+   "resumo": "influenza#oseltamivir-quem-recebe"
+  },
+  {
+   "id": "influ-24",
+   "frente": "Dose de oseltamivir até 8 meses, passado o período neonatal?",
+   "verso": "==3 mg/kg a cada 12 horas, por 5 dias== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 552
+   },
+   "questoes": [],
+   "resumo": "influenza#a-dose-do-prematuro-ao-adolescente"
+  },
+  {
+   "id": "influ-25",
+   "frente": "Dose de oseltamivir de 9 a 11 meses?",
+   "verso": "==3,5 mg/kg a cada 12 horas, por 5 dias== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 552
+   },
+   "questoes": [],
+   "resumo": "influenza#a-dose-do-prematuro-ao-adolescente"
+  },
+  {
+   "id": "influ-26",
+   "frente": "Dose de oseltamivir com 1 ano ou mais e até 15 kg?",
+   "verso": "==30 mg a cada 12 horas, por 5 dias== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 552
+   },
+   "questoes": [],
+   "resumo": "influenza#a-dose-do-prematuro-ao-adolescente"
+  },
+  {
+   "id": "influ-27",
+   "frente": "Dose de oseltamivir com mais de 15 até 23 kg?",
+   "verso": "==45 mg a cada 12 horas, por 5 dias== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 552
+   },
+   "questoes": [],
+   "resumo": "influenza#a-dose-do-prematuro-ao-adolescente"
+  },
+  {
+   "id": "influ-28",
+   "frente": "Dose de oseltamivir com mais de 23 até 40 kg?",
+   "verso": "==60 mg a cada 12 horas, por 5 dias== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 552
+   },
+   "questoes": [],
+   "resumo": "influenza#a-dose-do-prematuro-ao-adolescente"
+  },
+  {
+   "id": "influ-29",
+   "frente": "Cápsula de 75 mg dissolvida em 5 mL: quanto dar para uma dose de 30 mg?",
+   "verso": "==2 mL== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 552
+   },
+   "questoes": [],
+   "resumo": "influenza#da-capsula-a-seringa"
+  },
+  {
+   "id": "influ-30",
+   "frente": "Qual é o efeito adverso mais comum do oseltamivir na criança?",
+   "verso": "==Vômito==, em cerca de 5% [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 552
+   },
+   "questoes": [],
+   "resumo": "influenza#o-que-pode-dar-errado"
+  },
+  {
+   "id": "influ-31",
+   "frente": "Por que a amantadina não serve para o influenza B?",
+   "verso": "O tipo B ==não tem a proteína M2== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1935]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1935
+   },
+   "questoes": [],
+   "resumo": "influenza#zanamivir-e-amantadina"
+  },
+  {
+   "id": "influ-32",
+   "frente": "Até quando iniciar oseltamivir como profilaxia, e por quanto tempo?",
+   "verso": "Até ==48 horas do contato, por 10 dias== [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 554]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 31",
+    "pagina": 554
+   },
+   "questoes": [],
+   "resumo": "influenza#remedio-antes-da-doenca-a-quimioprofilaxia"
+  },
+  {
+   "id": "influ-33",
+   "frente": "Febre que volta com tosse produtiva depois da gripe sugere o quê?",
+   "verso": "==Pneumonia bacteriana==: pneumococo e estafilococo à frente [[Emergências Santa Casa, 2ª ed., cap. 44, p. 566]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": 566
+   },
+   "questoes": [],
+   "resumo": "influenza#dois-tipos-de-pneumonia"
+  },
+  {
+   "id": "influ-34",
+   "frente": "Quantos menores de 3 anos com influenza têm otite média?",
+   "verso": "Até ==50%==, em geral 3 a 4 dias depois do começo [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 11",
+    "pagina": 1932
+   },
+   "questoes": [],
+   "resumo": "influenza#ouvido"
+  },
+  {
+   "id": "influ-35",
+   "frente": "Adolescente com gripe há 6 dias, panturrilha dolorida e CPK um pouco alta: diagnóstico?",
+   "verso": "==Miosite pós-viral== [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 5, p. 1016]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30, cap. 5",
+    "pagina": 1016
+   },
+   "questoes": [
+    "tep-2009-39"
+   ],
+   "resumo": "influenza#a-panturrilha-que-doi"
+  },
+  {
+   "id": "influ-36",
+   "frente": "Qual influenza mais se liga à miosite?",
+   "verso": "O ==tipo B== [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 9, p. 357]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23, cap. 9",
+    "pagina": 357
+   },
+   "questoes": [
+    "tep-2009-39"
+   ],
+   "resumo": "influenza#a-panturrilha-que-doi"
+  },
+  {
+   "id": "influ-37",
+   "frente": "Na miosite viral, por que a criança não anda?",
+   "verso": "==Pela dor==. A força está preservada [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 11, p. 365]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23, cap. 11",
+    "pagina": 365
+   },
+   "questoes": [
+    "tep-2009-39"
+   ],
+   "resumo": "influenza#a-panturrilha-que-doi"
+  },
+  {
+   "id": "influ-38",
+   "frente": "Que quadro define a síndrome de REYE depois da gripe?",
+   "verso": "==Vômitos, letargia, fígado grande e amônia alta==, em geral sem febre nem icterícia [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 4, p. 1883]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 4",
+    "pagina": 1883
+   },
+   "questoes": [],
+   "resumo": "influenza#reye-e-o-acido-acetilsalicilico"
+  },
+  {
+   "id": "influ-39",
+   "frente": "Criança de 7 anos que nunca tomou vacina de influenza: quantas doses?",
+   "verso": "==Duas, com 30 dias entre elas==. Vale para menores de 9 anos [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 29]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21, cap. 1",
+    "pagina": 29
+   },
+   "questoes": [],
+   "resumo": "influenza#uma-dose-ou-duas"
+  },
+  {
+   "id": "influ-40",
+   "frente": "O que a vacina quadrivalente tem a mais que a trivalente?",
+   "verso": "A ==segunda linhagem B== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 28]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21, cap. 1",
+    "pagina": 28
+   },
+   "questoes": [],
+   "resumo": "influenza#tres-cepas-ou-quatro"
+  }
+ ]
+}
