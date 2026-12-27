@@ -109,5 +109,16 @@ test("o nome junto e separado aparece na inicial e no rodapé de todas as págin
   expect(inicial.descricao).toContain("Ped Questões (PedQuestões)");
   expect(inicial.descricao.length).toBeLessThanOrEqual(160);
   expect(readFileSync("src/componentes/Rodape.tsx","utf8")).toContain("também escrito PedQuestões");
-  for(const p of paginasDeBusca(dominio))expect(p.html.includes("também escrito PedQuestões"),p.caminho).toBe(true);
+  for(const p of paginasDeBusca(dominio))expect(p.html.includes("também escrito PedQuestões: banco de questões de pediatria"),p.caminho).toBe(true);
+});
+
+test("o site se apresenta como banco de questões de pediatria onde o visitante chega",()=>{
+  const frase=/banco de questões de pediatria/i;
+  for(const arquivo of ["src/paginas/Inicio.tsx","src/paginas/Planos.tsx","src/paginas/Sobre.tsx","src/treino/Login.tsx","src/componentes/Rodape.tsx","src/inicio/Vitrine.tsx","public/manifest.webmanifest"])
+    expect(readFileSync(arquivo,"utf8"),arquivo).toMatch(frase);
+  const [inicio]=paginasPublicas([]);
+  expect(inicio.titulo).toMatch(frase);
+  expect(inicio.titulo).toContain("TEP, R4, Revalida e concursos");
+  expect(inicio.descricao).toMatch(frase);
+  expect(inicio.descricao.length).toBeLessThanOrEqual(160);
 });

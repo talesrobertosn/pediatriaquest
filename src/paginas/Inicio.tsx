@@ -85,8 +85,8 @@ export function Inicio(){
       <section className="heroi ini-heroi" aria-labelledby="ini-titulo">
         <div className="boas-vindas">
           <span className="data-dia">TEP, R4, Revalida e concursos</span>
-          <h1 id="ini-titulo">Pediatria para a prova <em>e o plantão.</em></h1>
-          <p className="lide"><strong>{maisDeQuestoes[0].toUpperCase()+maisDeQuestoes.slice(1)}</strong> do TEP, das residências R4 e R1, do Revalida, de concursos para pediatra e de simulados, com revisão no dia certo e um cronograma até a prova.</p>
+          <h1 id="ini-titulo">Banco de questões de pediatria <em>para a sua prova.</em></h1>
+          <p className="lide">Responda questões de provas, leia os comentários e revise. São <strong>{maisDeQuestoes}</strong> do TEP, R4, R1, Revalida, concursos e simulados.</p>
           <div className="acoes">
             <a className="botao principal" href="#/conta/criar" onClick={()=>guardarVoltar({rota:"/treinar"})}>Criar conta grátis <ArrowRight size={19} aria-hidden="true"/></a>
             <a className="botao botao--contorno" href="#/treinar">Ver as questões</a>

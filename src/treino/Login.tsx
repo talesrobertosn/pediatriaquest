@@ -41,9 +41,9 @@ export default function Login(){
         <strong>PED QUESTÕES</strong>
         {mensagem&&<p role="alert">{mensagem}</p>}
         {criando?<><h1>Comece grátis hoje.</h1>
-          <p>Crie a conta, responda e veja o gabarito na hora. {fraseGratis}</p></>:
+          <p>O Ped Questões é um banco de questões de pediatria. Crie a conta, responda e veja o gabarito na hora. {fraseGratis}</p></>:
         <><h1>Um capítulo por vez, até o TEP.</h1>
-          <p>Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.</p></>}
+          <p>O Ped Questões é um banco de questões de pediatria. Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.</p></>}
         <a href="#/temas">Ver os temas que mais caem</a>
         <Animado personagem="gigi" acao="pagina" tamanho="100%"/>
       </div>
