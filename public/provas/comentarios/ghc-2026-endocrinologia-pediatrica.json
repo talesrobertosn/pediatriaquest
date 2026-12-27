@@ -1,0 +1,830 @@
+{
+ "1": {
+  "alerta": "O enunciado pede \"as diretrizes internacionais mais atuais\", que não serviram de base a este comentário. O princípio cobrado, volume antes da insulina, está nos livros. Já os tempos variam: o do Instituto da Criança da USP dá 20 mL/kg em 20 minutos na instabilidade e 20 mL/kg por hora no paciente estável [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 901]]. O da Santa Casa completa o déficit em 12 horas [[Santa Casa, 2ª ed., cap. 19, p. 291]]. O prazo de 36 horas da alternativa não aparece nesses dois.",
+  "conceito": "Na cetoacidose, a pressa em baixar a glicose atrapalha. O que ameaça a criança na primeira hora é a falta de volume, e o que ameaça nas horas seguintes é o edema cerebral. A ordem do tratamento responde aos dois riscos.\n\n### Confirmar e medir a gravidade\n\nGlicemia acima de 200 mg/dL, pH abaixo de 7,3 ou bicarbonato baixo, e corpos cetônicos [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 896]].\n\n| Gravidade | pH | Bicarbonato (mEq/L) |\n|---|---|---|\n| Leve | Abaixo de 7,3 | Abaixo de 15 ou 18 |\n| Moderada | Abaixo de 7,2 | Abaixo de 10 |\n| ==Grave== | ==Abaixo de 7,1== | Abaixo de 5 |\n\nClassificação do mesmo capítulo [[cap. 52, p. 897]].\n\n### A ordem certa\n\n1. ==Volume primeiro==, com solução isotônica. Sem perfusão, a insulina não chega aos tecidos [[cap. 52, p. 901]].\n2. Potássio, a partir da segunda hora, se houver diurese e o nível estiver abaixo de 5,5 mEq/L [[cap. 52, p. 904]].\n3. ==Insulina na segunda hora==, de 0,05 a 0,1 unidade/kg/hora, contínua e ==sem bolus== [[cap. 52, p. 906]].\n4. Glicose no soro quando a glicemia cai para 250 a 300 mg/dL, para manter a insulina ligada até a acidose resolver [[cap. 52, p. 904]].\n\n### Por que não ter pressa\n\nUso de insulina na primeira hora e uso de bicarbonato estão entre os ==fatores de risco para edema cerebral== [[cap. 52, p. 913]]. A queda desejada da glicemia é de 40 a 90 mg/dL por hora [[cap. 52, p. 906]].\n\nDor de cabeça, queda da frequência cardíaca, aumento da pressão e piora da consciência são sinais de alarme [[cap. 52, p. 900]]. Uma criança sonolenta já na chegada merece exame neurológico repetido e monitor contínuo.\n\n### O bicarbonato\n\nA acidose melhora com volume e insulina, em geral ==por volta de 12 horas== [[cap. 52, p. 909]]. Reserva-se o bicarbonato para casos extremos, com pH abaixo de 6,9 mesmo depois da primeira hora de expansão [[cap. 52, p. 908]].\n\n> **Na prova:** cetoacidose se trata nesta ordem: soro fisiológico, potássio conforme o exame, insulina contínua a partir da segunda hora. Bolus de insulina e bicarbonato de rotina são distratores.",
+  "correta": "**C: cristaloide 20 mL/kg em 30 minutos, correção do déficit ao longo de 36 horas e insulina só depois de restaurar o volume.** É a única opção que respeita a sequência. Com pH 7,05, o quadro é grave, e a criança de 20 kg recebe 400 mL na expansão.\n\nA hidratação vem antes da insulina porque ela precisa de perfusão para agir [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 901]]. A insulina entra na segunda hora, quando a perfusão melhora [[cap. 52, p. 906]].",
+  "incorretas": {
+   "A": "**Insulina antes de qualquer volume.** A dose de 0,1 unidade/kg/hora existe para casos graves, e por isso a opção parece boa. O erro é o momento.\n\nInsulina na primeira hora é fator de risco para edema cerebral [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]]. Ela ainda empurra o potássio para dentro da célula. Com potássio abaixo de 3,5 mEq/L, deve-se até aguardar para começar [[cap. 52, p. 906]].",
+   "B": "**Bicarbonato para corrigir logo a acidose.** O pH de 7,05 assusta, mas não atinge o limite de 6,9 após a primeira hora de expansão, usado para considerar o remédio [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 908]].\n\nO bicarbonato pode piorar a hipocalemia e a acidose dentro do sistema nervoso, além de atrasar a queda dos corpos cetônicos [[Santa Casa, 2ª ed., cap. 19, p. 293]]. Aqui ele ainda vem antes do volume, o que piora o erro.",
+   "D": "**Glicose a 10% com soro ao meio desde o início.** A glicemia é 450 mg/dL: não há hipoglicemia a prevenir. A glicose entra quando a glicemia cai para 250 a 300 mg/dL [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 904]].\n\nPara expandir, a solução é isotônica, melhor expansor que a hipotônica [[cap. 52, p. 901]]. A opção também começa a insulina antes de repor o volume, a mesma inversão da infusão precoce."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança do Hospital das Clínicas da USP",
+    "edicao": "4ª ed.",
+    "capitulo": "Cap. 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "896, 897, 900, 901, 904, 906, 908, 909 e 913 da edição digital"
+   },
+   {
+    "livro": "Emergências em Pediatria: Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 19 (Cetoacidose diabética)",
+    "pagina": "291 e 293 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "2": {
+  "alerta": "O número da alternativa está desatualizado para a diretriz citada. O livro do Instituto da Criança da USP, apoiado na diretriz americana de 2020, manda fazer 1 ventilação a cada 2 a 3 segundos, ou 20 a 30 por minuto [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]. O Nelson traz o mesmo ritmo [[Nelson, 22ª ed., cap. 79, p. 553]]. O gabarito continua sendo B, porque é a única opção com a conduta certa: ventilar quem tem pulso e não respira. No plantão, use 20 a 30 por minuto.",
+  "conceito": "Coração batendo e pulmão parado: a criança está em parada respiratória, e ainda não em parada cardíaca. Quem ventila bem agora pode impedir que o coração pare depois.\n\n### As duas perguntas simultâneas\n\nDiante da criança que não responde, garanta a segurança da cena, chame ajuda e cheque ==respiração e pulso ao mesmo tempo, em até 10 segundos==. Na criança, usa-se o pulso carotídeo ou femoral. No lactente, o braquial [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]].\n\n| Respira normalmente? | Tem pulso? | O que fazer |\n|---|---|---|\n| Sim | Sim | Vigiar até a ajuda chegar |\n| ==Não== | ==Sim== | ==Ventilação de resgate== |\n| Não | Não, ou dúvida | RCP, começando pelas compressões |\n\n### Como ventilar\n\n- Bolsa-valva-máscara bem vedada.\n- ==Uma ventilação a cada 2 a 3 segundos==, 20 a 30 por minuto.\n- Pulso conferido ==a cada 2 minutos== [[cap. 1, p. 39]].\n- Volume apenas suficiente para elevar de leve o tórax [[cap. 1, p. 40]].\n\nVentilar demais atrapalha: o excesso aumenta a pressão no tórax e reduz a volta do sangue ao coração [[Nelson, 22ª ed., cap. 79, p. 565]].\n\n### Quando passar para as compressões\n\nO pulso presente não encerra a avaliação. Se a frequência cardíaca estiver ==abaixo de 60 por minuto com má perfusão==, apesar da ventilação, começam as compressões [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]].\n\nAí vale a proporção: 30 compressões para 2 ventilações com um socorrista [[cap. 1, p. 40]] e 15 para 2 com dois ou mais [[cap. 1, p. 41]].\n\n### Por que a criança é diferente\n\nNa pediatria, a parada costuma ter ==causa respiratória==. Por isso a RCP ideal inclui ventilação, e não só compressão [[cap. 1, p. 42]].\n\nA sequência é previsível: falta oxigênio, o coração fica lento e, se nada for feito, para. A bradicardia com má perfusão antecede cerca de ==metade dos eventos que precisam de RCP== e se trata primeiro com via aérea aberta e ventilação [[cap. 1, p. 49]]. Quem reconhece a fase em que ainda há pulso age no melhor momento.\n\n> **Na prova:** sem respiração e com pulso, ventile. Sem respiração e sem pulso, comprima. O ritmo atual é de 20 a 30 ventilações por minuto.",
+  "correta": "**B: iniciar ventilações de resgate e reavaliar o pulso a cada 2 minutos.** A criança não respira de forma normal, mas tem pulso carotídeo. Falta oxigênio, e a resposta é ventilar.\n\nO livro descreve essa exata situação: pulso central presente com respiração anormal pede ventilação de resgate, com nova checagem do pulso a cada 2 minutos [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]. O intervalo de 3 a 5 segundos escrito na opção é mais lento que o recomendado hoje, de 2 a 3 segundos.",
+  "incorretas": {
+   "A": "**Compressões 30:2, com ou sem pulso.** A palavra que derruba a opção é \"independentemente\". Comprime-se quando não há pulso, quando há dúvida sobre ele ou quando a frequência fica abaixo de 60 por minuto com sinais de má perfusão [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]].\n\nO enunciado garante o pulso e não fala em bradicardia. A proporção 30:2 é correta para um socorrista sozinho, mas na parada cardíaca.",
+   "C": "**Duas ventilações e nova checagem da respiração.** O gesto lembra o ciclo da RCP, em que duas ventilações seguem as compressões. Fora dele, duas ventilações isoladas não sustentam uma criança que não respira.\n\nAlém disso, o que se reavalia é o pulso, a cada 2 minutos, e não a respiração depois de dois sopros [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]. A decisão de comprimir depende do pulso e da perfusão.",
+   "D": "**Choque do DEA antes de ventilar.** O desfibrilador trata fibrilação ventricular e taquicardia ventricular sem pulso [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 42]]. Quem tem pulso não está nesses ritmos de parada.\n\nBuscar o aparelho é prudente, pois o quadro pode piorar. Atrasar a ventilação para aplicar um choque sem indicação só prolonga a falta de oxigênio."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança do Hospital das Clínicas da USP",
+    "edicao": "4ª ed.",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "39 a 42 e 49 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "553 e 565"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Colapso súbito durante o esporte muda o raciocínio habitual da pediatria. Em vez de um problema respiratório que levou à parada, pense primeiro no coração, em um ritmo que só o choque corrige.\n\n### Ritmos que recebem choque\n\n| Grupo | Ritmos | Prioridade |\n|---|---|---|\n| ==Chocáveis== | Fibrilação ventricular e taquicardia ventricular sem pulso | RCP e desfibrilação |\n| Não chocáveis | Assistolia e atividade elétrica sem pulso | RCP e epinefrina precoce |\n\nAssistolia e atividade elétrica sem pulso são os mais comuns na criança [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]. No colapso súbito, em atletas e em portadores de cardiopatia, cresce a chance de ritmo chocável [[cap. 1, p. 42]].\n\n### A sequência da fibrilação ventricular\n\n1. RCP imediata, enquanto o aparelho carrega.\n2. ==Primeiro choque: 2 J/kg==.\n3. Volta às compressões ==na mesma hora, sem parar para olhar o monitor==. Aproveita-se para obter acesso.\n4. Ritmo conferido após ==2 minutos==.\n5. Segundo choque de 4 J/kg, seguido de epinefrina [[cap. 1, p. 52]].\n6. Dois minutos depois, terceiro choque, de 4 a 10 J/kg, e amiodarona ou lidocaína [[cap. 1, p. 53]].\n\n### Onde entra cada remédio\n\n| Remédio | Dose | Quando |\n|---|---|---|\n| Epinefrina | 0,01 mg/kg IV/IO | Depois do segundo choque, a cada 3 a 5 minutos |\n| Amiodarona | 5 mg/kg IV/IO | Ritmo que não responde ao choque |\n| Lidocaína | 1 mg/kg IV/IO | Alternativa à amiodarona |\n\nAs doses estão na tabela do capítulo e no texto da epinefrina [[cap. 1, p. 47]] [[cap. 1, p. 48]].\n\n### Compressão que funciona\n\nDe 100 a 120 por minuto, com um terço do diâmetro do tórax, cerca de 5 cm na criança, e retorno completo entre uma e outra [[cap. 1, p. 40]]. A cada 2 minutos, troca-se quem comprime, para que o cansaço não piore a qualidade.\n\n### Procure a causa\n\nEnquanto a RCP segue, a equipe busca de forma ativa as causas reversíveis da parada [[cap. 1, p. 50]]. No atleta que volta à circulação, a pergunta seguinte é se há cardiopatia escondida.\n\n> **Na prova:** fibrilação ventricular: comprimir, chocar com 2 J/kg, comprimir por 2 minutos e só então olhar o ritmo. Remédio vem depois.",
+  "correta": "**B: compressões, primeiro choque de 2 J/kg e RCP por 2 minutos antes de reavaliar o ritmo.** O caso é de fibrilação ventricular vista no monitor, sem pulso. A desfibrilação precoce é o tratamento definitivo [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]].\n\nO Nelson traz a mesma energia inicial e a mesma ordem de retomar a RCP logo após cada choque, com nova checagem a cada 2 minutos [[Nelson, 22ª ed., cap. 79, p. 566]] [[cap. 79, p. 565]].",
+  "incorretas": {
+   "A": "**Epinefrina antes da desfibrilação.** A dose de 0,01 mg/kg está certa, e começar pelas compressões também. O problema é a ordem para este ritmo.\n\nEpinefrina o quanto antes é regra da assistolia e da atividade elétrica sem pulso, idealmente em até 5 minutos [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 47]]. Na fibrilação ventricular, ela entra depois do segundo choque [[cap. 1, p. 52]]. Esperar o acesso venoso atrasaria o que reverte o ritmo.",
+   "C": "**Amiodarona antes do primeiro choque.** A dose de 5 mg/kg é a correta, mas a indicação é a fibrilação que não respondeu à desfibrilação [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 48]].\n\nO antiarrítmico é preparado quando o ritmo continua chocável após o segundo choque [[cap. 1, p. 53]]. Usado antes, ele só adia a desfibrilação.",
+   "D": "**Intubar antes de comprimir ou chocar.** A ventilação importa, mas não exige tubo no começo. A ventilação com bolsa e máscara é satisfatória, com desfecho parecido ao da via aérea avançada no atendimento fora do hospital [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 44]].\n\nParar tudo para intubar deixa a criança sem compressões e sem choque nos minutos que mais contam. O tubo pode vir depois, com o socorrista mais experiente."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança do Hospital das Clínicas da USP",
+    "edicao": "4ª ed.",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "40, 42, 44, 47, 48, 50, 52 e 53 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Cardiorespiratory Emergencies and Resuscitation)",
+    "pagina": "565 e 566"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "4": {
+  "alerta": "A alternativa D resume a regra geral da lei, mas o consentimento não é a única porta. A própria LGPD permite tratar dado de saúde sem ele em situações como proteção da vida e tutela da saúde [[LGPD, Lei 13.709/2018, p. 7]]. O voto da autoridade nacional de proteção de dados sobre o tema propôs que essas hipóteses também valham para crianças, desde que prevaleça o seu melhor interesse [[ANPD, voto sobre dados de crianças, 2023, p. 7]]. Na prova, D segue sendo a única correta.",
+  "conceito": "Prontuário, resultado de exame e foto de um recém-nascido internado contam algo sobre a saúde de alguém que ainda não pode decidir. A lei protege essa informação duas vezes: por ser de saúde e por ser de criança.\n\n### Os três nomes que a lei usa\n\n| Termo | Significado |\n|---|---|\n| Dado pessoal | Identifica ou permite identificar alguém |\n| ==Dado sensível== | Inclui saúde, vida sexual, genética e biometria |\n| Dado anonimizado | O titular não pode ser identificado por meios razoáveis |\n\nAs definições estão no artigo 5º [[LGPD, Lei 13.709/2018, p. 2]]. O dado anonimizado deixa de ser dado pessoal, salvo se for possível desfazer o processo [[LGPD, Lei 13.709/2018, p. 8]].\n\n### Quem autoriza pela criança\n\nO tratamento deve atender ao ==melhor interesse== da criança. O consentimento precisa ser ==específico e em destaque==, dado por ==pelo menos um dos pais ou pelo responsável legal== [[LGPD, Lei 13.709/2018, p. 8]].\n\nAutorização genérica, escondida no meio da papelada da internação, não atende à regra. A família precisa saber que dado será usado, para quê e por quem.\n\n### Quando o consentimento é dispensado\n\nPara dados sensíveis, a lei lista situações em que o tratamento é indispensável, entre elas:\n\n- cumprir obrigação legal;\n- estudo por órgão de pesquisa, anonimizando sempre que possível;\n- ==proteção da vida==;\n- ==tutela da saúde==, por profissionais e serviços de saúde [[LGPD, Lei 13.709/2018, p. 7]].\n\nPor isso ninguém espera uma assinatura para registrar o atendimento de uma criança em parada. Fora dessas hipóteses, como em propaganda ou evento do hospital, a autorização volta a ser necessária.\n\n### O sigilo médico continua valendo\n\nA LGPD se soma ao Código de Ética. O médico não revela o que soube na profissão, salvo motivo justo, dever legal ou consentimento por escrito [[CFM, Código de Ética Médica, 2018, p. 37]].\n\n> **Na prova:** dado de saúde é sensível. Para criança, procure a opção com consentimento específico de um dos pais ou do responsável legal e desconfie de \"livre\" e \"sem anonimização\".",
+  "correta": "**D: o consentimento deve ser dado pelos pais ou responsáveis legais.** O artigo 14 pede consentimento específico e em destaque, dado por pelo menos um dos pais ou pelo responsável legal [[LGPD, Lei 13.709/2018, p. 8]].\n\nNote o detalhe: basta um dos pais. Exigir a assinatura dos dois não está no texto da lei. E o consentimento serve à finalidade informada, não a qualquer uso futuro.",
+  "incorretas": {
+   "A": "**Compartilhamento livre por interesse público.** Dado de saúde está entre os sensíveis [[LGPD, Lei 13.709/2018, p. 2]], justamente os que têm uso mais restrito. \"Livre\" não combina com essa categoria.\n\nExiste tratamento compartilhado para políticas públicas previstas em lei, mas ele é limitado e com publicidade. E a lei proíbe compartilhar dado de saúde para obter vantagem econômica, com poucas exceções ligadas à assistência [[LGPD, Lei 13.709/2018, p. 7]].",
+   "B": "**Prontuário no ensino sem anonimização.** Ensinar é legítimo, mas não apaga o sigilo. O Código de Ética proíbe deixar o prontuário nas mãos de quem não está obrigado ao segredo [[CFM, Código de Ética Médica, 2018, p. 39]] e exige orientar os alunos a respeitá-lo [[CFM, Código de Ética Médica, 2018, p. 38]].\n\nO caminho seguro para a aula é retirar o que identifica a criança, já que o dado anonimizado sai do alcance da lei [[LGPD, Lei 13.709/2018, p. 8]].",
+   "C": "**Fotos de recém-nascidos para fins institucionais.** Divulgar a imagem do hospital não é cuidar do bebê. A foto o identifica e revela que ele esteve internado, ou seja, expõe dado de saúde.\n\nO Código de Ética vai além: proíbe exibir pacientes reconhecíveis em anúncios profissionais ou na divulgação de assuntos médicos, mesmo com autorização [[CFM, Código de Ética Médica, 2018, p. 37]]. A opção nem menciona os pais."
+  },
+  "referencias": [
+   {
+    "livro": "Lei Geral de Proteção de Dados Pessoais, Lei 13.709",
+    "edicao": "2018, com alterações de 2019",
+    "capitulo": "Arts. 5º, 11, 12 e 14",
+    "pagina": "2, 7 e 8"
+   },
+   {
+    "livro": "Autoridade Nacional de Proteção de Dados, voto sobre o tratamento de dados de crianças e adolescentes",
+    "edicao": "2023",
+    "capitulo": "Proposta de Enunciado nº 1",
+    "pagina": "7"
+   },
+   {
+    "livro": "Conselho Federal de Medicina, Código de Ética Médica",
+    "edicao": "2018",
+    "capitulo": "Caps. IX (Sigilo profissional) e X (Documentos médicos)",
+    "pagina": "37 a 39"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "O recém-nascido em hipoglicemia raramente faz a tríade clássica do adulto. Fica mole, irritado, treme, mama mal, ou não mostra nada. É por isso que a glicemia entra cedo na avaliação de quase todo bebê que \"não está bem\".\n\n### A queda que é normal\n\nAo cortar o cordão, acaba o fornecimento contínuo de glicose da mãe. A glicemia cai para cerca de 30 mg/dL com 1 a 2 horas de vida e depois sobe, estabilizando em 65 a 70 mg/dL no primeiro dia [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]]. No bebê saudável, amamentar logo sustenta essa subida.\n\nO problema é quem não consegue subir.\n\n### Quem monitorar desde o nascimento\n\n| Grupo | Por que cai | Glicemias |\n|---|---|---|\n| Pré-termo tardio e pequeno para a idade gestacional | Pouca reserva ou causa mista | Com 3, 6, 12, 24 e 48 horas |\n| Filho de mãe diabética e grande para a idade gestacional | Excesso de insulina | Com 1, 2, 4, 8 e 12 horas |\n\nOs horários são do Tratado [[cap. 2, p. 817]]. Repare que ==o hiperinsulinismo pede medida mais precoce==: a insulina já está alta quando a glicose materna some.\n\n### Como se manifesta\n\nOs sinais são inespecíficos: irritabilidade, tremores, choro agudo, convulsão, letargia, hipotonia, cianose, apneia e recusa alimentar. Muitos bebês não têm sintoma algum [[Cloherty, 9ª ed., cap. 24, p. 347]]. Sepse, asfixia e distúrbio do cálcio dão o mesmo quadro. ==Sintoma sugestivo pede glicemia na hora==, sem esperar o diagnóstico da outra causa.\n\n### Transitória ou persistente\n\nEm geral ela é passageira e responde ao tratamento. Quando passa do terceiro dia, precisa ser investigada [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]]. A investigação usa a ==amostra crítica==, colhida durante a hipoglicemia: insulina, peptídeo C, corpos cetônicos, ácidos graxos livres, cortisol, hormônio do crescimento e lactato [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1499]].\n\nA gravidade explica o cuidado: hipoglicemia sintomática e prolongada está ligada a alto risco de alteração do neurodesenvolvimento [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]].\n\n> **Na prova:** rastreie quem tem risco, meça em quem tem sintoma e investigue quem persiste.",
+  "correta": "**C: Vômitos, irritabilidade, hipotonia e convulsões podem ser sintomas de hipoglicemia.** Irritabilidade, hipotonia e convulsões estão nas listas do período neonatal [[Cloherty, 9ª ed., cap. 24, p. 347]]. O vômito aparece entre os sinais autonômicos da hipoglicemia na infância [[Nelson, 22ª ed., cap. 113, p. 981]].\n\nA palavra \"podem\" salva a frase. Nenhum desses sinais é exclusivo da hipoglicemia, e todos obrigam a medi-la.",
+  "incorretas": {
+   "A": "**Prematuros não precisam de rastreamento.** É o contrário. O pré-termo tardio está entre os grupos monitorados desde o nascimento [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]]. Em um estudo com bebês de risco, 54% dos pré-termos tardios tiveram hipoglicemia [[Cloherty, 9ª ed., cap. 24, p. 344]].\n\nQuem dispensa rastreamento é o termo saudável, de peso adequado, sem fator de risco e que mama bem.",
+   "B": "**Todos os hipoglicêmicos colhem hormônio do crescimento, cortisol e glucagon.** O erro está no \"todos\". A maioria dos casos é transitória. A investigação cabe na hipoglicemia que passa do terceiro dia de vida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 817]].\n\nO próprio Nelson orienta não avaliar nas primeiras 48 a 72 horas, fase de transição em que os resultados confundem [[Nelson, 22ª ed., cap. 113, p. 982]]. E a lista da opção esquece o exame central, a insulina.",
+   "D": "**No filho de mãe diabética, a causa é menor produção de glicose.** O motor é o ==excesso de insulina==. A hiperglicemia materna chega ao feto, o pâncreas dele se hipertrofia e segue secretando depois que o cordão é clampeado [[Cloherty, 9ª ed., cap. 62, p. 981]].\n\nA insulina alta também freia a saída de glicose do fígado [[Nelson, 22ª ed., cap. 113, p. 981]], daí a confusão. Isso é efeito, e a causa continua sendo o hiperinsulinismo. A explicação da opção caberia melhor ao prematuro e ao pequeno para a idade gestacional, com pouca reserva."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal), e seção 16 (Endocrinologia), cap. 8 (Hipoglicemia)",
+    "pagina": "817 e 1499 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 24 (Hypoglycemia and Hyperglycemia) e cap. 62 (Neonatal Effects of Maternal Diabetes)",
+    "pagina": "344, 347 e 981"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 113 (Hypoglycemia)",
+    "pagina": "981 e 982"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "A radiografia deste lactente mostra uma cartilagem de crescimento que se multiplicou e não endureceu. O laboratório precisa contar a mesma história, e dá para deduzi-lo sem decorar tabela.\n\n### Deduzindo exame por exame\n\n- **25-hidroxivitamina D:** baixa. Não houve suplemento, e ela é a forma de reserva.\n- **Cálcio:** baixo ou normal. A absorção caiu, mas o paratormônio (PTH) corre para corrigir. Por isso ==cálcio normal não exclui raquitismo== [[Nelson, 22ª ed., cap. 69, p. 475]].\n- **PTH:** alto, em resposta à queda do cálcio.\n- **Fósforo:** baixo. O PTH faz o rim eliminá-lo, e o intestino absorve menos [[cap. 69, p. 475]].\n- **Fosfatase alcalina:** alta, pela remodelação intensa.\n\nA SBP descreve três estágios. O cálcio pode ficar normal nos dois primeiros, enquanto ==PTH e fosfatase alcalina já estão altos desde o começo== [[SBP, Hipovitaminose D em pediatria, 2024, p. 8]].\n\n### Comparando os perfis\n\n| Perfil | Ca | P | FA | PTH | 25OHD |\n|---|---|---|---|---|---|\n| Falta de vitamina D | N ou baixo | Baixo | Alta | Alto | Baixa |\n| Perda renal de fosfato (PHEX) | N | Baixo | Alta | N ou pouco alto | N |\n| Falta só de cálcio na dieta | N ou baixo | Baixo | Alta | Alto | N |\n\nA tabela segue o Nelson [[Nelson, 22ª ed., cap. 69, p. 473]]. Repare na última linha: a dieta pobre em cálcio desta criança, sozinha, daria raquitismo com 25OHD normal. Quando as duas carências se somam, a 25OHD vem baixa.\n\n### O que se vê no punho\n\nA borda da metáfise perde a nitidez (franjada) e fica côncava, como uma taça. O alargamento da ponta do osso é o mesmo que se palpa no punho e nas costelas, o ==rosário raquítico== [[cap. 69, p. 472]].\n\n### Depois do diagnóstico\n\nEntre 1 e 12 anos, 3.000 a 6.000 UI por dia de vitamina D3, com 500 mg por dia de cálcio, por no mínimo 3 meses [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1524]]. Os exames de sangue melhoram antes da radiografia, que é repetida 1 a 3 meses após o início [[SBP, Hipovitaminose D em pediatria, 2024, p. 12]].\n\n> **Na prova:** olhe o PTH. Alto sugere falta de cálcio ou vitamina D; normal, com fósforo baixo, sugere perda renal de fosfato.",
+  "correta": "**B: Cálcio baixo ou normal, fósforo baixo, fosfatase alcalina elevada, PTH elevado e 25-hidroxivitamina D baixa.** É o retrato do raquitismo carencial [[Nelson, 22ª ed., cap. 69, p. 473]]. Marcha atrasada, punhos largos e rosário completam o quadro clínico.\n\nA expressão \"baixo ou normal\" para o cálcio está certa e costuma gerar dúvida: o valor depende do quanto o PTH conseguiu compensar.",
+  "incorretas": {
+   "A": "**Cálcio e fósforo elevados, PTH suprimido e vitamina D elevada.** Esse é o perfil da intoxicação por vitamina D, com cálcio alto e PTH suprimido [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]].\n\nCaberia em criança que recebeu dose errada de produto manipulado, com vômitos, poliúria e constipação. Esta nunca recebeu suplemento.",
+   "C": "**Cálcio normal, fósforo baixo, PTH normal e vitamina D suficiente.** Descreve o raquitismo por perda renal de fosfato, como o ligado ao X [[Nelson, 22ª ed., cap. 69, p. 473]]. A radiografia seria parecida.\n\nÉ a errada que mais confunde. O que decide é a história de carência: sem suplemento e com pouco cálcio, espera-se 25OHD baixa e PTH alto.",
+   "D": "**Cálcio baixo, fósforo elevado, fosfatase alcalina normal e PTH baixo.** Corresponde ao hipoparatireoidismo [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 964]].\n\nNele o bebê chega com tetania ou convulsão. A fosfatase alcalina normal já não combina com metáfises alargadas e escavadas, sinal de osso que cresce sem mineralizar. O fósforo alto também vai contra: no raquitismo carencial, o PTH faz o rim eliminá-lo."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 69 (Vitamin D Deficiency and Excess)",
+    "pagina": "472, 473 e 475"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Hipovitaminose D em pediatria: diagnóstico, tratamento e prevenção",
+    "edicao": "Atualização, 2024",
+    "capitulo": "Documento científico do Departamento de Endocrinologia",
+    "pagina": "8 e 12"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 10 (Distúrbios do metabolismo do cálcio, fósforo e magnésio)",
+    "pagina": "1519 e 1524 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 54 (Distúrbios hidroeletrolíticos)",
+    "pagina": "964"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Dois problemas chegam juntos neste bebê de 12 dias: uma genitália que não corresponde aos órgãos internos e uma desidratação sem explicação digestiva clara. Uma única enzima do córtex adrenal responde pelos dois.\n\n### Primeiro passo: ler a genitália\n\nFalo aumentado, pregas fundidas, nenhuma gônada palpável e útero no ultrassom. O útero mostra que não houve hormônio antimülleriano, ou seja, falta testículo funcionante. Sem testículo, o androgênio veio de outro lugar.\n\nO conjunto ==útero presente e gônadas impalpáveis== costuma indicar uma menina XX virilizada [[Nelson, 22ª ed., cap. 628, p. 3514]]. A fonte mais comum é a adrenal fetal.\n\n### Segundo passo: seguir o bloqueio\n\nA 21-hidroxilase participa da síntese do cortisol e da aldosterona. Quando ela falta:\n\n| Consequência | O que aparece |\n|---|---|\n| Cai o cortisol | Hipoglicemia, hipotensão, ACTH alto |\n| Cai a aldosterona | Sódio baixo, potássio alto, desidratação |\n| Sobra precursor (17-OH-progesterona) | Desvio para androgênios e virilização da menina |\n\nEsse conjunto está descrito tanto no Nelson [[cap. 616, p. 3463]] quanto no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1502, 1503]].\n\n### Por que só agora, aos 12 dias\n\nA virilização começa na vida intrauterina, mas a perda de sal demora. Ela costuma surgir ==a partir da segunda semana de vida== e pode terminar em choque [[cap. 9, p. 1502]]. Três em cada quatro pacientes com a forma clássica perdem sal [[cap. 9, p. 1502]].\n\nNo menino a genitália é normal ou apenas aumentada [[cap. 9, p. 1503]]. Por isso ele pode chegar já em crise, sem ninguém ter suspeitado.\n\n### O que fazer à beira do leito\n\nColhem-se 17-OH-progesterona, cortisol, eletrólitos e glicemia, e o tratamento começa sem esperar o resultado. São três frentes: soro fisiológico, hidrocortisona e glicose [[cap. 9, p. 1509]]. O potássio costuma cair com a hidrocortisona e o volume.\n\nNa forma clássica, a 17-OH-progesterona geralmente passa de ==5.000 ng/dL== [[cap. 9, p. 1504]]. Estabilizado o quadro, entram hidrocortisona oral, fludrocortisona e sal na dieta [[cap. 9, p. 1505]].\n\n> **Na prova:** genitália atípica, útero, sódio baixo e potássio alto na segunda semana: deficiência de 21-hidroxilase perdedora de sal.",
+  "correta": "**D: Sódio de 122 mEq/L, potássio de 6,8 mEq/L, glicemia de 42 mg/dL, cariótipo 46,XX e hiperplasia adrenal congênita clássica por deficiência de 21-hidroxilase, forma perdedora de sal.** Os três itens se encaixam. Sódio baixo com potássio alto traduz falta de aldosterona, a glicemia baixa traduz falta de cortisol, e o cariótipo combina com útero e gônadas impalpáveis.\n\nHiponatremia, hipercalemia e hipoglicemia são os achados esperados na forma perdedora de sal [[Nelson, 22ª ed., cap. 616, p. 3466]].",
+  "incorretas": {
+   "A": "**Deficiência de aldosterona sintase.** É a opção mais tentadora, porque também dá sódio baixo e potássio alto.\n\nNela, porém, a síntese de cortisol está preservada, e o lactente raramente adoece tanto [[Nelson, 22ª ed., cap. 616, p. 3470, 3471]]. O defeito fica no fim da via da aldosterona e não desvia precursores para androgênios. Assim, não explica o falo aumentado nem as pregas fundidas. Serviria para um bebê com perda de sal e genitália típica.",
+   "B": "**46,XY com insensibilidade parcial aos andrógenos.** Os testículos desses pacientes produzem hormônio antimülleriano, e o útero regride [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1434]]. Aqui o útero está presente.\n\nO defeito é no receptor de androgênio, e a adrenal funciona. Não haveria perda de sal. A glicemia de 220 mg/dL também vai contra a falta de cortisol, que tende a baixar a glicose.",
+   "C": "**46,XY com deficiência de 5α-redutase tipo 2.** O laboratório desta opção é normal, o que não combina com um recém-nascido desidratado e perdendo peso.\n\nA enzima converte testosterona em di-hidrotestosterona [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1434]] e não participa da síntese de cortisol. Os testículos costumam ser palpáveis na região inguinal ou nas pregas, sem estruturas müllerianas [[Nelson, 22ª ed., cap. 628, p. 3511]]. Seria a resposta com gônadas palpáveis, sem útero e com bebê bem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 2 (Distúrbios da diferenciação sexual) e cap. 9 (Doenças das suprarrenais)",
+    "pagina": "1434, 1502 a 1505 e 1509 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 616 (Congenital Adrenal Hyperplasia and Related Disorders) e cap. 628 (Disorders of Sex Development)",
+    "pagina": "3463, 3466, 3470, 3471, 3511 e 3514"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Sódio de 126 mEq/L em menino com meningite, euvolêmico. A palavra que organiza o raciocínio é a última. O volume divide as hiponatremias em grupos com causas e tratamentos diferentes.\n\n### Primeiro, a hiponatremia é verdadeira?\n\nDuas situações enganam o laboratório ou a conta:\n\n- **Glicose alta** puxa água para o plasma e dilui o sódio. É hiponatremia hipertônica.\n- **Lipídio ou proteína muito altos** ocupam espaço no plasma. O sódio na água está normal, e o aparelho mostra menos. É pseudo-hiponatremia [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 930]].\n\nQuem recebe nutrição parenteral pode ter as duas. Por isso glicemia e triglicérides entram na avaliação.\n\n### Depois, como está o volume?\n\n| Volume | Causas | Sódio na urina |\n|---|---|---|\n| Baixo | Vômitos, diarreia, perda cerebral de sal, doença de ADDISON | Baixo se a perda é digestiva; alto se é renal |\n| Normal | SIADH, hipotireoidismo, falta de cortisol | Alto na SIADH |\n| Alto | Insuficiência cardíaca, hepática, síndrome nefrótica | Baixo na insuficiência cardíaca |\n\nAs causas estão no capítulo de sódio [[cap. 54, p. 931, 933, 934]], e os achados urinários, no Nelson [[Nelson, 22ª ed., cap. 597, p. 3375]].\n\n### SIADH só depois de afastar a falta de cortisol\n\nA meningite bacteriana está entre as causas reconhecidas de SIADH [[cap. 597, p. 3375]], que é a hipótese principal neste menino. Os critérios incluem urina concentrada, sódio urinário acima de 40 mEq/L e ==função suprarrenal e tireoidiana normais== [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 933]]. É aqui que entra a endocrinologia.\n\n### Por que a insuficiência adrenal central imita a SIADH\n\nO cortisol ==freia a vasopressina==. Quando ele falta, o hormônio sai sem motivo osmótico e a água fica retida [[Nelson, 22ª ed., cap. 615, p. 3456]].\n\nNa forma central a aldosterona está preservada [[cap. 615, p. 3458]]. Não há a perda de sal nem o potássio alto da doença da própria adrenal, e o quadro se parece com a SIADH. O tratamento muda: aqui se repõe ==glicocorticoide==.\n\n> **Na prova:** hiponatremia euvolêmica pede cortisol e função tireoidiana antes do rótulo de SIADH.",
+  "correta": "**A: Insuficiência adrenal de origem central é uma causa de hiponatremia euvolêmica com ADH inapropriadamente elevado.** O capítulo da USP cita o hipoadrenalismo entre as causas euvolêmicas [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 933]] e explica que, na forma secundária, a queda do sódio vem do aumento do hormônio antidiurético [[cap. 53, p. 921]].\n\nA frase vale como regra geral. Ela não afirma que o menino tenha essa doença, apenas que ela precisa ser afastada.",
+  "incorretas": {
+   "B": "**SIADH com sódio urinário baixo e hipovolemia.** É o contrário nos dois pontos. O rim segue eliminando sódio, com valor acima de 40 mEq/L, e a ausência de hipovolemia faz parte do diagnóstico [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 933]].\n\nSódio urinário baixo com pouco volume descreve a desidratação por perda digestiva. Sódio urinário muito alto com hipovolemia sugere perda cerebral de sal [[Nelson, 22ª ed., cap. 597, p. 3376]].",
+   "C": "**Hiperglicemia e hiperlipidemia como causas de secreção inapropriada de ADH.** As duas podem baixar o sódio medido, mas por outro caminho: a glicose dilui e o lipídio falseia a leitura [[Pronto-Socorro USP, 4ª ed., cap. 54, p. 930]].\n\nA conta também ajuda. A natremia cai cerca de 2 mEq/L a cada 100 mg/dL de glicose acima de 100 [[cap. 54, p. 930]]. Para chegar a 126 só por esse mecanismo, a glicemia teria de estar altíssima.",
+   "D": "**Perdas gastrintestinais, perda de sal e insuficiência adrenal primária como principais hipóteses.** São causas reais de hiponatremia, todas com volume baixo [[Nelson, 22ª ed., cap. 597, p. 3375]].\n\nO enunciado diz que o paciente está euvolêmico. A lista seria excelente para uma criança com taquicardia, perda de peso e mucosas secas. Na forma primária, o potássio alto ajudaria a reconhecer."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 53 (Insuficiência adrenal) e cap. 54 (Distúrbios do sódio)",
+    "pagina": "921, 930, 931, 933 e 934"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 597 (Other Abnormalities of Arginine Vasopressin Metabolism and Action) e cap. 615 (Adrenocortical Insufficiency)",
+    "pagina": "3375, 3376, 3456 e 3458"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Colesterol alto não dói nem aparece no espelho. Por isso existe o rastreio: medir em quem parece bem. A dúvida é quando medir em todos e quando medir só em alguns.\n\n### O calendário\n\n| Idade | Quem faz o exame |\n|---|---|\n| Menos de 2 anos | Ninguém |\n| 2 a 8 anos | Só quem tem fator de risco |\n| 9 a 11 anos | Todos |\n| 12 a 16 anos | Só quem tem fator de risco |\n| 17 a 21 anos | Todos |\n\nAs idades são iguais na SBP [[Dislipidemia na criança e no adolescente, p. 4]] e na diretriz de cardiologia de 2025 [[Diretriz Brasileira de Dislipidemias, p. 84]]. ==São duas janelas para todos: 9 a 11 e 17 a 21 anos.==\n\n### Por que justamente nessas idades\n\nDurante a puberdade, o colesterol total e o LDL ==caem de 10 a 20%== e depois voltam ao nível de antes [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 5, p. 1470]]. Medir no meio da puberdade pode dar uma falsa sensação de normalidade. As janelas ficam antes e depois dessa queda.\n\n### Quem é \"de risco\"\n\n- parente com infarto ou derrame cedo: homem antes dos 55, mulher antes dos 65 anos;\n- pai ou mãe com colesterol total acima de 240 mg/dL, ou história familiar desconhecida;\n- hipertensão, diabetes, obesidade ou fumo passivo na criança.\n\nRepare no item \"história desconhecida\". ==Não saber conta como risco==, situação que pode ocorrer em crianças adotadas.\n\n### O que o rastreio procura\n\nO alvo principal é a hipercolesterolemia familiar, que atinge cerca de 1 em cada 250 a 300 pessoas. Muitos pais também têm e não sabem. Achar a criança pode levar ao ==diagnóstico da família inteira==.\n\n### Como confirmar\n\nNa triagem seletiva dos 12 aos 16 anos, a SBP orienta dois perfis em jejum, com intervalo de pelo menos 2 semanas e menos de 12, e o uso da média. Um exame isolado pode enganar, porque mudança recente de peso e exercício intenso na véspera mexem no resultado.\n\nAntes de falar em doença genética, afaste as causas secundárias mais comuns: obesidade, diabetes, hipotireoidismo, síndrome nefrótica e remédios como corticoide e isotretinoína [[Dislipidemia na criança e no adolescente, p. 5]].\n\n> **Na prova:** 9 a 11, todos. 2 a 8, só com risco. Antes dos 2, ninguém.",
+  "correta": "**C: Triagem universal entre 9 e 11 anos.** É a janela em que as duas sociedades concordam em examinar todas as crianças, com ou sem história na família [[Dislipidemia na criança e no adolescente, p. 4]].\n\nA diretriz de 2025 dá a essa orientação força \"forte\" e certeza \"moderada\" [[Diretriz Brasileira de Dislipidemias, p. 85]]. Perfil completo inclui colesterol total, HDL, triglicerídeos e LDL.",
+  "incorretas": {
+   "A": "**Antes dos 2 anos, se houver parente com hipercolesterolemia familiar.** A história familiar pesa, e é isso que torna a frase tentadora. Mesmo assim, o rastreio só começa aos 2 anos [[Dislipidemia na criança e no adolescente, p. 4]].\n\nNos primeiros dois anos, a gordura é necessária para a mielina do cérebro, e não se restringe a dieta [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 5, p. 1473]]. O filho de alguém com a forma heterozigota entra na triagem seletiva a partir dos 2.",
+   "B": "**Dos 2 aos 8 anos em todos.** A faixa existe, mas é seletiva: só para quem tem fator de risco.\n\nO detalhe de repetir em 6 meses também não aparece no quadro da SBP. O intervalo citado entre dois exames é de 2 a 12 semanas, na triagem dos adolescentes [[Dislipidemia na criança e no adolescente, p. 4]].",
+   "D": "**A partir dos 14 com obesidade e universal a partir dos 18.** Os dois números estão fora do calendário. Criança com obesidade já pode ser examinada desde os 2 anos, porque obesidade é fator de risco.\n\nA segunda triagem para todos vai dos 17 aos 21 anos [[Diretriz Brasileira de Dislipidemias, p. 84]]. E a frase ainda deixa de fora a janela mais importante, dos 9 aos 11."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Dislipidemia na criança e no adolescente: orientações para o pediatra",
+    "edicao": "2020",
+    "capitulo": "Quadros 2 e 4",
+    "pagina": "4 e 5"
+   },
+   {
+    "livro": "Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose, Sociedade Brasileira de Cardiologia",
+    "edicao": "2025",
+    "capitulo": "Item 9.10 (Crianças)",
+    "pagina": "84 e 85"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 5 (Dislipidemias primárias)",
+    "pagina": "1470 e 1473 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "O escore-Z diz a que distância a criança está da média para a idade e o sexo. Zero é a média. Este menino está em +2,4, bem acima. O nome que isso recebe depende de uma informação que muita gente pula: a idade.\n\n### A tabela que resolve a questão\n\n| Escore-Z do IMC | Até 5 anos incompletos | De 5 a 19 anos |\n|---|---|---|\n| Acima de +1 até +2 | Risco de sobrepeso | Sobrepeso |\n| Acima de +2 até +3 | Sobrepeso | Obesidade |\n| Acima de +3 | Obesidade | Obesidade grave |\n\nEla aparece no Tratado da SBP, a partir das curvas da Organização Mundial da Saúde [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 461]]. ==Depois dos 5 anos, os nomes sobem um degrau.==\n\nCom 8 anos e +2,4, o menino tem ==obesidade==. Se tivesse 3 anos, o mesmo número seria sobrepeso.\n\n### Por que a idade muda o rótulo\n\nA classificação é mais cautelosa nos menores de 5 anos, fase em que o corpo muda depressa. O nome mais brando não quer dizer que se possa ignorar: \"risco de sobrepeso\" já pede conversa sobre comida, tela e sono. Obesidade grave antes dos 5 anos, aliás, é sinal para procurar causa genética [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1479]].\n\n### Percentil e escore-Z falam a mesma língua\n\n- percentil 85 corresponde a +1;\n- percentil 97 corresponde a +2;\n- percentil 99,9 corresponde a +3.\n\nUse o que o gráfico trouxer. O escore-Z tem uma vantagem: ==separa melhor os casos extremos==, em que o percentil quase não anda.\n\n### O que o IMC não enxerga\n\nEle compara peso e altura, sem saber o que é gordura e o que é músculo. Pode exagerar em quem tem muita massa magra e esconder gordura em quem tem pouca [[Manual de Orientação: Obesidade, p. 42]]. Por isso a consulta inclui exame físico e ==circunferência abdominal como complemento==.\n\n### O que fazer com o diagnóstico\n\nConfirmada a obesidade, procure as companhias dela: pressão alta, alteração de glicose, colesterol e fígado gorduroso. Meça a altura com atenção. Na obesidade comum, a criança costuma ser alta para a idade; ==baixa estatura ou queda do crescimento== faz pensar em doença hormonal [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1478]].\n\n> **Na prova:** olhe a idade primeiro. De 5 a 19 anos, +1 é sobrepeso, +2 é obesidade, +3 é grave.",
+  "correta": "**C: Obesidade quando o IMC passa de +2 desvios-padrão para idade e sexo.** Vale dos 5 aos 19 anos, e o menino tem 8. Com +2,4, ele está na faixa de obesidade, sem chegar à grave [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 461]].\n\nO manual brasileiro de obesidade usa o mesmo corte: acima de 1 desvio, sobrepeso; acima de 2, obesidade [[Manual de Orientação: Obesidade, p. 42]].",
+  "incorretas": {
+   "A": "**Só pelo percentil 97.** O número não está errado: o percentil 97 corresponde ao escore-Z de +2. O problema é a palavra \"só\".\n\nO diagnóstico pode ser feito por percentil ou por escore-Z, à escolha do serviço, e o Tratado apresenta os dois lado a lado [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 461]]. O caso já trouxe o escore-Z, suficiente para concluir.",
+   "B": "**Sobrepeso acima de +2 e obesidade acima de +3.** Essa é a regra para menores de 5 anos. Aplicada a um menino de 8, ela rebaixa a obesidade para sobrepeso e atrasa o cuidado.\n\nÉ a troca mais cobrada do assunto. Na faixa dele, os cortes são +1 e +2, e o +3 marca obesidade grave [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1477]].",
+   "D": "**Circunferência abdominal no lugar do IMC.** Ela ajuda a estimar a gordura dentro da barriga, ligada ao risco metabólico. Complementa, sem tomar o lugar do índice.\n\nO IMC continua sendo a medida aceita no mundo todo para classificar [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 460]]. Uma regra prática para a cintura: até metade da altura é adequado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 7 (Obesidade exógena)",
+    "pagina": "460 e 461 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 6 (Obesidade endógena)",
+    "pagina": "1477 a 1479 da edição digital"
+   },
+   {
+    "livro": "Obesidade na infância e adolescência: Manual de Orientação, Sociedade Brasileira de Pediatria",
+    "edicao": "3ª ed. (2019)",
+    "capitulo": "Diagnóstico da obesidade, Tabela 1",
+    "pagina": "42 do arquivo digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "O maestro do crescimento muda conforme a idade. No útero manda a nutrição, na infância o GH assume e na puberdade os esteroides sexuais entram na orquestra.\n\n### Quem rege cada fase\n\n| Fase | Principal comando |\n|---|---|\n| Fetal | Placenta, nutrição, ==insulina, IGF-1 e IGF-2== |\n| Primeiros anos | Nutrição, com o GH ganhando espaço |\n| Infância | ==GH e IGF-1==, hormônio tireoidiano |\n| Puberdade | ==Esteroides sexuais junto com GH e IGF-1== |\n\nO crescimento antes do nascimento não depende da ação do GH [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1422]]. A prova disso está no berçário: o bebê com falta congênita de GH nasce com tamanho quase normal. Se o defeito for grave, a estatura despenca até o primeiro aniversário [[Nelson, 22ª ed., cap. 595, p. 3368]].\n\n### O canal que se define cedo\n\nA velocidade é enorme no primeiro ano, cerca de 25 cm [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2.1, p. 133]], e cai para 4 a 6 cm por ano depois dos 3 anos. Nesse começo a criança procura seu canal, influenciada pela ==herança dos pais==, por hormônios, nutrição e ambiente [[p. 132]]. Mudar de percentil nos primeiros anos pode ser normal. Depois disso, sair do canal pede explicação.\n\n### IGF-1: fígado e osso\n\nO IGF-1 do sangue vem sobretudo do fígado, mas a ==placa de crescimento== também o fabrica e o usa ali mesmo. Seu nível depende do GH e do estado nutricional [[Nelson, 22ª ed., cap. 594, p. 3360]]. É por isso que uma criança desnutrida pode ter IGF-1 baixo com a hipófise perfeita.\n\n### O estirão\n\nNele agem juntos esteroides sexuais, GH e fatores de crescimento. Os mesmos esteroides que aceleram o crescimento amadurecem o osso e ==fecham as epífises== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1442]]. Quem entra cedo na puberdade cresce antes e para antes. Por isso idade óssea e estágio puberal acompanham toda avaliação de estatura.\n\n> **Na prova:** feto cresce com insulina, IGF e placenta; criança, com GH; adolescente, com GH mais esteroide sexual. Desconfie de \"exclusivamente\" e \"independentemente\".",
+  "correta": "**B: Durante os primeiros anos de vida, o crescimento é particularmente influenciado por fatores nutricionais e pelo eixo insulina-IGF, enquanto a participação do GH na regulação do crescimento aumenta progressivamente ao longo da infância.** A frase respeita a passagem de um comando para o outro.\n\nA insulina e os IGF já lideram antes do nascimento, ao lado da nutrição [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1422]]. A palavra \"progressivamente\" é a chave: a troca acontece aos poucos, sem uma data.",
+  "incorretas": {
+   "A": "**O GH exerce papel fundamental no crescimento fetal.** O Tratado diz o contrário: o crescimento pré-natal é ==independente== do GH e se liga à placenta, à nutrição do feto, à insulina e aos IGF [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1422]].\n\nO filho de mãe com diabetes mal controlado ilustra bem. O excesso de insulina, e não de GH, faz o bebê nascer grande.",
+   "C": "**Durante a infância, o IGF-1 é produzido exclusivamente no fígado.** São dois erros numa frase. O IGF-1 também é formado na placa de crescimento, onde age localmente, e seu nível no sangue varia com a ==nutrição== [[Nelson, 22ª ed., cap. 594, p. 3360]].\n\nO trecho \"em resposta ao GH\" está certo e dá credibilidade ao resto. Interpretar IGF-1 sem olhar o peso da criança leva a diagnósticos errados de falta de GH.",
+   "D": "**O estirão puberal é determinado principalmente pelo aumento da secreção de GH, independentemente dos esteroides sexuais.** Os pulsos de GH crescem mesmo na puberdade, de duas a dez vezes, junto com a subida dos esteroides sexuais [[Tratado SBP, 4ª ed., vol. 1, seção 7, cap. 2, p. 364]].\n\nO controle resulta da ==ação conjunta== de esteroides, GH e fatores de crescimento. Prova clínica: no hipogonadismo o estirão não acontece, embora exista GH."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 2, cap. 2.1 (Vigilância do crescimento); Seção 16 (Endocrinologia), cap. 1 (Baixa estatura) e cap. 3 (Distúrbios puberais)",
+    "pagina": "132, 133, 1422 e 1442 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 7 (Adolescência), cap. 2 (Crescimento e puberdade)",
+    "pagina": "364"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 594 (Hormones of the Hypothalamus and Pituitary) e cap. 595 (Hypopituitarism)",
+    "pagina": "3360 e 3368"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Nascer pequeno e continuar pequeno são coisas diferentes. Nove em cada dez crianças PIG alcançam as outras nos dois primeiros anos. Este menino, com 2 anos e meio e estatura em -2,5 desvios, ficou no grupo do décimo.\n\n### Definição e prazo\n\nPIG é o recém-nascido com peso ou comprimento baixo demais para a idade gestacional. ==Dez por cento== não recuperam o crescimento [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1425]], e o prazo usado para dizer isso é o ==segundo ano de vida== [[Tratado SBP, 4ª ed., vol. 1, seção 11, cap. 1, p. 629]].\n\n| Situação aos 2 anos | O que fazer |\n|---|---|\n| Voltou ao canal da família | Seguir com a curva |\n| Subindo, sem chegar | Medir de novo, calcular a velocidade |\n| ==Abaixo de -2 desvios== | Investigar e discutir GH |\n\n### Antes de falar em hormônio\n\nO enunciado já afastou doença crônica e problema nutricional. Restam três perguntas:\n\n1. Há sinais de síndrome? RUSSELL-SILVER une restrição desde o primeiro trimestre, face triangular, quinto dedo curvo e membros assimétricos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1426]].\n2. Qual é a altura dos pais?\n3. Como está a velocidade de crescimento? O intervalo mínimo entre medidas é de 6 meses [[p. 1428]].\n\n### O papel do GH\n\nO GH é usado na baixa estatura de quem nasceu PIG, mesmo sem deficiência do hormônio. Os resultados são melhores quanto ==mais cedo== se começa, com ganho que pode chegar a 1 desvio-padrão e, às vezes, ao alvo da família [[p. 1429]]. O Nelson também lista essa indicação entre as aprovadas nos Estados Unidos [[Nelson, 22ª ed., cap. 595, p. 3371]]. A decisão é do endocrinologista, junto com a família.\n\n### O risco que fica\n\nCrianças PIG têm mais adrenarca precoce e, na vida adulta, mais hipertensão e síndrome metabólica [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1425]]. Engordar depressa não é o mesmo que recuperar estatura. Vale vigiar o índice de massa corporal e a pressão nas consultas.\n\n> **Na prova:** 85 a 90% dos PIG recuperam até os 2 anos. Quem não recuperou merece avaliação para GH.",
+  "correta": "**C: Aproximadamente 85 a 90% das crianças nascidas PIG apresentam recuperação espontânea do crescimento nos primeiros 2 anos de vida. Aquelas que permanecem com baixa estatura após esse período, devem ser avaliadas quanto à possibilidade de tratamento com hormônio de crescimento.** O número combina com os 10% que não recuperam, descritos no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1425]].\n\n\"Devem ser avaliadas\" é a expressão certa. O menino passou do prazo e tem estatura abaixo de -2 desvios, o que justifica o encaminhamento.",
+  "incorretas": {
+   "A": "**A maioria das crianças nascidas PIG mantém baixa estatura durante toda a infância.** É o contrário. A maioria recupera, e só cerca de 10% ficam para trás [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1425]].\n\nAceitar a baixa estatura como \"esperada\" num PIG tem custo real: atrasa a investigação justamente na idade em que o tratamento rende mais. O canal da família continua sendo a referência.",
+   "B": "**A recuperação do crescimento ocorre predominantemente nos primeiros 6 meses de vida, sendo improvável depois.** Parte da recuperação pode vir cedo, o que dá aparência de verdade à frase.\n\nO erro está em fechar a porta aos 6 meses. O prazo adotado vai até o ==segundo ano== de vida [[Tratado SBP, 4ª ed., vol. 1, seção 11, cap. 1, p. 629]]. Um bebê de 8 meses ainda abaixo da curva, mas subindo, pode ser acompanhado.",
+   "D": "**O tratamento com hormônio de crescimento está indicado para todas as crianças nascidas PIG com estatura abaixo do percentil 10 aos 2 anos.** \"Todas\" e \"independentemente da estatura ou velocidade\" derrubam a opção. Abaixo do percentil 10 há muita criança normal.\n\nO critério de baixa estatura é estar ==mais de 2 desvios== abaixo da média [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 1, p. 1424]]. A velocidade de crescimento é o dado mais importante do acompanhamento [[p. 1428]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 1 (Baixa estatura)",
+    "pagina": "1424 a 1426, 1428 e 1429 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 1",
+    "capitulo": "Seção 11 (Endocrinologia), cap. 1 (Crescimento normal e alterado)",
+    "pagina": "629"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 595 (Hypopituitarism)",
+    "pagina": "3371"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "13": {
+  "alerta": "O gabarito oficial inclui a afirmativa V entre as incorretas, mas os livros a sustentam. O Nelson dá risco de 3 a 4% quando a mãe tem diabetes tipo 1 e de 5 a 6% quando é o pai [[Nelson, 22ª ed., cap. 629, p. 3517]], e o Tratado diz o mesmo sem números [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1458]]. Por esses livros, só I e IV estariam erradas, combinação que nenhuma opção oferece. A questão era passível de recurso. O risco de 60% em 2 anos, citado na II, não aparece nos livros usados aqui.",
+  "conceito": "O diabetes tipo 1 começa antes da sede e da poliúria. A autoimunidade aparece primeiro, a glicose se altera depois e os sintomas chegam por último. Os estágios dão nome a essa sequência.\n\n### A escada\n\n| Estágio | Autoanticorpos | Glicose | Sintomas |\n|---|---|---|---|\n| 1 | Dois ou mais | Normal | Não |\n| 2 | Dois ou mais | Disglicemia, na faixa de pré-diabetes | Não |\n| 3 | Dois ou mais | Faixa de diabetes | Sim |\n\nA classificação é adotada por várias sociedades e está no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1459, 1460]]. Para não errar, guarde uma frase: ==no estágio 1 só o anticorpo está alterado==. Quando a glicose muda, já é estágio 2.\n\n### O risco em cada degrau\n\nNo estágio 1, a chance de adoecer em 5 a 10 anos foi de 44% em crianças triadas ao nascer pelo risco genético e de 70% em parentes de primeiro grau [[cap. 4, p. 1459]]. No estágio 2, chega a cerca de ==75% em 5 anos== [[cap. 4, p. 1460]].\n\n### Um anticorpo ou vários\n\nO número pesa mais que a presença. Em 10 anos, evoluem para diabetes 15% das crianças com um anticorpo, 70% das que têm dois e 90% das que têm três [[Nelson, 22ª ed., cap. 629, p. 3521]]. O ==anticorpo isolado costuma ser transitório== em crianças saudáveis, e a autoimunidade que surge nos primeiros anos avança mais depressa [[cap. 629, p. 3521]].\n\n### Pai ou mãe\n\nTer um dos pais com a doença aumenta o risco, mas de forma desigual. ==O filho de pai afetado tem risco maior== que o filho de mãe afetada [[cap. 629, p. 3517]]. E a maioria dos casos novos, 80 a 85%, aparece sem ninguém doente na família [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1458]].\n\n### Por que classificar quem ainda está bem\n\nReconhecer o estágio pré-sintomático abre espaço para intervir. O teplizumabe, dado a parentes com múltiplos anticorpos e disglicemia, reduziu a incidência anual de diabetes clínico em estudo controlado [[cap. 4, p. 1460]].\n\n> **Na prova:** estágio 1, glicose normal; estágio 2, disglicemia; estágio 3, doença clínica.",
+  "correta": "**A: As alternativas I, IV, V estão incorretas.** O gabarito oficial é esta opção, e os livros confirmam duas das três.\n\nA I erra ao pôr disglicemia no estágio 1, que tem glicemia normal [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1459]]. A IV erra ao igualar um anticorpo a vários: a progressão em 10 anos é de 15% com um e de 70% com dois [[Nelson, 22ª ed., cap. 629, p. 3521]].\n\nA V, porém, descreve o que está nos livros: menor risco quando a mãe é a afetada [[cap. 629, p. 3517]]. Entre as opções, esta é a única que reúne I e IV, e foi esse o caminho possível para acertar.",
+  "incorretas": {
+   "B": "**I, II e V incorretas.** A I está mesmo errada. A II traz um dado que o Tratado confirma: risco de cerca de 75% em 5 anos no estágio 2 [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1460]].\n\nAlém disso, a opção deixa de fora a IV, que é claramente falsa. Quem a marcou provavelmente desconfiou dos números da II.",
+   "C": "**II, III e IV incorretas.** Só a IV merece estar aí. A III define bem o estágio 3, com hiperglicemia na faixa de diabetes e quadro clínico [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1460]].\n\nA opção também poupa a I, que troca o estágio 1 pelo 2. Bastava reconhecer a I como falsa para eliminar esta e a próxima.",
+   "D": "**III, IV e V incorretas.** A III é verdadeira: estágio 3 é a doença manifesta, com poliúria, polidipsia, perda de peso ou cetoacidose [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1460]].\n\nDe novo falta a I. O estágio 1 com disglicemia não existe por definição. Quando a glicose sai do normal, o paciente subiu de degrau."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1458 a 1460 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3517 e 3521"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Criança que ganha peso e para de crescer. Essa é a imagem da síndrome de CUSHING na infância, e uma das afirmativas da questão contraria exatamente isso.\n\n### Peso sobe, altura estaciona\n\nNa obesidade comum, a criança costuma ser alta [[Nelson, 22ª ed., cap. 619, p. 3477]]. No excesso de cortisol, a curva de peso sobe enquanto a de estatura achata. O Tratado chama essa ==desaceleração do crescimento== de grande diferencial clínico e diz que velocidade normal torna o diagnóstico bem menos provável [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1511]].\n\n| Achado | Frequência |\n|---|---|\n| Ganho excessivo de peso | Mais de 90% |\n| Crescimento deficiente | 53 a 83% |\n| Hipertensão arterial | 47 a 71% |\n| Cefaleia | Cerca de 50% |\n| Pletora facial | Cerca de 40% |\n\nOs números são da mesma página [[cap. 9, p. 1511]]. Há uma exceção: tumor adrenal que também produz androgênio pode manter ou acelerar o crescimento [[Nelson, 22ª ed., cap. 619, p. 3476]].\n\n### A idade aponta a origem\n\nAntes de tudo, afasta-se o corticoide de uso externo, a causa mais comum. Entre as causas endógenas, lactentes e pré-escolares têm mais doença ==da própria adrenal==. Em escolares e adolescentes, o adenoma hipofisário responde por cerca de 75 a 90% [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1509]].\n\n### A pista da pele e do coração\n\nLentigos no centro da face, mixoma cardíaco ou cutâneo e nódulos pigmentados na adrenal formam o ==complexo de CARNEY==, de herança autossômica dominante, ligado ao gene PRKAR1A [[Nelson, 22ª ed., cap. 619, p. 3476]].\n\n### Provar o excesso de cortisol\n\nSão três os testes: supressão com 1 mg de dexametasona, cortisol salivar às 23 horas e cortisol livre urinário. Recomenda-se ==associar dois== para melhorar a acurácia [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1513, 1514]].\n\nSó depois se dosa o ACTH, que separa a origem adrenal da hipofisária, e por último vem a imagem [[cap. 9, p. 1514, 1515]].\n\n> **Na prova:** peso sobe e altura para, pense em cortisol. Um teste alterado levanta a suspeita; dois sustentam o diagnóstico.",
+  "correta": "**B: Apenas as afirmativas I e III estão corretas.** A I descreve a mudança de causa com a idade, com percentual dentro da faixa do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1509]].\n\nA III reúne lentiginose, mixoma cardíaco e doença nodular pigmentada, os componentes do complexo de CARNEY [[Nelson, 22ª ed., cap. 619, p. 3476]].",
+  "incorretas": {
+   "A": "**I e II.** A II traz três achados verdadeiros e um falso. Pletora, cefaleia e hipertensão ocorrem [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1511]].\n\nO erro é o \"aumento da velocidade de crescimento\". O cortisol em excesso freia a estatura. Aceleração faria pensar em obesidade exógena, puberdade precoce ou tumor virilizante. Quem lembra só do ganho de peso tende a aceitar a frase inteira.",
+   "C": "**I, II e IV.** Junta as duas afirmativas falsas. Além do crescimento, falha na IV, por causa da palavra \"isoladamente\".\n\nCortisol salivar noturno alto levanta a suspeita porque mostra perda do ritmo circadiano [[Nelson, 22ª ed., cap. 619, p. 3477]]. Em lactentes e crianças pequenas esse ritmo pode ainda nem estar formado [[cap. 619, p. 3477]], outro motivo para não decidir com um exame só.",
+   "D": "**I, III e IV.** Quase. A primeira metade da IV é aceitável, e muita gente para de ler ali.\n\nO Tratado admite começar com um dos três testes, mas recomenda associar dois [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1513]]. Confirmar a doença com uma única dosagem salivar abriria caminho para imagem e até cirurgia sem necessidade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 9 (Doenças das suprarrenais)",
+    "pagina": "1509, 1511, 1513 a 1515 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 619 (Cushing Syndrome)",
+    "pagina": "3476 e 3477"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "TSH de 48 num bebê que mama bem, ganha peso e tem exame normal. O bom estado geral é o que faz alguém dizer \"vamos repetir daqui a um mês\", e essa espera custa inteligência.\n\n### O relógio\n\n| Momento | O que fazer |\n|---|---|\n| 48 horas ao 5º dia | Coletar o teste do pezinho |\n| Resultado ==acima de 20== | Consulta com urgência, TSH e T4 livre no soro |\n| Resultado ==acima de 40== | Colher e já começar levotiroxina, sem esperar o laudo |\n| Até o 10º dia | Tratamento iniciado, de preferência |\n\nOs cortes e a conduta estão no capítulo de tireoide [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485, 1486]]. Com 48 aos 6 dias, este bebê sai da consulta com sangue colhido e remédio prescrito.\n\n### Por que ele parece bem\n\nA maioria dos afetados não mostra sinais ao nascer. Só cerca de ==5%== são reconhecidos pela clínica no período neonatal [[Ministério da Saúde, PCDT do Hipotireoidismo Congênito, 2021, p. 4]]. Os sinais clássicos podem aparecer depois: icterícia que não passa, hérnia umbilical, língua grande, choro rouco, constipação e sonolência.\n\n### O tratamento\n\nLevotiroxina oral, ==10 a 15 mcg/kg por dia==, uma vez ao dia [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]. O comprimido pode ser amassado, dissolvido em água ou leite e dado na colher.\n\nO controle com TSH e T4 livre é feito após 1 a 2 semanas e repetido a cada 2 semanas até o TSH normalizar.\n\n### E a imagem?\n\nUltrassom ou cintilografia mostram se a glândula está ausente, fora do lugar ou no lugar. Podem ser feitos, desde que ==não atrasem== o início do remédio [[p. 1486]]. Quando sobra dúvida se a doença é passageira, a reavaliação fica para depois dos 3 anos [[Ministério da Saúde, PCDT do Hipotireoidismo Congênito, 2021, p. 8]].\n\n### O que o teste não vê\n\nTSH normal no papel-filtro não exclui a forma central, em que a hipófise falha. Bebê com hipoglicemia, micropênis e icterícia prolongada precisa de T4 livre mesmo com triagem normal [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]].\n\n> **Na prova:** pezinho com TSH muito alto não se repete no mês seguinte. Colhe-se o soro no mesmo dia e trata-se.",
+  "correta": "**A: O hipotireoidismo congênito é uma das doenças investigadas pelo Programa Nacional de Triagem Neonatal, e resultados alterados exigem investigação imediata com dosagem sérica de TSH e T4 livre, sem atrasar o início do tratamento quando indicado.** A frase reúne programa, confirmação e pressa.\n\nNeste caso o tratamento está indicado de saída, porque o TSH da triagem passou de 40 [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1486]]. O encaminhamento ao centro de referência é imediato.",
+  "incorretas": {
+   "B": "**A ausência de manifestações clínicas exclui hipotireoidismo congênito, sendo suficiente repetir o teste aos 30 dias.** São dois erros graves. O recém-nascido pode ser assintomático [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]], e aos 30 dias o melhor período de tratamento já terá passado.\n\nNova amostra em papel-filtro cabe nos valores ==limítrofes==, de 10 a 20. Com 48, a dosagem é no soro e agora.",
+   "C": "**O teste do pezinho permite diagnosticar exclusivamente doenças metabólicas.** O programa básico inclui duas doenças endócrinas, o hipotireoidismo congênito e a hiperplasia adrenal congênita, além de fibrose cística e anemia falciforme [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 815]].\n\nHá outro deslize: o pezinho rastreia, e o diagnóstico vem com o exame confirmatório. A fenilcetonúria é só uma das seis.",
+   "D": "**O hipotireoidismo congênito geralmente apresenta manifestações clínicas evidentes ao nascimento.** Atraso do desenvolvimento e baixa estatura são ==consequências tardias==, vistas no lactente e na criança maior sem diagnóstico [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]].\n\nSe fosse possível reconhecer a doença pelo exame, a triagem não precisaria existir. O bebê do enunciado, com exame normal, desmente a frase por conta própria."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 2 (Semiologia no período neonatal); Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "815 e 1484 a 1486 da edição digital"
+   },
+   {
+    "livro": "Ministério da Saúde, Protocolo Clínico e Diretrizes Terapêuticas do Hipotireoidismo Congênito",
+    "edicao": "2021 (Portaria Conjunta nº 5)",
+    "capitulo": "Diagnóstico clínico e monitoramento",
+    "pagina": "4 e 8"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Perda de função do PHEX, mas excesso de FGF23. A frase parece contraditória e é o coração da questão: o gene que falha servia de freio.\n\n### Quem é o FGF23\n\nO FGF23 é um hormônio feito no osso, por osteócitos e osteoblastos. No rim, ele tem dois efeitos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1526]]:\n\n1. Diminui os transportadores que recuperam fosfato no túbulo proximal, e ==o fosfato vai para a urina==.\n2. Inibe a 1-alfa-hidroxilase, a enzima que fabrica calcitriol.\n\nO PHEX participa da inibição do FGF23. Quando o PHEX perde a função, ==o FGF23 sobra== [[cap. 10, p. 1526]].\n\n### A pista escondida no calcitriol\n\nFósforo baixo normalmente estimula o rim a produzir calcitriol. No raquitismo ligado ao X, o calcitriol vem baixo ou \"normal\". Um valor normal, nesse contexto, já é resposta insuficiente [[Nelson, 22ª ed., cap. 69, p. 477]]. Isso é o que a opção chama de ==inadequadamente baixo==.\n\n### Lendo os exames do caso\n\n| Achado | O que significa |\n|---|---|\n| Cálcio e PTH normais | A paratireoide não iniciou o problema |\n| 25OHD suficiente | Não é carência |\n| Reabsorção de fosfato baixa | O rim perde fosfato |\n| Sem glicose, aminoácidos ou acidose na investigação | Perda isolada, e não Fanconi |\n\nO fosfato sérico depende da idade: de 1 a quase 5 anos, o normal é 4,3 a 6,8 mg/dL [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1525]]. Um fósforo de 3,2 mg/dL passaria por normal num adulto e está baixo nesta criança. Ler o exame com a faixa errada pode esconder a doença por anos.\n\n### Do mecanismo ao tratamento\n\nO esquema clássico repõe fosfato, em 4 ou mais tomadas, junto com calcitriol. A meta não é normalizar o fósforo: excesso de fosfato pode levar a hiperparatireoidismo [[cap. 10, p. 1526]]. O ==burosumabe==, anticorpo contra o FGF23, age na origem [[cap. 10, p. 1527]].\n\nNo SUS, ele é previsto para quem tem confirmação genética e idade de 1 a 17 anos [[Ministério da Saúde, PCDT do Raquitismo e Osteomalácia, 2022, p. 9]].\n\n> **Na prova:** PHEX para baixo, FGF23 para cima, fosfato e calcitriol para baixo.",
+  "correta": "**C: Aumento da ação do FGF23, com redução da reabsorção renal de fosfato e produção de calcitriol inadequadamente baixa para a hipofosfatemia.** Traz os dois efeitos do FGF23 no rim e explica por que o calcitriol não sobe como deveria [[Nelson, 22ª ed., cap. 69, p. 477]].\n\nO protocolo do SUS descreve a mesma sequência a partir da mutação do PHEX [[Ministério da Saúde, PCDT do Raquitismo e Osteomalácia, 2022, p. 9]].",
+  "incorretas": {
+   "A": "**Redução da ação do FGF23, com mais reabsorção de fosfato e mais calcitriol.** É o espelho do que acontece. Com pouco FGF23, o fósforo do sangue subiria, como na calcinose tumoral hiperfosfatêmica familial, em que o gene do FGF23 pode estar inativado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1528]].\n\nCai nela quem associa \"perda de função\" do PHEX a perda do hormônio. O gene perdeu função, e o hormônio que ele continha aumentou.",
+   "B": "**Resistência ao receptor da vitamina D, com hiperparatireoidismo secundário.** Nesse raquitismo o cálcio é baixo ou normal, e o PTH é alto [[Nelson, 22ª ed., cap. 69, p. 473]]. A perda de fosfato viria do PTH.\n\nAqui o PTH é normal, o que retira o mecanismo proposto. Queda total dos cabelos e doença já nos primeiros meses sugeririam essa hipótese.",
+   "D": "**Defeito generalizado do túbulo proximal.** É a síndrome de FANCONI: além do fosfato, perdem-se bicarbonato, glicose e aminoácidos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1527]].\n\nO enunciado nega acidose, glicosúria e aminoacidúria uma por uma. Cistinose é a causa mais comum dessa síndrome em crianças [[Nelson, 22ª ed., cap. 69, p. 474]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 10 (Distúrbios do metabolismo do cálcio, fósforo e magnésio)",
+    "pagina": "1525 a 1528 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 69 (Vitamin D Deficiency and Excess)",
+    "pagina": "473, 474 e 477"
+   },
+   {
+    "livro": "Ministério da Saúde, Protocolo Clínico e Diretrizes Terapêuticas do Raquitismo e Osteomalácia",
+    "edicao": "2022",
+    "capitulo": "Diagnóstico genético e critérios de inclusão",
+    "pagina": "9"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "A criança tem o sangue concentrado e a urina quase água. O rim deveria estar segurando cada gota. Falta saber se ele não recebeu a ordem ou se não a escutou, e o remédio usado no teste responde.\n\n### Primeiro passo: a urina está errada para esse sangue?\n\n| Dado | Caso | Esperado com o hormônio agindo |\n|---|---|---|\n| Sódio | 149 mEq/L | Até 145 |\n| Osmolalidade do sangue | 305 mOsm/kg | 275 a 295 |\n| Osmolalidade da urina | ==95 mOsm/kg== | ==Acima de 600== |\n\nSangue acima de 300 com urina abaixo de 300 já define diabetes insípido [[Nelson, 22ª ed., cap. 596, p. 3373]]. Por isso ninguém privou a criança de água: o protocolo manda interromper o teste com sódio acima de 145 ou osmolalidade acima de 295 a 300, e ela ==já chegou nesse ponto== [[Ministério da Saúde, PCDT do Diabete Insípido, 2025, p. 5]]. Restringir seria perigoso.\n\n### Segundo passo: a desmopressina\n\n| Aumento da osmolalidade urinária | Leitura |\n|---|---|\n| ==100%== | Central completo |\n| 15 a 50% | Central parcial |\n| 10 a 45% | Renal parcial |\n| Menos de 10% | Renal completo |\n\nA faixa do meio se sobrepõe, e nela o valor final ajuda: na forma central a urina costuma passar de 300 [[p. 5, 6]]. De 95 para 620, a osmolalidade ficou mais de seis vezes maior.\n\n### Terceiro passo: por que a ordem não chega\n\nTodo diabetes insípido central pede ==ressonância== da região do hipotálamo e da hipófise [[p. 6]]. As causas incluem germinoma, craniofaringioma, histiocitose de Langerhans, trauma, cirurgia e inflamação [[Nelson, 22ª ed., cap. 596, p. 3373]]. O germinoma pode ficar anos sem aparecer, e o exame se repete. Os outros hormônios da hipófise também são avaliados.\n\n### O tratamento e seu perigo\n\nA desmopressina repõe o hormônio. O risco é a ==hiponatremia== se a criança beber além da sede. O livro pede pelo menos 1 hora de diurese livre entre as doses, todos os dias [[p. 3374]]. A família aprende a oferecer água conforme a sede, sem forçar.\n\n> **Na prova:** urina diluída que concentra com desmopressina é central. Se não concentra, é nefrogênico.",
+  "correta": "**A: Diabetes insípido central, por deficiência de arginina vasopressina.** Glicose, cálcio, potássio e rim normais afastam as imitações. O sódio e a osmolalidade altos provam que a perda de água é real.\n\nA urina que salta de 95 para 620 mostra um rim capaz de obedecer quando recebe o hormônio. O aumento passa muito dos 100% descritos na forma completa [[Ministério da Saúde, PCDT do Diabete Insípido, 2025, p. 5]].",
+  "incorretas": {
+   "B": "**Diabetes insípido nefrogênico, por resistência renal à arginina vasopressina.** Os exames antes do teste seriam idênticos. A diferença aparece depois: o rim resistente continua produzindo urina diluída, com aumento ==menor que 10%== na forma completa [[Ministério da Saúde, PCDT do Diabete Insípido, 2025, p. 5]].\n\nA forma genética costuma se mostrar nas primeiras semanas de vida, e as adquiridas vêm de lítio, cálcio alto ou potássio baixo [[Nelson, 22ª ed., cap. 596, p. 3374]]. Nada disso está no caso.",
+   "C": "**Polidipsia primária, com supressão fisiológica da secreção de arginina vasopressina.** Quem bebe demais dilui o próprio sangue. O sódio tende a ficar normal ou ==baixo==, o que não combina com 149 e osmolalidade de 305.\n\nO livro considera o diabetes insípido improvável com osmolalidade do sangue abaixo de 270 [[Nelson, 22ª ed., cap. 596, p. 3373]]. Se esse fosse o valor, a hipótese de excesso de água ganharia força.",
+   "D": "**Diurese osmótica, por aumento da excreção urinária de solutos.** Aqui a água sai puxada por partículas, como a glicose no diabetes melito. A glicemia é normal, e a urina com 95 mOsm/kg tem ==pouquíssimo soluto==.\n\nO protocolo separa essa situação logo na primeira etapa, antes de pensar em hormônio [[Ministério da Saúde, PCDT do Diabete Insípido, 2025, p. 4]]. A desmopressina também não corrigiria o quadro desse modo."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Protocolo Clínico e Diretrizes Terapêuticas do Diabete Insípido",
+    "edicao": "2025 (Portaria Conjunta SAES/SECTICS nº 17)",
+    "capitulo": "Diagnóstico laboratorial e exames de imagem",
+    "pagina": "4 a 6"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 596 (Diabetes Insipidus)",
+    "pagina": "3373 e 3374"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Criança 46,XY com testículos palpáveis, sem útero e com genitália pouco virilizada. Os testículos existem e funcionaram, ao menos em parte. Falta descobrir em que ponto a mensagem do androgênio se perdeu.\n\n### Dois hormônios do testículo, dois recados\n\nO testículo fetal envia o hormônio antimülleriano, que faz o útero regredir, e a testosterona, que mantém os ductos internos masculinos. A genitália externa depende de um terceiro personagem, a ==di-hidrotestosterona==, feita a partir da testosterona pela enzima 5α-redutase tipo 2 [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1434]].\n\nA ausência de útero prova que o primeiro recado chegou. O falo pequeno e a hipospádia perineal mostram que o último não chegou.\n\n### O teste do hCG\n\nO hCG imita o LH e pede testosterona ao testículo. Depois do estímulo, medem-se três valores:\n\n| Resultado após hCG | Onde está o defeito |\n|---|---|\n| Testosterona não sobe, androstenediona alta | Síntese: 17β-HSD tipo 3 |\n| Testosterona sobe, di-hidrotestosterona baixa | Conversão: 5α-redutase tipo 2 |\n| As duas sobem, com relação normal | Receptor: insensibilidade ao androgênio |\n\nA lógica das linhas está nos dois livros [[cap. 2, p. 1434]] [[Nelson, 22ª ed., cap. 628, p. 3511, 3512]].\n\nNeste caso vale a linha do meio. O Nelson considera sugestiva uma relação testosterona/di-hidrotestosterona estimulada ==acima de 17== [[cap. 628, p. 3512]]. O enunciado fez bem em lembrar que o corte depende do método e do protocolo.\n\n### O que acontece na puberdade\n\nA testosterona sobe muito, e parte dela é convertida pela enzima tipo 1. O falo cresce, a voz engrossa e ==não há ginecomastia== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1434]]. Muitos dos criados como meninas passam a viver como homens [[Nelson, 22ª ed., cap. 628, p. 3512]].\n\nPor isso o diagnóstico precoce muda a conversa com a família. A definição do sexo de criação cabe a uma equipe multidisciplinar, sem pressa e sem afirmações apressadas na sala de parto.\n\n> **Na prova:** 46,XY sem útero, testosterona boa e di-hidrotestosterona baixa: 5α-redutase tipo 2.",
+  "correta": "**D: Deficiência de 5α-redutase tipo 2.** O testículo respondeu ao hCG, então a síntese está preservada. O que faltou foi a etapa seguinte, a conversão em di-hidrotestosterona [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1434]].\n\nO exame físico combina: falo pequeno, hipospádia perineal, testículos inguinais e nenhuma estrutura mülleriana [[Nelson, 22ª ed., cap. 628, p. 3511]]. O estudo do gene SRD5A2 confirma.",
+  "incorretas": {
+   "A": "**Deficiência de 17β-hidroxiesteroide desidrogenase tipo 3.** Essa enzima faz a última etapa da síntese, de androstenediona para testosterona [[Nelson, 22ª ed., cap. 628, p. 3511]].\n\nSe ela faltasse, a testosterona subiria pouco depois do hCG, e a androstenediona se acumularia. O enunciado descreve uma \"elevação adequada da testosterona\", o que exclui a hipótese. O exame decisivo nesse defeito é a relação entre androstenediona e testosterona.",
+   "B": "**Insensibilidade parcial aos andrógenos.** O fenótipo pode ser idêntico, e o exame físico sozinho não separa as duas. A diferença está no laboratório.\n\nO defeito fica no receptor, e a conversão funciona. A testosterona vem normal ou alta, junto com o LH [[Nelson, 22ª ed., cap. 628, p. 3512]], e a di-hidrotestosterona acompanha. Seria a resposta se a relação entre as duas fosse normal. Na puberdade, outra pista é a ginecomastia [[cap. 628, p. 3513]].",
+   "C": "**Disgenesia gonadal completa 46,XY.** Também chamada de síndrome de SWYER. As gônadas são disgenéticas e não produzem hormônio antimülleriano nem testosterona. O resultado é fenótipo feminino com ductos internos femininos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1436]].\n\nAqui não há útero, as gônadas são palpáveis e a testosterona sobe. São três dados contra. O quadro clássico dessa condição é a adolescente com amenorreia primária."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 2 (Distúrbios da diferenciação sexual)",
+    "pagina": "1434 e 1436 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 628 (Disorders of Sex Development)",
+    "pagina": "3511 a 3513"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "19": {
+  "alerta": "Os livros usados aqui confirmam que a insulina bloqueia a produção de glicose pelo fígado e também que ela aumenta a captação pelos tecidos. Não comparam o peso de cada mecanismo no insulinoma, que é o que a opção do gabarito afirma. O comentário chega à resposta pela exclusão das outras três e pela fisiologia do jejum.",
+  "conceito": "A menina completa a tríade de WHIPPLE: sintomas compatíveis, glicemia de 35 mg/dL e melhora com glicose [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1495]]. Aos 12 anos, saudável e sem remédios, a hipoglicemia que se repete e melhora comendo pede uma pergunta: existe insulina onde não deveria haver?\n\n### O que acontece no jejum normal\n\nEntre as refeições, a insulina cai. O fígado então libera glicose, primeiro do glicogênio e depois da gliconeogênese [[Nelson, 22ª ed., cap. 113, p. 981]]. É essa produção que segura a glicemia durante a noite.\n\nNo insulinoma, ==a insulina não desliga==. O hiperinsulinismo inibe a saída de glicose do fígado, a lipólise e a formação de corpos cetônicos [[cap. 113, p. 981]]. O cérebro perde o combustível principal e o reserva ao mesmo tempo. Daí a convulsão.\n\n### A família conta o resto\n\nCirurgia na hipófise e cálculos renais de repetição na mãe. Cálculo recorrente faz pensar em cálcio alto por hiperparatireoidismo. Junte hipófise, paratireoide e pâncreas: é a ==neoplasia endócrina múltipla tipo 1==, autossômica dominante [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 503]].\n\n| Tumor | NEM1 | NEM2A |\n|---|---|---|\n| Paratireoide | Mais de 90% | 20 a 30% |\n| Hipófise | 30 a 40% | Não |\n| Insulinoma | 10% | Não |\n| Carcinoma medular de tireoide | Não | 100% |\n| Feocromocitoma | Menos de 1% | 50% |\n\nOs números são do Nelson [[Nelson, 22ª ed., cap. 609, p. 3431]]. Toda criança com insulinoma deve fazer teste genético para NEM1 [[cap. 113, p. 987]].\n\n### Como confirmar\n\nA dosagem só vale ==durante a hipoglicemia==. Com glicose abaixo de 50 mg/dL, insulina e peptídeo C detectáveis indicam secreção própria inadequada [[cap. 113, p. 987]]. Insulina presente com peptídeo C ausente indica insulina aplicada de fora. Sulfonilureia imita o tumor, com os dois detectáveis, e só a dosagem da droga separa [[cap. 113, p. 987]].\n\nSe a crise não acontece na consulta, faz-se jejum supervisionado no hospital [[cap. 113, p. 982]]. Depois vem a imagem para localizar o tumor, e a cura é cirúrgica [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 503]].\n\n> **Na prova:** hipófise, paratireoide e pâncreas são NEM1. Insulina só se interpreta com a glicose baixa.",
+  "correta": "**D: A hipoglicemia se deve principalmente à redução da produção hepática de glicose.** O gabarito oficial é esta opção. No jejum, a glicemia depende do que o fígado libera, e o hiperinsulinismo inibe de forma aguda essa liberação [[Nelson, 22ª ed., cap. 113, p. 981]].\n\nO cérebro capta glicose sem precisar de insulina [[cap. 113, p. 980]] e consome a maior parte do que o fígado produz na criança [[cap. 113, p. 981]]. A insulina também aumenta a captação pelos tecidos periféricos [[cap. 113, p. 982]], e por isso a opção diz \"principalmente\".",
+  "incorretas": {
+   "A": "**Insulinoma associado à NEM2.** A pista familiar está certa e o número está errado. A NEM2 reúne carcinoma medular de tireoide e feocromocitoma, sem adenoma de hipófise nem insulinoma [[Nelson, 22ª ed., cap. 609, p. 3431]].\n\nO elo que confunde é o hiperparatireoidismo, presente na NEM1 e na NEM2A. A hipófise desempata a favor da NEM1.",
+   "B": "**Hipoglicemia tipicamente pós-prandial e rara no jejum.** Inverte o padrão. O tumor secreta insulina sem respeitar o jejum, e a crise melhora com carboidrato, como a mãe descreveu [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 503]].\n\nA hipoglicemia depois de comer lembra a síndrome de dumping, em que o alimento passa rápido do estômago ao intestino [[Pronto-Socorro USP, 4ª ed., cap. 51, p. 883]].",
+   "C": "**Dosagem aleatória de insulina e peptídeo C em duas amostras.** Os exames são os certos; o momento é que está errado. Insulina alta após uma refeição é esperada e não prova nada.\n\nA interpretação exige glicose abaixo de 50 mg/dL na mesma coleta [[Nelson, 22ª ed., cap. 113, p. 987]]. Se a frase dissesse \"durante a hipoglicemia\", seria uma ótima resposta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 113 (Hypoglycemia) e cap. 609 (Multiple Endocrine Neoplasia Syndromes)",
+    "pagina": "980 a 982, 987 e 3431"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 49 (Hipoglicemia)",
+    "pagina": "503"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8 (Hipoglicemia)",
+    "pagina": "1495 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 51 (Hipoglicemia)",
+    "pagina": "883"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "20": {
+  "alerta": "A segunda metade da opção B, sobre a reposição fisiológica de estradiol não aumentar o risco cardiovascular na insuficiência ovariana prematura, não foi encontrada nos livros nem nas diretrizes brasileiras consultadas. O gabarito não depende dela: a D é falsa pela Diretriz Brasileira de Dislipidemias de 2025 (p. 93).",
+  "conceito": "Roberta e Isabele têm LDL quase igual, 150 e 155. Quem para nesse número acha que o risco é o mesmo. O restante do exame mostra duas histórias diferentes.\n\n### Lado a lado\n\n| Dado | Roberta, 13 anos | Isabele, 15 anos | Aceitável |\n|---|---|---|---|\n| LDL | 150 | 155 | Abaixo de 110 |\n| HDL | 32 | 56 | Acima de 45 |\n| Triglicérides | 220 | 123 | Abaixo de 90 em jejum |\n| Contexto | Obesidade, sedentarismo, pílula | Falta de estrogênio | |\n\nOs valores de referência são da SBP para 10 a 19 anos [[Dislipidemia na criança e no adolescente, p. 3]].\n\n### Roberta: o padrão da obesidade\n\nTriglicéride alto, HDL baixo e ==LDL pequena e densa== formam o perfil típico do paciente obeso [[Diretriz Brasileira de Dislipidemias, p. 82]]. O triglicéride toma parte do lugar do colesterol dentro da partícula, que fica menor.\n\nCada partícula carrega uma única ==apolipoproteína B==. Com partículas pequenas, a mesma quantidade de LDL-colesterol esconde mais partículas. O LDL subestima o risco, e a ApoB o revela [[p. 34]].\n\n### Isabele: o ovário parou\n\nEla é ativa e magra, e mesmo assim tem LDL alto. A queda do estrogênio aumenta o ==LDL== e os triglicérides [[p. 92]]. A falência precoce do ovário é, por si, um ==fator agravante== de risco e entra na decisão de tratar [[p. 45]].\n\n### O que o estrogênio oral faz com os lipídios\n\n- reduz o LDL;\n- aumenta o HDL;\n- pode ==elevar os triglicérides==.\n\nIsso ocorre porque o hormônio engolido passa primeiro pelo fígado. Pela pele, o efeito nos triglicérides é neutro [[p. 93]]. O dado vem da terapia oral na menopausa, mas o mecanismo é o mesmo.\n\n### O que fazer com cada uma\n\nRoberta precisa de alimentação adequada, exercício e perda de peso. Reduções de 5 a 10% do peso já melhoram os lipídios [[p. 82]]. Vale rever a pílula: se a indicação for contracepção, há opções sem estrogênio.\n\nIsabele precisa da investigação da falência ovariana e da reposição hormonal discutida com o especialista. Nas duas, convém afastar hipotireoidismo e perguntar por infarto precoce na família, pista de hipercolesterolemia familiar.\n\n> **Na prova:** estrogênio oral baixa LDL e sobe triglicéride. Quem é neutro em triglicéride é o transdérmico.",
+  "correta": "**D: O estradiol oral, utilizado por Roberta, aumenta o LDL e é neutro em relação aos triglicerídeos.** O comando pede a exceção, e esta é a ==frase falsa==. Os dois efeitos estão trocados: por via oral, o estrogênio tende a reduzir o LDL e pode elevar os triglicérides [[Diretriz Brasileira de Dislipidemias, p. 93]].\n\nEm Roberta, a pílula pode contribuir para os 220 mg/dL. Contraceptivo oral está na lista da SBP de causas de dislipidemia secundária [[Dislipidemia na criança e no adolescente, p. 5]].",
+  "incorretas": {
+   "A": "**Menarca de Roberta e risco cardiovascular.** Afirmação ==verdadeira==, por isso não é a exceção. A menarca com 12 anos ou menos se associa a mais eventos cardiovasculares e maior mortalidade [[Diretriz Brasileira de Dislipidemias, p. 44]].\n\nRoberta menstruou aos 10. A menarca tardia, aos 17 anos ou mais, também aumenta o risco, com evidência menos robusta. A idade da menarca deve constar da história.",
+   "B": "**Insuficiência ovariana prematura e reposição de estradiol.** Tratada como verdadeira na questão. A primeira parte tem apoio claro: a menopausa precoce, sobretudo antes dos 40 anos, está associada a mais doença arterial coronariana, AVC e insuficiência cardíaca [[Diretriz Brasileira de Dislipidemias, p. 45]].\n\nQuanto à reposição, a ideia é devolver o que falta à idade dela. Isso é diferente de dar hormônio a uma mulher que já passou da menopausa habitual.",
+   "C": "**Roberta com mais LDL pequena e densa e mais ApoB.** Verdadeira. Obesidade com triglicéride alto é a situação em que o LDL medido engana e a ==contagem de partículas== é maior do que ele sugere [[Diretriz Brasileira de Dislipidemias, p. 34]].\n\nUm cálculo simples ajuda no consultório: colesterol total menos HDL. O resultado, o não HDL, reúne todo o colesterol das partículas que carregam ApoB."
+  },
+  "referencias": [
+   {
+    "livro": "Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose, Sociedade Brasileira de Cardiologia",
+    "edicao": "2025",
+    "capitulo": "Itens 3.1 (Apolipoproteína B), 4.3.5 (Fatores agravantes nas mulheres), 9.6 (Obesidade) e 9.16 (Mulher)",
+    "pagina": "34, 44, 45, 82, 92 e 93"
+   },
+   {
+    "livro": "Dislipidemia na criança e no adolescente, Sociedade Brasileira de Pediatria",
+    "edicao": "Guia Prático de Atualização nº 8, maio de 2020",
+    "capitulo": "Valores de referência e dislipidemias secundárias",
+    "pagina": "3 e 5"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "21": {
+  "alerta": "A alternativa certa traz dois assuntos. O tumor que cresce para cima e prejudica a visão está bem apoiado no Nelson (cap. 598, p. 3379). Já a comparação entre tumores esparsa e densamente granulados não aparece nos livros usados aqui. Aceite esse trecho como informação da prova. Chega-se à resposta também pelo erro das outras três.",
+  "conceito": "O gráfico resolve metade da questão. O menino saiu de perto da média aos 5 anos, atravessou os canais e chegou aos 12 bem acima da última curva. Quem tem família alta corre num canal alto. Quem ==cruza canais para cima== tem um motor ligado.\n\n### O que o motor pode ser\n\n| Pista do caso | O que sugere |\n|---|---|\n| Crescimento que acelera ano a ano | Excesso de GH ou de esteroide sexual |\n| Testosterona, LH e FSH baixos | Puberdade não explica |\n| Prolactina de 62 | Cossecreção ou haste comprimida |\n| Massa de 2,5 cm até o quiasma | ==Macroadenoma== |\n\nSem puberdade, sobra o GH. Metade dos adenomas produtores de GH também eleva a ==prolactina== [[Nelson, 22ª ed., cap. 598, p. 3379]]. O tumor ainda pode comprimir a hipófise sadia e baixar as gonadotrofinas. Sem esteroide sexual as epífises demoram a fechar, e o crescimento acelerado pode durar muito tempo.\n\n### Como confirmar\n\n1. ==IGF-1 e IGFBP-3==, comparados com a idade e o sexo.\n2. Se altos, teste de ==supressão com glicose oral==. No normal o GH cai, e no tumor não cai. Em adolescentes, o corte de 5 ng/mL pode ser mais adequado que o do adulto.\n3. Ressonância da hipófise, já feita aqui.\n4. Avaliação dos outros eixos e do campo visual.\n5. Genética em todos os casos de gigantismo, porque há variante identificada em cerca de metade.\n\n### Prolactina: o tamanho precisa combinar\n\nNo prolactinoma, o nível acompanha o tamanho do tumor e vai de 40 ng/mL a mais de dez mil. Valores ==abaixo de 200== aparecem com remédios e com compressão da haste da hipófise [[p. 3380]]. Um tumor de 2,5 cm com prolactina de 62 faz pensar em outra célula. Antes de fechar, dilui-se a amostra, porque prolactina altíssima pode dar resultado falsamente baixo.\n\n### Tratamento\n\nCirurgia pelo seio esfenoidal é a primeira escolha no tumor bem delimitado. As metas são tirar a massa, normalizar o hormônio e poupar o resto da hipófise. Se o GH e o IGF-1 não normalizam, entram remédio e radioterapia [[p. 3379]].\n\n> **Na prova:** GH em excesso se testa tentando suprimir com glicose. GH em falta se testa tentando estimular.",
+  "correta": "**B: No caso de tumores produtores de GH com crescimento selar superior, a alteração visual mais comum é a hemianopsia bitemporal. Em termos anatomopatológicos, tumores esparsamente granulados costumam apresentar maior frequência de invasividade e menores taxas de remissão bioquímica e resposta aos análogos de somatostatina, quando comparados aos tumores densamente granulados.** Acima da sela está o quiasma, onde cruzam as fibras do lado de fora da visão.\n\nO livro cita a hemianopsia bitemporal como o achado típico da lesão do quiasma [[Nelson, 22ª ed., cap. 659, p. 3910]]. Defeitos de campo são comuns nos tumores de GH [[cap. 598, p. 3379]].",
+  "incorretas": {
+   "A": "**Na hipótese de gigantismo por tumor secretor de GH, os testes iniciais deverão ser IGF-1 e estímulo insulínico.** A primeira parte está certa. O estímulo com insulina serve para procurar ==falta== de GH.\n\nNo excesso, faz-se o oposto: oferece-se glicose e observa-se se o hormônio cai [[Nelson, 22ª ed., cap. 598, p. 3379]]. Provocar hipoglicemia neste menino traria risco sem responder à pergunta.",
+   "C": "**O diagnóstico mais provável é de macroprolactinoma.** O prolactinoma é mesmo o tumor de hipófise mais comum no adolescente [[Nelson, 22ª ed., cap. 598, p. 3380]]. Mas 62 é pouco para 2,5 cm, e hipogonadismo com obesidade não faz atravessar tantos canais.\n\nO tratamento também está invertido. Agonista dopaminérgico é a primeira opção até em prolactinoma grande, e a cirurgia fica para a falha [[p. 3381]].",
+   "D": "**Repetir a prolactina com polietilenoglicol e, na ausência de macroprolactinemia, considerar confirmado o prolactinoma.** O teste identifica prolactina sem atividade e é útil na pessoa ==assintomática== [[Nelson, 22ª ed., cap. 598, p. 3380]].\n\nSe vier negativo, prova que a prolactina é verdadeira, mas não de onde ela vem. Faltaria pedir IGF-1 num menino que cresce demais. Avaliar os outros eixos, por outro lado, está correto."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 598 (Hyperpituitarism, Tall Stature, and Overgrowth Syndromes) e cap. 659 (Examination of the Eye)",
+    "pagina": "3379 a 3381 e 3910"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "22": {
+  "conceito": "Ela tem 14 anos, já tentou o básico e continua ganhando peso. A pergunta é se chegou a hora de somar um remédio, e a resposta depende de gravidade, idade e do que já foi feito.\n\n### Quão grave é\n\nO percentil 95 do IMC serve de régua para medir a gravidade:\n\n| Grau | IMC em relação ao percentil 95 |\n|---|---|\n| 1 | 100 a 120% |\n| 2 | 120 a 140% |\n| 3 | mais de 140% |\n\nA classificação está no Tratado da SBP [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1477]]. ==Acima de 120%, a obesidade já é pelo menos grau 2.== Some dislipidemia e pré-diabetes, e o risco deixa de ser futuro.\n\n### O que nunca sai do plano\n\nAlimentação, movimento, sono e apoio psicológico, com a família junto. Esse conjunto é a base em qualquer idade. O remédio entra ==como ajuda, nunca no lugar==, e a própria indicação aprovada fala em uso junto com dieta e atividade física.\n\n### O que pode ser usado no Brasil\n\n- **Semaglutida 2,4 mg por semana:** a partir de 12 anos, com obesidade e mais de 60 kg [[Anvisa, Wegovy, p. 1]].\n- **Liraglutida (Saxenda):** mesma idade e mesmo peso mínimo [[Anvisa, Saxenda, p. 1]].\n\nNo estudo que liberou a semaglutida para adolescentes, ==73% perderam pelo menos 5% do peso==, contra 18% com placebo, em 68 semanas. As queixas mais comuns foram digestivas, e não se viu efeito sobre crescimento ou puberdade.\n\n### Por que os livros parecem discordar\n\nO manual da SBP de 2019 dizia que não havia remédio para obesidade aprovado em pediatria no Brasil. Era verdade na época. ==As liberações vieram em 2020 e 2023.== O Tratado mais novo já registra que a semaglutida pode ser considerada a partir dos 12 anos [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 466]]. Leia sempre a data da fonte.\n\nEm prova, um texto antigo pode aparecer como pegadinha. Se a alternativa disser que nada é permitido antes dos 18 anos, desconfie.\n\n### E a cirurgia?\n\nÉ opção para poucos: obesidade grave, falha do tratamento e ==puberdade avançada, estágios IV ou V de Tanner==. Não é proibida.\n\n> **Na prova:** 12 anos ou mais, obesidade e comorbidade sem resposta: remédio pode somar às mudanças de hábito.",
+  "correta": "**C: Remédio como adjuvante, com agonistas de GLP-1 aprovados pela Anvisa a partir dos 12 anos.** Ela cumpre idade, tem obesidade grave com comorbidades e não respondeu às primeiras medidas. Falta conferir se pesa mais de 60 kg, exigência da indicação [[Anvisa, Wegovy, p. 1]].\n\nA palavra \"adjuvante\" é a chave. O acompanhamento segue igual, agora com uma ferramenta a mais.",
+  "incorretas": {
+   "A": "**Evitar remédio até os 18 anos.** Já foi assim, e por isso a frase soa familiar. Hoje existem duas opções aprovadas a partir dos 12.\n\nEsperar quatro anos, com pré-diabetes e IMC subindo, tem custo. O remédio não é para todos, mas gravidade e comorbidade pesam na decisão, ao contrário do que diz a alternativa [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 466]].",
+   "B": "**Trocar as intervenções de hábito pelo remédio.** O verbo \"substituir\" derruba a frase. A aprovação foi dada para uso junto com dieta de menos calorias e mais atividade física [[Anvisa, Wegovy, p. 1]].\n\nHá também uma razão simples: hábito trata sono, humor, condicionamento e a família inteira. Remédio nenhum faz isso, e o peso costuma voltar quando ele é retirado sem essa base.",
+   "D": "**Cirurgia contraindicada em adolescentes.** Ela é excepcional, não proibida. O Tratado da SBP a indica quando hábitos e remédio falham em controlar peso e comorbidades, em adolescentes nos estágios IV ou V de Tanner [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 7, p. 466]].\n\nO Nelson acrescenta maturidade óssea completa ou quase completa e 6 meses de programa multidisciplinar sem sucesso [[Nelson, 22ª ed., cap. 65, p. 448]]."
+  },
+  "referencias": [
+   {
+    "livro": "Anvisa, Wegovy (semaglutida): ampliação de uso",
+    "edicao": "25/09/2023",
+    "capitulo": "Indicação para adolescentes e estudo STEP Teens",
+    "pagina": "texto on-line, sem numeração de páginas"
+   },
+   {
+    "livro": "Anvisa, Saxenda (liraglutida): nova indicação",
+    "edicao": "03/08/2020",
+    "capitulo": "Indicação para adolescentes",
+    "pagina": "texto on-line, sem numeração de páginas"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 6 (Obesidade endógena)",
+    "pagina": "1477 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 24 (Nutrologia), cap. 7 (Obesidade exógena)",
+    "pagina": "465 e 466 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 65 (Overweight and Obesity)",
+    "pagina": "448"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "23": {
+  "conceito": "Glicemia de 38 mg/dL e nenhum combustível de reserva no sangue. Num lactente em jejum, essa combinação é estranha: com pouca glicose, o corpo deveria estar queimando gordura. Se não está, alguma coisa o impede.\n\n### Leia a amostra crítica em ordem\n\nA pergunta é sempre a mesma: que combustível apareceu quando a glicose faltou?\n\n| Cetonas | Ácidos graxos livres | Pense em |\n|---|---|---|\n| Baixas | Baixos | Excesso de insulina |\n| Baixas | Altos | Defeito de oxidação de ácidos graxos |\n| Altas | Altos | Hipoglicemia cetótica, falta de cortisol ou de hormônio do crescimento |\n\nO raciocínio segue o algoritmo do Nelson [[Nelson, 22ª ed., cap. 113, p. 986]]. A insulina trava a quebra da gordura; sem ácido graxo livre, o fígado não fabrica cetona. ==Os dois baixos ao mesmo tempo são a assinatura da insulina.==\n\n### Conferindo com os critérios\n\nCom glicose abaixo de 50 mg/dL, sustentam excesso de insulina:\n\n- insulina de 2 μU/mL ou mais, ou peptídeo C de 0,5 ng/mL ou mais;\n- ácidos graxos livres abaixo de 1,7 mmol/L;\n- beta-hidroxibutirato abaixo de 1,8 mmol/L;\n- alta da glicose acima de 30 mg/dL após glucagon.\n\nSão os critérios do Nelson [[cap. 113, p. 987]]. O bebê tem insulina de 2,8, beta-hidroxibutirato de 0,3, ácidos graxos reduzidos e alta de 42 mg/dL. ==O conjunto fecha.==\n\nNão se assuste com o número baixo da insulina. ==Qualquer valor detectável durante a hipoglicemia já é anormal==, e a relação entre insulina e glicose não precisa ser calculada [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1497]].\n\n### Por que o glucagon funciona\n\nO glucagon libera a glicose do glicogênio. No jejum prolongado comum, essa reserva já foi gasta. No hiperinsulinismo, ela continua guardada, porque a insulina manda estocar. A subida mostra que havia glicose presa no fígado.\n\n### O que vem depois\n\nA necessidade de infusão alta de glicose reforça o diagnóstico. A Soperj usa como marco mais de 8 mg/kg/min [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 502]]. O primeiro remédio é o diazóxido; quem não responde precisa de genética rápida para ABCC8 e KCNJ11 [[Nelson, 22ª ed., cap. 113, p. 986]].\n\n> **Na prova:** sem cetona, sem ácido graxo e com resposta ao glucagon, a causa é insulina.",
+  "correta": "**A: Perfil compatível com hiperinsulinismo, com supressão inadequada da cetogênese e da lipólise.** Descreve com exatidão os dois combustíveis ausentes. A insulina presente em plena hipoglicemia bloqueia a lipólise e a produção de cetonas [[Nelson, 22ª ed., cap. 113, p. 981]].\n\nO início neonatal e a dependência de glicose na veia combinam com a forma congênita, causa mais comum de hipoglicemia persistente nessa fase [[Urgências e emergências pediátricas 2023 Soperj, cap. 49, p. 502]].",
+  "incorretas": {
+   "B": "**Deficiência de cortisol.** Começar no período neonatal não aponta uma causa específica. Na falta de cortisol, a insulina se cala e as cetonas sobem, com o padrão de cetose no algoritmo [[Nelson, 22ª ed., cap. 113, p. 986]].\n\nO cortisol deve ser dosado na mesma amostra. Micropênis, icterícia prolongada ou defeito de linha média fariam pensar em hipopituitarismo [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1499]].",
+   "C": "**Peptídeo C detectável indica defeito na oxidação de ácidos graxos.** O peptídeo C sai do pâncreas junto com a insulina. Ele aponta secreção própria e não fala nada sobre a queima de gordura.\n\nNo defeito de oxidação, as cetonas também ficam baixas, daí a dúvida. A diferença está nos ==ácidos graxos livres, que ficam altos== porque são liberados e não usados [[Nelson, 22ª ed., cap. 113, p. 987]]. Aqui estão reduzidos.",
+   "D": "**A resposta ao glucagon afasta hiperinsulinismo.** Faz o contrário. Uma alta acima de 30 mg/dL é critério a favor [[Nelson, 22ª ed., cap. 113, p. 987]].\n\nA segunda parte da frase é verdadeira, pois a glicogenólise está mesmo preservada. A falta de resposta é que sugere outra coisa, como a glicogenose tipo I, em que a hipoglicemia não responde ao glucagon [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1498]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 113 (Hypoglycemia)",
+    "pagina": "981, 986 e 987"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8 (Hipoglicemia)",
+    "pagina": "1497 a 1499 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 49 (Hipoglicemia)",
+    "pagina": "502"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "24": {
+  "conceito": "Recém-nascido molinho que mal suga, criança que nunca se sente satisfeita. Poucas doenças mudam tanto de rosto com a idade quanto a síndrome de PRADER-WILLI, a principal causa de obesidade sindrômica.\n\n### O que falta é a cópia do pai\n\nEm alguns genes, só funciona a cópia herdada de um dos pais. É a ==impressão genômica==, ou imprinting. Na região 15q11-q13, vários genes são lidos apenas no cromossomo paterno. Se essa cópia não se expressa, surge a síndrome.\n\n| Mecanismo | Frequência |\n|---|---|\n| Deleção no cromossomo 15 paterno | 65 a 75% |\n| Dois cromossomos 15 da mãe (dissomia) | 20 a 30% |\n| Defeito no centro de imprinting | 1 a 3% |\n\nOs números são do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1481]]. A falta da cópia materna na mesma região causa outra doença, a síndrome de ANGELMAN.\n\n### O exame que confirma\n\nA ==análise de metilação do DNA== é o primeiro teste, porque detecta os três mecanismos de uma vez. Se vier positiva, outros exames mostram qual deles ocorreu, o que muda o ==risco de repetição na família== [[Rare Diseases, cap. 4, p. 82, 83]].\n\n### Como o quadro evolui\n\n1. **Gestação e nascimento:** poucos movimentos, hipotonia, sucção fraca e genitais pequenos.\n2. **Lactente:** ganho de peso difícil, às vezes com sonda.\n3. **Infância:** fome sem saciedade, obesidade, mãos e pés pequenos, atraso do desenvolvimento.\n4. **Adolescência:** puberdade incompleta e risco de diabetes tipo 2.\n\n### Hormônio de crescimento\n\nEntre 40 e 100% têm ==deficiência de GH== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1481]]. O IGF-1 baixo deste menino combina com isso. Na obesidade comum, a criança costuma ser alta. Obesidade com ==baixa estatura== acende o alerta para causa genética ou hormonal.\n\n### O cuidado é de equipe\n\nDieta com controle rigoroso, atividade física diária, apoio ao comportamento e à escola, e GH iniciado cedo [[cap. 6, p. 1481]]. A família precisa controlar o acesso à comida, porque a fome não cede com conversa.\n\n> **Na prova:** hipotonia ao nascer, fome intensa depois, baixa estatura e mãos pequenas. Falta a expressão paterna de 15q11-q13, e o teste é a metilação.",
+  "correta": "**A: A alteração genética característica envolve a ausência de expressão de genes de origem paterna na região cromossômica 15q11-q13. A análise do padrão de metilação do DNA constitui um exame fundamental para confirmação diagnóstica.** As duas frases estão certas. A primeira vale para qualquer dos três mecanismos, e por isso fala em falta de expressão, e não só em deleção.\n\nO Tratado orienta que o teste genético seja sempre realizado, mesmo com critérios clínicos claros [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1481]].",
+  "incorretas": {
+   "B": "**Dosagem de grelina para diagnosticar e medir a gravidade.** O começo é aceitável: a grelina, hormônio que estimula o apetite, está elevada de forma paradoxal na síndrome [[Nelson, 22ª ed., cap. 65, p. 441]]. A idade de início da fome excessiva varia conforme o livro.\n\nO erro está no uso. O diagnóstico é ==genético==. Grelina não confirma, não exclui e não define gravidade na prática.",
+   "C": "**GH sem impacto sobre massa magra ou tecido adiposo.** A primeira metade procede, e a segunda contraria os livros. O tratamento é indicado também para melhorar o crescimento e a ==massa muscular== [[Rare Diseases, cap. 4, p. 84]].\n\nO Tratado descreve melhora física, metabólica, social e cognitiva [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1481]]. Nesta doença, o GH vale por mais do que os centímetros.",
+   "D": "**Hipogonadismo ausente no período neonatal, com minipuberdade normal.** O hipogonadismo já aparece cedo: a ==hipoplasia genital== está entre os sinais que chamam atenção no lactente [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1481]].\n\nNo menino, vale procurar pênis pequeno e testículos fora da bolsa. A minipuberdade é a alta de hormônios dos primeiros meses, e nos quadros de falta de gonadotrofina ela vem baixa [[Nelson, 22ª ed., cap. 623, p. 3493]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 6 (Obesidade endógena)",
+    "pagina": "1481 da edição digital"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed.",
+    "capitulo": "Cap. 4 (Epigenetics, Genomic Imprinting, and Imprinting Disorders)",
+    "pagina": "82 a 84 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 65 (Overweight and Obesity) e cap. 623 (Hypofunction of the Testes)",
+    "pagina": "441 e 3493"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "25": {
+  "conceito": "Menstruou uma única vez, aos 13 anos. Dois anos depois, tem 145 cm, pescoço alado e FSH de 60. A menarca parece desmentir o diagnóstico, e foi colocada no enunciado para isso.\n\n### Reconhecer o quadro\n\nBaixa estatura, pescoço alado, mamilos afastados e cúbito valgo desenham a síndrome de TURNER. Ovário em fita com LH e FSH altos mostra que ==o ovário falhou==. É hipogonadismo hipergonadotrófico.\n\nA causa é a perda total ou parcial do segundo cromossomo X. O cariótipo 45,X responde por cerca de metade dos casos. Os demais são mosaicos ou alterações na estrutura do X [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1435]].\n\n### Por que a estatura é baixa\n\nO gene ==SHOX== fica na ponta dos cromossomos X e Y, na região pseudoautossômica. São necessárias duas cópias ativas para o osso crescer bem. Com uma só, há ==haploinsuficiência== [[Nelson, 22ª ed., cap. 626, p. 3496]].\n\nA baixa estatura aparece em praticamente todas as pacientes e pode ser o único sinal nos mosaicos.\n\n### Por que algumas menstruam\n\n| Etapa | O que ocorre |\n|---|---|\n| Vida fetal | O ovário se forma com folículos |\n| Depois | A perda de folículos é muito acelerada |\n| Puberdade | 10 a 20% ainda desenvolvem mamas sozinhas |\n| Menarca | Pequena parcela, em geral com ==falência depois== |\n\nOs dados são do Nelson [[cap. 626, p. 3496, 3498]].\n\n### Confirmado o cariótipo, procurar\n\n- **Coração:** valva aórtica bicúspide e coarctação, com ecocardiograma já ao diagnóstico [[cap. 626, p. 3497]].\n- **Rim:** ultrassom, pela chance de rim em ferradura.\n- **Autoimunidade:** tireoide e doença celíaca.\n- **Cromossomo Y:** se presente, há risco de ==gonadoblastoma== [[cap. 626, p. 3498]].\n\n### O tratamento\n\nO GH na infância melhora a estatura. O estrogênio em dose baixa, por volta dos 12 anos, permite puberdade no ritmo normal ==sem prejudicar o efeito do GH==. Atrasá-lo até os 15 anos, como já se fez, prejudica o osso e a vida social [[cap. 626, p. 3499]]. Esta paciente precisa de reposição agora.\n\n> **Na prova:** menina baixa com FSH alto precisa de cariótipo, mesmo que já tenha menstruado.",
+  "correta": "**B: A baixa estatura é uma das manifestações clínicas mais frequentes, relacionada, entre outros mecanismos, à haploinsuficiência do gene SHOX, localizado na região pseudoautossômica do cromossomo X.** O Nelson chama a baixa estatura de achado cardinal e confirma a localização do gene [[Nelson, 22ª ed., cap. 626, p. 3496]].\n\nA expressão \"entre outros mecanismos\" deixa a frase correta, porque o SHOX não explica tudo. Sua perda também aparece em deformidade do punho, a de MADELUNG.",
+  "incorretas": {
+   "A": "**Menarca espontânea torna o diagnóstico pouco provável.** A disgenesia impede a puberdade na maioria, mas não em todas. De 10 a 20% têm desenvolvimento espontâneo das mamas, e algumas chegam a menstruar [[Nelson, 22ª ed., cap. 626, p. 3498]].\n\nCom estes sinais físicos e FSH de 60, uma única menstruação não afasta nada. Pensar assim atrasaria o cariótipo, o ecocardiograma e a reposição de estrogênio.",
+   "C": "**Insuficiência ovariana exclusiva da ausência completa de um X, incomum no mosaicismo.** Quase metade das pacientes não tem o cariótipo 45,X puro [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 2, p. 1435]], e elas também podem perder a função ovariana.\n\nNo mosaico, os sinais tendem a ser mais leves. Ovário detectável ao ultrassom é mais frequente, em 76% contra 26% [[Nelson, 22ª ed., cap. 626, p. 3498]]. Mais leve não é incomum.",
+   "D": "**Menarca indica reserva preservada e alta probabilidade de fertilidade.** O próprio caso responde: depois de um episódio vieram dois anos sem menstruar, com FSH de 60 e ovário em fita. A reserva acabou.\n\nGestação espontânea existe, mas é ==rara==, com mais aborto e menopausa precoce [[Nelson, 22ª ed., cap. 626, p. 3498]]. Quem menstrua deve ser orientada cedo sobre fertilidade, porque a janela é curta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 2 (Distúrbios da diferenciação sexual)",
+    "pagina": "1435 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 626 (Hypofunction of the Ovaries)",
+    "pagina": "3496 a 3499"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "27": {
+  "conceito": "O sensor de glicose mede o dia inteiro, e não só quatro ou cinco pontas de dedo. Com tantos dados, a pergunta muda: em vez de \"quanto deu?\", passa a ser \"quanto tempo ficou bom?\". Daí nasce o tempo no alvo.\n\n### Os números que você precisa saber\n\n| Faixa de glicose | Tempo recomendado |\n|---|---|\n| 70 a 180 mg/dL (no alvo) | mais de 70% |\n| Abaixo de 70 mg/dL | menos de 4% |\n| Abaixo de 54 mg/dL | menos de 1% |\n| Acima de 180 mg/dL | menos de 25% |\n| Acima de 250 mg/dL | menos de 5% |\n\nSão as metas do consenso para quem tem diabetes tipo 1 ou tipo 2, fora da gestação [[Consenso Internacional de Tempo no Alvo, p. 1]]. Os limites de hipoglicemia são os mesmos na tabela brasileira para criança e adolescente [[SBD, Metas de controle glicêmico, p. 1]].\n\n==O alvo vai de 70 a 180 mg/dL, e a meta é passar mais de 70% do tempo ali dentro.== Um jeito de guardar: o \"70\" aparece duas vezes, no começo da faixa e na porcentagem.\n\n### Por que a hipoglicemia tem o limite mais apertado\n\nRepare na diferença de tolerância. Aceita-se até um quarto do dia acima de 180, mas só 4% abaixo de 70. Isso dá menos de uma hora por dia. ==Glicose baixa machuca em minutos; glicose alta machuca em anos.==\n\n### Existe um segundo grupo de metas\n\nPara idosos e pessoas de alto risco, o consenso afrouxa o alvo e aperta a hipoglicemia:\n\n- tempo no alvo acima de 50%;\n- abaixo de 70 mg/dL, menos de 1%;\n- acima de 250 mg/dL, menos de 10%.\n\nA lógica é clara: ==quem corre mais risco com a queda pode ficar um pouco mais alto==. As provas gostam de trocar os números de um grupo pelos do outro [[Consenso Internacional de Tempo no Alvo, p. 1]].\n\n### E a criança pequena?\n\nEla não sabe avisar que está com hipoglicemia, come de forma imprevisível e brinca sem hora marcada. O consenso diz que as metas individualizadas são ainda mais importantes na população pediátrica. Com menos de 25 anos, se a meta de hemoglobina glicada for 7,5%, o tempo no alvo pode ser em torno de 60%.\n\nA Sociedade Brasileira de Diabetes segue a mesma linha. Ela aceita glicada menos rígida quando há hipoglicemia grave no passado ou incapacidade de relatar sintomas [[SBD, Metas de controle glicêmico, p. 1]].\n\n> **Na prova:** 70 a 180 em mais de 70% do tempo; abaixo de 70, menos de 4%; acima de 250, menos de 5%.",
+  "correta": "**D: Em crianças pequenas, as metas podem ser individualizadas e menos rigorosas, para dar segurança e evitar hipoglicemia.** O próprio consenso manda personalizar os alvos e destaca crianças, adolescentes e adultos jovens [[Consenso Internacional de Tempo no Alvo, p. 1]].\n\nO motivo é prático. Quem não reconhece nem conta os sintomas depende do adulto para ser socorrido. Afrouxar um pouco a meta é uma forma de proteger, desde que o objetivo continue sendo o melhor controle possível sem quedas graves.",
+  "incorretas": {
+   "A": "**Hipoglicemia abaixo de 70 mg/dL por menos de 6% do tempo.** O limite é 4%, valor que aparece também no Tratado da SBP [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]].\n\nA diferença parece pequena, mas não é. Seis por cento de um dia são quase uma hora e meia em hipoglicemia, todos os dias. Com 4%, fica abaixo de uma hora.",
+   "B": "**Glicose acima de 250 mg/dL por menos de 10% do tempo.** Esse número existe, só que pertence a outro grupo: idosos e pacientes de alto risco.\n\nPara a maioria das pessoas com diabetes tipo 1 ou tipo 2, o limite acima de 250 é de 5%, pouco mais de uma hora por dia [[Consenso Internacional de Tempo no Alvo, p. 1]]. Como a frase não fala em alto risco, vale a regra geral.",
+   "C": "**Alvo de 70 a 140 mg/dL.** A porcentagem está certa, a faixa está errada. O alvo do consenso termina em 180 mg/dL [[Consenso Internacional de Tempo no Alvo, p. 1]].\n\nExigir teto de 140 em quem usa insulina seria perigoso: depois de comer é comum passar desse valor, e corrigir demais leva à hipoglicemia. O teto de 180 dá espaço para a subida das refeições."
+  },
+  "referencias": [
+   {
+    "livro": "Consenso Internacional de Tempo no Alvo (Clinical Targets for Continuous Glucose Monitoring Data Interpretation), Diabetes Care",
+    "edicao": "2019",
+    "capitulo": "Metas por grupo e manejo pediátrico",
+    "pagina": "texto on-line, sem numeração de páginas"
+   },
+   {
+    "livro": "Sociedade Brasileira de Diabetes, Metas de controle glicêmico",
+    "edicao": "edição on-line",
+    "capitulo": "Tabela 1 e recomendações 5, 7 e 8",
+    "pagina": "texto on-line, sem numeração de páginas"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1461 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "28": {
+  "conceito": "Dez meses, pênis de 6,5 cm, acne e testículos de 1 mL. O contraste entre pênis e testículo resolve metade do caso antes de qualquer exame.\n\n### O testículo conta de onde vem o androgênio\n\nQuando o eixo hipotálamo-hipófise desperta, o LH e o FSH fazem o testículo crescer. Se o pênis e os pelos avançam com ==testículo pequeno==, o hormônio vem de fora do eixo, geralmente da adrenal [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1448]].\n\nO laboratório concorda: LH e FSH indetectáveis, com testosterona de 285 ng/dL. Isso é ==puberdade precoce periférica==.\n\n### Adrenal: hiperplasia ou tumor?\n\n| Dado | Hiperplasia por 21-hidroxilase | Este lactente |\n|---|---|---|\n| 17-OH-progesterona | Muito elevada | 95 ng/dL, normal |\n| DHEA-S | Não é o marcador | 680 µg/dL, muito alta |\n| Imagem | Não se espera massa única | Massa de 5,2 cm à esquerda |\n| Evolução | Excesso de androgênio desde a gestação | 2 meses |\n\nA 17-OH-progesterona é o marcador da hiperplasia [[cap. 9, p. 1502]]. Já a DHEA-S muito alta, com testosterona e androstenediona também elevadas, acompanha a maioria dos ==tumores adrenocorticais== [[cap. 9, p. 1516]].\n\n### Uma doença que o Brasil vê mais\n\nO tumor é raro no mundo, mas 10 a 15 vezes mais frequente aqui, sobretudo no Sul e no Sudeste. A variante R337H do gene TP53 aparece em ==75 a 94%== das crianças acometidas [[cap. 9, p. 1515]]. O mesmo gene se liga à síndrome de LI-FRAUMENI. Por isso o resultado interessa a toda a família.\n\n### O caminho até a cirurgia\n\n1. Dosar androgênios e investigar cortisol em excesso.\n2. Tomografia ou ressonância do abdome, com atenção a trombo venoso.\n3. Estadiar com tomografia de tórax e cintilografia óssea.\n4. Retirar o tumor inteiro por via aberta, ==sem romper a cápsula==.\n\nSe o tumor também produz cortisol, a outra adrenal fica pouco estimulada. O corticoide no intra e no pós-operatório evita crise adrenal [[cap. 9, p. 1516]].\n\n> **Na prova:** virilização rápida, testículo pequeno, DHEA-S alta e massa adrenal: tumor adrenocortical, com estudo de TP53.",
+  "correta": "**B: A presença de virilização associada ao volume testicular pré-puberal, gonadotrofinas suprimidas e elevação de andrógenos adrenais sugere puberdade precoce periférica por tumor adrenocortical, sendo necessária investigação oncológica e avaliação de ressecabilidade cirúrgica.** A frase percorre clínica, laboratório e conduta sem exagero. Usa \"sugere\", porque falta estadiar e examinar a peça.\n\nA virilização é a apresentação mais comum desses tumores na infância [[Nelson, 22ª ed., cap. 618, p. 3475]], e a retirada completa é o tratamento de escolha [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1516]].",
+  "incorretas": {
+   "A": "**Puberdade precoce central, com análogo de GnRH imediato.** Na forma central, o testículo cresce e o LH sobe. Aqui os dois estão pré-puberais.\n\nO análogo age na hipófise, que já está suprimida, e não tem indicação na forma periférica [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1449]]. Usá-lo atrasaria a retirada de um tumor.",
+   "C": "**Hiperplasia adrenal congênita por deficiência de 21-hidroxilase.** DHEA-S e testosterona altas não confirmam essa doença. O exame que a sustenta é a 17-OH-progesterona, geralmente acima de 5.000 ng/dL na forma clássica [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1504]].\n\nCom 95 ng/dL e massa unilateral, a hipótese perde força. Seria a resposta se a 17-OH-progesterona viesse muito alta, sem massa.",
+   "D": "**Massa e virilização confirmam carcinoma e dispensam investigação.** A opção acerta a suspeita e erra as duas conclusões.\n\nNem todo tumor adrenocortical da criança é carcinoma: o Nelson fala em quase metade [[Nelson, 22ª ed., cap. 617, p. 3472]]. O estadiamento define a cirurgia e a necessidade de mitotano com quimioterapia. A avaliação genética é ainda mais importante no Brasil."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 3 (Distúrbios puberais) e cap. 9 (Doenças das suprarrenais)",
+    "pagina": "1448, 1449, 1502, 1504, 1515 e 1516 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 617 (Adrenocortical Tumors and Masses) e cap. 618 (Virilizing and Feminizing Adrenal Tumors)",
+    "pagina": "3472 e 3475"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "29": {
+  "conceito": "Menina de 6 anos e 4 meses, com mama desde os 5 anos e 8 meses, crescendo 9,5 cm por ano. O LH basal veio baixo. Ele encerra o assunto? Os exames precisam ser lidos em conjunto, e nenhum deles decide sozinho.\n\n### O que cada dado acrescenta\n\n| Dado do caso | Leitura |\n|---|---|\n| Mama antes dos 8 anos, em progressão para M3 | Puberdade precoce, e não telarca isolada |\n| Crescimento de 9,5 cm/ano e estatura em +2 DP | Efeito do estrogênio no osso |\n| Idade óssea 2 anos e 2 meses à frente | Risco de perda de estatura final |\n| Útero de 4,2 cm com corpo maior que o colo | Útero já estimulado |\n| LH de 12,4 UI/L após GnRH | Eixo central ativado |\n\nNo ultrassom, útero com mais de 3,5 a 4 cm e corpo maior que a cérvice é compatível com puberdade em curso [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1448, 1449]].\n\n### LH basal baixo não absolve\n\nO LH sai em pulsos, primeiro durante o sono [[Nelson, 22ª ed., cap. 600, p. 3388]]. Uma amostra colhida ao acaso pode cair no intervalo entre eles. Por isso, valor abaixo de 0,2 UI/L ==não exclui== puberdade precoce inicial. Se a clínica é consistente, faz-se o teste de estímulo [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1448]].\n\nO Nelson aceita como puberal um ==pico de LH acima de 5 UI/L== [[Nelson, 22ª ed., cap. 600, p. 3388]]. Ela chegou a 12,4, acima também dos cortes mais altos citados no enunciado.\n\n### Ressonância: olhe a idade em que começou\n\nO Tratado recomenda ressonância em todos os meninos e nas meninas com puberdade central abaixo dos 6 anos. Entre 6 e 8 anos, sem sintomas, o exame é controverso [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1449]].\n\nEla tem mais de 6 anos na consulta, mas ==a mama surgiu aos 5 anos e 8 meses==. Esse detalhe pesa a favor de pedir a imagem.\n\n### Tratar ou observar\n\nO análogo de GnRH de ação prolongada é o padrão-ouro. Ele ocupa o receptor o tempo todo e dessensibiliza a hipófise [[cap. 3, p. 1449]]. O ganho de estatura prevista é maior em quem começa mais cedo e evolui depressa [[Nelson, 22ª ed., cap. 600, p. 3390]].\n\n> **Na prova:** clínica progressiva com pico de LH puberal fecha puberdade precoce central, mesmo com LH basal baixo.",
+  "correta": "**D: O conjunto de achados clínicos, auxológicos e hormonais é compatível com puberdade precoce central progressiva. Deve-se avaliar o prognóstico estatural, considerar tratamento com análogo de GnRH e individualizar a indicação de ressonância magnética de encéfalo.** Reúne progressão, idade óssea avançada e resposta puberal do LH.\n\nA conduta também acompanha os livros. Meninas com forma rapidamente progressiva, incluindo início antes dos 6 anos, são candidatas ao tratamento [[Nelson, 22ª ed., cap. 600, p. 3389]].",
+  "incorretas": {
+   "A": "**LH basal abaixo de 0,3 UI/L exclui puberdade central.** O próprio motivo de existir o teste de estímulo é resolver essa dúvida [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1448]].\n\nObservação clínica caberia numa menina com mama isolada, sem aceleração do crescimento e com idade óssea compatível. Aqui, esperar pode custar centímetros.",
+   "B": "**Avanço da idade óssea superior a 2 anos confirma puberdade periférica.** O osso responde ao esteroide sexual sem saber de onde ele veio. Os dois tipos avançam a idade óssea [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1448]].\n\nQuem separa central de periférica é o LH. Na periférica ele fica suprimido ou pré-puberal, mesmo depois do estímulo [[Nelson, 22ª ed., cap. 600, p. 3388, 3389]].",
+   "C": "**Ressonância obrigatoriamente contraindicada após os 6 anos.** A primeira frase está certa, e a segunda estraga a opção. Entre 6 e 8 anos a indicação é discutida, o que é bem diferente de proibida [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1449]].\n\nAlguns autores pedem ressonância em todas as crianças com forma central [[Nelson, 22ª ed., cap. 600, p. 3388]]. Desconfie de \"obrigatoriamente\" numa conduta individualizada."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 3 (Distúrbios puberais)",
+    "pagina": "1448 e 1449 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 600 (Disorders of Pubertal Development)",
+    "pagina": "3388 a 3390"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "30": {
+  "conceito": "Cinco enzimas, cinco afirmativas, e o comando pede as falsas. Decorar cada síndrome cansa. É mais seguro montar uma pergunta para cada via da adrenal e aplicá-la às cinco.\n\n### Três vias, três perguntas\n\nA adrenal produz aldosterona, cortisol e androgênios. Diante de um bloqueio, pergunte:\n\n- **O sal:** falta mineralocorticoide ou sobra desoxicorticosterona?\n- **O androgênio:** sobra ou falta?\n- **O marcador:** qual precursor ficou represado?\n\nA desoxicorticosterona merece destaque. Ela tem ação mineralocorticoide, e por isso ==retém sal, sobe a pressão e baixa o potássio== [[Nelson, 22ª ed., cap. 616, p. 3468]].\n\n### O quadro das cinco\n\n| Defeito | Sal e pressão | Androgênios |\n|---|---|---|\n| 21-hidroxilase perdedora de sal | Sódio baixo, potássio alto | Em excesso |\n| 21-hidroxilase virilizante simples | Sem perda de sal relevante | Em excesso |\n| 3β-HSD tipo 2 | Pode perder sal | Só DHEA, fraca |\n| 11β-hidroxilase | Hipertensão, potássio baixo | Em excesso |\n| 17α-hidroxilase/17,20-liase | Hipertensão, potássio baixo | Em falta |\n| 17,20-liase isolada | Normal | Em falta |\n\nO quadro segue os livros [[cap. 616, p. 3463, 3464, 3468, 3469]] [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1503]].\n\n### O detalhe da 3β-HSD\n\nA enzima transforma os esteroides Δ5 (pregnenolona, 17-OH-pregnenolona, DHEA) nos Δ4 correspondentes [[Nelson, 22ª ed., cap. 616, p. 3468]]. Bloqueada, sobram os Δ5. Logo, a relação 17-OH-pregnenolona/17-OH-progesterona fica ==muito elevada== [[cap. 616, p. 3469]]. É na falta de 21-hidroxilase que ela cai.\n\nA DHEA explica o paradoxo clínico. Fraca como androgênio, ela viriliza um pouco a menina e não basta para o menino [[cap. 616, p. 3469]].\n\n### O detalhe da 17α-hidroxilase\n\nQuem tem esse defeito não faz cortisol, mas faz corticosterona, que é um glicocorticoide ativo. Por isso ==não há crise adrenal== [[cap. 616, p. 3469]]. O preço é o excesso de desoxicorticosterona.\n\n> **Na prova:** 11β e 17α dão hipertensão. A diferença está no androgênio: sobra na primeira e falta na segunda.",
+  "correta": "**B: As alternativas II e IV estão incorretas.** São as duas frases falsas.\n\n**II:** quase tudo está certo, até a última linha. A relação 17-OH-pregnenolona/17-OH-progesterona é muito aumentada, e não reduzida [[Nelson, 22ª ed., cap. 616, p. 3469]].\n\n**IV:** o começo está certo e a conclusão se inverte. A desoxicorticosterona acumulada retém sal. Cerca de 65% dos pacientes ficam hipertensos, e pode haver alcalose com potássio baixo [[cap. 616, p. 3468]]. O Tratado registra perda de sal eventual no período neonatal, sem ser a regra [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1503]].",
+  "incorretas": {
+   "A": "**I e III incorretas.** As duas são verdadeiras.\n\nNa I, a forma virilizante simples guarda atividade enzimática suficiente para fabricar aldosterona [[Nelson, 22ª ed., cap. 616, p. 3463]]. Na III, a deficiência isolada de 17,20-liase poupa o cortisol. Sem ACTH alto, não sobra desoxicorticosterona, e o paciente não fica hipertenso [[cap. 616, p. 3469]].",
+   "C": "**II, III e V incorretas.** Acerta a II e erra as outras duas.\n\nA V descreve bem o defeito combinado: hipertensão, potássio baixo, menina sem puberdade e 46,XY pouco virilizado [[Nelson, 22ª ed., cap. 616, p. 3469]]. O Tratado acrescenta que essa é a segunda causa mais frequente de hiperplasia adrenal no Brasil [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1503]]. Além disso, a opção deixa de fora a IV, que é falsa.",
+   "D": "**I, IV e V incorretas.** Só a IV é falsa neste grupo.\n\nA dúvida com a I costuma vir da palavra \"evitar\". A deficiência existe também na forma virilizante simples, com 2 a 10% de atividade residual [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1502]]. Essa fração basta para manter o sal sob controle no dia a dia."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 616 (Congenital Adrenal Hyperplasia and Related Disorders)",
+    "pagina": "3463, 3464, 3468 e 3469"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 9 (Doenças das suprarrenais)",
+    "pagina": "1502 e 1503 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ }
+}
