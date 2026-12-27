@@ -4,14 +4,14 @@ import {areaDaCapa,slug} from "./dados";
 // ao id, mesmo quando a ordem muda por busca, leitura ou número de questões.
 const pinturas:Record<string,Record<string,string[]>>={
   "Adolescência":{fones:[],mochila:["sigilo-e-autonomia","uso-de-substancias"],livros:["saude-sexual-e-reprodutiva"]},
-  "Cardio":{estetoscopio:[],pressao:["hipertensao-arterial"],ausculta:["febre-reumatica"]},
+  "Cardio":{estetoscopio:[],pressao:["hipertensao-arterial"],ausculta:["febre-reumatica","insuficiencia-cardiaca"]},
   "Crescimento e nutrição":{
-    frutas:[],regua:["desenvolvimento-neuropsicomotor"],legumes:["obesidade-e-sobrepeso"],
+    frutas:[],regua:["desenvolvimento-neuropsicomotor","puericultura"],legumes:["obesidade-e-sobrepeso"],
     leite:["aleitamento-materno","desnutricao","terapia-nutricional"],
   },
-  "Emergência":{maleta:[],pressao:["choque-e-sepse"],jarra:["disturbios-hidroeletroliticos"]},
+  "Emergência":{maleta:[],pressao:["choque-e-sepse","reanimacao-cardiopulmonar"],jarra:["disturbios-hidroeletroliticos"]},
   "Endócrino":{medidor:[],caneta:["diabetes-e-cetoacidose"]},
-  "Gastro":{mingau:[],amostras:["hepatites-e-colestase","diarreia-persistente-e-cronica"],legumes:["abdome-agudo"]},
+  "Gastro":{mingau:[],amostras:["hepatites-e-colestase","diarreia-persistente-e-cronica"],legumes:["abdome-agudo","constipacao-intestinal"]},
   "Hemato-onco":{tubos:[],amostras:["anemias","anemia-ferropriva"],microscopio:["purpuras-e-hemostasia"]},
   "Imunizações":{vacina:[]},
   "Infectologia":{
