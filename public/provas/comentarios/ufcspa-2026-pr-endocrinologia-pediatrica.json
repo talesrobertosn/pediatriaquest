@@ -1,0 +1,266 @@
+{
+ "1": {
+  "conceito": "Dieta e peso mexem com o risco de câncer e de doença do coração, mas nem sempre na direção que o senso comum imagina. Aqui o segredo é ler cada afirmativa até a última palavra, pois o erro costuma estar no fim.\n\n### Gordura corporal\n\nO excesso de gordura é causa de vários tipos de câncer, com evidência forte [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 65]]. Na mama, o efeito muda com a idade:\n\n- ==Depois da menopausa==, a gordura corporal aumenta o risco de forma convincente.\n- Antes da menopausa, a associação se inverte e aparece como provável redução [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 63]].\n\nA razão provável é o hormônio: após a menopausa, o ==tecido adiposo passa a produzir o estradiol== [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 124]].\n\n### Quadro para memorizar\n\n| Exposição | Efeito com evidência forte |\n|---|---|\n| Carne processada | Aumenta o câncer colorretal |\n| Carne vermelha | Aumenta, provável, o colorretal |\n| Gordura corporal | Aumenta colorretal, fígado, pâncreas e mama após a menopausa |\n| ==Álcool== | ==Aumenta== colorretal, fígado, mama e boca |\n| ==Café== | Reduz, provável, ==fígado e endométrio== |\n| Fibra e cereal integral | Reduzem, provável, o colorretal |\n\nTudo isso está no quadro-resumo do relatório [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 63]].\n\n### Álcool: há dose segura?\n\n==Não há limite seguro para câncer== [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 72]]. A exceção é o rim, com alguma proteção em dose baixa, mas o aumento dos outros cânceres supera em muito esse ganho [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 73]].\n\n### O coração\n\nA gordura corporal em excesso leva a diabetes tipo 2, dislipidemia, hipertensão e ==doença coronariana== [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 65]]. O processo começa cedo: a aterosclerose se inicia na infância, e a dislipidemia a acelera [[SBP, Dislipidemia na criança e no adolescente, 2020, p. 1]]. Por isso a pediatria rastreia lipídios e cuida do peso.\n\n> **Na prova:** álcool não protege o intestino, e café tem evidência para fígado, mas não para pâncreas. Um único órgão a mais torna a frase errada.",
+  "correta": "**D: C - C - E - E.**\n\n- **Primeira, certa.** Gordura corporal e câncer de mama após a menopausa têm associação convincente [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 63]].\n- **Segunda, certa.** Colesterol alto, hipertensão, obesidade e diabetes são fatores de risco coronariano ligados à dieta.\n- **Terceira, errada.** Carne vermelha e obesidade aumentam o risco colorretal, mas o álcool também aumenta, e não reduz.\n- **Quarta, errada.** O café se associa a menos câncer de fígado, porém o pâncreas não aparece entre os órgãos com evidência forte [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 63]].",
+  "incorretas": {
+   "A": "**E - E - C - C.** Inverte as quatro. Nega a relação entre obesidade e mama após a menopausa, hoje convincente [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 63]], e nega fatores coronarianos clássicos.\n\nTambém aceita que o álcool moderado protege o intestino. Pode vir da fama do vinho para o coração, que não se aplica ao câncer: mesmo pequenas quantidades podem elevar o risco de alguns tumores [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 73]].",
+   "B": "**C - E - C - E.** Acerta a primeira e a última, e erra o miolo. A segunda é certa: a dieta influencia colesterol, pressão, peso e glicose, e os quatro alimentam a doença coronariana.\n\nA terceira engana porque começa bem, com carne vermelha e obesidade. O final derruba. Para o câncer colorretal, a evidência do álcool é de aumento do risco, acima de cerca de duas doses por dia [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 51]], e nunca de proteção.",
+   "C": "**E - C - E - C.** Reconhece os fatores coronarianos e o erro sobre o álcool, mas troca a primeira e a última.\n\nA primeira cai para quem se lembra só da relação antes da menopausa, que de fato é inversa. A quarta atrai porque metade dela é verdadeira: o café provavelmente reduz o câncer de fígado [[INCA, Dieta, nutrição, atividade física e câncer, 2020, p. 63]]. A inclusão do pâncreas não tem o mesmo respaldo."
+  },
+  "referencias": [
+   {
+    "livro": "Instituto Nacional de Câncer (INCA), Dieta, nutrição, atividade física e câncer: uma perspectiva global, resumo do terceiro relatório de especialistas",
+    "edicao": "2020",
+    "capitulo": "Quadro-resumo das evidências e recomendações",
+    "pagina": "51, 63, 65, 72, 73 e 124"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Dislipidemia na criança e no adolescente",
+    "edicao": "2020",
+    "capitulo": "Introdução",
+    "pagina": "1"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "2": {
+  "alerta": "A última frase, \"tem como causa mais comum a autoimunidade\", vale para adultos. Em crianças, o Tratado da SBP (6ª ed., vol. 1, p. 1506) e o Pronto-Socorro da USP (4ª ed., p. 919) apontam a hiperplasia adrenal congênita como principal causa da forma primária. O gabarito se mantém, porque entre primária e secundária a autoimunidade continua sendo da primária.",
+  "conceito": "Duas doenças com o mesmo cortisol baixo e consequências diferentes. Para relacionar as colunas, basta perguntar onde está o defeito: na glândula ou no comando. Cansaço, perda de peso, hipotensão e hipoglicemia aparecem nas duas e não ajudam a separar.\n\n### Glândula doente ou comando desligado\n\n| Pergunta | Primária | Secundária |\n|---|---|---|\n| Onde está a lesão | Córtex adrenal | Hipófise |\n| ACTH | Alto | Baixo ou dentro do normal |\n| Aldosterona | Costuma faltar | Preservada |\n| Potássio | Pode subir | Normal |\n| Pele | Escurece | Não escurece |\n\n### Por que a pele escurece\n\nSem cortisol para frear, a hipófise aumenta a produção de ACTH e dos outros derivados da mesma molécula, a pró-opiomelanocortina. Esse excesso causa ==hiperpigmentação== em pele e mucosas [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1507]]. Na forma secundária falta ACTH, e a pele não muda.\n\n### Por que o potássio sobe\n\nA aldosterona retém sódio e elimina potássio. Ela só falta na forma primária [[cap. 9, p. 1507]]. Na secundária, quem a controla é o ==sistema renina-angiotensina==, que segue funcionando.\n\nAtenção ao sódio isolado: ele também pode cair na forma secundária, porque a falta de cortisol libera o hormônio antidiurético [[Pronto-Socorro USP, 4ª ed., cap. 53, p. 921]]. Quem separa bem é o par ==sódio baixo com potássio alto==. E potássio normal não exclui a forma primária, pois a hipercalemia aparece em cerca de metade dos casos [[cap. 53, p. 921]].\n\n### As causas mudam com a idade\n\n- **Primária na criança:** hiperplasia adrenal congênita em primeiro lugar.\n- **Primária no adulto:** adrenalite autoimune, com 80 a 90% dos casos [[cap. 53, p. 919]].\n- **No Brasil:** tuberculose e paracoccidioidomicose ainda contam.\n- **Central:** a mais comum é a ==retirada do corticoide== usado por tempo prolongado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1506]].\n\n### O tratamento também muda\n\nNa forma primária repõem-se glicocorticoide e ==mineralocorticoide== [[cap. 9, p. 1508]]. Na secundária, como a aldosterona está preservada, basta o glicocorticoide.\n\n> **Na prova:** pele escura e potássio alto são da glândula. Corticoide prolongado é do comando.",
+  "correta": "**A: 1, 1, 2, 1.** A primeira e a segunda frases descrevem a forma primária: ACTH alto escurece a pele, e a falta de aldosterona baixa o sódio e sobe o potássio.\n\nA terceira é da forma secundária, pela supressão do eixo. A quarta volta à primária, lembrando que a autoimunidade lidera entre adultos [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1506]].",
+  "incorretas": {
+   "B": "**1, 2, 1, 2.** Acerta a primeira frase e se perde nas demais. Ao dar o potássio alto à forma secundária, esquece que a aldosterona não depende do ACTH.\n\nTambém coloca o uso prolongado de corticoide na forma primária. O remédio não destrói a adrenal: ele silencia o hipotálamo e a hipófise [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1506]]. A função pode voltar com o tempo.",
+   "C": "**2, 2, 1, 2.** Inverte a sequência inteira. Um exame desfaz a troca: diante de cortisol baixo, ACTH acima de 100 pg/mL confirma insuficiência suprarrenal primária [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1508]]. É esse ACTH em excesso que escurece a gengiva e as dobras.\n\nSe fosse secundária, o ACTH estaria baixo ou normal e a pele teria a cor habitual.",
+   "D": "**2, 1, 2, 1.** Erra em um único ponto, a hiperpigmentação. É a escolha de quem domina os eletrólitos e tropeça na pele.\n\nO texto da USP é direto: a hiperpigmentação é própria da forma primária [[Pronto-Socorro USP, 4ª ed., cap. 53, p. 920]]. Vale procurar também nas áreas cobertas do sol. Se a pele escureceu, há ACTH sobrando, e o defeito não pode estar na hipófise."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 9 (Doenças das suprarrenais)",
+    "pagina": "1506 a 1508 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 53 (Insuficiência adrenal)",
+    "pagina": "919 a 921"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Duas lacunas, um só raciocínio: qual remédio regula o ciclo e, ao mesmo tempo, tira a testosterona de circulação? A resposta passa por uma proteína feita no fígado.\n\n### O que acontece na síndrome\n\nO LH alto e a insulina em excesso estimulam o ovário a produzir androgênio. A insulina também reduz a produção hepática da ==globulina que transporta os hormônios sexuais==, a SHBG. Sobra mais testosterona livre, que é a parte ativa [[Nelson, 22ª ed., cap. 589, p. 3335]].\n\nSem ovulação, o endométrio cresce sem a pausa da progesterona. Daí a menstruação irregular e, com os anos, o risco de hiperplasia do endométrio. Tratar, portanto, não é só questão de pele e pelos.\n\n### O contraceptivo combinado age em três pontos\n\n| Componente | Efeito |\n|---|---|\n| Progestagênio | Inibe o LH; o ovário produz menos androgênio |\n| Progestagênio | Protege o endométrio |\n| Estrogênio | Aumenta a ==SHBG== no fígado e reduz a testosterona livre |\n\nO mecanismo está descrito no Tratado, que indica formulações com 20 a 30 mcg de etinilestradiol [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 5, p. 1787]].\n\n### Não esqueça a base\n\nA primeira medida é ==mudar o estilo de vida==, com alimentação e atividade física [[cap. 5, p. 1786]]. A questão pergunta pelo remédio, e nesse campo o combinado é a primeira escolha para quem não quer engravidar [[Nelson, 22ª ed., cap. 589, p. 3337]].\n\n### Antes de prescrever\n\n- **Contraindicações ao estrogênio:** enxaqueca com aura, doença tromboembólica, hepatopatia grave e suspeita de gravidez [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 8, p. 1803]].\n- **Diagnóstico na adolescente:** esperar ==2 anos após a menarca==. O ultrassom só entra como critério depois de 8 anos da menarca [[cap. 5, p. 1783]].\n- **Risco associado:** pesquisar perfil lipídico e tolerância à glicose [[cap. 5, p. 1786]].\n- **Outras doenças:** a síndrome é diagnóstico de ==exclusão==. Dosam-se TSH, prolactina e 17-OH-progesterona, entre outros [[cap. 5, p. 1786]].\n\n> **Na prova:** combinado regula o ciclo e sobe a SHBG. Mais SHBG, menos testosterona livre.",
+  "correta": "**B: contraceptivos hormonais combinados | globulina de ligação aos hormônios sexuais.** As duas lacunas se encaixam: o estrogênio da pílula eleva a SHBG, e ela captura a testosterona [[Nelson, 22ª ed., cap. 589, p. 3337]].\n\nO ganho aparece no ciclo, na acne e nos pelos. O Tratado afirma que todo tipo de combinado regulariza a menstruação e melhora os sinais de androgênio, ainda que prefira os progestagênios de ação antiandrogênica. No hirsutismo moderado ou grave, o Tratado associa um antiandrogênio ao contraceptivo [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 5, p. 1787]].",
+  "incorretas": {
+   "A": "**Progestágeno isolado | progesterona sérica.** É a opção para quem não pode usar estrogênio. Protege o endométrio e, em algumas formas, reduz androgênio, mas ==não eleva a SHBG== [[Nelson, 22ª ed., cap. 589, p. 3337]].\n\nA segunda lacuna também falha. O progestágeno sintético não aumenta a progesterona do sangue. Ele inibe a ovulação, que é justamente a fonte dela.",
+   "C": "**Espironolactona | subunidade alfa dos hormônios glicoproteicos.** A espironolactona bloqueia a ação do androgênio e serve para o hirsutismo mais intenso, sempre junto de contracepção, pelo risco de feminizar um feto masculino [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 5, p. 1787]].\n\nNão é a primeira linha para regular o ciclo. A subunidade alfa é um pedaço comum a LH, FSH e TSH, sem papel neste tratamento.",
+   "D": "**Metformina | hormônio antimülleriano.** A metformina diminui a produção de glicose pelo fígado e a resistência à insulina. Algumas pacientes voltam a menstruar, e alguns especialistas a preferem de início [[Nelson, 22ª ed., cap. 589, p. 3337]].\n\nSeu efeito sobre pelos e acne é modesto. O alvo do tratamento não é elevar o hormônio antimülleriano, que reflete o número de folículos do ovário."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 36 (Ginecologia), cap. 5 (Síndrome dos ovários policísticos) e cap. 8 (Contracepção)",
+    "pagina": "1783, 1786, 1787 e 1803 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 589 (Polycystic Ovary Syndrome and Hirsutism)",
+    "pagina": "3335 e 3337"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "TSH quase zero com T4 livre baixo. No ambulatório, isso apontaria para a hipófise. Numa paciente séptica em terapia intensiva, a primeira hipótese é outra: ==a tireoide de quem está grave==, sem doença da tireoide.\n\n### O que o corpo faz com o hormônio\n\nO T4 é uma reserva. Para agir, precisa virar T3, por ação da ==desiodase tipo 1==. Na doença grave o caminho muda [[Nelson, 22ª ed., cap. 601, p. 3400]]:\n\n| Enzima | O que acontece | Resultado |\n|---|---|---|\n| Desiodase tipo 1 | ==Cai== | Menos T3 |\n| Desiodase tipo 3 | ==Sobe== | Mais T3 reverso, que é inativo |\n\nO livro descreve isso como uma possível adaptação: gastar menos oxigênio e menos energia enquanto a doença não passa.\n\n### A escada da gravidade\n\n1. **Doença leve a moderada:** T3 baixo, com T4 e TSH normais.\n2. **Doença grave ou longa:** cai também o ==T4==, e o TSH não sobe como deveria.\n3. **Recuperação:** os valores voltam junto com a melhora da doença de base.\n\nNa criança, o T3 baixo aparece em ==todas as que têm falência de múltiplos órgãos==. A queda ocorre em 12 a 48 horas, e a volta leva de um dia a duas semanas [[UTI Pediátrica, 1ª ed., cap. 77, p. 1171]].\n\n### Hipófise ou doença grave?\n\nNo doente grave, a separação é difícil. Os sinais de hipotireoidismo se confundem com edema, sedação e sepse, e exames como colesterol e CPK também mudam [[p. 1174]]. Três pistas ajudam:\n\n- ==T3 reverso alto== fala a favor da doença grave.\n- Falta de ==outros hormônios da hipófise== fala a favor de hipotireoidismo central [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]].\n- Exame que normaliza depois da cura fecha a questão.\n\n### Tratar o exame ou a paciente?\n\nNão há evidência de benefício da levotiroxina nessa situação [[p. 1487]]. Trata-se a sepse e repetem-se os exames depois da recuperação. Pedir função tireoidiana no doente grave sem uma suspeita clara costuma criar mais dúvida que resposta.\n\n> **Na prova:** doente grave com T3 baixo e T3 reverso alto não recebe hormônio. Trate a causa e repita os exames depois.",
+  "correta": "**A: Apenas as afirmativas I e III estão corretas.** A I acerta porque, nos casos graves, T4 livre e TSH podem cair juntos, imitando a falha da hipófise [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]].\n\nA III descreve o mecanismo: menos desiodase tipo 1 e mais ==tipo 3== [[Nelson, 22ª ed., cap. 601, p. 3400]]. Quem entende a III consegue julgar a II sem decorar nada.",
+  "incorretas": {
+   "B": "**Apenas as afirmativas II e IV estão corretas.** São justamente as duas falsas. A II inverte os hormônios: na doença grave o T3 está baixo e o T3 reverso, ==alto==.\n\nA IV propõe dar levotiroxina, e o Tratado afirma que não há evidência de benefício [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]]. Marcar esta opção costuma ser sinal de leitura rápida.",
+   "C": "**Apenas as afirmativas I e IV estão corretas.** A I está certa. A IV parece lógica, pois o T4 está baixo e o remédio existe. Um estudo em adultos deu T4 na veia: o T4 normalizou, o T3 não, e a ==mortalidade foi igual== nos dois grupos [[UTI Pediátrica, 1ª ed., cap. 77, p. 1175]].\n\nO mesmo capítulo conclui que, na maioria dos casos, o melhor é não intervir [[p. 1176]]. Corrigir o número do exame não foi o mesmo que ajudar o paciente.",
+   "D": "**Apenas as afirmativas II e III estão corretas.** As duas se contradizem. Se a desiodase tipo 1 cai e a tipo 3 sobe, como diz a III, o T3 só pode diminuir e o ==T3 reverso, aumentar== [[Nelson, 22ª ed., cap. 601, p. 3400]].\n\nA II afirma o oposto. Perceber que duas frases do enunciado não cabem juntas elimina a opção em segundos."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 601 (Thyroid Development and Physiology)",
+    "pagina": "3400"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "1487 da edição digital"
+   },
+   {
+    "livro": "UTI Pediátrica, Santa Casa de São Paulo",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. 77 (Síndrome do Doente Eutireoidiano)",
+    "pagina": "1171 e 1174 a 1176"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "7": {
+  "alerta": "A classificação segue a diretriz brasileira, mas falta uma ressalva no enunciado. A mesma diretriz manda repetir o exame quando só um deles vem alterado [[SBD, Diagnóstico de diabetes mellitus, p. 1]]. Neste homem, apenas a coleta de 1 hora atinge a faixa de diabetes. Na vida real, o resultado precisa de confirmação antes do rótulo definitivo.",
+  "conceito": "Três coletas, três leituras diferentes. Em jejum, 100. Em 1 hora, 212. Em 2 horas, 185. Qual delas manda? A que estiver na faixa mais grave.\n\n### Coloque cada valor na sua linha\n\n| Coleta | Resultado | Faixa |\n|---|---|---|\n| Jejum | 100 mg/dL | Pré-diabetes (100 a 125) |\n| 1 hora | 212 mg/dL | Diabetes (209 ou mais) |\n| 2 horas | 185 mg/dL | Pré-diabetes (140 a 199) |\n\nOs cortes são os da diretriz brasileira [[SBD, Diagnóstico de diabetes mellitus, p. 1]]. ==Basta um critério na faixa de diabetes para a classificação subir de degrau.== Não se faz média nem votação entre as três coletas.\n\n### Por que a coleta de 1 hora ganhou espaço\n\nDurante décadas, só valia a de 2 horas. Estudos mais novos mostraram três vantagens da coleta mais cedo:\n\n- ela é mais curta e mais fácil de cumprir;\n- ==prevê melhor== quem vai desenvolver diabetes tipo 2;\n- em geral se altera antes. Num dos estudos, 74% das pessoas cruzaram o corte primeiro na coleta de 1 hora.\n\nPor isso a diretriz recomenda preferir o teste de 1 hora quando o teste oral for necessário.\n\n### Este paciente mostra o motivo\n\nPelo critério antigo, ele teria pré-diabetes: 185 em 2 horas fica abaixo de 200. O Nelson, que ainda usa só a coleta de 2 horas, daria essa resposta [[Nelson, 22ª ed., cap. 629, p. 3517]]. Pela regra brasileira atual, ==o pico de 212 já entra na faixa de diabetes==. Quando o enunciado cita a fonte, siga a fonte.\n\nNote que não é um caso raro. A coleta de 1 hora pega o pico da curva, momento em que o pâncreas cansado mais demora a responder. Duas horas depois, a glicose já pode ter descido o bastante para parecer apenas intermediária.\n\n### E depois do resultado?\n\n1. Repetir para confirmar, porque só um exame veio alterado.\n2. Uma opção prática é colher glicemia de jejum e hemoglobina glicada juntas. Com 126 mg/dL e 6,5% ou mais, está confirmado.\n3. Começar mudança de hábitos desde já, pois as outras duas coletas também saíram do normal.\n\n> **Na prova:** no teste oral, 155 em 1 hora já é pré-diabetes e 209 é diabetes. O pior valor decide.",
+  "correta": "**C: Diabetes, porque a glicemia de 1 hora é de 209 mg/dL ou mais.** O paciente chegou a 212 mg/dL, acima do corte brasileiro para essa coleta [[SBD, Diagnóstico de diabetes mellitus, p. 1]].\n\nJejum e 2 horas ficaram na faixa intermediária, e isso não rebaixa a classificação. O corte de 209 em 1 hora foi escolhido por equivaler aos 200 em 2 horas, numa análise com mais de 35 mil pessoas.",
+  "incorretas": {
+   "A": "**Pré-diabetes, por jejum alterado e 2 horas intermediária.** A leitura das duas coletas está perfeita. O problema é ter ignorado a terceira.\n\nSeria a resposta certa pelo critério tradicional, ainda presente nos livros [[Nelson, 22ª ed., cap. 629, p. 3517]]. Como a pergunta pede a diretriz brasileira, a coleta de 1 hora entra na conta e muda o resultado.",
+   "B": "**Pré-diabetes, com 1 hora de 200 ou mais.** Junta um número inventado com a conclusão errada. Para a coleta de 1 hora, não existe corte de 200 mg/dL.\n\nOs valores são 155 para pré-diabetes e 209 para diabetes [[SBD, Diagnóstico de diabetes mellitus, p. 1]]. O 200 pertence à coleta de 2 horas e à glicemia ao acaso com sintomas. Com 212, a faixa já é outra.",
+   "D": "**Diabetes, com 2 horas de 180 ou mais.** Chega ao nome certo pelo caminho errado. Em prova, a justificativa conta tanto quanto o diagnóstico. O corte de 2 horas é 200 mg/dL, e o paciente fez 185.\n\nO 180 é conhecido de outro lugar: é a meta de glicemia depois de comer em quem já trata diabetes [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]]. Meta de tratamento e critério de diagnóstico são coisas diferentes."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Diabetes, Diagnóstico de diabetes mellitus",
+    "edicao": "edição 2026",
+    "capitulo": "Tabela 1 e recomendações 1, 3, 4 e 5",
+    "pagina": "texto on-line, sem numeração de páginas"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3517"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1461 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Rim de quem tem diabetes tipo 2 sofre por três vias: pressão, açúcar e inflamação. A finerenona age na terceira. Ela bloqueia o receptor da aldosterona, que em excesso promove inflamação e cicatriz no rim e no coração.\n\n### Onde ela entra na escada\n\n| Passo | Remédio | Quando |\n|---|---|---|\n| Base | IECA ou BRA | Albumina na urina acima de 30 mg/g ou filtração abaixo de 60 |\n| Base | Inibidor de SGLT2 | Filtração de 20 mL/min ou mais para iniciar |\n| Somar | Finerenona | Filtração de 25 ou mais, potássio até 4,8 e albumina na urina |\n\nA sequência resume as recomendações brasileiras [[SBD, Doença renal do diabetes, p. 1]]. ==A finerenona é somada ao tratamento de base; não o substitui nem vem antes.==\n\n### O que os estudos mostraram\n\n- **FIDELIO-DKD:** 5.674 pacientes, todos já com IECA ou BRA. Menos eventos renais (redução relativa de 18%) e menos eventos cardiovasculares (14%).\n- **FIGARO-DKD:** 7.437 pacientes. Menos eventos cardiovasculares (13%), puxados pela queda de ==internação por insuficiência cardíaca==.\n\nUma análise conjunta com mais de 15 mil pessoas viu benefício ==com ou sem inibidor de SGLT2==. Outro estudo começou finerenona e empagliflozina ao mesmo tempo: a albumina na urina caiu 52%, mais do que com cada uma sozinha. A ideia que fica é de proteção em camadas, cada remédio agindo por um caminho.\n\n### O efeito adverso que importa\n\nBloquear a aldosterona faz o rim segurar potássio. O risco, portanto, é ==hipercalemia==. Por isso se mede o potássio antes de iniciar e de novo em 4 semanas. Acima de 5,5 mEq/L, suspende-se o remédio até o valor baixar [[SBD, Doença renal do diabetes, p. 1]].\n\n### Não confunda com a espironolactona\n\nAs duas bloqueiam o mesmo receptor, mas têm estrutura diferente. A espironolactona é ==esteroidal== e também ocupa o receptor de andrógeno na mama, o que explica a ginecomastia [[Nelson, 22ª ed., cap. 625, p. 3495]]. A finerenona é ==não esteroidal== e seletiva.\n\n> **Na prova:** finerenona é não esteroidal, soma-se a IECA ou BRA, protege rim e coração, e sobe o potássio.",
+  "correta": "**B: FIDELIO-DKD e FIGARO-DKD mostraram menos eventos renais e cardiovasculares, inclusive com inibidor de SGLT2.** Os dois estudos testaram a finerenona em pessoas com diabetes tipo 2 e doença renal, sobre o bloqueio de base [[SBD, Doença renal do diabetes, p. 1]].\n\nA parte final vem das análises posteriores, que somaram os estudos e não viram perda do efeito em quem usava o inibidor. O principal resultado do FIDELIO foi renal; o do FIGARO foi cardiovascular.",
+  "incorretas": {
+   "A": "**Primeira linha, antes de IECA ou BRA e de SGLT2.** A ordem está invertida. Nos dois grandes estudos, os pacientes já usavam IECA ou BRA na dose máxima que toleravam.\n\nA recomendação brasileira fala em associação com esses remédios e com o inibidor de SGLT2 [[SBD, Doença renal do diabetes, p. 1]]. Começar pela finerenona seria pular os passos com maior tempo de comprovação.",
+   "C": "**Hipocalemia, com proibição de usar junto com IECA ou BRA.** Dois erros na mesma frase. O potássio sobe, e a associação é justamente a forma recomendada de usar.\n\nO cuidado é outro: só iniciar com potássio de até 4,8 mEq/L (com cautela até 5,0) e repetir o exame em 4 semanas [[SBD, Doença renal do diabetes, p. 1]].",
+   "D": "**Antagonista esteroidal com alto risco de ginecomastia.** Descreve a espironolactona. A diretriz classifica a finerenona como antagonista seletivo ==não esteroidal== [[SBD, Doença renal do diabetes, p. 1]].\n\nA diferença de estrutura tem efeito prático. A espironolactona interfere na ação dos andrógenos na mama, e daí vem o aumento mamário [[Nelson, 22ª ed., cap. 625, p. 3495]]."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Diabetes, Doença renal do diabetes",
+    "edicao": "edição 2026",
+    "capitulo": "Recomendações 5, 9 e 12 e Nota importante 6",
+    "pagina": "texto on-line, sem numeração de páginas"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 625 (Gynecomastia)",
+    "pagina": "3495"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "São quatro frases para julgar, e a última costuma derrubar quem decorou \"metformina não pode na gravidez\". Vamos por partes.\n\n### Quando a dieta não basta\n\nNo diabetes gestacional, o primeiro passo é alimentação e atividade física. O remédio entra quando as medidas continuam acima da meta depois de 7 a 14 dias. Existe também um segundo gatilho: o tamanho do bebê.\n\n==Circunferência abdominal fetal no percentil 75 ou mais, entre a 29ª e a 33ª semana, pode indicar insulina mesmo com glicemia boa== [[SBD, Tratamento farmacológico do diabetes na gestação, p. 1]]. A barriga do feto cresce quando ele recebe glicose demais, e a ponta de dedo da mãe nem sempre mostra isso.\n\n### Insulina primeiro\n\nEla é a escolha inicial por três motivos: controla bem, tem segurança conhecida na gravidez e ==quase não passa pela placenta==, porque a molécula é grande.\n\n### O lugar da metformina\n\n| Situação no diabetes gestacional | Metformina |\n|---|---|\n| Insulina disponível e aceita | Não é a primeira escolha |\n| Insulina inviável | Recomendada, se não houver contraindicação |\n| Insulina acima de 2 UI/kg/dia, controle ruim ou ganho de peso excessivo | Associar à insulina deve ser considerado |\n\nAs três linhas vêm das recomendações brasileiras [[SBD, Tratamento farmacológico do diabetes na gestação, p. 1]].\n\nO ponto fraco é que ==a metformina atravessa a placenta livremente==, e o feto fica com concentração parecida com a da mãe. No principal estudo, cerca de 46% das mulheres que começaram com ela precisaram somar insulina.\n\n### E a glibenclamida?\n\nNão é recomendada. Aumenta o risco de ==bebê grande e de hipoglicemia no recém-nascido==. Esse é o comprimido proibido da história, e não a metformina.\n\n### Por que o pediatra se importa\n\nO filho de mãe com glicose alta produz muita insulina. Ao nascer, o fornecimento de glicose para, e a insulina continua. Daí a hipoglicemia das primeiras horas. O livro da SBP lista o filho de mãe diabética entre as causas de excesso de insulina passageiro [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1496]].\n\n> **Na prova:** insulina primeiro; metformina quando a insulina não dá ou não basta; glibenclamida, não.",
+  "correta": "**D: C, C, C, E.** As três primeiras repetem as recomendações brasileiras: percentil 75 da medida fetal entre 29 e 33 semanas, insulina como primeira escolha e associação de metformina quando a dose de insulina é alta sem bom controle.\n\nA quarta erra ao fechar a porta. Quando a insulina não é viável, a metformina sozinha é recomendada, desde que não haja contraindicação [[SBD, Tratamento farmacológico do diabetes na gestação, p. 1]].",
+  "incorretas": {
+   "A": "**E, E, E, C.** Inverte as quatro respostas. Aceitar essa sequência seria negar a insulina como primeira linha, o ponto mais firme do tema.\n\nTambém seria tratar a metformina como proibida em qualquer caso. A diretriz reserva para ela dois papéis: sozinha, na falta da insulina, e associada, quando a insulina não dá conta [[SBD, Tratamento farmacológico do diabetes na gestação, p. 1]].",
+   "B": "**E, C, E, C.** Acerta só a insulina. Marca como falso o critério do crescimento fetal, talvez por estranhar que se trate sem glicemia alta. A frase, porém, copia a recomendação, que usa \"pode ser considerado\".\n\nNega ainda a associação com metformina, que é opção acima de 2 UI/kg/dia com controle ruim [[SBD, Tratamento farmacológico do diabetes na gestação, p. 1]].",
+   "C": "**C, E, C, E.** Só um julgamento está fora do lugar, o da insulina. Ela é, sim, a primeira linha, por eficácia, segurança e pouca passagem pela placenta [[SBD, Tratamento farmacológico do diabetes na gestação, p. 1]].\n\nAs outras três marcações estão corretas. A sequência serve de alerta: basta um item trocado para perder a questão, então julgue frase por frase antes de olhar as opções."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Diabetes, Tratamento farmacológico do diabetes na gestação",
+    "edicao": "edição 2026",
+    "capitulo": "Recomendações 1, 2, 3, 7, 8 e 9",
+    "pagina": "texto on-line, sem numeração de páginas"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8 (Hipoglicemia)",
+    "pagina": "1496 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Uma criança que come demais costuma ser gordinha e ==alta para a idade==. Se ela engorda e para de crescer, a balança está contando outra história, e a causa pode ser hormonal.\n\n### O sinal que separa as duas obesidades\n\n| | Exógena (comum) | Endócrina (rara) |\n|---|---|---|\n| Estatura | Normal ou alta | ==Baixa== |\n| Velocidade de crescimento | Normal ou acelerada | ==Em queda== |\n| Idade óssea | Avançada | Atrasada |\n\nNa exógena, a insulina alta estimula receptores de IGF-1, e por isso a criança cresce mais [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1478]]. Doença endócrina explica só cerca de ==2% dos casos== de excesso de peso [[cap. 6, p. 1477]].\n\n### As quatro clássicas\n\nO Tratado lista como distúrbios que somam obesidade e déficit de estatura: ==deficiência ou resistência ao GH, hipotireoidismo, excesso de glicocorticoide e pseudo-hipoparatireoidismo== [[cap. 6, p. 1478]].\n\n| Doença | Como engorda | Pista no exame |\n|---|---|---|\n| Falta de GH | Menos quebra de gordura | Rosto de boneca, gordura na barriga |\n| Hipotireoidismo | Gasta menos e retém água | Pele seca e fria, constipação, bócio |\n| CUSHING | Fome e mais tecido adiposo | Gordura no tronco, giba, estrias, pressão alta |\n| Pseudo-hipoparatireoidismo 1A | Metabolismo de repouso baixo | Dedos curtos, calcificações na pele |\n\nO resumo segue o quadro do capítulo [[cap. 6, p. 1479]].\n\n### Pseudo-hipoparatireoidismo em uma frase\n\nO PTH existe e está alto, mas ==o corpo não responde a ele==. Resultado: cálcio baixo e fósforo alto com rim normal [[cap. 6, p. 1479]]. A mesma falha no GNAS1 pode atrapalhar o TSH e o hormônio que libera o GH [[cap. 6, p. 1478]].\n\n### As exceções\n\nHipotireoidismo com puberdade precoce e tumor adrenal que também produz andrógeno podem ter crescimento ==normal ou até excessivo== [[cap. 6, p. 1478]]. E a causa mais comum de CUSHING na infância é o corticoide receitado, oral ou tópico [[cap. 6, p. 1478]].\n\n> **Na prova:** obeso baixo ou que parou de crescer: pense em GH, tireoide, cortisol e pseudo-hipoparatireoidismo. Obeso alto: pense em causa alimentar.",
+  "correta": "**C: deficiência de GH, síndrome de Cushing e pseudo-hipoparatireoidismo.** São três das quatro doenças que o Tratado chama de \"clássicas\" nesse grupo [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1478]]. A quarta, o hipotireoidismo, ficou espalhada nas outras opções como isca.\n\nAqui todos os itens da lista servem. Nas demais, há sempre um que não combina.",
+  "incorretas": {
+   "A": "**Hipotireoidismo, hiperparatireoidismo e deficiência de GH.** Dois acertos e um intruso. O hiperparatireoidismo eleva o cálcio e traz poliúria, perda de apetite, constipação e pouco ganho de peso [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 10, p. 1519]].\n\nRepare na semelhança dos nomes: quem engorda e não cresce é o portador de ==pseudo-hipoparatireoidismo==, que tem PTH alto sem efeito.",
+   "B": "**Puberdade precoce, pseudo-hipoparatireoidismo e hipotireoidismo.** A puberdade precoce estraga a lista. Os hormônios sexuais aceleram a maturação dos ossos e o fechamento das epífises [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1442]]. Enquanto isso acontece, a criança tende a ficar alta para a idade.\n\nA baixa estatura pode vir depois, na vida adulta, porque as epífises fecham cedo. Isso é diferente da criança obesa que já está baixa e crescendo devagar no consultório.",
+   "D": "**Hipertireoidismo, puberdade atrasada e insuficiência adrenal.** São quase os opostos das doenças procuradas. No hipotireoidismo o gasto de energia cai e o peso sobe [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1478]]. No hipertireoidismo há emagrecimento, mesmo com mais apetite [[cap. 7, p. 1490]].\n\nDo mesmo modo, sobra de cortisol engorda, e a falta dele, na insuficiência adrenal, costuma vir com perda de peso ou ganho insuficiente [[cap. 9, p. 1507]]. Nenhum item da lista está entre os clássicos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 3 (Distúrbios puberais), cap. 6 (Obesidade endógena), cap. 7 (Doenças da tireoide), cap. 9 (Doenças das suprarrenais) e cap. 10 (Distúrbios do metabolismo do cálcio, fósforo e magnésio)",
+    "pagina": "1442, 1477 a 1479, 1490, 1507 e 1519 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Em cada afirmativa a banca trocou, ou não, uma peça de um texto conhecido. Vale refazer o texto certo e só depois julgar.\n\n### As quatro frases conferidas\n\n| Afirmativa | Veredito | O que está escrito |\n|---|---|---|\n| I. Causa evitável de deficiência mental, 1 em 2 a 4 mil | ==Certa== | Igual ao livro |\n| II. Principal causa é a disormonogênese, com glândula tópica | Errada | É a ==disgenesia== |\n| III. Prognóstico depende do início precoce, triagem é fundamental | ==Certa== | Igual ao livro |\n| IV. Sem aumento de malformações | Errada | ==Há aumento==, sobretudo cardíacas |\n\nAs frases I e III abrem o capítulo do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]].\n\n### Fábrica ausente ou fábrica com defeito\n\n**Disgenesia** é defeito na formação da glândula. Ela pode faltar, ser pequena ou estar fora do lugar. Costuma ser esporádica e responde por 65% dos casos no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]]. No protocolo brasileiro são ==cerca de 85%== [[Ministério da Saúde, PCDT do Hipotireoidismo Congênito, 2021, p. 3]]. O número muda, a ordem não.\n\n**Disormonogênese** é erro na produção do hormônio, por gene defeituoso. A glândula está no lugar e pode crescer, porque o TSH alto a estimula sem parar. Representa em torno de ==15%== dos casos permanentes [[Nelson, 22ª ed., cap. 603, p. 3403]]. Bócio num recém-nascido lembra esse grupo, e também iodo em excesso ou remédio usado pela mãe.\n\n### O que vem junto\n\nCerca de 10% dos afetados têm outra anomalia congênita [[p. 3405]]. O coração lidera, com 3 a 11%, e os rins aparecem em seguida [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]]. Na síndrome de Down, o hipotireoidismo congênito é ==14 a 21 vezes== mais comum [[p. 1484]]. Na prática, confirmar a doença inclui auscultar bem o coração e ter limiar baixo para o ecocardiograma.\n\n### Por que a triagem é insubstituível\n\nO bebê pode parecer saudável enquanto o cérebro já sente falta do hormônio. Quando os sinais ficam claros, parte do dano pode ser definitiva.\n\n> **Na prova:** congênito é principalmente disgenesia; adquirido, em região com iodo, é principalmente HASHIMOTO. E congênito vem com mais malformação cardíaca.",
+  "correta": "**D: Apenas as afirmativas I e III estão corretas.** A I traz a incidência de 1 em 2 mil a 4 mil e o título de principal causa evitável de deficiência mental. A III liga o futuro intelectual à rapidez do tratamento [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]].\n\nUm atalho: a IV é fácil de derrubar por quem conhece a associação com ==cardiopatia==. Sem ela e sem a II, só resta esta opção.",
+  "incorretas": {
+   "A": "**Todas as afirmativas estão corretas.** Exigiria aceitar que glândula tópica e aumentada seja a regra. A maioria dos bebês tem ==glândula ausente, pequena ou fora do lugar== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484]].\n\nTambém exigiria ignorar as malformações cardíacas e renais, que o mesmo capítulo descreve na página seguinte. São duas frases falsas em quatro.",
+   "B": "**Apenas as afirmativas II e III estão corretas.** A III está certa, e isso atrai. A II inverte as causas: a disormonogênese é a segunda, perto de ==15%== dos casos permanentes [[Nelson, 22ª ed., cap. 603, p. 3403]].\n\nA descrição da glândula na II, tópica e às vezes aumentada, combina com a disormonogênese. O erro está só em chamá-la de principal causa, o que torna a frase traiçoeira.",
+   "C": "**Apenas as afirmativas I e IV estão corretas.** A I está certa. A IV nega uma associação bem documentada: cerca de ==10%== têm anomalias, e as cardíacas são as mais comuns [[Nelson, 22ª ed., cap. 603, p. 3405]].\n\nEsta opção ainda deixaria de fora a III, que é a razão de existir do teste do pezinho. Descartar a III seria negar o valor do tratamento cedo."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide)",
+    "pagina": "1484 e 1485 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 603 (Hypothyroidism)",
+    "pagina": "3403 e 3405"
+   },
+   {
+    "livro": "Ministério da Saúde, Protocolo Clínico e Diretrizes Terapêuticas do Hipotireoidismo Congênito",
+    "edicao": "2021 (Portaria Conjunta nº 5)",
+    "capitulo": "Introdução",
+    "pagina": "3"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "Um exame de tireoide alterado nem sempre significa tireoide doente. Vários remédios mexem no resultado, e cada um age em um ponto do caminho entre a hipófise, o sangue e o fígado.\n\n### Quatro pontos onde o remédio interfere\n\n| Mecanismo | Remédios |\n|---|---|\n| Menos TSH liberado | Glicocorticoide, agonista da dopamina, ==análogo da somatostatina== |\n| Mais globulina ligadora | ==Estrógeno== |\n| Menos globulina ligadora | Andrógeno, glicocorticoide |\n| Fígado acelerado | ==Fenobarbital==, fenitoína, carbamazepina |\n\nO quadro do Tratado traz ainda os que atrapalham a síntese, como iodo, amiodarona e lítio, e os que reduzem a absorção da levotiroxina, como ferro e cálcio [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]] [[cap. 7, p. 1488]].\n\n### A globulina ligadora: muda o total, não o livre\n\nA globulina ligadora de tiroxina carrega cerca de ==70% do T4== do sangue. Só a pequena parte livre age nos tecidos, e é ela que a hipófise enxerga [[Nelson, 22ª ed., cap. 602, p. 3402]].\n\n| Situação | T4 total | T4 livre | TSH |\n|---|---|---|---|\n| Globulina alta (estrógeno, gravidez) | Alto | Normal | Normal |\n| Globulina baixa (andrógeno, síndrome nefrótica) | Baixo | Normal | Normal |\n\nAlterar a globulina não causa doença nem pede tratamento [[cap. 602, p. 3402]].\n\n### O fígado acelerado é diferente\n\nFenobarbital e fenitoína estimulam o citocromo P450 e aumentam a eliminação do T4. Aqui pode surgir disfunção verdadeira, em geral ==hipotireoidismo subclínico== [[cap. 603, p. 3409]].\n\nQuem já toma levotiroxina e começa um anticonvulsivante desses pode precisar de novo controle de TSH e ajuste da dose. A oxcarbazepina age por outro caminho: pode causar hipotireoidismo central [[cap. 603, p. 3409]], em que o T4 livre cai e o TSH não sobe.\n\n### Um truque para lembrar\n\n- Somatostatina freia a hipófise.\n- Estrógeno eleva a globulina. Andrógeno abaixa.\n- Fenobarbital gasta o hormônio no fígado.\n\n> **Na prova:** T4 total alterado com T4 livre e TSH normais é problema da proteína que carrega, e não da tireoide. Pergunte pelos remédios.",
+  "correta": "**C: 1 - 4 - 2 - 3.** Análogos da somatostatina diminuem o TSH (1). Fenobarbital aumenta o metabolismo no fígado (4). Estrógeno aumenta a globulina ligadora (2). Andrógeno a reduz (3).\n\nA sequência corresponde ao quadro de medicamentos do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]] [[cap. 7, p. 1488]]. O Nelson confirma os efeitos opostos de estrógeno e andrógeno sobre a globulina [[Nelson, 22ª ed., cap. 602, p. 3402]].",
+  "incorretas": {
+   "A": "**2 - 1 - 3 - 4.** Erra as quatro. Diz que a somatostatina aumenta a globulina, quando ela freia a hipófise. Coloca o fenobarbital como redutor do TSH, mas ele age no fígado, pelo citocromo P450 [[Nelson, 22ª ed., cap. 603, p. 3409]].\n\nTambém faz o estrógeno baixar a globulina e o andrógeno acelerar o fígado. Se você fixar só um par, fixe fenobarbital com fígado: ele já elimina duas alternativas quando se confere a segunda posição.",
+   "B": "**3 - 2 - 1 - 4.** O fenobarbital aparece aqui como quem aumenta a globulina. Esse papel é do estrógeno, da gravidez, da hepatite e de alguns outros remédios [[Nelson, 22ª ed., cap. 602, p. 3402]].\n\nA opção ainda põe o estrógeno como inibidor do TSH. Na prática, o TSH de quem usa anticoncepcional costuma ser normal, porque o T4 livre não muda. O que sobe é o T4 total.",
+   "D": "**2 - 4 - 3 - 1.** Acerta o fenobarbital, na segunda posição, e isso segura o candidato. As outras três estão trocadas.\n\nEstrógeno e andrógeno são o par clássico, com ==efeitos opostos==: o primeiro sobe a globulina e o segundo desce [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1487]]. Quem inverte esse par marca D. E o freio do TSH é da somatostatina, não do andrógeno."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 7 (Doenças da tireoide), Quadro 5",
+    "pagina": "1487 e 1488 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 602 (Disorders of Thyroxine-Binding Globulin) e cap. 603 (Hypothyroidism)",
+    "pagina": "3402 e 3409"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ }
+}
