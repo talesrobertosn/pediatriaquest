@@ -13,7 +13,7 @@ type Ajuda={a:(caminho:string,rotulo:string)=>string;app:(rota:string,rotulo:str
   resumos:()=>string};
 type Curso={caminho:string;nome:string;titulo:string;descricao:string;h1:string;corpo:(h:Ajuda)=>string;perguntas:[string,string][]};
 
-const NAO_E_AULA="<p class=\"aviso\"><strong>O que o Ped Questões é.</strong> Uma plataforma de estudo por questões, resumos e revisão. Não tem videoaula nem turma com calendário. Você pode estudar só por aqui, com os livros ao lado, ou usar junto com o curso que já faz.</p>";
+const NAO_E_AULA="<p class=\"aviso\"><strong>O que o Ped Questões é.</strong> Um banco de questões de pediatria, com resumos e revisão. Não tem videoaula nem turma com calendário. Você pode estudar só por aqui, com os livros ao lado, ou usar junto com o curso que já faz.</p>";
 const SBP='<a href="https://www.sbp.com.br/concursos-de-titulos/" rel="noopener">página de títulos da SBP</a>';
 const passos=(l:string[])=>`<ol class="lista-busca">${l.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 
@@ -45,7 +45,7 @@ export const cursos:Curso[]=[
         [h.a("resumos/","Resumos"),"Ler o essencial de um assunto antes de treinar.","Substituir o livro na dúvida difícil."],
         [h.a("flashcards-de-pediatria/","Flashcards"),"Guardar marcos, critérios e valores.","Treinar o raciocínio do caso clínico."]])
       +`<h2>O que há no Ped Questões</h2><p>São ${maisDeQuestoes} de pediatria, com resumos, flashcards, simulados, calculadoras, caderno de erros e cronograma até a prova.</p>`+h.app("treinar","Experimentar agora")+h.app("planos","Ver os planos"),
-    perguntas:[["O Ped Questões é um curso de pediatria?","Não no formato de aulas com turma. É uma plataforma de estudo por questões, resumos e revisão, que funciona sozinha ou junto com um curso."],
+    perguntas:[["O Ped Questões é um curso de pediatria?","Não no formato de aulas com turma. É um banco de questões de pediatria, com resumos e revisão, que funciona sozinha ou junto com um curso."],
       ["Dá para estudar pediatria sem curso?","Há quem se prepare com livros, provas anteriores e um cronograma. Quem tem dificuldade de organizar a teoria costuma aproveitar melhor as aulas. Nos dois casos, é preciso treinar com questões."],
       ["Posso usar de graça?","Sim. A conta grátis libera questões e flashcards todos os dias, com um limite. A página de planos mostra o que muda na assinatura."]]},
 
@@ -163,9 +163,9 @@ export const cursos:Curso[]=[
 
   {caminho:"o-que-e-o-ped-questoes/",nome:"O que é o Ped Questões",
     titulo:"O que é o Ped Questões (PedQuestões)",
-    descricao:"Ped Questões, PedQuestões ou pedquestoes: a plataforma de estudo de pediatria com questões do TEP, da residência e de concursos. Conheça.",
+    descricao:"Ped Questões, PedQuestões ou pedquestoes: o banco de questões de pediatria com provas do TEP, da residência e de concursos. Conheça.",
     h1:"O que é o Ped Questões",
-    corpo:h=>`<p>O Ped Questões, também escrito PedQuestões ou pedquestoes, é uma plataforma brasileira de estudo de pediatria. O endereço oficial é <strong>pedquestoes.com.br</strong>. Ela é feita pela mesma casa do <a href="https://ortoquestoes.com.br/" rel="noopener">Orto Questões</a>.</p>`
+    corpo:h=>`<p>O Ped Questões, também escrito PedQuestões ou pedquestoes, é um banco de questões de pediatria. O endereço oficial é <strong>pedquestoes.com.br</strong>. Ele é feito pela mesma casa do <a href="https://ortoquestoes.com.br/" rel="noopener">Orto Questões</a>.</p>`
       +`<p>O acervo tem ${maisDeQuestoes}: provas do ${h.a("tep/","TEP")}, da ${h.a("residencia-r4-pediatria/","residência R4")} e ${h.a("residencia-r1-pediatria/","R1")}, do ${h.a("revalida-pediatria/","Revalida e do Enamed")}, de ${h.a("concurso-pediatra/","concursos para pediatra")} e simulados próprios.</p>`
       +h.app("","Entrar no Ped Questões")
       +"<h2>O que você encontra</h2>"+h.lista([h.a("banco-de-questoes-de-pediatria/","Banco de questões de pediatria"),h.a("provas-anteriores/","Provas anteriores com gabarito"),h.a("resumos/","Resumos por assunto"),h.a("flashcards-de-pediatria/","Flashcards com revisão"),h.a("simulado-tep/","Simulados para o TEP"),h.a("calculadoras-pediatricas/","Calculadoras pediátricas"),h.a("vacinas/","Calendário vacinal"),h.a("curso-de-pediatria/","Guia para escolher um curso de pediatria")])

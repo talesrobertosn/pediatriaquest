@@ -13,7 +13,7 @@ export function cabecalho(html:string,p:ReturnType<typeof paginasPublicas>[numbe
     <meta property="og:description" content="${escapar(p.descricao)}">
     <meta property="og:url" content="${info.url}">
     <meta property="og:image" content="${info.image}">
-    <meta property="og:image:alt" content="Biblioteca ilustrada do Ped Questões">
+    <meta property="og:image:alt" content="Biblioteca ilustrada do Ped Questões, banco de questões de pediatria">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ped Questões">
     <meta property="og:locale" content="pt_BR">
