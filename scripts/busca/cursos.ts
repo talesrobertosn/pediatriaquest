@@ -45,7 +45,7 @@ export const cursos:Curso[]=[
         [h.a("resumos/","Resumos"),"Ler o essencial de um assunto antes de treinar.","Substituir o livro na dúvida difícil."],
         [h.a("flashcards-de-pediatria/","Flashcards"),"Guardar marcos, critérios e valores.","Treinar o raciocínio do caso clínico."]])
       +`<h2>O que há no Ped Questões</h2><p>São ${maisDeQuestoes} de pediatria, com resumos, flashcards, simulados, calculadoras, caderno de erros e cronograma até a prova.</p>`+h.app("treinar","Experimentar agora")+h.app("planos","Ver os planos"),
-    perguntas:[["O Ped Questões é um curso de pediatria?","Não no formato de aulas com turma. É um banco de questões de pediatria, com resumos e revisão, que funciona sozinha ou junto com um curso."],
+    perguntas:[["O Ped Questões é um curso de pediatria?","Não no formato de aulas com turma. É um banco de questões de pediatria, com resumos e revisão, que funciona sozinho ou junto com um curso."],
       ["Dá para estudar pediatria sem curso?","Há quem se prepare com livros, provas anteriores e um cronograma. Quem tem dificuldade de organizar a teoria costuma aproveitar melhor as aulas. Nos dois casos, é preciso treinar com questões."],
       ["Posso usar de graça?","Sim. A conta grátis libera questões e flashcards todos os dias, com um limite. A página de planos mostra o que muda na assinatura."]]},
 
