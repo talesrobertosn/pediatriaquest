@@ -133,7 +133,7 @@ ${dados.map(d=>`<script type="application/ld+json">${json(d)}</script>`).join("\
 <article><h1>${escapar(h1)}</h1>
 ${corpo}
 </article></main>
-<footer><nav aria-label="Todas as áreas">${RODAPE.map(([c,r])=>a(c,r)).join("")}</nav><p>Ped Questões, também escrito PedQuestões. Material de estudo para médicos e estudantes de medicina. Não substitui o julgamento clínico.</p></footer>
+<footer><nav aria-label="Todas as áreas">${RODAPE.map(([c,r])=>a(c,r)).join("")}</nav><p>Ped Questões, também escrito PedQuestões: banco de questões de pediatria. Material de estudo para médicos e estudantes de medicina. Não substitui o julgamento clínico.</p></footer>
 </body></html>`});
   }
 
@@ -166,7 +166,7 @@ ${corpo}
 
   pagina("banco-de-questoes-de-pediatria/","Banco de questões de pediatria: TEP, R4, R1 e Revalida",
     `Ped Questões: ${maisDeQuestoes} de pediatria, do TEP, da residência R4 e R1, do Revalida e de concursos, com resumos, flashcards, simulados e calculadoras.`,[],"Banco de questões de pediatria",
-    `<p>O Ped Questões reúne ${maisDeQuestoes} de pediatria, separadas por prova, assunto e ano. Você responde, confere o gabarito da banca e volta ao que errou.</p>`
+    `<p>O Ped Questões reúne ${maisDeQuestoes} de pediatria, separadas por prova, assunto e ano. Você responde, confere o gabarito da banca, lê o comentário quando a questão já tem um e volta ao que errou.</p>`
     +app("treinar","Treinar questões")+"<h2>Escolha pela prova e pelo seu momento</h2>"+quadro
     +"<h2>O que você encontra</h2>"+lista([
       `<strong>Questões do TEP comentadas.</strong> Muitas objetivas já têm comentário com citação dos livros. As provas de outras bancas trazem o gabarito, ainda sem comentário.`,

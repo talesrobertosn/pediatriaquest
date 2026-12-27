@@ -172,7 +172,7 @@ function Topo({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:V
   return <section className="vd-heroi" ref={alvo} aria-labelledby="vd-titulo">
     <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}} draggable={false}/><Brisa tipo="luz"/></div>
     <div className="vd-heroi__texto">
-      <p className="tr-heroi__selo">Planos do Ped Questões</p>
+      <p className="tr-heroi__selo">Planos do Ped Questões, banco de questões de pediatria</p>
       <h1 id="vd-titulo">{nome?nome+", o":"O"} plantão já ocupa o seu dia. <em>O que estudar, deixe com a gente.</em></h1>
       <p className="vd-heroi__lide">Você diz a data da prova e quanto tempo tem. O cronograma monta a lista de cada dia com <strong>{maisDeQuestoes}</strong>, contando os simulados, e você só abre e faz.</p>
     </div>

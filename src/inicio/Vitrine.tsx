@@ -50,7 +50,7 @@ export default function Vitrine({amostra}:{amostra:ReactNode}){
     </section>
 
     <section className="ini-nivel ini-sobre" aria-labelledby="ini-sobre-titulo">
-      <h2 id="ini-sobre-titulo">Ped Questões: questões de pediatria para o TEP, a residência e os concursos</h2>
+      <h2 id="ini-sobre-titulo">Ped Questões: banco de questões de pediatria para o TEP, a residência e os concursos</h2>
       <p>O Ped Questões reúne provas do Título de Especialista em Pediatria, de residência com pré-requisito (R4), de acesso direto (R1), do Revalida, do Enamed e de concursos para pediatra{n?<>, com o TEP de {n.de} a {n.ate}</>:null}.
         Estude por prova ou por tema, revise o que errou e acompanhe o seu desempenho. As {ferramentas.length} calculadoras ainda aguardam revisão clínica.</p>
       <nav aria-label="Conheça o acervo e organize o estudo">

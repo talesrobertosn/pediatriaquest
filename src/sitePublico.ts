@@ -12,7 +12,7 @@ const tituloDoResumo=(t:string)=>[t+": resumo de pediatria"+marca,t+": resumo de
 
 export function paginasPublicas(livros:Livro[]):Pagina[]{
   return [
-    {caminho:"",titulo:"Ped Questões | Pediatria para TEP, R4, Revalida e concursos",descricao:"Ped Questões (PedQuestões): mais de "+milQuestoes+" mil questões de pediatria do TEP, residência R4 e R1, Revalida, concursos e simulados, com resumos e cronograma."},
+    {caminho:"",titulo:"Ped Questões: banco de questões de pediatria para TEP, R4, Revalida e concursos",descricao:"Ped Questões (PedQuestões): banco de questões de pediatria com mais de "+milQuestoes+" mil questões do TEP, R4, R1, Revalida, concursos e simulados. Com cronograma."},
     {caminho:"temas/",titulo:"Temas que mais caem no TEP | Ped Questões",descricao:"Veja quais assuntos apareceram com mais frequência nas provas de Pediatria e escolha o que revisar por área e período."},
     {caminho:"vacinas/",titulo:"Calendário vacinal infantil por idade | Ped Questões",descricao:"Calendário de vacinação da criança por idade para estudo, com PNI, SBP e SBIm lado a lado e a fonte de cada informação."},
     {caminho:"resumos/",titulo:"Resumos de Pediatria para o TEP | Ped Questões",descricao:"Explore a biblioteca por área, encontre um assunto e retome a leitura dos resumos para a prova de título em Pediatria."},
@@ -31,9 +31,9 @@ const outras=new Map<string,string[]>([
   ["emails",["E-mails do site","Escolha quais e-mails do Ped Questões você quer receber."]],
   ["contato",["Contato","Prepare uma mensagem para a equipe."]],
   ["conta",["Minha conta","Acesse sua conta do Ped Questões."]],
-  ["conta/criar",["Criar conta","Cadastre-se para guardar seu progresso."]],
+  ["conta/criar",["Criar conta","Crie sua conta no Ped Questões, banco de questões de pediatria, e guarde seu progresso."]],
   ["admin",["Administração","Painel da equipe do Ped Questões."]],
-  ["planos",["Planos","Conheça os planos do Ped Questões."]],
+  ["planos",["Planos","Conheça os planos do Ped Questões, banco de questões de pediatria."]],
   ["atlas",["Atlas 3D","Explore as estruturas do corpo em três dimensões."]],
   ["sessao",["Sessão de estudo","Continue seu treino de Pediatria."]],
   ["questao",["Questão de Pediatria","Leia a questão e confira as alternativas."]],
