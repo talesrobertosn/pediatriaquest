@@ -1,0 +1,302 @@
+{
+ "1": {
+  "alerta": "A lista da gestante cresceu depois desta prova. O calendário de 2026 inclui a vacina contra o vírus sincicial respiratório, em dose única a cada gestação, a partir da 28ª semana [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 5]]. Também seguem indicadas influenza, covid-19 e hepatite B, se o esquema estiver incompleto [[SBP, Calendário de Vacinação da SBP, 2025, p. 5]]. Entre as opções da questão, a resposta continua a mesma.",
+  "conceito": "Vacinar a gestante é dar ao bebê anticorpos que ele ainda não consegue fabricar. O maior exemplo é a coqueluche, que mata sobretudo nos primeiros meses, antes de o esquema da criança estar completo.\n\n### O que a gestante recebe\n\n| Vacina | Quando |\n|---|---|\n| ==dTpa== | A partir da ==20ª semana==, em toda gestação |\n| Vírus sincicial respiratório | A partir da 28ª semana, em toda gestação |\n| Hepatite B | Qualquer idade gestacional, se esquema incompleto |\n| Influenza | Qualquer idade gestacional, na temporada |\n| Covid-19 | Qualquer idade gestacional |\n\nAs três primeiras estão no calendário do Ministério [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 2, 5 e 7]]. A Sociedade Brasileira de Pediatria reúne a lista completa [[SBP, Calendário de Vacinação da SBP, 2025, p. 5]].\n\n### Por que repetir a dTpa a cada gravidez\n\nA dose é para proteger ==aquele bebê==, e não só a mãe. É preciso que os anticorpos estejam altos quando atravessam a placenta. Por isso, ter recebido na gestação anterior não dispensa a nova dose [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 2]].\n\nQuem perdeu a oportunidade pode receber até ==45 dias depois do parto== [[p. 2]]. Nesse caso, o ganho é indireto: a mãe deixa de ser fonte de infecção.\n\nSem nenhuma dose anterior contra tétano e difteria, a gestante completa três doses: duas de dT e uma de dTpa [[p. 2]].\n\n### A regra das vacinas vivas\n\nVacinas atenuadas são evitadas na gravidez pelo risco teórico para o feto. ==Tríplice viral e varicela são contraindicadas==. O melhor momento para elas é antes de engravidar ou logo após o parto [[Red Book 2024, p. 91]].\n\nA febre amarela é a exceção parcial. Não é de rotina, mas pode ser aplicada quando o risco de exposição é alto [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 34]].\n\n### Dúvidas frequentes no pré-natal\n\nA dTpa, a influenza e a covid-19 podem ser aplicadas ==no mesmo dia==. A dTpa também pode vir logo depois de uma dose recente de dT, sem intervalo mínimo. Nos Estados Unidos, a janela preferida vai de 27 a 36 semanas [[Red Book 2024, p. 89]]. No Brasil, começa antes, na 20ª, e isso reduz a chance de perder a vacina em um parto prematuro.\n\n> **Na prova:** gestante recebe vacina inativada; dTpa em toda gravidez, a partir de 20 semanas.",
+  "correta": "**B: Tétano, difteria e pertussis acelular.** É a dTpa, recomendada de rotina em cada gestação a partir da 20ª semana [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 2]].\n\nEla cumpre os dois objetivos do enunciado. Protege a mãe e passa anticorpos ao recém-nascido, com foco na coqueluche. O componente do tétano ainda previne a forma neonatal da doença.",
+  "incorretas": {
+   "A": "**Varicela.** É vacina de vírus vivo atenuado, contraindicada na gestação [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 30]]. A confusão nasce do fato de a varicela ser grave na gravidez, o que faz a vacina parecer desejável.\n\nPara a gestante suscetível que teve contato com um caso, a proteção vem da imunoglobulina específica, e não da vacina. O ideal é aplicá-la em até 96 horas, com limite de 10 dias [[Red Book 2024, p. 91]].",
+   "C": "**Tríplice viral.** Também contém vírus vivos e está contraindicada na gestação [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 29]]. A rubéola na gravidez é temida pela síndrome congênita, e por isso se cuida da imunidade ==antes==.\n\nA mulher sem proteção deve ser vacinada antes de engravidar ou no pós-parto imediato [[Red Book 2024, p. 91]].",
+   "D": "**Febre amarela.** Não é vacina de rotina da gestante, e a palavra \"rotina\" no enunciado resolve a dúvida. Fica reservada para quem tem ==alto risco de exposição== ao vírus [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 34]].\n\nHá cuidado também na amamentação. Quem amamenta bebê com menos de 6 meses e precisa da vacina suspende o aleitamento por 10 dias. A pergunta a fazer é sobre moradia e viagem, e a decisão pesa o risco da doença contra o da vacina."
+  },
+  "referencias": [
+   {
+    "livro": "Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026",
+    "capitulo": "dTpa, vírus sincicial respiratório, hepatite B e febre amarela",
+    "pagina": "2, 5, 7 e 34"
+   },
+   {
+    "livro": "Calendário de Vacinação da SBP, Sociedade Brasileira de Pediatria",
+    "edicao": "2025",
+    "capitulo": "Notas, vacinação da adolescente gestante",
+    "pagina": "5"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "29 e 30 da edição digital"
+   },
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Immunization in Pregnancy",
+    "pagina": "89 e 91"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "2": {
+  "conceito": "No choque séptico, a primeira hora vale mais que qualquer exame sofisticado. As afirmativas testam três pontos do protocolo pediátrico: quando se morre, quando começar o antibiótico e qual droga escolher.\n\n### A primeira hora\n\n- Reconhecer pela perfusão, pela consciência e pelo pulso. Hipotensão é sinal tardio.\n- Obter acesso venoso ou intraósseo.\n- Colher ==hemocultura antes== do antibiótico, sem atrasar a dose.\n- Iniciar antibiótico em ==até 1 hora== no choque séptico. Na sepse sem choque, o limite é de 3 horas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 14, p. 276]].\n- Dar volume em alíquotas, reavaliando a cada uma.\n\n### A escolha da droga vasoativa\n\n| Situação | Preferir | Em vez de |\n|---|---|---|\n| Baixo débito cardíaco | ==Epinefrina== | Dopamina |\n| Choque hipotensivo | ==Norepinefrina== | Dopamina |\n| Doses altas de catecolamina | Acrescentar vasopressina | Seguir aumentando |\n\nA tabela resume a Campanha de Sobrevivência à Sepse pediátrica [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1191]]. Note que a ==dopamina perdeu o lugar== nas duas primeiras linhas.\n\nA decisão depende do padrão hemodinâmico, do paciente e do que o serviço tem à mão. Na prática, epinefrina ou norepinefrina podem ser a primeira [[p. 1191]].\n\n### Quando ligar e por onde\n\nA infusão começa depois de 40 a 60 mL/kg de volume se a perfusão continuar ruim, ou ==antes disso== se surgirem sinais de sobrecarga [[p. 1191]]. Não é preciso esperar o cateter central. A droga pode correr em veia periférica, com solução mais diluída.\n\n### Por que esse rigor\n\nA mortalidade se concentra no choque refratário e na falência de múltiplos órgãos, que se instalam nas primeiras 48 a 72 horas [[p. 1189]]. O que se faz no começo decide o que acontece nesse período.\n\n### Dois erros comuns\n\n- Dar hidrocortisona a todos. Ela não é recomendada se volume e droga vasoativa já ==restauraram a estabilidade==. Fica para situações como uso crônico de corticoide ou doença das suprarrenais [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 14, p. 277]].\n- Usar etomidato na intubação. Ele não é indicado no choque séptico [[p. 277]].\n\n> **Na prova:** epinefrina para o coração fraco, norepinefrina para a pressão baixa, dopamina só como alternativa.",
+  "correta": "**A: Somente I e II.** A primeira repete a explicação do Tratado sobre a mortalidade nas primeiras 48 a 72 horas [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1189]].\n\nA segunda traz a recomendação de antibiótico na primeira hora do choque, com hemocultura antes, desde que a coleta não atrase a dose [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 14, p. 276]]. A terceira está errada nas duas drogas.",
+  "incorretas": {
+   "B": "**Somente I e III.** Acerta a I e erra ao aceitar a III. Nela, a dopamina aparece no baixo débito, quando a preferida é a ==epinefrina==. A epinefrina aparece no choque hipotensivo, em que se prefere a norepinefrina [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 14, p. 277]].\n\nTambém deixa de fora a II, que é uma das recomendações mais firmes do protocolo. Quem fica entre esta opção e a correta deve olhar só para as drogas.",
+   "C": "**Somente II e III.** Reconhece a importância do antibiótico precoce, mas repete a troca das drogas. O examinador montou a III com nomes conhecidos e lugares errados, para pegar quem lê depressa.\n\nAinda exclui a I, que está correta: a morte na sepse infantil se deve principalmente ao choque refratário e à disfunção de múltiplos órgãos [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1189]].",
+   "D": "**Todas as afirmativas.** Atrai quem aprendeu protocolos antigos, em que a dopamina era a primeira opção para quase todo choque. As recomendações atuais indicam epinefrina ou norepinefrina ==em vez de dopamina== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 12, p. 1191]].\n\nBasta uma afirmativa falsa para derrubar o conjunto, e a III erra as duas associações. A dopamina não está proibida, mas ficou como alternativa."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 14 (Abordagem da sepse e choque séptico na unidade de emergência)",
+    "pagina": "276 e 277 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31 (Terapia intensiva), cap. 12 (Choque séptico)",
+    "pagina": "1189 e 1191 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Fraqueza que sobe pelas pernas, igual dos dois lados e sem reflexos, algumas semanas depois de uma virose. Esse conjunto é a síndrome de GUILLAIN-BARRÉ, e a questão pergunta em que se apoiar no terceiro dia.\n\n### O diagnóstico nos primeiros dias\n\nNa primeira semana, o diagnóstico é fundamental e se baseia ==apenas no quadro clínico==: fraqueza ascendente progressiva com arreflexia [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 10, p. 359]]. Os exames atrasam em relação ao corpo.\n\n| Exame | O que mostra | Quando ajuda |\n|---|---|---|\n| Líquor | Proteína alta com ==células normais== | Em geral a partir da segunda semana |\n| Eletroneuromiografia | Dano da mielina ou do axônio | Mais no prognóstico |\n| Ressonância da coluna | Afasta lesão da medula | Quando há sinais de alarme |\n\nO pico da proteína no líquor só vem entre a quarta e a sexta semana [[p. 359]].\n\n### O gatilho\n\nEm até 4 semanas antes, é comum uma infecção respiratória ou intestinal. Influenza, EPSTEIN-BARR, citomegalovírus, Campylobacter e Mycoplasma são os mais lembrados na criança [[p. 359]]. Os 21 dias do enunciado cabem nesse intervalo.\n\n### O que não pode esperar\n\nA doença pode atingir o diafragma e os nervos que controlam pulso e pressão. Cerca de ==20% precisam de ventilação mecânica== [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 669]]. A criança deve ser internada, com vigilância da respiração, da frequência cardíaca e da pressão.\n\nA imunoglobulina venosa tem benefício quando começa dentro de ==2 semanas== do início da fraqueza [[p. 672]]. Corticoide não é recomendado.\n\n### O que dizer à família\n\nA piora costuma parar em até 9 dias. Depois de um período estável, a melhora começa entre 2 e 4 semanas e pode levar ==meses== [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 10, p. 359]].\n\n### Sinais que apontam para outra doença\n\nNível sensitivo bem definido, perda precoce do controle da urina ou das fezes, reflexos vivos e fraqueza assimétrica [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 670 e 671]]. Nesses casos, a medula precisa ser examinada por ressonância.\n\nToda paralisia flácida aguda deve ser ==notificada==, com coleta de fezes para pesquisa de poliovírus [[p. 668 e 669]].\n\n> **Na prova:** líquor normal na primeira semana não afasta GUILLAIN-BARRÉ.",
+  "correta": "**C: Nessa fase, o diagnóstico deve ser baseado apenas no quadro clínico.** A frase é quase a do Tratado, que orienta usar a fraqueza ascendente com arreflexia na primeira semana [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 10, p. 359]].\n\nCom 3 dias de evolução, os exames ainda podem estar normais. A espera por eles atrasaria a internação e o tratamento.",
+  "incorretas": {
+   "A": "**O líquor deve estar alterado para se ter o diagnóstico.** Troca um apoio por uma exigência. Na primeira semana, ==30 a 50%== dos pacientes ainda têm proteína normal no líquor [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 671]].\n\nA punção pode ser feita para afastar infecção. Células acima de 50 por mm³ fazem pensar em outra causa.",
+   "B": "**Só se pode instituir terapia se a eletromiografia estiver alterada.** O exame não é necessário ao diagnóstico. Serve em casos duvidosos e para estimar a recuperação, melhor nas formas que atingem só a mielina [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 671]].\n\nCondicionar o tratamento a ele faria perder a janela em que a imunoglobulina mais ajuda.",
+   "D": "**Não se pode elaborar nenhuma suspeita diagnóstica.** Os dados são até generosos: criança antes saudável, infecção recente, fraqueza simétrica que sobe e arreflexia. É a apresentação clássica da causa mais comum de paralisia flácida aguda [[Pronto-Socorro USP, 4ª ed., cap. 38, p. 669]].\n\nHá outras hipóteses, como mielite, compressão medular e botulismo. Existir diferencial não impede suspeitar e agir."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 10 (Neuropatias periféricas em crianças e adolescentes)",
+    "pagina": "359 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro, Instituto da Criança e do Adolescente HCFMUSP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 38 (Déficit motor de instalação aguda)",
+    "pagina": "668 a 672 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "Quem trata diabetes tipo 1 vive entre dois riscos. Insulina de menos leva à cetoacidose. Insulina de mais leva à hipoglicemia, e ela é ==a complicação aguda mais comum== do tratamento [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]].\n\n### Três níveis de gravidade\n\n| Nível | Definição |\n|---|---|\n| 1 | Glicemia entre 54 e 70 mg/dL |\n| 2 | Abaixo de ==54 mg/dL==, com ou sem sintomas |\n| 3 | Perda da capacidade cognitiva, coma ou convulsão, com necessidade de ajuda |\n\nA classificação está no Tratado [[p. 1463]]. O nível 3 não usa número: o que o define é ==precisar de outra pessoa==.\n\n### Como a criança mostra\n\n- **Sinais do sistema autônomo:** tremor, suor frio, palidez e palpitação.\n- **Falta de glicose no cérebro:** visão turva, fala arrastada, confusão e convulsão.\n- **Comportamento:** irritação, choro sem consolo e pesadelos.\n\nNa criança pequena, a mudança de comportamento pode ser a única pista. Birra fora de hora pede uma medida de glicemia.\n\n### Quando o risco aumenta\n\nExercício, álcool, episódios graves anteriores e gastroenterite, que reduz a absorção do alimento [[p. 1463]].\n\n### O que fazer\n\nConsciente e capaz de engolir: açúcar de absorção rápida, cerca de ==0,3 g/kg==. Na prática, 3 a 5 g no pré-escolar, 7 a 10 g no escolar e 10 a 15 g no adolescente [[p. 1463]].\n\nInconsciente ou em convulsão: ==nada pela boca==. Em casa, usa-se glucagon intramuscular ou subcutâneo, 1 mg acima de 25 kg e 0,5 mg abaixo desse peso [[p. 1464]]. No hospital, glicose na veia.\n\n### O equilíbrio do tratamento\n\nA meta de hemoglobina glicada abaixo de 7% vale para quem ==não tem risco de hipoglicemia==. Com sensor contínuo, busca-se ficar menos de 4% do tempo abaixo de 70 mg/dL e menos de 1% abaixo de 54 [[p. 1461]]. Um controle perfeito no papel, conseguido à custa de quedas repetidas, não é bom controle.\n\nA família e a escola precisam saber agir. Boa parte da prevenção está em ensinar a reconhecer os primeiros sinais e em ajustar a insulina nos dias de exercício ou de doença.\n\n> **Na prova:** complicação aguda mais comum do tipo 1 em tratamento é a hipoglicemia, e não a cetoacidose.",
+  "correta": "**A: Hipoglicemia.** O Tratado a descreve como a complicação aguda mais comum e lembra que ela responde por parte importante das mortes de crianças com diabetes [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]].\n\nO risco vem do próprio tratamento, que busca glicemias próximas do normal. Por isso medir a glicose várias vezes ao dia faz parte da rotina, com atenção extra depois do exercício e à noite.",
+  "incorretas": {
+   "B": "**Acidente vascular cerebral.** A doença dos grandes vasos entra nas ==complicações crônicas==, que se constroem ao longo de anos de diabetes. Na criança, o rastreamento da doença dos grandes vasos começa aos 11 anos e se volta para pressão arterial e perfil lipídico [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1465]].\n\nUm déficit neurológico súbito em criança com diabetes deve primeiro levar à medida da glicemia.",
+   "C": "**Crise convulsiva.** É a alternativa que mais confunde, porque ocorre de verdade. Só que ela é ==consequência== da hipoglicemia grave, o nível 3, e não uma complicação separada e mais frequente [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1463]].\n\nConvulsão em criança com diabetes pede glicemia capilar na hora, porque a causa pode ser corrigida em minutos.",
+   "D": "**Úlceras em membros inferiores.** Dependem de neuropatia e de má circulação, problemas crônicos ligados ao tempo de doença e ao controle ruim. O rastreamento da neuropatia começa aos 11 anos, com 2 a 5 anos de diabetes [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1465]].\n\nNão são complicação aguda, o que já elimina a opção pela leitura do enunciado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1463 a 1465 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "Cardiopatia congênita fica mais fácil quando se segue o caminho do sangue. Duas perguntas organizam quase tudo: o sangue sem oxigênio chega à aorta? E passa sangue demais ou de menos pelo pulmão?\n\n### As duas perguntas em uma tabela\n\n| Grupo | Direção da mistura | Fluxo no pulmão | Exemplo |\n|---|---|---|---|\n| Cianótica com pouco fluxo | ==Direita para esquerda== | Baixo | Tetralogia de FALLOT |\n| Cianótica com muito fluxo | Direita para esquerda | Alto | Transposição com comunicação interventricular |\n| Acianótica com mistura | ==Esquerda para direita== | Alto | Comunicação interventricular |\n| Acianótica obstrutiva | Sem mistura | Normal | Coarctação da aorta |\n\nToda cianótica tem, ==obrigatoriamente==, passagem de sangue venoso para o lado arterial. O fluxo pulmonar é que varia, conforme haja ou não estenose pulmonar [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1203]].\n\n### O que isso muda na clínica\n\nA cianótica com pouco fluxo mostra a cor azulada e pode ter crises de cianose. A que manda muito sangue ao pulmão mostra ==insuficiência cardíaca==: cansaço nas mamadas, suor e ganho ruim de peso.\n\nA cianose só costuma ser vista com saturação abaixo de ==85%==, e é mais difícil de perceber na pele negra [[p. 1203]]. O oxímetro de pulso cobre essa falha do olho.\n\n### Pulsos: parte obrigatória do exame\n\nPulso amplo no braço e fino ou ausente na perna torna a coarctação da aorta ==praticamente certa== [[p. 1209]]. Palpar os femorais em toda consulta do recém-nascido e do lactente custa segundos.\n\n### Mãe com diabetes\n\nO risco sobe para quatro problemas: ==transposição das grandes artérias==, comunicação interventricular, persistência do canal arterial e miocardiopatia hipertrófica [[p. 1203]].\n\n### Dois números úteis\n\nEntre as cardiopatias que se manifestam com insuficiência cardíaca, a comunicação interventricular lidera, com cerca de 42% dos casos [[cap. 2, p. 1212]]. No recém-nascido azul, o teste com oxigênio a 100% ajuda: uma pressão de oxigênio ==acima de 250 mmHg== afasta, na prática, a cardiopatia cianótica [[cap. 2, p. 1211]].\n\n> **Na prova:** cianótica tem desvio da direita para a esquerda; braço contra perna denuncia coarctação.",
+  "correta": "**A: As cardiopatias cianóticas apresentam shunt da direita para a esquerda.** O Tratado diz que essa mistura é obrigatória nesse grupo [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1203]].\n\nA frase vale tanto para as que têm pouco fluxo pulmonar quanto para as que têm muito. É por isso que ela resiste a qualquer exemplo.",
+  "incorretas": {
+   "B": "**As cardiopatias acianóticas apresentam baixo fluxo pulmonar.** Está invertido. As acianóticas mais comuns, como a comunicação interventricular, desviam sangue da esquerda para a direita e ==aumentam== o fluxo no pulmão, com insuficiência cardíaca [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1202]].\n\nO baixo fluxo pulmonar é típico de cianóticas com estenose pulmonar, como a tetralogia de FALLOT.",
+   "C": "**Coarctação diagnosticada pela diferença de pulsos entre direita e esquerda.** A lembrança de comparar pulsos é boa, mas o eixo está errado. Compara-se ==membro superior com membro inferior== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1209]].\n\nO estreitamento fica na aorta, em geral depois da saída dos vasos do braço. O sangue chega bem em cima e mal embaixo. No recém-nascido, a forma grave pode se revelar como choque quando o canal arterial fecha [[cap. 2, p. 1212]].",
+   "D": "**Estenose pulmonar e comunicação interventricular em filhos de mãe diabética.** Metade verdadeira. A comunicação interventricular está na lista, mas a estenose pulmonar não. No lugar dela aparecem transposição das grandes artérias, canal arterial e miocardiopatia hipertrófica [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1203]].\n\nO exame a pedir para esse bebê, diante de sopro ou sinais cardíacos, é o ecocardiograma."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 1 (Avaliação clínica do sistema cardiovascular na criança)",
+    "pagina": "1202, 1203 e 1209 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 2 (Principais cardiopatias congênitas)",
+    "pagina": "1211 e 1212 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "6": {
+  "alerta": "O gabarito segue o Tratado da SBP, que transfunde na síndrome hemolítico-urêmica com hemoglobina abaixo de 6 g/dL ou hematócrito abaixo de 18% [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]]. O Nelson usa corte um pouco mais alto, de 7 g/dL, ao tratar da lesão renal aguda [[Nelson, 22ª ed., cap. 572, p. 3246]]. Nenhuma alternativa traz esse valor.",
+  "conceito": "Na síndrome hemolítico-urêmica a anemia chega de repente e assusta. Mesmo assim, a regra é transfundir pouco e tarde, porque o rim que não urina transforma sangue em sobrecarga.\n\n### O que está acontecendo\n\nA doença junta três achados: anemia hemolítica microangiopática, plaquetas baixas e lesão renal aguda. As hemácias se partem ao passar por pequenos trombos nos capilares. Por isso o esfregaço mostra ==esquizócitos==, com teste de COOMBS negativo e hemoglobina em geral abaixo de 8 g/dL [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 106]].\n\nA maioria dos casos segue uma diarreia por Escherichia coli produtora de toxina Shiga [[Pronto-Socorro USP, 4ª ed., cap. 60, p. 1103]].\n\n### Quando e como transfundir\n\n| Produto | Indicação | Cuidado |\n|---|---|---|\n| Hemácias | Hemoglobina ==abaixo de 6== ou hematócrito ==abaixo de 18== | Alvo de 8 a 9 g/dL, sem buscar o normal |\n| Plaquetas | Sangramento ativo ou procedimento invasivo | Evitar só pelo número |\n\nOs critérios são do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]]. Cerca de ==80%== dos pacientes acabam precisando de hemácias.\n\nDois detalhes de segurança:\n\n- Quem está em diálise recebe o sangue ==durante a sessão==, para retirar o excesso de volume.\n- O concentrado deve ser desleucocitado. Isso evita formar anticorpos em uma criança que talvez precise de transplante renal [[p. 107]].\n\n### O resto do tratamento é suporte\n\nBalanço hídrico rigoroso, peso diário e controle da pressão. Se há oligúria, restringem-se líquidos. A furosemida raramente reverte o quadro, e insistir nela não deve atrasar a diálise [[p. 107]].\n\nAs plaquetas melhoram primeiro, em 7 a 10 dias. O rim leva em média 2 semanas [[p. 108]].\n\n### Antes da síndrome aparecer\n\nBoa hidratação durante a diarreia parece reduzir o risco. Com antibiótico na fase de diarreia com sangue por essa bactéria, alguns estudos viram ==mais casos== da síndrome, embora os dados não sejam uniformes [[p. 107]]. Plasmaférese e corticoide não superaram o tratamento de suporte.\n\n> **Na prova:** hemácias só abaixo de 6 g/dL ou 18%, com alvo de 8 a 9; plaquetas só se sangrar ou operar.",
+  "correta": "**C: 6 | 18.** São os dois números do capítulo de síndrome hemolítico-urêmica do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]].\n\nO motivo do corte baixo é ==evitar sobrecarga cardiopulmonar==. A criança costuma estar com pouca urina e pressão alta, e cada bolsa acrescenta volume. Repare também que hematócrito é cerca de três vezes a hemoglobina, relação que se mantém em todas as opções.",
+  "incorretas": {
+   "A": "**10 | 30.** É um limite alto demais. Quase todos os pacientes seriam transfundidos sem necessidade, já que a hemoglobina costuma cair abaixo de 8 g/dL [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 106]].\n\nEsse valor passa inclusive do ==alvo depois da transfusão==, que é de 8 a 9 g/dL. Tentar chegar ao normal favorece hipertensão e congestão. O 10 é um número conhecido de outras indicações, como a do recém-nascido em ventilação, e daí vem a confusão.",
+   "B": "**8 | 24.** Confunde o ponto de partida com o ponto de chegada. O 8 aparece no Tratado como hemoglobina típica da doença e como início da faixa que se deseja atingir ==após== a transfusão [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]].\n\nUsá-lo como gatilho aumentaria o volume infundido e a exposição a doadores em quem pode vir a precisar de transplante. Uma criança estável com 7,5 g/dL pode ser observada, com novo hemograma em poucas horas.",
+   "D": "**5 | 15.** Vai para o outro extremo e espera demais. Entre 5 e 6 g/dL, a transfusão já está indicada, e a queda na doença costuma ser rápida [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]].\n\nVale ainda olhar a criança, e não só o número. A decisão de transfundir alia sempre o critério clínico ao laboratorial [[seção 27, cap. 6, p. 741]]. Quem já mostra repercussão não deve esperar um número menor."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22 (Nefrologia), cap. 3 (Síndrome hemolítico-urêmica)",
+    "pagina": "106 a 108 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 6 (Medicina transfusional em pediatria)",
+    "pagina": "741 e 743 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro, Instituto da Criança e do Adolescente HCFMUSP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 60 (Síndrome hemolítico-urêmica)",
+    "pagina": "1103 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 572 (Renal Failure)",
+    "pagina": "3246"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Duas fórmulas parecidas, e a diferença entre elas é de meio milímetro. A questão entrega a chave na palavra ==balonete==.\n\n### As fórmulas\n\n| Tubo | Diâmetro interno, em mm | Aos 4 anos |\n|---|---|---|\n| Sem balonete | Idade ÷ 4 + 4 | 5,0 |\n| ==Com balonete== | Idade ÷ 4 + ==3,5== | ==4,5== |\n\nElas valem para maiores de 2 anos [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 169]] e se repetem no livro de pronto-socorro da USP [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 116]].\n\nO Nelson chega ao mesmo lugar por outro caminho: calcula o tubo sem balonete e ==desconta 0,5 mm== quando há balonete [[Nelson, 22ª ed., cap. 79, p. 559]]. O balonete ocupa espaço em volta do tubo, e isso explica o desconto.\n\n### Antes dos 2 anos, use a tabela\n\n| Idade | Sem balonete | Com balonete |\n|---|---|---|\n| Recém-nascido a termo | 3,0 | Pouco usado |\n| 1 mês a 1 ano | 3,5 | 3,0 |\n| 1 a 2 anos | 4,0 | 3,5 |\n\nOs valores são da mesma página do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 169]].\n\n### Por que preferir o balonete aqui\n\nOs tubos com balonete têm ==menos extubação acidental== e protegem mais contra aspiração [[p. 169]]. Na COVID-19 há mais um motivo. A intubação gera aerossol, e a recomendação é ==priorizar o tubo com balonete==, chamar quem tem mais experiência e evitar desconexões do circuito [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 44]].\n\n### Até onde introduzir\n\nA profundidade, em centímetros, é cerca de ==três vezes o diâmetro interno== [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 116]]. Para um tubo de 4,5, a marca fica perto de 13,5 cm no lábio.\n\nA posição se confirma com o gás carbônico exalado, por capnografia ou capnometria [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 169]]. A ausculta dos dois lados e a radiografia completam a checagem.\n\n### Na bancada\n\nA fórmula é uma ==estimativa==. Deixe à mão um tubo meio número menor e outro meio número maior antes de começar, além de aspirador, máscara com bolsa e um plano para o caso de falha.\n\n> **Na prova:** com balonete, some 3,5; sem balonete, some 4.",
+  "correta": "**C: 4.5.** A conta é 4 ÷ 4 + 3,5 = ==4,5 mm== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 169]].\n\nO diagnóstico de COVID-19 não muda o cálculo do tamanho. Ele reforça a escolha pelo balonete e os cuidados de proteção da equipe durante o procedimento. Fazer a conta em voz alta, com a idade confirmada pela família, evita erro na hora da pressa.",
+  "incorretas": {
+   "A": "**5.5.** Não sai de nenhuma das duas fórmulas aos 4 anos. Com balonete, 5,5 corresponde a uma criança de ==8 anos==: 8 ÷ 4 + 3,5 [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 116]].\n\nUm tubo grande demais não deve ser empurrado contra resistência. Se o calculado não passa com facilidade, troca-se por um meio número menor. O 5,5 seria um número inteiro acima do correto, distância que nenhuma variação entre crianças da mesma idade justifica de saída.",
+   "B": "**5.0.** É a errada clássica, porque é o resultado certo para o tubo ==sem balonete==: 4 ÷ 4 + 4 [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 169]]. Quem decorou só essa fórmula cai aqui.\n\nO enunciado pede o tubo com balonete, e o desconto de 0,5 mm leva ao 4,5 [[Nelson, 22ª ed., cap. 79, p. 559]]. Sem ler essa palavra, a conta sai perfeita e a resposta sai errada.",
+   "D": "**4.0.** Fica meio número abaixo do calculado. Aos 4 anos, seria apenas a opção de reserva, caso o 4,5 não passe. Com balonete, 4,0 é o tamanho de uma criança de cerca de ==2 anos==: 2 ÷ 4 + 3,5 [[Pronto-Socorro USP, 4ª ed., cap. 4, p. 116]].\n\nA banca pediu o tamanho \"a ser estimado e selecionado\", ou seja, o da fórmula. O 4,0 fica ao lado, sobre a mesa, porque a via aérea varia entre crianças da mesma idade [[Nelson, 22ª ed., cap. 79, p. 559]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "169 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro, Instituto da Criança e do Adolescente HCFMUSP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 4 (Sequência rápida de intubação)",
+    "pagina": "116 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 79 (Pediatric Emergencies and Resuscitation)",
+    "pagina": "559"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "44"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "O bebê ficou roxo, mole, parou de respirar por alguns segundos e voltou ao normal. Chega ao pronto-socorro sorrindo. BRUE é o nome desse susto quando, depois de boa conversa e bom exame, ninguém encontra a causa.\n\n### O que precisa estar presente\n\nEvento ==súbito, breve e já resolvido==, em menor de 1 ano, com pelo menos um destes:\n\n- palidez ou cianose;\n- respiração ausente, fraca ou irregular;\n- mudança marcada do tônus, para mais ou para menos;\n- alteração da resposta a estímulos.\n\nA definição é a mesma no Nelson [[Nelson, 22ª ed., cap. 424, p. 2541]] e no livro da USP, que acrescenta a duração: até 1 minuto, em geral de 20 a 30 segundos [[Pronto-Socorro USP, 4ª ed., cap. 27, p. 471]].\n\nÉ ==diagnóstico de exclusão==. Se a história mostra engasgo com leite ou bronquiolite, o nome correto é o da causa.\n\nA maioria desses bebês está bem na avaliação, e o risco de doença grave por trás do evento é ==muito baixo== [[p. 471]].\n\n### Separar o risco\n\n| Baixo risco: todos os critérios | Alto risco: basta um |\n|---|---|\n| Mais de ==60 dias== de vida | 60 dias ou menos |\n| Nasceu com 32 semanas ou mais e tem 45 ou mais de idade corrigida | Prematuro abaixo desses limites |\n| Primeiro episódio | Episódio repetido |\n| Menos de 1 minuto | 1 minuto ou mais |\n| Sem reanimação por profissional | Precisou de reanimação |\n| História e exame sem alerta | Achado suspeito |\n\nOs critérios estão no Nelson [[Nelson, 22ª ed., cap. 424, p. 2541]] e no livro da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 9, p. 95]].\n\n### O que fazer\n\nNo baixo risco, observar por ==1 a 4 horas== com oximetria, repetir o exame e dar alta com reavaliação em 24 horas [[Pronto-Socorro USP, 4ª ed., cap. 27, p. 476]]. No alto risco, internar, monitorar e investigar conforme a história.\n\nEm qualquer grupo, pense em ==maus-tratos==. Relato que muda, hematoma em bebê que ainda não anda e demora em procurar ajuda pedem investigação [[Nelson, 22ª ed., cap. 424, p. 2543]].\n\n> **Na prova:** BRUE é só em menor de 1 ano, dura menos de 1 minuto e não tem causa encontrada.",
+  "correta": "**A: Ser limitado ao primeiro ano de vida.** O limite de idade faz parte da definição e é uma das diferenças em relação ao termo antigo, ALTE, que não fixava idade [[Pronto-Socorro USP, 4ª ed., cap. 27, p. 471 e 472]].\n\nUm episódio igual em criança de 2 anos precisa de outro nome e de outra lista de causas. A mudança de termo também tornou o conceito mais restrito: quem define o evento passou a ser o médico, depois de avaliar, e não o susto de quem viu.",
+  "incorretas": {
+   "B": "**Obrigatoriedade de investigação laboratorial ou radiológica.** O diagnóstico é ==clínico==, feito por história e exame físico [[Urgências e emergências pediátricas 2023 Soperj, cap. 9, p. 96]]. No baixo risco, a maior parte dos exames não é necessária e só aumenta custo e ansiedade [[Pronto-Socorro USP, 4ª ed., cap. 27, p. 475]].\n\nO eletrocardiograma pode ser considerado, por ser simples e ajudar a afastar arritmias. Pesquisa de coqueluche cabe no bebê exposto ou sem vacina [[Nelson, 22ª ed., cap. 424, p. 2544]].",
+   "C": "**Aumento significativo no risco de síndrome de morte súbita.** Essa era a crença da época em que se falava em \"quase morte súbita\". Não se conseguiu mostrar relação clara entre as duas condições [[Pronto-Socorro USP, 4ª ed., cap. 27, p. 473]].\n\nUm dado convence: a campanha para o bebê dormir de barriga para cima reduziu a morte súbita, mas ==não reduziu== esses eventos [[p. 474]].",
+   "D": "**Indicação absoluta de internação hospitalar.** A palavra \"absoluta\" derruba a frase. A internação é para o grupo de ==alto risco==. No baixo risco, manter o bebê internado só para observar traz mais dano que benefício [[Pronto-Socorro USP, 4ª ed., cap. 27, p. 475]].\n\nA observação curta no pronto-socorro resolve, desde que haja retorno garantido em 24 horas [[p. 476]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro, Instituto da Criança e do Adolescente HCFMUSP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 27 (Evento inexplicável breve resolvido)",
+    "pagina": "471 a 476 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 424 (Brief Resolved Unexplained Events and Other Acute Events in Infants)",
+    "pagina": "2541, 2543 e 2544"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 9 (Evento inexplicado, breve e resolvido)",
+    "pagina": "95 e 96"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Cada geração de cefalosporina ganhou algo e perdeu algo. A quarta tentou juntar o melhor das anteriores: a força contra estafilococo da primeira e a força contra Gram-negativo da terceira.\n\n### O que o cefepime cobre\n\n- Cocos Gram-positivos, incluindo estafilococo ==sensível à oxacilina== e estreptococos.\n- Bastonetes Gram-negativos intestinais, como E. coli e Klebsiella.\n- ==Pseudomonas aeruginosa==, com atividade semelhante à da ceftazidima.\n\nTambém atravessa bem a barreira do cérebro e serve para infecções do sistema nervoso central [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1850]].\n\n### O que ele não cobre\n\nEnterococo, estafilococo resistente à oxacilina e anaeróbios do grupo do Bacteroides fragilis [[p. 1850]]. Essa lista é o que mais cai em prova.\n\n| Germe | Primeira | Ceftriaxona | Ceftazidima | Cefepime |\n|---|---|---|---|---|\n| Estafilococo sensível à oxacilina | Boa | Limitada | Limitada | Boa |\n| Pseudomonas | Não | Não | Boa | ==Boa== |\n| Estafilococo resistente à oxacilina | Não | Não | Não | Não |\n| Enterococo | Não | Não | Não | Não |\n\nA regra para o enterococo é geral: fora a quinta geração, ==nenhuma cefalosporina== age contra ele [[p. 1848]].\n\n### Quando usar\n\nAs situações típicas são sepse grave no hospital, sepse tardia do recém-nascido, infecção abdominal e ==neutropenia febril== [[p. 1850]].\n\nA dose geral é de 50 mg/kg a cada 12 horas. Em neutropenia febril, meningite e infecção grave, passa a ==50 mg/kg a cada 8 horas==, com máximo de 2 g por dose [[p. 1850]].\n\n### Dois cuidados\n\nO rim elimina o remédio. Na insuficiência renal, o acúmulo aumenta o risco de ==toxicidade no cérebro==, e o uso deve ser evitado [[p. 1850]]. Sonolência ou convulsão em quem recebe cefepime e tem rim doente deve levantar essa hipótese.\n\nAs bactérias que produzem betalactamase de espectro estendido também resistem a ele. Nesses casos, os carbapenêmicos têm papel importante [[cap. 3, p. 1872]].\n\n> **Na prova:** cefepime pega Pseudomonas, mas não pega enterococo nem estafilococo resistente à oxacilina.",
+  "correta": "**C: Pseudomonas aeruginosa.** O Tratado compara a atividade do cefepime contra esse germe à da ceftazidima [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1850]]. O Nelson registra o mesmo e acrescenta a boa ação contra estafilococo sensível à meticilina [[Nelson, 22ª ed., cap. 225, p. 1674]].\n\nÉ por isso que o cefepime é opção de início na febre do paciente com neutrófilos baixos, no lugar da ceftazidima, que cobre mal os estafilococos.",
+  "incorretas": {
+   "A": "**Enterococos sp.** O cefepime ==não trata enterococo== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1850]]. Essa é uma falha das cefalosporinas usadas no dia a dia, e não só da quarta geração.\n\nNa suspeita de enterococo, a escolha recai em outra classe. O E. faecalis costuma ser sensível à ampicilina, enquanto a maioria dos E. faecium é resistente [[Nelson, 22ª ed., cap. 225, p. 1674]].",
+   "B": "**Staphylococcus aureus (MRSA).** A sigla entre parênteses muda a resposta. O cefepime age contra o estafilococo sensível à oxacilina, e não contra o resistente [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1850]].\n\nEntre as cefalosporinas, só as de ==quinta geração== foram criadas para esse germe [[p. 1850]]. A ceftarolina e o ceftobiprole são os exemplos citados no Tratado [[p. 1851]]. Quem marca esta opção costuma lembrar que o cefepime cobre estafilococo, mas esquece de qual tipo.",
+   "D": "**Todas as alternativas.** Seduz pela fama de antibiótico de amplo espectro. Amplo, porém, não quer dizer completo: enterococo e MRSA estão citados nominalmente entre os que ele ==não trata== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 2, p. 1850]].\n\nConfiar em cobertura total pode deixar sem tratamento justamente uma infecção de cateter por germe resistente. Antes de marcar \"todas\", vale testar a opção mais improvável da lista. Aqui, a sigla MRSA já resolve."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 2 (Antimicrobianos) e cap. 3 (Controle de bactérias multirresistentes)",
+    "pagina": "1848 a 1851 e 1872 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 225 (Principles of Antibacterial Therapy)",
+    "pagina": "1674"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "A fase de reparação tem uma meta simples: devolver em poucas horas a água e o sal que a criança já perdeu. O que ela continua perdendo é somado à parte.\n\n### A conta\n\n| Fonte | Volume | Tempo |\n|---|---|---|\n| Tratado da SBP | ==50 a 100 mL/kg== | 2 a 4 horas |\n| Ministério da Saúde, plano B | 50 a 100 mL/kg, média de ==75== | 4 a 6 horas |\n| Pronto-Socorro da USP | 75 mL/kg | 4 horas |\n\nAs fontes concordam no volume e variam pouco no tempo [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]] [[Ministério da Saúde, Manejo do paciente com diarreia, p. 1]] [[Pronto-Socorro USP, 4ª ed., cap. 32, p. 565]]. Quatro horas é o ponto em que todas se encontram.\n\nUm lactente de 8 kg recebe, em média, 600 mL. Dividido em 4 horas, dá 150 mL por hora, ou uma colher de chá a cada 2 minutos.\n\n### O que se soma por fora\n\nPara cada vômito, 2 a 5 mL/kg. Para cada evacuação líquida, 10 mL/kg [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]]. O enunciado avisou que essas perdas não entram na conta.\n\n### Como oferecer\n\n- Soro de reidratação oral, em ==pequenas quantidades e com frequência==, de colher, copo ou seringa.\n- Leite materno mantido o tempo todo.\n- Nada de refrigerante, suco adoçado ou chá no lugar do soro.\n- Criança no serviço de saúde até os sinais desaparecerem.\n\nO volume calculado é só o ponto de partida. A quantidade final depende da ==sede== e do exame [[Ministério da Saúde, Manejo do paciente com diarreia, p. 1]].\n\n### Por que o soro tem sal e açúcar\n\nA fórmula preconizada tem ==75 mmol/L de sódio e 75 de glicose==. Comparada à antiga, mais concentrada, reduz vômitos, volume e duração da diarreia [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]]. Água pura ou suco não fazem esse papel.\n\n### Se não der certo\n\nVômito persistente permite uma dose de ondansetrona a partir dos 6 meses. Se a criança continua desidratada, a etapa seguinte é a ==sonda nasogástrica==, e não a veia. A via venosa fica para a desidratação grave, a alteração da consciência ou a falha da via oral [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].\n\n> **Na prova:** plano B é 50 a 100 mL/kg em cerca de 4 horas, no serviço de saúde e pela boca.",
+  "correta": "**C: 50-100 mL/kg num período de 4 horas.** Coincide com a recomendação do Tratado para desidratação leve a moderada, de 50 a 100 mL/kg em 2 a 4 horas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].\n\nO volume corresponde ao déficit esperado, já que essa faixa de desidratação vai até cerca de 10% do peso. Perder 5 a 10% significa perder 50 a 100 mL por quilo.",
+  "incorretas": {
+   "A": "**20-50 mL/kg num período de 4 horas.** Acerta o tempo e erra o volume. Com essa oferta, uma criança que perdeu 7% do peso, ou 70 mL/kg, sairia ==ainda desidratada== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].\n\nO 20 lembra a expansão venosa do choque, que é outra situação. Lá o volume é por etapa rápida, repetida conforme a resposta. Aqui a criança está desidratada, mas com boa perfusão, e o caminho é a boca.",
+   "B": "**20-50 mL/kg num período de 8 horas.** Soma os dois erros: pouco volume e tempo longo. Em 8 horas, um lactente com diarreia pode perder pelas fezes mais do que recebeu.\n\nA reidratação oral bem feita é ==rápida==, e a criança é examinada várias vezes nesse intervalo. O cartaz do Ministério prevê encaminhar ao hospital quem não melhorou depois de 6 horas de tratamento [[Ministério da Saúde, Manejo do paciente com diarreia, p. 1]].",
+   "D": "**50-100 mL/kg num período de 8 horas.** É a mais próxima da correta, porque o volume está certo. O dobro do tempo, porém, prolonga a desidratação e o jejum, que só se justifica nessa fase [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 8, p. 222]].\n\nTerminar a reparação cedo permite voltar logo à alimentação habitual, etapa importante da recuperação. Se em 8 horas a criança ainda precisasse de soro para reparar, o plano já deveria ter mudado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 8 (Desidratação e distúrbios eletrolíticos)",
+    "pagina": "222 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1571 da edição digital"
+   },
+   {
+    "livro": "Manejo do paciente com diarreia, Ministério da Saúde",
+    "edicao": "Cartaz em vigor",
+    "capitulo": "Plano B",
+    "pagina": "1"
+   },
+   {
+    "livro": "Pronto-Socorro, Instituto da Criança e do Adolescente HCFMUSP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 32 (Diarreia aguda)",
+    "pagina": "565 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-27",
+  "conferido": false
+ }
+}
