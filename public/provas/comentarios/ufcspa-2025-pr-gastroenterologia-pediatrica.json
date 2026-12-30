@@ -1,0 +1,391 @@
+{
+ "1": {
+  "conceito": "Se o hemograma desse paciente viesse com hemoglobina normal, você afastaria uma hemorragia importante? A melena começou há apenas quatro horas. Para interpretar a primeira coleta, vale lembrar a diferença entre a quantidade de hemácias que o paciente perdeu e a concentração de hemoglobina no sangue que ainda circula.\n\n### Por que a hemoglobina pode enganar nas primeiras horas?\n\nEm uma hemorragia aguda, perdem-se hemácias e plasma ao mesmo tempo. Imagine retirar parte de uma mistura homogênea. O volume restante diminui, mas a concentração dos componentes pode mudar muito pouco. Com a reposição do volume plasmático, a redução da massa de hemácias fica mais evidente na medida da concentração. O Tratado faz essa ressalva ao discutir o hematócrito inicial [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 10, p. 235]].\n\nPor isso, ==hemoglobina inicial preservada não exclui perda sanguínea relevante==. Ainda assim, o hemograma deve ser solicitado. Ele fornece uma referência para as medidas seguintes e permite conhecer a contagem de plaquetas [[Pronto-Socorro USP, 4ª ed., cap. 34, p. 597]].\n\n### O que avaliar neste momento?\n\nO paciente tem frequência cardíaca de 98 bpm e pressão arterial de 135/69 mmHg. Não há hipotensão documentada. Examine a perfusão, avalie o nível de consciência e acompanhe a evolução do pulso e da pressão. Uma medida isolada pode perder a transição de um estado compensado para instabilidade circulatória [[Pronto-Socorro USP, 4ª ed., cap. 34, p. 596]].\n\n### Onde procurar a origem da melena?\n\nAs fezes enegrecidas e viscosas da melena contêm sangue digerido. Uma origem alta é provável, e o uso frequente de anti-inflamatórios não esteroides chama a atenção para lesão erosiva ou úlcera péptica [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 10, p. 234]].\n\nA endoscopia digestiva alta pode identificar a fonte e permitir hemostasia. Na hemorragia alta não varicosa do adulto internado, a diretriz europeia da ESGE, atualização de 2021, página digital 2, orienta endoscopia precoce, nas primeiras 24 horas da apresentação, depois da estabilização inicial. A atualização de 2026, página digital 7, reserva a antecipação emergencial para situações como instabilidade persistente apesar da ressuscitação.\n\n> **Na prova:** use ==pulso, pressão e perfusão para avaliar a repercussão imediata==. O hemograma ganha valor quando interpretado junto com o tempo de evolução e as medidas seriadas.",
+  "correta": "**D: frequência cardíaca e pressão arterial orientam a avaliação inicial, enquanto a hemoglobina pode demorar a cair.** O intervalo desde a primeira melena é curto. A redução do volume circulante pode ter repercussão clínica antes que se documente uma queda importante da concentração de hemoglobina [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 10, p. 235]].",
+  "incorretas": {
+   "A": "**Não existem escores prognósticos.** Há escores para estimar risco na hemorragia digestiva alta. O de ROCKALL foi estudado para prever ressangramento e mortalidade, conforme a diretriz SIGN 105, página digital 12. A ESGE de 2021, página digital 2, também recomenda o de GLASGOW-BLATCHFORD na estratificação antes da endoscopia.",
+   "B": "**Endoscopia obrigatória nas primeiras seis horas.** A escolha do exame é adequada. O prazo obrigatório é o problema. Não se descreve instabilidade persistente apesar de reposição volêmica que justifique impor uma janela emergencial de seis horas, conforme a atualização da ESGE de 2026, página digital 7.",
+   "C": "**Melena como sinal de sangramento baixo.** A lista da própria alternativa inclui lesões do esôfago e do estômago, ambas fontes de sangramento alto. O antecedente de uso de anti-inflamatórios reforça a necessidade de investigar úlcera ou gastrite erosiva em um paciente com eliminação de sangue digerido [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 10, p. 234]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 10 (Hemorragia digestiva alta e baixa)",
+    "pagina": "234 e 235"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 34 (Hemorragia digestiva)",
+    "pagina": "596 e 597"
+   },
+   {
+    "livro": "European Society of Gastrointestinal Endoscopy",
+    "edicao": "Atualizações de 2021 e 2026",
+    "capitulo": "Hemorragia digestiva alta não varicosa, momento da endoscopia",
+    "pagina": "2 e 7 digitais, respectivamente"
+   },
+   {
+    "livro": "Scottish Intercollegiate Guidelines Network",
+    "edicao": "SIGN 105, 2008",
+    "capitulo": "Management of acute upper and lower gastrointestinal bleeding, avaliação de risco",
+    "pagina": "12 digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "2": {
+  "alerta": "O gabarito considera apenas I correta. A exclusão de II é discutível. O protocolo de urgências clínicas da Prefeitura de Londrina, página digital 167, situa a percepção da icterícia na faixa de 2 a 3 mg/dL. Como a frase diz “pode ser percebida”, é defensável aceitar II também. Não há opção com I e II. O limiar clínico é aproximado e o enunciado não define a faixa etária.",
+  "conceito": "Duas pessoas chegam com as escleras amareladas. Uma relata que isso acontece quando passa muitas horas sem comer. A outra percebeu que a urina escureceu e as fezes ficaram muito claras. A cor das escleras sugere aumento da bilirrubina nos dois casos. O que ajuda a separar as hipóteses é descobrir ==qual fração da bilirrubina está aumentada==.\n\n### Antes ou depois da conjugação?\n\nA destruição de hemácias aumenta a carga de bilirrubina que chega ao fígado. Se essa produção exceder a capacidade de processamento, predomina a fração indireta. Também pode haver aumento dessa fração quando a conjugação hepática é menos eficiente, como na síndrome de GILBERT [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1714]] [[Nelson, 22ª ed., cap. 137, p. 1110]].\n\nDepois da conjugação, a bilirrubina pode ser eliminada na bile. Se houver dificuldade nessa etapa de excreção, a fração conjugada pode se acumular no sangue e aparecer na urina. Na investigação de colestase, a associação de urina escura e fezes acólicas é especialmente importante [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1716]].\n\n| Situação | Fração predominante | Espera-se bilirrubina na urina? |\n| --- | --- | --- |\n| Hemólise isolada | Indireta | Não |\n| Síndrome de GILBERT | Indireta | Não |\n| Colestase com hiperbilirrubinemia conjugada | Direta | Sim, pode ocorrer |\n\n### Quanto a inspeção consegue mostrar?\n\nUm aumento discreto pode passar despercebido. O protocolo de Londrina, página digital 167, usa a faixa de 2 a 3 mg/dL como referência para o aparecimento da coloração amarelada. Trata-se de uma estimativa. Não é possível deduzir a concentração exata de bilirrubina pela inspeção nem identificar a fração predominante apenas pela intensidade da cor.\n\n### A síndrome de GILBERT é rara?\n\nA revisão de VanWagner e Green, páginas 516 e 517, descreve prevalência de 5% a 10% em populações da Europa Ocidental. O quadro leve e intermitente pode passar despercebido até um episódio de jejum, doença intercorrente ou esforço intenso.\n\n> **Na prova:** a informação que mais ajuda a separar as frações é a ==bilirrubinúria, que aponta para bilirrubina conjugada==. Urina escura por si só não identifica qual pigmento está presente.",
+  "correta": "**A: apenas I.** O gabarito oficial é esta opção. A descrição da icterícia e a possibilidade de mecanismos hepáticos e hemolíticos têm apoio no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1714]]. O ponto discutível é considerar II necessariamente falsa, pois o limite inferior da faixa de percepção clínica em alguns protocolos é 2 mg/dL.",
+  "incorretas": {
+   "B": "**Apenas II e IV.** Mesmo admitindo a possibilidade de percepção da icterícia com 2 mg/dL, a frequência atribuída à síndrome de GILBERT está incorreta. A hiperbilirrubinemia leve e flutuante combina com a síndrome, mas a estimativa abaixo de 1% contrasta com a prevalência de 5% a 10% citada por VanWagner e Green, páginas 516 e 517.",
+   "C": "**Apenas II e III.** A terceira frase troca as frações. A colúria decorre da eliminação urinária de bilirrubina conjugada. Na hemólise isolada, o predomínio é de bilirrubina indireta. Encontrar bilirrubina na urina, portanto, exige considerar outro mecanismo para a icterícia [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1714 e 1716]].",
+   "D": "**Apenas III e IV.** A combinação reúne dois erros independentes. A bilirrubinúria aponta para aumento da fração direta, enquanto a síndrome de GILBERT é causa relativamente comum de aumento da fração indireta. A ocorrência de icterícia após jejum prolongado é compatível com a síndrome e não corrige o erro epidemiológico [[Nelson, 22ª ed., cap. 352, p. 2235]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18, cap. 2 (Colestase na infância)",
+    "pagina": "1714 e 1716"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 137 e 352 (Icterícia e manifestações digestivas)",
+    "pagina": "1110 e 2235"
+   },
+   {
+    "livro": "Prefeitura de Londrina",
+    "edicao": "Protocolos clínicos dos serviços de urgência e emergência pré-hospitalar fixo",
+    "capitulo": "Icterícia",
+    "pagina": "167 digital"
+   },
+   {
+    "livro": "VanWagner LB, Green RM",
+    "edicao": "JAMA, 2015, 313(5)",
+    "capitulo": "Evaluating Elevated Bilirubin Levels in Asymptomatic Adults",
+    "pagina": "516 e 517"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "Um paciente ictérico chega com anti-HCV reagente e RNA do vírus C detectável. Ele tem infecção ativa. Podemos concluir que a adquiriu recentemente e que ela explica a icterícia atual? Para responder, separe três perguntas. Qual vírus está presente? Quando ocorreu a infecção? Que repercussão a doença está tendo sobre a função hepática?\n\n### Quais marcadores ajudam a identificar uma infecção aguda?\n\nNa suspeita de hepatite A, procure anti-HAV IgM. Para hepatite B, a combinação de maior interesse é ==HBsAg e anti-HBc IgM==. O HBsAg indica infecção atual, enquanto a classe IgM do anticorpo contra o core ajuda a reconhecer a fase recente. Na janela sorológica, o anti-HBc IgM pode estar presente mesmo sem HBsAg detectável, como mostra a tabela 1.4 de Practical Management of Liver Diseases, página digital 4.\n\nO anti-HBc total reúne anticorpos de classes diferentes. Um resultado positivo pode refletir contato antigo. O HBeAg fornece informação sobre replicação viral e não substitui o HBsAg na investigação inicial [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1730 e 1731]].\n\n### O que define o risco de persistência?\n\n| Vírus | Informação decisiva |\n| --- | --- |\n| A | A infecção não evolui para hepatite crônica |\n| B | O risco de cronificação é muito maior no recém-nascido do que no adulto |\n| D | O risco é maior quando o vírus D chega a um paciente com infecção B crônica |\n\nNa hepatite B, o Tratado estima cronificação em cerca de 90% dos neonatos e em 5% a 10% dos adultos [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1733]]. Para a hepatite D, diferencie a aquisição simultânea dos dois vírus da superinfecção de quem já tem hepatite B. A coinfecção simultânea costuma ser autolimitada [[cap. 3, p. 1736]].\n\n### Como datar a hepatite C?\n\nO RNA confirma viremia. Para caracterizar uma aquisição recente, procure um exame anterior negativo seguido de soroconversão ou a detecção de RNA antes do aparecimento dos anticorpos. A orientação AASLD/IDSA, página digital 150, ressalta que ==viremia detectável não define a duração da infecção==.\n\n> **Na prova:** também separe lesão de prognóstico. Na hepatite A aguda, a magnitude da elevação inicial das aminotransferases não prediz o desfecho, conforme Practical Management of Liver Diseases, página digital 4.",
+  "correta": "**D: nenhuma afirmativa está correta.** O painel inicial omite marcadores importantes de hepatite B, as relações de risco de cronificação estão invertidas e a viremia do HCV não data a infecção. Na última frase, basta o exemplo da hepatite A para invalidar a generalização sobre o valor prognóstico das transaminases iniciais, conforme o capítulo de Ong, página digital 4.",
+  "incorretas": {
+   "A": "**Apenas I e II.** O anti-HAV IgM está bem escolhido. Para hepatite B, porém, a lista não inclui HBsAg nem distingue o anti-HBc IgM do total. A segunda frase inverte o risco associado à idade. É o recém-nascido infectado que tem risco muito elevado de persistência do vírus B [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1730 e 1733]].",
+   "B": "**Apenas III.** Um paciente com hepatite C crônica também pode ter anti-HCV reagente e RNA detectável. Uma informação que mudaria a interpretação seria a documentação de soroconversão em exames sequenciais. A diferença entre reconhecer infecção ativa e demonstrar aquisição recente está na orientação AASLD/IDSA, página digital 150.",
+   "C": "**Apenas IV.** O problema é incluir o nível inicial de transaminases como marcador prognóstico geral. Uma elevação expressiva pode ocorrer na hepatite A aguda sem permitir prever uma evolução desfavorável. A gravidade precisa ser avaliada por outros dados, entre eles o tempo de protrombina, como discutido por Ong, página digital 4."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18, cap. 3 (Hepatites virais)",
+    "pagina": "1730, 1731, 1733 e 1736"
+   },
+   {
+    "livro": "Ong JP",
+    "edicao": "Practical Management of Liver Diseases, Cambridge University Press",
+    "capitulo": "Hepatites virais agudas, tabela 1.4 e hepatite A",
+    "pagina": "4 digital do capítulo"
+   },
+   {
+    "livro": "AASLD/IDSA",
+    "edicao": "HCV Guidance, dezembro de 2023",
+    "capitulo": "Management of Acute HCV Infection",
+    "pagina": "150 digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "4": {
+  "alerta": "A alternativa D merece ressalva. A diretriz da SBD reconhece a importância do risco cardiovascular e cita progressão para cirrose em uma parcela das pessoas com esteato-hepatite. A pergunta não informa período de acompanhamento, estágio de fibrose ou população de referência para o corte de 15%. A descrição geral do risco pode parecer plausível, mas esse percentual não permite estimar o risco individual da paciente [[SBD, Doença hepática esteatótica metabólica, 2024, p. 1]].",
+  "conceito": "Uma mulher com diabetes e hipertensão recebe um laudo de “esteatose hepática leve”. O adjetivo leve descreve a impressão do examinador sobre a gordura visível à ultrassonografia. Será que ele também responde se a paciente tem inflamação ou fibrose avançada?\n\n### O que levanta a suspeita?\n\nÉ comum descobrir gordura no fígado por acaso em alguém sem sintomas. Em outros pacientes, a primeira pista vem da elevação das aminotransferases nos exames de rotina [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 8, p. 1790]]. A questão apresenta o primeiro caminho e pergunta se o segundo também é plausível.\n\nA denominação usada no enunciado é doença hepática gordurosa não alcoólica. Na classificação atual, a combinação de esteatose com fatores de risco cardiometabólico sugere doença hepática esteatótica metabólica, também chamada MASLD. Investigue consumo de álcool e outras causas de acúmulo de gordura, pois pode haver mais de uma contribuição para o quadro [[SBD, Doença hepática esteatótica metabólica, 2024, p. 1]].\n\n### Por que avaliar fibrose depois da ultrassonografia?\n\nA gordura pode estar presente com pouca inflamação. Na esteato-hepatite há lesão dos hepatócitos e inflamação, com ou sem fibrose. Por isso, ==a quantidade de gordura observada na ecografia não determina o estágio de fibrose== [[SBD, Doença hepática esteatótica metabólica, 2024, p. 1]].\n\nSe o diabetes for do tipo 2, a SBD recomenda avaliar o risco de fibrose avançada mesmo que a paciente não relate sintomas. O FIB-4 combina idade, AST, ALT e contagem de plaquetas. Perceba que o laudo da ecografia e a informação de que a paciente tem 38 anos ainda não permitem calcular esse índice [[SBD, Doença hepática esteatótica metabólica, 2024, p. 1]].\n\n### Que risco acompanhar fora do fígado?\n\nA doença cardiovascular é uma causa importante de morbimortalidade nessa população. A abordagem inclui atividade física, perda de peso quando indicada e controle dos fatores de risco cardiometabólico [[SBD, Doença hepática esteatótica metabólica, 2024, p. 1]].\n\n> **Na prova:** a elevação das transaminases é uma porta de entrada para investigar a doença. A presença de ==esteatose com diabetes e hipertensão== já merece avaliação, mesmo sem resultados de AST e ALT no enunciado.",
+  "correta": "**C: suspeita em pessoa assintomática com alteração de transaminases e fatores de risco metabólicos.** O gabarito oficial é esta opção. A elevação das enzimas pode motivar a investigação. No caso apresentado, a detecção foi pela imagem. Os dois caminhos de descoberta incidental são compatíveis com a doença [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 8, p. 1790]].",
+  "incorretas": {
+   "A": "**Mesmos fatores de risco da doença associada ao álcool.** Pode haver semelhança entre os achados hepáticos, mas a classificação exige investigar separadamente as exposições. A doença metabólica pode ocorrer em quem nunca bebeu, como a paciente descrita. Quando há contribuição das duas causas, a classificação também considera essa sobreposição [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 8, p. 1788 e 1789]].",
+   "B": "**Tratamento baseado em uma lista fixa de medicamentos.** É preciso distinguir uma indicação cardiovascular de um tratamento para a esteato-hepatite. A orientação da AASLD de 2023, páginas digitais 22 e 23, reconhece o papel das estatinas na redução de risco cardiovascular, mas não recomenda estatinas ou silimarina como tratamento histológico da esteato-hepatite.",
+   "D": "**Risco de cirrose e carcinoma abaixo de 15%.** A preocupação cardiovascular é pertinente. O problema é atribuir um percentual único a desfechos diferentes sem informar o tempo de observação nem a gravidade inicial. O diabetes tipo 2, quando presente, justifica pesquisar fibrose avançada em vez de presumir baixo risco pelo laudo de esteatose leve [[SBD, Doença hepática esteatótica metabólica, 2024, p. 1]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18, cap. 8 (Doença gordurosa do fígado)",
+    "pagina": "1788 a 1790"
+   },
+   {
+    "livro": "Sociedade Brasileira de Diabetes",
+    "edicao": "Revisão de 2024",
+    "capitulo": "Manejo da doença hepática esteatótica metabólica no diabetes tipo 2 e pré-diabetes",
+    "pagina": "1, versão eletrônica"
+   },
+   {
+    "livro": "AASLD",
+    "edicao": "Practice Guidance, 2023",
+    "capitulo": "Clinical assessment and management of nonalcoholic fatty liver disease",
+    "pagina": "22 e 23 digitais"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "5": {
+  "alerta": "O gabarito aceita III. A diretriz japonesa de colelitíase de 2021, página digital 8, recomenda considerar colecistectomia em assintomáticos com risco elevado de câncer, entre eles portadores de cálculos maiores que 3 cm. A indicação não é automática. O estudo de Diehl, página 2323, encontrou razão de chances de 10,1 para câncer, sem estabelecer essa mesma associação para colecistite aguda. A sensibilidade da colangiorressonância para cálculos muito pequenos é variável. Não foi confirmado um limite universal de 3 mm.",
+  "conceito": "Um homem de 49 anos sente dor forte no epigástrio e no hipocôndrio direito ao voltar de uma festa. A localização torna razoável investigar uma causa biliar. Mas ainda faltam a duração da dor, a presença de febre ou icterícia e o exame do abdome. A história, sozinha, não separa uma cólica biliar de uma complicação.\n\n### Quem tem mais chance de formar cálculos?\n\nO fato de o paciente ser homem não exclui colelitíase. A pergunta epidemiológica é outra. Quando comparamos os sexos, é o ==sexo feminino que figura entre os fatores de risco clássicos==, ao lado da idade mais avançada e da obesidade, conforme a revisão do American Family Physician, página 796.\n\nEm crianças, a obesidade também contribui para o aumento da incidência de colelitíase. O excesso de colesterol na bile favorece sua precipitação. Já em uma criança com anemia falciforme ou esferocitose hereditária, a hemólise crônica orienta a investigação de cálculos pigmentares [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 12, p. 1623]].\n\n### Onde está o cálculo?\n\nDois pacientes podem ter dor parecida e precisar de exames diferentes conforme a localização suspeita. O primeiro passo é procurar cálculos na vesícula. Se houver suspeita de migração para a via biliar principal, a pergunta passa a ser se existe cálculo no colédoco.\n\n| Exame | Utilidade na investigação |\n| --- | --- |\n| Ultrassonografia abdominal | Primeira escolha para pesquisar cálculos na vesícula |\n| Tomografia | Pode esclarecer outros diagnósticos, mas é menos sensível para cálculos vesiculares |\n| Colangiorressonância | Avalia a árvore biliar sem instrumentar o colédoco |\n\nA comparação entre os métodos aparece na revisão do American Family Physician, página 797. A alta sensibilidade da colangiorressonância não significa detecção garantida de todo cálculo pequeno.\n\n### O que muda quando o cálculo é muito grande?\n\nEm pacientes assintomáticos, a discussão sobre operar precisa levar em conta o risco de complicações e o risco cirúrgico. A diretriz japonesa inclui ==cálculo maior que 3 cm== entre os achados associados a risco elevado de câncer da vesícula. Essa avaliação é diferente da indicação de tratar uma doença já sintomática.\n\n> **Na prova:** atenção às unidades. Milímetros aparecem na discussão sobre detecção por imagem. Centímetros aparecem na decisão de discutir cirurgia por risco de malignidade.",
+  "correta": "**A: apenas II e III.** O gabarito oficial é esta opção. A sequência de exames de II está de acordo com a revisão do American Family Physician, página 797. Em III, há fundamento para discutir colecistectomia por risco oncológico, mas a formulação é mais categórica que a recomendação da diretriz japonesa, página digital 8.",
+  "incorretas": {
+   "B": "**Apenas I.** A lista mistura fatores reconhecidos com o sexo masculino. A revisão do American Family Physician, página 796, inclui o sexo feminino entre os fatores demográficos associados à colelitíase. A presença de um homem com sintomas compatíveis no enunciado não muda essa associação epidemiológica.",
+   "C": "**Apenas I e III.** Além de aceitar a inversão do fator de risco, essa opção exclui a ultrassonografia como exame inicial. O método é sensível para detectar cálculos vesiculares e também é empregado na investigação de colelitíase em pessoas com doenças hemolíticas hereditárias [[Nelson, 22ª ed., cap. 509, p. 2963]].",
+   "D": "**Todas as afirmativas.** A primeira frase já impede aceitar o conjunto. Também vale interpretar com cuidado a estimativa da terceira. Diehl, página 2323, comparou cálculos de 3 cm ou mais com cálculos menores que 1 cm. A razão de chances encontrada não significa que um em cada dez pacientes desenvolverá câncer."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35, cap. 12 (Lesão das vias biliares intra e extra-hepáticas)",
+    "pagina": "1623"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 509 (Hereditary Stomatocytosis Syndromes)",
+    "pagina": "2963"
+   },
+   {
+    "livro": "American Family Physician",
+    "edicao": "2014, 89",
+    "capitulo": "Surgical and Nonsurgical Management of Gallstones",
+    "pagina": "796 e 797"
+   },
+   {
+    "livro": "Japanese Society of Gastroenterology",
+    "edicao": "Evidence-based clinical practice guidelines for cholelithiasis 2021",
+    "capitulo": "Cálculos assintomáticos",
+    "pagina": "8 digital"
+   },
+   {
+    "livro": "Diehl AK",
+    "edicao": "JAMA, 1983, 250",
+    "capitulo": "Gallstone size and the risk of gallbladder cancer",
+    "pagina": "2323"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "A paciente de 58 anos passou a ter dificuldade para engolir sólidos e perdeu 10 kg em três meses. Na consulta, vale perguntar o que mudou à mesa. Ela deixou de comer carne? Precisa de água para ajudar a comida a descer? Passou a escolher apenas alimentos pastosos? As adaptações da dieta ajudam a dimensionar a dificuldade para engolir e seu impacto nutricional.\n\n### O que torna esse quadro preocupante?\n\nDisfagia é dificuldade para deglutir. Odinofagia é dor ao engolir. Uma pessoa pode ter as duas queixas ou relatar apenas uma delas [[Nelson, 22ª ed., cap. 352, p. 2225]]. A combinação de ==disfagia para sólidos e perda ponderal importante== exige investigação de uma lesão que esteja dificultando a passagem dos alimentos pelo esôfago.\n\nO Ministério da Saúde, nas diretrizes de oncologia de 2014, página 283, descreve a disfagia progressiva como apresentação frequente do câncer de esôfago. Se houver obstrução importante, podem aparecer desnutrição e odinofagia. O protocolo de 2026, página 2, também cita vômitos, inapetência e dor retroesternal.\n\n### O que o tabaco e o álcool acrescentam?\n\nAs duas exposições aumentam a suspeita de carcinoma de células escamosas, também chamado epidermoide. Compare os padrões descritos na página 2 do Protocolo Clínico e Diretrizes Terapêuticas do Carcinoma de Esôfago de 2026.\n\n| Tipo histológico | Associações características | Localização mais frequente |\n| --- | --- | --- |\n| Epidermoide | Tabagismo e consumo excessivo de álcool | Esôfago médio e proximal |\n| Adenocarcinoma | Refluxo crônico, esôfago de BARRETT e obesidade | Esôfago distal e junção gastroesofágica |\n\nA tabela permite estimar qual subtipo é mais provável antes dos exames. A confirmação exige tecido para análise. Mesmo em uma paciente com as duas exposições clássicas, seria prematuro definir o subtipo pela história.\n\n### Por que a investigação continua depois da endoscopia?\n\nA endoscopia permite localizar a lesão e obter fragmentos para biópsia. O anatomopatológico confirma a natureza da lesão. A tomografia de tórax e abdome ajuda a avaliar até onde a doença se estendeu. São perguntas complementares, descritas nas páginas 3, 8 e 22 do protocolo de 2026.\n\n> **Na prova:** a história orienta a suspeita, a ==biópsia define o tipo histológico== e a avaliação por imagem participa do estadiamento.",
+  "correta": "**B: disfagia, emagrecimento e outras manifestações digestivas ou nutricionais.** À medida que a alimentação fica mais difícil, a paciente pode perder peso e massa muscular. Também podem ocorrer odinofagia e vômitos. O sangramento digestivo pode se manifestar por anemia. A combinação de disfagia persistente e anemia ferropriva consta nas orientações de regulação oncológica do município do Rio de Janeiro, página 16.",
+  "incorretas": {
+   "A": "**Endoscopia suficiente para toda a avaliação.** A indicação da endoscopia está correta. O problema é dispensar a investigação da extensão tumoral. Mesmo que a biópsia já confirme carcinoma, é preciso avaliar estruturas vizinhas, linfonodos e possíveis metástases. A tomografia de tórax e abdome participa dessa etapa, conforme o protocolo de 2026, página 22.",
+   "C": "**Adenocarcinoma como hipótese mais ligada ao tabaco e ao álcool.** A associação conjunta dessas exposições favorece suspeitar de carcinoma epidermoide. Já obesidade e esôfago de BARRETT são pistas para adenocarcinoma. Essas duas inversões bastam para excluir a alternativa, conforme o protocolo de 2026, página 2.",
+   "D": "**Epidermoide distal e adenocarcinoma proximal.** A distribuição habitual está invertida. O adenocarcinoma predomina no esôfago distal e na junção gastroesofágica, enquanto o epidermoide aparece mais nos segmentos médio e proximal. A localização orienta a hipótese, mas não substitui o exame histológico, conforme o protocolo de 2026, páginas 2 e 8."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 352 (Major Symptoms and Signs of Digestive Tract Disorders)",
+    "pagina": "2225"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Protocolos Clínicos e Diretrizes Terapêuticas em Oncologia, 2014",
+    "capitulo": "Carcinoma de esôfago",
+    "pagina": "283"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Portaria Conjunta SAES/SCTIE nº 96 de 20 de outubro de 2026",
+    "capitulo": "Protocolo Clínico e Diretrizes Terapêuticas do Carcinoma de Esôfago",
+    "pagina": "2, 3, 8 e 22"
+   },
+   {
+    "livro": "Secretaria Municipal de Saúde do Rio de Janeiro",
+    "edicao": "Orientações para regulação do câncer",
+    "capitulo": "Câncer de esôfago e estômago",
+    "pagina": "16 digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Uma mulher de 31 anos chega com dor epigástrica intensa irradiada para o dorso, náuseas e vômitos. Imagine que o limite superior de referência da lipase do laboratório seja 60 U/L e o resultado venha em 120 U/L. Isso confirma pancreatite aguda? A dor é compatível, mas a enzima chegou a duas vezes o limite. Falta distinguir uma hipótese clínica razoável de um diagnóstico já estabelecido.\n\n### Quantos critérios estão presentes?\n\nO diagnóstico de pancreatite aguda exige ==dois de três critérios==. O Nelson descreve a mesma estrutura diagnóstica usada em pediatria [[Nelson, 22ª ed., cap. 399, p. 2426]]. Para adultos, a diretriz de 2024 do American College of Gastroenterology (ACG), páginas digitais 2 e 3, apresenta os critérios clínico, laboratorial e de imagem.\n\n| Critério | Como reconhecer |\n| --- | --- |\n| Clínico | Dor abdominal característica, em geral epigástrica e persistente, com possível irradiação dorsal |\n| Laboratorial | Amilase ou lipase pelo menos três vezes o limite superior da normalidade |\n| Imagem | Alterações compatíveis com pancreatite aguda |\n\nNo exemplo, a dor fornece um critério. A lipase de 120 U/L não fornece o segundo. Se houver imagem compatível, o diagnóstico pode ser firmado pela combinação de dor e imagem. Por outro lado, se a lipase fosse 240 U/L, já teríamos dois critérios e não precisaríamos de uma tomografia apenas para confirmar o diagnóstico.\n\n### A enzima que confirma também mede a gravidade?\n\nCompare duas pessoas com dor típica e lipases de quatro e doze vezes o limite superior. Ambas atendem ao critério laboratorial. Esses valores não autorizam concluir que a segunda tenha pancreatite três vezes mais grave. A diretriz do ACG, página digital 3, explica por que acompanhar a queda das enzimas em série não orienta prognóstico, realimentação ou alta.\n\n### O que investigar depois da confirmação?\n\nNa paciente adulta, procure primeiro ==litíase biliar e consumo de álcool==. O Tratado ressalta que a distribuição de causas na infância é mais variada e inclui anomalias anatômicas, trauma, infecções e fatores genéticos [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1684]]. Conforme os antecedentes, investigue também alterações dos triglicerídeos e do cálcio e procedimentos recentes nas vias biliares.\n\n> **Na prova:** conte os critérios antes de pedir outro exame. Amilase e lipase elevadas juntas ainda representam apenas um critério.",
+  "correta": "**B: apenas III.** A paciente é adulta, população em que cálculos biliares e álcool se destacam entre as causas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1684]]. Hipercalcemia, hipertrigliceridemia e pancreatite após colangiopancreatografia retrógrada endoscópica também aparecem entre as etiologias na revisão do American Family Physician de 2022, página digital 2.",
+  "incorretas": {
+   "A": "**Apenas I.** A história já permite levantar a hipótese. O erro está em usar duas vezes o limite superior como critério laboratorial suficiente. O corte convencional é três vezes. Uma concentração abaixo desse valor ainda permite o diagnóstico quando os critérios clínico e de imagem estão presentes [[Nelson, 22ª ed., cap. 399, p. 2426]].",
+   "C": "**Todas as afirmativas.** Além do corte incorreto em I, a segunda frase confunde confirmação diagnóstica com avaliação prognóstica. O grau de elevação de amilase e lipase não orienta a classificação de gravidade. Essa limitação das enzimas é discutida na página digital 3 da diretriz do ACG de 2024.",
+   "D": "**Nenhuma afirmativa.** A terceira frase reúne causas reconhecidas de pancreatite aguda. A idade da paciente importa nessa comparação. Seria inadequado transferir automaticamente a mesma ordem de frequência dos adultos para crianças, nas quais a investigação etiológica precisa considerar outros mecanismos [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 14, p. 1684]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17, cap. 14 (Doenças do pâncreas)",
+    "pagina": "1684"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 399 (Pancreatitis)",
+    "pagina": "2426"
+   },
+   {
+    "livro": "American College of Gastroenterology",
+    "edicao": "2024",
+    "capitulo": "Guidelines, Management of Acute Pancreatitis",
+    "pagina": "2 e 3 digitais"
+   },
+   {
+    "livro": "American Family Physician",
+    "edicao": "2022",
+    "capitulo": "Acute Pancreatitis, causas",
+    "pagina": "2 digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "8": {
+  "alerta": "A paciente é adulta. A afirmação D merece ressalva porque a EASL, curso de 2021, página 147, aponta ausência de benefício comprovado de lactulose e rifaximina na insuficiência hepática aguda. Isso sustenta evitar seu uso rotineiro, mas não a exclusividade absoluta proposta. A AASLD, atualização de 2011, página digital 11, admite lactulose em situações selecionadas. O Tratado também cita lactulose no manejo pediátrico e ressalta a incerteza sobre rifaximina [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 7, p. 1783]].",
+  "conceito": "Uma mulher de 25 anos chega à terapia intensiva com icterícia, alteração de transaminases e confusão mental. O antecedente de depressão chama a atenção para uma possível exposição medicamentosa. Ainda assim, a primeira pergunta não é se houve ingestão intencional. É se o fígado perdeu a capacidade de desempenhar funções essenciais e se existe uma causa tratável que precisa ser investigada imediatamente.\n\n### Que exame falta para caracterizar a síndrome?\n\nNa definição clássica do adulto sem cirrose prévia, a insuficiência hepática aguda reúne lesão hepática de instalação recente, coagulopatia com ==INR de pelo menos 1,5 e encefalopatia==, em uma evolução inferior a 26 semanas. Esses critérios aparecem na atualização da AASLD de 2011, página digital 1.\n\nO enunciado não informa o INR nem a duração exata da doença. A confusão pode corresponder a encefalopatia hepática, mas outras causas de alteração mental precisam ser avaliadas. É possível levantar a hipótese de insuficiência hepática aguda antes de preencher todos os critérios para confirmá-la.\n\n### Por que as transaminases não resolvem a questão?\n\nA elevação de AST e ALT indica lesão de hepatócitos. Já o prolongamento do tempo de protrombina, expresso pelo INR, ajuda a avaliar a repercussão sobre a síntese dos fatores de coagulação. Assim, escolher um valor mínimo de transaminases e acrescentar hipoalbuminemia deixa de fora a informação de coagulação exigida na definição da AASLD.\n\n### Por que investigar paracetamol?\n\nO Nelson identifica a intoxicação por paracetamol como causa de destaque de insuficiência hepática aguda nos Estados Unidos [[Nelson, 22ª ed., cap. 94, p. 710]]. Pergunte sobre os medicamentos disponíveis em casa, os horários e o uso de produtos combinados. Uma exposição excessiva também pode ocorrer sem intenção de se ferir, pelo uso simultâneo de apresentações que contêm o mesmo princípio ativo [[cap. 94, p. 711]].\n\nHá uma consequência terapêutica imediata em reconhecer essa hipótese. A ==N-acetilcisteína é o tratamento específico da toxicidade aguda por paracetamol== [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 7, p. 1781]].\n\n> **Na prova:** o antecedente psiquiátrico orienta perguntas, mas não comprova uma intoxicação. O caso permite reconhecer uma hipótese urgente e identificar o dado laboratorial que falta.",
+  "correta": "**A: insuficiência hepática aguda de causa medicamentosa é uma possibilidade.** O gabarito oficial é esta opção. A formulação é cuidadosa ao apresentar uma hipótese. O paracetamol tem importância epidemiológica nos Estados Unidos, e a investigação precisa considerar tanto ingestão intencional quanto exposição excessiva acidental [[Nelson, 22ª ed., cap. 94, p. 710 e 711]].",
+  "incorretas": {
+   "B": "**Encefalopatia apenas em cirróticos.** A alteração do estado mental pode surgir durante uma insuficiência hepática de instalação rápida em pessoa sem cirrose conhecida. Na definição clássica do adulto, a encefalopatia faz parte do próprio diagnóstico de insuficiência hepática aguda, conforme a AASLD, página digital 1.",
+   "C": "**Transaminases acima de mil, encefalopatia e albumina baixa.** Essa combinação não substitui a avaliação da coagulação. O ponto decisivo que falta é o INR. A definição da AASLD, página digital 1, exige coagulopatia e alteração mental no contexto apropriado, sem estabelecer esse limiar de transaminases.",
+   "D": "**Lactulose e rifaximina reservadas exclusivamente à cirrose.** A falta de benefício comprovado na forma aguda impede transferir automaticamente o tratamento da cirrose para esse quadro. Entretanto, a AASLD de 2011, página digital 11, admite lactulose em fases iniciais selecionadas. Em pediatria, o Tratado diferencia a lactulose da rifaximina, cuja eficácia é incerta [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 7, p. 1783]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 94 (Poisoning)",
+    "pagina": "710 e 711"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18, cap. 7 (Insuficiência hepática aguda)",
+    "pagina": "1781 e 1783"
+   },
+   {
+    "livro": "AASLD",
+    "edicao": "The Management of Acute Liver Failure, atualização de 2011",
+    "capitulo": "Definição e manejo da encefalopatia",
+    "pagina": "1 e 11 digitais"
+   },
+   {
+    "livro": "EASL",
+    "edicao": "International Liver Congress, Postgraduate Course, 2021",
+    "capitulo": "Insuficiência hepática aguda, encefalopatia",
+    "pagina": "147"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "9": {
+  "alerta": "A questão não especifica a idade. A ASGE, revisão de evidências de 2025, p. 83, inclui regurgitação entre os achados a considerar no contexto pediátrico, mas não entre os sinais de alarme isolados no adulto. Para adultos, seria defensável considerar apenas III correta se a lista de I for tomada literalmente. A investigação de H. pylori em pediatria também exige distinção.",
+  "conceito": "Se um paciente tem disfagia, um teste respiratório para Helicobacter pylori resolve a dúvida sobre a passagem do alimento pelo esôfago? Se a dúvida é a presença da bactéria em um adulto com dispepsia, será sempre necessário examinar o estômago por dentro? Separar essas perguntas ajuda a entender quando a endoscopia acrescenta informação. A terceira situação da questão é diferente das duas primeiras. O pólipo já foi retirado e precisamos decidir quando repetir o exame.\n### Refluxo com outros sintomas\nNa primeira afirmativa, procure os sintomas que mudam a investigação. Dificuldade para engolir é disfagia. Dor ao engolir é odinofagia. Ambas justificam avaliação endoscópica no contexto de refluxo, assim como perda de peso, sangramento digestivo e vômitos persistentes, segundo a diretriz da Sociedade Americana de Endoscopia Gastrointestinal (ASGE), tabela 1, página 83.\nHá uma ressalva importante. A ==regurgitação isolada no adulto== pode ser uma manifestação habitual de refluxo. A tabela da ASGE separa a lista dos adultos daquela dirigida às crianças. Mesmo na infância, considere o contexto. Um lactente que regurgita, cresce bem e não apresenta sinais de alarme pode receber orientação e acompanhamento. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1539]]\n### Pesquisar a bactéria ou examinar a mucosa?\nA endoscopia permite examinar a mucosa e colher biópsias. Para investigar infecção por H. pylori em adultos com dispepsia, a diretriz britânica NICE CG184, página 18, também aceita o teste respiratório com ureia marcada com carbono 13 e a pesquisa de antígeno nas fezes. Basta conhecer um desses métodos para perceber o problema da palavra “único”.\nEm pediatria, faça uma distinção adicional. A endoscopia com biópsias ocupa papel central no diagnóstico da doença péptica. Testes não invasivos, como o antígeno fecal, têm utilidade no controle da erradicação da bactéria. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 3, p. 1564 e 1565]]\n### O que define o retorno depois da polipectomia?\nConsidere adultos de risco habitual, com colonoscopia de boa qualidade e retirada completa de adenomas tubulares menores de 10 mm. Segundo a tabela 4 do consenso americano de vigilância de 2020, página 469, com um ou dois adenomas o intervalo recomendado é de sete a dez anos. Com três ou quatro, passa a três a cinco anos. Mantivemos tamanho e tipo histológico iguais para isolar o efeito do ==número de adenomas==.\n> **Na prova:** o exame que identifica uma lesão também pode permitir biópsia ou tratamento. Isso não torna a endoscopia obrigatória para toda pesquisa de H. pylori em adultos.",
+  "correta": "**C: Apenas I e III.** O gabarito oficial é esta opção. A banca valorizou os sinais de alerta associados ao refluxo e a vigilância ajustada aos adenomas retirados. A ressalva sobre regurgitação está na tabela 1 da ASGE, página 83. Os testes não invasivos descritos na NICE CG184, página 18, invalidam a exclusividade proposta em II.",
+  "incorretas": {
+   "A": "**Todas as afirmativas.** Para aceitar o conjunto, seria preciso excluir a possibilidade de investigar H. pylori em um adulto sem endoscopia. A diretriz NICE CG184, página 18, inclui tanto o teste respiratório com ureia marcada como a pesquisa de antígeno fecal. A segunda afirmativa é ampla demais.",
+   "B": "**Apenas I.** Mesmo aceitando a interpretação da banca sobre o refluxo, falta incluir a vigilância após polipectomia. Na tabela 4 do consenso americano de 2020, página 469, o intervalo muda conforme o número de adenomas e as características das lesões. Retirar os pólipos não encerra esse acompanhamento.",
+   "D": "**Apenas III.** Essa leitura é defensável se a lista de I for aplicada integralmente ao adulto, pois regurgitação isolada não é sinal de alarme nessa faixa etária. A questão não delimita idade e inclui outros achados inequívocos, como disfagia e sangramento. A distinção aparece na tabela 1 da ASGE, página 83."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17, cap. 1 (Doença do refluxo gastroesofágico) e cap. 3 (Doença péptica gastroduodenal)",
+    "pagina": "1539, 1564 e 1565"
+   },
+   {
+    "livro": "American Society for Gastrointestinal Endoscopy",
+    "edicao": "VideoGIE (2025)",
+    "capitulo": "Guideline on the diagnosis and management of GERD, methodology and review of evidence, tabela 1",
+    "pagina": "83"
+   },
+   {
+    "livro": "NICE CG184",
+    "edicao": "Atualização de 2019",
+    "capitulo": "Gastro-oesophageal reflux disease and dyspepsia in adults, item 1.9.1",
+    "pagina": "18"
+   },
+   {
+    "livro": "US Multi-Society Task Force on Colorectal Cancer",
+    "edicao": "Gastrointestinal Endoscopy (2020), vol. 91",
+    "capitulo": "Recommendations for follow-up after colonoscopy and polypectomy, tabela 4",
+    "pagina": "469"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "10": {
+  "alerta": "O início do enunciado situa o desconforto no abdome inferior de forma imprecisa. Na dispepsia funcional, a dor ou queimação típica é epigástrica. Na síndrome do intestino irritável, a relação com a evacuação ou com as características das fezes é mais informativa do que a localização isolada [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 9, p. 1623 e 1624]].",
+  "conceito": "Uma adolescente sente que o estômago já está cheio antes de terminar uma refeição habitual. Outra tem dor abdominal recorrente que acompanha mudanças na frequência das evacuações. A primeira história sugere dispepsia funcional e a segunda lembra síndrome do intestino irritável. As duas pertencem ao grupo dos ==distúrbios da interação cérebro-intestino== [[Nelson, 22ª ed., cap. 389, p. 2385 e 2389]].\n\n### O que significa “funcional” nesse contexto?\n\nA motilidade do tubo digestivo, a sensibilidade visceral e o processamento dos estímulos pelo sistema nervoso central podem estar alterados em combinações diferentes. A microbiota e a resposta imune da mucosa também participam desse processo. Isso ajuda a entender por que o mesmo conjunto de sintomas pode surgir por caminhos diferentes e por que ainda se investigam os mecanismos envolvidos [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 9, p. 1620]] [[Nelson, 22ª ed., cap. 389, p. 2385]].\n\n### Que perguntas separam as duas apresentações?\n\n**O que acontece durante e depois da refeição?** Na dispepsia funcional, a criança pode interromper uma refeição por saciedade precoce ou ficar incomodada com a plenitude depois de comer. Outro padrão é a dor ou queimação epigástrica sem relação com a defecação. É esse detalhe que torna imprecisa a referência ao abdome inferior no enunciado [[Nelson, 22ª ed., cap. 389, p. 2389]].\n\n**A dor acompanha as evacuações?** Na síndrome do intestino irritável, procure relação da dor com a defecação ou mudança na frequência ou no aspecto das fezes. Se houver constipação, observe o que acontece depois de tratá-la. A resolução da dor junto com a constipação afasta o critério para intestino irritável nesse cenário [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 9, p. 1624]].\n\n### Onde entra a ansiedade?\n\nFatores psicossociais podem influenciar os sintomas. No sentido inverso, a dor recorrente pode trazer sofrimento, faltas à escola, restrições alimentares e afastamento dos amigos. Perguntar sobre o impacto na rotina e os acontecimentos que acompanham as crises faz parte de uma boa avaliação [[Nelson, 22ª ed., cap. 389, p. 2385]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 9, p. 1623]].\n\n> **Na prova:** diferencie ==fator associado de critério diagnóstico==. A ansiedade merece atenção quando presente. Uma criança sem transtorno de ansiedade também pode preencher todos os critérios para síndrome do intestino irritável [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 9, p. 1624]].",
+  "correta": "**B: A fisiopatologia permanece incompletamente compreendida e envolve alterações na interação cérebro-intestino.** A alternativa reúne os dois pontos centrais. Há mecanismos reconhecidos, como alterações da motilidade e da sensibilidade visceral, mas a contribuição de cada um varia. Essa interação também permite entender como o estresse pode modificar a experiência da dor digestiva [[Nelson, 22ª ed., cap. 389, p. 2385]].",
+  "incorretas": {
+   "A": "**Tratamento dietético e cognitivo-comportamental sem impacto da doença na qualidade de vida.** A primeira parte é plausível. Na síndrome do intestino irritável, medidas alimentares e terapia cognitivo-comportamental podem ajudar. O erro é negar as repercussões da dor recorrente, que pode afastar a criança da escola, do convívio social e das atividades físicas [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 9, p. 1623 e 1624]].",
+   "C": "**Exigência de transtorno psiquiátrico para diagnosticar intestino irritável.** A descrição da relação entre dor e hábito intestinal está correta. Os critérios pediátricos de Roma IV consideram a frequência da dor, sua relação com a evacuação ou com mudanças nas fezes e a avaliação de outras explicações clínicas. Nenhum deles exige um diagnóstico psiquiátrico [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 9, p. 1624]].",
+   "D": "**Desconforto pós-prandial sem relação possível com estressores.** A plenitude incômoda depois de comer e a saciedade precoce são características desse subtipo de dispepsia. O erro está em descartar qualquer associação com estresse. O vínculo com as refeições pode coexistir com fatores psicossociais que modulam os sintomas [[Nelson, 22ª ed., cap. 389, p. 2385 e 2389]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 17, cap. 9 (Distúrbios gastrointestinais funcionais na criança e no adolescente)",
+    "pagina": "1620, 1623 e 1624"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 389 (Disorders of Brain-Gut Interaction)",
+    "pagina": "2385 e 2389"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Durante anos, a paciente teve constipação. Nos últimos três dias, passou a ter diarreia, febre e dor localizada à esquerda. Qual parte dessa história explica a ida à emergência hoje? A mudança recente é a informação mais útil. A diretriz britânica NICE NG147, página 10, orienta suspeitar de diverticulite aguda diante de dor abdominal contínua, habitualmente no quadrante inferior esquerdo, acompanhada de achados como febre ou sensibilidade localizada.\n### Comece pelo local da dor\nA mulher aponta o quadrante inferior esquerdo e o examinador reproduz a dor ao palpar a mesma região. Essa concordância entre história e exame, somada à febre, favorece uma inflamação localizada. A diarreia não obriga a abandonar a hipótese. A mudança do hábito intestinal também faz parte da avaliação da doença diverticular, como mostra a NICE NG147 nas páginas 7 e 10.\nQue diferença faria se o relato fosse de dor intermitente havia meses, aliviada pela evacuação e sem febre? Esse segundo cenário lembraria a apresentação de doença diverticular sintomática descrita na página 7. No caso da prova, o dado que muda a prioridade é a ==associação de febre com dor focal de início recente==.\n### O toque retal muda a hipótese?\nCompare a informação que o exame fornece com aquela que seria necessária para defender obstrução intestinal. Uma ampola vazia indica que não há fezes naquele local no momento do exame. Para investigar obstrução, pergunte quando a paciente eliminou gases e fezes pela última vez. O relato de diarreia e a ausência de distensão oferecem menos apoio à hipótese de obstrução completa. [[Pronto-Socorro USP, 4ª ed., cap. 33, p. 573]]\nA presença de hemorroidas também não explica o conjunto de dor à palpação abdominal e febre. Volte aos dados que permitem localizar o processo. A NICE NG147, página 11, destaca cólicas, parada de eliminação de gases e fezes, vômitos e distensão entre os achados sugestivos de obstrução.\n### Pode haver complicação?\nA questão pede o diagnóstico provável. Ainda falta avaliar a gravidade. A ==taquicardia em uma paciente febril== merece atenção. É preciso verificar pressão arterial, frequência respiratória, estado mental e diurese. A ausência de sinais claros de irritação peritoneal não exclui outras complicações, como abscesso. Segundo a NICE NG147, páginas 11 e 12, na suspeita de diverticulite complicada com marcadores inflamatórios elevados, a tomografia com contraste ajuda a confirmar o diagnóstico e investigar complicações.\n> **Na prova:** use a localização da dor e a febre para escolher a hipótese. Use os sinais vitais e o exame abdominal para avaliar a gravidade. São duas decisões diferentes.",
+  "correta": "**B: Diverticulite colônica aguda.** A combinação de dor no quadrante inferior esquerdo, sensibilidade à palpação no mesmo local e febre recente é a mais sugestiva entre as opções. A mudança do hábito intestinal é compatível. A taquicardia exige avaliar repercussão sistêmica, conforme a NICE NG147, páginas 10 e 11.",
+  "incorretas": {
+   "A": "**Divertículo de MECKEL.** Trata-se de uma anomalia congênita do íleo relacionada à involução incompleta do ducto onfalomesentérico. Uma apresentação clássica é o sangramento intestinal intermitente e indolor. Aqui não há relato de sangramento, e o padrão de dor febril à esquerda favorece diverticulite colônica. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 230]]",
+   "C": "**Doença de CROHN.** Dor abdominal, diarreia e febre também podem ocorrer nessa doença. Perda de peso, anemia e manifestações perianais características ajudariam a sustentá-la. O histórico informado é de constipação, seguido de três dias de dor focal à esquerda e febre, quadro mais sugestivo de diverticulite. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 7, p. 1593]]",
+   "D": "**Obstrução intestinal aguda.** Náuseas e vômitos podem levantar essa hipótese. Faltam, porém, distensão e história de parada de eliminação de gases e fezes. O toque com ampola vazia não equivale a demonstrar interrupção do trânsito. A diarreia torna a obstrução completa menos provável, embora não exclua obstrução parcial. [[Pronto-Socorro USP, 4ª ed., cap. 33, p. 573]]"
+  },
+  "referencias": [
+   {
+    "livro": "NICE NG147",
+    "edicao": "2019",
+    "capitulo": "Diverticular disease: diagnosis and management, seções 1.2 e 1.3",
+    "pagina": "7 e 10 a 12"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 9 (Abdome agudo) e seção 17, cap. 7 (Doença inflamatória intestinal)",
+    "pagina": "230 e 1593"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33 (Abdome agudo)",
+    "pagina": "573"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}

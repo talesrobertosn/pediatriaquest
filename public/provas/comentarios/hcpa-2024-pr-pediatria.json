@@ -1,0 +1,498 @@
+{
+ "3": {
+  "alerta": "O gabarito é eritroblastose fetal, e ela é mesmo a opção mais típica de hiperinsulinismo. Repare, porém, que o Tratado da SBP também coloca prematuridade e restrição de crescimento intrauterino na lista de hiperinsulinismo transitório [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1496]], e o documento da SBP faz o mesmo [[SBP, Hipoglicemia neonatal, 2022, p. 5]]. A questão segue a classificação clássica do Cloherty, que põe essas duas condições em \"produção ou estoque diminuídos\" [[Cloherty, 9ª ed., cap. 24, p. 346]]. Se a prova trouxer as três juntas de novo, a isoimunização Rh continua sendo a escolha mais segura.",
+  "conceito": "As quatro opções podem baixar a glicose do recém-nascido. A pergunta é por qual caminho: falta açúcar guardado ou sobra insulina?\n\n### O que acontece no nascimento\n\nO corte do cordão interrompe a entrada de glicose. O bebê responde quebrando o glicogênio do fígado, fabricando glicose nova e usando o leite que recebe. A glicemia cai nas primeiras 1 a 2 horas e se estabiliza por volta de 3 a 4 horas de vida [[Cloherty, 9ª ed., cap. 24, p. 344]]. O problema aparece quando uma dessas etapas falha ou quando a insulina bloqueia todas elas.\n\n### Dois mecanismos, dois comportamentos\n\n| Mecanismo | Exemplos | Consequência |\n|---|---|---|\n| Produção ou estoque diminuídos | Prematuridade, restrição de crescimento, pouca caloria, atraso da alimentação | Reserva que acaba cedo |\n| Excesso de insulina | Mãe diabética, bebê grande, eritroblastose, BECKWITH-WIEDEMANN | Consumo alto de glicose, sem corpos cetônicos |\n\nA divisão é a do Cloherty [[cap. 24, p. 345, 346]].\n\nO segundo grupo preocupa mais. A insulina ==reduz a glicose e ainda impede a liberação de ácidos graxos e a formação de corpos cetônicos==, os combustíveis de reserva do cérebro [[cap. 24, p. 345]].\n\n### Por que a hemólise Rh entra aqui\n\nNa eritroblastose há ==hiperplasia das ilhotas de LANGERHANS== [[cap. 24, p. 345]]. Com mais células beta, sai mais insulina. Existe ainda um segundo momento de risco: a hipoglicemia de rebote depois da exsanguineotransfusão com sangue rico em glicose [[cap. 24, p. 346]].\n\n### Como suspeitar de hiperinsulinismo à beira do leito\n\n- Necessidade de infusão de glicose ==acima de 8 a 10 mg/kg por minuto== [[cap. 24, p. 347]].\n- Insulina alta para a glicemia do momento, com beta-hidroxibutirato e ácidos graxos livres baixos na amostra crítica [[cap. 24, p. 348]].\n- Macrossomia, pista listada pela SBP [[SBP, Hipoglicemia neonatal, 2022, p. 3]].\n\nA forma transitória costuma se resolver em dias e, mais raramente, dura até 6 meses. A persistente vem de defeitos genéticos, com destaque para ABCC8 e KCNJ11 [[SBP, Hipoglicemia neonatal, 2022, p. 5]].\n\n> **Na prova:** mãe diabética, bebê grande e isoimunização Rh lembram insulina em excesso; prematuro e restrito lembram estoque pequeno.",
+  "correta": "**D: Eritroblastose fetal.** O Cloherty a coloca entre as causas de hipoglicemia por hiperinsulinemia e dá o motivo: ilhotas pancreáticas hiperplásicas [[Cloherty, 9ª ed., cap. 24, p. 345]]. A SBP confirma, ao listar a isoimunização Rh no hiperinsulinismo transitório [[SBP, Hipoglicemia neonatal, 2022, p. 5]].\n\nNa prática, o recém-nascido com doença hemolítica precisa de controle de glicemia, e não só de bilirrubina e hemoglobina.",
+  "incorretas": {
+   "A": "**Retardo de início de alimentação.** É causa por oferta insuficiente [[Cloherty, 9ª ed., cap. 24, p. 346]]. O bebê gasta o glicogênio e não recebe substrato novo, sem que a insulina esteja alta.\n\nÉ a mais fácil de prevenir. Para quem tem risco, a primeira mamada deve ocorrer dentro da primeira hora de vida [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1497]].",
+   "B": "**Prematuridade.** O mecanismo principal é a reserva pequena, e por isso ela aparece em produção ou estoque diminuídos [[Cloherty, 9ª ed., cap. 24, p. 346]]. No estudo citado pelo livro, 54% dos prematuros tardios tiveram hipoglicemia.\n\nA opção não é absurda, já que alguns prematuros têm hiperinsulinismo transitório. Ela perde por não ser o exemplo clássico.",
+   "C": "**Retardo de crescimento intrauterino.** Também fica no grupo dos estoques reduzidos, com 52% de hipoglicemia entre os pequenos para a idade gestacional [[Cloherty, 9ª ed., cap. 24, p. 346]].\n\nQuando a hipoglicemia do bebê restrito dura mais que o esperado ou exige muita glicose, vale pensar que há também insulina em excesso."
+  },
+  "referencias": [
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 24 (Hypoglycemia and Hyperglycemia)",
+    "pagina": "343 a 348 da edição digital"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Hipoglicemia neonatal",
+    "edicao": "2022",
+    "capitulo": "Fatores de risco e hiperinsulinismo congênito",
+    "pagina": "3 e 5"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 8 (Hipoglicemia)",
+    "pagina": "1496 e 1497 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "4": {
+  "conceito": "O caminho mais curto para esta pergunta é procurar o obstáculo. Só uma das quatro doenças tem uma barreira entre o ventrículo direito e o pulmão.\n\n### A classificação pelo fluxo\n\nAs cardiopatias congênitas são separadas em ==hipofluxo, normofluxo e hiperfluxo pulmonar== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1210]]. A radiografia de tórax mostra a trama vascular e já orienta o raciocínio.\n\n| Fluxo pulmonar | Cardiopatias cianóticas típicas |\n|---|---|\n| Baixo | Tetralogia de FALLOT, atresia tricúspide, atresia pulmonar |\n| Normal ou pouco aumentado | Transposição com forame oval |\n| Alto | Tronco arterioso, drenagem anômala total das veias pulmonares, transposição com comunicação interventricular |\n\nO quadro resume a tabela do Tratado [[cap. 2, p. 1212]].\n\n### O que cada padrão faz com a criança\n\nNo hipofluxo, o sangue venoso não chega ao pulmão e desvia para a aorta. O resultado é ==cianose, com pouca congestão==. No hiperfluxo, o pulmão recebe sangue demais: taquipneia, sudorese e cansaço nas mamadas, com cianose leve ou ausente [[cap. 2, p. 1212]].\n\n### Dentro da tetralogia\n\nSão quatro peças: obstrução da via de saída do ventrículo direito, comunicação interventricular, aorta que cavalga o septo e hipertrofia do ventrículo direito [[Cloherty, 9ª ed., cap. 41, p. 593]]. A gravidade depende da ==obstrução==. Se for muito apertada, o fluxo pulmonar do recém-nascido pode depender do canal arterial, e a prostaglandina mantém esse canal aberto [[cap. 41, p. 593]].\n\nEm lactentes, sobretudo de 2 a 6 meses, surge a crise de hipóxia, com cianose intensa, taquipneia e sopro que ==diminui ou some==, porque quase nada passa pela valva pulmonar [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]].\n\n### O rastreamento citado no enunciado\n\nO teste do coraçãozinho é feito com idade gestacional de 35 semanas ou mais, entre 24 e 48 horas de vida, na mão direita e em um dos pés. É normal com saturação de ==95% ou mais e diferença de até 3%== entre os membros [[cap. 3, p. 1240]]. Teste normal não exclui toda cardiopatia, e o exame clínico continua valendo.\n\n> **Na prova:** cianose com pulmão claro e sopro ejetivo é FALLOT; cianose leve com congestão pulmonar é mistura com hiperfluxo.",
+  "correta": "**C: Tetralogia de Fallot.** É o primeiro exemplo de cardiopatia cianótica com hipofluxo na tabela do Tratado, com sopro sistólico e sobrecarga ventricular direita [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1212]].\n\nA estenose na saída do ventrículo direito segura o sangue, e a comunicação interventricular oferece a rota alternativa para a aorta [[Cloherty, 9ª ed., cap. 41, p. 593]]. Assim, o pulmão recebe menos e o corpo recebe sangue pouco oxigenado.",
+  "incorretas": {
+   "A": "**Truncus arteriosus.** Um único vaso sai do coração e alimenta coronárias, pulmões e corpo [[Cloherty, 9ª ed., cap. 41, p. 597]]. Sem obstrução, o sangue corre para o pulmão, que tem menor resistência.\n\nO fluxo pulmonar fica aumentado, e a insuficiência cardíaca aparece já nos primeiros dias [[cap. 41, p. 598]]. É o oposto do que se pede.",
+   "B": "**Ductus arteriosus patente.** O canal liga a artéria pulmonar à aorta descendente [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1225]]. Depois do nascimento, o desvio vai da esquerda para a direita, o que aumenta o sangue no pulmão.\n\nO Tratado o inclui entre os shunts esquerda-direita, sem cianose na apresentação [[cap. 3, p. 1240]]. A confusão nasce porque, nas cardiopatias com hipofluxo grave, manter o canal aberto é tratamento.",
+   "D": "**Transposição de grandes vasos.** É cianótica, e isso atrai. O defeito, porém, é de conexão: as circulações correm em paralelo [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]]. Falta mistura, e não passagem para o pulmão.\n\nCom forame oval, o fluxo é normal ou discretamente aumentado; com comunicação interventricular, há hiperfluxo [[cap. 2, p. 1212]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 2 (Principais cardiopatias congênitas) e cap. 3",
+    "pagina": "1210 a 1215, 1225 e 1240 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 41 (Cardiac Disorders)",
+    "pagina": "593, 597 e 598 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "A convulsão do recém-nascido quase sempre avisa que algo agrediu o cérebro. Por isso, tratar a crise e procurar a causa andam juntos.\n\n### Quem causa\n\nA ==encefalopatia hipóxico-isquêmica responde por 50 a 75% dos casos==, em geral nas primeiras 24 horas de vida [[Cloherty, 9ª ed., cap. 56, p. 876, 877]]. O Nelson traz proporções menores, com a mesma liderança: hipóxia-isquemia em 35 a 45%, infarto e hemorragia em 20 a 30%, distúrbios metabólicos em 7 a 20% [[Nelson, 22ª ed., cap. 633, p. 3617]].\n\nO relógio ajuda. Crise que começa depois de 48 horas, em bebê que parecia bem, faz pensar em infecção e em distúrbio bioquímico [[Cloherty, 9ª ed., cap. 56, p. 876]].\n\n### Como ela aparece\n\nO cérebro imaturo organiza mal a descarga. A crise tônico-clônica generalizada quase não existe nessa idade.\n\n| Tipo | O que se vê | Peso clínico |\n|---|---|---|\n| ==Sutil== | Sucção, piscadelas, pedalar, desvio ocular, apneia | Entre os mais frequentes |\n| Clônica errática | Abalos que mudam de lugar | Frequente, em quadros mais leves |\n| Focal clônica ou tônica | Sempre o mesmo local | Sugere lesão estrutural |\n| Tônica ou mioclônica generalizada | Extensão mantida ou choques | Contexto grave |\n\nA descrição vem do guia do Ministério da Saúde [[Ministério da Saúde, Atenção à Saúde do Recém-Nascido, vol. 3, 2014, p. 150, 151]]. Parte das crises só aparece no eletroencefalograma, principalmente depois do anticonvulsivante.\n\n### Ordem do atendimento\n\n1. Estabilizar respiração e circulação, com ==glicemia e eletrólitos colhidos já==.\n2. Corrigir hipoglicemia, hipocalcemia ou hiponatremia quando presentes [[Cloherty, 9ª ed., cap. 55, p. 861]].\n3. Fenobarbital, com ==ataque de 20 mg/kg== e manutenção de 3 a 5 mg/kg por dia [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 6, p. 865]].\n4. Se a crise persistir, repetir o ataque e, depois, associar fenitoína [[cap. 6, p. 865]].\n\nA meia-vida do fenobarbital no recém-nascido é longa, de 100 a 300 horas [[Cloherty, 9ª ed., cap. 56, p. 885]]. Sem dose de ataque, o nível útil demoraria dias. Pelo mesmo motivo, a manutenção às vezes nem é necessária quando o ataque resolve [[cap. 55, p. 861]].\n\n> **Na prova:** convulsão neonatal tem hipóxia como causa principal, crise sutil como disfarce e fenobarbital como primeira droga.",
+  "correta": "**B: Fenobarbital é o tratamento de primeira linha, sendo sempre necessária dose de ataque.** O Tratado o aponta como primeira escolha na encefalopatia hipóxico-isquêmica, iniciado com 20 mg/kg [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 6, p. 865]]. O Cloherty diz o mesmo e lembra a vigilância do risco de depressão respiratória [[Cloherty, 9ª ed., cap. 55, p. 861]].\n\nO levetiracetam, muito usado em crianças maiores, foi bem menos eficaz que o fenobarbital em ensaio randomizado com recém-nascidos [[cap. 55, p. 861]].",
+  "incorretas": {
+   "A": "**Prevalência de hipoglicemia muito elevada, com glicose empírica imediata.** A hipoglicemia deve ser lembrada e corrigida, mas todos os distúrbios metabólicos juntos somam 7 a 20% dos casos [[Nelson, 22ª ed., cap. 633, p. 3617]]. \"Muito elevada\" exagera.\n\nO teste à beira do leito dá a resposta em instantes. Com glicemia baixa, trata-se na hora; sem ela, a glicose às cegas não resolve a causa.",
+   "C": "**Crises tônicas como apresentação mais frequente.** O guia do Ministério coloca as sutis e as clônicas erráticas em primeiro lugar. As tônicas generalizadas ficam para quadros mais graves, como lesões destrutivas e malformações [[Ministério da Saúde, Atenção à Saúde do Recém-Nascido, vol. 3, 2014, p. 151]].\n\nNo prematuro doente, uma postura tônica assusta e fica na memória, o que explica o erro.",
+   "D": "**Distúrbios metabólicos como causa mais frequente, com cálcio empírico.** A primeira causa é a hipóxia-isquemia [[Cloherty, 9ª ed., cap. 56, p. 877]]. A hipocalcemia entra na investigação e é tratada quando confirmada.\n\nA frase ficaria aceitável se dissesse que cálcio, magnésio, sódio e glicose precisam ser dosados em toda crise neonatal."
+  },
+  "referencias": [
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 55 (Perinatal Asphyxia) e cap. 56 (Neonatal Seizures)",
+    "pagina": "861, 876, 877 e 885 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 6 (Asfixia perinatal e encefalopatia hipóxico-isquêmica)",
+    "pagina": "865 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3617"
+   },
+   {
+    "livro": "Ministério da Saúde, Atenção à Saúde do Recém-Nascido, vol. 3",
+    "edicao": "2ª ed. (2014)",
+    "capitulo": "Cap. 29 (Crises epilépticas)",
+    "pagina": "150 e 151"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "7": {
+  "alerta": "O gabarito se sustenta pelo sangramento da mama. O prazo de 3 meses de rifampicina para liberar a mamada, que aparece em uma das opções, não é confirmado pelos livros consultados: o Red Book afirma que o paciente deixa de transmitir hanseníase poucos dias depois de iniciar a poliquimioterapia [[Red Book 2024, p. 542]].",
+  "conceito": "Duas infecções na mesma mãe, e só uma delas interfere hoje na amamentação. O que decide é a pele rachada, com sangue à mostra.\n\n### Hepatite C e leite\n\nO vírus já foi encontrado no leite, mas a ==transmissão pela amamentação não foi observada== [[Cloherty, 9ª ed., cap. 22, p. 320]]. Ter hepatite C, portanto, não contraindica a mamada [[Red Book 2024, p. 462]].\n\nO sangue é outra história. O vírus circula nele, e a boca do recém-nascido entraria em contato direto com a ferida. Por isso, com mamilo ==rachado ou sangrando==, a recomendação é parar por um tempo, ordenhar, descartar o leite e voltar quando cicatrizar [[Red Book 2024, p. 462]].\n\nO Tratado segue a mesma linha: libera o aleitamento e manda evitar lesões que sangram, sobretudo em mães com carga viral alta [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 950]].\n\n### Hanseníase e o tempo de tratamento\n\nA fonte de infecção é a pessoa com bacilos e ==sem tratamento== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 16, p. 1975]]. Iniciado o esquema, a transmissão cessa em poucos dias [[Red Book 2024, p. 542]]. A paciente já completou 4 semanas e não tem lesão de pele.\n\nA rifampicina é a droga bactericida da poliquimioterapia, ao lado da dapsona e da clofazimina [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 16, p. 1983]].\n\n### Juntando as peças\n\n| Situação materna | Amamentar? |\n|---|---|\n| Hepatite C, mamilo íntegro | Sim |\n| Hepatite C, mamilo com fissura ou sangue | Pausa, com ordenha e descarte |\n| Hanseníase em tratamento | Sim |\n| Hanseníase sem tratamento | Iniciar o tratamento é a prioridade |\n\n### A pausa tem de ser curta e ativa\n\nSuspender sem orientar costuma terminar em desmame. A mãe precisa manter a ==ordenha regular==, para não perder a produção, e corrigir a causa da fissura. Se só um lado sangra, o Red Book restringe a mama afetada [[Red Book 2024, p. 138]]. Aqui as duas estão feridas.\n\nO bebê será acompanhado de qualquer modo. O Tratado indica a pesquisa do RNA do vírus depois dos 3 meses de idade [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 950]].\n\n> **Na prova:** hepatite C libera a mamada; sangue no mamilo pausa até cicatrizar.",
+  "correta": "**C: Suspender temporariamente o AM, até a resolução do sangramento pelas fissuras mamárias.** É a conduta descrita no Red Book: interromper enquanto houver fissura ou sangue e retomar depois da cicatrização [[Red Book 2024, p. 462]].\n\nA palavra \"temporariamente\" importa. Ela protege o bebê sem abrir mão do leite materno.",
+  "incorretas": {
+   "A": "**Manter o AM, pois não há risco de transmissão.** A primeira metade estaria certa se os mamilos estivessem íntegros. Com sangue, há exposição ao vírus, e as fontes orientam evitar a lesão sangrante [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 950]].\n\nO erro comum é lembrar que \"hepatite C não contraindica\" e passar direto pelas fissuras do enunciado.",
+   "B": "**Suspender até completar 3 meses de rifampicina.** O prazo não combina com a biologia da doença tratada, que deixa de ser transmissível em poucos dias de poliquimioterapia [[Red Book 2024, p. 542]].\n\nAlém disso, essa opção ignora o sangramento, que é o verdadeiro motivo da pausa.",
+   "D": "**Suspender definitivamente pelo vírus C no leite.** Tira do bebê um benefício grande por um risco que não foi demonstrado. O Cloherty informa que a transmissão por essa via não foi observada [[Cloherty, 9ª ed., cap. 22, p. 320]].\n\nUma contraindicação permanente seria esperada em outras infecções, como a pelo HTLV-1, em que o Red Book aconselha a não amamentar [[Red Book 2024, p. 139]]."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Breastfeeding and Human Milk, Hepatitis C e Leprosy",
+    "pagina": "138, 139, 462 e 542"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 12 (infecções congênitas) e Seção 20, cap. 16 (Hanseníase)",
+    "pagina": "950, 1975 e 1983 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 22 (Breastfeeding and Maternal Medications)",
+    "pagina": "320 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "10": {
+  "conceito": "Tosse, febre e coriza em lactente costumam terminar em diagnóstico de bronquiolite ou pneumonia. O fígado a 4 cm e o coração aumentado obrigam a mudar de rumo.\n\n### Lendo o caso como insuficiência cardíaca\n\nOs achados formam dois grupos:\n\n| Grupo | O que o caso mostra |\n|---|---|\n| Vírus recente | Febre de 4 dias, tosse, congestão nasal |\n| Bomba falhando | Taquicardia, sudorese, palidez, estertores nas bases, fígado aumentado, cardiomegalia, congestão peri-hilar |\n\nA criança era sadia. Coração que falha de repente, logo depois de um quadro viral, é ==miocardite até prova em contrário==.\n\n### O que acontece no músculo\n\nO vírus entra na célula cardíaca e se multiplica nos primeiros dias. Depois a própria defesa mantém a inflamação e ==reduz a força de contração== [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 414, 415]]. Uma parte dos pacientes evolui para dilatação crônica.\n\nO agente mais citado varia com a fonte. O livro da USP destaca o Coxsackie B [[cap. 23, p. 413]]. O Tratado descreve a mudança das últimas décadas, com o ==parvovírus== à frente, em 40 a 60% dos casos virais [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1264]].\n\n### Por que o diagnóstico atrasa\n\nLactentes têm sinais vagos: apatia, sudorese, irritabilidade, palidez e febre [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 415]]. Em uma série, 84% das crianças precisaram de mais de uma consulta até o diagnóstico [[cap. 23, p. 416]]. O erro mais perigoso é tratar como desidratação e correr volume, o que pode agravar o quadro [[cap. 23, p. 415]].\n\n### Próximos passos\n\n- Eletrocardiograma, radiografia e ==ecocardiograma== como avaliação inicial.\n- Cardiomegalia aparece em 56 a 60% dos casos; radiografia normal não exclui.\n- Infiltrado nas bases pode ser congestão, e não pneumonia, sobretudo se a função do ventrículo estiver muito reduzida.\n\nO cardiologista entra cedo, para guiar o suporte e a investigação seguinte. Esses pontos estão no capítulo da USP [[cap. 23, p. 417]].\n\n> **Na prova:** quadro viral, hepatomegalia e cardiomegalia em criança sadia apontam para miocardite.",
+  "correta": "**C: Miocardite viral aguda.** O pródromo respiratório seguido de sinais de disfunção ventricular é a apresentação mais comum [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1264]]. Taquicardia, taquipneia e hepatomegalia são os sinais clássicos de insuficiência cardíaca nesse contexto [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 416]].\n\nO sopro não atrapalha a hipótese: a dilatação do ventrículo pode causar insuficiência mitral. Cissurite e congestão sem consolidação completam o retrato do pulmão congesto.",
+  "incorretas": {
+   "A": "**Pericardite viral aguda.** Também vem depois de vírus, e o Coxsackie é o mais comum [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]]. O esperado seria atrito ou bulhas abafadas, sinais de derrame [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 416]].\n\nO enunciado descreve sopro e congestão pulmonar, que apontam para o músculo. As duas podem coexistir, e o ecocardiograma separa.",
+   "B": "**Endocardite bacteriana.** Febre com sopro faz lembrar dela. O terreno habitual, porém, é a cardiopatia prévia; só cerca de 10% dos casos pediátricos ocorrem em coração estruturalmente normal [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1259]].\n\nFaltam petéquias, embolia e esplenomegalia. Seria a hipótese em criança com valvopatia e febre arrastada.",
+   "D": "**Cardite tuberculosa.** A tuberculose no coração entra no diagnóstico diferencial da pericardite, em áreas endêmicas e sobretudo com infecção pelo HIV [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]].\n\nNada no caso sugere contato, evolução lenta ou imunodeficiência, e quatro dias de doença com coriza combinam com vírus."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 23 (Miocardite aguda)",
+    "pagina": "413 a 417"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 4 (Endocardite, pericardite e miocardite)",
+    "pagina": "1259 a 1264 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "Pernas duras aos 9 meses, prematuridade e lesão na substância branca ao redor dos ventrículos: o enunciado entrega a diplegia espástica e pergunta sobre o conjunto da paralisia cerebral.\n\n### Por que as pernas\n\nA substância branca em volta dos ventrículos é vulnerável entre ==20 e 34 semanas de gestação==, fase em que os oligodendrócitos ainda são imaturos [[Nelson, 22ª ed., cap. 638, p. 3690]]. A lesão nessa fase se liga à forma em que a espasticidade das pernas supera a dos braços.\n\nNo consultório, a pista pode ser o engatinhar: o bebê puxa o corpo com os braços e arrasta as pernas. Também dificultam a troca de fraldas os quadris muito aduzidos [[cap. 638, p. 3690]].\n\n### O peso da idade gestacional\n\nO Tratado traz números que mostram o degrau [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 330]]:\n\n| Idade gestacional | Casos por 1.000 nascidos vivos |\n|---|---|\n| Menos de 28 semanas | 82 |\n| 28 a 31 semanas | 43 |\n| 32 a 36 semanas | 6,8 |\n| Mais de 36 semanas | 1,4 |\n\nCuidado com a armadilha estatística. O ==risco== é maior no prematuro extremo, mas ==60% dos casos== são de nascidos a termo, porque eles são muito mais numerosos [[cap. 7, p. 330]].\n\n### As formas e seus parceiros\n\n- **Espástica:** a mais comum. Divide-se em tetraplegia (20 a 43%), hemiplegia (21 a 40%) e diplegia (13 a 25%).\n- **Discinética:** 12 a 14%, com coreia, atetose ou distonia.\n- **Atáxica:** 4 a 13%.\n\nA distribuição é a do Tratado [[cap. 7, p. 331]]. A epilepsia acompanha 25 a 45% dos pacientes [[cap. 7, p. 332]] e é mais provável na ==tetraplegia espástica== [[cap. 7, p. 331]].\n\n### Conduta diante deste bebê\n\nO diagnóstico é clínico, e a ressonância ajuda a definir a causa. Perda de marcos já adquiridos, piora no jejum ou ausência de fator de risco pedem busca de doença metabólica ou degenerativa [[cap. 7, p. 332]]. Com a suspeita feita, a reabilitação começa cedo, sem esperar rótulo definitivo. Todo paciente também precisa de avaliação de visão, audição, fala e cognição [[cap. 7, p. 332]].\n\n> **Na prova:** leucomalácia no prematuro leva à diplegia; kernicterus leva à forma discinética.",
+  "correta": "**C: Em prematuros, a frequência é inversamente proporcional à idade gestacional.** Quanto menor a idade gestacional, maior a frequência: de 6,8 por 1.000 entre 32 e 36 semanas para 82 por 1.000 abaixo de 28 [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 330]].\n\nO mesmo vale para o peso de nascimento. A lógica é a da imaturidade da substância branca e da instabilidade clínica desses bebês.",
+  "incorretas": {
+   "A": "**Atáxica como forma mais comum.** Ela fica entre as mais raras, com 4 a 13% [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 331]]. As espásticas lideram com folga.\n\nAtaxia em lactente deve levantar outras hipóteses antes de paralisia cerebral, como malformação do cerebelo ou doença genética.",
+   "B": "**Diplegia espástica ligada à hiperbilirrubinemia.** O par está trocado. A bilirrubina agride os núcleos da base, e o kernicterus aparece como causa da forma discinética, com distonia e coreoatetose [[Nelson, 22ª ed., cap. 637, p. 3678]].\n\nA opção foi montada em cima da icterícia citada no caso. A ressonância mostra leucomalácia, que explica a diplegia pela prematuridade.",
+   "D": "**Crises epilépticas predominam na discinética.** A epilepsia se associa mais à tetraplegia espástica, em que a lesão é extensa e atinge o córtex [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 331]].\n\nNa discinética, o que chama atenção são os movimentos involuntários, que podem ser confundidos com crises. O vídeo e o eletroencefalograma ajudam a separar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 7 (Paralisia cerebral)",
+    "pagina": "330 a 332 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 637 (Movement Disorders) e cap. 638 (Cerebral palsy)",
+    "pagina": "3678 e 3690"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "14": {
+  "alerta": "O enunciado traz a hemoglobina como 9,0 mg/dl. A unidade correta é g/dl. O raciocínio e o gabarito não mudam.",
+  "conceito": "A história já faz o diagnóstico antes do hemograma. Nascer com 36 semanas, trocar o peito por leite de vaca aos 3 meses, nunca receber ferro e gostar de gelo: tudo aponta para o mesmo lugar.\n\n### Por que o estoque acabou\n\n| Dado do caso | Efeito sobre o ferro |\n|---|---|\n| Prematuridade | Menor reserva e crescimento rápido |\n| Leite de vaca antes de 1 ano | Pouco ferro, absorção pior e perda intestinal |\n| 750 ml de leite por dia, batata e bolacha | Dieta sem carne |\n| Nenhum remédio desde o nascimento | Faltou a profilaxia |\n\nO documento da SBP reúne esses fatores [[SBP, Prevenção da Deficiência de Ferro, 2026, p. 5, 8]]. O leite de vaca tem só ==0,03 mg de ferro em 100 g== e absorção de 10% [[SBP, Prevenção da Deficiência de Ferro, 2026, p. 7]].\n\n### O gelo é sintoma\n\nO desejo de comer gelo chama-se ==pagofagia== e faz parte da pica, a vontade de ingerir o que não alimenta. O Nelson a lista entre as consequências da falta de ferro fora do sangue [[Nelson, 22ª ed., cap. 504, p. 2946]]. Quem come terra ou tinta ainda se expõe ao chumbo.\n\n### O que o hemograma mostra\n\nFalta ferro para montar a hemoglobina, e a hemácia sai pequena e pálida. Como as células antigas convivem com as novas, os tamanhos variam: é a anisocitose, medida pelo ==RDW elevado== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 683]]. Os leucócitos costumam ser normais e as ==plaquetas, com frequência, altas== [[Nelson, 22ª ed., cap. 504, p. 2946]].\n\nO traço talassêmico é o principal rival da microcitose. Nele o RDW tende a ser normal e a contagem de hemácias, alta [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 683]].\n\n### Tratar e evitar o próximo caso\n\nO tratamento é ==3 a 6 mg/kg por dia de ferro elementar==, por 3 a 6 meses ou até recompor os estoques [[SBP, Prevenção da Deficiência de Ferro, 2026, p. 11]]. O leite precisa diminuir e a carne, entrar no prato.\n\nPrematuros devem começar a profilaxia aos 30 dias de vida; de 1.500 a 2.500 g, com 2 mg/kg por dia [[SBP, Prevenção da Deficiência de Ferro, 2026, p. 13, 14]].\n\n> **Na prova:** leite em excesso e pagofagia significam ferropriva: micro, aniso e plaquetas altas.",
+  "correta": "**D: Microcitose, anisocitose, trombocitose.** A deficiência de ferro é a causa mais comum de anemia microcítica com reticulócitos normais ou baixos [[Nelson, 22ª ed., cap. 496, p. 2927]]. O RDW alto traduz a anisocitose [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 683]].\n\nA plaquetose fecha o trio. Ela assusta a família no laudo, mas é achado frequente e regride com a reposição.",
+  "incorretas": {
+   "A": "**Poiquilocitose, acantócitos e trombocitopenia.** Hemácias de forma variada podem ocorrer na ferropriva. Já os acantócitos, com projeções na membrana, lembram insuficiência renal, hepatopatia e baço retirado [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]].\n\nA trombocitopenia é ocasional na falta de ferro [[Nelson, 22ª ed., cap. 504, p. 2946]]. O usual é o contrário.",
+   "B": "**Drepanócitos, leucopenia e trombocitopenia.** O drepanócito é a hemácia em foice da doença falciforme [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]]. O caso não traz dor, icterícia nem baço aumentado, e a triagem neonatal costuma identificar a doença.\n\nA queda das três séries sugeriria problema na medula ou sequestro no baço.",
+   "C": "**Macrocitose, leucopenia e neutropenia.** Hemácia grande faz pensar em falta de vitamina B12 ou folato [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 774]]. Nada na história aponta para essa carência, e os neutrófilos hipersegmentados que a acompanham não foram citados.\n\nO perfil caberia em criança com dieta vegetariana sem suplemento de B12. No lactente amamentado, conta também a dieta da mãe [[Pronto-Socorro USP, 4ª ed., cap. 62, p. 1156]]."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Prevenção da Deficiência de Ferro",
+    "edicao": "2026",
+    "capitulo": "Recomendações para o tratamento e prevenção da deficiência de ferro e anemia ferropriva em lactentes",
+    "pagina": "5 a 14"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 496 (Anemias) e cap. 504 (Iron-Deficiency Anemia)",
+    "pagina": "2927 e 2946"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 1 (Interpretação do hemograma) e cap. 10 (Anemias carenciais)",
+    "pagina": "683, 684 e 774 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 62 (Anemia aguda)",
+    "pagina": "1156"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "16": {
+  "conceito": "Seis dias de febre alta, sem resposta a antibiótico, com olhos, boca, mãos e pescoço alterados ao mesmo tempo. Quando vários locais inflamam juntos sem foco, pense em vaso, e não em bactéria.\n\n### Contando os critérios\n\nA doença de KAWASAKI pede febre por ao menos 5 dias e ==quatro de cinco manifestações== [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1321, 1322]]:\n\n| Critério | No caso |\n|---|---|\n| Conjuntivite bilateral sem pus | Presente |\n| Lábios fissurados, língua em framboesa ou enantema | Presente |\n| Edema ou eritema de mãos e pés, depois descamação | Presente |\n| Linfonodo cervical maior que 1,5 cm | Presente, com 2 cm |\n| Exantema polimorfo | Não citado |\n\nSão quatro, e o diagnóstico está feito. O gânglio típico fica na cadeia anterior; o enunciado o descreve como posterior, detalhe que não desfaz o conjunto. A ausência de exantema também não exclui.\n\n### O que se quer proteger\n\nÉ uma vasculite de artérias médias, com preferência pelas ==coronárias==. A inflamação enfraquece a parede e abre caminho para dilatação e aneurisma [[cap. 70, p. 1321]]. Os aneurismas aparecem mais depois do 10º dia, e por isso o ecocardiograma é pedido na suspeita e repetido [[cap. 70, p. 1324, 1325]].\n\n### O tratamento que muda a história\n\n- **Imunoglobulina:** ==2 g/kg, dose única, em infusão lenta==. Reduz em 80% o risco de alteração coronariana e funciona melhor até o 10º dia [[cap. 70, p. 1325]].\n- **Ácido acetilsalicílico:** 30 a 50 mg/kg por dia até 48 a 72 horas sem febre. Depois, 3 a 5 mg/kg por dia, como antiagregante [[cap. 70, p. 1325, 1326]].\n\nSe a febre persiste ou volta 36 a 48 horas depois da imunoglobulina, o caso é refratário, o que ocorre em ==10 a 20%==. Indica-se nova dose, metilprednisolona ou ambas [[cap. 70, p. 1326]].\n\n### Forma incompleta\n\nDe 10 a 20% dos pacientes não somam os critérios [[cap. 70, p. 1323]]. Lactente com febre prolongada sem explicação merece essa lembrança. Nesses casos ajudam a proteína C reativa e o VHS, sempre elevados, e a plaquetose que surge depois de 7 a 10 dias [[cap. 70, p. 1323]].\n\n> **Na prova:** febre de 5 dias com olho vermelho seco e lábio rachado é KAWASAKI, tratada com imunoglobulina.",
+  "correta": "**D: Imunoglobulina humana.** É o tratamento inicial, de preferência até o 10º dia de doença [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1325]]. O menino está no 6º dia, dentro da janela ideal.\n\nOs sinais do caso repetem a lista da Soperj: conjuntivite sem pus, lábios secos e fissurados e alterações de extremidades [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 321]].",
+  "incorretas": {
+   "A": "**Antitérmico.** Alivia a febre e nada faz pela artéria. A opção tenta quem lê o quadro como virose que ainda não passou.\n\nO ácido acetilsalicílico faz parte do esquema, mas em associação com a imunoglobulina, e não no lugar dela [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1325]].",
+   "B": "**Antimicrobiano de amplo espectro.** O fracasso do primeiro antibiótico induz a trocar por outro mais forte. O linfonodo sem sinais inflamatórios, a conjuntivite sem pus e o acometimento de extremidades falam contra infecção bacteriana.\n\nAchar um agente infeccioso também não afasta a doença: isso ocorre em cerca de 30% dos pacientes [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1320]].",
+   "C": "**Antiviral.** O adenovírus é o grande imitador, com febre longa e conjuntivite. Vírus são apontados como possíveis desencadeantes, não como alvo do tratamento [[Pronto-Socorro USP, 4ª ed., cap. 70, p. 1320]].\n\nEdema com descamação de mãos e pés pesa a favor da vasculite, e esperar consumiria os dias úteis da imunoglobulina."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 70 (Doença de Kawasaki)",
+    "pagina": "1320 a 1326"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "321"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Petéquias em criança que brinca normalmente, com hemoglobina e leucócitos bons. A plaqueta está baixa e sozinha. A cena é a da trombocitopenia imune, e a dúvida real é se ela precisa de remédio.\n\n### Confirmando a hipótese\n\nO quadro típico é a criança ==sadia que surge de repente com petéquias ou equimoses==; em cerca de 60% há infecção no mês anterior [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 762]]. O diagnóstico é de exclusão, apoiado em três pontos:\n\n- exame físico sem linfonodo, fígado ou baço aumentados;\n- restante do hemograma normal;\n- esfregaço com plaquetas grandes e sem células estranhas [[cap. 8, p. 763]].\n\nCom esse conjunto, ==mielograma não é necessário== [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1199]].\n\n### O sangramento decide, não o número\n\nAs poucas plaquetas que circulam são jovens e funcionam bem. Os remédios sobem a contagem mais depressa, porém não há evidência de que aumentem a chance de remissão [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 764]].\n\n| Sangramento | Conduta |\n|---|---|\n| Nenhum ou só na pele | ==Observar==, seja qual for a contagem |\n| Mucosa, sem risco de vida | Prednisona por 5 a 7 dias |\n| Grave, como o intracraniano | Plaquetas com metilprednisolona, imunoglobulina ou ambas |\n\nA tabela junta o consenso americano de 2019 [[cap. 8, p. 765]] e a orientação da USP para o sangramento grave [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1201]].\n\n### O que dizer à família\n\nCerca de 80% entram em remissão espontânea em até 6 meses, e a hemorragia intracraniana é rara, em torno de 0,5% [[cap. 64, p. 1199]]. Até lá: nada de esporte de contato, ácido acetilsalicílico ou anti-inflamatório [[cap. 64, p. 1201]]. Voltar logo se houver sangue em mucosa, cefaleia ou trauma na cabeça.\n\n### Quando internar\n\nDiagnóstico incerto, sangramento relevante, família sem condição de vigiar ou moradia longe do hospital [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 764]].\n\n> **Na prova:** petéquia na pele e criança bem: observar. Sangue na mucosa: tratar.",
+  "correta": "**A: Observação ativa e reavaliação ambulatorial com novo hemograma em 48 horas.** Sangramento apenas em pele não exige remédio, e a revisão deve ocorrer em 24 a 72 horas [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 765]].\n\nO enunciado faz questão de contar que a família tem boa rede de apoio. Esse é um dos requisitos para acompanhar em casa. Com 80.000 plaquetas, o risco de sangrar é pequeno.",
+  "incorretas": {
+   "B": "**Prednisolona 1 mg/kg/dia.** O corticoide entra quando há sangramento de mucosa ou prejuízo da qualidade de vida, em doses de 2 a 4 mg/kg por dia [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1200]]. A criança não preenche a indicação, e a dose proposta é menor.\n\nHá ainda um risco: corticoide dado cedo demais pode mascarar uma leucemia [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 763]].",
+   "C": "**Internação e imunoglobulina.** Ela eleva as plaquetas mais rápido que o corticoide, com efeito que dura 2 a 4 semanas [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 765]]. É útil quando se precisa de resposta rápida.\n\nAqui não há urgência. O paciente ficaria exposto a infusão, reações e hospital por um problema que tende a passar sozinho.",
+   "D": "**Internação e pulsoterapia com metilprednisolona.** Essa intensidade pertence ao sangramento grave, intracraniano ou de mucosa importante, junto com transfusão de plaquetas [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1201]].\n\nBastaria mudar um dado, como cefaleia intensa depois de queda, com 8.000 plaquetas, para que ela deixasse de ser exagero."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 8 (Trombocitopenia imune)",
+    "pagina": "762 a 765 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 64 (Síndromes hemorrágicas)",
+    "pagina": "1199 a 1201"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "A queixa é no joelho, e o exame dói no quadril. Reconhecer essa troca é metade da questão; a outra metade é separar o benigno do que destrói a articulação.\n\n### Dor que muda de endereço\n\nO quadril projeta dor para a virilha, a coxa e o joelho [[Nelson, 22ª ed., cap. 719, p. 4236]]. Criança com ==dor no joelho sempre merece exame do quadril==, em especial a rotação interna.\n\n### O retrato da sinovite transitória\n\nÉ uma inflamação passageira da membrana sinovial, muitas vezes depois de quadro viral. Cerca de 70% tiveram infecção de via aérea superior nos 7 a 14 dias anteriores, e o pico vai de 3 a 8 anos [[cap. 719, p. 4236]].\n\nA criança evita apoiar, mantém o membro em ==flexão antálgica== e sente dor à rotação interna [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 6, p. 1484]]. É o que o caso descreve.\n\n### Como afastar a artrite séptica\n\nOs critérios de KOCHER somam quatro dados: febre acima de 38,5 °C, incapacidade de apoiar, leucócitos acima de 12 mil e VHS acima de 40 mm/h [[cap. 6, p. 1483]].\n\n| Critérios presentes | Chance de artrite séptica |\n|---|---|\n| 0 | 0,2% |\n| 1 | 3% |\n| 2 | ==40%== |\n| 3 | 93% |\n| 4 | 99,6% |\n\nRepare no salto entre um e dois. Por isso a hipótese benigna só se firma ==depois de hemograma, VHS e proteína C reativa==. O ultrassom pode mostrar pequeno derrame; se a suspeita de infecção for alta, a punção guiada define [[Nelson, 22ª ed., cap. 719, p. 4237]].\n\n### Tratamento e retorno\n\nRepouso, com ou sem anti-inflamatório. Em 75% dos pacientes, os sintomas cessam em 1 a 2 semanas [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 6, p. 1484]]. Febre alta, piora da dor ou recusa total em mover a perna pedem nova avaliação no mesmo dia.\n\nVale um alerta sobre os exames: na infecção por Kingella kingae, a febre pode ser baixa ou ausente, e a inflamação, discreta [[Nelson, 22ª ed., cap. 719, p. 4237]]. Criança que não melhora no prazo esperado deve ser reexaminada, mesmo com a primeira avaliação tranquila.\n\n> **Na prova:** criança de 3 a 8 anos, febre baixa e quadril irritado é sinovite transitória; febre alta e exames alterados, artrite séptica.",
+  "correta": "**B: Sinovite transitória do quadril.** Idade, início súbito, febre baixa e posição em flexão formam o quadro clássico [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 6, p. 1484]]. O Nelson a coloca entre as causas mais comuns de dor no quadril em crianças pequenas [[Nelson, 22ª ed., cap. 719, p. 4236]].\n\nO enunciado pede o diagnóstico mais provável, e não o definitivo. Na vida real, ela continua sendo diagnóstico de exclusão.",
+  "incorretas": {
+   "A": "**Doença de Legg-Calvé-Perthes.** É a necrose da cabeça do fêmur por falta de circulação. A idade combina, com pico entre 4 e 8 anos [[Nelson, 22ª ed., cap. 719, p. 4237]].\n\nO tempo não combina. Ela costuma aparecer como claudicação arrastada e sem febre. Se a suposta sinovite não melhorar em semanas, a radiografia deve ser pedida pensando nela.",
+   "C": "**Artrite séptica.** É a que não se pode perder, pois exige antibiótico e drenagem para salvar a cartilagem [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 6, p. 1483]]. Em geral, a criança parece mais doente, tem febre alta e não deixa mexer no quadril [[Nelson, 22ª ed., cap. 719, p. 4237]].\n\nA febre baixa do caso reduz a chance, mas os exames precisam confirmar.",
+   "D": "**Osteomielite.** A infecção se instala na metáfise dos ossos longos, e o sinal mais característico é a dor localizada nesse ponto, com sintomas gerais de infecção [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 6, p. 1484]].\n\nO exame mostrou dor às manobras do quadril, e não à palpação do osso. A radiografia inicial pode ser normal nos dois cenários."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 34 (Ortopedia), cap. 6 (Dor nos membros inferiores em crianças)",
+    "pagina": "1483 e 1484 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 719 (The Hip)",
+    "pagina": "4236 e 4237"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "21": {
+  "conceito": "Leucócitos de 2.000 com 10% de segmentados dão 200 neutrófilos. A conta de cabeça transforma \"febre em criança bem\" em emergência oncológica.\n\n### O número que muda tudo\n\nConsidera-se neutropenia a contagem de até ==500 neutrófilos por mm³==, ou de até 1.000 com queda prevista nas próximas 24 a 48 horas [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1246]]. Febre é pico axilar de 38,5 °C ou 38 °C mantidos por uma hora [[cap. 66, p. 1248]].\n\n### Por que o exame normal não tranquiliza\n\nSem neutrófilo não se forma pus, e a vermelhidão quase não aparece. ==O foco existe e não se mostra== [[cap. 66, p. 1250]]. Procure com paciência na boca, na pele, no períneo e em torno do cateter. O toque retal deve ser evitado, pelo risco de levar bactéria do intestino ao sangue [[cap. 66, p. 1251]].\n\n### Este menino é de alto risco\n\n| Dado | Por que pesa |\n|---|---|\n| Quimioterapia há 7 dias, com 40.000 plaquetas | Critério de alto risco no livro da USP [[cap. 66, p. 1247, 1248]] |\n| Hemoglobina de 8 g/dl e plaquetas abaixo de 50.000 | Alto risco na lista da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 379]] |\n| Cateter implantado | Porta de entrada para bactérias da pele |\n\n### A primeira hora\n\n1. ==Hemocultura do cateter e da veia periférica ao mesmo tempo== [[cap. 36, p. 378]].\n2. Hemograma, função renal e hepática, eletrólitos e proteína C reativa.\n3. ==Antibiótico em menos de 60 minutos==, sem esperar os demais resultados [[cap. 36, p. 379]].\n\nO esquema inicial é um só betalactâmico que cubra Pseudomonas, como cefepima ou meropeném. A vancomicina não entra de rotina: fica para instabilidade, suspeita de germe resistente, infecção do cateter ou de pele [[cap. 36, p. 380]].\n\nA coleta dupla tem utilidade prática. Se a amostra do cateter positiva mais de ==120 minutos antes== da periférica, a infecção provavelmente vem dele [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1251]].\n\n> **Na prova:** febre com menos de 500 neutrófilos é internar, colher culturas e dar antibiótico na primeira hora.",
+  "correta": "**C: Internação, hemoculturas do cateter e periférica e betalactâmico antipseudomonas, cefalosporina de quarta geração ou carbapenêmico.** A opção reproduz a conduta para alto risco em paciente estável [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 378, 379]].\n\nEla acerta também na ordem: a cultura vem antes, mas não atrasa a primeira dose. Depois, a criança é reavaliada todos os dias, com hemograma diário [[cap. 36, p. 380]].",
+  "incorretas": {
+   "A": "**Observação clínica, pois o exame é normal.** A ausência de sinais é efeito da própria neutropenia. A demora do antibiótico se associa a mais sepse, mais internação em terapia intensiva e mais mortes [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 377]].\n\nA espera seria defensável em uma criança com neutrófilos normais e sem imunossupressão.",
+   "B": "**Cultura periférica, amoxicilina com clavulanato em casa e retorno em 48 horas.** Falta a amostra do cateter, e o remédio oral não cobre Pseudomonas de forma confiável. O tratamento fora do hospital é discutido só para baixo risco e depois de 24 a 72 horas de vigilância [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 380]].\n\nEste paciente soma critérios de alto risco.",
+   "D": "**Antibiótico amplo sem hemocultura.** Metade está certa, o que a torna perigosa. Sem cultura, perde-se a chance de achar o germe, ajustar a droga e decidir se o cateter precisa sair [[Urgências e emergências pediátricas 2023 Soperj, cap. 36, p. 378]].\n\nA coleta leva minutos. Só não se deve atrasar o antibiótico por causa dela."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 36 (Neutropenia febril)",
+    "pagina": "377 a 380"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 66 (Emergências oncológicas)",
+    "pagina": "1246 a 1251"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "22": {
+  "conceito": "Imagine milhões de células rompendo ao mesmo tempo. Tudo o que estava dentro delas cai no sangue, e o rim precisa dar conta. A síndrome de lise tumoral é isso.\n\n### O que sai da célula\n\n| No sangue | De onde vem | Risco |\n|---|---|---|\n| Potássio alto | É íon de dentro da célula | Arritmia e parada |\n| Fósforo alto | Blastos têm muito fosfato | Cristais no rim |\n| Cálcio baixo | Liga-se ao fósforo e precipita | Tetania, convulsão, QT longo |\n| Ácido úrico alto | Quebra do DNA | Cristais no túbulo renal |\n\nAs manifestações estão na tabela do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1225]]. Guarde a regra: ==três sobem e o cálcio desce==.\n\n### Laboratorial ou clínica\n\nA forma laboratorial exige ==duas ou mais alterações==: ácido úrico de 8 mg/dL ou mais, potássio de 6 mEq/L ou mais, fósforo de 6,5 mg/dL ou mais na criança, ou cálcio de 7 mg/dL ou menos. Variação de 25% do basal também vale [[cap. 66, p. 1220]].\n\nA forma clínica soma a isso lesão renal aguda, arritmia, morte súbita ou convulsão [[cap. 66, p. 1220, 1221]].\n\n### Quem corre risco e quando\n\nLinfoma de BURKITT e leucemia linfoide aguda de células B lideram [[cap. 66, p. 1218]]. Pesam o tumor volumoso, a leucocitose, a desidrogenase lática alta e o rim já comprometido.\n\nEla costuma aparecer com a quimioterapia, porém ==pode ser espontânea==, pela necrose de um tumor grande [[cap. 66, p. 1221]]. O potássio é o primeiro a subir, entre 6 e 72 horas, e é a manifestação mais grave [[cap. 66, p. 1223]].\n\n### Como prevenir\n\n- ==Hidratação vigorosa==, 2.000 a 3.000 mL/m² por dia, sem potássio, cálcio ou fosfato no soro [[cap. 66, p. 1227]].\n- Alopurinol, que impede a formação de mais ácido úrico, mas não retira o que já existe [[cap. 66, p. 1229]].\n- Rasburicase, que transforma o ácido úrico em substância solúvel. É proibida na deficiência de G6PD [[Santa Casa, 2ª ed., cap. 56, p. 692]].\n\nMonitor de eletrocardiograma e exames repetidos completam o cuidado: a onda T apiculada pode avisar do potássio antes do laboratório [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1224, 1225]].\n\n> **Na prova:** potássio, fósforo e ácido úrico altos, cálcio baixo, e muita água na veia.",
+  "correta": "**D: Insuficiência renal aguda, arritmia cardíaca, morte súbita e convulsões são complicações clínicas da síndrome.** São justamente os itens que definem a forma clínica na classificação de Cairo e Bishop [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1220, 1221]].\n\nO rim sofre com os cristais de urato e de fosfato de cálcio. O coração e o cérebro respondem ao potássio alto e ao cálcio baixo.",
+  "incorretas": {
+   "A": "**Só após quimioterapia, nunca espontânea.** A primeira parte descreve o cenário mais comum. O erro está no \"não podendo\": a Santa Casa afirma que ela pode se instalar antes mesmo do tratamento [[Santa Casa, 2ª ed., cap. 56, p. 691]].\n\nPor isso, os exames metabólicos são pedidos já na suspeita de leucemia ou linfoma.",
+   "B": "**Hipopotassemia, hiperuricemia, hipercalcemia e hiperfosfatemia.** Dois itens estão certos e dois, invertidos. O potássio sobe, porque sai da célula, e o cálcio cai, porque se liga ao fósforo [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1221]].\n\nHipercalcemia em câncer existe, mas é outra complicação, tratada em separado como síndrome paraneoplásica [[Santa Casa, 2ª ed., cap. 52, p. 669]].",
+   "C": "**Restrição hídrica e evitar alopurinol.** É o contrário da conduta. A hidratação é a base do tratamento, desde que o paciente urine [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1227]]. O alopurinol faz parte da prevenção [[Santa Casa, 2ª ed., cap. 56, p. 692]].\n\nRestringir líquido só entra em cena quando o rim já parou, com sobrecarga de volume, e aí se discute diálise."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 66 (Emergências oncológicas)",
+    "pagina": "1218 a 1229"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 56 (Síndrome de lise tumoral)",
+    "pagina": "691 e 692 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "23": {
+  "alerta": "O gabarito é dobrar a ampicilina, ou seja, passar de 200 para 400 mg/kg por dia. Os livros consultados não trazem essa dose para pneumonia: o documento da SBP de 2024 indica 150 a 200 mg/kg por dia nas formas complicadas [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 9]]. O que se sustenta é o princípio: o pneumococo menos sensível, fora do sistema nervoso, responde a penicilina em dose alta [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 4]]. O mesmo documento prefere esquema amplo na pneumonia necrosante, com vancomicina associada a cefotaxima, ceftriaxona ou cefepima, e aceita betalactâmico com inibidor no paciente estável [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 10]]. Entre as quatro opções da prova, a resposta continua sendo a mais coerente com a cultura.",
+  "conceito": "A cultura já respondeu quem é o inimigo. Resta entender por que a febre continua com um antibiótico que, em tese, funciona.\n\n### Lendo a lâmina\n\nCocos gram-positivos ==em cadeia são estreptococos==. O estafilococo forma cachos. Na pneumonia necrosante da criança sadia, o pneumococo é o agente mais relevante, seguido por estafilococo e outros estreptococos [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 540]].\n\n### Por que a febre persiste\n\nTrês explicações vêm antes de \"o antibiótico errou\":\n\n| Causa | O que fazer |\n|---|---|\n| Pus sem drenagem | Ultrassom e drenagem |\n| Droga chega pouco ao tecido morto | Garantir dose e tempo |\n| Germe menos sensível | Ver a concentração inibitória mínima |\n\nO líquido também mostra a gravidade: pH e glicose caem e a DHL sobe quando o processo avança [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]]. O empiema sempre deve ser drenado [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 929]]. Sem isso, trocar remédio adianta pouco.\n\n### Resistência que se vence com dose\n\nO pneumococo resiste à penicilina mudando o alvo dela, e não a destruindo com enzima. Por isso ==aumentar a exposição ao remédio== pode funcionar. O laboratório classifica como \"sensível, aumentando a exposição\" a cepa com concentração inibitória entre ==0,125 e 2 mcg/mL==. Fora das meninges, só a partir de 8 ela se comporta como de fato resistente [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 4]].\n\n### Duração e prognóstico\n\nO tratamento da forma necrosante leva ==três a quatro semanas== [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 10]]. Ela pode chegar a 7% das pneumonias da comunidade na criança. A necrose vira cavidade com rapidez, em geral na periferia e em um só lobo, e as cavidades podem se unir, abrir fístula ou causar pneumotórax [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 5]]. Piora súbita da respiração pede nova radiografia.\n\nA imagem assusta, mas a recuperação costuma ser completa, e a retirada de pulmão não é rotina [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 541]].\n\n> **Na prova:** cadeia é estreptococo e pede betalactâmico em boa dose; cacho é estafilococo e pede oxacilina ou vancomicina.",
+  "correta": "**A: Dobrar a dose da ampicilina.** O gabarito oficial é esta opção. Ela mantém a droga ativa contra o germe isolado e aumenta a exposição, estratégia válida para pneumococo com sensibilidade reduzida [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 4]].\n\nNa prática, a decisão viria junto com o antibiograma e com a reavaliação do derrame. A dose exata proposta não aparece nos livros consultados.",
+  "incorretas": {
+   "B": "**Oxacilina.** Mira o estafilococo, que pode causar necrose e derrame e é o rival natural desta questão. A cultura mostrou cadeias, e não cachos.\n\nEla seria lembrada diante de abscesso de pele, evolução muito rápida ou cocos em cachos na lâmina. O documento da SBP a traz na dose de 200 mg/kg por dia [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 10]].",
+   "C": "**Metronidazol.** Age em anaeróbios, que entram na conta quando há aspiração [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 540]]. Usado sozinho, deixaria o estreptococo sem cobertura.\n\nPistas para ele seriam doença neurológica com engasgos, dentes em mau estado ou líquido pleural com odor pútrido.",
+   "D": "**Associar claritromicina.** O macrolídeo entra na suspeita de Mycoplasma ou Chlamydophila [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 9]]. Aos 5 anos, a idade até permite a ideia.\n\nCom bactéria típica já isolada no líquido pleural, somar outra classe não explica nem resolve a febre."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Pneumonias Adquiridas na Comunidade Complicadas",
+    "edicao": "2024",
+    "capitulo": "Epidemiologia, terapia antimicrobiana e Quadro 2",
+    "pagina": "4, 5, 9 e 10"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "540 e 541"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "928 e 929 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "24": {
+  "conceito": "Sede, fome, fadiga e xixi na cama em quem já tinha controle: o diagnóstico está na história. A gasometria serve para decidir o caminho do tratamento.\n\n### Fechando diabetes\n\nGlicemia ao acaso de ==200 mg/dL ou mais, com sintomas claros==, confirma diabetes sem precisar repetir [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1458]]. O menino tem 240 mg/dl e quadro típico. O retorno da enurese é sinal da poliúria, e merece glicemia no mesmo dia.\n\n### É cetoacidose?\n\n| Critério | Cetoacidose | Este caso |\n|---|---|---|\n| Glicemia | Acima de 200 mg/dL | 240 |\n| pH | ==Abaixo de 7,3== | 7,35 |\n| Bicarbonato | ==Abaixo de 15 mEq/L== | 21 |\n\nOs limites são os do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]. Não há acidose, portanto ==não é cetoacidose==. A Soperj usa os mesmos cortes e lembra que o quadro abdominal pode ser confundido com gastroenterite ou abdome agudo [[Urgências e emergências pediátricas 2023 Soperj, cap. 47, p. 481]]. Medir cetonas ainda é obrigatório, porque a acidose pode se instalar em seguida.\n\n### O soro\n\nO objetivo inicial é repor o volume dentro do vaso, e por isso se usa solução salina a 0,9% [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]]. Dar glicose a quem está com 240 mg/dl alimentaria a poliúria. O soro com glicose tem seu momento, na cetoacidose, quando a glicemia já caiu e a insulina venosa ainda corre.\n\n### A insulina\n\nO pâncreas saudável faz duas coisas: solta um pouco de insulina o dia todo e um pico a cada refeição. O esquema tenta copiar isso:\n\n- **Basal (lenta):** NPH, glargina, detemir ou degludeca. Segura a produção de glicose e a quebra de gordura entre as refeições.\n- **Bolo (curta):** regular ou análogo rápido, antes de comer e para corrigir a glicemia.\n\nSão ==múltiplas aplicações por dia, no subcutâneo== [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]]. Ao diagnóstico, a dose total fica entre 0,5 e 1 U/kg por dia. No pré-escolar, cerca de 30% dela é basal; o restante cobre as refeições e as correções [[cap. 4, p. 1462]]. Meses depois a necessidade pode cair, na chamada lua de mel, e isso não significa cura.\n\n> **Na prova:** diabetes novo sem acidose é soro fisiológico e insulina basal com bolo; com acidose, insulina venosa contínua.",
+  "correta": "**D: soro fisiológico a 0,9%, insulina lenta e curta, em caráter intermitente.** O soro corrige a hipo-hidratação, e a dupla de insulinas repete o padrão natural [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]].\n\n\"Intermitente\" aqui quer dizer aplicações subcutâneas repetidas, em oposição à infusão contínua na veia. A ausência de acidose autoriza esse caminho.",
+  "incorretas": {
+   "A": "**Soro glicosado, lenta e curta, contínuo.** O soro está errado para o momento. E insulina lenta não se usa em infusão contínua: seu efeito prolongado vem da absorção lenta debaixo da pele.\n\nA bomba de insulina, que é contínua e subcutânea, trabalha só com análogo rápido ou ultrarrápido [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1462]].",
+   "B": "**Soro glicosado, curta apenas, contínuo.** Lembra a fase avançada do tratamento da cetoacidose, em que a insulina endovenosa segue junto com glicose. Faltam no caso o pH abaixo de 7,3 e o bicarbonato baixo [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]].\n\nQuem viu \"dor abdominal e prostração\" e parou de ler antes da gasometria cai aqui.",
+   "C": "**Soro fisiológico, lenta apenas, intermitente.** Acerta o soro e a via. Falha por deixar as refeições sem cobertura: a glicemia subiria a cada prato.\n\nO tratamento do diabetes tipo 1 exige insulina basal e insulina para as refeições [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 4, p. 1461]]. Basal isolada é estratégia possível em alguns casos de diabetes tipo 2."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 4 (Diabetes melito tipo 1 e tipo 2)",
+    "pagina": "1458, 1461 e 1462 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "217 e 218 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 47 (Cetoacidose diabética)",
+    "pagina": "481"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "26": {
+  "alerta": "O enunciado traz a hemoglobina como 6,1 mg/dl; a unidade correta é g/dl. Os esquisócitos citados não são o achado típico da hemólise por anticorpo, em que predominam os esferócitos. O gabarito se apoia na relação com a ceftriaxona e no início súbito.",
+  "conceito": "Pálida e amarela de um dia para o outro, três dias depois de uma ceftriaxona. O remédio é a pista que organiza todo o resto.\n\n### Primeiro: é hemólise\n\nAnemia com icterícia, sem sangramento e com plaquetas normais, indica destruição de hemácias. Para confirmar, pedem-se reticulócitos, bilirrubina indireta, desidrogenase lática e haptoglobina, que cai [[Nelson, 22ª ed., cap. 506, p. 2955]].\n\n### Segundo: por dentro ou por fora\n\n| Origem | Exemplos | Pista |\n|---|---|---|\n| Defeito da própria hemácia | Esferocitose, doença falciforme, falta de G6PD | História familiar, episódios anteriores |\n| Ataque externo | Anticorpos, microangiopatia | Começo súbito em criança sadia |\n\nA divisão é a do Nelson [[cap. 506, p. 2954]].\n\n### Como a ceftriaxona destrói hemácias\n\nAs ==cefalosporinas são a causa mais comum de anemia hemolítica imune por medicamento== [[cap. 513, p. 2995]]. O remédio se prende à membrana, o anticorpo reconhece o conjunto e o baço retira a célula. Em alguns casos, forma-se até um autoanticorpo verdadeiro. Com a ceftriaxona a hemólise pode ser ==intensa, rápida e fatal== [[cap. 510, p. 2968]].\n\n### O esferócito não é exclusivo da esferocitose\n\nO macrófago arranca pedaços da membrana coberta por anticorpo, e a hemácia que sobra fica esférica. Por isso há muita esferocitose na forma por anticorpos quentes [[cap. 513, p. 2994]]. O exame que separa as duas é o ==teste de COOMBS direto==, marca das anemias imunes [[cap. 513, p. 2993]].\n\n### Conduta\n\n1. Suspender o medicamento e registrar a reação na Caderneta da Criança.\n2. Colher tipagem e provas cruzadas. ==Transfundir se houver repercussão grave==, sabendo que a compatibilidade pode ser difícil [[cap. 513, p. 2994]].\n3. Discutir corticoide com o hematologista [[Pronto-Socorro USP, 4ª ed., cap. 62, p. 1159]].\n\nReticulócito baixo no primeiro dia não derruba a hipótese. A medula pode demorar a responder ou estar freada por uma infecção [[Nelson, 22ª ed., cap. 513, p. 2994]].\n\n> **Na prova:** hemólise súbita depois de cefalosporina com esferócitos é imune; peça COOMBS direto.",
+  "correta": "**C: Anemia hemolítica imune.** Criança hígida, instalação aguda, icterícia, esferócitos e uso recente de cefalosporina formam o quadro [[Nelson, 22ª ed., cap. 513, p. 2994, 2995]].\n\nAs plaquetas normais ajudam a afastar a síndrome de EVANS e a hemolítico-urêmica. Esta última entraria na conversa pelos esquisócitos, mas viria com plaquetopenia e lesão renal.",
+  "incorretas": {
+   "A": "**Esferocitose hereditária.** Compartilha o esferócito, e por isso é a armadilha principal. Por ser doença de nascença, costuma deixar rastro: icterícia neonatal, baço grande, cálculo biliar ou parente operado do baço [[Nelson, 22ª ed., cap. 506, p. 2955]].\n\nO enunciado nega qualquer episódio anterior em 9 anos de vida.",
+   "B": "**Anemia falciforme.** O esfregaço mostraria hemácias em foice, os drepanócitos [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]]. A criança teria crises de dor ou infecções graves desde cedo, além de triagem neonatal alterada.\n\nA ligação com o tema é outra: quem tem doença falciforme recebe ceftriaxona com frequência e também pode sofrer essa hemólise [[Nelson, 22ª ed., cap. 510, p. 2968]].",
+   "D": "**Deficiência de G6PD.** Também dá hemólise depois de remédio, em 24 a 96 horas. Os gatilhos são oxidantes, como dapsona, primaquina, azul de metileno e rasburicase, ou a fava [[Nelson, 22ª ed., cap. 512, p. 2991]]. A ceftriaxona não está entre eles.\n\nO gene fica no cromossomo X, o que torna o quadro mais comum em meninos. No esfregaço, o marcador é o corpúsculo de Heinz [[cap. 512, p. 2990]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 506, cap. 510, cap. 512 e cap. 513 (Hemolytic Anemias Resulting from Extracellular Factors)",
+    "pagina": "2954, 2955, 2968, 2990, 2991 e 2993 a 2995"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 62 (Anemia aguda)",
+    "pagina": "1159"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 1 (Interpretação do hemograma)",
+    "pagina": "684 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "27": {
+  "conceito": "Três crianças sangram pelo mesmo motivo, a pressão alta na veia porta. O que muda é a altura do bloqueio: antes do fígado, dentro dele ou depois.\n\n### O mapa do bloqueio\n\n| Nível | Exemplos | Fígado | Função hepática |\n|---|---|---|---|\n| ==Antes== | Trombose de veia porta | Normal | Preservada |\n| ==Dentro== | Atresia biliar, deficiência de alfa-1-antitripsina, hepatite autoimune | Doente | Alterada |\n| ==Depois== | BUDD-CHIARI, insuficiência cardíaca direita | Grande e congesto | Variável |\n\nA classificação é do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 13, p. 1630]].\n\n### Primeiro paciente: fígado calado, baço grande\n\nMenino de 3 anos, prematuro, com passagem por terapia intensiva. O cateter umbilical daquela época pode ter provocado a trombose da porta. O fígado tem tamanho e função normais [[cap. 13, p. 1631]], e o ==baço grande consome as três séries== do sangue, o hiperesplenismo. A primeira manifestação costuma ser justamente a hemorragia [[cap. 13, p. 1630]].\n\n### Segundo paciente: fígado inchado e doloroso, ascite\n\nA família com trombose venosa sugere tendência a coagular. Se o coágulo fecha as veias hepáticas, o sangue entra no fígado e não sai. O resultado é ==hepatomegalia com ascite==, a apresentação habitual da síndrome, com icterícia variável [[Tratado SBP, 4ª ed., vol. 2, seção 25, cap. 14, p. 2117]].\n\n### Terceira paciente: o fígado perdeu a função\n\nIcterícia intensa, emagrecimento, albumina baixa, INR alargado e enzimas altas, além de fígado e baço grandes. É doença do parênquima com complicação, a definição de ==cirrose descompensada== [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 6, p. 1752]].\n\n### O exame que resolve a dúvida inicial\n\nO ultrassom com Doppler mostra o fluxo na porta, nas veias hepáticas e na cava. A endoscopia, de preferência nas primeiras 12 horas, confirma e trata as varizes [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 13, p. 1634]].\n\n> **Na prova:** provas hepáticas normais com baço grande, porta; fígado doloroso com ascite, BUDD-CHIARI; tudo alterado, cirrose.",
+  "correta": "**A: 1, 2, 3.** Trombose da porta no prematuro com fígado normal, BUDD-CHIARI no escolar com família trombofílica e cirrose descompensada na adolescente.\n\nO Tratado liga a trombose da porta ao cateterismo umbilical e às trombofilias [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 13, p. 1630]]. A evolução dela é melhor que a do cirrótico, porque o fígado continua funcionando [[cap. 13, p. 1632]].",
+  "incorretas": {
+   "B": "**1, 4, 5.** Acerta o primeiro. A obstrução da veia cava inferior acima das veias hepáticas pode imitar o segundo caso e entra no mesmo grupo de bloqueios altos [[Tratado SBP, 4ª ed., vol. 2, seção 25, cap. 14, p. 2117]]. Faltam, porém, sinais que envolvam a cava, como edema de pernas e circulação colateral no tronco.\n\nO número 5 para a adolescente é possível como causa de cirrose, mas nenhum dado aponta para ele. O que o caso descreve é a fase da doença.",
+   "C": "**2, 4, 3.** Só o último está certo. No primeiro paciente, BUDD-CHIARI exigiria fígado aumentado e ascite [[Tratado SBP, 4ª ed., vol. 2, seção 25, cap. 14, p. 2117]], e o abdome dele é plano, com exame hepático normal.\n\nQuem decora \"criança com trombose\" sem olhar o fígado troca as duas.",
+   "D": "**5, 2, 4.** A deficiência de alfa-1-antitripsina é doença de dentro do fígado [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 13, p. 1630]]. Não combina com o perfil hepático normal do menino de 3 anos.\n\nNa adolescente, a obstrução isolada da cava não explicaria bilirrubina de 12 mg/dl com enzimas dez vezes acima do normal."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 13 (Hipertensão portal na criança)",
+    "pagina": "1630 a 1634 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Cap. 14 (Hipertensão portal na criança)",
+    "pagina": "2117"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18 (Hepatologia), cap. 6 (Doença hepática crônica)",
+    "pagina": "1752 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ },
+ "29": {
+  "conceito": "São duas perguntas em sequência. O líquido é transudato ou exsudato? E, sendo exsudato, quem o produziu?\n\n### Primeira pergunta: os critérios de Light\n\nBasta ==um== dos três para chamar de exsudato [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]]:\n\n| Critério | Corte | Neste caso |\n|---|---|---|\n| Proteína do líquido dividida pela do sangue | Acima de 0,5 | 3,7 / 6,5 = ==0,57== |\n| DHL do líquido dividida pela do sangue | Acima de 0,6 | 390 / 200 = ==1,95== |\n| DHL do líquido | Acima de 2/3 do limite do sangue | 390, com limite de 295 |\n\nOs três são positivos. O transudato vem de pressão alterada, como na insuficiência cardíaca. O exsudato vem de pleura inflamada.\n\n### Segunda pergunta: quem inflamou\n\nO citológico orienta. Neutrófilos sugerem bactéria comum; ==linfócitos sugerem tuberculose ou câncer== [[cap. 4, p. 929]]. Aqui há 80% de linfócitos e adenosina desaminase de 80 U/L.\n\nO manual do Ministério descreve a tuberculose pleural assim: exsudato, predomínio de linfócitos e ==adenosina desaminase elevada, aceita como critério diagnóstico== [[Ministério da Saúde, Controle da Tuberculose no Brasil, 2019, p. 49]]. A bacteriologia do líquido ajuda pouco: baciloscopia positiva em menos de 5% e cultura em menos de 15%.\n\nO quadro clínico combina. É doença de gente jovem, pode simular pneumonia e não respondeu a 3 dias de ceftriaxona.\n\n### O que ainda precisa ser afastado\n\nO linfoma também dá líquido linfocítico com a enzima acima de 40 U/L. Mediastino alargado e gânglios na tomografia mudam o rumo [[Ministério da Saúde, Controle da Tuberculose no Brasil, 2019, p. 52]].\n\n### O esquema muda aos 10 anos\n\n- ==10 anos ou mais:== rifampicina, isoniazida, pirazinamida e etambutol por 2 meses; depois, rifampicina e isoniazida por 4 [[Ministério da Saúde, Controle da Tuberculose no Brasil, 2019, p. 105]].\n- **Menos de 10 anos:** o mesmo, sem etambutol na primeira fase.\n\nA forma pleural segue o esquema básico. Notifique, teste para HIV e investigue os contatos.\n\n> **Na prova:** exsudato com linfócitos e adenosina desaminase alta é tuberculose; aos 12 anos, quatro drogas.",
+  "correta": "**D: Exsudato; suspender a ceftriaxona e iniciar rifampicina, pirazinamida, isoniazida e etambutol.** A proteína e a DHL definem o exsudato [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]]. Linfócitos e adenosina desaminase alta definem a causa provável [[cap. 4, p. 929]].\n\nAos 12 anos, as quatro drogas estão corretas [[Ministério da Saúde, Controle da Tuberculose no Brasil, 2019, p. 105]].",
+  "incorretas": {
+   "A": "**Transudato por insuficiência cardíaca.** O líquido claro engana, mas a cor não separa os grupos: o amarelo-citrino aparece também na tuberculose [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].\n\nNa insuficiência cardíaca, a proteína do líquido seria baixa e o derrame tenderia a ocupar os dois lados. Um paciente ativo e em bom estado não sugere miocardite.",
+   "B": "**Transudato por hidrotórax hepático.** O nome descreve líquido de ascite que passa para o tórax em quem tem cirrose. Não há icterícia, ascite nem doença hepática no caso.\n\nErra já no primeiro passo, porque as relações de proteína e DHL são de exsudato [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].",
+   "C": "**Exsudato; adicionar vancomicina.** Acerta metade. A vancomicina seria lógica em empiema com suspeita de estafilococo resistente [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 9]].\n\nEmpiema traz pus, neutrófilos e queda de pH e glicose. Aqui o pH é de 7,45, a glicose é de 65 mg/dl e os linfócitos predominam."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Manual de Recomendações para o Controle da Tuberculose no Brasil",
+    "edicao": "2ª ed. (2019)",
+    "capitulo": "Diagnóstico clínico, diagnóstico diferencial e esquemas de tratamento",
+    "pagina": "49, 52 e 105"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "928 e 929 da edição digital"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Pneumonias Adquiridas na Comunidade Complicadas",
+    "edicao": "2024",
+    "capitulo": "Terapia antimicrobiana",
+    "pagina": "9"
+   }
+  ],
+  "geradoEm": "2026-12-29",
+  "conferido": false
+ }
+}
