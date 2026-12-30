@@ -1,0 +1,34 @@
+{
+ "30": {
+  "conceito": "A cirurgia foi há 14 anos, e isso normalmente encerraria o assunto. O que muda a conduta é o ==defeito residual encostado no patch==. O fluxo turbulento e o material que não foi recoberto por endotélio oferecem apoio para a bactéria.\n\n### Três perguntas para decidir\n\n**1. O coração é de alto risco?** A lista é curta [[Nelson, 22ª ed., cap. 486, p. 2871]]:\n\n- Prótese valvar ou material protético usado em reparo de valva.\n- Endocardite prévia.\n- Cardiopatia cianótica não corrigida.\n- Correção completa com material protético, só nos primeiros 6 meses.\n- ==Correção com defeito residual no local do patch ou ao lado dele==, sem prazo.\n- Transplante cardíaco com doença valvar.\n\n**2. O procedimento é de risco?** Conta o que mexe na gengiva, na região da ponta da raiz ou perfura a mucosa da boca [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]]. Extrair dente incluso cumpre os critérios. Ajustar aparelho ortodôntico, não [[Nelson, 22ª ed., cap. 486, p. 2869]].\n\n**3. Qual remédio?**\n\n| Situação | Esquema, 1 hora antes |\n|---|---|\n| Consegue engolir | ==Amoxicilina 50 mg/kg, até 2 g== |\n| Não consegue engolir | Ampicilina, cefazolina ou ceftriaxona, por via parenteral |\n| Alergia à penicilina | Cefalexina, clindamicina, azitromicina ou claritromicina |\n\nDose e opções são do Tratado. Se a família esquecer, a mesma dose vale ==até 2 horas depois== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]].\n\n### Por que a lista encolheu\n\nA bacteremia do dia a dia, ao mastigar e escovar os dentes, causa mais endocardite do que a ida ao dentista. A ==higiene bucal== protege mais que o antibiótico eventual [[Nelson, 22ª ed., cap. 486, p. 2869]]. Por isso, a comunicação interventricular nunca operada, que não está na lista, dispensa a profilaxia.\n\n### O alvo\n\nO estreptococo do grupo viridans, morador da boca, é o agente mais comum depois do primeiro ano de vida [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1259]].\n\n> **Na prova:** patch com vazamento residual ao lado, profilaxia sempre. Patch íntegro há mais de 6 meses, sem profilaxia.",
+  "correta": "**D: prescrever amoxicilina 2 gramas, em dose única, 1h antes do procedimento odontológico.** O defeito residual junto ao patch coloca o paciente no grupo de maior risco [[Nelson, 22ª ed., cap. 486, p. 2871]]. A dose é de 50 mg/kg, com teto de 2 g [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]]. Um adolescente de 14 anos com 40 kg ou mais já chega ao teto.\n\nO sopro intenso em faixa é coerente com uma comunicação pequena, de fluxo rápido. Defeito pequeno não quer dizer risco pequeno de endocardite.",
+  "incorretas": {
+   "A": "**Não haver necessidade de antibiótico profilático.** Seria a resposta se a correção estivesse completa, já que o prazo de 6 meses passou há muito [[Nelson, 22ª ed., cap. 486, p. 2871]].\n\nO enunciado incluiu a \"pequena comunicação perimembranosa\" para derrubar essa conclusão. Estar assintomático também não interfere na indicação.",
+   "B": "**Eritromicina 1 grama, 1h antes.** Lembra a alternativa para alérgicos à penicilina, mas a eritromicina não está no esquema do Tratado, que lista cefalexina, clindamicina, azitromicina e claritromicina [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]].\n\nO paciente nem sequer tem alergia relatada. Trocar a primeira opção sem motivo é perder eficácia.",
+   "C": "**Penicilina benzatina 1.200.000 unidades, intramuscular.** É a injeção da profilaxia secundária da febre reumática, repetida a cada 21 dias em quem pesa mais de 20 kg [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 985]]. As duas profilaxias se confundem pelo nome.\n\nA primeira evita um novo surto reumático. A do dentista cobre um único momento, o da bacteremia, e a benzatina não aparece entre as suas opções.",
+   "E": "**Ampicilina 2 gramas, por via oral, 1h antes, e repetir após 6h.** Há dois erros. A ampicilina entra por via ==intramuscular ou intravenosa==, para quem não pode engolir [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]].\n\nO segundo erro é a repetição. O esquema atual é de dose única."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 486 (Infective Endocarditis)",
+    "pagina": "2869 e 2871"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 1 (Febre reumática)",
+    "pagina": "985 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 4 (Endocardite, pericardite e miocardite)",
+    "pagina": "1259 e 1262 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}

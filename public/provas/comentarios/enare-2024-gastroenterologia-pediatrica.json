@@ -1,0 +1,29 @@
+{
+ "8": {
+  "alerta": "Dois cuidados. O intervalo de 2 a 4 semanas é mais estreito que o dos livros: o Tratado traz incubação de 15 a 50 dias para a hepatite A [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1727]]. E a PrEP oral do SUS combina tenofovir com entricitabina, e não lamivudina com entricitabina [[Ministério da Saúde, PCDT para Profilaxia Pré-Exposição (PrEP), 2025, p. 36]]. Nada disso muda a resposta.",
+  "conceito": "Icterícia, colúria e transaminases acima de 2.000 em um jovem indicam ==hepatite aguda==. O enunciado quer saber qual vírus combina com contato sexual recente e uso de PrEP, e se você conhece o tempo de incubação de cada um.\n\n### Hepatite A também é sexual\n\nA via clássica é a fecal-oral, por água e alimentos. O contato ==anal-oral== usa essa mesma via, e o protocolo da PrEP manda avaliar hepatite A aguda em quem usa a profilaxia [[Ministério da Saúde, PCDT para Profilaxia Pré-Exposição (PrEP), 2025, p. 32]]. No Brasil, os casos caíram em quase todas as faixas, mas ==subiram em homens de 20 a 39 anos== depois de 2017 [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1727]].\n\nA PrEP protege contra o HIV, e contra nenhuma dessas exposições por si só.\n\n### Os relógios de cada vírus\n\n| Vírus | Incubação | Pista |\n|---|---|---|\n| A | 15 a 50 dias | Agudo, nunca cronifica |\n| B | 30 a 180 dias, em média 75 | Maioria sem icterícia |\n| C | 2 a 26 semanas | Aguda quase sempre silenciosa |\n| D | 45 a 160 dias | ==Só existe com o vírus B== |\n| E | 15 a 60 dias | Semelhante à A |\n\nOs prazos são do Tratado [[cap. 3, p. 1727, 1729, 1733, 1735, 1737]].\n\n### Por que tão sintomática aos 17 anos\n\nAntes dos 6 anos, 70% das infecções pelo vírus A passam sem sintoma. Em crianças maiores e adultos, só 30% são assintomáticas, e o quadro é mais intenso [[cap. 3, p. 1728]].\n\n### Como confirmar e conduzir\n\n1. ==Anti-VHA IgM== fecha o diagnóstico [[cap. 3, p. 1728]]. Peça junto os marcadores de B e C e o teste de HIV.\n2. Avalie coagulação e estado mental. A insuficiência hepática ocorre em cerca de 1% [[cap. 3, p. 1728]].\n3. O tratamento é de suporte. Evite paracetamol e anti-inflamatórios [[cap. 3, p. 1728]].\n4. Vacine os contatos próximos [[cap. 3, p. 1729]].\n\nQuem usa PrEP e não tem anticorpos deve receber a vacina da hepatite A [[Ministério da Saúde, PCDT para Profilaxia Pré-Exposição (PrEP), 2025, p. 33]].\n\n> **Na prova:** hepatite aguda intensa poucas semanas após exposição sexual: pense em A, e confira se o prazo da opção combina com o vírus.",
+  "correta": "**B: hepatite A, 2 a 4 semanas.** É o único par em que o vírus e o prazo combinam com a história. Os sintomas surgem entre 2 e 6 semanas após a exposição [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1728]], e o contato foi recente.\n\nFadiga, icterícia e colúria seguem a ordem habitual: uma semana de pródromos e depois a cor amarela [[cap. 3, p. 1728]].",
+  "incorretas": {
+   "A": "**Hepatite B, 2 a 4 semanas.** A transmissão sexual torna o vírus B a primeira lembrança. O prazo não serve: são 30 a 180 dias [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1729]].\n\nOs remédios da PrEP também agem no vírus B: tenofovir e lamivudina fazem parte do seu tratamento [[cap. 3, p. 1733]]. Se o contato tivesse ocorrido há 3 meses, em jovem sem vacina, a suspeita cresceria.",
+   "C": "**Hepatite C, 12 a 15 semanas.** A incubação do vírus C vai de 2 a 26 semanas [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1733]], então o prazo até cabe. O quadro é que destoa.\n\nA fase aguda costuma ser assintomática [[cap. 3, p. 1734]]. A história típica seria a de sangue ou agulha, descoberta anos depois em um exame de rotina.",
+   "D": "**Hepatite delta, 4 a 6 semanas.** O vírus D é incompleto e precisa do antígeno de superfície do vírus B para se propagar [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1735]]. Sem hepatite B, não há delta.\n\nLembre dela em portador do vírus B que piora de repente, sobretudo na Região Norte, onde ficam 74% dos casos brasileiros [[cap. 3, p. 1735]].",
+   "E": "**Hepatite E, 14 a 16 semanas.** O quadro clínico é parecido com o da A, e a transmissão é fecal-oral. O erro está no prazo: a incubação é de 15 a 60 dias [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 3, p. 1737]], bem menos que 14 semanas.\n\nEntra na investigação quando a sorologia da hepatite A vem negativa, com história de carne mal cozida ou viagem."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18 (Hepatologia), cap. 3 (Hepatites virais)",
+    "pagina": "1727 a 1729, 1733 a 1735 e 1737 da edição digital"
+   },
+   {
+    "livro": "Ministério da Saúde, PCDT para Profilaxia Pré-Exposição (PrEP) de Risco à Infecção pelo HIV",
+    "edicao": "2025",
+    "capitulo": "Hepatites virais, vacinação e indicação da PrEP oral",
+    "pagina": "32, 33 e 36"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
