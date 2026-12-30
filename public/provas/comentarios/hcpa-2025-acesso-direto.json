@@ -1,0 +1,788 @@
+{
+ "1": {
+  "alerta": "O gabarito oficial B corresponde ao exemplo explicitamente citado pelo Ministério da Saúde. A alternativa C também é biologicamente plausível. A 17-hidroxiprogesterona pode estar elevada logo após o parto mesmo em recém-nascidos a termo saudáveis. Como o enunciado pede um resultado possível sem especificar hora da coleta ou ponto de corte, a questão admite ressalva.",
+  "conceito": "### O que muda nas primeiras 48 horas de vida?\n\nO sangue colhido no teste do pezinho registra a concentração de diferentes marcadores naquele momento. Nas primeiras horas, alguns ainda estão elevados pela adaptação ao nascimento. Outros dependem de a criança já ter recebido alimentação suficiente para que determinada substância se acumule. Uma coleta muito precoce pode, portanto, produzir erros em sentidos opostos.\n\n### Quando o marcador começa alto\n\nLogo após o nascimento, ocorre um ==pico fisiológico de TSH==, o hormônio hipofisário que estimula a tireoide. Mesmo com função tireoidiana normal, um bebê pode apresentar concentração de TSH acima do limite da triagem se a amostra for obtida durante esse pico. Quando a dosagem confirmatória mostra função normal, aquele primeiro resultado é classificado como falso positivo.\n\nNo rastreamento do hipotireoidismo congênito primário, a coleta de rotina em papel-filtro é recomendada a partir de 48 horas de vida até o quinto dia. Esse intervalo permite que diminua a elevação fisiológica do TSH sem atrasar desnecessariamente a identificação dos casos verdadeiros [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1485]].\n\n### Quando o marcador ainda pode estar baixo\n\nNa fenilcetonúria, o metabolismo da fenilalanina está comprometido. Esse aminoácido chega ao organismo por meio das proteínas da alimentação. Se o recém-nascido ingeriu pouco leite desde o parto, a concentração pode ainda estar abaixo do ponto de corte apesar da doença. O Ministério da Saúde destaca a possibilidade de ==falso negativo para fenilcetonúria== na coleta antes de 48 horas.\n\n| Situação | Erro que pode ocorrer |\n| --- | --- |\n| TSH ainda elevado pela adaptação normal ao nascimento | Rastreio alterado em bebê sem hipotireoidismo |\n| Fenilalanina ainda pouco elevada pela pequena exposição alimentar | Rastreio normal em bebê com fenilcetonúria |\n\nQuando uma emergência obriga a antecipar a coleta, registrar a idade em horas e organizar com o serviço de referência a repetição indicada são medidas essenciais para que a família receba acompanhamento adequado.\n\n> **Na prova:** imagine como o marcador se comporta com o passar das horas. Se começa alto e depois cai, uma coleta precoce pode gerar um alarme falso.",
+  "correta": "**B: hipotireoidismo congênito com resultado falso positivo.** O recém-nascido a termo pode apresentar elevação transitória do TSH mesmo sem doenças maternas ou exposição a medicamentos. Ao antecipar o teste, aumenta a possibilidade de capturar essa resposta normal ao nascimento e ultrapassar o limite de convocação para investigação.",
+  "incorretas": {
+   "A": "**Fenilcetonúria com falso positivo.** O risco clássico ligado à coleta antes da alimentação adequada é o inverso. Um recém-nascido com dificuldade de metabolizar fenilalanina pode ainda ter recebido tão pouca proteína que o aminoácido não se acumulou o suficiente para alterar a triagem.",
+   "C": "**Hiperplasia adrenal congênita com falso positivo.** A prematuridade aumenta a dificuldade de interpretar a 17-hidroxiprogesterona. Mesmo a termo, porém, esse precursor pode estar alto ao nascer e cair nos primeiros dias, conforme a diretriz da Endocrine Society. O peso de 3.000 g não exclui essa possibilidade, o que torna a opção discutível.",
+   "D": "**Galactosemia com falso negativo.** O painel público disponível no Rio Grande do Sul na situação descrita é relevante. A galactosemia não integrava as sete doenças rastreadas pelo programa estadual naquele período. Um marcador ausente do painel não gera um resultado negativo no teste realizado."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 16, cap. 7 (Doenças da tireoide)",
+    "pagina": "1485"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Perguntas frequentes sobre triagem neonatal",
+    "capitulo": "Coleta antes das 48 horas de vida",
+    "pagina": "https://www.gov.br/saude/pt-br/composicao/saes/triagem-neonatal/perguntas-frequentes-faq/porque-a-coleta-nao-deve-ser-realizada-antes-das-48-horas-de-vida-do-bebe"
+   },
+   {
+    "livro": "Endocrine Society",
+    "edicao": "Congenital Adrenal Hyperplasia Due to Steroid 21-Hydroxylase Deficiency (2018)",
+    "capitulo": "Neonatal screening",
+    "pagina": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6456929/"
+   },
+   {
+    "livro": "Secretaria da Saúde do Rio Grande do Sul",
+    "edicao": "Diagnóstico da toxoplasmose congênita é incluído no Teste do Pezinho",
+    "capitulo": "Painel estadual",
+    "pagina": "https://saude.rs.gov.br/diagnostico-da-toxoplasmose-congenita-e-incluido-no-teste-do-pezinho"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "2": {
+  "alerta": "A alternativa C é a mais próxima das diretrizes pelo marco de vinte minutos após o nascimento. Há uma ressalva importante. A SBP orienta discutir nesse momento a possibilidade de interromper os esforços, após confirmar a execução adequada de todas as medidas. A decisão é individualizada, com participação da família sempre que possível. A suspensão automática aos vinte minutos é uma leitura inadequada.",
+  "conceito": "### O que fazer se o coração continua sem bater aos dez minutos?\n\nEm uma reanimação neonatal prolongada, a ausência de frequência cardíaca indica um quadro extremamente grave. A equipe precisa confirmar a assistolia e verificar a qualidade das intervenções em curso. Antes de concluir que o recém-nascido não respondeu ao tratamento, é essencial saber se cada etapa foi efetivamente realizada.\n\nPor exemplo, um bebê pode estar intubado e ainda assim receber ventilação insuficiente por obstrução ou deslocamento da cânula. A presença do equipamento ao lado do berço tampouco demonstra que o gás está chegando aos pulmões. A avaliação deve incluir posição da cânula, funcionamento dos dispositivos, expansão torácica e possibilidade de complicações como pneumotórax [[Reanimação do recém-nascido ≥34 semanas, p. 27]].\n\n### Como interpretar o tempo transcorrido?\n\n| Momento | O que cabe à equipe avaliar |\n| --- | --- |\n| Dez minutos de vida com assistolia persistente | Prosseguir com a reanimação avançada e rever sua efetividade |\n| Durante a sequência de intervenções | Conferir ventilação, compressões, acesso, medicações e causas potencialmente reversíveis |\n| Por volta de vinte minutos após o nascimento, ainda sem frequência cardíaca | Se todas as medidas foram executadas adequadamente, discutir a possibilidade de redirecionar os cuidados |\n\nA ausência de circulação espontânea após dez minutos está associada a risco elevado de óbito e comprometimento neurológico. Ainda assim, foram descritos sobreviventes sem sequelas neurológicas moderadas ou graves após reanimações prolongadas. O ==tempo de assistolia informa o prognóstico==, mas não permite prever com certeza o desfecho de um bebê individual [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 833]].\n\n### Como incluir a família?\n\nSempre que possível, um profissional deve explicar o que está acontecendo, quais medidas já foram tomadas e o que significa a ausência de resposta. A diretriz brasileira propõe ==discutir a interrupção por volta de vinte minutos após o nascimento== entre a equipe e a família, levando em conta as circunstâncias clínicas e a qualidade da reanimação realizada [[Reanimação do recém-nascido ≥34 semanas, p. 35]].\n\n> **Na prova:** se o relógio marca dez minutos, ainda há intervenções a conferir. Aos vinte, a palavra decisiva da diretriz é “discutir”.",
+  "correta": "**C: prosseguir com a reanimação e reavaliar a continuidade ao redor do vigésimo minuto.** O recém-nascido a termo continua em assistolia aos dez minutos. Cabe manter as manobras e revisar todas as etapas. Se a assistolia persistir apesar da execução adequada, a equipe deve discutir com a família o redirecionamento dos cuidados. A comunicação com os pais deve começar tão cedo quanto possível.",
+  "incorretas": {
+   "A": "**Encerrar aos dez minutos e passar aos cuidados de conforto.** A assistência voltada ao conforto é fundamental quando a decisão de redirecionar os cuidados foi tomada. O problema é estabelecer esse momento apenas pela assistolia no décimo minuto, quando ainda há possibilidade de resposta às medidas avançadas.",
+   "B": "**Adotar quinze minutos como limite.** Nesse ponto, a equipe pode estar corrigindo uma ventilação ineficaz ou investigando uma causa reversível. As recomendações brasileiras não fixam quinze minutos como prazo para interromper a reanimação de um recém-nascido a termo em assistolia.",
+   "D": "**Exigir trinta minutos e concordância familiar como regra.** A conversa com os pais é parte da decisão compartilhada e deve incluir as incertezas do prognóstico. A diretriz não exige aguardar meia hora para iniciar essa discussão nem atribui à família, isoladamente, a responsabilidade de definir a continuidade das manobras."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "Reanimação do recém-nascido ≥34 semanas em sala de parto, seção 11.2",
+    "pagina": "27, 34, 35 e 49"
+   },
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 10, cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "832 e 833"
+   },
+   {
+    "livro": "American Heart Association",
+    "edicao": "Guidelines for CPR and ECC 2025",
+    "capitulo": "Part 5, Neonatal Resuscitation, withholding and discontinuing resuscitation",
+    "pagina": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "3": {
+  "conceito": "### Perdeu-se o acesso venoso. É possível terminar o tratamento por via intramuscular?\n\nNa sífilis congênita, essa resposta depende do comprometimento do sistema nervoso central. A dificuldade técnica de obter uma veia aparece no fim da história, mas a informação que decide a via de administração está no exame do líquor. O recém-nascido pode ter neurossífilis mesmo sem convulsões ou outras manifestações neurológicas evidentes.\n\n### Como ler o líquor no período neonatal\n\nO protocolo brasileiro apresenta limites específicos para o recém-nascido. Antes de interpretar o VDRL liquórico, verifique se houve contaminação por sangue durante a punção. A entrada de sangue periférico na amostra pode produzir resultado falso-reagente. Em material adequado, um ==VDRL reagente no líquor== é um dado importante a favor de neurossífilis [[PCDT da Transmissão Vertical, p. 184]].\n\n| Parâmetro no recém-nascido | Achado sugestivo segundo o protocolo brasileiro |\n| --- | --- |\n| VDRL liquórico | Reagente |\n| Leucócitos | Mais de 25 células/mm³ |\n| Proteínas totais | Mais de 150 mg/dL |\n\nAvalie os três parâmetros em conjunto. Pode haver pleocitose, isto é, aumento de células no líquor, mesmo com concentração de proteínas abaixo do ponto de corte. A radiografia de ossos longos esclarece se existem lesões esqueléticas, mas tem pouca contribuição para afastar comprometimento neurológico.\n\n### Por que a apresentação da penicilina importa?\n\nA benzilpenicilina procaína intramuscular produz concentrações liquóricas menores. Na presença de neurossífilis, o Ministério da Saúde recomenda ==benzilpenicilina potássica cristalina por via intravenosa durante dez dias==, com internação hospitalar. O esquema com procaína pode ser considerado em crianças com sífilis congênita sem neurossífilis nas situações previstas pelo protocolo [[PCDT da Transmissão Vertical, p. 189]].\n\n### A troca do acesso reinicia a contagem?\n\nTrocar o cateter sem interromper o esquema permite aproveitar os dias já administrados. O problema é a demora em aplicar o medicamento. Se houver atraso de mais de 24 horas na dose, o protocolo determina reiniciar o tratamento [[PCDT da Transmissão Vertical, p. 189]].\n\n> **Na prova:** use o líquor para escolher a formulação e a via. Depois confira quantos dias foram efetivamente tratados e se ocorreu interrupção relevante.",
+  "correta": "**A: garantir acesso venoso central e completar dez dias de penicilina cristalina.** O VDRL do líquor é reagente a 1:2 e há 35 leucócitos/mm³, acima do limite neonatal de 25. As proteínas de 69 mg/dL não anulam esses achados. Sem acesso periférico disponível, a via central proposta permite manter o tratamento intravenoso. Como não foi informado atraso superior a 24 horas, contam-se os dias já cumpridos.",
+  "incorretas": {
+   "B": "**Acesso central e quatorze dias de tratamento.** A escolha da via preserva a administração da formulação adequada para o sistema nervoso central. O erro está na duração. Para o recém-nascido com sífilis congênita e neurossífilis, o esquema brasileiro prevê dez dias de benzilpenicilina cristalina.",
+   "C": "**Alta com procaína de doze em doze horas por dez dias.** A duração total coincide com a recomendada, mas a formulação intramuscular não atende à indicação de neurossífilis. Mesmo nos casos sem comprometimento neurológico em que se admite procaína, a frequência é de uma administração diária [[PCDT da Transmissão Vertical, p. 189]].",
+   "D": "**Procaína intramuscular por quatorze dias.** Prolongar o tratamento não corrige a menor concentração liquórica dessa apresentação. A proposta muda a formulação, a via, o intervalo e a duração, além de retirar do ambiente hospitalar um recém-nascido que ainda necessita de terapia intravenosa."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical de HIV, Sífilis e Hepatites Virais (2022)",
+    "capitulo": "Seções 41.3 e 42.2, quadro 31 e tratamento da neurossífilis neonatal",
+    "pagina": "184, 187, 189 e 191"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "4": {
+  "alerta": "O enunciado registra a carga viral em cópias/mm³. A unidade usual nos protocolos de HIV é cópias/mL. Para resolver a questão, importa que o laudo da parceria descreve carga viral detectável. A conduta segue o cenário específico de parceria sorodiferente do protocolo pediátrico do Ministério da Saúde.",
+  "conceito": "### O que um teste materno não reagente informa na hora do parto?\n\nQuando a gestante tem uma parceria que vive com HIV, a equipe precisa distinguir a situação da mulher, a da parceria e a exposição possível do recém-nascido. A transmissão vertical depende de infecção materna. O diagnóstico de HIV no pai, por si só, não significa que a criança tenha sido infectada.\n\nSe a mulher adquiriu a infecção recentemente, o teste de anticorpos ainda pode ser não reagente. Essa fase é a ==janela imunológica==. A pesquisa do RNA viral no sangue materno ajuda a esclarecer a possibilidade de infecção aguda. A profilaxia pré-exposição, ou PrEP, é uma medida preventiva importante durante a gravidez e o aleitamento. Vale verificar a adesão e a história de exposições recentes [[Profilaxia Pré-Exposição (PrEP), p. 21]].\n\n### Como interpretar o exame da parceria?\n\nO protocolo brasileiro de manejo da criança exposta ao HIV, módulo 1 de 2024, diferencia duas situações quando a testagem materna é não reagente.\n\n| Situação da parceria | Conduta inicial orientada pelo protocolo |\n| --- | --- |\n| Em terapia antirretroviral com carga viral indetectável documentada no último trimestre | Manter a amamentação e reforçar as medidas preventivas |\n| Sem terapia ou com carga viral detectável ou desconhecida | Investigar possível infecção materna recente, colher carga viral da mãe e do bebê e iniciar profilaxia combinada neonatal |\n\nNo segundo cenário, a coleta e a profilaxia devem ser organizadas prontamente. Para o recém-nascido a termo com pelo menos 2 kg, o esquema combinado pode incluir zidovudina, lamivudina e raltegravir granulado. O uso de três antirretrovirais é uma estratégia de proteção para situações de alto risco [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 956]].\n\n### O que fazer com a amamentação enquanto se investiga?\n\nA recomendação é ==suspender temporariamente a amamentação sem inibir a lactação==. Se a carga viral materna for indetectável, o protocolo prevê suspender a profilaxia neonatal e retomar o aleitamento, reforçando a prevenção. Se for detectável, seguem-se as medidas para prevenir a transmissão vertical, incluindo a inibição da lactação.\n\n> **Na prova:** identifique de quem é cada resultado. A carga viral da parceria aponta o cenário de investigação. A da mãe orienta a decisão seguinte.",
+  "correta": "**D: investigar mãe e recém-nascida, iniciar profilaxia combinada e suspender temporariamente a amamentação.** O exame da parceria foi feito no último trimestre e mostrou vírus detectável apesar do tratamento relatado. É preciso esclarecer a possibilidade de infecção materna em janela imunológica. Como a menina nasceu a termo e pesa 2.830 g, o esquema com zidovudina, lamivudina e raltegravir é compatível com o protocolo.",
+  "incorretas": {
+   "A": "**Liberar o aleitamento sem investigação adicional.** Essa conduta teria respaldo no cenário de teste materno não reagente com parceria em tratamento e supressão viral documentada no último trimestre. Aqui o laudo traz carga viral detectável. O uso relatado de PrEP não substitui a avaliação prevista para essa situação.",
+   "B": "**Proibir definitivamente a amamentação e solicitar anticorpos da criança.** A infecção da mãe ainda está em investigação. Inibir a lactação desde o início impediria a retomada prevista se o resultado materno fosse indetectável. A pesquisa de anticorpos da recém-nascida também não substitui os exames virológicos indicados.",
+   "C": "**Usar apenas zidovudina e investigar somente o bebê.** A suspensão temporária do aleitamento é adequada, mas a investigação ficaria incompleta sem a carga viral materna. O esquema isolado com zidovudina é empregado em exposições classificadas como de baixo risco e não corresponde à conduta específica para a situação apresentada."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "PCDT para Manejo da Infecção pelo HIV em Crianças e Adolescentes, módulo 1 (2024)",
+    "capitulo": "Parcerias sorodiferentes e profilaxia neonatal, quadro 5",
+    "pagina": "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts/PCDT_HIV_Criana_Modulo_1_2024_e.pdf/@@display-file/file"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Profilaxia Pré-Exposição (PrEP) oral à infecção pelo HIV (2025)",
+    "capitulo": "Seção 5.1.2, concepção, gestação e aleitamento",
+    "pagina": "21 e 22"
+   },
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 10, cap. 12 (Infecções congênitas perinatais)",
+    "pagina": "956"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "5": {
+  "conceito": "### O bebê tem pouco tônus, pouca força ou ambos?\n\nQuando a família diz que o bebê parece muito mole no colo, o primeiro passo é traduzir essa observação em achados do exame. O tônus pode ser avaliado pela resistência ao movimento passivo dos membros. Para estimar a força de um lactente, observe se ele movimenta braços e pernas espontaneamente contra a gravidade e se consegue manter o esforço ao sugar.\n\nEssa distinção orienta a investigação. Uma criança pode apresentar ==hipotonia com força relativamente preservada==, sugerindo uma origem central. Quando há fraqueza importante e reflexos profundos diminuídos ou ausentes, a hipótese de comprometimento da unidade motora ganha peso. Procure ainda atrofia muscular e pequenas contrações involuntárias, as fasciculações [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 9, p. 348]].\n\n### Duas doenças que podem começar com hipotonia\n\n| Achado clínico | Hipótese a considerar |\n| --- | --- |\n| Hipotonia desde o período neonatal e sucção muito fraca, com dificuldade para ganhar peso | Síndrome de PRADER-WILLI |\n| Hipotonia com fraqueza proximal importante, reflexos abolidos e fasciculações | Atrofia muscular espinhal |\n\nA síndrome de PRADER-WILLI é bastante lembrada pela hiperfagia e pela obesidade em fases posteriores. Nos primeiros meses, a dificuldade alimentar pode ocorrer no sentido oposto. Alguns recém-nascidos precisam de suporte para receber alimentação suficiente porque a sucção é ineficaz [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1481]].\n\nNa atrofia muscular espinhal, há degeneração de neurônios motores da medula. O conjunto de ==fraqueza e arreflexia== ajuda a localizar a disfunção. Diante dessa suspeita, a investigação deve ser rápida, com atenção à respiração e à capacidade de deglutir [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 9, p. 351]].\n\n### Como interpretar o teste do pezinho?\n\nUm resultado normal só oferece informação sobre as doenças e alterações pesquisadas pelo painel realizado. Antes de usá-lo para reduzir a probabilidade de uma doença genética, confira quais condições foram efetivamente rastreadas. Uma hipotonia generalizada observada na consulta exige investigação própria.\n\n> **Na prova:** comece pelos movimentos espontâneos e reflexos. A idade materna é um dado de contexto e não localiza a causa da hipotonia.",
+  "correta": "**D: síndrome de PRADER-WILLI e atrofia muscular espinhal.** Ambas podem se manifestar nas primeiras semanas com hipotonia generalizada. Perguntas sobre a duração das mamadas, o ganho de peso e a força dos movimentos, seguidas do exame dos reflexos profundos, ajudam a priorizar as hipóteses. A história familiar negativa não exclui nenhuma das duas.",
+  "incorretas": {
+   "A": "**Pregas epicânticas e prega palmar única como achados pouco frequentes.** São características reconhecidas no exame de pessoas com síndrome de DOWN. A presença isolada de uma prega palmar única também pode ocorrer em crianças sem a síndrome. A interpretação depende do conjunto de traços e achados clínicos.",
+   "B": "**Cariótipo obrigatório para reconhecer a síndrome de DOWN.** As diretrizes brasileiras admitem o diagnóstico clínico. A confirmação citogenética é importante para identificar trissomia livre, translocação ou mosaicismo e orientar o aconselhamento familiar. O cuidado da criança pode começar antes de o resultado ficar pronto.",
+   "C": "**Dispensar curvas específicas de crescimento.** Crianças com síndrome de DOWN têm uma trajetória de crescimento própria. Curvas específicas ajudam a contextualizar a evolução e a reconhecer mudanças inesperadas ao longo do acompanhamento. O Tratado inclui referências brasileiras para a síndrome entre as ferramentas de vigilância [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 2.1, p. 134]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 23, cap. 9 (Doenças neuromusculares)",
+    "pagina": "348 e 351"
+   },
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 16, cap. 6 (Obesidade endógena) e seção 2, cap. 2.1 (Vigilância do crescimento)",
+    "pagina": "1481 e 134"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Diretrizes de atenção à pessoa com síndrome de Down",
+    "capitulo": "Diagnóstico clínico e avaliação citogenética",
+    "pagina": "17 e 22"
+   },
+   {
+    "livro": "GeneReviews",
+    "edicao": "Prader-Willi Syndrome",
+    "capitulo": "Clinical characteristics",
+    "pagina": "https://www.ncbi.nlm.nih.gov/books/NBK1330/"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "6": {
+  "conceito": "### Mamas mais macias significam menos leite?\n\nO relato de que o bebê pede o peito mais vezes e a mama parece menos cheia é comum depois das primeiras semanas de amamentação. A consistência da mama depende, entre outros fatores, do intervalo desde a última mamada. Quando a criança mama com frequência, pode haver pouco leite acumulado entre as ofertas e, ainda assim, boa produção ao longo do dia.\n\nDepois da fase inicial de produção sob forte influência hormonal, a manutenção da lactação depende muito da ==retirada frequente e eficaz do leite==. Quando o leite permanece acumulado nos alvéolos, mecanismos locais reduzem a secreção. A sucção efetiva ou a ordenha, quando necessária, ajudam a remover esse efeito inibitório e favorecem a reposição do leite retirado [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 714]].\n\n### O que verificar na consulta?\n\n| Informação | O que ela esclarece |\n| --- | --- |\n| Medidas de peso anteriores e atuais | Mostram se houve mudança consistente na trajetória de crescimento |\n| Frequência das micções e estado de hidratação | Ajudam a reconhecer ingestão insuficiente com repercussão clínica |\n| Observação de uma mamada completa | Permite avaliar a pega, a sucção e a transferência de leite |\n| Rotina de mamadas, inclusive à noite | Revela se há horários rígidos ou intervalos impostos que limitam a oferta |\n\nUma criança pode ficar bastante tempo no peito e retirar pouco leite se a pega for superficial. Observe se a boca está bem aberta, o queixo toca a mama e o lábio inferior fica virado para fora. Bochechas encovadas durante a sucção e dor materna são motivos para rever a técnica [[cap. 1, p. 717]].\n\n### Como transformar a avaliação em orientação?\n\nAjude a mãe a ajustar a posição, ofereça o peito em resposta aos sinais de fome e evite limitar a duração das mamadas pelo relógio. Quando houver dificuldade de transferência, a ordenha orientada pode ajudar a manter o estímulo enquanto se corrige a causa. O plano deve incluir ==reavaliação próxima da mamada e do peso==. Se a desaceleração persistir, investigue causas maternas e condições da criança que interfiram na ingestão ou no crescimento.\n\n> **Na prova:** o peso atual informa onde o bebê está na curva. O ganho do último mês mostra em que direção ele caminha. Use os dois para decidir quando intervir.",
+  "correta": "**B: iniciar medidas não farmacológicas.** O lactente está bem e o peso ainda é adequado, mas a mudança da curva merece atenção já na consulta. Observar uma mamada, corrigir dificuldades de pega e facilitar a livre demanda permite melhorar a transferência e estimular a produção. A resposta deve ser verificada com nova avaliação clínica e ponderal.",
+  "incorretas": {
+   "A": "**Apenas observar por quinze dias.** Agendar o retorno é importante, porém a família já traz uma dificuldade concreta e a curva mostra desaceleração. Esperar sem avaliar a técnica pode prolongar uma dificuldade corrigível. A orientação e a observação da mamada podem começar naquele atendimento.",
+   "C": "**Acrescentar um galactogogo na primeira consulta.** Um medicamento destinado a aumentar a produção tem utilidade limitada se o bebê continua retirando pouco leite. Primeiro é preciso avaliar a transferência, corrigir fatores modificáveis e investigar causas de baixa produção. A indicação farmacológica exige avaliação individual de riscos e benefícios.",
+   "D": "**Introduzir fórmula imediatamente.** Suplementação pode ser necessária quando há ingestão insuficiente com repercussão ou quando o bebê não consegue receber o volume de leite materno de que precisa. O relato de mamas macias e uma pequena mudança na curva, sem outros sinais de comprometimento, pedem primeiro uma avaliação da amamentação."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 9, cap. 1 (Tópicos básicos em aleitamento materno)",
+    "pagina": "714, 716 e 717"
+   },
+   {
+    "livro": "Academy of Breastfeeding Medicine",
+    "edicao": "Clinical Protocol 9, segunda revisão (2018)",
+    "capitulo": "Use of Galactogogues in Initiating or Augmenting Maternal Milk Production",
+    "pagina": "https://www.bfmed.org/assets/DOCUMENTS/PROTOCOLS/9-galactogogues-protocol-english.pdf"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Saúde da criança, nutrição infantil, aleitamento materno e alimentação complementar",
+    "capitulo": "Pouco leite",
+    "pagina": "48"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "### O primeiro dente muda a orientação da consulta\n\nAté então, a família só via gengiva. Quando a borda do primeiro incisivo atravessa a mucosa, passa a existir uma superfície de esmalte exposta ao meio bucal. É esse acontecimento que marca o ==início da escovação com creme dental fluoretado==. Mesmo que a criança ainda mame exclusivamente no peito, o cuidador já tem um dente para escovar.\n\nUma forma prática de orientar a família é mostrar uma escova infantil com cabeça pequena e cerdas macias. O adulto deve posicionar o bebê de modo que consiga ver o incisivo e escovar delicadamente as superfícies expostas, inclusive perto da gengiva. A Caderneta da Criança orienta realizar a escovação com pequena quantidade de creme dental com flúor duas vezes ao dia [[Caderneta da Criança, Menina, p. 57]].\n\n### Concentração e quantidade são medidas diferentes\n\nA concentração impressa na embalagem informa quanto flúor existe em determinada massa de pasta. A quantidade colocada na escova determina quanto do produto chega à boca. O fato de o bebê ainda engolir parte da espuma torna importante controlar o volume aplicado pelo adulto.\n\n| O que conferir | Orientação para o lactente |\n| --- | --- |\n| Rótulo do creme dental | Pelo menos 1.000 partes por milhão de flúor |\n| Quantidade na escova | Uma camada mínima, menor que um grão de arroz cru |\n| Frequência | Duas escovações por dia, incluindo a de antes de dormir |\n| Responsável pelo procedimento | Um adulto coloca a pasta e realiza a escovação |\n\nO Tratado da SBP ilustra um grão de arroz cru como quantidade máxima para os pequenos que ainda não sabem cuspir. A referência de uma ervilha é usada para crianças que já conseguem eliminar a pasta. Para os primeiros incisivos, a comparação com ==meio grão de arroz cru== ajuda a família a visualizar uma porção bem pequena [[Tratado SBP, 6ª ed., vol. 2, seção 39, cap. 1, p. 1896]].\n\n### Por que manter o flúor?\n\nA escova remove a placa aderida à superfície. O flúor ajuda a reduzir a perda de minerais do esmalte e favorece sua reposição. Esses efeitos se complementam. Enquanto a criança aprende a cuspir, o adulto limita a ingestão controlando a porção e guardando o tubo fora do alcance dela.\n\n> **Na prova:** leia o rótulo e depois imagine a escova. O creme precisa ter concentração eficaz de flúor, e a porção usada no bebê deve ser mínima.",
+  "correta": "**C: escovação duas vezes ao dia com creme fluoretado e porção equivalente a meio grão de arroz cru.** O incisivo já irrompeu e pode ser escovado. A concentração aproximada de 1.000 ppm atende ao mínimo recomendado. A pequena quantidade proposta, cerca de 0,05 g, permite aplicar o produto à superfície do dente com baixa exposição à ingestão.",
+  "incorretas": {
+   "A": "**Gaze ou pano limpo após a última mamada.** Limpar a mucosa e escovar uma superfície dentária são cuidados diferentes. Uma vez presente o incisivo, a gaze usada uma única vez ao dia deixa de contemplar tanto a escovação regular da placa quanto a aplicação de flúor sobre o esmalte.",
+   "B": "**Creme dental sem flúor em quantidade pequena.** A frequência e a referência visual de meio grão de arroz estão adequadas ao bebê. A retirada do flúor elimina parte da proteção contra a cárie. A orientação para quem ainda não sabe cuspir é usar uma quantidade muito pequena da pasta fluoretada.",
+   "D": "**Pasta fluoretada em porção de ervilha.** Embora a concentração e a frequência estejam adequadas, uma ervilha é uma referência visual excessiva para um bebê com o primeiro incisivo. Essa medida é reservada, na ilustração da SBP, a crianças que já conseguem cuspir o excesso de pasta [[cap. 1, p. 1896]]."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Caderneta da Criança, Menina (2020)",
+    "capitulo": "Saúde bucal",
+    "pagina": "56 impressa, 57 digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 39, cap. 1 (A promoção da saúde oral materno-infantil integrada à clínica pediátrica), figura 7",
+    "pagina": "1896"
+   },
+   {
+    "livro": "Conselho Regional de Odontologia de São Paulo",
+    "edicao": "Odontopediatria",
+    "capitulo": "Quantidade de dentifrício nos primeiros dentes",
+    "pagina": "12"
+   },
+   {
+    "livro": "Hubrasil",
+    "edicao": "Caderneta Transgesta (2024)",
+    "capitulo": "Escovação e concentração de flúor",
+    "pagina": "21"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "### O que cabe no prato aos seis meses?\n\nA família costuma perguntar se deve oferecer banana por alguns dias, depois maçã e só então preparar um almoço. Para um lactente saudável nascido a termo, a orientação é introduzir alimentos variados por volta dos seis meses, mantendo o aleitamento materno. Desde essa etapa, o bebê pode experimentar fruta em um lanche e alimentos de diferentes grupos em uma refeição principal [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 2, p. 402]].\n\nO ponto que gera confusão é a palavra “gradual”. A quantidade aceita pode ser pequena no começo, o número de refeições aumenta com o tempo e a consistência evolui com as habilidades da criança. A ==diversidade dos grupos alimentares== já pode fazer parte das primeiras refeições.\n\n### Um exemplo com a comida da família\n\nImagine que a família tenha preparado arroz, feijão, abóbora e carne. É possível separar uma pequena porção de cada item, adaptar a textura e montar um prato que reúna os quatro grupos recomendados pelo Guia Alimentar.\n\n| Grupo | Exemplos de escolhas para uma refeição |\n| --- | --- |\n| Cereais, raízes ou tubérculos | Arroz, batata ou mandioca |\n| Leguminosas | Feijão ou lentilha |\n| Verduras e legumes | Abóbora, cenoura ou couve |\n| Carnes e ovos | Carne desfiada, frango ou ovo bem cozido |\n\nCada linha representa um grupo. Escolher ovo em uma refeição e carne em outra é uma forma de variar a alimentação. Uma fruta rica em vitamina C junto da refeição ajuda a aproveitar o ferro presente no feijão e nas verduras [[Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, p. 111]].\n\n### Como adaptar sem empobrecer a refeição?\n\nAmasse o grão do feijão com garfo, cozinhe os legumes até ficarem macios e ofereça a carne bem desfiada ou picada. Manter os alimentos separados permite que a criança perceba as diferenças de cor, sabor e textura. Se recusar uma preparação, volte a oferecê-la em outro momento, sem forçar [[Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, p. 116]].\n\nUma criança pode aceitar só algumas colheradas na primeira tentativa. A resposta mais útil é respeitar a saciedade e continuar oferecendo variedade, sem estabelecer um prazo fixo de adaptação para cada grupo.\n\n> **Na prova:** diferencie ==aumentar gradualmente o número de refeições== de adiar a entrada de feijão, carne ou ovo. A primeira refeição principal já pode ser variada.",
+  "correta": "**A: iniciar frutas e refeições com os diferentes grupos por volta dos seis meses.** A orientação contempla os alimentos que podem participar dessa fase desde o início. A fruta pode entrar como lanche ou acompanhar uma refeição. Na refeição principal, a combinação de cereal ou tubérculo, leguminosa, hortaliça e carne ou ovo amplia a variedade de nutrientes.",
+  "incorretas": {
+   "B": "**Reservar os primeiros quinze dias para frutas.** A fruta é uma boa escolha para apresentar novos sabores, mas sua aceitação não precisa funcionar como requisito para introduzir o almoço. Um período obrigatório de frutas adiaria sem necessidade a oferta de alimentos como feijão e carne.",
+   "C": "**Introduzir por grupos em intervalos semanais.** A família pode variar os alimentos gradualmente conforme a aceitação do bebê. O problema é estabelecer uma sequência rígida que exclua as leguminosas, as carnes e os ovos até o sétimo mês. Esses alimentos já podem compor a refeição principal aos seis meses.",
+   "D": "**Começar com cereais e acrescentar os demais grupos em etapas.** Arroz ou outro cereal pode integrar a primeira refeição, mas é possível combiná-lo desde o início com hortaliças, feijão e uma fonte de proteína animal. A recomendação também contempla frutas, omitidas nesse esquema de introdução."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 24, cap. 2 (Alimentação em diferentes fases da vida)",
+    "pagina": "402"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos (2019)",
+    "capitulo": "Composição e consistência das refeições",
+    "pagina": "111 e 116"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "9": {
+  "alerta": "A questão se refere à Qdenga no contexto da prova de 2025. O Ministério da Saúde distingue o intervalo ideal de seis meses após dengue do prazo mínimo para considerar válida uma dose antecipada. A orientação solicitada é sobre quando programar a vacinação de quem ainda não recebeu a primeira dose.",
+  "conceito": "### Uma campanha ampliada muda a indicação individual?\n\nImagine que o município anuncie doses de vacina contra a dengue para pessoas até 59 anos. A notícia resolve uma dúvida sobre disponibilidade. Na consulta, ainda é preciso conferir o produto oferecido, a idade mínima, a presença de contraindicações e o momento adequado para começar o esquema em cada pessoa.\n\nA Qdenga é uma vacina tetravalente de vírus vivos atenuados. A Anvisa registrou esse produto para pessoas de 4 a 60 anos, com ==duas doses separadas por três meses==. O calendário da SBP também coloca o início da vacinação aos quatro anos. Uma campanha pública pode delimitar uma faixa de atendimento mais estreita que a prevista no registro [[Calendário de Vacinação da SBP, p. 5]].\n\n### Três perguntas antes de indicar a primeira dose\n\n| Pergunta | Consequência prática |\n| --- | --- |\n| A criança já completou quatro anos? | Abaixo dessa idade, a Qdenga fica fora da indicação autorizada |\n| A pessoa está grávida ou amamentando? | Gestação e lactação são contraindicações para esse produto |\n| Houve dengue clínica recente? | Verificar a data dos sintomas para planejar o início do esquema |\n\nAo avaliar uma mulher que amamenta, considere a situação atual. O fato de a criança já ter completado um ano e receber alimentação complementar não encerra a lactação. A orientação é adiar a vacina enquanto durar a amamentação, sem recomendar desmame para aproveitar a campanha.\n\n### Três meses ou seis meses?\n\nOs dois números respondem a perguntas diferentes. Três meses separam as doses programadas da Qdenga. Para uma pessoa que teve dengue antes de começar o esquema, o Ministério da Saúde orienta planejar a primeira dose idealmente ==seis meses após a infecção==. Se uma dose já tiver sido aplicada antes desse prazo, a análise de validade segue orientação própria. O Ministério da Saúde aceita um intervalo mínimo de 30 dias após o início dos sintomas ou a data do exame de IgM reagente para avaliar uma dose já administrada. Esse critério de validade difere do prazo ideal para agendar a primeira aplicação.\n\nMesmo depois da imunização, é necessário manter as medidas de controle do mosquito e buscar avaliação se aparecerem sintomas compatíveis com dengue [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 7, p. 1906]].\n\n> **Na prova:** escreva ao lado de cada integrante da família se a questão é idade, contraindicação temporária ou intervalo após a doença. Cada uma leva a uma orientação diferente.",
+  "correta": "**A: indicar a vacinação agora apenas para o filho de 12 anos.** O adolescente está na faixa etária e não apresenta impedimento descrito. A irmã tem somente 15 meses. A mãe ainda amamenta e o pai teve dengue há três meses, antes do intervalo ideal para programar a primeira dose. Os adultos poderão ser reavaliados em momentos diferentes.",
+  "incorretas": {
+   "B": "**Incluir o pai imediatamente.** Aos 40 anos ele atende ao critério etário e a infecção anterior não exclui a vacinação futura. O ponto decisivo é o tempo transcorrido. Para seguir o intervalo ideal de seis meses, a orientação é programar o início do esquema para cerca de três meses depois da consulta.",
+   "C": "**Incluir a mãe que amamenta.** A idade de 32 anos permite considerar a vacina em outra ocasião. A filha de 15 meses ainda recebe leite materno, e a orientação para a Qdenga abrange as lactantes mesmo quando a amamentação deixou de ser exclusiva. Cabe aguardar o fim desse período.",
+   "D": "**Vacinar toda a família.** A ampliação municipal do limite superior de idade não altera a idade mínima do produto. A filha de 15 meses ainda está abaixo dos quatro anos. Além disso, a família reúne uma contraindicação temporária materna e uma indicação de adiamento para o pai."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria",
+    "edicao": "Calendário de Vacinação da SBP (2025)",
+    "capitulo": "Item 17, Dengue",
+    "pagina": "5"
+   },
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 20, cap. 7 (Dengue)",
+    "pagina": "1906"
+   },
+   {
+    "livro": "Anvisa",
+    "edicao": "Qdenga, novo registro",
+    "capitulo": "Faixa etária e esquema",
+    "pagina": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/novos-medicamentos-e-indicacoes/qdenga-vacina-dengue-1-2-3-e-4-atenuada-novo-registro"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Perguntas frequentes, vacinação contra dengue",
+    "capitulo": "Contraindicações",
+    "pagina": "https://www.gov.br/saude/pt-br/composicao/svsa/resposta-a-emergencias/sala-de-situacao-de-saude/arboviroses/faq/vacinacao-dengue/quem-nao-pode-receber-a"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Perguntas frequentes, vacinação contra dengue",
+    "capitulo": "Intervalo após infecção",
+    "pagina": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue/faq/vacinacao/usuarios-que-tiveram-infeccao-por"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "10": {
+  "alerta": "A resposta oficial identifica o desfecho que se pretende modificar. O efeito da cirurgia sobre a frequência de otites varia e a redução não é garantida. O caso também omite se havia efusão na avaliação para cirurgia, dado relevante para decidir sobre a colocação dos tubos.",
+  "conceito": "### Qual problema levou a criança ao otorrinolaringologista?\n\nDuas crianças de 18 meses podem receber a proposta de colocar tubos de ventilação por motivos diferentes. Uma teve várias infecções de ouvido com dor e febre. A outra está sem febre, mas acumula líquido atrás da membrana timpânica há meses e passou a responder menos aos sons. O procedimento é semelhante, mas o resultado que interessa acompanhar em cada criança muda.\n\nNa ==otite média aguda recorrente==, contam-se episódios distintos e bem documentados. Considera-se recorrência a ocorrência de pelo menos três episódios em seis meses ou quatro em doze meses, com pelo menos um nos últimos seis meses. Dor persistente durante a mesma infecção não deve ser contabilizada como nova otite [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 3, p. 823]].\n\nNa otite média com efusão, o elemento central é o líquido na orelha média sem manifestações de infecção aguda. A persistência desse líquido pode dificultar a transmissão do som. Nesse contexto, a avaliação auditiva ganha importância para definir a conduta e acompanhar a resposta [[cap. 4, p. 825]].\n\n### O que o tubo faz?\n\nO tubo atravessa a membrana timpânica e permite a ventilação da orelha média. Quando há secreção acumulada, facilita sua drenagem. Se o líquido estiver comprometendo a transmissão das ondas sonoras, pode haver melhora da audição após a intervenção [[cap. 4, p. 830]].\n\n| Motivo da intervenção | Medida de resultado mais direta |\n| --- | --- |\n| Infecções agudas repetidas | Número de novos episódios por criança ao longo do acompanhamento |\n| Efusão persistente com perda auditiva | Evolução dos limiares auditivos |\n\n### O benefício é certo?\n\nUm ensaio clínico publicado em 2021 comparou tubos de ventilação com tratamento clínico dos episódios em crianças de 6 a 35 meses. O desfecho primário foi a ==taxa de otites por criança por ano==. Em dois anos de acompanhamento, a diferença média entre os grupos não alcançou significância estatística. Isso ajuda a explicar à família por que a indicação precisa ser individualizada.\n\n> **Na prova:** volte à queixa que motivou a intervenção. Se a família procura ajuda por infecções sucessivas, conte as novas infecções para avaliar o resultado.",
+  "correta": "**D: reduzir a recorrência de episódios de otite média aguda.** A lactente chegou à quarta infecção no ano e o impacto das crises repetidas motivou a conversa com a família. O objetivo mais direto é diminuir novos episódios. Na avaliação para cirurgia, a presença de líquido na orelha média deve ser verificada e as incertezas sobre o benefício precisam ser discutidas.",
+  "incorretas": {
+   "A": "**Melhorar a aquisição da fala.** Alterações de linguagem podem motivar investigação auditiva, especialmente diante de efusão persistente. O enunciado não descreve atraso de fala nem perda auditiva documentada. A trajetória da linguagem também depende de vários fatores além da ventilação da orelha média.",
+   "B": "**Obter melhora progressiva da audição.** Seria um objetivo central se a criança apresentasse líquido persistente na orelha média associado a perda auditiva condutiva. Aqui o que se repetiu foram episódios de infecção aguda. O número de otites, isoladamente, não informa o limiar auditivo entre as crises.",
+   "C": "**Reduzir as ausências escolares.** A frequência à creche e a rotina familiar podem melhorar quando diminuem os dias de doença. Trata-se de uma repercussão indireta, influenciada por cuidados disponíveis e regras de afastamento. A medida clínica mais próxima do problema é quantas infecções novas ocorreram."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 28, cap. 3 (Otite média aguda) e cap. 4 (Otite média com efusão)",
+    "pagina": "823, 825 e 830"
+   },
+   {
+    "livro": "Hoberman e colaboradores",
+    "edicao": "New England Journal of Medicine, 2021",
+    "capitulo": "Tympanostomy Tubes or Medical Management for Recurrent Acute Otitis Media",
+    "pagina": "https://pubmed.ncbi.nlm.nih.gov/33979487/"
+   },
+   {
+    "livro": "American Academy of Otolaryngology, Head and Neck Surgery",
+    "edicao": "Clinical Practice Guideline, Tympanostomy Tubes in Children, 2022",
+    "capitulo": "Infecções recorrentes sem efusão no exame",
+    "pagina": "https://www.entnet.org/wp-content/uploads/2022/02/CPG_TympTubes_EarInfection_FAQ_V11.pdf"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "11": {
+  "conceito": "### Qual medida identifica desnutrição grave quando os índices discordam?\n\nUma criança muito baixa para a idade pode apresentar uma relação entre peso e altura aparentemente menos comprometida do que seu peso absoluto sugere. Nessa situação, vale conferir cada indicador e perguntar o que ele mede. O índice de massa corporal relaciona peso e estatura. Já o perímetro braquial informa sobre a dimensão dos tecidos do braço e tem ponto de corte próprio para identificar risco nutricional.\n\nPara crianças de 6 a 59 meses, a Organização Mundial da Saúde reconhece três caminhos para identificar desnutrição aguda grave. ==Um único critério pode ser suficiente== para encaminhar a criança à avaliação completa [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 1, p. 395]].\n\n| Indicador | Critério de gravidade |\n| --- | --- |\n| Perímetro do braço em seu ponto médio | Menor que 115 mm, equivalentes a 11,5 cm |\n| Peso para estatura ou comprimento | Escore Z abaixo de -3 |\n| Exame físico | Edema nutricional bilateral depressível |\n\nNa medida do braço, use o valor absoluto em milímetros ou centímetros. O escore Z do perímetro para a idade pode descrever a distância em relação à referência, mas não é necessário para aplicar o limite de 115 mm.\n\n### Quem precisa ficar no hospital?\n\nA segunda decisão depende de complicações clínicas e da capacidade de se alimentar. No curso da OMS citado na prova, uma criança com emagrecimento grave e diarreia aguda ou infecção respiratória inferior tem indicação de cuidado hospitalar. Já uma criança clinicamente bem, alerta e com bom apetite pode ser candidata ao cuidado ambulatorial quando houver acompanhamento apropriado.\n\n### Por que não começar com dieta plena?\n\nNa ==fase de estabilização==, a equipe trata ou previne hipoglicemia e hipotermia, avalia a hidratação, corrige distúrbios eletrolíticos e trata infecções. A alimentação começa cedo, de forma cautelosa, porque a capacidade de lidar com uma grande carga de nutrientes está reduzida [[cap. 5, p. 444]]. A progressão voltada à recuperação do crescimento ocorre quando melhoram o estado geral, o apetite e as complicações metabólicas [[cap. 5, p. 445]].\n\n> **Na prova:** primeiro classifique a gravidade nutricional. Depois procure a complicação que muda o local do tratamento. Não é preciso encontrar edema em toda criança com desnutrição grave.",
+  "correta": "**B: perímetro braquial de 11,4 cm identifica desnutrição aguda grave.** A medida equivale a 114 mm, abaixo do limite de 115 mm aos dois anos. O IMC para idade de -1,39 e o peso para altura de -2,15 não excluem esse critério independente. A diarreia com desidratação e a pneumonia em tratamento completam a justificativa clínica para internação.",
+  "incorretas": {
+   "A": "**Dieta plena já na estabilização.** O nome da primeira etapa está correto. O erro é antecipar a meta de recuperação acelerada do peso. Uma criança desidratada e com infecção precisa receber alimentação inicial cautelosa e correção das alterações clínicas antes da progressão para uma dieta de recuperação.",
+   "C": "**Exigir edema intenso para internar.** Edema nutricional generalizado é um motivo importante de internação, mas existe desnutrição grave sem edema. Nesse lactente, a medida do braço identifica o déficit e as complicações infecciosas e digestivas justificam o acompanhamento hospitalar.",
+   "D": "**Encerrar a avaliação com o IMC.** O índice está na faixa de eutrofia quando interpretado isoladamente. A criança tem também estatura muito baixa e perímetro braquial em faixa de gravidade. A transição para o ambulatório precisa considerar recuperação clínica, apetite e continuidade do tratamento nutricional."
+  },
+  "referencias": [
+   {
+    "livro": "Organização Mundial da Saúde",
+    "edicao": "Training course on the inpatient management of severe acute malnutrition",
+    "capitulo": "Module 2, Principles of care, seção 3.1, Admission criteria for children aged 6 months and older",
+    "pagina": "19"
+   },
+   {
+    "livro": "Organização Mundial da Saúde",
+    "edicao": "Identification of severe acute malnutrition in children 6 a 59 months of age",
+    "capitulo": "Critérios antropométricos",
+    "pagina": "https://www.who.int/tools/elena/interventions/sam-identification"
+   },
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 24, cap. 1 (Avaliação do estado nutricional) e cap. 5 (Desnutrição em pediatria)",
+    "pagina": "395, 442, 444 e 445"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "12": {
+  "alerta": "Erro de unidade em C. A apresentação de salbutamol citada nas referências é de 100 microgramas (µg) por jato, equivalentes a 0,1 mg. O valor em miligramas impresso na questão é mil vezes maior e não deve ser usado. O gabarito é interpretado pela escolha do broncodilatador com espaçador, corrigida a unidade.",
+  "conceito": "### A quarta internação muda a leitura da primeira\n\nUma criança pode ter apresentado uma bronquiolite viral no primeiro ano de vida e voltar a ter chiado quando pega outros resfriados. Se cada nova internação receber automaticamente o mesmo diagnóstico, a equipe pode deixar de reconhecer um padrão de obstrução brônquica recorrente.\n\nO isolamento de rinovírus em um episódio anterior comprova a presença do vírus naquela ocasião. Nas crianças pequenas, infecções virais também podem desencadear episódios de sibilância com broncoespasmo. Encontrar um gatilho infeccioso e suspeitar de asma são raciocínios compatíveis [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 10, p. 1159]].\n\n### O que investigar entre as crises?\n\n| Pergunta | Informação que acrescenta |\n| --- | --- |\n| A criança tosse à noite ou chia quando corre, ri ou chora? | Ajuda a identificar sintomas fora dos resfriados |\n| Tem dermatite atópica ou outra doença alérgica? | Aumenta a suspeita de uma predisposição atópica |\n| Há asma em pais ou irmãos? | Acrescenta informação sobre o risco familiar |\n| Melhorou após broncodilatador em crises anteriores? | Sugere um componente reversível de obstrução |\n\nA ==recorrência de sibilos associada à dermatite atópica== merece atenção especial. Vale esclarecer o diagnóstico dos familiares que usam medicamentos inalatórios, pois uma lista de remédios apenas sugere a doença de base [[cap. 10, p. 1160]].\n\n### Como avaliar a resposta durante a internação?\n\nDiante de provável broncoespasmo, o salbutamol inalatório de curta ação pode ser administrado por aerossol dosimetrado com espaçador. Em uma criança pequena, é importante garantir boa vedação da máscara. Registre a frequência respiratória, as tiragens e a entrada de ar antes e depois da intervenção. A melhora clínica ajuda a reconhecer obstrução reversível e orienta o ajuste das doses seguintes [[cap. 10, p. 1163]].\n\nA apresentação usual do aerossol fornece ==100 µg de salbutamol por jato==. Conferir a unidade e o número de jatos é indispensável ao transcrever a prescrição do salbutamol inalatório, porque miligramas e microgramas são grandezas que diferem por um fator de mil [[Pronto-Socorro USP, 4ª ed., p. 1585]].\n\n> **Na prova:** diante de sibilância repetida no pré-escolar, revise a história entre os episódios e procure evidência de resposta a broncodilatador.",
+  "correta": "**C: acrescentar salbutamol inalatório com espaçador, corrigindo a unidade.** Aos dois anos e um mês, a criança já teve quatro internações com chiado e apresenta dermatite atópica e sibilos expiratórios difusos. O conjunto justifica avaliar a resposta ao broncodilatador. Na apresentação de 100 µg por jato, três jatos correspondem a 300 µg. O intervalo deve ser reavaliado conforme a gravidade e a resposta.",
+  "incorretas": {
+   "A": "**Dobrar o fluxo de oxigênio.** A saturação está em 96% com o fluxo atual. A equipe deve acompanhar a oxigenação e ajustar o suporte conforme a evolução. Aumentar o fluxo apenas porque ainda há sibilos deixa sem tratamento a provável contração da musculatura brônquica.",
+   "B": "**Passar a dieta para sonda.** A via enteral por sonda pode ser necessária se o esforço respiratório ou a fadiga tornarem a alimentação oral insegura ou insuficiente. A criança está em bom estado geral e tem tiragem leve, sem descrição de engasgos ou incapacidade de ingerir a dieta.",
+   "D": "**Acrescentar amoxicilina.** A temperatura discretamente elevada na chegada e as opacidades intersticiais peri-hilares são insuficientes para afirmar pneumonia bacteriana. Hiperinsuflação bilateral, coriza e sibilos difusos recorrentes favorecem obstrução brônquica desencadeada por uma infecção viral."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 12, cap. 10 (Sibilância recorrente em lactente e pré-escolar)",
+    "pagina": "1159, 1160 e 1163"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Apêndice, medicamentos habitualmente usados no pronto-socorro pediátrico, salbutamol inalatório",
+    "pagina": "1585"
+   },
+   {
+    "livro": "Global Initiative for Asthma",
+    "edicao": "Global Strategy for Asthma Management and Prevention (2025)",
+    "capitulo": "Diagnóstico de asma em crianças de até cinco anos",
+    "pagina": "185"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "13": {
+  "alerta": "Esquizócitos são fragmentos de hemácias e pedem investigação de hemólise por fragmentação, inclusive microangiopatia. A deficiência de G6PD é a melhor hipótese entre as opções pela história de crises desencadeadas por infecções. O esfregaço descrito exige revisão e a hemoglobina de 6,5 g/dL requer avaliação clínica urgente.",
+  "conceito": "### Por que uma virose pode provocar icterícia e palidez?\n\nNa queda da hemoglobina, a primeira pergunta é se a medula consegue repor as hemácias perdidas. O aumento de reticulócitos significa que muitas células jovens estão chegando ao sangue. Por terem maior volume e coloração diferente das hemácias maduras, elas podem explicar parte da elevação do volume corpuscular médio e da policromasia no esfregaço.\n\nA associação de ==reticulocitose e bilirrubina indireta elevada== favorece destruição acelerada de hemácias. A medula tenta compensar as perdas enquanto a degradação da hemoglobina aumenta a produção de bilirrubina. Em seguida, vale distinguir uma hemólise persistente de episódios separados por períodos de melhora [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 9, p. 772]].\n\n### Uma dificuldade de proteção contra o estresse oxidativo\n\nA glicose-6-fosfato desidrogenase, ou G6PD, participa de uma via que permite à hemácia manter suas defesas antioxidantes. Na deficiência enzimática, a célula pode funcionar bem em condições habituais, mas torna-se vulnerável quando aumenta a carga oxidativa. Infecções, determinados medicamentos e ingestão de favas podem precipitar uma crise hemolítica.\n\nA herança ligada ao cromossomo X ajuda a explicar a frequência de apresentações sintomáticas em meninos. Uma história de icterícia no período neonatal também é compatível com a deficiência [[cap. 9, p. 769]].\n\n### Como interpretar o esfregaço e confirmar a hipótese?\n\nNa lesão oxidativa, podem aparecer hemácias com aspecto de bolha ou com uma reentrância que lembra uma mordida. Esquizócitos indicam fragmentação e levam a conferir a contagem de plaquetas, a função renal e outros sinais de microangiopatia [[cap. 1, p. 684]].\n\nA confirmação envolve dosagem da atividade de G6PD. Durante uma crise, as hemácias mais deficientes podem já ter sido destruídas e os reticulócitos remanescentes têm atividade enzimática maior. Por isso, um ==resultado normal durante a hemólise== pode precisar de repetição depois da recuperação, conforme orientação do Manual MSD.\n\n> **Na prova:** primeiro reconheça a hemólise. Depois procure o gatilho, os achados entre as crises e o tipo de alteração da hemácia.",
+  "correta": "**D: deficiência de G6PD.** A icterícia neonatal seguida de episódios intermitentes de anemia e icterícia após infecções favorece uma enzimopatia eritrocitária. A resposta reticulocitária e a bilirrubina indireta elevada documentam o padrão hemolítico. O teste de COOMBS direto negativo favorece um mecanismo não imune. A presença de esquizócitos exige investigação adicional.",
+  "incorretas": {
+   "A": "**Esferocitose hereditária.** Também pode causar icterícia neonatal e piorar durante infecções. A presença de esferócitos, esplenomegalia e fragilidade osmótica aumentada daria apoio à hipótese. O teste normal isolado não exclui formas leves, mas o conjunto descrito favorece outra causa.",
+   "B": "**Anemia hemolítica autoimune.** Uma infecção pode anteceder hemólise mediada por anticorpos, com palidez, icterícia e reticulocitose. O teste de COOMBS direto costuma detectar anticorpos ou complemento ligados às hemácias. O resultado negativo e os episódios desde o início da vida tornam essa explicação menos provável.",
+   "C": "**Betatalassemia maior.** A queda da produção de hemoglobina fetal nos primeiros meses pode revelar anemia intensa e necessidade de transfusões. Nesse quadro, porém, espera-se microcitose importante e alteração da composição das hemoglobinas. O VCM discretamente elevado e a eletroforese normal pesam contra a forma maior."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 27, cap. 1 (Interpretação do hemograma e dos exames de coagulação) e cap. 9 (Deficiência de glicose-6-fosfato desidrogenase)",
+    "pagina": "684, 768 a 770 e 772"
+   },
+   {
+    "livro": "Manual MSD, versão para profissionais",
+    "edicao": "Glucose-6-Phosphate Dehydrogenase Deficiency",
+    "capitulo": "Diagnosis",
+    "pagina": "https://www.msdmanuals.com/professional/hematology/anemias-caused-by-hemolysis/glucose-6-phosphate-dehydrogenase-g6pd-deficiency"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "### O que o tablet está ocupando na rotina da criança?\n\nPara orientar uma família com um filho de quatro anos, pergunte em quais momentos o aparelho aparece. Uma história curta assistida com um dos pais, seguida de uma conversa sobre os personagens, tem um contexto diferente de uma sequência automática de vídeos durante o jantar e antes de dormir. É preciso conhecer a duração, o conteúdo e as oportunidades de interação que a criança tem fora da tela.\n\nA Sociedade Brasileira de Pediatria recomenda combinar limites por idade com ==supervisão ativa do adulto==. Isso inclui escolher o material, acompanhar o que está acontecendo e oferecer outras atividades, como brincadeiras ao ar livre, leitura e conversas [[Menos Telas, Mais Saúde, p. 10]].\n\n| Idade | Orientação da SBP para a rotina |\n| --- | --- |\n| Menos de dois anos | Evitar exposição desnecessária, inclusive passiva |\n| Dois a cinco anos | No máximo uma hora por dia, com supervisão |\n| Seis a dez anos | Limite diário de uma a duas horas, com supervisão |\n\nO limite é uma referência máxima. Uma família que usa o tablet por vinte minutos não precisa completar a hora disponível. Também vale somar o tempo em diferentes dispositivos, pois trocar a televisão pelo celular mantém a exposição.\n\n### Por que proteger as refeições e o sono?\n\nDurante as refeições, deixar o aparelho de lado abre espaço para interação e atenção aos sinais de fome e saciedade. À noite, a exposição às telas pode interferir na secreção de melatonina, envolvida na organização do sono [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 6, p. 381]]. A orientação prática é reservar as refeições sem telas e desconectar os aparelhos uma a duas horas antes de deitar.\n\n### O que os adultos publicam também importa\n\nUma criança pode ter pouco contato direto com dispositivos e, ainda assim, ter muitas imagens disponíveis na internet. Uma fotografia de aniversário pode revelar o nome, a idade, a escola ou locais que frequenta. Em um perfil aberto, perde-se o controle sobre quem copia e redistribui o material. A SBP recomenda ==preservar a imagem de crianças e adolescentes nas redes públicas==, inclusive em datas comemorativas [[Menos Telas, Mais Saúde, p. 10]].\n\n> **Na prova:** observe se a frase acrescenta uma exceção à orientação. O motivo da fotografia não modifica os riscos de uma publicação pública.",
+  "correta": "**C: permitir a postagem pública em ocasiões festivas.** Essa é a orientação sem respaldo da SBP. A recomendação de evitar a divulgação pública das fotos vale também em aniversários, formaturas e outras comemorações. A intenção de compartilhar um momento feliz não restringe o alcance nem impede o uso posterior da imagem por terceiros.",
+  "incorretas": {
+   "A": "**Evitar telas antes dos dois anos, inclusive de forma passiva.** A televisão ligada no ambiente pode expor o bebê mesmo que o programa seja dirigido aos adultos. Reduzir essa exposição favorece momentos de troca de olhares, conversa e brincadeiras com as pessoas que cuidam dele.",
+   "B": "**Limite de uma a duas horas para crianças de seis a dez anos.** A faixa está de acordo com o manual e pressupõe acompanhamento dos responsáveis. Para o menino de quatro anos da consulta, vale o limite da faixa anterior, de até uma hora diária. Essa diferença de idade não torna incorreta a orientação aos escolares.",
+   "D": "**Refeições sem telas e desconexão antes de dormir.** A recomendação se aplica a todas as idades. Um exemplo para a família é guardar os celulares durante o jantar e escolher uma história lida por um adulto para a última hora antes de deitar, facilitando uma rotina previsível de sono."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria",
+    "edicao": "Manual de orientação Menos Telas, Mais Saúde (2024)",
+    "capitulo": "Recomendações por idade, rotina e privacidade",
+    "pagina": "4, 5 e 10"
+   },
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 4, cap. 6 (Implicações da tecnologia para crianças e adolescentes)",
+    "pagina": "381"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "### Qual dificuldade está impedindo a criança de acompanhar a turma?\n\nUma criança com transtorno do espectro autista, o TEA, pode levantar-se da carteira porque o barulho incomoda, porque a instrução foi difícil de entender ou porque tem dificuldade persistente de controlar impulsos. O comportamento observado é o mesmo. A intervenção depende de compreender em quais situações ele ocorre e o que mais o acompanha.\n\nO ingresso no Ensino Fundamental aumenta a demanda de atenção sustentada, organização e espera pela vez de falar. Para investigar transtorno do déficit de atenção e hiperatividade, o TDAH, converse com a família e os professores. Procure ==sintomas persistentes em pelo menos dois ambientes==, desproporcionais à etapa de desenvolvimento e com prejuízo funcional. Avalie também sono, audição e fatores específicos do ambiente escolar [[Tratado SBP, 6ª ed., vol. 1, seção 4, cap. 2, p. 354]].\n\n### O que muda se os dois diagnósticos coexistem?\n\nO TEA e o TDAH podem ocorrer na mesma criança. Quando os critérios de TDAH estão preenchidos e o prejuízo persiste, o tratamento pode combinar intervenções comportamentais, ajustes na rotina escolar e medicação. Defina com a família e a escola qual mudança será observada. Um exemplo é conseguir acompanhar uma atividade até o fim com menos interrupções.\n\n| Problema identificado | Papel possível da medicação |\n| --- | --- |\n| Desatenção, impulsividade e hiperatividade do TDAH | Psicoestimulante, como o metilfenidato, entre as primeiras opções no escolar |\n| Irritabilidade intensa com agressividade associada ao TEA | Antipsicótico em casos selecionados, após avaliação das causas e repercussões |\n| Dificuldades centrais de comunicação social | Intervenções específicas de desenvolvimento e comunicação |\n\nA escolha do medicamento depende do ==sintoma que se pretende tratar==. A risperidona e o aripiprazol podem ser considerados para irritabilidade e agressividade relevantes [[SBNI, Recomendações para o TEA, p. 15]].\n\n### Como acompanhar a resposta?\n\nEm crianças com TEA, os estimulantes podem ter tolerabilidade menor. Pergunte sobre apetite, sono e irritabilidade ao ajustar o tratamento. Acompanhe também a participação em sala de aula e o funcionamento em casa para avaliar se o benefício compensa os efeitos adversos [[SBNI, Recomendações para o TEA, p. 16]].\n\n> **Na prova:** identifique primeiro a comorbidade que produz o prejuízo atual. O nível de suporte do TEA, sozinho, não determina a escolha de medicação para o TDAH.",
+  "correta": "**B: psicoestimulantes continuam entre as primeiras escolhas para o TDAH.** Aos sete anos, se a avaliação confirmar TDAH com prejuízo persistente apesar das intervenções comportamentais, o metilfenidato é uma opção inicial. A presença de TEA pede acompanhamento cuidadoso da eficácia e da tolerabilidade enquanto se mantêm as medidas educacionais e comportamentais.",
+  "incorretas": {
+   "A": "**Risperidona ou aripiprazol como primeira escolha.** Esses medicamentos podem ser úteis em casos selecionados de irritabilidade grave ou agressividade no TEA. O problema apresentado é hiperatividade com piora do rendimento escolar. Não há descrição de comportamento agressivo que justifique trocar o alvo do tratamento.",
+   "C": "**Manter apenas a intervenção comportamental.** A ausência de um medicamento específico para as características centrais do TEA não impede tratar uma condição associada. Quando o TDAH é confirmado e o prejuízo persiste, a farmacoterapia pode complementar as estratégias que a criança já recebe.",
+   "D": "**Diagnósticos mutuamente excludentes.** É possível preencher os critérios de ambos os transtornos. A avaliação deve separar, por exemplo, a desatenção persistente em diferentes atividades de uma dificuldade restrita a tarefas com sobrecarga sensorial. A coexistência exige caracterizar cada quadro de maneira independente."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 4, cap. 2 (Transtorno de déficit de atenção e hiperatividade)",
+    "pagina": "354 a 356"
+   },
+   {
+    "livro": "Sociedade Brasileira de Neurologia Infantil",
+    "edicao": "Recomendações para o TEA (2025)",
+    "capitulo": "Tratamento farmacológico das comorbidades",
+    "pagina": "15 e 16"
+   },
+   {
+    "livro": "NICE",
+    "edicao": "Attention deficit hyperactivity disorder, diagnosis and management, NG87",
+    "capitulo": "Medication choice, people with coexisting conditions",
+    "pagina": "Recomendações 1.7.7 e 1.7.18"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "16": {
+  "alerta": "A alternativa A descreve a periodicidade mínima de rotina. Em alguns grupos de risco, a medida deve ser feita a cada consulta. Em C, a idade gestacional abaixo de 32 semanas é o corte do quadro da SBP para antecipar a aferição. Isso não significa que o risco cardiovascular associado à prematuridade desapareça acima desse limite.",
+  "conceito": "### Quem precisa medir a pressão antes dos três anos?\n\nUma criança de dois anos que teve várias infecções urinárias febris pode precisar de medida da pressão arterial mesmo antes da idade em que começa a aferição de rotina. A história renal chama a atenção para uma causa secundária de hipertensão. Na puericultura, a pergunta sobre os antecedentes ajuda a decidir quando começar e com que frequência repetir a medida.\n\nA partir dos três anos, a orientação geral é medir a pressão ==pelo menos uma vez por ano==. Antes dessa idade, a SBP recomenda antecipar a avaliação em situações como prematuridade abaixo de 32 semanas, muito baixo peso ao nascer, cateterismo umbilical, cardiopatias congênitas e doença renal [[SBP, Hipertensão arterial na infância e adolescência, p. 3]].\n\nNos maiores de três anos e adolescentes, obesidade, diabetes, doença renal, antecedente de coarctação da aorta e uso de medicamentos que elevam a pressão são exemplos de condições que justificam aferição em cada consulta.\n\n### Como escolher o manguito\n\nDuas crianças da mesma idade podem ter braços com circunferências muito diferentes. Localize o ponto médio entre o acrômio e o olécrano e meça a circunferência do braço nesse nível. O tamanho da bolsa inflável deve acompanhar essa medida.\n\n| Dimensão da bolsa | Proporção da circunferência do braço | Exemplo para braço de 20 cm |\n| --- | --- | --- |\n| Largura | Cerca de 40% | 8 cm |\n| Comprimento | 80% a 100% | 16 a 20 cm |\n\nO comprimento corresponde à parte que envolve o braço. Uma bolsa com 12 cm de comprimento em um braço de 20 cm cobriria apenas 60% da circunferência, ficando aquém do recomendado [[SBP, Hipertensão arterial na infância e adolescência, p. 3]].\n\n### Como interpretar o resultado?\n\nNa infância, a tabela de percentis considera ==idade, sexo e estatura==. A partir dos 13 anos, a classificação simplificada usa limites fixos para adolescentes, com atenção ao estágio puberal na avaliação individual. A raça não entra no cálculo desses percentis [[SBP, Hipertensão arterial na infância e adolescência, p. 5]].\n\n> **Na prova:** separe a idade que inicia a rotina, os antecedentes que antecipam a medida e as dimensões do manguito. São três decisões independentes.",
+  "correta": "**A: aferir a pressão anualmente a partir dos três anos e antecipar diante de fatores de risco.** A recomendação permite detectar elevações mesmo em crianças sem sintomas. A periodicidade anual representa o mínimo para a rotina. Uma criança com doença renal conhecida, por exemplo, requer vigilância mais frequente.",
+  "incorretas": {
+   "B": "**Incluir raça entre os critérios de normalidade.** A comparação com as curvas pediátricas depende do sexo, da idade e da altura da criança. Além de acrescentar um item indevido, a afirmação aplica a mesma regra até os 18 anos, ignorando a classificação com valores fixos disponível para adolescentes a partir dos 13.",
+   "C": "**Usar 36 semanas como corte de prematuridade para a triagem precoce.** Infecções urinárias de repetição e anemia falciforme constam entre os antecedentes que justificam aferir antes dos três anos. O quadro da SBP especifica prematuridade abaixo de 32 semanas para esse critério neonatal, além de outras condições independentes [[SBP, Hipertensão arterial na infância e adolescência, p. 3]].",
+   "D": "**Bolsa com comprimento de 60% e largura de 40%.** A largura foi lembrada corretamente. O comprimento deve envolver pelo menos 80% da circunferência do braço e pode chegar a 100%. Escolher apenas pelo rótulo etário do manguito pode levar a uma bolsa pequena demais para a criança."
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria, Departamento Científico de Nefrologia",
+    "edicao": "Manual de orientação Hipertensão arterial na infância e adolescência (2019)",
+    "capitulo": "Quadros 2, 3 e 4",
+    "pagina": "3 a 5"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria",
+    "edicao": "Pediatria para famílias",
+    "capitulo": "Pressão arterial elevada ou hipertensão arterial",
+    "pagina": "https://www.sbp.com.br/pediatria-para-familias/doencas/pressao-alta-pressao-arterial-elevada-ou-hipertensao-arterial/"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "17": {
+  "alerta": "A alternativa D é a mais completa ao manter abertas as hipóteses de tumor e osteomielite. O momento de iniciar antibiótico depende da estabilidade clínica e da possibilidade de obter amostras rapidamente. A oxacilina é uma opção para estafilococo sensível à meticilina. A escolha empírica precisa considerar também a resistência local.",
+  "conceito": "### O que o triângulo de CODMAN permite concluir?\n\nO periósteo reveste a superfície externa do osso. Quando uma lesão cresce rapidamente e o eleva, pode haver formação de osso novo nas margens da área descolada. Na radiografia, essa reação periosteal interrompida pode desenhar um pequeno triângulo entre a cortical e o periósteo levantado. O achado indica ==comportamento agressivo da lesão== e exige investigação rápida.\n\nA metáfise distal do fêmur é uma localização clássica do osteossarcoma. Em uma criança com dor persistente e aumento do volume perto do joelho, essa topografia ganha importância. O sarcoma de EWING também pode provocar dor, edema, febre e alterações inflamatórias. A osteomielite faz parte do diagnóstico diferencial porque infecção e tumor podem ter manifestações clínicas e radiológicas muito parecidas [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 5, p. 614]].\n\n### O que cada exame acrescenta?\n\n| Exame | Pergunta que ajuda a responder |\n| --- | --- |\n| Hemograma e proteína C reativa | Existe resposta inflamatória sistêmica? |\n| Hemocultura antes do antibiótico | É possível identificar um agente infeccioso no sangue? |\n| Ressonância magnética do segmento | Qual a extensão da lesão no osso e nas partes moles? Há coleção? |\n| Biópsia planejada | Qual é a natureza do tecido alterado? Há material para histologia e cultura? |\n\nUma hemocultura negativa não exclui osteomielite. A ressonância ajuda a reconhecer extensão medular e complicações da infecção, além de orientar a investigação de uma possível neoplasia [[Pronto-Socorro USP, 4ª ed., cap. 49, p. 864]].\n\n### Por que planejar a biópsia antes de intervir?\n\nSe a lesão for um sarcoma, o trajeto usado para colher tecido pode influenciar a cirurgia definitiva. O Instituto Nacional do Câncer dos Estados Unidos orienta completar a avaliação por imagem e envolver a equipe que fará o tratamento do tumor antes da primeira biópsia.\n\nNa suspeita de infecção grave ou de progressão rápida, o antibiótico deve começar prontamente. Em uma criança estável, a equipe pode coordenar a coleta de amostras antes da primeira dose, sob observação hospitalar.\n\n> **Na prova:** uma reação periosteal agressiva define a ==urgência da investigação==. A definição da causa pode depender de tecido para anatomia patológica e microbiologia.",
+  "correta": "**D: internar e investigar tumor ósseo e osteomielite.** A dor no fêmur distal, a perda de peso e a lesão osteolítica com reação periosteal levantam suspeita de malignidade. Febre, calor e edema mantêm a hipótese infecciosa. A opção inclui culturas, exames inflamatórios, ressonância e biópsia. A oxacilina proposta fornece cobertura para Staphylococcus aureus sensível à meticilina [[cap. 49, p. 867]].",
+  "incorretas": {
+   "A": "**Tratar como infecção superficial e rever em um mês.** O calor e o edema da coxa poderiam ocorrer em uma celulite. A destruição do osso e o levantamento do periósteo mostram comprometimento mais profundo. A espera por uma consulta de rotina atrasaria o diagnóstico de duas doenças potencialmente graves.",
+   "B": "**Considerar o sinal exclusivo do sarcoma de EWING.** Internar, obter ressonância e organizar a biópsia são passos pertinentes. O erro é antecipar um tipo histológico pela radiografia. O fêmur distal é também localização frequente de osteossarcoma e a investigação infecciosa continua necessária [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 5, p. 615]].",
+   "C": "**Concluir osteomielite pela imagem.** A coleta de hemoculturas e a cobertura antiestafilocócica podem integrar o manejo da infecção óssea. O problema é encerrar a investigação nesse ponto. A evolução de dois meses com perda ponderal e reação periosteal agressiva exige excluir neoplasia antes de atribuir tudo à infecção."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 26, cap. 5 (Tumores ósseos)",
+    "pagina": "614 a 616"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 49 (Artrite séptica e osteomielite)",
+    "pagina": "863, 864, 866 e 867"
+   },
+   {
+    "livro": "PIDS e IDSA",
+    "edicao": "Clinical Practice Guideline on Acute Hematogenous Osteomyelitis in Pediatrics (2021)",
+    "capitulo": "Início da antibioticoterapia e procedimentos invasivos",
+    "pagina": "https://www.idsociety.org/practice-guideline/bone-and-joint-infections---osteomyelitis/"
+   },
+   {
+    "livro": "National Cancer Institute",
+    "edicao": "Osteosarcoma and UPS of Bone Treatment, PDQ",
+    "capitulo": "Planejamento da biópsia",
+    "pagina": "https://www.cancer.gov/types/bone/hp/osteosarcoma-treatment-pdq"
+   },
+   {
+    "livro": "Spanish Group for Research on Sarcomas",
+    "edicao": "Malignant bone tumors, clinical practice guidelines",
+    "capitulo": "Reação periosteal no osteossarcoma",
+    "pagina": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5686259/"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "### O que ainda se consegue detectar três semanas depois da dor de garganta?\n\nNa fase aguda de uma faringite, é possível procurar o estreptococo do grupo A diretamente na orofaringe. Algumas semanas depois, a criança pode chegar com febre, articulações inflamadas e um sopro novo, embora a garganta já esteja bem. Nesse momento, interessa demonstrar que houve uma infecção anterior capaz de desencadear a resposta inflamatória da febre reumática.\n\nA febre reumática é uma complicação imunomediada da infecção por Streptococcus pyogenes. O intervalo entre a faringite e o aparecimento das manifestações articulares e cardíacas ajuda a entender por que a pesquisa de anticorpos costuma render mais que a cultura nessa etapa [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 981]].\n\n### Três manifestações maiores no mesmo exame\n\n| Achado | Interpretação |\n| --- | --- |\n| Inflamação que acomete sucessivamente joelhos, tornozelos, cotovelos ou punhos | Poliartrite de padrão migratório |\n| Dispneia e sopro sistólico no ápice que se irradia para a axila | Suspeita de regurgitação mitral por cardite |\n| Lesões anulares no tronco com bordas vermelhas e centro claro | Eritema marginado |\n\nO envolvimento sequencial das grandes articulações é uma pista clássica [[cap. 1, p. 979]]. O eritema marginado é menos frequente e pode acompanhar a cardite [[cap. 1, p. 980]]. A suspeita de febre reumática requer avaliação cardíaca com ecocardiograma e Doppler, inclusive para identificar valvite que possa passar despercebida na ausculta.\n\n### Qual exame documenta melhor a infecção prévia?\n\nNa apresentação da febre reumática, a cultura da orofaringe ainda é positiva em cerca de 20% a 30% dos casos, enquanto a ==antiestreptolisina O elevada== é encontrada em aproximadamente 80%. Se a primeira dosagem for normal, a pesquisa de anti-DNase B pode aumentar a chance de demonstrar a infecção anterior [[cap. 1, p. 981]].\n\nUm título elevado de anticorpos indica contato recente com o agente. O diagnóstico depende também das manifestações clínicas reunidas pelos critérios de JONES.\n\n> **Na prova:** na faringite atual, procure a bactéria. Na suspeita de febre reumática semanas depois, procure a ==resposta imune à infecção anterior==.",
+  "correta": "**B: os anticorpos séricos têm maior rendimento que a cultura neste momento.** Três semanas se passaram desde a dor de garganta. A bactéria pode já ter desaparecido da faringe, enquanto os anticorpos estão elevados. A poliartrite, as lesões compatíveis com eritema marginado e o sopro de insuficiência mitral tornam prioritária a comprovação de infecção estreptocócica prévia.",
+  "incorretas": {
+   "A": "**Adenomegalias, aumento do fígado e do baço e transaminases elevadas.** Esses achados podem acompanhar doenças infecciosas e inflamatórias sistêmicas. Mesmo associados a fator antinuclear negativo, não demonstram exposição recente ao estreptococo nem constituem um conjunto confirmatório de febre reumática.",
+   "C": "**Proteinúria, cilindros hemáticos e resposta articular ruim ao salicilato.** O sedimento urinário descrito orienta para lesão glomerular, que também pode ocorrer após infecção estreptocócica. Na febre reumática, espera-se resposta articular rápida aos anti-inflamatórios e elevação das provas de atividade inflamatória.",
+   "D": "**Autoanticorpos, consumo de complemento e avaliação ocular.** A pesquisa de fator antinuclear e de complemento pode ajudar quando se suspeita de outras doenças reumatológicas. A vigilância de uveíte tem papel na artrite idiopática juvenil. Neste quadro agudo com dispneia e sopro novo, a avaliação cardíaca é prioritária."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 30, cap. 1 (Febre reumática)",
+    "pagina": "978 a 982"
+   },
+   {
+    "livro": "Centers for Disease Control and Prevention",
+    "edicao": "Diagnosing Acute Rheumatic Fever",
+    "capitulo": "Critérios de Jones e ecocardiograma",
+    "pagina": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/diagnosing-acute-rheumatic-fever.html"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "19": {
+  "alerta": "O gabarito D é o erro mais claro. A alternativa B também simplifica a farmacologia. A presença de sabor e um pH mais baixo não permitem afirmar, por si, que a absorção será mais rápida. Em C, o acetato de vitamina E foi associado sobretudo a determinados produtos com THC no surto norte-americano de EVALI. Sua presença não é universal.",
+  "conceito": "### Quanto de nicotina chega ao adolescente?\n\nNa consulta, um adolescente mostra a embalagem do cigarro eletrônico e pergunta a quantos cigarros convencionais ela equivale. Antes de responder, examine a unidade usada no rótulo. Se a informação aparece em miligramas por mililitro, descreve a concentração de nicotina no líquido. Para estimar a exposição, ainda seria necessário saber quanto líquido foi consumido, quanto passou ao aerossol e quanto desse aerossol foi inalado.\n\nEssa distinção explica por que a ==concentração no reservatório não determina a dose absorvida==. Dispositivos diferentes geram quantidades diferentes de aerossol. A frequência, a duração e o volume das tragadas também variam entre usuários e ao longo do dia. Mesmo que o fabricante informe a concentração com precisão, faltam dados para estabelecer uma equivalência individual com cigarros de tabaco.\n\n### O que perguntar na consulta?\n\n| Pergunta | Informação procurada |\n| --- | --- |\n| Em quais momentos do dia você usa o dispositivo? | Frequência e situações que estimulam o consumo |\n| Quanto tempo depois de acordar sente vontade de usar? | Possível dependência de nicotina |\n| O que sente quando passa um período sem usar? | Fissura e sintomas de abstinência |\n| Que tipos de produto já usou? | Exposição possível a nicotina, derivados de cannabis e outros componentes |\n\nO cheiro percebido pela família é um indicador pouco confiável de uso. Perguntas diretas e sem julgamento facilitam o relato. Muitos jovens desenvolvem sinais de dependência antes de reconhecer que têm dificuldade para interromper o consumo [[Tratado SBP, 6ª ed., vol. 1, seção 8, cap. 5, p. 702]].\n\n### Quando pensar em lesão pulmonar?\n\nO adolescente que usa dispositivos eletrônicos pode procurar atendimento por tosse, dor no peito ou falta de ar associadas a febre, náuseas, vômitos ou diarreia. A ==combinação de sintomas respiratórios, digestivos e sistêmicos== justifica investigar a exposição e considerar EVALI, lesão pulmonar associada ao uso desses produtos. Infecção e outras causas precisam ser avaliadas.\n\n> **Na prova:** repare se a informação disponível é sobre o líquido, o aerossol ou o organismo. São etapas diferentes da exposição.",
+  "correta": "**D: deduzir a dose inalada pelo rótulo e compará-la à do cigarro convencional.** Essa é a afirmação incorreta. Duas pessoas usando líquidos com a mesma concentração podem ter exposições muito diferentes conforme o dispositivo e a maneira de utilizá-lo. A embalagem, isoladamente, não permite concluir se a dose foi maior, igual ou menor que a fornecida por um cigarro de tabaco.",
+  "incorretas": {
+   "A": "**Dificuldade de perceber o consumo pelo cheiro.** O odor pode se dissipar mais rapidamente que o da fumaça de tabaco e deixar menos pistas nas roupas. A intensidade varia com o produto. A ausência de cheiro na consulta é insuficiente para excluir uso recente, o que reforça a importância de conversar com o adolescente.",
+   "B": "**Aromatizantes, pH e absorção.** Formulações com sais de nicotina podem ser menos irritantes à inalação. A sensação de suavidade facilita a exposição e pode aumentar a aceitação do produto. A velocidade de absorção, porém, depende também da formulação, do aparelho e do padrão de uso. A relação direta afirmada é uma simplificação.",
+   "C": "**Acetato de vitamina E e EVALI.** A investigação do surto identificou forte associação com esse aditivo, especialmente em produtos que continham THC. A presença de sintomas gastrointestinais junto de queixas respiratórias é compatível com a síndrome e pode ajudar a levantar a suspeita clínica."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 8, cap. 5 (Combate ao tabagismo na adolescência)",
+    "pagina": "695, 696 e 702"
+   },
+   {
+    "livro": "E-cigarettes, Impact of E-liquid Components and Device Characteristics on Nicotine Exposure",
+    "edicao": "Revisão",
+    "capitulo": "Determinantes da exposição à nicotina",
+    "pagina": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6018193/"
+   },
+   {
+    "livro": "Comparing POD and MOD ENDS Users’ Product Characteristics, Use Behaviors, and Nicotine Exposure",
+    "edicao": "Exposição e padrões de uso",
+    "capitulo": "Discussão sobre concentração e absorção",
+    "pagina": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9910144/"
+   },
+   {
+    "livro": "Centers for Disease Control and Prevention",
+    "edicao": "EVALI, Frequently Asked Questions",
+    "capitulo": "Sintomas e acetato de vitamina E",
+    "pagina": "https://archive.cdc.gov/www_cdc_gov/tobacco/basic_information/e-cigarettes/severe-lung-disease/faq/index.html"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "### Como começar uma consulta quando a adolescente chega sozinha?\n\nA primeira atitude é acolher a adolescente e entender o que a trouxe ao serviço. Perguntar como ela prefere ser chamada, o que deseja esclarecer e se existe algum motivo de preocupação em casa ajuda a construir uma relação de confiança. Antes de abordar assuntos íntimos, explique em linguagem simples o que será mantido em sigilo e em que circunstâncias pode ser necessário pedir ajuda para protegê-la.\n\nA ==privacidade== diz respeito às condições em que a conversa ocorre, inclusive à possibilidade de falar sem familiares presentes. A confidencialidade diz respeito ao destino das informações depois da consulta. Uma entrevista realizada a sós perde parte de sua finalidade se o profissional promete privacidade e depois relata indiscriminadamente o conteúdo a terceiros [[Tratado SBP, 6ª ed., vol. 1, seção 11, cap. 1, p. 1017]].\n\n### O que significa avaliar o discernimento?\n\nUma maneira prática é pedir que a adolescente explique, com as próprias palavras, o que entendeu da orientação. Pergunte quais seriam as consequências de uma escolha, que situações ela reconhece como perigosas e a quem recorreria caso precisasse de apoio. A compreensão deve ser avaliada em relação ao assunto discutido e à decisão que está sendo considerada.\n\nO artigo 74 do Código de Ética Médica protege o sigilo de crianças e adolescentes com ==capacidade de discernimento==, inclusive perante os pais ou representantes legais. A possibilidade de que manter a informação em segredo cause dano ao paciente é uma exceção expressa à regra [[Código de Ética Médica, p. 37]].\n\n### Quando envolver outras pessoas?\n\n| Situação | Conduta inicial |\n| --- | --- |\n| Perguntas sobre puberdade, orientação sexual ou prevenção | Acolher, esclarecer e avaliar a compreensão |\n| Interesse em conversar com um adulto de confiança | Ajudar a planejar como incluí-lo, respeitando a autonomia |\n| Indícios de violência, exploração ou risco de dano | Avaliar a segurança, cumprir os deveres de proteção e notificação e compartilhar o necessário |\n\nÉ importante registrar o que foi avaliado, as orientações prestadas e a justificativa das medidas adotadas. O apoio familiar pode ser incentivado quando for seguro para a adolescente [[Tratado SBP, 6ª ed., vol. 1, seção 11, cap. 1, p. 1018]].\n\n> **Na prova:** uma pergunta sobre sexualidade é uma oportunidade de cuidado preventivo. Investigue se há risco concreto antes de decidir compartilhar informações.",
+  "correta": "**C: atender, esclarecer as dúvidas e avaliar discernimento e segurança.** A adolescente veio buscar orientações sobre a própria saúde. Cabe verificar se compreende as informações, reconhece situações de risco e consegue procurar ajuda. O pedido de sigilo pode ser acolhido com explicação prévia de seus limites. A idade e a ausência dos pais, por si sós, não impedem a conversa.",
+  "incorretas": {
+   "A": "**Recusar orientações antes dos 14 anos sem acompanhante.** A idade exige atenção especial à proteção contra violência e exploração. Isso não cria um impedimento geral ao acesso a informações de saúde. Acolher a adolescente permite inclusive descobrir situações de vulnerabilidade que ficariam ocultas com a recusa.",
+   "B": "**Restringir previamente os assuntos e as condutas.** Orientação sobre sexualidade e prevenção faz parte do atendimento ao adolescente. A necessidade de exames, prescrições ou participação de um responsável deve ser analisada conforme a intervenção, a compreensão da paciente e os requisitos aplicáveis, sem uma proibição genérica.",
+   "D": "**Comunicar automaticamente aos pais qualquer dúvida íntima.** Perguntas sobre identidade, orientação sexual ou interesse em experiências futuras exigem escuta e avaliação do contexto. Um relato de violência ou risco concreto mudaria a conduta. O simples interesse em conversar sobre um tema sensível não equivale à demonstração desse risco."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 11, cap. 1 (O atendimento médico do adolescente, aspectos éticos e roteiro semiológico)",
+    "pagina": "1017 e 1018"
+   },
+   {
+    "livro": "Conselho Federal de Medicina",
+    "edicao": "Código de Ética Médica, Resolução 2.217/2018",
+    "capitulo": "Cap. IX, artigos 73 e 74",
+    "pagina": "35 impressa, 37 digital"
+   },
+   {
+    "livro": "SBP e FEBRASGO",
+    "edicao": "Adolescência, contracepção e ética",
+    "capitulo": "Diretrizes sobre privacidade e confidencialidade",
+    "pagina": "https://www.sbp.com.br/fileadmin/user_upload/pdfs/adolescencia_contra_etica_diretrizes.pdf"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "30": {
+  "conceito": "### Quando conversar sobre contracepção depois do parto?\n\nA consulta de pré-natal permite perguntar à adolescente se deseja ter outros filhos, quanto tempo gostaria de esperar e como imagina a rotina depois do nascimento. Essa conversa ajuda a identificar preferências que mudam a escolha do método. Algumas pacientes querem evitar hormônios. Outras preferem uma opção que dispense lembrar de tomar um comprimido todos os dias.\n\nO aconselhamento deve respeitar a privacidade e a escolha informada. Apresentar os métodos por ordem de eficácia ajuda a comparação, desde que a adolescente possa perguntar, recusar, mudar de ideia e solicitar a retirada do método escolhido. A recomendação de dupla proteção inclui discutir preservativos para reduzir o risco de infecções sexualmente transmissíveis [[Tratado SBP, 6ª ed., vol. 1, seção 11, cap. 5, p. 1047]].\n\n### Por que apresentar os métodos de longa duração?\n\nA sigla LARC reúne os ==contraceptivos reversíveis de longa duração==. Depois da inserção, a eficácia independe de uma ação diária da usuária. Essa característica pode ser especialmente útil nos primeiros meses com o bebê, quando horários e rotinas sofrem mudanças importantes.\n\n| Método | Característica útil para a escolha |\n| --- | --- |\n| DIU de cobre | Atua no útero e dispensa hormônios |\n| Implante subdérmico | Libera progestagênio a partir de um pequeno bastão colocado sob a pele do braço |\n| Pílula de progestagênio | Pode ser uma alternativa para quem prefere a via oral e consegue manter uso diário regular |\n\nA idade adolescente, por si só, permite considerar o DIU e o implante. O Tratado da SBP recomenda discutir essas opções com adolescentes grávidas e oferecer a possibilidade de início no pós-parto imediato [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 8, p. 1802]].\n\n### O que combinar com a maternidade?\n\nSe a paciente desejar o DIU e for elegível, é possível planejar a inserção logo após a saída da placenta. O implante também pode ser colocado durante a internação do parto. A equipe deve confirmar o desejo da paciente, avaliar se surgiu alguma contraindicação e orientar sobre acompanhamento e acesso à retirada.\n\n> **Na prova:** diferencie o momento de conversar do momento de inserir. O ==planejamento começa no pré-natal== e o método escolhido pode ser iniciado antes da alta.",
+  "correta": "**A: apresentar DIU e implante como opções de longa duração para o pós-parto imediato.** A gestante de 16 anos pode discutir agora benefícios, limitações e preferências e chegar à maternidade com um plano. Se mantiver a escolha e houver condições clínicas adequadas, a inserção durante a internação evita depender de uma consulta posterior para iniciar a contracepção.",
+  "incorretas": {
+   "B": "**Preferir anticoncepcional oral combinado.** A presença de estrogênio exige atenção ao risco de tromboembolismo, que já é elevado no início do puerpério. Os combinados são contraindicados nos primeiros 21 dias após o parto. A possibilidade de utilizá-los mais tarde depende, entre outros fatores, da amamentação e do risco individual.",
+   "C": "**Preferir a minipílula.** A pílula de progestagênio pode ser uma escolha adequada para quem amamenta e prefere método oral. O uso correto depende de administração regular. Vale comparar essa exigência com a praticidade do implante e do DIU antes de definir a preferência da paciente.",
+   "D": "**Adiar toda orientação para depois do nascimento.** A internação é uma oportunidade para confirmar o plano, mas pode coincidir com dor, cansaço e demandas imediatas do recém-nascido. Conversar antes permite esclarecer dúvidas com tempo e verificar a disponibilidade do método desejado na maternidade."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 11, cap. 5 (Gravidez na adolescência) e vol. 2, seção 36, cap. 8 (Contracepção, melhor abordagem na adolescência)",
+    "pagina": "1047, 1049, 1802 e 1804"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Nota técnica conjunta 31/2026",
+    "capitulo": "Inserção de métodos reversíveis de longa duração no pós-parto",
+    "pagina": "3"
+   },
+   {
+    "livro": "Centers for Disease Control and Prevention",
+    "edicao": "U.S. Selected Practice Recommendations for Contraceptive Use",
+    "capitulo": "Combined Hormonal Contraceptives, postpartum",
+    "pagina": "https://www.cdc.gov/contraception/hcp/usspr/combined-hormonal-contraceptives.html"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "31": {
+  "conceito": "### Puberdade precoce central aos quatro anos\n\nUma menina desenvolve mamas antes dos oito anos. A primeira pergunta é se o desenvolvimento mamário ocorre isoladamente ou integra um processo puberal progressivo. A segunda é de onde vem o estímulo hormonal. Quando os exames já demonstraram ==puberdade precoce dependente de gonadotrofinas==, a investigação passa a procurar o motivo pelo qual o eixo hipotálamo, hipófise e ovários começou a funcionar tão cedo.\n\n### O que cada sinal revela\n\nO hipotálamo libera GnRH em pulsos. A hipófise responde com secreção de LH e FSH, que estimulam os ovários a produzir estradiol. O estradiol promove crescimento mamário e uterino. Os pelos pubianos também podem aparecer por ação dos androgênios suprarrenais, razão pela qual a presença isolada de pelos tem pouco valor para demonstrar ativação do eixo gonadal.\n\n| Achado | O que ajuda a esclarecer |\n| --- | --- |\n| LH em faixa puberal, basal ou após estímulo | Ativação central do eixo |\n| Avanço da idade óssea na radiografia de mão e punho | Efeito sobre a maturação esquelética |\n| Crescimento uterino à ultrassonografia | Exposição dos tecidos ao estrogênio |\n| Alteração hipotalâmica na ressonância | Possível causa da ativação precoce |\n\nNa forma periférica, um cisto ovariano funcionante pode produzir estradiol com LH suprimido. Já na forma central, uma das causas possíveis é o hamartoma hipotalâmico. Gliomas das vias ópticas também entram no diagnóstico diferencial [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1446]].\n\n### Quando investigar o sistema nervoso central\n\nEm ==meninas com início antes dos seis anos== e diagnóstico confirmado de puberdade precoce central, indica-se ressonância de crânio com atenção à região hipotalâmico-hipofisária. A indicação se mantém mesmo na ausência de queixas neurológicas. Entre seis e oito anos, a decisão em meninas assintomáticas pode ser individualizada [[cap. 3, p. 1449]].\n\nO crescimento inicialmente rápido pode enganar a família. A mesma exposição hormonal que acelera o ganho de altura adianta a maturação óssea e encurta o tempo disponível para crescer. Na forma progressiva, o agonista de GnRH de ação prolongada dessensibiliza a hipófise e reduz a produção de esteroides gonadais.\n\n> **Na prova:** aos quatro anos, a confirmação hormonal define o mecanismo. Falta esclarecer a causa, mesmo que a criança pareça bem.",
+  "correta": "**C: Ressonância magnética de crânio para investigar lesão central.** Em apenas três meses de evolução percebida pela família, a menina já apresenta mamas em estágio 3 de TANNER. A idade de início e a demonstração de dependência de gonadotrofinas justificam pesquisar tumores e malformações da região hipotalâmico-hipofisária sem aguardar novos sinais.",
+  "incorretas": {
+   "A": "**Associação imediata de agonista de GnRH e hormônio do crescimento.** O bloqueio puberal merece avaliação precoce neste caso. O benefício sobre a estatura decorre da desaceleração do avanço da idade óssea. A criança não tem diagnóstico de deficiência de GH nem outra indicação independente para acrescentá-lo ao esquema.",
+   "B": "**Ultrassonografia obrigatória para excluir tumor ou cisto ovariano.** Esse exame ganha importância quando há estrogenização acentuada com gonadotrofinas suprimidas, combinação que sugere produção autônoma de estradiol. Aqui pode complementar a avaliação uterina e ovariana, mas deixaria sem investigação a origem central já demonstrada.",
+   "D": "**Observação por alguns meses.** O seguimento clínico é razoável diante de telarca isolada estável, velocidade de crescimento habitual e investigação sem ativação puberal. Nesta menina, além do desenvolvimento mamário expressivo em idade muito baixa, já há confirmação funcional da ativação do eixo. Adiar a imagem pode atrasar o diagnóstico de uma lesão tratável."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 16, cap. 3 (Distúrbios puberais)",
+    "pagina": "1443 a 1449"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "PCDT de Puberdade Precoce Central, 2022",
+    "capitulo": "Item 3.3, Exames de imagem",
+    "pagina": "12"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "33": {
+  "conceito": "### O que o colo uterino revela sobre o ciclo menstrual\n\nNa fotografia, o orifício externo do colo aparece bem aberto, arredondado e escuro, com aspecto de pupila. Quando o estradiol aumenta, o orifício se entreabre e o canal se enche de muco claro. Esse conjunto sugere ==proximidade da ovulação==. A fotografia permite reconhecer a abertura do colo, mas a elasticidade do muco só poderia ser testada durante o exame.\n\nContar os dias pode induzir ao erro. Uma adolescente cujos ciclos variam entre 25 e 34 dias pode estar em fases diferentes no 19º dia de ciclos consecutivos. A duração da fase de crescimento folicular varia. Se aquele ciclo for mais longo, o folículo dominante ainda pode estar amadurecendo.\n\n### Como relacionar colo, ovário e endométrio\n\nNo começo do ciclo, o FSH estimula um grupo de folículos. Um deles costuma se destacar e produzir quantidades crescentes de estradiol. Enquanto o folículo aumenta de diâmetro, o endométrio se recompõe após a menstruação. Perto da ovulação, a ultrassonografia pode mostrar uma linha central brilhante, faixas menos ecogênicas de cada lado e limites externos brilhantes. É o ==padrão trilaminar==.\n\n| Momento | Ovário | Endométrio | Muco cervical |\n| --- | --- | --- | --- |\n| Início da fase folicular | Pequenos folículos antrais | Fino após a descamação | Escasso |\n| Fase folicular tardia | Folículo dominante próximo de 2 cm | Proliferativo, trilaminar | Abundante, transparente e elástico |\n| Fase lútea | Corpo lúteo | Secretor, mais ecogênico e homogêneo | Mais espesso e opaco |\n\nApós a ruptura folicular, o folículo se transforma em corpo lúteo. Pode haver sangramento em seu interior, dando origem a um corpo lúteo hemorrágico [[Nelson, 22ª ed., cap. 590, p. 3340]]. A progesterona produzida nessa fase modifica ao mesmo tempo a secreção do colo e o aspecto do endométrio.\n\n### Quanto vale a medida isolada?\n\nUm endométrio de 10 mm pode ser compatível com o período periovulatório, mas a espessura varia entre pessoas e entre ciclos. O padrão em camadas e a presença de um folículo ainda íntegro dão sentido à medida. Uma única fotografia do colo tampouco confirma que o folículo rompeu.\n\n> **Na prova:** diante de um colo com aspecto de pupila, procure dois efeitos simultâneos do estradiol, o muco mais fluido e o endométrio proliferativo.",
+  "correta": "**B: Endométrio trilaminar de 1 cm e folículo de 1,8 cm.** Um folículo de 18 mm pode estar próximo da ruptura. O estradiol produzido durante seu amadurecimento explica tanto a abertura do orifício cervical vista na imagem quanto o crescimento endometrial com arquitetura em camadas. Os três achados são coerentes com a fase folicular tardia.",
+  "incorretas": {
+   "A": "**Endométrio fino e vários folículos de até 9 mm.** Esse conjunto seria esperado logo após a menstruação, quando ainda não se destaca um folículo dominante de tamanho pré-ovulatório. A menor exposição estrogênica nessa etapa explica a pequena espessura endometrial e torna menos provável o aspecto cervical mostrado.",
+   "C": "**Endométrio homogêneo e cisto hemorrágico.** Se a ovulação já tivesse ocorrido, um corpo lúteo com sangramento interno poderia acompanhar o aspecto secretor do endométrio. Sob predomínio da progesterona, porém, seria mais esperado muco espesso e em menor quantidade, com perda do aspecto de pupila.",
+   "D": "**Endométrio fino com folículo de 18 mm.** O tamanho folicular combina com o período sugerido pelo exame especular. A dificuldade está na resposta uterina. Durante o crescimento desse folículo, o endométrio habitualmente já proliferou sob estímulo estrogênico. Não há informação sobre alteração uterina que explique uma resposta tão discreta."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 590, Functional Cysts",
+    "pagina": "3340"
+   },
+   {
+    "livro": "Endotext",
+    "edicao": "The Normal Menstrual Cycle and the Control of Ovulation",
+    "capitulo": "Alterações do muco cervical e do endométrio",
+    "pagina": "https://www.ncbi.nlm.nih.gov/books/NBK279054/"
+   },
+   {
+    "livro": "Society of Radiologists in Ultrasound",
+    "edicao": "Management of Asymptomatic Ovarian and Other Adnexal Cysts Imaged at US",
+    "capitulo": "Ovário normal em idade reprodutiva",
+    "pagina": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6939954/"
+   },
+   {
+    "livro": "Giri e colaboradores",
+    "edicao": "Thickened Endometrium: When to Intervene? A Clinical Conundrum",
+    "capitulo": "Padrão endometrial ao longo do ciclo",
+    "pagina": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8310815/"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "60": {
+  "conceito": "### Dor testicular súbita na adolescência\n\nUm menino de 12 anos com dor testicular intensa de instalação abrupta precisa de avaliação cirúrgica imediata. A hipótese prioritária é a ==torção do cordão espermático==. O testículo gira sobre o próprio eixo, dificulta o retorno venoso e fica congesto. Com o aumento da pressão, o fluxo arterial também pode ficar comprometido e o tecido evoluir para necrose.\n\nO tempo começa a contar no início da dor. Se o menino chega cinco horas depois, as etapas da triagem, o deslocamento para fazer exames e o preparo cirúrgico já consomem parte do intervalo em que a recuperação é mais provável. Na torção do cordão espermático, a viabilidade testicular é maior quando o tratamento ocorre nas ==primeiras quatro a seis horas== [[Pronto-Socorro USP, 4ª ed., cap. 61, p. 1140]]. Mesmo após esse intervalo, a exploração continua urgente, pois o grau de torção também influencia a viabilidade.\n\n### Como examinar o escroto agudo\n\nCompare a altura e o eixo dos dois testículos, localize o ponto de maior dor e pesquise o reflexo cremastérico. Ao estimular a face interna da coxa, espera-se elevação do testículo do mesmo lado. A ausência dessa resposta aumenta a suspeita de torção. O quadro clássico pode estar incompleto [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 21, p. 1694]].\n\n| Hipótese | Pistas que ajudam a distinguir |\n| --- | --- |\n| Torção do cordão | Dor abrupta, náuseas, testículo elevado ou horizontalizado |\n| Torção de apêndice testicular | Dor mais localizada no polo superior, às vezes com ponto azulado |\n| Epididimite | Dor sobre o epidídimo, eventualmente com febre e sintomas urinários |\n\n### O papel do Doppler e da exploração\n\nO Doppler compara a perfusão testicular dos dois lados. É útil quando existe dúvida clínica e o exame pode ser feito prontamente. Na suspeita forte, esperar por imagem pode custar a viabilidade do órgão. Mesmo a presença de fluxo arterial pode ocorrer em uma torção parcial.\n\nNa exploração, o cirurgião desfaz a torção e verifica a recuperação da perfusão. Quando o testículo é viável, ele é fixado. A mesma predisposição anatômica à rotação pode existir do lado oposto, o que justifica a ==fixação contralateral no mesmo ato== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 21, p. 1695]].\n\n> **Na prova:** diferencie a transferência para conseguir operar de uma viagem apenas para confirmar a hipótese por imagem. O objetivo imediato é restaurar a circulação.",
+  "correta": "**D: Exploração cirúrgica e orquidopexia bilateral.** A dor aguda intensa, unilateral e atraumática na puberdade exige excluir torção com urgência. Com cinco horas de evolução e sem Doppler imediato, a exploração permite confirmar a causa e destorcer o cordão. Confirmada a torção e recuperada a perfusão, fixam-se os dois testículos.",
+  "incorretas": {
+   "A": "**Transferência para fazer o Doppler.** Se a unidade não dispusesse de condições para operar, seria essencial organizar a transferência imediata para um serviço cirúrgico. A limitação informada é a indisponibilidade do exame. Procurar outro hospital apenas para obter a imagem adia a possibilidade de reperfusão.",
+   "B": "**Analgesia, antibiótico e suporte escrotal.** O suporte e o controle da dor podem aliviar uma epididimite, com antibiótico quando houver evidência de infecção bacteriana. O início abrupto e a intensidade da dor exigem primeiro excluir isquemia. Mesmo que o analgésico alivie o sintoma, o cordão pode continuar torcido.",
+   "C": "**Cintilografia e orquiectomia unilateral.** A avaliação da perfusão por medicina nuclear acrescentaria demora. Tampouco se pode concluir pela perda do órgão com base nas cinco horas de dor. A retirada fica reservada ao testículo inequivocamente inviável após exploração e avaliação da resposta à destorção."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 61 (Principais afecções urológicas)",
+    "pagina": "1140 e 1141"
+   },
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 35, cap. 21 (Escroto agudo)",
+    "pagina": "1693 a 1696"
+   },
+   {
+    "livro": "European Association of Urology",
+    "edicao": "Guidelines on Paediatric Urology",
+    "capitulo": "Acute Scrotum",
+    "pagina": "https://uroweb.org/guidelines/paediatric-urology/chapter/acute-scrotum"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "91": {
+  "alerta": "A alternativa B é a melhor do conjunto. A SBP admite calor breve antes da mamada para facilitar a ejeção do leite. O protocolo 36 da Academy of Breastfeeding Medicine prefere frio para reduzir edema e dor e alerta que a vasodilatação pelo calor pode agravar os sintomas. Compressas mornas não são uma etapa obrigatória do tratamento.",
+  "conceito": "### Mastite puerperal em uma mãe com fissura mamilar\n\nUma mãe pode estar com dor intensa e fissuras mesmo quando o bebê ganha peso. O ganho ponderal indica que ele recebe leite, mas a observação de uma mamada pode revelar compressão do mamilo e explicar o sangramento. Quando a dor se estende para uma área quente, avermelhada e endurecida da mama, é preciso avaliar também o tecido mamário.\n\n### A distribuição da dor ajuda a separar os quadros\n\n| Condição | Achado que orienta o diagnóstico |\n| --- | --- |\n| Trauma mamilar | Fissura e dor concentrada no mamilo, sobretudo durante a sucção |\n| Ingurgitamento | Aumento difuso de volume e tensão, frequentemente bilateral, próximo à descida do leite |\n| Mastite | Área focal dolorosa, quente e avermelhada, por vezes com calafrios e mal-estar |\n| Abscesso | Coleção localizada, com massa persistente ou flutuação, confirmada por ultrassonografia |\n\nA ==mastite é uma inflamação que pode evoluir com infecção bacteriana==. Uma temperatura normal no consultório não exclui o diagnóstico. Da mesma forma, calafrios isolados podem acompanhar uma resposta inflamatória. A piora progressiva por dois dias, associada à fissura visível e às manifestações sistêmicas, aumenta a suspeita de componente bacteriano. Nessa situação, a cefalexina está entre as opções para cobertura de Staphylococcus aureus sensível [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 4, p. 740]].\n\n### O que fazer na mamada seguinte\n\nObserve o posicionamento da criança e ajude a mãe a conseguir uma pega profunda. Se a sucção inicial for muito dolorosa, pode-se ==começar pela mama menos afetada==. Quando a ejeção já estiver ocorrendo, a passagem para a outra mama pode ser mais confortável [[cap. 4, p. 736]]. Variar a posição ajuda a distribuir a pressão sobre a aréola. A mãe pode seguir a demanda do bebê, sem tentar esvaziar completamente a mama por meio de ordenhas repetidas.\n\nPrograme reavaliação em até 48 horas e oriente retorno antes disso se houver piora. Uma área endurecida que persiste ou aumenta apesar do tratamento exige pesquisar coleção. A ultrassonografia ajuda a identificar um abscesso, que pode precisar de drenagem [[cap. 4, p. 742]].\n\n> **Na prova:** na mastite, trate a dor, cuide do trauma que dificulta a mamada e preserve o aleitamento. A indicação de antibiótico depende da suspeita de infecção bacteriana.",
+  "correta": "**B: Mastite com indicação de cefalexina e manutenção do aleitamento bilateral.** A progressão do eritema e do endurecimento à esquerda, com calafrios e fissura, favorece tratar provável mastite bacteriana. Começar à direita pode aliviar a dor da sucção inicial. Para controle do edema, prefira compressas frias e evite calor prolongado.",
+  "incorretas": {
+   "A": "**Mastite com suspensão da mamada à esquerda e mupirocina.** O diagnóstico é plausível, porém o sangramento da fissura, nas condições descritas, não exige afastar o bebê dessa mama até a cicatrização. A extração manual ajuda quando a dor impede a mamada. A fissura por trauma, por si só, tampouco justifica antibiótico tópico de rotina.",
+   "C": "**Ingurgitamento tratado com lanolina e exposição solar.** A tensão difusa do ingurgitamento explicaria dificuldade de pega, mas explica mal o agravamento focal acompanhado de calafrios. Mesmo um cuidado local que aliviasse o atrito sobre a fissura deixaria sem tratamento a provável infecção do tecido mamário.",
+   "D": "**Ingurgitamento com compressas frias e ordenha exclusiva à esquerda.** O frio pode aliviar dor e edema também na mastite. Essa medida útil não corrige a interpretação do quadro como simples acúmulo de leite. A retirada da mamada à esquerda e o uso de pomada ainda deixam de abordar a inflamação progressiva com repercussão sistêmica."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, SBP",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 9, cap. 4 (Problemas com a mama puerperal)",
+    "pagina": "735 a 742"
+   },
+   {
+    "livro": "Academy of Breastfeeding Medicine",
+    "edicao": "Clinical Protocol 36, The Mastitis Spectrum, Revised 2022",
+    "capitulo": "Breastfeeding Medicine, 17(5)",
+    "pagina": "360 a 376"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
