@@ -1,0 +1,74 @@
+{
+ "20": {
+  "alerta": "O esquema continua valendo. Um detalhe de redação: o reforço é ==aos 4 anos==. A idade de 4 anos, 11 meses e 29 dias é o limite da faixa, e não a data marcada para a dose [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 30]].",
+  "conceito": "O enunciado já explica por que vacinar. A pergunta é quantas doses, e a resposta mudou ao longo dos anos. Daí a confusão com a \"dose única\", que ainda circula.\n\n### A regra pela idade da primeira dose\n\n| Situação | Conduta |\n|---|---|\n| Criança de 9 meses | Primeira dose |\n| Criança de 4 anos | ==Reforço== |\n| 5 a 59 anos, com 1 dose antes dos 5 | Um reforço, com intervalo mínimo de 30 dias |\n| 5 a 59 anos, com 1 dose a partir dos 5 | ==Completo== |\n| 5 a 59 anos, com 2 doses antes dos 5 | Completo |\n\nO quadro é o do calendário nacional [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 30]].\n\n### Por que a criança pequena recebe duas\n\nO Tratado também indica duas doses antes dos 5 anos, aos 9 meses e aos 4 anos, e justifica a dose extra pela prevenção de ==falhas vacinais== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 30]]. A Organização Mundial da Saúde aceita dose única para toda a vida, mas pede mais estudos em grupos como os lactentes [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 8, p. 1916]].\n\n### Antes dos 9 meses\n\nEntre 6 e 8 meses a vacina é ==exceção==, só para quem mora ou vai para área com circulação confirmada do vírus, depois de pesar risco e benefício. É a dose zero, que não conta para o esquema [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 30, 31]]. Abaixo dos 6 meses está contraindicada, pelo risco de meningoencefalite [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 34]].\n\n### Cuidados de vacina viva\n\n- Não aplicar em imunodeficientes nem, de rotina, em gestantes [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 8, p. 1916]].\n- Em menores de 2 anos, ==não aplicar junto com a tríplice viral== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 30]].\n- Vacinar pelo menos 10 dias antes da viagem, na primeira dose. Na revacinação, esse prazo não se aplica [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 8, p. 1916]].\n- Alergia ao ovo exige avaliação, porque o vírus é cultivado em ovo.\n\n> **Na prova:** febre amarela no calendário infantil é 9 meses e 4 anos. Dose única é regra de quem começa depois dos 5.",
+  "correta": "**D: uma dose aos 9 meses de vida e uma dose de reforço aos 4 anos, 11 meses e 29 dias de idade.** É a única opção com as duas doses no lugar certo: 9 meses e reforço aos 4 anos [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 30]].\n\nA redação usou o limite da faixa etária. Na sala de vacina, a dose é oferecida assim que a criança completa 4 anos.",
+  "incorretas": {
+   "A": "**Uma dose aos 9 meses, uma aos 2 anos e um reforço aos 4 anos.** Acerta as pontas e acrescenta uma dose que não existe. O esquema básico tem uma dose, seguida de um reforço [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 30]].\n\nQuem lembra de \"duas doses e um reforço\" está pensando em outras vacinas, como a meningocócica C.",
+   "B": "**Aplicação da vacina apenas após 5 anos de idade.** Deixaria a criança sem proteção justamente nos primeiros anos. O calendário começa aos 9 meses em todo o país [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 29, 30]].\n\nA idade de 5 anos tem outro papel: a partir dela, uma dose já completa o esquema.",
+   "C": "**Dose única a partir dos 9 meses de idade.** É a opção que mais engana, porque a dose única é a recomendação da Organização Mundial da Saúde [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 8, p. 1916]].\n\nA pergunta, contudo, pede o esquema do Ministério da Saúde para crianças, e ele inclui o reforço. Leia sempre de quem é a recomendação.",
+   "E": "**Aplicação da vacina ao nascer e dose de reforço aos 3 anos.** Vacina viva de febre amarela em recém-nascido é perigosa: abaixo dos 6 meses há contraindicação, pelo risco de meningoencefalite [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 34]].\n\nAo nascer, as vacinas são a BCG e a hepatite B. Os filhos de mães imunes ainda podem ter anticorpos passivos nos primeiros seis meses [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 8, p. 1911]]."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Calendário Nacional de Vacinação",
+    "edicao": "2026",
+    "capitulo": "Vacina febre amarela (atenuada)",
+    "pagina": "29 a 31 e 34"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 8 (Febre amarela)",
+    "pagina": "1911 e 1916 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "30 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "25": {
+  "alerta": "A síndrome congênita do zika é bem descrita nos livros, com microcefalia, calcificações e contraturas articulares [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1924, 1925]]. Já os achados de necropsia citados no enunciado, como os nódulos microgliais, não aparecem nos livros consultados. A resposta se apoia no conjunto das malformações, e não nesse detalhe de microscópio.",
+  "conceito": "A descrição é de um cérebro que começou a se formar e foi interrompido. Há poucos neurônios, córtex fino, calcificações e ventrículos que ocupam o espaço vazio. Some articulações rígidas ao nascer, e o quadro é o da ==síndrome congênita do zika==.\n\n### O vírus e o cérebro em formação\n\nO zika atravessa a placenta e prefere ==células nervosas em multiplicação==. Ele interrompe o ciclo celular e provoca a morte dos precursores dos neurônios [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1925]]. Quanto mais cedo na gestação, maior o estrago.\n\n### Os cinco sinais que mais apontam para o zika\n\n1. Microcefalia grave, com crânio parcialmente colapsado.\n2. Córtex fino, com calcificações ==subcorticais==.\n3. Cicatriz na mácula e pigmentação irregular da retina.\n4. ==Contraturas congênitas==.\n5. Hipertonia precoce.\n\nA lista está no Cloherty [[Cloherty, 9ª ed., cap. 48, p. 736]]. A mãe pode não ter tido nenhum sintoma [[cap. 48, p. 735]].\n\n### E a hipoplasia pulmonar?\n\nParece um achado solto, mas tem lógica. O feto que não se mexe desenvolve contraturas, e o tórax parado prejudica o pulmão. A hipoplasia vem da ==falta de movimento do diafragma e dos músculos intercostais== [[Nelson, 22ª ed., cap. 723, p. 4271]]. A acinesia fetal consta entre os sinais do zika congênito [[Nelson, 22ª ed., cap. 149, p. 1155]].\n\n### Calcificação: onde ela está?\n\n| Infecção | Calcificação | Outra pista |\n|---|---|---|\n| Zika | Subcortical | Contraturas, retina |\n| Citomegalovírus | Periventricular | Petéquias, fígado e baço grandes, surdez |\n| Toxoplasmose | Difusa | Hidrocefalia, coriorretinite |\n\nO quadro resume a tabela do Nelson [[Nelson, 22ª ed., cap. 149, p. 1155]].\n\n### Seguimento\n\nBebê exposto que nasce bem também precisa de acompanhamento, pois o ==atraso de linguagem== pode surgir depois [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1925]].\n\n> **Na prova:** microcefalia com contratura articular e calcificação subcortical é zika. Fígado e baço grandes com petéquias levam ao citomegalovírus.",
+  "correta": "**A: zika.** Microcefalia, ventrículos dilatados, atrofia cerebral, calcificações e artrogripose são manifestações da síndrome congênita descrita no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1924, 1925]].\n\nNenhuma outra opção da lista malforma o cérebro e as articulações do feto dessa maneira.",
+  "incorretas": {
+   "B": "**Dengue.** É da mesma família do zika, o que explica a dúvida e a reação cruzada nos exames. O efeito na gravidez é outro: abortamento, parto prematuro e baixo peso [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 52]].\n\nQuando a mãe adoece perto do parto, o bebê pode nascer infectado e adoecer. É uma infecção aguda, sem o padrão de cérebro malformado.",
+   "C": "**Chicungunya.** A transmissão acontece quase só no parto, com a mãe em viremia. Não há evidência de efeito teratogênico [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 9, p. 1920]].\n\nO bebê nasce bem e adoece entre 3 e 7 dias, com febre, dor intensa, exantema e edema das extremidades [[cap. 9, p. 1920]]. O comprometimento articular lembra o enunciado, mas é inflamação, e não contratura formada no útero.",
+   "D": "**Poliomielite.** O poliovírus destrói os neurônios motores da medula e do tronco cerebral [[Nelson, 22ª ed., cap. 296, p. 1972]]. O resultado é fraqueza flácida em quem já nasceu com o sistema nervoso formado.\n\nA expressão \"depleção neuronal\" pode levar a pensar nela. O que não combina é a microcefalia com calcificação no córtex.",
+   "E": "**Sarampo.** Na gravidez, causa perda fetal, natimorto e adoecimento grave da mãe. Malformações foram descritas em 3% dos nascidos vivos [[Nelson, 22ª ed., cap. 293, p. 1961]], sem uma síndrome típica como esta.\n\nA doença viral exantemática com síndrome malformativa clássica é a rubéola, que não está na lista e cursa com catarata, cardiopatia e surdez."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 9 (Febre de chikungunya) e cap. 10 (Febre zika)",
+    "pagina": "1920, 1924 e 1925 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 48 (Viral Infections)",
+    "pagina": "735 e 736 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 149 (Congenital and Perinatal Infections), cap. 293 (Measles), cap. 296 (Polioviruses) e cap. 723 (Arthrogryposis)",
+    "pagina": "1155, 1961, 1972 e 4271"
+   },
+   {
+    "livro": "Ministério da Saúde, Dengue: diagnóstico e manejo clínico",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Dengue na gestação",
+    "pagina": "52"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
