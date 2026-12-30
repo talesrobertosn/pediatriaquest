@@ -4,27 +4,14 @@ import {BookOpen} from "lucide-react";
 import {useIndice} from "../../flashcards/baralhos";
 import {usarLigacoes,normal,semMovimento,urlLongo,SELO_ANTIGO,urlResumo,usarLivros} from "../../biblioteca/dados";
 import {usarLivro,usarIndiceLivros} from "../../biblioteca/arquivos";
+import {resumosDaQuestao} from "../../biblioteca/resumoDaQuestao";
 import {Capa} from "../../biblioteca/Capa";
 import {useTurma} from "../../componentes/Turma";
 import {linkTreinar} from "../filtros/consulta";
 import {usarAcesso} from "../niveis";
 import type {Questao} from "../tipos";
-import {indiceDeResumos} from "../temas/areas";
 import {parteQueExplica,partesDoResumo,trechoMaisRelevante} from "./trechoDoResumo";
 import "./convite-livro.css";
-
-/** Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título). */
-export function resumoDaQuestao(livros:NonNullable<ReturnType<typeof usarLivros>>,q:Questao){
-  // Primeiro o resumo que explica esta questão; depois o do mesmo assunto (pelos subtemas ou pelo título).
-  const vinculada=livros.find(l=>l.ligacoes?.some(x=>x.questoes.includes(q.id)));
-  if(vinculada) return vinculada;
-  const longa=livros.find(l=>l.aprofundamento?.ligacoes?.some(x=>x.questoes.includes(q.id))||l.aprofundamento?.questoes?.includes(q.id));
-  if(longa) return longa.aprofundamento;
-  const direto=livros.find(l=>l.questoes?.includes(q.id)) ?? livros.find(l=>l.subtemas?.includes(q.subtema));
-  if(direto) return direto;
-  const achado=indiceDeResumos(livros)(q.subtema);
-  return achado&&livros.find(l=>l.id===achado.id);
-}
 
 /** Tempo da abertura do livro antes de ir para o leitor (o CSS anima em 560 ms). */
 const ABERTURA_MS=560;
@@ -41,7 +28,7 @@ export function ResumoDoTema({q}:{q:Questao}){
   const [no,ligar]=useState<HTMLElement|null>(null);
   const relogio=useRef<number>(undefined),pronto=useRef(false);
   const inteiro=usarAcesso("resumoInteiro")==="livre";
-  const ficha=useMemo(()=>livros?resumoDaQuestao(livros,q):undefined,[livros,q.id,q.subtema]);
+  const {principal:ficha,largo}=useMemo(()=>livros?resumosDaQuestao(livros,q):{principal:undefined,largo:undefined},[livros,q.id,q.subtema]);
   const {valor:livro}=usarLivro(inteiro?ficha:undefined);
   const alvo=useMemo(()=>{
     if(!livro)return;
@@ -62,7 +49,7 @@ export function ResumoDoTema({q}:{q:Questao}){
   if(livros===undefined)return <section className="ped-resumo" aria-busy="true"><Esqueleto parado>Abrindo o resumo…</Esqueleto></section>;
   if(livros===null)return <section className="ped-resumo" role="alert">Não foi possível abrir o resumo. <button className="ped-principal" onClick={reabrir}>Tentar de novo</button></section>;
   if(!ficha)return <Continuar q={q}/>;
-  const destino=(livros.includes(ficha)?urlResumo:urlLongo)(ficha.id,alvo?.bloco);
+  const destino=(livros.some(l=>l===ficha)?urlResumo:urlLongo)(ficha.id,alvo?.bloco);
   // O clique guarda a posição da questão mais acima (abrirComVolta). Aqui ele só espera o livro abrir e se repete.
   const clicar=(e:MouseEvent<HTMLAnchorElement>)=>{
     if(pronto.current){pronto.current=false;return}
@@ -96,12 +83,12 @@ export function ResumoDoTema({q}:{q:Questao}){
         <a className="ped-principal ped-convite__botao" href={destino} onClick={clicar}><BookOpen aria-hidden="true"/>{alvo?.explicada?"Ler o trecho que explica":"Ler o resumo"}</a>
         <small>~{ficha.minutos} min · {ficha.area}{inteiro?"":" · primeira parte aberta"}{ficha.antigo?" · "+SELO_ANTIGO:""}</small>
       </div>
-      <Continuar q={q}/>
+      <Continuar q={q} largo={largo}/>
     </div>
   </section>;
 }
 
-function Continuar({q}:{q:Questao}){
+function Continuar({q,largo}:{q:Questao;largo?:{id:string;titulo:string}}){
   const ligacoes=usarLigacoes();
   const {valor:baralhos}=useIndice();
   const baralho=baralhos?.find(b=>b.ids.length&&normal(b.subtema)===normal(q.subtema));
@@ -115,9 +102,10 @@ function Continuar({q}:{q:Questao}){
     }
     if(temas.size)return linkTreinar({tipo:"simulado",temas:[...temas]});
   },[ligacoes,q.subtema]);
-  if(!simulados&&!baralho)return null;
+  if(!simulados&&!baralho&&!largo)return null;
   return <nav className="ped-continuar" aria-label="Continuar estudando">
     <span>Continuar estudando</span>
+    {largo&&<a href={urlResumo(largo.id)}>Resumo de {minuscula(largo.titulo)}</a>}
     {simulados&&<a href={simulados}>Ped Questões Simulados</a>}
     {baralho&&<a href={"#/flashcards/estudar/"+baralho.caminho}>Revisar em flashcards</a>}
   </nav>;
