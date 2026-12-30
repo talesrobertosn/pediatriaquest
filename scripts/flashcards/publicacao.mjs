@@ -1,5 +1,6 @@
 // Regras dos baralhos de flashcards (sem ler nem gravar arquivo: quem faz isso é o publicar.mjs).
 // Um baralho por subtema: public/flashcards/<area>/<subtema>.json, com os nomes de área e subtema de provas/temas.json.
+// O resumo de uma doença só também pode ter baralho próprio: a área e o título do resumo.
 
 const texto = (v) => (typeof v === "string" ? v.trim() : "");
 export const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -39,13 +40,19 @@ export function conferirBaralhos(arquivos, { classes, questoes, temFigura, bibli
     conhecidos.add(chave);
     if (id.startsWith("tep-")) cobrados.set(chave, (cobrados.get(chave) ?? 0) + 1);
   }
+  for (const { area, titulo, questoes: ligadas = [] } of biblioteca) {
+    const chave = area + "\n" + titulo;
+    if (!area || conhecidos.has(chave)) continue;
+    conhecidos.add(chave);
+    cobrados.set(chave, ligadas.filter((q) => q.startsWith("tep-")).length);
+  }
   for (const { caminho, baralho } of arquivos) {
     const recusar = (motivo) => erros.push(caminho + ": " + motivo);
     if (!objeto(baralho)) { recusar("o arquivo não é um baralho"); continue; }
     const { area, subtema, cartoes } = baralho;
     if (estranhos(baralho, CAMPOS_BARALHO).length) recusar("campo desconhecido: " + estranhos(baralho, CAMPOS_BARALHO).join(", "));
     if (!texto(area) || !texto(subtema)) { recusar("falta a área ou o subtema"); continue; }
-    if (!conhecidos.has(area + "\n" + subtema)) recusar(`"${area}" com "${subtema}" não existe em provas/temas.json`);
+    if (!conhecidos.has(area + "\n" + subtema)) recusar(`"${area}" com "${subtema}" não existe em provas/temas.json nem é resumo da biblioteca`);
     if (caminho !== caminhoDoBaralho(area, subtema)) recusar("o arquivo deveria se chamar " + caminhoDoBaralho(area, subtema) + ".json");
     if (!Array.isArray(cartoes) || !cartoes.length) { recusar("sem cartões"); continue; }
     cartoes.forEach((c, i) => {

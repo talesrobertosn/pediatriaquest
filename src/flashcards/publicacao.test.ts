@@ -47,7 +47,7 @@ test("recusa questão de origem que não existe, texto vazio, HTML, campo solto 
 test("o baralho de exemplo segue o formato, mas é recusado se for parar em public/",()=>{
   const {acervo:real}=lerArquivos();
   const {erros}=conferirBaralhos([{caminho:"exemplo/cartoes-de-exemplo",baralho:exemplo}],real);
-  expect(erros).toEqual(['exemplo/cartoes-de-exemplo: "Exemplo" com "Cartões de exemplo" não existe em provas/temas.json']);
+  expect(erros).toEqual(['exemplo/cartoes-de-exemplo: "Exemplo" com "Cartões de exemplo" não existe em provas/temas.json nem é resumo da biblioteca']);
   expect(exemplo.cartoes).toHaveLength(6);
 });
 test("os baralhos publicados estão certos e o índice está em dia",()=>{
@@ -61,4 +61,12 @@ test("cartão aceita uma seção explícita e rejeita uma ligação incompleta",
   expect(recusa({questoes:[],resumo:"um-tema#secao"})).toBe("");
   expect(recusa({questoes:[],resumo:"um-tema#outra"})).toContain("inexistente");
   expect(recusa({resumo:"um-tema#"})).toContain("resumo");
+});
+test("o resumo de uma doença pode ter baralho próprio, com o peso das questões do TEP ligadas a ele",()=>{
+  const biblioteca=[{id:"bronquite",area:"Respiratório",titulo:"Bronquite plástica",texto:"## Quadro",questoes:["tep-2017:31","outra:1"]}];
+  const baralho=(area:string)=>({area,subtema:"Bronquite plástica",cartoes:[{...cartao,id:"d-bronquite-01",questoes:undefined,resumo:"bronquite#quadro"}]});
+  const {erros,indice}=conferirBaralhos([{caminho:"respiratorio/bronquite-plastica",baralho:baralho("Respiratório")}],{...acervo,biblioteca});
+  expect(erros).toEqual([]);
+  expect(indice.baralhos[0]).toMatchObject({subtema:"Bronquite plástica",cobrado:1});
+  expect(conferirBaralhos([{caminho:"neurologia/bronquite-plastica",baralho:baralho("Neurologia")}],{...acervo,biblioteca}).erros.join()).toContain("não existe");
 });

@@ -1,0 +1,534 @@
+{
+ "area": "Respiratório",
+ "subtema": "Ventilação mecânica",
+ "cartoes": [
+  {
+   "id": "d-ventilacao-mecanica-01",
+   "frente": "De que dois fatores do ventilador depende a oxigenação?",
+   "verso": "De ==FiO2 e alvéolo aberto== [[Emergências Santa Casa, 2ª ed., cap. 87, p. 1044]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 87",
+    "pagina": 1044
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#oxigenio-e-gas-carbonico-tarefas-separadas"
+  },
+  {
+   "id": "d-ventilacao-mecanica-02",
+   "frente": "Como se calcula o volume-minuto?",
+   "verso": "==Volume corrente × frequência respiratória== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 7, p. 1145]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 7",
+    "pagina": 1145
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#oxigenio-e-gas-carbonico-tarefas-separadas"
+  },
+  {
+   "id": "d-ventilacao-mecanica-03",
+   "frente": "Volume-minuto alto garante gás carbônico baixo?",
+   "verso": "Não. Conta a ==ventilação alveolar==: volume-minuto menos espaço morto [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 7, p. 1145]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 7",
+    "pagina": 1145
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#oxigenio-e-gas-carbonico-tarefas-separadas"
+  },
+  {
+   "id": "d-ventilacao-mecanica-04",
+   "frente": "O alvéolo da asma é lento ou rápido?",
+   "verso": "==Lento==: a resistência alta prolonga a constante de tempo [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1077]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 1",
+    "pagina": 1077
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#resistencia-e-complacencia-o-cano-e-a-esponja"
+  },
+  {
+   "id": "d-ventilacao-mecanica-05",
+   "frente": "O alvéolo da SDRA é lento ou rápido?",
+   "verso": "==Rápido==: a complacência baixa encurta a constante de tempo [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1077]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 1",
+    "pagina": 1077
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#resistencia-e-complacencia-o-cano-e-a-esponja"
+  },
+  {
+   "id": "d-ventilacao-mecanica-06",
+   "frente": "Quantas constantes de tempo o alvéolo precisa para encher ou esvaziar?",
+   "verso": "De ==3 a 5== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1077]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 1",
+    "pagina": 1077
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#resistencia-e-complacencia-o-cano-e-a-esponja"
+  },
+  {
+   "id": "d-ventilacao-mecanica-07",
+   "frente": "Que pH torna absoluta a indicação de ventilar por gás carbônico alto agudo?",
+   "verso": "==Abaixo de 7,15== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 1",
+    "pagina": 1075
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#quando-o-tubo-e-necessario"
+  },
+  {
+   "id": "d-ventilacao-mecanica-08",
+   "frente": "Hipoxemia, sozinha, é indicação absoluta de ventilação invasiva?",
+   "verso": "Não. Só se persiste ==apesar de FiO2 acima de 0,6== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 1",
+    "pagina": 1075
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#quando-o-tubo-e-necessario"
+  },
+  {
+   "id": "d-ventilacao-mecanica-09",
+   "frente": "O que os dois níveis de pressão fazem que o CPAP não faz?",
+   "verso": "==Empurram ar na inspiração== [[Emergências Santa Casa, 2ª ed., cap. 80, p. 974]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 80",
+    "pagina": 974
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#antes-do-tubo-alto-fluxo-cpap-e-dois-niveis"
+  },
+  {
+   "id": "d-ventilacao-mecanica-10",
+   "frente": "Por que o alto fluxo ajuda a eliminar gás carbônico?",
+   "verso": "==Lava o espaço morto== do nariz e da faringe [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 915]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 10",
+    "pagina": 915
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#antes-do-tubo-alto-fluxo-cpap-e-dois-niveis"
+  },
+  {
+   "id": "d-ventilacao-mecanica-11",
+   "frente": "Criança com pneumotórax não drenado pode receber ventilação não invasiva?",
+   "verso": "==Não==, a pressão positiva alimenta o ar da pleura [[Emergências Santa Casa, 2ª ed., cap. 80, p. 976]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 80",
+    "pagina": 976
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#quando-nao"
+  },
+  {
+   "id": "d-ventilacao-mecanica-12",
+   "frente": "Que FiO2 após 1 hora de ventilação não invasiva prevê falha?",
+   "verso": "Perto de ==80%== [[UTI Pediátrica 2015, cap. 93, p. 1485]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "cap. 93",
+    "pagina": 1485
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#o-relogio-da-falha"
+  },
+  {
+   "id": "d-ventilacao-mecanica-13",
+   "frente": "Quais são os três preços de uma PEEP alta?",
+   "verso": "==Menos débito cardíaco==, barotrauma e pressão intracraniana maior [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1078]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 1",
+    "pagina": 1078
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#peep-a-pressao-que-fica"
+  },
+  {
+   "id": "d-ventilacao-mecanica-14",
+   "frente": "O pico subiu e o platô ficou igual. Onde está o problema?",
+   "verso": "Na ==resistência==: broncoespasmo, rolha ou tubo dobrado [[Nelson, 22ª ed., cap. 86, p. 628]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": 628
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#pressao-de-pico-plato-e-driving-pressure"
+  },
+  {
+   "id": "d-ventilacao-mecanica-15",
+   "frente": "O que é driving pressure?",
+   "verso": "==Platô menos PEEP== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1079]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 1",
+    "pagina": 1079
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#pressao-de-pico-plato-e-driving-pressure"
+  },
+  {
+   "id": "d-ventilacao-mecanica-16",
+   "frente": "Que modo não serve para a criança em apneia?",
+   "verso": "==Pressão de suporte==: só a criança dispara [[UTI Pediátrica 2015, cap. 89, p. 1440]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "cap. 89",
+    "pagina": 1440
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#quem-manda-em-cada-ciclo"
+  },
+  {
+   "id": "d-ventilacao-mecanica-17",
+   "frente": "No modo limitado a pressão, o que você precisa vigiar?",
+   "verso": "O ==volume expirado== [[UTI Pediátrica 2015, cap. 89, p. 1435]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "cap. 89",
+    "pagina": 1435
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#volume-ou-pressao-o-que-sobra-e-o-que-voce-vigia"
+  },
+  {
+   "id": "d-ventilacao-mecanica-18",
+   "frente": "PaO2 de 120 com FiO2 de 80% e PaCO2 de 45: que botão mexer?",
+   "verso": "==Subir a PEEP==: a relação PaO2/FiO2 é 150 [[Emergências Santa Casa, 2ª ed., cap. 87, p. 1045]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 87",
+    "pagina": 1045
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#a-gasometria-diz-qual-botao-girar"
+  },
+  {
+   "id": "d-ventilacao-mecanica-19",
+   "frente": "Por que acelerar o ventilador do asmático pode subir o gás carbônico?",
+   "verso": "A ==expiração encurta== e o ar fica preso [[Emergências Santa Casa, 2ª ed., cap. 87, p. 1044]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 87",
+    "pagina": 1044
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#a-excecao-subir-a-frequencia-piora"
+  },
+  {
+   "id": "d-ventilacao-mecanica-20",
+   "frente": "Quanto sobe o bicarbonato para cada 10 mmHg de PaCO2 na acidose respiratória aguda e na compensada?",
+   "verso": "==1 mEq/L na aguda e 3 na compensada== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 11, p. 1187]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 11",
+    "pagina": 1187
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#nao-conserte-o-que-esta-compensado"
+  },
+  {
+   "id": "d-ventilacao-mecanica-21",
+   "frente": "Alcalose metabólica com PaCO2 de 60 vai ao ventilador e tem tetania. Qual a causa?",
+   "verso": "==Alcalemia==: o gás carbônico caiu depressa e o bicarbonato ficou [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1079]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 1",
+    "pagina": 1079
+   },
+   "questoes": [
+    "tep-1998-66"
+   ],
+   "resumo": "ventilacao-mecanica#nao-conserte-o-que-esta-compensado"
+  },
+  {
+   "id": "d-ventilacao-mecanica-22",
+   "frente": "Que índice gradua a SDRA da criança intubada?",
+   "verso": "O ==índice de oxigenação== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1135]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 6",
+    "pagina": 1135
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#os-criterios-pediatricos"
+  },
+  {
+   "id": "d-ventilacao-mecanica-23",
+   "frente": "Qual é a fórmula do índice de oxigenação?",
+   "verso": "==FiO2 × pressão média das vias aéreas × 100 ÷ PaO2== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1135]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 6",
+    "pagina": 1135
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#os-criterios-pediatricos"
+  },
+  {
+   "id": "d-ventilacao-mecanica-24",
+   "frente": "A partir de que índice de oxigenação a SDRA pediátrica é grave?",
+   "verso": "==16== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1135]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 6",
+    "pagina": 1135
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#os-criterios-pediatricos"
+  },
+  {
+   "id": "d-ventilacao-mecanica-25",
+   "frente": "Qual é o limite da pressão de platô na SDRA pediátrica?",
+   "verso": "==28 cmH2O==; 32 se a parede do tórax for dura [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1137]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 6",
+    "pagina": 1137
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#a-estrategia-protetora-em-cinco-numeros"
+  },
+  {
+   "id": "d-ventilacao-mecanica-26",
+   "frente": "Que volume corrente usar na SDRA pediátrica?",
+   "verso": "==6 a 8 mL/kg==; 4 a 6 se as pressões exigirem [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1137]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 6",
+    "pagina": 1137
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#a-estrategia-protetora-em-cinco-numeros"
+  },
+  {
+   "id": "d-ventilacao-mecanica-27",
+   "frente": "Até que pH se tolera a hipercapnia na SDRA?",
+   "verso": "==7,20== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1139]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 6",
+    "pagina": 1139
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#a-estrategia-protetora-em-cinco-numeros"
+  },
+  {
+   "id": "d-ventilacao-mecanica-28",
+   "frente": "Quais são as duas proibições da hipercapnia permissiva?",
+   "verso": "==Hipertensão intracraniana e instabilidade hemodinâmica== [[Emergências Santa Casa, 2ª ed., cap. 81, p. 987]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 81",
+    "pagina": 987
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#a-estrategia-protetora-em-cinco-numeros"
+  },
+  {
+   "id": "d-ventilacao-mecanica-29",
+   "frente": "A posição prona reduz a mortalidade na SDRA pediátrica?",
+   "verso": "Não provado. Melhora a oxigenação; o consenso ==não recomenda a favor nem contra== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 6, p. 1139]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 6",
+    "pagina": 1139
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#prona-oxido-nitrico-e-o-que-vem-depois"
+  },
+  {
+   "id": "d-ventilacao-mecanica-30",
+   "frente": "Como a curva de fluxo mostra a auto-PEEP?",
+   "verso": "O fluxo da expiração ==não volta ao zero== antes do ciclo seguinte [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 5, p. 1130]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 5",
+    "pagina": 1130
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#auto-peep-a-conta-que-nao-fecha"
+  },
+  {
+   "id": "d-ventilacao-mecanica-31",
+   "frente": "Que volume corrente usar na membrana hialina?",
+   "verso": "==4 a 5 mL/kg==; 6 abaixo de 800 g [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 918]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 10",
+    "pagina": 918
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#o-recem-nascido-no-ventilador"
+  },
+  {
+   "id": "d-ventilacao-mecanica-32",
+   "frente": "Prematuro com membrana hialina foi intubado. Qual o próximo passo?",
+   "verso": "==Surfactante==, logo após intubar [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 10, p. 921]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 10",
+    "pagina": 921
+   },
+   "questoes": [
+    "tep-2012-17"
+   ],
+   "resumo": "ventilacao-mecanica#o-prematuro-que-precisa-de-muito-oxigenio"
+  },
+  {
+   "id": "d-ventilacao-mecanica-33",
+   "frente": "Qual é a meta de PaCO2 no trauma de crânio grave?",
+   "verso": "==35 a 40 mmHg== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 13, p. 1202]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 13",
+    "pagina": 1202
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#cabeca-sob-pressao-o-gas-carbonico-manda-no-vaso"
+  },
+  {
+   "id": "d-ventilacao-mecanica-34",
+   "frente": "Quando hiperventilar a criança com hipertensão intracraniana?",
+   "verso": "Só na ==herniação==, até a pupila reverter [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 13, p. 1202]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 13",
+    "pagina": 1202
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#cabeca-sob-pressao-o-gas-carbonico-manda-no-vaso"
+  },
+  {
+   "id": "d-ventilacao-mecanica-35",
+   "frente": "Intubado com queda súbita, bradicardia e pulso fraco. Qual a conduta?",
+   "verso": "==Descompressão com agulha==, sem esperar radiografia [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 4, p. 1117]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 31, cap. 4",
+    "pagina": 1117
+   },
+   "questoes": [
+    "tep-2014-4"
+   ],
+   "resumo": "ventilacao-mecanica#o-pneumotorax-que-nao-espera-radiografia"
+  },
+  {
+   "id": "d-ventilacao-mecanica-36",
+   "frente": "Sedado, pressão do ventilador crescente e radiografia normal. Que remédio suspeitar?",
+   "verso": "==Fentanil==, por rigidez da parede do tórax [[Pronto-Socorro USP, 4ª ed., cap. 78, p. 1484]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 78",
+    "pagina": 1484
+   },
+   "questoes": [
+    "tep-2000-58"
+   ],
+   "resumo": "ventilacao-mecanica#radiografia-normal-e-a-pressao-nao-para-de-subir"
+  },
+  {
+   "id": "d-ventilacao-mecanica-37",
+   "frente": "O que previne o atelectrauma?",
+   "verso": "==PEEP suficiente== para o alvéolo não fechar [[Emergências Santa Casa, 2ª ed., cap. 81, p. 986]]",
+   "fonte": {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "cap. 81",
+    "pagina": 986
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#o-que-o-ventilador-estraga"
+  },
+  {
+   "id": "d-ventilacao-mecanica-38",
+   "frente": "A partir de quanto tempo de ventilação a pneumonia é chamada de associada?",
+   "verso": "==48 horas== [[UTI Pediátrica 2015, cap. 52, p. 820]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "cap. 52",
+    "pagina": 820
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#pneumonia-associada-a-ventilacao"
+  },
+  {
+   "id": "d-ventilacao-mecanica-39",
+   "frente": "Na oscilatória, que mudança da frequência elimina mais gás carbônico?",
+   "verso": "==Baixar== a frequência [[UTI Pediátrica 2015, cap. 112, p. 1704]]",
+   "fonte": {
+    "livro": "UTI Pediátrica",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "cap. 112",
+    "pagina": 1704
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#alta-frequencia-resgate-nao-comeco"
+  },
+  {
+   "id": "d-ventilacao-mecanica-40",
+   "frente": "Qual é a causa mais comum de falha da extubação na criança?",
+   "verso": "==Obstrução da via aérea alta== [[Nelson, 22ª ed., cap. 86, p. 629]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": 629
+   },
+   "questoes": [],
+   "resumo": "ventilacao-mecanica#o-estridor-depois-do-tubo"
+  }
+ ]
+}
