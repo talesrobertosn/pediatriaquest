@@ -1,0 +1,216 @@
+{
+ "16": {
+  "conceito": "Compare duas crianças com a mesma pressão arterial de oxigênio. Uma respira ar ambiente. A outra já recebe oxigênio em alta concentração e continua cianótica. A medida isolada pode até ser igual, mas a segunda criança precisou de muito mais suporte para alcançar aquele resultado. É por isso que, ao interpretar a PaO2, você precisa conhecer também a ==fração inspirada de oxigênio (FiO2)== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]].\n\n### O que torna a indicação absoluta?\n\nO capítulo de ventilação mecânica invasiva do Tratado organiza as indicações conforme o problema que impede a respiração de sustentar as trocas gasosas. Para esta questão, vale recuperar as condições descritas ali [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]].\n\n| Situação | Dado que caracteriza a indicação |\n| --- | --- |\n| Apneia | Cessação da respiração espontânea |\n| Parada cardiorrespiratória | Necessidade de suporte ventilatório durante a reanimação |\n| Retenção aguda de gás carbônico | Acidose respiratória com pH inferior a 7,15 |\n| Comprometimento grave da oxigenação | Cianose ou PaO2 abaixo de 70 mmHg com FiO2 acima de 0,6 |\n\nRepare que as duas últimas linhas exigem um qualificativo. Para a hipercapnia, importam a instalação aguda e a repercussão no pH. Para a alteração da oxigenação, importa a persistência do problema apesar da oferta elevada de oxigênio [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]].\n\n### Oxigenar e ventilar são problemas diferentes\n\nNa hipoventilação, a criança não consegue eliminar adequadamente o gás carbônico. A elevação da PaCO2 ajuda a reconhecer a falha ventilatória. Já na hipoxemia, o problema identificado é a redução do oxigênio no sangue arterial. A oxigenoterapia pode corrigir esse componente em pacientes que ainda mantêm ventilação espontânea eficaz [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 93 e 100]].\n\n### Como usar esses critérios à beira do leito?\n\nOs limites da tabela ajudam a interpretar a pergunta sobre indicações absolutas. A decisão clínica também considera a evolução. Se o nível de consciência piora e a falência respiratória se aproxima, adiar a intubação para aguardar um resultado gasométrico pode permitir a progressão para parada cardiorrespiratória [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 101]].\n\n> **Na prova:** leia “hipoxemia” e pergunte ==sob qual oferta de oxigênio?== Sem essa informação e sem dados sobre gravidade ou resposta ao suporte, a palavra isolada não preenche o critério do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]].",
+  "correta": "**D: Hipoxemia.** É a exceção pedida. A alternativa omite a intensidade da alteração e a concentração de oxigênio oferecida. Pelo critério do Tratado, a indicação absoluta por comprometimento da oxigenação exige cianose ou PaO2 inferior a 70 mmHg com FiO2 superior a 0,6. Uma redução da PaO2 em ar ambiente que se corrige com oxigênio suplementar não preenche, por si só, essa descrição [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]].",
+  "incorretas": {
+   "A": "**Apneia.** É uma indicação absoluta na classificação cobrada. Quando cessa a respiração espontânea, o paciente precisa de suporte para movimentar o ar. Aumentar apenas a concentração de oxigênio disponível não substitui os movimentos ventilatórios ausentes [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]].",
+   "B": "**Parada cardiorrespiratória.** Está entre as indicações absolutas. Isso não significa interromper a reanimação à espera de uma via aérea avançada. A equipe pode iniciar as ventilações com bolsa e máscara enquanto organiza o suporte necessário [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]] [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 43]].",
+   "C": "**Hipercapnia aguda com acidose respiratória e pH inferior a 7,15.** A frase traz todos os elementos do critério ventilatório. A retenção de gás carbônico é aguda e já há acidemia importante, o que distingue essa situação de uma elevação isolada da PaCO2 [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1075]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 31, cap. 1 (Princípios de ventilação mecânica invasiva em diversas condições clínicas)",
+    "pagina": "1075"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar) e cap. 3 (Insuficiência respiratória aguda)",
+    "pagina": "43, 93, 100 e 101"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Imagine duas crianças sob ventilação mecânica recebendo o mesmo volume corrente. Para expandir o sistema respiratório da primeira, basta uma pequena elevação de pressão. Na segunda, é preciso elevar muito mais a pressão para obter aquele volume. Em qual delas o sistema respiratório se deixa distender com maior facilidade? Na primeira. Essa facilidade de distensão é a ==complacência== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076]].\n\n### Que grandeza entra no numerador?\n\nA pergunta é quanto volume se ganha para cada unidade de pressão aplicada. Por isso, escreva **C = ΔV / ΔP**. Se o volume for medido em mililitros e a pressão em centímetros de água, a unidade resultante será mL/cmH2O. Ao avaliar o sistema respiratório como um todo, entram as propriedades elásticas do pulmão e da parede torácica [[Nelson, 22ª ed., cap. 86, p. 621]] [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076]].\n\nUma forma de conferir o raciocínio é manter a pressão constante e mudar o volume. Se, com a mesma variação de pressão, o volume obtido cai pela metade, a complacência também cai pela metade. Agora fixe o volume. Se for preciso dobrar a variação de pressão para entregá-lo, a complacência igualmente cai à metade [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076]].\n\n### Por que medir durante uma pausa inspiratória?\n\nEnquanto há fluxo, parte da pressão aplicada serve para vencer a resistência das vias aéreas. Quando o fluxo cessa, a pressão de platô permite avaliar o componente elástico. No cálculo da ==complacência estática==, divide-se o volume corrente pela diferença entre a pressão de platô e a pressão ao final da expiração. A complacência dinâmica usa a pressão de pico e sofre influência da resistência ao fluxo [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076]].\n\n### Onde entra o tempo?\n\nO tempo de enchimento ou esvaziamento de uma unidade alveolar depende da resistência e da complacência. O produto entre as duas é a constante de tempo. Na asma, o aumento da resistência prolonga esse tempo. Em uma pneumonia difusa com complacência reduzida, a constante de tempo pode diminuir [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076 e 1077]].\n\n> **Na prova:** procure a variável que acompanha a pressão. Se for volume, pense em complacência. Se for fluxo, pense em resistência. Se a pergunta for quanto demora o enchimento, procure a constante de tempo [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076]].",
+  "correta": "**A: Variação de volume em relação à variação de pressão.** É a razão ΔV/ΔP. Para uma mesma variação de pressão, um sistema mais complacente recebe maior volume. No sentido inverso, quanto maior a pressão necessária para produzir a mesma variação de volume em condições estáticas, menor a complacência [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076]].",
+  "incorretas": {
+   "B": "**Gradiente de pressão entre dois pontos da via respiratória.** Essa diferença de pressão permite movimentar gás entre os pontos. Se a dividirmos pelo fluxo gerado, obtemos a resistência. Para calcular a complacência, ainda seria necessário conhecer o volume que mudou com a pressão aplicada [[Nelson, 22ª ed., cap. 86, p. 621]].",
+   "C": "**Função da viscosidade do gás.** A viscosidade influencia a resistência ao escoamento. Em fluxo laminar, também importam o comprimento e o raio interno do tubo. Essas variáveis ajudam a explicar a passagem do gás pelas vias respiratórias, enquanto a complacência expressa a distensão do sistema [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076]].",
+   "D": "**Rapidez do enchimento ou esvaziamento de uma unidade alveolar.** Essa é a definição de constante de tempo. A complacência participa do cálculo multiplicada pela resistência. Assim, duas unidades com a mesma complacência podem esvaziar em tempos diferentes se houver diferença na resistência ao fluxo [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076 e 1077]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 31, cap. 1 (Princípios de ventilação mecânica invasiva em diversas condições clínicas)",
+    "pagina": "1076 e 1077"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 86 (Acute Care of Respiratory Distress and Failure)",
+    "pagina": "621"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Imagine uma unidade pulmonar que se abre durante a inspiração, mas volta a colapsar assim que a criança expira. No ciclo seguinte, será preciso abri-la outra vez. A pressão positiva ao final da expiração, a PEEP, atua justamente nesse intervalo. Ao manter pressão positiva quando a expiração termina, ela ajuda a ==estabilizar os alvéolos que foram recrutados== [[Nelson, 22ª ed., cap. 86, p. 622]].\n\n### Quanto ar permanece no pulmão?\n\nA capacidade residual funcional é o volume de gás que permanece nos pulmões ao final de uma expiração tranquila. Em ventilação mecânica, o termo volume pulmonar ao final da expiração descreve com maior precisão a medida sob pressão positiva. O Tratado emprega a sigla CRF para esse volume ao discutir os efeitos da PEEP [[Nelson, 22ª ed., cap. 86, p. 622]] [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1078]].\n\nQuando mais unidades permanecem abertas ao término do ciclo, a inspiração seguinte começa com maior volume pulmonar. Esse é o efeito que resolve a questão. A pergunta trata do gás que permanece após a expiração, enquanto o volume corrente corresponde à variação de volume ao longo de cada respiração [[Nelson, 22ª ed., cap. 86, p. 621 e 622]].\n\n### Como isso melhora a oxigenação?\n\nSe o sangue passa por um alvéolo colapsado, encontra uma região perfundida sem ventilação. Essa parcela da circulação contribui para o curto-circuito pulmonar, ou shunt. Manter a unidade aberta permite que ela volte a participar das trocas gasosas. Com o recrutamento efetivo, há ==redução do shunt e melhora da relação ventilação-perfusão== [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1078]].\n\n### O que acontece com a mecânica respiratória?\n\nA prevenção de atelectasias pode melhorar a complacência e diminuir o trabalho necessário para ventilar. A pressão expiratória positiva também ajuda a manter abertas vias aéreas sujeitas a colapso, o que pode reduzir a resistência ao fluxo [[Nelson, 22ª ed., cap. 86, p. 624]] [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1078]].\n\n> **Na prova:** acompanhe o ciclo até o fim da expiração. Mais alvéolos estabilizados significam maior volume de gás naquele momento. Na assistência, avalie também os efeitos circulatórios do ajuste, pois a PEEP pode reduzir o débito cardíaco [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1078]].",
+  "correta": "**B: Aumento da capacidade residual funcional.** A PEEP sustenta uma pressão positiva ao final da expiração e favorece a manutenção do recrutamento alveolar. Com isso, aumenta o volume de gás presente no pulmão antes de começar a próxima inspiração. Esse é o aumento da CRF descrito na questão [[Nelson, 22ª ed., cap. 86, p. 622]] [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1078]].",
+  "incorretas": {
+   "A": "**Aumento do curto-circuito pulmonar.** O sentido esperado é o inverso. Quando uma região perfundida volta a receber ventilação graças ao recrutamento, diminui a parcela de sangue que atravessa o pulmão sem participar adequadamente da oxigenação. A redução do shunt é um dos benefícios da PEEP [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1078]].",
+   "C": "**Diminuição da complacência pulmonar.** A complacência expressa a variação de volume obtida para determinada variação de pressão. Quando a PEEP mantém abertas unidades antes sujeitas a colapso, pode ficar mais fácil expandir o pulmão. Por isso, entre os efeitos benéficos, espera-se aumento da complacência [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1076 e 1078]].",
+   "D": "**Aumento da resistência total das vias aéreas.** A pressão positiva pode ajudar a manter a luz das vias aéreas intratorácicas durante a expiração, limitando seu colapso. Esse efeito favorece a passagem do ar, e a redução da resistência total integra a lista de benefícios fisiológicos da PEEP [[Nelson, 22ª ed., cap. 86, p. 624]] [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 1, p. 1078]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 31, cap. 1 (Princípios de ventilação mecânica invasiva em diversas condições clínicas)",
+    "pagina": "1076 e 1078"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 86 (Acute Care of Respiratory Distress and Failure)",
+    "pagina": "621, 622 e 624"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "20": {
+  "alerta": "Os primeiros 28 dias definem corretamente o período neonatal [[Nelson, 22ª ed., cap. 114, p. 993]]. A exceção se refere ao uso desse limite para escolher o algoritmo de reanimação. A questão também reúne suporte básico e avançado, embora a classificação por sinais de puberdade citada no Tratado seja a do suporte básico [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 157 e 158]]. As diretrizes de 2025 da American Heart Association, partes 6 e 8, distinguem o alcance dos dois protocolos.",
+  "conceito": "Um bebê precisa de reanimação no momento do nascimento. Outro recebe alta da maternidade, vai para casa e sofre uma parada cardiorrespiratória com duas semanas de vida. Ambos estão no período neonatal. Essa informação, sozinha, determina que a equipe deve usar o mesmo algoritmo nas duas situações? A questão explora a diferença entre ==idade cronológica e contexto da reanimação== [[Nelson, 22ª ed., cap. 114, p. 993]] [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 821 e 822]].\n\n### O que significam os 28 dias?\n\nO período neonatal compreende os primeiros 28 dias de vida. Esse marco permite, por exemplo, separar a mortalidade neonatal da pós-neonatal. Já a assistência ao nascimento tem um fluxograma próprio, voltado à estabilização e à reanimação do bebê durante a transição para a vida extrauterina [[Nelson, 22ª ed., cap. 114, p. 993]] [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 821 e 822]].\n\nAs diretrizes de suporte básico pediátrico da American Heart Association de 2025, parte 6, admitem o uso dos protocolos pediátricos mesmo antes de completados 28 dias, conforme a fisiopatologia do evento e a prática institucional. No nascimento, a referência continua sendo a reanimação neonatal.\n\n### Como o suporte básico separa as idades?\n\nO Tratado e o Pronto-Socorro da USP usam o primeiro aniversário e os sinais de puberdade como referências práticas [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 158]] [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 38 e 39]].\n\n- **Lactente:** menor de um ano, no contexto da reanimação pediátrica.\n- **Criança:** a partir de um ano, enquanto não houver sinais de puberdade.\n- **Adolescente:** no suporte básico, os sinais de puberdade orientam a passagem para a técnica do adulto. Considere o broto mamário nas meninas e os pelos axilares nos meninos.\n\n### Para que serve essa classificação?\n\nNa checagem do pulso pelo profissional de saúde, por exemplo, procura-se o pulso braquial no lactente e o carotídeo ou femoral na criança. O tempo para essa checagem permanece limitado a dez segundos nos dois grupos [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]].\n\n> **Na prova:** identifique o protocolo citado. O ==marco da puberdade orienta o suporte básico==. A parte 8 das diretrizes da American Heart Association de 2025 descreve o suporte avançado pediátrico para pacientes até 18 anos, com ressalva para os recém-nascidos.",
+  "correta": "**A: Recém-nascido até 28 dias de vida.** O gabarito oficial é esta opção. A definição etária é válida para o período neonatal. O erro seria transformá-la em uma fronteira obrigatória entre algoritmos, aplicando a rotina da sala de parto a qualquer parada que ocorra nas quatro primeiras semanas. Os livros descrevem separadamente a assistência ao nascimento e o suporte básico do lactente [[Nelson, 22ª ed., cap. 114, p. 993]] [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 3, p. 822]] [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 38]].",
+  "incorretas": {
+   "B": "**Lactente da alta do berçário até um ano.** A formulação usa a alta para representar a passagem ao atendimento pediátrico fora do contexto do nascimento. O limite superior de um ano está de acordo com o suporte básico. A alta em si é uma simplificação, pois a equipe também considera o contexto clínico do evento [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 158]].",
+   "C": "**Criança de um ano até a puberdade.** A faixa corresponde ao grupo de crianças no suporte básico pediátrico. Uma vez completado o primeiro ano, o próximo marco para mudar a técnica é o aparecimento dos sinais puberais, que podem surgir em idades cronológicas diferentes [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 38 e 45]].",
+   "D": "**Adolescente identificado pelo broto mamário ou pelos axilares.** Os dois sinais coincidem com a orientação do suporte básico. O broto mamário nas meninas e os pelos axilares nos meninos servem como referências práticas para adotar a técnica de reanimação do adulto [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 38 e 39]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 3, cap. 2 (Parada cardiorrespiratória na criança) e seção 10, cap. 3 (Assistência ao nascimento na sala de parto)",
+    "pagina": "157, 158, 821 e 822"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 114 (Overview of Morbidity and Mortality)",
+    "pagina": "993"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "38, 39 e 45"
+   },
+   {
+    "livro": "American Heart Association",
+    "edicao": "Guidelines for CPR and ECC, 2025",
+    "capitulo": "Part 6, Pediatric Basic Life Support e Part 8, Pediatric Advanced Life Support",
+    "pagina": "Scope of the Guidelines"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "23": {
+  "conceito": "Uma criança internada na UTI apresenta febre e a primeira hemocultura mostra estafilococo coagulase-negativo. Esse resultado basta para confirmar infecção primária da corrente sanguínea? Antes de responder, verifique se há outro foco que explique o quadro, qual microrganismo foi isolado e quantas punções deram origem às amostras [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]].\n\n### Quando a corrente sanguínea é o foco primário?\n\nA presença de um patógeno no sangue pode acompanhar uma infecção em outro sítio. Se esse foco explica o isolamento, a infecção da corrente sanguínea é secundária. Para classificá-la como primária, a investigação deve mostrar que o agente encontrado no sangue não se relaciona a uma infecção localizada em outro órgão [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]].\n\n### O que leva a equipe a colher hemoculturas?\n\nO capítulo de infecções na terapia intensiva pediátrica cita febre acima de 38 °C, tremores, oligúria e hipotensão. Basta um desses achados sem explicação por outro foco para motivar investigação no contexto apresentado. O ponto importante é separar ==sinal que levanta a suspeita e evidência que confirma a infecção==. A febre isolada não identifica qual agente está na corrente sanguínea [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]].\n\n### Quantas culturas positivas são necessárias?\n\nPara um patógeno reconhecido, uma hemocultura positiva pode bastar, com preferência pela coleta de sangue periférico. Para um possível contaminante habitual da pele, o problema é distinguir a entrada do agente na amostra durante a punção de sua presença real na circulação [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]].\n\nNo exemplo inicial, procure o mesmo agente em ==pelo menos duas hemoculturas de punções diferentes==. O intervalo máximo de 48 horas corresponde ao critério descrito no Tratado e reproduzido na questão. Dividir o sangue de uma única punção entre dois frascos não atende à exigência de coletas independentes [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]].\n\n> **Na prova:** se a pergunta passar a ser se o cateter causou a infecção, muda a investigação. A comparação entre amostras do cateter e de uma veia periférica, inclusive quanto ao tempo até se tornarem positivas, pode ajudar a demonstrar a participação do dispositivo [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1161]] [[Nelson, 22ª ed., cap. 224, p. 1668]].",
+  "correta": "**D: Todas as afirmativas estão corretas.** I apresenta a regra para um patógeno sem relação com foco em outro sítio. II reúne sinais que motivam a investigação. III acrescenta a condição necessária quando o agente é um possível contaminante da pele. As três descrições correspondem ao critério laboratorial apresentado no capítulo de terapia intensiva pediátrica do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]].",
+  "incorretas": {
+   "A": "**Apenas I e II.** A combinação deixa de fora a ressalva que impede interpretar toda hemocultura positiva da mesma maneira. Quando cresce um estafilococo coagulase-negativo, uma única coleta positiva admite a possibilidade de contaminação. O critério de III exige a repetição do isolamento em amostras independentes [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]].",
+   "B": "**Apenas I e III.** As duas frases dão conta da microbiologia, mas excluir II elimina justamente os achados que levam à investigação. Febre acima de 38 °C, tremores, redução da diurese ou hipotensão sem explicação por infecção em outro sítio podem motivar a coleta de sangue para cultura [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]].",
+   "C": "**Apenas II e III.** O erro seria aplicar a exigência de duas punções positivas a qualquer agente. I permanece válida para um patógeno reconhecido. Nesse cenário, uma amostra positiva pode preencher o critério microbiológico, desde que a investigação não atribua o microrganismo a uma infecção de outro sítio [[Tratado SBP, 6ª ed., vol. 2, seção 31, cap. 9, p. 1160]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 31, cap. 9 (Infecções relacionadas à assistência à saúde na terapia intensiva pediátrica)",
+    "pagina": "1160 e 1161"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 224 (Infection Associated with Medical Devices)",
+    "pagina": "1668"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "25": {
+  "conceito": "O laboratório informa três valores de desidrogenase lática (DHL). Um foi medido no líquido pleural, outro no sangue do paciente e o terceiro aparece como limite superior da faixa de referência do plasma. Qual deles você usa? Depende do critério. Duas das três regras para identificar um exsudato empregam a DHL pleural, mas ==o valor usado para comparação muda== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].\n\n### Por que analisar a composição do derrame?\n\nNa inflamação da pleura associada à pneumonia, aumenta a permeabilidade vascular e há migração de células inflamatórias para o espaço pleural. O aspecto do líquido nem sempre resolve a classificação. Um derrame amarelo citrino pode ser transudato ou um exsudato parapneumônico em fase inicial [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].\n\n### Como aplicar os três critérios de Light?\n\nBasta que ==pelo menos um dos três critérios== esteja presente para classificar o líquido como exsudato. Os dois primeiros comparam a concentração da mesma substância no líquido e no sangue. O terceiro usa o intervalo de referência do laboratório [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].\n\n| O que comparar | Resultado favorável a exsudato |\n| --- | --- |\n| Proteína pleural dividida pela proteína plasmática | Maior que 0,5 |\n| DHL pleural dividida pela DHL plasmática do paciente | Maior que 0,6 |\n| DHL pleural comparada ao limite superior normal da DHL plasmática | Maior que dois terços desse limite |\n\n### Um exemplo com números\n\nSuponha que o limite superior da DHL plasmática seja 300 U/L, enquanto a DHL medida no sangue do paciente é 400 U/L. A amostra pleural tem DHL de 220 U/L.\n\nNa comparação com o sangue do paciente, divida 220 por 400. A razão de 0,55 fica abaixo de 0,6. Para o outro critério, calcule dois terços de 300 U/L, o que dá 200 U/L. A DHL pleural de 220 U/L supera esse valor e já permite classificar o líquido como exsudato. A razão abaixo do corte não anula o resultado positivo do outro critério [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].\n\n> **Na prova:** leia a unidade do resultado. Quando a conta é uma razão entre duas dosagens da mesma substância, as unidades se cancelam. Quando o laudo traz DHL pleural em U/L, compare-a a um limite também em U/L [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].",
+  "correta": "**C: DHL pleural maior que dois terços do limite superior de normalidade do plasma.** Esse é um dos três critérios suficientes para caracterizar um exsudato. O detalhe decisivo é usar o limite superior de referência da DHL plasmática informado pelo laboratório. A dosagem plasmática do próprio paciente entra em outro cálculo, a razão entre a DHL pleural e a plasmática [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].",
+  "incorretas": {
+   "A": "**Proteína pleural dividida pela proteína plasmática menor que 0,5.** A alternativa escolhe as amostras certas, mas inverte o sinal. Uma razão superior a 0,5 favorece exsudato. Se a razão estiver abaixo desse corte, ainda será preciso avaliar os critérios que utilizam a DHL [[Nelson, 22ª ed., cap. 449, p. 2649]] [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].",
+   "B": "**DHL pleural dividida pela DHL plasmática menor que 0,6.** A razão precisa ultrapassar 0,6 para preencher esse critério. O denominador é a concentração medida no sangue daquele paciente. O limite superior de normalidade só aparece quando se utiliza a regra dos dois terços [[Nelson, 22ª ed., cap. 449, p. 2649]] [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]].",
+   "D": "**Proteína pleural dividida pela DHL pleural maior que 0,6.** O erro está em combinar duas substâncias diferentes da mesma amostra. Para utilizar o corte de 0,6, divida a DHL do líquido pela DHL do sangue. Se quiser avaliar proteínas, use as duas dosagens de proteína e o limite de 0,5 [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 928]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 2, seção 29, cap. 4 (Derrame pleural)",
+    "pagina": "928"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 449 (Community-Acquired Pneumonia)",
+    "pagina": "2649"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "29": {
+  "alerta": "A questão oferece apenas dois esquemas e pressupõe que a profilaxia já esteja indicada. Na cirurgia antirrefluxo sem abertura do tubo digestivo, a indicação de cefazolina é reservada a pacientes de alto risco. O enunciado não informa esses fatores [[Red Book 2024, p. 1122 e 1126]]. A tabela 2 da diretriz de profilaxia cirúrgica da ASHP, p. 737, também faz essa ressalva.",
+  "conceito": "A apendicectomia e a fundoplicatura são laparoscópicas. A hernioplastia e a retossigmoidectomia são abertas. Se você agrupar as operações pela via de acesso, vai errar a sequência. A pergunta útil é outra. Em quais desses procedimentos a profilaxia precisa incluir ==cobertura para anaeróbios da flora intestinal==? [[Red Book 2024, p. 1121 e 1122]]\n\n### Comece pelos dois extremos da lista\n\nNa apendicectomia por apendicite não perfurada e na cirurgia colorretal, o esquema precisa contemplar os microrganismos aeróbios e anaeróbios do intestino. Entre os possíveis agentes estão os bacilos Gram-negativos entéricos e espécies de Bacteroides. A combinação de cefazolina com metronidazol é uma das opções de profilaxia para esses dois procedimentos [[Red Book 2024, p. 1121 e 1122]].\n\nA expressão “não complicada” tem uma função. A apendicite sem perfuração entra na tabela de profilaxia. Se houver ruptura de víscera, a infecção estabelecida muda a finalidade do antibiótico, e passa-se a discutir tratamento [[Red Book 2024, p. 1122 e 1123]].\n\n### O que muda na cirurgia da hérnia?\n\nO caso descreve hérnia inguinal não encarcerada, com colocação de tela e sem menção de intervenção no intestino. Na tabela 2 das diretrizes de profilaxia cirúrgica da ASHP, página 737, a cefazolina é o agente indicado para hernioplastia. A presença da tela, isoladamente, não obriga a acrescentar cobertura contra anaeróbios intestinais.\n\n### E na fundoplicatura?\n\nA operação de Nissen é uma cirurgia antirrefluxo. Na situação habitual sem abertura da luz digestiva, a tabela da ASHP reserva a profilaxia a pacientes de alto risco e indica cefazolina quando ela é necessária. A mesma escolha aparece na linha das operações esofágicas e gastroduodenais do Red Book [[Red Book 2024, p. 1122]]. Antes de decidir se vai administrar o antibiótico, investigue fatores que elevam o risco, como obstrução esofágica, redução da acidez gástrica ou alteração da motilidade gastrointestinal. O diagnóstico de refluxo no enunciado, por si só, não esclarece se algum deles está presente [[Red Book 2024, p. 1126]].\n\n> **Na prova:** marque primeiro os procedimentos que exigem cobertura dos anaeróbios entéricos. O apêndice abre a lista e o retossigmoide fecha. Com os dois extremos preenchidos pelo esquema combinado, só resta a sequência ==2, 1, 1, 2==. A cefazolina isolada ocupa as posições intermediárias, respeitada a indicação de profilaxia [[Red Book 2024, p. 1121 e 1122]].",
+  "correta": "**C: 2, 1, 1, 2.** Na apendicectomia não complicada e na retossigmoidectomia, associe metronidazol à cefazolina entre os esquemas propostos [[Red Book 2024, p. 1122]]. A cefazolina isolada corresponde à hernioplastia com tela e à fundoplicatura quando há indicação de profilaxia, conforme a tabela 2 da ASHP, página 737. A via laparoscópica não retira a necessidade de cobertura de anaeróbios na operação do apêndice.",
+  "incorretas": {
+   "A": "**1, 1, 2, 2.** A sequência retira o metronidazol da apendicectomia e o acrescenta à fundoplicatura. Está invertida a lógica da cobertura para anaeróbios. Mesmo sem perfuração, a apendicectomia pede um esquema que cubra a flora intestinal aeróbia e anaeróbia [[Red Book 2024, p. 1121 e 1122]].",
+   "B": "**1, 2, 2, 1.** A alternativa reserva o esquema combinado para as duas operações intermediárias. Com isso, tanto a apendicectomia quanto a cirurgia colorretal receberiam cefazolina isolada. Faltaria justamente a cobertura de anaeróbios requerida nesses dois procedimentos [[Red Book 2024, p. 1121 e 1122]].",
+   "D": "**2, 2, 1, 1.** A primeira e a terceira posições estão de acordo com os esquemas propostos, mas a cobertura adicional foi deslocada da retossigmoidectomia para a hernioplastia. A ausência de obstrução do tumor não muda o fato de que a ressecção envolve o cólon e o reto, com exposição à flora anaeróbia [[Red Book 2024, p. 1122]]."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024",
+    "capitulo": "Antimicrobial Prophylaxis in Pediatric Surgical Patients, tabela 5.2",
+    "pagina": "1121 a 1123 e 1126"
+   },
+   {
+    "livro": "Bratzler et al. Clinical Practice Guidelines for Antimicrobial Prophylaxis in Surgery",
+    "edicao": "ASHP Therapeutic Guidelines",
+    "capitulo": "Tabela 2, Gastroduodenal e Hernia Repair",
+    "pagina": "737"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "30": {
+  "conceito": "Uma criança com escaldadura apresenta duas áreas bem diferentes. Em uma delas há bolhas rotas, superfície úmida e dor intensa ao contato com o ar. Na outra, a pele está pálida, endurecida e praticamente insensível. Qual das duas é mais profunda? A segunda. A dor depende de quanto as terminações nervosas foram expostas ou destruídas [[Pronto-Socorro USP, 4ª ed., cap. 14, p. 262 e 264]].\n\n### Primeiro grau forma bolhas?\n\nA queimadura superficial de primeiro grau fica limitada à epiderme. A pele apresenta eritema, calor e dor, como em uma queimadura solar leve. O detalhe que decide a primeira frase é a ==ausência de flictenas==. Se aparecer uma bolha em uma região da queimadura solar, esse trecho da lesão já ultrapassou o primeiro grau [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 5, p. 202]].\n\n### Por que o segundo grau superficial dói tanto?\n\nNa queimadura de espessura parcial superficial há perda da epiderme e de parte da derme. As bolhas contêm líquido e, quando se rompem, deixam exposta uma superfície úmida. Os receptores nervosos permanecem funcionantes e agora estão expostos. O toque, as mudanças de temperatura e até o contato com o ar provocam dor importante [[Pronto-Socorro USP, 4ª ed., cap. 14, p. 262]].\n\nA expressão “espessura parcial” indica que parte da derme foi preservada. Os anexos cutâneos remanescentes permitem que a reepitelização ocorra a partir de pontos distribuídos pela própria área lesada. Esse detalhe influencia a previsão de cicatrização [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 5, p. 202]].\n\n### O que muda quando toda a derme é destruída?\n\nNa queimadura de terceiro grau, a pele pode ficar seca, pálida e rígida. O termo “coriácea” descreve a textura semelhante a couro. A destruição das terminações nervosas explica a ==perda de sensibilidade na área de espessura total==. Também se perdem os anexos cutâneos. A cobertura da ferida passa a depender do crescimento do epitélio a partir das margens ou da enxertia [[Pronto-Socorro USP, 4ª ed., cap. 14, p. 264]] [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 5, p. 202]].\n\n> **Na prova:** examine cada área separadamente. A criança pode sentir muita dor nas regiões de espessura parcial e pouca ou nenhuma dor no centro de uma lesão mais profunda. A intensidade da queixa global, sozinha, não classifica a profundidade de cada trecho [[Pronto-Socorro USP, 4ª ed., cap. 14, p. 262 e 264]].",
+  "correta": "**D: F, V, F.** A primeira frase erra ao admitir bolhas no primeiro grau. A segunda descreve corretamente a umidade e a dor intensa da queimadura de espessura parcial superficial. Na terceira, o aspecto seco e coriáceo é compatível com espessura total, mas a dor ao toque leve ou à picada contradiz a destruição das terminações nervosas nessa região [[Pronto-Socorro USP, 4ª ed., cap. 14, p. 262 e 264]].",
+  "incorretas": {
+   "A": "**V, V, F.** O problema está na primeira posição. O exemplo de queimadura solar e a presença de eritema e dor são compatíveis com primeiro grau. A parte final acrescenta a possibilidade de flictenas, que já indica comprometimento de espessura parcial na área afetada [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 5, p. 202]].",
+   "B": "**F, F, V.** A sequência inverte o comportamento da sensibilidade nas duas últimas lesões. No segundo grau superficial, os receptores expostos respondem intensamente ao toque e ao ar. Quando a queimadura destrói a derme inteira, a própria lesão das terminações nervosas reduz a sensibilidade [[Pronto-Socorro USP, 4ª ed., cap. 14, p. 262 e 264]].",
+   "C": "**V, F, V.** A sequência aceita bolhas na lesão restrita à epiderme e dor ao toque leve na região de espessura total. Além disso, rejeita a descrição que melhor identifica o segundo grau superficial, com exposição de uma superfície úmida e dolorosa depois da ruptura das bolhas [[Pronto-Socorro USP, 4ª ed., cap. 14, p. 262 e 264]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 14 (Lesões térmicas)",
+    "pagina": "262 e 264"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed.",
+    "capitulo": "Vol. 1, seção 3, cap. 5 (Queimaduras)",
+    "pagina": "202"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}

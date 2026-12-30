@@ -1,0 +1,35 @@
+{
+ "25": {
+  "alerta": "A opção C admite leitura verdadeira. Há doenças genéticas associadas à obesidade, conforme o Tratado de Pediatria, 6ª ed., vol. 1, p. 1476 e 1477. A frase não diz que a associação é obrigatória. O gabarito E expressa a finalidade do tratamento, sem excluir perda ponderal quando indicada.",
+  "conceito": "Se uma criança voltou à consulta com o mesmo peso, o tratamento falhou? Falta saber quanto ela cresceu. Em pediatria, dá para modificar a trajetória do índice de massa corporal (IMC) sem perder um único quilo. Essa é a chave para entender a meta que a banca escolheu. [[Manual de Orientação: Obesidade, p. 96]]\n### O que mudou entre as consultas?\nImagine uma criança de 36 kg que cresceu de 1,20 m para 1,25 m. O IMC caiu de 25 para aproximadamente 23 kg/m², mesmo com o peso estável. Para interpretar a mudança, ainda precisamos marcar as duas medidas na curva de IMC por idade e sexo. A conta mostra por que a ==trajetória do IMC durante o crescimento== é mais informativa que a diferença em quilos. [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1477]] [[Manual de Orientação: Obesidade, p. 96]]\nAgora cuidado com uma segunda conclusão. Essa conta permite afirmar quanto a criança perdeu de gordura? O IMC usa apenas peso e estatura. Avaliar separadamente a massa magra e a gordura corporal exige outras medidas. É possível acompanhar a evolução clínica sem atribuir ao IMC uma precisão que ele não tem. [[Manual de Orientação: Obesidade, p. 32]]\n### Como escolher uma meta?\n| Pergunta na consulta | Por que ela importa? |\n| --- | --- |\n| A criança ainda tem bastante crescimento pela frente? | Manter o peso pode ser uma meta inicial em quadros leves. |\n| Qual a gravidade da obesidade? | O risco de complicações aumenta com a gravidade. |\n| Já há repercussões clínicas? | A presença de comorbidades influencia a meta de peso. |\n[[Manual de Orientação: Obesidade, p. 48 e 49]] [[Manual de Orientação: Obesidade, p. 96]]\nA escolha entre estabilizar o peso e buscar redução ponderal depende dessas respostas. Por isso, dizer que o objetivo é ==melhorar a composição corporal e reduzir o risco de complicações== deixa espaço para a perda de peso como parte do plano individual. A atividade física também faz parte do cuidado. [[Manual de Orientação: Obesidade, p. 61]] [[Manual de Orientação: Obesidade, p. 85 e 96]]\n### E a genética?\nPredisposição genética pode interagir com fatores ambientais na obesidade comum. Já a associação com alterações do desenvolvimento e sinais de uma síndrome conhecida orienta a investigação de causas específicas. São dois sentidos possíveis para a palavra genética. [[Manual de Orientação: Obesidade, p. 19]] [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1476 e 1477]]\n> **Na prova:** pergunte se a meta proposta considera o crescimento e as repercussões da obesidade. Uma meta fixa em quilos deixa essas duas informações de fora. [[Manual de Orientação: Obesidade, p. 96]]",
+  "correta": "**E: Melhoria da composição corporal e redução do risco de comorbidades.** O gabarito oficial é esta opção. Em uma criança em crescimento, estabilizar o peso já pode melhorar a trajetória do IMC. Em outro paciente, a gravidade e as complicações podem justificar perda ponderal planejada. [[Manual de Orientação: Obesidade, p. 85 e 96]]",
+  "incorretas": {
+   "A": "**A prática de atividade física não deve ser incentivada.** A atividade física regular integra o tratamento. Acompanhar o que a criança consegue incorporar à rotina ajuda a avaliar o plano mesmo quando a variação de peso entre consultas é pequena. Desestimular a prática contraria essa orientação. [[Manual de Orientação: Obesidade, p. 61 e 96]]",
+   "B": "**As terapias medicamentosas poderão ser utilizadas a partir dos 18 anos.** Há indicações anteriores à maioridade. Um exemplo brasileiro é a semaglutida para controle de peso em adolescentes a partir de 12 anos com obesidade e peso acima de 60 kg, como complemento da alimentação e da atividade física. [[Anvisa, Wegovy, p. 1]]",
+   "C": "**Doença crônica multifatorial associada a doenças genéticas.** A descrição inicial procede. A associação também pode ocorrer, como nas formas sindrômicas. A ambiguidade está em sugerir uma característica geral da obesidade comum. Como a frase não exige que toda criança tenha doença genética, cabe contestação. [[Manual de Orientação: Obesidade, p. 19 e 24]] [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 6, p. 1476 e 1477]]",
+   "D": "**Quanto mais precoce e grave o excesso de peso, menor o risco de doenças crônicas.** Basta examinar a relação com a gravidade para identificar o erro. O risco de complicações aumenta nos quadros mais graves. A presença dessas repercussões já na infância deve influenciar a avaliação e as metas terapêuticas. [[Manual de Orientação: Obesidade, p. 48 e 49]] [[Manual de Orientação: Obesidade, p. 96]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 6 (Obesidade endógena)",
+    "pagina": "1476 e 1477"
+   },
+   {
+    "livro": "Manual de Orientação: Obesidade na Infância e Adolescência, SBP",
+    "edicao": "3ª ed.",
+    "capitulo": "Avaliação, complicações e tratamento",
+    "pagina": "19, 24, 32, 48, 49, 61, 85 e 96"
+   },
+   {
+    "livro": "Anvisa, Wegovy",
+    "edicao": "2023",
+    "capitulo": "Nova indicação para adolescentes",
+    "pagina": "1"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}

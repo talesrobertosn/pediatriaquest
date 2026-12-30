@@ -18,7 +18,7 @@ const pinturas:Record<string,Record<string,string[]>>={
     microscopio:[],placas:["parasitoses","infeccoes-cutaneas","arboviroses","bacteriologia-e-antimicrobianos","infeccoes-osteoarticulares"],
     termometro:["faringoamigdalite","mononucleose","adenites-e-linfonodomegalias","influenza"],
   },
-  "Nefro":{jarra:[],fita:["infeccao-urinaria"]},
+  "Nefro":{jarra:[],fita:["infeccao-urinaria"],amostras:["sindromes-glomerulares","lesao-renal"]},
   "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal","enterocolite-necrosante"]},
   "Neuro":{martelo:[],livros:["transtornos-do-neurodesenvolvimento","disturbios-do-sono"],regua:["tdah-e-dificuldade-escolar"]},
   "Respiratório":{ausculta:[],espacador:["asma","fibrose-cistica"],otoscopio:["otite-media","rinossinusite"]},

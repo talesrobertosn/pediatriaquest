@@ -1,0 +1,498 @@
+{
+ "42": {
+  "conceito": "### Febre no quinto dia de penicilina: o que conferir?\n\nA enfermeira avisa que a menina teve outro pico de 38,5 °C. É o quinto dia de penicilina cristalina, e o dreno de tórax ainda está instalado. Antes de trocar o antibiótico, há três perguntas a responder.\n\n### Pergunta 1: a criança está melhor ou pior?\n\nEstá melhor. O texto fala em \"melhora clínica\", com um ou dois picos de febre por dia. Febre é um dos sinais, e não o único. Observe a respiração, o apetite, a disposição para brincar e a necessidade de oxigênio.\n\nA ==melhora clínica apesar de picos febris== permite considerar a própria inflamação pleural como causa da febre. A persistência desse sinal exige reavaliação do foco, especialmente depois de três dias de drenagem.\n\n### Pergunta 2: o antibiótico acerta o germe?\n\nA hemocultura isolou pneumococo, o principal causador de pneumonia bacteriana na criança e também do derrame nessa idade [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]] [[Pronto-Socorro USP, cap. 30, p. 536]].\n\nVerifique o antibiograma assim que disponível. A interpretação da sensibilidade do pneumococo à penicilina depende do local da infecção e da exposição ao antimicrobiano. Os critérios usados na pneumonia diferem daqueles utilizados na meningite [[Pneumonias Adquiridas na Comunidade Complicadas, p. 4]].\n\n### Pergunta 3: a dose e a drenagem estão certas?\n\nA dose de 200.000 UI/kg/dia de penicilina cristalina por via endovenosa está na faixa recomendada pela SBP para pneumonia complicada [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 930]] [[Pneumonias Adquiridas na Comunidade Complicadas, p. 9]]. Quanto ao dreno, confirme o funcionamento. Um dreno bem posicionado pode deixar de escoar líquido se surgirem septações que dividem a coleção em bolsas.\n\nO derrame passa por três fases, e saber em qual ele está ajuda a prever a febre:\n\n| Fase | O líquido | O que costuma resolver |\n|---|---|---|\n| Exsudativa | fino, livre | antibiótico, com ou sem punção |\n| Fibrinopurulenta | espesso, com septos | dreno, às vezes fibrinolítico |\n| Organização | casca rígida sobre o pulmão | avaliação cirúrgica |\n\n### O que revisar ainda hoje?\n\n1. **O dreno funciona?** Está oscilando? Dobrou, entupiu, saiu do lugar?\n2. **Sobrou líquido preso?** O ultrassom mostra septos e bolsas melhor do que a radiografia. Septos podem pedir fibrinolítico na pleura ou videotoracoscopia, a limpeza por câmera [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 930]].\n3. **O pulmão necrosou ou formou abscesso?**\n4. **Há outro foco ou outro germe?**\n\nA persistência ou elevação da febre após 72 horas de drenagem é um dos sinais que justificam investigar falha do procedimento [[Pneumonias Adquiridas na Comunidade Complicadas, p. 13]]. Compare a evolução da imagem, o débito do dreno e a condição respiratória. Se houver um problema mecânico, ampliar o espectro do antibiótico não resolve a coleção residual.\n\n> **Na prova:** diante de pneumococo identificado e melhora clínica, ==reavalie o espaço pleural antes de atribuir a febre à falha da penicilina==.",
+  "correta": "**C: manter a penicilina cristalina.** O pneumococo foi isolado na hemocultura e a criança melhora com dose apropriada. A inflamação pleural pode prolongar a febre. A manutenção do esquema pressupõe revisão do antibiograma e da eficácia da drenagem, pois a presença do dreno por si só não garante o esvaziamento da coleção.",
+  "incorretas": {
+   "A": "**Associar claritromicina.** O macrolídeo entra na pneumonia quando se suspeita de germe atípico, como o micoplasma, em geral na criança acima de 5 anos, com quadro arrastado e tosse seca [[Urgências e emergências pediátricas 2023 Soperj, cap. 18, p. 190 e 192]]. Esta paciente tem 3 anos, pneumonia lobar com derrame e um pneumococo identificado na hemocultura.",
+   "B": "**Substituir por ceftriaxona.** A ceftriaxona pode ser considerada diante de resistência documentada, evolução desfavorável ou suspeita de outra infecção que exija ampliar a cobertura. A criança descrita melhora com o esquema inicial. Um ou dois picos de febre por dia, isoladamente, não demonstram resistência.",
+   "D": "**Substituir por amoxicilina com clavulanato.** O clavulanato inibe betalactamases e amplia a cobertura para bactérias que produzem essas enzimas. O pneumococo já está identificado e a evolução clínica é favorável. Acrescentar esse inibidor não corrige eventual falha de drenagem pleural.",
+   "E": "**Aumentar a dose de penicilina cristalina.** A criança já recebe uma dose prevista para pneumonia complicada. Para discutir ajuste, seria preciso conferir a sensibilidade do isolado, o peso usado na prescrição e os intervalos administrados. A curva térmica sozinha não demonstra dose insuficiente."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed., vol. 2",
+    "capitulo": "Seção 29, cap. 3 e 4",
+    "pagina": "p. 917, 928 e 930"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed.",
+    "capitulo": "Cap. 30",
+    "pagina": "p. 536"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "2023",
+    "capitulo": "Cap. 18",
+    "pagina": "p. 190 e 192"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria",
+    "edicao": "2024",
+    "capitulo": "Pneumonias Adquiridas na Comunidade Complicadas",
+    "pagina": "p. 4, 9 e 13"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "43": {
+  "conceito": "\"Doutor, o antibiótico não fez efeito.\" Essa frase, dita na reavaliação de uma dor de garganta, é uma das pistas mais úteis do consultório. Antes de trocar a receita, desconfie do diagnóstico.\n\n### A garganta conta só parte da história\n\nO exsudato nas amígdalas pode aparecer tanto na faringite estreptocócica quanto na mononucleose infecciosa. No adolescente, a combinação de ==febre prolongada, adenomegalias cervicais e fadiga intensa== sugere infecção pelo vírus EPSTEIN-BARR.\n\nO vírus EPSTEIN-BARR, ou EBV, infecta os linfócitos B, células de defesa que vivem na garganta, nos linfonodos e no baço. O organismo responde com a expansão dos linfócitos T. São eles que aparecem no hemograma como **linfócitos atípicos** [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1889]].\n\nO aumento do tecido linfoide ajuda a explicar várias manifestações da doença.\n\n- **garganta:** tonsilas grandes, com exsudato\n- **pescoço:** linfonodos aumentados\n- **abdome:** baço e, às vezes, fígado palpáveis\n- **corpo todo:** febre de uma a duas semanas e um cansaço que chama a atenção.\n\n### Dois detalhes que ajudam na consulta\n\n**O edema das pálpebras superiores.** Um inchaço leve e passageiro das duas pálpebras superiores pode aparecer logo no começo da mononucleose. É um achado ocasional, sem mecanismo bem definido, conhecido como sinal de HOAGLAND. Diante de pálpebra inchada, muita gente pensa em rim ou alergia. Com garganta e linfonodos, pense também em EBV.\n\n**A erupção no tronco e nos braços.** Compare a data em que o paciente começou a usar a amoxicilina com o aparecimento das manchas. A mononucleose pode causar exantema e o uso de aminopenicilinas favorece essa manifestação [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]. Registre a reação e esclareça a natureza do episódio antes de atribuir ao adolescente uma alergia permanente à penicilina.\n\n### O que orientar na alta?\n\nO tratamento inclui líquidos, repouso conforme a disposição, analgésico e antitérmico. Sem evidência de infecção bacteriana associada, suspenda a amoxicilina.\n\nO ponto de segurança é o baço. Metade dos pacientes tem baço aumentado, com pico no fim da segunda semana [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]. Um baço grande pode se romper com uma pancada. A orientação é limitar as atividades esportivas por três semanas desde o início dos sintomas e reavaliar o retorno gradual se ele já não tiver nenhum sinal de doença aguda [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1892]].\n\nA retomada dos esportes de contato exige recuperação clínica completa e avaliação individual do risco. Dor forte no lado esquerdo do abdome, palidez ou tontura exigem avaliação urgente. Dificuldade respiratória e incapacidade de engolir líquidos também justificam retorno imediato.\n\n> **Na prova:** diante de ==faringite exsudativa e exantema durante o uso de amoxicilina==, procure fadiga e aumento dos linfonodos antes de pensar em ampliar o antibiótico.",
+  "correta": "**C: Mononucleose infecciosa. Sintomáticos.** A idade, a semana de febre, a fadiga, os linfonodos e a falha da amoxicilina formam o quadro clássico do adolescente [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]. O exantema durante o uso do antibiótico reforça a suspeita [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1950]]. A consulta deve incluir orientação sobre hidratação, restrição temporária de esportes e sinais de alarme.",
+  "incorretas": {
+   "A": "**Faringite estreptocócica e troca por amoxicilina com clavulanato.** A amoxicilina já é uma das primeiras escolhas para o estreptococo do grupo A [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 8, p. 857]]. Associar clavulanato manteria a exposição à amoxicilina sem explicar a fadiga intensa, o edema palpebral e o exantema.",
+   "B": "**Doença de KAWASAKI.** Febre prolongada, exantema e linfonodos aumentados aparecem nessa vasculite. O exsudato faríngeo é atípico e faltam dados como conjuntivite bilateral sem secreção, fissuras labiais e alterações das extremidades. O conjunto é mais compatível com mononucleose.",
+   "D": "**Difteria.** A placa típica é aderente e acinzentada, podendo avançar além das tonsilas. A descrição de exsudato sem pseudomembrana em um adolescente com fadiga e erupção após amoxicilina favorece outra causa. Na suspeita de difteria respiratória, a penicilina isolada também seria insuficiente, pois é necessário avaliar imediatamente o uso da antitoxina.",
+   "E": "**Faringite por Haemophilus e ceftriaxona.** A falta de resposta em três dias exige reavaliar a etiologia. Ela não demonstra infecção por Haemophilus nem justifica ceftriaxona empírica nesse adolescente. Fadiga progressiva, linfonodos cervicais e edema palpebral apontam para uma síndrome viral sistêmica."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed., vol. 1",
+    "capitulo": "Seção 20, cap. 5 e 13",
+    "pagina": "p. 1889, 1890, 1892 e 1950"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed., vol. 2",
+    "capitulo": "Seção 28, cap. 8",
+    "pagina": "p. 857"
+   },
+   {
+    "livro": "Centers for Disease Control and Prevention",
+    "edicao": "Edição digital",
+    "capitulo": "About Infectious Mononucleosis",
+    "pagina": "Treatment and recovery"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "44": {
+  "alerta": "O valor de corte da IRT varia com o serviço: a questão usa 110 ng/mL, e o Tratado cita 70 ng/mL como padrão habitual [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. O resultado do caso está alterado nos dois critérios, e a conduta é a mesma.",
+  "conceito": "### Duas amostras alteradas no teste do pezinho\n\nA mãe chega com o resultado na mão e pergunta se o filho tem fibrose cística. Ele mama, ganha peso e não tosse. O exame veio alterado duas vezes. O que já é possível dizer à família e qual exame deve ser pedido agora?\n\n### O que o teste do pezinho mediu\n\nO tripsinogênio é o precursor de uma enzima digestiva produzida pelo pâncreas. Na fibrose cística, secreções espessas podem obstruir os ductos pancreáticos e favorecer a passagem desse precursor para o sangue [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. O teste mede o **tripsinogênio imunorreativo**, que aparece nos laudos como IRT ou TIR.\n\nUma primeira medida elevada pode ocorrer em recém-nascidos sem a doença. Por isso, no protocolo que utiliza duas dosagens, o segundo resultado orienta a necessidade de confirmação.\n\n1. **Primeira IRT acima do corte:** repetir em até 30 dias de vida.\n2. **Segunda IRT ainda acima do corte:** teste do suor.\n3. **Teste do suor alterado:** repetir em outro dia para confirmar [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]].\n\nO ponto de corte pode variar entre programas de triagem. Use o valor informado no laudo. Uma queda pequena da primeira para a segunda amostra continua exigindo investigação se ambas as medidas permanecem elevadas.\n\n### Por que o suor?\n\nA doença nasce de um defeito na **proteína CFTR**, que regula a passagem de sal e água pela superfície das células. No pulmão, a falha resseca o muco e atrapalha os cílios que deveriam varrê-lo. Pâncreas, intestino, fígado e glândulas também sofrem [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 890]].\n\nNo suor, o mesmo defeito aparece como excesso de cloro. É uma pista que se mede sem agulha. A pele do braço recebe pilocarpina, substância que estimula o suor, com ajuda de uma corrente elétrica fraca. Coleta-se o suor e dosa-se o cloro.\n\nA ==dosagem quantitativa do cloreto no suor== é o método de escolha para a etapa diagnóstica. A condutividade do suor avalia um conjunto de íons e pode ser usada como triagem. Se vier alterada, falta medir o cloreto especificamente.\n\n### Como conversar com a família?\n\nExplique que a ==triagem identifica quem precisa de investigação==. Ainda é cedo para afirmar que o bebê tem fibrose cística. A ausência de sintomas é uma boa oportunidade para esclarecer o diagnóstico antes que surjam dificuldade de ganho de peso ou manifestações respiratórias.\n\nCombine o encaminhamento para um serviço habilitado, registre a data do retorno e confirme se a família conseguiu realizar o exame. Um resultado inconclusivo também requer seguimento.\n\n> **Na prova:** duas IRT acima do corte no protocolo de duas amostras indicam teste do suor. A terceira dosagem de IRT não faz parte desse fluxo.",
+  "correta": "**B: Teste do suor medindo o cloro.** Com a segunda dosagem persistindo acima da referência, a triagem terminou. O próximo exame é o indicado para investigação diagnóstica [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]].\n\nA alternativa especifica \"medindo o cloro\", e a escolha das palavras importa. A dosagem quantitativa do cloreto é o procedimento de escolha, enquanto a condutividade ainda é triagem [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 896]]. Os resultados de 160 e 150 ng/mL superam a referência de 110 ng/mL do laboratório.",
+  "incorretas": {
+   "A": "**Antibiótico profilático.** A elevação de IRT reflete uma possível alteração pancreática e não identifica uma infecção bacteriana. O bebê está saudável e a etapa pendente é confirmar ou afastar a fibrose cística. Uma indicação de antimicrobiano exigiria avaliação clínica própria.",
+   "C": "**Terceira dosagem de IRT após um mês.** A repetição tinha indicação quando havia apenas uma primeira amostra alterada. A segunda coleta já confirmou a persistência do resultado acima do corte. Adiar o encaminhamento para outra dosagem atrasa a etapa diagnóstica e ultrapassa a janela da triagem neonatal.",
+   "D": "**Reposição de enzimas pancreáticas.** As enzimas ajudam pacientes com insuficiência pancreática exócrina a digerir e absorver nutrientes. A elevação isolada do tripsinogênio na triagem não estabelece insuficiência pancreática. É necessário esclarecer o diagnóstico e avaliar a função pancreática.",
+   "E": "**Internação para investigação.** O recém-nascido a termo está clinicamente bem e pode realizar a investigação em serviço ambulatorial habilitado. Desidratação, obstrução intestinal ou desconforto respiratório mudariam a urgência e o local do atendimento. A triagem positiva sozinha não exige internação."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed., vol. 2",
+    "capitulo": "Seção 29, cap. 1 (Fibrose cística)",
+    "pagina": "p. 889, 890 e 896"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "2024",
+    "capitulo": "Protocolo Clínico e Diretrizes Terapêuticas da Fibrose Cística",
+    "pagina": "Diagnóstico, p. 15"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "45": {
+  "alerta": "O enunciado diz que não há fatores de risco, mas mãe O com filho B e icterícia antes de 24 horas são fatores de risco pela Tabela 4 do cap. 13 do Tratado (p. 965). O gabarito C é mantido e concorda com o livro.",
+  "conceito": "Dezoito horas de vida, icterícia no rosto, bebê ativo e mamando bem. A aparência tranquila convida a esperar. Antes de decidir, confira a idade exata em que a família ou a equipe percebeu a mudança de cor.\n\n### Por que o horário importa?\n\nAo nascer, a placenta deixa de cuidar da bilirrubina do feto, e o fígado do recém-nascido assume uma tarefa para a qual ainda está imaturo. A icterícia fisiológica costuma aparecer depois do primeiro dia. A ==icterícia nas primeiras 24 horas== exige avaliação clínica e laboratorial imediata, mesmo restrita à face [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 962]].\n\nA icterícia costuma progredir da cabeça para os pés. A percepção varia com a luz do ambiente, a cor da pele e a experiência de quem examina [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 965 e 966]]. A área amarelada ajuda a reconhecer o problema, mas não fornece uma concentração sérica confiável para iniciar o tratamento.\n\n### Mãe O, filho B\n\nNa combinação de mãe O e filho A ou B, anticorpos maternos da classe IgG podem atravessar a placenta e reconhecer antígenos nas hemácias do bebê. A destruição dessas hemácias aumenta a produção de bilirrubina indireta. O fato de mãe e filho serem Rh positivos não elimina a possibilidade de ==hemólise por incompatibilidade ABO== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 964]].\n\n### O que pedir\n\n| Exame | O que responde |\n|---|---|\n| Bilirrubina total e frações | quanto há e de que tipo |\n| Hemoglobina, hematócrito, morfologia e reticulócitos | há hemólise e anemia? há esferócitos? |\n| Tipagem ABO e Rh de mãe e bebê | qual a incompatibilidade possível |\n| COOMBS direto | há anticorpo nas hemácias do bebê? |\n| Teste do eluato, se mãe O | há anti-A ou anti-B ligado às hemácias? |\n\nEsses exames ajudam a caracterizar a hiperbilirrubinemia e a investigar sua causa [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 966]]. Um COOMBS direto negativo não exclui todas as causas de hemólise. Considere também a evolução da concentração de bilirrubina e o hemograma.\n\n### Como decidir sobre a fototerapia?\n\nUse a bilirrubina total sérica e o limiar correspondente à idade em horas, à idade gestacional e aos fatores de neurotoxicidade. A incompatibilidade sanguínea indica possibilidade de doença hemolítica, que precisa ser investigada.\n\n> **Na prova:** em um bebê amarelo às 18 horas, meça a bilirrubina agora. A urgência da coleta está definida pelo horário. A necessidade de tratar depende do resultado.",
+  "correta": "**C: colher exames para avaliar incompatibilidade ABO e decidir sobre fototerapia.** A icterícia precoce exige quantificação imediata da bilirrubina e investigação de hemólise. A mãe é O positivo e o recém-nascido é B positivo. Essa combinação ajuda a escolher os exames, mas ainda falta conhecer a bilirrubina sérica para aplicar o limiar de tratamento.",
+  "incorretas": {
+   "A": "**Aguardar 24 horas para avaliar exsanguineotransfusão.** Esperar seis horas pode permitir progressão importante se houver hemólise. A troca sanguínea é reservada a situações graves, conforme a concentração de bilirrubina e os sinais de encefalopatia. A descrição não fornece elementos para colocá-la como primeira decisão.",
+   "B": "**Observar até a alta.** O bebê está ativo, mama e já eliminou mecônio. Esses dados são favoráveis, porém a icterícia visível antes do primeiro dia completo é suficiente para indicar dosagem imediata. A reavaliação antes da alta deve levar em conta esse primeiro resultado.",
+   "D": "**Suspender o aleitamento.** A hiperbilirrubinemia por ingestão insuficiente costuma se associar a dificuldade de transferência de leite e perda excessiva de peso. O exame descreve mamadas eficazes e início muito precoce da icterícia. Cabe apoiar a amamentação enquanto se investiga a causa.",
+   "E": "**Fototerapia imediata com exames só após seis horas.** A exposição à luz pode ser necessária, mas o caso ainda não informa a concentração sérica de bilirrubina. A coleta inicial permite avaliar o limiar específico para as 18 horas de vida e acompanhar a resposta se houver indicação de fototerapia."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed., vol. 1",
+    "capitulo": "Seção 10, cap. 13 (Icterícia neonatal)",
+    "pagina": "p. 962 a 966"
+   },
+   {
+    "livro": "American Academy of Pediatrics",
+    "edicao": "2022",
+    "capitulo": "Clinical Practice Guideline Revision, Management of Hyperbilirubinemia",
+    "pagina": "Recomendações 3, 4 e 10"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "46": {
+  "alerta": "A alternativa E reúne as medidas preventivas relevantes. A obrigação assistencial é avaliar e oferecer cada intervenção conforme o tempo de exposição, o risco de gravidez, o estado vacinal e a indicação clínica. O enunciado não fornece esses dados. A prescrição precisa ser individualizada e explicada à adolescente, respeitando seu consentimento.",
+  "conceito": "### Violência sexual na adolescência: o que precisa acontecer no primeiro atendimento?\n\nA violência sexual recente é uma urgência. Acolha a adolescente em ambiente reservado, verifique se está segura e identifique lesões ou outras necessidades imediatas. Explique cada etapa do atendimento antes de examinar e evite que precise repetir a história para vários profissionais. A assistência independe de boletim de ocorrência ou de laudo pericial [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 10, p. 1817]].\n\n### Quais medidas têm prazo?\n\nPerguntar quando ocorreu a exposição ajuda a oferecer intervenções que perdem eficácia com o passar do tempo. A história deve se limitar ao que é necessário para orientar o cuidado.\n\n| Medida | Quando considerar |\n| --- | --- |\n| Profilaxia pós-exposição ao HIV (PEP) | Iniciar o mais cedo possível, até 72 horas, por 28 dias |\n| Anticoncepção de emergência | Se houver risco de gravidez, oferecer o quanto antes, até cinco dias |\n| Prevenção de IST não virais | Avaliar e oferecer já no primeiro atendimento |\n| Hepatite B | Conferir vacinação, iniciar ou completar o esquema e avaliar imunoglobulina |\n\nA ==PEP para HIV tem prazo máximo de início de 72 horas== [[PCDT de Infecções Sexualmente Transmissíveis, p. 179]]. A anticoncepção de emergência tem janela diferente [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 10, p. 1818]]. Mesmo quando uma janela já passou, as demais medidas de cuidado continuam necessárias.\n\n### A coleta de exames substitui a prevenção?\n\nAs sorologias iniciais ajudam a conhecer a condição da adolescente no momento do atendimento. Um resultado negativo logo após a violência pode preceder a detecção de uma infecção recente. Por isso, organize o seguimento e a repetição dos testes quando indicada. Para hepatite B, avalie a suscetibilidade e a exposição antes de definir a necessidade de imunoglobulina [[PCDT de Infecções Sexualmente Transmissíveis, p. 178]].\n\nAlém da comunicação ao Conselho Tutelar, a notificação à vigilância de saúde é ==imediata, em até 24 horas== [[PCDT de Infecções Sexualmente Transmissíveis, p. 176]]. Planeje acompanhamento clínico, psicológico e social e articule a rede de proteção.\n\n> **Na prova:** diferencie exames que registram a situação inicial de intervenções que podem prevenir uma infecção ou gestação decorrente da violência.",
+  "correta": "**E: avaliar e oferecer profilaxia para IST não virais, HIV e hepatite B, além de anticoncepção de emergência.** É a opção que contempla o conjunto de riscos do atendimento inicial. Para esta adolescente, é necessário esclarecer o tempo decorrido, as características da exposição e a situação vacinal, explicar as opções e iniciar as medidas indicadas sem atraso.",
+  "incorretas": {
+   "A": "**Pesquisa de sífilis e outras IST.** É parte importante do atendimento. O exame inicial pode identificar uma infecção já presente e orientar o seguimento. Como uma infecção adquirida muito recentemente pode ainda não ser detectada, limitar o cuidado à coleta perde a oportunidade de prevenção.",
+   "B": "**Marcadores virais de hepatites.** A investigação sorológica ajuda a estabelecer o estado inicial e a necessidade de acompanhamento. Também é preciso conferir a proteção contra hepatite B e definir a indicação de vacina e imunoglobulina. A coleta isolada deixa sem avaliação os demais riscos da exposição.",
+   "C": "**Prescrição de analgesia.** A dor deve ser pesquisada e tratada quando presente. Analgésicos podem trazer alívio importante para uma adolescente com lesões dolorosas, mas a indicação depende da avaliação. Mesmo na ausência de dor, o acolhimento, a proteção e as medidas preventivas são necessários.",
+   "D": "**Confirmação por exame ginecológico.** O exame pode identificar lesões e orientar o tratamento quando indicado e consentido. Um exame normal não exclui violência sexual. Condicionar as profilaxias ou a notificação à demonstração de lesão física atrasaria o cuidado e poderia causar nova violência à adolescente."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed., vol. 2",
+    "capitulo": "Seção 36, cap. 10",
+    "pagina": "p. 1817 e 1818"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "PCDT-IST, cap. 17 (Violência sexual e IST)",
+    "pagina": "p. 175 a 179"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "Saúde de A a Z",
+    "capitulo": "Profilaxia Pós-Exposição",
+    "pagina": "Medidas de emergência e acompanhamento"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "47": {
+  "conceito": "### Ferro na puericultura: quando começa a prevenção?\n\nNa primeira consulta, a família quer saber se o bebê que recebe apenas leite materno já precisa de ferro. Antes de responder, confira a idade gestacional, o peso de nascimento, a alimentação e a presença de condições que possam reduzir os estoques do mineral.\n\nGrande parte da transferência de ferro da mãe para o feto ocorre no último trimestre da gestação [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 2, p. 706]]. O bebê nascido a termo, com peso adequado e sem fatores de risco costuma contar com essas reservas durante os primeiros meses. No prematuro, o tempo disponível para acumular ferro foi menor e a necessidade de suplementação pode surgir mais cedo.\n\n### O que muda aos 6 meses?\n\nO crescimento rápido aumenta a necessidade de ferro para a produção de hemoglobina e para o desenvolvimento da criança. Por volta dos 6 meses, a alimentação complementar começa a fornecer novas fontes do mineral. Nessa mesma idade, o lactente saudável descrito inicia a ==suplementação profilática de ferro==.\n\n| Perfil da criança | Quando começar a prevenção medicamentosa |\n| --- | --- |\n| Nascida a termo, peso adequado, saudável | Aos 6 meses |\n| Prematura ou com baixo peso ao nascer | Aos 30 dias, em esquema próprio |\n| Anemia já diagnosticada | Investigar a causa e instituir tratamento específico |\n\nA atualização da SBP de 2026 orienta, para lactentes saudáveis nascidos a termo com peso adequado, dois ciclos de três meses de uso diário, com início preferencial aos 6 e aos 12 meses [[Prevenção da Deficiência de Ferro, p. 13 e 14]]. O esquema de prematuros e crianças com baixo peso segue recomendações específicas conforme o peso de nascimento.\n\n### Como orientar a alimentação?\n\nMantenha o aleitamento materno e inclua alimentos ricos em ferro, como carnes e feijões, nas refeições principais. A oferta regular desses alimentos complementa a prevenção medicamentosa. Na consulta de retorno, pergunte como a criança aceita as refeições e como a família está administrando o suplemento.\n\n> **Na prova:** marque as expressões ==a termo, peso adequado e sem fatores de risco==. Elas identificam a criança para a qual o começo da alimentação complementar coincide com o início da profilaxia.",
+  "correta": "**A: aos 6 meses.** O lactente está em aleitamento materno exclusivo, nasceu a termo com peso adequado e não apresenta fatores adicionais de risco. A recomendação de iniciar aos 180 dias aparece no Tratado da SBP [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 778]]. A atualização de 2026 manteve essa idade de início [[Prevenção da Deficiência de Ferro, p. 14]].",
+  "incorretas": {
+   "B": "**Aos 4 meses.** A idade pode lembrar recomendações de outras sociedades para bebês em aleitamento materno. Na orientação brasileira utilizada para o perfil descrito, o aleitamento exclusivo em uma criança saudável nascida a termo permite programar o início da suplementação para os 6 meses.",
+   "C": "**Aos 3 meses.** O Tratado da SBP descreve início aos 90 dias para determinados lactentes em aleitamento materno com fatores de risco. A questão informa expressamente que esses fatores estão ausentes. Ao revisar materiais de anos diferentes, confira a população à qual cada recomendação se aplica.",
+   "D": "**Aos 2 meses.** A consulta nessa idade permite acompanhar crescimento, revisar a alimentação e conferir as condições de nascimento. O calendário de consultas e vacinas não determina o início da profilaxia de ferro. O bebê apresentado permanece no grupo saudável com início previsto aos 6 meses.",
+   "E": "**Aos 30 dias de vida.** Essa é a referência para prematuros ou crianças com baixo peso ao nascer, que necessitam de esquema próprio pela menor reserva inicial e pela demanda de crescimento. O nascimento a termo com peso adequado e sem fatores de risco afasta esse enquadramento."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed., vol. 2",
+    "capitulo": "Seção 27, cap. 2 e 10",
+    "pagina": "p. 706 e 778"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria",
+    "edicao": "Atualização 2026",
+    "capitulo": "Recomendações para o tratamento e prevenção da deficiência de ferro e anemia ferropriva em lactentes",
+    "pagina": "p. 13 e 14"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "48": {
+  "conceito": "### O que os olhos e a boca revelam sobre a alimentação?\n\nUma adolescente passou a comer apenas alimentos crus, está sem carne há um ano e agora relata cansaço, perda do apetite e incômodo com a luz. Na boca, há **queilite angular**, com fissuras inflamadas nos cantos dos lábios. Antes de atribuir todos os sintomas a uma única carência, separe os achados de mucosa, olhos e sangue.\n\nO complexo B reúne oito vitaminas hidrossolúveis que participam como coenzimas de vários processos metabólicos. Em uma alimentação muito restrita, a deficiência de uma delas pode coexistir com a de outras [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 4, p. 429]].\n\n### Que sinais orientam a hipótese?\n\n| Achado do caso | Vitamina do complexo B a considerar |\n|---|---|\n| queilite, fotofobia | B2 (riboflavina): fotofobia, queilite, glossite e vascularização da córnea |\n| perda do apetite | B1 (tiamina): o beribéri inclui anorexia, neurite, edema e insuficiência cardíaca |\n| lábios, língua e pele | B6 (piridoxina) também cursa com queilite, glossite e dermatite |\n| cansaço e palidez | B12 e folato: anemia megaloblástica [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 4, p. 431]] |\n\nO par ==fotofobia e queilite angular== é particularmente sugestivo de deficiência de riboflavina [[Tratado SBP, 6ª ed., vol. 2, seção 24, cap. 4, p. 430]]. A fotofobia é o incômodo provocado pela luz. Ela difere da dificuldade de enxergar quando o ambiente escurece, que sugere deficiência de vitamina A.\n\n### Como investigar a palidez?\n\nA queilite pode acompanhar anemias carenciais. Uma dieta que restringe produtos de origem animal exige investigar também ingestão e suplementação de vitamina B12 [[Pronto-Socorro USP, 4ª ed., cap. 62, p. 1156 e 1157]]. Peça à adolescente que descreva um dia de alimentação, incluindo fontes de proteína, ovos, laticínios, alimentos fortificados e suplementos.\n\nA retirada de carnes, isoladamente, não determina qual nutriente está em falta. É a combinação de ==restrição alimentar, emagrecimento e manifestações em vários sistemas== que aumenta a preocupação com deficiência múltipla. O hemograma ajuda a verificar se há anemia e a definir a investigação seguinte.\n\nO nistagmo exige avaliação neurológica e ocular. A frequência respiratória de 40 por minuto também merece reavaliação imediata, mesmo com saturação de 96%. Esses achados não devem ser atribuídos automaticamente à dieta.\n\n> **Na prova:** comece pelo sinal mais discriminativo. Cansaço e palidez admitem várias causas. A associação de lesão nos cantos da boca com intolerância à luz orienta para a riboflavina.",
+  "correta": "**D: vitaminas do complexo B.** A combinação de fotofobia e queilite é descrita na deficiência de riboflavina (B2), a anorexia pode acompanhar a deficiência de tiamina (B1) e o cansaço com palidez justifica investigar anemia por falta de B12 ou folato. O conjunto sustenta a hipótese de carências do grupo, sem confirmar todas elas individualmente.",
+  "incorretas": {
+   "A": "**Vitamina A.** O comprometimento ocular é uma pista relevante. Na deficiência de vitamina A, porém, são mais característicos a dificuldade de adaptação ao escuro e o ressecamento conjuntival. A fotofobia acompanhada de queilite angular favorece deficiência de riboflavina.",
+   "B": "**Zinco e cobre.** A deficiência de cobre pode produzir anemia e a de zinco pode afetar pele, apetite e crescimento. A dieta restritiva torna possível a falta de minerais, mas essa dupla não reúne com a mesma precisão as fissuras labiais e a sensibilidade aumentada à luz.",
+   "C": "**Zinco e selênio.** Uma alimentação pouco variada merece avaliação de micronutrientes. Achados como dermatite periorificial, alopecia e dificuldade de cicatrização aumentariam a suspeita de deficiência de zinco. O padrão de manifestações oculares e orais descrito é mais típico da deficiência de B2.",
+   "E": "**Vitamina D.** A carência pode causar fraqueza muscular, dor óssea e prejuízo da mineralização. A fraqueza isolada é pouco específica. Não há descrição de um quadro ósseo que explique o restante dos achados, especialmente as lesões nos cantos da boca associadas à fotofobia."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed., vol. 2",
+    "capitulo": "Seção 24, cap. 4 e 9",
+    "pagina": "p. 429 a 431 e 479"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed.",
+    "capitulo": "Cap. 62",
+    "pagina": "p. 1156 e 1157"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "49": {
+  "conceito": "### Como reconhecer a trissomia do 18 no berçário\n\nUm bebê de termo que pesa 1.800 g já nasceu muito pequeno para a idade gestacional. A dificuldade de sucção pode agravar o déficit de crescimento depois do parto, mas a história começa antes da primeira mamada. Quando há também alterações na forma do crânio, do tórax e das extremidades, vale procurar uma síndrome que explique esse conjunto. Tanto na trissomia do 13 quanto na do 18 pode haver restrição de crescimento antes e depois do nascimento. [[Nelson, 22ª ed., cap. 57, p. 362]]\n\n### Observe quais dedos ficam por cima\n\nA camptodactilia descreve a flexão persistente de um dedo. Na síndrome de EDWARDS, a mão fechada tem um desenho muito característico. O ==indicador fica sobre o dedo médio e o mínimo sobre o anular==. Para visualizar a descrição em números, comece a contar pelo polegar. O segundo dedo cobre o terceiro e o quinto cobre o quarto. [[Nelson, 22ª ed., cap. 57, p. 362]]\n\nNos pés, o calcâneo saliente e a convexidade da planta lembram a base curva de uma cadeira de balanço. A figura clássica da trissomia do 18 reúne justamente o perfil com occipício proeminente e orelhas malformadas, a mão com sobreposição de dedos e o ==pé em cadeira de balanço==. [[Nelson, 22ª ed., cap. 57, p. 363]]\n\n### Compare os achados que ajudam a separar as trissomias\n\n| Trissomia | O que procurar na cabeça e na face | O que chama atenção no restante do exame |\n| --- | --- | --- |\n| 13, PATAU | Microftalmia, fenda labial ou palatina, defeitos do couro cabeludo | Polidactilia |\n| 18, EDWARDS | Occipício proeminente, fendas palpebrais estreitas e micrognatia | Esterno curto, dedos sobrepostos e planta convexa |\n| 21, DOWN | Occipício achatado e fendas palpebrais inclinadas para cima | Hipotonia e prega palmar transversa única |\n\nUma cardiopatia congênita pode acompanhar qualquer uma das três. Até a sobreposição de dedos pode ocorrer na trissomia do 13. Por isso, ganha importância a associação da postura específica das mãos com o formato dos pés e o ==esterno curto==. [[Nelson, 22ª ed., cap. 57, p. 362]] [[Nelson, 22ª ed., cap. 57, p. 366]]\n\n> **Na prova:** ao ler “occipício proeminente”, confira as mãos e os pés. Se os dois dedos das bordas cobrem os centrais e a planta é convexa, pense em EDWARDS.",
+  "correta": "**D: síndrome de EDWARDS.** O recém-nascido tem o padrão de sobreposição do segundo e do quinto dedos típico da trissomia do 18. O perfil do crânio, as fendas palpebrais pequenas, o esterno curto e os calcâneos salientes reforçam a mesma hipótese. O baixo peso a termo também é compatível com a restrição de crescimento dessa síndrome. [[Nelson, 22ª ed., cap. 57, p. 362]]",
+  "incorretas": {
+   "A": "**Síndrome de DOWN.** A idade materna avançada pode levar à lembrança da trissomia do 21. No exame, porém, esperaríamos hipotonia, face plana, fendas palpebrais inclinadas para cima e occipício achatado. Aqui a região posterior do crânio é proeminente. [[Nelson, 22ª ed., cap. 57, p. 366]]",
+   "B": "**Síndrome de PATAU.** A trissomia do 13 também cursa com baixo peso e pode haver sobreposição de dedos. Polidactilia, microftalmia e defeitos do couro cabeludo favoreceriam essa hipótese. A posição precisa dos dedos associada ao esterno curto favorece EDWARDS. [[Nelson, 22ª ed., cap. 57, p. 362]]",
+   "C": "**Síndrome de TURNER.** A baixa estatura faz parte do quadro e pode haver implantação baixa dos cabelos. O déficit de crescimento isolado tem pouca capacidade de distinguir essas síndromes. A combinação de mãos fechadas com sobreposição característica e pés em cadeira de balanço aponta para a trissomia do 18. [[Nelson, 22ª ed., cap. 56, p. 350]] [[Nelson, 22ª ed., cap. 56, p. 351]]",
+   "E": "**Síndrome de CORNELIA DE LANGE.** A presença de sobrancelhas que se encontram na linha média, narinas antevertidas e aumento dos pelos corporais ajudaria a reconhecê-la. Pode haver defeitos de redução dos membros superiores, bem diferentes da postura descrita nas mãos deste bebê. [[Nelson, 22ª ed., cap. 56, p. 350]] [[Nelson, 22ª ed., cap. 56, p. 351]]"
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 56 (Developmental Delay and Intellectual Disability), tabela 56.5",
+    "pagina": "p. 350-351"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 57 (Down Syndrome and Other Abnormalities of Chromosome Number), tabelas 57.1 e 57.3 e figura 57.1",
+    "pagina": "p. 362-363 e 366"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "50": {
+  "conceito": "### Quando tirar o prematuro da incubadora para o contato pele a pele?\n\nO primeiro passo é avaliar como o bebê está respirando e se a circulação está estável. A incubadora aquecida e a sonda gástrica chamam atenção, mas o bebê de 1.300 g respira em ar ambiente e recebe a dieta pelo tubo digestivo, sem hidratação venosa. Esse é um bom momento para ajudar a mãe a segurá-lo em ==posição canguru==. [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 3, p. 732]]\n\n### As três etapas\n\n| Etapa | Onde | O que marca |\n|---|---|---|\n| 1ª | pré-natal de risco, parto, UTI neonatal ou cuidado intermediário | contato precoce, respeitando as condições clínicas |\n| 2ª | unidade de cuidado intermediário canguru (UCINCa) | mãe e bebê juntos de forma contínua, canguru pelo maior tempo possível |\n| 3ª | casa | alta com seguimento compartilhado |\n\nO Método Canguru abrange as três etapas. A posição canguru, em que o bebê fica na vertical em contato pele a pele com o peito do pai ou da mãe, já pode ser praticada na primeira. O Ministério da Saúde recomenda iniciá-la o mais cedo possível, conforme a avaliação do recém-nascido. [[Atenção Humanizada ao Recém-Nascido, p. 5]]\n\n### Para que serve o limite de peso?\n\nPara a segunda etapa, o Ministério da Saúde pede do bebê estabilidade clínica, ==nutrição enteral plena e peso mínimo de 1.250 g==. A equipe também avalia as condições da mãe para ficar com o filho e participar do cuidado. Esses critérios orientam a passagem para a unidade canguru. Seria um erro usar o peso de 1.250 g como requisito para o primeiro contato pele a pele. [[Atenção Humanizada ao Recém-Nascido, p. 9]]\n\nO bebê pode receber toda a nutrição pelo tubo digestivo mesmo sem conseguir sugar toda a dieta no peito. O leite que chega ao estômago pela sonda conta como dieta enteral. Nessa fase, manter a proximidade favorece o vínculo e a produção de leite. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 8, p. 885]]\n\n### Quanto tempo ficar?\n\nA equipe ajuda a acomodar a dupla com segurança, utiliza a faixa de sustentação e observa a tolerância do bebê. O recém-nascido leva algum tempo para se reorganizar após a transferência. Por isso, as diretrizes de 2019 orientam planejar sessões de pelo menos uma hora, preferindo duas horas ou mais quando possível, sempre respeitando as condições clínicas e o conforto dos dois. [[Atenção Humanizada ao Recém-Nascido, p. 30]]\n\n> **Na prova:** diferencie a indicação de contato pele a pele dos critérios de transferência para a unidade canguru. O bebê pode começar o contato ainda na unidade convencional.",
+  "correta": "**B: colocar o bebê em posição canguru com a mãe pelo maior tempo possível.** A descrição sugere estabilidade clínica e boa tolerância à dieta enteral. A mãe deseja participar e pode receber orientação da equipe para a transferência e o posicionamento seguro. A sonda gástrica acompanha o bebê no canguru. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 8, p. 885]]",
+  "incorretas": {
+   "A": "**Colo com oxigenioterapia contínua.** O bebê já respira em ar ambiente. Se precisasse de suporte respiratório, a equipe avaliaria como mantê-lo durante o contato pele a pele com monitorização. A mudança de posição, por si só, não cria indicação de oxigênio. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 7, p. 869]]",
+   "C": "**Colo por cerca de 30 minutos.** Esse limite parece prudente para um prematuro, mas encurta a sessão justamente quando ele precisa de tempo para se organizar. O Ministério da Saúde orienta procurar o maior tempo possível, com atenção ao conforto da dupla e à tolerância clínica. [[Atenção Humanizada ao Recém-Nascido, p. 30]]",
+   "D": "**Manter o bebê na incubadora por ser prematuro.** Uma piora respiratória aguda exigiria reavaliação antes da transferência. Aqui, a prematuridade é justamente uma das razões para incentivar a aproximação com a família em condições seguras. [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 3, p. 732]]",
+   "E": "**Aconchego no ninho da incubadora.** Durante a permanência na incubadora, o ninho pode ajudar a acomodar o recém-nascido. Ele não proporciona o contato pele a pele com a mãe nem permite que ela pratique a posição sob orientação da equipe, dois objetivos do cuidado neste momento. [[Atenção Humanizada ao Recém-Nascido, p. 5]]"
+  },
+  "referencias": [
+   {
+    "livro": "Atenção Humanizada ao Recém-Nascido, Diretrizes de Cuidado, Ministério da Saúde",
+    "edicao": "2019",
+    "capitulo": "Etapas do Método Canguru e posição canguru",
+    "pagina": "p. 5, 9 e 30"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 9, cap. 3 e seção 10, cap. 7 e 8",
+    "pagina": "p. 732, 869 e 885"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "51": {
+  "conceito": "### Por que o grande lábio aumenta quando a menina chora?\n\nDurante o choro, a pressão dentro do abdome aumenta. Se houver uma comunicação aberta entre o abdome e a região inguinal, parte do conteúdo abdominal pode atravessá-la. Quando a bebê relaxa, o conteúdo pode voltar e o abaulamento diminui. A massa que desaparece à pressão leve é ==redutível==. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1610]]\n\n### Como se forma a hérnia\n\nO conduto peritoneovaginal é um prolongamento do peritônio, a membrana que forra o abdome, que atravessa a parede rumo à região genital. No menino, acompanha a descida do testículo. Na menina, acompanha o ligamento redondo e forma o **canal de NUCK**. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1609]]\n\nSe o conduto permanece aberto e admite uma alça intestinal ou um ovário, temos uma ==hérnia inguinal indireta==. Se houver apenas acúmulo de líquido, temos uma hidrocele. O exame ajuda a separar os quadros. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1613 e 1614]]\n\n| Achado | Interpretação |\n|---|---|\n| Abaulamento que surge com o choro e se reduz facilmente | Hérnia inguinal redutível |\n| Massa inguinal persistente, tensa, dolorosa e irredutível | Suspeitar de encarceramento |\n| Aumento escrotal indolor, fixo em volume e que transilumina | Pensar em hidrocele não comunicante |\n\n### Como se fecha o diagnóstico\n\nOs pais costumam ser os primeiros a ver o abaulamento, que pode não se repetir na consulta. No exame, o pediatra procura o espessamento das estruturas do canal ou o deslizamento do folheto peritoneal junto ao tubérculo púbico, o chamado **sinal da seda**. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1610]]\n\n### Por que encaminhar se a hérnia já reduziu?\n\nA redução devolve o conteúdo à cavidade abdominal, mas o trajeto continua aberto. O risco de encarceramento é maior nos primeiros seis meses de vida. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 231]]\n\nSe o conteúdo ficar preso, a hérnia está encarcerada. Se a compressão comprometer a circulação do órgão, há estrangulamento. Nas meninas, o ovário pode ficar preso e sofrer torção. Uma massa que deixa de reduzir exige ==avaliação de urgência==, mesmo que nas vezes anteriores tenha desaparecido sozinha. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1611]]\n\n> **Na prova:** a facilidade de redução permite programar a cirurgia. A indicação de corrigir a hérnia permanece.",
+  "correta": "**E: correção cirúrgica.** O enunciado entrega a variação com o choro, a localização junto ao tubérculo púbico e a redução à pressão leve. É o desenho de uma hérnia inguinal indireta, cujo diagnóstico se faz pela história e pelo exame físico [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1610]]. Como existe risco de encarceramento, maior no começo da vida, e a redução não fecha o conduto, a conduta é encaminhar para a correção eletiva [[cap. 11, p. 1611]] [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 9, p. 231]]. A idade de um mês pesa a favor de não adiar.",
+  "incorretas": {
+   "A": "**Transiluminação.** Consiste em encostar uma luz na tumoração. A passagem da luz sugere conteúdo líquido, como na hidrocele. Há limitações nos bebês pequenos, pois até uma hérnia pode transiluminar no recém-nascido. Aqui a redução à pressão leve já orienta a conduta. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1614]]",
+   "B": "**Ultrassonografia.** Pode ajudar quando o exame físico é inconclusivo ou há dúvida entre hérnia e outras massas da região inguinal. Se a hérnia estiver reduzida durante o exame, um laudo sem conteúdo no conduto pode atrasar o tratamento de quem já tem diagnóstico clínico. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1610]]",
+   "C": "**Tomografia computadorizada.** A localização e o comportamento da tumoração estão bem definidos ao exame físico. Mesmo se restasse dúvida sobre o conteúdo do canal inguinal, a ultrassonografia seria o exame complementar mais útil nessa investigação inicial. [[Urgências e emergências pediátricas 2023 Soperj, cap. 24, p. 258]]",
+   "D": "**Observação clínica.** Vale para a hidrocele não comunicante do lactente, que muitas vezes se resolve no primeiro ano pela reabsorção do líquido. Na hérnia, a redução espontânea de hoje não protege contra um episódio de encarceramento amanhã. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 11, p. 1613]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35, cap. 11",
+    "pagina": "p. 1609 a 1611, 1613 e 1614"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 9",
+    "pagina": "p. 231"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "2023",
+    "capitulo": "Cap. 24",
+    "pagina": "p. 258"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "52": {
+  "conceito": "### Como uma criança com 8.000 leucócitos pode ter neutropenia?\n\nFaça a conta com o diferencial do hemograma. Os segmentados representam apenas 12% dos 8.000 leucócitos por mm³. Como o laudo não descreve bastões, a contagem absoluta de neutrófilos é 8.000 × 0,12 = ==960 neutrófilos/mm³==. Depois de 1 ano de idade, menos de 1.500 neutrófilos/mm³ é neutropenia, classificada como moderada entre 500 e 1.000. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 690]]\n\nAgora leia o restante do hemograma junto com o exame físico.\n\n| Achado | O que ajuda a explicar |\n|---|---|\n| Hemoglobina de 7,4 g/dL | Palidez, adinamia e fadiga |\n| Plaquetas de 25.000/mm³ | Equimoses após traumas leves |\n| Neutropenia | Maior suscetibilidade a infecções, que precisam ser investigadas diante da febre |\n\nAos 5 anos, uma hemoglobina abaixo de 8 g/dL já caracteriza anemia grave. A criança tem, portanto, alterações em ==três linhagens do sangue==, apesar de uma contagem total de leucócitos que à primeira vista parece tranquilizadora. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 682]]\n\n### O que acontece na medula\n\nA leucemia linfoide aguda (LLA) nasce na medula óssea. Um clone de células progenitoras se multiplica sem controle e deixa de morrer. Esses linfoblastos ocupam o espaço e reduzem a produção de hemácias, de leucócitos normais e de plaquetas [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, p. 581]]. A infiltração da medula ajuda a entender a dor óssea, sobretudo nos membros inferiores. O acometimento de outros órgãos explica o aumento de gânglios, fígado e baço.\n\n### O detalhe do corticoide\n\nA criança já está há uma semana tomando corticoide, e a dor melhorou. Muita gente lê isso como sinal de doença reumática. O corticoide também pode mascarar as manifestações da leucemia e dificultar o diagnóstico. A combinação de dor nos membros com mais de uma alteração no hemograma exige investigar neoplasia, ==mesmo sem blastos descritos no sangue periférico==. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 1, p. 574]]\n\nO encaminhamento ao serviço especializado é imediato. O mielograma permite avaliar a presença e a morfologia dos blastos na medula. A imunofenotipagem por citometria de fluxo identifica a linhagem das células anormais. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, p. 581]]\n\n> **Na prova:** diante de uma criança com dor nos membros e equimoses, calcule os neutrófilos e confira a hemoglobina e as plaquetas antes de atribuir a dor a uma doença reumática.",
+  "correta": "**C: leucemia linfoide aguda.** O caso reúne sinais de falência medular, como anemia, neutropenia e plaquetopenia, e sinais de infiltração, como dor óssea, linfonodomegalias e hepatoesplenomegalia. A melhora da dor com corticoide não desfaz a hipótese. A suspeita clínica precisa ser confirmada pelo estudo da medula. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, p. 581]]",
+  "incorretas": {
+   "A": "**Aplasia medular.** A falência da produção de células sanguíneas também pode causar as três citopenias. Na aplasia, porém, espera-se medula hipocelular sem infiltração de células anormais. Gânglios, fígado e baço aumentados e dor óssea favorecem infiltração leucêmica. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 11, p. 788]]",
+   "B": "**Artrite reumatoide.** Na infância, a hipótese reumatológica seria a artrite idiopática juvenil. O quadro exige artrite por mais de seis semanas, excluídas outras causas. Há apenas 20 dias de dor, sem descrição de inflamação articular objetiva e com citopenias importantes. [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 2, p. 987]]",
+   "D": "**Mononucleose infecciosa.** Explicaria febre, gânglios, baço aumentado e linfocitose. Faringite e linfócitos atípicos reforçariam essa hipótese. Aqui, a dor nos membros associada a anemia grave e plaquetopenia intensa torna prioritária a investigação de leucemia. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]",
+   "E": "**Infecção viral inespecífica.** Febre e predomínio de linfócitos podem ocorrer em viroses. A associação de linfocitose com anemia, neutropenia ou plaquetopenia é um alerta para processo maligno. A criança tem as três alterações e ainda apresenta aumento expressivo do baço. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 687]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26, cap. 1 e 2",
+    "pagina": "p. 574 e 581"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 1 e 11 e seção 30, cap. 2",
+    "pagina": "p. 682, 687, 690, 788 e 987"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 5",
+    "pagina": "p. 1890"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "53": {
+  "alerta": "O gabarito A identifica o medicamento e o tempo de contato. O Tratado da SBP descreve loção a 5% e a prova cita creme a 5%, apresentação também recomendada pelos Médicos Sem Fronteiras. O esquema completo inclui reaplicação e tratamento simultâneo dos contatos.",
+  "conceito": "### Escabiose no pré-escolar\n\nEscabiose é a infestação pelo ácaro Sarcoptes scabiei, transmitido por contato direto e prolongado (pelo menos 10 minutos) ou, menos vezes, por roupas. A fêmea penetra na epiderme e põe ovos, que viram adultos em 2 semanas. O parasita e as fezes provocam hipersensibilidade, daí o prurido intenso, pior à noite [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 5, p. 1327]]. No lactente, a preferência é por axilas, palmas e plantas, e face e couro cabeludo também podem ser atingidos [[cap. 5, p. 1327]].\n\nO diagnóstico é clínico. A distribuição das lesões, a ==coceira que piora à noite== e outros casos na família são as pistas mais úteis. Vale perguntar quem mais em casa está se coçando, mesmo que a criança seja a primeira a procurar atendimento. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 5, p. 1327]]\n\n### O que muda com idade e peso?\n\n| Situação | Opção descrita pela Sociedade Brasileira de Pediatria |\n|---|---|\n| Menor de 2 meses | Enxofre precipitado |\n| Pré-escolar saudável com escabiose comum | Permetrina tópica a 5% |\n| Criança com mais de 15 kg | A ivermectina oral também pode ser considerada |\n\nO peso importa para a indicação de ivermectina oral. Para o pré-escolar de 2 anos cujo peso desconhecemos, podemos escolher a permetrina tópica. A concentração para a escabiose é de ==5%==. Aplique sobre a pele fria e seca, mantenha por **8 a 12 horas** e programe uma nova aplicação após **1 a 2 semanas**. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 5, p. 1329]]\n\n### Como evitar que a infestação volte?\n\nTodos os moradores e contatos próximos são tratados, com ou sem sintomas, ao mesmo tempo. A aplicação tópica vai em todo o corpo, inclusive couro cabeludo, virilha, genitália, entre os dedos e unhas. Roupas, lençóis e toalhas são trocados no primeiro dia e lavados com água quente (de preferência 50 °C ou mais), lavados a seco ou fechados em saco por 1 semana. A família precisa saber ainda que a coceira pode durar de 2 a 4 semanas depois do tratamento correto [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 5, p. 1330]].\n\nImagine que a criança volte à consulta uma semana depois, ainda com prurido. Pergunte como foi feita a aplicação, se a família tratou os contatos no mesmo dia e se surgiram novas lesões. A ==persistência isolada da coceira== nesse intervalo não basta para concluir que o escabicida falhou. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 5, p. 1330]]\n\n> **Na prova:** associe a permetrina a 5% a dois intervalos diferentes. Horas indicam quanto tempo o produto fica na pele. Semanas indicam quando reaplicar.",
+  "correta": "**A: permetrina creme a 5% por 8 a 12 horas.** A criança tem 2 anos, acima da faixa em que o Tratado prefere o enxofre precipitado, e o tratamento tópico evita a restrição de peso da ivermectina oral. O princípio ativo, a concentração e o tempo de contato coincidem com o esquema da SBP. A família também precisa receber orientação sobre a segunda aplicação. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 5, p. 1329]]",
+  "incorretas": {
+   "B": "**Ivermectina oral em dose única.** A dose proposta triplica a descrita pelo Tratado para escabiose, de 0,2 mg/kg por via oral, equivalente a 200 µg/kg. Além disso, o livro reserva essa opção para crianças com mais de 15 kg e relata maior eficácia quando a dose é repetida após 7 dias. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 5, p. 1329]]",
+   "C": "**Albendazol.** É um anti-helmíntico utilizado em outra dermatose parasitária, a larva migrans cutânea, que costuma formar um trajeto serpiginoso e pruriginoso após o contato com solo contaminado. A escabiose é causada por um ácaro e exige um escabicida. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 5, p. 1332]]",
+   "D": "**Lindano a 1%.** O nome aparece grafado como “lidane” na questão. Embora o lindano tenha ação escabicida, a possibilidade de neurotoxicidade torna inadequada sua escolha de rotina em uma criança pequena com opção tópica mais segura. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 1, p. 1287]]",
+   "E": "**Benzoato de benzila.** A concentração apresentada corresponde a 25%. Esse produto tem ação contra o ácaro, mas pode causar ardor e dermatite de contato. O guia de medicamentos dos Médicos Sem Fronteiras recomenda preferir a permetrina em creme a 5% para tratar a escabiose."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15, cap. 1 e 5",
+    "pagina": "p. 1287, 1327, 1329, 1330 e 1332"
+   },
+   {
+    "livro": "Médicos Sem Fronteiras, Essential Drugs",
+    "edicao": "Edição eletrônica",
+    "capitulo": "Permethrin 5%, cream",
+    "pagina": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/permethrin-5-cream-16687201.html"
+   },
+   {
+    "livro": "Médicos Sem Fronteiras, Essential Drugs",
+    "edicao": "Edição eletrônica",
+    "capitulo": "Benzyl benzoate, lotion",
+    "pagina": "Indications e Precautions, https://medicalguidelines.msf.org/en/viewport/EssDr/english/benzyl-benzoate-lotion-16687167.html"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "55": {
+  "conceito": "### Como um verme no intestino pode causar palidez e inchaço?\n\nNa ancilostomíase, o verme adulto se prende à mucosa do intestino delgado e se alimenta de sangue. Os dois agentes clássicos são **Ancylostoma duodenale** e **Necator americanus**. As larvas de Necator penetram pela pele em contato com solo contaminado e os adultos se instalam no duodeno e no jejuno. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2017 e 2018]]\n\nO problema pode passar despercebido porque a perda diária provocada por um único verme é pequena. O efeito se acumula com o número de parasitas e o tempo de infecção. Quanto maior a carga parasitária, mais difícil fica repor tudo o que se perde pela mucosa. [[Nelson, 22ª ed., cap. 338, p. 2201]]\n\n### O que se perde com o sangue?\n\n**Ferro.** Cada hemácia perdida leva consigo a hemoglobina e o ferro que ela contém. Se as perdas superarem a reposição pela dieta, as reservas diminuem até faltar ferro para fabricar hemoglobina. É assim que o hematofagismo dos ancilostomídeos causa ==anemia ferropriva==. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2018]]\n\n**Proteínas.** A lesão da mucosa também permite a saída de proteínas do plasma para o intestino. Nas infecções intensas pode haver ==hipoproteinemia com hipoalbuminemia==. A albumina ajuda a reter água no espaço vascular. Quando sua concentração cai muito, a pressão oncótica do plasma diminui, favorecendo a passagem de água para os tecidos e o aparecimento de edema. [[Nelson, 22ª ed., cap. 338, p. 2201]]\n\n### Como diferenciar as complicações das parasitoses\n\n| Parasita | Mecanismo | Complicação característica |\n|---|---|---|\n| Ancylostoma ou Necator | Fixação à mucosa e perda de sangue | Anemia ferropriva e perda de proteínas |\n| Ascaris lumbricoides | Acúmulo de vermes na luz intestinal | Suboclusão ou obstrução intestinal |\n| Ascaris lumbricoides | Migração para as vias biliares ou pancreáticas | Colecistite ou pancreatite |\n| Entamoeba histolytica | Disseminação extraintestinal | Abscesso hepático |\n\nA diferença entre os dois primeiros mecanismos ajuda a explicar por que vermes que vivem no intestino delgado produzem complicações tão distintas. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2018]] [[Nelson, 22ª ed., cap. 337, p. 2199]]\n\n> **Na prova:** associe o ancilostomídeo à perda crônica de sangue. Lembre-se das hemácias para explicar a anemia e do plasma para explicar a perda de proteínas.",
+  "correta": "**E: anemia e hipoproteinemia.** A fixação do verme à mucosa e a alimentação à custa do sangue do hospedeiro provocam perdas repetidas de ferro e proteínas plasmáticas. Nas crianças com infecção intensa, a deficiência de ferro pode coexistir com edema por hipoalbuminemia. Essa associação explica por que vale tratar a infecção mesmo quando a criança não tem dor abdominal importante. [[Nelson, 22ª ed., cap. 338, p. 2201]]",
+  "incorretas": {
+   "A": "**Colecistite aguda e hepatite.** O acometimento da vesícula por um verme intestinal lembra a migração de Ascaris para as vias biliares. Na ancilostomíase, os adultos permanecem aderidos à mucosa do intestino delgado e a complicação típica decorre da perda de sangue nesse local. [[Nelson, 22ª ed., cap. 337, p. 2199]]",
+   "B": "**Pancreatite aguda e esplenomegalia.** A pancreatite pode ocorrer quando um áscaris migra para o ducto pancreático. A anemia da ancilostomíase decorre de perda intestinal crônica de ferro, de modo que o aumento do baço também não é uma consequência esperada desse mecanismo. [[Nelson, 22ª ed., cap. 337, p. 2199]]",
+   "C": "**Abscesso hepático e sepse.** Entre as parasitoses, o abscesso hepático é uma manifestação extraintestinal importante da amebíase invasiva. O processo envolve disseminação para o fígado, diferente da perda progressiva de nutrientes produzida pelos ancilostomídeos na mucosa intestinal. [[Nelson, 22ª ed., cap. 327, p. 2148]]",
+   "D": "**Obstrução intestinal e inapetência.** A inapetência é pouco específica. A pista mais útil é a obstrução mecânica por um emaranhado de vermes, complicação clássica da ascaridíase com alta carga parasitária. O ancilostomídeo causa dano principalmente ao se alimentar de sangue. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2018]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 20 (Parasitoses intestinais)",
+    "pagina": "p. 2017 e 2018"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 327 (Amebiasis), 337 (Ascariasis) e 338 (Hookworms)",
+    "pagina": "p. 2148, 2199 e 2201"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "56": {
+  "alerta": "A banca marcou B como incorreta. A alternativa D também é contestável, pois restringe a esquizofrenia infantil quase exclusivamente à linguagem e ao pensamento e minimiza as alterações motoras. O Nelson descreve prejuízos motores, sociais, de linguagem e de aprendizagem nessa população. A questão admite duas objeções.",
+  "conceito": "### Qual tipo de alucinação predomina na esquizofrenia infantil?\n\nA forma de início na infância conserva as características essenciais da esquizofrenia do adulto. A idade muda a maneira de relatar as experiências e o grau de elaboração dos sintomas. Uma criança pode descrever uma voz que comenta suas ações sem conseguir explicar quem fala ou como aquela voz chega até ela. [[Nelson, 22ª ed., cap. 47, p. 285 e 286]]\n\n**Alucinação** é uma experiência perceptiva que ocorre sem um estímulo externo correspondente. **Delírio** é uma crença fixa que persiste apesar de evidências contrárias. Ouvir alguém acusá-la quando está sozinha é uma experiência auditiva. Acreditar com convicção inabalável que os colegas instalaram um aparelho para vigiá-la é uma ideia de perseguição. [[Nelson, 22ª ed., cap. 47, p. 285]]\n\n### Duas comparações diferentes\n\nAs alucinações visuais podem ser mais frequentes em crianças com esquizofrenia do que em adultos com o mesmo diagnóstico. Já ao comparar modalidades dentro do grupo pediátrico, ==as alucinações auditivas predominam==. O Nelson descreve alucinações auditivas em 82% dos jovens com esquizofrenia. Uma mesma criança pode ter experiências nas duas modalidades. [[Nelson, 22ª ed., cap. 47, p. 286]]\n\n### O que mais investigar na consulta\n\n| Domínio | O que a família ou a escola pode perceber |\n|---|---|\n| Pensamento e percepção | Delírios pouco elaborados, vozes e fala desorganizada |\n| Comportamento | Atos estranhos ao contexto e perda de organização nas tarefas |\n| Sintomas negativos | Retraimento social, redução da iniciativa e da expressão afetiva |\n| Funcionamento | Dificuldade para acompanhar as aulas, queda no desempenho e piora do autocuidado |\n\nO prejuízo pode aparecer antes de a criança conseguir contar o que percebe. Por isso, vale comparar o funcionamento atual com o desenvolvimento anterior e pedir exemplos concretos aos responsáveis e à escola. [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 3, p. 1365]] [[Nelson, 22ª ed., cap. 47, p. 287]]\n\nO relato isolado de uma voz exige investigação do contexto. É preciso avaliar a compreensão da pergunta, a persistência do fenômeno e a ==repercussão sobre o funcionamento==. A maioria das crianças que relatam alucinações não preenche critérios para esquizofrenia. [[Nelson, 22ª ed., cap. 47, p. 290]]\n\n> **Na prova:** pergunte quem está sendo comparado. Um aumento da frequência de experiências visuais em relação aos adultos pode coexistir com predomínio de vozes entre as crianças.",
+  "correta": "**B: predomínio de alucinações visuais.** A pergunta pede a descrição incorreta. A afirmação inverte a ordem de frequência dos sintomas ao concluir que, na infância, as experiências visuais superam as auditivas. Mesmo nessa faixa etária, as alucinações auditivas são a manifestação psicótica mais frequente descrita pelo Nelson. [[Nelson, 22ª ed., cap. 47, p. 286]]",
+  "incorretas": {
+   "A": "**Delírios menos elaborados.** A menor complexidade da narrativa é compatível com o estágio de desenvolvimento. Uma ideia persecutória pode ser simples e pouco sistematizada. O que exige avaliação clínica é a convicção rígida, considerando o contexto e a capacidade da criança de distinguir fantasia e realidade. [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 3, p. 1365]]",
+   "C": "**Comportamento desorganizado e alterações afetivas.** A criança pode apresentar condutas estranhas ao contexto e redução da expressão emocional. Movimentos repetitivos isolados são pouco específicos e também exigem avaliação de outros transtornos do desenvolvimento. [[Nelson, 22ª ed., cap. 47, p. 286]]",
+   "D": "**Outra afirmação problemática.** Não é adequado restringir a esquizofrenia infantil à linguagem e ao pensamento. Há crianças com prejuízo motor associado às dificuldades sociais e de aprendizagem. Isso tampouco significa que toda alteração motora seja catatonia. A generalização torna esta opção também passível de contestação. [[Nelson, 22ª ed., cap. 47, p. 290]]",
+   "E": "**Queda do rendimento escolar.** Dificuldades cognitivas podem comprometer a capacidade de acompanhar as aulas e realizar tarefas. A queda em relação ao desempenho anterior ou a dificuldade de alcançar o nível esperado para a idade ajuda a documentar o prejuízo funcional. [[Nelson, 22ª ed., cap. 47, p. 286 e 287]]"
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "Cap. 47 (Childhood Psychoses)",
+    "pagina": "p. 285 a 287 e 290"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 33, cap. 3 (Transtorno do espectro autista e psicoses)",
+    "pagina": "p. 1365"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "57": {
+  "conceito": "### O que um caso de sífilis congênita revela sobre o pré-natal?\n\nUma única criança nascida com sífilis já conta uma história sobre o que aconteceu meses antes, no pré-natal. Além de investigar e tratar a criança, a equipe precisa reconstruir o percurso da gestante. Ela conseguiu iniciar o acompanhamento cedo? Fez os exames? Recebeu o resultado a tempo de completar o tratamento?\n\nÉ nesse sentido que a ==sífilis congênita é um evento sentinela==. Sua ocorrência chama atenção tanto para a frequência de sífilis na população de gestantes quanto para a qualidade do pré-natal. O caso indica a necessidade de investigar possíveis falhas no cuidado, sem antecipar em que ponto elas ocorreram. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 953]]\n\n### Por que a sífilis?\n\nA gestante pode ter sífilis sem perceber sintomas. A transmissão ao feto pode acontecer em qualquer fase da infecção materna. A penicilina administrada à gestante alcança a placenta e os tecidos fetais, de modo que o tratamento da mãe pode curar também a infecção fetal. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 953]]\n\n| Etapa do cuidado | O que conferir ao investigar um caso |\n|---|---|\n| Testagem | Houve testagem no primeiro trimestre, por volta de 28 semanas e no parto? |\n| Tratamento | A gestante recebeu benzilpenicilina benzatina no esquema completo para o estágio da infecção? |\n| Oportunidade | Quando foi administrada a primeira dose? O esquema foi concluído até o parto? |\n| Maternidade | A equipe avaliou os registros maternos, examinou o bebê e comparou os testes não treponêmicos? |\n\nSegundo o Ministério da Saúde, o tratamento materno adequado exige início ==pelo menos 30 dias antes do parto== e conclusão do esquema indicado para o estágio clínico até o nascimento. Descobrir a infecção apenas na maternidade permite organizar o cuidado do bebê, mas já se perdeu a oportunidade de tratar a gestante com essa antecedência. [[PCDT da Transmissão Vertical, p. 169]]\n\n### Notificação e evento sentinela\n\nA sífilis congênita é de notificação compulsória. Notificar é comunicar o caso à vigilância. Considerá-lo sentinela é investigar o que ele revela sobre o acesso à testagem e ao tratamento de uma doença evitável. [[Tratado SBP, 6ª ed., vol. 1, seção 2, cap. 1.1, p. 110]]\n\n> **Na prova:** quando a pergunta relacionar uma infecção congênita à qualidade do pré-natal, lembre-se da possibilidade de detectar e tratar a sífilis ainda na gestação.",
+  "correta": "**A: sífilis congênita.** O rastreamento identifica gestantes que poderiam passar toda a gravidez sem sintomas. Como há tratamento capaz de alcançar o feto, cada caso de sífilis congênita justifica revisar a assistência recebida pela mãe, da primeira consulta até o parto. Essa é a associação clássica com o conceito de evento sentinela. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 953]]",
+  "incorretas": {
+   "B": "**Infecção congênita pelo vírus Zika.** Microcefalia e desproporção craniofacial podem fazer parte dessa síndrome. A identificação desses achados exige investigação da exposição durante a gestação, mas o caso não aponta para uma oportunidade perdida de tratamento materno equivalente à da sífilis. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 958]]",
+   "C": "**Rubéola congênita.** A principal medida preventiva é garantir imunidade por vacinação antes da gravidez. Um caso exige investigação epidemiológica e revisão da proteção vacinal da população. A questão aborda a oportunidade de diagnosticar e tratar a infecção materna durante o pré-natal. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 957]]",
+   "D": "**Toxoplasmose congênita.** A soroconversão durante a gestação confirma a infecção materna e permite direcionar a investigação fetal. A existência de rastreamento também nessa doença pode gerar dúvida. A designação clássica de evento sentinela da qualidade do pré-natal se refere à sífilis. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 951 e 953]]",
+   "E": "**Citomegalovirose.** É uma infecção congênita frequente e pode ocorrer tanto na infecção materna primária quanto em uma reativação ou reinfecção. Por isso, o antecedente de infecção materna antes da gravidez não exclui transmissão ao feto. Frequência e valor como indicador da assistência são conceitos distintos. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 954]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 2, cap. 1.1 e seção 10, cap. 12",
+    "pagina": "p. 110, 951, 953, 954, 957 e 958"
+   },
+   {
+    "livro": "PCDT para Prevenção da Transmissão Vertical de HIV, Sífilis e Hepatites Virais, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Cap. 39, avaliação inicial da criança exposta à sífilis",
+    "pagina": "p. 169"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "59": {
+  "conceito": "### O que deixar organizado antes do parto?\n\nO HBsAg reagente no pré-natal identifica uma gestante com infecção pelo vírus da hepatite B. Para a maternidade, esse resultado já define o cuidado do recém-nascido. É preciso garantir a disponibilidade de ==vacina contra hepatite B e imunoglobulina humana anti-hepatite B==, também chamada de IGHAHB ou HBIG. [[PCDT da Transmissão Vertical, p. 213]]\n\n### Como o vírus passa da mãe para o filho\n\nA principal exposição ocorre no parto, pelo contato com o sangue materno. A passagem durante a gravidez é rara. É essa distribuição que torna a prevenção possível. Como a exposição acontece em um momento conhecido, dá para agir logo depois dela [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 4, p. 53]].\n\n### Por que usar dois produtos?\n\n| Produto | Tipo de imunização | Função |\n|---|---|---|\n| Imunoglobulina humana anti-hepatite B | Passiva | Fornece anticorpos anti-HBs prontos para proteção imediata e transitória |\n| Vacina contra hepatite B | Ativa | Apresenta o antígeno de superfície para estimular a resposta imunológica da criança |\n\nO Ministério da Saúde recomenda a aplicação concomitante em ==coxas diferentes==. Para a criança exposta, programe a vacinação já na sala de parto e administre a imunoglobulina específica na mesma oportunidade. A indicação vale independentemente do peso de nascimento e da idade gestacional. [[PCDT da Transmissão Vertical, p. 213]]\n\n### De onde vem o prazo de sete dias?\n\nCom HBsAg materno positivo conhecido antes do parto, a meta é aplicar os dois produtos nas **primeiras 12 horas de vida**. O Tratado reforça essa orientação inclusive para os prematuros. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 15, p. 1009]]\n\nAgora imagine que a gestante chegue à maternidade sem exame. Nesse cenário, a equipe vacina o bebê imediatamente e colhe o HBsAg da mãe. Se o resultado vier reagente, aplica a imunoglobulina específica assim que confirmar a exposição, dentro dos primeiros sete dias. Esse prazo permite recuperar uma oportunidade perdida quando a informação chegou tarde. [[PCDT da Transmissão Vertical, p. 214]]\n\nApós a alta, a criança completa o esquema vacinal. Se recebeu a imunoglobulina e foi vacinada no prazo habitual, a pesquisa de HBsAg e anti-HBs entre 9 e 12 meses permite avaliar se houve infecção e se a criança respondeu à vacina. Uma pesquisa precoce de anti-HBs pode detectar anticorpos fornecidos pela própria imunoglobulina. [[PCDT da Transmissão Vertical, p. 214]]\n\n> **Na prova:** se a mãe já sabe no pré-natal que o HBsAg é positivo, planeje a dupla proteção para a sala de parto.",
+  "correta": "**E: imunoglobulina específica nas primeiras 12 horas e vacina ao nascer.** A gestante está com 32 semanas e a exposição do bebê já é previsível. A equipe pode organizar as duas aplicações logo após o nascimento, no vasto lateral de cada coxa. Assim, a criança recebe anticorpos prontos enquanto começa a construir sua própria resposta à vacina. [[PCDT da Transmissão Vertical, p. 213]]",
+  "incorretas": {
+   "A": "**Imunoglobulina humana até o sétimo dia e vacina na primeira hora.** A vacinação precoce está adequada. Falta especificar que a imunoglobulina deve ser anti-hepatite B. Além disso, o HBsAg materno já é conhecido, de modo que a aplicação pode ocorrer junto com a vacina. [[PCDT da Transmissão Vertical, p. 213]]",
+   "B": "**Imunoglobulina específica ao nascer e vacina no trigésimo dia.** A primeira medida oferece proteção passiva imediata, mas os anticorpos recebidos são transitórios. O recém-nascido precisa iniciar a imunização ativa ainda na maternidade, de preferência na sala de parto. [[PCDT da Transmissão Vertical, p. 213]]",
+   "C": "**Imunoglobulina específica até o sétimo dia e vacina até 24 horas.** Essa opção reconhece os dois produtos, mas usa para a imunoglobulina o prazo de recuperação aplicável quando o resultado materno chega tarde. Com exposição conhecida, a melhor conduta é administrar ambos nas primeiras horas. [[PCDT da Transmissão Vertical, p. 213 e 214]]",
+   "D": "**Imunoglobulina humana ao nascer e vacina aos 30 dias.** Há duas limitações. A descrição não assegura o uso do preparado específico contra hepatite B e a vacinação fica adiada por um mês. A administração simultânea é possível desde que se utilizem locais anatômicos distintos. [[PCDT da Transmissão Vertical, p. 213]]"
+  },
+  "referencias": [
+   {
+    "livro": "PCDT para Prevenção da Transmissão Vertical de HIV, Sífilis e Hepatites Virais, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Cap. 50, cuidados ao recém-nascido exposto à hepatite B",
+    "pagina": "p. 213 e 214"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 15",
+    "pagina": "p. 1009"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21, cap. 4",
+    "pagina": "p. 53"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "60": {
+  "alerta": "A banca escolheu a noradrenalina pelo perfil vasodilatado com débito alto. A dose acima de 0,2 µg/kg/min aparece na SOPERJ como possibilidade nesse cenário, sem constituir dose inicial mínima obrigatória. A adrenalina em dose alta também tem efeito vasopressor, o que torna a alternativa C plausível. A escolha e a titulação dependem da reavaliação hemodinâmica.",
+  "conceito": "### Como pode haver hipotensão com boa perfusão das extremidades?\n\nA pressão arterial depende tanto do fluxo de sangue bombeado pelo coração quanto da resistência oferecida pelos vasos. Se os vasos estiverem muito dilatados, a pressão pode continuar baixa mesmo com o coração bombeando um volume elevado de sangue por minuto. É o perfil de ==choque hiperdinâmico com baixa resistência vascular sistêmica==. [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 89]]\n\nA história de diarreia sugere perda de volume no início. A escolha da droga, porém, depende da avaliação **após a reposição de volume**. Observe o que mudou e qual problema ainda precisa ser corrigido.\n\n| Dado após a expansão | Interpretação |\n|---|---|\n| Taquicardia e hipotensão persistentes | Ainda há instabilidade circulatória |\n| Extremidades pletóricas e enchimento capilar em um segundo | O fluxo cutâneo é rápido e sugere vasodilatação |\n| Boa função ventricular ao ecocardiograma | A contratilidade está preservada |\n| Débito cardíaco aumentado com pressão baixa | A baixa resistência vascular é a principal explicação para a hipotensão |\n\nA temperatura da pele e o enchimento capilar, sozinhos, podem induzir a erro na classificação do choque. O ecocardiograma acrescenta uma informação decisiva ao mostrar que o débito já está elevado. Por isso, aumentar ainda mais a força de contração tem pouca utilidade como objetivo principal. [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 390]]\n\n### Como escolher a droga vasoativa\n\nQuando predomina disfunção miocárdica com débito baixo, interessa o efeito inotrópico da adrenalina. Quando predomina vasodilatação com hipotensão, a ==noradrenalina aumenta a resistência vascular periférica==. Ambas têm lugar no suporte do choque pediátrico e a escolha deve acompanhar o perfil hemodinâmico. [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 135]]\n\nAqui a equipe precisa de um vasopressor em infusão intravenosa contínua, com ajuste conforme a resposta da pressão arterial e da perfusão. A reavaliação inclui também a diurese. Se a resposta for insuficiente, é necessário reexaminar o estado volêmico e a função cardíaca. [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 89]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 390]]\n\n> **Na prova:** quando a pressão está baixa e o débito já está alto, procure um fármaco que recupere o tônus vascular.",
+  "correta": "**A: noradrenalina.** A criança permanece hipotensa após reposição de volume, com débito elevado e função ventricular preservada. A noradrenalina atua sobre a baixa resistência vascular. A SOPERJ cita a faixa acima de 0,2 µg/kg/min nesse perfil hiperdinâmico. A infusão intravenosa deve ser titulada conforme a resposta, sem transformar o valor da alternativa em um limite mínimo universal. [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 89]]",
+  "incorretas": {
+   "B": "**Dobutamina.** Esse inotrópico pode ajudar quando há baixo débito por disfunção miocárdica. Também tem efeito vasodilatador, que pode agravar a hipotensão de uma criança com resistência vascular já baixa. O ecocardiograma mostra que o débito está aumentado. [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 137]]",
+   "C": "**Adrenalina.** Em doses altas, a adrenalina também produz vasoconstrição e pode ser empregada no choque hiperdinâmico. A dose apresentada tem esse efeito. A preferência pela noradrenalina neste caso decorre da necessidade de elevar a resistência vascular com função ventricular já preservada. [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 89]] [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 135]]",
+   "D": "**Aumentar a dopamina.** O efeito vasopressor da dopamina aparece em doses mais altas. Quando há disponibilidade de adrenalina e noradrenalina, ambas são preferíveis à dopamina no choque séptico pediátrico. A persistência de hipotensão com débito elevado favorece a troca para noradrenalina. [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 135]]",
+   "E": "**Milrinona.** É um inodilatador, ou seja, melhora a contratilidade e reduz a resistência vascular. Essa combinação pode ajudar no baixo débito com resistência elevada. A vasodilatação adicional pode piorar a hipotensão no perfil apresentado. [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 390]]"
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "2023",
+    "capitulo": "Cap. 8 (Choque) e cap. 37 (Sepse e choque séptico)",
+    "pagina": "p. 89 e 390"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": "p. 135 e 137"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
