@@ -143,12 +143,12 @@
   {
    "id": "vac-11",
    "frente": "Até que idade se pode dar a primeira dose da vacina de rotavírus?",
-   "verso": "==Até 3 meses e 15 dias==. Passou da idade, não se inicia o esquema [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, página não informada]]",
+   "verso": "==11 meses e 29 dias==. Passou disso, perde as duas doses. Nas provas até 2024, o limite era 3 meses e 15 dias [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 17]]",
    "fonte": {
-    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
-    "edicao": "6ª ed. (2025), vol. 2",
-    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
-    "pagina": "página não informada"
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "17"
    },
    "questoes": [],
    "resumo": "vacinacao-e-imunobiologicos#as-regras-que-resolvem-o-esquema-atrasado"
@@ -156,12 +156,12 @@
   {
    "id": "vac-12",
    "frente": "Qual é a idade máxima para a última dose da vacina de rotavírus?",
-   "verso": "Monovalente, segunda dose: ==7 meses e 29 dias==. Pentavalente, terceira dose: ==8 meses e 0 dia== [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, página não informada]]",
+   "verso": "==23 meses e 29 dias==. Nas provas até 2024, era 7 meses e 29 dias na monovalente [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 17]]",
    "fonte": {
-    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
-    "edicao": "6ª ed. (2025), vol. 2",
-    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
-    "pagina": "página não informada"
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "17"
    },
    "questoes": [],
    "resumo": "vacinacao-e-imunobiologicos#as-regras-que-resolvem-o-esquema-atrasado"
@@ -209,13 +209,13 @@
   },
   {
    "id": "vac-16",
-   "frente": "Por que as três primeiras doses de pólio são sempre da vacina inativada?",
-   "verso": "Pelo ==risco de paralisia pelo vírus vacinal==, estimado justamente para a primeira dose da vacina oral [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, parte \"Vacinas poliomielite\"]]",
+   "frente": "Por que a pólio oral saiu do calendário?",
+   "verso": "Pelo risco de ==paralisia causada pelo próprio vírus vacinal==. Hoje são três doses e dois reforços, todos com a inativada [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 15]]",
    "fonte": {
-    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
-    "edicao": "6ª ed. (2025), vol. 2",
-    "capitulo": "Seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
-    "pagina": "parte \"Vacinas poliomielite\""
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "15"
    },
    "questoes": [],
    "resumo": "vacinacao-e-imunobiologicos#lactente-nunca-vacinado-bcg-polio-inativada-e-hemofilo-b"
@@ -291,13 +291,13 @@
   },
   {
    "id": "vac-22",
-   "frente": "Em quem a vacina de HPV é dada em três doses?",
-   "verso": "==A partir dos 15 anos e no imunocomprometido de qualquer idade==: 0, 1 a 2 e 6 meses. Antes dos 15 anos bastam duas, com 6 meses de intervalo mínimo [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 2, página não informada]]",
+   "frente": "No PNI, quantas doses de HPV recebem o adolescente saudável de 9 a 14 anos e o imunodeprimido?",
+   "verso": "Saudável: ==dose única==. Imunodeprimido: ==três doses==, em 0, 2 e 6 meses [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 48 e 49]]",
    "fonte": {
-    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
-    "edicao": "6ª ed. (2025), vol. 2",
-    "capitulo": "Seção 21 (Imunizações), cap. 2 (Vacinação do adolescente)",
-    "pagina": "página não informada"
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "48 e 49"
    },
    "questoes": [],
    "resumo": "vacinacao-e-imunobiologicos#hpv-e-o-calendario-do-adolescente"
@@ -551,6 +551,136 @@
    },
    "questoes": [],
    "resumo": "vacinacao-e-imunobiologicos#polissacarideo-puro-e-vacina-conjugada"
+  },
+  {
+   "id": "vac-pni-pneumo",
+   "frente": "Que pneumocócicas o PNI aplica aos 2, aos 4 e aos 12 meses, em 2026?",
+   "verso": "==20-valente aos 2, 10-valente aos 4 e 20-valente aos 12==. Acabado o estoque da 10, só a 20 [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 19 e 21]]",
+   "fonte": {
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "19 e 21"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#como-ler-o-calendario-sem-decorar"
+  },
+  {
+   "id": "vac-pni-polio",
+   "frente": "Quando são os dois reforços da pólio inativada no PNI?",
+   "verso": "Aos ==15 meses e aos 4 anos==. O segundo voltou em agosto de 2026 [[Ministério da Saúde, Nota Técnica 64/2026, p. 1]]",
+   "fonte": {
+    "livro": "Nota Técnica nº 64, Ministério da Saúde",
+    "edicao": "2026",
+    "capitulo": "Segundo reforço da pólio inativada",
+    "pagina": "1"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#o-que-mudou-desde-as-provas-antigas"
+  },
+  {
+   "id": "vac-pni-acwy",
+   "frente": "Que meningocócica o PNI usa no reforço dos 12 meses?",
+   "verso": "A ==ACWY==, desde julho de 2025. Antes era a C, que segue aos 3 e 5 meses [[Ministério da Saúde, Nota Técnica 77/2025, p. 1]]",
+   "fonte": {
+    "livro": "Nota Técnica nº 77, Ministério da Saúde",
+    "edicao": "2025",
+    "capitulo": "Meningocócica ACWY aos 12 meses",
+    "pagina": "1"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#meningococicas-e-dengue-onde-a-sbp-vai-alem-do-pni"
+  },
+  {
+   "id": "vac-pni-hepa",
+   "frente": "Hepatite A: quantas doses e com que idade no PNI? E na SBP?",
+   "verso": "PNI: ==uma dose, aos 15 meses==. SBP: duas, a partir de 12 meses, com 6 meses de intervalo [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 46]]",
+   "fonte": {
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "46"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#como-ler-o-calendario-sem-decorar"
+  },
+  {
+   "id": "vac-pni-varicela",
+   "frente": "Em que idades o PNI dá a varicela?",
+   "verso": "Aos ==15 meses e aos 4 anos==, em vacina separada da tríplice viral [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 42]]",
+   "fonte": {
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "42"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#como-ler-o-calendario-sem-decorar"
+  },
+  {
+   "id": "vac-pni-covid",
+   "frente": "Qual é o esquema de covid-19 do PNI para a criança pequena?",
+   "verso": "==Três doses, aos 6, 7 e 9 meses==. Saudável e completa não repete [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 28]]",
+   "fonte": {
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "28"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#covid-19"
+  },
+  {
+   "id": "vac-pni-dengue",
+   "frente": "Em que faixa o PNI vacina contra dengue, e quanto esperar depois da doença?",
+   "verso": "De ==10 a 14 anos==. Depois da dengue, esperar ==6 meses== [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 50 e 52]]",
+   "fonte": {
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026, 4ª edição",
+    "capitulo": "Todas as vacinas do PNI",
+    "pagina": "50 e 52"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#meningococicas-e-dengue-onde-a-sbp-vai-alem-do-pni"
+  },
+  {
+   "id": "vac-pni-hpv-prova",
+   "frente": "Prova de 2023 pede HPV aos 12 anos no PNI: quantas doses valiam?",
+   "verso": "==Duas==, com 6 meses de intervalo. A dose única só começou em abril de 2024 [[Ministério da Saúde, Nota Técnica 41/2024, p. 1]]",
+   "fonte": {
+    "livro": "Nota Técnica nº 41, Ministério da Saúde",
+    "edicao": "2024",
+    "capitulo": "HPV em dose única",
+    "pagina": "1"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#hpv-e-o-calendario-do-adolescente"
+  },
+  {
+   "id": "vac-pni-rota-hospital",
+   "frente": "Bebê estável, internado desde o parto, faz 2 meses. Pode receber rotavírus no hospital?",
+   "verso": "==Pode==, pela nota do Ministério de dezembro de 2026, com precauções de contato. A SBP e as provas anteriores dizem esperar a alta [[Ministério da Saúde, Nota Técnica 130/2026, p. 2 e 4]]",
+   "fonte": {
+    "livro": "Nota Técnica nº 130, Ministério da Saúde",
+    "edicao": "2026",
+    "capitulo": "Rotavírus em crianças hospitalizadas",
+    "pagina": "2 e 4"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#rotavirus-no-bebe-internado-a-regra-mudou-em-dezembro-de-2026"
+  },
+  {
+   "id": "vac-pni-pneumo-cronico",
+   "frente": "Doente crônico que recebeu a pneumocócica 20-valente ainda precisa da 23?",
+   "verso": "==Não.== Quem recebeu a 20-valente não toma mais a 23 [[Ministério da Saúde, Nota Técnica 52/2026, p. 3]]",
+   "fonte": {
+    "livro": "Nota Técnica nº 52, Ministério da Saúde",
+    "edicao": "2026",
+    "capitulo": "Pneumocócica 20-valente em situações especiais",
+    "pagina": "3"
+   },
+   "questoes": [],
+   "resumo": "vacinacao-e-imunobiologicos#doenca-cronica-crie-e-quem-convive-com-o-imunodeprimido"
   }
  ]
 }
