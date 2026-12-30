@@ -1,0 +1,525 @@
+{
+ "41": {
+  "conceito": "Uma criança em tratamento de cetoacidose diabética começa a apresentar cefaleia progressiva e responde cada vez menos às perguntas. A glicemia está caindo. Esse resultado isolado seria suficiente para concluir que ela está melhorando?\n\n### Acompanhe a criança junto com os exames\n\nNa cetoacidose diabética, a deficiência de insulina leva à hiperglicemia e à produção de corpos cetônicos, com acidose metabólica. Durante o tratamento, é preciso acompanhar o estado neurológico junto com a correção dos distúrbios metabólicos. A complicação mais temida na infância é a ==lesão cerebral associada à cetoacidose, classicamente descrita como edema cerebral==. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]] [[Nelson, 22ª ed., cap. 629, p. 3527]]\n\nO edema cerebral clinicamente evidente ocorre em cerca de 0,5 a 1% dos casos pediátricos. Entre as crianças que desenvolvem essa complicação, a mortalidade pode atingir 20 a 25%. Observe que os dois percentuais têm denominadores diferentes. O primeiro se refere a todas as crianças com cetoacidose. O segundo, apenas àquelas que evoluíram com edema cerebral. [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]]\n\n### Quais mudanças devem chamar atenção?\n\n| Dado acompanhado | Sinal de preocupação |\n| --- | --- |\n| Comportamento e consciência | Sonolência crescente ou piora da resposta aos estímulos |\n| Dor | Cefaleia que se intensifica |\n| Frequência cardíaca | Aparecimento de bradicardia |\n| Respiração | Depressão respiratória ou pausas |\n| Exame neurológico | Alterações pupilares ou convulsões |\n\nEsses achados exigem reavaliação e intervenção imediatas. Na criança do exemplo, a piora da consciência também exige conferir a glicemia naquele momento, pois a hipoglicemia é uma complicação possível da terapia. [[Nelson, 22ª ed., cap. 629, p. 3527]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 912 e 913]]\n\n### Por que a hipocalemia é uma alternativa difícil?\n\nA queda do potássio durante o tratamento pode provocar arritmias graves. O risco merece monitorização cuidadosa mesmo quando a concentração inicial parece normal. A questão, porém, pergunta pela principal causa de morte associada à cetoacidose pediátrica como um todo. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]]\n\n> **Na prova:** associe a mortalidade da cetoacidose infantil ao edema cerebral. À beira do leito, valorize ==a piora neurológica mesmo com a glicemia em queda==.",
+  "correta": "**E: Edema cerebral.** É a principal causa clássica de morte na cetoacidose diabética pediátrica. Embora seja uma complicação pouco frequente, apresenta alta letalidade e pode deixar sequelas neurológicas. Cefaleia progressiva, rebaixamento da consciência e bradicardia são sinais de alarme. [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]] [[Nelson, 22ª ed., cap. 629, p. 3527]]",
+  "incorretas": {
+   "A": "**Hipoglicemia.** Pode surgir durante o tratamento e precisa ser pesquisada prontamente se a criança apresentar alteração de consciência. A monitorização da glicose ajuda a reconhecer essa intercorrência e a corrigi-la. Entre as opções, a maior contribuição clássica para a mortalidade pediátrica vem da complicação cerebral. [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 912 e 913]]",
+   "B": "**Hipocalemia.** A deficiência corporal de potássio pode estar presente mesmo com concentração sérica inicialmente normal ou elevada. A queda durante o tratamento é uma complicação potencialmente fatal por arritmias e exige acompanhamento. O enunciado abrange todas as causas de morte da cetoacidose. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]] [[Pronto-Socorro USP, 4ª ed., cap. 52, p. 913]]",
+   "C": "**Acidose metabólica descompensada.** A acidose é parte da própria definição da cetoacidose diabética. A intensidade da alteração do pH e do bicarbonato ajuda a avaliar a gravidade metabólica. A pergunta procura a complicação que responde pela principal parcela dos óbitos, o edema cerebral. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]] [[Nelson, 22ª ed., cap. 629, p. 3527]]",
+   "D": "**Assistolia ou atividade elétrica sem pulso.** São ritmos não chocáveis de parada cardiorrespiratória. Eles descrevem o que o monitor e o exame circulatório mostram no momento da parada. Para identificar a causa do óbito, é preciso buscar a complicação que levou à deterioração clínica. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Caps. 1 (Ressuscitação cardiopulmonar) e 52 (Cetoacidose diabética e estado hiperglicêmico hiperosmolar)",
+    "pagina": "52, 912 e 913"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3527"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 7 (Cetoacidose diabética)",
+    "pagina": "217 e 219"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "42": {
+  "conceito": "Um profissional de saúde encontra uma criança caída, sem resposta ao chamado. Ela faz movimentos respiratórios isolados, espaçados e ineficazes. Esse padrão, chamado gasping, pode aparecer em uma parada cardiorrespiratória. Qual informação falta para decidir se é preciso começar as compressões?\n\n### Avalie a respiração e a circulação ao mesmo tempo\n\nApós verificar a segurança do local, avaliar a resposta e acionar ajuda, o profissional procura um pulso central enquanto observa se há respiração normal. O limite para essa avaliação é de ==até dez segundos==. Se a criança está inconsciente, sem respirar normalmente e o pulso não é percebido com certeza nesse intervalo, inicie a ressuscitação. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]\n\nA palavra **certeza** importa. A palpação pode falhar, especialmente quando a perfusão está muito reduzida. Repetir a busca por vários locais, gastando mais tempo, atrasa compressões que podem ser necessárias.\n\n### Onde procurar o pulso?\n\n| Faixa etária | Local para a avaliação pelo profissional |\n| --- | --- |\n| Lactente | Artéria braquial |\n| Criança ou adolescente | Artéria carótida ou femoral |\n\nA pesquisa do pulso integra uma avaliação clínica rápida. A orientação se dirige ao profissional treinado que está atendendo uma criança sem resposta e com respiração ausente ou anormal. [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 39]] [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]\n\n### O que muda se houver pulso?\n\nConsidere um segundo cenário. O paciente está em apneia, mas o profissional identifica um pulso central nítido com frequência adequada. A prioridade passa a ser oferecer ventilações de resgate e reavaliar a circulação. A bolsa com válvula e máscara é útil justamente para oferecer esse suporte. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]\n\nAgora imagine que o monitor mostre complexos elétricos organizados em uma criança sem pulso. Essa situação recebe o nome de atividade elétrica sem pulso e constitui um ritmo de parada. Ela explica por que uma imagem de atividade elétrica não garante circulação efetiva. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]\n\n> **Na prova:** diante de inconsciência e respiração anormal, o profissional deve perguntar se ==o pulso central é claramente palpável==. A dúvida ao final de dez segundos exige iniciar as compressões.",
+  "correta": "**D: Palpação de pulso central.** Entre as ações oferecidas, essa permite avaliar a presença de circulação durante a checagem rápida da respiração pelo profissional de saúde. Na criança inconsciente e em apneia ou gasping, a ausência de pulso definido em até dez segundos indica o início das compressões. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]",
+  "incorretas": {
+   "A": "**Ausculta do precórdio.** A ausculta cardíaca tem utilidade no exame cardiovascular. Na abordagem inicial da possível parada em uma criança, procurar o estetoscópio e tentar ouvir bulhas pode atrasar a avaliação simultânea da respiração e do pulso central prevista no suporte básico de vida. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]",
+   "B": "**Eletrocardiograma de 12 derivações.** O monitor ajuda a classificar o ritmo e orientar a ressuscitação. Esperar um traçado completo atrasaria o atendimento. Além disso, pode haver atividade elétrica organizada mesmo sem pulso palpável, situação reconhecida como um dos ritmos de parada. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 52]]",
+   "C": "**Avaliação das pupilas.** O exame pupilar faz parte da avaliação neurológica, mas não responde à pergunta imediata sobre a presença de circulação. Em uma criança inconsciente com respiração anormal, a decisão inicial sobre compressões depende da identificação rápida de pulso pelo profissional treinado. [[Urgências e emergências pediátricas 2023 Soperj, cap. 3, p. 39]]",
+   "E": "**Ventilação com bolsa, válvula e máscara.** É uma intervenção terapêutica importante tanto na apneia com pulso quanto durante a ressuscitação. Como o mesmo equipamento pode ser necessário nas duas situações, seu uso não distingue parada respiratória isolada de parada cardiorrespiratória. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 39]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "39 e 52"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "1ª ed. (2023)",
+    "capitulo": "Cap. 3 (Ressuscitação cardiopulmonar)",
+    "pagina": "39"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "43": {
+  "alerta": "O gabarito seleciona o nitroprussiato como opção intravenosa titulável na emergência hipertensiva. A escolha deve considerar a função renal e hepática, o risco de toxicidade e a possibilidade de hipertensão intracraniana. A origem pós-estreptocócica da glomerulonefrite é uma hipótese que exige investigação. [[Pronto-Socorro USP, 4ª ed., cap. 26, p. 464 a 467]]",
+  "conceito": "Antes de prescrever um antiemético na fila do pronto-socorro, junte a pressão de 168 × 104 mmHg ao resultado da escala de coma de GLASGOW. Uma menina com cefaleia, vômitos e 14 pontos apresenta possível comprometimento neurológico agudo. Ela precisa sair da fila e ser avaliada imediatamente.\n\n### O que separa urgência de emergência?\n\nO valor da pressão mostra que a elevação é importante. Para definir a gravidade, procure sinais de lesão aguda em órgãos como cérebro, coração e rins. Cefaleia e vômitos podem ser inespecíficos, mas a alteração da consciência associada a hipertensão acentuada levanta a suspeita de encefalopatia hipertensiva. [[Pronto-Socorro USP, 4ª ed., cap. 26, p. 462 a 464]]\n\n| Situação | Dado que orienta a classificação |\n| --- | --- |\n| Urgência hipertensiva | Sem evidência de lesão aguda de órgão-alvo |\n| Emergência hipertensiva | Evidência de lesão aguda, como comprometimento neurológico |\n\nA saturação de 98% e a respiração confortável informam sobre a oxigenação naquele momento. Elas não excluem a emergência neurológica.\n\n### Onde começa a investigação da causa?\n\nA menina está edemaciada e teve dor de garganta duas semanas antes. Esse intervalo é compatível com glomerulonefrite após faringite estreptocócica. Na síndrome nefrítica, procure ==edema, hipertensão e hematúria==, por vezes com oligúria. A turvação urinária merece investigação com exame de urina, pois a aparência turva, sozinha, não comprova sangue na urina. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 7, p. 153]] [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 8, p. 855]]\n\n### Como reduzir a pressão com segurança?\n\nA emergência exige tratamento em unidade de terapia intensiva, com medicação intravenosa que permita ajustar a velocidade de redução da pressão. O nitroprussiato tem início e término de ação rápidos. Uma queda brusca pode diminuir a perfusão dos órgãos já comprometidos. Por isso, é preciso ==iniciar o tratamento imediatamente e reduzir a pressão de modo controlado==. [[Pronto-Socorro USP, 4ª ed., cap. 26, p. 464 e 466]]\n\n> **Na prova:** a história de faringite ajuda a reconhecer a causa renal. A alteração da consciência define a prioridade do atendimento.",
+  "correta": "**C: Glomerulonefrite difusa aguda com emergência hipertensiva e suporte intensivo.** O gabarito oficial é esta opção. O edema e o antecedente de faringite sugerem síndrome nefrítica, enquanto a queda do nível de consciência sinaliza lesão aguda de órgão-alvo. O nitroprussiato intravenoso permite ajuste rápido sob monitorização. [[Pronto-Socorro USP, 4ª ed., cap. 26, p. 463 a 467]]",
+  "incorretas": {
+   "A": "**Insuficiência renal aguda, urgência hipertensiva e hemodiálise.** A função renal precisa ser avaliada, mas não foram informados creatinina, diurese ou outros dados que estabeleçam necessidade imediata de diálise. Além disso, a suspeita de repercussão neurológica exige tratar uma emergência hipertensiva. [[Pronto-Socorro USP, 4ª ed., cap. 26, p. 463 e 464]]",
+   "B": "**Síndrome nefrótica com urgência hipertensiva.** O edema pode estar presente nas duas síndromes renais. Para sustentar a hipótese nefrótica, procure proteinúria maciça e hipoalbuminemia. O contexto pós-faringite com hipertensão grave favorece a síndrome nefrítica, e os sintomas neurológicos elevam a prioridade. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 8, p. 158]] [[Pronto-Socorro USP, 4ª ed., cap. 26, p. 463]]",
+   "D": "**Glomerulonefrite com urgência hipertensiva e hidralazina fora da terapia intensiva.** A hipótese renal é plausível. A falha está em classificar como urgência um quadro com suspeita de encefalopatia. A criança precisa de monitorização intensiva e controle da pressão com medicamento intravenoso titulável. [[Pronto-Socorro USP, 4ª ed., cap. 26, p. 463 e 464]]",
+   "E": "**Captopril sublingual e tratamento sintomático.** O aparente conforto respiratório pode distrair da alteração neurológica. Cefaleia, vômitos e redução da consciência associados a esse nível de pressão exigem terapia monitorizada. A via proposta não oferece o mesmo controle de uma infusão intravenosa titulável. [[Pronto-Socorro USP, 4ª ed., cap. 26, p. 462 a 464]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 26 (Crise hipertensiva)",
+    "pagina": "462 a 467"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, caps. 7 (Síndrome nefrítica) e 8 (Síndrome nefrótica primária), seção 28, cap. 8 (Tonsilites e faringites)",
+    "pagina": "153, 158 e 855"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "44": {
+  "alerta": "A banca pede a afirmação incorreta e escolheu a que inverte a frequência das infecções bacterianas graves. As opções sobre investigação também exigem cuidado. A radiografia de tórax não é rotineira na ausência de sinais respiratórios. A coleta de líquor depende do risco e das condições clínicas. [[Pronto-Socorro USP, 4ª ed., cap. 45, p. 811]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 38, p. 397]]",
+  "conceito": "Um bebê chega com febre e, depois de uma história cuidadosa e de um exame físico completo, o pediatra ainda não encontra a causa. A preocupação com uma infecção bacteriana grave é legítima. Mas qual é a evolução mais comum quando a febre começa dessa maneira?\n\n### Entenda o que o diagnóstico inicial informa\n\nFebre sem sinais localizatórios é a febre com menos de sete dias de evolução cuja causa permanece desconhecida após a avaliação clínica. Nos menores de 36 meses, essa situação representa um desafio porque alguns sinais de infecção podem ser discretos ou aparecer mais tarde. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1837]]\n\nA maioria dessas crianças apresenta ==uma doença autolimitada ou a fase inicial de uma infecção benigna==. Uma parcela menor tem infecção bacteriana grave. O risco de complicações nesse segundo grupo é o motivo para identificá-lo rapidamente, mesmo que ele represente uma minoria.\n\n### Como decidir quem precisa de investigação mais ampla?\n\nCompare uma criança de dois anos que brinca no consultório com um recém-nascido ou com uma criança prostrada e mal perfundida. A leitura do termômetro pode ser idêntica e a conduta necessária, muito diferente.\n\n| Informação | Por que muda a avaliação |\n| --- | --- |\n| Estado geral e sinais vitais | Toxemia e instabilidade exigem atendimento imediato |\n| Idade | Os mais jovens exigem maior cautela |\n| Vacinação | A proteção contra pneumococo e hemófilo modifica o risco de bacteremia |\n| Temperatura | Ajuda na avaliação quando interpretada junto com os demais dados |\n\nA infecção urinária é a causa bacteriana mais frequente nesse contexto. Mesmo sem queixas urinárias, considere a necessidade de colher urina e cultura de acordo com o perfil de risco. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1838 e 1839]]\n\n### Todos precisam dos mesmos exames?\n\nA investigação se amplia nos pacientes de alto risco. Para a radiografia de tórax, procure especialmente indícios de doença respiratória. Pedir o exame automaticamente para toda febre sem foco tem rendimento limitado. [[Pronto-Socorro USP, 4ª ed., cap. 45, p. 811]]\n\n> **Na prova:** separe ==a frequência de uma doença da gravidade de perder seu diagnóstico==. A maioria evolui bem, e a minoria com risco bacteriano exige identificação precoce.",
+  "correta": "**D: A maioria teria infecção bacteriana grave.** O gabarito oficial é esta opção porque a questão pede a incorreta. A proporção está invertida. Predominam doenças autolimitadas ou infecções benignas ainda sem sinais específicos. O objetivo da estratificação é reconhecer os casos de maior risco dentro desse grupo amplo. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1837]]",
+  "incorretas": {
+   "A": "**Febre de curta duração sem causa definida após avaliação clínica.** Essa é a definição utilizada na questão. A faixa até 36 meses é o foco dos protocolos discutidos. A expressão “sem sinais localizatórios” pressupõe que já houve anamnese completa e exame físico cuidadoso em busca da origem da febre. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1837]]",
+   "B": "**Investigação ampla do recém-nascido e do lactente jovem de alto risco.** A idade e o perfil de risco justificam maior cautela mesmo quando a febre é pouco elevada. A lista reflete uma abordagem ampla. A indicação de radiografia deve ser individualizada, sobretudo quando não há manifestações respiratórias. [[Urgências e emergências pediátricas 2023 Soperj, cap. 38, p. 397]] [[Pronto-Socorro USP, 4ª ed., cap. 45, p. 811]]",
+   "C": "**Investigação do paciente toxemiado.** O comprometimento do estado geral exige avaliação imediata para infecção grave e tratamento empírico quando indicado. A estabilização tem prioridade. A sequência da coleta de líquor e dos demais exames deve respeitar a segurança clínica da criança. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1838]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 38, p. 397]]",
+   "E": "**Predomínio de doenças autolimitadas ou ainda em fase prodrômica.** Essa afirmação descreve a evolução mais frequente. Em uma infecção no início, a febre pode preceder outros sinais que permitirão reconhecer a causa. A possibilidade de doença bacteriana permanece e deve ser avaliada em cada criança. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 1, p. 1837]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 1 (Febre sem sinais localizatórios)",
+    "pagina": "1837 a 1839"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 45 (Febre sem sinais localizatórios)",
+    "pagina": "811"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "1ª ed. (2023)",
+    "capitulo": "Cap. 38 (Febre sem sinais localizatórios em crianças)",
+    "pagina": "397"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "45": {
+  "conceito": "Se você começasse a leitura pelo exame atual, encontraria uma menina de 18 meses que ainda não fica em pé com apoio, não engatinha e tem dificuldade de comunicação. O diagnóstico de atraso do desenvolvimento pareceria suficiente. Agora volte aos dez meses e compare os sons que ela produzia com os de hoje.\n\n### A habilidade chegou a aparecer?\n\nA menina já balbuciava sons consonantais. Agora emite apenas sons guturais. Essa mudança sugere que o repertório de vocalizações ficou mais simples. Ela também já se arrastava e atualmente apresenta limitações motoras importantes. É preciso perguntar à família quais movimentos ela fazia espontaneamente e deixou de fazer.\n\n| Trajetória | Pergunta para a família |\n| --- | --- |\n| Atraso | A criança ainda não adquiriu uma habilidade esperada? |\n| Estagnação | Ela mantém o que aprendeu, mas deixou de adquirir novas habilidades? |\n| Regressão | Ela perdeu, total ou parcialmente, uma habilidade que já utilizava? |\n\nO dado decisivo para a regressão é a ==perda de uma habilidade adquirida==. A ausência de marcha ou de engatinhar, sozinha, mostra atraso motor. A comparação das vocalizações em momentos diferentes acrescenta a evidência de perda funcional. [[Nelson, 22ª ed., cap. 639, p. 3720]]\n\n### Por que a descrição das mãos é tão importante?\n\nA criança não pega objetos ao alcance das mãos e faz movimentos repetitivos semelhantes a lavar ou esfregar. A associação de estereotipias manuais com redução do uso intencional das mãos em uma menina que perdeu habilidades levanta a hipótese de ==síndrome de RETT==. Crises convulsivas podem acompanhar o quadro. [[Nelson, 22ª ed., cap. 639, p. 3720]]\n\nA curva do perímetro cefálico também merece revisão. Entre nove e 12 meses, a medida registrada permanece em 44,5 cm. Essa desaceleração aparente é uma pista que precisa ser verificada com nova medida e análise da curva. A questão não fornece a medida aos 18 meses.\n\n### O que exatamente a questão está pedindo?\n\nRETT é uma hipótese para a causa do quadro. O diagnóstico sindrômico solicitado descreve a trajetória do desenvolvimento, que inclui perda de habilidades depois de aquisições iniciais. [[Nelson, 22ª ed., cap. 639, p. 3720]]\n\n> **Na prova:** sempre que o enunciado apresentar uma sequência de marcos, compare a melhor habilidade que a criança já demonstrou com a que consegue executar hoje.",
+  "correta": "**D: Regressão do desenvolvimento neuropsicomotor.** A menina já produzia balbucio consonantal e agora apresenta vocalizações mais rudimentares. A limitação do uso intencional das mãos associada a movimentos de esfregar e às crises convulsivas reforça a necessidade de investigar um quadro regressivo, com destaque para a síndrome de RETT. [[Nelson, 22ª ed., cap. 639, p. 3720]]",
+  "incorretas": {
+   "A": "**Paralisia cerebral.** O comprometimento motor poderia lembrar essa condição, ligada a uma alteração não progressiva do cérebro em desenvolvimento. O relato de perda do repertório de vocalizações junto com estereotipias manuais exige investigar outra causa para a trajetória neurológica. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 330]] [[Nelson, 22ª ed., cap. 639, p. 3720]]",
+   "B": "**Transtorno do espectro autista.** Dificuldades de comunicação e comportamentos repetitivos justificam considerar essa hipótese. Manifestações semelhantes também podem aparecer em RETT. O ponto central da pergunta é reconhecer a trajetória de perda funcional, incluindo alterações motoras e de linguagem. [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 3, p. 1363]] [[Nelson, 22ª ed., cap. 639, p. 3720]]",
+   "C": "**Atraso do desenvolvimento neuropsicomotor.** Descreve adequadamente a ausência de algumas aquisições esperadas aos 18 meses. Entretanto, não expressa toda a mudança observada na linguagem. O balbucio com consoantes já esteve presente e foi substituído por sons mais simples, o que sugere regressão. [[Nelson, 22ª ed., cap. 639, p. 3720]]",
+   "E": "**Epilepsia.** As crises tônico-clônicas precisam de investigação, inclusive quanto aos intervalos entre elas e à presença de fatores provocadores. Mesmo que se confirme epilepsia, esse diagnóstico isolado não descreve a perda de habilidades e as alterações características do uso das mãos. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 294]] [[Nelson, 22ª ed., cap. 639, p. 3720]]"
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 639 (Neurodegenerative Disorders of Childhood)",
+    "pagina": "3720"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23, caps. 2 (Epilepsia na infância) e 7 (Paralisia cerebral), seção 33, cap. 3 (Transtorno do espectro autista e psicoses)",
+    "pagina": "294, 330 e 1363"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "46": {
+  "alerta": "A posição segura é de barriga para cima, em superfície firme e plana. A troca para fórmula antirregurgitação é uma possibilidade se as regurgitações continuarem incômodas após revisão das mamadas. Não é obrigatória para todo lactente que regurgita e cresce bem. [[Nelson, 22ª ed., cap. 369, p. 2266]] [[Nelson, 22ª ed., cap. 423, p. 2534]]",
+  "conceito": "A família está contando quantas vezes o bebê regurgita. Antes de escolher uma fórmula ou um medicamento, pergunte quanto ele cresceu e como está dormindo. O peso ajuda a avaliar a repercussão do refluxo. A posição de sono revela um risco que precisa ser corrigido hoje.\n\n### O que os números mostram?\n\nO bebê nasceu com 3 kg e pesa 5,2 kg aos dois meses. Ganhou 2,2 kg desde o nascimento, evacua normalmente e o choro cede quando a mãe o acalma. A frequência de oito regurgitações por dia impressiona, mas não há descrição de prejuízo do crescimento.\n\nNessa idade, as regurgitações fisiológicas começam a ficar mais evidentes. Choro e irritabilidade também ocorrem em lactentes saudáveis e têm baixa especificidade para doença causada por refluxo ácido. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1539]]\n\n### Como orientar o sono?\n\nÉ compreensível que a família tente reduzir as golfadas mudando a posição do bebê. A prioridade durante o sono é a segurança. Coloque o lactente ==de barriga para cima em superfície firme, plana e sem inclinação==. A recomendação de decúbito dorsal vale inclusive para lactentes com doença do refluxo. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1542]] [[Nelson, 22ª ed., cap. 423, p. 2534]]\n\n### Como rever as mamadas?\n\nEste bebê já recebe fórmula convencional. Confira a técnica de alimentação, a quantidade oferecida por vez e a frequência das mamadas. Se persistirem regurgitações visíveis que incomodam a família, uma fórmula previamente espessada pode reduzir o número de episódios. [[Nelson, 22ª ed., cap. 369, p. 2266]]\n\n| Tipo de fórmula | Objetivo da mudança |\n| --- | --- |\n| Antirregurgitação | Reduzir o retorno visível do conteúdo alimentar |\n| Extensamente hidrolisada | Testar a exclusão de proteínas intactas quando há suspeita de alergia alimentar |\n\nSe os sintomas persistirem apesar das medidas conservadoras, reavalie o diagnóstico e considere a possibilidade de alergia à proteína do leite de vaca. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1542]]\n\n> **Na prova:** separe duas decisões. O ==decúbito dorsal é a orientação de segurança==. O espessamento é uma opção para reduzir regurgitações em quem já usa fórmula.",
+  "correta": "**A: Decúbito dorsal e fórmula antirregurgitação.** O gabarito oficial é esta opção. A posição para dormir precisa ser corrigida. Como o bebê já recebe fórmula, pode-se considerar uma apresentação espessada após revisar técnica e volume das mamadas, caso as regurgitações continuem incômodas. [[Nelson, 22ª ed., cap. 369, p. 2266]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1542]]",
+  "incorretas": {
+   "B": "**Posição prona com domperidona e ranitidina.** O sono em posição prona aumenta o risco de morte súbita. Também faltam sinais de comprometimento clínico que justifiquem tratar o bebê como portador de doença ácida. A domperidona ainda apresenta risco de alterações do ritmo cardíaco. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1542 e 1543]]",
+   "C": "**Posição prona com fórmula antirregurgitação.** A fórmula espessada pode reduzir as golfadas visíveis. Esse possível benefício durante a alimentação não torna seguro o sono de barriga para baixo. Mesmo que a criança regurgite menos, ela deve ser colocada de barriga para cima para dormir. [[Nelson, 22ª ed., cap. 369, p. 2266]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1542]]",
+   "D": "**Decúbito dorsal com fórmula extensamente hidrolisada.** A orientação de sono está correta. O hidrolisado tem outra finalidade e pode ser considerado diante de suspeita de alergia alimentar, especialmente se persistirem sintomas após ajustes conservadores. A história ainda não demonstra essa necessidade. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1542]]",
+   "E": "**Decúbito lateral com domperidona e ranitidina.** Deitar de lado também foge da recomendação de sono em posição supina. O ganho de peso é satisfatório e o choro é consolável. A frequência de golfadas, isoladamente, não justifica iniciar uma combinação de procinético com supressor de acidez. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1539, 1542 e 1543]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17, cap. 1 (Doença do refluxo gastroesofágico)",
+    "pagina": "1539, 1542 e 1543"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 369 (Gastroesophageal Reflux Disease) e 423 (Sudden Infant Death Syndrome)",
+    "pagina": "2266 e 2534"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "47": {
+  "conceito": "Uma mãe que amamenta vai viajar com o filho para uma área de risco de febre amarela. Para conferir a proteção dos dois, comece perguntando a idade do bebê e olhando as duas cadernetas. O lactente tem nove meses, e esse detalhe resolve duas dúvidas diferentes.\n\n### A criança já pode receber a própria vacina?\n\nSim. A vacina contra febre amarela é produzida com vírus vivo atenuado. No calendário brasileiro, a primeira dose de rotina é indicada aos nove meses, com reforço aos quatro anos. Um bebê de nove meses sem vacinação prévia e sem contraindicações já deve receber a própria dose. [[Calendário Nacional de Vacinação 2026, p. 30 e 31]] [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 30]]\n\n### A mãe pode ser vacinada enquanto amamenta?\n\nA precaução específica se aplica à mulher que amamenta uma criança com menos de seis meses. Nessa situação, procura-se adiar a vacinação materna até o bebê completar seis meses. Se houver alto risco de exposição e for impossível adiar a vacina, é necessário orientar a interrupção temporária da amamentação por dez dias após a aplicação. [[Calendário Nacional de Vacinação 2026, p. 33 e 34]]\n\nVolte ao caso. O bebê já passou dos seis meses. Se a mãe tiver indicação de receber a vacina, pode ser vacinada e continuar amamentando. A questão pressupõe que ambos precisam atualizar a proteção antes da viagem.\n\n| Informação | Como usar neste caso |\n| --- | --- |\n| Seis meses | Limite de idade para a precaução específica na vacinação da mãe que amamenta |\n| Nove meses | Idade da primeira dose de rotina da criança |\n| Quatro anos | Idade do reforço infantil |\n\n### Quanto tempo antes da viagem?\n\nÉ preciso tempo para desenvolver a resposta imunológica. A orientação para quem vai receber a primeira dose é ==vacinar pelo menos dez dias antes de entrar na área de risco==. O ideal é revisar as cadernetas assim que a família começar a planejar a viagem. [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 30]] [[Calendário Nacional de Vacinação 2026, p. 31]]\n\n> **Na prova:** aos nove meses, ==o bebê já pode ser vacinado e a mãe pode manter a amamentação==. O prazo de dez dias antes da viagem serve para a formação de proteção após a primeira dose.",
+  "correta": "**A: Vacinar a mãe e o lactente antes da viagem.** Considerando os dois sem vacinação prévia adequada e sem contraindicações, o bebê já tem idade para a primeira dose. A mãe que amamenta uma criança de nove meses pode receber a vacina indicada sem precisar suspender as mamadas. [[Calendário Nacional de Vacinação 2026, p. 30, 31 e 33]]",
+  "incorretas": {
+   "B": "**Vacinar apenas a mãe porque lactantes não podem receber a vacina.** Lactante é a mulher que amamenta, e lactente é a criança. A precaução para a mãe está relacionada à amamentação de bebês menores de seis meses. O filho de nove meses já tem indicação de receber sua própria dose. [[Calendário Nacional de Vacinação 2026, p. 30 e 33]]",
+   "C": "**Vacinar apenas a mãe e interromper as mamadas por dez dias.** Esse período de suspensão é orientado quando a mulher amamenta um bebê menor de seis meses e a vacinação materna não pode ser adiada. A criança do caso tem nove meses, já pode receber a vacina e pode continuar mamando. [[Calendário Nacional de Vacinação 2026, p. 30, 33 e 34]]",
+   "D": "**Vacinar a mãe e contar com a imunização pelo leite.** A proteção imunológica oferecida pela amamentação não substitui o calendário da criança. Aos nove meses, a vacina deve ser administrada ao próprio bebê para estimular a resposta específica contra o vírus da febre amarela. [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 30]]",
+   "E": "**Não vacinar nenhum dos dois.** A viagem para uma área de risco exige conferir a situação vacinal de ambos. Se estiverem sem proteção e puderem receber a vacina, adiar a vacinação deixará os dois expostos. Quem recebe a primeira dose precisa de antecedência de pelo menos dez dias. [[Calendário Nacional de Vacinação 2026, p. 30 e 31]]"
+  },
+  "referencias": [
+   {
+    "livro": "Calendário Nacional de Vacinação 2026, Ministério da Saúde",
+    "edicao": "Instrução normativa de 2026",
+    "capitulo": "Vacina febre amarela, esquema de vacinação e precauções",
+    "pagina": "30, 31, 33 e 34"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21, cap. 1 (Vacinação da criança)",
+    "pagina": "30"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "48": {
+  "conceito": "A mãe viu os braços e as pernas da filha se mexerem enquanto ela estava desacordada. É compreensível que esses abalos tenham sido a parte mais assustadora da cena. Para entender o episódio, peça que ela conte o que aconteceu antes de a criança perder a consciência.\n\n### Reconstrua a sequência\n\nOs três episódios começaram depois de uma emoção intensa. A menina chorou, parou de respirar e ficou com os lábios arroxeados. Só depois perdeu a consciência e apresentou abalos breves. Em menos de um minuto, estava novamente como de costume.\n\nEssa ordem é característica da ==crise de perda de fôlego cianótica==. A manifestação costuma começar entre seis e 18 meses, faixa que inclui a lactente da questão. Na forma cianótica, a criança chora e faz uma pausa respiratória ao final da expiração. A cianose e a perda de consciência vêm na sequência. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 324]]\n\n### Os movimentos dos membros indicam epilepsia?\n\nAlgumas crianças apresentam perda do tônus, enquanto outras ficam rígidas e podem ter movimentos clônicos breves durante o episódio. Esses abalos também fazem parte da apresentação de um evento paroxístico não epiléptico. O que mais ajuda aqui é perceber que ==o choro e a alteração da cor precedem os abalos==. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 324]]\n\n### Compare as duas formas de perda de fôlego\n\n| Característica | Forma cianótica | Forma pálida |\n| --- | --- | --- |\n| Gatilho frequente | Frustração ou raiva | Dor ou susto |\n| Choro | Geralmente evidente | Pode ser breve ou silencioso |\n| Alteração de cor | Lábios arroxeados | Palidez |\n| Evento predominante | Pausa respiratória ao final da expiração | Resposta circulatória reflexa |\n\nO medo aparece entre os gatilhos citados pela mãe e pode lembrar a forma pálida. O relato repetido de choro seguido de apneia e cianose favorece a forma cianótica. A criança retoma o comportamento habitual e mantém as aquisições do desenvolvimento entre os episódios. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 176]] [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 324]]\n\n> **Na prova:** comece a história pelo gatilho, passe pela cor da pele e termine com o tempo de recuperação. Os movimentos observados durante a perda de consciência são apenas uma parte da sequência.",
+  "correta": "**C: Crise de perda de fôlego.** O padrão é cianótico. Aos nove meses, a menina apresenta episódios breves após contrariedade, com choro, pausa respiratória, cianose e perda de consciência. Os abalos podem acompanhar a crise, e o retorno imediato ao comportamento habitual reforça a hipótese. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 324]]",
+  "incorretas": {
+   "A": "**Síncope convulsiva.** Uma síncope pode incluir movimentos breves, e a forma pálida da perda de fôlego tem mecanismo reflexo. A descrição aqui é mais específica. A pausa respiratória ao fim do choro precede a cianose e a perda de consciência, sequência típica da forma cianótica. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 3, p. 176]] [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 324]]",
+   "B": "**Refluxo gastroesofágico.** Na síndrome de SANDIFER, o refluxo pode acompanhar posturas anormais do pescoço e do tronco que lembram crises neurológicas. O caso não descreve esse padrão ou relação com as mamadas. Todos os episódios começam após estímulo emocional e choro. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 327]]",
+   "D": "**Crise tônico-clônica generalizada.** Os movimentos clônicos podem sugerir essa interpretação quando vistos isoladamente. Entretanto, os três eventos repetem a sequência de gatilho emocional, choro, apneia e cianose antes dos abalos, com recuperação rápida. A perda de fôlego explica toda a sequência. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 324]]",
+   "E": "**Tumor cerebral.** Uma lesão expansiva exige atenção quando surgem alterações neurológicas progressivas, como dificuldade de equilíbrio ou vômitos persistentes associados a cefaleia. Aqui há episódios breves e vinculados ao choro, com desenvolvimento preservado e recuperação completa entre eles. [[Nelson, 22ª ed., cap. 546, p. 3118]] [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 324]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23, cap. 6 (Transtornos paroxísticos não epilépticos)",
+    "pagina": "324 e 327"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 3 (Síncope no paciente pediátrico)",
+    "pagina": "176"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 546 (Central Nervous System Tumors in Childhood)",
+    "pagina": "3118"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "49": {
+  "conceito": "Você está diante de uma criança de três anos com febre alta e exsudato nas amígdalas. Antes de colher material da garganta, procure explicar um dado que a família poderia ter percebido logo ao acordar. Por que a criança está com as pálpebras inchadas?\n\n### Examine além da orofaringe\n\nO edema palpebral pode acompanhar a mononucleose infecciosa. Sozinho, tem pouca especificidade. Aqui, ele se soma a adenomegalias nas cadeias cervicais anteriores e posteriores, aumento do fígado e do baço e febre há dez dias. A distribuição desses achados sugere uma infecção sistêmica pelo vírus de EPSTEIN-BARR (EBV). [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 2, p. 708]] [[Nelson, 22ª ed., cap. 301, p. 2007]]\n\nAs petéquias no palato e o exsudato também podem aparecer na faringite estreptocócica. O que ajuda a priorizar a investigação de mononucleose é encontrar ==adenomegalias cervicais posteriores e esplenomegalia== na mesma consulta. [[Nelson, 22ª ed., cap. 301, p. 2007]]\n\n### Um teste negativo excluiria mononucleose aos três anos?\n\nDepende do teste. Na segunda semana da doença, a pesquisa de anticorpos heterófilos costuma ser positiva na maioria dos adolescentes e adultos com mononucleose pelo EBV. Em menores de quatro anos, a positividade pode chegar a apenas metade dos casos. A criança está no décimo dia de sintomas, mas sua idade limita a sensibilidade desse método. [[Nelson, 22ª ed., cap. 301, p. 2008]]\n\nA melhor escolha é pesquisar anticorpos dirigidos aos próprios antígenos virais. Dois deles ajudam a situar a infecção no tempo. VCA corresponde ao antígeno do capsídeo viral e EBNA ao antígeno nuclear.\n\n| Combinação de anticorpos | Interpretação mais provável |\n| --- | --- |\n| IgM anti-VCA positiva e IgG anti-EBNA negativa | Infecção primária recente |\n| IgM anti-VCA negativa, IgG anti-VCA e IgG anti-EBNA positivas | Infecção passada |\n\nA IgG contra o antígeno nuclear costuma surgir meses após o início da doença. Por isso, a ausência desse marcador no décimo dia é compatível com um episódio agudo. [[Nelson, 22ª ed., cap. 301, p. 2008]]\n\n> **Na prova:** em um pré-escolar com síndrome mononucleósica, escolha ==sorologia específica para EBV==. A pesquisa isolada de heterófilos pode deixar passar a infecção nessa idade.",
+  "correta": "**E: Sorologia para o vírus de EPSTEIN-BARR.** A febre prolongada, a faringite exsudativa, o edema palpebral, os gânglios cervicais posteriores e o aumento do baço sugerem mononucleose. A pesquisa de anticorpos específicos, especialmente IgM anti-VCA e IgG anti-EBNA, ajuda a confirmar se a infecção é recente. [[Nelson, 22ª ed., cap. 301, p. 2007 e 2008]]",
+  "incorretas": {
+   "A": "**Aspirado de medula óssea.** Febre associada a adenomegalias e hepatoesplenomegalia também merece atenção para doenças hematológicas. A presença de blastos ou de citopenias relevantes sem explicação aumentaria a indicação de mielograma. Nesta apresentação, há elementos suficientes para priorizar a pesquisa de mononucleose. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 5, p. 738]]",
+   "B": "**Sorologia para dengue.** A febre e as petéquias poderiam levantar essa possibilidade em um cenário epidemiológico compatível. A localização das petéquias no palato, o exsudato das amígdalas e a distribuição dos gânglios cervicais favorecem outra hipótese. Além disso, a febre da dengue costuma durar de dois a sete dias. [[Pronto-Socorro USP, 4ª ed., cap. 44, p. 776]] [[Nelson, 22ª ed., cap. 301, p. 2007]]",
+   "C": "**Bacterioscopia e cultura da secreção faríngea.** A cultura permite pesquisar estreptococo na orofaringe. A questão pede confirmação do diagnóstico que reúne a faringite com os achados fora da garganta. A cultura bacteriana não demonstra infecção recente pelo vírus de EPSTEIN-BARR. [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 8, p. 855]] [[Nelson, 22ª ed., cap. 301, p. 2008]]",
+   "D": "**Teste rápido para estreptococo do grupo A.** É útil quando a apresentação orienta para faringite estreptocócica. Exsudato e petéquias são compatíveis com ela, mas também com mononucleose. O aumento do baço e os linfonodos cervicais posteriores deslocam a investigação para o EBV. [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 8, p. 855]] [[Nelson, 22ª ed., cap. 301, p. 2007]]"
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 301 (Epstein-Barr Virus)",
+    "pagina": "2007 e 2008"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, caps. 2 (Diagnóstico diferencial das anemias) e 5 (Linfonodomegalias), seção 28, cap. 8 (Tonsilites e faringites)",
+    "pagina": "708, 738 e 855"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 44 (Arboviroses)",
+    "pagina": "776"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "50": {
+  "conceito": "Chegou a hora da troca de plantão na maternidade e o pediatra que deveria assumir ainda não apareceu. Duas perguntas surgem ao mesmo tempo. O médico que está no serviço pode simplesmente ir embora? Quem tem a responsabilidade de providenciar outro profissional para assumir o atendimento?\n\n### Separe os três envolvidos\n\nO artigo 9º do Código de Ética Médica, no capítulo de responsabilidade profissional, trata do comparecimento ao plantão e da saída do médico que já está em serviço. O parágrafo único do mesmo artigo indica quem deve organizar a substituição quando o profissional esperado não está presente. [[Código de Ética Médica, p. 21 e 22]]\n\n| Quem participa da troca | Responsabilidade no caso |\n| --- | --- |\n| Médico escalado para entrar | Comparecer no horário definido, ressalvado justo impedimento |\n| Médico que está no serviço | Evitar deixar o plantão sem substituto, ressalvado justo impedimento |\n| Direção técnica | Providenciar cobertura quando falta o substituto |\n\nO artigo 8º também ajuda a entender o fundamento dessa regra. Mesmo um afastamento temporário exige que outro médico fique responsável pelos pacientes internados ou em estado grave. Na maternidade, a necessidade de cuidado dos recém-nascidos continua depois do horário previsto para a troca. [[Código de Ética Médica, p. 21]]\n\n### A segunda falta no semestre muda a resposta?\n\nImagine que a mesma situação ocorresse pela primeira vez. A equipe continuaria precisando de um médico para assumir o plantão. O parágrafo único do artigo 9º estabelece como condição a ausência do plantonista substituto. A norma não define um número mínimo de faltas para a direção ter de agir. [[Código de Ética Médica, p. 22]]\n\nPara organizar a conduta, o pediatra deve comunicar a falta à direção técnica e preservar a continuidade do atendimento até a passagem do plantão. A discussão sobre eventual justificativa para a ausência do colega é uma questão distinta. O próprio Código estabelece que a responsabilidade médica é pessoal e não pode ser presumida. [[Código de Ética Médica, p. 21 e 22]]\n\n> **Na prova:** se a pergunta for sobre ==quem precisa providenciar a substituição==, procure a ==direção técnica do estabelecimento==. Se a pergunta for sobre sair antes da chegada de outro médico, leia a regra de continuidade do plantão.",
+  "correta": "**A: A direção técnica do estabelecimento de saúde.** A resposta está no parágrafo único do artigo 9º. Diante da ausência do médico que deveria entrar no plantão, a direção técnica tem o dever de providenciar a cobertura. A obrigação existe desde a primeira vez em que a escala fica sem substituto. [[Código de Ética Médica, p. 22]]",
+  "incorretas": {
+   "B": "**O chefe da equipe.** Uma chefia local pode participar da comunicação interna e ajudar a localizar outro profissional. O Código, porém, atribui a responsabilidade de providenciar a substituição à direção técnica. O simples exercício da chefia de equipe não identifica o cargo previsto no artigo 9º. [[Código de Ética Médica, p. 22]]",
+   "C": "**O próprio médico que aguardava a troca.** Ele deve preservar a continuidade do atendimento e evitar abandonar o plantão sem alguém que o assuma, ressalvado justo impedimento. Esse dever assistencial não transfere ao plantonista a responsabilidade institucional de conseguir o substituto. [[Código de Ética Médica, p. 21 e 22]]",
+   "D": "**Faltas eventuais estariam fora do Código.** A regra contempla a ausência do substituto sem exigir reincidência. A referência à segunda falta no semestre pode chamar atenção para o comportamento do colega, mas não altera a providência necessária para manter a assistência naquele momento. [[Código de Ética Médica, p. 22]]",
+   "E": "**O plantonista que deveria assumir.** O profissional escalado tem o dever de comparecer no horário estabelecido, salvo justo impedimento. A eventual responsabilidade pela ausência deve ser avaliada separadamente. Quando o médico esperado não aparece, a obrigação de providenciar a substituição recai sobre a direção técnica. [[Código de Ética Médica, p. 21 e 22]]"
+  },
+  "referencias": [
+   {
+    "livro": "Código de Ética Médica, Conselho Federal de Medicina",
+    "edicao": "Resolução CFM nº 2.217/2018",
+    "capitulo": "Cap. III, Responsabilidade profissional, arts. 1º, 8º e 9º, incluindo o parágrafo único",
+    "pagina": "21 e 22"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "51": {
+  "conceito": "Uma menina de 18 meses tem uma massa na região do rim esquerdo. Antes de decidir se a lesão vem do rim ou da suprarrenal, volte ao motivo pelo qual a mãe procurou atendimento. Enquanto o abdome aumentava, apareceram pelos pubianos e acne. O exame ainda mostrou aumento do clitóris.\n\n### Qual hormônio explicaria essas três manifestações?\n\nA presença de pelos pubianos tão cedo chama atenção para exposição androgênica. A acne reforça essa pista e a hipertrofia do clitóris indica virilização. O aparecimento conjunto dessas alterações em apenas três meses exige investigar uma fonte de produção excessiva de andrógenos. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]]\n\nUma lesão capaz de produzir hormônios pode chamar atenção tanto pelo volume que ocupa quanto pelo efeito das substâncias que libera. Neste caso, a combinação de ==massa abdominal e virilização rapidamente progressiva== orienta para um tumor funcionante do córtex suprarrenal.\n\n### Separe três estruturas próximas\n\nA expressão “loja renal” informa onde a massa foi palpada. Ela ainda não determina o órgão de origem. A suprarrenal fica próxima ao polo superior do rim e tem uma região cortical e outra medular. Cada uma direciona para um grupo diferente de tumores.\n\n| Origem provável | Tumor a lembrar | Pista clínica |\n| --- | --- | --- |\n| Rim | Tumor de WILMS | Massa abdominal palpável |\n| Medula da suprarrenal ou cadeia simpática | Neuroblastoma | Massa, por vezes com efeitos de catecolaminas |\n| Córtex da suprarrenal | Tumor adrenocortical funcionante | Virilização ou sinais de excesso de cortisol |\n\nO neuroblastoma pode ocorrer nessa idade e nessa região. Quando suas catecolaminas produzem sintomas, podem surgir sudorese, palpitações e hipertensão. A menina apresenta outro padrão hormonal. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 618, 620 e 625]]\n\n### A pressão normal afasta um tumor da suprarrenal?\n\nA pressão de 90 × 50 mmHg não invalida a suspeita. O tumor cortical pode se apresentar predominantemente com virilização. Outras crianças desenvolvem sinais de excesso de cortisol ou manifestações mistas. A apresentação varia conforme os hormônios produzidos. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]]\n\n> **Na prova:** a palpação indica a região. A associação de ==pubarca precoce, acne e clitoromegalia== orienta para a função hormonal da massa.",
+  "correta": "**E: Tumor do córtex suprarrenal.** A produção excessiva de andrógenos explica a pubarca muito precoce, a acne e o aumento do clitóris. O crescimento abdominal no mesmo intervalo e a massa palpável na loja renal esquerda reforçam a hipótese de uma lesão adrenocortical funcionante. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]]",
+  "incorretas": {
+   "A": "**Rabdomiossarcoma.** É um sarcoma de partes moles cujas manifestações dependem da localização. Uma massa orbitária, por exemplo, pode causar alterações oculares. Neste caso, além de localizar a massa abdominal, é preciso explicar o aparecimento simultâneo de sinais de excesso androgênico. [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 8, p. 1284]] [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]]",
+   "B": "**Linfoma não HODGKIN.** O linfoma de BURKITT é um exemplo de neoplasia linfoide que pode se apresentar com massa abdominal. Essa localização é compatível, mas a pubarca precoce acompanhada de acne e clitoromegalia sugere um tumor com atividade hormonal androgênica. [[Tratado SBP, 6ª ed., vol. 2, seção 41, cap. 10, p. 2074]] [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]]",
+   "C": "**Tumor de WILMS.** É o principal tumor maligno primário do rim na criança e costuma ser descoberto pela palpação de uma massa. A expressão “loja renal” torna essa hipótese atraente. Entretanto, a localização ao exame físico não comprova origem renal e os sinais de virilização favorecem o córtex adrenal. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 618 e 625]]",
+   "D": "**Neuroblastoma.** Pode surgir na medula suprarrenal e produzir catecolaminas. Sudorese, hipertensão ou palpitações podem acompanhar essa secreção. A progressão de pelos pubianos, acne e hipertrofia do clitóris aponta para produção de hormônios do córtex, o que ajuda a separar os dois tumores. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 620 e 625]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26, cap. 6 (Tumores sólidos), seção 32, cap. 8 (Distúrbios orbitopalpebrais na infância) e seção 41, cap. 10 (Oncologia)",
+    "pagina": "618, 620, 625, 1284 e 2074"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "52": {
+  "conceito": "O dado mais recente é o “torcicolo”. Em vez de começar pelo pescoço, pergunte por que uma criança que acabou de desenvolver estrabismo passaria a manter a cabeça inclinada. Ela pode estar tentando enxergar uma imagem só.\n\n### Coloque as manifestações em ordem\n\n| Quando começou | O que a mãe observou |\n| --- | --- |\n| Há dois meses | Cefaleia recorrente |\n| Há cerca de um mês | Estrabismo e dificuldade visual |\n| Há 15 dias | Posição anormal da cabeça |\n\nA criança acumulou manifestações ao longo de semanas. A cefaleia veio primeiro e depois apareceram alterações oculares e posturais. A combinação de ==cefaleia com estrabismo adquirido== exige procurar uma causa neurológica, mesmo que o menino já tenha recebido uma prescrição de óculos. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 4, p. 601]]\n\n### Como o movimento ocular pode mudar a posição da cabeça?\n\nUm exemplo é o comprometimento do sexto nervo craniano, o abducente. Ele controla o músculo reto lateral, responsável por mover o olho para fora. Quando essa ação fica prejudicada, o olho pode desviar para dentro pela ação preservada do reto medial.\n\nA perda do alinhamento pode provocar diplopia. Para compensar a visão dupla, a criança pode adotar uma posição diferente da cabeça. A família percebe o “torcicolo” mesmo quando o menino não consegue explicar o que acontece com sua visão. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 4, p. 601]]\n\nEsse mecanismo ajuda a interpretar o caso. A direção do desvio e o exame da movimentação dos olhos não foram fornecidos, por isso ainda não se pode afirmar qual nervo foi comprometido.\n\n### Como prosseguir na investigação?\n\nO exame precisa incluir motilidade ocular, avaliação dos nervos cranianos e pesquisa de papiledema. A progressão dos achados pede investigação urgente com neuroimagem. A ressonância magnética é o exame de referência para detectar tumores do sistema nervoso central. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 4, p. 601 a 603]]\n\n> **Na prova:** diante de cefaleia seguida de alterações visuais, considere que o ==torcicolo adquirido pode ser uma tentativa de compensar a diplopia==. Essa ligação ajuda a reunir os sintomas em uma hipótese intracraniana.",
+  "correta": "**E: Tumor do sistema nervoso central.** A cefaleia recorrente seguida de estrabismo e mudança na postura da cabeça sugere um processo intracraniano com possível comprometimento da motilidade ocular. A combinação exige avaliação neurológica e neuroimagem. A história ainda não permite determinar o tipo ou a localização exata da lesão. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 4, p. 601 e 603]]",
+  "incorretas": {
+   "A": "**Retinoblastoma.** O estrabismo pode ser uma manifestação do retinoblastoma. A leucocoria, percebida como um reflexo branco na pupila, é uma pista clássica. O caso acrescenta cefaleia que antecedeu a alteração visual e postura compensatória adquirida, motivos para investigar uma lesão intracraniana. [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 6, p. 1267]] [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 4, p. 601]]",
+   "B": "**Doença de COATS.** Essa doença retiniana pode causar redução da acuidade visual, estrabismo e leucocoria. Portanto, explica parte das queixas oftalmológicas. A evolução com cefaleia recorrente antes do estrabismo e mudança progressiva da postura da cabeça exige ampliar a investigação para o sistema nervoso central. [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 6, p. 1269]]",
+   "C": "**Neuroblastoma.** Quando há metástases orbitárias, o neuroblastoma pode causar proptose e equimoses palpebrais. Uma lesão cervical também pode produzir ptose. Esses sinais não foram descritos. O quadro destaca estrabismo adquirido e possível tentativa de compensar visão dupla após semanas de cefaleia. [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 620]]",
+   "D": "**Leucemia linfoide aguda com infiltração do sistema nervoso central.** O acometimento leucêmico pode afetar nervos cranianos. Faltam, porém, elementos que sustentem especificamente leucemia, como palidez, manifestações hemorrágicas ou alterações do hemograma. A sequência clínica orienta primeiro para investigar uma lesão expansiva. [[Nelson, 22ª ed., cap. 544, p. 3100]] [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 2, p. 580 e 581]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26, caps. 2 (Leucemias), 4 (Tumores do sistema nervoso central) e 6 (Tumores sólidos), seção 32, cap. 6 (Diagnóstico diferencial das leucocorias)",
+    "pagina": "580, 581, 601 a 603, 620, 1267 e 1269"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 544 (The Leukemias)",
+    "pagina": "3100"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "55": {
+  "alerta": "O gabarito considera provável infecção estafilocócica sensível à oxacilina. A imagem não determina a sensibilidade do agente. Se houver alta prevalência local de Staphylococcus aureus resistente à meticilina (MRSA), a SBP orienta cobertura adicional apropriada, como vancomicina, enquanto se aguardam as culturas. A indicação de fisioterapia precisa ser individualizada. [[Pneumonias Adquiridas na Comunidade Complicadas, p. 9 e 10]]",
+  "conceito": "A criança teve 500 mL de pus retirados do tórax e agora apresenta imagens arredondadas mais transparentes na radiografia. Para entender a evolução, separe o que está acontecendo em dois lugares diferentes. Onde estava o pus e onde podem estar as novas cavidades com ar?\n\n### Comece pela pleura\n\nA presença de pus no espaço pleural caracteriza empiema. A drenagem permite retirar o material infectado desse espaço. Se a febre reaparece, é importante reavaliar a criança, verificar se a drenagem está funcionando e investigar se ainda há líquido acumulado ou coleções separadas por septos. [[Pneumonias Adquiridas na Comunidade Complicadas, p. 4, 5 e 12]] [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 539]]\n\n### Agora olhe para o parênquima pulmonar\n\nPneumatoceles são cavidades de paredes finas que podem surgir durante uma pneumonia bacteriana. O ar em seu interior dá o aspecto hipertransparente à radiografia. Muitas dessas lesões regridem espontaneamente ao longo dos meses. A presença de uma pneumatocele, por si só, não indica que o dreno pleural esteja fora do lugar. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 923]]\n\n| Achado | Interpretação |\n| --- | --- |\n| Pus na drenagem | Empiema pleural |\n| Imagens arredondadas com ar | Possíveis pneumatoceles no pulmão |\n| Retorno da febre | Necessidade de reavaliar o controle da infecção |\n\n### Qual agente merece atenção?\n\nA associação de ==empiema e pneumatoceles== é uma pista clássica para pneumonia por Staphylococcus aureus. Outros agentes também produzem complicações pulmonares. Por isso, o aspecto da imagem orienta a suspeita e as culturas ajudam a escolher o tratamento definitivo. [[Nelson, 22ª ed., cap. 449, p. 2647]]\n\nA oxacilina é ativa contra cepas sensíveis à meticilina. Quando existe preocupação com resistência, a escolha da cobertura empírica muda. A epidemiologia local, a gravidade clínica e os resultados microbiológicos orientam esse ajuste. [[Nelson, 22ª ed., cap. 227, p. 1696]] [[Pneumonias Adquiridas na Comunidade Complicadas, p. 9]]\n\n> **Na prova:** diante da febre que retorna, revise ==a cobertura antibiótica e a eficácia da drenagem pleural==. Uma nova cavidade aérea intrapulmonar não exige automaticamente um novo dreno.",
+  "correta": "**B: Considerar cobertura antiestafilocócica e conferir o dreno.** O gabarito oficial é esta opção. A associação de empiema e pneumatoceles justifica rever a cobertura para Staphylococcus aureus. A oxacilina atende às cepas sensíveis. A posição e o funcionamento do dreno também precisam ser verificados diante do retorno da febre. [[Nelson, 22ª ed., cap. 227, p. 1696]] [[Nelson, 22ª ed., cap. 449, p. 2647]]",
+  "incorretas": {
+   "A": "**Repetir a drenagem por suposto mau posicionamento e esperar sete dias.** As imagens arredondadas com ar sugerem pneumatoceles. Elas podem surgir no pulmão apesar de um dreno pleural bem localizado. A volta da febre pede reavaliação clínica e do tratamento agora, sem esperar um prazo fixo. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 923]] [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 541]]",
+   "C": "**Fisioterapia pelo risco iminente das pneumatoceles.** Muitas pneumatoceles regridem espontaneamente. O achado radiológico isolado não comprova complicação iminente. A fisioterapia como única medida deixaria sem avaliação a eficácia do tratamento antimicrobiano e da drenagem do empiema. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 923]]",
+   "D": "**Revisão cirúrgica imediata por provável ruptura.** Verificar o dreno é pertinente, mas o enunciado não descreve piora respiratória súbita ou escape persistente de ar. As cavidades, isoladamente, não demonstram ruptura nem tornam obrigatória a revisão cirúrgica do dreno. [[Pneumonias Adquiridas na Comunidade Complicadas, p. 6 e 12]] [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 923]]",
+   "E": "**Trocar ceftriaxona por amicacina.** A mudança proposta não corresponde à estratégia de cobertura empírica da pneumonia complicada com suspeita de estafilococo. A escolha precisa contemplar os agentes prováveis e o perfil de resistência, incluindo a possibilidade de MRSA quando a epidemiologia justificar. [[Pneumonias Adquiridas na Comunidade Complicadas, p. 9 e 10]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pneumonias Adquiridas na Comunidade Complicadas, Sociedade Brasileira de Pediatria",
+    "edicao": "Atualização 2024",
+    "capitulo": "Empiema, complicações e tratamento",
+    "pagina": "4 a 6, 9, 10 e 12"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "539 e 541"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3 (Pneumonias comunitárias)",
+    "pagina": "923"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 227 (Staphylococcus) e 449 (Community-Acquired Pneumonia)",
+    "pagina": "1696 e 2647"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "56": {
+  "alerta": "A questão pede a opção menos adequada e há outras afirmações imprecisas. A idade de oito meses não basta para indicar soja, e bebida vegetal comum não substitui fórmula infantil. O uso de probiótico depende da cepa. Diarreia com sangue e desidratação requerem reavaliação imediata. [[Alergia à Proteína do Leite de Vaca, p. 28 e 29]] [[Manejo do paciente com diarreia, p. 1]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572 e 1573]]",
+  "conceito": "O lactente chegou desidratado e, depois de três dias de internação, a mãe percebe piora da diarreia e sangue nas evacuações. A primeira pergunta é se ele mantém hidratação e perfusão adequadas. Em seguida, é preciso rever a causa da diarreia antes de decidir sobre outro antibiótico.\n\n### O que a persistência dos sintomas demonstra?\n\nEla mostra que a criança precisa ser reavaliada. Para concluir que houve falha do antimicrobiano, faltaria demonstrar uma infecção bacteriana que se beneficie desse tratamento. A presença de sangue exige atenção para disenteria e para sinais de comprometimento sistêmico. A ausência de febre, isoladamente, não exclui infecção. [[Manejo do paciente com diarreia, p. 1]]\n\nA história ainda acrescenta exposição a leite de vaca, distensão abdominal, eritema e episódios prévios de broncoespasmo. Esse conjunto justifica considerar ==alergia à proteína do leite de vaca (APLV)==. Vale perguntar se os sintomas se repetem após a ingestão do alimento e em quanto tempo aparecem. A assadura intensa também pode decorrer do contato repetido com as fezes. [[Alergia à Proteína do Leite de Vaca, p. 7 e 10]]\n\n### Como investigar a hipótese alimentar?\n\n| Etapa | Pergunta a responder |\n| --- | --- |\n| História alimentar | Qual produto a criança recebe e quando os sintomas começaram? |\n| Exclusão orientada | A retirada da proteína suspeita melhora os sintomas? |\n| Provocação oral quando indicada e segura | Há retorno das manifestações após reintrodução controlada? |\n\nA melhora durante a exclusão apoia a suspeita. Uma gastroenterite autolimitada também pode melhorar nesse intervalo. A avaliação da necessidade e da segurança do teste de provocação oral faz parte da investigação. [[Alergia à Proteína do Leite de Vaca, p. 7 e 19]]\n\n### A criança já pode usar soja?\n\nA fórmula infantil de soja é uma opção para casos selecionados, por exemplo, após seis meses em crianças com APLV mediada por IgE e baixo risco de anafilaxia. O enunciado não estabelece esse mecanismo. Preserve o aleitamento materno e individualize a escolha do complemento. [[Alergia à Proteína do Leite de Vaca, p. 22 e 28]]\n\n> **Na prova:** ==persistência da diarreia não comprova resistência bacteriana==. Reavalie a gravidade, as causas infecciosas e a história alimentar antes de trocar o tratamento.",
+  "correta": "**A: Presumir gastroenterite bacteriana refratária e trocar o antibiótico.** O gabarito oficial é esta opção. É a conduta menos adequada porque presume uma causa bacteriana resistente sem demonstrá-la. O sangue nas fezes e a desidratação pedem reavaliação clínica imediata, inclusive da indicação de antimicrobiano. [[Manejo do paciente com diarreia, p. 1]]",
+  "incorretas": {
+   "B": "**Suspeitar de APLV.** A exposição a leite de vaca associada a manifestações intestinais e cutâneas permite considerar essa hipótese. O histórico de broncoespasmo merece investigação, especialmente quanto à relação temporal com a ingestão. Episódios respiratórios anteriores sem relação alimentar demonstrada não confirmam alergia. [[Alergia à Proteína do Leite de Vaca, p. 7 e 10]]",
+   "C": "**Manter zinco e probiótico.** O zinco integra as recomendações de manejo da diarreia infantil. Já os benefícios dos probióticos dependem da cepa e da situação clínica. A explicação sobre colonização não justifica manter qualquer produto de forma obrigatória, sobretudo quando o diagnóstico inicial está em revisão. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572 e 1573]]",
+   "D": "**Reavaliar a suspensão do antimicrobiano após melhora com exclusão alimentar.** Se a nova avaliação afastar indicação de antibiótico, sua continuidade deve ser revista. A resposta à dieta contribui para a hipótese alérgica, mas a decisão precisa considerar também a evolução do sangramento, o estado geral e as causas infecciosas. [[Manejo do paciente com diarreia, p. 1]] [[Alergia à Proteína do Leite de Vaca, p. 7]]",
+   "E": "**Usar leite de soja aos oito meses.** A redação é problemática. A eventual opção é uma fórmula infantil específica à base de proteína de soja, após avaliação do tipo de alergia e do risco de reação. Completar seis meses não torna qualquer bebida de soja adequada nem define a melhor fórmula para sintomas digestivos. [[Alergia à Proteína do Leite de Vaca, p. 28 e 29]]"
+  },
+  "referencias": [
+   {
+    "livro": "Manejo do paciente com diarreia, Ministério da Saúde",
+    "edicao": "Orientações de manejo clínico",
+    "capitulo": "Disenteria e indicação de antimicrobianos",
+    "pagina": "1"
+   },
+   {
+    "livro": "Alergia à Proteína do Leite de Vaca, Ministério da Saúde e Conitec",
+    "edicao": "Abril de 2022",
+    "capitulo": "Diagnóstico, manifestações e fórmulas infantis",
+    "pagina": "7, 10, 19, 22, 28 e 29"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17, cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1572 e 1573"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "57": {
+  "alerta": "A alternativa oficial acerta ao priorizar a investigação da febre e informar que antitérmicos não previnem novas crises. A recomendação de compressas frias está inadequada. A SBP desaconselha métodos físicos para a febre habitual. Faltam dados para classificar a crise como simples. [[Abordagem da Febre Aguda em Pediatria, p. 5 e 6]] [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290 e 291]]",
+  "conceito": "A mãe conta que o filho de dois anos teve uma convulsão e que o termômetro marcou 40 °C. A idade é compatível com crise febril, mas a temperatura não esclarece como foi a crise. Se o episódio já terminou, comece verificando o estado atual da criança e peça à família que descreva o evento.\n\n### Três perguntas que mudam a classificação\n\n| Pergunta | Resposta esperada em uma crise febril simples |\n| --- | --- |\n| Os movimentos começaram de um lado só? | Não, a crise foi generalizada |\n| Quanto tempo durou? | Menos de 15 minutos |\n| Aconteceu outra crise nas mesmas 24 horas? | Não |\n\nPergunte ainda se a criança voltou ao comportamento habitual. Uma fase de recuperação muito prolongada, déficit neurológico ou sinais de doença grave exigem investigação adicional. Nenhum desses detalhes foi fornecido, por isso o quadro permite suspeitar de crise febril, mas não completar sua classificação. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290 e 291]]\n\n### Procure a origem da febre\n\nA prioridade é ==identificar o foco infeccioso e procurar sinais de comprometimento do sistema nervoso central==. Sinais meníngeos ou alteração persistente da consciência aumentam a preocupação com meningite ou encefalite. A investigação deve ser direcionada pela história e pelo exame físico. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 291]]\n\nSe for uma crise febril simples e a criança estiver bem após o episódio, o prognóstico costuma ser favorável. Não há indicação de iniciar anticonvulsivante contínuo de rotina para prevenir recorrências. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 291 e 292]]\n\n### O que dizer sobre os próximos episódios de febre?\n\nOs antitérmicos podem aliviar o desconforto da criança. Eles não oferecem prevenção confiável de novas convulsões febris. Também não se orienta aplicar compressas frias para controlar uma febre infecciosa habitual. [[Abordagem da Febre Aguda em Pediatria, p. 5 e 6]]\n\n> **Na prova:** associe o antitérmico ao ==alívio do desconforto==. Para definir a investigação da crise, volte à duração, à presença de sinais focais, à recorrência e à recuperação neurológica.",
+  "correta": "**D: Investigar o foco febril e orientar a família.** O gabarito oficial é esta opção. Esses são os pontos centrais após avaliar a criança. A orientação de que antitérmicos não previnem recorrências é pertinente. A parte sobre compressas frias deve ser descartada, e o prognóstico depende de confirmar a natureza da crise. [[Abordagem da Febre Aguda em Pediatria, p. 5 e 6]]",
+  "incorretas": {
+   "A": "**Tomografia por suspeita de efeito de massa.** Uma crise focal, alteração persistente da consciência ou déficit neurológico após o episódio mudaria a investigação. Uma convulsão durante a febre, sem outros elementos que sugiram lesão estrutural, não justifica solicitar tomografia de rotina. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 291]]",
+   "B": "**Avaliação neuropediátrica por provável epilepsia.** Uma crise associada à febre aos dois anos não estabelece o diagnóstico de epilepsia. A história de crises sem febre, achados neurológicos anormais ou características atípicas ajudaria a definir a necessidade de investigação especializada. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290 e 291]]",
+   "C": "**Presumir alta probabilidade de meningite e iniciar isolamento.** Meningite é um diagnóstico importante a excluir conforme os achados do exame. Rigidez de nuca, depressão persistente da consciência e outros sinais de gravidade aumentariam a suspeita. O valor da temperatura e uma crise isolada não demonstram essa probabilidade elevada. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 291]]",
+   "E": "**Fenobarbital por um ano.** A profilaxia anticonvulsivante contínua não é indicada de rotina após uma crise febril simples. Os efeitos adversos pesam na decisão e o uso prolongado não reduz o risco de epilepsia futura. É mais útil esclarecer a causa da febre e orientar os responsáveis. [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23, cap. 1 (Crise febril)",
+    "pagina": "290 a 292"
+   },
+   {
+    "livro": "Abordagem da Febre Aguda em Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "Documento científico nº 206 (2025)",
+    "capitulo": "Métodos físicos e prevenção de convulsão febril",
+    "pagina": "5 e 6"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "58": {
+  "alerta": "O gabarito pressupõe estabilidade clínica, oxigenação adequada em ar ambiente, tolerância oral e condições de seguimento. A questão não informa todos esses dados. A alta e o esquema oral precisam ser confirmados após reavaliação da criança e das condições de cuidado em casa. [[Nelson, 22ª ed., cap. 449, p. 2646 e 2647]]",
+  "conceito": "Na visita do quarto dia de internação, há uma aparente discordância. A menina está sem febre há mais de 72 horas, respira confortavelmente e tem ausculta normal. O hemograma ainda mostra 19.000 leucócitos por mm³ e a radiografia tem um discreto infiltrado hilar. O que deve pesar mais na decisão de alta?\n\n### Compare o ritmo de melhora dos diferentes dados\n\nA recuperação clínica da pneumonia costuma preceder o desaparecimento das alterações radiográficas. Esperar que toda opacidade desapareça antes de liberar uma criança em boas condições prolongaria internações sem necessidade. [[Nelson, 22ª ed., cap. 449, p. 2647]]\n\nAgora releia as medicações usadas em casa. A mãe oferece prednisolona em episódios de cansaço. Corticoides sistêmicos podem provocar neutrofilia. É preciso esclarecer quando foi a última dose e por quanto tempo ela foi usada. O caso não permite atribuir a contagem inteira ao medicamento, mas demonstra por que ==leucocitose isolada não comprova falha do antibiótico==. [[Nelson, 22ª ed., cap. 172, p. 1313]]\n\n### O que conferir antes da saída?\n\n| Dimensão | Pergunta necessária |\n| --- | --- |\n| Respiração | A criança mantém boa oxigenação em ar ambiente e respira sem esforço? |\n| Alimentação | Consegue beber líquidos e tolerar a medicação oral? |\n| Evolução | A melhora é sustentada, sem sinais de complicação? |\n| Cuidado familiar | A família consegue obter o medicamento, administrar as doses e retornar se houver piora? |\n\nA preocupação da mãe com os outros filhos é legítima. Pergunte quais dificuldades ela enfrentaria para completar o tratamento em casa. Essa conversa permite avaliar a segurança do seguimento sem presumir que o número de filhos determina a adesão. [[Nelson, 22ª ed., cap. 449, p. 2646 e 2647]]\n\n### Como organizar o tratamento domiciliar?\n\nSe houver condições de alta e indicação de completar o antibiótico, a amoxicilina com clavulanato é uma das opções orais. Oriente o tempo restante, os horários e os sinais de piora. Os episódios recorrentes de cansaço também merecem consulta específica para rever o uso de corticoide e broncodilatadores. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921 e 923]] [[Pronto-Socorro USP, 4ª ed., cap. 8, p. 181]]\n\n> **Na prova:** a alta depende de ==melhora clínica sustentada e tratamento seguro em casa==. A radiografia pode demorar mais para normalizar.",
+  "correta": "**C: Considerar alta com conclusão do tratamento por via oral e orientação familiar.** O gabarito oficial é esta opção. A melhora respiratória e a ausência prolongada de febre favorecem a transição. É preciso confirmar a oxigenação, a tolerância oral e o seguimento, além de rever a automedicação com prednisolona. [[Nelson, 22ª ed., cap. 449, p. 2646 e 2647]]",
+  "incorretas": {
+   "A": "**Solicitar infectologia por suposta persistência de infecção bacteriana.** O infiltrado pode permanecer depois da recuperação clínica. A neutrofilia também admite outras explicações, como exposição a corticosteroides. Os dois resultados, sem piora clínica, não demonstram falha terapêutica. [[Nelson, 22ª ed., cap. 449, p. 2647]] [[Nelson, 22ª ed., cap. 172, p. 1313]]",
+   "B": "**Manter a internação para cumprir todo o esquema.** A melhora clínica favorece reavaliar a necessidade de tratamento hospitalar. Se a criança estiver estável, tolerar o antibiótico oral e tiver acompanhamento assegurado, pode completar o curso em casa conforme prescrição. [[Nelson, 22ª ed., cap. 449, p. 2646 e 2647]]",
+   "D": "**Manter internada pela leucocitose e pela suposta falta de adesão da mãe.** A família pode enfrentar obstáculos concretos, como dificuldade para obter o remédio ou voltar ao serviço. Eles precisam ser investigados diretamente. A ansiedade pela alta e a presença de outros filhos não demonstram incapacidade de cuidar da menina. [[Nelson, 22ª ed., cap. 449, p. 2646]]",
+   "E": "**Trocar para amoxicilina com clavulanato e manter internada.** A associação pode ser utilizada por via oral no tratamento ambulatorial. Se persistir hipoxemia, intolerância alimentar ou outro fator de risco, caberá manter a observação. A simples mudança da apresentação do antibiótico não obriga permanência hospitalar. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921 e 923]] [[Nelson, 22ª ed., cap. 449, p. 2646]]"
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 172 (Leukocytosis) e 449 (Community-Acquired Pneumonia)",
+    "pagina": "1313, 2646 e 2647"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3 (Pneumonias comunitárias)",
+    "pagina": "921 e 923"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 8 (Crise asmática)",
+    "pagina": "181"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "59": {
+  "conceito": "Uma criança começa a recusar alimentos porque a boca está dolorida. Ao examiná-la, você encontra pequenas úlceras na língua e na mucosa das bochechas. Antes de fechar o diagnóstico de uma estomatite isolada, examine as palmas das mãos e as plantas dos pés.\n\n### O nome da síndrome descreve a distribuição\n\nNa doença mão-pé-boca, as lesões orais podem começar como vesículas dolorosas e depois ulcerar. Na pele, procure pequenas elevações e vesículas com preferência pelas palmas e plantas. Outras regiões também podem ser atingidas. Febre baixa e dor para engolir podem anteceder as lesões. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 6, p. 1344]] [[Nelson, 22ª ed., cap. 297, p. 1981]]\n\nA combinação de ==vesículas ou úlceras na boca e lesões nas palmas e plantas== é muito mais informativa do que qualquer um desses achados isolados. Ela orienta para uma síndrome provocada por enterovírus.\n\n### Existe apenas um agente?\n\nO agente clássico é o coxsackievírus A16. Outros tipos do mesmo grupo e o enterovírus A71 também podem causar o quadro. Por isso, ao encontrar uma pergunta sobre o agente etiológico, vale distinguir o exemplo mais cobrado do conjunto de vírus possíveis. [[Nelson, 22ª ed., cap. 297, p. 1981]]\n\n| Agente | Relação com a síndrome |\n| --- | --- |\n| Coxsackievírus A16 | Associação clássica e frequente |\n| Coxsackievírus A6 | Outra causa reconhecida |\n| Enterovírus A71 | Também pode produzir doença mão-pé-boca |\n\nA identificação da distribuição das lesões ajuda a reconhecer a síndrome clínica, mas não permite determinar com segurança o tipo viral específico.\n\n### Por que vários colegas da creche podem adoecer?\n\nA transmissão ocorre frequentemente pela via fecal-oral. Secreções respiratórias e o conteúdo das vesículas também podem transmitir o vírus. A primeira semana após o início dos sintomas é o período de maior transmissibilidade. Isso explica a facilidade com que o quadro se dissemina entre crianças que compartilham o mesmo ambiente. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 6, p. 1344]]\n\n> **Na prova:** a associação mais direta é ==doença mão-pé-boca e coxsackievírus A16==. Se a questão pedir o grupo viral, pense nos enterovírus.",
+  "correta": "**D: Coxsackievírus.** O tipo A16 é um dos principais agentes da síndrome mão-pé-boca. A manifestação clássica combina lesões dolorosas na mucosa oral com pápulas e vesículas nas mãos e nos pés. Outros enterovírus também podem produzir o quadro, entre eles o enterovírus A71. [[Nelson, 22ª ed., cap. 297, p. 1981]]",
+  "incorretas": {
+   "A": "**Parvovírus.** O parvovírus humano B19 causa o eritema infeccioso. Nessa doença, a vermelhidão intensa das bochechas lembra uma face esbofeteada e pode ser seguida por exantema nos membros. É uma distribuição diferente daquela que combina vesículas orais com lesões nas palmas e plantas. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1949]]",
+   "B": "**Vírus de EPSTEIN-BARR.** É o principal agente da mononucleose infecciosa. A orofaringe pode apresentar exsudato amigdaliano e petéquias no palato, acompanhados de adenomegalias cervicais e esplenomegalia. As vesículas dolorosas na boca com lesões nas mãos e nos pés apontam para enterovírus. [[Nelson, 22ª ed., cap. 301, p. 2007]] [[Nelson, 22ª ed., cap. 297, p. 1981]]",
+   "C": "**Citomegalovírus.** Também pode produzir uma síndrome mononucleósica e entra no diagnóstico diferencial de quadros febris com manifestações sistêmicas. Para a síndrome definida pela distribuição de lesões vesiculares nas mãos, nos pés e na boca, a associação clássica é com coxsackievírus. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1950]] [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 6, p. 1344]]",
+   "E": "**Klebsiella.** Trata-se de um gênero bacteriano que inclui Klebsiella pneumoniae, encontrada, por exemplo, em infecções urinárias. A doença mão-pé-boca é uma síndrome viral. O grupo de agentes relacionado ao exantema com acometimento oral e das extremidades é o dos enterovírus. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 1, p. 76]] [[Nelson, 22ª ed., cap. 297, p. 1981]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15, cap. 6 (Dermatoviroses) e seção 20, cap. 13 (Viroses exantemáticas)",
+    "pagina": "1344, 1949 e 1950"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 297 (Nonpolio Enteroviruses) e 301 (Epstein-Barr Virus)",
+    "pagina": "1981 e 2007"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 1 (Interpretação do EAS, proteinúria e hematúria)",
+    "pagina": "76"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "60": {
+  "conceito": "Uma criança apresenta febre alta, tosse, coriza e olhos avermelhados. Ainda não há manchas na pele. Ao afastar a bochecha, você encontra pequenos pontos branco-azulados no centro de áreas avermelhadas. Esse achado pode antecipar o reconhecimento do sarampo.\n\n### Onde procurar as manchas de KOPLIK?\n\nExamine a face interna das bochechas na altura dos dentes posteriores. As lesões começam como pequenos pontos com centro claro e halo avermelhado. Podem lembrar grãos de sal sobre uma base vermelha. Procure lesões individualizadas, diferentes de uma placa extensa que recobre a amígdala. [[Nelson, 22ª ed., cap. 293, p. 1959]]\n\nO termo **enantema** descreve uma erupção nas mucosas. Já **exantema** descreve a erupção da pele. A distinção ajuda a lembrar a ordem dos achados. No sarampo, o ==enantema de KOPLIK pode preceder o exantema em um a quatro dias==. [[Nelson, 22ª ed., cap. 293, p. 1959]]\n\n### Reconstrua a evolução do sarampo\n\n| Fase | O que procurar |\n| --- | --- |\n| Pródromos | Febre alta, tosse, coriza e conjuntivite sem secreção purulenta |\n| Antes da erupção cutânea | Pontos branco-azulados na mucosa das bochechas |\n| Início do exantema | Manchas e pápulas junto à linha do cabelo e atrás das orelhas |\n| Progressão | Disseminação da erupção para o tronco e os membros |\n\nA progressão da cabeça para os pés recebe o nome de distribuição cefalocaudal. O conjunto da história ajuda quando o examinador não consegue observar o enantema. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 262]] [[Nelson, 22ª ed., cap. 293, p. 1959]]\n\n### O que significa chamar um sinal de patognomônico?\n\nNa linguagem da questão, quer dizer que o achado típico aponta de maneira muito específica para uma doença. Isso tem uma consequência importante. A presença das manchas características reforça muito a suspeita, mas a ausência delas no exame de hoje não exclui sarampo. A criança pode ter chegado fora da fase em que os pontos eram mais visíveis. [[Nelson, 22ª ed., cap. 293, p. 1959 e 1960]]\n\n> **Na prova:** faça a ligação entre ==pontos claros na mucosa das bochechas e sarampo==. Depois confira se o enunciado apresenta tosse, coriza, conjuntivite e exantema descendente.",
+  "correta": "**C: Sarampo.** As manchas de KOPLIK são o enantema clássico do sarampo. Costumam surgir na face interna das bochechas antes do exantema maculopapular. Os pequenos pontos claros sobre mucosa avermelhada são especialmente úteis para reconhecer a doença durante a fase de febre e sintomas respiratórios. [[Nelson, 22ª ed., cap. 293, p. 1959]] [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 262]]",
+  "incorretas": {
+   "A": "**Tuberculose.** A forma pulmonar pode causar tosse, febre, sudorese noturna e perda de peso. Esses sintomas orientam a investigação de um quadro respiratório persistente. O enantema pontilhado das bochechas seguido de exantema descendente pertence à apresentação do sarampo. [[Controle da Tuberculose no Brasil, p. 48]] [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 262]]",
+   "B": "**Difteria.** A lesão que costuma chamar a atenção é uma pseudomembrana aderente, esbranquiçada ou acinzentada, na região das amígdalas e da faringe. A diferença está tanto na localização quanto na morfologia. Em KOPLIK, procure pequenos pontos individualizados na face interna das bochechas. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 219 e 262]]",
+   "D": "**Rubéola.** A presença de exantema pode gerar confusão entre as duas infecções. Linfonodos aumentados atrás das orelhas, na região occipital ou nas cadeias cervicais posteriores favorecem rubéola. As manchas de KOPLIK associadas a tosse e conjuntivite apontam para sarampo. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 262 e 286]]",
+   "E": "**Caxumba.** O comprometimento das glândulas salivares, especialmente das parótidas, pode causar aumento de volume na região da bochecha e da mandíbula. Essa alteração glandular é diferente das pequenas lesões da superfície interna da bochecha que caracterizam o enantema do sarampo. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 251 e 262]]"
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 293 (Measles)",
+    "pagina": "1959 e 1960"
+   },
+   {
+    "livro": "Guia de Vigilância em Saúde, Ministério da Saúde",
+    "edicao": "6ª ed. rev. (2024), vol. 1",
+    "capitulo": "Difteria, caxumba, sarampo e rubéola",
+    "pagina": "219, 251, 262 e 286"
+   },
+   {
+    "livro": "Manual de Recomendações para o Controle da Tuberculose no Brasil, Ministério da Saúde",
+    "edicao": "2ª ed. atualizada (2019)",
+    "capitulo": "Apresentações clínicas da tuberculose pulmonar",
+    "pagina": "48"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
