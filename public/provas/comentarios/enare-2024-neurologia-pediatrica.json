@@ -1,0 +1,335 @@
+{
+ "3": {
+  "alerta": "O enunciado trata a criança com rifampicina, etambutol e isoniazida. Esse esquema não é o do Ministério da Saúde. Abaixo de 10 anos, a meningoencefalite tuberculosa recebe rifampicina, isoniazida e pirazinamida por 2 meses, seguidas de rifampicina e isoniazida por mais 10 meses [[Ministério da Saúde, Manual de Recomendações para o Controle da Tuberculose no Brasil, 2019, p. 108]], com corticoide associado [[p. 109]]. O etambutol entra no esquema básico a partir dos 10 anos [[p. 106]]. Use a questão para aprender o líquor, e não o tratamento.",
+  "conceito": "Três semanas de febre e um pai com \"fraqueza no pulmão\": a história já escreveu metade do diagnóstico. O líquor só precisa concordar com ela.\n\n### As pistas antes da punção\n\n- **Tempo:** a meningite tuberculosa costuma evoluir em semanas. A primeira fase, inespecífica, dura de 1 a 2 semanas [[Nelson, 22ª ed., cap. 261, p. 1844]].\n- **Idade:** é mais comum entre 6 meses e 4 anos [[Nelson, 22ª ed., cap. 261, p. 1844]].\n- **Contato:** achar o adulto bacilífero costuma ser a chave do diagnóstico [[Nelson, 22ª ed., cap. 261, p. 1844]].\n- **Hemiplegia:** o exsudato inflama e obstrui vasos, e o cérebro infarta [[Nelson, 22ª ed., cap. 261, p. 1844]].\n\nHemiplegia situa o menino no ==terceiro e pior estágio==. A chance de sequela depende da fase em que o tratamento começa [[Nelson, 22ª ed., cap. 261, p. 1844]].\n\n### O líquor, causa por causa\n\n| Causa | Células por mm³ | Proteína | Glicose |\n|---|---|---|---|\n| Tuberculose | ==10 a 500, linfócitos== | Alta | ==Baixa, em geral menor que 40== |\n| Bactéria comum | 300 a 2.000, neutrófilos | 100 a 500 | Baixa |\n| Vírus | Raro passar de 1.000, linfócitos | 50 a 200 | Normal |\n| Fungo | 5 a 500, mononucleares | 25 a 500 | Baixa |\n\nAs faixas são do Nelson [[Nelson, 22ª ed., cap. 643, p. 3759]]. Na tuberculose, os neutrófilos podem dominar no começo, e a pesquisa direta do bacilo ==raramente é positiva== [[Nelson, 22ª ed., cap. 643, p. 3759]].\n\n### Raciocínio de prova\n\nSome duas informações: linfócito e glicose baixa. Linfócito com glicose normal pende para vírus. Glicose baixa com neutrófilo pende para bactéria. ==Linfócito com glicose baixa== deixa tuberculose e fungo, e a epidemiologia desempata.\n\n### Não se deixe enganar pelo normal\n\nA prova tuberculínica falha em até metade dos casos, e a radiografia de tórax é normal em 20 a 50% das crianças [[Nelson, 22ª ed., cap. 261, p. 1844]]. Aguardar a cultura não é opção: inicia-se pela suspeita. Uma ressalva de segurança: sinal focal e hipertensão intracraniana evidente, presentes neste menino, adiam a punção até a criança estar segura, sem atrasar o tratamento [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]].\n\n> **Na prova:** líquor claro, linfócitos, glicose baixa e contato com tossidor é meningite tuberculosa.",
+  "correta": "**A: aspecto claro, 105 leucócitos/mm³ (> linfócitos), proteína 64 mg/%, glicose 18 mg/%, bacterioscopia direta negativa.** Junta contagem baixa, linfócitos, proteína aumentada e glicose muito reduzida, sem bactéria visível [[Nelson, 22ª ed., cap. 643, p. 3759]].\n\nUm detalhe honesto: a proteína costuma ser mais alta, a partir de 100 mg/dL, e a glicose raramente cai abaixo de 20 [[Nelson, 22ª ed., cap. 261, p. 1844]]. Mesmo assim, nenhuma outra opção se aproxima tanto do padrão.",
+  "incorretas": {
+   "B": "**aspecto purulento, 1050 leucócitos/mm³ (> polimorfos), proteína 84 mg/%, glicose 15 mg/%, Gram positivo para diplococus.** É meningite bacteriana, com perfil de pneumococo. Pus, neutrófilos e germe visível fecham o quadro [[Nelson, 22ª ed., cap. 643, p. 3759]].\n\nA conduta seria antibiótico de amplo espectro imediato. A evolução também não combina, porque três semanas de febre noturna são tempo demais para uma meningite piogênica sem tratamento.",
+   "C": "**aspecto límpido, 500 leucócitos/mm³ (> linfócitos), proteína 50 mg %, glicose 40 mg/%, bacterioscopia direta negativa.** Este é o líquor de aspecto ==viral==: linfócitos, com proteína e glicose quase normais [[Nelson, 22ª ed., cap. 643, p. 3759]].\n\nVale o cuidado: no início, a tuberculose pode imitar esse perfil [[Nelson, 22ª ed., cap. 261, p. 1844]]. Com hemiplegia, porém, a doença está avançada, e a glicose já deveria ter caído.",
+   "D": "**aspecto turvo, 300 leucócitos/mm³ (> linfócitos), proteína 120 mg %, glicose 20 mg/%, cultura positiva no meio de Sabouraud.** Os números serviriam para tuberculose. O que muda tudo é o meio de cultura: ==SABOURAUD é usado para fungos== [[Nelson, 22ª ed., cap. 284, p. 1933]].\n\nO tratamento seria antifúngico. Pense em criptococo, sobretudo em imunodeprimido, com pesquisa de antígeno no sangue e no líquor [[Nelson, 22ª ed., cap. 643, p. 3759]].",
+   "E": "**aspecto xantocrômico, 300 hemácias/mm³, proteína 40 mg/%, glicose 50 mg/%, bacterioscopia direta negativa.** A cor amarelada que persiste após centrifugar indica ==hemorragia subaracnóidea==, por hemácias rompidas há mais de 4 horas [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]].\n\nUm sangramento explicaria hemiplegia e rigidez de nuca, mas viria de forma súbita. Febre prolongada e contato com tossidor ficam sem explicação."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 261 (Tuberculosis), cap. 284 e cap. 643 (Central Nervous System Infections)",
+    "pagina": "1844, 1933 e 3759"
+   },
+   {
+    "livro": "Ministério da Saúde, Manual de Recomendações para o Controle da Tuberculose no Brasil",
+    "edicao": "2ª ed. (2019)",
+    "capitulo": "Esquemas de tratamento",
+    "pagina": "106, 108 e 109"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": "2054 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "13": {
+  "alerta": "A carbamazepina funciona na miotonia, mas não é a primeira escolha dos livros atuais. O Nelson coloca a mexiletina como primeira linha nas miotonias não distróficas e lista carbamazepina, fenitoína e gabapentina como alternativas [[Nelson, 22ª ed., cap. 649, p. 3838]]. Como a mexiletina não está entre as opções, a resposta se mantém. A posologia escrita no enunciado não foi confirmada nos livros consultados: não a use como referência.",
+  "conceito": "A mão que fecha e demora a abrir tem nome: miotonia. O músculo contrai bem, só que custa a relaxar.\n\n### Achar o sinal\n\nO teste é simples. Peça um aperto de mão forte e observe a abertura lenta, ou percuta a região tenar e veja o polegar contrair e demorar a voltar. A eletromiografia confirma rapidamente que o distúrbio é miotônico [[Nelson Pediatric Textbook of Rare Diseases, 1ª ed., cap. 20, p. 468]].\n\n### Dar nome à doença\n\nAqui há mãe e filha afetadas, sem atrofia, sem fraqueza e com vida normal aos 40 anos. É o retrato da ==miotonia congênita dominante, a doença de THOMSEN==.\n\n| | THOMSEN | Distrofia miotônica |\n|---|---|---|\n| Defeito | Canal de cloro do músculo | Repetição de trincas no DNA |\n| Fraqueza e atrofia | Em geral ausentes | Presentes e progressivas |\n| Outros órgãos | Poupados | Coração, olhos, glândulas |\n| Músculo | Pode ser volumoso | Afina com o tempo |\n\nAs características de THOMSEN estão no Nelson [[Nelson, 22ª ed., cap. 649, p. 3838]], assim como o envolvimento de vários órgãos na distrofia miotônica [[Nelson, 22ª ed., cap. 649, p. 3837]].\n\n### Por que é pior ao acordar\n\nO repouso prolongado é o ==gatilho==, e o movimento repetido alivia, o chamado aquecimento [[Nelson, 22ª ed., cap. 649, p. 3838]]. A noite de sono é o repouso mais longo do dia. Na paramiotonia, outra doença de canal, acontece o oposto: repetir o movimento piora.\n\n### Tratar o canal\n\nO músculo miotônico dispara potenciais de ação em série. Bloquear o ==canal de sódio== eleva o limiar e interrompe a sequência. Fazem isso a mexiletina, a fenitoína e a carbamazepina [[Nelson, 22ª ed., cap. 649, p. 3838]].\n\n- Esses remédios também agem no coração, e a avaliação cardíaca vem antes [[Nelson, 22ª ed., cap. 649, p. 3838]].\n- Para a carbamazepina, pedem-se hemograma e função hepática antes de começar [[Nelson Pediatric Textbook of Rare Diseases, 1ª ed., cap. 20, p. 463]].\n- Se a queixa principal é fraqueza, eles não ajudam [[Nelson, 22ª ed., cap. 649, p. 3838]].\n\nAvise a família e o anestesista: a succinilcolina deve ser evitada em quem tem miotonia [[Nelson, 22ª ed., cap. 649, p. 3838]].\n\n> **Na prova:** miotonia se trata com bloqueador de canal de sódio.",
+  "correta": "**B: carbamazepina (1 comprimido de 200 mg, até 2 vezes ao dia).** É o único bloqueador de canal de sódio da lista. O livro de doenças raras a cita, com a mexiletina, entre os mais usados na miotonia não distrófica [[Nelson Pediatric Textbook of Rare Diseases, 1ª ed., cap. 20, p. 468]].\n\nPesa a favor dela o acesso: é mais fácil de conseguir, e o pediatra já a conhece da epilepsia [[Nelson Pediatric Textbook of Rare Diseases, 1ª ed., cap. 20, p. 463]].",
+  "incorretas": {
+   "A": "**diazepan (1 comprimido de 5 mg a noite).** Parece lógico dar um relaxante muscular a quem não relaxa. O diazepam, porém, age no sistema nervoso central, e a miotonia nasce na ==membrana da fibra muscular==.\n\nEle não figura entre os tratamentos listados para as miotonias [[Nelson, 22ª ed., cap. 649, p. 3838]]. Seu lugar é na espasticidade e na crise epiléptica.",
+   "C": "**clonazepan (5 gotas três vezes ao dia).** O nome parecido engana: o clonazepam é útil na ==mioclonia==, o abalo muscular súbito, e não na miotonia, a demora em relaxar.\n\nUm exemplo de uso é a síndrome opsoclônus-mioclônus [[Nelson, 22ª ed., cap. 634, p. 3637]]. Trocar os dois termos é o erro que esta opção procura.",
+   "D": "**prometazina (1 comprimido de 50 mg a noite).** É um anti-histamínico com efeito sedativo. Não atua no canal de sódio nem no de cloro do músculo, e está ausente da relação de drogas para miotonia [[Nelson, 22ª ed., cap. 649, p. 3838]].\n\nA prometazina seria lembrada em alergia ou enjoo [[Pronto-Socorro USP, 4ª ed., p. 1584]], não em distúrbio de relaxamento muscular.",
+   "E": "**fenobarbital (1 comprimido de 100 mg a noite).** Também é anticrise, o que o aproxima da carbamazepina. A diferença é o alvo: ele ativa receptores de GABA [[Nelson, 22ª ed., cap. 633, p. 3606]], no cérebro, em vez de bloquear o canal de sódio do músculo.\n\nEntre os anticrise, a relação do Nelson para miotonia traz ==fenitoína, carbamazepina e gabapentina== [[Nelson, 22ª ed., cap. 649, p. 3838]]. O fenobarbital não está nela."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 649 (Muscular Dystrophies) e caps. 633 e 634",
+    "pagina": "3606, 3637, 3837 e 3838"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Tabela de medicamentos",
+    "pagina": "1584"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed.",
+    "capitulo": "Cap. 20 (Skeletal Muscle Channelopathies)",
+    "pagina": "463 e 468"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "14": {
+  "alerta": "Desconfie da idade. O Nelson lista a miosite por corpúsculos de inclusão entre as miopatias que começam na vida adulta, e não entre as da infância [[Nelson, 22ª ed., cap. 648, p. 3805]]. Uma paciente de 15 anos seria uma apresentação muito fora do habitual, e um erro de digitação no enunciado é possível. Além disso, os livros de pediatria consultados não descrevem a distribuição da fraqueza nessa doença, que é justamente o dado que decide a questão. O gabarito oficial permanece, e o comentário ensina a chegar nele pela exclusão das outras quatro.",
+  "conceito": "Em doença muscular, o mapa da fraqueza vale tanto quanto a biópsia. O enunciado desenha um mapa estranho: coxas fracas, ombros poupados e mãos que não fecham.\n\n### A regra e as exceções\n\nMiopatia costuma ser ==proximal==: a criança tem dificuldade para levantar do chão e subir escada. Neuropatia costuma ser ==distal==: tropeça e perde força nas mãos. A distrofia miotônica foge à regra, porque é uma doença do músculo com perda distal [[Nelson, 22ª ed., cap. 649, p. 3836]].\n\nA paciente mistura os dois padrões. Tem perda proximal nas pernas e distal nos braços, com ==atrofia dos flexores do antebraço==. Essa combinação é que a banca associou à miosite por corpúsculos de inclusão.\n\n### O mapa de cada opção\n\n| Doença | Onde a fraqueza começa | Pista extra |\n|---|---|---|\n| Polimiosite | Proximal e simétrica | CK alta, inflamação |\n| Distrofia miotônica | Distal, mãos e pernas | Miotonia, face fina |\n| Cintura-membros | Quadril e ombros | Face poupada |\n| Fácio-escápulo-umeral | Face e escápulas | Assimetria, escápula alada |\n\nOs três últimos padrões estão descritos no Nelson [[Nelson, 22ª ed., cap. 649, p. 3836, 3839, 3842]]. O primeiro segue o das miopatias inflamatórias da infância, com acometimento sobretudo proximal [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 5, p. 1011]].\n\n### O papel da eletroneuromiografia\n\nO exame ajuda a separar músculo de nervo. Ele ==não dá o nome da miopatia==. Nas distrofias de cintura, por exemplo, nem a eletromiografia nem a biópsia comum são específicas para fechar o tipo [[Nelson, 22ª ed., cap. 649, p. 3839]]. Quando o enunciado diz \"após confirmação pela eletroneuromiografia\", leia \"confirmado que é músculo\". O diagnóstico específico depende do padrão clínico, do tecido e, nas distrofias, do gene.\n\n### Na prática do pediatra\n\nAdolescente com fraqueza progressiva merece um roteiro: distribuição da fraqueza, exame da face, teste de miotonia, CK, história familiar e ==pele==. Lesão de GOTTRON e enzimas musculares altas levam à dermatomiosite [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 5, p. 1012]], muito mais provável nessa idade do que a resposta desta questão.\n\n> **Na prova:** coxas e flexores do antebraço fracos juntos é o padrão que a banca atribui à miosite por corpúsculos de inclusão.",
+  "correta": "**D: miosite de corpúsculos de inclusão.** O gabarito oficial é esta opção. Ela pertence ao grupo das miopatias inflamatórias, ao lado da polimiosite e da dermatomiosite [[Nelson, 22ª ed., cap. 648, p. 3805]].\n\nO que sustenta a escolha é a exclusão. Nenhuma das outras quatro combina perna proximal com mão e antebraço distal. O início lento e insidioso também afasta uma inflamação aguda. Fica a ressalva da idade, explicada no alerta.",
+  "incorretas": {
+   "A": "**polimiosite.** É a rival mais forte, por também ser inflamatória. O padrão esperado é ==proximal nos quatro membros==, com ombros e quadris fracos.\n\nMãos e flexores do antebraço atrofiados cedo não são o habitual. Além disso, a polimiosite é rara na infância, e a miopatia inflamatória mais comum nessa fase é a dermatomiosite juvenil [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 5, p. 1011]].",
+   "B": "**distrofia miotônica.** Acerta as mãos: a perda começa nos músculos intrínsecos, com achatamento da região tenar [[Nelson, 22ª ed., cap. 649, p. 3836]].\n\nErra no antebraço e nas pernas. Nela, sofrem o ==dorso do antebraço== e a parte anterior da perna, e o acometimento proximal vem depois [[Nelson, 22ª ed., cap. 649, p. 3836]]. O enunciado também não fala em miotonia nem em face afilada.",
+   "C": "**distrofia tipo-cintura membros.** O nome já diz o território: quadris e ombros [[Nelson, 22ª ed., cap. 649, p. 3839]].\n\nExplicaria as pernas da paciente, mas deixaria os braços sem explicação, porque a fraqueza ali seria nos ombros. Os músculos distais só atrofiam em fase mais avançada [[Nelson, 22ª ed., cap. 649, p. 3839]].",
+   "E": "**distrofia fácio-escápulo-humeral.** Começa e pesa mais na ==face e na cintura escapular==. A pessoa não consegue fechar bem os olhos ao dormir, a boca fica arredondada e a escápula salta [[Nelson, 22ª ed., cap. 649, p. 3842]].\n\nNada disso foi descrito. Nos braços, sofrem bíceps e tríceps, e não os flexores dos dedos."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 648 (Developmental Disorders of Muscle) e cap. 649 (Muscular Dystrophies)",
+    "pagina": "3805, 3836, 3839 e 3842"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 5 (Miopatias inflamatórias pediátricas)",
+    "pagina": "1011 e 1012 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "O nome antigo é o único obstáculo desta questão. \"Síndrome de Little\" corresponde à forma de paralisia cerebral hoje chamada de ==diplegia espástica==, com as pernas mais afetadas do que os braços.\n\n### Da lesão à marcha\n\nA diplegia está ligada à prematuridade. Entre 20 e 34 semanas, a substância branca imatura é vulnerável [[Nelson, 22ª ed., cap. 638, p. 3690]], e a lesão mais frequente é a leucomalácia periventricular [[Tratado SBP, 4ª ed., vol. 2, seção 17, cap. 7, p. 1348]].\n\nA espasticidade não atinge todos os músculos por igual. Os ==adutores do quadril== puxam uma coxa contra a outra, e a panturrilha põe o pé em ponta. O resultado é uma criança que anda na ponta dos pés, com os joelhos se cruzando a cada passo.\n\n### Sinais que chegam antes da marcha\n\n- Engatinha puxando o corpo com os braços e arrastando as pernas.\n- É difícil abrir as coxas para trocar a fralda.\n- Suspensa pelas axilas, ==cruza as pernas em tesoura==.\n- Reflexos vivos, clônus e BABINSKI dos dois lados.\n\nA sequência é do Nelson [[Nelson, 22ª ed., cap. 638, p. 3690]]. Reconhecer isso no segundo semestre de vida antecipa a reabilitação.\n\n### Marchas que a prova mistura\n\n| Marcha | Aspecto | Onde está o problema |\n|---|---|---|\n| Em tesoura | Pernas rígidas que se cruzam | Via piramidal, dos dois lados |\n| Ceifante | Uma perna faz arco | Via piramidal, de um lado |\n| Escarvante | Joelho alto, pé que bate | Nervo periférico ou sensibilidade |\n| Anserina | Balanço do quadril | Músculo proximal |\n| Ebriosa | Base larga | Cerebelo |\n\nAs descrições seguem o capítulo de avaliação neurológica [[Nelson, 22ª ed., cap. 630, p. 3557]].\n\n### O que a reabilitação busca\n\nO tratamento da espasticidade pretende ==prevenir contraturas== e melhorar postura e marcha. Os recursos vão da fisioterapia e das órteses ao baclofeno e à toxina botulínica [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 333]]. A escala GMFCS, de I a V, registra quanto a criança se move sozinha e ajuda a definir metas [[cap. 7, p. 331]].\n\n> **Na prova:** diplegia espástica anda em tesoura, e hemiplegia espástica anda ceifando.",
+  "correta": "**B: em tesoura.** O comprometimento dos adutores leva à ==postura em tesoura== na diplegia espástica [[Tratado SBP, 4ª ed., vol. 2, seção 17, cap. 7, p. 1348]]. O Nelson descreve o mesmo ao caminhar: pernas rígidas que se cruzam, com apoio na ponta dos pés [[Nelson, 22ª ed., cap. 630, p. 3557]].\n\nA idade de 6 anos ajuda, pois muitas dessas crianças andam, ainda que tarde.",
+  "incorretas": {
+   "A": "**helicópode.** É outro nome da marcha ==ceifante==, em que o membro rígido descreve um semicírculo para o pé não arrastar.\n\nEla aparece na hemiparesia, com circundução de uma perna e menor balanço do braço do mesmo lado [[Nelson, 22ª ed., cap. 630, p. 3557]]. Seria a resposta se a criança tivesse a forma hemiplégica.",
+   "C": "**escarvante.** A pessoa levanta muito o joelho e deixa o pé cair, batendo no chão. Isso ocorre quando falta sensibilidade profunda [[Nelson, 22ª ed., cap. 630, p. 3557]] ou quando o pé é caído, como na doença de CHARCOT-MARIE-TOOTH.\n\nAli o problema é periférico, com reflexos diminuídos. Na diplegia, os reflexos são vivos e o tônus é alto.",
+   "D": "**astásica-abásica.** O paciente cambaleia de forma exagerada, equilibra-se por instantes e ==quase nunca cai==. O Nelson a inclui entre os sinais de sintoma neurológico funcional [[Nelson, 22ª ed., cap. 35, p. 238]].\n\nFalta coerência com lesão neurológica, e o exame não mostra espasticidade. Não se aplica a uma encefalopatia crônica conhecida desde cedo.",
+   "E": "**dispráxica.** Na dispraxia, o que falha é o ==planejamento do movimento==: a criança tem dificuldade para montar e coordenar uma ação nova, como dançar ou nadar [[Nelson, 22ª ed., cap. 49, p. 301]].\n\nNo caso, há doença do neurônio motor superior com rigidez, e a marcha é limitada pelo músculo que não solta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 17 (Neurologia), cap. 7 (Paralisia cerebral)",
+    "pagina": "1348"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 7 (Paralisia cerebral)",
+    "pagina": "331 e 333 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 35 e 49, cap. 630 (Neurologic Evaluation) e cap. 638 (Encephalopathies)",
+    "pagina": "238, 301, 3557 e 3690"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Mancha café com leite faz a mão correr para neurofibromatose. Nesta dupla de irmãs, o que manda no diagnóstico são os olhos vermelhos por vasos dilatados e a marcha instável.\n\n### A ordem em que a doença aparece\n\n1. **Ataxia:** surge logo depois que a criança começa a andar e progride até a cadeira de rodas, em geral entre 10 e 12 anos [[Nelson, 22ª ed., cap. 165, p. 1273]].\n2. **Movimentos involuntários:** pode haver coreia, às vezes no lugar da ataxia [[Nelson, 22ª ed., cap. 637, p. 3672]].\n3. **Telangiectasias:** aparecem ==entre 3 e 6 anos==, depois da ataxia, e isso atrasa o diagnóstico [[Nelson, 22ª ed., cap. 165, p. 1273]]. Procure na conjuntiva bulbar, no nariz e nas orelhas.\n\nAntes dos vasos, muitas crianças passam por \"paralisia cerebral\". Uma ataxia que piora contradiz esse rótulo, porque a lesão da paralisia cerebral não progride.\n\n### Um gene, muitos órgãos\n\nO defeito é no ==gene ATM==, que participa do reparo do DNA. A herança é autossômica recessiva [[Nelson, 22ª ed., cap. 637, p. 3672]], o que explica irmãs doentes com pais sadios.\n\n| Consequência | O que se vê |\n|---|---|\n| Neurônio perdido | Ataxia, coreoatetose, dificuldade de iniciar o olhar |\n| Imunidade falha | Infecções de seios da face e pulmão em 80% |\n| DNA instável | Câncer, sobretudo linfoide |\n| Radiação | Sensibilidade aumentada |\n\nO conjunto está no capítulo de imunodeficiências [[Nelson, 22ª ed., cap. 165, p. 1273]].\n\n### Exames que confirmam\n\nPeça ==alfafetoproteína==, que está elevada, e imunoglobulinas, com IgA ausente em 50 a 80% dos pacientes. O sequenciamento do ATM fecha o caso [[Nelson, 22ª ed., cap. 165, p. 1273]].\n\nUm cuidado para a rotina: a sensibilidade à radiação recomenda ==evitar tomografias e radiografias dispensáveis==. E a família precisa de orientação genética, porque quem carrega uma cópia alterada também tem mais risco de câncer [[Nelson, 22ª ed., cap. 165, p. 1273]].\n\n> **Na prova:** ataxia com telangiectasia na conjuntiva é LOUIS-BAR, mesmo que haja mancha café com leite.",
+  "correta": "**A: síndrome de Louis-Bar.** É o epônimo da ataxia-telangiectasia. A proposta de 1941 uniu os vasos dilatados da conjuntiva e da pele aos distúrbios do cerebelo [[Tratado SBP, 4ª ed., vol. 2, seção 17, cap. 15, p. 1389]], e a descrição de 1926 já trazia a ==coreoatetose familiar==.\n\nAs manchas não atrapalham: a ataxia-telangiectasia consta da lista de doenças com múltiplas manchas café com leite [[Nelson, 22ª ed., cap. 636, p. 3654]].",
+  "incorretas": {
+   "B": "**doença de Bourneville.** É a esclerose tuberosa. As manchas dela são ==claras, em folha==, e não café com leite. Somam-se angiofibromas na face e placa áspera na região lombossacra [[Nelson, 22ª ed., cap. 636, p. 3658]].\n\nO quadro neurológico típico é de epilepsia, deficiência intelectual e autismo. Espasmos no primeiro ano com manchas brancas levariam a ela.",
+   "C": "**doença de Von Recklinghausen.** É a neurofibromatose tipo 1, a isca da questão. O critério pede ==seis ou mais manchas==, maiores que 5 mm antes da puberdade ou que 15 mm depois dela, com outro achado, como sardas axilares ou nódulos de LISCH [[Nelson, 22ª ed., cap. 636, p. 3652]].\n\nTelangiectasia ocular e ataxia não fazem parte dos critérios. A herança dominante também costuma mostrar um dos pais afetado.",
+   "D": "**doença de Sturge Weber.** A lesão vascular existe, mas é a ==mancha vinho do Porto== no rosto, com malformação de vasos nas meninges e no olho [[Nelson, 22ª ed., cap. 636, p. 3659]].\n\nAs consequências são epilepsia, hemiparesia e glaucoma. A doença não se repete entre irmãos, pois a mutação é somática, surgida depois da concepção.",
+   "E": "**melanose neurocutânea.** Resulta da migração anormal dos precursores dos melanócitos, com ==hamartomas melanocíticos na pele e nas meninges== [[Nelson, 22ª ed., cap. 100, p. 778]].\n\nA pista seria uma lesão escura extensa na pele. Manchas claras cor de café, vasos na conjuntiva e coreia não pertencem a ela."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 165 (T-Cell and Combined Deficiencies), cap. 636 (Neurocutaneous Syndromes), cap. 637 (Movement Disorders) e cap. 100",
+    "pagina": "778, 1273, 3652, 3654, 3658, 3659 e 3672"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed. (2017), vol. 2",
+    "capitulo": "Seção 17 (Neurologia), cap. 15 (Síndromes neurocutâneas)",
+    "pagina": "1389"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "18": {
+  "conceito": "Um pé que entorta só quando a criança anda, sem dor e sem problema na articulação, não é ortopédico. É distonia: o cérebro manda contrair músculos opostos ao mesmo tempo.\n\n### Por que testar um remédio antes do gene\n\nA distonia que começa pela perna em criança saudável tem uma causa rara e muito tratável, a ==distonia responsiva à dopa==, ou doença de SEGAWA. Ela responde de forma marcante a pequenas doses de levodopa, mesmo que o diagnóstico atrase anos, desde que não haja contraturas [[Nelson, 22ª ed., cap. 637, p. 3681]]. Por isso o teste com a droga vale como parte da investigação: marcha normal de manhã e incapacitante à noite pede levodopa, e a melhora leva à pesquisa do gene [[Nelson, 22ª ed., cap. 637, p. 3687]].\n\n### O defeito\n\nO gene é o GCH1, de ==herança autossômica dominante== e mais comum em meninas, na proporção de 4 para 1 [[Nelson, 22ª ed., cap. 105, p. 846]]. Ele produz a enzima que inicia a síntese da tetraidrobiopterina. Sem esse cofator, falta dopamina [[Nelson, 22ª ed., cap. 637, p. 3681]]. O neurônio está vivo e só precisa da matéria-prima, o que explica a resposta tão boa.\n\n### O que perguntar\n\n- O sintoma ==piora ao longo do dia e melhora com o sono==? É a marca da doença [[Nelson, 22ª ed., cap. 637, p. 3681]].\n- O desenvolvimento inicial foi normal? Costuma ser [[Nelson, 22ª ed., cap. 105, p. 846]].\n- Passou para o outro membro? A distonia pode se espalhar em poucos anos [[Nelson, 22ª ed., cap. 105, p. 846]].\n- Algum parente tem tremor, torcicolo ou cãibra do escrivão? A expressão varia dentro da família.\n\n### Com o que se confunde\n\n| Diagnóstico | O que separa |\n|---|---|\n| Paralisia cerebral | Não progride nem oscila durante o dia |\n| Distonia DYT1 | Também começa na perna, sem resposta marcante à levodopa |\n| Distonia por remédio | Uso recente de antipsicótico ou antiemético |\n| Pé torto estrutural | Deformidade também em repouso |\n\nO Nelson pede que se ==reveja o rótulo de paralisia cerebral== sempre que houver distonia progressiva, oscilação diurna ou perda de habilidade [[Nelson, 22ª ed., cap. 637, p. 3681]].\n\n> **Na prova:** menina com distonia do pé que piora à tarde deve receber teste com levodopa.",
+  "correta": "**D: levodopa.** A resposta à droga é tão característica que dá nome à doença [[Nelson, 22ª ed., cap. 637, p. 3681]]. Menina, 10 anos, início em um pé e passagem para o outro formam o perfil clássico.\n\nO livro de doenças raras a considera a forma ==mais comum de distonia na infância== [[Nelson Pediatric Textbook of Rare Diseases, 1ª ed., cap. 44, p. 979]]. O benefício se mantém com o tempo.",
+  "incorretas": {
+   "A": "**cloridrato de triexifenidil.** É a segunda melhor opção. Esse anticolinérgico é usado na distonia ==generalizada ou segmentar==, depois que a resposta à dopamina foi afastada [[Nelson, 22ª ed., cap. 637, p. 3688]].\n\nO algoritmo coloca a levodopa antes. Seria a escolha se a menina fizesse o teste e não melhorasse.",
+   "B": "**ciclobenzaprina.** É um relaxante para ==espasmo muscular doloroso==. A menina não tem dor, e o problema não nasce no músculo.\n\nO Nelson a traz entre as medicações para dor, com dose apenas acima de 15 anos [[Nelson, 22ª ed., cap. 93, p. 689]]. Não há papel dela na prova terapêutica de distonia.",
+   "C": "**baclofeno.** Age na medula e serve melhor à ==espasticidade==, como na paralisia cerebral [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 7, p. 333]].\n\nTambém entra como tratamento auxiliar da distonia, inclusive por bomba intratecal nos casos graves [[Nelson, 22ª ed., cap. 637, p. 3688]]. Alivia, mas não identifica a doença nem corrige a falta de dopamina.",
+   "E": "**carbamazepina.** Funciona em outro distúrbio do movimento, a ==discinesia paroxística cinesiogênica==, de crises muito curtas disparadas por movimento súbito [[Nelson, 22ª ed., cap. 634, p. 3636]].\n\nO caso é de postura anormal durante a marcha, há meses, sem crises. A própria carbamazepina consta entre as drogas que podem causar distonia [[Nelson, 22ª ed., cap. 637, p. 3682]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 93 e 634, cap. 105 (Defects in Metabolism of Amino Acids) e cap. 637 (Movement Disorders)",
+    "pagina": "689, 846, 3636, 3681, 3682, 3687 e 3688"
+   },
+   {
+    "livro": "Nelson Pediatric Textbook of Rare Diseases",
+    "edicao": "1ª ed.",
+    "capitulo": "Cap. 44 (Genetic Disorders of Neurotransmitters)",
+    "pagina": "979"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 7 (Paralisia cerebral)",
+    "pagina": "333 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "21": {
+  "alerta": "A prednisolona está certa, mas não é a única conduta inicial aceita. O Tratado lista ACTH, vigabatrina e corticoide como eficazes, e considera a associação de vigabatrina com prednisolona aparentemente melhor do que a prednisolona sozinha [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 298]]. O Nelson prefere o ACTH e vê o corticoide oral como alternativa de menor custo [[Nelson, 22ª ed., cap. 633, p. 3607]]. Se a prova trouxer ACTH ou vigabatrina, leia o caso com calma: na esclerose tuberosa, a vigabatrina vem primeiro.",
+  "conceito": "A mãe acha que é susto ou cólica. O vídeo mostra outra coisa: contrações rápidas que jogam braços e cabeça para a frente, em um bebê de 6 meses. Esse atraso no reconhecimento é o maior inimigo do prognóstico.\n\n### O que define a síndrome\n\nA síndrome dos espasmos epilépticos infantis, antiga síndrome de WEST, reúne ==espasmos, hipsarritmia e parada ou regressão do desenvolvimento== [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 295]]. O lactente do caso ainda se desenvolve bem. Isso não afasta o diagnóstico: quando a causa é desconhecida, o desenvolvimento era normal antes do início [[Nelson, 22ª ed., cap. 633, p. 3601]].\n\n- **Idade:** pico entre o quarto e o nono mês [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 295]].\n- **Horário:** sonolência e despertar [[cap. 2, p. 295]].\n- **EEG:** ondas lentas muito altas e desorganizadas, com descargas em vários pontos [[cap. 2, p. 296]].\n\n### Por que correr\n\nUm atraso de ==3 semanas ou mais== no diagnóstico pode piorar o resultado a longo prazo [[Nelson, 22ª ed., cap. 633, p. 3601]]. Este bebê já tem um mês de crises. Iniciar o tratamento não espera a investigação completa da causa, que é encontrada em cerca de dois terços dos casos [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 298]].\n\n### Escolha do tratamento\n\n| Situação | Preferência |\n|---|---|\n| Causa desconhecida ou não definida | ==Hormonal: ACTH ou prednisolona== |\n| Esclerose tuberosa | ==Vigabatrina== |\n| Falha do hormonal | Vigabatrina, depois dieta cetogênica |\n\nA ordem é a do Nelson [[Nelson, 22ª ed., cap. 633, p. 3607]]. Examine a pele com lâmpada de WOOD antes de decidir: manchas claras em folha mudam a primeira escolha.\n\n### Vigiar o corticoide\n\nControle pressão, glicemia, eletrólitos e sinais de infecção. Vacinas de vírus vivos ficam ==contraindicadas== durante o tratamento e em geral até 3 meses depois [[Nelson, 22ª ed., cap. 633, p. 3607]]. O EEG é repetido em vigília e sono. O alvo é duplo: parar os espasmos e apagar a hipsarritmia.\n\n> **Na prova:** espasmos com hipsarritmia pedem tratamento hormonal, ou vigabatrina se houver esclerose tuberosa.",
+  "correta": "**B: prednisolona.** É o único tratamento hormonal da lista. O Tratado cita os corticoides, ==em especial a prednisolona==, entre as opções eficazes [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 298]].\n\nTem uma vantagem prática: é oral e dispensa treinar a família em injeção intramuscular [[Nelson, 22ª ed., cap. 633, p. 3607]].",
+  "incorretas": {
+   "A": "**ácido valproico.** Tem espectro amplo e aparece no tratamento dos espasmos, mas como ==alternativa posterior==, depois de hormônio, vigabatrina e dieta cetogênica [[Nelson, 22ª ed., cap. 633, p. 3607]].\n\nComeçar por ele gasta semanas preciosas. Teria lugar como primeira linha na epilepsia mioclônica juvenil ou nas ausências.",
+   "C": "**levetiracetam.** É a droga que muitos iniciam por hábito, por ser segura e fácil de usar. Serve bem às crises focais [[Nelson, 22ª ed., cap. 633, p. 3607]].\n\nNos espasmos, não figura entre os tratamentos eficazes do Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 298]]. Usá-lo primeiro dá a sensação de estar tratando enquanto o EEG segue caótico.",
+   "D": "**canabidiol.** Tem indicação em epilepsias ==refratárias==. O Tratado o cita na síndrome de DRAVET e na de LENNOX-GASTAUT [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 299, 300]].\n\nNão é tratamento inicial de espasmos em lactente que nunca recebeu terapia hormonal. A opção explora a popularidade do remédio.",
+   "E": "**etossuximida.** É primeira linha na ==epilepsia com ausências==, doença de escolares [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 300]].\n\nO espectro é estreito e não cobre espasmos. Seria a resposta diante de um EEG com ponta-onda a 3 Hz em criança que \"desliga\" por segundos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 2 (Epilepsia na infância)",
+    "pagina": "295, 296 e 298 a 300 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3601 e 3607"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "24": {
+  "conceito": "O relato dos pais tem quatro dados que valem ouro: poucas horas após dormir, grito com cara de pavor, corpo em alarme e nenhuma lembrança no dia seguinte. Cada um elimina uma hipótese.\n\n### Dado 1: o relógio\n\nO começo da noite concentra o sono profundo de ondas lentas. É dele que saem os ==transtornos do despertar==, no primeiro terço da noite [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1840]]. O pesadelo e o distúrbio do sono REM ficam para a segunda metade [[cap. 3, p. 1842]].\n\n### Dado 2: o grau de alarme\n\nOs três transtornos do despertar formam uma escala. O despertar confusional fica na ponta mais calma, e o terror noturno, na mais intensa [[cap. 3, p. 1840]].\n\n| | Despertar confusional | Sonambulismo | Terror noturno |\n|---|---|---|---|\n| Agitação | Leve | Pouca | ==Marcada== |\n| Suor, taquicardia, rubor | Leve | Leve | ==Marcados== |\n| Movimento | Baixo | Complexo, sai da cama | Raramente complexo |\n| Lembrança | Não | Não | Não |\n\nO quadro é do Tratado [[cap. 3, p. 1841]]. Vermelhidão, suor e coração disparado colocam o menino na última coluna.\n\n### Dado 3: a memória\n\nNo terror noturno, há ==amnésia== do episódio [[cap. 3, p. 1841]]. Quem acorda e conta o sonho teve pesadelo. O Nelson reforça a separação pelo horário: pesadelos se concentram no último terço da noite, quando predomina o sono REM [[Nelson, 22ª ed., cap. 31, p. 209]].\n\n### Dado 4: a idade\n\nO pico fica entre 5 e 7 anos [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1841]]. Aos 10, ainda cabe no quadro, que costuma cessar na adolescência [[cap. 3, p. 1840]].\n\n### Orientar a família\n\nO episódio é benigno e dura de 30 segundos a 30 minutos [[cap. 3, p. 1841]]. Não adianta sacudir nem acordar a criança: ela não reconhece ninguém e não se consola. Proteja de quedas e espere passar.\n\nProcure o que fragmenta o sono: ==privação de sono, febre, estresse, bexiga cheia e apneia obstrutiva== [[cap. 3, p. 1840, 1841]]. Tratar o ronco pode acabar com os episódios. Se houver várias crises por noite, movimentos sempre iguais ou início e fim abruptos, investigue epilepsia.\n\n> **Na prova:** grito, suor e taquicardia no começo da noite, sem lembrança, é terror noturno.",
+  "correta": "**D: terror noturno.** O que o distingue dos outros transtornos do despertar é o ==medo intenso com descarga autonômica== [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1841]]. Grito, choro, rubor, sudorese e taquicardia estão todos no relato.\n\nA confusão ao ser questionado e a amnésia completam o diagnóstico, que é clínico. Exame só entra quando há dúvida com epilepsia.",
+  "incorretas": {
+   "A": "**sonambulismo.** Também sai do sono profundo e também não deixa lembrança. A diferença está na ação: a criança ==sai da cama== e executa comportamentos complexos, como caminhar ou comer [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1841]].\n\nEste menino apenas se senta, e o que domina é o pavor. As duas condições podem coexistir na mesma criança.",
+   "B": "**despertar confusional.** É a opção mais traiçoeira, pois o enunciado usa a palavra \"confuso\". Nele, a criança senta, olha em volta e resmunga, ==na ausência de terror== [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1840]].\n\nA ativação autonômica é leve. Tirando o grito, o suor e a taquicardia do relato, esta passaria a ser a resposta.",
+   "C": "**crise epiléptica.** As crises do lobo frontal são o grande diferencial noturno. Costumam ter movimentos ==estereotipados, menos de 2 minutos== e início e fim abruptos, em qualquer hora da noite [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 6, p. 325]].\n\nO relato traz medo, consolo impossível e retorno ao sono, sem padrão repetitivo. Vídeo caseiro ajuda muito quando há dúvida.",
+   "E": "**distúrbio comportamental do sono REM.** É ==muito raro na infância==. A pessoa encena o sonho com socos e chutes, na segunda metade da noite, e em geral se lembra [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1842]].\n\nHorário e memória são o oposto do que os pais contam. Se surgir em criança, pede polissonografia e investigação neurológica."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 37 (Medicina do sono), cap. 3 (Parassonias), e seção 23 (Neurologia), cap. 6 (Transtornos paroxísticos não epilépticos)",
+    "pagina": "325 e 1840 a 1842 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 31 (Sleep Medicine)",
+    "pagina": "209"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "30": {
+  "conceito": "O remédio piorou a doença, e essa é a melhor dica da questão. Quando a carbamazepina aumenta as crises de uma criança que \"desliga\", o diagnóstico provável é uma epilepsia generalizada que foi tratada como focal.\n\n### Lendo o caso\n\n- **Idade:** 5 anos. A epilepsia com ausências começa em média aos 6 [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 300]].\n- **Duração:** segundos, com média de 10 [[cap. 2, p. 300]].\n- **Frequência:** todos os dias, muitas vezes.\n- **Desenvolvimento:** normal, e deve continuar assim [[cap. 2, p. 300]].\n- **EEG:** ==ponta-onda generalizada a 3 Hz==, a marca da síndrome [[cap. 2, p. 300]].\n\n### E os movimentos dos dedos?\n\nSão automatismos simples. A crise de ausência pode ter estalar de lábios ou mexer na roupa, além do tremor das pálpebras [[Nelson, 22ª ed., cap. 633, p. 3601]]. Movimento pequeno não transforma a crise em motora nem em focal.\n\n### Traduzindo a classificação\n\nA crise é generalizada, porque começa nos dois hemisférios. É ==não motora==, porque a interrupção da consciência domina. E é típica pelo EEG e pelo comportamento:\n\n| | Ausência típica | Ausência atípica |\n|---|---|---|\n| EEG | 3 Hz | 1 a 2 Hz |\n| Tônus | Quase não muda | Cabeça cai, mioclonias |\n| Contexto | Criança normal | LENNOX-GASTAUT e semelhantes |\n| Prognóstico | Bom | Reservado |\n\nA comparação é do Nelson [[Nelson, 22ª ed., cap. 633, p. 3598]].\n\n### Teste no consultório\n\nPeça que a criança ==hiperventile por 3 a 5 minutos==. A manobra provoca a crise [[Nelson, 22ª ed., cap. 633, p. 3601]], e isso ocorre em 90% dos pacientes [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 300]].\n\n### Consertar o tratamento\n\nSuspenda a carbamazepina com plano de troca. A primeira linha é ==etossuximida, valproato ou lamotrigina== [[cap. 2, p. 300]]. Carbamazepina, oxcarbazepina, fenitoína, vigabatrina e gabapentina são ineficazes e podem levar ao estado de mal de ausência [[cap. 2, p. 301]]. A maior parte das crianças fica livre das crises por volta dos 12 anos [[cap. 2, p. 301]].\n\n> **Na prova:** ponta-onda a 3 Hz com piora pela carbamazepina é ausência típica.",
+  "correta": "**E: generalizada não motora típica.** É o nome técnico da ==crise de ausência típica==. O EEG a 3 Hz, a duração de segundos e o exame normal fecham o diagnóstico [[Nelson, 22ª ed., cap. 633, p. 3598]].\n\nA piora com carbamazepina é um efeito conhecido, citado como exemplo de agravamento por anticrise [[Nelson, 22ª ed., cap. 633, p. 3608]].",
+  "incorretas": {
+   "A": "**do lobo temporal.** Também causa olhar parado com automatismos, e por isso alguém receitou carbamazepina. A crise focal, porém, pode ter aura e ==dura mais==, e a ausência volta de imediato ao que fazia [[Nelson, 22ª ed., cap. 633, p. 3600, 3601]].\n\nO EEG mostraria descarga focal temporal, e não um padrão generalizado. A carbamazepina teria ajudado.",
+   "B": "**do lobo frontal.** As crises são breves e numerosas, o que lembra o caso, mas preferem a ==noite== e trazem agitação intensa dos membros [[Nelson, 22ª ed., cap. 633, p. 3599]].\n\nA criança que para de escrever na aula, imóvel, faz o contrário. O EEG generalizado também não combina.",
+   "C": "**generalizada motora atônica.** Na atonia, a criança ==perde o tônus e cai==, às vezes com trauma na face. É comum na síndrome de LENNOX-GASTAUT [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 300]].\n\nAqui não há queda nem perda de postura. A criança permanece sentada e retoma a atividade.",
+   "D": "**generalizada não motora atípica.** Troca uma palavra e muda tudo. A ausência atípica tem ponta-onda ==abaixo de 3 Hz== e vem com deficiência intelectual e vários tipos de crise [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 2, p. 300]].\n\nO desenvolvimento normal e os 3 ciclos por segundo afastam essa forma. Um EEG lento em criança com atraso inverteria a resposta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 2 (Epilepsia na infância)",
+    "pagina": "300 e 301 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3598 a 3601 e 3608"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "36": {
+  "alerta": "Duas opções da lista têm um pé na verdade. O sinal de LASÈGUE também é citado entre os sinais clássicos de meningite [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2053]], e a Soperj o descreve como uma variante da pesquisa de KERNIG [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 231]]. O que derruba a opção que o traz é a movimentação \"ativa\" da nuca: a rigidez se pesquisa com o examinador movendo a cabeça da criança. Lembre ainda que nenhuma manobra confirma meningite. Quem confirma é o líquor. As manobras de BARRÉ e MINGAZZINI não aparecem com esses nomes nos livros consultados.",
+  "conceito": "Febre, cefaleia, vômitos e uma convulsão que não devolveu a criança ao normal. Uma hora depois, ele segue sonolento, e é isso que separa este menino de uma crise febril simples.\n\n### O que a manobra testa\n\nA meninge inflamada dói quando é esticada. Fletir o pescoço ou estender o joelho com o quadril dobrado ==traciona raízes e meninges==, e o corpo responde com resistência ou com flexão de defesa.\n\n| Manobra | Como se faz | Positiva quando |\n|---|---|---|\n| Rigidez de nuca | Examinador flete a cabeça da criança deitada | Há resistência e dor |\n| KERNIG | Quadril a 90 graus, estender o joelho | Resistência ou dor na coxa ou lombar |\n| BRUDZINSKI | Fletir a cabeça até o tórax | Joelhos e quadris se dobram |\n\nA técnica está descrita no livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 707]]. Repare que as três são ==passivas==: a criança relaxa, e quem move é o examinador.\n\n### A idade muda o valor do exame\n\nOs sinais de KERNIG e BRUDZINSKI aparecem mais acima de 12 a 18 meses [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 707]]. Aos 5 anos, vale confiar neles quando estão presentes. Abaixo de 9 meses, podem faltar, e procuram-se irritabilidade, choro persistente, recusa alimentar e fontanela abaulada [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 231, 232]].\n\nSinal ausente ==não exclui== meningite em nenhuma idade.\n\n### Depois da manobra\n\n1. Punção lombar logo, com celularidade, glicose, proteína, bacterioscopia e cultura.\n2. ==Adiar a punção== se houver sinal focal, hipertensão intracraniana evidente, instabilidade ou distúrbio de coagulação.\n3. Hemocultura antes do antibiótico.\n4. Antibiótico sem demora, ==mesmo que a punção seja adiada==.\n\nA sequência é do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]]. Um diagnóstico de virose na véspera não protege ninguém: o quadro evoluiu e pede novo raciocínio. Nas primeiras horas, meningite viral e bacteriana se parecem [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 707]], e é por isso que a dúvida se resolve com punção, e não com observação.\n\n> **Na prova:** suspeita de meningite pede rigidez de nuca passiva, KERNIG e BRUDZINSKI.",
+  "correta": "**E: movimentação passiva da nuca e manobra de Kernig.** São dois testes de irritação meníngea feitos do modo correto. O Nelson descreve a irritação meníngea por ==rigidez de nuca, dor nas costas e sinal de KERNIG== [[Nelson, 22ª ed., cap. 643, p. 3761]].\n\nO detalhe que decide é a palavra \"passiva\". O verbo \"confirmar\" do enunciado deve ser lido como reforçar a suspeita clínica.",
+  "incorretas": {
+   "A": "**manobras de Gowers e Brudizinski.** Metade serve: BRUDZINSKI é sinal meníngeo. O sinal de GOWERS mede ==fraqueza da cintura pélvica==. A criança levanta do chão apoiando as mãos nas próprias pernas [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 9, p. 349]].\n\nSeu lugar é na suspeita de distrofia muscular. Em uma criança sonolenta e febril, nem seria possível pesquisá-lo.",
+   "B": "**manobras de Lasègue e Mingazzinni.** A de MINGAZZINI não consta entre os sinais de irritação meníngea descritos nos livros [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 707]]. Pertence ao exame de ==força==.\n\nTestes desse grupo exigem colaboração, o que uma criança sonolenta não oferece. LASÈGUE tem relação com o quadro, como diz o alerta, mas é lembrado sobretudo na dor radicular.",
+   "C": "**manobras de Barré e Kernig.** KERNIG está certo. A de BARRÉ é prova de ==força==, e não de meninge. O equivalente descrito no Nelson é a queda em pronação: braços estendidos à frente, para localizar a lesão em quem tem fraqueza [[Nelson, 22ª ed., cap. 630, p. 3555]].\n\nSeria útil depois da convulsão se um lado parecesse mais fraco. Esse achado, inclusive, faria adiar a punção [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 23, p. 2054]].",
+   "D": "**movimentação ativa da nuca e manobra de Lasègue.** É a troca mais sutil da lista. Pedir que a criança mova a própria cabeça testa colaboração e dor, e ==não a resistência involuntária== do músculo.\n\nNa meningite, a rigidez aparece quando o examinador tenta fletir o pescoço. Uma criança pode mover a cabeça para os lados e ainda ter rigidez à flexão."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 40 (Meningites e meningoencefalites)",
+    "pagina": "707"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 23 (Meningites bacterianas)",
+    "pagina": "2053 e 2054 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 9 (Doenças neuromusculares)",
+    "pagina": "349 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 22 (Meningites e meningoencefalites)",
+    "pagina": "231 e 232"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 630 (Neurologic Evaluation) e cap. 643 (Central Nervous System Infections)",
+    "pagina": "3555 e 3761"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "40": {
+  "conceito": "Pé cavo, tornozelo fraco e perda de sensibilidade em bota: a lesão está no nervo, e no nervo mais longo primeiro. O teste genético só dá sobrenome a um quadro que o exame já tinha descrito.\n\n### Localizar antes de nomear\n\n- **Distal e simétrico:** as fibras que chegam ao pé são as mais compridas e sofrem primeiro.\n- **Motor e sensitivo:** há marcha escarvante e também perda de dor e de vibração.\n- **Crônico:** começou com a marcha e piora devagar.\n- **Familiar:** tias com pé equino.\n\nEsse padrão é o da ==doença de CHARCOT-MARIE-TOOTH==, a CMT. O fenótipo clássico reúne fraqueza distal, perda sensitiva, pés cavos e ausência do reflexo aquileu nas duas primeiras décadas [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 10, p. 360]].\n\n### O gene e o tipo\n\n| Tipo | Lesão | Herança |\n|---|---|---|\n| CMT1 | ==Mielina== | Autossômica dominante |\n| CMT2 | Axônio | Autossômica dominante |\n| CMT4 | Mielina | Autossômica recessiva |\n| CMTX | Mista | Ligada ao X |\n\nA ==duplicação do PMP22==, em 17p11.2, define a CMT1A, o subtipo mais frequente [[cap. 10, p. 360]]. O PMP22 é uma proteína da mielina periférica. A cópia extra desorganiza a bainha, e o nervo conduz devagar.\n\nO mesmo gene ensina outra doença: quando há ==deleção==, o resultado é a neuropatia com suscetibilidade à paralisia por pressão [[Nelson, 22ª ed., cap. 653, p. 3877]].\n\n### Investigar\n\nA eletroneuromiografia separa os grupos pela velocidade do nervo mediano: até 35 m/s indica desmielinização, e a partir de 45 m/s, lesão axonal [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 10, p. 361]]. Com o teste genético positivo, a biópsia de nervo torna-se desnecessária [[cap. 10, p. 361]].\n\n### Cuidar\n\nA criança queixa-se pouco de dormência, mesmo com perda evidente [[cap. 10, p. 360]]. Examine os pés à procura de feridas. O cuidado combina fisioterapia, órteses e ortopedia. Um alerta vale para a vida toda: a ==vincristina== pode piorar muito a neuropatia [[cap. 10, p. 361]].\n\n> **Na prova:** duplicação do PMP22 é CMT1A, desmielinizante, dominante e a neuropatia hereditária mais comum.",
+  "correta": "**B: do tipo mais frequente de polineuropatia hereditária.** A CMT é a doença neurológica hereditária mais frequente, e a ==CMT1A é o seu subtipo mais comum== [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 10, p. 360]].\n\nO Nelson confirma: a CMT é a neuropatia genética mais comum, e a 1A responde por mais da metade dos casos [[Nelson, 22ª ed., cap. 653, p. 3876]].",
+  "incorretas": {
+   "A": "**de uma doença autossômica recessiva.** A CMT1A é ==autossômica dominante== [[Nelson, 22ª ed., cap. 653, p. 3876]]. Basta uma cópia do cromossomo com a duplicação.\n\nA família engana, porque os pais parecem sadios e as doentes são tias. Isso cabe na herança dominante, já que a expressão varia muito e a mãe pode ter a forma leve. Vale examinar os pés dela. As formas recessivas existem e formam a CMT4.",
+   "C": "**de uma polineuropatia sensitivo-motora axonal.** Acerta \"sensitivo-motora\" e erra a última palavra. A duplicação do PMP22 causa lesão ==desmielinizante==, do grupo CMT1 [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 10, p. 360]].\n\nA forma axonal é a CMT2, ligada com frequência ao gene MFN2 [[cap. 10, p. 360]]. A velocidade de condução preservada levaria a ela.",
+   "D": "**de uma doença mitocondrial ligada a mutação do DNA nuclear.** O PMP22 fabrica uma ==proteína da mielina==, e não da mitocôndria [[Nelson, 22ª ed., cap. 653, p. 3876]].\n\nA confusão pode vir da CMT2A, cujo gene, o MFN2, produz a mitofusina. Mesmo ali, o quadro é classificado como neuropatia hereditária.",
+   "E": "**de uma polineuropatia adquirida já que a mutação encontrada não causa polineuropatia.** A alteração achada é a causa ==mais conhecida== de neuropatia hereditária [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 10, p. 360]].\n\nExiste um erro real por trás desta frase: pacientes com CMT são tratados como se tivessem neuropatia inflamatória, sem resposta aos imunossupressores [[cap. 10, p. 361]]. Falha terapêutica pede teste genético."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 10 (Neuropatias periféricas em crianças e adolescentes)",
+    "pagina": "360 e 361 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 653 (Hereditary Motor-Sensory Neuropathies)",
+    "pagina": "3876 e 3877"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
