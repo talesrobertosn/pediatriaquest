@@ -1,0 +1,536 @@
+{
+ "area": "Neonatologia",
+ "subtema": "Sífilis congênita",
+ "cartoes": [
+  {
+   "id": "d-sifilis-congenita-01",
+   "frente": "Em que fase da gestação a sífilis pode passar para o feto?",
+   "verso": "Em ==qualquer fase==, e em qualquer estágio da doença materna [[PCDT Transmissão Vertical, MS, 2022, p. 167]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "167"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#como-o-treponema-chega-ao-feto"
+  },
+  {
+   "id": "d-sifilis-congenita-02",
+   "frente": "A sífilis pode passar no parto?",
+   "verso": "==Sim==, mais raramente, pelo contato com lesão genital da mãe [[PCDT Transmissão Vertical, MS, 2022, p. 136]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "136"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#como-o-treponema-chega-ao-feto"
+  },
+  {
+   "id": "d-sifilis-congenita-03",
+   "frente": "Que sífilis materna transmite mais ao feto, a recente ou a tardia?",
+   "verso": "A ==recente==: 90 a 100%, contra 10 a 30% na tardia [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 948]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 12",
+    "pagina": 948
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#o-estagio-da-mae-muda-o-risco"
+  },
+  {
+   "id": "d-sifilis-congenita-04",
+   "frente": "Que teste para sífilis dá título e serve para seguir a cura?",
+   "verso": "O ==não treponêmico==, como VDRL e RPR [[PCDT Transmissão Vertical, MS, 2022, p. 142]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "142"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#os-dois-testes-e-o-que-cada-um-responde"
+  },
+  {
+   "id": "d-sifilis-congenita-05",
+   "frente": "Por que o FTA-Abs não serve para controle de cura?",
+   "verso": "Porque ==segue reagente por toda a vida== em 85% dos casos [[PCDT Transmissão Vertical, MS, 2022, p. 141]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "141"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#os-dois-testes-e-o-que-cada-um-responde"
+  },
+  {
+   "id": "d-sifilis-congenita-06",
+   "frente": "Gestante sem tratamento prévio, um só teste reagente para sífilis: esperar o segundo?",
+   "verso": "==Não.== Trate já e colha o segundo teste [[PCDT Transmissão Vertical, MS, 2022, p. 149]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "149"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#teste-rapido-reagente-na-hora-do-parto"
+  },
+  {
+   "id": "d-sifilis-congenita-07",
+   "frente": "O que é o fenômeno de prozona no VDRL?",
+   "verso": "==Falso negativo por excesso de anticorpo== na amostra sem diluir [[PCDT Transmissão Vertical, MS, 2022, p. 141]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "141"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#vdrl-negativo-que-engana-a-prozona"
+  },
+  {
+   "id": "d-sifilis-congenita-08",
+   "frente": "Quanto tempo depois do cancro o VDRL fica reagente?",
+   "verso": "De ==uma a três semanas== [[PCDT Transmissão Vertical, MS, 2022, p. 142]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "142"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#vdrl-negativo-que-engana-a-prozona"
+  },
+  {
+   "id": "d-sifilis-congenita-09",
+   "frente": "Quais são as três condições para chamar um VDRL baixo de cicatriz sorológica?",
+   "verso": "==Tratamento documentado, queda de duas diluições e reinfecção descartada== [[PCDT Transmissão Vertical, MS, 2022, p. 156]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "156"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#cicatriz-sorologica"
+  },
+  {
+   "id": "d-sifilis-congenita-10",
+   "frente": "Filho de mãe com cicatriz sorológica anterior à gravidez, sem sinais: o que fazer?",
+   "verso": "==Colher VDRL na maternidade==; não precisa de outra avaliação nem de remédio [[PCDT Transmissão Vertical, MS, 2022, p. 171]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "171"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#cicatriz-sorologica"
+  },
+  {
+   "id": "d-sifilis-congenita-11",
+   "frente": "Três doses semanais de benzatina, a última 15 dias antes do parto. A mãe é adequada para o Ministério?",
+   "verso": "==Não.== A primeira foi 29 dias antes, e o corte é 30 [[PCDT Transmissão Vertical, MS, 2022, p. 169]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "169"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#a-conta-dos-30-dias"
+  },
+  {
+   "id": "d-sifilis-congenita-12",
+   "frente": "Gestante tratada com ceftriaxona: como classificar?",
+   "verso": "==Inadequada.== Só a benzatina vale na gestação [[PCDT Transmissão Vertical, MS, 2022, p. 151]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "151"
+   },
+   "questoes": [
+    "tep-2024-14"
+   ],
+   "resumo": "sifilis-congenita#o-que-reprova-e-o-que-nao-reprova"
+  },
+  {
+   "id": "d-sifilis-congenita-13",
+   "frente": "Gestante com alergia comprovada à penicilina e sífilis: qual a conduta?",
+   "verso": "==Dessensibilizar no hospital== e usar penicilina [[PCDT Transmissão Vertical, MS, 2022, p. 153]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "153"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#o-que-reprova-e-o-que-nao-reprova"
+  },
+  {
+   "id": "d-sifilis-congenita-14",
+   "frente": "Parceiro não tratado torna inadequado o tratamento da gestante?",
+   "verso": "==Não==, mas ele precisa ser tratado para não reinfectá-la [[PCDT Transmissão Vertical, MS, 2022, p. 170]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "170"
+   },
+   "questoes": [
+    "tep-2010-32"
+   ],
+   "resumo": "sifilis-congenita#o-que-reprova-e-o-que-nao-reprova"
+  },
+  {
+   "id": "d-sifilis-congenita-15",
+   "frente": "Que diferença de título entre bebê e mãe indica sífilis congênita?",
+   "verso": "Bebê ==duas diluições ou mais acima==, como 1:4 e 1:16 [[PCDT Transmissão Vertical, MS, 2022, p. 173]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "173"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#comparar-o-vdrl-do-bebe-com-o-da-mae"
+  },
+  {
+   "id": "d-sifilis-congenita-16",
+   "frente": "Por que não usar sangue do cordão para o VDRL do bebê?",
+   "verso": "Porque ==mistura sangue da mãe== [[PCDT Transmissão Vertical, MS, 2022, p. 173]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "173"
+   },
+   "questoes": [
+    "tep-1999-37"
+   ],
+   "resumo": "sifilis-congenita#comparar-o-vdrl-do-bebe-com-o-da-mae"
+  },
+  {
+   "id": "d-sifilis-congenita-17",
+   "frente": "Mãe adequada com VDRL 1:32 e bebê normal com 1:64: o título confirma sífilis congênita?",
+   "verso": "==Não.== É só uma diluição acima [[PCDT Transmissão Vertical, MS, 2022, p. 174]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "174"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#conte-os-degraus"
+  },
+  {
+   "id": "d-sifilis-congenita-18",
+   "frente": "Que parte dos bebês com sífilis congênita tem título maior que o da mãe?",
+   "verso": "==Menos de 30%== [[PCDT Transmissão Vertical, MS, 2022, p. 173]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "173"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#o-titulo-so-pesa-se-a-mae-foi-adequada"
+  },
+  {
+   "id": "d-sifilis-congenita-19",
+   "frente": "Mãe inadequada, bebê com tudo normal, mas VDRL 1:4: serve benzatina única?",
+   "verso": "==Não.== VDRL reagente pede 10 dias de cristalina ou procaína [[PCDT Transmissão Vertical, MS, 2022, p. 187]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "187"
+   },
+   "questoes": [
+    "tep-2024-14"
+   ],
+   "resumo": "sifilis-congenita#treine-com-os-casos"
+  },
+  {
+   "id": "d-sifilis-congenita-20",
+   "frente": "Mãe adequada, bebê com exame alterado e VDRL não reagente: o que pensar?",
+   "verso": "Em ==outra infecção congênita== [[PCDT Transmissão Vertical, MS, 2022, p. 191]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "191"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#treine-com-os-casos"
+  },
+  {
+   "id": "d-sifilis-congenita-21",
+   "frente": "Entre os que adoecem, quando aparecem os sinais da sífilis congênita?",
+   "verso": "Dois terços entre ==3 e 8 semanas== [[PCDT Transmissão Vertical, MS, 2022, p. 178]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "178"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#o-bebe-doente-a-forma-precoce"
+  },
+  {
+   "id": "d-sifilis-congenita-22",
+   "frente": "Como é a anemia da sífilis congênita no recém-nascido?",
+   "verso": "==Hemolítica, com Coombs negativo== [[PCDT Transmissão Vertical, MS, 2022, p. 180]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "180"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#o-bebe-doente-a-forma-precoce"
+  },
+  {
+   "id": "d-sifilis-congenita-23",
+   "frente": "Que doença renal a sífilis congênita precoce pode causar, e quando?",
+   "verso": "==Síndrome nefrótica==, entre 2 e 3 meses [[PCDT Transmissão Vertical, MS, 2022, p. 181]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "181"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#o-bebe-doente-a-forma-precoce"
+  },
+  {
+   "id": "d-sifilis-congenita-24",
+   "frente": "Quais são os três sinais da tríade de HUTCHINSON?",
+   "verso": "==Dentes deformados, surdez e ceratite intersticial== [[Tratado SBP, 6ª ed., vol. 2, seção 32, cap. 11, p. 1323]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 32, cap. 11",
+    "pagina": 1323
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#a-forma-tardia-sao-cicatrizes"
+  },
+  {
+   "id": "d-sifilis-congenita-25",
+   "frente": "O que são as juntas de CLUTTON?",
+   "verso": "Joelhos inchados ==sem dor==, na sífilis congênita tardia [[Nelson, 22ª ed., cap. 264, p. 1869]]",
+   "fonte": {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed.",
+    "capitulo": "cap. 264",
+    "pagina": 1869
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#a-forma-tardia-sao-cicatrizes"
+  },
+  {
+   "id": "d-sifilis-congenita-26",
+   "frente": "Filho de mãe não tratada, com sinais de sífilis e exame neurológico normal: precisa de líquor?",
+   "verso": "==Sim.== Toda sífilis congênita faz punção lombar [[PCDT Transmissão Vertical, MS, 2022, p. 177]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "177"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#os-exames-do-bebe"
+  },
+  {
+   "id": "d-sifilis-congenita-27",
+   "frente": "O que é o sinal de WIMBERGER?",
+   "verso": "==Destruição da parte superior e medial da tíbia== na sífilis congênita [[PCDT Transmissão Vertical, MS, 2022, p. 180]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "180"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#o-osso-adoece-antes-de-doer"
+  },
+  {
+   "id": "d-sifilis-congenita-28",
+   "frente": "Cortes do líquor para neurossífilis no recém-nascido?",
+   "verso": "==Mais de 25 células, proteína acima de 150 mg/dL ou VDRL reagente==; basta um [[PCDT Transmissão Vertical, MS, 2022, p. 184]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "184"
+   },
+   "questoes": [
+    "tep-2007-11"
+   ],
+   "resumo": "sifilis-congenita#neurossifilis-ler-o-liquor-pela-idade"
+  },
+  {
+   "id": "d-sifilis-congenita-29",
+   "frente": "Cortes do líquor para neurossífilis depois de 28 dias de vida?",
+   "verso": "==Mais de 5 células, proteína acima de 40 mg/dL ou VDRL reagente== [[PCDT Transmissão Vertical, MS, 2022, p. 184]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "184"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#neurossifilis-ler-o-liquor-pela-idade"
+  },
+  {
+   "id": "d-sifilis-congenita-30",
+   "frente": "VDRL negativo no líquor exclui neurossífilis congênita?",
+   "verso": "==Não.== A sensibilidade é de 54% [[PCDT Transmissão Vertical, MS, 2022, p. 184]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "184"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#o-que-o-liquor-nao-garante"
+  },
+  {
+   "id": "d-sifilis-congenita-31",
+   "frente": "Sífilis congênita diagnosticada depois de 1 mês de vida: qual o esquema?",
+   "verso": "==Cristalina 50.000 UI/kg IV, de 4/4 h a 6/6 h, 10 dias== [[PCDT Transmissão Vertical, MS, 2022, p. 189]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "189"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#penicilina-qual-quanto-e-por-quanto-tempo"
+  },
+  {
+   "id": "d-sifilis-congenita-32",
+   "frente": "Recém-nascido de 3 kg, 2 dias de vida, neurossífilis: quanto de cristalina por dose?",
+   "verso": "==150.000 UI, de 12 em 12 horas== [[PCDT Transmissão Vertical, MS, 2022, p. 189]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "189"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#as-contas-por-peso"
+  },
+  {
+   "id": "d-sifilis-congenita-33",
+   "frente": "Bebê com sífilis congênita recebeu ampicilina por suspeita de sepse: desconta dias?",
+   "verso": "==Não.== São 10 dias completos de penicilina [[PCDT Transmissão Vertical, MS, 2022, p. 189]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "189"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#dose-perdida-veia-perdida-e-outros-antibioticos"
+  },
+  {
+   "id": "d-sifilis-congenita-34",
+   "frente": "Quando a ceftriaxona entra na sífilis congênita?",
+   "verso": "Só se ==faltarem cristalina e procaína== [[PCDT Transmissão Vertical, MS, 2022, p. 188]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "188"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#dose-perdida-veia-perdida-e-outros-antibioticos"
+  },
+  {
+   "id": "d-sifilis-congenita-35",
+   "frente": "Quando o VDRL deve sumir no bebê exposto e não infectado?",
+   "verso": "Cai aos 3 meses e fica ==não reagente até os 6== [[PCDT Transmissão Vertical, MS, 2022, p. 175]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "175"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#seguimento-o-que-a-curva-do-vdrl-deve-fazer"
+  },
+  {
+   "id": "d-sifilis-congenita-36",
+   "frente": "Sífilis congênita: de quanto em quanto tempo avaliar olho e ouvido?",
+   "verso": "==A cada 6 meses, por 2 anos== [[PCDT Transmissão Vertical, MS, 2022, p. 185 e 186]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "185 e 186"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#seguimento-o-que-a-curva-do-vdrl-deve-fazer"
+  },
+  {
+   "id": "d-sifilis-congenita-37",
+   "frente": "Criança exposta com VDRL que persiste aos 6 meses: qual a conduta?",
+   "verso": "==Líquor, cristalina por 10 dias e notificação== [[PCDT Transmissão Vertical, MS, 2022, p. 174]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "174"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#quando-a-curva-falha"
+  },
+  {
+   "id": "d-sifilis-congenita-38",
+   "frente": "A partir de que idade um teste treponêmico reagente confirma sífilis congênita?",
+   "verso": "==18 meses==, quando a IgG materna já saiu [[PCDT Transmissão Vertical, MS, 2022, p. 174]]",
+   "fonte": {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Transmissão vertical",
+    "pagina": "174"
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#quando-a-curva-falha"
+  },
+  {
+   "id": "d-sifilis-congenita-39",
+   "frente": "Mãe com sífilis pode amamentar?",
+   "verso": "==Sim.== O leite não transmite sífilis; a exceção é lesão na mama [[Tratado SBP, 4ª ed., vol. 2, seção 16, cap. 6, p. 70]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "4ª ed., vol. 2",
+    "capitulo": "Seção 16, cap. 6",
+    "pagina": 70
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#peito-e-alojamento"
+  },
+  {
+   "id": "d-sifilis-congenita-40",
+   "frente": "Sífilis em criança, sem transmissão pela mãe: o que suspeitar?",
+   "verso": "==Violência sexual== [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 15, p. 1963]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 15",
+    "pagina": 1963
+   },
+   "questoes": [],
+   "resumo": "sifilis-congenita#sifilis-adquirida-na-crianca"
+  }
+ ]
+}

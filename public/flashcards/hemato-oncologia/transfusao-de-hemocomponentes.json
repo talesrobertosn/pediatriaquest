@@ -1,0 +1,534 @@
+{
+ "area": "Hemato-oncologia",
+ "subtema": "Transfusão de hemocomponentes",
+ "cartoes": [
+  {
+   "id": "d-transfusao-01",
+   "frente": "Para quem o sangue total está indicado na anemia sintomática?",
+   "verso": "Para ninguém: a anemia se corrige com ==concentrado de hemácias== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 743]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 743
+   },
+   "questoes": [],
+   "resumo": "transfusao#antes-de-pedir-a-bolsa"
+  },
+  {
+   "id": "d-transfusao-02",
+   "frente": "Qual é a dose de plaquetas pelo peso?",
+   "verso": "==1 unidade para cada 10 kg==; no recém-nascido, 5 a 10 mL/kg [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 745]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 745
+   },
+   "questoes": [],
+   "resumo": "transfusao#o-que-ha-em-cada-bolsa"
+  },
+  {
+   "id": "d-transfusao-03",
+   "frente": "Qual é a dose do plasma, e quanto sobem os fatores?",
+   "verso": "==10 a 15 mL/kg==, que sobem 25 a 30% [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 746]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 746
+   },
+   "questoes": [],
+   "resumo": "transfusao#o-que-ha-em-cada-bolsa"
+  },
+  {
+   "id": "d-transfusao-04",
+   "frente": "Por que nenhuma bolsa passa de 4 horas no paciente?",
+   "verso": "Pelo risco de ==bactéria crescer no sistema aberto== [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1278]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1278
+   },
+   "questoes": [],
+   "resumo": "transfusao#o-que-ha-em-cada-bolsa"
+  },
+  {
+   "id": "d-transfusao-05",
+   "frente": "Quantos mL/kg de hemácias sobem a hemoglobina em 1 g/dL?",
+   "verso": "Cerca de ==3 mL/kg== [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1278]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1278
+   },
+   "questoes": [],
+   "resumo": "transfusao#duas-contas-que-caem"
+  },
+  {
+   "id": "d-transfusao-06",
+   "frente": "Que volemia por quilo usar na conta de hemácias antes e depois dos 2 anos?",
+   "verso": "==80 mL/kg== antes dos 2 anos; ==70 mL/kg== dos 2 aos 14 [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 11, p. 660]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26, cap. 11",
+    "pagina": 660
+   },
+   "questoes": [],
+   "resumo": "transfusao#duas-contas-que-caem"
+  },
+  {
+   "id": "d-transfusao-07",
+   "frente": "Criança grave, mas estável, com hemoglobina de 7 g/dL. Transfunde?",
+   "verso": "==Não==. Exceções: lesão cerebral aguda, falciforme, câncer, transplante recente e perda aguda [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 744]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 744
+   },
+   "questoes": [],
+   "resumo": "transfusao#quando-transfundir-hemacias"
+  },
+  {
+   "id": "d-transfusao-08",
+   "frente": "Que hemoglobina manter na cardiopatia cianótica ou na doença pulmonar grave?",
+   "verso": "==12 a 13 g/dL== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 744]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 744
+   },
+   "questoes": [],
+   "resumo": "transfusao#quando-transfundir-hemacias"
+  },
+  {
+   "id": "d-transfusao-09",
+   "frente": "Criança com ferropriva, hemoglobina de 3,6 g/dL e galope. O que fazer além da bolsa lenta?",
+   "verso": "==Repor ferro==, que trata a causa [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1281]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1281
+   },
+   "questoes": [
+    "tep-2010-44"
+   ],
+   "resumo": "transfusao#anemia-cronica-que-descompensou"
+  },
+  {
+   "id": "d-transfusao-10",
+   "frente": "Hemolítico-urêmica em diálise, plaquetas de 60.000 e hematócrito de 17%. Qual bolsa?",
+   "verso": "==Concentrado de hemácias==. Plaqueta só se sangra ou antes de procedimento [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 3, p. 107]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 3",
+    "pagina": 107
+   },
+   "questoes": [
+    "tep-2005-30"
+   ],
+   "resumo": "transfusao#sindrome-hemolitico-uremica"
+  },
+  {
+   "id": "d-transfusao-11",
+   "frente": "Recém-nascido com hemoglobina abaixo de 7 g/dL: o que mais pede a transfusão?",
+   "verso": "==Reticulócitos baixos e sintomas== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 743]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 743
+   },
+   "questoes": [],
+   "resumo": "transfusao#recem-nascido-e-prematuro"
+  },
+  {
+   "id": "d-transfusao-12",
+   "frente": "No prematuro extremo com suporte respiratório, qual hematócrito indica transfusão da terceira semana em diante?",
+   "verso": "==25%==; sem suporte, 21% [[Cloherty, 9ª ed., cap. 45, p. 661]]",
+   "fonte": {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": 661
+   },
+   "questoes": [],
+   "resumo": "transfusao#recem-nascido-e-prematuro"
+  },
+  {
+   "id": "d-transfusao-13",
+   "frente": "Criança em quimioterapia, estável e sem sangrar: transfundir plaquetas abaixo de quanto?",
+   "verso": "==10.000==; na promielocítica, 30.000 [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 745]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 745
+   },
+   "questoes": [],
+   "resumo": "transfusao#plaquetas-o-corte-depende-da-situacao"
+  },
+  {
+   "id": "d-transfusao-14",
+   "frente": "Que contagem de plaquetas pede a cirurgia de olho ou de sistema nervoso?",
+   "verso": "==100.000==; nas outras cirurgias, 50.000 [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 745]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 745
+   },
+   "questoes": [],
+   "resumo": "transfusao#plaquetas-o-corte-depende-da-situacao"
+  },
+  {
+   "id": "d-transfusao-15",
+   "frente": "Primeira punção lombar da leucemia linfoide: quantas plaquetas, e por quê?",
+   "verso": "==100.000==, para não levar blastos ao liquor [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 11, p. 661]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26, cap. 11",
+    "pagina": 661
+   },
+   "questoes": [],
+   "resumo": "transfusao#plaquetas-o-corte-depende-da-situacao"
+  },
+  {
+   "id": "d-transfusao-16",
+   "frente": "Em que duas doenças a plaqueta é contraindicada, salvo hemorragia com risco de morte, além da trombocitopenia imune?",
+   "verso": "==Púrpura trombocitopênica trombótica== e ==queda por heparina== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 745]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 745
+   },
+   "questoes": [],
+   "resumo": "transfusao#quando-a-plaqueta-e-a-resposta-errada"
+  },
+  {
+   "id": "d-transfusao-17",
+   "frente": "Na trombocitopenia neonatal aloimune, por que retirar o plasma da plaqueta doada pela mãe?",
+   "verso": "Porque o plasma dela ==carrega o anticorpo== contra a plaqueta do bebê [[Cloherty, 9ª ed., cap. 47, p. 679 e 680]]",
+   "fonte": {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 47",
+    "pagina": "679 e 680"
+   },
+   "questoes": [],
+   "resumo": "transfusao#trombocitopenia-neonatal-aloimune"
+  },
+  {
+   "id": "d-transfusao-18",
+   "frente": "Coagulação intravascular disseminada sem sangramento: dar plasma?",
+   "verso": "==Não==. Exame alterado sem hemorragia não se corrige com plasma [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 745]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 745
+   },
+   "questoes": [],
+   "resumo": "transfusao#plasma-e-crioprecipitado"
+  },
+  {
+   "id": "d-transfusao-19",
+   "frente": "Recém-nascido com proteína C de 1% e trombose, sem concentrado. Qual bolsa?",
+   "verso": "==Plasma fresco congelado==, que leva a proteína C [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 746]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 746
+   },
+   "questoes": [],
+   "resumo": "transfusao#plasma-e-crioprecipitado"
+  },
+  {
+   "id": "d-transfusao-20",
+   "frente": "Que faltas o crioprecipitado corrige na criança que sangra?",
+   "verso": "==Fibrinogênio e fator XIII== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 746]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 746
+   },
+   "questoes": [],
+   "resumo": "transfusao#crioprecipitado-e-fibrinogenio"
+  },
+  {
+   "id": "d-transfusao-21",
+   "frente": "Qual é a dose do crioprecipitado, e quanto sobe o fibrinogênio?",
+   "verso": "==1 a 2 unidades para cada 10 kg==, que sobem 60 a 100 mg/dL [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 746]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 746
+   },
+   "questoes": [],
+   "resumo": "transfusao#crioprecipitado-e-fibrinogenio"
+  },
+  {
+   "id": "d-transfusao-22",
+   "frente": "O que se previne ao irradiar a bolsa?",
+   "verso": "A ==doença do enxerto contra o hospedeiro== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 742]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 742
+   },
+   "questoes": [],
+   "resumo": "transfusao#irradiar-filtrar-lavar-fenotipar"
+  },
+  {
+   "id": "d-transfusao-23",
+   "frente": "A bolsa já foi filtrada. Ainda precisa irradiar para o transplantado?",
+   "verso": "==Sim==. O filtro tira 99% dos leucócitos, e o que sobra ainda causa a doença do enxerto [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 11, p. 659]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26, cap. 11",
+    "pagina": 659
+   },
+   "questoes": [],
+   "resumo": "transfusao#irradiar-filtrar-lavar-fenotipar"
+  },
+  {
+   "id": "d-transfusao-24",
+   "frente": "Criança sem IgA, com anafilaxia prévia por transfusão. Como preparar a bolsa?",
+   "verso": "==Lavada==, para tirar a proteína do plasma [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 742]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 742
+   },
+   "questoes": [],
+   "resumo": "transfusao#irradiar-filtrar-lavar-fenotipar"
+  },
+  {
+   "id": "d-transfusao-25",
+   "frente": "Plaqueta com ABO incompatível: o que se perde?",
+   "verso": "Rende ==20% menos== [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1283]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1283
+   },
+   "questoes": [],
+   "resumo": "transfusao#quem-recebe-de-quem"
+  },
+  {
+   "id": "d-transfusao-26",
+   "frente": "Menina Rh negativo recebeu plaqueta Rh positivo. O que dar?",
+   "verso": "==Imunoglobulina anti-D==: a bolsa leva restos de hemácia [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1283]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1283
+   },
+   "questoes": [],
+   "resumo": "transfusao#quem-recebe-de-quem"
+  },
+  {
+   "id": "d-transfusao-27",
+   "frente": "Por que antes dos 4 meses se tipa só a hemácia?",
+   "verso": "Porque os anticorpos que circulam ==vieram da mãe== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 743]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 743
+   },
+   "questoes": [],
+   "resumo": "transfusao#antes-dos-4-meses"
+  },
+  {
+   "id": "d-transfusao-28",
+   "frente": "Na exsanguineotransfusão, com quem cada parte da bolsa precisa combinar?",
+   "verso": "==Hemácias com a mãe, plasma com o bebê== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 743]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 743
+   },
+   "questoes": [],
+   "resumo": "transfusao#exsanguineotransfusao-o-essencial"
+  },
+  {
+   "id": "d-transfusao-29",
+   "frente": "Quanto sangue trocar na exsanguineotransfusão do recém-nascido a termo?",
+   "verso": "==Duas volemias, 2 x 80 mL/kg== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 974]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 13",
+    "pagina": 974
+   },
+   "questoes": [],
+   "resumo": "transfusao#exsanguineotransfusao-o-essencial"
+  },
+  {
+   "id": "d-transfusao-30",
+   "frente": "Policitemia, troca parcial e depois alças distendidas e hipoatividade. Qual é a conduta?",
+   "verso": "==Dieta zero e nutrição parenteral==: é enterocolite até prova em contrário [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 6, p. 1555]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35, cap. 6",
+    "pagina": 1555
+   },
+   "questoes": [
+    "tep-2002-5"
+   ],
+   "resumo": "transfusao#quando-a-barriga-distende-depois"
+  },
+  {
+   "id": "d-transfusao-31",
+   "frente": "Com que perda de volemia as hemácias entram na criança que sangra?",
+   "verso": "==15 a 20%==, sem esperar a hemoglobina cair [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1278]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1278
+   },
+   "questoes": [],
+   "resumo": "transfusao#choque-hemorragico-e-transfusao-macica"
+  },
+  {
+   "id": "d-transfusao-32",
+   "frente": "Trauma sem resposta a 20 mL/kg de Ringer: em que proporção repor hemácias, plasma e plaquetas?",
+   "verso": "==1:1:1== [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 25, p. 1732]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35, cap. 25",
+    "pagina": 1732
+   },
+   "questoes": [],
+   "resumo": "transfusao#choque-hemorragico-e-transfusao-macica"
+  },
+  {
+   "id": "d-transfusao-33",
+   "frente": "Formigamento na boca e tetania durante transfusão maciça. Qual é a causa?",
+   "verso": "==Cálcio baixo pelo citrato== [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1280]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1280
+   },
+   "questoes": [],
+   "resumo": "transfusao#o-que-a-bolsa-estocada-estraga"
+  },
+  {
+   "id": "d-transfusao-34",
+   "frente": "Na acidose da transfusão maciça, dar bicarbonato?",
+   "verso": "==Não==. O citrato é metabolizado e vem alcalose depois [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1280]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1280
+   },
+   "questoes": [],
+   "resumo": "transfusao#o-que-a-bolsa-estocada-estraga"
+  },
+  {
+   "id": "d-transfusao-35",
+   "frente": "Filho de testemunhas de JEOVÁ em risco de vida por anemia, e os pais recusam sangue. O que fazer?",
+   "verso": "==Transfundir e depois comunicar ao juiz== [[Tratado SBP, 6ª ed., vol. 1, seção 1, cap. 9, p. 65]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 1, cap. 9",
+    "pagina": 65
+   },
+   "questoes": [
+    "tep-2001-34"
+   ],
+   "resumo": "transfusao#quando-a-familia-recusa"
+  },
+  {
+   "id": "d-transfusao-36",
+   "frente": "Por que o Ringer não corre junto com a bolsa de hemácias?",
+   "verso": "O ==cálcio== dele coagula o sangue no equipo [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1277]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1277
+   },
+   "questoes": [],
+   "resumo": "transfusao#os-primeiros-dez-minutos"
+  },
+  {
+   "id": "d-transfusao-37",
+   "frente": "Febre durante transfusão de plaquetas: em que pensar com força?",
+   "verso": "==Contaminação bacteriana==: colher cultura da bolsa e da criança [[Pronto-Socorro USP, 4ª ed., cap. 67, p. 1290]]",
+   "fonte": {
+    "livro": "Pronto-Socorro, Pediatria do Instituto da Criança USP",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "cap. 67",
+    "pagina": 1290
+   },
+   "questoes": [],
+   "resumo": "transfusao#febre-tres-doencas-uma-conduta-inicial"
+  },
+  {
+   "id": "d-transfusao-38",
+   "frente": "Falta de ar, hipotensão e infiltrado bilateral até 6 horas após a bolsa. Qual é a reação?",
+   "verso": "==TRALI==. O tratamento é suporte [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 747]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 747
+   },
+   "questoes": [],
+   "resumo": "transfusao#trali-ou-sobrecarga"
+  },
+  {
+   "id": "d-transfusao-39",
+   "frente": "Que sinal separa a sobrecarga circulatória da TRALI?",
+   "verso": "A ==pressão alta== na sobrecarga; na TRALI ela cai [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 747]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 747
+   },
+   "questoes": [],
+   "resumo": "transfusao#trali-ou-sobrecarga"
+  },
+  {
+   "id": "d-transfusao-40",
+   "frente": "Quanto ferro traz cada bolsa de hemácias?",
+   "verso": "==200 a 250 mg==, contra uma perda de 1 a 2 mg por dia [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 6, p. 748]]",
+   "fonte": {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 6",
+    "pagina": 748
+   },
+   "questoes": [],
+   "resumo": "transfusao#o-ferro-que-sobra"
+  }
+ ]
+}
