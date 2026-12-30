@@ -1,0 +1,577 @@
+{
+ "61": {
+  "alerta": "A questão se refere à formulação pediátrica da Pfizer disponível no início de 2022 e aos estudos do período Delta. O volume da dose depende da apresentação. A formulação infantil histórica de 0,2 mL não deve ser usada como referência universal para os produtos atuais (Secretaria da Saúde da Bahia, 2022, p. 25 e 33).",
+  "conceito": "As duas filhas de Bárbara têm idades diferentes. A informação sobre a eficácia da vacina em adolescentes não define o volume que será administrado na menina de 7 anos. Também não permite supor que as duas tenham o mesmo risco de eventos adversos. Organize a resposta à mãe em três perguntas.\n\n### Quanto a vacinação protegeu contra internação?\n\nNo estudo norte-americano de junho a setembro de 2021, a efetividade de duas doses da vacina da Pfizer contra hospitalização por covid-19 em jovens de 12 a 18 anos foi estimada em ==93% durante o predomínio da variante Delta==. Esse número expressa uma redução relativa do risco de internação. A pesquisa não mediu quantos adolescentes ficariam livres de qualquer infecção (CDC, MMWR, vol. 70, p. 1483).\n\nOutra análise permitiu verificar se a proteção persistia com o passar das semanas. Os resultados publicados por Price e colaboradores no New England Journal of Medicine (2022, p. 1899) ajudam a entender a expressão “manutenção da efetividade”.\n\n| Tempo desde a vacinação completa | Efetividade contra hospitalização no período Delta |\n| --- | --- |\n| 2 a 22 semanas | 93% |\n| 23 a 44 semanas | 92% |\n\nA proximidade das estimativas sustenta a conclusão para aquele período e aquele desfecho. Mudar a variante, a faixa etária ou o resultado avaliado muda a pergunta clínica.\n\n### E a miocardite?\n\nA vigilância identificou um evento raro, mais frequente em pessoas do sexo masculino e nos primeiros dias após a segunda aplicação das vacinas de RNA mensageiro. Os dados norte-americanos mostraram a maior incidência entre meninos de 12 a 17 anos após a segunda dose (CDC, MMWR, vol. 71, p. 517). Portanto, a distribuição por idade e sexo faz diferença ao apresentar o risco à família. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2070]]\n\n### Qual era a apresentação para a irmã mais nova?\n\nEm 2022, cada dose da apresentação pediátrica original destinada às crianças de 5 a 11 anos continha ==10 microgramas em 0,2 mL== após o preparo. A quantidade de RNA e o volume injetado são grandezas distintas. Reduzir a quantidade de princípio ativo para um terço não determina o volume final da seringa (Secretaria da Saúde da Bahia, 2022, p. 25 e 33).\n\n> **Na prova:** confira se o percentual se refere a infecção ou hospitalização e se o volume corresponde à apresentação disponível na data da questão.",
+  "correta": "**D: Manutenção da efetividade de duas doses em adolescentes durante a circulação da Delta.** O gabarito oficial é esta opção. Ao comparar os dois períodos após o esquema completo, observa-se proteção elevada contra hospitalização nos jovens de 12 a 18 anos, inclusive no intervalo de 23 a 44 semanas (Price e colaboradores, 2022, p. 1899).",
+  "incorretas": {
+   "A": "**Efetividade de aproximadamente 50% contra hospitalização.** No estudo dos EUA citado, a estimativa para duas doses em adolescentes ficou em 93%. Um percentual observado contra outro desfecho ou durante a circulação de outra variante não poderia ser transferido para essa análise (CDC, MMWR, vol. 70, p. 1483).",
+   "B": "**Mesma frequência de miocardite nas duas faixas etárias.** A raridade do evento é compatível com os dados de segurança. A frequência, entretanto, variou com a idade, o sexo e a dose recebida. O maior risco observado concentrou-se nos adolescentes do sexo masculino após a segunda aplicação (CDC, MMWR, vol. 71, p. 517).",
+   "C": "**Aplicação de 0,3 mL na criança de 5 a 11 anos.** O erro está no volume da apresentação disponível quando a prova foi elaborada. O material de vacinação da Secretaria da Saúde da Bahia (2022, p. 33) mostra que, depois do preparo, a dose pediátrica de 10 microgramas era retirada em 0,2 mL.",
+   "E": "**Maior frequência após a primeira dose.** Mesmo reconhecendo queixas que levantam a hipótese de miocardite, é preciso conferir a relação temporal. A vigilância em adolescentes encontrou maior ocorrência nos primeiros dias depois da segunda aplicação das vacinas de RNA mensageiro. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2070]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2070"
+   },
+   {
+    "livro": "Centers for Disease Control and Prevention",
+    "edicao": "MMWR 70 (2021)",
+    "capitulo": "Effectiveness of Pfizer-BioNTech mRNA Vaccination Against COVID-19 Hospitalization Among Persons Aged 12-18 Years",
+    "pagina": "1483"
+   },
+   {
+    "livro": "Price AM e colaboradores",
+    "edicao": "New England Journal of Medicine 386 (2022)",
+    "capitulo": "BNT162b2 Protection against the Omicron Variant in Children and Adolescents",
+    "pagina": "1899"
+   },
+   {
+    "livro": "Centers for Disease Control and Prevention",
+    "edicao": "MMWR 71 (2022)",
+    "capitulo": "Cardiac Complications After SARS-CoV-2 Infection and mRNA COVID-19 Vaccination",
+    "pagina": "517"
+   },
+   {
+    "livro": "Secretaria da Saúde do Estado da Bahia",
+    "edicao": "14 de janeiro de 2022",
+    "capitulo": "Apresentação sobre vacinação pediátrica, preparo de doses individuais de Comirnaty",
+    "pagina": "25 e 33"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "62": {
+  "conceito": "Uma criança de 4 meses com suspeita de influenza e síndrome respiratória aguda grave chega ao pronto-socorro. Ela ainda não atingiu a idade de vacinação contra a gripe. Isso impede o uso de oseltamivir? Essa dúvida ajuda a resolver a segunda assertiva e a perceber por que as três frases misturam informações verdadeiras com erros pontuais.\n\n### Qual é o alvo do oseltamivir?\n\nPara infectar novas células, as partículas do vírus influenza precisam ser liberadas da superfície da célula infectada. A neuraminidase viral participa desse processo. O oseltamivir inibe essa enzima e dificulta a disseminação do vírus. Tem atividade contra influenza A e B. Por isso, a classificação correta é ==inibidor da neuraminidase==. [[Nelson, 22ª ed., cap. 292, p. 1956]] [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551]]\n\n### Quem precisa de tratamento?\n\nO Ministério da Saúde orienta iniciar o antiviral nos casos de síndrome respiratória aguda grave com suspeita de influenza. Quanto mais cedo, melhor, especialmente nas primeiras 48 horas de sintomas. A criança pequena tem risco aumentado de complicações e pode precisar do medicamento mesmo antes da idade da primeira vacina. [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551 e 552]]\n\nVolte ao bebê de 4 meses. Há uma faixa específica para os menores de 1 ano na tabela de tratamento. A partir dos 6 meses começa a indicação da vacina de rotina. Portanto, ==a idade mínima para vacinar não é uma contraindicação ao antiviral==. [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]] [[Estratégia de Vacinação contra a Influenza, Ministério da Saúde, p. 13]]\n\n### H3N2 e Darwin são sinônimos?\n\nH3N2 identifica o subtipo do vírus influenza A. Dentro do mesmo subtipo, podem ser selecionadas cepas diferentes em campanhas sucessivas. A vacina trivalente inativada traz componentes A(H1N1), A(H3N2) e B. Para julgar a última frase da prova, precisamos conferir qual H3N2 estava na vacina de cada ano.\n\n| Campanha brasileira | Componente A(H3N2) |\n| --- | --- |\n| 2021 | A/Hong Kong/2671/2019 |\n| 2022 | A/Darwin/9/2021 |\n\nO quadro histórico da Secretaria da Saúde da Bahia (campanhas de 2017 a 2025, p. 18) mostra essa troca. O número 2021 no nome da cepa Darwin pode confundir quem o interpreta como o ano da campanha em que ela entrou na composição brasileira.\n\n> **Na prova:** verifique separadamente a classe do medicamento, a indicação por idade e o ano da campanha. Basta um erro em cada frase composta para invalidá-la.",
+  "correta": "**A: Todas estão incorretas.** A primeira troca a enzima inibida pelo oseltamivir, a segunda cria uma contraindicação inexistente ao tratamento e a terceira antecipa a entrada da cepa Darwin na formulação brasileira (Secretaria da Saúde da Bahia, 2025, p. 18). [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551 e 552]]",
+  "incorretas": {
+   "B": "**Todas estão corretas.** O início da terceira frase descreve adequadamente os componentes da vacina trivalente inativada. A comparação das campanhas, porém, mostra que em 2021 o componente H3N2 era o Hong Kong. A inclusão de Darwin ocorreu na campanha seguinte (Secretaria da Saúde da Bahia, 2025, p. 18).",
+   "C": "**Apenas a I está correta.** Mesmo que um vírus seja suscetível ao oseltamivir, o mecanismo proposto precisa estar correto. A ação do fármaco depende da inibição da neuraminidase viral, enzima envolvida na liberação dos novos vírus. Classificá-lo como inibidor de protease invalida a frase. [[Nelson, 22ª ed., cap. 292, p. 1956]]",
+   "D": "**Apenas a II está correta.** O risco de complicações nos primeiros meses de vida merece atenção especial. A conclusão de que se deve evitar o antiviral mesmo na doença grave está invertida. A tabela de tratamento do oseltamivir contempla expressamente os lactentes de zero a oito meses. [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 552]]",
+   "E": "**Apenas I e III estão incorretas.** Essa combinação exige aceitar a segunda afirmação. O limite de 6 meses está ligado à vacinação contra influenza. Na suspeita de infecção grave, um bebê mais novo também pode receber tratamento antiviral adequado à idade e ao peso. [[Pronto-Socorro USP, 4ª ed., cap. 31, p. 551 e 552]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome gripal)",
+    "pagina": "551 e 552"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 292 (Principles of Antiviral Therapy)",
+    "pagina": "1956"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "2024",
+    "capitulo": "Estratégia de Vacinação contra a Influenza",
+    "pagina": "13"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "2025",
+    "capitulo": "Guia de orientações para profissionais de saúde, SRAG",
+    "pagina": "6"
+   },
+   {
+    "livro": "Secretaria da Saúde do Estado da Bahia",
+    "edicao": "2025",
+    "capitulo": "Cepas utilizadas nas vacinas das campanhas influenza 2017 a 2025",
+    "pagina": "18"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "63": {
+  "alerta": "O gabarito oficial é C, mas a alternativa D também descreve uma combinação compatível com SIM-P. O Pronto-Socorro USP (4ª ed., p. 759 e 760) inclui edema de mãos e pés entre as manifestações clínicas e elevação de fibrinogênio e proteína C reativa entre os achados inflamatórios. Como a pergunta pede sinais de suspeição, há ambiguidade.",
+  "conceito": "Pense em uma criança que, algumas semanas após uma infecção pelo SARS-CoV-2, volta a apresentar febre e chega à emergência com dor abdominal, olhos vermelhos e lábios inflamados. Agora o foco do exame precisa se estender à circulação, ao coração e a outros órgãos. É esse conjunto que leva à suspeita de síndrome inflamatória multissistêmica pediátrica (SIM-P). [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 322]]\n\n### Como reconhecer o padrão clínico?\n\nO intervalo habitual entre a infecção e a síndrome é de ==duas a seis semanas==. O quadro pode lembrar a doença de KAWASAKI, com conjuntivite não purulenta, exantema, inflamação oral e alterações das extremidades. Dor abdominal, vômitos e diarreia também podem ser intensos. Hipotensão, choque e disfunção miocárdica tornam a avaliação circulatória especialmente importante. [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 321 e 322]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2066]]\n\n### O que os exames acrescentam?\n\n| Grupo de achados | Exemplos compatíveis com a síndrome |\n| --- | --- |\n| Inflamação sistêmica | Elevação de proteína C reativa, ferritina e procalcitonina |\n| Alterações de coagulação | Aumento de D-dímero e possível prolongamento do tempo de protrombina |\n| Lesão cardíaca | Aumento de troponina e alterações da função ventricular |\n\nA elevação simultânea de ==ferritina e D-dímero==, associada à inflamação labial, reúne dois grupos de alterações frequentemente encontrados na SIM-P. A interpretação ganha força ao documentar febre persistente, comprometimento multissistêmico e vínculo com o SARS-CoV-2. Também é necessário investigar outras causas de inflamação, especialmente sepse bacteriana. [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 759 e 760]]\n\n### O fibrinogênio precisa estar baixo?\n\nEsse é o ponto que torna a questão discutível. O fibrinogênio pode se elevar na resposta inflamatória e sua elevação aparece entre os achados aceitos na descrição da síndrome. Além disso, o edema de mãos e pés pode fazer parte do quadro. É possível reconhecer esse padrão e, ao mesmo tempo, entender por que a banca destacou a associação das alterações labiais com ferritina e D-dímero elevados. [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 759 e 760]]\n\n> **Na prova:** uma combinação de sinais serve para levantar suspeita. Para confirmar o diagnóstico, é preciso avaliar o quadro multissistêmico e as possíveis causas alternativas.",
+  "correta": "**C: Fissuras labiais, ferritina e D-dímero elevados.** O gabarito oficial é esta opção. A lesão labial sugere inflamação mucocutânea, e a elevação da ferritina e do D-dímero é compatível com a resposta inflamatória e as alterações de coagulação descritas na síndrome. [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 759 e 760]]",
+  "incorretas": {
+   "A": "**Hipertensão arterial, D-dímero e fibrinogênio elevados.** Os exames podem acompanhar a inflamação. O achado cardiovascular que aumenta a suspeita de SIM-P é a instabilidade com hipotensão ou choque. Hipertensão sistêmica não é a manifestação circulatória característica desse quadro. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 24, p. 2066]]",
+   "B": "**Interleucinas e procalcitonina baixas com conjuntivite não purulenta.** A alteração ocular é compatível. A dificuldade está em sugerir que a redução dos marcadores apoia o diagnóstico. Entre os achados laboratoriais descritos estão justamente a elevação de IL-6 e de procalcitonina. [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 760]]",
+   "D": "**Edema de mãos e pés com fibrinogênio e proteína C reativa elevados.** A banca não marcou esta combinação, mas os três achados são possíveis na SIM-P. O edema de extremidades integra o espectro mucocutâneo e ambos os exames podem subir na resposta inflamatória. Há fundamento clínico para aceitar a alternativa. [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 759 e 760]]",
+   "E": "**Disfunção miocárdica, procalcitonina baixa e tempo de protrombina reduzido.** O comprometimento cardíaco é uma manifestação importante. Já a coagulopatia pode prolongar o tempo de protrombina, e a procalcitonina pode estar elevada em razão da inflamação intensa. [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 760]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 43 (Covid-19)",
+    "pagina": "759 e 760"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 24 (Covid-19 em crianças e adolescentes)",
+    "pagina": "2066"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "1ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "321 e 322"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "64": {
+  "conceito": "A primeira metade da pergunta permite chegar a duas candidatas. No calendário infantil do Programa Nacional de Imunizações (PNI) de 2022, tanto a pneumocócica conjugada quanto a meningocócica C eram aplicadas em duas doses iniciais e um reforço. A escolha depende de conferir a vacina que acompanha cada uma na segunda metade da alternativa.\n\n### Como ler o calendário?\n\nComece separando as colunas “esquema básico” e “reforço”. O examinador pede uma doença para a qual a criança tenha recebido três aplicações, com a terceira identificada como reforço. Depois, quer uma segunda doença para a qual tenha bastado uma única aplicação ao longo dos seis primeiros anos.\n\n| Proteção no PNI de 2022 | Esquema básico | Reforço no período |\n| --- | --- | --- |\n| Pneumocócica conjugada 10-valente | 2 e 4 meses | 12 meses |\n| Meningocócica C | 3 e 5 meses | 12 meses |\n| Febre amarela | 9 meses | 4 anos |\n| Hepatite A | 15 meses | Sem reforço de rotina |\n\nA diferença de um mês nas aplicações iniciais das duas primeiras vacinas costuma ajudar a recuperar a sequência. A ==pneumocócica começa aos 2 meses e a meningocócica C aos 3 meses==. As duas voltavam a aparecer na visita de 1 ano (Ministério da Saúde, Calendário Nacional de Vacinação 2022, p. 1).\n\n### Por que a idade de seis anos importa?\n\nSe você parar a leitura no primeiro aniversário, vai encontrar uma única aplicação contra a febre amarela. Ao acompanhar a criança até os 6 anos, aparece o reforço dos 4 anos. A varicela também exige atenção porque o primeiro contato com esse componente pode ter ocorrido por meio da vacina tetraviral, e uma nova dose aparece aos 4 anos. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 102]] [[Calendário Nacional de Vacinação 2026, Ministério da Saúde, p. 30]]\n\n### Qual é a dose isolada?\n\nNo esquema de rotina do PNI para uma criança saudável, a ==hepatite A recebe dose única aos 15 meses==. É importante usar a referência solicitada pela banca ao contar aplicações. Também não se trata de acertar um esquema atrasado, situação em que a quantidade de doses pode depender da idade de início. [[Calendário Nacional de Vacinação 2026, Ministério da Saúde, p. 46 e 47]]\n\n> **Na prova:** anote primeiro os três momentos da vacinação inicial e do reforço. Depois confira se a segunda doença realmente aparece uma única vez, inclusive nas vacinas combinadas.",
+  "correta": "**B: Doença pneumocócica invasiva e hepatite A.** A vacina pneumocócica conjugada protege contra infecções invasivas, como meningite e bacteriemia pelos sorotipos incluídos. Eram duas doses básicas e um reforço, enquanto a hepatite A tinha uma aplicação aos 15 meses. [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 26]] [[Caderneta da Criança, Menina, Ministério da Saúde, p. 102]]",
+  "incorretas": {
+   "A": "**Meningite meningocócica C e febre amarela.** A primeira metade atende à regra da prova de 2022. A segunda falha porque a criança vacinada contra febre amarela aos 9 meses também deveria receber o reforço aos 4 anos. Aos 6 anos, portanto, já teria recebido duas aplicações. [[Calendário Nacional de Vacinação 2026, Ministério da Saúde, p. 30]]",
+   "C": "**Caxumba e doença pneumocócica invasiva.** A proteção contra caxumba integra as vacinas combinadas administradas aos 12 e 15 meses. A pneumocócica ficou na posição destinada à vacina de dose única, embora o esquema completo inclua duas doses iniciais e reforço. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 102]]",
+   "D": "**Sarampo e difteria.** A criança recebe dois componentes contra o sarampo nas vacinas combinadas do segundo ano de vida. Contra a difteria, a série primária está na pentavalente, seguida pelos reforços com DTP. Nenhum desses esquemas corresponde à posição proposta. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 102]]",
+   "E": "**Rotavirose e varicela.** A vacina oral contra rotavírus do PNI é administrada aos 2 e 4 meses, sem o reforço pedido para a primeira doença. A varicela também não cabe na segunda posição porque há uma dose aos 15 meses e outra aos 4 anos no calendário infantil. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 102]]"
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Calendário Nacional de Vacinação, criança",
+    "pagina": "1"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "2020",
+    "capitulo": "Caderneta da Criança, Menina, calendário de vacinação (p. impressa 101)",
+    "pagina": "102"
+   },
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "2026",
+    "capitulo": "Calendário Nacional de Vacinação 2026",
+    "pagina": "30, 46 e 47"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 21, cap. 1 (Vacinação da criança)",
+    "pagina": "26"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "66": {
+  "conceito": "Uma criança com seis dias de febre, exantema e olhos vermelhos pode chegar à emergência com a hipótese de virose. Agora observe as extremidades e o pescoço. O edema das mãos e dos pés e o linfonodo cervical unilateral de 2 cm completam um conjunto bastante sugestivo de doença de KAWASAKI. É hora de avaliar o coração, mesmo sem uma queixa cardíaca.\n\n### Quantos critérios estão presentes?\n\nNa apresentação clássica, procuramos febre persistente por pelo menos cinco dias e quatro de cinco grupos de manifestações clínicas. A febre é o ponto de partida da contagem. [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1027]]\n\n| Manifestação | Dado fornecido |\n| --- | --- |\n| Exantema polimorfo | Erupção maculopapular no tronco |\n| Hiperemia conjuntival bilateral não purulenta | Olhos vermelhos e lacrimejamento, sem relato de pus |\n| Alterações de extremidades | Edema das mãos e dos pés |\n| Linfadenopatia cervical de pelo menos 1,5 cm | Linfonodo esquerdo de 2 cm |\n| Alterações da boca | Não descritas |\n\nA banca interpreta a alteração ocular como conjuntivite não purulenta. Convém confirmar a bilateralidade no exame. Com essa interpretação, há ==febre por seis dias e quatro grupos de sinais==. A ausência de descrição de língua em framboesa ou de lábios fissurados não impede reconhecer o quadro.\n\n### Por que a preocupação com as coronárias?\n\nA doença de KAWASAKI é uma vasculite de vasos de médio calibre com predileção pelas artérias coronárias. A inflamação da parede pode levar a dilatação e formação de aneurismas. Uma das consequências mais temidas é a trombose arterial, que compromete a oferta de sangue ao miocárdio. [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 320 e 322]]\n\n### Se a febre passar, acabou o risco?\n\nNa fase subaguda, quando a febre já pode ter cedido, podem aparecer alterações coronarianas. Por isso, o ecocardiograma integra tanto a avaliação inicial quanto o acompanhamento. A medida das coronárias deve ser interpretada pelo escore Z, que permite ajustar o calibre observado ao tamanho da criança. [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1025 e 1027]]\n\n> **Na prova:** se duas complicações cardíacas parecerem possíveis, procure a que explica a necessidade de ==acompanhar o calibre das coronárias mesmo depois da melhora da febre==.",
+  "correta": "**C: Vasculite coronariana.** O processo inflamatório das artérias de médio calibre pode provocar dilatações, aneurismas e trombose das coronárias. Essa sequência explica o risco cardíaco da doença de KAWASAKI e a importância da avaliação ecocardiográfica seriada. [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 320 e 322]]",
+  "incorretas": {
+   "A": "**Estenose de válvula mitral.** Pense em lesão valvar crônica da cardiopatia reumática diante de estenose mitral adquirida. Essa alteração costuma levar anos para se desenvolver. A criança apresenta uma síndrome febril aguda com sinais mucocutâneos e edema das extremidades. [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 979]]",
+   "B": "**Pericardite.** É possível encontrar inflamação do pericárdio durante a fase aguda da doença de KAWASAKI. A pergunta, porém, pede a complicação de maior preocupação prognóstica. O risco de aneurismas e trombose faz do acometimento coronariano a prioridade da vigilância. [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1027]]",
+   "D": "**Miocardiopatia hipertrófica.** A hipertrofia do músculo ventricular caracteriza outra forma de doença cardíaca. Embora a doença de KAWASAKI possa cursar com miocardite, esse processo inflamatório não corresponde ao diagnóstico de miocardiopatia hipertrófica. [[Nelson, 22ª ed., cap. 488, p. 2881]] [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 6, p. 1027]]",
+   "E": "**Endocardite infecciosa.** A infecção do endocárdio, em geral bacteriana, também pode provocar febre persistente. Aqui o conjunto formado por alteração ocular, exantema, edema de mãos e pés e adenomegalia cervical aponta para uma vasculite sistêmica com risco de lesão arterial. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1259]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30, cap. 1 (Febre reumática) e 6 (Vasculites primárias)",
+    "pagina": "979, 1025 e 1027"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14, cap. 4 (Endocardite, pericardite e miocardite)",
+    "pagina": "1259"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "1ª ed. (2023)",
+    "capitulo": "Cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "320 e 322"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 488 (Diseases of the Myocardium)",
+    "pagina": "2881"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "67": {
+  "conceito": "Comece a leitura pelo recém-nascido. Há muitas explicações para pneumonias de repetição e para diarreia crônica com crescimento insuficiente. Quando a mesma doença precisa explicar uma obstrução por mecônio espesso nos primeiros dias de vida, a lista fica muito menor.\n\n### O que liga o intestino ao pulmão?\n\nA proteína CFTR participa do transporte de íons nos epitélios. Sua disfunção altera a hidratação das secreções. Nas vias aéreas, a superfície perde água, o muco se torna difícil de remover e a persistência de microrganismos favorece infecção e inflamação. O comprometimento do intestino e do pâncreas ajuda a explicar as outras duas apresentações. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 890 e 892]]\n\n| Idade | Achado que orienta a investigação |\n| --- | --- |\n| 3 dias | Íleo meconial complicado por perfuração |\n| 24 meses | Diarreia crônica, crescimento insuficiente e prolapso retal |\n| 5 anos | Pneumonias de repetição com prejuízo do crescimento |\n\nO ==íleo meconial é uma apresentação neonatal clássica da fibrose cística==. O mecônio espesso pode obstruir o intestino distal e, nos casos complicados, ocorrer perfuração. Uma criança pode, portanto, precisar de cirurgia antes mesmo de manifestar tosse ou infecções respiratórias. [[Nelson, 22ª ed., cap. 135, p. 1100]]\n\n### Por que o reto prolapsa?\n\nNa insuficiência pancreática exócrina, a digestão das gorduras fica prejudicada. As fezes podem ser volumosas e gordurosas. Somam-se a isso o menor tônus muscular associado à desnutrição e, em algumas crianças, o aumento da pressão abdominal durante a tosse. Esses fatores favorecem a exteriorização do reto. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 895]]\n\n### Qual exame investigar no segundo caso?\n\nA associação de ==prolapso retal e dificuldade de ganhar peso== justifica pesquisar fibrose cística mesmo que os familiares não relatem pneumonias. O teste do suor é uma etapa importante dessa investigação. Perceba que os três pacientes estão em momentos diferentes da infância e podem chegar a serviços distintos antes do diagnóstico. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 895 e 896]]\n\n> **Na prova:** diante de vários casos, comece pelo achado que restringe mais as hipóteses e depois confira se o mecanismo da doença explica os demais.",
+  "correta": "**E: Fibrose cística.** O comprometimento respiratório favorece infecções recorrentes, a insuficiência pancreática explica a má digestão e o prejuízo nutricional, e a obstrução neonatal pelo mecônio espesso completa o conjunto. O prolapso retal no segundo caso reforça essa hipótese. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 1, p. 890, 892 e 895]]",
+  "incorretas": {
+   "A": "**Doença granulomatosa crônica.** Um defeito funcional dos fagócitos pode explicar infecções graves recorrentes nos pulmões, na pele ou nos linfonodos. Seria uma hipótese para investigar no primeiro caso isolado. Falta uma explicação para a obstrução intestinal por íleo meconial no recém-nascido. [[Tratado SBP, 6ª ed., vol. 1, seção 13, cap. 1, p. 1183]]",
+   "B": "**Alergia à proteína do leite de vaca.** A enteropatia alérgica é uma causa de diarreia crônica que pode comprometer o crescimento. Isso a aproxima da história da criança de 24 meses. A associação entre pneumonias recorrentes e íleo meconial complicado, porém, aponta para outra doença de base. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 5, p. 1579]]",
+   "C": "**Doença celíaca.** A enteropatia relacionada ao glúten pode explicar diarreia e baixo ganho ponderal depois da introdução desse alimento. A obstrução pelo mecônio já nos primeiros dias de vida antecede a exposição alimentar necessária para explicar o quadro pela doença celíaca. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 6, p. 1589]]",
+   "D": "**Síndrome da imunodeficiência adquirida.** Crianças com HIV podem apresentar infecções entéricas persistentes por agentes oportunistas. A imunodeficiência entra no diferencial da diarreia crônica com desnutrição, mas não explica a formação de mecônio espesso com obstrução e perfuração neonatal. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 5, p. 1576]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 1 (Fibrose cística)",
+    "pagina": "890, 892, 895 e 896"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 13, cap. 1 (Erros inatos da imunidade) e seção 17, cap. 5 (Diarreia crônica) e 6 (Doença celíaca)",
+    "pagina": "1183, 1576, 1579 e 1589"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 135 (Meconium Ileus, Peritonitis, Intestinal Obstruction, and Gastroschisis)",
+    "pagina": "1100"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "68": {
+  "conceito": "Um bebê de 2 meses começou com coriza e tosse. No terceiro dia, passou a apresentar tiragem subcostal e sibilos nos dois pulmões. A mãe nunca o tinha visto respirar assim. Esse primeiro episódio de sibilância após sintomas de vias aéreas superiores é uma apresentação típica de bronquiolite viral aguda. [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 512 e 516]]\n\n### O que precisa ser avaliado à beira do leito?\n\nAntes de prescrever uma nebulização, observe como o bebê respira, se consegue mamar e se continua alerta. Compare a intensidade da tiragem e a entrada de ar com as avaliações anteriores. Em lactentes com menos de 3 meses, pergunte também sobre pausas respiratórias, pois a bronquiolite pode cursar com apneia. [[Urgências e emergências pediátricas 2023 Soperj, cap. 16, p. 174 e 175]]\n\n| Dado do exame | O que ele orienta |\n| --- | --- |\n| Coriza e secreções nasais | Desobstruir gentilmente as narinas |\n| Tiragem subcostal e expiração prolongada | Reavaliar o esforço respiratório de forma seriada |\n| Ativo, hidratado e bem perfundido | Acompanhar a capacidade de manter a alimentação |\n| Saturação de 93% em ar ambiente | Acompanhar a tendência da saturação e o exame clínico |\n\n### Por que uma medida tão simples pode ajudar?\n\nO lactente pequeno depende muito da respiração nasal, especialmente ao mamar. A ==lavagem nasal com solução fisiológica== ajuda a aliviar a obstrução pelas secreções. Depois da higiene, volte a observar a tiragem e a capacidade de alimentação. Essa intervenção faz parte do cuidado de suporte, junto à manutenção da hidratação. [[Urgências e emergências pediátricas 2023 Soperj, cap. 16, p. 175]]\n\n### É preciso instalar oxigênio agora?\n\nNo lactente sem comorbidade descrita, as referências adotam como indicação habitual de oxigênio a ==saturação persistentemente abaixo de 90%==. Uma leitura de 93% em ar ambiente, com o bebê ativo e perfundido, não exige automaticamente cateter a 2 L/min. Observe a qualidade da medida e o estado clínico. Apneia, piora da tiragem, queda da saturação ou dificuldade para manter a alimentação exigem nova avaliação imediata. [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 517]] [[Urgências e emergências pediátricas 2023 Soperj, cap. 16, p. 174 e 176]]\n\n> **Na prova:** sibilos indicam obstrução das vias aéreas. A idade e a sequência dos sintomas ajudam a reconhecer a bronquiolite e a escolher as medidas de suporte.",
+  "correta": "**B: Lavagem nasal com soro fisiológico.** A coriza pode aumentar o esforço respiratório e atrapalhar a sucção no bebê pequeno. A higiene nasal gentil é uma intervenção apropriada neste momento, acompanhada de reavaliação da respiração, da saturação e da aceitação das mamadas. [[Urgências e emergências pediátricas 2023 Soperj, cap. 16, p. 175]]",
+  "incorretas": {
+   "A": "**Antibiótico de amplo espectro.** O pródromo catarral e os sibilos difusos bilaterais favorecem uma infecção viral. Febre elevada persistente ou alteração focal da ausculta aumentariam a preocupação com pneumonia associada. O exame apresentado não fornece esses indícios. [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 515 e 516]]",
+   "C": "**Ciclo de resgate com broncodilatador.** A expiração prolongada pode lembrar uma crise asmática. Aqui, o primeiro episódio de chiado aos 2 meses, logo após coriza e tosse, aponta para bronquiolite. Broncodilatadores não são indicados de rotina nesse quadro típico. [[Urgências e emergências pediátricas 2023 Soperj, cap. 16, p. 175]]",
+   "D": "**Cateter nasal com oxigênio a 2 L/min.** A tiragem justifica atenção, mas a saturação de 93% em ar ambiente está acima do limite habitual para iniciar suplementação nesse cenário. É necessário acompanhar a evolução e ajustar o suporte se houver hipoxemia persistente ou deterioração clínica. [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 517]]",
+   "E": "**Corticoide inalatório.** O uso rotineiro de corticoides não oferece benefício demonstrado no episódio típico de bronquiolite viral aguda. O manejo imediato deve se concentrar na permeabilidade das vias aéreas, na hidratação e na identificação de eventual necessidade de suporte respiratório. [[Urgências e emergências pediátricas 2023 Soperj, cap. 16, p. 175]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 29 (Bronquiolite)",
+    "pagina": "512, 515 a 517"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "1ª ed. (2023)",
+    "capitulo": "Cap. 16 (Bronquiolite viral aguda)",
+    "pagina": "174 a 176"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "69": {
+  "conceito": "Imagine que uma criança de 18 meses já consegue apontar para pedir água. Agora pergunte à família se ela também aponta para mostrar algo interessante, como um cachorro passando na rua. Nas duas situações a criança estende o dedo, mas o objetivo do gesto muda. Ao mostrar o cachorro, ela convida outra pessoa a compartilhar sua atenção. Esse tipo de observação ajuda a entender o que o M-CHAT investiga. [[Manual de Orientação: Transtorno do Espectro do Autismo, SBP, p. 6 e 7]]\n\n### Qual é a finalidade do instrumento?\n\nO M-CHAT rastreia sinais precoces do transtorno do espectro autista (TEA). O pediatra utiliza as respostas dos cuidadores sobre comportamentos habituais da criança para identificar quem precisa de uma avaliação mais detalhada. A versão revisada com entrevista de seguimento, M-CHAT-R/F, destina-se à faixa de ==16 a 30 meses==. [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 3, p. 1364]]\n\n### Como interpretar a versão revisada?\n\nA primeira etapa contém 20 perguntas. A pontuação indica o próximo passo e precisa ser interpretada junto com o que os pais relatam e o pediatra observa na consulta. [[Manual de Orientação: Transtorno do Espectro do Autismo, SBP, p. 5 e 6]]\n\n| Pontuação inicial | Conduta |\n| --- | --- |\n| 0 a 2 | Manter vigilância e repetir aos 24 meses se a criança for mais nova |\n| 3 a 7 | Fazer a entrevista de seguimento sobre os itens de risco |\n| 8 a 20 | Encaminhar para avaliação diagnóstica e de intervenção, podendo dispensar a entrevista |\n\nSuponha que a criança do exemplo tenha obtido cinco pontos. Na entrevista, a família detalha os comportamentos e o pediatra esclarece respostas ambíguas. Se persistirem ==dois ou mais itens de risco após o seguimento==, considera-se a triagem positiva. Essa regra é própria da segunda etapa. Aplicá-la diretamente ao primeiro questionário mudaria a classificação. [[Manual de Orientação: Transtorno do Espectro do Autismo, SBP, p. 6]]\n\n### O escore confirma autismo?\n\nO resultado positivo orienta a investigação clínica do desenvolvimento. Da mesma forma, um resultado de baixo risco não deve encerrar a investigação se houver sinais preocupantes na consulta. A vigilância inclui acompanhar a evolução da comunicação, das brincadeiras e da interação com outras pessoas. [[Manual de Orientação: Transtorno do Espectro do Autismo, SBP, p. 5 e 6]]\n\n> **Na prova:** lembre a diferença entre identificar risco de TEA com o questionário e estabelecer o diagnóstico na avaliação clínica.",
+  "correta": "**C: Transtorno do espectro autista.** O M-CHAT foi desenvolvido para rastrear sinais precoces de TEA. As perguntas exploram comportamentos do cotidiano e ajudam o pediatra a decidir se deve esclarecer as respostas em uma entrevista ou encaminhar diretamente para uma avaliação mais ampla. [[Manual de Orientação: Transtorno do Espectro do Autismo, SBP, p. 5 e 6]]",
+  "incorretas": {
+   "A": "**Depressão.** A perda de interesse por atividades antes prazerosas e o afastamento de amigos ou familiares merecem investigação do humor. No M-CHAT, o interesse por outras pessoas é explorado no contexto do desenvolvimento da comunicação e da interação social na primeira infância. [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 4, p. 1368]]",
+   "B": "**Transtorno obsessivo-compulsivo.** A investigação desse transtorno procura obsessões ou compulsões que causem sofrimento ou prejuízo funcional. A presença de perguntas sobre comportamentos repetitivos em uma triagem do desenvolvimento não permite interpretar o escore como medida de sintomas obsessivos. [[Tratado SBP, 6ª ed., vol. 2, seção 33, cap. 5, p. 1374]]",
+   "D": "**Transtorno do déficit de atenção e hiperatividade.** Na avaliação do TDAH, interessa o padrão persistente de desatenção ou hiperatividade e impulsividade em mais de um ambiente. Já a atenção compartilhada observada no M-CHAT diz respeito à capacidade de dividir um foco de interesse com outra pessoa. [[Tratado SBP, 6ª ed., vol. 2, seção 28, cap. 1, p. 795]]",
+   "E": "**Erros inatos do metabolismo.** A investigação de uma doença metabólica depende da apresentação clínica e pode exigir exames bioquímicos e moleculares específicos. O questionário sobre comunicação social não identifica qual via metabólica estaria comprometida nem rastreia esse grupo de doenças. [[Tratado SBP, 6ª ed., vol. 1, seção 19, cap. 1, p. 1805]]"
+  },
+  "referencias": [
+   {
+    "livro": "Sociedade Brasileira de Pediatria",
+    "edicao": "2019",
+    "capitulo": "Manual de Orientação: Transtorno do Espectro do Autismo",
+    "pagina": "5 a 7"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 33, caps. 3 a 5 (Autismo, transtornos de humor e de ansiedade) e seção 28, cap. 1 (Alterações da linguagem e da aprendizagem)",
+    "pagina": "1364, 1368, 1374 e 795"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 19, cap. 1 (Erros inatos do metabolismo)",
+    "pagina": "1805"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "70": {
+  "conceito": "O preceptor pede que você assuma a ventilação durante a ressuscitação de uma criança de 3 anos. O colega já está comprimindo o tórax. Você precisa avisá-lo para parar antes de cada ventilação? A resposta depende de uma informação que a prova forneceu logo no começo, a presença de via aérea avançada.\n\n### Antes e depois da via aérea avançada\n\nDurante a parada pediátrica, enquanto a equipe ainda ventila com bolsa e máscara, é necessário coordenar as insuflações com as compressões. Nessa etapa, o número de socorristas determina qual relação usar. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 40 e 41]]\n\n| Situação na criança de 3 anos | Como organizar a RCP |\n| --- | --- |\n| Sem via aérea avançada e um socorrista | 30 compressões para 2 ventilações |\n| Sem via aérea avançada e dois socorristas | 15 compressões para 2 ventilações |\n| Com via aérea avançada assegurada | Compressões contínuas e ventilações independentes |\n\nCom o tubo traqueal bem posicionado, a equipe passa a executar as duas tarefas em paralelo. Quem comprime não precisa mais fazer uma pausa a cada 15 movimentos. Quem ventila acompanha o tempo e administra ==uma ventilação a cada 2 a 3 segundos==. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]\n\n### Converta o intervalo em frequência\n\nUm minuto tem 60 segundos. Se você administra uma ventilação a cada 3 segundos, chega a 20 ventilações por minuto. Com uma a cada 2 segundos, chega a 30. Esse cálculo permite reconhecer a mesma recomendação quando outra questão apresentar o resultado em frequência respiratória. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]\n\n### E quem está fazendo as compressões?\n\nA meta permanece em ==100 a 120 compressões por minuto==, com profundidade aproximada de um terço do diâmetro anteroposterior do tórax, cerca de 5 cm na criança. Permita o retorno do tórax e minimize as interrupções. A equipe deve organizar o rodízio de quem comprime a cada dois minutos, aproveitando a breve checagem do ritmo. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 40 e 41]] [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]\n\n> **Na prova:** quando a via aérea avançada já está garantida, abandone a contagem de compressões para decidir quando ventilar. Conte os segundos entre as ventilações.",
+  "correta": "**E: Compressões contínuas e uma ventilação a cada 2 ou 3 segundos.** Com a via aérea avançada assegurada, a equipe mantém as compressões sem pausas para insuflação e oferece de 20 a 30 ventilações por minuto. Cada socorrista acompanha a frequência da tarefa que está executando. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]",
+  "incorretas": {
+   "A": "**Relação de 15:2.** Essa é a relação que dois socorristas utilizam na criança antes de estabelecer uma via aérea avançada. A equipe da questão já superou essa etapa. Manter as pausas programadas para administrar duas ventilações interromperia as compressões desnecessariamente. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 41]] [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]",
+   "B": "**Relação de 10:2.** Mesmo antes da intubação, os ciclos recomendados para uma criança dessa idade seriam de 30:2 ou 15:2, conforme o número de pessoas na reanimação. Na situação descrita, a via aérea estabelecida permite manter as compressões enquanto outro profissional ventila. [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 40 e 41]]",
+   "C": "**Relação de 3:1.** Essa sequência de três compressões coordenadas com uma ventilação pertence à reanimação neonatal na sala de parto. A criança da questão tem 3 anos, está em ambiente hospitalar e já tem uma via aérea avançada, condições que exigem o algoritmo pediátrico. [[Reanimação do recém-nascido ≥34 semanas, SBP, p. 28]]",
+   "D": "**Compressões contínuas e uma ventilação a cada 5 segundos.** A primeira parte está correta. O problema aparece ao dividir 60 segundos por cinco. O resultado é de apenas 12 ventilações por minuto, frequência abaixo das 20 a 30 indicadas na parada pediátrica com via aérea avançada. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 2, p. 171]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 2 (Parada cardiorrespiratória na criança)",
+    "pagina": "171"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar)",
+    "pagina": "40 e 41"
+   },
+   {
+    "livro": "Sociedade Brasileira de Pediatria",
+    "edicao": "Diretrizes 2026",
+    "capitulo": "Reanimação do recém-nascido ≥34 semanas em sala de parto",
+    "pagina": "28"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "71": {
+  "conceito": "O mesmo laxante pode ser usado em duas etapas do tratamento da constipação, com doses diferentes. Repare que o menino pesa 15 kg, mas a banca pede o valor em gramas por quilo por dia. Antes de multiplicar, identifique a etapa do tratamento. A palavra que resolve a questão é **desimpactação**.\n\n### Por que esvaziar o intestino primeiro?\n\nImagine uma criança que teve dor ao eliminar fezes endurecidas. Na evacuação seguinte, ela tenta segurar. Com a retenção, as fezes ficam mais volumosas e a próxima evacuação pode ser ainda mais dolorosa. Em alguns casos, forma-se uma massa de fezes retidas, o fecaloma. Pode até haver escape involuntário de conteúdo fecal na roupa íntima. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 10, p. 1632]]\n\nA avaliação inicial deve verificar a presença de impactação. Quando ela existe, é preciso remover o acúmulo para que a manutenção seja efetiva. A questão já definiu que o objetivo da prescrição é o esvaziamento. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 10, p. 1633]]\n\n### Quanto usar em cada etapa?\n\nO polietilenoglicol, também chamado de macrogol ou PEG, é um laxante osmótico. A substância permanece no intestino e ajuda a reter água no conteúdo intestinal. Os números 3350 e 4000 identificam pesos moleculares das preparações. A dose clínica é calculada separadamente pelo peso da criança. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 10, p. 1634]]\n\n| Etapa | Faixa oral no Tratado da SBP | Objetivo |\n| --- | --- | --- |\n| Desimpactação | 1 a 1,5 g/kg/dia por até 6 dias | Remover as fezes acumuladas |\n| Manutenção | 0,2 a 0,8 g/kg/dia | Prevenir nova retenção |\n\nA faixa de ==1 a 1,5 g/kg/dia para desimpactação== também aparece no guia de medicamentos do Pronto-Socorro USP. O limite superior é o único valor dessa faixa oferecido entre as opções. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 10, p. 1635]] [[Pronto-Socorro USP, 4ª ed., p. 1583]]\n\n### Como conferir a unidade?\n\nPara 15 kg, multiplicamos 1,5 g/kg/dia por 15 kg. O resultado é ==22,5 g de PEG por dia==. Esse é o total diário correspondente à alternativa. A questão pede a dose por quilo, que permanece em 1,5 g/kg/dia.\n\n> **Na prova:** se todos os valores parecem familiares, compare as duas fases do tratamento. As quatro doses menores pertencem à faixa de manutenção descrita pela SBP.",
+  "correta": "**E: 1,5 g/kg/dia.** Essa dose está no limite superior da faixa oral de desimpactação com PEG 4000. Para o menino de 15 kg, equivale a 22,5 g por dia. A dose de esvaziamento tem duração limitada e deve ser revista na passagem para o esquema de manutenção. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 10, p. 1635]]",
+  "incorretas": {
+   "A": "**0,2 g/kg/dia.** É o limite inferior da faixa descrita para manutenção. Multiplicado pelos 15 kg, daria 3 g ao dia. A proposta é muito inferior à dose de esvaziamento, cujo limite inicial de 1 g/kg/dia já corresponde a 15 g diários para este pré-escolar. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 10, p. 1635]]",
+   "B": "**0,4 g/kg/dia.** Essa quantidade pode ser utilizada na fase em que se pretende manter a regularidade das evacuações. Aqui o objetivo é remover uma impactação. A prescrição de 6 g por dia para o peso informado ficaria abaixo da faixa de desimpactação com PEG. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 10, p. 1635]]",
+   "C": "**0,5 g/kg/dia.** A conta resulta em 7,5 g de PEG por dia para essa criança. É a metade do limite inferior recomendado para a fase de esvaziamento. A dose cabe na faixa de manutenção, quando o tratamento se volta a evitar a formação de um novo fecaloma. [[Pronto-Socorro USP, 4ª ed., p. 1583]]",
+   "D": "**0,8 g/kg/dia.** Este é o valor que mais se aproxima da faixa de desimpactação entre as doses menores. Ainda assim, representa o limite superior da manutenção na tabela da SBP. Para 15 kg, corresponderia a 12 g por dia, aquém do necessário para o esquema solicitado. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 10, p. 1635]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17, cap. 10 (Constipação intestinal)",
+    "pagina": "1632 a 1635"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Outros medicamentos que podem ser usados em pronto-socorro pediátrico, polietilenoglicol",
+    "pagina": "1583"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "72": {
+  "conceito": "A mãe descreve a filha como muito magrinha. O peso está baixo para uma menina de 22 meses, mas o comprimento também está abaixo do esperado. Será que o peso está baixo em relação ao tamanho da própria criança? A curva fornecida pela banca permite responder a essa pergunta.\n\n### Leia os dois índices que já vieram prontos\n\nO peso de 8,3 kg está entre os escores Z de -3 e -2 para a idade. A classificação é **baixo peso para a idade**. Para receber a classificação de muito baixo peso, o resultado teria que ficar abaixo de -3. O comprimento de 77 cm também se encontra entre -3 e -2, indicando baixo comprimento para a idade. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 90 e 91]]\n\n### Como colocar o ponto no gráfico da questão?\n\nO título da figura é “IMC por idade, meninas”. O eixo horizontal representa a idade e o vertical representa o índice de massa corporal em kg/m². Use o comprimento em metros e divida o peso pelo quadrado desse comprimento.\n\n| Etapa | Resultado |\n| --- | --- |\n| Converter a idade | 1 ano e 10 meses corresponde a 22 meses |\n| Converter o comprimento | 77 cm corresponde a 0,77 m |\n| Calcular o IMC | 8,3 ÷ (0,77 × 0,77) resulta em aproximadamente 14,0 kg/m² |\n\nProcure o ponto pouco antes da marca dos 2 anos. Na tabela da OMS para meninas de 22 meses, a linha de -2 corresponde a 13,1 kg/m² e a de -1, a 14,2 kg/m². O ponto fica entre essas linhas. Assim, o ==IMC para a idade está na faixa de eutrofia== (OMS, BMI-for-age Girls, nascimento aos 2 anos, p. 1). [[Caderneta da Criança, Menina, Ministério da Saúde, p. 92]]\n\n### Se o IMC está adequado, por que investigar?\n\nO IMC ajuda a avaliar a proporcionalidade entre peso e comprimento. Uma criança pode ter ==baixo peso e baixo comprimento para a idade ao mesmo tempo==, com proporção corporal preservada. A investigação precisa recuperar medidas anteriores, avaliar a alimentação e acompanhar a trajetória de crescimento. A palidez também merece avaliação clínica.\n\nA criança está ativa, com apetite preservado e sem complicação aguda descrita. Esses dados favorecem investigação ambulatorial com retorno programado. Perda do apetite, comprometimento do estado geral ou alteração da consciência mudariam a avaliação da segurança desse seguimento. [[Nelson, 22ª ed., cap. 62, p. 431]]\n\n> **Na prova:** ao receber peso e comprimento baixos, calcule o IMC antes de classificar a criança como magra.",
+  "correta": "**D: Baixo peso para a idade com investigação e acompanhamento ambulatoriais.** O crescimento linear também está comprometido, mas o IMC encontra-se acima do escore Z de -2. Com bom estado geral e alimentação preservada, é possível investigar as causas e reavaliar as medidas no ambulatório. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 90 a 92]] [[Nelson, 22ª ed., cap. 62, p. 431]]",
+  "incorretas": {
+   "A": "**Magreza acentuada com necessidade de internação.** Essa classificação exigiria IMC para a idade abaixo do escore Z de -3. Na figura, o IMC de aproximadamente 14 kg/m² está entre as linhas de -2 e -1 aos 22 meses. O peso baixo para a idade, isoladamente, não estabelece magreza acentuada. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 92]]",
+   "B": "**Estatura adequada e muito baixo peso.** Os dois índices estão classificados de forma incorreta. O comprimento está abaixo de -2, portanto é baixo para a idade. O peso ainda está acima de -3. A descrição do fígado palpável exige interpretação no exame clínico, mas não modifica esses dois resultados. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 90 e 91]]",
+   "C": "**Magreza com indicação de antibiótico.** O primeiro problema é a leitura da curva. Para classificar magreza pelo IMC, o ponto precisaria estar abaixo de -2. Além disso, o caso não descreve foco infeccioso ou desnutrição aguda grave que justifique a antibioticoterapia proposta. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 92]] [[Nelson, 22ª ed., cap. 62, p. 429]]",
+   "E": "**Baixa estatura e peso adequado para a idade.** A alternativa acerta o comprometimento do crescimento linear e a possibilidade de seguimento ambulatorial. O índice adequado é o IMC para a idade. O peso para a idade permanece baixo porque está entre os escores Z de -3 e -2. [[Caderneta da Criança, Menina, Ministério da Saúde, p. 90 a 92]]"
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "2020",
+    "capitulo": "Caderneta da Criança, Menina, curvas de crescimento de 0 a 2 anos (p. impressas 89 a 91)",
+    "pagina": "90 a 92"
+   },
+   {
+    "livro": "Organização Mundial da Saúde",
+    "edicao": "WHO Child Growth Standards, 2006",
+    "capitulo": "BMI-for-age Girls, birth to 2 years, z-scores, linha de 22 meses",
+    "pagina": "1"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 62 (Nutrition, Food Security, and Health), tabela 62.8 e figura 62.8",
+    "pagina": "429 e 431"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "73": {
+  "conceito": "A palavra que define a urgência deste atendimento é **amaurose**. Uma criança de 7 anos apresenta perda da visão junto com elevação da pressão arterial. Enquanto investiga a causa do edema e da alteração da urina, o pediatra já precisa considerar comprometimento agudo de órgão-alvo. [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 150]]\n\n### De onde pode vir a hipertensão?\n\nA urina escura sugere hematúria, a confirmar no exame de urina. Quando esse achado se associa a edema e hipertensão de início agudo, pensamos em síndrome nefrítica. A inflamação glomerular reduz a filtração. O rim passa a reter sódio e água, a diurese cai e a expansão do volume circulante eleva a pressão arterial. [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 307 e 308]]\n\n| Dado inicial | Pergunta que deve orientar o atendimento |\n| --- | --- |\n| Urina escura | Há hemácias no sedimento urinário? |\n| Edema e oligúria | Qual é a função renal e quanto líquido está sendo retido? |\n| Hipertensão e amaurose | Há comprometimento neurológico ou ocular agudo? |\n\nA glomerulonefrite pós-infecciosa é uma hipótese para esse escolar. Na forma pós-estreptocócica, costuma haver queda transitória do C3 pela ativação preferencial da via alternativa do complemento. É preciso procurar história recente de infecção de garganta ou pele. O enunciado permite suspeitar da causa, ainda sem confirmá-la. [[Pronto-Socorro USP, 4ª ed., cap. 58, p. 1065 e 1066]]\n\n### O que a perda visual muda?\n\nA encefalopatia hipertensiva pode se manifestar por alterações visuais, rebaixamento da consciência ou convulsões. Diante de ==hipertensão acompanhada de perda visual aguda==, não se deve aguardar o resultado do complemento para iniciar o atendimento da emergência. [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 150]]\n\nA prioridade é internar em ambiente de monitorização intensiva e controlar a pressão com ==anti-hipertensivo intravenoso de ação titulável==. O diurético de alça ajuda a corrigir a sobrecarga de volume. Em paralelo, acompanham-se o exame neurológico, a pressão, a diurese, a função renal e os eletrólitos. [[Pronto-Socorro USP, 4ª ed., cap. 58, p. 1070]]\n\n> **Na prova:** reconheça a síndrome renal pelos achados urinários e circulatórios. Depois procure uma complicação capaz de mudar o local e a urgência do tratamento.",
+  "correta": "**B: Glomerulonefrite pós-infecciosa com provável encefalopatia hipertensiva.** A amaurose indica possível lesão aguda de órgão-alvo. Internação, controle venoso da pressão e tratamento da hipervolemia são prioritários. Urinálise, função renal e C3 ajudam a caracterizar a nefrite. [[Pronto-Socorro USP, 4ª ed., cap. 58, p. 1065, 1066 e 1070]]",
+  "incorretas": {
+   "A": "**Síndrome nefrótica com meningoencefalite pneumocócica.** Edema também ocorre na síndrome nefrótica, em que se procuram proteinúria intensa e hipoalbuminemia. A associação de urina escura, oligúria, hipertensão e perda visual favorece uma síndrome nefrítica com complicação hipertensiva. [[Pronto-Socorro USP, 4ª ed., cap. 59, p. 1090]]",
+   "C": "**Infecção urinária complicada por malformação.** Em escolares, febre alta, dor lombar e sintomas urinários podem orientar a investigação de pielonefrite. A hipótese não explica tão bem a retenção de volume com perda visual e pressão elevada. Também faltam dados que indiquem malformação urinária. [[Pronto-Socorro USP, 4ª ed., cap. 57, p. 1036]]",
+   "D": "**Glomerulonefrite pós-infecciosa sem complicações.** A hipótese renal é pertinente e o C3 ajuda na investigação. O erro é considerar seguro o atendimento ambulatorial. A presença de amaurose obriga a tratar a possibilidade de emergência hipertensiva em ambiente monitorizado. [[Urgências e emergências pediátricas 2023 Soperj, cap. 14, p. 150]]",
+   "E": "**Injúria pré-renal com indicação de expansão.** Oligúria isolada não demonstra falta de volume. Neste caso, edema e hipertensão sugerem retenção de sódio e água. Administrar soro em expansão sem evidência de hipovolemia pode agravar a congestão e dificultar o controle da pressão. [[Urgências e emergências pediátricas 2023 Soperj, cap. 29, p. 307 e 309]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 57 (Infecção urinária), 58 (Síndrome nefrítica) e 59 (Urgências e emergências em síndrome nefrótica na pediatria)",
+    "pagina": "1036, 1065, 1066, 1070 e 1090"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "1ª ed. (2023)",
+    "capitulo": "Cap. 14 (Crise hipertensiva) e 29 (Síndrome nefrítica e síndrome nefrótica)",
+    "pagina": "150, 307 a 309"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "74": {
+  "alerta": "A banca escolheu a incompatibilidade ABO como causa provável. A tipagem demonstra incompatibilidade, mas não comprova hemólise. Com COOMBS direto negativo, é importante confirmar a existência de anemia e investigar outras causas de icterícia precoce, inclusive deficiência de G6PD (Tratado da SBP, 6ª ed., vol. 1, p. 962 a 966).",
+  "conceito": "A menina está sendo examinada com 56 horas de vida. A icterícia, porém, começou com apenas 14 horas. Para decidir se o quadro pode ser fisiológico, a informação que vale é a hora em que a coloração amarelada apareceu. O início nas ==primeiras 24 horas de vida== exige investigação imediata, sobretudo quando há palidez associada. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 962]]\n\n### Há duas incompatibilidades na tipagem\n\n| Sistema | Mãe | Recém-nascida | O que falta demonstrar |\n| --- | --- | --- | --- |\n| ABO | O | A | Se anticorpos maternos contra A estão causando hemólise |\n| Rh | D negativo | D positivo | Se houve sensibilização materna com produção de anti-D |\n\nUma mãe do grupo O pode ter anticorpos IgG contra os antígenos A e B capazes de atravessar a placenta. Assim, a doença hemolítica ABO pode se manifestar já no primeiro filho. Para a doença por anti-D, é necessário que a mãe tenha sido sensibilizada. A informação de primeira gestação, sozinha, também não exclui sensibilização prévia por outras vias. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963 e 964]]\n\n### Como interpretar o COOMBS direto?\n\nO exame pesquisa anticorpos aderidos às hemácias da criança. Na doença hemolítica Rh clássica, costuma ser positivo. Na incompatibilidade ABO, a SBP descreve positividade em apenas 20% a 40% dos casos. Por isso, ==um teste negativo deixa a hipótese ABO em aberto==. O mesmo resultado também pode ocorrer na presença de hemólise por uma causa não imune. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963 e 964]]\n\n### O que precisa ser esclarecido agora?\n\nA palidez sugere anemia, mas é preciso medir a hemoglobina. A dosagem de bilirrubina e frações, o hemograma, os reticulócitos e a avaliação da morfologia das hemácias ajudam a estabelecer o mecanismo da icterícia. Se a causa continuar incerta, a deficiência de G6PD entra na investigação. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 966]] [[Nelson, 22ª ed., cap. 137, p. 1109]]\n\n> **Na prova:** use a hora de início para reconhecer o sinal de alerta, a tipagem para levantar hipóteses e os exames de hemólise para confirmar o mecanismo.",
+  "correta": "**B: Incompatibilidade materno-fetal ABO.** O gabarito oficial é esta opção. Mãe O e filha A formam um par compatível com doença hemolítica ABO. O início precoce e a palidez reforçam a suspeita, que continua possível mesmo com COOMBS direto negativo e precisa de confirmação laboratorial. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 964]]",
+  "incorretas": {
+   "A": "**Incompatibilidade Rh.** A diferença no antígeno D existe. Para atribuir a icterícia à doença hemolítica Rh, seria necessário demonstrar sensibilização materna. Não há relato de anti-D materno e o COOMBS direto negativo torna essa hipótese menos característica. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963]]",
+   "C": "**Icterícia do leite materno.** Essa forma ganha destaque quando a icterícia persiste depois da primeira semana em um bebê que se alimenta e cresce bem. A alimentação exclusiva ao seio e o bom peso atual não explicam satisfatoriamente o início às 14 horas acompanhado de palidez. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 964 e 965]]",
+   "D": "**Clampeamento tardio do cordão.** Uma transfusão placentária maior pode aumentar a massa de hemácias e a produção posterior de bilirrubina. A palidez sugere investigar anemia, e o simples registro de clampeamento aos 60 segundos não demonstra policitemia na recém-nascida. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 963]]",
+   "E": "**Deficiência de G6PD.** É uma causa possível de icterícia neonatal com COOMBS direto negativo e pode acometer meninas. A banca valorizou o par materno-fetal O e A. Se a investigação não sustentar a hipótese imune, a pesquisa da deficiência enzimática continua pertinente. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 964 e 966]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 13 (Icterícia neonatal)",
+    "pagina": "962 a 966"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 137 (Jaundice and Hyperbilirubinemia in the Newborn)",
+    "pagina": "1109"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "75": {
+  "conceito": "O menino nasceu bem e começou a perder peso no fim da primeira semana. Depois vieram vômitos, desidratação e convulsões. A gasometria dá uma pista decisiva. Apesar dos vômitos, o bebê apresenta acidose metabólica e potássio elevado. Qual alteração hormonal consegue explicar esse conjunto?\n\n### O que falta na forma perdedora de sal?\n\nNa forma clássica grave da hiperplasia adrenal congênita por deficiência de 21-hidroxilase, a produção de cortisol e aldosterona fica comprometida. A deficiência de aldosterona diminui a capacidade renal de conservar sódio e excretar potássio. Por isso, a criança pode perder volume pela urina mesmo que esteja mamando. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]] [[Pronto-Socorro USP, 4ª ed., cap. 53, p. 921]]\n\n| Achado | Como se relaciona à crise adrenal |\n| --- | --- |\n| Hiponatremia e desidratação | Perda renal de sal com depleção de volume |\n| Hipercalemia e acidose metabólica | Deficiência da ação mineralocorticoide |\n| Glicemia de 45 mg/dL | Dificuldade de manter a glicose diante da deficiência de cortisol |\n\nA associação de ==hiponatremia, hipercalemia e hipoglicemia== em um recém-nascido desidratado nas primeiras semanas de vida deve levantar imediatamente a suspeita de insuficiência adrenal primária. A hipoglicemia e a hiponatremia são alterações que precisam ser reconhecidas e tratadas na avaliação das crises convulsivas. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]] [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 8, p. 1499]]\n\n### Por que os testículos estão na descrição?\n\nO examinador quer saber se o aspecto genital aparentemente normal afasta o diagnóstico. Na deficiência clássica de 21-hidroxilase, ==meninos podem nascer com genitália externa de aspecto habitual==. A perda de sal pode ser a primeira manifestação percebida pela família. [[Nelson, 22ª ed., cap. 616, p. 3466]]\n\n### O que não pode esperar?\n\nA crise adrenal é uma emergência. A estabilização inclui suporte às funções vitais, reposição volêmica, correção da glicemia e dos distúrbios eletrolíticos e administração precoce de hidrocortisona. A investigação de infecção neonatal deve prosseguir em paralelo quando indicada. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]] [[Pronto-Socorro USP, 4ª ed., cap. 53, p. 921 e 924]]\n\n> **Na prova:** em um recém-nascido com vômitos, confira a direção das alterações do potássio e do equilíbrio ácido-base antes de atribuir a desidratação ao tubo digestivo.",
+  "correta": "**C: Hiperplasia adrenal congênita.** A forma perdedora de sal explica a deterioração nas primeiras semanas, a perda de peso, os vômitos e a desidratação acompanhada de hiponatremia, hipercalemia, hipoglicemia e acidose. A genitália masculina aparentemente normal é compatível com essa apresentação. [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 22, p. 338]] [[Nelson, 22ª ed., cap. 616, p. 3466]]",
+  "incorretas": {
+   "A": "**Sepse neonatal tardia.** Um recém-nascido com piora clínica e convulsões deve ser avaliado para infecção, e o hemograma normal isoladamente não encerra essa investigação. O padrão de perda de sal, retenção de potássio e glicemia baixa, porém, tem uma explicação endócrina mais específica. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 11.2, p. 943]]",
+   "B": "**Citomegalovirose congênita.** A infecção sintomática pode cursar com comprometimento neurológico, microcefalia e calcificações intracranianas. O caso destaca uma deterioração pós-natal com alterações hidroeletrolíticas características de deficiência hormonal, sem descrever outros sinais da infecção congênita. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 954]]",
+   "D": "**Estenose hipertrófica do piloro.** O início de vômitos e perda de peso nas primeiras semanas torna essa hipótese atraente. A perda de conteúdo gástrico tende a produzir alcalose metabólica hipoclorêmica e hipocalêmica. Neste bebê, há acidose e elevação do potássio. [[Pronto-Socorro USP, 4ª ed., cap. 33, p. 575]]",
+   "E": "**Alergia à proteína do leite de vaca.** Formas gastrointestinais podem provocar vômitos, perda ponderal e dificuldade de crescimento. Essa hipótese não reúne tão bem os achados de hipercalemia, hiponatremia e glicemia baixa em um recém-nascido com desidratação progressiva. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 11, p. 1642]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3, cap. 22 (Atenção ao recém-nascido no serviço de emergências pediátricas), seção 10, caps. 11.2 e 12, seção 16, cap. 8 e seção 17, cap. 11",
+    "pagina": "338, 943, 954, 1499 e 1642"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 33 (Abdome agudo) e 53 (Insuficiência adrenal)",
+    "pagina": "575, 921 e 924"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 616 (Congenital Adrenal Hyperplasia and Related Disorders)",
+    "pagina": "3466"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "76": {
+  "alerta": "O gabarito A reúne duas complicações respiratórias reconhecidas em filhos de mães diabéticas. A expressão “mais frequentes” merece ressalva. A taquipneia transitória também é relevante no prematuro tardio e não aparece entre as alternativas. A tabela 147.1 do Nelson (22ª ed., p. 1141) inclui as três entidades, sem estabelecer a ordem de frequência sugerida pela pergunta.",
+  "conceito": "O recém-nascido tem 35 semanas e a mãe desenvolveu diabetes gestacional. Para interpretar o risco de desconforto respiratório, pense em duas adaptações necessárias ao nascimento. O pulmão precisa manter os alvéolos abertos e a circulação precisa encaminhar mais sangue para esses alvéolos. Uma falha em qualquer dessas etapas prejudica a oxigenação.\n\n### O que acontece com o surfactante?\n\nUm bebê de 35 semanas é prematuro tardio. A imaturidade pulmonar ainda pode ser relevante, e o diabetes materno acrescenta outro mecanismo. A hiperglicemia fetal estimula a secreção de insulina, que pode inibir a expressão de proteínas do surfactante. Com menos surfactante, os alvéolos têm maior tendência ao colapso no final da expiração. [[Nelson, 22ª ed., cap. 147, p. 1140 e 1141]] [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 902 e 903]]\n\nÉ por isso que a ==síndrome do desconforto respiratório por deficiência de surfactante== precisa ser lembrada mesmo nesse prematuro relativamente próximo do termo.\n\n### O que acontece com a circulação pulmonar?\n\nApós o nascimento, a resistência dos vasos pulmonares deve cair. Se ela permanece alta, parte do sangue pode passar da direita para a esquerda pelo canal arterial ou pelo forame oval. O resultado é hipoxemia, por vezes acompanhada de cianose importante. Essa é a base da ==hipertensão pulmonar persistente do recém-nascido==. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 909]]\n\n| Condição | Principal alteração |\n| --- | --- |\n| Síndrome do desconforto respiratório | Deficiência de surfactante |\n| Hipertensão pulmonar persistente | Resistência vascular pulmonar elevada |\n| Taquipneia transitória | Retardo na remoção do líquido pulmonar fetal |\n\nAs três condições aparecem entre as morbidades respiratórias de filhos de mães diabéticas. O momento de início, a intensidade da hipoxemia e a evolução clínica ajudariam a diferenciá-las em um caso real. A questão informa apenas os fatores de risco. [[Nelson, 22ª ed., cap. 147, p. 1141]] [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 906 e 909]]\n\n> **Na prova:** identifique qual alternativa reúne uma alteração da estabilidade dos alvéolos e outra da transição circulatória pulmonar.",
+  "correta": "**A: Síndrome do desconforto respiratório e hipertensão pulmonar persistente.** O gabarito oficial é esta opção. A prematuridade e o ambiente metabólico fetal favorecem deficiência de surfactante. O comprometimento da adaptação vascular pulmonar também é uma complicação reconhecida nos filhos de mães diabéticas. [[Nelson, 22ª ed., cap. 147, p. 1141]]",
+  "incorretas": {
+   "B": "**Síndrome do desconforto respiratório e defeito do septo atrioventricular total.** A primeira hipótese é pertinente. A segunda é uma malformação cardíaca específica que não pode ser presumida pelo diabetes gestacional. O enunciado não traz dados clínicos ou ecocardiográficos que apontem para esse defeito. [[Nelson, 22ª ed., cap. 147, p. 1141]]",
+   "C": "**Comunicação interventricular, canal arterial persistente e hipertensão pulmonar.** A última condição é pertinente. Já a repercussão de uma comunicação interventricular ampla costuma aumentar com a queda da resistência vascular pulmonar nas semanas após o nascimento. A lista ainda omite a deficiência de surfactante. [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]]",
+   "D": "**Policitemia e cardiopatia congênita estrutural.** Ambas podem ocorrer em filhos de mães diabéticas. A policitemia pode inclusive coexistir com a síndrome do desconforto respiratório. Essas associações não justificam deixar de considerar a imaturidade pulmonar no prematuro de 35 semanas. [[Nelson, 22ª ed., cap. 147, p. 1140 e 1141]]",
+   "E": "**Pneumonia por estreptococo do grupo B e policitemia.** A pneumonia neonatal precoce pode se parecer com a síndrome do desconforto respiratório. Faltam, porém, dados sobre infecção perinatal para privilegiar esse agente específico apenas com a informação de diabetes gestacional. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 9, p. 908]]"
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 147 (Infants of Diabetic Mothers), figura 147.1 e tabela 147.1",
+    "pagina": "1140 e 1141"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 9 (Distúrbios respiratórios do recém-nascido) e seção 14, cap. 2 (Principais cardiopatias congênitas)",
+    "pagina": "902, 903, 906, 908, 909 e 1223"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "78": {
+  "conceito": "A adolescente tem dez dias de tosse e febrícula. A história inclui exantema passageiro, mialgia e cefaleia, mas a ausculta revela apenas estertores esparsos, e a saturação em ar ambiente é de 98%. Essa diferença entre a duração dos sintomas e os poucos achados pulmonares é uma pista para pneumonia por Mycoplasma pneumoniae. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917 e 918]]\n\n### Qual é o peso das manifestações fora do pulmão?\n\nEm escolares e adolescentes, a pneumonia por Mycoplasma pode evoluir de forma gradual e vir acompanhada de cefaleia e manifestações cutâneas. Mesmo que o exantema já tenha desaparecido, a informação ajuda a reconstruir a evolução. O conjunto sugere uma ==pneumonia por agente atípico==, ainda sem confirmação microbiológica. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]]\n\n### O que os exames conseguem responder?\n\n| Exame | Limite na avaliação deste caso |\n| --- | --- |\n| Radiografia de tórax | Um infiltrado intersticial também pode ocorrer em infecções virais |\n| Hemograma | As alterações podem se sobrepor entre diferentes agentes |\n| Hemocultura | Tem baixo rendimento em pneumonias sem bacteremia |\n\nO padrão radiológico pode sugerir hipóteses. A mesma distribuição intersticial ocorre em infecções por vírus, Mycoplasma pneumoniae e Chlamydia pneumoniae. Portanto, a imagem isolada não identifica a espécie responsável. O hemograma e a hemocultura também não são pré-requisitos para decidir o tratamento de uma adolescente estável em acompanhamento ambulatorial. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]] [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 533 e 534]]\n\n### Dez dias de sintomas exigem internação?\n\nObserve o que ocorreu nesses dias. A paciente recebeu somente sintomáticos. Não houve falha de um esquema antibiótico adequado. Ela está consciente, hidratada, sem esforço respiratório descrito e com oxigenação preservada. Hipoxemia, dificuldade para ingerir líquidos, desconforto respiratório importante ou suspeita de complicações mudariam essa avaliação. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]]\n\nDiante de suspeita clínica relevante de pneumonia por Mycoplasma nessa idade, os ==macrolídeos são uma opção de tratamento dirigido==. A indicação decorre da hipótese etiológica. Nem toda criança com tosse prolongada precisa desse antibiótico. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 921]]\n\n> **Na prova:** use a evolução arrastada para pensar no agente e o estado clínico para decidir onde tratar.",
+  "correta": "**E: Apenas II.** O quadro sugere pneumonia por Mycoplasma pneumoniae em adolescente, cenário em que cabe o uso de macrolídeo. As outras afirmações atribuem certeza excessiva à imagem ou exigem internação e exames sem que os dados de gravidade apresentados justifiquem essas medidas. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917, 918 e 921]]",
+  "incorretas": {
+   "A": "**I e IV.** A radiografia não apresenta um padrão exclusivo de infecção por Mycoplasma. O infiltrado intersticial pode ocorrer também em doenças virais. A decisão de tratar uma paciente estável com suspeita clínica de pneumonia atípica tampouco depende de hemograma e hemocultura. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 917]]",
+   "B": "**II e IV.** O macrolídeo é pertinente à hipótese sugerida pela história. A exigência de hemocultura e hemograma antes de decidir o início do tratamento invalida a combinação. A hemocultura pode ajudar em casos selecionados, mas sua positividade é baixa nas pneumonias comunitárias. [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 533 e 534]]",
+   "C": "**Apenas III.** A duração dos sintomas chamou atenção, mas não é indicação isolada de internação ou de cobertura antibacteriana ampla. O exame mostra saturação de 98%, hidratação preservada e ausência de esforço respiratório importante, sem sinais claros de complicação pulmonar. [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]]",
+   "D": "**III e IV.** Em um paciente grave com necessidade de internação, seria razoável ampliar a investigação microbiológica e adequar o antibiótico ao quadro. Essa adolescente tem sintomas arrastados sem sinais de gravidade descritos e ainda não recebeu tratamento antibiótico prévio. [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 534]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29, cap. 3 (Pneumonias comunitárias)",
+    "pagina": "917, 918 e 921"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "533 e 534"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "79": {
+  "alerta": "A banca assume meningite viral provável em uma criança estável. A coloração de GRAM negativa e o predomínio linfomononuclear não excluem meningite bacteriana. Faltam a glicemia simultânea e a contagem de neutrófilos periféricos. Se persistir suspeita bacteriana, o antibiótico empírico deve ser iniciado prontamente, sem aguardar cultura ou nova punção (SOPERJ, 2023, p. 233).",
+  "conceito": "Cefaleia, vômitos, febre e rigidez de nuca sugerem irritação meníngea. A criança está com 15 pontos na escala de GLASGOW e apresenta mucosas secas. Antes de escolher o tratamento, observe como a celularidade do líquor se relaciona com a glicose, as proteínas e o exame neurológico.\n\n### O que o líquor mostra?\n\n| Resultado | Interpretação |\n| --- | --- |\n| 450 células/mm³ | Pleocitose compatível com o intervalo descrito nas meningites virais |\n| 78% de linfomononucleares | Predomínio de células mononucleares |\n| Glicose de 56 mg/dL | Valor absoluto preservado, sem glicemia pareada para calcular a relação |\n| Proteína de 48 mg/dL | Sem elevação importante |\n| GRAM sem bactérias visíveis | Bacterioscopia negativa, cultura pendente |\n\nO aspecto discretamente opalescente pode ocorrer em meningite viral. Aqui, a combinação de ==predomínio linfomononuclear, glicose aparentemente preservada e proteína pouco alterada== favorece essa hipótese. A cor do líquor, sozinha, teria pouco valor para decidir a etiologia. [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 237]]\n\n### Como lidar com os 22% de polimorfonucleares?\n\nCalcule a contagem absoluta. Multiplicando 450 por 0,22, obtemos cerca de 99 polimorfonucleares por mm³. O Bacterial Meningitis Score considera a contagem de neutrófilos no líquor, a proteína, a bacterioscopia, a presença de convulsão e a contagem de neutrófilos no sangue. A questão não forneceu esse último dado. Não podemos atribuir pontuação zero ao escore completo. [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 710 e 711]]\n\n### Qual é a conduta no cenário da prova?\n\nAssumindo baixa suspeita bacteriana após a avaliação clínica, o tratamento da meningite viral é de suporte. O menino está vomitando e tem mucosas secas, o que dá uma finalidade concreta à hidratação. É necessário acompanhar o estado neurológico e conferir a cultura enviada. [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 711]]\n\n> **Na prova:** diferencie uma hipótese viral provável de uma exclusão definitiva de bactéria. Se houver suspeita bacteriana relevante, ==o tratamento não pode esperar o resultado da cultura==. [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 233]]",
+  "correta": "**D: Sintomáticos e hidratação, sem antibiótico inicial.** O gabarito oficial é esta opção. O padrão do líquor e a consciência preservada favorecem meningite viral. A escolha pressupõe avaliação clínica compatível com baixo risco bacteriano, observação durante o internamento e revisão do resultado da cultura. [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 709 e 711]]",
+  "incorretas": {
+   "A": "**Ceftriaxona e corticoide até a cultura.** Essa combinação não é rotina para toda criança com pleocitose. Se a avaliação sustentar suspeita de meningite bacteriana, o antibiótico precisa ser iniciado imediatamente. A banca considera mais provável uma forma viral sem indicação desse esquema. [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 233]] [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 711]]",
+   "B": "**Repetir a punção em 48 horas para decidir sobre antibiótico.** A evolução clínica deve orientar a necessidade de nova investigação. Programar uma espera fixa é especialmente perigoso se surgirem sinais de meningite bacteriana, situação em que a antibioticoterapia é urgente. [[Urgências e emergências pediátricas 2023 Soperj, cap. 22, p. 233]]",
+   "C": "**Aguardar hemograma e proteína C reativa.** Exames de sangue podem complementar a avaliação, inclusive com a contagem de neutrófilos periféricos. Eles não substituem o exame clínico e a análise do líquor nem justificam atrasar o antibiótico quando a suspeita de infecção bacteriana é relevante. [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 711]]",
+   "E": "**Iniciar aciclovir intravenoso.** O antiviral está indicado na suspeita de meningoencefalite herpética. A criança mantém consciência preservada e não apresenta convulsões ou déficits neurológicos focais descritos. O predomínio de linfócitos isoladamente não identifica o herpes como agente. [[Pronto-Socorro USP, 4ª ed., cap. 40, p. 711]]"
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 40 (Meningites e meningoencefalites)",
+    "pagina": "709 a 711"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, SOPERJ",
+    "edicao": "1ª ed. (2023)",
+    "capitulo": "Cap. 22 (Meningites e meningoencefalites)",
+    "pagina": "233 e 237"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "80": {
+  "conceito": "Os pais acabam de receber a informação de que o bebê tem síndrome de DOWN. Como os ultrassons obstétricos foram normais, é natural que perguntem por que ainda será necessário examinar o coração da criança. A explicação começa pela diferença entre acompanhar o desenvolvimento fetal e pesquisar, depois do nascimento, alterações que podem passar despercebidas no pré-natal.\n\n### Quais exames fazem parte da avaliação inicial?\n\nAs Diretrizes de Atenção à Pessoa com Síndrome de Down do Ministério da Saúde (2013, p. 32) incluem cariótipo, ecocardiograma, hemograma e avaliação da função tireoidiana na investigação do recém-nascido. Observe como essa lista ajuda a interpretar as afirmações sobre sangue e coração.\n\n| Sistema | Avaliação de rotina | Pergunta clínica |\n| --- | --- | --- |\n| Cardiovascular | Ecocardiograma transtorácico | Há malformação cardíaca mesmo sem sopro? |\n| Endócrino | Triagem neonatal e avaliação tireoidiana | Existe hipotireoidismo congênito? |\n| Hematológico | Hemograma | Há alterações que exijam investigação especializada? |\n\n### Por que o ecocardiograma é necessário?\n\nCerca de metade das crianças com trissomia do cromossomo 21 apresenta cardiopatia congênita. Entre as associações estão o defeito do septo atrioventricular e as comunicações entre câmaras cardíacas. Recomenda-se ==ecocardiograma mesmo com exame físico normal==. Os achados orientam a necessidade de acompanhamento cardiológico. [[Nelson, 22ª ed., cap. 57, p. 369]]\n\n### Como acompanhar a tireoide?\n\nO risco de hipotireoidismo congênito é maior nessa população. É importante verificar a realização e o resultado da triagem neonatal. O Tratado da SBP também orienta nova amostra no final do período neonatal em recém-nascidos com síndrome de DOWN. A vigilância da função tireoidiana continua durante a infância. [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484 e 1485]] [[Nelson, 22ª ed., cap. 57, p. 369]]\n\n### Toda associação exige exame invasivo?\n\nA trissomia 21 aumenta o risco de alterações hematológicas, inclusive doença mieloproliferativa transitória. A pesquisa inicial começa com ==hemograma de sangue periférico==. Da mesma forma, a associação com malformações digestivas exige atenção aos sinais clínicos, sem indicação de esofagograma universal. [[Nelson, 22ª ed., cap. 57, p. 367]]\n\n> **Na prova:** procure o exame indicado para todo recém-nascido com a síndrome. Um procedimento útil para esclarecer determinada complicação pode ser dispensável na avaliação de rotina.",
+  "correta": "**D: Apenas III e IV.** O ecocardiograma transtorácico e a avaliação da função tireoidiana fazem parte da investigação inicial, inclusive quando os exames obstétricos são normais. O rastreio hematológico também é necessário, mas começa com hemograma (Ministério da Saúde, 2013, p. 32). [[Nelson, 22ª ed., cap. 57, p. 369]]",
+  "incorretas": {
+   "A": "**Apenas III.** A indicação do ecocardiograma está correta. Falta conferir a função tireoidiana, porque o risco aumentado de hipotireoidismo congênito exige atenção à triagem neonatal e ao acompanhamento dos resultados mesmo quando o recém-nascido parece clinicamente bem. [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 7, p. 1484 e 1485]]",
+   "B": "**Apenas IV.** Essa escolha reconhece o risco endócrino, mas perde a oportunidade de identificar uma cardiopatia congênita. Um exame físico neonatal sem alterações e a ausência de achados nos ultrassons da gestação não dispensam a avaliação ecocardiográfica do bebê. [[Nelson, 22ª ed., cap. 57, p. 369]]",
+   "C": "**Apenas II, III e IV.** O acréscimo do esofagograma como rotina torna a opção inadequada. As malformações duodenais são mais frequentes que a atresia de esôfago na trissomia 21. A investigação de anomalias digestivas deve ser orientada pelas manifestações clínicas. [[Nelson, 22ª ed., cap. 57, p. 367]]",
+   "E": "**I, II, III e IV.** A preocupação com doença hematológica é legítima, mas o primeiro exame é o hemograma. Um mielograma depende de indicação específica após avaliação dos achados. O esofagograma tampouco integra a lista de exames iniciais para todos os bebês (Ministério da Saúde, 2013, p. 32 e 46)."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde",
+    "edicao": "1ª ed., 1ª reimpressão (2013)",
+    "capitulo": "Diretrizes de Atenção à Pessoa com Síndrome de Down",
+    "pagina": "32 e 46"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 57 (Down Syndrome and Other Abnormalities of Chromosome Number)",
+    "pagina": "367 e 369"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16, cap. 7 (Doenças da tireoide)",
+    "pagina": "1484 e 1485"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
