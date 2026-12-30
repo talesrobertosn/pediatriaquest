@@ -10,7 +10,7 @@ import {usarNome} from "../nome";
 import type {SessaoProps} from "../tipos";
 import {estimada} from "../chaves";
 import {AVISO_PROVAVEL,type Estado} from "./motor";
-import {resumoDaQuestao} from "./ResumoDoTema";
+import {resumoDaQuestao} from "../../biblioteca/resumoDaQuestao";
 import {ErrosAposSessao,ResultadoRevisao} from "./RevisaoDepois";
 import {SaldoTreino} from "./SaldoTreino";
 import {questoesDoTema} from "./treinarTema";
