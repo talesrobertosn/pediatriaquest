@@ -1,0 +1,551 @@
+{
+ "60": {
+  "conceito": "Depois de reconhecer o sarampo no adolescente, faça duas listas. Na primeira, coloque as medidas necessárias para cuidar do paciente e evitar novas exposições. Na segunda, identifique quem já teve contato com ele e ainda pode se beneficiar de proteção. Cada decisão usa um marco de tempo diferente.\n\n### Qual é a oportunidade de proteger o contato?\n\nPergunte quando ocorreu a exposição e confira a caderneta de vacinação. Para um contato suscetível que pode receber a vacina, o intervalo de maior interesse é o das ==primeiras 72 horas após a exposição==. Nessa janela, a vacinação pode prevenir ou modificar o curso da infecção. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]] [[Nelson, 22ª ed., cap. 293, p. 1964]]\n\nHá ainda o prazo operacional da vigilância. O Guia de Vigilância em Saúde orienta organizar o bloqueio seletivo em até 72 horas após a notificação de um caso suspeito. Quanto mais cedo a equipe identificar os contatos, maior a chance de encontrá-los dentro da janela individual de proteção. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 276]]\n\n### Todos os contatos recebem a mesma intervenção?\n\nA idade, as doses já recebidas e possíveis contraindicações mudam a escolha. Em situações de bloqueio, crianças de seis a 11 meses podem ter indicação de vacinação. Para contatos com indicação de imunoglobulina, o prazo pode chegar a seis dias depois da exposição. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 280 e 281]] [[Nelson, 22ª ed., cap. 293, p. 1964]]\n\n| Medida | A partir de quando contar |\n| --- | --- |\n| Vacina como profilaxia individual | Até 72 horas após a exposição |\n| Imunoglobulina quando indicada | Até seis dias após a exposição |\n| Precaução para aerossóis no caso habitual | Até quatro dias após o início do exantema |\n\n### E o adolescente que já está doente?\n\nNo serviço de saúde, adote precauções para aerossóis. Para o paciente imunocompetente, o prazo habitual vai até o quarto dia após o início do exantema. A persistência de tosse, por exemplo, não é o marco usado para definir esse prazo. O tratamento é de suporte e eventuais complicações bacterianas exigem tratamento dirigido. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 271 e 280]]\n\n> **Na prova:** para o contato, conte a partir da exposição. Para a duração do isolamento do caso habitual, use ==o início do exantema== como referência.",
+  "correta": "**A: Vacinação de bloqueio em suscetíveis até 72 horas após o contato.** A equipe deve identificar rapidamente os expostos, conferir a proteção anterior e avaliar quem pode receber a vacina. A vacinação precoce do contato suscetível e elegível pode evitar ou modificar a doença após a exposição recente. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]] [[Nelson, 22ª ed., cap. 293, p. 1964]]",
+  "incorretas": {
+   "B": "**Precauções para aerossóis e contato até o fim dos sintomas.** A precaução respiratória para aerossóis faz parte do manejo do sarampo. O erro está em condicionar seu término ao desaparecimento de todos os sintomas. No caso habitual, a referência é o quarto dia após o início do exantema. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 279 e 280]]",
+   "C": "**Imunoglobulina em cinco dias para todos os menores de um ano.** A conduta precisa distinguir as idades e a elegibilidade para vacinação. Crianças de seis a 11 meses podem ser vacinadas no bloqueio. Quando há indicação de imunoglobulina, a janela de administração alcança seis dias após a exposição. [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 280 e 281]] [[Nelson, 22ª ed., cap. 293, p. 1964]]",
+   "D": "**Tratar infecções secundárias e usar antiviral específico.** Uma complicação bacteriana, como otite ou pneumonia, pode exigir antibiótico. O cuidado habitual do sarampo inclui suporte clínico, hidratação e atenção às complicações. Não há antiviral específico de rotina para eliminar o vírus do sarampo. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1948]] [[Guia de Vigilância em Saúde, 6ª ed. rev. (2024), vol. 1, p. 271]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 13 (Viroses exantemáticas)",
+    "pagina": "1948"
+   },
+   {
+    "livro": "Guia de Vigilância em Saúde, Ministério da Saúde",
+    "edicao": "6ª ed. rev. (2024), vol. 1",
+    "capitulo": "Sarampo, tratamento e medidas de controle",
+    "pagina": "271, 276 e 279 a 281"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 293 (Measles)",
+    "pagina": "1964"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "74": {
+  "alerta": "O gabarito associa antibióticos à vulvovaginite inespecífica. As medidas de higiene e a retirada de irritantes são a primeira abordagem. O antibiótico exige indicação específica. O odor intenso e as escoriações perianais também justificam investigar corpo estranho e enterobíase. [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 2, p. 1770 e 1771]] [[Nelson, 22ª ed., cap. 587, p. 3326]]",
+  "conceito": "Diante de corrimento em uma menina de cinco anos, resista à tentação de identificar o agente apenas pela cor da secreção. O exame mostra hiperemia e escoriações. Essas alterações confirmam que existe irritação local, mas ainda precisamos entender o que a mantém.\n\n### O que significa vulvovaginite inespecífica?\n\nNa infância, pode haver inflamação da vulva e do vestíbulo sem identificação de um microrganismo específico. A investigação inclui os hábitos de higiene, a presença de umidade persistente e o contato com produtos perfumados. Tanto a limpeza insuficiente quanto o excesso de produtos irritantes podem perpetuar o quadro. [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 2, p. 1770 e 1771]]\n\nEm vez de orientar apenas “melhorar a higiene”, pergunte à família como a criança toma banho, se usa sabonetes perfumados e como se seca depois de urinar. A orientação fica mais útil quando responde a uma dificuldade concreta.\n\n| Achado da história | O que vale investigar |\n| --- | --- |\n| Uso de produtos perfumados | Irritação local por contato |\n| Corrimento persistente com mau cheiro | Presença de corpo estranho, inclusive fragmentos de papel |\n| Prurido e escoriações perianais | Enterobíase |\n\nO último dado é especialmente relevante neste caso. A queixa de prurido vulvar ou anal justifica considerar enteróbios. O enunciado não informa duração, recorrência ou se houve tentativa anterior de medidas gerais. [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 2, p. 1770 e 1771]]\n\n### Quando entra o antibiótico?\n\nComece pelas ==medidas locais e retirada dos irritantes==. Recomende roupas arejadas, peças íntimas de algodão e manutenção da região limpa e seca. Se o corrimento persistir, reavalie a causa e a necessidade de coleta de secreção. O isolamento de um patógeno em quadro persistente pode orientar tratamento dirigido. Casos refratários exigem avaliação individual. [[Nelson, 22ª ed., cap. 587, p. 3326]] [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 2, p. 1771]]\n\n> **Na prova:** o diagnóstico de vulvovaginite inespecífica é plausível, mas ==a cor do corrimento não define a indicação de antibiótico==. Observe também o odor, a persistência e o prurido anal.",
+  "correta": "**B: Vulvovaginite inespecífica e medidas de higiene.** O gabarito oficial é esta opção. A idade e os sinais de irritação vulvar são compatíveis com esse diagnóstico. A associação automática de antibiótico é a ressalva. O tratamento começa com cuidados locais, e o uso de antimicrobiano depende da investigação e da evolução. [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 2, p. 1771]]",
+  "incorretas": {
+   "A": "**Corpo estranho, retirada e antibiótico.** Um corrimento de odor forte merece investigação dessa hipótese, especialmente se persistir. Pequenos fragmentos de papel higiênico podem permanecer na vagina. O enunciado não demonstra a presença do objeto, e sua retirada não torna automática a prescrição de antibiótico. [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 2, p. 1770]] [[Nelson, 22ª ed., cap. 587, p. 3326]]",
+   "C": "**Candidíase, higiene e antibiótico.** A candidíase vulvovaginal é pouco comum na menina pré-púbere fora do período de fraldas. Convém verificar fatores predisponentes quando houver essa suspeita. Uma infecção por Candida exige avaliação para tratamento antifúngico, e a proposta de antibacteriano não corresponde ao agente. [[Nelson, 22ª ed., cap. 586, p. 3323]]",
+   "D": "**Verminose e anti-helmíntico.** A enterobíase é uma possibilidade real, sobretudo pelas escoriações perianais. O prurido nessa localização justifica ampliar a história e pesquisar o parasito. Os achados descritos não comprovam essa causa nem permitem descartar as demais hipóteses de irritação vulvar. [[Tratado SBP, 6ª ed., vol. 2, seção 36, cap. 2, p. 1771]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 36, cap. 2 (Vulvovaginite na infância)",
+    "pagina": "1770 e 1771"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 586 (Vulvovaginitis) e 587 (Vaginal Bleeding in the Prepubertal Child)",
+    "pagina": "3323 e 3326"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "81": {
+  "alerta": "O parto empelicado é recomendado quando viável. A atualização de 2024 do Ministério da Saúde detalha o clampeamento conforme o contexto materno e orienta realizar o banho na sala de parto assim que o bebê estiver estável (PCDT de Manejo da Infecção pelo HIV em Crianças e Adolescentes, módulo 1, quadro 3, p. 26).",
+  "conceito": "O que muda na sala de parto quando o recém-nascido foi exposto ao HIV? A equipe procura reduzir o contato com sangue e secreções maternas e evitar lesões de pele e mucosas. A sequência dos cuidados depende das condições do bebê ao nascer. [[PCDT da Transmissão Vertical, p. 115]]\n\n### O que significa parto empelicado?\n\nÉ a retirada do recém-nascido com as membranas corioamnióticas ainda íntegras. Imagine a bolsa envolvendo o bebê durante a extração. Quando a técnica é possível, as membranas atuam como barreira física ao contato com sangue e secreções maternas naquele momento. A recomendação é ==preservar as membranas durante a retirada sempre que possível==. [[PCDT da Transmissão Vertical, p. 115]]\n\nO termo descreve como ocorre a extração. Para decidir a via de parto, a equipe também considera fatores obstétricos e a carga viral materna. A recomendação sobre as membranas não cria uma indicação universal de cesariana. [[PCDT da Transmissão Vertical, p. 108 e 109]]\n\n### Quais outros cuidados costumam aparecer na prova?\n\n| Etapa | Orientação para o recém-nascido exposto |\n| --- | --- |\n| Cordão | Evitar ordenha e seguir o protocolo específico para o clampeamento |\n| Banho | Realizar na sala de parto quando o recém-nascido estiver estável |\n| Pele | Remover delicadamente sangue e secreções com compressas macias |\n| Vias aéreas | Evitar aspiração de rotina e usar técnica cuidadosa se necessária |\n\nO quadro 3 do módulo 1 do protocolo pediátrico do Ministério da Saúde de 2024, na página 26, mantém a indicação geral de clampeamento imediato sem ordenha. Destaca essa conduta em situações como carga viral desconhecida ou superior a 1.000 cópias/mL, possível infecção aguda e dificuldades de adesão ao tratamento. Situações fora do protocolo exigem discussão com especialistas.\n\n### Evitar aspiração significa proibir o procedimento?\n\nSe o recém-nascido está bem e as vias aéreas estão livres, evite manipulações desnecessárias. Quando há indicação clínica de aspiração, faça o procedimento com delicadeza para diminuir a possibilidade de traumatizar as mucosas. [[PCDT da Transmissão Vertical, p. 115]]\n\n> **Na prova:** associe parto empelicado à bolsa íntegra e lembre que ==o estado clínico do recém-nascido orienta a sequência dos cuidados==. A estabilização tem prioridade sobre o banho.",
+  "correta": "**A: Parto empelicado, com preservação das membranas.** O gabarito oficial é esta opção. A manutenção das membranas corioamnióticas íntegras durante a extração, quando possível, ajuda a limitar o contato do bebê com sangue e secreções maternas. A recomendação permanece no protocolo pediátrico de 2024, quadro 3, p. 26. [[PCDT da Transmissão Vertical, p. 115]]",
+  "incorretas": {
+   "B": "**Esperar um minuto ou até cessarem as pulsações do cordão.** Evitar a ordenha está correto. O erro é propor a espera como regra para todo recém-nascido exposto. O protocolo mantém o clampeamento imediato em contextos de replicação viral ou adesão insuficiente, entre outros (PCDT pediátrico de HIV, módulo 1, 2024, p. 26). [[PCDT da Transmissão Vertical, p. 115]]",
+   "C": "**Adiar o banho por 24 horas e usar apenas compressas.** A compressa macia ajuda a retirar sangue e secreções sem lesar a pele. O banho deve ocorrer ainda na sala de parto, preferencialmente com água corrente, assim que o recém-nascido estiver estável (PCDT pediátrico de HIV, módulo 1, 2024, p. 26). [[PCDT da Transmissão Vertical, p. 115]]",
+   "D": "**Cancelar toda aspiração de vias aéreas.** O cuidado com as mucosas é importante e a aspiração de rotina deve ser evitada. Se houver indicação clínica, o procedimento pode ser necessário. A equipe deve fazê-lo com delicadeza, reduzindo o risco de lesão durante a manipulação. [[PCDT da Transmissão Vertical, p. 115]]"
+  },
+  "referencias": [
+   {
+    "livro": "PCDT para Prevenção da Transmissão Vertical de HIV, Sífilis e Hepatites Virais, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Via de parto e capítulo 26, quadro 18",
+    "pagina": "108, 109 e 115"
+   },
+   {
+    "livro": "PCDT para Manejo da Infecção pelo HIV em Crianças e Adolescentes, Ministério da Saúde",
+    "edicao": "Módulo 1 (2024)",
+    "capitulo": "Seção 4.1, quadro 3, cuidados na sala de parto",
+    "pagina": "26"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "82": {
+  "alerta": "A expressão “absorção da lactose” resume duas etapas. Primeiro a lactase digere o dissacarídeo. Em seguida, a mucosa do intestino delgado absorve a glicose e a galactose liberadas. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1659 e 1665]]",
+  "conceito": "A lactose é o principal carboidrato do leite materno. Depois de uma mamada, ela percorre a boca, o estômago e o intestino do bebê. Em que ponto desse trajeto o organismo consegue aproveitar os dois açúcares que formam a molécula?\n\n### Separe digestão de absorção\n\nA lactose é um dissacarídeo formado por glicose e galactose. Para aproveitar esses componentes, a criança precisa primeiro separar os dois. A enzima que realiza essa etapa é a lactase. Ela fica na borda em escova dos enterócitos do intestino delgado, com atividade importante no jejuno. [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 715]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1659 e 1665]]\n\nDepois da quebra da ligação entre os açúcares, os monossacarídeos atravessam a mucosa intestinal por meio de transportadores. Portanto, ==a lactase digere a lactose e o intestino delgado absorve glicose e galactose==.\n\n| Etapa | Onde ocorre | Resultado |\n| --- | --- | --- |\n| Hidrólise da lactose | Borda em escova do delgado | Liberação dos dois monossacarídeos |\n| Absorção | Mucosa do intestino delgado | Entrada de glicose e galactose nos enterócitos |\n| Fermentação do açúcar que escapou à digestão | Cólon | Produção de gases e ácidos orgânicos |\n\nA participação do intestino grosso explica uma dúvida frequente. Se a fermentação acontece no cólon e produz desconforto abdominal, seria ali que a criança deveria absorver a lactose? O açúcar chegou em maior quantidade ao cólon justamente porque a etapa anterior foi incompleta. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1660 a 1662]]\n\n### Por que uma diarreia infecciosa pode interferir nesse processo?\n\nA lactase se concentra no topo das vilosidades intestinais. Quando uma infecção como a causada pelo rotavírus lesa a mucosa, a atividade dessa enzima pode diminuir. Assim, uma criança que anteriormente digeria bem a lactose pode apresentar dificuldade temporária após a doença. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1665]]\n\n> **Na prova:** guarde a sequência anatômica. A borda em escova do delgado realiza a digestão e ==o cólon fermenta a lactose que chegou sem ser digerida==.",
+  "correta": "**C: Intestino delgado.** O gabarito oficial é esta opção. A lactase da borda em escova separa a lactose em glicose e galactose. Esses dois monossacarídeos são então absorvidos pelos enterócitos. O jejuno é uma região de atividade importante da enzima e participa diretamente desse processo. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1665]]",
+  "incorretas": {
+   "A": "**Boca.** A amilase salivar participa da digestão de outro carboidrato, o amido. A lactose do leite depende de uma enzima específica localizada nas vilosidades intestinais. Por isso, a passagem do leite pela boca durante a sucção não corresponde ao local de aproveitamento da lactose. [[Nelson, 22ª ed., cap. 397, p. 2423]] [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1665]]",
+   "B": "**Estômago.** O leite passa pelo estômago antes de chegar ao intestino delgado. A etapa necessária para liberar glicose e galactose depende da lactase presente na borda em escova dos enterócitos. A digestão gástrica não substitui a ação dessa enzima sobre o açúcar do leite. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1659 e 1665]]",
+   "D": "**Intestino grosso.** As bactérias do cólon conseguem fermentar a lactose que chega sem digestão completa e produzir gases e ácidos orgânicos. Essa participação explica sintomas de intolerância. A absorção habitual dos monossacarídeos liberados pela lactase acontece antes, no intestino delgado. [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 12, p. 1660, 1662 e 1665]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 9, cap. 1 (Tópicos básicos em aleitamento materno) e seção 17, cap. 12 (Intolerância aos açúcares da dieta)",
+    "pagina": "715, 1659 a 1662 e 1665"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 397 (Disorders of the Exocrine Pancreas)",
+    "pagina": "2423"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "83": {
+  "alerta": "A expressão “desejo de despertar” é imprecisa. Noctúria descreve o despertar efetivo durante o sono para urinar, seguido de retorno ao sono ou intenção de voltar a dormir. A questão cobra o significado do sintoma, sem pedir os critérios formais de um transtorno do sono. [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1843]]",
+  "conceito": "Uma mãe diz que o filho “faz xixi à noite”. Essa frase pode descrever situações bem diferentes. Ele desperta, vai ao banheiro e volta para a cama? Ou continua dormindo e só percebe o pijama molhado quando acorda?\n\n### Descubra o que aconteceu primeiro\n\nNa noctúria, a criança estava dormindo, despertou para urinar e depois voltou a dormir ou teve intenção de fazê-lo. O ponto essencial é a ==interrupção do sono para realizar uma micção==. A criança pode chegar ao banheiro completamente seca. [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1843]]\n\nNa enurese do sono, a micção involuntária acontece enquanto a criança dorme. Se ela acorda porque o lençol já está molhado, o despertar veio depois da perda urinária. Essa inversão da sequência é a maneira mais simples de separar as duas queixas.\n\n| Relato da família | Termo que descreve a situação |\n| --- | --- |\n| Acordou para ir ao banheiro e voltou a dormir | Noctúria |\n| Molhou a cama enquanto dormia | Episódio de enurese |\n| Foi ao banheiro, mas demorou para iniciar o jato | Hesitação miccional |\n| Sentiu ardor durante a micção | Disúria |\n\nPergunte ainda se houve dificuldade para iniciar o jato ou desconforto ao urinar. Uma criança pode despertar para ir ao banheiro e sentir ardência durante a micção. Nesse caso, é útil registrar os dois sintomas, pois cada um descreve uma característica diferente. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 92]] [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 113]]\n\n### Como tornar a história mais precisa?\n\nPeça à família que anote os horários das micções, os volumes quando for possível medi-los e a ocorrência de escapes. Acrescente a informação de quando a criança adormeceu e se pretendia voltar a dormir após cada ida ao banheiro. O registro ajuda a distinguir um despertar noturno da micção habitual ao levantar para começar o dia. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 116]] [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1843]]\n\n> **Na prova:** pergunte se a criança ==acordou para urinar ou urinou dormindo==. A primeira situação descreve noctúria e a segunda, um episódio de enurese.",
+  "correta": "**B: Despertar para urinar.** O gabarito oficial é esta opção. É preciso entender a expressão da banca como o despertar durante o período de sono para esvaziar a bexiga. A pessoa volta a dormir ou pretende dormir novamente. Não é necessário que tenha ocorrido qualquer escape de urina. [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1843]]",
+  "incorretas": {
+   "A": "**Saída involuntária de urina em qualquer situação.** A descrição corresponde ao conceito geral de incontinência urinária. O escape pode ocorrer durante o dia ou durante o sono. Na noctúria, a criança desperta e pode realizar toda a micção voluntariamente no banheiro, sem molhar a roupa ou a cama. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 113]] [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1843]]",
+   "C": "**Dificuldade para iniciar o jato urinário.** Esse sintoma é chamado de hesitação miccional. O paciente já está em posição para urinar, mas o fluxo demora a começar. Vale investigar também a força e a continuidade do jato. O sintoma pode ocorrer em qualquer horário, independentemente do sono. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 113]]",
+   "D": "**Dor ou queimor ao urinar.** O termo correspondente é disúria. Pode acompanhar uma infecção urinária, especialmente quando também há aumento da frequência das micções ou urgência. O que define a noctúria é a relação entre o despertar e a ida ao banheiro, e a micção pode ser indolor. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 92]] [[Tratado SBP, 6ª ed., vol. 2, seção 37, cap. 3, p. 1843]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, caps. 2 (Infecção do trato urinário) e 4 (Disfunção vesical e intestinal), seção 37, cap. 3 (Parassonias), quadro 4",
+    "pagina": "92, 113, 116 e 1843"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "84": {
+  "conceito": "Imagine duas imagens com o ureter cheio de contraste. Na primeira, o produto chegou ali depois de passar pelos rins. Na segunda, foi colocado na bexiga e subiu para o ureter. Qual das duas demonstra refluxo? A segunda. Para interpretar a imagem, é preciso saber ==onde o contraste foi colocado e em que sentido ele caminhou==. [[Nelson, 22ª ed., cap. 576, p. 3272]]\n\n### O que queremos ver?\n\nNo refluxo vesicoureteral, parte da urina da bexiga retorna ao ureter. Para reproduzir esse trajeto na uretrocistografia miccional, introduzimos contraste na bexiga por uma sonda e acompanhamos o trato urinário em duas fases. [[Nelson, 22ª ed., cap. 576, p. 3272]]\n\n| Fase do exame | O que observar |\n| --- | --- |\n| Enchimento vesical | O contraste já sobe pelo ureter enquanto a bexiga recebe líquido? |\n| Micção | O refluxo aparece quando a criança esvazia a bexiga? Como é o contorno da uretra? |\n\nVeja por que o nome do exame pode confundir. Embora seja chamado de miccional, ele começa antes de a criança fazer xixi. Se o contraste já atingiu o ureter durante o enchimento, o refluxo está documentado. Se ficou restrito à bexiga, ainda precisamos observar a micção. [[Nelson, 22ª ed., cap. 576, p. 3272]]\n\n### Que outras informações o exame oferece?\n\nAlém de confirmar e graduar o refluxo, o estudo mostra a anatomia da bexiga e da uretra. Pense em um menino com dilatação dos ureteres e suspeita de obstrução à saída da urina. No mesmo exame, podemos investigar se existe refluxo e procurar sinais de válvula de uretra posterior. Essa informação muda a interpretação de um ureter dilatado. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 99]] [[Nelson, 22ª ed., cap. 577, p. 3277]]\n\n### Por que a banca menciona a fase da infecção?\n\nA passagem da sonda torna o exame invasivo. Para a investigação eletiva após infecção urinária, o Tratado orienta aguardar o término do tratamento erradicador pelo risco de disseminação da infecção. Vale explicar as etapas à criança que já consegue colaborar, pois será necessário urinar durante o estudo. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 99]]\n\n> **Na prova:** procure o exame que permite acompanhar ==a passagem de contraste da bexiga para o ureter durante o enchimento ou a micção==.",
+  "correta": "**A: Uretrocistografia miccional.** A bexiga é preenchida com contraste e o estudo acompanha tanto o enchimento quanto a micção. É possível verificar se o contraste retorna aos ureteres, graduar o refluxo e examinar a uretra em busca de uma causa obstrutiva associada. [[Nelson, 22ª ed., cap. 576, p. 3272]] [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 99]]",
+  "incorretas": {
+   "B": "**Uretrografia retrógrada.** Aqui, o contraste é injetado pelo meato uretral para delinear a uretra. É útil se houver suspeita de estreitamento que dificulte a passagem de uma sonda. O termo “retrógrada” descreve o sentido da injeção na uretra. O refluxo pesquisado na questão ocorre entre a bexiga e o ureter. [[Nelson, 22ª ed., cap. 577, p. 3277]]",
+   "C": "**Urografia excretora.** O contraste eliminado pelos rins percorre a via urinária em direção à bexiga. Ver um ureter opacificado nessas condições é esperado e não demonstra que a urina voltou da bexiga. O exame tem indicações restritas, como o estudo de algumas malformações complexas antes de cirurgia. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 99]]",
+   "D": "**Urotomografia.** A tomografia tem aplicações na investigação de outras causas de dilatação da via urinária. Na suspeita de cálculo ureteral, por exemplo, pode ser útil um protocolo de baixa dose sem contraste. Para demonstrar refluxo, precisamos acompanhar o conteúdo vesical nas fases de enchimento e micção. [[Nelson, 22ª ed., cap. 577, p. 3278]] [[Nelson, 22ª ed., cap. 576, p. 3272]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, cap. 2 (Infecção do trato urinário)",
+    "pagina": "99"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 576 (Vesicoureteral Reflux) e 577 (Obstruction of the Urinary Tract)",
+    "pagina": "3272, 3277 e 3278"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "85": {
+  "alerta": "O gabarito aponta constipação. O Nelson, 22ª ed., cap. 580, p. 3295, reconhece as quatro associações, sem estabelecer uma ordem universal de frequência. A questão não informa o perfil das crianças nem a população estudada.",
+  "conceito": "Uma criança de sete anos molha a cama e os pais garantem que o intestino funciona bem. Quando perguntamos como são as fezes, ela conta que saem bolinhas duras e que às vezes suja a roupa íntima. Essa história mostra por que vale perguntar à própria criança sobre as evacuações, mesmo quando a consulta é por uma queixa urinária. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 113]]\n\n### Como o intestino interfere na bexiga?\n\nO reto fica atrás da bexiga. Quando há grande acúmulo de fezes, o reto distendido pode comprimir a parede vesical e dificultar o esvaziamento. A retenção fecal também pode favorecer contrações involuntárias do detrusor, o músculo da bexiga. A criança pode sentir vontade súbita de urinar e ter escapes durante o dia. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 112 e 113]]\n\nPor isso, diante de uma queixa de enurese, investigue ==o funcionamento da bexiga durante o dia e o hábito intestinal==. É comum que a família dê importância às noites molhadas e atribua a correria para o banheiro durante o dia à distração. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 113]]\n\n| Pergunta | Informação que ela acrescenta |\n| --- | --- |\n| Como são as fezes? | A escala de BRISTOL ajuda a reconhecer fezes endurecidas |\n| A roupa íntima fica suja de fezes? | Pode haver escape fecal associado à retenção |\n| Dá tempo de chegar ao banheiro quando vem a vontade de urinar? | Ajuda a reconhecer urgência e perdas diurnas |\n\n### O que muda quando encontramos constipação?\n\nTratar a retenção fecal pode aliviar os sintomas de hiperatividade do detrusor. Depois, vale rever separadamente o que aconteceu com a urgência durante o dia e com as noites molhadas. A enurese pode persistir por outros mecanismos, como dificuldade de despertar com a bexiga cheia ou produção aumentada de urina à noite. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 113]] [[Nelson, 22ª ed., cap. 580, p. 3295]]\n\n> **Na prova:** a associação cobrada é a ==constipação intestinal==. As demais condições também podem acompanhar a enurese. Procure pistas específicas para cada uma na história.",
+  "correta": "**A: Constipação intestinal.** O gabarito oficial é esta opção. A retenção fecal pode passar despercebida pelos cuidadores e interferir no armazenamento e no esvaziamento da bexiga. Perguntar sobre a consistência das fezes e os escapes fecais ajuda a reconhecer essa associação tratável. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 4, p. 112 e 113]]",
+  "incorretas": {
+   "B": "**Infecção urinária.** Pode acompanhar perdas urinárias. A suspeita aumenta quando surgem ardência ao urinar, aumento da frequência miccional e urgência. A questão pede uma associação frequente na infância e não oferece esses elementos para priorizar a investigação de um quadro infeccioso. [[Tratado SBP, 6ª ed., vol. 2, seção 22, cap. 2, p. 92]] [[Nelson, 22ª ed., cap. 580, p. 3295]]",
+   "C": "**Apneia obstrutiva do sono.** Distúrbios respiratórios durante o sono, inclusive os associados à hipertrofia de adenoides, podem contribuir para a enurese. Seria uma hipótese a explorar diante de relato de pausas respiratórias à noite. A simples ocorrência de noites molhadas não permite atribuir os episódios à obstrução. [[Nelson, 22ª ed., cap. 580, p. 3295]]",
+   "D": "**Transtorno de déficit de atenção e hiperatividade.** Crianças com esse transtorno têm maior risco de enurese. Observe a direção da associação. Saber que a enurese é mais frequente entre crianças com o transtorno não estabelece que ele seja a comorbidade mais comum entre todas as crianças com enurese. [[Nelson, 22ª ed., cap. 580, p. 3295]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 22, caps. 2 (Infecção do trato urinário) e 4 (Disfunção vesical e intestinal)",
+    "pagina": "92, 112 e 113"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 580 (Enuresis and Voiding Dysfunction)",
+    "pagina": "3295"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "86": {
+  "alerta": "O gabarito oficial indica três anos. O Tratado de Pediatria da SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1705 e 1706, usa essa idade como referência para a resolução espontânea em cerca de 90% dos meninos. Nenhuma opção define corretamente a fimose patológica, que depende de alterações adquiridas do prepúcio distal.",
+  "conceito": "Dois meninos de quatro anos não conseguem expor a glande. No primeiro, o prepúcio sempre foi estreito e não apresenta cicatriz. No segundo, a glande podia ser exposta antes de episódios repetidos de inflamação e agora há um anel de fibrose. Apesar da mesma idade, o segundo menino tem um achado que aponta para fimose patológica. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1706]]\n\n### De onde vieram os três anos?\n\nA maioria dos meninos nasce com dificuldade de exposição da glande. O Tratado de Pediatria da SBP descreve resolução espontânea em cerca de 90% por volta dos três anos e em 99% aos 17 anos. Esses dados mostram como a retratilidade do prepúcio se modifica ao longo da infância e da adolescência. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1705]]\n\nPense no grupo de meninos que ainda não expõem a glande aos três anos. Parte deles vai adquirir essa capacidade espontaneamente. Por isso, ==a idade em que a maioria melhora não define doença nos demais==.\n\n### O que procurar no exame?\n\nObserve a extremidade do prepúcio e pergunte à família se houve mudança em relação ao que acontecia antes. Uma tentativa delicada de retração permite avaliar o aspecto do tecido sem provocar trauma. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1706 e 1708]]\n\n| Achado | Interpretação |\n| --- | --- |\n| Glande não exposta, prepúcio distal sem lesão | Compatível com fimose fisiológica |\n| Estreitamento adquirido com fibrose distal | Sugere fimose patológica |\n| Exposição parcial da glande com pontos de união entre as superfícies | Sugere aderência balanoprepucial |\n\n### Por que evitar retrações forçadas?\n\nA manobra pode lesar a extremidade do prepúcio. Quando a lesão cicatriza com fibrose, o tecido perde elasticidade e fica ainda mais estreito. É assim que uma tentativa de acelerar a exposição da glande pode produzir a alteração que a família queria evitar. Balanopostites recorrentes também podem provocar esse processo. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1706 e 1707]]\n\n> **Na prova:** os três anos explicam o gabarito histórico. Para reconhecer a forma patológica, procure ==estenose adquirida do prepúcio distal==.",
+  "correta": "**C: De três anos de idade.** O gabarito oficial é esta opção. Por volta dessa idade, cerca de nove em cada dez meninos já apresentam resolução espontânea. A persistência da dificuldade de exposição no restante do grupo exige observar o aspecto do prepúcio antes de classificar a fimose. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1705 e 1706]]",
+  "incorretas": {
+   "A": "**Do nascimento.** A maioria dos recém-nascidos apresenta dificuldade de retração do prepúcio. Se a extremidade prepucial está íntegra e sem fibrose, a ausência de exposição da glande é compatível com o desenvolvimento habitual. Esse achado isolado não caracteriza estreitamento cicatricial. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 2, p. 808]] [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1706]]",
+   "B": "**De seis meses de vida.** O prepúcio ainda pode recobrir toda a glande nessa idade por um processo fisiológico. O dado que mudaria a interpretação seria o aparecimento de lesão distal seguida de fibrose, por exemplo, após tentativas vigorosas de retrair o prepúcio durante o banho. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1705 e 1706]]",
+   "D": "**De cinco anos de idade.** A resolução espontânea continua depois dos primeiros anos. Um menino de cinco anos com prepúcio estreito e sem cicatriz ainda pode evoluir dessa forma. Por outro lado, a identificação de fibrose adquirida em criança mais nova já merece avaliação, sem aguardar esse aniversário. [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 23, p. 1705 e 1706]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35, cap. 23 (Fimose)",
+    "pagina": "1705 a 1708"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 2 (Semiologia no período neonatal)",
+    "pagina": "808"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "87": {
+  "conceito": "Uma criança que estava bem aparece com petéquias nas pernas e equimoses no tronco. O hemograma mostra 55.000 plaquetas/mm³, com hemoglobina e leucócitos normais. Essa contagem permite considerar trombocitopenia imune primária? Sim. O primeiro passo é reconhecer a ==queda isolada das plaquetas para menos de 100.000/mm³==. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759 e 763]]\n\n### O que significa primária?\n\nO termo indica que não se identificou outra condição responsável pela trombocitopenia. Quando existe uma doença de base associada, como uma imunodeficiência, a trombocitopenia imune pode ser classificada como secundária. Esse raciocínio independe do tempo de evolução. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759]]\n\nNa avaliação inicial, examine a criança e confira o esfregaço de sangue periférico. Algumas plaquetas grandes podem aparecer no quadro típico. Já a presença de dor óssea, aumento do fígado e do baço ou linfonodomegalias exige ampliar a investigação e excluir leucemia aguda. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 763]]\n\n### Por que as plaquetas caem?\n\nAutoanticorpos reconhecem proteínas da superfície das plaquetas. Os macrófagos, especialmente os do baço, removem da circulação as plaquetas marcadas. Na medula óssea, os anticorpos também podem prejudicar a maturação dos megacariócitos, células que produzem as plaquetas. Assim, a destruição aumentada pode vir acompanhada de dificuldade de reposição. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759 e 760]]\n\n### Como classificar ao longo do acompanhamento?\n\nConte o tempo desde o diagnóstico. Se a contagem continuar baixa, a classificação muda conforme a duração da trombocitopenia. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759]]\n\n| Tempo desde o diagnóstico | Classificação |\n| --- | --- |\n| Menos de 3 meses | Recém-diagnosticada |\n| De 3 a 12 meses | Persistente |\n| Mais de 12 meses | Crônica |\n\nVolte à criança do início. Se ela ainda apresentar plaquetopenia no quinto mês, o quadro já será persistente. Se normalizar no mês seguinte, terá entrado em remissão depois de passar pela fase persistente.\n\n> **Na prova:** em pediatria, predomina a evolução autolimitada. Para classificar a duração, guarde os marcos de ==3 e 12 meses==.",
+  "correta": "**A: Geralmente aguda, autolimitada e imunomediada.** O início pode ser súbito em uma criança previamente saudável. A ação de autoanticorpos sobre plaquetas e megacariócitos explica a queda da contagem. Na maioria dos casos pediátricos, ocorre remissão nos primeiros meses de evolução. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759 e 760]]",
+  "incorretas": {
+   "B": "**Plaquetas abaixo de 40.000/mm³ e possibilidade de causa secundária.** Há dois problemas. Uma criança com 55.000 plaquetas/mm³ já preenche o critério numérico de menos de 100.000/mm³. Além disso, para chamar a forma de primária, é preciso excluir condições de base responsáveis pela queda das plaquetas. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759]]",
+   "C": "**Forma persistente em 80% a 85% dos casos.** O Tratado atribui essa proporção aos casos pediátricos que entram em remissão antes dos três meses. Para classificar o quadro como persistente, a trombocitopenia precisa alcançar o intervalo de três a doze meses após o diagnóstico. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759]]",
+   "D": "**Remissão em menos de seis meses para definir a forma recém-diagnosticada.** O limite dessa fase é de três meses. Considere uma criança que normaliza as plaquetas no quinto mês. Ela melhorou antes de completar seis meses, mas a duração do quadro já a colocava na categoria persistente. [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 8, p. 759]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27, cap. 8 (Trombocitopenia imune)",
+    "pagina": "759, 760 e 763"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "88": {
+  "conceito": "Uma criança de área endêmica apresenta febre há semanas. A mãe percebe que as roupas estão mais largas nos braços e nas pernas, mas a barriga parece cada vez maior. Como conciliar essas duas observações? Na leishmaniose visceral, também chamada calazar, o fígado e principalmente o baço podem aumentar enquanto a criança emagrece. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987 e 1988]]\n\n### Quem adoece e como ocorre a transmissão?\n\nO perfil epidemiológico descrito no Tratado mostra maior frequência em menores de dez anos e predomínio do sexo masculino. São informações sobre a distribuição dos casos. Uma menina ou um adolescente com febre prolongada e esplenomegalia também merece investigação se houver exposição compatível. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986 e 1987]]\n\nNa área urbana, guarde dois papéis distintos. O cão é a principal fonte de infecção para o inseto. A fêmea infectada do flebotomíneo, conhecido como mosquito-palha, transmite o parasito pela picada. A atividade do inseto é maior ao entardecer e à noite. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986 e 1987]]\n\n### Como relacionar o exame físico ao hemograma?\n\nA combinação de ==febre prolongada e esplenomegalia== deve chamar atenção mesmo se o fígado ainda não estiver palpável. Procure palidez e sinais de sangramento. Depois, confira as três séries do hemograma, pois a pancitopenia é frequente. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987 e 1990]]\n\n| Alteração | O que observar na criança |\n| --- | --- |\n| Anemia | Palidez progressiva |\n| Leucopenia com neutropenia | Vulnerabilidade a infecções associadas |\n| Plaquetopenia | Sangramento nasal ou gengival |\n\nOutro dado útil é a inversão da relação entre albumina e globulinas. Nos quadros avançados pode haver edema, que dificulta avaliar a perda de peso pela balança. Por isso, compare a evolução do peso com a massa muscular, o aumento dos órgãos abdominais e a presença de líquido nos tecidos. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987 e 1990]]\n\n> **Na prova:** no ciclo urbano, ==o cão é o reservatório e o flebotomíneo é o vetor==. No quadro clínico, procure emagrecimento associado ao aumento do baço.",
+  "correta": "**A: Maior frequência em crianças menores de dez anos e no sexo masculino.** Esse é o perfil descrito na série apresentada pelo Tratado. As duas informações são tendências epidemiológicas. A investigação de febre com esplenomegalia em área de transmissão também vale para pacientes de outras idades e de ambos os sexos. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986 e 1987]]",
+  "incorretas": {
+   "B": "**Mosquitos como reservatórios urbanos.** A alternativa troca o papel de dois participantes do ciclo. Na cidade, o cão é a principal fonte de infecção para o flebotomíneo. A fêmea desse inseto atua como vetor e transmite o parasito ao ser humano durante a alimentação sanguínea. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1986 e 1987]]",
+   "C": "**Febre contínua e ganho excessivo de peso.** O aumento do fígado e do baço está bem colocado. O restante da descrição diverge da apresentação clássica, que inclui febre prolongada de padrão irregular e emagrecimento progressivo. Mesmo uma criança com abdome muito volumoso pode estar desnutrida. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987 e 1988]]",
+   "D": "**Leucocitose, neutrofilia e trombofilia.** A alteração das proteínas séricas é uma pista plausível, mas a direção esperada no hemograma é a queda das três séries. Pode haver neutropenia importante e redução das plaquetas. As manifestações hemorrágicas, como epistaxe e gengivorragia, merecem atenção. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 17, p. 1987 e 1990]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 17 (Leishmaniose visceral, calazar)",
+    "pagina": "1986 a 1988 e 1990"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "89": {
+  "conceito": "Se uma questão informa que quase metade das notificações de malária ocorreu em crianças e adolescentes, qual espécie você consegue identificar a partir desse dado? Nenhuma. Essa proporção distribui os casos por idade. Para responder à pergunta da banca, precisamos saber como os casos brasileiros se distribuem segundo a espécie de plasmódio.\n\n### Qual é o perfil brasileiro?\n\nA transmissão no Brasil concentra-se na região amazônica, onde o principal vetor dissemina amplamente o Plasmodium vivax. O Boletim Epidemiológico do Ministério da Saúde sobre o Dia Mundial da Malária, de 2021, página 2, mostra que ==P. vivax respondeu por 84,2% dos casos registrados em 2020==. É um exemplo da predominância dessa espécie no país no período da prova. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 19, p. 2003]]\n\n### Como diferenciar as espécies em outras questões?\n\nO ciclo do parasito ajuda a guardar as diferenças. Depois da picada da fêmea infectada do Anopheles, os parasitos passam por uma fase no fígado. Quando chegam ao sangue e invadem as hemácias, começam as manifestações clínicas. A preferência por determinados tipos de hemácia varia conforme a espécie. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 19, p. 2003 e 2004]]\n\n| Espécie | Pista útil |\n| --- | --- |\n| P. vivax | Predomina no Brasil e prefere hemácias jovens, os reticulócitos |\n| P. falciparum | Invade hemácias de várias idades e pode atingir parasitemias elevadas |\n| P. malariae | Ciclo sanguíneo clássico de 72 horas |\n| P. ovale | Pode causar recaídas e deve ser lembrado em casos importados |\n\n### Por que a febre pode voltar sem nova picada?\n\nEm infecções por P. vivax e P. ovale, alguns parasitos permanecem no fígado em estado latente. São os hipnozoítos. Quando retomam o desenvolvimento, podem iniciar outro ciclo sanguíneo e provocar uma recaída. Assim, uma criança que já deixou a área de transmissão ainda pode voltar a ter sintomas sem nova exposição ao vetor. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 19, p. 2004]]\n\n> **Na prova:** se o enunciado pergunta pela espécie predominante no Brasil, pense em ==Plasmodium vivax==. Se a pista for a capacidade de invadir hemácias de todas as idades, lembre-se de P. falciparum.",
+  "correta": "**A: Plasmodium vivax.** É a espécie de circulação mais ampla no cenário brasileiro descrito pelo Tratado. Para dimensionar a diferença, o boletim do Ministério da Saúde sobre o Dia Mundial da Malária, de 2021, página 2, registra mais de quatro em cada cinco casos por essa espécie em 2020. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 19, p. 2003]]",
+  "incorretas": {
+   "B": "**Plasmodium falciparum.** A capacidade de invadir hemácias em diferentes estágios de maturação favorece parasitemias elevadas. Essa característica biológica pode chamar atenção em uma questão de fisiopatologia. Na distribuição brasileira, porém, a circulação descrita é mais restrita que a de P. vivax. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 19, p. 2003 e 2004]]",
+   "C": "**Plasmodium malariae.** É a espécie associada ao padrão clássico de febre quartã. Entre um acesso febril e o seguinte decorrem cerca de 72 horas quando os ciclos estão sincronizados. A questão não oferece essa pista e pede a espécie de maior frequência nacional, posição ocupada por P. vivax. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 19, p. 2003 a 2005]]",
+   "D": "**Plasmodium ovale.** Assim como P. vivax, pode formar hipnozoítos no fígado e causar recaídas. A distinção aqui é geográfica. O Tratado descreve a ausência de transmissão autóctone no Brasil, de modo que a história de viagem a uma área de circulação no exterior seria especialmente relevante. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 19, p. 2004]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 19 (Malária)",
+    "pagina": "2003 a 2005"
+   },
+   {
+    "livro": "Ministério da Saúde, Secretaria de Vigilância em Saúde",
+    "edicao": "Boletim Epidemiológico (2021)",
+    "capitulo": "Dia Mundial da Malária, distribuição dos casos por espécie em 2020",
+    "pagina": "2"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "90": {
+  "alerta": "A OMS, na ficha Oral health, seção Key facts, cita a cárie não tratada em dentes permanentes como a condição de saúde mais comum no Global Burden of Disease 2021. A expressão “infecção mais comum” do enunciado é imprecisa. A cárie é uma doença multifatorial mediada pelo biofilme.",
+  "conceito": "Duas crianças têm bactérias capazes de produzir ácido na boca. Uma delas toma pequenos goles de bebida açucarada durante toda a tarde. A outra bebe água nesse intervalo. Mesmo que as duas tenham bactérias semelhantes, o risco de lesão no esmalte é diferente. Para entender a cárie, acompanhe o que acontece na superfície do dente após cada contato com o açúcar. [[Nelson, 22ª ed., cap. 358, p. 2246]]\n\n### Como surge a primeira lesão?\n\nAs bactérias do biofilme aderido ao dente fermentam carboidratos da alimentação e produzem ácidos. O pH cai junto à superfície do esmalte. Quando a acidez é suficiente, o esmalte perde minerais. A repetição desse processo pode produzir uma ==mancha branca opaca antes de aparecer uma cavidade==. [[Nelson, 22ª ed., cap. 358, p. 2246]]\n\n| Etapa | O que acontece na superfície dentária |\n| --- | --- |\n| Exposição a carboidratos fermentáveis | As bactérias passam a produzir ácidos |\n| Queda do pH | O esmalte perde minerais |\n| Lesão inicial | Pode surgir uma mancha branca opaca |\n| Progressão | A superfície perde a integridade e forma uma cavidade |\n\nA sacarose merece atenção especial. Além de servir de substrato para a produção de ácidos, seu metabolismo permite formar glucanos que facilitam a adesão bacteriana. Por isso, durante a consulta vale perguntar tanto o que a criança consome quanto a frequência com que o açúcar chega aos dentes. [[Nelson, 22ª ed., cap. 358, p. 2246 e 2247]]\n\n### Qual é o alcance do dado epidemiológico?\n\nA Organização Mundial da Saúde, na ficha sobre saúde bucal, destaca um resultado do estudo Global Burden of Disease de 2021. Entre as condições de saúde avaliadas no mundo, a mais comum foi a ==cárie não tratada em dentes permanentes==. Repare que essa comparação abrange condições de saúde de diferentes naturezas.\n\nA participação de bactérias ajuda a explicar a linguagem usada pela banca. Ainda assim, identificar uma bactéria na boca não basta para diagnosticar a lesão. É preciso considerar a relação entre o biofilme, a alimentação e a perda mineral no dente. [[Nelson, 22ª ed., cap. 358, p. 2246]]\n\n> **Na prova:** reconheça a cárie pelo dado de frequência mundial e lembre que o processo começa antes de haver um buraco visível no dente.",
+  "correta": "**C: Cárie.** O gabarito oficial é esta opção. A OMS destaca a enorme frequência da cárie não tratada em dentes permanentes. O mecanismo envolve produção de ácidos pelas bactérias do biofilme e perda de minerais do esmalte, processo influenciado pela frequência de exposição a açúcares. [[Nelson, 22ª ed., cap. 358, p. 2246 e 2247]]",
+  "incorretas": {
+   "A": "**Amebíase.** A Entamoeba histolytica é um protozoário que alcança o hospedeiro por via fecal-oral na forma de cisto e se instala no cólon. É uma das causas de parasitose intestinal. A condição apontada pela OMS no levantamento mundial citado é uma doença que afeta a superfície dentária. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016 e 2017]]",
+   "B": "**Ascaridíase.** A escolha seria tentadora se a pergunta restringisse a comparação às helmintíases. O Tratado destaca a elevada prevalência do Ascaris lumbricoides entre os helmintos nos estudos que descreve. A frequência dentro desse grupo não estabelece a primeira posição entre todas as condições de saúde. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016]]",
+   "D": "**Sífilis.** É uma infecção causada pelo Treponema pallidum, de grande importância pediátrica pela possibilidade de transmissão ao feto durante a gestação. A relevância da sífilis congênita como problema de saúde pública é uma questão diferente da comparação mundial de prevalência usada para justificar a resposta. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 953]]"
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 358 (Dental Caries)",
+    "pagina": "2246 e 2247"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 20 (Parasitoses intestinais), seção 10, cap. 12 (Infecções congênitas perinatais)",
+    "pagina": "953, 2016 e 2017"
+   },
+   {
+    "livro": "Organização Mundial da Saúde",
+    "edicao": "Oral health",
+    "capitulo": "Key facts, Global Burden of Disease 2021",
+    "pagina": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "91": {
+  "conceito": "Uma criança brincou em um córrego de água doce de uma área de transmissão de esquistossomose. Ao contar o episódio, a mãe garante que a criança não engoliu água. Isso afasta o risco? A exposição da pele à água com cercárias já permite a infecção pelo Schistosoma mansoni. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2017]]\n\n### Qual hospedeiro recebe cada forma?\n\nA palavra “infectante” só fica completa quando sabemos de qual hospedeiro estamos falando. Na esquistossomose, duas formas diferentes do parasito circulam na água doce e cada uma tem um destino. [[Nelson, 22ª ed., cap. 346, p. 2212]]\n\nOs ovos eliminados nas fezes de uma pessoa infectada podem chegar à água doce. Deles saem os miracídios, que encontram e infectam os caramujos. Dentro do molusco ocorre multiplicação do parasito. Mais tarde, o caramujo libera cercárias na água. Essas larvas conseguem atravessar a pele humana. [[Nelson, 22ª ed., cap. 346, p. 2212]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2017]]\n\n| Pergunta sobre o ciclo | Resposta |\n| --- | --- |\n| Qual forma sai nas fezes humanas? | Ovo |\n| Qual forma infecta o caramujo? | Miracídio |\n| Qual forma sai do caramujo e infecta a pessoa? | Cercária |\n| Onde vivem os vermes adultos no ser humano? | Veias do sistema porta |\n\n### Como comparar com as outras parasitoses?\n\nNa ascaridíase, a criança ingere ovos infectantes e os vermes adultos ficam no intestino delgado. Já na ancilostomose, a descrição clássica é a penetração de larvas pela pele, com localização dos adultos no duodeno e no jejuno. Assim, dois vermes podem ocupar segmentos semelhantes do intestino mesmo tendo portas de entrada diferentes. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016]]\n\nA tênia adulta também ocupa a luz intestinal. Compare com o esquistossomo adulto, que vive em vasos sanguíneos. Encontrar ovos do parasito nas fezes não significa que o verme adulto esteja solto dentro do intestino. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2017]] [[Nelson, 22ª ed., cap. 346, p. 2212]]\n\n> **Na prova:** acompanhe o trajeto na água doce. O ==miracídio entra no caramujo== e a ==cercária penetra na pele humana==.",
+  "correta": "**B: A cercária é a forma infectante para o ser humano.** Após a multiplicação no caramujo, as cercárias são liberadas na água doce. A exposição da pele durante um banho ou uma brincadeira no córrego permite a entrada dessas larvas no organismo, mesmo que a criança não beba a água. [[Nelson, 22ª ed., cap. 346, p. 2212]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2017]]",
+  "incorretas": {
+   "A": "**Entrada de Ascaris lumbricoides pela pele.** A transmissão ocorre pela via fecal-oral. A criança precisa ingerir ovos infectantes, por exemplo, ao levar à boca mãos contaminadas. A penetração de larvas pela pele é uma pista para pensar em outros helmintos, como os ancilostomídeos. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016]]",
+   "C": "**Taenia saginata nas veias do sistema porta.** O boi participa do ciclo como hospedeiro intermediário. No ser humano, a tênia adulta vive no intestino delgado, particularmente no jejuno. A localização no sistema venoso portal descrita pela alternativa corresponde ao Schistosoma mansoni adulto. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016 e 2017]]",
+   "D": "**Ovo como forma infectante do Ancylostoma duodenale.** O ovo pode ser identificado no exame parasitológico de fezes. Para explicar como a pessoa adquire a ancilostomose, porém, é preciso lembrar da fase larvária. É a larva infectante que atravessa a pele na via clássica de transmissão. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016 e 2017]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 20 (Parasitoses intestinais), tabelas 2 e 3",
+    "pagina": "2016 e 2017"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 346 (Schistosomiasis)",
+    "pagina": "2212"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "92": {
+  "alerta": "O gabarito associa oxamniquina à esquistossomose. Atualmente, a recomendação é praziquantel, conforme o Nelson, 22ª ed., cap. 346, p. 2214. A Portaria SECTICS/MS nº 45, de 18 de junho de 2025, art. 1º, excluiu a oxamniquina do SUS para essa indicação. Nenhuma opção traz a escolha atual.",
+  "conceito": "Qual remédio está associado à esquistossomose nos livros e qual é a escolha atual para tratar essa doença? A distinção importa nesta questão de 2020. A oxamniquina tem uso histórico contra Schistosoma mansoni. Para a prática atual, guarde que ==o tratamento recomendado da esquistossomose é o praziquantel==. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2019]] [[Nelson, 22ª ed., cap. 346, p. 2214]]\n\n### Primeiro, identifique o grupo do parasito\n\nSe a criança elimina segmentos de tênia nas fezes, estamos diante de um helminto. Se o exame identifica cistos de Giardia, o agente é um protozoário. Embora as duas situações sejam reunidas sob o nome de parasitoses intestinais, a escolha do medicamento depende do agente identificado. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016 a 2018]]\n\n| Infecção | Ponto de referência para o tratamento |\n| --- | --- |\n| Giardíase | Metronidazol é uma das opções |\n| Amebíase invasiva | Nitroimidazólico seguido de amebicida de ação luminal |\n| Teníase intestinal | Praziquantel |\n| Esquistossomose | Praziquantel |\n\nObserve como o praziquantel aparece duas vezes. A tênia adulta vive no intestino delgado, enquanto o esquistossomo adulto ocupa veias do sistema porta. O mesmo fármaco pode ser utilizado contra esses dois helmintos, cada um com seu esquema específico. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2017 e 2019]] [[Nelson, 22ª ed., cap. 346, p. 2214]]\n\n### Por que a amebíase merece uma linha à parte?\n\nNa amebíase invasiva, precisamos tratar a infecção nos tecidos e eliminar os parasitos que permanecem na luz intestinal. O metronidazol ou o tinidazol atua na primeira etapa. Depois, utiliza-se um amebicida de ação luminal. Esse é um exemplo de como a localização do parasito influencia o tratamento. [[Nelson, 22ª ed., cap. 327, p. 2148]]\n\n> **Na prova:** a associação histórica que explica a resposta é ==oxamniquina com esquistossomose==. A Portaria SECTICS/MS nº 45 de 2025 excluiu esse medicamento do SUS para essa indicação.",
+  "correta": "**D: Oxamniquina para esquistossomose.** O gabarito oficial é esta opção. O Tratado registra o uso da oxamniquina nessa parasitose. Ao rever a questão, separe a antiga indicação da escolha terapêutica atual. O Nelson recomenda praziquantel para a infecção pelo Schistosoma mansoni. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2019]] [[Nelson, 22ª ed., cap. 346, p. 2214]]",
+  "incorretas": {
+   "A": "**Tiabendazol para giardíase.** O tiabendazol é um anti-helmíntico com uso clássico na estrongiloidíase. A Giardia é um protozoário. Entre as opções utilizadas para tratar a giardíase estão o metronidazol e a nitazoxanida. Reconhecer o grupo do agente já ajuda a desfazer a troca proposta. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2018 e 2019]] [[Nelson, 22ª ed., cap. 328, p. 2151]]",
+   "B": "**Albendazol para amebíase.** O albendazol tem indicação em várias helmintíases, como a ascaridíase. Na doença invasiva por Entamoeba histolytica, a abordagem inclui metronidazol ou tinidazol e, em seguida, um agente que elimine os parasitos que persistem na luz intestinal. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2018]] [[Nelson, 22ª ed., cap. 327, p. 2148]]",
+   "C": "**Metronidazol para teníase.** O metronidazol é útil em protozooses como a giardíase e a amebíase invasiva. Na teníase, o alvo é um verme adulto que vive na luz intestinal. O praziquantel tem ação contra esse helminto e é uma das opções para a eliminação da tênia. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2017 a 2019]] [[Nelson, 22ª ed., cap. 327, p. 2148]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 20 (Parasitoses intestinais)",
+    "pagina": "2016 a 2019"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 327 (Amebiasis), 328 (Giardiasis and Balantidiasis) e 346 (Schistosomiasis)",
+    "pagina": "2148, 2151 e 2214"
+   },
+   {
+    "livro": "Ministério da Saúde, Conitec",
+    "edicao": "Relatório de recomendação nº 1011 (2025)",
+    "capitulo": "Portaria SECTICS/MS nº 45, de 18 de junho de 2025, art. 1º",
+    "pagina": "22"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "93": {
+  "conceito": "Uma criança de seis anos acorda durante a madrugada com muita coceira ao redor do ânus. A família já fez um exame de fezes que veio negativo. Antes de descartar uma verminose, pergunte onde a fêmea do parasito costuma depositar os ovos. Na oxiuríase, eles se concentram na pele ao redor do ânus. [[Nelson, 22ª ed., cap. 340, p. 2204]]\n\n### Por que a coceira piora à noite?\n\nO Enterobius vermicularis é um pequeno verme branco que vive no intestino grosso. À noite, as fêmeas migram para a região perianal e depositam os ovos. Essa migração ajuda a explicar a associação entre ==prurido anal noturno e sono agitado==. O nome enterobíase vem do agente e designa a mesma doença que a oxiuríase. [[Nelson, 22ª ed., cap. 340, p. 2204]]\n\n### Como colher o material certo?\n\nO método de GRAHAM utiliza fita adesiva transparente. Pela manhã, antes do banho, a face adesiva é pressionada contra as pregas perianais. A fita permite levar ao microscópio o material da região onde os ovos foram depositados. Se a primeira amostra vier negativa e a suspeita continuar alta, repetir a coleta em outras manhãs aumenta a chance de encontrar os ovos. [[Nelson, 22ª ed., cap. 340, p. 2204]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2017]]\n\n### Como separar dois medicamentos com nomes parecidos?\n\nLeia a palavra que vem depois de pamoato. O Tratado de Pediatria distingue os medicamentos pelo espectro de ação. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2019]]\n\n| Medicamento | O que lembrar |\n| --- | --- |\n| Pamoato de pirvínio | A indicação específica cobrada é a oxiuríase |\n| Pamoato de pirantel | Atua em nematódeos e também pode tratar a oxiuríase |\n\nA palavra “específico” descreve o uso do pirvínio. Ela não significa que ele seja o único medicamento capaz de tratar essa infecção. O Nelson também descreve o uso de pirantel. Para reduzir a exposição aos ovos, vale orientar banho pela manhã e troca frequente das roupas íntimas e de cama. [[Nelson, 22ª ed., cap. 340, p. 2204]]\n\n> **Na prova:** relacione ==pirvínio a Enterobius vermicularis==. Se aparecer uma história clínica, procure o horário da coceira e lembre onde colher os ovos.",
+  "correta": "**C: Oxiuríase.** O Tratado descreve o pamoato de pirvínio como específico para essa helmintíase. O mesmo diagnóstico pode aparecer com o nome de enterobíase. A migração noturna da fêmea para a pele perianal explica a coceira que costuma levar a criança à consulta. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2019]] [[Nelson, 22ª ed., cap. 340, p. 2204]]",
+  "incorretas": {
+   "A": "**Ascaridíase.** O Ascaris lumbricoides também é um nematódeo, o que torna a troca entre pirantel e pirvínio especialmente fácil. O verme adulto vive no intestino delgado e o albendazol está entre os tratamentos utilizados. A indicação específica do pirvínio descrita no Tratado é a enterobíase. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016 a 2019]]",
+   "B": "**Ancilostomose.** As larvas infectantes podem penetrar pela pele e os adultos se instalam no intestino delgado, onde podem provocar perda de sangue. A ancilostomose está entre as helmintíases tratadas com albendazol. O pirvínio tem indicação dirigida ao oxiúro, outro nematódeo. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 20, p. 2016 a 2019]]",
+   "D": "**Pediculose.** Também causa prurido, mas o agente é um piolho. Na forma que acomete a cabeça, procure piolhos vivos no couro cabeludo e lêndeas presas aos fios. Na oxiuríase, o material que interessa para o diagnóstico são os ovos depositados na região perianal durante a noite. [[Nelson, 22ª ed., cap. 709, p. 4175]] [[Nelson, 22ª ed., cap. 340, p. 2204]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, cap. 20 (Parasitoses intestinais)",
+    "pagina": "2016 a 2019"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 340 (Enterobiasis) e 709 (Arthropod Bites and Infestations)",
+    "pagina": "2204 e 4175"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "94": {
+  "alerta": "A banca favorece a toxoplasmose congênita. A expressão “herpes vírus” é ampla e pode incluir o citomegalovírus, outra causa de calcificações intracranianas. A leitura da última alternativa como herpes simples explica o gabarito. Ver Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 950, 952, 954 e 958.",
+  "conceito": "O laudo da tomografia de um recém-nascido descreve calcificações cerebrais. Antes de atribuir o achado à exposição ao vírus Zika durante a gestação, vale fazer duas perguntas. Em que região do cérebro estão as calcificações? Quais alterações acompanham esse achado? Há várias infecções congênitas capazes de produzir uma imagem semelhante. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 952, 954 e 958]]\n\n### Quais achados favorecem a síndrome congênita pelo vírus Zika?\n\nNa forma típica, a criança pode ter microcefalia com desproporção entre o crânio e a face. Na neuroimagem, procure ==calcificações corticais e subcorticais==. Podem coexistir dilatação dos ventrículos e desenvolvimento insuficiente de estruturas como o cerebelo e o corpo caloso. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 958]]\n\n### Quando lembrar da toxoplasmose?\n\nImagine que o mesmo laudo descreva hidrocefalia e que o exame de fundo de olho mostre retinocoroidite. Agora temos os três componentes da apresentação clássica da toxoplasmose congênita. A questão destaca justamente a alteração que essa doença compartilha com a síndrome congênita pelo vírus Zika. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 952]]\n\n| Achado associado às calcificações | Hipótese a investigar |\n| --- | --- |\n| Microcefalia com desproporção craniofacial e alterações do desenvolvimento cerebral | Síndrome congênita pelo vírus Zika |\n| Hidrocefalia e retinocoroidite | Toxoplasmose congênita |\n| Petéquias, plaquetopenia e perda auditiva | Infecção congênita por citomegalovírus |\n\nEssas combinações orientam a investigação. O citomegalovírus também pode provocar microcefalia e ventriculomegalia. Por outro lado, a tríade completa da toxoplasmose é incomum e muitos recém-nascidos infectados parecem saudáveis no primeiro exame. A ausência de um componente da tríade não encerra a investigação. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 952 e 954]] [[Nelson, 22ª ed., cap. 336, p. 2189]]\n\n> **Na prova:** a combinação de ==calcificações cerebrais, hidrocefalia e retinocoroidite== deve trazer a toxoplasmose congênita à memória.",
+  "correta": "**B: Toxoplasmose congênita.** O gabarito oficial é esta opção. As calcificações cerebrais fazem parte da apresentação clássica da infecção congênita pelo Toxoplasma gondii. A coexistência de hidrocefalia e inflamação da retina e da coroide reforçaria essa hipótese, embora a tríade completa seja incomum. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 952]]",
+  "incorretas": {
+   "A": "**Rubéola congênita.** Catarata, microftalmia e perda auditiva são pistas importantes dessa infecção. Se a questão chamasse atenção para a opacidade do cristalino ao exame do recém-nascido, a hipótese ganharia força. O achado selecionado pela banca é uma alteração cerebral clássica da toxoplasmose. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 950 e 952]]",
+   "C": "**Sarampo.** A apresentação típica inclui febre, tosse, coriza e conjuntivite antes do aparecimento do exantema morbiliforme. A investigação proposta parte de uma alteração estrutural identificada ao nascimento. Entre as opções, a toxoplasmose congênita explica diretamente as calcificações. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1946]] [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 952]]",
+   "D": "**Herpes vírus.** Se a intenção é herpes simples, pense em doença mucocutânea, meningoencefalite ou quadro semelhante à sepse no recém-nascido. A expressão é ampla. Entre os herpesvírus também está o citomegalovírus, que deve ser investigado diante de calcificações cerebrais em um recém-nascido. [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 12, p. 950 e 954]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10, cap. 12 (Infecções congênitas perinatais), seção 20, cap. 13 (Viroses exantemáticas)",
+    "pagina": "950, 952, 954, 958 e 1946"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 336 (Toxoplasmosis)",
+    "pagina": "2189"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "95": {
+  "alerta": "O gabarito usa “DNA recombinante” para identificar a tecnologia de fabricação. O antígeno administrado é o HBsAg recombinante purificado, conforme o Manual de Vigilância Epidemiológica de Eventos Adversos Pós-Vacinação, 2ª ed., p. 40. A redação da opção confunde o método com o produto final.",
+  "conceito": "Na vacina contra a hepatite B, quem recebe o gene que codifica o antígeno viral é uma levedura usada na fabricação. A criança recebe a proteína produzida por essa levedura. Com essa distinção fica mais fácil interpretar a expressão “vacina recombinante” no calendário de vacinação. [[Eventos Adversos Pós-Vacinação, Ministério da Saúde, p. 40]]\n\n### Como se produz a vacina contra a hepatite B?\n\nNa superfície do vírus da hepatite B existe uma proteína chamada HBsAg. O gene com as instruções para fabricar essa proteína é inserido em um plasmídeo, uma molécula de DNA que permite levar a informação até as células de levedura. [[Eventos Adversos Pós-Vacinação, Ministério da Saúde, p. 40]]\n\nAs leveduras passam a produzir o antígeno de superfície. A proteína é então purificada e utilizada na formulação da vacina. Portanto, ==DNA recombinante descreve a tecnologia de produção==. Quando a pergunta é sobre o componente apresentado ao sistema imune da criança, a resposta é o ==antígeno de superfície da hepatite B, o HBsAg==. [[Nelson, 22ª ed., cap. 215, p. 1588]] [[Eventos Adversos Pós-Vacinação, Ministério da Saúde, p. 40]]\n\n### Como classificar as outras vacinas?\n\nFaça duas perguntas para cada produto. Qual é o tipo de microrganismo que causa a doença? A preparação contém esse microrganismo vivo e atenuado ou utiliza apenas um componente dele?\n\n| Vacina | Material utilizado |\n| --- | --- |\n| BCG | Bacilos vivos atenuados de Mycobacterium bovis |\n| Tríplice viral | Vírus vivos atenuados de sarampo, caxumba e rubéola |\n| Varicela | Vírus varicela-zóster vivo atenuado |\n| Hepatite B | Antígeno de superfície obtido por tecnologia recombinante |\n\nCompare a BCG com a vacina da varicela. As duas utilizam microrganismos vivos com virulência reduzida. Na primeira, o agente é uma bactéria. Na segunda, é um vírus. Já a tríplice viral reúne três vírus diferentes, todos atenuados. [[Eventos Adversos Pós-Vacinação, Ministério da Saúde, p. 32, 81 e 116]]\n\n> **Na prova:** se aparecer a expressão “hepatite B recombinante”, refaça a sequência mentalmente. A levedura recebe o gene, produz a proteína e a vacina leva essa proteína ao organismo.",
+  "correta": "**D: Vacina contra a hepatite B produzida por DNA recombinante.** O gabarito oficial é esta opção. A expressão identifica o processo utilizado para produzir o HBsAg em leveduras. A etapa de purificação permite obter o antígeno de superfície que será administrado à criança. [[Eventos Adversos Pós-Vacinação, Ministério da Saúde, p. 40]] [[Nelson, 22ª ed., cap. 215, p. 1588]]",
+  "incorretas": {
+   "A": "**BCG com vírus vivo atenuado.** A alternativa acerta ao dizer que se trata de um agente vivo atenuado, mas erra o tipo de microrganismo. A sigla BCG vem de bacilo de CALMETTE e GUÉRIN. A vacina é preparada com uma cepa de Mycobacterium bovis, uma bactéria com virulência reduzida. [[Eventos Adversos Pós-Vacinação, Ministério da Saúde, p. 32]]",
+   "B": "**Tríplice viral com vírus inativado.** Os três componentes dessa vacina são vírus vivos atenuados. O termo “tríplice” identifica a proteção contra sarampo, caxumba e rubéola. A atenuação reduz a virulência e mantém os agentes vivos, característica que os distingue de vírus inativados. [[Eventos Adversos Pós-Vacinação, Ministério da Saúde, p. 81]]",
+   "C": "**Vacina da varicela com bacilo vivo atenuado.** A varicela é causada pelo vírus varicela-zóster. A preparação utiliza vírus atenuados derivados da cepa OKA. Entre os imunizantes citados no enunciado, aquele que utiliza um bacilo vivo com virulência reduzida é a BCG. [[Eventos Adversos Pós-Vacinação, Ministério da Saúde, p. 32 e 116]]"
+  },
+  "referencias": [
+   {
+    "livro": "Manual de Vigilância Epidemiológica de Eventos Adversos Pós-Vacinação, Ministério da Saúde",
+    "edicao": "2ª ed.",
+    "capitulo": "Composição das vacinas BCG, hepatite B, tríplice viral e varicela",
+    "pagina": "32, 40, 81 e 116"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 215 (Immunization Practices)",
+    "pagina": "1588"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "96": {
+  "alerta": "O gabarito de 2020 seleciona o fenoterol, único agonista beta-2 de curta ação oferecido. O guia resumido da GINA de 2025, p. 31, desaconselha fenoterol inalatório pelo risco de efeitos adversos. A SOPERJ, cap. 17, p. 184, indica salbutamol inalatório, ausente das opções.",
+  "conceito": "Uma criança chega com sibilos, esforço para respirar e saturação baixa. Ao receber oxigênio, a saturação melhora, mas ela continua com dificuldade para soltar o ar. O que falta tratar? A contração da musculatura dos brônquios ainda limita a passagem de ar. A criança precisa de um broncodilatador de ação rápida. [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 183 e 184]]\n\n### O que fazer nos primeiros minutos?\n\nAvalie a gravidade enquanto inicia o tratamento. Ofereça oxigênio quando houver hipoxemia e inicie a broncodilatação sem aguardar a normalização da saturação. A SOPERJ recomenda ==salbutamol inalatório==, um agonista beta-2 de curta ação. Para a maioria das crianças, é possível usar o aerossol dosimetrado com espaçador. [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 182 a 184]]\n\nAcompanhe a resposta pelo esforço respiratório, pela entrada de ar e pela oximetria. Uma saturação melhor durante a oferta de oxigênio, isoladamente, não demonstra que o calibre dos brônquios voltou ao normal. [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 182 e 183]]\n\n### Onde entram os outros medicamentos?\n\nEm uma crise importante, várias intervenções podem começar na primeira hora. A sequência lógica depende da função de cada medicamento e da resposta da criança. [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 184 e 185]]\n\n| Medicamento | Papel durante a exacerbação |\n| --- | --- |\n| Salbutamol inalatório | Aliviar rapidamente o broncoespasmo |\n| Ipratrópio inalatório | Somar broncodilatação nas crises mais intensas ou de resposta inicial ruim |\n| Prednisolona oral | Tratar precocemente a inflamação quando indicado e reduzir recaídas |\n| Magnésio intravenoso | Considerar na crise grave com resposta insuficiente ao tratamento inicial |\n\n### Como ler o gabarito antigo?\n\nA prova ofereceu o fenoterol como representante dos agonistas beta-2 de curta ação. O guia resumido da GINA de 2025, página 31, desaconselha o fenoterol inalatório pelo risco de efeitos adversos.\n\n> **Na prova:** reconheça a classe cobrada. Na assistência, lembre que ==o oxigênio corrige a hipoxemia e o salbutamol alivia o broncoespasmo==.",
+  "correta": "**B: Fenoterol.** O gabarito oficial é esta opção. Era o único agonista beta-2 de curta ação na lista. A GINA de 2025, página 31, desaconselha seu uso inalatório pelo risco de efeitos adversos. Para tratar o broncoespasmo na criança com asma aguda, a SOPERJ indica salbutamol inalatório. [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 184]]",
+  "incorretas": {
+   "A": "**Brometo de ipratrópio.** Esse broncodilatador pode ser associado ao agonista beta-2 de curta ação já na primeira hora, especialmente em crises mais intensas ou quando a resposta inicial é insatisfatória. Seu benefício nessa situação decorre do uso combinado, mantendo o salbutamol como base da broncodilatação. [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 184 e 185]]",
+   "C": "**Prednisolona.** Quando o corticoide sistêmico está indicado, é importante administrá-lo cedo, de preferência ainda na primeira hora. Isso pode acelerar a recuperação e reduzir internações e recaídas. A criança com broncoespasmo precisa também do alívio imediato proporcionado pelo broncodilatador inalatório. [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 184]]",
+   "D": "**Sulfato de magnésio.** A via intravenosa é uma possibilidade de tratamento adicional diante de crise grave com resposta insuficiente. Antes de considerar essa medida, avalie como a criança respondeu ao agonista beta-2 inalatório, ao ipratrópio e ao corticoide sistêmico. [[Urgências e emergências pediátricas 2023 Soperj, cap. 17, p. 185]] [[Pronto-Socorro USP, 4ª ed., cap. 8, p. 189]]"
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e Emergências Pediátricas, SOPERJ",
+    "edicao": "1ª ed. (2023)",
+    "capitulo": "Cap. 17 (Asma)",
+    "pagina": "182 a 185"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 8 (Crise asmática)",
+    "pagina": "189"
+   },
+   {
+    "livro": "Global Initiative for Asthma",
+    "edicao": "Summary Guide for Asthma Management and Prevention (2025)",
+    "capitulo": "Tratamentos não recomendados em crianças",
+    "pagina": "31"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "97": {
+  "conceito": "Um adolescente procura atendimento por dor de garganta e febre. Ao perguntar sobre a rotina, você descobre que ele deixou de ir aos treinos porque se sente exausto. No exame, há vários linfonodos aumentados no pescoço e o baço está palpável. Esses dados ajudam a enxergar além da faringite e reconhecer a mononucleose infecciosa. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]\n\n### Por que a idade faz diferença?\n\nA infecção pelo vírus de EPSTEIN-BARR pode passar despercebida em crianças pequenas. Quando há sintomas nessa faixa etária, eles podem lembrar uma infecção respiratória comum, com tosse, coriza e dor de garganta. Na adolescência, o quadro clínico mais característico é a ==mononucleose infecciosa==. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]\n\n### Como reconhecer a síndrome no exame físico?\n\nComece pelo pescoço e examine também as outras cadeias de linfonodos. O aumento dos gânglios predomina na região cervical, mas pode atingir as axilas e as virilhas. Ao examinar o abdome, procure aumento do fígado e do baço. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]\n\n| Dado clínico | Como interpretar |\n| --- | --- |\n| Febre e faringite | Podem dominar a consulta na primeira semana |\n| Adenomegalia cervical e fadiga | Reforçam a hipótese de mononucleose |\n| Baço palpável | Ajuda a reconhecer o envolvimento sistêmico |\n| Linfócitos atípicos no sangue | São um achado frequente da resposta imune |\n\nO momento da consulta importa. A esplenomegalia pode se tornar mais evidente ao final da segunda semana. Por isso, encontrar um baço de tamanho normal no início dos sintomas não basta para afastar a hipótese. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]\n\n### O que significa encontrar linfócitos atípicos?\n\nDurante a resposta à infecção, linfócitos T ativados podem ser reconhecidos no esfregaço de sangue periférico pelo seu aspecto atípico. Interprete o laudo junto com a idade do paciente e os achados clínicos. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1889 e 1890]]\n\n> **Na prova:** em um adolescente com ==febre, faringite, adenomegalia cervical e cansaço==, lembre da infecção pelo vírus de EPSTEIN-BARR.",
+  "correta": "**A: Mononucleose infecciosa.** É a apresentação clínica mais comum da infecção pelo vírus de EPSTEIN-BARR em adolescentes. O conjunto de dor de garganta, febre, aumento de linfonodos e fadiga é característico. A presença de hepatoesplenomegalia ou linfócitos atípicos reforça a suspeita. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]",
+  "incorretas": {
+   "B": "**Eritema tóxico.** Em pediatria, essa expressão costuma designar uma dermatose transitória do recém-nascido. As lesões aparecem nos primeiros dias de vida e desaparecem em poucos dias. Tanto a idade habitual quanto a apresentação cutânea são diferentes da síndrome infecciosa cobrada. [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 2, p. 1289]]",
+   "C": "**Herpes-zóster.** É uma manifestação da reativação do vírus varicela-zóster. As lesões vesiculares tendem a acompanhar o território de um nervo sensitivo, formando uma faixa na pele. Esse padrão de distribuição em um dermátomo é uma pista para identificar o zóster. [[Nelson, 22ª ed., cap. 300, p. 2003]]",
+   "D": "**Varicela-zóster.** A expressão nomeia outro vírus da família dos herpesvírus. A infecção primária por ele causa varicela, doença com exantema vesicular. O vírus de EPSTEIN-BARR pertence à mesma família, mas no adolescente costuma produzir a síndrome de febre, faringite e adenomegalia. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 13, p. 1947 e 1950]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 5, p. 1890]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, caps. 5 (Vírus Epstein-Barr) e 13 (Viroses exantemáticas), seção 15, cap. 2 (Dermatopatias neonatais)",
+    "pagina": "1289, 1889, 1890, 1947 e 1950"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 300 (Varicella-Zoster Virus)",
+    "pagina": "2003"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "98": {
+  "conceito": "O escolar tem febre alta há quatro dias e manchas na pele que coçam. Até aqui, dengue, Zika e chikungunya entram na discussão. A informação que mais ajuda a decidir vem no final da história. Além de sentir dor, a criança apresenta inchaço nas articulações. Essa combinação pede que examinemos com cuidado o componente articular da doença.\n\n### Onde dói e o que mudou no exame?\n\nPeça à criança que aponte o local da dor. Uma coisa é descrever dor muscular espalhada pelo corpo. Outra é apontar para as articulações dolorosas e mostrar onde surgiu o inchaço. Artralgia significa dor articular. O edema associado sugere que também pode haver inflamação local. Na chikungunya, ==febre alta de início agudo com artralgia intensa ou artrite== é uma apresentação característica. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 9, p. 1919]]\n\n### O que o quarto dia de doença acrescenta?\n\nNa chikungunya, o exantema costuma aparecer entre o segundo e o quinto dia após o início da febre. Pode atingir tronco, membros, palmas e plantas e vir acompanhado de coceira. O enunciado informa quando a febre começou, mas não diz em qual dia surgiram as manchas. Vale perguntar à família como esses sintomas se sucederam. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 9, p. 1919]]\n\n| Hipótese | Qual manifestação costuma se destacar? |\n| --- | --- |\n| Chikungunya | Febre alta e dor articular importante |\n| Dengue | Febre com dor muscular mais evidente que a articular |\n| Zika | Manchas precoces com prurido intenso e febre breve ou ausente |\n| Influenza | Febre de início súbito, mialgia e tosse seca |\n\n### Quanto pesa o prurido?\n\nO prurido intenso chama atenção na Zika, sobretudo quando o exantema aparece já no primeiro ou segundo dia. Mas a chikungunya também pode causar coceira. No escolar da questão, a febre intensa por quatro dias e o edema nas articulações tornam a chikungunya a hipótese mais provável. A sobreposição entre as arboviroses impede confirmar o agente apenas pela descrição. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1924]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 9, p. 1919]]\n\n> **Na prova:** leia a descrição da dor junto com a curva de febre. Aqui, a pista decisiva é ==dor com edema articular durante uma doença febril aguda==.",
+  "correta": "**B: Chikungunya.** A febre alta, o exantema e o comprometimento articular formam um conjunto típico. A presença de edema dá mais peso à queixa de dor nas articulações. A coceira também pode acompanhar o exantema da chikungunya e, portanto, é compatível com a hipótese escolhida. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 9, p. 1919]]",
+  "incorretas": {
+   "A": "**Dengue.** Febre alta, dores no corpo e exantema também permitem considerar dengue. Na comparação entre as duas arboviroses, a dor muscular costuma predominar na dengue. A descrição de articulações dolorosas e inchadas dá vantagem à chikungunya, embora não exclua dengue na avaliação clínica. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 9, p. 1919]]",
+   "C": "**Infecção pelo vírus Zika.** A coceira e as manchas na pele favorecem essa hipótese, e também pode haver queixas articulares. O perfil da febre ajuda a separar as apresentações. Na Zika, quando presente, costuma durar um ou dois dias. O escolar mantém febre intensa no quarto dia de doença. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 10, p. 1924]]",
+   "D": "**Influenza.** Crianças maiores podem apresentar febre alta abrupta, calafrios, cefaleia, fadiga e mialgia. A tosse seca é uma pista respiratória típica. O caso enfatiza um exantema pruriginoso e articulações inchadas e dolorosas, combinação que orienta a investigação para uma arbovirose. [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 11, p. 1932]] [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 9, p. 1919]]"
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20, caps. 9 (Febre de chikungunya), 10 (Febre Zika) e 11 (Influenza)",
+    "pagina": "1919, 1924 e 1932"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "99": {
+  "alerta": "O gabarito de dez anos é defensável pela identificação radiográfica de uma epífise distal tibial já ossificada com fise aberta. A descrição não informa diretamente o estado da fise. A disseminação vascular clássica favoreceria o lactente, mas com um mês o núcleo epifisário em geral ainda não aparece na radiografia. Ver SU e LARSON, Foot and Ankle Clinics, 2015, p. 705 a 719, e Tratado SBP, vol. 2, p. 1454.",
+  "conceito": "Duas perguntas sobre osteomielite podem levar a respostas diferentes. Em qual idade os vasos facilitam a passagem da infecção da metáfise para a epífise? E em qual idade uma radiografia simples mostra essas duas regiões da tíbia distal como estruturas ósseas separadas? A segunda pergunta ajuda a entender o gabarito.\n\n### O que é possível ver na radiografia?\n\nA fise é a cartilagem de crescimento entre a metáfise e a epífise. Para identificar uma lesão óssea na epífise pelo exame radiográfico, precisamos que já exista osso visível nessa região. O núcleo de ossificação da epífise distal da tíbia costuma aparecer por volta dos seis meses, conforme a revisão de SU e LARSON sobre a anatomia do tornozelo infantil, publicada em 2015.\n\nAos dez anos, esse núcleo já é visível e a fise costuma permanecer aberta. Na idade adulta, o fechamento da placa de crescimento já ocorreu. A descrição de duas regiões ósseas distinguíveis em lados opostos de uma fise sugere, portanto, ==uma criança com epífise ossificada e crescimento ainda em curso==.\n\n### Por que um mês é uma opção tentadora?\n\nNos primeiros meses de vida, vasos atravessam a cartilagem de crescimento e comunicam a metáfise com a epífise. Essa anatomia facilita a extensão da osteomielite até a epífise e pode favorecer o comprometimento articular. Por volta dos 18 meses, a circulação das duas regiões torna-se mais independente. [[Tratado SBP, 6ª ed., vol. 2, seção 34, cap. 3, p. 1454]] [[Nelson, 22ª ed., cap. 725, p. 4285]]\n\n| Idade | O que pesa na interpretação? |\n| --- | --- |\n| Um mês | Há comunicação vascular, mas a epífise distal tibial ainda costuma ser cartilaginosa |\n| Dez anos | A epífise é visível e a fise está aberta |\n| Adulto | A placa de crescimento já se fechou |\n\n### A infecção pode atravessar a fise de um escolar?\n\nPode. Na série de COCHARD e colaboradores, publicada em 2023, página 1, a maioria dos pacientes com osteomielite que atravessava a fise tinha mais de 18 meses. A tíbia distal foi a localização mais frequente.\n\n> **Na prova:** diferencie ==facilidade de propagação vascular no lactente e visibilidade da epífise na radiografia==. O exame citado ajuda a escolher a idade escolar.",
+  "correta": "**B: Dez anos.** O gabarito oficial é esta opção. Nessa idade, a epífise distal da tíbia já tem um núcleo ósseo visível e a placa de crescimento costuma estar aberta. A série de COCHARD e colaboradores, de 2023, página 1, documenta a extensão da infecção através da fise em crianças além da primeira infância.",
+  "incorretas": {
+   "A": "**Um mês.** A comunicação vascular entre metáfise e epífise favorece a extensão da infecção nessa idade. A dificuldade está na radiografia simples. Segundo SU e LARSON, em 2015, o núcleo de ossificação da tíbia distal costuma surgir perto dos seis meses, o que limita a visualização direta de lesões epifisárias no primeiro mês. [[Nelson, 22ª ed., cap. 725, p. 4285]]",
+   "C": "**Quarenta anos.** A osteomielite pode acometer o adulto. Aos quarenta anos, porém, a tíbia já completou o crescimento e não há uma fise aberta separando as duas regiões. A revisão de SU e LARSON, de 2015, situa o fechamento da fise distal da tíbia entre a adolescência e o início da vida adulta.",
+   "D": "**Oitenta anos.** Também nessa idade a placa de crescimento já se fechou. Embora seja possível descrever a topografia de uma lesão na extremidade da tíbia de um idoso, a referência à metáfise e à epífise como regiões separadas favorece a leitura de um esqueleto em crescimento. O dado que ajudaria a confirmar essa leitura seria a presença de cartilagem de crescimento aberta na imagem. A idade exata não pode ser determinada só pela descrição anatômica, como se depreende da cronologia de SU e LARSON, de 2015."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 34, cap. 3 (Infecções osteoarticulares na criança)",
+    "pagina": "1454"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 725 (Osteomyelitis)",
+    "pagina": "4285"
+   },
+   {
+    "livro": "Su AW, Larson AN",
+    "edicao": "Foot and Ankle Clinics, 20(4), 2015",
+    "capitulo": "Pediatric Ankle Fractures, Concepts and Treatment Principles, anatomia da tíbia distal, doi 10.1016/j.fcl.2015.07.004",
+    "pagina": "705 a 719"
+   },
+   {
+    "livro": "Cochard B e colaboradores",
+    "edicao": "Microorganisms, 11(4), 894, 2023",
+    "capitulo": "Transphyseal Hematogenous Osteomyelitis, doi 10.3390/microorganisms11040894",
+    "pagina": "1"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
