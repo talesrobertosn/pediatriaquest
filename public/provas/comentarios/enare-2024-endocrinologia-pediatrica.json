@@ -1,0 +1,61 @@
+{
+ "11": {
+  "alerta": "O caso não traz cetonas nem bicarbonato, e o pH de 7,3 está no limite: o critério do Tratado é pH menor que 7,3 ou bicarbonato abaixo de 15, com cetose [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]]. O quadro clínico e o gabarito apontam para cetoacidose, e a conduta segue por aí. Leia também \"hidratação vigorosa\" com cuidado. A expansão inicial é firme, mas a correção da água, da glicose e da acidose deve ser gradual, para reduzir o risco de edema cerebral [[cap. 7, p. 220]].",
+  "conceito": "Cinco dias de dor abdominal, náuseas e uma hemoglobina glicada de 11%. O adolescente não adoeceu ontem: vinha mal controlado, e a falta de insulina cobrou a conta.\n\n### Por que o corpo desidrata e acidifica\n\nSem insulina, a glicose sobe e arrasta água e sais pela urina. A gordura vira combustível, e sobram cetonas. As causas mais comuns são ==infecção, falta de adesão e estresse== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]].\n\nA dor pode imitar apendicite e costuma ceder com o tratamento [[cap. 7, p. 217]]. Se não ceder, volte a pensar em abdome cirúrgico. A hemoglobina glicada alta não diagnostica a crise de hoje. Ela mostra que o controle falhou por meses e que a adesão precisa entrar na conversa antes da alta.\n\n### A ordem do tratamento\n\n| Etapa | Conduta |\n|---|---|\n| Primeira hora | Soro fisiológico, 20 mL/kg em 30 a 60 minutos |\n| Se houver choque | 20 mL/kg a cada 20 minutos até reverter |\n| ==A partir da segunda hora== | Insulina regular endovenosa contínua, 0,1 U/kg/h |\n| Com diurese e potássio abaixo de 6,5 | Potássio, 20 a 40 mEq por litro de soro |\n| Glicemia perto de 250 | Acrescentar glicose, sem parar a insulina |\n\nAs etapas são do Tratado [[cap. 7, p. 218, 219]]. A insulina entra depois do volume, e só sai quando a acidose se resolve. ==Glicemia normal não é sinal de alta==, porque a cetose demora mais a ceder.\n\n### O potássio de 4,0 engana\n\nO paciente perdeu potássio por dias, mas a acidose empurra o íon para fora da célula e mantém o exame normal. Com insulina e volume, ele volta para dentro, e o nível despenca. A hipocalemia é considerada a ==complicação mais grave do tratamento== [[cap. 7, p. 219]].\n\n### O que vigiar\n\nGlicemia capilar a cada hora. Gasometria, sódio e potássio a cada 3 horas nas primeiras 6 [[cap. 7, p. 218]]. Cefaleia, queda da frequência cardíaca, pressão alta ou piora da consciência significam ==edema cerebral== até prova em contrário, e o manitol não espera [[cap. 7, p. 220]].\n\n> **Na prova:** cetoacidose se trata com volume primeiro, insulina venosa contínua depois, potássio cedo e bicarbonato quase nunca.",
+  "correta": "**D: um esquema de hidratação venosa vigorosa e insulinização plena são fundamentais para o tratamento desse paciente.** São os dois pilares. O volume recupera a circulação, e a insulina ==interrompe a produção de cetonas== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218, 219]].\n\nEle está sonolento e hipotenso, e por isso a expansão vem antes. A palavra \"vigorosa\" vale para essa fase, e não para as horas seguintes.",
+  "incorretas": {
+   "A": "**a reposição de bicarbonato, em virtude da acidose severa, deve ser feita.** Há dois erros. A acidose não é grave, já que o Nelson classifica como leve o pH entre 7,25 e 7,35 [[Nelson, 22ª ed., cap. 629, p. 3524]]. E o bicarbonato ==não é indicado== na cetoacidose, salvo na ressuscitação [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]].\n\nEle facilita o edema cerebral e pode causar hipernatremia e hipocalemia [[cap. 7, p. 219]].",
+   "B": "**os níveis de potássio, em geral, não modificam a conduta a ser adotada.** Modificam a hora de repor. Com potássio baixo, a reposição começa ==já na primeira hora==. Com valor normal, a partir da segunda. Acima de 6,5 ou sem diurese, espera-se [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 219]].\n\nIgnorar o potássio e ligar a insulina é o caminho para uma arritmia.",
+   "C": "**uma gastroenterite em paciente DM1; exige o tratamento da infeção.** Infecção é gatilho frequente e deve ser procurada. Atribuir tudo a ela, porém, é o erro clássico: ==náusea e dor abdominal são da própria cetoacidose== [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 217]].\n\nNão há diarreia nem febre no relato. Leucocitose também não prova infecção, pois surge pelo estresse e pela acidose [[cap. 7, p. 218]].",
+   "E": "**a via de administração da insulina pode ser subcutânea, intramuscular ou venosa, pois isso não influencia os mapas de controle glicêmico.** A via influencia, e muito. Recomenda-se a ==infusão venosa contínua==, que reduz a glicemia de modo gradual, com menos hipoglicemia e edema cerebral [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 7, p. 218]].\n\nA via subcutânea entra na transição, quando a infusão está para ser suspensa [[cap. 7, p. 219]]. Em paciente hipotenso, a absorção pela pele é incerta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 7 (Cetoacidose diabética)",
+    "pagina": "217 a 220 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 629 (Diabetes Mellitus)",
+    "pagina": "3524"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "28": {
+  "conceito": "Pelos, acne e pressão alta em uma menina de 8 anos com LH baixo. O hormônio masculino existe, mas a hipófise não o encomendou: alguém está produzindo por conta própria.\n\n### LH baixo muda o endereço da doença\n\nLH abaixo de 0,1 indica que o eixo central está dormindo. A puberdade, se há, é ==periférica==: independe do eixo e não segue a ordem normal [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1446]]. Quando o sinal é androgênico, a investigação começa pela suprarrenal [[cap. 3, p. 1448]].\n\n### As três hipóteses de sempre\n\nDiante de pelos precoces, compara-se ==adrenarca precoce, tumor e hiperplasia adrenal de forma tardia== [[cap. 3, p. 1448]]. A tomografia já desempatou.\n\n| Pista | O que sugere |\n|---|---|\n| Virilização rápida | Tumor |\n| Hipertensão | Tumor, sobretudo se também produz cortisol |\n| Massa heterogênea e irregular | Lesão maligna |\n\nA virilização isolada responde por mais da metade dos casos, e um terço combina virilização com excesso de cortisol [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1515]]. Hipertensão ocorreu em 55% das crianças de uma série brasileira [[cap. 9, p. 1516]].\n\n### Um tumor que o Brasil conhece bem\n\nA frequência é 10 a 15 vezes maior aqui, sobretudo no ==Sul e no Sudeste==, pela mutação R337H do gene TP53 [[cap. 9, p. 1515]]. Vale perguntar por câncer em idade jovem na família, e a criança deve ir ao aconselhamento genético.\n\n### Antes de operar\n\n1. ==Hormônios:== DHEA-S, testosterona e androstenediona, mais ritmo do cortisol, cortisol urinário e teste com dexametasona.\n2. **Imagem local:** tamanho, necrose, calcificação e trombo na veia.\n3. **Estadiamento:** tomografia de tórax e cintilografia óssea.\n4. **Corticoide no intra e no pós-operatório** se houver cortisol em excesso, para evitar crise adrenal.\n\nA lista é do Tratado [[cap. 9, p. 1516]]. O item 4 salva vidas: o tumor suprime a outra suprarrenal, que não reage no dia seguinte.\n\n### O tratamento\n\nA escolha é a ==ressecção completa por via aberta, sem romper a cápsula==. Mitotano e quimioterapia ficam para os estágios III e IV [[cap. 9, p. 1516]].\n\n> **Na prova:** virilização com LH baixo e massa adrenal é tumor até prova em contrário, com cirurgia.",
+  "correta": "**E: avaliar a funcionalidade da lesão de adrenal e indicar tratamento cirúrgico por provável carcinoma de adrenal.** Reúne os dois passos na ordem certa: dosar hormônios e operar [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 9, p. 1516]].\n\nA palavra \"provável\" está bem colocada. Quase metade dos tumores adrenocorticais da infância é carcinoma [[Nelson, 22ª ed., cap. 617, p. 3472]], e nem a histologia separa com facilidade adenoma de carcinoma [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]].",
+  "incorretas": {
+   "A": "**pedir tomografia seriada para acompanhar a lesão.** Observar tem lugar em achado incidental pequeno e sem função. Esta massa ==produz hormônio, é irregular e mede 6,5 cm==.\n\nEsperar custa sobrevida: em um registro internacional, a sobrevida livre de doença em 5 anos caiu de 91% no estágio I para 53% no estágio II [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]].",
+   "B": "**não se preocupar, pois a paciente não abriu puberdade precoce.** O LH baixo exclui a forma ==central==, e não a doença. Há excesso de androgênio de origem periférica, que é mais grave [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1446]].\n\nO Tratado chega a dizer que, no Sul e no Sudeste, puberdade precoce é tumor adrenal até prova em contrário [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 6, p. 625]].",
+   "C": "**pedir um exame de cariótipo para afastar uma causa de puberdade precoce.** O cariótipo responde a perguntas sobre ==cromossomos sexuais==, como baixa estatura em menina ou genitália atípica ao nascer.\n\nA causa já está visível na tomografia. O teste genético com sentido aqui é outro, o do gene TP53, pela associação com esse tumor [[Nelson, 22ª ed., cap. 617, p. 3472]].",
+   "D": "**pedir US de pélvico para afastar uma causa ovariana para esse hiperandrogenismo.** Tumor de ovário também produz androgênio e entra na lista da puberdade periférica [[Tratado SBP, 6ª ed., vol. 1, seção 16, cap. 3, p. 1446]]. O exame seria razoável ==antes== da tomografia.\n\nCom uma massa adrenal de 6,5 cm encontrada, procurar segunda fonte só atrasa a cirurgia."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 16 (Endocrinologia), cap. 3 (Distúrbios puberais) e cap. 9 (Doenças das suprarrenais)",
+    "pagina": "1446, 1448, 1515 e 1516 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 6 (Tumores sólidos)",
+    "pagina": "625 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 617 (Adrenocortical Tumors and Masses)",
+    "pagina": "3472"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
