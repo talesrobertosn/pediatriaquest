@@ -1,0 +1,1194 @@
+{
+ "6": {
+  "alerta": "O enunciado traz \"OMS do Brasil\", expressão que não corresponde a nenhum órgão. No Brasil, quem contraindica amamentar com HIV ou HTLV é o Ministério da Saúde [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 35, 116]]. Leia a frase como a regra brasileira. Em outros países, a orientação para HIV pode ser diferente.",
+  "conceito": "Encontrar um vírus no leite não basta para proibir a amamentação. A decisão depende de três perguntas: ele passa pelo leite, a doença que causa é grave e há alternativa segura para alimentar a criança?\n\n### Quando a resposta é não amamentar\n\nNo Brasil, duas infecções virais maternas afastam o peito de forma definitiva: ==HIV e HTLV-1 ou 2== [[Ministério da Saúde, Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, 2019, p. 36]]. Isso vale mesmo para a mulher sem sintomas.\n\nA criança recebe fórmula. A mãe precisa de apoio para inibir a lactação e para não ser julgada, porque a troca do peito pela mamadeira costuma expor o diagnóstico.\n\n### Quando depende da situação\n\n| Infecção materna | Conduta |\n|---|---|\n| Herpes simples | Suspender só na mama com lesão ativa |\n| Citomegalovírus, bebê a termo | Amamentar |\n| Citomegalovírus, prematuro extremo | Pesar risco e benefício |\n| Hepatite B | Amamentar, com vacina e imunoglobulina no bebê |\n| COVID-19 | Amamentar com cuidados respiratórios |\n| Zika | Amamentar |\n\nA linha do herpes e a das hepatites estão no Nelson [[Nelson, 22ª ed., cap. 61, p. 410]]. O citomegalovírus e a COVID-19 aparecem no Cloherty [[Cloherty, 9ª ed., cap. 22, p. 321]]. Sobre Zika, os benefícios superam o risco teórico [[Red Book 2024, p. 141]].\n\n### O caso do prematuro\n\nO recém-nascido a termo que adquire citomegalovírus pelo leite quase nunca adoece. No muito prematuro pode surgir um quadro parecido com sepse [[Red Book 2024, p. 137]]. Congelar o leite reduz a transmissão, mas não mostrou diminuir esse quadro grave [[Cloherty, 9ª ed., cap. 22, p. 321]]. Ainda assim, ==não há prova suficiente para negar o leite da própria mãe== ao prematuro extremo [[cap. 22, p. 321]].\n\n### Doença não é vacina\n\nCom a febre amarela, a dúvida costuma ser a vacina, que contém vírus vivo. Houve casos de doença neurológica em bebês com menos de 1 mês amamentados por mulheres vacinadas, e por isso ==a vacinação da lactante pede cautela== [[Red Book 2024, p. 142]].\n\n> **Na prova:** no Brasil, vírus que proíbe o peito é HIV ou HTLV; no herpes, o problema é a lesão na mama.",
+  "correta": "**B: contraindicação em mulheres HIV positivas e portadoras de HTLV-1 ou HTLV-2.** É a orientação brasileira, repetida em dois documentos do Ministério da Saúde [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 35, 116]] [[Ministério da Saúde, Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, 2019, p. 36]].\n\nA expressão \"OMS do Brasil\" está errada no enunciado, mas o conteúdo é o único correto entre as cinco opções.",
+  "incorretas": {
+   "A": "**citomegalovirose, leite sempre descartado.** O \"sempre\" derruba a frase. No bebê a termo, os benefícios parecem superar o risco [[Cloherty, 9ª ed., cap. 22, p. 321]].\n\nA preocupação se concentra no muito prematuro. Mesmo nele, a decisão é individual e considera o ganho que o leite materno oferece [[Red Book 2024, p. 137]].",
+   "C": "**herpes vírus 1 e 2, sempre contraindicado.** A contraindicação existe quando há lesão herpética ativa na mama [[Nelson, 22ª ed., cap. 61, p. 410]]. O contágio vem do contato com a ferida.\n\nLesão no lábio ou genital não impede o aleitamento. Lavar bem as mãos e cobrir as lesões que o bebê possa tocar reduz o risco [[Red Book 2024, p. 138]].",
+   "D": "**Febre amarela e Zika Vírus.** Para o Zika, a orientação é continuar amamentando, porque não há evidência consistente de infecção pelo leite [[Red Book 2024, p. 141]].\n\nNa febre amarela, o cuidado descrito é com a vacina da mãe, sobretudo se o bebê é muito pequeno [[Red Book 2024, p. 142]]. Alguns especialistas sugerem suspender o peito por tempo limitado depois da dose, e isso difere de uma proibição formal.",
+   "E": "**COVID-19, não iniciar nem manter a amamentação.** A mãe exposta ou com teste positivo está na lista de condições que não contraindicam o aleitamento [[Cloherty, 9ª ed., cap. 22, p. 321]].\n\nO Nelson confirma: a infecção materna não impede amamentar nem oferecer leite extraído [[Nelson, 22ª ed., cap. 61, p. 410]]. A afirmativa inverte essa orientação."
+  },
+  "referencias": [
+   {
+    "livro": "Protocolo Clínico e Diretrizes Terapêuticas para Prevenção da Transmissão Vertical de HIV, Sífilis e Hepatites Virais, Ministério da Saúde",
+    "edicao": "2022",
+    "capitulo": "Aleitamento e exposição ao HIV e ao HTLV",
+    "pagina": "35 e 116"
+   },
+   {
+    "livro": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, Ministério da Saúde",
+    "edicao": "2019",
+    "capitulo": "Situações em que a mulher não deve amamentar",
+    "pagina": "36"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 22 (Breastfeeding and Maternal Medications)",
+    "pagina": "321"
+   },
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024",
+    "capitulo": "Breastfeeding and Human Milk",
+    "pagina": "137, 138, 141 e 142"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 61 (Feeding Healthy Infants, Children, and Adolescents)",
+    "pagina": "410"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "7": {
+  "conceito": "Pele, pulmão, intestino e circulação adoeceram juntos, logo depois do bolo. Poucas doenças ligam quatro sistemas em tão pouco tempo, e isso restringe bastante a lista de hipóteses.\n\n### Ler o caso por sistemas\n\n| Sistema | O que a criança tem |\n|---|---|\n| Pele e mucosa | Rash, pletora, lábios avermelhados |\n| Respiratório | Tosse rouca, sibilos, saturação de 94% |\n| Digestivo | Dor abdominal e vômito |\n| Circulação | Síncope, FC 148 e pressão 75x40 mmHg |\n\nAos 4 anos, a sistólica mínima esperada é 78 mmHg, pela conta de ==70 mais duas vezes a idade== [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 154]]. A criança está hipotensa, embora o enchimento capilar seja rápido e os pulsos amplos. Esse contraste combina com vasos dilatados.\n\n### Como se fecha o diagnóstico\n\nO critério mais usado pede início súbito, em minutos a horas, com alteração de pele ou mucosa somada a ==comprometimento respiratório ou queda de pressão== [[cap. 6, p. 153]]. Aqui há os dois. Não ter episódio anterior não muda nada.\n\nO diagnóstico é clínico. A triptase pode ajudar, mas valor normal não afasta, sobretudo quando o gatilho é alimento [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]].\n\n### O que imita anafilaxia\n\nA lista de diferenciais se organiza pelo sinal dominante [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 154, 155]]:\n\n- ==hipotensão ou desmaio==: reação vasovagal, choque séptico, cardiogênico ou hipovolêmico;\n- estridor ou chiado: corpo estranho, crupe, epiglotite, asma;\n- ==vermelhidão da pele==: feocromocitoma, síndrome carcinoide, efeito de medicamentos;\n- quadros variados: mastocitose sistêmica, angioedema hereditário, hipoglicemia, ansiedade aguda.\n\nNa mastocitose, os mastócitos em excesso liberam os mesmos mediadores. Triptase basal acima do normal, fora da crise, levanta essa suspeita [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]].\n\nO diferencial é pensado durante o atendimento. Nenhuma dessas hipóteses justifica atrasar a adrenalina em quem preenche critério.\n\n> **Na prova:** pele mais respiração ou pressão, minutos após alimento, é anafilaxia; infecção pulmonar não explica o conjunto.",
+  "correta": "**D: pneumonia.** É a hipótese que não se encaixa, e por isso é a resposta pedida. O quadro começou de repente, após um alimento, com rash, vômito e síncope, e o enunciado não relata febre.\n\nPneumonia não aparece entre os diferenciais listados para anafilaxia [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 154, 155]]. Ela explicaria a tosse e a saturação menor, mas deixaria de fora a pele e o início abrupto depois do bolo.",
+  "incorretas": {
+   "A": "**mastocitose sistêmica.** Deve ser lembrada, portanto não é a resposta. Está na lista de diferenciais, com destaque para lactentes [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 155]].\n\nA liberação maciça de histamina e triptase produz vermelhidão, dor abdominal, hipotensão e síncope. O livro da Soperj também a cita entre as condições que se confundem com anafilaxia [[Urgências e emergências pediátricas 2023 Soperj, cap. 51, p. 528]].",
+   "B": "**reflexo vasovagal.** Entra na lista por causa da síncope e da hipotensão [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 154]].\n\nAlguns dados o tornam menos provável aqui: o achado típico é a bradicardia, com palidez, e esta criança está taquicárdica e pletórica. Pouco provável, porém, ainda é diferencial a ser pensado e descartado.",
+   "C": "**feocromocitoma.** Parece deslocado em uma criança de 4 anos, e por isso atrai quem procura a opção estranha. O tumor que libera catecolaminas está entre as causas de eritema que imitam anafilaxia [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 155]].\n\nÉ raro, mas pertence à lista. A pergunta quer o que fica fora dela.",
+   "E": "**anafilaxia.** É o diagnóstico principal. Pele e mucosa alteradas, mais sibilos e hipotensão, em seguida a um alimento, preenchem o critério clínico [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 153]].\n\nOs alimentos são os principais desencadeantes na infância [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1152]]. No bolo, leite e ovo merecem investigação depois da fase aguda."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6 (Emergências alérgicas: anafilaxia)",
+    "pagina": "153 a 155"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": "1152 e 1154 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 51 (Anafilaxia)",
+    "pagina": "528"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "8": {
+  "conceito": "Uma injeção na coxa vem antes do acesso venoso, do corticoide e de qualquer exame. Na anafilaxia, a ordem das ações pesa tanto quanto a escolha dos remédios.\n\n### Por que adrenalina\n\nEla age ao mesmo tempo nos três problemas desta criança [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]]:\n\n| Receptor | Efeito | Problema que combate |\n|---|---|---|\n| Alfa-1 | Contrai vasos e reduz edema | Hipotensão e via aérea inchada |\n| Beta-1 | Aumenta força e frequência do coração | Baixo débito |\n| Beta-2 | Dilata brônquios e freia os mediadores | Sibilos |\n\nÉ a única medida capaz de ==reduzir internação e letalidade== [[cap. 9, p. 1154]]. Não há contraindicação absoluta ao uso.\n\n### Como aplicar\n\nA via é intramuscular, na ==face anterolateral da coxa==. A dose é de 0,01 mg/kg da solução 1:1.000, repetida a cada 5 a 15 minutos se a resposta for incompleta [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 156]]. O máximo por dose em criança é de 0,3 mg no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 12, cap. 9, p. 1154]] e de 0,5 mg no livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 156]].\n\nO músculo da coxa é muito vascularizado e absorve mais rápido que o braço ou o subcutâneo. A via venosa fica para a hipotensão que não cedeu à intramuscular e para a parada [[cap. 6, p. 156]].\n\n### O que vem junto e o que vem depois\n\n1. Junto: deitar com as pernas elevadas, dar oxigênio e monitorar.\n2. ==Segunda linha==: cristaloide de 10 a 20 mL/kg se houver comprometimento hemodinâmico, e salbutamol se o broncoespasmo persistir.\n3. Terceira linha: anti-histamínico para a coceira e a urticária. O corticoide é só adjuvante.\n\nA sequência está no mesmo capítulo [[cap. 6, p. 157, 158, 159]]. Evite levantar a criança de repente, pelo risco de o coração ficar sem retorno venoso [[cap. 6, p. 158]].\n\n### Depois que melhora\n\nOs sintomas podem voltar horas depois, sem novo contato. Quem teve hipotensão ou sibilância, como neste caso, fica em observação por pelo menos 6 a 8 horas [[cap. 6, p. 160]].\n\n> **Na prova:** anafilaxia, primeiro remédio: adrenalina intramuscular na coxa.",
+  "correta": "**E: Epinefrina IM.** A criança preenche critério de anafilaxia, com pele, respiração e pressão comprometidas após um alimento. As diretrizes são unânimes em recomendar epinefrina intramuscular imediata [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 156]].\n\nEpinefrina e adrenalina são o mesmo remédio. O estado de alerta preservado não autoriza esperar, porque a pressão já está abaixo do limite para 4 anos.",
+  "incorretas": {
+   "A": "**Antibiótico EV.** Trataria infecção bacteriana, e nada no caso aponta para ela: início súbito após o bolo, sem febre relatada, com rash e vômito.\n\nO choque séptico entra no diferencial de hipotensão [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 154]]. Mesmo assim, não seria a primeira medicação num quadro que preenche critério de anafilaxia. Antibióticos, aliás, estão entre os medicamentos que podem provocá-la.",
+   "B": "**Dexametasona EV.** A tosse rouca sugere crupe e puxa para esta opção. Só que crupe não explica rash, vômito, sibilos e hipotensão juntos.\n\nNa anafilaxia, falta evidência para o corticoide de rotina. Ele pode ajudar no quadro refratário ou no asmático mal controlado, sempre como adjuvante, sem passar à frente da epinefrina [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 159]].",
+   "C": "**Cristaloides.** São importantes nesta criança hipotensa, com bolus de 10 a 20 mL/kg, mas pertencem à segunda linha [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 158]].\n\nO volume enche os vasos, porém não os contrai nem abre os brônquios. Além disso, depende de acesso venoso, enquanto a injeção na coxa pode ser feita em segundos.",
+   "D": "**Anti-histamínico.** Alivia coceira e urticária. Não corrige pressão nem respiração, não impede a recorrência e pode atrasar a epinefrina [[Pronto-Socorro USP, 4ª ed., cap. 6, p. 158]].\n\nÉ o erro mais comum diante de rash após alimento. Só deve ser considerado depois da epinefrina, com a anafilaxia controlada."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 6 (Emergências alérgicas: anafilaxia)",
+    "pagina": "154 e 156 a 160"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 12 (Alergia), cap. 9 (Anafilaxia)",
+    "pagina": "1154 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "9": {
+  "conceito": "Todo feto tem o canal arterial aberto. Em alguns recém-nascidos, essa passagem que deveria fechar é a única coisa que os mantém vivos. Em outros, ela aberta é a própria doença.\n\n### O que torna uma cardiopatia crítica\n\nA Sociedade Brasileira de Pediatria chama de críticas as que se manifestam no período neonatal com hipóxia, insuficiência cardíaca ou baixo débito e precisam de ==cirurgia ou cateterismo até o fim do primeiro mês== [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 2]]. O documento também as chama de canal-dependentes.\n\nO bebê costuma nascer bem. A piora vem em horas ou dias, quando o canal se fecha.\n\n### Os três grupos\n\n| Quem depende do canal | Exemplos | Como se apresenta |\n|---|---|---|\n| Fluxo para o pulmão | Atresia pulmonar, hipoplasia do coração direito, FALLOT com atresia pulmonar | Cianose |\n| Fluxo para o corpo | Hipoplasia do coração esquerdo, coarctação crítica, interrupção do arco aórtico | Choque |\n| Circulação em paralelo | Transposição das grandes artérias | Cianose no primeiro dia |\n\nOs exemplos são os do próprio documento [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 2, 3]]. O Tratado usa divisão semelhante [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1236]].\n\n### Onde fica o canal persistente\n\nNo canal arterial isolado, o sangue passa da aorta para a pulmonar e inunda o pulmão. É ==shunt da esquerda para a direita==, sem cianose. Os sintomas aumentam a partir da segunda semana, quando a resistência do pulmão cai [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 4]].\n\nO canal de grande tamanho está na categoria de cardiopatias ==graves, não críticas==. São as que precisarão de correção ao longo do primeiro ano [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 4]].\n\n### Consequência prática\n\nDiante de suspeita de cardiopatia dependente do canal, ==a prostaglandina E1 começa antes do ecocardiograma== [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 982]]. Ela mantém aberto justamente o vaso que, no outro bebê, se quer fechar.\n\n> **Na prova:** crítica é a que precisa do canal aberto para sobreviver; canal persistente isolado não entra.",
+  "correta": "**C: persistência de canal arterial isolada.** A pergunta pede a exceção, e esta é a única que não é crítica. O documento a coloca, quando de grande tamanho, entre as cardiopatias graves com shunt da esquerda para a direita [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 4]].\n\nNela nenhuma circulação depende do canal. O coração é estruturalmente completo, e o excesso de fluxo no pulmão causa os sintomas.",
+  "incorretas": {
+   "A": "**Síndrome de hipoplasia do coração direito.** É crítica e consta na lista das que têm fluxo pulmonar dependente do canal [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 2]].\n\nO lado direito pequeno não manda sangue suficiente ao pulmão. Quando o canal se fecha, a cianose progride depressa e pouco melhora com oxigênio.",
+   "B": "**Tetralogia de Fallot com atresia pulmonar ou com estenose pulmonar crítica.** É crítica por causa do complemento. Sem saída adequada para o pulmão, o sangue chega lá pelo canal [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 2]].\n\nA tetralogia com estenose leve é outra situação e pode ser operada depois do período neonatal. O detalhe do enunciado muda a classificação.",
+   "D": "**ventrículo único com atresia pulmonar ou estenose pulmonar crítica.** Também está na lista, com a atresia tricúspide como exemplo [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 2]].\n\nA obstrução pulmonar grave é o que a torna dependente do canal. Sem obstrução pulmonar ou aórtica importante, o ventrículo único aparece no grupo das graves, com shunt misto.",
+   "E": "**Síndrome de hipoplasia do coração esquerdo.** É o exemplo mais lembrado de fluxo sistêmico dependente do canal [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1236]].\n\nO ventrículo esquerdo não sustenta a circulação do corpo. Com o canal fechado surgem palidez, pulsos fracos, acidose e choque, quadro que pode ser confundido com sepse."
+  },
+  "referencias": [
+   {
+    "livro": "Sistematização do atendimento ao recém-nascido com suspeita ou diagnóstico de cardiopatia congênita, Sociedade Brasileira de Pediatria",
+    "edicao": "2022",
+    "capitulo": "Principais cardiopatias no período neonatal",
+    "pagina": "2 a 4"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1236 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 14 (Abordagem clínica das principais malformações congênitas)",
+    "pagina": "982 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "10": {
+  "alerta": "A afirmativa IV dá um número exato, 15 a 25% de ulceração, que os livros usados aqui não trazem. O Tratado diz que 20 a 40% dos hemangiomas têm alguma complicação, incluindo a ulceração [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1361]]. O gabarito não muda: a afirmativa I é falsa e aparece em todas as opções concorrentes, menos na que deixa a II de fora.",
+  "conceito": "\"Hemangioma\" já foi nome para quase toda mancha vermelha de bebê. Hoje a palavra tem limites, e o calendário da lesão ajuda a colocá-la no grupo certo.\n\n### Nasceu com ela ou apareceu depois?\n\n| | Infantil | Congênito |\n|---|---|---|\n| Ao nascer | Ausente ou só uma mancha precursora | Totalmente formado |\n| Primeiros meses | Cresce rápido | Não cresce |\n| Depois | Regride devagar, por anos | Some rápido ou permanece |\n| Marcador GLUT-1 | Positivo | Ausente |\n\nO crescimento e a involução do infantil estão no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1357]]. O congênito, que ==já nasce no tamanho máximo==, é descrito no Cloherty [[Cloherty, 9ª ed., cap. 66, p. 1052]]. O GLUT-1 só aparece nas lesões infantis e confirma o diagnóstico em caso de dúvida [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1360]].\n\n### Quem tem mais\n\nO hemangioma da infância é ==o tumor vascular mais comum dessa faixa etária==, presente em 3 a 10% das crianças. Predomina em meninas, em gestações múltiplas e em bebês com menos de 1.500 g [[cap. 8, p. 1357]].\n\n### Quais não podem só ser observados\n\nA maioria evolui bem sem remédio. O tratamento entra quando a localização ou o número anuncia problema [[cap. 8, p. 1361]]:\n\n- ==área de barba==: risco de lesão na via aérea, com estridor;\n- cinco ou mais na pele: procurar hemangioma no fígado, além de insuficiência cardíaca e hipotireoidismo;\n- ao redor do olho, maior que 1 cm: ameaça à visão;\n- lábio ou boca: dificuldade para mamar e ulceração.\n\nO ==propranolol oral é a primeira escolha== [[cap. 8, p. 1362]]. A dose fica perto da mamada para evitar hipoglicemia [[cap. 8, p. 1363]]. O encaminhamento deve ser precoce, de preferência nos dois primeiros meses, quando a lesão ainda está crescendo [[cap. 8, p. 1361]]. Quem espera a involução para só então avaliar perde o momento em que o remédio mais ajuda, e parte das lesões deixa cicatriz ou sobra de pele mesmo depois de regredir. Fotografias em cada consulta facilitam a comparação.\n\n> **Na prova:** infantil aparece depois do nascimento, cresce e regride; congênito já nasce pronto.",
+  "correta": "**A: II, III, IV e V.** Só a afirmativa I é falsa, porque o hemangioma infantil é o primeiro em frequência, e não o segundo [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1357]].\n\nA II traz os fatores de risco conhecidos. A III descreve bem o congênito, que não tem fase de crescimento após o parto [[Cloherty, 9ª ed., cap. 66, p. 1052]]; para ele, a conduta inicial costuma ser expectante [[Tratado SBP, 6ª ed., vol. 2, seção 35, cap. 16, p. 1654]]. A V repete a tabela de alto risco [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1361]].",
+  "incorretas": {
+   "B": "**I, III, IV e V.** Inclui a I, que é falsa, e exclui a II, que é verdadeira. O Cloherty também confirma os dois pontos: tumor mais comum da infância, mais frequente em prematuros e meninas [[Cloherty, 9ª ed., cap. 66, p. 1048]].\n\nA palavra \"segundos\" no meio de uma frase longa passa despercebida. Leia a primeira afirmativa com atenção redobrada.",
+   "C": "**I, II, IV e V.** Tira a III, que está correta. O hemangioma congênito cresce dentro do útero e depois regride em meses ou permanece estável [[Cloherty, 9ª ed., cap. 66, p. 1052]].\n\nQuem marca esta opção costuma tratar os dois tipos como iguais. A diferença aparece na história: basta perguntar se a lesão já estava lá, daquele tamanho, no dia do parto.",
+   "D": "**III, IV e V.** Não contém erro, mas ficou incompleta, porque a II também é verdadeira.\n\nSexo feminino, baixo peso e gestação múltipla constam no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1357]]. A prematuridade está no Cloherty [[Cloherty, 9ª ed., cap. 66, p. 1048]]. Como a pergunta pede todas as corretas, deixar uma fora invalida a opção.",
+   "E": "**I, II, III, IV e V.** Cai por uma única palavra da afirmativa I. O hemangioma infantil ocupa o primeiro lugar entre os tumores vasculares da infância [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 8, p. 1357]].\n\nOpções do tipo \"todas\" pedem procurar um dado trocado. Números e posições, como \"segundo\" ou \"a mais frequente\", são os lugares preferidos."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 8 (Lesões vasculares em pediatria)",
+    "pagina": "1357 e 1360 a 1363 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 35 (Cirurgia pediátrica), cap. 16 (Anomalias vasculares)",
+    "pagina": "1654 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 66 (Vascular Anomalies)",
+    "pagina": "1048 e 1052"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "11": {
+  "alerta": "Duas afirmativas aceitas pela banca não foram confirmadas nos livros usados aqui: a do óleo de coco e a do banho a cada quatro dias. Os textos lidos falam em óleo de girassol [[Cloherty, 9ª ed., cap. 15, p. 220]] e em banho duas a três vezes por semana [[Cloherty, 9ª ed., cap. 65, p. 1040]]. O gabarito se mantém porque a V é claramente falsa e a II e a III têm apoio.",
+  "conceito": "A pele do prematuro extremo tem duas ou três camadas de proteção. A do bebê a termo tem de dez a vinte. Essa diferença explica por que ele perde água, calor e barreira contra germes com tanta facilidade [[Cloherty, 9ª ed., cap. 65, p. 1039]].\n\n### O tempo joga a favor\n\nA barreira amadurece depressa depois do nascimento e costuma melhorar em ==10 a 14 dias== [[cap. 65, p. 1039]]. Até lá, a incubadora umidificada reduz a perda de água, e adesivos são usados o mínimo possível [[cap. 65, p. 1040, 1041]].\n\n### Emoliente ajuda ou atrapalha?\n\nDepende do lugar e do risco de infecção.\n\n| Contexto | O que os textos dizem |\n|---|---|\n| Local com poucos recursos | Óleo de girassol pode limitar a perda de calor e água |\n| UTI neonatal equipada | Emoliente melhora a pele, mas aumenta infecção por estafilococo coagulase-negativo |\n\nA primeira linha é do Cloherty, que pede uso econômico e por até 72 horas [[Cloherty, 9ª ed., cap. 15, p. 220]]. A segunda é do Ministério da Saúde, que ==não recomenda o emoliente de rotina no prematuro== [[Ministério da Saúde, Atenção à Saúde do Recém-Nascido, vol. 4, 2014, p. 22]].\n\n### Banho\n\nO banho de imersão é o mais indicado, porque causa ==menor perda de calor e mais conforto== [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 1, p. 1286]]. Dura de 5 a 10 minutos.\n\nBanho diário não é necessário. A orientação brasileira é de três vezes por semana e, abaixo de 1.000 g, higiene no leito uma vez por semana ou quando preciso [[Ministério da Saúde, Atenção Humanizada ao Recém-Nascido, 2019, p. 46]]. Só se dá banho em bebê com temperatura estável.\n\n### Icterícia não se trata com sol\n\nO tratamento padrão da bilirrubina indireta alta é a ==fototerapia==, com luz de intensidade medida [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 967, 968]]. O sol não permite controlar a dose de luz e expõe o prematuro a frio, calor e queimadura.\n\n> **Na prova:** emoliente em prematuro internado aumenta estafilococo; banho de imersão conserva calor; banho de sol não trata icterícia.",
+  "correta": "**E: I, II, III e IV.** É a única combinação que reúne a II e a III e deixa a V de fora. O gabarito oficial é esta opção.\n\nA II tem apoio no aumento de infecção por estafilococo coagulase-negativo com emolientes [[Ministério da Saúde, Atenção à Saúde do Recém-Nascido, vol. 4, 2014, p. 22]]. A III combina com a menor perda de calor na imersão [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 1, p. 1286]]. A IV segue a ideia de espaçar os banhos, embora o intervalo exato não apareça nos textos lidos.",
+  "incorretas": {
+   "A": "**I, III e V.** Traz o banho de sol como tratamento, e isso basta para eliminá-la. A icterícia que precisa de tratamento vai para a fototerapia [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 967]].\n\nO perigo é prático: a família que confia no sol pode atrasar a dosagem da bilirrubina, e no prematuro a lesão cerebral ocorre com níveis mais baixos.",
+   "B": "**II e IV.** As duas foram aceitas pela banca, mas faltam a I e a III. A vantagem térmica do banho de imersão está bem descrita [[Tratado SBP, 6ª ed., vol. 1, seção 15, cap. 1, p. 1286]].\n\nQuem escolhe esta opção costuma achar que a banheira esfria mais por molhar o corpo todo. Dentro da água morna, o corpo fica protegido; a pele molhada exposta ao ar é que perde calor.",
+   "C": "**I, II, III e V.** Troca a IV, aceita pela banca, pela V, que é falsa. Bastaria reconhecer a V para descartar também as opções A e D.\n\nA luz da fototerapia transforma a bilirrubina em forma que o corpo elimina, e sua intensidade precisa ser conferida com aparelho próprio [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 967, 968]]. O sol da janela não oferece esse controle.",
+   "D": "**I, III, IV e V.** Tem dois problemas: inclui o banho de sol e deixa de fora o risco infeccioso do petrolato.\n\nA pomada oclusiva cria um ambiente úmido e abafado, favorável a germes da pele. O Cloherty também cita esse risco e limita o uso às primeiras 72 horas [[Cloherty, 9ª ed., cap. 15, p. 220]]."
+  },
+  "referencias": [
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 15 (Temperature Control) e cap. 65 (Skin Care and Conditions)",
+    "pagina": "220 e 1039 a 1041"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 15 (Dermatologia), cap. 1 (A pele da criança: desenvolvimento e cuidados)",
+    "pagina": "1286 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 13 (Icterícia neonatal)",
+    "pagina": "967 e 968 da edição digital"
+   },
+   {
+    "livro": "Atenção à Saúde do Recém-Nascido: Guia para os Profissionais de Saúde, Ministério da Saúde",
+    "edicao": "2ª ed. (2014), vol. 4",
+    "capitulo": "Cuidados com o recém-nascido pré-termo",
+    "pagina": "22"
+   },
+   {
+    "livro": "Atenção Humanizada ao Recém-Nascido: Método Canguru, Ministério da Saúde",
+    "edicao": "2019",
+    "capitulo": "Banho no leito e banho de imersão",
+    "pagina": "46"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "12": {
+  "alerta": "O dia em que a forma grave aparece varia entre as fontes. O livro da USP diz por volta do 3º dia nas crianças, com ou sem queda da febre [[Pronto-Socorro USP, 4ª ed., cap. 44, p. 777]]. O Ministério da Saúde situa o choque em geral no 4º ou 5º dia [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 14]]. A banca considerou falsa a opção do 5º dia, mas o ponto é discutível. A definição de dengue grave, na opção oficial, não tem ressalva.",
+  "conceito": "Na dengue, a febre que baixa pode ser o começo do problema. A partir daí o plasma escapa dos vasos, e a criança que parecia melhorar pode entrar em choque.\n\n### As três portas da gravidade\n\nBasta uma delas para classificar como dengue grave [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 13, 14]]:\n\n1. ==extravasamento de plasma== com choque ou com acúmulo de líquido que atrapalha a respiração;\n2. sangramento volumoso;\n3. comprometimento de órgão: coração, pulmão, rim, fígado ou sistema nervoso central.\n\n### Como medir o vazamento\n\nO plasma sai e as hemácias ficam. Por isso o ==hematócrito sobe e a albumina cai==. Quanto maior a elevação do hematócrito, maior a gravidade [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 13]].\n\nHá uma armadilha: na criança que já recebeu soro, a falta de hemoconcentração não exclui o extravasamento [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 7, p. 1901]]. Ultrassom e radiografia ajudam a procurar líquido.\n\n### Linha do tempo\n\n| Fase | Quando | O que vigiar |\n|---|---|---|\n| Febril | 2 a 7 dias | Hidratação e dor |\n| Crítica | Começa com a queda da febre, do 3º ao 7º dia | Sinais de alarme e choque |\n| Recuperação | Depois da reabsorção | Excesso de volume |\n\nO início da fase crítica está no manual do Ministério [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 12]]. O período de choque dura de 24 a 48 horas e pede reavaliação repetida [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 14]].\n\n### Sangrar sem plaqueta baixa\n\nO sangramento grave pode ocorrer ==sem trombocitopenia e sem hemoconcentração==. No tubo digestivo, é mais frequente em quem tem úlcera ou gastrite ou usou ácido acetilsalicílico ou anti-inflamatório [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 17]]. Pergunte sempre sobre esses remédios.\n\n> **Na prova:** dengue grave é choque ou líquido com desconforto respiratório, sangramento grave ou órgão comprometido; plaqueta baixa não faz parte da definição.",
+  "correta": "**A: definição de dengue grave.** Reúne os três critérios: extravasamento com choque ou desconforto respiratório, sangramento grave e disfunção orgânica [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 13, 14]].\n\nO Tratado traz a mesma caracterização [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 7, p. 1901]]. A lista de órgãos da opção coincide com a do Ministério da Saúde.",
+  "incorretas": {
+   "B": "**magnitude sem relação com a gravidade.** A primeira metade está certa: a albumina cai e o hematócrito sobe. O final inverte a informação, pois o aumento do hematócrito tem relação com a gravidade [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 7, p. 1901]].\n\nÉ por isso que o exame se repete durante a hidratação. A curva do hematócrito mostra se o volume oferecido está sendo suficiente.",
+   "C": "**por volta do 5º dia, com ou sem defervescência.** O livro da USP usa quase a mesma frase, mas escreve ==3º dia== para crianças [[Pronto-Socorro USP, 4ª ed., cap. 44, p. 777]]. A troca do número foi o motivo do erro para a banca.\n\nO manual do Ministério admite do terceiro ao sétimo dia, em geral no quarto ou quinto [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 14]]. À beira do leito, vigie o período inteiro.",
+   "D": "**hemorragia sempre com plaquetopenia.** As palavras \"sempre\" e \"necessariamente\" denunciam o erro. O sangramento digestivo grave não está obrigatoriamente associado à trombocitopenia [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 17]].\n\nAlteração dos vasos e consumo de fatores da coagulação também fazem sangrar [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 42]]. Plaqueta normal, portanto, não afasta gravidade.",
+   "E": "**a meningococcemia não entra no diferencial.** Ela é citada nominalmente entre as síndromes de choque a distinguir da dengue [[Ministério da Saúde, Dengue: diagnóstico e manejo clínico, 2024, p. 20]].\n\nFebre, manchas na pele e choque existem nas duas doenças. A meningococcemia exige antibiótico imediato. Descartá-la cedo demais pode custar a vida da criança."
+  },
+  "referencias": [
+   {
+    "livro": "Dengue: diagnóstico e manejo clínico, adulto e criança, Ministério da Saúde",
+    "edicao": "6ª ed. (2024)",
+    "capitulo": "Fases clínicas, dengue grave, diagnóstico diferencial e distúrbios de coagulação",
+    "pagina": "12 a 14, 17, 20 e 42"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 7 (Dengue)",
+    "pagina": "1901 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 44 (Arboviroses)",
+    "pagina": "777"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "13": {
+  "alerta": "A opção oficial generaliza. O prazo de 2 horas vale para a bateria parada no esôfago. No estômago, a retirada depende da idade, do tamanho da bateria e dos sintomas, e pode até ser dispensada [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 194]]. Ela continua sendo a melhor resposta, porque as outras quatro contrariam os livros.",
+  "conceito": "Duas perguntas organizam o atendimento: o que a criança engoliu e onde o objeto está. A radiografia de pescoço, tórax e abdome, de frente e de perfil, costuma responder às duas.\n\n### A maioria sai sozinha\n\nDe 80 a 90% dos objetos atravessam o tubo digestivo sem ajuda. A endoscopia é necessária em 10 a 20% e a cirurgia em menos de 1% [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 193]]. O cuidado é reconhecer cedo os poucos objetos que não podem esperar.\n\n### Tempo para retirar\n\n| Objeto e local | Conduta |\n|---|---|\n| Bateria no esôfago | Até 2 horas, sem esperar jejum |\n| Pontiagudo no esôfago | Até 2 horas |\n| Moeda no esôfago, sem sintomas | 12 a 24 horas, com nova radiografia antes |\n| Moeda no estômago, sem sintomas | Observar |\n| Vários ímãs ao alcance do endoscópio | Retirada urgente |\n\nOs prazos estão no Tratado [[cap. 4, p. 193, 194, 195, 198]]. A observação da moeda no estômago, com controle por radiografia, está no livro da Soperj [[Urgências e emergências pediátricas 2023 Soperj, cap. 57, p. 578]].\n\n### Por que a bateria corre contra o relógio\n\nEncostada na mucosa, ela gera corrente e substância cáustica. A lesão pode surgir com ==1 hora de contato== e atravessar toda a parede do esôfago em 4 horas [[Nelson, 22ª ed., cap. 373, p. 2273]]. Fístula com a traqueia e estenose estão entre as consequências [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 194]].\n\nNa radiografia ela imita moeda. Procure o ==duplo halo de frente e o degrau de perfil== [[Urgências e emergências pediátricas 2023 Soperj, cap. 57, p. 578]].\n\nMel, só acima de 1 ano, ou sucralfato podem ser dados no caminho, dentro de 12 horas. Eles nunca justificam atrasar a endoscopia [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 195]].\n\n### Por que dois ímãs são diferentes de um\n\nUm ímã sozinho tende a passar. Dois se atraem através das paredes do intestino, apertam o tecido e ==abrem fístula ou perfuração== [[cap. 4, p. 195]].\n\n> **Na prova:** bateria no esôfago, 2 horas; moeda no esôfago sem sintomas, até 24 horas; dois ímãs, retirar.",
+  "correta": "**B: Endoscopia digestiva alta em até 2 horas em caso de ingesta de baterias.** O gabarito oficial é esta opção. A regra se aplica à bateria no esôfago, cuja remoção é de emergência [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 194]].\n\nFaltou ao enunciado dizer onde ela estava. Com a bateria no estômago e criança sem sintomas, a conduta é individualizada [[cap. 4, p. 194]].",
+  "incorretas": {
+   "A": "**as radiografias não são úteis.** São o primeiro exame a pedir, nas três regiões citadas pela própria opção [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 193]].\n\nElas localizam o objeto, separam bateria de moeda e mostram ar fora do lugar em caso de perfuração. Plástico, vidro e alimento podem não aparecer; então ultrassonografia, tomografia ou endoscopia completam a busca.",
+   "C": "**objetos rombos pequenos, sempre endoscopia.** O \"sempre\" inverte a conduta. O Nelson reserva a retirada de objeto rombo já no estômago para quem tem sintomas ou para o objeto que dificilmente passará, como o maior que 2 cm de largura ou 5 cm de comprimento em menor de 2 anos [[Nelson, 22ª ed., cap. 380, p. 2303]].\n\nObjeto pequeno, não tóxico, em criança bem e sem estreitamento prévio, em geral é acompanhado.",
+   "D": "**moedas, retirada em 24 horas independentemente de local e sintomas.** Local e sintomas são justamente o que decide. No esôfago, com sintomas, a retirada é de emergência; sem sintomas, em até 24 horas [[Urgências e emergências pediátricas 2023 Soperj, cap. 57, p. 578]].\n\nNo estômago, observa-se, com radiografias a cada 1 ou 2 semanas. Se a moeda continuar lá após 4 semanas, encaminha-se para endoscopia.",
+   "E": "**dois ou mais ímãs, conduta expectante.** É a opção mais perigosa. A ingestão de vários ímãs pede remoção urgente mesmo sem sintomas, quando o endoscópio alcança [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 4, p. 195]].\n\nEsperar vale para o ímã único. Cuidado com a radiografia: vários ímãs colados podem parecer um só."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 4 (Acidentes com corpo estranho: via aérea e trato gastrointestinal)",
+    "pagina": "193 a 195 e 198 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 57 (Corpo estranho: aspirou ou ingeriu?)",
+    "pagina": "578"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 373 (Ingestions) e cap. 380 (Foreign Bodies and Bezoars)",
+    "pagina": "2273 e 2303"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "14": {
+  "conceito": "Bebê que regurgita, ganha peso e sorri costuma precisar de paciência, e não de remédio. Os sinais de alerta servem para achar, no meio de tantos \"vomitadores felizes\", aquele que tem outra doença.\n\n### O esperado\n\nO refluxo do lactente aparece por volta dos 2 a 4 meses, atinge o pico entre 4 e 5 meses e desaparece sozinho entre 12 e 24 meses, na maioria dos casos [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1539]]. Sem sinal de alerta e com sintomas leves, ==não há indicação de medicamento== [[cap. 1, p. 1536]].\n\n### O que acende o alerta\n\n| Grupo | Sinais | Em que pensar |\n|---|---|---|\n| Geral | Febre, disúria, letargia, perda de peso, início após 6 meses | Infecção, doença metabólica |\n| Neurológico | Fontanela tensa ou abaulada, convulsão, macrocefalia | Hipertensão intracraniana |\n| Digestivo | Vômito bilioso, hematêmese, distensão, diarreia crônica | Obstrução, esofagite, alergia |\n\nOs sinais seguem as tabelas do Tratado [[cap. 1, p. 1539]] [[cap. 8, p. 1613]]. A última coluna é um guia de raciocínio.\n\nRepare que ==boa parte desses sinais nem é digestiva==. Vômito é uma resposta comum do lactente a infecção urinária, meningite, erro metabólico e hipertensão intracraniana. É por isso que disúria entra na lista.\n\n### O tempo conta\n\nO refluxo fisiológico tem idade para começar e para acabar. ==Início depois dos 6 meses ou persistência após os 12 meses== foge desse padrão e pede investigação [[cap. 1, p. 1539]].\n\n### O peso é o melhor termômetro\n\nDéficit de crescimento é sinal de alerta. Crescimento normal é o contrário: sustenta a hipótese benigna. A ausência de déficit faz parte do próprio critério de ROMA IV para regurgitação do lactente [[cap. 8, p. 1613]]. Por isso, ==pese e coloque na curva em toda consulta==.\n\nSe o bebê cresce bem e não tem alerta, explique o que esperar, mantenha o aleitamento materno e marque retorno. Se surge um sinal da tabela, a investigação segue a pista: exame de urina na disúria, avaliação neurológica na fontanela tensa, imagem no vômito bilioso.\n\n> **Na prova:** cuidado com a palavra \"ausente\"; o alerta é o déficit de crescimento presente.",
+  "correta": "**E: deficit de crescimento ausente.** É a exceção pedida. Alerta seria o déficit presente, descrito como falha importante de crescimento ou emagrecimento [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1539]].\n\nCriança que cresce bem está recebendo e aproveitando calorias suficientes, apesar das regurgitações. A pegadinha é de leitura: quem bate o olho em \"déficit de crescimento\" reconhece o sinal e não vê a palavra seguinte.",
+  "incorretas": {
+   "A": "**início após 6 meses ou persistência após 12 meses.** É sinal de alerta, portanto não é a exceção [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1539]].\n\nO refluxo comum aparece nos primeiros meses e melhora com a maturação do esfíncter e com a postura sentada. Um quadro que surge tarde ou não vai embora merece outra explicação, como alergia alimentar ou alteração anatômica.",
+   "B": "**hematêmese.** É sinal de alerta gastrointestinal [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1613]]. Pode indicar lesão da mucosa, como na esofagite.\n\nAntes de concluir, veja se o sangue não veio de fissura no mamilo da mãe ou de sangramento nasal engolido. Confirmado que é da criança, a investigação avança.",
+   "C": "**abaulamento de fontanela.** Aponta para fora do tubo digestivo. Está entre os sinais neurológicos, junto com convulsão e aumento excessivo do perímetro cefálico [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1613]].\n\nBebê que vomita e tem fontanela abaulada precisa de avaliação para meningite ou hipertensão intracraniana. Atribuir o vômito ao refluxo seria um atraso grave.",
+   "D": "**disúria.** Parece intrusa e por isso recebe muitas marcações. Ela está na lista de sinais gerais de alerta [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 1, p. 1539]].\n\nA razão é a infecção urinária, que no lactente pode se manifestar com vômito, febre e irritabilidade. Sem essa lembrança, a criança recebe remédio para refluxo e continua com a infecção."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 1 (Doença do refluxo gastroesofágico)",
+    "pagina": "1536 e 1539 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 8 (Distúrbios gastrointestinais funcionais no lactente e na criança abaixo de 4 anos)",
+    "pagina": "1613 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "15": {
+  "conceito": "O bebê fica vermelho, grita, faz força por muitos minutos e, no fim, elimina fezes moles. A família acha que é intestino preso. Na verdade, ele ainda não aprendeu a abrir a saída enquanto empurra.\n\n### O que está acontecendo\n\nPara evacuar é preciso aumentar a pressão no abdome e relaxar o assoalho pélvico ao mesmo tempo. Na disquesia falta ==coordenação entre os dois movimentos== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1614]]. O choro é parte do esforço.\n\n### Critério de ROMA IV\n\nAntes dos 9 meses de idade, com as duas condições [[cap. 8, p. 1614]]:\n\n- pelo menos ==10 minutos de esforço ou choro== antes da eliminação de fezes, com ou sem sucesso;\n- nenhum outro problema de saúde.\n\nOcorre em cerca de 4% dos lactentes [[cap. 8, p. 1614]]. As fezes costumam sair várias vezes ao dia [[Nelson, 22ª ed., cap. 389, p. 2386]].\n\n### Os vizinhos que confundem\n\n| Distúrbio | Marca principal |\n|---|---|\n| Disquesia | Esforço e choro antes de evacuar |\n| Constipação funcional | Fezes grossas, dor e retenção por 1 mês |\n| Cólica | Choro sem causa aparente, antes dos 5 meses |\n| Regurgitação | Duas ou mais por dia, por 3 semanas |\n| Ruminação | Conteúdo volta à boca e é mastigado de novo |\n\nOs critérios estão no mesmo capítulo do Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1613, 1614, 1615, 1617]]. O modo mais rápido de separar os dois primeiros é ==perguntar pela consistência das fezes==.\n\n### O tratamento é explicar\n\nO quadro desaparece sozinho, em geral após 3 a 4 semanas [[Nelson, 22ª ed., cap. 389, p. 2386]]. ==Laxante e supositório não estão indicados== [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1614]]. Estimular o ânus também pode atrapalhar, porque o bebê precisa treinar o relaxamento por conta própria.\n\nMostre à família que o bebê ganha peso, mama bem e tem fezes macias. Esse trio afasta a maior parte das preocupações. Fezes duras, distensão, vômito bilioso ou atraso na eliminação do mecônio mudam a história e pedem outra investigação.\n\n> **Na prova:** 10 minutos de esforço, fezes normais, menos de 9 meses: disquesia, sem remédio.",
+  "correta": "**D: incoordenação entre a musculatura abdominal e o assoalho pélvico, com pelo menos 10 minutos de esforço ou choro.** A opção junta o mecanismo e o critério de ROMA IV, os dois descritos no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1614]].\n\nEla só não cita o limite de idade, que é de 9 meses. A omissão não a torna errada, porque todas as outras opções descrevem doenças diferentes.",
+  "incorretas": {
+   "A": "**duas ou mais regurgitações por dia durante três ou mais semanas.** É o critério de regurgitação do lactente, entre 3 semanas e 12 meses de idade [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1613]].\n\nO problema ali está na outra ponta do tubo digestivo: o esfíncter esofágico inferior relaxa fora de hora. Não há dificuldade para evacuar.",
+   "B": "**início e término antes dos 5 meses, com choro prolongado sem causa evidente.** Descreve a cólica do lactente [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1614]].\n\nO choro também existe na disquesia e daí vem a confusão. A diferença é a hora: na disquesia ele antecede a evacuação e termina com ela; na cólica, surge sem relação clara com nada, e os pais não conseguem consolar.",
+   "C": "**dois sintomas por pelo menos um mês, como duas ou menos evacuações por semana.** É a constipação intestinal funcional [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1615]].\n\nÉ a troca mais comum na prática e leva a laxante sem necessidade. Na constipação há fezes duras ou volumosas e a criança segura por medo da dor. Na disquesia, as fezes são normais.",
+   "E": "**contrações repetitivas dos músculos abdominais, diafragma e língua.** Corresponde à síndrome da ruminação [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 8, p. 1617]].\n\nA menção aos músculos abdominais lembra a opção correta, mas o resultado é outro: o alimento volta à boca, é mastigado e engolido de novo. Está associada a privação afetiva e pode levar à desnutrição [[cap. 8, p. 1616]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 8 (Distúrbios gastrointestinais funcionais no lactente e na criança abaixo de 4 anos)",
+    "pagina": "1613 a 1617 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 389 (Disorders of Brain-Gut Interaction)",
+    "pagina": "2386"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "16": {
+  "alerta": "Os números da afirmativa II não batem com os livros usados aqui quando se fala de criança. O livro da USP diz que a trombofilia hereditária responde por 2 a 5% das tromboses pediátricas [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1207]]. Valores perto de 40% não foram encontrados nesses textos. O gabarito se sustenta por eliminação, porque a III e a IV são falsas e a I e a V têm apoio.",
+  "conceito": "Trombose em criança quase sempre tem uma causa que se pode apontar com o dedo: o cateter. A trombofilia herdada ajuda a explicar os casos que sobram.\n\n### Quem forma trombo\n\nO risco tem dois picos: ==menores de 1 ano, sobretudo recém-nascidos, e adolescentes== [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1206]]. A trombose arterial é mais rara. A maior parte ocorre antes dos 6 meses e se associa a cateter umbilical, cardíaco ou arterial periférico [[cap. 65, p. 1206]].\n\nOutros fatores se somam: infecção grave, desidratação, câncer, cardiopatia, cirurgia, imobilização e estrogênio [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 757]].\n\n### O que são as trombofilias herdadas\n\n| Tipo | Exemplo | Peso no risco |\n|---|---|---|\n| Falta de freio | Antitrombina, proteína C, proteína S | Raras e fortes |\n| Mudança no fator | Fator V de LEIDEN, protrombina G20210A | Mais comuns e fracas |\n\nO fator V de LEIDEN está em 3 a 7% da população geral [[Nelson, 22ª ed., cap. 527, p. 3038]]. A maioria de quem herda um desses fatores não tem trombose na infância [[cap. 527, p. 3038]].\n\n### Quando investigar\n\n- ==Vale testar==: trombose sem fator de risco evidente, em local incomum, que se repete, ou com história familiar importante.\n- ==Em geral não vale==: trombose ligada a cateter.\n\nAs indicações combinam o livro da USP e o Nelson [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1207]] [[Nelson, 22ª ed., cap. 527, p. 3039]]. Trombo recente, inflamação e síndrome nefrótica alteram as dosagens e podem dar resultado falso [[cap. 527, p. 3039]]. Além disso, o teste raramente muda o tratamento da fase aguda.\n\n### Por que a heparina não fracionada\n\nO corpo a elimina depressa. Se a criança sangra, muitas vezes ==basta parar a infusão==; se for preciso reverter na hora, usa-se protamina [[UTI Pediátrica, 1ª ed., cap. 42, p. 620]]. Antes de um procedimento, a suspensão ocorre cerca de 6 horas antes [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 758]].\n\n> **Na prova:** cateter explica a trombose e dispensa a busca de trombofilia; história familiar sempre interessa.",
+  "correta": "**D: I, II e V.** O gabarito oficial é esta opção. A I corresponde ao descrito para trombose arterial e para os picos de idade [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1206]]. A V reflete a eliminação rápida e o antídoto da heparina não fracionada [[UTI Pediátrica, 1ª ed., cap. 42, p. 620]].\n\nA II foi aceita pela banca, com números que os livros usados não confirmam para crianças. Como a III e a IV são falsas, nenhuma outra combinação serve.",
+  "incorretas": {
+   "A": "**I, III e V.** Erra por incluir a III. História familiar de trombose ou trombofilia é um dos motivos que justificam investigar [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1207]].\n\nO Tratado também recomenda testar parentes de primeiro grau de quem teve trombose venosa jovem [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 756]]. Perguntar pela família custa um minuto e muda a decisão.",
+   "B": "**II e IV.** A IV é falsa por causa do \"sempre\". Na trombose por cateter, a trombofilia herdada é incomum e o teste em geral não se justifica [[Nelson, 22ª ed., cap. 527, p. 3039]].\n\nA opção ainda deixa de fora a I e a V. Na síndrome nefrótica há mais um problema: a própria doença altera os exames e atrapalha a interpretação.",
+   "C": "**I, II, III e V.** Contém todas as aceitas, mas acrescenta a III. Dizer que a família não importa vai contra a lógica de uma predisposição herdada.\n\nUm pai com trombose aos 30 anos ou avós com episódios repetidos mudam a probabilidade antes de qualquer exame. A avaliação laboratorial é feita junto com a clínica e a familiar [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 756]].",
+   "E": "**I, II, IV e V.** Só a IV estraga esta opção. Cateter, cardiopatia congênita e síndrome nefrótica já são fatores de risco adquiridos que explicam o evento.\n\nA investigação fica para a trombose sem fator subjacente [[Pronto-Socorro USP, 4ª ed., cap. 65, p. 1207]]. Testar todos gera resultado alterado sem utilidade e preocupação para a família."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 65 (Emergências tromboembólicas)",
+    "pagina": "1206 e 1207"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 7 (Distúrbios hemorrágicos e trombóticos em pediatria)",
+    "pagina": "756 a 758 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 527 (Hereditary Predisposition to Thrombosis)",
+    "pagina": "3038 e 3039"
+   },
+   {
+    "livro": "UTI Pediátrica, Santa Casa de São Paulo",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. 42 (Tromboembolismo venoso profundo em neonatologia e pediatria)",
+    "pagina": "620"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "17": {
+  "alerta": "A opção oficial descreve algo que pode, sim, acontecer. A icterícia da deficiência de G6PD às vezes surge antes de 24 horas e, sem tratamento, pode lesar o cérebro [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 9, p. 770]]. Irritabilidade e convulsão são sinais dessa complicação [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 960]]. A banca a tratou como exceção porque ela não é uma das formas de apresentação da doença, e sim uma consequência grave. Além disso, a leucopenia da opção D não aparece no texto do Tratado.",
+  "conceito": "A hemácia não tem como fabricar enzima nova. Se a que ela recebeu é fraca, a célula aguenta a rotina, mas se rompe quando enfrenta um remédio oxidante, uma infecção ou um prato de fava.\n\n### A herança\n\nO gene fica no cromossomo X. Por isso ==os meninos são os mais afetados==; as mulheres com um só gene alterado raramente têm sintomas [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 9, p. 768, 769]]. No Brasil, a frequência em recém-nascidos fica entre 2 e 3% [[cap. 9, p. 768]]. A maioria nunca adoece.\n\n### As formas de apresentação\n\n| Forma | Quando pensar |\n|---|---|\n| Icterícia neonatal | Primeiros dias, às vezes antes de 24 horas, ou prolongada |\n| Hemólise aguda | Palidez, icterícia e urina escura após gatilho |\n| Hemólise crônica não esferocítica | Anemia persistente e cálculo biliar; rara |\n| Fora da hemácia | Infecções bacterianas graves, por falha do granulócito |\n\nAs três primeiras são as clássicas, e a quarta é tratada à parte [[cap. 9, p. 770, 771]].\n\n### O que dispara a crise\n\nSão ==infecções, medicamentos e fava== [[cap. 9, p. 770]]. Dapsona, primaquina e nitrofurantoína estão entre os remédios com risco claro. A naftalina também consta na lista [[cap. 9, p. 770, 771]]. Muitas vezes culpa-se o remédio quando o gatilho foi a infecção que levou a usá-lo.\n\n### Quando testar\n\nDurante a crise, o resultado pode vir falsamente normal. O exame deve ser feito ==fora do período de hemólise== e repetido se houver dúvida [[cap. 9, p. 772]].\n\n### Por que a icterícia não espera\n\nUma vez detectada, trata-se logo com fototerapia e, se preciso, exsanguineotransfusão, para evitar a encefalopatia [[cap. 9, p. 770]]. O nível de bilirrubina nem sempre acompanha o grau da deficiência, então não se deve usar a enzima para prever a gravidade.\n\nDepois do diagnóstico, a família recebe por escrito a lista do que evitar e a orientação de procurar atendimento diante de palidez, icterícia ou urina cor de refrigerante de cola. Não há cura, mas a maioria das crises pode ser prevenida.\n\n> **Na prova:** G6PD se apresenta como icterícia neonatal, hemólise aguda ou hemólise crônica; o resto é complicação ou achado raro.",
+  "correta": "**E: Hiperbilirrubinemia indireta, antes de 24 horas de vida, associada a irritabilidade e convulsão.** O gabarito oficial é esta opção. Irritabilidade e convulsão pertencem à encefalopatia causada pela bilirrubina, que tem várias origens [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 13, p. 960]].\n\nEssa combinação não consta entre as apresentações da deficiência de G6PD no Tratado [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 9, p. 770, 771]]. A ressalva é que a deficiência pode, sim, terminar nesse quadro se a icterícia não for tratada.",
+  "incorretas": {
+   "A": "**Icterícia Neonatal.** É apresentação reconhecida, portanto não é a exceção. O Tratado descreve o começo precoce, a forma prolongada, a anemia grave e a possível relação com a vitamina K [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 9, p. 770]].\n\nA forma prolongada é a mais descrita. A vitamina K continua indicada ao nascer, porque previne sangramento grave.",
+   "B": "**Anemia Hemolítica Aguda.** É a crise desencadeada por substância oxidante, fava ou infecção, com os mesmos microrganismos citados na opção [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 9, p. 770]].\n\nO início é abrupto, com palidez, icterícia, dor abdominal e urina escura. A recuperação costuma ser rápida, porque a medula está saudável e responde com reticulócitos.",
+   "C": "**Anemia Hemolítica não Esferocítica Crônica.** O texto da opção repete o do Tratado: menos de 10 casos por milhão, quadro parecido com a esferocitose hereditária e antecedente de icterícia neonatal grave [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 9, p. 771]].\n\nCorresponde às variantes com atividade enzimática muito baixa, a classe I da Organização Mundial da Saúde [[cap. 9, p. 769]].",
+   "D": "**Hemólise, associada a manifestações em outros sistemas.** A enzima existe em outras células, e o defeito no granulócito pode levar a infecções graves e sepse de repetição [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 9, p. 771]].\n\nA opção fala em leucopenia e neutropenia, e o Tratado descreve infecções sem mencionar queda da contagem. A ideia geral de acometimento fora da hemácia, porém, está correta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia), cap. 9 (Deficiência de glicose-6-fosfato desidrogenase)",
+    "pagina": "768 a 772 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 13 (Icterícia neonatal)",
+    "pagina": "960 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "18": {
+  "alerta": "O ritmo e a droga do gabarito estão corretos, mas falta uma condição. Esta criança está em choque: letargia, extremidades frias e enchimento capilar de 4 segundos. Nesse caso, a adenosina só vem primeiro se já houver acesso venoso ou intraósseo. ==Sem acesso, faz-se cardioversão elétrica sincronizada imediata== [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132]]. Nenhuma opção traz taquicardia supraventricular com cardioversão, então a oficial é a única possível.",
+  "conceito": "O traçado mostra complexos QRS estreitos, altos e com intervalos iguais, em ritmo rápido. Depois de cada um, o ST aparece rebaixado e sobe até a onda T. Não se vê onda P clara antes dos complexos.\n\n### Três passos diante de um coração rápido\n\n**1. O QRS é estreito ou largo?** Até 0,09 segundo é estreito e aponta para origem acima dos ventrículos [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 131]].\n\n**2. É sinusal ou supraventricular?**\n\n| | Sinusal | Supraventricular |\n|---|---|---|\n| Onda P | Presente e normal | Ausente ou anormal |\n| Intervalo entre QRS | Varia um pouco | Fixo |\n| Frequência no lactente | Em geral abaixo de 220 | Em geral 220 ou mais |\n| Início | Gradual, com causa | Súbito |\n\nA comparação é do livro da Soperj [[cap. 12, p. 130, 131]]. O menino tem 215 bpm, pouco abaixo do valor típico. O número orienta, mas ==a falta de onda P, o ritmo fixo e o início súbito pesam mais==.\n\n**3. Há comprometimento da circulação?** Consciência alterada, hipotensão ou outros sinais de choque mudam a conduta. Aqui a pressão ainda está no limite, mas a perfusão já é ruim.\n\n### Conduta\n\n- Estável: manobra vagal, como ==gelo na face==, e adenosina se não reverter [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 81]].\n- Instável com acesso pronto: ==adenosina 0,1 mg/kg em bolo rápido==, máximo de 6 mg, seguida de soro [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]].\n- Instável sem acesso, ou sem resposta: ==cardioversão sincronizada de 0,5 a 1 J/kg== [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 132]].\n\nA segunda dose de adenosina é o dobro, com máximo de 12 mg [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 78]]. Como ela dura segundos, precisa entrar depressa e perto do coração. Registre o eletrocardiograma durante a aplicação e deixe o desfibrilador ao lado.\n\n### Por que o lactente chega tão mal\n\nEle não conta que o coração disparou. A taquicardia pode passar horas despercebida, até o débito cair [[cap. 2, p. 63]].\n\n> **Na prova:** QRS estreito, regular e sem P é supraventricular; com choque e sem veia, cardioversão sincronizada.",
+  "correta": "**A: taquicardia supraventricular, adenosina.** O QRS estreito, o ritmo regular e a ausência de P visível sustentam o diagnóstico [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 63]]. A adenosina é o fármaco de escolha em crianças [[cap. 2, p. 78]].\n\nO gabarito oficial é esta opção. Na prática, com este grau de má perfusão, a droga só tem prioridade se o acesso já existir; caso contrário, a cardioversão não deve esperar.",
+  "incorretas": {
+   "B": "**taquicardia ventricular, adenosina.** O traçado teria QRS alargado, acima de 0,09 segundo [[Urgências e emergências pediátricas 2023 Soperj, cap. 12, p. 131]]. Os complexos da figura são estreitos.\n\nO par também não combina com o caso. Taquicardia ventricular provável com comprometimento cardiopulmonar pede cardioversão elétrica sem demora [[cap. 12, p. 132]].",
+   "C": "**fibrilação atrial, cardioversão elétrica.** Nela os intervalos entre os QRS são irregulares e a onda P não é nítida [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 68]]. Na figura, a distância entre os complexos é constante.\n\nA opção atrai porque oferece a cardioversão, adequada ao paciente em choque. O diagnóstico, porém, está errado, e essa arritmia é rara em criança sem cardiopatia.",
+   "D": "**fibrilação ventricular, desfibrilação elétrica.** É ritmo de parada. O traçado seria caótico, sem QRS identificável, e a criança não teria pulso.\n\nEste lactente tem pulso, pressão mensurável e complexos bem formados. O choque sem sincronia fica reservado à fibrilação ventricular e à taquicardia ventricular sem pulso, em que só a desfibrilação permite reverter [[Pronto-Socorro USP, 4ª ed., cap. 1, p. 42]].",
+   "E": "**bloqueio atrioventricular total, implante de marcapasso.** Esse bloqueio deixa o coração lento, porque os impulsos dos átrios não chegam aos ventrículos [[Pronto-Socorro USP, 4ª ed., cap. 2, p. 76]].\n\nCom 215 batimentos por minuto, a hipótese cai antes de olhar o traçado. Nela se veriam ondas P e QRS em ritmos independentes, com frequência ventricular baixa."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 1 (Ressuscitação cardiopulmonar) e cap. 2 (Principais arritmias)",
+    "pagina": "42, 63, 68, 76, 78 e 81"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 12 (Arritmias)",
+    "pagina": "130 a 132"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "19": {
+  "alerta": "A afirmativa IV chama a toxoplasmose de infecção viral. É um erro de redação: o Toxoplasma gondii aparece separado dos vírus na lista de infecções congênitas do livro [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1716]]. O gabarito oficial considerou a frase correta porque a ideia central, investigar infecções e doenças metabólicas, está certa.",
+  "conceito": "Bilirrubina direta alta em lactente nunca é \"icterícia do leite\". Ela indica que a bile não está sendo formada ou não está chegando ao intestino, e uma das causas tem prazo para operar.\n\n### O número que obriga a investigar\n\nA bilirrubina direta ==acima de 1 mg/dL, ou 17 micromol/L==, é sempre patológica e justifica investigação imediata [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1714]]. O Cloherty usa o mesmo corte [[Cloherty, 9ª ed., cap. 26, p. 390]].\n\nQuando dosar? Na icterícia que persiste com ==2 semanas de vida==. A cor das fezes e da urina entra na mesma consulta: fezes claras e urina escura apontam para colestase [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1716]].\n\n### O que a bile retida provoca\n\n| Onde falta ou sobra bile | O que se vê |\n|---|---|\n| Falta no intestino | Hipocolia ou acolia fecal |\n| Sobra no sangue e sai pela urina | Icterícia e colúria |\n| Retenção prolongada | Prurido e xantomas, como na síndrome de ALAGILLE |\n\nO prurido e os xantomas são manifestações de colestase que se arrasta [[cap. 2, p. 1720]]. Por isso não se espera encontrá-los no recém-nascido para suspeitar.\n\n### Duas gavetas de causas\n\n**Obstrutivas:** atresia biliar, cisto de colédoco, cálculo ou barro biliar e colangite esclerosante neonatal.\n\n**Do hepatócito e dos ductos finos:** infecções, galactosemia, tirosinemia, fibrose cística, deficiência de alfa-1-antitripsina, doenças endócrinas e nutrição parenteral prolongada [[cap. 2, p. 1719, 1720]].\n\n### Por que a atresia passa à frente\n\nA cirurgia de KASAI, ou portoenterostomia, tenta restabelecer a saída da bile. O resultado cai com a idade:\n\n- operada nos primeiros 40 dias, ==cerca de 70% recuperam o fluxo==;\n- depois de 90 dias, menos de 25% [[cap. 2, p. 1720]].\n\nO ultrassom em jejum é o primeiro exame de imagem, mas um resultado normal não afasta a atresia [[cap. 2, p. 1718, 1719]]. O colangiograma feito durante a cirurgia é o padrão para confirmar [[cap. 2, p. 1719]].\n\n> **Na prova:** icterícia com 2 semanas pede bilirrubina direta; acima de 1, a corrida é para afastar atresia biliar.",
+  "correta": "**E: I, II, III, IV e V.** O corte de 1 mg/dL, o quadro clínico, a urgência da atresia e as duas listas de causas têm apoio no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1714, 1716, 1720]].\n\nA perfuração espontânea da via biliar, citada na V, aparece no mesmo livro entre as causas obstrutivas de doença hepática crônica [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 6, p. 1752]]. Na IV, aceite o diagnóstico diferencial e releve o \"virais\" aplicado à toxoplasmose.",
+  "incorretas": {
+   "A": "**I, III e V.** As três estão corretas, mas a lista está incompleta. Deixa de fora o quadro clínico (II) e as causas infecciosas e metabólicas (IV).\n\nExcluir a IV teria consequência prática: galactosemia e tirosinemia são causas de colestase com tratamento próprio, e a investigação deve começar justamente pelas condições tratáveis [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1716]].",
+   "B": "**II e IV.** Traz a clínica e o diferencial, mas descarta o corte laboratorial e a atresia biliar.\n\nÉ a omissão mais perigosa da questão. A atresia responde por 25 a 40% das icterícias colestáticas dos primeiros meses [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1713]] e é a que mais depende de diagnóstico rápido.",
+   "C": "**I, II, III e V.** É a armadilha para quem percebeu que toxoplasmose não é vírus e riscou a IV. O raciocínio é bom, e o gabarito oficial, mesmo assim, aceitou a frase.\n\nO restante da IV confere: citomegalovírus, galactosemia, tirosinemia e fibrose cística constam da tabela de etiologias [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1719, 1720]].",
+   "D": "**I, II e V.** Falta a III, e ela é a mensagem central do tema: operar cedo muda a chance de a bile voltar a fluir.\n\nQuanto mais novo o bebê no diagnóstico, de preferência com menos de 1 mês, maior a probabilidade de sucesso da portoenterostomia [[Tratado SBP, 6ª ed., vol. 1, seção 18, cap. 2, p. 1719]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 18 (Hepatologia), cap. 2 (Colestase na infância) e cap. 6 (Complicações da cirrose)",
+    "pagina": "1713 a 1720 e 1752 da edição digital"
+   },
+   {
+    "livro": "Cloherty and Stark's Manual of Neonatal Care",
+    "edicao": "9ª ed.",
+    "capitulo": "Cap. 26 (Neonatal Hyperbilirubinemia)",
+    "pagina": "390"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "20": {
+  "conceito": "Febre, tosse produtiva, crepitações em um só ponto e gemido. Antes de escolher o nome da doença, descubra em que parte do aparelho respiratório está o problema.\n\n### Quatro lugares possíveis\n\n| Onde está o problema | O que se ouve e se vê |\n|---|---|\n| Via aérea superior | Estridor, rouquidão, tosse ladrante |\n| Via aérea inferior | Sibilos, expiração prolongada |\n| Parênquima pulmonar | ==Gemido, estertores, hipoxemia== |\n| Controle da respiração | Ritmo irregular, respiração superficial, apneia |\n\nEssa divisão está no capítulo de insuficiência respiratória [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 95 a 97]]. O lactente se encaixa na terceira linha: geme, tem crepitações localizadas e satura 90%.\n\n### Para que serve o gemido\n\nEle nasce do fechamento precoce da glote na expiração. O bebê faz isso para ==manter pressão dentro do pulmão== e evitar que os alvéolos fechem [[cap. 3, p. 96]]. É um esforço de defesa, e por isso conta como gravidade.\n\n### Gravidade neste caso\n\nFrequência de 65 por minuto passa do limite de 50 para a idade de 2 a 12 meses [[cap. 3, p. 95]]. Só a taquipneia já sugeriria pneumonia. Aqui há mais:\n\n- gemência e letargia entram na definição de ==pneumonia grave== da Organização Mundial da Saúde [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 3, p. 918]];\n- saturação menor que 92% indica gravidade e internação [[cap. 3, p. 918]];\n- palidez e prostração junto do desconforto reforçam o alerta [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 529]].\n\nExtremidades frias e letargia também obrigam a procurar choque, mesmo com a pressão ainda aceitável. Meça o enchimento capilar e compare os pulsos centrais e periféricos.\n\n### Conduta\n\nOxigênio, acesso venoso, avaliação da perfusão, radiografia e hemocultura antes do antibiótico, sem atrasá-lo. No hospital, entre 2 meses e 5 anos, a escolha inicial é penicilina cristalina ou ampicilina por via venosa [[cap. 30, p. 535]], voltada ao pneumococo.\n\n> **Na prova:** gemido com crepitação localizada é doença do parênquima; sibilo difuso é via aérea inferior; estridor é via aérea superior.",
+  "correta": "**C: pneumonia.** Febre, tosse produtiva e estertores localizados, com queda da saturação, formam o quadro de pneumonia, provavelmente bacteriana. Entre lactentes, a forma bacteriana costuma trazer febre alta, tosse produtiva, toxemia e pouca sibilância [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 527]].\n\nA clínica não define o agente com certeza, e o próprio livro reconhece essa dificuldade [[cap. 30, p. 529]]. O diagnóstico de pneumonia, porém, já é suficiente para tratar.",
+  "incorretas": {
+   "A": "**crupe.** O crupe obstrui a região abaixo das cordas vocais. O quadro típico é tosse ladrante, estridor inspiratório e rouquidão, precedidos de coriza [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 497]].\n\nNada disso foi descrito, e crepitação na base direita vem do pulmão. Seria a resposta se o lactente acordasse à noite com ruído ao inspirar.",
+   "B": "**asma.** Asma é obstrução de via aérea inferior: sibilos, expiração longa e tosse [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 96]]. A ausculta aqui não tem sibilo, e o achado está em um só lado.\n\nA idade também pesa contra. Aos 6 meses, um primeiro episódio de sibilância com sinais virais seria chamado de bronquiolite.",
+   "D": "**bronquiolite.** É a dúvida mais razoável pela idade. Ela aparece como sibilância em menor de 2 anos com sinais de infecção viral [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 511]], com expiração prolongada, sibilos e estertores [[cap. 29, p. 514]].\n\nA diferença está na distribuição: os achados costumam ser difusos. Crepitação restrita à base direita, tosse produtiva e toxemia favorecem consolidação.",
+   "E": "**alteração do controle da respiração.** Nesse grupo, o cérebro ou os músculos falham. A respiração é irregular, superficial ou para, sem esforço [[Pronto-Socorro USP, 4ª ed., cap. 3, p. 97]].\n\nA letargia pode induzir ao erro, mas este bebê faz força: tem tiragem e batimento de asa de nariz a 65 por minuto. A sonolência é consequência da doença, e não a origem."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 3 (Insuficiência respiratória aguda), cap. 28 (Afecções das vias aéreas superiores), cap. 29 (Bronquiolite) e cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "95 a 97, 497, 511, 514, 527, 529 e 535"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 3 (Pneumonias comunitárias)",
+    "pagina": "918 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "21": {
+  "conceito": "A pergunta pede a frase falsa. Quase todas as vantagens listadas são verdadeiras, e o erro está escondido no fim de uma frase que começa muito bem.\n\n### O que a amamentação faz de fato\n\n| Para a criança | Para a mulher |\n|---|---|\n| Menos mortes | Menor risco de câncer de mama, ovário e endométrio |\n| Menos diarreia, otite e infecção respiratória, e casos mais leves | Menor risco de diabetes tipo 2 |\n| Menos obesidade e diabetes | Menor risco de depressão pós-parto |\n| Melhor desenvolvimento cognitivo | ==Mais tempo sem menstruar== |\n\nA família e o Estado gastam menos, e o ambiente é poupado da fabricação e do transporte de fórmulas [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 713, 714]].\n\n### De onde vêm a defesa e o ganho cognitivo\n\nA IgA secretória do leite reflete os germes com que a mãe tem contato, e cobre as mucosas do bebê. Lactoferrina, lisozima, leucócitos e oligossacarídeos completam a proteção [[cap. 1, p. 715, 716]].\n\nOs ==ácidos graxos poli-insaturados de cadeia longa== participam da mielinização e do desenvolvimento visual e cognitivo [[cap. 1, p. 715]]. O DHA e o ARA são os exemplos mais citados.\n\n### Amamentar evita gravidez?\n\nEvita por um tempo, e só com ==três condições juntas== [[Nelson, 22ª ed., cap. 160, p. 1228]]:\n\n1. a menstruação ainda não voltou;\n2. o bebê tem menos de 6 meses;\n3. a amamentação é exclusiva.\n\nQuando uma delas cai, a proteção deixa de ser confiável. O Nelson chama o método de temporário [[cap. 160, p. 1228]]. Aumentar o período sem menstruação é um efeito da lactação; servir como contraceptivo seguro para qualquer mulher que amamenta é outra afirmação, bem maior.\n\n### Na consulta deste bebê\n\nCom 1 mês e 7 dias, o assunto cabe na puericultura. Pergunte se o leite é exclusivo e se a mãe voltou a menstruar. A Caderneta da Criança orienta procurar o serviço de saúde para evitar nova gravidez [[Ministério da Saúde, Caderneta da Criança, Menina, 2020, p. 28]], sem contar apenas com o peito.\n\n> **Na prova:** o leite materno espaça as gestações, mas só protege com amenorreia, menos de 6 meses e amamentação exclusiva.",
+  "correta": "**B: a mãe que amamenta tem involução uterina pós-natal mais rápida, maior catabolismo da gordura corporal depositada na gravidez, redução do risco de câncer de mama, além de ser um meio eficaz e seguro de contracepção, evitando gravidez indesejada.** É a frase falsa, e por isso a resposta.\n\nO começo está certo: a amamentação ajuda o útero a voltar ao tamanho normal, favorece a perda do peso ganho na gravidez e reduz o câncer de mama [[Ministério da Saúde, Caderneta da Criança, Menina, 2020, p. 26]]. O final erra por prometer contracepção sem citar as três condições [[Nelson, 22ª ed., cap. 160, p. 1228]].",
+  "incorretas": {
+   "A": "**desenvolvimento cognitivo, com DHA e ARA.** Afirmação verdadeira. O Tratado lista a promoção do desenvolvimento cognitivo entre os argumentos a favor da amamentação [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 713]].\n\nO mecanismo também confere: os ácidos graxos de cadeia longa entram na formação da mielina [[cap. 1, p. 715]]. Quem marca esta opção costuma desconfiar do detalhe bioquímico, que está correto.",
+   "C": "**amamentar na primeira hora reduz a mortalidade neonatal.** A frase é aceita como verdadeira. A recomendação da Organização Mundial da Saúde e do Ministério é contato pele a pele e mamada na primeira hora, se mãe e bebê estiverem bem [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 717]].\n\nO livro detalha outros ganhos dessa hora, como menos hemorragia materna e menos icterícia, e inclui a queda da mortalidade entre os efeitos gerais da amamentação [[cap. 1, p. 713]].",
+   "D": "**componentes imunológicos, anti-infecciosos e anti-inflamatórios.** Verdadeira. Além de nutrir, o leite traz anticorpos, células e oligossacarídeos que impedem a bactéria de aderir à mucosa e modulam a inflamação [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 716]].\n\nÉ um dos motivos da menor frequência e gravidade de diarreia e infecção respiratória nas crianças amamentadas.",
+   "E": "**benefícios de curto e longo prazo, econômicos e ambientais.** Verdadeira, e resume bem o quadro de argumentos do Tratado: menor custo para a família e para o Estado e preservação do meio ambiente [[Tratado SBP, 6ª ed., vol. 1, seção 9, cap. 1, p. 714]].\n\nO item ambiental surpreende alguns alunos. A produção de substitutos do leite exige indústria, embalagem e transporte."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 9 (Aleitamento materno), cap. 1 (Tópicos básicos em aleitamento materno)",
+    "pagina": "713 a 717 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 160 (Contraception)",
+    "pagina": "1228"
+   },
+   {
+    "livro": "Ministério da Saúde, Caderneta da Criança, Menina",
+    "edicao": "2020",
+    "capitulo": "Amamentando o bebê",
+    "pagina": "26 e 28"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "25": {
+  "conceito": "O enunciado pede a afirmação errada, e a chave é uma conta rápida com a pressão arterial.\n\n### A conta que decide\n\nEntre 1 e 10 anos, há hipotensão quando a pressão sistólica fica abaixo de ==70 + (idade em anos x 2)== [[Urgências e emergências pediátricas 2023 Soperj, cap. 2, p. 35]]. Aos 8 anos, o limite é 86 mmHg. Este menino tem 82.\n\nEle está, portanto, em choque ==hipotensivo==, a fase em que a compensação falhou. Os pulsos finos, o enchimento de 5 segundos, a sonolência e a pouca urina já mostravam a má perfusão. A pressão baixa é o sinal que chega por último, e por isso indica gravidade.\n\n### Por que cardiogênico\n\n| Achado | O que significa |\n|---|---|\n| Suor frio, pulsos finos, oligúria | Baixo débito |\n| Estertores nos dois pulmões depois do volume | Congestão pulmonar |\n| Fígado que passou a ser palpável | Congestão sistêmica |\n| Piora com 20 mL/kg | Coração sem reserva para mais volume |\n\nFrio e úmido é o perfil de contratilidade reduzida com enchimento elevado [[cap. 8, p. 84]].\n\n### De onde veio\n\nSeis dias de febre, conjuntivite sem pus, exantema e dor abdominal, 4 semanas depois da COVID-19, levam à ==síndrome inflamatória multissistêmica pediátrica== (SIM-P). Ela costuma surgir de 2 a 6 semanas após a infecção, e o choque acompanha de 32 a 76% dos casos [[cap. 31, p. 322]].\n\n### O que fazer\n\n1. Suspender a expansão rápida. No choque cardiogênico, o volume é de 5 a 10 mL/kg por vez, com reavaliação [[cap. 8, p. 88]].\n2. Dar oxigênio e pressão positiva. Se for intubar, o ideal é já ter o inotrópico correndo, porque os sedativos podem derrubar a pressão [[cap. 8, p. 88]].\n3. Iniciar droga vasoativa. Com disfunção ventricular na SIM-P, a adrenalina é a primeira escolha, e a milrinona pode ser associada nos casos graves [[cap. 31, p. 331]].\n4. Usar diurético para o edema pulmonar, com cuidado enquanto houver hipotensão.\n5. Tratar a inflamação com imunoglobulina e corticoide [[cap. 31, p. 331]].\n\n> **Na prova:** calcule 70 + 2 x idade antes de aceitar a palavra \"normotenso\".",
+  "correta": "**C: trata-se de provável quadro de choque cardiogênico, com paciente normotenso, sendo necessária intubação orotraqueal imediata, ventilação mecânica invasiva, medidas anti-congestivas e posteriormente avaliação da necessidade de droga vasoativa.** É a frase falsa. A sistólica de 82 mmHg está abaixo do limite de 86 para 8 anos [[Urgências e emergências pediátricas 2023 Soperj, cap. 2, p. 35]].\n\nHá um segundo erro: deixar a droga vasoativa para depois. Ela é indicada assim que surgem sinais de sobrecarga de volume, sem esperar completar a expansão [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 135]].",
+  "incorretas": {
+   "A": "**choque cardiogênico, hipotensivo, com intubação, medidas anticongestivas e aminas.** Verdadeira na classificação e no conjunto do tratamento. Compare com a frase do gabarito: muda o estado da pressão e o momento da droga.\n\nUma ressalva de ordem: o livro prefere iniciar o inotrópico antes da intubação, para evitar queda da pressão com os sedativos [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 88]].",
+   "B": "**ECG, ecocardiograma, proBNP, troponina, CPK e CK-MB.** Verdadeira. O ecocardiograma mede a disfunção, o eletrocardiograma procura arritmia e isquemia, e os marcadores mostram lesão e sobrecarga [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 87, 88]].\n\nPara acompanhar, repita troponina e NT-proBNP. O aumento de CK-MB não se associa à piora da lesão, e por isso ela não precisa ser seriada [[cap. 8, p. 87]].",
+   "D": "**KAWASAKI, choque tóxico e ativação macrofágica no diferencial.** Verdadeira. A SIM-P divide aspectos com a doença de KAWASAKI, a sepse e a síndrome de ativação macrofágica [[Pronto-Socorro USP, 4ª ed., cap. 43, p. 756]].\n\nO choque tóxico merece destaque porque pede antibiótico. O livro da Soperj o coloca entre os principais diagnósticos diferenciais [[Urgências e emergências pediátricas 2023 Soperj, cap. 31, p. 328]].",
+   "E": "**milrinona e dobutamina no choque cardiogênico.** Verdadeira quanto ao uso: as duas são indicadas para melhorar a contração e reduzir a resistência vascular [[Urgências e emergências pediátricas 2023 Soperj, cap. 8, p. 90]].\n\nO termo \"amina\" só é exato para a dobutamina. A milrinona age inibindo uma fosfodiesterase [[UTI Pediátrica, 1ª ed., cap. 5, p. 99]]. A banca aceitou a linguagem de plantão, e isso não torna a frase falsa."
+  },
+  "referencias": [
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 2 (Abordagem do paciente grave na emergência), cap. 8 (Choque) e cap. 31 (Síndrome inflamatória multissistêmica e doença de Kawasaki)",
+    "pagina": "35, 84, 87, 88, 90, 322, 328 e 331"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque) e cap. 43 (Covid-19)",
+    "pagina": "135 e 756"
+   },
+   {
+    "livro": "UTI Pediátrica, Santa Casa de São Paulo",
+    "edicao": "1ª ed. (2015)",
+    "capitulo": "Cap. 5 (Choque)",
+    "pagina": "99"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "28": {
+  "conceito": "Carga viral indetectável muda a via de parto e o esquema de remédio do bebê. Não muda a regra do leite no Brasil.\n\n### Qual é o risco deste recém-nascido?\n\nA mãe usa antirretroviral desde a primeira metade da gestação, aderiu bem e está com carga indetectável no terceiro trimestre. Os três itens juntos definem ==baixo risco== de exposição [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 118]]. Basta um falhar para o risco virar alto.\n\n| Risco | Esquema a partir de 37 semanas | Duração |\n|---|---|---|\n| Baixo | Zidovudina (AZT) | 28 dias |\n| Alto | AZT, lamivudina e raltegravir | 28 dias |\n\nO Tratado traz a mesma divisão [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 12, p. 1938]].\n\n### Na sala de parto, em ordem\n\n1. Clampear o cordão logo, sem ordenha.\n2. Dar banho em água corrente e limpar sangue e secreções com compressa macia.\n3. Aspirar vias aéreas só se necessário, sem ferir a mucosa.\n4. Colocar o bebê junto da mãe assim que possível.\n5. Colher sangue periférico para carga viral, e nunca do cordão.\n6. Começar o AZT ainda na sala, de preferência nas ==primeiras 4 horas== [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 115, 116, 117]].\n\nA coleta deve vir antes do remédio, mas não pode atrasá-lo. Se o laboratório demorar, a primeira dose segue sem esperar o resultado.\n\n### Por que não amamentar\n\nO tratamento materno ==não controla a eliminação do vírus pelo leite== nem garante proteção [[p. 123]]. A mãe recebe cabergolina para inibir a lactação, e a criança tem direito à fórmula pelo menos até os 6 meses [[p. 116, 123]].\n\nAmamentação por outra mulher, alimentação mista e leite pasteurizado em casa também são contraindicados [[p. 123]].\n\n### Uma diferença entre países\n\nNos Estados Unidos, o Red Book 2024 já apoia a mãe com carga suprimida e boa adesão que deseja amamentar, com plano de acompanhamento [[Red Book 2024, p. 502]]. Para prova e prática brasileiras, vale o protocolo nacional. Se a mãe perguntar, explique a diferença com franqueza e sem julgamento.\n\n> **Na prova:** mãe com HIV no Brasil não amamenta, mesmo indetectável; o contato com o bebê é livre.",
+  "correta": "**B: o RN será o mais precocemente possível colocado junto à mãe e poderá mamar já que a mãe está seguindo todas as recomendações preconizadas e tem carga viral negativa.** É a conduta errada, pedida pelo \"exceto\".\n\nRepare que a frase mistura um acerto e um erro. Ficar junto da mãe cedo é recomendado [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 116]]. Mamar, não: a orientação vale para toda puérpera com HIV, sem exceção para carga indetectável [[p. 123]].",
+  "incorretas": {
+   "A": "**banho imediato, com remoção cuidadosa de secreções.** Conduta correta. O banho é feito ainda na sala de parto, de preferência com água corrente, para retirar sangue e secreções maternas [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 115]].\n\nA palavra \"cuidadosa\" importa: ferir a pele ou a mucosa abriria uma porta de entrada. No recém-nascido sem exposição ao HIV, essa pressa pelo banho não existe.",
+   "C": "**AZT xarope ainda na sala de parto, nas primeiras 4 horas.** Conduta correta. Toda criança exposta recebe profilaxia, iniciada o mais cedo possível [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 117, 118]].\n\nComo o risco aqui é baixo, basta o AZT por 28 dias. Depois de 48 horas de vida, o início passa a ser decidido caso a caso [[p. 118]].",
+   "D": "**coleta de carga viral em sangue periférico.** Conduta correta. A primeira amostra é colhida logo após o nascimento em todas as crianças expostas [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 116]].\n\nO sangue do cordão não serve, porque pode conter sangue da mãe. Sorologia nesse momento também não ajudaria: os anticorpos maternos atravessam a placenta.",
+   "E": "**fórmula infantil obrigatória, com aleitamento contraindicado.** Conduta correta no protocolo brasileiro. O leite materno é substituído por fórmula até os 6 meses [[Ministério da Saúde, PCDT da Transmissão Vertical, 2022, p. 116]].\n\nLeite humano pasteurizado de banco credenciado pode ser usado em situações como prematuridade [[p. 116]]. O que se evita é o leite da própria mãe e o de outra nutriz."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, PCDT da Transmissão Vertical",
+    "edicao": "2022",
+    "capitulo": "Manejo clínico do recém-nascido exposto ao HIV e amamentação nas mulheres vivendo com HIV",
+    "pagina": "115 a 118 e 123"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 20 (Infectologia), cap. 12 (Aids)",
+    "pagina": "1938 da edição digital"
+   },
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024",
+    "capitulo": "Human Immunodeficiency Virus Infection",
+    "pagina": "502"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "29": {
+  "conceito": "Três perguntas resolvem a questão: há quantos dias, com ou sem sangue, e quanto de água foi perdido.\n\n### 1. Há quantos dias?\n\n| Nome | Duração |\n|---|---|\n| Diarreia aguda | Até 14 dias |\n| Diarreia persistente | ==Mais de 14 dias== |\n\nCom 12 dias, ela ainda está no grupo agudo [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1568, 1573]]. Alguns autores chamam de \"prolongada\" a que passa de 7 dias sem chegar a 14 [[cap. 4, p. 1573]], um aviso de que vale vigiar a evolução. Conte os dias a partir da primeira evacuação líquida, e não da data da consulta.\n\n### 2. Tem sangue?\n\nTem, com muco. Isso é ==disenteria== [[cap. 4, p. 1568]]. A Shigella é a principal hipótese [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]].\n\n### 3. Está desidratada? Quanto?\n\nIrritação, olhos encovados, boca seca e choro sem lágrimas somam mais de dois sinais. Portanto, há desidratação.\n\nPara ser grave, seria preciso pelo menos um sinal de perfusão ruim: letargia ou coma, incapacidade de beber, ou pulso fraco ou ausente [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]]. Nenhum foi descrito. Ela recebe o ==plano B==. Procure ativamente esses sinais no exame, porque são eles que mudam a via de reposição.\n\n### O plano B na prática\n\n- Sais de reidratação oral, 50 a 100 mL/kg em 4 a 6 horas, na unidade e sob supervisão.\n- Vômitos persistentes: ondansetrona e, se preciso, sonda nasogástrica, com 20 mL/kg por hora.\n- Hidratada e aceitando alimento: passa ao plano A [[cap. 4, p. 1572]].\n\nO tempo de \"3 a 4 horas\" citado na questão é um pouco menor que o do Ministério, que usa 4 a 6 horas [[Ministério da Saúde, Manejo do paciente com diarreia, p. 1]]. Isso não muda a resposta.\n\n### Antibiótico e zinco\n\nSangue nas fezes ==com comprometimento do estado geral== indica antibiótico. Até 10 anos, a escolha é azitromicina por 5 dias, com ceftriaxona como alternativa [[Ministério da Saúde, Manejo do paciente com diarreia, p. 1]]. O zinco entra nos menores de 5 anos.\n\n> **Na prova:** até 14 dias é aguda; irritada bebe soro, letárgica recebe veia.",
+  "correta": "**E: pode-se classificar como quadro de diarreia aguda, com disenteria e desidratação moderada, indicando-se reposição supervisionada na unidade de saúde de sais de rehidratação por via oral, em 3 a 4 h ou, em caso de vômitos frequentes, por sonda nasogástrica, em 4 a 6h. Há necessidade de iniciar antibiótico, pois paciente com sangue nas fezes e sinais de toxemia.** Acerta as três classificações e a conduta: reidratação supervisionada, com sonda se houver vômitos [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1572]].\n\nO antibiótico se justifica por sangue, febre e queda do estado geral [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 272]].",
+  "incorretas": {
+   "A": "**diarreia persistente por passar de 10 dias, com desidratação leve.** O corte está errado. Persistente é a que ultrapassa 14 dias [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1568]].\n\nA gravidade também foi subestimada: são vários sinais ao mesmo tempo, com pouca urina há 6 horas. Se a criança voltasse na semana seguinte ainda com diarreia, a palavra \"persistente\" passaria a caber.",
+   "B": "**diarreia crônica, com desidratação moderada.** Acerta a desidratação e erra o tempo por larga margem. Doze dias não ultrapassam sequer o limite da forma persistente.\n\nVírus, bactérias e protozoários são causas da diarreia aguda [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 266]]. A frase descreve as causas de um quadro e dá o nome de outro.",
+   "C": "**aguda com disenteria, sem desidratação, com antiperistáltico e tratamento em casa.** O começo está certo e o resto é perigoso. Há desidratação evidente, e mandar para casa seria usar o plano A em quem precisa do B.\n\nAntiperistálticos como a loperamida não são recomendados: aumentam a gravidade e as complicações, sobretudo na diarreia invasiva [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1573]].",
+   "D": "**persistente, com desidratação grave, internação e hidratação venosa.** É o exagero na outra direção. A criança está agitada, sem letargia e sem descrição de pulso fraco, e por isso não preenche desidratação grave [[Tratado SBP, 6ª ed., vol. 1, seção 17, cap. 4, p. 1571]].\n\nA bactéria invasiva é uma boa hipótese. A veia entraria se houvesse choque, alteração da consciência ou falha da via oral e da sonda [[Urgências e emergências pediátricas 2023 Soperj, cap. 25, p. 271]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 17 (Gastroenterologia), cap. 4 (Diarreia aguda e persistente)",
+    "pagina": "1568 a 1573 da edição digital"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 25 (Gastroenterite aguda)",
+    "pagina": "266, 271 e 272"
+   },
+   {
+    "livro": "Ministério da Saúde, Manejo do paciente com diarreia",
+    "edicao": "cartaz",
+    "capitulo": "Planos A, B e C e disenteria",
+    "pagina": "1"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "31": {
+  "conceito": "Duas das cinco frases têm erro de uma linha só. Quem lê a BCG depressa deixa passar a via de aplicação e a revacinação.\n\n### A vacina em poucas linhas\n\nBacilo vivo atenuado de Mycobacterium bovis, em dose única, ao nascer, ainda na maternidade. A via é ==intradérmica==, na inserção do deltoide direito [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 9, 10]]. Com menos de 2.000 g, espera-se o ganho de peso [[p. 10]].\n\nEla protege contra as formas graves, miliar e meníngea. Também é indicada a contatos domiciliares de pessoas com hanseníase [[p. 9]].\n\n### O que acontece no braço\n\n| Semanas após a dose | Lesão |\n|---|---|\n| 1ª à 2ª | Mancha avermelhada e endurecida |\n| 3ª à 4ª | Pústula e crosta |\n| 4ª à 5ª | Úlcera de 4 a 10 mm |\n| 6ª à 12ª | Cicatriz de 4 a 7 mm |\n\nO processo pode se estender, raramente, até a 24ª semana. A lesão pode até reaparecer depois de cicatrizada [[Ministério da Saúde, Manual de Vigilância Epidemiológica de Eventos Adversos Pós-Vacinação, 2ª ed., p. 33]]. A família deve saber que não se cobre nem se passa pomada.\n\n### E quando não fica cicatriz?\n\nCerca de ==10% das crianças vacinadas quando bebês não têm a marca== [[Red Book 2024, p. 196]]. Isso não prova falha da vacina, e ==não se revacina== [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 12]].\n\nExiste uma exceção: dose inválida percebida na hora, como vacina vencida ou líquido que vazou. Aí se observa por 3 meses e, sem cicatriz, repete-se [[p. 12]].\n\n### Reação normal ou evento adverso?\n\nGânglio axilar de até 3 cm, firme e sem pus aparece em até 10% e some sozinho [[Ministério da Saúde, Manual de Vigilância Epidemiológica de Eventos Adversos Pós-Vacinação, 2ª ed., p. 34]]. Passou de 3 cm, supurou, ou a úlcera ultrapassou 1 cm: notifique e acompanhe.\n\nA causa mais comum desses eventos locais é ==técnica incorreta== [[p. 34]]. Cepa, quantidade de bacilos e imunodepressão da criança também influem [[p. 34]].\n\n> **Na prova:** BCG é intradérmica, e a falta de cicatriz não pede nova dose.",
+  "correta": "**E: II, IV e V.** A II reproduz os prazos do Manual do Ministério, inclusive a recorrência da lesão [[Ministério da Saúde, Manual de Vigilância Epidemiológica de Eventos Adversos Pós-Vacinação, 2ª ed., p. 33]]. A V também: eventos locais costumam vir da técnica [[p. 34]].\n\nA IV confere com os 10% sem cicatriz e com a norma de não revacinar. O Tratado diz o mesmo sobre repetir a dose [[Tratado SBP, 6ª ed., vol. 2, seção 21, cap. 1, p. 25]].",
+  "incorretas": {
+   "A": "**I, IV e V.** A IV e a V estão corretas. A I erra em uma palavra: diz subcutânea, quando a aplicação é intradérmica [[Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 10]].\n\nO engano tem consequência. A via intradérmica dá melhor resposta e mais segurança, segundo o calendário [[p. 10]]. O restante da I está certo, e por isso ela engana.",
+   "B": "**I, III e V.** Reúne justamente as duas frases falsas. Além da via errada na I, a III manda revacinar quem não formou cicatriz até os 6 meses.\n\nEssa era a orientação antiga. Hoje a recomendação foi retirada, e o Tratado confirma que não se revacina mesmo sem reação após o sexto mês [[Tratado SBP, 6ª ed., vol. 1, seção 20, cap. 22, p. 2047]].",
+   "C": "**I, II e IV.** A II e a IV são verdadeiras, mas a I continua falsa pela via subcutânea.\n\nFalta também a V, que é correta. Saber que a técnica explica a maioria das úlceras grandes e dos abscessos evita investigar imunodeficiência em todo bebê com reação local.",
+   "D": "**II, III e V.** Troca a IV pela III, e as duas se contradizem. Se 10% não têm cicatriz e isso não indica falta de proteção, não há motivo para revacinar por esse critério.\n\nA sequência mancha, pústula, úlcera e cicatriz descrita na III está certa [[Ministério da Saúde, Manual de Vigilância Epidemiológica de Eventos Adversos Pós-Vacinação, 2ª ed., p. 33]]. O erro está só na conduta do final."
+  },
+  "referencias": [
+   {
+    "livro": "Ministério da Saúde, Calendário Nacional de Vacinação",
+    "edicao": "2026",
+    "capitulo": "Vacina BCG",
+    "pagina": "9, 10 e 12"
+   },
+   {
+    "livro": "Ministério da Saúde, Manual de Vigilância Epidemiológica de Eventos Adversos Pós-Vacinação",
+    "edicao": "2ª ed. (2008)",
+    "capitulo": "Cap. 3 (Vacina contra tuberculose, BCG)",
+    "pagina": "33 e 34"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1 e vol. 2",
+    "capitulo": "Seção 20 (Infectologia), cap. 22 (Tuberculose), e seção 21 (Imunizações), cap. 1 (Vacinação da criança)",
+    "pagina": "2047 (vol. 1) e 25 (vol. 2) da edição digital"
+   },
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024",
+    "capitulo": "Avaliação de tuberculose em imigrantes, refugiados e adotados",
+    "pagina": "196"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "32": {
+  "alerta": "**Ponto de atenção:** a orientação da SBP de 2024 trata como falha da drenagem a febre que persiste ou aumenta depois de 72 horas com dreno [[SBP, Pneumonias Adquiridas na Comunidade Complicadas, 2024, p. 13]]. Este menino está no 4º dia. Manter a penicilina continua sendo a melhor opção da lista, mas na prática a febre pede também conferir o dreno e avaliar o líquido restante com ultrassom.",
+  "conceito": "Dois dados puxam para lados opostos: a febre continua, e a criança melhorou muito. Qual pesa mais?\n\n### O tratamento está certo?\n\nEstá. O pneumococo é o agente mais frequente do derrame pleural na criança, com 64% dos casos em uma série brasileira [[Santa Casa, 2ª ed., cap. 42, p. 538]]. A hemocultura confirmou justamente esse agente.\n\nA penicilina cristalina ou a ampicilina são, em geral, as ==drogas de escolha== [[Tratado SBP, 6ª ed., vol. 2, seção 29, cap. 4, p. 930]]. O pus foi drenado, que é a outra metade do tratamento.\n\n### Por que ainda há febre?\n\nA banca sustenta que a febre dura mais quando há derrame. Os livros consultados não trazem essa frase com um prazo definido, mas também não mandam trocar o antibiótico só pela febre. O que orienta a conduta é o conjunto: temperatura, disposição, respiração e funcionamento do dreno.\n\n| O que se vê | Leitura | Conduta |\n|---|---|---|\n| Febre baixa, bom estado geral, dreno funcionando | Evolução esperada | Manter e vigiar |\n| Febre que persiste ou sobe, dreno com pouco débito | Drenagem ineficaz | Ultrassom e revisão do dreno |\n| Piora respiratória ou toxemia | Falha do tratamento | Reavaliar tudo |\n\n### Antes de trocar o antibiótico\n\nO erro mais comum é culpar o remédio. Quem tem febre após a drenagem deve ter primeiro a ==eficácia do dreno avaliada==: obstrução, posição e lojas de pus [[Santa Casa, 2ª ed., cap. 42, p. 540]]. Trocar ou somar drenos sem esse estudo também é erro frequente [[cap. 42, p. 540]].\n\nSe houver septações, os caminhos são fibrinolítico ou videotoracoscopia [[Pronto-Socorro USP, 4ª ed., cap. 30, p. 539]].\n\nPor isso, à beira do leito, confira se a coluna do selo d'água oscila, quanto drenou nas últimas 24 horas e se o curativo está íntegro. São dados que não custam nada e mudam a decisão.\n\n### Quanto tempo tratar?\n\nNo pneumococo, em geral ==10 a 14 dias== [[cap. 30, p. 539]]. Quatro dias são o começo do curso, e a duração final depende da resposta.\n\n> **Na prova:** pneumococo identificado, dreno feito e criança melhorando: não troque o que está funcionando.",
+  "correta": "**D: manter a penicilina cristalina pois crianças com derrame pleural podem ter febre por período mais prolongado.** O agente foi identificado, a penicilina é escolha para ele, a drenagem foi feita e o estado geral melhorou.\n\nO livro da Santa Casa pede avaliar a drenagem antes de uma \"troca desnecessária de antibióticos\" [[Santa Casa, 2ª ed., cap. 42, p. 540]]. Confira o antibiograma quando ele chegar.",
+  "incorretas": {
+   "A": "**TC e antibiótico mais amplo para germe hospitalar.** A infecção veio de casa e já tem dono: pneumococo na hemocultura. Não há germe hospitalar a cobrir.\n\nA tomografia tem indicação excepcional, no derrame complicado ou no planejamento cirúrgico [[Santa Casa, 2ª ed., cap. 42, p. 539]]. Para procurar líquido residual, o ultrassom resolve sem radiação.",
+   "B": "**TC, troca do dreno e ceftriaxona associada.** São três medidas para uma criança que está melhorando. Trocar dreno só faz sentido se ele estiver obstruído ou mal posicionado, o que se verifica antes [[Santa Casa, 2ª ed., cap. 42, p. 540]].\n\nSomar ceftriaxona à penicilina coloca dois betalactâmicos contra o mesmo pneumococo, sem ganho previsível.",
+   "C": "**cefalosporina com ação em Pseudomonas.** Essa bactéria não foi isolada e não é agente habitual da pneumonia adquirida na comunidade em criança saudável. Os principais são pneumococo, Haemophilus influenzae e Staphylococcus aureus [[Santa Casa, 2ª ed., cap. 42, p. 538]].\n\nA troca ampliaria o espectro sem alvo e favoreceria resistência.",
+   "E": "**vancomicina para sinergismo.** A vancomicina não entra para reforçar a penicilina. Ela é reservada a situações como a falta de melhora clínica com ceftriaxona após 48 horas em casos graves [[Santa Casa, 2ª ed., cap. 42, p. 538]].\n\nAqui há melhora importante. Usá-la seria expor o rim a um risco sem necessidade."
+  },
+  "referencias": [
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 42 (Pneumonia)",
+    "pagina": "538 a 540 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 29 (Pneumologia), cap. 4 (Derrame pleural)",
+    "pagina": "930 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 30 (Pneumonias agudas e complicações)",
+    "pagina": "539"
+   },
+   {
+    "livro": "SBP, Pneumonias Adquiridas na Comunidade Complicadas",
+    "edicao": "2024",
+    "capitulo": "Tratamento cirúrgico",
+    "pagina": "13"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "33": {
+  "alerta": "**Cuidado na prática:** o corticoide alivia a compressão, mas pode desencadear lise tumoral e dificultar o diagnóstico do linfoma. O Tratado da SBP orienta não usá-lo onde não houver familiaridade com o manejo dessa síndrome e pede avaliação de oncologista, nefrologista e intensivista pediátricos [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, p. 655]]. A opção certa fala em internar e tratar, e não em prescrever no pronto atendimento e mandar para casa.",
+  "conceito": "Falta de ar que piora ao deitar, com veias do pescoço cheias e mediastino alargado, é emergência antes de ser diagnóstico oncológico.\n\n### O que está sendo apertado\n\nA ==veia cava superior== tem parede fina e pressão baixa. Um tumor ao lado a fecha com facilidade [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1262]].\n\n| Estrutura comprimida | O que aparece |\n|---|---|\n| Veia cava superior | Veias dilatadas, edema de face, cefaleia |\n| Traqueia e brônquios | Tosse, ortopneia, estridor |\n\nEste adolescente tem sinais das duas colunas. Quando a traqueia participa, o nome é ==síndrome do mediastino superior== [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, p. 654]].\n\nA piora ao deitar tem explicação simples: deitado, o peso da massa recai sobre a veia e a via aérea. Sentado ele respira melhor, e é assim que deve ser transportado.\n\n### Quem costuma ser o culpado\n\nNa criança, as neoplasias respondem por 90% dos casos, e dois terços delas são linfomas e leucemias [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1263]]. Três meses de perda de peso, febre e cansaço apontam nessa direção. Palpe gânglios, fígado e baço, e peça hemograma, que pode já mostrar uma leucemia.\n\n### As primeiras horas\n\n1. Unidade de terapia intensiva, com oximetria contínua.\n2. Cabeceira elevada, de 15 a 30 graus. ==Não deite o paciente==: a posição supina pode fechar a via aérea e causar parada [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, p. 654]].\n3. Acesso venoso nos membros inferiores [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1264]].\n4. Evitar anestesia geral para biópsia [[Santa Casa, 2ª ed., cap. 54, p. 676]].\n5. Buscar material pelo caminho menos invasivo: sangue, medula, líquido pleural ou gânglio periférico [[cap. 54, p. 676]].\n\n### E o corticoide?\n\nÉ opção para reduzir depressa a massa nas doenças linfoides, ao lado da radioterapia [[Pronto-Socorro USP, 4ª ed., cap. 66, p. 1264]]. No risco de morte iminente, o tratamento começa ==mesmo sem a amostra== [[Santa Casa, 2ª ed., cap. 54, p. 676]].\n\n> **Na prova:** massa no mediastino com ortopneia interna já, sentado, e não vai para o ambulatório.",
+  "correta": "**A: solicitar imediata internação para realização de corticosteróide, pois se trata de síndrome da v. cava superior.** É a única opção que junta o diagnóstico certo, a internação imediata e um tratamento que reduz a massa.\n\nA prednisona isolada pode aliviar a compressão tanto quanto a quimioterapia combinada [[Santa Casa, 2ª ed., cap. 54, p. 676]]. Colher material antes, se der tempo e for seguro.",
+  "incorretas": {
+   "B": "**ambulatório de oncologia para quimioterapia de emergência.** O diagnóstico está certo e o lugar está errado. Quimioterapia de emergência e ambulatório não combinam em quem não consegue respirar deitado.\n\nSão indispensáveis as medidas de suporte de terapia intensiva, instituídas com prioridade [[Santa Casa, 2ª ed., cap. 54, p. 676]]. O transporte também precisa de equipe preparada para a via aérea.",
+   "C": "**aguardar o especialista na UPA com oxigênio.** Monitorar e dar oxigênio está certo como ponte. O erro é parar aí. A obstrução pode se agravar de repente, e a unidade não tem terapia intensiva nem oncologia.\n\nO contato com o especialista deve acontecer durante a transferência, e não no lugar dela.",
+   "D": "**vincristina IV por síndrome de lise tumoral.** A lise tumoral é um distúrbio do sangue: ácido úrico, fósforo e potássio altos [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, p. 653]]. Nada disso foi descrito, e o quadro é de compressão.\n\nAlém disso, quimioterapia não trata lise tumoral. Em geral, é o que a provoca, 12 a 72 horas após o início [[cap. 10, p. 653]].",
+   "E": "**ciclofosfamida no ambulatório por lise tumoral.** Soma dois erros: o nome da síndrome e o local do tratamento.\n\nA lise é um risco futuro deste paciente, e massa no mediastino está entre os fatores associados [[Tratado SBP, 6ª ed., vol. 2, seção 26, cap. 10, p. 653]]. Por isso, dose ácido úrico, potássio, fósforo, cálcio e função renal antes de tratar."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 26 (Oncologia), cap. 10 (Emergências oncológicas)",
+    "pagina": "653 a 655 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 66 (Emergências oncológicas)",
+    "pagina": "1262 a 1264"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 54 (Síndrome de veia cava superior e síndrome mediastinal superior)",
+    "pagina": "676 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "34": {
+  "alerta": "**O conceito mudou depois desta prova:** desde 2024, a sepse pediátrica é definida pelo escore Phoenix, com pelo menos 2 pontos de disfunção respiratória, cardiovascular, neurológica ou da coagulação em quem tem suspeita de infecção [[Nelson, 22ª ed., cap. 85, p. 600]]. A síndrome de resposta inflamatória sistêmica deixou de definir sepse. O gabarito não muda, porque o que se cobra aqui é reconhecer a gravidade e agir na primeira hora.",
+  "conceito": "O pai aponta a febre. O examinador precisa apontar a pele vermelha sobre o trajeto da válvula.\n\n### Montando o caso\n\n- **Foco:** eritema e dor ao longo da ==derivação ventrículo-peritoneal==. Vermelhidão junto à válvula está entre os bons sinais de complicação [[Pronto-Socorro USP, 4ª ed., cap. 79, p. 1500]].\n- **Resposta do corpo:** 39 °C, 50 respirações e 150 batimentos por minuto. Entre 1 e 5 anos, os cortes são 22 e 140 [[Urgências e emergências pediátricas 2023 Soperj, cap. 37, p. 386]].\n- **Perfusão:** enchimento de 3 segundos, no limite, com mucosas secas e mal estado geral.\n- **Pressão:** 93 mmHg de sistólica, normal para 4 anos.\n\n==Pressão normal não afasta gravidade.== Na criança ela cai tarde. O Glasgow de 13 também conta: esta criança já não está com a consciência normal, ao contrário do que diz a última afirmativa.\n\nOs vômitos podem ter tirado algum volume. Mas quem explica febre alta, dor no trajeto e irritabilidade ao mesmo tempo é a infecção.\n\n### A primeira hora\n\n| Quando | O quê |\n|---|---|\n| Logo ao chegar | Monitor, oxigênio, dois acessos periféricos |\n| Sem veia em cerca de 90 segundos | Via ==intraóssea== |\n| Junto com o acesso | Glicemia, lactato, culturas e função dos órgãos |\n| Em seguida | Cristaloide em alíquotas, reavaliando congestão |\n| Até 1 hora, se houver choque | Antibiótico |\n\nO acesso e a ordem das medidas estão no livro da Soperj [[cap. 37, p. 388]]. Na sepse sem choque e com diagnóstico incerto, tolera-se até 3 horas para o antibiótico [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 134]]. Aqui o foco é claro, e não há motivo para esperar.\n\n### E o liquor?\n\nÉ colhido pelo neurocirurgião, por punção do ==reservatório da válvula== [[cap. 79, p. 1500, 1501]]. O antibiótico ==não espera o resultado==. Deve cobrir Staphylococcus aureus, Staphylococcus epidermidis e bacilos Gram-negativos [[cap. 79, p. 1501]].\n\nAlém da punção, a investigação inclui tomografia de crânio e radiografia do trajeto, para ver se o sistema quebrou ou obstruiu [[cap. 79, p. 1500]]. Tomografia sem mudança não exclui mau funcionamento [[cap. 79, p. 1501]].\n\nConfirmada a ventriculite, o tratamento inclui derivação externa e antibiótico venoso [[cap. 79, p. 1501]].\n\n> **Na prova:** febre com pele vermelha sobre a válvula é infecção da válvula até prova em contrário.",
+  "correta": "**D: F, V, V, F, V, F.** O choque não é hipovolêmico simples (F). Monitor, oxigênio e acesso vêm primeiro (V). Os exames são colhidos logo (V).\n\nEsperar a cultura para dar antibiótico é erro grave (F). A primeira dose na 1ª hora está certa (V) [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 134]]. Dispensar volume só porque a pressão está normal é falso (F): decide-se pela perfusão.",
+  "incorretas": {
+   "A": "**F, V, F, V, V, V.** Acerta a 1ª, a 2ª e a 5ª. Erra ao negar os exames da sepse, que mostram a disfunção dos órgãos.\n\nTambém aceita a 4ª frase, que adia o antibiótico até a cultura definitiva. Atrasos se associam a mais mortes e disfunção orgânica [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 134]]. E aceita dispensar volume apesar da criança mal perfundida.",
+   "B": "**V, F, V, F, F, V.** Começa chamando de choque hipovolêmico. Os vômitos são eventuais e não explicam 40 °C nem a pele vermelha sobre o cateter.\n\nNega ainda a monitorização e o acesso iniciais e o antibiótico na primeira hora, as duas medidas mais urgentes da lista. Ficam certas apenas a 3ª e a 4ª posições.",
+   "C": "**F, F, V, V, F, F.** A 1ª, a 3ª e a 6ª estão certas. O problema é a troca no meio: nega oxigênio e acesso nos primeiros 15 minutos e o antibiótico precoce, e aceita esperar culturas.\n\nNa prática, essa sequência deixaria a criança dias sem tratamento, já que uma cultura definitiva não sai em horas.",
+   "E": "**V, F, F, F, V, V.** Só a 4ª e a 5ª posições estão corretas. Há uma contradição: a 1ª diz que repor volume é prioridade, e a 6ª diz que o volume é dispensável.\n\nO volume é dado em alíquotas de 10 a 20 mL/kg, com busca de crepitações e fígado aumentado a cada etapa [[Pronto-Socorro USP, 4ª ed., cap. 5, p. 133]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 5 (Choque) e cap. 79 (Cuidado de crianças com necessidades especiais)",
+    "pagina": "133, 134, 1500 e 1501"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 37 (Sepse e choque séptico)",
+    "pagina": "386 e 388"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 85 (Shock)",
+    "pagina": "600"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "35": {
+  "conceito": "A mãe viu a pior cena da vida dela. O pediatra, ao examinar um menino hígido e já acordado, vê na maioria das vezes um evento benigno.\n\n### Quem tem crise febril\n\nCriança sem doença neurológica, com febre, sem infecção do sistema nervoso central e sem crise anterior sem febre. A faixa clássica vai de ==6 a 60 meses==, com pico entre 12 e 18 meses [[Tratado SBP, 6ª ed., vol. 1, seção 3, cap. 13, p. 266]]. Aos 22 meses, este menino está dentro dela.\n\nA crise costuma vir ==na subida rápida da temperatura==, na maior parte das vezes nas primeiras 24 horas de febre [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290]].\n\n### Simples ou complexa?\n\n| | Simples | Complexa |\n|---|---|---|\n| Tipo | Generalizada | Focal |\n| Duração | Menos de 15 minutos | Mais de 15 minutos |\n| Repete em 24 horas | Não | Pode repetir |\n\nBasta um critério da segunda coluna para chamar de complexa [[cap. 1, p. 290]]. O enunciado não conta a duração nem o tipo, e essas são as primeiras perguntas à mãe. Peça que ela imite o movimento e diga se foi dos dois lados.\n\n### Vai acontecer de novo?\n\nCerca de 30% repetem. Os três fatores maiores de recorrência são [[Nelson, 22ª ed., cap. 633, p. 3595]]:\n\n- idade menor que 1 ano;\n- ==febre há menos de 24 horas== antes da crise;\n- ==febre baixa==, entre 38 e 39 °C.\n\nFaz sentido: quem convulsiona com pouca febre e cedo tem limiar mais baixo. Sem nenhum fator, o risco fica perto de 12%. Com três ou mais, passa de 70% [[p. 3595]]. História familiar de crise febril também pesa, embora menos.\n\n### O que pedir e o que dar\n\nNa forma simples, exames servem apenas para achar a causa da febre. O liquor entra com sinais meníngeos, depressão neurológica, menos de 6 meses, vacinação incompleta ou uso de antibiótico [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 291]].\n\nRemédio contínuo não é recomendado: os efeitos colaterais superam o benefício, e o risco de epilepsia não diminui [[cap. 1, p. 292]].\n\n> **Na prova:** crise com febre baixa e precoce repete mais, e não pede remédio diário.",
+  "correta": "**D: II e III.** A II traz dois fatores maiores de recorrência: curta duração da febre e temperatura mais baixa [[Nelson, 22ª ed., cap. 633, p. 3595]].\n\nA III descreve o momento típico, a elevação rápida, e lembra que a febre pode vir de infecção ou de vacina, como a do sarampo, caxumba e rubéola [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290]].",
+  "incorretas": {
+   "A": "**I, II e III.** Leva as duas certas, mas inclui a I, que estende a faixa até 8 anos. O limite usual é 5 anos, ou 6 em algumas definições [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 290]].\n\nUma criança de 7 anos com convulsão e febre precisa de outra explicação antes de receber esse rótulo.",
+   "B": "**I e IV.** As duas são falsas. A IV manda puncionar, colher culturas e fazer imagem em toda crise febril.\n\nCrise simples em criança sadia não pede eletroencefalograma nem imagem de rotina [[Urgências e emergências pediátricas 2023 Soperj, cap. 20, p. 213]]. Há ainda um deslize no texto: eletroencefalograma não é exame de neuroimagem.",
+   "C": "**I e V.** Também reúne duas falsas. A V recomenda anticonvulsivante contínuo mesmo na forma simples.\n\nUma revisão citada pelo Tratado não recomenda tratamento contínuo nem intermitente, nem antitérmico, para prevenir a crise [[Tratado SBP, 6ª ed., vol. 2, seção 23, cap. 1, p. 292]]. O antitérmico serve ao conforto, e é isso que se explica à família.",
+   "E": "**II, III e V.** Acerta o par principal e estraga no fim com a V. Medicar todo dia uma criança que tem 70% de chance de nunca repetir a crise expõe a efeitos adversos sem ganho a longo prazo.\n\nO que ajuda é orientar a família: marcar o tempo, não dar nada pela boca e não usar banho gelado nem compressa com álcool [[Urgências e emergências pediátricas 2023 Soperj, cap. 20, p. 217]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 23 (Neurologia), cap. 1 (Crise febril)",
+    "pagina": "290 a 292 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 3 (Emergências), cap. 13 (Crise convulsiva em sala de emergência)",
+    "pagina": "266 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 633 (Seizures in Childhood)",
+    "pagina": "3595"
+   },
+   {
+    "livro": "Urgências e emergências pediátricas, Soperj",
+    "edicao": "2023",
+    "capitulo": "Cap. 20 (Crise epiléptica)",
+    "pagina": "213 e 217"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "36": {
+  "alerta": "**Detalhe de um ponto percentual:** a questão considera normal uma diferença \"menor que 3%\". A orientação atual da SBP aceita diferença de até 3%, inclusive, e chama de duvidosa a de 4% ou mais [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 6]]. A resposta continua a mesma. Só não encaminhe para reteste um bebê com 98% na mão e 95% no pé.",
+  "conceito": "O teste do coraçãozinho cabe em três faixas de número. Decorando as faixas, quatro das cinco opções caem sozinhas.\n\n### Por que ele existe\n\nAté 30% dos bebês com cardiopatia crítica podem ter alta ==sem nenhuma suspeita==, porque passam bem as primeiras 48 horas [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 6]]. O oxímetro enxerga a queda de oxigênio antes do olho.\n\n### Em quem, quando e onde\n\n- **Em quem:** todo recém-nascido com ==35 semanas ou mais==, assintomático, em alojamento conjunto.\n- **Quando:** de preferência entre ==24 e 48 horas== de vida, antes da alta.\n- **Onde:** mão direita e um dos pés.\n\nAntes de 24 horas, o falso-positivo é dez vezes mais comum: 0,5% contra 0,05% [[p. 6]].\n\n### Por que a mão direita e o pé\n\nA mão direita recebe sangue que saiu da aorta antes do canal arterial. O pé recebe o que passou depois dele. Se o canal leva sangue pouco oxigenado para a aorta descendente, ==o pé marca menos que a mão==.\n\n### Como ler\n\n| Resultado | Medidas | O que fazer |\n|---|---|---|\n| Negativo | 95% ou mais nos dois, diferença de até 3% | Rotina |\n| Duvidoso | 90 a 94%, ou diferença de 4% ou mais | Repetir após ==1 hora==, até duas vezes |\n| Positivo | 89% ou menos em qualquer um | Avaliação e ecocardiograma, sem alta |\n\nSe continuar duvidoso na terceira medida, passa a ser positivo [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]].\n\nRepetir não é burocracia. O reteste derruba boa parte dos falsos-positivos e evita transferir bebês saudáveis para fazer exame em outra cidade [[cap. 3, p. 1241]]. Entre uma medida e outra, aqueça o pé, troque o sensor de lugar e espere o traçado ficar estável.\n\n### O limite do teste\n\nSua sensibilidade é de 76%. Um teste normal ==não exclui cardiopatia== [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 6]]. Sopro, pulsos fracos nas pernas ou diagnóstico fetal pedem avaliação mesmo com 99%.\n\n> **Na prova:** 95 nos dois e até 3 de diferença libera; na dúvida, repete em 1 hora.",
+  "correta": "**D: considera-se um resultado normal quando a saturação periférica for maior ou igual a 95% em ambas as medidas (membro superior direito e membro inferior) e diferença menor que 3% entre as medidas do membro superior direito e membro inferior.** São os dois critérios do teste negativo, e ambos precisam estar presentes.\n\nO Tratado traz os mesmos números, com diferença menor ou igual a 3% [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]].",
+  "incorretas": {
+   "A": "**90% nos dois membros, repetir em 24 horas.** O número está na faixa duvidosa, e repetir é correto. O intervalo é que está errado: uma hora [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]].\n\nEsperar um dia inteiro seria perigoso. O canal arterial pode se fechar nesse tempo, e a criança descompensar em casa.",
+   "B": "**entre 12 e 14 horas, após a alta.** Erra a hora e o momento. O teste é feito preferencialmente de 24 a 48 horas de vida, ainda na maternidade [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]].\n\nFazer depois da alta anula o objetivo, que é não deixar sair um bebê com cardiopatia que depende do canal.",
+   "C": "**somente abaixo de 34 semanas.** É o contrário. A rotina foi desenhada para quem tem 35 semanas ou mais e parece saudável [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]].\n\nO prematuro menor costuma ficar internado e com monitor, em outra linha de cuidado. O risco de passar despercebido está no bebê que vai cedo para o quarto.",
+   "E": "**menos de 93% na primeira medida, pedir ecocardiograma.** O corte para agir já na primeira medida é 89% ou menos [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 6]].\n\nCom 90, 91 ou 92%, repete-se em uma hora. Isso reduz os falsos-positivos e poupa exames. Se o bebê tiver sinais clínicos, a regra muda, e a avaliação é imediata."
+  },
+  "referencias": [
+   {
+    "livro": "SBP, Sistematização do atendimento ao recém-nascido com suspeita ou diagnóstico de cardiopatia congênita",
+    "edicao": "2022",
+    "capitulo": "Item 1.4 (Teste da oximetria de pulso)",
+    "pagina": "6"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1240 e 1241 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "37": {
+  "alerta": "**A regra tem hoje mais um passo:** pela SBP, o resultado duvidoso é repetido após uma hora por até duas vezes, e o ecocardiograma é pedido se a alteração se mantiver na terceira avaliação [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 6, 7]]. Este bebê só teve duas medidas. O ecocardiograma segue como a única conduta aceitável da lista. Na maternidade, faça a terceira medida e não dê alta antes de esclarecer.",
+  "conceito": "Apgar bom, 24 horas de vida, nenhuma queixa. O que está errado neste bebê é uma subtração.\n\n### Faça a conta\n\n| Medida | Mão direita | Pé | Diferença |\n|---|---|---|---|\n| Primeira | 95% | 90% | ==5 pontos== |\n| Após 1 hora | 98% | 93% | ==5 pontos== |\n\nA mão melhorou, o pé melhorou, e a distância entre eles ficou igual. Diferença de 4 pontos ou mais já torna o teste duvidoso, e o pé abaixo de 95% também [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]].\n\nQuem olha apenas a mão com 98% dá alta. É esse o erro que a questão procura.\n\n### O que a diferença sugere\n\nO pé é irrigado pela aorta depois do canal arterial. Se ele satura menos, sangue pouco oxigenado está passando ==da artéria pulmonar para a aorta== pelo canal. Duas famílias explicam isso:\n\n- cardiopatias em que o corpo depende do canal, como coarctação crítica, interrupção do arco e hipoplasia do coração esquerdo [[cap. 3, p. 1236]];\n- hipertensão pulmonar persistente, que entra no diagnóstico diferencial da cianose do recém-nascido [[cap. 3, p. 1238]].\n\nO ecocardiograma separa uma da outra.\n\nHá também uma lição sobre a repetição. Um sensor mal colocado ou um pé frio costuma dar números que mudam de uma medida para outra. Aqui o intervalo de 5 pontos se repetiu exatamente, com valores absolutos diferentes. Isso torna o erro de técnica menos provável e fortalece a suspeita.\n\n### Enquanto o exame não chega\n\n1. ==Não dar alta== [[SBP, Sistematização do atendimento ao recém-nascido com cardiopatia congênita, 2022, p. 7]].\n2. Palpar pulsos nos quatro membros e comparar braço com perna.\n3. Contar a respiração: acima de 70 por minuto é sinal de alerta [[p. 8]].\n4. Repetir a oximetria em uma hora.\n5. Examinar de novo por inteiro, incluindo fígado, perfusão e cor durante a mamada.\n6. Se surgir choque ou cianose, pensar em canal se fechando. Nas cardiopatias dependentes dele, o tratamento inicial é a ==prostaglandina E1== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1240]].\n\n> **Na prova:** mão boa com pé ruim, duas vezes, é ecocardiograma antes da alta.",
+  "correta": "**A: ecocardiograma.** O teste permaneceu alterado na repetição, com 93% no pé e 5 pontos de diferença. O exame confirma ou afasta a cardiopatia e mostra o fluxo pelo canal.\n\nA avaliação cardiológica com ecocardiograma é o passo previsto quando a alteração persiste [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]].",
+  "incorretas": {
+   "B": "**indometacina IV.** Poderia ser desastrosa. Ela reduz as prostaglandinas, e são elas que mantêm o canal aberto [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1237]].\n\nSe o bebê tiver uma cardiopatia dependente do canal, fechá-lo tira o sangue do corpo ou do pulmão. Nesses casos usa-se o oposto, a prostaglandina E1.",
+   "C": "**iniciar oxigênio.** O bebê está bem e a mão direita marca 98%. Oxigênio poderia corrigir o número sem explicar a causa, e atrasar o diagnóstico.\n\nHá um uso diagnóstico, o teste de hiperóxia, com gasometria antes e depois do canal [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1241]]. Não é o que a opção propõe.",
+   "D": "**teste com óxido nítrico.** O óxido nítrico dilata os vasos do pulmão e faz pensar em hipertensão pulmonar persistente. Esse quadro costuma trazer desconforto respiratório e história de asfixia perinatal [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]].\n\nEste bebê tem Apgar 8 e 9 e nenhum sintoma. Tratar às cegas, sem saber como é o coração, inverte a ordem.",
+   "E": "**alta e cardiopediatra em 7 dias.** É a opção mais perigosa. Em uma semana, o canal arterial já terá se fechado: isso ocorre, em geral, até o terceiro ou quarto dia [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1237]].\n\nO fechamento pode acontecer em casa, com choque. O teste existe para impedir essa alta."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1236 a 1241 da edição digital"
+   },
+   {
+    "livro": "SBP, Sistematização do atendimento ao recém-nascido com suspeita ou diagnóstico de cardiopatia congênita",
+    "edicao": "2022",
+    "capitulo": "Teste do coraçãozinho e diagnóstico clínico pós-natal",
+    "pagina": "6 a 8"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "38": {
+  "conceito": "Conta-se a profilaxia pela válvula que ficou, e não pela que se viu na fase aguda.\n\n### Onde este adolescente se encaixa\n\nAos 13 anos, teve insuficiência mitral moderada. Aos 15, sem sintomas, o ecocardiograma mostra ==insuficiência mitral leve==. A linha da tabela que vale é a da lesão residual leve ou resolvida.\n\n| Situação | Até quando |\n|---|---|\n| Sem cardite | 21 anos ou 5 anos após o último surto |\n| Com cardite, lesão mitral leve ou resolvida | ==25 anos ou 10 anos após o último surto== |\n| Lesão residual moderada a grave | 40 anos ou por toda a vida |\n| Depois de cirurgia valvar | Por toda a vida |\n\nNas duas primeiras linhas, vale o que cobrir o ==maior período== [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 986]].\n\n### A conta\n\n- Dez anos após o surto dos 13: 23 anos.\n- Pela idade: 25 anos.\n- O maior é 25.\n\nFaça sempre as duas contas. Se o surto tivesse ocorrido aos 17, dez anos levariam a 27, e a idade de 25 já não bastaria.\n\n### Por que tanto tempo\n\nUm novo surto pode agravar a lesão que já existe [[cap. 1, p. 985]]. Como cerca de metade das faringites estreptocócicas não dá sintoma [[cap. 1, p. 985]], não adianta esperar a dor de garganta para tratar.\n\nA melhora da válvula é resultado do cuidado, e ==não motivo para suspender==. É comum a família perguntar se ainda precisa, já que o menino joga bola e não sente nada. Explique que o remédio não trata o que ele sente hoje. Ele impede o próximo surto, que pode atingir uma válvula já marcada.\n\n### Como se faz\n\nPenicilina G benzatina por via intramuscular ==a cada 21 dias==: 600.000 unidades até 20 kg e 1.200.000 acima disso [[cap. 1, p. 985]]. Na alergia à penicilina, a sulfadiazina é a primeira alternativa da lista.\n\nA maior dificuldade é a adesão. A dor da injeção pesa nessa conta, e diluir com lidocaína a 2% sem vasoconstritor ajuda sem atrapalhar o antibiótico [[cap. 1, p. 985]]. Marque a próxima dose antes de a família sair e aproveite cada consulta para renovar o motivo [[cap. 1, p. 986]]. A profilaxia da endocardite é outro assunto, com outras indicações.\n\n> **Na prova:** sem cardite, 21; cardite com sequela leve, 25; sequela importante, 40 ou sempre.",
+  "correta": "**B: até os 25 anos.** Houve cardite, e a sequela atual é leve. A regra é 25 anos de idade ou 10 anos após o último surto, o que for mais longo [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 986]].\n\nComo o surto foi aos 13, os 10 anos terminam aos 23. Prevalece a idade de 25.",
+  "incorretas": {
+   "A": "**até os 18 anos.** Nenhuma categoria da tabela termina aos 18. Nem quem nunca teve cardite para tão cedo: nesse caso, o mínimo é 21 anos [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 986]].\n\nO número atrai por coincidir com a maioridade e com 5 anos depois do surto. Só que o prazo de 5 anos é o de quem não teve comprometimento do coração, e mesmo ali vale o maior dos dois limites.",
+   "C": "**até os 35 anos.** Essa idade não existe nas recomendações, que usam 21, 25 e 40. Está na lista para quem lembra que \"é bastante tempo\" e não fixou os cortes.\n\nSe o próximo ecocardiograma mostrar piora para lesão moderada, o prazo é revisto, e passa a 40 anos ou mais [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 986]].",
+   "D": "**até os 40 anos.** Seria a resposta se a insuficiência tivesse permanecido moderada ou grave [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 986]].\n\nÉ o melhor distrator da questão, porque o enunciado conta que houve lesão moderada no surto. O que decide é a lesão residual, e ela regrediu para leve em dois anos.",
+   "E": "**por toda a vida.** É a regra de quem passou por cirurgia da válvula, e uma possibilidade na lesão residual moderada a grave [[Tratado SBP, 6ª ed., vol. 2, seção 30, cap. 1, p. 986]].\n\nAplicá-la a quem tem lesão leve imporia décadas de injeções sem necessidade. O excesso também custa: cansa a família e ameaça a adesão nos anos que mais importam."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 30 (Reumatologia), cap. 1 (Febre reumática)",
+    "pagina": "985 e 986 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "39": {
+  "conceito": "Uma dose, por boca, uma hora antes. A dificuldade está em saber quem precisa dela.\n\n### Duas perguntas\n\n**O paciente é de alto risco?** A lista ficou curta desde 2007 [[Nelson, 22ª ed., cap. 486, p. 2871]]:\n\n- ==prótese valvar== ou material protético no reparo da válvula;\n- endocardite anterior;\n- cardiopatia cianótica não corrigida;\n- cardiopatia corrigida com prótese, nos primeiros 6 meses, ou com defeito residual junto dela;\n- transplante cardíaco com doença valvar.\n\n**O procedimento é de risco?** Sim, quando mexe na ==gengiva, na região periapical== do dente ou perfura a mucosa da boca [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]].\n\nEste adolescente responde sim às duas. Precisa da profilaxia. Se faltasse uma delas, a resposta mudaria: prótese valvar sem procedimento de risco, ou cirurgia de gengiva em criança com sopro inocente, dispensam o antibiótico.\n\n### Qual, quanto e quando\n\n| Situação | Antibiótico | Dose única |\n|---|---|---|\n| Toma por boca | ==Amoxicilina== | 50 mg/kg, até 2 g |\n| Não consegue engolir | Ampicilina, cefazolina ou ceftriaxona | 50 mg/kg, IM ou IV |\n| Alergia à penicilina | Cefalexina | 50 mg/kg, até 2 g |\n| Alergia à penicilina | Azitromicina ou claritromicina | 15 mg/kg, até 500 mg |\n\nO horário é ==1 hora antes==. Se alguém esqueceu, a mesma dose pode ser dada até 2 horas depois [[cap. 4, p. 1262]]. Em quem teve anafilaxia com penicilina, evite as cefalosporinas [[Red Book 2024, p. 1128]].\n\n### Quem saiu da lista\n\nA comunicação interventricular nunca operada e a valvopatia reumática sem prótese não precisam mais [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1261]]. Bactérias entram no sangue todos os dias, na escovação e na mastigação [[Red Book 2024, p. 1127]].\n\nDaí o conselho que vale para todos: ==boca bem cuidada protege mais dias do ano== do que uma cápsula antes do dentista. Combine com a família consultas regulares ao dentista e deixe por escrito, na carteira da criança, a indicação e a dose. Quem chega à cadeira com a orientação em mãos não depende da memória de ninguém.\n\n> **Na prova:** prótese valvar mais gengiva é amoxicilina, dose única, 1 hora antes.",
+  "correta": "**C: amoxicilina uma hora antes do procedimento.** Prótese valvar é alto risco, e a cirurgia envolve gengiva e região periapical. O Tratado indica exatamente esse antibiótico e esse horário [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]].\n\nA dose de 12 anos segue o peso, com teto de 2 g. Pergunte antes sobre alergia à penicilina.",
+  "incorretas": {
+   "A": "**cefuroxima 12 horas antes.** Falha no remédio e no horário. A cefuroxima não faz parte do esquema do Tratado, em que a cefalosporina oral citada é a cefalexina, e só para alérgicos à penicilina [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1262]].\n\nDoze horas antes, o nível no sangue já terá caído quando o dentista começar. O antibiótico precisa estar presente no momento da bacteriemia.",
+   "B": "**cefuroxima uma hora antes.** Corrige o horário e mantém a escolha inadequada. O enunciado não fala em alergia, e sem ela a amoxicilina é a primeira opção.\n\nO Red Book admite outra cefalosporina oral de primeira ou segunda geração, em dose equivalente, no lugar da cefalexina em alérgicos [[Red Book 2024, p. 1128]]. É substituta, e não ponto de partida.",
+   "D": "**amoxicilina com clavulanato 12 horas antes.** O clavulanato amplia a ação contra bactérias que produzem betalactamase. O alvo aqui são os estreptococos do grupo viridans, principais germes da flora da boca nesse contexto [[Red Book 2024, p. 1128]].\n\nO acréscimo não ajuda e pode soltar o intestino. O horário também está errado.",
+   "E": "**não precisa de profilaxia.** Seria verdade para a maioria das cardiopatias, depois que a lista encolheu. A prótese valvar, porém, continua entre as condições de maior risco [[Nelson, 22ª ed., cap. 486, p. 2871]].\n\nTambém dependeria do procedimento. Nesta cirurgia, a gengiva será manipulada, e as duas condições se somam."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 4 (Endocardite, pericardite e miocardite)",
+    "pagina": "1261 e 1262 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 486 (Infective Endocarditis)",
+    "pagina": "2871"
+   },
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "2024",
+    "capitulo": "Prevention of Bacterial Endocarditis",
+    "pagina": "1127 e 1128"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "40": {
+  "conceito": "Antes de pensar em nomes, olhe a radiografia. Em bebê azul, a pergunta que mais separa diagnósticos é quanto sangue chega ao pulmão.\n\n### O raciocínio em dois passos\n\n**Passo 1: há cianose verdadeira?** Saturação de 80% responde que sim. Sangue pouco oxigenado está chegando à aorta.\n\n**Passo 2: o pulmão recebe pouco ou muito sangue?** Aqui, pouco. Existe um obstáculo na saída do ventrículo direito.\n\n| Cardiopatia | Cianose | Circulação pulmonar |\n|---|---|---|\n| Tetralogia de FALLOT | Sim | ==Diminuída== |\n| Transposição das grandes artérias | Sim, desde o primeiro dia | Aumentada |\n| Comunicação interventricular ou interatrial, canal arterial | Não, no início | Aumentada |\n\nA tabela resume o que o Tratado descreve em cada grupo [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 981]].\n\n### As quatro peças\n\n1. Comunicação interventricular grande.\n2. ==Estenose pulmonar==, em geral abaixo da válvula e na própria válvula.\n3. Aorta deslocada, cavalgando o septo.\n4. Hipertrofia do ventrículo direito [[seção 14, cap. 2, p. 1213]].\n\nA estenose manda no quadro. Quanto mais apertada, mais sangue desvia para a aorta e mais azul fica a criança [[cap. 2, p. 1214]].\n\n### O sopro conta a história\n\nEle nasce na via de saída estreita, e por isso é ejetivo e fica na borda esternal esquerda alta. À medida que a estenose piora, ==o sopro diminui== [[cap. 2, p. 1214]]. Numa crise de hipóxia ele pode sumir, porque quase nada passa pela válvula [[cap. 2, p. 1215]].\n\nNa radiografia clássica, o coração tem tamanho normal e ponta elevada, em forma de tamanco [[cap. 2, p. 1215]]. Nenhum sinal desses é exclusivo, e quem fecha o diagnóstico é o ecocardiograma.\n\n### Se ele ficar roxo de repente\n\nJoelhos contra o tórax, oxigênio, morfina e correção da causa, como febre ou desidratação [[Santa Casa, 2ª ed., cap. 15, p. 240, 241]]. A posição aumenta a resistência nas artérias do corpo e ==empurra sangue para o pulmão==.\n\n> **Na prova:** lactente azul, sopro ejetivo alto e pulmão escuro na radiografia é FALLOT.",
+  "correta": "**A: tetralogia de Fallot.** Cianose, sopro sistólico no 2º e 3º espaços à esquerda, pulsos normais e pouco fluxo pulmonar formam o quadro completo.\n\nPesa também a frequência: é a cardiopatia cianótica mais comum na criança [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1213]]. A idade combina, já que a obstrução progride nos primeiros meses e a cianose aparece aos poucos.",
+  "incorretas": {
+   "B": "**comunicação interatrial.** O sangue passa do átrio esquerdo para o direito, e o pulmão recebe mais, e não menos [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1220]]. Não há motivo para cianose em um lactente.\n\nO achado típico é o desdobramento fixo da segunda bulha. A maioria não tem sintoma nessa idade, e a ausculta característica é rara nos primeiros meses.",
+   "C": "**transposição das grandes artérias.** É a outra grande causa de cianose, e por isso a melhor concorrente. Mas ela se revela no primeiro dia de vida, em geral sem sopro e com trama pulmonar aumentada [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 981]].\n\nUm bebê com transposição sem tratamento dificilmente chegaria aos sete meses com esse exame.",
+   "D": "**comunicação interventricular.** O sopro ocupa toda a sístole e fica na borda esternal baixa [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]]. Aqui ele é alto, no 2º e 3º espaços.\n\nO desvio é da esquerda para a direita, com pulmão cheio e insuficiência cardíaca. A cianose só surgiria anos depois, se a hipertensão pulmonar invertesse o fluxo.",
+   "E": "**persistência do canal arterial.** Dá sopro contínuo no foco pulmonar [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1208]] e pulsos amplos [[cap. 1, p. 1209]]. O enunciado traz sopro sistólico e pulsos de amplitude normal, e parece ter informado os pulsos para afastar essa opção.\n\nO canal aumenta o fluxo pulmonar. A radiografia mostraria o contrário do que foi descrito."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), caps. 1 (Avaliação clínica do sistema cardiovascular) e 2 (Principais cardiopatias congênitas), e seção 10 (Neonatologia), cap. 14 (Abordagem clínica das principais malformações congênitas)",
+    "pagina": "981, 1208, 1209, 1213 a 1215, 1220 e 1223 da edição digital"
+   },
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 15 (Crise de hipoxemia)",
+    "pagina": "240 e 241 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "41": {
+  "conceito": "Siga uma gota de sangue desde a placenta. Ela nunca estará tão oxigenada quanto no primeiro vaso do caminho.\n\n### Quem faz o papel do pulmão\n\nNo feto, a troca de gases acontece na ==placenta==. O pulmão está cheio de líquido, com vasos contraídos, e recebe só uma pequena parte do débito [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 5, p. 842]].\n\nPor isso a veia, e não a artéria, carrega o melhor sangue. O nome do vaso diz a ==direção em relação ao coração==: veia traz, artéria leva. Não diz quanto oxigênio há dentro dele.\n\n### O caminho e a perda de oxigênio\n\n| Ponto do trajeto | Pressão de oxigênio |\n|---|---|\n| ==Veia umbilical== | 30 a 35 mmHg |\n| Veia cava inferior, já misturada | 26 a 28 mmHg |\n| Veia cava superior | 12 a 14 mmHg |\n\nOs números são do Nelson [[Nelson, 22ª ed., cap. 470, p. 2735]]. Repare que o melhor valor do feto seria hipoxemia grave num recém-nascido. A placenta troca gases com menos eficiência que o pulmão.\n\n### Três atalhos\n\n1. ==Ducto venoso:== leva parte do sangue da veia umbilical direto à cava inferior, desviando do fígado.\n2. ==Forame oval:== passa o sangue mais oxigenado do átrio direito para o esquerdo. Dali ele vai ao coração e ao cérebro.\n3. ==Canal arterial:== desvia o sangue menos oxigenado da artéria pulmonar para a aorta descendente [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1236]].\n\nO arranjo tem lógica: o melhor sangue vai para o cérebro, e o pior volta à placenta pelas artérias umbilicais.\n\n### Para que serve na sala de parto\n\nCom o clampeamento do cordão e a respiração, a resistência do pulmão cai e a do corpo sobe. O forame oval se fecha, e o canal arterial se contrai com o oxigênio [[cap. 3, p. 1236, 1237]]. As circulações passam a funcionar ==em série==.\n\nEntender isso explica por que um bebê com cardiopatia grave pode nascer rosado e piorar dias depois. Enquanto os atalhos estão abertos, um lado do coração ajuda o outro. Quando eles se fecham, cada ventrículo precisa dar conta do seu próprio circuito.\n\n> **Na prova:** no feto, o sangue mais oxigenado está na veia umbilical, vindo da placenta.",
+  "correta": "**B: veia umbilical.** Ela sai da placenta com sangue recém-oxigenado, antes de qualquer mistura. É o nível mais alto de oxigênio oferecido ao feto [[Nelson, 22ª ed., cap. 470, p. 2735]].\n\nTodos os vasos seguintes recebem sangue já misturado com o retorno do próprio corpo fetal.",
+  "incorretas": {
+   "A": "**aorta.** Recebe sangue misturado. A parte ascendente ganha o melhor, vindo do forame oval, e irriga coração e cérebro. A descendente recebe ainda o sangue do canal arterial, menos oxigenado [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1236]].\n\nSeria a escolha natural de quem raciocina com a circulação depois do nascimento. No feto, a origem do oxigênio é outra.",
+   "C": "**artéria umbilical.** É a pegadinha do nome. As artérias umbilicais levam sangue do feto para a placenta, para que lá ele seja oxigenado. Transportam, portanto, sangue pobre em oxigênio.\n\nLembre do cordão: duas artérias que vão e uma veia que volta. A gasometria da artéria umbilical informa como estava o feto, justamente por trazer o sangue que saiu dele.",
+   "D": "**veia cava superior.** Está entre os pontos mais pobres em oxigênio, com 12 a 14 mmHg [[Nelson, 22ª ed., cap. 470, p. 2735]]. Ela drena a cabeça e os braços, que já retiraram o que precisavam.\n\nEsse sangue segue de preferência para o ventrículo direito e o canal arterial, a caminho da placenta.",
+   "E": "**canal arterial.** Liga a artéria pulmonar à aorta e transporta o sangue que saiu do ventrículo direito, com menor teor de oxigênio [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1237]].\n\nO atalho que carrega sangue rico é outro, o ducto venoso. Os nomes parecidos, ducto venoso e ducto arterioso, fazem muita gente trocar."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 470 (Cardiac Development, The Fetal to Neonatal Circulatory Transition)",
+    "pagina": "2735"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 5 (Interação cardiorrespiratória), e seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "842, 1236 e 1237 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "42": {
+  "conceito": "Sopro conhecido desde a primeira consulta, cardiologista nunca visto, e agora um bebê azul e irritado. O roteiro é de crise de hipóxia.\n\n### O que é estar azul por causa do coração\n\nA pele fica cianótica quando há mais de 4 a 5 g/dL de hemoglobina sem oxigênio [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1238]]. Numa cardiopatia, isso ocorre quando sangue venoso ==pula o pulmão== e entra direto na aorta.\n\nEm português simples: o sangue escuro pega um desvio e vai para o corpo sem passar pelo posto de oxigênio. Esse atalho se chama shunt da direita para a esquerda. O caminho oposto manda sangue já oxigenado de volta ao pulmão. Sobra trabalho, mas não falta oxigênio.\n\n| Direção do desvio | Pulmão | Sinal principal |\n|---|---|---|\n| ==Direita para esquerda== | Recebe menos | Cianose |\n| Esquerda para direita | Recebe mais | Cansaço, taquipneia, fígado grande |\n\n### Por que piora de repente\n\nO tamanho do desvio depende de duas resistências, a do corpo e a da saída do ventrículo direito. O sangue escolhe o lado mais fácil. As crises vêm quando [[Santa Casa, 2ª ed., cap. 15, p. 240]]:\n\n- o infundíbulo pulmonar entra em espasmo, por dor, choro ou anemia;\n- ==a resistência do corpo cai==, com febre, exercício ou vasodilatador;\n- a respiração acelerada aumenta o retorno venoso e realimenta o ciclo.\n\nA idade ajuda: são mais frequentes entre 2 e 6 meses [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]].\n\n### Um sinal que engana\n\nDurante a crise, ==o sopro diminui ou desaparece== [[cap. 2, p. 1215]]. Quem não ouve nada pode achar que o coração está bem. É o contrário: quase não passa sangue pela via pulmonar.\n\n### O que fazer agora\n\n1. Joelhos junto ao tórax, no colo da mãe.\n2. Oxigênio.\n3. Sedar a dor e a agitação com morfina.\n4. Corrigir febre, anemia, acidose e desidratação.\n5. Betabloqueador, para relaxar o infundíbulo.\n\nO ecocardiograma ==não deve atrasar== essas medidas [[Santa Casa, 2ª ed., cap. 15, p. 241]].\n\n> **Na prova:** cianose cardíaca é desvio da direita para a esquerda; tudo que o reduz, trata.",
+  "correta": "**D: shunt direita-esquerda aumentado.** Sangue pobre em oxigênio chega à aorta sem passar pelo pulmão, e a criança fica azul. A taquipneia e a irritabilidade acompanham a falta de oxigênio.\n\nO livro da Santa Casa descreve esse aumento do desvio como o centro da crise de hipoxemia [[Santa Casa, 2ª ed., cap. 15, p. 240]].",
+  "incorretas": {
+   "A": "**fluxo sanguíneo pulmonar aumentado.** Mais sangue no pulmão significa mais sangue oxigenado voltando ao coração. O resultado é congestão e cansaço, em geral sem cianose, ou com cianose discreta quando há mistura [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 981]].\n\nNa crise acontece o inverso: o fluxo pulmonar cai de forma abrupta.",
+   "B": "**resistência vascular sistêmica aumentada.** É o que se busca no tratamento. Quando a resistência do corpo sobe, fica mais difícil o sangue desviar para a aorta, e mais dele segue para o pulmão.\n\nA posição com os joelhos no tórax e os vasoconstritores funcionam assim [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]]. A opção descreve o remédio, e a pergunta é sobre a causa.",
+   "C": "**pressão vascular pulmonar diminuída.** Com menos pressão nos vasos do pulmão, o sangue teria caminho mais livre para lá, e a oxigenação tenderia a melhorar.\n\nÉ o que ocorre depois do nascimento, quando a resistência pulmonar cai e o desvio da esquerda para a direita aumenta [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]]. Nesse caso, o bebê cansa, e não fica azul.",
+   "E": "**shunt esquerda-direita aumentado.** É o desvio da comunicação interventricular e do canal arterial. Recircula sangue oxigenado pelo pulmão e sobrecarrega o coração esquerdo [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]].\n\nA cianose só apareceria se a hipertensão pulmonar crônica invertesse o fluxo, o que costuma levar anos. Aos 6 meses, não é a primeira explicação."
+  },
+  "referencias": [
+   {
+    "livro": "Emergências em Pediatria, Protocolos da Santa Casa",
+    "edicao": "2ª ed.",
+    "capitulo": "Cap. 15 (Crise de hipoxemia)",
+    "pagina": "240 e 241 da edição digital"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), caps. 2 (Principais cardiopatias congênitas) e 3 (Principais cardiopatias com apresentação no período neonatal), e seção 10 (Neonatologia), cap. 14 (Abordagem clínica das principais malformações congênitas)",
+    "pagina": "981, 1215, 1223 e 1238 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "43": {
+  "alerta": "**As idades da história familiar variam dentro do próprio documento da SBP:** na página 4, o infarto do homem conta antes dos 55 anos. Na página 7, aparece antes dos 65 [[SBP, Dislipidemia na criança e no adolescente, 2020, p. 4, 7]]. Pelo segundo critério, o avô de 60 anos seria fator de risco, e 170 passaria do corte de 160 para pensar em medicamento. A resposta não muda: aos 6 anos, abaixo da idade das estatinas, começa-se pelo estilo de vida.",
+  "conceito": "LDL de 170 assusta a família, e a tentação é sair com uma receita. Aos 6 anos, com esta história, a receita é outra.\n\n### O número está alto?\n\nEstá. Entre 2 e 19 anos, o LDL aceitável é ==abaixo de 110 mg/dL== [[SBP, Dislipidemia na criança e no adolescente, 2020, p. 3]]. Ninguém deve dizer que está normal. A dúvida é quanto risco esse valor carrega.\n\n### Os fatores deste menino\n\n| Dado | Pesa? |\n|---|---|\n| Avô com infarto aos 60 anos | Não é precoce: em homem, conta antes dos ==55 anos== [[p. 4]] |\n| IMC no percentil 90 | Excesso a corrigir, abaixo dos percentis 95 e 97 da lista de risco [[p. 7]] |\n| Diabetes, hipertensão, doença renal | Nada descrito |\n\n### Quando se pensa em remédio\n\nA SBP considera medicamento nestas situações [[p. 8]]:\n\n- LDL acima de ==190==, sem fatores de risco;\n- LDL acima de ==160==, com fatores de risco;\n- LDL acima de 130, em quem tem diabetes.\n\nCom 170 e sem história familiar precoce, ele não atinge o corte. A idade é outra barreira: as estatinas são aprovadas a partir de ==8 a 10 anos==, conforme o fármaco [[p. 8]]. A diretriz brasileira de 2025 mantém esse início, com exceção para casos graves [[Diretriz Brasileira de Dislipidemias, p. 84]].\n\n### O que fazer\n\n1. Repetir o LDL. Para suspeitar da forma familiar, são pelo menos duas medidas em 3 meses [[p. 84]].\n2. Procurar causa secundária: hipotireoidismo, síndrome nefrótica, doença do fígado, remédios [[SBP, Dislipidemia na criança e no adolescente, 2020, p. 5]].\n3. Perguntar o colesterol dos pais.\n4. Cortar gordura trans, reduzir a saturada, aumentar fibras [[p. 8]].\n5. Uma hora por dia de atividade física e no máximo duas horas de tela [[p. 7]].\n\nMarque o retorno já com data e com novo exame pedido. O objetivo combinado deve ser concreto, como trocar o refrigerante por água e incluir fruta com casca. \"Emagrecer\" não é uma boa meta para dizer a uma criança que ainda vai crescer: em geral, o alvo é segurar o ganho de peso enquanto a altura avança.\n\nA casa inteira muda junto. Criança de 6 anos não faz as compras nem cozinha.\n\n> **Na prova:** 6 anos, LDL menor que 190 e sem risco alto: estilo de vida primeiro.",
+  "correta": "**E: o controle de peso (incluindo avaliação nutricional e atividade física) deve ser o principal método de controle.** O LDL está entre 160 e 190, sem história familiar precoce nem doença de risco. A mudança de hábitos é o tratamento inicial [[SBP, Dislipidemia na criança e no adolescente, 2020, p. 7]].\n\nSe os pais tiverem hipercolesterolemia ou o valor passar de 190 após 3 meses de dieta, investigue a forma familiar [[p. 6]].",
+  "incorretas": {
+   "A": "**controle de peso com colestiramina.** Metade está certa. A colestiramina prende ácidos biliares no intestino. Tem gosto ruim, atrapalha a absorção de vitaminas e pode subir os triglicerídeos [[SBP, Dislipidemia na criança e no adolescente, 2020, p. 9]].\n\nAntes de tentar a mudança de hábitos, o remédio é precipitado. A opção engana porque começa com a conduta correta e acrescenta o excesso no final.",
+   "B": "**iniciar estatina.** É o fármaco de escolha quando há indicação, mas aqui ainda não há: a idade está abaixo da aprovada, e a mudança de hábitos nem foi tentada [[SBP, Dislipidemia na criança e no adolescente, 2020, p. 8]].\n\nA exceção é a hipercolesterolemia familiar homozigótica, com LDL geralmente acima de 400, em que se trata desde os 2 anos [[Diretriz Brasileira de Dislipidemias, p. 85]].",
+   "C": "**controle de peso, atividade física e niacina.** Outra vez, um começo certo com um remédio sobrando. Nenhum medicamento é o primeiro passo aqui, e a niacina não é exceção. O tratamento começa pela mudança de hábitos [[SBP, Dislipidemia na criança e no adolescente, 2020, p. 7]].\n\nCompare com a opção do gabarito: o que separa as duas é a niacina no final. Vale ler até o fim.",
+   "D": "**iniciar ômega 3.** O ômega 3 tem lugar nos triglicerídeos muito altos, acima de 400 mg/dL [[Diretriz Brasileira de Dislipidemias, p. 85]]. O problema deste menino é o LDL.\n\nO enunciado nem informa os triglicerídeos. Peixe na alimentação é bem-vindo, como parte da dieta, e não como cápsula no lugar dela."
+  },
+  "referencias": [
+   {
+    "livro": "SBP, Dislipidemia na criança e no adolescente, Orientações para o pediatra",
+    "edicao": "2020",
+    "capitulo": "Valores de referência, triagem e tratamento",
+    "pagina": "3 a 9"
+   },
+   {
+    "livro": "Sociedade Brasileira de Cardiologia, Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose",
+    "edicao": "2025",
+    "capitulo": "Item 9.10 (Crianças)",
+    "pagina": "84 e 85"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "44": {
+  "alerta": "**Os livros divergem sobre o vírus mais comum:** o Pronto-Socorro da USP mantém o Coxsackie B como o mais encontrado em crianças [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 413]]. O Tratado da SBP afirma que, nos últimos 20 anos, o parvovírus B19 passou à frente, com 40 a 60% dos casos virais, e que os enterovírus caíram para menos de 10% [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1264]]. Como o parvovírus não está entre as opções, a resposta continua sendo Coxsackie.",
+  "conceito": "Um resfriado que passou, e dias depois uma criança cansada, pálida e com o coração acelerado. A miocardite se esconde atrás de um vírus banal.\n\n### Quem inflama o miocárdio\n\nNa criança, a causa é ==quase sempre viral== [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 413]].\n\n| Vírus | Observação |\n|---|---|\n| ==Coxsackie B== e outros enterovírus | Resposta clássica de prova |\n| Parvovírus B19 | O mais detectado em séries recentes |\n| Adenovírus, influenza, EPSTEIN-BARR | Também frequentes |\n| SARS-CoV-2 | Sobretudo na síndrome inflamatória multissistêmica |\n\nO Nelson lista praticamente os mesmos agentes [[Nelson, 22ª ed., cap. 488, p. 2888]]. No Brasil, lembre ainda de dengue e da doença de Chagas.\n\n### O que acontece no músculo\n\n1. **Primeira semana:** o vírus entra na célula e a destrói.\n2. **Do 7º ao 14º dia:** os linfócitos atacam o vírus e o próprio músculo. É a ==fase mais destrutiva== [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 415]].\n3. **Depois:** o coração se recupera ou evolui para miocardiopatia dilatada.\n\nIsso explica o intervalo entre o resfriado e a piora. Os pais contam que a criança \"já tinha melhorado\", e essa frase, seguida de cansaço ou palidez, merece um exame cardíaco cuidadoso.\n\n### Por que se perde o diagnóstico\n\nOs sintomas parecem de infecção respiratória ou de gastroenterite [[cap. 23, p. 415]]. Desconfie quando a ==taquicardia não combina com a febre==, quando o fígado aumenta, ou quando a criança piora ao receber soro. Lactentes podem ter só apatia, suor e recusa das mamadas. O extremo é o choque cardiogênico, na forma fulminante [[cap. 23, p. 415]].\n\n### Como confirmar e tratar\n\n- Troponina e NT-proBNP, sempre lidos com o quadro clínico [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 4, p. 1265]].\n- Ecocardiograma para medir a função.\n- Ressonância, quando disponível. A biópsia é o padrão-ouro, mas ficou restrita à grande dúvida [[cap. 4, p. 1266]].\n- Suporte: diurético, inotrópico e ==cuidado com volume== [[cap. 4, p. 1266]].\n\n> **Na prova:** miocardite após virose, sem parvovírus na lista, marque Coxsackie.",
+  "correta": "**A: vírus Coxsackie.** É o enterovírus historicamente ligado à miocardite, em especial o Coxsackie B, sorotipos 1 a 6 [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 413]].\n\nA história de infecção de vias aéreas dias antes combina com enterovírus. Entre as cinco opções, nenhuma outra tem ligação tão forte com o miocárdio.",
+  "incorretas": {
+   "B": "**vírus EPSTEIN-BARR.** Pode causar miocardite e aparece nas listas [[Nelson, 22ª ed., cap. 488, p. 2888]]. Por isso não é absurdo. Só é menos provável que o Coxsackie.\n\nA mononucleose costuma deixar outras pistas, como amígdalas com placas, gânglios grandes e baço palpável. O enunciado não descreve nenhuma delas.",
+   "C": "**vírus sincicial respiratório.** É o distrator montado para quem para na frase \"vias aéreas superiores\". Seu território é o pulmão do lactente: é o principal agente da bronquiolite [[Pronto-Socorro USP, 4ª ed., cap. 29, p. 512]].\n\nEle até consta da lista ampla de agentes [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 414]], mas longe dos principais. A porta de entrada respiratória é comum a muitos vírus e não identifica o culpado.",
+   "D": "**HIV.** Também está entre as causas descritas de miocardite [[Nelson, 22ª ed., cap. 488, p. 2888]]. Mas isso ocorre em quem tem a infecção, em geral com outros sinais.\n\nO caso traz uma criança com um quadro viral recente e curto, sem exposição materna, sem infecções de repetição e sem déficit de crescimento relatados.",
+   "E": "**vírus parainfluenza.** É a causa mais frequente do crupe [[Pronto-Socorro USP, 4ª ed., cap. 28, p. 497]]. Não figura entre os agentes frequentes de miocardite nos livros consultados.\n\nAtenção ao nome parecido: o influenza, este sim, aparece logo depois do Coxsackie na lista do livro da USP [[Pronto-Socorro USP, 4ª ed., cap. 23, p. 413]]."
+  },
+  "referencias": [
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 23 (Miocardite aguda), cap. 28 (Afecções das vias aéreas superiores) e cap. 29 (Bronquiolite)",
+    "pagina": "413 a 415, 497 e 512"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 4 (Endocardite, pericardite e miocardite)",
+    "pagina": "1264 a 1266 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 488 (Diseases of the Myocardium)",
+    "pagina": "2888"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "45": {
+  "conceito": "Desenhe dois círculos que não se tocam. Está pronta a transposição das grandes artérias.\n\n### Série e paralelo\n\nDepois do nascimento, o sangue faz um oito: corpo, coração direito, pulmão, coração esquerdo, corpo. Uma circulação alimenta a outra. Isso é funcionar ==em série== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1236]].\n\nNa transposição, a aorta sai do ventrículo direito e a artéria pulmonar sai do esquerdo. O oito vira dois anéis:\n\n| Circuito | Caminho | Sangue |\n|---|---|---|\n| Do corpo | Veias do corpo, ventrículo direito, aorta | Pobre em oxigênio, volta ao corpo |\n| Do pulmão | Veias pulmonares, ventrículo esquerdo, artéria pulmonar | Rico em oxigênio, volta ao pulmão |\n\nSão duas circulações ==em paralelo== [[seção 10, cap. 14, p. 981]]. O oxigênio existe, mas roda no anel errado. Por isso dar oxigênio inalado quase não muda a cor da criança: ele enriquece ainda mais o sangue que já estava rico e continua preso no circuito do pulmão. É a lógica do teste de hiperóxia, em que a oxigenação sobe pouco [[seção 14, cap. 3, p. 1241]].\n\n### Como alguém sobrevive assim?\n\nSó com um ==ponto de mistura==: forame oval, comunicação interatrial ou interventricular. O canal arterial aberto ajuda, porque aumenta o sangue que volta do pulmão ao átrio esquerdo e passa pelo forame [[cap. 14, p. 981]].\n\nNo feto, as duas circulações já trabalham em paralelo, e a placenta oxigena o sangue [[seção 14, cap. 3, p. 1236]]. Por isso o bebê costuma nascer com bom peso e bom Apgar, e a equipe pode ser pega de surpresa horas depois.\n\n### O quadro\n\n- ==Cianose no primeiro dia==, progressiva.\n- Exame do coração quase normal, em geral sem sopro.\n- Segunda bulha forte e única no foco pulmonar [[cap. 3, p. 1256]].\n\nO principal diagnóstico diferencial é a hipertensão pulmonar persistente [[cap. 3, p. 1256]].\n\n### O que fazer\n\n1. ==Prostaglandina E1==, para manter o canal aberto.\n2. Se a saturação não melhorar, abrir o septo atrial com cateter balão.\n3. Cirurgia de JATENE, que troca as artérias de lugar, ainda no período neonatal [[cap. 3, p. 1257]].\n\n> **Na prova:** transposição é circulação em paralelo, e sem mistura não há vida.",
+  "correta": "**C: em paralelo.** O sangue venoso do corpo volta para o corpo, e o do pulmão volta para o pulmão. Os circuitos correm lado a lado [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 981]].\n\nO Tratado usa a transposição como o principal exemplo desse grupo, separado das cardiopatias com shunt misto.",
+  "incorretas": {
+   "A": "**de forma cruzada.** O termo tenta quem lembra que as artérias estão trocadas. Mas a troca é da origem dos vasos, e não um cruzamento de fluxos.\n\nNa anatomia normal, aorta e pulmonar se cruzam ao sair do coração. Na transposição, elas sobem ==em paralelo== também na imagem do ecocardiograma [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1256]].",
+   "B": "**em série.** É como funciona o coração normal depois do nascimento: um ventrículo entrega ao outro, passando pelo pulmão [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1236]].\n\nA transposição rompe justamente essa sequência. Se fosse em série, a criança teria sangue oxigenado na aorta e não ficaria azul.",
+   "D": "**mista.** Shunt misto é o nome de outro grupo: tronco arterial comum, drenagem anômala total das veias pulmonares e ventrículo único [[Tratado SBP, 6ª ed., vol. 1, seção 10, cap. 14, p. 981]].\n\nNeles, os dois sangues se juntam numa mesma câmara. Na transposição, a mistura é pequena, depende de um orifício e é o que se tenta aumentar.",
+   "E": "**de forma alternante.** Não existe esse padrão de circulação. O sangue não reveza entre os circuitos a cada batimento.\n\nO que varia é o quanto se mistura pelo forame oval, a cada momento. Quando o canal se fecha ou o forame é estreito, essa mistura cai e a cianose se aprofunda [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1256]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 10 (Neonatologia), cap. 14 (Abordagem clínica das principais malformações congênitas), e seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "981, 1236, 1241, 1256 e 1257 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "46": {
+  "conceito": "Pense em um cano com duas saídas. O sangue do ventrículo esquerdo escolhe a que oferece menos resistência, e o captopril mexe em uma delas.\n\n### As duas saídas na comunicação interventricular\n\n- **Pela aorta:** vai para o corpo e encontra a resistência sistêmica.\n- **Pelo orifício no septo:** vai para o pulmão e encontra a resistência pulmonar.\n\nNos defeitos grandes, a quantidade desviada depende da ==relação entre as duas resistências== [[Nelson, 22ª ed., cap. 475, p. 2782]]. Nas primeiras semanas, a do pulmão cai e o desvio cresce. É quando o bebê começa a cansar para mamar.\n\nO sangue a mais volta do pulmão ao átrio e ao ventrículo esquerdos, que se dilatam [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]].\n\n### Onde o captopril entra\n\nEle bloqueia a produção de ==angiotensina II==, um vasoconstritor. As artérias relaxam, e a resistência do corpo cai [[Nelson, 22ª ed., cap. 491, p. 2898]].\n\n| Efeito | Consequência |\n|---|---|\n| Menor resistência sistêmica | Mais sangue sai pela aorta |\n| Menor ==pós-carga== | O ventrículo esvazia com menos esforço |\n| Menos sangue pelo defeito | Menor retorno do pulmão, menos volume no lado esquerdo |\n\nO Nelson reconhece que a redução da pós-carga pode ser eficaz na insuficiência cardíaca por desvio da esquerda para a direita [[cap. 491, p. 2898]].\n\n### Usar com cuidado\n\nÉ o inibidor de primeira escolha na maioria das crianças. Em recém-nascidos e lactentes jovens, há risco de ==hipotensão e lesão renal==. Comece com dose baixa, aumente em alguns dias e acompanhe a função dos rins [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1275]].\n\nO diurético segue como base para a congestão, e a nutrição conta muito. O remédio alivia, mas não fecha o defeito. Quem decide a hora da cirurgia é o conjunto de peso, sintomas e pressão pulmonar.\n\nUma ressalva honesta: na criança, o benefício do captopril na sobrevida ainda não foi provado em estudo randomizado [[cap. 5, p. 1275]]. O uso se apoia no mecanismo e na experiência.\n\n> **Na prova:** inibidor da enzima conversora baixa a resistência do corpo, e o sangue volta a preferir a aorta.",
+  "correta": "**A: Captopril reduz a resistência vascular sistêmica reduzindo a pós-carga imposta ao ventrículo esquerdo,reduz o shunt esquerda - direita e a sobrecarga volumétrica do ventrículo esquerdo.** A sequência está completa: vaso relaxado, saída pela aorta facilitada, menos desvio e menos volume retornando.\n\nO alívio da pós-carga por queda da resistência periférica é o mecanismo descrito no Nelson [[Nelson, 22ª ed., cap. 491, p. 2898]].",
+  "incorretas": {
+   "B": "**aumenta o shunt por reduzir mais a resistência sistêmica que a pulmonar.** A premissa está certa e a conclusão, invertida. Se a resistência do corpo cai mais que a do pulmão, a aorta fica mais atraente e o desvio diminui.\n\nQuem aumenta o desvio é a queda da resistência ==pulmonar==, como nas primeiras semanas de vida [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]].",
+   "C": "**inibe a fosfodiesterase miocárdica.** Descreve outro remédio, a milrinona, que o Nelson classifica como inibidor da fosfodiesterase [[Nelson, 22ª ed., cap. 491, p. 2898]].\n\nO captopril não aumenta a força do músculo diretamente. Ele melhora o desempenho ao tirar peso da frente do ventrículo. O texto da opção ainda embaralha os termos: a enzima age sobre o AMP cíclico, e não o contrário.",
+   "D": "**reduz o shunt sem alterar resistência sistêmica nem débito.** Afirma o resultado e nega o caminho. Sem mudar a resistência do corpo, não haveria motivo para o sangue trocar de saída.\n\nO débito também muda: reduzir a pós-carga permite melhor desempenho do miocárdio e aumenta a perfusão dos tecidos [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 5, p. 1275]].",
+   "E": "**eleva a resistência vascular pulmonar.** O captopril dilata vasos, e não contrai os do pulmão. Se a resistência pulmonar subisse, o desvio cairia, mas a um preço alto.\n\nResistência pulmonar alta e persistente é o caminho da síndrome de EISENMENGER, que inverte o fluxo e impede a correção [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1223]]. E, com menos desvio, a sobrecarga do ventrículo mudaria, ao contrário do que diz a frase."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 475 (Acyanotic Congenital Heart Disease, Left-to-Right Shunt Lesions) e cap. 491 (Heart Failure)",
+    "pagina": "2782 e 2898"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), caps. 2 (Principais cardiopatias congênitas) e 5 (Insuficiência cardíaca na criança)",
+    "pagina": "1223 e 1275 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "47": {
+  "conceito": "Deite a criança e ausculte. Sente a criança e ausculte de novo. Essa manobra de um minuto poupa muito ecocardiograma.\n\n### O retrato do sopro de STILL\n\nÉ o ==sopro inocente mais comum== [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1209]]:\n\n- sistólico, curto e de baixa intensidade;\n- timbre ==vibratório, musical==;\n- borda esternal esquerda média, sem irradiação importante;\n- mais ouvido entre 3 e 7 anos [[Nelson, 22ª ed., cap. 471, p. 2745]].\n\nAs explicações propostas são o fluxo rápido na saída do ventrículo esquerdo ou uma pequena corda tendínea que vibra [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1209]].\n\n### Por que muda com a posição\n\nDeitada, a criança recebe mais sangue de volta ao coração. Mais volume sai a cada batimento, e o ==som aumenta==. Sentada, o retorno diminui, e o sopro enfraquece ou some. De bruços também pode sumir [[Nelson, 22ª ed., cap. 471, p. 2745]].\n\n| Sopro inocente | Melhor posição para ouvir |\n|---|---|\n| STILL | ==Deitada de costas== |\n| Zumbido venoso | Sentada, e some ao deitar |\n\nFebre e anemia aumentam qualquer um deles, porque o coração bombeia mais [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1208]].\n\n### Quando deixa de ser inocente\n\nO timbre sozinho não basta. O sopro inocente é um diagnóstico de conjunto, feito com história, pulsos, bulhas e ausência de sinais de alerta. Encaminhe se houver [[cap. 1, p. 1209]]:\n\n1. cansaço, cianose ou sinais de insuficiência cardíaca;\n2. ==grau 3 ou mais==, ou frêmito;\n3. sopro diastólico;\n4. bulhas ou pulsos alterados;\n5. eletrocardiograma ou radiografia anormais.\n\nEste menino não tem nenhum desses sinais. A segunda bulha e os pulsos normais são tão importantes quanto o timbre.\n\n### A conversa com a família\n\nDiga que é um ruído, e não um defeito. Exames de rotina não são necessários quando o quadro é claramente inocente [[Nelson, 22ª ed., cap. 471, p. 2746]]. Avise que ele pode ficar mais alto numa febre, quando outro médico talvez o escute. Sem esse aviso, o susto se repete.\n\n> **Na prova:** STILL gosta da criança deitada; zumbido venoso gosta da criança sentada.",
+  "correta": "**D: mudando a postura do paciente da posição sentada para posição supina.** Ao deitar, o retorno venoso aumenta, e o sopro fica mais audível. O Nelson descreve o efeito inverso ao sentar: ele se atenua ou desaparece [[Nelson, 22ª ed., cap. 471, p. 2745]].\n\nFaça a manobra com calma e ausculte no mesmo ponto, nas duas posições.",
+  "incorretas": {
+   "A": "**da posição supina para a sentada.** É exatamente a manobra contrária, que faz o sopro diminuir [[Nelson, 22ª ed., cap. 471, p. 2745]].\n\nA troca confunde quem pensa no zumbido venoso. Este é contínuo, fica na parte alta do tórax e, sim, aparece com a criança sentada [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 1, p. 1208]].",
+   "B": "**de sentado para genupeitoral.** Essa posição ficou famosa por outro motivo: na crise de hipóxia, os joelhos no tórax aumentam a resistência nas artérias do corpo [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]].\n\nNão é a manobra que os livros usam para reconhecer o sopro inocente. A posição de bruços, aliás, está entre as que podem atenuá-lo [[Nelson, 22ª ed., cap. 471, p. 2745]].",
+   "C": "**de cócoras.** É a posição que crianças maiores com tetralogia de FALLOT adotam sozinhas para respirar melhor [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 2, p. 1215]].\n\nAgachar aumenta o retorno venoso e também a resistência das artérias [[Nelson, 22ª ed., cap. 479, p. 2801]]. Os livros consultados não usam essa posição como teste do sopro de STILL. A comparação descrita é entre deitado e sentado.",
+   "E": "**decúbito lateral esquerdo.** Deitar de lado não é a mudança descrita nos livros consultados para o sopro de STILL. A mudança que o reforça é passar de sentado para deitado de costas.\n\nO sopro inocente fica na borda esternal esquerda e não se irradia de forma importante para o ápice nem para as costas [[Nelson, 22ª ed., cap. 471, p. 2745]]. Se ele for mais forte na ponta do coração, reveja o diagnóstico."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 471 (History and Physical Examination in Cardiac Evaluation) e cap. 479 (Cyanotic Congenital Heart Lesions, Decreased Pulmonary Blood Flow)",
+    "pagina": "2745, 2746 e 2801"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), caps. 1 (Avaliação clínica do sistema cardiovascular) e 2 (Principais cardiopatias congênitas)",
+    "pagina": "1208, 1209 e 1215 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "48": {
+  "conceito": "Entre as cardiopatias da rubéola congênita, duas se repetem em quase toda descrição: o canal arterial que não fecha e o estreitamento das artérias pulmonares. A segunda costuma estar nos ramos, longe da valva, e é esse detalhe que a questão testa.\n\n### Quando o vírus alcança o coração\n\nA idade gestacional muda tudo. O feto infectado cedo é atingido enquanto forma os órgãos; mais tarde, pode haver infecção sem malformação.\n\n| Infecção materna | O que se observou |\n|---|---|\n| Primeiras 10 semanas, com transmissão | Defeito cardíaco e surdez em todos os fetos infectados |\n| 13 a 16 semanas | Surdez em um terço |\n| Depois de 20 semanas | Nenhuma anomalia encontrada |\n\nEsses números são do capítulo de infecções virais [[Cloherty, 9ª ed., cap. 48, p. 725]]. Outra série é menos drástica e fala em alteração cardíaca em metade das crianças infectadas nas primeiras 8 semanas [[Nelson, 22ª ed., cap. 294, p. 1967]]. As duas concordam no essencial: ==o risco para o coração se concentra no início da gestação==.\n\n### Quais são os defeitos\n\nO canal arterial patente é o mais relatado, seguido das lesões das artérias pulmonares e da doença valvar [[cap. 294, p. 1967]]. O Red Book especifica o local do estreitamento: ==estenose periférica da artéria pulmonar== [[Red Book 2024, p. 735]].\n\n\"Periférica\" quer dizer que a constrição fica nos ramos principais, em um ou vários pontos [[Nelson, 22ª ed., cap. 476, p. 2790]]. O sangue passa bem pela valva e encontra o aperto adiante.\n\n### Olhe o resto da criança\n\nA cardiopatia raramente vem sozinha. O trio clássico soma ==catarata, surdez neurossensorial e cardiopatia== [[Cloherty, 9ª ed., cap. 48, p. 726]]. A surdez é o achado isolado mais comum [[Nelson, 22ª ed., cap. 294, p. 1967]].\n\nRestrição de crescimento, plaquetas baixas, fígado e baço aumentados e lesões de pele em \"muffin de mirtilo\" completam o quadro neonatal [[Red Book 2024, p. 735]].\n\nA estenose de ramos também aparece em outras síndromes, como a de WILLIAMS, em que se associa à estenose aórtica supravalvar, e a de ALAGILLE [[Nelson, 22ª ed., cap. 476, p. 2790]]. Por isso o defeito, isolado, não fecha o diagnóstico de rubéola.\n\n> **Na prova:** rubéola congênita no coração é canal aberto mais ramos pulmonares estreitos.",
+  "correta": "**E: persistência do canal arterial e estenose de ramos das artérias pulmonares.** São as duas anomalias cardíacas citadas pelo Red Book como as mais descritas na síndrome [[Red Book 2024, p. 735]], e o Cloherty repete a dupla [[Cloherty, 9ª ed., cap. 48, p. 726]].\n\nO enunciado ainda fala em infecção no primeiro mês, justamente a fase em que o coração corre mais risco.",
+  "incorretas": {
+   "A": "**Persistência do canal arterial e comunicação interventricular.** Metade está certa, e a comunicação interventricular até consta entre os achados da síndrome [[Nelson, 22ª ed., cap. 294, p. 1966]]. O problema é a hierarquia: depois do canal arterial vêm as lesões das artérias pulmonares [[cap. 294, p. 1967]]. Quem marca esta opção costuma pensar na cardiopatia mais comum da infância em geral, e a pergunta era sobre a rubéola.",
+   "B": "**Comunicação interventricular e estenose valvar pulmonar.** Falta o canal arterial, que é o defeito mais relatado [[Nelson, 22ª ed., cap. 294, p. 1967]]. A estenose também está no lugar errado: o vírus se associa tipicamente ao estreitamento dos ramos, depois da valva. Doença valvar existe na síndrome, porém vem atrás na ordem de frequência.",
+   "C": "**Estenose pulmonar valvar e coarctação da aorta.** Nenhuma das duas é a marca da rubéola. A coarctação deve lembrar a síndrome de TURNER, em que aparece ao lado da valva aórtica bicúspide [[Nelson, 22ª ed., cap. 473, p. 2767]]. Uma menina com pescoço alado, linfedema de mãos e pés e pulsos femorais fracos levaria a esse raciocínio.",
+   "D": "**Comunicação interventricular e estenose dos ramos das artérias pulmonares.** É o distrator mais próximo, pois acerta a estenose de ramos. Erra ao trocar o canal arterial pela comunicação interventricular. Esta pode ocorrer na síndrome [[Nelson, 22ª ed., cap. 294, p. 1966]], mas não faz parte da dupla principal. Entre as duas opções com ramos pulmonares, escolha a que traz o canal."
+  },
+  "referencias": [
+   {
+    "livro": "Red Book, American Academy of Pediatrics",
+    "edicao": "33ª ed. (2024)",
+    "capitulo": "Rubella",
+    "pagina": "735"
+   },
+   {
+    "livro": "Manual of Neonatal Care, Cloherty e Stark",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 48 (Viral Infections)",
+    "pagina": "725 e 726"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 294 (Rubella), cap. 473 (Epidemiology and Genetic Basis of Congenital Heart Disease) e cap. 476 (Peripheral Pulmonary Stenosis)",
+    "pagina": "1966, 1967, 2767 e 2790"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "49": {
+  "conceito": "Pense na onda P como uma seta. Ela sai do nó sinusal, no átrio direito, e corre em direção ao resto dos átrios. Se o átrio direito mudou de lado, a seta muda junto.\n\n### A seta no coração habitual\n\nCom os átrios em posição normal, a despolarização desce e vai para a esquerda. A onda P fica positiva em D1 e aVF e negativa em aVR [[Nelson, 22ª ed., cap. 472, p. 2748]]. Esse é também o critério de ritmo sinusal: uma onda P antes de cada QRS, positiva em D1 e em aVF [[Harriet Lane, 24ª ed., cap. 7, p. 223]].\n\n### A seta no espelho\n\nNo situs inversus, as vísceras e os pulmões trocam de lado: ==o átrio direito passa para a esquerda== e o esquerdo para a direita [[Nelson, 22ª ed., cap. 480, p. 2822]]. A ativação atrial continua descendo, mas agora caminha para a direita.\n\n- D1 enxerga o coração a partir da esquerda. A seta foge dela, e ==a onda P se inverte em D1== [[cap. 472, p. 2748]].\n- aVL olha do ombro esquerdo e acompanha a negatividade de D1.\n- D2, D3 e aVF olham de baixo. A seta ainda desce, então a onda P segue positiva.\n\n### Três desenhos que se confundem\n\n| Onda P | O que sugere |\n|---|---|\n| Positiva em D1 e aVF, negativa em aVR | Átrios em posição habitual, ritmo sinusal |\n| Negativa em D1, positiva em aVF | Átrios invertidos |\n| Negativa em D2 e aVF | Ritmo atrial baixo, nodal ou juncional |\n\nA primeira e a última linhas vêm do mesmo trecho do Nelson [[cap. 472, p. 2748]]. O truque é separar os eixos: ==D1 informa o lado, aVF informa se a ativação desce==.\n\n### Depois do eletro\n\nA posição das vísceras se confirma com radiografia, que mostra estômago, fígado e brônquios, e com o ecocardiograma [[cap. 480, p. 2822]]. Definir primeiro onde estão os átrios organiza a leitura do resto do coração.\n\nVale perguntar por tosse úmida diária e congestão nasal desde bebê. Cerca de um quarto das crianças com situs inversus total tem discinesia ciliar primária [[cap. 455, p. 2681]]. O achado isolado, portanto, levanta a suspeita sem fechar o diagnóstico.\n\n> **Na prova:** átrio trocado de lado inverte a onda P em D1 e a mantém positiva em aVF.",
+  "correta": "**A: negativa em D1 e aVl. Positiva em D2,D3 E aVF.** A ativação dos átrios desce para a direita. As derivações que olham da esquerda ficam negativas, e as que olham de baixo, positivas.\n\nO livro confirma de forma direta a inversão em D1 [[Nelson, 22ª ed., cap. 472, p. 2748]]. O comportamento das outras derivações decorre da geometria: aVL fica do mesmo lado de D1, e D2, D3 e aVF ficam embaixo.",
+  "incorretas": {
+   "B": "**Positiva em D1 e aVF.** Este é o eletrocardiograma da criança com os átrios no lugar habitual [[Harriet Lane, 24ª ed., cap. 7, p. 223]]. Descreve ritmo sinusal com situs normal. No situs inversus, a onda P em aVF realmente continua positiva, e é esse acerto parcial que confunde. O dado decisivo está em D1, que precisa estar negativa.",
+   "C": "**Negativa em D2, positiva em D1.** Aqui a ativação sobe em vez de descer. Ondas P invertidas em D2 e aVF aparecem nos ritmos atriais baixos, nodais ou juncionais [[Nelson, 22ª ed., cap. 472, p. 2748]]. O problema é de onde o estímulo nasce, e não de que lado está o átrio. A onda positiva em D1 mostra que o lado está preservado.",
+   "D": "**Positiva em D1, V6, aVR.** A combinação não fecha. Com os átrios na posição habitual, D1 é positiva e aVR é negativa [[Nelson, 22ª ed., cap. 472, p. 2748]], porque aVR olha do ombro direito, de onde a ativação se afasta. No coração em espelho, D1 deveria ser negativa. Uma onda P positiva em aVR com D2 negativa faz pensar em ativação retrógrada [[Harriet Lane, 24ª ed., cap. 7, p. 232]].",
+   "E": "**Positiva em D1, aVL e aVF.** Mostra a seta apontando para baixo e para a esquerda, como no coração em posição habitual. Quem marca esta opção lembra que o ritmo no situs inversus é sinusal e transporta o desenho comum para ele. O ritmo de fato nasce no nó sinusal, mas o nó está do outro lado, e por isso D1 se inverte [[Nelson, 22ª ed., cap. 472, p. 2748]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 455 (Primary Ciliary Dyskinesia), cap. 472 (Laboratory Cardiac Evaluation) e cap. 480 (Abnormal Positions of the Heart and the Heterotaxy Syndromes)",
+    "pagina": "2681, 2748 e 2822"
+   },
+   {
+    "livro": "The Harriet Lane Handbook",
+    "edicao": "24ª ed.",
+    "capitulo": "Cap. 7 (Cardiology)",
+    "pagina": "223 e 232"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "50": {
+  "conceito": "Na transposição, o sangue oxigenado dá voltas pelo pulmão e o sangue venoso dá voltas pelo corpo. São dois circuitos fechados, lado a lado. O bebê só vive enquanto houver um ponto de encontro entre eles.\n\n### Onde o sangue se mistura\n\nA aorta sai do ventrículo direito e a artéria pulmonar, do esquerdo. Depois do parto, as passagens costumam ser o forame oval e o canal arterial [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1255]]. Com o septo interventricular íntegro, falta a terceira porta possível, e a hipoxemia costuma ser intensa já nos primeiros dias [[Nelson, 22ª ed., cap. 480, p. 2812]].\n\nA prostaglandina abre o canal. Isso aumenta o fluxo pulmonar e o retorno ao átrio esquerdo, o que empurra sangue oxigenado pelo forame oval [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1256]]. Repare na dependência: ==se o forame for pequeno, o canal aberto não resolve==.\n\n### Lendo o caso\n\nEste bebê já recebe a droga e, com 36 horas, está mais cianótico e com acidose metabólica grave. ==A acidose mostra que os tecidos estão sem oxigênio==. Em outras palavras, a mistura é insuficiente e pede ação urgente [[Cloherty, 9ª ed., cap. 41, p. 597]].\n\n### A sequência\n\n| Passo | Para quê |\n|---|---|\n| Prostaglandina E1 | Manter o canal aberto |\n| Falhou: atriosseptostomia com balão | Ampliar a passagem entre os átrios |\n| Sedação, ventilação e inotrópico | Gastar menos oxigênio e melhorar o débito |\n| Operação de JATENE | Corrigir a posição das artérias |\n\nOs quatro passos estão no Tratado [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1257]]. No segundo, um cateter leva o balão ao átrio esquerdo. Ele é insuflado e puxado para o direito, rasgando o septo interatrial [[cap. 3, p. 1257]].\n\nO efeito esperado é a subida da oxigenação e o fim da diferença de pressão entre os átrios [[Nelson, 22ª ed., cap. 480, p. 2813]]. O procedimento ganha tempo: a troca arterial costuma ser feita nas primeiras 2 semanas [[cap. 480, p. 2813]].\n\n> **Na prova:** transposição que piora com prostaglandina correndo precisa de uma passagem maior entre os átrios.",
+  "correta": "**C: atriosseptostomia percutânea.** Quem continua muito hipoxêmico ou acidótico apesar da prostaglandina deve ir para a septostomia com balão, o procedimento de RASHKIND [[Nelson, 22ª ed., cap. 480, p. 2813]].\n\nO Tratado chama a medida de imprescindível nessa situação, mesmo em caráter de emergência [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1244]]. Enquanto a equipe se prepara, seguem a prostaglandina, a correção da acidose e o suporte ventilatório.",
+  "incorretas": {
+   "A": "**Repetir o ecocardiograma de forma seriada.** O exame já cumpriu seu papel: a transposição está diagnosticada. Ele também mede a comunicação entre os átrios e o canal arterial [[Nelson, 22ª ed., cap. 480, p. 2812]] e ajuda a guiar o cateter. Acompanhar com imagens faria sentido num bebê estável, à espera da cirurgia. Com acidose grave, observar é perder tempo.",
+   "B": "**Otimizar a assistência ventilatória.** Ajuda, mas sozinha não basta. Ventilar e sedar reduz o consumo de oxigênio [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1257]]. Só que o sangue que sai do pulmão volta para o pulmão. Aumentar a fração inspirada até 100% muda pouco a oxigenação arterial [[Cloherty, 9ª ed., cap. 41, p. 597]] enquanto os circuitos não se comunicarem.",
+   "D": "**Cateterismo para avaliar as artérias coronárias.** As coronárias importam porque serão reimplantadas na operação de JATENE, um ponto crítico da cirurgia [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1257]]. O estudo por cateter fica para a suspeita de anomalia que o ecocardiograma não esclareceu [[Nelson, 22ª ed., cap. 480, p. 2813]]. Agora, o cateter tem outra missão, a de abrir o septo.",
+   "E": "**Aumentar a dose de prostaglandina.** A dose pode subir de 0,01 até 0,1 mcg/kg/min quando não há resposta [[Tratado SBP, 6ª ed., vol. 1, seção 14, cap. 3, p. 1244]], daí a tentação. Porém a droga age no canal, e não no forame oval. Doses acima de 0,05 mcg/kg/min ainda trazem mais apneia e hipotensão [[cap. 3, p. 1244]]. Com acidose grave, insistir só na infusão atrasa a medida que resolve a mistura."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 1",
+    "capitulo": "Seção 14 (Cardiologia), cap. 3 (Principais cardiopatias com apresentação no período neonatal)",
+    "pagina": "1244, 1255 a 1257 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 480 (d-Transposition of the Great Arteries with Intact Ventricular Septum)",
+    "pagina": "2812 e 2813"
+   },
+   {
+    "livro": "Manual of Neonatal Care, Cloherty e Stark",
+    "edicao": "9ª ed. (2023)",
+    "capitulo": "Cap. 41 (Cardiac Disorders)",
+    "pagina": "597"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
