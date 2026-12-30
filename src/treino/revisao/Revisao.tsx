@@ -15,7 +15,9 @@ import type {Estado} from "../desempenho/metricas";
 import {chaveDados,chaveSessao,gravar,lembrarAntes,ler,mudarLembrarAntes,rodadas} from "../historico";
 import {duracao,lerPlano,limites,salvarRitmoRevisao,type Plano} from "../ritmo";
 import {Janela} from "../sessao/Leitura";
-import {corDaArea,indiceDeResumos} from "../temas/areas";
+import {corDaArea} from "../temas/areas";
+import {usarLivros} from "../../biblioteca/dados";
+import {resumoDaQuestao} from "../../biblioteca/resumoDaQuestao";
 import {montarRanking,recortar} from "../temas/ranking";
 import type {PainelProps,Questao} from "../tipos";
 import {Analise,type Retrato} from "./Analise";
@@ -166,12 +168,12 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   const daSituacao=(estado:Situacao)=>fila.filter(id=>atende(mapa.get(id)!,todos[id],{...FILTRO,estado},agora));
   const frequentes=ordenar(fila.filter(id=>todos[id].c===false&&(niveis.get(id)??0)>=3),todos,niveis,"incidencia",agora);
   const incertas=daSituacao("incertas");
-  const resumos=useResumos();
+  const resumos=useResumos(),livros=usarLivros();
   const leituras=useMemo(()=>{
-    if(!resumos) return [];
-    const achar=indiceDeResumos(resumos), porId=new Map(resumos.map(r=>[r.id,r]));
-    return contar(fila.filter(id=>todos[id].c===false).map(id=>achar(mapa.get(id)!.subtema)?.id??"")).slice(0,4).map(([id,n])=>({r:porId.get(id)!,n}));
-  },[resumos,fila,todos,mapa]);
+    if(!resumos||!livros) return [];
+    const porId=new Map(resumos.map(r=>[r.id,r]));
+    return contar(fila.filter(id=>todos[id].c===false).map(id=>resumoDaQuestao(livros,mapa.get(id)!)?.id??"")).slice(0,4).map(([id,n])=>({r:porId.get(id)!,n})).filter(x=>x.r);
+  },[resumos,livros,fila,todos,mapa]);
   const album=usarAlbum(dados,questoes);
   const emblemas=[2,6,17,10].map(id=>album.emblemas.find(e=>e.id===id)).filter(e=>!!e);
   const montada=[...idsHoje,...fila.filter(id=>!idsHoje.includes(id))].slice(0,unidade==="tempo"?Math.max(1,Math.floor(tempo*60/segundos)):quantidade);
