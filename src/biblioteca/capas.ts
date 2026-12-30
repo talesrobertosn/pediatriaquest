@@ -11,7 +11,7 @@ const pinturas:Record<string,Record<string,string[]>>={
   },
   "Emergência":{maleta:[],pressao:["choque-e-sepse","reanimacao-cardiopulmonar"],jarra:["disturbios-hidroeletroliticos"]},
   "Endócrino":{medidor:[],caneta:["diabetes-e-cetoacidose"]},
-  "Gastro":{mingau:[],amostras:["hepatites-e-colestase","diarreia-persistente-e-cronica","doenca-celiaca"],legumes:["abdome-agudo","constipacao-intestinal"]},
+  "Gastro":{mingau:[],amostras:["hepatites-e-colestase","hepatite-b","diarreia-persistente-e-cronica","doenca-celiaca"],legumes:["abdome-agudo","constipacao-intestinal"]},
   "Hemato-onco":{tubos:[],amostras:["anemias","anemia-ferropriva"],microscopio:["purpuras-e-hemostasia"]},
   "Imunizações":{vacina:[]},
   "Infectologia":{
@@ -21,7 +21,7 @@ const pinturas:Record<string,Record<string,string[]>>={
   "Nefro":{jarra:[],fita:["infeccao-urinaria"],amostras:["sindromes-glomerulares","lesao-renal"]},
   "Neonatologia":{touca:[],meias:["ictericia-neonatal","avaliacao-e-achados-do-recem-nascido"],gorro:["reanimacao-neonatal","enterocolite-necrosante"]},
   "Neuro":{martelo:[],livros:["transtornos-do-neurodesenvolvimento","disturbios-do-sono"],regua:["tdah-e-dificuldade-escolar"]},
-  "Respiratório":{ausculta:[],espacador:["asma","fibrose-cistica"],otoscopio:["otite-media","rinossinusite"]},
+  "Respiratório":{ausculta:[],espacador:["asma","fibrose-cistica"],otoscopio:["laringomalacia-e-estridor-cronico","otite-media","rinossinusite"]},
   "Ética e proteção da criança":{casa:[],livros:["etica-e-bioetica"]},
   "Outros temas":{lupa:[],livros:["reumatologia","saude-publica-e-epidemiologia"],martelo:["ortopedia"],tesoura:["cirurgia-pediatrica"]},
 };
