@@ -1729,7 +1729,7 @@
   "conferido": false
  },
  "37": {
-  "alerta": "O gabarito segue correto para a criança saudável (uma dose basta a partir dos 15 meses), mas o calendário em volta mudou. Hoje a vacina contra o *Haemophilus influenzae* tipo b (Hib) não é mais aplicada isolada na rotina: vem na pentavalente da rede pública, aos 2, 4 e 6 meses, e a SBP recomenda um reforço aos 15 meses (Tratado de Pediatria da SBP, 6ª ed., 2025). As outras vacinas do enunciado também mudaram: os reforços contra a poliomielite devem ser preferencialmente com a vacina inativada, e aos 15 meses a criança em dia recebe a tetra viral (segunda dose contra sarampo, caxumba e rubéola, com varicela), e não a primeira tríplice viral.",
+  "alerta": "O gabarito segue correto para a criança saudável (uma dose basta a partir dos 15 meses), mas o calendário em volta mudou. Hoje a vacina contra o *Haemophilus influenzae* tipo b (Hib) não é mais aplicada isolada na rotina: vem na pentavalente da rede pública, aos 2, 4 e 6 meses, e a SBP recomenda um reforço aos 15 meses (Tratado de Pediatria da SBP, 6ª ed., 2025). As outras vacinas do enunciado também mudaram: desde novembro de 2024, todas as doses contra a poliomielite são com a vacina inativada, inclusive os reforços (Ministério da Saúde, Nota Técnica 64/2026, vacina poliomielite, p. 1). E aos 15 meses a criança em dia recebe a segunda tríplice viral e a primeira dose de varicela, em aplicações separadas, e não a primeira tríplice viral (Ministério da Saúde, Calendário Nacional de Vacinação 2026, p. 37 e 42).",
   "conceito": "Por que um lactente de 2 meses precisa de três doses da vacina contra o hemófilo, e uma criança de 15 meses que nunca foi vacinada resolve com uma só? A resposta está na idade em que a doença acontece e na idade em que o sistema imune aprende a responder.\n\n### A doença é do lactente\n\nO Hib era o principal agente das meningites bacterianas antes da vacina. A doença invasiva (meningite, sepse, epiglotite) atinge sobretudo a criança pequena; hoje, nos países que vacinam, cerca de metade dos casos restantes ocorre em lactentes jovens demais para terem completado a série primária (Nelson, 22ª ed.). Daí o esquema começar aos 2 meses, com três doses: o lactente jovem responde menos a cada dose e precisa da repetição.\n\n### Quanto mais velha a criança, menos doses\n\nCom o amadurecimento do sistema imune, a resposta a uma dose da vacina conjugada melhora. As tabelas de resgate refletem isso. A tabela de vacinação de atrasados reproduzida no Nelson (22ª ed., cap. 215) traz, para o Hib: nenhuma dose adicional é necessária se a primeira dose foi aplicada aos 15 meses ou mais. Se a primeira dose foi dada entre 12 e 14 meses, faz-se mais uma, 8 semanas depois, como dose final. Antes de 1 ano, o intervalo mínimo entre as doses é de 4 semanas.\n\n| Idade na primeira dose (criança saudável) | Esquema de resgate |\n|---|---|\n| Antes dos 12 meses | série primária, com intervalo mínimo de 4 semanas, e dose final depois de 1 ano |\n| 12 a 14 meses | duas doses, com 8 semanas de intervalo |\n| 15 meses ou mais (até 59 meses) | dose única |\n\nO Ministério da Saúde, quando introduziu a vacina em 1999, adotou regra ainda mais simples: dose única para quem tinha de 12 a 23 meses e não fora vacinado no primeiro ano.\n\n### No mesmo dia, sem medo\n\nA criança do enunciado vai receber três outras vacinas na mesma visita. Isso não é obstáculo: a administração simultânea das vacinas de rotina é segura e eficaz, e a resposta a uma vacina em geral não interfere na resposta às outras (Red Book 2024). Adiar a vacina contra o Hib seria apenas criar a chance de a criança não voltar.\n\n### Quando uma dose não basta\n\nA regra da dose única vale para a criança saudável. Nas imunodeprimidas, a resposta é pior e o esquema é reforçado: o Tratado indica, para a criança que vive com HIV, maior de 12 meses e nunca vacinada, duas doses com intervalo de 2 meses.\n\n> **Na prova:** Hib em criança saudável não vacinada, de 15 a 59 meses: dose única, no mesmo dia das outras vacinas.",
   "correta": "**E: dose única de Hib no mesmo dia.** A partir dos 15 meses, uma dose da vacina conjugada completa o esquema da criança saudável nunca vacinada (Nelson, 22ª ed., cap. 215, tabela de vacinação de atrasados), e não há contraindicação a aplicá-la junto com as demais vacinas de rotina (Red Book 2024, Simultaneous Administration of Multiple Vaccines).",
   "incorretas": {
@@ -1772,6 +1772,18 @@
     "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
     "edicao": "6ª ed. (2025), vol. 1",
     "capitulo": "Seção 20 (Infectologia), cap. 12 (Aids), seção Vacinação"
+   },
+   {
+    "livro": "Instrução Normativa do Calendário Nacional de Vacinação, Ministério da Saúde",
+    "edicao": "2026",
+    "capitulo": "Poliomielite, tríplice viral e varicela",
+    "pagina": "15, 37 e 42"
+   },
+   {
+    "livro": "Nota Técnica nº 64/2026, Ministério da Saúde",
+    "edicao": "2026",
+    "capitulo": "Segundo reforço da pólio inativada",
+    "pagina": "1"
    }
   ],
   "geradoEm": "2026-12-22",
