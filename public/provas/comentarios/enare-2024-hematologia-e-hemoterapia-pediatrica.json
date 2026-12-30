@@ -1,0 +1,126 @@
+{
+ "1": {
+  "alerta": "As plaquetas de 20.000/µL não combinam com a maioria dos casos de doença de von Willebrand. Só o tipo 2B, em que o fator gruda demais na plaqueta e a consome, costuma dar plaquetopenia [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 751]]. Na vida real, esse número pediria repetir a contagem, ver o esfregaço e afastar outras causas. A resposta continua válida, porque o TTPA prolongado e a história antiga apontam para o fator de von Willebrand.",
+  "conceito": "A menarca é, para muitas meninas, o primeiro grande teste da coagulação. Esta já vinha dando sinais: dentes, manchas roxas e boca.\n\n### Ler o tipo de sangramento\n\nPele, mucosa, dente e menstruação formam o padrão ==cutaneomucoso==, próprio da hemostasia primária, que depende de vaso, plaqueta e fator de von Willebrand [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 750, 752]]. Hemofilia sangra em outro lugar: articulação e músculo [[cap. 7, p. 753]].\n\n### Por que uma só doença altera dois exames\n\nO fator de von Willebrand tem ==duas funções==: prende a plaqueta no vaso lesado e protege o fator VIII da degradação [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1193]]. Sem ele, a plaqueta não adere e o fator VIII cai. Se cair o bastante, o TTPA alarga; o TP fica normal.\n\nNo caso, o TTPA é de 52 segundos para um padrão de 36, e o TP está praticamente normal. Vale guardar que ==TTPA normal não afasta a doença== [[Nelson, 22ª ed., cap. 526, p. 3036]].\n\n### Os exames que confirmam\n\nNenhum teste isolado basta. O painel inclui [[Nelson, 22ª ed., cap. 526, p. 3036]]:\n\n| Exame | O que mede |\n|---|---|\n| Antígeno do fator de von Willebrand | Quantidade |\n| ==Cofator de ristocetina== | Função, a ligação à plaqueta |\n| Atividade do fator VIII | Efeito sobre a via intrínseca |\n| Multímeros | Separam os subtipos |\n\nA relação entre função e quantidade ==abaixo de 0,7 indica defeito qualitativo==, o tipo 2 [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1196]].\n\nUm resultado normal pode enganar. Estresse, inflamação, ciclo menstrual e gravidez elevam o fator, e a repetição costuma ser necessária [[Nelson, 22ª ed., cap. 526, p. 3035]].\n\n### O tipo muda o remédio\n\n- **Tipo 1:** déficit parcial, o mais frequente. Em geral pode ser tratado com desmopressina [[cap. 526, p. 3036]].\n- **Tipo 2B:** a desmopressina é ==relativamente contraindicada==, porque pode acelerar a retirada das plaquetas. Usa-se concentrado com fator de von Willebrand [[cap. 526, p. 3035]].\n- **Tipo 3:** ausência quase total, com quadro grave.\n\nNa menorragia, o antifibrinolítico ajuda, e os anti-inflamatórios devem ser evitados [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 753]].\n\n> **Na prova:** menarca hemorrágica com sangramento mucoso antigo pede antígeno de von Willebrand e cofator de ristocetina.",
+  "correta": "**D: dosagem de fator de Von Willebrand e de cofator de ristocetina.** O par mede quantidade e função do fator, e é a base da confirmação, com a dosagem do fator VIII [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 752]].\n\nÉ a coagulopatia hereditária mais comum, com cerca de 1% da população [[cap. 7, p. 752]]. Por ser autossômica, atinge meninas e meninos por igual, ao contrário da hemofilia.",
+  "incorretas": {
+   "A": "**Dosagem de fator IX da coagulação.** Investiga hemofilia B, que é ligada ao X e atinge sobretudo meninos. O sangramento típico é a hemartrose, e as plaquetas são normais [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1189, 1190]].\n\nO TTPA alargado é o que atrai para esta opção. Ela seria correta em um menino com joelho inchado depois de queda leve.",
+   "B": "**Tromboelastograma.** Dá uma visão geral da formação do coágulo, mas não identifica qual fator falta. Não consta entre os exames que confirmam a doença nos livros consultados [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 752, 753]].\n\nA pergunta pede confirmação diagnóstica. Exame global serve de apoio e não dá nome à doença.",
+   "C": "**Dosagem do fator VIII e pesquisa do inibidor.** Metade da opção é útil, já que o fator VIII faz parte do painel. O inibidor é que não se encaixa: ele aparece no hemofílico que recebeu fator ou na hemofilia adquirida [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 753, 755]].\n\nO sangramento desde a troca dos dentes indica doença congênita. Fator VIII baixo sozinho, sem estudar o von Willebrand, ainda levaria ao diagnóstico errado de hemofilia.",
+   "E": "**Dosagem de fator X e do fibrinogênio.** São deficiências raras [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 752]]. O fator X pertence à via comum, e sua falta prolonga o TP junto com o TTPA [[Nelson, 22ª ed., cap. 525, p. 3033]]. Aqui o TP está quase normal.\n\nEntram em uma segunda etapa, se o painel de von Willebrand vier normal e o sangramento continuar sem explicação."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 7 (Distúrbios hemorrágicos e trombóticos)",
+    "pagina": "750 a 753 e 755 da edição digital"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 64 (Síndromes hemorrágicas)",
+    "pagina": "1189, 1190, 1193 e 1196"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Caps. 525 e 526 (Von Willebrand Disease)",
+    "pagina": "3033, 3035 e 3036"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "12": {
+  "conceito": "O menino tem dois problemas somados: falta fator VIII, e o corpo destrói o que recebe. A profilaxia que resolve precisa ==dispensar o fator VIII==.\n\n### O que é o inibidor\n\nÉ um anticorpo que neutraliza o fator infundido. Surge em cerca de 20 a 30% dos casos graves de hemofilia A, em geral nas primeiras 20 exposições [[Nelson, 22ª ed., cap. 525, p. 3032]]. A pista é a que o caso mostra: hemartroses apesar da profilaxia correta.\n\nO título é medido em unidades Bethesda (UB), e o corte muda a conduta.\n\n| Título | Nome | O que fazer no sangramento |\n|---|---|---|\n| Até 5 UB | Baixo | Dobrar a dose do fator |\n| Acima de 5 UB | ==Alto== | Agente de bypass |\n\nO esquema é o do Pronto-Socorro da USP [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1192, 1194]]. Com 180 UB, aumentar o fator VIII seria inútil.\n\n### Duas tarefas diferentes\n\n**Tentar apagar o inibidor.** A imunotolerância usa doses altas e repetidas de fator para o corpo voltar a aceitá-lo. Funciona em ==cerca de dois terços dos casos graves de hemofilia A== [[Nelson, 22ª ed., cap. 525, p. 3032]]. Esta criança ficou no terço restante.\n\n**Evitar sangramento enquanto o inibidor existe.** É a pergunta. Aqui entra o ==emicizumabe==.\n\n### Como o emicizumabe funciona\n\nÉ um ==anticorpo biespecífico==: um braço segura o fator IX ativado, o outro segura o fator X. Ele aproxima os dois e faz o trabalho de ponte do fator VIII [[cap. 525, p. 3032]]. Como não é fator VIII, o inibidor não o reconhece.\n\nAs vantagens na criança pequena são práticas: via subcutânea e aplicação de 1 a 4 vezes por mês, depois do ataque semanal [[cap. 525, p. 3032]].\n\n### Dois cuidados de quem acompanha\n\n- Ele ==não trata sangramento agudo==. Se houver hemartrose, usa-se bypass [[cap. 525, p. 3032]].\n- Ele ==encurta muito o TTPA==. Quem lê o exame precisa saber que a criança usa a droga [[cap. 525, p. 3032]].\n\nVale proteger as articulações cedo: sangramentos repetidos causam sinovite crônica e perda da cartilagem [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 753]].\n\n> **Na prova:** hemofilia A com inibidor alto, profilaxia com emicizumabe; sangramento agudo, bypass.",
+  "correta": "**C: emicizumab.** É a profilaxia que a maioria dos pacientes com hemofilia A e inibidor usa hoje, pela eficácia e pela facilidade de aplicação [[Nelson, 22ª ed., cap. 525, p. 3032]].\n\nO detalhe que decide é a palavra \"profilaxia\" no enunciado. Se a pergunta fosse sobre a hemartrose já instalada, a resposta passaria para um agente de bypass, porque o emicizumabe não trata o sangramento em curso.",
+  "incorretas": {
+   "A": "**Complexo protrombínico parcialmente ativado (Feiba).** É agente de bypass e trata o sangramento agudo do paciente com inibidor alto [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1192]].\n\nHá esquemas de profilaxia com ele, mas a via é venosa e a preferência migrou para o emicizumabe [[Nelson, 22ª ed., cap. 525, p. 3032]]. Em uma criança de 3 anos, o acesso venoso frequente pesa muito.",
+   "B": "**Concentrado de fator VII recombinante.** Também é bypass e serve para o sangramento em curso. No esquema brasileiro, as doses iniciais são repetidas a cada 2 horas [[Pronto-Socorro USP, 4ª ed., cap. 64, p. 1194]].\n\nEsse intervalo mostra por que ele não é prático para prevenir. Continua essencial na hemartrose e na urgência.",
+   "D": "**Fator VIII de origem plasmática.** Continua sendo fator VIII, e um inibidor de 180 UB o neutraliza. Trocar a origem do produto não contorna o anticorpo.\n\nA opção tem um fundo verdadeiro: em quem ainda não tem inibidor, a profilaxia com produto plasmático reduz o risco de desenvolvê-lo, em comparação ao recombinante [[Nelson, 22ª ed., cap. 525, p. 3032]]. Aqui o momento já passou.",
+   "E": "**Imunossupressão.** Rituximabe e corticoide foram usados quando a imunotolerância falhava, exatamente o caso. Esse uso ==diminuiu com a chegada do emicizumabe== [[Nelson, 22ª ed., cap. 525, p. 3032]].\n\nAlém disso, o alvo dela é eliminar o anticorpo, e não prevenir o sangramento. É mais bem indicada na hemofilia adquirida, em que o corticoide faz parte do tratamento [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 7, p. 755]]."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 525 (Hereditary Clotting Factor Deficiencies)",
+    "pagina": "3032"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 64 (Síndromes hemorrágicas)",
+    "pagina": "1192 e 1194"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), cap. 7 (Distúrbios hemorrágicos e trombóticos)",
+    "pagina": "753 e 755 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "17": {
+  "conceito": "Anemia, infecção e dor parecem três problemas. A lâmina mostra que é um só, e a forma da hemácia conta a história.\n\n### O que a imagem mostra\n\nHá muitas hemácias ==alongadas e de pontas afiladas, algumas curvas como uma foice==. Entre elas aparecem hemácias arredondadas, várias com o centro claro, e uma célula roxa de núcleo escuro no alto, à direita. A variação de forma é grande no campo todo.\n\nHemácia em foice chama-se ==drepanócito== e aponta para a doença falciforme [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]].\n\n### Da troca de uma letra à foice\n\nUma única troca no gene da beta-globina produz a hemoglobina S. ==Sem oxigênio, ela forma polímeros rígidos== que deformam a hemácia [[Nelson, 22ª ed., cap. 511, p. 2967]]. Frio, acidose e desoxigenação prolongada pioram o processo [[Pronto-Socorro USP, 4ª ed., cap. 63, p. 1166]].\n\n### As três queixas, uma por uma\n\n| Queixa | Mecanismo |\n|---|---|\n| Anemia crônica | A hemácia deformada dura menos e sofre hemólise |\n| Infecções de repetição | ==Asplenia funcional==, presente em 94% aos 5 anos |\n| Crises de dor | Oclusão de pequenos vasos e isquemia |\n\nA asplenia deixa a criança exposta a bactérias encapsuladas, e o ==pneumococo responde por mais de 70% das infecções== [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]]. A dor é a complicação mais frequente e, até os 2 anos, costuma surgir como dactilite, o inchaço doloroso de mãos e pés [[cap. 4, p. 724]].\n\n### Confirmar\n\nA lâmina levanta a suspeita. A ==eletroforese de hemoglobina== confirma a hemoglobina S e mostra as associações [[Pronto-Socorro USP, 4ª ed., cap. 63, p. 1167]]. No Brasil, o teste do pezinho deveria ter feito o diagnóstico anos antes. Uma criança de 5 anos sem ele é um alerta para checar a triagem.\n\n### O que muda no cuidado\n\n==Febre nessa criança é emergência==, com avaliação e antibiótico sem demora [[Nelson, 22ª ed., cap. 511, p. 2968]]. Palidez súbita com baço crescendo sugere sequestro esplênico, segunda causa de morte antes dos 5 anos [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 724]].\n\n> **Na prova:** hemácia em foice com dor e infecção é doença falciforme; confirme com eletroforese.",
+  "correta": "**D: doença falciforme.** A história reúne hemólise crônica, infecção e dor, e a lâmina traz hemácias em foice, os drepanócitos [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]].\n\nO termo é amplo de propósito. Inclui a anemia falciforme e as combinações da hemoglobina S com a C ou com talassemias [[cap. 4, p. 723]]. O esfregaço não separa essas formas; a eletroforese ajuda a fazê-lo.",
+  "incorretas": {
+   "A": "**Sepse.** Explicaria uma infecção aguda grave, mas não anos de anemia nem crises de dor. Na coagulação intravascular, a forma esperada é a hemácia fragmentada, o esquizócito, e não a foice [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]].\n\nA sepse entra nesta história como complicação temida, por causa da asplenia. É consequência, e não o diagnóstico de base.",
+   "B": "**Metaplasia mieloide agnogênica.** O nome descreve uma doença da medula, em que a produção de sangue passa a ocorrer fora dela. Não explica foices na lâmina nem crises de dor por oclusão de vasos em uma criança de 5 anos.\n\nO achado que muda a hipótese é a forma da hemácia. Foice pertence à doença e ao traço falciforme [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]].",
+   "C": "**Anemia ferropriva.** É a anemia mais comum da criança, e pode trazer hemácias em charuto [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 1, p. 684]]. Olhar rápido demais para as células alongadas pode levar ao engano.\n\nA diferença está nas pontas afiladas e na curvatura. A falta de ferro também não causa crises de dor. Sem elas, em lactente com muito leite de vaca, a hipótese ganharia força.",
+   "E": "**Alfa-talassemia.** Dá anemia microcítica e hipocrômica, com hemólise e aumento de fígado e baço na doença da hemoglobina H [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 4, p. 721]].\n\nFaltam a foice e as crises de dor. As duas alterações podem coexistir na mesma criança, e a alfa-talassemia associada influencia a gravidade da doença falciforme [[cap. 4, p. 723]]."
+  },
+  "referencias": [
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), caps. 1 e 4 (Hemoglobinopatias)",
+    "pagina": "684, 721, 723 e 724 da edição digital"
+   },
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 511 (Hemoglobinopathies)",
+    "pagina": "2967 e 2968"
+   },
+   {
+    "livro": "Pronto-Socorro de Pediatria, Instituto da Criança (USP)",
+    "edicao": "4ª ed. (2023)",
+    "capitulo": "Cap. 63 (Doença falciforme)",
+    "pagina": "1166 e 1167"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ },
+ "40": {
+  "alerta": "Os índices do enunciado não fecham entre si. Hematócrito de 23,5% com 3.800.000 hemácias dá VCM perto de 62 fL, e não 71. Hemoglobina de 8 com esse hematócrito dá CHCM de 34, e não 30. Além disso, na esferocitose o CHCM costuma estar aumentado, acima de 35 [[Nelson, 22ª ed., cap. 507, p. 2956]]. O diagnóstico se apoia na fragilidade osmótica e no baço. Hoje a retirada do baço também não é automática: depende da gravidade [[cap. 507, p. 2958]].",
+  "conceito": "Anemia desde a infância, baço grande e fragilidade osmótica alterada desenham a ==esferocitose hereditária==. O tratamento proposto decorre de onde a hemácia morre.\n\n### Por que o baço é o cenário do problema\n\nO defeito está nas proteínas da membrana, sobretudo ==anquirina e espectrina==. A hemácia perde superfície, vira esfera e deixa de se deformar. Ao tentar passar pelas fendas do baço, fica presa e é destruída [[Nelson, 22ª ed., cap. 507, p. 2955]].\n\nA herança costuma ser autossômica dominante, mas ==até 25% não têm história familiar== [[cap. 507, p. 2955]].\n\n### O que o teste mede\n\nA hemácia é posta em soluções cada vez mais diluídas. A esférica tem pouca membrana de sobra e ==se rompe antes== [[Nelson, 22ª ed., cap. 507, p. 2957]].\n\nO teste detecta esferócitos de qualquer origem. A anemia hemolítica autoimune também os tem, e o ==Coombs direto é que separa as duas== [[cap. 507, p. 2957]]. O exame citado pelo Tratado para investigar a doença é justamente esta curva, à temperatura ambiente e a 37 °C [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 2, p. 709]].\n\n### Quando tirar o baço\n\nPela tabela do Nelson [[Nelson, 22ª ed., cap. 507, p. 2958]]:\n\n| Forma | Hemoglobina (g/dL) | Esplenectomia |\n|---|---|---|\n| Leve | 10,5 a 15 | Raramente |\n| Moderada | 8 a 12 | Às vezes; considerar a parcial |\n| Moderada a grave | 6 a 8 | Em geral, entre 6 e 9 anos |\n| Grave | Menos de 6 | Sim, depois dos 3 anos |\n\nEste adolescente tem hemoglobina de 8, ==no limite entre a moderada e a moderada a grave==. A cirurgia é defensável, e a decisão considera sintomas, crescimento, icterícia e cálculos biliares.\n\n### O preço da cirurgia\n\nA retirada resolve a hemólise na maioria, mas deixa um risco de ==sepse por bactéria encapsulada para a vida toda==. A vacinação contra pneumococo, meningococo e Haemophilus b, antes e depois, reduz esse risco sem eliminá-lo [[cap. 507, p. 2958]]. Trombose e hipertensão pulmonar também pesaram para frear a indicação de rotina.\n\nEnquanto se decide, o ácido fólico é recomendado nas formas moderada e grave, e a família precisa conhecer o risco de ==crise aplástica pelo parvovírus== [[cap. 507, p. 2957]].\n\n> **Na prova:** esferocitose com anemia importante e baço grande, esplenectomia depois de vacinar.",
+  "correta": "**B: esplenectomia.** Como os esferócitos são destruídos quase só no baço, retirá-lo cura a maioria dos pacientes do ponto de vista clínico: caem a hemólise, a anemia, a bilirrubina e a formação de cálculos [[Nelson, 22ª ed., cap. 507, p. 2957]].\n\nO defeito da membrana continua. O que muda é a sobrevida da hemácia, que aumenta de forma marcante [[cap. 507, p. 2955]].",
+  "incorretas": {
+   "A": "**Ferro oral por pelo menos 6 meses.** VCM de 71 e RDW alto lembram falta de ferro, e essa é a armadilha. Só que a ferropriva não explica baço aumentado nem fragilidade osmótica alterada.\n\nNa falta de ferro, a contagem de reticulócitos é baixa [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 777]]. Na hemólise, ela sobe. Pedir reticulócitos e ferritina encerraria a dúvida.",
+   "C": "**Prednisolona por via oral.** Trata a anemia hemolítica autoimune, que também produz esferócitos. Nela, porém, há exames anteriores normais e Coombs direto positivo [[Nelson, 22ª ed., cap. 507, p. 2957]].\n\nAqui a anemia vem da infância e o defeito é da membrana. Não há anticorpo para o corticoide frear.",
+   "D": "**Ferro intravenoso.** Reserva-se para falha do ferro oral bem usado, entre outras situações definidas [[Tratado SBP, 6ª ed., vol. 2, seção 27, cap. 10, p. 777]]. Nem a deficiência de ferro foi demonstrada neste caso.\n\nQuem hemolisa recicla o ferro das próprias hemácias. Oferecer mais, sem ferritina baixa, expõe o paciente sem benefício.",
+   "E": "**Transfusão.** É medida de apoio para momentos de queda, como a crise aplástica. Na forma moderada, só às vezes é necessária, e na moderada a grave, em crises [[Nelson, 22ª ed., cap. 507, p. 2958]].\n\nO adolescente está estável, encaminhado para investigação. Transfundir corrige o número por algumas semanas e mantém o problema no baço."
+  },
+  "referencias": [
+   {
+    "livro": "Nelson Textbook of Pediatrics",
+    "edicao": "22ª ed. (2025)",
+    "capitulo": "Cap. 507 (Hereditary Spherocytosis)",
+    "pagina": "2955 a 2958"
+   },
+   {
+    "livro": "Tratado de Pediatria, Sociedade Brasileira de Pediatria",
+    "edicao": "6ª ed. (2025), vol. 2",
+    "capitulo": "Seção 27 (Hematologia e hemoterapia), caps. 2 (Diagnóstico diferencial das anemias) e 10 (Anemias carenciais)",
+    "pagina": "709 e 777 da edição digital"
+   }
+  ],
+  "geradoEm": "2026-12-30",
+  "conferido": false
+ }
+}
