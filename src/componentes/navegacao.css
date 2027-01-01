@@ -202,7 +202,8 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
 @media(max-width:24rem){
   .cabecalho .cabecalho__interno{gap:.3rem;padding-inline:8px}
   .cabecalho .cabecalho__acoes{gap:3px}
-  .cabecalho .cabecalho__marca img{width:min(42vw,145px)}
+  .cabecalho .cabecalho__marca{flex-shrink:1;min-width:0}
+  .cabecalho .cabecalho__marca img{width:min(42vw,145px);max-width:100%}
 }
 @media(max-width:28rem){
   .pt-cabeca .pt-cabeca__linha{gap:.35rem}
