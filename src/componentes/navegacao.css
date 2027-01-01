@@ -88,7 +88,7 @@
     background: var(--ped-cartao); box-shadow: 0 -0.5px 0 color-mix(in srgb, var(--ped-texto) 16%, transparent), 0 -8px 24px color-mix(in srgb, var(--ped-texto) 7%, transparent); }
   /* O fundo continua para baixo da tela: quando a barra de endereço encolhe, a página não aparece por baixo do menu. */
   .navegacao-mobile::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12rem; background: var(--ped-cartao); pointer-events: none; }
-  .navegacao-mobile > a, .navegacao-mobile__menu { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  .navegacao-mobile > a, .navegacao-mobile__menu { position: relative; flex: 1 1 auto; min-width: 45px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     height: var(--altura-nav-mobile); padding: 0 1px; border: 0; background: none; color: var(--ped-texto-2); text-decoration: none; font: inherit; cursor: pointer;
     -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; touch-action: manipulation; transition: color 0.2s ease; }
   .navegacao-mobile__rotulo { font-size: clamp(0.56rem, 2.6vw, 0.68rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
@@ -268,13 +268,15 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   .cabecalho__nav-principal .nav-link:not(.nav-link--menu){padding-inline:.38rem}
 }
 
-/* Com letras grandes, uma coluna evita sobrepor os links vizinhos. */
-@media(max-width:18rem){
+/* Usar a segunda linha quando os sete alvos e os nomes não cabem juntos. */
+@media(max-width:20rem),(max-width:339px){
   :root{--altura-nav-mobile:calc(2 * max(48px,2.3rem))}
   .navegacao-mobile{flex-wrap:wrap}
   .navegacao-mobile > a,.navegacao-mobile__menu{min-width:max(44px,21%);flex-basis:max-content;height:calc(var(--altura-nav-mobile) / 2);padding-inline:3px}
   .navegacao-mobile__icone{height:max(26px,1.3rem)}
   .navegacao-mobile__menu .navegacao-mobile__icone{width:1.3rem}
+}
+@media(max-width:18rem){
   .rodape-coluna__links,.rodape-guias__links{grid-template-columns:minmax(0,1fr)}
   .rodape{overflow-wrap:anywhere}
 }
