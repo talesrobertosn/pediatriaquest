@@ -1,3 +1,4 @@
+import {areaDoCatalogo,idDeLeitura,type FichaLivro} from "../../biblioteca/modelo";
 import {carregarLivros} from "../../biblioteca/arquivos";
 import {useEffect,useState,type CSSProperties} from "react";
 import {diaCivil,diaDaSemana} from "../../util/dia";
@@ -46,9 +47,10 @@ export function assuntosDe(ids:string[],porId:Map<string,Questao>,tema:string,n=
 }
 export const temasDoDia=(temas:Map<string,number>)=>[...temas].sort((a,b)=>b[1]-a[1]).map(([nome,n])=>({nome,n}));
 
-export type Resumo={id:string;titulo:string;tema:string;minutos:number};
-const apelidos:Record<string,string>={"Hemato-onco":"Hemato-oncologia","Emergência":"Emergências",Neuro:"Neurologia",Gastro:"Gastroenterologia",
-  Cardio:"Cardiologia",Nefro:"Nefrologia","Endócrino":"Endocrinologia"};
+export type Resumo=Pick<FichaLivro,"id"|"titulo"|"minutos"|"versao">&{tema:string};
+export function resumoDoCatalogo({id,titulo,minutos,versao,area}:Pick<FichaLivro,"id"|"titulo"|"minutos"|"versao"|"area">):Resumo{
+  return {id,titulo,minutos,versao,tema:areaDoCatalogo(area)};
+}
 let cache:Resumo[]|undefined;
 /** A lista de resumos da biblioteca (o mesmo arquivo da tela Resumos), só com o que o cronograma usa. */
 export function useResumos(){
@@ -57,7 +59,7 @@ export function useResumos(){
     if(cache) return;
     let vivo=true;
     carregarLivros().then(itens=>{
-      cache=itens.map(r=>({id:r.id,titulo:r.titulo,tema:apelidos[r.area]??r.area,minutos:Math.max(2,Math.round(r.palavras/180))}));
+      cache=itens.map(resumoDoCatalogo);
       if(vivo)definir(cache);
     }).catch(()=>{if(vivo)definir([])});
     return ()=>{vivo=false};
@@ -67,8 +69,13 @@ export function useResumos(){
 /** Os resumos dos temas do dia, na ordem de quantas questões do dia cada tema tem; os não lidos primeiro dentro do tema. */
 export function resumosDoDia(resumos:Resumo[]|null,temas:Map<string,number>,lidos:string[],n=3){
   if(!resumos) return [];
+  const totais=new Map<string,number>();
+  for(const [nome,n] of temas){
+    const tema=areaDoCatalogo(nome);
+    totais.set(tema,(totais.get(tema)??0)+n);
+  }
   const porTema=new Map<string,number>();
-  return resumos.filter(r=>temas.has(r.tema)).map(r=>({resumo:r,questoes:temas.get(r.tema)!,lido:lidos.includes(r.id)}))
+  return resumos.filter(r=>totais.has(r.tema)).map(r=>({resumo:r,questoes:totais.get(r.tema)!,lido:lidos.includes(idDeLeitura(r))}))
     .sort((a,b)=>b.questoes-a.questoes||Number(a.lido)-Number(b.lido))
     .filter(r=>{const k=(porTema.get(r.resumo.tema)??0)+1;porTema.set(r.resumo.tema,k);return k<=2}).slice(0,n);
 }

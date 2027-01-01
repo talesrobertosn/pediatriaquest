@@ -14,6 +14,7 @@ export type Referencia=string|{livro:string;edicao?:string;capitulo?:string;pagi
  */
 export type Resumo={versao?:"compacto";aprofundamento?:Resumo;id:string;titulo:string;area:string;texto:string;subtemas?:string[];questoes?:string[];
   ligacoes?:{secao:string;questoes:string[]}[];referencias?:Referencia[];geradoEm?:string;conferido?:boolean};
+export const idDeLeitura=({id,versao}:Pick<Resumo,"id"|"versao">)=>versao==="compacto"?id+"-compacto":id;
 export type Secao={id:string;titulo:string;nivel:number};
 /** `antigo`: resumo curto da primeira leva, ainda não reescrito no padrão novo. Vai para o fim das fileiras. */
 export type Livro=Resumo&{quantidadeBlocos:number;antigo:boolean;slug:string;cor:string;volume:number;palavras:number;minutos:number;blocos:Bloco[];secoes:Secao[]};
