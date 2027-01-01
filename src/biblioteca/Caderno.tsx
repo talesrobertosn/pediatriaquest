@@ -3,7 +3,7 @@ import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import gigiCaderno from "../arte/turma/caderno-gigi.webp";
 import tataLivros from "../arte/turma/biblioteca-vazia-tata.webp";
-import {useEffect,useMemo,useState,type CSSProperties} from "react";
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties} from "react";
 import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
 import {gravar} from "../treino/historico";
 import {cores,type Marca} from "./leitor/texto";
@@ -46,6 +46,18 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [ordem,ordenar]=useState<"resumo"|"recentes">("resumo");
   const [revisao,revisar]=useState(-1);
   const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number}|null>(null);
+  const [rascunhos,definirRascunhos]=useState(new Map<string,string>());
+  const chaveNota=(i:Item)=>JSON.stringify([idDeLeitura(i.livro),i.marca.id]);
+  const campos=useRef(new Map<string,HTMLTextAreaElement>());
+  const buscaRef=useRef<HTMLInputElement>(null);
+  const desfazerRef=useRef<HTMLButtonElement>(null);
+  const foco=useRef<string|null>(null);
+  useLayoutEffect(()=>{
+    if(!foco.current)return;
+    const destino=foco.current==="desfazer"?desfazerRef.current:campos.current.get(foco.current);
+    foco.current=null;
+    (destino??buscaRef.current)?.focus();
+  });
   const [falha,avisar]=useState("");
   const versoes=useMemo(()=>livros.flatMap(l=>{
     const longo=l.aprofundamento;
@@ -78,7 +90,22 @@ export function Caderno({livros}:{livros:Livro[]}){
     const marca=lista[indice];
     if(m===null)lista.splice(indice,1);
     else lista[indice]={...marca,...m};
-    if(salvar(id,lista)&&m===null)guardar({id,marca,indice});
+    const ok=salvar(id,lista);
+    if(m===null&&ok){
+      foco.current="desfazer";
+      guardar({id,marca,indice});
+    }
+    if(ok&&m?.nota!==undefined&&rascunhos.has(chaveNota(i)))foco.current=chaveNota(i);
+    if(m?.nota!==undefined||(m===null&&ok)){
+      definirRascunhos(atuais=>{
+        const k=chaveNota(i);
+        if(ok&&!atuais.has(k))return atuais;
+        const novos=new Map(atuais);
+        if(!ok&&m?.nota!==undefined)novos.set(k,m.nota);
+        else novos.delete(k);
+        return novos;
+      });
+    }
   };
   const restaurar=()=>{
     if(!desfazer)return;
@@ -88,11 +115,14 @@ export function Caderno({livros}:{livros:Livro[]}){
       lista.splice(indice,0,marca);
       if(!salvar(id,lista))return;
     }
+    foco.current=JSON.stringify([id,marca.id]);
     guardar(null);
   };
-  const botaoDesfazer=desfazer&&<button className="bb-botao-linha" type="button" onClick={restaurar}>Desfazer a remoção</button>;
+  const botaoDesfazer=desfazer&&<button ref={desfazerRef} className="bb-botao-linha" type="button" onClick={restaurar}>Desfazer a remoção</button>;
   const baixar=()=>{
-    const url=URL.createObjectURL(new Blob([exportarCaderno(itens)],{type:"text/markdown;charset=utf-8"}));
+    // Se a gravação falhar, a cópia deve levar o texto ainda visível.
+    const visiveis=itens.map(i=>({...i,marca:{...i.marca,nota:rascunhos.get(chaveNota(i))??i.marca.nota}}));
+    const url=URL.createObjectURL(new Blob([exportarCaderno(visiveis)],{type:"text/markdown;charset=utf-8"}));
     const a=document.createElement("a");
     a.href=url;a.download="caderno-ped-questoes.md";a.click();
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -135,7 +165,7 @@ export function Caderno({livros}:{livros:Livro[]}){
       <a className="bb-botao-ler" href={linkPublico("resumos")}>Escolher um resumo</a>
     </div>:<>
       <div className="bb-caderno__filtros">
-        <label className="bb-caderno__busca"><Search size={18}/><input type="search" aria-label="Buscar nos destaques e notas" placeholder="Buscar nos destaques e notas" value={busca} onChange={e=>buscar(e.target.value)}/></label>
+        <label className="bb-caderno__busca"><Search size={18}/><input ref={buscaRef} type="search" aria-label="Buscar nos destaques e notas" placeholder="Buscar nos destaques e notas" value={busca} onChange={e=>buscar(e.target.value)}/></label>
         <label className="bb-campo"><span>Área</span><select value={area} onChange={e=>escolher(e.target.value)}><option value="">Todas</option>{areas.map(a=><option key={a}>{a}</option>)}</select></label>
         <label className="bb-campo"><span>Ordem</span><select value={ordem} onChange={e=>ordenar(e.target.value as typeof ordem)}><option value="resumo">Por resumo</option><option value="recentes">Mais recentes</option></select></label>
         <div className="bb-progresso" role="group" aria-label="Filtrar destaques">
@@ -147,10 +177,15 @@ export function Caderno({livros}:{livros:Livro[]}){
       </div>
       <p className="bb-achados" role="status"><b>{itens.length}</b> de {todos.length} {botaoDesfazer}</p>
       {!itens.length&&<p className="bb-caderno__nada">Nenhum destaque com esses filtros.</p>}
-      <ul className="bb-notas">{itens.map(i=><li key={i.marca.id} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
+      <ul className="bb-notas">{itens.map(i=><li key={chaveNota(i)} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
         <p className="bb-nota-item__onde"><a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
         <blockquote><span>{i.texto}</span></blockquote>
-        <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
+        <textarea ref={el=>{if(el)campos.current.set(chaveNota(i),el);else campos.current.delete(chaveNota(i))}}
+          rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={rascunhos.get(chaveNota(i))??i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
+        {rascunhos.has(chaveNota(i))&&<p className="bb-nota-item__acoes" role="status">
+          Nota não salva. Copie o texto antes de sair.
+          <button type="button" onClick={()=>mudar(i,{nota:rascunhos.get(chaveNota(i))})}>Tentar salvar novamente</button>
+        </p>}
         <p className="bb-nota-item__acoes">
           <button type="button" aria-pressed={!!i.marca.favorita} onClick={()=>mudar(i,{favorita:!i.marca.favorita})}><Star size={15} fill={i.marca.favorita?"currentColor":"none"}/> {i.marca.favorita?"Favorito":"Favoritar"}</button>
           <a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>
