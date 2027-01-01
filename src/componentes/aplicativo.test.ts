@@ -122,3 +122,29 @@ test.each(["treino.json?v=12345678901234567890","provas/indicadores.json?v=12345
     expect(put).not.toHaveBeenCalled();
   }
 );
+
+test("sem rede, a entrada acompanha o pacote completo mesmo quando a casca mudou",async()=>{
+  const {estrategia,buscar,caches,fetch,put}=servico();
+  const prefixo="ped-estudo-v1:"+base,cache=prefixo+":a";
+  let disponivel=true;
+  caches.match.mockImplementation(async(url:string,op:{cacheName:string})=>{
+    if(url===base+"pacote.json"&&op.cacheName===prefixo)return Response.json({cache});
+    if(url!==base+"index.html")return;
+    if(op.cacheName===cache&&disponivel)return new Response("a");
+    if(op.cacheName==="ped-aplicativo:"+base+":teste")return new Response("b");
+  });
+  for(const rota of ["","resumos/","resumos/z/"]){
+    const r=pedido(rota,{mode:"navigate"});
+    expect(estrategia(r)).toBe("pagina");
+    const abrir=async()=>await (await buscar(r,"pagina")).text();
+    disponivel=true;
+    fetch.mockResolvedValueOnce(new Response("c")).mockRejectedValueOnce(Error())
+      .mockResolvedValueOnce(new Response("",{status:503})).mockRejectedValueOnce(Error());
+    expect(await abrir()).toBe("c");
+    expect(await abrir()).toBe("a");
+    expect(await abrir()).toBe("a");
+    disponivel=false;
+    expect(await abrir()).toBe("b");
+  }
+  expect(put).not.toHaveBeenCalled();
+});
