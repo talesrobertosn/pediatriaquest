@@ -16,7 +16,7 @@ import {Lista,PainelQuestoes,usarQuestoes} from "./leitor/Questoes";
 import {BlocoEditorial} from "./leitor/BlocoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
-import {AREAS,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,linkResumo,urlResumo,usarEstante,usarLigacoes,type Livro,type FichaLivro} from "./dados";
+import {areaDoCatalogo,SELO_ANTIGO,gruposDaEstante,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,linkResumo,urlResumo,usarEstante,usarLigacoes,type Livro,type FichaLivro} from "./dados";
 import {Guia,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import {previaDe} from "./porta";
@@ -100,7 +100,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const paginado=visual.modo==="paginas";
   const lido=est.lidos.includes(chave),favorito=est.favoritos.includes(livro.id);
   const {provas,simulados}=useMemo(()=>separarQuestoes(questoesDoResumo(ligacoes,livro)),[ligacoes,livro]);
-  const ordenados=useMemo(()=>Object.keys(AREAS).flatMap(a=>novosPrimeiro(livros.filter(l=>l.area===a))),[livros]);
+  const ordenados=useMemo(()=>gruposDaEstante(livros).flatMap(a=>a.itens),[livros]);
   const proximo=ordenados[ordenados.findIndex(l=>l.id===livro.id)+1];
   const estudo=usarQuestoes();
   const secoes=useMemo(()=>organizarSecoes(livro,estudo.banco),[livro,estudo.banco]);
@@ -435,7 +435,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     <header className="lr-barra">
       <a className="lr-voltar" href={origem||linkPublico("resumos")} onClick={origem?voltar:undefined} aria-label={origem?"Voltar à questão":"Voltar à Biblioteca"}><ChevronLeft size={20}/><span>{origem?"Questão":"Biblioteca"}</span></a>
       <div className="lr-ident">
-        <small>{livro.area} · Resumo do TEP</small>
+        <small>{areaDoCatalogo(livro.area)} · Resumo do TEP</small>
         <b>{livro.titulo}</b>
         <span className={"lr-salvo"+(falha||est.falha?" lr-salvo--falha":"")} role="status">{falha||est.falha?"Não foi possível salvar neste navegador":<>Salvo neste navegador · {pct}% lido</>}</span>
       </div>
@@ -462,7 +462,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
       }}>
       <article className="lr-pagina" ref={artigo}>
         <header className="lr-capa">
-          <p className="lr-trilha"><a href={linkPublico("resumos")}>Biblioteca</a><ChevronRight size={13}/><span>{livro.area}</span></p>
+          <p className="lr-trilha"><a href={linkPublico("resumos")}>Biblioteca</a><ChevronRight size={13}/><span>{areaDoCatalogo(livro.area)}</span></p>
           <p className="lr-capitulo"><span>Resumo</span><b>{livro.volume}</b><i/></p>
           <h1>{livro.titulo}</h1>
           {livro.id==="doencas-exantematicas" && <a className="botao" href="#/exantemas">Manual de exantemas</a>}

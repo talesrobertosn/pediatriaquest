@@ -7,7 +7,7 @@ import {useMemo,useState,type CSSProperties} from "react";
 import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
 import {gravar} from "../treino/historico";
 import {cores,type Marca} from "./leitor/texto";
-import {idDeLeitura,urlLongo,AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,linkResumo,urlResumo,usarEstante,type FichaLivro as Livro} from "./dados";
+import {idDeLeitura,urlLongo,areaDoCatalogo,areasNaEstante,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,linkResumo,urlResumo,usarEstante,type FichaLivro as Livro} from "./dados";
 import {Capa} from "./Estante";
 import "./biblioteca.css";
 
@@ -54,7 +54,7 @@ export function Caderno({livros}:{livros:Livro[]}){
   const todos=useMemo(()=>montarCaderno(versoes,lerMarcas),[livros,versao]); // eslint-disable-line react-hooks/exhaustive-deps
   const q=normal(busca);
   const itens=useMemo(()=>{
-    const l=todos.filter(i=>(!area||i.livro.area===area)&&(!cor||i.marca.cor===cor)&&(so!=="notas"||i.marca.nota.trim())&&(so!=="favoritos"||i.marca.favorita)
+    const l=todos.filter(i=>(!area||areaDoCatalogo(i.livro.area)===area)&&(!cor||i.marca.cor===cor)&&(so!=="notas"||i.marca.nota.trim())&&(so!=="favoritos"||i.marca.favorita)
       &&(!q||normal(i.texto+" "+i.marca.nota+" "+i.livro.titulo).includes(q)));
     return ordem==="recentes"?[...l].sort((a,b)=>(b.marca.criadaEm??0)-(a.marca.criadaEm??0)):l;
   },[todos,area,cor,so,q,ordem]);
@@ -71,7 +71,7 @@ export function Caderno({livros}:{livros:Livro[]}){
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   const andamento=livros.map(l=>({l,r:leituraDe(l,est.leituras,est.lidos)})).filter(x=>estadoDe(x.r)==="andamento").sort((a,b)=>b.r!.em-a.r!.em).slice(0,6);
-  const areas=Object.keys(AREAS).filter(a=>todos.some(i=>i.livro.area===a));
+  const areas=areasNaEstante(todos.map(i=>i.livro));
   const atual=revisao>=0?itens[Math.min(revisao,itens.length-1)]:undefined;
   const modal=usarFocoModal(!!atual);
 
@@ -94,7 +94,7 @@ export function Caderno({livros}:{livros:Livro[]}){
       <h2>Resumos em andamento</h2>
       <div className="bb-caderno__trilho">{andamento.map(({l,r})=><a key={l.id} className="bbc-continuar" href={linkResumo(l.id)}>
         <Capa livro={l} leitura={r} mini/>
-        <span className="bbc-continuar__texto"><small>{l.area}</small><b>{l.titulo}</b><span>{parouEm(l,r)?`Parou em: ${parouEm(l,r)}`:"Continue de onde parou"}</span>
+        <span className="bbc-continuar__texto"><small>{areaDoCatalogo(l.area)}</small><b>{l.titulo}</b><span>{parouEm(l,r)?`Parou em: ${parouEm(l,r)}`:"Continue de onde parou"}</span>
           <span className="bbc-continuar__pe"><span className="bbc-barra"><i style={{width:pctDe(r)+"%"}}/></span><b>{pctDe(r)}%</b></span></span>
       </a>)}</div>
     </section>}

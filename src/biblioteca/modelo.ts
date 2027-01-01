@@ -48,7 +48,19 @@ export const AREAS:Record<string,{cor:string;tema:string}>={
   "Ética e proteção da criança":{cor:"#4A6274",tema:"Ética e proteção da criança"},
   "Outros temas":{cor:"#6B5B4D",tema:"Outros temas"},
 };
-// Mantém os nomes publicados nos filtros, mas reúne as duas grafias no livro.
+// A capa conserva o nome original. O catálogo usa o tema da taxonomia para agrupar.
+export const areaDoCatalogo=(area:string)=>AREAS[area]?.tema??area;
+export const nomesDaArea=(area:string)=>[...new Set([areaDoCatalogo(area),areaDaCapa(area)])];
+
+export function areasNaEstante(livros:readonly {area:string}[]){
+  const presentes=new Set(livros.map(l=>areaDoCatalogo(l.area)));
+  return [...new Set([...Object.values(AREAS).map(a=>a.tema),...presentes])].filter(a=>presentes.has(a));
+}
+
+export function gruposDaEstante<T extends {area:string;antigo:boolean}>(livros:T[]){
+  return areasNaEstante(livros).map(nome=>({nome,itens:novosPrimeiro(livros.filter(l=>areaDoCatalogo(l.area)===nome))}));
+}
+
 export const areaDaCapa=(area:string)=>Object.keys(AREAS).find(nome=>AREAS[nome].tema===area)??area;
 export const corDaArea=(area:string)=>AREAS[areaDaCapa(area)]?.cor ?? "#6F6080";
 
