@@ -7,6 +7,7 @@ export type Pessoal = {id:string; assunto:string; frente:string; verso:string; e
 export type Texto = Pick<Pessoal,"assunto"|"frente"|"verso">;
 const chave = () => chaveFlashcards()+":pessoais";
 const evento = "ped:cartoes-pessoais";
+export const avisarPessoais=()=>window.dispatchEvent(new Event(evento));
 function ler(){
   try { return localStorage.getItem(chave()) ?? "[]"; } catch { return ""; }
 }
@@ -53,7 +54,7 @@ export function unirPessoais(p:Previa){
   if(!previaAtual(p))return false;
   if(!p.novos.length)return true;
   if(!gravar(p.chave,[...p.novos,...p.local]))return false;
-  window.dispatchEvent(new Event(evento));
+  avisarPessoais();
   return true;
 }
 
@@ -82,7 +83,7 @@ export function alterarPessoal(anterior:Pessoal | undefined, texto:Texto | null)
   }else if(anterior)itens.splice(i,1);
   else return false;
   if(!gravar(chave(),itens))return false;
-  window.dispatchEvent(new Event(evento));
+  avisarPessoais();
   return true;
 }
 

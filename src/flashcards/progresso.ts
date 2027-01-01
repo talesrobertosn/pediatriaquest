@@ -109,9 +109,12 @@ export function lerProgresso(): Progresso {
   return memoria.valor;
 }
 /** `quem`: mudança do aluno, que precisa ir para a conta, ou cópia que acabou de vir dela. */
+export function avisarFlashcards(quem: "aluno" | "conta" = "aluno"){
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(EVENTO, { detail: quem }));
+}
 export function gravarProgresso(p: Progresso, quem: "aluno" | "conta" = "aluno"): boolean {
   if (!gravar(chaveFlashcards(), p)) return false;
-  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(EVENTO, { detail: quem }));
+  avisarFlashcards(quem);
   return true;
 }
 export function aoMudarFlashcards(cb: () => void) {
@@ -119,8 +122,13 @@ export function aoMudarFlashcards(cb: () => void) {
   window.addEventListener(EVENTO, ouvir);
   return () => window.removeEventListener(EVENTO, ouvir);
 }
-/** Para a cópia em arquivo e a cópia da conta: nada quando o aluno ainda não usou os flashcards. */
-export const exportarFlashcards = () => { const p = lerProgresso(); return temAlgo(p) ? p : undefined; };
+/** A cópia manual não pode confundir uma falha de leitura com progresso vazio. */
+export function lerParaCopia(){
+  const valor=localStorage.getItem(chaveFlashcards());
+  return valor===null?vazio():validar(JSON.parse(valor));
+}
+/** Nada quando o aluno ainda não usou os flashcards. */
+export const exportarFlashcards = (p=lerProgresso()) => temAlgo(p) ? p : undefined;
 export function unirNoAparelho(recebido: unknown, quem: "aluno" | "conta" = "aluno") {
   try { return gravarProgresso(unir(lerProgresso(), validar(recebido)), quem); } catch { return false; }
 }

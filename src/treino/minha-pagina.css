@@ -233,6 +233,7 @@
 .cad-dias li[data-meta=true] .cad-dias__barra i{background:var(--ped-marca)}
 .cad-dias b{text-align:right}
 /* O backup que já existia, vestido como o resto da seção. */
+.cad-backup{min-width:0}
 .cad-backup details{margin:0;border:1px solid var(--ped-traco);border-radius:16px;padding:4px 16px 14px;background:var(--ped-fundo)}
 .cad-backup summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .cad-backup p{font-size:.9rem;color:var(--ped-texto-2)}

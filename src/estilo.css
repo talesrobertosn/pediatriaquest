@@ -183,3 +183,12 @@ img[data-dimensoes="reserva"] { width: auto; height: auto; }
   .pagina-caiu__acoes { justify-content: center; }
 }
 main:has(.pagina-caiu) > .passeio { display: none; }
+
+/* A cópia aparece em Minha página e em Desempenho. */
+.copia-local .botao,.copia-local input[type=file],.copia-local input::file-selector-button{min-height:46px;max-width:100%}
+.copia-local .botao,.copia-local input::file-selector-button{white-space:normal}
+.copia-local input[type=file]{display:block;margin:8px 0;width:min(100%,14rem);min-width:0}
+.copia-local__nome{overflow-wrap:anywhere}
+.copia-local input::file-selector-button{width:100%;cursor:pointer;color:var(--ped-texto);background:var(--ped-cartao);border:var(--contorno);border-radius:12px;padding:6px 12px;margin-right:8px;font:inherit}
+.copia-local__acoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.copia-local>button.botao{margin:10px 0}
