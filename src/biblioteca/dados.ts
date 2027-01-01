@@ -86,13 +86,30 @@ export function usarEstante(){
   const [lidos,atualizar]=useState(()=>ler<string[]>(CH+"lidos",[]));
   const [leituras,definir]=useState(lerLeituras);
   const [falha,avisar]=useState(false);
+  const [falhaFavoritos,avisarFavoritos]=useState<string>();
+  useEffect(()=>{
+    const sincronizar=(e:StorageEvent)=>{
+      if(e.storageArea===localStorage&&(!e.key||e.key===CH+"favoritos")){
+        marcar(ler<string[]>(CH+"favoritos",[]));
+      }
+    };
+    window.addEventListener("storage",sincronizar);
+    return ()=>window.removeEventListener("storage",sincronizar);
+  },[]);
   const alternar=useCallback((tipo:"favoritos"|"lidos",id:string,valor?:boolean)=>{
     const atual=ler<string[]>(CH+tipo,[]);
     const tem=atual.includes(id),quer=valor??!tem;
     if(tem===quer)return;
     const novo=quer?[...atual,id]:atual.filter(x=>x!==id);
-    (tipo==="favoritos"?marcar:atualizar)(novo);
-    avisar(!gravar(CH+tipo,novo));
+    const ok=gravar(CH+tipo,novo);
+    if(tipo==="favoritos"){
+      // A gravação automática do progresso não confirma um favorito recusado.
+      marcar(ok?novo:atual);
+      avisarFavoritos(ok?undefined:id);
+    }else{
+      atualizar(novo);
+      avisar(!ok);
+    }
   },[]);
   /** O progresso guardado é o mais longe que a pessoa chegou; `exato` grava o valor dado (ao desmarcar a leitura). */
   const salvarLeitura=useCallback((id:string,m:Partial<Leitura>,exato=false)=>{
@@ -102,7 +119,7 @@ export function usarEstante(){
     const novo={...todas,[id]:nova};
     definir(novo);avisar(!gravar(CH+"leituras",novo));
   },[]);
-  return {favoritos,lidos,leituras,falha,alternar,salvarLeitura};
+  return {favoritos,lidos,leituras,falha:falha||!!falhaFavoritos,falhaFavoritos,alternar,salvarLeitura};
 }
 
 /** Um valor de filtro guardado (as chaves ped:livros:busca, area, grupo, cor já existiam). */
