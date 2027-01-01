@@ -13,6 +13,7 @@ const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",subtemas:[],volume:1,co
       const u=new URL(r.request().url());
       if(u.origin!==base||r.request().method()!=="GET")return r.abort();
       if(u.pathname.startsWith("/leituras/indice"))return r.fulfill({json:{livros:[livro]}});
+      if(u.pathname==="/leituras/z.json")return r.fulfill({json:{texto:"# Z\n\n## X"+"\n\nX".repeat(50),referencias:[]}});
       if(u.pathname.startsWith("/provas/"))return r.fulfill({json:{provas:[],itens:[],temas:{}}});
       return r.continue();
     });
@@ -64,6 +65,24 @@ const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",subtemas:[],volume:1,co
     await tentar.click();
     await tentar.waitFor({state:"detached"});
     assert(await a.evaluate(k=>JSON.parse(localStorage[k])[0].nota==="Z4",chave));
-    console.log("Duas abas, última remoção e revisão OK");
+    const leitor=await contexto.newPage();
+    await leitor.goto(base+"/#/resumos/z");
+    await leitor.locator(".lr-capa").waitFor();
+    const marcar=leitor.locator('[data-guia="lr-marcar"]');
+    const desfazer=leitor.getByRole("button",{name:"Desfazer",exact:true});
+    const ler=()=>leitor.evaluate(k=>JSON.parse(localStorage[k]),chave);
+    await marcar.click();
+    await desfazer.waitFor({timeout:4000});
+    await nota.fill("Z5");
+    await desfazer.click();
+    assert.deepEqual((await ler()).map(m=>m.nota),["Z5"]);
+    await marcar.click();
+    await marcar.click();
+    await nota.fill("Z6");
+    await desfazer.click();
+    const depois=await ler();
+    assert.equal(depois.length,2);
+    assert(depois.some(m=>m.marcador)&&depois.some(m=>m.nota==="Z6"));
+    console.log("Revisão, cota, duas abas, última remoção e marcadores OK");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e.message.slice(0,180));process.exitCode=1});
