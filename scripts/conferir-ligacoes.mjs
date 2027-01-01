@@ -4,7 +4,7 @@ import {join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {ler, provas} from "./conferir-arquivos.mjs";
 import {slug} from "./flashcards/publicacao.mjs";
-import {caminhoFigura, radar} from "./resumos/blocos.mjs";
+import {caminhoFigura, errosDeLimites, radar} from "./resumos/blocos.mjs";
 
 function arquivos(pasta, filtro) {
   return readdirSync(pasta, {recursive:true, withFileTypes:true})
@@ -26,6 +26,7 @@ export function carregar(pasta=process.env.PED_PACOTES) {
 }
 
 export function conferirTexto(texto, erro, questao, figura) {
+  for(const limite of errosDeLimites(texto))erro(limite);
   const secoes=[];
   let aberto;
   for(const [i,linha] of texto.replace(/\r/g,"").split("\n").entries()){
@@ -40,10 +41,8 @@ export function conferirTexto(texto, erro, questao, figura) {
       marcar("marcação em linha incompleta");
 
     if(/^!fim\s*$/.test(linha)){
-      if(!aberto) marcar("!fim sem abertura");
       aberto=undefined;
     } else if(/^!(figura|tabela|questoes) /.test(linha)){
-      if(aberto) marcar("bloco dentro de "+aberto);
       aberto=linha.split(" ")[0];
       if(aberto==="!tabela" && !linha.slice(8).trim()) marcar("!tabela sem título");
       if(aberto==="!figura"){
@@ -69,7 +68,6 @@ export function conferirTexto(texto, erro, questao, figura) {
       for(const [id] of linha.matchAll(/\b(?:tep-\d{4}|ped-simulado-[\w-]+):\d+\b/g)) questao(id);
     }
   }
-  if(aberto) erro(aberto+" sem !fim");
   return secoes;
 }
 
