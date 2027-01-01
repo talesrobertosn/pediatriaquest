@@ -16,9 +16,17 @@ function finalDoCampo(valor:string){
   return {trecho,link:enderecoWeb(trecho)};
 }
 
+// Aceita só rotas públicas conferidas, sem porta, parâmetros, fragmento ou outro endereço.
+function paginaSemProtocolo(pagina:string){
+  const trecho=pagina.match(/(?:^|\s)(www\.ncbi\.nlm\.nih\.gov\/books\/NBK[1-9]\d*\/|www\.medicines\.org\.uk\/emc\/product\/[1-9]\d*\/pil)$/)?.[1];
+  if(!trecho||/www\.|:\/\//i.test(pagina.slice(0,-trecho.length)))return;
+  return {trecho,link:enderecoWeb("https://"+trecho)};
+}
+
 export function dadosReferencia(r:Fonte){
   const pagina=String(r.pagina??"").trim(),capitulo=String(r.capitulo??"").trim();
-  const p=finalDoCampo(pagina),c=finalDoCampo(capitulo);
+  const c=finalDoCampo(capitulo);
+  const p=(!r.url&&!c.link&&paginaSemProtocolo(pagina))||finalDoCampo(pagina);
   const link=enderecoWeb(r.url)??p.link??c.link;
   // Omite apenas o endereço já atendido pelo link, preservando o local da citação.
   const local=(valor:string,fim:ReturnType<typeof finalDoCampo>)=>
