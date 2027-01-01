@@ -1,12 +1,27 @@
 import {createHash} from "node:crypto";
-import {readFileSync} from "node:fs";
+import sharp from "sharp";
+import {caminhoFigura} from "./resumos/blocos.mjs";
+import {readdirSync,readFileSync} from "node:fs";
 import type {Plugin} from "vite";
 import {montar,type Livro,type Resumo,type FichaLivro,type Indice} from "../src/biblioteca/modelo.ts";
 import {cortarLivro} from "../src/biblioteca/porta.ts";
 
 const hash=(json:string)=>createHash("sha256").update(json).digest("hex").slice(0,20);
 
-export function gerarLeituras(resumos:Resumo[],provas:Record<string,Record<string,unknown>>){
+type Medidas=Map<string,[number,number]>;
+
+async function medirFiguras(){
+  const medidas:Medidas=new Map();
+  const pasta="public/figuras/";
+  const nomes=readdirSync(pasta,{recursive:true}).map(n=>n.replaceAll("\\","/")).filter(caminhoFigura);
+  await Promise.all(nomes.map(async nome=>{
+    const {autoOrient}=await sharp(pasta+nome).metadata();
+    if(autoOrient?.width&&autoOrient.height)medidas.set(nome,[autoOrient.width,autoOrient.height]);
+  }));
+  return medidas;
+}
+
+export function gerarLeituras(resumos:Resumo[],provas:Record<string,Record<string,unknown>>,medidas:Medidas=new Map()){
   const arquivos=new Map<string,string>();
   function publicar(tipo:string,dados:unknown){
     const json=JSON.stringify(dados);
@@ -18,11 +33,17 @@ export function gerarLeituras(resumos:Resumo[],provas:Record<string,Record<strin
   function ficha(l:Livro):FichaLivro{
     const {texto,blocos,aprofundamento,referencias,...meta}=l;
     const corte=cortarLivro(l);
+    const dimensoes:Record<string,[number,number]>={};
+    for(const {extra} of blocos){
+      if(extra?.tipo!=="figura")continue;
+      const tamanho=medidas.get(extra.arquivo);
+      if(tamanho)dimensoes[extra.arquivo]=tamanho;
+    }
     const partes=[...texto.matchAll(/^##+\s+(.+)$/gm)].map(m=>m[1].trim());
     const iguais=partes.length===l.secoes.length&&partes.every((t,i)=>t===l.secoes[i].titulo);
     // A biblioteca local só precisa dos nomes das obras citadas.
     return {...meta,partesPortal:iguais?undefined:partes,referencias:[...new Set(referencias?.map(r=>typeof r==="string"?r:r.livro))],
-      arquivo:publicar("resumo",{texto,referencias}),
+      arquivo:publicar("resumo",{texto,referencias,dimensoes:Object.keys(dimensoes).length?dimensoes:undefined}),
       abertura:{partes:corte.secoes.length,blocos:corte.blocos.length,previa:corte.previa},
       aprofundamento:aprofundamento&&ficha({...montar([aprofundamento])[0],volume:l.volume})};
   }
@@ -48,19 +69,19 @@ export function gerarLeituras(resumos:Resumo[],provas:Record<string,Record<strin
   return arquivos;
 }
 
-function gerar(){
+async function gerar(){
   const ler=(nome:string)=>JSON.parse(readFileSync("public/"+nome+".json","utf8"));
   const pasta="provas/comentarios/";
-  return gerarLeituras(ler("biblioteca-tep"),Object.fromEntries(Object.keys(ler(pasta+"indice")).map(id=>[id,ler(pasta+id)])));
+  return gerarLeituras(ler("biblioteca-tep"),Object.fromEntries(Object.keys(ler(pasta+"indice")).map(id=>[id,ler(pasta+id)])),await medirFiguras());
 }
 
 export function leituras():Plugin{
-  let compilados:ReturnType<typeof gerar>;
+  let compilados:Awaited<ReturnType<typeof gerar>>;
   return {
     name:"leituras-ped",
-    config(_,ambiente){
+    async config(_,ambiente){
       if(ambiente.command!=="build")return;
-      compilados=gerar();
+      compilados=await gerar();
       // A casca e o pacote offline apontam para os mesmos índices, mesmo após uma publicação.
       function versionar(tipo:string){
         const json=compilados.get(tipo+".json")!;
@@ -74,11 +95,11 @@ export function leituras():Plugin{
     configureServer(server){
       let arquivos:ReturnType<typeof gerar>|undefined;
       server.watcher.on("all",(_,nome)=>{
-        if(nome.endsWith("/biblioteca-tep.json")||nome.includes("/provas/comentarios/"))arquivos=undefined;
+        if(nome.endsWith("/biblioteca-tep.json")||nome.includes("/figuras/")||nome.includes("/provas/comentarios/"))arquivos=undefined;
       });
-      server.middlewares.use("/leituras",(req,res,next)=>{
+      server.middlewares.use("/leituras",async (req,res,next)=>{
         try{
-          const json=(arquivos??=gerar()).get(req.url!.slice(1).split("?")[0]);
+          const json=(await (arquivos??=gerar())).get(req.url!.slice(1).split("?")[0]);
           if(!json){res.statusCode=404;res.end();return}
           res.setHeader("Content-Type","application/json");
           res.setHeader("Cache-Control","no-cache");

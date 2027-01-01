@@ -1,6 +1,10 @@
 .fig-editorial{margin:1.25rem auto;max-width:100%;break-inside:avoid}
 /* O rótulo dimensiona o alvo de foco mesmo antes da chegada da imagem. */
-.fig-editorial>button,.ped-sessao .fig-editorial>button{position:relative;display:grid;width:fit-content;grid-template-columns:minmax(0,1fr);padding:0;max-width:100%;margin:auto;border:0;cursor:zoom-in;background:none}
+.fig-editorial>button,.ped-sessao .fig-editorial>button{position:relative;display:grid;width:var(--fig-largura,fit-content);grid-template-columns:minmax(0,1fr);padding:0;margin:auto;border:0;cursor:zoom-in;background:none}
+.fig-editorial>button,.ped-sessao .fig-editorial>button,.fig-editorial>.imagem-repetir{max-width:100%;aspect-ratio:var(--fig-proporcao,auto);margin-inline:auto;align-content:center}
+.fig-editorial>.imagem-repetir{width:var(--fig-largura,auto)}
+.fig-editorial[data-panoramica]>.imagem-repetir{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:5px;min-height:54px}
+.fig-editorial[data-panoramica]>.imagem-repetir p{font:400 14px/1.4 var(--fonte-texto);overflow-wrap:anywhere;text-align:center}
 .fig-editorial>button img{grid-area:1/1;place-self:center;display:block;max-width:100%;height:auto;border-radius:10px}
 .fig-editorial span,.fig-editorial dialog button{display:flex;align-items:center;justify-content:center;gap:.4rem;background:var(--ped-cartao);color:var(--ped-marca-forte);font:600 14px var(--fonte-texto);min-height:44px;border:none}
 .fig-editorial>button>span{grid-area:1/1;place-self:end;margin:10px;min-height:34px;padding:0 .75rem;border-radius:999px;background:color-mix(in srgb,var(--ped-cartao) 92%,transparent);box-shadow:0 1px 4px #3b2a3a33}
