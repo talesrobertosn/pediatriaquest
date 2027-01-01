@@ -18,6 +18,7 @@ import "../../treino/sessao.css";
 import "./questoes.css";
 
 export function usarQuestoes(){
+  const [indicePronto,confirmarIndice]=useState(false);
   const [banco,definir]=useState(new Map<string,Questao>());
   const [falha,avisar]=useState(false);
   const [pedido,repetir]=useState(0);
@@ -31,7 +32,7 @@ export function usarQuestoes(){
     avisar(false);
     // As ligações do resumo usam o índice leve. O texto desce quando a pessoa abre a questão.
     indicadores().then(lista=>{
-      if(vivo)definir(new Map(lista.map(q=>[q.id,q])));
+      if(vivo){definir(new Map(lista.map(q=>[q.id,q])));confirmarIndice(true)}
     }).catch(()=>{if(vivo)avisar(true)});
     return ()=>{vivo=false};
   },[pedido]);
@@ -52,7 +53,7 @@ export function usarQuestoes(){
     return ()=>{window.removeEventListener("storage",ler);window.removeEventListener("ped:alteracao",ler)};
   },[]);
   const respostas=useMemo(()=>new Map((acesso==="livre"?dados.historico:[]).map(t=>[t.id,t])),[dados,acesso]);
-  return {banco,textos,semTexto,respostas,fila,abrir,falha,tentar:()=>repetir(n=>n+1)};
+  return {banco,indicePronto,textos,semTexto,respostas,fila,abrir,falha,tentar:()=>repetir(n=>n+1)};
 }
 
 type Estudo=ReturnType<typeof usarQuestoes>;

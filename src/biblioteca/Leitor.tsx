@@ -526,7 +526,8 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
           {livro.id==="doencas-exantematicas" && <a className="botao" href="#/exantemas">Manual de exantemas</a>}
           <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>Com questões de prova</span>}{simulados.length>0&&<span>Ped Simulados</span>}</p>
           {previa&&<p className="lr-dica">O começo deste resumo é aberto. {semConta&&!LIMITES?"Para ler até o fim, destacar e anotar, entre na sua conta.":"A leitura até o fim faz parte do plano."}</p>}
-          {estudo.falha&&<p role="alert">Não foi possível abrir as questões. <button type="button" onClick={estudo.tentar}>Tentar de novo</button></p>}
+          {/* Em colunas, medir o aviso real enquanto o índice carrega evita mudar de página se falhar. */}
+          {(estudo.falha||(paginado&&!estudo.indicePronto))&&<p role="alert" style={{visibility:estudo.falha?"visible":"hidden"}}>Não foi possível abrir as questões. <button type="button" onClick={estudo.tentar}>Tentar de novo</button></p>}
           {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
         </header>
         {convite("")}
