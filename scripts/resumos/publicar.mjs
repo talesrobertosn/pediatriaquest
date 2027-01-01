@@ -42,7 +42,7 @@ for (const arquivo of readdirSync(origem).filter((n) => n.endsWith(".json")).sor
   if(dados?.versao==="compacto"&&!args.includes("--com-aprofundamento")){erros.push(id+": use --com-aprofundamento para o compacto");continue}
   const r = publicarResumo(id, dados, acervo);
   erros.push(...r.erros); avisos.push(...r.avisos);
-  if (r.item) { novos.push(r.item); console.log(id + ": " + r.item.texto.length + " caracteres, " + r.item.questoes.length + " questões, " + r.item.referencias.length + " referências"); }
+  if (r.item) { novos.push(r.item); console.log(id + ": " + r.leitura.palavras + " palavras, " + r.leitura.minutos + " min, " + r.item.questoes.length + " questões, " + r.item.referencias.length + " referências"); }
 }
 
 const saida = juntar(biblioteca, novos);

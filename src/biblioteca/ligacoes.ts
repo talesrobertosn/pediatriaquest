@@ -1,4 +1,4 @@
-import {normal,slug,type FichaLivro as Livro} from "./dados";
+import {normal,slug,type FichaLivro as Livro} from "./modelo";
 
 const limpar=(titulo:string)=>titulo.replace(/\*\*|==/g,"").trim();
 

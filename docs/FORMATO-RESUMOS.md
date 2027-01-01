@@ -19,7 +19,7 @@ A origem é `../conteudo-ped/claude/resumos/<id>.json`. O leitor do Orto usa cap
 }
 ```
 
-Este modelo curto serve para mostrar os campos. O publicador exige 20 mil caracteres, área válida e referências. Em ligacoes, copie o título sem cerquilhas, negrito ou selo de radar. As chaves também podem apontar a Ped Simulados já publicados. O leitor mostra “Questões desta seção”. Na correção, Material de apoio dá prioridade ao vínculo explícito. Em caso de várias ligações, vale a primeira.
+Este modelo curto serve para mostrar os campos. O publicador exige área válida e referências. Em ligacoes, copie o título sem cerquilhas, negrito ou selo de radar. As chaves também podem apontar a Ped Simulados já publicados. O leitor mostra “Questões desta seção”. Na correção, Material de apoio dá prioridade ao vínculo explícito. Em caso de várias ligações, vale a primeira.
 
 ## Marcações
 
@@ -61,7 +61,7 @@ Use `node scripts/pacotes/publicar.mjs <id> --conferir` na raiz. O diretório pa
 O conferidor lê juntos os arquivos abaixo.
 
 - `resumo-publicavel.json` usa o mesmo id da pasta. O conversor define `versao: "compacto"`.
-  São necessários 8 mil caracteres após retirar as linhas de ligações. A figura em linha
+  A extensão é informativa. A figura em linha
   `![legenda](figuras/area/arquivo.jpeg)` vira um bloco de figura. Cada linha
   `**Questões desta seção:**` usa chaves como `tep-2018:3` e os ids dos simulados.
   Um `resumo.json` opcional mapeia `secoes[].id` para o título exato da seção.
@@ -76,3 +76,31 @@ Qualquer recusa impede a gravação do pacote. Para instalar localmente um pacot
 use `node scripts/pacotes/publicar.mjs <id> --com-aprofundamento`. O resumo anterior fica
 em `aprofundamento` com seus grifos e posição de leitura. Uma atualização posterior do
 longo atualiza apenas esse campo. A opção `--conferir` sempre impede a gravação.
+
+## Conferência do ciclo por assunto
+
+Na raiz, rode `node --import tsx scripts/conferir-ciclo.mjs`. Acrescente `--json` para consultar
+identificadores e medidas individuais. O relatório só lê o acervo local e não altera publicações.
+
+- A fila agrupa pelo subtema cadastrado e ordena pelo total de oficiais de todas as provas.
+  Simuladas não aumentam a frequência. Os itens sem classificação permanecem visíveis.
+- As etapas mostram oficiais comentadas, originais distintas com variações, simuladas comentadas,
+  associação a resumo, disponibilidade de versão integral e seção exata com retorno.
+  As colunas de fontes, extensão e destinos somam os dois tipos de item. Uma ligação pelo assunto
+  ou por proximidade de palavras não comprova uma seção exata.
+- Cada par distinto de `baseadaEm` registra ano e comprimentos de origem e variação, incluindo
+  alternativas. Uma origem não prova que a variação seja uma gêmea editorial. A seção comum exige
+  o mesmo livro, versão e bloco. A ida usa a escolha do Material de apoio e a volta verifica a
+  lista de identificadores da seção. A prévia continua sujeita às regras de acesso.
+- A lista de pendências separa vínculos inexistentes, citações sem seção, destinos ambíguos,
+  comentários sem item e pares sem seção comum. Uma pendência pode coexistir com outra.
+  Use também `node scripts/conferir-ligacoes.mjs` para figuras, pacotes e blocos especiais.
+- A extensão soma alerta, conceito, justificativas, resposta-modelo e respostas dos itens, sem
+  bibliografia nem campos administrativos. As faixas de 4.000 a 8.000 caracteres são descritivas.
+  O relatório conta etiquetas no corpo, obras distintas pela identificação bibliográfica e obras
+  com edição, capítulo e página registrados juntos. Preservar todas as citações no corpo.
+  Uma obra pode bastar. A contagem não verifica a leitura, a exatidão ou a concordância das fontes.
+- A Biblioteca e o publicador usam a mesma divisão por 200 palavras por minuto, arredondada
+  para cima. A média inclui apenas versões integrais, separando compactos de aprofundamentos.
+  Os 70 a 80 minutos em média (aproximadamente 14 a 16 mil palavras) são uma orientação flexível.
+  Nenhuma faixa de tamanho bloqueia o fluxo.

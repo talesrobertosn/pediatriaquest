@@ -1,3 +1,4 @@
+import {medirLeitura} from "./leitura.mjs";
 // Regras da publicação dos resumos (sem ler nem gravar arquivo: quem faz isso é o publicar.mjs).
 // Origem: conteudo-ped/claude/resumos/<id>.json (formato em METODO-RESUMOS.md, seção 9).
 // Saída: o item de mesmo id em public/biblioteca-tep.json, só com o que o aluno vê.
@@ -9,8 +10,6 @@ import { existeFigura } from "../figuras.mjs";
 export const CAMPOS_PUBLICOS = ["id", "titulo", "area", "subtemas", "texto", "questoes", "ligacoes", "referencias", "geradoEm", "conferido", "versao", "aprofundamento"];
 export const CAMPOS_INTERNOS = ["pendencias", "questoesNaoCobertas"];
 const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina"];
-/** Um resumo no padrão novo nunca tem menos que isto (os antigos tinham 4 mil caracteres). */
-export const TAMANHO_MINIMO = 20000;
 const ID_QUESTAO = /^[a-z0-9-]+:\d+$/;
 
 const texto = (v) => (typeof v === "string" ? v.trim() : "");
@@ -44,7 +43,6 @@ export function publicarResumo(id, origem, acervo = {}) {
   if (origem.id !== id) return recusar("o id de dentro (" + origem.id + ") não é o nome do arquivo");
   const titulo = texto(origem.titulo), area = texto(origem.area);
   const compacto=origem.versao==="compacto";
-  const minimo=compacto?8000:TAMANHO_MINIMO;
   let corpo=texto(origem.texto).replace(/\r/g, "");
   if(compacto){
     let numero=0;
@@ -53,7 +51,7 @@ export function publicarResumo(id, origem, acervo = {}) {
   }
   if (!titulo || !area) return recusar("falta título ou área");
   if (acervo.areas && !acervo.areas.has(area)) return recusar("área desconhecida: " + area);
-  if (corpo.length < minimo) return recusar("texto curto demais (" + corpo.length + " caracteres; o mínimo é " + minimo + ")");
+  const {palavras,minutos}=medirLeitura(corpo);
   if (!/^# \S/.test(corpo) || !/^## \S/m.test(corpo)) return recusar("o texto precisa começar com \"# Título\" e ter seções \"## \"");
   if (/<\/?[a-z][^>]*>|!\[|\]\(http/i.test(corpo)) return recusar("o texto tem HTML, imagem ou link, que o leitor não mostra");
   const referencias = limparReferencias(origem.referencias);
@@ -91,7 +89,7 @@ export function publicarResumo(id, origem, acervo = {}) {
   };
   if (texto(origem.geradoEm)) limpo.geradoEm = texto(origem.geradoEm);
   // A ordem dos campos é fixa para o arquivo publicado não mudar à toa entre uma publicação e outra.
-  return { item: Object.fromEntries(CAMPOS_PUBLICOS.filter((k) => k in limpo).map((k) => [k, limpo[k]])), erros, avisos };
+  return { leitura:{palavras,minutos}, item: Object.fromEntries(CAMPOS_PUBLICOS.filter((k) => k in limpo).map((k) => [k, limpo[k]])), erros, avisos };
 }
 
 /**

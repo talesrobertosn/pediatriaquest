@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {expect,test} from "vitest";
 // @ts-expect-error módulo em JavaScript, sem tipos
-import {CAMPOS_INTERNOS,TAMANHO_MINIMO,conferirBiblioteca,juntar,publicarResumo,serializar} from "../../scripts/resumos/publicacao.mjs";
+import {CAMPOS_INTERNOS,conferirBiblioteca,juntar,publicarResumo,serializar} from "../../scripts/resumos/publicacao.mjs";
 import {montar,novosPrimeiro,questoesDoResumo,textoDaReferencia,type Resumo} from "./dados";
 import {parteQueExplica,partesDoResumo} from "../treino/sessao/trechoDoResumo";
 
@@ -26,9 +26,11 @@ test("publica o resumo sem os campos internos e avisa das questões e seções q
   expect(avisos.join(" ")).toContain("tep-1900:1");
   expect(avisos.join(" ")).toContain("Seção que não existe");
 });
-test("recusa resumo curto, sem referência, de área desconhecida, com id trocado ou com HTML",()=>{
+test("mede a extensão e recusa resumo sem referência, de área desconhecida, com id trocado ou com HTML",()=>{
   const recusa=(mudanca:object,id="asma")=>publicarResumo(id,{...origem,...mudanca},acervo);
-  expect(recusa({texto:"# Asma\n\n## Curto\n\nSó isto."}).erros[0]).toContain(String(TAMANHO_MINIMO));
+  const curto=recusa({texto:"# A\n\n## B\n\nC"});
+  expect(curto.erros).toEqual([]);
+  expect(curto.leitura).toEqual({palavras:5,minutos:1});
   expect(recusa({referencias:[]}).item).toBeNull();
   expect(recusa({area:"Ortopedia"}).erros[0]).toContain("área desconhecida");
   expect(recusa({},"pneumonia").erros[0]).toContain("não é o nome do arquivo");
