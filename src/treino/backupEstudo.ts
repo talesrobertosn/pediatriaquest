@@ -1,3 +1,4 @@
+import {gravarCopia} from "./gravarCopia";
 import {combinarNotas} from "./notasCopia";
 import type {Leitura} from "../biblioteca/dados";
 import {cores,type Marca} from "../biblioteca/leitor/texto";
@@ -210,41 +211,32 @@ export function unirMarcas(locais:Marca[],recebidas:Marca[]){
   return saida;
 }
 
-export function mesclarEstudo(validado:ReturnType<typeof validarEstudo>):boolean{
-  const antes=new Map<string,string|null>();
-  try{
-    const novo=validarEstudo(validado),local=exportarEstudo();
-    const gravar=(k:string,v:unknown)=>{
-      const s=JSON.stringify(v),antigo=localStorage.getItem(k);
-      if(s===antigo)return;
-      localStorage.setItem(k,s);
-      antes.set(k,antigo);
-    };
-    for(const campo of ["favoritos","lidos"] as const){
-      if(novo[campo].length)gravar(livros+campo,[...new Set([...local[campo],...novo[campo]])]);
-    }
-    if(!local.ultimo&&novo.ultimo)gravar(livros+"ultimo",novo.ultimo);
-    // O leitor consulta o progresso detalhado antes de tentar a posição antiga.
-    // Preservar os dois juntos evita que um arquivo altere uma retomada local.
-    const temPosicao=(livro:string)=>local.posicoes[livro]||local.leituras?.[livro];
-    const leituras={...local.leituras};
-    for(const [livro,l] of Object.entries(novo.leituras??{})){
-      if(!temPosicao(livro))leituras[livro]=l;
-    }
-    if(Object.keys(leituras).length)gravar(livros+"leituras",leituras);
-    for(const [livro,pos] of Object.entries(novo.posicoes)){
-      if(!temPosicao(livro))gravar(leitor+livro+":pos",pos);
-    }
-    for(const [livro,marcas] of Object.entries(novo.grifos)){
-      if(marcas.length)gravar(leitor+livro,unirMarcas(local.grifos[livro]??[],marcas));
-    }
-    if(novo.filtros.length)gravar(chaveLocal,unicos([...local.filtros,...novo.filtros],s=>s.nome).slice(0,12));
-    return true;
-  }catch{
-    for(const [k,v] of [...antes].reverse()){
-      try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}
-      catch{ /* A permissão de armazenamento pode ter mudado. */ }
-    }
-    return false;
+export function prepararEstudo(validado:Estudo){
+  const novo=validarEstudo(validado),local=exportarEstudo();
+  const dados=new Map<string,unknown>();
+  const gravar=(k:string,v:unknown)=>dados.set(k,v);
+  for(const campo of ["favoritos","lidos"] as const){
+    if(novo[campo].length)gravar(livros+campo,[...new Set([...local[campo],...novo[campo]])]);
   }
+  if(!local.ultimo&&novo.ultimo)gravar(livros+"ultimo",novo.ultimo);
+  // O leitor consulta o progresso detalhado antes de tentar a posição antiga.
+  // Preservar os dois juntos evita que um arquivo altere uma retomada local.
+  const temPosicao=(livro:string)=>local.posicoes[livro]||local.leituras?.[livro];
+  const leituras={...local.leituras};
+  for(const [livro,l] of Object.entries(novo.leituras??{})){
+    if(!temPosicao(livro))leituras[livro]=l;
+  }
+  if(Object.keys(leituras).length)gravar(livros+"leituras",leituras);
+  for(const [livro,pos] of Object.entries(novo.posicoes)){
+    if(!temPosicao(livro))gravar(leitor+livro+":pos",pos);
+  }
+  for(const [livro,marcas] of Object.entries(novo.grifos)){
+    if(marcas.length)gravar(leitor+livro,unirMarcas(local.grifos[livro]??[],marcas));
+  }
+  if(novo.filtros.length)gravar(chaveLocal,unicos([...local.filtros,...novo.filtros],s=>s.nome).slice(0,12));
+  return dados;
+}
+export function mesclarEstudo(validado:Estudo):boolean{
+  try{return gravarCopia(prepararEstudo(validado))}
+  catch{return false}
 }

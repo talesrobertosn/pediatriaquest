@@ -1,3 +1,4 @@
+import {gravarCopia} from "./gravarCopia";
 import {chavePerfil,normalizarPerfil,type Perfil} from "./minha/perfil";
 import {chaveConquistas,FAMILIAS,type Guardado} from "./conquistas/album";
 
@@ -69,25 +70,17 @@ export function unirPerfil(local:BackupPerfil,recebido:BackupPerfil):BackupPerfi
   return resultado;
 }
 
+export function prepararPerfil(valor:BackupPerfil){
+  const {perfil,conquistas}=validarPerfil(valor);
+  const dados=new Map<string,unknown>();
+  if(perfil)dados.set(chavePerfil,perfil);
+  if(conquistas)dados.set(chaveConquistas,conquistas);
+  return dados;
+}
+
 export function salvarPerfil(valor:BackupPerfil):boolean{
-  const alteradas:[string,string|null][]=[];
-  try{
-    const {perfil,conquistas}=validarPerfil(valor);
-    for(const [chave,dado] of [[chavePerfil,perfil],[chaveConquistas,conquistas]] as const){
-      if(!dado)continue;
-      const antigo=localStorage.getItem(chave),novo=JSON.stringify(dado);
-      if(antigo===novo)continue;
-      localStorage.setItem(chave,novo);
-      alteradas.push([chave,antigo]);
-    }
-    return true;
-  }catch{
-    for(const [chave,antigo] of alteradas.reverse()){
-      try{if(antigo===null)localStorage.removeItem(chave);else localStorage.setItem(chave,antigo)}
-      catch{/* O chamador informa que a cópia não foi salva. */}
-    }
-    return false;
-  }
+  try{return gravarCopia(prepararPerfil(valor))}
+  catch{return false}
 }
 export function mesclarPerfil(recebido:BackupPerfil):boolean{
   try{return salvarPerfil(unirPerfil(exportarPerfil(),recebido))}
