@@ -316,6 +316,9 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   },[mapa]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Mudou a aparência: o texto reflui, a posição (bloco e fração) continua a mesma.
+  // Na rolagem, o índice tardio não deve alinhar o primeiro bloco à força
+  // enquanto a capa ainda está visível. Só as colunas precisam ser repaginadas.
+  const secoesPaginadas=paginado?secoes:null;
   const primeira=useRef(true);
   useLayoutEffect(()=>{
     if(primeira.current){primeira.current=false;return}
@@ -323,7 +326,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     ajustarPaginas.current();
     const quadro=requestAnimationFrame(()=>{if(bloco&&pct>0)irPara(bloco,fracao);medir()});
     return ()=>cancelAnimationFrame(quadro);
-  },[visual.fonte,visual.espaco,visual.largura,visual.familia,visual.justificar,visual.modo,foco,secoes,dispensado]); // eslint-disable-line react-hooks/exhaustive-deps
+  },[visual.fonte,visual.espaco,visual.largura,visual.familia,visual.justificar,visual.modo,foco,secoesPaginadas,dispensado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Grava a posição (com folga) enquanto lê, e ao sair.
   const gravarPos=useRef(()=>{});

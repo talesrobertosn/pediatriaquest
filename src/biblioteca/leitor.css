@@ -54,7 +54,8 @@
 .lr-rolagem{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-top:24px;-webkit-overflow-scrolling:touch}
 .lr-pagina{box-sizing:content-box;max-width:var(--lr-largura);margin:0 auto;padding:26px var(--lr-margem) 110px;font-family:var(--lr-letra);font-size:var(--lr-fonte);line-height:var(--lr-linha);overflow-wrap:break-word}
 .lr[data-justo] .lr-pagina .texto-editorial p{text-align:justify;hyphens:auto}
-.lr-capa{display:grid;gap:12px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--lr-traco);font-family:var(--fonte-texto);font-size:15px;line-height:1.5}
+/* A falha tardia do índice pode aumentar a capa. Ancorar a rolagem no bloco de leitura. */
+.lr-capa{overflow-anchor:none;display:grid;gap:12px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--lr-traco);font-family:var(--fonte-texto);font-size:15px;line-height:1.5}
 .lr-trilha{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:13.5px;color:var(--lr-texto-2)}
 .lr-trilha a{font-weight:700;color:var(--lr-texto);text-decoration:none}
 .lr-trilha a:hover{text-decoration:underline}
@@ -260,8 +261,8 @@
 .lr-questoes{padding:1rem;border:1px solid var(--lr-realce);border-radius:16px;break-inside:avoid}
 .lr-questoes p b{display:block;font:700 .95rem/1.6 var(--fonte-texto);color:var(--lr-tinta)}
 .lr-questoes>div{display:flex;flex-wrap:wrap;gap:8px}
-.lr .lr-questoes button{border:1px solid currentColor;border-radius:12px;min-height:44px;padding:8px 12px;color:var(--lr-tinta);font:650 .9rem var(--fonte-texto);background:transparent;cursor:pointer}
-.lr .lr-questoes button:hover{text-decoration:underline}
+.lr .lr-capa [role=alert] button,.lr .lr-questoes button{border:1px solid currentColor;border-radius:12px;min-height:44px;padding:8px 12px;color:var(--lr-tinta);font:650 .9rem var(--fonte-texto);background:transparent;cursor:pointer}
+.lr .lr-capa [role=alert] button:hover,.lr .lr-questoes button:hover{text-decoration:underline}
 .lr-tabela>b{display:block;font:650 .95rem/1.5 var(--fonte-texto);margin-bottom:.5rem}
 .lr-links-secao{font:600 .92rem/1.5 var(--fonte-texto);color:inherit;break-inside:avoid;overflow-wrap:anywhere}
 .lr-links-secao summary,.lr-links-secao a{display:block;padding:11px 0;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px}
