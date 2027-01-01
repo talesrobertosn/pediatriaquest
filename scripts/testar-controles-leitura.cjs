@@ -38,6 +38,7 @@ const arquivos={"/leituras/indice.json":{livros:[livro]},"/leituras/z.json":{tex
       await p.setViewportSize({width,height:840});
       await p.evaluate(t=>document.documentElement.dataset.tema=t,tema);
       if(tela==="estante"){
+        await p.locator(width<860?".bbc-filtro--lista:first-child":".bbc-filtro--lista:last-child").waitFor();
         await medir(".bbc-filtro");
         await medir(".bbc-fileira__tudo");
       }else{
