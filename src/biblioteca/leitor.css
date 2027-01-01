@@ -21,7 +21,8 @@
 .lr-ident b{font:700 15.5px/1.2 var(--fonte-titulo);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lr-salvo{font-size:12px;color:var(--lr-texto-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lr-salvo::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lr-realce);margin-right:6px;vertical-align:1px}
-.lr-salvo--falha{color:#C0392B}.lr-salvo--falha::before{background:#C0392B}
+.lr-salvo--falha{color:#9B3026}.lr-salvo--falha::before{background:currentColor}
+.lr[data-tema=noite] .lr-salvo--falha{color:#FFB9AF}
 .lr-ferramentas{display:flex;align-items:center;gap:1px;flex:0 0 auto}
 .lr-ferr{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:99px;background:none;font:650 14px var(--fonte-texto)!important;white-space:nowrap}
 .lr-ferr>span{display:none}
@@ -43,6 +44,11 @@
 }
 @media(min-width:420px){.lr-ferr--largo{display:inline-flex}}
 @media(max-width:379px){.lr-ferr{padding:0 5px}.lr-salvo{display:none}}
+
+/* Se a gravação falhar, o aviso precisa caber mesmo na barra compacta. */
+.lr-barra:has(.lr-salvo--falha){flex-wrap:wrap;row-gap:0}
+.lr-ident:has(.lr-salvo--falha){min-width:min(242px,calc(100% - 54px))}
+.lr-salvo.lr-salvo--falha{display:block;white-space:normal;overflow-wrap:anywhere}
 
 /* ── A página ── */
 .lr-rolagem{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-top:24px;-webkit-overflow-scrolling:touch}

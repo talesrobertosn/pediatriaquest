@@ -90,6 +90,54 @@ const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",subtemas:[],volume:1,co
     const depois=await ler();
     assert.equal(depois.length,2);
     assert(depois.some(m=>m.marcador)&&depois.some(m=>m.nota==="Z6"));
-    console.log("Revisão, cota, duas abas, última remoção e marcadores OK");
+    const fav=p=>p.locator(".lr-acao[aria-pressed]").filter({hasText:/Favorit/i});
+    await a.goto(base+"/#/resumos/z");
+    await fav(a).waitFor();
+    const recusarFavorito=()=>a.evaluate(()=>{
+      const gravar=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(k,v){
+        if(k.endsWith(':favoritos'))throw new DOMException("X","QuotaExceededError");
+        return gravar.call(this,k,v)
+      };
+      window.retomar=()=>Storage.prototype.setItem=gravar;
+    });
+    await recusarFavorito();
+    await fav(a).click();
+    await a.waitForTimeout(1200); // Inclui a gravação automática de posição.
+    assert.equal(await fav(a).getAttribute("aria-pressed"),"false");
+    const aviso=a.locator(".lr-salvo--falha");
+    for(const width of [320,390,420,720,1040,1440]){
+      await a.setViewportSize({width,height:844});
+      assert(await aviso.evaluate(e=>e.clientHeight>0&&e.clientWidth>=e.scrollWidth&&e.closest(".lr-barra").scrollWidth<=innerWidth));
+    }
+    await a.evaluate(()=>window.retomar());
+    await fav(a).click();
+    await aviso.waitFor({state:"detached"});
+    await leitor.locator('.lr-acao[aria-pressed="true"]').filter({hasText:/Favorit/i}).waitFor({timeout:5000});
+    await fav(leitor).click();
+    await a.locator('.lr-acao[aria-pressed="false"]').filter({hasText:/Favorit/i}).waitFor({timeout:5000});
+    await a.goto(base+"/#/resumos");
+    await a.setViewportSize({width:390,height:422});
+    const cartao=a.locator(".bbc-cartao").first();
+    await cartao.focus();
+    await a.keyboard.press("Enter");
+    const ficha=a.locator(".bb-inspecao");
+    await ficha.waitFor();
+    const favorito=ficha.locator(".bb-insp__acoes button");
+    await recusarFavorito();
+    await favorito.click();
+    assert.equal(await ficha.locator("[role=alert]").count(),1);
+    assert.equal(await favorito.getAttribute("aria-pressed"),"false");
+    await a.evaluate(()=>window.retomar());
+    await favorito.click();
+    assert.equal(await ficha.locator("[role=alert]").count(),0);
+    for(const tecla of ["Tab","Shift+Tab"])for(let j=0;j<8;j++){
+      await a.keyboard.press(tecla);
+      assert(await ficha.evaluate(e=>e.contains(document.activeElement)));
+    }
+    await a.keyboard.press("Escape");
+    await ficha.waitFor({state:"detached"});
+    assert(await cartao.evaluate(e=>document.activeElement===e));
+    console.log("Revisão, cota, duas abas, última remoção, favoritos, foco e marcadores OK");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e.message.slice(0,180));process.exitCode=1});

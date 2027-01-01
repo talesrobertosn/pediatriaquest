@@ -185,7 +185,7 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
         <BuscaPrincipal campo={campo} ocultos={soBusca} livros={filtrados} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
           aoArea={a=>{buscar("");escolherArea(a)}} aoVerResultados={irResultados}/>
         <p className="bb-porta bib-aviso">{AVISO_CLINICO}</p>
-        {est.falha&&<p className="bb-porta" role="alert">Não foi possível gravar neste navegador.</p>}
+        {est.falha&&!ficha&&<p className="bb-porta" role="alert">Não foi possível gravar neste navegador.</p>}
         <div className="bb-entrada__acoes">
           <a className="bb-botao-vidro" href="#/resumos/caderno" data-guia="caderno"><NotebookPen size={15}/> Meu caderno{destaques?<span className="bb-botao-vidro__n">{destaques}</span>:null}</a>
           <button type="button" className="bb-botao-vidro" aria-pressed={grupo==="Favoritos"} onClick={()=>{filtrar(grupo==="Favoritos"?"Todos":"Favoritos");window.setTimeout(irResultados,60)}}><Star size={15}/> Favoritos{est.favoritos.length?<span className="bb-botao-vidro__n">{est.favoritos.length}</span>:null}</button>
@@ -236,7 +236,7 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
 
     <p className="bb-nota">Os resumos são material de estudo do Ped Questões e não orientam atendimento. As questões ligadas a cada tema vêm da classificação do acervo do site.</p>
     {portao&&<PortaoConta motivo="grifo" fechar={()=>abrirPortao(false)}/>}
-    {ficha&&<Ficha livro={ficha} leitura={leitura(ficha)} questoes={ligacoes?nQuestoes(ficha):null} grifos={indexados.find(x=>x.l.id===ficha.id)?.grifos??0}
+    {ficha&&<Ficha falha={est.falhaFavoritos===ficha.id} livro={ficha} leitura={leitura(ficha)} questoes={ligacoes?nQuestoes(ficha):null} grifos={indexados.find(x=>x.l.id===ficha.id)?.grifos??0}
       favorito={est.favoritos.includes(ficha.id)} aoFavoritar={()=>{if(semConta){abrirFicha(null);abrirPortao(true)}else est.alternar("favoritos",ficha.id)}} aoFechar={()=>abrirFicha(null)}/>}
     {guia&&<Guia id="biblioteca" titulo="Como usar a Biblioteca" passos={PASSOS} aoFechar={()=>definirGuia(false)}/>}
   </div>;
@@ -415,7 +415,7 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
 }
 
 // ── A ficha do volume: abre ao lado (no celular, sobe de baixo) ──
-function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{livro:Livro;leitura?:Leitura;questoes:number|null;grifos:number;favorito:boolean;aoFavoritar:()=>void;aoFechar:()=>void}){
+function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar,falha}:{falha:boolean;livro:Livro;leitura?:Leitura;questoes:number|null;grifos:number;favorito:boolean;aoFavoritar:()=>void;aoFechar:()=>void}){
   const caixa=usarFocoModal();
   const [todas,verTodas]=useState(false);
   useEffect(()=>{
@@ -450,6 +450,7 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
           <a className="bb-botao-ler" href={linkResumo(livro.id)}><BookOpen size={18}/> {acaoDe(leitura)}</a>
           <button type="button" className="bb-botao-linha" aria-pressed={favorito} onClick={aoFavoritar}><Star size={16} fill={favorito?"currentColor":"none"}/> {favorito?"Favorito":"Favoritar"}</button>
         </div>
+        {falha&&<p role="alert" className="bb-insp__nota">Não foi possível atualizar os favoritos. Libere espaço e tente de novo.</p>}
         {partes.length>0&&<section className="bb-insp__bloco" aria-label="Partes do resumo">
           <h3>Partes do resumo</h3>
           <ol className="bb-insp__partes">{(todas?partes:partes.slice(0,6)).map(s=><li key={s.id}><a href={urlResumo(livro.id,s.id)}>{s.titulo}<ChevronRight size={14}/></a></li>)}</ol>
