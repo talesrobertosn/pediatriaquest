@@ -1,5 +1,5 @@
 // Chrome e Playwright locais. Cada cenário usa um perfil descartável em loopback.
-// Apenas o instalador, o carregador de índice e o serviço de rede são reais.
+// O painel, o instalador, o carregador de índice e o serviço de rede são reais.
 const {chromium}=require('playwright')
 const {buildSync}=require('esbuild')
 const {readFileSync}=require('node:fs')
@@ -10,9 +10,21 @@ const sw=readFileSync('public/ped-offline.js','utf8')
 function versao(id){
  const nome='leituras/indice-'+id.repeat(20)+'.json'
  const script=buildSync({
-  stdin:{contents:'export * from "./src/treino/pacote.ts";export {carregarLivros} from "./src/biblioteca/arquivos.ts"',resolveDir:process.cwd()},
-  bundle:true,format:'iife',globalName:'api',
-  define:{'import.meta.env.BASE_URL':'"/"',__INDICE_LIVROS__:JSON.stringify(nome.slice(9))},write:false,minify:true
+  stdin:{contents:`
+    export * from "./src/treino/pacote.ts"
+    export {carregarLivros} from "./src/biblioteca/arquivos.ts"
+    import {createRoot} from "react-dom/client"
+    import {createElement} from "react"
+    import {EstudoOffline} from "./src/treino/EstudoOffline.tsx"
+    export function montar(){
+      const painel=document.createElement("div")
+      painel.className="cad-backup"
+      document.body.append(painel)
+      createRoot(painel).render(createElement(EstudoOffline))
+    }
+  `,resolveDir:process.cwd()},
+  bundle:true,jsx:'automatic',format:'iife',globalName:'api',
+  define:{'import.meta.env.PROD':'true','import.meta.env.BASE_URL':'"/"',__INDICE_LIVROS__:JSON.stringify(nome.slice(9))},write:false,minify:true
  }).outputFiles[0].text
  const arquivos={
   'index.html':'<!doctype html><html data-id="'+id+'"><script src="/assets/'+id+'.js"></script></html>',
@@ -33,6 +45,35 @@ const server=createServer((r,s)=>{
  if(!dado||falhar&&nome.startsWith('leituras/'))return s.writeHead(503).end()
  s.writeHead(200,{'Content-Type':nome.endsWith('.js')?'application/javascript':nome.endsWith('.json')?'application/json':'text/html','Cache-Control':'no-store'}).end(dado)
 })
+async function teclado(p,sair){
+ for(const path of ["src/estilo.css","src/treino/minha-pagina.css"])await p.addStyleTag({path})
+ await p.evaluate(()=>api.montar())
+ const titulo=p.locator("summary")
+ await titulo.click()
+ const atualizar=p.getByRole("button",{name:"Atualizar pacote"})
+ await atualizar.focus()
+ await p.evaluate(()=>{
+  const abrir=CacheStorage.prototype.open
+  CacheStorage.prototype.open=async function(nome){
+   const cache=await abrir.call(this,nome)
+   if(nome==="ped-estudo-v1:"+location.origin+"/"){
+    CacheStorage.prototype.open=abrir
+    await new Promise(resolve=>window.liberar=resolve)
+   }
+   return cache
+  }
+ })
+ await p.keyboard.press("Enter")
+ await p.waitForFunction(()=>!!window.liberar)
+ const cancelar=p.getByRole("button",{name:"Cancelar download"})
+ const focado=alvo=>alvo.evaluate(e=>document.activeElement===e&&e.offsetHeight>=44)
+ assert(await focado(cancelar))
+ await p.keyboard.press("Enter")
+ if(sair)await p.keyboard.press("Shift+Tab")
+ await p.evaluate(()=>window.liberar())
+ await atualizar.waitFor()
+ assert(await focado(sair?titulo:atualizar))
+}
 async function testar(b,base){
  atual="a";falhar=false;semRede=false
  const ctx=await b.newContext({viewport:{width:390,height:844}})
@@ -70,7 +111,8 @@ async function testar(b,base){
   await new Promise(resolve=>{navigator.serviceWorker.addEventListener("controllerchange",resolve,{once:true});w.postMessage("atualizar")})
  })
  falhar=["servidor","cancelar","fechar"].includes(modo)
- if(!falhar){
+ if(modo.startsWith("teclado"))await teclado(p,modo==="teclado-sair")
+ else if(!falhar){
   // Apenas no perfil descartável. A cota e o disco do computador não mudam.
   await p.evaluate(modo=>{
    const gravar=Cache.prototype.put
@@ -146,7 +188,7 @@ server.listen(0,'127.0.0.1',async()=>{
  let b
  try{
   b=await chromium.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
-  for(modo of ["servidor","cancelar","fechar","arquivo","manifesto","registro","cancelar-registro"])await testar(b,'http://127.0.0.1:'+server.address().port+'/')
+  for(modo of ["servidor","cancelar","fechar","arquivo","manifesto","registro","cancelar-registro","teclado","teclado-sair"])await testar(b,'http://127.0.0.1:'+server.address().port+'/')
  }catch(e){
   console.error(e)
   process.exitCode=1

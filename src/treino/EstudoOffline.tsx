@@ -55,6 +55,11 @@ export function EstudoOffline(){
     }catch{avisar("Não foi possível confirmar a remoção. Confira o armazenamento do navegador.")}
     finally{esperar(false)}
   }
+  const baixando=ocupado&&pedido.current&&oferta;
+  const conferindo=ocupado&&!baixando;
+  const disponivel=oferta&&(reparo||oferta.versao!==local?.versao);
+  const acao=baixando?"Cancelar download":!disponivel?"Verificar versão":
+    reparo?"Reparar pacote":local?"Atualizar pacote":"Baixar pacote";
   return <details className="bloco" onToggle={e=>{if(e.currentTarget.open)void conferir()}}>
     <summary>Estudar sem internet</summary>
     <p>Baixe questões, figuras, comentários, resumos, baralhos publicados e os casos disponíveis do Manual de exantemas e do Investiga neste navegador. Deixe esta página aberta até terminar.</p>
@@ -63,14 +68,16 @@ export function EstudoOffline(){
     {oferta&&oferta.versao!==local?.versao&&<p>Disponível · {mb(tamanho(oferta))} · versão {oferta.versao}{local&&". Só vamos baixar arquivos novos ou alterados e repor os que faltam."}</p>}
     {oferta&&!ocupado&&!reparo&&oferta.versao===local?.versao&&<p>Você tem a versão mais recente.</p>}
     {local&&<p>Sem conexão, os textos e gabaritos são os da versão baixada. Atualize o pacote depois de uma revisão.</p>}
-    {ocupado&&pedido.current&&oferta?<div>
-      <progress value={baixados} max={oferta.arquivos.length} aria-label="Arquivos baixados"/> {baixados} de {oferta.arquivos.length}
-      <button className="botao" onClick={()=>pedido.current?.abort()}>Cancelar download</button>
-    </div>:ocupado?<p role="status">Conferindo pacote…</p>:<>
-      {oferta&&(reparo||oferta.versao!==local?.versao)?<button className="botao" onClick={baixar}>{reparo?"Reparar pacote":local?"Atualizar pacote":"Baixar pacote"}</button>:
-        <button className="botao" onClick={conferir}>Verificar versão</button>}
-      {local&&<> <button className="botao" onClick={remover}>Remover pacote deste navegador</button></>}
-    </>}
-    <p role="status">{mensagem}</p>
+    <div className="pacote-acoes">
+      {baixando&&<span>
+        <progress value={baixados} max={baixando.arquivos.length} aria-label="Arquivos baixados"/>
+        {baixados} de {baixando.arquivos.length}
+      </span>}
+      {/* Manter o mesmo botão preserva o foco sem puxá-lo de volta de outra área. */}
+      <button className="botao" aria-disabled={conferindo||undefined} onKeyDown={e=>{if(e.key==="Enter"&&e.repeat)e.preventDefault()}}
+        onClick={conferindo?undefined:baixando?()=>pedido.current?.abort():disponivel?baixar:conferir}>{acao}</button>
+      {!ocupado&&local&&<button className="botao" onClick={remover}>Remover pacote deste navegador</button>}
+    </div>
+    <p role="status">{conferindo?"Conferindo pacote…":mensagem}</p>
   </details>;
 }
