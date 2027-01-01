@@ -23,7 +23,7 @@ async function conferir(b,width,tema){
     }
     if(u.pathname.startsWith("/leituras/indice"))return r.fulfill({json:{livros:[livro]}})
     if(u.pathname==="/leituras/z.json")return r.fulfill({json:{texto,referencias:[]}})
-    if(u.pathname.startsWith("/provas/"))return r.fulfill({json:{provas:[],itens:[],temas:{}}})
+    if(u.pathname.startsWith("/provas/"))return r.fulfill({json:{provas:[{id:"X"}],itens:[[]],temas:{}}})
     return r.continue()
   })
   await p.goto(base+"/#/resumos/z")

@@ -9,11 +9,22 @@ const texto="# Z\n\n## A\n\n"+"X\n\n".repeat(30)+"!tabela T\n| X | Y |\n|---|---
 async function testar(browser,tema){
   const p=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block",reducedMotion:"reduce"});
   p.setDefaultTimeout(7000);
+  // Entregar o erro depois de girar e depois de avançar, sem depender da velocidade da máquina.
+  let liberar;
+  const atrasar=()=>new Promise(r=>{liberar=r});
+  let espera=atrasar();
+  const falhar=async()=>{
+    const alerta=p.locator(".lr-capa [role=alert]");
+    assert.equal(await alerta.isVisible(),false);
+    liberar();
+    await alerta.waitFor({state:"visible"});
+  };
   await p.route("**/*",r=>{
     const u=new URL(r.request().url());
     if(u.origin!==base||r.request().method()!=="GET")return r.abort();
     if(u.pathname.startsWith("/leituras/indice"))return r.fulfill({json:{livros:[livro]}});
     if(u.pathname==="/leituras/z.json")return r.fulfill({json:{texto,referencias:[]}});
+    if(u.pathname==="/provas/indicadores.json")return espera.then(()=>r.fulfill({status:404,body:""}));
     if(u.pathname.startsWith("/provas/"))return r.fulfill({json:{provas:[],itens:[],temas:{}}});
     return r.continue();
   });
@@ -31,12 +42,14 @@ async function testar(browser,tema){
   await visivel();
   for(const [width,height] of [[844,390],[390,844],[720,422],[390,844]]){
     await p.setViewportSize({width,height});
+    if(width===844){await visivel();await falhar()}
     await visivel();
   }
   await p.waitForFunction(()=>JSON.parse(localStorage.getItem("ped:livros:leituras"))?.z?.bloco==="b32");
   await p.goto(base+"/#/resumos");
   await p.locator(".bb-busca input").waitFor();
   await p.setViewportSize({width:844,height:390});
+  espera=atrasar();
   await p.goto(base+"/#/resumos/z");
   await visivel();
   const marcar=p.locator('[data-guia=lr-marcar]');
@@ -45,6 +58,7 @@ async function testar(browser,tema){
   assert.deepEqual(await ler(),[id]);
   await p.getByRole("button",{name:"Próxima página",exact:true}).click();
   await p.waitForFunction(()=>JSON.parse(localStorage.getItem("ped:livros:leituras"))?.z?.bloco!=="b32");
+  await falhar();
   assert.equal(await marcar.getAttribute("aria-pressed"),"false");
   await marcar.click();
   const segunda=(await ler())[1];

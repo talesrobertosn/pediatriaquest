@@ -316,6 +316,9 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   },[mapa]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Mudou a aparência: o texto reflui, a posição (bloco e fração) continua a mesma.
+  // Na rolagem, o índice tardio não deve alinhar o primeiro bloco à força
+  // enquanto a capa ainda está visível. Só as colunas precisam ser repaginadas.
+  const secoesPaginadas=paginado?secoes:null;
   const primeira=useRef(true);
   useLayoutEffect(()=>{
     if(primeira.current){primeira.current=false;return}
@@ -323,7 +326,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     ajustarPaginas.current();
     const quadro=requestAnimationFrame(()=>{if(bloco&&pct>0)irPara(bloco,fracao);medir()});
     return ()=>cancelAnimationFrame(quadro);
-  },[visual.fonte,visual.espaco,visual.largura,visual.familia,visual.justificar,visual.modo,foco,secoes,dispensado]); // eslint-disable-line react-hooks/exhaustive-deps
+  },[visual.fonte,visual.espaco,visual.largura,visual.familia,visual.justificar,visual.modo,foco,secoesPaginadas,dispensado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Grava a posição (com folga) enquanto lê, e ao sair.
   const gravarPos=useRef(()=>{});
@@ -523,7 +526,8 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
           {livro.id==="doencas-exantematicas" && <a className="botao" href="#/exantemas">Manual de exantemas</a>}
           <p className="lr-meta"><span>~{livro.minutos} min de leitura</span><span>{partes.length+(previa?.fechadas??0)} partes</span>{provas.length>0&&<span>Com questões de prova</span>}{simulados.length>0&&<span>Ped Simulados</span>}</p>
           {previa&&<p className="lr-dica">O começo deste resumo é aberto. {semConta&&!LIMITES?"Para ler até o fim, destacar e anotar, entre na sua conta.":"A leitura até o fim faz parte do plano."}</p>}
-          {estudo.falha&&<p role="alert">Não foi possível abrir as questões. <button type="button" onClick={estudo.tentar}>Tentar de novo</button></p>}
+          {/* Em colunas, medir o aviso real enquanto o índice carrega evita mudar de página se falhar. */}
+          {(estudo.falha||(paginado&&!estudo.indicePronto))&&<p role="alert" style={{visibility:estudo.falha?"visible":"hidden"}}>Não foi possível abrir as questões. <button type="button" onClick={estudo.tentar}>Tentar de novo</button></p>}
           {livro.antigo&&<p className="lr-antigo">Este resumo é da {SELO_ANTIGO}. O texto novo deste tema, completo e com as questões comentadas, está a caminho.</p>}
         </header>
         {convite("")}
