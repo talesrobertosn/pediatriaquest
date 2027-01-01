@@ -5,7 +5,7 @@ import {indicadores} from "../treino/acervo";
 import {cores,type Marca} from "./leitor/texto";
 
 export * from "./modelo";
-import {normal,montar,type Livro,type FichaLivro,type Leitura,type Estado} from "./modelo";
+import {normal,montar,idDeLeitura,type Livro,type FichaLivro,type Leitura,type Estado} from "./modelo";
 export {carregarLivros,usarLivros} from "./arquivos";
 
 // ── Questões do banco ligadas a cada resumo (pelo subtema da classificação, igual ao título do resumo) ──
@@ -59,7 +59,6 @@ export const lerLeituras=()=>{const l=ler<Record<string,Leitura>>(CH+"leituras",
  * A leitura de um resumo. Quem já usava o site antes do progresso existir não perde nada: o bloco guardado
  * em ped:leitor:v1:<id>:pos e a lista de lidos viram o estado inicial.
  */
-export const idDeLeitura=(livro:Livro|FichaLivro)=>livro.versao==="compacto"?livro.id+"-compacto":livro.id;
 export function leituraDe(livro:Livro|FichaLivro,leituras:Record<string,Leitura>,lidos:string[]):Leitura|undefined{
   const id=idDeLeitura(livro);
   const l=leituras[id],lido=lidos.includes(id);
