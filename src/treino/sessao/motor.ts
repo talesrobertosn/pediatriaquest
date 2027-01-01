@@ -100,8 +100,15 @@ export function confirmar(q:Questao, item:Item, modo:Modo, data:number):Tentativ
   };
 }
 
+/** O tempo depois do prazo já foi excluído do relógio e não pode ser descontado outra vez. */
+export function tempoOculto(estado:Estado,desde:number,agora:number){
+  if(estado.pausada||estado.fim)return 0;
+  const prazo=estado.limite?estado.inicio+estado.limite-estado.decorrido:Infinity;
+  return Math.max(0,Math.min(agora,prazo)-Math.max(desde,estado.inicio));
+}
+
 /** `oculto`: quanto tempo a aba ficou escondida desde a última marca. O relógio da sessão corre; o da questão não. */
-export function cronometrar(estado:Estado, q:Questao, agora:number, oculto=0):Estado {
+export function cronometrar(estado:Estado, q:Pick<Questao,"id">, agora:number, oculto=0):Estado {
   if (estado.fim || estado.pausada) return estado;
   const restante = estado.limite ? estado.limite - estado.decorrido : Infinity;
   const intervalo = Math.max(0, Math.min(agora - estado.inicio, restante));

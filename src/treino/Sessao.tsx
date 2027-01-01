@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Ellipsi
 import type { Questao, SessaoProps } from "./tipos";
 import { Janela } from "./sessao/Leitura";
 import { Cartao } from "./sessao/Questao";
-import { autoavaliavel, abrir, confirmar, cronometrar, discursiva, estadoItem, formatar, type Avaliacao, type Estado, type Item } from "./sessao/motor";
+import { autoavaliavel, abrir, confirmar, cronometrar, tempoOculto, discursiva, estadoItem, formatar, type Avaliacao, type Estado, type Item } from "./sessao/motor";
 import { espacos, FONTE, opcoes, usarPreferenciasSessao, usarPomodoro, type Espaco } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
@@ -82,7 +82,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     }
     // Com o site fechado ninguém está lendo: no treino o relógio recomeça agora; no simulado ele correu, a questão não.
     if(!salvo.fim&&!salvo.pausada){
-      if(simulado) oculto.current.ms=Math.max(0,Date.now()-salvo.inicio);
+      if(simulado) oculto.current.ms=tempoOculto(salvo,salvo.inicio,Date.now());
       else salvo={...salvo,inicio:Date.now()};
     }
     // Quem estava nesta questão antes de entrar volta a ela, com a alternativa marcada, ainda por confirmar.
@@ -186,7 +186,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   /** Fecha a conta do tempo até `data`. Aba escondida não conta como tempo na questão. */
   function marcarTempo(data:number){
-    const o=oculto.current,ms=o.ms+(o.desde?data-o.desde:0);
+    const o=oculto.current,ms=o.ms+(o.desde?tempoOculto(estado,o.desde,data):0);
     o.ms=0;if(o.desde)o.desde=data;
     return cronometrar(estado,q,data,ms);
   }
@@ -194,7 +194,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     function mudou(){
       const o=oculto.current;
       if(document.visibilityState==="hidden") o.desde||=Date.now();
-      else if(o.desde){o.ms+=Date.now()-o.desde;o.desde=0}
+      else if(o.desde){o.ms+=tempoOculto(atual.current,o.desde,Date.now());o.desde=0}
     }
     document.addEventListener("visibilitychange",mudou);
     return ()=>document.removeEventListener("visibilitychange",mudou);
