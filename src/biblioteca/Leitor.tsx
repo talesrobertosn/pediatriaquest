@@ -175,7 +175,25 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     return ()=>limpar.forEach(f=>f?.());
   },[resolvidas,mapa]);
   const comNota=useMemo(()=>{const r=new Map<string,Resolvida>();for(const m of destaques)if(m.nota.trim()&&m.estado!=="orfa"&&!r.has(m.trechos[0].bloco))r.set(m.trechos[0].bloco,m);return r},[destaques]); // eslint-disable-line react-hooks/exhaustive-deps
-  const marcados=useMemo(()=>new Set(marcadores.filter(m=>m.estado!=="orfa").map(m=>m.trechos[0].bloco)),[marcadores]); // eslint-disable-line react-hooks/exhaustive-deps
+  const marcados=useMemo(()=>new Set(resolvidas.filter(m=>m.marcador&&m.estado!=="orfa").map(m=>m.trechos[0].bloco)),[resolvidas]);
+
+  // Ao voltar à coluna, o primeiro bloco pode ser outro. Um marcador já
+  // visível na página deve continuar disponível para remoção.
+  const [marcadorDaPagina,indicarMarcador]=useState("");
+  useLayoutEffect(()=>{
+    const sc=rolagem.current;
+    if(!sc||!mapa||!paginado||marcados.has(pos.bloco)){
+      indicarMarcador("");
+      return;
+    }
+    const caixa=sc.getBoundingClientRect();
+    const alvo=[...marcados].find(id=>{
+      const r=mapa.blocos.get(id)?.getClientRects()[0];
+      return r&&r.left>=caixa.left-2&&r.left<caixa.right-2;
+    });
+    indicarMarcador(alvo??"");
+  },[mapa,paginado,marcados,pos,visual]);
+  const blocoMarcado=marcados.has(pos.bloco)?pos.bloco:marcadorDaPagina;
 
   // ── Busca no texto ──
   const achados=useMemo(()=>mapa?buscar(mapa.textos,termo):[],[mapa,termo]);
@@ -197,9 +215,13 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
       paginas=Math.max(1,Math.ceil((sc.scrollWidth-2)/passo));
       pagina=Math.min(paginas-1,Math.round(sc.scrollLeft/passo));
       pct=paginas>1?pagina/(paginas-1)*100:100;
-      for(const [id,el] of mapa.blocos){
-        const r=[...el.getClientRects()].find(r=>r.left>=caixa.left-2&&r.left<caixa.right-2);
-        if(r){bloco=id;break}
+      // Uma mudança de largura pode revelar blocos anteriores na mesma página.
+      // Conserve o destino enquanto ele continua visível, inclusive ao girar de volta.
+      const visivel=(el:Element)=>[...el.getClientRects()].some(r=>r.left>=caixa.left-2&&r.left<caixa.right-2&&r.bottom>caixa.top&&r.top<caixa.bottom);
+      const anterior=mapa.blocos.get(posRef.current.bloco);
+      if(anterior&&visivel(anterior))bloco=posRef.current.bloco;
+      else for(const [id,el] of mapa.blocos){
+        if(visivel(el)){bloco=id;break}
       }
     }else{
       const sobra=sc.scrollHeight-sc.clientHeight;
@@ -221,6 +243,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     if(!sc||!el)return false;
     const caixa=sc.getBoundingClientRect(),comportamento=suave&&!semMovimento()?"smooth":"auto";
     if(paginado){
+      posRef.current.bloco=bloco;
       const r=el.getClientRects()[0]??el.getBoundingClientRect();
       const passo=sc.clientWidth||1;
       sc.scrollTo({left:Math.max(0,Math.floor((r.left-caixa.left+sc.scrollLeft+2)/passo))*passo,behavior:comportamento});
@@ -372,7 +395,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const marcarPagina=()=>{
     if(previa&&semConta){abrirPortao(true);return}
     if(!mapa||!pos.bloco)return;
-    const existente=marcadores.find(m=>m.estado!=="orfa"&&m.trechos[0].bloco===pos.bloco);
+    const existente=marcadores.find(m=>m.estado!=="orfa"&&m.trechos[0].bloco===blocoMarcado);
     if(existente){remover(existente.id);return}
     const texto=mapa.textos.get(pos.bloco)??"";
     const ancora=criarAncora(chave,1,mapa.ordem,mapa.textos,{bloco:pos.bloco,offset:0},{bloco:pos.bloco,offset:Math.min(90,texto.length)});
@@ -474,7 +497,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
       <nav className="lr-ferramentas" aria-label="Ferramentas de leitura">
         {botao("indice","Índice",<List size={19}/>,"indice")}
         {botao("busca","Buscar",<Search size={19}/>,"busca")}
-        <button type="button" className="lr-ferr" data-guia="lr-marcar" aria-pressed={marcados.has(pos.bloco)} onClick={marcarPagina} aria-label="Marcar página" title="Marcar a página"><Flag size={19} fill={marcados.has(pos.bloco)?"currentColor":"none"}/><span>Marcar página</span></button>
+        <button type="button" className="lr-ferr" data-guia="lr-marcar" aria-pressed={!!blocoMarcado} onClick={marcarPagina} aria-label="Marcar página" title="Marcar a página"><Flag size={19} fill={marcados.has(pos.bloco)?"currentColor":"none"}/><span>Marcar página</span></button>
         {botao("notas","Notas",<PencilLine size={19}/>,"notas",marcas.length?<i className="lr-conta">{marcas.length}</i>:null)}
         {botao("aparencia","Aparência",<b className="lr-aa" aria-hidden="true">Aa</b>,"aparencia")}
         {typeof document.documentElement.requestFullscreen==="function"&&<button type="button" className="lr-ferr lr-ferr--so-icone lr-ferr--largo" aria-pressed={cheia} onClick={telaCheia} title="Tela cheia" aria-label="Tela cheia">{cheia?<Minimize size={19}/>:<Maximize size={19}/>}</button>}
