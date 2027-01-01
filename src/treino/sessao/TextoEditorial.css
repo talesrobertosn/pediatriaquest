@@ -150,8 +150,10 @@ button.te-curta { display:none }
 dialog.te-referencia p { margin:12px 0 }
 .te-referencia button { width:100%; min-height:44px; background:var(--lr-veu,var(--ped-marca-veu)); border:0; border-radius:12px; color:inherit }
 @media (max-width:40rem) {
-  .te-tabela--cartoes thead.te-colunas-fontes { display:block; position:static; width:auto; height:auto; clip:auto; white-space:normal; margin-bottom:.6rem }
-  .te-colunas-fontes th { display:block; overflow-wrap:anywhere }
+  /* O cabeçalho recortado ainda recebe Tab. Mantenha à vista os controles
+     que os rótulos de texto dos cartões não podem substituir. */
+  .te-tabela--cartoes thead:is(.te-colunas-fontes,:has(button,a)) { display:block; position:static; width:auto; height:auto; clip:auto; white-space:normal; margin-bottom:.6rem }
+  .te-tabela--cartoes thead:is(.te-colunas-fontes,:has(button,a)) th { display:block; overflow-wrap:anywhere }
 }
 
 /* O papel do leitor pode ter tema diferente do restante do site. */
