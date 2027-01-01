@@ -61,6 +61,7 @@ async function testar(b,base){
  await outra.goto(base)
  assert.deepEqual((await estado(outra)).ids,["za"])
  semRede=false;await ctx.setOffline(false)
+ const origem=await p.evaluate(()=>api.instalado())
  atual='b'
  await p.evaluate(async()=>{
   const r=await navigator.serviceWorker.ready
@@ -68,8 +69,42 @@ async function testar(b,base){
   const w=r.installing||r.waiting
   await new Promise(resolve=>{navigator.serviceWorker.addEventListener("controllerchange",resolve,{once:true});w.postMessage("atualizar")})
  })
- falhar=true
- if(modo==="servidor")assert.equal(await instalar(),3)
+ falhar=["servidor","cancelar","fechar"].includes(modo)
+ if(!falhar){
+  // Apenas no perfil descartável. A cota e o disco do computador não mudam.
+  await p.evaluate(modo=>{
+   const gravar=Cache.prototype.put
+   const abrir=CacheStorage.prototype.open
+   window.eventos=[]
+   let gravacoes=0
+   Cache.prototype.put=async function(url,resposta){
+    if(modo==="arquivo"&&++gravacoes===4){
+     window.eventos.push("arquivo")
+     throw new DOMException("X","QuotaExceededError")
+    }
+    if(String(url).endsWith("/pacote.json")){
+     const dados=await resposta.clone().json()
+     const etapa=dados.arquivos?"manifesto":"registro"
+     window.eventos.push(etapa)
+     if(modo===etapa)throw new DOMException("X","QuotaExceededError")
+    }
+    return gravar.call(this,url,resposta)
+   }
+   CacheStorage.prototype.open=async function(nome){
+    const cache=await abrir.call(this,nome)
+    if(modo==="cancelar-registro"&&nome==="ped-estudo-v1:"+location.origin+"/"){
+     window.eventos.push("cancelar")
+     window.controle.abort()
+    }
+    return cache
+   }
+  },modo)
+  const resultado=await instalar()
+  const esperado={arquivo:["arquivo"],manifesto:["manifesto"],registro:["manifesto","registro"],
+    "cancelar-registro":["manifesto","cancelar"]}
+  assert.deepEqual(await p.evaluate(()=>window.eventos),esperado[modo])
+  assert.equal(resultado,modo==="arquivo"?3:4)
+ }else if(modo==="servidor")assert.equal(await instalar(),3)
  else{
   const pendente=instalar(outra).catch(()=>"fechada")
   await outra.waitForFunction(()=>window.prontos===3)
@@ -80,6 +115,12 @@ async function testar(b,base){
  }
  semRede=true;await ctx.setOffline(true)
  await p.reload()
+ const conferir=async()=>p.evaluate(async()=>{
+  const atual=await api.instalado()
+  return {atual,resultado:await api.auditarPacote(atual)}
+ })
+ const integro={falhas:0,bytes:0,ativo:true}
+ assert.deepEqual(await conferir(),{atual:origem,resultado:integro})
  const anterior=await estado()
  // Uma aba fechada pode deixar uma cópia parcial até a próxima instalação.
  assert(anterior.copias===1||(modo==="fechar"&&anterior.copias===2))
@@ -89,6 +130,9 @@ async function testar(b,base){
  semRede=true;await ctx.setOffline(true)
  await p.reload()
  const nova=await estado()
+ const depois=await conferir()
+ assert.notEqual(depois.atual.cache,origem.cache)
+ assert.deepEqual(depois.resultado,integro)
 
  for(const [id,x] of [['a',anterior],['b',nova]])assert.deepEqual(x,{posicao:'"b3"',html:id,versao:id,copias:id==="a"?anterior.copias:1,ids:['z'+id],tema:'escuro',favoritos:'["z"]'})
  if(!outra.isClosed()){
@@ -102,7 +146,7 @@ server.listen(0,'127.0.0.1',async()=>{
  let b
  try{
   b=await chromium.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
-  for(modo of ["servidor","cancelar","fechar"])await testar(b,'http://127.0.0.1:'+server.address().port+'/')
+  for(modo of ["servidor","cancelar","fechar","arquivo","manifesto","registro","cancelar-registro"])await testar(b,'http://127.0.0.1:'+server.address().port+'/')
  }catch(e){
   console.error(e)
   process.exitCode=1

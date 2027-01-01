@@ -120,6 +120,8 @@ async function baixarPacote(p:Pacote,progresso:(n:number)=>void,signal:AbortSign
     if(registro.scope!==base()||signal.aborted)throw Error();
     // Só trocar o ponteiro depois de conferir e gravar todos os arquivos.
     const meta=await caches.open(prefixo());
+    // O cancelamento pode chegar enquanto o navegador abre o registro.
+    if(signal.aborted)throw Error();
     await meta.put(manifesto(),new Response(JSON.stringify(novo)));
   }catch(erro){
     await caches.delete(nome);
