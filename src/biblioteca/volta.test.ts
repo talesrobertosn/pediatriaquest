@@ -1,5 +1,5 @@
 import {afterEach,expect,test,vi} from "vitest";
-import {abrirComVolta,pontoDeVolta,restaurar} from "./volta";
+import {abrirComVolta,guardarRecarga,lerRecarga,prepararRecarga,pontoDeVolta,restaurar} from "./volta";
 import type {MouseEvent} from "react";
 
 afterEach(()=>vi.unstubAllGlobals());
@@ -26,4 +26,30 @@ test.each([false,true])("restaura apenas a entrada correta e mantém a origem an
   expect(detalhes[1].open).toBe(true);
   expect((leitor?raiz:window).scrollTo).toHaveBeenCalledWith({top:leitor?240:1070,left:leitor?700:0,behavior:"instant"});
   expect(historico.state).toEqual(anterior);
+});
+
+test("a recarga mantém a posição apenas para a mesma sessão, conta, rota e item",()=>{
+  const mapa=new Map<string,string>();
+  vi.stubGlobal("sessionStorage",{getItem:(k:string)=>mapa.get(k),setItem:(k:string,v:string)=>mapa.set(k,v),removeItem:(k:string)=>mapa.delete(k)});
+  const entrada={type:"navigate"};
+  vi.stubGlobal("performance",{getEntriesByType:()=>[entrada]});
+  const endereco={hash:"#/sessao/x"};
+  vi.stubGlobal("location",endereco);
+  vi.stubGlobal("window",{scrollY:1850});
+  const historico={state:{pedOrigem:"#/a"},replaceState:vi.fn((s)=>{historico.state=s})};
+  vi.stubGlobal("history",historico);
+  const vista={leitura:true,naProva:false};
+  guardarRecarga("a:x","i",{querySelectorAll:()=>[{open:false},{open:true}]} as unknown as Element,vista);
+  expect(lerRecarga("a:x","i")).toBeUndefined();
+  entrada.type="reload";
+  expect(lerRecarga("b:x","i")).toBeUndefined();
+  expect(lerRecarga("a:y","i")).toBeUndefined();
+  expect(lerRecarga("a:x","j")).toBeUndefined();
+  endereco.hash="#/sessao/y";
+  expect(lerRecarga("a:x","i")).toBeUndefined();
+  endereco.hash="#/sessao/x";
+  prepararRecarga(lerRecarga("a:x","i"));
+  expect(pontoDeVolta("i")).toEqual({id:"i",topo:1850,esquerda:0,vista,abertos:[1]});
+  expect(historico.state.pedOrigem).toBe("#/a");
+  expect(mapa.size).toBe(0);
 });

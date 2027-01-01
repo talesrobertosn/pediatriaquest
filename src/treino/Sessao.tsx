@@ -1,4 +1,4 @@
-import {abrirComVolta,pontoDeVolta} from "../biblioteca/volta";
+import {abrirComVolta,guardarRecarga,lerRecarga,pontoDeVolta,prepararRecarga} from "../biblioteca/volta";
 import {FolhaRespostas} from "./sessao/FolhaRespostas";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Ellipsis, Flag, Flame, Grid3X3, Keyboard, Pause, Play, Settings, Timer } from "lucide-react";
@@ -99,7 +99,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const cota=usarCota("questao");
   const [liberado,liberar]=useState<{acao:"confirmar"|"finalizar"|"desmarcar";ids:string[]}|null>(null);
   const [modal, exibir] = useState<Modal | null>(null);
-  const [volta]=useState(()=>pontoDeVolta(questoes[estado.pos].id));
+  const [volta]=useState(()=>{
+    const id=questoes[estado.pos].id;
+    return pontoDeVolta(id)??(estado.fim||estado.itens[id]?.enviada?lerRecarga(armazenamento,id):undefined);
+  });
+  useLayoutEffect(()=>prepararRecarga(volta),[volta]);
   const [revisando, revisar] = useState(!!volta);
   const [leitura, lerSo] = useState(!!volta?.vista?.leitura);
   const [motivo, motivar] = useState<"responder"|"guardar">("responder");
@@ -131,6 +135,18 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const guardada=simulado?null:validarOrdem(q,estado.ordens?.[q.id]);
   const ordem=naProva?null:guardada;
   const corrigir = fim || !!item.enviada;
+  // No recarregamento o navegador tenta rolar antes de o comentário assíncrono chegar.
+  useEffect(()=>{
+    if(!corrigir)return;
+    const endereco=location.href;
+    function guardar(e:PageTransitionEvent){
+      if(e.persisted||location.href!==endereco)return;
+      const comentario=area.current?.querySelector(".ped-comentario");
+      if(comentario&&!pontoDeVolta(q.id))guardarRecarga(armazenamento,q.id,comentario,{leitura,naProva});
+    }
+    window.addEventListener("pagehide",guardar);
+    return ()=>window.removeEventListener("pagehide",guardar);
+  },[armazenamento,corrigir,q.id,leitura,naProva]);
   const encerrada = useRef(fim);
   const duracao = estado.decorrido + (fim || pausada ? 0 : Math.max(0,agora-estado.inicio));
   const esgotado = !!limite && duracao >= limite;
