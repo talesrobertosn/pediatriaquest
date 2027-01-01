@@ -4,7 +4,7 @@ const assert=require("node:assert/strict");
 const base="http://localhost:"+(process.env.PORTA||5173);
 const livro={id:"z",arquivo:"z.json",titulo:"Z",area:"X",subtemas:["Z"],referencias:["X"],
   secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:3},minutos:1,palavras:12,volume:1,cor:"#12766C"};
-const arquivos={"/leituras/indice.json":{livros:[]},
+const arquivos={"/leituras/indice.json":{livros:[],busca:"b.json",previas:"p.json"},"/leituras/b.json":{},"/leituras/p.json":{},
   "/provas/indicadores.json":{provas:[],itens:[],temas:{}},"/provas/temas.json":{}};
 
 arquivos["/leituras/indice.json"].livros=Array.from({length:24},(_,i)=>({
@@ -57,6 +57,26 @@ async function percorrer(p,seletor){
     await p.evaluate(async t=>{document.documentElement.dataset.tema=t;await document.fonts.ready},tema);
     await percorrer(p,".bbc-filtros");
     await percorrer(p,".bbc-fileira__trilho");
+    await p.evaluate(()=>{
+      sessionStorage.setItem("ped:livros:sessao:grupo","Favoritos");
+      sessionStorage.setItem("ped:livros:sessao:busca","Z");
+    });
+    await p.reload();
+    const campo=p.locator(".bb-busca input"),status=p.locator(".bb-busca [role=status]");
+    await campo.focus();
+    await p.locator(".bb-sug__nada").waitFor();
+    assert.equal(await p.locator(".bb-sug [role=option]").count(),0);
+    assert.equal(await status.textContent(),"Os filtros escondem 24 resultados.");
+    await p.locator(".bb-vazio button").click();
+    await campo.focus();
+    assert.equal(await campo.inputValue(),"Z");
+    assert.equal(await status.textContent(),"24 resumos encontrados");
+    await p.keyboard.press("ArrowUp");
+    await p.locator(".bb-sug [aria-selected=true] .bb-sug__todos").waitFor();
+    assert(await p.locator(".bb-sug [aria-selected=true]").evaluate(e=>{
+      const r=e.getBoundingClientRect(),b=e.closest(".bb-sug").getBoundingClientRect();
+      return r.top>=b.top&&r.bottom<=b.bottom&&r.height>=44;
+    }));
     console.log(width,tema,"OK");
     await p.close();
   }

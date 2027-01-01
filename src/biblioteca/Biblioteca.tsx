@@ -111,7 +111,7 @@ function Salao({livros}:{livros:Livro[]}){
   };
   const semGrupo=indexados.filter(x=>(!area||areaDoCatalogo(x.l.area)===area)&&palavras.every(p=>x.indice.includes(p)));
   const filtrados=useMemo(()=>{
-    const lista:Livro[]=semGrupo.filter(x=>passa(grupo,x.l,x.grifos)).map(x=>x.l);
+    const lista=semGrupo.filter(x=>passa(grupo,x.l,x.grifos)).map(x=>x.l);
     if(palavras.length&&ordem==="area"){
       // Com busca, quem tem o termo no título vem primeiro.
       const peso=(l:Livro)=>palavras.every(p=>normal(l.titulo).includes(p))?0:1;
@@ -164,7 +164,7 @@ function Salao({livros}:{livros:Livro[]}){
           </div>
         </div>
         <ConviteGuia id="biblioteca" abrir={()=>definirGuia(true)}/>
-        <BuscaPrincipal total={filtrados.length} livros={pesquisaveis} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
+        <BuscaPrincipal ocultos={soBusca} livros={filtrados} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
           aoArea={a=>{buscar("");escolherArea(a)}} aoVerResultados={irResultados}/>
         <p className="bb-porta bib-aviso">{AVISO_CLINICO}</p>
         {est.falha&&<p className="bb-porta" role="alert">Não foi possível gravar neste navegador.</p>}
@@ -246,14 +246,14 @@ function Realce({texto,q}:{texto:string;q:string}){
   return <>{texto.slice(0,i)}<mark>{texto.slice(i,i+q.trim().length)}</mark>{texto.slice(i+q.trim().length)}</>;
 }
 
-function BuscaPrincipal({total,livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResultados}:{
-  total:number;livros:(Livro&{blocos:import("./leitor/texto").Bloco[]})[];leitura:(l:Livro)=>Leitura|undefined;valor:string;aoMudar:(q:string)=>void;aoAbrir:(l:Livro)=>void;aoArea:(a:string)=>void;aoVerResultados:()=>void;
+function BuscaPrincipal({ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResultados}:{
+  ocultos:number;livros:(Livro&{blocos:import("./leitor/texto").Bloco[]})[];leitura:(l:Livro)=>Leitura|undefined;valor:string;aoMudar:(q:string)=>void;aoAbrir:(l:Livro)=>void;aoArea:(a:string)=>void;aoVerResultados:()=>void;
 }){
   const id=useId();
   const campo=useRef<HTMLInputElement>(null);
   const [aberta,abrir]=useState(false);
   const [ativa,ativar]=useState(-1);
-  const q=valor.trim(),nq=normal(q);
+  const q=valor.trim(),nq=normal(q),total=livros.length;
   const opcoes=useMemo<Opcao[]>(()=>{
     if(!nq)return [];
     const resumos=livros.filter(l=>normal(l.titulo).includes(nq)).slice(0,5);
@@ -324,6 +324,7 @@ function BuscaPrincipal({total,livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVer
   };
   const grupo=(titulo:string,itens:ReactNode[])=>itens.length?<li role="presentation" className="bb-sug__grupo"><p className="bb-sug__titulo" aria-hidden="true">{titulo}</p><ul role="group" aria-label={titulo}>{itens}</ul></li>:null;
   const doTipo=<T extends Opcao["tipo"]>(t:T)=>opcoes.filter((o):o is Extract<Opcao,{tipo:T}>=>o.tipo===t);
+  const aviso=ocultos?`Os filtros escondem ${ocultos} ${ocultos===1?"resultado":"resultados"}.`:"Nenhum resumo encontrado";
   return <div className="bb-busca" data-guia="busca">
     <label className="bb-busca__rotulo" htmlFor={id+"-campo"}>Qual assunto você quer estudar?</label>
     <div className={"bb-busca__caixa"+(mostrar?" bb-busca__caixa--aberta":"")}>
@@ -336,9 +337,9 @@ function BuscaPrincipal({total,livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVer
       <kbd className="bb-busca__atalho" aria-hidden="true">Ctrl K</kbd>
     </div>
     <p id={id+"-dica"} className="so-leitor">Digite e use as setas para escolher uma sugestão. Enter abre; Esc fecha.</p>
-    <p className="so-leitor" role="status" aria-live="polite">{q?(total?`${total} ${total===1?"resumo encontrado":"resumos encontrados"}`:"Nenhum resumo encontrado"):""}</p>
+    <p className="so-leitor" role="status" aria-live="polite">{q?(total?`${total} ${total===1?"resumo encontrado":"resumos encontrados"}`:aviso):""}</p>
     {mostrar&&<ul id={id+"-lista"} role="listbox" aria-label="Sugestões" className="bb-sug">
-      {opcoes.length===0&&<li className="bb-sug__nada" role="presentation">Nada para “{q}”. Tente o nome da doença, do sinal ou da área.</li>}
+      {opcoes.length===0&&<li className="bb-sug__nada" role="presentation">{ocultos?aviso:<>Nada para “{q}”. Tente o nome da doença, do sinal ou da área.</>}</li>}
       {grupo("Assuntos",doTipo("resumo").map(o=>{
         const r=leitura(o.l),e=estadoDe(r);
         return opcao(o,<>
