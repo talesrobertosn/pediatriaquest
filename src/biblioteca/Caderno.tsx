@@ -46,6 +46,8 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [ordem,ordenar]=useState<"resumo"|"recentes">("resumo");
   const [revisao,revisar]=useState(-1);
   const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number}|null>(null);
+  const [rascunhos,definirRascunhos]=useState(new Map<string,string>());
+  const chaveNota=(i:Item)=>JSON.stringify([idDeLeitura(i.livro),i.marca.id]);
   const [falha,avisar]=useState("");
   const versoes=useMemo(()=>livros.flatMap(l=>{
     const longo=l.aprofundamento;
@@ -78,7 +80,18 @@ export function Caderno({livros}:{livros:Livro[]}){
     const marca=lista[indice];
     if(m===null)lista.splice(indice,1);
     else lista[indice]={...marca,...m};
-    if(salvar(id,lista)&&m===null)guardar({id,marca,indice});
+    const ok=salvar(id,lista);
+    if(m===null&&ok)guardar({id,marca,indice});
+    if(m?.nota!==undefined||(m===null&&ok)){
+      definirRascunhos(atuais=>{
+        const k=chaveNota(i);
+        if(ok&&!atuais.has(k))return atuais;
+        const novos=new Map(atuais);
+        if(!ok&&m?.nota!==undefined)novos.set(k,m.nota);
+        else novos.delete(k);
+        return novos;
+      });
+    }
   };
   const restaurar=()=>{
     if(!desfazer)return;
@@ -147,10 +160,14 @@ export function Caderno({livros}:{livros:Livro[]}){
       </div>
       <p className="bb-achados" role="status"><b>{itens.length}</b> de {todos.length} {botaoDesfazer}</p>
       {!itens.length&&<p className="bb-caderno__nada">Nenhum destaque com esses filtros.</p>}
-      <ul className="bb-notas">{itens.map(i=><li key={i.marca.id} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
+      <ul className="bb-notas">{itens.map(i=><li key={chaveNota(i)} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
         <p className="bb-nota-item__onde"><a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
         <blockquote><span>{i.texto}</span></blockquote>
-        <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
+        <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={rascunhos.get(chaveNota(i))??i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
+        {rascunhos.has(chaveNota(i))&&<p className="bb-nota-item__acoes" role="status">
+          Nota não salva. Copie o texto antes de sair.
+          <button type="button" onClick={()=>mudar(i,{nota:rascunhos.get(chaveNota(i))})}>Tentar salvar novamente</button>
+        </p>}
         <p className="bb-nota-item__acoes">
           <button type="button" aria-pressed={!!i.marca.favorita} onClick={()=>mudar(i,{favorita:!i.marca.favorita})}><Star size={15} fill={i.marca.favorita?"currentColor":"none"}/> {i.marca.favorita?"Favorito":"Favoritar"}</button>
           <a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>

@@ -45,6 +45,25 @@ const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",subtemas:[],volume:1,co
     await a.getByRole("button",{name:"Desfazer a remoção"}).click();
     assert.equal(await a.locator(".bb-nota-item textarea").inputValue(),"Z3");
     assert.equal(await a.locator(".bb-nota-item__acoes button[aria-pressed]").getAttribute("aria-pressed"),"true");
+    const nota=a.locator(".bb-nota-item textarea").first();
+    await nota.waitFor();
+    await a.evaluate(chave=>{
+      const gravar=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(k,v){
+        if(k===chave)throw new DOMException("X","QuotaExceededError");
+        return gravar.call(this,k,v);
+      };
+      window.retomar=()=>Storage.prototype.setItem=gravar;
+    },chave);
+    await nota.fill("Z4");
+    const tentar=a.getByRole("button",{name:"Tentar salvar novamente"});
+    await tentar.waitFor();
+    assert.equal(await nota.inputValue(),"Z4");
+    assert(await a.evaluate(k=>JSON.parse(localStorage[k])[0].nota==="Z3",chave));
+    await a.evaluate(()=>window.retomar());
+    await tentar.click();
+    await tentar.waitFor({state:"detached"});
+    assert(await a.evaluate(k=>JSON.parse(localStorage[k])[0].nota==="Z4",chave));
     console.log("Duas abas, última remoção e revisão OK");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e.message.slice(0,180));process.exitCode=1});
