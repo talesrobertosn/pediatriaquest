@@ -238,6 +238,10 @@
 .cad-backup p{font-size:.9rem;color:var(--ped-texto-2)}
 .cad-backup input[type=file]{display:block;margin-top:6px;font:inherit;font-size:.88rem}
 .cad-backup .botao{font-size:.9rem;padding:9px 18px}
+.cad-backup .pacote-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.cad-backup .pacote-acoes .botao{min-height:46px;max-width:100%;white-space:normal}
+.cad-backup .pacote-acoes span{display:flex;align-items:center;gap:8px;flex-basis:100%}
+.cad-backup .pacote-acoes progress{flex:1;min-width:0;width:0}
 
 @media (prefers-reduced-motion:no-preference){
   [data-pausa=false] :is(.cad-colecao,.cad-edicao,.cad-livro){animation:cad-folha .38s cubic-bezier(.15,.72,.28,1)}
