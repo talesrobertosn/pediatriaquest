@@ -29,3 +29,21 @@ it("preserva fontes em destaques e não repete marcação nos rótulos dos cart�
   expect(html).toContain('data-rotulo="B"');
   expect(html).not.toContain("[[");
 });
+
+it("mantém o nome e o local ao abrir endereços no final de página ou capítulo",()=>{
+  const html=renderToStaticMarkup(createElement(ReferenciasComentario,{lista:[
+    {livro:"A",edicao:"E",capitulo:"C",pagina:"P https://example.org/a"},
+    {livro:"B",capitulo:"C https://example.org/b",pagina:"9"},
+    {livro:"D",url:"https://example.org/d",pagina:"P https://example.org/e"},
+    {livro:"F",pagina:"P https://u@example.org/f"},
+    {livro:"G",pagina:"P www.example.org/g"},
+    {livro:"H",capitulo:"C https://example.org/h X"}
+  ]}));
+  expect(html).toContain('href="https://example.org/a"');
+  expect(html).toContain('href="https://example.org/b"');
+  expect(html).toContain("A. E. C. P (abre em nova aba)");
+  expect(html).toContain("B. C. p. 9 (abre em nova aba)");
+  expect(html).toContain("p. 9");
+  expect(html).toContain('href="https://example.org/d"');
+  expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(3);
+});
