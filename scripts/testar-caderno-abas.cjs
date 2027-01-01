@@ -32,10 +32,12 @@ const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",subtemas:[],volume:1,co
     await a.keyboard.press("Escape");
     assert(await abrir.evaluate(e=>e===document.activeElement));
     await a.getByRole("button",{name:"Remover o destaque"}).first().click();
+    assert(await a.getByRole("button",{name:"Desfazer a remoção"}).evaluate(e=>document.activeElement===e));
     await b.goto(url);
     await b.locator(".bb-nota-item textarea").fill("Z3");
     await b.locator(".bb-nota-item__acoes button[aria-pressed]").click();
     await a.getByRole("button",{name:"Desfazer a remoção"}).click();
+    assert(await a.locator(".bb-nota-item textarea").first().evaluate(e=>document.activeElement===e));
     const dados=await a.evaluate(chave=>JSON.parse(localStorage.getItem(chave)),chave);
     assert.deepEqual(dados.map(i=>i.id),["z1","z2"]);
     assert(dados[1].nota==="Z3"&&dados[1].favorita,"Desfazer descartou a alteração independente da segunda aba");
@@ -61,9 +63,14 @@ const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",subtemas:[],volume:1,co
     await tentar.waitFor();
     assert.equal(await nota.inputValue(),"Z4");
     assert(await a.evaluate(k=>JSON.parse(localStorage[k])[0].nota==="Z3",chave));
+    const arquivo=a.waitForEvent("download",{timeout:5000});
+    await a.getByRole("button",{name:"Exportar minhas notas"}).click();
+    const copia=await require("node:fs/promises").readFile(await (await arquivo).path(),"utf8");
+    assert(copia.includes("Z4")&&!copia.includes("Z3"),"A cópia não corresponde à nota visível");
     await a.evaluate(()=>window.retomar());
     await tentar.click();
     await tentar.waitFor({state:"detached"});
+    assert(await nota.evaluate(e=>document.activeElement===e),"Foco perdido após tentar de novo");
     assert(await a.evaluate(k=>JSON.parse(localStorage[k])[0].nota==="Z4",chave));
     const leitor=await contexto.newPage();
     await leitor.goto(base+"/#/resumos/z");
