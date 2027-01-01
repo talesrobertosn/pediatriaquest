@@ -1,6 +1,6 @@
 import {readFileSync} from "node:fs";
 import {afterEach,expect,test,vi} from "vitest";
-import {gerarLeituras} from "../../scripts/leituras";
+import {gerarLeituras,medirFiguras} from "../../scripts/leituras";
 import {montar,type Indice,type Resumo} from "./modelo";
 import {cortarLivro,previaDe} from "./porta";
 import {validarPacote} from "../treino/pacote";
@@ -104,4 +104,22 @@ test("as medidas viajam só com o arquivo correspondente, sem estimar as ausente
   const livro=await carregarLivro(ficha);
   expect(livro.blocos[0].extra).toMatchObject({largura:400,altura:300});
   expect(livro.blocos[1].extra).not.toHaveProperty("largura");
+});
+
+test("cada figura de cada versão nova chega ao leitor com as medidas do arquivo",async()=>{
+  const medidas=await medirFiguras();
+  const pacote=gerarLeituras(fonte,{},medidas);
+  const {livros}:Indice=JSON.parse(pacote.get("indice.json")!);
+  vi.stubGlobal("fetch",async(url:string)=>new Response(pacote.get(url.split("/").pop()!)));
+  const {carregarLivro}=await import("./arquivos");
+  const falhas:string[]=[];
+  for(const [i,ficha] of livros.flatMap(f=>f.aprofundamento?[f,f.aprofundamento]:[f]).entries()){
+    const livro=await carregarLivro(ficha);
+    for(const {id,extra} of livro.blocos){
+      if(extra?.tipo!=="figura")continue;
+      const tamanho=medidas.get(extra.arquivo);
+      if(!tamanho||extra.largura!==tamanho[0]||extra.altura!==tamanho[1])falhas.push("z"+i+"/"+id);
+    }
+  }
+  expect(falhas).toEqual([]);
 });

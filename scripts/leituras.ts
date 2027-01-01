@@ -10,7 +10,7 @@ const hash=(json:string)=>createHash("sha256").update(json).digest("hex").slice(
 
 type Medidas=Map<string,[number,number]>;
 
-async function medirFiguras(){
+export async function medirFiguras(){
   const medidas:Medidas=new Map();
   const pasta="public/figuras/";
   const nomes=readdirSync(pasta,{recursive:true}).map(n=>n.replaceAll("\\","/")).filter(caminhoFigura);
