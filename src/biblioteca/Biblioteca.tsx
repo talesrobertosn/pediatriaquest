@@ -1,3 +1,4 @@
+import {moverSugestao} from "./sugestoes";
 import {linkPublico} from "../rota";
 import {Brisa} from "../componentes/Brisa";
 import {Esqueleto} from "../componentes/EsperaTurma";
@@ -101,7 +102,7 @@ function Salao({livros}:{livros:Livro[]}){
   const pesquisaveis=useMemo(()=>livros.map(l=>({...l,texto:"",blocos:[],...textos?.get(l.id)})),[livros,textos]);
   const indexados=useMemo(()=>pesquisaveis.map(l=>{
     const grifos=lerMarcas(idDeLeitura(l));
-    return {l,grifos:grifos.filter(m=>!m.marcador).length,indice:normal(l.titulo+" "+nomesDaArea(l.area).join(" ")+" "+l.texto+" "+grifos.map(m=>m.nota).join(" "))};
+    return {l,grifos:grifos.filter(m=>!m.marcador).length,indice:normal(l.titulo+" "+l.secoes.map(s=>s.titulo).join(" ")+" "+nomesDaArea(l.area).join(" ")+" "+l.texto+" "+grifos.map(m=>m.nota).join(" "))};
   }),[pesquisaveis]);
   const palavras=normal(busca).split(/\s+/).filter(Boolean);
   const passa=(g:string,l:Livro,grifos:number)=>{
@@ -163,7 +164,7 @@ function Salao({livros}:{livros:Livro[]}){
           </div>
         </div>
         <ConviteGuia id="biblioteca" abrir={()=>definirGuia(true)}/>
-        <BuscaPrincipal livros={pesquisaveis} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
+        <BuscaPrincipal total={filtrados.length} livros={pesquisaveis} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
           aoArea={a=>{buscar("");escolherArea(a)}} aoVerResultados={irResultados}/>
         <p className="bb-porta bib-aviso">{AVISO_CLINICO}</p>
         {est.falha&&<p className="bb-porta" role="alert">Não foi possível gravar neste navegador.</p>}
@@ -245,8 +246,8 @@ function Realce({texto,q}:{texto:string;q:string}){
   return <>{texto.slice(0,i)}<mark>{texto.slice(i,i+q.trim().length)}</mark>{texto.slice(i+q.trim().length)}</>;
 }
 
-function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResultados}:{
-  livros:(Livro&{blocos:import("./leitor/texto").Bloco[]})[];leitura:(l:Livro)=>Leitura|undefined;valor:string;aoMudar:(q:string)=>void;aoAbrir:(l:Livro)=>void;aoArea:(a:string)=>void;aoVerResultados:()=>void;
+function BuscaPrincipal({total,livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResultados}:{
+  total:number;livros:(Livro&{blocos:import("./leitor/texto").Bloco[]})[];leitura:(l:Livro)=>Leitura|undefined;valor:string;aoMudar:(q:string)=>void;aoAbrir:(l:Livro)=>void;aoArea:(a:string)=>void;aoVerResultados:()=>void;
 }){
   const id=useId();
   const campo=useRef<HTMLInputElement>(null);
@@ -260,25 +261,27 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
     const areas=gruposDaEstante(livros).filter(a=>nomesDaArea(a.nome).some(n=>normal(n).includes(nq)))
       .map(({nome,itens})=>({tipo:"area" as const,nome,total:itens.length}));
     const trechos:Opcao[]=[];
-    let total=0;
     for(const l of livros){
-      let achou=normal(l.titulo).includes(nq)||nomesDaArea(l.area).some(n=>normal(n).includes(nq));
       for(const b of l.blocos){
         if(b.nivel||b.texto.startsWith("|"))continue;
         const limpo=b.texto.replace(/\*\*|==/g,"");
         const i=normal(limpo).indexOf(nq);
         if(i<0||normal(limpo).length!==limpo.length)continue;
-        achou=true;
         if(trechos.length<4&&!resumos.includes(l))trechos.push({tipo:"trecho",l,bloco:b.id,antes:limpo.slice(Math.max(0,i-40),i),achado:limpo.slice(i,i+q.length),depois:limpo.slice(i+q.length,i+q.length+60)});
         break;
       }
-      if(achou)total++;
     }
     const lista:Opcao[]=[...resumos.map(l=>({tipo:"resumo" as const,l})),...partes,...areas,...trechos];
     if(total>resumos.length)lista.push({tipo:"todos",total});
     return lista;
-  },[livros,nq]); // eslint-disable-line react-hooks/exhaustive-deps
+  },[livros,nq,q,total]);
+  const porTeclado=useRef(false);
+  useEffect(()=>{if(!aberta)ativar(-1)},[aberta]);
   useEffect(()=>{ativar(-1)},[q]);
+  useEffect(()=>{
+    if(!aberta||ativa<0||!porTeclado.current)return;
+    document.getElementById(id+"-op-"+ativa)?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+  },[aberta,ativa,id]);
   useEffect(()=>{
     const tecla=(e:globalThis.KeyboardEvent)=>{
       const alvo=e.target as HTMLElement|null;
@@ -298,8 +301,10 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
     else aoVerResultados();
   };
   const teclar=(e:KeyboardEvent<HTMLInputElement>)=>{
-    if(e.key==="ArrowDown"){e.preventDefault();abrir(true);ativar(i=>opcoes.length?(i+1)%opcoes.length:-1)}
-    else if(e.key==="ArrowUp"){e.preventDefault();abrir(true);ativar(i=>opcoes.length?(i-1+opcoes.length)%opcoes.length:-1)}
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();porTeclado.current=true;abrir(true);
+      ativar(i=>moverSugestao(aberta?i:-1,opcoes.length,e.key==="ArrowDown"?1:-1));
+    }
     else if(e.key==="Enter"){
       e.preventDefault();
       if(aberta&&ativa>=0&&opcoes[ativa])escolher(opcoes[ativa]);
@@ -315,17 +320,16 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
   const opcao=(o:Opcao,conteudo:ReactNode,chave:string)=>{
     const k=++i;
     return <li key={chave} id={idOpcao(k)} role="option" aria-selected={ativa===k} className={"bb-sug__item"+(ativa===k?" bb-sug__item--ativa":"")}
-      onMouseDown={e=>e.preventDefault()} onClick={()=>escolher(o)} onMouseMove={()=>ativa!==k&&ativar(k)}>{conteudo}</li>;
+      onMouseDown={e=>e.preventDefault()} onClick={()=>escolher(o)} onMouseMove={()=>{porTeclado.current=false;if(ativa!==k)ativar(k)}}>{conteudo}</li>;
   };
   const grupo=(titulo:string,itens:ReactNode[])=>itens.length?<li role="presentation" className="bb-sug__grupo"><p className="bb-sug__titulo" aria-hidden="true">{titulo}</p><ul role="group" aria-label={titulo}>{itens}</ul></li>:null;
   const doTipo=<T extends Opcao["tipo"]>(t:T)=>opcoes.filter((o):o is Extract<Opcao,{tipo:T}>=>o.tipo===t);
-  const total=doTipo("todos")[0]?.total??doTipo("resumo").length;
   return <div className="bb-busca" data-guia="busca">
     <label className="bb-busca__rotulo" htmlFor={id+"-campo"}>Qual assunto você quer estudar?</label>
     <div className={"bb-busca__caixa"+(mostrar?" bb-busca__caixa--aberta":"")}>
       <Search size={20}/>
       <input ref={campo} id={id+"-campo"} type="search" role="combobox" autoComplete="off" spellCheck={false} enterKeyHint="search"
-        aria-expanded={mostrar} aria-controls={id+"-lista"} aria-autocomplete="list" aria-activedescendant={mostrar&&ativa>=0?idOpcao(ativa):undefined}
+        aria-expanded={mostrar} aria-controls={mostrar?id+"-lista":undefined} aria-autocomplete="list" aria-activedescendant={mostrar&&ativa>=0&&opcoes[ativa]?idOpcao(ativa):undefined}
         aria-describedby={id+"-dica"} placeholder="Assunto, área ou trecho" value={valor}
         onChange={e=>{aoMudar(e.target.value);abrir(true)}} onFocus={()=>q&&abrir(true)} onBlur={()=>abrir(false)} onKeyDown={teclar}/>
       {valor&&<button type="button" className="bb-busca__limpar" onClick={()=>{aoMudar("");campo.current?.focus()}} aria-label="Limpar a busca"><X size={18}/></button>}
