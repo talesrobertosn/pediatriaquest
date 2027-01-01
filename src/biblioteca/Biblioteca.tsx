@@ -44,8 +44,21 @@ const PASSOS:PassoGuia[]=[
  * - #/resumos: o salão ilustrado com a busca e os números, e a estante em fileiras de capas (ou a Lista);
  * - #/resumos/<id>?bloco=<bloco>: o leitor; #/resumos/caderno: Meu caderno de estudo.
  */
+// A troca de rota desmonta a Biblioteca. Consome a intenção uma vez,
+// apenas quando o retorno é feito nesta mesma aba.
+let retornoDoErro=false;
+function aoVoltar(e:React.MouseEvent<HTMLAnchorElement>){
+  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+  retornoDoErro=true;
+}
+
 export function Biblioteca({id}:{id?:string}){
   const [sub,consulta=""]=(id??"").split("?");
+  const [repetiu,repetir]=useState(!sub&&retornoDoErro);
+  useEffect(()=>{retornoDoErro=false},[]);
+  const focarTentativa=useCallback((botao:HTMLButtonElement|null)=>{
+    if(repetiu&&document.activeElement===document.body)botao?.focus();
+  },[repetiu]);
   const {valor:inteiros,tentar:reabrir}=usarIndiceLivros(),acesso=usarAcesso("resumoInteiro");
   // Para quem não entrou, os livros já chegam cortados: nenhuma tela daqui para baixo conhece a parte fechada.
   const livros=useMemo(()=>acesso==="conferindo"?undefined:inteiros&&acesso==="fechado"?inteiros.map(fichaAberta):inteiros,[inteiros,acesso]);
@@ -54,17 +67,17 @@ export function Biblioteca({id}:{id?:string}){
   const ficha=opcoes.get("aprofundar")==="1"?alvo?.aprofundamento??alvo:alvo;
   const {valor:aberto,tentar}=usarLivro(acesso==="conferindo"?undefined:ficha,acesso==="fechado");
   const espera=<Esqueleto pagina forma="leitura">Abrindo a leitura…</Esqueleto>;
-  if(livros===null)return <section className="bb-erro"><h1>Não foi possível abrir a biblioteca</h1><p>Confira a conexão e tente de novo, por gentileza.</p><button type="button" className="botao principal" onClick={reabrir}>Tentar de novo</button></section>;
+  if(livros===null)return <section className="bb-erro" role="alert"><h1>Não foi possível abrir a biblioteca</h1><p>Confira a conexão e tente de novo, por gentileza.</p><button type="button" className="botao principal" ref={focarTentativa} onClick={()=>{repetir(true);reabrir()}}>Tentar de novo</button></section>;
   if(livros===undefined)return sub?espera:<div className="bb"><SalaVazia/></div>;
   if(sub==="caderno")return <ExigeConta sobre="caderno" caminho="/resumos/caderno"><Suspense fallback={espera}><Caderno livros={livros}/></Suspense></ExigeConta>;
   if(sub){
     const livro=livros.find(l=>l.id===sub);
-    if(!livro)return <section className="bb-erro"><h1>Resumo não encontrado</h1><p>Este resumo ainda não foi escrito, ou o endereço mudou.</p><a className="botao principal" href={linkPublico("resumos")}>Ver a biblioteca</a></section>;
+    if(!livro)return <section className="bb-erro"><h1>Resumo não encontrado</h1><p>Este resumo ainda não foi escrito, ou o endereço mudou.</p><a className="botao principal" href={linkPublico("resumos")} onClick={aoVoltar}>Ver a biblioteca</a></section>;
     if(aberto===undefined)return espera;
-    if(!aberto)return <section className="bb-erro" role="alert"><h1>Não foi possível abrir o resumo</h1><button className="botao principal" onClick={tentar}>Tentar de novo</button><a href={linkPublico("resumos")}>Voltar à biblioteca</a></section>;
+    if(!aberto)return <section className="bb-erro" role="alert"><h1>Não foi possível abrir o resumo</h1><button className="botao principal" ref={focarTentativa} onClick={()=>{repetir(true);tentar()}}>Tentar de novo</button><a href={linkPublico("resumos")} onClick={aoVoltar}>Voltar à biblioteca</a></section>;
     return <Suspense fallback={espera}><Leitor key={sub+acesso+consulta} livro={aberto} livros={livros} blocoInicial={opcoes.get("bloco")}/></Suspense>;
   }
-  return <Salao livros={livros}/>;
+  return <Salao livros={livros} retomando={repetiu}/>;
 }
 
 function Arte(){
@@ -82,7 +95,12 @@ function usarSessao(nome:string,padrao:string){
 type Ordem="area"|"titulo"|"questoes"|"curtos"|"recentes";
 const GRUPOS=["Todos","Por ler","Lendo","Lidos","Favoritos","Com grifos"] as const;
 
-function Salao({livros}:{livros:Livro[]}){
+function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
+  const titulo=useRef<HTMLHeadingElement>(null);
+  const campo=useRef<HTMLInputElement>(null);
+  useEffect(()=>{
+    if(retomando&&document.activeElement===document.body)titulo.current?.focus();
+  },[retomando]);
   const est=usarEstante();
   // Quantas questões cada tema tem é o ranking dos temas: sem conta, essas contas não aparecem.
   const temas=usarAcesso("temas"),todas=usarLigacoes(),ligacoes=temas==="livre"?todas:null;
@@ -153,7 +171,7 @@ function Salao({livros}:{livros:Livro[]}){
       <div className="bb-entrada">
         <div className="bb-placa">
           <p className="bb-placa__selo">Biblioteca do TEP</p>
-          <h1>Biblioteca de <em>resumos</em></h1>
+          <h1 ref={titulo} tabIndex={-1}>Biblioteca de <em>resumos</em></h1>
           <div className="bb-trofeu" aria-label={`${livros.length} resumos em ${nAreas} grandes áreas, cerca de ${Math.round(minutos/60)} horas de leitura`}>
             <p className="bb-trofeu__grande"><b><ContaSobe ate={livros.length}/></b><span>resumos<small>para estudar</small></span></p>
             <ul className="bb-trofeu__mais" aria-hidden="true">
@@ -164,7 +182,7 @@ function Salao({livros}:{livros:Livro[]}){
           </div>
         </div>
         <ConviteGuia id="biblioteca" abrir={()=>definirGuia(true)}/>
-        <BuscaPrincipal ocultos={soBusca} livros={filtrados} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
+        <BuscaPrincipal campo={campo} ocultos={soBusca} livros={filtrados} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
           aoArea={a=>{buscar("");escolherArea(a)}} aoVerResultados={irResultados}/>
         <p className="bb-porta bib-aviso">{AVISO_CLINICO}</p>
         {est.falha&&<p className="bb-porta" role="alert">Não foi possível gravar neste navegador.</p>}
@@ -177,7 +195,7 @@ function Salao({livros}:{livros:Livro[]}){
     </header>
 
     {busca.trim()&&textos===undefined&&<p className="bb-porta" role="status">Buscando no texto…</p>}
-    {busca.trim()&&textos===null&&<p className="bb-porta" role="alert">A busca no texto falhou. <button className="botao" onClick={tentar}>Tentar de novo</button></p>}
+    {busca.trim()&&textos===null&&<p className="bb-porta" role="alert">A busca no texto falhou. <button className="botao" onClick={()=>{tentar();campo.current?.focus()}}>Tentar de novo</button></p>}
     {vista==="lista"&&<div className="bb-barra-filtros" id="bb-resultados">
       <div className="bb-modo" role="group" aria-label="Modo de exibição">
         <button type="button" aria-pressed={false} onClick={()=>definirVista("estante")}><LayoutGrid size={16}/> Estante</button>
@@ -246,11 +264,10 @@ function Realce({texto,q}:{texto:string;q:string}){
   return <>{texto.slice(0,i)}<mark>{texto.slice(i,i+q.trim().length)}</mark>{texto.slice(i+q.trim().length)}</>;
 }
 
-function BuscaPrincipal({ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResultados}:{
-  ocultos:number;livros:(Livro&{blocos:import("./leitor/texto").Bloco[]})[];leitura:(l:Livro)=>Leitura|undefined;valor:string;aoMudar:(q:string)=>void;aoAbrir:(l:Livro)=>void;aoArea:(a:string)=>void;aoVerResultados:()=>void;
+function BuscaPrincipal({campo,ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResultados}:{
+  campo:React.RefObject<HTMLInputElement>;ocultos:number;livros:(Livro&{blocos:import("./leitor/texto").Bloco[]})[];leitura:(l:Livro)=>Leitura|undefined;valor:string;aoMudar:(q:string)=>void;aoAbrir:(l:Livro)=>void;aoArea:(a:string)=>void;aoVerResultados:()=>void;
 }){
   const id=useId();
-  const campo=useRef<HTMLInputElement>(null);
   const [aberta,abrir]=useState(false);
   const [ativa,ativar]=useState(-1);
   const q=valor.trim(),nq=normal(q),total=livros.length;

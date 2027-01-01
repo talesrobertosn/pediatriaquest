@@ -61,7 +61,7 @@
   .exemplo-faixa .botao { flex: 1 1 auto; min-height: 44px; padding: 8px 12px; font-size: .88rem; }
 }
 /* No leitor, folga para a pílula do progresso não cobrir os botões; no modo de páginas, o convite fica em uma página só. */
-.lr .corte-conta { padding-bottom: 130px; }
+.lr .corte-conta { margin-top: 0; padding-bottom: 130px; }
 .lr[data-modo=paginas] .corte-conta { break-inside: avoid; margin-top: 0; padding-bottom: 0; }
 
 /* A cota grátis: a janela, o aviso de quanto falta e o instante da contagem. */
