@@ -147,3 +147,7 @@ button.te-curta { display:none }
 .te-referencia::backdrop { background:#19132880 }
 dialog.te-referencia p { margin:12px 0 }
 .te-referencia button { width:100%; min-height:44px; background:var(--lr-veu,var(--ped-marca-veu)); border:0; border-radius:12px; color:inherit }
+@media (max-width:40rem) {
+  .te-tabela--cartoes thead.te-colunas-fontes { display:block; position:static; width:auto; height:auto; clip:auto; white-space:normal; margin-bottom:.6rem }
+  .te-colunas-fontes th { display:block; overflow-wrap:anywhere }
+}

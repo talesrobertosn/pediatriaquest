@@ -1,3 +1,4 @@
+import {ReferenciasComentario} from "./ReferenciasComentario";
 import {Esqueleto} from "../../componentes/EsperaTurma";
 import {chaveDeCorrecao} from "./motor";
 import {useLayoutEffect,useMemo,useRef} from "react";
@@ -170,8 +171,6 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
 }
 
 type Ref=NonNullable<Questao["referencias"]>[number];
-const linhaDaReferencia=(r:Ref)=>typeof r==="string"?r:[r.livro,r.edicao,r.capitulo,r.pagina&&"p. "+r.pagina].filter(Boolean).join(". ");
-
 /** "Material de apoio": o resumo do tema e as referências do comentário, como no fim da questão do Orto. */
 function Apoio({q,id,referencias}:{q:Questao;id:string;referencias?:Ref[]}){
   const assunto=q.subtema&&q.subtema!=="Sem subtema"?q.subtema:q.tema;
@@ -181,9 +180,6 @@ function Apoio({q,id,referencias}:{q:Questao;id:string;referencias?:Ref[]}){
       <h3>{assunto}</h3>
     </header>
     <ResumoDoTema q={q}/>
-    {!!referencias?.length && <details className="ped-apoio__referencias">
-      <summary>Referências · {referencias.length}</summary>
-      <ol>{referencias.map((r,i)=><li key={i}>{linhaDaReferencia(r)}</li>)}</ol>
-    </details>}
+    {!!referencias?.length && <ReferenciasComentario lista={referencias}/>}
   </section>;
 }

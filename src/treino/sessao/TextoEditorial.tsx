@@ -116,7 +116,7 @@ function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao, bus
     if (parte.startsWith('***') && parte.endsWith('***') && parte.length > 6) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(3, -3), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}><em>{comResumos(parte.slice(3, -3),j,aoQuestao,buscar)}</em></strong>
     // O negrito pode ter itálico dentro: **Correta: D (*Kingella kingae*).**
     if (parte.startsWith('**') && parte.endsWith('**') && parte.length > 4) return <strong key={j} className={realce ? classeDoNegrito(parte.slice(2, -2), partes.slice(0, j).every((p) => !p.trim()), partes[j + 1] ?? '') : undefined}>{formatarLinha(parte.slice(2, -2), false, aoQuestao,buscar)}</strong>
-    if (parte.startsWith('==') && parte.endsWith('==') && parte.length > 4) return <mark key={j} className="te-destaque">{comResumos(parte.slice(2, -2),j,aoQuestao,buscar)}</mark>
+    if (parte.startsWith('==') && parte.endsWith('==') && parte.length > 4) return <mark key={j} className="te-destaque">{formatarLinha(parte.slice(2, -2),false,aoQuestao,buscar)}</mark>
     // "2*3*4" não é itálico: o asterisco de abertura precisa vir depois de espaço ou pontuação.
     if (parte.length > 2 && parte.startsWith('*') && parte.endsWith('*') && !/[\p{L}\p{N}]$/u.test(partes[j - 1] ?? '')) return <em key={j}>{comResumos(parte.slice(1, -1),j,aoQuestao,buscar)}</em>
     return comResumos(parte,j,aoQuestao,buscar)
@@ -222,6 +222,9 @@ function Tabela({ linhas,aoQuestao }: { linhas: string[];aoQuestao?:AoQuestao })
   if (!cabecalho) return null
   // Sem linhas no corpo, a única linha é o cabeçalho: no modo cartão ele some no celular.
   const cartoes = cabecalho.length >= 3 && corpo.length > 0
+  // No celular o cabeçalho com fontes fica acessível acima dos cartões.
+  const comFontes = cartoes && cabecalho.some(c => c.includes('[['))
+  const rotulos = cabecalho.map(c => c.replace(/\[\[[^\]]+\]\]/g, '').replace(/\*\*|==/g, '').trim())
   // Linha que continua o grupo da anterior (1ª célula vazia, como nas tabelas SLIC):
   // no cartão, a célula vazia mostra o grupo, senão o cartão fica sem contexto.
   let grupo = ''
@@ -233,8 +236,8 @@ function Tabela({ linhas,aoQuestao }: { linhas: string[];aoQuestao?:AoQuestao })
   return (
     <div className={'te-tabela' + (cartoes ? ' te-tabela--cartoes' : '')}>
       <table>
-        <thead><tr>{cabecalho.map((c, k) => <th key={k}>{formatarLinha(c,false,aoQuestao,buscar)}</th>)}</tr></thead>
-        <tbody>{corpo.map((linha, k) => <tr key={k}>{linha.map((c, m) => <td key={m} data-rotulo={cartoes && m > 0 ? cabecalho[m]?.replace(/\*\*|==/g, '') : undefined} data-grupo={cartoes && m === 0 && grupos[k] ? grupos[k] : undefined}>{formatarLinha(c,false,aoQuestao,buscar)}</td>)}</tr>)}</tbody>
+        <thead className={comFontes ? 'te-colunas-fontes' : undefined}><tr>{cabecalho.map((c, k) => <th key={k}>{formatarLinha(c,false,aoQuestao,buscar)}</th>)}</tr></thead>
+        <tbody>{corpo.map((linha, k) => <tr key={k}>{linha.map((c, m) => <td key={m} data-rotulo={cartoes && m > 0 ? rotulos[m] : undefined} data-grupo={cartoes && m === 0 && grupos[k] ? grupos[k] : undefined}>{formatarLinha(c,false,aoQuestao,buscar)}</td>)}</tr>)}</tbody>
       </table>
     </div>
   )
