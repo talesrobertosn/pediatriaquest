@@ -258,6 +258,29 @@ function ContaSobe({ate}:{ate:number}){
 // ── Busca principal: caixa de combinação com sugestões em grupos ──
 type Opcao={tipo:"resumo";l:Livro}|{tipo:"parte";l:Livro;secao:{id:string;titulo:string}}|{tipo:"area";nome:string;total:number}|{tipo:"trecho";l:Livro;antes:string;achado:string;depois:string;bloco:string}|{tipo:"todos";total:number};
 
+// O foco continua no campo enquanto a seleção por setas muda dentro da lista.
+function mostrarSugestao(campo:HTMLInputElement,opcao:HTMLElement){
+  const lista=opcao.closest<HTMLElement>(".bb-sug");
+  if(!lista)return;
+  const tela=window.visualViewport;
+  const y=tela?.offsetTop??0;
+  const cabecalho=document.querySelector(".cabecalho")?.getBoundingClientRect();
+  const barra=document.querySelector(".navegacao-mobile")?.getBoundingClientRect();
+  const topo=Math.max(y,cabecalho?.bottom??0)+6;
+  const fim=Math.min(y+(tela?.height??innerHeight),barra?.height?barra.top:innerHeight)-6;
+  const entrada=campo.getBoundingClientRect();
+  const espaco=fim-topo-(lista.getBoundingClientRect().top-entrada.top);
+  lista.style.setProperty("--bb-altura-disponivel",Math.max(opcao.offsetHeight+14,espaco)+"px");
+
+  // Primeiro mover a lista, depois apenas o necessário na página.
+  const caixa=lista.getBoundingClientRect(),item=opcao.getBoundingClientRect();
+  if(item.bottom>caixa.bottom-8)lista.scrollTop+=Math.ceil(item.bottom-caixa.bottom+8);
+  else if(item.top<caixa.top+6)lista.scrollTop-=Math.ceil(caixa.top+6-item.top);
+  const baixo=opcao.getBoundingClientRect().bottom;
+  const delta=baixo>fim?baixo-fim:Math.min(0,entrada.top-topo);
+  if(delta)window.scrollBy({top:delta,behavior:"instant"});
+}
+
 function Realce({texto,q}:{texto:string;q:string}){
   const i=normal(texto).indexOf(normal(q));
   if(!q.trim()||i<0||normal(texto).length!==texto.length)return <>{texto}</>;
@@ -292,6 +315,7 @@ function BuscaPrincipal({campo,ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoAr
     if(total>resumos.length)lista.push({tipo:"todos",total});
     return lista;
   },[livros,nq,q,total]);
+  const porTeclado=useRef(false);
   // O teclado pode reduzir só a área visível, sem redimensionar a página.
   useEffect(()=>{
     const tela=window.visualViewport;
@@ -299,6 +323,9 @@ function BuscaPrincipal({campo,ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoAr
     const ajustar=()=>{
       const el=campo.current;
       if(!el||document.activeElement!==el||tela&&tela.scale!==1)return;
+      const selecionada=el.getAttribute("aria-activedescendant");
+      const opcao=selecionada&&document.getElementById(selecionada);
+      if(opcao&&porTeclado.current)return mostrarSugestao(el,opcao);
       const r=el.getBoundingClientRect(),topo=tela?.offsetTop??0,altura=tela?.height??window.innerHeight;
       if(r.top<topo||r.bottom>topo+altura){
         window.scrollBy({top:r.top+r.height/2-topo-altura/2,behavior:"instant"});
@@ -307,13 +334,13 @@ function BuscaPrincipal({campo,ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoAr
     janela.addEventListener("resize",ajustar);
     return ()=>janela.removeEventListener("resize",ajustar);
   },[campo]);
-  const porTeclado=useRef(false);
   useEffect(()=>{if(!aberta)ativar(-1)},[aberta]);
   useEffect(()=>{ativar(-1)},[q]);
   useEffect(()=>{
     if(!aberta||ativa<0||!porTeclado.current)return;
-    document.getElementById(id+"-op-"+ativa)?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
-  },[aberta,ativa,id]);
+    const opcao=document.getElementById(id+"-op-"+ativa);
+    if(campo.current&&opcao)mostrarSugestao(campo.current,opcao);
+  },[aberta,ativa,id,campo]);
   useEffect(()=>{
     const tecla=(e:globalThis.KeyboardEvent)=>{
       const alvo=e.target as HTMLElement|null;
