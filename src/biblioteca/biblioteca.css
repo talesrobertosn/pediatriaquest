@@ -43,7 +43,7 @@
 .bb-busca__limpar{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none}
 .bb-busca__limpar:hover{background:var(--ped-marca-veu)}
 .bb-busca__atalho{display:none;font:600 12px var(--fonte-texto);padding:3px 7px;border-radius:7px;border:1px solid var(--ped-traco);color:var(--ped-texto-2);white-space:nowrap}
-.bb-sug{position:absolute;z-index:8;left:0;right:0;top:100%;max-height:min(60vh,430px);overflow-y:auto;overscroll-behavior:contain;background:var(--ped-cartao);border:2px solid var(--ped-texto);border-top:0;border-radius:0 0 18px 18px;box-shadow:0 14px 30px #25112c33;padding:6px}
+.bb-sug{position:absolute;z-index:8;left:0;right:0;top:100%;max-height:min(60vh,430px,var(--bb-altura-disponivel,430px));overflow-y:auto;overscroll-behavior:contain;background:var(--ped-cartao);border:2px solid var(--ped-texto);border-top:0;border-radius:0 0 18px 18px;box-shadow:0 14px 30px #25112c33;padding:6px}
 .bb-sug ul{padding:0;list-style:none}
 .bb-sug__titulo{font:700 11px var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--ped-texto-2);padding:10px 10px 4px}
 .bb-sug__item{display:grid;min-height:44px;grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere;gap:1px 12px;padding:9px 10px;border-radius:12px;cursor:pointer}
