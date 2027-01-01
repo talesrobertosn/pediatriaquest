@@ -88,3 +88,20 @@ test("o pacote aceita as leituras e recusa caminhos inesperados",()=>{
   expect(()=>validarPacote(pacote("leituras/indice-12345678901234567890.json"))).not.toThrow();
   expect(()=>validarPacote(pacote("leituras/../indice.json"))).toThrow();
 });
+
+test("as medidas viajam só com o arquivo correspondente, sem estimar as ausentes",async()=>{
+  const texto="!figura 1 imagem=z/a.jpeg\nX\n!fim\n\n!figura 2 imagem=z/b.jpeg\nY\n!fim";
+  const pacote=gerarLeituras([{id:"z",area:"Z",titulo:"Z",texto}],{},new Map([
+    ["z/a.jpeg",[400,300]],["z/c.jpeg",[123,456]],
+  ]));
+  const json=pacote.get("indice.json")!;
+  expect(json).not.toContain("dimensoes");
+  const ficha=JSON.parse(json).livros[0];
+  const arquivo=pacote.get(ficha.arquivo)!;
+  expect(JSON.parse(arquivo).dimensoes).toEqual({"z/a.jpeg":[400,300]});
+  vi.stubGlobal("fetch",async()=>new Response(arquivo));
+  const {carregarLivro}=await import("./arquivos");
+  const livro=await carregarLivro(ficha);
+  expect(livro.blocos[0].extra).toMatchObject({largura:400,altura:300});
+  expect(livro.blocos[1].extra).not.toHaveProperty("largura");
+});

@@ -7,7 +7,7 @@ import {grupos,radar} from "../../../scripts/resumos/blocos.mjs";
 
 type Extra=
   | {tipo:"tabela";titulo:string}
-  | {tipo:"figura";numero:string;arquivo:string}
+  | {tipo:"figura";numero:string;arquivo:string;largura?:number;altura?:number}
   | {tipo:"questoes";ids:ReturnType<typeof grupos>;linhas:[string,string][]};
 export type Bloco={id:string;texto:string;nivel:number;extra?:Extra;radar?:string};
 

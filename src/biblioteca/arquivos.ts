@@ -25,8 +25,14 @@ export function fichaAberta(l:FichaLivro){
 
 export async function carregarLivro(ficha:FichaLivro,visitante=false):Promise<Livro>{
   const {arquivo,aprofundamento,abertura,...meta}=ficha;
-  const dados=await baixarLeitura<Pick<Resumo,"texto"|"referencias">>(arquivo);
+  const dados=await baixarLeitura<Pick<Resumo,"texto"|"referencias">&{dimensoes?:Record<string,[number,number]>}>(arquivo);
   const livro={...meta,texto:dados.texto,referencias:dados.referencias,blocos:separar(dados.texto)};
+  for(const {extra} of livro.blocos){
+    if(extra?.tipo!=="figura")continue;
+    const medidas=dados.dimensoes?.[extra.arquivo];
+    if(Array.isArray(medidas)&&medidas.length===2&&medidas.every(n=>Number.isSafeInteger(n)&&n>0))
+      [extra.largura,extra.altura]=medidas;
+  }
   return visitante?cortarLivro(livro):livro;
 }
 
