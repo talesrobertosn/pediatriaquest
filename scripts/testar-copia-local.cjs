@@ -176,6 +176,62 @@ async function importar(p,texto,valido=true){
    await c.close()
   }
   console.log("alterações em outra aba OK")
+  const marca={id:"1",nota:"X",cor:"verde",favorita:true,ancora:{capitulo:"x",versao:1,prefixo:"",sufixo:"",trechos:[{bloco:"b1",inicio:0,fim:1,exato:"X"}]}}
+  const grifo="ped:leitor:v1:x",favoritos="ped:livros:favoritos",dadosLocais="ped:estudo:v1"
+  const antigo=JSON.stringify({...arquivo,estudo:{...arquivo.estudo,grifos:{x:[marca]}}})
+  const mudancas={
+   [grifo]:[],[favoritos]:[],[dadosLocais]:{...dados("x"),favoritas:[]},
+   "ped:livros:lidos":[],
+   "ped:perfil:v1":{nome:"",etapa:"",prova:""}
+  }
+  const recentes={
+   "ped:livros:leituras":{x:{bloco:"b4",fracao:0.6,progresso:60,em:4}},
+   "ped:leitor:v1:x:pos":"b4",
+   "ped:conquistas:v1":{ganhas:{},avisos:false,pendentes:[]},
+   "ped:flashcards:v1":{versao:1,cartoes:{"x-x":{em:1,marcasEm:4}},limites:{novos:9,revisoes:100,em:4}}
+  }
+  for(const edicao of [...Object.entries(mudancas).map(([k,v])=>({[k]:v})),{[grifo]:[{...marca,favorita:false}]},{...mudancas,...recentes},recentes]){
+   const c=await chrome.newContext({serviceWorkers:"block"})
+   const t=await abrir(c,{...a,[grifo]:[marca]})
+   const outra=await abrir(c)
+   const confirmar=t.getByRole("button",{name:"Unir ao meu histórico"})
+   await t.locator("input[type=file]").setInputFiles({name:"x.json",mimeType:"application/json",buffer:Buffer.from(antigo)})
+   await confirmar.waitFor()
+   await outra.evaluate(o=>{for(const [k,v] of Object.entries(o))localStorage.setItem(k,JSON.stringify(v))},edicao)
+   const antes=await estado(outra)
+   await confirmar.focus()
+   await t.keyboard.press("Enter")
+   const depois=await estado(outra)
+   if(edicao!==recentes){
+    await t.getByRole("alert").waitFor()
+    assert.deepEqual(depois,antes)
+    assert.equal(await confirmar.count(),0)
+    await t.waitForFunction(()=>document.activeElement.matches('input[type=file]'))
+    await t.reload()
+    assert.deepEqual(await estado(t),antes)
+    await t.locator("input[type=file]").setInputFiles({name:"x.json",mimeType:"application/json",buffer:Buffer.from(antigo)})
+    await t.getByRole("button",{name:"Cancelar",exact:true}).focus()
+    await t.keyboard.press("Enter")
+    await t.waitForFunction(()=>document.activeElement.matches('input[type=file]'))
+    assert.deepEqual(await estado(t),antes)
+    await importar(t,antigo)
+    const integrado=await estado(t)
+    assert.equal(integrado[grifo].length,1)
+    assert.deepEqual(integrado[favoritos],["x"])
+    assert.deepEqual(integrado[dadosLocais].favoritas,["x"])
+    await t.reload()
+    await importar(t,antigo)
+    assert.deepEqual(await estado(t),integrado)
+   }else{
+    assert.equal(await t.getByRole("alert").count(),0)
+    for(const [k,v] of Object.entries(recentes))assert.deepEqual(depois[k],v)
+    await t.reload()
+    await importar(t,antigo)
+    assert.deepEqual(await estado(t),depois)
+   }
+   await c.close()
+  }
+  console.log("prévia e segunda aba OK")
   const legado=await chrome.newContext({serviceWorkers:"block"})
   const t=await abrir(legado,b)
   await importar(t,JSON.stringify({aplicativo:arquivo.aplicativo,versao:1,...dados("x")}))

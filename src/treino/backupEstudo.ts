@@ -172,11 +172,12 @@ export function exportarEstudo():Estudo{
 
 // Uma marcação por correspondência. Duas notas criadas separadamente no mesmo
 // trecho de um único arquivo continuam separadas ao restaurar e reimportar.
+export const chaveTrecho=(m:Marca)=>JSON.stringify([m.ancora.capitulo,!!m.marcador,m.ancora.trechos]);
 export function unirMarcas(locais:Marca[],recebidas:Marca[]){
   const saida=[...locais];
   const ids=new Map(locais.map((m,i)=>[m.id,i]));
   const usadas=new Set<number>();
-  const chave=(m:Marca)=>JSON.stringify([m.ancora.capitulo,!!m.marcador,m.ancora.trechos]);
+  const chave=chaveTrecho;
   const porTrecho=new Map<string,number[]>();
   function combinar(i:number,m:Marca){
     const anterior=locais[i];
@@ -211,8 +212,8 @@ export function unirMarcas(locais:Marca[],recebidas:Marca[]){
   return saida;
 }
 
-export function prepararEstudo(validado:Estudo){
-  const novo=validarEstudo(validado),local=exportarEstudo();
+export function prepararEstudo(validado:Estudo,local=exportarEstudo()){
+  const novo=validarEstudo(validado);
   const dados=new Map<string,unknown>();
   const gravar=(k:string,v:unknown)=>dados.set(k,v);
   for(const campo of ["favoritos","lidos"] as const){
