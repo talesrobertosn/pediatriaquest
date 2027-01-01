@@ -32,8 +32,8 @@ export function Agora({parte,dados}:{parte:Parte;dados:Indicadores}){
     {pessoas.estado!=="pronto"&&<Online lista={presentes}/>}
     <Mostrar vista={pessoas}>{lista=><Quadros lista={lista} presentes={presentes} acessos={acessos} agora={lida(agora)}/>}</Mostrar>
     <div className="pn-duas">
-      <PedeAcao pessoas={lida(pessoas)} acessos={acessos}/>
-      <LinhaDoDia pessoas={lida(pessoas)} agora={lida(agora)}/>
+      <PedeAcao pessoas={pessoas}/>
+      <LinhaDoDia pessoas={pessoas} agora={agora}/>
     </div>
     {agora.estado==="pronto"&&<Horas d={agora.dados}/>}
     <ComFonte fonte="dias">{dias=><Movimento dias={dias}/>}</ComFonte>
@@ -57,7 +57,7 @@ type IdLista="online"|"assinantes"|"compra"|"limite"|"estudaram"|"cadastros"|"au
 const vazias:Record<IdLista,string>={online:"Ninguém online agora",assinantes:"Nenhum assinante entrou hoje ainda",compra:"Ninguém abriu uma compra hoje",limite:"Ninguém bateu o limite grátis",estudaram:"Ninguém estudou hoje ainda",cadastros:"Nenhuma conta nova hoje",ausentes:"Todos os assinantes entraram hoje"};
 /** O topo do Orto: cada número abre a lista de quem está por trás dele. */
 function Quadros({lista,presentes:todosPresentes,acessos:{acesso,sinais,ligado},agora}:{lista:Pessoa[];presentes:Presente[]|null|undefined;acessos:Acessos;agora:EstudoDoDia|null}){
-  const [aba,abrir]=useState<IdLista>("online"),[busca,buscar]=useState(""),[todos,ver]=useState(false),cobrancas=usarFonte("cobrancas");
+  const [aba,abrir]=useState<IdLista>("online"),[busca,buscar]=useState(""),[limite,ver]=useState(12),cobrancas=usarFonte("cobrancas");
   // Contas de teste não entram em nenhum número daqui.
   const presentes=useMemo(()=>{const testes=new Set(lista.filter(p=>p.teste).map(p=>p.id));return todosPresentes&&todosPresentes.filter(p=>!testes.has(p.id))},[lista,todosPresentes]);
   const hoje=diaDe(Date.now()),online=useMemo(()=>new Set(presentes?.map(p=>p.id)),[presentes]),eu=presentes?.find(p=>p.eu)?.id;
@@ -78,7 +78,7 @@ function Quadros({lista,presentes:todosPresentes,acessos:{acesso,sinais,ligado},
     ...(ligado?[{id:"compra" as const,nome:"Abriram uma compra",valor:listas.compra.length,nota:"e ainda não pagaram"},{id:"limite" as const,nome:"No limite grátis",valor:listas.limite.length,nota:"nas últimas 24 horas"}]:[{id:"ausentes" as const,nome:"Assinantes ausentes",valor:listas.ausentes.length,nota:"não entraram hoje"}]),
     ...(recebidoHoje?[{nome:"Recebido hoje",valor:reais(recebidoHoje.hoje),nota:"em 7 dias: "+reais(recebidoHoje.semana),href:enderecoDe("extrato")}]:[]),
     ...(ligado?[{id:"ausentes" as const,nome:"Assinantes ausentes",valor:listas.ausentes.length,nota:"não entraram hoje"}]:[])];
-  const mostrar=(id:IdLista)=>{abrir(id);buscar("");ver(false);document.getElementById("gx-gente")?.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+  const mostrar=(id:IdLista)=>{abrir(id);buscar("");ver(12);document.getElementById("gx-gente")?.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
   const abas:[IdLista,string][]=[["online","Online"],["assinantes","Assinantes hoje"],["estudaram","Estudaram"],["cadastros","Contas novas"],...(ligado?[["compra","Abriram uma compra"],["limite","No limite"]] as [IdLista,string][]:[]),["ausentes","Assinantes ausentes"]];
   const achados=listas[aba].filter(p=>texto([p.nome,p.email].join(" ")).includes(texto(busca)));
   return <>
@@ -94,49 +94,68 @@ function Quadros({lista,presentes:todosPresentes,acessos:{acesso,sinais,ligado},
         {pagantes.length>0&&<a className="gx-com-acesso" href={enderecoDe("assinantes")}><span>Com acesso pago <b>{pagantes.length}</b></span>{planos.map(p=><small key={p}>{nomesPlanos[p]} {pagantes.filter(x=>acesso.get(x.id)!.rotulo.endsWith(nomesPlanos[p].toLowerCase())).length}</small>)}{gente.some(p=>grupo(p)==="cortesia")&&<small>Cortesia {gente.filter(p=>grupo(p)==="cortesia").length}</small>}<ChevronRight size={16} aria-hidden="true"/></a>}</section>
     </div>
     <div id="gx-gente"><Quadro titulo={abas.find(a=>a[0]===aba)![1]} justo descricao="Toque numa pessoa para abrir a ficha." acoes={<a className="pn-botao contorno" href={enderecoDe("usuarios")}>Ver todas as pessoas</a>}>
-      <div className="gx-quebra"><Escolha rotulo="Lista" valor={aba} mudar={id=>{abrir(id);ver(false)}} opcoes={abas.map(([id,nome])=>[id,nome,id==="online"&&!presentes?undefined:listas[id].length] as const)}/></div>
-      {listas[aba].length>8&&<div className="pn-filtros"><Busca rotulo="Buscar nesta lista" valor={busca} mudar={buscar}/></div>}
-      {achados.length?<ul className="gx-gente-lista">{achados.slice(0,todos?200:12).map(p=>{const s=sinais.get(p.id),a=acesso.get(p.id),livre=!p.equipe&&a?.grupo!=="assinante"&&a?.grupo!=="cortesia",t=s&&livre?temperatura(p,s,online.has(p.id)):null,e=agora?.estudaram.find(x=>x.conta===p.id);
+      <div className="gx-quebra"><Escolha rotulo="Lista" valor={aba} mudar={id=>{abrir(id);buscar("");ver(12)}} opcoes={abas.map(([id,nome])=>[id,nome,id==="online"&&!presentes?undefined:listas[id].length] as const)}/></div>
+      {listas[aba].length>8&&<div className="pn-filtros"><Busca rotulo="Buscar nesta lista" valor={busca} mudar={v=>{buscar(v);ver(12)}}/></div>}
+      {achados.length?<ul className="gx-gente-lista">{achados.slice(0,limite).map(p=>{const s=sinais.get(p.id),a=acesso.get(p.id),livre=!p.equipe&&a?.grupo!=="assinante"&&a?.grupo!=="cortesia",t=s&&livre?temperatura(p,s,online.has(p.id)):null,e=agora?.estudaram.find(x=>x.conta===p.id);
         return <li key={p.id}><a href={linkDaPessoa(p.id)}><Quem nome={p.nome} email={p.email} equipe={p.equipe} selo={<>{!p.equipe&&<SeloAcesso a={a} gratis/>}{p.id===eu&&<Selo tom="marca">Você</Selo>}{t&&t.pontos>=2&&<Selo tom="aviso">{t.rotulo}</Selo>}</>}/>
           <span className="gx-faz">{online.has(p.id)?<b>Online agora</b>:visto(p)?"visto "+haQuanto(visto(p)):"nunca entrou"}{e&&<small>estudou das {hora(e.inicio)} às {hora(e.fim)}</small>}{s?.compra&&livre&&<small>abriu uma compra {haQuanto(s.compra)}</small>}{livre&&s&&s.usadas>0&&<small>{s.bateu?"bateu o limite grátis":s.usadas+" questões do limite usadas"}</small>}{aba==="cadastros"&&<small>conta criada às {hora(p.cadastro)}</small>}</span>
           <dl><div><dt>hoje</dt><dd>{numero(p.hoje)}</dd></div><div><dt>7 dias</dt><dd>{numero(p.semana)}</dd></div><div><dt>total</dt><dd>{numero(p.questoes)}</dd></div><div><dt>acerto</dt><dd>{p.corrigidas?taxa(p.acertos,p.corrigidas):"0"}</dd></div></dl></a></li>})}</ul>
         :aba==="online"&&!presentes?<Vazio titulo={presentes===null?"Sem conexão com a lista de presença":"Conferindo presença…"}/>:<Vazio titulo={busca?"Ninguém com esse nome nesta lista":vazias[aba]}/>}
-      {achados.length>12&&!todos&&<div className="pn-mais"><button type="button" className="pn-botao contorno" onClick={()=>ver(true)}>Ver mais</button><span className="pn-mudo">12 de {numero(achados.length)}</span></div>}
+      {achados.length>limite&&<div className="pn-mais"><button type="button" className="pn-botao contorno" onClick={()=>ver(n=>n+100)}>Ver mais</button><span className="pn-mudo">{numero(limite)} de {numero(achados.length)}</span></div>}
     </Quadro></div>
   </>;
 }
 
 const pesos=[["Urgente","erro"],["Importante","aviso"],["Conferir","marca"],["Oportunidade","neutro"]] as const;
-const nomesFontes={relatos:"erros relatados",notas:"avaliações",avisosPagamento:"avisos do Mercado Pago",assinantes:"assinaturas",emailsHoje:"e-mails"} satisfies Partial<Record<IdFonte,string>>;
-function PedeAcao({pessoas,acessos}:{pessoas:Pessoa[]|null;acessos:Acessos}){
-  const v={relatos:usarFonte("relatos"),notas:usarFonte("notas"),avisosPagamento:usarFonte("avisosPagamento"),assinantes:usarFonte("assinantes"),emailsHoje:usarFonte("emailsHoje")},decisoes=usarFonte("decisoes"),[todos,ver]=useState(false);
-  const itens=fila({pessoas,sinais:acessos.ligado?[...acessos.sinais.values()]:null,assinantes:lida(v.assinantes),avisos:lida(v.avisosPagamento),decisoes:lida(decisoes),emails:lida(v.emailsHoje),
+const nomesFontes={relatos:"erros relatados",notas:"avaliações",avisosPagamento:"avisos do Mercado Pago",assinantes:"assinaturas",emailsHoje:"e-mails",decisoes:"decisões",pessoas:"pessoas",sinais:"sinais de acesso",cobrancas:"cobranças",agora:"estudo de hoje"} satisfies Partial<Record<IdFonte,string>>;
+function cobertura(v:Partial<Record<keyof typeof nomesFontes,Vista<unknown>>>){
+  const faltam:string[]=[],lendo:string[]=[];
+  for(const k of Object.keys(v) as (keyof typeof nomesFontes)[]){
+    const estado=v[k]?.estado;
+    if(estado!=="pronto")(estado==="carregando"?lendo:faltam).push(nomesFontes[k]);
+  }
+  return {parcial:!!(faltam.length||lendo.length),aviso:<div role="status">
+    {!!faltam.length&&<p className="pn-folga pn-mudo">Sem leitura agora: {faltam.join(", ")}. Use Atualizar para tentar de novo.</p>}
+    {!!lendo.length&&<p className="pn-folga pn-mudo">Consultando {lendo.join(", ")}…</p>}
+  </div>};
+}
+export function PedeAcao({pessoas}:{pessoas:Vista<Pessoa[]>}){
+  const v={pessoas,sinais:usarFonte("sinais"),decisoes:usarFonte("decisoes"),relatos:usarFonte("relatos"),notas:usarFonte("notas"),avisosPagamento:usarFonte("avisosPagamento"),assinantes:usarFonte("assinantes"),emailsHoje:usarFonte("emailsHoje")};
+  const [todos,ver]=useState(false),{parcial,aviso}=cobertura(v);
+  const [filtro,filtrar]=useState("");
+  const filaCompleta=fila({pessoas:lida(pessoas),sinais:lida(v.sinais),assinantes:lida(v.assinantes),avisos:lida(v.avisosPagamento),decisoes:lida(v.decisoes),emails:lida(v.emailsHoje),
     relatos:lida(v.relatos)?.filter(pendente).length??0,comentarios:lida(v.notas)?.filter(r=>faixaDaNota(r)==="prioridade").length??0});
-  const lendo=Object.values(v).some(x=>x.estado==="carregando"),sem=Object.entries(v).filter(([,x])=>x.estado!=="pronto").map(([k])=>nomesFontes[k as keyof typeof nomesFontes]);
+  const opcoes=pesos.map(([nome],peso)=>[String(peso),nome,filaCompleta.filter(i=>i.peso===peso).length] as const).filter(([id,,n])=>n||id===filtro);
+  const itens=filtro?filaCompleta.filter(i=>String(i.peso)===filtro):filaCompleta;
+  const total=numero(filaCompleta.length),contagem=filtro?numero(itens.length)+" de "+total:total;
   const destino=(i:Pendencia)=>i.conta?linkDaPessoa(i.conta)+"?parte=assinatura":enderecoDe(i.parte!)+(i.consulta?"?filtro="+i.consulta:"");
-  return <Quadro titulo={itens.length?"Pede ação · "+numero(itens.length):"Pede ação"} descricao="Do mais grave ao menos grave." justo>
-    {itens.length?<ul className="pn-acoes-lista gx-fila">{itens.slice(0,todos?60:8).map(i=><li key={i.id}><a href={destino(i)}><Selo tom={pesos[i.peso][1]}>{pesos[i.peso][0]}</Selo><span>{i.titulo}<small>{i.nota}</small></span><ChevronRight size={16} aria-hidden="true"/></a></li>)}</ul>
-      :<p className="pn-folga">{lendo?"Consultando…":"Nada pendente no que o painel consegue ler."}</p>}
+  return <Quadro titulo={filaCompleta.length||filtro?"Pede ação · "+contagem:"Pede ação"} descricao="Do mais grave ao menos grave." justo>
+    {aviso}
+    {(opcoes.length>1||!!filtro)&&<div className="gx-quebra"><Escolha rotulo="Prioridade" valor={filtro} mudar={f=>{filtrar(f);ver(false)}} opcoes={[["","Todas",filaCompleta.length],...opcoes]}/></div>}
+    {itens.length?<ul className="pn-acoes-lista gx-fila">{itens.slice(0,todos?undefined:8).map(i=><li key={i.id}><a href={destino(i)}><Selo tom={pesos[i.peso][1]}>{pesos[i.peso][0]}</Selo><span>{i.titulo}<small>{i.nota}</small></span><ChevronRight size={16} aria-hidden="true"/></a></li>)}</ul>
+      :!parcial&&<p className="pn-folga">{filtro?"Nenhuma pendência nesta prioridade.":"Nada pendente."}</p>}
     {itens.length>8&&!todos&&<div className="pn-mais"><button type="button" className="pn-botao contorno" onClick={()=>ver(true)}>Ver os {itens.length}</button></div>}
-    {!lendo&&sem.length>0&&<p className="pn-folga pn-mudo">Sem leitura agora: {sem.join(", ")}.</p>}
   </Quadro>;
 }
 
 type Momento={em:number;titulo:string;nota:string;conta?:string;tipo:string};
 /** O que aconteceu hoje, na ordem: contas, estudo, compras, e-mails e avisos. */
-function LinhaDoDia({pessoas,agora}:{pessoas:Pessoa[]|null;agora:EstudoDoDia|null}){
-  const v={cobrancas:usarFonte("cobrancas"),emails:usarFonte("emailsHoje"),avisos:usarFonte("avisosPagamento")},[todos,ver]=useState(false);
+export function LinhaDoDia({pessoas:vp,agora:va}:{pessoas:Vista<Pessoa[]>;agora:Vista<EstudoDoDia>}){
+  const pessoas=lida(vp),agora=lida(va);
+  const v={pessoas:vp,agora:va,cobrancas:usarFonte("cobrancas"),emailsHoje:usarFonte("emailsHoje"),avisosPagamento:usarFonte("avisosPagamento")},[todos,ver]=useState(false);
+  const {parcial,aviso}=cobertura(v);
   const itens=useMemo<Momento[]>(()=>{
     const hoje=diaDe(Date.now()),nome=new Map(pessoas?.map(p=>[p.id,p.nome||p.email||"Pessoa sem nome"])),de=(d:string|null)=>!!d&&diaDe(d)===hoje,estados:Record<Fontes["cobrancas"][number]["situacao"],string>={aprovada:"pagou",pendente:"gerou uma cobrança",recusada:"teve o pagamento recusado",estornada:"recebeu o dinheiro de volta",contestada:"contestou a cobrança"};
     return [
       ...(pessoas??[]).filter(p=>de(p.cadastro)).map(p=>({em:Date.parse(p.cadastro),titulo:nome.get(p.id)+" criou a conta",nota:p.confirmado?"e-mail confirmado":"e-mail pendente",conta:p.id,tipo:"acesso"})),
       ...(agora?.estudaram??[]).map(e=>({em:Date.parse(e.fim),titulo:(nome.get(e.conta)??"Uma pessoa")+" estudou",nota:e.respostas+(e.respostas===1?" resposta":" respostas")+(e.avaliadas?", "+taxa(e.certas,e.avaliadas)+" de acerto":""),conta:e.conta,tipo:"estudo"})),
       ...(lida(v.cobrancas)??[]).filter(c=>de(c.paga??c.criada)).map(c=>({em:Date.parse(c.paga??c.criada),titulo:(c.nome||c.email||"Uma pessoa")+" "+estados[c.situacao],nota:(c.plano?nomesPlanos[c.plano]+", ":"")+reais(c.centavos),conta:c.conta??undefined,tipo:"compra"})),
-      ...(lida(v.emails)??[]).filter(e=>de(e.criado)).map(e=>({em:Date.parse(e.criado),titulo:"E-mail: "+e.assunto,nota:(e.conta&&nome.get(e.conta)||e.para||"equipe")+", "+e.situacao,conta:e.conta??undefined,tipo:"email"})),
-      ...(lida(v.avisos)??[]).filter(a=>de(a.recebido)&&a.situacao==="erro").map(a=>({em:Date.parse(a.recebido),titulo:"Aviso do Mercado Pago com erro",nota:a.nome??"pessoa não identificada",tipo:"painel"}))
-    ].sort((a,b)=>b.em-a.em)},[pessoas,agora,v.cobrancas,v.emails,v.avisos]);
+      ...(lida(v.emailsHoje)??[]).filter(e=>de(e.criado)).map(e=>({em:Date.parse(e.criado),titulo:"E-mail: "+e.assunto,nota:(e.conta&&nome.get(e.conta)||e.para||"equipe")+", "+e.situacao,conta:e.conta??undefined,tipo:"email"})),
+      ...(lida(v.avisosPagamento)??[]).filter(a=>de(a.recebido)&&a.situacao==="erro").map(a=>({em:Date.parse(a.recebido),titulo:"Aviso do Mercado Pago com erro",nota:a.nome??"pessoa não identificada",tipo:"painel"}))
+    ].sort((a,b)=>b.em-a.em)},[pessoas,agora,v.cobrancas,v.emailsHoje,v.avisosPagamento]);
   return <Quadro titulo="Linha do dia" descricao="O que aconteceu hoje, do mais recente ao mais antigo." justo>
-    {itens.length?<ol className="gx-linha">{itens.slice(0,todos?100:9).map((i,n)=><li key={n} className={i.tipo}><time>{hora(new Date(i.em).toISOString())}</time><span>{i.conta?<a href={linkDaPessoa(i.conta)}>{i.titulo}</a>:i.titulo}<small>{i.nota}</small></span></li>)}</ol>:<Vazio titulo={pessoas?"Nada registrado hoje ainda":"Consultando…"}/>}
+    {aviso}
+    {itens.length?<ol className="gx-linha">{itens.slice(0,todos?undefined:9).map((i,n)=><li key={n} className={i.tipo}><time>{hora(new Date(i.em).toISOString())}</time><span>{i.conta?<a href={linkDaPessoa(i.conta)}>{i.titulo}</a>:i.titulo}<small>{i.nota}</small></span></li>)}</ol>:!parcial&&<Vazio titulo="Nada registrado hoje ainda"/>}
     {itens.length>9&&!todos&&<div className="pn-mais"><button type="button" className="pn-botao contorno" onClick={()=>ver(true)}>Ver o dia inteiro</button><span className="pn-mudo">9 de {numero(itens.length)}</span></div>}
   </Quadro>;
 }

@@ -104,7 +104,7 @@ export function fila({pessoas,sinais,assinantes,avisos,decisoes,emails,relatos,c
   pessoas:Pessoa[]|null;sinais:Sinal[]|null;assinantes:Assinante[]|null;avisos:AvisoPagamento[]|null;decisoes:Decisao[]|null;emails:EmailEnviado[]|null;relatos:number;comentarios:number;agora?:number;
 }):Pendencia[]{
   const itens:Pendencia[]=[],nome=new Map(pessoas?.map(p=>[p.id,p.nome||p.email||"Pessoa sem nome"])),plural=(n:number,um:string,varios:string)=>n+" "+(n===1?um:varios);
-  const erros=(avisos??[]).filter(a=>pedeDecisao(a,decisoes??[])).length;
+  const erros=decisoes?(avisos??[]).filter(a=>pedeDecisao(a,decisoes)).length:0;
   if(erros)itens.push({id:"avisos",peso:0,titulo:plural(erros,"aviso do Mercado Pago com erro","avisos do Mercado Pago com erro"),nota:"o site não conseguiu aplicar",parte:"pagamentos"});
   const falhas=(emails??[]).filter(e=>["falhou","devolvido","reclamado"].includes(e.situacao)).length;
   if(falhas)itens.push({id:"emails",peso:1,titulo:plural(falhas,"e-mail de hoje não chegou","e-mails de hoje não chegaram"),nota:"veja o motivo no histórico",parte:"historico"});
@@ -120,8 +120,8 @@ export function fila({pessoas,sinais,assinantes,avisos,decisoes,emails,relatos,c
     }
     if(s.compra&&!s.plano&&s.compra_meio==="pix"&&agora-Date.parse(s.compra)<7*DIA)itens.push({id:"pix"+s.conta,peso:3,titulo:(nome.get(s.conta)??"Pessoa sem nome")+": gerou um Pix e não pagou",nota:"plano "+(s.compra_plano??"não informado")+", "+haQuanto(s.compra,agora),conta:s.conta});
   }
-  if(relatos)itens.push({id:"relatos",peso:2,titulo:plural(relatos,"erro relatado para conferir","erros relatados para conferir"),nota:"apontados por estudantes",parte:"notas"});
-  if(comentarios)itens.push({id:"notas",peso:2,titulo:plural(comentarios,"comentário para reescrever primeiro","comentários para reescrever primeiro"),nota:"pelas notas dos estudantes",parte:"notas"});
+  if(relatos)itens.push({id:"relatos",peso:2,titulo:plural(relatos,"erro relatado para conferir","erros relatados para conferir"),nota:relatos===1?"Relato de estudante":"Relatos de estudantes",parte:"notas",consulta:"relatos"});
+  if(comentarios)itens.push({id:"notas",peso:2,titulo:plural(comentarios,"comentário para reescrever primeiro","comentários para reescrever primeiro"),nota:"pelas notas dos estudantes",parte:"notas",consulta:"prioridade"});
   if(pessoas){
     const todas=estudantes(pessoas),vazio:Contexto={acesso:new Map(),sinais:new Map(),online:new Set()};
     const paradas=todas.filter(p=>serve(p,"parados_novos",vazio,agora)).length,semEmail=todas.filter(p=>!p.confirmado).length;

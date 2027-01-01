@@ -4,7 +4,7 @@ import {cliente} from "../questoes/administrador";
 import {lerFicha,recadoDe,type FichaDaConta} from "./ficha";
 import {lerFonte,type CartasPainel,type Fontes as Dados,type IdFonte,type Leitura} from "./fontes";
 
-type Mesa={versao:number;ler:<K extends IdFonte>(id:K)=>Promise<Leitura<Dados[K]>>;
+type Mesa={versao:number;reler:(id:IdFonte)=>Promise<boolean>;ler:<K extends IdFonte>(id:K)=>Promise<Leitura<Dados[K]>>;
   /** Uma gravação devolve o estado novo: ele troca o guardado e chega às telas que estão lendo. */
   trocar:(id:IdFonte,leitura:Leitura<unknown>)=>void;ouvir:(id:IdFonte,avisar:(r:Leitura<unknown>)=>void)=>()=>void};
 const Contexto=createContext<Mesa|null>(null);
@@ -13,11 +13,28 @@ const Contexto=createContext<Mesa|null>(null);
 export function criarMesa(versao:number,aoRestringir:()=>void):Mesa{
   const guardadas=new Map<IdFonte,Promise<Leitura<unknown>>>();
   const ouvintes=new Set<{id:IdFonte;avisar:(r:Leitura<unknown>)=>void}>();
-  return {versao,trocar(id,leitura){
-    guardadas.set(id,Promise.resolve(leitura));
+  const revisoes=new Map<IdFonte,symbol>();
+  return {versao,async reler(id){
+    const vez=Symbol();
+    revisoes.set(id,vez);
+    const r=await lerFonte(id,async(f,a)=>(await cliente()).rpc(f,a));
+    if(revisoes.get(id)!==vez){
+      if(r.estado==="restrito")aoRestringir();
+      return false;
+    }
+    this.trocar(id,r);
+    return r.estado==="pronto";
+  },trocar(id,leitura){
+    revisoes.delete(id);
+    if(leitura.estado==="restrito")aoRestringir();
+    if(leitura.estado==="falha")guardadas.delete(id);
+    else guardadas.set(id,Promise.resolve(leitura));
     ouvintes.forEach(o=>{if(o.id===id)o.avisar(leitura)});
   },ouvir(id,avisar){
-    const o={id,avisar};
+    // A leitura inicial pode terminar depois de uma gravação ou da saída da tela.
+    let inicial=true;
+    const o={id,avisar:(r:Leitura<unknown>)=>{inicial=false;avisar(r)}};
+    void this.ler(id).then(r=>{if(inicial&&ouvintes.has(o))avisar(r)});
     ouvintes.add(o);
     return ()=>{ouvintes.delete(o)};
   },ler<K extends IdFonte>(id:K){
@@ -28,7 +45,7 @@ export function criarMesa(versao:number,aoRestringir:()=>void):Mesa{
       void leitura.then(r=>{
         if(r.estado==="restrito")aoRestringir();
         // Uma queda de rede não pode ficar guardada: a próxima tela tenta de novo.
-        if(r.estado==="falha")guardadas.delete(id);
+        if(r.estado==="falha"&&guardadas.get(id)===leitura)guardadas.delete(id);
       });
     }
     return leitura;
@@ -42,10 +59,7 @@ export function usarFonte<K extends IdFonte>(id:K):Vista<Dados[K]>{
   const mesa=usarMesa();
   const [vista,mostrar]=useState<Vista<Dados[K]>>({estado:"carregando"});
   useEffect(()=>{
-    let ativo=true;
-    void mesa.ler(id).then(r=>{if(ativo)mostrar(r)});
-    const largar=mesa.ouvir(id,r=>mostrar(r as Leitura<Dados[K]>));
-    return ()=>{ativo=false;largar()};
+    return mesa.ouvir(id,r=>mostrar(r as Leitura<Dados[K]>));
   },[mesa,id]);
   return vista;
 }
@@ -156,7 +170,7 @@ export function usarGravar<K extends Gravavel>(id:K){
 /** Consulta uma fonte de novo sem mexer nas outras. */
 export function usarReler(id:IdFonte){
   const mesa=usarMesa();
-  return async()=>{const r=await lerFonte(id,async(f,a)=>(await cliente()).rpc(f,a));mesa.trocar(id,r);return r.estado==="pronto"};
+  return ()=>mesa.reler(id);
 }
 
 const intervaloVisitas=300_000;
