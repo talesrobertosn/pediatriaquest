@@ -3,7 +3,7 @@ const assert=require("node:assert/strict")
 const base="http://localhost:"+(process.env.PORTA||5173)
 const livros=Array.from({length:7},(_,n)=>({
   id:"z"+n,arquivo:"z.json",titulo:"ZZ"+n,area:"X",subtemas:[],referencias:[],
-  secoes:[{id:"b0",titulo:"X",nivel:2}],minutos:1,palavras:1,volume:n+1,cor:"#12766C"
+  secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:1},minutos:1,palavras:1,volume:n+1,cor:"#12766C"
 }))
 
 async function testar(b,width,tema){
