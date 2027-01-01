@@ -4,7 +4,7 @@ import {pathToFileURL} from "node:url";
 import {readdirSync} from "node:fs";
 import {ler,provas} from "./conferir-arquivos.mjs";
 import {montar,normal} from "../src/biblioteca/modelo.ts";
-import {questoesDaSecao} from "../src/biblioteca/ligacoes.ts";
+import {organizarSecoes} from "../src/biblioteca/leitor/citacoes.ts";
 import {resumoDaQuestao} from "../src/biblioteca/resumoDaQuestao.ts";
 import {partesDoResumo,parteQueExplica} from "../src/treino/sessao/trechoDoResumo.ts";
 
@@ -29,9 +29,12 @@ export function conferirCiclo(itens,comentarios,livros){
   const banco=new Map(itens.map(q=>[q.id,q])),pendencias=[];
   const registrar=(tipo,id,alvo)=>pendencias.push({tipo,id,alvo});
   const partes=new Map(),secoes=new Map(),resumos=[];
+  const leitor=new Map(),destinos=new Map(),declaradas=new Set();
+  const versao=l=>l.id+(l.versao==="compacto"?":compacto":":integral");
   const todos=livros.flatMap(l=>l.aprofundamento?[l,l.aprofundamento]:[l]);
   for(const l of todos){
-    const chave=l.id+(l.versao==="compacto"?":compacto":":integral");
+    const chave=versao(l);
+    leitor.set(l,organizarSecoes(l,banco).inicio);
     const dados=fontes(l.texto,l.referencias);
     resumos.push({chave,palavras:l.palavras,minutos:l.minutos,...dados});
     if(!dados.etiquetas)registrar("resumo sem etiqueta",chave);
@@ -42,6 +45,7 @@ export function conferirCiclo(itens,comentarios,livros){
       const alvos=l.secoes.filter(s=>normal(s.titulo)===normal(secao));
       for(const id of new Set(questoes)){
         ligadas.add(id);
+        declaradas.add(id);
         if(!banco.has(id))registrar("seção sem item",chave,id);
         if(!citadas.has(id))registrar("fora da lista do resumo",chave,id);
         if(alvos.length!==1){registrar(alvos.length?"seção ambígua":"seção ausente",chave,id);continue}
@@ -60,7 +64,7 @@ export function conferirCiclo(itens,comentarios,livros){
   for(const q of itens){
     const {id,subtema,simulada}=q;
     const tema=temas.get(subtema)??{subtema,oficiais:0,comentadas:0,comVariacao:0,simuladas:0,simuladasComentadas:0,
-      comBibliografia:0,comEtiqueta:0,comResumo:0,comIntegral:0,idaEVolta:0,abaixo:0,dentro:0,acima:0};
+      comBibliografia:0,comEtiqueta:0,comResumo:0,comIntegral:0,semSecao:0,falhaNavegacao:0,idaEVolta:0,abaixo:0,dentro:0,acima:0};
     temas.set(subtema,tema);
     tema[simulada?"simuladas":"oficiais"]++;
     const c=comentarios.get(id);
@@ -87,19 +91,43 @@ export function conferirCiclo(itens,comentarios,livros){
       if(l.versao!=="compacto"||l.aprofundamento)tema.comIntegral++;
     }
     const destino=l&&parteQueExplica(partes.get(l),l.ligacoes,id);
-    const volta=destino&&questoesDaSecao(l,destino.secao).includes(id);
-    const exato=!!volta&&l.secoes.filter(s=>normal(s.titulo)===normal(destino.secao)).length===1;
-    if(exato)tema.idaEVolta++;
-    else if(c)registrar(!l?"sem resumo":!destino?"sem seção exata":"retorno ambíguo ou ausente",id,l?.id);
-    medidas.push({id,simulada,subtema,...c,resumo:l?.id,bloco:exato?destino.bloco:undefined});
+    // Testar o bloco realmente escolhido e a lista de treino que o leitor monta nele.
+    const rota=destino&&versao(l)+"#"+destino.bloco;
+    const navegacao=!declaradas.has(id)?"sem vínculo de seção":
+      !secoes.has(id)?"seção inválida":
+      !rota||!secoes.get(id).has(rota)?"falha na ida":
+      !leitor.get(l).get(destino.bloco)?.includes(id)?"falha no retorno":"ida e volta";
+    if(navegacao==="ida e volta"){
+      tema.idaEVolta++;
+      destinos.set(id,rota);
+    }else if(navegacao==="sem vínculo de seção"){
+      tema.semSecao++;
+      if(c)registrar(l?"sem seção exata":"sem resumo",id,l?.id);
+    }else{
+      tema.falhaNavegacao++;
+      registrar(navegacao,id,l?.id);
+    }
+    medidas.push({id,simulada,subtema,...c,resumo:l?.id,bloco:destino?.bloco,navegacao});
+  }
+  const porSituacao={};
+  for(const par of pares){
+    const a=secoes.get(par.origem),b=secoes.get(par.id);
+    const original=destinos.get(par.origem),simulada=destinos.get(par.id);
+    par.situacao=par.juntas?"seção comum":
+      !a&&!b?"ambas sem seção":!a?"original sem seção":!b?"simulada sem seção":
+      [...a].some(x=>[...b].some(y=>x.split("#")[0]===y.split("#")[0]))?"seções distintas na mesma versão":"livros ou versões distintos";
+    par.mesmoDestino=!!original&&original===simulada;
+    porSituacao[par.situacao]=(porSituacao[par.situacao]??0)+1;
   }
   for(const id of origens)temas.get(banco.get(id).subtema).comVariacao++;
   const fila=[...temas.values()].sort((a,b)=>b.oficiais-a.oficiais||a.subtema.localeCompare(b.subtema,"pt-BR"));
   const integrais=resumos.filter(l=>l.chave.endsWith(":integral"));
   const totais={oficiais:itens.filter(q=>!q.simulada).length,simuladas:itens.filter(q=>q.simulada).length,
     originaisComVariacao:origens.size,pares:pares.length,paresNaMesmaSecao:pares.filter(p=>p.juntas).length,
+    paresComMesmoDestino:pares.filter(p=>p.mesmoDestino).length,
+    falhasNavegacao:fila.reduce((n,t)=>n+t.falhaNavegacao,0),
     integrais:integrais.length,mediaMinutos:integrais.length?integrais.reduce((s,l)=>s+l.minutos,0)/integrais.length:null};
-  return {totais,fila,resumos,medidas,pares,pendencias};
+  return {totais,porSituacao,fila,resumos,medidas,pares,pendencias};
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
@@ -129,6 +157,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   else{
     console.table(r.fila);
     console.table(r.totais);
+    console.table(r.porSituacao);
     console.table(Object.fromEntries(Object.entries(Object.groupBy(r.pendencias,p=>p.tipo)).map(([k,v])=>[k,v.length])));
   }
 }

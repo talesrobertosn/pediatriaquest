@@ -104,3 +104,20 @@ identificadores e medidas individuais. O relatório só lê o acervo local e nã
   para cima. A média inclui apenas versões integrais, separando compactos de aprofundamentos.
   Os 70 a 80 minutos em média (aproximadamente 14 a 16 mil palavras) são uma orientação flexível.
   Nenhuma faixa de tamanho bloqueia o fluxo.
+
+### Como interpretar a navegação
+
+O campo `porSituacao` separa a ausência de seção em cada lado do par, seções distintas na mesma
+versão, livros ou versões distintos e seção comum. Basta um bloco em comum entre todos os vínculos
+explícitos. Já `mesmoDestino` exige que os dois atalhos principais abram o mesmo bloco da mesma versão.
+Podem existir vários destinos válidos para um item.
+
+A contagem `semSecao` inclui itens sem vínculo declarado, mesmo sem comentário.
+`falhaNavegacao` conta itens com vínculo declarado inválido, bloco de destino incompatível ou
+identificador ausente da lista que o leitor monta naquele bloco. A verificação usa a versão integral
+do acesso ao leitor, sem simular conta, rede ou clique. Não transferir ligações entre originais e
+variações só porque compartilham o assunto ou a origem.
+
+Próxima revisão editorial para o Claude após a base #543: verificar primeiro as simuladas sem seção
+nos assuntos mais frequentes e depois os pares com destinos distintos. Repetir a conferência após cada
+lote. Manter apenas ligações confirmadas na autoria.

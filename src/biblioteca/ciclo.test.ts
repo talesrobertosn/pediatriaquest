@@ -34,3 +34,15 @@ it("mede o par uma vez e distingue vínculo geral, seção exata e órfãos",()=
   expect(r.totais).toMatchObject({pares:1,paresNaMesmaSecao:1});
   expect(r.pendencias.map((p:{tipo:string})=>p.tipo)).toEqual(expect.arrayContaining(["origem inválida","seção sem item","sem seção exata"]));
 });
+
+it("separa ausência de vínculo, seções distintas e falha na ida ao bloco",()=>{
+  const livros=montar([{id:"l",titulo:"A",area:"A",texto:"## B\n\nx\n\n## C\n\ny",
+    questoes:["a","b","c"],ligacoes:[{secao:"B",questoes:["a"]},{secao:"C",questoes:["b"]}]}]);
+  const itens=[{id:"a",subtema:"A"},{id:"b",subtema:"A",simulada:true,baseadaEm:["a"]},
+    {id:"c",subtema:"A",simulada:true,baseadaEm:["a"]}];
+  const r=conferirCiclo(itens,new Map(),livros);
+  expect(r.porSituacao).toEqual({"seções distintas na mesma versão":1,"simulada sem seção":1});
+  expect(r.fila[0]).toMatchObject({semSecao:1,falhaNavegacao:0,idaEVolta:2});
+  livros[0].blocos[0].id="outro";
+  expect(conferirCiclo(itens,new Map(),livros).totais.falhasNavegacao).toBe(1);
+});
