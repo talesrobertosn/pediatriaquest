@@ -81,6 +81,7 @@
 .bbc-fileira__tudo:hover{text-decoration-color:currentColor}
 .bbc-fileira__janela{position:relative}
 .bbc-fileira__trilho{display:grid;grid-auto-flow:column;grid-auto-columns:136px;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:8px 2px 14px;margin:-8px -2px 0;scrollbar-width:none}
+.bbc-fileira__trilho:has(:focus-visible){scroll-snap-type:none}
 .bbc-fileira__trilho::-webkit-scrollbar{display:none}
 .bbc-fileira__trilho>*{scroll-snap-align:start}
 .bbc-fileira--larga .bbc-fileira__trilho{grid-auto-columns:min(86%,330px)}
@@ -103,7 +104,7 @@
 @media(max-width:859px){
   .bbc-filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
   .bbc-filtros::-webkit-scrollbar{display:none}
-  .bbc-filtro--lista{margin-left:0;order:-1}
+  .bbc-filtro--lista{margin-left:0}
 }
 
 /* A capa: composição tipográfica na cor da grande área, com lombada, filete e selo de progresso */

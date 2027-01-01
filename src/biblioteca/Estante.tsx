@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
+import {useEffect,useMemo,useRef,useState,type FocusEvent,type CSSProperties,type ReactNode} from "react";
 import {Check,ChevronLeft,ChevronRight,List,Star} from "lucide-react";
 import {AREAS,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,linkResumo,type Leitura,type FichaLivro as Livro} from "./dados";
 
@@ -10,6 +10,18 @@ export const areasNaEstante=(livros:Livro[])=>[...new Set([...Object.keys(AREAS)
 
 const MAX_FILEIRA=18;
 
+// O navegador pode considerar visível um botão com apenas alguns pixels na faixa.
+// Mova só a faixa horizontal, sem reposicionar a página ao trocar de foco.
+function revelarFoco({target,currentTarget}:FocusEvent<HTMLDivElement>){
+  if(!target.matches(":focus-visible")||currentTarget.scrollWidth<=currentTarget.clientWidth)return;
+  const faixa=currentTarget.getBoundingClientRect(),item=target.getBoundingClientRect();
+  const comSetas=currentTarget.classList.contains("bbc-fileira__trilho")&&matchMedia("(min-width:860px) and (hover:hover)").matches;
+  const margem=Math.min(comSetas?36:8,Math.max(0,(faixa.width-item.width)/2));
+  const esquerda=item.left-faixa.left-margem,direita=item.right-faixa.right+margem;
+  if(esquerda<0||direita>0)currentTarget.scrollLeft+=esquerda<0?Math.floor(esquerda):Math.ceil(direita);
+}
+
+
 export type PropsCatalogo={
   livros:Livro[];filtrados:Livro[];ativos:boolean;area:string;busca:string;
   leituraDe:(l:Livro)=>Leitura|undefined;favoritos:string[];
@@ -18,6 +30,14 @@ export type PropsCatalogo={
 };
 
 export function Catalogo({livros,filtrados,ativos,area,busca,leituraDe,favoritos,questoes,erros,aoArea,aoLimpar,aoLista,aoAbrir}:PropsCatalogo){
+  const tela=useMemo(()=>typeof matchMedia==="undefined"?null:matchMedia("(max-width:859px)"),[]);
+  const [estreita,definirEstreita]=useState(!!tela?.matches);
+  useEffect(()=>{
+    const ajustar=()=>definirEstreita(!!tela?.matches);
+    tela?.addEventListener("change",ajustar);
+    return ()=>tela?.removeEventListener("change",ajustar);
+  },[tela]);
+  const lista=<button type="button" className="bbc-filtro bbc-filtro--lista" onClick={aoLista}><List size={15}/> Lista e filtros</button>;
   const continuar=useMemo(()=>livros.map(l=>({l,r:leituraDe(l)})).filter(x=>estadoDe(x.r)==="andamento")
     .sort((a,b)=>b.r!.em-a.r!.em).slice(0,12),[livros,leituraDe]);
   const cobrados=useMemo(()=>novosPrimeiro(livros.filter(l=>questoes(l)>0).sort((a,b)=>questoes(b)-questoes(a))).slice(0,MAX_FILEIRA),[livros,questoes]);
@@ -29,10 +49,11 @@ export function Catalogo({livros,filtrados,ativos,area,busca,leituraDe,favoritos
       {continuar.map(({l,r})=><CartaoContinuar key={l.id} livro={l} leitura={r}/>)}
     </Fileira>}
 
-    <div className="bbc-filtros" role="group" aria-label="Filtrar por área" data-guia="filtros">
+    <div className="bbc-filtros" role="group" aria-label="Filtrar por área" data-guia="filtros" onFocus={revelarFoco}>
+      {estreita&&lista}
       <button type="button" className="bbc-filtro" aria-pressed={!area} onClick={()=>aoArea("")}>Tudo</button>
       {areas.map(a=><button key={a.nome} type="button" className="bbc-filtro" aria-pressed={area===a.nome} onClick={()=>aoArea(area===a.nome?"":a.nome)}>{a.nome}</button>)}
-      <button type="button" className="bbc-filtro bbc-filtro--lista" onClick={aoLista}><List size={15}/> Lista e filtros</button>
+      {!estreita&&lista}
     </div>
 
     {ativos?<>
@@ -77,7 +98,7 @@ function Fileira({titulo,apoio,aoVerTudo,guia,largo=false,children}:{titulo:stri
     </div>
     <div className="bbc-fileira__janela">
       {!pontas.inicio&&<button type="button" className="bbc-seta bbc-seta--esq" aria-label="Ver os anteriores" onClick={()=>rolar(-1)}><ChevronLeft size={20}/></button>}
-      <div ref={trilho} className="bbc-fileira__trilho" onScroll={medir}>{children}</div>
+      <div ref={trilho} className="bbc-fileira__trilho" onScroll={medir} onFocus={revelarFoco}>{children}</div>
       {!pontas.fim&&<button type="button" className="bbc-seta bbc-seta--dir" aria-label="Ver os próximos" onClick={()=>rolar(1)}><ChevronRight size={20}/></button>}
     </div>
   </section>;
