@@ -50,10 +50,8 @@ export function qualidade(catalogo,biblioteca,temas,lotes,existe=arquivoLocal,in
       if(!r||typeof r!=="object")continue;
       const {link}=dadosReferencia(r);
       if(r.url&&!enderecoWeb(r.url))f.tecnica.push("endereço de referência inválido");
-      if(link){
-        if(f.tipo==="resumo")f.tecnica.push("endereço sem link no resumo");
-        else f.links++;
-      }else if([r.pagina,r.capitulo].some(v=>/(?:^|\s)(?:https?:|www\.)/i.test(String(v)))){
+      if(link)f.links++;
+      else if([r.pagina,r.capitulo].some(v=>/(?:^|\s)(?:https?:|www\.)/i.test(String(v)))){
         f.editorial.push("conferir endereço sem link");
       }
     }

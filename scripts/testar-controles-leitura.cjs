@@ -6,7 +6,11 @@ const texto="## X\n\n==X = Y== [[Z]]\n\n| A | B |\n|---|---|\n| "+"W".repeat(48)
 const livro={id:"z",arquivo:"z.json",titulo:"Z",area:"X",subtemas:["Z"],referencias:["X"],
   secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:3},minutos:1,palavras:12,volume:1,cor:"#12766C"};
 const arquivos={"/leituras/indice.json":{livros:[livro],busca:"busca.json",previas:"previas.json"},
-  "/leituras/busca.json":{z:texto},"/leituras/previas.json":{z:[["b0","X",2]]},"/leituras/z.json":{texto,referencias:["X"]},
+  "/leituras/busca.json":{z:texto},"/leituras/previas.json":{z:[["b0","X",2]]},"/leituras/z.json":{texto,referencias:[
+    {livro:"X",edicao:"E",capitulo:"C",pagina:"https://example.org/x"},
+    {livro:"Y",pagina:"P www.ncbi.nlm.nih.gov/books/NBK123/"},
+    {livro:"Z",pagina:"www.example.org/z"}
+  ]},
   "/provas/indicadores.json":{provas:[],itens:[],temas:{}},"/provas/temas.json":{}};
 
 async function testarBusca(p){
@@ -49,6 +53,8 @@ async function testarBusca(p){
  const browser=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
  try{
   const p=await browser.newPage({reducedMotion:"reduce",serviceWorkers:"block"});
+  // A aba nova recebe um marcador local. Nenhuma consulta a terceiros.
+  await p.context().route("https://www.ncbi.nlm.nih.gov/books/NBK123/",r=>r.fulfill({body:"Z",contentType:"text/plain"}));
   await p.route("**/*",r=>{
     const u=new URL(r.request().url());
     if(u.origin!==base)return r.abort();
@@ -80,8 +86,26 @@ async function testarBusca(p){
         await medir(".bbc-filtro");
         await medir(".bbc-fileira__tudo");
       }else{
-        await medir(".lr-ferr");
         await p.locator(".lr").evaluate((l,t)=>l.dataset.tema=t==="escuro"?"dia":"noite",tema);
+        await medir(".lr-ferr");
+        const links=p.locator(".te-referencias").getByRole("link",{name:/abre em nova aba/});
+        assert.equal(await links.count(),2);
+        await medir(".te-referencias a");
+        await p.keyboard.press("Shift+Tab");
+        assert(await links.first().evaluate(e=>e===document.activeElement&&e.href==="https://example.org/x"));
+        await p.keyboard.press("Tab");
+        assert(await links.last().evaluate(e=>e===document.activeElement&&e.href==="https://www.ncbi.nlm.nih.gov/books/NBK123/"
+          &&e.target==="_blank"&&e.relList.contains("noopener")&&e.relList.contains("noreferrer")));
+        const limites=await p.evaluate(()=>[".te-referencias",".lr-pilula"].map(s=>document.querySelector(s).getBoundingClientRect()));
+        assert(limites[0].bottom<=limites[1].top,"Indicador sobre as referências com foco");
+        const nova=p.context().waitForEvent("page",{timeout:5000});
+        await p.keyboard.press("Enter");
+        const aba=await nova;
+        await aba.waitForURL("https://www.ncbi.nlm.nih.gov/books/NBK123/",{timeout:5000});
+        assert.equal(aba.url(),"https://www.ncbi.nlm.nih.gov/books/NBK123/");
+        assert(await aba.evaluate(()=>!window.opener));
+        await aba.close();
+        await p.bringToFront();
         const tabela=p.locator(".lr-pagina .te-tabela");
         assert(await tabela.evaluate(e=>e.scrollWidth<=e.clientWidth));
         assert.equal(await p.locator(".lr-pagina mark.te-destaque").textContent(),"X = Y");

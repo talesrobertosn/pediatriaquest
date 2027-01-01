@@ -115,6 +115,8 @@ button.te-questao:hover { background: var(--te-veu); }
 .te-referencias { margin: 2rem 0 0; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--lr-traco, var(--ped-traco)); background: var(--lr-cartao, var(--ped-cartao)); font-family: var(--fonte-texto); font-size: 0.86em; line-height: 1.5; }
 .te-referencias__titulo { margin: 0 0 0.5rem; font: 700 1.1em/1.3 var(--fonte-titulo); }
 .te-referencias ol { margin: 0; padding-left: 1.4em; display: grid; gap: 0.35rem; }
+.te-referencias li a { display: block; min-height: 44px; padding-block: 0.5em; box-sizing: border-box; overflow-wrap: anywhere; text-decoration: underline; color: inherit; }
+.lr[data-modo=rolagem] .te-referencias a { scroll-margin-bottom: min(14em, 30vh); }
 .te-referencias li b { font-weight: 700; }
 .te-referencias p { margin: 0.6rem 0 0; color: var(--lr-texto-2, var(--ped-texto-2)); }
 

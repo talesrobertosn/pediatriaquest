@@ -47,3 +47,16 @@ it("mantém o nome e o local ao abrir endereços no final de página ou capítul
   expect(html).toContain('href="https://example.org/d"');
   expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(3);
 });
+
+it("reconhece somente os dois formatos públicos sem protocolo ao final da página",()=>{
+  const caminhos=["www.ncbi.nlm.nih.gov/books/NBK123/","www.medicines.org.uk/emc/product/123/pil"];
+  const rejeitados=["www.example.org/a","www.ncbi.nlm.nih.gov.example.org/books/NBK123/",
+    "www.ncbi.nlm.nih.gov/books/NBK123/?x=1","www.ncbi.nlm.nih.gov/books/NBK123/#x",
+    "www.ncbi.nlm.nih.gov/books/NBK123/ X","www.medicines.org.uk/emc/product/123/pil.",
+    "www.medicines.org.uk/emc/product/123/pil/..","x@"+caminhos[0],caminhos.join(" ")];
+  const lista=[...caminhos,...rejeitados].map(pagina=>({livro:"Z",pagina:"P "+pagina}));
+  const html=renderToStaticMarkup(createElement(ReferenciasComentario,{lista}));
+  for(const caminho of caminhos)expect(html).toContain('href="https://'+caminho+'"');
+  expect(html.match(/<a /g)).toHaveLength(2);
+  for(const trecho of rejeitados)expect(html).toContain("P "+trecho);
+});
