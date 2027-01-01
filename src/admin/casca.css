@@ -10,6 +10,7 @@ body:has(.pn){padding-bottom:0}
 .pn main{min-width:0}
 .pn-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pn-mudo{color:var(--ped-texto-2);font-size:13px}
+main.pn-porta>a,main.pn-porta>.pn-botao{display:inline-flex;align-items:center;min-height:44px}
 main.pn-porta{display:grid;place-content:center;justify-items:center;gap:18px;max-width:none;padding:24px;text-align:center}
 
 /* Moldura */

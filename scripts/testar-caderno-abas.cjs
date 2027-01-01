@@ -1,0 +1,50 @@
+// Chrome local, perfil temporário, todos os registros em memória ou no armazenamento deste perfil.
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+const base="http://localhost:"+(process.env.PORTA||5173);
+const chave="ped:leitor:v1:z";
+const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",subtemas:[],volume:1,cor:"#12766C",
+  secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:2},minutos:1,palavras:1};
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
+  try{
+    const contexto=await browser.newContext({viewport:{width:320,height:844},serviceWorkers:"block",reducedMotion:"reduce"});
+    await contexto.route("**/*",r=>{
+      const u=new URL(r.request().url());
+      if(u.origin!==base||r.request().method()!=="GET")return r.abort();
+      if(u.pathname.startsWith("/leituras/indice"))return r.fulfill({json:{livros:[livro]}});
+      if(u.pathname.startsWith("/provas/"))return r.fulfill({json:{provas:[],itens:[],temas:{}}});
+      return r.continue();
+    });
+    const a=await contexto.newPage(),b=await contexto.newPage();
+    await a.addInitScript(chave=>{
+      if(localStorage.getItem(chave))return;
+      const marcas=["z1","z2"].map(id=>({id,nota:"Z".repeat(550),favorita:false,cor:"amarelo",ancora:{trechos:[{bloco:"b0",exato:"X",inicio:0,fim:1}]}}));
+      localStorage.setItem(chave,JSON.stringify(marcas));
+    },chave);
+    const url=base+"/#/resumos/caderno";
+    await a.goto(url);
+    const abrir=a.getByRole("button",{name:"Revisar em sequência"});
+    await abrir.click();
+    const modal=a.locator(".bb-revisao");
+    assert(await modal.evaluate(e=>e.scrollWidth===e.clientWidth&&[...e.querySelectorAll("button,a")].every(c=>c.getBoundingClientRect().height>=44)));
+    await a.keyboard.press("Escape");
+    assert(await abrir.evaluate(e=>e===document.activeElement));
+    await a.getByRole("button",{name:"Remover o destaque"}).first().click();
+    await b.goto(url);
+    await b.locator(".bb-nota-item textarea").fill("Z3");
+    await b.locator(".bb-nota-item__acoes button[aria-pressed]").click();
+    await a.getByRole("button",{name:"Desfazer a remoção"}).click();
+    const dados=await a.evaluate(chave=>JSON.parse(localStorage.getItem(chave)),chave);
+    assert.deepEqual(dados.map(i=>i.id),["z1","z2"]);
+    assert(dados[1].nota==="Z3"&&dados[1].favorita,"Desfazer descartou a alteração independente da segunda aba");
+    await b.locator(".bb-nota-item").nth(1).waitFor();
+    const remover=a.getByRole("button",{name:"Remover o destaque"});
+    await remover.first().click();
+    await remover.first().click();
+    await a.getByRole("button",{name:"Desfazer a remoção"}).click();
+    assert.equal(await a.locator(".bb-nota-item textarea").inputValue(),"Z3");
+    assert.equal(await a.locator(".bb-nota-item__acoes button[aria-pressed]").getAttribute("aria-pressed"),"true");
+    console.log("Duas abas, última remoção e revisão OK");
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e.message.slice(0,180));process.exitCode=1});

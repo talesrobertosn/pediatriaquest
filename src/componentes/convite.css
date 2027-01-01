@@ -9,7 +9,7 @@
 .convite-conta li svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--ped-marca-forte); }
 .convite-acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .convite-acoes .botao { min-height: 46px; justify-content: center; }
-.convite-saida { color: var(--ped-marca-forte); font-weight: 600; }
+.convite-saida { display: inline-flex; align-items: center; min-height: 44px; color: var(--ped-marca-forte); font-weight: 600; }
 .ped-janela .convite-acoes { justify-content: flex-start; margin-top: 18px; }
 @media (max-width: 30rem) { .convite-acoes { display: grid; width: 100%; } .convite-conta { margin: 10px auto; } }
 
