@@ -6,6 +6,7 @@ import {conferirTexto} from "./conferir-ligacoes.mjs";
 import {conferirCiclo,medirComentario,fontes} from "./conferir-ciclo.mjs";
 import {letrasDaQuestao} from "./comentarios/publicacao.mjs";
 import {celulasDaLinha} from "./resumos/blocos.mjs";
+import {dadosReferencia,enderecoWeb} from "../src/treino/sessao/enderecoReferencia.ts";
 import {montar,normal} from "../src/biblioteca/modelo.ts";
 
 const cheio=v=>typeof v==="string"&&v.trim().length>0;
@@ -42,12 +43,18 @@ export function qualidade(catalogo,biblioteca,temas,lotes,existe=arquivoLocal,in
     if(!dados.obras)f.editorial.push("sem bibliografia");
     if(!dados.etiquetas)f.editorial.push("sem etiqueta no corpo");
     const chaves=[];
+    f.links=0;
     for(const r of refs??[]){
       if(!cheio(typeof r==="string"?r:r?.livro))f.editorial.push("referência sem identificação");
       chaves.push(JSON.stringify(typeof r==="string"?r.trim():[r?.livro,r?.edicao,r?.capitulo,r?.pagina,r?.url]));
-      if(r?.url){
-        const u=URL.parse(r.url);
-        if(!u||!["http:","https:"].includes(u.protocol)||u.username||u.password)f.tecnica.push("endereço de referência inválido");
+      if(!r||typeof r!=="object")continue;
+      const {link}=dadosReferencia(r);
+      if(r.url&&!enderecoWeb(r.url))f.tecnica.push("endereço de referência inválido");
+      if(link){
+        if(f.tipo==="resumo")f.tecnica.push("endereço sem link no resumo");
+        else f.links++;
+      }else if([r.pagina,r.capitulo].some(v=>/(?:^|\s)(?:https?:|www\.)/i.test(String(v)))){
+        f.editorial.push("conferir endereço sem link");
       }
     }
     if(chaves.length!==unicos(chaves).length)f.editorial.push("referência repetida");
@@ -122,7 +129,7 @@ export function qualidade(catalogo,biblioteca,temas,lotes,existe=arquivoLocal,in
   const registros=[...porId.values()];
   for(const f of registros)for(const k of ["tecnica","editorial"])f[k]=unicos(f[k]);
   function resumo(lista){
-    return {itens:lista.length,tipos:contar(lista.map(f=>f.tipo)),tabelas:lista.reduce((s,x)=>s+x.tabelas,0),
+    return {itens:lista.length,links:lista.reduce((s,x)=>s+(x.links??0),0),tipos:contar(lista.map(f=>f.tipo)),tabelas:lista.reduce((s,x)=>s+x.tabelas,0),
       figuras:lista.reduce((s,x)=>s+x.figuras,0),extensao:contar(lista.flatMap(f=>f.faixa?[f.faixa]:[])),
       tecnica:contar(lista.flatMap(f=>f.tecnica)),editorial:contar(lista.flatMap(f=>f.editorial))};
   }
