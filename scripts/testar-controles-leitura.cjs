@@ -5,8 +5,45 @@ const base="http://localhost:"+(process.env.PORTA||5173);
 const texto="## X\n\n==X = Y== [[Z]]\n\n| A | B |\n|---|---|\n| "+"W".repeat(48)+" | Z |";
 const livro={id:"z",arquivo:"z.json",titulo:"Z",area:"X",subtemas:["Z"],referencias:["X"],
   secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:3},minutos:1,palavras:12,volume:1,cor:"#12766C"};
-const arquivos={"/leituras/indice.json":{livros:[livro]},"/leituras/z.json":{texto,referencias:["X"]},
+const arquivos={"/leituras/indice.json":{livros:[livro],busca:"busca.json",previas:"previas.json"},
+  "/leituras/busca.json":{z:texto},"/leituras/previas.json":{z:[["b0","X",2]]},"/leituras/z.json":{texto,referencias:["X"]},
   "/provas/indicadores.json":{provas:[],itens:[],temas:{}},"/provas/temas.json":{}};
+
+async function testarBusca(p){
+  const campo=p.locator(".bb-busca input"),limpar=p.getByRole("button",{name:"Limpar a busca",exact:true});
+  const fileiras=p.locator(".bbc-fileira"),total=await fileiras.count();
+  assert(total>0);
+  for(const teclado of [false,true]){
+    assert.equal(await limpar.count(),0);
+    await campo.fill(teclado?"ZZZ":"Z");
+    await limpar.scrollIntoViewIfNeeded();
+    assert.equal(await fileiras.count(),0);
+    if(!teclado){
+      const sugestoes=p.locator(".bb-sug [role=option]");
+      assert(await sugestoes.count()>0);
+      assert(await sugestoes.evaluateAll(itens=>itens.every(e=>e.offsetWidth>=44&&e.offsetHeight>=44)));
+    }
+    const alvo=await limpar.evaluate(e=>{
+      const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+      const c=document.querySelector(".bb-busca input").getBoundingClientRect();
+      const toca=(a,b)=>e.contains(document.elementFromPoint(a,b));
+      return {largura:r.width,altura:r.height,separado:c.width>0&&c.right<=r.left,
+        toque:[-21.5,21.5].every(d=>toca(x+d,y)&&toca(x,y+d))};
+    });
+    assert(alvo.largura>=44&&alvo.altura>=44&&alvo.separado&&alvo.toque,JSON.stringify(alvo));
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(teclado){
+      await p.keyboard.press("Tab");
+      assert(await limpar.evaluate(e=>e.matches(":focus-visible")&&getComputedStyle(e).outlineStyle!=="none"));
+      await p.keyboard.press("Enter");
+    }else await limpar.click();
+    await fileiras.first().waitFor();
+    assert.equal(await fileiras.count(),total);
+    assert.equal(await limpar.count(),0);
+    assert.equal(await p.locator(".bb-sug:visible").count(),0);
+    assert(await campo.evaluate(e=>e===document.activeElement&&!e.value&&e.getAttribute("aria-expanded")==="false"));
+  }
+}
 
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
@@ -34,11 +71,12 @@ const arquivos={"/leituras/indice.json":{livros:[livro]},"/leituras/z.json":{tex
   await p.goto(base+"/#/resumos");
   for(const tela of ["estante","leitor"]){
     if(tela==="leitor")await p.evaluate(()=>location.hash="#/resumos/z");
-    for(const width of [390,1440])for(const tema of ["claro","escuro"]){
-      await p.setViewportSize({width,height:840});
+    for(const width of tela==="estante"?[320,390,1440]:[390,1440])for(const tema of ["claro","escuro"]){
+      await p.setViewportSize({width,height:844});
       await p.evaluate(t=>document.documentElement.dataset.tema=t,tema);
       if(tela==="estante"){
         await p.locator(width<860?".bbc-filtro--lista:first-child":".bbc-filtro--lista:last-child").waitFor();
+        await testarBusca(p);
         await medir(".bbc-filtro");
         await medir(".bbc-fileira__tudo");
       }else{
