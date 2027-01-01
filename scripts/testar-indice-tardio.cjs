@@ -70,6 +70,21 @@ async function conferir(b,width,tema,erro){
     await p.waitForTimeout(150)
     assert(Math.abs(antes-await medir())<=1,"A recuperação deslocou o bloco")
   }
+  if(width<640){
+    await alvo.focus()
+    for(const tecla of ["Tab","Shift+Tab"]){
+      for(let i=0;i<7;i++){
+        await p.keyboard.press(tecla)
+        assert(await p.evaluate(()=>{
+          const e=document.activeElement
+          const r=e.getBoundingClientRect()
+          return e.matches(".te-curta")&&r.bottom+5<=document.querySelector(".lr-pilula").getBoundingClientRect().top
+            &&r.top>=document.querySelector(".lr-rolagem").getBoundingClientRect().top
+        }),"O indicador ou a barra encobriu a referência com foco")
+      }
+      if(process.env.CAPTURAS)await p.screenshot({path:process.env.CAPTURAS+"/foco-"+tecla+"-"+width+"-"+tema+".png"})
+    }
+  }
   await p.close()
 }
 ;(async()=>{
