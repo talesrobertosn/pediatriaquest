@@ -21,3 +21,20 @@ export function celulasDaLinha(linha) {
   const SUBSTITUTO = '\u0000'
   return linha.slice(1, -1).replace(/\\\|/g, SUBSTITUTO).split('|').map((c) => c.trim().replace(/\u0000/g, '|'))
 }
+
+/** Uma diretiva nunca pode atravessar o início de outra diretiva ou seção. */
+export function errosDeLimites(texto) {
+  const erros=[];
+  let inicio=0;
+  for(const [i,linha] of texto.replace(/\r/g,"").split("\n").entries()){
+    if(/^!fim[ \t]*$/.test(linha)){
+      if(!inicio)erros.push("linha "+(i+1)+": !fim sem abertura");
+      inicio=0;
+    }else if(/^(?:!(?:tabela|figura|questoes)|#{2,3}) /.test(linha)){
+      if(inicio)erros.push("linha "+inicio+": falta !fim antes da linha "+(i+1));
+      if(linha.startsWith("!"))inicio=i+1;
+    }
+  }
+  if(inicio)erros.push("linha "+inicio+": falta !fim");
+  return erros;
+}

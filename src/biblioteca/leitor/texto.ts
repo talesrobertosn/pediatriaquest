@@ -30,7 +30,7 @@ export function separar(texto:string):Bloco[]{
   // Protege inclusive linhas vazias dentro dos blocos. O restante mantém a numeração dos grifos antigos.
   const especiais:string[]=[];
   return texto.replace(/\r/g,"").trim().replace(/^#\s+[^\n]*\n?/,"")
-    .replace(/^(!(?:tabela|figura|questoes) [^\n]*\n[\s\S]*?)^!fim[ \t]*$/gm,(_,s)=>"\n\n\0"+(especiais.push(s)-1)+"\0\n\n")
+    .replace(/^(!(?:tabela|figura|questoes) [^\n]*\n(?:(?!^(?:#{2,3}|!(?:tabela|figura|questoes)) )[^\n]*\n)*?)^!fim[ \t]*$/gm,(_,s)=>"\n\n\0"+(especiais.push(s)-1)+"\0\n\n")
     .replace(/^(#{2,3} [^\n]+)/gm,"\n\n$1\n\n").split(/\n\s*\n/)
     .map(s=>s.trim()).filter(Boolean).map((s,i)=>{
       const id="b"+i,nivel=/^(#{2,3})\s/.exec(s)?.[1].length??0;

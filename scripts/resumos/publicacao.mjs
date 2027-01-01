@@ -3,7 +3,7 @@ import {medirLeitura} from "./leitura.mjs";
 // Origem: conteudo-ped/claude/resumos/<id>.json (formato em METODO-RESUMOS.md, seção 9).
 // Saída: o item de mesmo id em public/biblioteca-tep.json, só com o que o aluno vê.
 
-import { radar, vinculos } from "./blocos.mjs";
+import { errosDeLimites, radar, vinculos } from "./blocos.mjs";
 import { existeFigura } from "../figuras.mjs";
 
 /** Campos que vão para o site, nesta ordem. `pendencias` e `questoesNaoCobertas` são internos e nunca saem daqui. */
@@ -64,6 +64,8 @@ export function publicarResumo(id, origem, acervo = {}) {
     const arquivo = linha.match(/imagem=(\S+)/)?.[1];
     if (!existeFigura(arquivo)) return recusar("figura ausente ou inválida: "+arquivo);
   }
+  const [erro]=errosDeLimites(corpo);
+  if(erro)return recusar(erro);
   const derivadas = vinculos(corpo);
   const questoes = filtrar([...lista(origem.questoes), ...derivadas.flatMap(l=>l.questoes)]);
   const ligacoes = lista(origem.ligacoes)

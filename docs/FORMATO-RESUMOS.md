@@ -145,3 +145,20 @@ Para reproduzir o controle de tela com marcadores neutros, inicie o Vite e execu
 As variáveis `PORTA` e `CHROME` permitem indicar a porta local e o executável.
 O teste percorre os controles da Biblioteca, os temas independentes do leitor, o destaque
 com sinal de igualdade, a tabela, a abertura da fonte por teclado e o retorno de foco.
+
+### Integridade dos blocos no leitor
+
+Feche cada diretiva com `!fim` em linha própria antes de abrir outra ou iniciar uma seção.
+A publicação e a conferência das ligações sinalizam a linha de abertura quando falta o fechamento.
+O leitor também impede que uma diretiva absorva uma seção posterior. Os testes de
+`limitesDeBloco.test.ts` cobrem essas fronteiras e a estabilidade dos identificadores.
+
+Para conferir o catálogo inteiro, execute `npx vite build`, inicie `npm run dev` e,
+em outro terminal com Playwright e Chrome disponíveis, execute
+`node scripts/testar-catalogo-leitor.cjs`. Use `PORTA` se o Vite não estiver em 5173
+e `CHROME` para indicar outro caminho do executável. A compilação deve corresponder
+aos arquivos atuais. O teste compara a origem e o índice compilado, substitui os textos
+por marcadores neutros e percorre o índice de cada versão no leitor local. Confere
+a ordem e a visibilidade dos blocos, os destinos, as tabelas, suas linhas e os espaços
+das figuras. A existência dos arquivos de imagem é verificada separadamente por
+`node scripts/conferir-ligacoes.mjs`. Não há autenticação nem gravação em conta.
