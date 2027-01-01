@@ -93,13 +93,18 @@ function Fonte({texto,children}:{texto:string;children:ReactNode}){
   return <>
     {typeof children==="string"&&<button type="button" className="te-curta" data-fonte={rotuloFonte(texto)}
       aria-label={"Fonte: "+texto} aria-haspopup="dialog"
-      onClick={e=>abrir(e.currentTarget.closest(".lr")??document.body)}>{icone}</button>}
+      onClick={e=>{
+        // O evento close pode chegar depois de uma nova ativação.
+        const dialogo=caixa.current
+        if(dialogo&&!dialogo.open)dialogo.showModal()
+        else abrir(e.currentTarget.closest(".lr")??document.body)
+      }}>{icone}</button>}
     <cite className="te-fonte"><span className="te-fonte__rotulo">Fonte: </span>{typeof children==="string"
       // O ícone nunca fica sozinho no fim da linha: vai preso à primeira palavra.
       ?<><span className="te-fonte__inicio">{icone}{children.split(" ",1)[0]}</span>{children.slice(children.split(" ",1)[0].length)}</>
       :<>{icone}{children}</>}</cite>
     {destino&&createPortal(<dialog ref={caixa} className="te-referencia" aria-label="Referência completa"
-      onKeyDown={e=>e.stopPropagation()} onClose={()=>abrir(null)}
+      onKeyDown={e=>e.stopPropagation()} onClose={e=>{if(!e.currentTarget.open)abrir(null)}}
       onClick={e=>{e.stopPropagation();if(e.target===e.currentTarget)caixa.current?.close()}}>
       <strong>Referência completa</strong>
       <p>{texto}</p>

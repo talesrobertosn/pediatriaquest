@@ -53,4 +53,5 @@
 }
 @keyframes lr-entrar-prova{from{transform:var(--entrada,translateX(36px));opacity:0}}
 .lr .lr-pagina button.te-questao{position:relative}
+.lr .lr-pagina .te-tabela button.te-questao{min-width:44px;min-height:44px}
 .lr .lr-pagina button.te-questao::after{content:"";position:absolute;inset:50% 0 auto;transform:translateY(-50%);min-height:44px}

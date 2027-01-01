@@ -53,13 +53,27 @@ async function conferir(b,width,tema){
     await p.touchscreen.tap(m.x,m.y+20)
     const dialog=p.locator(".te-referencia[open]")
     await dialog.waitFor()
+    const posicao=await p.locator(".lr-rolagem").evaluate(e=>e.scrollTop)
     await p.keyboard.press("Escape")
-    await p.locator(".te-referencia").waitFor({state:"detached"})
-    await fonte.focus()
     await p.keyboard.press("Enter")
     await dialog.waitFor()
+    // Fechar e reabrir no mesmo turno, antes do evento assíncrono close.
+    await fonte.evaluate(async e=>{
+      for(let i=0;i<5;i++){
+        const d=document.querySelector(".te-referencia[open]")
+        if(!d)throw Error("Diálogo ausente")
+        const fechou=new Promise(resolve=>d.addEventListener("close",resolve,{once:true}))
+        d.close()
+        e.click()
+        await fechou
+        await new Promise(resolve=>requestAnimationFrame(resolve))
+        if(!d.open||!d.isConnected||!d.contains(document.activeElement))throw Error("Reabertura perdida")
+      }
+    })
     await dialog.getByText("Fechar",{exact:true}).click()
     await p.locator(".te-referencia").waitFor({state:"detached"})
+    assert(await fonte.evaluate(e=>e===document.activeElement))
+    assert.equal(await p.locator(".lr-rolagem").evaluate(e=>e.scrollTop),posicao)
     // Com a letra máxima, testar as duas bordas próximas à quebra de linha.
     const grupo=p.locator(".te-curta").first().locator("xpath=ancestor::*[@data-bloco][1]")
     for(const zoom of ["100%","200%"]){

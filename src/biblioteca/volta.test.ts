@@ -53,3 +53,27 @@ test("a recarga mantém a posição apenas para a mesma sessão, conta, rota e i
   expect(historico.state.pedOrigem).toBe("#/a");
   expect(mapa.size).toBe(0);
 });
+
+test("ignora histórico incompleto e aceita uma posição recuperada válida",()=>{
+  const ponto={id:"Z",topo:100,esquerda:0,abertos:[1]};
+  const historico={state:{pedOrigem:"#/X",pedPonto:{id:"Z",topo:100}},replaceState:vi.fn((s)=>{historico.state=s})};
+  vi.stubGlobal("history",historico);
+  expect(pontoDeVolta("Z")).toBeUndefined();
+  prepararRecarga(ponto);
+  expect(pontoDeVolta("Z")).toEqual(ponto);
+  expect(historico.state.pedOrigem).toBe("#/X");
+});
+
+test("uma restauração tardia não consome a nova entrada mesmo com o mesmo ID",()=>{
+  const ponto={id:"Z",topo:100,esquerda:0,abertos:[0]};
+  const historico={state:{pedPonto:ponto},replaceState:vi.fn()};
+  vi.stubGlobal("history",historico);
+  const anterior=pontoDeVolta("Z")!;
+  historico.state={pedPonto:{...ponto,topo:200}};
+  const raiz={scrollTo:vi.fn(),querySelectorAll:vi.fn(()=>[])};
+  restaurar(anterior,raiz as unknown as HTMLElement,true);
+  expect(raiz.scrollTo).not.toHaveBeenCalled();
+  expect(raiz.querySelectorAll).not.toHaveBeenCalled();
+  expect(historico.replaceState).not.toHaveBeenCalled();
+  expect(pontoDeVolta("Z")?.topo).toBe(200);
+});
