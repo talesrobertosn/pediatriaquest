@@ -1,3 +1,4 @@
+import {Variacoes} from "./Variacoes";
 import {ReferenciasComentario} from "./ReferenciasComentario";
 import {Esqueleto} from "../../componentes/EsperaTurma";
 import {chaveDeCorrecao} from "./motor";
@@ -21,6 +22,7 @@ import "./comentario.css";
  * servem e, embaixo, o material de apoio (resumo do tema e referências) e a nota do comentário.
  */
 type Props={
+  acervo?:Questao[];
   q:Questao; comentario:Dados|null; estado:EstadoComentario; tentar:()=>void;
   avaliarItem?:(indice:number,total:number)=>React.ReactNode;
   escolhida?:string; alternativas:string[]; originais:string;   ordem:string|null;
@@ -31,7 +33,7 @@ const suave=()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // "A) Qual...", "1.2) Qual...", "ITEM I) Qual..." e "CASO 1: ..." já trazem o número do caderno.
 export const jaNumerado=(pergunta:string)=>/^(?:(?:item|caso) )?[A-Z0-9][\w.]{0,3}(?:, [^)]{1,20})?\)|^(?:item|caso) /i.test(pergunta);
 
-export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,alternativas,originais,ordem}:Props){
+export function Comentario({acervo,q,comentario:c,estado,tentar,avaliarItem,escolhida,alternativas,originais,ordem}:Props){
   const raiz=useRef<HTMLElement>(null);
   const livros=usarLivros();
   const buscar=useMemo(()=>livros?indiceMencoes(livros,q.subtema):undefined,[livros,q.subtema]);
@@ -70,7 +72,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
   if(c) partes.push(["apoio","Material de apoio"]);
   const irPara=(parte:string)=>document.getElementById(idParte(parte))?.scrollIntoView({behavior:suave()?"smooth":"auto",block:"start"});
 
-  const apoio=<Apoio q={q} id={idParte("apoio")} referencias={c?.referencias}/>;
+  const apoio=<Apoio acervo={acervo} q={q} id={idParte("apoio")} referencias={c?.referencias}/>;
 
   if(!c) return <section ref={raiz} className="ped-comentario ped-cm cm" aria-label="Comentário">
     {estado==="carregando" && <Esqueleto parado altura={260}>Carregando o comentário…</Esqueleto>}
@@ -172,7 +174,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
 
 type Ref=NonNullable<Questao["referencias"]>[number];
 /** "Material de apoio": o resumo do tema e as referências do comentário, como no fim da questão do Orto. */
-function Apoio({q,id,referencias}:{q:Questao;id:string;referencias?:Ref[]}){
+function Apoio({acervo,q,id,referencias}:{acervo?:Questao[];q:Questao;id:string;referencias?:Ref[]}){
   const assunto=q.subtema&&q.subtema!=="Sem subtema"?q.subtema:q.tema;
   return <section className="ped-apoio" id={id} aria-label="Material de apoio">
     <header>
@@ -180,6 +182,7 @@ function Apoio({q,id,referencias}:{q:Questao;id:string;referencias?:Ref[]}){
       <h3>{assunto}</h3>
     </header>
     <ResumoDoTema q={q}/>
+    {acervo&&q.prova.tipo==="objetiva"&&<Variacoes acervo={acervo} id={q.id}/>}
     {!!referencias?.length && <ReferenciasComentario lista={referencias}/>}
   </section>;
 }

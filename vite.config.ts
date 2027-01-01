@@ -69,8 +69,8 @@ function acervo():Plugin {
     };
     return JSON.stringify({provas:provas.map((p:{id:string})=>({...p,texto:textos.get(p.id)!.versao})),temas:{},classes,
       itens:itens.map((lista:Questao[],i:number)=>
-      lista.map(({numero,gabarito,provavel,comentada,letras,alternativas,enunciado,imagem,figuras})=>({
-        numero,gabarito,provavel,comentada,imagem,figuras,equivalente:grupos.get(provas[i].id+":"+numero),
+      lista.map(({numero,gabarito,provavel,comentada,baseadaEm,letras,alternativas,enunciado,imagem,figuras})=>({
+        numero,gabarito,provavel,comentada,baseadaEm,imagem,figuras,equivalente:grupos.get(provas[i].id+":"+numero),
         classe:classe(provas[i].id+":"+numero),
         temEnunciado:enunciado?.trim()?true:undefined,
         caracteres:enunciado&&alternativas?[enunciado.length,alternativas.join("").length]:undefined,

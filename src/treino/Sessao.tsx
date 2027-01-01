@@ -479,16 +479,18 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const viva=avisoTempo||elogio||(prefs.placar&&!simulado&&!avulsa&&(seguidas>=3?seguidas+" acertos seguidos":avaliadas?acertos+" de "+avaliadas+" certas":""));
   const doTema=avulsa&&corrigir?questoesDoTema(acervo,q.tema,registros(dados),new Set([q.id])):[];
   const resumoFim=aberta==="Fim"?montarResultado(questoes,itens,simulado,estado.ordens):null;
-  const veioDoResumo=history.state?.pedOrigem?.startsWith("#/resumos/");
+  const origem=history.state?.pedOrigem;
+  const veioDoResumo=origem?.startsWith("#/resumos/");
+  const voltarPara=veioDoResumo?"Resumo":avulsa&&origem?"Questão":null;
   return <section className="ped-sessao ped-gestos" data-espaco={prefs.espaco} data-lateral={!!lateral} ref={area} onClick={e=>{
-    if(!(e.target as Element).closest('.ped-comentario a[href^="#/"]')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    if(!(e.target as Element).closest('.ped-comentario a[href^="#/"], a[data-original]')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     if(!fim&&!gravar(marcarTempo(Date.now()))){e.preventDefault();return}
     abrirComVolta(e,q.id,undefined,{leitura,naProva});
   }}>
     {comFolha&&<FolhaRespostas questoes={questoes} titulo={titulo}/>}
     <div className="ped-topo" ref={barra}>
       <div className="ped-linha ped-barra">
-        <button aria-label={veioDoResumo?"Voltar ao resumo":"Sair da sessão"} onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); if(veioDoResumo)history.back();else sair(); }}><ArrowLeft/><span className="ped-largo">{veioDoResumo?"Resumo":"Sair"}</span></button>
+        <button aria-label={voltarPara?"Voltar "+(veioDoResumo?"ao resumo":"à questão anterior"):"Sair da sessão"} onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); if(voltarPara)history.back();else sair(); }}><ArrowLeft/><span className="ped-largo">{voltarPara??"Sair"}</span></button>
         <h1 ref={topo} tabIndex={-1}><span className="ped-largo">{fim?"Revisão":simulado?"Simulado":avulsa?"Questão":revisao?"Revisão":"Treino"}</span>{!avulsa&&<span className="ped-posicao">{pos+1} de {total}</span>}</h1>
         {!avulsa&&<span className="ped-viva" data-destaque={!!(avisoTempo||elogio)}>{viva?<>{avisoTempo?<Clock/>:(elogio||seguidas>=3)&&<Flame/>}{viva}</>:feitas+" de "+total+" respondidas"}</span>}
         <span className="ped-oculto" role="status" aria-live="polite">{avisoTempo||elogio}</span>
@@ -522,7 +524,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     <div className={lateral ? "ped-paineis" : undefined}>
       <div className="ped-texto" style={{"--ped-fonte":fonte/100} as CSSProperties}>
         <div className="ped-palco" ref={palco}>
-          <Cartao key={q.id} posicao={avulsa?undefined:{numero:pos+1,total}} {...{q,item,dados,escolher,riscar,responder,avaliar,corrigir,simulado,caixaNotas,naProva,leitura,avancar}}
+          <Cartao acervo={acervo} key={q.id} posicao={avulsa?undefined:{numero:pos+1,total}} {...{q,item,dados,escolher,riscar,responder,avaliar,corrigir,simulado,caixaNotas,naProva,leitura,avancar}}
             trocar={trocarNoCartao} anotar={(id,texto)=>guardar(()=>anotar(id,texto))} marcar={()=>guardar(marcar)} favoritar={()=>guardar(favorita)}
             ordem={guardada} alternarOrdem={()=>mostrarNaProva(!naProva)} etiquetas={prefs[temas]} alternarEtiquetas={()=>alternar(temas)}
             dicasTeclado={prefs.dicasTeclado} alternarLeitura={()=>lerSo(!leitura)} lembrar={lembrarAntes} revelar={()=>revelar(r=>[...r,q.id])}
