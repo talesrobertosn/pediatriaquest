@@ -128,7 +128,11 @@ export function MenuModal({ buscar, encerrar, caminho }: { buscar: boolean; ence
     return () => {
       window.removeEventListener("hashchange", fechar);
       el.close();
-      anterior?.focus?.({ preventScroll: true });
+      // A troca de largura pode ocultar a barra que abriu a janela.
+      const destino = anterior?.matches(".navegacao-mobile__menu, .nav-link--menu") && !anterior.getClientRects().length
+        ? [...document.querySelectorAll<HTMLElement>(".navegacao-mobile__menu, .nav-link--menu")].find(btn => btn.getClientRects().length)
+        : anterior;
+      destino?.focus({ preventScroll: true });
     };
   }, [buscar]);
   return createPortal(

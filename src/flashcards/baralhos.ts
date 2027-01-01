@@ -20,6 +20,10 @@ let indice: Promise<ItemIndice[]> | undefined;
 export function carregarIndice() {
   return indice ??= (async () => {
     const { baralhos } = await baixar<Indice>("indice");
+    if (!Array.isArray(baralhos) || baralhos.some(b => typeof b?.subtema !== "string" ||
+        typeof b.caminho !== "string" || typeof b.area !== "string" || !Array.isArray(b.ids))) {
+      throw Error("Índice de baralhos incompleto");
+    }
     if (!exemplo) return baralhos;
     const b = await exemplo();
     return [...baralhos, { area: b.area, subtema: b.subtema, caminho: CAMINHO_EXEMPLO, cobrado: 0, ids: b.cartoes.map(c => c.id) }];
